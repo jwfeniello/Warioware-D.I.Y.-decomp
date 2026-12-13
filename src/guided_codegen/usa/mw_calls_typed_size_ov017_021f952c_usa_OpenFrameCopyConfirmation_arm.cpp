@@ -3,7 +3,7 @@
 #define gNoCallback target_020bfc00
 #define CountArtBlocks target_02031200
 #define SetControlVisibility target_0200ea20
-#define SetAnimationCallback target_0200ee5c
+#define PlayMotionWithCallback target_0200ee5c
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define gSaveManagerHigh target_021cad24
 #define gGraphicsMenuObject target_021a2c64
@@ -13,7 +13,7 @@
 #define ShowSelectionPromptMessage target_02038ab8
 #define ShowPromptSingleA target_02038514
 #define ActivateButtonAndPlaySound target_02037bd4
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
@@ -31,8 +31,8 @@ void PlaySoundEffect(GraphicsSound *, int),
     ShowSelectionPromptMessage(GraphicsObjectMenu *, int, GraphicsImageC *, int),
     ShowPromptSingleA(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord),
     ActivateButtonAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int),
-    RestartControlAnimation(void *, int), SetControlVisibility(GraphicsWidget *, int),
-    SetAnimationCallback(GraphicsWidgetList *, int, MemberCallbackRecord),
+    StartMotionDelay(void *, int), SetControlVisibility(GraphicsWidget *, int),
+    PlayMotionWithCallback(GraphicsWidgetList *, int, MemberCallbackRecord),
     MoveWidgetToAbsolutePositionAlt(GraphicsWidgetList *, int, int, int, int);
 }
 
@@ -83,8 +83,8 @@ extern "C" void PressCopyAnimationButton(GraphicsObjectMenu *menu,
   menu->menuButtons[MENU_BUTTON_BACK].active = 0;
   SetControlVisibility(&menu->menuButtons[MENU_BUTTON_OK], 1);
   SetControlVisibility(&menu->menuButtons[MENU_BUTTON_CANCEL], 1);
-  SetAnimationCallback(&menu->framePanel, 0, gNoCallback);
-  SetAnimationCallback(&menu->costList, 0, gNoCallback);
+  PlayMotionWithCallback(&menu->framePanel, 0, gNoCallback);
+  PlayMotionWithCallback(&menu->costList, 0, gNoCallback);
   MoveWidgetToAbsolutePositionAlt(&menu->digitList, 8, 0, 8, 4);
   MoveWidgetToAbsolutePositionAlt(&menu->animationList, 30, 23, 8, 4);
   {
@@ -98,7 +98,7 @@ extern "C" void PressCopyAnimationButton(GraphicsObjectMenu *menu,
     *(MemberCallbackRecord *)&menu->menuButtons[MENU_BUTTON_CANCEL].pressCallback = cb;
   }
   menu->controlFlags |= GRAPHICS_SCENE_BUSY;
-  RestartControlAnimation(&menu->vtable38, 8);
+  StartMotionDelay(&menu->vtable38, 8);
   {
     MemberCallbackRecord cb = target_02205524[CALLBACK_SELECT_COPY_DESTINATION];
     cb.encodedThisAdjustment -= 112;

@@ -1,6 +1,6 @@
 ﻿/* ov018 021e2770: large scene setup routine (hand written from retail disassembly). */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define SetControlVisibility target_0200ea20
 #define LoadScreenTilemap target_02009380
 #define gMusicEditTrack target_021a2c48
@@ -8,7 +8,7 @@
 #define gBgLayers target_021a0ad0
 #define gMusicEditSong target_021a2c50
 #define SetEntryAnimation target_02011960
-#define StartWidgetMotionDefault target_0200d75c
+#define PushShownMotionKeyframe target_0200d75c
 #define LoadBgPaletteSlot target_020085c0
 #define SetControlOffsetY target_0200f53c
 #define SetControlOffsetX target_0200f520
@@ -24,20 +24,21 @@
 #define SetSceneLayerParams target_02008ddc
 #define LoadTwoResources target_0200136c
 #define LoadBackgroundDefault target_02007f08
-#define LoadSceneCharResource target_0200aff0
+#define LoadObjCharFile target_0200aff0
 #define LoadAndRegisterPaletteFile target_0200b288
 #define LoadAndRegisterTextureFile target_0200b360
-#define SetWidgetHandler target_02011dbc
-#define SetAnimationActive target_0200ee2c
+#define SetRadioChangeHandler target_02011dbc
+#define SetMotionReverse target_0200ee2c
 #define SeekControlAnimationToEnd target_0200e360
 #define StartSlideInDiagonal target_0200f640
 #define GetMessageString target_0200c3cc
 #define HideElementAtD4C target_0203984c
 #define InitSceneSubobjectD4C target_02039934
-#define SelectNodeEntry target_02011cc8
+#define SelectRadioButton target_02011cc8
 #define gSaveManagerHigh target_021cad24
 #define gMainBg1 target_021a0ae4
 #define gSubBg1 target_021a0b34
+#define gSound target_020ca010
 #define gKeyboardKeyShapes target_021fb13c
 #define ReleaseSoundEditorResources_021e47a4 target_021e47a4
 #define InitializeScenePromptControls target_02035678
@@ -50,17 +51,17 @@
 #define FillTilemapRange target_02008e20
 #define LoadSceneExtendedPalettes target_02035b5c
 #define SetSpriteAnimParams target_020118bc
-#define AttachWidgetWithCallbacks target_02011c68
-#define SetScrollXY target_0200f558
+#define AddRadioButton target_02011c68
+#define SetDiagonalSlideOutMotion target_0200f558
 #define StartSlideInFromLeft target_0200f3b4
 #define SetScrollY target_0200f4f8
 #define SetSpritePosition_021dee60 target_021dee60
 #define InitWidgets target_021de834
 #define InitCanvasSurface target_01ff82f0
 #define FillCanvas target_01ff8398
-#define InitPreviewDescriptor target_02016854
-#define DrawTileGraphicToLayers target_020169b0
-#define SetupSpriteTileOffset target_02016860
+#define SetTileLayer target_02016854
+#define MapTileLayerToBg target_020169b0
+#define UploadTileLayer target_02016860
 #define InitializePromptTextLayers target_02038e58
 #define SetPromptTextImmediate target_02039814
 #define ResetPromptText target_02039548
@@ -85,7 +86,7 @@
 #define UpdateNoteSelectionHighlight_021eaf3c target_021eaf3c
 #define HideScoreControlsWhileBusy target_021eb444
 #define UpdateTrackIndicatorSprite target_021eb0cc
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define CheckFileExistsWhenIdle target_0200604c
 /* NAMES END */
 typedef unsigned int u32;
@@ -117,7 +118,7 @@ extern u8 target_021a0af8[];
 extern u8 gSubBg1[];
 extern u8 target_021a0b20[];
 extern u8 gPalettes[];
-extern u8 target_020ca010[];
+extern u8 gSound[];
 extern u8 target_0220a098[];
 extern u8 target_0220a0cc[];
 extern u8 target_0220a0dc[];
@@ -174,25 +175,25 @@ s32 LoadTwoResources(...);
 s32 LoadCharacterGraphicsFile(...);
 s32 LoadBackgroundDefault(...);
 s32 LoadScreenTilemap(...);
-s32 LoadSceneCharResource(...);
+s32 LoadObjCharFile(...);
 s32 LoadAndRegisterPaletteFile(...);
 s32 LoadAndRegisterTextureFile(...);
 s32 FillTilemapRange(...);
 s32 LoadSceneExtendedPalettes(...);
 s32 SetSpriteAnimParams(...);
 s32 SetControlOffsetY(...);
-s32 AttachWidgetWithCallbacks(...);
-s32 SetWidgetHandler(...);
-s32 SetAnimationActive(...);
+s32 AddRadioButton(...);
+s32 SetRadioChangeHandler(...);
+s32 SetMotionReverse(...);
 s32 SeekControlAnimationToEnd(...);
 s32 SetWidgetPositionY(...);
-s32 AttachChildToVector_02010eb0(...);
+s32 AddDisplayChild(...);
 s32 SetControlOffsetX(...);
 s32 StartSlideInDiagonal(...);
-s32 SetScrollXY(...);
+s32 SetDiagonalSlideOutMotion(...);
 s32 SetControlVisibility(...);
 s32 SetEntryAnimation(...);
-s32 StartWidgetMotionDefault(...);
+s32 PushShownMotionKeyframe(...);
 s32 AttachSpriteWidgetToVector(...);
 s32 StartSlideInFromLeft(...);
 s32 SetScrollY(...);
@@ -201,9 +202,9 @@ s32 SetSpriteAnimationIndex(...);
 s32 InitWidgets(...);
 s32 InitCanvasSurface(...);
 s32 FillCanvas(...);
-s32 InitPreviewDescriptor(...);
-s32 DrawTileGraphicToLayers(...);
-s32 SetupSpriteTileOffset(...);
+s32 SetTileLayer(...);
+s32 MapTileLayerToBg(...);
+s32 UploadTileLayer(...);
 s32 GetMessageString(...);
 s32 InitializePromptTextLayers(...);
 s32 SetPromptTextImmediate(...);
@@ -220,7 +221,7 @@ s32 HideControlAndRefresh(...);
 s32 SetUpEventProcSprite(...);
 s32 LoadBgPaletteSlot(...);
 s32 ConfigureScoreWindow(...);
-s32 SelectNodeEntry(...);
+s32 SelectRadioButton(...);
 s32 CopySoundTrackIcon(...);
 s32 UploadDrumPreviewTiles(...);
 s32 DrawSpriteText_0203753c(...);
@@ -235,7 +236,7 @@ s32 SetMusicCursorPosition(...);
 s32 UpdateNoteSelectionHighlight_021eaf3c(...);
 s32 HideScoreControlsWhileBusy(...);
 s32 UpdateTrackIndicatorSprite(...);
-s32 ShowControlWithParams(...);
+s32 StartDisplayFade(...);
 s32 CheckFileExistsWhenIdle(...);
 }
 
@@ -264,7 +265,7 @@ typedef void (*VFunc)(u8 *, u8 *, u8 *);
         u8 *o = editor + (base) + i * (stride);                                    \
         INIT(o);                                                              \
         VCALL(o, (tbl) + i * 64);                                             \
-        AttachChildToVector_02010eb0(editor + (list), o);                                       \
+        AddDisplayChild(editor + (list), o);                                       \
     }
 
 /* Same, clearing bit 0x20 of byte 0x20 before appending. */
@@ -274,7 +275,7 @@ typedef void (*VFunc)(u8 *, u8 *, u8 *);
         INIT(o);                                                              \
         VCALL(o, (tbl) + i * 64);                                             \
         o[0x20] &= ~0x20;                                                     \
-        AttachChildToVector_02010eb0(editor + (list), o);                                       \
+        AddDisplayChild(editor + (list), o);                                       \
     }
 
 /* Loop of 0x174-sized items added with 02011c68. */
@@ -284,7 +285,7 @@ typedef void (*VFunc)(u8 *, u8 *, u8 *);
         INIT(o);                                                              \
         VCALL(o, (tbl) + i * 64);                                             \
         extra;                                                                \
-        AttachWidgetWithCallbacks(editor + (list), o, 1, 0, 0);                              \
+        AddRadioButton(editor + (list), o, 1, 0, 0);                              \
     }
 
 /* Sets up the pattern editor scene: loads its messages, graphics and
@@ -361,8 +362,8 @@ extern "C" void ov018_021e2770_usa_Function(u8 *editor)
     LoadBackgroundDefault(gPalettes, 0x34, target_0220a0dc, 0);
     LoadBackgroundDefault(gPalettes, 0x38, target_0220a0e8, 0);
     LoadScreenTilemap(target_021a0b20, target_0220a0f4, 0, 0);
-    LoadSceneCharResource(0x10, target_0220a100, 0, 1);
-    LoadSceneCharResource(0x20, target_0220a110, 0, 1);
+    LoadObjCharFile(0x10, target_0220a100, 0, 1);
+    LoadObjCharFile(0x20, target_0220a110, 0, 1);
     W(0x24c8) = LoadAndRegisterPaletteFile(editor + 0x24d0, target_0220a120, 1);
     W(0x24cc) = LoadAndRegisterTextureFile(editor + 0x24d4, target_0220a130, 1);
     W(0x24d8) = LoadAndRegisterPaletteFile(editor + 0x24e0, target_0220a140, 1);
@@ -391,13 +392,13 @@ extern "C" void ov018_021e2770_usa_Function(u8 *editor)
     LoadSceneExtendedPalettes();
 
     LOOP_C68(0x26d4, 4, target_021fb398, 0x25ec, SetControlOffsetY(o, 0x20));
-    SetWidgetHandler(editor + 0x25ec, CAST(editor), GW(0x268), GW(0x26c) - 0x70);
+    SetRadioChangeHandler(editor + 0x25ec, CAST(editor), GW(0x268), GW(0x26c) - 0x70);
     SetControlOffsetY(editor + 0x25ec, 0x20);
-    SetAnimationActive(editor + 0x2b30, gMusicEditTrack != 4);
+    SetMotionReverse(editor + 0x2b30, gMusicEditTrack != 4);
     SeekControlAnimationToEnd(editor + 0x2b30);
 
     LOOP_C68(0x2d8c, 2, target_021fb318, 0x2ca4, (void)0);
-    SetWidgetHandler(editor + 0x2ca4, CAST(editor), GW(0x260), GW(0x264) - 0x70);
+    SetRadioChangeHandler(editor + 0x2ca4, CAST(editor), GW(0x260), GW(0x264) - 0x70);
     SetWidgetPositionY(editor + 0x2ca4, 0x20);
     SetControlOffsetY(editor + 0x2d8c, 0x20);
     SetControlOffsetY(editor + 0x2f00, 0x20);
@@ -407,7 +408,7 @@ extern "C" void ov018_021e2770_usa_Function(u8 *editor)
     SetControlOffsetX(editor + 0x387c, 0x30);
     SetControlOffsetX(editor + 0x370c, 0x30);
     StartSlideInDiagonal(editor + 0x314c, 0x20);
-    SetScrollXY(editor + 0x32bc, 0x20);
+    SetDiagonalSlideOutMotion(editor + 0x32bc, 0x20);
     StartSlideInDiagonal(editor + 0x342c, 0x20);
     SetControlOffsetX(editor + 0x39ec, 0x30);
     SetControlOffsetX(editor + 0x3ccc, 0x30);
@@ -436,12 +437,12 @@ extern "C" void ov018_021e2770_usa_Function(u8 *editor)
         o4[0x2c] |= 1;
         o5[0x2c] |= 1;
         o6[0x2c] |= 1;
-        StartWidgetMotionDefault(o4 + 0x24, 0, -1, 0, 0, 4);
-        StartWidgetMotionDefault(o4 + 0x24, 8, -1, 0, (s32)y, 0);
-        StartWidgetMotionDefault(o5 + 0x24, 0, -1, 0, 0, 4);
-        StartWidgetMotionDefault(o5 + 0x24, 8, -1, 0, (s32)y, 0);
-        StartWidgetMotionDefault(o6 + 0x24, 0, -1, 0, 0, 4);
-        StartWidgetMotionDefault(o6 + 0x24, 8, -1, 0, (s32)y, 0);
+        PushShownMotionKeyframe(o4 + 0x24, 0, -1, 0, 0, 4);
+        PushShownMotionKeyframe(o4 + 0x24, 8, -1, 0, (s32)y, 0);
+        PushShownMotionKeyframe(o5 + 0x24, 0, -1, 0, 0, 4);
+        PushShownMotionKeyframe(o5 + 0x24, 8, -1, 0, (s32)y, 0);
+        PushShownMotionKeyframe(o6 + 0x24, 0, -1, 0, 0, 4);
+        PushShownMotionKeyframe(o6 + 0x24, 8, -1, 0, (s32)y, 0);
     }
 
     AttachSpriteWidgetToVector(editor + 0x529c, editor + 0x5374, target_021fb498, 7, CAST(editor), W(0x24e0), W(0x24e4), 0);
@@ -473,7 +474,7 @@ extern "C" void ov018_021e2770_usa_Function(u8 *editor)
     LOOP_ADD_CLR(0xb08c, 0x170, 0x80, target_021fcf78, 0xafb4);
     LOOP_ADD_CLR(0x16964, 0x170, 8, target_021fb658, 0x1688c);
     SetScrollY(editor + 0x1688c, 0x20);
-    AttachChildToVector_02010eb0(editor + 0xafb4, editor + 0x1688c);
+    AddDisplayChild(editor + 0xafb4, editor + 0x1688c);
     B(0xafd4) |= 0x80;
     H(0xafc8) = (s16)(0x78 - W(0x2b74c) * 12);
     H(0xafca) = 0x54;
@@ -485,7 +486,7 @@ extern "C" void ov018_021e2770_usa_Function(u8 *editor)
         H(i * 0x170 + 0x175d0) = H(i * 0x170 + 0xb0a0);
         o[0x20] &= ~0x10;
         o[0x20] &= ~0x20;
-        AttachChildToVector_02010eb0(editor + 0x174e4, o);
+        AddDisplayChild(editor + 0x174e4, o);
     }
     SetControlVisibility(editor + 0x174e4, 0);
     H(0x174f8) = (s16)(0x78 - W(0x2b74c) * 12);
@@ -538,7 +539,7 @@ extern "C" void ov018_021e2770_usa_Function(u8 *editor)
         k = gKeyboardKeyShapes[i];
         SetSpritePosition_021dee60(o, (s32)(s16)(k >= 3 ? -4 : 0), (s32)(s16)(0x48 - i * 6));
         SetSpriteAnimationIndex(o + 0xc8, (s32)(s16)(k * 2 + 0xf8));
-        AttachChildToVector_02010eb0(editor + 0x1cf5c, o);
+        AddDisplayChild(editor + 0x1cf5c, o);
     }
     H(0x1cf70) = 0x10;
     H(0x1cf72) = 0x54;
@@ -548,7 +549,7 @@ extern "C" void ov018_021e2770_usa_Function(u8 *editor)
     for (i = 0; i < 10; i++) {
         u8 *o = editor + 0x1f4fc + i * 0x170;
         INIT(o);
-        AttachChildToVector_02010eb0(editor + 0x1f424, o);
+        AddDisplayChild(editor + 0x1f424, o);
     }
     SetControlVisibility(editor + 0x1f424, 0);
 
@@ -558,7 +559,7 @@ extern "C" void ov018_021e2770_usa_Function(u8 *editor)
         H(i * 0x170 + 0x1bb50) = 0;
         H(i * 0x170 + 0x1bb52) = (s16)(0x48 - i * 11);
         SetSpriteAnimationIndex(o + 0xc8, (s32)(s16)(i + 0x53));
-        AttachChildToVector_02010eb0(editor + 0x1ba64, o);
+        AddDisplayChild(editor + 0x1ba64, o);
     }
     H(0x1ba78) = 0x10;
     H(0x1ba7a) = 0x54;
@@ -595,7 +596,7 @@ extern "C" void ov018_021e2770_usa_Function(u8 *editor)
             o[0xdf] |= 1;
             if (j == 1)
                 *(u16 *)(o + 0x164) |= 0xc00;
-            AttachChildToVector_02010eb0(editor + 0x1ab2c, o);
+            AddDisplayChild(editor + 0x1ab2c, o);
         }
     }
 
@@ -613,9 +614,9 @@ extern "C" void ov018_021e2770_usa_Function(u8 *editor)
     H(0x2be8c) = 1;
     InitCanvasSurface(editor + 0x2be78, 0x18, 0x13);
     FillCanvas(editor + 0x2be78, 0);
-    InitPreviewDescriptor(editor + 0x2be6c, editor + 0x2be78, 0x17, 2);
-    DrawTileGraphicToLayers(editor + 0x2be6c, 3, 1, 0, 1, 0, 0);
-    SetupSpriteTileOffset(editor + 0x2be6c);
+    SetTileLayer(editor + 0x2be6c, editor + 0x2be78, 0x17, 2);
+    MapTileLayerToBg(editor + 0x2be6c, 3, 1, 0, 1, 0, 0);
+    UploadTileLayer(editor + 0x2be6c);
     InitializePromptTextLayers(editor, GetMessageString(gMessageBank, 0x13006e), 1, 1);
     if (gEditLock != 3) {
         SetPromptTextImmediate(editor, GetMessageString(gMessageBank, 0x13006b));
@@ -624,7 +625,7 @@ extern "C" void ov018_021e2770_usa_Function(u8 *editor)
         HideElementAtD4C(editor);
         InitSceneSubobjectD4C(editor);
         SetControlVisibility(editor + 0xacd4, 0);
-        SetAnimationActive(editor + 0xae44, 0);
+        SetMotionReverse(editor + 0xae44, 0);
         SeekControlAnimationToEnd(editor + 0xae44);
     }
     if (IsEditedPatternLocked(editor) != 0) {
@@ -651,36 +652,36 @@ extern "C" void ov018_021e2770_usa_Function(u8 *editor)
     }
     InitMicSampler(editor + 0x2bf78);
 
-    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x529c);
-    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x5d84);
-    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x613c);
-    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x21c0c);
-    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x25ec);
-    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x2ca4);
-    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x3074);
-    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x174e4);
-    AttachChildToVector_02010eb0(editor + 0x38, editor + 0xafb4);
-    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x4a94);
-    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x21cd4);
-    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x1ba64);
-    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x1cf5c);
-    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x1f424);
-    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x21d9c);
-    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x19c);
-    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x43fc);
-    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x234b4);
-    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x2035c);
-    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x20fb4);
-    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x2cfb4);
-    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x1a3bc);
-    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x1a774);
-    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x1ab2c);
-    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x2207c);
-    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x23000);
-    AttachChildToVector_02010eb0(editor + 0x38, editor + 0xedc);
-    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x22c10);
-    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x22b34);
-    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x23170);
+    AddDisplayChild(editor + 0x38, editor + 0x529c);
+    AddDisplayChild(editor + 0x38, editor + 0x5d84);
+    AddDisplayChild(editor + 0x38, editor + 0x613c);
+    AddDisplayChild(editor + 0x38, editor + 0x21c0c);
+    AddDisplayChild(editor + 0x38, editor + 0x25ec);
+    AddDisplayChild(editor + 0x38, editor + 0x2ca4);
+    AddDisplayChild(editor + 0x38, editor + 0x3074);
+    AddDisplayChild(editor + 0x38, editor + 0x174e4);
+    AddDisplayChild(editor + 0x38, editor + 0xafb4);
+    AddDisplayChild(editor + 0x38, editor + 0x4a94);
+    AddDisplayChild(editor + 0x38, editor + 0x21cd4);
+    AddDisplayChild(editor + 0x38, editor + 0x1ba64);
+    AddDisplayChild(editor + 0x38, editor + 0x1cf5c);
+    AddDisplayChild(editor + 0x38, editor + 0x1f424);
+    AddDisplayChild(editor + 0x38, editor + 0x21d9c);
+    AddDisplayChild(editor + 0x38, editor + 0x19c);
+    AddDisplayChild(editor + 0x38, editor + 0x43fc);
+    AddDisplayChild(editor + 0x38, editor + 0x234b4);
+    AddDisplayChild(editor + 0x38, editor + 0x2035c);
+    AddDisplayChild(editor + 0x38, editor + 0x20fb4);
+    AddDisplayChild(editor + 0x38, editor + 0x2cfb4);
+    AddDisplayChild(editor + 0x38, editor + 0x1a3bc);
+    AddDisplayChild(editor + 0x38, editor + 0x1a774);
+    AddDisplayChild(editor + 0x38, editor + 0x1ab2c);
+    AddDisplayChild(editor + 0x38, editor + 0x2207c);
+    AddDisplayChild(editor + 0x38, editor + 0x23000);
+    AddDisplayChild(editor + 0x38, editor + 0xedc);
+    AddDisplayChild(editor + 0x38, editor + 0x22c10);
+    AddDisplayChild(editor + 0x38, editor + 0x22b34);
+    AddDisplayChild(editor + 0x38, editor + 0x23170);
 
     if (CheckScriptSceneReady(editor + 0x23170) != 0) {
         u8 *o = editor + 0x23000;
@@ -730,8 +731,8 @@ extern "C" void ov018_021e2770_usa_Function(u8 *editor)
         *(s32 *)(q + 0x23c) = 3;
         *(s32 *)(q + 0x240) = 2;
     }
-    SelectNodeEntry(editor + 0x25ec, 0);
-    SelectNodeEntry(editor + 0x2ca4, 0);
+    SelectRadioButton(editor + 0x25ec, 0);
+    SelectRadioButton(editor + 0x2ca4, 0);
     W(0x2b720) = gMusicEditPatternIndex;
     W(0x2b724) = gMusicEditTrack;
     CopySoundTrackIcon(editor + 0x234b4, editor + 0x359c);
@@ -752,8 +753,8 @@ extern "C" void ov018_021e2770_usa_Function(u8 *editor)
     UpdateNoteSelectionHighlight_021eaf3c(editor);
     HideScoreControlsWhileBusy(editor);
     UpdateTrackIndicatorSprite(editor);
-    ShowControlWithParams(editor + 0x22b34, 1, 0x10, 1, 1);
+    StartDisplayFade(editor + 0x22b34, 1, 0x10, 1, 1);
     W(0x22be8) = gNoCallback[0];
     W(0x22bec) = gNoCallback[1];
-    CheckFileExistsWhenIdle(target_020ca010, 0x1d);
+    CheckFileExistsWhenIdle(gSound, 0x1d);
 }

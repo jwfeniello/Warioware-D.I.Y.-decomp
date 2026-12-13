@@ -2,10 +2,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReleaseSoundEditorResources_021e47a4 ov018_021e47a4_usa_embedded_dispatch
 #define FreeHeapLocked target_0200274c
+#define gLid target_021a2b3c
 #define ReleaseTileBuffer target_02008dec
 #define gMessageBank target_021a2760
 #define gKeyInput target_020c975c
-#define FreeResourceSlot target_0200c390
+#define FreeMessageBank target_0200c390
 #define SetDefaultParams target_02004f4c
 #define OpenFileOrPanic target_02018384
 #define DestroySceneWidgetResources target_02035ad4
@@ -15,13 +16,13 @@ typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
 
-extern u8 target_021a2b3c[];
+extern u8 gLid[];
 extern s32 gMessageBank;
 extern u8 gKeyInput[];
 extern "C" void FreeHeapLocked(int);
 extern "C" void SetDefaultParams(u8 *);
 extern "C" void ReleaseTileBuffer(MusicImage *);
-extern "C" void FreeResourceSlot(s32 *, s32);
+extern "C" void FreeMessageBank(s32 *, s32);
 extern "C" void OpenFileOrPanic(u8 *);
 extern "C" void DestroySceneWidgetResources(void);
 
@@ -31,7 +32,7 @@ struct SceneBase38 { virtual int method0(); virtual int method1(); virtual int m
 /* Frees the note editor's resources: the scene widgets, the tile buffers of
  * images[0]-[2], the base object at 0x38 (virtual function 9), the four
  * heap blocks, the mic input file and message banks 0x12 and 0x13; resets
- * gKeyInput and clears bit 5 of byte 5 of target_021a2b3c. */
+ * gKeyInput and clears bit 5 of byte 5 of gLid. */
 extern "C" void ReleaseSoundEditorResources_021e47a4(NoteEditor *editor) {
     DestroySceneWidgetResources();
     ReleaseTileBuffer(&editor->images[0]);
@@ -56,7 +57,7 @@ extern "C" void ReleaseSoundEditorResources_021e47a4(NoteEditor *editor) {
     }
     SetDefaultParams(gKeyInput);
     OpenFileOrPanic(editor->micInput);
-    FreeResourceSlot(&gMessageBank, 0x12);
-    FreeResourceSlot(&gMessageBank, 0x13);
-    target_021a2b3c[5] = (u8) (target_021a2b3c[5] & ~0x20);
+    FreeMessageBank(&gMessageBank, 0x12);
+    FreeMessageBank(&gMessageBank, 0x13);
+    gLid[5] = (u8) (gLid[5] & ~0x20);
 }

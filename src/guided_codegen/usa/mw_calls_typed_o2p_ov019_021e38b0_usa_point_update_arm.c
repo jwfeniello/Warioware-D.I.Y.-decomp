@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HandleEditorHideControlsButton ov019_021e38b0_usa_point_update
-#define SetAnimationActive target_0200ee2c_a2
+#define SetMotionReverse target_0200ee2c_a2
 #define SetControlVisibility target_0200ea20_a2
 #define gScreens target_020c94f4
 #define FillTilemapRange target_02008e20_a2
@@ -25,7 +25,7 @@ extern u8 target_021a0b0c[];
 extern EditorCallback target_0220b5e0[];   /* the editor's member callbacks */
 extern void FillTilemapRange(void *, u16);
 extern void SetControlVisibility(void *, s32);
-extern void SetAnimationActive(void *, s32);
+extern void SetMotionReverse(void *, s32);
 extern void MoveWidgetToAbsolutePositionAlt(void *, s16, s32, u16, u8);
 extern void SetEntryAnimation(void *, s32, s32);
 extern void ActivateButtonAndPlaySound(s32, void *, u8, s32, s32);
@@ -57,14 +57,14 @@ void HandleEditorHideControlsButton(MicrogameEditor *editor, void *button)
       point.y = target_0220b5e0[134].words[1] - 0x70;
       *(struct Point *)&editor->rulePanel.onFinish = point;
   }
-  SetAnimationActive(&editor->controls2AC8[0],0);
-  SetAnimationActive(&editor->controls2AC8[1],0);
-  SetAnimationActive(&editor->controls2AC8[5],0);
-  SetAnimationActive(&editor->controls2AC8[23],0);
-  SetAnimationActive(&editor->controls2AC8[24],0);
-  SetAnimationActive(&editor->controls2AC8[25],0);
-  SetAnimationActive(&editor->panel55E8,0);
-  SetAnimationActive(&editor->panel63B0,0);
+  SetMotionReverse(&editor->controls2AC8[0],0);
+  SetMotionReverse(&editor->controls2AC8[1],0);
+  SetMotionReverse(&editor->controls2AC8[5],0);
+  SetMotionReverse(&editor->controls2AC8[23],0);
+  SetMotionReverse(&editor->controls2AC8[24],0);
+  SetMotionReverse(&editor->controls2AC8[25],0);
+  SetMotionReverse(&editor->panel55E8,0);
+  SetMotionReverse(&editor->panel63B0,0);
   SetEntryAnimation(&editor->controls2AC8[2],0,0);
   SetControlVisibility(&editor->controls2AC8[26],0);
   SetControlVisibility(&editor->controls2AC8[27],0);

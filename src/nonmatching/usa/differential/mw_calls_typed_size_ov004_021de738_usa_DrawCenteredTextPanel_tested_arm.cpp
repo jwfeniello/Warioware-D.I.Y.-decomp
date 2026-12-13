@@ -12,7 +12,7 @@
 #define NNSi_G2dFontGetTextWidth target_0208a1cc
 #define NNSi_G2dFontGetTextHeight target_0208a158
 #define DrawOrientedTaggedText target_0200bf04
-#define HandleResourceChunk1A target_0200b8a0
+#define HandleTextColorModeTag target_0200b8a0
 /* NAMES END */
 #include "src/guided_codegen/usa/overlay4_label_canvas.h"
 extern "C" {int GetTextMaxLineWidth(void*,int,const char*),CountTextLines(void*,int,const char*);void QueueCanvasToVramDmaCopy(u8*,int,int,int,int);}
@@ -26,4 +26,4 @@ NNS_G2dCharCanvasInitForBG(&chars,*(u8**)(scene+4+options.slot*40),width,height,
 int x,y;if(options.tagged){x=(width*8-GetTextMaxLineWidth(canvas.font,canvas.horizontalSpacing,text))/2;
 int lines=CountTextLines(canvas.font,canvas.horizontalSpacing,text);y=(height*8-(lines*12+(lines-1)*options.lineSpacing))/2;}
 else{x=(width*8-NNSi_G2dFontGetTextWidth(canvas.font,canvas.horizontalSpacing,text))/2;y=(height*8-NNSi_G2dFontGetTextHeight(canvas.font,canvas.verticalSpacing,text))/2+1;}
-DrawOrientedTaggedText(&canvas,x,y,1,text,HandleResourceChunk1A,0);QueueCanvasToVramDmaCopy(scene+options.slot*40,bank,0,tile*32,width*height*32);}
+DrawOrientedTaggedText(&canvas,x,y,1,text,HandleTextColorModeTag,0);QueueCanvasToVramDmaCopy(scene+options.slot*40,bank,0,tile*32,width*height*32);}

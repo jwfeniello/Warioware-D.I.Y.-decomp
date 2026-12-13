@@ -1,10 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AnimateUndoButton ov018_021e6414_usa_AnimateInstrumentToggleButton
-#define StartWidgetMotion target_0200d78c
+#define PushMotionKeyframe target_0200d78c
 #define SumAnimFrameDurations target_0204f2b4
 #define GetArrayElement16 target_02088374
 #define PlaySoundEffect target_02005ba4
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define DynamicCast target_020b6384
 #define AnimatePromptTextFromTable target_02037cf8
 /* NAMES END */
@@ -28,8 +28,8 @@ extern "C" {
 extern Action target_02207820[];
 extern u8 target_020c0544[], target_020c0588[]; /* RTTI of the widget classes */
 MusicWidget *DynamicCast(void *, u8 *, u8 *, int);
-void PlaySoundEffect(MusicSound *, int), UpdateAnimationTimer(u8 *),
-    StartWidgetMotion(u8 *, int, int, int, int, int, int),
+void PlaySoundEffect(MusicSound *, int), ClearMotion(u8 *),
+    PushMotionKeyframe(u8 *, int, int, int, int, int, int),
     AnimatePromptTextFromTable(NoteEditor *, void *, int, int);
 u8 *GetArrayElement16(void *, int);
 int SumAnimFrameDurations(u8 *);
@@ -62,9 +62,9 @@ extern "C" void AnimateUndoButton(NoteEditor *editor,
     u16 firstFrameCount =
         SumAnimFrameDurations(GetArrayElement16(editor->textureFile, ANIM_PRESS));
     button->motionFlags &= ~1;
-    UpdateAnimationTimer(button->motion);
-    StartWidgetMotion(button->motion, 0, ANIM_PRESS, 0, 0, 0, 1);
-    StartWidgetMotion(button->motion, (u16)firstFrameCount, ANIM_PRESS_END, 0, 0, 0, 9);
+    ClearMotion(button->motion);
+    PushMotionKeyframe(button->motion, 0, ANIM_PRESS, 0, 0, 0, 1);
+    PushMotionKeyframe(button->motion, (u16)firstFrameCount, ANIM_PRESS_END, 0, 0, 0, 9);
     *(Binding *)&button->callbackA4 = static_cast<Binding>(target_02207820[34]);
     AnimatePromptTextFromTable(editor, control, 0, 0);
   } else if (!editor->undone) {
@@ -75,10 +75,10 @@ extern "C" void AnimateUndoButton(NoteEditor *editor,
         firstDuration +
         SumAnimFrameDurations(GetArrayElement16(editor->textureFile, ANIM_ON_END));
     button->motionFlags &= ~1;
-    UpdateAnimationTimer(button->motion);
-    StartWidgetMotion(button->motion, 0, ANIM_ON, 0, 0, 0, 1);
-    StartWidgetMotion(button->motion, (u16)firstDuration, ANIM_ON_END, 0, 0, 0, 9);
-    StartWidgetMotion(button->motion, (u16)totalDuration, -1, 0, 0, 0, 9);
+    ClearMotion(button->motion);
+    PushMotionKeyframe(button->motion, 0, ANIM_ON, 0, 0, 0, 1);
+    PushMotionKeyframe(button->motion, (u16)firstDuration, ANIM_ON_END, 0, 0, 0, 9);
+    PushMotionKeyframe(button->motion, (u16)totalDuration, -1, 0, 0, 0, 9);
     *(Binding *)&button->callbackA4 = static_cast<Binding>(target_02207820[33]);
     PlaySoundEffect(&editor->soundEffects, 17);
   } else {
@@ -89,10 +89,10 @@ extern "C" void AnimateUndoButton(NoteEditor *editor,
         firstFrameCount +
         SumAnimFrameDurations(GetArrayElement16(editor->textureFile, ANIM_OFF_END));
     button->motionFlags &= ~1;
-    UpdateAnimationTimer(button->motion);
-    StartWidgetMotion(button->motion, 0, ANIM_OFF, 0, 0, 0, 1);
-    StartWidgetMotion(button->motion, (u16)firstFrameCount, ANIM_OFF_END, 0, 0, 0, 9);
-    StartWidgetMotion(button->motion, (u16)endFrame, -1, 0, 0, 0, 9);
+    ClearMotion(button->motion);
+    PushMotionKeyframe(button->motion, 0, ANIM_OFF, 0, 0, 0, 1);
+    PushMotionKeyframe(button->motion, (u16)firstFrameCount, ANIM_OFF_END, 0, 0, 0, 9);
+    PushMotionKeyframe(button->motion, (u16)endFrame, -1, 0, 0, 0, 9);
     *(Binding *)&button->callbackA4 = static_cast<Binding>(target_02207820[32]);
     PlaySoundEffect(&editor->soundEffects, 18);
   }

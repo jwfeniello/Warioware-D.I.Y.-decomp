@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CopyObjectAnimation main_0202f5e8_usa_Function
 #define CopyNameWithAlternateSuffix target_02031a70
-#define GetTiledPixelAddress_0200811c target_0200811c
+#define Get4bppTiledPixelAddress target_0200811c
 #define GetObjectSize target_02030fec
 #define MemCopy32 target_020955c4
 #define AppendAnimationFrame target_0202eed8
@@ -26,7 +26,7 @@ void SetAnimationSlotByte(u8 *, int, int);
 // value retail leaves there is passed too.
 void MemCopy32(u8 *, u8 *, unsigned int, int);
 int AppendAnimationFrame(u8 *, int, int);
-u8 *GetTiledPixelAddress_0200811c(u8 *, int, int, int);
+u8 *Get4bppTiledPixelAddress(u8 *, int, int, int);
 }
 
 // Slots: 15 groups of 0x88 bytes at 0xb104; each group holds 4 entries of
@@ -101,10 +101,10 @@ extern "C" int CopyObjectAnimation(u8 *s, int a, int b, int c, int d,
             break;
           int pix;
           if (sx & 1)
-            pix = (u8)(*GetTiledPixelAddress_0200811c(srcTile, sx, sy, srcStride) >> 4);
+            pix = (u8)(*Get4bppTiledPixelAddress(srcTile, sx, sy, srcStride) >> 4);
           else
-            pix = *GetTiledPixelAddress_0200811c(srcTile, sx, sy, srcStride) & 0xf;
-          u8 *p = GetTiledPixelAddress_0200811c(dstTile, x, y, dstStride);
+            pix = *Get4bppTiledPixelAddress(srcTile, sx, sy, srcStride) & 0xf;
+          u8 *p = Get4bppTiledPixelAddress(dstTile, x, y, dstStride);
           if (x & 1)
             *p = (*p & 0xf) | (pix << 4);
           else

@@ -3,13 +3,13 @@
 #define DeletingDestructMicrogameEditorScene_021df938 ov019_021df938_usa_global_method
 #define DestructWidget_02012898 target_02012898
 #define DestroyArray target_020b6020
-#define DestructWidgetList_02012908 target_02012908
+#define DestructDisplayContainer target_02012908
 #define DestructTilemap target_02008c44
 #define DestructImageBuffer target_01ff81fc
 #define DestructWidgetParts_0203237c target_0203237c
 #define DestroySoundHandle target_02005b70
 #define FreeHeapLocked target_0200274c
-#define FreeImageBufferB target_02012b0c
+#define DestructBitmapData target_02012b0c
 #define DestroyMemberAt20 target_0200cd04
 #define DestructMicrogameDisplay target_02033344
 #define OperatorDelete_02002878 target_02002878
@@ -28,8 +28,8 @@ typedef s32 M2C_UNK;
 /* target_0200794c destroys a palette and target_01ff9ca0 the
  * runtime here (proposed DestructPaletteResource, DestructMicrogameRuntime). */
 extern "C" M2C_UNK ** target_0200794c(...);
-extern "C" M2C_UNK ** DestructWidgetList_02012908(...);
-extern "C" M2C_UNK ** FreeImageBufferB(...);
+extern "C" M2C_UNK ** DestructDisplayContainer(...);
+extern "C" M2C_UNK ** DestructBitmapData(...);
 extern "C" M2C_UNK ** DestroySceneObject(...);
 extern "C" M2C_UNK ** DestructTextPanel(...);
 extern "C" s32 target_01ff9ca0(...);
@@ -91,104 +91,104 @@ extern "C" MicrogameEditor *DeletingDestructMicrogameEditorScene_021df938(Microg
   DestructMicrogameDisplay(&editor->ruleDisplay);
   DestructMicrogameDisplay(&editor->stageDisplay);
   target_01ff9ca0(&editor->runtime);
-  FreeImageBufferB(editor->canvas2B8F8);
-  FreeImageBufferB(editor->canvas2B878);
+  DestructBitmapData(editor->canvas2B8F8);
+  DestructBitmapData(editor->canvas2B878);
   DestructTextPanel(editor->promptSprite);
   DestructWidget_02012898(&editor->control2B2B4);
   DestroySoundHandle(&editor->listControl[0xC0]);
   DestroyMemberAt20(&editor->listControl[0x24]);
   DestroySceneObject(editor->textWidget);
   DestroyArray(editor->controls27468, 40, sizeof(EditorControl), DestructWidget_02012898);
-  DestructWidgetList_02012908(&editor->panel27390);
+  DestructDisplayContainer(&editor->panel27390);
   DestroyArray(editor->controls25E00, EDITOR_OBJECTS, sizeof(EditorControl), DestructWidget_02012898);
   DestroyArray(editor->controls24870, EDITOR_OBJECTS, sizeof(EditorControl), DestructWidget_02012898);
   DestroyArray(editor->controls232E0, EDITOR_OBJECTS, sizeof(EditorControl), DestructWidget_02012898);
   DestroyArray(editor->controls23000, 2, sizeof(EditorControl), DestructWidget_02012898);
-  DestructWidgetList_02012908(&editor->panel22F28);
+  DestructDisplayContainer(&editor->panel22F28);
   DestroyArray(&editor->control22DB8, 1, sizeof(EditorControl), DestructWidget_02012898);
   DestroyArray(editor->controls21828, EDITOR_OBJECTS, sizeof(EditorControl), DestructWidget_02012898);
-  DestructWidgetList_02012908(&editor->panel21750);
-  DestructWidgetList_02012908(&editor->panel21678);
-  DestructWidgetList_02012908(&editor->confirmPanel);
+  DestructDisplayContainer(&editor->panel21750);
+  DestructDisplayContainer(&editor->panel21678);
+  DestructDisplayContainer(&editor->confirmPanel);
   DestroyArray(editor->confirmRowMarkers, 2, sizeof(EditorControl), DestructWidget_02012898);
   DestroyArray(editor->speedButtons, 6, sizeof(EditorControl), DestructWidget_02012898);
-  DestructWidgetList_02012908(&editor->speedPanel);
+  DestructDisplayContainer(&editor->speedPanel);
   DestroyArray(editor->directionButtons, 11, sizeof(EditorControl), DestructWidget_02012898);
   DestructWidgetParts_0203237c(&editor->sprite1F860);
-  DestructWidgetList_02012908(&editor->directionPanel);
+  DestructDisplayContainer(&editor->directionPanel);
   DestroyArray(&editor->areaControl, 1, sizeof(EditorControl), DestructWidget_02012898);
-  DestructWidgetList_02012908(&editor->areaPanel);
+  DestructDisplayContainer(&editor->areaPanel);
   DestructWidgetParts_0203237c(&editor->referenceSprite);
   DestructWidgetParts_0203237c(&editor->positionSprite);
   DestroyArray(editor->positionControls, 3, sizeof(EditorControl), DestructWidget_02012898);
-  DestructWidgetList_02012908(&editor->positionPanel);
+  DestructDisplayContainer(&editor->positionPanel);
   DestroyArray(editor->rangeEndCounterControls, 5, sizeof(EditorControl), DestructWidget_02012898);
-  DestructWidgetList_02012908(&editor->rangeEndCounter);
+  DestructDisplayContainer(&editor->rangeEndCounter);
   DestroyArray(editor->rangeStartCounterControls, 5, sizeof(EditorControl), DestructWidget_02012898);
-  DestructWidgetList_02012908(&editor->rangeStartCounter);
+  DestructDisplayContainer(&editor->rangeStartCounter);
   DestroyArray(editor->timeRangeControls, 6, sizeof(EditorControl), DestructWidget_02012898);
-  DestructWidgetList_02012908(&editor->timeRangePanel);
+  DestructDisplayContainer(&editor->timeRangePanel);
   DestroyArray(editor->timeCounterControls, 5, sizeof(EditorControl), DestructWidget_02012898);
-  DestructWidgetList_02012908(&editor->timeCounter);
+  DestructDisplayContainer(&editor->timeCounter);
   DestroyArray(editor->timeControls, 5, sizeof(EditorControl), DestructWidget_02012898);
-  DestructWidgetList_02012908(&editor->timePanel);
+  DestructDisplayContainer(&editor->timePanel);
   DestroyArray(editor->artPlaybackButtons, 10, sizeof(EditorControl), DestructWidget_02012898);
-  DestructWidgetList_02012908(&editor->artPlaybackPanel);
+  DestructDisplayContainer(&editor->artPlaybackPanel);
   DestroyArray(editor->artButtons, 33, sizeof(EditorControl), DestructWidget_02012898);
   DestroyArray(editor->artSlotPreviews, 4, sizeof(EditorSprite), DestructWidgetParts_0203237c);
-  DestructWidgetList_02012908(&editor->artPanel);
+  DestructDisplayContainer(&editor->artPanel);
   DestroyArray(editor->rowButtons, 5, sizeof(EditorControl), DestructWidget_02012898);
-  DestructWidgetList_02012908(&editor->rowPanel);
+  DestructDisplayContainer(&editor->rowPanel);
   DestroyArray(editor->optionButtons, 11, sizeof(EditorControl), DestructWidget_02012898);
-  DestructWidgetList_02012908(&editor->optionPanel);
+  DestructDisplayContainer(&editor->optionPanel);
   DestroyArray(editor->ruleItemButtons, 13, sizeof(EditorControl), DestructWidget_02012898);
-  DestructWidgetList_02012908(&editor->ruleItemPanel);
+  DestructDisplayContainer(&editor->ruleItemPanel);
   DestroyArray(editor->ruleButtons, 8, sizeof(EditorControl), DestructWidget_02012898);
-  DestructWidgetList_02012908(&editor->rulePanel);
+  DestructDisplayContainer(&editor->rulePanel);
   DestroyArray(editor->listControlsB, 22, sizeof(EditorControl), DestructWidget_02012898);
-  DestructWidgetList_02012908(&editor->listPanelB);
+  DestructDisplayContainer(&editor->listPanelB);
   DestroyArray(editor->listControlsA, 7, sizeof(EditorControl), DestructWidget_02012898);
-  DestructWidgetList_02012908(&editor->listPanelA);
+  DestructDisplayContainer(&editor->listPanelA);
   DestroyArray(&editor->control11B10, 1, sizeof(EditorControl), DestructWidget_02012898);
-  DestructWidgetList_02012908(&editor->panel11A38);
+  DestructDisplayContainer(&editor->panel11A38);
   DestroyArray(&editor->control118C8, 1, sizeof(EditorControl), DestructWidget_02012898);
-  DestructWidgetList_02012908(&editor->panel117F0);
+  DestructDisplayContainer(&editor->panel117F0);
   DestroyArray(editor->exampleControls, 5, sizeof(EditorControl), DestructWidget_02012898);
-  DestructWidgetList_02012908(&editor->examplePanel);
+  DestructDisplayContainer(&editor->examplePanel);
   DestructWidgetParts_0203237c(&editor->sprite10ED0);
   DestroyArray(editor->controlsFF00, 11, sizeof(EditorControl), DestructWidget_02012898);
-  DestructWidgetList_02012908(&editor->panelFE28);
+  DestructDisplayContainer(&editor->panelFE28);
   DestructWidgetParts_0203237c(&editor->spriteFD10);
   DestroyArray(editor->controlsF8C0, 3, sizeof(EditorControl), DestructWidget_02012898);
-  DestructWidgetList_02012908(&editor->panelF7E8);
+  DestructDisplayContainer(&editor->panelF7E8);
   DestructWidgetParts_0203237c(&editor->spriteF6D0);
   DestructWidgetParts_0203237c(&editor->spriteF5B8);
   DestroyArray(&editor->controlF448, 1, sizeof(EditorControl), DestructWidget_02012898);
-  DestructWidgetList_02012908(&editor->panelF370);
+  DestructDisplayContainer(&editor->panelF370);
   DestroyArray(editor->controlsEDB0, 4, sizeof(EditorControl), DestructWidget_02012898);
-  DestructWidgetList_02012908(&editor->panelECD8);
-  DestructWidgetList_02012908(&editor->previewPanel);
+  DestructDisplayContainer(&editor->panelECD8);
+  DestructDisplayContainer(&editor->previewPanel);
   DestructWidgetParts_0203237c(&editor->artPreview);
   DestroyArray(editor->objectInfoControls, 12, sizeof(EditorControl), DestructWidget_02012898);
-  DestructWidgetList_02012908(&editor->objectInfoPanel);
+  DestructDisplayContainer(&editor->objectInfoPanel);
   DestroyArray(editor->objectButtons, 32, sizeof(EditorControl), DestructWidget_02012898);
-  DestructWidgetList_02012908(&editor->objectPanel);
+  DestructDisplayContainer(&editor->objectPanel);
   DestroyArray(editor->controls9468, EDITOR_OBJECTS, sizeof(EditorControl), DestructWidget_02012898);
   DestroyArray(editor->controls7ED8, EDITOR_OBJECTS, sizeof(EditorControl), DestructWidget_02012898);
   DestructWidget_02012898(&editor->control7D68);
   DestroySoundHandle(&editor->widget7CA0[0xC0]);
   DestroyMemberAt20(&editor->widget7CA0[0x24]);
-  DestructWidgetList_02012908(&editor->firstTabPanel);
+  DestructDisplayContainer(&editor->firstTabPanel);
   DestroyArray(editor->controls78E8, 2, sizeof(EditorControl), DestructWidget_02012898);
-  DestructWidgetList_02012908(&editor->panel7810);
+  DestructDisplayContainer(&editor->panel7810);
   DestroyArray(editor->topBarButtons, 6, sizeof(EditorControl), DestructWidget_02012898);
-  DestructWidgetList_02012908(&editor->topBar);
+  DestructDisplayContainer(&editor->topBar);
   DestroyArray(editor->controls6488, 7, sizeof(EditorControl), DestructWidget_02012898);
-  DestructWidgetList_02012908(&editor->panel63B0);
+  DestructDisplayContainer(&editor->panel63B0);
   DestroyArray(editor->controls56C0, 9, sizeof(EditorControl), DestructWidget_02012898);
-  DestructWidgetList_02012908(&editor->panel55E8);
+  DestructDisplayContainer(&editor->panel55E8);
   DestroyArray(editor->controls2AC8, 30, sizeof(EditorControl), DestructWidget_02012898);
-  DestructWidgetList_02012908(&editor->panel29F0);
+  DestructDisplayContainer(&editor->panel29F0);
   DestroySoundHandle(editor->sound29E8);
   DestroySoundHandle(editor->sound29E0);
   DestroySoundHandle(editor->soundEffects);

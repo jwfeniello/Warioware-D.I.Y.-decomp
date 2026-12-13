@@ -1,15 +1,15 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define GetChannelBuffer main_0201eb90_usa_m2c_sweep_sp2p4_byte
+#define GetMpConfig main_0201eb90_usa_m2c_sweep_sp2p4_byte
 #define ResetChannelBuffers main_0201f6f8_usa_m2c_sweep_sp2p4_natural
-#define MemCopyWrapper target_0201856c
+#define MpAssertFailed target_0201856c
 #define ResetChannelPacketState target_0201e9c0
 #define ResetChannelState target_0201eb10
-#define RequestChannelState target_0201ef74
+#define RaiseMpError target_0201ef74
 #define MemCopyAsm target_020956d8
-#define SendWirelessTouchCommand target_0201f3d4
-#define GetReceiveBufferSize target_0201d3ec
-#define GetSendBufferSize target_0201d454
+#define MeasureNextChannel target_0201f3d4
+#define GetMpParentPacketSize target_0201d3ec
+#define GetMpChildPacketSize target_0201d454
 #define WM_GetDispersionBeaconPeriod target_0209eb6c
 #define WM_GetNextTgid target_0209ede8
 /* NAMES END */
@@ -21,20 +21,20 @@ typedef unsigned char u8;
 typedef signed char s8;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
- MemCopyWrapper();
+ MpAssertFailed();
  ResetChannelPacketState();
  ResetChannelState();
- RequestChannelState();
+ RaiseMpError();
  MemCopyAsm();
-extern s32 SendWirelessTouchCommand();
-s16 GetReceiveBufferSize();
-s16 GetSendBufferSize();
+extern s32 MeasureNextChannel();
+s16 GetMpParentPacketSize();
+s16 GetMpChildPacketSize();
 s16 WM_GetDispersionBeaconPeriod();
 s16 WM_GetNextTgid();
 
-void * GetChannelBuffer(void *arg0) {
+void * GetMpConfig(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0xC) != 0) {
-        MemCopyWrapper(0x1A8F);
+        MpAssertFailed(0x1A8F);
     }
     return ((void *)arg0) + 0x20;
 }
@@ -58,16 +58,16 @@ s32 ResetChannelBuffers(void *arg0) {
     M2C_FIELD(temp_r4, s16 *, 0x14) = 0;
     M2C_FIELD(temp_r4, s16 *, 0x18) = WM_GetDispersionBeaconPeriod();
     M2C_FIELD(temp_r4, s16 *, 0x32) = 0;
-    M2C_FIELD(temp_r4, s16 *, 0x34) = GetReceiveBufferSize(M2C_FIELD(arg0, s32 *, 0x1750));
-    M2C_FIELD(temp_r4, s16 *, 0x36) = GetSendBufferSize(M2C_FIELD(arg0, s32 *, 0x1750));
+    M2C_FIELD(temp_r4, s16 *, 0x34) = GetMpParentPacketSize(M2C_FIELD(arg0, s32 *, 0x1750));
+    M2C_FIELD(temp_r4, s16 *, 0x36) = GetMpChildPacketSize(M2C_FIELD(arg0, s32 *, 0x1750));
     M2C_FIELD(arg0, s8 *, 0x17C9) = 0;
     M2C_FIELD(arg0, s16 *, 0x1B48) = 0x65;
     M2C_FIELD(arg0, s16 *, 0x1B4A) = 0;
-    if (SendWirelessTouchCommand(arg0, &sp0) == 0) {
+    if (MeasureNextChannel(arg0, &sp0) == 0) {
         if ((u32) sp0 > 0x10U) {
-            MemCopyWrapper(0x1ECC);
+            MpAssertFailed(0x1ECC);
         }
-        RequestChannelState(arg0, 5);
+        RaiseMpError(arg0, 5);
         return 2;
     }
     return 1;

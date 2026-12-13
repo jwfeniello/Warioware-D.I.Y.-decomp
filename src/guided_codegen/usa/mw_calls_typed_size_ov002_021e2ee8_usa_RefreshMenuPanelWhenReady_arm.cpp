@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RefreshMenuPanelWhenReady ov002_021e2ee8_usa_RefreshMenuPanelWhenReady
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define gSaveManager target_021a2d24
 #define gNoCallback target_020bfc00
 #define StartPreviewMusic target_021ec7e4
@@ -18,7 +18,7 @@ extern MemberCallbackRecord gNoCallback;
 extern u8 target_021a2b68;
 extern int gShopEntryMode;
 void StartPreviewMusic(ShopScene *), CopyRecordPreviewTiles(ShopCase *, u8 *),
-    SetAnimationActive(MenuSprite *, int);
+    SetMotionReverse(MenuSprite *, int);
 int IsSaveRecordMatch(Shelf *, int);
 }
 
@@ -43,10 +43,10 @@ extern "C" void RefreshMenuPanelWhenReady(ShopScene *scene,
   if (gShopKind == 0) {
     CopyRecordPreviewTiles(&scene->itemPanel, gSaveManager + 0x3000); /* workBuffers[0] */
     if (gShopEntryMode == 1)
-      SetAnimationActive(
+      SetMotionReverse(
           &scene->panelSprites[1],
           !IsSaveRecordMatch(&scene->shelf, scene->shelf.selected));
     else
-      SetAnimationActive(&scene->panelSprites[1], 1);
+      SetMotionReverse(&scene->panelSprites[1], 1);
   }
 }

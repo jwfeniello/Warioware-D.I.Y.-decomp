@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectTrackInstrument ov018_021defe8_usa_Function
-#define StartWidgetMotionDefault target_0200d75c
-#define UpdateAnimationTimer target_0200d814
+#define PushShownMotionKeyframe target_0200d75c
+#define ClearMotion target_0200d814
 #define StartAnimationSimple target_0200d730
 #define SetSpriteAnimationIndex target_0200aa2c
 #define PushAnimationKeyframe target_0200d7bc
@@ -22,8 +22,8 @@ void SetControlPositionAndRefresh(void *p, int x, int y);
 void SetControlVisibility(void *p, int on);
 void SetSpriteAnimationIndex(void *p, s16 v);
 void CopySoundTrackIcon(void *self, void *p);
-void UpdateAnimationTimer(void *p);
-void StartWidgetMotionDefault(void *p, int a, int b, int c, int d, int e);
+void ClearMotion(void *p);
+void PushShownMotionKeyframe(void *p, int a, int b, int c, int d, int e);
 void PushAnimationKeyframe(void *p, int a, int b, int c, int d, int e, int f, int g);
 void StartAnimationSimple(void *p, int a, int b);
 void UploadDrumPreviewTiles(void *self);
@@ -97,23 +97,23 @@ extern "C" void SelectTrackInstrument(MusicInstrumentPicker *picker, MusicWidget
     SetSpriteAnimationIndex(b->image, animationA);
     CopySoundTrackIcon(picker, b);
 
-    UpdateAnimationTimer(a->motion);
-    StartWidgetMotionDefault(a->motion, 0, -1, 0, 0, 0);
-    StartWidgetMotionDefault(a->motion, 0x13, -1, 0, 3, 0);
-    StartWidgetMotionDefault(a->motion, 0x16, -1, 5, 0, 1);
-    StartWidgetMotionDefault(a->motion, 0x18, -1, 0xf, 0, 0);
-    StartWidgetMotionDefault(a->motion, 0x19, -1, 0xe0, 0, 0);
+    ClearMotion(a->motion);
+    PushShownMotionKeyframe(a->motion, 0, -1, 0, 0, 0);
+    PushShownMotionKeyframe(a->motion, 0x13, -1, 0, 3, 0);
+    PushShownMotionKeyframe(a->motion, 0x16, -1, 5, 0, 1);
+    PushShownMotionKeyframe(a->motion, 0x18, -1, 0xf, 0, 0);
+    PushShownMotionKeyframe(a->motion, 0x19, -1, 0xe0, 0, 0);
     PushAnimationKeyframe(a->motion, 0x1b, -1, 0xad, 0, 1, 1, 0x4e);
-    StartWidgetMotionDefault(a->motion, 0x23, -1, 0xe0, 0, 0);
+    PushShownMotionKeyframe(a->motion, 0x23, -1, 0xe0, 0, 0);
     ((WidgetObject *)a)->f3(0x1000);
 
-    UpdateAnimationTimer(b->motion);
-    StartWidgetMotionDefault(b->motion, 0, -1, 0, 0, 4);
+    ClearMotion(b->motion);
+    PushShownMotionKeyframe(b->motion, 0, -1, 0, 0, 4);
     PushAnimationKeyframe(b->motion, 1, -1, 0, 0, 4, 1, 0x4c);
-    StartWidgetMotionDefault(b->motion, 8, -1, -0x17, 0, 0);
-    StartWidgetMotionDefault(b->motion, 0xc, -1, -0x17, 0, 2);
+    PushShownMotionKeyframe(b->motion, 8, -1, -0x17, 0, 0);
+    PushShownMotionKeyframe(b->motion, 0xc, -1, -0x17, 0, 2);
     PushAnimationKeyframe(b->motion, 0x14, -1, -0x17, 0x33, 0, 1, 0x4d);
-    StartWidgetMotionDefault(b->motion, 0x16, -1, -0x17, 0x30, 0);
+    PushShownMotionKeyframe(b->motion, 0x16, -1, -0x17, 0x30, 0);
 
     {
         s32 base;
@@ -122,7 +122,7 @@ extern "C" void SelectTrackInstrument(MusicInstrumentPicker *picker, MusicWidget
         SetSpriteAnimationIndex(c->image, (s16)(base + offset));
     }
 
-    UpdateAnimationTimer(d->motion);
+    ClearMotion(d->motion);
     StartAnimationSimple(d->motion, 0, -1);
     {
         s32 base;
@@ -131,7 +131,7 @@ extern "C" void SelectTrackInstrument(MusicInstrumentPicker *picker, MusicWidget
         StartAnimationSimple(d->motion, 0x11, (s16)(base + offset));
     }
 
-    UpdateAnimationTimer(e->motion);
+    ClearMotion(e->motion);
     StartAnimationSimple(e->motion, 0, -1);
     StartAnimationSimple(e->motion, 0x19, (s16)(d->animationOffset + 0x68));
 

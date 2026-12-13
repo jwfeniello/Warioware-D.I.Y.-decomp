@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectMakerImportObject ov012_021e4854_usa_ghidra_stack
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define UpdateMakerImportObjectButton target_021e9488
 #define PlaySoundEffect target_02005ba4
 #define MoveSpriteToObjectPos target_0200f144
@@ -14,7 +14,7 @@ typedef unsigned char u8;
 
 extern int gMakerObject;
 void PlaySoundEffect(void *sound, int effect);
-void SetAnimationActive(void *control, int active);
+void SetMotionReverse(void *control, int active);
 void MoveSpriteToObjectPos(void *sprite, void *target, int, int);
 void LoadObjectPreviewFrames(MicrogameMaker *scene);
 void LayoutMakerAnimationPreviews(MicrogameMaker *scene, int object, int);
@@ -36,8 +36,8 @@ void SelectMakerImportObject(MicrogameMaker *scene, MakerWidget *object)
   gMakerObject = (u32)object->id;
   LoadObjectPreviewFrames(scene);
   LayoutMakerAnimationPreviews(scene, gMakerObject, 0);
-  SetAnimationActive(&scene->objectNameList, 0);
-  SetAnimationActive(&scene->costList, 0);
+  SetMotionReverse(&scene->objectNameList, 0);
+  SetMotionReverse(&scene->costList, 0);
   UpdateMakerImportObjectButton(scene);
   return;
 }

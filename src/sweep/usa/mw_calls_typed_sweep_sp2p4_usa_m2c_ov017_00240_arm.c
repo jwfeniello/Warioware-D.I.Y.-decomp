@@ -2,18 +2,18 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructGraphicsEditorScene_021f669c ov017_021f669c_usa_m2c_sweep_sp2p4_byte
 #define ConstructArrayElements target_020b5f70
-#define ConstructWidgetList_02011758 target_02011758
+#define ConstructSpriteB target_02011758
 #define DestructWidget_02012898 target_02012898
 #define ConstructMenuControlBaseB target_0200feb4
 #define ConstructTilemap target_02008c18
 #define ConstructImageBuffer target_01ff81c4
 #define InitSoundHandle target_02005b54
-#define DestructWidgetList_02012908 target_02012908
+#define DestructDisplayContainer target_02012908
 #define ConstructSceneBase target_02035084
 #define DestructImageBuffer target_01ff81fc
-#define ConstructResourceHandle target_0200138c
-#define ConstructListControl target_02011f90
-#define InitWidgetArray target_0201683c
+#define ConstructTask target_0200138c
+#define ConstructDisplayFade target_02011f90
+#define InitTileLayer target_0201683c
 #define ConstructKeyboard target_0203a888
 #define ConstructMask target_02045d24
 #define ConstructEventProc target_02046ad8
@@ -31,15 +31,15 @@ typedef signed char s8;
  * differently. */
 int ConstructImageBuffer();
 int DestructImageBuffer();
-int ConstructResourceHandle();
+int ConstructTask();
 int InitSoundHandle();
 int ConstructTilemap();
 int ConstructMenuControlBaseB();
-int ConstructWidgetList_02011758();
-int ConstructListControl();
+int ConstructSpriteB();
+int ConstructDisplayFade();
 int DestructWidget_02012898();
-int DestructWidgetList_02012908();
-int InitWidgetArray();
+int DestructDisplayContainer();
+int InitTileLayer();
 int ConstructSceneBase();
 int ConstructKeyboard();
 int ConstructMask();
@@ -56,7 +56,7 @@ extern s32 gGraphicsSelectorObject; /* object whose animations the object screen
  * sound handles, widget lists each followed by their widgets, the text,
  * prompt and menu controls) and sets the initial state. */
 GraphicsObjectMenu *ConstructGraphicsEditorScene_021f669c(GraphicsObjectMenu *menu) {
-    ConstructResourceHandle(&menu->vtable1B230);
+    ConstructTask(&menu->vtable1B230);
     ConstructSceneBase(menu, target_02205888);
     menu->vtable = target_022059f8;
     menu->vtable1B230 = target_02205ac8;
@@ -74,48 +74,48 @@ GraphicsObjectMenu *ConstructGraphicsEditorScene_021f669c(GraphicsObjectMenu *me
     InitSoundHandle(&menu->soundEffects);
     InitSoundHandle(&menu->dragSound);
     ConstructMenuControlBaseB(&menu->menuList);
-    ConstructArrayElements(menu->menuButtons, 0xA, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructArrayElements(menu->menuButtons, 0xA, 0x170, ConstructSpriteB, DestructWidget_02012898);
     ConstructMenuControlBaseB(&menu->animationList);
-    ConstructArrayElements(menu->animationWidgets, 0x22, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructArrayElements(menu->animationWidgets, 0x22, 0x170, ConstructSpriteB, DestructWidget_02012898);
     ConstructMenuControlBaseB(&menu->objectList);
-    ConstructArrayElements(menu->objectWidgets, 0x10, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructArrayElements(menu->objectWidgets, 0x10, 0x170, ConstructSpriteB, DestructWidget_02012898);
     ConstructMenuControlBaseB(&menu->sizePickerList);
-    ConstructArrayElements(menu->sizePickerWidgets, 7, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructArrayElements(menu->sizePickerWidgets, 7, 0x170, ConstructSpriteB, DestructWidget_02012898);
     ConstructMenuControlBaseB(&menu->resizePanel);
-    ConstructArrayElements(menu->resizeWidgets, 3, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructArrayElements(menu->resizeWidgets, 3, 0x170, ConstructSpriteB, DestructWidget_02012898);
     ConstructMenuControlBaseB(&menu->slidePanel);
-    ConstructArrayElements(menu->slideWidgets, 6, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructArrayElements(menu->slideWidgets, 6, 0x170, ConstructSpriteB, DestructWidget_02012898);
     ConstructMenuControlBaseB(&menu->modeIconList);
-    ConstructArrayElements(&menu->modeIcon, 1, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructArrayElements(&menu->modeIcon, 1, 0x170, ConstructSpriteB, DestructWidget_02012898);
     ConstructMenuControlBaseB(&menu->sourceNameList);
-    ConstructArrayElements(menu->sourceNameWidgets, 2, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructArrayElements(menu->sourceNameWidgets, 2, 0x170, ConstructSpriteB, DestructWidget_02012898);
     ConstructMenuControlBaseB(&menu->framePanel);
-    ConstructArrayElements(menu->framePanelWidgets, 2, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructArrayElements(menu->framePanelWidgets, 2, 0x170, ConstructSpriteB, DestructWidget_02012898);
     ConstructMenuControlBaseB(&menu->costList);
-    ConstructArrayElements(menu->costWidgets, 4, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructArrayElements(menu->costWidgets, 4, 0x170, ConstructSpriteB, DestructWidget_02012898);
     ConstructMenuControlBaseB(&menu->digitList);
-    ConstructArrayElements(menu->digits, 4, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructArrayElements(menu->digits, 4, 0x170, ConstructSpriteB, DestructWidget_02012898);
     ConstructMenuControlBaseB(&menu->previewList);
-    ConstructArrayElements(menu->previewFrames, 4, 0xD8, ConstructMenuControlBaseB, DestructWidgetList_02012908);
-    ConstructArrayElements(menu->previewFrameSprites, 4, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructWidgetList_02011758(&menu->previewSizeIcon);
-    ConstructWidgetList_02011758(&menu->widgetBB18);
-    ConstructArrayElements(menu->previewFrameNumbers, 4, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructWidgetList_02011758(&menu->previewSpeedIcon);
+    ConstructArrayElements(menu->previewFrames, 4, 0xD8, ConstructMenuControlBaseB, DestructDisplayContainer);
+    ConstructArrayElements(menu->previewFrameSprites, 4, 0x170, ConstructSpriteB, DestructWidget_02012898);
+    ConstructSpriteB(&menu->previewSizeIcon);
+    ConstructSpriteB(&menu->widgetBB18);
+    ConstructArrayElements(menu->previewFrameNumbers, 4, 0x170, ConstructSpriteB, DestructWidget_02012898);
+    ConstructSpriteB(&menu->previewSpeedIcon);
     ConstructMenuControlBaseB(&menu->listC3B8);
-    ConstructArrayElements(menu->listsC490, 4, 0xD8, ConstructMenuControlBaseB, DestructWidgetList_02012908);
-    ConstructArrayElements(menu->widgetsC7F0, 4, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructArrayElements(menu->widgetsCDB0, 4, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructArrayElements(menu->animationPreviewSprites, 4, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructArrayElements(menu->frameMarks, 0x10, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructArrayElements(menu->listsC490, 4, 0xD8, ConstructMenuControlBaseB, DestructDisplayContainer);
+    ConstructArrayElements(menu->widgetsC7F0, 4, 0x170, ConstructSpriteB, DestructWidget_02012898);
+    ConstructArrayElements(menu->widgetsCDB0, 4, 0x170, ConstructSpriteB, DestructWidget_02012898);
+    ConstructArrayElements(menu->animationPreviewSprites, 4, 0x170, ConstructSpriteB, DestructWidget_02012898);
+    ConstructArrayElements(menu->frameMarks, 0x10, 0x170, ConstructSpriteB, DestructWidget_02012898);
     ConstructMenuControlBaseB(&menu->sizeIconList);
-    ConstructArrayElements(&menu->sizeIcon, 1, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructWidgetList_02011758(&menu->widgetF278);
+    ConstructArrayElements(&menu->sizeIcon, 1, 0x170, ConstructSpriteB, DestructWidget_02012898);
+    ConstructSpriteB(&menu->widgetF278);
     ConstructMask(menu->textWidget);
-    ConstructListControl(menu->fadeControl);
+    ConstructDisplayFade(menu->fadeControl);
     ConstructEventProc(menu->promptSprite);
     ConstructKeyboard(&menu->nameEditor);
-    InitWidgetArray(&menu->backgroundLayer);
+    InitTileLayer(&menu->backgroundLayer);
     menu->heap24C8 = 0;
     menu->heap24CC = 0;
     menu->spriteParams[0] = 0;

@@ -12,10 +12,10 @@
 #define LoadScreenTilemap target_02009380
 #define FX_Inv target_0208f6e8
 #define LoadTwoResources target_0200136c
-#define LoadSceneCharResource target_0200aff0
+#define LoadObjCharFile target_0200aff0
 #define SetSpriteAnimParams target_020118bc
 #define SetControlVisibility target_0200ea20
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define PlaySoundIfEnabled target_02005b84
 #define PlaySoundEffect target_02005ba4
 /* NAMES END */
@@ -30,10 +30,10 @@ extern short FX_SinCosTable_[];
 int GetSpriteShapeSizeIndex(int), FX_Inv(int);
 void LoadTwoResources(void *), LoadSceneResourceDefault(void *, void *, int),
     LoadCharacterGraphicsFile(int, void *, int, int),
-    LoadSceneCharResource(int, void *, int, int), SetSceneLayerParams(void *, int, int),
+    LoadObjCharFile(int, void *, int, int), SetSceneLayerParams(void *, int, int),
     LoadScreenTilemap(void *, void *, int, int),
     SetSpriteAnimParams(void *, int, int, int), SetControlVisibility(void *, int),
-    SetSpriteAnimationIndex(void *, int), AttachChildToVector_02010eb0(void *, void *),
+    SetSpriteAnimationIndex(void *, int), AddDisplayChild(void *, void *),
     PlaySoundIfEnabled(void *, int), PlaySoundEffect(void *, int);
 }
 
@@ -72,7 +72,7 @@ extern "C" void InitializeAffineSceneIntro(u8 *scene) {
   LoadCharacterGraphicsFile(0x16, target_021ee258, 0, 0);
   LoadCharacterGraphicsFile(0x26, target_021ee26c, 0, 0);
   LoadCharacterGraphicsFile(0x27, target_021ee280, 0, 0);
-  LoadSceneCharResource(0x30, target_021ee294, 0, 0);
+  LoadObjCharFile(0x30, target_021ee294, 0, 0);
   SetSceneLayerParams(target_021a0af8, 2, 0);
   SetSceneLayerParams(target_021a0b48, 2, 0);
   SetSceneLayerParams(target_021a0b5c, 1, 1);
@@ -122,7 +122,7 @@ extern "C" void InitializeAffineSceneIntro(u8 *scene) {
   (*(u16 *)(scene + 0x4312C)) =
       (u16)(((*(u16 *)(scene + 0x4312C)) & ~0xC00) | 0x800);
   do {
-    AttachChildToVector_02010eb0(scene + 0x2704, scene + 0x42898 + i * 368);
+    AddDisplayChild(scene + 0x2704, scene + 0x42898 + i * 368);
     i += 1;
   } while (i < 6);
   int angle = (int)(880.f * (65536.f / 360.f));

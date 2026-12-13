@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AnimateEditorPanel ov019_0220484c_usa_AnimateEditorPanel
-#define StartWidgetMotionDefault target_0200d75c
+#define PushShownMotionKeyframe target_0200d75c
 #define LoadEditorPanelTiles_Surface25A0 target_021f697c
 #define LoadEditorPanelTilemap_021f7c94 target_021f7c94
 #define SnapWidgetToAbsolutePosition target_0200ef04
@@ -15,7 +15,7 @@ void LoadEditorPanelTilemap_021f7c94(MicrogameEditor *);
 void SnapWidgetToAbsolutePosition(EditorPanel *);
 /* Adds a key frame to a motion record: at frame `time` the control is at
  * (x, y). The last argument is probably the easing. */
-void StartWidgetMotionDefault(unsigned char *motion, int time, int, int x, int y, int);
+void PushShownMotionKeyframe(unsigned char *motion, int time, int, int x, int y, int);
 }
 /* A callback taken from the table is made a member of the scene control
  * at 0x38: its this adjustment is stored doubled (112 = 2 x 0x38). */
@@ -32,10 +32,10 @@ extern "C" void AnimateEditorPanel(MicrogameEditor *editor) {
   editor->previewPanel.inputFlags &= ~CONTROL_ENABLED;
   SnapWidgetToAbsolutePosition(&editor->previewPanel);
   short y = editor->previewPanel.originY;
-  StartWidgetMotionDefault(editor->previewPanel.animation, 0, -1, editor->previewPanel.originX, y, 4);
-  StartWidgetMotionDefault(editor->previewPanel.animation, 8, -1, -12, y, 4);
-  StartWidgetMotionDefault(editor->previewPanel.animation, 16, -1, -12, 56, 0);
-  StartWidgetMotionDefault(editor->previewPanel.animation, 28, -1, -12, 56, 0);
+  PushShownMotionKeyframe(editor->previewPanel.animation, 0, -1, editor->previewPanel.originX, y, 4);
+  PushShownMotionKeyframe(editor->previewPanel.animation, 8, -1, -12, y, 4);
+  PushShownMotionKeyframe(editor->previewPanel.animation, 16, -1, -12, 56, 0);
+  PushShownMotionKeyframe(editor->previewPanel.animation, 28, -1, -12, 56, 0);
   {
     MemberCallbackRecord p = {
         target_0220b5e0[PANEL_LOWERED_CALLBACK].functionAddress,

@@ -4,17 +4,18 @@
 #define gScreens target_020c94f4
 #define gBgLayers target_021a0ad0
 #define gSaveManager target_021a2d24
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define LoadScreenTilemap target_02009380
 #define SetEntryAnimation target_02011960
 #define LoadTwoResources target_0200136c
 #define LoadCharacterGraphicsFile target_020088e0
-#define LoadSceneCharResource target_0200aff0
+#define LoadObjCharFile target_0200aff0
 #define FreeHeapLocked target_0200274c
 #define AttachSpriteWidgetToVector target_020114b0
 #define SetSpriteAnimationIndex target_0200aa2c
 #define gSaveManagerHigh target_021cad24
 #define gNoCallback target_020bfc00
+#define gSound target_020ca010
 #define ShutdownStudioScene target_021def6c
 #define InitializeScenePromptControls target_02035678
 #define LoadMessageBank target_0200c2e0
@@ -29,7 +30,7 @@
 #define LoadAndRegisterTextureFile target_0200b360
 #define InitSceneFadeAnimation target_02039948
 #define HideControlAndRefresh target_02045e50
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define CallLoadCanvasTextScreen target_02043688
 #define OpenMessageWindow target_02043aa0
 #define OpenLessonFirstMessage target_021defdc
@@ -38,7 +39,7 @@
 #define GetLatestDate target_0202d3c4
 #define GetDateTimeFields target_0200131c
 #define CheckFileExistsWhenIdle target_0200604c
-#define StartScreenFadeOnce target_02005f30
+#define PlayMusicOnce target_02005f30
 #define gMessageBank target_021a2760
 #define gPalettes target_021a0a6c
 /* NAMES END */
@@ -57,7 +58,7 @@ void LoadTwoResources(u8 *resources);
 int GetSpriteShapeSizeIndex(int target);
 void LoadSceneResourceDefault(PaletteBuffer *palette, u8 *file, int v);
 void LoadCharacterGraphicsFile(int target, u8 *file, int b, int c);
-void LoadSceneCharResource(int target, u8 *file, int b, int c);
+void LoadObjCharFile(int target, u8 *file, int b, int c);
 void ResetBackgroundLayers(BgLayer *layers);
 void ReloadBackgroundPalettes(BgLayer *layers);
 void LoadScreenTilemap(BgLayer *layer, u8 *file, int a, int b);
@@ -69,9 +70,9 @@ void AttachSpriteWidgetToVector(SceneList *list, SceneSprite *sprites, u8 *layou
                                 u8 *receiver, u32 palette, u32 characters, int z);
 void InitSceneFadeAnimation(SceneSprite *sprite);
 void SetControlVisibility(void *control, int visible);
-void AttachChildToVector_02010eb0(SceneList *parent, void *child);
+void AddDisplayChild(SceneList *parent, void *child);
 void HideControlAndRefresh(MenuMask *window);
-void ShowControlWithParams(SceneFade *fade, int mode, int frames, int c, int d);
+void StartDisplayFade(SceneFade *fade, int mode, int frames, int c, int d);
 void CallLoadCanvasTextScreen(u8 *window);
 void OpenMessageWindow(u8 *window, int v);
 void SetEntryAnimation(SceneSprite *sprite, int a, int b);
@@ -82,7 +83,7 @@ int GetLatestDate(void);
 void GetDateTimeFields(int day, u32 *year, u32 *month, u32 *mday, u32 *wday);
 void SetSpriteAnimationIndex(u8 *image, s16 animation);
 void CheckFileExistsWhenIdle(u8 *sound, int v);
-void StartScreenFadeOnce(u8 *sound, int v);
+void PlayMusicOnce(u8 *sound, int v);
 
 extern SaveManager gSaveManager;
 extern SaveManagerHigh gSaveManagerHigh;
@@ -103,7 +104,7 @@ extern const u32 gNoCallback[];
 extern int gStudioSelection;
 /* gSaveManager + 0x2000, a symbol of its own. */
 extern u8 target_021a4d24[];
-extern u8 target_020ca010[];
+extern u8 gSound[];
 }
 #define SAVE_FLAGS (*(u32 *)(target_021a4d24 + (OFFSET_OF(SaveRecord, flags) - 0x2000)))
 #define LAYOUT_BYTES 64
@@ -153,8 +154,8 @@ extern "C" void SetUpStudioScene(DiyStudio *studio)
     LOAD_PALETTE(GRAPHICS_SUB_ENGINE | GRAPHICS_OBJ, target_021e0004);
     LoadCharacterGraphicsFile(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG, target_021e0010, 0, 1);
     LoadCharacterGraphicsFile(GRAPHICS_SUB_ENGINE | GRAPHICS_BG, target_021e0020, 0, 1);
-    LoadSceneCharResource(GRAPHICS_MAIN_ENGINE, target_021e0030, 0, 1);
-    LoadSceneCharResource(GRAPHICS_SUB_ENGINE, target_021e0030, 0, 1);
+    LoadObjCharFile(GRAPHICS_MAIN_ENGINE, target_021e0030, 0, 1);
+    LoadObjCharFile(GRAPHICS_SUB_ENGINE, target_021e0030, 0, 1);
 
     ResetBackgroundLayers(gBgLayers);
     ReloadBackgroundPalettes(gBgLayers);
@@ -188,15 +189,15 @@ extern "C" void SetUpStudioScene(DiyStudio *studio)
     studio->infoList.receiver = RECEIVER(studio);
     InitSceneFadeAnimation(&studio->infoSprites[STUDIO_INFO_FADE]);
     SetControlVisibility(&studio->infoSprites[STUDIO_INFO_TEXT_MORE], 0);
-    AttachChildToVector_02010eb0(&studio->base.control, &studio->buttonList);
-    AttachChildToVector_02010eb0(&studio->base.control, &studio->infoList);
+    AddDisplayChild(&studio->base.control, &studio->buttonList);
+    AddDisplayChild(&studio->base.control, &studio->infoList);
     HideControlAndRefresh(&studio->speech);
     studio->speech.receiver = RECEIVER(studio);
-    AttachChildToVector_02010eb0(&studio->base.control, &studio->speech);
+    AddDisplayChild(&studio->base.control, &studio->speech);
     studio->fade.receiver = RECEIVER(studio);
     studio->fade.flag21 = 1;
-    AttachChildToVector_02010eb0(&studio->base.control, &studio->fade);
-    ShowControlWithParams(&studio->fade, SCENE_FADE_IN, 16, 1, 1);
+    AddDisplayChild(&studio->base.control, &studio->fade);
+    StartDisplayFade(&studio->fade, SCENE_FADE_IN, 16, 1, 1);
 
     studio->fade.done.function = gNoCallback[0];
     studio->fade.done.adjust = gNoCallback[1];
@@ -256,6 +257,6 @@ extern "C" void SetUpStudioScene(DiyStudio *studio)
     SetSpriteAnimationIndex(studio->infoSprites[STUDIO_INFO_WEEKDAY].image,
                             (s16)(wday + STUDIO_WEEKDAY_ANIMATION));
 
-    CheckFileExistsWhenIdle(target_020ca010, 0x15);
-    StartScreenFadeOnce(target_020ca010, 0x150);
+    CheckFileExistsWhenIdle(gSound, 0x15);
+    PlayMusicOnce(gSound, 0x150);
 }

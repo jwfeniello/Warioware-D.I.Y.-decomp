@@ -3,7 +3,7 @@
 #define StartStagePlateAnimation target_021e5e4c
 #define StartStageScoresDelay target_021e65b4
 #define SetControlVisibility target_0200ea20
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 #define ResetMenuPanelLayout target_0204263c
 /* NAMES END */
 typedef unsigned int u32;
@@ -15,7 +15,7 @@ typedef unsigned char u8;
 extern u8 gShopSteps[];
 extern s32 gShopSlot;
 void SetControlVisibility(void *, s32);
-void RestartControlAnimation(void *, u16);
+void StartMotionDelay(void *, u16);
 void ResetMenuPanelLayout(void *);
 void StartStagePlateAnimation(ShopScene *, s32);
 void StartStageScoresDelay(ShopScene *);
@@ -32,7 +32,7 @@ void ShowStageDetail(ShopScene *scene) {
             StartStageScoresDelay(scene);
         } else {
             StartStagePlateAnimation(scene, 1);
-            RestartControlAnimation(&scene->stageList, 1U);
+            StartMotionDelay(&scene->stageList, 1U);
             {
                 /* gShopSteps[SHOP_STEP_BADGE_AND_SCORE] with the stored
                  * adjustment. */

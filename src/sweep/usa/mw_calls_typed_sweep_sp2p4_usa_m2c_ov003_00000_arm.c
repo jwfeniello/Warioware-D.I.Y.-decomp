@@ -7,23 +7,23 @@
 #define GetMessageString target_0200c3cc
 #define ConstructMenuControlBaseB target_0200feb4
 #define ConstructArrayElements target_020b5f70
-#define ConstructWidgetList_02011758 target_02011758
+#define ConstructSpriteB target_02011758
 #define DestructWidget_02012898 target_02012898
-#define ConstructResourceHandle target_0200138c
-#define ConstructListControl target_02011f90
+#define ConstructTask target_0200138c
+#define ConstructDisplayFade target_02011f90
 #define ConstructSceneBase target_02035084
 #define ConstructMask target_02045d24
 /* NAMES END */
 #include "wwdiy/diy_studio.h"
 
-void ConstructResourceHandle(void *handle);
+void ConstructTask(void *handle);
 void ConstructMenuControlBaseB(SceneList *list);
-void ConstructListControl(SceneFade *fade);
+void ConstructDisplayFade(SceneFade *fade);
 void ConstructSceneBase(void *scene, void *vtables);
 void SetMessageWindowText(unsigned char *window, int text);
 void ConstructMask(MenuMask *window);
 void ConstructArrayElements(void *array, int count, int size, void *constructor, void *destructor);
-extern int ConstructWidgetList_02011758;
+extern int ConstructSpriteB;
 extern int DestructWidget_02012898;
 extern int gMessageBank;
 /* The vtables: see DestructCalendarScene. */
@@ -37,16 +37,16 @@ int GetMessageString();
 /* The studio scene's constructor (scene mode 5): builds the scene base and
  * the members, clears the sprite files and starts with making unlocked. */
 void *ConstructStudioScene(DiyStudio *studio) {
-    ConstructResourceHandle(&studio->virtualBaseVtable);
+    ConstructTask(&studio->virtualBaseVtable);
     ConstructSceneBase(studio, &target_021dfa6c);
     *(int **)&studio->base.vtable = &target_021dfbbc;
     *(int **)&studio->virtualBaseVtable = &target_021dfc8c;
     *(int **)&studio->base.control.vtable = &target_021dfc1c;
     ConstructMenuControlBaseB(&studio->buttonList);
-    ConstructArrayElements(studio->buttons, STUDIO_BUTTONS, sizeof(SceneSprite), &ConstructWidgetList_02011758, &DestructWidget_02012898);
+    ConstructArrayElements(studio->buttons, STUDIO_BUTTONS, sizeof(SceneSprite), &ConstructSpriteB, &DestructWidget_02012898);
     ConstructMenuControlBaseB(&studio->infoList);
-    ConstructArrayElements(studio->infoSprites, STUDIO_INFO_SPRITES, sizeof(SceneSprite), &ConstructWidgetList_02011758, &DestructWidget_02012898);
-    ConstructListControl(&studio->fade);
+    ConstructArrayElements(studio->infoSprites, STUDIO_INFO_SPRITES, sizeof(SceneSprite), &ConstructSpriteB, &DestructWidget_02012898);
+    ConstructDisplayFade(&studio->fade);
     ConstructMask(&studio->speech);
     studio->sprites.files[0] = 0;
     studio->sprites.files[1] = 0;

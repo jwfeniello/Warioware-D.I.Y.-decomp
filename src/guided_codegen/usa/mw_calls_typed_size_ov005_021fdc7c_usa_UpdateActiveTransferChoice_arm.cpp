@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateActiveTransferChoice ov005_021fdc7c_usa_UpdateActiveTransferChoice
+#define gMpMgr target_021a2b34
 #define gNoCallback target_020bfc00
 #define HandleTransferPromptChoiceState target_021fe940
 #define IsTransferChannelIdle target_021ff5a0
@@ -16,7 +17,7 @@
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
 extern "C" {
-extern u8 *target_021a2b34;
+extern u8 *gMpMgr;
 extern MemberCallbackRecord target_02204fa0[], gNoCallback;
 int HandleTransferPromptChoiceState(u8 *, int, int, int), IsTransferChannelIdle(u8 *),
     HasTransferChannelResult(u8 *);
@@ -44,7 +45,7 @@ extern "C" void UpdateActiveTransferChoice(u8 *s) {
       *(MemberCallbackRecord *)(s + 0x2588) = gNoCallback;
     }
   } else if (active && IsTransferChannelIdle(s)) {
-    SetTransferChoiceFlags(target_021a2b34);
+    SetTransferChoiceFlags(gMpMgr);
     UpdateTransferChannelInfo(s);
     *(MemberCallbackRecord *)(s + 0x2588) = target_02204fa0[208];
   }

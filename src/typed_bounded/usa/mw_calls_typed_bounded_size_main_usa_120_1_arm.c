@@ -1,10 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ClearResourceSlotTables main_0200c25c_usa_typed_bounded
+#define ClearMessageBanks main_0200c25c_usa_typed_bounded
 /* NAMES END */
 typedef unsigned int u32;
 
-void  ClearResourceSlotTables(int *a1)
+void  ClearMessageBanks(int *a1)
 {
   int i; 
   int *v2; 

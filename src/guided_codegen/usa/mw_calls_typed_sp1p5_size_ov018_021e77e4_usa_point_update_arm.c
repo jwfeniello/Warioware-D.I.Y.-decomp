@@ -2,14 +2,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowSoundEditorControl_021e77e4 ov018_021e77e4_usa_point_update
 #define NNS_SndPlayerStopSeqByPlayerNo target_0208c240
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 /* NAMES END */
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
 
 extern MusicCallback target_02207820[]; /* the note editor's callback table */
-extern s32 ShowControlWithParams();
+extern s32 StartDisplayFade();
 extern s32 NNS_SndPlayerStopSeqByPlayerNo();
 
 #define FIRST_TRACK_PLAYER 11  /* sequence players 11-15: probably the five tracks */
@@ -21,7 +21,7 @@ extern s32 NNS_SndPlayerStopSeqByPlayerNo();
 void ShowSoundEditorControl_021e77e4(NoteEditor *editor) {
     s32 player;
 
-    ShowControlWithParams(LIST_CONTROL(editor), 2, 0x10, 1, 1);
+    StartDisplayFade(LIST_CONTROL(editor), 2, 0x10, 1, 1);
     {
         MusicCallback callback = target_02207820[65];
         callback.word[1] -= 0x70;

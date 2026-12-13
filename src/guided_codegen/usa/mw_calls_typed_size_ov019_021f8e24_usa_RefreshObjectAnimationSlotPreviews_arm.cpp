@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RefreshObjectAnimationSlotPreviews ov019_021f8e24_usa_RefreshObjectAnimationSlotPreviews
-#define SetFlagAndRefresh_0200d480 target_0200d480
+#define JumpMotionToStart target_0200d480
 #define gSaveWriteRecord target_021cb850
 #define HasObjectAnimationFrames target_0203099c
 #define SetEntryAnimation target_02011960
@@ -23,7 +23,7 @@ extern "C" {
 extern u8 *gSaveWriteRecord, gSaveManagerHigh[];
 int HasObjectAnimationFrames(u8 *game, int object, int art);
 void SetObjectAnimationPreviewParams(EditorSprite *, u8 *game, int object, int art, int),
-    SetFlagAndRefresh_0200d480(void *animation),
+    JumpMotionToStart(void *animation),
     MoveControlToControl(EditorControl *, EditorControl *), SetControlVisibility(EditorControl *, int),
     DrawAnimationSlotObjectName(MicrogameEditor *), DrawObjectAnimationName(MicrogameEditor *, int, int),
     SetEntryAnimation(EditorControl *, int, int), ConstructImageBuffer(int *),
@@ -58,12 +58,12 @@ extern "C" void RefreshObjectAnimationSlotPreviews(MicrogameEditor *editor) {
       break;
     }
   }
-  SetFlagAndRefresh_0200d480(editor->objectInfoControls[1].animation);
-  SetFlagAndRefresh_0200d480(editor->objectInfoControls[2].animation);
+  JumpMotionToStart(editor->objectInfoControls[1].animation);
+  JumpMotionToStart(editor->objectInfoControls[2].animation);
   MoveControlToControl(
       &editor->objectInfoControls[ART_MARKER],
       &editor->objectInfoControls[ART_ENTRIES + (unsigned)editor->artPreview.art]);
-  SetFlagAndRefresh_0200d480(editor->objectInfoControls[FADE_BAR].animation);
+  JumpMotionToStart(editor->objectInfoControls[FADE_BAR].animation);
   SetControlVisibility(&editor->objectInfoControls[FADE_BAR], 0);
   DrawAnimationSlotObjectName(editor);
   DrawObjectAnimationName(editor, editor->chosenObject, editor->artPreview.art);

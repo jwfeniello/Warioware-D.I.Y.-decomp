@@ -4,7 +4,7 @@
 #define MemCopyAsm target_020956d8
 #define SetSpriteAnimationIndex target_0200aa2c
 #define gMessageBank target_021a2760
-#define HandleResourceChunk1A target_0200b8a0
+#define HandleTextColorModeTag target_0200b8a0
 #define MemClear target_020b68d0
 #define GetMessageString target_0200c3cc
 #define SetEntryAnimation target_02011960
@@ -34,7 +34,7 @@ extern s32 target_021a2bc8;
 extern u8 *target_021a2b90;
 extern s32 target_021a2b84;
 extern u8 gMessageBank[];
-void HandleResourceChunk1A(void);
+void HandleTextColorModeTag(void);
 void MemClear(void *, int);
 void UpdateTransferChoiceWidgets(u8 *, u8 *, int, int);
 void SetControlVisibility(void *, int);
@@ -124,7 +124,7 @@ extern "C" void ov005_021fee74_usa_Function(u8 *self, int b) {
       int y = H(spr, 0x16) - 5;
       int x = H(spr, 0x14);
       NNSi_G2dTextCanvasDrawTaggedText(self + 0x28c18, x + xoff, y, mode, buf,
-                      HandleResourceChunk1A, 0, NNSi_G2dGetTextDirection(W(0x28c1c)));
+                      HandleTextColorModeTag, 0, NNSi_G2dGetTextDirection(W(0x28c1c)));
     }
     icon = self + 0xa274 + i * 0x170;
     if (anim >= 0)

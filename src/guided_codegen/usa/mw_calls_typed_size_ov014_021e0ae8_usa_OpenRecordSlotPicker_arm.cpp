@@ -10,7 +10,7 @@
 #define SetEntryAnimation target_02011960
 #define LoadTwoResources target_0200136c
 #define LoadScreenTilemap target_02009380
-#define SetModeIfChanged target_020176c4
+#define SetHelpText target_020176c4
 #define gBgLayers target_021a0ad0
 /* NAMES END */
 #include "wwdiy/comic_home.h"
@@ -24,7 +24,7 @@ void HideComicHomeControls(ComicHome *, int), SetControlVisibility(void *, int),
     MoveControlToControl(MenuSprite *, MenuSprite *), DrawEditorPromptBackground(ComicHome *, CanvasSurface *, u8 *),
     DrawComicPanelThumbnails(ComicHome *), ChooseComicPanel(ComicHome *, int),
     SetEntryAnimation(MenuSprite *, int, int), LoadTwoResources(u8 *),
-    LoadScreenTilemap(void *, u8 *, int, int), SetModeIfChanged(void *, u8 *);
+    LoadScreenTilemap(void *, u8 *, int, int), SetHelpText(void *, u8 *);
 }
 
 /* Opens the import picker on the comic chosen in the shop
@@ -65,5 +65,5 @@ extern "C" void ov014_021e0ae8_usa_OpenRecordSlotPicker(ComicHome *home, int mod
   }
   LoadTwoResources(target_021e395c);
   LoadScreenTilemap(gBgLayers, target_021e3a08, 0, 0);
-  SetModeIfChanged(home->base.helpText, GetMessageString(gMessageBank, COMIC_MSG_HELP_IMPORT));
+  SetHelpText(home->base.helpText, GetMessageString(gMessageBank, COMIC_MSG_HELP_IMPORT));
 }

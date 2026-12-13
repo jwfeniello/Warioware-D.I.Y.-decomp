@@ -15,7 +15,7 @@
 #define DrawSelectionFrame target_021f2d0c
 #define gGraphicsEditTarget target_021a2c94
 #define DrawScaledTileMask target_01ff8f88
-#define DrawTileGraphicToLayers target_020169b0
+#define MapTileLayerToBg target_020169b0
 #define ClampCanvasScrollAndUpdateArrows target_021f180c
 #define SetZoomLevelIcon target_021f3518
 /* NAMES END */
@@ -79,7 +79,7 @@ void CopySurfacePixelRegion(void *p, s32 a, s32 b, s32 c, s32 d, void *e, s32 f,
 void WritePackedTileRegion(void *p, s32 v);
 void DrawScaledTileMask(void *p, s32 a, s32 b, s32 c, s32 d);
 void SetSpriteAnimationIndex(void *p, s16 v);
-void DrawTileGraphicToLayers(void *p, s32 x, s32 y, s32 a, s32 b, s32 c, s32 d);
+void MapTileLayerToBg(void *p, s32 x, s32 y, s32 a, s32 b, s32 c, s32 d);
 void ClampCanvasScrollAndUpdateArrows(GraphicsEditor *editor);
 void target_021f311c(GraphicsEditor *editor); /* DrawGraphicsCanvasBorder in the differential sources */
 void SetZoomLevelIcon(GraphicsEditor *editor);
@@ -208,7 +208,7 @@ extern "C" void SetupGraphicsCanvasView(GraphicsEditor *editor, int frame, int c
     SET_CALLBACK(5, 0x2b8);
     SET_CALLBACK(2, 0x598);
     editor->canvasControl.flags21 |= 8;
-    DrawTileGraphicToLayers(&editor->mainLayers[frame],
+    MapTileLayerToBg(&editor->mainLayers[frame],
                     (0x100 - editor->canvasWidth) / 8 / 2 + editor->viewX / 8,
                     (0xc0 - editor->canvasHeight) / 8 / 2 + editor->viewY / 8, 0, 1, 0, 0);
     ClampCanvasScrollAndUpdateArrows(editor);

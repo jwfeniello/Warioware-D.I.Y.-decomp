@@ -3,7 +3,7 @@
 #define FreeStaffRollResources ov011_021e0324_usa_cppvirtual
 #define FreeHeapLocked target_0200274c
 #define gMessageBank target_021a2760
-#define FreeResourceSlot target_0200c390
+#define FreeMessageBank target_0200c390
 #define DestroySceneWidgetResources target_02035ad4
 /* NAMES END */
 #include "wwdiy/staff_roll.h"
@@ -24,7 +24,7 @@ struct StaffControl {
 };
 extern "C" unsigned char gMessageBank[];
 extern "C" void FreeHeapLocked(void *);
-extern "C" void FreeResourceSlot(unsigned char *, int);
+extern "C" void FreeMessageBank(unsigned char *, int);
 extern "C" void DestroySceneWidgetResources(StaffRoll *);
 
 /* Frees what the set-up loaded: the scene base's resources, the controls
@@ -45,5 +45,5 @@ extern "C" void FreeStaffRollResources(StaffRoll *scene) {
     FreeHeapLocked(scene->fontFile);
     scene->fontFile = 0;
   }
-  FreeResourceSlot(gMessageBank, STAFF_MESSAGE_BANK);
+  FreeMessageBank(gMessageBank, STAFF_MESSAGE_BANK);
 }

@@ -1,32 +1,29 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CancelPendingConnectionOp main_02023970_usa_ghidra
+#define ClearTransferError main_02023970_usa_ghidra
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
+#include "wwdiy/transfer_worker.h"
 
-typedef int bool;
-typedef unsigned char undefined;
-typedef unsigned int undefined4;
-extern s32 target_02215b30();
+extern int target_02215b30();
 
-void CancelPendingConnectionOp(undefined *arg0)
-
+/* Clears the worker's error unless it is fatal (states 3 and 5) or there
+ * is none, and clears the DWC error too (ov030 0x02215b30, probably
+ * DWC_ClearError). */
+void ClearTransferError(TransferWorker *worker)
 {
-  int iVar1;
-  
-  iVar1 = *(int *)(arg0 + 0xf84);
-  if (iVar1 == 3 || iVar1 == 5) {
+  int state;
+
+  state = worker->errorState;
+  if (state == TRANSFER_ERROR_FATAL || state == TRANSFER_ERROR_LOCAL_FATAL) {
     return;
   }
-  if (iVar1 == 0) {
+  if (state == TRANSFER_ERROR_NONE) {
     return;
   }
-  *(undefined4 *)(arg0 + 0xf84) = 0;
-  *(undefined4 *)(arg0 + 0xf88) = 0;
-  arg0[0xf8e] = 0;
-  arg0[0xf8f] = 0;
+  worker->errorState = TRANSFER_ERROR_NONE;
+  worker->localError = 0;
+  worker->errorReported = 0;
+  worker->errorDisconnects = 0;
   target_02215b30();
   return;
 }
-

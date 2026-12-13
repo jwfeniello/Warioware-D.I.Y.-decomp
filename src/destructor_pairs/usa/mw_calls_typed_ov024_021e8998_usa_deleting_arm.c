@@ -6,7 +6,7 @@
 #define DestructTilemap target_02008c44
 #define FreeHeapLocked target_0200274c
 #define DestructImageBuffer target_01ff81fc
-#define DestructControlWithVirtualCleanup target_02012838
+#define DestructActiveMessage target_02012838
 #define DestroySoundHandle target_02005b70
 #define DestructMicrogameRuntimeSceneBase target_021deef0
 #define OperatorDelete_02002878 target_02002878
@@ -19,7 +19,7 @@ typedef s32 M2C_UNK;
 typedef int bool;
 typedef unsigned char undefined;
 typedef unsigned int undefined4;
-extern M2C_UNK ** DestructControlWithVirtualCleanup();
+extern M2C_UNK ** DestructActiveMessage();
 extern s32 DestroySoundHandle();
 extern s32 DestructWidget_02012898();
 extern s32 DestructMicrogameRuntimeSceneBase();
@@ -77,7 +77,7 @@ undefined * DeletingDestructMicrogameScene_021e8998(undefined *arg0)
   DestructWidget_02012898((int)(arg0 + 0x45eac));
   DestructWidget_02012898((int)(arg0 + 0x45d3c));
   DestructWidget_02012898((int)(arg0 + 0x45bcc));
-  DestructControlWithVirtualCleanup(arg0 + 0x45ad8);
+  DestructActiveMessage(arg0 + 0x45ad8);
   DestructWidget_02012898((int)(arg0 + 0x45968));
   DestructWidget_02012898((int)(arg0 + 0x457f8));
   DestroyArray((int)(arg0 + 0x45518),2,0x170,DestructWidget_02012898);

@@ -1,34 +1,43 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SelectChannelTransferSize main_0201d820_usa_SelectChannelTransferSize
-#define GetChannelBuffer target_0201eb90
-#define GetReceiveBufferSize target_0201d3ec
-#define GetSendBufferSize target_0201d454
+#define SelectMpPacketDataSize main_0201d820_usa_SelectChannelTransferSize
+#define GetMpConfig target_0201eb90
 #define FitsChannelPacketSize target_0201f358
+#define GetMpParentPacketSize target_0201d3ec
+#define GetMpChildPacketSize target_0201d454
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/multiplayer.h"
 extern "C" {
-int *GetChannelBuffer(u8 *);
-unsigned GetReceiveBufferSize(void *), GetSendBufferSize(void *);
+/* Returns the configuration block, &session->ggid (asserting the WM
+ * buffers are not allocated yet); calling it for every access is the
+ * retail shape. */
+int *GetMpConfig(MpMgr *);
+unsigned GetMpParentPacketSize(void *), GetMpChildPacketSize(void *);
 int FitsChannelPacketSize(unsigned, unsigned, unsigned);
 }
+/* Word indices in the configuration block. */
+enum { CONFIG_PARENT_DATA_SIZE = 3, CONFIG_CHILD_DATA_SIZE = 4 }; /* MpMgr.parentDataSize, childDataSize */
 
-extern "C" void SelectChannelTransferSize(u8 *s) {
+/* Picks the largest even packet data size (2 to 512) for which both MP
+ * packet sizes fit FitsChannelPacketSize for field24 AIDs, the parent
+ * packet stays within 508 bytes and the child packet within 510, and
+ * stores it as both parentDataSize and childDataSize. */
+extern "C" void SelectMpPacketDataSize(MpMgr *session) {
   unsigned best;
-  unsigned mode;
-  unsigned a;
-  unsigned b;
+  unsigned children;
+  unsigned parentSize;
+  unsigned childSize;
   unsigned n;
-  mode = s[0x24];
+  children = session->field24;
   best = 0;
   for (n = 2; n <= 512; n += 2) {
-    GetChannelBuffer(s)[3] = n;
-    GetChannelBuffer(s)[4] = n;
-    a = (unsigned short)GetReceiveBufferSize(*(void **)(s + 0x1750));
-    b = (unsigned short)GetSendBufferSize(*(void **)(s + 0x1750));
-    if (!FitsChannelPacketSize(a, b, mode) || a > 508 || b > 510)
+    GetMpConfig(session)[CONFIG_PARENT_DATA_SIZE] = n;
+    GetMpConfig(session)[CONFIG_CHILD_DATA_SIZE] = n;
+    parentSize = (unsigned short)GetMpParentPacketSize(session->srMgr);
+    childSize = (unsigned short)GetMpChildPacketSize(session->srMgr);
+    if (!FitsChannelPacketSize(parentSize, childSize, children) || parentSize > 508 || childSize > 510)
       break;
     best = n;
   }
-  GetChannelBuffer(s)[3] = best;
-  GetChannelBuffer(s)[4] = best;
+  GetMpConfig(session)[CONFIG_PARENT_DATA_SIZE] = best;
+  GetMpConfig(session)[CONFIG_CHILD_DATA_SIZE] = best;
 }

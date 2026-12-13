@@ -1,107 +1,93 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define HandleChannelEvent main_0201fc80_usa_optimizer_match
-#define FlagChannelEventPending target_0201ef1c
-#define SendWirelessTouchCommand target_0201f3d4
-#define MemCopyWrapper target_0201856c
-#define FlagChannelEventMatch target_0201eef0
-#define RequestChannelState target_0201ef74
+#define HandleMeasureChannelResult main_0201fc80_usa_optimizer_match
+#define FailMpStep target_0201ef1c
+#define CompleteMpStep target_0201eef0
+#define MeasureNextChannel target_0201f3d4
+#define MpAssertFailed target_0201856c
+#define RaiseMpError target_0201ef74
 /* NAMES END */
+#include "wwdiy/multiplayer.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-struct Data_FlagChannelEventMatch_arg0 {
-    u8 padding_0[9084];
-    u32 field_237c;
-    u8 padding_2380[60];
-    u8 field_23bc;
+/* The callback data of WM_MeasureChannel (WMMeasureChannelCallback). */
+struct MeasureResult {
+    u16 apiid;
+    u16 errcode;      /* 0x02 */
+    u16 wlCmdID;
+    u16 wlResult;
+    u16 channel;      /* 0x08 */
+    u16 ccaBusyRatio; /* 0x0A */
 };
-struct Data_FlagChannelEventPending_arg0 {
-    u8 padding_0[9084];
-    u32 field_237c;
-    u8 padding_2380[60];
-    u8 field_23bc;
+/* WMParentParam.channel, at MpMgr.parentParam + 0x32. */
+struct ParentParamChannel {
+    u8 pad[0x32];
+    u16 channel;
 };
-struct Data_RequestChannelState_arg0 {
-    u8 padding_0[9160];
-    u32 field_23c8;
-    u32 field_23cc;
-};
-struct Data_HandleChannelEvent_arg0_field1a5c {
-    u8 padding_0[50];
-    u16 field_32;
-};
-struct Data_HandleChannelEvent_arg0 {
-    u8 padding_0[6748];
-    struct Data_HandleChannelEvent_arg0_field1a5c * field_1a5c;
-    u8 padding_1a60[232];
-    u16 field_1b48;
-    u16 field_1b4a;
-    u8 field_1b4c;
-};
-struct Data_HandleChannelEvent_arg1 {
-    u8 padding_0[2];
-    u16 field_2;
-    u8 padding_4[4];
-    u16 field_8;
-    u16 field_a;
-};
-s32 SendWirelessTouchCommand(void *, u16 *);
-void MemCopyWrapper(s32);
-void FlagChannelEventMatch(struct Data_FlagChannelEventMatch_arg0 *, s32);
-void FlagChannelEventPending(struct Data_FlagChannelEventPending_arg0 *, s32);
-void RequestChannelState(struct Data_RequestChannelState_arg0 *, s32);
+s32 MeasureNextChannel(MpMgr *, u16 *);
+void MpAssertFailed(s32);
+/* CompleteMpStep (0x0201eef0) ends the step in flight to `state`
+ * (stepDone); FailMpStep (0x0201ef1c) also marks it failed. */
+void CompleteMpStep(MpMgr *, s32 state);
+void FailMpStep(MpMgr *, s32 state);
+void RaiseMpError(MpMgr *, s32);
 
-void HandleChannelEvent(struct Data_HandleChannelEvent_arg0 *arg0, struct Data_HandleChannelEvent_arg1 *arg1) {
-    u16 sp0;
+/* WM_MeasureChannel callback (through Wireless_HandleChannelEvent) of the
+ * step to MP_STATE_CHANNEL_CHOSEN. Keeps the lowest busy ratio and the
+ * channels that had it, then measures the next allowed channel. After the
+ * last channel, picks one of the least busy channels, starting the round
+ * robin at nextChannel, writes it to the parent parameters and ends the
+ * step. An error fails the step with MP_ERROR_WM_FAILED. */
+void HandleMeasureChannelResult(MpMgr *session, struct MeasureResult *result) {
+    u16 channel;
     int i;
-    u16 temp_r0;
-    u16 temp_r1;
-    u16 var_r4;
-    u8 temp_r2;
-    u8 var_r5;
+    u16 busyRatio;
+    u16 best;
+    u16 chosen;
+    u8 index;
 
-    if (arg1->field_2 != 0) {
-        RequestChannelState((struct Data_RequestChannelState_arg0 *) arg0, 5);
-        FlagChannelEventPending((struct Data_FlagChannelEventPending_arg0 *) arg0, 7);
+    if (result->errcode != 0) {
+        RaiseMpError(session, MP_ERROR_WM_FAILED);
+        FailMpStep(session, MP_STATE_CHANNEL_CHOSEN);
         return;
     }
-    sp0 = arg1->field_8;
-    temp_r1 = arg1->field_a;
-    temp_r0 = arg0->field_1b48;
-    if ((u32) temp_r0 > (u32) temp_r1) {
-        arg0->field_1b48 = temp_r1;
-        arg0->field_1b4a = 1 << (sp0 - 1);
-    } else if (temp_r0 == temp_r1) {
-        arg0->field_1b4a |= (u16) (1 << (sp0 - 1));
+    channel = result->channel;
+    busyRatio = result->ccaBusyRatio;
+    best = session->bestBusyRatio;
+    if ((u32) best > (u32) busyRatio) {
+        session->bestBusyRatio = busyRatio;
+        session->bestChannels = 1 << (channel - 1);
+    } else if (best == busyRatio) {
+        session->bestChannels |= (u16) (1 << (channel - 1));
     }
-    sp0 += 1;
-    if (SendWirelessTouchCommand(arg0, &sp0) == 0) {
-        if ((u32) sp0 > 0x10U) {
-            var_r5 = arg0->field_1b4c;
-            var_r4 = 0;
-            if (arg0->field_1b4a == 0) {
-                MemCopyWrapper(0x2133);
+    channel += 1;
+    if (MeasureNextChannel(session, &channel) == 0) {
+        if ((u32) channel > 0x10U) {
+            index = session->nextChannel;
+            chosen = 0;
+            if (session->bestChannels == 0) {
+                MpAssertFailed(0x2133);
             }
-            for (i = 0; i < 0x10; i++, var_r5++) {
-                if ((u32) var_r5 >= 0x10U) {
-                    var_r5 = 0;
+            for (i = 0; i < 0x10; i++, index++) {
+                if ((u32) index >= 0x10U) {
+                    index = 0;
                 }
-                if (arg0->field_1b4a & (1 << var_r5)) {
-                    var_r4 = var_r5 + 1;
+                if (session->bestChannels & (1 << index)) {
+                    chosen = index + 1;
                     break;
                 }
             }
-            arg0->field_1b4c = var_r5 + 1;
-            if (arg0->field_1b4c >= 0x10U) {
-                arg0->field_1b4c = 0;
+            session->nextChannel = index + 1;
+            if (session->nextChannel >= 0x10U) {
+                session->nextChannel = 0;
             }
-            arg0->field_1a5c->field_32 = var_r4;
-            FlagChannelEventMatch((struct Data_FlagChannelEventMatch_arg0 *) arg0, 7);
+            ((struct ParentParamChannel *) session->parentParam)->channel = chosen;
+            CompleteMpStep(session, MP_STATE_CHANNEL_CHOSEN);
             return;
         }
-        FlagChannelEventPending((struct Data_FlagChannelEventPending_arg0 *) arg0, 7);
+        FailMpStep(session, MP_STATE_CHANNEL_CHOSEN);
     }
 }

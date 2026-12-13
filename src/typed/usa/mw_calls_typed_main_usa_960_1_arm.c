@@ -4,10 +4,10 @@
 #define CopyRecordPreviewTiles main_02042790_usa_typed
 #define UpdateMessageScrollPosition main_02044bfc_usa_typed
 #define DestructWidget_02012898 target_02012898
-#define DestructWidgetList_02012908 target_02012908
+#define DestructDisplayContainer target_02012908
 #define DestructImageBuffer target_01ff81fc
 #define DestroyArray target_020b6020
-#define DestructWidgetList_02011b80 target_02011b80
+#define DestructDisplayContainerBase target_02011b80
 #define IsValidArchiveHeader target_0202da58
 #define GetSubBufferPtr target_0203152c
 #define CanAdvanceEntryIndex target_02044aac
@@ -22,8 +22,8 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-extern int ** DestructWidgetList_02011b80();
-extern int ** DestructWidgetList_02012908();
+extern int ** DestructDisplayContainerBase();
+extern int ** DestructDisplayContainer();
 extern int DestructWidget_02012898();
 extern int IsValidArchiveHeader();
 extern int GetSubBufferPtr();
@@ -44,21 +44,21 @@ int ** DestructTutorialBalloon(int **a1)
   ReleaseTutorialBalloon(a1);
   FreeTextStringBuffer(a1 + 1252);
   DestroyArray((int)(a1 + 966), 3, 368, 0x02012898u);
-  DestructWidgetList_02012908(a1 + 912);
+  DestructDisplayContainer(a1 + 912);
   DestroyArray((int)(a1 + 728), 2, 368, 0x02012898u);
-  DestructWidgetList_02012908(a1 + 674);
+  DestructDisplayContainer(a1 + 674);
   DestructWidget_02012898((int)(a1 + 582));
   DestructWidget_02012898((int)(a1 + 490));
   DestructWidget_02012898((int)(a1 + 398));
-  DestructWidgetList_02012908(a1 + 344);
+  DestructDisplayContainer(a1 + 344);
   DestructWidget_02012898((int)(a1 + 252));
   DestructWidget_02012898((int)(a1 + 160));
-  DestructWidgetList_02012908(a1 + 106);
+  DestructDisplayContainer(a1 + 106);
   DestructImageBuffer(a1 + 84);
   DestructImageBuffer(a1 + 74);
   DestructImageBuffer(a1 + 64);
   DestructImageBuffer(a1 + 54);
-  DestructWidgetList_02011b80(a1);
+  DestructDisplayContainerBase(a1);
   return a1;
 }
 

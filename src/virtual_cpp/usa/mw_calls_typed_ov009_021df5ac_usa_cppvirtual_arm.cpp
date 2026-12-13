@@ -4,7 +4,7 @@
 #define FreeHeapLocked target_0200274c
 #define DestroySceneWidgetResources target_02035ad4
 #define gMessageBank target_021a2760
-#define FreeResourceSlot target_0200c390
+#define FreeMessageBank target_0200c390
 /* NAMES END */
 #include "wwdiy/message_board.h"
 
@@ -29,7 +29,7 @@ extern "C" unsigned char gMessageBank[];
  * DestroySceneWidgetResources and the file just tested for FreeHeapLocked,
  * so these are probably their arguments. */
 extern "C" void FreeHeapLocked(...);
-extern "C" void FreeResourceSlot(...);
+extern "C" void FreeMessageBank(...);
 extern "C" void DestroySceneWidgetResources(...);
 
 /* Releases the screen's resources (slot 12 of the scene's vtable, and the
@@ -57,6 +57,6 @@ extern "C" void ReleaseMessageBoardResources(MessageBoard *board)
     FreeHeapLocked();
     board->detailSpriteFiles.files[1] = 0;
   }
-  FreeResourceSlot(gMessageBank, BOARD_MESSAGE_BANK);
+  FreeMessageBank(gMessageBank, BOARD_MESSAGE_BANK);
   return;
 }

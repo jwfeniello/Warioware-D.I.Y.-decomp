@@ -1,42 +1,19 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FindHitWidget main_0200fdd8_usa_FindHitWidget
 /* NAMES END */
-typedef unsigned char u8;
-struct Widget {
-  virtual void method0();
-  virtual void method1();
-  virtual void method2();
-  virtual void method3();
-  virtual void method4();
-  virtual void method5();
-  virtual void method6();
-  virtual void method7();
-  virtual void method8();
-  virtual void method9();
-  virtual int hit(short, short);
-  u8 pad[12];
-  short x, y;
-  u8 gap[12];
-  struct {
-    u8 lo : 3, flag3 : 1, mid : 2, flag6 : 1, flag7 : 1;
-  } flags;
-  u8 gap2[31];
-  struct {
-    u8 a : 1, b : 1;
-  } state;
-  u8 gap3[23];
-  void *owner;
-};
+#include "wwdiy/display.h"
 
-extern "C" Widget *FindHitWidget(Widget *w, short x,
-                                                   short y) {
-  if (!w->owner)
+/* CDisplayObject's FIND_HIT (vtable slot 15): the object itself when it
+ * can take touches (a receiver, visible and shown, not locked, not
+ * passTouch) and CONTAINS the screen point (x, y); otherwise 0. */
+extern "C" DisplayObject *FindHitWidget(DisplayObject *object, short x, short y) {
+  if (!object->receiver)
     return 0;
-  if (!w->flags.flag3 || !w->state.a)
+  if (!object->flags.visible || !object->motionFlags.shown)
     return 0;
-  if (w->flags.flag7 || w->state.b)
+  if (object->flags.locked || object->motionFlags.locked)
     return 0;
-  if (w->flags.flag6)
+  if (object->flags.passTouch)
     return 0;
-  return w->hit(x - w->x, y - w->y) ? w : 0;
+  return DISPLAY_VIRTUAL(object)->Contains((short)(x - object->screenX), (short)(y - object->screenY)) ? object : 0;
 }

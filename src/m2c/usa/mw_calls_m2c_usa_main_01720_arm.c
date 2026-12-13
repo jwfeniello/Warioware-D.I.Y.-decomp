@@ -4,6 +4,7 @@
 #define DestructWidget_0203a420 main_0203a420_usa_m2c
 #define GetScenePromptConfig main_0203a2dc_usa_m2c
 #define IsSceneEnabled main_02039dbc_usa_m2c
+#define gLid target_021a2b3c
 #define DestroySoundHandle target_02005b70
 #define DoNothing_02009ec8 target_02009ec8
 #define DestroyMemberAt20 target_0200cd04
@@ -19,7 +20,7 @@ typedef s32 M2C_UNK;
  DestroySoundHandle();
  DoNothing_02009ec8();
  DestroyMemberAt20();
-extern M2C_UNK target_021a2b3c;
+extern M2C_UNK gLid;
 extern M2C_UNK target_021a4d24;
 extern s32 gEditLock;
 
@@ -76,7 +77,7 @@ void GetScenePromptConfig(void *arg0, u32 arg1) {
         break;
     }
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(&target_021a2b3c, u8 *, 5) = (u8) (M2C_FIELD(&target_021a2b3c, u8 *, 5) & ~4);
+    M2C_FIELD(&gLid, u8 *, 5) = (u8) (M2C_FIELD(&gLid, u8 *, 5) & ~4);
 }
 
 s32 IsSceneEnabled(void) {

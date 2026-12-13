@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressLessonsOk ov004_021e75a4_usa_point_update
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define ActivateButtonAndPlaySound target_02037bd4
 /* NAMES END */
 #include "wwdiy/company.h"
@@ -13,7 +13,7 @@ typedef signed char s8;
 #define VOLATILE(field) (*(volatile __typeof__(field) *)&(field))
 
 extern s32 gCompanyCallbacks[];
-void ShowControlWithParams(SceneFade *fade, s32 mode, s32 frames, s32 v, s8 w);
+void StartDisplayFade(SceneFade *fade, s32 mode, s32 frames, s32 v, s8 w);
 void ActivateButtonAndPlaySound(CompanyScene *scene, CompanySprite *button, s32 state, s32 animation, s32 sound);
 
 /* The lessons room's OK button (lessonSprites[15]): fades out to the
@@ -21,7 +21,7 @@ void ActivateButtonAndPlaySound(CompanyScene *scene, CompanySprite *button, s32 
  * SwitchMenuDisplayMode). */
 void PressLessonsOk(CompanyScene *scene, CompanySprite *button) {
     ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
-    ShowControlWithParams(&scene->fade, SCENE_FADE_OUT, COMPANY_FADE_FRAMES, 1, 1);
+    StartDisplayFade(&scene->fade, SCENE_FADE_OUT, COMPANY_FADE_FRAMES, 1, 1);
     VOLATILE(scene->nextRoom) = COMPANY_ROOM_STEPS;
     {
         struct Point { s32 x, y; } point;

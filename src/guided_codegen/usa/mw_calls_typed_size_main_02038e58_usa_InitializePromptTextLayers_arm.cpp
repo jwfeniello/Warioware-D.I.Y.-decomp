@@ -8,7 +8,7 @@
 #define FillTilemapSequence target_02009770
 #define NNS_G2dCharCanvasInitForBG target_0208b098
 #define NNS_G2dTextCanvasInit target_0203734c
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define gBgLayers target_021a0ad0
 #define gSubBg1 target_021a0b34
 #define LoadTwoResources target_0200136c
@@ -45,7 +45,7 @@ void LoadTwoResources(u8 *), InitCanvasSurface(CanvasSurface *, int, int),
     NNS_G2dTextCanvasInit(SceneTextCanvas *, SceneCharCanvas *, u8 *, int, int),
     QueueCanvasToVram(CanvasSurface *, int, int),
     MoveWidgetToAbsolutePositionAlt(SceneWidget *, int, int, int, int),
-    AttachChildToVector_02010eb0(SceneList *, SceneWidget *);
+    AddDisplayChild(SceneList *, SceneWidget *);
 }
 
 #define BAR_SCREEN_SUB_BG1 5             /* gBgLayers index of sub BG1 */
@@ -115,7 +115,7 @@ extern "C" void InitializePromptTextLayers(SceneBase *scene, const char *message
     ((MenuWidget *)&scene->widgets[1])->step = gSceneSteps[SCENE_STEP_BG_SCROLL_1EC];
     MoveWidgetToAbsolutePositionAlt(&scene->widgets[1], 2, 32, 16, 1);
     ((MotionFlags *)&scene->widgets[1].motion[8])->active = 1;
-    AttachChildToVector_02010eb0(&scene->control, &scene->widgets[1]);
+    AddDisplayChild(&scene->control, &scene->widgets[1]);
   }
-  AttachChildToVector_02010eb0(&scene->control, &scene->widgets[MENU_BAR_WIDGET]);
+  AddDisplayChild(&scene->control, &scene->widgets[MENU_BAR_WIDGET]);
 }

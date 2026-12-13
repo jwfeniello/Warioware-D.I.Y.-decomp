@@ -4,7 +4,7 @@
 #define OpenMakerImportObjectPicker target_021e45a8
 #define ResetAnimationIfActive target_0200e460
 #define CloseControlIfOpen target_0200e4a4
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define OpenMakerImportAnimationChooser target_021e4c38
 #define gSaveManagerHigh target_021cad24
 #define CountObjectAnimations target_02031408
@@ -18,7 +18,7 @@ typedef s32 M2C_UNK;
 
  ResetAnimationIfActive();
  CloseControlIfOpen();
- SetAnimationActive();
+ SetMotionReverse();
  OpenMakerImportObjectPicker();
  OpenMakerImportAnimationChooser();
 extern M2C_UNK gSaveManagerHigh;
@@ -28,7 +28,7 @@ extern s32 gMakerObject;
 /* Opens and restarts a widget's animation. */
 #define RESTART(widget) \
     CloseControlIfOpen(widget); \
-    SetAnimationActive(widget, 1); \
+    SetMotionReverse(widget, 1); \
     ResetAnimationIfActive(widget)
 
 /* Shows the animations of the chosen object: with two or more animations

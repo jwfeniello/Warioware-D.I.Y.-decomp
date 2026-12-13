@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ClearNetworkBuffer main_02024664_usa_m2c_records_members_sweep_sp2p4_natural
-#define MemClearWrapper target_02020b8c
+#define OnFriendDeleted main_02024664_usa_m2c_records_members_sweep_sp2p4_natural
+#define TransferAssertFailed target_02020b8c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -17,20 +17,20 @@ struct Data_ClearNetworkBuffer_arg2 {
     u8 padding_84[8];
     s32 field_8c;
 };
-void MemClearWrapper(s32);
+void TransferAssertFailed(s32);
 
-void ClearNetworkBuffer(s32 arg0, s32 arg1, struct Data_ClearNetworkBuffer_arg2 *arg2) {
+void OnFriendDeleted(s32 arg0, s32 arg1, struct Data_ClearNetworkBuffer_arg2 *arg2) {
     if (arg2->field_80 == NULL) {
-        MemClearWrapper(0x16D7);
+        TransferAssertFailed(0x16D7);
     }
     if ((arg0 < 0) || (arg0 >= (s32) arg2->field_8c)) {
-        MemClearWrapper(0x16D8);
+        TransferAssertFailed(0x16D8);
     }
     if ((arg1 < 0) || (arg1 >= (s32) arg2->field_8c)) {
-        MemClearWrapper(0x16D9);
+        TransferAssertFailed(0x16D9);
     }
     if (arg0 != arg2->field_80[arg0]) {
-        MemClearWrapper(0x16DC);
+        TransferAssertFailed(0x16DC);
     }
     arg2->field_80[arg0] = (u32) arg1;
     arg2->field_2 = 1;

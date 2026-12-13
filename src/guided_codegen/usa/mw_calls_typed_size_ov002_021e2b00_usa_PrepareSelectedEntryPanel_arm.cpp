@@ -4,7 +4,7 @@
 #define SetUpShelfView target_021e97e8
 #define SetEntryAnimation target_02011960
 #define SetBgLayersVisibility_021ecc44 target_021ecc44
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 #define ResetMenuPanelLayout target_0204263c
 #define SetControlVisibility target_0200ea20
 #define IsSaveRecordMatch target_02040094
@@ -19,7 +19,7 @@ extern int gShopEntryMode;
 extern u8 gSaveManager[];
 extern MemberCallbackRecord gShopSteps[];
 void SetUpShelfView(ShopScene *, int, int), SetEntryAnimation(MenuSprite *, int, int),
-    SetBgLayersVisibility_021ecc44(ShopScene *, int), RestartControlAnimation(SceneList *, int),
+    SetBgLayersVisibility_021ecc44(ShopScene *, int), StartMotionDelay(SceneList *, int),
     ResetMenuPanelLayout(ShopCase *), SetControlVisibility(SceneList *, int);
 int IsSaveRecordMatch(Shelf *, int), IsValidArchiveHeader(u8 *);
 }
@@ -57,7 +57,7 @@ extern "C" void PrepareSelectedEntryPanel(ShopScene *scene) {
   SetBgLayersVisibility_021ecc44(scene, 0);
   u8 *data = gSaveManager + 0x3000; /* SaveManager.workBuffers[0] */
   if (data && IsValidArchiveHeader(data)) {
-    RestartControlAnimation(&scene->panelList, 1);
+    StartMotionDelay(&scene->panelList, 1);
     MemberCallbackRecord p = gShopSteps[SHOP_STEP_PANEL_AND_SET_POS_B];
     p.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
     *(MemberCallbackRecord *)&scene->panelList.done = p;

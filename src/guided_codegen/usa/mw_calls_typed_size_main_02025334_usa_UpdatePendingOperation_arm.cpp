@@ -1,136 +1,136 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdatePendingOperation main_02025334_usa_UpdatePendingOperation
-#define MemClearWrapper target_02020b8c
+#define UpdateNdOperation main_02025334_usa_UpdatePendingOperation
+#define TransferAssertFailed target_02020b8c
 #define SetPendingFlagFC6 target_02025320
-#define MarkOperationStarted target_02020d9c
+#define GetLastConnectionState target_0202324c
+#define EndTransferOperation target_02020d9c
 #define SetOperationBusyFlag target_020256ac
 #define FinishPendingOperation target_02020ce8
 #define ClearPendingOperationFlag target_020256e0
 #define FinishPendingOperationChecked target_02020d3c
 #define BeginPendingOperation target_02025620
-#define FinishBackgroundOperation target_02020c98
+#define BeginTransferOperation target_02020c98
 #define ClearPendingOperationFlag_02025678 target_02025678
 #define SetWorkerBusyFlagChecked target_020257b8
 #define ClearTransferState target_0202570c
-#define GetLastConnectionState target_0202324c
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/transfer_worker.h"
+
 typedef void (*Callback)();
-struct Phase {
-  u8 enabled, opening, pending, closing, ready;
+/* TransferWorker.ndCall: the ND call whose callback is awaited. */
+enum NdCall {
+  ND_CALL_INIT = 0,     /* DWC_NdInitAsync */
+  ND_CALL_COUNT = 1,    /* its success copies ndValue to ndCount */
+  ND_CALL_LIST = 2,     /* its success sets ndListReady */
+  ND_CALL_FILE = 3
 };
-struct State {
-  u8 pad[104];
-  void *a;
-  void *b;
-  char gap[0xf20 - 0x70];
-  int next;
-  char gap2[60];
-  u8 waiting, pad2[10], active;
-  char gap3[24];
-  int error;
-  char gap4[57];
-  Phase phase;
-  u8 stalled, failed;
-  char gap5[4];
-  int previous, current;
-  char gap6[8];
-  u8 done, busy, finished, pad3;
-  int operation, result;
-  u8 ending, ended;
-};
+#define ND_RESULT_STOP 6   /* a result that stops operation B without failing it */
+
+/* The TransferOperation routines (wwdiy/transfer_worker.h): 0x02020c98
+ * starts an operation, 0x02020d9c ends one. ov030, probably NitroDWC:
+ * 0x02216a24 DWC_NdInitAsync(callback, gamecd, passwd), 0x02216b3c
+ * DWC_NdCleanupAsync(callback). */
 extern "C" {
-void MemClearWrapper(int), MarkOperationStarted(Phase *), SetOperationBusyFlag(State *),
-    FinishPendingOperation(Phase *), ClearPendingOperationFlag(State *),
-    FinishPendingOperationChecked(Phase *), SetPendingFlagFC6(State *),
-    BeginPendingOperation(State *), FinishBackgroundOperation(Phase *),
-    ClearPendingOperationFlag_02025678(State *), SetWorkerBusyFlagChecked(), ClearTransferState();
-int target_02216b3c(Callback), GetLastConnectionState(State *),
-    target_02216a24(Callback, void *, void *);
+void TransferAssertFailed(int), EndTransferOperation(TransferOperation *),
+    SetOperationBusyFlag(TransferWorker *), FinishPendingOperation(TransferOperation *),
+    ClearPendingOperationFlag(TransferWorker *), FinishPendingOperationChecked(TransferOperation *),
+    SetPendingFlagFC6(TransferWorker *), BeginPendingOperation(TransferWorker *),
+    BeginTransferOperation(TransferOperation *), ClearPendingOperationFlag_02025678(TransferWorker *),
+    SetWorkerBusyFlagChecked(), ClearTransferState();
+int target_02216b3c(Callback), GetLastConnectionState(TransferWorker *),
+    target_02216a24(Callback, char *, char *);
 }
 
-extern "C" void UpdatePendingOperation(State *s) {
-  Phase *p = &s->phase;
-  if (s->error)
-    s->phase.enabled = 0;
-  if (p->closing) {
-    if (!s->ending)
-      MemClearWrapper(6866);
-    if (!s->ended)
+/* Runs operation B, the Nintendo download (DWC_Nd*, probably), once an
+ * update: finishes a pending DWC_NdCleanupAsync; on a stop request (or
+ * once the game disabled the operation) starts the cleanup; takes the
+ * result of the ND call in flight (ndCall) and records a failure; and,
+ * when enabled and idle, with GetLastConnectionState (the level the
+ * queue ends at) non-zero, no level step waiting, no level move queued
+ * and nothing failed, starts DWC_NdInitAsync with the configured game
+ * code and password. */
+extern "C" void UpdateNdOperation(TransferWorker *worker) {
+  TransferOperation *op = &worker->operationB;
+  if (worker->errorState)
+    worker->operationB.enabled = 0;
+  if (op->finishing) {
+    if (!worker->ndCleanupBusy)
+      TransferAssertFailed(6866);
+    if (!worker->ndCleanupDone)
       return;
-    s->ending = 0;
-    s->ended = 0;
-    MarkOperationStarted(p);
-    s->stalled = 0;
-    s->active = 0;
+    worker->ndCleanupBusy = 0;
+    worker->ndCleanupDone = 0;
+    EndTransferOperation(op);
+    worker->operationBPending = 0;
+    worker->ndStarted = 0;
   }
-  if ((s->stalled || (!p->enabled && p->pending)) && !s->busy) {
-    if (p->pending) {
-      if (s->ending)
-        MemClearWrapper(6890);
-      SetOperationBusyFlag(s);
+  if ((worker->operationBPending || (!op->enabled && op->running)) && !worker->ndBusy) {
+    if (op->running) {
+      if (worker->ndCleanupBusy)
+        TransferAssertFailed(6890);
+      SetOperationBusyFlag(worker);
       if (target_02216b3c(SetWorkerBusyFlagChecked))
-        FinishPendingOperation(p);
+        FinishPendingOperation(op);
       else
-        ClearPendingOperationFlag(s);
+        ClearPendingOperationFlag(worker);
     }
-    if (p->ready)
-      s->stalled = 0;
-    if (s->stalled || (!p->enabled && p->pending) || p->closing)
+    if (op->idle)
+      worker->operationBPending = 0;
+    if (worker->operationBPending || (!op->enabled && op->running) || op->finishing)
       return;
   }
-  if (p->closing)
-    MemClearWrapper(6924);
-  if (s->busy) {
-    if (!s->finished)
+  if (op->finishing)
+    TransferAssertFailed(6924);
+  if (worker->ndBusy) {
+    if (!worker->ndDone)
       return;
-    s->busy = 0;
-    s->finished = 0;
-    int special = s->result == 6, bad = 0;
-    if (s->result && !special)
+    worker->ndBusy = 0;
+    worker->ndDone = 0;
+    int stopped = worker->ndResult == ND_RESULT_STOP, bad = 0;
+    if (worker->ndResult && !stopped)
       bad = 1;
-    switch (s->operation) {
-    case 0:
-      if (!p->opening)
-        MemClearWrapper(6954);
-      if (p->opening) {
-        FinishPendingOperationChecked(p);
-        if (special)
-          SetPendingFlagFC6(s);
+    switch (worker->ndCall) {
+    case ND_CALL_INIT:
+      if (!op->started)
+        TransferAssertFailed(6954);
+      if (op->started) {
+        FinishPendingOperationChecked(op);
+        if (stopped)
+          SetPendingFlagFC6(worker);
       }
       break;
-    case 1:
-      if (!special && !bad)
-        s->previous = s->current;
+    case ND_CALL_COUNT:
+      if (!stopped && !bad)
+        worker->ndCount = worker->ndValue;
       break;
-    case 2:
-      if (!special && !bad)
-        s->done = 1;
+    case ND_CALL_LIST:
+      if (!stopped && !bad)
+        worker->ndListReady = 1;
       break;
-    case 3:
-      if (!special && !bad) {
+    case ND_CALL_FILE:
+      if (!stopped && !bad) {
       }
       break;
     default:
-      MemClearWrapper(7008);
+      TransferAssertFailed(7008);
       break;
     }
     if (bad) {
-      SetPendingFlagFC6(s);
-      s->failed = 1;
+      SetPendingFlagFC6(worker);
+      worker->ndFailed = 1;
     }
   }
-  if (p->enabled && p->ready && GetLastConnectionState(s) && !s->waiting &&
-      s->next == 3 && !s->failed) {
-    if (!s->a)
-      MemClearWrapper(7036);
-    if (!s->b)
-      MemClearWrapper(7037);
-    BeginPendingOperation(s);
-    if (target_02216a24(ClearTransferState, s->a, s->b)) {
-      s->active = 1;
-      FinishBackgroundOperation(p);
+  if (op->enabled && op->idle && GetLastConnectionState(worker) && !worker->levelStepWaiting &&
+      worker->levelQueue[0] == TRANSFER_LEVEL_NONE && !worker->ndFailed) {
+    if (!worker->config.ndGameCode)
+      TransferAssertFailed(7036);
+    if (!worker->config.ndPassword)
+      TransferAssertFailed(7037);
+    BeginPendingOperation(worker);
+    if (target_02216a24(ClearTransferState, worker->config.ndGameCode, worker->config.ndPassword)) {
+      worker->ndStarted = 1;
+      BeginTransferOperation(op);
     } else
-      ClearPendingOperationFlag_02025678(s);
+      ClearPendingOperationFlag_02025678(worker);
   }
 }

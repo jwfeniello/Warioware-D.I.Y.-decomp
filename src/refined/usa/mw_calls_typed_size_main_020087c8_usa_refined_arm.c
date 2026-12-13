@@ -5,38 +5,43 @@
 #define gDmaQueue target_020c88a4
 #define GetGraphicsTileBase target_02008ac0
 /* NAMES END */
+#include "wwdiy/widget.h"
 typedef unsigned int u32;
-typedef int s32;
-typedef s32 M2C_UNK;
-#define NULL 0
 
-M2C_UNK QueueDmaCopy();
-extern M2C_UNK gDmaQueue;
-s32 GetGraphicsTileBase();
+void QueueDmaCopy(int *queue, int source, int destination, int size, int width, u32 extra);
+extern int gDmaQueue;
+int GetGraphicsTileBase(unsigned int target);
 
-void UploadSpriteTilesToVram(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u32 *arg4) {
-    u32 var_r4 = arg4;
+/* Queues DMA copies of `size` bytes from `source` to byte `offset` of the
+ * character base of each target in `target` (main/sub engine, BG/OBJ).
+ * `extra` goes with the first copy only, the others get null. */
+void UploadSpriteTilesToVram(int target, int source, int offset, int size, u32 *extra) {
+    /* An integer copy of `extra`; a pointer copy compiles differently. */
+    u32 first = (u32) extra;
 
-    if (arg3 != 0) {
-        if (arg0 & 0x10) {
-            if (arg0 & 4) {
-                QueueDmaCopy(&gDmaQueue, arg1, arg2 + GetGraphicsTileBase(arg0 & ~0x28), arg3, 0x20, var_r4);
-                var_r4 = NULL;
+    if (size != 0) {
+        if (target & GRAPHICS_MAIN_ENGINE) {
+            if (target & GRAPHICS_BG) {
+                QueueDmaCopy(&gDmaQueue, source, offset + GetGraphicsTileBase(GRAPHICS_ONLY_MAIN_BG(target)),
+                             size, DMA_WIDTH_32, first);
+                first = 0;
             }
-            if (arg0 & 8) {
-                QueueDmaCopy(&gDmaQueue, arg1, arg2 + GetGraphicsTileBase(arg0 & ~0x24), arg3, 0x20, var_r4);
-                var_r4 = NULL;
+            if (target & GRAPHICS_OBJ) {
+                QueueDmaCopy(&gDmaQueue, source, offset + GetGraphicsTileBase(GRAPHICS_ONLY_MAIN_OBJ(target)),
+                             size, DMA_WIDTH_32, first);
+                first = 0;
             }
         }
-        if (arg0 & 0x20) {
-            if (arg0 & 4) {
-                QueueDmaCopy(&gDmaQueue, arg1, arg2 + GetGraphicsTileBase(arg0 & ~0x18), arg3, 0x20, var_r4);
-                var_r4 = NULL;
+        if (target & GRAPHICS_SUB_ENGINE) {
+            if (target & GRAPHICS_BG) {
+                QueueDmaCopy(&gDmaQueue, source, offset + GetGraphicsTileBase(GRAPHICS_ONLY_SUB_BG(target)),
+                             size, DMA_WIDTH_32, first);
+                first = 0;
             }
-            if (arg0 & 8) {
-                QueueDmaCopy(&gDmaQueue, arg1, arg2 + GetGraphicsTileBase(arg0 & ~0x14), arg3, 0x20, var_r4);
+            if (target & GRAPHICS_OBJ) {
+                QueueDmaCopy(&gDmaQueue, source, offset + GetGraphicsTileBase(GRAPHICS_ONLY_SUB_OBJ(target)),
+                             size, DMA_WIDTH_32, first);
             }
         }
     }
 }
-

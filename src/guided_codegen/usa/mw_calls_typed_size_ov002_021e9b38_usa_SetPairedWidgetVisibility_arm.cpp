@@ -3,7 +3,7 @@
 #define InitMenuButtonFromLayout target_021e9a6c
 #define SetWidgetListEnabled target_021e9ab0
 #define SetControlVisibility target_0200ea20
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
@@ -17,7 +17,7 @@ extern u8 target_021efff0[], target_021f01cc[];
 extern MemberCallbackRecord gShopSteps[];
 void InitMenuButtonFromLayout(ShopScene *, MenuSprite *, u8 *),
     SetWidgetListEnabled(ShopScene *, SceneList *, int, MemberCallbackRecord),
-    SetControlVisibility(MenuSprite *, int), SetAnimationActive(MenuSprite *, int);
+    SetControlVisibility(MenuSprite *, int), SetMotionReverse(MenuSprite *, int);
 }
 
 /* Shows or hides the two sprites of the pair list. When `active`, the first
@@ -40,6 +40,6 @@ extern "C" void SetExitButtonEnabled(ShopScene *scene, int active, MemberCallbac
   for (int i = 0; i < 2; i++) {
     MenuSprite *sprite = &scene->pairSprites[i];
     SetControlVisibility(sprite, 1);
-    SetAnimationActive(sprite, active);
+    SetMotionReverse(sprite, active);
   }
 }

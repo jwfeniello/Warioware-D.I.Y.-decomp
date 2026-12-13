@@ -1,25 +1,29 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GetTilemapCellAddress main_020099ec_usa_GetTilemapCellAddress
-#define LoadFile target_02001304
-#define AllocWithFlags target_02002730
-#define FreeHeapLocked target_0200274c
-#define MI_UncompressLZ8 target_02095860
-#define GetNscrScreenData target_020885a0
-#define AllocTilemapBuffer target_02008cb4
-#define CopyGraphicsDataToVram target_02008f1c
 /* NAMES END */
-typedef unsigned char u8;typedef unsigned short u16;struct Tilemap{int pad;u8* data;u16 reserved,width,height,format;};struct Screen{u16 width,height,color,format;unsigned bytes;u8 tiles[1];};extern "C"{void* LoadFile(const char*,int),*AllocWithFlags(unsigned,int);void FreeHeapLocked(void*),MI_UncompressLZ8(void*,void*),GetNscrScreenData(void*,Screen**),AllocTilemapBuffer(Tilemap*,u16,u16),CopyGraphicsDataToVram(Tilemap*,int,void*,int,unsigned);}
+#include "wwdiy/widget.h"
+typedef unsigned char u8;
 
-#define BPP (map->format == 1 ? 1 : 2)
+#define CELLS ((u8 *)map->cells)
+#define CELL_BYTES TILEMAP_CELL_BYTES(map)
+
+/* Returns the address of cell (x, y). A map up to 32 cells wide is stored
+ * row by row; a wider one as TILEMAP_BLOCK_WIDTH-wide blocks of its full
+ * height one after another, the last block only as wide as the remaining
+ * columns (width % 32). The block offset keeps the height in a local and
+ * multiplies it in this order; other orders compile differently. */
 extern "C" u8 *GetTilemapCellAddress(Tilemap *map, unsigned x, unsigned y) {
-  if (map->width <= 32)
-    return map->data + x * BPP + (y * BPP) * map->width;
-  if (map->width / 32 <= x / 32) {
-    unsigned h = map->height;
-    return map->data + (x % 32) * BPP + (y * BPP) * (map->width % 32) + (x / 32) * (BPP * (h * 32));
+  if (map->width <= TILEMAP_BLOCK_WIDTH)
+    return CELLS + x * CELL_BYTES + (y * CELL_BYTES) * map->width;
+  if (map->width / TILEMAP_BLOCK_WIDTH <= x / TILEMAP_BLOCK_WIDTH) {
+    unsigned height = map->height;
+    return CELLS + (x % TILEMAP_BLOCK_WIDTH) * CELL_BYTES
+        + (y * CELL_BYTES) * (map->width % TILEMAP_BLOCK_WIDTH)
+        + (x / TILEMAP_BLOCK_WIDTH) * (CELL_BYTES * (height * TILEMAP_BLOCK_WIDTH));
   }
   {
-    unsigned h = map->height;
-    return map->data + (x % 32) * BPP + (y * BPP) * 32 + (x / 32) * (BPP * (h * 32));
+    unsigned height = map->height;
+    return CELLS + (x % TILEMAP_BLOCK_WIDTH) * CELL_BYTES + (y * CELL_BYTES) * TILEMAP_BLOCK_WIDTH
+        + (x / TILEMAP_BLOCK_WIDTH) * (CELL_BYTES * (height * TILEMAP_BLOCK_WIDTH));
   }
 }

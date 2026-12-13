@@ -1,99 +1,109 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateSceneStack main_020022d0_usa_UpdateSceneStack
-#define CreateChildSceneObject target_02002620
+#define CreateSceneForMode target_02002620
 /* NAMES END */
 #pragma always_inline on
+#include "wwdiy/system.h"
 typedef unsigned char u8;
-struct GameScene {
-  virtual ~GameScene();
+
+/* A scene (SceneBase in wwdiy/scene.h) as the manager sees it. */
+struct SceneObject {
+  virtual ~SceneObject();
   virtual void slot2();
   virtual void slot3();
-  virtual void enter();
+  virtual void enter();            /* starts a newly built scene */
   virtual void slot5();
   virtual void slot6();
   virtual void slot7();
-  virtual void update(int);
+  virtual void update(int frameTime);
   virtual void slot9();
   virtual void slot10();
   virtual void slot11();
-  virtual void suspend();
-  virtual void resume();
-  u8 storage[16];
-  int id, parameters[8];
+  virtual void suspend();          /* before another scene is pushed on it */
+  virtual void resume();           /* back on top after a pop */
+  u8 pad4[12];
+  SceneManager *manager;           /* 0x10 */
+  int mode;                        /* 0x14 */
+  int parameters[SCENE_PARAMETERS]; /* 0x18 */
 };
-struct SceneEvents {
-  virtual void unused();
-  virtual void leave(int);
-  virtual void suspend(int);
-  virtual void resume(int);
+/* The factory's notifications, by mode (slot 0, create, is called by
+ * CreateSceneForMode). */
+struct SceneFactory {
+  virtual void create();
+  virtual void left(int mode);
+  virtual void suspended(int mode);
+  virtual void resumed(int mode);
 };
-struct SceneManager {
-  u8 reserved[28];
-  int updateArg, unknown;
-  GameScene *active;
-  SceneEvents *events;
-  GameScene *saved[8];
-  int ids[8], depth, next, previous, root, parameters[8], destination;
-  u8 replace, push, pop, unwind, reset, keep;
-};
-extern "C" void CreateChildSceneObject(SceneManager *, int);
+extern "C" void CreateSceneForMode(SceneManager *, int);
 
+/* The active scene goes away for a request: on a push it is suspended and
+ * either kept on the stack or deleted (`keep`), and its mode is pushed; on
+ * any other request it is deleted. */
 static inline void transition(SceneManager *m) {
   if (m->active) {
     if (m->push) {
-      m->previous = m->active->id;
+      m->previousMode = m->active->mode;
       m->active->suspend();
-      m->ids[m->depth] = m->active->id;
+      m->modes[m->depth] = m->active->mode;
       if (m->keep) {
-        m->saved[m->depth] = m->active;
-        m->events->suspend(m->ids[m->depth]);
+        m->suspended[m->depth] = m->active;
+        m->factory->suspended(m->modes[m->depth]);
       } else {
-        m->saved[m->depth] = 0;
+        m->suspended[m->depth] = 0;
         if (m->active) {
           delete m->active;
           m->active = 0;
         };
-        m->events->suspend(m->ids[m->depth]);
+        m->factory->suspended(m->modes[m->depth]);
       }
       ++m->depth;
     } else if (m->replace || m->pop || m->unwind || m->reset) {
-      int id = m->active->id;
-      m->previous = id;
+      int mode = m->active->mode;
+      m->previousMode = mode;
       if (m->active) {
         delete m->active;
         m->active = 0;
       };
-      m->events->leave(id);
+      m->factory->left(mode);
     }
   }
 }
 
+/* The scene manager's frame: carries out the pending request, then updates
+ * the active scene with the frame time.
+ * - reset: the stack is emptied (the suspended modes except the bottom
+ *   one are told they left) and the scene of rootMode is built and
+ *   started;
+ * - push or replace: the scene of nextMode is built and started;
+ * - pop (and unwind, which first leaves the suspended modes above the one
+ *   equal to `destination`): the top of the stack comes back, the kept
+ *   scene with the pending parameters or a newly built one, and resumes. */
 extern "C" void UpdateSceneStack(SceneManager *m) {
   transition(m);
   if (m->reset) {
     m->reset = 0;
     if (--m->depth >= 1) {
       while (m->depth >= 1) {
-        m->events->leave(m->ids[m->depth]);
+        m->factory->left(m->modes[m->depth]);
         --m->depth;
       }
     }
-    CreateChildSceneObject(m, m->root);
+    CreateSceneForMode(m, m->rootMode);
     m->active->enter();
   } else if (m->push || m->replace) {
     m->push = 0;
     m->replace = 0;
-    CreateChildSceneObject(m, m->next);
+    CreateSceneForMode(m, m->nextMode);
     m->active->enter();
   } else if (m->pop || m->unwind) {
     if (m->unwind) {
       m->unwind = 0;
       if (m->depth >= 1) {
         while (m->depth >= 1) {
-          int id = m->ids[m->depth - 1];
-          if (m->destination == id)
+          int mode = m->modes[m->depth - 1];
+          if (m->destination == mode)
             break;
-          m->events->leave(id);
+          m->factory->left(mode);
           --m->depth;
         }
       }
@@ -101,19 +111,19 @@ extern "C" void UpdateSceneStack(SceneManager *m) {
     m->pop = 0;
     if (m->depth >= 1) {
       --m->depth;
-      if (m->saved[m->depth]) {
-        m->active = m->saved[m->depth];
-        for (int i = 0; i < 8; i++) {
+      if (m->suspended[m->depth]) {
+        m->active = m->suspended[m->depth];
+        for (int i = 0; i < SCENE_PARAMETERS; i++) {
           m->active->parameters[i] = m->parameters[i];
           m->parameters[i] = 0;
         }
-        m->events->resume(m->active->id);
+        m->factory->resumed(m->active->mode);
       } else {
-        CreateChildSceneObject(m, m->ids[m->depth]);
+        CreateSceneForMode(m, m->modes[m->depth]);
       }
       m->active->resume();
     }
   }
   if (m->active)
-    m->active->update(m->updateArg);
+    m->active->update(m->task.frameTime);
 }

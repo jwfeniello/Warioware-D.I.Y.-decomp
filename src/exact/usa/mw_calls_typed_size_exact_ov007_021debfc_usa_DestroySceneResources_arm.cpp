@@ -2,9 +2,10 @@
 #define DeleteRecordPlayer ov007_021debfc_usa_DestroySceneResources
 #define DestroyArray target_020b6020
 #define DestructWidget_02012898 target_02012898
-#define DestructWidgetList_02012908 target_02012908
+#define DestructDisplayContainer target_02012908
 #define DestroySoundHandle target_02005b70
 #define DestructImageBuffer target_01ff81fc
+#define gLid target_021a2b3c
 #define ShutdownSceneResources_021e009c target_021e009c
 #define DestructSceneBase target_0203553c
 #define OperatorDelete_02002878 target_02002878
@@ -19,7 +20,7 @@ extern "C" {
  * destructor. data_021a2b3c[5] holds flags; the constructor clears bits 6-7
  * and sets bit 3, the destructor does the opposite. */
 extern u8 target_021e55d4[], target_021e56a4[], target_021e5634[],
-    target_021a2b3c[], target_021e545c[];
+    gLid[], target_021e545c[];
 RecordPlayer *ShutdownSceneResources_021e009c(RecordPlayer *);
 u8 *DestroyArray(void *, int, int, void (*)(u8 *));
 void DestructImageBuffer(u8 *);
@@ -28,7 +29,7 @@ void DestroySoundHandle(u8 *);
 void DestructTilemap(u8 *);
 void DestroyMemberAt20(u8 *);
 void DestructWidget_02012898(u8 *);
-void DestructWidgetList_02012908(void *);
+void DestructDisplayContainer(void *);
 }
 
 /* The record player's deleting destructor: DestroySceneResources_021de960,
@@ -38,8 +39,8 @@ extern "C" RecordPlayer *DeleteRecordPlayer(RecordPlayer *player) {
   *(u8 **)((u8 *)player + RECORD_PLAYER_VIRTUAL_BASE) = target_021e56a4;
   player->base.control.vtable = target_021e5634;
   ShutdownSceneResources_021e009c(player);
-  target_021a2b3c[5] &= ~8;
-  target_021a2b3c[5] |= 192;
+  gLid[5] &= ~8;
+  gLid[5] |= 192;
   DestroyArray(player->cardTitles, RECORD_PLAYLIST_MAX, sizeof(CanvasSurface), DestructImageBuffer);
   DestroyArray(player->rowTitles[2], RECORD_PLAYLIST_MAX, sizeof(CanvasSurface), DestructImageBuffer);
   DestroyArray(player->rowTitles[1], RECORD_PLAYLIST_MAX, sizeof(CanvasSurface), DestructImageBuffer);
@@ -51,25 +52,25 @@ extern "C" RecordPlayer *DeleteRecordPlayer(RecordPlayer *player) {
   DestroySoundHandle(player->fade.sound);
   DestroyMemberAt20(player->fade.motion);
   DestroyArray(player->card, RECORD_CARDS, sizeof(RecordSprite), DestructWidget_02012898);
-  DestructWidgetList_02012908(&player->cardList);
+  DestructDisplayContainer(&player->cardList);
   DestroyArray(player->meters, MUSIC_TRACKS * RECORD_LEVEL_BARS, sizeof(RecordSprite), DestructWidget_02012898);
-  DestructWidgetList_02012908(&player->meterList);
+  DestructDisplayContainer(&player->meterList);
   DestroyArray(player->beatLights, 16, sizeof(RecordSprite), DestructWidget_02012898);
-  DestructWidgetList_02012908(&player->lightList);
+  DestructDisplayContainer(&player->lightList);
   DestroyArray(&player->playingSprite, 1, sizeof(RecordSprite), DestructWidget_02012898);
-  DestructWidgetList_02012908(&player->playingList);
+  DestructDisplayContainer(&player->playingList);
   DestroyArray(player->beatSprites, 2, sizeof(RecordSprite), DestructWidget_02012898);
-  DestructWidgetList_02012908(&player->beatList);
+  DestructDisplayContainer(&player->beatList);
   DestroyArray(player->speakers, 2, sizeof(RecordSprite), DestructWidget_02012898);
-  DestructWidgetList_02012908(&player->speakerList);
+  DestructDisplayContainer(&player->speakerList);
   DestroyArray(player->list, RECORD_LIST_WIDGETS, sizeof(RecordSprite), DestructWidget_02012898);
-  DestructWidgetList_02012908(&player->listList);
+  DestructDisplayContainer(&player->listList);
   DestroyArray(player->banks, RECORD_BANK_WIDGETS, sizeof(RecordSprite), DestructWidget_02012898);
-  DestructWidgetList_02012908(&player->bankList);
+  DestructDisplayContainer(&player->bankList);
   DestroyArray(player->display, RECORD_DISPLAYS, sizeof(RecordSprite), DestructWidget_02012898);
-  DestructWidgetList_02012908(&player->displayList);
+  DestructDisplayContainer(&player->displayList);
   DestroyArray(player->buttons, RECORD_BUTTONS, sizeof(RecordSprite), DestructWidget_02012898);
-  DestructWidgetList_02012908(&player->buttonList);
+  DestructDisplayContainer(&player->buttonList);
   DestructTilemap(player->tiles);
   DestructSceneBase(player, target_021e545c);
   OperatorDelete_02002878((u8 *)player);

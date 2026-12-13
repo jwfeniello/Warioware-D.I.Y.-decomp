@@ -9,7 +9,7 @@
 #define LoadTwoResources target_0200136c
 #define DestructTilemap target_02008c44
 #define CopyTilemapRectangle target_0200906c
-#define DrawTileGraphicToLayers target_020169b0
+#define MapTileLayerToBg target_020169b0
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -30,7 +30,7 @@ extern s32 DestructTilemap();
 extern s32 FillTilemapRange();
 extern s32 CopyTilemapRectangle();
 extern s32 LoadScreenTilemap();
-extern s32 DrawTileGraphicToLayers();
+extern s32 MapTileLayerToBg();
 
 /* Words of the layer settings set in the first tab, probably layer
  * priorities. */
@@ -55,7 +55,7 @@ void LoadEditorTabBackground(MicrogameEditor *editor, u8 firstScreen) {
             LoadScreenTilemap(gBgLayers, target_0220f370, 0, 0);
         }
         FillTilemapRange(target_021a0b0c, 0);
-        DrawTileGraphicToLayers(editor->tileGraphics[0], 0, 0, 1, 1, 0, 0);
+        MapTileLayerToBg(editor->tileGraphics[0], 0, 0, 1, 1, 0, 0);
         LAYER_SETTING_64 = 2;
         LAYER_SETTING_70 = 3;
         return;

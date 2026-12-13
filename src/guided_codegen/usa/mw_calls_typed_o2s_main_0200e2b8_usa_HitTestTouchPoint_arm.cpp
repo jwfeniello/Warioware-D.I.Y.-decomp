@@ -1,36 +1,26 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define HitTestTouchPoint main_0200e2b8_usa_HitTestTouchPoint
-#define gTouchInput target_020c97d8
+#define IsTouchHistoryOnDisplayObject main_0200e2b8_usa_HitTestTouchPoint
 #define GetTouchHistoryEntry target_02005950
+#define gTouchInput target_020c97d8
 /* NAMES END */
-typedef unsigned char u8;
-typedef unsigned short u16;
-struct Widget {
-  virtual void method0();
-  virtual void method1();
-  virtual void method2();
-  virtual void method3();
-  virtual void method4();
-  virtual void method5();
-  virtual void method6();
-  virtual void method7();
-  virtual void method8();
-  virtual void method9();
-  virtual int hit(short, short);
-  u8 pad[12];
-  short x, y;
-};
+#include "wwdiy/display.h"
+#include "wwdiy/system.h"
 extern "C" {
-extern u8 gTouchInput[];
-u16 *GetTouchHistoryEntry(u8 *, int);
+TouchSample *GetTouchHistoryEntry(TouchInput *, int);
 }
 
-extern "C" int HitTestTouchPoint(Widget *w, int index) {
-  if (!(GetTouchHistoryEntry(gTouchInput, index)[2] != 0 ? 1 : 0))
+/* Byte 4 of a touch sample: nonzero while the pen is down. */
+#define TOUCH_DOWN(sample) (*(unsigned short *)(sample)->rest)
+
+/* CDisplayObject's slot 12: as TOUCHED for the touch history entry
+ * `index` instead of the newest sample: whether the pen was down there
+ * and CONTAINS that position. */
+extern "C" int IsTouchHistoryOnDisplayObject(DisplayObject *object, int index) {
+  if (!(TOUCH_DOWN(GetTouchHistoryEntry(&gTouchInput, index)) != 0 ? 1 : 0))
     return 0;
-  short y = w->y;
-  y = GetTouchHistoryEntry(gTouchInput, index)[1] - y;
-  short x = w->x;
-  x = GetTouchHistoryEntry(gTouchInput, index)[0] - x;
-  return w->hit(x, y);
+  short y = object->screenY;
+  y = GetTouchHistoryEntry(&gTouchInput, index)->y - y;
+  short x = object->screenX;
+  x = GetTouchHistoryEntry(&gTouchInput, index)->x - x;
+  return DISPLAY_VIRTUAL(object)->Contains(x, y);
 }

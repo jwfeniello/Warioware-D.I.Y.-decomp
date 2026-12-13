@@ -5,9 +5,10 @@
 #define ConfigureTransferPrompt target_021fff34
 #define ShowPromptPlain target_020386ec
 #define PlaySoundEffect target_02005ba4
+#define gMpMgr target_021a2b34
 #define SetTransferPromptEnabled target_02201bec
 #define RequestChannelTransition target_0201def8
-#define SelectMatchingChannelPeer target_0201e050
+#define ConnectToChosenParent target_0201e050
 #define ResetTransferPromptFields target_021fff00
 #define ShowPromptSingleB target_02038600
 #define GetMessageString target_0200c3cc
@@ -42,14 +43,14 @@ void UpdateTransferContextByte(u8 *), CompleteTransferModeSelection(u8 *),
 int IsTransferReceiveModeActive(u8 *);
 }
 extern "C" {
-extern u8 *target_021a2b34;
+extern u8 *gMpMgr;
 void SetTransferPromptEnabled(u8 *, int, int), RequestChannelTransition(u8 *),
-    SelectMatchingChannelPeer(u8 *), ResetTransferPromptFields(u8 *),
+    ConnectToChosenParent(u8 *), ResetTransferPromptFields(u8 *),
     ShowPromptSingleB(u8 *, MemberCallbackRecord, MemberCallbackRecord);
 }
 
 extern "C" void OpenTransferSessionPrompt(u8 *s) {
-  u8 *session = target_021a2b34;
+  u8 *session = gMpMgr;
   PlaySoundEffect(s + 0x4bb80, 38);
   SetTransferPromptEnabled(s, 1, 0);
   if (s[0x25a1]) {
@@ -64,7 +65,7 @@ extern "C" void OpenTransferSessionPrompt(u8 *s) {
     ShowPromptSingleB(s, cb, gNoCallback);
   } else {
     ResetTransferPromptFields(s);
-    SelectMatchingChannelPeer(session);
+    ConnectToChosenParent(session);
     *(MemberCallbackRecord *)(s + 0x2588) = target_02204fa0[199];
     *(int *)(s + 0x2534) = 0;
     u8 *window = IsTransferReceiveModeActive(s) ? s + 0x263c8 : s + 0x26258;

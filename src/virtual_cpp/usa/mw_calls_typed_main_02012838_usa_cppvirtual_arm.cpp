@@ -1,45 +1,22 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DestructControlWithVirtualCleanup main_02012838_usa_cppvirtual
-#define DestructWidgetList_02011b80 target_02011b80
+#define DestructActiveMessage main_02012838_usa_cppvirtual
+#define DestructDisplayContainerBase target_02011b80
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
+#include "wwdiy/display.h"
 
-typedef unsigned char undefined;
-typedef unsigned int undefined4;
-struct DispatchSlot18 {
-    virtual void method_0();
-    virtual void method_1();
-    virtual void method_2();
-    virtual void method_3();
-    virtual void method_4();
-    virtual void method_5();
-    virtual void method_6();
-    virtual void method_7();
-    virtual void method_8();
-    virtual void method_9();
-    virtual void method_10();
-    virtual void method_11();
-    virtual void method_12();
-    virtual void method_13();
-    virtual void method_14();
-    virtual void method_15();
-    virtual void method_16();
-    virtual void method_17();
-    virtual int method_18(...);
-};
-extern "C" M2C_UNK ** DestructWidgetList_02011b80(...);
-extern "C" u8 target_020c07b4[];
+extern "C" void DestructDisplayContainerBase(DisplayContainer *container);
 
-extern "C" undefined * DestructControlWithVirtualCleanup(undefined *arg0)
+/* CActiveMessage's vtable (data_020c07b4). */
+#define gActiveMessageVtable target_020c07b4
+extern "C" const DisplayMethods gActiveMessageVtable[];
 
+/* CActiveMessage's destructor (vtable slot 0): deletes its characters
+ * (its REMOVE_ALL, SwapWidgetListEntries), then runs the container's
+ * destructor. */
+extern "C" DisplayContainer *DestructActiveMessage(DisplayContainer *container)
 {
-  *(undefined4 *)arg0 = ((u32)target_020c07b4);
-  ((DispatchSlot18 *)(arg0))->method_18();
-  DestructWidgetList_02011b80(arg0);
-  return arg0;
+  container->object.methods = gActiveMessageVtable;
+  DISPLAY_VIRTUAL(container)->RemoveAll();
+  DestructDisplayContainerBase(container);
+  return container;
 }
-

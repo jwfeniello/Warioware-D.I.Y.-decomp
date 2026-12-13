@@ -1,14 +1,15 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitializeStageActorWidgets ov023_021e9844_usa_InitializeStageActorWidgets
 #define SetSpriteAnimParams target_020118bc
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define gScreens target_020c94f4
 #define SetControlVisibility target_0200ea20
 #define gPalettes target_021a0a6c
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define SetSpriteAnimationIndex target_0200aa2c
 #define LoadPaletteFromBuffer target_02007b0c
-#define LoadSceneResourceMemory target_0200b1c0
+#define gOamSystem target_021a0b70
+#define QueueObjCharData target_0200b1c0
 #define SetSpritePosition_021e920c target_021e920c
 #define PlaySoundEffectAlt target_02005bb0
 #define ApplySceneLayerStep_021ed7c4 target_021ed7c4
@@ -21,15 +22,15 @@
 #define SetPlayMusicTempo target_021e41c4
 #define PlaySoundEffect target_02005ba4
 #define SetTrackTempoAndPitch target_021e42ec
-#define UpdateAnimationTimer target_0200d814
-#define StartWidgetMotionDefault target_0200d75c
+#define ClearMotion target_0200d814
+#define PushShownMotionKeyframe target_0200d75c
 #define _s32_div_f target_020b3f68
 #define LoadTwoResources target_0200136c
 #define SetSceneLayerParams target_02008ddc
 #define ApplyStageBackgroundCue target_021edba4
 #define ApplySceneTileLayerStep target_021ed9a8
 #define LoadSceneResourceDefault target_02007a58
-#define LoadSceneResourceFile target_0200b0d8
+#define QueueObjCharFile target_0200b0d8
 #define ApplySceneLayerStep_021edde4 target_021edde4
 /* NAMES END */
 typedef unsigned char u8;
@@ -55,20 +56,20 @@ extern int target_021ee0a4[], target_021ee08c[], target_021ee098[];
 }
 extern "C" {
 extern u8 target_021ee330[], target_021ee3b4[];
-void UpdateAnimationTimer(void *),
-    StartWidgetMotionDefault(void *, unsigned short, int, int, int, int);
+void ClearMotion(void *),
+    PushShownMotionKeyframe(void *, unsigned short, int, int, int, int);
 int _s32_div_f(int, int);
 }
 extern "C" {
 extern u8 target_021f03f4[], target_021a0af8[], target_021eeb1c[],
-    target_021ee264[], gPalettes[], target_021f0420[], target_021a0b70[],
+    target_021ee264[], gPalettes[], target_021f0420[], gOamSystem[],
     target_021f0430[];
 void LoadTwoResources(void *), SetSceneLayerParams(void *, int, int),
     ApplyStageBackgroundCue(void *, int, void *, int),
     ApplySceneTileLayerStep(void *, int, void *, int),
     LoadSceneResourceDefault(void *, void *, int),
-    LoadSceneResourceFile(void *, int, void *, int, int),
-    SetSpriteAnimParams(void *, int, int, int), AttachChildToVector_02010eb0(void *, void *);
+    QueueObjCharFile(void *, int, void *, int, int),
+    SetSpriteAnimParams(void *, int, int, int), AddDisplayChild(void *, void *);
 int GetSpriteShapeSizeIndex(int);
 }
 extern "C" {
@@ -76,7 +77,7 @@ extern u8 target_021ee0b0[], target_021ee854[], target_021f0d50[],
     target_02215d3c[], target_021ee4c8[], target_021ee708[];
 void ApplySceneLayerStep_021edde4(void *, int, void *, int),
     LoadPaletteFromBuffer(void *, void *, int),
-    LoadSceneResourceMemory(void *, int, void *, int, int);
+    QueueObjCharData(void *, int, void *, int, int);
 }
 extern "C" {
 extern u8 target_0221957c[], target_021f0440[];
@@ -100,8 +101,8 @@ extern "C" void InitializeStageActorWidgets(u8 *s) {
   (*(int *)(gScreens + 0x240)) = 2;
   (*(int *)(gScreens + 0x244)) = 0x16;
   (*(int *)(gScreens + 0x254)) = 0;
-  LoadSceneResourceMemory(target_021a0b70, 0x10, target_02215d3c, 0, 1U);
-  LoadSceneResourceMemory(target_021a0b70, 0x20, target_0221957c, 0, 1U);
+  QueueObjCharData(gOamSystem, 0x10, target_02215d3c, 0, 1U);
+  QueueObjCharData(gOamSystem, 0x20, target_0221957c, 0, 1U);
   LoadPaletteFromBuffer((void *)((0xC * GetSpriteShapeSizeIndex(0x14)) + gPalettes),
                   target_021f0440, 0);
   LoadPaletteFromBuffer((void *)((0xC * GetSpriteShapeSizeIndex(0x24)) + gPalettes),
@@ -163,23 +164,23 @@ extern "C" void InitializeStageActorWidgets(u8 *s) {
     SetControlVisibility(w, 0);
   }
   for (int i = 0; i < 3; i++)
-    AttachChildToVector_02010eb0(s + 0x2704, s + 0x448d4 + i * 368);
+    AddDisplayChild(s + 0x2704, s + 0x448d4 + i * 368);
   for (int i = 0; i < 3; i++)
-    AttachChildToVector_02010eb0(s + 0x2704, s + 0x43344 + i * 368);
+    AddDisplayChild(s + 0x2704, s + 0x43344 + i * 368);
   for (int i = 0; i < 4; i++)
-    AttachChildToVector_02010eb0(s + 0x2704, s + 0x43794 + i * 368);
-  AttachChildToVector_02010eb0(s + 0x2704, s + 0x44d24);
-  AttachChildToVector_02010eb0(s + 0x2704, s + 0x44e94);
+    AddDisplayChild(s + 0x2704, s + 0x43794 + i * 368);
+  AddDisplayChild(s + 0x2704, s + 0x44d24);
+  AddDisplayChild(s + 0x2704, s + 0x44e94);
   for (int i = 0; i < 4; i++)
-    AttachChildToVector_02010eb0(s + 0x2704, s + 0x44314 + i * 368);
+    AddDisplayChild(s + 0x2704, s + 0x44314 + i * 368);
   for (int i = 2; i >= 0; i--)
-    AttachChildToVector_02010eb0(s + 0x2704, s + 0x43ec4 + i * 368);
-  AttachChildToVector_02010eb0(s + 0x2704, s + 0x43d54);
+    AddDisplayChild(s + 0x2704, s + 0x43ec4 + i * 368);
+  AddDisplayChild(s + 0x2704, s + 0x43d54);
   SetSpriteAnimParams(s + 0x45790, (*(int *)(s + 0x42304)), (*(int *)(s + 0x42308)),
                   0);
   (*(short *)(s + 0x458FC)) = 0x18;
   SetControlVisibility(s + 0x45790, 0);
-  AttachChildToVector_02010eb0(s + 0x2704, s + 0x45790);
+  AddDisplayChild(s + 0x2704, s + 0x45790);
   SetSpriteAnimParams(s + 0x45900, (*(int *)(s + 0x42324)), (*(int *)(s + 0x42328)),
                   0);
   (*(short *)(s + 0x45A6C)) = 0x18;
@@ -200,11 +201,11 @@ extern "C" void InitializeStageActorWidgets(u8 *s) {
                   0);
   (*(short *)(s + 0x4602C)) = 0x18;
   SetControlVisibility(s + 0x45EC0, 0);
-  AttachChildToVector_02010eb0(s + 0x2704, s + 0x45900);
-  AttachChildToVector_02010eb0(s + 0x2704, s + 0x45be0);
-  AttachChildToVector_02010eb0(s + 0x2704, s + 0x45d50);
-  AttachChildToVector_02010eb0(s + 0x2704, s + 0x45a70);
-  AttachChildToVector_02010eb0(s + 0x2704, s + 0x45ec0);
+  AddDisplayChild(s + 0x2704, s + 0x45900);
+  AddDisplayChild(s + 0x2704, s + 0x45be0);
+  AddDisplayChild(s + 0x2704, s + 0x45d50);
+  AddDisplayChild(s + 0x2704, s + 0x45a70);
+  AddDisplayChild(s + 0x2704, s + 0x45ec0);
   ApplySceneLayerStep_021ed7c4(s, 0, target_021ee4c8, 0xC);
   ApplySceneLayerStep_021ed69c(s, 0, target_021ee708, 0xD);
 }

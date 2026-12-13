@@ -2,26 +2,24 @@
 #define WaitForDeviceWorker main_02007580_usa_WaitForDeviceWorker
 #define OS_Sleep target_020936b0
 #define OS_IsThreadTerminated target_02093410
-#define OSi_ThreadInfo target_021d4680
-#define GetField70 target_020936a8
-#define LockCartridge target_02092b80
-#define TryLockCartridge target_02092bb8
 /* NAMES END */
+#include "wwdiy/system.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 extern "C" {
-extern int OSi_ThreadInfo[];
-unsigned GetField70(int);
-void OS_Sleep(int), LockCartridge(u16);
-int TryLockCartridge(u16), OS_IsThreadTerminated(u8 *);
+void OS_Sleep(int);
+int OS_IsThreadTerminated(void *);
 }
 
-extern "C" void WaitForDeviceWorker(u8 *state) {
-  if (!state[0x10d0])
+/* If the device is ready and a worker request runs, sleeps in 5 ms steps
+ * until the request is done and the worker thread, if it was created, has
+ * ended. */
+extern "C" void WaitForDeviceWorker(BackupDevice *device) {
+  if (!device->ready)
     return;
-  if (!state[0x10d1])
+  if (!device->busy)
     return;
-  while (state[0x10d1] ||
-         (*(int *)(state + 0x78) && !OS_IsThreadTerminated(state + 12)))
-    OS_Sleep(5);
+  while (device->busy ||
+         (device->threadId && !OS_IsThreadTerminated(device->thread)))
+    OS_Sleep(BACKUP_SLEEP_MS);
 }

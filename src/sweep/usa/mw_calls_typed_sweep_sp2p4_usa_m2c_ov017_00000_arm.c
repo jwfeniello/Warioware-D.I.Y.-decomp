@@ -8,9 +8,9 @@
 #define MoveGraphicsToolHighlight ov017_021e7b9c_usa_m2c_sweep_sp2p4_natural
 #define gGraphicsEditTarget target_021a2c94
 #define SetControlVisibility target_0200ea20
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define PlaySoundEffect target_02005ba4
-#define GetEntryAt target_0201168c
+#define GetDisplayChild target_0201168c
 #define SetPromptTextFromTable target_02037cb4
 #define ResetEditorIdleTimer target_02039d3c
 #define StopSoundHandle_02005be0 target_02005be0
@@ -31,10 +31,10 @@ void PlaySoundEffect(GraphicsSound *, s32);
 void StopSoundHandle_02005be0(GraphicsSound *, s32);
 void SetSpriteAnimationIndex(void *, s32);
 void SetControlVisibility(void *, s32);
-void SetAnimationActive(void *, s32);
+void SetMotionReverse(void *, s32);
 void SetControlPositionAndRefresh(void *, s16, s16);
 void MoveWidgetToAbsolutePositionAlt(void *, s16, s16, s32, s32);
-void *GetEntryAt(GraphicsButtonGroup *, s32);
+void *GetDisplayChild(GraphicsButtonGroup *, s32);
 void SetPromptTextFromTable(GraphicsEditor *, void *, s32);
 void ResetEditorIdleTimer(GraphicsEditor *);
 void ApplyGraphicsSelection(GraphicsEditor *);
@@ -51,12 +51,12 @@ void ShowEditorPanelControls(GraphicsEditor *editor) {
 
     editor->editorPanelOpen = 1;
     SetControlVisibility(&editor->buttons[1], 0);
-    SetAnimationActive(&editor->buttons[0], 0);
+    SetMotionReverse(&editor->buttons[0], 0);
     tool = editor->toolGroup.selected;
     if ((tool != 5) && (tool != GRAPHICS_TOOL_STAMP) && (tool != GRAPHICS_TOOL_TEXT)) {
         return;
     }
-    SetAnimationActive(&editor->buttons[2], 1);
+    SetMotionReverse(&editor->buttons[2], 1);
 }
 
 /* Undoes ShowEditorPanelControls: clears editorPanelOpen and shows main
@@ -70,7 +70,7 @@ void ShowGraphicsControlAndAnimate(GraphicsEditor *editor) {
     if ((tool != 5) && (tool != GRAPHICS_TOOL_STAMP) && (tool != GRAPHICS_TOOL_TEXT)) {
         return;
     }
-    SetAnimationActive(&editor->buttons[2], 1);
+    SetMotionReverse(&editor->buttons[2], 1);
 }
 
 /* Stops the tool sound when the running step is 3 or 0x13, the two steps
@@ -94,7 +94,7 @@ void OnGraphicsShapeOptionSelected(GraphicsEditor *editor) {
     ApplyGraphicsSelection(editor);
     FinishGraphicsToolStep_021f4ea4(editor);
     editor->toolStep = 0;
-    SetPromptTextFromTable(editor, GetEntryAt(&editor->shapeGroup, editor->shapeGroup.selected), 0);
+    SetPromptTextFromTable(editor, GetDisplayChild(&editor->shapeGroup, editor->shapeGroup.selected), 0);
     option = editor->shapeGroup.selected;
     switch (option) {
     default:
@@ -146,7 +146,7 @@ void OnGraphicsMode9OptionSelected(GraphicsEditor *editor) {
             variant = 2;
         }
     }
-    SetPromptTextFromTable(editor, GetEntryAt(&editor->tool9OptionGroup, editor->tool9OptionGroup.selected), variant);
+    SetPromptTextFromTable(editor, GetDisplayChild(&editor->tool9OptionGroup, editor->tool9OptionGroup.selected), variant);
     PlaySoundEffect(&editor->soundEffects, 5);
     ResetEditorIdleTimer(editor);
 }

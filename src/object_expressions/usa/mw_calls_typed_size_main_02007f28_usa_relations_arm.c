@@ -1,11 +1,13 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define LoadPaletteFile_02007f28 main_02007f28_usa_relations
+#define LoadPaletteFileToTarget main_02007f28_usa_relations
 #define LoadPaletteData target_02007a08
 #define LoadFile target_02001304
 #define FreeHeapLocked target_0200274c
 #define FindBlockPLTTAndInit target_02088554
 /* NAMES END */
+#include "wwdiy/scene.h"
+#include "wwdiy/system.h"
 typedef unsigned int u32;
 #define NULL 0
 
@@ -16,40 +18,50 @@ extern int FreeHeapLocked();
 extern int LoadPaletteData();
 extern int FindBlockPLTTAndInit();
 
-void LoadPaletteFile_02007f28(int a0, unsigned int a1, int a2, int a3, int a4, int a5)
-{
-    int v1;  
-    int v2;  
-    unsigned int v3;  
-    unsigned int v4;  
-    int *v0;  
+/* NNSG2dPaletteData, as words: [2] the size in bytes, [3] the colours. */
+#define PLTT_SIZE 2
+#define PLTT_DATA 3
+#define TARGET_KIND (GRAPHICS_BG | GRAPHICS_OBJ)
 
-    v0 = NULL;
-    v1 = LoadFile(a2, 0);
-    FindBlockPLTTAndInit(v1, &v0);
-    v2 = v0[2];
-    if (!a5)
-        a5 = v2 - a4;
-    if ((unsigned int)a5 > (unsigned int)v2)
-        a5 = v2;
-    if (a1 & 16)
+/* Loads the palette of the NCLR file at `path` into the palette buffers
+ * (gPalettes) that `target` names (canvas.h VRAM target flags: an engine
+ * bit and GRAPHICS_BG or GRAPHICS_OBJ): `size` bytes from byte `srcOffset`
+ * of the file's colours to byte `dstOffset` of the buffer; a size of 0
+ * means the rest after srcOffset, and it is capped at the palette's size
+ * (not less the offset). */
+void LoadPaletteFileToTarget(PaletteBuffer *palettes, unsigned int target, int path, int dstOffset, int srcOffset, int size)
+{
+    int file;
+    int paletteSize;
+    unsigned int mainKind;
+    unsigned int subKind;
+    int *pltt;
+
+    pltt = NULL;
+    file = LoadFile(path, 0);
+    FindBlockPLTTAndInit(file, &pltt);
+    paletteSize = pltt[PLTT_SIZE];
+    if (!size)
+        size = paletteSize - srcOffset;
+    if ((unsigned int)size > (unsigned int)paletteSize)
+        size = paletteSize;
+    if (target & GRAPHICS_MAIN_ENGINE)
     {
-        v3 = a1 & 12;
-        if (v3 == 4)
-            LoadPaletteData(a0, a3, v0[3], a4, a5);
-        if (v3 == 8)
-            LoadPaletteData(a0 + 12, a3, v0[3], a4, a5);
+        mainKind = target & TARGET_KIND;
+        if (mainKind == GRAPHICS_BG)
+            LoadPaletteData(&palettes[PALETTE_MAIN_BG], dstOffset, pltt[PLTT_DATA], srcOffset, size);
+        if (mainKind == GRAPHICS_OBJ)
+            LoadPaletteData(&palettes[PALETTE_MAIN_OBJ], dstOffset, pltt[PLTT_DATA], srcOffset, size);
     }
-    if (a1 & 32)
+    if (target & GRAPHICS_SUB_ENGINE)
     {
-        v4 = a1 & 12;
-        if (v4 == 4)
-            LoadPaletteData(a0 + 24, a3, v0[3], a4, a5);
-        if (v4 == 8)
-            LoadPaletteData(a0 + 36, a3, v0[3], a4, a5);
+        subKind = target & TARGET_KIND;
+        if (subKind == GRAPHICS_BG)
+            LoadPaletteData(&palettes[PALETTE_SUB_BG], dstOffset, pltt[PLTT_DATA], srcOffset, size);
+        if (subKind == GRAPHICS_OBJ)
+            LoadPaletteData(&palettes[PALETTE_SUB_OBJ], dstOffset, pltt[PLTT_DATA], srcOffset, size);
     }
-    if (v1)
-        FreeHeapLocked(v1);
+    if (file)
+        FreeHeapLocked(file);
     return;
 }
-

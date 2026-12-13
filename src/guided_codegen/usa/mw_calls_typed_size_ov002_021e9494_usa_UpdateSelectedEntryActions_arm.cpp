@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectStage ov002_021e9494_usa_UpdateSelectedEntryActions
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define SetControlVisibility target_0200ea20
 #define HasNonEmptyShopSlotEntry target_021e97a4
 #define IsValidSlotIndex target_021de4e0
@@ -8,7 +8,7 @@
 #define gMessageBank target_021a2760
 #define MoveSpriteToObjectPos target_0200f144
 #define SetEntryAnimation target_02011960
-#define InitAndSetField40 target_020176ac
+#define SetHelpTextAndRestart target_020176ac
 #define ShowStageDetail target_021e96a8
 #define GetMessageString target_0200c3cc
 /* NAMES END */
@@ -19,8 +19,8 @@ extern "C" {
 extern int gShopSlot;
 extern u8 gMessageBank[];
 void SetControlVisibility(MenuSprite *, int), MoveSpriteToObjectPos(MenuSprite *, MenuSprite *, int, int),
-    SetEntryAnimation(MenuSprite *, int, int), SetAnimationActive(MenuSprite *, int),
-    InitAndSetField40(u8 *, int), ShowStageDetail(ShopScene *);
+    SetEntryAnimation(MenuSprite *, int, int), SetMotionReverse(MenuSprite *, int),
+    SetHelpTextAndRestart(u8 *, int), ShowStageDetail(ShopScene *);
 int HasNonEmptyShopSlotEntry(ShopScene *, int), IsValidSlotIndex(int),
     GetThemeStageIndex(ShopScene *, int), GetMessageString(u8 *, int);
 }
@@ -50,18 +50,18 @@ extern "C" void SelectStage(ShopScene *scene, int stage) {
     int theme = SHOP_FLAG2_BITS(scene)->lastStages;
     if (theme)
       theme = GetThemeStageIndex(scene, gShopSlot) != -1;
-    SetAnimationActive(&scene->secondaryActionButtons[1], active);
+    SetMotionReverse(&scene->secondaryActionButtons[1], active);
     MENU_CONTROL_BITS(&scene->secondaryActionButtons[1])->locked = !active;
-    SetAnimationActive(&scene->secondaryActionButtons[2], theme);
+    SetMotionReverse(&scene->secondaryActionButtons[2], theme);
     MENU_CONTROL_BITS(&scene->secondaryActionButtons[2])->locked = !theme;
-    SetAnimationActive(&scene->secondaryActionButtons[3], 1);
+    SetMotionReverse(&scene->secondaryActionButtons[3], 1);
     MENU_CONTROL_BITS(&scene->secondaryActionButtons[3])->locked = 0;
-    InitAndSetField40(scene->base.helpText, GetMessageString(gMessageBank, gShopSlot + SHOP_MSG_STAGE_TEXT));
+    SetHelpTextAndRestart(scene->base.helpText, GetMessageString(gMessageBank, gShopSlot + SHOP_MSG_STAGE_TEXT));
   } else {
     SetControlVisibility(&scene->stageTiles[SHOP_STAGE_CURSOR], 0);
-    SetAnimationActive(&scene->secondaryActionButtons[3], 0);
-    SetAnimationActive(&scene->secondaryActionButtons[1], 0);
-    SetAnimationActive(&scene->secondaryActionButtons[2], 0);
+    SetMotionReverse(&scene->secondaryActionButtons[3], 0);
+    SetMotionReverse(&scene->secondaryActionButtons[1], 0);
+    SetMotionReverse(&scene->secondaryActionButtons[2], 0);
   }
   ShowStageDetail(scene);
 }

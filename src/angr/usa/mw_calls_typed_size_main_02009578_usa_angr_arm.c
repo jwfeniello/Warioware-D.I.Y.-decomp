@@ -3,28 +3,23 @@
 #define SetTilemapRectPalette main_02009578_usa_angr
 #define SetTilemapCellPalette target_0200952c
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/widget.h"
 
-typedef _Bool bool;
+extern void SetTilemapCellPalette(Tilemap *map, unsigned int x, int y, int palette);
 
-extern void SetTilemapCellPalette(void *, unsigned int, int, int);
-
-void SetTilemapRectPalette(void* a0, unsigned int a1, int a2, unsigned int a3, unsigned int a4, int a5)
+/* Sets the palette number of every cell of a width x height rectangle at
+ * (left, top). */
+void SetTilemapRectPalette(Tilemap *map, unsigned int left, int top, unsigned int width,
+                           unsigned int height, int palette)
 {
-    unsigned int v0;  
-    int v1;  
-    int i;  
-    unsigned int j;  
+    int y;
+    unsigned int x;
 
-    v0 = a1;
-    v1 = a2;
-    for (i = v1; (unsigned int)i < v1 + a4; i += 1)
+    for (y = top; (unsigned int)y < top + height; y++)
     {
-        for (j = v0; j < v0 + a3; j += 1)
+        for (x = left; x < left + width; x++)
         {
-            SetTilemapCellPalette(a0, j, i, a5);
+            SetTilemapCellPalette(map, x, y, palette);
         }
     }
-    return;
 }
-

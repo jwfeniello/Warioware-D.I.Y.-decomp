@@ -2,14 +2,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CopyLinkPoolElement main_0201aa3c_usa_typed_bounded
 #define GetPoolElement target_0201aa14
-#define MemCopyWrapper target_0201856c
+#define MpAssertFailed target_0201856c
 #define MemCopyAsm target_020956d8
 /* NAMES END */
 typedef unsigned int u32;
 typedef unsigned char u8;
 
 extern int GetPoolElement();
-extern void MemCopyWrapper();
+extern void MpAssertFailed();
 extern void MemCopyAsm();
 
 int  CopyLinkPoolElement(void *a1, char a2, int a3, unsigned int a4)
@@ -25,7 +25,7 @@ int  CopyLinkPoolElement(void *a1, char a2, int a3, unsigned int a4)
     return 0;
   v10 = GetPoolElement(a1, *((u32 *)a1 + 8));
   if ( a4 > *((u32 *)a1 + 7) )
-    MemCopyWrapper(2228);
+    MpAssertFailed(2228);
   MemCopyAsm((void *)a3, v10, a4);
   *(u8 *)(*((u32 *)a1 + 4) + v9) = a2;
   *(u32 *)(*((u32 *)a1 + 5) + 4 * v9) = a4;

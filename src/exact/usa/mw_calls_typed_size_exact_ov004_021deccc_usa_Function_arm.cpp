@@ -2,8 +2,8 @@
 #define UpdateSwingSprite ov004_021deccc_usa_Function
 #define _s32_div_f target_020b3f68
 #define FX_SinCosTable_ target_020ba9c0
-#define SetWidgetSpritePriority target_0200a90c
-#define AdvanceComponentTimeIfActive target_0200df2c
+#define UpdateSpriteImageMatrix target_0200a90c
+#define TickDisplayObject target_0200df2c
 /* NAMES END */
 typedef unsigned short u16;
 typedef short s16;
@@ -12,8 +12,8 @@ typedef int s32;
 
 extern "C" s16 FX_SinCosTable_[];
 extern "C" s32 _s32_div_f(s32 a, s32 b);
-extern "C" void SetWidgetSpritePriority(void *p);
-extern "C" void AdvanceComponentTimeIfActive(void *p, s32 arg);
+extern "C" void UpdateSpriteImageMatrix(void *p);
+extern "C" void TickDisplayObject(void *p, s32 arg);
 
 /* The swing's rotation, a halfword of the sprite image. */
 #define ROTATION(sprite) (*(u16 *)((unsigned char *)(sprite) + COMPANY_SWING_ROTATION))
@@ -44,6 +44,6 @@ extern "C" void UpdateSwingSprite(CompanySwingSprite *sprite, s32 frameTime)
             sprite->swingTime = 0;
         }
     }
-    SetWidgetSpritePriority(sprite->sprite.image);
-    AdvanceComponentTimeIfActive(sprite, frameTime);
+    UpdateSpriteImageMatrix(sprite->sprite.image);
+    TickDisplayObject(sprite, frameTime);
 }

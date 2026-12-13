@@ -10,7 +10,7 @@
 #define ShowRecordPlaybackTime target_021e1e60
 #define PlayRecordMelodyNote target_021e177c
 #define PlayRecordDrumNote target_021e1890
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define InitTempoTiming target_020346e8
 #define UpdateScrollWithSpeedButton target_02038d04
 #define ScrollBackgroundStep target_02038d8c
@@ -52,7 +52,7 @@ void ShowRecordPlaybackTime(...);
 void PlayRecordMelodyNote(...);
 void PlayRecordDrumNote(...);
 void SetEntryAnimation(...);
-void UpdateAnimationTimer(...);
+void ClearMotion(...);
 void StartAnimationSimple(...);
 void InitTempoTiming(...);
 void SetSpriteAnimationIndex(...);
@@ -118,7 +118,7 @@ void UpdateMusicArrangementPlayback(RecordHome *home)
             if ((u8)(*recordPointer)->song.option != 0)
                 variant = 3;
             SetEntryAnimation(&home->topSprites[HOME_TOP_PLAYHEAD], 0, variant + PLAYHEAD_BOUNCE_ENTRY);
-            UpdateAnimationTimer(home->topSprites[HOME_TOP_PLAYHEAD].motion);
+            ClearMotion(home->topSprites[HOME_TOP_PLAYHEAD].motion);
             StartAnimationSimple(home->topSprites[HOME_TOP_PLAYHEAD].motion, 0, -1);
             StartAnimationSimple(home->topSprites[HOME_TOP_PLAYHEAD].motion, 9,
                                  (s16)(variant + PLAYHEAD_BOUNCE_ANIMATION));

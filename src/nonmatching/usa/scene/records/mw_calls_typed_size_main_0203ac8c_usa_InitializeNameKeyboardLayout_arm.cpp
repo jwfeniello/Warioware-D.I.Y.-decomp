@@ -2,7 +2,7 @@
 #define LoadKeyboard main_0203ac8c_usa_InitializeNameKeyboardLayout
 #define SetSpriteAnimParams target_020118bc
 #define SetSpriteAnimationIndex target_0200aa2c
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define gKeyboardHandlers target_020c1b1c
 #define gDmaQueue target_020c88a4
 #define GetSpriteTileNumber target_0200aa84
@@ -13,7 +13,7 @@
 #define LoadAndRegisterTextureFile target_0200b360
 #define ReleaseKeyboardSprites target_0203b2e8
 #define LoadTwoResources target_0200136c
-#define LoadSceneCharResource target_0200aff0
+#define LoadObjCharFile target_0200aff0
 #define SetKeyboardOffsetX target_0200f790
 #define SetBgScrollYAlt target_0200f7c8
 #define SetKeyboardOffsetY target_0200f7ac
@@ -31,8 +31,8 @@ int LoadAndRegisterPaletteFile(u8 *, u8 *, int), LoadAndRegisterTextureFile(u8 *
     GetSpriteTileNumber(u8 *);
 u8 *GetGraphicsTileBase(int);
 void ReleaseKeyboardSprites(u8 *), LoadTwoResources(u8 *),
-    LoadSceneCharResource(int, u8 *, int, int), SetSpriteAnimParams(u8 *, int, int, int),
-    SetSpriteAnimationIndex(u8 *, short), AttachChildToVector_02010eb0(u8 *, u8 *),
+    LoadObjCharFile(int, u8 *, int, int), SetSpriteAnimParams(u8 *, int, int, int),
+    SetSpriteAnimationIndex(u8 *, short), AddDisplayChild(u8 *, u8 *),
     SetKeyboardOffsetX(u8 *, int), SetBgScrollYAlt(u8 *, int),
     SetKeyboardOffsetY(u8 *, int), SetControlVisibility(u8 *, int),
     InitCanvasSurface(u8 *, int, int),
@@ -51,7 +51,7 @@ extern "C" void LoadKeyboard(u8 *s, int bank,
   s[0xb624] = 0;
   s[0xb625] = 0;
   LoadTwoResources(target_020c1bc8);
-  LoadSceneCharResource(16, target_020c1bd4, bank * 128, 0);
+  LoadObjCharFile(16, target_020c1bd4, bank * 128, 0);
   *(int *)(s + 0xd8) = LoadAndRegisterPaletteFile(s + 0xe0, target_020c1be0, 0);
   *(int *)(s + 0xdc) = LoadAndRegisterTextureFile(s + 0xe4, target_020c1be8, 0);
   for (int i = 0; i < 65; i++) {
@@ -66,7 +66,7 @@ extern "C" void LoadKeyboard(u8 *s, int bank,
     row[0x79c] = i;
     *(u8 **)(row + 1848) = s;
     *(MemberCallbackRecord *)(row + 1868) = gKeyboardHandlers[6];
-    AttachChildToVector_02010eb0(s, ((u8 *)((Key *)(s + 1760) + i)));
+    AddDisplayChild(s, ((u8 *)((Key *)(s + 1760) + i)));
   }
   for (int i = 0; i < 3; i++) {
     u8 *key = (u8 *)((Key *)(s + 25680) + i);
@@ -79,7 +79,7 @@ extern "C" void LoadKeyboard(u8 *s, int bank,
     row[0x650c] = i;
     *(u8 **)(row + 25768) = s;
     *(MemberCallbackRecord *)(row + 25788) = gKeyboardHandlers[3];
-    AttachChildToVector_02010eb0(s, key);
+    AddDisplayChild(s, key);
   }
   u8 *fieldBase = s + 0xe0;
   SetSpriteAnimParams(s + 30464, *(int *)(fieldBase), *(int *)(s + 0xe4), bank);
@@ -88,7 +88,7 @@ extern "C" void LoadKeyboard(u8 *s, int bank,
   *(short *)(s + 30492) = 8;
   *(u8 **)(s + 30552) = s;
   *(MemberCallbackRecord *)(s + 30572) = gKeyboardHandlers[2];
-  AttachChildToVector_02010eb0(s, s + 30464);
+  AddDisplayChild(s, s + 30464);
   SetSpriteAnimParams(s + 44080, *(int *)(fieldBase), *(int *)(s + 0xe4), bank);
   SetSpriteAnimationIndex(s + 44280, *(short *)(s + 0xb628));
   *(short *)(s + 44100) = 234;
@@ -98,7 +98,7 @@ extern "C" void LoadKeyboard(u8 *s, int bank,
   *(short *)(s + 44108) = 8;
   *(u8 **)(s + 44168) = s;
   *(MemberCallbackRecord *)(s + 44188) = gKeyboardHandlers[5];
-  AttachChildToVector_02010eb0(s, s + 44080);
+  AddDisplayChild(s, s + 44080);
   SetSpriteAnimParams(s + 44448, *(int *)(fieldBase), *(int *)(s + 0xe4), bank);
   SetSpriteAnimationIndex(s + 44648, *(short *)(s + 0xb62a));
   *(short *)(s + 44468) = 22;
@@ -108,7 +108,7 @@ extern "C" void LoadKeyboard(u8 *s, int bank,
   *(short *)(s + 44476) = 8;
   *(u8 **)(s + 44536) = s;
   *(MemberCallbackRecord *)(s + 44556) = gKeyboardHandlers[4];
-  AttachChildToVector_02010eb0(s, s + 44448);
+  AddDisplayChild(s, s + 44448);
   SetSpriteAnimParams(s + 44816, *(int *)(fieldBase), *(int *)(s + 0xe4), bank);
   SetSpriteAnimationIndex(s + 45016, 20);
   *(short *)(s + 44836) = 128;
@@ -119,7 +119,7 @@ extern "C" void LoadKeyboard(u8 *s, int bank,
   *(u8 **)(s + 44904) = s;
   *(MemberCallbackRecord *)(s + 44924) = gKeyboardHandlers[0];
   SetControlVisibility(s + 44816, 0);
-  AttachChildToVector_02010eb0(s, s + 44816);
+  AddDisplayChild(s, s + 44816);
   for (int i = 0; i < 36; i++) {
     u8 *key = (u8 *)((Key *)(s + 30832) + i);
     SetSpriteAnimParams(key, *(int *)(s + 0xe0), *(int *)(s + 0xe4), bank);
@@ -130,13 +130,13 @@ extern "C" void LoadKeyboard(u8 *s, int bank,
     *(u8 **)(row + 30920) = s;
     *(MemberCallbackRecord *)(row + 30940) = gKeyboardHandlers[1];
     row[0x792c] = i;
-    AttachChildToVector_02010eb0(s, key);
+    AddDisplayChild(s, key);
   }
   SetSpriteAnimParams(s + 45184, *(int *)(fieldBase), *(int *)(s + 0xe4), bank);
   SetSpriteAnimationIndex(s + 45384, 9);
   *(short *)(s + 45204) = x + (*(int *)(s + 0xb4dc)) * 16;
   *(short *)(s + 45206) = y;
-  AttachChildToVector_02010eb0(s, s + 45184);
+  AddDisplayChild(s, s + 45184);
   SetSpriteAnimParams(s + 45552, *(int *)(fieldBase), *(int *)(s + 0xe4), bank);
   SetSpriteAnimationIndex(s + 45752, 6);
   SetSpriteAnimParams(s + 45920, *(int *)(fieldBase), *(int *)(s + 0xe4), bank);

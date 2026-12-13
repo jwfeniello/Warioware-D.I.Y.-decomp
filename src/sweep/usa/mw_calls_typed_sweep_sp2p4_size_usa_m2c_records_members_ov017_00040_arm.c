@@ -1,14 +1,15 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CancelGraphicsSubTool ov017_021e7fa8_usa_m2c_records_members_sweep_sp2p4_natural_s
+#define gSound target_020ca010
 #define IsSceneEnabled target_02039dbc
-#define StartScreenFadeOnce target_02005f30
+#define PlayMusicOnce target_02005f30
 #define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
 #define LoadTwoResources target_0200136c
 #define ResetMenuSoundState target_02005f8c
 #define SetSpriteAnimationIndex target_0200aa2c
-#define SetAnimationActive target_0200ee2c
-#define SelectNodeEntry target_02011cc8
+#define SetMotionReverse target_0200ee2c
+#define SelectRadioButton target_02011cc8
 #define ActivateButtonAndPlaySound target_02037bd4
 #define ApplyGraphicsEditorToolMode target_021e6d18
 #define RefreshGraphicsSelectionView target_021ef75c
@@ -26,15 +27,15 @@ typedef s32 M2C_UNK;
 
 extern s32 target_022052c4;
 extern s32 target_022054fc;
-extern u8 target_020ca010[]; /* sound system state, probably */
+extern u8 gSound[]; /* sound system state, probably */
 s32 IsSceneEnabled(void);
 s32 FinishGraphicsToolStep_021f4ea4(GraphicsEditor *);
 void LoadTwoResources(M2C_UNK *);
-void StartScreenFadeOnce(void *, s32);
+void PlayMusicOnce(void *, s32);
 void ResetMenuSoundState(void *, s32);
 void SetSpriteAnimationIndex(void *, s16);
-void SetAnimationActive(GraphicsWidget *, s32);
-void SelectNodeEntry(GraphicsButtonGroup *, s16);
+void SetMotionReverse(GraphicsWidget *, s32);
+void SelectRadioButton(GraphicsButtonGroup *, s16);
 void ActivateButtonAndPlaySound(void *, void *, u8, s32, s32);
 void ApplyGraphicsEditorToolMode(GraphicsEditor *);
 void RefreshGraphicsSelectionView(GraphicsEditor *);
@@ -48,7 +49,7 @@ void UpdateOptionToolIcon(GraphicsEditor *);
  * and the option toggle, and clears the active bit of widget 4 of 0xD8B8.
  * Then redraws the option list, selects the previous tool again and applies
  * it. Outside a piece edit, when IsSceneEnabled, it resets
- * target_020ca010 and starts one of four sounds there (0x10F, 0x164, 0x14C,
+ * gSound and starts one of four sounds there (0x10F, 0x164, 0x14C,
  * 0x166) chosen by flag1CDC4. */
 void CancelGraphicsSubTool(GraphicsEditor *editor, s32 button) {
     s16 tool;
@@ -69,14 +70,14 @@ void CancelGraphicsSubTool(GraphicsEditor *editor, s32 button) {
         LoadTwoResources(&target_022052c4);
         LoadImageResourceToSprite(editor, &target_022054fc);
         UpdateOptionToolIcon(editor);
-        SetAnimationActive(&editor->toolPanel[4], 0);
+        SetMotionReverse(&editor->toolPanel[4], 0);
     }
     RenderColorButtonIcons(editor);
     RefreshGraphicsSelectionView(editor);
-    SelectNodeEntry(&editor->toolGroup, editor->previousTool);
+    SelectRadioButton(&editor->toolGroup, editor->previousTool);
     ApplyGraphicsEditorToolMode(editor);
     if ((IsSceneEnabled() != 0) && (editor->subEdit == 0)) {
-        ResetMenuSoundState(target_020ca010, 0x10);
+        ResetMenuSoundState(gSound, 0x10);
         flag = editor->flag1CDC4;
         /* subEdit is tested again, as in the retail code. */
         if (editor->subEdit == 0) {
@@ -85,7 +86,7 @@ void CancelGraphicsSubTool(GraphicsEditor *editor, s32 button) {
             } else {
                 sound = 0x164;
             }
-            StartScreenFadeOnce(target_020ca010, sound);
+            PlayMusicOnce(gSound, sound);
             return;
         }
         if (flag != 0) {
@@ -93,6 +94,6 @@ void CancelGraphicsSubTool(GraphicsEditor *editor, s32 button) {
         } else {
             sound2 = 0x166;
         }
-        StartScreenFadeOnce(target_020ca010, sound2);
+        PlayMusicOnce(gSound, sound2);
     }
 }

@@ -176,10 +176,10 @@ typedef struct SaveRecord {
   u16 menuStatSecondary[90][3];  // 0x264a
   u16 obtainedDay[3][90];  // 0x2866: [kind][item] day the item was obtained
   // 0x2a82: per ov002 menu entry, 0 locked, then 1 or 2 (UnlockFinalMenuEntries,
-  // UpdateUnlockRowSprites, UpdateUnlockFlags).
+  // UpdateShelfPageTabs, UpdateUnlockFlags).
   u8 menuEntryState[MENU_ENTRIES];
   // 0x2a98: three scores per menu entry, shown clamped to 0-999 by
-  // ShowEntryScoreDigits (probably the best three); ClearMenuEntryScores clears
+  // ShowStageScorePanel (probably the best three); ClearMenuEntryScores clears
   // an entry's; UpdateUnlockFlags tests [0..6][0].
   u16 menuEntryScores[MENU_ENTRIES][MENU_ENTRY_SCORES];
   u8 progressFlags[13];  // 0x2b1c: 0x2b21 and 0x2b22 start at 1
@@ -268,14 +268,14 @@ typedef struct CreationHeader {
   u8 color;                  // 0xa8: the package's colour, 0-7
   u8 logoColor;              // 0xa9: the logo's colour, 0-7
   // 0xaa-0xcd: 0xac is the date CCase shows for a creation not obtained
-  // from the shop (GetEntryTextValue).
+  // from the shop (GetCaseDay).
   u8 unknownAA[0xce - 0xaa];
   // 0xce: probably a record's length in seconds (CCase shows it as minutes
   // and seconds).
   u8 length;
   // 0xcf: four letters, probably the product code on the package: a
   // MesgBCode message picked by the brand, or "wari" for jobs and lessons
-  // (ov016 SelectFourCharacterLabel).
+  // (ov016 MakeShipCode).
   u8 code[4];
   u8 unknownD3[0xda - 0xd3];
   // 0xda: who made it: SaveRecord.ownerMac, .createdDay and .saveId of the
@@ -287,7 +287,7 @@ typedef struct CreationHeader {
   // reuse the creation's parts, 1 locked.
   u8 importLock;
   // 0xe9: under gEditLock 2-4 the title cannot be edited while it is set
-  // (ov012 IsSceneModeFlagSet_021e9fb8, ov013, ov014).
+  // (ov012 IsMakerTitleLocked, ov013, ov014).
   u8 titleLock;
   // 0xea: the shop reads its rating here, 0-19 (wwdiy/shop.h).
   u8 unknownEA[0xf0 - 0xea];
@@ -392,7 +392,7 @@ typedef struct SaveManagerHigh {
   int copyIndex;                           // 0x28b04
   u8 dirty;                                // 0x28b08
   u8 pad28b09[0x28b10 - 0x28b09];
-  // 0x28b10: SaveManager.loadSource; ov008 (SaveRecordWithPrompt) reads it
+  // 0x28b10: SaveManager.loadSource; ov008 (ReenterMakerMatic) reads it
   // here: 0 the creation came from a save slot, 1 from a built-in file.
   int loadSource;
   u8 pad28b14[0x28b2c - 0x28b14];

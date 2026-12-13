@@ -1,34 +1,31 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetChannelBuffer main_0201d8cc_usa_SetChannelBuffer_v0
+#define SetMpSRMgr main_0201d8cc_usa_SetChannelBuffer_v0
 #define DisableIrq target_02094b6c
 #define SetIrqDisableBit target_02094b80
-#define MemCopyWrapper target_0201856c
+#define MpAssertFailed target_0201856c
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/multiplayer.h"
 extern "C" {
 unsigned DisableIrq();
 void SetIrqDisableBit(unsigned);
-void MemCopyWrapper(int);
+void MpAssertFailed(int);
 }
 
-struct Channel {
-    u8 pad0[0xc];
-    int active;
-    u8 pad1[0x38 - 0x10];
-    u8 buffer[0x1750 - 0x38];
-    void *current;
-};
+// Empty scope object; it reserves the frame slot seen in retail.
 struct ScopeTag { ScopeTag() {} ~ScopeTag() {} };
 
-extern "C" void SetChannelBuffer(Channel *s, void *ptr)
+/* Selects the send/receive manager the session uses: `manager`, or the
+ * session's own one when it is 0. Only allowed before the WM buffers are
+ * allocated (assertion). */
+extern "C" void SetMpSRMgr(MpMgr *session, MpSRMgr *manager)
 {
     ScopeTag scope;
     unsigned prior = DisableIrq();
-    if (s->active)
-        MemCopyWrapper(0x14a4);
-    if (!ptr)
-        ptr = s->buffer;
-    s->current = ptr;
+    if (session->wmBuffer)
+        MpAssertFailed(0x14a4);
+    if (!manager)
+        manager = &session->sr;
+    session->srMgr = manager;
     SetIrqDisableBit(prior);
 
 }

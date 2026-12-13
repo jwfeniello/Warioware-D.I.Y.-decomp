@@ -2,11 +2,11 @@
 #define PressEditAnimationButton ov017_021f9178_usa_ActivateSelectedGraphicsTool
 #define gGraphicsMenuAnimation target_021a2ba0
 #define gNoCallback target_020bfc00
-#define SetAnimationCallback target_0200ee5c
+#define PlayMotionWithCallback target_0200ee5c
 #define gGraphicsMenuObject target_021a2c64
 #define IsObjectAnimationEditLocked target_021ff7f0
 #define ActivateButtonAndPlaySound target_02037bd4
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
@@ -19,8 +19,8 @@ extern MemberCallbackRecord target_02205524[], gNoCallback;
 /* Returns 1 when the animation may not be edited (edit lock 021a2c24). */
 int IsObjectAnimationEditLocked(GraphicsObjectMenu *, int, int);
 void ActivateButtonAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int),
-    SetAnimationCallback(GraphicsWidgetList *, int, MemberCallbackRecord),
-    ShowControlWithParams(void *, int, int, int, int);
+    PlayMotionWithCallback(GraphicsWidgetList *, int, MemberCallbackRecord),
+    StartDisplayFade(void *, int, int, int, int);
 }
 
 #define CALLBACK_ENTER_PAINT_SCREEN 82 /* EnterGraphicsSceneMode */
@@ -36,9 +36,9 @@ extern "C" void PressEditAnimationButton(GraphicsObjectMenu *menu,
   ActivateButtonAndPlaySound(menu, button,
                   IsObjectAnimationEditLocked(menu, gGraphicsMenuObject, gGraphicsMenuAnimation), 1,
                   0);
-  SetAnimationCallback(&menu->framePanel, 0, gNoCallback);
-  SetAnimationCallback(&menu->costList, 0, gNoCallback);
-  ShowControlWithParams(menu->fadeControl, 2, 16, 1, 1);
+  PlayMotionWithCallback(&menu->framePanel, 0, gNoCallback);
+  PlayMotionWithCallback(&menu->costList, 0, gNoCallback);
+  StartDisplayFade(menu->fadeControl, 2, 16, 1, 1);
   {
     MemberCallbackRecord p = {target_02205524[CALLBACK_ENTER_PAINT_SCREEN].functionAddress,
                               target_02205524[CALLBACK_ENTER_PAINT_SCREEN].encodedThisAdjustment - 112};

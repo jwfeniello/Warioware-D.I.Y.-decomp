@@ -3,9 +3,9 @@
 #define gKeyboardHandlers target_020c1b1c
 #define gFont target_021a0a38
 #define DrawKeyboardKey target_0203c304
-#define UpdateAnimationTimer target_0200d814
-#define StartWidgetMotionDefault target_0200d75c
-#define StartWidgetMotion target_0200d78c
+#define ClearMotion target_0200d814
+#define PushShownMotionKeyframe target_0200d75c
+#define PushMotionKeyframe target_0200d78c
 #define GetKeyboardKeyString target_0203cccc
 #define IsUtf8Char309B target_0203ceb8
 #define IsUtf8Char309C target_0203cedc
@@ -28,9 +28,9 @@ typedef void (*SkipFn)(u8 **);
 typedef void (*MemberFn)(u8 *, u8 *);
 
 extern "C" void DrawKeyboardKey(u8 *, int, int);
-extern "C" void UpdateAnimationTimer(u8 *);
-extern "C" void StartWidgetMotionDefault(u8 *, int, int, int, int, int);
-extern "C" void StartWidgetMotion(u8 *, int, int, int, int, int, int);
+extern "C" void ClearMotion(u8 *);
+extern "C" void PushShownMotionKeyframe(u8 *, int, int, int, int, int);
+extern "C" void PushMotionKeyframe(u8 *, int, int, int, int, int, int);
 extern "C" u8 *GetKeyboardKeyString(u8 *);
 extern "C" int IsUtf8Char309B(u8 *, u8 *);
 extern "C" int IsUtf8Char309C(u8 *, u8 *);
@@ -49,9 +49,9 @@ extern "C" u8 gFont[];
 
 extern "C" void main_0203b6f4_usa_Function(u8 *self, u8 *item) {
   DrawKeyboardKey(self, item[0xbc], 1);
-  UpdateAnimationTimer(item + 0x24);
-  StartWidgetMotionDefault(item + 0x24, 0, -1, 0, 0, 0);
-  StartWidgetMotion(item + 0x24, 8, -1, 0, 0, 0, 9);
+  ClearMotion(item + 0x24);
+  PushShownMotionKeyframe(item + 0x24, 0, -1, 0, 0, 0);
+  PushMotionKeyframe(item + 0x24, 8, -1, 0, 0, 0, 9);
   I32(item, 0xa4) = I32(gKeyboardHandlers, 0x38);
   I32(item, 0xa8) = I32(gKeyboardHandlers, 0x3c);
 

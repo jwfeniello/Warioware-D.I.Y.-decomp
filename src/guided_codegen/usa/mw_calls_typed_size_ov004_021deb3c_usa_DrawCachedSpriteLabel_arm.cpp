@@ -5,7 +5,7 @@
 #define NNS_G2dTextCanvasInit target_0203734c
 #define NNSi_G2dFontGetTextWidth target_0208a1cc
 #define NNSi_G2dFontGetTextHeight target_0208a158
-#define HandleResourceChunk1A target_0200b8a0
+#define HandleTextColorModeTag target_0200b8a0
 #define DrawOrientedTaggedText target_0200bf04
 #define QueueCanvasToVram target_01ff87cc
 #define gFont target_021a0a38
@@ -18,7 +18,7 @@ void NNS_G2dCharCanvasInitForOBJ1D(SceneCharCanvas *canvas, void *characters, in
 void NNS_G2dTextCanvasInit(SceneTextCanvas *text, SceneCharCanvas *canvas, const void *font, int hSpace, int vSpace);
 int NNSi_G2dFontGetTextWidth(const void *font, int hSpace, const char *string);
 int NNSi_G2dFontGetTextHeight(const void *font, int vSpace, const char *string);
-void HandleResourceChunk1A(unsigned short tag, void *info);
+void HandleTextColorModeTag(unsigned short tag, void *info);
 void DrawOrientedTaggedText(SceneTextCanvas *text, int x, int y, int color, const char *string,
                             void (*tagHandler)(unsigned short, void *), void *context);
 void QueueCanvasToVram(CanvasSurface *surface, int target, int offset);
@@ -57,7 +57,7 @@ extern "C" void DrawCachedSpriteLabel(CompanyLabels *labels, int target,
   int height = NNSi_G2dFontGetTextHeight(canvas.font, canvas.verticalSpacing, text);
   DrawOrientedTaggedText(&canvas, (SPRITE_LABEL_PIXELS_X - width) / 2,
                          (SPRITE_LABEL_PIXELS_Y - height) / 2, color, text,
-                         HandleResourceChunk1A, 0);
+                         HandleTextColorModeTag, 0);
   /* SCENE_OBJ_TILE_BYTES per OBJ tile */
   QueueCanvasToVram(&labels->spriteLabels[slot], target, tile << 7);
   if (!found) {

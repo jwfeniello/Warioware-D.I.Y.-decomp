@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitPreviewSceneDisplay ov013_021df0e0_usa_Function
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define SetControlVisibility target_0200ea20
 #define gBgLayers target_021a0ad0
 #define LoadBgPaletteSlot target_020085c0
@@ -16,11 +16,12 @@
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadSceneResourceDefault target_02007a58
 #define LoadCharacterGraphicsFile target_020088e0
-#define LoadSceneCharResource target_0200aff0
+#define LoadObjCharFile target_0200aff0
 #define SetSpriteAnimParams target_020118bc
 #define DrawPatternThumbnail target_02039a64
 #define gSaveManagerHigh target_021cad24
 #define gNoCallback target_020bfc00
+#define gSound target_020ca010
 #define ReleaseSceneResources_021dffd4 target_021dffd4
 #define InitializeScenePromptControls target_02035678
 #define ResetScreenSettings target_02003b50
@@ -30,16 +31,16 @@
 #define LoadAndRegisterPaletteFile target_0200b288
 #define LoadAndRegisterTextureFile target_0200b360
 #define LoadCanvasCharFileWithFormat target_01ff8540
-#define AttachSpriteWidgetWithCallbacks target_02011ddc
+#define AddRadioButtonArray target_02011ddc
 #define AttachSpriteWidgetToVector target_020114b0
-#define SetWidgetHandler target_02011dbc
+#define SetRadioChangeHandler target_02011dbc
 #define CheckScriptSceneReady target_02046d6c
 #define InitSceneScriptControls target_02039d9c
 #define HideControlAndRefresh target_02045e50
 #define SetUpEventProcSprite target_02046ca8
 #define GetMessageString target_0200c3cc
 #define InitSceneMessageWindow target_02038de4
-#define SelectNodeEntry target_02011cc8
+#define SelectRadioButton target_02011cc8
 #define IsRecordSongBlank target_021e2044
 #define IsRecordPatternUsed target_021dff98
 #define StartSlideInFromLeft target_0200f3b4
@@ -50,8 +51,8 @@
 #define InitTempoTiming target_020346e8
 #define CheckFileExistsWhenIdle target_0200604c
 #define IsSceneEnabled target_02039dbc
-#define StartScreenFadeOnce target_02005f30
-#define ShowControlWithParams target_02012198
+#define PlayMusicOnce target_02005f30
+#define StartDisplayFade target_02012198
 #define gPalettes target_021a0a6c
 #define gSubBg1 target_021a0b34
 #define gMainBg1 target_021a0ae4
@@ -75,7 +76,7 @@ void LoadTwoResources(void *a);
 int GetSpriteShapeSizeIndex(int a);
 void LoadSceneResourceDefault(void *a, void *b, int c);
 void LoadCharacterGraphicsFile(int a, void *b, int c, int d);
-void LoadSceneCharResource(int a, void *b, int c, int d);
+void LoadObjCharFile(int a, void *b, int c, int d);
 void ResetBackgroundLayers(void *a);
 void SetSceneLayerParams(void *a, int b, int c);
 void FillTilemapRange(void *a, int b);
@@ -84,15 +85,15 @@ int LoadAndRegisterPaletteFile(void *a, void *b, int c);
 int LoadAndRegisterTextureFile(void *a, void *b, int c);
 void LoadCanvasCharFileWithFormat(void *a, void *b, int c, int d);
 void LoadBgPaletteSlot(int a, int b);
-void AttachSpriteWidgetWithCallbacks(void *a, void *b, void *c, int d, void *e, int f, int g, int h);
+void AddRadioButtonArray(void *a, void *b, void *c, int d, void *e, int f, int g, int h);
 void AttachSpriteWidgetToVector(void *a, void *b, void *c, int d, void *e, int f, int g, int h);
 /* A callback passed by value, as its two words. */
 struct Vec2 { int x, y; };
 /* A callback copied as two words (a struct with an array: loads both
  * words before storing them). */
 struct CallbackWords { u32 words[2]; };
-void SetWidgetHandler(void *a, void *b, Vec2 v);
-int AttachChildToVector_02010eb0(void *a, void *b);
+void SetRadioChangeHandler(void *a, void *b, Vec2 v);
+int AddDisplayChild(void *a, void *b);
 int CheckScriptSceneReady(void *a);
 void InitSceneScriptControls(RecordHome *home);
 void HideControlAndRefresh(void *a);
@@ -101,7 +102,7 @@ void SetControlVisibility(void *a, int b);
 void SetUpEventProcSprite(void *a, int b, int c, int d, int e);
 int GetMessageString(void *a, int b);
 void InitSceneMessageWindow(RecordHome *home, int b);
-void SelectNodeEntry(void *a, int b);
+void SelectRadioButton(void *a, int b);
 int IsRecordSongBlank(RecordHome *home);
 void SetSpriteAnimationIndex(void *a, int b);
 int DrawPatternThumbnail(RecordHome *home, void *b, void *c, int d);
@@ -115,8 +116,8 @@ void ApplyRecordEditLock(RecordHome *home);
 void InitTempoTiming(void *a, int b);
 void CheckFileExistsWhenIdle(void *a, int b);
 int IsSceneEnabled(void);
-void StartScreenFadeOnce(void *a, int b);
-void ShowControlWithParams(void *a, int b, int c, int d, int e);
+void PlayMusicOnce(void *a, int b);
+void StartDisplayFade(void *a, int b, int c, int d, int e);
 
 extern u8 gMessageBank[];
 extern s32 gEditLock;
@@ -157,7 +158,7 @@ extern Vec2 gNoCallback;
 /* Set: the menu music is not started (ExitSceneAndClearFlag_021ded18). */
 extern u8 target_021a2b5e;
 /* Probably the menu music player. */
-extern u8 target_020ca010[];
+extern u8 gSound[];
 }
 
 /* The scene's control as the callbacks' receiver. The C++ conversion to
@@ -220,8 +221,8 @@ extern "C" void InitPreviewSceneDisplay(RecordHome *home)
     LOAD_OBJ_PALETTE(GRAPHICS_SUB_ENGINE | GRAPHICS_OBJ);
     LoadCharacterGraphicsFile(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG, target_021e4248, 0, 1);
     LoadCharacterGraphicsFile(GRAPHICS_SUB_ENGINE | GRAPHICS_BG, target_021e4248, 0, 1);
-    LoadSceneCharResource(GRAPHICS_MAIN_ENGINE, target_021e4254, 0, 1);
-    LoadSceneCharResource(GRAPHICS_SUB_ENGINE, target_021e4254, 0, 1);
+    LoadObjCharFile(GRAPHICS_MAIN_ENGINE, target_021e4254, 0, 1);
+    LoadObjCharFile(GRAPHICS_SUB_ENGINE, target_021e4254, 0, 1);
 
     ResetBackgroundLayers(gBgLayers);
     SetSceneLayerParams(&gSubBg1, 3, 0);
@@ -264,7 +265,7 @@ extern "C" void InitPreviewSceneDisplay(RecordHome *home)
     LoadBgPaletteSlot(GRAPHICS_SUB_ENGINE | GRAPHICS_BG | 3, 0);
     LoadBgPaletteSlot(GRAPHICS_SUB_ENGINE | GRAPHICS_BG | 3, 1);
 
-    AttachSpriteWidgetWithCallbacks(&home->pageTabGroup, home->pageTabs, target_021e21ac, RECORD_HOME_PAGES,
+    AddRadioButtonArray(&home->pageTabGroup, home->pageTabs, target_021e21ac, RECORD_HOME_PAGES,
                                     RECEIVER(home), home->sprites.palette, home->sprites.characters, 0);
     ATTACH_SPRITES(menuList, home->menuButtons, target_021e3a64, RECORD_HOME_MENU_BUTTONS);
     ATTACH_SPRITES(barList, home->bars, target_021e3b64, RECORD_HOME_BARS);
@@ -281,28 +282,28 @@ extern "C" void InitPreviewSceneDisplay(RecordHome *home)
         handler.x = gRecordHomeHandlers[HOME_HANDLER_PAGE_TAB].function;
         handler.y = gRecordHomeHandlers[HOME_HANDLER_PAGE_TAB].adjust - SCENE_CALLBACK_ADJUST;
         Vec2 *handlerPointer = &handler;
-        SetWidgetHandler(&home->pageTabGroup, RECEIVER(home), *handlerPointer);
+        SetRadioChangeHandler(&home->pageTabGroup, RECEIVER(home), *handlerPointer);
     }
 
-    AttachChildToVector_02010eb0(&home->base.control, &home->pageTabGroup);
-    AttachChildToVector_02010eb0(&home->base.control, &home->menuList);
-    AttachChildToVector_02010eb0(&home->base.control, &home->barList);
-    AttachChildToVector_02010eb0(&home->base.control, &home->titleList);
-    AttachChildToVector_02010eb0(&home->base.control, &home->makeList);
-    AttachChildToVector_02010eb0(&home->base.control, &home->editList);
-    AttachChildToVector_02010eb0(&home->base.control, &home->nameList);
-    AttachChildToVector_02010eb0(&home->base.control, &home->patternList);
-    AttachChildToVector_02010eb0(&home->base.control, &home->topList);
-    AttachChildToVector_02010eb0(&home->base.control, &home->timeList);
-    AttachChildToVector_02010eb0(&home->base.control, &home->savingWindow);
-    AttachChildToVector_02010eb0(&home->base.control, &home->keyboard);
-    AttachChildToVector_02010eb0(&home->base.control, home->base.widgets);
-    AttachChildToVector_02010eb0(&home->base.control, &home->base.promptList);
-    AttachChildToVector_02010eb0(&home->base.control, &home->scriptSprite);
-    AttachChildToVector_02010eb0(&home->base.control, home->base.panel);
-    AttachChildToVector_02010eb0(&home->base.control, &home->scriptText);
-    AttachChildToVector_02010eb0(&home->base.control, &home->fade);
-    AttachChildToVector_02010eb0(&home->base.control, &home->script);
+    AddDisplayChild(&home->base.control, &home->pageTabGroup);
+    AddDisplayChild(&home->base.control, &home->menuList);
+    AddDisplayChild(&home->base.control, &home->barList);
+    AddDisplayChild(&home->base.control, &home->titleList);
+    AddDisplayChild(&home->base.control, &home->makeList);
+    AddDisplayChild(&home->base.control, &home->editList);
+    AddDisplayChild(&home->base.control, &home->nameList);
+    AddDisplayChild(&home->base.control, &home->patternList);
+    AddDisplayChild(&home->base.control, &home->topList);
+    AddDisplayChild(&home->base.control, &home->timeList);
+    AddDisplayChild(&home->base.control, &home->savingWindow);
+    AddDisplayChild(&home->base.control, &home->keyboard);
+    AddDisplayChild(&home->base.control, home->base.widgets);
+    AddDisplayChild(&home->base.control, &home->base.promptList);
+    AddDisplayChild(&home->base.control, &home->scriptSprite);
+    AddDisplayChild(&home->base.control, home->base.panel);
+    AddDisplayChild(&home->base.control, &home->scriptText);
+    AddDisplayChild(&home->base.control, &home->fade);
+    AddDisplayChild(&home->base.control, &home->script);
 
     if (CheckScriptSceneReady(&home->script)) {
         RecordHomeSprite *sprite;
@@ -333,7 +334,7 @@ extern "C" void InitPreviewSceneDisplay(RecordHome *home)
     SetControlVisibility(&home->titleList, 0);
     home->keyboard.list.receiver = RECEIVER(home);
     SetControlVisibility(&home->keyboard, 0);
-    SelectNodeEntry(&home->pageTabGroup, (s16)home->page);
+    SelectRadioButton(&home->pageTabGroup, (s16)home->page);
 
     /* The tab of the page shown is drawn in front. The cast through void *
      * keeps the array address apart from the field offset; the plain
@@ -444,14 +445,14 @@ extern "C" void InitPreviewSceneDisplay(RecordHome *home)
     }
 
     if (target_021a2b5e == 0) {
-        CheckFileExistsWhenIdle(target_020ca010, 0x17);
+        CheckFileExistsWhenIdle(gSound, 0x17);
         if (IsSceneEnabled())
-            StartScreenFadeOnce(target_020ca010, 0x162);
+            PlayMusicOnce(gSound, 0x162);
     }
     if (gEditLock == RECORD_HOME_EDIT_3) {
         SetControlVisibility(&home->topSprites[HOME_TOP_HEADER], 0);
         gScreens[SCREEN_SUB].layers &= ~SCREEN_LAYER_BG1;
     }
-    ShowControlWithParams(&home->fade, RECORD_HOME_FADE_IN, RECORD_HOME_FADE_FRAMES, 1, 1);
+    StartDisplayFade(&home->fade, RECORD_HOME_FADE_IN, RECORD_HOME_FADE_FRAMES, 1, 1);
     *(CallbackWords *)&home->fade.done = *(CallbackWords *)&gNoCallback;
 }

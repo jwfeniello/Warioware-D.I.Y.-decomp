@@ -2,7 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartShipIntro ov016_021e296c_usa_point_update
 #define SetControlVisibility target_0200ea20
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 #define SetWidgetListVisibility target_020116a4
 #define SetShipPageWindow target_021e4064
 #define gScreens target_020c94f4
@@ -11,7 +11,7 @@
 
 extern SceneCallback gShipCallbacks[];
 void SetControlVisibility(void *, int);
-void RestartControlAnimation(void *, unsigned short);
+void StartMotionDelay(void *, unsigned short);
 void SetWidgetListVisibility(void *, int);
 void SetShipPageWindow(ShipScreen *, unsigned int);
 
@@ -28,7 +28,7 @@ void StartShipIntro(ShipScreen *ship) {
     ship->preview[0].imageF4 = 0;
     ship->preview[1].imageF4 = 0;
     ship->preview[2].imageF4 = 0;
-    RestartControlAnimation(&ship->preview[0], 30U);
+    StartMotionDelay(&ship->preview[0], 30U);
     {
         SceneCallback entry;
         entry.function = ((volatile SceneCallback *)gShipCallbacks)[SHIP_CB_INTRO_FIRST].function;

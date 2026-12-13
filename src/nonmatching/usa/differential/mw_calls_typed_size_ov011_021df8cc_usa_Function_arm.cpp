@@ -7,14 +7,15 @@
 #define gBgLayers target_021a0ad0
 #define SetSceneLayerParams target_02008ddc
 #define LoadTileResourceAt target_02008fac
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define gScreens target_020c94f4
 #define SetSpriteAnimParams target_020118bc
+#define gSound target_020ca010
 #define gMainBg1 target_021a0ae4
 #define gSubBg1 target_021a0b34
 #define gNoCallback target_020bfc00
 #define LoadTwoResources target_0200136c
-#define LoadSceneCharResource target_0200aff0
+#define LoadObjCharFile target_0200aff0
 #define gMessageBank target_021a2760
 #define gPalettes target_021a0a6c
 #define gStaffPauseButtonLayout target_021e5c84
@@ -42,8 +43,8 @@
 #define InitFallingSceneParticles target_021e23ec
 #define UpdateFallingSceneParticles target_021e24f4
 #define CheckFileExistsWhenIdle target_0200604c
-#define StartScreenFadeOnce target_02005f30
-#define ShowControlWithParams target_02012198
+#define PlayMusicOnce target_02005f30
+#define StartDisplayFade target_02012198
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -60,7 +61,7 @@ typedef void (*VFn)(u8 *, int);
 
 extern "C" {
 extern u8 gScreens[];
-extern u8 target_020ca010[];
+extern u8 gSound[];
 extern u8 gMessageBank[];
 extern u8 gPalettes[];
 extern u8 gBgLayers[];
@@ -107,7 +108,7 @@ void ApplyDisplaySettings(void *);
 int GetSpriteShapeSizeIndex(int);
 void LoadSceneResourceDefault(void *, const char *, int);
 void LoadCharacterGraphicsFile(int, const char *, int, int);
-void LoadSceneCharResource(int, const char *, int, int);
+void LoadObjCharFile(int, const char *, int, int);
 void ResetBackgroundLayers(void *);
 void SetSceneLayerParams(void *, int, int);
 void FillTilemapRange(void *, int);
@@ -118,15 +119,15 @@ u32 LoadAndRegisterTextureFile(void *, const char *, int);
 void AttachSpriteWidgetToVector(void *, void *, void *, int, void *, u32, u32, int);
 void SetSpriteAnimParams(void *, u32, u32, int);
 void SetSpriteAnimationIndex(void *, int);
-void AttachChildToVector_02010eb0(void *, void *);
+void AddDisplayChild(void *, void *);
 void SetControlVisibility(void *, int);
 void SetupStaffSection(u8 *);
 void AdvanceSequenceCounter(void *, u32);
 void InitFallingSceneParticles(u8 *);
 void UpdateFallingSceneParticles(u8 *);
 void CheckFileExistsWhenIdle(void *, int);
-void StartScreenFadeOnce(void *, int);
-void ShowControlWithParams(void *, int, int, int, int);
+void PlayMusicOnce(void *, int);
+void StartDisplayFade(void *, int, int, int, int);
 
 #define LOAD_PAL(slot, name) \
     LoadSceneResourceDefault(gPalettes + 12 * GetSpriteShapeSizeIndex(slot), name, 0)
@@ -134,7 +135,7 @@ void ShowControlWithParams(void *, int, int, int, int);
 #define MAKE_LIST(a0, a1, tbl, n) \
     AttachSpriteWidgetToVector(self + (a0), self + (a1), tbl, n, OWNER, U32(0x24d0), U32(0x24d4), 0)
 
-#define ADD_CHILD(o) AttachChildToVector_02010eb0(self + 0x38, self + (o))
+#define ADD_CHILD(o) AddDisplayChild(self + 0x38, self + (o))
 #define HIDE(o) SetControlVisibility(self + (o), 0)
 
 void SetupStaffRoll(u8 *self)
@@ -185,8 +186,8 @@ void SetupStaffRoll(u8 *self)
     LoadCharacterGraphicsFile(0x24, target_021e63c4, 0, 1);
     LoadCharacterGraphicsFile(0x25, target_021e63f0, 0, 0);
     LoadCharacterGraphicsFile(0x27, target_021e6404, 0, 0);
-    LoadSceneCharResource(0x10, target_021e6418, 0, 1);
-    LoadSceneCharResource(0x20, target_021e6418, 0, 1);
+    LoadObjCharFile(0x10, target_021e6418, 0, 1);
+    LoadObjCharFile(0x20, target_021e6418, 0, 1);
 
     for (i = 0; i < 3; i++) {
         LoadScreenTilemap(self + 0x24e4 + i * 0x14, target_021e5b7c[i], 0, 0);
@@ -232,20 +233,20 @@ void SetupStaffRoll(u8 *self)
         *(s16 *)(p + 0x14) = -0x20;
         *(s16 *)(p + 0x16) = -0x20;
         SetControlVisibility(p, 0);
-        AttachChildToVector_02010eb0(self + 0x425c, p);
+        AddDisplayChild(self + 0x425c, p);
     }
     for (i = 0; i < 0x18; i++) {
         p = self + 0xb70c + i * 0x170;
         SetSpriteAnimParams(p, U32(0x24d0), U32(0x24d4), 0);
         *(u16 *)(p + 0x16c) = 0x18;
-        AttachChildToVector_02010eb0(self + 0xb634, p);
+        AddDisplayChild(self + 0xb634, p);
     }
     for (i = 0; i < 0x30; i++) {
         p = self + 0xda64 + i * 0x170;
         SetSpriteAnimParams(p, U32(0x24d0), U32(0x24d4), 0);
         *(u16 *)(p + 0x16c) = 0x18;
         SetControlVisibility(p, 0);
-        AttachChildToVector_02010eb0(self + 0xd98c, p);
+        AddDisplayChild(self + 0xd98c, p);
     }
 
     ADD_CHILD(0x14790);
@@ -297,9 +298,9 @@ void SetupStaffRoll(u8 *self)
 
     U32(0x15084) = 0x30000;
     G32(0x1f8) = 0x30;
-    CheckFileExistsWhenIdle(target_020ca010, 0x3f);
-    StartScreenFadeOnce(target_020ca010, 0x242);
-    ShowControlWithParams(self + 0x146b4, 1, 0x10, 1, 1);
+    CheckFileExistsWhenIdle(gSound, 0x3f);
+    PlayMusicOnce(gSound, 0x242);
+    StartDisplayFade(self + 0x146b4, 1, 0x10, 1, 1);
     U32(0x14768) = gNoCallback[0];
     U32(0x1476c) = gNoCallback[1];
 

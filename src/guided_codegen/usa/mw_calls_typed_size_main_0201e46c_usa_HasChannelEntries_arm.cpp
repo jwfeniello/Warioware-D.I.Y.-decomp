@@ -1,24 +1,26 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define HasChannelEntries main_0201e46c_usa_HasChannelEntries
+#define IsMpStepPending main_0201e46c_usa_HasChannelEntries
 #define DisableIrq target_02094b6c
 #define SetIrqDisableBit target_02094b80
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/multiplayer.h"
 extern "C" {
 unsigned DisableIrq();
 void SetIrqDisableBit(unsigned);
 }
+/* Disables interrupts for its lifetime. */
 struct InterruptGuard {
   unsigned prior;
   InterruptGuard() : prior(DisableIrq()) {}
   ~InterruptGuard() { SetIrqDisableBit(prior); }
 };
 
-extern "C" int HasChannelEntries(u8 *s) {
+/* Whether a state step is in progress or queued. */
+extern "C" int IsMpStepPending(MpMgr *session) {
   int result;
   {
     InterruptGuard irq;
-    result = s[0x23bc] != 0 || *(int *)(s + 0x237c) != 11;
+    result = session->stepBusy != 0 || session->stateQueue[0] != MP_STATE_END;
   }
   return result;
 }

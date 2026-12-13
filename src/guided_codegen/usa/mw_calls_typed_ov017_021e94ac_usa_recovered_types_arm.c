@@ -7,8 +7,8 @@
 #define GetMessageString target_0200c3cc
 #define PlaySoundEffect target_02005ba4
 #define SetControlVisibility target_0200ea20
-#define SelectNodeEntry target_02011cc8
-#define ResetAllNodeEntries target_02011d3c
+#define SelectRadioButton target_02011cc8
+#define ResetRadioButtons target_02011d3c
 #define WrapValueToRange target_021e98b0
 #define DynamicCast target_020b6384
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -46,8 +46,8 @@ void PlaySoundEffect(GraphicsSound *, s32);
 void SetSpriteAnimationIndex(unsigned char *, s16);
 void SetControlVisibility(GraphicsWidget *, s32);
 void SetEntryAnimation(GraphicsWidget *, s32, s32);
-void SelectNodeEntry(GraphicsButtonGroup *, s16);
-void ResetAllNodeEntries(GraphicsButtonGroup *);
+void SelectRadioButton(GraphicsButtonGroup *, s16);
+void ResetRadioButtons(GraphicsButtonGroup *);
 void AnimatePromptText(GraphicsEditor *, s32, s32);
 void WrapValueToRange(s32 *, s32, s32);
 void RenderColorButtonIcons(GraphicsEditor *);
@@ -85,7 +85,7 @@ void ApplyGraphicsListSelection(GraphicsEditor *editor, void *button) {
     widget = button;
     switch (tool) {
     case GRAPHICS_TOOL_STAMP:
-        ResetAllNodeEntries(&editor->pageItemGroup);
+        ResetRadioButtons(&editor->pageItemGroup);
         WrapValueToRange(&editor->stampPage, 0, ((u32) editor->images2524[1].heightTiles >> 1) - 1);
         LoadStampSheetAndRenderIcons(editor);
         if (editor->stampPage == editor->stampItemPage) {
@@ -93,7 +93,7 @@ void ApplyGraphicsListSelection(GraphicsEditor *editor, void *button) {
         } else {
             item = -1;
         }
-        SelectNodeEntry(&editor->pageItemGroup, item);
+        SelectRadioButton(&editor->pageItemGroup, item);
         if (editor->stampPage == editor->stampItemPage) {
             onPage = 1;
         } else {
@@ -122,7 +122,7 @@ void ApplyGraphicsListSelection(GraphicsEditor *editor, void *button) {
         GRAPHICS_SET_ACTIVE(&editor->buttons[5], lastCategory);
         break;
     case GRAPHICS_TOOL_TEXT:
-        ResetAllNodeEntries(&editor->pageItemGroup);
+        ResetRadioButtons(&editor->pageItemGroup);
         WrapValueToRange(&editor->textPage, 0, _s32_div_f(CountUtf8Characters((u8 *) GetMessageString(&gMessageBank, editor->textOptionGroup.selected + 0xE001D)), PAGE_ITEMS) - 1);
         RenderTextStampGlyphs(editor);
         if (editor->textPage == editor->textItemPage) {
@@ -130,7 +130,7 @@ void ApplyGraphicsListSelection(GraphicsEditor *editor, void *button) {
         } else {
             glyph = -1;
         }
-        SelectNodeEntry(&editor->pageItemGroup, glyph);
+        SelectRadioButton(&editor->pageItemGroup, glyph);
         if (editor->textPage == editor->textItemPage) {
             onItemPage = 1;
         } else {
@@ -141,7 +141,7 @@ void ApplyGraphicsListSelection(GraphicsEditor *editor, void *button) {
         editor->buttons[5].active = 0;
         break;
     default:
-        ResetAllNodeEntries(&editor->colorGroup);
+        ResetRadioButtons(&editor->colorGroup);
         WrapValueToRange(&editor->optionPage, 0, ((u32) editor->images2524[0].heightTiles >> 1) - 1);
         RenderColorButtonIcons(editor);
         if (editor->optionPage == gGraphicsColorPage) {
@@ -149,7 +149,7 @@ void ApplyGraphicsListSelection(GraphicsEditor *editor, void *button) {
         } else {
             colorPage = -1;
         }
-        SelectNodeEntry(&editor->colorGroup, colorPage);
+        SelectRadioButton(&editor->colorGroup, colorPage);
         if (editor->optionPage == gGraphicsColorPage) {
             onColorPage = 1;
         } else {

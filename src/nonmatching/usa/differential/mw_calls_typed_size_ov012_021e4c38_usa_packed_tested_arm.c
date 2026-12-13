@@ -13,7 +13,7 @@
 #define FillTilemapRange target_02008e20
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define SetEntryAnimation target_02011960
-#define SetModeIfChanged target_020176c4
+#define SetHelpText target_020176c4
 #define DrawSpriteText_020376c4 target_020376c4
 #define DrawEditorPromptBackground target_02038ca0
 #define RenderObjectThumbnail target_021e75e4
@@ -41,7 +41,7 @@ M2C_UNK FillTilemapRange();
 M2C_UNK SetControlVisibility();
 M2C_UNK MoveWidgetToAbsolutePositionAlt();
 M2C_UNK SetEntryAnimation();
-M2C_UNK SetModeIfChanged();
+M2C_UNK SetHelpText();
 M2C_UNK DrawSpriteText_020376c4();
 M2C_UNK DrawEditorPromptBackground();
 M2C_UNK RenderObjectThumbnail();
@@ -110,7 +110,7 @@ void OpenMakerImportAnimationChooser(void *arg0) {
     LayoutMakerAnimationPreviews(arg0, gMakerObject, 1);
     MoveWidgetToAbsolutePositionAlt(arg0 + 0xD6F4, 8, 0, 8, 4);
     FillTilemapRange(&gBgLayers, 0);
-    SetModeIfChanged(arg0 + 0x22E4, GetMessageString(&gMessageBank, 0xB0002));
+    SetHelpText(arg0 + 0x22E4, GetMessageString(&gMessageBank, 0xB0002));
     DestructImageBuffer(&sp4);
 }
 

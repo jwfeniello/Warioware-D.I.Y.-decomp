@@ -1,13 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define GetEntryAt main_0201168c_usa_entry_at
+#define GetDisplayChild main_0201168c_usa_entry_at
 /* NAMES END */
-struct Entries {
-    unsigned char reserved[0xc8];
-    void * *items;
-    unsigned int count;
-};
+#include "wwdiy/display.h"
 
-void * GetEntryAt(const struct Entries *entries, unsigned int index) {
-    if (index >= entries->count) return 0;
-    return entries->items[index];
+/* Returns child `index` of a container, or 0 when there is no such child. */
+DisplayObject *GetDisplayChild(const DisplayContainer *container, unsigned int index) {
+    if (index >= container->children.size) return 0;
+    return container->children.data[index];
 }

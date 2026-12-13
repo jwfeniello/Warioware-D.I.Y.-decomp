@@ -2,8 +2,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RequestChannelTransitionIfIdle main_0201dba4_usa_m2c_records_sweep_sp2p4_natural
 #define RequestChannelDrain main_0201dbf8_usa_m2c_records_sweep_sp2p4_natural
-#define QueueChannelTransition target_0201e300
-#define MemCopyWrapper target_0201856c
+#define QueueMpStates target_0201e300
+#define MpAssertFailed target_0201856c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -26,17 +26,17 @@ struct Data_QueueChannelTransition_arg0 {
     u8 padding_0[9164];
     u32 field_23cc;
 };
-s32 QueueChannelTransition(struct Data_QueueChannelTransition_arg0 *, s32);
-void MemCopyWrapper(s32);
+s32 QueueMpStates(struct Data_QueueChannelTransition_arg0 *, s32);
+void MpAssertFailed(s32);
 
 void RequestChannelTransitionIfIdle(struct Data_RequestChannelTransitionIfIdle_arg0 *arg0) {
     if ((arg0->field_23bf == 0) && (arg0->field_2378 == 0)) {
 
     } else {
-        MemCopyWrapper(0x1556);
+        MpAssertFailed(0x1556);
     }
     if ((arg0->field_23bf == 0) && (arg0->field_2378 == 0)) {
-        QueueChannelTransition((struct Data_QueueChannelTransition_arg0 *) arg0, 3);
+        QueueMpStates((struct Data_QueueChannelTransition_arg0 *) arg0, 3);
     }
 }
 

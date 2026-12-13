@@ -5,7 +5,8 @@
 #define AllocWorkerBufferAligned main_020261ac_usa_m2c_stackargs_sweep_sp2p4_natural
 #define CallWorkerFreeCallback main_0202621c_usa_m2c_stackargs_sweep_sp2p4_natural
 #define DestroyWorkerSingleton main_02026358_usa_m2c_stackargs_sweep_sp2p4_natural
-#define MemClearWrapper target_02020b8c
+#define TransferAssertFailed target_02020b8c
+#define gTransferWorkerHolder target_021a2b38
 #define OperatorDelete_02002878 target_02002878
 #define ReleaseWorkerResources target_0202178c
 #define MemCopyAsm target_020956d8
@@ -18,15 +19,15 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 #define NULL 0
 
-extern s32 **target_021a2b38;
+extern s32 **gTransferWorkerHolder;
 void OperatorDelete_02002878(void *);
-void MemClearWrapper(s32);
+void TransferAssertFailed(s32);
 void ReleaseWorkerResources(s32 *);
 void MemCopyAsm(void *, u32, u32);
 
 void StoreTransferResult(s32 arg0, void **arg1, void *arg2) {
     if (arg2 == NULL) {
-        MemClearWrapper(0x1E4E);
+        TransferAssertFailed(0x1E4E);
     }
     if (arg0 != 1) {
         return;
@@ -37,13 +38,13 @@ void StoreTransferResult(s32 arg0, void **arg1, void *arg2) {
 
 void CopyBufferChecked(s32 arg0, s32 arg1, void *arg2) {
     if (arg2 == NULL) {
-        MemClearWrapper(0x1E64);
+        TransferAssertFailed(0x1E64);
     }
     if (arg0 == 0) {
         return;
     }
     if (M2C_FIELD(arg2, s32 *, 0x103C) != arg1) {
-        MemClearWrapper(0x1E69);
+        TransferAssertFailed(0x1E69);
     }
     MemCopyAsm((void *) arg0, M2C_FIELD(arg2, u32 *, 0x1038), (u32) arg1);
 }
@@ -54,17 +55,17 @@ s32 AllocWorkerBufferAligned(s32 *arg0, s32 arg1) {
 
     var_r4 = 0;
     if (M2C_FIELD(arg0, s32 (**)(s32), 8) == NULL) {
-        MemClearWrapper(0x2097);
+        TransferAssertFailed(0x2097);
     }
     temp_r1 = M2C_FIELD(arg0, s32 (**)(s32), 8);
     if (temp_r1 != NULL) {
         var_r4 = temp_r1(arg1);
     }
     if (var_r4 == 0) {
-        MemClearWrapper(0x209B);
+        TransferAssertFailed(0x209B);
     }
     if (var_r4 & 0x1F) {
-        MemClearWrapper(0x209C);
+        TransferAssertFailed(0x209C);
     }
     return var_r4;
 }
@@ -73,10 +74,10 @@ void CallWorkerFreeCallback(s32 *arg0, s32 arg1) {
     M2C_UNK (*temp_r1)(s32);
 
     if (M2C_FIELD(arg0, M2C_UNK (**)(s32), 0xC) == NULL) {
-        MemClearWrapper(0x20A7);
+        TransferAssertFailed(0x20A7);
     }
     if (arg1 == 0) {
-        MemClearWrapper(0x20A8);
+        TransferAssertFailed(0x20A8);
     }
     temp_r1 = M2C_FIELD(arg0, M2C_UNK (**)(s32), 0xC);
     if ((temp_r1 != NULL) && (arg1 != 0)) {
@@ -88,7 +89,7 @@ void DestroyWorkerSingleton(void) {
     s32 **temp_r5;
     s32 *temp_r4;
 
-    temp_r5 = target_021a2b38;
+    temp_r5 = gTransferWorkerHolder;
     if (temp_r5 == NULL) {
         return;
     }
@@ -100,6 +101,6 @@ void DestroyWorkerSingleton(void) {
         }
         OperatorDelete_02002878(temp_r5);
     }
-    target_021a2b38 = NULL;
+    gTransferWorkerHolder = NULL;
 }
 

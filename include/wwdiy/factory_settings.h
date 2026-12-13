@@ -7,7 +7,7 @@
  *
  * FactoryScene derives from SceneBase (wwdiy/scene.h); its own members
  * start at 0x24C8. The members come from the constructor
- * (ConstructOverlay06Scene) and the destructors; inside them only the
+ * (ConstructFactoryScene) and the destructors; inside them only the
  * fields that matched code uses are named, and the gaps are padding named
  * after their start offset. FACTORY_FIELD checks each named field's offset
  * when a source includes this header. C and C++ compatible.
@@ -54,7 +54,7 @@ enum FactoryStep {
     FACTORY_STEP_OPEN_ERASE_GAME = 27,  /* 021e06c4 OpenProfileDialPrompt */
     FACTORY_STEP_END = 28,              /* 021e0db4 FreeField10_021e0db4: SetSceneDirtyFlag */
     FACTORY_STEP_PRESS_BACK_MENU = 32,  /* 021df690 OpenSceneAndActivate, the menu's back button */
-    /* 021df47c OpenProfileSelectionScreen, the menu, after each sub-screen: */
+    /* 021df47c ShowFactoryMenu, the menu, after each sub-screen: */
     FACTORY_STEP_MENU_AFTER_TEXT = 29,
     FACTORY_STEP_MENU_AFTER_CANCEL = 30,
     FACTORY_STEP_MENU_AFTER_MIC = 31,
@@ -155,7 +155,7 @@ enum FactoryEraseResult {
 #define FACTORY_SOUND_ERASE_MISS 330
 #define FACTORY_SOUND_ERASED 88
 
-/* The fade (ShowControlWithParams on FactoryScene.fade): mode 1 fades in,
+/* The fade (StartDisplayFade on FactoryScene.fade): mode 1 fades in,
  * mode 2 out; the third argument is the colour, the fourth the speed. */
 #define FACTORY_FADE_IN 1
 #define FACTORY_FADE_OUT 2
@@ -167,7 +167,7 @@ enum FactoryEraseResult {
 #define FACTORY_SAVE_NAME 0x3B         /* SaveRecord.playerName[19]: the name */
 /* Offsets from gSaveRecord2000 (gSaveManager + SAVE_RECORD_2000, wwdiy/save.h): */
 #define FACTORY_SAVE_PROGRESS_8 (0x2B24 - SAVE_RECORD_2000) /* progressFlags[8]: 0 hides item 5;
-                                                               * FinishProfileMenu moves 1 to 2 */
+                                                               * LeaveFactoryForMode32 moves 1 to 2 */
 #define FACTORY_SAVE_FLAGS (0x2B2C - SAVE_RECORD_2000)      /* flags: SAVE_FLAG_SOUND_MODE */
 #define FACTORY_SAVE_UNLOCK_0 (0x2C31 - SAVE_RECORD_2000)   /* unlockStage[0]: 0 hides the name item */
 
@@ -198,7 +198,7 @@ typedef struct FactorySprite {
     unsigned char pad21[0x24 - 0x21];
     unsigned char motion[8];       /* 0x24 its keyframe animation, 0x1C bytes (StartWidgetMotionDefault) */
     unsigned char motionFlags;     /* 0x2C motion + 8; bit 1 set for the looping swing
-                                    *      (OpenProfileDialPrompt) */
+                                    *      (OpenEraseTimingGame) */
     unsigned char pad2D[0x38 - 0x2D];
     short motionX;                 /* 0x38 the motion's x and y (motion + 0x14, + 0x16) */
     short motionY;                 /* 0x3A */
@@ -232,7 +232,7 @@ FACTORY_CHECK(sizeof(FactorySprite) == sizeof(MenuSprite));
  * step in `done`. */
 
 /* The prompt sprite (MenuPromptSprite, wwdiy/menu_ui.h):
- * OpenSceneActionPrompt_021e0b70 shows animation 68 on it after the erase. */
+ * EraseAllSaveData shows animation 68 on it after the erase. */
 #define FACTORY_ERASED_ANIMATION 68
 
 /* The 0x1038-byte microphone input (ConstructWaveChannel, DestructMicInput;
@@ -253,7 +253,7 @@ typedef struct FactoryScene {
     /* 0x024D8 MBaseBWindow0.NCGR: the prompt window's text image
      * (DrawPromptText). */
     CanvasSurface windowImage;
-    /* 0x02500 MBaseWindow1.NSCR and MBaseWindow2.NSCR (ConstructSceneControlBase,
+    /* 0x02500 MBaseWindow1.NSCR and MBaseWindow2.NSCR (ConstructTilemap,
      * ReleaseTileBuffer): [1] is the frame of the prompt windows. */
     unsigned char windowFrames[2][0x14];
     SceneList menuList;                      /* 0x02528 */
@@ -274,7 +274,7 @@ typedef struct FactoryScene {
     SceneWidget widget51E0;                  /* 0x051E0 */
     MenuPromptSprite promptSprite;           /* 0x052A8 */
     SceneFade fade;                          /* 0x05438 */
-    /* 0x05514 the keyboard of the name and brand screens (ActivateSceneTextEditor). */
+    /* 0x05514 the keyboard of the name and brand screens (ShowFactoryKeyboard). */
     Keyboard keyboard;
     char name[FACTORY_NAME_SIZE];            /* 0x10B60 SaveRecord + FACTORY_SAVE_NAME */
     char brand[FACTORY_NAME_SIZE];           /* 0x10B73 SaveRecord + FACTORY_SAVE_BRAND */

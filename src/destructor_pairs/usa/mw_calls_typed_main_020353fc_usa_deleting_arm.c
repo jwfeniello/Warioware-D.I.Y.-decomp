@@ -8,8 +8,8 @@
 #define DestroySceneWidgetResources target_02035ad4
 #define ConstructVirtualBaseWithVtt target_02002090
 #define DestructTilemap target_02008c44
-#define DestructWidgetList_02011b80 target_02011b80
-#define DestructWidgetList_02012908 target_02012908
+#define DestructDisplayContainerBase target_02011b80
+#define DestructDisplayContainer target_02012908
 #define DestructTextLabel target_0204364c
 #define DestructTutorialBalloon target_02043f0c
 #define OperatorDelete_02002878 target_02002878
@@ -26,9 +26,9 @@ void ConstructVirtualBaseWithVtt(void *, void *);
 void DestroySoundHandle(void *);
 void DestructTilemap(void *);
 void DestroyMemberAt20(void *);
-void DestructWidgetList_02011b80(SceneList *);
+void DestructDisplayContainerBase(SceneList *);
 void DestructWidget_02012898(SceneSprite *);
-void DestructWidgetList_02012908(SceneList *);
+void DestructDisplayContainer(SceneList *);
 void DestroySceneWidgetResources(SceneBase *);
 void DestructTextLabel(void *);
 void DestructTutorialBalloon(void *);
@@ -61,10 +61,10 @@ void *DeleteSceneBase(SceneBase *scene) {
     DestructWidget_02012898(&scene->promptButtons[2]);
     DestructWidget_02012898(&scene->promptButtons[1]);
     DestructWidget_02012898(&scene->promptButtons[0]);
-    DestructWidgetList_02012908(&scene->promptList);
+    DestructDisplayContainer(&scene->promptList);
     DestroySoundHandle(scene->sounds[1]);
     DestroySoundHandle(scene->sounds[0]);
-    DestructWidgetList_02011b80(&scene->control);
+    DestructDisplayContainerBase(&scene->control);
     ConstructVirtualBaseWithVtt(scene, &target_020c1628);
     OperatorDelete_02002878(scene);
     return scene;

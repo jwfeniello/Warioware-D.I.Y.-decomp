@@ -5,7 +5,7 @@
 #define ComputeMessageScrollPosition target_02045c58
 #define ResetMessageScrollState target_02045c94
 #define DrawBalloonAtWidth target_02045a5c
-#define PushScenePanelKeyframes target_0200da28
+#define SetMotionShake target_0200da28
 #define MeasureMessageWidth target_02042fa0
 /* NAMES END */
 #include "wwdiy/menu_ui.h"
@@ -13,7 +13,7 @@ typedef unsigned char u8;
 extern "C" {
 void SetControlVisibility(void *, int), UpdateMessageScrollPosition(TutorialBalloon *),
     ComputeMessageScrollPosition(TutorialBalloon *), ResetMessageScrollState(TutorialBalloon *),
-    DrawBalloonAtWidth(TutorialBalloon *, int, int), PushScenePanelKeyframes(u8 *, int, int);
+    DrawBalloonAtWidth(TutorialBalloon *, int, int), SetMotionShake(u8 *, int, int);
 unsigned MeasureMessageWidth(const char *, int);
 }
 
@@ -68,7 +68,7 @@ extern "C" int RunBalloonCommand(TutorialBalloon *balloon, int command) {
     break;
   case BALLOON_KEYFRAMES:
     done = 1;
-    PushScenePanelKeyframes(balloon->balloon.motion, 4, 16);
+    SetMotionShake(balloon->balloon.motion, 4, 16);
     break;
   }
   return done;

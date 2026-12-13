@@ -4,12 +4,12 @@
 #define ConstructArrayElements target_020b5f70
 #define DestructWidget_02012898 target_02012898
 #define ConstructMenuControlBaseB target_0200feb4
-#define ConstructWidgetList_02011758 target_02011758
+#define ConstructSpriteB target_02011758
 #define ConstructSceneBase target_02035084
 #define DestructImageBuffer target_01ff81fc
-#define ConstructListControl target_02011f90
+#define ConstructDisplayFade target_02011f90
 #define ConstructImageBuffer target_01ff81c4
-#define ConstructResourceHandle target_0200138c
+#define ConstructTask target_0200138c
 #define ClearSequenceCounter target_02001c34
 /* NAMES END */
 #include "wwdiy/message_board.h"
@@ -24,11 +24,11 @@ extern int target_021e1f50;
 int DestructWidget_02012898(void *);
 void * DestructImageBuffer(void *);
 void * ConstructMenuControlBaseB(void *);
-void * ConstructWidgetList_02011758(void *);
-void * ConstructListControl(void *);
+void * ConstructSpriteB(void *);
+void * ConstructDisplayFade(void *);
 void * ConstructSceneBase(void *, void *);
 void ConstructImageBuffer(void *);
-void ConstructResourceHandle(void *);
+void ConstructTask(void *);
 void ClearSequenceCounter(void *);
 void ConstructArrayElements(void *, int, int, void *, void *);
 
@@ -39,25 +39,25 @@ void ConstructArrayElements(void *, int, int, void *, void *);
 MessageBoard * ConstructMessageBoard(MessageBoard *board) {
     int thread;
 
-    ConstructResourceHandle(&board->virtualBaseVtable);
+    ConstructTask(&board->virtualBaseVtable);
     ConstructSceneBase(board, &target_021e1cec);
     board->base.vtable = &target_021e1e80;
     board->virtualBaseVtable = &target_021e1f50;
     board->base.control.vtable = &target_021e1ee0;
     ConstructArrayElements(board->titleImages, BOARD_THREADS, sizeof(CanvasSurface), ConstructImageBuffer, DestructImageBuffer);
     ConstructMenuControlBaseB(&board->backList);
-    ConstructArrayElements(&board->backButton, 1, sizeof(MenuSprite), ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructArrayElements(&board->backButton, 1, sizeof(MenuSprite), ConstructSpriteB, DestructWidget_02012898);
     ConstructMenuControlBaseB(&board->rowList);
-    ConstructArrayElements(board->rowSprites, 5 * BOARD_ROW_SPRITES, sizeof(MenuSprite), ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructArrayElements(board->rowSprites, 5 * BOARD_ROW_SPRITES, sizeof(MenuSprite), ConstructSpriteB, DestructWidget_02012898);
     ConstructMenuControlBaseB(&board->cursorList);
-    ConstructArrayElements(&board->cursor, 3, sizeof(MenuSprite), ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructArrayElements(&board->cursor, 3, sizeof(MenuSprite), ConstructSpriteB, DestructWidget_02012898);
     ConstructMenuControlBaseB(&board->scrollBarList);
-    ConstructArrayElements(board->scrollBar, BOARD_BAR_SPRITES, sizeof(MenuSprite), ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructArrayElements(board->scrollBar, BOARD_BAR_SPRITES, sizeof(MenuSprite), ConstructSpriteB, DestructWidget_02012898);
     ConstructMenuControlBaseB(&board->detailList);
-    ConstructArrayElements(board->detail, BOARD_DETAIL_SPRITES, sizeof(MenuSprite), ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructArrayElements(board->detail, BOARD_DETAIL_SPRITES, sizeof(MenuSprite), ConstructSpriteB, DestructWidget_02012898);
     ConstructMenuControlBaseB(&board->startList);
-    ConstructArrayElements(board->startSprites, 2, sizeof(MenuSprite), ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructListControl(&board->fade);
+    ConstructArrayElements(board->startSprites, 2, sizeof(MenuSprite), ConstructSpriteB, DestructWidget_02012898);
+    ConstructDisplayFade(&board->fade);
     ClearSequenceCounter(&board->sequence);
     thread = 0;
     board->sprites.files[0] = 0;

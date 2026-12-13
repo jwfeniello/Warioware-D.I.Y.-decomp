@@ -6,7 +6,7 @@
 #define MemCopyAsm target_020956d8
 #define gMusicSong target_021a2c1c
 #define SetSpriteAnimationIndex target_0200aa2c
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 /* NAMES END */
 typedef unsigned int u32;
 typedef short s16;
@@ -15,7 +15,7 @@ typedef unsigned char u8;
 
 extern MusicSong *gMusicSong;
 void SetSpriteAnimationIndex(void *, s16);
-void UpdateAnimationTimer(void *);
+void ClearMotion(void *);
 void MemCopyAsm(void *, u32, u32);
 
 #define UNDO_BUTTON widgetsCADC[0]
@@ -28,7 +28,7 @@ void MemCopyAsm(void *, u32, u32);
  * and updates the undo sprite and flags. */
 void SaveSongUndoSnapshot(ArrangementScene *scene) {
     MemCopyAsm(gMusicSong, (u32)scene->undoSong, sizeof(MusicSong));
-    UpdateAnimationTimer(scene->UNDO_BUTTON.motion);
+    ClearMotion(scene->UNDO_BUTTON.motion);
     MARK_SNAPSHOT_SAVED();
 }
 
@@ -46,6 +46,6 @@ void SaveSongUndoSnapshotFromSource(ArrangementScene *scene) {
     } else {
         MemCopyAsm(gMusicSong, (u32)scene->undoSong, sizeof(MusicSong));
     }
-    UpdateAnimationTimer(scene->UNDO_BUTTON.motion);
+    ClearMotion(scene->UNDO_BUTTON.motion);
     MARK_SNAPSHOT_SAVED();
 }

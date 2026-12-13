@@ -9,7 +9,7 @@
 #define LoadTwoResources target_0200136c
 #define PlaySoundEffectAlt target_02005bb0
 #define PlaySoundIfEnabled target_02005b84
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -19,7 +19,7 @@ extern u8 target_021ee15c[], gPalettes[], target_021eee54[],
 int GetSpriteShapeSizeIndex(int);
 void LoadTwoResources(void *), PlaySoundEffectAlt(void *, int),
     PlaySoundIfEnabled(void *, int), SetSpriteAnimParams(void *, int, int, int),
-    SetSpriteAnimationIndex(void *, int), AttachChildToVector_02010eb0(void *, void *),
+    SetSpriteAnimationIndex(void *, int), AddDisplayChild(void *, void *),
     LoadPaletteFromBuffer(void *, void *, int), LoadSceneResourceDefault(void *, void *, int);
 }
 
@@ -45,7 +45,7 @@ extern "C" void InitializeSceneLayerWidgets(u8 *scene) {
   (*(short *)(scene + 0x44E0E)) = 0x55;
   i = 0;
   do {
-    AttachChildToVector_02010eb0(scene + 0x262c, scene + 0x44c88 + i * 368);
+    AddDisplayChild(scene + 0x262c, scene + 0x44c88 + i * 368);
     i += 1;
   } while (i < 2);
   (*(int *)(scene + 0x461A4)) = 4;

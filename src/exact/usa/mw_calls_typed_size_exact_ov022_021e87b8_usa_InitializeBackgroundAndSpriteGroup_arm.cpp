@@ -6,8 +6,9 @@
 #define SetSpriteAnimParams target_020118bc
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
-#define AttachChildToVector_02010eb0 target_02010eb0
-#define LoadSceneResourceMemory target_0200b1c0
+#define AddDisplayChild target_02010eb0
+#define gOamSystem target_021a0b70
+#define QueueObjCharData target_0200b1c0
 #define LoadSceneResourceDefault target_02007a58
 #define LoadPaletteFromBuffer target_02007b0c
 #define QueueCanvasToVram target_01ff87cc
@@ -18,14 +19,14 @@
 typedef unsigned char u8;
 extern "C" {
 extern u8 gScreens[], gPalettes[], target_021a0af8[],
-    target_021a0b48[], target_021a0b70[], target_021ed7d4[], target_021ed7e0[],
+    target_021a0b48[], gOamSystem[], target_021ed7d4[], target_021ed7e0[],
     target_021ed8d4[], target_022180ac[], target_0221a974[];
 int GetSpriteShapeSizeIndex(int);
-int LoadTwoResources(void *), LoadSceneResourceMemory(void *, int, void *, int, int),
+int LoadTwoResources(void *), QueueObjCharData(void *, int, void *, int, int),
     LoadSceneResourceDefault(void *, void *, int), LoadPaletteFromBuffer(void *, void *, int),
     QueueCanvasToVram(void *, int, int), LoadTileResourceAt(void *, int, void *),
     SetSpriteAnimParams(void *, int, int, int), SetSpriteAnimationIndex(void *, int),
-    SetControlVisibility(void *, int), AttachChildToVector_02010eb0(void *, void *),
+    SetControlVisibility(void *, int), AddDisplayChild(void *, void *),
     PlaySoundIfEnabled(void *, int);
 }
 
@@ -49,8 +50,8 @@ InitializeBackgroundAndSpriteGroup(u8 *scene) {
   (*(int *)(gScreens + 0x18C)) = 0;
   (*(int *)(gScreens + 0x190)) = 1;
   (*(int *)(gScreens + 0x194)) = 2;
-  LoadSceneResourceMemory(target_021a0b70, 0x10, target_022180ac, 0, 1U);
-  LoadSceneResourceMemory(target_021a0b70, 0x20, target_0221a974, 0, 1U);
+  QueueObjCharData(gOamSystem, 0x10, target_022180ac, 0, 1U);
+  QueueObjCharData(gOamSystem, 0x20, target_0221a974, 0, 1U);
   LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x14)) + gPalettes,
                   target_021ed7e0, 0);
   LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x24)) + gPalettes,
@@ -88,11 +89,11 @@ InitializeBackgroundAndSpriteGroup(u8 *scene) {
     SetControlVisibility(scene + 0x43184 + offset, 0);
     i += 1;
   } while (i < 4);
-  AttachChildToVector_02010eb0(scene + 0x2704, scene + 0x43ff0);
-  AttachChildToVector_02010eb0(scene + 0x2704, scene + 0x44160);
+  AddDisplayChild(scene + 0x2704, scene + 0x43ff0);
+  AddDisplayChild(scene + 0x2704, scene + 0x44160);
   j = 0;
   do {
-    AttachChildToVector_02010eb0(scene + 0x2704, scene + 0x43184 + j * 368);
+    AddDisplayChild(scene + 0x2704, scene + 0x43184 + j * 368);
     j += 1;
   } while (j < 4);
   (*(int *)(scene + 0x442D0)) = 0;

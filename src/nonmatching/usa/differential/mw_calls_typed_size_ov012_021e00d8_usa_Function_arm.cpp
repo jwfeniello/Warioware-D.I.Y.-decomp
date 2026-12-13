@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y. USA ov012 021e00d8: scene initialisation (hand written). */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define AttachSpriteWidgetToVector target_020114b0
 #define LoadScreenTilemap target_02009380
 #define gScreens target_020c94f4
@@ -27,26 +27,27 @@
 #define SetControlOffsetX target_0200f520
 #define SetBgScrollY target_0200f580
 #define CloseControlIfOpen target_0200e4a4
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define GetSpriteTileNumber target_0200aa84
 #define CopyVramToCanvas target_01ff8898
 #define gPalettes target_021a0a6c
 #define gBgLayers target_021a0ad0
 #define gSubBg1 target_021a0b34
 #define gMakerArtItem target_021a2ca8
+#define gSound target_020ca010
 #define ReleaseMakerResources target_021e18f4
 #define InitializeScenePromptControls target_02035678
 #define ApplyDisplaySettings target_02003e9c
 #define LoadCharacterGraphicsFile target_020088e0
-#define LoadSceneCharResource target_0200aff0
+#define LoadObjCharFile target_0200aff0
 #define ResetBackgroundLayers target_02009b20
 #define SetSceneLayerParams target_02008ddc
 #define LoadAndRegisterPaletteFile target_0200b288
 #define LoadAndRegisterTextureFile target_0200b360
-#define AttachSpriteWidgetWithCallbacks target_02011ddc
-#define SetWidgetHandler target_02011dbc
+#define AddRadioButtonArray target_02011ddc
+#define SetRadioChangeHandler target_02011dbc
 #define StartSlideInFromLeft target_0200f3b4
-#define ClearFlagAndRefresh_0200d49c target_0200d49c
+#define JumpMotionToEnd target_0200d49c
 #define MoveControlToControl target_0200ef78
 #define SetWidgetPositionX target_0200f5e0
 #define SetControlOffsetYAndRefresh target_0200f67c
@@ -70,14 +71,14 @@
 #define NNS_G2dFontInitAuto target_02089fc4
 #define ClearTextFieldTerminator target_020315e4
 #define DrawRemappedSpriteText target_02039bd8
-#define SelectNodeEntry target_02011cc8
+#define SelectRadioButton target_02011cc8
 #define RefreshCreationModeScreen target_021e9884
 #define ApplyMakerReadOnly target_021e9768
 #define ResetGlobalMask1E8 target_02038dd0
-#define SetAnimationCallback target_0200ee5c
+#define PlayMotionWithCallback target_0200ee5c
 #define CheckFileExistsWhenIdle target_0200604c
 #define IsSceneEnabled target_02039dbc
-#define StartScreenFadeOnce target_02005f30
+#define PlayMusicOnce target_02005f30
 #define gMainBg1 target_021a0ae4
 #define gSaveManagerHigh target_021cad24
 /* NAMES END */
@@ -97,7 +98,7 @@ void ApplyDisplaySettings(...);
 void LoadTwoResources(...);
 void LoadBackgroundDefault(...);
 void LoadCharacterGraphicsFile(...);
-void LoadSceneCharResource(...);
+void LoadObjCharFile(...);
 void InitCanvasSurface(...);
 void ResetBackgroundLayers(...);
 void SetSceneLayerParams(...);
@@ -107,9 +108,9 @@ s32 LoadAndRegisterPaletteFile(...);
 s32 LoadAndRegisterTextureFile(...);
 void LoadCanvasCharFileWithFormat(...);
 void LoadBgPaletteSlot(...);
-void AttachSpriteWidgetWithCallbacks(...);
+void AddRadioButtonArray(...);
 void AttachSpriteWidgetToVector(...);
-void SetWidgetHandler(...);
+void SetRadioChangeHandler(...);
 void SetControlOffsetX(...);
 void SetBgScrollY(...);
 void SetEntryAnimation(...);
@@ -117,12 +118,12 @@ void SetControlVisibility(...);
 void StartSlideInFromLeft(...);
 void SetupScrollerNoOffset(...);
 void CloseControlIfOpen(...);
-void SetAnimationActive(...);
+void SetMotionReverse(...);
 void SeekControlAnimationToEnd(...);
-void ClearFlagAndRefresh_0200d49c(...);
+void JumpMotionToEnd(...);
 void SetSpriteAnimParams(...);
 void SetSpriteAnimationIndex(...);
-void AttachChildToVector_02010eb0(...);
+void AddDisplayChild(...);
 void MoveControlToControl(...);
 void SetWidgetPositionX(...);
 void SetControlOffsetYAndRefresh(...);
@@ -150,14 +151,14 @@ s32 LoadFile(...);
 void NNS_G2dFontInitAuto(...);
 s32 ClearTextFieldTerminator(...);
 void DrawRemappedSpriteText(...);
-void SelectNodeEntry(...);
+void SelectRadioButton(...);
 void RefreshCreationModeScreen(...);
 void ApplyMakerReadOnly(...);
 void ResetGlobalMask1E8(...);
-void SetAnimationCallback(...);
+void PlayMotionWithCallback(...);
 void CheckFileExistsWhenIdle(...);
 s32 IsSceneEnabled(...);
-void StartScreenFadeOnce(...);
+void PlayMusicOnce(...);
 
 extern u8 gMessageBank[];
 extern u8 gScreens[];
@@ -225,7 +226,7 @@ extern u8 *gSaveWriteRecord;
 extern u8 target_021ea1d8[];
 extern u8 target_021ef320[];
 extern u8 target_021ef328[];
-extern u8 target_020ca010[];
+extern u8 gSound[];
 }
 
 #define A(off) (s + (off))
@@ -272,7 +273,7 @@ extern "C" void ov012_021e00d8_usa_Function(u8 *s)
     LoadBackgroundDefault(gPalettes, 0x34, target_021ef1dc, 0);
     LoadBackgroundDefault(gPalettes, 0x38, target_021ef1e8, 0);
     LoadCharacterGraphicsFile(0x34, target_021ef1f4, 0, 1);
-    LoadSceneCharResource(0x30, target_021ef200, 0, 1);
+    LoadObjCharFile(0x30, target_021ef200, 0, 1);
     InitCanvasSurface(A(0x2668), 0x20, 4);
     ResetBackgroundLayers(gBgLayers);
     SetSceneLayerParams(gSubBg1, 3, 0);
@@ -316,7 +317,7 @@ extern "C" void ov012_021e00d8_usa_Function(u8 *s)
     LoadBgPaletteSlot(0x27, 0);
     LoadBgPaletteSlot(0x27, 1);
 
-    LOAD_SET(AttachSpriteWidgetWithCallbacks, 0x2894, 0x297c, target_021ea2d8, 4);
+    LOAD_SET(AddRadioButtonArray, 0x2894, 0x297c, target_021ea2d8, 4);
     LOAD_SET(AttachSpriteWidgetToVector, 0x2f4c, 0x3024, target_021ed7d0, 4);
     LOAD_SET(AttachSpriteWidgetToVector, 0x35e4, 0x36bc, target_021ed250, 2);
     LOAD_SET(AttachSpriteWidgetToVector, 0x399c, 0x3a74, target_021ed2d0, 2);
@@ -340,7 +341,7 @@ extern "C" void ov012_021e00d8_usa_Function(u8 *s)
     LOAD_SET(AttachSpriteWidgetToVector, 0x18c64, 0x18d3c, target_021eab58, 0x13);
     LOAD_SET(AttachSpriteWidgetToVector, 0x1a88c, 0x1a964, target_021eb018, 0x23);
 
-    SetWidgetHandler(A(0x2894), SUB38, G32(gMakerCallbacks, 0x2f8), G32(gMakerCallbacks, 0x2fc) - 0x70);
+    SetRadioChangeHandler(A(0x2894), SUB38, G32(gMakerCallbacks, 0x2f8), G32(gMakerCallbacks, 0x2fc) - 0x70);
     SetControlOffsetX(A(0x60ec), 0x30);
     SetBgScrollY(A(0x625c), 0x30);
     SetControlOffsetX(A(0x8ce4), 0x30);
@@ -361,17 +362,17 @@ extern "C" void ov012_021e00d8_usa_Function(u8 *s)
     SetControlVisibility(A(0x63cc), 0);
     SetupScrollerNoOffset(A(0xcca4), 0x48, 8, SUB38, G32(gMakerCallbacks, 0x2e8), G32(gMakerCallbacks, 0x2ec) - 0x70);
     CloseControlIfOpen(A(0xcca4));
-    SetAnimationActive(A(0xcca4), 0);
+    SetMotionReverse(A(0xcca4), 0);
     SetupScrollerNoOffset(A(0xd05c), 0x48, 8, SUB38, G32(gMakerCallbacks, 0x2e0), G32(gMakerCallbacks, 0x2e4) - 0x70);
     CloseControlIfOpen(A(0xd05c));
-    SetAnimationActive(A(0xd05c), 0);
+    SetMotionReverse(A(0xd05c), 0);
     if (gMakerTab != 0) {
         SeekControlAnimationToEnd(A(0xcca4));
         SeekControlAnimationToEnd(A(0xd05c));
     }
     SetupScrollerNoOffset(A(0xd6f4), 0x48, 8, 0, gNoCallback[0], gNoCallback[1]);
     if (gMakerArtItem == 0) {
-        ClearFlagAndRefresh_0200d49c(A(0xd718));
+        JumpMotionToEnd(A(0xd718));
     }
     *(u8 **)A(0x99d4) = SUB38;
 
@@ -398,15 +399,15 @@ extern "C" void ov012_021e00d8_usa_Function(u8 *s)
             SetSpriteAnimParams(d, RES0, RES1, 0);
             SetSpriteAnimationIndex(d + 0xc8, (s16)(j + 0xde));
             F16(i * 0x5c0 + j * 0x170 + 0xf470) = 0x28;
-            AttachChildToVector_02010eb0(row, d);
+            AddDisplayChild(row, d);
         }
-        AttachChildToVector_02010eb0(row, c);
-        AttachChildToVector_02010eb0(row, b);
-        AttachChildToVector_02010eb0(row, a);
+        AddDisplayChild(row, c);
+        AddDisplayChild(row, b);
+        AddDisplayChild(row, a);
         for (j = 0; j < 4; j++) {
-            AttachChildToVector_02010eb0(A(0xde64 + j * 0xd8), A(0xe1c4 + j * 0x170));
+            AddDisplayChild(A(0xde64 + j * 0xd8), A(0xe1c4 + j * 0x170));
         }
-        AttachChildToVector_02010eb0(A(0xdd8c), row);
+        AddDisplayChild(A(0xdd8c), row);
         SetControlVisibility(A(0xdd8c), 0);
     }
 
@@ -433,42 +434,42 @@ extern "C" void ov012_021e00d8_usa_Function(u8 *s)
     *(u8 **)A(0x1e46c) = SUB38;
     *A(0x1e435) = (*A(0x1e435) & ~1) | 1;
 
-    AttachChildToVector_02010eb0(A(0x98a4), A(0x997c));
-    AttachChildToVector_02010eb0(A(0x98a4), A(0xdd8c));
-    AttachChildToVector_02010eb0(A(0x98a4), A(0xcca4));
-    AttachChildToVector_02010eb0(A(0x98a4), A(0xd05c));
-    AttachChildToVector_02010eb0(A(0x98a4), A(0xd6f4));
-    AttachChildToVector_02010eb0(A(0x10a04), A(0x10adc));
-    AttachChildToVector_02010eb0(A(0x10a04), A(0x11454));
-    AttachChildToVector_02010eb0(A(0x10a04), A(0x15d0c));
-    AttachChildToVector_02010eb0(A(0x10a04), A(0x16ad4));
-    AttachChildToVector_02010eb0(A(0x38), A(0x2894));
-    AttachChildToVector_02010eb0(A(0x38), A(0x2f4c));
-    AttachChildToVector_02010eb0(A(0x38), A(0x35e4));
-    AttachChildToVector_02010eb0(A(0x38), A(0x399c));
-    AttachChildToVector_02010eb0(A(0x38), A(0x3d54));
-    AttachChildToVector_02010eb0(A(0x38), A(0x43ec));
-    AttachChildToVector_02010eb0(A(0x38), A(0x47a4));
-    AttachChildToVector_02010eb0(A(0x38), A(0x63cc));
-    AttachChildToVector_02010eb0(A(0x38), A(0x8fc4));
-    AttachChildToVector_02010eb0(A(0x38), A(0x965c));
-    AttachChildToVector_02010eb0(A(0x38), A(0x98a4));
-    AttachChildToVector_02010eb0(A(0x38), A(0x10a04));
-    AttachChildToVector_02010eb0(A(0x38), A(0x1789c));
-    AttachChildToVector_02010eb0(A(0x38), A(0x1dbb4));
-    AttachChildToVector_02010eb0(A(0x38), A(0x17dc4));
-    AttachChildToVector_02010eb0(A(0x38), A(0x18c64));
-    AttachChildToVector_02010eb0(A(0x38), A(0x1a88c));
-    AttachChildToVector_02010eb0(A(0x38), A(0x182ec));
-    AttachChildToVector_02010eb0(A(0x38), A(0x1dd24));
-    AttachChildToVector_02010eb0(A(0x38), A(0xc84));
-    AttachChildToVector_02010eb0(A(0x38), A(0x1e854));
-    AttachChildToVector_02010eb0(A(0x38), A(0x19c));
-    AttachChildToVector_02010eb0(A(0x38), A(0x1deb4));
-    AttachChildToVector_02010eb0(A(0x38), A(0xedc));
-    AttachChildToVector_02010eb0(A(0x38), A(0x1e024));
-    AttachChildToVector_02010eb0(A(0x38), A(0x1e414));
-    AttachChildToVector_02010eb0(A(0x38), A(0x1e4f0));
+    AddDisplayChild(A(0x98a4), A(0x997c));
+    AddDisplayChild(A(0x98a4), A(0xdd8c));
+    AddDisplayChild(A(0x98a4), A(0xcca4));
+    AddDisplayChild(A(0x98a4), A(0xd05c));
+    AddDisplayChild(A(0x98a4), A(0xd6f4));
+    AddDisplayChild(A(0x10a04), A(0x10adc));
+    AddDisplayChild(A(0x10a04), A(0x11454));
+    AddDisplayChild(A(0x10a04), A(0x15d0c));
+    AddDisplayChild(A(0x10a04), A(0x16ad4));
+    AddDisplayChild(A(0x38), A(0x2894));
+    AddDisplayChild(A(0x38), A(0x2f4c));
+    AddDisplayChild(A(0x38), A(0x35e4));
+    AddDisplayChild(A(0x38), A(0x399c));
+    AddDisplayChild(A(0x38), A(0x3d54));
+    AddDisplayChild(A(0x38), A(0x43ec));
+    AddDisplayChild(A(0x38), A(0x47a4));
+    AddDisplayChild(A(0x38), A(0x63cc));
+    AddDisplayChild(A(0x38), A(0x8fc4));
+    AddDisplayChild(A(0x38), A(0x965c));
+    AddDisplayChild(A(0x38), A(0x98a4));
+    AddDisplayChild(A(0x38), A(0x10a04));
+    AddDisplayChild(A(0x38), A(0x1789c));
+    AddDisplayChild(A(0x38), A(0x1dbb4));
+    AddDisplayChild(A(0x38), A(0x17dc4));
+    AddDisplayChild(A(0x38), A(0x18c64));
+    AddDisplayChild(A(0x38), A(0x1a88c));
+    AddDisplayChild(A(0x38), A(0x182ec));
+    AddDisplayChild(A(0x38), A(0x1dd24));
+    AddDisplayChild(A(0x38), A(0xc84));
+    AddDisplayChild(A(0x38), A(0x1e854));
+    AddDisplayChild(A(0x38), A(0x19c));
+    AddDisplayChild(A(0x38), A(0x1deb4));
+    AddDisplayChild(A(0x38), A(0xedc));
+    AddDisplayChild(A(0x38), A(0x1e024));
+    AddDisplayChild(A(0x38), A(0x1e414));
+    AddDisplayChild(A(0x38), A(0x1e4f0));
 
     if (CheckScriptSceneReady(A(0x1e4f0)) != 0) {
         InitSceneScriptControls(s);
@@ -517,7 +518,7 @@ extern "C" void ov012_021e00d8_usa_Function(u8 *s)
     F32(0x29ea0) = LoadFile(target_021ef328, 0);
     NNS_G2dFontInitAuto(A(0x29ea4), F32(0x29ea0));
     DrawRemappedSpriteText(A(0x1dbb4), A(0x29ea4), ClearTextFieldTerminator(gSaveWriteRecord), 0, 1, 1);
-    SelectNodeEntry(A(0x2894), (s16)gMakerTab);
+    SelectRadioButton(A(0x2894), (s16)gMakerTab);
     RefreshCreationModeScreen(s);
     ApplyMakerReadOnly(s);
     {
@@ -527,15 +528,15 @@ extern "C" void ov012_021e00d8_usa_Function(u8 *s)
     if (gEditLock == 3) {
         VCALL(s, 0x40)(s);
         ResetGlobalMask1E8(s);
-        SetAnimationCallback(A(0x9734), 0, gNoCallback[0], gNoCallback[1]);
+        PlayMotionWithCallback(A(0x9734), 0, gNoCallback[0], gNoCallback[1]);
         SeekControlAnimationToEnd(A(0x9734));
         VCALL(s, 0x38)(s);
         SeekControlAnimationToEnd(A(0x8fc4));
     }
     if (gMakerImporting == 0) {
-        CheckFileExistsWhenIdle(target_020ca010, 0x16);
+        CheckFileExistsWhenIdle(gSound, 0x16);
         if (IsSceneEnabled() != 0) {
-            StartScreenFadeOnce(target_020ca010, 0x161);
+            PlayMusicOnce(gSound, 0x161);
         }
     }
 }

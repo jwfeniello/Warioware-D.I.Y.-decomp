@@ -1,11 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartStageWaveTrack ov023_021eb554_usa_StartStageWaveTrack
 #define gPlayTempo target_020c0b70
-#define StartWidgetMotionDefault target_0200d75c
+#define PushShownMotionKeyframe target_0200d75c
 #define _s32_div_f target_020b3f68
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimationIndex target_0200aa2c
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define gPlayMaxLives target_021a2c44
 #define PlaySoundIfEnabled target_02005b84
 #define gScreens target_020c94f4
@@ -41,8 +41,8 @@ extern int target_021ee0a4[], target_021ee08c[], target_021ee098[];
 }
 extern "C" {
 extern u8 target_021ee330[], target_021ee3b4[];
-void UpdateAnimationTimer(void *),
-    StartWidgetMotionDefault(void *, unsigned short, int, int, int, int);
+void ClearMotion(void *),
+    PushShownMotionKeyframe(void *, unsigned short, int, int, int, int);
 int _s32_div_f(int, int);
 }
 
@@ -60,21 +60,21 @@ extern "C" void StartStageWaveTrack(u8 *s) {
   *(short *)(s + 279372) = 0;
   *(short *)(s + 279374) = 0;
   SetControlVisibility(s + 0x44314, 0);
-  UpdateAnimationTimer(s + 0x44338);
+  ClearMotion(s + 0x44338);
   SetSpriteAnimationIndex(s + 0x443dc, 25);
   *(short *)(s + 0x43d68) = 0;
   *(short *)(s + 0x43d6a) = 0;
   SetControlVisibility(s + 0x43d54, 1);
-  UpdateAnimationTimer(s + 0x43d78);
-  StartWidgetMotionDefault(s + 0x43d78, _s32_div_f(0, gPlayTempo), 2, 384, 97,
+  ClearMotion(s + 0x43d78);
+  PushShownMotionKeyframe(s + 0x43d78, _s32_div_f(0, gPlayTempo), 2, 384, 97,
                   4);
-  StartWidgetMotionDefault(s + 0x43d78, _s32_div_f(3840, gPlayTempo), 2, 384,
+  PushShownMotionKeyframe(s + 0x43d78, _s32_div_f(3840, gPlayTempo), 2, 384,
                   97, 4);
-  StartWidgetMotionDefault(s + 0x43d78, _s32_div_f(12960, gPlayTempo), 2, 128,
+  PushShownMotionKeyframe(s + 0x43d78, _s32_div_f(12960, gPlayTempo), 2, 128,
                   97, 2);
-  StartWidgetMotionDefault(s + 0x43d78, _s32_div_f(24000, gPlayTempo), 2, 128,
+  PushShownMotionKeyframe(s + 0x43d78, _s32_div_f(24000, gPlayTempo), 2, 128,
                   97, 2);
-  StartWidgetMotionDefault(s + 0x43d78, _s32_div_f(27600, gPlayTempo), 2, -128,
+  PushShownMotionKeyframe(s + 0x43d78, _s32_div_f(27600, gPlayTempo), 2, -128,
                   97, 2);
   s[0x43d80] &= ~2;
 }

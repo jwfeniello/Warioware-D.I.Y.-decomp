@@ -8,7 +8,7 @@
 #define UpdateEditorObjectAnimationRecord target_02032fd8
 #define ReadRuleBits target_0202d690
 #define UpdateEditorAnimationE8 target_02011910
-#define SetWidgetPosition target_0200e560
+#define SetMotionOffset target_0200e560
 #define IsObjectInFrontOf target_02031b7c
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
@@ -20,7 +20,7 @@ extern "C" {
 extern u8 *gSaveWriteRecord;  /* CurrentGame: the game being edited */
 extern MemberCallbackRecord target_0220b5e0[];  /* the editor's member callbacks */
 void UpdateEditorAnimationE8(u8 *), UpdateEditorObjectAnimationRecord(EditorSprite *, u8 *game, int object),
-    SetWidgetPosition(u8 *, short, short), SetControlVisibility(void *, int);
+    SetMotionOffset(u8 *, short, short), SetControlVisibility(void *, int);
 int IsObjectInFrontOf(u8 *, int, int), ClampUnsigned_021e389c(int, int, int),
     ReadRuleBits(const void *bits, int start, int width);
 }

@@ -3,9 +3,9 @@
 #define DestructComicPlayer ov028_021de67c_usa_m2c_consensus_sweep_sp2p4_byte
 #define DeleteComicPlayer ov028_021de7a8_usa_m2c_consensus_sweep_sp2p4_byte
 #define DestructWidget_02012898 target_02012898
-#define DestructWidgetList_02012908 target_02012908
+#define DestructDisplayContainer target_02012908
 #define DestroySoundHandle target_02005b70
-#define DestructControlWithVirtualCleanup target_02012838
+#define DestructActiveMessage target_02012838
 #define DestroyMemberAt20 target_0200cd04
 #define DestroyArray target_020b6020
 #define DestructPaletteResource target_0200794c
@@ -18,8 +18,8 @@
 #include "wwdiy/comic_player.h"
 
 void *DestructPaletteResource(void *);
-void *DestructControlWithVirtualCleanup(ComicText *);
-void *DestructWidgetList_02012908(SceneList *);
+void *DestructActiveMessage(ComicText *);
+void *DestructDisplayContainer(SceneList *);
 /* The vtables, as in SceneConstructor_021de508. */
 extern int target_021dfaac;
 extern int target_021dfcb4;
@@ -45,17 +45,17 @@ ComicPlayer *DestructComicPlayer(ComicPlayer *scene) {
     DestroySoundHandle(scene->sound);
     DestroySoundHandle(scene->fade.sound);
     DestroyMemberAt20(scene->fade.motion);
-    DestructControlWithVirtualCleanup(&scene->subtitleText);
-    DestructControlWithVirtualCleanup(&scene->titleText);
-    DestructWidgetList_02012908(&scene->list2EC8);
+    DestructActiveMessage(&scene->subtitleText);
+    DestructActiveMessage(&scene->titleText);
+    DestructDisplayContainer(&scene->list2EC8);
     DestructWidget_02012898(&scene->transferCount);
     DestructWidget_02012898(&scene->pageNumber);
     DestroySoundHandle(scene->widget2B20.sound);
     DestroyMemberAt20(scene->widget2B20.motion);
     DestroyArray(scene->buttons, 2, sizeof(MenuSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->buttonList);
+    DestructDisplayContainer(&scene->buttonList);
     DestroyArray(&scene->titleSprite, 1, sizeof(MenuSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->titleList);
+    DestructDisplayContainer(&scene->titleList);
     DestructPaletteResource(&scene->palette);
     DestructTilemap(scene->frameTilemap);
     DestructImageBuffer(&scene->canvas);
@@ -72,17 +72,17 @@ ComicPlayer *DeleteComicPlayer(ComicPlayer *scene) {
     DestroySoundHandle(scene->sound);
     DestroySoundHandle(scene->fade.sound);
     DestroyMemberAt20(scene->fade.motion);
-    DestructControlWithVirtualCleanup(&scene->subtitleText);
-    DestructControlWithVirtualCleanup(&scene->titleText);
-    DestructWidgetList_02012908(&scene->list2EC8);
+    DestructActiveMessage(&scene->subtitleText);
+    DestructActiveMessage(&scene->titleText);
+    DestructDisplayContainer(&scene->list2EC8);
     DestructWidget_02012898(&scene->transferCount);
     DestructWidget_02012898(&scene->pageNumber);
     DestroySoundHandle(scene->widget2B20.sound);
     DestroyMemberAt20(scene->widget2B20.motion);
     DestroyArray(scene->buttons, 2, sizeof(MenuSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->buttonList);
+    DestructDisplayContainer(&scene->buttonList);
     DestroyArray(&scene->titleSprite, 1, sizeof(MenuSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->titleList);
+    DestructDisplayContainer(&scene->titleList);
     DestructPaletteResource(&scene->palette);
     DestructTilemap(scene->frameTilemap);
     DestructImageBuffer(&scene->canvas);

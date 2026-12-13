@@ -6,7 +6,7 @@
 #define SetControlVisibility target_0200ea20
 #define gNoCallback target_020bfc00
 #define OpenScenePaletteScreen target_021e3470
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define OpenRecordSelectionScreen target_021e2ffc
 #define OpenShipLockPage target_021e390c
 /* NAMES END */
@@ -15,7 +15,7 @@
 extern SceneCallback gNoCallback;
 unsigned int SeekControlAnimationToEnd(ShipSprite *);
 void SetControlVisibility(ShipSprite *, int);
-void SetAnimationActive(ShipSprite *, int);
+void SetMotionReverse(ShipSprite *, int);
 void OpenRecordSelectionScreen(ShipScreen *);
 void OpenScenePaletteScreen(ShipScreen *);
 void OpenShipLockPage(ShipScreen *);
@@ -56,7 +56,7 @@ void EnterNextShipPage(ShipScreen *ship, ShipList *control) {
     case SHIP_PAGE_LOGO:
         OpenScenePaletteScreen(ship);
         SeekControlAnimationToEnd(&ship->navButtons[SHIP_NAV_QUIT]);
-        SetAnimationActive(&ship->navButtons[SHIP_NAV_BACK], 1);
+        SetMotionReverse(&ship->navButtons[SHIP_NAV_BACK], 1);
         SetControlVisibility(&ship->navButtons[SHIP_NAV_BACK], 1);
         break;
     case SHIP_PAGE_LOCK:

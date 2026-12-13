@@ -6,7 +6,7 @@
 #define ResetKeyboardResult target_0203b330
 #define SetKeyboardPage target_0203b2b8
 #define CloseControlIfOpen target_0200e4a4
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define SetScrollValueBottom_021e3bd0 target_021e3bd0
 #define SetScrollValueTop target_021e3bb0
 #define SetKeyboardText target_0203b350
@@ -15,7 +15,7 @@
 extern "C" {
 void ResetKeyboardResult(u8 *), SetKeyboardPage(u8 *, int),
     SetControlVisibility(u8 *, int), EnableButtonAndRefresh(u8 *), CloseControlIfOpen(u8 *),
-    SetTransferSlotEnabled(u8 *, int, int, int), SetAnimationActive(u8 *, int),
+    SetTransferSlotEnabled(u8 *, int, int, int), SetMotionReverse(u8 *, int),
     SetScrollValueBottom_021e3bd0(u8 *, int), SetScrollValueTop(u8 *, int),
     SetKeyboardText(u8 *, u8 *);
 }
@@ -37,7 +37,7 @@ extern "C" void ShowTextEditorControls(
     SetTransferSlotEnabled(s, 2, 0, 1);
   }
   EnableButtonAndRefresh((*(u8 **)(s + 0x22bd8)) + 0xada0);
-  SetAnimationActive((*(u8 **)(s + 0x22bd8)) + 0xada0, 1);
+  SetMotionReverse((*(u8 **)(s + 0x22bd8)) + 0xada0, 1);
   SetScrollValueBottom_021e3bd0((*(u8 **)(s + 0x22bd8)), 170);
   SetScrollValueTop((*(u8 **)(s + 0x22bd8)), 170);
   SetKeyboardText((*(u8 **)(s + 0x22bd8)), text);

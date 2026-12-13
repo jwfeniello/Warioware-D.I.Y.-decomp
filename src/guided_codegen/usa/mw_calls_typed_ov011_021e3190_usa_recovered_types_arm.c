@@ -3,6 +3,7 @@
 #define SetStaffRollPaused ov011_021e3190_usa_recovered_types
 #define SetControlVisibility target_0200ea20
 #define gScreens target_020c94f4
+#define gLid target_021a2b3c
 #define gPalettes target_021a0a6c
 #define gMusicHandle target_0219f0f0
 #define PlaySoundEffect target_02005ba4
@@ -15,7 +16,7 @@
  * data_021a2b3c: input state; bit 6 of byte 5 is cleared while paused
  * (meaning unknown). */
 extern unsigned char gMusicHandle[];
-extern unsigned char target_021a2b3c[];
+extern unsigned char gLid[];
 #define INPUT_FLAGS_5 5
 #define INPUT_FLAG_5_BIT6 0x40
 extern void PlaySoundEffect();
@@ -64,7 +65,7 @@ void SetStaffRollPaused(StaffRoll *scene, unsigned char paused)
             scene->touchX = -1;
             scene->touchY = -1;
         }
-        target_021a2b3c[INPUT_FLAGS_5] = target_021a2b3c[INPUT_FLAGS_5] & ~INPUT_FLAG_5_BIT6;
+        gLid[INPUT_FLAGS_5] = gLid[INPUT_FLAGS_5] & ~INPUT_FLAG_5_BIT6;
         return;
     }
     if (scene->frontLayer == 0) {
@@ -103,6 +104,6 @@ void SetStaffRollPaused(StaffRoll *scene, unsigned char paused)
         target_0208c2dc(music, 0);
     }
     PlaySoundEffect(scene->sounds[STAFF_SOUND_EFFECTS], STAFF_SOUND_RESUME);
-    target_021a2b3c[INPUT_FLAGS_5] = target_021a2b3c[INPUT_FLAGS_5] | INPUT_FLAG_5_BIT6;
+    gLid[INPUT_FLAGS_5] = gLid[INPUT_FLAGS_5] | INPUT_FLAG_5_BIT6;
     return;
 }

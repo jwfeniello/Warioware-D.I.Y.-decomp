@@ -1,11 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectMedal ov010_021df4a0_usa_SelectSceneGridEntry
 #define SetControlVisibility target_0200ea20
-#define StartWidgetMotionDefault target_0200d75c
+#define PushShownMotionKeyframe target_0200d75c
 #define gSaveManagerHigh target_021cad24
 #define PlaySoundEffect target_02005ba4
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define IsMedalNew target_021dffe4
 /* NAMES END */
 #include "wwdiy/diy_data.h"
@@ -15,8 +15,8 @@ extern SceneCallback gDiyDataHandlers[];
 extern u8 gMedalStates[];
 extern SaveManagerHigh gSaveManagerHigh;
 void PlaySoundEffect(u8 *, int), MoveWidgetToAbsolutePositionAlt(MenuSprite *, short, short, int, int),
-    SetControlVisibility(MenuSprite *, int), UpdateAnimationTimer(u8 *),
-    StartWidgetMotionDefault(u8 *, unsigned short, short, short, short, int);
+    SetControlVisibility(MenuSprite *, int), ClearMotion(u8 *),
+    PushShownMotionKeyframe(u8 *, unsigned short, short, short, short, int);
 int IsMedalNew(DiyData *, int);
 }
 
@@ -39,9 +39,9 @@ extern "C" void SelectMedal(DiyData *data, MenuSprite *medal) {
   SetControlVisibility(&data->detailNumber[1], 0);
   SetControlVisibility(&data->detailNumber[2], 0);
   SetControlVisibility(&data->rewardIcon, 0);
-  UpdateAnimationTimer(data->detailPanel.motion);
-  StartWidgetMotionDefault(data->detailPanel.motion, 0, DIY_DATA_ANIM_PANEL, 0, 0, 0);
-  StartWidgetMotionDefault(data->detailPanel.motion, 14, -1, 0, 0, 0);
+  ClearMotion(data->detailPanel.motion);
+  PushShownMotionKeyframe(data->detailPanel.motion, 0, DIY_DATA_ANIM_PANEL, 0, 0, 0);
+  PushShownMotionKeyframe(data->detailPanel.motion, 14, -1, 0, 0, 0);
   data->detailPanel.motionFlags &= ~2;
   SceneCallback done = gDiyDataHandlers[DIY_DATA_HANDLER_SHOW_DETAILS];
   done.adjust -= SCENE_CALLBACK_ADJUST;

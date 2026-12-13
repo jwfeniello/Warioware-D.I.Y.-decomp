@@ -4,7 +4,8 @@
 #define ResetMenuSoundState target_02005f8c
 #define gSaveManagerHigh target_021cad24
 #define gGraphicsMenuObject target_021a2c64
-#define ShowControlWithParams target_02012198
+#define gSound target_020ca010
+#define StartDisplayFade target_02012198
 #define DeleteObjectArt target_02030328
 /* NAMES END */
 typedef int s32;
@@ -14,8 +15,8 @@ typedef unsigned char u8;
 extern GraphicsAppState gSaveManagerHigh;
 extern s32 gGraphicsMenuObject;                /* object chosen on the object screen */
 extern GraphicsCallback target_02205524[]; /* the object screen's callback table */
-extern u8 target_020ca010[];               /* passed to ResetMenuSoundState */
-extern int ResetMenuSoundState(), ShowControlWithParams(), DeleteObjectArt();
+extern u8 gSound[];               /* passed to ResetMenuSoundState */
+extern int ResetMenuSoundState(), StartDisplayFade(), DeleteObjectArt();
 
 #define CALLBACK_LEAVE_SCENE 38 /* MarkField10Dirty_021fd0d4: SetSceneDirtyFlag */
 
@@ -27,9 +28,9 @@ extern int ResetMenuSoundState(), ShowControlWithParams(), DeleteObjectArt();
 void CancelObjectName(GraphicsObjectMenu *menu, void *editor) {
     GraphicsCallback callback;
     DeleteObjectArt(gSaveManagerHigh.game, gGraphicsMenuObject);
-    ShowControlWithParams(menu->fadeControl, 2, 16, 1, 1);
+    StartDisplayFade(menu->fadeControl, 2, 16, 1, 1);
     callback.function = target_02205524[CALLBACK_LEAVE_SCENE].function;
     callback.thisAdjust = target_02205524[CALLBACK_LEAVE_SCENE].thisAdjust - 0x70;
     menu->fadeCallback = callback;
-    ResetMenuSoundState(target_020ca010, 16);
+    ResetMenuSoundState(gSound, 16);
 }

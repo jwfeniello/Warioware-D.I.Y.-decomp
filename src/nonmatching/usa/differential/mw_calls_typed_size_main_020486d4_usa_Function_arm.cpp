@@ -11,7 +11,7 @@
 #define GetInputStateByte811 target_020059e0
 #define IsButtonJustPressed target_020059e8
 #define IsButtonJustReleased target_02005a2c
-#define ConfigureWidgetPriority target_0200fab4
+#define SetSpritePulse target_0200fab4
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -36,7 +36,7 @@ extern "C" u8 *GetTouchHistoryEntry(void *, int);
 extern "C" int IsButtonJustPressed(void *, int);
 extern "C" int IsButtonJustReleased(void *, int);
 extern "C" int GetScriptInputEvent(u8 *, int, int, int, int, u8 *, u8 *, u8 *, int, int, int);
-extern "C" void ConfigureWidgetPriority(u8 *, int, int);
+extern "C" void SetSpritePulse(u8 *, int, int);
 extern "C" void JumpToScriptLabel(void *, int, int);
 extern "C" void SetControlVisibility(u8 *, int);
 extern "C" u8 target_021cc99c[];
@@ -111,7 +111,7 @@ extern "C" int main_020486d4_usa_Function(u8 *self) {
     }
     found = i;
     if (*fl & 2)
-      ConfigureWidgetPriority((u8 *)I32(self, 0x128 + i * 8), 0, 0);
+      SetSpritePulse((u8 *)I32(self, 0x128 + i * 8), 0, 0);
     if (self[0x12c + i * 8] != 0xff)
       JumpToScriptLabel(gTutorialScript, self[0x12c + i * 8], 0);
     result = 0;

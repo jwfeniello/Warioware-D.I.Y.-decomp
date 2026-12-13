@@ -11,7 +11,7 @@
 #define GetMessageString target_0200c3cc
 #define SetControlVisibility target_0200ea20
 #define RestoreSoundControlGrid target_021f1d08
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define RestoreSavedTrackVolumes target_021f4d60
 #define RestoreSavedTrackPans target_021f4dac
 #define RestoreSavedTrackInstruments target_021f4df8
@@ -25,7 +25,7 @@ typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
 
  SetControlVisibility();
- SetAnimationActive();
+ SetMotionReverse();
  SetPromptTextImmediate();
  HideElementAtD4C();
  RestoreSoundControlGrid();
@@ -65,9 +65,9 @@ void ApplySecondSoundPatternAndPrompt(ArrangementScene *scene) {
 void ShowSoundEditorControls(ArrangementScene *scene) {
     SetControlVisibility(&scene->widgetList, 1);
     gScreens[4] = 0x17;
-    SetAnimationActive(scene->object0C84, 1);
+    SetMotionReverse(scene->object0C84, 1);
     SetControlVisibility(&scene->widgetsC724[0], 1);
-    SetAnimationActive(&scene->widgetsC724[1], 1);
+    SetMotionReverse(&scene->widgetsC724[1], 1);
     if (target_021a2b75 == 0) {
         return;
     }

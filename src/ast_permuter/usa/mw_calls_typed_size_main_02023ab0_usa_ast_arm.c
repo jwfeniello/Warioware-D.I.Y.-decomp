@@ -1,77 +1,88 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define StartPendingConnectionOp main_02023ab0_usa_ast
-#define MarkConnectionStateDone target_02023a14
-#define SetPendingConnectionOp target_020239a8
+#define CheckForTransferError main_02023ab0_usa_ast
+#define UpdateErrorReported target_02023a14
 #define SetPendingFlagFC6 target_02025320
+#define SetTransferErrorState target_020239a8
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
+#include "wwdiy/transfer_worker.h"
 
 s32 target_02215a34(s32 *, u32 *);
 s32 target_02215b30(void);
-void SetPendingConnectionOp(u8 *, s32);
-void MarkConnectionStateDone(u8 *);
-void SetPendingFlagFC6(void *);
+void SetTransferErrorState(TransferWorker *, s32);
+void UpdateErrorReported(TransferWorker *);
+void SetPendingFlagFC6(TransferWorker *);
 
-void StartPendingConnectionOp(u8 *arg0)
+/* Picks up a new error. With an error already set it only updates
+ * errorReported (UpdateErrorReported). Otherwise reads the last DWC
+ * error (ov030 0x02215a34, probably DWC_GetLastErrorEx(&code, &type)):
+ * light errors are cleared (ov030 0x02215b30, probably DWC_ClearError),
+ * and the others become an error state by their type; without a DWC
+ * error a local error (localError 4 or 5) does the same with the error
+ * type of a disconnection or a fatal error. A disconnection or local
+ * disconnection also asks for a shutdown and disables operation A. The
+ * error, its code and type are stored, and SetPendingFlagFC6 marks
+ * operation B pending and clears its enabled flag. */
+void CheckForTransferError(TransferWorker *worker)
 {
-  s32 sp4;
-  u32 sp0;
-  s32 temp_r0_2;
-  s32 var_r4;
-  s32 temp_r0;
-  s8 var_r0;
-  s8 var_r2;
-  s32 var_r6;
-  if ((*((s32 *) (((u8 *) arg0) + 0xF84))) != 0)
+  s32 errorCode;
+  u32 errorType;
+  s32 localError;
+  s32 isError;
+  s32 dwcError;
+  s8 clearable;
+  s8 disconnects;
+  s32 state;
+  if (worker->errorState != TRANSFER_ERROR_NONE)
   {
-    MarkConnectionStateDone(arg0);
+    UpdateErrorReported(worker);
     return;
   }
-  var_r4 = 0;
-  var_r6 = 0;
-  sp4 = 0;
-  sp0 = 0;
-  temp_r0 = target_02215a34(&sp4, &sp0);
-  if (temp_r0 != 0)
+  isError = 0;
+  state = TRANSFER_ERROR_NONE;
+  errorCode = 0;
+  errorType = 0;
+  dwcError = target_02215a34(&errorCode, &errorType);
+  if (dwcError != 0)
   {
-    var_r4 = 1;
-    switch (sp0)
+    isError = 1;
+    switch (errorType)
     {
       default:
         break;
 
-      case 0:
+      case TRANSFER_DWC_ETYPE_NO_ERROR:
 
-      case 1:
+      case TRANSFER_DWC_ETYPE_LIGHT:
         target_02215b30();
         break;
 
-      case 2:
-        var_r6 = 1;
+      case TRANSFER_DWC_ETYPE_SHOW_ERROR:
+        state = TRANSFER_ERROR_SHOW;
         break;
 
-      case 4:
-        var_r6 = 1;
+      case TRANSFER_DWC_ETYPE_SHUTDOWN_GHTTP:
+        state = TRANSFER_ERROR_SHOW;
         break;
 
-      case 5:
-        var_r6 = 1;
+      case TRANSFER_DWC_ETYPE_SHUTDOWN_ND:
+        state = TRANSFER_ERROR_SHOW;
         break;
 
-      case 3:
+      case TRANSFER_DWC_ETYPE_SHUTDOWN_FM:
 
-      case 6:
-        *((u8 *) (((u8 *) arg0) + 0xF8D)) = 1U;
-        *((s8 *) (((u8 *) arg0) + 0xFBC)) = 0;
-        var_r6 = 2;
+      case TRANSFER_DWC_ETYPE_DISCONNECT:
+        worker->errorNeedsShutdown = 1U;
+        worker->operationA.enabled = 0;
+        state = TRANSFER_ERROR_DISCONNECT;
         break;
 
-      case 7:
-        var_r6 = 3;
+      case TRANSFER_DWC_ETYPE_FATAL:
+        state = TRANSFER_ERROR_FATAL;
         break;
 
     }
@@ -79,64 +90,63 @@ void StartPendingConnectionOp(u8 *arg0)
   }
   else
   {
-    temp_r0_2 = *((s32 *) (((u8 *) arg0) + 0xF88));
-    if (temp_r0_2 != 0)
+    localError = worker->localError;
+    if (localError != 0)
     {
-      var_r4 = 1;
-      switch (temp_r0_2)
+      isError = 1;
+      switch (localError)
       {
-        case 4:
-          *((u8 *) (((u8 *) arg0) + 0xF8D)) = 1U;
-          *((s8 *) (((u8 *) arg0) + 0xFBC)) = 0;
-          sp4 = 0;
-          sp0 = 6;
-          var_r6 = 4;
+        case TRANSFER_ERROR_LOCAL_DISCONNECT:
+          worker->errorNeedsShutdown = 1U;
+          worker->operationA.enabled = 0;
+          errorCode = 0;
+          errorType = TRANSFER_DWC_ETYPE_DISCONNECT;
+          state = TRANSFER_ERROR_LOCAL_DISCONNECT;
           break;
 
-        case 5:
-          sp4 = 0;
-          sp0 = 7;
-          var_r6 = 5;
+        case TRANSFER_ERROR_LOCAL_FATAL:
+          errorCode = 0;
+          errorType = TRANSFER_DWC_ETYPE_FATAL;
+          state = TRANSFER_ERROR_LOCAL_FATAL;
           break;
 
         default:
-          var_r6 = 1;
+          state = TRANSFER_ERROR_SHOW;
           break;
 
       }
 
     }
   }
-  if (var_r4 != 0)
+  if (isError != 0)
   {
-    if ((*((u8 *) (((u8 *) arg0) + 0xF8D))) == 0)
+    if (worker->errorNeedsShutdown == 0)
     {
-      var_r0 = 1;
+      clearable = 1;
     }
     else
     {
-      var_r0 = 0;
+      clearable = 0;
     }
-    *((s8 *) (((u8 *) arg0) + 0xF8C)) = var_r0;
-    if (var_r6 != 0)
+    worker->errorClearable = clearable;
+    if (state != TRANSFER_ERROR_NONE)
     {
-      *((s32 *) (((u8 *) arg0) + 0xF90)) = temp_r0;
-      *((s32 *) (((u8 *) arg0) + 0xF94)) = sp4;
-      *((u32 *) (((u8 *) arg0) + 0xF98)) = sp0;
-      if (!((var_r6 != 2) && (var_r6 != 4)))
+      worker->dwcError = dwcError;
+      worker->errorCode = errorCode;
+      worker->errorType = errorType;
+      if (!((state != TRANSFER_ERROR_DISCONNECT) && (state != TRANSFER_ERROR_LOCAL_DISCONNECT)))
       {
-        var_r2 = 1;
+        disconnects = 1;
       }
       else
       {
-        var_r2 = 0;
+        disconnects = 0;
       }
-      *((s8 *) (((u8 *) arg0) + 0xF8F)) = var_r2;
-      SetPendingConnectionOp(arg0, var_r6);
-      MarkConnectionStateDone(arg0);
-      SetPendingFlagFC6(arg0);
-      *((s8 *) (((u8 *) arg0) + 0xFC7)) = 0;
+      worker->errorDisconnects = disconnects;
+      SetTransferErrorState(worker, state);
+      UpdateErrorReported(worker);
+      SetPendingFlagFC6(worker);
+      worker->unknownFC7 = 0;
     }
   }
 }
-

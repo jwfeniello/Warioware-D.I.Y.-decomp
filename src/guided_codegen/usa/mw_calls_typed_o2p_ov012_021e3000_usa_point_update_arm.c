@@ -3,7 +3,7 @@
 #define RestartControlSpriteAnimation ov012_021e3000_usa_point_update
 #define SetSpriteAnimationIndex target_0200aa2c_a2
 #define MoveWidgetToAbsolutePositionAlt target_0200f084_a5
-#define RestartControlAnimation target_0200f274_a2
+#define StartMotionDelay target_0200f274_a2
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -15,7 +15,7 @@ typedef unsigned char u8;
 extern u8 gMakerCallbacks[];
 extern void SetSpriteAnimationIndex(void *, s16);
 extern void MoveWidgetToAbsolutePositionAlt(void *, s16, s32, u16, u8);
-extern void RestartControlAnimation(void *, u16);
+extern void StartMotionDelay(void *, u16);
 
 #define PREVIEW_SPRITE_MOVING 0xCA
 /* Callback table entry 66 (byte offset 0x210). */
@@ -31,7 +31,7 @@ void RestartControlSpriteAnimation(MicrogameMaker *scene)
   MoveWidgetToAbsolutePositionAlt(&scene->shortPreview[0],200,0x68,0x3c,'\x01');
   SetSpriteAnimationIndex(scene->longPreview[0].image,PREVIEW_SPRITE_MOVING);
   MoveWidgetToAbsolutePositionAlt(&scene->longPreview[0],200,0x68,0x3c,'\x01');
-  RestartControlAnimation(&scene->lengthPicker,0x3c);
+  StartMotionDelay(&scene->lengthPicker,0x3c);
   {
       struct Point { int x,y; } point;
       point.x = (*(u32 *)(gMakerCallbacks+CALLBACK_ENTRY));

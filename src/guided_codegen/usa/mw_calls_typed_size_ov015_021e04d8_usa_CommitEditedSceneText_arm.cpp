@@ -1,10 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CommitJobTitle ov015_021e04d8_usa_CommitEditedSceneText
 #define GetKeyboardResult target_0203b55c
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define gSaveManagerHigh target_021cad24
 #define DrawJobTitle target_021e0d18
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 #define PlaySoundEffect target_02005ba4
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
@@ -14,7 +14,7 @@ extern "C" {
 extern SaveManagerHigh gSaveManagerHigh;
 extern MemberCallbackRecord gJobEditorCallbacks[];
 void GetKeyboardResult(JobTitleEditor *, u8 *, int), DrawJobTitle(JobEditor *),
-    RestartControlAnimation(JobTitleEditor *, int), SetAnimationActive(SceneSprite *, int),
+    StartMotionDelay(JobTitleEditor *, int), SetMotionReverse(SceneSprite *, int),
     PlaySoundEffect(u8 *, int);
 }
 
@@ -29,12 +29,12 @@ extern "C" void CommitJobTitle(JobEditor *editor) {
   game[JOB_TITLE_END] = 0;
   GetKeyboardResult(&editor->titleEditor, game + JOB_TITLE, 0);
   DrawJobTitle(editor);
-  RestartControlAnimation(&editor->titleEditor, 8);
+  StartMotionDelay(&editor->titleEditor, 8);
   MemberCallbackRecord done = gJobEditorCallbacks[JOB_CB_TITLE_CLOSED];
   done.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
   *(MemberCallbackRecord *)&editor->titleEditor.done = done;
-  SetAnimationActive(&editor->titleEditor.buttons[1], 0);
-  SetAnimationActive(&editor->titleEditor.buttons[2], 0);
+  SetMotionReverse(&editor->titleEditor.buttons[1], 0);
+  SetMotionReverse(&editor->titleEditor.buttons[2], 0);
   /* Bit 0 of byte 0x2C of the scene base's first widget (0xCB0, unnamed in
    * scene.h); addressed from the scene, as widgets[0] compiles to other
    * address arithmetic. */

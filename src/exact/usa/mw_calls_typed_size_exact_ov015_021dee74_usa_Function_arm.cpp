@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetUpJobEditorScreens ov015_021dee74_usa_Function
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define gBgLayers target_021a0ad0
 #define LoadBgPaletteSlot target_020085c0
 #define AttachSpriteWidgetToVector target_020114b0
@@ -13,15 +13,16 @@
 #define gNoCallback target_020bfc00
 #define gPalettes target_021a0a6c
 #define LoadTwoResources target_0200136c
-#define StartScreenFadeOnce target_02005f30
+#define PlayMusicOnce target_02005f30
 #define CheckFileExistsWhenIdle target_0200604c
 #define LoadCharacterGraphicsFile target_020088e0
 #define SetSpriteAnimationIndex target_0200aa2c
-#define LoadSceneCharResource target_0200aff0
+#define LoadObjCharFile target_0200aff0
 #define LoadMessageBank target_0200c2e0
 #define GetMessageString target_0200c3cc
 #define DrawJobPartPreview target_021e1088
 #define GetJobPartShape target_021e19c0
+#define gSound target_020ca010
 #define gSaveManager target_021a2d24
 #define LoadCanvasCharFileWithFormat target_01ff8540
 #define ResetScreenSettings target_02003b50
@@ -32,15 +33,15 @@
 #define LoadAndRegisterTextureFile target_0200b360
 #define EnableButtonAndRefresh target_0200e47c
 #define CloseControlIfOpen target_0200e4a4
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define SetupScrollerNoOffset target_0200f388
 #define StartSlideInFromLeft target_0200f3b4
 #define SetSpriteAnimParams target_020118bc
-#define SelectNodeEntry target_02011cc8
-#define SetWidgetHandler target_02011dbc
-#define AttachSpriteWidgetWithCallbacks target_02011ddc
-#define ShowControlWithParams target_02012198
-#define InitPreviewDescriptor target_02016854
+#define SelectRadioButton target_02011cc8
+#define SetRadioChangeHandler target_02011dbc
+#define AddRadioButtonArray target_02011ddc
+#define StartDisplayFade target_02012198
+#define SetTileLayer target_02016854
 #define LoadSaveRecordToBuffer target_0202be60
 #define InitializeScenePromptControls target_02035678
 #define DrawSpriteText_020375f0 target_020375f0
@@ -69,7 +70,7 @@ s32 LoadCanvasCharFileWithFormat(...);
 s32 LoadTwoResources(...);
 s32 ResetScreenSettings(...);
 s32 ApplyDisplaySettings(...);
-s32 StartScreenFadeOnce(...);
+s32 PlayMusicOnce(...);
 s32 CheckFileExistsWhenIdle(...);
 s32 LoadSceneResourceDefault(...);
 s32 GetSpriteShapeSizeIndex(...);
@@ -80,7 +81,7 @@ s32 FillTilemapRange(...);
 s32 LoadScreenTilemap(...);
 s32 ResetBackgroundLayers(...);
 s32 SetSpriteAnimationIndex(...);
-s32 LoadSceneCharResource(...);
+s32 LoadObjCharFile(...);
 s32 LoadAndRegisterPaletteFile(...);
 s32 LoadAndRegisterTextureFile(...);
 s32 LoadMessageBank(...);
@@ -88,17 +89,17 @@ s32 GetMessageString(...);
 s32 EnableButtonAndRefresh(...);
 s32 CloseControlIfOpen(...);
 s32 SetControlVisibility(...);
-s32 SetAnimationActive(...);
+s32 SetMotionReverse(...);
 s32 SetupScrollerNoOffset(SceneList *, s32, s32, u8 *, CB);
 s32 StartSlideInFromLeft(SceneSprite *, s32, s32, u8 *, CB);
-s32 AttachChildToVector_02010eb0(...);
+s32 AddDisplayChild(...);
 s32 AttachSpriteWidgetToVector(...);
 s32 SetSpriteAnimParams(...);
-s32 SelectNodeEntry(...);
-s32 SetWidgetHandler(...);
-s32 AttachSpriteWidgetWithCallbacks(...);
-s32 ShowControlWithParams(...);
-s32 InitPreviewDescriptor(...);
+s32 SelectRadioButton(...);
+s32 SetRadioChangeHandler(...);
+s32 AddRadioButtonArray(...);
+s32 StartDisplayFade(...);
+s32 SetTileLayer(...);
 s32 LoadSaveRecordToBuffer(...);
 s32 InitializeScenePromptControls(...);
 s32 DrawSpriteText_020375f0(...);
@@ -115,8 +116,8 @@ s32 GetJobPartShape(...);
 extern u32 gNoCallback[];
 extern s32 gJobSelectedPart;
 /* Probably the sound system: CheckFileExistsWhenIdle and
- * StartScreenFadeOnce take it. */
-extern u8 target_020ca010[];
+ * PlayMusicOnce take it. */
+extern u8 gSound[];
 /* gBgLayers[3] and [7], declared apart to keep their own relocations
  * (see wwdiy/scene.h). */
 extern BgLayer target_021a0b0c, target_021a0b5c;
@@ -213,8 +214,8 @@ extern "C" void SetUpJobEditorScreens(JobEditor *editor) {
     LoadSceneResourceDefault(&gPalettes[GetSpriteShapeSizeIndex(0x28)], target_021e3adc, 0);
     LoadCharacterGraphicsFile(0x14, target_021e3ae8, 0, 1);
     LoadCharacterGraphicsFile(0x24, target_021e3ae8, 0, 1);
-    LoadSceneCharResource(0x10, target_021e3af4, 0, 1);
-    LoadSceneCharResource(0x20, target_021e3af4, 0, 1);
+    LoadObjCharFile(0x10, target_021e3af4, 0, 1);
+    LoadObjCharFile(0x20, target_021e3af4, 0, 1);
     ResetBackgroundLayers(gBgLayers);
     SetSceneLayerParams(&gSubBg1, 3, 0);
     gBgLayers[0].visible = 1;
@@ -260,7 +261,7 @@ extern "C" void SetUpJobEditorScreens(JobEditor *editor) {
     LoadBgPaletteSlot(0x27, 0);
     LoadBgPaletteSlot(0x27, 1);
 
-    AttachSpriteWidgetWithCallbacks(&editor->tabGroup, editor->tabs, target_021e1c0c, JOB_TABS, BASE, editor->sprites.palette, editor->sprites.characters, 0);
+    AddRadioButtonArray(&editor->tabGroup, editor->tabs, target_021e1c0c, JOB_TABS, BASE, editor->sprites.palette, editor->sprites.characters, 0);
     AttachSpriteWidgetToVector(&editor->menuList, editor->menuButtons, target_021e3584, 4, BASE, editor->sprites.palette, editor->sprites.characters, 0);
     AttachSpriteWidgetToVector(&editor->list1301C, editor->widgets130F4, target_021e2dcc, 4, BASE, editor->sprites.palette, editor->sprites.characters, 0);
     AttachSpriteWidgetToVector(&editor->titleList, editor->titleWidgets, target_021e1c8c, 2, BASE, editor->sprites.palette, editor->sprites.characters, 0);
@@ -268,21 +269,21 @@ extern "C" void SetUpJobEditorScreens(JobEditor *editor) {
     AttachSpriteWidgetToVector(&editor->partList, editor->partWidgets, target_021e3684, JOB_PART_WIDGETS, BASE, editor->sprites.palette, editor->sprites.characters, 0);
     AttachSpriteWidgetToVector(&editor->titleTabList, editor->titleTabWidgets, target_021e1d8c, 2, BASE, editor->sprites.palette, editor->sprites.characters, 0);
     AttachSpriteWidgetToVector(&editor->partButtonList, editor->partButtons, target_021e3204, 2, BASE, editor->sprites.palette, editor->sprites.characters, 0);
-    SetWidgetHandler(&editor->tabGroup, BASE, CALLBACK(JOB_CB_SWITCH_TAB));
-    AttachChildToVector_02010eb0(&editor->base.control, &editor->tabGroup);
-    AttachChildToVector_02010eb0(&editor->base.control, &editor->menuList);
-    AttachChildToVector_02010eb0(&editor->base.control, &editor->list1301C);
-    AttachChildToVector_02010eb0(&editor->base.control, &editor->labelPanel);
-    AttachChildToVector_02010eb0(&editor->base.control, &editor->titleList);
-    AttachChildToVector_02010eb0(&editor->base.control, &editor->partList);
-    AttachChildToVector_02010eb0(&editor->base.control, &editor->titleTabList);
-    AttachChildToVector_02010eb0(&editor->base.control, &editor->partButtonList);
-    AttachChildToVector_02010eb0(&editor->base.control, &editor->savingSprite);
-    AttachChildToVector_02010eb0(&editor->base.control, &editor->titleEditor);
-    AttachChildToVector_02010eb0(&editor->base.control, editor->base.widgets);
-    AttachChildToVector_02010eb0(&editor->base.control, &editor->base.promptList);
-    AttachChildToVector_02010eb0(&editor->base.control, &editor->fade);
-    AttachChildToVector_02010eb0(&editor->base.control, &editor->scriptPanel);
+    SetRadioChangeHandler(&editor->tabGroup, BASE, CALLBACK(JOB_CB_SWITCH_TAB));
+    AddDisplayChild(&editor->base.control, &editor->tabGroup);
+    AddDisplayChild(&editor->base.control, &editor->menuList);
+    AddDisplayChild(&editor->base.control, &editor->list1301C);
+    AddDisplayChild(&editor->base.control, &editor->labelPanel);
+    AddDisplayChild(&editor->base.control, &editor->titleList);
+    AddDisplayChild(&editor->base.control, &editor->partList);
+    AddDisplayChild(&editor->base.control, &editor->titleTabList);
+    AddDisplayChild(&editor->base.control, &editor->partButtonList);
+    AddDisplayChild(&editor->base.control, &editor->savingSprite);
+    AddDisplayChild(&editor->base.control, &editor->titleEditor);
+    AddDisplayChild(&editor->base.control, editor->base.widgets);
+    AddDisplayChild(&editor->base.control, &editor->base.promptList);
+    AddDisplayChild(&editor->base.control, &editor->fade);
+    AddDisplayChild(&editor->base.control, &editor->scriptPanel);
     SetUpEventProcSprite(&editor->scriptPanel, editor->sprites.palette, editor->sprites.characters, 0, 0x22);
     editor->scriptPanel.receiver = BASE;
     editor->scriptPanel.fade = &editor->fade;
@@ -299,7 +300,7 @@ extern "C" void SetUpJobEditorScreens(JobEditor *editor) {
     editor->base.helpText[0x50] = 1;
     editor->titleEditor.receiver = BASE;
     SetControlVisibility(&editor->titleEditor, 0);
-    SelectNodeEntry(&editor->tabGroup, (s16)gJobEditorTab);
+    SelectRadioButton(&editor->tabGroup, (s16)gJobEditorTab);
     for (s32 i = 0; i < JOB_TABS; i++) {
         u8 notShown = (i != gJobEditorTab) ? 1 : 0;
         ((TabView *)editor->tabs)[i].part.attributes.priority = notShown;
@@ -311,13 +312,13 @@ extern "C" void SetUpJobEditorScreens(JobEditor *editor) {
     SetControlVisibility(&editor->savingSprite, 0);
     SetupScrollerNoOffset(&editor->labelPanel, 0x48, 8, BASE, *(CB *)gNoCallback);
     CloseControlIfOpen(&editor->labelPanel);
-    SetAnimationActive(&editor->labelPanel, 1);
+    SetMotionReverse(&editor->labelPanel, 1);
     StartSlideInFromLeft(&editor->widgets130F4[JOB_WIDGET_TAB_TITLE], 0x48, 8, BASE, *(CB *)gNoCallback);
     editor->fade.receiver = BASE;
     editor->fade.flag21 = 1;
-    ShowControlWithParams(&editor->fade, 1, 0x10, 1, 1);
+    StartDisplayFade(&editor->fade, 1, 0x10, 1, 1);
     *(CB *)&editor->fade.done = *(CB *)gNoCallback;
-    InitPreviewDescriptor(&editor->partCanvasView, &editor->partCanvas, 0x27, 2);
+    SetTileLayer(&editor->partCanvasView, &editor->partCanvas, 0x27, 2);
     editor->partCanvasView = &editor->partCanvas;
     DrawJobTitle(editor);
     SetControlVisibility(&editor->partList, 1);
@@ -358,6 +359,6 @@ extern "C" void SetUpJobEditorScreens(JobEditor *editor) {
     DrawSpriteText_020375f0(&editor->labelWidgets[1], r);
     UpdateJobDeleteButton(editor);
     EnableButtonAndRefresh(&editor->labelPanel);
-    CheckFileExistsWhenIdle(target_020ca010, 0x10);
-    StartScreenFadeOnce(target_020ca010, 0x155);
+    CheckFileExistsWhenIdle(gSound, 0x10);
+    PlayMusicOnce(gSound, 0x155);
 }

@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateTransferSelectionPreviewControls ov005_021e660c_usa_point_update
-#define ShowControlWithParams target_02012198_a5
+#define StartDisplayFade target_02012198_a5
 #define SetTransferSelectionAnimation target_021fce78_a4
 #define SetTransferSelectionControlVisibility target_02201cac_a3
 #define SetTransferSelectionPreview target_02201e48_a4
@@ -166,7 +166,7 @@ struct Data_func_ov005_02201cac_arg0 {
     u8 field_48b5;
 };
 extern u8 target_02205fa0[];
-extern void ShowControlWithParams(struct Data_ShowControlWithParams_arg0 *, s32, s32, s32, u8);
+extern void StartDisplayFade(struct Data_ShowControlWithParams_arg0 *, s32, s32, s32, u8);
 extern void SetTransferSelectionAnimation(struct Data_func_ov005_021fce78_arg0 *, s32, s32, s32);
 extern void SetTransferSelectionControlVisibility(struct Data_func_ov005_02201cac_arg0 *, s32, s32);
 extern void SetTransferSelectionPreview(struct Data_func_ov005_02201e48_arg0 *, s32, s32, u32);
@@ -180,7 +180,7 @@ void UpdateTransferSelectionPreviewControls(struct Data_func_ov005_021e660c_arg0
     arg0->field_25c8 = arg2;
     SetTransferSelectionAnimation((struct Data_func_ov005_021fce78_arg0 *)arg0,arg2,1,0);
     arg0->field_28868 = 0x10;
-    ShowControlWithParams((struct Data_ShowControlWithParams_arg0 *)(arg0->padding_22e98 + 0x5908),2,8,1,'\x01');
+    StartDisplayFade((struct Data_ShowControlWithParams_arg0 *)(arg0->padding_22e98 + 0x5908),2,8,1,'\x01');
     {
         struct Point { int x,y; } point;
         point.x = (*(u32 *)(target_02205fa0+0x18));

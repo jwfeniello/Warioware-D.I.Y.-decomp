@@ -1,8 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define AdvanceComponentTimeIfActive main_0200df2c_usa_virtual_method
+#define TickDisplayObject main_0200df2c_usa_virtual_method
 /* NAMES END */
-typedef unsigned char u8;
-struct Component {
+#include "wwdiy/display.h"
+
+/* The ANIMATE slot as the code calls it here: with the delta, which
+ * DisplayVirtual declares without arguments. */
+struct AnimateVirtual {
   virtual void slot0();
   virtual void slot1();
   virtual void slot2();
@@ -16,12 +19,14 @@ struct Component {
   virtual void slot10();
   virtual void slot11();
   virtual void slot12();
-  virtual void slot13(int);
+  virtual void Animate(int delta);
 };
-extern "C" void AdvanceComponentTimeIfActive(Component *obj, int arg1) {
-  u8 *self = (u8 *)obj;
-  if ((unsigned)(self[32] << 27) >> 31) {
-    *(int *)(self + 12) += arg1;
-    obj->slot13(arg1);
+
+/* CDisplayObject's TICK (vtable slot 4): while running, adds `delta` to
+ * the timer and calls ANIMATE with it. */
+extern "C" void TickDisplayObject(DisplayObject *object, int delta) {
+  if (object->flags.running) {
+    object->timer += delta;
+    ((AnimateVirtual *)object)->Animate(delta);
   }
 }

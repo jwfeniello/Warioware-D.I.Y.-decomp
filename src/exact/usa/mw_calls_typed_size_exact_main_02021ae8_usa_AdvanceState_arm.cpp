@@ -1,92 +1,103 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define AdvanceState main_02021ae8_usa_AdvanceState
-#define AddPendingWorkerEntry target_02023d6c
-#define MemClearWrapper target_02020b8c
-#define ShiftNetworkQueueEntries target_02023d04
+#define AnswerTransferEvent main_02021ae8_usa_AdvanceState
+#define PushTransferEvent target_02023d6c
+#define TransferAssertFailed target_02020b8c
+#define PopTransferEvent target_02023d04
 #define MI_CpuFill8 target_0209561c
 #define UpdateLocalEntryState target_02024728
 /* NAMES END */
 typedef unsigned char u8; typedef unsigned int u32;
-#define STATE(s) (*(u32 *)((s) + 0xf80))
-extern "C" void MemClearWrapper(int);
-extern "C" void AddPendingWorkerEntry(u8 *, int, int);
-extern "C" void ShiftNetworkQueueEntries(u8 *, int);
+#include "wwdiy/transfer_worker.h"
+extern "C" void TransferAssertFailed(int);
+extern "C" void PushTransferEvent(TransferWorker *, int, int);
+extern "C" void PopTransferEvent(TransferWorker *, int);
 extern "C" void MI_CpuFill8(void *, int, u32);
-extern "C" void UpdateLocalEntryState(u8 *);
+extern "C" void UpdateLocalEntryState(TransferWorker *);
 
-extern "C" int AdvanceState(u8 *s, int ev)
+/* Steps the worker's link state machine (TransferWorker.linkState, 0-10)
+ * with the answer `answer` (0-3) to the event at the head of the event
+ * queue, probably the game's reply to a prompt. Most states push the next
+ * event for the game (PushTransferEvent(kind, code)) and move on;
+ * states 5 and 8 wait for the session to be ready / the worker to be idle
+ * and return 0 without consuming the event while they cannot proceed. An
+ * answer a state does not expect is a fatal stop (TransferAssertFailed does
+ * not return). Otherwise the head event is dropped; on a reset (states
+ * 1, 2 and 4 with answer 1) event (1, 8) follows, and for states 1 and 4
+ * the notice is raised and events (2, 0) and (1, 4) are queued; state 4
+ * also clears the user data. Returns 1 when the event was consumed. */
+extern "C" int AnswerTransferEvent(TransferWorker *worker, int answer)
 {
-    int abort = 0, reset = 0, clear = 0, flag7 = 0;
-    switch (STATE(s)) {
+    int abort = 0, reset = 0, clear = 0, fromState1 = 0;
+    switch (worker->linkState) {
     case 0:
         break;
     case 1:
-        if (ev == 1) { STATE(s) = 5; reset = 1; flag7 = 1; }
-        else STATE(s) = 0;
+        if (answer == 1) { worker->linkState = 5; reset = 1; fromState1 = 1; }
+        else worker->linkState = 0;
         break;
     case 2:
-        if (ev == 1) { STATE(s) = 5; reset = 1; }
-        else STATE(s) = 0;
+        if (answer == 1) { worker->linkState = 5; reset = 1; }
+        else worker->linkState = 0;
         break;
     case 3:
-        if (ev == 0) AddPendingWorkerEntry(s, 1, 6);
-        else if (ev == 1) { AddPendingWorkerEntry(s, 3, 0); STATE(s) = 4; }
-        else if (ev == 2) STATE(s) = 0;
-        else MemClearWrapper(0x6c3);
+        if (answer == 0) PushTransferEvent(worker, 1, 6);
+        else if (answer == 1) { PushTransferEvent(worker, 3, 0); worker->linkState = 4; }
+        else if (answer == 2) worker->linkState = 0;
+        else TransferAssertFailed(0x6c3);
         break;
     case 4:
-        if (ev == 0) AddPendingWorkerEntry(s, 1, 7);
-        else if (ev == 1) { STATE(s) = 5; reset = 1; clear = 1; }
-        else if (ev == 2) { AddPendingWorkerEntry(s, 1, 5); STATE(s) = 3; }
-        else MemClearWrapper(0x6de);
+        if (answer == 0) PushTransferEvent(worker, 1, 7);
+        else if (answer == 1) { worker->linkState = 5; reset = 1; clear = 1; }
+        else if (answer == 2) { PushTransferEvent(worker, 1, 5); worker->linkState = 3; }
+        else TransferAssertFailed(0x6de);
         break;
     case 5:
-        if (s[0x31a9] != 0) STATE(s) = 6;
+        if (worker->statusSessionReady != 0) worker->linkState = 6;
         else abort = 1;
         break;
     case 6:
         break;
     case 7:
-        if (ev == 1) {
-            AddPendingWorkerEntry(s, 1, 0xb);
-            STATE(s) = 8;
-            if (s[0x31aa] == 0) { s[0x3113] = 0; s[0x3114] = 1; }
-        } else if (ev == 2) STATE(s) = 6;
-        else MemClearWrapper(0x70f);
+        if (answer == 1) {
+            PushTransferEvent(worker, 1, 0xb);
+            worker->linkState = 8;
+            if (worker->statusIdle == 0) { worker->reqAdvance = 0; worker->reqStartSession = 1; }
+        } else if (answer == 2) worker->linkState = 6;
+        else TransferAssertFailed(0x70f);
         break;
     case 8:
-        if (s[0x31aa] == 0) abort = 1;
-        else { AddPendingWorkerEntry(s, 1, 0xc); STATE(s) = 9; }
+        if (worker->statusIdle == 0) abort = 1;
+        else { PushTransferEvent(worker, 1, 0xc); worker->linkState = 9; }
         break;
     case 9:
-        if (ev == 0) { AddPendingWorkerEntry(s, 2, 0); STATE(s) = 10; }
-        else MemClearWrapper(0x72a);
+        if (answer == 0) { PushTransferEvent(worker, 2, 0); worker->linkState = 10; }
+        else TransferAssertFailed(0x72a);
         break;
     case 10:
-        if (ev == 3) STATE(s) = 0;
-        else MemClearWrapper(0x737);
+        if (answer == 3) worker->linkState = 0;
+        else TransferAssertFailed(0x737);
         break;
     default:
-        MemClearWrapper(0x742);
+        TransferAssertFailed(0x742);
         break;
     }
     if (abort) return 0;
-    ShiftNetworkQueueEntries(s, ev);
+    PopTransferEvent(worker, answer);
     if (reset) {
-        AddPendingWorkerEntry(s, 1, 8);
-        if (clear || flag7) {
-            s[2] = 1;
-            s[3] = 1;
-            AddPendingWorkerEntry(s, 2, 0);
-            AddPendingWorkerEntry(s, 1, 4);
+        PushTransferEvent(worker, 1, 8);
+        if (clear || fromState1) {
+            worker->notice = 1;
+            worker->noticeChanged = 1;
+            PushTransferEvent(worker, 2, 0);
+            PushTransferEvent(worker, 1, 4);
             if (clear) {
-                MI_CpuFill8(*(void **)(s + 0x78), 0, 0x40);
-                UpdateLocalEntryState(s);
+                MI_CpuFill8(worker->userData, 0, sizeof(TransferUserData));
+                UpdateLocalEntryState(worker);
             }
-            s[0xf6e] = 1;
+            worker->unknownF6E = 1;
         }
-        s[0x3113] = 1;
-        s[0x3114] = 0;
+        worker->reqAdvance = 1;
+        worker->reqStartSession = 0;
     }
     return 1;
 }

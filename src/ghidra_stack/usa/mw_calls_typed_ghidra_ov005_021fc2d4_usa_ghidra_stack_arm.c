@@ -5,6 +5,7 @@
 #define HasValidTransferSelection target_021fff88
 #define CheckScenePromptState target_02203548
 #define GetTransferStateByte target_0201dc54
+#define gMpMgr target_021a2b34
 #define UpdateTransferPromptWidgetState target_021fc050
 #define InvokeTransferStateCallback target_021fc198
 /* NAMES END */
@@ -19,7 +20,7 @@ extern s32 MarkTransferPromptRequestAndCheckIdle();
 extern s32 HasValidTransferSelection();
 extern s32 CheckScenePromptState();
 extern u8 GetTransferStateByte();
-extern u8 target_021a2b34[];
+extern u8 gMpMgr[];
 extern void UpdateTransferPromptWidgetState();
 extern void InvokeTransferStateCallback();
 
@@ -41,7 +42,7 @@ void UpdateTransferPromptIdle(undefined *arg0)
     if (iVar2 != 0) {
       return;
     }
-    uVar1 = GetTransferStateByte((*(u32 * *)target_021a2b34));
+    uVar1 = GetTransferStateByte((*(u32 * *)gMpMgr));
     if (uVar1 != '\0') {
       return;
     }

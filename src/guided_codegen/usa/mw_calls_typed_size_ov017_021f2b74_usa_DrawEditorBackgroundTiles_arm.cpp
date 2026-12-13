@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CopyBackgroundUnderObject ov017_021f2b74_usa_DrawEditorBackgroundTiles
-#define GetTiledPixelAddress_0200811c target_0200811c
+#define Get4bppTiledPixelAddress target_0200811c
 #define gSaveManagerHigh target_021cad24
 #define gGraphicsEditObject target_021a2bcc
 #define FillCanvas target_01ff8398
@@ -12,7 +12,7 @@ extern "C" {
 extern GraphicsAppState gSaveManagerHigh;
 extern int gGraphicsEditObject; /* object being edited */
 void FillCanvas(GraphicsCanvas *, int);
-u8 *GetTiledPixelAddress_0200811c(u8 *pixels, int x, int y, int widthTiles);
+u8 *Get4bppTiledPixelAddress(u8 *pixels, int x, int y, int widthTiles);
 }
 
 /* Microgame data (game = gSaveManagerHigh.game). */
@@ -25,10 +25,10 @@ u8 *GetTiledPixelAddress_0200811c(u8 *pixels, int x, int y, int widthTiles);
 #define BACKGROUND_HEIGHT 128
 #define OUTSIDE_PIXEL 0xC0          /* written outside the background */
 
-/* GetTiledPixelAddress_0200811c through an inline template (see below). */
+/* Get4bppTiledPixelAddress through an inline template (see below). */
 template <class A0, class A1, class A2, class A3>
 inline u8 *backgroundTile(const A0 &image, const A1 &x, const A2 &y, A3 width) {
-  return GetTiledPixelAddress_0200811c(image, x, y, width);
+  return Get4bppTiledPixelAddress(image, x, y, width);
 }
 
 /* Copies the 64x64 part of the microgame background under the edited
@@ -78,7 +78,7 @@ extern "C" void CopyBackgroundUnderObject(GraphicsEditor *editor) {
               *dst++ = OUTSIDE_PIXEL;
             }
           } else if ((left + px) & 1) {
-            *dst++ = *GetTiledPixelAddress_0200811c(game + GAME_BACKGROUND, x, y, 24) & 0xF0;
+            *dst++ = *Get4bppTiledPixelAddress(game + GAME_BACKGROUND, x, y, 24) & 0xF0;
           } else {
             *dst++ = (*backgroundTile(game + GAME_BACKGROUND, x, y, 24) & 0xF) << 4;
           }

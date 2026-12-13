@@ -1,28 +1,29 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define AccumulateTimerSample main_020013c4_usa_cppvirtual
+#define UpdateTask main_020013c4_usa_cppvirtual
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/system.h"
 
-typedef unsigned char undefined;
-struct DispatchSlot4 {
+/* The Task's virtual functions up to the one called here. */
+struct TaskMethods {
     virtual void method_0();
     virtual void method_1();
     virtual void method_2();
     virtual void method_3();
-    virtual int method_4(...);
+    virtual int step(...);         /* slot 4: the task's own frame work */
 };
 
-extern "C" void AccumulateTimerSample(undefined *arg0,int arg1)
-
+/* The frame update of a Task: unless it is paused, stores the frame's time,
+ * runs the task's step (slot 4), and adds the time to its total and one
+ * to its update count. */
+extern "C" void UpdateTask(Task *task, int frameTime)
 {
-  if (arg0[0x14] == '\0') {
-    *(int *)(arg0 + 0x1c) = arg1;
-    ((DispatchSlot4 *)(arg0))->method_4();
-    *(int *)(arg0 + 0x18) = *(int *)(arg0 + 0x18) + *(int *)(arg0 + 0x1c);
-    *(int *)(arg0 + 0x20) = *(int *)(arg0 + 0x20) + 1;
+  if (task->paused == 0) {
+    task->frameTime = frameTime;
+    ((TaskMethods *)task)->step();
+    task->time = task->time + task->frameTime;
+    task->frames = task->frames + 1;
     return;
   }
   return;
 }
-

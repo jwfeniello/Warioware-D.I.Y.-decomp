@@ -1,108 +1,64 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitResourceBufferPool main_0200ac60_usa_ghidra_dwarf_records_proto_relocated
-#define NNS_G2dGetNewOamManagerInstanceAsFastTransferMode target_02088b00_a4
+#define InitOamSystem main_0200ac60_usa_ghidra_dwarf_records_proto_relocated
 #define InitBufferPool target_02089220_a7
 #define SetNonNullCallbacks target_02089290_a2
 #define FillBuffer16Wrapper target_02088a40_a0
-#define LockMutex_021a0b70 target_0200b438
-#define LockMutex_021a0b8c target_0200b44c
-#define UnlockMutex_021a0b70 target_0200b460
-#define UnlockMutex_021a0b8c target_0200b474
+#define NNS_G2dGetNewOamManagerInstanceAsFastTransferMode target_02088b00_a4
+#define GetMainOamCapacity target_0200b438
+#define GetSubOamCapacity target_0200b44c
+#define GetMainAffineCapacity target_0200b460
+#define GetSubAffineCapacity target_0200b474
 #define AddMainOamEntry target_0200b488
 #define AddSubOamEntry target_0200b4a4
-#define FreeToHeapA0B70_0200b4c0 target_0200b4c0
-#define FreeToHeapA0B8C target_0200b4d8
+#define AddMainAffineEntry target_0200b4c0
+#define AddSubAffineEntry target_0200b4d8
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
+#include "wwdiy/widget.h"
 
-typedef unsigned int uint;
-typedef int bool;
-struct Data_InitResourceBufferPool_arg0 {
-    u8 padding_0[7136];
-    u32 field_1be0;
-};
-struct Data_NNS_G2dGetNewOamManagerInstanceAsFastTransferMode_arg0 {
-    u32 field_0;
-    u16 field_4;
-    u16 field_6;
-    u16 field_8;
-    u16 field_a;
-    u16 field_c;
-    u16 field_e;
-    u16 field_10;
-    u8 padding_12[2];
-    u32 field_14;
-};
-struct Data_InitBufferPool_arg0 {
-    u32 field_0;
-    u16 field_4;
-    u8 padding_6[2];
-    u32 field_8;
-    u16 field_c;
-    u16 field_e;
-    u8 padding_10[4];
-    u32 field_14;
-    u32 field_18;
-    u32 field_1c;
-    u32 field_20;
-    u32 field_24;
-    u8 padding_28[4];
-    u32 field_2c;
-};
-struct Data_SetNonNullCallbacks_arg0 {
-    u8 padding_0[24];
-    u32 field_18;
-    u32 field_1c;
-    u32 field_20;
-    u32 field_24;
-};
-struct Data_SetNonNullCallbacks_arg1 {
-    u32 field_0;
-    u32 field_4;
-    u32 field_8;
-    u32 field_c;
-};
-extern s32 FillBuffer16Wrapper(void);
-extern s32 NNS_G2dGetNewOamManagerInstanceAsFastTransferMode(struct Data_NNS_G2dGetNewOamManagerInstanceAsFastTransferMode_arg0 *, s16, s32, s32);
-extern s32 InitBufferPool(struct Data_InitBufferPool_arg0 *, void *, s32, s32, void *, s32, void *);
-extern s32 SetNonNullCallbacks(struct Data_SetNonNullCallbacks_arg0 *, struct Data_SetNonNullCallbacks_arg1 *);
-extern void LockMutex_021a0b70();
-extern void LockMutex_021a0b8c();
-extern void UnlockMutex_021a0b70();
-extern void UnlockMutex_021a0b8c();
+/* NitroSystem calls, by their probable SDK names:
+ * FillBuffer16Wrapper NNS_G2dInitOamManagerModule, InitBufferPool
+ * NNS_G2dGetNewManExInstance, SetNonNullCallbacks
+ * NNS_G2dSetManExCallBackFunc. */
+extern int FillBuffer16Wrapper(void);
+extern int NNS_G2dGetNewOamManagerInstanceAsFastTransferMode(OamManager *manager, short first, int count, int type);
+extern int InitBufferPool(OamManagerEx *manager, void *orders, int orderCount, int chunkCount,
+                          void *chunks, int affineCount, void *affines);
+extern int SetNonNullCallbacks(OamManagerEx *manager, OamCallbacks *callbacks);
+extern void GetMainOamCapacity();
+extern void GetSubOamCapacity();
+extern void GetMainAffineCapacity();
+extern void GetSubAffineCapacity();
 extern void AddMainOamEntry();
 extern void AddSubOamEntry();
-extern void FreeToHeapA0B70_0200b4c0();
-extern void FreeToHeapA0B8C();
+extern void AddMainAffineEntry();
+extern void AddSubAffineEntry();
 
-void InitResourceBufferPool(struct Data_InitResourceBufferPool_arg0 *arg0)
-
+/* Sets up gOamSystem: the two OAM managers (OAM_ENTRIES entries each, main
+ * and sub), the two extended managers with their order tables, chunks and
+ * affine buffers, whose callbacks enter the entries in the managers of
+ * the same engine, and an empty upload queue. */
+void InitOamSystem(OamSystem *system)
 {
-  struct Data_SetNonNullCallbacks_arg1 DStack_1c;
-  
+  OamCallbacks callbacks;
+
   FillBuffer16Wrapper();
-  NNS_G2dGetNewOamManagerInstanceAsFastTransferMode((struct Data_NNS_G2dGetNewOamManagerInstanceAsFastTransferMode_arg0 *)arg0,0,0x80,0);
-  NNS_G2dGetNewOamManagerInstanceAsFastTransferMode((struct Data_NNS_G2dGetNewOamManagerInstanceAsFastTransferMode_arg0 *)(arg0->padding_0 + 0x1c),0,0x80,1);
-  InitBufferPool((struct Data_InitBufferPool_arg0 *)(arg0->padding_0 + 0x38),arg0->padding_0 + 0x1098,0x20,
-                0x80,arg0->padding_0 + 0x98,0x20,arg0->padding_0 + 0x1698);
-  InitBufferPool((struct Data_InitBufferPool_arg0 *)(arg0->padding_0 + 0x68),arg0->padding_0 + 0x1398,0x20,
-                0x80,arg0->padding_0 + 0x898,0x20,arg0->padding_0 + 0x1918);
-  DStack_1c.field_0 = (uint)LockMutex_021a0b70;
-  DStack_1c.field_4 = (uint)UnlockMutex_021a0b70;
-  DStack_1c.field_8 = (uint)AddMainOamEntry;
-  DStack_1c.field_c = (uint)FreeToHeapA0B70_0200b4c0;
-  SetNonNullCallbacks((struct Data_SetNonNullCallbacks_arg0 *)(arg0->padding_0 + 0x38),&DStack_1c);
-  DStack_1c.field_0 = (uint)LockMutex_021a0b8c;
-  DStack_1c.field_4 = (uint)UnlockMutex_021a0b8c;
-  DStack_1c.field_8 = (uint)AddSubOamEntry;
-  DStack_1c.field_c = (uint)FreeToHeapA0B8C;
-  SetNonNullCallbacks((struct Data_SetNonNullCallbacks_arg0 *)(arg0->padding_0 + 0x68),&DStack_1c);
-  arg0->field_1be0 = 0;
+  NNS_G2dGetNewOamManagerInstanceAsFastTransferMode(&system->managers[SCREEN_MAIN], 0, OAM_ENTRIES, 0);
+  NNS_G2dGetNewOamManagerInstanceAsFastTransferMode(&system->managers[SCREEN_SUB], 0, OAM_ENTRIES, 1);
+  InitBufferPool(&system->managersEx[SCREEN_MAIN], system->orders[SCREEN_MAIN], OAM_ORDERS,
+                 OAM_ENTRIES, system->chunks[SCREEN_MAIN], 32, system->affines[SCREEN_MAIN]);
+  InitBufferPool(&system->managersEx[SCREEN_SUB], system->orders[SCREEN_SUB], OAM_ORDERS,
+                 OAM_ENTRIES, system->chunks[SCREEN_SUB], 32, system->affines[SCREEN_SUB]);
+  callbacks.getOamCapacity = (void *)GetMainOamCapacity;
+  callbacks.getAffineCapacity = (void *)GetMainAffineCapacity;
+  callbacks.entryOam = (void *)AddMainOamEntry;
+  callbacks.entryAffine = (void *)AddMainAffineEntry;
+  SetNonNullCallbacks(&system->managersEx[SCREEN_MAIN], &callbacks);
+  callbacks.getOamCapacity = (void *)GetSubOamCapacity;
+  callbacks.getAffineCapacity = (void *)GetSubAffineCapacity;
+  callbacks.entryOam = (void *)AddSubOamEntry;
+  callbacks.entryAffine = (void *)AddSubAffineEntry;
+  SetNonNullCallbacks(&system->managersEx[SCREEN_SUB], &callbacks);
+  system->uploadCount = 0;
   return;
 }
-

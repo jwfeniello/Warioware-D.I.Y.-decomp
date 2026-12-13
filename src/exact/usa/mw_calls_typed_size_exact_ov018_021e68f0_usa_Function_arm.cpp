@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ToggleSoundSubPanel ov018_021e68f0_usa_Function
-#define StartWidgetMotionDefault target_0200d75c
+#define PushShownMotionKeyframe target_0200d75c
 #define PlaySoundEffect target_02005ba4
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define gMusicEditTrack target_021a2c48
 #define SetSpriteAnimationIndex target_0200aa2c
 #define gMessageBank target_021a2760
@@ -27,8 +27,8 @@ s32 GetMessageString(void *p, int id);
 void AnimatePromptText(void *self, int v, int z);
 void PlaySoundEffect(void *p, int v);
 void ActivateButtonAndPlaySound(void *self, int a, int b, int c, int d);
-void UpdateAnimationTimer(void *p);
-void StartWidgetMotionDefault(void *p, int a, int b, int c, int d, int e);
+void ClearMotion(void *p);
+void PushShownMotionKeyframe(void *p, int a, int b, int c, int d, int e);
 void UpdateTrackSelectorSprite(void *self);
 void SetEntryAnimation(void *p, int a, int b);
 void SetSpriteAnimationIndex(void *p, s16 v);
@@ -87,15 +87,15 @@ extern "C" void ToggleSoundSubPanel(NoteEditor *editor, int button)
         }
     } else {
         h = (s16)(70 - editor->trackListShift * 13);
-        UpdateAnimationTimer(a->motion);
-        UpdateAnimationTimer(b->motion);
-        UpdateAnimationTimer(c->motion);
-        StartWidgetMotionDefault(a->motion, 0, -1, 0, 0, 4);
-        StartWidgetMotionDefault(a->motion, 8, -1, 0, h, 0);
-        StartWidgetMotionDefault(b->motion, 0, -1, 0, 0, 4);
-        StartWidgetMotionDefault(b->motion, 8, -1, 0, h, 0);
-        StartWidgetMotionDefault(c->motion, 0, -1, 0, 0, 4);
-        StartWidgetMotionDefault(c->motion, 8, -1, 0, h, 0);
+        ClearMotion(a->motion);
+        ClearMotion(b->motion);
+        ClearMotion(c->motion);
+        PushShownMotionKeyframe(a->motion, 0, -1, 0, 0, 4);
+        PushShownMotionKeyframe(a->motion, 8, -1, 0, h, 0);
+        PushShownMotionKeyframe(b->motion, 0, -1, 0, 0, 4);
+        PushShownMotionKeyframe(b->motion, 8, -1, 0, h, 0);
+        PushShownMotionKeyframe(c->motion, 0, -1, 0, 0, 4);
+        PushShownMotionKeyframe(c->motion, 8, -1, 0, h, 0);
         UpdateTrackSelectorSprite(editor);
         if (button != 0)
             SAY(0x130059);

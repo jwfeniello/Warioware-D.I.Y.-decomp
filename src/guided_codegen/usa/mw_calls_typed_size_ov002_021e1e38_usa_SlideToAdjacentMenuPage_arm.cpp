@@ -1,11 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SlideToAdjacentBooth ov002_021e1e38_usa_SlideToAdjacentMenuPage
 #define SetControlVisibility target_0200ea20
-#define StartWidgetMotionDefault target_0200d75c
+#define PushShownMotionKeyframe target_0200d75c
 #define SetMenuEntryAnimationState target_021eb1ec
 #define QueueCanvasToVramDmaCopy target_01ff87fc
 #define LoadTileResourceAt target_02008fac
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define SetWidgetListVisibility target_020116a4
 #define ActivateButtonAndPlaySound target_02037bd4
 #define ChangeView target_021e647c
@@ -31,8 +31,8 @@ extern int gShopBooth, gShopKind, gShopView;
 extern Action gShopSteps[];
 void SetControlVisibility(void *, int),
     SetMenuEntryAnimationState(ShopScene *, int, int), QueueCanvasToVramDmaCopy(CanvasSurface *, int, int, int, int),
-    LoadTileResourceAt(u8 *, int, BgLayer *), UpdateAnimationTimer(u8 *),
-    StartWidgetMotionDefault(u8 *, int, int, short, short, int),
+    LoadTileResourceAt(u8 *, int, BgLayer *), ClearMotion(u8 *),
+    PushShownMotionKeyframe(u8 *, int, int, short, short, int),
     SetWidgetListVisibility(void *, int), ActivateButtonAndPlaySound(ShopScene *, MenuSprite *, int, int, int),
     ChangeView(ShopScene *, int, int);
 }
@@ -86,9 +86,9 @@ extern "C" void SlideToAdjacentBooth(ShopScene *s, MenuSprite *button) {
   LoadTileResourceAt((u8 *)&gMainBg3, 0, &s->boothTilemaps[gShopBooth]);
   s->pageWidget.x = 0;
   s->pageWidget.y = 0;
-  UpdateAnimationTimer(s->pageWidget.motion);
-  StartWidgetMotionDefault(s->pageWidget.motion, 0, -1, dx, dy, 1);
-  StartWidgetMotionDefault(s->pageWidget.motion, 9, -1, -dx / 8, -dy / 8, 0);
+  ClearMotion(s->pageWidget.motion);
+  PushShownMotionKeyframe(s->pageWidget.motion, 0, -1, dx, dy, 1);
+  PushShownMotionKeyframe(s->pageWidget.motion, 9, -1, -dx / 8, -dy / 8, 0);
   ((u8 *)&s->pageWidget)[0xbc] = button->id; /* the arrow, at pageWidget + 0xBC */
   *(Binding *)&s->pageWidget.step = static_cast<Binding>(gShopSteps[SHOP_STEP_WIDGET_BOUNDS]);
   *(Binding *)&s->pageWidget.done = static_cast<Binding>(gShopSteps[SHOP_STEP_CATEGORY_SLOTS]);

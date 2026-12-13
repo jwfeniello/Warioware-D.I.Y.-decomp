@@ -1,8 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HandleNoteEditorStopButton ov018_021e5240_usa_SelectInstrumentEditingTab
 #define SetControlVisibility target_0200ea20
+#define gLid target_021a2b3c
 #define SetEntryAnimation target_02011960
 #define gBgLayers target_021a0ad0
+#define gSound target_020ca010
 #define ActivateButtonAndPlaySound target_02037bd4
 #define AnimatePromptTextFromTable target_02037cf8
 #define InitTempoTiming target_020346e8
@@ -33,7 +35,7 @@ typedef void (Parent::*Binding)();
 extern "C" {
 extern Action target_02207820[];
 extern int target_021a2c40;
-extern u8 gBgLayers[], target_020ca010[], target_021a2b3c[];
+extern u8 gBgLayers[], gSound[], gLid[];
 void ActivateButtonAndPlaySound(NoteEditor *, MusicWidget *, int, int, int),
     AnimatePromptTextFromTable(NoteEditor *, MusicWidget *, int, int), SetEntryAnimation(void *, int, int),
     InitTempoTiming(MusicTiming *, int),
@@ -103,8 +105,8 @@ extern "C" void HandleNoteEditorStopButton(NoteEditor *editor, MusicWidget *widg
   } while (index < 5);
   MuteSoundChannels(editor);
   StopSoundStreamIfActive(editor->micInput);
-  SetMasterVolume(target_020ca010, 0x7F, 1);
-  target_021a2b3c[5] = (u8)(target_021a2b3c[5] & ~0x20);
+  SetMasterVolume(gSound, 0x7F, 1);
+  gLid[5] = (u8)(gLid[5] & ~0x20);
   if (editor->playState != 1) {
     demoPlaying = 1;
   } else {

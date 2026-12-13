@@ -1,42 +1,43 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define WakeSubScreenFromLidClose main_02026d78_usa_loadtypes
-#define FsSyncCall_ba88 target_0209bb10_a2
+#define PowerOnLcdsAfterLid main_02026d78_usa_loadtypes
 #define PM_SetLCDPower target_0209c234_a1
 #define GX_DispOn target_0208fd80_a0
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
+#include "wwdiy/scene_manager.h"
 
-typedef unsigned char byte;
-typedef int bool;
-extern s32 FsSyncCall_ba88(s32, s32);
-extern s32 PM_SetLCDPower(s32);
-extern u8 target_04001000[];
+/* REG_DISPCNT_SUB (LID_SUB_DISPCNT): the retail code's literal is
+ * relocated against a symbol at that address, so it is declared as one. */
+extern unsigned char target_04001000[];
+#define REG_DISPCNT_SUB (*(unsigned int *)target_04001000)
+
+extern int target_0209bb10_a2(int, int);
+extern int PM_SetLCDPower(int);
 extern void GX_DispOn(void);
 
-int WakeSubScreenFromLidClose(int arg0)
-
+/* Powers the LCDs back on after powerOffOnClose turned them off. On
+ * success it clears lcdOff, turns the displays on and restores the saved
+ * backlights (target_0209bb10_a2, probably PM_SetBackLight) and returns 1;
+ * 0 when PM_SetLCDPower fails. */
+int PowerOnLcdsAfterLid(LidState *lid)
 {
-  int iVar1;
-  
-  iVar1 = PM_SetLCDPower(1);
-  if (!(iVar1 == 0)) {
-    iVar1 = 1;
-    *(byte *)(arg0 + 5) = *(byte *)(arg0 + 5) & ~0x10u;
+  int result;
+
+  result = PM_SetLCDPower(1);
+  if (!(result == 0)) {
+    result = 1;
+    lid->lcdOff = 0;
     GX_DispOn();
-    (*(u32 *)target_04001000) = (*(u32 *)target_04001000) | 0x10000;
-    if (*(u8 *)(arg0 + 6) != '\0') {
-      FsSyncCall_ba88(0,1);
+    REG_DISPCNT_SUB |= LID_SUB_DISPLAY_ON;
+    if (lid->topBacklight != 0) {
+      target_0209bb10_a2(LID_LCD_TOP, LID_BACKLIGHT_ON);
     }
-    if (*(u8 *)(arg0 + 7) != '\0') {
-      FsSyncCall_ba88(1,1);
+    if (lid->bottomBacklight != 0) {
+      target_0209bb10_a2(LID_LCD_BOTTOM, LID_BACKLIGHT_ON);
     }
   }
   else {
-    iVar1 = 0;
+    result = 0;
   }
-  return iVar1;
+  return result;
 }
-

@@ -9,7 +9,7 @@
 #define ConstructTilemap target_02008c18
 #define CopyTilemap target_02008fe0
 #define EnableButtonAndRefresh target_0200e47c
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define MoveControlToControl target_0200ef78
 #define DrawEditorPromptBackground target_02038ca0
 #define StartGameLengthDemo target_021e2464
@@ -30,7 +30,7 @@ extern "C" void ConstructTilemap(void *);
 extern "C" void CopyTilemap(void *, s32, s32, void *);
 extern "C" void LoadScreenTilemap(void *, s32 *, s32, s32);
 extern "C" void EnableButtonAndRefresh(void *);
-extern "C" void SetAnimationActive(void *, s32);
+extern "C" void SetMotionReverse(void *, s32);
 extern "C" void MoveControlToControl(void *, void *);
 extern "C" void DrawEditorPromptBackground(void *, void *, s32);
 extern "C" void StartGameLengthDemo(void *);
@@ -75,7 +75,7 @@ extern "C" void OpenGameLengthScreen(MakerMatic *scene) {
     SHOW(&scene->longList, isLong);
     SHOW(&scene->lengthList, 1);
     EnableButtonAndRefresh(&scene->slotButtons[MAKERMATIC_SLOT_OK]);
-    SetAnimationActive(&scene->slotButtons[MAKERMATIC_SLOT_CANCEL], 1);
+    SetMotionReverse(&scene->slotButtons[MAKERMATIC_SLOT_CANCEL], 1);
     SHOW(&scene->slotButtons[MAKERMATIC_SLOT_NEW], 0);
     SHOW(&scene->slotButtons[MAKERMATIC_SLOT_EDIT], 0);
     StartGameLengthDemo(scene);

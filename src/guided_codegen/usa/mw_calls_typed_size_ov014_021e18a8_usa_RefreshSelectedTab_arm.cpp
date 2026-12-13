@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
-#define ResetScrollState target_02017330
+#define RestartHelpText target_02017330
 #define LoadComicHomeTabBackground target_021e1994
 #define ShowComicTabControls target_021e1a10
 #define UpdateComicGuidePose target_021e1ad0
@@ -12,7 +12,7 @@ extern "C" {
 extern int gComicHomeTab;
 extern u8 gMessageBank[];
 u8 *GetMessageString(u8 *, int);
-void ResetScrollState(void *), LoadComicHomeTabBackground(ComicHome *), ShowComicTabControls(ComicHome *),
+void RestartHelpText(void *), LoadComicHomeTabBackground(ComicHome *), ShowComicTabControls(ComicHome *),
     UpdateComicGuidePose(ComicHome *);
 }
 
@@ -33,7 +33,7 @@ extern "C" void ov014_021e18a8_usa_RefreshSelectedTab(ComicHome *home) {
     COMIC_HELP(home)->text = (const char *)GetMessageString(gMessageBank, COMIC_MSG_HELP_TITLE);
     break;
   }
-  ResetScrollState(home->base.helpText);
+  RestartHelpText(home->base.helpText);
   COMIC_HELP(home)->changed = 1;
   LoadComicHomeTabBackground(home);
   ShowComicTabControls(home);

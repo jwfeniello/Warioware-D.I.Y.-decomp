@@ -9,6 +9,7 @@
 #define CheckFileExistsWhenIdle target_0200604c_a2
 #define LoadAndRegisterPaletteFile target_0200b288_a3
 #define LoadAndRegisterTextureFile target_0200b360_a3
+#define gSound target_020ca010
 #define InitCanvasSurface target_01ff82f0_a3
 #define FillCanvas target_01ff8398_a2
 /* NAMES END */
@@ -67,7 +68,7 @@ extern s32 CheckFileExistsWhenIdle(struct Data_CheckFileExistsWhenIdle_arg0 *, s
 extern s32 LoadAndRegisterPaletteFile(s32, s32, s32);
 extern s32 LoadAndRegisterTextureFile(s32, s32, s32);
 extern u8 gScreens[];
-extern u8 target_020ca010[];
+extern u8 gSound[];
 extern u8 target_021ed694[];
 extern u8 target_021ed6a0[];
 extern u8 target_021ed6d0[];
@@ -161,7 +162,7 @@ void InitMicrogameSceneDisplay_021e8c54(struct Data_func_ov021_021e8c54_arg0 *ar
   } while (iVar2 < 3);
   LoadScreenTilemap((struct Data_LoadScreenTilemap_arg0 *)(arg0[1].padding_0 + 0x380),(int *)((u32)target_021ee168),0,0);
   LoadScreenTilemap((struct Data_LoadScreenTilemap_arg0 *)(arg0[1].padding_0 + 0x394),(int *)((u32)target_021ee178),0,0);
-  CheckFileExistsWhenIdle((struct Data_CheckFileExistsWhenIdle_arg0 *)((u32)target_020ca010),0x35);
+  CheckFileExistsWhenIdle((struct Data_CheckFileExistsWhenIdle_arg0 *)((u32)gSound),0x35);
   if (arg0->field_422ec != 0) {
     FreeHeapLocked(arg0->field_422ec);
     arg0->field_422ec = 0;

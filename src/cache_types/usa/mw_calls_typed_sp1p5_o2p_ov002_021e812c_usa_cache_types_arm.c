@@ -9,8 +9,8 @@
 #define IsTutorialScriptDone target_02034e88
 #define GetMessageString target_0200c3cc
 #define SeekControlAnimationToEnd target_0200e360
-#define UpdateAnimationTimer target_0200d814
-#define SetAnimationActive target_0200ee2c
+#define ClearMotion target_0200d814
+#define SetMotionReverse target_0200ee2c
 #define SetEntryAnimation target_02011960
 #define LoadMenuBackgroundResources target_02040bd0
 #define SetCaseKind target_020422a8
@@ -34,9 +34,9 @@ s32 IsTutorialScriptDone(void *);
 s32 LoadRankingNames(ShopScene *);
 s8 *GetMessageString(u8 *, s32);
 void SeekControlAnimationToEnd(void *);
-void UpdateAnimationTimer(void *);
+void ClearMotion(void *);
 void SetControlVisibility(void *, s32);
-void SetAnimationActive(void *, s32);
+void SetMotionReverse(void *, s32);
 void MoveControlToControl(void *, void *);
 void SetEntryAnimation(void *, s32, s32);
 void LoadMenuBackgroundResources(void *);
@@ -72,7 +72,7 @@ void OpenSalesRanking(void *self, s32 list, s32 period, s32 rank)
   SetControlVisibility(&scene->entryList, 1);
   SetControlVisibility(&scene->panelList, 1);
   SetControlVisibility(&scene->panelSprites[0], 0);
-  SetAnimationActive(&scene->panelSprites[1], 0);
+  SetMotionReverse(&scene->panelSprites[1], 0);
   SeekControlAnimationToEnd(&scene->panelSprites[1]);
   /* These sprites are addressed as byte offsets from the scene taken as a
    * void pointer (`self`): tabSprites[6] and [7] (0x7514, 0x7684), the tabs
@@ -87,7 +87,7 @@ void OpenSalesRanking(void *self, s32 list, s32 period, s32 rank)
   motion = self + 0x9088;
   *(short *)(motion + 0x14) = 0; /* the motion's x and y */
   *(short *)(motion + 0x16) = 0;
-  UpdateAnimationTimer(motion);
+  ClearMotion(motion);
   SortMenuEntriesByScore(scene, 0, 0);
 loop:
   if (LoadRankingNames(scene) != 0)

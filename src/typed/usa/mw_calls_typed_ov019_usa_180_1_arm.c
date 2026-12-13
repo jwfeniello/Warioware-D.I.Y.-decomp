@@ -2,14 +2,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResetEditorStageControls ov019_022011e0_usa_typed
 #define LoadEditorBufferedTilemap target_021f825c
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 /* NAMES END */
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
 
-extern void SetAnimationActive();
+extern void SetMotionReverse();
 extern void LoadEditorBufferedTilemap();
 
 /* Deactivates sceneControlC84, clears CONTROL_ENABLED on toolbar controls
@@ -18,7 +18,7 @@ extern void LoadEditorBufferedTilemap();
  * set (LoadEditorBufferedTilemap). */
 void ResetEditorStageControls(MicrogameEditor *editor, int drawGraphic)
 {
-  SetAnimationActive(&editor->sceneControlC84, 0);
+  SetMotionReverse(&editor->sceneControlC84, 0);
   editor->controls2AC8[3].inputFlags &= ~CONTROL_ENABLED;
   editor->controls2AC8[9].inputFlags &= ~CONTROL_ENABLED;
   editor->controls2AC8[11].inputFlags &= ~CONTROL_ENABLED;

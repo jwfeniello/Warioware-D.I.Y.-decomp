@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ActivateGraphicsTool_021e9f88 ov017_021e9f88_usa_ActivateGraphicsTool
-#define AllocCanvasFillBuffer target_020162e4
+#define InitCanvasBurstEffect target_020162e4
 #define gGraphicsEditFrame target_021a2c88
 #define GetCanvasClearColor target_021f5de8
 #define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
@@ -20,7 +20,7 @@
 extern "C" {
 extern int gGraphicsEditFrame; /* frame being edited */
 int GetCanvasClearColor(GraphicsEditor *); /* the blank colour of the canvas */
-void AllocCanvasFillBuffer(GraphicsCanvas *, int);
+void InitCanvasBurstEffect(GraphicsCanvas *, int);
 }
 
 /* Entry 5 of the callback table at 02202600: ApplyCanvasToolStep_BurstParticle. */
@@ -28,7 +28,7 @@ void AllocCanvasFillBuffer(GraphicsCanvas *, int);
 
 /* Press handler of an animated canvas clear: like FillGraphicsEditorLayer
  * up to the undo snapshot (sound 10), then allocates the effect buffer of the current frame with the blank colour
- * (AllocCanvasFillBuffer) and makes ApplyCanvasToolStep_BurstParticle the
+ * (InitCanvasBurstEffect) and makes ApplyCanvasToolStep_BurstParticle the
  * scene's per-frame callback. */
 extern "C" void ActivateGraphicsTool_021e9f88(GraphicsEditor *editor,
                                                         GraphicsWidget *control) {
@@ -47,7 +47,7 @@ extern "C" void ActivateGraphicsTool_021e9f88(GraphicsEditor *editor,
   AnimatePromptTextFromTable((u8 *)editor, (u8 *)control, 0, 1000);
   editor->effectRunning = 1;
   int blank = GetCanvasClearColor(editor);
-  AllocCanvasFillBuffer(&editor->canvas[gGraphicsEditFrame][editor->canvasBuffer],
+  InitCanvasBurstEffect(&editor->canvas[gGraphicsEditFrame][editor->canvasBuffer],
                   blank);
   {
     MemberCallbackRecord p = {target_02202600[CALLBACK_EFFECT_STEP].functionAddress,

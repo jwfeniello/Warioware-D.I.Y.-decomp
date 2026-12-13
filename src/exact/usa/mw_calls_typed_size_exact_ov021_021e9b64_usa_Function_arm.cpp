@@ -4,7 +4,7 @@
 #define NextMicrogameRandomValue target_01ff8024
 #define gScreens target_020c94f4
 #define SetSpriteAnimationIndex target_0200aa2c
-#define SetWidgetSpritePriority target_0200a90c
+#define UpdateSpriteImageMatrix target_0200a90c
 #define FX_SinCosTable_ target_020ba9c0
 #define _s32_div_f target_020b3f68
 #define RuntimeU32Div target_020b4174
@@ -29,7 +29,7 @@ u32 NextMicrogameRandomValue(void *rng);
 int RandomRangeInclusive_01ff80b4(void *rng, int lo, int hi);
 void SetControlVisibility(void *obj, int on);
 void SetSpriteAnimationIndex(void *anim, int id);
-void SetWidgetSpritePriority(void *anim);
+void UpdateSpriteImageMatrix(void *anim);
 void PlaySoundEffect(void *p, int v);
 void SetTrackTempoAndPitch(void *o, void *p);
 
@@ -62,7 +62,7 @@ struct Self {
 static inline void SetAnim(Obj *p, int id) { SetSpriteAnimationIndex(&p->anim, id); }
 static inline void SetBits(Obj *p) { p->bits = (u16)((p->bits & ~0xc00) | 0x400); }
 static inline void SetPos(Obj *p, s16 x, s16 y) { p->x = x; p->y = y; }
-static inline void StartAnim(Obj *p) { SetWidgetSpritePriority(&p->anim); }
+static inline void StartAnim(Obj *p) { UpdateSpriteImageMatrix(&p->anim); }
 
 extern "C" void UpdateMicrogameRandomEvent(Self *o)
 {
@@ -114,7 +114,7 @@ extern "C" void UpdateMicrogameRandomEvent(Self *o)
         p->anim.dc = (s16)r;
         p->anim.d4 = 0x30;
         p->anim.d8 = 0x30;
-        SetWidgetSpritePriority(&p->anim);
+        UpdateSpriteImageMatrix(&p->anim);
         SET_BITS(p);
         p->q = q;
         o->recs[i].x = 0x80000;

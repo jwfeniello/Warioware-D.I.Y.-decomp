@@ -2,39 +2,47 @@
 #define StepCanvasBrushOutline main_02013918_usa_StepCanvasBrushOutline
 #define StampCanvasBrush target_02012e3c
 /* NAMES END */
-struct Outline {
-  char pad[44];
-  int x, y, endX, endY, step, width, height;
-};
-extern "C" void StampCanvasBrush(Outline *, int, int, int);
+#include "wwdiy/canvas.h"
 
-extern "C" int StepCanvasBrushOutline(Outline *c) {
+extern "C" void StampCanvasBrush(CanvasBitmap *, int x, int y, int color);
+
+/* Step function of a rectangle outline set up by 0x020138d0
+ * (canvas->tool.shape): two paths start at the corner (x, y) and run
+ * along the edges to the opposite corner (endX, endY), one first along
+ * the horizontal edge and then down the far side, the other first along
+ * the vertical edge and then across. Each call stamps the brush with
+ * colour 0 at the next two points of both paths; returns 1 when `step`
+ * reaches width + height (the paths meet at the far corner). */
+extern "C" int StepCanvasBrushOutline(CanvasBitmap *canvas) {
+  CanvasShapeState *rect = &canvas->tool.shape;
   for (int i = 0; i < 2; ++i) {
-    if (c->step <= c->width) {
-      if (c->x <= c->endX)
-        StampCanvasBrush(c, c->x + c->step, c->y, 0);
+    /* The path along the horizontal edge first. */
+    if (rect->step <= rect->width) {
+      if (rect->x <= rect->endX)
+        StampCanvasBrush(canvas, rect->x + rect->step, rect->y, 0);
       else
-        StampCanvasBrush(c, c->x - c->step, c->y, 0);
+        StampCanvasBrush(canvas, rect->x - rect->step, rect->y, 0);
     } else {
-      if (c->y <= c->endY)
-        StampCanvasBrush(c, c->endX, c->y + (c->step - c->width), 0);
+      if (rect->y <= rect->endY)
+        StampCanvasBrush(canvas, rect->endX, rect->y + (rect->step - rect->width), 0);
       else
-        StampCanvasBrush(c, c->endX, c->y - (c->step - c->width), 0);
+        StampCanvasBrush(canvas, rect->endX, rect->y - (rect->step - rect->width), 0);
     }
-    if (c->step <= c->height) {
-      if (c->y <= c->endY)
-        StampCanvasBrush(c, c->x, c->y + c->step, 0);
+    /* The path along the vertical edge first. */
+    if (rect->step <= rect->height) {
+      if (rect->y <= rect->endY)
+        StampCanvasBrush(canvas, rect->x, rect->y + rect->step, 0);
       else
-        StampCanvasBrush(c, c->x, c->y - c->step, 0);
+        StampCanvasBrush(canvas, rect->x, rect->y - rect->step, 0);
     } else {
-      if (c->x <= c->endX)
-        StampCanvasBrush(c, c->x + (c->step - c->height), c->endY, 0);
+      if (rect->x <= rect->endX)
+        StampCanvasBrush(canvas, rect->x + (rect->step - rect->height), rect->endY, 0);
       else
-        StampCanvasBrush(c, c->x - (c->step - c->height), c->endY, 0);
+        StampCanvasBrush(canvas, rect->x - (rect->step - rect->height), rect->endY, 0);
     }
-    if (c->step == c->width + c->height)
+    if (rect->step == rect->width + rect->height)
       return 1;
-    ++c->step;
+    ++rect->step;
   }
   return 0;
 }

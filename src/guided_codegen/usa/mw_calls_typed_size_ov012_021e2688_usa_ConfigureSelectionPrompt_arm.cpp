@@ -1,14 +1,15 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressMakerImportButton ov012_021e2688_usa_ConfigureSelectionPrompt
 #define gNoCallback target_020bfc00
-#define SetAnimationCallback target_0200ee5c
+#define PlayMotionWithCallback target_0200ee5c
 #define gSaveManagerHigh target_021cad24
+#define gSound target_020ca010
 #define GetFreeObjectTileCount target_0203135c
 #define PlaySoundEffect target_02005ba4
 #define ShowSelectionPromptMessage target_02038ab8
 #define ShowPromptSingleA target_02038514
 #define ActivateButtonAndPlaySound target_02037bd4
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define ResetMenuSoundState target_02005f8c
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
@@ -17,15 +18,15 @@ typedef unsigned char u8;
 extern "C" {
 extern MemberCallbackRecord gNoCallback;
 extern int gMakerArtItem;
-extern u8 gSaveManagerHigh[], target_020ca010[], gMakerImporting;
+extern u8 gSaveManagerHigh[], gSound[], gMakerImporting;
 extern MemberCallbackRecord gMakerCallbacks[];
 unsigned GetFreeObjectTileCount(int);
 
 void PlaySoundEffect(u8 *, int), ShowSelectionPromptMessage(u8 *, int, u8 *, int),
     ShowPromptSingleA(u8 *, MemberCallbackRecord, MemberCallbackRecord),
     ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int),
-    ShowControlWithParams(u8 *, int, int, int, int), ResetMenuSoundState(u8 *, int),
-    SetAnimationCallback(u8 *, int, MemberCallbackRecord);
+    StartDisplayFade(u8 *, int, int, int, int), ResetMenuSoundState(u8 *, int),
+    PlayMotionWithCallback(u8 *, int, MemberCallbackRecord);
 }
 /* Callback table entries: run when the error prompt closes, and when the
  * fade has closed (75 is ConfigureSceneMode, which opens scene 4 to choose
@@ -51,13 +52,13 @@ extern "C" void PressMakerImportButton(MicrogameMaker *scene,
     ShowPromptSingleA((u8 *)scene, gNoCallback, callback);
   } else {
     ActivateButtonAndPlaySound((u8 *)scene, (u8 *)control, 0, 1, 0);
-    ShowControlWithParams((u8 *)&scene->fade, FADE_OUT, 16, 1, 1);
+    StartDisplayFade((u8 *)&scene->fade, FADE_OUT, 16, 1, 1);
     MemberCallbackRecord callback = gMakerCallbacks[CALLBACK_OPEN_EDITOR];
     callback.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
     *(MemberCallbackRecord *)&scene->fade.done = callback;
-    ResetMenuSoundState(target_020ca010, 16);
-    SetAnimationCallback((u8 *)&scene->objectNameList, 0, gNoCallback);
-    SetAnimationCallback((u8 *)&scene->costList, 0, gNoCallback);
+    ResetMenuSoundState(gSound, 16);
+    PlayMotionWithCallback((u8 *)&scene->objectNameList, 0, gNoCallback);
+    PlayMotionWithCallback((u8 *)&scene->costList, 0, gNoCallback);
     gMakerImporting = 1;
   }
 }

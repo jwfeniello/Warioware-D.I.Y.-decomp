@@ -1,37 +1,31 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SubmitSpriteOamEntries main_0200a514_usa_SubmitSpriteOamEntries
-#define gOamManagers target_021a0ba8
 #define NNS_G2dEntryOamManExOam target_020892c4
+#define gOamManagers target_021a0ba8
 /* NAMES END */
+#include "wwdiy/widget.h"
 typedef unsigned char u8;
-struct Oam {
-  unsigned short attr[4];
-};
-struct Manager {
-  u8 bytes[48];
-};
-extern "C" {
-extern Manager gOamManagers[];
-extern int target_021a2708[];
-void NNS_G2dEntryOamManExOam(Manager *, Oam *, int);
-}
+extern "C" void NNS_G2dEntryOamManExOam(OamManagerEx *, SpriteOam *, int);
 
-extern "C" void SubmitSpriteOamEntries(u8 *sprite,
-                                                         unsigned flags,
-                                                         Oam *entries,
-                                                         int count) {
+/* Enters `count` OAM entries of a sprite image (BuildSpriteOamEntries'
+ * output) in the extended OAM manager of the engine in `target`, last
+ * entry first, at the image's priority, and adds them to the engine's
+ * entry count. A hidden image (no cell or no sequence) enters nothing.
+ * The manager is picked by a byte offset, as the retail code does. */
+extern "C" void SubmitSpriteOamEntries(SpriteImage *image, unsigned target,
+                                       SpriteOam *entries, int count) {
   int i;
-  if (*(int *)(sprite + 0x1c) && *(short *)(sprite + 0x78) < 0)
+  if (image->animations && image->sequence < 0)
     return;
-  if (!*(int *)(sprite + 0x1c) && *(short *)sprite < 0)
+  if (!image->animations && image->cell < 0)
     return;
-  unsigned engine = flags & 16;
-  unsigned offset = (engine ? 0 : 1) * 48;
+  unsigned main = target & GRAPHICS_MAIN_ENGINE;
+  unsigned offset = (main ? SCREEN_MAIN : SCREEN_SUB) * sizeof(OamManagerEx);
   i = count - 1;
   while (i >= 0) {
-    NNS_G2dEntryOamManExOam((Manager *)((u8 *)gOamManagers + offset), entries + i,
-                    sprite[0x16]);
+    NNS_G2dEntryOamManExOam((OamManagerEx *)((u8 *)gOamManagers + offset), entries + i,
+                            image->priority);
     --i;
   }
-  target_021a2708[engine ? 0 : 1] += count;
+  gOamEntryCounts[main ? SCREEN_MAIN : SCREEN_SUB] += count;
 }

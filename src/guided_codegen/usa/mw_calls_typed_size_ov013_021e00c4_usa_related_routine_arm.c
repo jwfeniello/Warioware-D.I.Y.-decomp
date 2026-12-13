@@ -2,7 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectPreviewPageAndAnimate ov013_021e00c4_usa_related_routine
 #define SelectPreviewScenePage target_021e0110
-#define SetAnimationCallback target_0200ee5c_a2268080218
+#define PlayMotionWithCallback target_0200ee5c_a2268080218
 /* NAMES END */
 #include "wwdiy/record_home.h"
 
@@ -18,10 +18,10 @@ void SelectPreviewScenePage(void *);
  * the header sprite in again, with HOME_HANDLER_HEADER_SHOWN when done. */
 void SelectPreviewPageAndAnimate(RecordHome *home)
 {
-  extern void SetAnimationCallback(void *, s32, CallbackWords);
+  extern void PlayMotionWithCallback(void *, s32, CallbackWords);
   CallbackWords callback;
   SelectPreviewScenePage(home);
   callback.word[0] = gRecordHomeHandlers[HOME_HANDLER_HEADER_SHOWN].function;
   callback.word[1] = gRecordHomeHandlers[HOME_HANDLER_HEADER_SHOWN].adjust - SCENE_CALLBACK_ADJUST;
-  SetAnimationCallback(&home->topSprites[HOME_TOP_HEADER], 0, callback);
+  PlayMotionWithCallback(&home->topSprites[HOME_TOP_HEADER], 0, callback);
 }

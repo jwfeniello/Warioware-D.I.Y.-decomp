@@ -3,14 +3,14 @@
 #define ResolveScriptVariableOperandS16 target_0204c84c
 #define SetControlVisibility target_0200ea20
 #define ResolveScriptVariableOperandS8 target_0204d2f8
-#define ConfigureWidgetPriority target_0200fab4
+#define SetSpritePulse target_0200fab4
 #define ReadScriptBoolean target_0204c52c
 /* NAMES END */
 #include "src/guided_codegen/usa/script_command.h"
 extern "C" {
 void ResolveScriptVariableOperandS16(u8 *, short *, const u8 *),
     ResolveScriptVariableOperandS8(u8 *, signed char *, const u8 *),
-    SetControlVisibility(u8 *, int), ConfigureWidgetPriority(u8 *, int, int);
+    SetControlVisibility(u8 *, int), SetSpritePulse(u8 *, int, int);
 }
 
 extern "C" int ApplyCommandAtPosition(u8 *script) {
@@ -29,6 +29,6 @@ extern "C" int ApplyCommandAtPosition(u8 *script) {
   u8 *object = (*(Find **)owner)[15](owner, x, y);
   SetControlVisibility(script, 1);
   if (object)
-    ConfigureWidgetPriority(object, mode, value);
+    SetSpritePulse(object, mode, value);
   return 1;
 }

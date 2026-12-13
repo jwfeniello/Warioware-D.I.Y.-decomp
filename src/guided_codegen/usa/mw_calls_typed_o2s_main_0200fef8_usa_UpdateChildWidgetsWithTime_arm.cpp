@@ -1,33 +1,35 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateChildWidgetsWithTime main_0200fef8_usa_UpdateChildWidgetsWithTime
-#define AdvanceComponentTimeIfActive target_0200df2c
-#define InitializeReverseResourceCursor target_0200ffb8
-#define InitializeReverseWidgetEnd target_02010028
+#define TickDisplayContainer main_0200fef8_usa_UpdateChildWidgetsWithTime
+#define TickDisplayObject target_0200df2c
+#define ChildVectorRBegin target_0200ffb8
+#define GetChildrenREnd target_02010028
 #define IteratorNotEqual_0200ffa0 target_0200ffa0
 #define GetVectorLastElementPtr target_0200fff4
-#define PopVectorBack_02010008 target_02010008
+#define ChildReverseIteratorPostIncrement target_02010008
 /* NAMES END */
-#include "src/guided_codegen/usa/widget_children.h"
-extern "C" void AdvanceComponentTimeIfActive(Collection *, int);
-class Widget {
-public:
-  virtual void slot0();
-  virtual void slot1();
-  virtual void slot2();
-  virtual void slot3();
-  virtual void update(int);
-};
+#include "wwdiy/display.h"
 
-extern "C" void UpdateChildWidgetsWithTime(Collection *owner,
-                                                             int arg) {
-  AdvanceComponentTimeIfActive(owner, arg);
-  if (!owner->flags.visible || !owner->state.active)
+extern "C" {
+void TickDisplayObject(DisplayContainer *container, int delta);
+void ChildVectorRBegin(DisplayReverseIterator *it, DisplayChildVector *children);
+void GetChildrenREnd(DisplayReverseIterator *it, DisplayChildVector *children);
+int IteratorNotEqual_0200ffa0(DisplayReverseIterator *a, DisplayReverseIterator *b);
+DisplayObject **GetVectorLastElementPtr(DisplayReverseIterator *it);
+void ChildReverseIteratorPostIncrement(DisplayReverseIterator *previous, DisplayReverseIterator *it, int postfix);
+}
+
+/* CDisplayObjectContainer's TICK (vtable slot 4): its own TICK, then,
+ * while visible and shown, the TICK of every child from the last to the
+ * first, with the same delta. */
+extern "C" void TickDisplayContainer(DisplayContainer *container, int delta) {
+  TickDisplayObject(container, delta);
+  if (!container->object.flags.visible || !container->object.motionFlags.shown)
     return;
-  Iterator it, previous, end;
-  InitializeReverseResourceCursor(&it, &owner->list);
-  while ((InitializeReverseWidgetEnd(&end, &owner->list), IteratorNotEqual_0200ffa0(&it, &end))) {
-    Item *item = *GetVectorLastElementPtr(&it);
-    ((Widget *)item)->update(arg);
-    PopVectorBack_02010008(&previous, &it, 0);
+  DisplayReverseIterator it, previous, end;
+  ChildVectorRBegin(&it, &container->children);
+  while ((GetChildrenREnd(&end, &container->children), IteratorNotEqual_0200ffa0(&it, &end))) {
+    DisplayObject *child = *GetVectorLastElementPtr(&it);
+    DISPLAY_VIRTUAL(child)->Tick(delta);
+    ChildReverseIteratorPostIncrement(&previous, &it, 0);
   }
 }

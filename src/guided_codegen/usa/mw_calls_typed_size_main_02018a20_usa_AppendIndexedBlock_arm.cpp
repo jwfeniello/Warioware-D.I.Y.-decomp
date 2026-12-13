@@ -1,48 +1,47 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define AppendIndexedBlock main_02018a20_usa_AppendIndexedBlock
-#define MemCopyWrapper target_0201856c
-#define GetIndexedBlockAddress target_02018a0c
+#define BuildSimpleSendPacket main_02018a20_usa_AppendIndexedBlock
+#define MpAssertFailed target_0201856c
+#define GetMpHandlePacketNumber target_02018a0c
 #define ClampBlockSizeA target_020189dc
-#define SetBlockSizeClamped target_02018b30
+#define SetMpHandleProgress target_02018b30
 #define MemCopyAsm target_020956d8
-#define ClampBlockSizeB target_02018d64
-#define IsBlockReadComplete target_02018ba0
 /* NAMES END */
+#include "wwdiy/multiplayer.h"
 typedef unsigned U;
 typedef unsigned char u8;
-struct Pool {
-  U pad[2], size, limit, block, count, multiplier, capacity, gap[4], ready,
-      gap1;
-  u8 *out;
-  U outSize, gap2;
-  u8 *data;
-};
 extern "C" {
-void MemCopyWrapper(int);
-U GetIndexedBlockAddress(Pool *), ClampBlockSizeA(Pool *, U),
-    ClampBlockSizeB(Pool *, U);
-void SetBlockSizeClamped(Pool *, U);
-int IsBlockReadComplete(Pool *, U);
-void MemCopyAsm(void *, void *, U);
+void MpAssertFailed(int line);
+/* packet number: window * windowSize + packetIndex */
+U GetMpHandlePacketNumber(MpSimpleSendHandle *);
+/* byte offset of a packet: packet * packetSize, clamped to size */
+U ClampBlockSizeA(MpSimpleSendHandle *, U packet);
+void SetMpHandleProgress(MpSimpleSendHandle *, U progress);
+void MemCopyAsm(const void *source, void *destination, U size);
 }
 static inline const U &smaller(const U &a, const U &b) { return a < b ? a : b; }
-
 static inline const U &larger(const U &a, const U &b) { return a < b ? b : a; }
+/* the same as smaller() with the operands swapped; the order matters */
 static inline const U &clampAvailable(const U &room, const U &block) {
   return block < room ? block : room;
 }
 
-extern "C" int AppendIndexedBlock(Pool *s, u8 *data, U size) {
-  if (s->count >= s->capacity)
-    MemCopyWrapper(689);
-  U offset = ClampBlockSizeA(s, GetIndexedBlockAddress(s));
-  U amount = clampAvailable(s->size - offset, U(s->block));
-  amount = smaller(size, amount);
-  if (s->ready < 1)
-    MemCopyWrapper(696);
-  MemCopyAsm(s->data + offset, data, amount);
-  ++s->count;
-  SetBlockSizeClamped(s,
-                  larger(ClampBlockSizeA(s, GetIndexedBlockAddress(s)), U(s->limit)));
-  return s->count - 1;
+/* CMpSimpleSendHandle's buildPacket (vtable slot 5): copies the next
+ * packetSize bytes of the data (fewer at the end, at most `capacity`) into
+ * `packet`, counts the packet and moves progress up to the next packet's
+ * offset. Returns the index of the packet in the window. */
+extern "C" int BuildSimpleSendPacket(MpSimpleSendHandle *sender, u8 *packet, U capacity) {
+  MpSRHandle *base = &sender->send.base;
+  if (base->packetIndex >= base->windowSize)
+    MpAssertFailed(689);
+  U offset = ClampBlockSizeA(sender, GetMpHandlePacketNumber(sender));
+  U amount = clampAvailable(base->size - offset, U(base->packetSize));
+  amount = smaller(capacity, amount);
+  if (sender->send.field30 < 1)
+    MpAssertFailed(696);
+  MemCopyAsm(sender->data + offset, packet, amount);
+  ++base->packetIndex;
+  SetMpHandleProgress(sender,
+                      larger(ClampBlockSizeA(sender, GetMpHandlePacketNumber(sender)),
+                             U(base->progress)));
+  return base->packetIndex - 1;
 }

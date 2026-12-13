@@ -2,27 +2,25 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartTouchPlayback main_02005ae8_usa_recovered_types
 /* NAMES END */
+#include "wwdiy/system.h"
 typedef unsigned int u32;
 typedef unsigned short u16;
 
-void  StartTouchPlayback(void *a1, int a2, int a3, int a4, int a5, int a6)
+/* Starts playing back `count` recorded touch samples in place of the
+ * touch input, after moving each by (dx, dy). `loop` is stored in
+ * playbackLoop (probably whether it repeats). */
+void StartTouchPlayback(TouchInput *touch, TouchSample *samples, int count, int loop, int dx, int dy)
 {
-  int i; 
-  int v7; 
-  unsigned short v8; 
-  int v9; 
+  int i;
 
-  for ( i = 0; i < a3; ++i )
+  for ( i = 0; i < count; ++i )
   {
-    v7 = 8 * i;
-    v8 = *(u16 *)(a2 + 8 * i);
-    v9 = a2 + 8 * i;
-    *(u16 *)(a2 + v7) = v8 + a5;
-    *(u16 *)(v9 + 2) += a6;
+    samples[i].x += dx;
+    samples[i].y += dy;
   }
-  *((u32 *)a1 + 519) = a2;
-  *((u32 *)a1 + 520) = 0;
-  *((u32 *)a1 + 521) = a3;
-  *((u32 *)a1 + 522) = a4;
-  *((u32 *)a1 + 517) = 1;
+  touch->playback = samples;
+  touch->playbackPosition = 0;
+  touch->playbackLength = count;
+  touch->playbackLoop = loop;
+  touch->playing = 1;
 }

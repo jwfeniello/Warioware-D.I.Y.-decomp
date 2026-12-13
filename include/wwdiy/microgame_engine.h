@@ -333,7 +333,7 @@ MICROGAME_ENGINE_FIELD(DisplayFields, flipX, 0x08);
  * DestructMicrogameDisplay / DeleteMicrogameDisplay. */
 
 /* One object's sprite (0x118 bytes, ConstructDisplaySprite). The first 0xC8 bytes
- * are the widget base (ConstructWidget_0200dc94). */
+ * are the widget base (ConstructDisplayObject). */
 typedef struct DisplaySprite {
     void *vtable;
     unsigned char pad4[0x10 - 0x4];
@@ -438,12 +438,12 @@ typedef struct MicrogameDisplay {
     unsigned char pad10E5[0x10EC - 0x10E5];
     /* 0x10EC the background: a 24 x 16-tile 4-bit canvas (192 x 128) that
      * WriteTileRegionIfLoaded fills from GAME_BACKGROUND. It starts a larger
-     * image object (ConstructMenuWidget, FreeImageBufferB). */
+     * image object (ConstructBitmapData, DestructBitmapData). */
     CanvasSurface background;
     unsigned char pad1114[0x116C - 0x1114];
-    /* 0x116C the BG that shows `background` (InitWidgetArray,
-     * InitPreviewDescriptor(&backgroundLayer, &background, 23, 1),
-     * DrawTileGraphicToLayers in slot 9). */
+    /* 0x116C the BG that shows `background` (InitTileLayer,
+     * SetTileLayer(&backgroundLayer, &background, 23, 1),
+     * MapTileLayerToBg in slot 9). */
     unsigned char backgroundLayer[0xC];
     /* 0x1178 DISPLAY_OBJECT_TILES_SIZE bytes: the art blocks of every frame
      * in OBJ tile order (BuildObjectAnimationTiles), copied to OBJ VRAM at

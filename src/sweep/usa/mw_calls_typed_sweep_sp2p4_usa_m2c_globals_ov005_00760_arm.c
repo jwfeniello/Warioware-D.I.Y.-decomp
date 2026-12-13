@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetupTransferButtonSprite ov005_022017e8_usa_m2c_globals_sweep_sp2p4_natural
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define SetSpriteAnimParams target_020118bc
 /* NAMES END */
 typedef unsigned int u32;
@@ -13,7 +13,7 @@ typedef unsigned char u8;
 #define NULL 0
 
 extern u8 target_02203aac[];
-void AttachChildToVector_02010eb0(void *, void *);
+void AddDisplayChild(void *, void *);
 void SetSpriteAnimParams(void *, s32, s32, s32);
 
 void SetupTransferButtonSprite(void *arg0, s32 arg1, void *arg2, void *arg3) {
@@ -27,6 +27,6 @@ void SetupTransferButtonSprite(void *arg0, s32 arg1, void *arg2, void *arg3) {
     if (arg3 == NULL) {
         return;
     }
-    AttachChildToVector_02010eb0(arg3, arg2);
+    AddDisplayChild(arg3, arg2);
 }
 

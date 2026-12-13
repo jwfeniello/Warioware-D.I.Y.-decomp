@@ -1,12 +1,16 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InvokeAnimEndCallback main_0200e960_usa_callback
+#define NotifyMotionAtStart main_0200e960_usa_callback
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/display.h"
+#include "wwdiy/widget.h"
 struct CallbackReceiver {};
 typedef void (CallbackReceiver::*Callback)(void *);
-extern "C" void InvokeAnimEndCallback(u8 *self) {
-  CallbackReceiver *receiver = *(CallbackReceiver **)(self + 0x58);
-  if (receiver && (*(Callback *)(self + 0xac)) && *(int *)(self + 0x48) &&
-      *(int *)(self + 0x24) <= 0)
-    (receiver->*(*(Callback *)(self + 0xac)))(self);
+
+/* Calls callbackAC when the object has keyframes and its motion is at its
+ * start (time <= 0): what a reverse motion calls on reaching its start. */
+extern "C" void NotifyMotionAtStart(DisplayObject *object) {
+  CallbackReceiver *receiver = (CallbackReceiver *)object->receiver;
+  if (receiver && (*(Callback *)&object->callbackAC) && object->keyframeCount &&
+      WIDGET_MOTION(object)->time <= 0)
+    (receiver->*(*(Callback *)&object->callbackAC))(object);
 }

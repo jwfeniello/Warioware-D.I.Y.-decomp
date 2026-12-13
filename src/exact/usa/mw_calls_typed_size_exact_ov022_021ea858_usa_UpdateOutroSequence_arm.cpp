@@ -4,7 +4,7 @@
 #define gPalettes target_021a0a6c
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadPaletteFromBuffer target_02007b0c
-#define StartWidgetMotionDefault target_0200d75c
+#define PushShownMotionKeyframe target_0200d75c
 #define PlaySoundIfEnabled target_02005b84
 #define gScreens target_020c94f4
 #define gTouchInput target_020c97d8
@@ -12,7 +12,7 @@
 #define GetInputStateByte810 target_020059d8
 #define PlaySoundEffect target_02005ba4
 #define PlaySoundEffectAlt target_02005bb0
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define SetPrimarySceneFrame target_021eb180
 #define SetSecondarySceneFrame target_021eb1f8
 /* NAMES END */
@@ -39,8 +39,8 @@ void PlaySoundIfEnabled(void *, s32);
 s32 GetSpriteShapeSizeIndex(s32);
 void LoadPaletteFromBuffer(void *, void *, s32);
 void SetControlVisibility(void *, s32);
-void UpdateAnimationTimer(void *);
-void StartWidgetMotionDefault(void *, s32, s32, s32, s32, s32);
+void ClearMotion(void *);
+void PushShownMotionKeyframe(void *, s32, s32, s32, s32, s32);
 void SetPrimarySceneFrame(u8 *, s32);
 void SetSecondarySceneFrame(u8 *, s32, s32, s32);
 }
@@ -135,10 +135,10 @@ extern "C" void UpdateOutroSequence(u8 *base, s32 time)
                 SetControlVisibility(base + 0x42d34 + i * 0x170, 1);
             H(0x442ec) = 0;
             H(0x442ee) = 0;
-            UpdateAnimationTimer(P(0x442fc));
-            StartWidgetMotionDefault(P(0x442fc), 0, 0xc, 0xb4, 0x7f, 0);
-            StartWidgetMotionDefault(P(0x442fc), 0x5b, 0xc, 0xb4, 0x7f, 1);
-            StartWidgetMotionDefault(P(0x442fc), 0x69, 0xc, 0x140, 0x7f, 1);
+            ClearMotion(P(0x442fc));
+            PushShownMotionKeyframe(P(0x442fc), 0, 0xc, 0xb4, 0x7f, 0);
+            PushShownMotionKeyframe(P(0x442fc), 0x5b, 0xc, 0xb4, 0x7f, 1);
+            PushShownMotionKeyframe(P(0x442fc), 0x69, 0xc, 0x140, 0x7f, 1);
             B(0x44304) &= ~2;
             SetControlVisibility(P(0x442d8), 1);
             PlaySoundEffectAlt(P(0x43fe8), 0);

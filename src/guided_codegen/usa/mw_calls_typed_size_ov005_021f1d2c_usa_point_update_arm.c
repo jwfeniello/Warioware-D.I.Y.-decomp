@@ -2,7 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowTransferModePrompt_Slot15 ov005_021f1d2c_usa_point_update
 #define gNoCallback target_020bfc00
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 #define SetTransferSlotEnabled target_0220185c
 #define ShowTransferModeIndicator target_0220356c
 #define SetTransferPromptCallback target_021fc004_a2268080218
@@ -20,7 +20,7 @@ typedef struct { u32 word[2]; } Copy2;
 extern M2C_UNK gNoCallback;
 extern M2C_UNK target_02204fa0;
 extern M2C_UNK target_022056f8;
-void RestartControlAnimation(void *, u16);
+void StartMotionDelay(void *, u16);
 void SetTransferSlotEnabled(void *, s32, s32, s32);
 void ShowTransferModeIndicator(void *, s32, s32);
 
@@ -41,7 +41,7 @@ void ShowTransferModePrompt_Slot15(void *arg0) {
             var_r3 = arg0 + 0x38;
         }
         M2C_FIELD(arg0, void **, 0x2684) = var_r3;
-        RestartControlAnimation(arg0 + 0x262C, 8U);
+        StartMotionDelay(arg0 + 0x262C, 8U);
         {
             struct Point { s32 x, y; } point;
             point.x = M2C_FIELD(&target_02204fa0, s32 *, 0x760);

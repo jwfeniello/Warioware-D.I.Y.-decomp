@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AcceptBrand ov004_021e9efc_usa_point_update
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define GetKeyboardResult target_0203b55c
 /* NAMES END */
 #include "wwdiy/company.h"
@@ -21,7 +21,7 @@ typedef signed char s8;
 
 extern s32 gCompanyCallbacks[];
 extern u8 gSaveBrand;
-void ShowControlWithParams(SceneFade *fade, s32 mode, s32 frames, s32 v, s8 w);
+void StartDisplayFade(SceneFade *fade, s32 mode, s32 frames, s32 v, s8 w);
 void GetKeyboardResult(Keyboard *keyboard, u8 *text, s32 v);
 
 /* The keyboard's onConfirm once the brand is typed
@@ -44,7 +44,7 @@ void AcceptBrand(CompanyScene *scene) {
         } while (i < COMPANY_BRAND_SIZE);
     }
     VOLATILE(scene->fade.engines) = BRAND_FADE_C8;
-    ShowControlWithParams(&scene->fade, SCENE_FADE_OUT, COMPANY_FADE_FRAMES, BRAND_FADE_FRAMES, 1);
+    StartDisplayFade(&scene->fade, SCENE_FADE_OUT, COMPANY_FADE_FRAMES, BRAND_FADE_FRAMES, 1);
     {
         struct Point { s32 x, y; } point;
         point.x = VOLATILE(gCompanyCallbacks[COMPANY_CALLBACK_BRAND_DONE * 2]);

@@ -3,7 +3,7 @@
 #define ReleaseSongArrangementResources ov018_021eeb3c_usa_embedded_dispatch
 #define ReleaseTileBuffer target_02008dec
 #define gMessageBank target_021a2760
-#define FreeResourceSlot target_0200c390
+#define FreeMessageBank target_0200c390
 #define FreeHeapLocked target_0200274c
 #define ReleaseImageBuffer target_01ff8364
 #define DestroySceneWidgetResources target_02035ad4
@@ -17,7 +17,7 @@ extern u8 gMessageBank[];
 extern "C" void ReleaseImageBuffer(...);
 extern "C" void FreeHeapLocked(...);
 extern "C" void ReleaseTileBuffer(...);
-extern "C" void FreeResourceSlot(...);
+extern "C" void FreeMessageBank(...);
 extern "C" void DestroySceneWidgetResources(...);
 extern "C" void SetBgLayersVisibility_021f4430(...);
 
@@ -64,7 +64,7 @@ extern "C" void ReleaseSongArrangementResources(ArrangementScene *scene)
     FreeHeapLocked(scene->textureHandle);
     scene->textureHandle = 0;
   }
-  FreeResourceSlot(((void *)gMessageBank), ARRANGE_MESSAGES_A);
-  FreeResourceSlot(((void *)gMessageBank), ARRANGE_MESSAGES_B);
-  FreeResourceSlot(((void *)gMessageBank), ARRANGE_MESSAGES_C);
+  FreeMessageBank(((void *)gMessageBank), ARRANGE_MESSAGES_A);
+  FreeMessageBank(((void *)gMessageBank), ARRANGE_MESSAGES_B);
+  FreeMessageBank(((void *)gMessageBank), ARRANGE_MESSAGES_C);
 }

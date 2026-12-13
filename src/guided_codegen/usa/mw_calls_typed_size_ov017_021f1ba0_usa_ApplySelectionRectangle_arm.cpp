@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ClearGraphicsSelection ov017_021f1ba0_usa_ApplySelectionRectangle
-#define SetSelectionRectBounds target_02013ba0
+#define InitCanvasFilledRectangle target_02013ba0
 #define gMessageBank target_021a2760
 #define gGraphicsEditFrame target_021a2c88
 #define GetCanvasClearColor target_021f5de8
@@ -24,14 +24,14 @@ int GetCanvasClearColor(GraphicsEditor *);
 u8 *GetMessageString(u8 *, int);
 void SaveCanvasUndoSnapshot(GraphicsEditor *),
     CopyCanvasLayerBuffer(GraphicsCanvas *destination, GraphicsCanvas *source),
-    SetSelectionRectBounds(GraphicsCanvas *, int, int, int, int, int),
+    InitCanvasFilledRectangle(GraphicsCanvas *, int, int, int, int, int),
     SetPromptTextImmediate(GraphicsEditor *, u8 *);
 }
 
 /* While a selection is made (tool step 5): puts every frame back as it was
  * before the selection was lifted (framesWithoutSelection), saves an undo snapshot,
  * and starts an animated fill of the selection rectangle with the blank
- * colour (SetSelectionRectBounds sets it up, ApplyCanvasToolStep_LineFill
+ * colour (InitCanvasFilledRectangle sets it up, ApplyCanvasToolStep_LineFill
  * runs it as the scene's per-frame callback). Probably deletes the
  * selection. Turns the selection option buttons on and buttons[6]-[10]
  * off, goes to tool step 7 and shows prompt 0xF0068. */
@@ -41,7 +41,7 @@ extern "C" void ClearGraphicsSelection(GraphicsEditor *editor) {
       CopyCanvasLayerBuffer(&editor->canvas[i][editor->canvasBuffer], &editor->framesWithoutSelection[i]);
     SaveCanvasUndoSnapshot(editor);
     editor->effectRunning = 1;
-    SetSelectionRectBounds(&editor->canvas[gGraphicsEditFrame][editor->canvasBuffer],
+    InitCanvasFilledRectangle(&editor->canvas[gGraphicsEditFrame][editor->canvasBuffer],
                            editor->rectX0, editor->rectY0, editor->rectX1, editor->rectY1,
                            GetCanvasClearColor(editor));
     MemberCallbackRecord cb = target_02202600[CALLBACK_LINE_FILL_STEP];

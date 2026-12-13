@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructShelf main_0203d560_usa_m2c_consensus_sweep_sp2p4_aggregate
-#define ConstructWidgetList_02011758 target_02011758
+#define ConstructSpriteB target_02011758
 #define gNoCallback target_020bfc00
 #define ConstructMenuControlBaseB target_0200feb4
 #define ConstructArrayElements target_020b5f70
@@ -27,7 +27,7 @@ s32 DestructShelfMedia(void *);
 void * InitSoundHandle(void *);
 void * ConstructMenuControlBase(void);
 void * ConstructMenuControlBaseB(void *);
-void * ConstructWidgetList_02011758(void *);
+void * ConstructSpriteB(void *);
 void * ConstructShelfMedia(void *);
 void ConstructArrayElements(void *, s32, s32, void *, void *);
 
@@ -35,14 +35,14 @@ void * ConstructShelf(void *arg0) {
     ConstructMenuControlBase();
     M2C_FIELD(arg0, M2C_UNK **, 0) = &target_020c1d70;
     ConstructArrayElements(arg0 + 0xE8, 0x5B, 0x174, ConstructShelfMedia, DestructShelfMedia);
-    ConstructWidgetList_02011758(arg0 + 0x8524);
-    ConstructWidgetList_02011758(arg0 + 0x8694);
+    ConstructSpriteB(arg0 + 0x8524);
+    ConstructSpriteB(arg0 + 0x8694);
     ConstructMenuControlBaseB(arg0 + 0x8804);
     ConstructMenuControlBaseB(arg0 + 0x88DC);
-    ConstructArrayElements(arg0 + 0x89B4, 8, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructWidgetList_02011758(arg0 + 0x9534);
-    ConstructWidgetList_02011758(arg0 + 0x96A4);
-    ConstructWidgetList_02011758(arg0 + 0x9814);
+    ConstructArrayElements(arg0 + 0x89B4, 8, 0x170, ConstructSpriteB, DestructWidget_02012898);
+    ConstructSpriteB(arg0 + 0x9534);
+    ConstructSpriteB(arg0 + 0x96A4);
+    ConstructSpriteB(arg0 + 0x9814);
     InitSoundHandle(arg0 + 0x99B8);
     M2C_FIELD(arg0, s32 *, 0xD8) = 0;
     M2C_FIELD(arg0, s32 *, 0xDC) = 0;

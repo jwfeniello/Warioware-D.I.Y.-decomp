@@ -4,6 +4,7 @@
 #define HandleTransferPromptChoiceState target_021fe940
 #define PlaySoundEffectAlt target_02005bb0
 #define ReadTransferSelectionAndReply target_021e5a34
+#define gMpMgr target_021a2b34
 #define IsTransferChannelIdle target_021ff5a0
 #define HasTransferChannelResult target_0201dc60
 #define ConfigureTransferPrompt target_021fff34
@@ -16,7 +17,7 @@
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
 extern "C" {
-extern u8 *target_021a2b34;
+extern u8 *gMpMgr;
 extern MemberCallbackRecord target_02204fa0[], gNoCallback;
 int HandleTransferPromptChoiceState(u8 *, int, int, int), IsTransferChannelIdle(u8 *),
     HasTransferChannelResult(u8 *);

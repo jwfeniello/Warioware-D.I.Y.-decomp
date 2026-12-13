@@ -6,7 +6,7 @@
 #define IsNewRuleLocked target_022063dc
 #define CountActiveMicrogameObjects target_020313b4
 #define ClampInt_021e93b8 target_021e93b8
-#define SetWidgetPosition target_0200e560
+#define SetMotionOffset target_0200e560
 #define MoveControlToControl target_0200ef78
 #define PositionObjectSelectionCursor target_021e9ab0
 #define PlaySoundById target_0208e930
@@ -27,7 +27,7 @@ extern "C" u16 *GetTouchHistoryEntry(void *, int);
 extern "C" int _s32_div_f(int, int);
 extern "C" int CountActiveMicrogameObjects(int);
 extern "C" void ClampInt_021e93b8(int *, int, int);
-extern "C" void SetWidgetPosition(void *, int, int);
+extern "C" void SetMotionOffset(void *, int, int);
 extern "C" void MoveControlToControl(void *, void *);
 extern "C" void MoveWidgetToAbsolutePositionAlt(void *, int, int, int, int);
 extern "C" void PositionObjectSelectionCursor(u8 *);
@@ -64,7 +64,7 @@ extern "C" void ov019_021f125c_usa_Function(u8 *self, u8 *p) {
                   ((n + 15) / 2 - 1) * 11 + 0x3b - base);
   int xv = x;
   int yv = _s32_div_f(-xv * 5, 11);
-  SetWidgetPosition(ENTRY(self, CUR(self)), (s16)xv, (s16)yv);
+  SetMotionOffset(ENTRY(self, CUR(self)), (s16)xv, (s16)yv);
   MoveControlToControl(self + 0x22db8, ENTRY(self, CUR(self)));
 
   s8 *order = ORDER(self);

@@ -1,44 +1,42 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CopyGraphicsDataToVram main_02008f1c_usa_calls
+#define CopyTilemapCells main_02008f1c_usa_calls
 #define CopyHalfwords target_020954f0_a3
 #define Copy32 target_02095540_a3
 #define MemCopy32 target_020955c4_a3
 #define MemCopyAsm target_020956d8_a3
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
+#include "wwdiy/widget.h"
 
-extern void CopyHalfwords(s32, M2C_UNK *, s32);
-extern void Copy32(s32 *, M2C_UNK *, s32);
-extern void MemCopy32(u32 *, s32, u32);
-extern void MemCopyAsm(void *, u32, u32);
+extern void CopyHalfwords(int source, int *destination, int size);
+extern void Copy32(int *source, int *destination, int size);
+extern void MemCopy32(unsigned int *source, int destination, unsigned int size);
+extern void MemCopyAsm(void *source, unsigned int destination, unsigned int size);
 
-void CopyGraphicsDataToVram(void *arg0, s32 arg1, void *arg2, s32 arg3, u32 arg4) {
-    s32 temp_r1;
-    s32 temp_r1_2;
+/* Copies `size` bytes from source + sourceOffset into the map's cells at
+ * byte `offset` (the cell buffer in main memory, not VRAM), with the
+ * widest copy the size allows. A size that is a multiple of 32 is copied
+ * twice: the first branch has no return. The later copies read
+ * map->cells again instead of using `cells`, as the retail code does. */
+void CopyTilemapCells(Tilemap *map, int offset, void *source, int sourceOffset,
+                            unsigned int size) {
+    int cells;
 
-    if ((arg2 != NULL) && (arg4 != 0)) {
-        temp_r1 = M2C_FIELD(arg0, s32 *, 4);
-        if (temp_r1 != 0) {
-            if (!(arg4 & 0x1F)) {
-                MemCopy32((u32 *)((int)arg2 + arg3), temp_r1 + arg1, arg4);
+    if ((source != 0) && (size != 0)) {
+        cells = (int) map->cells;
+        if (cells != 0) {
+            if (!(size & 0x1F)) {
+                MemCopy32((unsigned int *)((int)source + sourceOffset), cells + offset, size);
             }
-            if (!(arg4 & 3)) {
-                Copy32((int *)((int)arg2 + arg3), (int *)(*(int *)((int)arg0 + 4) + arg1), arg4);
+            if (!(size & 3)) {
+                Copy32((int *)((int)source + sourceOffset), (int *)((int)map->cells + offset), size);
                 return;
             }
-            temp_r1_2 = M2C_FIELD(arg0, s32 *, 4);
-            if (!(arg4 & 1)) {
-                CopyHalfwords((int)arg2 + arg3, (int *)(*(int *)((int)arg0 + 4) + arg1), arg4);
+            if (!(size & 1)) {
+                CopyHalfwords((int)source + sourceOffset, (int *)((int)map->cells + offset), size);
                 return;
             }
-            MemCopyAsm((void *)((int)arg2 + arg3), *(int *)((int)arg0 + 4) + arg1, arg4);
+            MemCopyAsm((void *)((int)source + sourceOffset), (int)map->cells + offset, size);
         }
     }
 }
-

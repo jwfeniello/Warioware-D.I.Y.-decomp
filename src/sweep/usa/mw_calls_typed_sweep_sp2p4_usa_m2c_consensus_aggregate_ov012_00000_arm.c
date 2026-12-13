@@ -5,7 +5,7 @@
 #define gNoCallback target_020bfc00
 #define StartLengthPreview target_021e2da4
 #define CopyTilemap target_02008fe0
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -21,7 +21,7 @@ extern s32 gMakerTab;
 extern s32 gMakerItemIcon;
 extern u8 gMakerImporting;
 void CopyTilemap(void *, s32, s32, void *);
-void ShowControlWithParams(void *, s32, s32, s32, u8);
+void StartDisplayFade(void *, s32, s32, s32, u8);
 void target_021e00d8(void *);
 void StartLengthPreview(void *);
 
@@ -43,7 +43,7 @@ void StartMicrogameMaker(MicrogameMaker *scene) {
         gMakerInfoItem = 0;
     }
     target_021e00d8(scene);
-    ShowControlWithParams(&scene->fade, 1, 0x10, 1, 1U);
+    StartDisplayFade(&scene->fade, 1, 0x10, 1, 1U);
     scene->fade.done = gNoCallback;
 }
 

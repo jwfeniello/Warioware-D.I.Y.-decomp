@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ToggleSaveBlockBank main_0202c408_usa_TogglePreviewSlot
-#define WriteCartridgeBackupData target_02006f38
+#define ClearBackupData target_02006f38
 /* NAMES END */
 #include "wwdiy/save.h"
 
@@ -8,7 +8,7 @@
 extern "C" {
 extern u8 gBackupDevice[];
 // Fills `size` bytes at `offset` with zeros, one 0x800-byte sector at a time.
-void WriteCartridgeBackupData(void *device, int offset, int size);
+void ClearBackupData(void *device, int offset, int size);
 }
 
 // Double-buffered blocks: block i, bank b is at 0x20000 + (i * 2 + b) * 0x10000.
@@ -24,6 +24,6 @@ extern "C" void ToggleSaveBlockBank(SaveManager *manager, int block) {
   // compiles differently.
   ((SaveRecord *)((u8 *)manager + block))->blockBank[0] = bank;
   manager->dirty = 1;
-  WriteCartridgeBackupData(gBackupDevice, ((block * 2 + bank) << 16) + SAVE_BANKED_BLOCKS,
+  ClearBackupData(gBackupDevice, ((block * 2 + bank) << 16) + SAVE_BANKED_BLOCKS,
                            SAVE_BANK_SIZE);
 }

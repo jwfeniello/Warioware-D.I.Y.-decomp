@@ -11,23 +11,28 @@
 #define DestructAndReturnSelf_020a8cb0 target_020a8cb0
 #define MemCopyBytes target_020a8c44
 /* NAMES END */
+#include "wwdiy/system.h"
 typedef unsigned U;
 struct Tree;
+/* An object that can be attached to a tree's child list. */
 struct Child {
   virtual void f0();
   virtual void f1();
-  virtual void attached();
+  virtual void attached();         /* slot 2: called once it is in the list */
   Tree *gap;
-  Tree *parent;
+  Tree *parent;                    /* 0x08 */
 };
-struct Vec {
+struct Vec {                       /* PointerVector (wwdiy/system.h) of Child */
   Child **data;
   U size, cap;
 };
 struct Tree {
   char gap[4];
-  Vec children;
+  Vec children;                    /* 0x04 */
 };
+/* The new storage while the vector grows (MSL's __split_buffer): the
+ * allocation, the used count, its capacity, the allocator and the index
+ * where the used part starts. */
 struct Temp {
   Child **data;
   U size, cap;
@@ -42,13 +47,20 @@ void InitVectorNode_02001e58(Temp *), SwapWords_02001c0c(U *, U *),
     SwapWords_02001c20(Child ***, Child ***), Printf(char *),
     AbortProgram(), DestructAndReturnSelf_020a8cb0(void *, int, U),
     MemCopyBytes(void *, void *, U);
-extern char target_020bfd68[];
+extern char target_020bfd68[];     /* the vector length error message */
 }
 
+/* Appends `child` to the tree's child list (std::vector push_back: when
+ * the list is full, new storage of the size GetPointerVectorCapacity picks
+ * is allocated, the new element and then the old ones are placed in it,
+ * and the storages are swapped), sets the child's parent and calls its
+ * slot 2. Returns the child.
+ * The one-byte MemClear calls on `tag` are left by inlined library helper
+ * objects and are kept as the retail code has them. */
 extern "C" Child *
 AttachChildToVector_0200189c(Tree *tree, Child *volatile child, ...) {
   char tag[7];
-  Temp tmp;
+  Temp grown;
   Vec &v = tree->children;
   MemClear(&tag[0], 1);
   if (v.size < v.cap) {
@@ -58,40 +70,40 @@ AttachChildToVector_0200189c(Tree *tree, Child *volatile child, ...) {
     MemClear(&tag[1], 1);
     MemClear(&tag[6], 1);
     GetPointerVectorCapacity(&v, 1);
-    tmp.data = 0;
-    tmp.size = 0;
-    tmp.cap = 0;
-    tmp.allocator = &v.cap;
-    tmp.start = 0;
+    grown.data = 0;
+    grown.size = 0;
+    grown.cap = 0;
+    grown.allocator = &v.cap;
+    grown.start = 0;
     U cap = GetPointerVectorCapacity(&v, v.size + 1 - v.cap);
     MemClear(&tag[2], 1);
-    if (cap > 0x3fffffff) {
+    if (cap > POINTER_VECTOR_MAX) {
       Printf(target_020bfd68);
       AbortProgram();
     }
-    tmp.data = AllocPointerArrayOrPanic(tmp.allocator, cap, 0);
-    tmp.cap = cap;
-    tmp.start = v.size;
+    grown.data = AllocPointerArrayOrPanic(grown.allocator, cap, 0);
+    grown.cap = cap;
+    grown.start = v.size;
     MemClear(&tag[3], 1);
-    (tmp.data + tmp.start)[tmp.size] = child;
-    ++tmp.size;
+    (grown.data + grown.start)[grown.size] = child;
+    ++grown.size;
     Child **begin = v.data;
     Child **end = begin + v.size;
     MemClear(&tag[4], 1);
     int count = ((char *)end - (char *)begin) / 4;
-    tmp.start -= count;
-    MemCopyBytes(tmp.data + tmp.start, begin, count * 4);
+    grown.start -= count;
+    MemCopyBytes(grown.data + grown.start, begin, count * 4);
     DestructAndReturnSelf_020a8cb0(begin, 0, count * 4);
-    tmp.size += count;
+    grown.size += count;
     MemClear(&tag[5], 1);
     v.size = 0;
-    SwapWords_02001c0c(&v.cap, &tmp.cap);
-    SwapWords_02001c20(&v.data, &tmp.data);
-    SwapWords_02001c0c(&v.size, &tmp.size);
-    InitVectorNode_02001e58(&tmp);
+    SwapWords_02001c0c(&v.cap, &grown.cap);
+    SwapWords_02001c20(&v.data, &grown.data);
+    SwapWords_02001c0c(&v.size, &grown.size);
+    InitVectorNode_02001e58(&grown);
   }
-  Child *finalChild = child;
-  finalChild->parent = tree;
-  finalChild->attached();
+  Child *added = child;
+  added->parent = tree;
+  added->attached();
   return child;
 }

@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartPlaySession ov020_021e32fc_usa_SetupSceneObjects
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define SetSpriteAnimParams target_020118bc
 #define SetControlVisibility target_0200ea20
 #define LoadPaletteResourceAt target_02007a24
@@ -13,7 +13,7 @@
 #define StartPlayRound target_021e3cc0
 #define QueueCanvasToVram target_01ff87cc
 #define CopyBufferRange target_01ff87e8
-#define SetWidgetSpritePriority target_0200a90c
+#define UpdateSpriteImageMatrix target_0200a90c
 #define SetWidgetListVisibility target_020116a4
 #define SelectNextRoundEntry target_021e4e28
 #define SetSceneTimerFields target_021e089c
@@ -48,10 +48,10 @@ void SetSceneLayerParams(BgLayer *, int, int);
 void FillTilemapRange(BgLayer *, int);
 void SetupBgWithResource(BgLayer *, int, unsigned char *, int, int);
 void LoadObjPaletteSlot(int, int);
-int AttachChildToVector_02010eb0(PlayList *list, void *child);
+int AddDisplayChild(PlayList *list, void *child);
 void SetSpriteAnimParams(void *widget, int palette, int characters, int);
 void SetSpriteAnimationIndex(unsigned char *image, int animation);
-void SetWidgetSpritePriority(unsigned char *image);
+void UpdateSpriteImageMatrix(unsigned char *image);
 void SetControlVisibility(void *, int);
 void SetWidgetListVisibility(PlayList *, int);
 void AttachSpriteWidgetToVector(PlayList *list, PlayWidget *widgets, unsigned char *infos, int count,
@@ -156,11 +156,11 @@ extern "C" void StartPlaySession(MicrogamePlay *play) {
     ((PlayListClass *)&play->list262C)->reset();
     play->stepList.receiver = PLAY_CONTROL(play);
     for (int i = PLAY_DISPLAY_OBJECT_COUNT - 1; i >= 0; i--)
-        AttachChildToVector_02010eb0(&play->stepList,
+        AddDisplayChild(&play->stepList,
                                      play->display + PLAY_DISPLAY_OBJECTS + i * PLAY_DISPLAY_OBJECT_SIZE);
-    AttachChildToVector_02010eb0(&play->stepList, &play->widget27DC);
-    AttachChildToVector_02010eb0(&play->stepList, &play->countdown);
-    AttachChildToVector_02010eb0(&play->stepList, &play->commandText);
+    AddDisplayChild(&play->stepList, &play->widget27DC);
+    AddDisplayChild(&play->stepList, &play->countdown);
+    AddDisplayChild(&play->stepList, &play->commandText);
 
     SetSpriteAnimParams(&play->widget27DC, play->sprites[PLAY_SPRITES_SCENE].palette,
                         play->sprites[PLAY_SPRITES_SCENE].characters, SPRITE_PARAM);
@@ -183,7 +183,7 @@ extern "C" void StartPlaySession(MicrogamePlay *play) {
                         play->sprites[PLAY_SPRITES_TEXT].characters, TEXT_SPRITE_PARAM);
     SetSpriteAnimationIndex(play->commandText.image, COMMAND_TEXT_ANIMATION);
     play->commandText.scaled = 1;
-    SetWidgetSpritePriority(play->commandText.image);
+    UpdateSpriteImageMatrix(play->commandText.image);
     play->commandText.attributes =
         (unsigned short)((play->commandText.attributes & ~PLAY_WIDGET_PALETTE_MASK) | PLAY_WIDGET_PALETTE);
     play->commandText.x = 0x80;
@@ -200,7 +200,7 @@ extern "C" void StartPlaySession(MicrogamePlay *play) {
         SET_PALETTE(&play->widgets2D04[i]);
         play->widgets2D04[i].id = (unsigned char)i;
         play->widgets2D04[i].receiver = PLAY_CONTROL(play);
-        AttachChildToVector_02010eb0(&play->list2C2C, &play->widgets2D04[i]);
+        AddDisplayChild(&play->list2C2C, &play->widgets2D04[i]);
     }
     play->list2C2C.receiver = PLAY_CONTROL(play);
     SetWidgetListVisibility(&play->list2C2C, 0);
@@ -245,37 +245,37 @@ extern "C" void StartPlaySession(MicrogamePlay *play) {
     play->labels[PLAY_LABEL_SCORE_HEADING].highlighted = 1;
     play->labels[PLAY_LABEL_SCORE_HEADING].x = 0x80;
     play->labels[PLAY_LABEL_SCORE_HEADING].y = 0x38;
-    AttachChildToVector_02010eb0(&play->scorePanel, &play->labels[PLAY_LABEL_SCORE_HEADING]);
+    AddDisplayChild(&play->scorePanel, &play->labels[PLAY_LABEL_SCORE_HEADING]);
     play->labels[PLAY_LABEL_7].x = 0x8f;
     play->labels[PLAY_LABEL_7].y = 0x6e;
     play->labels[PLAY_LABEL_7].highlighted = 1;
-    AttachChildToVector_02010eb0(&play->scorePanel, &play->labels[PLAY_LABEL_7]);
+    AddDisplayChild(&play->scorePanel, &play->labels[PLAY_LABEL_7]);
     play->labels[PLAY_LABEL_SCORE].x = 0x90;
     play->labels[PLAY_LABEL_SCORE].y = 0x6f;
     play->labels[PLAY_LABEL_SCORE].highlighted = 1;
-    AttachChildToVector_02010eb0(&play->scorePanel, &play->labels[PLAY_LABEL_SCORE]);
+    AddDisplayChild(&play->scorePanel, &play->labels[PLAY_LABEL_SCORE]);
     play->labels[PLAY_LABEL_BEST_HEADING].highlighted = 1;
     play->labels[PLAY_LABEL_BEST_HEADING].x = 0x80;
     play->labels[PLAY_LABEL_BEST_HEADING].y = 0x1e;
-    AttachChildToVector_02010eb0(&play->scorePanel, &play->labels[PLAY_LABEL_BEST_HEADING]);
+    AddDisplayChild(&play->scorePanel, &play->labels[PLAY_LABEL_BEST_HEADING]);
     play->labels[PLAY_LABEL_RANK_1].x = 0x80;
     play->labels[PLAY_LABEL_RANK_1].y = 0x50;
-    AttachChildToVector_02010eb0(&play->scorePanel, &play->labels[PLAY_LABEL_RANK_1]);
+    AddDisplayChild(&play->scorePanel, &play->labels[PLAY_LABEL_RANK_1]);
     play->labels[PLAY_LABEL_RANK_2].x = 0x80;
     play->labels[PLAY_LABEL_RANK_2].y = 0x6e;
-    AttachChildToVector_02010eb0(&play->scorePanel, &play->labels[PLAY_LABEL_RANK_2]);
+    AddDisplayChild(&play->scorePanel, &play->labels[PLAY_LABEL_RANK_2]);
     play->labels[PLAY_LABEL_RANK_3].x = 0x80;
     play->labels[PLAY_LABEL_RANK_3].y = 0x8c;
-    AttachChildToVector_02010eb0(&play->scorePanel, &play->labels[PLAY_LABEL_RANK_3]);
+    AddDisplayChild(&play->scorePanel, &play->labels[PLAY_LABEL_RANK_3]);
     play->labels[PLAY_LABEL_BEST_1].x = 0x94;
     play->labels[PLAY_LABEL_BEST_1].y = 0x51;
-    AttachChildToVector_02010eb0(&play->scorePanel, &play->labels[PLAY_LABEL_BEST_1]);
+    AddDisplayChild(&play->scorePanel, &play->labels[PLAY_LABEL_BEST_1]);
     play->labels[PLAY_LABEL_BEST_2].x = 0x94;
     play->labels[PLAY_LABEL_BEST_2].y = 0x6f;
-    AttachChildToVector_02010eb0(&play->scorePanel, &play->labels[PLAY_LABEL_BEST_2]);
+    AddDisplayChild(&play->scorePanel, &play->labels[PLAY_LABEL_BEST_2]);
     play->labels[PLAY_LABEL_BEST_3].x = 0x94;
     play->labels[PLAY_LABEL_BEST_3].y = 0x8d;
-    AttachChildToVector_02010eb0(&play->scorePanel, &play->labels[PLAY_LABEL_BEST_3]);
+    AddDisplayChild(&play->scorePanel, &play->labels[PLAY_LABEL_BEST_3]);
 
     play->fade.receiver = PLAY_CONTROL(play);
     play->fade.flag21 = 1;

@@ -1,6 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateFactoryScene ov006_021deaa4_usa_embedded_dispatch
+#define gLid target_021a2b3c
 #define UpdateMessageWindow target_020437b0
 #define UpdateMicPitchLevel target_02018410
 /* NAMES END */
@@ -9,7 +10,7 @@ typedef unsigned char u8;
 
 /* data_021a2b3c: probably input state; bit 1 of byte 5 restarts the
  * microphone test's settle time. */
-extern "C" u8 target_021a2b3c[];
+extern "C" u8 gLid[];
 extern "C" u8 UpdateMessageWindow(void *);
 extern "C" void UpdateMicPitchLevel(FactoryMicInput *);
 
@@ -26,7 +27,7 @@ struct SceneControlMethods {
  * word at +0x1C of the object whose offset vtable[-3] holds) and reads the
  * microphone. */
 extern "C" void UpdateFactoryScene(FactoryScene *scene) {
-  if (((unsigned)(target_021a2b3c[5] << 0x1E) >> 0x1F) != 0) {
+  if (((unsigned)(gLid[5] << 0x1E) >> 0x1F) != 0) {
     scene->micFrames = 0;
   }
   scene->micFrames = scene->micFrames + 1;

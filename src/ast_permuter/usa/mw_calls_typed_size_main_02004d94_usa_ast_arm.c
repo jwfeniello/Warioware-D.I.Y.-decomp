@@ -5,6 +5,7 @@
 #define DmaFillHalfwords16 target_02095468
 #define MI_StopDma target_0209528c
 /* NAMES END */
+#include "wwdiy/system.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
@@ -13,31 +14,30 @@ extern u32 DmaFillWords32(u32, s32, s32, u32);
 extern u32 DmaFillHalfwords16(u32, s32, s32, u32);
 extern void MI_StopDma(u32);
 
-void RunPendingDmaFill(void *arg0)
+#define FILL_DMA_CHANNEL 0
+
+/* Stops DMA channel 0 and, if a fill is pending in the display settings,
+ * starts it on that channel in 16-bit or 32-bit units. The pending flag
+ * is not cleared here. The loads keep the order of the matched source. */
+void RunPendingDmaFill(DisplaySettings *settings)
 {
-  u8 value0;
-  u8 value1;
-  u32 value2;
-  u32 value3;
-  u32 value4;
-  u32 value6;
-  MI_StopDma(0);
-  value0 = *((u8 *) (((u32) arg0) + 0x258));
-  if (value0 == 0)
+  u8 pending;
+  u8 halfwords;
+  u32 size;
+  MI_StopDma(FILL_DMA_CHANNEL);
+  pending = settings->fill.pending;
+  if (pending == 0)
   {
     return;
   }
-  value1 = *((u8 *) (((u32) arg0) + 0x259));
-  ;
-  ;
-  if (value1 != 0)
+  halfwords = settings->fill.halfwords;
+  if (halfwords != 0)
   {
-    value4 = *((u32 *) (((u32) arg0) + 0x264));
-    DmaFillHalfwords16(0, *((u32 *) (((u32) arg0) + 0x25c)), *((u32 *) (((u32) arg0) + 0x260)), value4);
+    size = settings->fill.size;
+    DmaFillHalfwords16(FILL_DMA_CHANNEL, (u32) settings->fill.dest, settings->fill.value, size);
     return;
   }
-  value6 = *((u32 *) (((u32) arg0) + 0x264));
-  DmaFillWords32(0, *((u32 *) (((u32) arg0) + 0x25c)), *((u32 *) (((u32) arg0) + 0x260)), value6);
+  size = settings->fill.size;
+  DmaFillWords32(FILL_DMA_CHANNEL, (u32) settings->fill.dest, settings->fill.value, size);
   return;
 }
-

@@ -3,7 +3,7 @@
 #define StartEditorSpriteAnimation ov019_022035dc_usa_m2c_stackargs_objects_sweep_sp2p4_args
 #define GetEditorToolbarOffset target_02203634
 #define gNoCallback target_020bfc00
-#define SetAnimationCallback target_0200ee5c
+#define PlayMotionWithCallback target_0200ee5c
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 /* NAMES END */
 typedef unsigned int u32;
@@ -14,7 +14,7 @@ typedef unsigned char u8;
 
 extern EditorCallback gNoCallback;   /* the empty callback */
 s16 GetEditorToolbarOffset();
-void SetAnimationCallback();
+void PlayMotionWithCallback();
 void MoveWidgetToAbsolutePositionAlt();
 
 /* Slides objectInfoPanel off the right edge (x 256, at the y given by
@@ -25,6 +25,6 @@ s32 StartEditorSpriteAnimation(MicrogameEditor *editor) {
 
     y = GetEditorToolbarOffset(editor);
     MoveWidgetToAbsolutePositionAlt(&editor->objectInfoPanel, 256, (s32) y, 8, 4);
-    SetAnimationCallback(&editor->objectInfoPanel, 0, gNoCallback);
+    PlayMotionWithCallback(&editor->objectInfoPanel, 0, gNoCallback);
     return 1;
 }

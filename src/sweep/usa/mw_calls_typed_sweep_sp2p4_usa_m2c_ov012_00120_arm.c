@@ -8,7 +8,7 @@
 #define MoveControlToControl target_0200ef78
 #define MoveSpriteToObjectPos target_0200f144
 #define SetEntryAnimation target_02011960
-#define ResetScrollState target_02017330
+#define RestartHelpText target_02017330
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -22,7 +22,7 @@ typedef s32 M2C_UNK;
  MoveControlToControl();
  MoveSpriteToObjectPos();
  SetEntryAnimation();
- ResetScrollState();
+ RestartHelpText();
 extern M2C_UNK gMessageBank;
 extern s32 gMakerInfoItem;
 extern s32 gMakerAssemblyItem;
@@ -78,6 +78,6 @@ void UpdateMakerHelpText(MicrogameMaker *scene) {
         MAKER_HELP_BAR(scene)->text = (const char *)GetMessageString(&gMessageBank, gMakerInfoItem + MAKER_MSG_HELP_TEXT + 7);
         break;
     }
-    ResetScrollState(MAKER_HELP_BAR(scene));
+    RestartHelpText(MAKER_HELP_BAR(scene));
     MAKER_HELP_BAR(scene)->changed = 1;
 }

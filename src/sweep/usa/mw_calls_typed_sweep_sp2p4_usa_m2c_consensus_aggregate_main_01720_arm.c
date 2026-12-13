@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructKeyboard main_0203a888_usa_m2c_consensus_sweep_sp2p4_aggregate
-#define ConstructWidgetList_02011758 target_02011758
+#define ConstructSpriteB target_02011758
 #define ConstructArrayElements target_020b5f70
 #define DestructWidget_02012898 target_02012898
 #define gNoCallback target_020bfc00
@@ -27,7 +27,7 @@ s32 DestructWidget_02012898(void *);
 void * DestructImageBuffer(void *);
 void * InitSoundHandle(void *);
 void * ConstructMenuControlBase(void);
-void * ConstructWidgetList_02011758(void *);
+void * ConstructSpriteB(void *);
 void ConstructImageBuffer(void *);
 void SetControlVisibility(void *, s32);
 void ClearKeyboardText(void *);
@@ -40,17 +40,17 @@ void * ConstructKeyboard(void *arg0) {
     ConstructImageBuffer(arg0 + 0x110);
     ConstructArrayElements(arg0 + 0x138, 0x24, 0x28, ConstructImageBuffer, DestructImageBuffer);
     InitSoundHandle(arg0 + 0x6D8);
-    ConstructArrayElements(arg0 + 0x6E0, 0x41, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructArrayElements(arg0 + 0x6450, 3, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructArrayElements(arg0 + 0x68A0, 0xA, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructWidgetList_02011758(arg0 + 0x7700);
-    ConstructArrayElements(arg0 + 0x7870, 0x24, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructWidgetList_02011758(arg0 + 0xAC30);
-    ConstructWidgetList_02011758(arg0 + 0xADA0);
-    ConstructWidgetList_02011758(arg0 + 0xAF10);
-    ConstructWidgetList_02011758(arg0 + 0xB080);
-    ConstructWidgetList_02011758(arg0 + 0xB1F0);
-    ConstructWidgetList_02011758(arg0 + 0xB360);
+    ConstructArrayElements(arg0 + 0x6E0, 0x41, 0x170, ConstructSpriteB, DestructWidget_02012898);
+    ConstructArrayElements(arg0 + 0x6450, 3, 0x170, ConstructSpriteB, DestructWidget_02012898);
+    ConstructArrayElements(arg0 + 0x68A0, 0xA, 0x170, ConstructSpriteB, DestructWidget_02012898);
+    ConstructSpriteB(arg0 + 0x7700);
+    ConstructArrayElements(arg0 + 0x7870, 0x24, 0x170, ConstructSpriteB, DestructWidget_02012898);
+    ConstructSpriteB(arg0 + 0xAC30);
+    ConstructSpriteB(arg0 + 0xADA0);
+    ConstructSpriteB(arg0 + 0xAF10);
+    ConstructSpriteB(arg0 + 0xB080);
+    ConstructSpriteB(arg0 + 0xB1F0);
+    ConstructSpriteB(arg0 + 0xB360);
     M2C_FIELD(arg0, s32 *, 0xD8) = 0;
     M2C_FIELD(arg0, s32 *, 0xDC) = 0;
     M2C_FIELD(arg0, s32 *, 0xE0) = 0;

@@ -1,27 +1,35 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define LookupMappedPair main_02023050_usa_LookupMappedPair
+#define LookupLevelMoveStart main_02023050_usa_LookupMappedPair
+#define gTransferLevelMoves target_020b7a3c
 #define gNoCallback target_020bfc00
 /* NAMES END */
-struct Pair {
-  int first, second;
+#include "wwdiy/transfer_worker.h"
+
+#define LEVEL_MOVE_COUNT 4
+
+/* One allowed move between neighbouring levels and the routine that
+ * starts it. */
+struct LevelMove {
+  int from, to;
+  TransferCallback start;
 };
-struct MapEntry {
-  int x, y;
-  Pair value;
-};
-struct Map {
-  MapEntry entries[4];
+/* 0x020b7a3c: 0->1 0x02023db0, 1->0 0x02023f70, 1->2 0x02024048,
+ * 2->1 0x02024468. */
+struct LevelMoves {
+  LevelMove entries[LEVEL_MOVE_COUNT];
 };
 extern "C" {
-extern Map target_020b7a3c;
-extern Pair gNoCallback;
+extern LevelMoves gTransferLevelMoves;
+extern TransferCallback gNoCallback;
 }
 
-extern "C" Pair LookupMappedPair(void *, int x, int y) {
-  Map map = target_020b7a3c;
-  for (unsigned i = 0; i < 4; ++i) {
-    if (x == map.entries[i].x && y == map.entries[i].y) {
-      return map.entries[i].value;
+/* The routine that starts the move from level `from` to level `to`, or
+ * the empty callback when the two are not neighbours. */
+extern "C" TransferCallback LookupLevelMoveStart(TransferWorker *, int from, int to) {
+  LevelMoves moves = gTransferLevelMoves;
+  for (unsigned i = 0; i < LEVEL_MOVE_COUNT; ++i) {
+    if (from == moves.entries[i].from && to == moves.entries[i].to) {
+      return moves.entries[i].start;
     }
   }
   return gNoCallback;

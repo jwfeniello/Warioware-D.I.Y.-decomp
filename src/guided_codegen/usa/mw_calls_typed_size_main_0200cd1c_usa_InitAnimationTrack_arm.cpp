@@ -1,41 +1,32 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitAnimationTrack main_0200cd1c_usa_InitAnimationTrack
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 /* NAMES END */
-typedef unsigned char u8;
-struct Flags {
-  u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, rest : 2;
-};
-struct Tween {
-  int x, y;
-  Flags flags;
-  u8 pad;
-  short frame;
-  int rate;
-  short track, field12, field14, field16, field18, field1a;
-  Flags extra;
-};
-extern "C" void UpdateAnimationTimer(Tween *);
+#include "wwdiy/widget.h"
+extern "C" void ClearMotion(WidgetMotion *);
 
-extern "C" void InitAnimationTrack(Tween *t) {
-  t->x = 0;
-  t->y = 0;
-  t->flags.a = 0;
-  t->flags.b = 0;
-  t->flags.c = 0;
-  t->frame = 0;
-  t->rate = 0x1000;
-  t->track = -2;
-  t->field12 = 0;
-  t->field14 = 0;
-  t->field16 = 0;
-  t->extra.a = 1;
-  t->extra.b = 0;
-  t->extra.c = 0;
-  t->field18 = 0;
-  t->field1a = -1;
-  t->extra.d = 0;
-  t->extra.e = 0;
-  t->extra.f = 0;
-  UpdateAnimationTimer(t);
+/* Sets a motion to its defaults: playing forwards at normal speed, no
+ * offset, shown, then empties it (ClearMotion resets the time and
+ * clears the keyframes). */
+extern "C" void InitAnimationTrack(WidgetMotion *motion) {
+  motion->time = 0;
+  motion->keyframeTime = 0;
+  motion->control.reverse = 0;
+  motion->control.loop = 0;
+  motion->control.paused = 0;
+  motion->loopStart = 0;
+  motion->speed = 0x1000;
+  motion->keyframe = MOTION_NOT_STARTED;
+  motion->animation = 0;
+  motion->x = 0;
+  motion->y = 0;
+  motion->state.shown = 1;
+  motion->state.locked = 0;
+  motion->state.playOnce = 0;
+  motion->events = 0;
+  motion->sound = -1;
+  motion->state.atStart = 0;
+  motion->state.atEnd = 0;
+  motion->state.looped = 0;
+  ClearMotion(motion);
 }

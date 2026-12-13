@@ -1,18 +1,19 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FadeOutRecordHome ov013_021e13d8_usa_point_update
+#define gSound target_020ca010
 #define ResetMenuSoundState target_02005f8c
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 /* NAMES END */
 #include "wwdiy/record_home.h"
 
 typedef int s32;
 
-extern unsigned char target_020ca010[];  /* probably the menu music player */
+extern unsigned char gSound[];  /* probably the menu music player */
 extern unsigned char target_0219f010[];
 extern SceneCallback gRecordHomeHandlers[];
 void ResetMenuSoundState(void *, s32);
-void ShowControlWithParams(void *, s32, s32, s32, unsigned char);
+void StartDisplayFade(void *, s32, s32, s32, unsigned char);
 
 /* The scene mode below this screen that keeps the menu music playing. */
 #define MUSIC_KEEPING_MODE 3
@@ -27,7 +28,7 @@ void FadeOutRecordHome(RecordHome *home) {
     s32 top;
     s32 below;
 
-    ShowControlWithParams(&home->fade, RECORD_HOME_FADE_OUT, RECORD_HOME_FADE_FRAMES, 1, 1);
+    StartDisplayFade(&home->fade, RECORD_HOME_FADE_OUT, RECORD_HOME_FADE_FRAMES, 1, 1);
     {
         struct Point { s32 x, y; } point;
         point.x = gRecordHomeHandlers[HOME_HANDLER_LEAVE].function;
@@ -42,7 +43,7 @@ void FadeOutRecordHome(RecordHome *home) {
         below = -1;
     }
     if (below != MUSIC_KEEPING_MODE) {
-        ResetMenuSoundState(target_020ca010, HOME_MUSIC_FADE_FRAMES);
+        ResetMenuSoundState(gSound, HOME_MUSIC_FADE_FRAMES);
     }
     ((volatile unsigned char *)target_0219f010)[HOME_SYSTEM_BUSY] = 0;
 }

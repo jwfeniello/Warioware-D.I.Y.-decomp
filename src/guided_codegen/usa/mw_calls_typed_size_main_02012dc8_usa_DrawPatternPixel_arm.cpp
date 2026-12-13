@@ -2,28 +2,25 @@
 #define DrawPatternPixel main_02012dc8_usa_DrawPatternPixel
 #define SetCanvasPixel target_01ff89bc
 /* NAMES END */
-typedef unsigned char u8;
-struct Brush {
-  u8 *mask;
-  u8 *pixels;
-  unsigned short width, height;
-};
-struct Canvas {
-  char pad[24];
-  unsigned x, other, y, more;
-  Brush *brush;
-};
-extern "C" void SetCanvasPixel(Canvas *, int, int, int);
+#include "wwdiy/canvas.h"
 
-extern "C" void DrawPatternPixel(Canvas *c, int x, int y) {
-  Brush *p = c->brush;
-  if (!p || !c->brush->pixels)
+extern "C" void SetCanvasPixel(CanvasBitmap *, int x, int y, int color);
+
+/* Draws one pixel of the brush's pattern at (x, y): the pattern colour at
+ * that point of the repeating pattern, unless it is 0. Does nothing without
+ * a brush or pattern. */
+extern "C" void DrawPatternPixel(CanvasBitmap *canvas, int x, int y) {
+  const CanvasBrush *brush = canvas->brush;
+  if (!brush || !canvas->brush->pattern)
     return;
-  u8 *pixels = c->brush->pixels;
-  unsigned w = c->brush->width;
-  unsigned col = (x + c->x) % w;
-  unsigned row = (y + c->y) % c->brush->height;
-  int ink = (pixels + col)[w * row];
-  if (ink)
-    SetCanvasPixel(c, x, y, ink);
+  const unsigned char *pattern = canvas->brush->pattern;
+  unsigned width = canvas->brush->width;
+  unsigned column = (x + canvas->surface.clipLeft) % width;
+  /* Unsigned: the retail code divides unsigned (the height alone
+   * would make it a signed division). */
+  unsigned row = (y + (unsigned)canvas->surface.clipTop) % canvas->brush->height;
+  /* pattern[row * width + column], in the order the retail code adds. */
+  int color = (pattern + column)[width * row];
+  if (color)
+    SetCanvasPixel(canvas, x, y, color);
 }

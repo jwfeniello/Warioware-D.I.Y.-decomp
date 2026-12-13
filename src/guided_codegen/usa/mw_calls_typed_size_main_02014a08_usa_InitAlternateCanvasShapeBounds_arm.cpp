@@ -1,38 +1,37 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitAlternateCanvasShapeBounds main_02014a08_usa_InitAlternateCanvasShapeBounds
+#define InitCanvasPatternEllipse main_02014a08_usa_InitAlternateCanvasShapeBounds
 /* NAMES END */
-struct Bounds {
-  char pad[44];
-  int left, top, right, bottom, unknown, step, radius, error;
-};
+#include "wwdiy/canvas.h"
 
-extern "C" void
-InitAlternateCanvasShapeBounds(Bounds *b, int left, int top,
-                                                 int right, int bottom) {
+/* The same code as InitCanvasShapeBounds (0x02014218): sets up an
+ * ellipse in the box from (left, top) to (right, bottom) in
+ * canvas->tool.ellipse. It sits next to StepFilledPatternEllipse and is
+ * probably its setup. */
+extern "C" void InitCanvasPatternEllipse(CanvasBitmap *canvas, int left, int top, int right, int bottom) {
   if (left > right) {
-    int t = left;
+    int temp = left;
     left = right;
-    right = t;
+    right = temp;
   }
   if (top > bottom) {
-    int t = top;
+    int temp = top;
     top = bottom;
-    bottom = t;
+    bottom = temp;
   }
-  b->left = left;
-  b->top = top;
-  b->right = right;
-  b->bottom = bottom;
-  int w = b->right - b->left;
-  int rx = w / 2;
-  int h = b->bottom - b->top;
-  int ry = h / 2;
-  b->step = 0;
-  if (rx >= ry) {
-    b->error = -w;
-    b->radius = rx;
+  canvas->tool.ellipse.left = left;
+  canvas->tool.ellipse.top = top;
+  canvas->tool.ellipse.right = right;
+  canvas->tool.ellipse.bottom = bottom;
+  int width = canvas->tool.ellipse.right - canvas->tool.ellipse.left;
+  int radiusX = width / 2;
+  int height = canvas->tool.ellipse.bottom - canvas->tool.ellipse.top;
+  int radiusY = height / 2;
+  canvas->tool.ellipse.step = 0;
+  if (radiusX >= radiusY) {
+    canvas->tool.ellipse.error = -width;
+    canvas->tool.ellipse.radius = radiusX;
   } else {
-    b->error = -h;
-    b->radius = ry;
+    canvas->tool.ellipse.error = -height;
+    canvas->tool.ellipse.radius = radiusY;
   }
 }

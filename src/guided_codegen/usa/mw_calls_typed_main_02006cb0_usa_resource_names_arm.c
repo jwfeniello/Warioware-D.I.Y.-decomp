@@ -1,13 +1,14 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitCartridgeDevice main_02006cb0_usa_resource_names
+#define InitBackupDevice main_02006cb0_usa_resource_names
 #define RetryCardOperation target_020076b4
+#define ClearQuad_02093bcc target_02093bcc
 #define AllocLowestFreeLockId target_02092c0c
 #define ReadCardHeaderMemoryInfo target_02003110
 #define AcquireDeviceLock target_02007780
 #define UnlockCartridge target_02092b9c
-#define ClearQuad_02093bcc target_02093bcc
 /* NAMES END */
+#include "wwdiy/system.h"
 typedef unsigned int u32;
 typedef unsigned char u8;
 
@@ -18,19 +19,26 @@ extern void AcquireDeviceLock();
 extern void UnlockCartridge();
 extern void ClearQuad_02093bcc();
 
-void InitCartridgeDevice(int *a1)
+#define OS_LOCK_ID_ERROR (-3)
+
+/* Sets up the backup device: takes a lock ID (OS_GetLockID) and, if one
+ * was free, reads the save layout from the card header under the card
+ * lock (ready tells whether it was good), initialises the mutex
+ * (ClearQuad_02093bcc, probably OS_InitMutex) and checks the chip
+ * (RetryCardOperation). */
+void InitBackupDevice(BackupDevice *device)
 {
-  int v2;
-  int v3;
-  v2 = AllocLowestFreeLockId((int) a1);
-  a1[1075] = v2;
-  if (v2 != (-3))
+  int id;
+  int ok;
+  id = AllocLowestFreeLockId((int) device);
+  device->lockId = id;
+  if (id != OS_LOCK_ID_ERROR)
   {
-    AcquireDeviceLock(a1);
-    v3 = ReadCardHeaderMemoryInfo();
-    if(v3==0) *((u8 *)a1+0x10d0)=0; else *((u8 *)a1+0x10d0)=1;
-    UnlockCartridge((unsigned short) a1[1075]);
-    ClearQuad_02093bcc(a1 + 1077);
-    RetryCardOperation(a1);
+    AcquireDeviceLock(device);
+    ok = ReadCardHeaderMemoryInfo();
+    if(ok==0) device->ready=0; else device->ready=1;
+    UnlockCartridge((unsigned short) device->lockId);
+    ClearQuad_02093bcc(device->mutex);
+    RetryCardOperation(device);
   }
 }

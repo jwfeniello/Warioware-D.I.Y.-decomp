@@ -1,9 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define AssertChannelStateMatches main_02018744_usa_m2c
+#define AssertMpHandleBusy main_02018744_usa_m2c
 #define GetPendingByteCount main_02018be8_usa_m2c
 #define HasFreeCapacityEncoded main_02018d94_usa_m2c
-#define SetChannelStateActive main_020187e4_usa_m2c
+#define StartMpHandle main_020187e4_usa_m2c
 #define GetEncodeChunkSize main_02018dc0_usa_m2c
 #define SetChannelRequestParams main_0201896c_usa_m2c
 #define SetChannelItemParams main_02018c48_usa_m2c
@@ -12,12 +12,12 @@
 #define HasFreeCapacityA main_020189b0_usa_m2c
 #define ClampBlockSizeB main_02018d64_usa_m2c
 #define DestroyChannelObject_0201864c main_0201864c_usa_m2c
-#define ClampChannelLength main_02018934_usa_m2c
+#define RewindMpSendHandle main_02018934_usa_m2c
 #define ChannelBaseDestructor_02018608 main_02018608_usa_m2c
 #define GetDecodeChunkSize main_0201966c_usa_m2c
-#define MemCopyWrapper main_0201856c_usa_m2c
+#define MpAssertFailed main_0201856c_usa_m2c
 #define SetRecordBlockField30 main_02018c00_usa_m2c
-#define GetIndexedBlockAddress target_02018a0c
+#define GetMpHandlePacketNumber target_02018a0c
 #define OperatorDelete_02002878 target_02002878
 /* NAMES END */
 typedef unsigned int u32;
@@ -29,11 +29,11 @@ typedef s32 M2C_UNK;
  OperatorDelete_02002878();
  target_0201856c();
 extern M2C_UNK target_020c0a28;
-s32 GetIndexedBlockAddress();
+s32 GetMpHandlePacketNumber();
 u32 target_020189dc();
 u32 target_02018dc0();
 
-void AssertChannelStateMatches(void *arg0, s32 arg1) {
+void AssertMpHandleBusy(void *arg0, s32 arg1) {
     s32 temp_r0;
     s32 var_r2;
 
@@ -64,13 +64,13 @@ s32 HasFreeCapacityEncoded(void *arg0) {
     u32 temp_r4;
 
     temp_r4 = M2C_FIELD(arg0, u32 *, 8);
-    if (target_02018dc0(arg0, GetIndexedBlockAddress()) < temp_r4) {
+    if (target_02018dc0(arg0, GetMpHandlePacketNumber()) < temp_r4) {
         return 1;
     }
     return 0;
 }
 
-void SetChannelStateActive(void *arg0) {
+void StartMpHandle(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 4) != 1) {
         target_0201856c(0x22C);
     }
@@ -169,7 +169,7 @@ s32 HasFreeCapacityA(void *arg0) {
     u32 temp_r4;
 
     temp_r4 = M2C_FIELD(arg0, u32 *, 8);
-    if (target_020189dc(arg0, GetIndexedBlockAddress()) < temp_r4) {
+    if (target_020189dc(arg0, GetMpHandlePacketNumber()) < temp_r4) {
         return 1;
     }
     return 0;
@@ -211,7 +211,7 @@ void * DestroyChannelObject_0201864c(void *arg0) {
     return arg0;
 }
 
-void ClampChannelLength(void *arg0, u32 arg1) {
+void RewindMpSendHandle(void *arg0, u32 arg1) {
     if (M2C_FIELD(arg0, u8 *, 0x20) != 0) {
         target_0201856c(0x284);
     }
@@ -256,7 +256,7 @@ u32 GetDecodeChunkSize(void *arg0, s32 arg1) {
     return *var_r0;
 }
 
-void MemCopyWrapper(void) {
+void MpAssertFailed(void) {
     target_0201856c();
 }
 

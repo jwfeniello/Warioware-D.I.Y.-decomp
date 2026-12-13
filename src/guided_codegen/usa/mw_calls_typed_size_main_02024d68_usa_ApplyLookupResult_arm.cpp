@@ -1,22 +1,24 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ApplyLookupResult main_02024d68_usa_ApplyLookupResult
-#define SendPacketAndRecordResult target_02024a88
-#define SetUniqueEntry target_02024db4
+#define SetFriendFromKey main_02024d68_usa_ApplyLookupResult
+#define SetFriendAt target_02024db4
+#define MakeFriendFromKey target_02024a88
 /* NAMES END */
-struct Key {
-  int a, b;
-};
-struct Result {
-  int a, b, c;
+#include "wwdiy/transfer_worker.h"
+
+/* A friend key as two words (u64), passed by value. */
+struct FriendKey {
+  int low, high;
 };
 extern "C" {
-int SendPacketAndRecordResult(void *, Result *, Key *);
-int SetUniqueEntry(void *, Result *, int);
+int MakeFriendFromKey(TransferWorker *, TransferFriend *, FriendKey *);
+int SetFriendAt(TransferWorker *, TransferFriend *, int);
 }
 
-extern "C" int ApplyLookupResult(void *s, Key key, int mode) {
-  Result result;
-  if (!SendPacketAndRecordResult(s, &result, &key))
+/* Puts the friend of a friend key into entry `index` of the friend list:
+ * 2 (invalid) when the key is not valid, else SetFriendAt's result. */
+extern "C" int SetFriendFromKey(TransferWorker *worker, FriendKey key, int index) {
+  TransferFriend record;
+  if (!MakeFriendFromKey(worker, &record, &key))
     return 2;
-  return SetUniqueEntry(s, &result, mode);
+  return SetFriendAt(worker, &record, index);
 }

@@ -19,7 +19,7 @@
 #define UpdateAnimationCostDisplay target_021ff0c4
 #define SetObjectCapacitySprite_021ff348 target_021ff348
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
-#define SetModeIfChanged target_020176c4
+#define SetHelpText target_020176c4
 #define ShowFrameCopyPrompt target_021fda78
 #define ConfigureObjectFrameGrid target_021fecd4
 #define UpdateFrameCopyOkButton target_021feef0
@@ -46,7 +46,7 @@ void PopulateObjectAnimationSelector(GraphicsObjectMenu *, int, int),
     UpdateAnimationCostDisplay(GraphicsObjectMenu *, int, int, int, int),
     SetObjectCapacitySprite_021ff348(GraphicsObjectMenu *, int),
     MoveWidgetToAbsolutePositionAlt(GraphicsWidgetList *, int, int, int, int),
-    SetModeIfChanged(void *, u8 *);
+    SetHelpText(void *, u8 *);
 void ShowFrameCopyPrompt(GraphicsObjectMenu *), ConfigureObjectFrameGrid(GraphicsObjectMenu *),
     UpdateFrameCopyOkButton(GraphicsObjectMenu *),
     SetControlPositionAndRefresh(GraphicsWidgetList *, int, int);
@@ -103,5 +103,5 @@ extern "C" void OpenFrameCopyGrid(GraphicsObjectMenu *menu) {
     cb.encodedThisAdjustment -= 112;
     *(MemberCallbackRecord *)&menu->menuButtons[MENU_BUTTON_BACK].pressCallback = cb;
   }
-  SetModeIfChanged(menu->helpText, GetMessageString(gMessageBank, HELP_FRAME_COPY_GRID));
+  SetHelpText(menu->helpText, GetMessageString(gMessageBank, HELP_FRAME_COPY_GRID));
 }

@@ -3,12 +3,12 @@
 #define RunLeftSpeakerCommand main_02045294_usa_animation_case
 #define SetControlVisibility target_0200ea20
 #define gBalloonCallbacks target_020c210c
-#define StartWidgetMotionDefault target_0200d75c
+#define PushShownMotionKeyframe target_0200d75c
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define UploadSpriteFrame target_02045a08
-#define UpdateAnimationTimer target_0200d814
-#define PushWidgetKeyframes target_0200d91c
-#define SetWidgetPosition target_0200e560
+#define ClearMotion target_0200d814
+#define SetMotionBob target_0200d91c
+#define SetMotionOffset target_0200e560
 /* NAMES END */
 #include "wwdiy/menu_ui.h"
 typedef unsigned int u32;
@@ -20,10 +20,10 @@ typedef unsigned short ushort;
 /* The balloon's callback table (data_020c210c): the speakers' ends of
  * movement ([0], [2] left; [3], [4] right). */
 extern SceneCallback gBalloonCallbacks[];
-extern void StartWidgetMotionDefault();
-extern void UpdateAnimationTimer();
-extern void PushWidgetKeyframes();
-extern void SetWidgetPosition();
+extern void PushShownMotionKeyframe();
+extern void ClearMotion();
+extern void SetMotionBob();
+extern void SetMotionOffset();
 extern void SetControlVisibility();
 extern void MoveWidgetToAbsolutePositionAlt();
 extern void UploadSpriteFrame();
@@ -55,7 +55,7 @@ int RunLeftSpeakerCommand(TutorialBalloon *balloon, int command, int unused3, in
     SetControlVisibility(&balloon->leftSpeaker,1);
     balloon->leftSpeaker.x = 0x60;
     balloon->leftSpeaker.y = BALLOON_SPEAKER_Y;
-    SetWidgetPosition(&balloon->leftSpeaker,0,0);
+    SetMotionOffset(&balloon->leftSpeaker,0,0);
     MoveWidgetToAbsolutePositionAlt(&balloon->leftSpeaker,BALLOON_SPEAKER_X,BALLOON_SPEAKER_Y,(ushort)balloon->delay,
                   '');
     balloon->leftSpeaker.motionFlags = balloon->leftSpeaker.motionFlags & ~0x2u;
@@ -80,14 +80,14 @@ int RunLeftSpeakerCommand(TutorialBalloon *balloon, int command, int unused3, in
     break;
   case BALLOON_SPEAKER_HOP:
     balloon->delay = BALLOON_SPEAKER_MOVE_FRAMES;
-    UpdateAnimationTimer(balloon->leftSpeaker.motion);
-    StartWidgetMotionDefault(balloon->leftSpeaker.motion,0,-1,0,balloon->leftSpeaker.motionY,'');
-    StartWidgetMotionDefault(balloon->leftSpeaker.motion,(ushort)balloon->delay,-1,0,0,'')
+    ClearMotion(balloon->leftSpeaker.motion);
+    PushShownMotionKeyframe(balloon->leftSpeaker.motion,0,-1,0,balloon->leftSpeaker.motionY,'');
+    PushShownMotionKeyframe(balloon->leftSpeaker.motion,(ushort)balloon->delay,-1,0,0,'')
     ;
     balloon->leftSpeaker.motionFlags = balloon->leftSpeaker.motionFlags & ~2u;
     break;
   case BALLOON_SPEAKER_KEYFRAMES:
-    PushWidgetKeyframes(balloon->leftSpeaker.motion,2);
+    SetMotionBob(balloon->leftSpeaker.motion,2);
   }
   return done;
 }

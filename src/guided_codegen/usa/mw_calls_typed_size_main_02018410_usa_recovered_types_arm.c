@@ -1,43 +1,58 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateMicPitchLevel main_02018410_usa_recovered_types
-#define ReadMicSamples target_02017914
 #define DetectPitch target_02017ba8
-#define AdvanceSampleRingBuffer target_02017e8c
+#define ReadMicSamples target_02017914
+#define PushTrackedNote target_02017e8c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 
 typedef unsigned int uint;
-typedef int bool;
-typedef unsigned char undefined;
-typedef unsigned char undefined1;
+typedef unsigned char u8;
+
+/* The parts of the microphone object (CMic) this function uses. */
+struct Mic {
+  u8 pad0[0x30];
+  u8 pitchDetector[0xfb8 - 0x30];   /* 0x30 DetectPitch's state */
+  int pitch;                        /* 0xFB8 DetectPitch's result */
+  u8 padFbc[0xfd4 - 0xfbc];
+  u8 smoother[0x1030 - 0xfd4];      /* 0xFD4 see EstimateMode */
+  int frames;                       /* 0x1030 */
+  struct { unsigned char enabled:1; } flags; /* 0x1034 */
+};
+
+#define MIC_SAMPLE_BYTES 0x200
+#define MIC_WARMUP_FRAMES 0x22     /* no pitch is read in the first 34 frames */
 
 extern s32 ReadMicSamples();
 extern void DetectPitch();
-extern void AdvanceSampleRingBuffer();
+extern void PushTrackedNote();
 
-void UpdateMicPitchLevel(undefined *arg0)
+/* Per-frame microphone update: while enabled, after the first 34 frames
+ * reads 512 bytes of samples and detects their pitch, then pushes the
+ * pitch, clamped to 0-255 (0 before that), into the smoother. */
+void UpdateMicPitchLevel(struct Mic *mic)
 
 {
-  uint uVar1;
-  undefined1 auStack_208 [512];
+  uint pitch;
+  u8 samples [MIC_SAMPLE_BYTES];
   
-  *(int *)(arg0 + 0x1030) = *(int *)(arg0 + 0x1030) + 1;
-  if ((((struct { unsigned char flag:1; } *)&arg0[0x1034])->flag) != 0) {
-    uVar1 = 0;
-    if (0x22 < *(int *)(arg0 + 0x1030)) {
-      ReadMicSamples(arg0,(int)auStack_208,0x200);
-      DetectPitch(arg0 + 0x30,auStack_208);
-      uVar1 = *(uint *)(arg0 + 0xfb8);
+  mic->frames = mic->frames + 1;
+  if (mic->flags.enabled != 0) {
+    pitch = 0;
+    if (MIC_WARMUP_FRAMES < mic->frames) {
+      ReadMicSamples(mic,(int)samples,MIC_SAMPLE_BYTES);
+      DetectPitch(mic->pitchDetector,samples);
+      pitch = mic->pitch;
     }
-    if ((int)uVar1 < 0) {
-      uVar1 = 0;
+    if ((int)pitch < 0) {
+      pitch = 0;
     }
-    if (0xff < (int)uVar1) {
-      uVar1 = 0xff;
+    if (0xff < (int)pitch) {
+      pitch = 0xff;
     }
-    AdvanceSampleRingBuffer(arg0 + 0xfd4,uVar1 & 0xff);
+    PushTrackedNote(mic->smoother,pitch & 0xff);
   }
   return;
 }

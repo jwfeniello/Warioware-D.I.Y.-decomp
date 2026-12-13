@@ -2,7 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowMainMenuSign ov001_021dfce8_usa_cache_types
 #define SetSpriteAnimationIndex target_0200aa2c
-#define SetAnimationCallback target_0200ee5c
+#define PlayMotionWithCallback target_0200ee5c
 #define gNoCallback target_020bfc00
 #define DrawMainMenuDescription target_021dfd54
 /* NAMES END */
@@ -12,7 +12,7 @@ typedef int s32;
 typedef unsigned char u8;
 
 void SetSpriteAnimationIndex();
-void SetAnimationCallback();
+void PlayMotionWithCallback();
 extern SceneCallback gNoCallback;
 extern short gMainMenuSignAnimations[];
 extern s32 gMainMenuSelection;
@@ -32,7 +32,7 @@ void ShowMainMenuSign(MainMenu *menu)
   {
     option = menu->previousSelection;
   }
-  SetAnimationCallback(menu->sign, 1, gNoCallback);
+  PlayMotionWithCallback(menu->sign, 1, gNoCallback);
   SetSpriteAnimationIndex(menu->sign[0].image, gMainMenuSignAnimations[option]);
   DrawMainMenuDescription(menu);
 }

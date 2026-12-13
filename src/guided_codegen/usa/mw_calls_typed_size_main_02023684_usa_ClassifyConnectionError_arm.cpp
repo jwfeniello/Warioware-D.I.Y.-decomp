@@ -1,17 +1,28 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ClassifyConnectionError main_02023684_usa_ClassifyConnectionError
 /* NAMES END */
-struct Connection {
-  char pad[0xf94];
-  int error, reason;
-};
+#include "wwdiy/transfer_worker.h"
 
-extern "C" int ClassifyConnectionError(Connection *s) {
+/* Sorts the worker's DWC error code (negated, so 20000-80430) into the
+ * group the game reacts to, probably the message it shows:
+ *   1  20000-20999 except 20101/20108/20110, the 5200x-5230x ranges
+ *      except their first four codes, 52300-52399, 53000-53299
+ *   2  20101 and 23000-23999          3  20108
+ *   4  20110                          5  51200-51299
+ *   6  50000-50099                    7  51000-51099, 51100-51199 except
+ *      51103, 51300-51399
+ *   8  51103                          9  52000-52003, 52100-52103,
+ *      52200-52203
+ *   10 80430
+ *   14 any other code when the error type is DWC_ETYPE_FATAL
+ *   13 31000-31999, 12 anything else.
+ * The range tests keep the matched code's order and form. */
+extern "C" int ClassifyConnectionError(TransferWorker *worker) {
   int reason;
   int code;
   int result;
-  code = -s->error;
-  reason = s->reason;
+  code = -worker->errorCode;
+  reason = worker->errorType;
   result = 1;
   if (((code >= 20000 && code <= 20999) && code != 20101 && code != 20108 &&
        code != 20110) ||
@@ -52,7 +63,7 @@ extern "C" int ClassifyConnectionError(Connection *s) {
   result = 10;
   if ((code == 80430))
     goto done;
-  if (reason == 7)
+  if (reason == TRANSFER_DWC_ETYPE_FATAL)
     return 14;
   result = 12;
   if ((code >= 31000 && code <= 31999))

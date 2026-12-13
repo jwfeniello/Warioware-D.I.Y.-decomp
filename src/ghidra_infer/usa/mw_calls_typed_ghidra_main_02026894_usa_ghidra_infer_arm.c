@@ -3,16 +3,15 @@
 #define ForwardConnectionCommand main_02026894_usa_ghidra_infer
 #define SetTransferCommandParams target_020224a0
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/transfer_worker.h"
 
-typedef int bool;
-extern u32 * SetTransferCommandParams();
+extern unsigned int *SetTransferCommandParams();
 
-void ForwardConnectionCommand(int *param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
-                  int param_7,int param_8)
-
+/* Game-side wrapper: passes seven arguments to SetTransferCommandParams
+ * (0x020224a0) on the worker of a holder (its first word is the worker). */
+void ForwardConnectionCommand(TransferWorker **holder, int arg1, int arg2, int arg3, int arg4,
+                              int arg5, int arg6, int arg7)
 {
-  SetTransferCommandParams(*param_1,param_2,param_3,param_4,param_5,param_6,param_7,param_8);
+  SetTransferCommandParams(*holder, arg1, arg2, arg3, arg4, arg5, arg6, arg7);
   return;
 }
-

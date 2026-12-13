@@ -2,9 +2,11 @@
 #define HandleNoteEditorPlayButton ov018_021e54a0_usa_SelectInstrumentPlaybackTab
 #define SetControlVisibility target_0200ea20
 #define gNoCallback target_020bfc00
+#define gLid target_021a2b3c
 #define SetEntryAnimation target_02011960
 #define SaveUndoPattern target_021e973c
 #define gBgLayers target_021a0ad0
+#define gSound target_020ca010
 #define _s32_div_f target_020b3f68
 #define ActivateButtonAndPlaySound target_02037bd4
 #define AnimatePromptTextFromTable target_02037cf8
@@ -38,7 +40,7 @@ extern Action target_02207820[];
 extern Binding gNoCallback; /* empty callback */
 extern int target_021a2c40;
 extern int target_020c0b60; /* tempo index, or -1 for 120 BPM */
-extern u8 gBgLayers[], target_020ca010[], target_021a2b3c[];
+extern u8 gBgLayers[], gSound[], gLid[];
 int _s32_div_f(int, int);
 void ActivateButtonAndPlaySound(NoteEditor *, MusicWidget *, int, int, int),
     AnimatePromptTextFromTable(NoteEditor *, MusicWidget *, int, int), SetEntryAnimation(void *, int, int),
@@ -107,8 +109,8 @@ extern "C" void HandleNoteEditorPlayButton(NoteEditor *editor, MusicWidget *butt
   if (editor->toolGroup.selected == NOTE_TOOL_MICROPHONE) {
     InitTempoTiming(&editor->timing, COUNT_IN_STEPS);
     StartSoundStreamIfInactive(editor->micInput);
-    SetMasterVolume(target_020ca010, 0x32, 1);
-    target_021a2b3c[5] = (u8)(target_021a2b3c[5] | 0x20);
+    SetMasterVolume(gSound, 0x32, 1);
+    gLid[5] = (u8)(gLid[5] | 0x20);
   }
   if (editor->playState != 1) {
     demoPlaying = 1;

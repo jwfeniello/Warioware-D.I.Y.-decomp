@@ -6,7 +6,7 @@
 #define gNoCallback target_020bfc00
 #define ClearEditorActionHighlights target_021fd344
 #define GetEditorModePanel target_022059e8
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define SetEditorPanelInputDisabled target_021e31d0
 #define InvalidateEditorListItems target_021fc764
 #define SetupScrolledPanelSlideA target_02203014
@@ -22,7 +22,7 @@ extern EditorCallback gNoCallback;     /* the empty callback */
 extern EditorCallback target_0220b5e0[];   /* the editor's member callbacks */
 u32 ClearEditorActionHighlights();
 EditorPanel *GetEditorModePanel();
-void SetAnimationActive();
+void SetMotionReverse();
 void SetEditorPanelInputDisabled();
 void InvalidateEditorListItems();
 void LoadEditingRule();
@@ -55,7 +55,7 @@ void CloseEditorSubPanelAndRestoreControls(MicrogameEditor *editor) {
             *(struct Point *)&panel->onFinish = point;
         }
     }
-    SetAnimationActive(&editor->sceneControlC84, 0);
+    SetMotionReverse(&editor->sceneControlC84, 0);
     PositionEditorPanel_0220421c(editor, gNoCallback);
     if (editor->state.current != EDITOR_EDIT_WIN_CONDITION) {
         ClearEditorActionHighlights(editor);

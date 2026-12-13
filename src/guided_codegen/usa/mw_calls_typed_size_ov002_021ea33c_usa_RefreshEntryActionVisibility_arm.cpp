@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RefreshShelfButtons ov002_021ea33c_usa_RefreshEntryActionVisibility
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define CanUseSelectedMenuEntry target_021ec65c
 #define IsValidArchiveHeader target_0202da58
 #define IsCurrentEntryFlagSet target_021ec6a8
@@ -16,7 +16,7 @@ extern SaveManager gSaveManager;
 extern int gShopOption, gShopEntryMode;
 int IsValidArchiveHeader(u8 *), CanUseSelectedMenuEntry(ShopScene *), IsCurrentEntryFlagSet(ShopScene *),
     IsSaveRecordMatchDefault(Shelf *);
-void SetAnimationActive(MenuSprite *, int);
+void SetMotionReverse(MenuSprite *, int);
 }
 
 /* Enables the shelf's buttons for the creation in work buffer 0 (each
@@ -43,19 +43,19 @@ extern "C" void RefreshShelfButtons(ShopScene *scene) {
     usable = 1;
   int changed = !IsSaveRecordMatchDefault(&scene->shelf);
   if (gShopOption == 0) {
-    SetAnimationActive(&scene->secondaryActionButtons[1], 1);
+    SetMotionReverse(&scene->secondaryActionButtons[1], 1);
     MENU_CONTROL_BITS(&scene->secondaryActionButtons[1])->locked = !(1);
   }
-  SetAnimationActive(&scene->secondaryActionButtons[2], available);
+  SetMotionReverse(&scene->secondaryActionButtons[2], available);
   MENU_CONTROL_BITS(&scene->secondaryActionButtons[2])->locked = !(available);
-  SetAnimationActive(&scene->secondaryActionButtons[3], loaded);
+  SetMotionReverse(&scene->secondaryActionButtons[3], loaded);
   MENU_CONTROL_BITS(&scene->secondaryActionButtons[3])->locked = !(loaded);
   if (gShopEntryMode == 2) {
-    SetAnimationActive(&scene->actionButtons[1], usable);
+    SetMotionReverse(&scene->actionButtons[1], usable);
     MENU_CONTROL_BITS(&scene->actionButtons[1])->locked = !(usable);
   }
   if (gShopEntryMode == 1) {
-    SetAnimationActive(&scene->actionButtons[1], changed);
+    SetMotionReverse(&scene->actionButtons[1], changed);
     MENU_CONTROL_BITS(&scene->actionButtons[1])->locked = !(changed);
   }
 }

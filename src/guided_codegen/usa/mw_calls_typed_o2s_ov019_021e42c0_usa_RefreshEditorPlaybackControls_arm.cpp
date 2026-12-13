@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RefreshEditorPlaybackControls ov019_021e42c0_usa_RefreshEditorPlaybackControls
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define SetControlVisibility target_0200ea20
 #define PauseMicrogame target_01ff9e08
 #define ResumeMicrogame target_01ff9e28
@@ -30,7 +30,7 @@ extern u32 target_022089c4[];   /* preview speeds, indexed by playbackSpeed */
 int PauseMicrogame(MicrogameRuntime *);
 int ResumeMicrogame(MicrogameRuntime *);
 int SetControlVisibility(void *, int);
-int SetAnimationActive(void *, int);
+int SetMotionReverse(void *, int);
 int CountActiveMicrogameObjects(int);
 int ActivateButtonAndPlaySound(MicrogameEditor *, void *, int, int, int);
 int ShowPromptTextFromRecord(MicrogameEditor *, void *, int);
@@ -88,13 +88,13 @@ extern "C" void RefreshEditorPlaybackControls(MicrogameEditor *editor,
                     (s32)target_022089c4[editor->playbackSpeed]);
     ResumeMicrogame(&editor->runtime);
     editor->controls6488[3].imageF4 = 1;
-    SetAnimationActive(&editor->controls2AC8[4], 0);
-    SetAnimationActive(&editor->controls2AC8[5], 0);
-    SetAnimationActive(&editor->controls2AC8[0], 0);
-    SetAnimationActive(&editor->controls2AC8[1], 0);
-    SetAnimationActive(&editor->controls2AC8[23], 0);
-    SetAnimationActive(&editor->controls2AC8[24], 0);
-    SetAnimationActive(&editor->controls2AC8[25], 0);
+    SetMotionReverse(&editor->controls2AC8[4], 0);
+    SetMotionReverse(&editor->controls2AC8[5], 0);
+    SetMotionReverse(&editor->controls2AC8[0], 0);
+    SetMotionReverse(&editor->controls2AC8[1], 0);
+    SetMotionReverse(&editor->controls2AC8[23], 0);
+    SetMotionReverse(&editor->controls2AC8[24], 0);
+    SetMotionReverse(&editor->controls2AC8[25], 0);
     editor->widget7CA0[0x20] =
         (u8)(editor->widget7CA0[0x20] | CONTROL_BUSY);
     SetControlVisibility(&editor->controls2AC8[26], 0);
@@ -119,18 +119,18 @@ extern "C" void RefreshEditorPlaybackControls(MicrogameEditor *editor,
     } else {
       enableFirst = 0;
     }
-    SetAnimationActive(&editor->controls2AC8[4], enableFirst);
+    SetMotionReverse(&editor->controls2AC8[4], enableFirst);
     if (CountActiveMicrogameObjects((s32)(*model)) >= 2) {
       enableSecond = 1;
     } else {
       enableSecond = 0;
     }
-    SetAnimationActive(&editor->controls2AC8[5], enableSecond);
-    SetAnimationActive(&editor->controls2AC8[0], 1);
-    SetAnimationActive(&editor->controls2AC8[1], 1);
-    SetAnimationActive(&editor->controls2AC8[23], 1);
-    SetAnimationActive(&editor->controls2AC8[24], 1);
-    SetAnimationActive(&editor->controls2AC8[25], 1);
+    SetMotionReverse(&editor->controls2AC8[5], enableSecond);
+    SetMotionReverse(&editor->controls2AC8[0], 1);
+    SetMotionReverse(&editor->controls2AC8[1], 1);
+    SetMotionReverse(&editor->controls2AC8[23], 1);
+    SetMotionReverse(&editor->controls2AC8[24], 1);
+    SetMotionReverse(&editor->controls2AC8[25], 1);
     editor->widget7CA0[0x20] =
         (u8)(editor->widget7CA0[0x20] & ~CONTROL_BUSY);
     SetControlVisibility(&editor->controls2AC8[26], 1);

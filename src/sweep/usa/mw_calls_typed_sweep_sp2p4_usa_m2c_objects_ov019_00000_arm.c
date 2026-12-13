@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HandleEditorInputModeButton_021e3578 ov019_021e3578_usa_m2c_objects_sweep_sp2p4_args
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define SlideEditorControl_022030bc target_022030bc
 #define PlaySoundEffect target_02005ba4
 #define ActivateButtonAndPlaySound target_02037bd4
@@ -18,7 +18,7 @@ typedef s32 M2C_UNK;
 #include "wwdiy/microgame_editor.h"
 
 M2C_UNK PlaySoundEffect();
-M2C_UNK SetAnimationActive();
+M2C_UNK SetMotionReverse();
 M2C_UNK ActivateButtonAndPlaySound();
 M2C_UNK SlideEditorControl_022030bc();
 M2C_UNK PositionEditorPanel_02204278();
@@ -58,25 +58,25 @@ void HandleEditorInputModeButton_021e3578(MicrogameEditor *editor, EditorControl
         SlideEditorControl_022030bc(editor, &editor->rulePanel, 1);
         break;
     }
-    SetAnimationActive(&editor->controls2AC8[4], 1);
+    SetMotionReverse(&editor->controls2AC8[4], 1);
     if (CountActiveMicrogameObjects(EDITED_GAME) >= 2) {
         severalObjects = 1;
     } else {
         severalObjects = 0;
     }
-    SetAnimationActive(&editor->controls2AC8[5], severalObjects);
-    SetAnimationActive(&editor->controls2AC8[3], 0);
-    SetAnimationActive(&editor->controls2AC8[8], 0);
-    SetAnimationActive(&editor->controls2AC8[6], 0);
-    SetAnimationActive(&editor->controls2AC8[7], 0);
-    SetAnimationActive(&editor->controls2AC8[19], 0);
-    SetAnimationActive(&editor->controls2AC8[20], 0);
-    SetAnimationActive(&editor->controls2AC8[21], 0);
-    SetAnimationActive(&editor->controls2AC8[22], 0);
-    SetAnimationActive(&editor->controls2AC8[23], 1);
-    SetAnimationActive(&editor->controls2AC8[24], 1);
-    SetAnimationActive(&editor->controls2AC8[25], 1);
-    SetAnimationActive(&editor->panel55E8, 1);
+    SetMotionReverse(&editor->controls2AC8[5], severalObjects);
+    SetMotionReverse(&editor->controls2AC8[3], 0);
+    SetMotionReverse(&editor->controls2AC8[8], 0);
+    SetMotionReverse(&editor->controls2AC8[6], 0);
+    SetMotionReverse(&editor->controls2AC8[7], 0);
+    SetMotionReverse(&editor->controls2AC8[19], 0);
+    SetMotionReverse(&editor->controls2AC8[20], 0);
+    SetMotionReverse(&editor->controls2AC8[21], 0);
+    SetMotionReverse(&editor->controls2AC8[22], 0);
+    SetMotionReverse(&editor->controls2AC8[23], 1);
+    SetMotionReverse(&editor->controls2AC8[24], 1);
+    SetMotionReverse(&editor->controls2AC8[25], 1);
+    SetMotionReverse(&editor->panel55E8, 1);
     PositionEditorPanel_02204278(editor, gNoCallback);
     PlaySoundEffect(editor->soundEffects, 6);
 }

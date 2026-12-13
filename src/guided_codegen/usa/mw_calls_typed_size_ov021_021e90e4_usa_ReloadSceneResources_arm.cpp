@@ -3,7 +3,7 @@
 #define LoadTileResourceAt target_02008fac
 #define gPalettes target_021a0a6c
 #define GetSpriteShapeSizeIndex target_02007eb0
-#define LoadScenePaletteData target_02007bac
+#define LoadPaletteFromMemory target_02007bac
 #define LoadSceneBackgroundCharData target_02008a28
 #define gMainBg1 target_021a0ae4
 #define gSubBg1 target_021a0b34
@@ -40,7 +40,7 @@ extern u8 gPalettes[], target_021a0af8[], target_021a0b48[],
     gMainBg1[], gSubBg1[];
 int GetSpriteShapeSizeIndex(int);
 void ReleaseImageBuffer(u8 *), ReleaseTileBuffer(u8 *), target_021ec50c(u8 *),
-    LoadScenePaletteData(u8 *, int, int, int, int),
+    LoadPaletteFromMemory(u8 *, int, int, int, int),
     LoadSceneBackgroundCharData(int, int, int, int), LoadTileResourceAt(u8 *, int, u8 *);
 }
 extern "C" void ReloadSceneResources(u8 *scene) {
@@ -51,9 +51,9 @@ extern "C" void ReloadSceneResources(u8 *scene) {
     ReleaseTileBuffer(scene + 0x423f4 + i * 20);
   }
   target_021ec50c(scene);
-  LoadScenePaletteData(gPalettes + GetSpriteShapeSizeIndex(20) * 12,
+  LoadPaletteFromMemory(gPalettes + GetSpriteShapeSizeIndex(20) * 12,
                   target_021ed694.ids[65], 0, 0, 64);
-  LoadScenePaletteData(gPalettes + GetSpriteShapeSizeIndex(36) * 12,
+  LoadPaletteFromMemory(gPalettes + GetSpriteShapeSizeIndex(36) * 12,
                   target_021ed694.ids[95], 0, 0, 64);
   LoadSceneBackgroundCharData(22, target_021ed694.ids[71], 0, 1);
   LoadTileResourceAt(target_021a0af8, 0, scene + 0x42444);

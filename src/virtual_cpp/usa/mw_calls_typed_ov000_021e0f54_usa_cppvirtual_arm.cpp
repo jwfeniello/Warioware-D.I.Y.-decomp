@@ -4,7 +4,7 @@
 #define FreeHeapLocked target_0200274c
 #define DestroySceneWidgetResources target_02035ad4
 #define gMessageBank target_021a2760
-#define FreeResourceSlot target_0200c390
+#define FreeMessageBank target_0200c390
 /* NAMES END */
 #include "wwdiy/title_screen.h"
 typedef unsigned int u32;
@@ -30,7 +30,7 @@ extern "C" u8 gMessageBank[];
  * DestroySceneWidgetResources, the file block just tested for
  * FreeHeapLocked). */
 extern "C" void FreeHeapLocked(...);
-extern "C" void FreeResourceSlot(...);
+extern "C" void FreeMessageBank(...);
 extern "C" void DestroySceneWidgetResources(...);
 
 /* Frees what the set-up loaded: the scene base's widget resources, the
@@ -61,6 +61,6 @@ extern "C" void FreeTitleSceneResources(TitleScreen *title)
     FreeHeapLocked();
     title->fontFile = 0;
   }
-  FreeResourceSlot((u8 *)((u32)gMessageBank),TITLE_MESSAGE_BANK);
+  FreeMessageBank((u8 *)((u32)gMessageBank),TITLE_MESSAGE_BANK);
   return;
 }

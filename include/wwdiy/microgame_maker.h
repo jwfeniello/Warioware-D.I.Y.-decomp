@@ -1,7 +1,7 @@
 /* The microgame maker's hub screen (ov012): the screen a microgame is made
  * from. Four tabs (MicrogameMaker.tabGroup, enum MakerTab) choose what to
  * work on, and each shows a preview and opens an editor
- * (ChooseCreationMenuDestination):
+ * (OpenMakerPartEditor):
  *
  *   MAKER_TAB_ART       the background (scene 11, the paint screen) or one
  *                       of the 15 objects (scene 14, the object screen), with
@@ -14,16 +14,16 @@
  *                       length (short or long)
  *
  * The buttons above the tabs quit, save, test play (scene 0x13,
- * RequestEditorSceneMode, gPlayMode 3) and ship (scene 0x1C). The
+ * StartMakerTestPlay, gPlayMode 3) and ship (scene 0x1C). The
  * background, an object or the song can also be imported from another
- * game: the hub opens scene 4 to choose the game (ConfigureSceneMode),
+ * game: the hub opens scene 4 to choose the game (OpenMakerImportSource),
  * comes back with it in workBuffers[0] and shows that game until the part
  * is chosen (gMakerImporting). The message texts quoted below are from
  * bank 10 (MesgGTHW.bmg) and bank 11 (MesgGTHB.bmg, the help bar).
  * Field notes: the ov012 notes of the readability pass (docs/game_menus.md).
  *
  * The scene derives from SceneBase (wwdiy/scene.h). Its members come from
- * ConstructCreationModeScene and DestructCreationModeScene, which build and
+ * ConstructMicrogameMaker and DestructMicrogameMaker, which build and
  * free every member array; the arrays tile the object without gaps, so the
  * header lists every member. Members whose use is not known keep their
  * offset in the name (sound2864, scriptSprite). Inside the member classes
@@ -53,11 +53,11 @@
 /* ---- Session globals (main binary) -------------------------------------
  * What the hub shows survives the trips to the editors in these globals.
  * The names are proposals (renames file of the readability pass). */
-/* data_021a2cb0: the tab shown, enum MakerTab (PlaySoundAndRefreshCreationMode
+/* data_021a2cb0: the tab shown, enum MakerTab (SelectMakerTab
  * stores tabGroup.selected into it; the setup selects it again). */
 #define gMakerTab target_021a2cb0
 /* data_021a2ca8: the art item: 0 the background, 1-15 object item - 1
- * (ChooseCreationMenuDestination; the art buttons' ids). */
+ * (OpenMakerPartEditor; the art buttons' ids). */
 #define gMakerArtItem target_021a2ca8
 /* data_021a2c98: the object of the art item, gMakerArtItem - 1. */
 #define gMakerObject target_021a2c98
@@ -69,14 +69,14 @@
 #define gMakerInfoItem target_021a2bd4
 #define MAKER_INFO_TITLE 0
 #define MAKER_INFO_LENGTH 1
-/* data_021a2cb4: the icon of the tab and item shown (SelectCreationModeTab:
+/* data_021a2cb4: the icon of the tab and item shown (ChooseMakerItemIcon:
  * 1/2 background/object, 3 music, 4 + assembly item, 7/8 info items); the
- * icon sprite shows animation 0x80 + it (SetSpriteAnimationFromGlobalOffset). */
+ * icon sprite shows animation 0x80 + it (ShowMakerItemIcon). */
 #define gMakerItemIcon target_021a2cb4
 /* data_021a2b66: set while a part is imported from another game: the
- * import button (ConfigureSelectionPrompt_021e2688) sets it before scene 4
- * opens; ShowCreationModePrompt finds the chosen game in workBuffers[0] and
- * the import functions (OpenCreationRecordPreview, StartCreationRecordPreview)
+ * import button (PressMakerImportButton) sets it before scene 4
+ * opens; ResumeMicrogameMaker finds the chosen game in workBuffers[0] and
+ * the import functions (ImportMakerObject, ImportMakerBackground)
  * clear it. The same kind of flag as gComicImporting (wwdiy/comic_home.h). */
 #define gMakerImporting target_021a2b66
 /* While a part is imported the game shown (MAKER_GAME_SYMBOL) is the other
@@ -142,7 +142,7 @@ enum MakerTab {
 
 /* The scene modes the hub requests (RequestSceneMode). */
 /* Scene 4 (ov002) opened to choose the game a part is imported from
- * (ConfigureSceneMode, HandleCreationSceneModeRequest). */
+ * (OpenMakerImportSource, ReopenMakerImportSource). */
 #define MAKER_SCENE_IMPORT 4
 #define MAKER_SCENE_PAINT 11       /* the background */
 #define MAKER_SCENE_MUSIC 12
@@ -248,7 +248,7 @@ enum MakerCallback {
 /* Control flags (byte at 0x20): bit 7 locks input (SCENE_CONTROL_LOCKED);
  * set on the scene's control and the lists while a panel moves. Byte at
  * 0x2C (inside the motion): bit 0 runs the control's animation
- * (SetAnimationActive). */
+ * (SetMotionReverse). */
 #define MAKER_LOCKED SCENE_CONTROL_LOCKED
 #define MAKER_ACTIVE 0x01
 #define MAKER_BIT2C_4 0x04         /* songWidgets[SONG_PLAYHEAD]: cleared while the song plays */
@@ -259,10 +259,10 @@ enum MakerCallback {
 #define MAKER_PALETTE_GREY 0x2000
 
 /* The 0x170-byte sprite control (CSprite; MenuSprite in wwdiy/menu_ui.h;
- * ConstructWidgetList_02011758, DestructWidget_02012898): buttons, icons
+ * ConstructSpriteB, DestructWidget_02012898): buttons, icons
  * and labels. Press handlers get the pressed widget as their second
  * argument. Its motion is 0x1C bytes from 0x24 (menu_ui.h); this view
- * names the byte at 0x2C inside it, whose bit 0 SetAnimationActive
+ * names the byte at 0x2C inside it, whose bit 0 SetMotionReverse
  * writes. */
 typedef struct MakerWidget {
     void *vtable;
@@ -318,7 +318,7 @@ MAKER_FIELD(MakerWidget, attributes, 0x164);
 MAKER_CHECK(sizeof(MakerWidget) == 0x170);
 
 /* The 0xD8-byte widget list (ConstructMenuControlBaseB,
- * DestructWidgetList_02012908) in front of each widget array: it draws and
+ * DestructDisplayContainer) in front of each widget array: it draws and
  * moves the widgets attached to it (MoveWidgetToAbsolutePositionAlt). The
  * same head as a widget. */
 typedef struct MakerList {
@@ -365,8 +365,8 @@ typedef struct MakerButton {
 } MakerButton;
 MAKER_CHECK(sizeof(MakerButton) == 0x174);
 
-/* The 0xE8-byte group in front of an array of buttons (InitCallbackWidget,
- * DestructWidgetBase_02012a18); SelectNodeEntry sets the chosen index. */
+/* The 0xE8-byte group in front of an array of buttons (ConstructRadioButtonContainer,
+ * DestructWidgetBase_02012a18); SelectRadioButton sets the chosen index. */
 typedef struct MakerButtonGroup {
     unsigned char head[0x20];
     unsigned char flags;           /* 0x20 MAKER_LOCKED */
@@ -378,14 +378,14 @@ MAKER_FIELD(MakerButtonGroup, flags, 0x20);
 MAKER_FIELD(MakerButtonGroup, selected, 0xD6);
 MAKER_CHECK(sizeof(MakerButtonGroup) == 0xE8);
 
-/* A 0x14-byte screen tilemap (ConstructSceneControlBase, DestructImageBufferC;
+/* A 0x14-byte screen tilemap (ConstructTilemap, DestructTilemap;
  * LoadScreenTilemap fills one, CopyTilemap and SizePromptToText read one). */
 typedef struct MakerTilemap {
     unsigned char bytes[0x14];
 } MakerTilemap;
 
 /* A 0xC-byte tile layer that shows a canvas as sprite tiles
- * (InitWidgetArray, InitPreviewDescriptor, GetSpriteTileOffsetForEngine). */
+ * (InitTileLayer, SetTileLayer, GetSpriteTileOffsetForEngine). */
 typedef struct MakerTileLayer {
     CanvasSurface *surface;        /* 0x00 the canvas shown */
     unsigned char pad4[0xC - 0x4];
@@ -411,13 +411,13 @@ MAKER_CHECK(sizeof(MakerTiming) == 0x1C);
 
 /* The text editor is the on-screen keyboard, Keyboard in wwdiy/menu_ui.h
  * (okButton, cancelButton and randomButton are animated while it is open;
- * RestartControlAnimation(&keyboard, MAKER_ANIMATION_CLOSE) closes it and
+ * StartMotionDelay(&keyboard, MAKER_ANIMATION_CLOSE) closes it and
  * list.done runs after that). */
-/* RestartControlAnimation(control, MAKER_ANIMATION_CLOSE) plays a control's
+/* StartMotionDelay(control, MAKER_ANIMATION_CLOSE) plays a control's
  * closing animation (the keyboard, the scene's control). */
 #define MAKER_ANIMATION_CLOSE 8
 
-/* ShowControlWithParams(&scene->fade, direction, MAKER_FADE_FRAMES, 1, 1). */
+/* StartDisplayFade(&scene->fade, direction, MAKER_FADE_FRAMES, 1, 1). */
 #define MAKER_FADE_IN 1
 #define MAKER_FADE_OUT 2
 #define MAKER_FADE_FRAMES 16
@@ -458,8 +458,8 @@ MAKER_CHECK(sizeof(MakerTiming) == 0x1C);
 #define ART_LOCKED 2
 #define ART_BUTTONS 35
 /* capacityDigits: the free art capacity, three digits. The digit sprites
- * are animation 0x93 + digit (SetCreationCapacitySprite) or 0xA7 + digit
- * (SetCreationPreviewSprite). */
+ * are animation 0x93 + digit (ShowArtCapacityDigits) or 0xA7 + digit
+ * (ShowArtCapacityDigitsAlt). */
 #define CAPACITY_ONES 1
 #define CAPACITY_TENS 2
 #define CAPACITY_HUNDREDS 3
@@ -519,8 +519,8 @@ MAKER_CHECK(sizeof(MakerTiming) == 0x1C);
 #define OBJECT_BUTTON_DELETE 2     /* func_ov012_021e2290 */
 #define OBJECT_BUTTON_NAME 3       /* UpdateSceneControls_021e2994 */
 #define MAKER_BUTTON_VIEW 2        /* entry animation; also a greyed-out button */
-/* copyPanelWidgets: [0] confirm the copy target (ConfirmEditorRecordSlot),
- * [1] cancel (UpdateSceneControls_021e3720). Their timer and step run
+/* copyPanelWidgets: [0] confirm the copy target (ConfirmObjectCopyTarget),
+ * [1] cancel (PressMakerCopyCancelButton). Their timer and step run
  * the copy afterwards. */
 #define COPY_BUTTON_OK 0
 #define COPY_BUTTON_CANCEL 1
@@ -576,7 +576,7 @@ typedef struct MicrogameMaker {
     CanvasSurface animationFrames[4];
     CanvasSurface promptImage;               /* 0x02578 DrawEditorPromptBackground */
     /* 0x025A0 / 0x025C8 192 x 128 pictures of the game's start
-     * (DrawMicrogameThumbnail, CreateMicrogamePreviewRuntime): the
+     * (DrawMicrogameThumbnail, DrawGameStartPictures): the
      * background alone and the whole scene. */
     CanvasSurface backgroundPicture;
     CanvasSurface scenePicture;
@@ -663,7 +663,7 @@ typedef struct MicrogameMaker {
     unsigned char promptSprite[0x1DEB4 - 0x1DD24]; /* 0x1DD24 ConstructPromptSprite */
     MakerWidget scriptSprite;                /* 0x1DEB4 used by the scene script */
     unsigned char sceneText[0x1E414 - 0x1E024];    /* 0x1E024 ConstructSceneTextWidget */
-    /* 0x1E414 the screen fade: ShowControlWithParams(&fade, 2, 16, 1, 1)
+    /* 0x1E414 the screen fade: StartDisplayFade(&fade, 2, 16, 1, 1)
      * before leaving, (.., 1, 16, 1, 1) after arriving; its done callback
      * (fade + 0xB4) runs at the end. */
     MakerList fade;
@@ -742,7 +742,7 @@ MAKER_FIELD(MicrogameMaker, longPreview, 0x1A964);
 MAKER_FIELD(MicrogameMaker, commandSprite, 0x1DBB4);
 MAKER_FIELD(MicrogameMaker, promptSprite, 0x1DD24);
 /* The prompt sprite starts with a sprite control (its done callback runs
- * when the saving window's animation ends, OpenSceneModePrompt_021e63e0). */
+ * when the saving window's animation ends, SaveAndQuitMaker). */
 #define MAKER_PROMPT_SPRITE(scene) ((MakerWidget *)(scene)->promptSprite)
 MAKER_FIELD(MicrogameMaker, scriptSprite, 0x1DEB4);
 MAKER_FIELD(MicrogameMaker, sceneText, 0x1E024);
@@ -776,8 +776,8 @@ MAKER_CHECK(MAKER_BASE_WIDGET_FLAGS_OFFSET == 0xC84 + 0x2C);
 /* Addressed as a byte of the scene: written through the widget the
  * compiler keeps the widget's address in a register and the code differs. */
 #define MAKER_BASE_WIDGET_FLAGS(scene) (((unsigned char *)(scene))[MAKER_BASE_WIDGET_FLAGS_OFFSET])
-/* The base's help text (SceneBase.helpText, wwdiy/scene.h): SetModeIfChanged
- * and ResetScrollState take it (UpdateCreationModeTabText). */
+/* The base's help text (SceneBase.helpText, wwdiy/scene.h): SetHelpText
+ * and RestartHelpText take it (UpdateMakerHelpText). */
 #define MAKER_HELP_BAR(scene) SCENE_HELP_TEXT(&(scene)->base)
 
 #endif

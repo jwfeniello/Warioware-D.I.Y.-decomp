@@ -5,7 +5,7 @@
 #define LoadTwoResources target_0200136c
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define SetSpriteAnimParams target_020118bc
 /* NAMES END */
 #include "wwdiy/menu_ui.h"
@@ -21,7 +21,7 @@ extern u8 target_020c28ac[];
 extern u8 target_020c28b8[];
 extern void SetSpriteAnimationIndex();
 extern void SetControlVisibility();
-extern void AttachChildToVector_02010eb0();
+extern void AddDisplayChild();
 extern void SetSpriteAnimParams();
 
 /* Sets up the event processor's sprite, when sprite files are given: it
@@ -43,6 +43,6 @@ void SetUpEventProcSprite(EventProc *proc, int palette, int characters, int firs
   }
   LoadTwoResources((u32) target_020c28ac);
   LoadCanvasCharFile(&proc->image, (u32) target_020c28b8, 0, 0);
-  AttachChildToVector_02010eb0(proc, &proc->sprite);
+  AddDisplayChild(proc, &proc->sprite);
   return;
 }

@@ -6,9 +6,9 @@
 #define gGraphicsEditTarget target_021a2c94
 #define CopyCanvasLayerBuffer target_02012c1c
 #define gScreens target_020c94f4
-#define SetupSpriteTileOffset target_02016860
+#define UploadTileLayer target_02016860
 #define gNoCallback target_020bfc00
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define RefreshGraphicsEditorState target_021eca68
 #define DrawEditedAnimationName target_021f29d0
 #define PlaceColorMark target_021f35e0
@@ -33,8 +33,8 @@ extern s32 gScreens;
 extern s32 gGraphicsEditFrame;     /* frame being edited */
 extern s32 gGraphicsEditTarget;     /* enum GraphicsEditTarget */
 void SetControlVisibility(void *, s32);
-void ShowControlWithParams(void *, s32, s32, s32, s32);
-void SetupSpriteTileOffset(GraphicsTileLayer *);
+void StartDisplayFade(void *, s32, s32, s32, s32);
+void UploadTileLayer(GraphicsTileLayer *);
 void RefreshGraphicsEditorState(GraphicsEditor *);
 void DrawEditedAnimationName(GraphicsEditor *);
 void PlaceColorMark(GraphicsEditor *);
@@ -136,15 +136,15 @@ void ShowGraphicsEditorMainControls(GraphicsEditor *editor)
   *((s32 *) (((u8 *) (&gScreens)) + SCREEN_SETTINGS_SIZE + SCREEN_LAYERS)) = 0x1F; /* BG0-BG3, OBJ */
   CopyCanvasLayerBuffer(&editor->mainCanvas[gGraphicsEditFrame], &editor->canvas[gGraphicsEditFrame][editor->canvasBuffer]);
   CopyCanvasLayerBuffer(&editor->subCanvas[gGraphicsEditFrame], &editor->canvas[gGraphicsEditFrame][editor->canvasBuffer]);
-  SetupSpriteTileOffset(&editor->mainLayers[gGraphicsEditFrame]);
+  UploadTileLayer(&editor->mainLayers[gGraphicsEditFrame]);
   frame = 0;
   do
   {
-    SetupSpriteTileOffset(&editor->subLayers[frame]);
+    UploadTileLayer(&editor->subLayers[frame]);
     frame += 1;
   }
   while (frame < GRAPHICS_CANVAS_FRAMES);
-  ShowControlWithParams(editor->gridControl, 1, 0x10, 1, 1);
+  StartDisplayFade(editor->gridControl, 1, 0x10, 1, 1);
   editor->gridControlCallback = gNoCallback;
   RefreshGraphicsEditorState(editor);
 }

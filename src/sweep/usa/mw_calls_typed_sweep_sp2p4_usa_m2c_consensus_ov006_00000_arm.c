@@ -2,7 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestructFactoryScene ov006_021de6f4_usa_m2c_consensus_sweep_sp2p4_byte
 #define DeleteFactoryScene ov006_021de8b0_usa_m2c_consensus_sweep_sp2p4_byte
-#define DestructWidgetList_02012908 target_02012908
+#define DestructDisplayContainer target_02012908
 #define DestructWidget_02012898 target_02012898
 #define DestroyArray target_020b6020
 #define DestroySoundHandle target_02005b70
@@ -18,7 +18,7 @@
 /* NAMES END */
 #include "wwdiy/factory_settings.h"
 
-void *DestructWidgetList_02012908(void *);
+void *DestructDisplayContainer(void *);
 void *DestructMicInput(FactoryMicInput *);
 void *DestructMenuWidget(Keyboard *);
 /* The vtables, as in ConstructOverlay06Scene. */
@@ -52,19 +52,19 @@ FactoryScene *DestructFactoryScene(FactoryScene *scene) {
     DestroySoundHandle(scene->widget51E0.sound);
     DestroyMemberAt20(scene->widget51E0.motion);
     DestroyArray(scene->titleSprites, 3, sizeof(FactorySprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->titleList);
+    DestructDisplayContainer(&scene->titleList);
     DestroyArray(scene->buttons, 4, sizeof(FactorySprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->buttonList);
+    DestructDisplayContainer(&scene->buttonList);
     DestroyArray(scene->eraseSprites, 3, sizeof(FactorySprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->eraseList);
+    DestructDisplayContainer(&scene->eraseList);
     DestroyArray(&scene->micMeter, 1, sizeof(FactorySprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->micList);
+    DestructDisplayContainer(&scene->micList);
     DestroyArray(scene->soundOptions, 3, sizeof(FactorySprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->soundList);
+    DestructDisplayContainer(&scene->soundList);
     DestroyArray(scene->brandSprites, 6, sizeof(FactorySprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->brandList);
+    DestructDisplayContainer(&scene->brandList);
     DestroyArray(scene->menuItems, 7, sizeof(FactorySprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->menuList);
+    DestructDisplayContainer(&scene->menuList);
     DestructTilemap(scene->windowFrames[1]);
     DestructTilemap(scene->windowFrames[0]);
     DestructImageBuffer(&scene->windowImage);
@@ -87,19 +87,19 @@ FactoryScene *DeleteFactoryScene(FactoryScene *scene) {
     DestroySoundHandle(scene->widget51E0.sound);
     DestroyMemberAt20(scene->widget51E0.motion);
     DestroyArray(scene->titleSprites, 3, sizeof(FactorySprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->titleList);
+    DestructDisplayContainer(&scene->titleList);
     DestroyArray(scene->buttons, 4, sizeof(FactorySprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->buttonList);
+    DestructDisplayContainer(&scene->buttonList);
     DestroyArray(scene->eraseSprites, 3, sizeof(FactorySprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->eraseList);
+    DestructDisplayContainer(&scene->eraseList);
     DestroyArray(&scene->micMeter, 1, sizeof(FactorySprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->micList);
+    DestructDisplayContainer(&scene->micList);
     DestroyArray(scene->soundOptions, 3, sizeof(FactorySprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->soundList);
+    DestructDisplayContainer(&scene->soundList);
     DestroyArray(scene->brandSprites, 6, sizeof(FactorySprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->brandList);
+    DestructDisplayContainer(&scene->brandList);
     DestroyArray(scene->menuItems, 7, sizeof(FactorySprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->menuList);
+    DestructDisplayContainer(&scene->menuList);
     DestructTilemap(scene->windowFrames[1]);
     DestructTilemap(scene->windowFrames[0]);
     DestructImageBuffer(&scene->windowImage);

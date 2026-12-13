@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SceneInit_021e078c ov019_021e078c_usa_SceneInit
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define AttachSpriteWidgetToVector target_020114b0
 #define SetControlVisibility target_0200ea20
 #define LoadScreenTilemap target_02009380
@@ -22,7 +22,7 @@
 #define gMessageBank target_021a2760
 #define SetBgScrollY target_0200f580
 #define StartWidgetMotionSequence target_0200f8c0
-#define InitPreviewDescriptor target_02016854
+#define SetTileLayer target_02016854
 #define GetAbsoluteX target_0200eed4
 #define GetAbsoluteY target_0200eeec
 #define IsSceneEnabled target_02039dbc
@@ -32,9 +32,9 @@
 #define InitCanvasSurface target_01ff82f0
 #define LoadTwoResources target_0200136c
 #define PlaySoundIfEnabled target_02005b84
-#define LoadSceneCharResource target_0200aff0
+#define LoadObjCharFile target_0200aff0
 #define LoadMessageBank target_0200c2e0
-#define ClearFlagAndRefresh_0200d49c target_0200d49c
+#define JumpMotionToEnd target_0200d49c
 #define StartAnimationSimple target_0200d730
 #define StartWidgetMotionToPosition target_0200f190
 #define StartSlideInFromLeft target_0200f3b4
@@ -54,6 +54,7 @@
 #define IsEditedGameComplete target_02206b60
 #define GetMessageString target_0200c3cc
 #define gRandom target_01ffe200
+#define gSound target_020ca010
 #define gPalettes target_021a0a6c
 #define gMainBg1 target_021a0ae4
 #define gSubBg1 target_021a0b34
@@ -72,13 +73,13 @@
 #define ResetBackgroundLayers target_02009b20
 #define ResetAllBackgroundLayers target_02009bc8
 #define SetAnimationTotalDuration target_0200ac00
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define SetupScrollerNoOffset target_0200f388
-#define SetScrollXY target_0200f558
+#define SetDiagonalSlideOutMotion target_0200f558
 #define StartSlideInVertical target_0200f5a4
-#define SetMenuEntriesField58 target_020116e0
-#define ShowControlWithParams target_02012198
+#define SetChildrenReceiver target_020116e0
+#define StartDisplayFade target_02012198
 #define RebuildObjectAnimationTiles target_020343ac
 #define InitializeScenePromptControls target_02035678
 #define LoadSceneExtendedPalettes target_02035b5c
@@ -153,7 +154,7 @@ extern "C" u32 * LoadAndRegisterTextureFile(...);
 extern "C" u32 SeekControlAnimationToEnd(...);
 extern "C" u8 gRandom[];
 extern "C" u8 gScreens[];
-extern "C" u8 target_020ca010[];
+extern "C" u8 gSound[];
 extern "C" u8 gPalettes[];
 extern "C" u8 gBgLayers[];
 extern "C" u8 gMainBg1[];
@@ -245,18 +246,18 @@ extern "C" void ResetBackgroundLayers(...);
 extern "C" void ResetAllBackgroundLayers(...);
 extern "C" void SetSpriteAnimationIndex(...);
 extern "C" void SetAnimationTotalDuration(...);
-extern "C" void LoadSceneCharResource(...);
+extern "C" void LoadObjCharFile(...);
 extern "C" void LoadMessageBank(...);
-extern "C" void ClearFlagAndRefresh_0200d49c(...);
+extern "C" void JumpMotionToEnd(...);
 extern "C" void StartAnimationSimple(...);
-extern "C" void UpdateAnimationTimer(...);
+extern "C" void ClearMotion(...);
 extern "C" void SetControlVisibility(...);
 extern "C" void MoveWidgetToAbsolutePositionAlt(...);
 extern "C" void StartWidgetMotionToPosition(...);
 extern "C" void SetupScrollerNoOffset(...);
 extern "C" void StartSlideInFromLeft(...);
 extern "C" void SetControlOffsetY(...);
-extern "C" void SetScrollXY(...);
+extern "C" void SetDiagonalSlideOutMotion(...);
 extern "C" void SetBgScrollY(...);
 extern "C" void StartSlideInVertical(...);
 extern "C" void SetWidgetPositionX(...);
@@ -264,14 +265,14 @@ extern "C" void SetWidgetPositionY(...);
 extern "C" void StartSlideInDiagonal(...);
 extern "C" void SetControlOffsetYAndRefresh(...);
 extern "C" void StartWidgetMotionSequence(...);
-extern "C" void AttachChildToVector_02010eb0(...);
+extern "C" void AddDisplayChild(...);
 extern "C" void AttachSpriteWidgetToVector(...);
 extern "C" void SetWidgetListVisibility(...);
-extern "C" void SetMenuEntriesField58(...);
+extern "C" void SetChildrenReceiver(...);
 extern "C" void SetSpriteAnimParams(...);
 extern "C" void SetEntryAnimation(...);
-extern "C" void ShowControlWithParams(...);
-extern "C" void InitPreviewDescriptor(...);
+extern "C" void StartDisplayFade(...);
+extern "C" void SetTileLayer(...);
 extern "C" void SetMicrogameDisplayGame(...);
 extern "C" void RebuildObjectAnimationTiles(...);
 extern "C" void InitializeScenePromptControls(...);
@@ -335,8 +336,8 @@ extern "C" void SceneInit_021e078c(undefined *arg0)
   LoadBackgroundDefault(((u32)gPalettes),0x38,((u32)target_0220f18c),0);
   LoadEditorBackgrounds(arg0,1);
   LoadScreenTilemap((undefined *)((u32)gBgLayers),((u32)target_0220f198),0,0);
-  LoadSceneCharResource(0x10,((u32)target_0220f1a4),0,1);
-  LoadSceneCharResource(0x20,((u32)target_0220f1b4),0,1);
+  LoadObjCharFile(0x10,((u32)target_0220f1a4),0,1);
+  LoadObjCharFile(0x20,((u32)target_0220f1b4),0,1);
   puVar4 = (unsigned char *)(LoadAndRegisterPaletteFile((int)(arg0 + 0x24d8),((u32)target_0220f1c4),0));
   *(undefined **)(arg0 + 0x24c8) = puVar4;
   puVar4 = (unsigned char *)(LoadAndRegisterTextureFile((int)(arg0 + 0x24dc),((u32)target_0220f1d0),0));
@@ -581,7 +582,7 @@ extern "C" void SceneInit_021e078c(undefined *arg0)
   AttachSpriteWidgetToVector(arg0 + 0x22f28,(int)(arg0 + 0x23000),((u32)target_02208bfc),2,(int)puVar4,*(int *)(arg0 + 0x24e0)
                 ,*(int *)(arg0 + 0x24e4),0);
   SetControlOffsetY(arg0 + 0x2ac8,0x20);
-  SetScrollXY(arg0 + 0x2c38,0x20);
+  SetDiagonalSlideOutMotion(arg0 + 0x2c38,0x20);
   StartSlideInDiagonal((int)(arg0 + 0x2da8),0x20);
   SetWidgetPositionX((int)(arg0 + 0x2f18),0x20);
   StartSlideInVertical((int)(arg0 + 0x3088),0x20);
@@ -656,7 +657,7 @@ extern "C" void SceneInit_021e078c(undefined *arg0)
       puVar4 = arg0 + 0x38;
     }
     SetupScrollerNoOffset(arg0 + iVar5 * 0x170 + 0x6f70,0x48,8,(int)puVar4,0,0);
-    ClearFlagAndRefresh_0200d49c(arg0 + iVar5 * 0x170 + 0x6f70 + 0x24);
+    JumpMotionToEnd(arg0 + iVar5 * 0x170 + 0x6f70 + 0x24);
     iVar5 = iVar5 + 1;
   } while (iVar5 < 2);
   SetEntryAnimation(arg0 + 0x76a0,0,(*(s32 *)gEditLock));
@@ -699,7 +700,7 @@ extern "C" void SceneInit_021e078c(undefined *arg0)
   *(ushort *)(arg0 + 0x7ecc) = *(ushort *)(arg0 + 0x7ecc) & 0xf3ff | 0x800;
   SetControlVisibility(arg0 + 0xe978,0);
   SetControlVisibility(arg0 + 0xe808,0);
-  UpdateAnimationTimer(arg0 + 0xe82c);
+  ClearMotion(arg0 + 0xe82c);
   StartAnimationSimple((int)(arg0 + 0xe82c),0,-1);
   StartAnimationSimple((int)(arg0 + 0xe82c),0x1e,-1);
   arg0[0xe834] = arg0[0xe834] & 0xfe | 1;
@@ -717,7 +718,7 @@ extern "C" void SceneInit_021e078c(undefined *arg0)
   *(undefined4 *)(arg0 + 0xeb44) = (*(u32 *)(target_0220b5e0+0x538));
   *(int *)(arg0 + 0xeb48) = iVar5;
   arg0[0xeb08] = arg0[0xeb08] | 0x20;
-  AttachChildToVector_02010eb0(arg0 + 0xd8d0);
+  AddDisplayChild(arg0 + 0xd8d0);
   puVar4 = arg0;
   if (arg0 != (undefined *)0x0) {
     puVar4 = arg0 + 0x38;
@@ -748,15 +749,15 @@ extern "C" void SceneInit_021e078c(undefined *arg0)
   iVar5 = 0;
   do {
     AnimateEditorSlotControlMove(arg0,iVar5,iVar5 + 1);
-    ClearFlagAndRefresh_0200d49c(arg0 + iVar5 * 0x170 + 0xedd4);
+    JumpMotionToEnd(arg0 + iVar5 * 0x170 + 0xedd4);
     iVar5 = iVar5 + 1;
   } while (iVar5 < 3);
-  AttachChildToVector_02010eb0(arg0 + 0xec00);
-  AttachChildToVector_02010eb0(arg0 + 0xec00);
-  AttachChildToVector_02010eb0(arg0 + 0xec00);
-  AttachChildToVector_02010eb0(arg0 + 0xec00);
-  AttachChildToVector_02010eb0(arg0 + 0xec00);
-  AttachChildToVector_02010eb0(arg0 + 0xecd8);
+  AddDisplayChild(arg0 + 0xec00);
+  AddDisplayChild(arg0 + 0xec00);
+  AddDisplayChild(arg0 + 0xec00);
+  AddDisplayChild(arg0 + 0xec00);
+  AddDisplayChild(arg0 + 0xec00);
+  AddDisplayChild(arg0 + 0xecd8);
   arg0[0xec20] = arg0[0xec20] | 0x80;
   arg0[0xecf8] = arg0[0xecf8] | 0x80;
   *(undefined2 *)(arg0 + 0xf6e4) = 0x60;
@@ -767,7 +768,7 @@ extern "C" void SceneInit_021e078c(undefined *arg0)
   *(undefined2 *)(arg0 + 0xf7a4) = 3;
   arg0[0xf7bc] = 1;
   *(undefined4 *)(arg0 + 0xf7c0) = 2;
-  AttachChildToVector_02010eb0(arg0 + 0xf370);
+  AddDisplayChild(arg0 + 0xf370);
   *(undefined2 *)(arg0 + 0xf5cc) = 0x60;
   *(undefined2 *)(arg0 + 0xf5ce) = 0x40;
   *(undefined2 *)(arg0 + 0xf6b4) = 0x20;
@@ -778,7 +779,7 @@ extern "C" void SceneInit_021e078c(undefined *arg0)
   *(undefined4 *)(arg0 + 0xf6a8) = 2;
   *(undefined **)(arg0 + 0xf6bc) = arg0 + 0xfa30;
   *(undefined **)(arg0 + 0xf6c0) = arg0 + 0xf8c0;
-  AttachChildToVector_02010eb0(arg0 + 0xf370);
+  AddDisplayChild(arg0 + 0xf370);
   SetControlVisibility(arg0 + 0xf370,0);
   puVar4 = arg0;
   if (arg0 != (undefined *)0x0) {
@@ -793,7 +794,7 @@ extern "C" void SceneInit_021e078c(undefined *arg0)
   *(undefined4 *)(arg0 + 0xfe00) = 2;
   *(undefined **)(arg0 + 0xfe14) = arg0 + 0xfa30;
   *(undefined **)(arg0 + 0xfe18) = arg0 + 0xf8c0;
-  AttachChildToVector_02010eb0(arg0 + 0xf7e8);
+  AddDisplayChild(arg0 + 0xf7e8);
   SetControlVisibility(arg0 + 0xf7e8,0);
   puVar4 = arg0;
   if (arg0 != (undefined *)0x0) {
@@ -824,7 +825,7 @@ extern "C" void SceneInit_021e078c(undefined *arg0)
   *(undefined2 *)(arg0 + 0x10fa4) = 1;
   arg0[0x10fbc] = 1;
   *(undefined4 *)(arg0 + 0x10fc0) = 2;
-  AttachChildToVector_02010eb0(arg0 + 0xfe28);
+  AddDisplayChild(arg0 + 0xfe28);
   SetControlVisibility(arg0 + 0xfe28,0);
   puVar4 = arg0;
   if (arg0 != (undefined *)0x0) {
@@ -855,7 +856,7 @@ extern "C" void SceneInit_021e078c(undefined *arg0)
     *(undefined2 *)(arg0 + iVar5 * 0x118 + 0x1815e) = *(undefined2 *)(iVar5 * 0x40 + 0x220ee34);
     *(undefined2 *)(arg0 + iVar5 * 0x118 + 0x1821c) = 1;
     *(undefined4 *)(arg0 + iVar5 * 0x118 + 0x18238) = 0;
-    AttachChildToVector_02010eb0(arg0 + 0x18070);
+    AddDisplayChild(arg0 + 0x18070);
     iVar5 = iVar5 + 1;
   } while (iVar5 < 4);
   *(ushort *)(arg0 + 0x1b50c) = *(ushort *)(arg0 + 0x1b50c) & 0xf3ff | 0xc00;
@@ -865,7 +866,7 @@ extern "C" void SceneInit_021e078c(undefined *arg0)
   iVar5 = (*(s32 *)(target_0220b5e0+0x3dc)) + -0x70;
   *(undefined4 *)(arg0 + 0x1cb7c) = (*(u32 *)(target_0220b5e0+0x3d8));
   *(int *)(arg0 + 0x1cb80) = iVar5;
-  AttachChildToVector_02010eb0(arg0 + 0x1c450);
+  AddDisplayChild(arg0 + 0x1c450);
   iVar5 = (*(s32 *)(target_0220b5e0+0x3cc)) + -0x70;
   *(undefined4 *)(arg0 + 0x1db84) = (*(u32 *)(target_0220b5e0+0x3c8));
   *(int *)(arg0 + 0x1db88) = iVar5;
@@ -880,8 +881,8 @@ extern "C" void SceneInit_021e078c(undefined *arg0)
   *(int *)(arg0 + 0x1dd00) = iVar5;
   MoveWidgetToAbsolutePositionAlt(arg0 + 0x1e5e0,0,-0x10,8,'\x04');
   arg0[0x1e60c] = arg0[0x1e60c] & 0xfe;
-  AttachChildToVector_02010eb0(arg0 + 0x1d460);
-  AttachChildToVector_02010eb0(arg0 + 0x1d460);
+  AddDisplayChild(arg0 + 0x1d460);
+  AddDisplayChild(arg0 + 0x1d460);
   *(undefined4 *)(arg0 + 0x1f400) = 0;
   *(undefined4 *)(arg0 + 0x1f3ec) = 1;
   *(undefined2 *)(arg0 + 0x1f324) = 0x80;
@@ -922,7 +923,7 @@ extern "C" void SceneInit_021e078c(undefined *arg0)
   *(undefined4 *)(arg0 + 0x1f950) = 0;
   *(undefined2 *)(arg0 + 0x1f874) = 0x80;
   *(undefined2 *)(arg0 + 0x1f876) = 0x68;
-  AttachChildToVector_02010eb0(arg0 + 0x1f788);
+  AddDisplayChild(arg0 + 0x1f788);
   *(ushort *)(arg0 + 0x2065c) = *(ushort *)(arg0 + 0x2065c) & 0xf3ff | 0x400;
   *(ushort *)(arg0 + 0x207cc) = *(ushort *)(arg0 + 0x207cc) & 0xf3ff | 0x800;
   iVar5 = 0;
@@ -964,7 +965,7 @@ extern "C" void SceneInit_021e078c(undefined *arg0)
     iVar6 = (*(s32 *)(target_0220b5e0+0x47c)) + -0x70;
     *(undefined4 *)(arg0 + iVar7 + 0x218bc) = (*(u32 *)(target_0220b5e0+0x478));
     *(int *)(arg0 + iVar7 + 0x218c0) = iVar6;
-    AttachChildToVector_02010eb0(arg0 + 0x21750);
+    AddDisplayChild(arg0 + 0x21750);
     puVar4 = arg0 + iVar7 + 0x24870;
     SetSpriteAnimParams(puVar4,*(int *)(arg0 + 0x24e0),*(int *)(arg0 + 0x24e4),0);
     SetSpriteAnimationIndex(puVar4 + 200,0xda);
@@ -988,9 +989,9 @@ extern "C" void SceneInit_021e078c(undefined *arg0)
     *(ushort *)(puVar8 + 0x164) = *(ushort *)(puVar8 + 0x164) & 0xf3ff | 0x800;
     *(short *)(arg0 + iVar7 + 0x25e14) = sVar2 + 0x34;
     *(short *)(arg0 + iVar7 + 0x25e16) = sVar3;
-    AttachChildToVector_02010eb0(arg0 + 0x22f28);
-    AttachChildToVector_02010eb0(arg0 + 0x22f28);
-    AttachChildToVector_02010eb0(arg0 + 0x22f28);
+    AddDisplayChild(arg0 + 0x22f28);
+    AddDisplayChild(arg0 + 0x22f28);
+    AddDisplayChild(arg0 + 0x22f28);
     iVar5 = iVar5 + 1;
   } while (iVar5 < 0xf);
   arg0[0x21824] = 1;
@@ -1008,7 +1009,7 @@ extern "C" void SceneInit_021e078c(undefined *arg0)
       puVar4 = arg0 + 0x38;
     }
     *(undefined **)(arg0 + iVar7 + 0x274c0) = puVar4;
-    AttachChildToVector_02010eb0(arg0 + 0x27390);
+    AddDisplayChild(arg0 + 0x27390);
     iVar5 = iVar5 + 1;
   } while (iVar5 < 0x28);
   puVar4 = arg0;
@@ -1024,40 +1025,40 @@ extern "C" void SceneInit_021e078c(undefined *arg0)
   }
   *(undefined **)(arg0 + 0x2b230) = puVar4;
   arg0[0x2b1f9] = arg0[0x2b1f9] & 0xfe | 1;
-  AttachChildToVector_02010eb0(arg0 + 0x38);
-  AttachChildToVector_02010eb0(arg0 + 0x38);
-  AttachChildToVector_02010eb0(arg0 + 0x38);
-  AttachChildToVector_02010eb0(arg0 + 0x38);
-  AttachChildToVector_02010eb0(arg0 + 0x38);
-  AttachChildToVector_02010eb0(arg0 + 0x38);
-  AttachChildToVector_02010eb0(arg0 + 0x38);
-  AttachChildToVector_02010eb0(arg0 + 0x38);
-  AttachChildToVector_02010eb0(arg0 + 0x38);
-  AttachChildToVector_02010eb0(arg0 + 0x38);
-  AttachChildToVector_02010eb0(arg0 + 0x38);
-  AttachChildToVector_02010eb0(arg0 + 0x38);
-  AttachChildToVector_02010eb0(arg0 + 0x38);
-  AttachChildToVector_02010eb0(arg0 + 0x38);
-  AttachChildToVector_02010eb0(arg0 + 0x38);
-  AttachChildToVector_02010eb0(arg0 + 0x38);
-  AttachChildToVector_02010eb0(arg0 + 0x38);
-  AttachChildToVector_02010eb0(arg0 + 0x38);
-  AttachChildToVector_02010eb0(arg0 + 0x38);
-  AttachChildToVector_02010eb0(arg0 + 0x38);
-  AttachChildToVector_02010eb0(arg0 + 0x38);
-  AttachChildToVector_02010eb0(arg0 + 0x38);
-  AttachChildToVector_02010eb0(arg0 + 0x38);
-  AttachChildToVector_02010eb0(arg0 + 0x38);
-  AttachChildToVector_02010eb0(arg0 + 0x38);
-  AttachChildToVector_02010eb0(arg0 + 0x38);
-  AttachChildToVector_02010eb0(arg0 + 0x38);
-  AttachChildToVector_02010eb0(arg0 + 0x38);
-  AttachChildToVector_02010eb0(arg0 + 0x38);
-  AttachChildToVector_02010eb0(arg0 + 0x38);
-  AttachChildToVector_02010eb0(arg0 + 0x38);
-  AttachChildToVector_02010eb0(arg0 + 0x38);
-  AttachChildToVector_02010eb0(arg0 + 0x38);
-  AttachChildToVector_02010eb0(arg0 + 0x38);
+  AddDisplayChild(arg0 + 0x38);
+  AddDisplayChild(arg0 + 0x38);
+  AddDisplayChild(arg0 + 0x38);
+  AddDisplayChild(arg0 + 0x38);
+  AddDisplayChild(arg0 + 0x38);
+  AddDisplayChild(arg0 + 0x38);
+  AddDisplayChild(arg0 + 0x38);
+  AddDisplayChild(arg0 + 0x38);
+  AddDisplayChild(arg0 + 0x38);
+  AddDisplayChild(arg0 + 0x38);
+  AddDisplayChild(arg0 + 0x38);
+  AddDisplayChild(arg0 + 0x38);
+  AddDisplayChild(arg0 + 0x38);
+  AddDisplayChild(arg0 + 0x38);
+  AddDisplayChild(arg0 + 0x38);
+  AddDisplayChild(arg0 + 0x38);
+  AddDisplayChild(arg0 + 0x38);
+  AddDisplayChild(arg0 + 0x38);
+  AddDisplayChild(arg0 + 0x38);
+  AddDisplayChild(arg0 + 0x38);
+  AddDisplayChild(arg0 + 0x38);
+  AddDisplayChild(arg0 + 0x38);
+  AddDisplayChild(arg0 + 0x38);
+  AddDisplayChild(arg0 + 0x38);
+  AddDisplayChild(arg0 + 0x38);
+  AddDisplayChild(arg0 + 0x38);
+  AddDisplayChild(arg0 + 0x38);
+  AddDisplayChild(arg0 + 0x38);
+  AddDisplayChild(arg0 + 0x38);
+  AddDisplayChild(arg0 + 0x38);
+  AddDisplayChild(arg0 + 0x38);
+  AddDisplayChild(arg0 + 0x38);
+  AddDisplayChild(arg0 + 0x38);
+  AddDisplayChild(arg0 + 0x38);
   iVar5 = CheckScriptSceneReady(arg0 + 0x2b424);
   if (iVar5 != 0) {
     InitSceneScriptControls(arg0);
@@ -1101,7 +1102,7 @@ extern "C" void SceneInit_021e078c(undefined *arg0)
   if (arg0 != (undefined *)0x0) {
     puVar4 = arg0 + 0x38;
   }
-  SetMenuEntriesField58(arg0 + 0x38,(int)puVar4);
+  SetChildrenReceiver(arg0 + 0x38,(int)puVar4);
   SetWidgetListVisibility(arg0 + 0x38,0);
   SetControlVisibility(arg0 + 0x29f0,1);
   SetControlVisibility(arg0 + 0x55e8,1);
@@ -1132,9 +1133,9 @@ extern "C" void SceneInit_021e078c(undefined *arg0)
   else {
     WritePackedTileRegion(arg0 + 0x2b878,(u8 *)(*(u32 * *)gSaveWriteRecord) + 0x100);
   }
-  InitPreviewDescriptor(arg0 + 0x2b978,(int)(arg0 + 0x2b878),0x17,1);
-  InitPreviewDescriptor(arg0 + 0x2b984,(int)(arg0 + 0x2b878),0x27,1);
-  InitPreviewDescriptor(arg0 + 0x2b990,(int)(arg0 + 0x2b8f8),0x37,1);
+  SetTileLayer(arg0 + 0x2b978,(int)(arg0 + 0x2b878),0x17,1);
+  SetTileLayer(arg0 + 0x2b984,(int)(arg0 + 0x2b878),0x27,1);
+  SetTileLayer(arg0 + 0x2b990,(int)(arg0 + 0x2b8f8),0x37,1);
   ApplyTextFieldBuffer((int)(arg0 + 0x73c0));
   DrawAllObjectSlotPreviews((int)arg0);
   RefreshEditorObjectToolbar(arg0,1,1,0);
@@ -1148,8 +1149,8 @@ extern "C" void SceneInit_021e078c(undefined *arg0)
   if (iVar5 == 0) {
     SelectSecondEditorTab(arg0,(undefined *)0x0);
   }
-  CheckFileExistsWhenIdle((undefined *)((u32)target_020ca010),0x1e);
-  ShowControlWithParams(arg0 + 0x2b1d8,1,0x10,1,'\x01');
+  CheckFileExistsWhenIdle((undefined *)((u32)gSound),0x1e);
+  StartDisplayFade(arg0 + 0x2b1d8,1,0x10,1,'\x01');
   *(undefined4 *)(arg0 + 0x2b28c) = 0;
   *(undefined4 *)(arg0 + 0x2b290) = 0;
   iVar5 = IsSceneEnabled();

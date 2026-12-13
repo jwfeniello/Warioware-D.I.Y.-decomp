@@ -1,43 +1,45 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define MessagesEqual main_0201b7c4_usa_MessagesEqual
-#define MemCopyWrapper target_0201856c
+#define MpAssertFailed target_0201856c
 /* NAMES END */
-typedef unsigned int u32;
-typedef unsigned short u16;
-typedef unsigned char u8;
+#include "wwdiy/multiplayer.h"
 
-extern "C" void MemCopyWrapper(int line);
+extern "C" void MpAssertFailed(int line);
 
-#define B(p, o) (*(u8 *)((p) + (o)))
-#define H(p, o) (*(u16 *)((p) + (o)))
-#define W(p, o) (*(u32 *)((p) + (o)))
+/* payload views: words at 0x04/0x08/0x0C, bytes at 0x08 and 0x0C */
+#define WORD(r, i) ((r)->u.words[i])
+#define BYTE8(r) ((r)->u.bytes[4])
+#define BYTEC(r) ((r)->u.bytes[8])
 
-extern "C" int MessagesEqual(u8 *a, u8 *b) {
-    if (a[0] != b[0] || B(a, 0x10) != B(b, 0x10))
+/* Whether two records are the same message: same kind, same AID and the
+ * same fields for that kind (the fields EncodeRecordBlock sends). */
+extern "C" int MessagesEqual(MpRecord *a, MpRecord *b) {
+    if (a->kind != b->kind || a->aid != b->aid)
         return 0;
-    switch (a[0]) {
+    switch (a->kind) {
     case 1:
-        return B(a, 4) == B(b, 4);
+        return a->u.bytes[0] == b->u.bytes[0];
     case 2:
         return 1;
-    case 3:
-        return B(a, 4) == B(b, 4) && B(a, 5) == B(b, 5) && H(a, 6) == H(b, 6);
-    case 4:
-        return W(a, 4) == W(b, 4) && B(a, 8) == B(b, 8);
-    case 5:
-        return W(a, 4) == W(b, 4);
-    case 6:
-        return W(a, 4) == W(b, 4);
-    case 7:
-        return W(a, 4) == W(b, 4);
+    case MP_RECORD_PEER_STATE:
+        return a->u.peer.aid == b->u.peer.aid && (unsigned char)a->u.peer.state == (unsigned char)b->u.peer.state &&
+               a->u.peer.value == b->u.peer.value;
+    case MP_RECORD_OPEN:
+        return WORD(a, 0) == WORD(b, 0) && BYTE8(a) == BYTE8(b);
+    case MP_RECORD_CLOSE:
+        return WORD(a, 0) == WORD(b, 0);
+    case MP_RECORD_CLAIM:
+        return WORD(a, 0) == WORD(b, 0);
+    case MP_RECORD_REJECT:
+        return WORD(a, 0) == WORD(b, 0);
     case 8:
-        return W(a, 4) == W(b, 4) && B(a, 8) == B(b, 8) && W(a, 0xc) == W(b, 0xc);
+        return WORD(a, 0) == WORD(b, 0) && BYTE8(a) == BYTE8(b) && WORD(a, 2) == WORD(b, 2);
     case 9:
-        return W(a, 4) == W(b, 4) && W(a, 8) == W(b, 8) && B(a, 0xc) == B(b, 0xc);
+        return WORD(a, 0) == WORD(b, 0) && WORD(a, 1) == WORD(b, 1) && BYTEC(a) == BYTEC(b);
     case 10:
-        return W(a, 4) == W(b, 4) && W(a, 8) == W(b, 8) && B(a, 0xc) == B(b, 0xc);
+        return WORD(a, 0) == WORD(b, 0) && WORD(a, 1) == WORD(b, 1) && BYTEC(a) == BYTEC(b);
     default:
-        MemCopyWrapper(0xc00);
+        MpAssertFailed(3072);
         return 0;
     }
 }

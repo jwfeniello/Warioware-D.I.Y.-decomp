@@ -2,7 +2,7 @@
 #define OpenEditorTextField ov012_021e38e0_usa_OpenEditorTextField
 #define SetControlVisibility target_0200ea20
 #define LoadKeyboard target_0203ac8c
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define ShowKeyboardRandomButton target_0203cd4c
 #define SetKeyboardText target_0203b350
 #define DrawEditorPromptBackground target_02038ca0
@@ -20,7 +20,7 @@
 #define DrawCommandText target_021e74ec
 #define ApplyTextFieldBuffer target_02037518
 #define DrawMakerGameTitle target_021e7594
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 #define PlaySoundEffect target_02005ba4
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
@@ -32,8 +32,8 @@ extern MemberCallbackRecord gMakerCallbacks[];
 int IsMicrogameObjectNameTaken(u8 *, u8 *, int);
 u8 *GetObjectName(u8 *, int), *ClearTextFieldTerminator(u8 *);
 void GetKeyboardResult(u8 *, u8 *, int), DrawCommandText(u8 *),
-    ApplyTextFieldBuffer(u8 *), DrawMakerGameTitle(u8 *), RestartControlAnimation(u8 *, int),
-    SetAnimationActive(u8 *, int), PlaySoundEffect(u8 *, int),
+    ApplyTextFieldBuffer(u8 *), DrawMakerGameTitle(u8 *), StartMotionDelay(u8 *, int),
+    SetMotionReverse(u8 *, int), PlaySoundEffect(u8 *, int),
     ResetKeyboardResult(u8 *);
 }
 extern "C" {
@@ -114,9 +114,9 @@ extern "C" void OpenEditorTextField(MicrogameMaker *scene) {
   CloseControlIfOpen((u8 *)&scene->textEditor.okButton);
   CloseControlIfOpen((u8 *)&scene->textEditor.cancelButton);
   CloseControlIfOpen((u8 *)&scene->textEditor.randomButton);
-  SetAnimationActive((u8 *)&scene->textEditor.okButton, 1);
-  SetAnimationActive((u8 *)&scene->textEditor.cancelButton, 1);
-  SetAnimationActive((u8 *)&scene->textEditor.randomButton, 1);
+  SetMotionReverse((u8 *)&scene->textEditor.okButton, 1);
+  SetMotionReverse((u8 *)&scene->textEditor.cancelButton, 1);
+  SetMotionReverse((u8 *)&scene->textEditor.randomButton, 1);
   LoadEditorTextFieldTilemap((u8 *)scene);
   SetControlVisibility((u8 *)&scene->tabGroup, 0);
   SetControlVisibility((u8 *)&scene->artList, 0);

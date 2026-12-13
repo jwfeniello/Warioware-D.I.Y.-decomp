@@ -10,7 +10,7 @@
 #define IsTutorialScriptDone main_02034e88_usa_m2c
 #define InitCanvasSurface target_01ff82f0
 #define SetRect_02035e20 target_02035e20
-#define FreeResourceSlot target_0200c390
+#define FreeMessageBank target_0200c390
 #define gMessageBank target_021a2760
 #define FillCanvas target_01ff8398
 #define FreeHeapLocked target_0200274c
@@ -27,7 +27,7 @@ typedef s32 M2C_UNK;
  InitCanvasSurface();
  FillCanvas();
  FreeHeapLocked();
- FreeResourceSlot();
+ FreeMessageBank();
  target_02034e08();
  InitializeScenePromptControls();
  SetRect_02035e20();
@@ -70,9 +70,9 @@ void ClampInt_02034dec(s32 *arg0, s32 arg1, s32 arg2) {
 }
 
 void StopTutorialScript(void *arg0) {
-    FreeResourceSlot(&gMessageBank, 0x19);
+    FreeMessageBank(&gMessageBank, 0x19);
     if (M2C_FIELD(arg0, s32 *, 0xDC) != -1) {
-        FreeResourceSlot(&gMessageBank);
+        FreeMessageBank(&gMessageBank);
     }
     M2C_FIELD(arg0, s32 *, 0xDC) = -1;
     if (M2C_FIELD(arg0, s32 *, 4) != 0) {

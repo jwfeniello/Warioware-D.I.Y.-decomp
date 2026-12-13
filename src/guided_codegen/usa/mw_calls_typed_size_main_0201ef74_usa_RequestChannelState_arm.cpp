@@ -1,31 +1,35 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RequestChannelState main_0201ef74_usa_RequestChannelState
+#define RaiseMpError main_0201ef74_usa_RequestChannelState
 #define DisableIrq target_02094b6c
 #define SetIrqDisableBit target_02094b80
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/multiplayer.h"
 extern "C" {
 unsigned DisableIrq();
 void SetIrqDisableBit(unsigned);
 }
+/* Disables interrupts for its lifetime. */
 struct InterruptGuard {
   unsigned prior;
   InterruptGuard() : prior(DisableIrq()) {}
   ~InterruptGuard() { SetIrqDisableBit(prior); }
 };
 
-extern "C" void RequestChannelState(u8 *s, int request) {
+/* Raises `error` (enum MpError) as the pending error. It is ignored while
+ * MP_ERROR_FATAL is pending or in effect, and while another error is
+ * pending or in effect unless it is MP_ERROR_FATAL itself. */
+extern "C" void RaiseMpError(MpMgr *session, int error) {
   InterruptGuard irq;
   int allow = 0;
-  int current = *(int *)(s + 0x23c8), next;
-  if (current == 1 || *(int *)(s + 0x23cc) == 1)
+  int current = session->pendingError;
+  if (current == MP_ERROR_FATAL || session->error == MP_ERROR_FATAL)
     return;
-  if (!current && !*(int *)(s + 0x23cc))
+  if (!current && !session->error)
     allow = 1;
-  else if (request == 1)
+  else if (error == MP_ERROR_FATAL)
     allow = 1;
   if (allow) {
-    *(int *)(s + 0x23c8) = request;
-    s[0x23d0] = 1;
+    session->pendingError = error;
+    session->errorRaised = 1;
   }
 }

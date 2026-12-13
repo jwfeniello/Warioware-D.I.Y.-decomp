@@ -1,26 +1,23 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define GetLastChannelState main_0201e430_usa_table_scans
+#define GetMpTargetState main_0201e430_usa_table_scans
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/multiplayer.h"
 
-typedef int bool;
-typedef unsigned char undefined;
-
-int GetLastChannelState(undefined *arg0)
+/* The state the session will be in once its queued steps are done: the
+ * last queued state, or the current state when nothing is queued. */
+int GetMpTargetState(MpMgr *session)
 
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
+  int last;
+  int i;
 
-  iVar3 = 0;
-  iVar2 = *(int *)(arg0 + 0x2378);
-  for (iVar3 = 0; iVar3 < 16; iVar3++) {
-    int entry = *(int *)(arg0 + iVar3 * 4 + 0x237c);
-    if (entry == 11)
+  last = session->state;
+  for (i = 0; i < MP_STATE_QUEUE_SIZE; i++) {
+    int queued = session->stateQueue[i];
+    if (queued == MP_STATE_END)
       break;
-    iVar2 = entry;
+    last = queued;
   }
-  return iVar2;
+  return last;
 }

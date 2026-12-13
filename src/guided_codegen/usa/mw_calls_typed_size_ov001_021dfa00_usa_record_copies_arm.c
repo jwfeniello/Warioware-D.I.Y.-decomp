@@ -4,7 +4,7 @@
 #define gNoCallback target_020bfc00
 #define QueueCanvasToVram target_01ff87cc
 #define LoadTileResourceAt target_02008fac
-#define SetAnimationCallback target_0200ee5c
+#define PlayMotionWithCallback target_0200ee5c
 #define gScreens target_020c94f4
 #define gSubBg1 target_021a0b34
 /* NAMES END */
@@ -19,7 +19,7 @@ extern SceneCallback gMainMenuCallbacks[];
 extern s32 gMainMenuSelection;
 void QueueCanvasToVram();
 void LoadTileResourceAt();
-void SetAnimationCallback();
+void PlayMotionWithCallback();
 
 /* The sub screen's BG1 x scroll, which the picture scroll advances. */
 #define PICTURE_SCROLL (gScreens[SCREEN_SUB].bgScroll[1][0])
@@ -63,6 +63,6 @@ void ScrollMainMenuPicture(MainMenu *menu, SceneSprite *button) {
     menu->pendingSelection = MAIN_MENU_NO_SELECTION;
     callback = gMainMenuCallbacks[MAIN_MENU_CALLBACK_SHOW_SIGN_AGAIN];
     callback.words[1] -= SCENE_CALLBACK_ADJUST;
-    SetAnimationCallback(menu->sign, 0, callback);
+    PlayMotionWithCallback(menu->sign, 0, callback);
   }
 }

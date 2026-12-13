@@ -5,10 +5,11 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetAnimationIfChanged target_0200aa6c
 #define gPalettes target_021a0a6c
+#define gOamSystem target_021a0b70
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define ApplyStageBackgroundCue target_021edba4
 #define LoadSceneResourceDefault target_02007a58
-#define LoadSceneResourceFile target_0200b0d8
+#define QueueObjCharFile target_0200b0d8
 #define ApplySceneLayerStep_021edde4 target_021edde4
 #define PlaySoundEffectAlt target_02005bb0
 #define PlaySoundIfEnabled target_02005b84
@@ -18,18 +19,18 @@
 #define LoadTwoResources target_0200136c
 #define ApplySceneTileLayerStep target_021ed9a8
 #define LoadPaletteFromBuffer target_02007b0c
-#define LoadSceneResourceMemory target_0200b1c0
+#define QueueObjCharData target_0200b1c0
 #define gPlayMaxLives target_021a2c44
 #define gPlayTempo target_020c0b70
 #define SetSpritePosition_021e920c target_021e920c
 #define SetPlayMusicTempo target_021e41c4
 #define SetTrackTempoAndPitch target_021e42ec
-#define UpdateAnimationTimer target_0200d814
-#define StartWidgetMotionDefault target_0200d75c
+#define ClearMotion target_0200d814
+#define PushShownMotionKeyframe target_0200d75c
 #define _s32_div_f target_020b3f68
 #define SetSceneLayerParams target_02008ddc
 #define SetSpriteAnimParams target_020118bc
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 /* NAMES END */
 typedef unsigned char u8;
 struct Widget {
@@ -54,20 +55,20 @@ extern int target_021ee0a4[], target_021ee08c[], target_021ee098[];
 }
 extern "C" {
 extern u8 target_021ee330[], target_021ee3b4[];
-void UpdateAnimationTimer(void *),
-    StartWidgetMotionDefault(void *, unsigned short, int, int, int, int);
+void ClearMotion(void *),
+    PushShownMotionKeyframe(void *, unsigned short, int, int, int, int);
 int _s32_div_f(int, int);
 }
 extern "C" {
 extern u8 target_021f03f4[], target_021a0af8[], target_021eeb1c[],
-    target_021ee264[], gPalettes[], target_021f0420[], target_021a0b70[],
+    target_021ee264[], gPalettes[], target_021f0420[], gOamSystem[],
     target_021f0430[];
 void LoadTwoResources(void *), SetSceneLayerParams(void *, int, int),
     ApplyStageBackgroundCue(void *, int, void *, int),
     ApplySceneTileLayerStep(void *, int, void *, int),
     LoadSceneResourceDefault(void *, void *, int),
-    LoadSceneResourceFile(void *, int, void *, int, int),
-    SetSpriteAnimParams(void *, int, int, int), AttachChildToVector_02010eb0(void *, void *);
+    QueueObjCharFile(void *, int, void *, int, int),
+    SetSpriteAnimParams(void *, int, int, int), AddDisplayChild(void *, void *);
 int GetSpriteShapeSizeIndex(int);
 }
 extern "C" {
@@ -75,7 +76,7 @@ extern u8 target_021ee0b0[], target_021ee854[], target_021f0d50[],
     target_02215d3c[], target_021ee4c8[], target_021ee708[];
 void ApplySceneLayerStep_021edde4(void *, int, void *, int),
     LoadPaletteFromBuffer(void *, void *, int),
-    LoadSceneResourceMemory(void *, int, void *, int, int);
+    QueueObjCharData(void *, int, void *, int, int);
 }
 
 struct EndingPosition {
@@ -118,8 +119,8 @@ extern "C" int UpdateStageFinalScene(u8 *s, int arg1) {
                       target_021f0420, 0);
       LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x28)) + gPalettes,
                       target_021f0420, 0);
-      LoadSceneResourceFile(target_021a0b70, 0x10, target_021f0430, 0, 1U);
-      LoadSceneResourceFile(target_021a0b70, 0x20, target_021f0430, 0, 1U);
+      QueueObjCharFile(gOamSystem, 0x10, target_021f0430, 0, 1U);
+      QueueObjCharFile(gOamSystem, 0x20, target_021f0430, 0, 1U);
       SetSpriteAnimationIndex(s + 0x45288, 0x10);
       (*(short *)(s + 0x451D4)) = 0x57;
       (*(short *)(s + 0x451D6)) = 0x37;
@@ -178,7 +179,7 @@ extern "C" int UpdateStageFinalScene(u8 *s, int arg1) {
       SetControlVisibility(s + 0x45610, 0);
       LoadPaletteFromBuffer((void *)((0xC * GetSpriteShapeSizeIndex(0x18)) + gPalettes),
                       target_021f0d50, 0);
-      LoadSceneResourceMemory(target_021a0b70, 0x10, target_02215d3c, 0, 1U);
+      QueueObjCharData(gOamSystem, 0x10, target_02215d3c, 0, 1U);
       (*(short *)(s + 0x44EA8)) = 0xB1;
       (*(short *)(s + 0x44EAA)) = 0x89;
       SetSpriteAnimationIndex(s + 0x44F5C, 0xA);

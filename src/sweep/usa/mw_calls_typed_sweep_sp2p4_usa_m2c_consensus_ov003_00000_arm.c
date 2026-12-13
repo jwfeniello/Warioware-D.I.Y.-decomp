@@ -2,7 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestructStudioScene ov003_021de5d8_usa_m2c_consensus_sweep_sp2p4_byte
 #define DeleteStudioScene ov003_021de694_usa_m2c_consensus_sweep_sp2p4_byte
-#define DestructWidgetList_02012908 target_02012908
+#define DestructDisplayContainer target_02012908
 #define DestructWidget_02012898 target_02012898
 #define DestroyArray target_020b6020
 #define DestroySceneObject target_02045da8
@@ -14,7 +14,7 @@
 /* NAMES END */
 #include "wwdiy/diy_studio.h"
 
-void DestructWidgetList_02012908(SceneList *list);
+void DestructDisplayContainer(SceneList *list);
 void DestroySceneObject(MenuMask *window);
 /* The vtables: data_ov003_021dfbbc (the scene), 021dfc1c (its control at
  * 0x38), 021dfc8c (the resource handle at 0x4C68); 021dfa6c is the table
@@ -42,9 +42,9 @@ void *DestructStudioScene(DiyStudio *studio) {
     DestroySoundHandle(studio->fade.sound);
     DestroyMemberAt20(studio->fade.motion);
     DestroyArray(studio->infoSprites, STUDIO_INFO_SPRITES, sizeof(SceneSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&studio->infoList);
+    DestructDisplayContainer(&studio->infoList);
     DestroyArray(studio->buttons, STUDIO_BUTTONS, sizeof(SceneSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&studio->buttonList);
+    DestructDisplayContainer(&studio->buttonList);
     DestructSceneBase(studio, &target_021dfa6c);
     return studio;
 }
@@ -59,9 +59,9 @@ void *DeleteStudioScene(DiyStudio *studio) {
     DestroySoundHandle(studio->fade.sound);
     DestroyMemberAt20(studio->fade.motion);
     DestroyArray(studio->infoSprites, STUDIO_INFO_SPRITES, sizeof(SceneSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&studio->infoList);
+    DestructDisplayContainer(&studio->infoList);
     DestroyArray(studio->buttons, STUDIO_BUTTONS, sizeof(SceneSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&studio->buttonList);
+    DestructDisplayContainer(&studio->buttonList);
     DestructSceneBase(studio, &target_021dfa6c);
     OperatorDelete_02002878(studio);
     return studio;

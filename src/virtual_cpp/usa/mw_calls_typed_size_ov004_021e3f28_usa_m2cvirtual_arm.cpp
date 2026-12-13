@@ -6,7 +6,7 @@
 #define FreeDynamicBuffer target_020079c0
 #define ReleaseImageBuffer target_01ff8364
 #define DestroySceneWidgetResources target_02035ad4
-#define FreeResourceSlot target_0200c390
+#define FreeMessageBank target_0200c390
 #define ReleaseKeyboardSprites target_0203b2e8
 #define ReleaseCompanyLabels target_021de6b0
 #define gMessageBank target_021a2760
@@ -33,7 +33,7 @@ extern "C" s32 ReleaseImageBuffer(...);
 extern "C" s32 FreeHeapLocked(...);
 extern "C" s32 FreeDynamicBuffer(...);
 extern "C" s32 ReleaseTileBuffer(...);
-extern "C" s32 FreeResourceSlot(...);
+extern "C" s32 FreeMessageBank(...);
 extern "C" s32 DestroySceneWidgetResources(...);
 extern "C" s32 ReleaseKeyboardSprites(...);
 extern "C" s32 ReleaseCompanyLabels(...);
@@ -122,5 +122,5 @@ extern "C" void ReleaseCompanySceneResources(CompanyScene *scene) {
         FreeHeapLocked();
         scene->spriteFiles.files[1] = 0;
     }
-    FreeResourceSlot(&gMessageBank, COMPANY_MESSAGE_BANK);
+    FreeMessageBank(&gMessageBank, COMPANY_MESSAGE_BANK);
 }

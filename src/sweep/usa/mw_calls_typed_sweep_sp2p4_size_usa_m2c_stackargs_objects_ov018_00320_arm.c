@@ -13,7 +13,7 @@
 #define ShowPromptPairAlt target_0203822c
 #define HideSoundOptionControls target_021f99f8
 #define EnableButtonAndRefresh target_0200e47c
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 #define SetWidgetListVisibility target_020116a4
 #define UpdateEditorAnimationE8 target_02011910
 #define ShowPromptPlain target_020386ec
@@ -39,7 +39,7 @@ s32 DynamicCast();
 s8 * GetMessageString();
 void EnableButtonAndRefresh();
 void SetControlVisibility();
-void RestartControlAnimation();
+void StartMotionDelay();
 void SetWidgetListVisibility();
 void UpdateEditorAnimationE8();
 void SetEntryAnimation();
@@ -241,7 +241,7 @@ void ShowSongGeneratorOptionPrompt3(SongGeneratorPanel *panel) {
             return;
         }
         SetControlVisibility(&panel->widgets21FC[0], 1);
-        RestartControlAnimation(&panel->list2124, 0x78U);
+        StartMotionDelay(&panel->list2124, 0x78U);
         panel->list2124.callback = target_0220c3dc[0x48 / 8];
     }
 }

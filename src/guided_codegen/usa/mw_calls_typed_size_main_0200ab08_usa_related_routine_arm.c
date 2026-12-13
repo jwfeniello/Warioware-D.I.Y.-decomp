@@ -1,40 +1,39 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define GetSpriteFrameEntryData main_0200ab08_usa_related_routine
+#define GetSpriteImagePalette main_0200ab08_usa_related_routine
 #define NNS_G2dMakeCellToOams target_02089b5c
 #define GetSpriteFrameEntry target_020883f8
 /* NAMES END */
+#include "wwdiy/widget.h"
 typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
 
-s32 NNS_G2dMakeCellToOams(s32 *, s32, s32, s32 *, s32 *, s32, u32);
-void * GetSpriteFrameEntry(void *, u32);
+int NNS_G2dMakeCellToOams(int *, int, const void *, int *, int *, int, u32);
+const void *GetSpriteFrameEntry(const void *, u32);
 
-u32 GetSpriteFrameEntryData(void *arg0) {
+/* Returns the OBJ palette number of the image's first OAM entry: the
+ * palette of the current cell's first entry plus the image's palette
+ * adjustment (bits 12-15 of each). 0 when the cell gives no entries. */
+u32 GetSpriteImagePalette(SpriteImage *image) {
+    /* The OAM buffer, as words: attributes 0 and 1, then 2. */
     struct {
-        s32 spC;
-        u32 attributes; u8 pad_14[1016];
-    } frame;
-    u32 outgoing_8;
-    s32 outgoing_4;
-    s32 *outgoing_0;
+        int attributes01;
+        u32 attributes2; unsigned char rest[SPRITE_MAX_OAM * 8 - 8];
+    } entries;
+    u32 doubleSize;
+    int affineIndex;
+    int *position;
+    const void *cell;
 
-    void *var_r2;
-
-    if (M2C_FIELD(arg0, s32 *, 0x1C) != 0) {
-        var_r2 = M2C_FIELD(arg0, void **, 0x50);
+    if (image->animations != 0) {
+        cell = image->currentCell;
     } else {
-        var_r2 = GetSpriteFrameEntry(M2C_FIELD(arg0, void **, 0x18), (u32) M2C_FIELD(arg0, u16 *, 0));
+        cell = GetSpriteFrameEntry(image->cells, (u32) (unsigned short) image->cell);
     }
-    outgoing_0 = arg0 + 4;
-    outgoing_4 = 0;
-    outgoing_8 = 1;
-    if (NNS_G2dMakeCellToOams(&frame.spC, 0x80, (s32) var_r2, NULL, outgoing_0, outgoing_4, outgoing_8) == 0) {
+    position = &image->x;
+    affineIndex = 0;
+    doubleSize = 1;
+    if (NNS_G2dMakeCellToOams(&entries.attributes01, SPRITE_MAX_OAM, cell, 0, position, affineIndex, doubleSize) == 0) {
         return 0U;
     }
-    return ((frame.attributes << 16) >> 28) + ((((u32) M2C_FIELD(arg0, u16 *, 0x9C)) << 16) >> 28);
+    return ((entries.attributes2 << 16) >> 28) + ((((u32) image->attributes) << 16) >> 28);
 }

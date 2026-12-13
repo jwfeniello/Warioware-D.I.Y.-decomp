@@ -1,14 +1,14 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define BlitTiled4bppToCanvas itcm_01ff8cd0_usa_cache_types
-#define GetTiledPixelAddress_0200811c target_0200811c
+#define Get4bppTiledPixelAddress target_0200811c
 #define SetCanvasPixel target_01ff89bc
 /* NAMES END */
 #include "wwdiy/canvas.h"
 
 /* Address of the byte holding pixel (x, y) of 4-bit tile data that is
  * `widthTiles` tiles wide. Returned as an integer. */
-extern int GetTiledPixelAddress_0200811c(const unsigned char *tiles, unsigned int x, int y, int widthTiles);
+extern int Get4bppTiledPixelAddress(const unsigned char *tiles, unsigned int x, int y, int widthTiles);
 extern void SetCanvasPixel(CanvasSurface *surface, int x, int y, unsigned int color);
 
 /* Draws 4-bit tile data of widthTiles x heightTiles tiles onto the surface
@@ -25,12 +25,12 @@ void BlitTiled4bppToCanvas(CanvasSurface *surface, int x, int y, const unsigned 
     {
       if (!((column & 1) == 0))
       {
-        pair = (unsigned char *) GetTiledPixelAddress_0200811c(tiles, column, row, widthTiles);
+        pair = (unsigned char *) Get4bppTiledPixelAddress(tiles, column, row, widthTiles);
         SetCanvasPixel(surface, x + column, y + row, ((unsigned int)(*pair)) >> 4);
       }
       else
       {
-        pair = (unsigned char *) GetTiledPixelAddress_0200811c(tiles, column, row, widthTiles);
+        pair = (unsigned char *) Get4bppTiledPixelAddress(tiles, column, row, widthTiles);
         SetCanvasPixel(surface, x + column, y + row, (*pair) & 0xf);
       }
     }

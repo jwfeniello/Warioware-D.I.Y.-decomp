@@ -5,11 +5,11 @@
 #define gNoCallback target_020bfc00
 #define StartMenuZoom target_021eb2c8
 #define SetControlVisibility target_0200ea20
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define SetMenuActionButtons target_021e9c2c
 #define ActivateButtonAndPlaySound target_02037bd4
 #define ChangeView target_021e647c
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 #define gScreens target_020c94f4
 #define gBgLayers target_021a0ad0
 /* NAMES END */
@@ -22,10 +22,10 @@ extern int gShopBooth;
 extern MemberCallbackRecord gNoCallback, gShopSteps[];
 void QueueCanvasToVramDmaCopy(CanvasSurface *, int, int, int, int),
     LoadTileResourceAt(BgLayer *, int, BgLayer *), StartMenuZoom(ShopScene *, int, int, int),
-    SetControlVisibility(SceneList *, int), SetAnimationActive(MenuSprite *, int),
+    SetControlVisibility(SceneList *, int), SetMotionReverse(MenuSprite *, int),
     SetMenuActionButtons(ShopScene *, int, int, MemberCallbackRecord),
     ActivateButtonAndPlaySound(ShopScene *, int, int, int, int), ChangeView(ShopScene *, int, int),
-    RestartControlAnimation(SceneList *, int);
+    StartMotionDelay(SceneList *, int);
 }
 
 /* Press callback that enters booth gShopBooth from the home view: sends
@@ -45,11 +45,11 @@ extern "C" void EnterBooth(ShopScene *scene, int button) {
   gScreens[SCREEN_MAIN].layers |= SCREEN_LAYER_BG3;
   StartMenuZoom(scene, 4096, 2048, 1);
   SetControlVisibility(&scene->homeList, 0);
-  SetAnimationActive(&scene->pairSprites[0], 0);
+  SetMotionReverse(&scene->pairSprites[0], 0);
   SetMenuActionButtons(scene, 1, gShopBooth != 3 ? 2 : 3, gNoCallback);
   ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
   ChangeView(scene, 2, 0);
-  RestartControlAnimation(&scene->base.control, 8);
+  StartMotionDelay(&scene->base.control, 8);
   MemberCallbackRecord callback = gShopSteps[SHOP_STEP_CATEGORY_AND_LOAD];
   callback.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
   *(MemberCallbackRecord *)&scene->base.control.done = callback;

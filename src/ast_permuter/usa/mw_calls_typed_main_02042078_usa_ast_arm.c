@@ -2,8 +2,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LayoutCaseBack main_02042078_usa_ast
 #define RestartSpriteAnimation target_02042e00
-#define StartWidgetMotion target_0200d78c
-#define UpdateAnimationTimer target_0200d814
+#define PushMotionKeyframe target_0200d78c
+#define ClearMotion target_0200d814
 #define gBgLayers target_021a0ad0
 #define LoadPaletteData target_02007a08
 #define GetSpriteShapeSizeIndex target_02007eb0
@@ -27,8 +27,8 @@ extern int FillBackgroundLayerTiles();
 extern void FillTilemapRange();
 extern void CopyTilemapRectangle();
 extern void SetTilemapRectPalette();
-extern void StartWidgetMotion();
-extern void UpdateAnimationTimer();
+extern void PushMotionKeyframe();
+extern void ClearMotion();
 extern void SetDefaultTextPosition();
 extern void RestartSpriteAnimation();
 
@@ -78,16 +78,16 @@ void LayoutCaseBack(CreationCase *box)
     sprite = box->backSprites[m];
     if (sprite != 0)
     {
-      UpdateAnimationTimer(sprite->motion);
-      StartWidgetMotion(sprite->motion, 0, -1, 0, 0, 0, 1u);
+      ClearMotion(sprite->motion);
+      PushMotionKeyframe(sprite->motion, 0, -1, 0, 0, 0, 1u);
     }
   }
 
   last = box->backSprite2AC;
   if (last != 0)
   {
-    UpdateAnimationTimer(last->motion);
-    StartWidgetMotion(last->motion, 0, -1, 0, 0, 0, 1u);
+    ClearMotion(last->motion);
+    PushMotionKeyframe(last->motion, 0, -1, 0, 0, 0, 1u);
   }
   palette = GetSpriteShapeSizeIndex(box->layer);
   LoadPaletteData(((int) ((void *) gPalettes)) + (sizeof(PaletteBuffer) * palette), 160, box->palette.colors, 32 * (box->kind + 9), 32);

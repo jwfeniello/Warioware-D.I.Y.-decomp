@@ -1,10 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReenterMakerMatic ov008_021ded40_usa_Function
+#define gSound target_020ca010
 #define gSaveManager target_021a2d24
 #define gSaveManagerHigh target_021cad24
 #define CheckFileExistsWhenIdle target_0200604c
 #define IsStorageFlag2Clear target_02039df4
-#define StartScreenFadeOnce target_02005f30
+#define PlayMusicOnce target_02005f30
 #define gNoCallback target_020bfc00
 #define IsValidArchiveHeader target_0202da58
 #define LoadSaveRecordToBuffer target_0202be60
@@ -31,7 +32,7 @@ extern "C" {
  * imported (CreationHeader first). */
 extern u8 gSaveWorkBuffer[];
 extern SaveManager gSaveManager;
-extern u8 target_020ca010[];   /* probably the menu music player */
+extern u8 gSound[];   /* probably the menu music player */
 extern SaveManagerHigh gSaveManagerHigh;
 extern u8 gMessageBank[];
 /* data_021a2cd4: see EnterSceneMode10WithDefaultRecord. */
@@ -41,7 +42,7 @@ s32 IsValidArchiveHeader(u8 *);
 void LoadSaveRecordToBuffer(SaveManager *, u8 *, s32, s32, s32);
 void CheckFileExistsWhenIdle(u8 *, s32);
 s32 IsStorageFlag2Clear(void);
-void StartScreenFadeOnce(u8 *, s32);
+void PlayMusicOnce(u8 *, s32);
 void SetUpMakerMaticScreen(MakerMatic *);
 s32 GetSaveRecordTableEntry(SaveManager *, s32, s32);
 void SetRecordSlotHalfword(SaveManager *, s32, s32, s32);
@@ -84,19 +85,19 @@ extern "C" void ReenterMakerMatic(MakerMatic *scene)
     }
     switch (gMakerMaticKind) {
     case MAKERMATIC_KIND_GAME:
-        CheckFileExistsWhenIdle(target_020ca010, MAKERMATIC_MUSIC_SLOTS_FILE + MAKERMATIC_KIND_GAME);
+        CheckFileExistsWhenIdle(gSound, MAKERMATIC_MUSIC_SLOTS_FILE + MAKERMATIC_KIND_GAME);
         if (IsStorageFlag2Clear())
-            StartScreenFadeOnce(target_020ca010, MAKERMATIC_MUSIC_SLOTS + MAKERMATIC_KIND_GAME);
+            PlayMusicOnce(gSound, MAKERMATIC_MUSIC_SLOTS + MAKERMATIC_KIND_GAME);
         break;
     case MAKERMATIC_KIND_RECORD:
-        CheckFileExistsWhenIdle(target_020ca010, MAKERMATIC_MUSIC_SLOTS_FILE + MAKERMATIC_KIND_RECORD);
+        CheckFileExistsWhenIdle(gSound, MAKERMATIC_MUSIC_SLOTS_FILE + MAKERMATIC_KIND_RECORD);
         if (IsStorageFlag2Clear())
-            StartScreenFadeOnce(target_020ca010, MAKERMATIC_MUSIC_SLOTS + MAKERMATIC_KIND_RECORD);
+            PlayMusicOnce(gSound, MAKERMATIC_MUSIC_SLOTS + MAKERMATIC_KIND_RECORD);
         break;
     case MAKERMATIC_KIND_COMIC:
-        CheckFileExistsWhenIdle(target_020ca010, MAKERMATIC_MUSIC_SLOTS_FILE + MAKERMATIC_KIND_COMIC);
+        CheckFileExistsWhenIdle(gSound, MAKERMATIC_MUSIC_SLOTS_FILE + MAKERMATIC_KIND_COMIC);
         if (IsStorageFlag2Clear())
-            StartScreenFadeOnce(target_020ca010, MAKERMATIC_MUSIC_SLOTS + MAKERMATIC_KIND_COMIC);
+            PlayMusicOnce(gSound, MAKERMATIC_MUSIC_SLOTS + MAKERMATIC_KIND_COMIC);
         break;
     }
     SetUpMakerMaticScreen(scene);

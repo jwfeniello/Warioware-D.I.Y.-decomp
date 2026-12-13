@@ -1,7 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define EnterSelectedDoor ov004_021e6a6c_usa_StartMenuSlotTransition
 #define ActivateButtonAndPlaySound target_02037bd4
-#define ShowControlWithParams target_02012198
+#define gSound target_020ca010
+#define StartDisplayFade target_02012198
 #define HideMenuSlotControls target_021e612c
 #define ResetMenuSoundState target_02005f8c
 /* NAMES END */
@@ -25,9 +26,9 @@ typedef void (Parent::*Callback)();
 extern "C" {
 extern Action gCompanyCallbacks[];
 extern u8 gCompanyDoor;
-extern u8 target_020ca010[];   /* probably the menu music player */
+extern u8 gSound[];   /* probably the menu music player */
 void ActivateButtonAndPlaySound(CompanyScene *, CompanySprite *, int, int, int);
-void ShowControlWithParams(SceneFade *, int, int, int, int);
+void StartDisplayFade(SceneFade *, int, int, int, int);
 void HideMenuSlotControls(CompanyScene *, int);
 void ResetMenuSoundState(u8 *, int);
 }
@@ -54,7 +55,7 @@ extern "C" void EnterSelectedDoor(CompanyScene *s, CompanySprite *button) {
   s->nextRoom = next;
   ActivateButtonAndPlaySound(s, button, 0, 1, 0);
   HideMenuSlotControls(s, 1);
-  ShowControlWithParams(&s->fade, SCENE_FADE_OUT, COMPANY_FADE_FRAMES, 1, 1);
+  StartDisplayFade(&s->fade, SCENE_FADE_OUT, COMPANY_FADE_FRAMES, 1, 1);
   FADE_DONE(s) = CALLBACK(COMPANY_CALLBACK_ENTER_DOOR);
-  ResetMenuSoundState(target_020ca010, COMPANY_MUSIC_FADE_FRAMES);
+  ResetMenuSoundState(gSound, COMPANY_MUSIC_FADE_FRAMES);
 }

@@ -6,7 +6,7 @@
 #define ParseMessage target_0200ba7c
 #define RunBalloonTag target_02044e04
 #define UploadSpriteFrame target_02045a08
-#define UpdateChildWidgetsWithTime target_0200fef8
+#define TickDisplayContainer target_0200fef8
 #define GetInputStateByte810 target_020059d8
 #define SetControlVisibility target_0200ea20
 #define GetTextPanelOffset target_02045cd4
@@ -29,7 +29,7 @@ typedef int s32;
 #define I32(p, o) (*(s32 *)((u8 *)(p) + (o)))
 #define BITS BALLOON_BITS(balloon)
 
-extern "C" void UpdateChildWidgetsWithTime(TutorialBalloon *);
+extern "C" void TickDisplayContainer(TutorialBalloon *);
 extern "C" void DrawBalloonAtWidth(TutorialBalloon *, int, int);
 extern "C" int GetInputStateByte810(void *);
 extern "C" void PlaySoundEffect(void *, int);
@@ -64,7 +64,7 @@ extern "C" s16 target_020b80f0[];
  * closed. */
 extern "C" void UpdateTutorialBalloon(TutorialBalloon *balloon) {
   s8 buf[MESSAGE_GLYPH_SIZE];
-  UpdateChildWidgetsWithTime(balloon);
+  TickDisplayContainer(balloon);
   if (BITS->stopped)
     return;
   if (BITS->open) {

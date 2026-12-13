@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetControlVisibility target_0200ea20
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 #define DrawEditorPromptBackground target_02038ca0
 #define ActivateButtonAndPlaySound target_02037bd4
 #define GetMessageString target_0200c3cc
@@ -17,7 +17,7 @@ extern MemberCallbackRecord gComicHomeCallbacks[COMIC_HOME_CALLBACKS];
 extern "C" {
 extern int gComicSelectedPanel;
 void SetControlVisibility(SceneWidget *, int);
-void RestartControlAnimation(SceneList *, int);
+void StartMotionDelay(SceneList *, int);
 void DrawEditorPromptBackground(u8 *, CanvasSurface *, int);
 }
 
@@ -29,7 +29,7 @@ extern "C" void ov014_021e0694_usa_UpdateSceneControls(ComicHome *home,
                                                        MenuSprite *button) {
   ActivateButtonAndPlaySound(SCENE(home), SCENE(button), 0, 1, 0);
   home->copySource = gComicSelectedPanel;
-  RestartControlAnimation(&home->base.control, COMIC_CONTROL_FRAMES);
+  StartMotionDelay(&home->base.control, COMIC_CONTROL_FRAMES);
   {
     MemberCallbackRecord callback = gComicHomeCallbacks[COMIC_CB_START_COPY];
     callback.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;

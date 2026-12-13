@@ -1,61 +1,39 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RefreshLocalEntry main_02024900_usa_RefreshLocalEntry
-#define MemClearWrapper target_02020b8c
+#define RefreshOwnFriendData main_02024900_usa_RefreshLocalEntry
+#define TransferAssertFailed target_02020b8c
 #define MemCopyAsm target_020956d8
-#define GetNetworkStatusFlags target_020249b4
-#define AreEntriesEquivalent target_02024aec
-#define ResetWorkerEntry target_02024eac
-#define MI_CpuFill8 target_0209561c
 /* NAMES END */
-struct Entry {
-  unsigned data[3];
-};
-struct Book {
-  unsigned char initialized, pad, changed, dirty;
-  char unknown[116];
-  void *context;
-  Entry *entries;
-  unsigned *map;
-  int gap[2];
-  int count;
-  Entry *self;
-  Entry *alternate;
-  Entry *backup;
-  unsigned long long id;
-  unsigned char fresh;
-};
+#include "wwdiy/transfer_worker.h"
+
+/* ov030, probably NitroDWC's account calls: 0x02245694
+ * DWC_CreateFriendKey(userData), 0x022456c8 DWC_CreateFriendKeyToken,
+ * 0x02245704 DWC_CreateExchangeToken. */
 extern "C" {
-void MemClearWrapper(int);
-int target_022457a4(Entry *, Entry *);
-unsigned long long target_0224560c(Entry *);
-int target_02245634(void *, Entry *);
-int target_02218f98();
-int GetNetworkStatusFlags(Entry *);
-int AreEntriesEquivalent(void *, Entry *, Entry *);
-void ResetWorkerEntry(Book *, unsigned),
-    MemCopyAsm(void *, void *, unsigned),
-    MI_CpuFill8(void *, int, unsigned);
-}
-extern "C" {
-unsigned long long target_02245694(void *);
-void target_022456c8(Entry *, unsigned long long),
-    target_02245704(void *, Entry *);
+void TransferAssertFailed(int);
+void MemCopyAsm(void *, void *, unsigned);
+unsigned long long target_02245694(TransferUserData *);
+void target_022456c8(TransferFriend *, unsigned long long),
+    target_02245704(TransferUserData *, TransferFriend *);
 }
 
-extern "C" void RefreshLocalEntry(Book *s) {
-  if (!s->initialized)
-    MemClearWrapper(6009);
-  if (!s->context)
-    MemClearWrapper(6010);
-  if (!s->self)
-    MemClearWrapper(6011);
-  s->id = target_02245694(s->context);
-  if (s->id)
-    target_022456c8(s->self, s->id);
+/* Rebuilds the player's own friend records from the user data: selfFriend
+ * from the own friend key, or, without a key, an exchange token (also
+ * copied to scratchFriend, and selfIsToken set); pendingFriend always gets
+ * an exchange token. */
+extern "C" void RefreshOwnFriendData(TransferWorker *worker) {
+  if (!worker->initialized)
+    TransferAssertFailed(6009);
+  if (!worker->userData)
+    TransferAssertFailed(6010);
+  if (!worker->selfFriend)
+    TransferAssertFailed(6011);
+  worker->ownFriendKey = target_02245694(worker->userData);
+  if (worker->ownFriendKey)
+    target_022456c8(worker->selfFriend, worker->ownFriendKey);
   else {
-    target_02245704(s->context, s->self);
-    MemCopyAsm(s->self, s->backup, 12);
-    s->fresh = 1;
+    target_02245704(worker->userData, worker->selfFriend);
+    MemCopyAsm(worker->selfFriend, worker->scratchFriend, sizeof(TransferFriend));
+    worker->selfIsToken = 1;
   }
-  target_02245704(s->context, s->alternate);
+  target_02245704(worker->userData, worker->pendingFriend);
 }

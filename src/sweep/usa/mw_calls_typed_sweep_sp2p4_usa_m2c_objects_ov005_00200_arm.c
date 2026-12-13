@@ -13,6 +13,7 @@
 #define OpenMenuMessage_021e8938 target_021e8938
 #define HideTransferPromptAndRestart target_021fbd50
 #define DisableAllTransferSlots target_0220193c
+#define gMpMgr target_021a2b34
 #define IsChannelIdle target_0201dc28
 #define MarkTransferPromptRequestAndCheckIdle target_021fc1d8
 /* NAMES END */
@@ -38,7 +39,7 @@ extern M2C_UNK target_02205c78;
 extern M2C_UNK target_02205cc0;
 extern M2C_UNK target_02205cd0;
 extern M2C_UNK target_022063d8;
-extern s32 target_021a2b34;
+extern s32 gMpMgr;
 s32 IsChannelIdle();
 s32 MarkTransferPromptRequestAndCheckIdle();
 
@@ -80,7 +81,7 @@ void StartTransferPromptIfChannelIdle(void *arg0, s32 arg1) {
     if (MarkTransferPromptRequestAndCheckIdle() == 0) {
         return;
     }
-    if ((arg1 != 0) && (IsChannelIdle(target_021a2b34) == 0)) {
+    if ((arg1 != 0) && (IsChannelIdle(gMpMgr) == 0)) {
         return;
     }
     if (M2C_FIELD(arg0, u8 *, 0x2551) == 0) {

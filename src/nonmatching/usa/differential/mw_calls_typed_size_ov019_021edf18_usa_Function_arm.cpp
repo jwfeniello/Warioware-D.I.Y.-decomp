@@ -6,7 +6,7 @@
 #define OpenEditorArtChoice target_0220044c
 #define OpenEditorSetupConfirmation target_02202038
 #define LoadEditorRegionBounds target_02201284
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define CloseControlIfOpen target_0200e4a4
 #define LoadEditorRecordControls target_021fdb88
 #define OpenEditorListPanel target_021fde10
@@ -21,6 +21,7 @@
 #define ShowConditionKindIcon target_021f7470
 #define OpenWinConditionGroupList target_02202c3c
 #define gScreens target_020c94f4
+#define gSound target_020ca010
 #define gSaveManagerHigh target_021cad24
 #define SetEditorPanelInputDisabled target_021e31d0
 #define SetControlPositionAndRefresh target_0200ef44
@@ -50,14 +51,14 @@ typedef unsigned int u32;
 extern "C" {
 extern u8 gNoCallback[];
 extern u8 gScreens[];
-extern u8 target_020ca010[];
+extern u8 gSound[];
 extern u8 gSaveManagerHigh[];
 void SetEditorPanelInputDisabled(u8 *, int);
 void SetControlVisibility(u8 *, int);
 void SetControlPositionAndRefresh(u8 *, int, int);
 void StopSoundHandle_02005be0(u8 *, int);
 void NNS_SndPlayerSetVolume(u8 *, int);
-void SetAnimationActive(u8 *, int);
+void SetMotionReverse(u8 *, int);
 void SeekControlAnimationToEnd(u8 *);
 void CheckFileExistsWhenIdle(u8 *, int);
 void AdvanceSequenceCounter(u8 *, int);
@@ -139,7 +140,7 @@ extern "C" void ov019_021edf18_usa_Function(u8 *self, u8 *obj) {
   {
     int s = STATE;
     if (s == 0x1c || s == 0xc || s == 0x3f || s == 0x44) {
-      SetAnimationActive(self + 0x41c8, 0);
+      SetMotionReverse(self + 0x41c8, 0);
       SeekControlAnimationToEnd(self + 0x41c8);
     }
   }
@@ -149,7 +150,7 @@ extern "C" void ov019_021edf18_usa_Function(u8 *self, u8 *obj) {
   case 1:
   case 0x40:
     if (STATE == 0x40)
-      CheckFileExistsWhenIdle(target_020ca010, 0x1e);
+      CheckFileExistsWhenIdle(gSound, 0x1e);
     GO(0);
     RefreshEditorObjectToolbar(self, 1, 1, 0);
     SOUND(0x168);
@@ -157,10 +158,10 @@ extern "C" void ov019_021edf18_usa_Function(u8 *self, u8 *obj) {
     ReturnMessageBar(self);
     CloseControlIfOpen(self + 0x3a98);
     CloseControlIfOpen(self + 0x2ac8);
-    SetAnimationActive(self + 0x2ac8, 1);
+    SetMotionReverse(self + 0x2ac8, 1);
     ResetAnimationIfActive(self + 0x2ac8);
     CloseControlIfOpen(self + 0x2c38);
-    SetAnimationActive(self + 0x2c38, 1);
+    SetMotionReverse(self + 0x2c38, 1);
     ResetAnimationIfActive(self + 0x2c38);
     return;
   case 3:

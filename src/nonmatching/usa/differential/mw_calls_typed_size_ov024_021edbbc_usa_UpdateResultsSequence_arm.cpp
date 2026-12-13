@@ -4,9 +4,10 @@
 #define gScreens target_020c94f4
 #define SetSpriteAnimationIndex target_0200aa2c
 #define LoadPaletteFromBuffer target_02007b0c
-#define StartWidgetMotionDefault target_0200d75c
+#define PushShownMotionKeyframe target_0200d75c
+#define gOamSystem target_021a0b70
 #define PlaySoundIfEnabled target_02005b84
-#define LoadSceneResourceMemory target_0200b1c0
+#define QueueObjCharData target_0200b1c0
 #define LoadSceneBackgroundCharData target_02008a28
 #define LoadTileResourceAt target_02008fac
 #define gTouchInput target_020c97d8
@@ -21,7 +22,7 @@
 #define PlaySoundEffect target_02005ba4
 #define PlaySoundEffectAlt target_02005bb0
 #define GetSpriteShapeSizeIndex target_02007eb0
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 /* NAMES END */
 typedef unsigned char u8;
 
@@ -39,7 +40,7 @@ extern Cue target_021f00c4[];
 
 extern u8 gTouchInput[];
 extern u8 gPalettes[];
-extern u8 target_021a0b70[];
+extern u8 gOamSystem[];
 extern u8 target_021a0af8[];
 extern u8 target_021a0b48[];
 extern u8 target_0221c9f0[];
@@ -63,11 +64,11 @@ void SetSpriteAnimationIndex(u8 *anim, int id);
 void SetControlVisibility(u8 *sprite, int visible);
 int GetSpriteShapeSizeIndex(int id);
 void LoadPaletteFromBuffer(u8 *slot, u8 *data, int flag);
-void LoadSceneResourceMemory(u8 *a, int b, u8 *c, int d, int e);
+void QueueObjCharData(u8 *a, int b, u8 *c, int d, int e);
 void LoadSceneBackgroundCharData(int id, u8 *data, int a, int b);
 void LoadTileResourceAt(u8 *a, int b, u8 *c);
-void UpdateAnimationTimer(u8 *p);
-void StartWidgetMotionDefault(u8 *p, int a, int b, int c, int d, int e);
+void ClearMotion(u8 *p);
+void PushShownMotionKeyframe(u8 *p, int a, int b, int c, int d, int e);
 }
 
 struct Disp {
@@ -164,7 +165,7 @@ extern "C" void UpdateResultsSequence(u8 *self, int time)
             gScreens.fc8 = 0;
             gScreens.f1f0 = 0;
             LoadPaletteFromBuffer(SLOT(0x18), target_0221c9f0, 0);
-            LoadSceneResourceMemory(target_021a0b70, 0x10, target_0221d488, 0, 1);
+            QueueObjCharData(gOamSystem, 0x10, target_0221d488, 0, 1);
             LoadPaletteFromBuffer(SLOT(0x14), target_0221c9f0, 0);
             LoadPaletteFromBuffer(SLOT(0x24), target_0221c9f0, 0);
             LoadSceneBackgroundCharData(0x16, target_0221cb38, 0, 1);
@@ -195,7 +196,7 @@ extern "C" void UpdateResultsSequence(u8 *self, int time)
                 I32(self, 0x4475c) = 2;
             LoadPaletteFromBuffer(SLOT(0x18), target_021f04b8[I32(self, 0x4475c)], 0);
             LoadPaletteFromBuffer(SLOT(0x28), target_021f04b8[I32(self, 0x4475c)], 0);
-            LoadSceneResourceMemory(target_021a0b70, 0x10, target_021f2df0, 0, 0);
+            QueueObjCharData(gOamSystem, 0x10, target_021f2df0, 0, 0);
             LoadPaletteFromBuffer(SLOT(0x14), target_021f18a0, 0);
             LoadPaletteFromBuffer(SLOT(0x24), target_021f18a0, 0);
             I32(self, 0x45bc4) = 2;
@@ -206,10 +207,10 @@ extern "C" void UpdateResultsSequence(u8 *self, int time)
             SetControlVisibility(self + 0x4618c, 0);
             S16(self, 0x445ec) = 0;
             S16(self, 0x445ee) = 0;
-            UpdateAnimationTimer(self + 0x445fc);
-            StartWidgetMotionDefault(self + 0x445fc, 0, 0x12, 0xbc, 0x92, 0);
-            StartWidgetMotionDefault(self + 0x445fc, 0x3d, 0x12, 0xbc, 0x92, 1);
-            StartWidgetMotionDefault(self + 0x445fc, 0x4b, 0x12, 0x130, 0x92, 1);
+            ClearMotion(self + 0x445fc);
+            PushShownMotionKeyframe(self + 0x445fc, 0, 0x12, 0xbc, 0x92, 0);
+            PushShownMotionKeyframe(self + 0x445fc, 0x3d, 0x12, 0xbc, 0x92, 1);
+            PushShownMotionKeyframe(self + 0x445fc, 0x4b, 0x12, 0x130, 0x92, 1);
             self[0x44604] &= ~2;
             SetControlVisibility(self + 0x445d8, 1);
             SetControlVisibility(self + 0x445d8, 1);

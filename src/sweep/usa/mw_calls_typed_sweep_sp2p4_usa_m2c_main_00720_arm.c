@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ConstructAudioRecorder main_0201988c_usa_m2c_sweep_sp2p4_byte
+#define DestructMpSRMgr main_0201988c_usa_m2c_sweep_sp2p4_byte
 #define DestroyChannelManager main_020198f8_usa_m2c_sweep_sp2p4_byte
 #define ChannelBaseDestructor_02018698 target_02018698
 #define DestroyArray target_020b6020
@@ -19,7 +19,7 @@ typedef s32 M2C_UNK;
 extern M2C_UNK target_020c09b8;
 s32 DestructBlockBase_02019878();
 
-M2C_UNK ** ConstructAudioRecorder(M2C_UNK **arg0) {
+M2C_UNK ** DestructMpSRMgr(M2C_UNK **arg0) {
     *arg0 = &target_020c09b8;
     ResetChannelManagerSlots();
     DestroyArray(((void *)arg0) + 0xF54, 0x10, 0x5C, DestructBlockBase_02019878);

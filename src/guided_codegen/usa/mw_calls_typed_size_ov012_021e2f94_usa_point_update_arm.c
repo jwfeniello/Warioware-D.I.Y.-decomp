@@ -2,7 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetSceneSpritesAndCursor ov012_021e2f94_usa_point_update
 #define SetSpriteAnimationIndex target_0200aa2c
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -18,7 +18,7 @@ typedef s32 M2C_UNK;
 
 extern M2C_UNK gMakerCallbacks;
 void SetSpriteAnimationIndex(void *, s16);
-void RestartControlAnimation(void *, u16);
+void StartMotionDelay(void *, u16);
 
 #define PREVIEW_SPRITE_END 0xC8
 /* Callback table entry 3 (byte offset 0x18). */
@@ -29,7 +29,7 @@ void RestartControlAnimation(void *, u16);
 void SetSceneSpritesAndCursor(MicrogameMaker *scene) {
     SetSpriteAnimationIndex(scene->shortPreview[0].image, PREVIEW_SPRITE_END);
     SetSpriteAnimationIndex(scene->longPreview[0].image, PREVIEW_SPRITE_END);
-    RestartControlAnimation(&scene->lengthPicker, 0xFU);
+    StartMotionDelay(&scene->lengthPicker, 0xFU);
     {
         struct Point { s32 x, y; } point;
         point.x = VOL_FIELD(&gMakerCallbacks, s32 *, CALLBACK_ENTRY);

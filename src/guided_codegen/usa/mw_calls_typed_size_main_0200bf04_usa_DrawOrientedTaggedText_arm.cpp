@@ -6,30 +6,33 @@
 #include "src/guided_codegen/usa/text_direction.h"
 extern "C" void NNSi_G2dTextCanvasDrawTaggedText(TextCanvas *, int, int, int, const char *,
                                 TagCallback, void *, Direction);
-extern "C" void
-DrawOrientedTaggedText(TextCanvas *canvas, int x, int y,
-                                         int color, const char *text,
-                                         TagCallback callback, void *context) {
-  Direction dir;
+
+/* Draws tagged text on a text canvas at (x, y) in `color`, with `callback`
+ * handling the tags, in the direction the font's glyph flags give (its
+ * rotation, probably): 0 and 7 left to right, 1 and 2 downwards, 3 and 4
+ * right to left, 5 and 6 upwards. */
+extern "C" void DrawOrientedTaggedText(TextCanvas *canvas, int x, int y, int color,
+                                       const char *text, TagCallback callback, void *context) {
+  Direction direction;
   void *font = canvas->font;
-  MemClear(&dir, sizeof(dir));
+  MemClear(&direction, sizeof(direction));
   switch (static_cast<const CanvasFont *>(font)->info->glyph->flags) {
   case 0:
   case 7:
-    dir.x = 1;
+    direction.x = 1;
     break;
   case 1:
   case 2:
-    dir.y = 1;
+    direction.y = 1;
     break;
   case 3:
   case 4:
-    dir.x = -1;
+    direction.x = -1;
     break;
   case 5:
   case 6:
-    dir.y = -1;
+    direction.y = -1;
     break;
   }
-  NNSi_G2dTextCanvasDrawTaggedText(canvas, x, y, color, text, callback, context, dir);
+  NNSi_G2dTextCanvasDrawTaggedText(canvas, x, y, color, text, callback, context, direction);
 }

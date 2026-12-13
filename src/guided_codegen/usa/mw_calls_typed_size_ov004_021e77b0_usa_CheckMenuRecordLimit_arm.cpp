@@ -5,8 +5,9 @@
 #define GetCompanyListSelection target_021ea560
 #define gNoCallback target_020bfc00
 #define gMessageBank target_021a2760
+#define gSound target_020ca010
 #define ActivateButtonAndPlaySound target_02037bd4
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define ResetMenuSoundState target_02005f8c
 #define GetMessageString target_0200c3cc
 #define SizePromptToText target_020388fc
@@ -32,10 +33,10 @@ typedef void (Parent::*Callback)();
 extern "C" {
 extern Action gCompanyCallbacks[];
 extern u8 gCompanyRoom, gCompanyLesson, gSaveManager[], gMessageBank[];
-extern u8 target_020ca010[];   /* probably the menu music player */
+extern u8 gSound[];   /* probably the menu music player */
 extern Callback gNoCallback;
 void ActivateButtonAndPlaySound(CompanyScene *, CompanySprite *, int, int, int);
-void ShowControlWithParams(SceneFade *, int, int, int, int);
+void StartDisplayFade(SceneFade *, int, int, int, int);
 void ResetMenuSoundState(u8 *, int);
 int IsStorageCategoryFull(u8 *, int), GetMessageString(u8 *, int);
 short GetCompanyListSelection(CompanyScene *, int);
@@ -78,7 +79,7 @@ extern "C" void PressStepsOk(CompanyScene *s, CompanySprite *button) {
     ShowPromptSingleA(s, gNoCallback, gNoCallback);
     return;
   }
-  ShowControlWithParams(&s->fade, SCENE_FADE_OUT, COMPANY_FADE_FRAMES, 1, 1);
+  StartDisplayFade(&s->fade, SCENE_FADE_OUT, COMPANY_FADE_FRAMES, 1, 1);
   FADE_DONE(s) = CALLBACK(COMPANY_CALLBACK_START_STEP);
-  ResetMenuSoundState(target_020ca010, COMPANY_MUSIC_FADE_FRAMES);
+  ResetMenuSoundState(gSound, COMPANY_MUSIC_FADE_FRAMES);
 }

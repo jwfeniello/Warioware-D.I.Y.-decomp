@@ -6,7 +6,7 @@
 #define ClampUnsigned_021e389c target_021e389c
 #define gNoCallback target_020bfc00
 #define PositionEditorPanel_0220421c target_0220421c
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define StoreEditingRule target_021fd558
 #define InvalidateEditorListItems target_021fc764
 #define ClearEditorControlsDirtyFlag target_022036c0
@@ -16,7 +16,7 @@
 #define GetEditorModePanel target_022059e8
 #define gSaveManagerHigh target_021cad24
 #define StopSoundHandle_02005be0 target_02005be0
-#define SetAnimationCallback target_0200ee5c
+#define PlayMotionWithCallback target_0200ee5c
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define ResetEditorIdleTimer target_02039d3c
 #define SuspendEditorPanelControls target_021e4714
@@ -43,8 +43,8 @@ typedef int s32;
 extern "C" {
 extern MemberCallbackRecord gNoCallback;
 int StopSoundHandle_02005be0(u8 *, int);
-int SetAnimationActive(u8 *, int);
-int SetAnimationCallback(u8 *, int, MemberCallbackRecord);
+int SetMotionReverse(u8 *, int);
+int PlayMotionWithCallback(u8 *, int, MemberCallbackRecord);
 int MoveWidgetToAbsolutePositionAlt(u8 *, int, int, int, int);
 void WriteRuleBits(void *, int, int, int);
 int CallWriteRuleBits(void *, int, int, int);
@@ -161,7 +161,7 @@ extern "C" void CommitEditorActionChanges(u8 *editor,
     break;
   }
   StopSoundHandle_02005be0(SCENE->sound29E0, 0);
-  SetAnimationActive((u8 *)&SCENE->sceneControlC84, 0);
+  SetMotionReverse((u8 *)&SCENE->sceneControlC84, 0);
   mode = ED->state;
   actionOffset = ED->actionIndex * 0xC;
   conditionIndex = ED->conditionIndex;
@@ -580,12 +580,12 @@ extern "C" void CommitEditorActionChanges(u8 *editor,
   case 28:
   case 63:
   case 68:
-    SetAnimationActive((u8 *)&SCENE->controls2AC8[16], 0);
-    SetAnimationActive((u8 *)&SCENE->controls2AC8[17], 0);
-    SetAnimationActive((u8 *)&SCENE->controls2AC8[18], 0);
+    SetMotionReverse((u8 *)&SCENE->controls2AC8[16], 0);
+    SetMotionReverse((u8 *)&SCENE->controls2AC8[17], 0);
+    SetMotionReverse((u8 *)&SCENE->controls2AC8[18], 0);
   }
-  SetAnimationActive((u8 *)&SCENE->controls2AC8[13], 0);
-  SetAnimationActive((u8 *)&SCENE->controls2AC8[14], 0);
+  SetMotionReverse((u8 *)&SCENE->controls2AC8[13], 0);
+  SetMotionReverse((u8 *)&SCENE->controls2AC8[14], 0);
   state4 = ED->state;
   switch (state4) {
   case 46:
@@ -598,7 +598,7 @@ extern "C" void CommitEditorActionChanges(u8 *editor,
   case 0x23:
   case 0xA:
     MoveWidgetToAbsolutePositionAlt(editor + SCENE_OFFSET(objectInfoPanel), 0x100, GetEditorToolbarOffset(editor), 8, 4);
-    SetAnimationCallback(editor + SCENE_OFFSET(objectInfoPanel), 0, gNoCallback);
+    PlayMotionWithCallback(editor + SCENE_OFFSET(objectInfoPanel), 0, gNoCallback);
     break;
   }
   ResetEditorIdleTimer(editor);

@@ -1,12 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetWidgetHandler main_02011dbc_usa_SetWidgetHandler
+#define SetRadioChangeHandler main_02011dbc_usa_SetWidgetHandler
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/display.h"
 class Receiver;
 typedef void (Receiver::*Callback)(void *);
 
-extern "C" void SetWidgetHandler(u8 *self, Receiver *owner,
-                                                   Callback handler) {
-  *(Receiver **)(self + 0xdc) = owner;
-  *(Callback *)(self + 0xe0) = handler;
+/* Sets the radio group's change handler: `handler` runs on `owner` with
+ * the group after a press selects another button. */
+extern "C" void SetRadioChangeHandler(DisplayRadioGroup *group, Receiver *owner, Callback handler) {
+  group->handlerReceiver = owner;
+  *(Callback *)&group->onChange = handler;
 }

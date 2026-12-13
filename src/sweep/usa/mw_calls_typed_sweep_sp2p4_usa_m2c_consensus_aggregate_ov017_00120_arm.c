@@ -3,7 +3,7 @@
 #define ResetAnimationAndClearSceneFlag_021eec68 ov017_021eec68_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define OpenEditorSubPanelForMode ov017_021eeca0_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define gNoCallback target_020bfc00
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define BuildRotatedStampImage target_021f0180
 #define BuildTextToolImage target_021f0d50
 /* NAMES END */
@@ -15,7 +15,7 @@ typedef s32 M2C_UNK;
 #include "wwdiy/graphics_editor.h"
 
 extern GraphicsCallback gNoCallback; /* the empty callback */
-void UpdateAnimationTimer(void *);
+void ClearMotion(void *);
 void target_021efc38(GraphicsEditor *, s32);
 void BuildRotatedStampImage(GraphicsEditor *, s32);
 void BuildTextToolImage(GraphicsEditor *, s32);
@@ -24,7 +24,7 @@ void BuildTextToolImage(GraphicsEditor *, s32);
  * clears the scene's busy flag. */
 void ResetAnimationAndClearSceneFlag_021eec68(GraphicsEditor *editor, GraphicsWidget *button) {
     button->callbackA4 = gNoCallback;
-    UpdateAnimationTimer(button->motion);
+    ClearMotion(button->motion);
     editor->controlFlags &= ~GRAPHICS_SCENE_BUSY;
 }
 

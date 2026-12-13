@@ -4,7 +4,7 @@
 #define HidePanelIfFlagSet ov018_021f9514_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define RefreshEditorCounterDisplay ov018_021f9560_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define gNoCallback target_020bfc00
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define DynamicCast target_020b6384
 #define EnableButtonAndRefresh target_0200e47c
 #define UpdateEditorAnimationE8 target_02011910
@@ -22,7 +22,7 @@ extern s32 target_020c0544;
 extern s32 target_020c165c;
 s32 DynamicCast(s32 *, M2C_UNK *, M2C_UNK *, s32);
 void EnableButtonAndRefresh(void *);
-void SetAnimationActive(void *, s32);
+void SetMotionReverse(void *, s32);
 void UpdateEditorAnimationE8(void *);
 void SetEntryAnimation(void *, s32, s32);
 
@@ -51,7 +51,7 @@ void HidePanelIfFlagSet(SongGeneratorPanel *panel, MusicWidget *widget) {
     }
     widget->callback5C = gNoCallback;
     panel->widgets21FC[1].imageF4 = 1;
-    SetAnimationActive(&panel->widgets21FC[2], 0);
+    SetMotionReverse(&panel->widgets21FC[2], 0);
 }
 
 /* Updates widgets21FC[1], sets widgets21FC[2] to animation
@@ -61,6 +61,6 @@ void RefreshEditorCounterDisplay(SongGeneratorPanel *panel, MusicWidget *widget)
     UpdateEditorAnimationE8(&panel->widgets21FC[1]);
     SetEntryAnimation(&panel->widgets21FC[2], 1, panel->animBase + panel->style);
     EnableButtonAndRefresh(&panel->widgets21FC[2]);
-    SetAnimationActive(&panel->widgets21FC[2], 0);
+    SetMotionReverse(&panel->widgets21FC[2], 0);
     widget->callback = target_0220c3dc[0];
 }

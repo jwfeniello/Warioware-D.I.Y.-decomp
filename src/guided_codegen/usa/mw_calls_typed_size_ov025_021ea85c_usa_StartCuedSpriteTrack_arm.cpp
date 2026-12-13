@@ -4,9 +4,9 @@
 #define gScreens target_020c94f4
 #define gPlayTempo target_020c0b70
 #define _s32_div_f target_020b3f68
-#define StartWidgetMotionDefault target_0200d75c
+#define PushShownMotionKeyframe target_0200d75c
 #define LoadSceneSpriteTiles target_021ef5d0
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define SetSpriteAnimationIndex target_0200aa2c
 #define PushAnimationKeyframe target_0200d7bc
 #define LoadCuedSpriteTrackTiles target_021ef734
@@ -24,8 +24,8 @@ extern int gPlayTempo;
 int GetSpriteShapeSizeIndex(int), _s32_div_f(int, int);
 void LoadPaletteFromBuffer(void *, void *, int), LoadSceneSpriteTiles(void *),
     SetControlVisibility(void *, int), SetAnimationIfChanged(void *, int),
-    UpdateAnimationTimer(void *),
-    StartWidgetMotionDefault(void *, unsigned short, short, short, short, int);
+    ClearMotion(void *),
+    PushShownMotionKeyframe(void *, unsigned short, short, short, short, int);
 }
 typedef unsigned short u16;
 extern "C" {
@@ -64,19 +64,19 @@ extern "C" void StartCuedSpriteTrack(u8 *scene) {
   (*(short *)(scene + 0x42EE0)) = 0;
   (*(short *)(scene + 0x42EE2)) = 0;
   SetSpriteAnimationIndex(scene + 0x42F94, 5);
-  UpdateAnimationTimer(scene + 0x42EF0);
-  StartWidgetMotionDefault((scene + 0x42EF0), _s32_div_f(0, gPlayTempo), 5,
+  ClearMotion(scene + 0x42EF0);
+  PushShownMotionKeyframe((scene + 0x42EF0), _s32_div_f(0, gPlayTempo), 5,
                   0x78, 0x7D, 0);
-  StartWidgetMotionDefault((scene + 0x42EF0), _s32_div_f(0xB40, gPlayTempo), 5,
+  PushShownMotionKeyframe((scene + 0x42EF0), _s32_div_f(0xB40, gPlayTempo), 5,
                   0x78, 0x7D, 0);
-  StartWidgetMotionDefault((scene + 0x42EF0), _s32_div_f(0xBB8, gPlayTempo), 4,
+  PushShownMotionKeyframe((scene + 0x42EF0), _s32_div_f(0xBB8, gPlayTempo), 4,
                   0x78, 0x7D, 0);
-  StartWidgetMotionDefault((scene + 0x42EF0), _s32_div_f(0x30C0, gPlayTempo),
+  PushShownMotionKeyframe((scene + 0x42EF0), _s32_div_f(0x30C0, gPlayTempo),
                   4, 0x78, 0x7D, 0);
   PushAnimationKeyframe(scene + 0x42EF0,
                   (u16)_s32_div_f(0x3138, gPlayTempo), 3, 0x76, 0x7B,
                   4U, 1U, 0x117);
-  StartWidgetMotionDefault((scene + 0x42EF0), _s32_div_f(0x3570, gPlayTempo),
+  PushShownMotionKeyframe((scene + 0x42EF0), _s32_div_f(0x3570, gPlayTempo),
                   3, 0x76, 0x56, 4);
   (*(u8 *)(scene + 0x42EF8)) = (u8)((*(u8 *)(scene + 0x42EF8)) & ~2);
   (*(int *)(gScreens + 0x10)) =

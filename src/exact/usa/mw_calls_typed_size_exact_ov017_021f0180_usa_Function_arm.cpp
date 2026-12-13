@@ -15,8 +15,8 @@
 #define CopyCanvasSurface target_01ff8230
 #define ReleaseImageBuffer target_01ff8364
 #define LoadTwoResources target_0200136c
-#define ResetWidgetListFlags target_02009e34
-#define GetSpriteFrameWidth target_0200ab8c
+#define InitSpriteImage target_02009e34
+#define GetSpriteImageOamX target_0200ab8c
 #define FreeHeapLocked target_0200274c
 #define FillCanvas target_01ff8398
 #define QueueCanvasToVram target_01ff87cc
@@ -50,8 +50,8 @@ struct StampSprite {
 
 extern "C" void LoadTwoResources(void *);
 extern "C" void *LoadAndRegisterPaletteFile(u32 *, u32, s32);
-extern "C" void ResetWidgetListFlags(void *);
-extern "C" s32 GetSpriteFrameWidth(void *);
+extern "C" void InitSpriteImage(void *);
+extern "C" s32 GetSpriteImageOamX(void *);
 extern "C" s32 GetSpriteTileNumber(void *);
 extern "C" void FreeHeapLocked(void *);
 extern "C" void DoNothing_02009ec8(void *);
@@ -99,10 +99,10 @@ extern "C" void BuildRotatedStampImage(GraphicsEditor *editor, s32 vramTarget) {
     sheet = 0;
     s32 category = editor->stampCategoryGroup.selected;
     file = LoadAndRegisterPaletteFile(&sheet, target_02202c94[IS_RECORD_SLOT() ? 1 : 0][category], 0);
-    ResetWidgetListFlags(&sprite);
+    InitSpriteImage(&sprite);
     sprite.resource = sheet;
     sprite.frame = editor->stampItemPage * STAMPS_PER_PAGE + editor->stampItem;
-    n = GetSpriteFrameWidth(&sprite); /* 0: no stamp */
+    n = GetSpriteImageOamX(&sprite); /* 0: no stamp */
     size = (0x200 - n) << 1;
     tile = GetSpriteTileNumber(&sprite);
     if (file != 0) FreeHeapLocked(file);

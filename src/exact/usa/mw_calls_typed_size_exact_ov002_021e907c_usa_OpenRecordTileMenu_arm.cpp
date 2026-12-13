@@ -13,7 +13,7 @@
 #define IsTutorialScriptDone target_02034e88
 #define GetMessageString target_0200c3cc
 #define SetMessageWindowText target_02043ae4
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 #define gNoCallback target_020bfc00
 #define gSaveManager target_021a2d24
 #define gMessageBank target_021a2760
@@ -40,7 +40,7 @@ int IsTutorialScriptDone(u8 *);
 void *GetMessageString(u8 *, u32);
 void SetMessageWindowText(u8 *, void *);
 int GetItemStatus(SaveRecord *, int, int);
-void RestartControlAnimation(SceneList *, int);
+void StartMotionDelay(SceneList *, int);
 
 extern MemberCallbackRecord gNoCallback;
 extern SaveRecord gSaveManager;
@@ -163,7 +163,7 @@ extern "C" void OpenStageMenu(ShopScene *self, int stage)
     }
 
     if (self->announcedStage != 0) {
-        RestartControlAnimation(&self->base.control, 0x10);
+        StartMotionDelay(&self->base.control, 0x10);
         /* gShopSteps[SHOP_STEP_HIGHLIGHT_MODE] with the stored adjustment. */
         CallbackWords callback;
         callback.v[0] = *(s32 *)(gShopSteps + SHOP_STEP_HIGHLIGHT_MODE * 8);

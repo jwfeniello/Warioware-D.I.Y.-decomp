@@ -6,7 +6,7 @@
 #define MoveSpriteToObjectPos target_0200f144
 #define RefreshObjectAnimationPreviews target_021fe09c
 #define ArrangeEditorFramePreviews target_021fe9f0
-#define SetAnimationCallback target_0200ee5c_a2268080218
+#define PlayMotionWithCallback target_0200ee5c_a2268080218
 /* NAMES END */
 typedef int s32;
 typedef unsigned short u16;
@@ -21,7 +21,7 @@ void PlaySoundEffect(GraphicsSound *, s32);
 void MoveSpriteToObjectPos(GraphicsWidget *, GraphicsWidget *, u16, s32);
 void RefreshObjectAnimationPreviews(GraphicsObjectMenu *);
 void ArrangeEditorFramePreviews(GraphicsObjectMenu *);
-void SetAnimationCallback(GraphicsWidgetList *, s32, GraphicsCallback);
+void PlayMotionWithCallback(GraphicsWidgetList *, s32, GraphicsCallback);
 
 #define CALLBACK_UPDATE_CONTROLS 68 /* UpdateControlsAndShow */
 #define SOUND_SELECT 14
@@ -43,7 +43,7 @@ void SelectSourceObject(GraphicsObjectMenu *menu, GraphicsWidget *button) {
         MoveSpriteToObjectPos(&menu->objectWidgets[OBJECT_CURSOR], button, 8U, 4);
         callback = target_02205524[CALLBACK_UPDATE_CONTROLS];
         callback.thisAdjust = callback.thisAdjust - 0x70;
-        SetAnimationCallback(&menu->sourceNameList, 0, callback);
+        PlayMotionWithCallback(&menu->sourceNameList, 0, callback);
         PlaySoundEffect(&menu->soundEffects, SOUND_SELECT);
     }
 }

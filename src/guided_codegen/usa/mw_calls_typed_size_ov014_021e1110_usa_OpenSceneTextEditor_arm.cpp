@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CloseControlIfOpen target_0200e4a4
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define HideComicHomeControls target_021e180c
 #define LoadTwoResources target_0200136c
 #define LoadScreenTilemap target_02009380
@@ -12,7 +12,7 @@
 #define SetControlVisibility target_0200ea20
 #define GetKeyboardResult target_0203b55c
 #define DrawComicTitle target_021e1dd8
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 #define gBgLayers target_021a0ad0
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
@@ -28,8 +28,8 @@ void HideComicHomeControls(ComicHome *), LoadTwoResources(u8 *),
     LoadKeyboard(Keyboard *, int, int, int, int), ShowKeyboardRandomButton(Keyboard *, int),
     PickRandomComicTitle(unsigned char *), SetKeyboardText(Keyboard *, u8 *),
     SetControlVisibility(Keyboard *, int), CloseControlIfOpen(MenuSprite *),
-    SetAnimationActive(MenuSprite *, int), GetKeyboardResult(Keyboard *, u8 *, int),
-    DrawComicTitle(ComicHome *), RestartControlAnimation(Keyboard *, int);
+    SetMotionReverse(MenuSprite *, int), GetKeyboardResult(Keyboard *, u8 *, int),
+    DrawComicTitle(ComicHome *), StartMotionDelay(Keyboard *, int);
 }
 
 /* After the title Edit button's animation (COMIC_CB_EDIT_TITLE, proposed
@@ -59,7 +59,7 @@ extern "C" void ov014_021e1110_usa_OpenSceneTextEditor(ComicHome *home) {
   CloseControlIfOpen(&home->keyboard.okButton);
   CloseControlIfOpen(&home->keyboard.cancelButton);
   CloseControlIfOpen(&home->keyboard.randomButton);
-  SetAnimationActive(&home->keyboard.okButton, 1);
-  SetAnimationActive(&home->keyboard.cancelButton, 1);
-  SetAnimationActive(&home->keyboard.randomButton, 1);
+  SetMotionReverse(&home->keyboard.okButton, 1);
+  SetMotionReverse(&home->keyboard.cancelButton, 1);
+  SetMotionReverse(&home->keyboard.randomButton, 1);
 }

@@ -1,12 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructScriptScene main_0204d474_usa_m2c_sweep_sp2p4_byte
-#define ConstructWidgetList_02011758 target_02011758
+#define ConstructSpriteB target_02011758
 #define ConstructArrayElements target_020b5f70
-#define ConstructResourceHandle target_0200138c
+#define ConstructTask target_0200138c
 #define ConstructTilemap target_02008c18
 #define ConstructMenuControlBaseB target_0200feb4
-#define ConstructListControl target_02011f90
+#define ConstructDisplayFade target_02011f90
 #define ConstructSceneBase target_02035084
 #define ConstructPromptSprite target_02039e10
 #define ConstructMask target_02045d24
@@ -21,11 +21,11 @@ typedef unsigned char u8;
 typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
- ConstructResourceHandle();
+ ConstructTask();
  ConstructTilemap();
  ConstructMenuControlBaseB();
- ConstructWidgetList_02011758();
- ConstructListControl();
+ ConstructSpriteB();
+ ConstructDisplayFade();
  ConstructSceneBase();
  ConstructPromptSprite();
  ConstructMask();
@@ -40,18 +40,18 @@ void DestructWidget_02012898();
 void DoNothing_0204d470();
 
 void * ConstructScriptScene(void *arg0) {
-    ConstructResourceHandle(((void *)arg0) + 0xCA54);
+    ConstructTask(((void *)arg0) + 0xCA54);
     ConstructSceneBase(arg0, &target_020c295c);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &target_020c2afc;
     M2C_FIELD(arg0, M2C_UNK **, 0xCA54) = &target_020c2bcc;
     M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_020c2b5c;
     ConstructTilemap(((void *)arg0) + 0x24D8);
     ConstructMenuControlBaseB(((void *)arg0) + 0x24EC);
-    ConstructArrayElements(((void *)arg0) + 0x25C4, 0x64, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructArrayElements(((void *)arg0) + 0x25C4, 0x64, 0x170, ConstructSpriteB, DestructWidget_02012898);
     ConstructPromptSprite(((void *)arg0) + 0xB584);
-    ConstructWidgetList_02011758(((void *)arg0) + 0xB714);
+    ConstructSpriteB(((void *)arg0) + 0xB714);
     ConstructMask(((void *)arg0) + 0xB884);
-    ConstructListControl(((void *)arg0) + 0xBC74);
+    ConstructDisplayFade(((void *)arg0) + 0xBC74);
     ConstructEventProc(((void *)arg0) + 0xBD50);
     ConstructArrayElements(((void *)arg0) + 0xC060, 0x5B, 0x1C, ConstructObjectArray3, DoNothing_0204d470);
     M2C_FIELD(arg0, s32 *, 0x24C8) = 0;

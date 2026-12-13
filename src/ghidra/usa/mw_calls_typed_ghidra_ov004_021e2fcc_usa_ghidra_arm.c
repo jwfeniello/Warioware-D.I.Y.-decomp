@@ -2,14 +2,15 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadCompanySpriteFiles ov004_021e2fcc_usa_ghidra
 #define FreeHeapLocked target_0200274c
-#define LoadBackgroundGraphicsFromHeader target_02008154
+#define ClearGraphicsVram target_02008154
 #define LoadAndRegisterPaletteFile target_0200b288
 #define LoadAndRegisterTextureFile target_0200b360
+#define gOamSystem target_021a0b70
 #define LoadTwoResources target_0200136c
 #define InitPaletteBuffers target_02007de0
 #define LoadBackgroundDefault target_02007f08
-#define InitResourceBufferPool target_0200ac60
-#define LoadSceneCharResource target_0200aff0
+#define InitOamSystem target_0200ac60
+#define LoadObjCharFile target_0200aff0
 #define gPalettes target_021a0a6c
 /* NAMES END */
 typedef unsigned int u32;
@@ -21,7 +22,7 @@ typedef unsigned int undefined4;
 /* Declared without parameters, as the matched code was built. */
 extern u32 * LoadAndRegisterPaletteFile();
 extern u32 * LoadAndRegisterTextureFile();
-extern u32 target_021a0b70;            /* a resource buffer pool */
+extern u32 gOamSystem;            /* a resource buffer pool */
 extern u32 target_021f0db8;            /* "Menu/Company" */
 extern u32 target_021f0fec;            /* "CompanyO0.NCLR" */
 extern u32 target_021f0ffc;            /* "CompanyO0.NCGR.P" */
@@ -31,9 +32,9 @@ extern void LoadTwoResources();
 extern void FreeHeapLocked();
 extern void InitPaletteBuffers();
 extern void LoadBackgroundDefault();
-extern void LoadBackgroundGraphicsFromHeader();
-extern void InitResourceBufferPool();
-extern void LoadSceneCharResource();
+extern void ClearGraphicsVram();
+extern void InitOamSystem();
+extern void LoadObjCharFile();
 
 /* Loads the company's OBJ graphics from Menu/Company: resets the palette
  * buffers and the resource pool, frees the previous sprite files, loads
@@ -46,9 +47,9 @@ void LoadCompanySpriteFiles(CompanyScene *scene)
 
   LoadTwoResources((undefined *)((u32)&target_021f0db8));
   InitPaletteBuffers(((u32)gPalettes));
-  LoadBackgroundGraphicsFromHeader(0x18);
-  LoadBackgroundGraphicsFromHeader(0x28);
-  InitResourceBufferPool((undefined *)((u32)&target_021a0b70));
+  ClearGraphicsVram(0x18);
+  ClearGraphicsVram(0x28);
+  InitOamSystem((undefined *)((u32)&gOamSystem));
   if (scene->spriteFiles.files[0] != 0) {
     FreeHeapLocked(scene->spriteFiles.files[0]);
     scene->spriteFiles.files[0] = 0;
@@ -58,7 +59,7 @@ void LoadCompanySpriteFiles(CompanyScene *scene)
     scene->spriteFiles.files[1] = 0;
   }
   LoadBackgroundDefault(((u32)gPalettes),0x38,((u32)&target_021f0fec),0);
-  LoadSceneCharResource(0x30,((u32)&target_021f0ffc),0,1);
+  LoadObjCharFile(0x30,((u32)&target_021f0ffc),0,1);
   file = LoadAndRegisterPaletteFile((int)&scene->spriteFiles.palette,((u32)&target_021f1010),0);
   scene->spriteFiles.files[0] = file;
   file = LoadAndRegisterTextureFile((int)&scene->spriteFiles.characters,((u32)&target_021f1020),0);

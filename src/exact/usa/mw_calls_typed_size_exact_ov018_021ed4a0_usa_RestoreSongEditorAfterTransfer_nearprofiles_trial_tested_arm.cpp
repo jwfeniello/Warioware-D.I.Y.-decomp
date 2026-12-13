@@ -24,7 +24,7 @@
 #define DrawEditorPromptBackground target_02038ca0
 #define SizePromptToText target_020388fc
 #define PlaySoundEffect target_02005ba4
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SeekKeyframeToEnd target_0200d3d8
 #define InitSongArrangementScene target_021ed9a0
@@ -63,7 +63,7 @@ void ShowPromptSingleA(ArrangementScene *, Binding, Binding),
     DrawEditorPromptBackground(ArrangementScene *, u8 *, u8 *),
     SizePromptToText(ArrangementScene *, MusicImage *, u8 *, int, int, int, int, int),
     SetEntryAnimation(MusicWidget *, int, int), SetControlVisibility(MusicWidget *, int),
-    PlaySoundEffect(MusicSound *, int), UpdateAnimationTimer(u8 *), SetSpriteAnimationIndex(u8 *, int),
+    PlaySoundEffect(MusicSound *, int), ClearMotion(u8 *), SetSpriteAnimationIndex(u8 *, int),
     SeekKeyframeToEnd(u8 *), InitSongArrangementScene(ArrangementScene *), ResetArrangementPlaybackView(ArrangementScene *),
     MoveArrangementPlaybackToSlot(ArrangementScene *, int), SelectArrangementSlot(ArrangementScene *, int, int),
     UpdateSongLengthTimeDigits(ArrangementScene *), UpdateTempoIndexDigits(ArrangementScene *),
@@ -170,7 +170,7 @@ extern "C" void RestoreSongEditorAfterTransfer_021ed4a0(ArrangementScene *scene)
     ShowPromptSingleA(scene, static_cast<Binding>(target_0220a244[83]), gNoCallback);
     PlaySoundEffect(&scene->soundEffects, 35);
     scene->listA834.flags |= 0x80;
-    UpdateAnimationTimer(scene->widgetsCADC[0].motion);
+    ClearMotion(scene->widgetsCADC[0].motion);
     SetSpriteAnimationIndex(scene->widgetsCADC[0].image, ANIM_UNDO_AVAILABLE);
   }
   scene->shownTime = scene->timing.position;

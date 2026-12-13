@@ -2,7 +2,7 @@
 #define AdvanceEditorMotionPathPreview ov019_021ea204_usa_AdvanceEditorMotionPathPreview
 #define gPreviewMoveSteps target_022089dc
 #define ClampInt_021ea514 target_021ea514
-#define SetWidgetPosition target_0200e560
+#define SetMotionOffset target_0200e560
 #define ReadRuleBits target_0202d690
 #define ClampUnsigned_021e389c target_021e389c
 #define ApplyMicrogameObjectVelocity target_01ffd0e0
@@ -21,7 +21,7 @@ extern "C" {
 extern const s16 target_020ba9c0[];
 extern s32 gPreviewMoveSteps[];  /* preview step per chosenSpeed, 20.12 */
 void ClampInt_021ea514(s32 *p, s32 lo, s32 hi);
-void SetWidgetPosition(EditorSprite *p, s16 x, s16 y);
+void SetMotionOffset(EditorSprite *p, s16 x, s16 y);
 u32 ReadRuleBits(u8 *p, int a, int b);
 int ClampUnsigned_021e389c(u32 v, int a, int b);
 /* probably UpdateMicrogameObjectMotion (steers the object by its motion) */
@@ -35,7 +35,7 @@ void SubmitMicrogameObjectPosition(MicrogameRuntime *p, s32 object, s32 art, int
 /* The preview sprite moved by previewX/previewY (20.12, whole pixels on
  * screen). */
 #define PLACE()                                                                   \
-    SetWidgetPosition(&editor->spriteF5B8, (s16)(editor->previewX / 4096), (s16)(editor->previewY / 4096))
+    SetMotionOffset(&editor->spriteF5B8, (s16)(editor->previewX / 4096), (s16)(editor->previewY / 4096))
 /* Bit 36 of the action: the direction mode; 2 is "none". */
 #define DIRECTION_MODE_BIT 0x24
 #define DIRECTION_NONE 2

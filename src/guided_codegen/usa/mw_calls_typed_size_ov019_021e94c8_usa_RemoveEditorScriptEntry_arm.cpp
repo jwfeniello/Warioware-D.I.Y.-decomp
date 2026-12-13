@@ -18,7 +18,7 @@
 #define RefreshEditorListEntryButtons target_021fd060
 #define SetEditorPanelInputDisabled target_021e31d0
 #define ClearAllObjectRules target_0203064c
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define RemoveRuleCondition target_0202dc20
 #define RemoveRuleAction target_0202dd00
 #define ClearWinConditionGroup target_02030708
@@ -47,7 +47,7 @@ void RefreshWinGroupToolbar(MicrogameEditor *);
 void RefreshEditorListEntryButtons(MicrogameEditor *);
 void SetEditorPanelInputDisabled(MicrogameEditor *, int);
 void ClearAllObjectRules(u8 *game, int object);
-void SetAnimationActive(EditorControl *, int);
+void SetMotionReverse(EditorControl *, int);
 void RemoveRuleCondition(u8 *rule, int condition);
 void RemoveRuleAction(u8 *rule, int action);
 void ClearWinConditionGroup(u8 *game, int group);
@@ -100,7 +100,7 @@ extern "C" void RemoveEditorScriptEntry(MicrogameEditor *editor) {
     ClearObjectRule(EDITED_GAME, editor->object, editor->rule);
     LoadEditingRule(editor);
     PositionEditorPanel_02204278(editor, gNoCallback);
-    SetAnimationActive(&editor->controls2AC8[3], 0);
+    SetMotionReverse(&editor->controls2AC8[3], 0);
     DrawObjectRuleList(editor);
     LoadEditorModePanelTilemapA(editor);
     RefreshObjectSlotEditButtons(editor);

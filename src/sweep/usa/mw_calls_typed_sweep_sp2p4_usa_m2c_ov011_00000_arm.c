@@ -5,6 +5,7 @@
 #define PlaySoundEffectAlt target_02005bb0
 #define StopSoundAndFreeBuffer target_020061c8
 #define CommitSaveWithWorkerSync target_0202c25c
+#define gSound target_020ca010
 #define gSaveManager target_021a2d24
 #define gSaveManagerHigh target_021cad24
 /* NAMES END */
@@ -14,7 +15,7 @@ void ReturnToPreviousScene(void *);
 void PlaySoundEffectAlt(unsigned char *, int);
 void StopSoundAndFreeBuffer(unsigned char *);
 void CommitSaveWithWorkerSync(unsigned char *);
-extern unsigned char target_020ca010[]; /* data_020ca010, the sound manager */
+extern unsigned char gSound[]; /* data_020ca010, the sound manager */
 extern unsigned char gSaveManager[];
 extern unsigned char gSaveManagerHigh[];
 
@@ -23,7 +24,7 @@ extern unsigned char gSaveManagerHigh[];
  * changed (SaveManager.dirty; a perfect run sets an unlock) and returns
  * to the scene below (the Factory settings). */
 void ExitSceneAndCommitSave_021e0668(StaffRoll *scene) {
-    StopSoundAndFreeBuffer(target_020ca010);
+    StopSoundAndFreeBuffer(gSound);
     PlaySoundEffectAlt(scene->sounds[STAFF_SOUND_PEN_HANDLE], STAFF_SOUND_STOP);
     if (gSaveManagerHigh[STAFF_SAVE_HIGH_DIRTY] != 0) {
         CommitSaveWithWorkerSync(gSaveManager);

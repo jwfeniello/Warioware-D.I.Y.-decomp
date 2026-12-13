@@ -1,26 +1,22 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitLidState main_0202695c_usa_InitLidState
 /* NAMES END */
-typedef unsigned char u8;
-struct Lid {
-  int delay;
-  u8 state;
-  u8 awake : 1, changed : 1, allowSleep : 1, blocked : 1, armed : 1, hold : 1,
-      audio : 1, extra : 1;
-  u8 mainScreen, subScreen;
-};
+#include "wwdiy/scene_manager.h"
 
-extern "C" void InitLidState(Lid *s) {
-  s->delay = 1;
-  s->state = 0;
-  s->awake = 1;
-  s->changed = 0;
-  s->allowSleep = 1;
-  s->blocked = 0;
-  s->armed = 0;
-  s->hold = 0;
-  s->audio = 1;
-  s->extra = 1;
-  s->mainScreen = 1;
-  s->subScreen = 1;
+/* Sets the lid state's defaults: awake with the screens on, sleep allowed
+ * one frame after the lid closes, sound muted around it, the app paused
+ * while the screens are off, both backlights noted as on. */
+extern "C" void InitLidState(LidState *lid) {
+  lid->sleepDelay = 1;
+  lid->screensOff = 0;
+  lid->awake = 1;
+  lid->opened = 0;
+  lid->canSuspend = 1;
+  lid->powerOffOnClose = 0;
+  lid->lcdOff = 0;
+  lid->blankOnClose = 0;
+  lid->muteSound = 1;
+  lid->pauseWhenOff = 1;
+  lid->topBacklight = 1;
+  lid->bottomBacklight = 1;
 }

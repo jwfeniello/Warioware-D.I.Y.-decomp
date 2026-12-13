@@ -1,84 +1,88 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define HandleResourceChunk1A main_0200b8a0_usa_lines
+#define HandleTextColorModeTag main_0200b8a0_usa_lines
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
+#include "wwdiy/widget.h"
 typedef unsigned short u16;
 typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
 
-void HandleResourceChunk1A(s32 arg0, void *arg1) {
-    u16 temp_r0_3;
-    u8 temp_r0;
-    u8 temp_r0_2;
-    void *temp_r2;
-    void *temp_r3;
+/* Byte `field` of the tag (TEXT_TAG_GROUP etc.), from info->text, which
+ * is at the length byte. */
+#define TAG(field) tag[(field) - TEXT_TAG_LENGTH]
 
-    if (arg0 != 0x1A) {
+/* Tag callback of the text drawing: moves past the tag; a colour tag
+ * (group TEXT_GROUP_COLOR, ARG0 0) sets the drawing colour from colour
+ * code ARG2 (0-7 give colours 1, 2, 9-14); a group 1 tag stores its 16-bit
+ * argument in the caller's TextTagState as the mode, with `flag` 1 for
+ * mode 4 and 0 for modes 0, 1 and 18. Other tags are ignored. */
+void HandleTextColorModeTag(int c, TextTagInfo *info) {
+    u16 mode;
+    u8 group;
+    u8 code;
+    const u8 *tag;
+    TextTagState *state;
+
+    if (c != TEXT_TAG) {
         return;
     }
-    temp_r2 = M2C_FIELD(arg1, void **, 0x10);
-    M2C_FIELD(arg1, void **, 0x10) = (void *) ((temp_r2 + M2C_FIELD(temp_r2, u8 *, 0)) - 1);
-    temp_r0 = M2C_FIELD(temp_r2, u8 *, 1);
-    switch (temp_r0) {
-    case 0xFE:
+    tag = info->text;
+    info->text = (tag + TAG(TEXT_TAG_LENGTH)) - 1;
+    group = TAG(TEXT_TAG_GROUP);
+    switch (group) {
+    case TEXT_GROUP_MARKER:
         return;
-    case 0xFF:
-        if (M2C_FIELD(temp_r2, u8 *, 2) != 0) {
+    case TEXT_GROUP_COLOR:
+        if (TAG(TEXT_TAG_ARG0) != 0) {
             return;
         }
-        temp_r0_2 = M2C_FIELD(temp_r2, u8 *, 4);
-        switch (temp_r0_2) {
+        code = TAG(TEXT_TAG_ARG2);
+        switch (code) {
         default:
             break;
         case 0:
-            M2C_FIELD(arg1, s32 *, 0x1C) = 1;
+            info->color = 1;
             return;
         case 1:
-            M2C_FIELD(arg1, s32 *, 0x1C) = 2;
+            info->color = 2;
             return;
         case 2:
-            M2C_FIELD(arg1, s32 *, 0x1C) = 9;
+            info->color = 9;
             return;
         case 3:
-            M2C_FIELD(arg1, s32 *, 0x1C) = 0xA;
+            info->color = 10;
             return;
         case 4:
-            M2C_FIELD(arg1, s32 *, 0x1C) = 0xB;
+            info->color = 11;
             return;
         case 5:
-            M2C_FIELD(arg1, s32 *, 0x1C) = 0xC;
+            info->color = 12;
             return;
         case 6:
-            M2C_FIELD(arg1, s32 *, 0x1C) = 0xD;
+            info->color = 13;
             return;
         case 7:
-            M2C_FIELD(arg1, s32 *, 0x1C) = 0xE;
+            info->color = 14;
             return;
         }
         break;
-    case 0x1:
-        temp_r3 = M2C_FIELD(arg1, void **, 0x20);
-        if (temp_r3 == NULL) {
+    case 1:
+        state = info->param;
+        if (state == 0) {
             return;
         }
-        temp_r0_3 = M2C_FIELD(temp_r2, u8 *, 2) | (M2C_FIELD(temp_r2, u8 *, 3) << 8);
-        switch ((s32) temp_r0_3) {
+        mode = TAG(TEXT_TAG_ARG0) | (TAG(TEXT_TAG_ARG1) << 8);
+        switch ((int) mode) {
         case 0:
         case 1:
         case 18:
-            M2C_FIELD(temp_r3, u16 *, 0) = temp_r0_3;
-            M2C_FIELD(temp_r3, s8 *, 0x24) = 0;
+            state->mode = mode;
+            state->flag = 0;
             return;
         case 4:
-            M2C_FIELD(temp_r3, u16 *, 0) = temp_r0_3;
-            M2C_FIELD(temp_r3, s8 *, 0x24) = 1;
+            state->mode = mode;
+            state->flag = 1;
             return;
         }
         break;
     }
 }
-

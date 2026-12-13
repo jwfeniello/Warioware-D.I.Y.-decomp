@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CheckEraseTimingHit ov006_021e0940_usa_CheckProfileDialAlignment
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 #define PlaySoundEffect target_02005ba4
 #define ActivateButtonAndPlaySound target_02037bd4
 #define SaveWidgetPositionAndReset target_0200ee98
@@ -10,7 +10,7 @@
 typedef unsigned char u8;
 extern "C" {
 void ActivateButtonAndPlaySound(FactoryScene *, FactorySprite *, int, int, int);
-void SaveWidgetPositionAndReset(FactorySprite *), RestartControlAnimation(SceneList *, unsigned short),
+void SaveWidgetPositionAndReset(FactorySprite *), StartMotionDelay(SceneList *, unsigned short),
     PlaySoundEffect(void *sound, int);
 u8 *GetArrayElement16(u8 *, unsigned short);
 }
@@ -51,14 +51,14 @@ extern "C" void CheckEraseTimingHit(FactoryScene *scene) {
       count = *(unsigned short *)(anim + ANIM_FRAME_COUNT);
       for (i = 0; i < count; i++)
         frames += *(unsigned short *)(*(u8 **)(anim + ANIM_FRAMES) + i * ANIM_FRAME_SIZE + ANIM_FRAME_LENGTH);
-      RestartControlAnimation(&scene->eraseList, frames + 30);
+      StartMotionDelay(&scene->eraseList, frames + 30);
     }
     scene->eraseSprites[2].x += (short)diff;
     scene->eraseConfirmed = 1;
     PlaySoundEffect(scene->base.sounds[0], FACTORY_SOUND_ERASE_HIT);
   } else {
     scene->eraseSprites[2].unknownDE = 1;
-    RestartControlAnimation(&scene->eraseList, 60);
+    StartMotionDelay(&scene->eraseList, 60);
     scene->eraseConfirmed = 0;
     PlaySoundEffect(scene->base.sounds[0], FACTORY_SOUND_ERASE_MISS);
   }

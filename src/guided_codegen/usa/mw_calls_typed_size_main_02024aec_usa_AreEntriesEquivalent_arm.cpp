@@ -1,55 +1,34 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define AreEntriesEquivalent main_02024aec_usa_AreEntriesEquivalent
-#define MemClearWrapper target_02020b8c
-#define GetNetworkStatusFlags target_020249b4
-#define ResetWorkerEntry target_02024eac
-#define MemCopyAsm target_020956d8
-#define MI_CpuFill8 target_0209561c
+#define IsSameFriend main_02024aec_usa_AreEntriesEquivalent
+#define TransferAssertFailed target_02020b8c
 /* NAMES END */
-struct Entry {
-  unsigned data[3];
-};
-struct Book {
-  unsigned char initialized, pad, changed, dirty;
-  char unknown[116];
-  void *context;
-  Entry *entries;
-  unsigned *map;
-  int gap[2];
-  int count;
-  Entry *self;
-  Entry *alternate;
-  Entry *backup;
-  unsigned idLow, idHigh;
-  unsigned char fresh;
-};
+#include "wwdiy/transfer_worker.h"
+
+/* ov030, probably NitroDWC: 0x022457a4 DWC_IsEqualFriendData, 0x0224560c
+ * DWC_GetFriendKey, 0x02245634 DWC_GetGsProfileId(userData, friend). */
 extern "C" {
-void MemClearWrapper(int);
-int target_022457a4(Entry *, Entry *);
-unsigned long long target_0224560c(Entry *);
-int target_02245634(void *, Entry *);
-int target_02218f98();
-int GetNetworkStatusFlags(Entry *);
-int target_02024aec(void *, Entry *, Entry *);
-void ResetWorkerEntry(Book *, unsigned),
-    MemCopyAsm(void *, void *, unsigned),
-    MI_CpuFill8(void *, int, unsigned);
+void TransferAssertFailed(int);
+int target_022457a4(TransferFriend *, TransferFriend *);
+unsigned long long target_0224560c(TransferFriend *);
+int target_02245634(TransferUserData *, TransferFriend *);
 }
 
-extern "C" int AreEntriesEquivalent(void *context, Entry *a,
-                                                      Entry *b) {
+/* Whether two friend records name the same player: equal records, the
+ * same non-zero friend key, or the same positive GameSpy profile ID. */
+extern "C" int IsSameFriend(TransferUserData *userData, TransferFriend *a,
+                                    TransferFriend *b) {
   if (!a)
-    MemClearWrapper(6222);
+    TransferAssertFailed(6222);
   if (!b)
-    MemClearWrapper(6223);
+    TransferAssertFailed(6223);
   if (target_022457a4(a, b))
     return 1;
-  unsigned long long ia = target_0224560c(a), ib = target_0224560c(b);
-  if (ia && ia == ib)
+  unsigned long long keyA = target_0224560c(a), keyB = target_0224560c(b);
+  if (keyA && keyA == keyB)
     return 1;
-  int first = target_02245634(context, a);
-  int second = target_02245634(context, b);
-  if (first > 0 && second > 0 && first == second)
+  int profileA = target_02245634(userData, a);
+  int profileB = target_02245634(userData, b);
+  if (profileA > 0 && profileB > 0 && profileA == profileB)
     return 1;
   return 0;
 }

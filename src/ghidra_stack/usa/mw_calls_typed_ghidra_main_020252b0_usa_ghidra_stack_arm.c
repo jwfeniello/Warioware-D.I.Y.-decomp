@@ -1,42 +1,35 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define StartNetworkSendBuffer main_020252b0_usa_ghidra_stack
-#define IsTransferReadyToSend target_02025148
-#define MemClearWrapper target_02020b8c
+#define StartNdFileRequest main_020252b0_usa_ghidra_stack
+#define CanStartNdRequest target_02025148
+#define TransferAssertFailed target_02020b8c
 #define BeginPendingOperation target_02025620
 #define ClearPendingOperationFlag_02025678 target_02025678
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
+#include "wwdiy/transfer_worker.h"
 
-typedef unsigned int uint;
-typedef int bool;
-typedef unsigned char undefined;
-extern s32 IsTransferReadyToSend();
-extern s32 target_02216c28();
-extern void MemClearWrapper();
+extern int CanStartNdRequest();
+extern int target_02216c28();      /* probably DWC_NdGetFileAsync(info, buffer, size) */
+extern void TransferAssertFailed();
 extern void BeginPendingOperation();
 extern void ClearPendingOperationFlag_02025678();
 
-void StartNetworkSendBuffer(undefined *arg0,int arg1,int arg2,uint arg3)
-
+/* Operation B request 4: downloads one file (DWC_NdGetFileAsync,
+ * probably) into a buffer of at least 0x80 bytes. A refused request sets
+ * ndFailed; a failed start ends the ND call again. */
+void StartNdFileRequest(TransferWorker *worker, int fileInfo, int buffer, unsigned int size)
 {
-  int iVar1;
-  
-  if (arg3 < 0x80) {
-    MemClearWrapper(0x1a82);
+  if (size < 0x80) {
+    TransferAssertFailed(0x1a82);
   }
-  iVar1 = IsTransferReadyToSend(arg0);
-  if (iVar1 == 0 || arg1 == 0) {
-    arg0[0xfc7] = 1;
+  if (CanStartNdRequest(worker) == 0 || fileInfo == 0) {
+    worker->ndFailed = 1;
     return;
   }
-  BeginPendingOperation(arg0);
-  iVar1 = target_02216c28(arg1,arg2,arg3);
-  if (iVar1 == 0) {
-    ClearPendingOperationFlag_02025678(arg0);
+  BeginPendingOperation(worker);
+  if (target_02216c28(fileInfo, buffer, size) == 0) {
+    ClearPendingOperationFlag_02025678(worker);
     return;
   }
   return;
 }
-

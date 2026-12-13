@@ -8,7 +8,7 @@
 #define GetCanvasClearColor target_021f5de8
 #define PlaySoundEffect target_02005ba4
 #define ActivateButtonAndPlaySound target_02037bd4
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define CommitCanvasRectFill target_021f1d0c
 #define SaveCanvasUndoSnapshot target_021f1a80
 #define WritePackedTileRegion target_01ff8bc4
@@ -27,7 +27,7 @@ extern MemberCallbackRecord target_02202600[];
 u8 *GetObjectFrameTiles_02031498(u8 *, int, int, int);
 int GetCanvasClearColor(GraphicsEditor *); /* the blank colour of the canvas */
 void PlaySoundEffect(GraphicsSound *, int), ActivateButtonAndPlaySound(GraphicsEditor *, GraphicsWidget *, int, int, int),
-    ShowControlWithParams(void *, int, int, int, int), CommitCanvasRectFill(GraphicsEditor *),
+    StartDisplayFade(void *, int, int, int, int), CommitCanvasRectFill(GraphicsEditor *),
     SaveCanvasUndoSnapshot(GraphicsEditor *), WritePackedTileRegion(GraphicsCanvas *, u8 *),
     CopyCanvasLayerBuffer(GraphicsCanvas *, GraphicsCanvas *), FillCanvasRectangle(GraphicsCanvas *, int, int, int, int, int),
     UpdateUndoButton(GraphicsEditor *);
@@ -49,7 +49,7 @@ extern "C" void PasteSelectedGraphicsFrame(GraphicsEditor *editor,
     return;
   }
   ActivateButtonAndPlaySound(editor, button, 0, 1, 0);
-  ShowControlWithParams(editor->gridControl, 2, 16, 16, 1);
+  StartDisplayFade(editor->gridControl, 2, 16, 16, 1);
   MemberCallbackRecord cb = target_02202600[73];
   cb.encodedThisAdjustment -= 112;
   *(MemberCallbackRecord *)&editor->gridControlCallback = cb;

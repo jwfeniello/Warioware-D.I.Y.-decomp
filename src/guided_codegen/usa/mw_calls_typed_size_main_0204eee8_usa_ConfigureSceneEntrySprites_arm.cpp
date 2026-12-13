@@ -6,7 +6,7 @@
 #define GetSlotValue3Alt target_0204f4e0
 #define GetArrayElement16 target_02088374
 #define SumAnimFrameDurations target_0204f2b4
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 #define PlaySoundEffect target_02005ba4
 #define ApplySpriteEntryParams target_0204f580
 /* NAMES END */
@@ -21,7 +21,7 @@ void SetSpriteParam08(SceneEntry *, int), SetSpriteParam0C(SceneEntry *, int),
     SetSceneEntryChildVisibility(SceneEntry *, int, int), ApplySpriteEntryParams(SceneEntry *);
 u8 *GetSlotValue3Alt(SceneEntry *, int);
 int GetArrayElement16(void *, int), SumAnimFrameDurations(int);
-void RestartControlAnimation(u8 *, int), PlaySoundEffect(u8 *, int);
+void StartMotionDelay(u8 *, int), PlaySoundEffect(u8 *, int);
 }
 
 extern "C" void ConfigureSceneEntrySprites(u8 *scene,
@@ -87,7 +87,7 @@ extern "C" void ConfigureSceneEntrySprites(u8 *scene,
       if (data) {
         int resource = GetArrayElement16(*(void **)(scene + 0x24d4),
                                        *(unsigned short *)(data + 8));
-        RestartControlAnimation(sprite, (unsigned short)SumAnimFrameDurations(resource));
+        StartMotionDelay(sprite, (unsigned short)SumAnimFrameDurations(resource));
         MemberCallbackRecord callback = target_020c28d0[1];
         callback.encodedThisAdjustment -= 112;
         *(MemberCallbackRecord *)(sprite + 0xb4) = callback;
@@ -108,7 +108,7 @@ extern "C" void ConfigureSceneEntrySprites(u8 *scene,
       if (data) {
         int resource = GetArrayElement16(*(void **)(scene + 0x24d4),
                                        *(unsigned short *)(data + 8));
-        RestartControlAnimation(sprite, (unsigned short)SumAnimFrameDurations(resource));
+        StartMotionDelay(sprite, (unsigned short)SumAnimFrameDurations(resource));
         MemberCallbackRecord callback = target_020c28d0[2];
         callback.encodedThisAdjustment -= 112;
         *(MemberCallbackRecord *)(sprite + 0xb4) = callback;

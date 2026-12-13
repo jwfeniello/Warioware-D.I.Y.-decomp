@@ -5,7 +5,7 @@
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define SizePromptToText target_020388fc
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define gScreens target_020c94f4
 #define ShowPromptChoice2 target_02038290
 #define SetControlOffsetYAndRefresh target_0200f67c
@@ -24,7 +24,7 @@ void SizePromptToText(ArrangementScene *, MusicImage *, int, int, int, int, int,
     ShowPromptChoice2(ArrangementScene *, int, MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord),
-    SetControlVisibility(void *, int), SetAnimationActive(void *, int),
+    SetControlVisibility(void *, int), SetMotionReverse(void *, int),
     SetControlOffsetYAndRefresh(MusicWidget *, int), EnableButtonAndRefresh(MusicWidget *);
 }
 
@@ -55,10 +55,10 @@ extern "C" void ResetSoundPromptControls(ArrangementScene *scene) {
                   gNoCallback);
   SetControlVisibility(&scene->widgetList, 0);
   *(int *)(gScreens + 16) = 22;
-  SetAnimationActive(scene->object0C84, 0);
+  SetMotionReverse(scene->object0C84, 0);
   SetControlVisibility(&scene->widgetsC724[0], 0);
   SetControlOffsetYAndRefresh(&scene->widgetsC724[1], 64);
   EnableButtonAndRefresh(&scene->widgetsC724[1]);
-  SetAnimationActive(&scene->widgetsC724[1], 0);
+  SetMotionReverse(&scene->widgetsC724[1], 0);
   SetControlVisibility(&scene->listC124, 0);
 }

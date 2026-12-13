@@ -7,7 +7,7 @@
 #define SetSpriteAnimParams target_020118bc
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define PlaySoundEffectAlt target_02005bb0
 #define IsSceneEnabled target_02039dbc
 #define LoadSceneResourceDefault target_02007a58
@@ -30,7 +30,7 @@ void LoadSceneResourceDefault(Resource *, u8 *, int),
     LoadPaletteFromBuffer(Resource *, u8 *, int), LoadTwoResources(u8 *),
     LoadSceneTileResources_021ebe70(u8 *), PlaySoundIfEnabled(u8 *, int),
     SetSpriteAnimParams(u8 *, int, int, int), SetSpriteAnimationIndex(u8 *, int),
-    SetControlVisibility(u8 *, int), AttachChildToVector_02010eb0(u8 *, u8 *),
+    SetControlVisibility(u8 *, int), AddDisplayChild(u8 *, u8 *),
     PlaySoundEffectAlt(u8 *, int);
 }
 extern "C" void InitSceneSprites(u8 *state) {
@@ -46,7 +46,7 @@ extern "C" void InitSceneSprites(u8 *state) {
     SetControlVisibility(((u8 *)&((Sprite *)(state + 0x43184))[i]), 0);
   }
   for (int i = 0; i < 4; i++)
-    AttachChildToVector_02010eb0(state + 0x262c, state + 0x43184 + i * 0x170);
+    AddDisplayChild(state + 0x262c, state + 0x43184 + i * 0x170);
   PlaySoundEffectAlt(state + 0x411c8, 16);
   PlaySoundIfEnabled(state + 0x411c8, 0x180);
 }

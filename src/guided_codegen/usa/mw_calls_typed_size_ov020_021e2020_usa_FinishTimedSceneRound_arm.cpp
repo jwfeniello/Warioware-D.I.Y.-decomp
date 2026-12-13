@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StepPlayOutro ov020_021e2020_usa_FinishTimedSceneRound
 #define SetControlVisibility target_0200ea20
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define IsPlaySessionOver target_021e4fc8
 #define HasLevelUps target_021e4d1c
 #define SetPlayMusicTempo target_021e41c4
@@ -24,7 +24,7 @@ int IsTouchPanelTouched(unsigned char *), IsPlaySessionOver(PlayRoundList *),
 void SelectNextRoundEntry(PlayRoundList *), SetSceneTimerFields(MicrogameRuntime *, int),
     StartPlayLevelUp(MicrogamePlay *), SetPlayMusicTempo(MicrogamePlay *),
     StartPlayRound(MicrogamePlay *), PlaySoundIfEnabled(void *, int),
-    ReleaseHandle_0208c230(void *, int), ShowControlWithParams(void *, int, int, int, int),
+    ReleaseHandle_0208c230(void *, int), StartDisplayFade(void *, int, int, int, int),
     InsertPlayHighScore(MicrogamePlay *), SetControlVisibility(void *, int),
     PlaySoundEffect(void *, int);
 }
@@ -36,7 +36,7 @@ void SelectNextRoundEntry(PlayRoundList *), SetSceneTimerFields(MicrogameRuntime
 #define GAME_OVER_SOUND 0x17b
 /* ReleaseHandle_0208c230 argument: probably the fade-out frames. */
 #define MUSIC_FADE_FRAMES 30
-/* ShowControlWithParams colour argument of the closing fade. */
+/* StartDisplayFade colour argument of the closing fade. */
 #define FADE_SINGLE 1
 #define FADE_OTHER 16
 
@@ -114,9 +114,9 @@ extern "C" void StepPlayOutro(MicrogamePlayScene *scene) {
     play->stepList.step = gNoCallback;
     ReleaseHandle_0208c230(play->music, MUSIC_FADE_FRAMES);
     if (gPlayMode == PLAY_MODE_SINGLE)
-      ShowControlWithParams(&play->fade, 2, FADE_SINGLE, 1, 1);
+      StartDisplayFade(&play->fade, 2, FADE_SINGLE, 1, 1);
     else
-      ShowControlWithParams(&play->fade, 2, FADE_OTHER, 1, 1);
+      StartDisplayFade(&play->fade, 2, FADE_OTHER, 1, 1);
     PLAY_SET_CALLBACK(play->fade.done, PLAY_STEP_LEAVE_AFTER_FADE);
     if (gPlayMode == PLAY_MODE_SETS_TO_BOSS)
       InsertPlayHighScore(play);

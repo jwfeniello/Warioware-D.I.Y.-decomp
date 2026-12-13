@@ -7,10 +7,10 @@
 #define StartAnimationSimple main_0200d730_usa_typed
 #define GetAbsoluteX target_0200eed4
 #define GetAbsoluteY target_0200eeec
-#define UpdateAnimationTimer target_0200d814
-#define SetWidgetPosition target_0200e560
+#define ClearMotion target_0200d814
+#define SetMotionOffset target_0200e560
 #define PushAnimationKeyframe target_0200d7bc
-#define UpdateWidgetScrollYMotion target_0200f3f0
+#define SetSlideOutMotion target_0200f3f0
 #define UpdateWidgetScrollYMotionAlt target_0200f6b4
 /* NAMES END */
 typedef unsigned int u32;
@@ -19,9 +19,9 @@ typedef unsigned short u16;
 extern short GetAbsoluteX();
 extern short GetAbsoluteY();
 extern void PushAnimationKeyframe();
-extern void UpdateAnimationTimer();
-extern void SetWidgetPosition();
-extern void UpdateWidgetScrollYMotion();
+extern void ClearMotion();
+extern void SetMotionOffset();
+extern void SetSlideOutMotion();
 extern void UpdateWidgetScrollYMotionAlt();
 
 void  SaveWidgetPositionAndReset(void *a1)
@@ -31,13 +31,13 @@ void  SaveWidgetPositionAndReset(void *a1)
   v2 = GetAbsoluteY(a1);
   *((u16 *)a1 + 10) = GetAbsoluteX(a1);
   *((u16 *)a1 + 11) = v2;
-  SetWidgetPosition(a1, 0, 0);
-  UpdateAnimationTimer((char *)a1 + 36);
+  SetMotionOffset(a1, 0, 0);
+  ClearMotion((char *)a1 + 36);
 }
 
 void  SetControlOffsetY(void *a1, int a2)
 {
-  UpdateWidgetScrollYMotion(a1, 0, 0, 0, a2);
+  SetSlideOutMotion(a1, 0, 0, 0, a2);
 }
 
 void  SetKeyboardOffsetY(void *a1, int a2)
@@ -52,10 +52,10 @@ void  SnapWidgetToAbsolutePosition(void *a1)
 
   v2 = GetAbsoluteX(a1);
   v3 = GetAbsoluteY(a1);
-  SetWidgetPosition(a1, v2, v3);
+  SetMotionOffset(a1, v2, v3);
   *((u16 *)a1 + 10) = 0;
   *((u16 *)a1 + 11) = 0;
-  UpdateAnimationTimer((char *)a1 + 36);
+  ClearMotion((char *)a1 + 36);
 }
 
 void  StartAnimationSimple(int a1, int a2, int a3)

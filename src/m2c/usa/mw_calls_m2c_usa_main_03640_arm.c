@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DisableDisplayCaptureMode main_0208fd44_usa_m2c
+#define GX_DispOff main_0208fd44_usa_m2c
 #define DisableSubObjExtPalette main_02090c80_usa_m2c
 #define GX_ResetBankForBGExtPltt main_02090c24_usa_m2c
 #define TakeAndProcessPendingFlags main_02090bf0_usa_m2c
@@ -23,7 +23,7 @@ extern u16 target_021d45ae;
 extern u16 target_021d45b0;
 extern u16 target_021d45b6;
 
-void DisableDisplayCaptureMode(void) {
+void GX_DispOff(void) {
     s32 temp_ip;
 
     temp_ip = *(s32 *)0x04000000;

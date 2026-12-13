@@ -3,125 +3,105 @@
 #define GetTouchOffsetX target_0200e268
 #define GetTouchOffsetY target_0200e290
 /* NAMES END */
+#include "wwdiy/display.h"
 typedef unsigned char u8;
 typedef signed short s16;
-
-struct Button;
 
 class Listener {
 public:
     virtual void Dummy();
 };
 
-typedef void (Listener::*Handler)(Button *);
-
-struct Button {
-    u8 pad00[0x10];
-    s16 x10;
-    s16 x12;
-    u8 pad14[0x1f - 0x14];
-    u8 count : 6;
-    u8 : 2;
-    u8 b20lo : 6;
-    u8 b20_6 : 1;
-    u8 : 1;
-    u8 f0 : 1;
-    u8 f1 : 1;
-    u8 f2 : 1;
-    u8 f3 : 1;
-    u8 f4 : 1;
-    u8 f5 : 1;
-    u8 f6 : 1;
-    u8 f7 : 1;
-    u8 v22 : 5;
-    u8 : 3;
-    u8 v23 : 5;
-    u8 : 3;
-    u8 pad24[0x50 - 0x24];
-    s16 x50;
-    s16 x52;
-    s16 x54;
-    s16 x56;
-    Listener *owner;
-    u8 pad5c[0x64 - 0x5c];
-    Handler h64;
-    Handler h6c;
-    Handler h74;
-    Handler h7c;
-    Handler h84;
-    Handler h8c;
-    Handler h94;
-    Handler h9c;
-};
+typedef void (Listener::*Handler)(DisplayObject *);
 
 extern "C" {
-s16 GetTouchOffsetX(Button *obj);
-s16 GetTouchOffsetY(Button *obj);
+s16 GetTouchOffsetX(DisplayObject *object);
+s16 GetTouchOffsetY(DisplayObject *object);
 }
 
-#define CALL(h) ((o->owner->*(o->h))(o))
+/* Calls callback `slot` on the receiver, with the object. */
+#define CALL(slot) ((((Listener *)o->receiver)->*(*(Handler *)&o->slot))(o))
+#define IS_SET(slot) (*(Handler *)&o->slot != 0)
 
-extern "C" int UpdateButton(Button *o, int active, u8 pressed, int held,
-                                               u8 notify, u8 notifyMove, int result)
+/* The touch state machine of a display object, for one touch sample.
+ * `down`: the pen is down; `inside`: it is on the object (and not blocked);
+ * `pressed` / `released`: it went down / up in this sample; `moved`: it
+ * moved; `handled`: an object above already took the touch. Callbacks:
+ *   press (0x6C)       the pen goes down on the object; the touch then
+ *                      counts as handled unless flags.passTouch is set
+ *   callback9C (0x9C)  repeats while it stays down on it: repeatDelay
+ *                      frames after the press, then every repeatInterval
+ *   callback84 (0x84)  the pen slides onto the object
+ *   leave (0x7C)       the pen slides off it
+ *   hold8C (0x8C)      the pen moves while on it (or just left it)
+ *   hold94 (0x94)      the pen moves elsewhere
+ *   callback64 (0x64)  the pen goes up on it after a press on it (a tap)
+ *   release (0x74)     the pen goes up anywhere
+ * When the pen goes down it keeps the screen position and the touch
+ * position in pressScreenX..pressTouchY. Returns whether the touch is
+ * handled. An object without flags21.bit1 does nothing for a touch already
+ * handled (flags21.touchPending stays set). */
+extern "C" int UpdateButton(DisplayObject *o, int down, u8 inside, int pressed,
+                            u8 released, u8 moved, int handled)
 {
-    o->f2 = 1;
-    if (result != 0 && o->f1 == 0)
+    o->flags21.touchPending = 1;
+    if (handled != 0 && o->flags21.bit1 == 0)
         return 1;
-    o->f2 = 0;
+    o->flags21.touchPending = 0;
 
-    if (active != 0) {
-        if (pressed != 0 && held == 0 && o->f4 == 0 && o->f5 && o->h84 != 0)
-            CALL(h84);
+    if (down != 0) {
+        if (inside != 0 && pressed == 0 && o->flags21.inside == 0 && o->flags21.touching && IS_SET(callback84))
+            CALL(callback84);
 
-        if (o->f5) {
-            if (notifyMove != 0) {
-                if (o->f4 != 0 || pressed != 0) {
-                    if (o->h8c != 0)
-                        CALL(h8c);
+        if (o->flags21.touching) {
+            if (moved != 0) {
+                if (o->flags21.inside != 0 || inside != 0) {
+                    if (IS_SET(hold8C))
+                        CALL(hold8C);
                 } else {
-                    if (o->h94 != 0)
-                        CALL(h94);
+                    if (IS_SET(hold94))
+                        CALL(hold94);
                 }
             }
         } else {
-            o->x50 = o->x10;
-            o->x52 = o->x12;
-            o->x54 = GetTouchOffsetX(o);
-            o->x56 = GetTouchOffsetY(o);
+            o->pressScreenX = o->screenX;
+            o->pressScreenY = o->screenY;
+            o->pressTouchX = GetTouchOffsetX(o);
+            o->pressTouchY = GetTouchOffsetY(o);
         }
 
-        if (pressed != 0) {
-            if (held != 0) {
-                o->f6 = 1;
-                if (o->h6c != 0) {
-                    o->count = o->v22;
-                    CALL(h6c);
-                    result = (result | (o->b20_6 == 0)) != 0;
+        if (inside != 0) {
+            if (pressed != 0) {
+                o->flags21.held = 1;
+                if (IS_SET(press)) {
+                    o->repeatTimer = o->repeatDelay;
+                    CALL(press);
+                    handled = (handled | (o->flags.passTouch == 0)) != 0;
                 }
-            } else if (o->count != 0) {
-                o->count--;
-                if (o->count == 0) {
-                    if (o->h9c != 0)
-                        CALL(h9c);
-                    o->count = o->v23;
+            } else if (o->repeatTimer != 0) {
+                o->repeatTimer--;
+                if (o->repeatTimer == 0) {
+                    if (IS_SET(callback9C))
+                        CALL(callback9C);
+                    o->repeatTimer = o->repeatInterval;
                 }
             }
         } else {
-            o->count = 0;
-            if (o->f4 && o->h7c != 0)
-                CALL(h7c);
+            o->repeatTimer = 0;
+            if (o->flags21.inside && IS_SET(leave))
+                CALL(leave);
         }
-        o->f4 = pressed;
-        o->f5 = 1;
+        o->flags21.inside = inside;
+        o->flags21.touching = 1;
     } else {
-        o->count = 0;
-        if (o->f4 && o->f6 && o->h64 != 0 && notify != 0)
-            CALL(h64);
-        if (o->h74 != 0 && notify != 0)
-            CALL(h74);
-        o->f4 = 0;
-        o->f6 = 0;
-        o->f5 = 0;
+        o->repeatTimer = 0;
+        if (o->flags21.inside && o->flags21.held && IS_SET(callback64) && released != 0)
+            CALL(callback64);
+        if (IS_SET(release) && released != 0)
+            CALL(release);
+        o->flags21.inside = 0;
+        o->flags21.held = 0;
+        o->flags21.touching = 0;
     }
-    return result;
+    return handled;
 }

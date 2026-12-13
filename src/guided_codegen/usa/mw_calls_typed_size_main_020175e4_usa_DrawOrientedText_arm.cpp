@@ -4,11 +4,16 @@
 #define MemClear target_020b68d0
 /* NAMES END */
 #include "src/guided_codegen/usa/text_direction.h"
-extern "C" void NNSi_G2dTextCanvasDrawText(TextCanvas *, int, int, int, int, const char *,
-                                Direction);
-extern "C" void DrawOrientedText(TextCanvas *canvas, int x,
-                                                   int y, int color, int flags,
-                                                   const char *text) {
+extern "C" void NNSi_G2dTextCanvasDrawText(TextCanvas *, int x, int y, int color, int flags,
+                                           const char *text, Direction);
+
+/* Draws `text` on a text canvas at (x, y) with NitroSystem's
+ * NNSi_G2dTextCanvasDrawText, passing the direction the characters
+ * advance in, which comes from the font's glyph `flags` (the rotation of
+ * the font's glyphs, probably NNS_G2D_FONT_FLAG_ROT_*): 0 and 7 right, 1
+ * and 2 down, 3 and 4 left, 5 and 6 up. */
+extern "C" void DrawOrientedText(TextCanvas *canvas, int x, int y, int color, int flags,
+                                 const char *text) {
   Direction dir;
   void *font = canvas->font;
   MemClear(&dir, sizeof(dir));

@@ -9,6 +9,7 @@
 #define G2S_GetBG2ScrPtr target_02091068
 #define G2S_GetBG3ScrPtr target_02091160
 /* NAMES END */
+#include "wwdiy/widget.h"
 extern "C" {
 void *G2_GetBG0ScrPtr();
 void *G2_GetBG1ScrPtr();
@@ -20,11 +21,13 @@ void *G2S_GetBG2ScrPtr();
 void *G2S_GetBG3ScrPtr();
 }
 
-extern "C" void *GetBackgroundMapAddress(unsigned flags) {
-  switch (flags & 48) {
-  case 16: {
-    if ((flags & 12) == 4) {
-      switch (flags & 3) {
+/* Returns the screen (map) base address of a BG target from the SDK's
+ * G2_GetBGnScrPtr / G2S_GetBGnScrPtr; 0 for anything other than a BG. */
+extern "C" void *GetBackgroundMapAddress(unsigned target) {
+  switch (target & GRAPHICS_ENGINE_MASK) {
+  case GRAPHICS_MAIN_ENGINE: {
+    if ((target & GRAPHICS_KIND_MASK) == GRAPHICS_BG) {
+      switch (target & GRAPHICS_BG_MASK) {
       case 0:
         return G2_GetBG0ScrPtr();
       case 1:
@@ -37,9 +40,9 @@ extern "C" void *GetBackgroundMapAddress(unsigned flags) {
     }
     break;
   }
-  case 32: {
-    if ((flags & 12) == 4) {
-      switch (flags & 3) {
+  case GRAPHICS_SUB_ENGINE: {
+    if ((target & GRAPHICS_KIND_MASK) == GRAPHICS_BG) {
+      switch (target & GRAPHICS_BG_MASK) {
       case 0:
         return GetSubBg0ScreenBase();
       case 1:

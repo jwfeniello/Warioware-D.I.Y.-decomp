@@ -1,13 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateMicrogameSceneSprites ov021_021ea394_usa_Function
 #define LoadTileResourceAt target_02008fac
-#define LoadScenePaletteData target_02007bac
+#define LoadPaletteFromMemory target_02007bac
 #define LoadSceneBackgroundCharData target_02008a28
 #define gScreens target_020c94f4
 #define gBgLayers target_021a0ad0
 #define gSubBg1 target_021a0b34
 #define SetControlVisibility target_0200ea20
-#define SetWidgetSpritePriority target_0200a90c
+#define UpdateSpriteImageMatrix target_0200a90c
 #define gMainBg1 target_021a0ae4
 #define _s32_div_f target_020b3f68
 #define SetSpritePosition_021e9458 target_021e9458
@@ -24,10 +24,10 @@ typedef int s32;
 extern "C" {
 int _s32_div_f(int num, int den);
 void SetControlVisibility(void *obj, int on);
-void SetWidgetSpritePriority(void *anim);
+void UpdateSpriteImageMatrix(void *anim);
 void SetSpritePosition_021e9458(void *obj, int x, int y);
 int GetSpriteShapeSizeIndex(int id);
-void LoadScenePaletteData(void *entry, u32 res, int a, int b, int c);
+void LoadPaletteFromMemory(void *entry, u32 res, int a, int b, int c);
 void LoadSceneBackgroundCharData(int id, u32 res, int a, int b);
 void LoadTileResourceAt(void *ctx, int a, void *data);
 
@@ -67,7 +67,7 @@ struct Self {
 
 #pragma always_inline on
 static inline void SetPos(Obj *p, s16 x, s16 y) { p->x = x; p->y = y; }
-static inline void StartAnim(Obj *p) { SetWidgetSpritePriority(&p->anim); }
+static inline void StartAnim(Obj *p) { UpdateSpriteImageMatrix(&p->anim); }
 
 extern "C" void UpdateMicrogameSceneSprites(Self *o, s32 t)
 {
@@ -117,14 +117,14 @@ extern "C" void UpdateMicrogameSceneSprites(Self *o, s32 t)
             p->anim.d4 = c;
             p->anim.d8 = c;
         }
-        SetWidgetSpritePriority(&p->anim);
+        UpdateSpriteImageMatrix(&p->anim);
         if (o->recs[i].c > 0x2200)
             SetControlVisibility(p, 0);
     }
 
     if (f < 0x2e || f > 0x36) {
-        LoadScenePaletteData(ENTRY(0x14), target_021ed694[0x1c / 4], 0, 0, 0x40);
-        LoadScenePaletteData(ENTRY(0x24), target_021ed694[0x5c / 4], 0, 0, 0x40);
+        LoadPaletteFromMemory(ENTRY(0x14), target_021ed694[0x1c / 4], 0, 0, 0x40);
+        LoadPaletteFromMemory(ENTRY(0x24), target_021ed694[0x5c / 4], 0, 0, 0x40);
         LoadSceneBackgroundCharData(0x16, target_021ed694[0xdc / 4], 0, 1);
         LoadTileResourceAt(target_021a0af8, 0, RAW(0x42534));
         LoadSceneBackgroundCharData(0x26, target_021ed694[0x2c / 4], 0, 1);
@@ -133,8 +133,8 @@ extern "C" void UpdateMicrogameSceneSprites(Self *o, s32 t)
         s32 k = (f - 0x2e) / 2;
         if (k > 3)
             k = 3;
-        LoadScenePaletteData(ENTRY(0x14), target_021ed740[k], 0, 0, 0x40);
-        LoadScenePaletteData(ENTRY(0x24), target_021ed750[k], 0, 0, 0x40);
+        LoadPaletteFromMemory(ENTRY(0x14), target_021ed740[k], 0, 0, 0x40);
+        LoadPaletteFromMemory(ENTRY(0x24), target_021ed750[k], 0, 0, 0x40);
         LoadSceneBackgroundCharData(0x16, target_021ed700[k], 0, 1);
         LoadTileResourceAt(target_021a0af8, 0, RAW(0x425d4) + k * 0x14);
         LoadSceneBackgroundCharData(0x26, target_021ed710[k], 0, 1);

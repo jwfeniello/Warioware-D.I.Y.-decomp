@@ -4,7 +4,7 @@
 #define UpdateWidgetIfVisible main_0200dfd4_usa_m2c_consensus_sweep_sp2p4_natural
 #define UpdateWidgetTouchButtonState target_0200e56c
 #define InvokeWidgetCallback target_0200e814
-#define UpdateWidgetAndPlaySound target_0200e854
+#define RunMotionCallbacks target_0200e854
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -14,7 +14,7 @@ typedef unsigned char u8;
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 s32 UpdateWidgetTouchButtonState(void *, s32, s32);
 void InvokeWidgetCallback(void *);
-void UpdateWidgetAndPlaySound(void *);
+void RunMotionCallbacks(void *);
 
 s32 IsChildWidgetTouchable(void *arg0, s32 arg1, s32 arg2) {
     u8 temp_ip;
@@ -40,7 +40,7 @@ void UpdateWidgetIfVisible(void *arg0) {
     if (((u32) (M2C_FIELD(arg0, u8 *, 0x20) << 0x1A) >> 0x1F) == 0) {
         return;
     }
-    UpdateWidgetAndPlaySound(arg0);
+    RunMotionCallbacks(arg0);
     InvokeWidgetCallback(arg0);
 }
 

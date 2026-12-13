@@ -1,24 +1,28 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define AttachSceneResource main_02027ff8_usa_AttachSceneResource
+#define CreateSceneManager main_02027ff8_usa_AttachSceneResource
 #define Alloc target_02002840
-#define CreateSceneResourceChild target_020021d4
 #define AttachChildToVector_0200189c target_0200189c
 /* NAMES END */
+#include "wwdiy/scene_manager.h"
 typedef unsigned char u8;
 extern "C" {
 void *Alloc(unsigned);
-extern char target_020c0c20;
-void *CreateSceneResourceChild(void *, void *, int);
+extern char target_020c0c20;       /* CGameSceneFactory's vtable */
+void *target_020021d4(void *, struct SceneFactory *, int);
 void *AttachChildToVector_0200189c(void *, void *);
 }
 
-extern "C" void AttachSceneResource(u8 *owner, int argument) {
-  void *resource = Alloc(0xa8);
-  if (resource) {
-    void **handler = (void **)Alloc(4);
-    if (handler)
-      *handler = &target_020c0c20;
-    resource = CreateSceneResourceChild(resource, handler, argument);
+/* Builds the scene manager of the app: a CGameSceneFactory (4 bytes, only
+ * its vtable) and the SceneManager (ConstructSceneManager, 0x020021d4)
+ * that starts with `rootMode`, attaches it as a child of the app and keeps
+ * it in GameApp.manager. */
+extern "C" void CreateSceneManager(GameApp *app, int rootMode) {
+  void *manager = Alloc(SCENE_MANAGER_SIZE);
+  if (manager) {
+    struct SceneFactory *factory = (struct SceneFactory *)Alloc(sizeof(struct SceneFactory));
+    if (factory)
+      factory->vtable = &target_020c0c20;
+    manager = target_020021d4(manager, factory, rootMode);
   }
-  *(void **)(owner + 16) = AttachChildToVector_0200189c(owner, resource);
+  app->manager = (SceneManager *)AttachChildToVector_0200189c(app, manager);
 }

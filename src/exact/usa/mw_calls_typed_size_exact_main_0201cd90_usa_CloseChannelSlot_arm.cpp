@@ -1,21 +1,24 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CloseChannelSlot main_0201cd90_usa_CloseChannelSlot
-#define MemCopyWrapper target_0201856c
+#define UnregisterMpReceiver main_0201cd90_usa_CloseChannelSlot
+#define MpAssertFailed target_0201856c
 #define QueueCloseChannelRecord target_0201bc50
-#define SetChannelSlotMode target_02018774
+#define SetMpHandleRegistered target_02018774
 /* NAMES END */
-typedef unsigned char u8; typedef unsigned int u32;
-#define SLOT(s, i) (((u8 **)((s) + 0x16d4))[i])
-extern "C" void MemCopyWrapper(int);
-extern "C" void QueueCloseChannelRecord(u8 *, u8 *);
-extern "C" void SetChannelSlotMode(u8 *, int);
+#include "wwdiy/multiplayer.h"
+typedef unsigned int u32;
+extern "C" void MpAssertFailed(int);
+extern "C" void QueueCloseChannelRecord(MpSRMgr *, MpRecvHandle *);
+extern "C" void SetMpHandleRegistered(MpRecvHandle *, int);
 
-extern "C" void CloseChannelSlot(u8 *s, u32 slot)
+/* Unregisters the receiver in `slot`. One that did not succeed tells its
+ * peer with an MP_RECORD_CLOSE; the handle goes back to IDLE (or DONE /
+ * FAILED) and the slot is cleared. */
+extern "C" void UnregisterMpReceiver(MpSRMgr *manager, u32 slot)
 {
-    if (slot >= 16) MemCopyWrapper(0x10ba);
-    u8 *p = SLOT(s, slot);
-    if (p == 0) return;
-    if (p[0x21] == 0) QueueCloseChannelRecord(s, p);
-    SetChannelSlotMode(SLOT(s, slot), 0);
-    SLOT(s, slot) = 0;
+    if (slot >= MP_MAX_HANDLES) MpAssertFailed(0x10ba);
+    MpRecvHandle *receiver = manager->receivers[slot];
+    if (receiver == 0) return;
+    if (receiver->base.succeeded == 0) QueueCloseChannelRecord(manager, receiver);
+    SetMpHandleRegistered(manager->receivers[slot], 0);
+    manager->receivers[slot] = 0;
 }

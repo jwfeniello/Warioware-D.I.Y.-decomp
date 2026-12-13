@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HaltForever target_02094ec0
-#define SendWirelessCommand30 target_020a0a8c
+#define WM_MeasureChannel target_020a0a8c
 #define SetTouchCallbackLocked target_0209e740
 #define CallWithZeroFlag3 target_0209ef90
 #define SendWmCommand2 target_0209f050
@@ -19,7 +19,7 @@ typedef s32 M2C_UNK;
 
  HaltForever();
  target_020a0788();
- SendWirelessCommand30();
+ WM_MeasureChannel();
  target_0223fcd0();
  target_0223fd4c();
  target_02240cdc();
@@ -125,7 +125,7 @@ void ov030_0224040c_usa_m2c(void *arg0) {
 }
 
 void ov030_022407b0_usa_m2c(void (*arg0)(void *), u16 arg1) {
-    SendWirelessCommand30(arg0, 3, 0x11, arg1, 0x1E);
+    WM_MeasureChannel(arg0, 3, 0x11, arg1, 0x1E);
 }
 
 s32 ov030_022409c8_usa_m2c(void) {

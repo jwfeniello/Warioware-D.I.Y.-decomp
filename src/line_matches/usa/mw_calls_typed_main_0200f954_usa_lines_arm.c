@@ -1,26 +1,26 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartWidgetMotionAnimated main_0200f954_usa_lines
-#define StartWidgetMotion target_0200d78c
-#define UpdateAnimationTimer target_0200d814
+#define PushMotionKeyframe target_0200d78c
+#define ClearMotion target_0200d814
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/display.h"
+#include "wwdiy/widget.h"
 
-typedef unsigned char byte;
-typedef int bool;
-typedef unsigned int undefined4;
-extern void StartWidgetMotion();
-extern void UpdateAnimationTimer();
+extern void PushMotionKeyframe(WidgetMotion *motion, unsigned short time, short animation,
+                              short x, short y, unsigned char curve, unsigned char flags);
+extern void ClearMotion(WidgetMotion *motion);
 
-void StartWidgetMotionAnimated(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
-
+/* As StartWidgetMotionSequence with other times: shown at frame 0, shown
+ * and locked from frame 1, hidden and locked from frame 8 to frame 16; set
+ * to play backwards. The last three arguments are not used. */
+void StartWidgetMotionAnimated(DisplayObject *object, int unused1, int unused2, int unused3)
 {
-  UpdateAnimationTimer((void *)(param_1 + 0x24));
-  StartWidgetMotion((void *)(param_1 + 0x24),0,-1,0,0,'\0','\x01');
-  StartWidgetMotion((void *)(param_1 + 0x24),1,-1,0,0,'\0','\x03');
-  StartWidgetMotion((void *)(param_1 + 0x24),8,-1,0,0,'\0','\x02');
-  StartWidgetMotion((void *)(param_1 + 0x24),0x10,-1,0,0,'\0','\x02');
-  *(byte *)(param_1 + 0x2c) = *(byte *)(param_1 + 0x2c) & ~0x1u | 1;
-  return;
+  ClearMotion(WIDGET_MOTION(object));
+  PushMotionKeyframe(WIDGET_MOTION(object), 0, -1, 0, 0, MOTION_CURVE_HOLD, MOTION_KEY_SHOWN);
+  PushMotionKeyframe(WIDGET_MOTION(object), 1, -1, 0, 0, MOTION_CURVE_HOLD,
+                    MOTION_KEY_SHOWN | MOTION_KEY_LOCKED);
+  PushMotionKeyframe(WIDGET_MOTION(object), 8, -1, 0, 0, MOTION_CURVE_HOLD, MOTION_KEY_LOCKED);
+  PushMotionKeyframe(WIDGET_MOTION(object), 16, -1, 0, 0, MOTION_CURVE_HOLD, MOTION_KEY_LOCKED);
+  WIDGET_MOTION(object)->control.reverse = 1;
 }
-

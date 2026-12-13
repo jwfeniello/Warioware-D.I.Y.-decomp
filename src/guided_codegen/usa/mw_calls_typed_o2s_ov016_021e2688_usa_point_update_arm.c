@@ -6,7 +6,7 @@
 #define gShipFiles target_021e419c
 #define LoadTwoResources target_0200136c
 #define LoadCharacterGraphicsFile target_020088e0
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define OpenRecordSelectionScreen target_021e2ffc
 #define OpenScenePaletteScreen target_021e3470
 #define OpenShipLockPage target_021e390c
@@ -29,7 +29,7 @@ SceneFade *DynamicCast(SceneFade *, int *, int *, int);
 unsigned int SeekControlAnimationToEnd(void *);
 void LoadTwoResources(unsigned char *);
 void LoadCharacterGraphicsFile(int, char *, int, int);
-void ShowControlWithParams(SceneFade *, int, int, int, unsigned char);
+void StartDisplayFade(SceneFade *, int, int, int, unsigned char);
 void OpenRecordSelectionScreen(ShipScreen *);
 void OpenScenePaletteScreen(ShipScreen *);
 void OpenShipLockPage(ShipScreen *);
@@ -77,7 +77,7 @@ void OpenShipPageAfterFade(ShipScreen *ship, SceneFade *fade) {
         } while (i < SHIP_NAV_BUTTONS);
         SeekControlAnimationToEnd(&ship->base.widgets[0]);
         ship->page = ship->nextPage;
-        ShowControlWithParams(fade, SCENE_FADE_IN, SHIP_FADE_FRAMES, 1, 1);
+        StartDisplayFade(fade, SCENE_FADE_IN, SHIP_FADE_FRAMES, 1, 1);
         SHIP_SET_CALLBACK(fade->done, SHIP_CB_FADE_IN_DONE);
     }
 }

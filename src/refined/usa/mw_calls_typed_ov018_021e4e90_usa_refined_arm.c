@@ -2,7 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HandleSoundEditorPasteAction_021e4e90 ov018_021e4e90_usa_refined
 #define gScreens target_020c94f4
-#define GetEntryAt target_0201168c
+#define GetDisplayChild target_0201168c
 #define PlaySoundEffect target_02005ba4
 #define SetPromptTextFromTable target_02037cb4
 #define ResetEditorIdleTimer target_02039d3c
@@ -17,7 +17,7 @@ typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
 
 extern u8 gScreens[];
-void * GetEntryAt(MusicButtonGroup *, u32);
+void * GetDisplayChild(MusicButtonGroup *, u32);
 void PlaySoundEffect(void *, s32);
 void SetPromptTextFromTable(NoteEditor *, void *, s32);
 void ResetEditorIdleTimer(NoteEditor *);
@@ -38,7 +38,7 @@ void HandleSoundEditorPasteAction_021e4e90(NoteEditor *editor) {
     s32 hasSelection;
     u32 state;
 
-    SetPromptTextFromTable(editor, GetEntryAt(&editor->group2CA4, (u32) editor->group2CA4.selected), 0);
+    SetPromptTextFromTable(editor, GetDisplayChild(&editor->group2CA4, (u32) editor->group2CA4.selected), 0);
     PlaySoundEffect(&editor->soundEffects, 5);
     PasteSelectedNotes(editor);
     RefreshScoreNoteSprites(editor);

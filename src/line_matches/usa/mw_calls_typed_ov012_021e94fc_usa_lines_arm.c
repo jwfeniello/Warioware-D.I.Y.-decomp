@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateMakerImportAnimationsButton ov012_021e94fc_usa_lines
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define SetEntryAnimation target_02011960
 #define gSaveManagerHigh target_021cad24
 #define CountArtBlocks target_02031200
@@ -11,7 +11,7 @@ typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
 
-void SetAnimationActive(void *control, s32 active);
+void SetMotionReverse(void *control, s32 active);
 void SetEntryAnimation(void *control, s32 animation, s32 frame);
 extern u8 gMakerWorkGame[];
 extern u8 gSaveManagerHigh[];
@@ -43,7 +43,7 @@ void UpdateMakerImportAnimationsButton(MicrogameMaker *scene) {
     } else {
         active = 0;
     }
-    SetAnimationActive(&scene->importAnimationWidgets[IMPORT_ANIMATION_OK], active);
+    SetMotionReverse(&scene->importAnimationWidgets[IMPORT_ANIMATION_OK], active);
     if (cost == 0) {
         return;
     }

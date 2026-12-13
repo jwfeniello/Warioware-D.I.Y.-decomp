@@ -3,10 +3,10 @@
 #define DestructShelf main_0203d70c_usa_m2c_sweep_sp2p4_byte
 #define DestructShelfDeleting main_0203d7c8_usa_m2c_sweep_sp2p4_byte
 #define DestructWidget_02012898 target_02012898
-#define DestructWidgetList_02012908 target_02012908
+#define DestructDisplayContainer target_02012908
 #define DestroyArray target_020b6020
 #define DestroySoundHandle target_02005b70
-#define DestructWidgetList_02011b80 target_02011b80
+#define DestructDisplayContainerBase target_02011b80
 #define ReleaseShelf target_0203dc58
 #define DestructShelfMedia target_0203d6e4
 #define OperatorDelete_02002878 target_02002878
@@ -17,9 +17,9 @@ typedef s32 M2C_UNK;
 
  OperatorDelete_02002878();
  DestroySoundHandle();
- DestructWidgetList_02011b80();
+ DestructDisplayContainerBase();
  DestructWidget_02012898();
- DestructWidgetList_02012908();
+ DestructDisplayContainer();
  ReleaseShelf();
  DestroyArray();
 M2C_UNK DestructShelfMedia();
@@ -33,12 +33,12 @@ M2C_UNK ** DestructShelf(M2C_UNK **arg0) {
     DestructWidget_02012898(((void *)arg0) + 0x96A4);
     DestructWidget_02012898(((void *)arg0) + 0x9534);
     DestroyArray(((void *)arg0) + 0x89B4, 8, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x88DC);
-    DestructWidgetList_02012908(((void *)arg0) + 0x8804);
+    DestructDisplayContainer(((void *)arg0) + 0x88DC);
+    DestructDisplayContainer(((void *)arg0) + 0x8804);
     DestructWidget_02012898(((void *)arg0) + 0x8694);
     DestructWidget_02012898(((void *)arg0) + 0x8524);
     DestroyArray(((void *)arg0) + 0xE8, 0x5B, 0x174, DestructShelfMedia);
-    DestructWidgetList_02011b80(arg0);
+    DestructDisplayContainerBase(arg0);
     return arg0;
 }
 
@@ -50,12 +50,12 @@ M2C_UNK ** DestructShelfDeleting(M2C_UNK **arg0) {
     DestructWidget_02012898(((void *)arg0) + 0x96A4);
     DestructWidget_02012898(((void *)arg0) + 0x9534);
     DestroyArray(((void *)arg0) + 0x89B4, 8, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x88DC);
-    DestructWidgetList_02012908(((void *)arg0) + 0x8804);
+    DestructDisplayContainer(((void *)arg0) + 0x88DC);
+    DestructDisplayContainer(((void *)arg0) + 0x8804);
     DestructWidget_02012898(((void *)arg0) + 0x8694);
     DestructWidget_02012898(((void *)arg0) + 0x8524);
     DestroyArray(((void *)arg0) + 0xE8, 0x5B, 0x174, DestructShelfMedia);
-    DestructWidgetList_02011b80(arg0);
+    DestructDisplayContainerBase(arg0);
     OperatorDelete_02002878(arg0);
     return arg0;
 }

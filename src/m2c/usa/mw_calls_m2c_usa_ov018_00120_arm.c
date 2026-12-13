@@ -5,7 +5,7 @@
 #define ResetTrackPan ov018_021ebd6c_usa_m2c
 #define InitScriptSubobject32BC ov018_021ec014_usa_m2c
 #define SndPlayerSetTrackPan target_0208c3d0
-#define CopyGraphicsDataToVram target_02008f1c
+#define CopyTilemapCells target_02008f1c
 #define SetControlVisibility target_0200ea20
 #define gBgLayers target_021a0ad0
 #define SeekControlAnimationToEnd target_0200e360
@@ -15,7 +15,7 @@ typedef unsigned int u32;
 typedef int s32;
 #include "wwdiy/music_editor.h"
 
- CopyGraphicsDataToVram();
+ CopyTilemapCells();
  SeekControlAnimationToEnd();
  SetControlVisibility();
  SndPlayerSetTrackPan();
@@ -26,10 +26,10 @@ extern s32 gMusicEditTrack; /* 0-3 melodic, 4 rhythm */
  * track, images[4] for the rhythm track. */
 void LoadUpperScoreBackground(NoteEditor *editor) {
     if (gMusicEditTrack != MUSIC_RHYTHM_TRACK) {
-        CopyGraphicsDataToVram(&gBgLayers, 0, editor->images[3].data, 0, (s32) editor->images[3].size);
+        CopyTilemapCells(&gBgLayers, 0, editor->images[3].data, 0, (s32) editor->images[3].size);
         return;
     }
-    CopyGraphicsDataToVram(&gBgLayers, 0, editor->images[4].data, 0, (s32) editor->images[4].size);
+    CopyTilemapCells(&gBgLayers, 0, editor->images[4].data, 0, (s32) editor->images[4].size);
 }
 
 /* Calls SetControlVisibility on widgets44D4[3]. The visibility argument is

@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawObjectRuleList ov019_021f6a54_usa_DrawMenuRowMessages
-#define ProcessScriptOperandWidth target_0200b9d8
+#define HandleTextColorTag target_0200b9d8
 #define IsNewRuleLocked target_022063dc
 #define DrawCommandDescription target_021f4abc
 #define GetMessageString target_0200c3cc
@@ -21,7 +21,7 @@
 #include "wwdiy/microgame_editor.h"
 extern "C" {
 extern u8 gSaveManagerHigh[];
-void ProcessScriptOperandWidth(unsigned short, TagCallbackInfo *);
+void HandleTextColorTag(unsigned short, TagCallbackInfo *);
 /* Passed as (TagCallback): the port build widens the unsigned short
  * parameter of the declaration, which no longer converts implicitly. */
 /* Returns 1 when editing is locked, despite the name (docs/microgame_editor.md). */
@@ -70,14 +70,14 @@ extern "C" void DrawObjectRuleList(MicrogameEditor *editor) {
                            text)) {
         int id = IsNewRuleLocked(editor) ? 0x1401a6 : 0x1401aa;
         const char *fallbackText = GetMessageString(gMessageBank, id);
-        DrawCenteredTaggedText(&canvas, ROW_CENTER_X, y, 2, fallbackText, (TagCallback)ProcessScriptOperandWidth, 0);
+        DrawCenteredTaggedText(&canvas, ROW_CENTER_X, y, 2, fallbackText, (TagCallback)HandleTextColorTag, 0);
       }
     } else {
       if (!target_021f3fd4(editor, 1, data, &canvas, &surface, ROW_CENTER_X, y, 1, text,
                            text)) {
         int id = IsNewRuleLocked(editor) ? 0x1401a6 : 0x1401aa;
         const char *fallbackText = GetMessageString(gMessageBank, id);
-        DrawCenteredTaggedText(&canvas, ROW_CENTER_X, y, 2, fallbackText, (TagCallback)ProcessScriptOperandWidth, 0);
+        DrawCenteredTaggedText(&canvas, ROW_CENTER_X, y, 2, fallbackText, (TagCallback)HandleTextColorTag, 0);
       }
     }
   }

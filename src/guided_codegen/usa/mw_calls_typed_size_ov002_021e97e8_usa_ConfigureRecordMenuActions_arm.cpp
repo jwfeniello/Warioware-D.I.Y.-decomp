@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetUpShelfView ov002_021e97e8_usa_ConfigureRecordMenuActions
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define SetSelectedEntryPanelCallback target_021e5c04
 #define gNoCallback target_020bfc00
 #define gSaveWorkBuffer target_021a5d24
@@ -36,7 +36,7 @@ void SetMenuEntryAnimationState(ShopScene *, int, int), SetMenuPanelControlsVisi
     ShowSelectedMenuMessage(ShopScene *, int),
     SetMenuSecondaryActionButtons(ShopScene *, int, int, MemberCallbackRecord),
     SetMenuActionButtons(ShopScene *, int, int, MemberCallbackRecord),
-    RefreshRecordMenuActions(ShopScene *, Shelf *), SetAnimationActive(MenuSprite *, int),
+    RefreshRecordMenuActions(ShopScene *, Shelf *), SetMotionReverse(MenuSprite *, int),
     SeekControlAnimationToEnd(MenuSprite *), StartStatRowsDelay(ShopScene *),
     SetSelectedEntryPanelCallback(ShopScene *, int), FinishListAnimations(ShopScene *, SceneList *);
 }
@@ -71,7 +71,7 @@ extern "C" void SetUpShelfView(ShopScene *scene, int reset, int setup) {
       SetMenuActionButtons(scene, 1, 4, gNoCallback);
       RefreshRecordMenuActions(scene, &scene->shelf);
     }
-    SetAnimationActive(&scene->panelSprites[1], 0);
+    SetMotionReverse(&scene->panelSprites[1], 0);
     SeekControlAnimationToEnd(&scene->panelSprites[1]);
   }
   if ((int)gSaveWorkBuffer && IsValidArchiveHeader(gSaveWorkBuffer)) {
@@ -81,18 +81,18 @@ extern "C" void SetUpShelfView(ShopScene *scene, int reset, int setup) {
       SetSelectedEntryPanelCallback(scene, 1);
   } else {
     SetSelectedEntryPanelCallback(scene, 0);
-    SetAnimationActive(&scene->secondaryActionButtons[1], 0);
-    SetAnimationActive(&scene->secondaryActionButtons[2], 0);
-    SetAnimationActive(&scene->secondaryActionButtons[3], 0);
+    SetMotionReverse(&scene->secondaryActionButtons[1], 0);
+    SetMotionReverse(&scene->secondaryActionButtons[2], 0);
+    SetMotionReverse(&scene->secondaryActionButtons[3], 0);
     if (gShopEntryMode == 2)
-      SetAnimationActive(&scene->actionButtons[1], 0);
+      SetMotionReverse(&scene->actionButtons[1], 0);
   }
   scene->secondaryActionButtons[1].flags |= SCENE_CONTROL_LOCKED;
   scene->secondaryActionButtons[2].flags |= SCENE_CONTROL_LOCKED;
   scene->secondaryActionButtons[3].flags |= SCENE_CONTROL_LOCKED;
   if (gShopEntryMode == 2)
     scene->actionButtons[1].flags |= SCENE_CONTROL_LOCKED;
-  SetAnimationActive(&scene->panelSprites[1], 0);
+  SetMotionReverse(&scene->panelSprites[1], 0);
   if (setup)
     FinishListAnimations(scene, gShopEntryMode == 0 ? &scene->secondaryActionList : &scene->actionList);
 }

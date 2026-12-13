@@ -1,16 +1,16 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetUpTitleScene ov000_021e08b8_usa_Function
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define gBgLayers target_021a0ad0
 #define SetControlVisibility target_0200ea20
 #define LoadTwoResources target_0200136c
-#define SetWidgetSpritePriority target_0200a90c
+#define UpdateSpriteImageMatrix target_0200a90c
 #define LoadAndRegisterPaletteFile target_0200b288
 #define LoadAndRegisterTextureFile target_0200b360
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadSceneResourceDefault target_02007a58
 #define LoadTitlePalette target_021e1d7c
-#define LoadSceneCharResource target_0200aff0
+#define LoadObjCharFile target_0200aff0
 #define SetSceneLayerParams target_02008ddc
 #define LoadTileResourceAt target_02008fac
 #define AttachSpriteWidgetToVector target_020114b0
@@ -32,6 +32,7 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define CheckFileExistsWhenIdle target_0200604c
 #define gMessageBank target_021a2760
+#define gSound target_020ca010
 #define gPalettes target_021a0a6c
 /* NAMES END */
 #include "wwdiy/title_screen.h"
@@ -55,7 +56,7 @@ int GetSpriteShapeSizeIndex(int);
 void LoadSceneResourceDefault(void *, void *, int);
 void LoadTitlePalette(void *, int, int);
 void QueueCanvasToVram(void *, int, int);
-void LoadSceneCharResource(int, void *, int, int);
+void LoadObjCharFile(int, void *, int, int);
 void ResetBackgroundLayers(void *);
 void ReloadBackgroundPalettes(void *);
 void SetSceneLayerParams(void *, int, int);
@@ -63,8 +64,8 @@ void LoadTileResourceAt(void *, int, void *);
 void AttachSpriteWidgetToVector(void *, void *, void *, int, void *, u32, u32, int);
 void SetSpriteAnimParams(void *, u32, u32, int);
 void SetSpriteAnimationIndex(void *, s16);
-void SetWidgetSpritePriority(void *);
-void AttachChildToVector_02010eb0(void *, void *);
+void UpdateSpriteImageMatrix(void *);
+void AddDisplayChild(void *, void *);
 void SetControlVisibility(void *, int);
 void CheckFileExistsWhenIdle(void *, int);
 /* The files: data_ov000_021e3408 "Common" and 021e3424 "Menu/Title" (the
@@ -78,7 +79,7 @@ extern u8 target_021e3430[], target_021e3438[], target_021e3440[], target_021e34
 extern u8 target_021e3458[], target_021e3464[];
 /* data_ov000_021e2110 and 021e1ea8: the layout records of the actors and
  * of the logo sprite. */
-extern u8 gTitleCallbacks[], target_021e2110[], target_021e1ea8[], target_020ca010[];
+extern u8 gTitleCallbacks[], target_021e2110[], target_021e1ea8[], gSound[];
 }
 /* The scene as a C++ class: the control at 0x38 is its second base, so a
  * static_cast to it gives the receiver (null stays null), as the retail
@@ -91,7 +92,7 @@ struct TitleClass : TitleBytes, TitleControlBase {};
 #define G(screen, offset) (*(u32 *)((u8 *)&gScreens[screen] + (offset)))
 #define SET_PRIORITY(n, v) title->actors[n].attributes = (u16)((title->actors[n].attributes & ~SCENE_SPRITE_PRIORITY_MASK) | (v))
 /* Byte 0x17 of a sprite's image (0xDF of the sprite): bit 0 is set for
- * the particles and the logo before SetWidgetSpritePriority (meaning
+ * the particles and the logo before UpdateSpriteImageMatrix (meaning
  * unknown). */
 #define IMAGE_FLAGS 0x17
 
@@ -131,8 +132,8 @@ extern "C" void SetUpTitleScene(TitleScreen *title)
     LoadTitlePalette(title, GRAPHICS_MAIN_ENGINE | GRAPHICS_BG, 0);
     LoadTitlePalette(title, GRAPHICS_SUB_ENGINE | GRAPHICS_BG, 0);
     QueueCanvasToVram(title->images, 0x34, 0);
-    LoadSceneCharResource(GRAPHICS_MAIN_ENGINE, target_021e3464, 0, 1);
-    LoadSceneCharResource(GRAPHICS_SUB_ENGINE, target_021e3464, 0, 1);
+    LoadObjCharFile(GRAPHICS_MAIN_ENGINE, target_021e3464, 0, 1);
+    LoadObjCharFile(GRAPHICS_SUB_ENGINE, target_021e3464, 0, 1);
     ResetBackgroundLayers(gBgLayers);
     ReloadBackgroundPalettes(gBgLayers);
     gBgLayers[4].visible = 1;
@@ -158,17 +159,17 @@ extern "C" void SetUpTitleScene(TitleScreen *title)
         title->particles[i].x = -0x20;
         title->particles[i].y = -0x20;
         sb->image[IMAGE_FLAGS] = (sb->image[IMAGE_FLAGS] & ~1) | 1;
-        SetWidgetSpritePriority(sb->image);
-        AttachChildToVector_02010eb0(&title->particleList, sb);
+        UpdateSpriteImageMatrix(sb->image);
+        AddDisplayChild(&title->particleList, sb);
     }
     AttachSpriteWidgetToVector(&title->logoList, title->logo, target_021e1ea8, 1, RECEIVER(title), title->sprites[1].palette, title->sprites[1].characters, 0);
-    AttachChildToVector_02010eb0(&title->base.control, &title->actorList);
-    AttachChildToVector_02010eb0(&title->base.control, &title->particleList);
-    AttachChildToVector_02010eb0(&title->base.control, &title->logoList);
-    AttachChildToVector_02010eb0(&title->base.control, &title->widget);
-    AttachChildToVector_02010eb0(&title->base.control, &title->captions[0]);
-    AttachChildToVector_02010eb0(&title->base.control, &title->captions[1]);
-    AttachChildToVector_02010eb0(&title->base.control, &title->fade);
+    AddDisplayChild(&title->base.control, &title->actorList);
+    AddDisplayChild(&title->base.control, &title->particleList);
+    AddDisplayChild(&title->base.control, &title->logoList);
+    AddDisplayChild(&title->base.control, &title->widget);
+    AddDisplayChild(&title->base.control, &title->captions[0]);
+    AddDisplayChild(&title->base.control, &title->captions[1]);
+    AddDisplayChild(&title->base.control, &title->fade);
     for (int i = 0; i < TITLE_ACTORS; i++) SetControlVisibility(&title->actors[i], 0);
     SetControlVisibility(&title->particleList, 0);
     SetControlVisibility(&title->logoList, 0);
@@ -179,7 +180,7 @@ extern "C" void SetUpTitleScene(TitleScreen *title)
     SET_PRIORITY(31, 0x800);
     SET_PRIORITY(32, 0x800);
     title->logo[0].image[IMAGE_FLAGS] = (title->logo[0].image[IMAGE_FLAGS] & ~1) | 1;
-    SetWidgetSpritePriority(title->logo[0].image);
+    UpdateSpriteImageMatrix(title->logo[0].image);
     title->captions[0].x = 0x80; title->captions[0].y = 0xb4;
     SetControlVisibility(&title->captions[0], 0);
     title->captions[1].x = 0x80; title->captions[1].y = 0xa0;
@@ -188,5 +189,5 @@ extern "C" void SetUpTitleScene(TitleScreen *title)
     title->fade.flag21 = 1;
     title->sequence.next = 0;
     title->caption = 0;
-    CheckFileExistsWhenIdle(target_020ca010, 0x3d);
+    CheckFileExistsWhenIdle(gSound, 0x3d);
 }

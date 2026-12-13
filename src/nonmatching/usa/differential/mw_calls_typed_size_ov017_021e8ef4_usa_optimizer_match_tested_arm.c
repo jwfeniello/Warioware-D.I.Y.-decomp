@@ -1,10 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define gGraphicsEditTarget target_021a2c94
+#define gSound target_020ca010
 #define gGraphicsColorPage target_021a2bb4
 #define gPalettes target_021a0a6c
 #define gGraphicsEditColor target_021a2b78
-#define StartScreenFadeOnce target_02005f30
+#define PlayMusicOnce target_02005f30
 #define SetControlVisibility target_0200ea20
 #define gScreens target_020c94f4
 #define gGraphicsLastTool target_020c0b5c
@@ -15,9 +16,9 @@
 #define LoadTwoResources target_0200136c
 #define ResetMenuSoundState target_02005f8c
 #define SetSpriteAnimationIndex target_0200aa2c
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define SetEntryAnimation target_02011960
-#define SelectNodeEntry target_02011cc8
+#define SelectRadioButton target_02011cc8
 #define ActivateButtonAndPlaySound target_02037bd4
 #define AnimatePromptTextFromTable target_02037cf8
 #define StartWidgetMotionPath target_02037d88
@@ -294,20 +295,20 @@ extern s16 gGraphicsEditColor;
 extern s32 gGraphicsEditFrame;
 extern s32 target_022052c4;
 extern s32 target_022054fc;
-extern struct Data_ResetMenuSoundState_arg0 target_020ca010;
+extern struct Data_ResetMenuSoundState_arg0 gSound;
 extern u32 gGraphicsColorPage;
 extern u32 gGraphicsEditTarget;
 s32 IsSceneEnabled(void);
 s32 FinishGraphicsToolStep_021f4ea4(struct Data_func_ov017_021f4ea4_arg0 *);
 s32 GetFrameTileDataPtr(struct Data_func_ov017_021f5f54_arg0 *, s32);
 void LoadTwoResources(M2C_UNK *);
-void StartScreenFadeOnce(struct Data_StartScreenFadeOnce_arg0 *, s32);
+void PlayMusicOnce(struct Data_StartScreenFadeOnce_arg0 *, s32);
 void ResetMenuSoundState(struct Data_ResetMenuSoundState_arg0 *, s32);
 void SetSpriteAnimationIndex(struct Data_SetSpriteAnimationIndex_arg0 *, s16);
 void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
-void SetAnimationActive(struct Data_SetAnimationActive_arg0 *, s32);
+void SetMotionReverse(struct Data_SetAnimationActive_arg0 *, s32);
 void SetEntryAnimation(struct Data_SetEntryAnimation_arg0 *, s32, s32);
-void SelectNodeEntry(struct Data_SelectNodeEntry_arg0 *, s16);
+void SelectRadioButton(struct Data_SelectNodeEntry_arg0 *, s16);
 void ActivateButtonAndPlaySound(void *, void *, u8, s32, s32);
 void AnimatePromptTextFromTable(void *, struct Data_AnimatePromptTextFromTable_arg1 *, s32, s32);
 void StartWidgetMotionPath(struct Data_UpdateWidgetMotionAnimation_arg0 *, s16, s16, s16, s16, s16);
@@ -388,7 +389,7 @@ void ov017_021e8ef4_usa_optimizer_match(struct Data_func_ov017_021e8ef4_arg0 *ar
         LoadTwoResources(&target_022052c4);
         LoadImageResourceToSprite((struct Data_func_ov017_021f293c_arg0 *) arg0, &target_022054fc);
         UpdateOptionToolIcon((struct Data_func_ov017_021f4250_arg0 *) arg0);
-        SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_0[0x278] + 0xDC00), 0);
+        SetMotionReverse((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_0[0x278] + 0xDC00), 0);
     }
     target_021efc38((struct Data_func_ov017_021efc38_arg0 *) arg0, 0x38);
     RenderColorButtonIcons((struct Data_func_ov017_021f20c4_arg0 *) arg0);
@@ -399,7 +400,7 @@ void ov017_021e8ef4_usa_optimizer_match(struct Data_func_ov017_021e8ef4_arg0 *ar
     } else {
         var_r1 = 0;
     }
-    SelectNodeEntry((struct Data_SelectNodeEntry_arg0 *) (&arg0->padding_0[0x38C] + 0x2800), var_r1);
+    SelectRadioButton((struct Data_SelectNodeEntry_arg0 *) (&arg0->padding_0[0x38C] + 0x2800), var_r1);
     ApplyGraphicsEditorToolMode((struct Data_func_ov017_021e6d18_arg0 *) arg0);
     outgoing_0 = (s32) M2C_FIELD(&target_02200628, s16 *, 2);
     outgoing_4 = (s32) M2C_FIELD(&target_02200628, s16 *, 4);
@@ -429,11 +430,11 @@ void ov017_021e8ef4_usa_optimizer_match(struct Data_func_ov017_021e8ef4_arg0 *ar
     DrawGraphicsEditorBrushPanel_021f33b0((struct Data_func_ov017_021f33b0_arg0 *) arg0);
     M2C_FIELD(&gScreens, s32 *, 0x198) = 1;
     if (IsSceneEnabled() != 0) {
-        ResetMenuSoundState(&target_020ca010, 0x10);
+        ResetMenuSoundState(&gSound, 0x10);
         if (arg0->field_1cdc4 == 0) {
-            StartScreenFadeOnce((struct Data_StartScreenFadeOnce_arg0 *) &target_020ca010, 0x166);
+            PlayMusicOnce((struct Data_StartScreenFadeOnce_arg0 *) &gSound, 0x166);
         } else {
-            StartScreenFadeOnce((struct Data_StartScreenFadeOnce_arg0 *) &target_020ca010, 0x14C);
+            PlayMusicOnce((struct Data_StartScreenFadeOnce_arg0 *) &gSound, 0x14C);
         }
     }
     var_r1_2 = 1;

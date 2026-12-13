@@ -6,7 +6,7 @@
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define GetBackgroundLayerIndex target_02009c9c
 #define LoadPaletteData target_02007a08
-#define LoadPaletteFile_02007a6c target_02007a6c
+#define LoadPaletteFileToBuffer target_02007a6c
 #define FillTilemapRange target_02008e20
 #define CopyTilemapRectangle target_0200906c
 #define SetTilemapRectPalette target_02009578
@@ -39,7 +39,7 @@ extern u8 target_021f2404[], /* "ShopBStage.NCLR" */
     gMessageBank[];
 int IsValidSlotIndex(int), GetSpriteShapeSizeIndex(int), GetBackgroundLayerIndex(int);
 void LoadPaletteData(PaletteBuffer *, int, unsigned short *, int, int),
-    LoadPaletteFile_02007a6c(PaletteBuffer *, u8 *, int, int, int), FillTilemapRange(BgLayer *, int),
+    LoadPaletteFileToBuffer(PaletteBuffer *, u8 *, int, int, int), FillTilemapRange(BgLayer *, int),
     CopyTilemapRectangle(BgLayer *, int, int, int, int, BgLayer *, int, int),
     SetTilemapRectPalette(BgLayer *, int, int, int, int, int),
     SetBackgroundTileRegion672(ShopStagePlate *, int, int, int, int, int),
@@ -71,7 +71,7 @@ extern "C" void DrawStagePlate(ShopStagePlate *plate, int stage) {
   int paletteIndex = GetSpriteShapeSizeIndex(36);
   PaletteBuffer *palette = &gPalettes[paletteIndex];
   LoadPaletteData(palette, 160, plate->palette.colors, 0, 32);
-  LoadPaletteFile_02007a6c(palette, target_021f2404, 224, row << 5, 32);
+  LoadPaletteFileToBuffer(palette, target_021f2404, 224, row << 5, 32);
   int layerIndex = GetBackgroundLayerIndex(plate->base.target);
   BgLayer *layer = &gBgLayers[layerIndex];
   FillTilemapRange(layer, 0);

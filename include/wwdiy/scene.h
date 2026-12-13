@@ -39,10 +39,17 @@ typedef struct ScreenSettings {
      * 0x10 OBJ): 0x1D in play, 0x10 while paused, 0x11 in the set intro. */
     int layers;
     int unknown14;                 /* 0x14 2 in the set intro, 0 after it */
-    unsigned char pad18[0x48 - 0x18];
-    int unknown48;                 /* 0x48 4 in play */
+    unsigned char pad18[0x20 - 0x18];
+    /* 0x20 and 0x30 the character base blocks (16 KB) of BG0 and BG1;
+     * unknown48 and unknown60 are those of BG2 and BG3
+     * (GetGraphicsTileBase). */
+    int bg0CharBase;
+    unsigned char pad24[0x30 - 0x24];
+    int bg1CharBase;               /* 0x30 */
+    unsigned char pad34[0x48 - 0x34];
+    int unknown48;                 /* 0x48 4 in play; BG2's character base */
     unsigned char pad4C[0x60 - 0x4C];
-    int unknown60;                 /* 0x60 6 in play */
+    int unknown60;                 /* 0x60 6 in play; BG3's character base */
     /* 0x64 and 0x6C: probably BG priorities. 0 in play and after the
      * result; the shop sets 3 and 0 or 2, and the staff roll (ov011) swaps
      * 2 and 3 between them as its layers swap. Which BG each one is has
@@ -53,9 +60,9 @@ typedef struct ScreenSettings {
     unsigned char pad70[0xB4 - 0x70];
     int bgScroll[4][2];            /* 0xB4 x and y of BG0-BG3 */
     /* 0xD4 the display windows' rectangles in pixels: window 0, window 1,
-     * each {left, top, right, bottom} (ov016 ConfigureSceneDisplayWindow,
+     * each {left, top, right, bottom} (ov016 SetShipPageWindow,
      * the mask code (MenuDisplayWindows in wwdiy/menu_ui.h), the shelf's
-     * ApplyLayerScrollAndClip). */
+     * ScrollCase). */
     int windows[2][4];
     /* 0xF4 the layers shown inside window 0, as DISPCNT bits like `layers`
      * (ov016 writes 31). The mask code also writes bytes at 0xF8, 0x100 and
@@ -74,6 +81,8 @@ typedef struct ScreenSettings {
 } ScreenSettings;
 SCENE_FIELD(ScreenSettings, busy, 0x0C);
 SCENE_FIELD(ScreenSettings, layers, 0x10);
+SCENE_FIELD(ScreenSettings, bg0CharBase, 0x20);
+SCENE_FIELD(ScreenSettings, bg1CharBase, 0x30);
 SCENE_FIELD(ScreenSettings, unknown48, 0x48);
 SCENE_FIELD(ScreenSettings, unknown64, 0x64);
 SCENE_FIELD(ScreenSettings, unknown6C, 0x6C);
@@ -116,16 +125,21 @@ SCENE_CHECK(sizeof(PaletteBuffer) == 0xC);
  * Each is a tilemap: the tilemap routines (FillTilemapRange,
  * CopyTilemapRectangle, DrawTiledWindow) take them as their destination. */
 typedef struct BgLayer {
+    /* 0x00 the tilemap class's vtable (data_020bffec, ConstructTilemap);
+     * the tilemap routines are in wwdiy/widget.h (Tilemap). */
     int unknown0;
     void *cells;                   /* 0x04 the screen data (NNS_G2dMapScrToCharText) */
-    unsigned char pad8[0xA - 0x8];
+    unsigned short size;           /* 0x08 bytes of `cells` (AllocTilemapBuffer) */
     unsigned short width;          /* 0x0A in tiles (DrawTiledWindow, on its source) */
     unsigned short height;         /* 0x0C */
-    unsigned short format;         /* 0x0E */
-    unsigned char visible;         /* 0x10 */
+    unsigned short format;         /* 0x0E TILEMAP_TEXT or TILEMAP_AFFINE (wwdiy/widget.h) */
+    /* 0x10 set: UploadTilemapCells copies `cells` to the BG's screen base
+     * every frame (UploadBgLayers, from RunSceneLoop). */
+    unsigned char visible;
     unsigned char pad11[3];
 } BgLayer;
 SCENE_FIELD(BgLayer, cells, 0x04);
+SCENE_FIELD(BgLayer, size, 0x08);
 SCENE_FIELD(BgLayer, width, 0x0A);
 SCENE_FIELD(BgLayer, visible, 0x10);
 SCENE_CHECK(sizeof(BgLayer) == 0x14);
@@ -184,7 +198,7 @@ enum SceneStep {
     SCENE_STEP_UPDATE_BAR = 2,           /* 02037438 UpdateMessageBar */
     SCENE_STEP_PRESS_THIRD = 3,          /* 02036108: three-button window, button 3 */
     /* 02037180 ClosePromptSingleAlt, a copy of SCENE_STEP_CLOSE_SINGLE;
-     * HideTransferPromptControls (0x020387d4) starts it
+     * CancelPromptWindow (0x020387d4) starts it
      * (MENU_SCENE_STEP_CLOSE_SINGLE_ALT in wwdiy/menu_ui.h). */
     SCENE_STEP_CLOSE_SINGLE_ALT = 7,
     SCENE_STEP_PRESS_SECOND = 9,         /* 020360ac: button 2 */
@@ -231,7 +245,7 @@ extern SceneCallback gSceneSteps[];
  * one is pressed and clears it when a window opens; probably locks input. */
 #define SCENE_CONTROL_LOCKED 0x80
 
-/* The 0xC8-byte widget (ConstructWidget_0200dcd0; its destructor frees
+/* The 0xC8-byte widget (ConstructDisplayObjectB; its destructor frees
  * `motion` and `sound`). */
 typedef struct SceneWidget {
     void *vtable;
@@ -257,8 +271,8 @@ SCENE_FIELD(SceneWidget, done, 0xB4);
 SCENE_CHECK(sizeof(SceneWidget) == 0xC8);
 
 /* The 0xD8-byte widget list (ConstructMenuControlBaseB,
- * DestructWidgetList_02012908): it draws and updates the controls attached
- * to it (AttachChildToVector_02010eb0). Its virtual slot 9 releases them. */
+ * DestructDisplayContainer): it draws and updates the controls attached
+ * to it (AddDisplayChild). Its virtual slot 9 releases them. */
 typedef struct SceneList {
     void *vtable;
     unsigned char pad4[0xC - 0x4];
@@ -283,7 +297,7 @@ SCENE_FIELD(SceneList, step, 0x5C);
 SCENE_FIELD(SceneList, sound, 0xC0);
 SCENE_CHECK(sizeof(SceneList) == 0xD8);
 
-/* The 0x170-byte sprite widget (ConstructWidgetList_02011758,
+/* The 0x170-byte sprite widget (ConstructSpriteB,
  * DestructWidget_02012898), PlayWidget in wwdiy/microgame_play.h. */
 typedef struct SceneSprite {
     void *vtable;
@@ -408,27 +422,61 @@ enum ScenePromptButton {
 /* ---- The help text -------------------------------------------------------
  * SceneBase.helpText (0x22E4, 0x54 bytes): a scrolling line of help text
  * on the sub screen, used by the shop (ov002), the MakerMatic (ov008) and
- * the maker screens ov012-ov015. InitAudioStreamFields (main) builds it
- * (the function name is a guess from before), ResetScrollState restarts
- * it, SetModeIfChanged and InitAndSetField40 set a new text and
- * DrawTextToBackgroundLayer probably sets where it is drawn. Sources reach the
+ * the maker screens ov012-ov015. InitHelpText (main) builds it
+ * (the function name is a guess from before), RestartHelpText restarts
+ * it, SetHelpText and SetHelpTextAndRestart set a new text and
+ * SetupHelpTextLayer probably sets where it is drawn. Sources reach the
  * fields through SCENE_HELP_TEXT. */
+/* Fields from the main binary's code at 0x02016fac-0x020176c4
+ * (InitHelpText, SetupHelpTextLayer, ScrollHelpText,
+ * FillHelpTextAhead, RestartHelpText, DrawNextHelpTextCharacter): the text is drawn a
+ * character at a time into a 512-pixel-wide BG just ahead of the visible
+ * part while the BG scrolls left, and starts again after 12 blank
+ * columns. */
 typedef struct SceneHelpText {
-    unsigned char pad0[0x40];
+    unsigned int target;           /* +0x00 VRAM target flags of the BG (GRAPHICS_BG | BG number | engine) */
+    const void *font;              /* +0x04 NNSG2dFont (GetTextMaxLineWidth) */
+    SceneCharCanvas charCanvas;    /* +0x08 over the BG's characters, 64 tiles wide */
+    SceneTextCanvas textCanvas;    /* +0x20 on charCanvas with `font` */
+    int scroll;                    /* +0x30 BG x scroll, 20.12, wraps at 512 pixels */
+    int penX;                      /* +0x34 x of the next character in the BG, 0-511 */
+    int color;                     /* +0x38 text colour; control code 0x1A changes it */
+    int speed;                     /* +0x3C added to `scroll` per step (AdvanceScroll) */
     const char *text;              /* +0x40 the text shown (GetMessageString) */
-    unsigned char pad44[0x50 - 0x44];
-    unsigned char changed;         /* +0x50 set after the text is changed */
-    unsigned char pad51[0x54 - 0x51];
+    const char *nextText;          /* +0x44 taken over by AdvanceScroll at the end of a pass */
+    /* +0x48 byte index of the next character in `text`; negative: blank
+     * 32-pixel columns still to draw after the end (-12 at the end) */
+    int textIndex;
+    int heightTiles;               /* +0x4C height of the text area */
+    /* +0x50 set after the text is changed. Probably clear while nextText
+     * waits: then, once `finished` is set, FillHelpTextAhead draws
+     * nothing more and ScrollHelpText takes nextText and sets this again. */
+    unsigned char changed;
+    unsigned char finished;        /* +0x51 set when a pass of the text has ended */
+    unsigned char pad52[0x54 - 0x52];
 } SceneHelpText;
+SCENE_FIELD(SceneHelpText, font, 0x04);
+SCENE_FIELD(SceneHelpText, charCanvas, 0x08);
+SCENE_FIELD(SceneHelpText, textCanvas, 0x20);
+SCENE_FIELD(SceneHelpText, scroll, 0x30);
+SCENE_FIELD(SceneHelpText, speed, 0x3C);
 SCENE_FIELD(SceneHelpText, text, 0x40);
+SCENE_FIELD(SceneHelpText, textIndex, 0x48);
+SCENE_FIELD(SceneHelpText, heightTiles, 0x4C);
 SCENE_FIELD(SceneHelpText, changed, 0x50);
+SCENE_FIELD(SceneHelpText, finished, 0x51);
 SCENE_CHECK(sizeof(SceneHelpText) == 0x54);
+/* SceneHelpText: the BG width the scroll and penX wrap at, the width of a
+ * blank column, and the blank columns after each pass. */
+#define HELP_TEXT_WIDTH 512
+#define HELP_TEXT_COLUMN 32
+#define HELP_TEXT_END_COLUMNS 12
 
 typedef struct SceneBase {
     void *vtable;                  /* 0x0000 set from the vtable table the derived class passes */
     unsigned char pad4[0x10 - 0x4];
     /* 0x0010 probably the scene manager: ov020 and ov019 pass it to
-     * SetSceneDirtyFlag (MicrogamePlay.manager, MicrogameEditor.sceneManager). */
+     * ReturnToPreviousScene (MicrogamePlay.manager, MicrogameEditor.sceneManager). */
     void *manager;
     unsigned char pad14[0x38 - 0x14];
     /* 0x0038 the scene's control: a second base class (a widget list, vtable
@@ -479,7 +527,7 @@ typedef struct SceneBase {
     /* 0x0C84 three widgets. [0]'s step is SCENE_STEP_BG_SCROLL_C4;
      * [2] animates the message bar (InitializePromptTextLayers). */
     SceneWidget widgets[3];
-    /* 0x0EDC a panel (ConstructPanel, ResetWidgetSubObjects). */
+    /* 0x0EDC a panel (ConstructTutorialBalloon, ReleaseTutorialBalloon). */
     unsigned char panel[0x22E0 - 0xEDC];
     /* 0x22E0 20.12 ticks: UpdatePromptPaletteCycle adds the frame time
      * and shows colour (time / 4 ticks) % 3 of gPromptCycleColors. */
@@ -496,7 +544,7 @@ typedef struct SceneBase {
     unsigned char barTilemap[0x14];
     SceneCharCanvas barCanvas;     /* 0x23A0 on barImages[0] */
     SceneTextCanvas barTextCanvas; /* 0x23B8 */
-    /* 0x23C8 the bar's text still to draw: SetWidgetValueAndAnimate stores a
+    /* 0x23C8 the bar's text still to draw: ShowMessageBarText stores a
      * text here, DrawNextMessageGlyph draws one character a call and steps
      * it (null when done). */
     const char *barMessage;
@@ -506,12 +554,12 @@ typedef struct SceneBase {
     const char *barDefaultMessage;
     const char *barPendingMessage; /* 0x23D4 shown by the next SCENE_STEP_UPDATE_BAR; null none */
     const char *barText;           /* 0x23D8 tagged text drawn into barImages[1]; null none */
-    /* 0x23DC the pen of DrawNextMessageGlyph in pixels: SetWidgetValueAndAnimate
+    /* 0x23DC the pen of DrawNextMessageGlyph in pixels: ShowMessageBarText
      * resets it to (2, 1), a newline moves it to x 2 and 11 pixels down; (2, 2)
      * at construction. */
     int barPenX;
     int barPenY;                   /* 0x23E0 */
-    /* 0x23E4 the bar text's colour: 2 after SetWidgetValueAndAnimate, changed
+    /* 0x23E4 the bar text's colour: 2 after ShowMessageBarText, changed
      * by colour tags; 14 at construction. */
     unsigned char barColor;
     unsigned char barAlternate;    /* 0x23E5 1 at construction */

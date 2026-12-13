@@ -3,9 +3,9 @@
 #define gShopStageTileLayout target_021f1d4c
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define StartMenuTileExitAnimation target_021e6364
-#define StartWidgetMotionDefault target_0200d75c
-#define StartWidgetMotion target_0200d78c
-#define UpdateAnimationTimer target_0200d814
+#define PushShownMotionKeyframe target_0200d75c
+#define PushMotionKeyframe target_0200d78c
+#define ClearMotion target_0200d814
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
@@ -18,8 +18,8 @@ extern "C" {
 extern MenuLayout gShopStageTileLayout[];
 extern MemberCallbackRecord gShopSteps[];
 extern int gShopSlot;
-void UpdateAnimationTimer(u8 *), StartWidgetMotionDefault(u8 *, int, int, int, int, int),
-    StartWidgetMotion(u8 *, int, int, int, int, int, int),
+void ClearMotion(u8 *), PushShownMotionKeyframe(u8 *, int, int, int, int, int),
+    PushMotionKeyframe(u8 *, int, int, int, int, int, int),
     MoveWidgetToAbsolutePositionAlt(MenuSprite *, int, int, int, int),
     StartMenuTileExitAnimation(ShopScene *, MenuSprite *), SetControlVisibility(MenuSprite *, int);
 }
@@ -37,11 +37,11 @@ void UpdateAnimationTimer(u8 *), StartWidgetMotionDefault(u8 *, int, int, int, i
 extern "C" void LayOutFinalStageTiles(ShopScene *scene) {
   scene->base.control.flags |= SCENE_CONTROL_LOCKED;
   ((u8 *)&scene->pageWidget)[0xBC] = 0;
-  UpdateAnimationTimer(scene->pageWidget.motion);
-  StartWidgetMotionDefault(scene->pageWidget.motion, 0, -1, 0, 0, 0);
-  StartWidgetMotion(scene->pageWidget.motion, 8, -1, 0, 0, 0, 8);
-  StartWidgetMotion(scene->pageWidget.motion, 16, -1, 0, 0, 0, 8);
-  StartWidgetMotionDefault(scene->pageWidget.motion, 60, -1, 0, 0, 0);
+  ClearMotion(scene->pageWidget.motion);
+  PushShownMotionKeyframe(scene->pageWidget.motion, 0, -1, 0, 0, 0);
+  PushMotionKeyframe(scene->pageWidget.motion, 8, -1, 0, 0, 0, 8);
+  PushMotionKeyframe(scene->pageWidget.motion, 16, -1, 0, 0, 0, 8);
+  PushShownMotionKeyframe(scene->pageWidget.motion, 60, -1, 0, 0, 0);
   {
     MemberCallbackRecord cb = gShopSteps[SHOP_STEP_MONITOR_TILEMAPS];
     cb.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;

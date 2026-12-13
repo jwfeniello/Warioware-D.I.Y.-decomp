@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FinishPromptSprite main_0203a394_usa_callback_event
 #define PlaySoundEffect target_02005ba4
+#define gLid target_021a2b3c
 /* NAMES END */
 #include "wwdiy/menu_ui.h"
 typedef unsigned char u8;
@@ -15,7 +16,7 @@ struct Receiver {};
 typedef void (Receiver::*Callback)(void *);
 extern "C" void PlaySoundEffect(void *, int);
 /* A main-binary global; this sets bit 2 of its byte 5. Meaning unknown. */
-extern "C" u8 target_021a2b3c[];
+extern "C" u8 gLid[];
 #define PROMPT_SPRITE_SOUND 89
 
 /* Ends the sprite's current state: sets it to 0, calls its `done`
@@ -29,5 +30,5 @@ extern "C" void FinishPromptSprite(PromptSprite *self) {
     (receiver->*(*(Callback *)&self->sprite.done))(self);
   }
   PlaySoundEffect(self->sprite.sound, PROMPT_SPRITE_SOUND);
-  target_021a2b3c[5] |= 4;
+  gLid[5] |= 4;
 }

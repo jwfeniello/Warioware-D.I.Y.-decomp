@@ -1,100 +1,73 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ResizeCanvasBuffer main_02015528_usa_recovered_operand
+#define StepCanvasSpinEffect main_02015528_usa_recovered_operand
 #define FreeHeapLocked target_0200274c
+#define DrawCanvasSpinEffectBand target_0201567c
 #define FillCanvas target_01ff8398
 #define MemCopy32 target_020955c4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
+#include "wwdiy/canvas.h"
 
-struct Data_FillBufferRange_arg0 {
-    u8 padding_0[8];
-    u32 field_8;
-};
-struct Data_ResizeCanvasBuffer_arg0 {
-    u8 padding_0[20];
-    u16 field_14;
-};
-struct Data_func_0201567c_arg0 {
-    u8 padding_0[12];
-    u32 field_c;
-    u8 padding_10[8];
-    u32 field_18;
-    u32 field_1c;
-    u32 field_20;
-    u32 field_24;
-    u8 padding_28[8];
-    u32 field_30;
-    u8 padding_34[12];
-    u32 field_40;
-    u32 field_44;
-    u8 padding_48[12];
-    u32 field_54;
-    u8 padding_58[12];
-    u32 field_64;
-    u8 padding_68[8];
-    u32 field_70;
-    u8 padding_74[4];
-    u32 field_78;
-};
-s32 target_0201567c(struct Data_func_0201567c_arg0 *, s32, s32);
-void FillCanvas(struct Data_FillBufferRange_arg0 *, s32);
-void FreeHeapLocked(void);
-void MemCopy32(u32 *, s32, u32);
+/* Draws one frame of the effect (0x0201567c, not matched yet): probably
+ * the pixels turned by `angle` and scaled by `scale` into buffers[3];
+ * returns nonzero when the frame is complete. */
+int DrawCanvasSpinEffectBand(CanvasBitmap *canvas, int angle, int scale);
+void FillCanvas(CanvasBitmap *canvas, int color);
+void FreeHeapLocked(void *block);
+void MemCopy32(const void *source, void *destination, unsigned int size);
 
-s32 ResizeCanvasBuffer(struct Data_ResizeCanvasBuffer_arg0 *arg0) {
-    s32 temp_r1;
-    s32 temp_r1_2;
+/* Step function of the canvas clear effect that InitCanvasEffectBuffers
+ * sets up (graphics editor tool step 59, ApplyCanvasToolStep_ResizeBuffer);
+ * returns 1 when done. Not a resize: each time 0x0201567c completes a
+ * frame, the frame is copied from buffers[3] to the pixels and the angle
+ * advances by angleStep, while the scale grows slowly up to 2 pi, faster
+ * after it and faster again (by the width) after 4 pi. At 6 pi the canvas
+ * is filled with fillColor and the buffers are freed. 4-bit canvases and
+ * missing buffers end it at once. */
+int StepCanvasSpinEffect(CanvasBitmap *canvas) {
+    CanvasEffectState *effect = &canvas->tool.effect;
+    int angle;
 
-    if (arg0->field_14 == 0) {
+    if (canvas->surface.format == CANVAS_4BPP) {
         return 1;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x6C) == 0) {
+    if (canvas->buffers[2] == 0) {
         return 1;
     }
-    if (M2C_FIELD(arg0, u32 **, 0x70) == NULL) {
+    if (canvas->buffers[3] == 0) {
         return 1;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x64) == 0) {
+    if (canvas->buffers[0] == 0) {
         return 1;
     }
-    if (target_0201567c((struct Data_func_0201567c_arg0 *) arg0, M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, s32 *, 0x58)) != 0) {
-        if ((s32) M2C_FIELD(arg0, s32 *, 0x34) >= 0x12D92) {
-            FillCanvas((struct Data_FillBufferRange_arg0 *) arg0, M2C_FIELD(arg0, s32 *, 0x78));
-            if (M2C_FIELD(arg0, s32 *, 0x6C) != 0) {
-                FreeHeapLocked();
-                M2C_FIELD(arg0, s32 *, 0x6C) = 0;
+    if (DrawCanvasSpinEffectBand(canvas, effect->angle, effect->scale) != 0) {
+        if (effect->angle >= CANVAS_EFFECT_SIX_PI) {
+            FillCanvas(canvas, canvas->fillColor);
+            if (canvas->buffers[2] != 0) {
+                FreeHeapLocked(canvas->buffers[2]);
+                canvas->buffers[2] = 0;
             }
-            if (M2C_FIELD(arg0, u32 **, 0x70) != NULL) {
-                FreeHeapLocked();
-                M2C_FIELD(arg0, u32 **, 0x70) = NULL;
+            if (canvas->buffers[3] != 0) {
+                FreeHeapLocked(canvas->buffers[3]);
+                canvas->buffers[3] = 0;
             }
-            if (M2C_FIELD(arg0, s32 *, 0x64) != 0) {
-                FreeHeapLocked();
-                M2C_FIELD(arg0, s32 *, 0x64) = 0;
+            if (canvas->buffers[0] != 0) {
+                FreeHeapLocked(canvas->buffers[0]);
+                canvas->buffers[0] = 0;
             }
             return 1;
         }
-        MemCopy32(M2C_FIELD(arg0, u32 **, 0x70), M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, u32 *, 8));
-        M2C_FIELD(arg0, s32 *, 0x60) = (s32) (M2C_FIELD(arg0, s32 *, 0x60) + 1);
-        temp_r1 = M2C_FIELD(arg0, s32 *, 0x34) + M2C_FIELD(arg0, s32 *, 0x2C);
-        M2C_FIELD(arg0, s32 *, 0x34) = temp_r1;
-        if (temp_r1 >= 0xC90C) {
-            M2C_FIELD(arg0, s32 *, 0x58) = (s32) ((M2C_FIELD(arg0, s32 *, 0x5C) * (((s32) M2C_FIELD(arg0, s32 *, 0x40) >> 6) + 1)) + M2C_FIELD(arg0, s32 *, 0x58));
+        MemCopy32(canvas->buffers[3], canvas->surface.pixels, canvas->surface.size);
+        effect->frame = effect->frame + 1;
+        angle = effect->angle + effect->angleStep;
+        effect->angle = angle;
+        if (angle >= CANVAS_EFFECT_FOUR_PI) {
+            effect->scale = effect->scaleStep * ((effect->width >> 6) + 1) + effect->scale;
         }
-        if ((s32) M2C_FIELD(arg0, s32 *, 0x34) >= 0x6486) {
-            M2C_FIELD(arg0, s32 *, 0x58) = (s32) (M2C_FIELD(arg0, s32 *, 0x58) + M2C_FIELD(arg0, s32 *, 0x5C));
-        
+        if (effect->angle >= CANVAS_EFFECT_TWO_PI) {
+            effect->scale = effect->scale + effect->scaleStep;
         } else {
-            M2C_FIELD(arg0, s32 *, 0x58) = (s32) (M2C_FIELD(arg0, s32 *, 0x58) + ((s32) M2C_FIELD(arg0, s32 *, 0x5C) >> 3));
-
+            effect->scale = effect->scale + (effect->scaleStep >> 3);
         }
-        
     }
     return 0;
 }

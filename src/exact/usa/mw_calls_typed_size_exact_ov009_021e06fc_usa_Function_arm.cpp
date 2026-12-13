@@ -8,7 +8,7 @@
 #define NNS_G2dCharCanvasInitForOBJ1D target_0208b0c4
 #define NNS_G2dTextCanvasInit target_0203734c
 #define GetMessageString target_0200c3cc
-#define HandleResourceChunk1AAlt target_0200bd84
+#define HandleTextColorWidthTag target_0200bd84
 #define SetEntryAnimation target_02011960
 #define MemClear target_020b68d0
 /* NAMES END */
@@ -27,7 +27,7 @@ int GetSpriteTileNumber(void *);
 void NNS_G2dCharCanvasInitForOBJ1D(CharCanvas *, u8 *, int, int, int);
 void NNS_G2dTextCanvasInit(TextCanvas *, CharCanvas *, void *, int, int);
 s8 *GetMessageString(void *, int);
-void HandleResourceChunk1AAlt(void);
+void HandleTextColorWidthTag(void);
 void DrawOrientedTaggedText(TextCanvas *, int, int, int, s8 *, void (*)(void), void *);
 void SetEntryAnimation(void *, int, int);
 void SetControlVisibility(void *, int);
@@ -74,7 +74,7 @@ extern "C" void DrawThreadPosts(MessageBoard *board, int thread) {
   a.methods->clear(&a, 0);
   NNS_G2dTextCanvasInit(&b, &a, gFont, 0, 1);
   DrawOrientedTaggedText(&b, 0, 4, 1, GetMessageString(gMessageBank, thread + BOARD_MESSAGE_TITLE),
-                  HandleResourceChunk1AAlt, &c);
+                  HandleTextColorWidthTag, &c);
   /* Centre the title (160 pixels wide) on x 128. */
   board->detailTitle.x = ((u32)(0xa0 - c.v[2]) >> 1) + 0x80;
 
@@ -86,7 +86,7 @@ extern "C" void DrawThreadPosts(MessageBoard *board, int thread) {
     NNS_G2dCharCanvasInitForOBJ1D(&d, (u8 *)(vram + GetSpriteTileNumber((u8 *)&board->detail[BOARD_DETAIL_AUTHOR_NAME + n] + 0xc8) * SCENE_OBJ_TILE_BYTES), 6, 2, MENU_CHAR_COLORMODE_16);
     d.methods->clear(&d, 0);
     NNS_G2dTextCanvasInit(&e, &d, gFont, 0, 1);
-    DrawOrientedTaggedText(&e, 1, 4, 1, str, HandleResourceChunk1AAlt, &f);
+    DrawOrientedTaggedText(&e, 1, 4, 1, str, HandleTextColorWidthTag, &f);
     int picture = (s16)f.v[1];
     if (picture < 0)
       picture = 0;
@@ -118,7 +118,7 @@ extern "C" void DrawThreadPosts(MessageBoard *board, int thread) {
       continue;
     NNS_G2dCharCanvasInitForOBJ1D(&h, (u8 *)(vram + GetSpriteTileNumber(board->postText.image) * SCENE_OBJ_TILE_BYTES), BOARD_POST_TEXT_WIDTH, BOARD_POST_TEXT_HEIGHT, MENU_CHAR_COLORMODE_16);
     NNS_G2dTextCanvasInit(&i, &h, gFont, 0, 1);
-    DrawOrientedTaggedText(&i, 5, 3, 1, str, HandleResourceChunk1AAlt, &j);
+    DrawOrientedTaggedText(&i, 5, 3, 1, str, HandleTextColorWidthTag, &j);
     lines[n] = j.v[1];
   }
 
@@ -132,7 +132,7 @@ extern "C" void DrawThreadPosts(MessageBoard *board, int thread) {
     str = GetMessageString(gMessageBank, BOARD_MESSAGE_POST(thread, n));
     if (lines[n] < 2)
       y += 6;
-    DrawOrientedTaggedText(&l, 5, y, 1, str, HandleResourceChunk1AAlt, &m);
+    DrawOrientedTaggedText(&l, 5, y, 1, str, HandleTextColorWidthTag, &m);
     y = (lines[n] - 1) * BOARD_POST_LINE_HEIGHT + y + 0x14;
     if (lines[n] < 2)
       y += 5;

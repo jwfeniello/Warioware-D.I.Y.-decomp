@@ -1,28 +1,28 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReleaseChannelSlotByPointer main_02019b7c_usa_calls
-#define MemCopyWrapper target_0201856c_a1
-#define ReleaseChannelSlot target_0201c6ac_a3
+#define MpAssertFailed target_0201856c_a1
+#define UnregisterMpSender target_0201c6ac_a3
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
+#include "wwdiy/multiplayer.h"
 
-extern void MemCopyWrapper(s32);
-extern void ReleaseChannelSlot(void *, u32, s32);
+extern void MpAssertFailed(int line);
+/* removes entry `index` of the sender list */
+extern void UnregisterMpSender(MpSRMgr *, unsigned index, int);
 
-void  ReleaseChannelSlotByPointer(void *a1, void *a2)
+/* Removes `sender` from the manager's sender list, if it is listed. */
+void  ReleaseChannelSlotByPointer(MpSRMgr *manager, MpSendHandle *sender)
 {
   unsigned int i; 
 
-  if ( a2 == 0 )
-    MemCopyWrapper(0x572);
-  for ( i = 0; i < 0x10; ++i )
+  if ( sender == 0 )
+    MpAssertFailed(1394);
+  for ( i = 0; i < MP_MAX_HANDLES; ++i )
   {
-    if ( *((void **)a1 + i + 1400) == a2 )
+    if ( manager->senders[i] == sender )
     {
-      ReleaseChannelSlot(a1, i, 0);
+      UnregisterMpSender(manager, i, 0);
       return;
     }
   }
 }
-

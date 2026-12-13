@@ -3,7 +3,7 @@
 #define DrawJobPartLabel ov015_021e1304_usa_m2c_stackargs_objects_sweep_sp2p4_args
 #define ShowJobTabTitle ov015_021e136c_usa_m2c_stackargs_objects_sweep_sp2p4_args
 #define gNoCallback target_020bfc00
-#define SetAnimationCallback target_0200ee5c
+#define PlayMotionWithCallback target_0200ee5c
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -23,19 +23,19 @@ extern s32 gMessageBank;
 extern s32 gJobEditorTab;
 s8 * GetMessageString();
 void SetSpriteAnimationIndex();
-void SetAnimationCallback();
+void PlayMotionWithCallback();
 void DrawSpriteText_020375f0();
 
 /* JOB_CB_DRAW_PART_LABEL, the label panel's callback once it has moved in:
  * clears the callback and draws the chosen part's label (EYES, NOSE, ...). */
 void DrawJobPartLabel(JobEditor *editor) {
-    SetAnimationCallback(&editor->labelPanel, 1, gNoCallback);
+    PlayMotionWithCallback(&editor->labelPanel, 1, gNoCallback);
     DrawSpriteText_020375f0(&editor->labelWidgets[1], (s32 *) GetMessageString(&gMessageBank, gJobSelectedPart + ((editor->job * JOB_PARTS) + JOB_MSG_PART_LABELS)));
 }
 
 /* JOB_CB_SHOW_TAB_TITLE, the callback of the tab title sprite after a tab
  * change: clears the callback and shows the title of the tab now shown. */
 void ShowJobTabTitle(JobEditor *editor) {
-    SetAnimationCallback(&editor->widgets130F4[JOB_WIDGET_TAB_TITLE], 1, gNoCallback);
+    PlayMotionWithCallback(&editor->widgets130F4[JOB_WIDGET_TAB_TITLE], 1, gNoCallback);
     SetSpriteAnimationIndex(editor->widgets130F4[JOB_WIDGET_TAB_TITLE].image, (s16) (gJobEditorTab + JOB_TAB_ANIMATION));
 }

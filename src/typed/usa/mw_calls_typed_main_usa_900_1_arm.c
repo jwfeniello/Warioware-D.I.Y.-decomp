@@ -2,16 +2,16 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestructShelf main_0203d70c_usa_typed
 #define DestructWidget_02012898 target_02012898
-#define DestructWidgetList_02012908 target_02012908
+#define DestructDisplayContainer target_02012908
 #define DestroyArray target_020b6020
-#define DestructWidgetList_02011b80 target_02011b80
+#define DestructDisplayContainerBase target_02011b80
 #define DestroySoundHandle target_02005b70
 #define ReleaseShelf target_0203dc58
 /* NAMES END */
 typedef unsigned int u32;
 
-extern int ** DestructWidgetList_02011b80();
-extern int ** DestructWidgetList_02012908();
+extern int ** DestructDisplayContainerBase();
+extern int ** DestructDisplayContainer();
 extern int DestroySoundHandle();
 extern int DestructWidget_02012898();
 extern void ReleaseShelf();
@@ -26,12 +26,12 @@ int ** DestructShelf(int **a1)
   DestructWidget_02012898((int)(a1 + 9641));
   DestructWidget_02012898((int)(a1 + 9549));
   DestroyArray((int)(a1 + 8813), 8, 368, 0x02012898u);
-  DestructWidgetList_02012908(a1 + 8759);
-  DestructWidgetList_02012908(a1 + 8705);
+  DestructDisplayContainer(a1 + 8759);
+  DestructDisplayContainer(a1 + 8705);
   DestructWidget_02012898((int)(a1 + 8613));
   DestructWidget_02012898((int)(a1 + 8521));
   DestroyArray((int)(a1 + 58), 91, 372, 0x0203d6e4u);
-  DestructWidgetList_02011b80(a1);
+  DestructDisplayContainerBase(a1);
   return a1;
 }
 

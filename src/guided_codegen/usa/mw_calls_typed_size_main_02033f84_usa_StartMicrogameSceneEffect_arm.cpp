@@ -2,7 +2,7 @@
 #define StartMicrogameSceneEffect main_02033f84_usa_StartMicrogameSceneEffect
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadPaletteResourceAt target_02007a24
-#define GetEntryAt target_0201168c
+#define GetDisplayChild target_0201168c
 #define DynamicCast target_020b6384
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
@@ -18,7 +18,7 @@ extern "C" {
 // RTTI of the list entry type and of the particle widget type.
 extern u8 target_020c0544[], target_020c0588[];
 void SetControlVisibility(u8 *, int);
-u8 *GetEntryAt(u8 *, unsigned),
+u8 *GetDisplayChild(u8 *, unsigned),
     *DynamicCast(u8 *, const void *, const void *, int);
 }
 
@@ -52,7 +52,7 @@ StartMicrogameSceneEffect(MicrogameDisplay *display, int effect, int tempo) {
       int i = 0;
       int step = (tempo << MICROGAME_FIXED_SHIFT) / MICROGAME_TEMPO_BASE;
       for (; i < *(unsigned *)(display->particles + LIST_COUNT); i++) {
-        u8 *particle = GetEntryAt(display->particles, i);
+        u8 *particle = GetDisplayChild(display->particles, i);
         if (particle)
           particle =
               DynamicCast(particle, target_020c0544, target_020c0588, -1);
@@ -66,7 +66,7 @@ StartMicrogameSceneEffect(MicrogameDisplay *display, int effect, int tempo) {
     if (display->particles) {
       for (unsigned i = 0; i < *(unsigned *)(display->particles + LIST_COUNT);
            i++) {
-        u8 *particle = GetEntryAt(display->particles, i);
+        u8 *particle = GetDisplayChild(display->particles, i);
         if (particle)
           particle =
               DynamicCast(particle, target_020c0544, target_020c0588, -1);

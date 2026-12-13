@@ -12,7 +12,7 @@
 #define RestartMicrogameRuntime target_01ff9d5c
 #define PositionObjectSpriteOverlays target_02033068
 #define UpdatePreviewTimeDisplay target_021e9c3c
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
@@ -45,7 +45,7 @@ void ActivateButtonAndPlaySound(MicrogameEditor *, void *, int, int, int),
     SetEntryAnimation(EditorControl *, int, int), RefreshEditorPlaybackControls(MicrogameEditor *, void *),
     ShowPromptTextFromRecord(MicrogameEditor *, void *, int), RestartMicrogameRuntime(MicrogameRuntime *),
     PositionObjectSpriteOverlays(EditorSprite *), UpdatePreviewTimeDisplay(MicrogameEditor *),
-    RestartControlAnimation(EditorPanel *, int), NNS_SndPlayerStopSeqByPlayerNo(int, int);
+    StartMotionDelay(EditorPanel *, int), NNS_SndPlayerStopSeqByPlayerNo(int, int);
 int GetSpriteShapeSizeIndex(int);
 }
 
@@ -75,7 +75,7 @@ extern "C" void CloseEditorPreview(MicrogameEditor *editor, void *button) {
   SetControlVisibility(&editor->controls6488[6], 0);
   UpdatePreviewTimeDisplay(editor);
   editor->control.flags |= CONTROL_BUSY;
-  RestartControlAnimation(&editor->control, 16);
+  StartMotionDelay(&editor->control, 16);
   *(Callback *)&editor->control.onFinish = static_cast<Callback>(target_0220b5e0[131]);
   for (int i = 0; i < 4; ++i)
     NNS_SndPlayerStopSeqByPlayerNo(i + 11, 0);

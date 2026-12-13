@@ -11,10 +11,11 @@
 #define gSaveManager target_021a2d24
 #define gSaveWorkBuffer target_021a5d24
 #define gSaveManagerHigh target_021cad24
+#define gSound target_020ca010
 #define ImportObjectAnimations target_0202f1a8
-#define SetAnimationCallback target_0200ee5c
-#define RestartControlAnimation target_0200f274
-#define ShowControlWithParams target_02012198
+#define PlayMotionWithCallback target_0200ee5c
+#define StartMotionDelay target_0200f274
+#define StartDisplayFade target_02012198
 #define ResetMenuSoundState target_02005f8c
 #define CopyGameBackground target_0202efe4
 /* NAMES END */
@@ -37,11 +38,11 @@ extern "C" {
 extern Action gMakerCallbacks[];
 extern Callback gNoCallback;
 extern u8 gSaveManager[], target_021b5d24[], gSaveWorkBuffer[],
-    gSaveManagerHigh[], gMakerImporting, target_020ca010[];
+    gSaveManagerHigh[], gMakerImporting, gSound[];
 extern int gMakerArtItem, gMakerObject;
 void ImportObjectAnimations(u8 *, u8 *, int, int, u8 *),
-    SetAnimationCallback(u8 *, int, Callback), RestartControlAnimation(u8 *, int),
-    ShowControlWithParams(u8 *, int, int, int, int), ResetMenuSoundState(u8 *, int);
+    PlayMotionWithCallback(u8 *, int, Callback), StartMotionDelay(u8 *, int),
+    StartDisplayFade(u8 *, int, int, int, int), ResetMenuSoundState(u8 *, int);
 }
 extern "C" {
 void CopyGameBackground(u8 *, u8 *, int, int),

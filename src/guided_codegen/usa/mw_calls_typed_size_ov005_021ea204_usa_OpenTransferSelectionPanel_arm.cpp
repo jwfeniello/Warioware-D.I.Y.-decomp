@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenTransferSelectionPanel ov005_021ea204_usa_OpenTransferSelectionPanel
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define SetTransferPanelCallback target_021fbcd8
 #define ShowTransferSelectionDialog_021ea6ac target_021ea6ac
 #define ReadTransferSelectionAndReply target_021e5a34
@@ -28,7 +28,7 @@ int CheckTransferSecondaryDoneAndFlag(u8 *), CheckTransferDoneAndFlag(u8 *), Get
 void RestoreTransferState(u8 *), ShowTransferSelectionPreview(u8 *, int, int, int),
     QueueTransferChannelItem(u8 *, int, u8 *, int), SelectTransferDialogSprites(u8 *, int),
     CancelPromptWindow(u8 *), SetTransferDialogText(u8 *, int, int),
-    ShowControlWithParams(u8 *, int, int, int, int),
+    StartDisplayFade(u8 *, int, int, int, int),
     SetTransferPanelCallback(u8 *, MemberCallbackRecord, int),
     ShowTransferSelectionDialog_021ea6ac(u8 *, u8 *);
 }
@@ -45,7 +45,7 @@ extern "C" void OpenTransferSelectionPanel(u8 *s) {
   (*(int *)(s + 0x25e4)) = 2;
   (*(int *)(s + 0x25ec)) = 2;
   (*(int *)(s + 0x28868)) = 48;
-  ShowControlWithParams(s + 0x287a0, 1, 16, 1, 0);
+  StartDisplayFade(s + 0x287a0, 1, 16, 1, 0);
   (*(MemberCallbackRecord *)(s + 0x28854)) = gNoCallback;
   (*(int *)(s + 0x28d14)) = 3;
   (*(int *)(s + 0x28d18)) = 25;

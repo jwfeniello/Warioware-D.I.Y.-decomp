@@ -2,6 +2,7 @@
 #define UpdateTouchSamples main_02005070_usa_UpdateTouchSamples
 #define CopyHalfwordQuad target_02004fdc
 #define GetTouchHistoryEntry target_02005950
+#define gLid target_021a2b3c
 #define TP_GetCalibratedPoint target_0209af24
 #define Abs_020a7c48 target_020a7c48
 #define GetTouchStateField10 target_0209ad28
@@ -32,7 +33,7 @@ struct Touch {
 };
 
 extern "C" {
-extern u8 target_021a2b3c[];
+extern u8 gLid[];
 extern Sample target_020b7500;
 int GetTouchStateField10(void);
 int WrapByteRange(int);
@@ -236,7 +237,7 @@ extern "C" void UpdateTouchSamples(Touch *t) {
                 break;
             }
         }
-        if (target_021a2b3c[4] != 0 || (target_021a2b3c[5] & 1) == 0) {
+        if (gLid[4] != 0 || (gLid[5] & 1) == 0) {
             for (int k = t->count - 1; k >= 0; --k)
                 CopyHalfwordQuad(GetTouchHistoryEntry(t, k), &target_020b7500);
         }

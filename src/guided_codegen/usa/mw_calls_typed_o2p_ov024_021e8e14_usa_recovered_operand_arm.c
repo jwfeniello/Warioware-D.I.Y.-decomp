@@ -10,6 +10,7 @@
 #define CheckFileExistsWhenIdle target_0200604c_a2
 #define LoadAndRegisterPaletteFile target_0200b288_a3
 #define LoadAndRegisterTextureFile target_0200b360_a3
+#define gSound target_020ca010
 #define InitCanvasSurface target_01ff82f0_a3
 #define FillCanvas target_01ff8398_a2
 #define QueueCanvasToVram target_01ff87cc_a3
@@ -149,7 +150,7 @@ extern s32 LoadAndRegisterPaletteFile(s32, s32, s32);
 extern s32 LoadAndRegisterTextureFile(s32, s32, s32);
 extern u32 * RegisterPaletteFromData(u32 *, struct Data_RegisterPaletteFromData_arg1 *, s32);
 extern u32 * RegisterTextureFromData(void *, struct Data_RegisterTextureFromData_arg1 *, s32);
-extern u8 target_020ca010[];
+extern u8 gSound[];
 extern u8 target_021a0b5c[];
 extern u8 target_021f04a8[];
 extern u8 target_021f04b0[];
@@ -302,6 +303,6 @@ void InitMicrogameSceneDisplay_021e8e14(struct Data_func_ov024_021e8e14_arg0 *ar
   arg0->field_4231c = (uint)puVar2;
   puVar2 = RegisterTextureFromData(arg0->padding_42328,(struct Data_RegisterTextureFromData_arg1 *)((u32)target_0222018c),0);
   arg0->field_42320 = (uint)puVar2;
-  CheckFileExistsWhenIdle((struct Data_CheckFileExistsWhenIdle_arg0 *)((u32)target_020ca010),0x38);
+  CheckFileExistsWhenIdle((struct Data_CheckFileExistsWhenIdle_arg0 *)((u32)gSound),0x38);
   return;
 }

@@ -7,7 +7,7 @@
 #define gSubBg1 target_021a0b34
 #define SetSpriteAnimParams target_020118bc
 #define SetControlVisibility target_0200ea20
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define PlaySoundIfEnabled target_02005b84
 /* NAMES END */
 
@@ -16,7 +16,7 @@ extern "C" {
 extern unsigned short *gPlayHighScores;
 extern u8 gMainBg1[], gSubBg1[];
 void SetSpriteAnimParams(u8 *, int, int, int), SetControlVisibility(u8 *, int),
-    SetSpriteAnimationIndex(u8 *, short), AttachChildToVector_02010eb0(u8 *, u8 *),
+    SetSpriteAnimationIndex(u8 *, short), AddDisplayChild(u8 *, u8 *),
     CopyTilemapRectangle(u8 *, int, int, int, int, u8 *, int, int),
     PlaySoundIfEnabled(u8 *, int);
 }
@@ -34,7 +34,7 @@ extern "C" void SetUpSceneDigits(u8 *scene) {
   SetSpriteAnimationIndex(scene + 0x440d4, (short)(22 + number / 10 % 10));
   SetSpriteAnimationIndex(scene + 0x44244, (short)(22 + number / 1 % 10));
   for (int i = 0; i < 3; i++)
-    AttachChildToVector_02010eb0(scene + 0x2704, scene + 0x43e9c + i * 0x170);
+    AddDisplayChild(scene + 0x2704, scene + 0x43e9c + i * 0x170);
   CopyTilemapRectangle(gMainBg1, 0, 0, 64, 24, scene + 0x42894, 0, 0);
   CopyTilemapRectangle(gSubBg1, 0, 0, 64, 24, scene + 0x428a8, 0, 0);
   PlaySoundIfEnabled(scene + 0x411c8, 0x1f3);

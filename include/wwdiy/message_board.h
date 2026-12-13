@@ -10,7 +10,7 @@
  * title and up to four posts on the top screen. Which threads are there,
  * and in what order, comes from the save (gBoardThreadOrder and
  * gBoardThreadStates below); CollectUnlockedItems runs when the screen
- * starts (InitSceneAndStart), probably adding the threads of the day.
+ * starts (StartMessageBoard), probably adding the threads of the day.
  *
  * Only fields that matched code uses are named; the gaps are padding named
  * after their start offset. MESSAGE_BOARD_FIELD checks each named field's
@@ -114,7 +114,7 @@ enum BoardRowColumn {
 #define BOARD_SOUND_STOP_DROP 8
 #define BOARD_MUSIC 0x13A              /* on base.sounds[1] */
 
-/* ---- Steps (MessageBoard.sequence, UpdateMenuListScrollAnimation) -------- */
+/* ---- Steps (MessageBoard.sequence, RunMessageBoardSequence) -------- */
 enum BoardStep {
     /* The start screen (startList) is shown; one thread title is drawn a
      * frame, and after 0x78000 ticks (20.12) the next step starts. */
@@ -127,7 +127,7 @@ enum BoardStep {
      * ticks) the thread opens and the controls are unlocked. */
     BOARD_STEP_SCROLL_TO_NEW = 2,
     BOARD_STEP_IDLE = 3,           /* the thread window slides in */
-    /* A row was touched (HandleSceneTouchInput_ov009): the window slides out, the
+    /* A row was touched (SelectTouchedThread): the window slides out, the
      * new thread is drawn, and it slides in again (BOARD_STEP_IDLE). */
     BOARD_STEP_CHANGE_THREAD = 4
 };
@@ -166,7 +166,7 @@ enum BoardHandler {
 /* The arrows and the bar track set MenuSprite.leave (wwdiy/menu_ui.h)
  * together with `release`. */
 
-/* A step sequence (ClearFiveWords, AdvanceSequenceCounter), as
+/* A step sequence (ClearSequenceCounter, AdvanceSequenceCounter), as
  * TitleSequence in wwdiy/title_screen.h: each frame the requested step,
  * if any, becomes the step with its frames and time reset; otherwise
  * frames counts up and time adds the frame time. */
@@ -227,10 +227,10 @@ typedef struct MessageBoard {
     /* 0x24D8 Browser1.NCER and Browser1.NANR: the thread window's sprites. */
     SceneSpriteSet detailSpriteFiles;
     /* 0x24E8 per thread id: its title image has been drawn
-     * (DrawTaggedEntryLabel). */
+     * (DrawThreadTitle). */
     unsigned char titleDrawn[BOARD_THREADS];
     /* 0x2568 per thread id: the title drawn into a 20 x 2-tile image,
-     * copied to the row's title sprite by RefreshMenuListEntrySprites. */
+     * copied to the row's title sprite by RefreshThreadRows. */
     CanvasSurface titleImages[BOARD_THREADS];
     int titleIcons[BOARD_THREADS]; /* 0x3968 per thread id: the title tag, 0-6 */
     /* 0x3B68 per thread id: the "new" mark is shown. Set when the title is
@@ -251,7 +251,7 @@ typedef struct MessageBoard {
             MenuSprite rowIcons[BOARD_ROW_SPRITES];    /* 0x7888 x 50: titleIcons[thread] */
             MenuSprite rowNewMarks[BOARD_ROW_SPRITES]; /* 0x9548 x 22: threadNew[thread] */
             /* 0xB208 x 122, touch areas; id BOARD_ROW_BUTTON_ID + i, press
-             * HandleSceneTouchInput_ov009. */
+             * SelectTouchedThread. */
             MenuSprite rowButtons[BOARD_ROW_SPRITES];
         };
     };
@@ -311,7 +311,7 @@ typedef struct MessageBoard {
     /* 0x112B4 set while the held thumb rests (the drag sound is stopped). */
     unsigned char dragResting;
     unsigned char pad112B5[3];
-    /* 0x112B8 the scene's virtual base (ConstructResourceHandle builds it,
+    /* 0x112B8 the scene's virtual base (ConstructTask builds it,
      * the constructors store its vtable). The code finds it through the
      * offset in vtable[-3] and passes its field +0x1C
      * (BOARD_VIRTUAL_BASE_TIME, probably the frame time) on. */
@@ -378,7 +378,7 @@ MESSAGE_BOARD_FIELD(MessageBoard, virtualBaseVtable, 0x112B8);
 MESSAGE_BOARD_CHECK(sizeof(MessageBoard) == 0x112DC);
 
 /* startSprites[1].image + 0x10: BOARD_STEP_CLOSE_START writes a shrinking
- * value there before SetWidgetSpritePriority (probably the sprite's
+ * value there before UpdateSpriteImageMatrix (probably the sprite's
  * scale; 0x155 per remaining 20.12 tick unit). */
 #define BOARD_START_SPRITE_SCALE 0x10
 #define BOARD_START_SCALE_STEP 0x155

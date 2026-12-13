@@ -1,60 +1,45 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetUniqueEntry main_02024db4_usa_SetUniqueEntry
-#define AreEntriesEquivalent target_02024aec
-#define MemClearWrapper target_02020b8c
-#define GetNetworkStatusFlags target_020249b4
+#define SetFriendAt main_02024db4_usa_SetUniqueEntry
+#define IsSameFriend target_02024aec
 #define ResetWorkerEntry target_02024eac
+#define TransferAssertFailed target_02020b8c
+#define GetNetworkStatusFlags target_020249b4
 #define MemCopyAsm target_020956d8
-#define MI_CpuFill8 target_0209561c
 /* NAMES END */
-struct Entry {
-  unsigned data[3];
-};
-struct Book {
-  unsigned char initialized, pad, changed, dirty;
-  char unknown[116];
-  void *context;
-  Entry *entries;
-  unsigned *map;
-  int gap[2];
-  int count;
-  Entry *self;
-  Entry *alternate;
-  Entry *backup;
-  unsigned idLow, idHigh;
-  unsigned char fresh;
-};
+#include "wwdiy/transfer_worker.h"
+
+/* Results as in FindOrInsertEntry: 0 done, 1 the list cannot change,
+ * 2 invalid record, 5 the player's own record. */
 extern "C" {
-void MemClearWrapper(int);
-int target_022457a4(Entry *, Entry *);
-unsigned long long target_0224560c(Entry *);
-int target_02245634(void *, Entry *);
-int target_02218f98();
-int GetNetworkStatusFlags(Entry *);
-int AreEntriesEquivalent(void *, Entry *, Entry *);
-void ResetWorkerEntry(Book *, unsigned),
-    MemCopyAsm(void *, void *, unsigned),
-    MI_CpuFill8(void *, int, unsigned);
+void TransferAssertFailed(int);
+int target_02218f98();             /* probably DWC_CanChangeFriendList */
+int GetNetworkStatusFlags(TransferFriend *);
+int IsSameFriend(TransferUserData *, TransferFriend *, TransferFriend *);
+void ResetWorkerEntry(TransferWorker *, unsigned), MemCopyAsm(void *, void *, unsigned);
 }
 
-extern "C" int SetUniqueEntry(Book *s, Entry *entry,
-                                                int index) {
-  if (index < 0 || index >= s->count)
-    MemClearWrapper(6368);
+/* Writes a friend record into entry `index` of the friend list, clearing
+ * every other entry for the same player first (ResetWorkerEntry), and
+ * raises the notice. Refused like FindOrInsertEntry. */
+/* friendCount is compared as a signed int; unsigned compares compile
+ * differently. */
+extern "C" int SetFriendAt(TransferWorker *worker, TransferFriend *entry, int index) {
+  if (index < 0 || index >= (int)worker->friendCount)
+    TransferAssertFailed(6368);
   if (!target_02218f98())
     return 1;
   if (!GetNetworkStatusFlags(entry))
     return 2;
-  if (AreEntriesEquivalent(s->context, s->self, entry))
+  if (IsSameFriend(worker->userData, worker->selfFriend, entry))
     return 5;
-  for (unsigned i = 0; i < (unsigned)s->count; ++i)
+  for (unsigned i = 0; i < (unsigned)worker->friendCount; ++i)
     if (i != (unsigned)index &&
-        AreEntriesEquivalent(s->context, &s->entries[i], entry))
-      ResetWorkerEntry(s, i);
-  if (index >= 0 && index < s->count) {
-    MemCopyAsm(entry, &s->entries[index], 12);
-    s->changed = 1;
-    s->dirty = 1;
+        IsSameFriend(worker->userData, &worker->friends[i], entry))
+      ResetWorkerEntry(worker, i);
+  if (index >= 0 && index < (int)worker->friendCount) {
+    MemCopyAsm(entry, &worker->friends[index], sizeof(TransferFriend));
+    worker->notice = 1;
+    worker->noticeChanged = 1;
     return 0;
   }
   return 2;

@@ -3,7 +3,7 @@
 #define RestoreFrameEditorPanel_021fd548 ov017_021fd548_usa_typed
 #define SetControlVisibility target_0200ea20
 #define GetMessageString target_0200c3cc
-#define SetModeIfChanged target_020176c4
+#define SetHelpText target_020176c4
 #define ShowFramePromptText_021fdbf4 target_021fdbf4
 #define LoadGraphicsHelpScreen_Restore target_021fe24c
 #define SetFrameEditorAnimation target_021fefd0
@@ -15,7 +15,7 @@ typedef unsigned int u32;
 
 extern signed char * GetMessageString();
 extern void SetControlVisibility();
-extern void SetModeIfChanged();
+extern void SetHelpText();
 extern void ShowFramePromptText_021fdbf4();
 extern void LoadGraphicsHelpScreen_Restore();
 extern void SetFrameEditorAnimation();
@@ -54,5 +54,5 @@ void RestoreFrameEditorPanel_021fd548(GraphicsObjectMenu *menu)
   SetControlVisibility(&menu->listC3B8, 0);
   SetControlVisibility(&menu->sizeIconList, 0);
   message = GetMessageString(MESSAGE_BANK_ADDRESS, 0x110006);
-  SetModeIfChanged(menu->helpText, message);
+  SetHelpText(menu->helpText, message);
 }

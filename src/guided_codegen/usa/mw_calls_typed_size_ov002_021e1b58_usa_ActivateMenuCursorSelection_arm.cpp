@@ -2,7 +2,7 @@
 #define ActivateMenuCursorSelection ov002_021e1b58_usa_ActivateMenuCursorSelection
 #define HasPendingNotice target_021e7700
 #define gNoCallback target_020bfc00
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define SetControlVisibility target_0200ea20
 #define PlaySoundEffect target_02005ba4
 #define ShowMenuNotificationAndSetPos target_021e1cac
@@ -18,7 +18,7 @@ struct MessageWindowFlags {
 };
 extern "C" {
 extern MemberCallbackRecord gNoCallback, gShopSteps[];
-void SetAnimationActive(void *, int), SetControlVisibility(void *, int),
+void SetMotionReverse(void *, int), SetControlVisibility(void *, int),
     PlaySoundEffect(void *, int), ShowMenuNotificationAndSetPos(ShopScene *, u8 *),
     StartMaskTransition(void *, int, int, int);
 int HasPendingNotice(ShopScene *);
@@ -34,7 +34,7 @@ extern "C" void ActivateMenuCursorSelection(ShopScene *scene,
                                                                u8 *widget) {
   if (((MessageWindowFlags *)(scene->base.messageWindow + 0xcc))->selected) {
     *(MemberCallbackRecord *)(widget + 92) = gNoCallback; /* step */
-    SetAnimationActive(&scene->list275C, 0);
+    SetMotionReverse(&scene->list275C, 0);
     SetControlVisibility(&scene->sprites17900[1], 0);
     PlaySoundEffect(scene->base.sounds[0], 25);
     if (HasPendingNotice(scene))

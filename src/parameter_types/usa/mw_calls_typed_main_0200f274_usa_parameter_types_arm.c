@@ -1,24 +1,22 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RestartControlAnimation main_0200f274_usa_parameter_types
-#define StartWidgetMotionDefault target_0200d75c
-#define UpdateAnimationTimer target_0200d814
+#define StartMotionDelay main_0200f274_usa_parameter_types
+#define PushShownMotionKeyframe target_0200d75c
+#define ClearMotion target_0200d814
 /* NAMES END */
-typedef unsigned int u32;
-typedef unsigned char u8;
+#include "wwdiy/display.h"
+#include "wwdiy/widget.h"
 
-typedef unsigned short ushort;
-typedef int bool;
-typedef unsigned int undefined4;
-extern void StartWidgetMotionDefault();
-extern void UpdateAnimationTimer();
+extern void PushShownMotionKeyframe(WidgetMotion *motion, unsigned short time, short animation,
+                                     short x, short y, unsigned char curve);
+extern void ClearMotion(WidgetMotion *motion);
 
-void RestartControlAnimation(int param_1,u8 param_2,undefined4 param_3,undefined4 param_4)
-
+/* Replaces the object's motion with one that stands still for `frames`
+ * frames: probably a timer, its end running the `done` callback. The last
+ * two arguments are not used. */
+void StartMotionDelay(DisplayObject *object, unsigned char frames, int unused2, int unused3)
 {
-  UpdateAnimationTimer((void *)(param_1 + 0x24));
-  StartWidgetMotionDefault((void *)(param_1 + 0x24),0,-1,0,0,'\0');
-  StartWidgetMotionDefault((void *)(param_1 + 0x24),(ushort)param_2,-1,0,0,'\0');
-  return;
+  ClearMotion(WIDGET_MOTION(object));
+  PushShownMotionKeyframe(WIDGET_MOTION(object), 0, -1, 0, 0, MOTION_CURVE_HOLD);
+  PushShownMotionKeyframe(WIDGET_MOTION(object), frames, -1, 0, 0, MOTION_CURVE_HOLD);
 }
-

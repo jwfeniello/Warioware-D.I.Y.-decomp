@@ -6,7 +6,7 @@
 #define gSaveManager target_021a2d24
 #define gSaveManagerHigh target_021cad24
 #define AdvanceSequenceCounter target_02001c50
-#define SetWidgetSpritePriority target_0200a90c
+#define UpdateSpriteImageMatrix target_0200a90c
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define InterpolateQuadratic target_0200c4e8
 #define StartInterpolationReversed target_0200c558
@@ -25,7 +25,7 @@ extern SaveManagerHigh gSaveManagerHigh;
 void AdvanceSequenceCounter(void *, int);
 void DrawThreadTitle(MessageBoard *, int);
 void SetControlVisibility(void *, int);
-void SetWidgetSpritePriority(void *);
+void UpdateSpriteImageMatrix(void *);
 void MoveWidgetToAbsolutePositionAlt(void *, int, int, int, int);
 int InterpolateQuadratic(int, int, int, int, int);
 int StartInterpolationReversed(int, int, int, int, int);
@@ -65,7 +65,7 @@ extern "C" void RunMessageBoardSequence(MessageBoard *board) {
       scale = 1;
     }
     *(s32 *)(board->startSprites[1].image + BOARD_START_SPRITE_SCALE) = scale;
-    SetWidgetSpritePriority(board->startSprites[1].image);
+    UpdateSpriteImageMatrix(board->startSprites[1].image);
     if (board->sequence.time > BOARD_CLOSE_START_TIME) {
       SetControlVisibility(&board->startList, 0);
       gScreens[SCREEN_MAIN].layers = BOARD_LAYERS_LIST;

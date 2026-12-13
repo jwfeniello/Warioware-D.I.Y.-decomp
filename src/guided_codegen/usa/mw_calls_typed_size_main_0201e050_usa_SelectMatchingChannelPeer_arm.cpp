@@ -1,64 +1,64 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SelectMatchingChannelPeer main_0201e050_usa_SelectMatchingChannelPeer
-#define QueueChannelTransition target_0201e300
+#define ConnectToChosenParent main_0201e050_usa_SelectMatchingChannelPeer
+#define QueueMpStates target_0201e300
 #define DisableIrq target_02094b6c
 #define SetIrqDisableBit target_02094b80
-#define MemCopyWrapper target_0201856c
-#define RequestChannelState target_0201ef74
+#define MpAssertFailed target_0201856c
+#define RaiseMpError target_0201ef74
 #define memcmp target_020a8d1c
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/multiplayer.h"
 extern "C" {
 unsigned DisableIrq();
 void SetIrqDisableBit(unsigned);
-void MemCopyWrapper(int), RequestChannelState(u8 *, int);
-int QueueChannelTransition(u8 *, int),
+void MpAssertFailed(int), RaiseMpError(MpMgr *, int);
+int QueueMpStates(MpMgr *, int),
     memcmp(const void *, const void *, unsigned);
 }
-struct Peer {
-  u8 header[4], address[6], pad[62];
-  unsigned short id;
-  u8 rest[118];
-  unsigned short active, padEnd;
-};
+/* Disables interrupts for its lifetime. */
 struct InterruptGuard {
   unsigned prior;
   InterruptGuard() : prior(DisableIrq()) {}
   ~InterruptGuard() { SetIrqDisableBit(prior); }
 };
 
-extern "C" int SelectMatchingChannelPeer(u8 *s) {
-  if (!*(unsigned short *)(s + 0x2374))
-    MemCopyWrapper(0x16e1);
-  if (*(int *)(s + 0x2378) == 4 && *(unsigned short *)(s + 0x2374)) {
+/* Connects to the chosen parent while scanning: the parent must still be
+ * among the found parents (same BSSID and TGID), else the session gets
+ * MP_ERROR_PARENT_LOST and 0 is returned. On success the reconnect state
+ * is cleared and the steps to IDLE and on to MP_STATE_CHILD_MP are
+ * queued; returns 1. A chosen parent must be set (assertion). */
+extern "C" int ConnectToChosenParent(MpMgr *session) {
+  if (!session->chosenParent.timer)
+    MpAssertFailed(0x16e1);
+  if (session->state == MP_STATE_SCANNING && session->chosenParent.timer) {
     {
       InterruptGuard irq;
-      Peer *selected = (Peer *)(s + 0x22b4);
+      MpFoundParent *chosen = &session->chosenParent;
       int found;
       int i;
-      Peer *peer;
+      MpFoundParent *parent;
       int count;
       found = 0;
-      count = s[0x25];
+      count = session->foundParentSlots;
       for (i = 0; i < count; ++i) {
-        peer = ((Peer *)(s + 0x1c94)) + i;
-        if (peer->active &&
-            !memcmp(peer->address, selected->address, 6) &&
-            peer->id == selected->id) {
+        parent = &session->foundParents[i];
+        if (parent->timer &&
+            !memcmp(parent->bssid, chosen->bssid, 6) &&
+            parent->tgid == chosen->tgid) {
           found = 1;
           break;
         }
       }
       if (!found) {
-        RequestChannelState(s, 3);
+        RaiseMpError(session, MP_ERROR_PARENT_LOST);
         return 0;
       }
     }
-    s[0x1c90] = 0;
-    s[0x1c91] = 0;
-    s[0x1c92] = 0;
-    QueueChannelTransition(s, 3);
-    QueueChannelTransition(s, 6);
+    session->reconnecting = 0;
+    session->reconnectRequested = 0;
+    session->field1C92 = 0;
+    QueueMpStates(session, MP_STATE_IDLE);
+    QueueMpStates(session, MP_STATE_CHILD_MP);
     return 1;
   }
   return 0;

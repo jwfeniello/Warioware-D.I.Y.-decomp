@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RefreshWinGroupToolbar ov019_021fccf0_usa_field_method_members_raw
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define IsEditorRuleSet target_02030ad8
 #define IsWinConditionsLocked target_02206698
 #define IsNewRuleLocked target_022063dc
@@ -21,7 +21,7 @@ extern "C" s32 IsEditorRuleSet(s32 game, s32 group);
 extern "C" s32 IsNewRuleLocked(MicrogameEditor *);
 extern "C" s32 IsWinConditionsLocked(MicrogameEditor *);
 extern "C" s32 gSaveWriteRecord;  /* CurrentGame: the game being edited */
-extern "C" void SetAnimationActive(EditorControl *, s32);
+extern "C" void SetMotionReverse(EditorControl *, s32);
 extern "C" void MoveControlToControl(EditorControl *, EditorControl *);
 extern "C" void SetEntryAnimation(EditorControl *, s32, s32);
 
@@ -70,12 +70,12 @@ extern "C" void RefreshWinGroupToolbar(MicrogameEditor *editor)
     game = g;
     unused = IsEditorRuleSet(game, editor->rule) == 0;
     used = unused == 0;
-    SetAnimationActive(&editor->TOOLBAR(3), used);
-    SetAnimationActive(&editor->TOOLBAR(6), used && IsWinConditionsLocked(editor) == 0);
-    SetAnimationActive(&editor->TOOLBAR(7), 0);
-    SetAnimationActive(&editor->TOOLBAR(8), unused && IsWinConditionsLocked(editor) == 0);
-    SetAnimationActive(&editor->TOOLBAR(9), 0);
-    SetAnimationActive(&editor->TOOLBAR(19), used && IsWinConditionsLocked(editor) == 0);
+    SetMotionReverse(&editor->TOOLBAR(3), used);
+    SetMotionReverse(&editor->TOOLBAR(6), used && IsWinConditionsLocked(editor) == 0);
+    SetMotionReverse(&editor->TOOLBAR(7), 0);
+    SetMotionReverse(&editor->TOOLBAR(8), unused && IsWinConditionsLocked(editor) == 0);
+    SetMotionReverse(&editor->TOOLBAR(9), 0);
+    SetMotionReverse(&editor->TOOLBAR(19), used && IsWinConditionsLocked(editor) == 0);
 
     canMoveEarlier = 0;
     if (editor->rule >= 1 &&
@@ -92,28 +92,28 @@ extern "C" void RefreshWinGroupToolbar(MicrogameEditor *editor)
         IsEditorRuleSet(game, editor->rule + 1) == 0) {
         canDuplicate = 1;
     }
-    SetAnimationActive(&editor->TOOLBAR(20), IsNewRuleLocked(editor) == 0 && canMoveEarlier);
-    SetAnimationActive(&editor->TOOLBAR(21), IsNewRuleLocked(editor) == 0 && canMoveLater);
-    SetAnimationActive(&editor->TOOLBAR(22), IsNewRuleLocked(editor) == 0 && canDuplicate);
+    SetMotionReverse(&editor->TOOLBAR(20), IsNewRuleLocked(editor) == 0 && canMoveEarlier);
+    SetMotionReverse(&editor->TOOLBAR(21), IsNewRuleLocked(editor) == 0 && canMoveLater);
+    SetMotionReverse(&editor->TOOLBAR(22), IsNewRuleLocked(editor) == 0 && canDuplicate);
     SetEntryAnimation(&editor->TOOLBAR(19), 0, 0);
 
     if (IsWinConditionsLocked(editor) != 0) {
-        SetAnimationActive(&editor->TOOLBAR(3), 0);
+        SetMotionReverse(&editor->TOOLBAR(3), 0);
         if (IsEditorRuleSet(g, editor->rule) == 0) {
             ((Object_0200ea20 *)&editor->GROUP_CURSOR)->method_0200ea20(0);
             for (i = 0; i < WIN_GROUPS; i++) {
                 if (IsEditorRuleSet(g, i) != 0) {
                     editor->rule = i;
-                    SetAnimationActive(&editor->TOOLBAR(7), 1);
+                    SetMotionReverse(&editor->TOOLBAR(7), 1);
                     ((Object_0200ea20 *)&editor->GROUP_CURSOR)->method_0200ea20(1);
                     MoveControlToControl(&editor->GROUP_CURSOR, &editor->ruleButtons[editor->rule]);
-                    SetAnimationActive(&editor->TOOLBAR(3), 1);
+                    SetMotionReverse(&editor->TOOLBAR(3), 1);
                     break;
                 }
             }
         } else {
-            SetAnimationActive(&editor->TOOLBAR(7), 1);
-            SetAnimationActive(&editor->TOOLBAR(3), 1);
+            SetMotionReverse(&editor->TOOLBAR(7), 1);
+            SetMotionReverse(&editor->TOOLBAR(3), 1);
         }
     }
     SetEntryAnimation(&editor->GROUP_CURSOR, 0, 0);

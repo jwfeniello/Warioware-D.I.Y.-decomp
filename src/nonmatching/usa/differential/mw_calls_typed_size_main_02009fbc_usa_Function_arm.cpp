@@ -5,8 +5,10 @@
 #define NNS_G2dMakeCellToOams target_02089b5c
 #define NNS_G2dEntryOamManExOam target_020892c4
 #define gOamManagers target_021a0ba8
-#define GetResourceSize target_02009ee8
+#define gOamEntryCounts target_021a2708
+#define GetSpriteImageCell target_02009ee8
 #define NNS_G2dEntryOamManagerAffine target_02088d2c
+#define gOamSystem target_021a0b70
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -21,16 +23,16 @@ typedef unsigned int u32;
 #define U16(p, o) (*(u16 *)((u8 *)(p) + (o)))
 #define S16(p, o) (*(s16 *)((u8 *)(p) + (o)))
 
-extern "C" int GetResourceSize(u8 *);
+extern "C" int GetSpriteImageCell(u8 *);
 extern "C" void MTX_ScaleApply22(s32 *, void *, int, int);
 extern "C" int _s32_div_f(int, int);
 extern "C" int NNS_G2dEntryOamManagerAffine(void *, void *);
 extern "C" int NNS_G2dMakeCellToOams(u32 *, int, int, void *, s32 *, int, int);
 extern "C" void NNS_G2dEntryOamManExOam(void *, u32 *, int);
 extern "C" s16 FX_SinCosTable_[];
-extern "C" u8 target_021a0b70[];
+extern "C" u8 gOamSystem[];
 extern "C" u8 gOamManagers[];
-extern "C" s32 target_021a2708[];
+extern "C" s32 gOamEntryCounts[];
 
 inline void adjust1(u8 *self, u32 *e) {
   u32 w = e[1];
@@ -67,7 +69,7 @@ extern "C" void main_02009fbc_usa_Function(u8 *self, int flags, int yoff) {
   int sb = flags & 0x10;
   int o4 = (sb == 0) * 0x1c;
   int o7 = (sb == 0) * 0x30;
-  int r5 = GetResourceSize(self);
+  int r5 = GetSpriteImageCell(self);
   int r6 = 0;
   if (I32(self, 0x1c) != 0) {
     pos[0] = I32(self, 4) + (S16(self, 0x68) << 12);
@@ -100,7 +102,7 @@ extern "C" void main_02009fbc_usa_Function(u8 *self, int flags, int yoff) {
       return;
     if (pos[1] <= -0x20000 || pos[1] >= 0xe0000)
       return;
-    int r = NNS_G2dEntryOamManagerAffine(target_021a0b70 + o4, self + 0x8c);
+    int r = NNS_G2dEntryOamManagerAffine(gOamSystem + o4, self + 0x8c);
     int n = NNS_G2dMakeCellToOams(buf, 0x80, r5, self + 0x7c, pos, r, (self[0x17] >> 1) & 1);
     for (int k = n - 1; k >= 0; k--) {
       u32 *e = buf + k * 2;
@@ -108,7 +110,7 @@ extern "C" void main_02009fbc_usa_Function(u8 *self, int flags, int yoff) {
       e[0] = adjust0(self, e);
       NNS_G2dEntryOamManExOam(gOamManagers + o7, e, self[0x16]);
     }
-    target_021a2708[sb == 0] += n;
+    gOamEntryCounts[sb == 0] += n;
   } else {
     if (pos[0] <= -0x80000 || pos[0] >= 0x180000)
       return;
@@ -125,6 +127,6 @@ extern "C" void main_02009fbc_usa_Function(u8 *self, int flags, int yoff) {
       e[0] = (w & ~0x3ffu) | (yy & 0xff);
       NNS_G2dEntryOamManExOam(gOamManagers + o7, e, self[0x16]);
     }
-    target_021a2708[sb == 0] += n;
+    gOamEntryCounts[sb == 0] += n;
   }
 }

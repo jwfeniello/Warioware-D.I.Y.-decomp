@@ -1,14 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressObjectSizeBack ov017_021fc6c0_usa_ActivateGraphicsSelectionPanel
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define gSaveManagerHigh target_021cad24
 #define gGraphicsMenuObject target_021a2c64
 #define gNoCallback target_020bfc00
 #define ResetKeyboardResult target_0203b330
 #define SetKeyboardText target_0203b350
 #define ActivateButtonAndPlaySound target_02037bd4
-#define RestartControlAnimation target_0200f274
-#define SetAnimationCallback target_0200ee5c
+#define StartMotionDelay target_0200f274
+#define PlayMotionWithCallback target_0200ee5c
 #define SetObjectNameLabelsActive target_021fefa4
 #define GetObjectName target_02030f94
 /* NAMES END */
@@ -22,9 +22,9 @@ extern int gGraphicsMenuObject; /* object chosen on the object screen */
 /* The object screen's callback table and the empty callback. */
 extern MemberCallbackRecord target_02205524[], gNoCallback;
 void ResetKeyboardResult(GraphicsTextEditor *), SetKeyboardText(GraphicsTextEditor *, u8 *),
-    SetAnimationActive(GraphicsWidget *, int),
+    SetMotionReverse(GraphicsWidget *, int),
     ActivateButtonAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int),
-    RestartControlAnimation(void *, int), SetAnimationCallback(void *, int, MemberCallbackRecord),
+    StartMotionDelay(void *, int), PlayMotionWithCallback(void *, int, MemberCallbackRecord),
     SetObjectNameLabelsActive(GraphicsObjectMenu *, int);
 /* Returns the object's name (and terminates it). */
 u8 *GetObjectName(u8 *, int);
@@ -42,15 +42,15 @@ extern "C" void PressObjectSizeBack(GraphicsObjectMenu *menu, GraphicsWidget *bu
   ActivateButtonAndPlaySound(menu, button, 0, 1, 0);
   ResetKeyboardResult(&menu->nameEditor);
   SetKeyboardText(&menu->nameEditor, GetObjectName(gSaveManagerHigh.game, gGraphicsMenuObject));
-  SetAnimationActive(&menu->nameEditor.buttons[1], 1);
-  RestartControlAnimation(&menu->vtable38, 8);
+  SetMotionReverse(&menu->nameEditor.buttons[1], 1);
+  StartMotionDelay(&menu->vtable38, 8);
   {
     MemberCallbackRecord p = {target_02205524[CALLBACK_SET_UP_NAME_EDITOR].functionAddress,
                               target_02205524[CALLBACK_SET_UP_NAME_EDITOR].encodedThisAdjustment - 112};
     *(MemberCallbackRecord *)&menu->animationEndCallback = p;
   }
   menu->controlFlags |= GRAPHICS_SCENE_BUSY;
-  SetAnimationActive(&menu->sizePickerWidgets[SIZE_PICKER_BACK], 0);
-  SetAnimationCallback(menu->controlC84, 0, gNoCallback);
+  SetMotionReverse(&menu->sizePickerWidgets[SIZE_PICKER_BACK], 0);
+  PlayMotionWithCallback(menu->controlC84, 0, gNoCallback);
   SetObjectNameLabelsActive(menu, 1);
 }

@@ -4,7 +4,7 @@
 #define DestructImageBuffer target_01ff81fc
 #define DestructTilemap target_02008c44
 #define DestructPaletteResource target_0200794c
-#define DestructWidgetList_02011b80 target_02011b80
+#define DestructDisplayContainerBase target_02011b80
 /* NAMES END */
 #include "wwdiy/menu_ui.h"
 typedef unsigned int u32;
@@ -38,7 +38,7 @@ struct CaseMethods {
     virtual int release(...);
 };
 extern "C" void DestructPaletteResource(...);
-extern "C" void DestructWidgetList_02011b80(...);
+extern "C" void DestructDisplayContainerBase(...);
 extern "C" u8 target_020c209c[];      /* the vtable of CCase */
 extern "C" void DestructImageBuffer(...);
 extern "C" void DestructTilemap(...);
@@ -56,6 +56,6 @@ extern "C" CreationCase *DestructCaseBase(CreationCase *box)
   DestructImageBuffer(&box->image110);
   DestructImageBuffer(&box->titleImage);
   DestructPaletteResource(&box->palette);
-  DestructWidgetList_02011b80(box);
+  DestructDisplayContainerBase(box);
   return box;
 }

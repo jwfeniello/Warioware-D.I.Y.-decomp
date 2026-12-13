@@ -1,33 +1,34 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GetEncodedRecordSize main_0201bebc_usa_GetEncodedRecordSize
-#define MemCopyWrapper target_0201856c
+#define MpAssertFailed target_0201856c
 /* NAMES END */
-typedef unsigned char u8;
-extern "C" void MemCopyWrapper(int);
+#include "wwdiy/multiplayer.h"
+extern "C" void MpAssertFailed(int line);
 
-extern "C" int GetEncodedRecordSize(void *,
-                                                      const u8 *record) {
+/* Bytes EncodeRecordBlock produces for a record of this kind: the kind
+ * byte plus the fields of the kind. */
+extern "C" int GetEncodedRecordSize(MpSRMgr *manager, const MpRecord *record) {
   unsigned size = 0;
   size += 1;
-  switch (*record) {
+  switch (record->kind) {
   case 1:
     size += 1;
     break;
   case 2:
     break;
-  case 3:
+  case MP_RECORD_PEER_STATE:
     size += 4;
     break;
-  case 4:
+  case MP_RECORD_OPEN:
     size += 5;
     break;
-  case 5:
+  case MP_RECORD_CLOSE:
     size += 4;
     break;
-  case 6:
+  case MP_RECORD_CLAIM:
     size += 4;
     break;
-  case 7:
+  case MP_RECORD_REJECT:
     size += 4;
     break;
   case 8:
@@ -40,7 +41,7 @@ extern "C" int GetEncodedRecordSize(void *,
     size += 9;
     break;
   default:
-    MemCopyWrapper(3464);
+    MpAssertFailed(3464);
     break;
   }
   return size;

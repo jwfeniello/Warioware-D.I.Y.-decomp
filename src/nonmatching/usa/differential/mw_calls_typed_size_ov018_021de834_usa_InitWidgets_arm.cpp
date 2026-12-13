@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitWidgets ov018_021de834_usa_InitWidgets
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define InitCanvasSurface target_01ff82f0
 #define LoadCanvasCharFileWithFormat target_01ff8540
 #define SetSpriteAnimParams target_020118bc
@@ -26,7 +26,7 @@ void LoadTwoResources(void *p);
 void InitCanvasSurface(void *p, int a, int b);
 void LoadCanvasCharFileWithFormat(void *p, void *s, int a, int b);
 void SetSpriteAnimParams(void *p, int a, int b, int c);
-void AttachChildToVector_02010eb0(void *p, void *q);
+void AddDisplayChild(void *p, void *q);
 void SetControlVisibility(void *p, int on);
 }
 
@@ -53,7 +53,7 @@ extern "C" void InitWidgets(u8 *self, int a1, int a2, int a3, u16 a5)
         SetSpriteAnimParams(obj, a1, a2, a3);
         FLD(self + i * 0x170, 0x5c6, s16) = v;
         (*(VFn *)(*(u8 **)obj + 0x38))(obj, target_02208ad8 + i * 64, self);
-        AttachChildToVector_02010eb0(self + 0x380, obj);
+        AddDisplayChild(self + 0x380, obj);
     }
     for (i = 1; i <= 6; i++) FLD(self + i * 0x170, 0x514, u8) = 6 - i;
     for (i = 10; i <= 17; i++) FLD(self + i * 0x170, 0x514, u8) = i - 10;
@@ -71,7 +71,7 @@ extern "C" void InitWidgets(u8 *self, int a1, int a2, int a3, u16 a5)
         SetSpriteAnimParams(obj, a1, a2, a3);
         FLD(self + i * 0x170, 0x401e, s16) = v;
         (*(VFn *)(*(u8 **)obj + 0x38))(obj, target_022094d8 + i * 64, self);
-        AttachChildToVector_02010eb0(self + 0x3dd8, obj);
+        AddDisplayChild(self + 0x3dd8, obj);
     }
     for (i = 1; i <= 8; i++) FLD(self + i * 0x170, 0x3f6c, u8) = i - 1;
     for (i = 14; i <= 27; i++) FLD(self + i * 0x170, 0x3f6c, u8) = i - 14;
@@ -80,7 +80,7 @@ extern "C" void InitWidgets(u8 *self, int a1, int a2, int a3, u16 a5)
         *p = (*p & ~0xc00) | 0xc00;
     }
     FLD(self, 0x7fa0, u8) &= ~1;
-    AttachChildToVector_02010eb0(self, self + 0x380);
-    AttachChildToVector_02010eb0(self, self + 0x3dd8);
+    AddDisplayChild(self, self + 0x380);
+    AddDisplayChild(self, self + 0x3dd8);
     SetControlVisibility(self, 0);
 }

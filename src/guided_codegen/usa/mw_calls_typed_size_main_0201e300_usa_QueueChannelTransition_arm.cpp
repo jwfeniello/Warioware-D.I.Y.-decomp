@@ -1,61 +1,72 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define QueueChannelTransition main_0201e300_usa_QueueChannelTransition
-#define AppendChannelEntry target_0201edc4
+#define QueueMpStates main_0201e300_usa_QueueChannelTransition
+#define AppendMpState target_0201edc4
 #define DisableIrq target_02094b6c
 #define SetIrqDisableBit target_02094b80
-#define GetLastChannelState target_0201e430
-#define UpdateChannelPendingFlag target_0201ebe0
-#define LookupChannelCallback target_0201d52c
+#define GetMpTargetState target_0201e430
+#define UpdateMpBusyFlag target_0201ebe0
+#define LookupMpStepHandler target_0201d52c
 /* NAMES END */
-typedef unsigned char u8;
-class Receiver;
-typedef void (Receiver::*Callback)();
-struct Transition {
-  int from, to, steps[15];
+#include "wwdiy/multiplayer.h"
+class CMpMgr;
+typedef void (CMpMgr::*StepHandler)();
+/* The route table at 020b781c, 0x44 bytes per entry: from-state,
+ * to-state, and up to 15 states to pass on the way, ended by
+ * MP_STATE_END. */
+struct Route {
+  int from, to, via[15];
 };
-struct Destination {
-  int to, padding[16];
+/* The same table seen from 020b7820 (the to-state of entry 0); reading
+ * the to-state through Route compiles differently. */
+struct RouteDestination {
+  int to, rest[16];
 };
+#define MP_ROUTES 6
 extern "C" {
 unsigned DisableIrq();
 void SetIrqDisableBit(unsigned);
-int GetLastChannelState(u8 *);
-void AppendChannelEntry(u8 *, int), UpdateChannelPendingFlag(u8 *);
-Callback LookupChannelCallback(int, int);
-extern Transition target_020b781c[];
-extern Destination target_020b7820[];
+int GetMpTargetState(MpMgr *);
+void AppendMpState(MpMgr *, int), UpdateMpBusyFlag(MpMgr *);
+StepHandler LookupMpStepHandler(int, int);
+extern Route target_020b781c[];
+extern RouteDestination target_020b7820[];
 }
+/* Disables interrupts for its lifetime. */
 struct InterruptGuard {
   unsigned prior;
   InterruptGuard() : prior(DisableIrq()) {}
   ~InterruptGuard() { SetIrqDisableBit(prior); }
 };
 
-extern "C" int QueueChannelTransition(u8 *s, int dest) {
+/* Queues the states that lead from the last queued state to `dest`:
+ * a route from the route table, or `dest` itself when a single step
+ * handler exists. Nothing is queued while the session has an error.
+ * Returns 1 when queued. */
+extern "C" int QueueMpStates(MpMgr *session, int dest) {
   InterruptGuard irq;
-  if (*(int *)(s + 0x23cc))
+  if (session->error)
     return 0;
-  int cur = GetLastChannelState(s);
+  int cur = GetMpTargetState(session);
   int found = 0;
-  for (unsigned i = 0; i < 6; ++i) {
-    Transition *t = &target_020b781c[i];
-    if (cur == t->from && dest == t->to) {
+  for (unsigned i = 0; i < MP_ROUTES; ++i) {
+    Route *route = &target_020b781c[i];
+    if (cur == route->from && dest == route->to) {
       for (int j = 0; j < 15; ++j) {
-        if (t->steps[j] == 11)
+        if (route->via[j] == MP_STATE_END)
           break;
-        AppendChannelEntry(s, t->steps[j]);
+        AppendMpState(session, route->via[j]);
       }
-      AppendChannelEntry(s, target_020b7820[i].to);
+      AppendMpState(session, target_020b7820[i].to);
       found = 1;
       break;
     }
   }
-  if (!found && LookupChannelCallback(cur, dest)) {
-    AppendChannelEntry(s, dest);
+  if (!found && LookupMpStepHandler(cur, dest)) {
+    AppendMpState(session, dest);
     found = 1;
   }
   if (!found)
     return 0;
-  UpdateChannelPendingFlag(s);
+  UpdateMpBusyFlag(session);
   return 1;
 }

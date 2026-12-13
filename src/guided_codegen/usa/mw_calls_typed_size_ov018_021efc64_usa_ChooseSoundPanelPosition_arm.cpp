@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ChooseSoundPanelPosition ov018_021efc64_usa_ChooseSoundPanelCallback
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define SetBgLayersVisibility_021f4430 target_021f4430
 #define ActivateButtonAndPlaySound target_02037bd4
 /* NAMES END */
@@ -12,7 +12,7 @@ extern u8 target_021a2b75; /* probably the track copy mode */
 extern u8 target_021a2b6b;
 extern int target_021a2be4; /* pattern to copy a track from, or -1 */
 void ActivateButtonAndPlaySound(ArrangementScene *, MusicWidget *, int, int, int),
-    ShowControlWithParams(u8 *, int, int, int, int),
+    StartDisplayFade(u8 *, int, int, int, int),
     SetBgLayersVisibility_021f4430(ArrangementScene *, int);
 }
 
@@ -36,9 +36,9 @@ void ActivateButtonAndPlaySound(ArrangementScene *, MusicWidget *, int, int, int
  * target_021a2b6b is set. */
 extern "C" void ChooseSoundPanelPosition(ArrangementScene *scene, MusicWidget *button) {
   ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
-  ShowControlWithParams(scene->listControl, 2, 16, 1, 1);
+  StartDisplayFade(scene->listControl, 2, 16, 1, 1);
   if (target_021a2b75) {
-    ShowControlWithParams(scene->listControl, 2, 16, 1, 1);
+    StartDisplayFade(scene->listControl, 2, 16, 1, 1);
     SET_LIST_CALLBACK(scene, 15);
     scene->listA834.flags &= ~0x80;
     SetBgLayersVisibility_021f4430(scene, 16);

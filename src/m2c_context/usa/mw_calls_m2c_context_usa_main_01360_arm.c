@@ -2,7 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GetTiledPixel4bpp main_0202ccb8_usa_context
 #define SetGroupAndFindUnused main_0202c4b0_usa_context
-#define GetTiledPixelAddress_0200811c target_0200811c
+#define Get4bppTiledPixelAddress target_0200811c
 #define FindUnusedGroupId target_020288c4
 /* NAMES END */
 typedef unsigned int u32;
@@ -10,14 +10,14 @@ typedef int s32;
 typedef unsigned char u8;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-extern s32 GetTiledPixelAddress_0200811c();
+extern s32 Get4bppTiledPixelAddress();
 extern s32 FindUnusedGroupId();
 
 u8 GetTiledPixel4bpp(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg1 & 1) {
-        return (u8) ((s32) *(u8 *) GetTiledPixelAddress_0200811c(arg0, arg1, arg2, arg3) >> 4);
+        return (u8) ((s32) *(u8 *) Get4bppTiledPixelAddress(arg0, arg1, arg2, arg3) >> 4);
     }
-    return *(u8 *) GetTiledPixelAddress_0200811c(arg0, arg1, arg2, arg3) & 0xF;
+    return *(u8 *) Get4bppTiledPixelAddress(arg0, arg1, arg2, arg3) & 0xF;
 }
 
 s32 SetGroupAndFindUnused(void *arg0, s32 arg1) {

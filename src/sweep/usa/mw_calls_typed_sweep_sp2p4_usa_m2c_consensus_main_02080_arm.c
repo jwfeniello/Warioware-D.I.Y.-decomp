@@ -4,7 +4,7 @@
 #define DeletingDestructSceneObjects main_0204d67c_usa_m2c_consensus_sweep_sp2p4_byte
 #define DestructWidget_02012898 target_02012898
 #define DestroyArray target_020b6020
-#define DestructWidgetList_02012908 target_02012908
+#define DestructDisplayContainer target_02012908
 #define DestroySceneObject target_02045da8
 #define DestructTextPanel target_02046c20
 #define DestroySoundHandle target_02005b70
@@ -22,7 +22,7 @@ typedef unsigned char u8;
 typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-M2C_UNK ** DestructWidgetList_02012908(M2C_UNK **);
+M2C_UNK ** DestructDisplayContainer(M2C_UNK **);
 M2C_UNK ** DestroySceneObject(M2C_UNK **);
 M2C_UNK ** DestructTextPanel(M2C_UNK **);
 extern M2C_UNK target_020c295c;
@@ -53,7 +53,7 @@ void * DestructSceneObjects(void *arg0) {
     DestructWidget_02012898(((void *)arg0) + 0xB714);
     DestructWidget_0203a420(((void *)arg0) + 0xB584);
     DestroyArray(((void *)arg0) + 0x25C4, 0x64, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x24EC);
+    DestructDisplayContainer(((void *)arg0) + 0x24EC);
     DestructTilemap(((void *)arg0) + 0x24D8);
     DestructSceneBase(arg0, &target_020c295c);
     return arg0;
@@ -72,7 +72,7 @@ void * DeletingDestructSceneObjects(void *arg0) {
     DestructWidget_02012898(((void *)arg0) + 0xB714);
     DestructWidget_0203a420(((void *)arg0) + 0xB584);
     DestroyArray(((void *)arg0) + 0x25C4, 0x64, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x24EC);
+    DestructDisplayContainer(((void *)arg0) + 0x24EC);
     DestructTilemap(((void *)arg0) + 0x24D8);
     DestructSceneBase(arg0, &target_020c295c);
     OperatorDelete_02002878(arg0);

@@ -1,5 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HandleNoteEditorResumeButton ov018_021e5824_usa_UpdateSceneControls
+#define gLid target_021a2b3c
+#define gSound target_020ca010
 #define SetMasterVolume target_0200620c
 #define SetControlVisibility target_0200ea20
 #define StartSoundStreamIfInactive target_020183a4
@@ -9,8 +11,8 @@
 #include "src/guided_codegen/usa/prompt_positions.h"
 #include "wwdiy/music_editor.h"
 extern "C" {
-extern u8 target_020ca010[];
-extern u8 target_021a2b3c[];
+extern u8 gSound[];
+extern u8 gLid[];
 extern MemberCallbackRecord target_02207820[];
 void SetMasterVolume(u8 *, int, int);
 void SetControlVisibility(void *, int);
@@ -46,8 +48,8 @@ extern "C" void HandleNoteEditorResumeButton(NoteEditor *editor,
   editor->overview[2].imageF4 = 1;
   if (editor->toolGroup.selected == NOTE_TOOL_MICROPHONE) {
     StartSoundStreamIfInactive(editor->micInput);
-    SetMasterVolume(target_020ca010, 50, 1);
-    target_021a2b3c[0x5] = (target_021a2b3c[0x5] | 32);
+    SetMasterVolume(gSound, 50, 1);
+    gLid[0x5] = (gLid[0x5] | 32);
   }
   editor->picker.demoPlaying = (editor->playState != 1 ? 1 : 0);
 }

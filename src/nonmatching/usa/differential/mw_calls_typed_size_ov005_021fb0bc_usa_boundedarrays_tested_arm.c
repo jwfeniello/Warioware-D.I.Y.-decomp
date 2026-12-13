@@ -6,7 +6,7 @@
 #define IsTransferEntryIdMismatched target_021fb094
 #define IsTransferIdleFlagClear target_0220286c
 #define PlaySoundEffect target_02005ba4
-#define SetWidgetSpritePriority target_0200a90c
+#define UpdateSpriteImageMatrix target_0200a90c
 #define ConfigureTransferSceneLayers target_021fa5b0
 #define StartTransferPromptAnimation target_02202800
 /* NAMES END */
@@ -24,7 +24,7 @@ extern u8 target_02203c80[];
 s32 IsTransferEntryIdMismatched(void *);
 s32 IsTransferIdleFlagClear(void *);
 void PlaySoundEffect(void *, s32);
-void SetWidgetSpritePriority(void *);
+void UpdateSpriteImageMatrix(void *);
 void SetSpriteAnimationIndex(void *, s16);
 void SetControlVisibility(void *, s32);
 void ConfigureTransferSceneLayers(void *, s32);
@@ -131,7 +131,7 @@ void ov005_021fb0bc_usa_boundedarrays_v0(void *arg0) {
     }
     M2C_FIELD(temp_r4, s32 *, 0xD4) = var_r0;
     M2C_FIELD(temp_r4, s32 *, 0xD8) = 0x1000;
-    SetWidgetSpritePriority(temp_r4 + 0xC8);
+    UpdateSpriteImageMatrix(temp_r4 + 0xC8);
     M2C_FIELD(arg0, s32 *, 0x260C) = -0x1E000;
     temp_r1 = M2C_FIELD(arg0, u8 *, 0x261D);
     if ((temp_r1 == 0) && ((s32) M2C_FIELD(temp_r7, s16 *, 0xA) >= 0)) {

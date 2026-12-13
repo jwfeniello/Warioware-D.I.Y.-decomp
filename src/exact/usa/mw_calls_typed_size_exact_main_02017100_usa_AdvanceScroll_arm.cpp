@@ -1,45 +1,54 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define AdvanceScroll main_02017100_usa_AdvanceScroll
-#define ResetScrollState target_02017330
+#define ScrollHelpText main_02017100_usa_AdvanceScroll
 #define gScreens target_020c94f4
+#define RestartHelpText target_02017330
 /* NAMES END */
+#include "wwdiy/scene.h"
+
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned char u8;
 
-extern "C" void ResetScrollState(u8 *self);
-extern "C" u8 gScreens[];
+extern "C" void RestartHelpText(SceneHelpText *help);
 
-#define REG(off) (*(s32 *)(gScreens + (off)))
+/* `scroll` wraps at the BG width (20.12). */
+#define HELP_SCROLL_MASK ((HELP_TEXT_WIDTH << 12) - 1)
+#define TARGET_ENGINES (GRAPHICS_MAIN_ENGINE | GRAPHICS_SUB_ENGINE)
+#define TARGET_KIND 0x0C   /* GRAPHICS_BG or GRAPHICS_OBJ */
+#define TARGET_BG_NUMBER 3
 
-extern "C" void AdvanceScroll(u8 *self, s32 steps) {
-    if (self[0x50] == 0 && self[0x51] != 0 && *(u32 *)(self + 0x44) != 0) {
-        *(u32 *)(self + 0x40) = *(u32 *)(self + 0x44);
-        ResetScrollState(self);
-        self[0x50] = 1;
+/* Scrolls a help text by `steps` times its speed and writes the scroll to
+ * its BG's x scroll in gScreens (BG targets only). First, when a pass has
+ * finished while `changed` is clear and a next text waits, the next text
+ * becomes the text, the line restarts (RestartHelpText) and `changed` is
+ * set. */
+extern "C" void ScrollHelpText(SceneHelpText *help, s32 steps) {
+    if (help->changed == 0 && help->finished != 0 && help->nextText != 0) {
+        help->text = help->nextText;
+        RestartHelpText(help);
+        help->changed = 1;
     }
-    s32 pos = (*(s32 *)(self + 0x30) + *(s32 *)(self + 0x3c) * steps) & 0x1fffff;
-    *(s32 *)(self + 0x30) = pos;
-    u32 flags = *(u32 *)self;
-    switch (flags & 0x30) {
-    case 0x10:
-        if ((flags & 0xc) != 4)
+    s32 scroll = (help->scroll + help->speed * steps) & HELP_SCROLL_MASK;
+    help->scroll = scroll;
+    u32 target = help->target;
+    switch (target & TARGET_ENGINES) {
+    case GRAPHICS_MAIN_ENGINE:
+        if ((target & TARGET_KIND) != GRAPHICS_BG)
             return;
-        switch (flags & 3) {
-        case 0: REG(0xb4) = *(s32 *)(self + 0x30) / 4096; break;
-        case 1: REG(0xbc) = *(s32 *)(self + 0x30) / 4096; break;
-        case 2: REG(0xc4) = *(s32 *)(self + 0x30) / 4096; break;
-        case 3: REG(0xcc) = *(s32 *)(self + 0x30) / 4096; break;
+        switch (target & TARGET_BG_NUMBER) {
+        case 0: gScreens[SCREEN_MAIN].bgScroll[0][0] = help->scroll / 4096; break;
+        case 1: gScreens[SCREEN_MAIN].bgScroll[1][0] = help->scroll / 4096; break;
+        case 2: gScreens[SCREEN_MAIN].bgScroll[2][0] = help->scroll / 4096; break;
+        case 3: gScreens[SCREEN_MAIN].bgScroll[3][0] = help->scroll / 4096; break;
         }
         break;
-    case 0x20:
-        if ((flags & 0xc) != 4)
+    case GRAPHICS_SUB_ENGINE:
+        if ((target & TARGET_KIND) != GRAPHICS_BG)
             return;
-        switch (flags & 3) {
-        case 0: REG(0x1dc) = *(s32 *)(self + 0x30) / 4096; break;
-        case 1: REG(0x1e4) = *(s32 *)(self + 0x30) / 4096; break;
-        case 2: REG(0x1ec) = *(s32 *)(self + 0x30) / 4096; break;
-        case 3: REG(0x1f4) = *(s32 *)(self + 0x30) / 4096; break;
+        switch (target & TARGET_BG_NUMBER) {
+        case 0: gScreens[SCREEN_SUB].bgScroll[0][0] = help->scroll / 4096; break;
+        case 1: gScreens[SCREEN_SUB].bgScroll[1][0] = help->scroll / 4096; break;
+        case 2: gScreens[SCREEN_SUB].bgScroll[2][0] = help->scroll / 4096; break;
+        case 3: gScreens[SCREEN_SUB].bgScroll[3][0] = help->scroll / 4096; break;
         }
         break;
     }

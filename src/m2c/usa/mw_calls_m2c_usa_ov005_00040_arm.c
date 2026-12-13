@@ -7,11 +7,12 @@
 #define OpenTransferDialog0 ov005_021e49ac_usa_m2c
 #define SetTransferPanelMode target_021e4b50
 #define ReturnToPreviousScene target_020022b0
-#define DrainChannelAndReset target_0201db08
+#define ShutDownMpSession target_0201db08
 #define CommitSaveWithWorkerSync target_0202c25c
 #define SetUpTransferModeControls target_021e3f78
 #define gSaveManager target_021a2d24
 #define gSaveManagerHigh target_021cad24
+#define gMpMgr target_021a2b34
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -20,16 +21,16 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
  ReturnToPreviousScene();
- DrainChannelAndReset();
+ ShutDownMpSession();
  CommitSaveWithWorkerSync();
  SetUpTransferModeControls();
  SetTransferPanelMode();
 extern M2C_UNK gSaveManager;
 extern M2C_UNK gSaveManagerHigh;
-extern void *target_021a2b34;
+extern void *gMpMgr;
 
 void ShutdownTransferChannelAndSave(void *arg0) {
-    DrainChannelAndReset(target_021a2b34);
+    ShutDownMpSession(gMpMgr);
     ReturnToPreviousScene(M2C_FIELD(arg0, s32 *, 0x10));
     if (M2C_FIELD(&gSaveManagerHigh, u8 *, 0xB08) == 0) {
         return;

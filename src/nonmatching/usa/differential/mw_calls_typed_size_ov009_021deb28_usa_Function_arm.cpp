@@ -2,7 +2,7 @@
 #define SetUpMessageBoard ov009_021deb28_usa_Function
 #define gMainBg1 target_021a0ae4
 #define gBgLayers target_021a0ad0
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define FillTilemapRange target_02008e20
 #define FillTileRect_02008ec0 target_02008ec0
 #define LoadScreenTilemap target_02009380
@@ -10,7 +10,7 @@
 #define gSubBg1 target_021a0b34
 #define gNoCallback target_020bfc00
 #define LoadCharacterGraphicsFile target_020088e0
-#define LoadSceneCharResource target_0200aff0
+#define LoadObjCharFile target_0200aff0
 #define SetSceneLayerParams target_02008ddc
 #define LoadAndRegisterPaletteFile target_0200b288
 #define LoadAndRegisterTextureFile target_0200b360
@@ -33,10 +33,10 @@
 #define ResetBackgroundLayers target_02009b20
 #define AttachSpriteWidgetToVector target_020114b0
 #define SizeMenuScrollBar target_021e0098
-#define GetBitmapPixel target_0200962c
+#define GetTilemapCellByIndex target_0200962c
 #define AdvanceSequenceCounter target_02001c50
-#define SetWidgetSpritePriority target_0200a90c
-#define ShowControlWithParams target_02012198
+#define UpdateSpriteImageMatrix target_0200a90c
+#define StartDisplayFade target_02012198
 #define PlaySoundOnce target_02005bbc
 /* NAMES END */
 typedef unsigned char u8;
@@ -101,7 +101,7 @@ void LoadTwoResources(const char *);
 int GetSpriteShapeSizeIndex(int);
 void LoadSceneResourceDefault(void *, const char *, int);
 void LoadCharacterGraphicsFile(int, const char *, int, int);
-void LoadSceneCharResource(int, const char *, int, int);
+void LoadObjCharFile(int, const char *, int, int);
 void ResetBackgroundLayers(void *);
 void SetSceneLayerParams(void *, int, int);
 void FillTilemapRange(void *, int);
@@ -110,16 +110,16 @@ u32 LoadAndRegisterPaletteFile(void *, const char *, int);
 u32 LoadAndRegisterTextureFile(void *, const char *, int);
 void LoadBgPaletteSlot(int, int);
 void AttachSpriteWidgetToVector(void *, void *, void *, int, void *, u32, u32, int);
-void AttachChildToVector_02010eb0(void *, void *);
+void AddDisplayChild(void *, void *);
 void SetControlVisibility(void *, int);
 void SizeMenuScrollBar(u8 *);
 void DrawThreadTitle(u8 *, int);
-int GetBitmapPixel(void *, int);
+int GetTilemapCellByIndex(void *, int);
 void FillTileRect_02008ec0(void *, int, int, int, int, int);
 void CopyTilemapRectangle(void *, int, int, int, int, void *, int, int);
 void AdvanceSequenceCounter(void *, int);
-void SetWidgetSpritePriority(void *);
-void ShowControlWithParams(void *, int, int, int, int);
+void UpdateSpriteImageMatrix(void *);
+void StartDisplayFade(void *, int, int, int, int);
 void PlaySoundOnce(void *, int);
 
 #define LOAD_PAL(slot, name) \
@@ -167,8 +167,8 @@ void SetUpMessageBoard(u8 *self)
 
     LoadCharacterGraphicsFile(0x14, target_021e3c9c, 0, 1);
     LoadCharacterGraphicsFile(0x24, target_021e3cb0, 0, 1);
-    LoadSceneCharResource(0x10, target_021e3cc4, 0, 1);
-    LoadSceneCharResource(0x20, target_021e3cd8, 0, 1);
+    LoadObjCharFile(0x10, target_021e3cc4, 0, 1);
+    LoadObjCharFile(0x20, target_021e3cd8, 0, 1);
 
     ResetBackgroundLayers(gBgLayers);
     SetSceneLayerParams(target_021a0b20, 2, 0);
@@ -209,13 +209,13 @@ void SetUpMessageBoard(u8 *self)
     MAKE_LIST(0xe608, 0xe6e0, target_021e10d8, 0x1b, 0x24e0, 0x24e4);
     MAKE_LIST(0x10db0, 0x10e88, target_021e0f98, 2, 0x24d0, 0x24d4);
 
-    AttachChildToVector_02010eb0(self + 0x38, self + 0x3e30);
-    AttachChildToVector_02010eb0(self + 0x38, self + 0xcec8);
-    AttachChildToVector_02010eb0(self + 0x38, self + 0xd3f0);
-    AttachChildToVector_02010eb0(self + 0x38, self + 0xe608);
-    AttachChildToVector_02010eb0(self + 0x38, self + 0x3be8);
-    AttachChildToVector_02010eb0(self + 0x38, self + 0x10db0);
-    AttachChildToVector_02010eb0(self + 0x38, self + 0x11168);
+    AddDisplayChild(self + 0x38, self + 0x3e30);
+    AddDisplayChild(self + 0x38, self + 0xcec8);
+    AddDisplayChild(self + 0x38, self + 0xd3f0);
+    AddDisplayChild(self + 0x38, self + 0xe608);
+    AddDisplayChild(self + 0x38, self + 0x3be8);
+    AddDisplayChild(self + 0x38, self + 0x10db0);
+    AddDisplayChild(self + 0x38, self + 0x11168);
 
     *(u8 **)(self + 0x111c0) = OWNER;
     U8(0x11189) |= 1;
@@ -255,7 +255,7 @@ void SetUpMessageBoard(u8 *self)
         DrawThreadTitle(self, idx);
 
     U16(0xd296) = (u16)(S16(0x3f1e) + n * 0x13 + 0xf);
-    r5 = GetBitmapPixel(gMainBg1, 0);
+    r5 = GetTilemapCellByIndex(gMainBg1, 0);
     if (U32(0x11258) == 0) {
         FillTileRect_02008ec0(gMainBg1, 2, 0, 0x1b, 0x13, r5);
         FillTileRect_02008ec0(gMainBg1, 2, 0, 0x1b, 1, r5);
@@ -286,7 +286,7 @@ void SetUpMessageBoard(u8 *self)
     U8(0x3e50) |= 0x80;
     U8(0xd410) |= 0x80;
     U8(0x110d7) |= 1;
-    SetWidgetSpritePriority(self + 0x110c0);
+    UpdateSpriteImageMatrix(self + 0x110c0);
 
     if (U32(0x11258) == 0)
         SetControlVisibility(self + 0x3e30, 0);
@@ -296,7 +296,7 @@ void SetUpMessageBoard(u8 *self)
             DrawThreadTitle(self, i);
     }
 
-    ShowControlWithParams(self + 0x11168, 1, 0x10, 1, 1);
+    StartDisplayFade(self + 0x11168, 1, 0x10, 1, 1);
     U32(0x1121c) = gNoCallback[0];
     U32(0x11220) = gNoCallback[1];
     PlaySoundOnce(self + 0x128, 0x13a);

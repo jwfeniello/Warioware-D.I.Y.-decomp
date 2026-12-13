@@ -1,11 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FillTilemapRange target_02008e20
 #define DrawScaledTileMask target_01ff8f88
-#define InitPreviewDescriptor target_02016854
+#define SetTileLayer target_02016854
 #define gBgLayers target_021a0ad0
 #define FillCanvas target_01ff8398
 #define GetSpriteTileOffsetForEngine target_020168f8
-#define DrawTileGraphicToLayers target_020169b0
+#define MapTileLayerToBg target_020169b0
 #define DrawTiledWindow target_0200910c
 #define GetComicPanel target_02032274
 #define IsComicPanelUsed target_021e2330
@@ -19,8 +19,8 @@ extern BgLayer gSubBg3;
 extern u8 *gSaveWriteRecord;
 void FillTilemapRange(BgLayer *, int), FillCanvas(CanvasSurface *, int),
     DrawScaledTileMask(CanvasSurface *, u8 *, int, int, int),
-    InitPreviewDescriptor(ComicPreviewView *, CanvasSurface *, int, int), GetSpriteTileOffsetForEngine(ComicPreviewView *),
-    DrawTileGraphicToLayers(ComicPreviewView *, int, int, int, int, int, int),
+    SetTileLayer(ComicPreviewView *, CanvasSurface *, int, int), GetSpriteTileOffsetForEngine(ComicPreviewView *),
+    MapTileLayerToBg(ComicPreviewView *, int, int, int, int, int, int),
     DrawTiledWindow(BgLayer *, int, int, int, int, u8 *);
 u8 *GetComicPanel(u8 *, int);
 int IsComicPanelUsed(ComicHome *, u8 *, int);
@@ -28,7 +28,7 @@ int IsComicPanelUsed(ComicHome *, u8 *, int);
 
 /* Arguments of the drawing calls whose meaning is not known. */
 #define PREVIEW_MASK_ARGS 1, 1         /* DrawScaledTileMask, after the colour */
-#define PREVIEW_DESCRIPTOR_ARGS 39, 2  /* InitPreviewDescriptor */
+#define PREVIEW_DESCRIPTOR_ARGS 39, 2  /* SetTileLayer */
 
 /* Draws the shown panel of the shown comic large on the sub screen
  * (proposed DrawComicPanelPreview): clears sub BG3 and BG0; for a used
@@ -48,10 +48,10 @@ extern "C" void ov014_021e1e3c_usa_DrawSelectedRecordPreview(ComicHome *home) {
     FillCanvas(&home->preview, 0);
     DrawScaledTileMask(&home->preview, GetComicPanel(*record, home->shownPanel),
                     COMIC_PREVIEW_COLOR, PREVIEW_MASK_ARGS);
-    InitPreviewDescriptor(&home->previewView, &home->preview, PREVIEW_DESCRIPTOR_ARGS);
+    SetTileLayer(&home->previewView, &home->preview, PREVIEW_DESCRIPTOR_ARGS);
     home->previewView.image = &home->preview;
     GetSpriteTileOffsetForEngine(&home->previewView);
-    DrawTileGraphicToLayers(&home->previewView, COMIC_PREVIEW_X, COMIC_PREVIEW_Y, 0, 1, 0, 0);
+    MapTileLayerToBg(&home->previewView, COMIC_PREVIEW_X, COMIC_PREVIEW_Y, 0, 1, 0, 0);
     DrawTiledWindow(layer, COMIC_PREVIEW_FRAME_X, COMIC_PREVIEW_FRAME_Y, COMIC_PREVIEW_FRAME_WIDTH,
                     COMIC_PREVIEW_FRAME_HEIGHT, home->previewFrame);
   }

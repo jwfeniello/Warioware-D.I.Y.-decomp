@@ -13,7 +13,7 @@
 #define GetObjectArtRate target_020310a4
 #define GetObjectArtFrameCount target_02031458
 #define SetAnimationIfChanged target_0200aa6c
-#define SetWidgetPosition target_0200e560
+#define SetMotionOffset target_0200e560
 /* NAMES END */
 typedef unsigned char u8;
 typedef signed char s8;
@@ -35,7 +35,7 @@ int GetObjectArtRate(u8 *a, s32 b, s32 c);
 int GetObjectArtFrameCount(u8 *a, s32 b, s32 c);
 void SetSpriteAnimationIndex(void *obj, s16 v);
 void SetAnimationIfChanged(void *obj, s16 v);
-void SetWidgetPosition(void *obj, s16 x, s16 y);
+void SetMotionOffset(void *obj, s16 x, s16 y);
 void MoveWidgetToAbsolutePositionAlt(void *obj, s16 x, s16 y, int a, int b);
 void SetControlPositionAndRefresh(void *obj, s16 x, s16 y);
 }
@@ -106,7 +106,7 @@ extern "C" void UpdateGraphicsMenuObjects(u8 *self, int immediate)
             SETMODE(b);
             SETMODE(c);
         }
-        if (immediate) SetWidgetPosition(self + 0xeff8 + i * 0xd8, x, y);
+        if (immediate) SetMotionOffset(self + 0xeff8 + i * 0xd8, x, y);
         else MoveWidgetToAbsolutePositionAlt(self + 0xeff8 + i * 0xd8, x, y, 8, 4);
         SetControlVisibility(a, A9 == 0);
         SetControlVisibility(b, 1);

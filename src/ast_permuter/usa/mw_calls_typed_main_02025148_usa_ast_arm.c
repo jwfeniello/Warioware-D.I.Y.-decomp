@@ -1,38 +1,37 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define IsTransferReadyToSend main_02025148_usa_ast
+#define CanStartNdRequest main_02025148_usa_ast
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
+#include "wwdiy/transfer_worker.h"
 
-s32 IsTransferReadyToSend(void *arg0)
+/* Whether operation B (Nintendo download) can take a request: no ND call
+ * waits for its callback, no stop is pending, operation B runs and no
+ * earlier request failed. The empty branches are the retail shape. */
+int CanStartNdRequest(TransferWorker *worker)
 {
-  u8 value0;
-  u8 value1;
-  u8 value2;
-  u8 value3;
-  value0 = *((u8 *) (((u32) arg0) + 0xfdd));
-  if (((u32) value0) == ((u32) 0))
+  unsigned char busy;
+  unsigned char running;
+  unsigned char failed;
+  busy = worker->ndBusy;
+  if (((unsigned int) busy) == ((unsigned int) 0))
   {
     ;
   }
-  if ((!(((u32) value0) == ((u32) 0))) || (((u32) (*((u8 *) (((u32) arg0) + 0xfc6)))) != ((u32) 0)))
+  if ((!(((unsigned int) busy) == ((unsigned int) 0))) || (((unsigned int) worker->operationBPending) != ((unsigned int) 0)))
   {
     return 0;
   }
-  value2 = *((u8 *) (((u32) arg0) + 0xfc3));
-  if (((u32) value2) == ((u32) 0))
+  running = worker->operationB.running;
+  if (((unsigned int) running) == ((unsigned int) 0))
   {
     return 0;
   }
-  value3 = *((u8 *) (((u32) arg0) + 0xfc7));
-  if (((u32) value3) == ((u32) 0))
+  failed = worker->ndFailed;
+  if (((unsigned int) failed) == ((unsigned int) 0))
   {
   }
   else
   {
   }
-  return (((u32) value3) == ((u32) 0)) ? (1) : (0);
+  return (((unsigned int) failed) == ((unsigned int) 0)) ? (1) : (0);
 }
-

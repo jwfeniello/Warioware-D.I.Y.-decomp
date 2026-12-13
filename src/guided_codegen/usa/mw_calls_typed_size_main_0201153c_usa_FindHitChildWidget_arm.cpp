@@ -5,52 +5,55 @@
 #define ComparePriorityGreater target_02010044
 #define QuickSort target_0201034c
 #define GetVectorElementPtr target_0200ffe0
-#define InitializeReverseResourceCursor target_0200ffb8
-#define InitializeReverseWidgetEnd target_02010028
+#define ChildVectorRBegin target_0200ffb8
+#define GetChildrenREnd target_02010028
 #define IteratorNotEqual_0200ffa0 target_0200ffa0
-#define PopVectorBack_02010008 target_02010008
+#define ChildReverseIteratorPostIncrement target_02010008
 /* NAMES END */
-#include "src/guided_codegen/usa/widget_children.h"
-struct Cursor {
-  Item **position;
-};
+#include "wwdiy/display.h"
 extern "C" {
-Item *FindHitWidget(Collection *, short, short);
-int ComparePriorityGreater(Item *, Item *);
-void QuickSort(Cursor, Cursor, int (*)(Item *, Item *));
+DisplayObject *FindHitWidget(DisplayContainer *container, short x, short y);
+int ComparePriorityGreater(DisplayObject *a, DisplayObject *b);
+void QuickSort(DisplayIterator first, DisplayIterator last, int (*compare)(DisplayObject *, DisplayObject *));
+void GetVectorElementPtr(DisplayObject ***end, DisplayChildVector *children);
+void ChildVectorRBegin(DisplayReverseIterator *it, DisplayChildVector *children);
+void GetChildrenREnd(DisplayReverseIterator *it, DisplayChildVector *children);
+int IteratorNotEqual_0200ffa0(DisplayReverseIterator *a, DisplayReverseIterator *b);
+DisplayObject **GetVectorLastElementPtr(DisplayReverseIterator *it);
+void ChildReverseIteratorPostIncrement(DisplayReverseIterator *previous, DisplayReverseIterator *it, int postfix);
 }
-struct DispatchFlags {
-  unsigned char before : 7, disabled : 1;
-};
 
-extern "C" Item *FindHitChildWidget(Collection *owner,
-                                                      short x, short y) {
-  Iterator it;
-  Item *hit = FindHitWidget(owner, x, y);
+/* CDisplayObjectContainer's FIND_HIT (vtable slot 15): the object at
+ * (x, y). The container's own test (FindHitWidget) comes first; then,
+ * while visible and shown, the children are sorted when sortChildren is
+ * set and asked from the last (lowest order) to the first, stopping when
+ * the container is locked. Returns 0 when nothing is hit. */
+extern "C" DisplayObject *FindHitChildWidget(DisplayContainer *container, short x, short y) {
+  DisplayReverseIterator it;
+  DisplayObject *hit = FindHitWidget(container, x, y);
   if (hit)
     return hit;
-  if (!owner->flags.visible || !owner->state.active)
+  if (!container->object.flags.visible || !container->object.motionFlags.shown)
     return 0;
-  if (((unsigned char *)owner)[0xd4]) {
-    Cursor first = {owner->list};
-    Cursor last;
-    GetVectorElementPtr(&last.position, &owner->list);
+  if (container->sortChildren) {
+    DisplayIterator first = {container->children.data};
+    DisplayIterator last;
+    GetVectorElementPtr(&last.position, &container->children);
     QuickSort(first, last, ComparePriorityGreater);
   }
-  Iterator previous, end;
-  InitializeReverseResourceCursor(&it, &owner->list);
-  while ((InitializeReverseWidgetEnd(&end, &owner->list), IteratorNotEqual_0200ffa0(&it, &end))) {
-    if (((DispatchFlags *)((char *)owner + 32))->disabled)
+  DisplayReverseIterator previous, end;
+  ChildVectorRBegin(&it, &container->children);
+  while ((GetChildrenREnd(&end, &container->children), IteratorNotEqual_0200ffa0(&it, &end))) {
+    if (container->object.flags.locked)
       break;
-    if (((Collection *)*GetVectorLastElementPtr(&it))->flags.visible &&
-        ((Collection *)*GetVectorLastElementPtr(&it))->state.active) {
-      Item *item = *GetVectorLastElementPtr(&it);
-      typedef Item *(*Pick)(Item *, short, short);
-      hit = ((Pick)item->methods[15])(item, x, y);
+    if ((*GetVectorLastElementPtr(&it))->flags.visible &&
+        (*GetVectorLastElementPtr(&it))->motionFlags.shown) {
+      DisplayObject *child = *GetVectorLastElementPtr(&it);
+      hit = child->methods->findHit(child, x, y);
       if (hit)
         return hit;
     }
-    PopVectorBack_02010008(&previous, &it, 0);
+    ChildReverseIteratorPostIncrement(&previous, &it, 0);
   }
   return 0;
 }

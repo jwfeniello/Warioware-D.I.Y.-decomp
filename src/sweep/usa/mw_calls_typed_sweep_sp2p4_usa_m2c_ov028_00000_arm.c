@@ -3,7 +3,7 @@
 #define ConstructComicPlayer ov028_021de508_usa_m2c_sweep_sp2p4_byte
 #define PressComicReplayButton ov028_021df380_usa_m2c_sweep_sp2p4_byte
 #define UpdateTransferCountDisplay ov028_021df880_usa_m2c_sweep_sp2p4_byte
-#define ConstructWidgetList_02011758 target_02011758
+#define ConstructSpriteB target_02011758
 #define ConstructMenuControlBaseB target_0200feb4
 #define ConstructArrayElements target_020b5f70
 #define DestructWidget_02012898 target_02012898
@@ -12,17 +12,17 @@
 #define GetTransferContext_020263b8 target_020263b8
 #define Transfer_GetWord31A4 target_0202645c
 #define ConstructImageBuffer target_01ff81c4
-#define ConstructResourceHandle target_0200138c
+#define ConstructTask target_0200138c
 #define ConstructTilemap target_02008c18
-#define ConstructWidget_0200dcd0 target_0200dcd0
-#define ConstructListControl target_02011f90
+#define ConstructDisplayObjectB target_0200dcd0
+#define ConstructDisplayFade target_02011f90
 #define ConstructSceneBase target_02035084
 #define ConstructPaletteResource target_02007930
-#define InitWidgetArray target_0201683c
+#define InitTileLayer target_0201683c
 #define InitSoundHandle target_02005b54
 #define ActivateButtonAndPlaySound target_02037bd4
 #define RestartComic target_021df3c4
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define SetSpriteAnimationIndex target_0200aa2c
 #define GetTransferContext_020263a8 target_020263a8
 /* NAMES END */
@@ -30,22 +30,22 @@
 
 /* Declared without prototypes, as the generated source had them. */
  ConstructImageBuffer();
- ConstructResourceHandle();
+ ConstructTask();
  ConstructTilemap();
- ConstructWidget_0200dcd0();
+ ConstructDisplayObjectB();
  ConstructMenuControlBaseB();
- ConstructListControl();
+ ConstructDisplayFade();
  ConstructSceneBase();
  ConstructArrayElements();
- ConstructWidgetList_02011758();
+ ConstructSpriteB();
  DestructWidget_02012898();
  ConstructComicText();
  ConstructPaletteResource();
- InitWidgetArray();
+ InitTileLayer();
  InitSoundHandle();
  ActivateButtonAndPlaySound();
  RestartComic();
- SetAnimationActive();
+ SetMotionReverse();
  SetSpriteAnimationIndex();
  SetControlVisibility();
  GetTransferContext_020263b8();
@@ -63,7 +63,7 @@ int Transfer_GetWord31A4();
  * builds every member and clears the sprite files, the page, the comic
  * pointer and the font files. */
 ComicPlayer *ConstructComicPlayer(ComicPlayer *scene) {
-    ConstructResourceHandle(&scene->resourceVtable);
+    ConstructTask(&scene->resourceVtable);
     ConstructSceneBase(scene, &target_021dfaac);
     scene->base.vtable = &target_021dfcb4;
     scene->resourceVtable = &target_021dfd84;
@@ -72,17 +72,17 @@ ComicPlayer *ConstructComicPlayer(ComicPlayer *scene) {
     ConstructTilemap(scene->frameTilemap);
     ConstructPaletteResource(&scene->palette);
     ConstructMenuControlBaseB(&scene->titleList);
-    ConstructArrayElements(&scene->titleSprite, 1, sizeof(MenuSprite), ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructArrayElements(&scene->titleSprite, 1, sizeof(MenuSprite), ConstructSpriteB, DestructWidget_02012898);
     ConstructMenuControlBaseB(&scene->buttonList);
-    ConstructArrayElements(scene->buttons, 2, sizeof(MenuSprite), ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructWidget_0200dcd0(&scene->widget2B20);
-    ConstructWidgetList_02011758(&scene->pageNumber);
-    ConstructWidgetList_02011758(&scene->transferCount);
+    ConstructArrayElements(scene->buttons, 2, sizeof(MenuSprite), ConstructSpriteB, DestructWidget_02012898);
+    ConstructDisplayObjectB(&scene->widget2B20);
+    ConstructSpriteB(&scene->pageNumber);
+    ConstructSpriteB(&scene->transferCount);
     ConstructMenuControlBaseB(&scene->list2EC8);
     ConstructComicText(&scene->titleText);
     ConstructComicText(&scene->subtitleText);
-    ConstructListControl(&scene->fade);
-    InitWidgetArray(&scene->preview);
+    ConstructDisplayFade(&scene->fade);
+    InitTileLayer(&scene->preview);
     InitSoundHandle(scene->sound);
     scene->sprites.files[0] = 0;
     scene->sprites.files[1] = 0;
@@ -102,7 +102,7 @@ ComicPlayer *ConstructComicPlayer(ComicPlayer *scene) {
 void PressComicReplayButton(ComicPlayer *scene, MenuSprite *button) {
     ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
     RestartComic(scene, button);
-    SetAnimationActive(&scene->buttons[0], 0);
+    SetMotionReverse(&scene->buttons[0], 0);
     scene->base.control.flags = (unsigned char) (scene->base.control.flags | SCENE_CONTROL_LOCKED);
 }
 

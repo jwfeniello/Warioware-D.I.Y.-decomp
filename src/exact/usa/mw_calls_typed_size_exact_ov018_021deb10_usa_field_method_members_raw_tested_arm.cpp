@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResetInstrumentPickerSprites ov018_021deb10_usa_field_method_members_raw
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define SetControlVisibility target_0200ea20
-#define SetWidgetPosition target_0200e560
+#define SetMotionOffset target_0200e560
 #define SetEntryAnimation target_02011960
 #define CopySoundTrackIcon target_021dee6c
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -15,8 +15,8 @@ typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
 
 extern "C" void SetSpriteAnimationIndex(void *, s16);
-extern "C" void UpdateAnimationTimer(void *);
-extern "C" void SetWidgetPosition(void *, s32, s32);
+extern "C" void ClearMotion(void *);
+extern "C" void SetMotionOffset(void *, s32, s32);
 extern "C" void SetControlVisibility(void *, s32);
 extern "C" void SetEntryAnimation(void *, s32, s32);
 extern "C" void CopySoundTrackIcon(void *, void *);
@@ -49,7 +49,7 @@ extern "C" void ResetInstrumentPickerSprites(MusicInstrumentPicker *picker) {
       MusicWidget *widget = &picker->widgets458[i];
       SetEntryAnimation(widget, 0, 0);
       SetControlVisibility(widget, 1);
-      UpdateAnimationTimer(widget->motion);
+      ClearMotion(widget->motion);
       i++;
       SET_DRAWN(widget, 1);
     } while (i < 40);
@@ -70,14 +70,14 @@ extern "C" void ResetInstrumentPickerSprites(MusicInstrumentPicker *picker) {
     picker->widgets458[35].motionX = button->x;
     picker->widgets458[35].motionY = button->y;
     SET_DRAWN(&picker->widgets458[7], 0);
-    UpdateAnimationTimer(picker->widgets458[38].motion);
+    ClearMotion(picker->widgets458[38].motion);
     SET_DRAWN(&picker->widgets458[38], 0);
     SET_DRAWN(&picker->widgets458[18], 0);
     picker->widgets458[18].x = 0x29;
     picker->widgets458[18].y = 0x78;
     picker->widgets458[19].x = 0x40;
     picker->widgets458[19].y = 0x48;
-    SetWidgetPosition(&picker->widgets458[19], -0x17, 0x30);
+    SetMotionOffset(&picker->widgets458[19], -0x17, 0x30);
     picker->base.flags &= ~0x80;
   } else {
     int i = 0;
@@ -86,7 +86,7 @@ extern "C" void ResetInstrumentPickerSprites(MusicInstrumentPicker *picker) {
       SetEntryAnimation(widget, 0, 0);
       SetControlVisibility(widget, 1);
       SET_DRAWN(widget, 1);
-      UpdateAnimationTimer(widget->motion);
+      ClearMotion(widget->motion);
       i++;
     } while (i < 47);
     MusicWidget *button = &picker->widgets3EB0[picker->instrument % MUSIC_INSTRUMENT_GROUP + 1];
@@ -94,14 +94,14 @@ extern "C" void ResetInstrumentPickerSprites(MusicInstrumentPicker *picker) {
     picker->widgets3EB0[42].y = 0;
     picker->widgets3EB0[42].motionX = button->x;
     picker->widgets3EB0[42].motionY = button->y;
-    UpdateAnimationTimer(picker->widgets3EB0[45].motion);
+    ClearMotion(picker->widgets3EB0[45].motion);
     SET_DRAWN(&picker->widgets3EB0[45], 0);
     SET_DRAWN(&picker->widgets3EB0[9], 0);
     picker->widgets3EB0[9].x = 0x29;
     picker->widgets3EB0[9].y = 0x68;
     picker->widgets3EB0[10].x = 0x40;
     picker->widgets3EB0[10].y = 0x38;
-    SetWidgetPosition(&picker->widgets3EB0[10], -0x17, 0x30);
+    SetMotionOffset(&picker->widgets3EB0[10], -0x17, 0x30);
     picker->base.flags &= ~0x80;
   }
   DrawInstrumentGroupIcons(picker);

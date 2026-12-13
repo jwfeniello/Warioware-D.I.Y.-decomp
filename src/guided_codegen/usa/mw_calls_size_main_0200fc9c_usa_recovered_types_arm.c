@@ -1,50 +1,58 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CastAndDispatchObject main_0200fc9c_usa_recovered_types
-#define SetWidgetSpritePriority target_0200a90c
+#define UpdateSpritePulse main_0200fc9c_usa_recovered_types
+#define UpdateSpriteImageMatrix target_0200a90c
 #define DynamicCast target_020b6384
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/display.h"
+#include "wwdiy/widget.h"
 
- SetWidgetSpritePriority();
-extern M2C_UNK target_020c0544;
-extern M2C_UNK target_020c0588;
-extern s32 DynamicCast();
+void UpdateSpriteImageMatrix(SpriteImage *image);
+/* The typeinfo objects of CDisplayObject and CSprite (__dynamic_cast). */
+extern int target_020c0544;
+extern int target_020c0588;
+extern DisplaySpriteControl *DynamicCast(DisplayObject *object, int *from, int *to, int hint);
 
-void CastAndDispatchObject(void *arg0, s32 arg1) {
-    s32 temp_r1;
-    s32 temp_r1_2;
-    s32 temp_r1_3;
-    s32 temp_r2;
-    s32 temp_r2_2;
-    s32 temp_r2_3;
-    s32 var_r0;
+/* Frames of the pulse, in 20.12 timer units. */
+#define PULSE_GROW 0x10000         /* 16 frames */
+#define PULSE_SHRINK 0x18000       /* 24 */
+#define PULSE_PERIOD 0x20000       /* 32 */
 
-    var_r0 = arg1;
-    if (arg1 != 0) {
-        var_r0 = DynamicCast((s32 *) var_r0, (s32) &target_020c0544, (s32) &target_020c0588, -1);
+/* The pulse ConfigureWidgetPriority starts, a step callback (receiver,
+ * object): when the object is a CSprite, sets the image's scale from the
+ * object's timer: from 1.0 up to 1.5 over the first 16 frames, then down
+ * along a parabola to 1.375 at frame 24, unchanged after that; from frame
+ * 32 the timer starts again. The signed divisions (by 32, 4096 and 128)
+ * are written as shifts with rounding; plain divisions compile
+ * differently. */
+void UpdateSpritePulse(void *receiver, DisplayObject *object) {
+    DisplaySpriteControl *sprite;
+    int time;
+    int scale;
+    int fromPeak;
+    int squared;
+
+    sprite = (DisplaySpriteControl *) object;
+    if (object != 0) {
+        sprite = DynamicCast(object, &target_020c0544, &target_020c0588, -1);
     }
-    if (var_r0 == 0) {
+    if (sprite == 0) {
         return;
     }
-    temp_r2 = M2C_FIELD(arg1, s32 *, 0xC);
-    if (temp_r2 <= 0x10000) {
-        temp_r1 = ((s32) (temp_r2 + ((u32) (temp_r2 >> 4) >> 0x1B)) >> 5) + 0x1000;
-        M2C_FIELD(var_r0, s32 *, 0xD4) = temp_r1;
-        M2C_FIELD(var_r0, s32 *, 0xD8) = temp_r1;
-    } else if (temp_r2 <= 0x18000) {
-        temp_r1_2 = temp_r2 - 0x10000;
-        temp_r2_2 = temp_r1_2 * temp_r1_2;
-        temp_r2_3 = (s32) (temp_r2_2 + ((u32) (temp_r2_2 >> 0xB) >> 0x14)) >> 0xC;
-        temp_r1_3 = 0x1800 - ((s32) (temp_r2_3 + ((u32) (temp_r2_3 >> 6) >> 0x19)) >> 7);
-        M2C_FIELD(var_r0, s32 *, 0xD4) = temp_r1_3;
-        M2C_FIELD(var_r0, s32 *, 0xD8) = temp_r1_3;
-    } else if (temp_r2 >= 0x20000) {
-        M2C_FIELD(arg1, s32 *, 0xC) = (s32) (temp_r2 - 0x20000);
+    time = object->timer;
+    if (time <= PULSE_GROW) {
+        scale = ((int) (time + ((unsigned int) (time >> 4) >> 0x1B)) >> 5) + 0x1000;
+        SPRITE_IMAGE(sprite)->scaleX = scale;
+        SPRITE_IMAGE(sprite)->scaleY = scale;
+    } else if (time <= PULSE_SHRINK) {
+        fromPeak = time - PULSE_GROW;
+        squared = fromPeak * fromPeak;
+        squared = (int) (squared + ((unsigned int) (squared >> 0xB) >> 0x14)) >> 0xC;
+        scale = 0x1800 - ((int) (squared + ((unsigned int) (squared >> 6) >> 0x19)) >> 7);
+        SPRITE_IMAGE(sprite)->scaleX = scale;
+        SPRITE_IMAGE(sprite)->scaleY = scale;
+    } else if (time >= PULSE_PERIOD) {
+        object->timer = time - PULSE_PERIOD;
     }
-    SetWidgetSpritePriority(var_r0 + 0xC8);
+    UpdateSpriteImageMatrix(SPRITE_IMAGE(sprite));
 }

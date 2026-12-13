@@ -1,22 +1,46 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SelectNodeEntryByCast main_02011e74_usa_selection_callback
+#define OnRadioButtonPressed main_02011e74_usa_selection_callback
 #define DynamicCast target_020b6384
-#define GetEntryAt target_0201168c
-#define SelectNodeEntry target_02011cc8
+#define GetDisplayChild target_0201168c
+#define SelectRadioButton target_02011cc8
 /* NAMES END */
-typedef unsigned char u8; struct Receiver {}; typedef void (Receiver::*Callback)(void *);
-extern "C" u8 target_020c0544[],target_020c0594[];extern "C" void *DynamicCast(void*,void*,void*,int),*GetEntryAt(void*,unsigned);extern "C" void SelectNodeEntry(void*,short);
-extern "C" void SelectNodeEntryByCast(u8 *self,void *item){
- if(item)item=DynamicCast(item,target_020c0544,target_020c0594,-1);
- if(self[0xda] && !self[0xdb])return;
- short index=0;
- for(unsigned i=0;i<*(unsigned *)(self+0xcc);++i){
- void *p=GetEntryAt(self,i);
- if(p)p=DynamicCast(p,target_020c0544,target_020c0594,-1);
- if(p==item){index=(short)i;break;}
- }
- if(*(short *)(self+0xd6)==index)return;
- SelectNodeEntry(self,index);
- if(*(short *)(self+0xd6)!=*(short *)(self+0xd8) && *(Callback *)(self+0xe0) && *(Receiver **)(self+0xdc))
- ((*(Receiver **)(self+0xdc))->*(*(Callback *)(self+0xe0)))(self);
+#include "wwdiy/display.h"
+struct Receiver {};
+typedef void (Receiver::*Callback)(void *);
+
+/* RTTI of CDisplayObject and CDisplayButton (__dynamic_cast arguments). */
+#define gDisplayObjectTypeInfo target_020c0544
+#define gDisplayButtonTypeInfo target_020c0594
+extern "C" unsigned char gDisplayObjectTypeInfo[], gDisplayButtonTypeInfo[];
+extern "C" void *DynamicCast(void *object, void *fromType, void *toType, int flags);
+extern "C" void *GetDisplayChild(void *group, unsigned index);
+extern "C" void SelectRadioButton(void *group, short index);
+
+#define BUTTON(object) DynamicCast(object, gDisplayObjectTypeInfo, gDisplayButtonTypeInfo, -1)
+
+/* The press handler of a radio group's buttons (DisplayRadioHandler 1, 2
+ * and 5), run on the group with the pressed button. Unless the group needs
+ * a press of its own and has none, it selects the button's index (0 when
+ * it is not found) and, when that changed the selection, calls the
+ * group's onChange. */
+extern "C" void OnRadioButtonPressed(DisplayRadioGroup *group, void *pressed) {
+  if (pressed)
+    pressed = BUTTON(pressed);
+  if (group->needsPress && !group->pressed)
+    return;
+  short index = 0;
+  for (unsigned i = 0; i < group->children.size; ++i) {
+    void *button = GetDisplayChild(group, i);
+    if (button)
+      button = BUTTON(button);
+    if (button == pressed) {
+      index = (short)i;
+      break;
+    }
+  }
+  if (group->selected == index)
+    return;
+  SelectRadioButton(group, index);
+  if (group->selected != group->previous && *(Callback *)&group->onChange && group->handlerReceiver)
+    (((Receiver *)group->handlerReceiver)->*(*(Callback *)&group->onChange))(group);
 }

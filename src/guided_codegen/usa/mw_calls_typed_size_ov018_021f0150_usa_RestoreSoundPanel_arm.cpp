@@ -11,11 +11,11 @@
 #define SelectArrangementSlot target_021f6df4
 #define UpdateSongLengthTimeDigits target_021f38f0
 #define UpdateTempoIndexDigits target_021f3698
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define SizePromptToText target_020388fc
 #define ShowPromptSingleA target_02038514
 #define PlaySoundEffect target_02005ba4
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define SetSpriteAnimationIndex target_0200aa2c
 /* NAMES END */
 
@@ -30,10 +30,10 @@ void SetArrangementMode(ArrangementScene *, int), InitSongArrangementScene(Arran
     ResetArrangementPlaybackView(ArrangementScene *), MoveArrangementPlaybackToSlot(ArrangementScene *, int),
     SelectArrangementSlot(ArrangementScene *, int, int),
     UpdateSongLengthTimeDigits(ArrangementScene *), UpdateTempoIndexDigits(ArrangementScene *),
-    ShowControlWithParams(u8 *, int, int, int, int),
+    StartDisplayFade(u8 *, int, int, int, int),
     SizePromptToText(ArrangementScene *, MusicImage *, int, int, int, int, int, int),
     ShowPromptSingleA(ArrangementScene *, MemberCallbackRecord, MemberCallbackRecord),
-    PlaySoundEffect(MusicSound *, int), UpdateAnimationTimer(u8 *),
+    PlaySoundEffect(MusicSound *, int), ClearMotion(u8 *),
     SetSpriteAnimationIndex(u8 *, int);
 }
 
@@ -56,7 +56,7 @@ extern "C" void RestoreSoundPanel(ArrangementScene *scene) {
   UpdateSongLengthTimeDigits(scene);
   UpdateTempoIndexDigits(scene);
   scene->shownTime = scene->timing.position;
-  ShowControlWithParams(scene->listControl, 1, 16, 1, 1);
+  StartDisplayFade(scene->listControl, 1, 16, 1, 1);
   SizePromptToText(scene, &scene->images[0],
                   GetMessageString(gMessageBank, 0x160002), 544, 1, 11, 12,
                   20);
@@ -65,6 +65,6 @@ extern "C" void RestoreSoundPanel(ArrangementScene *scene) {
   ShowPromptSingleA(scene, p, gNoCallback);
   scene->listA834.flags |= 0x80;
   PlaySoundEffect(&scene->soundEffects, SOUND_PASTE);
-  UpdateAnimationTimer(scene->widgetsCADC[0].motion);
+  ClearMotion(scene->widgetsCADC[0].motion);
   SetSpriteAnimationIndex(scene->widgetsCADC[0].image, ANIM_UNDO_AVAILABLE);
 }

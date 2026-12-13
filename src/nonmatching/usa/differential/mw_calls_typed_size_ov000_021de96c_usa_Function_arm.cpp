@@ -26,7 +26,8 @@
 #define LoadTitlePanelSubBg1 target_021e119c
 #define LinearInterpolate target_0200c4b8
 #define GetTouchPosition target_020059b4
-#define SetWidgetSpritePriority target_0200a90c
+#define gSound target_020ca010
+#define UpdateSpriteImageMatrix target_0200a90c
 #define gTitleCallbacks target_021e2a20
 #define SetTitleBrightnessLight target_021e1228
 #define ScrollIntroScreenLayers target_021e1408
@@ -41,13 +42,13 @@
 #define ScrollIntroBackgroundRows target_021e1948
 #define ShowTitle target_021e1a88
 #define LayoutIntroScreen target_021e1b7c
-#define StartScreenFadeOnce target_02005f30
+#define PlayMusicOnce target_02005f30
 #define GetInputStateByte811 target_020059e0
 #define GetInputStateByte810 target_020059d8
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadSceneResourceDefault target_02007a58
-#define LoadSceneCharResource target_0200aff0
-#define ShowControlWithParams target_02012198
+#define LoadObjCharFile target_0200aff0
+#define StartDisplayFade target_02012198
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -56,7 +57,7 @@ typedef int s32;
 
 extern "C" {
 extern u8 gRandom[], gScreens[], target_021a0b20[],
-    gBgLayers[], gSubBg1[], gMainBg1[], target_020ca010[],
+    gBgLayers[], gSubBg1[], gMainBg1[], gSound[],
     gPalettes[], gTouchInput[], target_021e33ec[], target_021e33f8[];
 extern s32 target_021e1e68[], gTitleCallbacks[];
 void NextMicrogameRandomValue(void *);
@@ -80,12 +81,12 @@ void SetSpritePosition_021e0834(void *, int, int);
 void QueueCanvasToVram(void *, int, int);
 void CopyTilemapRectangle(void *, int, int, int, int, void *, int, int);
 void ResetMenuSoundState(void *, int);
-void StartScreenFadeOnce(void *, int);
+void PlayMusicOnce(void *, int);
 int InterpolateQuadratic(int, int, int, int, int);
 int StartInterpolationReversed(int, int, int, int, int);
 int LinearInterpolate(int, int, int, int, int);
 void SetControlVisibility(void *, int);
-void SetWidgetSpritePriority(void *);
+void UpdateSpriteImageMatrix(void *);
 void SetAnimationIfChanged(void *, int);
 void SetSpriteAnimationIndex(void *, int);
 void SetSceneLayerParams(void *, int, int);
@@ -97,8 +98,8 @@ int GetInputStateByte811(void *);
 int GetInputStateByte810(void *);
 int GetSpriteShapeSizeIndex(int);
 void LoadSceneResourceDefault(void *, void *, int);
-void LoadSceneCharResource(int, void *, int, int);
-void ShowControlWithParams(void *, int, int, int, int);
+void LoadObjCharFile(int, void *, int, int);
+void StartDisplayFade(void *, int, int, int, int);
 }
 
 typedef void (*VFunc)(void *, s32);
@@ -135,8 +136,8 @@ extern "C" void UpdateTitleSequence(u8 *self) {
     LoadTitlePalette(self, 0x24, 1);
     CopyTilemapRectangle(target_021a0b20, 0, 0, 0x20, 0x33, P(0x28f8), 0, 0);
     CopyTilemapRectangle(gBgLayers, 0, 0, 0x20, 0x33, P(0x28f8), 0, 0x18);
-    ResetMenuSoundState(target_020ca010, 0);
-    StartScreenFadeOnce(target_020ca010, 0x14d);
+    ResetMenuSoundState(gSound, 0);
+    PlayMusicOnce(gSound, 0x14d);
     W(0x9800) = 1;
     break;
   case 1:
@@ -194,7 +195,7 @@ extern "C" void UpdateTitleSequence(u8 *self) {
                       (STAR(i, 0x9348) << 4) >> 16);
       *(s32 *)(s + 0xd4) = STAR(i, 0x9354);
       *(s32 *)(s + 0xd8) = STAR(i, 0x9354);
-      SetWidgetSpritePriority(s + 0xc8);
+      UpdateSpriteImageMatrix(s + 0xc8);
       SetControlVisibility(s, 0);
     }
     W(0x9800) = 4;
@@ -219,7 +220,7 @@ extern "C" void UpdateTitleSequence(u8 *self) {
                           (STAR(i, 0x9348) << 4) >> 16);
           *(s32 *)(s + 0xd4) = STAR(i, 0x9354);
           *(s32 *)(s + 0xd8) = STAR(i, 0x9354);
-          SetWidgetSpritePriority(s + 0xc8);
+          UpdateSpriteImageMatrix(s + 0xc8);
         }
       }
     }
@@ -664,7 +665,7 @@ extern "C" void UpdateTitleSequence(u8 *self) {
     ShowTitle(self);
     break;
   case 15:
-    SetWidgetSpritePriority(P(0x90f8));
+    UpdateSpriteImageMatrix(P(0x90f8));
     if (B(0x982d) == 0) {
       if (t < 0xb40) {
         u16 a, b;
@@ -688,7 +689,7 @@ extern "C" void UpdateTitleSequence(u8 *self) {
           B(0x982c) = 1;
           LoadSceneResourceDefault(gPalettes + GetSpriteShapeSizeIndex(0x18) * 0xc,
                           target_021e33ec, 0);
-          LoadSceneCharResource(0x10, target_021e33f8, 0, 1);
+          LoadObjCharFile(0x10, target_021e33f8, 0, 1);
           a = GetTouchPosition(gTouchInput)[0];
           b = GetTouchPosition(gTouchInput)[1];
           SetSpriteAnimationIndex(P(0x90f8), 0);
@@ -712,12 +713,12 @@ extern "C" void UpdateTitleSequence(u8 *self) {
         }
         if (W(0x9830) >= 0x78) {
           s32 x, y;
-          ShowControlWithParams(P(0x9268), 2, 0x10, 1, 1);
+          StartDisplayFade(P(0x9268), 2, 0x10, 1, 1);
           x = gTitleCallbacks[0];
           y = gTitleCallbacks[1] - 0x70;
           W(0x931c) = x;
           W(0x9320) = y;
-          ResetMenuSoundState(target_020ca010, 0x10);
+          ResetMenuSoundState(gSound, 0x10);
           B(0x9834) = 1;
         }
       }

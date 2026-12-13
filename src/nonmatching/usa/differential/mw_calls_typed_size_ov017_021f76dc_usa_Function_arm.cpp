@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Scene init routine (ov017). */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define SetSpriteAnimParams target_020118bc
 #define SeekControlAnimationToEnd target_0200e360
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -21,8 +21,9 @@
 #define LoadCanvasCharFileWithFormat target_01ff8540
 #define SetControlOffsetYAndRefresh target_0200f67c
 #define SetControlVisibility target_0200ea20
-#define StartWidgetMotionDefault target_0200d75c
+#define PushShownMotionKeyframe target_0200d75c
 #define gPalettes target_021a0a6c
+#define gSound target_020ca010
 #define ReleaseObjectMenuResources target_021f88f8
 #define InitializeScenePromptControls target_02035678
 #define GetMessageString target_0200c3cc
@@ -30,13 +31,13 @@
 #define ApplyDisplaySettings target_02003e9c
 #define SetSceneLayerParams target_02008ddc
 #define LoadCharacterGraphicsFile target_020088e0
-#define LoadSceneCharResource target_0200aff0
+#define LoadObjCharFile target_0200aff0
 #define LoadAndRegisterPaletteFile target_0200b288
 #define LoadAndRegisterTextureFile target_0200b360
 #define LoadBgPaletteSlot target_020085c0
 #define AttachSpriteWidgetToVector target_020114b0
-#define SetScrollXY target_0200f558
-#define UpdateAnimationTimer target_0200d814
+#define SetDiagonalSlideOutMotion target_0200f558
+#define ClearMotion target_0200d814
 #define SetEntryAnimation target_02011960
 #define CheckScriptSceneReady target_02046d6c
 #define InitSceneScriptControls target_02039d9c
@@ -47,7 +48,7 @@
 #define InitCanvasSurface target_01ff82f0
 #define GetOffset100 target_02031490
 #define WritePackedTileRegion target_01ff8bc4
-#define InitPreviewDescriptor target_02016854
+#define SetTileLayer target_02016854
 #define ApplyTextFieldBuffer target_02037518
 #define ShowObjectNameLabel target_021fdc98
 #define SetObjectAnimationControlsVisibility_021ff690 target_021ff690
@@ -59,12 +60,12 @@
 #define OpenObjectFrameEditor target_021f8a0c
 #define UpdateObjectMenuButtons target_021fe5a8
 #define ResetGlobalMask1E8 target_02038dd0
-#define SetAnimationCallback target_0200ee5c
-#define ShowControlWithParams target_02012198
+#define PlayMotionWithCallback target_0200ee5c
+#define StartDisplayFade target_02012198
 #define strcmp target_020ab570
 #define CheckFileExistsWhenIdle target_0200604c
 #define IsSceneEnabled target_02039dbc
-#define StartScreenFadeOnce target_02005f30
+#define PlayMusicOnce target_02005f30
 #define gGraphicsMenuObject target_021a2c64
 #define gBgLayers target_021a0ad0
 #define gMainBg1 target_021a0ae4
@@ -89,7 +90,7 @@ extern "C" void SetSceneLayerParams(...);
 extern "C" void LoadScreenTilemap(...);
 extern "C" void LoadBackgroundDefault(...);
 extern "C" void LoadCharacterGraphicsFile(...);
-extern "C" void LoadSceneCharResource(...);
+extern "C" void LoadObjCharFile(...);
 extern "C" void FillTilemapRange(...);
 extern "C" void FreeHeapLocked(...);
 extern "C" s32 LoadAndRegisterPaletteFile(...);
@@ -97,16 +98,16 @@ extern "C" s32 LoadAndRegisterTextureFile(...);
 extern "C" void LoadCanvasCharFileWithFormat(...);
 extern "C" void LoadBgPaletteSlot(...);
 extern "C" void AttachSpriteWidgetToVector(...);
-extern "C" void SetScrollXY(...);
+extern "C" void SetDiagonalSlideOutMotion(...);
 extern "C" void SetWidgetPositionX(...);
 extern "C" void SetWidgetPositionY(...);
 extern "C" void SetControlOffsetYAndRefresh(...);
 extern "C" void SetControlVisibility(...);
-extern "C" void AttachChildToVector_02010eb0(...);
+extern "C" void AddDisplayChild(...);
 extern "C" void SetSpriteAnimParams(...);
 extern "C" void SetSpriteAnimationIndex(...);
-extern "C" void UpdateAnimationTimer(...);
-extern "C" void StartWidgetMotionDefault(...);
+extern "C" void ClearMotion(...);
+extern "C" void PushShownMotionKeyframe(...);
 extern "C" void SetEntryAnimation(...);
 extern "C" s32 CheckScriptSceneReady(...);
 extern "C" void InitSceneScriptControls(...);
@@ -117,7 +118,7 @@ extern "C" void InitSceneMessageWindow(...);
 extern "C" void InitCanvasSurface(...);
 extern "C" s32 GetOffset100(...);
 extern "C" void WritePackedTileRegion(...);
-extern "C" void InitPreviewDescriptor(...);
+extern "C" void SetTileLayer(...);
 extern "C" void ApplyTextFieldBuffer(...);
 extern "C" void ShowObjectNameLabel(...);
 extern "C" void SetObjectAnimationControlsVisibility_021ff690(...);
@@ -130,12 +131,12 @@ extern "C" void OpenObjectFrameEditor(...);
 extern "C" void UpdateObjectMenuButtons(...);
 extern "C" void SeekControlAnimationToEnd(...);
 extern "C" void ResetGlobalMask1E8(...);
-extern "C" void SetAnimationCallback(...);
-extern "C" void ShowControlWithParams(...);
+extern "C" void PlayMotionWithCallback(...);
+extern "C" void StartDisplayFade(...);
 extern "C" s32 strcmp(...);
 extern "C" void CheckFileExistsWhenIdle(...);
 extern "C" s32 IsSceneEnabled(...);
-extern "C" void StartScreenFadeOnce(...);
+extern "C" void PlayMusicOnce(...);
 
 extern "C" u8 gMessageBank[];
 extern "C" u8 gScreens[];
@@ -183,7 +184,7 @@ extern "C" u8 target_0220110c[];
 extern "C" u8 target_02205524[];
 extern "C" u8 target_0220114c[];
 extern "C" u8 gNoCallback[];
-extern "C" u8 target_020ca010[];
+extern "C" u8 gSound[];
 
 #define P(o) (s + (o))
 #define W(o) (*(s32 *)(s + (o)))
@@ -228,7 +229,7 @@ extern "C" void ov017_021f76dc_usa_Function(u8 *s)
     LoadBackgroundDefault(gPalettes, 0x34, target_02206cc0, 0);
     LoadBackgroundDefault(gPalettes, 0x38, target_02206ccc, 0);
     LoadCharacterGraphicsFile(0x34, target_02206cd8, 0, 1);
-    LoadSceneCharResource(0x30, target_02206ce8, 0, 1);
+    LoadObjCharFile(0x30, target_02206ce8, 0, 1);
     for (i = 0; i < 8; i++) {
         gBgLayers[0x10 + i * 0x14] = 1;
     }
@@ -272,7 +273,7 @@ extern "C" void ov017_021f76dc_usa_Function(u8 *s)
     LOAD_ANIM(0xa918, 0xa9f0, target_0220144c, 4);
     LOAD_ANIM(0xf030, 0xf108, target_0220110c, 1);
 
-    SetScrollXY(P(0x2750), 0x20);
+    SetDiagonalSlideOutMotion(P(0x2750), 0x20);
     SetWidgetPositionX(P(0x28c0), 0x30);
     SetWidgetPositionX(P(0x2a30), 0x30);
     SetWidgetPositionY(P(0x2ba0), 0x20);
@@ -294,7 +295,7 @@ extern "C" void ov017_021f76dc_usa_Function(u8 *s)
         u8 *base;
         u8 *row;
 
-        AttachChildToVector_02010eb0(P(0xc3b8), group);
+        AddDisplayChild(P(0xc3b8), group);
         a = P(0xc7f0) + o;
         SetSpriteAnimParams(a, RES0, RES1, 0);
         b = P(0xcdb0) + o;
@@ -308,9 +309,9 @@ extern "C" void ov017_021f76dc_usa_Function(u8 *s)
         SetSpriteAnimationIndex(c + 0xc8, (s16)(i + 0xa5));
         H(o + 0xc804) = 5;
         H(o + 0xd384) = 5;
-        AttachChildToVector_02010eb0(group, a);
-        AttachChildToVector_02010eb0(group, b);
-        AttachChildToVector_02010eb0(group, c);
+        AddDisplayChild(group, a);
+        AddDisplayChild(group, b);
+        AddDisplayChild(group, c);
         base = P(0xd930) + i * 0x5c0;
         row = s + i * 0x5c0;
         for (j = 0; j < 4; j++) {
@@ -319,7 +320,7 @@ extern "C" void ov017_021f76dc_usa_Function(u8 *s)
             SetSpriteAnimParams(e, RES0, RES1, 0);
             *(u16 *)(row + q + 0xda9c) = 0x28;
             SetSpriteAnimationIndex(e + 0xc8, (s16)(j + 0x86));
-            AttachChildToVector_02010eb0(group, e);
+            AddDisplayChild(group, e);
         }
     }
 
@@ -340,23 +341,23 @@ extern "C" void ov017_021f76dc_usa_Function(u8 *s)
         SetSpriteAnimParams(a, RES0, RES1, 0);
         SetSpriteAnimationIndex(a + 0xc8, (s16)(i + 0xa5));
         H(o + 0xb554) = 0x28;
-        AttachChildToVector_02010eb0(P(0xafb0), P(0xb088) + i * 0xd8);
-        AttachChildToVector_02010eb0(P(0xb088) + i * 0xd8, a);
+        AddDisplayChild(P(0xafb0), P(0xb088) + i * 0xd8);
+        AddDisplayChild(P(0xb088) + i * 0xd8, a);
         SetSpriteAnimParams(P(0xb9a8), RES0, RES1, 0);
         SetSpriteAnimationIndex(P(0xba70), 0x55);
         H(0xbb14) = 0x28;
-        AttachChildToVector_02010eb0(P(0xafb0), P(0xb9a8));
+        AddDisplayChild(P(0xafb0), P(0xb9a8));
         SetSpriteAnimParams(P(0xbb18), RES0, RES1, 0);
         SetSpriteAnimationIndex(P(0xbbe0), 0x3a);
         H(0xbc84) = 0x28;
-        AttachChildToVector_02010eb0(P(0xafb0), P(0xbb18));
+        AddDisplayChild(P(0xafb0), P(0xbb18));
         e = P(0xbc88) + o;
         SetSpriteAnimParams(e, RES0, RES1, 0);
         SetSpriteAnimationIndex(e + 0xc8, (s16)(i + 0x7a));
         H(o + 0xbdf4) = 0x28;
         H(o + 0xbc9c) = (u16)(i * 0xb + 0x29);
         H(o + 0xbc9e) = 0x1a;
-        AttachChildToVector_02010eb0(P(0xafb0), e);
+        AddDisplayChild(P(0xafb0), e);
     }
 
     *(u8 **)P(0xb008) = SUB38;
@@ -367,13 +368,13 @@ extern "C" void ov017_021f76dc_usa_Function(u8 *s)
     H(0xc3b4) = 0x28;
     H(0xc25c) = 0x38;
     H(0xc25e) = 7;
-    AttachChildToVector_02010eb0(P(0xafb0), P(0xc248));
+    AddDisplayChild(P(0xafb0), P(0xc248));
 
     for (i = 0; i < 2; i++) {
         u8 *e = P(0x9028) + (i + 1) * 0x170;
-        UpdateAnimationTimer(e + 0x24);
-        StartWidgetMotionDefault(e + 0x24, 0, -1, 0x48, 0, 4);
-        StartWidgetMotionDefault(e + 0x24, 8, -1, 0, 0, 0);
+        ClearMotion(e + 0x24);
+        PushShownMotionKeyframe(e + 0x24, 0, -1, 0x48, 0, 4);
+        PushShownMotionKeyframe(e + 0x24, 8, -1, 0, 0, 0);
     }
 
     SetEntryAnimation(P(0x9758), 0, gEditLock);
@@ -382,28 +383,28 @@ extern "C" void ov017_021f76dc_usa_Function(u8 *s)
     *(u8 **)P(0xa2d8) = SUB38;
     *(u8 **)P(0xf830) = SUB38;
     B(0xf7f9) = (u8)((B(0xf7f9) & ~1) | 1);
-    AttachChildToVector_02010eb0(P(0x38), P(0x7f40));
-    AttachChildToVector_02010eb0(P(0x38), P(0x35b0));
-    AttachChildToVector_02010eb0(P(0x38), P(0x2678));
-    AttachChildToVector_02010eb0(P(0x38), P(0xafb0));
-    AttachChildToVector_02010eb0(P(0x38), P(0x6768));
-    AttachChildToVector_02010eb0(P(0x38), P(0x8a28));
-    AttachChildToVector_02010eb0(P(0x38), P(0xc3b8));
-    AttachChildToVector_02010eb0(P(0x38), P(0xf030));
-    AttachChildToVector_02010eb0(P(0x38), P(0x8f50));
-    AttachChildToVector_02010eb0(P(0x38), P(0x98c8));
-    AttachChildToVector_02010eb0(P(0x38), P(0x9b10));
-    AttachChildToVector_02010eb0(P(0x38), P(0x9ec8));
-    AttachChildToVector_02010eb0(P(0x38), P(0xa280));
-    AttachChildToVector_02010eb0(P(0x38), P(0xa918));
-    AttachChildToVector_02010eb0(P(0x38), P(0xc84));
-    AttachChildToVector_02010eb0(P(0x38), P(0xfbd8));
-    AttachChildToVector_02010eb0(P(0x38), P(0x19c));
-    AttachChildToVector_02010eb0(P(0x38), P(0xf278));
-    AttachChildToVector_02010eb0(P(0x38), P(0xedc));
-    AttachChildToVector_02010eb0(P(0x38), P(0xf3e8));
-    AttachChildToVector_02010eb0(P(0x38), P(0xf7d8));
-    AttachChildToVector_02010eb0(P(0x38), P(0xf8b4));
+    AddDisplayChild(P(0x38), P(0x7f40));
+    AddDisplayChild(P(0x38), P(0x35b0));
+    AddDisplayChild(P(0x38), P(0x2678));
+    AddDisplayChild(P(0x38), P(0xafb0));
+    AddDisplayChild(P(0x38), P(0x6768));
+    AddDisplayChild(P(0x38), P(0x8a28));
+    AddDisplayChild(P(0x38), P(0xc3b8));
+    AddDisplayChild(P(0x38), P(0xf030));
+    AddDisplayChild(P(0x38), P(0x8f50));
+    AddDisplayChild(P(0x38), P(0x98c8));
+    AddDisplayChild(P(0x38), P(0x9b10));
+    AddDisplayChild(P(0x38), P(0x9ec8));
+    AddDisplayChild(P(0x38), P(0xa280));
+    AddDisplayChild(P(0x38), P(0xa918));
+    AddDisplayChild(P(0x38), P(0xc84));
+    AddDisplayChild(P(0x38), P(0xfbd8));
+    AddDisplayChild(P(0x38), P(0x19c));
+    AddDisplayChild(P(0x38), P(0xf278));
+    AddDisplayChild(P(0x38), P(0xedc));
+    AddDisplayChild(P(0x38), P(0xf3e8));
+    AddDisplayChild(P(0x38), P(0xf7d8));
+    AddDisplayChild(P(0x38), P(0xf8b4));
 
     if (CheckScriptSceneReady(P(0xf8b4)) != 0) {
         InitSceneScriptControls(s);
@@ -433,7 +434,7 @@ extern "C" void ov017_021f76dc_usa_Function(u8 *s)
     InitCanvasSurface(P(0x25c8), 0x18, 0x10);
     r = GetOffset100(gSaveWriteRecord);
     WritePackedTileRegion(P(0x25c8), r);
-    InitPreviewDescriptor(P(0x1b224), P(0x25c8), 0x27, 2);
+    SetTileLayer(P(0x1b224), P(0x25c8), 0x27, 2);
     ApplyTextFieldBuffer(P(0x95e8));
     ShowObjectNameLabel(s);
     SetSpriteAnimationIndex(P(0x9a68), gGraphicsObjectExisted == 0 ? 0x9e : 0x9f);
@@ -460,18 +461,18 @@ extern "C" void ov017_021f76dc_usa_Function(u8 *s)
     if (gEditLock == 3) {
         VCALL(s, 0x40)(s);
         ResetGlobalMask1E8(s);
-        SetAnimationCallback(P(0x99a0), 0, *(s32 *)gNoCallback, *(s32 *)(gNoCallback + 4));
+        PlayMotionWithCallback(P(0x99a0), 0, *(s32 *)gNoCallback, *(s32 *)(gNoCallback + 4));
         SeekControlAnimationToEnd(P(0x99a0));
     }
-    ShowControlWithParams(P(0xf7d8), 1, 0x10, 1, 1);
+    StartDisplayFade(P(0xf7d8), 1, 0x10, 1, 1);
     W(0xf88c) = *(s32 *)gNoCallback;
     W(0xf890) = *(s32 *)(gNoCallback + 4);
     r = GetMessageString(gMessageBank, 0xe0022);
     g = gSaveWriteRecord;
     g[0x34] = 0;
     flag = strcmp(g + 0x1c, r) == 0;
-    CheckFileExistsWhenIdle(target_020ca010, flag ? 0x1b : 0x19);
+    CheckFileExistsWhenIdle(gSound, flag ? 0x1b : 0x19);
     if (IsSceneEnabled() != 0) {
-        StartScreenFadeOnce(target_020ca010, flag ? 0x10f : 0x164);
+        PlayMusicOnce(gSound, flag ? 0x10f : 0x164);
     }
 }

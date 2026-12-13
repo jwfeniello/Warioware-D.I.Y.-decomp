@@ -7,7 +7,7 @@
 #define gBgLayers target_021a0ad0
 #define gMainBg1 target_021a0ae4
 #define GetSpriteShapeSizeIndex target_02007eb0
-#define LoadScenePaletteData target_02007bac
+#define LoadPaletteFromMemory target_02007bac
 #define LoadSceneBackgroundCharData target_02008a28
 #define _s32_div_f target_020b3f68
 #define SetControlVisibility target_0200ea20
@@ -19,7 +19,7 @@ extern u8 gScreens[], gPalettes[], gBgLayers[],
 extern void *target_021ed6b0[], *target_021ed6c0[], *target_021ed6f0[],
     *target_021ed770[];
 int GetSpriteShapeSizeIndex(int), _s32_div_f(int, int);
-void LoadScenePaletteData(void *, void *, int, int, int),
+void LoadPaletteFromMemory(void *, void *, int, int, int),
     LoadSceneBackgroundCharData(int, void *, int, int),
     LoadTileResourceAt(void *, int, void *), SetControlVisibility(void *, int);
 }
@@ -54,9 +54,9 @@ UpdateAlternatingBackgroundFrames(u8 *scene, int timer) {
   } else {
     phase = 0;
   }
-  LoadScenePaletteData((void *)((0xC * GetSpriteShapeSizeIndex(0x14)) + gPalettes),
+  LoadPaletteFromMemory((void *)((0xC * GetSpriteShapeSizeIndex(0x14)) + gPalettes),
                   target_021ed6b0[phase], 0, 0, 0x40U);
-  LoadScenePaletteData((void *)((0xC * GetSpriteShapeSizeIndex(0x24)) + gPalettes),
+  LoadPaletteFromMemory((void *)((0xC * GetSpriteShapeSizeIndex(0x24)) + gPalettes),
                   target_021ed6f0[phase], 0, 0, 0x40U);
   LoadSceneBackgroundCharData(0x16, target_021ed770[phase], 0, 1);
   offset = phase * 0x14;

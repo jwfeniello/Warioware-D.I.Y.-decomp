@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ConstructListControl main_02011f90_usa_context
-#define ConstructWidget_0200dc94 target_0200dc94
+#define ConstructDisplayFade main_02011f90_usa_context
+#define ConstructDisplayObject target_0200dc94
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
 typedef unsigned int u32;
@@ -11,12 +11,12 @@ typedef signed char s8;
 typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
- ConstructWidget_0200dc94();
+ ConstructDisplayObject();
  SetControlVisibility();
 extern M2C_UNK target_020c064c;
 
-void * ConstructListControl(void *arg0) {
-    ConstructWidget_0200dc94((s32 **) arg0);
+void * ConstructDisplayFade(void *arg0) {
+    ConstructDisplayObject((s32 **) arg0);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &target_020c064c;
     M2C_FIELD(arg0, s32 *, 0xC8) = 0x30;
     M2C_FIELD(arg0, s32 *, 0xCC) = 0;

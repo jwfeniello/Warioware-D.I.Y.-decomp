@@ -6,7 +6,7 @@
 #define gScreens target_020c94f4
 #define LoadBgPaletteSlot target_020085c0
 #define FillTilemapRange target_02008e20
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define LoadScreenTilemap target_02009380
 #define gPalettes target_021a0a6c
 #define LoadTwoResources target_0200136c
@@ -19,7 +19,7 @@
 #define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
 #define ResetBackgroundLayers target_02009b20
-#define LoadSceneCharResource target_0200aff0
+#define LoadObjCharFile target_0200aff0
 #define SetControlVisibility target_0200ea20
 #define AttachSpriteWidgetToVector target_020114b0
 #define SetWidgetListVisibility target_020116a4
@@ -327,9 +327,9 @@ void LoadCharacterGraphicsFile(s32, M2C_UNK *, s32, s32);
 void FillTilemapRange(struct Data_FillTilemapRange_arg0 *, u16);
 void LoadScreenTilemap(void *, M2C_UNK *, s32, s32);
 void ResetBackgroundLayers(M2C_UNK *);
-void LoadSceneCharResource(s32, M2C_UNK *, s32, s32);
+void LoadObjCharFile(s32, M2C_UNK *, s32, s32);
 void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
-void AttachChildToVector_02010eb0(struct Data_AttachChildToVector_02010eb0_arg0 *, void *);
+void AddDisplayChild(struct Data_AttachChildToVector_02010eb0_arg0 *, void *);
 void AttachSpriteWidgetToVector(void *, void *, M2C_UNK *, s32, void *, s32, s32, s32);
 void SetWidgetListVisibility(void *, s32);
 void SetSpriteAnimParams(struct Data_SetSpriteAnimParams_arg0 *, s32, s32, s32);
@@ -360,7 +360,7 @@ void InitScriptPointScene(struct Data_InitScriptPointScene_arg0 *arg0) {
     LoadBackgroundDefault(&gPalettes, 0x38, &target_020c2cfc, 0);
     LoadCharacterGraphicsFile(0x34, &target_020c2d08, 0, 1);
     LoadCharacterGraphicsFile(0x35, &target_020c2d08, 0, 1);
-    LoadSceneCharResource(0x30, &target_020c2d18, 0, 1);
+    LoadObjCharFile(0x30, &target_020c2d18, 0, 1);
     ResetBackgroundLayers(&gBgLayers);
     M2C_FIELD(&gBgLayers, s8 *, 0x10) = 1;
     M2C_FIELD(&gBgLayers, s8 *, 0x24) = 1;
@@ -513,11 +513,11 @@ void InitScriptPointScene(struct Data_InitScriptPointScene_arg0 *arg0) {
     }
     arg0->field_bccc = (u32) var_r0;
     arg0->field_bc95 = (arg0->field_bc95 & ~1) | 1;
-    AttachChildToVector_02010eb0((struct Data_AttachChildToVector_02010eb0_arg0 *) &arg0->padding_0[0x38], &arg0->padding_9c[0x50] + 0x2400);
-    AttachChildToVector_02010eb0((struct Data_AttachChildToVector_02010eb0_arg0 *) &arg0->padding_0[0x38], &arg0->padding_9c[0x100]);
-    AttachChildToVector_02010eb0((struct Data_AttachChildToVector_02010eb0_arg0 *) &arg0->padding_0[0x38], &arg0->padding_9c[0xE8] + 0xB400);
-    AttachChildToVector_02010eb0((struct Data_AttachChildToVector_02010eb0_arg0 *) &arg0->padding_0[0x38], &arg0->padding_9c[0x240] + 0xC00);
-    AttachChildToVector_02010eb0((struct Data_AttachChildToVector_02010eb0_arg0 *) &arg0->padding_0[0x38], &arg0->padding_0[0x84] + 0xB800);
-    AttachChildToVector_02010eb0((struct Data_AttachChildToVector_02010eb0_arg0 *) &arg0->padding_0[0x38], &arg0->padding_0[0x74] + 0xBC00);
+    AddDisplayChild((struct Data_AttachChildToVector_02010eb0_arg0 *) &arg0->padding_0[0x38], &arg0->padding_9c[0x50] + 0x2400);
+    AddDisplayChild((struct Data_AttachChildToVector_02010eb0_arg0 *) &arg0->padding_0[0x38], &arg0->padding_9c[0x100]);
+    AddDisplayChild((struct Data_AttachChildToVector_02010eb0_arg0 *) &arg0->padding_0[0x38], &arg0->padding_9c[0xE8] + 0xB400);
+    AddDisplayChild((struct Data_AttachChildToVector_02010eb0_arg0 *) &arg0->padding_0[0x38], &arg0->padding_9c[0x240] + 0xC00);
+    AddDisplayChild((struct Data_AttachChildToVector_02010eb0_arg0 *) &arg0->padding_0[0x38], &arg0->padding_0[0x84] + 0xB800);
+    AddDisplayChild((struct Data_AttachChildToVector_02010eb0_arg0 *) &arg0->padding_0[0x38], &arg0->padding_0[0x74] + 0xBC00);
     BindSceneScriptControls(arg0);
 }

@@ -1,5 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateTransferSceneConnection ov005_021e0e18_usa_global_method_raw
+#define gLid target_021a2b3c
+#define gSound target_020ca010
 #define UpdateTransferLocalClock target_02201128
 #define UpdateTransferDisplayBrightness target_021fb7d8
 #define UpdateMessageWindow target_020437b0
@@ -10,6 +12,7 @@
 #define GetTransferContext_020263b8 target_020263b8
 #define Transfer_GetByte31AA target_0202649c
 #define gBgLayers target_021a0ad0
+#define gMpMgr target_021a2b34
 /* NAMES END */
 typedef unsigned char u8;
 typedef int s32;
@@ -45,10 +48,10 @@ void *GetTransferContext_020263b8();
 u8 Transfer_GetByte31AA(void *);
 extern u8 *target_021a2b90;
 extern Slot gBgLayers[];
-extern Flags target_021a2b3c;
-extern void *target_021a2b34;
+extern Flags gLid;
+extern void *gMpMgr;
 extern u8 target_0219f010[];
-extern Object_020ca010 target_020ca010;
+extern Object_020ca010 gSound;
 }
 
 extern "C" void UpdateTransferSceneConnection(u8 *arg0) {
@@ -73,17 +76,17 @@ extern "C" void UpdateTransferSceneConnection(u8 *arg0) {
     arg0[0x254d] = arg0[0x254e] == 0;
     ((Member *)(arg0 + 0x38))->f3(*(int *)(arg0 + (*(int **)arg0)[-3] + 0x1c));
     UpdateTransferRemainingCounter(arg0);
-    if (target_021a2b3c.busy == 0) {
+    if (gLid.busy == 0) {
         bool ok = true;
-        if (IsChannelIdle(target_021a2b34) == 0)
+        if (IsChannelIdle(gMpMgr) == 0)
             ok = false;
         if (Transfer_GetByte31AA(GetTransferContext_020263b8()) == 0)
             ok = false;
-        target_021a2b3c.bad = !ok;
-        target_021a2b3c.good = ok;
-        target_020ca010.method_0200620c(*(s32 *)(target_0219f010 + 0xdc), 0);
+        gLid.bad = !ok;
+        gLid.good = ok;
+        gSound.method_0200620c(*(s32 *)(target_0219f010 + 0xdc), 0);
     } else {
-        target_020ca010.method_0200620c(0, 0);
+        gSound.method_0200620c(0, 0);
     }
     arg0[0x2530] = 0;
 }

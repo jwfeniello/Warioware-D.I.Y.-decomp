@@ -7,7 +7,7 @@
 #define GetMessageString target_0200c3cc
 #define FillTilemapSequence target_02009770
 #define CloseControlIfOpen target_0200e4a4
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define SetWidgetListVisibility target_020116a4
 #define DrawPromptText target_02038bbc
 #define ClearTopScreenTilemap target_02038c68
@@ -23,7 +23,7 @@ char *GetMessageString(unsigned char *, int);
 void FillTilemapSequence(BgLayer *, unsigned int, int, unsigned short, unsigned int, unsigned int);
 void CloseControlIfOpen(void *);
 void SetControlVisibility(void *, int);
-void SetAnimationActive(void *, int);
+void SetMotionReverse(void *, int);
 void SetWidgetListVisibility(void *, int);
 void DrawPromptText(ShipScreen *, CanvasSurface *, char *);
 void ClearTopScreenTilemap(ShipScreen *);
@@ -73,7 +73,7 @@ void OpenShipLockPage(ShipScreen *ship)
       enabled = 0;
     }
     SetControlVisibility(buttons + offset, enabled);
-    SetAnimationActive(buttons + offset, enabled);
+    SetMotionReverse(buttons + offset, enabled);
     i += 1;
   }
   while (i < SHIP_NAV_BUTTONS);

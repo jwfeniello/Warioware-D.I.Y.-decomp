@@ -2,32 +2,27 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define IsWirelessPeerIdle main_0201d4bc_usa_ast
 /* NAMES END */
+#include "wwdiy/multiplayer.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 
-extern u8 target_021a2b34[];
+extern MpMgr *target_021a2b34;   /* gMpMgr, the session object */
 
-s32 IsWirelessPeerIdle(void *arg0)
+/* 1 when the manager has an AID (is connected), the session has no error
+ * and no state step or error is pending. */
+s32 IsWirelessPeerIdle(MpSRMgr *manager)
 {
-  u8 value0;
-  u32 value1;
-  u32 value2;
-  u8 value3;
-  value0 = *((u8 *) (((u32) arg0) + 0x4));
-  value1 = *((u32 *) ((u32) target_021a2b34));
-  if (((u32) value0) < ((u32) 0x10u))
+  MpMgr *session;
+  int error;
+  session = target_021a2b34;
+  if ((u32)manager->myAid < MP_NO_AID)
   {
-    value2 = *((u32 *) (value1 + 0x23cc));
-    if (((u32) value2) == ((u32) 0))
-    {
-      ;
-    }
-    if ((((u32) value2) == ((u32) 0)) && (((u32) (*((u8 *) (value1 + 0x23bf)))) == ((u32) 0)))
+    error = session->error;
+    if ((error == 0) && (session->busy == 0))
     {
       return 1;
     }
   }
   return 0;
 }
-

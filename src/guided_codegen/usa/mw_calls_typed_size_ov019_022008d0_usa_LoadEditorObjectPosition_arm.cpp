@@ -8,7 +8,7 @@
 #define GetObjectSize target_02030fec
 #define SetEntryAnimation target_02011960
 #define SetEditorObjectPositionClamped target_021fb9cc
-#define ClearFlagAndRefresh_0200d49c target_0200d49c
+#define JumpMotionToEnd target_0200d49c
 #define IsObjectInFrontOf target_02031b7c
 #define gMessageBank target_021a2760
 #define gNoCallback target_020bfc00
@@ -45,7 +45,7 @@ void SetObjectAnimationPreviewParams(EditorSprite *, u8 *game, int object, int a
     UpdateEditorObjectAnimationRecord(EditorSprite *, u8 *game, int object),
     SetEntryAnimation(EditorControl *, int, int),
     SetEditorObjectPositionClamped(MicrogameEditor *, int x, int y, int sound),
-    ClearFlagAndRefresh_0200d49c(u8 *animation);
+    JumpMotionToEnd(u8 *animation);
 /* GetObjectSize: the object's size n, (n + 1) * 16 pixels. */
 int IsObjectInFrontOf(u8 *game, int object, int other), GetObjectSize(u8 *game, int object);
 }
@@ -229,8 +229,8 @@ extern "C" void LoadEditorObjectPosition(MicrogameEditor *editor, int refresh) {
   ((EnabledBit *)&editor->TOOLBAR(11).inputFlags)->enabled = 1;
   ((EnabledBit *)&editor->TOOLBAR(10).inputFlags)->enabled = 0;
   ((EnabledBit *)&editor->TOOLBAR(12).inputFlags)->enabled = 0;
-  ClearFlagAndRefresh_0200d49c(editor->TOOLBAR(10).animation);
-  ClearFlagAndRefresh_0200d49c(editor->TOOLBAR(12).animation);
+  JumpMotionToEnd(editor->TOOLBAR(10).animation);
+  JumpMotionToEnd(editor->TOOLBAR(12).animation);
   GetSpriteTileOffsetForEngine(editor->tileGraphics[0]);
   LoadEditorRegionTilemap_021f81ac(editor, !((VisibleBit *)&editor->referenceSprite.flags)->visible);
   {

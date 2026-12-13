@@ -11,7 +11,7 @@
 #define DrawMicrogameThumbnail target_0202c934
 #define DestructMicrogameRuntime target_01ff9ca0
 #define OperatorDelete_02002878 target_02002878
-#define InitPreviewDescriptor target_02016854
+#define SetTileLayer target_02016854
 #define GetSpriteTileOffsetForEngine target_020168f8
 /* NAMES END */
 #include "wwdiy/makermatic.h"
@@ -23,7 +23,7 @@ u8 *Alloc(unsigned), *ConstructMicrogameRuntime_01ff9bc0(u8 *);
 void ResetMicrogameRuntime(u8 *, int), DecodeMicrogameRulesAndInitializeObjects(u8 *),
     InitCanvasSurface(CanvasSurface *, int, int),
     DrawMicrogameThumbnail(u8 *, CanvasSurface *, int, int, int), DestructMicrogameRuntime(u8 *),
-    OperatorDelete_02002878(u8 *), InitPreviewDescriptor(MakerMaticPreview *, CanvasSurface *, int, int),
+    OperatorDelete_02002878(u8 *), SetTileLayer(MakerMaticPreview *, CanvasSurface *, int, int),
     GetSpriteTileOffsetForEngine(MakerMaticPreview *);
 }
 /* The microgame runtime object (wwdiy/microgame.h); its first word is the
@@ -61,7 +61,7 @@ extern "C" void DrawMakerGameThumbnails(MakerMatic *scene) {
       }
     }
   }
-  InitPreviewDescriptor(&scene->preview, &scene->thumbnails[gMakerMaticSlot], MAKERMATIC_PREVIEW_MODE,
+  SetTileLayer(&scene->preview, &scene->thumbnails[gMakerMaticSlot], MAKERMATIC_PREVIEW_MODE,
                   1);
   GetSpriteTileOffsetForEngine(&scene->preview);
 }

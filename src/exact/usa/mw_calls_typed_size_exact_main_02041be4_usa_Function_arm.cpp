@@ -4,8 +4,8 @@
 #define RestartSpriteAnimation target_02042e00
 #define LoadPaletteData target_02007a08
 #define GetBackgroundLayerIndex target_02009c9c
-#define UpdateAnimationTimer target_0200d814
-#define StartWidgetMotion target_0200d78c
+#define ClearMotion target_0200d814
+#define PushMotionKeyframe target_0200d78c
 #define PlaceCaseSprite220 target_02042420
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define FillTilemapRange target_02008e20
@@ -27,8 +27,8 @@ typedef signed int s32;
   do {                                                    \
     MenuSprite *q_ = (p);                                 \
     if (q_ != 0) {                                        \
-      UpdateAnimationTimer(q_->motion);                   \
-      StartWidgetMotion(q_->motion, 0, -1, 0, 0, 0, 1);   \
+      ClearMotion(q_->motion);                   \
+      PushMotionKeyframe(q_->motion, 0, -1, 0, 0, 0, 1);   \
     }                                                     \
   } while (0)
 
@@ -41,8 +41,8 @@ extern const u8 target_020b8030[];
 extern const s16 target_020b805c[];
 extern const s16 target_020b8086[];
 void PlaceCaseSprite220(CreationCase *, MenuSprite *);
-void UpdateAnimationTimer(void *);
-void StartWidgetMotion(void *, int, int, int, int, int, int);
+void ClearMotion(void *);
+void PushMotionKeyframe(void *, int, int, int, int, int, int);
 void RestartSpriteAnimation(CreationCase *, MenuSprite *, int);
 int GetSpriteShapeSizeIndex(s32);
 void LoadPaletteData(void *, int, s32, int, int);

@@ -1,26 +1,26 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define FindWorkerRecordIndex main_02022044_usa_FindWorkerRecordIndex
-#define AreEntriesEquivalent target_02024aec
+#define FindFriendIndex main_02022044_usa_FindWorkerRecordIndex
+#define IsSameFriend target_02024aec
 #define GetNetworkStatusFlags target_020249b4
 /* NAMES END */
 typedef unsigned char u8;
-struct Record {
-  int fields[3];
-};
+#include "wwdiy/transfer_worker.h"
 extern "C" {
 int GetNetworkStatusFlags(int);
-int AreEntriesEquivalent(void *, Record *, int);
+int IsSameFriend(TransferUserData *, TransferFriend *, int);
 }
 
-extern "C" int FindWorkerRecordIndex(u8 *state, int key) {
+/* Finds the friend in the status snapshot that matches `key` (probably a
+ * friend code or token; IsSameFriend compares with the user data
+ * at hand). Returns -1 for a key GetNetworkStatusFlags rejects, for the
+ * player's own record, or when no friend matches. */
+extern "C" int FindFriendIndex(TransferWorker *worker, int key) {
   if (!GetNetworkStatusFlags(key))
     return -1;
-  if (AreEntriesEquivalent(*(void **)(state + 0x31c0), *(Record **)(state + 0x90),
-                      key))
+  if (IsSameFriend(worker->statusUserData, worker->selfFriend, key))
     return -1;
-  for (int i = 0; i < *(int *)(state + 0x8c); ++i)
-    if (AreEntriesEquivalent(*(void **)(state + 0x31c0),
-                        *(Record **)(state + 0x31cc) + i, key))
+  for (int i = 0; i < (int)worker->friendCount; ++i)
+    if (IsSameFriend(worker->statusUserData, worker->statusFriends + i, key))
       return i;
   return -1;
 }

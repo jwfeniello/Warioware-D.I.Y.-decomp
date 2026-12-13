@@ -5,7 +5,7 @@
 #define IsEditedPatternLocked ov018_021ec084_usa_m2c
 #define ReleaseSongArrangementResources target_021eeb3c
 #define gEditLock target_021a2c24
-#define CopyGraphicsDataToVram target_02008f1c
+#define CopyTilemapCells target_02008f1c
 #define gBgLayers target_021a0ad0
 #define gMusicEditPatternIndex target_021a2bac
 #define gMusicEditSong target_021a2c50
@@ -15,7 +15,7 @@ typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
 
- CopyGraphicsDataToVram();
+ CopyTilemapCells();
  ReleaseSongArrangementResources();
 extern s32 gBgLayers;
 extern s32 gMusicEditPatternIndex;
@@ -30,7 +30,7 @@ void CallReleaseSongArrangementResources(void) {
 /* Copies images[5] of the note editor into VRAM. It is called through the
  * note editor's callback table. */
 void LoadSoundPanelPalette(NoteEditor *editor) {
-    CopyGraphicsDataToVram(&gBgLayers, 0, editor->images[5].data, 0, (s32) editor->images[5].size);
+    CopyTilemapCells(&gBgLayers, 0, editor->images[5].data, 0, (s32) editor->images[5].size);
 }
 
 /* Returns whether the pattern being edited is locked: never when the edit

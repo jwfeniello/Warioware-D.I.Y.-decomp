@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawTransferPanelText ov005_021fc768_usa_DrawSceneText_v0
 #define NNSi_G2dGetTextDirection target_02037360
-#define HandleResourceChunk1A target_0200b8a0
+#define HandleTextColorModeTag target_0200b8a0
 #define NNSi_G2dTextCanvasDrawTaggedText target_0208b9cc
 #define QueueCanvasToVram target_01ff87cc
 #define DrawTextWithRect target_021f7e90
@@ -35,7 +35,7 @@ int NNSi_G2dFontGetTextWidth(void*,int,const char*);
 }
 
 struct TextExtent {int width,height;};
-extern "C"{extern u8 HandleResourceChunk1A[],gMessageBank[],gBgLayers[],*target_021a2b90;
+extern "C"{extern u8 HandleTextColorModeTag[],gMessageBank[],gBgLayers[],*target_021a2b90;
 void NNSi_G2dTextCanvasDrawTaggedText(TextCanvas*,int,int,int,const char*,u8*,void*,Direction);
 void NNSi_G2dTextCanvasDrawString(TextCanvas*,int,int,int,const char*,int,Direction);
 void QueueCanvasToVram(u8*,int,int);
@@ -47,5 +47,5 @@ extern "C" void DrawTransferPanelText(u8 *scene,const char *text){
 (*(CanvasMethods**)(scene+0x28c14))->clear((CharCanvas*)(scene+0x28c00),0);
 
 if(text){TextExtent size;DrawTextWithRect(&size,(TextCanvas*)(scene+0x28c18),text);int x,y;y=84-size.height/2;x=(256-size.width)/2;
-NNSi_G2dTextCanvasDrawTaggedText((TextCanvas*)(scene+0x28c18),x,y,1,text,HandleResourceChunk1A,0,NNSi_G2dGetTextDirection(*(void**)(scene+0x28c1c)));}
+NNSi_G2dTextCanvasDrawTaggedText((TextCanvas*)(scene+0x28c18),x,y,1,text,HandleTextColorModeTag,0,NNSi_G2dGetTextDirection(*(void**)(scene+0x28c1c)));}
 QueueCanvasToVram(scene+0x28bd8,22,32);}

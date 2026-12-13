@@ -3,7 +3,7 @@
 #define SaveShelfAndLeave ov002_021e4448_usa_point_update
 #define SaveShelf target_020400f8
 #define PlaySoundEffect target_02005ba4
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -14,7 +14,7 @@ typedef s32 M2C_UNK;
 
 extern M2C_UNK gShopSteps;
 void PlaySoundEffect(void *, s32);
-void ShowControlWithParams(void *, s32, s32, s32, u8);
+void StartDisplayFade(void *, s32, s32, s32, u8);
 void SaveShelf(void *);
 
 /* Places the item and leaves the shop (step 35; ShowShopRecordResult
@@ -31,7 +31,7 @@ void SaveShelfAndLeave(ShopScene *scene) {
     scene->base.control.flags |= SCENE_CONTROL_LOCKED;
     SaveShelf(&scene->shelf);
     last = 1;
-    ShowControlWithParams(&scene->fade, SCENE_FADE_OUT, 0x10, 1, last);
+    StartDisplayFade(&scene->fade, SCENE_FADE_OUT, 0x10, 1, last);
     {
         struct Point { s32 x, y; } point;
         point.x = M2C_FIELD(&gShopSteps, s32 *, SHOP_STEP_COMMIT_SELECTION_SET * 8);

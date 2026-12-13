@@ -4,7 +4,7 @@
 #define SetControlVisibility target_0200ea20
 #define gGraphicsEditColor target_021a2b78
 #define SetEntryAnimation target_02011960
-#define SelectNodeEntry target_02011cc8
+#define SelectRadioButton target_02011cc8
 #define RefreshGraphicsCanvasControls target_021ef030
 /* NAMES END */
 typedef unsigned int u32;
@@ -17,7 +17,7 @@ typedef s32 M2C_UNK;
 extern s16 gGraphicsEditColor; /* colour, probably */
 void SetControlVisibility(void *, s32);
 void SetEntryAnimation(void *, s32, s32);
-void SelectNodeEntry(void *, s16);
+void SelectRadioButton(void *, s16);
 void RefreshGraphicsCanvasControls(void *);
 
 /* Controls of the main tools: runs the common control refresh, then sets
@@ -49,7 +49,7 @@ void ShowGraphicsMainModeControls(GraphicsEditor *editor) {
     GRAPHICS_SET_ACTIVE(&editor->toolButtons[3].widget, editor->subEditLarge);
     GRAPHICS_SET_ACTIVE(&editor->toolButtons[7].widget, editor->subEditLarge);
     SetControlVisibility(&editor->frameList, 0);
-    SelectNodeEntry(&editor->colorGroup, gGraphicsEditColor);
+    SelectRadioButton(&editor->colorGroup, gGraphicsEditColor);
     SetControlVisibility(&editor->toolCursors[0], 1);
     SetEntryAnimation(&editor->toolPanel[7], 0, (s32) editor->subEditLarge);
     SetControlVisibility(&editor->toolPanel[7], 1);

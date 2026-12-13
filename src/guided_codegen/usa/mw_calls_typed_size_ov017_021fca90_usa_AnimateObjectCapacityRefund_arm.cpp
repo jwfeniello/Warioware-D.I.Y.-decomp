@@ -4,7 +4,7 @@
 #define gGraphicsSelectorObject target_021a2ba4
 #define GetFreeObjectTileCount target_0203135c
 #define DrawNumber target_02037970
-#define SetAnimationCallback target_0200ee5c
+#define PlayMotionWithCallback target_0200ee5c
 #define gSaveWriteRecord target_021cb850
 #define gMainBg1 target_021a0ae4
 #define CountArtBlocks target_02031200
@@ -37,7 +37,7 @@ void PlaySoundEffect(GraphicsSound *, int), CopyTilemap(u8 *, int, int, Graphics
     RenderResizedAnimationFrames(GraphicsObjectMenu *, int, int, int),
     SetUpAnimationPlayer(GraphicsObjectMenu *, int),
     SetObjectCapacitySprite_021ff348(GraphicsObjectMenu *, int),
-    SetAnimationCallback(void *, int, MemberCallbackRecord);
+    PlayMotionWithCallback(void *, int, MemberCallbackRecord);
 }
 
 /* Entries of the callback table. */
@@ -83,9 +83,9 @@ extern "C" int AnimateAnimationDeletion(GraphicsObjectMenu *menu, GraphicsWidget
   SetObjectCapacitySprite_021ff348(menu, GetFreeObjectTileCount(*game));
   MemberCallbackRecord cb0 = target_02205524[CALLBACK_RESET_FRAME_PANEL];
   cb0.encodedThisAdjustment -= 112;
-  SetAnimationCallback(&menu->framePanel, 0, cb0);
+  PlayMotionWithCallback(&menu->framePanel, 0, cb0);
   MemberCallbackRecord cb1 = target_02205524[CALLBACK_RESET_COST_DISPLAY];
   cb1.encodedThisAdjustment -= 112;
-  SetAnimationCallback(&menu->costList, 0, cb1);
+  PlayMotionWithCallback(&menu->costList, 0, cb1);
   return 1;
 }

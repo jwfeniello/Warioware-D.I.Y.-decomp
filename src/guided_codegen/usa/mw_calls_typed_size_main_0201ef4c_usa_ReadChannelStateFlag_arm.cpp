@@ -1,24 +1,26 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ReadChannelStateFlag main_0201ef4c_usa_ReadChannelStateFlag
+#define IsMpScanning main_0201ef4c_usa_ReadChannelStateFlag
 #define DisableIrq target_02094b6c
 #define SetIrqDisableBit target_02094b80
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/multiplayer.h"
 extern "C" {
 unsigned DisableIrq();
 void SetIrqDisableBit(unsigned);
 }
+/* Disables interrupts for its lifetime. */
 struct InterruptGuard {
   unsigned prior;
   InterruptGuard() : prior(DisableIrq()) {}
   ~InterruptGuard() { SetIrqDisableBit(prior); }
 };
 
-extern "C" int ReadChannelStateFlag(u8 *s) {
+/* Whether a WM scan is running (MpMgr.scanning). */
+extern "C" int IsMpScanning(MpMgr *session) {
   int result;
   {
     InterruptGuard irq;
-    result = s[0x23c1];
+    result = session->scanning;
   }
   return result;
 }

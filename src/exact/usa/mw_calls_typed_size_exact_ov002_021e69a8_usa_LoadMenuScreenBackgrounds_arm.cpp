@@ -5,7 +5,7 @@
 #define QueueCanvasToVram target_01ff87cc
 #define LoadCharacterGraphicsFile target_020088e0
 #define FillTilemapRange target_02008e20
-#define InitAndSetField40 target_020176ac
+#define SetHelpTextAndRestart target_020176ac
 #define gBgLayers target_021a0ad0
 #define QueueCanvasToVramDmaCopy target_01ff87fc
 #define LoadTileResourceAt target_02008fac
@@ -14,9 +14,9 @@
 #define gFont target_021a0a38
 #define gPalettes target_021a0a6c
 #define LoadTwoResources target_0200136c
-#define LoadBackgroundGraphicsFromHeader target_02008154
+#define ClearGraphicsVram target_02008154
 #define DmaCopyGraphicsTiles_020084d0 target_020084d0
-#define DrawTextToBackgroundLayer target_02016fe4
+#define SetupHelpTextLayer target_02016fe4
 #define LoadMenuBackgroundResources target_02040bd0
 #define LoadMenuScreenResource target_02040c04
 /* NAMES END */
@@ -70,7 +70,7 @@ void QueueCanvasToVram(unsigned, unsigned, unsigned);
 void QueueCanvasToVramDmaCopy(unsigned, unsigned, unsigned, unsigned, unsigned);
 void LoadTwoResources(unsigned);
 void LoadBackgroundDefault(unsigned, unsigned, unsigned, unsigned);
-void LoadBackgroundGraphicsFromHeader(unsigned);
+void ClearGraphicsVram(unsigned);
 void DmaCopyGraphicsTiles_020084d0(unsigned, unsigned, unsigned);
 void LoadCharacterGraphicsFile(unsigned, unsigned, unsigned, unsigned);
 void FillTilemapRange(unsigned, unsigned);
@@ -79,9 +79,9 @@ void LoadScreenTilemap(unsigned, const void *, unsigned, unsigned);
 void FillTilemapSequence(unsigned, unsigned, unsigned, unsigned, unsigned,
                      unsigned);
 unsigned GetBackgroundLayerIndex(unsigned);
-void DrawTextToBackgroundLayer(unsigned, unsigned, unsigned, unsigned, unsigned,
+void SetupHelpTextLayer(unsigned, unsigned, unsigned, unsigned, unsigned,
                      unsigned);
-void InitAndSetField40(unsigned, unsigned);
+void SetHelpTextAndRestart(unsigned, unsigned);
 void LoadMenuBackgroundResources(unsigned);
 void LoadMenuScreenResource(unsigned);
 }
@@ -169,7 +169,7 @@ extern "C" void LoadViewBackgrounds(unsigned scene,
       QueueCanvasToVram(scene + 0x2638, 0x14, 0);
       LoadScreenTilemap(layers, gShopHomeSelect, 0, 0);
       FillTilemapRange(layers + 0x28, 0U);
-      InitAndSetField40(scene + 0x22E4, 0);
+      SetHelpTextAndRestart(scene + 0x22E4, 0);
       return;
     case 2:
     case 3:
@@ -190,7 +190,7 @@ extern "C" void LoadViewBackgrounds(unsigned scene,
           1;
       *(unsigned char *)((((GetBackgroundLayerIndex(0x16) * 0x14) + layers)) + 0x10) =
           1;
-      InitAndSetField40(scene + 0x22E4, 0);
+      SetHelpTextAndRestart(scene + 0x22E4, 0);
       return;
     case 4:
       LoadBackgroundDefault(palettes, 0x14, ((unsigned)gShopShelfPalette), 0);
@@ -216,7 +216,7 @@ extern "C" void LoadViewBackgrounds(unsigned scene,
       LoadScreenTilemap(layers + 0x3C, gShopBoard, 0, 0);
       FillTilemapRange(layers + 0x3C, 0U);
       FillTilemapSequence(layers + 0x3C, 8U, 4, 0xD001U, 0x17U, 0x11U);
-      InitAndSetField40(scene + 0x22E4, 0);
+      SetHelpTextAndRestart(scene + 0x22E4, 0);
       return;
     case 6:
       LoadBackgroundDefault(palettes, 0x14, ((unsigned)gShopBoardPalette), 0);
@@ -225,12 +225,12 @@ extern "C" void LoadViewBackgrounds(unsigned scene,
       LoadScreenTilemap(
           layers, (const void *)(target_021ed24c[0xEC / 4]), 0, 0);
       LoadScreenTilemap(layers + 0x28, gShopFrame, 0, 0);
-      InitAndSetField40(scene + 0x22E4, 0);
+      SetHelpTextAndRestart(scene + 0x22E4, 0);
       return;
     case 7:
       LoadBackgroundDefault(palettes, 0x14, ((unsigned)gShopPlayPalette), 0);
       LoadCharacterGraphicsFile(0x14, ((unsigned)gShopPlayGraphics), 0, 1);
-      LoadBackgroundGraphicsFromHeader(0x17);
+      ClearGraphicsVram(0x17);
       LoadScreenTilemap(layers, gShopMonitorBack, 0, 0);
       if (((Flags *)(scene + 0x2dc53))->lastStages != 0) {
         title = ((unsigned)gShopMonitorLarge);
@@ -239,7 +239,7 @@ extern "C" void LoadViewBackgrounds(unsigned scene,
       }
       LoadScreenTilemap(layers + 0x28, (const void *)(title), 0, 0);
       FillTilemapRange(layers + 0x3C, 0U);
-      DrawTextToBackgroundLayer(scene + 0x22E4, 0x17, 1, ((unsigned)gFont), 2,
+      SetupHelpTextLayer(scene + 0x22E4, 0x17, 1, ((unsigned)gFont), 2,
                       0x15);
       break;
     }

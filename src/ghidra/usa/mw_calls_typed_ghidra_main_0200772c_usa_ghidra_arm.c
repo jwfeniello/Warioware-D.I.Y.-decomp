@@ -1,28 +1,28 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define AcquireFileLockWait main_0200772c_usa_ghidra
+#define BeginBackupRequest main_0200772c_usa_ghidra
 #define OS_IsThreadTerminated target_02093410
 #define OS_Sleep target_020936b0
 /* NAMES END */
+#include "wwdiy/system.h"
 typedef unsigned int u32;
 typedef int s32;
 
-typedef int bool;
-typedef unsigned char undefined;
 extern s32 OS_IsThreadTerminated();
 extern s32 OS_Sleep();
 
-void AcquireFileLockWait(undefined *arg0)
-
+/* Waits, sleeping 5 ms at a time, until no worker request runs and the
+ * worker thread, if it was created, has ended; then marks the device
+ * busy for a new request. */
+void BeginBackupRequest(BackupDevice *device)
 {
-  int iVar1;
-  
-  while ((arg0[0x10d1] != '\0' ||
-         ((*(int *)(arg0 + 0x78) != 0 && (iVar1 = OS_IsThreadTerminated((int)(arg0 + 0xc)), iVar1 == 0)))))
+  int ended;
+
+  while ((device->busy != '\0' ||
+         ((device->threadId != 0 && (ended = OS_IsThreadTerminated((int)device->thread), ended == 0)))))
   {
-    OS_Sleep(5);
+    OS_Sleep(BACKUP_SLEEP_MS);
   }
-  arg0[0x10d1] = 1;
+  device->busy = 1;
   return;
 }
-

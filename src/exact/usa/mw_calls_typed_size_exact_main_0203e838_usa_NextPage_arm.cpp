@@ -3,7 +3,7 @@
 #define gKeyInput target_020c975c
 #define DynamicCast target_020b6384
 #define StartAnimationSimple target_0200d730
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define GetAbsoluteX target_0200eed4
 #define ClampInt_0203e654 target_0203e654
 #define PlaySoundEffect target_02005ba4
@@ -22,7 +22,7 @@ extern u8 gKeyInput[];
 extern u8 target_020c0544[];              /* RTTI of the control classes (DynamicCast to CSprite) */
 extern u8 target_020c0588[];
 MenuSprite *DynamicCast(MenuSprite *object, void *from, void *to, s32 offset);
-void UpdateAnimationTimer(u8 *motion);
+void ClearMotion(u8 *motion);
 /* Adds a keyframe at `time` showing animation `animation`. */
 void StartAnimationSimple(u8 *motion, s32 time, s32 animation);
 s32 GetAbsoluteX(void *control);
@@ -56,7 +56,7 @@ extern "C" void ShowNextShelfPage(Shelf *shelf, MenuSprite *arrow)
         sprite = DynamicCast(sprite, target_020c0544, target_020c0588, -1);
     }
     const MenuLayout *layout = sprite->layout;
-    UpdateAnimationTimer(sprite->motion);
+    ClearMotion(sprite->motion);
     StartAnimationSimple(sprite->motion, 0, SHELF_ANIM_NEXT + 1);
     StartAnimationSimple(sprite->motion, 8, SHELF_ANIM_NEXT);
     s32 page = -GetAbsoluteX(&shelf->strip) / SHELF_PAGE_WIDTH + 1;

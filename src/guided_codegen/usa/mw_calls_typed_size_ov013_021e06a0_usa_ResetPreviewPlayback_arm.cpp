@@ -5,28 +5,29 @@
 #define InitTempoTiming target_020346e8
 #define PositionArrangementTimelineMarkers target_021e1d4c
 #define ShowRecordPlaybackTime target_021e1e60
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define SetEntryAnimation target_02011960
 #define HideBgLayers_021e1984 target_021e1984
+#define gSound target_020ca010
 #define gEditLock target_021a2c24
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 #define ResetMenuSoundState target_02005f8c
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define ActivateButtonAndPlaySound target_02037bd4
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 #include "wwdiy/record_home.h"
 extern "C" {
-extern u8 target_0219f010[], target_020ca010[];
+extern u8 target_0219f010[], gSound[];
 extern SaveManagerHigh gSaveManagerHigh;
 extern int gEditLock;
 extern SceneCallback gRecordHomeHandlers[];
 void InitTempoTiming(MusicTiming *, int), PositionArrangementTimelineMarkers(RecordHome *),
     ShowRecordPlaybackTime(RecordHome *),
-    UpdateAnimationTimer(u8 *), SetSpriteAnimationIndex(u8 *, short),
+    ClearMotion(u8 *), SetSpriteAnimationIndex(u8 *, short),
     SetEntryAnimation(RecordHomeSprite *, int, int), HideBgLayers_021e1984(RecordHome *),
-    RestartControlAnimation(u8 *, int), ResetMenuSoundState(u8 *, int),
-    ShowControlWithParams(u8 *, int, int, int, int);
+    StartMotionDelay(u8 *, int), ResetMenuSoundState(u8 *, int),
+    StartDisplayFade(u8 *, int, int, int, int);
 }
 
 /* The rewind button (bars[HOME_BAR_REWIND]; also called with no button
@@ -41,7 +42,7 @@ extern "C" void ResetPreviewPlayback(RecordHome *home, RecordHomeSprite *button)
   InitTempoTiming(&home->timing, 0);
   PositionArrangementTimelineMarkers(home);
   ShowRecordPlaybackTime(home);
-  UpdateAnimationTimer(home->topSprites[HOME_TOP_PLAYHEAD].motion);
+  ClearMotion(home->topSprites[HOME_TOP_PLAYHEAD].motion);
   if (HOME_UBYTE(((RecordFile *)gSaveManagerHigh.writeRecord)->song.option))
     SetSpriteAnimationIndex(home->topSprites[HOME_TOP_PLAYHEAD].image, HOME_PLAYHEAD_OPTION_STOPPED);
   else

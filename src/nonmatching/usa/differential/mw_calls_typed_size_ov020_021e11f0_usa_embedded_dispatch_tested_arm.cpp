@@ -20,8 +20,9 @@
 #define SetSceneLayerParams target_02008ddc
 #define FillTilemapRange target_02008e20
 #define LoadTileResourceAt target_02008fac
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define gTouchInput target_020c97d8
+#define gSound target_020ca010
 #define gBgLayers target_021a0ad0
 #define OS_CreateThread target_02093140
 #define WakeThreadIfNotDone target_020933e0
@@ -61,7 +62,7 @@ extern M2C_UNK gSaveManagerHigh;
 extern M2C_UNK gPlaySteps;
 extern s32 gPlayTempo;
 extern s32 gTouchInput;
-extern s32 target_020ca010;
+extern s32 gSound;
 extern s32 gPalettes;
 extern s32 gBgLayers;
 extern s32 gSaveManager;
@@ -88,7 +89,7 @@ extern "C" void FillTilemapRange(...);
 extern "C" void LoadTileResourceAt(...);
 extern "C" void SetSpriteAnimationIndex(...);
 extern "C" void SetControlVisibility(...);
-extern "C" void AttachChildToVector_02010eb0(...);
+extern "C" void AddDisplayChild(...);
 extern "C" void SetItemStatus(...);
 extern "C" void SetDailyRecordEntry(...);
 extern "C" void ProcessField116C(...);
@@ -453,7 +454,7 @@ extern "C" void ov020_021e11f0_usa_embedded_dispatch(void *arg0) {
             break;
         }
         if ((gPlayMode == 2) && (gPlaySet == 1)) {
-            ReloadSlotSound(&target_020ca010, (SECOND_REG(target_020b3f68_pair(M2C_FIELD(arg0, s32 *, 0x4120C), 0xD)) & 1) + 1);
+            ReloadSlotSound(&gSound, (SECOND_REG(target_020b3f68_pair(M2C_FIELD(arg0, s32 *, 0x4120C), 0xD)) & 1) + 1);
         }
         outgoing_0 = 0x1000;
         outgoing_4 = 0x12;
@@ -464,8 +465,8 @@ extern "C" void ov020_021e11f0_usa_embedded_dispatch(void *arg0) {
             WakeThreadLocked(((u8 *)arg0) + 0x4122C);
             WakeThreadIfNotDone(((u8 *)arg0) + 0x4122C);
         }
-        AttachChildToVector_02010eb0(((u8 *)arg0) + 0x2704, ((u8 *)arg0) + 0xC9A4);
-        AttachChildToVector_02010eb0(((u8 *)arg0) + 0x2704, ((u8 *)arg0) + 0xCA80);
+        AddDisplayChild(((u8 *)arg0) + 0x2704, ((u8 *)arg0) + 0xC9A4);
+        AddDisplayChild(((u8 *)arg0) + 0x2704, ((u8 *)arg0) + 0xCA80);
         ProcessField116C(((u8 *)arg0) + 0x3F824);
         LoadSceneGraphicsData(((u8 *)arg0) + 0x3F824, 0x18);
     }

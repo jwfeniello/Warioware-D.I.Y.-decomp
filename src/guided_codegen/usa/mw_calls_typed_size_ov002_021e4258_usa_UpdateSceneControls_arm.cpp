@@ -2,7 +2,8 @@
 #define LeaveWithoutPlacingItem ov002_021e4258_usa_UpdateSceneControls
 #define ResetMenuSoundState target_02005f8c
 #define gEditLock target_021a2c24
-#define ShowControlWithParams target_02012198
+#define gSound target_020ca010
+#define StartDisplayFade target_02012198
 #define ActivateButtonAndPlaySound target_02037bd4
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
@@ -11,11 +12,11 @@ typedef unsigned char u8;
 
 extern "C" {
 /* data_020ca010: the sound system ResetMenuSoundState works on. */
-extern u8 target_020ca010[];
+extern u8 gSound[];
 extern u8 gEditLock[];
 extern u8 gShopSteps[];
 void ResetMenuSoundState(u8 *, int);
-void ShowControlWithParams(SceneFade *, int, int, int, int);
+void StartDisplayFade(SceneFade *, int, int, int, int);
 void ActivateButtonAndPlaySound(ShopScene *, int, int, int, int);
 }
 
@@ -30,7 +31,7 @@ extern "C" void LeaveWithoutPlacingItem(ShopScene *scene, int button) {
   ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
   scene->base.control.flag21 = 1;
   scene->base.control.flags |= SCENE_CONTROL_LOCKED;
-  ShowControlWithParams(&scene->fade, SCENE_FADE_OUT, 16, 1, 1);
+  StartDisplayFade(&scene->fade, SCENE_FADE_OUT, 16, 1, 1);
   {
     MemberCallbackRecord callback =
         *(MemberCallbackRecord *)(gShopSteps + SHOP_STEP_COMMIT_SELECTION_CLEAR * 8);
@@ -39,5 +40,5 @@ extern "C" void LeaveWithoutPlacingItem(ShopScene *scene, int button) {
   }
   if (*(int *)(gEditLock) != 2)
     return;
-  ResetMenuSoundState(target_020ca010, 16);
+  ResetMenuSoundState(gSound, 16);
 }

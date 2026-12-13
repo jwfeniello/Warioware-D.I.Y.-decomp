@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartPanelScrollTracks ov018_021e01e4_usa_StartPanelScrollTracks
-#define StartWidgetMotionDefault target_0200d75c
-#define UpdateAnimationTimer target_0200d814
+#define PushShownMotionKeyframe target_0200d75c
+#define ClearMotion target_0200d814
 #define gMusicEditTrack target_021a2c48
 #define ToggleSoundSubPanel target_021e68f0
 #define UpdateTrackSelectorSprite target_021eadfc
@@ -12,8 +12,8 @@ extern "C" {
 extern int gMusicEditTrack;
 extern MusicCallback target_02207820[]; /* member-function table */
 void ToggleSoundSubPanel(NoteEditor *, MusicWidget *), UpdateTrackSelectorSprite(NoteEditor *),
-    UpdateAnimationTimer(void *),
-    StartWidgetMotionDefault(void *, unsigned short, int, int, int, int);
+    ClearMotion(void *),
+    PushShownMotionKeyframe(void *, unsigned short, int, int, int, int);
 }
 /* MusicWidget.motionFlags as bits: bit 0 is tested as a bitfield, since
  * `(motionFlags & 1) == 0` compiles differently. */
@@ -45,15 +45,15 @@ extern "C" void StartPanelScrollTracks(NoteEditor *editor) {
     second = &editor->panelWidgets[2];
     third = &editor->panelWidgets[1];
     distance = 70 - editor->trackListShift * 13;
-    UpdateAnimationTimer(first->motion);
-    UpdateAnimationTimer(second->motion);
-    UpdateAnimationTimer(third->motion);
-    StartWidgetMotionDefault(first->motion, 0U, -1, 0, 0, 4);
-    StartWidgetMotionDefault(first->motion, 8U, -1, 0, (int)distance, 0);
-    StartWidgetMotionDefault(second->motion, 0U, -1, 0, 0, 4);
-    StartWidgetMotionDefault(second->motion, 8U, -1, 0, (int)distance, 0);
-    StartWidgetMotionDefault(third->motion, 0U, -1, 0, 0, 4);
-    StartWidgetMotionDefault(third->motion, 8U, -1, 0, (int)distance, 0);
+    ClearMotion(first->motion);
+    ClearMotion(second->motion);
+    ClearMotion(third->motion);
+    PushShownMotionKeyframe(first->motion, 0U, -1, 0, 0, 4);
+    PushShownMotionKeyframe(first->motion, 8U, -1, 0, (int)distance, 0);
+    PushShownMotionKeyframe(second->motion, 0U, -1, 0, 0, 4);
+    PushShownMotionKeyframe(second->motion, 8U, -1, 0, (int)distance, 0);
+    PushShownMotionKeyframe(third->motion, 0U, -1, 0, 0, 4);
+    PushShownMotionKeyframe(third->motion, 8U, -1, 0, (int)distance, 0);
     first->motionFlags = (u8)((first->motionFlags & ~1) | 1);
     second->motionFlags = (u8)((second->motionFlags & ~1) | 1);
     third->motionFlags = (u8)((third->motionFlags & ~1) | 1);

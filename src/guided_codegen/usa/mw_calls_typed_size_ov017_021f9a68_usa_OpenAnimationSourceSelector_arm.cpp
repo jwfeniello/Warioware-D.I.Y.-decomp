@@ -19,11 +19,11 @@
 #define OpenAnimationSourcePanel target_021fe98c
 #define ArrangeEditorFramePreviews target_021fe9f0
 #define EnableButtonAndRefresh target_0200e47c
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
-#define SetModeIfChanged target_020176c4
+#define SetHelpText target_020176c4
 #define SetEntryAnimation target_02011960
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
@@ -42,10 +42,10 @@ void ShowAnimationSourcePrompt(GraphicsObjectMenu *), RefreshObjectSlotIcons(Gra
     LoadAnimationSourceScreen(GraphicsObjectMenu *), RefreshSourceObjectButtons(GraphicsObjectMenu *),
     OpenAnimationSourcePanel(GraphicsObjectMenu *), ArrangeEditorFramePreviews(GraphicsObjectMenu *),
     SeekControlAnimationToEnd(void *), SetControlVisibility(void *, int), CloseControlIfOpen(void *),
-    EnableButtonAndRefresh(GraphicsWidget *), SetAnimationActive(GraphicsWidget *, int),
+    EnableButtonAndRefresh(GraphicsWidget *), SetMotionReverse(GraphicsWidget *, int),
     MoveWidgetToAbsolutePositionAlt(GraphicsWidgetList *, int, int, int, int),
-    SetModeIfChanged(void *, int), SetEntryAnimation(GraphicsWidget *, int, int),
-    ShowControlWithParams(void *, int, int, int, int);
+    SetHelpText(void *, int), SetEntryAnimation(GraphicsWidget *, int, int),
+    StartDisplayFade(void *, int, int, int, int);
 }
 
 /* Entries of the callback table. */
@@ -93,7 +93,7 @@ extern "C" void OpenAnimationSourceSelector(GraphicsObjectMenu *menu) {
   CloseControlIfOpen(&menu->menuButtons[5]);
   CloseControlIfOpen(&menu->menuButtons[6]);
   EnableButtonAndRefresh(&menu->menuButtons[MENU_BUTTON_OK]);
-  SetAnimationActive(&menu->menuButtons[MENU_BUTTON_CANCEL], 1);
+  SetMotionReverse(&menu->menuButtons[MENU_BUTTON_CANCEL], 1);
   CloseControlIfOpen(&menu->menuButtons[MENU_BUTTON_BACK]);
   MoveWidgetToAbsolutePositionAlt(&menu->digitList, 72, 0, 8, 4);
   SeekControlAnimationToEnd(&menu->digitList);
@@ -103,7 +103,7 @@ extern "C" void OpenAnimationSourceSelector(GraphicsObjectMenu *menu) {
   SetControlVisibility(&menu->resizePanel, 0);
   SetControlVisibility(&menu->previewList, 0);
   SetControlVisibility(&menu->sizeIconList, 0);
-  SetModeIfChanged(menu->helpText, GetMessageString(gMessageBank, HELP_SOURCE_SELECTOR));
+  SetHelpText(menu->helpText, GetMessageString(gMessageBank, HELP_SOURCE_SELECTOR));
   SetEntryAnimation(&menu->menuButtons[MENU_BUTTON_OK], 0, 0);
   MemberCallbackRecord cb0 = target_02205524[CALLBACK_SOURCE_OK];
   cb0.encodedThisAdjustment -= 112;
@@ -112,5 +112,5 @@ extern "C" void OpenAnimationSourceSelector(GraphicsObjectMenu *menu) {
   cb1.encodedThisAdjustment -= 112;
   *(MemberCallbackRecord *)&menu->menuButtons[MENU_BUTTON_CANCEL].pressCallback = cb1;
   if (gScreens[SCREEN_BUSY])
-    ShowControlWithParams(menu->fadeControl, 1, 16, 1, 1);
+    StartDisplayFade(menu->fadeControl, 1, 16, 1, 1);
 }

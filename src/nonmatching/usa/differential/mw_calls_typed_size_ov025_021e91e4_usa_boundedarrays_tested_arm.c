@@ -2,12 +2,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define gScreens target_020c94f4
 #define SetControlVisibility target_0200ea20
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define SetSpriteAnimParams target_020118bc
 #define SetSpriteAnimationIndex target_0200aa2c
 #define gPalettes target_021a0a6c
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define gBgLayers target_021a0ad0
+#define gOamSystem target_021a0b70
 #define gPlayHighScores target_021a2c6c
 #define _s32_div_f target_020b3f68
 #define LoadPaletteFromBuffer target_02007b0c
@@ -15,7 +16,7 @@
 #define LoadCharacterGraphicsFile target_020088e0
 #define SetSceneLayerParams target_02008ddc
 #define LoadTileResourceAt target_02008fac
-#define LoadSceneResourceMemory target_0200b1c0
+#define QueueObjCharData target_0200b1c0
 #define gMainBg1 target_021a0ae4
 #define gSubBg1 target_021a0b34
 #define LoadTwoResources target_0200136c
@@ -72,7 +73,7 @@ extern struct E12 gPalettes[];
 extern M2C_UNK gBgLayers;
 extern M2C_UNK target_021a0af8;
 extern M2C_UNK target_021a0b48;
-extern M2C_UNK target_021a0b70;
+extern M2C_UNK gOamSystem;
 extern s32 target_021f0810;
 extern s32 target_021f096c;
 extern s32 target_021f097c;
@@ -95,9 +96,9 @@ void LoadSceneBackgroundCharData(s32, u32 *, s32, s32);
 void SetSceneLayerParams(struct Data_SetSceneLayerParams_arg0 *, s16, s32);
 void LoadTileResourceAt(void *, s32, struct Data_LoadTileResourceAt_arg2 *);
 void SetSpriteAnimationIndex(struct Data_SetSpriteAnimationIndex_arg0 *, s16);
-void LoadSceneResourceMemory(void *, s32, u32 *, s32, u8);
+void QueueObjCharData(void *, s32, u32 *, s32, u8);
 void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
-void AttachChildToVector_02010eb0(struct Data_AttachChildToVector_02010eb0_arg0 *, void *);
+void AddDisplayChild(struct Data_AttachChildToVector_02010eb0_arg0 *, void *);
 void SetSpriteAnimParams(void *, s32, s32, s32);
 
 void ov025_021e91e4_usa_boundedarrays_v0(void *arg0) {
@@ -143,9 +144,9 @@ void ov025_021e91e4_usa_boundedarrays_v0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x44FDC) = 0;
     M2C_FIELD(arg0, s8 *, 0x44FE1) = 1;
     outgoing_0 = 1;
-    LoadSceneResourceMemory(&target_021a0b70, 0x10, &target_021f1858, 0, outgoing_0);
+    QueueObjCharData(&gOamSystem, 0x10, &target_021f1858, 0, outgoing_0);
     outgoing_0 = 1;
-    LoadSceneResourceMemory(&target_021a0b70, 0x20, &target_021f3310, 0, outgoing_0);
+    QueueObjCharData(&gOamSystem, 0x20, &target_021f3310, 0, outgoing_0);
     LoadPaletteFromBuffer((struct Data_LoadPaletteFromBuffer_arg0 *) &gPalettes[GetSpriteShapeSizeIndex(0x18)], &target_021f0a4c, 0);
     LoadPaletteFromBuffer((struct Data_LoadPaletteFromBuffer_arg0 *) &gPalettes[GetSpriteShapeSizeIndex(0x28)], &target_021f0a4c, 0);
     SetSpriteAnimParams(arg0 + 0x42ECC, ((struct Big *)arg0)->a0, ((struct Big *)arg0)->b0, 0);
@@ -201,18 +202,18 @@ void ov025_021e91e4_usa_boundedarrays_v0(void *arg0) {
     M2C_FIELD(arg0, s16 *, 0x43BD0) = 0x60;
     M2C_FIELD(arg0, s16 *, 0x43BD2) = 0x15;
     SetControlVisibility(arg0 + 0x43BBC, 0);
-    AttachChildToVector_02010eb0(arg0 + 0x2704, arg0 + 0x438DC);
-    AttachChildToVector_02010eb0(arg0 + 0x2704, arg0 + 0x42ECC);
-    AttachChildToVector_02010eb0(arg0 + 0x2704, arg0 + 0x4348C);
-    AttachChildToVector_02010eb0(arg0 + 0x2704, arg0 + 0x43D2C);
+    AddDisplayChild(arg0 + 0x2704, arg0 + 0x438DC);
+    AddDisplayChild(arg0 + 0x2704, arg0 + 0x42ECC);
+    AddDisplayChild(arg0 + 0x2704, arg0 + 0x4348C);
+    AddDisplayChild(arg0 + 0x2704, arg0 + 0x43D2C);
     var_r7 = 0;
     do {
-        AttachChildToVector_02010eb0(arg0 + 0x2704, (void *) ((s32)(((struct ObjectArray_arg0_43e9c_170_3 *)arg0)->items[var_r7])));
+        AddDisplayChild(arg0 + 0x2704, (void *) ((s32)(((struct ObjectArray_arg0_43e9c_170_3 *)arg0)->items[var_r7])));
         var_r7 += 1;
     } while (var_r7 < 3);
-    AttachChildToVector_02010eb0(arg0 + 0x2704, arg0 + 0x42D5C);
-    AttachChildToVector_02010eb0(arg0 + 0x2704, arg0 + 0x43A4C);
-    AttachChildToVector_02010eb0(arg0 + 0x2704, arg0 + 0x43BBC);
+    AddDisplayChild(arg0 + 0x2704, arg0 + 0x42D5C);
+    AddDisplayChild(arg0 + 0x2704, arg0 + 0x43A4C);
+    AddDisplayChild(arg0 + 0x2704, arg0 + 0x43BBC);
     PlaySoundIfEnabled(arg0 + 0x411C8, 0x1ED);
 }
 

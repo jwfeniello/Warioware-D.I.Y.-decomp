@@ -3,13 +3,14 @@
 #define SetControlVisibility target_0200ea20
 #define LoadScreenTilemap target_02009380
 #define SeekControlAnimationToEnd target_0200e360
+#define gSound target_020ca010
 #define gNoCallback target_020bfc00
 #define LoadTwoResources target_0200136c
 #define SetMasterVolume target_0200620c
 #define SetProfileControlsVisibility target_021e0dd8
 #define SelectFactoryMenuItem target_021e0e64
 #define SetControlOffsetY target_0200f53c
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define gScreens target_020c94f4
 #define gBgLayers target_021a0ad0
 /* NAMES END */
@@ -18,13 +19,13 @@ typedef unsigned char u8;
 extern "C" {
 /* data_ov006_021e2064 "Menu/Factory"; data_020ca010 the sound manager;
  * data_ov006_021e212c "FactIn.NSCR", data_ov006_021e20bc "FactMenuB.NSCR". */
-extern u8 target_021e2064[], target_020ca010[], target_021e212c[], target_021e20bc[];
+extern u8 target_021e2064[], gSound[], target_021e212c[], target_021e20bc[];
 extern SceneCallback gNoCallback;
 void LoadTwoResources(u8 *), SetMasterVolume(u8 *, int, int),
     LoadScreenTilemap(BgLayer *, u8 *, int, int), SetProfileControlsVisibility(FactoryScene *),
     SetControlVisibility(void *, int), SelectFactoryMenuItem(FactoryScene *, int),
     SeekControlAnimationToEnd(void *), SetControlOffsetY(void *, int),
-    target_021e044c(FactoryScene *, u8 *), ShowControlWithParams(void *, int, int, int, int);
+    target_021e044c(FactoryScene *, u8 *), StartDisplayFade(void *, int, int, int, int);
 }
 
 /* Shows the menu: the step at the end of each sub-screen's fade
@@ -35,7 +36,7 @@ void LoadTwoResources(u8 *), SetMasterVolume(u8 *, int, int),
 extern "C" void ShowFactoryMenu(FactoryScene *scene,
                                                               u8 *control) {
   LoadTwoResources(target_021e2064);
-  SetMasterVolume(target_020ca010, FACTORY_MENU_VOLUME, 1);
+  SetMasterVolume(gSound, FACTORY_MENU_VOLUME, 1);
   volatile ScreenSettings *screens = gScreens;
   volatile ScreenSettings *screens2 = gScreens;
   unsigned layers = screens[SCREEN_SUB].layers;
@@ -70,6 +71,6 @@ extern "C" void ShowFactoryMenu(FactoryScene *scene,
   SetControlOffsetY(&scene->buttons[FACTORY_BUTTON_OK], FACTORY_BUTTON_OK_Y);
   SeekControlAnimationToEnd(&scene->buttons[FACTORY_BUTTON_OK]);
   target_021e044c(scene, control);
-  ShowControlWithParams(&scene->fade, FACTORY_FADE_IN, FACTORY_FADE_COLOR, 1, 1);
+  StartDisplayFade(&scene->fade, FACTORY_FADE_IN, FACTORY_FADE_COLOR, 1, 1);
   scene->fade.done = gNoCallback;
 }

@@ -4,7 +4,7 @@
 #define LoadScreenTilemap target_02009380
 #define gBgLayers target_021a0ad0
 #define gSaveManagerHigh target_021cad24
-#define DrawTileGraphicToLayers target_020169b0
+#define MapTileLayerToBg target_020169b0
 #define DrawTiledWindow target_0200910c
 #define HasBackgroundPixels target_02030914
 #define IsGameSongPatternUsed target_020309f4
@@ -30,7 +30,7 @@ extern int gMakerArtItem, gMakerAssemblyItem, gMakerInfoItem;
 int HasBackgroundPixels(u8 *game), IsGameSongPatternUsed(u8 *game, int pattern);
 void FillTilemapRange(BgLayer *layer, int), LoadTileResourceAt(BgLayer *layer, int, MakerTilemap *tiles),
     LoadTwoResources(u8 *directory),
-    DrawTileGraphicToLayers(MakerTileLayer *picture, int x, int y, int which, int, int, int),
+    MapTileLayerToBg(MakerTileLayer *picture, int x, int y, int which, int, int, int),
     DrawTiledWindow(BgLayer *layer, int x, int y, int width, int height, MakerTilemap *tiles),
     LoadScreenTilemap(void *tiles, u8 *name, int, int), ConstructTilemap(MakerTilemap *tiles),
     CopyTilemap(BgLayer *layer, int x, int y, MakerTilemap *tiles), DestructTilemap(MakerTilemap *tiles);
@@ -62,7 +62,7 @@ extern "C" void DrawCreationModeBackgrounds(MicrogameMaker *scene) {
   case MAKER_TAB_ART:
     if (!gMakerArtItem &&
         HasBackgroundPixels(*(u8 **)(gSaveManagerHigh + MAKER_GAME_OFFSET))) {
-      DrawTileGraphicToLayers(&scene->previewLayer, 4, 4, 0, 1, 0, 0);
+      MapTileLayerToBg(&scene->previewLayer, 4, 4, 0, 1, 0, 0);
       DrawTiledWindow(subBg0, FRAME_X, FRAME_Y, FRAME_WIDTH, FRAME_HEIGHT, &scene->frameTiles);
     }
     break;
@@ -73,7 +73,7 @@ extern "C" void DrawCreationModeBackgrounds(MicrogameMaker *scene) {
       LoadScreenTilemap(subBg0, target_021ef35c, 0, 0);
     break;
   case MAKER_TAB_ASSEMBLY:
-    DrawTileGraphicToLayers(&scene->previewLayer, 4, 4, gMakerAssemblyItem != 0, 1, 0, 0);
+    MapTileLayerToBg(&scene->previewLayer, 4, 4, gMakerAssemblyItem != 0, 1, 0, 0);
     DrawTiledWindow(subBg0, FRAME_X, FRAME_Y, FRAME_WIDTH, FRAME_HEIGHT, &scene->frameTiles);
     break;
   case MAKER_TAB_INFO:

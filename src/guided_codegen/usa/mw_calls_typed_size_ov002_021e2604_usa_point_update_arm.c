@@ -4,7 +4,7 @@
 #define gNoCallback target_020bfc00
 #define gSaveManagerHigh target_021cad24
 #define SetControlVisibility target_0200ea20
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 #define SetEntryAnimation target_02011960
 /* NAMES END */
 typedef unsigned int u32;
@@ -24,7 +24,7 @@ extern M2C_UNK target_021a4d24;
 extern SaveManagerHigh gSaveManagerHigh;
 extern M2C_UNK gShopSteps;
 void SetControlVisibility();
-void RestartControlAnimation();
+void StartMotionDelay();
 void SetEntryAnimation();
 
 /* Unlocks stage 6 when its announcement ends (done callback of its tile):
@@ -38,7 +38,7 @@ void UnlockStage6(ShopScene *scene, ShopControl *control) {
     SetEntryAnimation(&scene->stageTiles[6], 1, 0);
     SetControlVisibility(&scene->stageMarks[6], 1);
     scene->stageAvailable[6] = 1;
-    RestartControlAnimation(&scene->textWidget, 0x1EU);
+    StartMotionDelay(&scene->textWidget, 0x1EU);
     {
         struct Point { s32 x, y; } point;
         point.x = M2C_FIELD(&gShopSteps, s32 *, SHOP_STEP_FADE_AND_SET_CURSOR_B * 8);

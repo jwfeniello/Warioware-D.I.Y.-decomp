@@ -9,14 +9,14 @@
  * sub screen shows the record's card, speakers and level meters. Notes:
  * the ov027 notes file (later docs/game_menus.md).
  *
- * The shop (ov002, StartMenuSelectionDetail), the record maker's home
+ * The shop (ov002, StartItemPlayer), the record maker's home
  * screen (ov013) and the transfer code (ov005, OpenTransferredItemScene)
  * open it with RequestSceneMode(manager, 25); for a game they open mode 19
  * and for a comic mode 27 (wwdiy/comic_player.h).
  *
  * RecordDj derives from SceneBase (wwdiy/scene.h); its own members start at
- * 0x24C8. The members come from the constructor (ConstructOverlay27Scene)
- * and the destructors (SceneDestructor_021de7ac, DeletingSceneDestructor_
+ * 0x24C8. The members come from the constructor (ConstructRecordDj)
+ * and the destructors (DestructRecordDj, DeletingSceneDestructor_
  * 021de98c); the setup (func_ov027_021dece0, not matched) shows what most
  * of the widgets are. Only fields that matched code uses are named; the
  * gaps are padding named after their start offset. RECORD_DJ_FIELD checks
@@ -63,7 +63,7 @@ extern RecordFile *gSaveWriteRecord;
  * SCENE_CALLBACK_ADJUST (SceneCallback in wwdiy/scene.h); the press handlers
  * of the layout tables are copied by the static init (__sinit_ov027_021e1bf4).
  * Entries 0-4, 11, 13-15, 29, 32, 34, 39, 44, 46 and 52-60 are all
- * SelectNextSceneItem (one per pattern button); the others: */
+ * SelectRecordDjPattern (one per pattern button); the others: */
 enum RecordDjCallback {
     RECORD_DJ_CB_BANK_UP = 5,          /* 021e0224 ChangeSoundPreviewBank (pads[8]) */
     RECORD_DJ_CB_PAD_2 = 6,            /* 021e04c4 PlaySelectedSoundPreview */
@@ -137,7 +137,7 @@ typedef struct RecordDjSprite {
     /* 0xC8 the sprite image (SetSpriteAnimationIndex, GetSpriteTileNumber). */
     unsigned char image[0xDC - 0xC8];
     /* 0xDC the image's rotation, 0x10000 a turn (the disc; applied by
-     * SetWidgetSpritePriority, whose name looks wrong). */
+     * UpdateSpriteImageMatrix, whose name looks wrong). */
     unsigned short rotation;
     /* 0xDE MusicWidget.priority: the setup gives the pads 0-2, probably a
      * draw priority. */
@@ -192,7 +192,7 @@ enum RecordDjControl {
     RECORD_DJ_DISC_CENTER = 2,     /* the disc's centre, animation 1 when touched */
     /* 3 and 4: the label on the disc, the pattern number (animation
      * pattern * 2). When the pattern changes, 3 slides out to the left and
-     * 4 slides in with the new number (UpdateSoundItemEntryAnimation). */
+     * 4 slides in with the new number (SlideRecordDjDiscLabel). */
     RECORD_DJ_LABEL = 3,
     RECORD_DJ_NEXT_LABEL = 4,
     RECORD_DJ_DISC = 5,            /* the turntable's disc at (32, 92); turns with the playback */
@@ -200,7 +200,7 @@ enum RecordDjControl {
     RECORD_DJ_VOLUME_KNOB = 7,     /* x RECORD_DJ_VOLUME_LEFT-RIGHT */
     RECORD_DJ_PITCH_KNOB = 8,      /* x RECORD_DJ_PITCH_LEFT-RIGHT */
     /* 9-33: the pitch lamps, one per semitone: 9-20 for -12..-1, 21 for 0,
-     * 22-33 for +1..+12 (RefreshSignedLevelIndicator). */
+     * 22-33 for +1..+12 (ShowRecordDjPitch). */
     RECORD_DJ_PITCH_LAMPS = 9,
     RECORD_DJ_PITCH_ZERO = 21,
     RECORD_DJ_CONTROLS = 34
@@ -252,7 +252,7 @@ enum RecordDjEffectControl {
 };
 /* RecordDj.effect: the sound output effect chosen with the effect buttons,
  * started on data_020ca010 (probably the sound manager) with
- * LoadSoundBuffer(manager, kind). LoadSoundBuffer picks one of six
+ * SetStreamEffect(manager, kind). SetStreamEffect picks one of six
  * sample generators: kind 0 mixes in a delayed copy (func_0200626c),
  * kind 4 mixes in /Sound/NoiseData1_32k.bin, kind 5
  * /Sound/NoiseData2_Grange_32k.bin. */
@@ -263,7 +263,7 @@ enum RecordDjEffect {
     RECORD_DJ_EFFECT_NOISE_1 = 3   /* kind 4 */
 };
 #define RECORD_DJ_EFFECTS 4
-/* LoadSoundBuffer kinds of the effects. */
+/* SetStreamEffect kinds of the effects. */
 #define RECORD_DJ_SOUND_KIND_DELAY 0
 #define RECORD_DJ_SOUND_KIND_NOISE_1 4
 #define RECORD_DJ_SOUND_KIND_NOISE_2 5
@@ -343,7 +343,7 @@ enum RecordDjCard {
 #define RECORD_DJ_FIRST_TRACK_PLAYER 11
 #define RECORD_DJ_RHYTHM_PLAYER 15
 #define RECORD_DJ_RHYTHM_ARCHIVE 6
-/* The sound group the scene loads into the sound heap (StartSceneMusic). */
+/* The sound group the scene loads into the sound heap (StartRecordDj). */
 #define RECORD_DJ_SOUND_GROUP 37
 
 /* ---- The scene -------------------------------------------------------- */
@@ -375,7 +375,7 @@ typedef struct RecordDj {
     SceneList cardList;            /* 0xC568 */
     RecordDjSprite card[RECORD_DJ_CARDS]; /* 0xC640 enum RecordDjCard */
     /* 0xD050 the screen fade: in when the screen opens, out from the exit
-     * button; then `done` runs ShutdownSceneAndExit_021e100c. */
+     * button; then `done` runs ExitRecordDj. */
     SceneFade fade;
     /* 0xD12C sound handles of the four melodic tracks (sequence players
      * 11-14) and of the rhythm track (player 15). */
@@ -407,7 +407,7 @@ typedef struct RecordDj {
      * frame (FX_Atan2Idx, 0x10000 a turn). */
     unsigned short touchAngle;
     /* 0xD1A0 the playback time the disc was turned by in the last frame
-     * (ConvertDialAngleToTempo); a third of it is added each frame. */
+     * (ConvertDiscAngleToTime); a third of it is added each frame. */
     int scratchTime;
     MusicTiming timing;            /* 0xD1A4 option, BPM, step, position of the record */
     int volume;                    /* 0xD1C0 0-0x1000, the volume knob */
@@ -418,7 +418,7 @@ typedef struct RecordDj {
     int pitch;                     /* 0xD1D0 semitones, -12..12, the pitch knob */
     int padBank;                   /* 0xD1D4 0-4 */
     int effect;                    /* 0xD1D8 enum RecordDjEffect */
-    /* 0xD1DC the virtual base (ConstructResourceHandle, third vtable): a
+    /* 0xD1DC the virtual base (ConstructTask, third vtable): a
      * subclass would put it elsewhere, so the code finds it through
      * vtable[-3]; its +0x1C is the frame time. */
 } RecordDj;

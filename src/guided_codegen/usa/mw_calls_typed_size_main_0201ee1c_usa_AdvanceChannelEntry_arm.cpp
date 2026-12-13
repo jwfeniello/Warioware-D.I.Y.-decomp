@@ -1,43 +1,43 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define AdvanceChannelEntry main_0201ee1c_usa_AdvanceChannelEntry
-#define DisableIrq target_02094b6c
-#define SetIrqDisableBit target_02094b80
+#define FinishMpStep main_0201ee1c_usa_AdvanceChannelEntry
 #define ResetChannelEntry target_0201eb48
 #define ClearChannelPendingFlags target_0201eab0
+#define DisableIrq target_02094b6c
+#define SetIrqDisableBit target_02094b80
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/multiplayer.h"
 extern "C" {
 unsigned DisableIrq();
 void SetIrqDisableBit(unsigned);
-void ResetChannelEntry(u8 *), ClearChannelPendingFlags(u8 *, int);
 }
+/* Disables interrupts for its lifetime. */
 struct InterruptGuard {
   unsigned prior;
   InterruptGuard() : prior(DisableIrq()) {}
   ~InterruptGuard() { SetIrqDisableBit(prior); }
 };
+extern "C" void ResetChannelEntry(MpMgr *), ClearChannelPendingFlags(MpMgr *, int);
 
-struct State {
-  char pad[0x2378];
-  int current, entries[16];
-};
-
-extern "C" void AdvanceChannelEntry(u8 *s) {
+/* Takes the result of the state step in flight once its WM callback ran
+ * (stepDone): unless it failed, the session enters the first queued
+ * state and the queue moves up. On entering IDLE, ResetChannelEntry runs
+ * if field23C2 is set, and ClearChannelPendingFlags(session, 0) runs.
+ * The step flags are cleared either way. */
+extern "C" void FinishMpStep(MpMgr *session) {
   InterruptGuard irq;
-  if (!s[0x23bd])
+  if (!session->stepDone)
     return;
-  if (!s[0x23be]) {
-    State *state = (State *)s;
-    state->current = state->entries[0];
-    for (int i = 0; i < 15; ++i)
-      state->entries[i] = state->entries[i + 1];
-    state->entries[15] = 11;
-    if (*(int *)(s + 0x2378) == 3 && s[0x23c2])
-      ResetChannelEntry(s);
-    if (*(int *)(s + 0x2378) == 3)
-      ClearChannelPendingFlags(s, 0);
+  if (!session->stepFailed) {
+    session->state = session->stateQueue[0];
+    for (int i = 0; i < MP_STATE_QUEUE_SIZE - 1; ++i)
+      session->stateQueue[i] = session->stateQueue[i + 1];
+    session->stateQueue[MP_STATE_QUEUE_SIZE - 1] = MP_STATE_END;
+    if (session->state == MP_STATE_IDLE && session->field23C2)
+      ResetChannelEntry(session);
+    if (session->state == MP_STATE_IDLE)
+      ClearChannelPendingFlags(session, 0);
   }
-  s[0x23bc] = 0;
-  s[0x23bd] = 0;
-  s[0x23be] = 0;
+  session->stepBusy = 0;
+  session->stepDone = 0;
+  session->stepFailed = 0;
 }

@@ -1,82 +1,85 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define HandleResourceChunk1AAlt main_0200bd84_usa_hybrid
+#define HandleTextColorWidthTag main_0200bd84_usa_hybrid
 #define NNSi_G2dFontGetTextWidth target_0208a1cc
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
+#include "wwdiy/widget.h"
 typedef unsigned short u16;
 typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
 
-struct Data_HandleResourceChunk1AAlt_arg1 {
-    u8 padding_0[16];
-    u32 field_10;
-};
-s32 NNSi_G2dFontGetTextWidth(void **, s32, s8 *);
+/* Byte `field` of the tag (TEXT_TAG_GROUP etc.), from info->text, which
+ * is at the length byte. */
+#define TAG(field) tag[(field) - TEXT_TAG_LENGTH]
 
-void HandleResourceChunk1AAlt(s32 arg0, struct Data_HandleResourceChunk1AAlt_arg1 *arg1) {
-    u16 temp_r1_2;
-    u32 temp_r0;
-    u8 temp_r0_2;
-    u8 temp_r1;
-    void *temp_r4;
+int NNSi_G2dFontGetTextWidth(void *font, int spacing, const u8 *text);
 
-    if (arg0 != 0x1A) {
+/* Tag callback of the text drawing: moves past the tag; a colour tag
+ * (group TEXT_GROUP_COLOR, ARG0 0) sets the drawing colour from colour
+ * code ARG2 (0-6 give colours 1, 13, 5, 8, 9, 11, 3); a group 2 tag stores
+ * its 16-bit argument in the caller's TextTagState as the mode, clears
+ * `flag`, stores ARG2 as `value` for modes 0-2, and stores the width of
+ * the rest of the text. */
+void HandleTextColorWidthTag(int c, TextTagInfo *info) {
+    u16 mode;
+    const u8 *tag;
+    u8 code;
+    u8 group;
+    TextTagState *state;
+
+    if (c != TEXT_TAG) {
         return;
     }
-    temp_r0 = arg1->field_10;
-    arg1->field_10 = (temp_r0 + M2C_FIELD(temp_r0, u8 *, 0)) - 1;
-    temp_r1 = M2C_FIELD(temp_r0, u8 *, 1);
-    switch (temp_r1) {
-    case 0xFE:
+    tag = info->text;
+    info->text = (tag + TAG(TEXT_TAG_LENGTH)) - 1;
+    group = TAG(TEXT_TAG_GROUP);
+    switch (group) {
+    case TEXT_GROUP_MARKER:
         return;
-    case 0xFF:
-        if (M2C_FIELD(temp_r0, u8 *, 2) != 0) {
+    case TEXT_GROUP_COLOR:
+        if (TAG(TEXT_TAG_ARG0) != 0) {
             return;
         }
-        temp_r0_2 = M2C_FIELD(temp_r0, u8 *, 4);
-        switch (temp_r0_2) {
+        code = TAG(TEXT_TAG_ARG2);
+        switch (code) {
         case 0:
-            M2C_FIELD(arg1, s32 *, 0x1C) = 1;
+            info->color = 1;
             return;
         case 1:
-            M2C_FIELD(arg1, s32 *, 0x1C) = 0xD;
+            info->color = 13;
             return;
         case 2:
-            M2C_FIELD(arg1, s32 *, 0x1C) = 5;
+            info->color = 5;
             return;
         case 3:
-            M2C_FIELD(arg1, s32 *, 0x1C) = 8;
+            info->color = 8;
             return;
         case 4:
-            M2C_FIELD(arg1, s32 *, 0x1C) = 9;
+            info->color = 9;
             return;
         case 5:
-            M2C_FIELD(arg1, s32 *, 0x1C) = 0xB;
+            info->color = 11;
             return;
         case 6:
-            M2C_FIELD(arg1, s32 *, 0x1C) = 3;
+            info->color = 3;
             return;
         }
         break;
-    case 0x2:
-        temp_r4 = M2C_FIELD(arg1, void **, 0x20);
-        if (temp_r4 == NULL) {
+    case 2:
+        state = info->param;
+        if (state == 0) {
             return;
         }
-        temp_r1_2 = M2C_FIELD(temp_r0, u8 *, 2) | (M2C_FIELD(temp_r0, u8 *, 3) << 8);
-        M2C_FIELD(temp_r4, u16 *, 0) = temp_r1_2;
-        M2C_FIELD(temp_r4, s8 *, 0x24) = 0;
-        if ((temp_r1_2 != 0) && (temp_r1_2 != 1) && (temp_r1_2 != 2)) {
+        mode = TAG(TEXT_TAG_ARG0) | (TAG(TEXT_TAG_ARG1) << 8);
+        state->mode = mode;
+        state->flag = 0;
+        /* An empty branch for the other modes; the positive test
+         * compiles differently. */
+        if ((mode != 0) && (mode != 1) && (mode != 2)) {
 
         } else {
-            M2C_FIELD(temp_r4, s32 *, 4) = (s32) M2C_FIELD(temp_r0, u8 *, 4);
+            state->value = (int) TAG(TEXT_TAG_ARG2);
         }
-        M2C_FIELD(temp_r4, s32 *, 8) = NNSi_G2dFontGetTextWidth(M2C_FIELD(arg1, void ***, 4), M2C_FIELD(arg1, s32 *, 8), (s8 *) arg1->field_10);
+        state->width = NNSi_G2dFontGetTextWidth(info->font, info->horizontalSpacing, info->text);
         return;
     }
 }
-

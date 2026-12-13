@@ -1,12 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawDashedCanvasRectangle main_02013820_usa_context
-#define FreeCanvasToolBuffer main_02015e9c_usa_context
+#define StepCanvasScatterEffect main_02015e9c_usa_context
 #define UpdateBurstParticleTool main_020163fc_usa_context
 #define FreeHeapLocked target_0200274c
 #define DrawDashedCanvasLine target_0201351c
 #define FillCanvas target_01ff8398
-#define CopyTiledPixelRegion_02015f54 target_02015f54
+#define DrawCanvasScatterBand target_02015f54
 #define UpdateBurstParticles target_020164bc
 /* NAMES END */
 typedef unsigned int u32;
@@ -18,7 +18,7 @@ typedef unsigned char u8;
  FillCanvas();
  FreeHeapLocked();
  DrawDashedCanvasLine();
-extern s32 CopyTiledPixelRegion_02015f54();
+extern s32 DrawCanvasScatterBand();
 extern s32 UpdateBurstParticles();
 
 void DrawDashedCanvasRectangle(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
@@ -28,7 +28,7 @@ void DrawDashedCanvasRectangle(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
     DrawDashedCanvasLine(arg0, arg1, arg4, arg1, arg2, arg5, arg6, (s32 *) arg7);
 }
 
-s32 FreeCanvasToolBuffer(void *arg0) {
+s32 StepCanvasScatterEffect(void *arg0) {
     s32 temp_r0;
     s32 temp_r0_2;
     s32 temp_r0_3;
@@ -45,7 +45,7 @@ s32 FreeCanvasToolBuffer(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x64) == 0) {
         return 1;
     }
-    if (CopyTiledPixelRegion_02015f54(arg0) != 0) {
+    if (DrawCanvasScatterBand(arg0) != 0) {
         FillCanvas(arg0, M2C_FIELD(arg0, s32 *, 0x78));
         temp_r0 = M2C_FIELD(arg0, s32 *, 0x6C);
         if (temp_r0 != 0) {

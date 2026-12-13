@@ -2,13 +2,14 @@
 #define UpdateTransferRecordScenePanel ov024_021eb46c_usa_field_method_indexed_raw
 #define SetSpriteAnimParams target_020118bc
 #define SetSpriteAnimationIndex target_0200aa2c
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define SetControlVisibility target_0200ea20
 #define gScreens target_020c94f4
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define gPalettes target_021a0a6c
 #define LoadPaletteFromBuffer target_02007b0c
-#define LoadSceneResourceMemory target_0200b1c0
+#define gOamSystem target_021a0b70
+#define QueueObjCharData target_0200b1c0
 #define SetSceneLayerParams target_02008ddc
 #define PlaySoundEffectAlt target_02005bb0
 #define ReleaseScenePanelResources target_021eed68
@@ -93,7 +94,7 @@ extern "C" Gfx gScreens;
 extern "C" TblEntry gPalettes[];
 extern "C" u8 target_021a0af8[];
 extern "C" u8 target_021a0b48[];
-extern "C" u8 target_021a0b70[];
+extern "C" u8 gOamSystem[];
 extern "C" void *target_021f04b8[];
 extern "C" u8 target_021f18a0[];
 extern "C" u8 target_021f2df0[];
@@ -101,9 +102,9 @@ extern "C" u8 target_021fef20[];
 extern "C" void PlaySoundEffectAlt(void *, s32);
 extern "C" void SetSceneLayerParams(void *, s32, s32);
 extern "C" void SetSpriteAnimationIndex(void *, s32);
-extern "C" void LoadSceneResourceMemory(void *, s32, void *, s32, s32);
+extern "C" void QueueObjCharData(void *, s32, void *, s32, s32);
 extern "C" void SetControlVisibility(Sprite *, s32);
-extern "C" int AttachChildToVector_02010eb0(void *, Sprite *);
+extern "C" int AddDisplayChild(void *, Sprite *);
 extern "C" void SetSpriteAnimParams(Sprite *, s32, s32, s32);
 extern "C" void ReleaseScenePanelResources(Self *);
 extern "C" void SelectPrimaryResource(Self *, s32);
@@ -118,10 +119,10 @@ extern "C" void UpdateTransferRecordScenePanel(Self *self)
 {
     ReleaseScenePanelResources(self);
     if (self->flag0) {
-        LoadSceneResourceMemory(target_021a0b70, 0x20, target_021fef20, 0, 0);
+        QueueObjCharData(gOamSystem, 0x20, target_021fef20, 0, 0);
     } else {
-        LoadSceneResourceMemory(target_021a0b70, 0x10, target_021f2df0, 0, 0);
-        LoadSceneResourceMemory(target_021a0b70, 0x20, target_021fef20, 0, 0);
+        QueueObjCharData(gOamSystem, 0x10, target_021f2df0, 0, 0);
+        QueueObjCharData(gOamSystem, 0x20, target_021fef20, 0, 0);
     }
     LoadPaletteFromBuffer(&gPalettes[GetSpriteShapeSizeIndex(0x14)], target_021f18a0, 0);
     LoadPaletteFromBuffer(&gPalettes[GetSpriteShapeSizeIndex(0x24)], target_021f18a0, 0);
@@ -222,37 +223,37 @@ extern "C" void UpdateTransferRecordScenePanel(Self *self)
     {
         int n;
         for (n = 0; n < 4; n++) {
-            AttachChildToVector_02010eb0(self->list, &self->f[n]);
+            AddDisplayChild(self->list, &self->f[n]);
         }
     }
-    AttachChildToVector_02010eb0(self->list, &self->h);
+    AddDisplayChild(self->list, &self->h);
     {
         int n;
         for (n = 0; n < 2; n++) {
-            AttachChildToVector_02010eb0(self->list, &self->i[n]);
+            AddDisplayChild(self->list, &self->i[n]);
         }
     }
-    AttachChildToVector_02010eb0(self->list, &self->b);
+    AddDisplayChild(self->list, &self->b);
     {
         int n;
         for (n = 0; n < 2; n++) {
-            AttachChildToVector_02010eb0(self->list, &self->c[n]);
+            AddDisplayChild(self->list, &self->c[n]);
         }
     }
-    AttachChildToVector_02010eb0(self->list, &self->d);
+    AddDisplayChild(self->list, &self->d);
     {
         int n;
         for (n = 0; n < 3; n++) {
-            AttachChildToVector_02010eb0(self->list, &self->a[n]);
+            AddDisplayChild(self->list, &self->a[n]);
         }
     }
-    AttachChildToVector_02010eb0(self->list, &self->e);
-    AttachChildToVector_02010eb0(self->list, &self->g);
-    AttachChildToVector_02010eb0(self->list, &self->j);
+    AddDisplayChild(self->list, &self->e);
+    AddDisplayChild(self->list, &self->g);
+    AddDisplayChild(self->list, &self->j);
     SetSpriteAnimParams(&self->k, self->p304.a, self->p304.b, 0);
     self->k.f16c = 0x18;
     SetControlVisibility(&self->k, 0);
-    AttachChildToVector_02010eb0(self->list, &self->k);
+    AddDisplayChild(self->list, &self->k);
     SetSpriteAnimParams(&self->m[0], self->p324.a, self->p324.b, 0);
     self->m[0].f16c = 0x18;
     SetSpriteAnimationIndex(self->m[0].anim, 1);
@@ -283,11 +284,11 @@ extern "C" void UpdateTransferRecordScenePanel(Self *self)
     self->m[4].x = 0xc0;
     self->m[4].y = 0x48;
     SetControlVisibility(&self->m[4], 0);
-    AttachChildToVector_02010eb0(self->list, &self->m[4]);
-    AttachChildToVector_02010eb0(self->list, &self->m[3]);
-    AttachChildToVector_02010eb0(self->list, &self->m[2]);
-    AttachChildToVector_02010eb0(self->list, &self->m[1]);
-    AttachChildToVector_02010eb0(self->list, &self->m[0]);
+    AddDisplayChild(self->list, &self->m[4]);
+    AddDisplayChild(self->list, &self->m[3]);
+    AddDisplayChild(self->list, &self->m[2]);
+    AddDisplayChild(self->list, &self->m[1]);
+    AddDisplayChild(self->list, &self->m[0]);
     self->x748 = 0;
     gScreens.x30 = 7;
     gScreens.x158 = 7;

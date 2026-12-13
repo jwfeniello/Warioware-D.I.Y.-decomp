@@ -2,8 +2,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateWidgetTouchButtonState main_0200e56c_usa_embedded_dispatch
 #define gTouchInput target_020c97d8
-#define IsPointPairDifferent target_0200e7ac
 #define UpdateButton target_0200ea68
+#define IsPointPairDifferent target_0200e7ac
 #define GetTouchHistoryEntry target_02005950
 #define GetTouchPosition target_020059b4
 #define GetInputStateByte810 target_020059d8
@@ -11,100 +11,96 @@
 #define IsButtonJustPressed target_020059e8
 #define IsButtonJustReleased target_02005a2c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/display.h"
+#include "wwdiy/widget.h"
+#include "wwdiy/system.h"
 
-extern M2C_UNK gTouchInput;
-extern "C" s32 GetInputStateByte810(...);
-extern "C" s32 GetInputStateByte811(...);
-extern "C" s32 IsButtonJustPressed(...);
-extern "C" s32 IsButtonJustReleased(...);
-extern "C" s32 IsPointPairDifferent(...);
-extern "C" s32 UpdateButton(...);
-extern "C" u16 * GetTouchHistoryEntry(...);
-extern "C" u16 * GetTouchPosition(...);
+/* Touch input helpers: whether the pen went down / up in the newest
+ * sample (bytes 0x810 and 0x811 of gTouchInput) or in history entry i,
+ * and whether entry i differs from the one before it (the pen moved). */
+extern "C" int GetInputStateByte810(...);
+extern "C" int GetInputStateByte811(...);
+extern "C" int IsButtonJustPressed(...);
+extern "C" int IsButtonJustReleased(...);
+extern "C" int IsPointPairDifferent(...);
+extern "C" int UpdateButton(...);
+extern "C" TouchSample * GetTouchHistoryEntry(...);
+extern "C" TouchSample * GetTouchPosition(...);
 
-struct MethodTable12 {
-    virtual void reserved_0();
-    virtual void reserved_1();
-    virtual void reserved_2();
-    virtual void reserved_3();
-    virtual void reserved_4();
-    virtual void reserved_5();
-    virtual void reserved_6();
-    virtual void reserved_7();
-    virtual void reserved_8();
-    virtual void reserved_9();
-    virtual void reserved_10();
-    virtual void reserved_11();
-    virtual M2C_UNK invoke(...);
-};
-struct MethodTable11 {
-    virtual void reserved_0();
-    virtual void reserved_1();
-    virtual void reserved_2();
-    virtual void reserved_3();
-    virtual void reserved_4();
-    virtual void reserved_5();
-    virtual void reserved_6();
-    virtual void reserved_7();
-    virtual void reserved_8();
-    virtual void reserved_9();
-    virtual void reserved_10();
-    virtual M2C_UNK invoke(...);
+/* Byte 4 of a touch sample: nonzero while the pen is down. */
+#define TOUCH_DOWN(sample) (*(unsigned short *)(sample)->rest)
+
+/* The TOUCHED and slot 12 virtual calls, declared with the variadic
+ * signatures the code was matched with. */
+struct TouchedVirtual {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3();
+    virtual void slot4();
+    virtual void slot5();
+    virtual void slot6();
+    virtual void slot7();
+    virtual void slot8();
+    virtual void slot9();
+    virtual void slot10();
+    virtual int Touched(...);
+    virtual int TouchedAt(...);
 };
 
-extern "C" s32 UpdateWidgetTouchButtonState(void *arg0, s32 arg1, s32 arg2) {
-    u8 *s = (u8 *)arg0;
-    if (M2C_FIELD(s, s32 *, 0x58) == 0)
+/* The touch handling of one object in the touch pass (called by its TOUCH,
+ * IsChildWidgetTouchable): runs UpdateButton, which calls the touch
+ * callbacks, and returns whether the touch counts as handled. Normally it
+ * looks at the newest sample once, telling UpdateButton the pen moved when
+ * any two of this frame's samples differ (at most TOUCH_MAX_SAMPLES). With
+ * flags21.bit3 it goes through each of this frame's history entries from
+ * the oldest, keeping the entry in touchIndex. A touch counts as on the
+ * object when it is inside it and not `blocked`. Nothing without a
+ * receiver. */
+extern "C" int UpdateWidgetTouchButtonState(DisplayObject *object, int handled, int blocked) {
+    if (object->receiver == 0)
         return 0;
-    s32 result = arg1;
+    int result = handled;
 
-    if ((u32)(M2C_FIELD(s, u8 *, 0x21) << 28) >> 31 == 0) {
+    if (!object->flags21.bit3) {
         result = 0;
-        M2C_FIELD(s, s8 *, 0x1E) = 0;
-        u32 count = M2C_FIELD(&gTouchInput, s32 *, 4) + 1;
-        if (count > 120)
-            count = 120;
-        for (u32 i = 0; i < count - 1; ++i)
+        object->touchIndex = 0;
+        unsigned int count = gTouchInput.unknown4 + 1;
+        if (count > TOUCH_MAX_SAMPLES)
+            count = TOUCH_MAX_SAMPLES;
+        for (unsigned int i = 0; i < count - 1; ++i)
             result = (result | IsPointPairDifferent(&gTouchInput, i)) != 0;
-        s32 enable = 0;
-        s32 active = 0;
-        s32 present = M2C_FIELD(GetTouchPosition(&gTouchInput), u16 *, 4) != 0;
-        if (present && ((MethodTable11 *)arg0)->invoke() != 0)
-            active = 1;
-        if (active && arg2 == 0)
-            enable = 1;
-        present = M2C_FIELD(GetTouchPosition(&gTouchInput), u16 *, 4) != 0;
-        s32 a = GetInputStateByte810(&gTouchInput);
-        result = (arg1 | UpdateButton(arg0, present, enable, a, GetInputStateByte811(&gTouchInput), result, arg1)) != 0;
+        int inside = 0;
+        int touched = 0;
+        int down = TOUCH_DOWN(GetTouchPosition(&gTouchInput)) != 0;
+        if (down && ((TouchedVirtual *)object)->Touched() != 0)
+            touched = 1;
+        if (touched && blocked == 0)
+            inside = 1;
+        down = TOUCH_DOWN(GetTouchPosition(&gTouchInput)) != 0;
+        int pressed = GetInputStateByte810(&gTouchInput);
+        result = (handled | UpdateButton(object, down, inside, pressed, GetInputStateByte811(&gTouchInput), result, handled)) != 0;
     } else {
-        u32 count = M2C_FIELD(&gTouchInput, s32 *, 4) + 1;
-        if (count > 120)
-            count = 120;
-        s32 enable;
-        s32 i = count - 2;
-        s32 last = arg2 == 0;
+        unsigned int count = gTouchInput.unknown4 + 1;
+        if (count > TOUCH_MAX_SAMPLES)
+            count = TOUCH_MAX_SAMPLES;
+        int inside;
+        int i = count - 2;
+        int unblocked = blocked == 0;
         for (; i >= 0; --i) {
-            enable = 0;
-            M2C_FIELD(s, s8 *, 0x1E) = i;
-            s32 active = 0;
-            s32 present = M2C_FIELD(GetTouchHistoryEntry(&gTouchInput, i), u16 *, 4) != 0;
-            if (present && ((MethodTable12 *)arg0)->invoke(i) != 0)
-                active = 1;
-            if (active && last)
-                enable = 1;
-            present = M2C_FIELD(GetTouchHistoryEntry(&gTouchInput, i), u16 *, 4) != 0;
-            s32 a = IsButtonJustPressed(&gTouchInput, i);
-            s32 b = IsButtonJustReleased(&gTouchInput, i);
-            result = (result | UpdateButton(arg0, present, enable, a, b, IsPointPairDifferent(&gTouchInput, (u32)i), arg1)) != 0;
+            inside = 0;
+            object->touchIndex = i;
+            int touched = 0;
+            int down = TOUCH_DOWN(GetTouchHistoryEntry(&gTouchInput, i)) != 0;
+            if (down && ((TouchedVirtual *)object)->TouchedAt(i) != 0)
+                touched = 1;
+            if (touched && unblocked)
+                inside = 1;
+            down = TOUCH_DOWN(GetTouchHistoryEntry(&gTouchInput, i)) != 0;
+            int pressed = IsButtonJustPressed(&gTouchInput, i);
+            int released = IsButtonJustReleased(&gTouchInput, i);
+            result = (result | UpdateButton(object, down, inside, pressed, released, IsPointPairDifferent(&gTouchInput, (unsigned int)i), handled)) != 0;
         }
     }
     return result;
 }
-

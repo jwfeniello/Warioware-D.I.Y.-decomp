@@ -1,12 +1,50 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CompactEntryList main_02024efc_usa_CompactEntryList
+#define CompactFriendList main_02024efc_usa_CompactEntryList
 #define GetNetworkStatusFlags target_020249b4
 #define MemCopyAsm target_020956d8
 #define MI_CpuFill8 target_0209561c
-#define MemClearWrapper target_02020b8c
-#define AreEntriesEquivalent target_02024aec
-#define ResetWorkerEntry target_02024eac
 /* NAMES END */
-struct Entry{unsigned data[3];};struct Book{unsigned char initialized,pad,changed,dirty;char unknown[116];void* context;Entry* entries;unsigned* map;int gap[2];int count;Entry* self;Entry* alternate;Entry* backup;unsigned idLow,idHigh;unsigned char fresh;};extern "C"{void MemClearWrapper(int);int target_022457a4(Entry*,Entry*);unsigned long long target_0224560c(Entry*);int target_02245634(void*,Entry*);int target_02218f98();int GetNetworkStatusFlags(Entry*);int AreEntriesEquivalent(void*,Entry*,Entry*);void ResetWorkerEntry(Book*,unsigned),MemCopyAsm(void*,void*,unsigned),MI_CpuFill8(void*,int,unsigned);}
+#include "wwdiy/transfer_worker.h"
 
-extern "C" int CompactEntryList(Book* s){unsigned targetOffset;unsigned sourceOffset;if(!target_02218f98())return 0;for(int i=0;i<(unsigned)s->count;++i){targetOffset=i*12;int valid=GetNetworkStatusFlags((Entry*)((char*)s->entries+targetOffset));s->map[i]=i;if(!(valid&1)){s->map[i]=s->count;for(int j=i+1;j<(unsigned)s->count;++j){sourceOffset=j;sourceOffset=sourceOffset*12;if(GetNetworkStatusFlags((Entry*)((char*)s->entries+sourceOffset))&1){MemCopyAsm((Entry*)((char*)s->entries+sourceOffset),(Entry*)((char*)s->entries+targetOffset),12);MI_CpuFill8((Entry*)((char*)s->entries+sourceOffset),0,12);s->changed=1;s->dirty=1;s->map[i]=j;break;}}}}return 1;}
+extern "C" {
+int target_02218f98();             /* probably DWC_CanChangeFriendList */
+int GetNetworkStatusFlags(TransferFriend *);
+void MemCopyAsm(void *, void *, unsigned), MI_CpuFill8(void *, int, unsigned);
+}
+
+/* Moves the valid friend records (GetNetworkStatusFlags bit 0) to the front
+ * of the friend list, clearing the places they leave. friendOrder[i]
+ * records where entry i came from (friendCount for an entry that stays
+ * empty). Returns 0 when the list cannot change now. The byte offsets
+ * (i * 12, kept in locals) are the retail shape; array indexing compiles
+ * differently. */
+extern "C" int CompactFriendList(TransferWorker *worker) {
+  unsigned targetOffset;
+  unsigned sourceOffset;
+  if (!target_02218f98())
+    return 0;
+  for (int i = 0; i < (unsigned)worker->friendCount; ++i) {
+    targetOffset = i * sizeof(TransferFriend);
+    int valid = GetNetworkStatusFlags((TransferFriend *)((char *)worker->friends + targetOffset));
+    worker->friendOrder[i] = i;
+    if (!(valid & 1)) {
+      worker->friendOrder[i] = worker->friendCount;
+      for (int j = i + 1; j < (unsigned)worker->friendCount; ++j) {
+        sourceOffset = j;
+        sourceOffset = sourceOffset * sizeof(TransferFriend);
+        if (GetNetworkStatusFlags((TransferFriend *)((char *)worker->friends + sourceOffset)) & 1) {
+          MemCopyAsm((TransferFriend *)((char *)worker->friends + sourceOffset),
+                     (TransferFriend *)((char *)worker->friends + targetOffset),
+                     sizeof(TransferFriend));
+          MI_CpuFill8((TransferFriend *)((char *)worker->friends + sourceOffset), 0,
+                      sizeof(TransferFriend));
+          worker->notice = 1;
+          worker->noticeChanged = 1;
+          worker->friendOrder[i] = j;
+          break;
+        }
+      }
+    }
+  }
+  return 1;
+}

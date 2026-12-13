@@ -2,21 +2,15 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GetMessageString main_0200c3cc_usa_ghidra
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/widget.h"
 
-typedef int bool;
-typedef unsigned char undefined;
-
-undefined * GetMessageString(int arg0,int arg1)
-
+/* Returns message `id` (MESSAGE_ID(bank, index)), or 0 when its bank is
+ * not loaded. The index is not checked. */
+unsigned char *GetMessageString(MessageBank *banks, int id)
 {
-  int iVar1;
-  
-  iVar1 = arg0 + (arg1 >> 0x10 & 0xffffU) * 4;
-  if (*(int *)(iVar1 + 0x2dc) == 0) {
-    return (undefined *)0x0;
+  int bank = MESSAGE_ID_BANK(id);
+  if (banks->files[bank] == 0) {
+    return 0;
   }
-  return (undefined *)
-         (*(int *)(iVar1 + 0x1e8) + *(int *)(*(int *)(iVar1 + 0xf4) + (arg1 & 0xffffU) * 4));
+  return banks->strings[bank] + *(int *)(banks->entries[bank] + MESSAGE_ID_INDEX(id) * 4);
 }
-

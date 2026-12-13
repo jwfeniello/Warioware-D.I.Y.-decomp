@@ -4,7 +4,7 @@
 #define DeleteSongArrangementScene ov018_021ecc1c_usa_m2c_consensus_sweep_sp2p4_byte
 #define DestructWidget_02012898 target_02012898
 #define DestroyArray target_020b6020
-#define DestructWidgetList_02012908 target_02012908
+#define DestructDisplayContainer target_02012908
 #define DestructTilemap target_02008c44
 #define DestroySoundHandle target_02005b70
 #define DestroySceneObject target_02045da8
@@ -22,7 +22,7 @@ typedef unsigned char u8;
 typedef s32 M2C_UNK;
 #include "wwdiy/music_editor.h"
 
-M2C_UNK ** DestructWidgetList_02012908(void *);
+M2C_UNK ** DestructDisplayContainer(void *);
 M2C_UNK ** DestroySceneObject(void *);
 M2C_UNK ** DestructTextPanel(void *);
 extern M2C_UNK target_0220a600;
@@ -54,33 +54,33 @@ ArrangementScene *DestructSongArrangementScene(ArrangementScene *scene) {
     DestroySoundHandle(&scene->sound1BD44);
     DestroyMemberAt20(scene->listControl + 0x24);
     DestroyArray(scene->panPicker, 8, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->panPickerList);
+    DestructDisplayContainer(&scene->panPickerList);
     DestroyArray(scene->volumePicker, 8, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->volumePickerList);
+    DestructDisplayContainer(&scene->volumePickerList);
     DestroyArray(scene->trackPicker, 0xD, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->trackPickerList);
+    DestructDisplayContainer(&scene->trackPickerList);
     DestroyArray(scene->timeDigits, 6, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->timeDigitList);
+    DestructDisplayContainer(&scene->timeDigitList);
     DestroyArray(scene->beatMarks, 0x3B, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->beatMarkList);
+    DestructDisplayContainer(&scene->beatMarkList);
     DestroyArray(scene->widgets, ARRANGE_WIDGETS, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->widgetList);
+    DestructDisplayContainer(&scene->widgetList);
     DestroyArray(scene->widgetsCE94, 0x10, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->listCDBC);
+    DestructDisplayContainer(&scene->listCDBC);
     DestroyArray(scene->widgetsCADC, 2, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->listCA04);
+    DestructDisplayContainer(&scene->listCA04);
     DestroyArray(scene->widgetsC724, 2, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->listC64C);
+    DestructDisplayContainer(&scene->listC64C);
     DestroyArray(scene->widgetsC1FC, 3, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->listC124);
+    DestructDisplayContainer(&scene->listC124);
     DestroyArray(scene->blankSlotButtons, 2, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->blankSlotMenu);
+    DestructDisplayContainer(&scene->blankSlotMenu);
     DestroyArray(scene->usedSlotButtons, 3, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->usedSlotMenu);
+    DestructDisplayContainer(&scene->usedSlotMenu);
     DestroyArray(scene->songSettings, 6, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->songSettingsList);
+    DestructDisplayContainer(&scene->songSettingsList);
     DestroyArray(scene->widgetsA90C, 4, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->listA834);
+    DestructDisplayContainer(&scene->listA834);
     DestructInstrumentPickerPanel(&scene->picker);
     DestroySoundHandle(&scene->soundEffects);
     DestroySoundHandle(&scene->trackSounds[MUSIC_RHYTHM_TRACK]);
@@ -108,33 +108,33 @@ ArrangementScene *DeleteSongArrangementScene(ArrangementScene *scene) {
     DestroySoundHandle(&scene->sound1BD44);
     DestroyMemberAt20(scene->listControl + 0x24);
     DestroyArray(scene->panPicker, 8, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->panPickerList);
+    DestructDisplayContainer(&scene->panPickerList);
     DestroyArray(scene->volumePicker, 8, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->volumePickerList);
+    DestructDisplayContainer(&scene->volumePickerList);
     DestroyArray(scene->trackPicker, 0xD, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->trackPickerList);
+    DestructDisplayContainer(&scene->trackPickerList);
     DestroyArray(scene->timeDigits, 6, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->timeDigitList);
+    DestructDisplayContainer(&scene->timeDigitList);
     DestroyArray(scene->beatMarks, 0x3B, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->beatMarkList);
+    DestructDisplayContainer(&scene->beatMarkList);
     DestroyArray(scene->widgets, ARRANGE_WIDGETS, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->widgetList);
+    DestructDisplayContainer(&scene->widgetList);
     DestroyArray(scene->widgetsCE94, 0x10, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->listCDBC);
+    DestructDisplayContainer(&scene->listCDBC);
     DestroyArray(scene->widgetsCADC, 2, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->listCA04);
+    DestructDisplayContainer(&scene->listCA04);
     DestroyArray(scene->widgetsC724, 2, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->listC64C);
+    DestructDisplayContainer(&scene->listC64C);
     DestroyArray(scene->widgetsC1FC, 3, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->listC124);
+    DestructDisplayContainer(&scene->listC124);
     DestroyArray(scene->blankSlotButtons, 2, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->blankSlotMenu);
+    DestructDisplayContainer(&scene->blankSlotMenu);
     DestroyArray(scene->usedSlotButtons, 3, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->usedSlotMenu);
+    DestructDisplayContainer(&scene->usedSlotMenu);
     DestroyArray(scene->songSettings, 6, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->songSettingsList);
+    DestructDisplayContainer(&scene->songSettingsList);
     DestroyArray(scene->widgetsA90C, 4, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->listA834);
+    DestructDisplayContainer(&scene->listA834);
     DestructInstrumentPickerPanel(&scene->picker);
     DestroySoundHandle(&scene->soundEffects);
     DestroySoundHandle(&scene->trackSounds[MUSIC_RHYTHM_TRACK]);

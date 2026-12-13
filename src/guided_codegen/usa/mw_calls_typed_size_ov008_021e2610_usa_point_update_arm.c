@@ -3,13 +3,13 @@
 #define MoveGameLengthDemoRunner ov008_021e2610_usa_point_update
 #define SetSpriteAnimationIndex target_0200aa2c
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 /* NAMES END */
 #include "wwdiy/makermatic.h"
 
 void SetSpriteAnimationIndex(void *image, short animation);
 void MoveWidgetToAbsolutePositionAlt(void *control, short x, int y, unsigned short frames, unsigned char mode);
-void RestartControlAnimation(void *control, unsigned short frames);
+void StartMotionDelay(void *control, unsigned short frames);
 
 #define RUNNER_ANIM_MOVE 0x7B
 #define RUNNER_END_X 0xC8
@@ -23,6 +23,6 @@ void MoveGameLengthDemoRunner(MakerMatic *scene) {
     SetSpriteAnimationIndex(scene->lengthSprites[MAKERMATIC_LENGTH_RUNNER].image, RUNNER_ANIM_MOVE);
     MoveWidgetToAbsolutePositionAlt(&scene->lengthSprites[MAKERMATIC_LENGTH_RUNNER], RUNNER_END_X, RUNNER_Y,
                                     RUNNER_MOVE_FRAMES, 1);
-    RestartControlAnimation(&scene->lengthList, RUNNER_MOVE_FRAMES);
+    StartMotionDelay(&scene->lengthList, RUNNER_MOVE_FRAMES);
     MAKERMATIC_SET_CALLBACK(scene->lengthList.done, MAKERMATIC_CB_LENGTH_DEMO_END);
 }

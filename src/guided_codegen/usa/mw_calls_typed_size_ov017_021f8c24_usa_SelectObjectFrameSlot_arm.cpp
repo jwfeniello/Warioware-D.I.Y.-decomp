@@ -5,13 +5,13 @@
 #define gSaveManagerHigh target_021cad24
 #define GetObjectSize target_02030fec
 #define PlaySoundEffect target_02005ba4
-#define SetAnimationCallback target_0200ee5c
+#define PlayMotionWithCallback target_0200ee5c
 #define RefreshObjectAnimationSelector_021fe400 target_021fe400
 #define RenderResizedAnimationFrames target_021fdd2c
 #define SetUpAnimationPlayer target_021ff4e0
 #define GetObjectFrameTileCount target_0203127c
 #define GetObjectArtFrameCount target_02031458
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define UpdateObjectMenuButtons target_021fe5a8
 #define gNoCallback target_020bfc00
 /* NAMES END */
@@ -27,8 +27,8 @@ extern MemberCallbackRecord target_02205524[], gNoCallback;
 unsigned short GetObjectFrameTileCount(u8 *, int);
 int GetObjectArtFrameCount(u8 *, int, int); /* frame count of an animation, 0 when empty */
 int GetObjectSize(u8 *, int);         /* object size 0-3 */
-void PlaySoundEffect(GraphicsSound *, int), SetAnimationActive(GraphicsWidgetList *, int),
-    SetAnimationCallback(GraphicsWidgetList *, int, MemberCallbackRecord),
+void PlaySoundEffect(GraphicsSound *, int), SetMotionReverse(GraphicsWidgetList *, int),
+    PlayMotionWithCallback(GraphicsWidgetList *, int, MemberCallbackRecord),
     RefreshObjectAnimationSelector_021fe400(GraphicsObjectMenu *),
     UpdateObjectMenuButtons(GraphicsObjectMenu *),
     RenderResizedAnimationFrames(GraphicsObjectMenu *, int, int, int),
@@ -75,12 +75,12 @@ extern "C" void SelectObjectAnimation(GraphicsObjectMenu *menu,
     {
       MemberCallbackRecord cb = target_02205524[CALLBACK_RESET_ANIM_CALLBACK];
       cb.encodedThisAdjustment -= 112;
-      SetAnimationCallback(&menu->framePanel, 0, cb);
+      PlayMotionWithCallback(&menu->framePanel, 0, cb);
     }
     {
       MemberCallbackRecord cb = target_02205524[CALLBACK_RESET_COUNTER_DISPLAY];
       cb.encodedThisAdjustment -= 112;
-      SetAnimationCallback(&menu->costList, 0, cb);
+      PlayMotionWithCallback(&menu->costList, 0, cb);
     }
     PlaySoundEffect(&menu->soundEffects, 14);
   } else {
@@ -89,7 +89,7 @@ extern "C" void SelectObjectAnimation(GraphicsObjectMenu *menu,
         menu->animation != animation &&
         menu->copySourceAnimation != animation) {
       menu->animation = animation;
-      SetAnimationActive(&menu->framePanel, 0);
+      SetMotionReverse(&menu->framePanel, 0);
       MoveSpriteToObjectPos(&menu->animationWidgets[ANIMATION_CURSOR], button, 8, 4);
       int size = GetObjectSize(*game, gGraphicsMenuObject);
       menu->selectorObject = gGraphicsMenuObject;

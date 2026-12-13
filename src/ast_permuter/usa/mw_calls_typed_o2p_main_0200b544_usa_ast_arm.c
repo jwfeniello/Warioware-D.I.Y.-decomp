@@ -1,21 +1,19 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SkipTextControlCode_0200b544 main_0200b544_usa_ast
+#define SkipTextTag main_0200b544_usa_ast
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/widget.h"
 
-typedef int bool;
-typedef unsigned char undefined;
-
-int SkipTextControlCode_0200b544(undefined *arg0)
+/* If *text is at a tag, moves it past the tag and returns 1; otherwise
+ * returns 0. */
+int SkipTextTag(char **text)
 {
-  char *pcVar1;
-  if ((*(*((char **) arg0))) == '\x1a')
+  char *length;
+  if (**text == TEXT_TAG)
   {
-    pcVar1 = (*((char **) arg0) = (*((char **) arg0)) + 1);
-    *((char **) arg0) = pcVar1 + (*pcVar1);
+    length = ++*text;
+    *text = length + *length;
     return 1;
   }
   return 0;
 }
-

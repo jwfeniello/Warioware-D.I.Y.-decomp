@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetUpShipScreen ov016_021df020_usa_Function
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define ActivateButtonAndPlaySound target_02037bd4
 #define LoadCharacterGraphicsFile target_020088e0
 #define gShipFiles target_021e419c
@@ -13,7 +13,7 @@
 #define LoadMessageBank target_0200c2e0
 #define LoadTwoResources target_0200136c
 #define LoadBackgroundDefault target_02007f08
-#define LoadSceneCharResource target_0200aff0
+#define LoadObjCharFile target_0200aff0
 #define LoadAndRegisterPaletteFile target_0200b288
 #define LoadAndRegisterTextureFile target_0200b360
 #define SetControlOffsetYAndRefresh target_0200f67c
@@ -22,6 +22,7 @@
 #define gSaveWriteRecord target_021cb850
 #define gPalettes target_021a0a6c
 #define gShipCallbacks target_021e53f0
+#define gSound target_020ca010
 #define AttachSpriteWidgetToVector target_020114b0
 #define gShipKind target_021a2c90
 #define ReleaseShipScreenResources target_021e0340
@@ -55,7 +56,7 @@
 #define SetUpEventProcSprite target_02046ca8
 #define StartShipZoom target_021e3fac
 #define CheckFileExistsWhenIdle target_0200604c
-#define StartScreenFadeOnce target_02005f30
+#define PlayMusicOnce target_02005f30
 #define gScreens target_020c94f4
 #define gEditLock target_021a2c24
 #define gShipShowIntro target_020c0b54
@@ -90,7 +91,7 @@ extern "C" void ApplyDisplaySettings(void *);
 extern "C" void LoadTwoResources(void *);
 extern "C" void LoadBackgroundDefault(void *, int, void *, int);
 extern "C" void LoadCharacterGraphicsFile(int, int, int, int);
-extern "C" void LoadSceneCharResource(int, void *, int, int);
+extern "C" void LoadObjCharFile(int, void *, int, int);
 extern "C" void InitCanvasSurface(void *, int, int);
 extern "C" void ResetBackgroundLayers(void *);
 extern "C" void AllocateTileBuffer(void *, int);
@@ -121,7 +122,7 @@ extern "C" void CopyRecordPreviewTiles(void *, int);
 extern "C" void SetControlOffsetYAndRefresh(void *, int);
 extern "C" void SetWidgetPositionX(void *, int);
 extern "C" void SetEntryAnimation(void *, int, int);
-extern "C" void AttachChildToVector_02010eb0(void *, void *);
+extern "C" void AddDisplayChild(void *, void *);
 extern "C" void LoadKeyboard(void *, int, int, int, int);
 extern "C" void SetSpriteAnimationIndex(void *, int);
 extern "C" void SetSpriteAnimParams(void *, int, int, int);
@@ -130,7 +131,7 @@ extern "C" void InitSceneScriptControls(void *);
 extern "C" void SetUpEventProcSprite(void *, int, int, int, int);
 extern "C" void StartShipZoom(void *, int, int);
 extern "C" void CheckFileExistsWhenIdle(void *, int);
-extern "C" void StartScreenFadeOnce(void *, int);
+extern "C" void PlayMusicOnce(void *, int);
 
 extern "C" u8 gMessageBank[];
 extern "C" u8 gScreens[];
@@ -170,7 +171,7 @@ extern "C" u8 target_021e4230[];
 extern "C" u8 target_021e42f0[];
 extern "C" u8 target_021e4370[];
 extern "C" u8 gShipCallbacks[];
-extern "C" u8 target_020ca010[];
+extern "C" u8 gSound[];
 
 typedef void (*VFunc)(void *, void *, void *);
 #define VCALL(obj, arg) ((VFunc)(*(void ***)(obj))[0x38 / 4])(obj, arg, BASE)
@@ -250,8 +251,8 @@ extern "C" void SetUpShipScreen(u8 *self) {
     LoadCharacterGraphicsFile(0x24, v, 0, 1);
     LoadCharacterGraphicsFile(0x26, v, 0, 1);
   }
-  LoadSceneCharResource(0x10, target_021e6120, 0, 1);
-  LoadSceneCharResource(0x20, target_021e6130, 0, 1);
+  LoadObjCharFile(0x10, target_021e6120, 0, 1);
+  LoadObjCharFile(0x20, target_021e6130, 0, 1);
   InitCanvasSurface(P(0x2510), 0x18, 3);
   if (gShipPlaced == 0) {
     s32 v = I32(gShipFiles, 0x1c);
@@ -350,15 +351,15 @@ extern "C" void SetUpShipScreen(u8 *self) {
     SetEntryAnimation(P(0x51c8), G90, 0);
     SetEntryAnimation(P(0x5338), G90, 0);
     SetControlVisibility(P(0xc84), 0);
-    AttachChildToVector_02010eb0(P(0x38), P(0x2628));
-    AttachChildToVector_02010eb0(P(0x38), P(0x33f0));
-    AttachChildToVector_02010eb0(P(0x38), P(0x4328));
-    AttachChildToVector_02010eb0(P(0x38), P(0x50f0));
-    AttachChildToVector_02010eb0(P(0x38), P(0x5618));
-    AttachChildToVector_02010eb0(P(0x38), P(0x5b40));
-    AttachChildToVector_02010eb0(P(0x38), P(0x94d8));
-    AttachChildToVector_02010eb0(P(0x38), P(0xc84));
-    AttachChildToVector_02010eb0(P(0x38), P(0xc6f4));
+    AddDisplayChild(P(0x38), P(0x2628));
+    AddDisplayChild(P(0x38), P(0x33f0));
+    AddDisplayChild(P(0x38), P(0x4328));
+    AddDisplayChild(P(0x38), P(0x50f0));
+    AddDisplayChild(P(0x38), P(0x5618));
+    AddDisplayChild(P(0x38), P(0x5b40));
+    AddDisplayChild(P(0x38), P(0x94d8));
+    AddDisplayChild(P(0x38), P(0xc84));
+    AddDisplayChild(P(0x38), P(0xc6f4));
     I32(self, 0xc74c) = (s32)BASE;
     LoadKeyboard(P(0xc6f4), 0x370, 0x24, 0x27, 0x2d);
     U8(self, 0x17d1a) = 1;
@@ -398,7 +399,7 @@ extern "C" void SetUpShipScreen(u8 *self) {
       S16(p, 0x16) -= 0xc0;
       PAL(p, 0x164, I32(self, 0xc6c8));
       ActivateButtonAndPlaySound(self, p, G90, I32(self, 0xc6cc) % 8, 0);
-      AttachChildToVector_02010eb0(P(0x7280), p);
+      AddDisplayChild(P(0x7280), p);
       u8 *q = P(0x7358) + (i * 2 + 1) * 0x170;
       SetSpriteAnimParams(q, I32(self, 0x24e0), I32(self, 0x24e4), 0);
       VCALL(q, target_021e42b0);
@@ -411,7 +412,7 @@ extern "C" void SetUpShipScreen(u8 *self) {
         int r = GetShipLogoAnimation(self);
         ActivateButtonAndPlaySound(self, q, G90, r, 0);
       }
-      AttachChildToVector_02010eb0(P(0x7280), q);
+      AddDisplayChild(P(0x7280), q);
     }
     SETUP(0x8a58, 0x8b30, target_021e4230, 1, 0x24e0, 0x24e4);
     ATTACH(0x8a58, 0x8ab0);
@@ -419,20 +420,20 @@ extern "C" void SetUpShipScreen(u8 *self) {
     ATTACH(0x8ca0, 0x8cf8);
     SETUP(0x9120, 0x91f8, target_021e4370, 2, 0x24e0, 0x24e4);
     ATTACH(0x9120, 0x9178);
-    AttachChildToVector_02010eb0(P(0x38), P(0x64b8));
-    AttachChildToVector_02010eb0(P(0x38), P(0x7280));
-    AttachChildToVector_02010eb0(P(0x38), P(0x8a58));
-    AttachChildToVector_02010eb0(P(0x38), P(0x8ca0));
-    AttachChildToVector_02010eb0(P(0x38), P(0x9120));
+    AddDisplayChild(P(0x38), P(0x64b8));
+    AddDisplayChild(P(0x38), P(0x7280));
+    AddDisplayChild(P(0x38), P(0x8a58));
+    AddDisplayChild(P(0x38), P(0x8ca0));
+    AddDisplayChild(P(0x38), P(0x9120));
     break;
   }
   }
 
-  AttachChildToVector_02010eb0(P(0x38), P(0x9058));
-  AttachChildToVector_02010eb0(P(0x38), P(0xc144));
-  AttachChildToVector_02010eb0(P(0x38), P(0x19c));
-  AttachChildToVector_02010eb0(P(0x38), P(0xc2d4));
-  AttachChildToVector_02010eb0(P(0x38), P(0xc3b0));
+  AddDisplayChild(P(0x38), P(0x9058));
+  AddDisplayChild(P(0x38), P(0xc144));
+  AddDisplayChild(P(0x38), P(0x19c));
+  AddDisplayChild(P(0x38), P(0xc2d4));
+  AddDisplayChild(P(0x38), P(0xc3b0));
   I32(self, 0x90b0) = (s32)BASE;
   SetSpriteAnimParams(P(0xc144), I32(self, 0x24e0), I32(self, 0x24e4), 0);
   U16(self, 0xc158) = 0x80;
@@ -452,6 +453,6 @@ extern "C" void SetUpShipScreen(u8 *self) {
     I32(self, 0xc4c4) = (s32)P(0x19c);
   }
   StartShipZoom(self, 0x1000, 0x1000);
-  CheckFileExistsWhenIdle(target_020ca010, 0x14);
-  StartScreenFadeOnce(target_020ca010, 0x170);
+  CheckFileExistsWhenIdle(gSound, 0x14);
+  PlayMusicOnce(gSound, 0x170);
 }

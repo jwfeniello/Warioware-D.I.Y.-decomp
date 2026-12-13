@@ -2,9 +2,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressSourceSelectorOk ov017_021f9f10_usa_point_update
 #define gNoCallback target_020bfc00
-#define SetAnimationActive target_0200ee2c
-#define SetAnimationCallback target_0200ee5c
-#define RestartControlAnimation target_0200f274
+#define SetMotionReverse target_0200ee2c
+#define PlayMotionWithCallback target_0200ee5c
+#define StartMotionDelay target_0200f274
 #define ActivateButtonAndPlaySound target_02037bd4
 /* NAMES END */
 typedef int s32;
@@ -15,9 +15,9 @@ typedef unsigned char u8;
  * the empty callback. */
 extern GraphicsCallback gNoCallback;
 extern GraphicsCallback target_02205524[];
-void SetAnimationActive();
-void SetAnimationCallback();
-void RestartControlAnimation();
+void SetMotionReverse();
+void PlayMotionWithCallback();
+void StartMotionDelay();
 void ActivateButtonAndPlaySound();
 
 #define CALLBACK_OPEN_FRAME_COPY_GRID 67 /* OpenFrameCopyGrid */
@@ -30,10 +30,10 @@ void ActivateButtonAndPlaySound();
 void PressSourceSelectorOk(GraphicsObjectMenu *menu, GraphicsWidget *button) {
     menu->controlFlags |= GRAPHICS_SCENE_BUSY;
     ActivateButtonAndPlaySound(menu, button, 0, 1, 0);
-    SetAnimationCallback(menu->controlC84, 0, gNoCallback);
-    SetAnimationActive(&menu->menuButtons[MENU_BUTTON_CANCEL], 0);
+    PlayMotionWithCallback(menu->controlC84, 0, gNoCallback);
+    SetMotionReverse(&menu->menuButtons[MENU_BUTTON_CANCEL], 0);
     menu->animation = -1;
-    RestartControlAnimation(&menu->vtable38, 8);
+    StartMotionDelay(&menu->vtable38, 8);
     {
         GraphicsCallback callback = target_02205524[CALLBACK_OPEN_FRAME_COPY_GRID];
         callback.thisAdjust = callback.thisAdjust - 0x70;

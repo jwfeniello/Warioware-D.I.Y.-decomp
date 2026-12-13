@@ -4,8 +4,9 @@
 #define StartTransferPromptAction target_021fc26c
 #define RequestTransferChannelItem target_021ff748
 #define ShowTransferMenuPrompt target_021fcb2c
-#define ResetChannelRequest target_020186dc
+#define ResetMpHandle target_020186dc
 #define ConfigureTransferPrompt target_021fff34
+#define gMpMgr target_021a2b34
 #define GetTransferChannelChecked target_0201d91c
 #define OpenMenuTransferPrompt target_021e7ab0
 #define QueueTransferChannelItem target_021ff694
@@ -37,18 +38,18 @@ void DrawTransferModeTilemap(u8 *), SetTransferPromptEnabled(u8 *, int, int),
     ResetTransferChoiceWidgets5To6(u8 *), ShowTransferChoiceMessage(u8 *, void *);
 }
 extern "C" {
-extern int target_021a2b34;
+extern int gMpMgr;
 extern CB target_02205f88, target_02205f80, target_02205f78;
 void GetTransferChannelChecked(int), ReleaseTransferChannelItem(u8 *), RequestTransferChannelItem(u8 *, int),
     OpenMenuTransferPrompt(u8 *), QueueTransferChannelItem(u8 *, int, u8 *, int),
     SetMessageArg(u8 *, int, int), ExpandTextMarkers(u8 *, int),
     ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *), StartTransferPromptAction(u8 *, CB),
-    QueueTransferChannelRequest(u8 *, int, u8 *, int), ResetChannelRequest(u8 *);
+    QueueTransferChannelRequest(u8 *, int, u8 *, int), ResetMpHandle(u8 *);
 u8 ReadTransferSelectionAndReply(u8 *, int);
 }
 
 extern "C" void DispatchTransferResponse(u8 *s) {
-  GetTransferChannelChecked(target_021a2b34);
+  GetTransferChannelChecked(gMpMgr);
   switch (ReadTransferSelectionAndReply(*(u8 **)(s + 0x28e7c), 1)) {
   case 0:
     break;
@@ -103,11 +104,11 @@ extern "C" void DispatchTransferResponse(u8 *s) {
   case 2:
     break;
   case 3:
-    ResetChannelRequest(state + 0x98);
+    ResetMpHandle(state + 0x98);
     break;
   case 4:
     s[0x28e8c] = 1;
-    ResetChannelRequest(state + 0x98);
+    ResetMpHandle(state + 0x98);
     break;
   }
 }

@@ -5,10 +5,10 @@
 #define GetKeyboardResult target_0203b55c
 #define gSaveWriteRecord target_021cb850
 #define gMessageBank target_021a2760
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 #define ResetKeyboardResult target_0203b330
-#define SetAnimationActive target_0200ee2c
-#define SetAnimationCallback target_0200ee5c
+#define SetMotionReverse target_0200ee2c
+#define PlayMotionWithCallback target_0200ee5c
 #define ShowObjectNameLabel target_021fdc98
 #define SetObjectNameLabelsActive target_021fefa4
 #define ShowPromptSingleA target_02038514
@@ -27,9 +27,9 @@ extern int gGraphicsMenuObject; /* object chosen on the object screen */
 extern u8 gMessageBank[];
 /* The object screen's callback table and the empty callback. */
 extern MemberCallbackRecord target_02205524[], gNoCallback;
-void GetKeyboardResult(GraphicsTextEditor *, u8 *, int), RestartControlAnimation(void *, int),
-    ResetKeyboardResult(GraphicsTextEditor *), SetAnimationActive(GraphicsWidget *, int),
-    SetAnimationCallback(void *, int, MemberCallbackRecord),
+void GetKeyboardResult(GraphicsTextEditor *, u8 *, int), StartMotionDelay(void *, int),
+    ResetKeyboardResult(GraphicsTextEditor *), SetMotionReverse(GraphicsWidget *, int),
+    PlayMotionWithCallback(void *, int, MemberCallbackRecord),
     ShowObjectNameLabel(GraphicsObjectMenu *), SetObjectNameLabelsActive(GraphicsObjectMenu *, int),
     ShowPromptSingleA(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord),
     SizePromptToText(GraphicsObjectMenu *, GraphicsImageC *, u8 *, int, int, int, int, int);
@@ -56,12 +56,12 @@ extern "C" void CommitObjectName(GraphicsObjectMenu *menu) {
   if (!IsMicrogameObjectNameTaken((*game), name, gGraphicsMenuObject)) {
     menu->objectSize = 0;
     GetKeyboardResult(&menu->nameEditor, GetObjectName((*game), gGraphicsMenuObject), 0);
-    RestartControlAnimation(&menu->nameEditor, 8);
+    StartMotionDelay(&menu->nameEditor, 8);
     MemberCallbackRecord cb = target_02205524[CALLBACK_CLOSE_NAME_EDITOR];
     cb.encodedThisAdjustment -= 112;
     *(MemberCallbackRecord *)&menu->nameEditor.callback = cb;
-    SetAnimationActive(&menu->nameEditor.buttons[1], 0);
-    SetAnimationCallback(menu->controlC84, 0, gNoCallback);
+    SetMotionReverse(&menu->nameEditor.buttons[1], 0);
+    PlayMotionWithCallback(menu->controlC84, 0, gNoCallback);
     ShowObjectNameLabel(menu);
     SetObjectNameLabelsActive(menu, 0);
   } else {

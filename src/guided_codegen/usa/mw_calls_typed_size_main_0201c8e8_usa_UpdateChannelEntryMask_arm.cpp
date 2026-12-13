@@ -1,45 +1,46 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateChannelEntryMask main_0201c8e8_usa_UpdateChannelEntryMask
-#define MarkChannelEntryAckBits target_0201c868
+#define HandleWindowDoneRecord main_0201c8e8_usa_UpdateChannelEntryMask
+#define AckMpSendWindow target_0201c868
 #define GetChannelEntryForType target_0201b4fc
 #define IsChannelRegistered target_02019c30
-#define MemCopyWrapper target_0201856c
-#define ClampChannelLength target_02018934
+#define MpAssertFailed target_0201856c
 /* NAMES END */
-#include "src/guided_codegen/usa/channel_entries.h"
+#include "wwdiy/multiplayer.h"
 extern "C" {
-ChannelOwner *GetChannelEntryForType(ChannelList *, unsigned);
-int IsChannelRegistered(ChannelList *, ChannelOwner *);
-void MemCopyWrapper(int);
-void ClampChannelLength(ChannelOwner *, unsigned);
-void MarkChannelEntryAckBits(ChannelList *, ChannelOwner *, unsigned, unsigned);
+MpSysSendHandle *GetChannelEntryForType(MpSRMgr *, unsigned);
+int IsChannelRegistered(MpSRMgr *, MpSysSendHandle *);
+void MpAssertFailed(int);
+void AckMpSendWindow(MpSRMgr *, MpSendHandle *, unsigned, unsigned);
 }
 
-extern "C" void UpdateChannelEntryMask(ChannelList *s,
-                                                         unsigned channel,
-                                                         unsigned key,
-                                                         unsigned value,
-                                                         unsigned type) {
-  if (type == 13)
-    goto builtin;
-  if (type != 14)
-    goto entries;
-builtin:
+/* Handles an MP_RECORD_9 from `aid`: the receiver with `tag` on `port` has
+ * all of `window`, so the sender serving it records the AID's
+ * confirmation. Senders are found as in UpdateChannelEntryValue: the
+ * manager's record sender (tag = record sequence; port 14 is never asked)
+ * or the owner of the remote port the receiver opened. */
+extern "C" void HandleWindowDoneRecord(MpSRMgr *manager, unsigned aid,
+                                       unsigned tag, unsigned window,
+                                       unsigned port) {
+  if (port == MP_PORT_RECORDS)
+    goto record_port;
+  if (port != MP_PORT_RECORDS_8_TO_10)
+    goto user_port;
+record_port:
   {
-    ChannelOwner *node = GetChannelEntryForType(s, type);
-    if (node == (ChannelOwner *)((char *)s + 0x944))
-      MemCopyWrapper(4028);
-    if (!IsChannelRegistered(s, node) || key != *(unsigned *)((char *)node + 0x4c))
+    MpSysSendHandle *sender = GetChannelEntryForType(manager, port);
+    if (sender == &manager->recordSender14)
+      MpAssertFailed(4028);
+    if (!IsChannelRegistered(manager, sender) || tag != sender->sequence)
       return;
-    MarkChannelEntryAckBits(s, node, 1u << channel, value);
+    AckMpSendWindow(manager, &sender->send, 1u << aid, window);
     return;
   }
-entries:
-  for (unsigned i = 0; i < s->count; ++i) {
-    ChannelEntry *e = &s->entries[i];
-    if (e->channel == channel && e->key == key) {
-      if (e->owner)
-        MarkChannelEntryAckBits(s, e->owner, 1u << channel, value);
+user_port:
+  for (unsigned i = 0; i < manager->remotePortCount; ++i) {
+    MpRemotePort *remote = &manager->remotePorts[i];
+    if (remote->aid == aid && remote->tag == tag) {
+      if (remote->owner)
+        AckMpSendWindow(manager, remote->owner, 1u << aid, window);
       return;
     }
   }

@@ -16,7 +16,7 @@
 #define IsTransferWidgetActive target_02202b54
 #define UpdateTransferPromptChoice target_022004ac
 #define OpenMenuActionDialog target_02200344
-#define InitWideStringNameEntry target_02020b98
+#define InitTransferConfig target_02020b98
 #define InitializeUoreSettings target_021e0bbc
 #define TransferInitializeWorkerStorage target_020263f0
 #define Transfer_Call020219cc target_0202646c
@@ -57,7 +57,7 @@ int UpdateTransferPromptChoice(u8 *, int, int);
 int IsTransferStateBReady(u8 *);
 void ShowMenuStatusDetails(u8 *, Pair);
 void OpenMenuActionDialog(u8 *, Pair);
-void InitWideStringNameEntry(void *);
+void InitTransferConfig(void *);
 void InitializeUoreSettings(void *);
 void TransferInitializeWorkerStorage(u8 *, void *, u8 *, u8 *, int, int);
 void Transfer_Call020219cc(u8 *);
@@ -126,7 +126,7 @@ extern "C" void ov005_02200870_usa_Function(u8 *self) {
   st = DW(4);
   if (st == 0) {
     u8 buf[0x70];
-    InitWideStringNameEntry(buf);
+    InitTransferConfig(buf);
     InitializeUoreSettings(buf);
     TransferInitializeWorkerStorage(net, buf, D + 0x1c, D + 0x8c, 0x32, 0);
     Transfer_Call020219cc(net);

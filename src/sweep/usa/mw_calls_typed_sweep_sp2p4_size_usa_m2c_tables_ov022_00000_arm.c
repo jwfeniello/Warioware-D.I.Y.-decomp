@@ -11,6 +11,7 @@
 #define LoadTwoResources target_0200136c
 #define CheckFileExistsWhenIdle target_0200604c
 #define FillTilemapRange target_02008e20
+#define gSound target_020ca010
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -26,7 +27,7 @@ M2C_UNK LoadTwoResources();
 M2C_UNK CheckFileExistsWhenIdle();
 M2C_UNK FillTilemapRange();
 M2C_UNK LoadScreenTilemap();
-extern M2C_UNK target_020ca010;
+extern M2C_UNK gSound;
 extern M2C_UNK target_021a0b5c;
 extern M2C_UNK target_021ecf68;
 extern M2C_UNK target_021ecf94;
@@ -68,6 +69,6 @@ void LoadSceneGraphicsResources(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x422F0) = RegisterTextureFromData(arg0 + 0x422F8, &target_0221c3a0, 0);
     M2C_FIELD(arg0, s32 *, 0x422FC) = RegisterPaletteFromData(arg0 + 0x42304, &target_0221c63c, 0);
     M2C_FIELD(arg0, s32 *, 0x42300) = RegisterTextureFromData(arg0 + 0x42308, &target_0221c8e0, 0);
-    CheckFileExistsWhenIdle(&target_020ca010, 0x34);
+    CheckFileExistsWhenIdle(&gSound, 0x34);
 }
 

@@ -2,12 +2,13 @@
 #define OpenMicTest ov006_021dff2c_usa_OpenProfileEntryScreen
 #define SetControlVisibility target_0200ea20
 #define LoadScreenTilemap target_02009380
+#define gSound target_020ca010
 #define gMessageBank target_021a2760
 #define gNoCallback target_020bfc00
 #define LoadTwoResources target_0200136c
 #define SetMasterVolume target_0200620c
 #define SetProfileControlsVisibility target_021e0dd8
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetMessageWindowText target_02043ae4
 #define StartSoundStreamIfInactive target_020183a4
@@ -23,12 +24,12 @@ extern "C" {
 /* data_ov006_021e2064 "Menu/Factory", data_020ca010 the sound manager,
  * data_ov006_021e212c "FactIn.NSCR", 021e217c "FactMic.NSCR",
  * 021e2158 "FactSndBack.NSCR", 021e218c "FactMicEx.NSCR". */
-extern u8 target_021e2064[], target_020ca010[], target_021e212c[],
+extern u8 target_021e2064[], gSound[], target_021e212c[],
     target_021e217c[], target_021e2158[], target_021e218c[], gMessageBank[];
 extern SceneCallback gNoCallback;
 void LoadTwoResources(u8 *), SetMasterVolume(u8 *, int, int),
     LoadScreenTilemap(BgLayer *, u8 *, int, int), SetProfileControlsVisibility(FactoryScene *),
-    SetControlVisibility(void *, int), ShowControlWithParams(void *, int, int, int, int),
+    SetControlVisibility(void *, int), StartDisplayFade(void *, int, int, int, int),
     SetSpriteAnimationIndex(void *, int), SetMessageWindowText(void *, u8 *),
     StartSoundStreamIfInactive(FactoryMicInput *),
     ActivateButtonAndPlaySound(FactoryScene *, FactorySprite *, int, int, int);
@@ -41,7 +42,7 @@ u8 *GetMessageString(u8 *, int);
  * starts the microphone, clears the level history and fades in. */
 extern "C" void OpenMicTest(FactoryScene *scene) {
   LoadTwoResources(target_021e2064);
-  SetMasterVolume(target_020ca010, FACTORY_MIC_VOLUME, 1);
+  SetMasterVolume(gSound, FACTORY_MIC_VOLUME, 1);
   gScreens[SCREEN_SUB].layers |= SCREEN_LAYER_BG0 | FACTORY_LAYER_BG1 | SCREEN_LAYER_BG2;
   gScreens[SCREEN_MAIN].layers |= SCREEN_LAYER_BG0 | SCREEN_LAYER_BG3;
   LoadScreenTilemap(&gSubBg0, target_021e212c, 0, 0);
@@ -72,7 +73,7 @@ extern "C" void OpenMicTest(FactoryScene *scene) {
   StartSoundStreamIfInactive(&scene->micInput);
   for (int i = 0; i < FACTORY_MIC_HISTORY; i++)
     scene->micHistory[i] = 0;
-  ShowControlWithParams(&scene->fade, FACTORY_FADE_IN, FACTORY_FADE_COLOR, 1, 1);
+  StartDisplayFade(&scene->fade, FACTORY_FADE_IN, FACTORY_FADE_COLOR, 1, 1);
   scene->fade.done = gNoCallback;
   ActivateButtonAndPlaySound(scene, &scene->micMeter, 0, 0, 0);
 }

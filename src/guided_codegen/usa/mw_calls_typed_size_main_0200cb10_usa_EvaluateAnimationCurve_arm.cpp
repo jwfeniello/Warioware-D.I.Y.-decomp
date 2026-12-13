@@ -10,6 +10,7 @@
 #define InterpolateQuadraticInOut target_0200ca50
 #define InterpolateCubicInOut target_0200cab0
 /* NAMES END */
+#include "wwdiy/widget.h"
 extern "C" {
 int InterpolateQuadratic(int, int, int, int, int);
 int CubicInterpolate(int, int, int, int, int);
@@ -22,35 +23,37 @@ int InterpolateQuadraticInOut(int, int, int, int, int);
 int InterpolateCubicInOut(int, int, int, int, int);
 }
 
-extern "C" int EvaluateAnimationCurve(int mode, int x,
-                                                        int start, int end,
-                                                        int first, int last) {
-  switch (mode) {
-  case 0:
+/* The value of a motion curve (enum MotionCurve) at time `x` of [start,
+ * end], going from `first` to `last`; 0 for an unknown curve. The ease-out
+ * curves run the ease-in ones backwards. */
+extern "C" int EvaluateAnimationCurve(int curve, int x, int start,
+                                      int end, int first, int last) {
+  switch (curve) {
+  case MOTION_CURVE_HOLD:
     return first;
-  case 1:
+  case MOTION_CURVE_LINEAR:
     return first + (long long)(last - first) * (x - start) / (end - start);
-  case 2:
+  case MOTION_CURVE_EASE_IN:
     return InterpolateQuadratic(x, start, end, first, last);
-  case 3:
+  case MOTION_CURVE_EASE_IN_CUBIC:
     return CubicInterpolate(x, start, end, first, last);
-  case 4:
+  case MOTION_CURVE_EASE_OUT:
     return InterpolateQuadratic(end - (x - start), start, end, last, first);
-  case 5:
+  case MOTION_CURVE_EASE_OUT_CUBIC:
     return CubicInterpolate(end - (x - start), start, end, last, first);
-  case 6:
+  case MOTION_CURVE_WOBBLE:
     return InterpolateCosineEnvelope(x, start, end, first, last);
-  case 7:
+  case MOTION_CURVE_WOBBLE_FAST:
     return InterpolateSquaredPhaseEnvelope(x, start, end, first, last);
-  case 8:
+  case MOTION_CURVE_OVERSHOOT:
     return EvaluateCubicCurve(x, start, end, first, last);
-  case 9:
+  case MOTION_CURVE_9:
     return EvaluateFloatCurveSegment(x, start, end, first, last);
-  case 10:
+  case MOTION_CURVE_BOUNCE:
     return InterpolateBounceOut(x, start, end, first, last);
-  case 11:
+  case MOTION_CURVE_EASE_IN_OUT:
     return InterpolateQuadraticInOut(x, start, end, first, last);
-  case 12:
+  case MOTION_CURVE_EASE_IN_OUT_CUBIC:
     return InterpolateCubicInOut(x, start, end, first, last);
   }
   return 0;

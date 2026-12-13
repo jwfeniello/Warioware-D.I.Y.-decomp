@@ -6,7 +6,7 @@
 #define ShowMakerItemIcon ov012_021e7c48_usa_m2c_sweep_sp2p4_byte
 #define ShowCreationModeEntryControl ov012_021e8370_usa_m2c_sweep_sp2p4_natural
 #define RefreshCreationPreviewWidgets ov012_021e8574_usa_m2c_sweep_sp2p4_byte
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define SetControlPositionAndRefresh target_0200ef44
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define GetSpriteTileOffsetForEngine target_020168f8
@@ -15,7 +15,7 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
 #define SetEntryAnimation target_02011960
-#define InitPreviewDescriptor target_02016854
+#define SetTileLayer target_02016854
 #define ShowArtCapacityDigits target_021e87d4
 #define HasBackgroundPixels target_02030914
 #define GetFreeObjectTileCount target_0203135c
@@ -30,11 +30,11 @@ typedef s32 M2C_UNK;
 
  SetSpriteAnimationIndex();
  SetControlVisibility();
- SetAnimationActive();
+ SetMotionReverse();
  SetControlPositionAndRefresh();
  MoveWidgetToAbsolutePositionAlt();
  SetEntryAnimation();
- InitPreviewDescriptor();
+ SetTileLayer();
  GetSpriteTileOffsetForEngine();
  LoadObjectPreviewFrames();
  ShowArtCapacityDigits();
@@ -70,7 +70,7 @@ s32 GetStackEntryFromTop(MicrogameMaker *scene, s32 depth) {
 void LoadCreationObjectPreview(MicrogameMaker *scene) {
     s16 tab;
 
-    InitPreviewDescriptor(&scene->previewLayer, &scene->backgroundPicture, 0x27, 2);
+    SetTileLayer(&scene->previewLayer, &scene->backgroundPicture, 0x27, 2);
     tab = scene->tabGroup.selected;
     switch (tab) {
     case MAKER_TAB_ART:
@@ -98,7 +98,7 @@ void SetMakerItemIcon(MicrogameMaker *scene, s32 icon) {
         return;
     }
     gMakerItemIcon = icon;
-    SetAnimationActive(&scene->icon, 0);
+    SetMotionReverse(&scene->icon, 0);
 }
 
 /* Shows the item icon's sprite and restarts its animation. */
@@ -149,8 +149,8 @@ void ShowCreationModeEntryControl(MicrogameMaker *scene, s32 immediate) {
 void RefreshCreationPreviewWidgets(MicrogameMaker *scene) {
     s32 isObject;
 
-    SetAnimationActive(&scene->objectNameList, 0);
-    SetAnimationActive(&scene->costList, 0);
+    SetMotionReverse(&scene->objectNameList, 0);
+    SetMotionReverse(&scene->costList, 0);
     if (gMakerArtItem != MAKER_ART_BACKGROUND) {
         isObject = 1;
     } else {

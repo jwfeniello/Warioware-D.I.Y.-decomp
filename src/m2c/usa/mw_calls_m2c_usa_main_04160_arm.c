@@ -5,7 +5,7 @@
 #define SendCommand27 main_0209cd38_usa_m2c
 #define WaitForFsSyncCompletion main_0209c420_usa_m2c
 #define SendPxiCommand5 main_0209cd48_usa_m2c
-#define WaitRtcCommand_c5c0 main_0209c634_usa_m2c
+#define RTC_GetTime main_0209c634_usa_m2c
 #define SendCommand10 main_0209cd08_usa_m2c
 #define CallIfNotReady main_0209d3b4_usa_m2c
 #define SendCommand11 main_0209cd18_usa_m2c
@@ -14,7 +14,7 @@
 #define WaitRtcCommand_c518 main_0209c588_usa_m2c
 #define SVC_WaitByLoop target_02094bdc
 #define WaitWhileBusy_0209ccf0 target_0209ccf0
-#define FsSyncCall_ba88 target_0209bb10
+#define PM_SetBackLight target_0209bb10
 #define PM_SetLCDPower target_0209c234
 #define HaltForever target_02094ec0
 #define TailCall_02097064 target_02097058
@@ -40,7 +40,7 @@ extern s32 target_0209c66c();
 extern s32 GetGlobal021d6740();
 s32 target_020971b0();
 s32 target_020971d4();
-s32 FsSyncCall_ba88();
+s32 PM_SetBackLight();
 s32 PM_SetLCDPower();
 s32 target_0209c254();
 void target_0209c720();
@@ -70,10 +70,10 @@ void WaitForFsSyncCompletion(void) {
     if (target_0209c254() == 1) {
         return;
     }
-    if (FsSyncCall_ba88(2, 0) != 0) {
+    if (PM_SetBackLight(2, 0) != 0) {
         do {
             SVC_WaitByLoop(0xA3A47);
-        } while (FsSyncCall_ba88(2, 0) != 0);
+        } while (PM_SetBackLight(2, 0) != 0);
     }
     if (PM_SetLCDPower(1) != 0) {
         return;
@@ -90,7 +90,7 @@ s32 SendPxiCommand5(s32 arg0) {
     return 0;
 }
 
-s32 WaitRtcCommand_c5c0(s32 arg0) {
+s32 RTC_GetTime(s32 arg0) {
     s32 temp_r0;
 
     temp_r0 = target_0209c5c0(arg0, target_0209cce0, 0);

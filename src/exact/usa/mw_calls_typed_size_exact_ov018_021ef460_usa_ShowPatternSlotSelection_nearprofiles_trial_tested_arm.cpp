@@ -3,7 +3,7 @@
 #define gMusicSong target_021a2c1c
 #define gArrangementSelectedSlot target_021a2bfc
 #define ReturnMessageBar target_02039864
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 #define DrawEditorPromptBackground target_02038ca0
 #define IsPatternInUse target_021ed3c8
 #define ActivateButtonAndPlaySound target_02037bd4
@@ -16,7 +16,7 @@ extern "C" {
 extern MemberCallbackRecord target_0220a244[];
 extern MusicSong *gMusicSong;
 extern int gArrangementSelectedSlot; /* selected slot */
-void ReturnMessageBar(ArrangementScene *), RestartControlAnimation(void *, int),
+void ReturnMessageBar(ArrangementScene *), StartMotionDelay(void *, int),
     DrawEditorPromptBackground(ArrangementScene *, u8 *, int);
 int IsPatternInUse(MusicSong *, int);
 }
@@ -42,7 +42,7 @@ extern "C" void BeginPatternCopySelection(ArrangementScene *scene, MusicWidget *
   ActivateButtonAndPlaySound((u8 *)scene, (u8 *)button, 0, 1, 0);
   ReturnMessageBar(scene);
   scene->selectSlot = gArrangementSelectedSlot;
-  RestartControlAnimation(&scene->vtable38, 8);
+  StartMotionDelay(&scene->vtable38, 8);
   MemberCallbackRecord cb = target_0220a244[31];
   cb.encodedThisAdjustment -= 112;
   *(MemberCallbackRecord *)&scene->callbackEC = cb;

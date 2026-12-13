@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define LoadSceneResourceFile main_0200b0d8_usa_LoadSceneResourceFile
+#define QueueObjCharFile main_0200b0d8_usa_LoadSceneResourceFile
 #define LoadFile target_02001304
 #define AllocWithFlags target_02002730
 #define FreeHeapLocked target_0200274c
@@ -8,28 +8,22 @@
 #define CopyWordQuad target_0200b19c
 #define MemCopy32 target_020955c4
 /* NAMES END */
+#include "wwdiy/widget.h"
 typedef unsigned char u8;
-struct Entry {
-  int id, mode;
-  void *file;
-  void *data;
-};
-struct Scene {
-  u8 header[0x1ba0];
-  Entry entries[4];
-  unsigned count;
-};
 extern "C" {
 void *LoadFile(const char *, int), *AllocWithFlags(unsigned, int);
 void FreeHeapLocked(void *), MI_UncompressLZ8(const void *, void *),
     MemCopy32(const void *, void *, unsigned),
-    FindBlockCHARAndInit(void *, void **), CopyWordQuad(Entry *, const Entry *);
+    FindBlockCHARAndInit(void *, CharFileData **), CopyWordQuad(OamUpload *, const OamUpload *);
 }
 
-extern "C" void LoadSceneResourceFile(Scene *scene, int id,
-                                                        const char *path,
-                                                        int mode,
-                                                        u8 compressed) {
+/* Loads an NCGR file (LZ-compressed when `compressed` is set) and queues
+ * it for OBJ VRAM at byte `offset` of each engine in `target`; the upload
+ * runs after the next VBlank (ApplyOamAndFlushImageUploads), which also
+ * frees the file. A full queue (OAM_MAX_UPLOADS) drops the request and
+ * keeps the file. */
+extern "C" void QueueObjCharFile(OamSystem *system, int target, const char *path,
+                                      int offset, u8 compressed) {
   void *file = LoadFile(path, 0);
   if (compressed) {
     void *unpacked = AllocWithFlags(*(unsigned *)file >> 8, 0);
@@ -38,14 +32,14 @@ extern "C" void LoadSceneResourceFile(Scene *scene, int id,
       FreeHeapLocked(file);
     file = unpacked;
   }
-  void *data = 0;
+  CharFileData *data = 0;
   FindBlockCHARAndInit(file, &data);
-  if (scene->count < 4) {
-    Entry entry;
-    entry.id = id;
-    entry.mode = mode;
-    entry.file = file;
-    entry.data = data;
-    CopyWordQuad(&scene->entries[scene->count++], &entry);
+  if (system->uploadCount < OAM_MAX_UPLOADS) {
+    OamUpload upload;
+    upload.target = target;
+    upload.offset = offset;
+    upload.file = file;
+    upload.data = data;
+    CopyWordQuad(&system->uploads[system->uploadCount++], &upload);
   }
 }

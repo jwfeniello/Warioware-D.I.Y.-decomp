@@ -4,7 +4,8 @@
 #define StartTransferChannelSession ov005_021fdbf0_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define gNoCallback target_020bfc00
 #define gScreens target_020c94f4
-#define StartChannelSession target_0201dce8
+#define gMpMgr target_021a2b34
+#define StartMpParentSession target_0201dce8
 #define CountActiveChannelsFrom1 target_0201ddec
 #define GetTransferModeIndex target_021ff568
 #define IsTransferWidgetActive target_02202b54
@@ -22,8 +23,8 @@ typedef struct { u32 word[2]; } Copy2;
 extern M2C_UNK gNoCallback;
 extern M2C_UNK gScreens;
 extern M2C_UNK target_02204fa0;
-extern void *target_021a2b34;
-s32 StartChannelSession(void *, s32, s8);
+extern void *gMpMgr;
+s32 StartMpParentSession(void *, s32, s8);
 s32 CountActiveChannelsFrom1(void *);
 s32 GetTransferModeIndex(void *);
 s32 IsTransferWidgetActive(void *);
@@ -41,9 +42,9 @@ void StartTransferChannelSession(void *arg0) {
     if (IsTransferWidgetActive(arg0) == 0) {
         return;
     }
-    temp_r4 = target_021a2b34;
+    temp_r4 = gMpMgr;
     if (M2C_FIELD(temp_r4, u8 *, 0x23C3) == 0) {
-        StartChannelSession(temp_r4, GetTransferModeIndex(arg0), 1);
+        StartMpParentSession(temp_r4, GetTransferModeIndex(arg0), 1);
         return;
     }
     if (CountActiveChannelsFrom1(temp_r4) == 0) {

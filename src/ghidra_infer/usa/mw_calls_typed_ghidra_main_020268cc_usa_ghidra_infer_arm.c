@@ -3,16 +3,15 @@
 #define RequestTransferPageWrapper main_020268cc_usa_ghidra_infer
 #define SetConnectionCommandParams target_020224dc
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/transfer_worker.h"
 
-typedef int bool;
-extern u32 * SetConnectionCommandParams();
+extern unsigned int *SetConnectionCommandParams();
 
-void RequestTransferPageWrapper(int *param_1,int param_2,int param_3,int param_4,int param_5,int param_6,
-                  int param_7)
-
+/* Game-side wrapper: passes six arguments to SetConnectionCommandParams
+ * (0x020224dc) on the worker of a holder (its first word is the worker). */
+void RequestTransferPageWrapper(TransferWorker **holder, int arg1, int arg2, int arg3, int arg4,
+                                int arg5, int arg6)
 {
-  SetConnectionCommandParams(*param_1,param_2,param_3,param_4,param_5,param_6,param_7);
+  SetConnectionCommandParams(*holder, arg1, arg2, arg3, arg4, arg5, arg6);
   return;
 }
-

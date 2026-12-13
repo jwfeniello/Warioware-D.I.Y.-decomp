@@ -2,6 +2,7 @@
 #define Init ov026_021e874c_usa_Init
 #define LoadScreenTilemap target_02009380
 #define CheckFileExistsWhenIdle target_0200604c
+#define gSound target_020ca010
 #define sprintf target_020ab084
 #define LoadAndRegisterPaletteFile target_0200b288
 #define LoadAndRegisterTextureFile target_0200b360
@@ -11,7 +12,7 @@
 #define FillCanvas target_01ff8398
 #define QueueCanvasToVram target_01ff87cc
 #define FillTilemapRange target_02008e20
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define gPlaySet target_021a2c78
 /* NAMES END */
 typedef unsigned int u32;
@@ -28,7 +29,7 @@ extern "C" void FillTilemapRange(void *, s32);
 extern "C" s32 LoadAndRegisterPaletteFile(void *, const void *, s32);
 extern "C" s32 LoadAndRegisterTextureFile(void *, const void *, s32);
 extern "C" void CheckFileExistsWhenIdle(void *, s32);
-extern "C" void AttachChildToVector_02010eb0(void *, void *);
+extern "C" void AddDisplayChild(void *, void *);
 
 extern "C" u8 target_021eda88[];
 extern "C" s32 gPlayMode;
@@ -46,7 +47,7 @@ extern "C" const char *target_021ed250[];
 extern "C" const char *target_021ed280[];
 extern "C" const char *target_021ed298[];
 extern "C" u8 target_021a0b5c[];
-extern "C" u8 target_020ca010[];
+extern "C" u8 gSound[];
 
 typedef struct { u8 b[0x14]; } Res;
 struct Self {
@@ -150,11 +151,11 @@ extern "C" void Init(Self *self)
     self->h2 = LoadAndRegisterPaletteFile(self->r2, target_021ed280[MODE(self)], 0);
     self->h3 = LoadAndRegisterTextureFile(self->r3, target_021ed298[MODE(self)], 0);
     switch (KIND(self)) {
-    case 2: CheckFileExistsWhenIdle(target_020ca010, 0x39); break;
-    case 0: CheckFileExistsWhenIdle(target_020ca010, 0x3a); break;
-    case 1: CheckFileExistsWhenIdle(target_020ca010, 0x3b); break;
-    default: CheckFileExistsWhenIdle(target_020ca010, 0x39); break;
+    case 2: CheckFileExistsWhenIdle(gSound, 0x39); break;
+    case 0: CheckFileExistsWhenIdle(gSound, 0x3a); break;
+    case 1: CheckFileExistsWhenIdle(gSound, 0x3b); break;
+    default: CheckFileExistsWhenIdle(gSound, 0x39); break;
     }
     if (gPlayMode == 7)
-        AttachChildToVector_02010eb0(self->obj38, self->obj43ce4);
+        AddDisplayChild(self->obj38, self->obj43ce4);
 }

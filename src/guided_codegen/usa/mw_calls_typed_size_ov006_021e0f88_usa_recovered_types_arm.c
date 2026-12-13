@@ -6,6 +6,7 @@
 #define MoveSpriteToObjectPos target_0200f144
 #define SetEntryAnimation target_02011960
 #define SetMessageWindowText target_02043ae4
+#define gSound target_020ca010
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 /* NAMES END */
@@ -16,7 +17,7 @@ int SetControlVisibility();
 int MoveSpriteToObjectPos();
 int SetEntryAnimation();
 int SetMessageWindowText();
-extern unsigned char target_020ca010[];   /* the sound manager */
+extern unsigned char gSound[];   /* the sound manager */
 extern unsigned char gMessageBank[];
 int GetMessageString();
 
@@ -49,7 +50,7 @@ void SelectSoundMode(FactoryScene *scene, int mode) {
         i += 1;
     } while (i <= 1);
     scene->soundMode = mode;
-    SetSoundModeBySetting(target_020ca010, mode);
+    SetSoundModeBySetting(gSound, mode);
     SetMessageWindowText(scene->base.messageWindow, GetMessageString(gMessageBank, scene->soundMode + FACTORY_MSG_SOUND_HELP));
     SetControlVisibility(&scene->soundOptions[2], 1);
     MoveSpriteToObjectPos(&scene->soundOptions[2], &scene->soundOptions[scene->soundMode], 8, 4);

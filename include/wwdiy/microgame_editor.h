@@ -53,8 +53,8 @@ typedef struct EditorPanel {
     unsigned char flags;           /* 0x20 CONTROL_VISIBLE, CONTROL_BUSY */
     unsigned char touchState;      /* 0x21 CONTROL_HELD */
     unsigned char pad22[0x24 - 0x22];
-    /* 0x24 The motion record, as in EditorControl: UpdateAnimationTimer
-     * and StartWidgetMotion(Default) take its address; the slides of
+    /* 0x24 The motion record, as in EditorControl: ClearMotion
+     * and PushMotionKeyframe(Default) take its address; the slides of
      * previewPanel set key frames on it (AnimateEditorPanel). */
     unsigned char animation[0x2C - 0x24];
     unsigned char inputFlags;      /* 0x2C CONTROL_ENABLED */
@@ -102,7 +102,7 @@ MICROGAME_EDITOR_SIZE(EditorWidget, 0xC8);
 MICROGAME_EDITOR_FIELD(EditorWidget, inputFlags, 0x2C);
 
 /* The 0x170-byte control used for buttons, labels and cursors (constructed
- * by ConstructWidgetList_02011758; the same size as MusicWidget in ov018). */
+ * by ConstructSpriteB; the same size as MusicWidget in ov018). */
 typedef struct EditorControl {
     void *vtable;                  /* 0x00 */
     unsigned char pad4[0x14 - 0x4];
@@ -332,7 +332,7 @@ MICROGAME_EDITOR_SIZE(EditorDisplay, 0x1188);
 MICROGAME_EDITOR_FIELD(EditorDisplay, sprites, 0x18);
 MICROGAME_EDITOR_FIELD(EditorDisplay, cursorX, 0x1180);
 
-/* A state with a pending next state (ClearFiveWords, AdvanceSequenceCounter).
+/* A state with a pending next state (ClearSequenceCounter, AdvanceSequenceCounter).
  * AdvanceSequenceCounter(machine, dt) switches to `next` when it is not -1,
  * clearing frames and time; otherwise it counts a frame and adds dt. */
 typedef struct EditorStateMachine {
@@ -388,7 +388,7 @@ typedef struct MicrogameEditor {
     unsigned char pad110[0xC84 - 0x110];
     /* 0xC84, 0xD4C, 0xE14 Three 0xC8-byte widgets built by the scene base
      * constructor (ConstructSceneBaseControls). Many functions pass the
-     * first to SetAnimationActive (which writes inputFlags bit 0);
+     * first to SetMotionReverse (which writes inputFlags bit 0);
      * UpdateRegionPopupButtons tests that bit. */
     EditorWidget sceneControlC84;
     EditorWidget sceneWidgetD4C;
@@ -414,11 +414,11 @@ typedef struct MicrogameEditor {
      * to main BG 3) and the example caption on [1]
      * (DrawEditorExampleCaption, 26 x 3 tiles to sub BG 3). */
     unsigned char images2848[4][0x28];
-    /* 0x28E8 Tilemap buffers (ConstructSceneControlBase, 0x14 bytes each):
+    /* 0x28E8 Tilemap buffers (ConstructTilemap, 0x14 bytes each):
      * [2] is copied to the sub screen by LoadEditorPanelTilemaps, [4] and [8]
      * are loaded by LoadEditorFrameTilemap and LoadEditorBufferedTilemap,
      * [5] by DrawRuleIconSlotsTilemap. Prompts are drawn on [9], [10] and
-     * [11] (SizePromptToText, ConfigurePromptPositions_02038a28,
+     * [11] (SizePromptToText, ShowSizedPromptChoice2,
      * ConfigureSelectionPrompt_02202ad0). The tile at
      * (8, 8) of [4] covers unused option and row buttons
      * (ClearOptionButtonTiles/86e0); [6] and [7] hold the tiles copied
@@ -468,7 +468,7 @@ typedef struct MicrogameEditor {
     EditorPanel panel7810;
     EditorControl controls78E8[2];       /* 0x78E8 */
     EditorPanel firstTabPanel;           /* 0x7BC8 shown while tab is 0 */
-    /* 0x7CA0 ConstructWidget_0200dcd0. Byte 0x20 bit 7 (CONTROL_BUSY in a
+    /* 0x7CA0 ConstructDisplayObjectB. Byte 0x20 bit 7 (CONTROL_BUSY in a
      * control) is set while the preview plays; the destructor destroys a
      * member at +0x24 (DestroyMemberAt20) and a sound handle at +0xC0. */
     unsigned char widget7CA0[0xC8];
@@ -660,7 +660,7 @@ typedef struct MicrogameEditor {
     EditorPanel panel27390;
     EditorControl controls27468[40];     /* 0x27468 */
     unsigned char textWidget[0x2B1D8 - 0x2ADE8]; /* 0x2ADE8 ConstructSceneTextWidget */
-    /* 0x2B1D8 ConstructListControl. Like widget7CA0 it has a member at
+    /* 0x2B1D8 ConstructDisplayFade. Like widget7CA0 it has a member at
      * +0x24 and a sound handle at +0xC0 (destructor); +0xB4 is a callback
      * slot (SetupEditorControl_021e8024). */
     unsigned char listControl[0x2B2B4 - 0x2B1D8];
@@ -790,7 +790,7 @@ typedef struct MicrogameEditor {
     /* 0x2B874 Frames listControlsB[20] stays lit after the list scrolls
      * (UpdateEditorListScroll sets 16 and counts down while at rest). */
     int scrollLightTimer;
-    /* 0x2B878, 0x2B8F8 Two 0x80-byte canvases (ConstructMenuWidget), each
+    /* 0x2B878, 0x2B8F8 Two 0x80-byte canvases (ConstructBitmapData), each
      * starting with a CanvasSurface (GraphicsCanvas in graphics_editor.h);
      * kept as bytes because the constructor's source passes them as such.
      * DrawEditorRegionPreviewBox copies the first into the second and draws

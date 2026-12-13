@@ -1,9 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HandleGraphicsToolOptionButton ov017_021e8968_usa_Function
-#define StartWidgetMotion target_0200d78c
+#define PushMotionKeyframe target_0200d78c
 #define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
 #define DynamicCast target_020b6384
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define PlaySoundEffect target_02005ba4
 #define ApplyGraphicsSelection target_021f1dd4
 #define GetArrayElement16 target_02088374
@@ -21,8 +21,8 @@ u8 *DynamicCast(u8 *p, void *src, void *dst, int flags);
 void ApplyGraphicsSelection(GraphicsEditor *editor);
 void *GetArrayElement16(void *res, int id);
 int SumAnimFrameDurations(void *s);
-void UpdateAnimationTimer(u8 *w);
-void StartWidgetMotion(u8 *w, u16 x, int id, int a3, int s0, int s1, int s2);
+void ClearMotion(u8 *w);
+void PushMotionKeyframe(u8 *w, u16 x, int id, int a3, int s0, int s1, int s2);
 void AnimatePromptTextFromTable(GraphicsEditor *editor, u8 *obj, int a, int b);
 void PlaySoundEffect(GraphicsSound *p, int v);
 
@@ -50,10 +50,10 @@ union Vec { struct { s32 x, y; } p; };
         a = ANIMATION_LENGTH(editor, idA);                                \
         b = a + ANIMATION_LENGTH(editor, idB);                            \
         button->active = 0;                                               \
-        UpdateAnimationTimer(button->motion);                              \
-        StartWidgetMotion(button->motion, 0, idA, 0, 0, 0, 1);             \
-        StartWidgetMotion(button->motion, (u16)a, idB, 0, 0, 0, 9);        \
-        StartWidgetMotion(button->motion, (u16)b, -1, 0, 0, 0, 9);         \
+        ClearMotion(button->motion);                              \
+        PushMotionKeyframe(button->motion, 0, idA, 0, 0, 0, 1);             \
+        PushMotionKeyframe(button->motion, (u16)a, idB, 0, 0, 0, 9);        \
+        PushMotionKeyframe(button->motion, (u16)b, -1, 0, 0, 0, 9);         \
         POS(posoff)                                                       \
         PlaySoundEffect(&editor->soundEffects, snd);                      \
     }
@@ -78,9 +78,9 @@ extern "C" void HandleGraphicsToolOptionButton(GraphicsEditor *editor, u8 *obj)
     if (editor->undoAvailable == 0) {
         length = (u16)ANIMATION_LENGTH(editor, 0xd9);
         button->active = 0;
-        UpdateAnimationTimer(button->motion);
-        StartWidgetMotion(button->motion, 0, 0xd9, 0, 0, 0, 1);
-        StartWidgetMotion(button->motion, length, 0xd3, 0, 0, 0, 9);
+        ClearMotion(button->motion);
+        PushMotionKeyframe(button->motion, 0, 0xd9, 0, 0, 0, 1);
+        PushMotionKeyframe(button->motion, length, 0xd3, 0, 0, 0, 9);
         POS(0x240)
         AnimatePromptTextFromTable(editor, obj, 0, 0);
         PlaySoundEffect(&editor->soundEffects, 3);

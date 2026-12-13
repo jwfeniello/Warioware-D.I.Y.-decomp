@@ -2,8 +2,8 @@
 #define ShowMakerGameThumbnail ov008_021e2d8c_usa_RefreshSelectedRecordPreview
 #define FillTilemapRange target_02008e20
 #define IsValidArchiveHeader target_0202da58
-#define InitPreviewDescriptor target_02016854
-#define DrawTileGraphicToLayers target_020169b0
+#define SetTileLayer target_02016854
+#define MapTileLayerToBg target_020169b0
 #define DrawTiledWindow target_0200910c
 /* NAMES END */
 #include "wwdiy/makermatic.h"
@@ -11,8 +11,8 @@ typedef unsigned char u8;
 extern "C" {
 extern BgLayer target_021a0b5c;     /* gBgLayers[7], sub BG3 */
 int IsValidArchiveHeader(u8 *);
-void InitPreviewDescriptor(MakerMaticPreview *, u8 *, int, int),
-    DrawTileGraphicToLayers(MakerMaticPreview *, int, int, int, int, int, int),
+void SetTileLayer(MakerMaticPreview *, u8 *, int, int),
+    MapTileLayerToBg(MakerMaticPreview *, int, int, int, int, int, int),
     DrawTiledWindow(BgLayer *, int, int, int, int, BgLayer *), FillTilemapRange(BgLayer *, int);
 }
 /* The thumbnail's place on the sub screen, in tiles, and its frame. */
@@ -30,9 +30,9 @@ extern "C" void ShowMakerGameThumbnail(MakerMatic *scene) {
   if (IsValidArchiveHeader(scene->slotData[gMakerMaticSlot])) {
     switch (gMakerMaticKind) {
     case MAKERMATIC_KIND_GAME:
-      InitPreviewDescriptor(&scene->preview, (u8 *)scene->thumbnails + gMakerMaticSlot * sizeof(CanvasSurface),
+      SetTileLayer(&scene->preview, (u8 *)scene->thumbnails + gMakerMaticSlot * sizeof(CanvasSurface),
                             MAKERMATIC_PREVIEW_MODE, 1);
-      DrawTileGraphicToLayers(&scene->preview, THUMBNAIL_X, THUMBNAIL_Y, 0, 1, 0, 0);
+      MapTileLayerToBg(&scene->preview, THUMBNAIL_X, THUMBNAIL_Y, 0, 1, 0, 0);
       DrawTiledWindow(&gSubBg0, FRAME_X, FRAME_Y, FRAME_WIDTH, FRAME_HEIGHT, &scene->canvasFrame);
       break;
     case MAKERMATIC_KIND_RECORD:

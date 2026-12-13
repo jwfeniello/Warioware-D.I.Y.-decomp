@@ -2,7 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResetMenuPanelLayout main_0204263c_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define gNoCallback target_020bfc00
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define ScrollCase target_02040d04
 /* NAMES END */
 typedef unsigned int u32;
@@ -14,11 +14,11 @@ typedef s32 M2C_UNK;
 
 typedef struct { u32 word[2]; } Copy2;
 extern M2C_UNK gNoCallback;
-void UpdateAnimationTimer(void *);
+void ClearMotion(void *);
 void ScrollCase(void *, void *);
 
 void ResetMenuPanelLayout(void *arg0) {
-    UpdateAnimationTimer(arg0 + 0x24);
+    ClearMotion(arg0 + 0x24);
     M2C_FIELD(arg0, s16 *, 0x38) = 0x100;
     M2C_FIELD(arg0, s16 *, 0x3A) = 0;
     ScrollCase(arg0, arg0);

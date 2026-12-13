@@ -17,7 +17,7 @@
 #define ClampUnsigned_021e389c target_021e389c
 #define GetObjectArtName target_02031018
 #define GetObjectArtFrameCount target_02031458
-#define ProcessScriptOperandWidth target_0200b9d8
+#define HandleTextColorTag target_0200b9d8
 #define DrawTaggedTextOptionallyCentered target_0200bfd4
 #define CopyTextUntilMarker target_0200b574
 #define MeasureTextLine target_0200b678
@@ -53,7 +53,7 @@ int ClampUnsigned_021e389c(int, int, int);
 void *GetObjectName(u32, int);
 void *GetObjectArtName(u32, u32, int);
 int GetObjectArtFrameCount(u32, u32, int);
-void ProcessScriptOperandWidth(void);
+void HandleTextColorTag(void);
 int DrawTaggedTextOptionallyCentered(int, int, int, int, void *, void (*)(void), int, int);
 void CopyTextUntilMarker(void *, void *, int);
 int MeasureTextLine(void *, int, void *, int);
@@ -364,7 +364,7 @@ extern "C" int DrawCommandDescription(
 
   if (draw != 0 && sl != 0) {
     ExpandTextMarkers(&mb, sl);
-    int base = DrawTaggedTextOptionallyCentered(arg4, arg6, arg7, 2, mb.str, ProcessScriptOperandWidth,
+    int base = DrawTaggedTextOptionallyCentered(arg4, arg6, arg7, 2, mb.str, HandleTextColorTag,
                                0, arg8);
     int show = 0;
     int blank = 0;

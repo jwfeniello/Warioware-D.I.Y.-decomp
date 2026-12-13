@@ -8,10 +8,10 @@
 #define SetControlVisibility target_0200ea20
 #define gShelfHandlers target_020c1bf4
 #define gNoCallback target_020bfc00
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define GetAbsoluteY target_0200eeec
 #define GetAbsoluteX target_0200eed4
-#define SetWidgetPosition target_0200e560
+#define SetMotionOffset target_0200e560
 #define SetControlPositionAndRefresh target_0200ef44
 #define PlaySoundOnce target_02005bbc
 #define MoveShelfSlotCursor target_0203ff2c
@@ -35,11 +35,11 @@ extern u8 target_020c0588[];
  * GetShelfSlotY y. */
 s32 GetShelfSlotX(Shelf *shelf, s32 column, s32 page);
 s32 GetShelfSlotY(Shelf *shelf, s32 column, s32 page);
-void UpdateAnimationTimer(u8 *motion);
+void ClearMotion(u8 *motion);
 s32 GetAbsoluteY(void *control);
 s32 GetAbsoluteX(void *control);
 s16 *GetTouchHistoryEntry(u8 *touch, s32 index);
-void SetWidgetPosition(MenuSprite *sprite, s32 x, s32 y);
+void SetMotionOffset(MenuSprite *sprite, s32 x, s32 y);
 MenuSprite *DynamicCast(MenuSprite *object, void *from, void *to, s32 offset);
 void SetControlVisibility(void *control, s32 visible);
 void SetControlPositionAndRefresh(void *control, s32 x, s32 y);
@@ -87,7 +87,7 @@ extern "C" void PressShelfItem(Shelf *shelf, MenuSprite *item)
     }
     if (shelf->dragEnabled != 0) {
         item->order = 1;
-        UpdateAnimationTimer(item->motion);
+        ClearMotion(item->motion);
         /* Make the item's position absolute while it follows the touch. */
         u8 *parent = (u8 *)item->parent;
         if (parent != (u8 *)&shelf->strip) {
@@ -102,7 +102,7 @@ extern "C" void PressShelfItem(Shelf *shelf, MenuSprite *item)
         s32 touch = item->touchIndex;
         s32 touchX = GetTouchHistoryEntry(gTouchInput, touch)[0];
         s32 touchY = GetTouchHistoryEntry(gTouchInput, touch)[1];
-        SetWidgetPosition(item, touchX, touchY);
+        SetMotionOffset(item, touchX, touchY);
         item->step = gShelfHandlers[SHELF_HANDLER_DRAG];
         item->done = gNoCallback;
         MenuSprite *sprite = item;

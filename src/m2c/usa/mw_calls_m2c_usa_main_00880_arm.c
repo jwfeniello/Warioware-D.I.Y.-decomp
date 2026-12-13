@@ -1,10 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define FlagChannelEventMatch main_0201eef0_usa_m2c
+#define CompleteMpStep main_0201eef0_usa_m2c
 #define FitsChannelPacketSize main_0201f358_usa_m2c
 #define IsMatchingScanResult main_0201f390_usa_m2c
 #define GetChannelSlotState main_0201f214_usa_m2c
-#define MemCopyWrapper target_0201856c
+#define MpAssertFailed target_0201856c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -13,9 +13,9 @@ typedef unsigned char u8;
 typedef signed char s8;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
- MemCopyWrapper();
+ MpAssertFailed();
 
-void FlagChannelEventMatch(void *arg0, s32 arg1) {
+void CompleteMpStep(void *arg0, s32 arg1) {
     if (M2C_FIELD(arg0, u8 *, 0x23BC) == 0) {
         return;
     }
@@ -48,7 +48,7 @@ s32 IsMatchingScanResult(void *arg0, void *arg1, u32 arg2) {
 
 u8 GetChannelSlotState(s32 arg0, u32 arg1) {
     if (arg1 >= 0x10U) {
-        MemCopyWrapper(0x1C6C);
+        MpAssertFailed(0x1C6C);
     }
     return M2C_FIELD(((arg1 * 0x23) + arg0), u8 *, 0x17CA);
 }

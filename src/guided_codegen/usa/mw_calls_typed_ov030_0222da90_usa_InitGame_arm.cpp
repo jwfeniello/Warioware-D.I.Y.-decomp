@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitGame ov030_0222da90_usa_InitGame
-#define DisableDisplayCaptureMode target_0208fd44
+#define GX_DispOff target_0208fd44
 #define HaltForever target_02094ec0
 #define GetGlobalU16_021d49b4 target_020945dc
 #define GetGlobalU16_021d49c4 target_020947d0
@@ -14,7 +14,7 @@
 typedef unsigned char u8;
 extern "C" {
 extern int target_022556cc[];
-int DisableDisplayCaptureMode(int);
+int GX_DispOff(int);
 int GetGlobalU16_021d49b4();
 int HaltForever();
 int GetGlobalU16_021d49c4();
@@ -38,7 +38,7 @@ extern "C" void InitGame() {
   volatile unsigned short *ime = (volatile unsigned short *)0x4000208;
   unsigned short old = *ime;
   *ime = 0;
-  DisableDisplayCaptureMode(0);
+  GX_DispOff(0);
   *(volatile unsigned *)0x4001000 &= ~0x10000;
   if (!GetGlobalU16_021d49b4())
     HaltForever();
@@ -48,7 +48,7 @@ extern "C" void InitGame() {
   DoNothing_0208fbc0();
   InitFileSystemOnce(-1);
   TP_Init();
-  DisableDisplayCaptureMode(InitPxiSubsystemOnce());
+  GX_DispOff(InitPxiSubsystemOnce());
   *(volatile unsigned *)0x4001000 &= ~0x10000;
   target_02244710();
   target_02243804(target_022556cc[1]);

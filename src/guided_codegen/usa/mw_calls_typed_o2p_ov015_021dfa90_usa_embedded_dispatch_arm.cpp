@@ -4,7 +4,7 @@
 #define ReleaseTileBuffer target_02008dec
 #define gMessageBank target_021a2760
 #define FreeHeapLocked target_0200274c
-#define FreeResourceSlot target_0200c390
+#define FreeMessageBank target_0200c390
 #define ReleaseImageBuffer target_01ff8364
 #define DestroySceneWidgetResources target_02035ad4
 #define ReleaseKeyboardSprites target_0203b2e8
@@ -18,7 +18,7 @@ extern u32 gMessageBank;
 extern "C" void ReleaseImageBuffer(CanvasSurface *);
 extern "C" void FreeHeapLocked(void);
 extern "C" void ReleaseTileBuffer(u8 *);
-extern "C" void FreeResourceSlot(s32 *, s32);
+extern "C" void FreeMessageBank(s32 *, s32);
 extern "C" void DestroySceneWidgetResources(void);
 extern "C" void ReleaseKeyboardSprites(JobTitleEditor *);
 
@@ -54,6 +54,6 @@ extern "C" void ReleaseJobEditorResources(JobEditor *editor) {
         editor->sprites.files[1] = 0;
     }
     ReleaseKeyboardSprites(&editor->titleEditor);
-    FreeResourceSlot((s32 *) &gMessageBank, JOB_MESSAGE_BANK);
-    FreeResourceSlot((s32 *) &gMessageBank, JOB_HELP_BANK);
+    FreeMessageBank((s32 *) &gMessageBank, JOB_MESSAGE_BANK);
+    FreeMessageBank((s32 *) &gMessageBank, JOB_HELP_BANK);
 }

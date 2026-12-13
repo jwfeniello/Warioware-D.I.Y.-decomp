@@ -12,7 +12,7 @@
 #define gSaveManagerHigh target_021cad24
 #define GetObjectName target_02030f94
 #define gEditorSpaceText target_0220f360
-#define ProcessScriptOperandWidth target_0200b9d8
+#define HandleTextColorTag target_0200b9d8
 #define FreeTextStringBuffer target_0200c05c
 #define DrawTaggedTextOptionallyCentered target_0200bfd4
 #define CopyTextUntilMarker target_0200b574
@@ -49,7 +49,7 @@ extern u8 gMessageBank[];
 extern u8 gSaveManagerHigh[];
 extern u8 gEditorSpaceText[];  /* the string " " */
 extern u8 target_021a0a50[];  /* probably a font (MeasureTextLine) */
-void ProcessScriptOperandWidth(void);
+void HandleTextColorTag(void);
 void MemClear(void *buf, s32 size);
 void *GetMessageString(void *bank, s32 id);
 void InitTextStringBuffer(Message *message);
@@ -115,7 +115,7 @@ extern "C" s32 DrawWinConditionGroupText(u8 *editor, s32 enabled, void *conditio
     if (enabled != 0 && text != 0) {
         s32 width;
         ExpandTextMarkers(&message, text);
-        width = DrawTaggedTextOptionallyCentered(target, x, y, 2, message.text, (void *)ProcessScriptOperandWidth, 0, color);
+        width = DrawTaggedTextOptionallyCentered(target, x, y, 2, message.text, (void *)HandleTextColorTag, 0, color);
         if (WIN_KIND(condition) == WIN_KIND_3) {
             if (WIN_OBJECT(condition) != NO_OBJECT) {
                 CopyTextUntilMarker(bufA, text, 0);

@@ -2,7 +2,7 @@
 #define ConfirmMakerImportObject ov012_021e4900_usa_Function
 #define SetEntryAnimation target_02011960
 #define ActivateButtonAndPlaySound target_02037bd4
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define ShowSelectionPromptMessage target_02038ab8
 #define GetFreeObjectTileCount target_0203135c
@@ -11,7 +11,7 @@
 #define EnableButtonAndRefresh target_0200e47c
 #define CloseControlIfOpen target_0200e4a4
 #define CountObjectAnimations target_02031408
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 #define PlaySoundEffect target_02005ba4
 #define ShowPromptSingleA target_02038514
 #define gNoCallback target_020bfc00
@@ -28,9 +28,9 @@ void EnableButtonAndRefresh(void *button);
 void CloseControlIfOpen(void *button);
 int CountObjectAnimations(void *game, int object);
 void ActivateButtonAndPlaySound(void *scene, void *button, int, int, int);
-void SetAnimationActive(void *control, int active);
+void SetMotionReverse(void *control, int active);
 void MoveWidgetToAbsolutePositionAlt(void *control, int x, int y, int, int);
-void RestartControlAnimation(void *control, int animation);
+void StartMotionDelay(void *control, int animation);
 void PlaySoundEffect(void *sound, int effect);
 void ShowSelectionPromptMessage(void *scene, int message, void *tiles, int firstTile);
 void ShowPromptSingleA(void *scene, SceneCallback onClose, SceneCallback onFirst);
@@ -49,7 +49,7 @@ extern SceneCallback gNoCallback;
  * closed. */
 #define CLOSE_CONTROL(entry)                                        \
   do {                                                              \
-    RestartControlAnimation(&scene->base.control, MAKER_ANIMATION_CLOSE); \
+    StartMotionDelay(&scene->base.control, MAKER_ANIMATION_CLOSE); \
     SceneCallback done = gMakerCallbacks[entry];                    \
     done.adjust -= SCENE_CALLBACK_ADJUST;                           \
     scene->base.control.done = done;                                \
@@ -98,14 +98,14 @@ extern "C" void ConfirmMakerImportObject(MicrogameMaker *scene, MakerWidget *but
   if (CountObjectAnimations(*game, gMakerObject) >= 2) {
     ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
     MAKER_BASE_WIDGET_FLAGS(scene) &= ~MAKER_ACTIVE;
-    SetAnimationActive(&scene->costList, 0);
+    SetMotionReverse(&scene->costList, 0);
     MoveWidgetToAbsolutePositionAlt(&scene->capacityList, 8, 0, 8, 4);
     CLOSE_CONTROL(MAKER_CB_OPEN_ANIMATION_PICKER);
   } else if (any) {
     ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
     MAKER_BASE_WIDGET_FLAGS(scene) &= ~MAKER_ACTIVE;
     MoveWidgetToAbsolutePositionAlt(&scene->capacityList, 0x48, 0, 8, 4);
-    SetAnimationActive(&scene->importWidgets[IMPORT_BUTTON_BACK], 0);
+    SetMotionReverse(&scene->importWidgets[IMPORT_BUTTON_BACK], 0);
     CLOSE_CONTROL(MAKER_CB_ASK_IMPORT_OBJECT);
   } else {
     for (int i = 0; i < MAKER_ANIMATIONS; i++) {

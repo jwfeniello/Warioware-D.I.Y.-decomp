@@ -1,8 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SwapListNodes main_0201147c_usa_m2c_sweep_sp2p4_byte
+#define SwapPointerVectors main_0201147c_usa_m2c_sweep_sp2p4_byte
 #define SetSpriteAnimParams main_020118bc_usa_m2c_sweep_sp2p4_byte
-#define SetWidgetListAnimation main_02011920_usa_m2c_sweep_sp2p4_byte
+#define ApplySpriteLayoutRecord main_02011920_usa_m2c_sweep_sp2p4_byte
 #define SetEntryAnimation main_02011960_usa_m2c_sweep_sp2p4_byte
 #define SetEntryAnimationIfChanged main_02011994_usa_m2c_sweep_sp2p4_byte
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -10,7 +10,7 @@
 #define SwapWords_02001c20 target_02001c20
 #define ApplyIndexedResourceFrame target_0200a9fc
 #define SetAnimationIfChanged target_0200aa6c
-#define SetWidgetListPosition target_0200e4c8
+#define ApplyDisplayLayout target_0200e4c8
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -25,9 +25,9 @@ typedef s32 M2C_UNK;
  ApplyIndexedResourceFrame();
  SetSpriteAnimationIndex();
  SetAnimationIfChanged();
- SetWidgetListPosition();
+ ApplyDisplayLayout();
 
-void SwapListNodes(M2C_UNK *arg0, u32 *arg1) {
+void SwapPointerVectors(M2C_UNK *arg0, u32 *arg1) {
     SwapWords_02001c0c(((void *)arg0) + 8, ((void *)arg1) + 8);
     SwapWords_02001c20(arg0, arg1);
     SwapWords_02001c0c(((void *)arg0) + 4, ((void *)arg1) + 4);
@@ -43,8 +43,8 @@ void SetSpriteAnimParams(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(arg0, u16 *, 0x164) = (u16) ((M2C_FIELD(arg0, u16 *, 0x164) & ~0x3FF) | (arg3 & (-0x400U >> 0x16)));
 }
 
-void SetWidgetListAnimation(void *arg0, void *arg1) {
-    SetWidgetListPosition();
+void ApplySpriteLayoutRecord(void *arg0, void *arg1) {
+    ApplyDisplayLayout();
     M2C_FIELD(arg0, s16 *, 0x16C) = (s16) (M2C_FIELD(arg1, u8 *, 0) | 8);
     SetSpriteAnimationIndex(((void *)arg0) + 0xC8, (s16) (M2C_FIELD(arg1, s16 *, 8) + M2C_FIELD(arg0, s16 *, 0x16E)));
 }

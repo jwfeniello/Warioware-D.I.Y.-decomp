@@ -5,8 +5,9 @@
 #define LoadPaletteFromBuffer target_02007b0c
 #define SetLayerBlendAlpha target_021ed220
 #define PlaySoundIfEnabled target_02005b84
-#define LoadScenePaletteData target_02007bac
-#define LoadSceneResourceMemory target_0200b1c0
+#define LoadPaletteFromMemory target_02007bac
+#define QueueObjCharData target_0200b1c0
+#define gOamSystem target_021a0b70
 #define SetStageLayerBlendLevel target_021ed250
 #define ApplySpriteLayout target_021ed1b4
 #define GetInputStateByte810 target_020059d8
@@ -34,12 +35,12 @@ int GetInputStateByte810(void *p);
 void PlaySoundEffect(void *p, int v);
 void PlaySoundIfEnabled(void *p, int v);
 int GetSpriteShapeSizeIndex(int id);
-void LoadScenePaletteData(void *entry, u32 res, int a, int b, int c);
+void LoadPaletteFromMemory(void *entry, u32 res, int a, int b, int c);
 void LoadPaletteFromBuffer(void *entry, void *res, int a);
 void LoadSceneBackgroundCharData(int id, void *res, int a, int b);
 void LoadSceneBackgroundCharData(int id, void *res, int a, int b);
 void LoadTileResourceAt(void *ctx, int a, void *data);
-void LoadSceneResourceMemory(void *ctx, int a, void *data, int b, int c);
+void QueueObjCharData(void *ctx, int a, void *data, int b, int c);
 u32 NextMicrogameRandomValue(void *rng);
 
 extern u8 gScreens[];
@@ -51,7 +52,7 @@ extern u8 target_021a0af8[];
 extern u8 target_021a0b48[];
 extern u8 gMainBg1[];
 extern u8 gBgLayers[];
-extern u8 target_021a0b70[];
+extern u8 gOamSystem[];
 extern u8 target_0220f108[];
 extern u8 target_0220a6ec[];
 extern u8 target_0220cd34[];
@@ -182,7 +183,7 @@ extern "C" void ov021_021eacc8_usa_Function(u8 *o, s32 t)
         LoadTileResourceAt(target_021a0b48, 0, o + 0x42688);
         SET_GROUPS(0);
         LoadPaletteFromBuffer(ENTRY(0x18), target_0220f108, 0);
-        LoadSceneResourceMemory(target_021a0b70, 0x10, target_0220b370, 0, 1);
+        QueueObjCharData(gOamSystem, 0x10, target_0220b370, 0, 1);
         v = O32(0x411fc) - 1;
         if (v < 0)
             v = 0;
@@ -216,14 +217,14 @@ extern "C" void ov021_021eacc8_usa_Function(u8 *o, s32 t)
         G32(0x244) = 2;
         G32(0x248) = 4;
         G32(0x240) = 1;
-        LoadScenePaletteData(ENTRY(0x14), target_021ed694[0x1c / 4], 0, 0, 0x40);
-        LoadScenePaletteData(ENTRY(0x24), target_021ed694[0x5c / 4], 0, 0, 0x40);
+        LoadPaletteFromMemory(ENTRY(0x14), target_021ed694[0x1c / 4], 0, 0, 0x40);
+        LoadPaletteFromMemory(ENTRY(0x24), target_021ed694[0x5c / 4], 0, 0, 0x40);
         LoadSceneBackgroundCharData(0x16, (void *)target_021ed694[0xdc / 4], 0, 1);
         LoadTileResourceAt(target_021a0af8, 0, o + 0x42534);
         LoadSceneBackgroundCharData(0x26, (void *)target_021ed694[0x2c / 4], 0, 1);
         LoadTileResourceAt(target_021a0b48, 0, o + 0x42584);
         LoadPaletteFromBuffer(ENTRY(0x18), target_021eee54, 0);
-        LoadSceneResourceMemory(target_021a0b70, 0x10, target_02200440, 0, 1);
+        QueueObjCharData(gOamSystem, 0x10, target_02200440, 0, 1);
         S16(0x44f7c) = 0xb4;
         S16(0x44f7e) = 0x82;
         for (i = 0; i < 10; i++)

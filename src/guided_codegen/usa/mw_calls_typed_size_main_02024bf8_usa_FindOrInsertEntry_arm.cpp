@@ -1,78 +1,74 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define FindOrInsertEntry main_02024bf8_usa_FindOrInsertEntry
+#define AddFriend main_02024bf8_usa_FindOrInsertEntry
 #define GetNetworkStatusFlags target_020249b4
-#define AreEntriesEquivalent target_02024aec
-#define MemClearWrapper target_02020b8c
+#define IsSameFriend target_02024aec
+#define TransferAssertFailed target_02020b8c
 #define MemCopyAsm target_020956d8
-#define ResetWorkerEntry target_02024eac
-#define MI_CpuFill8 target_0209561c
 /* NAMES END */
-struct Entry {
-  unsigned data[3];
+#include "wwdiy/transfer_worker.h"
+
+/* Results of the friend list edits (AddFriend, SetUniqueEntry),
+ * reported to the game as statusFriendResult. */
+enum FriendEditResult {
+  FRIEND_EDIT_DONE = 0,
+  FRIEND_EDIT_LOCKED = 1,       /* the friend list cannot change now */
+  FRIEND_EDIT_INVALID = 2,      /* the record is empty or invalid */
+  FRIEND_EDIT_FULL = 3,         /* no free entry */
+  FRIEND_EDIT_KNOWN = 4,        /* already in the list */
+  FRIEND_EDIT_SELF = 5          /* the player's own record */
 };
-struct Book {
-  unsigned char initialized, pad, changed, dirty;
-  char unknown[116];
-  void *context;
-  Entry *entries;
-  unsigned *map;
-  int gap[2];
-  int count;
-  Entry *self;
-  Entry *alternate;
-  Entry *backup;
-  unsigned idLow, idHigh;
-  unsigned char fresh;
-};
+
 extern "C" {
-void MemClearWrapper(int);
-int target_022457a4(Entry *, Entry *);
-unsigned long long target_0224560c(Entry *);
-int target_02245634(void *, Entry *);
-int target_02218f98();
-int GetNetworkStatusFlags(Entry *);
-int AreEntriesEquivalent(void *, Entry *, Entry *);
-void ResetWorkerEntry(Book *, unsigned),
-    MemCopyAsm(void *, void *, unsigned),
-    MI_CpuFill8(void *, int, unsigned);
+void TransferAssertFailed(int);
+int target_02218f98();             /* probably DWC_CanChangeFriendList */
+int GetNetworkStatusFlags(TransferFriend *);
+int IsSameFriend(TransferUserData *, TransferFriend *, TransferFriend *);
+void MemCopyAsm(void *, void *, unsigned);
 }
 
-extern "C" int FindOrInsertEntry(Book *s, Entry *entry,
-                                                   int *output, int slot,
-                                                   unsigned char probe) {
+/* Adds a friend record to the friend list: refused while the list cannot
+ * change, for an empty record (GetNetworkStatusFlags 0) or for the
+ * player's own record; a player already in the list returns its index.
+ * Otherwise it takes entry `index` when that one is empty (index >= 0)
+ * or the first empty entry, raises the notice and returns its index in
+ * `outIndex`. With `probe` set nothing is written. */
+/* friendCount is compared as a signed int; unsigned compares compile
+ * differently. */
+extern "C" int AddFriend(TransferWorker *worker, TransferFriend *entry,
+                                 int *outIndex, int index, unsigned char probe) {
   if (!target_02218f98())
-    return 1;
+    return FRIEND_EDIT_LOCKED;
   if (!GetNetworkStatusFlags(entry))
-    return 2;
-  if (AreEntriesEquivalent(s->context, s->self, entry))
-    return 5;
-  for (int i = 0; i < s->count; ++i)
-    if (AreEntriesEquivalent(s->context, &s->entries[i], entry)) {
-      if (output)
-        *output = i;
-      return 4;
+    return FRIEND_EDIT_INVALID;
+  if (IsSameFriend(worker->userData, worker->selfFriend, entry))
+    return FRIEND_EDIT_SELF;
+  for (int i = 0; i < (int)worker->friendCount; ++i)
+    if (IsSameFriend(worker->userData, &worker->friends[i], entry)) {
+      if (outIndex)
+        *outIndex = i;
+      return FRIEND_EDIT_KNOWN;
     }
-  if (slot >= 0) {
-    if (slot >= s->count)
-      MemClearWrapper(6306);
-    if (slot >= s->count || GetNetworkStatusFlags(&s->entries[slot]))
-      slot = -1;
+  if (index >= 0) {
+    if (index >= (int)worker->friendCount)
+      TransferAssertFailed(6306);
+    if (index >= (int)worker->friendCount || GetNetworkStatusFlags(&worker->friends[index]))
+      index = -1;
   } else {
-    for (int i = 0; i < s->count; ++i)
-      if (!GetNetworkStatusFlags(&s->entries[i])) {
-        slot = i;
+    for (int i = 0; i < (int)worker->friendCount; ++i)
+      if (!GetNetworkStatusFlags(&worker->friends[i])) {
+        index = i;
         break;
       }
   }
-  if (slot >= 0 && slot < s->count) {
+  if (index >= 0 && index < (int)worker->friendCount) {
     if (!probe) {
-      MemCopyAsm(entry, &s->entries[slot], 12);
-      s->changed = 1;
-      s->dirty = 1;
+      MemCopyAsm(entry, &worker->friends[index], sizeof(TransferFriend));
+      worker->notice = 1;
+      worker->noticeChanged = 1;
     }
-    if (output)
-      *output = slot;
-    return 0;
+    if (outIndex)
+      *outIndex = index;
+    return FRIEND_EDIT_DONE;
   }
-  return 3;
+  return FRIEND_EDIT_FULL;
 }

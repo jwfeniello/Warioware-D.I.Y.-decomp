@@ -4,7 +4,7 @@
 #define ReleaseTileBuffer target_02008dec
 #define gMessageBank target_021a2760
 #define FreeHeapLocked target_0200274c
-#define FreeResourceSlot target_0200c390
+#define FreeMessageBank target_0200c390
 #define ReleaseImageBuffer target_01ff8364
 /* NAMES END */
 #include "wwdiy/main_menu.h"
@@ -18,7 +18,7 @@ extern "C" void ReleaseImageBuffer(CanvasSurface *);
  * code leaves the file block just tested in r0, which it takes. */
 extern "C" void FreeHeapLocked(void);
 extern "C" void ReleaseTileBuffer(MainMenuTilemap *);
-extern "C" void FreeResourceSlot(s32 *, s32);
+extern "C" void FreeMessageBank(s32 *, s32);
 
 /* The scene's control (SceneBase.control): slot 9 releases the controls
  * attached to it. */
@@ -47,6 +47,6 @@ extern "C" void FreeMainMenuResources(MainMenu *menu) {
         FreeHeapLocked();
         menu->sprites.files[1] = 0;
     }
-    FreeResourceSlot((s32 *) &gMessageBank, MAIN_MENU_MESSAGE_BANK);
-    FreeResourceSlot((s32 *) &gMessageBank, MAIN_MENU_MESSAGE_BANK_B);
+    FreeMessageBank((s32 *) &gMessageBank, MAIN_MENU_MESSAGE_BANK);
+    FreeMessageBank((s32 *) &gMessageBank, MAIN_MENU_MESSAGE_BANK_B);
 }

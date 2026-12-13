@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define BuildCompanyWidgetTree ov004_021e2938_usa_ConfigureMenuWidgetGroups
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define AttachSpriteWidgetToVector target_020114b0
 #define AttachSwingSpritesToList target_021dedb0
 /* NAMES END */
@@ -34,7 +34,7 @@ extern u8 target_021ef298[];
 extern u8 target_021efb18[];
 void AttachSpriteWidgetToVector(void *, void *, u8 *, int, Parent *, int, int, int),
     AttachSwingSpritesToList(void *, void *, u8 *, int, Parent *, int, int, int);
-int AttachChildToVector_02010eb0(void *, void *);
+int AddDisplayChild(void *, void *);
 
 }
 #define RECEIVER(s) ((Parent *)(Scene *)(s))
@@ -88,28 +88,28 @@ extern "C" void BuildCompanyWidgetTree(CompanyScene *s) {
   }
   for (int i = 2; i <= 10; i++)
     s->listSprites[i].follow = &s->listSprites[1];
-  AttachChildToVector_02010eb0(&s->base.control, &s->lists[0]);
-  AttachChildToVector_02010eb0(&s->base.control, &s->lists[1]);
-  AttachChildToVector_02010eb0(&s->base.control, &s->lists[4]);
-  AttachChildToVector_02010eb0(&s->base.control, &s->lists[2]);
-  AttachChildToVector_02010eb0(&s->base.control, &s->lists[5]);
-  AttachChildToVector_02010eb0(&s->base.control, &s->lists[6]);
-  AttachChildToVector_02010eb0(&s->base.control, &s->lists[7]);
-  AttachChildToVector_02010eb0(&s->base.control, &s->lists[8]);
-  AttachChildToVector_02010eb0(&s->base.control, &s->lists[9]);
-  AttachChildToVector_02010eb0(&s->base.control, &s->lists[10]);
-  AttachChildToVector_02010eb0(&s->base.control, &s->lists[11]);
-  AttachChildToVector_02010eb0(&s->base.control, &s->lists[12]);
-  AttachChildToVector_02010eb0(&s->base.control, &s->lists[13]);
-  AttachChildToVector_02010eb0(&s->base.control, &s->lists[3]);
-  AttachChildToVector_02010eb0(&s->base.control, &s->widgets[0]);
-  AttachChildToVector_02010eb0(&s->base.control, &s->widgets[3]);
-  AttachChildToVector_02010eb0(&s->base.control, &s->widgets[4]);
-  AttachChildToVector_02010eb0(&s->base.control, AT(s, widgets[2]));
-  AttachChildToVector_02010eb0(&s->base.control, AT(s, widgets[1]));
-  AttachChildToVector_02010eb0(&s->base.control, AT(s, keyboard));
-  AttachChildToVector_02010eb0(&s->base.control, AT(s, promptSprite));
-  AttachChildToVector_02010eb0(&s->base.control, &s->base.promptList);
-  AttachChildToVector_02010eb0(&s->base.control, &s->speechWindow);
-  AttachChildToVector_02010eb0(&s->base.control, &s->fade);
+  AddDisplayChild(&s->base.control, &s->lists[0]);
+  AddDisplayChild(&s->base.control, &s->lists[1]);
+  AddDisplayChild(&s->base.control, &s->lists[4]);
+  AddDisplayChild(&s->base.control, &s->lists[2]);
+  AddDisplayChild(&s->base.control, &s->lists[5]);
+  AddDisplayChild(&s->base.control, &s->lists[6]);
+  AddDisplayChild(&s->base.control, &s->lists[7]);
+  AddDisplayChild(&s->base.control, &s->lists[8]);
+  AddDisplayChild(&s->base.control, &s->lists[9]);
+  AddDisplayChild(&s->base.control, &s->lists[10]);
+  AddDisplayChild(&s->base.control, &s->lists[11]);
+  AddDisplayChild(&s->base.control, &s->lists[12]);
+  AddDisplayChild(&s->base.control, &s->lists[13]);
+  AddDisplayChild(&s->base.control, &s->lists[3]);
+  AddDisplayChild(&s->base.control, &s->widgets[0]);
+  AddDisplayChild(&s->base.control, &s->widgets[3]);
+  AddDisplayChild(&s->base.control, &s->widgets[4]);
+  AddDisplayChild(&s->base.control, AT(s, widgets[2]));
+  AddDisplayChild(&s->base.control, AT(s, widgets[1]));
+  AddDisplayChild(&s->base.control, AT(s, keyboard));
+  AddDisplayChild(&s->base.control, AT(s, promptSprite));
+  AddDisplayChild(&s->base.control, &s->base.promptList);
+  AddDisplayChild(&s->base.control, &s->speechWindow);
+  AddDisplayChild(&s->base.control, &s->fade);
 }

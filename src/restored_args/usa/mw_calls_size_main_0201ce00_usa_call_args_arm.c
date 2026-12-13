@@ -1,37 +1,38 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ReceiveChannelPacketData main_0201ce00_usa_call_args
+#define AdvanceMpRecvWindow main_0201ce00_usa_call_args
 #define GetPendingByteCount target_02018be8
-#define MemCopyWrapper target_0201856c
+#define MpAssertFailed target_0201856c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/multiplayer.h"
 
- MemCopyWrapper(int);
-extern s32 GetPendingByteCount();
+int MpAssertFailed(int);
+extern int GetPendingByteCount();
 
-void ReceiveChannelPacketData(void *arg0, void *arg1, s32 arg2) {
-    if (arg2 != M2C_FIELD(arg1, s32 *, 0x18)) {
+/* Handles the sender's MP_RECORD_10 for `window` of `receiver`: with all
+ * bytes received the transfer is finished, otherwise the receiver moves
+ * to the next window (asserting the current one is full). Answers for
+ * another window, or before any byte arrived, are ignored. The repeated
+ * tests are kept as matched. */
+void AdvanceMpRecvWindow(MpSRMgr *manager, MpRecvHandle *receiver, unsigned window) {
+    if (window != receiver->base.window) {
         return;
     }
-    if ((M2C_FIELD(arg1, s32 *, 0xC) != 0) && (GetPendingByteCount(arg1) == 0)) {
-        if (M2C_FIELD(arg1, s32 *, 0xC) == 0) {
+    if ((receiver->base.progress != 0) && (GetPendingByteCount(receiver) == 0)) {
+        if (receiver->base.progress == 0) {
             return;
         }
-        if (GetPendingByteCount(arg1) == 0) {
-            M2C_FIELD(arg1, s8 *, 0x20) = 1;
+        if (GetPendingByteCount(receiver) == 0) {
+            receiver->base.finished = 1;
         }
         return;
     }
-    if (M2C_FIELD(arg1, s32 *, 0xC) == 0) {
+    if (receiver->base.progress == 0) {
         return;
     }
-    if (M2C_FIELD(arg1, s32 *, 0x14) != M2C_FIELD(arg1, s32 *, 0x1C)) {
-        MemCopyWrapper(0x10e1U);
+    if (receiver->base.packetIndex != receiver->base.windowSize) {
+        MpAssertFailed(0x10e1U);
     }
-    M2C_FIELD(arg1, s32 *, 0x18) = (s32) (M2C_FIELD(arg1, s32 *, 0x18) + 1);
-    M2C_FIELD(arg1, s32 *, 0x14) = 0;
+    receiver->base.window = receiver->base.window + 1;
+    receiver->base.packetIndex = 0;
 }

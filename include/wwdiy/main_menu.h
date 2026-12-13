@@ -109,7 +109,7 @@ enum MainMenuCallback {
 #define MAIN_MENU_PROMPT_WIDTH 512
 #define MAIN_MENU_PROMPT_ARGS 1, 11, 12, 20
 
-/* The picture scroll (LoadSceneTilesWithAnimation): sub BG1 scrolls by
+/* The picture scroll (ScrollMainMenuPicture): sub BG1 scrolls by
  * pictureSpeed a frame; at MAIN_MENU_PICTURE_SWAP the new building's
  * picture is loaded, at MAIN_MENU_PICTURE_END the scroll ends. */
 #define MAIN_MENU_PICTURE_SWAP 0x100
@@ -117,7 +117,7 @@ enum MainMenuCallback {
 #define MAIN_MENU_PICTURE_SPEED 0x20
 
 /* The sub screen's BG2 and BG3 affine matrices (pa, pb, pc, pd, 20.12;
- * ApplyMathOpField), probably: ScreenSettings 0x74 and 0x94, which
+ * ZoomMainMenuPictures), probably: ScreenSettings 0x74 and 0x94, which
  * wwdiy/scene.h pads. Byte offsets from gScreens[SCREEN_SUB]. */
 #define MAIN_MENU_BG2_MATRIX 0x74
 #define MAIN_MENU_BG3_MATRIX 0x94
@@ -128,13 +128,13 @@ enum MainMenuCallback {
 
 /* The screen fade control is SceneFade (wwdiy/menu_ui.h). */
 
-/* A 0x14-byte tilemap (ConstructSceneControlBase / DestructImageBufferC,
+/* A 0x14-byte tilemap (ConstructTilemap / DestructTilemap,
  * LoadScreenTilemap), as SceneBase.barTilemap. */
 typedef struct MainMenuTilemap {
     unsigned char bytes[0x14];
 } MainMenuTilemap;
 
-/* The text panel (InitPromptSprite / DestructTextPanel, 0x30C bytes). When
+/* The text panel (ConstructEventProc / DestructTextPanel, 0x30C bytes). When
  * CheckScriptSceneReady says so at set-up, the menu starts the scene's
  * script controls (InitSceneScriptControls) with it; its done callback
  * then requests the scene mode of the button it was given
@@ -176,7 +176,7 @@ typedef struct MainMenu {
     /* 0x3F2C the sign under the picture: it slides in when a building is
      * selected (its animation ends with MAIN_MENU_CALLBACK_SHOW_SIGN), its
      * sprite animation names the building, and the sub screen's BG0
-     * scrolls with it (UpdateSceneScrollOffset_021dea00). */
+     * scrolls with it (UpdateMainMenuScene). */
     SceneSprite sign[1];
     SceneFade fade;                /* 0x409C */
     MainMenuScriptPanel scriptPanel; /* 0x4178 */
@@ -186,7 +186,7 @@ typedef struct MainMenu {
     unsigned char pad4485[3];
     int pictureFrames;             /* 0x4488 frames of the picture scroll */
     /* 0x448C and 0x4490 the zoom of the sub screen's BG2 and BG3
-     * (ApplyMathOpField; 20.12, 0x13E0 and 0x1000 at construction): each
+     * (ZoomMainMenuPictures; 20.12, 0x13E0 and 0x1000 at construction): each
      * grows by 0x800 - zoomStep * 0x80 a frame while a building opens. */
     int zoomBg2;
     int zoomBg3;
@@ -196,7 +196,7 @@ typedef struct MainMenu {
     int pendingSelection;
     int previousSelection;         /* 0x449C the selection before the last change */
     int pictureSpeed;              /* 0x44A0 sub BG1 scroll a frame */
-    /* 0x44A4 the scene's virtual base (ConstructResourceHandle); its field
+    /* 0x44A4 the scene's virtual base (ConstructTask); its field
      * +0x1C (MAIN_MENU_VIRTUAL_BASE_TIME, probably the frame time) goes to
      * the control's slot 3. */
     void *virtualBaseVtable;

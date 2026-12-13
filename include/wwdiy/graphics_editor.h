@@ -62,12 +62,12 @@ typedef struct GraphicsFont {
 } GraphicsFont;
 GRAPHICS_EDITOR_SIZE(GraphicsFont, 8);
 
-/* A 0x14-byte image holder (DestructImageBufferC). */
+/* A 0x14-byte image holder (DestructTilemap). */
 typedef struct GraphicsImageC {
     unsigned char bytes[0x14];
 } GraphicsImageC;
 
-/* A 0x80-byte canvas (freed with FreeImageBufferB) that starts with a
+/* A 0x80-byte canvas (freed with DestructBitmapData) that starts with a
  * GraphicsSurface: SetupGraphicsCanvasView calls InitCanvasSurface on it and
  * sets the clip rectangle at 0x18-0x24. The ITCM canvas code draws into it
  * (GetCanvasPixel, FillCanvas, the tool steps); CopyCanvasLayerBuffer
@@ -78,8 +78,8 @@ typedef struct GraphicsCanvas {
 } GraphicsCanvas;
 GRAPHICS_EDITOR_SIZE(GraphicsCanvas, 0x80);
 
-/* A 0xC-byte tile layer that shows a canvas on screen (InitPreviewDescriptor,
- * GetSpriteTileOffsetForEngine, DrawTileGraphicToLayers). */
+/* A 0xC-byte tile layer that shows a canvas on screen (SetTileLayer,
+ * GetSpriteTileOffsetForEngine, MapTileLayerToBg). */
 typedef struct GraphicsTileLayer {
     unsigned char bytes[0xC];
 } GraphicsTileLayer;
@@ -203,7 +203,7 @@ GRAPHICS_EDITOR_SIZE(GraphicsWidget, 0x170);
 #define GRAPHICS_SET_ACTIVE(widget, value) (GRAPHICS_WIDGET_ACTIVE_BYTE(widget) = (unsigned char) ((GRAPHICS_WIDGET_ACTIVE_BYTE(widget) & ~1) | ((value) & 1)))
 
 /* The 0xD8-byte list object in front of each widget array (freed with
- * DestructWidgetList_02012908). Moving it (MoveWidgetToAbsolutePositionAlt)
+ * DestructDisplayContainer). Moving it (MoveWidgetToAbsolutePositionAlt)
  * moves the whole array. */
 typedef struct GraphicsWidgetList {
     unsigned char head[0xC];
@@ -238,7 +238,7 @@ GRAPHICS_EDITOR_SIZE(GraphicsButton, 0x174);
 
 /* The 0xE8-byte group in front of an array of buttons
  * (DestructWidgetBase_02012a18). It keeps the index of the chosen button
- * (SelectNodeEntry sets it). */
+ * (SelectRadioButton sets it). */
 typedef struct GraphicsButtonGroup {
     unsigned char head[0x20];
     unsigned char flags20;             /* 0x20 bit 7 written by SetGraphicsEditorControlsFlag */
@@ -304,10 +304,10 @@ GRAPHICS_EDITOR_SIZE(GraphicsCanvasControl, 0x4B8);
 enum GraphicsEditTarget {
     GRAPHICS_EDIT_BACKGROUND = 0,      /* 192x128 background of the microgame */
     GRAPHICS_EDIT_OBJECT = 1,          /* a frame of an object animation, 16-64 px square */
-    /* a panel of a comic (ov014), 192x128 at 1 bpp: GetRecordSlotData(comic,
+    /* a panel of a comic (ov014), 192x128 at 1 bpp: GetComicPanel(comic,
      * gGraphicsEditFrame) returns the panel; gGraphicsEditFrame
      * (data_021a2c88, the frame for objects) is the panel number 0-3 here.
-     * The main names GetRecordSlotData and "record slot" predate this. */
+     * The main names GetComicPanel and "record slot" predate this. */
     GRAPHICS_EDIT_COMIC_PANEL = 2,
     /* 3-5 edit the same kinds of data with a size taken from target_021a2c84
      * and target_021a2bc0 (in 8 px units); they also load message banks
@@ -428,10 +428,10 @@ typedef struct GraphicsEditor {
                                           *      functions (StartCanvasSweepClear and others) */
     unsigned char pad9C[0xEC - 0x9C];
     GraphicsCallback animationEndCallback; /* 0xEC +0xB4 of the control at 0x38 (as GraphicsWidget.callback):
-                                          *      set after RestartControlAnimation(&vtable38, n) */
+                                          *      set after StartMotionDelay(&vtable38, n) */
     unsigned char padF4[0xC84 - 0xF4];
     unsigned char controlC84[4];         /* 0xC84 start of a control of unknown size, in both scenes:
-                                          *       SetAnimationCallback, CloseControlIfOpen, SeekControlAnimationToEnd */
+                                          *       PlayMotionWithCallback, CloseControlIfOpen, SeekControlAnimationToEnd */
     unsigned char padC88[0x24C4 - 0xC88];
     unsigned char editorPanelOpen;       /* 0x24C4 1 while buttons[1] is hidden (ShowEditorPanelControls),
                                           *        0 when it is shown again (ShowGraphicsControlAndAnimate) */
@@ -470,7 +470,7 @@ typedef struct GraphicsEditor {
     GraphicsSurface pageItemIcons[11];   /* 0x2894 icons of the page item buttons (stamps; LoadStampSheetAndRenderIcons) */
     GraphicsImageC tilemaps[14];         /* 0x2A4C tilemap resources: [0] LoadTileResourceAt, [5] and [6]
                                           *        window frames (DrawTiledWindow), [9] and [10] prompt
-                                          *        windows (SetSelectionPromptLayout), [12] and [13] the
+                                          *        windows (SetPromptLayout), [12] and [13] the
                                           *        tile cost panel (DrawObjectSizeChange_021eda54) */
     GraphicsSound soundEffects;          /* 0x2B64 PlaySoundEffect */
     GraphicsSound toolSound;             /* 0x2B6C tool sounds; stopped when a tool step ends */
@@ -926,8 +926,8 @@ GRAPHICS_EDITOR_FIELD(GraphicsEditor, vtable23E5C, 0x23E5C);
 /* ---- Object screen --------------------------------------------------- */
 
 /* The 0xB64C-byte text input editor of the name screens
- * (ConstructSceneMenuControls, DestructMenuWidget): OpenTextInputEditor
- * starts it on a name, WriteEditedText_0203b55c copies the edited text
+ * (ConstructKeyboard, DestructMenuWidget): SetKeyboardText
+ * starts it on a name, GetKeyboardResult copies the edited text
  * out. Like a widget it starts with a control whose animation end
  * callback is at 0xB4. */
 typedef struct GraphicsTextEditor {
@@ -1042,7 +1042,7 @@ typedef struct GraphicsObjectMenu {
     GraphicsCallback updateCallback;     /* 0x94 as in GraphicsEditor: called every frame while set */
     unsigned char pad9C[0xEC - 0x9C];
     GraphicsCallback animationEndCallback; /* 0xEC as in GraphicsEditor: set after
-                                          *      RestartControlAnimation(&vtable38, 8) */
+                                          *      StartMotionDelay(&vtable38, 8) */
     unsigned char padF4[0xC84 - 0xF4];
     unsigned char controlC84[4];         /* 0xC84 as in GraphicsEditor */
     unsigned char padC88[0xCB0 - 0xC88];
@@ -1124,9 +1124,9 @@ typedef struct GraphicsObjectMenu {
     GraphicsWidget sizeIcon;             /* 0xF108 animation = objectSize */
     GraphicsWidget widgetF278;
     unsigned char textWidget[0xF7D8 - 0xF3E8]; /* 0xF3E8 ConstructSceneTextWidget */
-    /* 0xF7D8 a 0xDC-byte list control (ConstructListControl), probably the
+    /* 0xF7D8 a 0xDC-byte list control (ConstructDisplayFade), probably the
      * screen fade (as PlayFade in wwdiy/microgame_play.h): the menu starts
-     * ShowControlWithParams(fadeControl, 2, 16, 1, 1) before it leaves a
+     * StartDisplayFade(fadeControl, 2, 16, 1, 1) before it leaves a
      * screen and sets fadeCallback to the next step; mode 1 when the
      * screen settings' busy word is set (OpenObjectFrameEditor). */
     unsigned char fadeControl[0xB4];

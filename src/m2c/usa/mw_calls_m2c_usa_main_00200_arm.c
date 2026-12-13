@@ -11,9 +11,9 @@
 #define gBackupDevice target_0219f920
 #define GetSlotValue3 target_02006248
 #define CopyDefaultRect target_02003a88
-#define ReadDeviceDataWithRetry target_02006d1c
-#define WriteCartridgeBackupData target_02006f38
-#define ReadCartridgeBackupData target_020071f8
+#define ReadBackupData target_02006d1c
+#define ClearBackupData target_02006f38
+#define WriteBackupData target_020071f8
 #define WaitForDeviceWorker target_02007580
 #define RetryCardOperation target_020076b4
 #define CallSendSoundCommand17 target_0208bf6c
@@ -29,9 +29,9 @@ typedef s32 M2C_UNK;
 
  CopyDefaultRect();
  GetSlotValue3();
- ReadDeviceDataWithRetry();
- WriteCartridgeBackupData();
- ReadCartridgeBackupData();
+ ReadBackupData();
+ ClearBackupData();
+ WriteBackupData();
  WaitForDeviceWorker();
  RetryCardOperation();
  CallSendSoundCommand17();
@@ -58,7 +58,7 @@ void WaitForDeviceWorkerThunk(void) {
 }
 
 void WorkerReadRequestHandler(void *arg0) {
-    ReadDeviceDataWithRetry(&gBackupDevice, M2C_FIELD(arg0, u32 *, 4), M2C_FIELD(arg0, M2C_UNK **, 0), M2C_FIELD(arg0, u32 *, 8));
+    ReadBackupData(&gBackupDevice, M2C_FIELD(arg0, u32 *, 4), M2C_FIELD(arg0, M2C_UNK **, 0), M2C_FIELD(arg0, u32 *, 8));
     M2C_FIELD(&target_021a0920, s8 *, 0xD1) = 0;
 }
 
@@ -70,7 +70,7 @@ void CallIfEnabled(void *arg0, M2C_UNK arg1) {
 }
 
 void WorkerLoadRequestHandler(void *arg0) {
-    ReadCartridgeBackupData(&gBackupDevice, M2C_FIELD(arg0, u32 *, 4), M2C_FIELD(arg0, M2C_UNK **, 0), M2C_FIELD(arg0, u32 *, 8));
+    WriteBackupData(&gBackupDevice, M2C_FIELD(arg0, u32 *, 4), M2C_FIELD(arg0, M2C_UNK **, 0), M2C_FIELD(arg0, u32 *, 8));
     M2C_FIELD(&target_021a0920, s8 *, 0xD1) = 0;
 }
 
@@ -85,7 +85,7 @@ s32 IsLidOrWorkerIdle(void *arg0) {
 }
 
 void WorkerWriteRequestHandler(void *arg0) {
-    WriteCartridgeBackupData(&gBackupDevice, M2C_FIELD(arg0, u32 *, 4), M2C_FIELD(arg0, u32 *, 8));
+    ClearBackupData(&gBackupDevice, M2C_FIELD(arg0, u32 *, 4), M2C_FIELD(arg0, u32 *, 8));
     M2C_FIELD(&target_021a0920, s8 *, 0xD1) = 0;
 }
 

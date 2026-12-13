@@ -2,10 +2,11 @@
 #define ImportMakerObject ov012_021e534c_usa_OpenCreationRecordPreview
 #define gSaveManager target_021a2d24
 #define gNoCallback target_020bfc00
-#define SetAnimationCallback target_0200ee5c
+#define PlayMotionWithCallback target_0200ee5c
+#define gSound target_020ca010
 #define ImportObjectAnimations target_0202f1a8
-#define RestartControlAnimation target_0200f274
-#define ShowControlWithParams target_02012198
+#define StartMotionDelay target_0200f274
+#define StartDisplayFade target_02012198
 #define ResetMenuSoundState target_02005f8c
 /* NAMES END */
 #include "wwdiy/save.h"
@@ -14,12 +15,12 @@ extern "C" SaveManager gSaveManager;
 extern "C" {
 extern SceneCallback gMakerCallbacks[];
 extern SceneCallback gNoCallback;
-extern u8 gMakerImporting, target_020ca010[];
+extern u8 gMakerImporting, gSound[];
 extern int gMakerArtItem, gMakerObject;
 void ImportObjectAnimations(u8 *game, u8 *source, int sourceObject, int object, u8 *animations),
-    SetAnimationCallback(void *control, int, SceneCallback callback),
-    RestartControlAnimation(void *control, int animation),
-    ShowControlWithParams(void *control, int direction, int frames, int, int),
+    PlayMotionWithCallback(void *control, int, SceneCallback callback),
+    StartMotionDelay(void *control, int animation),
+    StartDisplayFade(void *control, int direction, int frames, int, int),
     ResetMenuSoundState(u8 *sound, int frames);
 }
 
@@ -41,12 +42,12 @@ extern "C" void ImportMakerObject(MicrogameMaker *scene) {
   gSaveManager.writeRecord = (CreationHeader *)game;
   gMakerImporting = 0;
   gMakerObject = *(volatile int *)(&gMakerArtItem) - 1;
-  SetAnimationCallback(&scene->objectNameList, 0, gNoCallback);
-  SetAnimationCallback(&scene->costList, 0, gNoCallback);
-  RestartControlAnimation(&scene->base.control, MAKER_ANIMATION_IMPORT);
+  PlayMotionWithCallback(&scene->objectNameList, 0, gNoCallback);
+  PlayMotionWithCallback(&scene->costList, 0, gNoCallback);
+  StartMotionDelay(&scene->base.control, MAKER_ANIMATION_IMPORT);
   SceneCallback done = gMakerCallbacks[MAKER_CB_OBJECT_IMPORTED];
   done.adjust -= SCENE_CALLBACK_ADJUST;
   scene->base.control.done = done;
-  ShowControlWithParams(&scene->fade, MAKER_FADE_OUT, MAKER_FADE_FRAMES, 1, 1);
-  ResetMenuSoundState(target_020ca010, MAKER_MUSIC_FADE_FRAMES);
+  StartDisplayFade(&scene->fade, MAKER_FADE_OUT, MAKER_FADE_FRAMES, 1, 1);
+  ResetMenuSoundState(gSound, MAKER_MUSIC_FADE_FRAMES);
 }

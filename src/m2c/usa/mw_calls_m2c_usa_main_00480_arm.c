@@ -11,8 +11,8 @@
 #define SetBgScrollY main_0200f580_usa_m2c
 #define StartSlideInDiagonal main_0200f640_usa_m2c
 #define SetControlOffsetYAndRefresh main_0200f67c_usa_m2c
-#define UpdateWidgetScrollYMotion target_0200f3f0
-#define ClearFlagAndRefresh_0200d49c target_0200d49c
+#define SetSlideOutMotion target_0200f3f0
+#define JumpMotionToEnd target_0200d49c
 #define UpdateWidgetScrollYMotionAlt target_0200f6b4
 #define GetAbsoluteX target_0200eed4
 #define GetAbsoluteY target_0200eeec
@@ -24,8 +24,8 @@ typedef unsigned char u8;
 typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
- ClearFlagAndRefresh_0200d49c();
- UpdateWidgetScrollYMotion();
+ JumpMotionToEnd();
+ SetSlideOutMotion();
  UpdateWidgetScrollYMotionAlt();
 s32 GetAbsoluteX();
 s32 GetAbsoluteY();
@@ -35,8 +35,8 @@ void SetBgScrollYAlt(void *arg0, s32 arg1) {
 }
 
 void StartSlideInVertical(s32 arg0, s32 arg1) {
-    UpdateWidgetScrollYMotion(arg0, 0, 0, 0, (s32) (s16) (0 - arg1));
-    ClearFlagAndRefresh_0200d49c(arg0 + 0x24);
+    SetSlideOutMotion(arg0, 0, 0, 0, (s32) (s16) (0 - arg1));
+    JumpMotionToEnd(arg0 + 0x24);
 }
 
 u32 IteratorNotEqual_0200ffa0(M2C_UNK *arg0, M2C_UNK *arg1) {
@@ -47,8 +47,8 @@ u32 IteratorNotEqual_0200ffa0(M2C_UNK *arg0, M2C_UNK *arg1) {
 }
 
 void SetWidgetPositionX(s32 arg0, s16 arg1) {
-    UpdateWidgetScrollYMotion(arg0, 0, 0, arg1, 0);
-    ClearFlagAndRefresh_0200d49c(arg0 + 0x24);
+    SetSlideOutMotion(arg0, 0, 0, arg1, 0);
+    JumpMotionToEnd(arg0 + 0x24);
 }
 
 void SetKeyboardOffsetX(void *arg0, s16 arg1) {
@@ -84,21 +84,21 @@ void SetPositionRelativeToAbsolute(void *arg0, s32 arg1) {
 }
 
 void SetWidgetPositionY(s32 arg0, s32 arg1) {
-    UpdateWidgetScrollYMotion(arg0, 0, 0, 0, arg1);
-    ClearFlagAndRefresh_0200d49c(arg0 + 0x24);
+    SetSlideOutMotion(arg0, 0, 0, 0, arg1);
+    JumpMotionToEnd(arg0 + 0x24);
 }
 
 void SetBgScrollY(s32 arg0, s32 arg1) {
-    UpdateWidgetScrollYMotion(arg0, 0, 0, (s16) (0 - arg1), 0);
+    SetSlideOutMotion(arg0, 0, 0, (s16) (0 - arg1), 0);
 }
 
 void StartSlideInDiagonal(s32 arg0, s32 arg1) {
-    UpdateWidgetScrollYMotion(arg0, 0, 0, (s16) (0 - arg1), arg1);
-    ClearFlagAndRefresh_0200d49c(arg0 + 0x24);
+    SetSlideOutMotion(arg0, 0, 0, (s16) (0 - arg1), arg1);
+    JumpMotionToEnd(arg0 + 0x24);
 }
 
 void SetControlOffsetYAndRefresh(s32 arg0, s32 arg1) {
-    UpdateWidgetScrollYMotion(arg0, 0, 0, (s16) (0 - arg1), 0);
-    ClearFlagAndRefresh_0200d49c(arg0 + 0x24);
+    SetSlideOutMotion(arg0, 0, 0, (s16) (0 - arg1), 0);
+    JumpMotionToEnd(arg0 + 0x24);
 }
 

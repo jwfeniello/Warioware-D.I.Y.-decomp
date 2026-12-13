@@ -2,27 +2,23 @@
 #define SampleCanvasBrush main_0201318c_usa_SampleCanvasBrush
 #define GetCanvasPixel target_01ff8a38
 /* NAMES END */
-typedef unsigned char u8;
-struct Brush {
-  u8 *mask;
-  u8 *pixels;
-  unsigned short width, height;
-};
-struct Canvas {
-  char pad[40];
-  Brush *brush;
-};
-extern "C" int GetCanvasPixel(Canvas *, int, int);
+#include "wwdiy/canvas.h"
 
-extern "C" void SampleCanvasBrush(Canvas *c, int x, int y,
-                                                    u8 *out) {
-  if (!c->brush)
+extern "C" int GetCanvasPixel(CanvasBitmap *, int x, int y);
+
+/* Reads the brush-sized block of the canvas centred on (x, y) into `out`,
+ * width x height bytes row by row (pixels outside the clip rectangle read
+ * 0). The opposite of BlitCanvasBrush. Does nothing without a brush. */
+extern "C" void SampleCanvasBrush(CanvasBitmap *canvas, int x, int y,
+                                  unsigned char *out) {
+  if (!canvas->brush)
     return;
-  x -= (unsigned)c->brush->width >> 1;
-  y -= (unsigned)c->brush->height >> 1;
-  for (int j = 0; j < c->brush->height; ++j)
-    for (int i = 0; i < c->brush->width; ++i) {
-      int pixel = GetCanvasPixel(c, x + i, y + j);
-      (out + i)[j * c->brush->width] = pixel;
+  x -= (unsigned)canvas->brush->width >> 1;
+  y -= (unsigned)canvas->brush->height >> 1;
+  for (int j = 0; j < canvas->brush->height; ++j)
+    for (int i = 0; i < canvas->brush->width; ++i) {
+      int pixel = GetCanvasPixel(canvas, x + i, y + j);
+      /* out[j * width + i], in the order the retail code adds. */
+      (out + i)[j * canvas->brush->width] = pixel;
     }
 }

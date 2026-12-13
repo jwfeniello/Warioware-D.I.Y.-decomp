@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetUpRecordDj ov027_021dece0_usa_Function
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define AttachSpriteWidgetToVector target_020114b0
 #define FillTilemapRange target_02008e20
 #define SetControlVisibility target_0200ea20
@@ -16,7 +16,7 @@
 #define DrawOrientedText target_020175e4
 #define gScreens target_020c94f4
 #define LoadCharacterGraphicsFile target_020088e0
-#define LoadSceneCharResource target_0200aff0
+#define LoadObjCharFile target_0200aff0
 #define LoadScreenTilemap target_02009380
 #define GetSpriteTileNumber target_0200aa84
 #define NNS_G2dCharCanvasInitForOBJ1D target_0208b0c4
@@ -42,11 +42,11 @@
 #define HighlightRecordDjPattern target_021e1204
 #define ShowRecordDjPitch target_021e1310
 #define SetAnimationTotalDuration target_0200ac00
-#define SetWidgetSpritePriority target_0200a90c
+#define UpdateSpriteImageMatrix target_0200a90c
 #define GetTransferContext_020263a8 target_020263a8
 #define GetTransferContext_020263b8 target_020263b8
 #define Transfer_GetWord31A4 target_0202645c
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define gMainBg1 target_021a0ae4
 #define gRecordDjExitLayout target_021e23a8
 #define gRecordDjControlLayout target_021e3368
@@ -88,7 +88,7 @@ void LoadTwoResources(u8 *);
 int GetSpriteShapeSizeIndex(int);
 void LoadSceneResourceDefault(u8 *, u8 *, int);
 void LoadCharacterGraphicsFile(int, u8 *, int, int);
-void LoadSceneCharResource(int, u8 *, int, int);
+void LoadObjCharFile(int, u8 *, int, int);
 void ResetBackgroundLayers(u8 *);
 void SetSceneLayerParams(u8 *, int, int);
 void FillTilemapRange(u8 *, int);
@@ -97,7 +97,7 @@ u32 LoadAndRegisterPaletteFile(u8 *, u8 *, int);
 u32 LoadAndRegisterTextureFile(u8 *, u8 *, int);
 void LoadBgPaletteSlot(int, int);
 void AttachSpriteWidgetToVector(u8 *, u8 *, u8 *, int, u8 *, u32, u32, int);
-void AttachChildToVector_02010eb0(u8 *, u8 *);
+void AddDisplayChild(u8 *, u8 *);
 void DrawSpriteText_0203753c(u8 *, u8 *, int);
 int GetSpriteTileNumber(u8 *);
 void NNS_G2dCharCanvasInitForOBJ1D(void *, u32, int, int, int);
@@ -116,11 +116,11 @@ void SetSpriteAnimationIndex(u8 *, s16);
 void HighlightRecordDjPattern(u8 *);
 void ShowRecordDjPitch(u8 *);
 void SetAnimationTotalDuration(u8 *);
-void SetWidgetSpritePriority(u8 *);
+void UpdateSpriteImageMatrix(u8 *);
 int GetTransferContext_020263a8(void);
 void *GetTransferContext_020263b8(void);
 int Transfer_GetWord31A4(void *);
-void ShowControlWithParams(u8 *, int, int, int, int);
+void StartDisplayFade(u8 *, int, int, int, int);
 
 extern u8 gScreens[];
 extern u8 target_021e3be8[];
@@ -198,8 +198,8 @@ extern "C" void SetUpRecordDj(u8 *a)
     LoadSceneResourceDefault(gPalettes + GetSpriteShapeSizeIndex(0x28) * 0xc, target_021e3c00, 0);
     LoadCharacterGraphicsFile(0x14, target_021e3c0c, 0, 1);
     LoadCharacterGraphicsFile(0x24, target_021e3c0c, 0, 1);
-    LoadSceneCharResource(0x10, target_021e3c1c, 0, 1);
-    LoadSceneCharResource(0x20, target_021e3c1c, 0, 1);
+    LoadObjCharFile(0x10, target_021e3c1c, 0, 1);
+    LoadObjCharFile(0x20, target_021e3c1c, 0, 1);
     ResetBackgroundLayers(gBgLayers);
     SetSceneLayerParams(gSubBg1, 1, 0);
     for (i = 0; i < 8; i++)
@@ -231,16 +231,16 @@ extern "C" void SetUpRecordDj(u8 *a)
     AttachSpriteWidgetToVector(a + 0xa7d0, a + 0xa8a8, gRecordDjMeterLayout, 0x14, Sub(a), U32(0x24d0), U32(0x24d4), 0);
     AttachSpriteWidgetToVector(a + 0xc568, a + 0xc640, gRecordDjCardLayout, 7, Sub(a), U32(0x24d0), U32(0x24d4), 0);
 
-    AttachChildToVector_02010eb0(a + 0x38, a + 0x24d8);
-    AttachChildToVector_02010eb0(a + 0x38, a + 0x2720);
-    AttachChildToVector_02010eb0(a + 0x38, a + 0x58d8);
-    AttachChildToVector_02010eb0(a + 0x38, a + 0x7c30);
-    AttachChildToVector_02010eb0(a + 0x38, a + 0x8438);
-    AttachChildToVector_02010eb0(a + 0x38, a + 0x8c40);
-    AttachChildToVector_02010eb0(a + 0x38, a + 0xa418);
-    AttachChildToVector_02010eb0(a + 0x38, a + 0xa7d0);
-    AttachChildToVector_02010eb0(a + 0x38, a + 0xc568);
-    AttachChildToVector_02010eb0(a + 0x38, a + 0xd050);
+    AddDisplayChild(a + 0x38, a + 0x24d8);
+    AddDisplayChild(a + 0x38, a + 0x2720);
+    AddDisplayChild(a + 0x38, a + 0x58d8);
+    AddDisplayChild(a + 0x38, a + 0x7c30);
+    AddDisplayChild(a + 0x38, a + 0x8438);
+    AddDisplayChild(a + 0x38, a + 0x8c40);
+    AddDisplayChild(a + 0x38, a + 0xa418);
+    AddDisplayChild(a + 0x38, a + 0xa7d0);
+    AddDisplayChild(a + 0x38, a + 0xc568);
+    AddDisplayChild(a + 0x38, a + 0xd050);
 
     *(u8 **)(a + 0xd0a8) = Sub(a);
     a[0xd071] = (a[0xd071] & ~1) | 1;
@@ -308,7 +308,7 @@ extern "C" void SetUpRecordDj(u8 *a)
     SetEntryAnimation(a + 0x8510 + (S32(0xd1d8) + 1) * 0x170, 0, 1);
     SetAnimationTotalDuration(a + 0x8510 + (S32(0xd1d8) + 1) * 0x170 + 0xc8);
     a[0x3007] = (a[0x3007] & ~1) | 1;
-    SetWidgetSpritePriority(a + 0x2ff0);
+    UpdateSpriteImageMatrix(a + 0x2ff0);
     a[0x9246] = 0;
     a[0x9806] = 0;
     a[0x8f66] = 1;
@@ -326,7 +326,7 @@ extern "C" void SetUpRecordDj(u8 *a)
     U32(0xd1c4) = 0x800;
     target_0219f010[0xec] = 0x3f;
     *(u16 *)(a + 0x8526) = 0xa0;
-    ShowControlWithParams(a + 0xd050, 1, 0x10, 1, 1);
+    StartDisplayFade(a + 0xd050, 1, 0x10, 1, 1);
     U32(0xd104) = gNoCallback[0];
     U32(0xd108) = gNoCallback[1];
 }

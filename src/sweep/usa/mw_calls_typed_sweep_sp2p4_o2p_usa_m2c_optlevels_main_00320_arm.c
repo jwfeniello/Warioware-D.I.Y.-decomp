@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReloadBackgroundPalettes main_02009b8c_usa_m2c_sweep_sp2p4_natural_o2p
-#define FillBackgroundLayerDma target_02008e38
+#define FillTilemapCells target_02008e38
 #define gBgLayers target_021a0ad0
 /* NAMES END */
 typedef unsigned int u32;
@@ -11,7 +11,7 @@ typedef unsigned char u8;
 typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-M2C_UNK FillBackgroundLayerDma();
+M2C_UNK FillTilemapCells();
 extern M2C_UNK gBgLayers;
 
 void ReloadBackgroundPalettes(void) {
@@ -21,7 +21,7 @@ void ReloadBackgroundPalettes(void) {
     var_r7 = 0;
     do {
         temp_r0 = (var_r7 * 0x14) + (s32) &gBgLayers;
-        FillBackgroundLayerDma(temp_r0, 0, 0, M2C_FIELD(temp_r0, u16 *, 8));
+        FillTilemapCells(temp_r0, 0, 0, M2C_FIELD(temp_r0, u16 *, 8));
         var_r7 += 1;
     } while (var_r7 < 8);
 }

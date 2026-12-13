@@ -4,7 +4,7 @@
 #define SetControlVisibility target_0200ea20
 #define gPalettes target_021a0a6c
 #define ReloadBackgroundPalettes target_02009b8c
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define SetSceneControlsVisibility_021e2e78 target_021e2e78
 #define gScreens target_020c94f4
 #define gBgLayers target_021a0ad0
@@ -15,7 +15,7 @@ extern SceneCallback gShipCallbacks[];
 int GetSpriteShapeSizeIndex(int);
 void ReloadBackgroundPalettes(BgLayer *);
 void SetControlVisibility(ShipList *, int);
-void ShowControlWithParams(SceneFade *, int, int, int, int);
+void StartDisplayFade(SceneFade *, int, int, int, int);
 void SetSceneControlsVisibility_021e2e78(ShipScreen *);
 }
 
@@ -39,6 +39,6 @@ extern "C" void PrepareShippedMessage(ShipScreen *ship) {
   SetSceneControlsVisibility_021e2e78(ship);
   SetControlVisibility(&ship->conveyorList, 0);
   SetControlVisibility(&ship->truckList, 0);
-  ShowControlWithParams(&ship->fade, SCENE_FADE_IN, SHIP_FADE_FRAMES, 1, 1);
+  StartDisplayFade(&ship->fade, SCENE_FADE_IN, SHIP_FADE_FRAMES, 1, 1);
   SHIP_SET_CALLBACK(ship->fade.done, SHIP_CB_SHOW_MESSAGE);
 }

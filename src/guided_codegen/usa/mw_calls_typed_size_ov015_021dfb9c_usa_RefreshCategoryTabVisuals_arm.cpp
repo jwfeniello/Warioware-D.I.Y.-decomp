@@ -5,8 +5,8 @@
 #define UpdateJobDeleteButton target_021e1954
 #define GetMessageString target_0200c3cc
 #define LoadTileResourceAt target_02008fac
-#define SetAnimationCallback target_0200ee5c
-#define ResetScrollState target_02017330
+#define PlayMotionWithCallback target_0200ee5c
+#define RestartHelpText target_02017330
 #define gBgLayers target_021a0ad0
 /* NAMES END */
 #include "wwdiy/job_editor.h"
@@ -27,8 +27,8 @@ extern Action gJobEditorCallbacks[];
 extern int gJobEditorTab;
 extern u8 gMessageBank[];
 void LoadTileResourceAt(BgLayer *, int, u8 *), SetControlVisibility(void *, int),
-    UpdateJobDeleteButton(JobEditor *), SetAnimationCallback(SceneSprite *, int, Binding),
-    ResetScrollState(u8 *);
+    UpdateJobDeleteButton(JobEditor *), PlayMotionWithCallback(SceneSprite *, int, Binding),
+    RestartHelpText(u8 *);
 u8 *GetMessageString(u8 *, int);
 }
 
@@ -68,8 +68,8 @@ extern "C" void ShowJobEditorTab(JobEditor *editor) {
     UpdateJobDeleteButton(editor);
     break;
   }
-  SetAnimationCallback(&editor->widgets130F4[JOB_WIDGET_TAB_TITLE], 0,
+  PlayMotionWithCallback(&editor->widgets130F4[JOB_WIDGET_TAB_TITLE], 0,
                        static_cast<Binding>(gJobEditorCallbacks[JOB_CB_SHOW_TAB_TITLE]));
-  ResetScrollState(editor->base.helpText);
+  RestartHelpText(editor->base.helpText);
   editor->base.helpText[0x50] = 1;
 }

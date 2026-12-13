@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RefreshEditorRecordButtons ov019_021fae68_usa_RefreshEditorRecordButtons
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define gEditLock target_021a2c24
 #define IsRuleConditionLocked target_02206530
 #define IsRuleActionLocked target_022065a0
@@ -17,7 +17,7 @@ typedef int s32;
 extern "C" {
 extern u8 gSaveManagerHigh[];
 extern int gEditLock;   /* edit permission (EDIT_SESSION_LESSON in a lesson) */
-void SetEntryAnimation(EditorControl *, int, int), SetAnimationActive(EditorControl *, int);
+void SetEntryAnimation(EditorControl *, int, int), SetMotionReverse(EditorControl *, int);
 /* Probably CountRuleConditions / CountRuleActions (renames file). */
 int target_0202dde8(u8 *rule), target_0202de40(u8 *rule);
 /* Nonzero when the item is probably the first empty condition / action. */
@@ -60,23 +60,23 @@ extern "C" void RefreshEditorRecordButtons(MicrogameEditor *editor) {
   SetEntryAnimation(&editor->TOOLBAR(19), 0, 0);
   if ((s32)editor->item < EDITOR_FIRST_ACTION_ITEM) {
     if (IsFirstEmptyConditionItem(editor, editor->item) != 0) {
-      SetAnimationActive(&editor->TOOLBAR(6), 0);
-      SetAnimationActive(&editor->TOOLBAR(8), 1);
-      SetAnimationActive(&editor->TOOLBAR(19), 0);
-      SetAnimationActive(&editor->TOOLBAR(20), 0);
-      SetAnimationActive(&editor->TOOLBAR(21), 0);
-      SetAnimationActive(&editor->TOOLBAR(22), 0);
+      SetMotionReverse(&editor->TOOLBAR(6), 0);
+      SetMotionReverse(&editor->TOOLBAR(8), 1);
+      SetMotionReverse(&editor->TOOLBAR(19), 0);
+      SetMotionReverse(&editor->TOOLBAR(20), 0);
+      SetMotionReverse(&editor->TOOLBAR(21), 0);
+      SetMotionReverse(&editor->TOOLBAR(22), 0);
     } else {
       if (IsRuleConditionLocked(editor, editor->object, editor->rule, editor->item) == 0) {
         editable = 1;
       } else {
         editable = 0;
       }
-      SetAnimationActive(&editor->TOOLBAR(6), editable);
-      SetAnimationActive(
+      SetMotionReverse(&editor->TOOLBAR(6), editable);
+      SetMotionReverse(
           &editor->TOOLBAR(7),
           IsRuleConditionLocked(editor, editor->object, editor->rule, editor->item));
-      SetAnimationActive(&editor->TOOLBAR(8), 0);
+      SetMotionReverse(&editor->TOOLBAR(8), 0);
       if ((IsEditorRuleValueTwo(editor, editor->object, editor->rule, editor->item) != 0) ||
           ((IsRuleConditionLocked(editor, editor->object, editor->rule, editor->item) == 0) &&
            (gEditLock != EDIT_SESSION_LESSON) && (target_0202dde8(rule) != 1))) {
@@ -84,7 +84,7 @@ extern "C" void RefreshEditorRecordButtons(MicrogameEditor *editor) {
       } else {
         canRemove = 0;
       }
-      SetAnimationActive(&editor->TOOLBAR(19), canRemove);
+      SetMotionReverse(&editor->TOOLBAR(19), canRemove);
       if ((IsRuleConditionLocked(editor, editor->object, editor->rule, editor->item) == 0) &&
           (gEditLock != EDIT_SESSION_LESSON) &&
           ((s32)editor->item >= 1)) {
@@ -92,7 +92,7 @@ extern "C" void RefreshEditorRecordButtons(MicrogameEditor *editor) {
       } else {
         canMoveEarlier = 0;
       }
-      SetAnimationActive(&editor->TOOLBAR(20), canMoveEarlier);
+      SetMotionReverse(&editor->TOOLBAR(20), canMoveEarlier);
       if ((IsRuleConditionLocked(editor, editor->object, editor->rule, editor->item) == 0) &&
           (gEditLock != EDIT_SESSION_LESSON) &&
           ((s32)editor->item <= (s32)(target_0202dde8(rule) - 2))) {
@@ -100,16 +100,16 @@ extern "C" void RefreshEditorRecordButtons(MicrogameEditor *editor) {
       } else {
         canMoveLater = 0;
       }
-      SetAnimationActive(&editor->TOOLBAR(21), canMoveLater);
-      SetAnimationActive(&editor->TOOLBAR(22), 0);
+      SetMotionReverse(&editor->TOOLBAR(21), canMoveLater);
+      SetMotionReverse(&editor->TOOLBAR(22), 0);
     }
   } else if (IsFirstEmptyActionItem(editor, editor->item) != 0) {
-    SetAnimationActive(&editor->TOOLBAR(6), 0);
-    SetAnimationActive(&editor->TOOLBAR(8), 1);
-    SetAnimationActive(&editor->TOOLBAR(19), 0);
-    SetAnimationActive(&editor->TOOLBAR(20), 0);
-    SetAnimationActive(&editor->TOOLBAR(21), 0);
-    SetAnimationActive(&editor->TOOLBAR(22), 0);
+    SetMotionReverse(&editor->TOOLBAR(6), 0);
+    SetMotionReverse(&editor->TOOLBAR(8), 1);
+    SetMotionReverse(&editor->TOOLBAR(19), 0);
+    SetMotionReverse(&editor->TOOLBAR(20), 0);
+    SetMotionReverse(&editor->TOOLBAR(21), 0);
+    SetMotionReverse(&editor->TOOLBAR(22), 0);
   } else {
     if (IsRuleActionLocked(editor, (s32)editor->object, (s32)editor->rule,
                                           editor->item - EDITOR_FIRST_ACTION_ITEM) == 0) {
@@ -117,12 +117,12 @@ extern "C" void RefreshEditorRecordButtons(MicrogameEditor *editor) {
     } else {
       actionEditable = 0;
     }
-    SetAnimationActive(&editor->TOOLBAR(6), actionEditable);
-    SetAnimationActive(
+    SetMotionReverse(&editor->TOOLBAR(6), actionEditable);
+    SetMotionReverse(
         &editor->TOOLBAR(7),
         IsRuleActionLocked(editor, (s32)editor->object, (s32)editor->rule,
                                           editor->item - EDITOR_FIRST_ACTION_ITEM));
-    SetAnimationActive(&editor->TOOLBAR(8), 0);
+    SetMotionReverse(&editor->TOOLBAR(8), 0);
     if ((IsEditorRuleConditionSet(editor, editor->object, editor->rule,
                                   (editor->item - EDITOR_FIRST_ACTION_ITEM)) != 0) ||
         ((IsRuleActionLocked(editor, (s32)editor->object, (s32)editor->rule,
@@ -132,7 +132,7 @@ extern "C" void RefreshEditorRecordButtons(MicrogameEditor *editor) {
     } else {
       canRemoveAction = 0;
     }
-    SetAnimationActive(&editor->TOOLBAR(19), canRemoveAction);
+    SetMotionReverse(&editor->TOOLBAR(19), canRemoveAction);
     if ((IsRuleActionLocked(editor, (s32)editor->object, (s32)editor->rule,
                                            editor->item - EDITOR_FIRST_ACTION_ITEM) == 0) &&
         (gEditLock != EDIT_SESSION_LESSON) &&
@@ -141,7 +141,7 @@ extern "C" void RefreshEditorRecordButtons(MicrogameEditor *editor) {
     } else {
       canMoveActionEarlier = 0;
     }
-    SetAnimationActive(&editor->TOOLBAR(20), canMoveActionEarlier);
+    SetMotionReverse(&editor->TOOLBAR(20), canMoveActionEarlier);
     if ((IsRuleActionLocked(editor, (s32)editor->object, (s32)editor->rule,
                                            editor->item - EDITOR_FIRST_ACTION_ITEM) == 0) &&
         (gEditLock != EDIT_SESSION_LESSON) &&
@@ -151,8 +151,8 @@ extern "C" void RefreshEditorRecordButtons(MicrogameEditor *editor) {
     } else {
       canMoveActionLater = 0;
     }
-    SetAnimationActive(&editor->TOOLBAR(21), canMoveActionLater);
-    SetAnimationActive(&editor->TOOLBAR(22), 0);
+    SetMotionReverse(&editor->TOOLBAR(21), canMoveActionLater);
+    SetMotionReverse(&editor->TOOLBAR(22), 0);
   }
   SetEntryAnimation(&editor->ITEM_CURSOR, 0, 0);
 }

@@ -1,9 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressShipNext ov016_021e0c18_usa_CommitSceneRecordSelections
 #define ActivateButtonAndPlaySound target_02037bd4
-#define SetAnimationActive target_0200ee2c
-#define RestartControlAnimation target_0200f274
-#define ShowControlWithParams target_02012198
+#define SetMotionReverse target_0200ee2c
+#define StartMotionDelay target_0200f274
+#define StartDisplayFade target_02012198
 #define SlideShipList target_021e2a0c
 #define ComputeRecordChecksum target_0202d8dc
 #define ComputeSaveRecordChecksum target_0202d914
@@ -14,9 +14,9 @@
 typedef unsigned char u8;
 extern "C" {
 extern SceneCallback gShipCallbacks[];
-void ActivateButtonAndPlaySound(ShipScreen *, ShipSprite *, int, int, int), SetAnimationActive(void *, int),
-    RestartControlAnimation(SceneList *, int), SlideCaseOut(ShipCase *),
-    ShowControlWithParams(SceneFade *, int, int, int, int);
+void ActivateButtonAndPlaySound(ShipScreen *, ShipSprite *, int, int, int), SetMotionReverse(void *, int),
+    StartMotionDelay(SceneList *, int), SlideCaseOut(ShipCase *),
+    StartDisplayFade(SceneFade *, int, int, int, int);
 }
 extern "C" {
 void SlideShipList(ShipScreen *, ShipList *, int), ComputeRecordChecksum(ShipHeader *),
@@ -44,9 +44,9 @@ extern "C" void PressShipNext(ShipScreen *ship,
         ship->creation->shape = ship->shape;
     }
     ship->nextPage = SHIP_PAGE_LOGO;
-    SetAnimationActive(&ship->navButtons[SHIP_NAV_QUIT], 0);
-    SetAnimationActive(&ship->base.widgets[0], 0);
-    RestartControlAnimation(&ship->base.control, 8);
+    SetMotionReverse(&ship->navButtons[SHIP_NAV_QUIT], 0);
+    SetMotionReverse(&ship->base.widgets[0], 0);
+    StartMotionDelay(&ship->base.control, 8);
     SHIP_SET_CALLBACK(ship->base.control.done, SHIP_CB_NEXT_TO_LOGO);
     break;
   case SHIP_PAGE_LOGO:
@@ -58,8 +58,8 @@ extern "C" void PressShipNext(ShipScreen *ship,
         ship->creation->logoStyle = ship->logoStyle;
     }
     ship->nextPage = SHIP_PAGE_LOCK;
-    SetAnimationActive(&ship->base.widgets[0], 0);
-    RestartControlAnimation(&ship->base.control, 8);
+    SetMotionReverse(&ship->base.widgets[0], 0);
+    StartMotionDelay(&ship->base.control, 8);
     SHIP_SET_CALLBACK(ship->base.control.done, SHIP_CB_NEXT_TO_LOCK);
     break;
   case SHIP_PAGE_LOCK:
@@ -72,7 +72,7 @@ extern "C" void PressShipNext(ShipScreen *ship,
     SlideShipList(ship, &ship->previewList, 0);
     SHIP_SET_CALLBACK(ship->previewList.done, SHIP_CB_ZOOM_IN);
     ship->fade.engines = 16;
-    ShowControlWithParams(&ship->fade, SCENE_FADE_OUT, SHIP_FADE_FRAMES, 8, 1);
+    StartDisplayFade(&ship->fade, SCENE_FADE_OUT, SHIP_FADE_FRAMES, 8, 1);
     SHIP_SET_CALLBACK(ship->fade.done, SHIP_CB_OPEN_PAGE_NEXT);
     ComputeRecordChecksum(ship->creation);
     ComputeSaveRecordChecksum(ship->creation);
@@ -84,7 +84,7 @@ extern "C" void PressShipNext(ShipScreen *ship,
       GetKeyboardText(&ship->keyboard, header->description);
     }
     ship->fade.engines = 48;
-    ShowControlWithParams(&ship->fade, SCENE_FADE_OUT, SHIP_FADE_FRAMES, 1, 1);
+    StartDisplayFade(&ship->fade, SCENE_FADE_OUT, SHIP_FADE_FRAMES, 1, 1);
     SHIP_SET_CALLBACK(ship->fade.done, SHIP_CB_GO_TO_SHOP);
     break;
   }

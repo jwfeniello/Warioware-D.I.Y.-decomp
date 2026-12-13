@@ -2,7 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenArrangementBarMenu ov018_021ef6a8_usa_point_update
 #define gArrangementSelectedSlot target_021a2bfc
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define ActivateButtonAndPlaySound target_02037bd4
 #define IsArrangementBarEditable target_021f7a8c
 /* NAMES END */
@@ -12,7 +12,7 @@ typedef unsigned char u8;
 
 extern MusicCallback target_0220a244[]; /* the scene's callback table */
 extern s32 gArrangementSelectedSlot;             /* selected slot */
-void ShowControlWithParams(void *, s32, s32, s32, s32);
+void StartDisplayFade(void *, s32, s32, s32, s32);
 void ActivateButtonAndPlaySound(ArrangementScene *, MusicWidget *, s32, s32, s32);
 s32 IsArrangementBarEditable(ArrangementScene *, s32);
 
@@ -28,7 +28,7 @@ void OpenArrangementBarMenu(ArrangementScene *scene, MusicWidget *button) {
         state = 3;
     }
     ActivateButtonAndPlaySound(scene, button, 0, state, 0);
-    ShowControlWithParams(scene->listControl, 2, 0x10, 8, 1);
+    StartDisplayFade(scene->listControl, 2, 0x10, 8, 1);
     {
         MusicCallback cb;
         cb.word[0] = target_0220a244[63].word[0];

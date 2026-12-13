@@ -2,7 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CopyTilemapAndSetCursor ov012_021e30ac_usa_point_update
 #define CopyTilemap target_02008fe0
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -17,7 +17,7 @@ typedef s32 M2C_UNK;
 
 extern M2C_UNK gMakerCallbacks;
 void CopyTilemap(void *, s32, s32, void *);
-void RestartControlAnimation(void *, u16);
+void StartMotionDelay(void *, u16);
 
 /* Callback table entry 65 (byte offset 0x208). */
 #define CALLBACK_ENTRY (65 * 8)
@@ -26,7 +26,7 @@ void RestartControlAnimation(void *, u16);
  * for 30 frames, with callback 65 at its end. */
 void CopyTilemapAndSetCursor(MicrogameMaker *scene) {
     CopyTilemap(&gSubBg0, 4, 4, &scene->tilemap276C);
-    RestartControlAnimation(&scene->lengthPicker, 0x1EU);
+    StartMotionDelay(&scene->lengthPicker, 0x1EU);
     {
         struct Point { s32 x, y; } point;
         point.x = VOL_FIELD(&gMakerCallbacks, s32 *, CALLBACK_ENTRY);

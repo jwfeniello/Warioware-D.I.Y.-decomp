@@ -11,7 +11,7 @@
 #define LoadTwoResources target_0200136c
 #define SetSpriteAnimationIndex target_0200aa2c
 #define CloseControlIfOpen target_0200e4a4
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define DrawPromptText target_02038bbc
 #define ClearTopScreenTilemap target_02038c68
 #define PickRandomMessageFromBank55 target_0203a7c8
@@ -39,7 +39,7 @@ void LoadScreenTilemap(BgLayer *, u8 *, int, int);
 void SetSpriteAnimationIndex(void *, short);
 void CloseControlIfOpen(void *);
 void SetControlVisibility(void *, int);
-void ShowControlWithParams(void *, int, int, int, unsigned char);
+void StartDisplayFade(void *, int, int, int, unsigned char);
 void DrawPromptText(FactoryScene *, CanvasSurface *, char *);
 void ClearTopScreenTilemap(FactoryScene *);
 void PickRandomMessageFromBank55(unsigned char *);
@@ -89,6 +89,6 @@ void OpenBrandEntry(FactoryScene *scene) {
     SetKeyboardText(&scene->keyboard, scene->brand);
     scene->keyboard.randomText = PickRandomMessageFromBank55;
     DrawBrandLabels(scene, scene->brand);
-    ShowControlWithParams(&scene->fade, FACTORY_FADE_IN, FACTORY_FADE_COLOR, 1, 1U);
+    StartDisplayFade(&scene->fade, FACTORY_FADE_IN, FACTORY_FADE_COLOR, 1, 1U);
     scene->fade.done = gNoCallback;
 }

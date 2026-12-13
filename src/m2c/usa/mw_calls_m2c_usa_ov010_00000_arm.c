@@ -8,6 +8,7 @@
 #define StopSoundAndFreeBuffer target_020061c8
 #define CommitSaveWithWorkerSync target_0202c25c
 #define SetUpDiyData target_021dea88
+#define gSound target_020ca010
 #define gSaveManager target_021a2d24
 #define gSaveManagerHigh target_021cad24
 /* NAMES END */
@@ -20,7 +21,7 @@ void CommitSaveWithWorkerSync(void *save);
 void SetUpDiyData(DiyData *data);
 void ReleaseDiyDataResources(DiyData *data);
 /* data_020ca010, probably the menu music player (record_home.h). */
-extern int target_020ca010;
+extern int gSound;
 extern unsigned char target_0219f010[];
 extern int gSaveManager;
 extern SaveManagerHigh gSaveManagerHigh;
@@ -43,7 +44,7 @@ void CallReleaseDiyDataResources(DiyData *data) {
 void LeaveDiyData(DiyData *data) {
     *(int *)(target_0219f010 + DIY_DATA_SYSTEM_D8) = 0;
     *(signed char *)(target_0219f010 + DIY_DATA_SYSTEM_BUSY) = 0;
-    StopSoundAndFreeBuffer(&target_020ca010);
+    StopSoundAndFreeBuffer(&gSound);
     if (gSaveManagerHigh.dirty != 0) {
         CommitSaveWithWorkerSync(&gSaveManager);
     }

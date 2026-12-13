@@ -1,8 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DispatchTransferMenuAction ov005_021ea54c_usa_DispatchTransferMenuAction
 #define QueueTransferPromptCallbacks target_022007c8
+#define gSound target_020ca010
 #define SetTransferPromptEnabled target_02201bec
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define ResetMenuSoundState target_02005f8c
 #define HideTransferPromptAndRestart target_021fbd50
 #define gNoCallback target_020bfc00
@@ -16,8 +17,8 @@ void QueueTransferPromptCallbacks(void *, MemberCallbackRecord, MemberCallbackRe
 typedef unsigned char u8;
 extern "C" {
 extern MemberCallbackRecord target_02205bc8;
-extern u8 target_020ca010[];
-void SetTransferPromptEnabled(u8 *, int, int), ShowControlWithParams(u8 *, int, int, int, int),
+extern u8 gSound[];
+void SetTransferPromptEnabled(u8 *, int, int), StartDisplayFade(u8 *, int, int, int, int),
     ResetMenuSoundState(u8 *, int),
     HideTransferPromptAndRestart(u8 *, int, MemberCallbackRecord, int);
 }
@@ -32,11 +33,11 @@ extern "C" void DispatchTransferMenuAction(u8 *s) {
     return;
   case 2: {
     *(int *)(s + 0x28868) = 48;
-    ShowControlWithParams(s + 0x287a0, 2, 16, 8, 0);
+    StartDisplayFade(s + 0x287a0, 2, 16, 8, 0);
     MemberCallbackRecord cb = target_02204fa0[387];
     cb.encodedThisAdjustment -= 112;
     *(MemberCallbackRecord *)(s + 0x28854) = cb;
-    ResetMenuSoundState(target_020ca010, 16);
+    ResetMenuSoundState(gSound, 16);
     return;
   }
   case 3:

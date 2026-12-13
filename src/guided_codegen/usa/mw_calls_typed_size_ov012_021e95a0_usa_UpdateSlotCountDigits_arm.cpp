@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawMakerImportAnimationRow ov012_021e95a0_usa_UpdateSlotCountDigits
 #define SetEntryAnimation target_02011960
-#define SetWidgetPosition target_0200e560
+#define SetMotionOffset target_0200e560
 #define _s32_div_f target_020b3f68
 #define SetControlVisibility target_0200ea20
 #define gSaveManagerHigh target_021cad24
@@ -16,7 +16,7 @@ int CountArtBlocks(u8 *game, int object, int animation);
  * remainder in the high word (r1). Plain / and % compile differently. */
 long long _s32_div_f(int dividend, int divisor);
 void SetEntryAnimation(void *control, int animation, int frame), SetControlVisibility(void *control, int visible),
-    SetWidgetPosition(void *control, short x, short y);
+    SetMotionOffset(void *control, short x, short y);
 }
 
 /* Redraws row `animation` of the animation chooser: a row marked "Gimme"
@@ -27,11 +27,11 @@ void SetEntryAnimation(void *control, int animation, int frame), SetControlVisib
 extern "C" void DrawMakerImportAnimationRow(MicrogameMaker *scene, int animation) {
   u8 gimme = scene->importAnimations[animation];
   short shift = gimme == 0 ? 0 : IMPORT_PRESSED_SHIFT;
-  SetWidgetPosition(&scene->importAnimationWidgets[IMPORT_PICTURE + animation], shift, shift);
-  SetWidgetPosition(&scene->importAnimationWidgets[IMPORT_NAME + animation], shift, shift);
-  SetWidgetPosition(&scene->importAnimationWidgets[IMPORT_FRAMES + animation], shift, shift);
-  SetWidgetPosition(&scene->importAnimationWidgets[IMPORT_TENS + animation], shift, shift);
-  SetWidgetPosition(&scene->importAnimationWidgets[IMPORT_ONES + animation], shift, shift);
+  SetMotionOffset(&scene->importAnimationWidgets[IMPORT_PICTURE + animation], shift, shift);
+  SetMotionOffset(&scene->importAnimationWidgets[IMPORT_NAME + animation], shift, shift);
+  SetMotionOffset(&scene->importAnimationWidgets[IMPORT_FRAMES + animation], shift, shift);
+  SetMotionOffset(&scene->importAnimationWidgets[IMPORT_TENS + animation], shift, shift);
+  SetMotionOffset(&scene->importAnimationWidgets[IMPORT_ONES + animation], shift, shift);
   SetEntryAnimation(&scene->importAnimationWidgets[IMPORT_TOGGLE + animation], 0, gimme);
   SetEntryAnimation(&scene->importAnimationWidgets[IMPORT_LABEL + animation], 0, gimme);
   SetEntryAnimation(&scene->importAnimationWidgets[IMPORT_LABEL + animation], 0, gimme);

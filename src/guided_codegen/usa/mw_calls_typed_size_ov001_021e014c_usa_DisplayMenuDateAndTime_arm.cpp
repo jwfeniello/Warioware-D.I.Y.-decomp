@@ -10,7 +10,7 @@
 #define ExpandTextMarkers target_0200c084
 #define SizePromptToText target_020388fc
 #define FreeTextStringBuffer target_0200c05c
-#define WaitRtcCommand_c5c0 target_0209c634
+#define RTC_GetTime target_0209c634
 #define GetMessageString target_0200c3cc
 /* NAMES END */
 #include "wwdiy/main_menu.h"
@@ -23,7 +23,7 @@ void MemClear(u8 *, int),
     SetMessageArg(u8 *, int, u8 *), ExpandTextMarkers(u8 *, u8 *),
     SizePromptToText(MainMenu *, MainMenuTilemap *, u8 *, int, int, int, int, int),
     FreeTextStringBuffer(u8 *);
-int GetLatestDate(), WaitRtcCommand_c5c0(int *),
+int GetLatestDate(), RTC_GetTime(int *),
     sprintf(u8 *, const u8 *, ...);
 u8 *GetMessageString(u8 *, int);
 }
@@ -46,7 +46,7 @@ extern "C" void ShowDateTimeQuestion(MainMenu *menu) {
   MemClear(mn, 32);
   GetDateTimeFields(GetLatestDate(), &year, &month, &day, &weekday);
   int hour = 0, minute = 0;
-  if (!WaitRtcCommand_c5c0(time)) {
+  if (!RTC_GetTime(time)) {
     hour = time[0];
     minute = time[1];
   }

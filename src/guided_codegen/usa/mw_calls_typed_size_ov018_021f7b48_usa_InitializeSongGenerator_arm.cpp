@@ -4,7 +4,7 @@
 #define gNoCallback target_020bfc00
 #define ConstructMenuControlBase target_0200fe84
 #define ConstructTilemap target_02008c18
-#define ConstructWidgetList_02011758 target_02011758
+#define ConstructSpriteB target_02011758
 #define DestructWidget_02012898 target_02012898
 #define ConstructArrayElements target_020b5f70
 /* NAMES END */
@@ -13,13 +13,13 @@
 extern "C" {
 extern u8 target_0220c528[]; /* the panel's vtable */
 void ConstructMenuControlBase(void *), ConstructTilemap(void *),
-    ConstructMenuControlBaseB(void *), ConstructWidgetList_02011758(u8 *),
+    ConstructMenuControlBaseB(void *), ConstructSpriteB(u8 *),
     DestructWidget_02012898(u8 *);
 void ConstructArrayElements(void *, int, int, void (*)(u8 *), void (*)(u8 *));
 }
 
 #define CONSTRUCT_WIDGETS(array, count)                                         \
-  ConstructArrayElements(array, count, sizeof(MusicWidget), ConstructWidgetList_02011758, \
+  ConstructArrayElements(array, count, sizeof(MusicWidget), ConstructSpriteB, \
                          DestructWidget_02012898)
 
 /* Constructor of the song generator panel: builds the base control, the

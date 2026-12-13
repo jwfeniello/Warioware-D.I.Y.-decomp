@@ -3,36 +3,30 @@
 #define ClearChannelRecord target_0201b554
 #define EnqueueChannelRecord target_0201b9c4
 #define SetRecordBlockField30 target_02018c00
-#define FindChannelSlotById target_0201bf60
-#define UpdateChannelRecordQueue_0201bfc8 target_0201bfc8
-#define CopyChannelRecord target_020196a0
-#define MemCopyWrapper target_0201856c
 /* NAMES END */
-#include "src/guided_codegen/usa/pending_records.h"
+#include "wwdiy/multiplayer.h"
 extern "C" {
-void ClearChannelRecord(RecordQueue *, PendingRecord *),
-    EnqueueChannelRecord(RecordQueue *, PendingRecord *),
-    SetRecordBlockField30(RecordOwner *, unsigned);
-int FindChannelSlotById(RecordQueue *, PendingRecord *);
-void UpdateChannelRecordQueue_0201bfc8(RecordQueue *, PendingRecord *);
-void CopyChannelRecord(PendingRecord *, PendingRecord *);
-void MemCopyWrapper(int);
+void ClearChannelRecord(MpSRMgr *, MpRecord *),
+    EnqueueChannelRecord(MpSRMgr *, MpRecord *),
+    /* sets MpRecvHandle.tag */
+    SetRecordBlockField30(MpRecvHandle *, unsigned tag);
 }
 
-extern "C" void QueueOpenChannelRecord(RecordQueue *s,
-                                                         RecordOwner *owner) {
-  PendingRecord packet;
-  ClearChannelRecord(s, &packet);
-  packet.kind = 4;
-  packet.channel = owner->channel;
-  if (!s->nextTag)
-    s->nextTag = 1;
-  packet.key = s->nextTag;
-  *(RecordByte *)&packet.argument = owner->kind;
-  SetRecordBlockField30(owner, s->nextTag);
-  if (s->nextTag == ~0u)
-    s->nextTag = 1;
+/* Gives `receiver` the next tag (never 0) and queues an OPEN record with
+ * the tag and the receiver's port to the receiver's peer. */
+extern "C" void QueueOpenChannelRecord(MpSRMgr *manager, MpRecvHandle *receiver) {
+  MpRecord record;
+  ClearChannelRecord(manager, &record);
+  record.kind = MP_RECORD_OPEN;
+  record.aid = receiver->aid;
+  if (!manager->nextTag)
+    manager->nextTag = 1;
+  MP_RECORD_TAG(&record) = manager->nextTag;
+  record.u.bytes[4] = receiver->port;   /* the byte at 0x08 */
+  SetRecordBlockField30(receiver, manager->nextTag);
+  if (manager->nextTag == ~0u)
+    manager->nextTag = 1;
   else
-    ++s->nextTag;
-  EnqueueChannelRecord(s, &packet);
+    ++manager->nextTag;
+  EnqueueChannelRecord(manager, &record);
 }

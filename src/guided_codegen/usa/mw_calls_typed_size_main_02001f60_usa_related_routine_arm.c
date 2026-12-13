@@ -1,58 +1,73 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DestructResourceObject main_02001f60_usa_related_routine
+#define DestructSceneManager main_02001f60_usa_related_routine
 #define OperatorDelete_02002878 target_02002878
 /* NAMES END */
+#include "wwdiy/system.h"
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-typedef int bool;
-typedef unsigned char undefined;
-typedef unsigned int undefined4;
 typedef int code();
-extern u8 target_020bfdd0[];
+/* The vtable slots used here: 1 is the deleting destructor of a scene; of
+ * the factory, 1 is "a scene of this mode left" and 3 "came back". */
+struct SceneObject {
+  code **vtable;
+  unsigned char pad4[0x14 - 4];
+  int mode;                        /* 0x14 */
+};
+struct SceneFactory {
+  code **vtable;
+};
+#define SCENE_DELETE 1
+#define FACTORY_LEFT 1
+#define FACTORY_RESUMED 3
+extern u8 target_020bfdd0[];       /* the scene manager's vtable */
 extern void OperatorDelete_02002878();
 
-undefined *DestructResourceObject(undefined *arg0)
+/* The scene manager's destructor: deletes the active scene and tells the
+ * factory it left, then, from the top of the stack down, tells the factory
+ * each suspended mode came back, deletes its scene if it was kept, and
+ * tells the factory it left; finally deletes the factory. The repeated null
+ * tests are kept from the matched source. */
+SceneManager *DestructSceneManager(SceneManager *manager)
 {
-  int *piVar1;
-  int iVar2;
-  *((undefined4 *) arg0) = (u32) target_020bfdd0;
-  piVar1 = *((int **) (arg0 + 0x24));
-  if (piVar1 != ((int *) 0x0))
+  struct SceneObject *active;
+  int mode;
+  manager->task.vtable = target_020bfdd0;
+  active = manager->active;
+  if (active != 0)
   {
-    iVar2 = piVar1[5];
-    if (piVar1 != ((int *) 0x0))
+    mode = active->mode;
+    if (active != 0)
     {
-      if (piVar1 != ((int *) 0x0))
+      if (active != 0)
       {
-        (*(*((code **) ((*piVar1) + 4))))(piVar1);
+        active->vtable[SCENE_DELETE](active);
       }
-      *((undefined4 *) (arg0 + 0x24)) = 0;
+      manager->active = 0;
     }
-    (*(*((code **) ((*(*((int **) (arg0 + 0x28)))) + 4))))(*((int **) (arg0 + 0x28)), iVar2);
+    manager->factory->vtable[FACTORY_LEFT](manager->factory, mode);
   }
-  *((int *) (arg0 + 0x6c)) = (*((int *) (arg0 + 0x6c))) + (-1);
-  while (((-1) + 1) <= (*((int *) (arg0 + 0x6c))))
+  manager->depth = manager->depth - 1;
+  while (0 <= manager->depth)
   {
-    (*(*((code **) ((*(*((int **) (arg0 + 0x28)))) + 0xc))))(*((int **) (arg0 + 0x28)), *((undefined4 *) ((arg0 + ((*((int *) (arg0 + 0x6c))) * 4)) + 0x4c)));
-    if ((*((int **) ((arg0 + ((*((int *) (arg0 + 0x6c))) * 4)) + 0x2c))) != ((int *) 0x0))
+    manager->factory->vtable[FACTORY_RESUMED](manager->factory, manager->modes[manager->depth]);
+    if (manager->suspended[manager->depth] != 0)
     {
-      if ((*((int **) ((arg0 + ((*((int *) (arg0 + 0x6c))) * 4)) + 0x2c))) != 0)
+      if (manager->suspended[manager->depth] != 0)
       {
-        (*(*((code **) ((*(*((int **) ((arg0 + ((*((int *) (arg0 + 0x6c))) * 4)) + 0x2c)))) + 4))))(*((int **) ((arg0 + ((*((int *) (arg0 + 0x6c))) * 4)) + 0x2c)));
+        manager->suspended[manager->depth]->vtable[SCENE_DELETE](manager->suspended[manager->depth]);
       }
-      *((undefined4 *) ((arg0 + ((*((int *) (arg0 + 0x6c))) * 4)) + 0x2c)) = 0;
+      manager->suspended[manager->depth] = 0;
     }
-    (*(*((code **) ((*(*((int **) (arg0 + 0x28)))) + 4))))(*((int **) (arg0 + 0x28)), *((undefined4 *) ((arg0 + ((*((int *) (arg0 + 0x6c))) * 4)) + 0x4c)));
-    *((int *) (arg0 + 0x6c)) = (*((int *) (arg0 + 0x6c))) + (-1);
+    manager->factory->vtable[FACTORY_LEFT](manager->factory, manager->modes[manager->depth]);
+    manager->depth = manager->depth - 1;
   }
 
-  if ((*((undefined **) (arg0 + 0x28))) != ((undefined *) 0x0))
+  if (manager->factory != 0)
   {
-    OperatorDelete_02002878(*((undefined **) (arg0 + 0x28)));
-    *((undefined4 *) (arg0 + 0x28)) = 0;
+    OperatorDelete_02002878(manager->factory);
+    manager->factory = 0;
   }
-
-  return arg0;
+  return manager;
 }

@@ -2,7 +2,7 @@
 #define OpenMakerNameEntry ov008_021e1a78_usa_OpenTextEditorMode
 #define SetControlVisibility target_0200ea20
 #define CloseControlIfOpen target_0200e4a4
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define gNoCallback target_020bfc00
 #define gMessageBank target_021a2760
 #define gSaveManagerHigh target_021cad24
@@ -25,7 +25,7 @@ extern u8 gMessageBank[];
 extern u8 gSaveManagerHigh[];
 int GetMessageString(u8 *, int);
 void LoadMakerNameEntryBackgrounds(MakerMatic *), SetControlVisibility(void *, int),
-    CloseControlIfOpen(void *), SetAnimationActive(void *, int), ResetKeyboardResult(Keyboard *),
+    CloseControlIfOpen(void *), SetMotionReverse(void *, int), ResetKeyboardResult(Keyboard *),
     SetKeyboardPage(Keyboard *, int), SetKeyboardTypedText(Keyboard *, u8 *),
     ShowKeyboardRandomButton(Keyboard *, int), PickRandomMessageFromBank29(), PickRandomMessageFromBank30(),
     PickRandomComicTitle(), DrawEditorPromptBackground(MakerMatic *, CanvasSurface *, int);
@@ -70,11 +70,11 @@ extern "C" void OpenMakerNameEntry(MakerMatic *scene) {
   onCancel.adjust -= SCENE_CALLBACK_ADJUST;
   scene->keyboard.onCancel = onCancel;
   CloseControlIfOpen(&scene->keyboard.okButton);
-  SetAnimationActive(&scene->keyboard.okButton, 1);
+  SetMotionReverse(&scene->keyboard.okButton, 1);
   CloseControlIfOpen(&scene->keyboard.cancelButton);
-  SetAnimationActive(&scene->keyboard.cancelButton, 1);
+  SetMotionReverse(&scene->keyboard.cancelButton, 1);
   CloseControlIfOpen(&scene->keyboard.randomButton);
-  SetAnimationActive(&scene->keyboard.randomButton, 1);
+  SetMotionReverse(&scene->keyboard.randomButton, 1);
   switch (gMakerMaticKind) {
   case MAKERMATIC_KIND_GAME:
     *(void (**)())&scene->keyboard.randomText = PickRandomMessageFromBank29;

@@ -2,7 +2,7 @@
 #define OpenNewAnimationNameEditor ov017_021fc054_usa_OpenObjectNameEditor
 #define SetScrollValueBottom_021fb984 target_021fb984
 #define CloseControlIfOpen target_0200e4a4
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define gGraphicsObjectExisted target_021a2c68
 #define gGraphicsMenuObject target_021a2c64
 #define gGraphicsMenuAnimation target_021a2ba0
@@ -27,7 +27,7 @@ extern MemberCallbackRecord target_02205524[]; /* the object screen's callback t
 /* Returns the name of animation (object, animation). */
 u8 *GetObjectArtName(u8 *, int, int);
 void ResetKeyboardResult(GraphicsTextEditor *), SetScrollValueBottom_021fb984(GraphicsTextEditor *, int),
-    CloseControlIfOpen(GraphicsWidget *), SetAnimationActive(GraphicsWidget *, int),
+    CloseControlIfOpen(GraphicsWidget *), SetMotionReverse(GraphicsWidget *, int),
     EnableButtonAndRefresh(GraphicsWidget *), SetKeyboardTypedText(GraphicsTextEditor *, u8 *),
     ShowGraphicsFrameEditorPanel_021fd698(GraphicsObjectMenu *, int);
 }
@@ -48,9 +48,9 @@ extern "C" void OpenNewAnimationNameEditor(GraphicsObjectMenu *menu) {
   if (gGraphicsObjectExisted == 1) {
     SetScrollValueBottom_021fb984(&menu->nameEditor, 2);
     CloseControlIfOpen(&menu->nameEditor.buttons[0]);
-    SetAnimationActive(&menu->nameEditor.buttons[0], 1);
+    SetMotionReverse(&menu->nameEditor.buttons[0], 1);
     CloseControlIfOpen(&menu->nameEditor.buttons[1]);
-    SetAnimationActive(&menu->nameEditor.buttons[1], 1);
+    SetMotionReverse(&menu->nameEditor.buttons[1], 1);
   } else {
     SetScrollValueBottom_021fb984(&menu->nameEditor, 4);
     EnableButtonAndRefresh(&menu->nameEditor.buttons[1]);

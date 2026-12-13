@@ -4,7 +4,7 @@
 #define GetJobPartShape target_021e19c0
 #define PlaySoundEffect target_02005ba4
 #define SetSpriteAnimationIndex target_0200aa2c
-#define SetAnimationCallback target_0200ee5c
+#define PlayMotionWithCallback target_0200ee5c
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define DrawJobPartPreview target_021e1088
 #define UpdateJobDeleteButton target_021e1954
@@ -23,7 +23,7 @@ extern s32 gJobSelectedPart;
 u32 GetJobPartShape();
 void PlaySoundEffect();
 void SetSpriteAnimationIndex();
-void SetAnimationCallback();
+void PlayMotionWithCallback();
 void MoveWidgetToAbsolutePositionAlt();
 void DrawJobPartPreview();
 void UpdateJobDeleteButton();
@@ -47,7 +47,7 @@ void SelectJobPart(JobEditor *editor, SceneSprite *button) {
         DrawJobPartPreview(editor);
         drawLabel = gJobEditorCallbacks[JOB_CB_DRAW_PART_LABEL];
         drawLabel.word[1] -= SCENE_CALLBACK_ADJUST;
-        SetAnimationCallback(&editor->labelPanel, 0, drawLabel);
+        PlayMotionWithCallback(&editor->labelPanel, 0, drawLabel);
         UpdateJobDeleteButton(editor);
         PlaySoundEffect(editor->sound, JOB_SOUND_SELECT_PART);
     }

@@ -10,7 +10,7 @@
 #define BuildRotatedStampImage target_021f0180
 #define SetEntryAnimation target_02011960
 #define PlaySoundEffect target_02005ba4
-#define SelectNodeEntry target_02011cc8
+#define SelectRadioButton target_02011cc8
 #define LoadStampSheetAndRenderIcons target_021f2358
 #define ReleaseImageBuffer target_01ff8364
 #define LoadCanvasCharFile target_01ff863c
@@ -30,7 +30,7 @@ extern "C" {
 extern u8 gMessageBank[], target_022052c4[]; /* target_022052c4: passed to LoadTwoResources */
 extern u8 *target_02202c6c[][5];  /* stamp sheet file per category; row 1 for record slots */
 u8 *GetMessageString(u8 *, int);
-void SetGraphicsEditorPalette(GraphicsEditor *, u8 *), SelectNodeEntry(GraphicsButtonGroup *, int),
+void SetGraphicsEditorPalette(GraphicsEditor *, u8 *), SelectRadioButton(GraphicsButtonGroup *, int),
     LoadStampSheetAndRenderIcons(GraphicsEditor *), LoadTwoResources(u8 *), ReleaseImageBuffer(GraphicsSurface *),
     LoadCanvasCharFile(GraphicsSurface *, u8 *, int, int), ResetEditorIdleTimer(GraphicsEditor *);
 void PlaceStampMark(GraphicsEditor *);
@@ -58,7 +58,7 @@ extern "C" void SelectGraphicsStampCategory(GraphicsEditor *editor) {
   editor->stampItem = 0;
   editor->stampItemPage = 0;
   editor->stampPage = 0;
-  SelectNodeEntry(&editor->pageItemGroup, editor->stampItem);
+  SelectRadioButton(&editor->pageItemGroup, editor->stampItem);
   PlaceStampMark(editor);
   int lastCategory = 0;
   if (!editor->subEdit) {

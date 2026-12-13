@@ -8,7 +8,7 @@
 #define IsMicrogameCountdown2Due target_01ffddbc
 #define IsMicrogameCountdown1Due target_01ffde14
 #define IsMicrogameTimeUp target_01ffd2b8
-#define SetWidgetSpritePriority target_0200a90c
+#define UpdateSpriteImageMatrix target_0200a90c
 #define UpdateMicrogameInputAndSimulation target_01ffae8c
 #define SetPlayMusicTempo target_021e41c4
 /* NAMES END */
@@ -17,7 +17,7 @@ extern "C" {
 int IsMicrogameCountdown3Due(MicrogameRuntime *), IsMicrogameCountdown2Due(MicrogameRuntime *),
     IsMicrogameCountdown1Due(MicrogameRuntime *), IsMicrogameTimeUp(MicrogameRuntime *);
 void SetControlVisibility(void *, int), SetSpriteAnimationIndex(void *, int),
-    PlaySoundEffect(void *, int), SetWidgetSpritePriority(void *),
+    PlaySoundEffect(void *, int), UpdateSpriteImageMatrix(void *),
     UpdateMicrogameInputAndSimulation(MicrogameRuntime *), PlaySoundIfEnabled(void *, int),
     SetPlayMusicTempo(MicrogamePlay *);
 }
@@ -81,7 +81,7 @@ extern "C" void StepPlayMicrogame(MicrogamePlayScene *scene) {
         play->countdown.scaleX = PLAY_TICK;
         play->countdown.scaleY = PLAY_TICK;
       }
-      SetWidgetSpritePriority(play->countdown.image);
+      UpdateSpriteImageMatrix(play->countdown.image);
     }
   }
   UpdateMicrogameInputAndSimulation(&play->runtime);

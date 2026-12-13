@@ -1,33 +1,31 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CancelChannelPendingState main_0201dc84_usa_ghidra_stack
-#define QueueChannelTransition target_0201e300
-#define MemCopyWrapper target_0201856c
+#define ClearMpError main_0201dc84_usa_ghidra_stack
+#define QueueMpStates target_0201e300
+#define MpAssertFailed target_0201856c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
+#include "wwdiy/multiplayer.h"
 
-typedef int bool;
-typedef unsigned char undefined;
-typedef unsigned int undefined4;
-extern s32 QueueChannelTransition();
-extern void MemCopyWrapper();
+extern int QueueMpStates();
+extern void MpAssertFailed();
 
-int CancelChannelPendingState(undefined *arg0,int arg1)
+/* Clears the session's error, unless it is MP_ERROR_FATAL (returns 0
+ * then). The session must be IDLE (assertion); with `shutDown` set the
+ * session is then sent on to MP_STATE_NONE. */
+int ClearMpError(MpMgr *session,int shutDown)
 
 {
-  if (*(int *)(arg0 + 0x23cc) == 1) {
+  if (session->error == MP_ERROR_FATAL) {
     return 0;
   }
-  if (*(int *)(arg0 + 0x23cc) != 0) {
-    if (*(int *)(arg0 + 0x2378) != 3) {
-      MemCopyWrapper(0x15ec);
+  if (session->error != MP_ERROR_NONE) {
+    if (session->state != MP_STATE_IDLE) {
+      MpAssertFailed(0x15ec);
     }
-    *(undefined4 *)(arg0 + 0x23cc) = 0;
-    if (arg1 != 0) {
-      QueueChannelTransition(arg0,0);
+    session->error = MP_ERROR_NONE;
+    if (shutDown != 0) {
+      QueueMpStates(session,MP_STATE_NONE);
     }
   }
   return 1;
 }
-

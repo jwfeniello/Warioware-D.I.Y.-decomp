@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenAnimationNameEditor ov017_021fb87c_usa_RestoreGraphicsSelectionPanel
 #define CloseControlIfOpen target_0200e4a4
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define gSaveManagerHigh target_021cad24
 #define gGraphicsSelectorObject target_021a2ba4
 #define SetKeyboardPage target_0203b2b8
@@ -21,7 +21,7 @@ extern int gGraphicsSelectorObject; /* object of the animation selector */
 extern MemberCallbackRecord target_02205524[]; /* the object screen's callback table */
 void SetKeyboardPage(GraphicsTextEditor *, int), ResetKeyboardResult(GraphicsTextEditor *),
     SetKeyboardText(GraphicsTextEditor *, u8 *), CloseControlIfOpen(GraphicsWidget *),
-    SetAnimationActive(GraphicsWidget *, int), SetScrollValueBottom_021fb984(GraphicsTextEditor *, int),
+    SetMotionReverse(GraphicsWidget *, int), SetScrollValueBottom_021fb984(GraphicsTextEditor *, int),
     ShowGraphicsFrameEditorPanel_021fd698(GraphicsObjectMenu *, int);
 u8 *GetObjectArtName(u8 *, int, int); /* the name of an animation */
 }
@@ -42,8 +42,8 @@ extern "C" void OpenAnimationNameEditor(GraphicsObjectMenu *menu) {
   SetScrollValueBottom_021fb984(&menu->nameEditor, 2);
   CloseControlIfOpen(&menu->nameEditor.buttons[0]);
   CloseControlIfOpen(&menu->nameEditor.buttons[1]);
-  SetAnimationActive(&menu->nameEditor.buttons[0], 1);
-  SetAnimationActive(&menu->nameEditor.buttons[1], 1);
+  SetMotionReverse(&menu->nameEditor.buttons[0], 1);
+  SetMotionReverse(&menu->nameEditor.buttons[1], 1);
   SetKeyboardText(&menu->nameEditor,
                   GetObjectArtName(gSaveManagerHigh.game, gGraphicsSelectorObject,
                                   menu->animation));

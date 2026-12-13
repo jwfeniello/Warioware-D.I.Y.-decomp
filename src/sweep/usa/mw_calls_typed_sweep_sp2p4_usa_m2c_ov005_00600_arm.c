@@ -2,7 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowTransferErrorIndicator ov005_021fb020_usa_m2c_sweep_sp2p4_byte
 #define PlaySoundEffectAlt target_02005bb0
-#define SetWidgetSpritePriority target_0200a90c
+#define UpdateSpriteImageMatrix target_0200a90c
 #define SetSpriteAnimationIndex target_0200aa2c
 /* NAMES END */
 typedef unsigned int u32;
@@ -11,7 +11,7 @@ typedef signed char s8;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
  PlaySoundEffectAlt();
- SetWidgetSpritePriority();
+ UpdateSpriteImageMatrix();
  SetSpriteAnimationIndex();
 
 void ShowTransferErrorIndicator(void *arg0) {
@@ -25,7 +25,7 @@ void ShowTransferErrorIndicator(void *arg0) {
     if (((u32) (M2C_FIELD(temp_r4, u8 *, 0x20) << 0x1C) >> 0x1F) != 0) {
         M2C_FIELD(temp_r4, u8 *, 0xDF) = (u8) ((M2C_FIELD(temp_r4, u8 *, 0xDF) & ~1) | 1);
         SetSpriteAnimationIndex(((void *)temp_r4) + 0xC8, 0x3F);
-        SetWidgetSpritePriority(((void *)temp_r4) + 0xC8);
+        UpdateSpriteImageMatrix(((void *)temp_r4) + 0xC8);
     }
     PlaySoundEffectAlt(((void *)arg0) + 0x4BB88, 0xF);
 }

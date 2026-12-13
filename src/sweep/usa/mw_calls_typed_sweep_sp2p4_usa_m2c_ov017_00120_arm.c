@@ -22,12 +22,12 @@
 #define StepInsetBrushEllipse target_0201463c
 #define StepFilledPatternEllipse target_02014a8c
 #define FloodFillStep target_02014eb4
-#define ResizeCanvasBuffer target_02015528
-#define FreeCanvasToolBuffer target_02015e9c
+#define StepCanvasSpinEffect target_02015528
+#define StepCanvasScatterEffect target_02015e9c
 #define UpdateBurstParticleTool target_020163fc
 #define DrawEditorGlyphWithSprite target_021f1524
 #define gGraphicsEditFrame target_021a2c88
-#define StampCanvasBrushLine target_02013704
+#define StepCanvasBrushLine target_02013704
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -43,7 +43,7 @@ extern s32 gGraphicsEditFrame; /* frame being edited */
 
 /* The ITCM canvas tool steps: each draws one step into the canvas and
  * returns nonzero when the operation is complete. */
-s32 StampCanvasBrushLine(GraphicsCanvas *);
+s32 StepCanvasBrushLine(GraphicsCanvas *);
 s32 StepCanvasBrushOutline(GraphicsCanvas *);
 s32 StepCanvasPatternLineRow(GraphicsCanvas *);
 s32 StepCanvasLineFillRow(GraphicsCanvas *);
@@ -51,8 +51,8 @@ s32 StepBrushEllipse(GraphicsCanvas *);
 s32 StepInsetBrushEllipse(GraphicsCanvas *);
 s32 StepFilledPatternEllipse(GraphicsCanvas *);
 s32 FloodFillStep(GraphicsCanvas *);
-s32 ResizeCanvasBuffer(GraphicsCanvas *);
-s32 FreeCanvasToolBuffer(GraphicsCanvas *);
+s32 StepCanvasSpinEffect(GraphicsCanvas *);
+s32 StepCanvasScatterEffect(GraphicsCanvas *);
 s32 UpdateBurstParticleTool(GraphicsCanvas *);
 
 /* The canvas being drawn on: canvas[frame][canvasBuffer]. */
@@ -63,7 +63,7 @@ s32 UpdateBurstParticleTool(GraphicsCanvas *);
  * applied, the step is finished and toolStep is cleared. */
 
 void ApplyCanvasToolStep_BrushLine(GraphicsEditor *editor) {
-    if (StampCanvasBrushLine(CURRENT_CANVAS(editor)) == 0) {
+    if (StepCanvasBrushLine(CURRENT_CANVAS(editor)) == 0) {
         return;
     }
     ApplyGraphicsSelection(editor);
@@ -141,9 +141,9 @@ void ApplyCanvasFloodFillStep(GraphicsEditor *editor) {
     editor->toolStep = 0;
 }
 
-/* Tool step with ResizeCanvasBuffer. */
+/* Tool step with StepCanvasSpinEffect. */
 void ApplyCanvasToolStep_ResizeBuffer(GraphicsEditor *editor) {
-    if (ResizeCanvasBuffer(CURRENT_CANVAS(editor)) == 0) {
+    if (StepCanvasSpinEffect(CURRENT_CANVAS(editor)) == 0) {
         return;
     }
     ApplyGraphicsSelection(editor);
@@ -151,9 +151,9 @@ void ApplyCanvasToolStep_ResizeBuffer(GraphicsEditor *editor) {
     editor->toolStep = 0;
 }
 
-/* Tool step with FreeCanvasToolBuffer. */
+/* Tool step with StepCanvasScatterEffect. */
 void ApplyCanvasToolStep_FreeBuffer(GraphicsEditor *editor) {
-    if (FreeCanvasToolBuffer(CURRENT_CANVAS(editor)) == 0) {
+    if (StepCanvasScatterEffect(CURRENT_CANVAS(editor)) == 0) {
         return;
     }
     ApplyGraphicsSelection(editor);

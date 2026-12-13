@@ -1,11 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateIntroSequence_021e9838 ov025_021e9838_usa_UpdateIntroSequence
-#define StartWidgetMotionDefault target_0200d75c
+#define PushShownMotionKeyframe target_0200d75c
 #define SetControlVisibility target_0200ea20
 #define gScreens target_020c94f4
 #define LoadTileResourceAt target_02008fac
 #define CopyTilemapRectangle target_0200906c
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define gMainBg1 target_021a0ae4
 #define gSubBg1 target_021a0b34
 #define LoadPaletteFromBuffer target_02007b0c
@@ -16,7 +16,7 @@
 #define LoadSceneBackgroundCharData target_02008a28
 #define PushAnimationKeyframe target_0200d7bc
 #define _s32_div_f target_020b3f68
-#define SetWidgetSpritePriority target_0200a90c
+#define UpdateSpriteImageMatrix target_0200a90c
 #define PlaySoundIfEnabled target_02005b84
 #define PlaySoundEffect target_02005ba4
 #define StartInterpolationReversed target_0200c558
@@ -39,13 +39,13 @@ void LoadPaletteFromBuffer(u8 *slot, u8 *data, int flag);
 void LoadTileResourceAt(u8 *a, int b, u8 *c);
 void LoadSceneBackgroundCharData(int id, u8 *data, int a, int b);
 void CopyTilemapRectangle(u8 *a, int b, int c, int d, int e, u8 *f, int g, int h);
-void UpdateAnimationTimer(u8 *p);
-void StartWidgetMotionDefault(u8 *p, int a, int b, int c, int d, int e);
+void ClearMotion(u8 *p);
+void PushShownMotionKeyframe(u8 *p, int a, int b, int c, int d, int e);
 void PushAnimationKeyframe(u8 *p, int a, int b, int c, int d, int e, int f, int g);
 int _s32_div_f(int id, u8 *table);
 void SetControlVisibility(u8 *sprite, int visible);
 void SetSpriteAnimationIndex(u8 *anim, int id);
-void SetWidgetSpritePriority(u8 *anim);
+void UpdateSpriteImageMatrix(u8 *anim);
 void PlaySoundIfEnabled(u8 *p, int v);
 void PlaySoundEffect(u8 *p, int v);
 int StartInterpolationReversed(int t, int t0, int t1, int v0, int v1);
@@ -73,38 +73,38 @@ extern "C" int UpdateIntroSequence_021e9838(u8 *self, int time)
         line = self + 0x42ef0;
         S16(self, 0x42ee0) = 0;
         S16(self, 0x42ee2) = 0;
-        UpdateAnimationTimer(line);
-        StartWidgetMotionDefault(line, TEXT(0x3840), -1, -32, -32, 0);
-        StartWidgetMotionDefault(line, TEXT(0x4dd0), 1, -22, 0x7f, 1);
-        StartWidgetMotionDefault(line, TEXT(0x6018), 1, 0x70, 0x7f, 1);
+        ClearMotion(line);
+        PushShownMotionKeyframe(line, TEXT(0x3840), -1, -32, -32, 0);
+        PushShownMotionKeyframe(line, TEXT(0x4dd0), 1, -22, 0x7f, 1);
+        PushShownMotionKeyframe(line, TEXT(0x6018), 1, 0x70, 0x7f, 1);
         PushAnimationKeyframe(line, TEXT(0x6090), 2, 0x6e, 0x7d, 4, 1, 0x117);
-        StartWidgetMotionDefault(line, TEXT(0x6720), 2, 0x73, 0x45, 4);
-        StartWidgetMotionDefault(line, TEXT(0x6978), 2, 0x73, 0x45, 2);
-        StartWidgetMotionDefault(line, TEXT(0x6e28), 2, 0x78, 0x7d, 2);
-        StartWidgetMotionDefault(line, TEXT(0x6ea0), 4, 0x78, 0x7d, 2);
-        StartWidgetMotionDefault(line, TEXT(0x7788), 4, 0x78, 0x7d, 2);
-        StartWidgetMotionDefault(line, TEXT(0x7800), 5, 0x78, 0x7d, 2);
+        PushShownMotionKeyframe(line, TEXT(0x6720), 2, 0x73, 0x45, 4);
+        PushShownMotionKeyframe(line, TEXT(0x6978), 2, 0x73, 0x45, 2);
+        PushShownMotionKeyframe(line, TEXT(0x6e28), 2, 0x78, 0x7d, 2);
+        PushShownMotionKeyframe(line, TEXT(0x6ea0), 4, 0x78, 0x7d, 2);
+        PushShownMotionKeyframe(line, TEXT(0x7788), 4, 0x78, 0x7d, 2);
+        PushShownMotionKeyframe(line, TEXT(0x7800), 5, 0x78, 0x7d, 2);
         self[0x42ef8] &= ~2;
         SetControlVisibility(self + 0x42ecc, 1);
 
         line = self + 0x434b0;
         S16(self, 0x434a0) = 0;
         S16(self, 0x434a2) = 0;
-        UpdateAnimationTimer(line);
-        StartWidgetMotionDefault(line, TEXT(0x3840), 0, -22, 0x7d, 4);
-        StartWidgetMotionDefault(line, TEXT(0x4650), 0, 0x78, 0x7d, 0);
-        StartWidgetMotionDefault(line, TEXT(0x6ea0), -1, -32, -32, 0);
+        ClearMotion(line);
+        PushShownMotionKeyframe(line, TEXT(0x3840), 0, -22, 0x7d, 4);
+        PushShownMotionKeyframe(line, TEXT(0x4650), 0, 0x78, 0x7d, 0);
+        PushShownMotionKeyframe(line, TEXT(0x6ea0), -1, -32, -32, 0);
         self[0x434b8] &= ~2;
         SetControlVisibility(self + 0x4348c, 1);
 
-        UpdateAnimationTimer(self + 0x43900);
+        ClearMotion(self + 0x43900);
         SetSpriteAnimationIndex(self + 0x439a4, 0x11);
-        SetWidgetSpritePriority(self + 0x439a4);
+        UpdateSpriteImageMatrix(self + 0x439a4);
         S16(self, 0x438f0) = 0x80;
         S16(self, 0x438f2) = 0x3c;
         SetControlVisibility(self + 0x438dc, 0);
 
-        UpdateAnimationTimer(self + 0x43d50);
+        ClearMotion(self + 0x43d50);
         SetSpriteAnimationIndex(self + 0x43df4, 0x15);
         S16(self, 0x43d40) = 0x200;
         S16(self, 0x43d42) = 0x63;

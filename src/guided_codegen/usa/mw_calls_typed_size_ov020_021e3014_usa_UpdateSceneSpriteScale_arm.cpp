@@ -1,12 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ZoomCommandText ov020_021e3014_usa_UpdateSceneSpriteScale
 #define SetControlVisibility target_0200ea20
-#define SetWidgetSpritePriority target_0200a90c
+#define UpdateSpriteImageMatrix target_0200a90c
 #define LinearInterpolate target_0200c4b8
 /* NAMES END */
 #include "wwdiy/microgame_play.h"
 extern "C" {
-void SetControlVisibility(PlayWidget *, int), SetWidgetSpritePriority(unsigned char *);
+void SetControlVisibility(PlayWidget *, int), UpdateSpriteImageMatrix(unsigned char *);
 int LinearInterpolate(int, int, int, int, int);
 }
 
@@ -32,11 +32,11 @@ extern "C" void ZoomCommandText(MicrogamePlay *play) {
     SetControlVisibility(&play->commandText, 1);
     play->commandText.scaleX = play->runtime.flipX ? -scale : scale;
     play->commandText.scaleY = play->runtime.flipY ? -scale : scale;
-    SetWidgetSpritePriority(play->commandText.image);
+    UpdateSpriteImageMatrix(play->commandText.image);
   } else {
     int scale = PLAY_SPRITE_FULL_SCALE;
     play->commandText.scaleX = play->runtime.flipX ? -scale : scale;
     play->commandText.scaleY = play->runtime.flipY ? -scale : scale;
-    SetWidgetSpritePriority(play->commandText.image);
+    UpdateSpriteImageMatrix(play->commandText.image);
   }
 }

@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define GetSpriteFrameWidth main_0200ab8c_usa_m2c_stackargs_sweep_sp2p4_frame_40c
+#define GetSpriteImageOamX main_0200ab8c_usa_m2c_stackargs_sweep_sp2p4_frame_40c
 #define NNS_G2dMakeCellToOams target_02089b5c
 #define GetSpriteFrameEntry target_020883f8
 /* NAMES END */
@@ -14,7 +14,7 @@ typedef unsigned char u8;
 s32 NNS_G2dMakeCellToOams(s32 *, s32, s32, s32 *, s32 *, s32, u32);
 void * GetSpriteFrameEntry(void *, u32);
 
-u32 GetSpriteFrameWidth(void *arg0) {
+u32 GetSpriteImageOamX(void *arg0) {
     struct {
         s32 spC;
         u8 pad_10[1020];

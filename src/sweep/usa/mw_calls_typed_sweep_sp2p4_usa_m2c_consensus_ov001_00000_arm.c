@@ -3,7 +3,7 @@
 #define DestructMainMenuScene ov001_021de6d8_usa_m2c_consensus_sweep_sp2p4_byte
 #define DeleteMainMenuScene ov001_021de844_usa_m2c_consensus_sweep_sp2p4_byte
 #define DestroyArray target_020b6020
-#define DestructWidgetList_02012908 target_02012908
+#define DestructDisplayContainer target_02012908
 #define DestructWidget_02012898 target_02012898
 #define DestroySoundHandle target_02005b70
 #define DestructTilemap target_02008c44
@@ -19,7 +19,7 @@
 /* The declarations are those of the matched code: with typed prototypes
  * the last call's arguments are loaded in a different order. */
 typedef int M2C_UNK;
-M2C_UNK ** DestructWidgetList_02012908(M2C_UNK **);
+M2C_UNK ** DestructDisplayContainer(M2C_UNK **);
 M2C_UNK ** DestructTextPanel(M2C_UNK **);
 /* The vtables: data_ov001_021e0aa8 (the scene), 021e0b08 (its control at
  * 0x38), 021e0b78 (the virtual base at 0x44A4); 021e0690 is the table the
@@ -49,13 +49,13 @@ void *DestructMainMenuScene(MainMenu *menu) {
     DestroySoundHandle(menu->fade.sound);
     DestroyMemberAt20(menu->fade.motion);
     DestroyArray(menu->sign, 1, sizeof(SceneSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908((M2C_UNK **)&menu->signList);
+    DestructDisplayContainer((M2C_UNK **)&menu->signList);
     DestroyArray(menu->sprites3B74, 2, sizeof(SceneSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908((M2C_UNK **)&menu->list3A9C);
+    DestructDisplayContainer((M2C_UNK **)&menu->list3A9C);
     DestroyArray(menu->sprites37BC, 2, sizeof(SceneSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908((M2C_UNK **)&menu->list36E4);
+    DestructDisplayContainer((M2C_UNK **)&menu->list36E4);
     DestroyArray(menu->buttons, MAIN_MENU_BUTTONS, sizeof(SceneSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908((M2C_UNK **)&menu->buttonList);
+    DestructDisplayContainer((M2C_UNK **)&menu->buttonList);
     DestroySoundHandle(menu->sounds[1]);
     DestroySoundHandle(menu->sounds[0]);
     DestructTilemap(&menu->windowTilemap);
@@ -76,13 +76,13 @@ void *DeleteMainMenuScene(MainMenu *menu) {
     DestroySoundHandle(menu->fade.sound);
     DestroyMemberAt20(menu->fade.motion);
     DestroyArray(menu->sign, 1, sizeof(SceneSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908((M2C_UNK **)&menu->signList);
+    DestructDisplayContainer((M2C_UNK **)&menu->signList);
     DestroyArray(menu->sprites3B74, 2, sizeof(SceneSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908((M2C_UNK **)&menu->list3A9C);
+    DestructDisplayContainer((M2C_UNK **)&menu->list3A9C);
     DestroyArray(menu->sprites37BC, 2, sizeof(SceneSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908((M2C_UNK **)&menu->list36E4);
+    DestructDisplayContainer((M2C_UNK **)&menu->list36E4);
     DestroyArray(menu->buttons, MAIN_MENU_BUTTONS, sizeof(SceneSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908((M2C_UNK **)&menu->buttonList);
+    DestructDisplayContainer((M2C_UNK **)&menu->buttonList);
     DestroySoundHandle(menu->sounds[1]);
     DestroySoundHandle(menu->sounds[0]);
     DestructTilemap(&menu->windowTilemap);

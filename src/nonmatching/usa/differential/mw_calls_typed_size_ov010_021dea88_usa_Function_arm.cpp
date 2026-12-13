@@ -2,7 +2,7 @@
 #define SetUpDiyData ov010_021dea88_usa_Function
 #define DisplayDecimalDigits target_021df950
 #define SetControlVisibility target_0200ea20
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define LoadScreenTilemap target_02009380
 #define AttachSpriteWidgetToVector target_020114b0
 #define gPalettes target_021a0a6c
@@ -16,7 +16,7 @@
 #define gMessageBank target_021a2760
 #define gDiyDataHandlers target_021e1920
 #define LoadTwoResources target_0200136c
-#define LoadSceneCharResource target_0200aff0
+#define LoadObjCharFile target_0200aff0
 #define IsMedalNew target_021dffe4
 #define SetSpriteAnimationIndex target_0200aa2c
 #define gBgLayers target_021a0ad0
@@ -35,7 +35,7 @@
 #define IsMedalRewarded target_021e0018
 #define ShowMedalDetails target_021dfa3c
 #define CommitSaveWithWorkerSync target_0202c25c
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define GetMessageString target_0200c3cc
 #define SizePromptToText target_020388fc
 #define ShowPromptSingleA target_02038514
@@ -93,14 +93,14 @@ void LoadTwoResources(void *);
 int GetSpriteShapeSizeIndex(int);
 void LoadSceneResourceDefault(void *, void *, int);
 void LoadCharacterGraphicsFile(int, void *, int, int);
-void LoadSceneCharResource(int, void *, int, int);
+void LoadObjCharFile(int, void *, int, int);
 void ResetBackgroundLayers(void *);
 void FillTilemapRange(void *, int);
 void LoadScreenTilemap(void *, void *, int, int);
 int LoadAndRegisterPaletteFile(void *, void *, int);
 int LoadAndRegisterTextureFile(void *, void *, int);
 void AttachSpriteWidgetToVector(void *, void *, void *, int, void *, int, int, int);
-void AttachChildToVector_02010eb0(void *, void *);
+void AddDisplayChild(void *, void *);
 void DisplayDecimalDigits(u8 *, u32, int, int);
 int UpdateUnlockFlags(void *);
 void SetControlVisibility(void *, int);
@@ -110,7 +110,7 @@ void SetSpriteAnimationIndex(void *, int);
 int IsMedalRewarded(u8 *, int);
 void ShowMedalDetails(u8 *);
 void CommitSaveWithWorkerSync(void *);
-void ShowControlWithParams(void *, int, int, int, int);
+void StartDisplayFade(void *, int, int, int, int);
 void *GetMessageString(void *, int);
 void SizePromptToText(u8 *, void *, void *, int, int, int, int, int);
 void ShowPromptSingleA(u8 *, V2, V2);
@@ -153,8 +153,8 @@ extern "C" void SetUpDiyData(u8 *self) {
   LoadCharacterGraphicsFile(0x14, target_021e7c08, 0, 1);
   LoadCharacterGraphicsFile(0x24, target_021e7c18, 0, 1);
   LoadCharacterGraphicsFile(0x25, target_021e7c28, 0, 1);
-  LoadSceneCharResource(0x10, target_021e7c38, 0, 1);
-  LoadSceneCharResource(0x20, target_021e7c38, 0, 1);
+  LoadObjCharFile(0x10, target_021e7c38, 0, 1);
+  LoadObjCharFile(0x20, target_021e7c38, 0, 1);
   ResetBackgroundLayers(a);
   for (i = 0; i < 8; i++)
     a[0x10 + i * 0x14] = 1;
@@ -183,13 +183,13 @@ extern "C" void SetUpDiyData(u8 *self) {
                   W(0x24d0), W(0x24d4), 0);
   AttachSpriteWidgetToVector(self + 0x24ec, self + 0x25c4, target_021e1d50, 2, BASE,
                   W(0x24d0), W(0x24d4), 0);
-  AttachChildToVector_02010eb0(self + 0x38, self + 0x28a4);
-  AttachChildToVector_02010eb0(self + 0x38, self + 0x58ec);
-  AttachChildToVector_02010eb0(self + 0x38, self + 0x6544);
-  AttachChildToVector_02010eb0(self + 0x38, self + 0x26d0c);
-  AttachChildToVector_02010eb0(self + 0x38, self + 0x24ec);
-  AttachChildToVector_02010eb0(self + 0x38, self + 0x19c);
-  AttachChildToVector_02010eb0(self + 0x38, self + 0x27234);
+  AddDisplayChild(self + 0x38, self + 0x28a4);
+  AddDisplayChild(self + 0x38, self + 0x58ec);
+  AddDisplayChild(self + 0x38, self + 0x6544);
+  AddDisplayChild(self + 0x38, self + 0x26d0c);
+  AddDisplayChild(self + 0x38, self + 0x24ec);
+  AddDisplayChild(self + 0x38, self + 0x19c);
+  AddDisplayChild(self + 0x38, self + 0x27234);
   *(u8 **)(self + 0x2728c) = BASE;
   B(0x27255) = (B(0x27255) & ~1) | 1;
 
@@ -266,7 +266,7 @@ extern "C" void SetUpDiyData(u8 *self) {
   ShowMedalDetails(self);
   if (gSaveManagerHigh[0xb08])
     CommitSaveWithWorkerSync(gSaveManager);
-  ShowControlWithParams(self + 0x27234, 1, 0x10, 1, 1);
+  StartDisplayFade(self + 0x27234, 1, 0x10, 1, 1);
   W(0x272e8) = gNoCallback.x;
   W(0x272ec) = gNoCallback.y;
   if (flag && !(D(0xb2c) & 0x800)) {

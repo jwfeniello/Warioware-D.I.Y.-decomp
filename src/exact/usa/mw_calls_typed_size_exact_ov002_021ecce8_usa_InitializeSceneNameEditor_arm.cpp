@@ -16,7 +16,7 @@
 #define SetKeyboardPage target_0203b2b8
 #define ResetKeyboardResult target_0203b330
 #define SetKeyboardText target_0203b350
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define SetWidgetListVisibility target_020116a4
 #define gNoCallback target_020bfc00
 /* NAMES END */
@@ -36,7 +36,7 @@ void PickRandomMessageFromBank54(), LoadTwoResources(u8 *),
     LoadKeyboard(u8 *, int, int, int, int), ShowKeyboardRandomButton(u8 *, int),
     SetSpriteAnimationIndex(u8 *, int), SetControlVisibility(u8 *, int),
     SetKeyboardPage(u8 *, int), ResetKeyboardResult(u8 *),
-    SetKeyboardText(u8 *, u8 *), ShowControlWithParams(u8 *, int, int, int, int);
+    SetKeyboardText(u8 *, u8 *), StartDisplayFade(u8 *, int, int, int, int);
 }
 
 /* The scene as its two bases: the scene control (SceneBase.control at
@@ -95,6 +95,6 @@ extern "C" void OpenNameKeyboard(u8 *s) {
   ResetKeyboardResult(KEYBOARD);
   SetKeyboardText(KEYBOARD, EDITED_NAME);
   *(void (**)())RANDOM_TEXT = PickRandomMessageFromBank54;
-  ShowControlWithParams(FADE, 1, 16, 1, 1);
+  StartDisplayFade(FADE, 1, 16, 1, 1);
   *(MemberCallbackRecord *)FADE_DONE = gNoCallback;
 }

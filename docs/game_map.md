@@ -90,10 +90,11 @@ matched to a known library source (see [libraries.md](libraries.md)).
 
 | Range | Library | Contents | Representative names |
 | --- | ---: | --- | --- |
-| `02000000`–`02008000` | 0% | Boot, BIOS calls, card and file loading, resource and sound setup, the vector and scene base classes. | `LoadFile` |
-| `02008000`–`02010000` | 0% | Widget and control system: positions, animations, sprites, tilemaps, text controls. | `GetSpriteTileNumber`, `SetControlVisibility`, `ConstructWidget_0200dc94` |
-| `02010000`–`02018000` | 0% | Widget tree (`UpdateWidgetChildren`), canvas drawing (brushes, lines, buffers). | |
-| `02018000`–`02028000` | 0% | Saved records and transfer state machines: channels, requests, events, workers. | |
+| `02000000`–`02008000` | 0% | Core engine: boot, the task base and update lists, the scene manager (stack of scene modes), the DMA queue, the display settings block, the game card's NAND save driver and the backup device, touch history, the sound system and its stream effects, palettes. See [engine.md](engine.md#how-a-frame-runs). | `main`, `UpdateSceneStack`, `ApplyDisplaySettings`, `WriteCardData`, `SetStreamEffect` |
+| `02008000`–`02010000` | 0% | Graphics layer (VRAM targets, tilemaps, sprite images, OAM, tagged text), message banks, the motion (keyframe animation) and its curves, `CDisplayObject` and its touch state machine. See [engine.md](engine.md#graphics-layer). | `UploadBgLayers`, `InitOamSystem`, `GetMessageString`, `AdvanceKeyframes`, `UpdateButton` |
+| `02010000`–`02018000` | 0% | Display object classes (`CDisplayObjectContainer`, `CSprite`, `CRadioButtonContainer`, `CDisplayObjectFade`, `CActiveMessage`), canvas drawing (`CBitmapData`: brushes, lines, shapes stepped per frame, clear effects, tile layers), the help text line, the microphone and pitch detector. See [engine.md](engine.md#display-objects). | `ProcessContainerTouch`, `StepBrushEllipse`, `DrawNextHelpTextCharacter`, `DetectPitch` |
+| `02018000`–`02020000` | 0% | Local wireless (DS to DS, used by the Center): the send/receive manager `CMpSRMgr` with its handles and records, the session `CMpMgr` and its WM state machine. See [engine.md](engine.md#local-wireless). | `HandleMpRecord`, `ProcessSendResults`, `UpdateMpSession` |
+| `02020000`–`02028000` | 0% | The WM callbacks of `CMpMgr`, the Nintendo Wi-Fi Connection worker (levels, login, download library), the lid, the scene factory and modes, `CGameApp` and the main loop. See [engine.md](engine.md#the-wi-fi-connection-worker). | `ExchangeTransferRequests`, `LoginStep`, `CreateScene`, `RunSceneLoop` |
 | `02028000`–`02038000` | 0% | Save data, record and object tables, microgame rules and the runtime, the music player (`PlayMicrogameMusicStep`, `02033c84`), prompt windows. | `DrawPromptWindowText` |
 | `02038000`–`02048000` | 0% | Shared menu code: prompt window helpers, the message bar and message window, the keyboard (`CKeyboard`), the shelf of creations (`CShelf`), the case view (`CCase`), the tutorial balloon, the mask and the tutorial script runner (`CEventProc`). See [menu_ui.md](menu_ui.md). | `ConstructKeyboard`, `ConstructShelf`, `StartMaskTransition` |
 | `02048000`–`02050000` | 9% | Script interpreter (commands, branches, variables) used by scenes. | |
@@ -127,6 +128,12 @@ field's offset at compile time, so a wrong size fails to build.
 | Microgame editor (ov019) | [microgame_editor.h](../include/wwdiy/microgame_editor.h), [rule_editor.h](../include/wwdiy/rule_editor.h) | [microgame_editor.md](microgame_editor.md) |
 | Microgame engine (ITCM, main, ov020) | [microgame_engine.h](../include/wwdiy/microgame_engine.h), [microgame.h](../include/wwdiy/microgame.h), [microgame_play.h](../include/wwdiy/microgame_play.h), [canvas.h](../include/wwdiy/canvas.h), [save.h](../include/wwdiy/save.h) | [microgame_engine.md](microgame_engine.md) |
 | Scene base class of every screen (main) | [scene.h](../include/wwdiy/scene.h) | [microgame_engine.md](microgame_engine.md#the-scene-base) |
+| Core engine: tasks, scene manager, DMA queue, display settings, save chip, touch, sound (main `02000000`-`02008000`) | [system.h](../include/wwdiy/system.h) | [engine.md](engine.md#tasks-and-the-scene-manager) |
+| Scene factory and modes, application object, lid, scene heap (main) | [scene_manager.h](../include/wwdiy/scene_manager.h) | [engine.md](engine.md#how-a-frame-runs) |
+| Graphics layer, message banks, motion (main `02008000`-`02010000`) | [widget.h](../include/wwdiy/widget.h) | [engine.md](engine.md#graphics-layer) |
+| Display object classes (main `0200c000`-`02013000`) | [display.h](../include/wwdiy/display.h) | [engine.md](engine.md#display-objects) |
+| Local wireless (main `02018000`-`02020120`) | [multiplayer.h](../include/wwdiy/multiplayer.h) | [engine.md](engine.md#local-wireless) |
+| Wi-Fi Connection worker (main `02020120`-`02026560`) | [transfer_worker.h](../include/wwdiy/transfer_worker.h) | [engine.md](engine.md#the-wi-fi-connection-worker) |
 | Shared menu code (main `02038000`-`02048000`) | [menu_ui.h](../include/wwdiy/menu_ui.h) | [menu_ui.md](menu_ui.md) |
 | Title screen (ov000) | [title_screen.h](../include/wwdiy/title_screen.h) | [game_menus.md](game_menus.md#title-screen-ov000) |
 | Main menu (ov001) | [main_menu.h](../include/wwdiy/main_menu.h) | [game_menus.md](game_menus.md#main-menu-ov001) |

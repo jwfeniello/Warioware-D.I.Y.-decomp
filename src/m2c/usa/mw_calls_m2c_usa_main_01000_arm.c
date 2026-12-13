@@ -12,7 +12,7 @@
 #define CheckWorkerReleased main_02022cec_usa_m2c
 #define IsStatusBit0Set main_02021e24_usa_m2c
 #define HasPendingNetworkFlags main_020222e8_usa_m2c
-#define MemClearWrapper target_02020b8c
+#define TransferAssertFailed target_02020b8c
 #define CompareSaveRecordEntries target_02024fd8
 #define QueueStateTransitionIfIdle target_02022ec4
 #define MemCopyAsm target_020956d8
@@ -21,11 +21,11 @@
 #define QueueStateTransition target_02023130
 #define ResetWorkerEntry target_02024eac
 #define GetNetworkStatusFlags target_020249b4
-#define FindOrInsertEntry target_02024bf8
-#define ApplyLookupResult target_02024d68
-#define SetUniqueEntry target_02024db4
+#define AddFriend target_02024bf8
+#define SetFriendFromKey target_02024d68
+#define SetFriendAt target_02024db4
 #define ClearTransferFlagsBoth target_02025094
-#define IsSessionModeReady target_02022e04
+#define IsAtTargetLevel target_02022e04
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -34,7 +34,7 @@ typedef signed char s8;
 typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
- MemClearWrapper();
+ TransferAssertFailed();
  ValidateAndQueueStateTransition();
  QueueStateTransitionIfIdle();
  QueueStateTransition();
@@ -42,12 +42,12 @@ typedef s32 M2C_UNK;
  CompareSaveRecordEntries();
  MemCopyAsm();
 s32 GetNetworkStatusFlags();
-s32 FindOrInsertEntry();
-s32 ApplyLookupResult();
-s32 SetUniqueEntry();
+s32 AddFriend();
+s32 SetFriendFromKey();
+s32 SetFriendAt();
 s32 ClearTransferFlagsBoth();
 s8 IsTransferIdleState();
-u8 IsSessionModeReady();
+u8 IsAtTargetLevel();
 
 u8 HasPendingConnectionWork(void *arg0) {
     if (M2C_FIELD(arg0, u8 *, 0x317C) != 0) {
@@ -75,16 +75,16 @@ s32 LookupAndFinalize(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
     s32 temp_r4;
 
     if (M2C_FIELD(arg0, u8 *, 1) == 0) {
-        MemClearWrapper(0x8A7);
+        TransferAssertFailed(0x8A7);
     }
-    temp_r4 = ApplyLookupResult(arg0, arg1, arg2, arg3);
+    temp_r4 = SetFriendFromKey(arg0, arg1, arg2, arg3);
     CompareSaveRecordEntries(arg0);
     return temp_r4;
 }
 
 void ProcessTransferStateUpdate(s32 *arg0, s32 arg1) {
     if (M2C_FIELD(arg0, u8 *, 1) == 0) {
-        MemClearWrapper(0x8C5);
+        TransferAssertFailed(0x8C5);
     }
     ResetWorkerEntry(arg0, arg1);
     CompareSaveRecordEntries(arg0);
@@ -94,7 +94,7 @@ void AdvanceNetworkStateMachine(s32 *arg0) {
     s32 temp_r0;
 
     if (M2C_FIELD(arg0, u8 *, 1) != 0) {
-        MemClearWrapper(0xC1C);
+        TransferAssertFailed(0xC1C);
     }
     temp_r0 = M2C_FIELD(arg0, s32 *, 0x14);
     switch (temp_r0) {
@@ -103,12 +103,12 @@ void AdvanceNetworkStateMachine(s32 *arg0) {
         return;
     case 1:
         if (M2C_FIELD(arg0, u8 *, 0) == 0) {
-            MemClearWrapper(0xC89);
+            TransferAssertFailed(0xC89);
         }
         QueueStateTransition(arg0, 2);
         return;
     default:
-        MemClearWrapper(0xC24);
+        TransferAssertFailed(0xC24);
         return;
     }
 }
@@ -117,9 +117,9 @@ s32 SetUniqueEntryAndFinalize(s32 *arg0, s32 *arg1, s32 arg2) {
     s32 temp_r4;
 
     if (M2C_FIELD(arg0, u8 *, 1) == 0) {
-        MemClearWrapper(0x8AF);
+        TransferAssertFailed(0x8AF);
     }
-    temp_r4 = SetUniqueEntry(arg0, arg1, arg2);
+    temp_r4 = SetFriendAt(arg0, arg1, arg2);
     CompareSaveRecordEntries(arg0);
     return temp_r4;
 }
@@ -128,9 +128,9 @@ s32 FindOrInsertSaveRecordEntry(s32 *arg0, s32 *arg1, s32 arg2, s32 arg3, u8 arg
     s32 temp_r4;
 
     if (M2C_FIELD(arg0, u8 *, 1) == 0) {
-        MemClearWrapper(0x87F);
+        TransferAssertFailed(0x87F);
     }
-    temp_r4 = FindOrInsertEntry(arg0, arg1, arg2, arg3, (s32) arg4);
+    temp_r4 = AddFriend(arg0, arg1, arg2, arg3, (s32) arg4);
     CompareSaveRecordEntries(arg0);
     return temp_r4;
 }
@@ -150,9 +150,9 @@ s32 CopyTransferHeader(void *arg0, s32 arg1) {
 
 void RequestSessionStart(s32 *arg0, u8 arg1) {
     if (M2C_FIELD(arg0, u8 *, 1) != 0) {
-        MemClearWrapper(0xC2C);
+        TransferAssertFailed(0xC2C);
     }
-    if (IsSessionModeReady(arg0) == 0) {
+    if (IsAtTargetLevel(arg0) == 0) {
         return;
     }
     M2C_FIELD(arg0, s8 *, 0xF6C) = 1;

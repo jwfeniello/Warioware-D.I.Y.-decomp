@@ -1,11 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define GetTiledPixelAddress_0200811c main_0200811c_usa_refined
+#define Get4bppTiledPixelAddress main_0200811c_usa_refined
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
 
-s32 GetTiledPixelAddress_0200811c(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    return arg0 + ((((arg2 >> 3) << 5) * arg3) + (((s32) (arg1 & 7) >> 1) + ((arg1 >> 3) << 5)) + ((u32) (arg2 << 0x1D) >> 0x1B));
+/* Returns the address of the byte holding pixel (x, y) of a 4-bit tiled
+ * image `widthTiles` tiles wide: 8x8 tiles of 32 bytes, 4 bytes a row,
+ * two pixels a byte. Terms: tile row, then (pixel pair in the row, tile
+ * column), then row in the tile; other groupings compile differently. */
+int Get4bppTiledPixelAddress(int pixels, int x, int y, int widthTiles) {
+    return pixels + ((((y >> 3) << 5) * widthTiles) + (((x & 7) >> 1) + ((x >> 3) << 5)) + ((y & 7) << 2));
 }
-

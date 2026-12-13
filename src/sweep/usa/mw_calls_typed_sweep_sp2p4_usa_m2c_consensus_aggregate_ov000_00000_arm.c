@@ -3,7 +3,7 @@
 #define EnterTitleScene ov000_021de91c_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define EnterTitleSceneAtTitle ov000_021e0860_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define gNoCallback target_020bfc00
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define SetUpTitleScene target_021e08b8
 #define ShowTitle target_021e1a88
 /* NAMES END */
@@ -13,7 +13,7 @@ typedef int s32;
 typedef unsigned char u8;
 
 extern SceneCallback gNoCallback;
-void ShowControlWithParams(void *, s32, s32, s32, u8);
+void StartDisplayFade(void *, s32, s32, s32, u8);
 void SetUpTitleScene(void *);
 void ShowTitle(void *);
 
@@ -21,7 +21,7 @@ void ShowTitle(void *);
  * 30 frames, with no callback at the end. */
 void EnterTitleScene(TitleScreen *title) {
     SetUpTitleScene(title);
-    ShowControlWithParams(&title->fade, SCENE_FADE_IN, 0x1E, 1, 1U);
+    StartDisplayFade(&title->fade, SCENE_FADE_IN, 0x1E, 1, 1U);
     title->fade.done = gNoCallback;
 }
 
@@ -30,6 +30,6 @@ void EnterTitleScene(TitleScreen *title) {
 void EnterTitleSceneAtTitle(TitleScreen *title) {
     SetUpTitleScene(title);
     ShowTitle(title);
-    ShowControlWithParams(&title->fade, SCENE_FADE_IN, 0x10, 1, 1U);
+    StartDisplayFade(&title->fade, SCENE_FADE_IN, 0x10, 1, 1U);
     title->fade.done = gNoCallback;
 }

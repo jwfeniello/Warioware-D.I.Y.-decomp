@@ -2,11 +2,11 @@
 #define StartMakerSlotScreen ov008_021e0744_usa_ActivateRecordSlotSelection
 #define PlaySoundEffectAlt target_02005bb0
 #define gNoCallback target_020bfc00
-#define RestartControlAnimation target_0200f274
-#define ShowControlWithParams target_02012198
+#define StartMotionDelay target_0200f274
+#define StartDisplayFade target_02012198
 #define MoveControlToControl target_0200ef78
-#define UpdateAnimationTimer target_0200d814
-#define SetWidgetPosition target_0200e560
+#define ClearMotion target_0200d814
+#define SetMotionOffset target_0200e560
 #define PushControlAnimationKeyframe target_0200d840
 #define SetSpriteAnimationIndex target_0200aa2c
 /* NAMES END */
@@ -14,9 +14,9 @@
 typedef unsigned char u8;
 extern "C" {
 extern SceneCallback gNoCallback;
-void RestartControlAnimation(SceneList *, int), ShowControlWithParams(SceneFade *, int, int, int, int),
+void StartMotionDelay(SceneList *, int), StartDisplayFade(SceneFade *, int, int, int, int),
     PlaySoundEffectAlt(u8 *, int), MoveControlToControl(MakerMaticSprite *, MakerMaticSprite *),
-    UpdateAnimationTimer(u8 *), SetWidgetPosition(MakerMaticSprite *, int, int),
+    ClearMotion(u8 *), SetMotionOffset(MakerMaticSprite *, int, int),
     PushControlAnimationKeyframe(u8 *, int), SetSpriteAnimationIndex(u8 *, short);
 }
 #define MAKERMATIC_SOUND_SLOTS_SHOWN 100   /* PlaySoundEffectAlt on sounds[0] */
@@ -27,17 +27,17 @@ void RestartControlAnimation(SceneList *, int), ShowControlWithParams(SceneFade 
  * OpenCategoryRecordWhenReady; chooses slot A, puts the slot cursor on
  * it, makes its title bounce and shows the slot label. */
 extern "C" void StartMakerSlotScreen(MakerMatic *scene) {
-  ShowControlWithParams(&scene->fade, SCENE_FADE_OUT, 16, 1, 1);
+  StartDisplayFade(&scene->fade, SCENE_FADE_OUT, 16, 1, 1);
   PlaySoundEffectAlt(scene->sounds[0], MAKERMATIC_SOUND_SLOTS_SHOWN);
-  RestartControlAnimation(&scene->base.control, MAKERMATIC_SLOTS_FADE_FRAMES);
+  StartMotionDelay(&scene->base.control, MAKERMATIC_SLOTS_FADE_FRAMES);
   MAKERMATIC_SET_CALLBACK(scene->base.control.done, MAKERMATIC_CB_SHOW_SLOTS);
   scene->base.control.step = gNoCallback;
   gMakerMaticSlot = 0;
   MoveControlToControl(&scene->slots[MAKERMATIC_SLOT_CURSOR], &scene->slots[MAKERMATIC_SLOT_A]);
   for (int i = 0; i < MAKERMATIC_SLOTS; i++) {
     MakerMaticSprite *title = &scene->slots[i + MAKERMATIC_SLOT_TITLE];
-    UpdateAnimationTimer(title->motion);
-    SetWidgetPosition(title, 0, 0);
+    ClearMotion(title->motion);
+    SetMotionOffset(title, 0, 0);
   }
   /* The motion is addressed as bytes after the sprite: .motion compiles with
    * the offset folded into the array base. */

@@ -7,7 +7,7 @@
 #define RunBalloonCommand target_020456c8
 #define ComputeMessageScrollPosition target_02045c58
 #define UploadSpriteFrame target_02045a08
-#define LoadPaletteFile_02007a6c target_02007a6c
+#define LoadPaletteFileToBuffer target_02007a6c
 #define LoadTwoResources target_0200136c
 #define FlushPendingStreamIfNeeded target_02044db0
 #define ResetMessageScrollState target_02045c94
@@ -52,7 +52,7 @@ int RunRightSpeakerCommand(TutorialBalloon *, int);
 int RunBalloonCommand(TutorialBalloon *, int);
 void MovePanelObjectByOffset(TutorialBalloon *, void *, MenuMessageCommand *, int, int);
 void UploadSpriteFrame(TutorialBalloon *, int, int);
-void LoadPaletteFile_02007a6c(void *, void *, int, int, int);
+void LoadPaletteFileToBuffer(void *, void *, int, int, int);
 int GetAbsoluteY(void *);
 int LinearInterpolate(int, int, int, int, int);
 void PlaySoundEffect(void *, int);
@@ -115,8 +115,8 @@ void RunBalloonTag(TutorialBalloon *balloon, MenuMessageCommand *command) {
       UploadSpriteFrame(balloon, speaker & 0xff, balloon->speakerFrames[speaker & 0xff]);
     }
     ComputeMessageScrollPosition(balloon);
-    LoadPaletteFile_02007a6c(&gSubObjPalette, target_020c2218, 0x190, (balloon->speaker << 5) + 0x10, 0xe);
-    LoadPaletteFile_02007a6c(&gMainObjPalette, target_020c2218, 0x190, (balloon->speaker << 5) + 0x10, 0xe);
+    LoadPaletteFileToBuffer(&gSubObjPalette, target_020c2218, 0x190, (balloon->speaker << 5) + 0x10, 0xe);
+    LoadPaletteFileToBuffer(&gMainObjPalette, target_020c2218, 0x190, (balloon->speaker << 5) + 0x10, 0xe);
     break;
   }
   case BALLOON_TAG_BOTH_SPEAKERS:

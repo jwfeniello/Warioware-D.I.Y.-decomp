@@ -1,13 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ScriptCmdPlayAnimation main_020474e0_usa_ConfigureScriptAnimation
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define ReadScriptBoolean target_0204c52c
 #define ResolveScriptVariableOperandS32 target_0204ce94
 /* NAMES END */
 #include "src/guided_codegen/usa/script_command.h"
 #include "wwdiy/menu_ui.h"
 extern "C" {
-void ShowControlWithParams(MenuSprite *, int, int, int, int);
+void StartDisplayFade(MenuSprite *, int, int, int, int);
 }
 /* Word 0xCC of a sprite (its image + 4): nonzero while its animation
  * plays. */
@@ -36,7 +36,7 @@ extern "C" int ScriptCmdPlayAnimation(EventProc *proc) {
     ResolveScriptVariableOperandS32((u8 *)proc, &first, OPERAND(command, 1));
     ResolveScriptVariableOperandS32((u8 *)proc, &last, OPERAND(command, 2));
     ReadScriptBoolean((u8 *)proc, &repeat, OPERAND(command, 3));
-    ShowControlWithParams(proc->animation, forward ? 1 : 2, first, last,
+    StartDisplayFade(proc->animation, forward ? 1 : 2, first, last,
                     repeat);
   }
   proc->waiting = 0;

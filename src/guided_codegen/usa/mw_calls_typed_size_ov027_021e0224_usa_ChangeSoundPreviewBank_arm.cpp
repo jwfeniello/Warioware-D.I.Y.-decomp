@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ChangeRecordDjPadBank ov027_021e0224_usa_ChangeSoundPreviewBank
-#define MoveWidgetToAbsolutePosition target_0200efac
+#define MoveDisplayObjectBy target_0200efac
 #define PlaySoundEffect target_02005ba4
 #define ActivateButtonAndPlaySound target_02037bd4
 #define SetControlVisibility target_0200ea20
@@ -9,7 +9,7 @@
 #include "wwdiy/record_dj.h"
 extern "C" {
 void ActivateButtonAndPlaySound(void *, void *, int, int, int),
-    MoveWidgetToAbsolutePosition(void *, int, int, int, int), PlaySoundEffect(void *, int),
+    MoveDisplayObjectBy(void *, int, int, int, int), PlaySoundEffect(void *, int),
     SetControlVisibility(void *, int);
 }
 
@@ -21,13 +21,13 @@ extern "C" void ChangeRecordDjPadBank(RecordDj *dj, RecordDjSprite *arrow) {
   ActivateButtonAndPlaySound(dj, arrow, 0, 1, 0);
   if (arrow->id == RECORD_DJ_BANK_UP) {
     for (int i = RECORD_DJ_BANK_LABEL; i <= RECORD_DJ_BANK_LABEL + RECORD_DJ_BANKS - 1; i++)
-      MoveWidgetToAbsolutePosition(&dj->pads[i], 0, RECORD_DJ_BANK_STEP, RECORD_DJ_BANK_FRAMES, 4);
+      MoveDisplayObjectBy(&dj->pads[i], 0, RECORD_DJ_BANK_STEP, RECORD_DJ_BANK_FRAMES, 4);
     if (++dj->padBank >= RECORD_DJ_BANKS)
       dj->padBank = 0;
     PlaySoundEffect(dj->sound, RECORD_DJ_SOUND_BANK_UP);
   } else {
     for (int i = RECORD_DJ_BANK_LABEL; i <= RECORD_DJ_BANK_LABEL + RECORD_DJ_BANKS - 1; i++)
-      MoveWidgetToAbsolutePosition(&dj->pads[i], 0, -RECORD_DJ_BANK_STEP, RECORD_DJ_BANK_FRAMES, 4);
+      MoveDisplayObjectBy(&dj->pads[i], 0, -RECORD_DJ_BANK_STEP, RECORD_DJ_BANK_FRAMES, 4);
     if (--dj->padBank < 0)
       dj->padBank = RECORD_DJ_BANKS - 1;
     PlaySoundEffect(dj->sound, RECORD_DJ_SOUND_BANK_DOWN);

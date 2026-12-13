@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadEditorRecordControls ov019_021fdb88_usa_LoadEditorRecordControls
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define ClampUnsigned_021e389c target_021e389c
 #define gSaveWriteRecord target_021cb850
 #define ReadRuleBits target_0202d690
@@ -33,7 +33,7 @@ int ReadRuleBits(const void *bits, int start, int width), ClampUnsigned_021e389c
 void SetEditorInputMode1(MicrogameEditor *), SetControlVisibility(EditorControl *, int),
     MoveControlToControl(EditorControl *, EditorControl *),
     ShowSlidingEditorControl_02203498(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
-    ShowObjectInfoPanel(MicrogameEditor *), SetAnimationActive(EditorControl *, int),
+    ShowObjectInfoPanel(MicrogameEditor *), SetMotionReverse(EditorControl *, int),
     SeekControlAnimationToEnd(EditorControl *), LoadEditorBackgrounds(MicrogameEditor *, int),
     PlaySoundIfEnabled(u8 *sound, int),
     DrawObjectRuleList(MicrogameEditor *), LoadEditorToolbarTilesTop(MicrogameEditor *),
@@ -94,16 +94,16 @@ extern "C" void LoadEditorRecordControls(MicrogameEditor *editor, int refresh) {
   ShowSlidingEditorControl_02203498(editor, &editor->rulePanel, refresh, 1);
   if (GetAbsoluteX(&editor->objectInfoPanel) == 256)
     ShowObjectInfoPanel(editor);
-  SetAnimationActive(&editor->TOOLBAR(2), 1);
-  SetAnimationActive(&editor->TOOLBAR(3), IsObjectRuleSlotUsed(*game, editor->object, editor->rule));
-  SetAnimationActive(&editor->TOOLBAR(9), 0);
-  SetAnimationActive(&editor->TOOLBAR(11), 0);
-  SetAnimationActive(&editor->TOOLBAR(15), 0);
-  SetAnimationActive(&editor->TOOLBAR(16), 0);
-  SetAnimationActive(&editor->TOOLBAR(17), 0);
-  SetAnimationActive(&editor->TOOLBAR(18), 0);
-  SetAnimationActive(&editor->TOOLBAR(28), 0);
-  SetAnimationActive(&editor->TOOLBAR(29), 0);
+  SetMotionReverse(&editor->TOOLBAR(2), 1);
+  SetMotionReverse(&editor->TOOLBAR(3), IsObjectRuleSlotUsed(*game, editor->object, editor->rule));
+  SetMotionReverse(&editor->TOOLBAR(9), 0);
+  SetMotionReverse(&editor->TOOLBAR(11), 0);
+  SetMotionReverse(&editor->TOOLBAR(15), 0);
+  SetMotionReverse(&editor->TOOLBAR(16), 0);
+  SetMotionReverse(&editor->TOOLBAR(17), 0);
+  SetMotionReverse(&editor->TOOLBAR(18), 0);
+  SetMotionReverse(&editor->TOOLBAR(28), 0);
+  SetMotionReverse(&editor->TOOLBAR(29), 0);
   SeekControlAnimationToEnd(&editor->TOOLBAR(15));
   LoadEditorBackgrounds(editor, 0);
   DrawObjectRuleList(editor);

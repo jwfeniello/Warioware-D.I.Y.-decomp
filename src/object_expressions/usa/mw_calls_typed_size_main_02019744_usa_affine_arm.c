@@ -1,8 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ConstructChannelManager main_02019744_usa_affine
-#define ConstructChannelObject target_020196e4_a1
-#define ConstructChannel target_02019710
+#define ConstructMpSRMgr main_02019744_usa_affine
+#define ConstructMpSysSendHandle target_020196e4_a1
+#define ConstructMpSysRecvHandle target_02019710
 #define DestructBlockBase_02019878 target_02019878
 #define ConstructArrayElements target_020b5f70_a5
 #define ClearChannelSlots target_0201abac_a1
@@ -11,55 +11,54 @@
 #define InitChannelRecords target_0201b32c_a1
 #define ClearAllChannelEntries target_0201c3c8_a1
 /* NAMES END */
+#include "wwdiy/multiplayer.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 
-typedef unsigned int uint;
-typedef int bool;
-typedef unsigned char undefined1;
-typedef unsigned int undefined4;
 extern s32 ClearChannelSlots(s32);
-extern u32 * ConstructChannelObject(u32 *);
-extern u32 * ConstructChannel();
+extern u32 * ConstructMpSysSendHandle(u32 *);
+extern u32 * ConstructMpSysRecvHandle();
 extern u32 * DestructBlockBase_02019878();
-extern u8 target_020c09b8[];
+extern u8 target_020c09b8[];   /* CMpSRMgr vtable */
 extern void ClearFields0CTo14(u32);
-extern void ResetChannelSlotArray(s32 *);
-extern void InitChannelRecords(s32 *);
+extern void ResetChannelSlotArray(MpSRMgr *);
+extern void InitChannelRecords(MpSRMgr *);
 extern void ClearAllChannelEntries(void *);
 extern void ConstructArrayElements(void *, s32, s32, void *, void *);
 
-void * ConstructChannelManager(void *arg0)
+/* The CMpSRMgr constructor: builds the two record senders and the two
+ * arrays of 16 record receivers, starts unconnected (myAid MP_NO_AID) and
+ * clears the packet ring, peers, remote ports, record queue and handle
+ * lists. */
+MpSRMgr * ConstructMpSRMgr(MpSRMgr *manager)
 
 {
-  int iVar1;
-  int iVar2;
+  int i;
   
-  *(undefined4 *)arg0 = ((u32)target_020c09b8);
-  ConstructChannelObject((uint *)((int)arg0 + 0x8f4));
-  ConstructChannelObject((uint *)((int)arg0 + 0x944));
-  ConstructArrayElements((void *)((int)arg0 + 0x994),0x10,0x5c,ConstructChannel,DestructBlockBase_02019878);
-  ConstructArrayElements((void *)((int)arg0 + 0xf54),0x10,0x5c,ConstructChannel,DestructBlockBase_02019878);
-  *(undefined1 *)((int)arg0 + 4) = 0x10;
-  *(undefined4 *)((int)arg0 + 8) = 0;
-  ClearFields0CTo14((uint)arg0);
-  ClearChannelSlots((int)arg0);
-  ResetChannelSlotArray(arg0);
-  InitChannelRecords(arg0);
-  for (iVar2=0; iVar2<0x10; ++iVar2) {
-    *((undefined4 *)(((u8 *)arg0 + iVar2 * 4) + 0x15e0)) = 0;
+  manager->vtable = target_020c09b8;
+  ConstructMpSysSendHandle((u32 *)&manager->recordSender);
+  ConstructMpSysSendHandle((u32 *)&manager->recordSender14);
+  ConstructArrayElements(manager->recordReceivers,MP_MAX_PEERS,sizeof(MpSysRecvHandle),ConstructMpSysRecvHandle,DestructBlockBase_02019878);
+  ConstructArrayElements(manager->recordReceivers14,MP_MAX_PEERS,sizeof(MpSysRecvHandle),ConstructMpSysRecvHandle,DestructBlockBase_02019878);
+  manager->myAid = MP_NO_AID;
+  manager->peerDataSize = 0;
+  ClearFields0CTo14((u32)manager);
+  ClearChannelSlots((s32)manager);
+  ResetChannelSlotArray(manager);
+  InitChannelRecords(manager);
+  for (i=0; i<MP_MAX_HANDLES; ++i) {
+    manager->senders[i] = 0;
   }
-  *(undefined4 *)((int)arg0 + 0x1620) = 0;
-  *(undefined4 *)((int)arg0 + 0x1624) = 0;
-  *(undefined4 *)((int)arg0 + 0x1628) = 0;
-  *(undefined4 *)((int)arg0 + 0x162c) = 0;
-  *(undefined4 *)((int)arg0 + 0x1630) = 0;
-  ClearAllChannelEntries(arg0);
-  for (iVar2=0; iVar2<0x10; ++iVar2) {
-    *((undefined4 *)(((u8 *)arg0 + iVar2 * 4) + 0x16d4)) = 0;
+  manager->workBuffer = 0;
+  manager->workBufferSize = 0;
+  manager->workBufferStride = 0;
+  manager->field162C = 0;
+  manager->field1630 = 0;
+  ClearAllChannelEntries(manager);
+  for (i=0; i<MP_MAX_HANDLES; ++i) {
+    manager->receivers[i] = 0;
   }
-  *(undefined4 *)((int)arg0 + 0x1714) = 1;
-  return arg0;
+  manager->nextTag = 1;
+  return manager;
 }
-

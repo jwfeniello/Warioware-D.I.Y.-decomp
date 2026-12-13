@@ -1,34 +1,32 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetChannelSlotMode main_02018774_usa_state_transition
-#define MemCopyWrapper target_0201856c
+#define SetMpHandleRegistered main_02018774_usa_state_transition
+#define MpAssertFailed target_0201856c
 /* NAMES END */
-struct State {
-    unsigned char reserved[4];
-    int mode;
-    unsigned char padding[0x19];
-    unsigned char flag;
-};
+#include "wwdiy/multiplayer.h"
 
-extern void MemCopyWrapper(int code);
+extern void MpAssertFailed(int line);
 
-void SetChannelSlotMode(struct State *state, short enable) {
-    if (enable) {
-        if (state->mode != 0)
-            MemCopyWrapper(0x211);
-        state->mode = 1;
+/* Registers a handle (IDLE -> REGISTERED) or unregisters it: REGISTERED
+ * goes back to IDLE, ACTIVE ends as DONE or FAILED by its succeeded flag.
+ * Any other state fails an assertion. */
+void SetMpHandleRegistered(MpSRHandle *handle, short registered) {
+    if (registered) {
+        if (handle->state != MP_HANDLE_IDLE)
+            MpAssertFailed(529);
+        handle->state = MP_HANDLE_REGISTERED;
         return;
     }
 
-    int next_mode = 0;
-    if (state->mode != 1) {
-        if (state->mode == 2) {
-            if (state->flag)
-                next_mode = 3;
+    int next = MP_HANDLE_IDLE;
+    if (handle->state != MP_HANDLE_REGISTERED) {
+        if (handle->state == MP_HANDLE_ACTIVE) {
+            if (handle->succeeded)
+                next = MP_HANDLE_DONE;
             else
-                next_mode = 4;
+                next = MP_HANDLE_FAILED;
         } else {
-            MemCopyWrapper(0x221);
+            MpAssertFailed(545);
         }
     }
-    state->mode = next_mode;
+    handle->state = next;
 }

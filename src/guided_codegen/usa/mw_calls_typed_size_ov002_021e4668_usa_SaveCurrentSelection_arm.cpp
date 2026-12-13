@@ -5,7 +5,7 @@
 #define ClearMenuEntryScores target_02028600
 #define CommitSaveWithWorkerSync target_0202c25c
 #define ShowStageScorePanel target_021eafa8
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define PlaySoundEffect target_02005ba4
 /* NAMES END */
 typedef unsigned char u8;
@@ -15,7 +15,7 @@ extern "C" {
 extern u8 gSaveManagerHigh[], gSaveManager[];
 extern int gShopSlot;
 void ClearMenuEntryScores(u8 *, int), CommitSaveWithWorkerSync(u8 *),
-    ShowStageScorePanel(ShopScene *, int), SetAnimationActive(MenuSprite *, int),
+    ShowStageScorePanel(ShopScene *, int), SetMotionReverse(MenuSprite *, int),
     PlaySoundEffect(u8 *, int);
 }
 
@@ -29,6 +29,6 @@ extern "C" void DeleteStageScores(ShopScene *scene) {
   if (gSaveManagerHigh[0xb08])
     CommitSaveWithWorkerSync(gSaveManager);
   ShowStageScorePanel(scene, 1);
-  SetAnimationActive(&scene->secondaryActionButtons[1], 0);
+  SetMotionReverse(&scene->secondaryActionButtons[1], 0);
   PlaySoundEffect(scene->base.sounds[0], 36);
 }

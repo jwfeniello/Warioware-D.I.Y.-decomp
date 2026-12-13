@@ -5,7 +5,7 @@
 #define DestructTilemap target_02008c44
 #define LoadScreenTilemap target_02009380
 #define CopyTilemap target_02008fe0
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 /* NAMES END */
 #include "wwdiy/makermatic.h"
 typedef unsigned char u8;
@@ -14,7 +14,7 @@ extern char target_021e63a4[];   /* "Menu/Studio" */
 extern char target_021e6538[];   /* "StudioBack3.NSCR" */
 void LoadTwoResources(char *), ConstructTilemap(BgLayer *), DestructTilemap(BgLayer *),
     LoadScreenTilemap(BgLayer *, char *, int, int),
-    CopyTilemap(BgLayer *, int, int, BgLayer *), RestartControlAnimation(SceneList *, int);
+    CopyTilemap(BgLayer *, int, int, BgLayer *), StartMotionDelay(SceneList *, int);
 }
 #define DEMO_END_FRAMES 30
 
@@ -27,7 +27,7 @@ extern "C" void EndGameLengthDemo(MakerMatic *scene) {
   ConstructTilemap(&tilemap);
   LoadScreenTilemap(&tilemap, target_021e6538, 0, 0);
   CopyTilemap(&gSubBg0, 4, 4, &tilemap);
-  RestartControlAnimation(&scene->lengthList, DEMO_END_FRAMES);
+  StartMotionDelay(&scene->lengthList, DEMO_END_FRAMES);
   MAKERMATIC_SET_CALLBACK(scene->lengthList.done, MAKERMATIC_CB_LENGTH_DEMO);
   DestructTilemap(&tilemap);
 }

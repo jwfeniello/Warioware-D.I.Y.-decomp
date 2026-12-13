@@ -2,7 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResumeShipScreen ov016_021def8c_usa_range_fields
 #define SetUpShipScreen target_021df020
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define ReturnToCreationEditor target_021e2834
 #define EnterShipScreenState target_021e2f24
 #define gNoCallback target_020bfc00
@@ -11,7 +11,7 @@
 /* NAMES END */
 #include "wwdiy/ship_screen.h"
 
-void ShowControlWithParams(SceneFade *, int, int, int, int);
+void StartDisplayFade(SceneFade *, int, int, int, int);
 void ReturnToCreationEditor(ShipScreen *, int);
 void EnterShipScreenState(ShipScreen *, unsigned char);
 extern SceneCallback gNoCallback;
@@ -34,6 +34,6 @@ void ResumeShipScreen(ShipScreen *ship) {
     }
     SetUpShipScreen(ship);
     EnterShipScreenState(ship, 0U);
-    ShowControlWithParams(&ship->fade, SCENE_FADE_IN, SHIP_FADE_FRAMES, 1, 1);
+    StartDisplayFade(&ship->fade, SCENE_FADE_IN, SHIP_FADE_FRAMES, 1, 1);
     ship->fade.done = gNoCallback;
 }

@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateMessageWindow main_020437b0_usa_Function
-#define HandleResourceChunk1A target_0200b8a0
+#define HandleTextColorModeTag target_0200b8a0
 #define gTouchInput target_020c97d8
 #define gKeyInput target_020c975c
 #define GetInputStateByte810 target_020059d8
@@ -28,7 +28,7 @@ void PlaySoundEffect(void *, int);
 void target_02043b68(MessageWindow *, int width);
 void ClampByteMax(u8 *, int);
 int ReadMessageGlyph(const char *, s8 *, u8 *color, MenuMessageCommand *, void *);
-void HandleResourceChunk1A();
+void HandleTextColorModeTag();
 void ClearMessageWindow(MessageWindow *);
 void MessageWindowNewLine(MessageWindow *);
 void DrawOrientedTaggedText(SceneTextCanvas *, int, int, int, s8 *, void *, int);
@@ -95,7 +95,7 @@ void UpdateMessageWindow(MessageWindow *window) {
     do {
       command.kind = MESSAGE_NO_COMMAND;
       command.more = 0;
-      window->position += ReadMessageGlyph((const char *)cur, glyph, &window->color, &command, (void *)HandleResourceChunk1A);
+      window->position += ReadMessageGlyph((const char *)cur, glyph, &window->color, &command, (void *)HandleTextColorModeTag);
       switch (command.kind) {
       case BALLOON_TAG_CLEAR:
         ClearMessageWindow(window);
@@ -120,7 +120,7 @@ void UpdateMessageWindow(MessageWindow *window) {
     if (window->penY >= MESSAGE_WINDOW_BOTTOM)
       return;
     DrawOrientedTaggedText(&window->textCanvas, window->penX + 2, window->penY, window->color, glyph,
-                    (void *)HandleResourceChunk1A, 0);
+                    (void *)HandleTextColorModeTag, 0);
     window->penX += MeasureTextLine(gFont, 2, glyph, 0);
     QueueCanvasToVram(&window->image, MESSAGE_WINDOW_TARGET, MESSAGE_WINDOW_VRAM);
     window->wait = window->speed;

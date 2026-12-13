@@ -1,8 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateChannelState_020208ec main_020208ec_usa_relations_v0
+#define UpdateChannelGameInfo main_020208ec_usa_relations_v0
 #define WM_SetGameInfo target_020a0924
-#define RequestChannelState target_0201ef74
+#define RaiseMpError target_0201ef74
 #define Wireless_HandleChannelReplyFlags target_0201ff44
 #define MemCopyAsm target_020956d8
 /* NAMES END */
@@ -10,64 +10,74 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-struct Data_RequestChannelState_arg0 {
-    u8 padding_0[9160];
-    u32 field_23c8;
-    u32 field_23cc;
-};
-struct Data_UpdateChannelState_020208ec_arg0 {
-    u8 padding_0[6754];
-    u8 field_1a62;
-    u8 padding_1a63[225];
-    u8 field_1b44;
-    u8 field_1b45;
-    u8 field_1b46;
-    u8 field_1b47;
+#define GAME_INFO_SIZE 0x70
+#define WM_ERRCODE_OPERATING 2        /* the request was accepted */
+#define CHANNEL_STATE_ERROR 5
+
+/* The wireless session object CMpMgr (MpMgr in wwdiy/multiplayer.h), as
+ * far as this routine uses it. */
+struct WirelessChannel {
+    u8 pad0[0x20];
+    s32 ggid;                          /* 0x20 */
+    u8 pad24[0x1A5C - 0x24];
+    u8 *gameInfoSource;                /* 0x1A5C its halfword at +0xC is the TGID */
+    u8 pad1A60;
+    u8 acceptingChildren;              /* 0x1A61 */
+    u8 entryChanged;                   /* 0x1A62 the entry flag changed */
+    u8 pad1A63;
+    u8 gameInfo[GAME_INFO_SIZE];       /* 0x1A64 the buffer handed to WM_SetGameInfo */
+    u8 stagedGameInfo[GAME_INFO_SIZE]; /* 0x1AD4 */
+    u8 stagedChanged;                  /* 0x1B44 new game info waits in stagedGameInfo */
+    u8 setInProgress;                  /* 0x1B45 a WM_SetGameInfo call is under way */
+    u8 setDone;                        /* 0x1B46 its callback came back */
+    u8 setAgain;                       /* 0x1B47 send once more when it is done */
 };
 s32 WM_SetGameInfo(s32, s32 *, u32, s32, u16, u8);
-void RequestChannelState(struct Data_RequestChannelState_arg0 *, s32);
+void RaiseMpError(struct WirelessChannel *, s32);
 void Wireless_HandleChannelReplyFlags(void *);
 void MemCopyAsm(void *, u32, u32);
 
-void UpdateChannelState_020208ec(struct Data_UpdateChannelState_020208ec_arg0 *arg0) {
-    u8 outgoing_4;
-    u16 outgoing_0;
-    u8 var_r4;
-    u8 temp_r1;
+/* Sends the channel's beacon game info with WM_SetGameInfo when it has
+ * changed, one call at a time: copies the staged info in if new, sets the
+ * entry attribute bit from the channel's flag, and passes the GGID and
+ * TGID. A refused call puts the channel in its error state. */
+void UpdateChannelGameInfo(struct WirelessChannel *channel) {
+    u8 attribute;
+    u16 tgid;
+    u8 flags;
+    u8 staged;
 
-    if ((arg0->field_1b45 != 0) && (arg0->field_1b46 != 0)) {
-        arg0->field_1b45 = 0;
-        if (arg0->field_1b47 != 0) {
-            arg0->field_1b44 = 1;
-            arg0->field_1a62 = 1;
+    if ((channel->setInProgress != 0) && (channel->setDone != 0)) {
+        channel->setInProgress = 0;
+        if (channel->setAgain != 0) {
+            channel->stagedChanged = 1;
+            channel->entryChanged = 1;
         }
     }
-    if (arg0->field_1b45 == 0) {
-        temp_r1 = arg0->field_1b44;
-        if ((temp_r1 == 0) && (arg0->field_1a62 == 0)) {
+    if (channel->setInProgress == 0) {
+        staged = channel->stagedChanged;
+        if ((staged == 0) && (channel->entryChanged == 0)) {
             return;
         }
-        var_r4 = 0;
-        if (0 != temp_r1) {
-            MemCopyAsm(&arg0->padding_0[0x2D4] + 0x1800, (u32) (&arg0->padding_0[0x264] + 0x1800), 0x70U);
+        flags = 0;
+        if (0 != staged) {
+            MemCopyAsm(channel->stagedGameInfo, (u32) channel->gameInfo, GAME_INFO_SIZE);
         }
-        if (arg0->padding_0[0x1A61] != 0) {
-            var_r4 |= 1;
+        if (channel->acceptingChildren != 0) {
+            flags |= 1; /* WM_ATTR_FLAG_ENTRY */
         }
-        arg0->field_1b45 = 1;
-        arg0->field_1b46 = 0;
-        arg0->field_1b47 = 0;
-        outgoing_0 = (s32) M2C_FIELD(M2C_FIELD(arg0, void **, 0x1A5C), u16 *, 0xC);
-        outgoing_4 = var_r4;
-        if (WM_SetGameInfo((s32) Wireless_HandleChannelReplyFlags, (s32 *) (&arg0->padding_0[0x264] + 0x1800), 0x70U, M2C_FIELD(arg0, s32 *, 0x20), outgoing_0, outgoing_4) == 2) {
-            arg0->field_1b44 = 0;
-            arg0->field_1a62 = 0;
+        channel->setInProgress = 1;
+        channel->setDone = 0;
+        channel->setAgain = 0;
+        tgid = *(u16 *)(channel->gameInfoSource + 0xC);
+        attribute = flags;
+        if (WM_SetGameInfo((s32) Wireless_HandleChannelReplyFlags, (s32 *) channel->gameInfo, GAME_INFO_SIZE, channel->ggid, tgid, attribute) == WM_ERRCODE_OPERATING) {
+            channel->stagedChanged = 0;
+            channel->entryChanged = 0;
             return;
         }
-        RequestChannelState((struct Data_RequestChannelState_arg0 *) arg0, 5);
-        arg0->field_1b45 = 0;
+        RaiseMpError(channel, CHANNEL_STATE_ERROR);
+        channel->setInProgress = 0;
     }
 }
-

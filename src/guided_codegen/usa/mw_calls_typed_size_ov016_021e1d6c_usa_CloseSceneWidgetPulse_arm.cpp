@@ -2,11 +2,11 @@
 #define StartShipConveyor ov016_021e1d6c_usa_CloseSceneWidgetPulse
 #define gNoCallback target_020bfc00
 #define SetControlVisibility target_0200ea20
-#define StartWidgetMotion target_0200d78c
-#define RestartControlAnimation target_0200f274
+#define PushMotionKeyframe target_0200d78c
+#define StartMotionDelay target_0200f274
 #define DropShipSprite target_021e2d30
 #define SetWidgetListVisibility target_020116a4
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define PlaySoundEffect target_02005ba4
 #define DropNextShipPair target_021e1f44
 #define gScreens target_020c94f4
@@ -17,8 +17,8 @@ extern "C" {
 extern SceneCallback gShipCallbacks[], gNoCallback;
 extern u8 target_0219f010[];
 void SetWidgetListVisibility(ShipList *, int), SetControlVisibility(void *, int),
-    UpdateAnimationTimer(u8 *), StartWidgetMotion(u8 *, unsigned short, int, int, int, int, int),
-    RestartControlAnimation(void *, int), PlaySoundEffect(u8 *, int);
+    ClearMotion(u8 *), PushMotionKeyframe(u8 *, unsigned short, int, int, int, int, int),
+    StartMotionDelay(void *, int), PlaySoundEffect(u8 *, int);
 }
 extern "C" {
 void DropShipSprite(ShipScreen *, ShipSprite *), DropNextShipPair(ShipScreen *, ShipList *);
@@ -59,14 +59,14 @@ extern "C" void StartShipConveyor(ShipScreen *ship, ShipWidget *timer) {
   SetControlVisibility(&ship->conveyorList, 1);
   u8 *track = ship->conveyorList.motion;
   if (track) {
-    UpdateAnimationTimer(track);
-    StartWidgetMotion(track, 0, -1, 0, 0, 0, 1);
-    StartWidgetMotion(track, 8, -1, 0, 0, 0, 9);
+    ClearMotion(track);
+    PushMotionKeyframe(track, 0, -1, 0, 0, 0, 1);
+    PushMotionKeyframe(track, 8, -1, 0, 0, 0, 9);
     track[8] |= 2;
   } else
-    RestartControlAnimation(&ship->conveyorList, 60);
+    StartMotionDelay(&ship->conveyorList, 60);
   SHIP_SET_CALLBACK(ship->conveyorList.keyframe, SHIP_CB_NEXT_PAIR);
-  RestartControlAnimation(&ship->base.control, 60);
+  StartMotionDelay(&ship->base.control, 60);
   SHIP_SET_CALLBACK(ship->base.control.done, SHIP_CB_CONVEYOR_RUNNING);
   PlaySoundEffect(ship->base.sounds[0], SHIP_SOUND_CONVEYOR);
   *(int *)(target_0219f010 + 0xD8) = 0;

@@ -10,7 +10,7 @@
 #define gSubBg1 target_021a0b34
 #define gPalettes target_021a0a6c
 #define GetSpriteShapeSizeIndex target_02007eb0
-#define LoadPaletteFile_02007a6c target_02007a6c
+#define LoadPaletteFileToBuffer target_02007a6c
 #define CopyTilemapRectangle target_0200906c
 #define SetTitleBrightnessDark target_021e1208
 #define ScrollIntroBackgroundRows target_021e1948
@@ -27,7 +27,7 @@ typedef s32 M2C_UNK;
 /* data_ov000_021e2f9c: the palette files. */
 extern M2C_UNK *target_021e2f9c[];
 extern "C" s32 GetSpriteShapeSizeIndex(s32);
-extern "C" u32 LoadPaletteFile_02007a6c(void *, M2C_UNK *, s32, s32, u32);
+extern "C" u32 LoadPaletteFileToBuffer(void *, M2C_UNK *, s32, s32, u32);
 extern "C" void QueueCanvasToVram(void *, s32, s32);
 extern "C" void SetSceneLayerParams(void *, s16, s32);
 extern "C" void FillTilemapRange(void *, u16);
@@ -86,7 +86,7 @@ extern "C" void LayoutTitleScreen(TitleScreen *title) {
     LoadTitlePalette(title, GRAPHICS_MAIN_ENGINE | GRAPHICS_BG, TITLE_PALETTE_MAIN);
     QueueCanvasToVram(MAIN_BG1_IMAGE(title), GRAPHICS_MAIN_ENGINE | GRAPHICS_BG | 1, 0);
     LoadTitlePalette(title, GRAPHICS_SUB_ENGINE | GRAPHICS_BG, TITLE_PALETTE_SUB);
-    LoadPaletteFile_02007a6c(&gPalettes[GetSpriteShapeSizeIndex(GRAPHICS_SUB_ENGINE | GRAPHICS_BG)],
+    LoadPaletteFileToBuffer(&gPalettes[GetSpriteShapeSizeIndex(GRAPHICS_SUB_ENGINE | GRAPHICS_BG)],
                              target_021e2f9c[TITLE_PALETTE_MAIN], 0, 0, 0x40U);
     QueueCanvasToVram(&title->images[TITLE_IMAGE_SUB_BG1], GRAPHICS_SUB_ENGINE | GRAPHICS_BG | 1, 0);
     CopyTilemapRectangle(&gSubBg1, 0, 0, 0x20U, 0x18U, &title->tilemaps[TITLE_TILEMAP_SUB_BG1], 0, 0x18);

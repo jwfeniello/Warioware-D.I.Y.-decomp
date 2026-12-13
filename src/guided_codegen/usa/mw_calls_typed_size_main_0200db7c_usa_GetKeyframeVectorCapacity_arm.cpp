@@ -3,29 +3,36 @@
 #define Printf target_020aaedc
 #define AbortProgram target_020a78d0
 /* NAMES END */
+#include "wwdiy/widget.h"
+/* A motion's keyframe vector (WidgetMotion.keyframes and the two counts
+ * after it). */
 struct Vector {
   void *data;
   unsigned size, capacity;
 };
 extern "C" {
+/* The message printed when the vector would grow too large. */
 extern char target_020c04f0[];
 void Printf(const char *), AbortProgram();
 }
 
-extern "C" int GetKeyframeVectorCapacity(Vector *v,
-                                                           unsigned extra) {
-  unsigned cap = v->capacity;
-  if (extra > 0x15555555 - cap) {
+/* The MSL vector growth rule for the keyframe vector: the capacity needed
+ * for `extra` more keyframes, at least 1.6 times the current one while it
+ * is small and 1.5 times after that, at most MOTION_MAX_KEYFRAMES; aborts
+ * when even that is not enough. */
+extern "C" int GetKeyframeVectorCapacity(Vector *v, unsigned extra) {
+  unsigned capacity = v->capacity;
+  if (extra > MOTION_MAX_KEYFRAMES - capacity) {
     Printf(target_020c04f0);
     AbortProgram();
   }
-  if (cap < 0x071c71c7) {
-    unsigned part = 3 * (cap + 1) / 5;
-    return cap + *(part < extra ? &extra : &part);
+  if (capacity < MOTION_MAX_KEYFRAMES / 3) {
+    unsigned growth = 3 * (capacity + 1) / 5;
+    return capacity + *(growth < extra ? &extra : &growth);
   }
-  if (cap < 2 * 0x071c71c7) {
-    unsigned part = (cap + 1) / 2;
-    return cap + *(extra > part ? &extra : &part);
+  if (capacity < 2 * (MOTION_MAX_KEYFRAMES / 3)) {
+    unsigned growth = (capacity + 1) / 2;
+    return capacity + *(extra > growth ? &extra : &growth);
   }
-  return 0x15555555;
+  return MOTION_MAX_KEYFRAMES;
 }

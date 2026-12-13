@@ -2,7 +2,7 @@
 #define gSaveManagerHigh target_021cad24
 #define gNoCallback target_020bfc00
 #define IsValidArchiveHeader target_0202da58
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define OpenImportPanelPicker target_021e0ae8
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
@@ -14,7 +14,7 @@ extern volatile int gComicSelectedPanel;
 extern u8 gComicImporting, gComicImportSource[], gComicWork[], gSaveManagerHigh[];
 extern MemberCallbackRecord gNoCallback;
 int IsValidArchiveHeader(u8 *);
-void ShowControlWithParams(SceneFade *, int, int, int, int),
+void StartDisplayFade(SceneFade *, int, int, int, int),
     target_021defd8(ComicHome *), OpenImportPanelPicker(ComicHome *, int);
 }
 
@@ -47,6 +47,6 @@ extern "C" void ov014_021dee1c_usa_RestoreSceneRecordOnEntry(ComicHome *home) {
     }
   } else
     target_021defd8(home);
-  ShowControlWithParams(&home->fade, COMIC_FADE_IN, COMIC_FADE_FRAMES, 1, 1);
+  StartDisplayFade(&home->fade, COMIC_FADE_IN, COMIC_FADE_FRAMES, 1, 1);
   *(MemberCallbackRecord *)&home->fade.done = gNoCallback;
 }

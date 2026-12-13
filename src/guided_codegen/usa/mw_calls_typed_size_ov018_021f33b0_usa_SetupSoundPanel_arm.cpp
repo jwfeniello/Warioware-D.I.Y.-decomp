@@ -1,12 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetupSoundPanel ov018_021f33b0_usa_SetupSoundPanel
 #define SetBgLayersVisibility_021f4430 target_021f4430
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 /* NAMES END */
 #include "src/guided_codegen/usa/ov018_sound_panel.h"
 #include "wwdiy/music_editor.h"
 extern "C" {
-void ShowControlWithParams(u8 *, int, int, int, int),
+void StartDisplayFade(u8 *, int, int, int, int),
     SetBgLayersVisibility_021f4430(ArrangementScene *, int);
 }
 
@@ -14,7 +14,7 @@ void ShowControlWithParams(u8 *, int, int, int, int),
  * listA834's flags and calls SetBgLayersVisibility_021f4430(16), as the
  * other handlers that open the list control do. */
 extern "C" void SetupSoundPanel(ArrangementScene *scene) {
-  ShowControlWithParams(scene->listControl, 2, 16, 1, 1);
+  StartDisplayFade(scene->listControl, 2, 16, 1, 1);
   MemberCallbackRecord p = {target_0220a244[65].functionAddress,
                             target_0220a244[65].encodedThisAdjustment - 112};
   *(MemberCallbackRecord *)&((MusicListControl *)scene->listControl)->callback = p;

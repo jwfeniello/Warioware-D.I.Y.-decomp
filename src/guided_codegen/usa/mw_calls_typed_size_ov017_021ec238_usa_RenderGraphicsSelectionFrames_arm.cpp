@@ -16,7 +16,7 @@
 #define ReadPackedTileRegion target_01ff8ab0
 #define FreeHeapLocked target_0200274c
 #define FlushCopyGraphicsTiles target_020086d8
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 /* NAMES END */
 
 typedef unsigned char u8;
@@ -34,7 +34,7 @@ void ConstructImageBuffer(GraphicsSurface *), InitFramePreviewCanvas(GraphicsSur
     DestructImageBuffer(GraphicsSurface *), ReadPackedTileRegion(GraphicsCanvas *, u8 *),
     WritePackedTileRegion(GraphicsSurface *, u8 *), FreeHeapLocked(u8 *),
     FlushCopyGraphicsTiles(int, u8 *, int, unsigned);
-void RestartControlAnimation(void *, int);
+void StartMotionDelay(void *, int);
 /* The callback table at 02202600 as word pairs. A local union: copying a
  * GraphicsCallback makes the C++ compiler emit an assignment operator. */
 union Point {
@@ -54,7 +54,7 @@ extern Point target_02202600[];
  * taken from its canvas, the others from the microgame data. */
 extern "C" void RenderGraphicsSelectionFrames(GraphicsEditor *editor) {
   u8 *ctx = (u8 *)&gSaveWriteRecord;
-  RestartControlAnimation(&editor->vtable38, 7);
+  StartMotionDelay(&editor->vtable38, 7);
   Point p = {target_02202600[35].x, target_02202600[35].y - 112};
   *(Point *)&editor->animationEndCallback = p;
   int count =

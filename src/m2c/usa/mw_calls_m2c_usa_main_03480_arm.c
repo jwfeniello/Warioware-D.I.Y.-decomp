@@ -17,7 +17,7 @@
 #define SendSoundCommand17 target_020961f4
 #define InitSoundSystemOnce target_020962f0
 #define FreeToHeapA0B70_0209c3c0 target_0209c3c0
-#define FreeToHeapA0B70_0209c3d8 target_0209c3d8
+#define PM_AppendPostSleepCallback target_0209c3d8
 #define StopAllSoundsAndReset target_0208bfcc
 /* NAMES END */
 typedef unsigned int u32;
@@ -38,7 +38,7 @@ typedef s32 M2C_UNK;
  SendSoundCommand17();
  InitSoundSystemOnce();
  FreeToHeapA0B70_0209c3c0();
- FreeToHeapA0B70_0209c3d8();
+ PM_AppendPostSleepCallback();
 extern M2C_UNK target_021d0540;
 extern M2C_UNK target_021d0550;
 extern M2C_UNK target_021d055c;
@@ -97,7 +97,7 @@ void ShutdownSoundSystem(void) {
     M2C_FIELD(&target_021d0540, void (**)(), 0x1C) = target_0208c004;
     M2C_FIELD(&target_021d0540, s32 *, 0x20) = 0;
     FreeToHeapA0B70_0209c3c0(&target_021d0550);
-    FreeToHeapA0B70_0209c3d8(&target_021d055c);
+    PM_AppendPostSleepCallback(&target_021d055c);
     ClearSoundGlobals();
     ResetSoundGlobals();
     target_0208c460();

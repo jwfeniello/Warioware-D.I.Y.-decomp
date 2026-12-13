@@ -1,10 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowFramePickerFrames ov017_021ec10c_usa_ResetGraphicsSelectionPanel
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define ActivateButtonAndPlaySound target_02037bd4
 #define SetControlVisibility target_0200ea20
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 /* NAMES END */
 
 #include "src/guided_codegen/usa/ov017_graphics_tool.h"
@@ -13,8 +13,8 @@
 /* ov017_graphics_tool.h declares ActivateButtonAndPlaySound with u8 *
  * parameters, hence the casts. */
 extern "C" {
-void SetAnimationActive(void *, int), MoveWidgetToAbsolutePositionAlt(GraphicsWidgetList *, short, short, int, int),
-    SetControlVisibility(GraphicsWidget *, int), RestartControlAnimation(void *, int);
+void SetMotionReverse(void *, int), MoveWidgetToAbsolutePositionAlt(GraphicsWidgetList *, short, short, int, int),
+    SetControlVisibility(GraphicsWidget *, int), StartMotionDelay(void *, int);
 }
 
 /* Press handler of picker button [33] while an animation is picked: goes
@@ -28,7 +28,7 @@ void SetAnimationActive(void *, int), MoveWidgetToAbsolutePositionAlt(GraphicsWi
 extern "C" void ShowFramePickerFrames(GraphicsEditor *editor,
                                                                GraphicsWidget *control) {
   ActivateButtonAndPlaySound((u8 *)editor, (u8 *)control, 0, 1, 0);
-  SetAnimationActive(editor->controlC84, 0);
+  SetMotionReverse(editor->controlC84, 0);
   MoveWidgetToAbsolutePositionAlt(&editor->pickerAnimationPanel, 22, 192, 8, 4);
   MoveWidgetToAbsolutePositionAlt(&editor->pickerFramePanel, 0, 0, 8, 4);
   for (int i = 0; i <= PICKER_CURSOR; ++i)
@@ -43,9 +43,9 @@ extern "C" void ShowFramePickerFrames(GraphicsEditor *editor,
                               target_02202600[37].encodedThisAdjustment - 112};
     *(MemberCallbackRecord *)&editor->pickerWidgets[PICKER_BACK_BUTTON].pressCallback = p;
   }
-  SetAnimationActive(&editor->pickerWidgets[PICKER_BACK_BUTTON], 0);
+  SetMotionReverse(&editor->pickerWidgets[PICKER_BACK_BUTTON], 0);
   editor->controlFlags |= GRAPHICS_SCENE_BUSY;
-  RestartControlAnimation(&editor->vtable38, 1);
+  StartMotionDelay(&editor->vtable38, 1);
   {
     MemberCallbackRecord p = {target_02202600[36].functionAddress,
                               target_02202600[36].encodedThisAdjustment - 112};

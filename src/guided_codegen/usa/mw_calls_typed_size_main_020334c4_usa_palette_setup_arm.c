@@ -6,7 +6,7 @@
 #define LoadTwoResources target_0200136c
 #define AllocWithFlags target_02002730
 #define FreeHeapLocked target_0200274c
-#define InitPreviewDescriptor target_02016854
+#define SetTileLayer target_02016854
 /* NAMES END */
 #include "wwdiy/microgame_engine.h"
 typedef unsigned int u32;
@@ -16,7 +16,7 @@ extern int LoadTwoResources();
 extern int AllocWithFlags();
 extern int FreeHeapLocked();
 extern int LoadSceneResourceDefault();
-extern int InitPreviewDescriptor();
+extern int SetTileLayer();
 
 extern const char target_020c0f50[]; /* Menu/Misc */
 
@@ -48,7 +48,7 @@ void InitMicrogameDisplay(MicrogameDisplay *display)
     LoadSceneResourceDefault(display->negativePalette, target_020c0f68, 0);
     display->background.format = CANVAS_4BPP;
     InitCanvasSurface(&display->background, BACKGROUND_WIDTH_TILES, BACKGROUND_HEIGHT_TILES);
-    InitPreviewDescriptor(display->backgroundLayer, &display->background, 23, 1);
+    SetTileLayer(display->backgroundLayer, &display->background, 23, 1);
     if (display->objectTiles)
     {
         FreeHeapLocked(display->objectTiles);

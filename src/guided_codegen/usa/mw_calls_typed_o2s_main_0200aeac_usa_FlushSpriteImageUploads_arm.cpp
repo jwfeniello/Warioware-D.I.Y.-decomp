@@ -6,57 +6,42 @@
 #define NNS_G2dApplyOamManExToBaseModule target_02089364
 #define NNS_G2dApplyOamManagerToHW target_02088df0
 /* NAMES END */
+#include "wwdiy/widget.h"
 typedef unsigned char u8;
-struct OamManager {
-  u8 bytes[28];
-};
-struct OamManagerEx {
-  u8 bytes[48];
-};
-struct Image {
-  int pad[2], mapping;
-};
-struct Upload {
-  unsigned flags;
-  int address;
-  void *file;
-  Image *image;
-};
-struct Queue {
-  OamManager oam[2];
-  OamManagerEx ext[2];
-  u8 pad[0x1ba0 - 152];
-  Upload uploads[4];
-  unsigned count;
-};
+/* An NNSG2dImageProxy, opaque. */
 struct ImageProxy {
   int words[9];
 };
 extern "C" {
 void NNS_G2dApplyOamManExToBaseModule(OamManagerEx *), NNS_G2dApplyOamManagerToHW(OamManager *),
     InitThreeSlotsInvalid(ImageProxy *),
-    NNS_G2dLoadImage1DMapping(Image *, int, int, ImageProxy *), FreeHeapLocked(void *);
+    NNS_G2dLoadImage1DMapping(const CharFileData *, int, int, ImageProxy *), FreeHeapLocked(void *);
 }
 
-extern "C" void FlushSpriteImageUploads(Queue *q) {
-  if (q->count) {
+/* Sends the queued character files to OBJ VRAM (1D mappings only) and
+ * frees them; the second half of ApplyOamAndFlushImageUploads. */
+extern "C" void FlushSpriteImageUploads(OamSystem *system) {
+  if (system->uploadCount) {
     ImageProxy proxy;
     InitThreeSlotsInvalid(&proxy);
-    for (unsigned i = 0; i < q->count; i++) {
-      Queue *b = (Queue *)((u8 *)q + i * 16);
-      Image **image = &b->uploads[0].image;
-      if ((*image)->mapping >= 16 && (*image)->mapping <= 0x200010) {
-        unsigned *flags = &b->uploads[0].flags;
-        if (q->uploads[i].flags & 16)
-          NNS_G2dLoadImage1DMapping(*image, q->uploads[i].address, 1, &proxy);
-        if (*flags & 32)
-          NNS_G2dLoadImage1DMapping(*image, q->uploads[i].address, 2, &proxy);
+    for (unsigned i = 0; i < system->uploadCount; i++) {
+      /* The upload is reached both through a pointer to its fields made by
+       * byte arithmetic and through uploads[i]; the retail code mixes the
+       * two address forms. */
+      OamSystem *shifted = (OamSystem *)((u8 *)system + i * sizeof(OamUpload));
+      const CharFileData **data = &shifted->uploads[0].data;
+      if ((*data)->mapping >= CHAR_MAPPING_1D_FIRST && (*data)->mapping <= CHAR_MAPPING_1D_LAST) {
+        unsigned *target = &shifted->uploads[0].target;
+        if (system->uploads[i].target & GRAPHICS_MAIN_ENGINE)
+          NNS_G2dLoadImage1DMapping(*data, system->uploads[i].offset, IMAGE_VRAM_MAIN, &proxy);
+        if (*target & GRAPHICS_SUB_ENGINE)
+          NNS_G2dLoadImage1DMapping(*data, system->uploads[i].offset, IMAGE_VRAM_SUB, &proxy);
       }
-      if (q->uploads[i].file) {
-        FreeHeapLocked(q->uploads[i].file);
-        q->uploads[i].file = 0;
+      if (system->uploads[i].file) {
+        FreeHeapLocked(system->uploads[i].file);
+        system->uploads[i].file = 0;
       }
     }
-    q->count = 0;
+    system->uploadCount = 0;
   }
 }

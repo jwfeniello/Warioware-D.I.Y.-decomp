@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitializeIntroSpriteLayout ov000_021e15a0_usa_InitializeIntroSpriteLayout
 #define SetControlVisibility target_0200ea20
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define SetSpritePosition_021e0834 target_021e0834
 #define SetSpriteAnimationIndex target_0200aa2c
 /* NAMES END */
@@ -18,7 +18,7 @@ struct ObjAttr {
 };
 extern "C" {
 extern const Layout target_021e2110[];
-void SetControlVisibility(void *, int), UpdateAnimationTimer(u8 *),
+void SetControlVisibility(void *, int), ClearMotion(u8 *),
     SetSpritePosition_021e0834(SceneSprite *, short, short),
     SetSpriteAnimationIndex(u8 *, int);
 }
@@ -42,7 +42,7 @@ extern "C" void InitializeIntroSpriteLayout(TitleScreen *title) {
     SceneSprite *w = &title->actors[i];
     MOTION_X(w) = 0;
     MOTION_Y(w) = 0;
-    UpdateAnimationTimer(w->motion);
+    ClearMotion(w->motion);
     SetSpritePosition_021e0834(w, target_021e2110[i].x, target_021e2110[i].y);
     SetSpriteAnimationIndex(w->image, target_021e2110[i].frame);
     SetControlVisibility(w, 0);

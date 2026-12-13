@@ -1,17 +1,18 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define SetSpriteAnimParams target_020118bc
 #define gScreens target_020c94f4
 #define SetSpriteAnimationIndex target_0200aa2c
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadPaletteFromBuffer target_02007b0c
 #define gPalettes target_021a0a6c
+#define gOamSystem target_021a0b70
 #define SetSceneLayerParams target_02008ddc
-#define LoadSceneResourceMemory target_0200b1c0
+#define QueueObjCharData target_0200b1c0
 #define gMainBg1 target_021a0ae4
 #define gSubBg1 target_021a0b34
-#define SetWidgetSpritePriority target_0200a90c
+#define UpdateSpriteImageMatrix target_0200a90c
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
 typedef unsigned int u32;
@@ -27,17 +28,17 @@ extern "C" u8 gScreens[];
 extern "C" u8 gPalettes[];
 extern "C" u8 gMainBg1[];
 extern "C" u8 gSubBg1[];
-extern "C" u8 target_021a0b70[];
+extern "C" u8 gOamSystem[];
 extern "C" u8 target_021f098c[];
 extern "C" u8 target_021f0a4c[];
 extern "C" u8 target_021f1858[];
 extern "C" u8 target_021f3310[];
 extern "C" void SetSceneLayerParams(...);
-extern "C" void SetWidgetSpritePriority(...);
+extern "C" void UpdateSpriteImageMatrix(...);
 extern "C" void SetSpriteAnimationIndex(...);
-extern "C" void LoadSceneResourceMemory(...);
+extern "C" void QueueObjCharData(...);
 extern "C" void SetControlVisibility(...);
-extern "C" void AttachChildToVector_02010eb0(...);
+extern "C" void AddDisplayChild(...);
 extern "C" void SetSpriteAnimParams(...);
 
 struct Object_0200ea20 {
@@ -108,8 +109,8 @@ extern "C" void ov025_021ea0d8_usa_field_method_members_raw(void *arg0)
   void *arg0_00;
   int iVar2;
   
-  LoadSceneResourceMemory((void *)((u32)target_021a0b70),0x10,(uint *)((u32)target_021f1858),0,'\x01');
-  LoadSceneResourceMemory((void *)((u32)target_021a0b70),0x20,(uint *)((u32)target_021f3310),0,'\x01');
+  QueueObjCharData((void *)((u32)gOamSystem),0x10,(uint *)((u32)target_021f1858),0,'\x01');
+  QueueObjCharData((void *)((u32)gOamSystem),0x20,(uint *)((u32)target_021f3310),0,'\x01');
   iVar1 = GetSpriteShapeSizeIndex(0x14);
   LoadPaletteFromBuffer((void *)(iVar1 * 0xc + ((u32)gPalettes)),(void *)((u32)target_021f098c),0);
   iVar1 = GetSpriteShapeSizeIndex(0x24);
@@ -180,7 +181,7 @@ extern "C" void ov025_021ea0d8_usa_field_method_members_raw(void *arg0)
                 owner->field_422f8,0);
   owner->field_43a48 = 0x18;
   owner->field_439bb = owner->field_439bb & 0xfe | 1;
-  SetWidgetSpritePriority((void *)((int)((u8 *)arg0) + 0x439a4));
+  UpdateSpriteImageMatrix((void *)((int)((u8 *)arg0) + 0x439a4));
   SetSpriteAnimParams((void *)((int)((u8 *)arg0) + 0x43d2c),owner->field_42304,
                 owner->field_42308,0);
   SetSpriteAnimationIndex((void *)((int)((u8 *)arg0) + 0x43df4),0x15);
@@ -198,30 +199,30 @@ extern "C" void ov025_021ea0d8_usa_field_method_members_raw(void *arg0)
   owner->field_44458 = 0x18;
   iVar1 = 0;
   do {
-    AttachChildToVector_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x4290c));
+    AddDisplayChild((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x4290c));
     iVar1 = iVar1 + 1;
   } while (iVar1 < 3);
-  AttachChildToVector_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x445cc));
-  AttachChildToVector_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x4473c));
-  AttachChildToVector_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x448ac));
-  AttachChildToVector_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x44a1c));
-  AttachChildToVector_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x44b8c));
-  AttachChildToVector_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x44cfc));
-  AttachChildToVector_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x44e6c));
-  AttachChildToVector_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x42d5c));
-  AttachChildToVector_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x43a4c));
-  AttachChildToVector_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x43bbc));
-  AttachChildToVector_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x42ecc));
-  AttachChildToVector_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x4348c));
-  AttachChildToVector_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x435fc));
-  AttachChildToVector_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x431ac));
-  AttachChildToVector_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x4331c));
-  AttachChildToVector_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x4303c));
-  AttachChildToVector_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x4376c));
-  AttachChildToVector_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x438dc));
-  AttachChildToVector_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x43d2c));
-  AttachChildToVector_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x4445c));
-  AttachChildToVector_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x442ec));
+  AddDisplayChild((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x445cc));
+  AddDisplayChild((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x4473c));
+  AddDisplayChild((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x448ac));
+  AddDisplayChild((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x44a1c));
+  AddDisplayChild((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x44b8c));
+  AddDisplayChild((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x44cfc));
+  AddDisplayChild((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x44e6c));
+  AddDisplayChild((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x42d5c));
+  AddDisplayChild((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x43a4c));
+  AddDisplayChild((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x43bbc));
+  AddDisplayChild((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x42ecc));
+  AddDisplayChild((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x4348c));
+  AddDisplayChild((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x435fc));
+  AddDisplayChild((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x431ac));
+  AddDisplayChild((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x4331c));
+  AddDisplayChild((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x4303c));
+  AddDisplayChild((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x4376c));
+  AddDisplayChild((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x438dc));
+  AddDisplayChild((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x43d2c));
+  AddDisplayChild((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x4445c));
+  AddDisplayChild((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x442ec));
   (*(u32 *)(gScreens+0x30)) = 7;
   (*(u32 *)(gScreens+0x158)) = 7;
   (*(u32 *)(gScreens+0x68)) = 1;

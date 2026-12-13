@@ -2,7 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressRenameAnimationButton ov017_021f9944_usa_point_update
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 #define ActivateButtonAndPlaySound target_02037bd4
 #define gGraphicsMenuAnimation target_021a2ba0
 /* NAMES END */
@@ -14,7 +14,7 @@ typedef unsigned char u8;
  * function each. */
 extern GraphicsCallback target_02205524[];
 extern s32 MoveWidgetToAbsolutePositionAlt();
-extern s32 RestartControlAnimation();
+extern s32 StartMotionDelay();
 extern s32 ActivateButtonAndPlaySound();
 extern s32 gGraphicsMenuAnimation; /* animation chosen on the object screen */
 
@@ -38,7 +38,7 @@ void PressRenameAnimationButton(GraphicsObjectMenu *menu, GraphicsWidget *button
     menu->menuButtons[MENU_BUTTON_BACK].active = 0;
     MoveWidgetToAbsolutePositionAlt(&menu->digitList, 72, 0, 8, 4);
     menu->controlFlags |= GRAPHICS_SCENE_BUSY;
-    RestartControlAnimation(&menu->vtable38, 8);
+    StartMotionDelay(&menu->vtable38, 8);
     {
         GraphicsCallback callback = target_02205524[CALLBACK_OPEN_ANIMATION_NAME];
         callback.thisAdjust -= 0x70;

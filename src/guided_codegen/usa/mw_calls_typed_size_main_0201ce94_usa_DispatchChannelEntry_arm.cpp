@@ -1,23 +1,27 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DispatchChannelEntry main_0201ce94_usa_DispatchChannelEntry
-#define ReceiveChannelPacketData target_0201ce00
+#define HandleWindowReplyRecord main_0201ce94_usa_DispatchChannelEntry
+#define AdvanceMpRecvWindow target_0201ce00
 /* NAMES END */
-typedef unsigned char u8;
-extern "C" void ReceiveChannelPacketData(u8 *, u8 *, int);
+#include "wwdiy/multiplayer.h"
+extern "C" void AdvanceMpRecvWindow(MpSRMgr *, MpRecvHandle *, int);
 
-extern "C" void DispatchChannelEntry(u8 *s, int a, int b,
-                                                       int data,
-                                                       unsigned type) {
-  if (type == 13 || (unsigned)type == 14) {
-    if (*(int *)(s + a * 0x5c + 0x9c4) != b)
+/* Handles an MP_RECORD_10 from `aid` for the receiver with `tag` on
+ * `port`: passes `window` to AdvanceMpRecvWindow. On the record
+ * ports the receiver is the port-13 record receiver of that AID (also for
+ * port 14) if its tag matches; otherwise it is the registered
+ * receiver with that AID and tag. */
+extern "C" void HandleWindowReplyRecord(MpSRMgr *manager, int aid, int tag,
+                                     int window, unsigned port) {
+  if (port == MP_PORT_RECORDS || (unsigned)port == MP_PORT_RECORDS_8_TO_10) {
+    if (manager->recordReceivers[aid].recv.tag != tag)
       return;
-    ReceiveChannelPacketData(s, s + 0x994 + a * 0x5c, data);
+    AdvanceMpRecvWindow(manager, &manager->recordReceivers[aid].recv, window);
     return;
   }
-  for (unsigned i = 0; i < 16; ++i) {
-    u8 *entry = *(u8 **)(s + i * 4 + 0x16d4);
-    if (entry && a == *(int *)(entry + 0x2c) && b == *(int *)(entry + 0x30)) {
-      ReceiveChannelPacketData(s, entry, data);
+  for (unsigned i = 0; i < MP_MAX_HANDLES; ++i) {
+    MpRecvHandle *receiver = manager->receivers[i];
+    if (receiver && aid == receiver->aid && tag == receiver->tag) {
+      AdvanceMpRecvWindow(manager, receiver, window);
       return;
     }
   }

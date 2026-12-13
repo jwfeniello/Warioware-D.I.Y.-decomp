@@ -7,7 +7,7 @@
 #define FillTilemapRange target_02008e20
 #define LoadTwoResources target_0200136c
 #define FillTilemapSequence target_02009770
-#define DrawTileGraphicToLayers target_020169b0
+#define MapTileLayerToBg target_020169b0
 #define LoadTileResourceAt target_02008fac
 /* NAMES END */
 typedef int s32;
@@ -21,7 +21,7 @@ typedef s32 M2C_UNK;
  LoadTileResourceAt();
  LoadScreenTilemap();
  FillTilemapSequence();
- DrawTileGraphicToLayers();
+ MapTileLayerToBg();
 /* data_021a0ad0 (gBgLayers)/021a0b0c: main-screen tilemaps; data_021a0b20/021a0b5c:
  * sub-screen tilemaps. */
 extern M2C_UNK target_021a0b5c;
@@ -36,7 +36,7 @@ extern s32 target_0220f170;
 void LoadEditorBufferedTilemap(MicrogameEditor *editor, s32 drawGraphic) {
     LoadTileResourceAt(gBgLayers, 0, &editor->tilemaps[8]);
     if (drawGraphic != 0) {
-        DrawTileGraphicToLayers(&editor->tileGraphics[0], 0, 0, 0, 1U, 0, 0);
+        MapTileLayerToBg(&editor->tileGraphics[0], 0, 0, 0, 1U, 0, 0);
     } else {
         FillTilemapRange(&gMainBg3, 0U);
     }
@@ -71,7 +71,7 @@ void LoadEditorRegionTilemap_021f81ac(MicrogameEditor *editor, s32 drawGraphic) 
     LoadScreenTilemap(gBgLayers, (s32) &target_0220f298, 0, 0);
     LoadScreenTilemap(gBgLayers, (s32) &target_0220f398, 0x800, 0);
     if (drawGraphic != 0) {
-        DrawTileGraphicToLayers(&editor->tileGraphics[0], 0, 0, 0, 1U, 0, 0);
+        MapTileLayerToBg(&editor->tileGraphics[0], 0, 0, 0, 1U, 0, 0);
     } else {
         FillTilemapRange(&gMainBg3, 0U);
     }

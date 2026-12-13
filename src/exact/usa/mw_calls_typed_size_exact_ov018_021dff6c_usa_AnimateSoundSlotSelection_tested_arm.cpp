@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowInstrumentGroup ov018_021dff6c_usa_AnimateSoundSlotSelection
-#define StartWidgetMotionDefault target_0200d75c
-#define UpdateAnimationTimer target_0200d814
-#define StartWidgetMotion target_0200d78c
+#define PushShownMotionKeyframe target_0200d75c
+#define ClearMotion target_0200d814
+#define PushMotionKeyframe target_0200d78c
 #define SetControlVisibility target_0200ea20
 #define DrawInstrumentGroupIcons target_021dfe80
 #define PlaySoundEffect target_02005ba4
@@ -12,9 +12,9 @@ typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
 
 extern "C" {
-void SetControlVisibility(MusicWidget *, int), UpdateAnimationTimer(u8 *),
-    StartWidgetMotionDefault(u8 *, int, int, int, int, int),
-    StartWidgetMotion(u8 *, int, int, int, int, int, int), DrawInstrumentGroupIcons(MusicInstrumentPicker *),
+void SetControlVisibility(MusicWidget *, int), ClearMotion(u8 *),
+    PushShownMotionKeyframe(u8 *, int, int, int, int, int),
+    PushMotionKeyframe(u8 *, int, int, int, int, int, int), DrawInstrumentGroupIcons(MusicInstrumentPicker *),
     PlaySoundEffect(MusicSound *, int);
 }
 
@@ -39,26 +39,26 @@ extern "C" void ShowInstrumentGroup(MusicInstrumentPicker *picker, MusicWidget *
   if (marker->x)
     start = marker->x;
   marker->x = 0;
-  UpdateAnimationTimer(marker->motion);
-  StartWidgetMotionDefault(marker->motion, 0, -1, start, 0, 4);
-  StartWidgetMotionDefault(marker->motion, 8, -1, end, 0, 0);
+  ClearMotion(marker->motion);
+  PushShownMotionKeyframe(marker->motion, 0, -1, start, 0, 4);
+  PushShownMotionKeyframe(marker->motion, 8, -1, end, 0, 0);
   MusicWidget *highlight = &picker->widgets458[8];
   short frame = tab->value + 66 + highlight->animationOffset;
   highlight->x = 0;
-  UpdateAnimationTimer(highlight->motion);
-  StartWidgetMotionDefault(highlight->motion, 0, -1, start, 0, 1);
-  StartWidgetMotionDefault(highlight->motion, 2, -1, start, -6, 0);
-  StartWidgetMotionDefault(highlight->motion, 5, frame, end, -6, 1);
-  StartWidgetMotionDefault(highlight->motion, 7, -1, end, 0, 1);
+  ClearMotion(highlight->motion);
+  PushShownMotionKeyframe(highlight->motion, 0, -1, start, 0, 1);
+  PushShownMotionKeyframe(highlight->motion, 2, -1, start, -6, 0);
+  PushShownMotionKeyframe(highlight->motion, 5, frame, end, -6, 1);
+  PushShownMotionKeyframe(highlight->motion, 7, -1, end, 0, 1);
   MusicWidget *tabs = picker->widgets458;
   MusicWidget *oldTab = &tabs[6 - ((unsigned)previous >> 3)];
   MusicWidget *newTab = &tabs[6 - ((unsigned)picker->instrument >> 3)];
-  UpdateAnimationTimer(oldTab->motion);
-  StartWidgetMotion(oldTab->motion, 0, -1, 0, 0, 0, 0);
-  StartWidgetMotion(oldTab->motion, 5, -1, 0, 0, 0, 1);
-  UpdateAnimationTimer(newTab->motion);
-  StartWidgetMotion(newTab->motion, 0, -1, 0, 0, 0, 1);
-  StartWidgetMotion(newTab->motion, 5, -1, 0, 0, 0, 0);
+  ClearMotion(oldTab->motion);
+  PushMotionKeyframe(oldTab->motion, 0, -1, 0, 0, 0, 0);
+  PushMotionKeyframe(oldTab->motion, 5, -1, 0, 0, 0, 1);
+  ClearMotion(newTab->motion);
+  PushMotionKeyframe(newTab->motion, 0, -1, 0, 0, 0, 1);
+  PushMotionKeyframe(newTab->motion, 5, -1, 0, 0, 0, 0);
   DrawInstrumentGroupIcons(picker);
   PlaySoundEffect(&picker->base.sound, SOUND_GROUP_CHANGE);
 }

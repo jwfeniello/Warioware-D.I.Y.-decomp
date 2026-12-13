@@ -1,129 +1,127 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateBackgroundOperation main_02025da4_usa_UpdateBackgroundOperation
-#define SetConnectionState target_020239dc
-#define MemClearWrapper target_02020b8c
+#define UpdateRankingOperation main_02025da4_usa_UpdateBackgroundOperation
 #define StartNetworkRequestIfReadyC target_020258d0
 #define StartNetworkTransfer target_02025bb8
+#define SetLocalTransferError target_020239dc
+#define TransferAssertFailed target_02020b8c
 #define FinishPendingOperation target_02020ce8
-#define MarkOperationStarted target_02020d9c
-#define FinishBackgroundOperation target_02020c98
+#define EndTransferOperation target_02020d9c
+#define BeginTransferOperation target_02020c98
 #define FinishPendingOperationChecked target_02020d3c
 /* NAMES END */
-typedef unsigned char u8;
-struct Phase {
-  u8 enabled, opening, pending, closing, ready;
-};
-struct Task {
+#include "wwdiy/transfer_worker.h"
+
+/* The 12-byte record StartNetworkRequestIfReadyC takes (rankNextRecord). */
+struct RankRecord {
   int id, type, value;
 };
-struct State {
-  char pad[112];
-  void *account;
-  int unused;
-  void *context;
-  char gap[0xf20 - 0x7c];
-  int next;
-  char gap2[60];
-  u8 waiting, pad2[8], logged;
-  char pad3[10];
-  int tick;
-  char pad4[12];
-  int error;
-  char gap3[0xfea - 0xf88];
-  Phase phase;
-  u8 align;
-  int operation;
-  u8 failed, unused2[3];
-  int startTime;
-  char gap4[12];
-  int a, b, id, value;
-  Task task;
-  char gap5[12];
-  int arg;
-  u8 complete, rest[3];
-  int x, y;
-};
+/* States 0x0224aa14 returns (probably DWC_RnkGetState); only 2 and 3 are
+ * acted on. */
+#define RANK_STATE_BUSY 2       /* a call runs: give up after RANK_TIMEOUT updates */
+#define RANK_STATE_FAILED 3
+#define RANK_TIMEOUT 7200
+/* rankNextRecord as a RankRecord; a local pointer to it compiles
+ * differently. */
+#define NEXT_RECORD ((RankRecord *)worker->rankNextRecord)
+/* TransferWorker.rankCall */
+#define RANK_CALL_PLAIN 1
+#define RANK_CALL_TWO_STEP 2    /* then StartNetworkRequestIfReadyC */
+#define RANK_CALL_THEN_TRANSFER 3 /* then StartNetworkTransfer */
+
+/* ov030, probably NitroDWC's ranking: 0x0224a9f4 DWC_RnkProcess,
+ * 0x0224aa14 DWC_RnkGetState, 0x0224aa34 the call's result (1 success),
+ * 0x0224a99c DWC_RnkShutdown, 0x0224a894 DWC_RnkInitialize(initdata,
+ * userData). */
 extern "C" {
-void target_0224a9f4(), MemClearWrapper(int);
+void target_0224a9f4(), TransferAssertFailed(int);
 int target_0224aa14(), target_0224aa34(), target_0224a99c(),
-    target_0224a894(void *, void *);
-void StartNetworkRequestIfReadyC(State *, int, int, Task *, int),
-    StartNetworkTransfer(State *, int, int, int), SetConnectionState(State *, int, int);
-void FinishPendingOperation(Phase *), MarkOperationStarted(Phase *),
-    FinishBackgroundOperation(Phase *), FinishPendingOperationChecked(Phase *);
+    target_0224a894(const char *, TransferUserData *);
+void StartNetworkRequestIfReadyC(TransferWorker *, int, int, RankRecord *, int),
+    StartNetworkTransfer(TransferWorker *, int, int, int), SetLocalTransferError(TransferWorker *, int, int);
+void FinishPendingOperation(TransferOperation *), EndTransferOperation(TransferOperation *),
+    BeginTransferOperation(TransferOperation *), FinishPendingOperationChecked(TransferOperation *);
 }
 
-extern "C" void UpdateBackgroundOperation(State *s) {
-  Phase *phase = &s->phase;
+/* Runs operation C once an update, probably the DWC ranking library: it
+ * processes the library, fails the operation on an error, on state 3, or
+ * when a call stays busy RANK_TIMEOUT updates; a finished call of kind 2
+ * or 3 starts its second request. When the game disabled the operation it
+ * shuts the library down (local error 4 when that fails); when enabled,
+ * idle, logged in and no level step or move is pending, it initialises it
+ * with rankInitData and the user data. */
+/* updatesSeen is unsigned; the signed compare of the timeout needs the
+ * cast. */
+extern "C" void UpdateRankingOperation(TransferWorker *worker) {
+  TransferOperation *op = &worker->operationC;
   int failed = 0;
   target_0224a9f4();
-  if (s->error)
+  if (worker->errorState)
     failed = 1;
   switch (target_0224aa14()) {
   case 0:
   case 1:
     break;
-  case 2:
+  case RANK_STATE_BUSY:
     if (!failed) {
-      if (s->operation && s->tick - s->startTime >= 7200)
+      if (worker->rankCall && (int)worker->updatesSeen - worker->rankStartTime >= RANK_TIMEOUT)
         failed = 1;
       else
         return;
     }
     break;
-  case 3:
+  case RANK_STATE_FAILED:
     failed = 1;
     break;
   default:
     break;
   }
   if (failed) {
-    s->phase.enabled = 0;
-    s->failed = 1;
-    s->operation = 0;
+    worker->operationC.enabled = 0;
+    worker->rankFailed = 1;
+    worker->rankCall = 0;
   }
-  if (s->operation) {
+  if (worker->rankCall) {
     int status = target_0224aa34();
-    int old = s->failed;
-    int op = s->operation;
-    s->failed = (status != 1 || old);
-    s->operation = 0;
-    switch (op) {
-    case 1:
+    int old = worker->rankFailed;
+    int call = worker->rankCall;
+    worker->rankFailed = (status != 1 || old);
+    worker->rankCall = 0;
+    switch (call) {
+    case RANK_CALL_PLAIN:
       break;
-    case 2:
-      if (!s->failed) {
-        s->task.id = s->id;
-        s->task.type = 2;
-        s->task.value = s->value;
-        StartNetworkRequestIfReadyC(s, s->a, s->b, &s->task, 1);
-        if (s->operation)
+    case RANK_CALL_TWO_STEP:
+      if (!worker->rankFailed) {
+        NEXT_RECORD->id = worker->rankNextId;
+        NEXT_RECORD->type = 2;
+        NEXT_RECORD->value = worker->rankNextValue;
+        StartNetworkRequestIfReadyC(worker, worker->rankNextA, worker->rankNextB, NEXT_RECORD, 1);
+        if (worker->rankCall)
           return;
       }
       break;
-    case 3:
-      if (!s->complete)
-        s->failed = 1;
-      if (!s->failed)
-        StartNetworkTransfer(s, s->arg, s->x, s->y);
+    case RANK_CALL_THEN_TRANSFER:
+      if (!worker->rankNextAllowed)
+        worker->rankFailed = 1;
+      if (!worker->rankFailed)
+        StartNetworkTransfer(worker, worker->rankNextArg, worker->rankNextX, worker->rankNextY);
       break;
     default:
-      MemClearWrapper(7670);
+      TransferAssertFailed(7670);
       break;
     }
   }
-  if (!phase->enabled && phase->pending) {
+  if (!op->enabled && op->running) {
     if (target_0224a99c())
-      SetConnectionState(s, 4, 7692);
-    FinishPendingOperation(phase);
-    MarkOperationStarted(phase);
+      SetLocalTransferError(worker, 4, 7692);
+    FinishPendingOperation(op);
+    EndTransferOperation(op);
   }
-  if (phase->enabled && phase->ready && s->logged && !s->waiting &&
-      s->next == 3) {
-    if (!target_0224a894(s->account, s->context)) {
-      FinishBackgroundOperation(phase);
-      FinishPendingOperationChecked(phase);
+  if (op->enabled && op->idle && worker->loggedIn && !worker->levelStepWaiting &&
+      worker->levelQueue[0] == TRANSFER_LEVEL_NONE) {
+    if (!target_0224a894(worker->config.rankInitData, worker->userData)) {
+      BeginTransferOperation(op);
+      FinishPendingOperationChecked(op);
     } else
-      SetConnectionState(s, 4, 7717);
+      SetLocalTransferError(worker, 4, 7717);
   }
 }

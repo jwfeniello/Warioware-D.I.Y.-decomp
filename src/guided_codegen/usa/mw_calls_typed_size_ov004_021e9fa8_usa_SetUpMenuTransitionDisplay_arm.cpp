@@ -8,7 +8,7 @@
 #define SetWidgetListVisibility target_020116a4
 #define SetControlVisibility target_0200ea20
 #define SetUpClassRoomKinds target_021e27e0
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define gPalettes target_021a0a6c
 #define gBgLayers target_021a0ad0
@@ -40,7 +40,7 @@ void LoadTwoResources(u8 *), ReleaseKeyboardSprites(Keyboard *),
     LoadSceneResourceDefault(PaletteBuffer *, u8 *, int), LoadCharacterGraphicsFile(int, u8 *, int, int),
     LoadTileResourceAt(BgLayer *, int, CompanyTilemap *), SetWidgetListVisibility(SceneList *, int),
     SetControlVisibility(CompanySprite *, int), SetUpClassRoomKinds(CompanyScene *, int),
-    ShowControlWithParams(SceneFade *, int, int, int, int);
+    StartDisplayFade(SceneFade *, int, int, int, int);
 int GetSpriteShapeSizeIndex(int);
 }
 
@@ -60,6 +60,6 @@ extern "C" void CloseBrandKeyboard(CompanyScene *s) {
   SetWidgetListVisibility(&s->lists[COMPANY_GROUP_CLASS], 1);
   SetControlVisibility(&s->classSprites[3], 0);
   SetUpClassRoomKinds(s, gCompanyLessonKind);
-  ShowControlWithParams(&s->fade, SCENE_FADE_IN, COMPANY_FADE_FRAMES, 1, 1);
+  StartDisplayFade(&s->fade, SCENE_FADE_IN, COMPANY_FADE_FRAMES, 1, 1);
   FADE_DONE(s) = CALLBACK(COMPANY_CALLBACK_BRAND_MESSAGE);
 }

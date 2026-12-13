@@ -7,20 +7,47 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-extern "C" u8 *GetRingBufferEntry(u8 *list, u32 index);
+/* The last 32 pitch values of the microphone (CMic, RTTI "4CMic"):
+ * PushRingBufferByte (0x02017ef0) writes at head and counts up to 32. */
+struct PitchRing {
+    u8 values[32];
+    u32 count;                /* 0x20 */
+    int head;                 /* 0x24 */
+};
+
+/* The pitch smoother at CMic + 0xFD4. AdvanceSampleRingBuffer (0x02017e8c)
+ * pushes each new pitch into `raw`, then pushes EstimateMode(smoother, 8)
+ * into `estimates`. */
+struct PitchSmoother {
+    u8 pad0[0xC];
+    PitchRing raw;            /* 0x0C */
+    PitchRing estimates;      /* 0x34 */
+};
+
+#define MAX_SAMPLES 32
+#define MAX_PITCH 0x100
+
+extern "C" u8 *GetRingBufferEntry(PitchRing *ring, u32 back);
 extern "C" int Abs_020a7c48(int v);
 extern "C" int HwDivide64ThenConvert(int a, int b);
 
-extern "C" u32 EstimateMode(u8 *self, u32 n) {
-    u8 near[0x20];
-    u8 votes[0x20];
-    int vals[0x20];
-    if (*(u32 *)(self + 0x2c) < n)
+/* Returns the most frequent of the last `n` raw pitch values (0 = no pitch),
+ * or 0 when there are fewer than n values, at most 4 nonzero ones, or 3 or
+ * more zeros before the first nonzero one. If some values have neighbours
+ * within 1, values more than 1 away from the lowest best-supported value are
+ * dropped first. Among the remaining values the one repeated most (weighted
+ * towards the newest) wins; if none repeats, the newest value. The average
+ * computed when no value has neighbours is discarded. */
+extern "C" u32 EstimateMode(PitchSmoother *smoother, u32 n) {
+    u8 near[MAX_SAMPLES];
+    u8 votes[MAX_SAMPLES];
+    int vals[MAX_SAMPLES];
+    if (smoother->raw.count < n)
         return 0;
     int nonzero = 0;
     int leading = 0;
     for (u32 i = 0; i < n; i++) {
-        int v = *GetRingBufferEntry(self + 0xc, i);
+        int v = *GetRingBufferEntry(&smoother->raw, i);
         vals[i] = v;
         if (v != 0)
             nonzero++;
@@ -31,6 +58,7 @@ extern "C" u32 EstimateMode(u8 *self, u32 n) {
         return 0;
     if (leading >= 3)
         return 0;
+    /* near[i]: how many other values lie within 1 of value i */
     u32 best = 0;
     for (u32 i = 0; i < n; i++) {
         near[i] = 0;
@@ -59,7 +87,7 @@ extern "C" u32 EstimateMode(u8 *self, u32 n) {
         else
             return 0;
     } else {
-        int low = 0x100;
+        int low = MAX_PITCH;
         for (u32 i = 0; i < n; i++) {
             if (near[i] == best && vals[i] < low)
                 low = vals[i];

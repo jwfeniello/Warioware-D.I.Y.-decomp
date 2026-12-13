@@ -3,7 +3,7 @@
 #define CountUtf8Characters main_02001174_usa_m2c
 #define SetDtcmFlag2000 main_02001140_usa_m2c
 #define SetDtcmFlagAndCall main_02001114_usa_m2c
-#define ClearField1D target_02027d28
+#define ClearGameAppFrameReady target_02027d28
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -11,7 +11,7 @@ typedef unsigned char u8;
 typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
- ClearField1D();
+ ClearGameAppFrameReady();
 extern M2C_UNK target_027e0000;
 extern void *target_021a2cd4;
 
@@ -56,6 +56,6 @@ void SetDtcmFlag2000(void) {
 
 void SetDtcmFlagAndCall(void) {
     M2C_FIELD(&target_027e0000, s32 *, 0x3FF8) = (s32) (M2C_FIELD(&target_027e0000, s32 *, 0x3FF8) | 1);
-    ClearField1D(&target_021a2cd4);
+    ClearGameAppFrameReady(&target_021a2cd4);
 }
 

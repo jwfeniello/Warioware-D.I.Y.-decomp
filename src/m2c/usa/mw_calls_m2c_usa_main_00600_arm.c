@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ComputeAbsDistanceStep main_02013630_usa_m2c
+#define InitCanvasBrushLine main_02013630_usa_m2c
 #define Abs_020a7c54 target_020a7c54
 /* NAMES END */
 typedef unsigned int u32;
@@ -10,7 +10,7 @@ typedef unsigned char u8;
 
 s32 Abs_020a7c54();
 
-void ComputeAbsDistanceStep(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5) {
+void InitCanvasBrushLine(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5) {
     s32 temp_r0;
     s32 temp_r0_2;
     s32 temp_r0_3;

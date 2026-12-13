@@ -17,6 +17,7 @@
 #define DisableAllTransferSlots target_0220193c
 #define ConfigureTransferTransition target_0220276c
 #define UpdateTransferNumberWidgets target_02202f1c
+#define gSound target_020ca010
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -35,7 +36,7 @@ M2C_UNK ConfigureTransferTransition();
 M2C_UNK StartTransferPromptAnimation();
 M2C_UNK UpdateTransferNumberWidgets();
 extern M2C_UNK gNoCallback;
-extern M2C_UNK target_020ca010;
+extern M2C_UNK gSound;
 extern M2C_UNK target_02205160;
 extern M2C_UNK target_02205870;
 extern M2C_UNK target_02205910;
@@ -71,7 +72,7 @@ void EnableTransferSlotAndAnimatePrompt(void *arg0) {
 void ShowTransferTransitionWithSoundA(void *arg0) {
     ConfigureTransferTransition(arg0, M2C_FIELD(&target_022063e0, const Copy2 *, 0x0), 0, 1, 1);
     SetTransferPromptCallback(arg0, 0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
-    ResetMenuSoundState(&target_020ca010, 0x10);
+    ResetMenuSoundState(&gSound, 0x10);
 }
 
 void StartTransferDigitPromptAnimation(void *arg0) {

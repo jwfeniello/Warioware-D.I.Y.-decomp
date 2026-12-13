@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReturnToEditorMainState ov019_021efe10_usa_typed
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define CheckFileExistsWhenIdle target_0200604c
 #define IsSceneEnabled target_02039dbc
 #define AdvanceSequenceCounter target_02001c50
@@ -18,7 +18,7 @@ extern int CheckFileExistsWhenIdle();
 extern int IsSceneEnabled();
 extern void AdvanceSequenceCounter();
 extern void PlaySoundIfEnabled();
-extern void SetAnimationActive();
+extern void SetMotionReverse();
 extern void RebuildObjectAnimationTiles();
 extern void ReturnMessageBar();
 extern void RefreshEditorObjectToolbar();
@@ -43,7 +43,7 @@ void ReturnToEditorMainState(MicrogameEditor *editor)
   CheckFileExistsWhenIdle(SOUND_SYSTEM, 30);
   if ( IsSceneEnabled() != 0 )
     PlaySoundIfEnabled((int)editor->sound29E8, 360);
-  SetAnimationActive(&editor->controls2AC8[5], 1);
-  SetAnimationActive(&editor->controls2AC8[28], 0);
-  SetAnimationActive(&editor->controls2AC8[29], 0);
+  SetMotionReverse(&editor->controls2AC8[5], 1);
+  SetMotionReverse(&editor->controls2AC8[28], 0);
+  SetMotionReverse(&editor->controls2AC8[29], 0);
 }

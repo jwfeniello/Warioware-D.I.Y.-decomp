@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ChangeView ov002_021e647c_usa_point_update
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -18,7 +18,7 @@ extern M2C_UNK gShopSteps;
 extern u32 gShopView;
 /* func_0204020c: called with the shelf before a view change. */
 s32 target_0204020c(Shelf *);
-void ShowControlWithParams(SceneFade *, s32, s32, s32, u8);
+void StartDisplayFade(SceneFade *, s32, s32, s32, u8);
 
 /* Changes the view: keeps `view` in ShopScene.view, picks the screens the
  * fade covers by the current view (gShopView: from 1, and from 2-3 to a
@@ -59,7 +59,7 @@ void ChangeView(ShopScene *scene, s32 view, u16 frames) {
     }
     scene->transitionFrames = count;
     last = 1;
-    ShowControlWithParams(&scene->fade, SCENE_FADE_OUT, (s32) scene->transitionFrames, 8, last);
+    StartDisplayFade(&scene->fade, SCENE_FADE_OUT, (s32) scene->transitionFrames, 8, last);
     {
         struct Point { s32 x, y; } point;
         point.x = VOL_FIELD(&gShopSteps, u32 *, SHOP_STEP_ENTER_VIEW * 8);

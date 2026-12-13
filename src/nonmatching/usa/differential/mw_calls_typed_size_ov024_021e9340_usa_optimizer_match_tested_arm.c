@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define gScreens target_020c94f4
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define SetSpriteAnimParams target_020118bc
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
@@ -10,10 +10,11 @@
 #define LoadCharacterGraphicsFile target_020088e0
 #define gBgLayers target_021a0ad0
 #define LoadScreenTilemap target_02009380
+#define gOamSystem target_021a0b70
 #define LoadPaletteFromBuffer target_02007b0c
 #define LoadSceneResourceDefault target_02007a58
 #define SetSceneLayerParams target_02008ddc
-#define LoadSceneResourceFile target_0200b0d8
+#define QueueObjCharFile target_0200b0d8
 #define gMainBg1 target_021a0ae4
 #define gSubBg1 target_021a0b34
 #define gMessageBank target_021a2760
@@ -38,7 +39,7 @@ extern M2C_UNK gMainBg1;
 extern M2C_UNK target_021a0af8;
 extern M2C_UNK gSubBg1;
 extern M2C_UNK target_021a0b48;
-extern M2C_UNK target_021a0b70;
+extern M2C_UNK gOamSystem;
 extern M2C_UNK target_021f185c;
 extern M2C_UNK target_021f18a0;
 extern s32 gMessageBank;
@@ -61,10 +62,10 @@ void SetSceneLayerParams(void *, s16, s32);
 void FillTilemapRange(void *, u16);
 void LoadScreenTilemap(void *, M2C_UNK *, s32, s32);
 void SetSpriteAnimationIndex(void *, s16);
-void LoadSceneResourceFile(void *, s32, s32, s32, u8);
+void QueueObjCharFile(void *, s32, s32, s32, u8);
 void LoadMessageBank(M2C_UNK *, s32);
 void SetControlVisibility(void *, s32);
-void AttachChildToVector_02010eb0(void *, void *);
+void AddDisplayChild(void *, void *);
 void SetSpriteAnimParams(void *, s32, s32, s32);
 
 void ov024_021e9340_usa_optimizer_match(void *arg0) {
@@ -104,8 +105,8 @@ void ov024_021e9340_usa_optimizer_match(void *arg0) {
     LoadCharacterGraphicsFile(0x16, &target_021f1828, 0, 0);
     LoadCharacterGraphicsFile(0x25, &target_021f1838, 0, 0);
     LoadCharacterGraphicsFile(0x26, &target_021f184c, 0, 0);
-    LoadSceneResourceFile(&target_021a0b70, 0x10, (s32) &target_021f185c, 0, 0U);
-    LoadSceneResourceFile(&target_021a0b70, 0x20, (s32) &target_021f185c, 0, 0U);
+    QueueObjCharFile(&gOamSystem, 0x10, (s32) &target_021f185c, 0, 0U);
+    QueueObjCharFile(&gOamSystem, 0x20, (s32) &target_021f185c, 0, 0U);
     LoadScreenTilemap(&gMainBg1, &target_021f186c, 0, 0);
     LoadScreenTilemap(&target_021a0af8, &target_021f1880, 0, 0);
     FillTilemapRange(&gSubBg1, 0U);
@@ -179,25 +180,25 @@ void ov024_021e9340_usa_optimizer_match(void *arg0) {
     SetControlVisibility(arg0 + 0x45968, 0);
     M2C_FIELD(arg0, s16 *, 0x4597C) = 0x4B;
     M2C_FIELD(arg0, s16 *, 0x4597E) = 0x28;
-    AttachChildToVector_02010eb0(arg0 + 0x2704, arg0 + 0x44998);
-    AttachChildToVector_02010eb0(arg0 + 0x2704, arg0 + 0x44B08);
-    AttachChildToVector_02010eb0(arg0 + 0x2704, arg0 + 0x44C78);
-    AttachChildToVector_02010eb0(arg0 + 0x2704, arg0 + 0x44DE8);
-    AttachChildToVector_02010eb0(arg0 + 0x2704, arg0 + 0x457F8);
+    AddDisplayChild(arg0 + 0x2704, arg0 + 0x44998);
+    AddDisplayChild(arg0 + 0x2704, arg0 + 0x44B08);
+    AddDisplayChild(arg0 + 0x2704, arg0 + 0x44C78);
+    AddDisplayChild(arg0 + 0x2704, arg0 + 0x44DE8);
+    AddDisplayChild(arg0 + 0x2704, arg0 + 0x457F8);
     var_r7_2 = 0;
     do {
-        AttachChildToVector_02010eb0(arg0 + 0x2704, (void *) ((var_r7_2 * 0x170) + (s32) (arg0 + 0x44F58)));
+        AddDisplayChild(arg0 + 0x2704, (void *) ((var_r7_2 * 0x170) + (s32) (arg0 + 0x44F58)));
         var_r7_2 += 1;
     } while (var_r7_2 < 2);
-    AttachChildToVector_02010eb0(arg0 + 0x2704, arg0 + 0x45238);
-    AttachChildToVector_02010eb0(arg0 + 0x2704, arg0 + 0x453A8);
+    AddDisplayChild(arg0 + 0x2704, arg0 + 0x45238);
+    AddDisplayChild(arg0 + 0x2704, arg0 + 0x453A8);
     var_r7_3 = 0;
     do {
-        AttachChildToVector_02010eb0(arg0 + 0x2704, (void *) ((var_r7_3 * 0x170) + (s32) (arg0 + 0x45518)));
+        AddDisplayChild(arg0 + 0x2704, (void *) ((var_r7_3 * 0x170) + (s32) (arg0 + 0x45518)));
         var_r7_3 += 1;
     } while (var_r7_3 < 2);
-    AttachChildToVector_02010eb0(arg0 + 0x2704, arg0 + 0x45968);
-    AttachChildToVector_02010eb0(arg0 + 0x2704, arg0 + 0x45AD8);
+    AddDisplayChild(arg0 + 0x2704, arg0 + 0x45968);
+    AddDisplayChild(arg0 + 0x2704, arg0 + 0x45AD8);
     LoadMessageBank(&gMessageBank, 0x38);
     M2C_FIELD(arg0, s16 *, 0x45AEC) = 0x80;
     M2C_FIELD(arg0, s16 *, 0x45AEE) = 0x96;

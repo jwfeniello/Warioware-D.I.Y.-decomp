@@ -1,10 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CommitEditedSceneText_021e0ae0 ov013_021e0ae0_usa_CommitEditedSceneText
 #define GetKeyboardResult target_0203b55c
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define gSaveManagerHigh target_021cad24
 #define DrawRecordTitle target_021e1df0
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 #define PlaySoundEffect target_02005ba4
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
@@ -13,7 +13,7 @@ extern "C" {
 extern SaveManagerHigh gSaveManagerHigh;
 extern SceneCallback gRecordHomeHandlers[];
 void GetKeyboardResult(Keyboard *, char *, int), DrawRecordTitle(RecordHome *),
-    RestartControlAnimation(Keyboard *, int), SetAnimationActive(MenuSprite *, int),
+    StartMotionDelay(Keyboard *, int), SetMotionReverse(MenuSprite *, int),
     PlaySoundEffect(u8 *, int);
 }
 
@@ -31,11 +31,11 @@ extern "C" void CommitEditedSceneText_021e0ae0(RecordHome *home) {
   record->title[TITLE_END] = 0;
   GetKeyboardResult(&home->keyboard, record->title, 0);
   DrawRecordTitle(home);
-  RestartControlAnimation(&home->keyboard, 8);
+  StartMotionDelay(&home->keyboard, 8);
   SceneCallback onDone = gRecordHomeHandlers[HOME_HANDLER_NAME_DONE];
   onDone.adjust -= SCENE_CALLBACK_ADJUST;
   home->keyboard.list.done = onDone;
-  SetAnimationActive(&home->keyboard.cancelButton, 0);
-  SetAnimationActive(&home->keyboard.randomButton, 0);
+  SetMotionReverse(&home->keyboard.cancelButton, 0);
+  SetMotionReverse(&home->keyboard.randomButton, 0);
   HOME_WIDGET_ACTIVE_FLAGS(home) &= ~1;
 }

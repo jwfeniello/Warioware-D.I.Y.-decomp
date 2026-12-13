@@ -6,7 +6,7 @@
 #define LoadSpriteTilesToVram target_0204d1b0
 #define StartAnimationSimple target_0200d730
 #define ResolveScriptVariableOperandU8 target_0204c6d4
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define SaveWidgetPositionAndReset target_0200ee98
 /* NAMES END */
 typedef unsigned int u32;
@@ -19,7 +19,7 @@ typedef unsigned char u8;
 extern u32 target_021cc99c;
 u8 ResolveScriptVariableOperandU8(void **, u8 *, u32 *);
 void StartAnimationSimple(void *, s32, s32);
-void UpdateAnimationTimer(void *);
+void ClearMotion(void *);
 void SetControlVisibility(void *, s32);
 void SaveWidgetPositionAndReset(void *);
 void SetEntryAnimation(void *, s32, s32);
@@ -51,7 +51,7 @@ u8 UpdateSoundEditorPanelAnimation(void *arg0) {
         return 1U;
     case 4:
         SaveWidgetPositionAndReset(M2C_FIELD(arg0, void **, 0x120));
-        UpdateAnimationTimer(M2C_FIELD(arg0, void **, 0x120) + 0x24);
+        ClearMotion(M2C_FIELD(arg0, void **, 0x120) + 0x24);
         temp_r0 = M2C_FIELD(arg0, void **, 0x120);
         StartAnimationSimple(temp_r0 + 0x24, 0, (s32) (s16) (M2C_FIELD(M2C_FIELD(temp_r0, void **, 4), s16 *, 8) + 1));
         temp_r0_2 = M2C_FIELD(arg0, void **, 0x120);

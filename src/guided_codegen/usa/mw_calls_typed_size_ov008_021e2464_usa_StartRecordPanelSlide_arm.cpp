@@ -5,7 +5,7 @@
 #define LoadTwoResources target_0200136c
 #define LoadScreenTilemap target_02009380
 #define SetSpriteAnimationIndex target_0200aa2c
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 /* NAMES END */
 #include "wwdiy/makermatic.h"
 typedef unsigned char u8;
@@ -23,7 +23,7 @@ extern int target_021e37bc[];    /* gMakerMaticLengthFrames */
 void LoadTwoResources(char *), LoadScreenTilemap(BgLayer *, char *, int, int),
     SetControlPositionAndRefresh(void *, int, int), SetSpriteAnimationIndex(u8 *, int),
     MoveWidgetToAbsolutePositionAlt(SceneList *, int, int, int, int),
-    RestartControlAnimation(SceneList *, unsigned short);
+    StartMotionDelay(SceneList *, unsigned short);
 }
 /* The scene seen as its second base class, at 0x38 (the receiver of its
  * callbacks); static_cast keeps the null check of the retail code. */
@@ -55,6 +55,6 @@ extern "C" void StartGameLengthDemo(MakerMatic *scene) {
   SetControlPositionAndRefresh(&scene->longList, 0, 0);
   MoveWidgetToAbsolutePositionAlt(&scene->longList, MAKERMATIC_LONG_SCROLL, 0, 480, 1);
   scene->lengthList.receiver = (u8 *)static_cast<Parent *>((Scene *)scene);
-  RestartControlAnimation(&scene->lengthList, target_021e37bc[scene->length] - 15);
+  StartMotionDelay(&scene->lengthList, target_021e37bc[scene->length] - 15);
   MAKERMATIC_SET_CALLBACK(scene->lengthList.done, MAKERMATIC_CB_LENGTH_DEMO_WAIT);
 }

@@ -1,7 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartClosingFade ov002_021e63c8_usa_StartCursorTransition
 #define ResetMenuSoundState target_02005f8c
-#define ShowControlWithParams target_02012198
+#define gSound target_020ca010
+#define StartDisplayFade target_02012198
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -12,8 +13,8 @@ extern "C" {
 /* data_020c0b56: set by ExitShop (see gShopEntryMode); data_020ca010: the
  * sound system ResetMenuSoundState works on; data_0219f010 + 0xD3: a flag
  * of main (FocusSelectedMenuSlot sets it). */
-extern u8 target_020c0b56, target_020ca010[], target_0219f010[];
-void ShowControlWithParams(SceneFade *, int, int, int, int), ResetMenuSoundState(u8 *, int);
+extern u8 target_020c0b56, gSound[], target_0219f010[];
+void StartDisplayFade(SceneFade *, int, int, int, int), ResetMenuSoundState(u8 *, int);
 }
 
 /* The shop's closing transition: locks the scene control (flag21 bit 0
@@ -27,9 +28,9 @@ extern "C" void StartClosingFade(ShopScene *scene, MemberCallbackRecord then, in
   if (!frames)
     frames = 16;
   scene->transitionFrames = frames;
-  ShowControlWithParams(&scene->fade, SCENE_FADE_OUT, scene->transitionFrames, 8, 1);
+  StartDisplayFade(&scene->fade, SCENE_FADE_OUT, scene->transitionFrames, 8, 1);
   *(MemberCallbackRecord *)&scene->fade.done = then;
   if (target_020c0b56)
-    ResetMenuSoundState(target_020ca010, 16);
+    ResetMenuSoundState(gSound, 16);
   target_0219f010[0xd3] = 0;
 }

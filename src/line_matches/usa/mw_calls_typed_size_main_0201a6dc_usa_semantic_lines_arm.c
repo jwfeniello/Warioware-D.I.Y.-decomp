@@ -9,21 +9,25 @@ typedef unsigned short u16;
 
 u16  ByteSwap16(u16, s32);
 
-void PackByteIntoHalfword(u16 *arg0, u16 *arg1, s32 arg2) {
-    s32 temp_r1;
-    s32 temp_r1_2;
-    s32 var_r0;
+/* Stores the low byte of *source in the high byte of the packet header
+ * word *destination; with reverseBytes the header is byte-swapped, so it
+ * goes to the low byte. GetPacketHighByte (0x0201d360) probably reads it
+ * back. ByteSwap16 takes one argument; the second is a leftover that the
+ * retail register use needs. */
+void PackByteIntoHalfword(u16 *source, u16 *destination, s32 reverseBytes) {
+    s32 old;
+    s32 cleared;
+    s32 result;
 
-    temp_r1 = *arg1;
-    if (arg2 != 0) {
-        temp_r1_2 = temp_r1 & ~0xFF;
-        *arg1 = temp_r1_2;
-        u32 call_value_9_0 = (u32)((u16) (*arg0 << 8));
-        var_r0 = *arg1 | ByteSwap16(call_value_9_0, (s32) temp_r1_2);
+    old = *destination;
+    if (reverseBytes != 0) {
+        cleared = old & ~0xFF;
+        *destination = cleared;
+        u32 field = (u32)((u16) (*source << 8));
+        result = *destination | ByteSwap16(field, (s32) cleared);
     } else {
-        *arg1 = temp_r1 & ~0xFF00;
-        var_r0 = *arg1 | (u16) (*arg0 << 8);
+        *destination = old & ~0xFF00;
+        result = *destination | (u16) (*source << 8);
     }
-    *arg1 = var_r0;
+    *destination = result;
 }
-

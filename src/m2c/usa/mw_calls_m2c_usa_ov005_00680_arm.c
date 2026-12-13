@@ -2,6 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define IsTransferChannelIdle ov005_021ff5a0_usa_m2c
 #define GetTransferModeIndex ov005_021ff568_usa_m2c
+#define gMpMgr target_021a2b34
 #define GetTransferChannelMode target_0201dc78
 #define CountActiveChannels target_0201e204
 /* NAMES END */
@@ -10,14 +11,14 @@ typedef int s32;
 typedef unsigned char u8;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-extern void *target_021a2b34;
+extern void *gMpMgr;
 s32 GetTransferChannelMode();
 u32 CountActiveChannels();
 
 s32 IsTransferChannelIdle(void) {
     void *temp_r4;
 
-    temp_r4 = target_021a2b34;
+    temp_r4 = gMpMgr;
     if ((GetTransferChannelMode(temp_r4) == 4) || (CountActiveChannels(temp_r4) < 2U)) {
         return 1;
     }

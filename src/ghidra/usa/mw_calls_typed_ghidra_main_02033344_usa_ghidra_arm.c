@@ -4,7 +4,7 @@
 #define DestroySoundHandle target_02005b70
 #define DestructPaletteResource target_0200794c
 #define DestroyArray target_020b6020
-#define FreeImageBufferB target_02012b0c
+#define DestructBitmapData target_02012b0c
 #define DestructWidgetParts_0203237c target_0203237c
 #define FreeHeapLocked target_0200274c
 /* NAMES END */
@@ -14,7 +14,7 @@ typedef int s32;
 typedef s32 M2C_UNK;
 
 extern M2C_UNK ** DestructPaletteResource();   /* destroys a palette resource */
-extern M2C_UNK ** FreeImageBufferB();
+extern M2C_UNK ** DestructBitmapData();
 extern s32 DestroySoundHandle();
 extern s32 DestructWidgetParts_0203237c();
 extern u32 target_020c0ea0;  /* the display's vtable */
@@ -37,7 +37,7 @@ MicrogameDisplay * DestructMicrogameDisplay(MicrogameDisplay *display)
     FreeHeapLocked(display->objectTiles);
     display->objectTiles = 0;
   }
-  FreeImageBufferB(&display->background);
+  DestructBitmapData(&display->background);
   DestroySoundHandle((int)display->resultPlayer);
   DestroySoundHandle((int)display->soundPlayer);
   DestroySoundHandle((int)display->sound10C0);

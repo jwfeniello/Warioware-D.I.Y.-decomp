@@ -1,11 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ActivateButtonAndPlaySound target_02037bd4
+#define gSound target_020ca010
 #define gMessageBank target_021a2760
 #define IsComicPanelLocked target_021e25fc
 #define IsComicTitleLocked target_021e2648
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define ResetMenuSoundState target_02005f8c
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 #define SetControlVisibility target_0200ea20
 #define DrawEditorPromptBackground target_02038ca0
 #define GetMessageString target_0200c3cc
@@ -19,12 +20,12 @@ struct Flags {
 };
 extern "C" {
 extern int gComicHomeTab, gComicSelectedPanel;
-extern u8 target_020ca010[], gMessageBank[];
+extern u8 gSound[], gMessageBank[];
 extern MemberCallbackRecord gComicHomeCallbacks[COMIC_HOME_CALLBACKS];
 int IsComicPanelLocked(ComicHome *, int), IsComicTitleLocked(ComicHome *);
 void ActivateButtonAndPlaySound(ComicHome *, MenuSprite *, int, int, int),
-    ShowControlWithParams(SceneFade *, int, int, int, int), ResetMenuSoundState(u8 *, int),
-    RestartControlAnimation(SceneList *, int), SetControlVisibility(SceneWidget *, int),
+    StartDisplayFade(SceneFade *, int, int, int, int), ResetMenuSoundState(u8 *, int),
+    StartMotionDelay(SceneList *, int), SetControlVisibility(SceneWidget *, int),
     DrawEditorPromptBackground(ComicHome *, CanvasSurface *, u8 *);
 u8 *GetMessageString(u8 *, int);
 }
@@ -46,17 +47,17 @@ extern "C" void ov014_021e03d4_usa_ActivateSelectedRecordTab(ComicHome *home,
   case COMIC_TAB_PANELS:
     ActivateButtonAndPlaySound(home, button, 0, !IsComicPanelLocked(home, gComicSelectedPanel) ? PRESS_NORMAL : PRESS_LOCKED,
                     0);
-    ShowControlWithParams(&home->fade, COMIC_FADE_OUT, COMIC_FADE_FRAMES, 1, 1);
+    StartDisplayFade(&home->fade, COMIC_FADE_OUT, COMIC_FADE_FRAMES, 1, 1);
     {
       MemberCallbackRecord action = gComicHomeCallbacks[COMIC_CB_PAINT_PANEL];
       action.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
       *(MemberCallbackRecord *)&home->fade.done = action;
     }
-    ResetMenuSoundState(target_020ca010, COMIC_MUSIC_FADE_FRAMES);
+    ResetMenuSoundState(gSound, COMIC_MUSIC_FADE_FRAMES);
     break;
   case COMIC_TAB_TITLE:
     ActivateButtonAndPlaySound(home, button, 0, !IsComicTitleLocked(home) ? PRESS_NORMAL : PRESS_LOCKED, 0);
-    RestartControlAnimation(&home->base.control, COMIC_CONTROL_FRAMES);
+    StartMotionDelay(&home->base.control, COMIC_CONTROL_FRAMES);
     {
       MemberCallbackRecord action = gComicHomeCallbacks[COMIC_CB_EDIT_TITLE];
       action.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;

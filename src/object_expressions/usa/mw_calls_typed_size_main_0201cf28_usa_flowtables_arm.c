@@ -1,25 +1,22 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define MarkChannelRequestDone main_0201cf28_usa_flowtables
+#define HandleClaimRecord main_0201cf28_usa_flowtables
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
+#include "wwdiy/multiplayer.h"
 typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
 
-void MarkChannelRequestDone(s32 *arg0, u8 arg1, s32 arg2) {
-    u32 var_lr;
-    void *temp_ip;
+/* Handles an MP_RECORD_CLAIM from `aid`: the registered receiver with
+ * that AID and tag is marked as claimed by a sender. */
+void HandleClaimRecord(MpSRMgr *manager, u8 aid, int tag) {
+    unsigned i;
+    MpRecvHandle *receiver;
 
-    for (var_lr = 0; var_lr < 0x10U; var_lr += 1) {
-    temp_ip = M2C_FIELD(&arg0[var_lr], void **, 0x16D4);
-    if ((temp_ip != NULL) && (arg1 == M2C_FIELD(temp_ip, s32 *, 0x2C)) && (arg2 == M2C_FIELD(temp_ip, s32 *, 0x30))) {
-        M2C_FIELD(temp_ip, s8 *, 0x34) = 1;
+    for (i = 0; i < MP_MAX_HANDLES; i += 1) {
+    receiver = manager->receivers[i];
+    if ((receiver != 0) && (aid == receiver->aid) && (tag == receiver->tag)) {
+        receiver->claimed = 1;
         break;
     }
     }
     return;
 }
-

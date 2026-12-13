@@ -2,6 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define TogglePlayPause ov020_021e4354_usa_embedded_dispatch
 #define SetControlVisibility target_0200ea20
+#define gLid target_021a2b3c
 #define NNS_SndPlayerPause target_0208c2dc
 #define PlaySoundEffect target_02005ba4
 #define NNS_SndPlayerStopSeqByPlayerNo target_0208c240
@@ -13,7 +14,7 @@
 #include "wwdiy/microgame_play.h"
 
 /* data_021a2b3c, the object InitLidCallbacks gets at start-up. */
-extern unsigned char target_021a2b3c[];
+extern unsigned char gLid[];
 extern "C" int WakeThreadIfNotDone(void *thread);
 extern "C" int OS_IsThreadTerminated(void *thread);
 extern "C" int WakeThreadLocked(void *thread);
@@ -82,7 +83,7 @@ extern "C" void TogglePlayPause(MicrogamePlayScene *scene) {
         scene->onPause();
         gPalettes[PALETTE_MAIN_BG].colors[PALETTE_BACKDROP] = BACKDROP_PAUSED;
         gPalettes[PALETTE_SUB_BG].colors[PALETTE_BACKDROP] = BACKDROP_PAUSED;
-        target_021a2b3c[LID_STATE_BYTE] = (unsigned char) (target_021a2b3c[LID_STATE_BYTE] & ~LID_STATE_PLAYING);
+        gLid[LID_STATE_BYTE] = (unsigned char) (gLid[LID_STATE_BYTE] & ~LID_STATE_PLAYING);
         return;
     }
     SetControlVisibility(&play->list2C2C, 1);
@@ -97,5 +98,5 @@ extern "C" void TogglePlayPause(MicrogamePlayScene *scene) {
     scene->onResume();
     gPalettes[PALETTE_MAIN_BG].colors[PALETTE_BACKDROP] = BACKDROP_PLAYING;
     gPalettes[PALETTE_SUB_BG].colors[PALETTE_BACKDROP] = BACKDROP_PLAYING;
-    target_021a2b3c[LID_STATE_BYTE] = (unsigned char) (target_021a2b3c[LID_STATE_BYTE] | LID_STATE_PLAYING);
+    gLid[LID_STATE_BYTE] = (unsigned char) (gLid[LID_STATE_BYTE] | LID_STATE_PLAYING);
 }

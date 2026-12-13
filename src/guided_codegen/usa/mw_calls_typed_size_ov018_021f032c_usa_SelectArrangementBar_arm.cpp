@@ -20,8 +20,8 @@
 #define SetPromptTextImmediate target_02039814
 #define InitTempoTiming target_020346e8
 #define DoNothing_021f5ba0 target_021f5ba0
-#define UpdateAnimationTimer target_0200d814
-#define SetWidgetPosition target_0200e560
+#define ClearMotion target_0200d814
+#define SetMotionOffset target_0200e560
 #define RefreshArrangementBarControls_021f3af0 target_021f3af0
 #define IsArrangementBarEditable target_021f7a8c
 #define HasBlankPatternSlot target_021f7958
@@ -46,8 +46,8 @@ void PlaySoundEffect(MusicSound *, int), SetArrangementMode(ArrangementScene *, 
     SetPromptTextImmediate(ArrangementScene *, int), SetSpriteAnimationIndex(u8 *, int),
     SetEntryAnimation(MusicWidget *, int, int), SetControlVisibility(void *, int),
     InitTempoTiming(MusicTiming *, int), MoveArrangementPlaybackToSlot(ArrangementScene *, int),
-    DoNothing_021f5ba0(ArrangementScene *, int), UpdateAnimationTimer(u8 *),
-    SetWidgetPosition(MusicWidget *, short, short),
+    DoNothing_021f5ba0(ArrangementScene *, int), ClearMotion(u8 *),
+    SetMotionOffset(MusicWidget *, short, short),
     RefreshArrangementBarControls_021f3af0(ArrangementScene *);
 int IsArrangementHighlighting(ArrangementScene *), IsArrangementPlaying(ArrangementScene *),
     IsArrangementBarEditable(ArrangementScene *, int),
@@ -156,10 +156,10 @@ extern "C" void SelectArrangementBar(ArrangementScene *scene, MusicWidget *bar) 
     scene->grabY = touchY - y;
     scene->dragSlot = slot;
     SetArrangementMode(scene, ARRANGE_DRAGGING_BAR);
-    UpdateAnimationTimer(scene->widgets[ARRANGE_DROP_MARKER].motion);
+    ClearMotion(scene->widgets[ARRANGE_DROP_MARKER].motion);
     scene->widgets[ARRANGE_DROP_MARKER].x = x + 10;
     scene->widgets[ARRANGE_DROP_MARKER].y = y;
-    SetWidgetPosition(&scene->widgets[ARRANGE_DROP_MARKER], 0, 0);
+    SetMotionOffset(&scene->widgets[ARRANGE_DROP_MARKER], 0, 0);
     SET_CALLBACK(bar, callback74, 55);
     SET_CALLBACK(bar, callback5C, 54);
     scene->barDragActive = 1;

@@ -1,38 +1,45 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define PackCardTransferCommand main_0200289c_usa_compiled_candidate
+#define QueueDmaFill main_0200289c_usa_compiled_candidate
 #define EnqueueDmaRequest target_02002b8c
 /* NAMES END */
+#include "wwdiy/system.h"
 typedef unsigned int u32;
 typedef int s32;
 
-void EnqueueDmaRequest(void *, void *);
+void EnqueueDmaRequest(DmaQueue *, void *);
 
-void PackCardTransferCommand(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+/* Queues a DMA fill of `size` bytes at `dest` with `value`, in 16-bit
+ * units when `width` is DMA_WIDTH_16 and 32-bit ones otherwise (the name
+ * QueueDmaFill is wrong). The command is a DmaCommand; its
+ * target word is built with masks (address, channel 3 at bits 28-29, the
+ * width at bit 30, fill at bit 31) and the width is tested twice, as in
+ * the matched source: the DmaTarget bitfields compile to one test less. */
+void QueueDmaFill(DmaQueue *queue, s32 dest, s32 value, s32 size, s32 width) {
     struct {
-        s32 sp0;
-        s32 sp4;
-        s32 sp8;
-        s32 spC;
-    } frame;
+        s32 source;
+        s32 target;
+        s32 size;
+        s32 owned;
+    } command;
 
-    s32 var_lr;
-    s32 var_r1;
+    s32 bit;
+    s32 wide;
 
-    frame.sp4 = (((frame.sp4 & 0xF0000000) | (arg1 & ~0xF0000000)) & ~0x30000000) | 0x30000000;
-    if (arg4 != 0x10) {
-        var_r1 = 1;
+    command.target = (((command.target & 0xF0000000) | (dest & ~0xF0000000)) & ~0x30000000) | 0x30000000;
+    if (width != DMA_WIDTH_16) {
+        wide = 1;
     } else {
-        var_r1 = 0;
+        wide = 0;
     }
-    frame.sp0 = arg2;
-    if (var_r1 != 0) {
-        var_lr = 1;
+    command.source = value;
+    if (wide != 0) {
+        bit = 1;
     } else {
-        var_lr = 0;
+        bit = 0;
     }
-    frame.sp4 = (((frame.sp4 & ~0x40000000) | ((u32) (var_lr << 0x1F) >> 1)) & ~0x80000000) | 0x80000000;
-    frame.sp8 = arg3;
-    frame.spC = 0;
-    EnqueueDmaRequest(arg0, &frame.sp0);
+    command.target = (((command.target & ~0x40000000) | ((u32) (bit << 0x1F) >> 1)) & ~0x80000000) | 0x80000000;
+    command.size = size;
+    command.owned = 0;
+    EnqueueDmaRequest(queue, &command.source);
 }

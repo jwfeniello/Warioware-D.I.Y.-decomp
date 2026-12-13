@@ -1,12 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetUpMakerMaticScreen ov008_021df038_usa_Function
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define SetControlVisibility target_0200ea20
 #define gScreens target_020c94f4
 #define LoadScreenTilemap target_02009380
 #define AttachSpriteWidgetToVector target_020114b0
 #define SetEntryAnimation target_02011960
-#define StartWidgetMotionDefault target_0200d75c
+#define PushShownMotionKeyframe target_0200d75c
 #define gMessageBank target_021a2760
 #define gBgLayers target_021a0ad0
 #define SetWidgetPositionX target_0200f5e0
@@ -27,7 +27,7 @@
 #define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
 #define LoadCharacterGraphicsFile target_020088e0
-#define LoadSceneCharResource target_0200aff0
+#define LoadObjCharFile target_0200aff0
 #define ResetBackgroundLayers target_02009b20
 #define AllocateTileBuffer target_02008d08
 #define ReloadBackgroundPalettes target_02009b8c
@@ -38,7 +38,7 @@
 #define IsStorageFlag2Clear target_02039df4
 #define StartSlideInFromLeft target_0200f3b4
 #define SetSpriteAnimParams target_020118bc
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define LoadKeyboard target_0203ac8c
 #define InitCanvasSurface target_01ff82f0
 #define OpenCategorySelectionScreen target_021dfd6c
@@ -60,7 +60,7 @@ void ApplyDisplaySettings(ScreenSettings *);
 void LoadTwoResources(char *);
 void LoadBackgroundDefault(PaletteBuffer *, s32, char *, s32);
 void LoadCharacterGraphicsFile(s32, char *, s32, s32);
-void LoadSceneCharResource(s32, char *, s32, s32);
+void LoadObjCharFile(s32, char *, s32, s32);
 void ResetBackgroundLayers(BgLayer *);
 void AllocateTileBuffer(BgLayer *, s32);
 void ReloadBackgroundPalettes(BgLayer *);
@@ -80,12 +80,12 @@ void SetEntryAnimation(MakerMaticSprite *, s32, s32);
 void StartSlideInFromLeft(MakerMaticSprite *, s32, s32, u8 *, unsigned long long);
 void SetSpriteAnimParams(MenuPromptSprite *, s32, s32, s32);
 void SetControlVisibility(void *, s32);
-void AttachChildToVector_02010eb0(SceneList *, void *);
-void ShowControlWithParams(SceneFade *, s32, s32, s32, s32);
+void AddDisplayChild(SceneList *, void *);
+void StartDisplayFade(SceneFade *, s32, s32, s32, s32);
 void LoadKeyboard(Keyboard *, s32, s32, s32, s32);
 s32 GetMessageString(u8 *, s32);
 void DrawMakerLabelText(MakerMatic *, MakerMaticSprite *, s32);
-void StartWidgetMotionDefault(u8 *, s32, s32, s32, s32, s32);
+void PushShownMotionKeyframe(u8 *, s32, s32, s32, s32, s32);
 void StartAnimationSimple(u8 *, s32, s32);
 void InitCanvasSurface(CanvasSurface *, s32, s32);
 void OpenCategorySelectionScreen(MakerMatic *);
@@ -161,7 +161,7 @@ extern "C" void SetUpMakerMaticScreen(MakerMatic *scene)
     LoadBackgroundDefault(gPalettes, 0x34, target_021e63b0, 0);
     LoadBackgroundDefault(gPalettes, 0x38, target_021e63c0, 0);
     LoadCharacterGraphicsFile(0x34, target_021e63d0, 0, 1);
-    LoadSceneCharResource(0x30, target_021e63e0, 0, 1);
+    LoadObjCharFile(0x30, target_021e63e0, 0, 1);
     ResetBackgroundLayers(gBgLayers);
     AllocateTileBuffer(&gSubBg1, 3);
     ReloadBackgroundPalettes(gBgLayers);
@@ -230,20 +230,20 @@ extern "C" void SetUpMakerMaticScreen(MakerMatic *scene)
     scene->fade.receiver = RECEIVER(scene);
     scene->fade.flag21 = 1;
 
-    AttachChildToVector_02010eb0(&scene->base.control, &scene->categoryList);
-    AttachChildToVector_02010eb0(&scene->base.control, &scene->list23714);
-    AttachChildToVector_02010eb0(&scene->base.control, &scene->slotButtonList);
-    AttachChildToVector_02010eb0(&scene->base.control, &scene->slotList);
-    AttachChildToVector_02010eb0(&scene->base.control, &scene->lengthList);
-    AttachChildToVector_02010eb0(&scene->base.control, &scene->shortList);
-    AttachChildToVector_02010eb0(&scene->base.control, &scene->longList);
-    AttachChildToVector_02010eb0(&scene->base.control, &scene->patternList);
-    AttachChildToVector_02010eb0(&scene->base.control, &scene->comicList);
-    AttachChildToVector_02010eb0(&scene->base.control, &scene->promptSprite);
-    AttachChildToVector_02010eb0(&scene->base.control, &scene->base.widgets[0]);
-    AttachChildToVector_02010eb0(&scene->base.control, &scene->keyboard);
-    AttachChildToVector_02010eb0(&scene->base.control, &scene->base.promptList);
-    AttachChildToVector_02010eb0(&scene->base.control, &scene->fade);
+    AddDisplayChild(&scene->base.control, &scene->categoryList);
+    AddDisplayChild(&scene->base.control, &scene->list23714);
+    AddDisplayChild(&scene->base.control, &scene->slotButtonList);
+    AddDisplayChild(&scene->base.control, &scene->slotList);
+    AddDisplayChild(&scene->base.control, &scene->lengthList);
+    AddDisplayChild(&scene->base.control, &scene->shortList);
+    AddDisplayChild(&scene->base.control, &scene->longList);
+    AddDisplayChild(&scene->base.control, &scene->patternList);
+    AddDisplayChild(&scene->base.control, &scene->comicList);
+    AddDisplayChild(&scene->base.control, &scene->promptSprite);
+    AddDisplayChild(&scene->base.control, &scene->base.widgets[0]);
+    AddDisplayChild(&scene->base.control, &scene->keyboard);
+    AddDisplayChild(&scene->base.control, &scene->base.promptList);
+    AddDisplayChild(&scene->base.control, &scene->fade);
 
     SetControlVisibility(&scene->categoryList, 1);
     SetControlVisibility(&scene->list23714, 0);
@@ -254,7 +254,7 @@ extern "C" void SetUpMakerMaticScreen(MakerMatic *scene)
     SetControlVisibility(&scene->longList, 0);
     SetControlVisibility(&scene->patternList, 0);
     SetControlVisibility(&scene->comicList, 0);
-    ShowControlWithParams(&scene->fade, SCENE_FADE_IN, 0x10, 1, 1);
+    StartDisplayFade(&scene->fade, SCENE_FADE_IN, 0x10, 1, 1);
     scene->fade.done = gNoCallback;
     LoadKeyboard(&scene->keyboard, 0x370, 0xc, 0x68, 0x34);
     scene->keyboard.list.receiver = RECEIVER(scene);
@@ -269,12 +269,12 @@ extern "C" void SetUpMakerMaticScreen(MakerMatic *scene)
     SetEntryAnimation(&scene->categories[MAKERMATIC_CATEGORY_COMIC], 0, 0);
     SetEntryAnimation(&scene->categories[MAKERMATIC_CATEGORY_RECORD], 0, 0);
 
-    StartWidgetMotionDefault(scene->categories[MAKERMATIC_CATEGORY_DECOR].motion, 0, -1, 0, -0x2d, 5);
-    StartWidgetMotionDefault(scene->categories[MAKERMATIC_CATEGORY_DECOR].motion, 0xf, -1, 0, 0, 5);
-    StartWidgetMotionDefault(scene->categories[MAKERMATIC_CATEGORY_DECOR + 1].motion, 0, -1, -0x50, 0, 7);
-    StartWidgetMotionDefault(scene->categories[MAKERMATIC_CATEGORY_DECOR + 1].motion, 0xf, -1, 0, 0, 7);
-    StartWidgetMotionDefault(scene->categories[MAKERMATIC_CATEGORY_DECOR + 2].motion, 0, -1, 0x50, 0, 7);
-    StartWidgetMotionDefault(scene->categories[MAKERMATIC_CATEGORY_DECOR + 2].motion, 0xf, -1, 0, 0, 7);
+    PushShownMotionKeyframe(scene->categories[MAKERMATIC_CATEGORY_DECOR].motion, 0, -1, 0, -0x2d, 5);
+    PushShownMotionKeyframe(scene->categories[MAKERMATIC_CATEGORY_DECOR].motion, 0xf, -1, 0, 0, 5);
+    PushShownMotionKeyframe(scene->categories[MAKERMATIC_CATEGORY_DECOR + 1].motion, 0, -1, -0x50, 0, 7);
+    PushShownMotionKeyframe(scene->categories[MAKERMATIC_CATEGORY_DECOR + 1].motion, 0xf, -1, 0, 0, 7);
+    PushShownMotionKeyframe(scene->categories[MAKERMATIC_CATEGORY_DECOR + 2].motion, 0, -1, 0x50, 0, 7);
+    PushShownMotionKeyframe(scene->categories[MAKERMATIC_CATEGORY_DECOR + 2].motion, 0xf, -1, 0, 0, 7);
     StartAnimationSimple(scene->categories[MAKERMATIC_CATEGORY_DECOR + 3].motion, 0, -1);
     StartAnimationSimple(scene->categories[MAKERMATIC_CATEGORY_DECOR + 3].motion, 0x51, 0xe0);
 

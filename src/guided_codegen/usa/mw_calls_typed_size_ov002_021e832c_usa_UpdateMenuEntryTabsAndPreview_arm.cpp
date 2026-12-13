@@ -2,7 +2,7 @@
 #define RefreshRankingTabs ov002_021e832c_usa_UpdateMenuEntryTabsAndPreview
 #define SetEntryAnimation target_02011960
 #define SetSelectedEntryPanelCallback target_021e5c04
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define StartStatRowsDelay target_021e6574
 #define SetControlVisibility target_0200ea20
 #define gNoCallback target_020bfc00
@@ -20,7 +20,7 @@ extern int gShopShelfPage, gShopEntryTab, gShopSlot;
 void SetEntryAnimation(MenuSprite *, int, int), target_021e471c(ShopScene *, SceneList *),
     SetMenuSecondaryActionButtons(ShopScene *, int, int, MemberCallbackRecord),
     ResetMenuPanelLayout(ShopCase *), StartStatRowsDelay(ShopScene *),
-    SetSelectedEntryPanelCallback(ShopScene *, int), SetAnimationActive(MenuSprite *, int),
+    SetSelectedEntryPanelCallback(ShopScene *, int), SetMotionReverse(MenuSprite *, int),
     SetControlVisibility(MenuSprite *, int);
 ShopRankEntry *GetRankingEntry(ShopScene *, int, int, int);
 }
@@ -57,14 +57,14 @@ extern "C" void RefreshRankingTabs(ShopScene *scene, int animate) {
       StartStatRowsDelay(scene);
     else
       SetSelectedEntryPanelCallback(scene, 1);
-    SetAnimationActive(&scene->secondaryActionButtons[3], 1);
+    SetMotionReverse(&scene->secondaryActionButtons[3], 1);
     SetControlVisibility(&scene->entrySprites[SHOP_RANKING_CURSOR], 1);
   } else {
     if (SHOP_FLAG_BITS(scene)->statsShown)
       SetSelectedEntryPanelCallback(scene, 0);
-    SetAnimationActive(&scene->secondaryActionButtons[3], 0);
+    SetMotionReverse(&scene->secondaryActionButtons[3], 0);
     SetControlVisibility(&scene->entrySprites[SHOP_RANKING_CURSOR], 0);
   }
   scene->secondaryActionButtons[3].flags |= SCENE_CONTROL_LOCKED;
-  SetAnimationActive(&scene->panelSprites[1], 0);
+  SetMotionReverse(&scene->panelSprites[1], 0);
 }

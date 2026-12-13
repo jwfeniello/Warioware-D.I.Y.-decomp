@@ -4,7 +4,7 @@
 #define gEditLock target_021a2c24
 #define gShipFiles target_021e419c
 #define LoadMessageBank target_0200c2e0
-#define FreeResourceSlot target_0200c390
+#define FreeMessageBank target_0200c390
 #define GetMessageString target_0200c3cc
 /* NAMES END */
 #include "wwdiy/ship_screen.h"
@@ -15,7 +15,7 @@ extern int gEditLock;
  * the string "wari". */
 extern const char *gShipFiles;
 extern u8 gMessageBank[];
-void LoadMessageBank(u8 *, int), FreeResourceSlot(u8 *, int);
+void LoadMessageBank(u8 *, int), FreeMessageBank(u8 *, int);
 const char *GetMessageString(u8 *, int);
 }
 
@@ -44,5 +44,5 @@ extern "C" void MakeShipCode(ShipScreen *, char *out,
   if (out)
     for (int i = 0; i < SHIP_CODE_BYTES; i++)
       *out++ = text[i];
-  FreeResourceSlot(gMessageBank, SHIP_BANK_CODES);
+  FreeMessageBank(gMessageBank, SHIP_BANK_CODES);
 }

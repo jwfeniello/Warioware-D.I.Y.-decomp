@@ -3,7 +3,7 @@
 #define ClearChannelRecordsForBoth main_0201ba70_usa_m2c_sweep_sp2p4_frame_18
 #define EnqueueChannelRecordsForMask main_0201bac4_usa_m2c_sweep_sp2p4_frame_18
 #define EnqueueClaimRecord main_0201bcfc_usa_m2c_sweep_sp2p4_frame_18
-#define EnqueueChannelRecordType7 main_0201bd40_usa_m2c_sweep_sp2p4_frame_18
+#define QueueRejectRecord main_0201bd40_usa_m2c_sweep_sp2p4_frame_18
 #define EnqueueChannelRecord target_0201b9c4
 #define ClearChannelRecord target_0201b554
 /* NAMES END */
@@ -78,7 +78,7 @@ void EnqueueClaimRecord(s32 *arg0, void *arg1) {
     EnqueueChannelRecord((s32) arg0, &frame.sp0);
 }
 
-void EnqueueChannelRecordType7(s32 *arg0, u8 arg1, s32 arg2) {
+void QueueRejectRecord(s32 *arg0, u8 arg1, s32 arg2) {
     struct {
         u8 sp0;
         u8 pad_1[3];

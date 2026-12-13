@@ -2,7 +2,7 @@
 #define ResetEditorPanel ov019_02204a00_usa_ResetEditorPanel
 #define SetControlVisibility target_0200ea20
 #define gNoCallback target_020bfc00
-#define StartWidgetMotionDefault target_0200d75c
+#define PushShownMotionKeyframe target_0200d75c
 #define SetEditorListControlsVisibility target_02034430
 #define LoadEditorPanelTiles_Surface25A0 target_021f697c
 #define LoadEditorPanelTiles_Surface25C8 target_021f69e8
@@ -34,7 +34,7 @@ void LoadEditorListTilemap_021f7bf8(MicrogameEditor *);
 void SnapWidgetToAbsolutePosition(EditorPanel *);
 /* Adds a key frame to a motion record: at frame `time` the control is at
  * (x, y). The last argument is probably the easing. */
-void StartWidgetMotionDefault(unsigned char *motion, int time, int, int x, int y, int);
+void PushShownMotionKeyframe(unsigned char *motion, int time, int, int x, int y, int);
 }
 /* A callback taken from the table is made a member of the scene control
  * at 0x38: its this adjustment is stored doubled (112 = 2 x 0x38). */
@@ -63,9 +63,9 @@ extern "C" void ResetEditorPanel(MicrogameEditor *editor) {
   LoadEditorPanelTilemap_021f7c94(editor);
   LoadEditorListTilemap_021f7bf8(editor);
   SnapWidgetToAbsolutePosition(&editor->previewPanel);
-  StartWidgetMotionDefault(editor->previewPanel.animation, 0, -1, -12, 147, 4);
-  StartWidgetMotionDefault(editor->previewPanel.animation, 8, -1, -12, 0, 0);
-  StartWidgetMotionDefault(editor->previewPanel.animation, 20, -1, -12, 0, 0);
+  PushShownMotionKeyframe(editor->previewPanel.animation, 0, -1, -12, 147, 4);
+  PushShownMotionKeyframe(editor->previewPanel.animation, 8, -1, -12, 0, 0);
+  PushShownMotionKeyframe(editor->previewPanel.animation, 20, -1, -12, 0, 0);
   {
     MemberCallbackRecord p = {
         target_0220b5e0[PANEL_RAISED_CALLBACK].functionAddress,

@@ -3,55 +3,46 @@
 #define GetTilemapCell main_0200967c_usa_cache_types
 #define GetTilemapCellAddress target_020099ec
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
+#include "wwdiy/widget.h"
 typedef unsigned short u16;
-typedef unsigned char u8;
 
-struct Data_GetTilemapCell_arg0 {
-    u8 padding_0[10];
-    u16 field_a;
-};
-struct Data_GetTilemapCellAddress_arg0 {
-    u8 padding_0[10];
-    u16 field_a;
-};
-u16 * GetTilemapCellAddress(struct Data_GetTilemapCellAddress_arg0 *, u32, s32);
+u16 *GetTilemapCellAddress(Tilemap *map, unsigned x, int y);
 
-s32 GetTilemapCell(struct Data_GetTilemapCell_arg0 *arg0, u32 arg1, u32 arg2)
+/* Returns cell (x, y), or 0 outside the map. */
+int GetTilemapCell(Tilemap *map, unsigned x, unsigned y)
 {
-  s32 var_r1;
-  u16 *temp_r0;
-  u16 var_r2;
-  if (arg1 >= ((u32) arg0->field_a))
+  int cellBytes;
+  u16 *cell;
+  u16 value;
+  if (x >= map->width)
   {
     return 0;
   }
-  if (arg2 >= ((u32) (*((u16 *) (((u8 *) arg0) + 0xC)))))
+  if (y >= map->height)
   {
     return 0;
   }
-  temp_r0 = GetTilemapCellAddress((struct Data_GetTilemapCellAddress_arg0 *) arg0, arg1, (s32) arg2);
-  var_r2 = 0;
-  if ((*((u16 *) (((u8 *) arg0) + 0xE))) == 1)
+  cell = GetTilemapCellAddress(map, x, (int) y);
+  value = 0;
+  if (map->format == TILEMAP_AFFINE)
   {
-    var_r1 = 1;
+    cellBytes = 1;
   }
   else
   {
-    var_r1 = 2;
+    cellBytes = 2;
   }
-  switch (var_r1)
+  switch (cellBytes)
   {
     case 2:
-      var_r2 = *temp_r0;
+      value = *cell;
       break;
 
     case 1:
-      var_r2 = *((unsigned char *)(temp_r0));
+      value = *((unsigned char *)(cell));
       break;
 
   }
 
-  return (s32) var_r2;
+  return (int) value;
 }

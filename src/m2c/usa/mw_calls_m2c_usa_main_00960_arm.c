@@ -2,25 +2,26 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define Wireless_HandleChannelStateResponse main_020207e4_usa_m2c
 #define OnChannelEventState5F main_02020890_usa_m2c
-#define MemClearWrapper main_02020b8c_usa_m2c
+#define TransferAssertFailed main_02020b8c_usa_m2c
 #define Wireless_OnChannelEventState5E main_02020790_usa_m2c
 #define CallClearField30Flags main_02020a1c_usa_m2c
 #define CallClearFields38To40 main_02020a48_usa_m2c
 #define FinishPendingOperationChecked main_02020d3c_usa_m2c
 #define OnChannelEventState5E main_020207ac_usa_m2c
-#define MarkOperationStarted main_02020d9c_usa_m2c
+#define EndTransferOperation main_02020d9c_usa_m2c
 #define ConstructTransferWorker main_02020e00_usa_m2c
 #define Wireless_OnChannelEventState5F main_02020874_usa_m2c
-#define InitByteFlags target_02020c78
-#define FlagChannelEventMatch target_0201eef0
-#define FlagChannelEventPending target_0201ef1c
-#define RequestChannelState target_0201ef74
+#define InitTransferOperation target_02020c78
+#define gMpMgr target_021a2b34
+#define CompleteMpStep target_0201eef0
+#define FailMpStep target_0201ef1c
+#define RaiseMpError target_0201ef74
 #define ClearFields38To40 target_02018850
 #define ClearField30Flags target_02018b8c
-#define HandleChannelStateResponse target_02020800
-#define InitWideStringNameEntry target_02020b98
-#define InitWorkerStorageSlots target_02022f34
-#define ClearWorkerSlots target_02023c3c
+#define HandleParentStartMPEvent target_02020800
+#define InitTransferConfig target_02020b98
+#define ResetTransferConnectionState target_02022f34
+#define ClearTransferEvents target_02023c3c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -31,38 +32,38 @@ typedef signed char s8;
 
  ClearFields38To40();
  ClearField30Flags();
- FlagChannelEventMatch();
- FlagChannelEventPending();
- RequestChannelState();
+ CompleteMpStep();
+ FailMpStep();
+ RaiseMpError();
  target_020207ac();
- HandleChannelStateResponse();
+ HandleParentStartMPEvent();
  target_02020890();
  target_02020b8c();
- InitWideStringNameEntry();
- InitByteFlags();
- InitWorkerStorageSlots();
- ClearWorkerSlots();
-extern void *target_021a2b34;
+ InitTransferConfig();
+ InitTransferOperation();
+ ResetTransferConnectionState();
+ ClearTransferEvents();
+extern void *gMpMgr;
 
 void Wireless_HandleChannelStateResponse(void *arg0) {
-    HandleChannelStateResponse(target_021a2b34, arg0);
+    HandleParentStartMPEvent(gMpMgr, arg0);
 }
 
 void OnChannelEventState5F(void *arg0, void *arg1) {
     if (M2C_FIELD(arg1, u16 *, 2) != 0) {
-        RequestChannelState(arg0, 5);
-        FlagChannelEventPending(arg0, 0xB);
+        RaiseMpError(arg0, 5);
+        FailMpStep(arg0, 0xB);
         return;
     }
-    FlagChannelEventMatch(arg0, 0xB);
+    CompleteMpStep(arg0, 0xB);
 }
 
-void MemClearWrapper(void) {
+void TransferAssertFailed(void) {
     target_02020b8c();
 }
 
 void Wireless_OnChannelEventState5E(void *arg0) {
-    target_020207ac(target_021a2b34, arg0);
+    target_020207ac(gMpMgr, arg0);
 }
 
 void CallClearField30Flags(void) {
@@ -89,14 +90,14 @@ void FinishPendingOperationChecked(void *arg0) {
 
 void OnChannelEventState5E(void *arg0, void *arg1) {
     if (M2C_FIELD(arg1, u16 *, 2) != 0) {
-        RequestChannelState(arg0, 5);
-        FlagChannelEventPending(arg0, 0xB);
+        RaiseMpError(arg0, 5);
+        FailMpStep(arg0, 0xB);
         return;
     }
-    FlagChannelEventMatch(arg0, 0xB);
+    CompleteMpStep(arg0, 0xB);
 }
 
-void MarkOperationStarted(void *arg0) {
+void EndTransferOperation(void *arg0) {
     if (M2C_FIELD(arg0, u8 *, 2) != 0) {
         target_02020b8c(0x1CD);
     }
@@ -116,7 +117,7 @@ u8 * ConstructTransferWorker(u8 *arg0) {
     M2C_FIELD(arg0, s8 *, 2) = 0;
     M2C_FIELD(arg0, s8 *, 3) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
-    InitWideStringNameEntry(arg0 + 8);
+    InitTransferConfig(arg0 + 8);
     M2C_FIELD(arg0, s32 *, 0x78) = 0;
     M2C_FIELD(arg0, s32 *, 0x7C) = 0;
     M2C_FIELD(arg0, s32 *, 0x80) = 0;
@@ -138,9 +139,9 @@ u8 * ConstructTransferWorker(u8 *arg0) {
     M2C_FIELD(arg0, s32 *, 0xF90) = 0;
     M2C_FIELD(arg0, s32 *, 0xF94) = 0;
     M2C_FIELD(arg0, s32 *, 0xF98) = 0;
-    InitByteFlags(arg0 + 0xFBC);
-    InitByteFlags(arg0 + 0xFC1);
-    InitByteFlags(arg0 + 0xFEA);
+    InitTransferOperation(arg0 + 0xFBC);
+    InitTransferOperation(arg0 + 0xFC1);
+    InitTransferOperation(arg0 + 0xFEA);
     M2C_FIELD(arg0, s8 *, 0x3110) = 0;
     M2C_FIELD(arg0, s8 *, 0x3111) = 1;
     M2C_FIELD(arg0, s8 *, 0x3112) = 0;
@@ -212,12 +213,12 @@ u8 * ConstructTransferWorker(u8 *arg0) {
     M2C_FIELD(arg0, s8 *, 0x31F6) = 0;
     M2C_FIELD(arg0, s8 *, 0x31F7) = 0;
     M2C_FIELD(arg0, s8 *, 0x31F8) = 0;
-    InitWorkerStorageSlots(arg0);
-    ClearWorkerSlots(arg0);
+    ResetTransferConnectionState(arg0);
+    ClearTransferEvents(arg0);
     return arg0;
 }
 
 void Wireless_OnChannelEventState5F(void *arg0) {
-    target_02020890(target_021a2b34, arg0);
+    target_02020890(gMpMgr, arg0);
 }
 

@@ -8,40 +8,39 @@
 #define LoadFile target_02001304
 #define AllocWithFlags target_02002730
 /* NAMES END */
+#include "wwdiy/widget.h"
 typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
 
-M2C_UNK FreeHeapLocked();
-M2C_UNK FlushCopyGraphicsTiles();
-M2C_UNK FindBlockCHARAndInit();
-M2C_UNK MI_UncompressLZ8();
-u32 * LoadFile();
-u32 * AllocWithFlags();
+void FreeHeapLocked(void *block);
+void FlushCopyGraphicsTiles(int target, void *pixels, int offset, unsigned int size);
+void FindBlockCHARAndInit(void *file, CharFileData **data);
+void MI_UncompressLZ8(void *source, void *destination);
+u32 *LoadFile(int path, int flags);
+u32 *AllocWithFlags(unsigned int size, int flags);
 
-void LoadCharacterGraphicsFile(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3) {
-    void *sp0;
-    u32 *var_r6;
-    u32 *temp_r0;
+/* Loads an NCGR file (LZ-compressed when `compressed` is set), copies its
+ * characters to byte `offset` of the character base of each target in
+ * `target` (FlushCopyGraphicsTiles) and frees the file. */
+void LoadCharacterGraphicsFile(int target, int path, int offset, int compressed) {
+    CharFileData *data;
+    u32 *file;
+    u32 *unpacked;
 
-    var_r6 = LoadFile(arg1, 0);
-    if (arg3 != 0) {
-        temp_r0 = AllocWithFlags((u32) *var_r6 >> 8, 0);
-        MI_UncompressLZ8(var_r6, temp_r0);
-        if (var_r6 != NULL) {
-            FreeHeapLocked(var_r6);
+    file = LoadFile(path, 0);
+    if (compressed != 0) {
+        /* The LZ header's upper 24 bits are the unpacked size. */
+        unpacked = AllocWithFlags(*file >> 8, 0);
+        MI_UncompressLZ8(file, unpacked);
+        if (file != 0) {
+            FreeHeapLocked(file);
         }
-        var_r6 = temp_r0;
+        file = unpacked;
     }
-    sp0 = NULL;
-    FindBlockCHARAndInit(var_r6, &sp0);
-    FlushCopyGraphicsTiles(arg0, M2C_FIELD(sp0, s32 *, 0x14), arg2, M2C_FIELD(sp0, s32 *, 0x10));
-    if (var_r6 == NULL) {
+    data = 0;
+    FindBlockCHARAndInit(file, &data);
+    FlushCopyGraphicsTiles(target, data->pixels, offset, data->size);
+    if (file == 0) {
         return;
     }
-    FreeHeapLocked(var_r6);
+    FreeHeapLocked(file);
 }
-

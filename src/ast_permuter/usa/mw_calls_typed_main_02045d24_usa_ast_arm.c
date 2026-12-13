@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructMask main_02045d24_usa_ast
-#define ConstructWidget_0200dc94 target_0200dc94
+#define ConstructDisplayObject target_0200dc94
 #define SetControlVisibility target_0200ea20
 #define ClearTextRowBuffer target_0204645c
 /* NAMES END */
@@ -9,7 +9,7 @@
 typedef unsigned short u16;
 typedef signed char s8;
 
-void ConstructWidget_0200dc94(MenuMask *);
+void ConstructDisplayObject(MenuMask *);
 /* CMask's vtable. */
 extern int target_020c2244;
 void SetControlVisibility(MenuMask *, int);
@@ -21,7 +21,7 @@ void ClearTextRowBuffer(MenuMask *);
 void *ConstructMask(MenuMask *mask)
 {
   u16 bits;
-  ConstructWidget_0200dc94(mask);
+  ConstructDisplayObject(mask);
   mask->vtable = &target_020c2244;
   mask->mode = MASK_IDLE;
   mask->shape = MASK_SHAPE_NONE;

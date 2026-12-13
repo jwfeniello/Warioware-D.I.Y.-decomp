@@ -4,10 +4,11 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define gPalettes target_021a0a6c
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define SetSpriteAnimParams target_020118bc
 #define LoadPaletteFromBuffer target_02007b0c
 #define SetControlVisibility target_0200ea20
+#define gOamSystem target_021a0b70
 #define gScreens target_020c94f4
 #define PlaySoundEffectAlt target_02005bb0
 #define SetPrimarySceneFrame target_021eb180
@@ -33,7 +34,7 @@ extern "C" u8 target_0221a974[];
 extern "C" void PlaySoundEffectAlt(...);
 extern "C" void SetSpriteAnimationIndex(...);
 extern "C" void SetControlVisibility(...);
-extern "C" void AttachChildToVector_02010eb0(...);
+extern "C" void AddDisplayChild(...);
 extern "C" void SetSpriteAnimParams(...);
 extern "C" void SetPrimarySceneFrame(...);
 extern "C" void SetSecondarySceneFrame(...);
@@ -42,7 +43,7 @@ extern "C" void InitTileBuffersAndTilemaps(...);
 struct Object_021a0b70 {
     void method_0200b1c0(s32, s32, s32, s32);
 };
-extern "C" Object_021a0b70 target_021a0b70;
+extern "C" Object_021a0b70 gOamSystem;
 
 struct Obj { u8 pad0[0x14]; s16 x; s16 y; u8 pad18[0xc8 - 0x18]; u8 sub[0x16c - 0xc8]; s16 h; u8 pad16e[2]; };
 struct Big {
@@ -79,8 +80,8 @@ extern "C" void InitMicrogameSceneFrames(Big *S)
   G32(0x6c) = 1;
   G32(0x18c) = 0;
   G32(0x194) = 1;
-  target_021a0b70.method_0200b1c0(0x10, (s32)target_022180ac, 0, 1);
-  target_021a0b70.method_0200b1c0(0x20, (s32)target_0221a974, 0, 1);
+  gOamSystem.method_0200b1c0(0x10, (s32)target_022180ac, 0, 1);
+  gOamSystem.method_0200b1c0(0x20, (s32)target_0221a974, 0, 1);
   LoadPaletteFromBuffer(&gPalettes[GetSpriteShapeSizeIndex(0x14)], target_021ed7f0, 0);
   LoadPaletteFromBuffer(&gPalettes[GetSpriteShapeSizeIndex(0x24)], target_021ed7f0, 0);
   LoadPaletteFromBuffer(&gPalettes[GetSpriteShapeSizeIndex(0x18)], target_021ed8d4, 0);
@@ -136,14 +137,14 @@ extern "C" void InitMicrogameSceneFrames(Big *S)
   S->g4.h = 0x18;
   SetControlVisibility(&S->g4, 0);
   for (i = 0; i < 3; i++)
-    AttachChildToVector_02010eb0(S->list, &S->g0[i]);
+    AddDisplayChild(S->list, &S->g0[i]);
   for (i = 0; i < 4; i++)
-    AttachChildToVector_02010eb0(S->list, &S->g1[i]);
+    AddDisplayChild(S->list, &S->g1[i]);
   for (i = 0; i < 4; i++)
-    AttachChildToVector_02010eb0(S->list, &S->g2[i]);
-  AttachChildToVector_02010eb0(S->list, &S->g3);
-  AttachChildToVector_02010eb0(S->list, &S->g5);
-  AttachChildToVector_02010eb0(S->list, &S->g4);
+    AddDisplayChild(S->list, &S->g2[i]);
+  AddDisplayChild(S->list, &S->g3);
+  AddDisplayChild(S->list, &S->g5);
+  AddDisplayChild(S->list, &S->g4);
   S->flag = 0;
   SetPrimarySceneFrame(S, 0x3b);
   SetSecondarySceneFrame(S, 0x3e, 1, 0);

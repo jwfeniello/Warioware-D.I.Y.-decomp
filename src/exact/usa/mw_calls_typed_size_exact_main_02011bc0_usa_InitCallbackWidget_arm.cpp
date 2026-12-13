@@ -1,36 +1,44 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitCallbackWidget main_02011bc0_usa_InitCallbackWidget
+#define ConstructRadioButtonContainer main_02011bc0_usa_InitCallbackWidget
 #define gNoCallback target_020bfc00
 #define ConstructMenuControlBase target_0200fe84
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/display.h"
 class Receiver;
 typedef void (Receiver::*Callback)(void *);
+/* The radio callback table (enum DisplayRadioHandler) and its vtable. */
+#define gRadioButtonHandlers target_020c050c
+#define gRadioGroupVtable target_020c0808
 extern "C" {
-extern Callback target_020c050c[], gNoCallback;
-extern int target_020c0808[];
-void ConstructMenuControlBase(u8 *);
+extern Callback gRadioButtonHandlers[], gNoCallback;
+extern const DisplayMethods gRadioGroupVtable[];
+void ConstructMenuControlBase(DisplayRadioGroup *group);
 }
 
-#pragma always_inline on
+#define CALLBACK(field) (*(Callback *)&(field))
 
-extern "C" u8 *InitCallbackWidget(u8 *self) {
-  ConstructMenuControlBase(self);
-  *(int **)self = target_020c0808;
-  *(short *)(self + 0xd6) = 0;
-  *(short *)(self + 0xd8) = 0;
-  self[0xda] = 0;
-  self[0xdb] = 0;
-  struct CB2 { int words[2]; };
-  CB2 t;
-  t.words[0] = ((CB2 *)&gNoCallback)->words[0];
-  t.words[1] = ((CB2 *)&gNoCallback)->words[1];
-  *(int *)(self + 0xdc) = 0;
-  *(CB2 *)(self + 0xe0) = t;
-  *(u8 **)(self + 0x58) = self;
-  *(Callback *)(self + 0x6c) = target_020c050c[4];
-  *(Callback *)(self + 0x7c) = target_020c050c[3];
-  *(Callback *)(self + 0x74) = target_020c050c[6];
-  self[0x20] |= 64;
-  return self;
+/* CRadioButtonContainer's constructor: a container with nothing selected
+ * and no change handler, whose callbacks run on itself: press sets
+ * `pressed`, release and leave clear it. DISPLAY_PASS_TOUCH lets its
+ * buttons take the touch as well. The empty callback is copied through a
+ * local as the retail code does. */
+extern "C" DisplayRadioGroup *ConstructRadioButtonContainer(DisplayRadioGroup *group) {
+  ConstructMenuControlBase(group);
+  group->object.methods = gRadioGroupVtable;
+  group->selected = 0;
+  group->previous = 0;
+  group->needsPress = 0;
+  group->pressed = 0;
+  struct CallbackWords { int words[2]; };
+  CallbackWords none;
+  none.words[0] = ((CallbackWords *)&gNoCallback)->words[0];
+  none.words[1] = ((CallbackWords *)&gNoCallback)->words[1];
+  group->handlerReceiver = 0;
+  *(CallbackWords *)&group->onChange = none;
+  group->object.receiver = group;
+  CALLBACK(group->object.press) = gRadioButtonHandlers[DISPLAY_RADIO_PRESS];
+  CALLBACK(group->object.leave) = gRadioButtonHandlers[DISPLAY_RADIO_RELEASE_LEAVE];
+  CALLBACK(group->object.release) = gRadioButtonHandlers[DISPLAY_RADIO_RELEASE];
+  *(unsigned char *)&group->object.flags |= DISPLAY_PASS_TOUCH;
+  return group;
 }

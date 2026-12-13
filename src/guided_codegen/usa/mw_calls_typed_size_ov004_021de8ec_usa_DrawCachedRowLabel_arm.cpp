@@ -4,7 +4,7 @@
 #define FillTilemapSequence target_02009770
 #define NNS_G2dCharCanvasInitForBG target_0208b098
 #define NNS_G2dTextCanvasInit target_0203734c
-#define HandleResourceChunk1A target_0200b8a0
+#define HandleTextColorModeTag target_0200b8a0
 #define DrawOrientedTaggedText target_0200bf04
 #define QueueCanvasToVram target_01ff87cc
 #define gBgLayers target_021a0ad0
@@ -17,7 +17,7 @@ int GetBackgroundLayerIndex(int target);
 void FillTilemapSequence(BgLayer *layer, int x, int y, unsigned short firstTile, int width, int height);
 void NNS_G2dCharCanvasInitForBG(SceneCharCanvas *canvas, void *characters, int width, int height, int colorMode);
 void NNS_G2dTextCanvasInit(SceneTextCanvas *text, SceneCharCanvas *canvas, const void *font, int hSpace, int vSpace);
-void HandleResourceChunk1A(unsigned short tag, void *info);
+void HandleTextColorModeTag(unsigned short tag, void *info);
 void DrawOrientedTaggedText(SceneTextCanvas *text, int x, int y, int color, const char *string,
                             void (*tagHandler)(unsigned short, void *), void *context);
 void QueueCanvasToVram(CanvasSurface *surface, int target, int offset);
@@ -57,7 +57,7 @@ extern "C" void DrawCachedRowLabel(CompanyLabels *labels, int target,
                              ROW_LABEL_HEIGHT, 4);
   NNS_G2dTextCanvasInit(&canvas, &chars, gFont, 0, 0);
   ((const MenuCharCanvasMethods *)chars.methods)->clear(&chars, fill);
-  DrawOrientedTaggedText(&canvas, 6, 4, 1, text, HandleResourceChunk1A, 0);
+  DrawOrientedTaggedText(&canvas, 6, 4, 1, text, HandleTextColorModeTag, 0);
   QueueCanvasToVram(&labels->rowLabels[slot], target,
                   (ROW_LABEL_FIRST_TILE + ROW_LABEL_TILES * row) << 5);
   if (!found) {

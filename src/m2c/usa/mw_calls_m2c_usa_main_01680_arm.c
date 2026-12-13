@@ -6,11 +6,11 @@
 #define InitSceneSubobjectD4C main_02039934_usa_m2c
 #define ScrollBackgroundStep main_02038d8c_usa_m2c
 #define UpdateSceneLayerScroll main_02038cf0_usa_m2c
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define gScreens target_020c94f4
 #define FillTilemapSequence target_02009770
 #define SeekControlAnimationToEnd target_0200e360
-#define UpdateVisibleTrack target_020172b0
+#define FillHelpTextAhead target_020172b0
 #define ClampInt_02038110 target_02038110
 #define DrawPromptText target_02038bbc
 /* NAMES END */
@@ -22,8 +22,8 @@ typedef s32 M2C_UNK;
 
  FillTilemapSequence();
  SeekControlAnimationToEnd();
- SetAnimationActive();
- UpdateVisibleTrack();
+ SetMotionReverse();
+ FillHelpTextAhead();
  ClampInt_02038110();
  DrawPromptText();
 extern M2C_UNK gScreens;
@@ -37,11 +37,11 @@ void DrawEditorPromptBackground(void *arg0) {
 }
 
 void ShowElementAtD4C(s32 arg0) {
-    SetAnimationActive(arg0 + 0xD4C, 1);
+    SetMotionReverse(arg0 + 0xD4C, 1);
 }
 
 void HideElementAtD4C(s32 arg0) {
-    SetAnimationActive(arg0 + 0xD4C, 0);
+    SetMotionReverse(arg0 + 0xD4C, 0);
 }
 
 void InitSceneSubobjectD4C(s32 arg0) {
@@ -61,6 +61,6 @@ void ScrollBackgroundStep(void *arg0) {
 }
 
 void UpdateSceneLayerScroll(s32 arg0) {
-    UpdateVisibleTrack(arg0 + 0x22E4);
+    FillHelpTextAhead(arg0 + 0x22E4);
 }
 

@@ -1,60 +1,61 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define AllocCanvasFillBuffer main_020162e4_usa_implicit_call_values
+#define InitCanvasBurstEffect main_020162e4_usa_implicit_call_values
 #define FreeHeapLocked target_0200274c
 #define MemFill32 target_02095568
 #define AllocWithFlags target_02002730
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
+#include "wwdiy/canvas.h"
 
-M2C_UNK FreeHeapLocked();
-M2C_UNK MemFill32();
-void * AllocWithFlags();
+void FreeHeapLocked(void *block);
+void MemFill32(unsigned int value, void *destination, int size);
+void *AllocWithFlags(int size, int flags);
 
-void AllocCanvasFillBuffer(void *arg0, s32 arg1) {
-    s32 temp_r0;
-    s32 temp_r0_2;
-    s32 temp_r1;
-    s32 var_r3;
+/* Entries of the two tables per 16 pixels of width (at least one group). */
+#define BURST_ENTRIES_PER_16_PIXELS 8
 
-    if (M2C_FIELD(arg0, s32 *, 0x6C) != 0) {
-        FreeHeapLocked(M2C_FIELD(arg0, s32 *, 0x6C));
-        M2C_FIELD(arg0, s32 *, 0x6C) = 0;
+/* Sets up the canvas clear effect that UpdateBurstParticleTool
+ * (0x020163fc, graphics editor step ApplyCanvasToolStep_BurstParticle)
+ * runs: frees the old effect buffers, keeps the blank colour, measures the
+ * clip rectangle, clears three counters (0x3C, 0x50, 0x58; their use in
+ * this effect is not known) and allocates two zeroed tables of
+ * max(width / 16, 1) * 8 words in buffers[0] and [1], probably one entry
+ * per particle; the count is stored in rowBytes. */
+void InitCanvasBurstEffect(CanvasBitmap *canvas, int fillColor) {
+    CanvasEffectState *effect = &canvas->tool.effect;
+    int groups;
+    int count;
+
+    if (canvas->buffers[2] != 0) {
+        FreeHeapLocked(canvas->buffers[2]);
+        canvas->buffers[2] = 0;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x70) != 0) {
-        FreeHeapLocked(M2C_FIELD(arg0, s32 *, 0x70));
-        M2C_FIELD(arg0, s32 *, 0x70) = 0;
+    if (canvas->buffers[3] != 0) {
+        FreeHeapLocked(canvas->buffers[3]);
+        canvas->buffers[3] = 0;
     }
-    if (M2C_FIELD(arg0, void **, 0x64) != NULL) {
-        FreeHeapLocked(M2C_FIELD(arg0, void **, 0x64));
-        M2C_FIELD(arg0, void **, 0x64) = NULL;
+    if (canvas->buffers[0] != 0) {
+        FreeHeapLocked(canvas->buffers[0]);
+        canvas->buffers[0] = 0;
     }
-    if (M2C_FIELD(arg0, void **, 0x68) != NULL) {
-        FreeHeapLocked(M2C_FIELD(arg0, void **, 0x68));
-        M2C_FIELD(arg0, void **, 0x68) = NULL;
+    if (canvas->buffers[1] != 0) {
+        FreeHeapLocked(canvas->buffers[1]);
+        canvas->buffers[1] = 0;
     }
-    M2C_FIELD(arg0, s32 *, 0x78) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x40) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) - M2C_FIELD(arg0, s32 *, 0x18));
-    var_r3 = 1;
-    M2C_FIELD(arg0, s32 *, 0x44) = (s32) (M2C_FIELD(arg0, s32 *, 0x24) - M2C_FIELD(arg0, s32 *, 0x20));
-    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x50) = 0;
-    M2C_FIELD(arg0, s32 *, 0x58) = 0;
-    M2C_FIELD(arg0, s32 *, 0x60) = 1;
-    temp_r1 = M2C_FIELD(arg0, s32 *, 0x40);
-    temp_r0 = (s32) (temp_r1 + ((u32) (temp_r1 >> 3) >> 0x1C)) >> 4;
-    if (temp_r0 > 1) {
-        var_r3 = temp_r0;
+    canvas->fillColor = fillColor;
+    effect->width = canvas->surface.clipRight - canvas->surface.clipLeft;
+    groups = 1;
+    effect->height = canvas->surface.clipBottom - canvas->surface.clipTop;
+    effect->widthShift = 0;
+    effect->centerX = 0;
+    effect->scale = 0;
+    effect->frame = 1;
+    if (effect->width / 16 > 1) {
+        groups = effect->width / 16;
     }
-    temp_r0_2 = var_r3 * 8;
-    M2C_FIELD(arg0, s32 *, 0x48) = temp_r0_2;
-    M2C_FIELD(arg0, void **, 0x64) = AllocWithFlags(temp_r0_2 * 4, 0);
-    M2C_FIELD(arg0, void **, 0x68) = AllocWithFlags(M2C_FIELD(arg0, s32 *, 0x48) * 4, 0);
-    MemFill32(0, M2C_FIELD(arg0, void **, 0x64), M2C_FIELD(arg0, s32 *, 0x48) * 4);
-    MemFill32(0, M2C_FIELD(arg0, void **, 0x68), M2C_FIELD(arg0, s32 *, 0x48) * 4);
+    count = groups * BURST_ENTRIES_PER_16_PIXELS;
+    effect->rowBytes = count;
+    canvas->buffers[0] = AllocWithFlags(count * 4, 0);
+    canvas->buffers[1] = AllocWithFlags(effect->rowBytes * 4, 0);
+    MemFill32(0, canvas->buffers[0], effect->rowBytes * 4);
+    MemFill32(0, canvas->buffers[1], effect->rowBytes * 4);
 }

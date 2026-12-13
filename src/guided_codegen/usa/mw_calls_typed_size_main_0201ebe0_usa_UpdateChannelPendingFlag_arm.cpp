@@ -1,29 +1,32 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateChannelPendingFlag main_0201ebe0_usa_UpdateChannelPendingFlag
+#define UpdateMpBusyFlag main_0201ebe0_usa_UpdateChannelPendingFlag
 #define DisableIrq target_02094b6c
 #define SetIrqDisableBit target_02094b80
-#define HasChannelRequest target_0201e4a8
-#define HasChannelEntries target_0201e46c
+#define HasPendingMpError target_0201e4a8
+#define IsMpStepPending target_0201e46c
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/multiplayer.h"
 extern "C" {
 unsigned DisableIrq();
 void SetIrqDisableBit(unsigned);
 }
-extern "C" int HasChannelRequest(u8 *);
-extern "C" int HasChannelEntries(u8 *);
+/* Disables interrupts for its lifetime. */
 struct InterruptGuard {
   unsigned prior;
   InterruptGuard() : prior(DisableIrq()) {}
   ~InterruptGuard() { SetIrqDisableBit(prior); }
 };
+extern "C" int HasPendingMpError(MpMgr *);
+extern "C" int IsMpStepPending(MpMgr *);
 
-extern "C" void UpdateChannelPendingFlag(u8 *s) {
+/* Sets `busy` when an error is pending or a state step is in progress or
+ * queued. */
+extern "C" void UpdateMpBusyFlag(MpMgr *session) {
   {
     InterruptGuard irq;
-    int value = HasChannelRequest(s);
+    int value = HasPendingMpError(session);
     if (!value)
-      value = HasChannelEntries(s);
-    s[0x23bf] = value;
+      value = IsMpStepPending(session);
+    session->busy = value;
   }
 }

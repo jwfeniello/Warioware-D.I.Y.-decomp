@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RefreshAvailableMenuControls ov002_021e2d5c_usa_RefreshAvailableMenuControls
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define gSaveManager target_021a2d24
 #define IsValidArchiveHeader target_0202da58
 #define RefreshShelfButtons target_021ea33c
@@ -16,7 +16,7 @@ extern "C" {
 extern u8 gSaveManager[], gSaveWorkBuffer[];
 extern int gShopOption, gShopEntryMode;
 int IsValidArchiveHeader(u8 *);
-void SetAnimationActive(MenuSprite *, int), RefreshShelfButtons(ShopScene *);
+void SetMotionReverse(MenuSprite *, int), RefreshShelfButtons(ShopScene *);
 }
 
 /* Shelf callback (Shelf.onLoaded, SHOP_STEP_AVAILABLE_CONTROLS),
@@ -32,13 +32,13 @@ extern "C" void RefreshAvailableMenuControls(ShopScene *scene) {
   u8 *data = gSaveManager + 0x3000; /* SaveManager.workBuffers[0] */
   if (!data || !IsValidArchiveHeader(data)) {
     if (!gShopOption) {
-      SetAnimationActive(&scene->secondaryActionButtons[1], 1);
+      SetMotionReverse(&scene->secondaryActionButtons[1], 1);
       scene->secondaryActionButtons[1].flags &= ~SCENE_CONTROL_LOCKED;
     }
-    SetAnimationActive(&scene->secondaryActionButtons[2], 0);
-    SetAnimationActive(&scene->secondaryActionButtons[3], 0);
+    SetMotionReverse(&scene->secondaryActionButtons[2], 0);
+    SetMotionReverse(&scene->secondaryActionButtons[3], 0);
     if (gShopEntryMode == 2)
-      SetAnimationActive(&scene->actionButtons[1], 0);
+      SetMotionReverse(&scene->actionButtons[1], 0);
   } else
     RefreshShelfButtons(scene);
 }

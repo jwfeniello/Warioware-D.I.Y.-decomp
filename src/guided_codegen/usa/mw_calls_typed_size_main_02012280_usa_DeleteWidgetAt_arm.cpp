@@ -1,40 +1,31 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DeleteWidgetAt main_02012280_usa_DeleteWidgetAt
-#define GetEntryAt target_0201168c
+#define GetDisplayChild target_0201168c
 #define IteratorAdd target_02010c90
 #define EraseWidgetVectorItem target_020112ec
 #define FreeHeapLocked target_0200274c
 /* NAMES END */
-#include "src/guided_codegen/usa/widget_children.h"
-struct WidgetVector {
-  Item **data;
-  unsigned size;
-};
-struct WidgetList {
-  char pad[0xc8];
-  WidgetVector children;
-};
-struct Position {
-  Item **current;
-};
+#include "wwdiy/display.h"
 extern "C" {
-Item *GetEntryAt(WidgetList *, unsigned);
-void IteratorAdd(Position *, const Position *, unsigned),
-    EraseWidgetVectorItem(Position *, WidgetVector *, Position);
+DisplayObject *GetDisplayChild(DisplayContainer *container, unsigned index);
+void IteratorAdd(DisplayIterator *out, const DisplayIterator *it, unsigned count),
+    EraseWidgetVectorItem(DisplayIterator *next, DisplayChildVector *children, DisplayIterator position);
+void FreeHeapLocked(void *block);
 }
 
-extern "C" void FreeHeapLocked(void *);
-
-extern "C" Item *DeleteWidgetAt(WidgetList *w,
-                                                  unsigned index) {
-  if (index >= w->children.size)
+/* CActiveMessage's REMOVE_CHILD_AT (vtable slot 17): takes child `index`
+ * out of the vector and frees its memory (no destructor call: the
+ * message's characters are sprites it allocated itself in
+ * BuildTextGlyphs). Always returns 0. */
+extern "C" DisplayObject *DeleteWidgetAt(DisplayMessage *message, unsigned index) {
+  if (index >= message->container.children.size)
     return 0;
-  Item *item = GetEntryAt(w, index);
-  Position next, offset, first;
-  first.current = w->children.data;
-  IteratorAdd(&offset, &first, index);
-  EraseWidgetVectorItem(&next, &w->children, offset);
-  if (item)
-    FreeHeapLocked(item);
+  DisplayObject *child = GetDisplayChild(&message->container, index);
+  DisplayIterator next, position, first;
+  first.position = message->container.children.data;
+  IteratorAdd(&position, &first, index);
+  EraseWidgetVectorItem(&next, &message->container.children, position);
+  if (child)
+    FreeHeapLocked(child);
   return 0;
 }

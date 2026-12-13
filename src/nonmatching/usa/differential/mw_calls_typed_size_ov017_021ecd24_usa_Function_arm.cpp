@@ -1,12 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AnimatePromptTextFromTable target_02037cf8
-#define StartWidgetMotion target_0200d78c
+#define PushMotionKeyframe target_0200d78c
 #define ActivateButtonAndPlaySound target_02037bd4
 #define ApplyGraphicsSelection target_021f1dd4
 #define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
 #define GetArrayElement16 target_02088374
 #define SumAnimFrameDurations target_0204f2b4
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define OpenEditorSubPanelForMode target_021eeca0
 /* NAMES END */
 typedef unsigned char u8;
@@ -22,8 +22,8 @@ extern "C" void ApplyGraphicsSelection(void *);
 extern "C" void FinishGraphicsToolStep_021f4ea4(void *);
 extern "C" int GetArrayElement16(int, u16);
 extern "C" int SumAnimFrameDurations(int);
-extern "C" void UpdateAnimationTimer(void *, int, int, int);
-extern "C" void StartWidgetMotion(void *, int, int, int, int, int, int);
+extern "C" void ClearMotion(void *, int, int, int);
+extern "C" void PushMotionKeyframe(void *, int, int, int, int, int, int);
 extern "C" void OpenEditorSubPanelForMode(void *, u8 *);
 extern "C" u8 target_02202600[];
 
@@ -70,10 +70,10 @@ extern "C" void ov017_021ecd24_usa_Function(u8 *self, int arg) {
     u8 *w = k == 0 ? self + 0x11990 : self + 0xdd08;
     // The clear routine saves r3 on entry; it still holds the table value on
     // the first pass and the previous call's zero on the second.
-    UpdateAnimationTimer(w + 0x24, 0, 0, k == 0 ? v : 0);
-    StartWidgetMotion(w + 0x24, 0, a, 0, 0, 0, 1);
-    StartWidgetMotion(w + 0x24, 8, -1, 0, 0, 0, 9);
-    StartWidgetMotion(w + 0x24, glyph, b, 0, 0, 0, 1);
+    ClearMotion(w + 0x24, 0, 0, k == 0 ? v : 0);
+    PushMotionKeyframe(w + 0x24, 0, a, 0, 0, 0, 1);
+    PushMotionKeyframe(w + 0x24, 8, -1, 0, 0, 0, 9);
+    PushMotionKeyframe(w + 0x24, glyph, b, 0, 0, 0, 1);
     if (k == 1) {
       OpenEditorSubPanelForMode(self, w);
       I32(w, 0xa4) = I32(target_02202600, offx);

@@ -1,63 +1,57 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define HandleLidStateChange main_02026b84_usa_field_widths
+#define TurnScreensOffForLid main_02026b84_usa_field_widths
 #define RetryCardOperation target_020076b4
-#define FsSyncCall_ba88 target_0209bb10
 #define PM_GetBackLight target_0209bc84
 #define PM_SetLCDPower target_0209c234
 #define gBackupDevice target_0219f920
 #define ForwardLidCall_02006238 target_02006238
-#define DisableDisplayCaptureMode target_0208fd44
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
+#include "wwdiy/scene_manager.h"
 
-typedef unsigned int uint;
-typedef unsigned char byte;
-typedef int bool;
-typedef unsigned char undefined;
-typedef unsigned char undefined1;
-extern s32 RetryCardOperation();
-extern s32 FsSyncCall_ba88();
-extern s32 PM_GetBackLight();
-extern s32 PM_SetLCDPower();
-extern u8 target_020ca010[];
-extern u8 gBackupDevice[];
-extern u8 target_04001000[];
+/* REG_DISPCNT_SUB (LID_SUB_DISPCNT): the retail code's literal is
+ * relocated against a symbol at that address, so it is declared as one. */
+extern unsigned char target_04001000[];
+#define REG_DISPCNT_SUB (*(unsigned int *)target_04001000)
+
+extern int RetryCardOperation();
+extern int target_0209bb10();
+extern int PM_GetBackLight();
+extern int PM_SetLCDPower();
+extern unsigned char gBackupDevice[];
 extern void ForwardLidCall_02006238();
-extern void DisableDisplayCaptureMode();
+extern void target_0208fd44();
 
-int HandleLidStateChange(int arg0)
-
+/* Turns the screens off without sleeping (powerOffOnClose or blankOnClose
+ * with the lid closed): lets the card work finish, mutes the sound, saves
+ * the backlight states and switches both backlights off
+ * (target_0209bb10, probably PM_SetBackLight), turns the displays off
+ * (target_0208fd44, probably GX_DispOff, and the sub engine's
+ * display bit), and with powerOffOnClose also powers the LCDs off. */
+void TurnScreensOffForLid(LidState *lid)
 {
-  int iVar1;
-  uint uVar2;
-  int iStack_10;
-  int iStack_c;
-  
-  RetryCardOperation((undefined *)((u32)gBackupDevice));
-  if (((u32)*(u8 *)(arg0 + 5) << 25) >> 31 != 0) {
-    ForwardLidCall_02006238(((u32)target_020ca010),1);
+  int bottomOn;
+  int topOn;
+
+  RetryCardOperation(gBackupDevice);
+  if (lid->muteSound) {
+    ForwardLidCall_02006238(&gSound, 1);
   }
-  iVar1 = PM_GetBackLight((int)&iStack_c,(int)&iStack_10);
-  if (iVar1 == 0) {
-    *(u8 *)(arg0 + 6) = iStack_c == 1;
-    *(u8 *)(arg0 + 7) = iStack_10 == 1;
-    FsSyncCall_ba88(2,0);
+  if (PM_GetBackLight(&topOn, &bottomOn) == 0) {
+    lid->topBacklight = topOn == 1;
+    lid->bottomBacklight = bottomOn == 1;
+    target_0209bb10(LID_LCD_ALL, LID_BACKLIGHT_OFF);
   }
   else {
-    *(undefined1 *)(arg0 + 6) = 0;
-    *(undefined1 *)(arg0 + 7) = 0;
+    lid->topBacklight = 0;
+    lid->bottomBacklight = 0;
   }
-  DisableDisplayCaptureMode();
-  (*(u32 *)target_04001000) = (*(u32 *)target_04001000) & 0xfffeffff;
-  if (((u32)*(u8 *)(arg0 + 5) << 28) >> 31 != 0) {
+  target_0208fd44();
+  REG_DISPCNT_SUB &= ~LID_SUB_DISPLAY_ON;
+  if (lid->powerOffOnClose) {
     PM_SetLCDPower(0);
-    *(byte *)(arg0 + 5) = *(byte *)(arg0 + 5) | 0x10;
+    lid->lcdOff = 1;
   }
-  *(undefined1 *)(arg0 + 4) = 1;
-  uVar2 = *(byte *)(arg0 + 5) & 0xfffffffe;
-  *(char *)(arg0 + 5) = (char)uVar2;
-  return uVar2;
+  lid->screensOff = 1;
+  lid->awake = 0;
 }

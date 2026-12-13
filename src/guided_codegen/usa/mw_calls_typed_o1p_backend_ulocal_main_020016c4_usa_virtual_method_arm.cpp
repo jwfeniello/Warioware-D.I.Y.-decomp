@@ -1,7 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ComponentAdvanceAndUpdate main_020016c4_usa_virtual_method
 /* NAMES END */
+#include "wwdiy/system.h"
 typedef unsigned char u8;
+
+/* A class with Task as a virtual base; slots 5-7 are its frame work. */
 struct Component {
   virtual void slot0();
   virtual void slot1();
@@ -12,16 +15,19 @@ struct Component {
   virtual void slot6();
   virtual void slot7();
 };
-extern "C" void ComponentAdvanceAndUpdate(Component *obj, int arg1) {
-  u8 *self = (u8 *)obj;
-  u8 *base = (self + (*(int **)self)[-3]);
-  if (base[20])
+
+/* The frame update of a class that inherits Task virtually: unless the
+ * task is paused, stores the frame time and adds it to the total, calls
+ * slots 6, 5 and 7, and counts the update. The Task is looked up again
+ * (TASK_OF) after each step, as the retail code does. */
+extern "C" void ComponentAdvanceAndUpdate(Component *component, int frameTime) {
+  if (TASK_OF(component)->paused)
     return;
-  *(int *)(base + 28) = arg1;
-  base = (self + (*(int **)self)[-3]);
-  *(int *)(base + 24) += *(int *)(base + 28);
-  obj->slot6();
-  obj->slot5();
-  obj->slot7();
-  ++*(int *)((self + (*(int **)self)[-3]) + 32);
+  TASK_OF(component)->frameTime = frameTime;
+  Task *task = TASK_OF(component);
+  task->time += task->frameTime;
+  component->slot6();
+  component->slot5();
+  component->slot7();
+  ++TASK_OF(component)->frames;
 }

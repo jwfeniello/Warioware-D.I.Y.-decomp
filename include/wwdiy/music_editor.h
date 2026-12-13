@@ -88,8 +88,8 @@ typedef struct MusicWidget {
     unsigned char held : 1;            /*      bit 6: touch handlers act only while set */
     unsigned char state7 : 1;
     unsigned char pad22[2];
-    /* 0x24 Motion object, up to 0x40: StartWidgetMotion* animate it and
-     * UpdateAnimationTimer resets it. Its first word is a counter that the
+    /* 0x24 Motion object, up to 0x40: PushMotionKeyframe* animate it and
+     * ClearMotion resets it. Its first word is a counter that the
      * panel handlers test for <= 0 (MusicMotion.time). */
     unsigned char motion[8];
     unsigned char motionFlags;         /* 0x2C bit 0 */
@@ -160,7 +160,7 @@ MUSIC_EDITOR_FIELD(MusicWidget, animation, 0x140);
 MUSIC_EDITOR_FIELD(MusicWidget, animationOffset, 0x16E);
 typedef char music_widget_size_check[sizeof(MusicWidget) == 0x170 ? 1 : -1];
 
-/* A 0x18C-byte widget with a position and a velocity (ConstructSpriteObject,
+/* A 0x18C-byte widget with a position and a velocity (ConstructSpriteEx2,
  * DestructWidget_02012968), used for particles. The frame update
  * (021e14a4, not matched yet) starts them with x, y and the words up to
  * 0x188; HideOffscreenParticles hides those that rose above the
@@ -175,7 +175,7 @@ MUSIC_EDITOR_FIELD(MusicParticle, y, 0x174);
 typedef char music_particle_size_check[sizeof(MusicParticle) == 0x18C ? 1 : -1];
 
 /* The 0xD8-byte list object in front of each widget array (freed with
- * DestructWidgetList_02012908). Its x moves the whole array: the score
+ * DestructDisplayContainer). Its x moves the whole array: the score
  * scroll is the x of the note sprite list. */
 typedef struct MusicWidgetList {
     unsigned char head[0xC];
@@ -197,7 +197,7 @@ MUSIC_EDITOR_FIELD(MusicWidgetList, time, 0x0C);
 MUSIC_EDITOR_FIELD(MusicWidgetList, flags, 0x20);
 MUSIC_EDITOR_FIELD(MusicWidgetList, owner, 0x58);
 
-/* The 0xC0-byte list controls of both scenes (ConstructListControl; the
+/* The 0xC0-byte list controls of both scenes (ConstructDisplayFade; the
  * destructors free their member at +0x24). The note editor keeps them as
  * byte arrays (listControl21C0C, listControl22B34); code that reaches the
  * callback casts them to this type. */
@@ -206,7 +206,7 @@ typedef struct MusicListControl {
     unsigned char flags;               /* 0x20 bit 7 set and cleared by SetSoundEditorPanelFlags_021e6f48 */
     unsigned char pad21[0xB4 - 0x21];
     /* 0xB4 Set from the note editor's callback table before
-     * ShowControlWithParams shows the control. */
+     * StartDisplayFade shows the control. */
     MusicCallback callback;
     unsigned char padBC[0xC0 - 0xBC];
 } MusicListControl;
@@ -215,7 +215,7 @@ MUSIC_EDITOR_FIELD(MusicListControl, callback, 0xB4);
 typedef char music_list_control_size_check[sizeof(MusicListControl) == 0xC0 ? 1 : -1];
 
 /* A 0x174-byte button (DestructWidget_020129c0) and the 0xE8-byte group in
- * front of an array of them (DestructWidgetList_02011b80). The group keeps
+ * front of an array of them (DestructDisplayContainerBase). The group keeps
  * the index of the chosen button: the note editor's tool is the `selected`
  * of the group in front of its four tool buttons. */
 typedef struct MusicButton {
@@ -235,7 +235,7 @@ MUSIC_EDITOR_FIELD(MusicButtonGroup, flags, 0x20);
 MUSIC_EDITOR_FIELD(MusicButtonGroup, motionFlags, 0x2C);
 MUSIC_EDITOR_FIELD(MusicButtonGroup, selected, 0xD6);
 
-/* A 0x14-byte image holder (DestructImageBufferC). LoadScoreBackgroundForTrack
+/* A 0x14-byte image holder (DestructTilemap). LoadScoreBackgroundForTrack
  * copies `size` bytes from `data` into VRAM. */
 typedef struct MusicImage {
     unsigned char head[4];
@@ -648,7 +648,7 @@ typedef struct NoteEditor {
      * ReleaseSoundEditorResources_021e47a4. */
     int handles24D8[2];
     int values24E0[2];                   /* 0x24E0 cleared by the constructor */
-    /* 0x24E8 Built with ConstructSceneControlBase, freed with
+    /* 0x24E8 Built with ConstructTilemap, freed with
      * ReleaseTileBuffer ([0]-[2]). [0] and [1] are the prompt window
      * frames; [3]/[6] are the melodic score backgrounds, [4]/[7] the rhythm
      * ones (LoadScoreBackgroundForTrack); [11] the tilemap that
@@ -741,7 +741,7 @@ typedef struct NoteEditor {
     int playState;
     int selectState;                     /* 0x2B744 enum NoteSelectState */
     /* 0x2B748 Tool button that SelectSoundPanelEntry selects again
-     * (SelectNodeEntry on toolGroup), probably the tool used before. */
+     * (SelectRadioButton on toolGroup), probably the tool used before. */
     short savedTool;
     unsigned char pad2B74A[2];
     int firstVisibleStep;                /* 0x2B74C */
@@ -1016,7 +1016,7 @@ typedef struct ArrangementScene {
     MusicWidget volumePicker[8];
     MusicWidgetList panPickerList;       /* 0x1B02C pan picker */
     MusicWidget panPicker[8];            /* 0x1B104 [5] moves to the chosen option */
-    /* 0x1BC84 ConstructListControl; the destructor frees its member at
+    /* 0x1BC84 ConstructDisplayFade; the destructor frees its member at
      * 0x1BCA8 (DestroyMemberAt20). */
     unsigned char listControl[0x1BD44 - 0x1BC84];
     MusicSound sound1BD44;

@@ -4,31 +4,32 @@
 #define AllocWithFlags target_02002730
 #define ReleaseTileBuffer target_02008dec
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
+#include "wwdiy/widget.h"
 typedef unsigned short u16;
-typedef unsigned char u8;
 
-u32 * AllocWithFlags();
-void ReleaseTileBuffer();
+void *AllocWithFlags(unsigned int size, int flags);
+void ReleaseTileBuffer(Tilemap *map);
 
-void AllocTilemapBuffer(void *arg0, u16 arg1, u16 arg2)
+/* Frees the map's cells and allocates new ones for width x height cells
+ * of the map's format. */
+void AllocTilemapBuffer(Tilemap *map, u16 width, u16 height)
 {
-  int new_var;
-  s32 var_r3;
-  ReleaseTileBuffer();
-  *((u16 *) (((u8 *) arg0) + 0xA)) = arg1;
-  *((u16 *) (((u8 *) arg0) + 0xC)) = arg2;
-  if ((*((u16 *) (((u8 *) arg0) + 0xE))) == 1)
+  int cells;
+  int cellBytes;
+  ReleaseTileBuffer(map);
+  map->width = width;
+  map->height = height;
+  if (map->format == TILEMAP_AFFINE)
   {
-    var_r3 = 1;
+    cellBytes = 1;
   }
   else
   {
-    var_r3 = 2;
+    cellBytes = 2;
   }
-  new_var = (*((u16 *) (((u8 *) arg0) + 0xA))) * (*((u16 *) (((u8 *) arg0) + 0xC)));
-  *((u16 *) (((u8 *) arg0) + 8)) = (u16) (new_var * var_r3);
-  *((u32 **) (((u8 *) arg0) + 4)) = AllocWithFlags((u32) (*((u16 *) (((u8 *) arg0) + 8))), 0);
+  /* The product goes through a local first; written in one expression it
+   * compiles differently. */
+  cells = map->width * map->height;
+  map->size = (u16) (cells * cellBytes);
+  map->cells = AllocWithFlags(map->size, 0);
 }
-

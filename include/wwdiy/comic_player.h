@@ -10,7 +10,7 @@
  *
  * ComicPlayer derives from SceneBase (wwdiy/scene.h); its own members
  * start at 0x24C8. The members come from the constructor
- * (SceneConstructor_021de508) and the destructors; only the fields that
+ * (ConstructComicPlayer) and the destructors; only the fields that
  * matched code uses are named, and the gaps are padding named after their
  * start offset. COMIC_FIELD checks each named field's offset when a source
  * includes this header. C and C++ compatible. */
@@ -73,8 +73,8 @@ extern SceneCallback gComicSteps[];
 /* Main BG3 is gMainBg3 of wwdiy/scene.h. */
 
 /* The 0xDC-byte text control of the title and subtitle (built by
- * ConstructSceneBase_021de4e0, 0x021de4e0 of this overlay; destroyed by
- * DestructControlWithVirtualCleanup); BuildTextGlyphs fills it. */
+ * ConstructStaffCaption, 0x021de4e0 of this overlay; destroyed by
+ * DestructActiveMessage); BuildTextGlyphs fills it. */
 typedef struct ComicText {
     unsigned char pad0[0x14];
     short x;                       /* 0x14 */
@@ -86,7 +86,7 @@ COMIC_CHECK(sizeof(ComicText) == 0xDC);
 
 /* The screen fade is SceneFade (wwdiy/menu_ui.h). */
 
-/* The fade (ShowControlWithParams on ComicPlayer.fade): mode 1 fades in,
+/* The fade (StartDisplayFade on ComicPlayer.fade): mode 1 fades in,
  * mode 2 out; the third argument is the colour. */
 #define COMIC_FADE_IN 1
 #define COMIC_FADE_OUT 2
@@ -95,10 +95,10 @@ COMIC_CHECK(sizeof(ComicText) == 0xDC);
 typedef struct ComicPlayer {
     SceneBase base;                          /* 0x0000 */
     SceneSpriteSet sprites;                  /* 0x24C8 MPlay.NCER and its animations */
-    /* 0x24D8 the panel image: DrawRecordSlotPreview clears it and draws
+    /* 0x24D8 the panel image: DrawComicPanel clears it and draws
      * the panel into it scaled (DrawScaledTileMask). */
     CanvasSurface canvas;
-    /* 0x2500 the canvas frame (ConstructSceneControlBase, ReleaseTileBuffer),
+    /* 0x2500 the canvas frame (ConstructTilemap, ReleaseTileBuffer),
      * drawn on main BG0 by DrawTiledWindow. */
     unsigned char frameTilemap[0x14];
     /* 0x2514 a palette file (ConstructPaletteResource, FreeDynamicBuffer);
@@ -119,13 +119,13 @@ typedef struct ComicPlayer {
     /* 0x2D58 shown while a transfer runs: animation 17 minus a count of
      * the transfer (UpdateTransferCountDisplay). */
     MenuSprite transferCount;
-    /* 0x2EC8 SetAnimationActive 1 after each page shown, 0 when the
+    /* 0x2EC8 SetMotionReverse 1 after each page shown, 0 when the
      * comic is replayed; meaning unclear. */
     SceneList list2EC8;
     ComicText titleText;                     /* 0x2FA0 the comic's title */
     ComicText subtitleText;                  /* 0x307C the comic's subtitle */
     SceneFade fade;                          /* 0x3158 */
-    /* 0x3234 a preview descriptor (InitWidgetArray, InitPreviewDescriptor)
+    /* 0x3234 a preview descriptor (InitTileLayer, SetTileLayer)
      * that puts the canvas on main BG3; its first word is the canvas. */
     struct {
         CanvasSurface *canvas;
@@ -168,7 +168,7 @@ COMIC_FIELD(ComicPlayer, font16, 0x3258);
 COMIC_FIELD(ComicPlayer, jingle, 0x3260);
 COMIC_FIELD(ComicPlayer, sound, 0x3264);
 COMIC_FIELD(ComicPlayer, resourceVtable, 0x326C);
-/* The number of entries of buttonList (SetAllListWidgetsEnabled). */
+/* The number of entries of buttonList (SetComicButtonsActive). */
 #define COMIC_BUTTON_COUNT 0xCC        /* offset in a SceneList */
 
 #endif

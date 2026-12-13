@@ -2,9 +2,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressPaintButton ov015_021e00ec_usa_point_update
 #define ActivateButtonAndPlaySound target_02037bd4_a5
+#define gSound target_020ca010
 #define ResetMenuSoundState target_02005f8c_a2
-#define RestartControlAnimation target_0200f274_a2
-#define ShowControlWithParams target_02012198_a5
+#define StartMotionDelay target_0200f274_a2
+#define StartDisplayFade target_02012198_a5
 /* NAMES END */
 typedef int s32;
 typedef unsigned char u8;
@@ -12,12 +13,12 @@ typedef unsigned char u8;
 
 typedef struct CallbackWords { s32 function, adjust; } CallbackWords;
 extern s32 gJobSelectedPart;
-extern u8 target_020ca010[];
+extern u8 gSound[];
 extern s32 gJobEditorTab;
 extern CallbackWords gJobEditorCallbacks[];
 extern void ResetMenuSoundState(u8 *, s32);
-extern void RestartControlAnimation(SceneList *, unsigned short);
-extern void ShowControlWithParams(SceneFade *, s32, s32, s32, u8);
+extern void StartMotionDelay(SceneList *, unsigned short);
+extern void StartDisplayFade(SceneFade *, s32, s32, s32, u8);
 extern void ActivateButtonAndPlaySound(s32, void *, u8, s32, s32);
 
 /* The paint button (JOB_BUTTON_PAINT). On the title tab it locks the
@@ -29,7 +30,7 @@ void PressPaintButton(JobEditor *editor, void *button)
 {
   if (gJobEditorTab == JOB_TAB_TITLE) {
     ActivateButtonAndPlaySound((int)editor, button, 0, 1, 0);
-    RestartControlAnimation(&editor->base.control, 8);
+    StartMotionDelay(&editor->base.control, 8);
     {
         CallbackWords done;
         done.function = gJobEditorCallbacks[JOB_CB_EDIT_TITLE].function;
@@ -41,8 +42,8 @@ void PressPaintButton(JobEditor *editor, void *button)
   else {
     ActivateButtonAndPlaySound((int)editor, button, 0, 1, 0);
     if (gJobSelectedPart != JOB_NO_PART) {
-      ResetMenuSoundState(target_020ca010, 0x10);
-      ShowControlWithParams(&editor->fade, 2, 0x10, 8, 1);
+      ResetMenuSoundState(gSound, 0x10);
+      StartDisplayFade(&editor->fade, 2, 0x10, 8, 1);
       {
           CallbackWords done;
           done.function = gJobEditorCallbacks[JOB_CB_PAINT_PART].function;

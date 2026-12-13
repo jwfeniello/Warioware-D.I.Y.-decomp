@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetControlVisibility target_0200ea20
 #define SetEntryAnimation target_02011960
-#define GetEntryAt target_0201168c
+#define GetDisplayChild target_0201168c
 #define LoadUpperScoreBackground target_021ea640
 #define SetPromptTextFromTable target_02037cb4
 #define InitTempoTiming target_020346e8
@@ -9,6 +9,8 @@
 #define HandleNoteEditorStopButton target_021e5240
 #define SetSpriteAnimationIndex target_0200aa2c
 #define gNoCallback target_020bfc00
+#define gSound target_020ca010
+#define gLid target_021a2b3c
 #define gMusicEditTrack target_021a2c48
 #define LoadResourceAtOffset target_02037c4c
 #define PlaySoundEffect target_02005ba4
@@ -16,7 +18,7 @@
 #define ConfigureScoreWindow target_021ea214
 #define StopSoundStreamIfActive target_020183dc
 #define SetMasterVolume target_0200620c
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define PositionScrollWidget_021e9894 target_021e9894
 #define ToggleSoundSubPanel target_021e68f0
 #define HideScoreControlsWhileBusy target_021eb444
@@ -32,14 +34,14 @@ extern "C" {
 extern s16 target_021fcef8[];
 extern u8 target_021fb398[];
 extern u32 gNoCallback[];
-extern u8 target_020ca010[];
-extern u8 target_021a2b3c[];
+extern u8 gSound[];
+extern u8 gLid[];
 extern s32 target_021a2c40;
 extern s32 gMusicEditTrack;
 extern u8 target_02208198[];
 extern u8 target_02207dc4[];
 extern u8 target_02207820[];
-s32 GetEntryAt(void *p, int idx);
+s32 GetDisplayChild(void *p, int idx);
 void SetPromptTextFromTable(Self *self, int v, int z);
 void LoadResourceAtOffset(Self *self, int v, int z);
 void PlaySoundEffect(void *p, int v);
@@ -54,7 +56,7 @@ void UpdatePlayheadSprites(Self *self);
 void HandleNoteEditorStopButton(Self *self, void *p);
 void SetSpriteAnimationIndex(void *p, s16 v);
 void LoadUpperScoreBackground(Self *self);
-void UpdateAnimationTimer(void *p);
+void ClearMotion(void *p);
 void PositionScrollWidget_021e9894(Self *self);
 void ToggleSoundSubPanel(Self *self, void *p);
 void HideScoreControlsWhileBusy(Self *self);
@@ -158,9 +160,9 @@ extern "C" void ov018_021e48b0_usa_Function(Self *self)
     s16 choice;
     int i;
 
-    entry = GetEntryAt(A(0x25ec), self->choice);
+    entry = GetDisplayChild(A(0x25ec), self->choice);
     if (self->choice == 2)
-        entry = GetEntryAt(A(0x2ca4), self->choice2);
+        entry = GetDisplayChild(A(0x2ca4), self->choice2);
     if (self->editMode != 2) {
         SetPromptTextFromTable(self, entry, 0);
         self->editMode = 0;
@@ -200,8 +202,8 @@ extern "C" void ov018_021e48b0_usa_Function(Self *self)
     if (self->mode == 3) {
         InitTempoTiming(A(0x2be4c), 0);
         StopSoundStreamIfActive(A(0x2bf78));
-        SetMasterVolume(target_020ca010, 0x7f, 1);
-        target_021a2b3c[5] &= ~0x20;
+        SetMasterVolume(gSound, 0x7f, 1);
+        gLid[5] &= ~0x20;
         SetEntryAnimation(A(0x64f4), 0, target_021a2c40 == 1 ? 3 : 0);
         UpdatePlayheadSprites(self);
         if ((u32)(self->f2b740 - 1) <= 1)
@@ -214,7 +216,7 @@ extern "C" void ov018_021e48b0_usa_Function(Self *self)
     choice = self->choice;
     switch (choice) {
     case 2:
-        GetEntryAt(A(0x2ca4), self->choice2);
+        GetDisplayChild(A(0x2ca4), self->choice2);
         self->fl2618.on = 0;
         self->fl2cd0.on = 1;
         self->fl32e8.on = 0;
@@ -229,7 +231,7 @@ extern "C" void ov018_021e48b0_usa_Function(Self *self)
         break;
     case 3:
         InitTempoTiming(A(0x2be4c), -20);
-        UpdateAnimationTimer(A(0x6518));
+        ClearMotion(A(0x6518));
         SetEntryAnimation(A(0x64f4), 0, 6);
         UpdatePlayheadSprites(self);
         if ((u32)(self->f2b740 - 1) <= 1)

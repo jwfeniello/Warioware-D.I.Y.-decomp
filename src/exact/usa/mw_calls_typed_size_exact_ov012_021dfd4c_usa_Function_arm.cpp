@@ -13,7 +13,7 @@
 #define SizePromptToText target_020388fc
 #define ShowPromptSingleA target_02038514
 #define PlaySoundEffect target_02005ba4
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define gSaveWorkBuffer target_021a5d24
 #define gMessageBank target_021a2760
 /* NAMES END */
@@ -45,7 +45,7 @@ int GetMessageString(void *, int);
 void SizePromptToText(void *, void *, int, int, int, int, int, int);
 void ShowPromptSingleA(void *, Pair, Pair);
 void PlaySoundEffect(void *, int);
-void ShowControlWithParams(void *, int, int, int, int);
+void StartDisplayFade(void *, int, int, int, int);
 
 extern u8 gMakerImporting[];
 /* gSaveManager.workBuffers[0] (wwdiy/save.h): the copy an editor hands
@@ -142,6 +142,6 @@ extern "C" void ResumeMicrogameMaker(MicrogameMaker *scene) {
   } else {
     target_021e00d8(scene);
   }
-  ShowControlWithParams(&scene->fade, 1, 0x10, 1, 1);
+  StartDisplayFade(&scene->fade, 1, 0x10, 1, 1);
   *(Pair *)&scene->fade.done = gNoCallback;
 }

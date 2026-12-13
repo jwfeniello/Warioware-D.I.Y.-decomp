@@ -2,8 +2,8 @@
 #define _s32_div_f target_020b3f68
 #define gMusicEditTrack target_021a2c48
 #define ClampInt_021de4e0 target_021de4e0
-#define StartWidgetMotionDefault target_0200d75c
-#define UpdateAnimationTimer target_0200d814
+#define PushShownMotionKeyframe target_0200d75c
+#define ClearMotion target_0200d814
 #define DrawScoreGridTiles target_021ea40c
 #define ResetEditorIdleTimer target_02039d3c
 #define gMusicEditSong target_021a2c50
@@ -37,8 +37,8 @@ unsigned short *GetTouchHistoryEntry(void *, int);
 int GetTouchYRelative_021e6d90(u8 *, int);
 int _s32_div_f(int, int);
 void ClampInt_021de4e0(int *, int, int);
-void UpdateAnimationTimer(u8 *);
-void StartWidgetMotionDefault(u8 *, int, int, int, int, int);
+void ClearMotion(u8 *);
+void PushShownMotionKeyframe(u8 *, int, int, int, int, int);
 void PlayMelodicTrackNote(Self *, int, int, int, int, int);
 void PlayDrumTrackNote(Self *, int, int, int, int);
 void RefreshScoreNoteSprites(Self *);
@@ -167,9 +167,9 @@ extern "C" void ov018_021e8754_usa_Function(Self *s, u8 *control) {
                     dx = (short)(dx + prev->dx);
                     dy = (short)(dy + prev->dy);
                 }
-                UpdateAnimationTimer(PTR->anim);
-                StartWidgetMotionDefault(PTR->anim, 0, -1, dx, dy, 4);
-                StartWidgetMotionDefault(PTR->anim, 8, -1, 0, 0, 0);
+                ClearMotion(PTR->anim);
+                PushShownMotionKeyframe(PTR->anim, 0, -1, dx, dy, 4);
+                PushShownMotionKeyframe(PTR->anim, 8, -1, 0, 0, 0);
                 PTR->y = (short)(-r * NOTE_HEIGHT + 0x48);
                 PlayMelodicTrackNote(s, 0xb, gMusicEditTrack, r, 0, 0);
             }
@@ -194,13 +194,13 @@ extern "C" void ov018_021e8754_usa_Function(Self *s, u8 *control) {
                 if (prev) {
                     dx = (short)(dx + prev->dx);
                     dy = (short)(dy + prev->dy);
-                    UpdateAnimationTimer(prev->anim);
+                    ClearMotion(prev->anim);
                     prev->dx = 0;
                     prev->dy = 0;
                 }
-                UpdateAnimationTimer(PTR->anim);
-                StartWidgetMotionDefault(PTR->anim, 0, -1, dx, dy, 4);
-                StartWidgetMotionDefault(PTR->anim, 8, -1, 0, 0, 0);
+                ClearMotion(PTR->anim);
+                PushShownMotionKeyframe(PTR->anim, 0, -1, dx, dy, 4);
+                PushShownMotionKeyframe(PTR->anim, 8, -1, 0, 0, 0);
                 PTR->y = (short)(-r * DRUM_HEIGHT + 0x48);
                 PlayDrumTrackNote(s, 0xf, r, 0, 0);
             }

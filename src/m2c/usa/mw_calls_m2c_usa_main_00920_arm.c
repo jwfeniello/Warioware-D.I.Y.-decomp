@@ -26,19 +26,20 @@
 #define OnChannelEventState5C main_02020610_usa_m2c
 #define Wireless_OnChannelEventState1A main_0201ff84_usa_m2c
 #define Wireless_OnChannelStepResult main_0201fbd4_usa_m2c
-#define RequestChannelState target_0201ef74
-#define FlagChannelEventMatch target_0201eef0
-#define FlagChannelEventPending target_0201ef1c
+#define gMpMgr target_021a2b34
+#define RaiseMpError target_0201ef74
+#define CompleteMpStep target_0201eef0
+#define FailMpStep target_0201ef1c
 #define OnChannelStepResult target_0201fbf0
-#define HandleChannelEvent target_0201fc80
-#define CompleteChannelRequestWithCopy target_0201fe10
-#define HandleLinkEvent target_0201febc
-#define HandleChannelReplyFlags target_0201ff60
+#define HandleMeasureChannelResult target_0201fc80
+#define HandlePortSendResult target_0201fe10
+#define HandlePortRecvEvent target_0201febc
+#define HandleSetGameInfoResult target_0201ff60
 #define HandleChannelStateEvent_02020048 target_02020048
 #define HandleScanResult target_02020120
 #define HandleConnectEvent target_02020350
-#define HandleDisconnectEvent target_020204f4
-#define UpdateWirelessChannelEventState target_020206b8
+#define HandleChildStartMPEvent target_020204f4
+#define HandleStartParentEvent target_020206b8
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -47,15 +48,15 @@ typedef unsigned char u8;
 typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
- FlagChannelEventMatch();
- FlagChannelEventPending();
- RequestChannelState();
+ CompleteMpStep();
+ FailMpStep();
+ RaiseMpError();
  OnChannelStepResult();
  target_0201fc40();
- HandleChannelEvent();
- CompleteChannelRequestWithCopy();
- HandleLinkEvent();
- HandleChannelReplyFlags();
+ HandleMeasureChannelResult();
+ HandlePortSendResult();
+ HandlePortRecvEvent();
+ HandleSetGameInfoResult();
  target_0201ffa0();
  target_0201fff4();
  HandleChannelStateEvent_02020048();
@@ -63,117 +64,117 @@ typedef s32 M2C_UNK;
  HandleScanResult();
  target_020202fc();
  HandleConnectEvent();
- HandleDisconnectEvent();
+ HandleChildStartMPEvent();
  target_020205bc();
  target_02020610();
  target_02020664();
- UpdateWirelessChannelEventState();
-extern void *target_021a2b34;
+ HandleStartParentEvent();
+extern void *gMpMgr;
 
 void OnChannelEventState1A(void *arg0, void *arg1) {
     if (M2C_FIELD(arg1, u16 *, 2) != 0) {
-        RequestChannelState(arg0, 1);
-        FlagChannelEventPending(arg0, 0xB);
+        RaiseMpError(arg0, 1);
+        FailMpStep(arg0, 0xB);
         return;
     }
-    FlagChannelEventMatch(arg0, 0xB);
+    CompleteMpStep(arg0, 0xB);
 }
 
 void Wireless_HandleChannelStateEvent(void *arg0) {
-    target_0201fc40(target_021a2b34, arg0);
+    target_0201fc40(gMpMgr, arg0);
 }
 
 void Wireless_OnChannelEventState5D(void *arg0) {
-    target_02020664(target_021a2b34, arg0);
+    target_02020664(gMpMgr, arg0);
 }
 
 void OnChannelEventState1C(void *arg0, void *arg1) {
     if (M2C_FIELD(arg1, u16 *, 2) != 0) {
-        RequestChannelState(arg0, 1);
-        FlagChannelEventPending(arg0, 0xB);
+        RaiseMpError(arg0, 1);
+        FailMpStep(arg0, 0xB);
         return;
     }
-    FlagChannelEventMatch(arg0, 0xB);
+    CompleteMpStep(arg0, 0xB);
 }
 
 void OnChannelEventState5A(void *arg0, void *arg1) {
     if (M2C_FIELD(arg1, u16 *, 2) != 0) {
-        RequestChannelState(arg0, 5);
-        FlagChannelEventPending(arg0, 0xB);
+        RaiseMpError(arg0, 5);
+        FailMpStep(arg0, 0xB);
         return;
     }
-    FlagChannelEventMatch(arg0, 0xB);
+    CompleteMpStep(arg0, 0xB);
 }
 
 void Wireless_CompleteChannelRequestWithCopy(void *arg0) {
-    CompleteChannelRequestWithCopy(target_021a2b34, arg0);
+    HandlePortSendResult(gMpMgr, arg0);
 }
 
 void OnChannelEventState5D(void *arg0, void *arg1) {
     if (M2C_FIELD(arg1, u16 *, 2) != 0) {
-        RequestChannelState(arg0, 5);
-        FlagChannelEventPending(arg0, 0xB);
+        RaiseMpError(arg0, 5);
+        FailMpStep(arg0, 0xB);
         return;
     }
-    FlagChannelEventMatch(arg0, 0xB);
+    CompleteMpStep(arg0, 0xB);
 }
 
 void Wireless_OnChannelEventState1B(void *arg0) {
-    target_0201fff4(target_021a2b34, arg0);
+    target_0201fff4(gMpMgr, arg0);
 }
 
 void Wireless_HandleConnectEvent(void *arg0) {
-    HandleConnectEvent(target_021a2b34, arg0);
+    HandleConnectEvent(gMpMgr, arg0);
 }
 
 void Wireless_HandleLinkEvent(void *arg0) {
-    HandleLinkEvent(target_021a2b34, arg0);
+    HandlePortRecvEvent(gMpMgr, arg0);
 }
 
 void Wireless_UpdateChannelEventState(M2C_UNK arg0) {
-    UpdateWirelessChannelEventState(target_021a2b34, arg0);
+    HandleStartParentEvent(gMpMgr, arg0);
 }
 
 void OnChannelEventState1B(void *arg0, void *arg1) {
     if (M2C_FIELD(arg1, u16 *, 2) != 0) {
-        RequestChannelState(arg0, 1);
-        FlagChannelEventPending(arg0, 0xB);
+        RaiseMpError(arg0, 1);
+        FailMpStep(arg0, 0xB);
         return;
     }
-    FlagChannelEventMatch(arg0, 0xB);
+    CompleteMpStep(arg0, 0xB);
 }
 
 void Wireless_HandleChannelStateEventB(void *arg0) {
-    HandleChannelStateEvent_02020048(target_021a2b34, arg0);
+    HandleChannelStateEvent_02020048(gMpMgr, arg0);
 }
 
 void Wireless_HandleChannelEvent(void *arg0) {
-    HandleChannelEvent(target_021a2b34, arg0);
+    HandleMeasureChannelResult(gMpMgr, arg0);
 }
 
 void Wireless_OnChannelEventState1C(void *arg0) {
-    target_020200cc(target_021a2b34, arg0);
+    target_020200cc(gMpMgr, arg0);
 }
 
 void OnChannelEventState5B(void *arg0, void *arg1) {
     if (M2C_FIELD(arg1, u16 *, 2) != 0) {
-        RequestChannelState(arg0, 5);
-        FlagChannelEventPending(arg0, 0xB);
+        RaiseMpError(arg0, 5);
+        FailMpStep(arg0, 0xB);
         return;
     }
-    FlagChannelEventMatch(arg0, 0xB);
+    CompleteMpStep(arg0, 0xB);
 }
 
 void Wireless_OnChannelEventState5B(void *arg0) {
-    target_020205bc(target_021a2b34, arg0);
+    target_020205bc(gMpMgr, arg0);
 }
 
 void Wireless_HandleScanResult(void *arg0) {
-    HandleScanResult(target_021a2b34, arg0);
+    HandleScanResult(gMpMgr, arg0);
 }
 
 void Wireless_OnChannelEventState5C(void *arg0) {
-    target_02020610(target_021a2b34, arg0);
+    target_02020610(gMpMgr, arg0);
 }
 
 void HandleChannelStateEvent(void *arg0, void *arg1) {
@@ -184,37 +185,37 @@ void HandleChannelStateEvent(void *arg0, void *arg1) {
     case 0:
         return;
     case 8:
-        RequestChannelState(arg0, 1);
+        RaiseMpError(arg0, 1);
         return;
     }
 }
 
 void Wireless_OnChannelEventState5A(void *arg0) {
-    target_020202fc(target_021a2b34, arg0);
+    target_020202fc(gMpMgr, arg0);
 }
 
 void Wireless_HandleDisconnectEvent(void *arg0) {
-    HandleDisconnectEvent(target_021a2b34, arg0);
+    HandleChildStartMPEvent(gMpMgr, arg0);
 }
 
 void Wireless_HandleChannelReplyFlags(void *arg0) {
-    HandleChannelReplyFlags(target_021a2b34, arg0);
+    HandleSetGameInfoResult(gMpMgr, arg0);
 }
 
 void OnChannelEventState5C(void *arg0, void *arg1) {
     if (M2C_FIELD(arg1, u16 *, 2) != 0) {
-        RequestChannelState(arg0, 5);
-        FlagChannelEventPending(arg0, 0xB);
+        RaiseMpError(arg0, 5);
+        FailMpStep(arg0, 0xB);
         return;
     }
-    FlagChannelEventMatch(arg0, 0xB);
+    CompleteMpStep(arg0, 0xB);
 }
 
 void Wireless_OnChannelEventState1A(void *arg0) {
-    target_0201ffa0(target_021a2b34, arg0);
+    target_0201ffa0(gMpMgr, arg0);
 }
 
 void Wireless_OnChannelStepResult(void *arg0) {
-    OnChannelStepResult(target_021a2b34, arg0);
+    OnChannelStepResult(gMpMgr, arg0);
 }
 

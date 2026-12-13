@@ -10,7 +10,7 @@
 #define PlayArrangementDrumPreview target_021f42e8
 #define PlayChannelPatternPreview_021f41a4 target_021f41a4
 #define SetSpriteAnimationIndex target_0200aa2c
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define gArrangementSelectedSlot target_021a2bfc
 #define GetShownSongTempo target_021f78a0
 /* NAMES END */
@@ -28,7 +28,7 @@ void SeekTempoTiming(MusicTiming *, int), InitTempoTiming(MusicTiming *, int),
     SelectArrangementSlot(ArrangementScene *, int, int),
     PlayArrangementDrumPreview(ArrangementScene *, int, int, int),
     PlayChannelPatternPreview_021f41a4(ArrangementScene *, int, int, int, int),
-    SetSpriteAnimationIndex(u8 *, short), UpdateAnimationTimer(u8 *),
+    SetSpriteAnimationIndex(u8 *, short), ClearMotion(u8 *),
     StartAnimationSimple(u8 *, int, int);
 }
 /* BPM of the song (60 + 10 * tempo index), 120 when the index is -1. */
@@ -121,11 +121,11 @@ extern "C" void UpdateArrangementPreviewPlayback(ArrangementScene *scene) {
   }
   if (played) {
     SetSpriteAnimationIndex(scene->widgetsCE94[8].image, ANIM_FLASH_LEFT);
-    UpdateAnimationTimer(scene->widgetsCE94[8].motion);
+    ClearMotion(scene->widgetsCE94[8].motion);
     StartAnimationSimple(scene->widgetsCE94[8].motion, 0, -1);
     StartAnimationSimple(scene->widgetsCE94[8].motion, 9, 143);
     SetSpriteAnimationIndex(scene->widgetsCE94[9].image, ANIM_FLASH_RIGHT);
-    UpdateAnimationTimer(scene->widgetsCE94[9].motion);
+    ClearMotion(scene->widgetsCE94[9].motion);
     StartAnimationSimple(scene->widgetsCE94[9].motion, 0, -1);
     StartAnimationSimple(scene->widgetsCE94[9].motion, 9, 146);
     SeekTempoTiming(&scene->timing, 0);

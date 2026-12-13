@@ -2,7 +2,7 @@
 #define ReleaseScenePanelResources ov024_021eed68_usa_ReleaseScenePanelResources
 #define ReleaseTileBuffer target_02008dec
 #define gMessageBank target_021a2760
-#define FreeResourceSlot target_0200c390
+#define FreeMessageBank target_0200c390
 #define ReleaseImageBuffer target_01ff8364
 /* NAMES END */
 typedef unsigned char u8;
@@ -27,7 +27,7 @@ struct Panel {
 };
 extern "C" {
 extern u8 gMessageBank[];
-void FreeResourceSlot(u8 *, int), ReleaseImageBuffer(u8 *), ReleaseTileBuffer(u8 *);
+void FreeMessageBank(u8 *, int), ReleaseImageBuffer(u8 *), ReleaseTileBuffer(u8 *);
 }
 
 extern "C" void ReleaseScenePanelResources(u8 *scene) {
@@ -44,7 +44,7 @@ extern "C" void ReleaseScenePanelResources(u8 *scene) {
     ((Panel *)(scene + 0x2704))->remove(scene + 0x45518 + i * 0x170);
   ((Panel *)(scene + 0x2704))->remove(scene + 0x45968);
   ((Panel *)(scene + 0x2704))->remove(scene + 0x45ad8);
-  FreeResourceSlot(gMessageBank, 56);
+  FreeMessageBank(gMessageBank, 56);
   for (int i = 0; i < 7; i++)
     ReleaseImageBuffer(scene + 0x44768 + i * 40);
   ReleaseTileBuffer(scene + 0x44880);

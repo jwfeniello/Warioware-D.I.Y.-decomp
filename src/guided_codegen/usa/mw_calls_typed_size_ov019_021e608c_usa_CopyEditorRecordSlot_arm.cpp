@@ -8,7 +8,7 @@
 #define GetMessageString target_0200c3cc
 #define gSaveManagerHigh target_021cad24
 #define ActivateButtonAndPlaySound target_02037bd4
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 #define CopyRuleEntries target_0202f5a8
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
@@ -21,7 +21,7 @@ typedef int s32;
 extern "C" {
 extern int gSaveManagerHigh, gMessageBank;
 extern MemberCallbackRecord target_0220b5e0[];   /* the editor's member callbacks */
-void ActivateButtonAndPlaySound(MicrogameEditor *, void *, int, int, int), RestartControlAnimation(EditorPanel *, int),
+void ActivateButtonAndPlaySound(MicrogameEditor *, void *, int, int, int), StartMotionDelay(EditorPanel *, int),
     SetPromptTextImmediate(MicrogameEditor *, int), MoveSpriteToObjectPos(EditorControl *, void *, int, int),
     SetEntryAnimation(EditorControl *, int, int), CopyRuleEntries(u8 *, u8 *, int),
     PositionEditorPanel_02204278(MicrogameEditor *, MemberCallbackRecord);
@@ -53,7 +53,7 @@ extern "C" void DuplicateSelectedRule(MicrogameEditor *editor,
   model = EDITED_GAME + GAME_RULES;
   ActivateButtonAndPlaySound(editor, control, 0U, 1, 0);
   editor->control.flags = (u8)(editor->control.flags | CONTROL_BUSY);
-  RestartControlAnimation(&editor->control, 0xCU);
+  StartMotionDelay(&editor->control, 0xCU);
   {
     MemberCallbackRecord c = target_0220b5e0[234];
     c.encodedThisAdjustment -= CONTROL_THIS_ADJUSTMENT;

@@ -1,44 +1,25 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RemoveEntryByPointer main_02011230_usa_idavirtual
-#define GetEntryAt target_0201168c
+#define RemoveDisplayChild main_02011230_usa_idavirtual
+#define GetDisplayChild target_0201168c
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/display.h"
 
-struct VirtualInterface0 {
-    virtual void method_0();
-    virtual void method_1();
-    virtual void method_2();
-    virtual void method_3();
-    virtual void method_4();
-    virtual void method_5();
-    virtual void method_6();
-    virtual void method_7();
-    virtual void method_8();
-    virtual void method_9();
-    virtual void method_10();
-    virtual void method_11();
-    virtual void method_12();
-    virtual void method_13();
-    virtual void method_14();
-    virtual void method_15();
-    virtual void method_16();
-    virtual void invoke(unsigned int);
-};
-extern "C" void * GetEntryAt(...);
+extern "C" DisplayObject *GetDisplayChild(DisplayContainer *container, unsigned int index);
 
-extern "C" int  RemoveEntryByPointer(void *a1, int a2)
+/* CDisplayObjectContainer's REMOVE_CHILD (vtable slot 16): finds `child`
+ * among the children and removes it with REMOVE_CHILD_AT. Returns the
+ * child, or 0 when it is not attached. */
+extern "C" DisplayObject *RemoveDisplayChild(DisplayContainer *container, DisplayObject *child)
 {
-  unsigned int i; 
+  unsigned int i;
 
-  for ( i = 0; i < *((u32 *)a1 + 51); ++i )
+  for (i = 0; i < container->children.size; ++i)
   {
-    if ( GetEntryAt(a1, i) == (void *)a2 )
+    if (GetDisplayChild(container, i) == child)
     {
-      ((VirtualInterface0 *)(a1))->invoke(i);
-      return a2;
+      DISPLAY_VIRTUAL(container)->RemoveChildAt(i);
+      return child;
     }
   }
   return 0;
 }
-

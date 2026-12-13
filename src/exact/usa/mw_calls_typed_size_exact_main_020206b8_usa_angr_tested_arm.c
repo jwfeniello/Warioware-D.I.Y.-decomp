@@ -1,53 +1,52 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateWirelessChannelEventState main_020206b8_usa_angr
-#define CopyConnectionSlotData target_0201f248
-#define FlagChannelEventMatch target_0201eef0
-#define FlagChannelEventPending target_0201ef1c
-#define RequestChannelState target_0201ef74
+#define HandleStartParentEvent main_020206b8_usa_angr
+#define SetMpConnection target_0201f248
+#define CompleteMpStep target_0201eef0
+#define FailMpStep target_0201ef1c
+#define RaiseMpError target_0201ef74
 /* NAMES END */
 typedef unsigned int u32;
 #define NULL 0
+#include "wwdiy/transfer_worker.h"
 
-typedef _Bool bool;
-typedef struct st_20206b8_0 {
-    char padding_0[2];
-    unsigned short field_2;
-    char padding_4[4];
-    unsigned short field_8;
-    char field_a;
-    char padding_b[5];
-    unsigned short field_10;
-} st_20206b8_0;
+#define CHANNEL_STATE_ERROR 5
+#define CHANNEL_EVENT_PARENT 9
+#define CHANNEL_EVENT_PARENT_FAILED 11
 
-extern int FlagChannelEventMatch(unsigned int, int);
-extern int FlagChannelEventPending(unsigned int, int);
-extern int RequestChannelState(unsigned int, int, unsigned int, st_20206b8_0 *);
-extern int CopyConnectionSlotData(unsigned int, int, unsigned int, void *, void *);
+extern int CompleteMpStep(unsigned int, int);
+extern int FailMpStep(unsigned int, int);
+extern int RaiseMpError(unsigned int, int, unsigned int, TransferWmParentResult *);
+extern int SetMpConnection(unsigned int, int, unsigned int, void *, void *);
 
-void UpdateWirelessChannelEventState(unsigned int a0, st_20206b8_0 *a1, unsigned int a2)
+/* WM_StartParent callback of the wireless channel (parent side). A child
+ * that connects is stored in the slot of its association ID with its MAC
+ * address and data; a child that leaves clears its slot. PARENT_START
+ * completes the parent event; an error puts the channel in its error
+ * state. The channel is passed as an integer, as the matched code has it. */
+void HandleStartParentEvent(unsigned int channel, TransferWmParentResult *result, unsigned int unused)
 {
-    if (a1->field_2)
+    if (result->errcode)
     {
-        RequestChannelState(a0, 5, a2, a1);
-        FlagChannelEventPending(a0, 11);
+        RaiseMpError(channel, CHANNEL_STATE_ERROR, unused, result);
+        FailMpStep(channel, CHANNEL_EVENT_PARENT_FAILED);
         return;
     }
-    switch (a1->field_8)
+    switch (result->state)
     {
-    case 7:
-        CopyConnectionSlotData(a0, 1, a1->field_10, &a1[1].field_2, &a1->field_a);
+    case TRANSFER_WM_STATE_CONNECTED:
+        SetMpConnection(channel, 1, result->aid, result->ssid, result->macAddress);
         break;
-    case 9:
-        CopyConnectionSlotData(a0, 0, a1->field_10, NULL, NULL);
+    case TRANSFER_WM_STATE_DISCONNECTED:
+        SetMpConnection(channel, 0, result->aid, NULL, NULL);
         break;
-    case 26:
-        CopyConnectionSlotData(a0, 0, a1->field_10, NULL, NULL);
+    case TRANSFER_WM_STATE_DISCONNECTED_FROM_MYSELF:
+        SetMpConnection(channel, 0, result->aid, NULL, NULL);
         break;
-    case 0:
-        FlagChannelEventMatch(a0, 9);
+    case TRANSFER_WM_STATE_PARENT_START:
+        CompleteMpStep(channel, CHANNEL_EVENT_PARENT);
         break;
-    case 2:
+    case TRANSFER_WM_STATE_BEACON_SENT:
         break;
     }
 }

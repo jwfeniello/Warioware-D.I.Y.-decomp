@@ -1,20 +1,21 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitializeRecordPairs main_0200afa8_usa_InitializeRecordPairs
+#define ResetOamManagers main_0200afa8_usa_InitializeRecordPairs
 #define ResetRecordPairTable target_020891a4
 #define NNS_G2dResetOamManagerBuffer target_02088ff4
 /* NAMES END */
-typedef unsigned char u8;
-struct Pairs {
-  u8 controllers[2][28];
-  u8 entries[2][48];
-};
-extern void ResetRecordPairTable(void *), NNS_G2dResetOamManagerBuffer(void *);
-void InitializeRecordPairs(struct Pairs *pairs) {
+#include "wwdiy/widget.h"
+
+/* ResetRecordPairTable is probably NitroSystem's NNS_G2dResetOamManExBuffer. */
+extern void ResetRecordPairTable(OamManagerEx *), NNS_G2dResetOamManagerBuffer(OamManager *);
+
+/* Empties both engines' extended and base OAM managers and their entry
+ * counts, after the frame's entries went to the hardware (RunSceneLoop). */
+void ResetOamManagers(OamSystem *system) {
   int i = 0;
   while (i < 2) {
-    ResetRecordPairTable(pairs->entries[i]);
-    NNS_G2dResetOamManagerBuffer(pairs->controllers[i]);
-    ((int *)((u8 *)pairs + 0x1b98))[i] = 0;
+    ResetRecordPairTable(&system->managersEx[i]);
+    NNS_G2dResetOamManagerBuffer(&system->managers[i]);
+    system->entryCount[i] = 0;
     i++;
   }
 }

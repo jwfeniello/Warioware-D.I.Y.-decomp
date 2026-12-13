@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RestoreEditorModeControls ov019_022051d8_usa_RestoreEditorModeControls
 #define SetControlVisibility target_0200ea20
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define IsRuleLocked target_022064a0
 #define gNoCallback target_020bfc00
 #define gBgLayers target_021a0ad0
@@ -64,7 +64,7 @@ int LoadTwoResources(void *);
 int FillTilemapRange(void *, int);
 int LoadScreenTilemap(void *, void *, int, int);
 int FillTilemapSequence(void *, int, int, int, int, int);
-int SetAnimationActive(void *, int);
+int SetMotionReverse(void *, int);
 int SetControlOffsetX(void *, int);
 int SetEntryAnimation(void *, int, int);
 int GetSpriteTileOffsetForEngine(void *);
@@ -132,41 +132,41 @@ extern "C" void RestoreEditorModeControls(MicrogameEditor *editor) {
   mode = editor->state.current;
   switch (mode) {
   case EDITOR_TOP:
-    SetAnimationActive(&editor->controls2AC8[0], 1);
-    SetAnimationActive(&editor->controls2AC8[1], 1);
-    SetAnimationActive(&editor->controls2AC8[4], 1);
-    SetAnimationActive(&editor->controls2AC8[5], 1);
+    SetMotionReverse(&editor->controls2AC8[0], 1);
+    SetMotionReverse(&editor->controls2AC8[1], 1);
+    SetMotionReverse(&editor->controls2AC8[4], 1);
+    SetMotionReverse(&editor->controls2AC8[5], 1);
     if (IsRuleLocked(editor, editor->chosenObject, editor->rule) == 0) {
       enableFirst = 1;
     } else {
       enableFirst = 0;
     }
-    SetAnimationActive(&editor->controls2AC8[6], enableFirst);
-    SetAnimationActive(&editor->controls2AC8[7],
+    SetMotionReverse(&editor->controls2AC8[6], enableFirst);
+    SetMotionReverse(&editor->controls2AC8[7],
                        IsRuleLocked(editor, editor->chosenObject, editor->rule));
     if (IsRuleLocked(editor, editor->chosenObject, editor->rule) == 0) {
       enableSecond = 1;
     } else {
       enableSecond = 0;
     }
-    SetAnimationActive(&editor->controls2AC8[19], enableSecond);
-    SetAnimationActive(&editor->controls2AC8[13], 1);
-    SetAnimationActive(&editor->controls2AC8[23], 1);
-    SetAnimationActive(&editor->controls2AC8[24], 1);
-    SetAnimationActive(&editor->controls2AC8[25], 1);
+    SetMotionReverse(&editor->controls2AC8[19], enableSecond);
+    SetMotionReverse(&editor->controls2AC8[13], 1);
+    SetMotionReverse(&editor->controls2AC8[23], 1);
+    SetMotionReverse(&editor->controls2AC8[24], 1);
+    SetMotionReverse(&editor->controls2AC8[25], 1);
     RefreshEditorObjectToolbar(editor, 1, 0, 0);
     return;
   case EDITOR_OBJECT_RULE:
     SetEditorInputMode2(editor);
     IsObjectRuleSlotUsed(EDITED_GAME, editor->object, editor->rule);
-    SetAnimationActive(&editor->controls2AC8[2], 1);
+    SetMotionReverse(&editor->controls2AC8[2], 1);
     if (IsRuleLocked(editor, editor->chosenObject, editor->rule) == 0) {
       enableObjectControl = 1;
     } else {
       enableObjectControl = 0;
     }
-    SetAnimationActive(&editor->controls2AC8[6], enableObjectControl);
-    SetAnimationActive(&editor->controls2AC8[7],
+    SetMotionReverse(&editor->controls2AC8[6], enableObjectControl);
+    SetMotionReverse(&editor->controls2AC8[7],
                        IsRuleLocked(editor, editor->chosenObject, editor->rule));
     SetControlVisibility(&editor->rulePanel, 1);
     DrawObjectRuleList(editor);
@@ -175,7 +175,7 @@ extern "C" void RestoreEditorModeControls(MicrogameEditor *editor) {
     return;
   case 2:
     SetEditorInputMode2(editor);
-    SetAnimationActive(&editor->sceneControlC84, 1);
+    SetMotionReverse(&editor->sceneControlC84, 1);
     ((EditorFlags *)&editor->controls2AC8[29].inputFlags)->enabled = 1;
     ((EditorFlags *)&editor->controls2AC8[28].inputFlags)->enabled = 1;
     GetSpriteTileOffsetForEngine(editor->tileGraphics[0]);
@@ -207,7 +207,7 @@ extern "C" void RestoreEditorModeControls(MicrogameEditor *editor) {
     return;
   default:
     SetEditorInputMode1(editor);
-    SetAnimationActive(&editor->sceneControlC84, 1);
+    SetMotionReverse(&editor->sceneControlC84, 1);
     ((EditorFlags *)&editor->controls2AC8[11].inputFlags)->enabled = 1;
     ((EditorFlags *)&editor->controls2AC8[9].inputFlags)->enabled = 1;
     panelMode = editor->state.current;

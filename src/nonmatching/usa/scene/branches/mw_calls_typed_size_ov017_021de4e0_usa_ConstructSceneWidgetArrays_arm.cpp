@@ -1,24 +1,24 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructSceneWidgetArrays ov017_021de4e0_usa_ConstructSceneWidgetArrays
 #define ConstructArrayElements target_020b5f70
-#define ConstructWidgetList_02011758 target_02011758
+#define ConstructSpriteB target_02011758
 #define DestructWidget_02012898 target_02012898
 #define ConstructMenuControlBaseB target_0200feb4
 #define ConstructTilemap target_02008c18
 #define ConstructImageBuffer target_01ff81c4
-#define ConstructDerivedObject target_02011b58
-#define InitCallbackWidget target_02011bc0
+#define ConstructDisplayButton target_02011b58
+#define ConstructRadioButtonContainer target_02011bc0
 #define DestructWidget_020129c0 target_020129c0
-#define ConstructMenuWidget target_02012a90
-#define FreeImageBufferB target_02012b0c
+#define ConstructBitmapData target_02012a90
+#define DestructBitmapData target_02012b0c
 #define InitSoundHandle target_02005b54
-#define DestructWidgetList_02012908 target_02012908
-#define InitWidgetArray target_0201683c
+#define DestructDisplayContainer target_02012908
+#define InitTileLayer target_0201683c
 #define DestructImageBuffer target_01ff81fc
 #define ConstructSceneBase target_02035084
-#define ConstructResourceHandle target_0200138c
-#define ConstructWidget_0200dcd0 target_0200dcd0
-#define ConstructListControl target_02011f90
+#define ConstructTask target_0200138c
+#define ConstructDisplayObjectB target_0200dcd0
+#define ConstructDisplayFade target_02011f90
 #define ConstructMask target_02045d24
 #define ConstructEventProc target_02046ad8
 #define LoadOwnPatternsAndStamps target_021f605c
@@ -33,21 +33,21 @@ void ConstructSceneBase(u8 *, u8 *);
 void ConstructArrayElements(u8 *, int, int, void (*)(u8 *), void (*)(u8 *));
 void ConstructImageBuffer(u8 *);
 void DestructImageBuffer(u8 *);
-void ConstructResourceHandle(u8 *);
+void ConstructTask(u8 *);
 void InitSoundHandle(u8 *);
 void ConstructTilemap(u8 *);
-void ConstructWidget_0200dcd0(u8 *);
+void ConstructDisplayObjectB(u8 *);
 void ConstructMenuControlBaseB(u8 *);
-void ConstructWidgetList_02011758(u8 *);
-void ConstructDerivedObject(u8 *);
-void InitCallbackWidget(u8 *);
-void ConstructListControl(u8 *);
+void ConstructSpriteB(u8 *);
+void ConstructDisplayButton(u8 *);
+void ConstructRadioButtonContainer(u8 *);
+void ConstructDisplayFade(u8 *);
 void DestructWidget_02012898(u8 *);
-void DestructWidgetList_02012908(u8 *);
+void DestructDisplayContainer(u8 *);
 void DestructWidget_020129c0(u8 *);
-void ConstructMenuWidget(u8 *);
-void FreeImageBufferB(u8 *);
-void InitWidgetArray(u8 *);
+void ConstructBitmapData(u8 *);
+void DestructBitmapData(u8 *);
+void InitTileLayer(u8 *);
 void ConstructMask(u8 *);
 void ConstructEventProc(u8 *);
 void LoadOwnPatternsAndStamps(u8 *);
@@ -55,7 +55,7 @@ void LoadOwnPatternsAndStamps(u8 *);
 
 extern "C" u8 *ConstructSceneWidgetArrays(u8 *s) {
   u8 *temp_r5, *var_r5, *var_r6;
-  ConstructResourceHandle(s + 0x23E5C);
+  ConstructTask(s + 0x23E5C);
   ConstructSceneBase(s, target_02202c28);
   *(u8 **)(s + 0) = target_02203358;
   *(u8 **)(s + 0x23E5C) = target_02203428;
@@ -89,98 +89,98 @@ extern "C" u8 *ConstructSceneWidgetArrays(u8 *s) {
   InitSoundHandle(s + 0x2B74);
   InitSoundHandle(s + 0x2B7C);
   InitSoundHandle(s + 0x2B84);
-  InitCallbackWidget(s + 0x2B8C);
-  ConstructArrayElements((s + 0x2C74), 0xA, 0x174, ConstructDerivedObject, DestructWidget_020129c0);
-  InitCallbackWidget(s + 0x3AFC);
-  ConstructArrayElements((s + 0x3BE4), 9, 0x174, ConstructDerivedObject, DestructWidget_020129c0);
-  InitCallbackWidget(s + 0x48F8);
-  ConstructArrayElements((s + 0x49E0), 5, 0x174, ConstructDerivedObject, DestructWidget_020129c0);
-  InitCallbackWidget(s + 0x5124);
-  ConstructArrayElements((s + 0x520C), 5, 0x174, ConstructDerivedObject, DestructWidget_020129c0);
-  InitCallbackWidget(s + 0x5950);
-  ConstructArrayElements((s + 0x5A38), 2, 0x174, ConstructDerivedObject, DestructWidget_020129c0);
-  InitCallbackWidget(s + 0x5D20);
-  ConstructArrayElements((s + 0x5E08), 5, 0x174, ConstructDerivedObject, DestructWidget_020129c0);
-  InitCallbackWidget(s + 0x654C);
-  ConstructArrayElements((s + 0x6634), 0xE, 0x174, ConstructDerivedObject, DestructWidget_020129c0);
-  ConstructWidgetList_02011758(s + 0x7A8C);
-  InitCallbackWidget(s + 0x7BFC);
-  ConstructArrayElements((s + 0x7CE4), 0xB, 0x174, ConstructDerivedObject, DestructWidget_020129c0);
-  ConstructWidgetList_02011758(s + 0x8CE0);
+  ConstructRadioButtonContainer(s + 0x2B8C);
+  ConstructArrayElements((s + 0x2C74), 0xA, 0x174, ConstructDisplayButton, DestructWidget_020129c0);
+  ConstructRadioButtonContainer(s + 0x3AFC);
+  ConstructArrayElements((s + 0x3BE4), 9, 0x174, ConstructDisplayButton, DestructWidget_020129c0);
+  ConstructRadioButtonContainer(s + 0x48F8);
+  ConstructArrayElements((s + 0x49E0), 5, 0x174, ConstructDisplayButton, DestructWidget_020129c0);
+  ConstructRadioButtonContainer(s + 0x5124);
+  ConstructArrayElements((s + 0x520C), 5, 0x174, ConstructDisplayButton, DestructWidget_020129c0);
+  ConstructRadioButtonContainer(s + 0x5950);
+  ConstructArrayElements((s + 0x5A38), 2, 0x174, ConstructDisplayButton, DestructWidget_020129c0);
+  ConstructRadioButtonContainer(s + 0x5D20);
+  ConstructArrayElements((s + 0x5E08), 5, 0x174, ConstructDisplayButton, DestructWidget_020129c0);
+  ConstructRadioButtonContainer(s + 0x654C);
+  ConstructArrayElements((s + 0x6634), 0xE, 0x174, ConstructDisplayButton, DestructWidget_020129c0);
+  ConstructSpriteB(s + 0x7A8C);
+  ConstructRadioButtonContainer(s + 0x7BFC);
+  ConstructArrayElements((s + 0x7CE4), 0xB, 0x174, ConstructDisplayButton, DestructWidget_020129c0);
+  ConstructSpriteB(s + 0x8CE0);
   ConstructMenuControlBaseB(s + 0x8E50);
-  ConstructArrayElements((s + 0x8F28), 0x20, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructArrayElements((s + 0x8F28), 0x20, 0x170, ConstructSpriteB, DestructWidget_02012898);
   ConstructMenuControlBaseB(s + 0xBD28);
-  ConstructArrayElements((s + 0xBE00), 0x12, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructArrayElements((s + 0xBE00), 0x12, 0x170, ConstructSpriteB, DestructWidget_02012898);
   ConstructMenuControlBaseB(s + 0xD7E0);
-  ConstructArrayElements((s + 0xD8B8), 9, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructArrayElements((s + 0xD8B8), 9, 0x170, ConstructSpriteB, DestructWidget_02012898);
   ConstructMenuControlBaseB(s + 0xE5A8);
-  ConstructArrayElements((s + 0xE680), 6, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructArrayElements((s + 0xE680), 6, 0x170, ConstructSpriteB, DestructWidget_02012898);
   ConstructMenuControlBaseB(s + 0xEF20);
-  ConstructArrayElements((s + 0xEFF8), 4, 0xD8, ConstructMenuControlBaseB, DestructWidgetList_02012908);
-  ConstructArrayElements((s + 0xF358), 4, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-  ConstructArrayElements((s + 0xF918), 4, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-  ConstructArrayElements((s + 0xFED8), 4, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-  ConstructArrayElements((s + 0x10498), 4, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-  ConstructArrayElements((s + 0x10A58), 4, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-  ConstructWidgetList_02011758(s + 0x11018);
-  ConstructWidgetList_02011758(s + 0x11188);
-  ConstructWidgetList_02011758(s + 0x112F8);
-  ConstructWidgetList_02011758(s + 0x11468);
+  ConstructArrayElements((s + 0xEFF8), 4, 0xD8, ConstructMenuControlBaseB, DestructDisplayContainer);
+  ConstructArrayElements((s + 0xF358), 4, 0x170, ConstructSpriteB, DestructWidget_02012898);
+  ConstructArrayElements((s + 0xF918), 4, 0x170, ConstructSpriteB, DestructWidget_02012898);
+  ConstructArrayElements((s + 0xFED8), 4, 0x170, ConstructSpriteB, DestructWidget_02012898);
+  ConstructArrayElements((s + 0x10498), 4, 0x170, ConstructSpriteB, DestructWidget_02012898);
+  ConstructArrayElements((s + 0x10A58), 4, 0x170, ConstructSpriteB, DestructWidget_02012898);
+  ConstructSpriteB(s + 0x11018);
+  ConstructSpriteB(s + 0x11188);
+  ConstructSpriteB(s + 0x112F8);
+  ConstructSpriteB(s + 0x11468);
   ConstructMenuControlBaseB(s + 0x115D8);
-  ConstructArrayElements((s + 0x116B0), 3, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructArrayElements((s + 0x116B0), 3, 0x170, ConstructSpriteB, DestructWidget_02012898);
   ConstructMenuControlBaseB(s + 0x11B00);
-  ConstructArrayElements((s + 0x11BD8), 0xF, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructArrayElements((s + 0x11BD8), 0xF, 0x170, ConstructSpriteB, DestructWidget_02012898);
   ConstructMenuControlBaseB(s + 0x13168);
-  ConstructArrayElements((s + 0x13240), 9, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructArrayElements((s + 0x13240), 9, 0x170, ConstructSpriteB, DestructWidget_02012898);
   ConstructMenuControlBaseB(s + 0x13F30);
-  ConstructArrayElements((s + 0x14008), 7, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructArrayElements((s + 0x14008), 7, 0x170, ConstructSpriteB, DestructWidget_02012898);
   ConstructMenuControlBaseB(s + 0x14A18);
-  ConstructArrayElements((s + 0x14AF0), 0x25, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructArrayElements((s + 0x14AF0), 0x25, 0x170, ConstructSpriteB, DestructWidget_02012898);
   ConstructMenuControlBaseB(s + 0x18020);
-  ConstructArrayElements((s + 0x180F8), 4, 0xD8, ConstructMenuControlBaseB, DestructWidgetList_02012908);
-  ConstructArrayElements((s + 0x18458), 4, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-  ConstructArrayElements((s + 0x18A18), 4, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-  ConstructArrayElements((s + 0x18FD8), 4, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-  ConstructArrayElements((s + 0x19598), 4, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-  ConstructWidgetList_02011758(s + 0x19B58);
+  ConstructArrayElements((s + 0x180F8), 4, 0xD8, ConstructMenuControlBaseB, DestructDisplayContainer);
+  ConstructArrayElements((s + 0x18458), 4, 0x170, ConstructSpriteB, DestructWidget_02012898);
+  ConstructArrayElements((s + 0x18A18), 4, 0x170, ConstructSpriteB, DestructWidget_02012898);
+  ConstructArrayElements((s + 0x18FD8), 4, 0x170, ConstructSpriteB, DestructWidget_02012898);
+  ConstructArrayElements((s + 0x19598), 4, 0x170, ConstructSpriteB, DestructWidget_02012898);
+  ConstructSpriteB(s + 0x19B58);
   ConstructMenuControlBaseB(s + 0x19CC8);
-  ConstructArrayElements((s + 0x19DA0), 4, 0xD8, ConstructMenuControlBaseB, DestructWidgetList_02012908);
-  ConstructArrayElements((s + 0x1A100), 4, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-  ConstructArrayElements((s + 0x1A6C0), 4, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-  ConstructArrayElements((s + 0x1AC80), 4, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-  ConstructArrayElements((s + 0x1B240), 4, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-  ConstructWidgetList_02011758(s + 0x1B800);
-  ConstructWidget_0200dcd0(s + 0x1B970);
+  ConstructArrayElements((s + 0x19DA0), 4, 0xD8, ConstructMenuControlBaseB, DestructDisplayContainer);
+  ConstructArrayElements((s + 0x1A100), 4, 0x170, ConstructSpriteB, DestructWidget_02012898);
+  ConstructArrayElements((s + 0x1A6C0), 4, 0x170, ConstructSpriteB, DestructWidget_02012898);
+  ConstructArrayElements((s + 0x1AC80), 4, 0x170, ConstructSpriteB, DestructWidget_02012898);
+  ConstructArrayElements((s + 0x1B240), 4, 0x170, ConstructSpriteB, DestructWidget_02012898);
+  ConstructSpriteB(s + 0x1B800);
+  ConstructDisplayObjectB(s + 0x1B970);
   ConstructMask(s + 0x1BA38);
-  ConstructListControl(s + 0x1BE28);
-  ConstructWidgetList_02011758(s + 0x1BF04);
+  ConstructDisplayFade(s + 0x1BE28);
+  ConstructSpriteB(s + 0x1BF04);
   ConstructEventProc(s + 0x1C074);
-  ConstructWidgetList_02011758(s + 0x1C380);
-  ConstructWidgetList_02011758(s + 0x1C4F0);
-  ConstructWidgetList_02011758(s + 0x1C660);
-  ConstructWidgetList_02011758(s + 0x1C7D0);
-  ConstructWidgetList_02011758(s + 0x1C940);
-  ConstructArrayElements((s + 0x1CAB0), 2, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructSpriteB(s + 0x1C380);
+  ConstructSpriteB(s + 0x1C4F0);
+  ConstructSpriteB(s + 0x1C660);
+  ConstructSpriteB(s + 0x1C7D0);
+  ConstructSpriteB(s + 0x1C940);
+  ConstructArrayElements((s + 0x1CAB0), 2, 0x170, ConstructSpriteB, DestructWidget_02012898);
   var_r5 = s + 0x1CDD4;
   var_r6 = s + 0x1CE04;
   do {
-    InitWidgetArray(var_r5);
+    InitTileLayer(var_r5);
     var_r5 += 0xC;
   } while (var_r5 < var_r6);
   temp_r5 = s + 0x1CE34;
   do {
-    InitWidgetArray(var_r6);
+    InitTileLayer(var_r6);
     var_r6 += 0xC;
   } while (var_r6 < temp_r5);
-  InitWidgetArray(temp_r5);
-  ConstructArrayElements((s + 0x1CE40), 8, 0x80, ConstructMenuWidget, FreeImageBufferB);
-  ConstructArrayElements((s + 0x1D240), 4, 0x80, ConstructMenuWidget, FreeImageBufferB);
-  ConstructArrayElements((s + 0x1D440), 4, 0x80, ConstructMenuWidget, FreeImageBufferB);
-  ConstructMenuWidget(s + 0x1D640);
-  ConstructArrayElements((s + 0x1D6C0), 4, 0x80, ConstructMenuWidget, FreeImageBufferB);
-  ConstructMenuWidget(s + 0x1D8C0);
-  ConstructArrayElements((s + 0x1D940), 4, 0x80, ConstructMenuWidget, FreeImageBufferB);
-  ConstructArrayElements((s + 0x1DB40), 4, 0x80, ConstructMenuWidget, FreeImageBufferB);
+  InitTileLayer(temp_r5);
+  ConstructArrayElements((s + 0x1CE40), 8, 0x80, ConstructBitmapData, DestructBitmapData);
+  ConstructArrayElements((s + 0x1D240), 4, 0x80, ConstructBitmapData, DestructBitmapData);
+  ConstructArrayElements((s + 0x1D440), 4, 0x80, ConstructBitmapData, DestructBitmapData);
+  ConstructBitmapData(s + 0x1D640);
+  ConstructArrayElements((s + 0x1D6C0), 4, 0x80, ConstructBitmapData, DestructBitmapData);
+  ConstructBitmapData(s + 0x1D8C0);
+  ConstructArrayElements((s + 0x1D940), 4, 0x80, ConstructBitmapData, DestructBitmapData);
+  ConstructArrayElements((s + 0x1DB40), 4, 0x80, ConstructBitmapData, DestructBitmapData);
   *(int *)(s + 0x24C8) = 0;
   *(int *)(s + 0x24CC) = 0;
   *(int *)(s + 0x24D0) = 0;

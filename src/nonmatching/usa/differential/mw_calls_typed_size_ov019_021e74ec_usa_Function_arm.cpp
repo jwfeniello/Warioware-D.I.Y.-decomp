@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define gNoCallback target_020bfc00
 #define PositionEditorPanel_0220421c target_0220421c
 #define WriteRuleBits target_0202d610
@@ -12,7 +12,7 @@
 #define ActivateButtonAndPlaySound target_02037bd4
 #define CloseEditorPopupWithSound target_02201864
 #define RefreshEditorObjectToolbar target_021fd5b0
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 #define SetEditorBlendMode2 target_02204444
 #define SlideEditorControl_022030bc target_022030bc
 #define ReturnMessageBar target_02039864
@@ -22,7 +22,7 @@
 #define CountRuleActions target_0202de40
 #define GetEditorToolbarOffset target_02203634
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
-#define SetAnimationCallback target_0200ee5c
+#define PlayMotionWithCallback target_0200ee5c
 #define PositionSelectedObjectSlotMarker target_021efec4
 #define InvalidateEditorListItems target_021fc764
 #define ResetEditorIdleTimer target_02039d3c
@@ -43,8 +43,8 @@ extern u8 *gSaveWriteRecord;
 void ActivateButtonAndPlaySound(u8 *o, u32 a1, int a2, int a3, int a4);
 void CloseEditorPopupWithSound(u8 *o);
 void RefreshEditorObjectToolbar(u8 *o, int a, int b, int c);
-void SetAnimationActive(u8 *p, int v);
-void RestartControlAnimation(u8 *p, int v);
+void SetMotionReverse(u8 *p, int v);
+void StartMotionDelay(u8 *p, int v);
 void SetEditorBlendMode2(u8 *o);
 u32 GetEditorModePanel(u8 *o);
 void SlideEditorControl_02203174(u8 *o, u32 p, int v);
@@ -61,7 +61,7 @@ u32 ReadRuleBits(u8 *p, int a, int b);
 int ClampUnsigned_021e389c(u32 v, int a, int b);
 int GetEditorToolbarOffset(u8 *o);
 void MoveWidgetToAbsolutePositionAlt(u8 *p, int a, int b, int c, int d);
-void SetAnimationCallback(u8 *p, int a, MemberFn fn);
+void PlayMotionWithCallback(u8 *p, int a, MemberFn fn);
 void PositionSelectedObjectSlotMarker(u8 *o);
 void InvalidateEditorListItems(u8 *o);
 void ResetEditorIdleTimer(u8 *o);
@@ -94,9 +94,9 @@ extern "C" void ov019_021e74ec_usa_Function(u8 *o, u32 a1)
     case 0: {
         W(0x2b814) = -1;
         RefreshEditorObjectToolbar(o, 0, 0, 0);
-        SetAnimationActive(o + 0x3d78, 1);
+        SetMotionReverse(o + 0x3d78, 1);
         B(0x58) |= 0x80;
-        RestartControlAnimation(o + 0x38, 8);
+        StartMotionDelay(o + 0x38, 8);
         s32 x = *(s32 *)(target_0220b5e0 + 0x758);
         s32 y = *(s32 *)(target_0220b5e0 + 0x75c) - 0x70;
         W(0xec) = x;
@@ -110,10 +110,10 @@ extern "C" void ov019_021e74ec_usa_Function(u8 *o, u32 a1)
         u32 p = GetEditorModePanel(o);
         if (p != 0)
             SlideEditorControl_02203174(o, p, 0);
-        SetAnimationActive(o + 0x4618, 0);
-        SetAnimationActive(o + 0x4788, 0);
-        SetAnimationActive(o + 0x48f8, 0);
-        SetAnimationActive(o + 0x4a68, 0);
+        SetMotionReverse(o + 0x4618, 0);
+        SetMotionReverse(o + 0x4788, 0);
+        SetMotionReverse(o + 0x48f8, 0);
+        SetMotionReverse(o + 0x4a68, 0);
         ReturnMessageBar(o);
         break;
     }
@@ -168,13 +168,13 @@ extern "C" void ov019_021e74ec_usa_Function(u8 *o, u32 a1)
     st = STATE;
     if (st == 3 || st == 0xd) {
         ClearEditorControlsDirtyFlag(o);
-        SetAnimationActive(o + 0x37b8, 0);
+        SetMotionReverse(o + 0x37b8, 0);
     } else if (st == 0xe) {
         u8 f0 = B(0x2b7f0);
         if ((f0 == 0 && B(0x2b7f1) == 0) || W(0x2b7e8) < limitA) {
             if (f0 != 0 || W(0x2b76c) == 0) {
                 ClearEditorControlsDirtyFlag(o);
-                SetAnimationActive(o + 0x37b8, 0);
+                SetMotionReverse(o + 0x37b8, 0);
             }
         }
     }
@@ -231,16 +231,16 @@ extern "C" void ov019_021e74ec_usa_Function(u8 *o, u32 a1)
     case 0x1c:
     case 0x3f:
     case 0x44:
-        SetAnimationActive(o + 0x4058, 0);
-        SetAnimationActive(o + 0x4338, 0);
-        SetAnimationActive(o + 0x44a8, 0);
+        SetMotionReverse(o + 0x4058, 0);
+        SetMotionReverse(o + 0x4338, 0);
+        SetMotionReverse(o + 0x44a8, 0);
         break;
     }
 
     switch (STATE) {
     case 0xa: case 0x15: case 0x17: case 0x23: case 0x2e: case 0x30: case 0x35: case 0x42:
         MoveWidgetToAbsolutePositionAlt(o + 0xd8d0, 0x100, GetEditorToolbarOffset(o), 8, 4);
-        SetAnimationCallback(o + 0xd8d0, 0, gNoCallback);
+        PlayMotionWithCallback(o + 0xd8d0, 0, gNoCallback);
         break;
     case 0xd:
         PositionSelectedObjectSlotMarker(o);
@@ -253,6 +253,6 @@ extern "C" void ov019_021e74ec_usa_Function(u8 *o, u32 a1)
         break;
     }
 
-    SetAnimationActive(o + 0xc84, 0);
+    SetMotionReverse(o + 0xc84, 0);
     ResetEditorIdleTimer(o);
 }

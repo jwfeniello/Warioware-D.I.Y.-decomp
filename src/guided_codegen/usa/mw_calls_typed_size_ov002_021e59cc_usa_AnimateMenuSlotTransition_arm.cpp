@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartSlotWidgetSlide ov002_021e59cc_usa_AnimateMenuSlotTransition
-#define StartWidgetMotionDefault target_0200d75c
-#define UpdateAnimationTimer target_0200d814
+#define PushShownMotionKeyframe target_0200d75c
+#define ClearMotion target_0200d814
 #define QueueCanvasToVram target_01ff87cc
 #define ShowBoothOptionLogo target_021e7200
 #define gScreens target_020c94f4
@@ -13,7 +13,7 @@ typedef unsigned char u8;
 extern "C" {
 extern int gShopBooth, gShopOption;
 extern MemberCallbackRecord gShopSteps[];
-void UpdateAnimationTimer(u8 *), StartWidgetMotionDefault(u8 *, int, int, int, int, int),
+void ClearMotion(u8 *), PushShownMotionKeyframe(u8 *, int, int, int, int, int),
     QueueCanvasToVram(CanvasSurface *, int, int), ShowBoothOptionLogo(ShopScene *, int, int);
 }
 
@@ -32,9 +32,9 @@ extern "C" void StartSlotWidgetSlide(ShopScene *scene, int show) {
   SHOP_SCREEN_WORD(0x23C) = 0;
   u8 *motion = scene->slotWidget.motion;
   short initial = *(short *)(motion + 20); /* the motion's x */
-  UpdateAnimationTimer(motion);
-  StartWidgetMotionDefault(motion, 0, -1, initial, 0, 1);
-  StartWidgetMotionDefault(motion, 8, -1, -255, 0, 0);
+  ClearMotion(motion);
+  PushShownMotionKeyframe(motion, 0, -1, initial, 0, 1);
+  PushShownMotionKeyframe(motion, 8, -1, -255, 0, 0);
   MemberCallbackRecord step, shown, hidden, done;
   step = gShopSteps[SHOP_STEP_BG_SCROLL_FROM_X];
   step.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;

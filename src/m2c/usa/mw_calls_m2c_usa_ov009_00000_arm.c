@@ -12,6 +12,7 @@
 #define CollectUnlockedItems target_020297b0
 #define CommitSaveWithWorkerSync target_0202c25c
 #define CallInitializeScenePromptControls target_0203566c
+#define gSound target_020ca010
 #define gSaveManagerHigh target_021cad24
 /* NAMES END */
 #include "wwdiy/message_board.h"
@@ -25,7 +26,7 @@ void CallInitializeScenePromptControls(MessageBoard *board);
 void SetUpMessageBoard(MessageBoard *board);
 void ReleaseMessageBoardResources(MessageBoard *board);
 /* data_020ca010, probably the menu music player (record_home.h). */
-extern int target_020ca010;
+extern int gSound;
 extern unsigned char target_0219f010[];
 extern int gSaveManager;
 extern SaveManagerHigh gSaveManagerHigh;
@@ -49,7 +50,7 @@ void StartMessageBoard(MessageBoard *board) {
 void LeaveMessageBoard(MessageBoard *board) {
     *(int *)(target_0219f010 + BOARD_SYSTEM_D8) = 0;
     *(signed char *)(target_0219f010 + BOARD_SYSTEM_BUSY) = 0;
-    StopSoundAndFreeBuffer(&target_020ca010);
+    StopSoundAndFreeBuffer(&gSound);
     if (gSaveManagerHigh.dirty != 0) {
         CommitSaveWithWorkerSync(&gSaveManager);
     }

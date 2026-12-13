@@ -6,9 +6,10 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define LinearInterpolate target_0200c4b8
 #define gPalettes target_021a0a6c
+#define gOamSystem target_021a0b70
 #define PlaySoundIfEnabled target_02005b84
 #define LoadPaletteFromBuffer target_02007b0c
-#define LoadSceneResourceMemory target_0200b1c0
+#define QueueObjCharData target_0200b1c0
 #define ApplyStageBackgroundCue target_021edba4
 #define ApplySceneTileLayerStep target_021ed9a8
 #define ApplySceneLayerStep_021ed7c4 target_021ed7c4
@@ -25,7 +26,7 @@ extern "C" {
 extern u8 gPalettes[];
 extern u8 target_021ee708[];
 extern u8 gScreens[];
-extern u8 target_021a0b70[];
+extern u8 gOamSystem[];
 extern u8 target_02215d3c[];
 extern u8 target_021ee4c8[];
 extern u8 target_021eeb1c[];
@@ -34,7 +35,7 @@ extern u8 target_021f0d50[];
 void PlaySoundIfEnabled(u8 *, int), SetAnimationIfChanged(u8 *, int),
     SetSpriteAnimationIndex(u8 *, int), SetControlVisibility(u8 *, int),
     LoadPaletteFromBuffer(u8 *, u8 *, int),
-    LoadSceneResourceMemory(u8 *, int, u8 *, int, int),
+    QueueObjCharData(u8 *, int, u8 *, int, int),
     ApplyStageBackgroundCue(u8 *, int, u8 *, int),
     ApplySceneTileLayerStep(u8 *, int, u8 *, int),
     ApplySceneLayerStep_021ed7c4(u8 *, int, u8 *, int),
@@ -169,7 +170,7 @@ extern "C" int AnimateStageEndingSprites(u8 *s, int time) {
       SetControlVisibility(s + 0x45610, 0);
       LoadPaletteFromBuffer(((0xC * GetSpriteShapeSizeIndex(0x18)) + gPalettes),
                       target_021f0d50, 0);
-      LoadSceneResourceMemory(target_021a0b70, 0x10, target_02215d3c, 0, 1U);
+      QueueObjCharData(gOamSystem, 0x10, target_02215d3c, 0, 1U);
       SetControlVisibility(s + 0x44E94, 1);
       *(s32 *)(s + 0x45004) = -1;
       *(s32 *)(s + 0x45008) = -1;

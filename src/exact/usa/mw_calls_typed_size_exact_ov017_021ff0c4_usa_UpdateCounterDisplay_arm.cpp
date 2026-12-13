@@ -3,7 +3,7 @@
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimationIndex target_0200aa2c
 #define gGraphicsSelectorObject target_021a2ba4
-#define SetAnimationCallback target_0200ee5c
+#define PlayMotionWithCallback target_0200ee5c
 #define gSaveWriteRecord target_021cb850
 #define gNoCallback target_020bfc00
 #define CountArtBlocks target_02031200
@@ -31,7 +31,7 @@ void SetSpriteAnimationIndex(void *image, s16 animation);
 void SetControlPositionAndRefresh(void *list, int x, int y);
 void MoveWidgetToAbsolutePositionAlt(void *list, int x, int y, int a, int b);
 void SeekControlAnimationToEnd(void *list);
-void SetAnimationCallback(void *list, int slot, GraphicsCallback callback);
+void PlayMotionWithCallback(void *list, int slot, GraphicsCallback callback);
 }
 
 /* GraphicsWidget from its motion member (0x24): originX is at +0x14.
@@ -55,7 +55,7 @@ struct WidgetMotion {
  * one-frame animation outside a copy; leading zeros are hidden, and
  * everything is hidden for a cost of 0. With
  * `place` set the display is put at (0, y) and slid to x 0x48. Finally
- * clears the display's callback (SetAnimationCallback slot `slot`). */
+ * clears the display's callback (PlayMotionWithCallback slot `slot`). */
 extern "C" void UpdateAnimationCostDisplay(GraphicsObjectMenu *menu, int y, int place, int slot, int copy)
 {
     int copying = copy;
@@ -95,5 +95,5 @@ extern "C" void UpdateAnimationCostDisplay(GraphicsObjectMenu *menu, int y, int 
         MoveWidgetToAbsolutePositionAlt(&menu->costList, COUNTER_X, y, 8, 4);
         SeekControlAnimationToEnd(&menu->costList);
     }
-    SetAnimationCallback(&menu->costList, slot, gNoCallback);
+    PlayMotionWithCallback(&menu->costList, slot, gNoCallback);
 }

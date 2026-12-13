@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowMessageBarText main_02039324_usa_Function
-#define StartWidgetMotionDefault target_0200d75c
-#define UpdateAnimationTimer target_0200d814
+#define PushShownMotionKeyframe target_0200d75c
+#define ClearMotion target_0200d814
 #define QueueCanvasToVram target_01ff87cc
 #define SaveWidgetPositionAndReset target_0200ee98
 #define CopyTilemapRectangle target_0200906c
@@ -14,9 +14,9 @@ typedef unsigned short u16;
 extern "C" {
 void QueueCanvasToVram(void *, int, int);
 void SaveWidgetPositionAndReset(void *);
-void UpdateAnimationTimer(void *);
+void ClearMotion(void *);
 /* (motion, frame, x, ?, y, ?): adds a keyframe; -1 keeps x. */
-void StartWidgetMotionDefault(void *, int, int, int, int, int);
+void PushShownMotionKeyframe(void *, int, int, int, int, int);
 void CopyTilemapRectangle(void *, int, int, int, int, void *, int, int);
 void FillTilemapSequence(void *, int, int, int, int, int);
 }
@@ -57,7 +57,7 @@ extern "C" void ShowMessageBarText(SceneBase *scene, const char *text) {
     if (y == MENU_BAR_REST_Y) {
         scene->barMessage = text;
         scene->barShownMessage = text;
-        UpdateAnimationTimer(scene->widgets[MENU_BAR_WIDGET].motion);
+        ClearMotion(scene->widgets[MENU_BAR_WIDGET].motion);
         if (scene->barAlternate && scene->barShownMessage == scene->barDefaultMessage)
             alternate = 1;
         else
@@ -76,10 +76,10 @@ extern "C" void ShowMessageBarText(SceneBase *scene, const char *text) {
     MENU_BAR_WIDGET_OF(scene)->x = 2;
     MENU_BAR_WIDGET_OF(scene)->y = 0;
     MENU_BAR_WIDGET_OF(scene)->motionY = y;
-    UpdateAnimationTimer(scene->widgets[MENU_BAR_WIDGET].motion);
-    StartWidgetMotionDefault(scene->widgets[MENU_BAR_WIDGET].motion, 0, -1, 0, y, 1);
-    StartWidgetMotionDefault(scene->widgets[MENU_BAR_WIDGET].motion, frames, -1, 0,
+    ClearMotion(scene->widgets[MENU_BAR_WIDGET].motion);
+    PushShownMotionKeyframe(scene->widgets[MENU_BAR_WIDGET].motion, 0, -1, 0, y, 1);
+    PushShownMotionKeyframe(scene->widgets[MENU_BAR_WIDGET].motion, frames, -1, 0,
                              MENU_BAR_REST_Y - 1, 0);
-    StartWidgetMotionDefault(scene->widgets[MENU_BAR_WIDGET].motion, lastFrame, -1, 0,
+    PushShownMotionKeyframe(scene->widgets[MENU_BAR_WIDGET].motion, lastFrame, -1, 0,
                              MENU_BAR_REST_Y, 0);
 }

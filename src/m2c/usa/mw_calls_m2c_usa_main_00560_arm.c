@@ -5,7 +5,7 @@
 #define DestructWidget_020129c0 main_020129c0_usa_m2c
 #define DestructWidget_02012968 main_02012968_usa_m2c
 #define CopyCanvasLayerBuffer main_02012c1c_usa_m2c
-#define GetTiledPixelAddress main_02012d9c_usa_m2c
+#define Get8bppTiledPixelAddress main_02012d9c_usa_m2c
 #define FreeHeapLocked target_0200274c
 #define DestroySoundHandle target_02005b70
 #define DoNothing_02009ec8 target_02009ec8
@@ -93,7 +93,7 @@ M2C_UNK * CopyCanvasLayerBuffer(M2C_UNK *arg0, void *arg1) {
     return arg0;
 }
 
-s32 GetTiledPixelAddress(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 Get8bppTiledPixelAddress(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return arg0 + ((((arg2 >> 3) << 6) * arg3) + ((arg1 & 7) + ((arg1 >> 3) << 6)) + ((u32) (arg2 << 0x1D) >> 0x1A));
 }
 

@@ -18,7 +18,7 @@
 #define SetUpListScrollBar target_021e6170
 #define SetWidgetPositionY target_0200f610
 #define SetTechniqueGroupColors target_021e5a4c
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define gCompanyLesson target_021a2b71
 #define gTechniquePageCounts target_021ea6dc
 #define gNoCallback target_020bfc00
@@ -97,7 +97,7 @@ extern "C" void ShowNumberSprites(void *, void *, int, int, int, int, int, int,
 extern "C" void DrawHintPage(void *, int, int);
 extern "C" void ShowExplanationPicture(void *, int, int);
 extern "C" void SetSpriteAnimParams(void *, int, int, int);
-extern "C" void ShowControlWithParams(void *, int, int, int, int);
+extern "C" void StartDisplayFade(void *, int, int, int, int);
 
 extern "C" u8 target_021a5847[];
 extern "C" u8 gCompanyDoor[];
@@ -436,9 +436,9 @@ extern "C" void EnterCompanyRoom(u8 *self, int mode) {
   *(u8 **)(self + 0x23a38) = P38;
   SETBIT0(0x23a01, 1);
   if (mode == 8)
-    ShowControlWithParams(self + 0x239e0, 1, 8, 1, 1);
+    StartDisplayFade(self + 0x239e0, 1, 8, 1, 1);
   else
-    ShowControlWithParams(self + 0x239e0, 1, 0x10, 1, 1);
+    StartDisplayFade(self + 0x239e0, 1, 0x10, 1, 1);
   W(0x23a94) = *(int *)gNoCallback;
   W(0x23a98) = *(int *)(gNoCallback + 4);
 }

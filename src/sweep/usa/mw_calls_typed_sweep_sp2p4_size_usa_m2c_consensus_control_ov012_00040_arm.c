@@ -4,12 +4,12 @@
 #define SetControlVisibility target_0200ea20
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define GetFreeObjectTileCount target_0203135c
 #define LoadTwoResources target_0200136c
 #define LoadScreenTilemap target_02009380
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
-#define SetModeIfChanged target_020176c4
+#define SetHelpText target_020176c4
 #define DrawEditorPromptBackground target_02038ca0
 #define LoadObjectPreviewFrames target_021e7208
 #define ShowArtCapacityDigits target_021e87d4
@@ -36,9 +36,9 @@ u16 GetFreeObjectTileCount(s32);
 void LoadTwoResources(M2C_UNK *);
 void LoadScreenTilemap(void *, M2C_UNK *, s32, s32);
 void SetControlVisibility(void *, s32);
-void SetAnimationActive(void *, s32);
+void SetMotionReverse(void *, s32);
 void MoveWidgetToAbsolutePositionAlt(void *, s16, s32, u16, u8);
-void SetModeIfChanged(void *, s32);
+void SetHelpText(void *, s32);
 void DrawEditorPromptBackground(void *, void *, s32);
 void LoadObjectPreviewFrames(void *);
 void target_021e7318(void *);
@@ -72,7 +72,7 @@ void OpenMakerImportObjectPicker(void *self) {
     scene->gameButtonList.flags = (u8) (scene->gameButtonList.flags | MAKER_LOCKED);
     SetControlVisibility(&scene->importList, 1);
     MoveWidgetToAbsolutePositionAlt(&scene->capacityList, 0, 0, 8U, 4U);
-    SetAnimationActive(&scene->capacityList, 0);
+    SetMotionReverse(&scene->capacityList, 0);
     i = 0;
     do {
         scene->importAnimations[i] = 1;
@@ -80,7 +80,7 @@ void OpenMakerImportObjectPicker(void *self) {
     } while (i < 4);
     LoadObjectPreviewFrames(scene);
     LayoutMakerAnimationPreviews(scene, gMakerObject, 0);
-    SetAnimationActive(&scene->costList, 0);
+    SetMotionReverse(&scene->costList, 0);
     UpdateMakerImportObjectButton(scene);
-    SetModeIfChanged(MAKER_HELP_BAR(scene), (s32) GetMessageString((M2C_UNK *) &gMessageBank, MAKER_MSG_HELP_TEXT + 4));
+    SetHelpText(MAKER_HELP_BAR(scene), (s32) GetMessageString((M2C_UNK *) &gMessageBank, MAKER_MSG_HELP_TEXT + 4));
 }

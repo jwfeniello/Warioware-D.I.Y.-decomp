@@ -4,7 +4,7 @@
 #define NNS_SndPlayerStopSeqByPlayerNo target_0208c240
 #define PlaySoundEffect target_02005ba4
 #define StopSoundHandle_02005be0 target_02005be0
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 /* NAMES END */
 typedef int s32;
 typedef unsigned char u8;
@@ -13,7 +13,7 @@ typedef unsigned char u8;
 extern MusicCallback target_02207820[]; /* the note editor's callback table */
 void PlaySoundEffect(MusicSound *, s32);
 void StopSoundHandle_02005be0(MusicSound *, s32);
-void ShowControlWithParams(MusicListControl *, s32, s32, s32, u8);
+void StartDisplayFade(MusicListControl *, s32, s32, s32, u8);
 void NNS_SndPlayerStopSeqByPlayerNo(s32, s32);
 
 #define FIRST_TRACK_PLAYER 11  /* sequence players 11-15: probably the five tracks */
@@ -27,7 +27,7 @@ void StopPlaybackAndShowControl(NoteEditor *editor) {
 
     StopSoundHandle_02005be0(&editor->sound23484, 0);
     PlaySoundEffect(&editor->soundEffects, 0xAE);
-    ShowControlWithParams(LOCK_CONTROL(editor), 2, 0x10, 1, 1);
+    StartDisplayFade(LOCK_CONTROL(editor), 2, 0x10, 1, 1);
     {
         MusicCallback callback = target_02207820[135];
         callback.word[1] -= 0x70;

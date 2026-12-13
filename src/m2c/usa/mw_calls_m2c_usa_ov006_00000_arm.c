@@ -9,7 +9,7 @@
 #define SetSpriteFieldA4Zero ov006_021e0dc4_usa_m2c
 #define ActivateButtonAndPlaySound target_02037bd4
 #define ReturnToPreviousScene target_020022b0
-#define SetSpriteFieldA4 target_020022bc
+#define ResetSceneStack target_020022bc
 #define CancelPromptWindow target_020387d4
 #define ReleaseFactoryResources target_021df3d4
 #define LeaveFactoryScene target_021e0d4c
@@ -20,7 +20,7 @@
 
 /* Declared without prototypes, as the generated source had them. */
  ReturnToPreviousScene();
- SetSpriteFieldA4();
+ ResetSceneStack();
  ActivateButtonAndPlaySound();
  CancelPromptWindow();
  ReleaseFactoryResources();
@@ -64,8 +64,8 @@ void PressFactoryMenuItem(FactoryScene *scene, FactorySprite *item) {
     SelectFactoryMenuItem(scene, (int) item->id);
 }
 
-/* FACTORY_STEP_RESTART, after the erase: SetSpriteFieldA4(manager, 0),
+/* FACTORY_STEP_RESTART, after the erase: ResetSceneStack(manager, 0),
  * probably restarting the game from its first scene. */
 void SetSpriteFieldA4Zero(FactoryScene *scene) {
-    SetSpriteFieldA4(scene->base.manager, 0);
+    ResetSceneStack(scene->base.manager, 0);
 }

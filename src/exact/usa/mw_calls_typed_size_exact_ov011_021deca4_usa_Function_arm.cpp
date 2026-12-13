@@ -24,12 +24,13 @@
 #define StartInterpolationReversed target_0200c558
 #define LinearInterpolate target_0200c4b8
 #define GetSpriteShapeSizeIndex target_02007eb0
-#define LoadPaletteFile_02007a6c target_02007a6c
+#define LoadPaletteFileToBuffer target_02007a6c
 #define ResetMenuSoundState target_02005f8c
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define UpdateStaffBurstParticles target_021e22f8
 #define UpdateStaffExplosions target_021e18fc
 #define gSaveManagerHigh target_021cad24
+#define gSound target_020ca010
 #define gMainBg1 target_021a0ae4
 #define gScreens target_020c94f4
 #define gPalettes target_021a0a6c
@@ -72,9 +73,9 @@ void LoadScreenTilemap(BgLayer *, u8 *, int, int);
 int StartInterpolationReversed(int, int, int, int, int);
 int LinearInterpolate(int, int, int, int, int);
 int GetSpriteShapeSizeIndex(int);
-void LoadPaletteFile_02007a6c(PaletteBuffer *, u8 *, int, int, int);
+void LoadPaletteFileToBuffer(PaletteBuffer *, u8 *, int, int, int);
 void ResetMenuSoundState(u8 *, int);
-void ShowControlWithParams(void *, int, int, int, int);
+void StartDisplayFade(void *, int, int, int, int);
 void UpdateStaffBurstParticles(StaffRoll *);
 void UpdateStaffExplosions(StaffRoll *);
 
@@ -86,7 +87,7 @@ extern u8 gSaveManagerHigh[];
 extern u8 target_021e6344[];
 extern u8 target_021e635c[];
 extern u8 target_021e637c[];
-extern u8 target_020ca010[];   /* data_020ca010, the sound manager */
+extern u8 gSound[];   /* data_020ca010, the sound manager */
 }
 
 /* A control's virtual slot 3: its update, given the frame time. */
@@ -341,7 +342,7 @@ extern "C" void UpdateStaffRoll(StaffRoll *scene)
         else if (y >= STAFF_FX(32))
             palette = 12;
         int buffer = GetSpriteShapeSizeIndex(GRAPHICS_SUB_ENGINE | GRAPHICS_BG);
-        LoadPaletteFile_02007a6c(&gPalettes[buffer], target_021e637c,
+        LoadPaletteFileToBuffer(&gPalettes[buffer], target_021e637c,
                                  ENDING_PALETTE_SLOT * ENDING_PALETTE_BYTES, palette << 5, ENDING_PALETTE_BYTES);
         if (scene->endingStep == STAFF_ENDING_WAIT && TIME > STAFF_BOARD_TIME) {
             SetControlVisibility(&BOARD, 1);
@@ -373,8 +374,8 @@ extern "C" void UpdateStaffRoll(StaffRoll *scene)
         break;
     case STAFF_ROLL_FADE_OUT:
         if (TIME > STAFF_FADE_OUT_TIME) {
-            ResetMenuSoundState(target_020ca010, 16);
-            ShowControlWithParams(&scene->fade, SCENE_FADE_OUT, STAFF_FADE_COLOR, 1, 1);
+            ResetMenuSoundState(gSound, 16);
+            StartDisplayFade(&scene->fade, SCENE_FADE_OUT, STAFF_FADE_COLOR, 1, 1);
             SceneCallback step;
             step.function = gStaffSteps[STAFF_STEP_EXIT].function;
             step.adjust = gStaffSteps[STAFF_STEP_EXIT].adjust - SCENE_CALLBACK_ADJUST;

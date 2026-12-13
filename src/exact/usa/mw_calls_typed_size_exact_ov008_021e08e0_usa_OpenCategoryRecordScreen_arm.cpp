@@ -21,15 +21,15 @@
 #define LoadTwoResources target_0200136c
 #define InitSceneMessageWindow target_02038de4
 #define DrawEditorPromptBackground target_02038ca0
-#define SetAnimationActive target_0200ee2c
-#define ShowControlWithParams target_02012198
+#define SetMotionReverse target_0200ee2c
+#define StartDisplayFade target_02012198
 #define DrawMakerGameThumbnails target_021e2c6c
 #define UpdateMakerSlotButtons target_021e2f18
 #define PushControlAnimationKeyframe target_0200d840
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define SetSpriteAnimationIndex target_0200aa2c
 #define ApplyDisplaySettings target_02003e9c
-#define SetWidgetPosition target_0200e560
+#define SetMotionOffset target_0200e560
 #define ShowMakerGameThumbnail target_021e2d8c
 #define ResetScreenSettings target_02003b50
 #define gPalettes target_021a0a6c
@@ -68,20 +68,20 @@ void SetControlVisibility(void *, int);
 void InitSceneMessageWindow(MakerMatic *, u8 *);
 void DrawEditorPromptBackground(MakerMatic *, CanvasSurface *, u8 *);
 void LoadScreenTilemap(BgLayer *, char *, int, int);
-void SetAnimationActive(MakerMaticSprite *, int);
-void ShowControlWithParams(SceneFade *, int, int, int, int);
+void SetMotionReverse(MakerMaticSprite *, int);
+void StartDisplayFade(SceneFade *, int, int, int, int);
 void DrawMakerGameThumbnails(MakerMatic *);
 void UpdateMakerSlotButtons(MakerMatic *);
 u8 *GetMessageString(u8 *, int);
 void PushControlAnimationKeyframe(u8 *, int);
-void UpdateAnimationTimer(u8 *);
+void ClearMotion(u8 *);
 void LoadBgPaletteSlot(int, int);
 void LoadSceneResourceDefault(u8 *, char *, int);
 void CloseControlIfOpen(MakerMaticSprite *);
 void SetSpriteAnimationIndex(u8 *, int);
 int GetSpriteShapeSizeIndex(int);
 void ApplyDisplaySettings(ScreenSettings *);
-void SetWidgetPosition(MakerMaticSprite *, int, int);
+void SetMotionOffset(MakerMaticSprite *, int, int);
 void ShowMakerGameThumbnail(MakerMatic *);
 void ResetScreenSettings(ScreenSettings *);
 }
@@ -149,8 +149,8 @@ extern "C" void SetUpMakerSlotScreen(MakerMatic *scene) {
   i = 0;
   do {
     title = (MakerMaticSprite *)(((i + MAKERMATIC_SLOT_TITLE) * MAKERMATIC_SPRITE_SIZE) + (u8 *)scene->slots);
-    UpdateAnimationTimer((u8 *)title + MAKERMATIC_MOTION_OFFSET);
-    SetWidgetPosition(title, 0, 0);
+    ClearMotion((u8 *)title + MAKERMATIC_MOTION_OFFSET);
+    SetMotionOffset(title, 0, 0);
     i += 1;
   } while (i < MAKERMATIC_SLOTS);
   /* Indexed from the array start as bytes, as the retail code computes it. */
@@ -160,7 +160,7 @@ extern "C" void SetUpMakerSlotScreen(MakerMatic *scene) {
   SetControlVisibility(&scene->list23714, 0);
   SetControlVisibility(&scene->slotButtonList, 1);
   SetEntryAnimation(&scene->slotButtons[MAKERMATIC_SLOT_BACK], 0, gMakerMaticKind + 1);
-  SetAnimationActive(&scene->slotButtons[MAKERMATIC_SLOT_BACK], 1);
+  SetMotionReverse(&scene->slotButtons[MAKERMATIC_SLOT_BACK], 1);
   CloseControlIfOpen(&scene->slotButtons[MAKERMATIC_SLOT_OK]);
   CloseControlIfOpen(&scene->slotButtons[MAKERMATIC_SLOT_CANCEL]);
   SetControlVisibility(&scene->slotButtons[MAKERMATIC_SLOT_EDIT], 1);
@@ -204,7 +204,7 @@ extern "C" void SetUpMakerSlotScreen(MakerMatic *scene) {
     slot += 1;
   } while (slot < MAKERMATIC_SLOTS);
   SetEntryAnimation(&scene->slotButtons[MAKERMATIC_SLOT_9], 0, gMakerMaticKind);
-  ShowControlWithParams(&scene->fade, SCENE_FADE_IN, 0x10, 1, 1U);
+  StartDisplayFade(&scene->fade, SCENE_FADE_IN, 0x10, 1, 1U);
   scene->fade.done = gNoCallback;
   DrawMakerGameThumbnails(scene);
   ShowMakerGameThumbnail(scene);

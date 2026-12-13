@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetControlVisibility target_0200ea20
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define SetControlPositionAndRefresh target_0200ef44
 #define CountActiveMicrogameObjects target_020313b4
 #define gScreens target_020c94f4
@@ -42,7 +42,7 @@ extern "C" void InitCanvasSurface(...);
 extern "C" void RestartMicrogameRuntime(...);
 extern "C" void SetSpriteAnimationIndex(...);
 extern "C" void SetControlVisibility(...);
-extern "C" void SetAnimationActive(...);
+extern "C" void SetMotionReverse(...);
 extern "C" void SetControlPositionAndRefresh(...);
 extern "C" void MoveControlToControl(...);
 extern "C" void MoveWidgetToAbsolutePositionAlt(...);
@@ -79,16 +79,16 @@ extern "C" void ov019_021e3a68_usa_global_method_raw(u8 *a0, u8 *a1)
   *(s32 *)(a0 + 0x21730) = *(s32 *)(target_0220b5e0 + 0xdc) - 0x70;
   SetControlVisibility(a0 + 0x22f28, 0);
   ShowPromptTextFromRecord(a0, a1, 0);
-  SetAnimationActive(a0 + 0x2ac8, 0);
-  SetAnimationActive(a0 + 0x2c38, 0);
-  SetAnimationActive(a0 + 0x3088, 0);
-  SetAnimationActive(a0 + 0x5308, 1);
-  SetAnimationActive(a0 + 0x5478, 1);
-  SetAnimationActive(a0 + 0x4bd8, 0);
-  SetAnimationActive(a0 + 0x4d48, 0);
-  SetAnimationActive(a0 + 0x4eb8, 0);
-  SetAnimationActive(a0 + 0x55e8, 0);
-  SetAnimationActive(a0 + 0x63b0, 0);
+  SetMotionReverse(a0 + 0x2ac8, 0);
+  SetMotionReverse(a0 + 0x2c38, 0);
+  SetMotionReverse(a0 + 0x3088, 0);
+  SetMotionReverse(a0 + 0x5308, 1);
+  SetMotionReverse(a0 + 0x5478, 1);
+  SetMotionReverse(a0 + 0x4bd8, 0);
+  SetMotionReverse(a0 + 0x4d48, 0);
+  SetMotionReverse(a0 + 0x4eb8, 0);
+  SetMotionReverse(a0 + 0x55e8, 0);
+  SetMotionReverse(a0 + 0x63b0, 0);
   SetControlVisibility(a0 + 0x5028, 0);
   SetControlVisibility(a0 + 0x5198, 0);
   SetControlVisibility(a0 + 0x7bc8, 0);

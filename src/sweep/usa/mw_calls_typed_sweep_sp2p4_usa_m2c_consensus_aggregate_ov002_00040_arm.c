@@ -7,7 +7,7 @@
 #define gNoCallback target_020bfc00
 #define SeekControlAnimationToEnd target_0200e360
 #define SetControlVisibility target_0200ea20
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define RestoreMaskDisplay target_02046a2c
 #define ShowStagePlate target_021e5fb0
 #define SetViewDisplay target_021e66e0
@@ -28,7 +28,7 @@ extern s32 gShopBooth;
 extern s32 gShopKind;
 u32 SeekControlAnimationToEnd(void *);
 void SetControlVisibility(void *, s32);
-void SetAnimationActive(void *, s32);
+void SetMotionReverse(void *, s32);
 void RestoreMaskDisplay(void *);
 void ShowStagePlate(ShopScene *);
 void SetViewDisplay(ShopScene *, u32, s32, s32);
@@ -62,7 +62,7 @@ void SelectMenuCategoryAndLoad(ShopScene *scene, ShopControl *control) {
         SelectRankingBoothOption(scene, 0, 1);
     }
     SeekControlAnimationToEnd(&scene->pairSprites[0]);
-    SetAnimationActive(&scene->pairSprites[1], 0);
+    SetMotionReverse(&scene->pairSprites[1], 0);
     SeekControlAnimationToEnd(&scene->pairSprites[1]);
     SetControlVisibility(&scene->pairSprites[1], 0);
     control->done = gNoCallback;
@@ -73,7 +73,7 @@ void SelectMenuCategoryAndLoad(ShopScene *scene, ShopControl *control) {
  * matched code was compiled. */
 void SelectFourOptionMenuEntryVisual(s32 scene, ShopControl *control) {
     SelectHomeOption((ShopScene *) scene, gShopBooth, 1);
-    SetAnimationActive(&((ShopScene *) scene)->actionButtons[0], 0);
+    SetMotionReverse(&((ShopScene *) scene)->actionButtons[0], 0);
     SeekControlAnimationToEnd(&((ShopScene *) scene)->actionButtons[0]);
     SetControlVisibility(&((ShopScene *) scene)->actionButtons[0], 0);
     SeekControlAnimationToEnd(&((ShopScene *) scene)->actionButtons[1]);

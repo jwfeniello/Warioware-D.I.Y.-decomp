@@ -3,7 +3,7 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetSpriteAnimParams target_020118bc
 #define SetControlVisibility target_0200ea20
-#define SetWidgetSpritePriority target_0200a90c
+#define UpdateSpriteImageMatrix target_0200a90c
 #define gPlaySet target_021a2c78
 #define gPlayMode target_021a2c38
 #define SetSpritePosition_021eb9c4 target_021eb9c4
@@ -66,7 +66,7 @@ extern s16 target_021eca48[];
 extern s32 gPlayMode;
 extern s32 gPlaySet;
 void SetSpritePosition_021eb9c4(Sprite *, s16, s16);
-void SetWidgetSpritePriority(Anim *);
+void UpdateSpriteImageMatrix(Anim *);
 void SetSpriteAnimationIndex(Anim *, s16);
 void SetControlVisibility(Sprite *, int);
 void SetSpriteAnimParams(Sprite *, s32, s32, int);
@@ -97,14 +97,14 @@ extern "C" void UpdateSceneActorSprites_021ec074(Scene *self) {
     self->title.y = 0x9e;
     self->title.anim.visible = 1;
     self->title.anim.hflip = 0;
-    SetWidgetSpritePriority(&self->title.anim);
+    UpdateSpriteImageMatrix(&self->title.anim);
     for (int i = 0; i < 2; i++) {
         SetSpriteAnimParams(&self->pages[i], self->smallA, self->smallB, 0);
         self->pages[i].depth = 0x18;
         Sprite *s = &self->pages[i];
         s->anim.visible = 1;
         s->anim.hflip = 0;
-        SetWidgetSpritePriority(&s->anim);
+        UpdateSpriteImageMatrix(&s->anim);
         s->anim.priority = 0xf;
     }
     SetSpriteAnimationIndex(&self->pages[0].anim, target_021eca0c[self->kind]);
@@ -119,7 +119,7 @@ extern "C" void UpdateSceneActorSprites_021ec074(Scene *self) {
         Sprite *s = &self->pagers[i];
         s->anim.visible = 1;
         s->anim.hflip = 0;
-        SetWidgetSpritePriority(&s->anim);
+        UpdateSpriteImageMatrix(&s->anim);
     }
     SetSpriteAnimationIndex(&self->pagers[0].anim, target_021ec9a0[self->kind]);
     self->pagers[0].x = 0x78;

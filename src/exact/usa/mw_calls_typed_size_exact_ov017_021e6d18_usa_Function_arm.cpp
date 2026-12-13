@@ -1,14 +1,15 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ApplyGraphicsEditorToolMode ov017_021e6d18_usa_Function
-#define GetEntryAt target_0201168c
-#define StartScreenFadeOnce target_02005f30
+#define GetDisplayChild target_0201168c
+#define PlayMusicOnce target_02005f30
+#define gSound target_020ca010
 #define GetMessageString target_0200c3cc
 #define SetGraphicsEditorPalette target_02039534
 #define ApplyGraphicsSelection target_021f1dd4
 #define LoadImageResourceToSprite target_021f293c
-#define SelectNodeEntry target_02011cc8
+#define SelectRadioButton target_02011cc8
 #define SetSpriteAnimationIndex target_0200aa2c
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define gGraphicsEditTarget target_021a2c94
 #define gMessageBank target_021a2760
 #define StartWidgetMotionPath target_02037d88
@@ -45,7 +46,7 @@ typedef unsigned int u32;
 #include "wwdiy/graphics_editor.h"
 
 extern "C" {
-int GetEntryAt(void *a, int b);
+int GetDisplayChild(void *a, int b);
 void StartWidgetMotionPath(void *a, int b, int c, int d, int e, int f);
 void SetEntryAnimation(void *a, int b, int c);
 void PlaySoundEffect(void *a, int b);
@@ -57,7 +58,7 @@ void ShowGraphicsModeControls_NoCursor(GraphicsEditor *editor);
 void RefreshGraphicsSelectionView(GraphicsEditor *editor);
 int IsSceneEnabled(void);
 void ResetMenuSoundState(void *a, int b);
-void StartScreenFadeOnce(void *a, int b);
+void PlayMusicOnce(void *a, int b);
 int GetMessageString(void *a, int b);
 void SetGraphicsEditorPalette(GraphicsEditor *editor, int v);
 void SetPromptTextFromTable(GraphicsEditor *editor, int a, int b);
@@ -72,9 +73,9 @@ void LoadStampSheetAndRenderIcons(GraphicsEditor *editor);
 void RenderTextStampGlyphs(GraphicsEditor *editor);
 void ReleaseImageBuffer(void *a);
 void LoadCanvasCharFile(void *a, u32 b, int c, int d);
-void SelectNodeEntry(void *a, int b);
+void SelectRadioButton(void *a, int b);
 void SetSpriteAnimationIndex(void *a, int b);
-void SetAnimationActive(void *a, int b);
+void SetMotionReverse(void *a, int b);
 void BuildRotatedStampImage(GraphicsEditor *editor, int b);
 void BuildTextToolImage(GraphicsEditor *editor, int b);
 void InitCanvasTextCursor(GraphicsEditor *editor);
@@ -82,7 +83,7 @@ void target_021efc38(GraphicsEditor *editor, int b);
 void ResetEditorIdleTimer(GraphicsEditor *editor);
 
 extern u8 target_022007e8[]; /* 64 bytes per tool */
-extern u8 target_020ca010[];
+extern u8 gSound[];
 extern s32 gGraphicsEditTarget;
 extern u8 gMessageBank[];
 extern u8 target_022052c4[];
@@ -111,7 +112,7 @@ static inline int IsG(void)
  * shows the tool's panel and picks its prompt entry (the option of tools 5-9,
  * the tool otherwise; prompt variants for tool 4 and tool 9 option 4 on a
  * record slot), for tools 5-7 outside a piece edit passes 0x165 (0x14B
- * when flag1CDC4 is set) to StartScreenFadeOnce, finishes the running step, sets the brush mask (tools 0-3, 5), loads the stamp sheet
+ * when flag1CDC4 is set) to PlayMusicOnce, finishes the running step, sets the brush mask (tools 0-3, 5), loads the stamp sheet
  * or the glyphs for tools 6 and 7 with the chosen item selected if its page
  * is shown, rebuilds the tool image for both engines' sprites (tool 9: the
  * text cursor) and stores tools 0-4, 8 and 9 in previousTool. */
@@ -120,7 +121,7 @@ extern "C" void ApplyGraphicsEditorToolMode(GraphicsEditor *editor)
     int prompt, sel, m;
     u8 *place;
 
-    prompt = GetEntryAt(&editor->toolGroup, editor->toolGroup.selected);
+    prompt = GetDisplayChild(&editor->toolGroup, editor->toolGroup.selected);
     place = target_022007e8 + (editor->toolGroup.selected << 6);
     StartWidgetMotionPath(&editor->toolCursors[2], *(s16 *)(place + 8), *(s16 *)(place + 2), (s16)(*(s16 *)(place + 4) + 0xc0), 0xf, 0xac);
     SetEntryAnimation(&editor->buttons[2], 0, 0);
@@ -129,23 +130,23 @@ extern "C" void ApplyGraphicsEditorToolMode(GraphicsEditor *editor)
     switch (editor->toolGroup.selected) {
     case 8:
         HideGraphicsEditorPanels(editor);
-        prompt = GetEntryAt(&editor->selectionOptionGroup, editor->selectionOptionGroup.selected);
+        prompt = GetDisplayChild(&editor->selectionOptionGroup, editor->selectionOptionGroup.selected);
         break;
     case 5:
         ShowGraphicsShapeModeControls(editor);
-        prompt = GetEntryAt(&editor->shapeGroup, editor->shapeGroup.selected);
+        prompt = GetDisplayChild(&editor->shapeGroup, editor->shapeGroup.selected);
         break;
     case 6:
         ShowGraphicsStampModeControls(editor);
-        prompt = GetEntryAt(&editor->stampCategoryGroup, editor->stampCategoryGroup.selected);
+        prompt = GetDisplayChild(&editor->stampCategoryGroup, editor->stampCategoryGroup.selected);
         break;
     case 7:
         ShowGraphicsTextModeControls(editor);
-        prompt = GetEntryAt(&editor->textOptionGroup, editor->textOptionGroup.selected);
+        prompt = GetDisplayChild(&editor->textOptionGroup, editor->textOptionGroup.selected);
         break;
     case 9:
         ShowGraphicsModeControls_NoCursor(editor);
-        prompt = GetEntryAt(&editor->tool9OptionGroup, editor->tool9OptionGroup.selected);
+        prompt = GetDisplayChild(&editor->tool9OptionGroup, editor->tool9OptionGroup.selected);
         break;
     default:
         RefreshGraphicsSelectionView(editor);
@@ -154,11 +155,11 @@ extern "C" void ApplyGraphicsEditorToolMode(GraphicsEditor *editor)
 
     m = editor->toolGroup.selected;
     if (((s16)m == 5 || (s16)m == 6 || (s16)m == 7) && IsSceneEnabled() && editor->subEdit == 0) {
-        ResetMenuSoundState(target_020ca010, 0x10);
+        ResetMenuSoundState(gSound, 0x10);
         if (editor->flag1CDC4 == 0)
-            StartScreenFadeOnce(target_020ca010, 0x165);
+            PlayMusicOnce(gSound, 0x165);
         else
-            StartScreenFadeOnce(target_020ca010, 0x14b);
+            PlayMusicOnce(gSound, 0x14b);
     }
 
     m = editor->toolGroup.selected;
@@ -230,17 +231,17 @@ extern "C" void ApplyGraphicsEditorToolMode(GraphicsEditor *editor)
             int k = editor->stampCategoryGroup.selected;
             LoadCanvasCharFile(&editor->stampSheet, ((u32 *)(target_02202c6c + IS_G * 0x14))[k], 0, 1);
         }
-        SelectNodeEntry(&editor->pageItemGroup, SHOWN_ITEM(stampPage, stampItemPage, stampItem));
+        SelectRadioButton(&editor->pageItemGroup, SHOWN_ITEM(stampPage, stampItemPage, stampItem));
         SetSpriteAnimationIndex(editor->buttons[21].image, 0xf1);
-        SetAnimationActive(&editor->toolPanel[4], 0);
+        SetMotionReverse(&editor->toolPanel[4], 0);
         break;
     case 7:
         LoadImageResourceToSprite(editor, target_022054ec);
         UpdateTextToolIcon(editor);
         RenderTextStampGlyphs(editor);
-        SelectNodeEntry(&editor->pageItemGroup, SHOWN_ITEM(textPage, textItemPage, textItem));
+        SelectRadioButton(&editor->pageItemGroup, SHOWN_ITEM(textPage, textItemPage, textItem));
         SetSpriteAnimationIndex(editor->buttons[21].image, 0xf2);
-        SetAnimationActive(&editor->toolPanel[4], 0);
+        SetMotionReverse(&editor->toolPanel[4], 0);
         break;
     }
 

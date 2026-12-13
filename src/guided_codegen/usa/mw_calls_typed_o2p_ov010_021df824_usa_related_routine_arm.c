@@ -2,17 +2,17 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowPreviousMedalPage ov010_021df824_usa_related_routine
 #define SetControlVisibility target_0200ea20_a2
-#define StartWidgetMotionDefault target_0200d75c_a6
+#define PushShownMotionKeyframe target_0200d75c_a6
 #define PlaySoundEffect target_02005ba4_a0
 #define SetSpriteAnimationIndex target_0200aa2c_a2
-#define UpdateAnimationTimer target_0200d814_a1
+#define ClearMotion target_0200d814_a1
 /* NAMES END */
 #include "wwdiy/diy_data.h"
 
 extern void PlaySoundEffect();
 extern void SetSpriteAnimationIndex(unsigned char *, short);
-extern void StartWidgetMotionDefault(void *, unsigned short, short, short, short, unsigned char);
-extern void UpdateAnimationTimer(void *);
+extern void PushShownMotionKeyframe(void *, unsigned short, short, short, short, unsigned char);
+extern void ClearMotion(void *);
 extern void SetControlVisibility(MenuSprite *, int);
 
 /* The previous-page arrow (DIY_DATA_HANDLER_PREVIOUS_PAGE): plays the
@@ -20,9 +20,9 @@ extern void SetControlVisibility(MenuSprite *, int);
  * the first one, showing the next-page arrow), shows the page number and
  * starts the slide to the page. */
 void ShowPreviousMedalPage(DiyData *data, MenuSprite *arrow) {
-  UpdateAnimationTimer(arrow->motion);
-  StartWidgetMotionDefault(arrow->motion, 0, DIY_DATA_ANIM_PREVIOUS_PRESSED, 0, 0, 0);
-  StartWidgetMotionDefault(arrow->motion, 8, DIY_DATA_ANIM_PREVIOUS, 0, 0, 0);
+  ClearMotion(arrow->motion);
+  PushShownMotionKeyframe(arrow->motion, 0, DIY_DATA_ANIM_PREVIOUS_PRESSED, 0, 0, 0);
+  PushShownMotionKeyframe(arrow->motion, 8, DIY_DATA_ANIM_PREVIOUS, 0, 0, 0);
   arrow->motionFlags &= ~0x2u;
   if (--data->page <= 0) {
     SetControlVisibility(&data->previousPage, 0);

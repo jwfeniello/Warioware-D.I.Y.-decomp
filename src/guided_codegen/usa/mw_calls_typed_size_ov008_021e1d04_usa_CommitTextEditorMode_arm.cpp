@@ -1,9 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConfirmMakerName ov008_021e1d04_usa_CommitTextEditorMode
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define GetKeyboardResult target_0203b55c
 #define gNoCallback target_020bfc00
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define MemCopyAsm target_020956d8
 #define gMessageBank target_021a2760
 #define gSaveWriteRecord target_021cb850
@@ -13,7 +13,7 @@
 #define ShowPromptSingleA target_02038514
 #define IsKeyboardTextBlank target_0203cd60
 #define ResetKeyboardResult target_0203b330
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 /* NAMES END */
 #include "wwdiy/makermatic.h"
 typedef unsigned char u8;
@@ -31,8 +31,8 @@ void SizePromptToText(MakerMatic *, BgLayer *, int, int, int, int, int, int);
 void ShowPromptSingleA(MakerMatic *, SceneCallback, SceneCallback);
 int IsKeyboardTextBlank(Keyboard *);
 void GetKeyboardResult(Keyboard *, u8 *, int), ResetKeyboardResult(Keyboard *),
-    RestartControlAnimation(void *, int), SetAnimationActive(void *, int),
-    ShowControlWithParams(SceneFade *, int, int, int, int), MemCopyAsm(u8 *, u8 *, int);
+    StartMotionDelay(void *, int), SetMotionReverse(void *, int),
+    StartDisplayFade(SceneFade *, int, int, int, int), MemCopyAsm(u8 *, u8 *, int);
 }
 #define CREATION_TITLE_END 0x34
 #define HEADER_TEXT35 0x35
@@ -57,21 +57,21 @@ extern "C" void ConfirmMakerName(MakerMatic *scene) {
     case MAKERMATIC_KIND_GAME: {
       target_021b5d24[CREATION_TITLE_END] = 0;
       GetKeyboardResult(&scene->keyboard, target_021b5d40, 0);
-      RestartControlAnimation(&scene->keyboard, 8);
+      StartMotionDelay(&scene->keyboard, 8);
       SceneCallback callback = gMakerMaticCallbacks[MAKERMATIC_CB_OPEN_LENGTH];
       callback.adjust -= SCENE_CALLBACK_ADJUST;
       scene->keyboard.list.done = callback;
-      SetAnimationActive(&scene->keyboard.cancelButton, 0);
-      SetAnimationActive(&scene->keyboard.randomButton, 0);
+      SetMotionReverse(&scene->keyboard.cancelButton, 0);
+      SetMotionReverse(&scene->keyboard.randomButton, 0);
       MAKERMATIC_WIDGET0_ACTIVE_BYTE(scene) &= ~MAKERMATIC_ACTIVE_BIT;
-      SetAnimationActive(&scene->slotButtons[MAKERMATIC_SLOT_OK], 1);
-      SetAnimationActive(&scene->slotButtons[MAKERMATIC_SLOT_CANCEL], 1);
+      SetMotionReverse(&scene->slotButtons[MAKERMATIC_SLOT_OK], 1);
+      SetMotionReverse(&scene->slotButtons[MAKERMATIC_SLOT_CANCEL], 1);
       break;
     }
     case MAKERMATIC_KIND_RECORD: {
       target_021b5d24[CREATION_TITLE_END] = 0;
       GetKeyboardResult(&scene->keyboard, target_021b5d40, 0);
-      ShowControlWithParams(&scene->fade, SCENE_FADE_OUT, 16, 1, 1);
+      StartDisplayFade(&scene->fade, SCENE_FADE_OUT, 16, 1, 1);
       SceneCallback callback = gMakerMaticCallbacks[MAKERMATIC_CB_OPEN_RECORD_MAKER];
       callback.adjust -= SCENE_CALLBACK_ADJUST;
       scene->fade.done = callback;
@@ -80,7 +80,7 @@ extern "C" void ConfirmMakerName(MakerMatic *scene) {
     case MAKERMATIC_KIND_COMIC: {
       target_021b5d24[CREATION_TITLE_END] = 0;
       GetKeyboardResult(&scene->keyboard, target_021b5d40, 0);
-      ShowControlWithParams(&scene->fade, SCENE_FADE_OUT, 16, 1, 1);
+      StartDisplayFade(&scene->fade, SCENE_FADE_OUT, 16, 1, 1);
       SceneCallback callback = gMakerMaticCallbacks[MAKERMATIC_CB_OPEN_COMIC_MAKER];
       callback.adjust -= SCENE_CALLBACK_ADJUST;
       scene->fade.done = callback;

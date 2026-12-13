@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LeaveFactoryForMode32 ov006_021e0ce4_usa_FinishProfileMenu_v0
 #define gSaveManagerHigh target_021cad24
+#define gSound target_020ca010
 #define gSaveManager target_021a2d24
 #define CommitSaveWithWorkerSync target_0202c25c
 #define RequestSceneMode target_02002298
@@ -10,7 +11,7 @@
 #include "wwdiy/save.h"
 typedef unsigned char u8;
 extern "C" {
-extern u8 target_020ca010[];   /* the sound manager */
+extern u8 gSound[];   /* the sound manager */
 extern SaveManager gSaveManager;
 extern SaveManagerHigh gSaveManagerHigh;
 /* The record from SAVE_RECORD_2000 on, as this function reaches it. */
@@ -41,5 +42,5 @@ extern "C" void LeaveFactoryForMode32(FactoryScene *scene) {
     markChanged(1);
   }
   RequestSceneMode(scene->base.manager, SCENE_MODE_32);
-  ResetMenuSoundState(target_020ca010, 16);
+  ResetMenuSoundState(gSound, 16);
 }

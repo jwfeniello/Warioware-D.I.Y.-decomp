@@ -1,28 +1,29 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ClearChannelPeerEntries main_0201e980_usa_ghidra
+#define ClearMpConnections main_0201e980_usa_ghidra
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/multiplayer.h"
 
-typedef int bool;
-typedef unsigned char undefined1;
-
-void ClearChannelPeerEntries(int arg0)
+/* Clears the flags of every AID's connection entry (MpMgr.connections):
+ * field0, the AID and the connected, connected-event and
+ * disconnected-event flags. `session` is the MpMgr address as an int and
+ * the entry address is byte arithmetic; typed and indexed forms compile
+ * differently. */
+void ClearMpConnections(int session)
 
 {
-  int iVar1;
-  int iVar2;
-  
-  iVar2 = 0;
+  int entry;
+  int aid;
+
+  aid = 0;
   do {
-    *(undefined1 *)(arg0 + 0x17ca + iVar2 * 0x23) = 0;
-    iVar1 = arg0 + 0x17ca + iVar2 * 0x23;
-    *(undefined1 *)(iVar1 + 1) = 0;
-    *(undefined1 *)(iVar1 + 0x20) = 0;
-    *(undefined1 *)(iVar1 + 0x21) = 0;
-    iVar2 = iVar2 + 1;
-    *(undefined1 *)(iVar1 + 0x22) = 0;
-  } while (iVar2 < 0x10);
+    *(unsigned char *)(session + 0x17ca + aid * 0x23) = 0;
+    entry = session + 0x17ca + aid * 0x23;  /* &connections[aid] */
+    ((MpConnection *)entry)->aid = 0;
+    ((MpConnection *)entry)->connected = 0;
+    ((MpConnection *)entry)->connectedEvent = 0;
+    aid = aid + 1;
+    ((MpConnection *)entry)->disconnectedEvent = 0;
+  } while (aid < MP_MAX_PEERS);
   return;
 }
-

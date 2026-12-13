@@ -8,7 +8,7 @@
 #define InitSoundHandle target_02005b54
 #define ConstructMenuControlBase target_0200fe84
 #define ConstructMenuControlBaseB target_0200feb4
-#define ConstructWidgetList_02011758 target_02011758
+#define ConstructSpriteB target_02011758
 #define DestroySoundHandle target_02005b70
 #define DestructImageBuffer target_01ff81fc
 /* NAMES END */
@@ -26,7 +26,7 @@ void * DestructImageBuffer(void *);
 void * InitSoundHandle(void *);
 void * ConstructMenuControlBase(void);
 void * ConstructMenuControlBaseB(void *);
-void * ConstructWidgetList_02011758(void *);
+void * ConstructSpriteB(void *);
 void ConstructImageBuffer(void *);
 void ConstructArrayElements(void *, s32, s32, void *, void *);
 
@@ -40,9 +40,9 @@ MusicInstrumentPicker *ConstructSoundMenuControl_021de6f0(MusicInstrumentPicker 
     ConstructImageBuffer(picker->images[2]);
     ConstructArrayElements(picker->images[3], 14, 0x28, ConstructImageBuffer, DestructImageBuffer);
     ConstructMenuControlBaseB(&picker->list380);
-    ConstructArrayElements(picker->widgets458, 40, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructArrayElements(picker->widgets458, 40, 0x170, ConstructSpriteB, DestructWidget_02012898);
     ConstructMenuControlBaseB(&picker->list3DD8);
-    ConstructArrayElements(picker->widgets3EB0, 47, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructArrayElements(picker->widgets3EB0, 47, 0x170, ConstructSpriteB, DestructWidget_02012898);
     ConstructArrayElements(picker->sounds, MUSIC_MELODIC_TRACKS, 8, InitSoundHandle, DestroySoundHandle);
     InitSoundHandle(&picker->sounds[MUSIC_RHYTHM_TRACK]);
     picker->song = 0;

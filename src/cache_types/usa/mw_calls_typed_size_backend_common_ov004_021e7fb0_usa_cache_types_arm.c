@@ -1,6 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressProblemStart ov004_021e7fb0_usa_cache_types
+#define gSound target_020ca010
 #define ResetMenuSoundState target_02005f8c
 #define ActivateButtonAndPlaySound target_02037bd4
 /* NAMES END */
@@ -15,7 +16,7 @@ typedef unsigned char u8;
 /* The board animation runs from -BOARD_CLOSE_FRAMES: it closes, then opens. */
 #define BOARD_CLOSE_FRAMES 18
 
-extern u8 target_020ca010[];   /* probably the menu music player */
+extern u8 gSound[];   /* probably the menu music player */
 extern void ResetMenuSoundState();
 extern void ActivateButtonAndPlaySound();
 
@@ -29,7 +30,7 @@ void PressProblemStart(CompanyScene *scene, CompanySprite *button)
     ActivateButtonAndPlaySound(scene, button, '\0', 1, 0);
     scene->pageStartTime = SCENE_TIME(scene);
     scene->pageFrame = -BOARD_CLOSE_FRAMES;
-    ResetMenuSoundState((u8 *)target_020ca010, COMPANY_MUSIC_FADE_FRAMES);
+    ResetMenuSoundState((u8 *)gSound, COMPANY_MUSIC_FADE_FRAMES);
   }
   return;
 }

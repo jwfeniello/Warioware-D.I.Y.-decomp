@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AdvanceWidgetMotion main_02011a18_usa_AdvanceWidgetMotion
 #define FX_SinCosTable_ target_020ba9c0
-#define SetWidgetSpritePriority target_0200a90c
-#define AdvanceComponentTimeIfActive target_0200df2c
+#define UpdateSpriteImageMatrix target_0200a90c
+#define TickDisplayObject target_0200df2c
 /* NAMES END */
 typedef long long Wide;
 struct MotionWidget {
@@ -16,7 +16,7 @@ struct MotionWidget {
 };
 extern "C" {
 extern const short FX_SinCosTable_[];
-void SetWidgetSpritePriority(void *), AdvanceComponentTimeIfActive(MotionWidget *, int);
+void UpdateSpriteImageMatrix(void *), TickDisplayObject(MotionWidget *, int);
 }
 
 extern "C" void AdvanceWidgetMotion(MotionWidget *w, int dt) {
@@ -31,6 +31,6 @@ extern "C" void AdvanceWidgetMotion(MotionWidget *w, int dt) {
   w->screenX = w->x >> 12;
   w->screenY = w->y >> 12;
   w->rotation = heading;
-  SetWidgetSpritePriority(w->graphics);
-  AdvanceComponentTimeIfActive(w, dt);
+  UpdateSpriteImageMatrix(w->graphics);
+  TickDisplayObject(w, dt);
 }

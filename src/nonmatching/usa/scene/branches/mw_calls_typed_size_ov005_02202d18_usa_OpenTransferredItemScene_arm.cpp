@@ -2,6 +2,7 @@
 #define OpenTransferredItemScene ov005_02202d18_usa_OpenTransferredItemScene
 #define RequestSceneMode target_02002298
 #define gSaveManagerHigh target_021cad24
+#define gLid target_021a2b3c
 #define gEditLock target_021a2c24
 #define gPlayTempo target_020c0b70
 #define gPlayMaxLives target_021a2c44
@@ -18,7 +19,7 @@
 /* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-extern u8 gSaveManagerHigh[], target_0219f010[], target_021a2b3c[];
+extern u8 gSaveManagerHigh[], target_0219f010[], gLid[];
 extern int gEditLock, gPlayTempo, gPlayMaxLives, gPlayGame,
     gPlayHighScores, gPlayHighScoreCount, gPlaySet, gPlayRoundRule,
     gPlayList, gPlayListLength, gPlayMode;
@@ -29,7 +30,7 @@ void DoNothing_02027bb4(), RequestSceneMode(void *, int);
 extern "C" void OpenTransferredItemScene(u8 *s, int type) {
   *(void **)(gSaveManagerHigh + 0xb2c) = GetTransferBuffer_02202904(s, type, 0);
   target_0219f010[0xd3] = 0;
-  target_021a2b3c[5] |= 128;
+  gLid[5] |= 128;
   gEditLock = 5;
   switch (type) {
   case 0:

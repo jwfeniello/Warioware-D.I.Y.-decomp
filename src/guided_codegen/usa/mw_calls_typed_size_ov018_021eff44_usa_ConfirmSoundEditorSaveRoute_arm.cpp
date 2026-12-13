@@ -3,14 +3,14 @@
 #define gArrangementOwnSong target_021a2bf8
 #define gMusicSong target_021a2c1c
 #define gArrangementHighlightedSlot target_021a2bf4
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define SetBgLayersVisibility_021f4430 target_021f4430
 #define gSaveWorkBuffer target_021a5d24
 #define CopySoundRecord target_02031e70
 #define gArrangementSelectedSlot target_021a2bfc
 #define MemCopyAsm target_020956d8
 #define InitBlankRecord target_02031ebc
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
@@ -37,10 +37,10 @@ extern u8 gSaveWorkBuffer[];
 extern int target_021a2be4; /* pattern to copy a track from, or -1 */
 extern int gArrangementHighlightedSlot; /* highlighted slot in ARRANGE_HIGHLIGHTING */
 extern int target_021a2c9c, gArrangementSelectedSlot /* selected slot */, target_021a2c20, target_021a2c08;
-void ShowControlWithParams(u8 *, int, int, int, int),
+void StartDisplayFade(u8 *, int, int, int, int),
     SetBgLayersVisibility_021f4430(ArrangementScene *, int),
     MemCopyAsm(MusicSong *, u8 *, int), CopySoundRecord(MusicSong *, MusicSong *, int, int),
-    InitBlankRecord(u8 *), RestartControlAnimation(void *, int);
+    InitBlankRecord(u8 *), StartMotionDelay(void *, int);
 }
 
 /* Confirms the slot highlighted (gArrangementHighlightedSlot) in ARRANGE_HIGHLIGHTING.
@@ -57,7 +57,7 @@ void ShowControlWithParams(u8 *, int, int, int, int),
  * record at gSaveWorkBuffer and installs table handler 27 in callbackEC. */
 extern "C" void ConfirmSoundEditorSaveRoute(ArrangementScene *scene) {
   if (target_021a2b75) {
-    ShowControlWithParams(scene->listControl, 2, 16, 1, 1);
+    StartDisplayFade(scene->listControl, 2, 16, 1, 1);
     *(Binding *)&((MusicListControl *)scene->listControl)->callback =
         static_cast<Binding>(target_0220a244[59]);
     scene->listA834.flags &= ~128;
@@ -66,7 +66,7 @@ extern "C" void ConfirmSoundEditorSaveRoute(ArrangementScene *scene) {
     return;
   }
   if (scene->otherSongShown) {
-    ShowControlWithParams(scene->listControl, 2, 16, 1, 1);
+    StartDisplayFade(scene->listControl, 2, 16, 1, 1);
     *(Binding *)&((MusicListControl *)scene->listControl)->callback =
         static_cast<Binding>(target_0220a244[13]);
     scene->listA834.flags &= ~128;
@@ -82,7 +82,7 @@ extern "C" void ConfirmSoundEditorSaveRoute(ArrangementScene *scene) {
   gMusicSong = gArrangementOwnSong;
   target_021a2b6b = 0;
   InitBlankRecord(gSaveWorkBuffer);
-  RestartControlAnimation(&scene->vtable38, 32);
+  StartMotionDelay(&scene->vtable38, 32);
   *(Binding *)&scene->callbackEC = static_cast<Binding>(target_0220a244[27]);
-  ShowControlWithParams(scene->listControl, 2, 16, 1, 1);
+  StartDisplayFade(scene->listControl, 2, 16, 1, 1);
 }

@@ -7,7 +7,7 @@
 #define ReadRuleBits target_0202d690
 #define gSaveWriteRecord target_021cb850
 #define UpdateEditorAnimationE8 target_02011910
-#define SetWidgetPosition target_0200e560
+#define SetMotionOffset target_0200e560
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
@@ -19,7 +19,7 @@ extern "C" {
 extern u8 *gSaveWriteRecord;  /* CurrentGame: the game being edited */
 extern MemberCallbackRecord target_0220b5e0[];  /* the editor's member callbacks */
 void UpdateEditorAnimationE8(EditorControl *), UpdateEditorObjectAnimationRecord(EditorSprite *, u8 *game, int object),
-    SetWidgetPosition(EditorSprite *, short, short), SetControlVisibility(EditorSprite *, int);
+    SetMotionOffset(EditorSprite *, short, short), SetControlVisibility(EditorSprite *, int);
 int IsObjectInFrontOf(u8 *game, int object, int other), ClampUnsigned_021e389c(int, int, int),
     ReadRuleBits(SavedAction *, int, int);
 }
@@ -57,7 +57,7 @@ extern "C" void LoadEditorComparisonPreview(MicrogameEditor *editor) {
   editor->spriteF5B8.speedOverride = editor->artSpeed;
   previewX = editor->previewX;
   previewY = editor->previewY;
-  SetWidgetPosition(&editor->spriteF5B8, (s16)(previewX / 4096),
+  SetMotionOffset(&editor->spriteF5B8, (s16)(previewX / 4096),
                   (s16)(previewY / 4096));
   state = editor->state.current;
   switch (state) {

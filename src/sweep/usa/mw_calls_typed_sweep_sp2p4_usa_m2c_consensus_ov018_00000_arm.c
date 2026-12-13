@@ -4,13 +4,13 @@
 #define DeletingDestructSoundEditorScene_021e0fa0 ov018_021e0fa0_usa_m2c_consensus_sweep_sp2p4_byte
 #define DestructWidget_02012898 target_02012898
 #define DestroyArray target_020b6020
-#define DestructWidgetList_02012908 target_02012908
+#define DestructDisplayContainer target_02012908
 #define DestructTilemap target_02008c44
 #define DestroySoundHandle target_02005b70
 #define DestroyMemberAt20 target_0200cd04
-#define DestructWidgetList_02011b80 target_02011b80
+#define DestructDisplayContainerBase target_02011b80
 #define DestructWidget_020129c0 target_020129c0
-#define FreeImageBufferB target_02012b0c
+#define DestructBitmapData target_02012b0c
 #define DestructMicInput target_02018530
 #define DestroySceneObject target_02045da8
 #define DestructTextPanel target_02046c20
@@ -27,9 +27,9 @@ typedef unsigned char u8;
 typedef s32 M2C_UNK;
 #include "wwdiy/music_editor.h"
 
-M2C_UNK ** DestructWidgetList_02011b80(void *);
-M2C_UNK ** DestructWidgetList_02012908(void *);
-M2C_UNK ** FreeImageBufferB(void *);
+M2C_UNK ** DestructDisplayContainerBase(void *);
+M2C_UNK ** DestructDisplayContainer(void *);
+M2C_UNK ** DestructBitmapData(void *);
 M2C_UNK ** DestructMicInput(void *);
 M2C_UNK ** DestroySceneObject(void *);
 M2C_UNK ** DestructTextPanel(void *);
@@ -62,7 +62,7 @@ NoteEditor *DestructSoundEditorScene(NoteEditor *editor) {
     ReleaseSoundEditorResources_021e47a4(editor);
     DestructSoundTransferPanel(&editor->generator);
     DestructMicInput(editor->micInput);
-    FreeImageBufferB(editor->imageBuffer);
+    DestructBitmapData(editor->imageBuffer);
     DestructInstrumentPickerPanel(&editor->picker);
     DestroySoundHandle(&editor->trackSounds[MUSIC_RHYTHM_TRACK]);
     DestroyArray(editor->trackSounds, MUSIC_MELODIC_TRACKS, 8, DestroySoundHandle);
@@ -82,43 +82,43 @@ NoteEditor *DestructSoundEditorScene(NoteEditor *editor) {
     DestroySoundHandle(&editor->sound21CCC);
     DestroyMemberAt20(editor->listControl21C0C + 0x24);
     DestroyArray(editor->panPicker, 8, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&editor->panPickerList);
+    DestructDisplayContainer(&editor->panPickerList);
     DestroyArray(editor->volumePicker, 8, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&editor->volumePickerList);
+    DestructDisplayContainer(&editor->volumePickerList);
     DestroyArray(editor->flyingNotes, 0xA, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&editor->flyingNotesList);
+    DestructDisplayContainer(&editor->flyingNotesList);
     DestroyArray(editor->keys, 0x19, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&editor->keyList);
+    DestructDisplayContainer(&editor->keyList);
     DestroyArray(editor->drumIcons, 0xE, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&editor->drumIconList);
+    DestructDisplayContainer(&editor->drumIconList);
     DestroyArray(editor->widgets1AC04, 0xA, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&editor->list1AB2C);
+    DestructDisplayContainer(&editor->list1AB2C);
     DestroyArray(editor->widgets1A84C, 2, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&editor->list1A774);
+    DestructDisplayContainer(&editor->list1A774);
     DestroyArray(editor->widgets1A494, 2, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&editor->list1A3BC);
+    DestructDisplayContainer(&editor->list1A3BC);
     DestroyArray(editor->widgets175BC, 0x20, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&editor->list174E4);
+    DestructDisplayContainer(&editor->list174E4);
     DestroyArray(editor->beatWidgets, 8, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&editor->beatList);
+    DestructDisplayContainer(&editor->beatList);
     DestroyArray(editor->noteSprites, 0x80, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&editor->noteSpriteList);
+    DestructDisplayContainer(&editor->noteSpriteList);
     DestroyArray(editor->overview, 0x36, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&editor->overviewList);
+    DestructDisplayContainer(&editor->overviewList);
     DestroyArray(editor->widgets5E5C, 2, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&editor->list5D84);
+    DestructDisplayContainer(&editor->list5D84);
     DestroyArray(editor->widgets5374, 7, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&editor->list529C);
+    DestructDisplayContainer(&editor->list529C);
     DestroyArray(editor->panelWidgets, 5, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&editor->panelList);
+    DestructDisplayContainer(&editor->panelList);
     DestroyArray(editor->widgets44D4, 4, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&editor->list43FC);
+    DestructDisplayContainer(&editor->list43FC);
     DestroyArray(editor->widgets314C, 0xD, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&editor->list3074);
+    DestructDisplayContainer(&editor->list3074);
     DestroyArray(editor->buttons2D8C, 2, 0x174, DestructWidget_020129c0);
-    DestructWidgetList_02011b80(&editor->group2CA4);
+    DestructDisplayContainerBase(&editor->group2CA4);
     DestroyArray(editor->toolButtons, 4, 0x174, DestructWidget_020129c0);
-    DestructWidgetList_02011b80(&editor->toolGroup);
+    DestructDisplayContainerBase(&editor->toolGroup);
     DestructTilemap(&editor->images[12]);
     DestructTilemap(&editor->images[11]);
     DestructTilemap(&editor->images[10]);
@@ -144,7 +144,7 @@ NoteEditor *DeletingDestructSoundEditorScene_021e0fa0(NoteEditor *editor) {
     ReleaseSoundEditorResources_021e47a4(editor);
     DestructSoundTransferPanel(&editor->generator);
     DestructMicInput(editor->micInput);
-    FreeImageBufferB(editor->imageBuffer);
+    DestructBitmapData(editor->imageBuffer);
     DestructInstrumentPickerPanel(&editor->picker);
     DestroySoundHandle(&editor->trackSounds[MUSIC_RHYTHM_TRACK]);
     DestroyArray(editor->trackSounds, MUSIC_MELODIC_TRACKS, 8, DestroySoundHandle);
@@ -164,43 +164,43 @@ NoteEditor *DeletingDestructSoundEditorScene_021e0fa0(NoteEditor *editor) {
     DestroySoundHandle(&editor->sound21CCC);
     DestroyMemberAt20(editor->listControl21C0C + 0x24);
     DestroyArray(editor->panPicker, 8, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&editor->panPickerList);
+    DestructDisplayContainer(&editor->panPickerList);
     DestroyArray(editor->volumePicker, 8, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&editor->volumePickerList);
+    DestructDisplayContainer(&editor->volumePickerList);
     DestroyArray(editor->flyingNotes, 0xA, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&editor->flyingNotesList);
+    DestructDisplayContainer(&editor->flyingNotesList);
     DestroyArray(editor->keys, 0x19, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&editor->keyList);
+    DestructDisplayContainer(&editor->keyList);
     DestroyArray(editor->drumIcons, 0xE, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&editor->drumIconList);
+    DestructDisplayContainer(&editor->drumIconList);
     DestroyArray(editor->widgets1AC04, 0xA, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&editor->list1AB2C);
+    DestructDisplayContainer(&editor->list1AB2C);
     DestroyArray(editor->widgets1A84C, 2, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&editor->list1A774);
+    DestructDisplayContainer(&editor->list1A774);
     DestroyArray(editor->widgets1A494, 2, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&editor->list1A3BC);
+    DestructDisplayContainer(&editor->list1A3BC);
     DestroyArray(editor->widgets175BC, 0x20, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&editor->list174E4);
+    DestructDisplayContainer(&editor->list174E4);
     DestroyArray(editor->beatWidgets, 8, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&editor->beatList);
+    DestructDisplayContainer(&editor->beatList);
     DestroyArray(editor->noteSprites, 0x80, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&editor->noteSpriteList);
+    DestructDisplayContainer(&editor->noteSpriteList);
     DestroyArray(editor->overview, 0x36, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&editor->overviewList);
+    DestructDisplayContainer(&editor->overviewList);
     DestroyArray(editor->widgets5E5C, 2, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&editor->list5D84);
+    DestructDisplayContainer(&editor->list5D84);
     DestroyArray(editor->widgets5374, 7, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&editor->list529C);
+    DestructDisplayContainer(&editor->list529C);
     DestroyArray(editor->panelWidgets, 5, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&editor->panelList);
+    DestructDisplayContainer(&editor->panelList);
     DestroyArray(editor->widgets44D4, 4, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&editor->list43FC);
+    DestructDisplayContainer(&editor->list43FC);
     DestroyArray(editor->widgets314C, 0xD, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&editor->list3074);
+    DestructDisplayContainer(&editor->list3074);
     DestroyArray(editor->buttons2D8C, 2, 0x174, DestructWidget_020129c0);
-    DestructWidgetList_02011b80(&editor->group2CA4);
+    DestructDisplayContainerBase(&editor->group2CA4);
     DestroyArray(editor->toolButtons, 4, 0x174, DestructWidget_020129c0);
-    DestructWidgetList_02011b80(&editor->toolGroup);
+    DestructDisplayContainerBase(&editor->toolGroup);
     DestructTilemap(&editor->images[12]);
     DestructTilemap(&editor->images[11]);
     DestructTilemap(&editor->images[10]);

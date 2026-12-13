@@ -2,7 +2,7 @@
 #define OpenJobTitleEditor ov015_021e0ec0_usa_OpenSceneTextEditor
 #define SetControlVisibility target_0200ea20
 #define CloseControlIfOpen target_0200e4a4
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define gSaveManagerHigh target_021cad24
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
@@ -29,7 +29,7 @@ int GetMessageString(u8 *bank, int message);
 void PickRandomMessageFromBank29(), ResetKeyboardResult(JobTitleEditor *),
     LoadKeyboard(JobTitleEditor *, int, int, int, int), ShowKeyboardRandomButton(JobTitleEditor *, int),
     SetKeyboardText(JobTitleEditor *, u8 *), SetControlVisibility(void *, int),
-    CloseControlIfOpen(SceneSprite *), SetAnimationActive(SceneSprite *, int), LoadTwoResources(u8 *),
+    CloseControlIfOpen(SceneSprite *), SetMotionReverse(SceneSprite *, int), LoadTwoResources(u8 *),
     LoadScreenTilemap(BgLayer *, u8 *, int, int), DrawEditorPromptBackground(JobEditor *, CanvasSurface *, int);
 }
 
@@ -58,9 +58,9 @@ extern "C" void OpenJobTitleEditor(JobEditor *editor) {
   CloseControlIfOpen(&editor->titleEditor.buttons[0]);
   CloseControlIfOpen(&editor->titleEditor.buttons[1]);
   CloseControlIfOpen(&editor->titleEditor.buttons[2]);
-  SetAnimationActive(&editor->titleEditor.buttons[0], 1);
-  SetAnimationActive(&editor->titleEditor.buttons[1], 1);
-  SetAnimationActive(&editor->titleEditor.buttons[2], 1);
+  SetMotionReverse(&editor->titleEditor.buttons[0], 1);
+  SetMotionReverse(&editor->titleEditor.buttons[1], 1);
+  SetMotionReverse(&editor->titleEditor.buttons[2], 1);
   LoadTwoResources(target_021e3ac4);
   LoadScreenTilemap(gBgLayers, target_021e3b90, 0, 0);
   SetControlVisibility(&editor->tabGroup, 0);

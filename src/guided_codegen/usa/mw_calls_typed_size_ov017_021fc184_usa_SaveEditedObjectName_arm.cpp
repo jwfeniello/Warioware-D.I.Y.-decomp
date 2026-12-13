@@ -6,7 +6,7 @@
 #define GetKeyboardResult target_0203b55c
 #define gSaveWriteRecord target_021cb850
 #define gMessageBank target_021a2760
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 #define ResetKeyboardResult target_0203b330
 #define SizePromptToText target_020388fc
 #define ShowPromptSingleA target_02038514
@@ -24,7 +24,7 @@ extern int gGraphicsMenuObject, gGraphicsMenuAnimation; /* object and animation 
 extern u8 gMessageBank[];
 /* The object screen's callback table and the empty callback. */
 extern MemberCallbackRecord target_02205524[], gNoCallback;
-void GetKeyboardResult(GraphicsTextEditor *, u8 *, int), RestartControlAnimation(GraphicsTextEditor *, int),
+void GetKeyboardResult(GraphicsTextEditor *, u8 *, int), StartMotionDelay(GraphicsTextEditor *, int),
     ResetKeyboardResult(GraphicsTextEditor *),
     SizePromptToText(GraphicsObjectMenu *, GraphicsImageC *, u8 *, int, int, int, int, int),
     ShowPromptSingleA(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord);
@@ -52,7 +52,7 @@ extern "C" void CommitNewAnimationName(GraphicsObjectMenu *menu) {
     GetKeyboardResult(&menu->nameEditor,
                              GetObjectArtName((*game), gGraphicsMenuObject, gGraphicsMenuAnimation), 0);
     *(MemberCallbackRecord *)&menu->nameEditor.updateCallback = gNoCallback;
-    RestartControlAnimation(&menu->nameEditor, 8);
+    StartMotionDelay(&menu->nameEditor, 8);
     MemberCallbackRecord cb = target_02205524[CALLBACK_FADE_TO_PAINT_SCREEN];
     cb.encodedThisAdjustment -= 112;
     *(MemberCallbackRecord *)&menu->nameEditor.callback = cb;

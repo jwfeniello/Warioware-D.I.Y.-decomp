@@ -2,18 +2,18 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructShopScene ov002_021de824_usa_array_calls
 #define ConstructArrayElements target_020b5f70_a5
-#define ConstructWidgetList_02011758 target_02011758
+#define ConstructSpriteB target_02011758
 #define DestructWidget_02012898 target_02012898
 #define ConstructMenuControlBaseB target_0200feb4_a1
 #define ConstructTilemap target_02008c18_a1
-#define ConstructWidget_0200dcd0 target_0200dcd0_a1
+#define ConstructDisplayObjectB target_0200dcd0_a1
 #define ConstructImageBuffer target_01ff81c4_a1
 #define DestructImageBuffer target_01ff81fc
 #define InitSoundHandle target_02005b54
 #define DestroySoundHandle target_02005b70
 #define DestructTilemap target_02008c44
 #define ConstructStagePlate target_021dee1c_a1
-#define ConstructListControl target_02011f90_a1
+#define ConstructDisplayFade target_02011f90_a1
 #define ConstructTempoTiming target_020346c0_a1
 #define ConstructSceneBase target_02035084_a2
 #define ConstructPromptSprite target_02039e10_a1
@@ -22,7 +22,7 @@
 #define ConstructCaseBase target_02040814_a1
 #define ConstructMask target_02045d24_a1
 #define ConstructEventProc target_02046ad8_a1
-#define ConstructResourceHandle target_0200138c_a1
+#define ConstructTask target_0200138c_a1
 #define ConstructPaletteResource target_02007930_a1
 /* NAMES END */
 typedef unsigned int u32;
@@ -2369,9 +2369,9 @@ extern ArrayElement InitSoundHandle;
 extern ArrayElement DestroySoundHandle;
 extern ArrayElement target_02008c18;
 extern ArrayElement DestructTilemap;
-extern ArrayElement ConstructWidgetList_02011758;
+extern ArrayElement ConstructSpriteB;
 extern ArrayElement DestructWidget_02012898;
-extern M2C_UNK ** ConstructWidget_0200dcd0(struct Data_ConstructWidget_0200dcd0_arg0 *);
+extern M2C_UNK ** ConstructDisplayObjectB(struct Data_ConstructWidget_0200dcd0_arg0 *);
 extern M2C_UNK ** ConstructStagePlate(struct Data_func_ov002_021dee1c_arg0 *);
 extern u8 target_021efd8c[];
 extern u8 target_021f0420[];
@@ -2380,7 +2380,7 @@ extern u8 target_021f04f0[];
 extern void * target_02005b54_a1(struct Data_InitSoundHandle_arg0 *);
 extern void * ConstructMenuControlBaseB(struct Data_ConstructMenuControlBaseB_arg0 *);
 extern void * target_02011758_a1(struct Data_ConstructWidgetList_02011758_arg0 *);
-extern void * ConstructListControl(struct Data_ConstructListControl_arg0 *);
+extern void * ConstructDisplayFade(struct Data_ConstructListControl_arg0 *);
 extern void * ConstructTempoTiming(struct Data_ConstructFadeState_arg0 *);
 extern void * ConstructSceneBase(struct Data_ConstructSceneBaseControls_arg0 *, struct Data_ConstructSceneBaseControls_arg1 *);
 extern void * ConstructPromptSprite(struct Data_ConstructPromptSprite_arg0 *);
@@ -2390,7 +2390,7 @@ extern void * ConstructCaseBase(struct Data_InitSceneControlBase_arg0 *);
 extern void * ConstructMask(struct Data_ConstructSceneTextWidget_arg0 *);
 extern void * ConstructEventProc(struct Data_InitPromptSprite_arg0 *);
 extern void ConstructImageBuffer(struct Data_ConstructImageBuffer_arg0 *);
-extern void ConstructResourceHandle(struct Data_ConstructResourceHandle_arg0 *);
+extern void ConstructTask(struct Data_ConstructResourceHandle_arg0 *);
 extern void ConstructPaletteResource(struct Data_ConstructPaletteResource_arg0 *);
 extern void ConstructTilemap(struct Data_ConstructSceneControlBase_arg0 *);
 extern void ConstructArrayElements(void *, unsigned, unsigned, ArrayElement *, ArrayElement *);
@@ -2400,7 +2400,7 @@ void * ConstructShopScene(struct Data_func_ov002_021de824_arg0 *arg0)
 {
   byte bVar1;
   
-  ConstructResourceHandle((struct Data_ConstructResourceHandle_arg0 *)&arg0->field_2ea64);
+  ConstructTask((struct Data_ConstructResourceHandle_arg0 *)&arg0->field_2ea64);
   ConstructSceneBase((struct Data_ConstructSceneBaseControls_arg0 *)arg0,(struct Data_ConstructSceneBaseControls_arg1 *)((u32)target_021efd8c));
   arg0->field_0 = ((u32)target_021f0420);
   arg0->field_2ea64 = ((u32)target_021f04f0);
@@ -2417,51 +2417,51 @@ void * ConstructShopScene(struct Data_func_ov002_021de824_arg0 *arg0)
   ConstructTilemap((struct Data_ConstructSceneControlBase_arg0 *)&arg0->field_273c);
   ConstructPaletteResource((struct Data_ConstructPaletteResource_arg0 *)&arg0->field_2750);
   ConstructMenuControlBaseB((struct Data_ConstructMenuControlBaseB_arg0 *)&arg0->field_275c);
-  ConstructArrayElements(arg0->padding_2831 + 3,0xf,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
-  ConstructWidget_0200dcd0((struct Data_ConstructWidget_0200dcd0_arg0 *)&arg0->field_3dc4);
+  ConstructArrayElements(arg0->padding_2831 + 3,0xf,0x170,ConstructSpriteB,DestructWidget_02012898);
+  ConstructDisplayObjectB((struct Data_ConstructWidget_0200dcd0_arg0 *)&arg0->field_3dc4);
   ConstructMenuControlBaseB((struct Data_ConstructMenuControlBaseB_arg0 *)&arg0->field_3e8c);
-  ConstructArrayElements(arg0->padding_3f61 + 3,9,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
+  ConstructArrayElements(arg0->padding_3f61 + 3,9,0x170,ConstructSpriteB,DestructWidget_02012898);
   ConstructMenuControlBaseB((struct Data_ConstructMenuControlBaseB_arg0 *)&arg0->field_4c54);
-  ConstructArrayElements(arg0->padding_4d29 + 3,0x10,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
+  ConstructArrayElements(arg0->padding_4d29 + 3,0x10,0x170,ConstructSpriteB,DestructWidget_02012898);
   ConstructMenuControlBaseB((struct Data_ConstructMenuControlBaseB_arg0 *)&arg0->field_642c);
-  ConstructArrayElements(arg0->padding_6501 + 3,3,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
+  ConstructArrayElements(arg0->padding_6501 + 3,3,0x170,ConstructSpriteB,DestructWidget_02012898);
   ConstructMenuControlBaseB((struct Data_ConstructMenuControlBaseB_arg0 *)&arg0->field_6954);
-  ConstructArrayElements(arg0->padding_6a29 + 3,1,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
+  ConstructArrayElements(arg0->padding_6a29 + 3,1,0x170,ConstructSpriteB,DestructWidget_02012898);
   ConstructMenuControlBaseB((struct Data_ConstructMenuControlBaseB_arg0 *)&arg0->field_6b9c);
-  ConstructArrayElements(arg0->padding_6c71 + 3,0x19,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
+  ConstructArrayElements(arg0->padding_6c71 + 3,0x19,0x170,ConstructSpriteB,DestructWidget_02012898);
   ConstructMenuControlBaseB((struct Data_ConstructMenuControlBaseB_arg0 *)&arg0->field_9064);
-  ConstructArrayElements(arg0->padding_9139 + 3,0x15,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
+  ConstructArrayElements(arg0->padding_9139 + 3,0x15,0x170,ConstructSpriteB,DestructWidget_02012898);
   ConstructMenuControlBaseB((struct Data_ConstructMenuControlBaseB_arg0 *)&arg0->field_af6c);
-  ConstructArrayElements(arg0->padding_b041 + 3,0x1a,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
-  ConstructArrayElements(arg0->padding_b041 + 0x2563,0x16,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
+  ConstructArrayElements(arg0->padding_b041 + 3,0x1a,0x170,ConstructSpriteB,DestructWidget_02012898);
+  ConstructArrayElements(arg0->padding_b041 + 0x2563,0x16,0x170,ConstructSpriteB,DestructWidget_02012898);
   ConstructMenuControlBaseB((struct Data_ConstructMenuControlBaseB_arg0 *)&arg0->field_f544);
-  ConstructArrayElements(arg0->padding_f619 + 3,6,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
+  ConstructArrayElements(arg0->padding_f619 + 3,6,0x170,ConstructSpriteB,DestructWidget_02012898);
   ConstructMenuControlBaseB((struct Data_ConstructMenuControlBaseB_arg0 *)&arg0->field_febc);
-  ConstructArrayElements(arg0->padding_ff91 + 3,2,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
+  ConstructArrayElements(arg0->padding_ff91 + 3,2,0x170,ConstructSpriteB,DestructWidget_02012898);
   ConstructMenuControlBaseB((struct Data_ConstructMenuControlBaseB_arg0 *)&arg0->field_10274);
-  ConstructArrayElements(arg0->padding_10349 + 3,2,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
+  ConstructArrayElements(arg0->padding_10349 + 3,2,0x170,ConstructSpriteB,DestructWidget_02012898);
   ConstructMenuControlBaseB((struct Data_ConstructMenuControlBaseB_arg0 *)&arg0->field_1062c);
-  ConstructArrayElements(arg0->padding_10701 + 3,2,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
+  ConstructArrayElements(arg0->padding_10701 + 3,2,0x170,ConstructSpriteB,DestructWidget_02012898);
   ConstructMenuControlBaseB((struct Data_ConstructMenuControlBaseB_arg0 *)&arg0->field_109e4);
-  ConstructArrayElements(arg0->padding_10ab9 + 3,4,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
+  ConstructArrayElements(arg0->padding_10ab9 + 3,4,0x170,ConstructSpriteB,DestructWidget_02012898);
   ConstructMenuControlBaseB((struct Data_ConstructMenuControlBaseB_arg0 *)&arg0->field_1107c);
-  ConstructArrayElements(arg0->padding_11151 + 3,0x10,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
+  ConstructArrayElements(arg0->padding_11151 + 3,0x10,0x170,ConstructSpriteB,DestructWidget_02012898);
   ConstructCaseBase((struct Data_InitSceneControlBase_arg0 *)&arg0->field_12854);
-  ConstructArrayElements(arg0->padding_12b10,0x26,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
+  ConstructArrayElements(arg0->padding_12b10,0x26,0x170,ConstructSpriteB,DestructWidget_02012898);
   ConstructMenuControlBaseB((struct Data_ConstructMenuControlBaseB_arg0 *)&arg0->field_161b0);
-  ConstructArrayElements(arg0->padding_16285 + 3,10,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
+  ConstructArrayElements(arg0->padding_16285 + 3,10,0x170,ConstructSpriteB,DestructWidget_02012898);
   ConstructStagePlate((struct Data_func_ov002_021dee1c_arg0 *)&arg0->field_170e8);
-  ConstructArrayElements(arg0->padding_173d6 + 2,3,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
+  ConstructArrayElements(arg0->padding_173d6 + 2,3,0x170,ConstructSpriteB,DestructWidget_02012898);
   ConstructMenuControlBaseB((struct Data_ConstructMenuControlBaseB_arg0 *)&arg0->field_17828);
-  ConstructArrayElements(arg0->padding_178fd + 3,2,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
+  ConstructArrayElements(arg0->padding_178fd + 3,2,0x170,ConstructSpriteB,DestructWidget_02012898);
   ConstructMenuControlBaseB((struct Data_ConstructMenuControlBaseB_arg0 *)&arg0->field_17be0);
-  ConstructArrayElements(arg0->padding_17cb5 + 3,2,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
-  ConstructWidget_0200dcd0((struct Data_ConstructWidget_0200dcd0_arg0 *)&arg0->field_17f98);
-  ConstructWidget_0200dcd0((struct Data_ConstructWidget_0200dcd0_arg0 *)&arg0->field_18060);
+  ConstructArrayElements(arg0->padding_17cb5 + 3,2,0x170,ConstructSpriteB,DestructWidget_02012898);
+  ConstructDisplayObjectB((struct Data_ConstructWidget_0200dcd0_arg0 *)&arg0->field_17f98);
+  ConstructDisplayObjectB((struct Data_ConstructWidget_0200dcd0_arg0 *)&arg0->field_18060);
   ConstructShelf((struct Data_ConstructMenuSceneControls_arg0 *)&arg0->field_18128);
   ConstructPromptSprite((struct Data_ConstructPromptSprite_arg0 *)&arg0->field_21b0c);
   ConstructMask((struct Data_ConstructSceneTextWidget_arg0 *)&arg0->field_21c9c);
-  ConstructListControl((struct Data_ConstructListControl_arg0 *)&arg0->field_2208c);
+  ConstructDisplayFade((struct Data_ConstructListControl_arg0 *)&arg0->field_2208c);
   target_02011758_a1((struct Data_ConstructWidgetList_02011758_arg0 *)&arg0->field_22168);
   ConstructEventProc((struct Data_InitPromptSprite_arg0 *)&arg0->field_222d8);
   ConstructKeyboard((struct Data_ConstructSceneMenuControls_arg0 *)&arg0->field_225e4);

@@ -1,76 +1,73 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define HandleChannelPacketCommand main_0201c1dc_usa_ghidra_stack
-#define SetChannelSlotEntry target_0201ae58
+#define HandleMpRecord main_0201c1dc_usa_ghidra_stack
+#define SetMpPeer target_0201ae58
 #define AddChannelEntry target_0201afa8
 #define MarkChannelEntry target_0201b050
 #define QueueChannelCommandRecord target_0201be58
-#define RemoveMatchingChannelRecords target_0201c0ac
-#define UpdateChannelEntryValue target_0201c788
-#define UpdateChannelEntryMask target_0201c8e8
-#define DispatchChannelEntry target_0201ce94
-#define MarkChannelRequestDone target_0201cf28
-#define MarkChannelRequestBit target_0201cf74
+#define CancelWindowRecords target_0201c0ac
+#define HandleResendRecord target_0201c788
+#define HandleWindowDoneRecord target_0201c8e8
+#define HandleWindowReplyRecord target_0201ce94
+#define HandleClaimRecord target_0201cf28
+#define HandleRejectRecord target_0201cf74
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/multiplayer.h"
 
 typedef unsigned int uint;
-typedef unsigned char byte;
-typedef unsigned char uchar;
-typedef unsigned short ushort;
-typedef int bool;
-typedef unsigned char undefined;
-extern void SetChannelSlotEntry();
+extern void SetMpPeer();
 extern void AddChannelEntry();
 extern void MarkChannelEntry();
 extern void QueueChannelCommandRecord();
-extern void RemoveMatchingChannelRecords();
-extern void UpdateChannelEntryValue();
-extern void UpdateChannelEntryMask();
-extern void DispatchChannelEntry();
-extern void MarkChannelRequestDone();
-extern void MarkChannelRequestBit();
+extern void CancelWindowRecords();
+extern void HandleResendRecord();
+extern void HandleWindowDoneRecord();
+extern void HandleWindowReplyRecord();
+extern void HandleClaimRecord();
+extern void HandleRejectRecord();
 
-void HandleChannelPacketCommand(undefined *arg0,undefined *arg1,uchar arg2)
+/* Acts on a record received from `aid` (decoded by the record receivers).
+ * The callees are declared without prototypes, as in the matched source,
+ * so each argument is passed with the width written here. */
+void HandleMpRecord(MpSRMgr *manager, MpRecord *record, unsigned char aid)
 
 {
-  switch(*arg1) {
-  case 0:
+  switch(record->kind) {
+  case MP_RECORD_NONE:
     break;
-  case 1:
-    if (arg0[0x1514] == arg1[4]) {
-      arg0[0x1514] = arg0[0x1514] + '\x01';
+  case MP_RECORD_1:
+    if (manager->field1514 == record->u.bytes[0]) {
+      manager->field1514 = manager->field1514 + 1;
     }
     break;
-  case 2:
-    arg0[0x151a] = 1;
+  case MP_RECORD_2:
+    manager->field151A = 1;
     break;
-  case 3:
-    SetChannelSlotEntry(arg0,(uint)(byte)arg1[4],arg1[5],*(ushort *)(arg1 + 6),0);
+  case MP_RECORD_PEER_STATE:
+    SetMpPeer(manager,(uint)record->u.peer.aid,(unsigned char)record->u.peer.state,record->u.peer.value,0);
     break;
-  case 4:
-    AddChannelEntry(arg0,arg2,arg1[8],*(int *)(arg1 + 4));
+  case MP_RECORD_OPEN:
+    AddChannelEntry(manager,aid,record->u.port.port,MP_RECORD_TAG(record));
     break;
-  case 5:
-    MarkChannelEntry(arg0,arg2,*(int *)(arg1 + 4));
+  case MP_RECORD_CLOSE:
+    MarkChannelEntry(manager,aid,MP_RECORD_TAG(record));
     break;
-  case 6:
-    MarkChannelRequestDone(arg0,arg2,*(int *)(arg1 + 4));
+  case MP_RECORD_CLAIM:
+    HandleClaimRecord(manager,aid,MP_RECORD_TAG(record));
     break;
-  case 7:
-    MarkChannelRequestBit(arg0,arg2,*(int *)(arg1 + 4));
+  case MP_RECORD_REJECT:
+    HandleRejectRecord(manager,aid,MP_RECORD_TAG(record));
     break;
-  case 8:
-    UpdateChannelEntryValue(arg0,arg2,*(int *)(arg1 + 4),arg1[8],*(int *)(arg1 + 0xc));
+  case MP_RECORD_8:
+    HandleResendRecord(manager,aid,record->u.port.tag,record->u.port.port,record->u.port.packet);
     break;
-  case 9:
-    QueueChannelCommandRecord(arg0,arg2,*(int *)(arg1 + 4),*(int *)(arg1 + 8),(uint)(byte)arg1[0xc]);
-    UpdateChannelEntryMask(arg0,arg2,*(int *)(arg1 + 4),*(int *)(arg1 + 8),(uint)(byte)arg1[0xc]);
+  case MP_RECORD_9:
+    QueueChannelCommandRecord(manager,aid,record->u.window.tag,record->u.window.window,(uint)record->u.window.port);
+    HandleWindowDoneRecord(manager,aid,record->u.window.tag,record->u.window.window,(uint)record->u.window.port);
     break;
-  case 10:
-    RemoveMatchingChannelRecords(arg0,arg2,*(int *)(arg1 + 4),*(int *)(arg1 + 8),(uint)(byte)arg1[0xc]);
-    DispatchChannelEntry(arg0,arg2,*(int *)(arg1 + 4),*(int *)(arg1 + 8),(uint)(byte)arg1[0xc]);
+  case MP_RECORD_10:
+    CancelWindowRecords(manager,aid,record->u.window.tag,record->u.window.window,(uint)record->u.window.port);
+    HandleWindowReplyRecord(manager,aid,record->u.window.tag,record->u.window.window,(uint)record->u.window.port);
   }
   return;
 }
-

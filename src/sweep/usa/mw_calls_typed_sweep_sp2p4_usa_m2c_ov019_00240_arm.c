@@ -3,7 +3,7 @@
 #define ResetEditorStageControls ov019_022011e0_usa_m2c_sweep_sp2p4_byte
 #define DrawEditorRegionPreviewBox ov019_022018bc_usa_m2c_sweep_sp2p4_natural
 #define LoadEditorBufferedTilemap target_021f825c
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define CopyCanvasLayerBuffer target_02012c1c
 #define DrawDashedCanvasRectangle target_02013820
 #define GetSpriteTileOffsetForEngine target_020168f8
@@ -15,7 +15,7 @@ typedef unsigned char u8;
 typedef s32 M2C_UNK;
 #include "wwdiy/microgame_editor.h"
 
- SetAnimationActive();
+ SetMotionReverse();
  CopyCanvasLayerBuffer();
  DrawDashedCanvasRectangle();
  GetSpriteTileOffsetForEngine();
@@ -28,7 +28,7 @@ typedef s32 M2C_UNK;
  * reloads the buffered tilemap (LoadEditorBufferedTilemap(editor,
  * drawGraphic): with tile graphic 0 when `drawGraphic` is set). */
 void ResetEditorStageControls(MicrogameEditor *editor, M2C_UNK drawGraphic) {
-    SetAnimationActive(&editor->sceneControlC84, 0);
+    SetMotionReverse(&editor->sceneControlC84, 0);
     DISABLE(editor->controls2AC8[3]);
     DISABLE(editor->controls2AC8[9]);
     DISABLE(editor->controls2AC8[11]);

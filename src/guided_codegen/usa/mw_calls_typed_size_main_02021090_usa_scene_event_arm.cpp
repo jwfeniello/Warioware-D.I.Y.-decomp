@@ -1,34 +1,70 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateBackgroundConnectionState main_02021090_usa_scene_event
+#define UpdateTransferWorker main_02021090_usa_scene_event
 #define ProcessFriendsMatch target_0221735c
-#define StartPendingConnectionOp target_02023ab0
-#define UpdatePendingOperation target_02025334
-#define UpdateBackgroundOperation target_02025da4
+#define TransferAssertFailed target_02020b8c
+#define CheckForTransferError target_02023ab0
+#define UpdateNdOperation target_02025334
+#define UpdateRankingOperation target_02025da4
 #define UpdateStateBusyFlag target_020262cc
-#define MemClearWrapper target_02020b8c
-#define CancelPendingConnectionOp target_02023970
+#define ClearTransferError target_02023970
 #define QueueStateTransition target_02023130
 #define RunQueuedStateTransitions target_02023280
 #define IsTransferIdleState target_02022f04
 #define GetLastConnectionState target_0202324c
 /* NAMES END */
-typedef unsigned char u8;struct Receiver {};typedef void (Receiver::*Action)();
-extern "C" void target_02215f40(),ProcessFriendsMatch(),StartPendingConnectionOp(void*),UpdatePendingOperation(void*),UpdateBackgroundOperation(void*),UpdateStateBusyFlag(void*),MemClearWrapper(int),CancelPendingConnectionOp(void*),QueueStateTransition(void*,int),RunQueuedStateTransitions(void*);extern "C" int target_022163ac(),IsTransferIdleState(void*),GetLastConnectionState(void*);
-extern "C" void UpdateBackgroundConnectionState(u8 *self){
- if(self[0xf66])target_02215f40();
- if(self[0xf68])ProcessFriendsMatch();
- StartPendingConnectionOp(self);
- *(int *)(self+4)=0;
- if(self[0xf67]){switch(target_022163ac()){
- case 1:*(int *)(self+4)=1;break;case 2:*(int *)(self+4)=2;break;case 3:*(int *)(self+4)=3;break;default:*(int *)(self+4)=0;}}
- if(*(int *)(self+0xf84)==3 || *(int *)(self+0xf84)==5)return;
- UpdatePendingOperation(self);UpdateBackgroundOperation(self);
- if(*(Action *)(self+0xf78)) (((Receiver *)self)->*(*(Action *)(self+0xf78)))();
- UpdateStateBusyFlag(self);
- if(self[0xf64]){
- if(IsTransferIdleState(self))MemClearWrapper(0x3c8);
- if(self[0xf8e] && *(int *)(self+0xf84))CancelPendingConnectionOp(self);
- else if(GetLastConnectionState(self))QueueStateTransition(self,0);
- }
- if(!self[0xf8e] || !*(int *)(self+0xf84))RunQueuedStateTransitions(self);
+typedef unsigned char u8;
+#include "wwdiy/transfer_worker.h"
+/* The step routine (TransferWorker.levelStep) as a member function pointer. */
+typedef void (TransferWorker::*TransferAction)();
+extern "C" {
+void target_02215f40(), ProcessFriendsMatch(), CheckForTransferError(TransferWorker *),
+    UpdateNdOperation(TransferWorker *), UpdateRankingOperation(TransferWorker *),
+    UpdateStateBusyFlag(TransferWorker *), TransferAssertFailed(int),
+    ClearTransferError(TransferWorker *), QueueStateTransition(TransferWorker *, int),
+    RunQueuedStateTransitions(TransferWorker *);
+int target_022163ac(), IsTransferIdleState(TransferWorker *), GetLastConnectionState(TransferWorker *);
+}
+
+/* One update of the worker. Runs the DWC processing that is active
+ * (ov030 0x02215f40 while the internet connection is started, probably
+ * DWC_ProcessInet; ProcessFriendsMatch while logged in), picks up a new
+ * DWC error, and reads the link level (ov030 0x022163ac, probably
+ * DWC_GetLinkLevel) while connected. Unless a fatal error stopped the
+ * worker, it then runs the pending and background operations and the
+ * current level step. While shutdownRequested is set: an idle worker is a fatal
+ * stop (TransferAssertFailed does not return), a reported error is cleared,
+ * otherwise a queue that ends above level 0 gets a move back to level 0.
+ * Queued level changes run unless an error is being reported. */
+extern "C" void UpdateTransferWorker(TransferWorker *worker) {
+  if (worker->inetStarted)
+    target_02215f40();
+  if (worker->friendsMatchRunning)
+    ProcessFriendsMatch();
+  CheckForTransferError(worker);
+  worker->linkLevel = 0;
+  if (worker->inetConnected) {
+    switch (target_022163ac()) {
+    case 1: worker->linkLevel = 1; break;
+    case 2: worker->linkLevel = 2; break;
+    case 3: worker->linkLevel = 3; break;
+    default: worker->linkLevel = 0;
+    }
+  }
+  if (worker->errorState == TRANSFER_ERROR_FATAL || worker->errorState == TRANSFER_ERROR_LOCAL_FATAL)
+    return;
+  UpdateNdOperation(worker);
+  UpdateRankingOperation(worker);
+  if (*(TransferAction *)&worker->levelStep)
+    (worker->*(*(TransferAction *)&worker->levelStep))();
+  UpdateStateBusyFlag(worker);
+  if (worker->shutdownRequested) {
+    if (IsTransferIdleState(worker))
+      TransferAssertFailed(0x3c8);
+    if (worker->errorReported && worker->errorState)
+      ClearTransferError(worker);
+    else if (GetLastConnectionState(worker))
+      QueueStateTransition(worker, TRANSFER_LEVEL_OFFLINE);
+  }
+  if (!worker->errorReported || !worker->errorState)
+    RunQueuedStateTransitions(worker);
 }

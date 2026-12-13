@@ -15,7 +15,7 @@
 #define IsObjectRuleSlotUsed target_02030a34
 #define IsSceneEnabled target_02039dbc
 #define SeekControlAnimationToEnd target_0200e360
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define SelectFirstEditorTab target_021e8274
 #define RefreshEditorObjectToolbar target_021fd5b0
 #define OpenEditorObjectChoice target_021ffe5c
@@ -37,7 +37,7 @@ u32 SeekControlAnimationToEnd(void *);
 void AdvanceSequenceCounter(EditorStateMachine *, s32);
 void PlaySoundIfEnabled(void *, s32);
 void StopSoundHandle_02005be0(void *, s32);
-void UpdateAnimationTimer(void *);
+void ClearMotion(void *);
 void SetControlVisibility(void *, s32);
 void SetControlPositionAndRefresh(void *, s16, s16);
 void SelectFirstEditorTab(MicrogameEditor *, void *);
@@ -142,5 +142,5 @@ void ResetEditorControlCallbacks(MicrogameEditor *editor, EditorControl *control
     editor->control.flags = (u8) (editor->control.flags & ~CONTROL_BUSY);
     control->onUpdate = gNoCallback;
     control->onFinish = gNoCallback;
-    UpdateAnimationTimer(control->animation);
+    ClearMotion(control->animation);
 }

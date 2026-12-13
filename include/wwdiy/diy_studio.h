@@ -60,12 +60,12 @@ enum StudioOption {
 /* The screen fade control is SceneFade (wwdiy/menu_ui.h). */
 
 /* The speech window drawn around the studio's messages is a MenuMask
- * (wwdiy/menu_ui.h, ConstructSceneTextWidget / DestroySceneObject). */
+ * (wwdiy/menu_ui.h, ConstructMask / DestroySceneObject). */
 #define STUDIO_SPEECH_OPEN 1           /* MASK_OPENING */
 #define STUDIO_SPEECH_CLOSE 2          /* MASK_CLOSING */
 
 /* Bits of the scene base's message window (SceneBase.messageWindow + 0xCC,
- * scene offset 0x24B4), as UpdateSceneControl reads them; the window type
+ * scene offset 0x24B4), as WaitForLessonFirstMessage reads them; the window type
  * belongs to the shared menu code. */
 #define STUDIO_TEXT_STATE_OFFSET 0xCC  /* in SceneBase.messageWindow */
 #define STUDIO_TEXT_MORE 0x08          /* probably more text to come: shows infoSprites[2] */
@@ -133,7 +133,7 @@ typedef struct DiyStudio {
      * (one byte per creation kind) are all zero. */
     unsigned char makingUnlocked;
     unsigned char pad4C65[3];
-    /* 0x4C68 the scene's virtual base (ConstructResourceHandle builds it,
+    /* 0x4C68 the scene's virtual base (ConstructTask builds it,
      * the constructors store its vtable). The code finds it through the
      * offset in vtable[-3] and passes its field +0x1C (STUDIO_VIRTUAL_BASE_TIME,
      * probably the frame time, as in ov020) to the control's slot 3. */

@@ -3,10 +3,10 @@
 #define DestructStaffRoll ov011_021de864_usa_m2c_consensus_sweep_sp2p4_byte
 #define DestructStaffRollDeleting ov011_021dea74_usa_m2c_consensus_sweep_sp2p4_byte
 #define DestroyArray target_020b6020
-#define DestructWidgetList_02012908 target_02012908
+#define DestructDisplayContainer target_02012908
 #define DestructWidget_02012898 target_02012898
 #define DestroySoundHandle target_02005b70
-#define DestructControlWithVirtualCleanup target_02012838
+#define DestructActiveMessage target_02012838
 #define DestructTilemap target_02008c44
 #define DestroyMemberAt20 target_0200cd04
 #define DestructSceneBase target_0203553c
@@ -15,8 +15,8 @@
 /* NAMES END */
 #include "wwdiy/staff_roll.h"
 
-void *DestructControlWithVirtualCleanup(void *);
-void *DestructWidgetList_02012908(void *);
+void *DestructActiveMessage(void *);
+void *DestructDisplayContainer(void *);
 /* The vtables (see the constructor, ConstructRecordListScene). */
 extern int target_021e5bd4;
 extern int target_021e5e98;
@@ -42,28 +42,28 @@ StaffRoll *DestructStaffRoll(StaffRoll *scene) {
     FreeStaffRollResources(scene);
     DestroySoundHandle(scene->sounds[1]);
     DestroySoundHandle(scene->sounds[0]);
-    DestructControlWithVirtualCleanup(&scene->captions[1]);
-    DestructControlWithVirtualCleanup(&scene->captions[0]);
+    DestructActiveMessage(&scene->captions[1]);
+    DestructActiveMessage(&scene->captions[0]);
     DestroySoundHandle(scene->fade.sound);
     DestroyMemberAt20(scene->fade.motion);
     DestroyArray(scene->pauseSprites, STAFF_PAUSE_SPRITES, sizeof(MenuSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->pauseList);
+    DestructDisplayContainer(&scene->pauseList);
     DestroyArray(scene->boardObjects, 8, sizeof(MenuSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->boardObjectList);
+    DestructDisplayContainer(&scene->boardObjectList);
     DestroyArray(scene->stageSprites, STAFF_STAGE_SPRITES, sizeof(MenuSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->stageList);
+    DestructDisplayContainer(&scene->stageList);
     DestroyArray(scene->digits, STAFF_DIGITS, sizeof(MenuSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->digitList);
+    DestructDisplayContainer(&scene->digitList);
     DestroyArray(scene->trailSprites, STAFF_TRAILS, sizeof(MenuSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->trailList);
+    DestructDisplayContainer(&scene->trailList);
     DestroyArray(scene->fallerSprites, STAFF_FALLERS, sizeof(MenuSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->fallerList);
+    DestructDisplayContainer(&scene->fallerList);
     DestroyArray(scene->sparks, STAFF_SPARKS + STAFF_PARTICLES, sizeof(MenuSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->effectList);
+    DestructDisplayContainer(&scene->effectList);
     DestroyArray(scene->targetSprites, STAFF_TARGET_SPRITES, sizeof(MenuSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->targetList);
+    DestructDisplayContainer(&scene->targetList);
     DestroyArray(&scene->pauseButton, 1, sizeof(MenuSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->pauseButtonList);
+    DestructDisplayContainer(&scene->pauseButtonList);
     DestroyArray(scene->boardOn, STAFF_COLORS, TILEMAP_SIZE, DestructTilemap);
     DestroyArray(scene->boardOff, STAFF_COLORS, TILEMAP_SIZE, DestructTilemap);
     DestructSceneBase(scene, &target_021e5bd4);
@@ -78,28 +78,28 @@ StaffRoll *DestructStaffRollDeleting(StaffRoll *scene) {
     FreeStaffRollResources(scene);
     DestroySoundHandle(scene->sounds[1]);
     DestroySoundHandle(scene->sounds[0]);
-    DestructControlWithVirtualCleanup(&scene->captions[1]);
-    DestructControlWithVirtualCleanup(&scene->captions[0]);
+    DestructActiveMessage(&scene->captions[1]);
+    DestructActiveMessage(&scene->captions[0]);
     DestroySoundHandle(scene->fade.sound);
     DestroyMemberAt20(scene->fade.motion);
     DestroyArray(scene->pauseSprites, STAFF_PAUSE_SPRITES, sizeof(MenuSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->pauseList);
+    DestructDisplayContainer(&scene->pauseList);
     DestroyArray(scene->boardObjects, 8, sizeof(MenuSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->boardObjectList);
+    DestructDisplayContainer(&scene->boardObjectList);
     DestroyArray(scene->stageSprites, STAFF_STAGE_SPRITES, sizeof(MenuSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->stageList);
+    DestructDisplayContainer(&scene->stageList);
     DestroyArray(scene->digits, STAFF_DIGITS, sizeof(MenuSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->digitList);
+    DestructDisplayContainer(&scene->digitList);
     DestroyArray(scene->trailSprites, STAFF_TRAILS, sizeof(MenuSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->trailList);
+    DestructDisplayContainer(&scene->trailList);
     DestroyArray(scene->fallerSprites, STAFF_FALLERS, sizeof(MenuSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->fallerList);
+    DestructDisplayContainer(&scene->fallerList);
     DestroyArray(scene->sparks, STAFF_SPARKS + STAFF_PARTICLES, sizeof(MenuSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->effectList);
+    DestructDisplayContainer(&scene->effectList);
     DestroyArray(scene->targetSprites, STAFF_TARGET_SPRITES, sizeof(MenuSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->targetList);
+    DestructDisplayContainer(&scene->targetList);
     DestroyArray(&scene->pauseButton, 1, sizeof(MenuSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->pauseButtonList);
+    DestructDisplayContainer(&scene->pauseButtonList);
     DestroyArray(scene->boardOn, STAFF_COLORS, TILEMAP_SIZE, DestructTilemap);
     DestroyArray(scene->boardOff, STAFF_COLORS, TILEMAP_SIZE, DestructTilemap);
     DestructSceneBase(scene, &target_021e5bd4);

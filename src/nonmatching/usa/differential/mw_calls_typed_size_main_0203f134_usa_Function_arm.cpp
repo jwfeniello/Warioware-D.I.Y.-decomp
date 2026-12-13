@@ -8,18 +8,18 @@
 #define gSaveWorkBuffer target_021a5d24
 #define gNoCallback target_020bfc00
 #define IsValidArchiveHeader target_0202da58
-#define StartWidgetMotionDefault target_0200d75c
+#define PushShownMotionKeyframe target_0200d75c
 #define SetShelfMediaLook target_0203d36c
 #define SetSpriteAnimationIndex target_0200aa2c
 #define LoadCharacterDataFile target_0200897c
 #define GetSaveRecordTableEntry target_0202a41c
 #define FindRecordSlotIndex target_0202daa4
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define LoadValidatedArchiveRecord target_0202bd54
 #define LoadTwoResources target_0200136c
 #define AllocWithFlags target_02002730
 #define MemCopy32 target_020955c4
-#define ResetWidgetListFlags target_02009e34
+#define InitSpriteImage target_02009e34
 #define ApplyIndexedResourceFrame target_0200a9fc
 #define GetSpriteTileNumber target_0200aa84
 #define DoNothing_02009ec8 target_02009ec8
@@ -28,7 +28,7 @@
 #define Alloc target_02002840
 #define GetShelfSlotY target_02040340
 #define GetShelfSlotX target_020402fc
-#define SetWidgetPosition target_0200e560
+#define SetMotionOffset target_0200e560
 #define IsCreationFromThisSave target_0202878c
 #define OperatorDelete_02002878 target_02002878
 #define ClearGameSlotTables target_02028b90
@@ -56,7 +56,7 @@ typedef unsigned long long u64;
 extern "C" void LoadTwoResources(void *);
 extern "C" s32 AllocWithFlags(s32, s32);
 extern "C" void MemCopy32(void *, s32, s32);
-extern "C" void ResetWidgetListFlags(void *);
+extern "C" void InitSpriteImage(void *);
 extern "C" void ApplyIndexedResourceFrame(void *);
 extern "C" void SetSpriteAnimationIndex(void *, s32);
 extern "C" s32 GetSpriteTileNumber(void *, s32, s32);
@@ -69,14 +69,14 @@ extern "C" s32 FindRecordSlotIndex(void *, void *);
 extern "C" u64 _s32_div_f(s32, s32);
 extern "C" void MoveControlToControl(void *, void *);
 extern "C" void SetControlVisibility(void *, s32);
-extern "C" void UpdateAnimationTimer(void *);
-extern "C" void StartWidgetMotionDefault(void *, s32, s32, s32, s32, s32);
+extern "C" void ClearMotion(void *);
+extern "C" void PushShownMotionKeyframe(void *, s32, s32, s32, s32, s32);
 extern "C" void SetControlPositionAndRefresh(void *, s32, s32);
 extern "C" u8 *Alloc(s32);
 extern "C" s32 LoadValidatedArchiveRecord(void *, void *, u32, s32, s32, s32);
 extern "C" s16 GetShelfSlotY(void *, s32, s32);
 extern "C" s16 GetShelfSlotX(void *, s32, s32);
-extern "C" void SetWidgetPosition(void *, s32, s32);
+extern "C" void SetMotionOffset(void *, s32, s32);
 extern "C" s32 IsCreationFromThisSave(s32, void *, s32);
 extern "C" void SetShelfMediaLook(void *, void *, u32);
 extern "C" void OperatorDelete_02002878(void *);
@@ -121,7 +121,7 @@ extern "C" void SetUpShelf(u8 *self, s32 mode, s32 sel, s32 page, s32 bg, u8 fla
     F(self, u8, 0x99A0) = flagC;
     if (F(self, s32, 0x9988) == 1) {
         s32 y;
-        ResetWidgetListFlags(buf);
+        InitSpriteImage(buf);
         F(buf, s32, 0x18) = F(self, s32, 0xD8);
         F(buf, s32, 0x1C) = F(self, s32, 0xDC);
         if (F(buf, s32, 0x1C) != 0) {
@@ -193,10 +193,10 @@ extern "C" void SetUpShelf(u8 *self, s32 mode, s32 sel, s32 page, s32 bg, u8 fla
     SetControlVisibility(self + 0x9534, F(self, u8, 0x999E));
     F(self, s16, 0x9548) = -0x20;
     F(self, s16, 0x954A) = 0x22;
-    UpdateAnimationTimer(self + 0x9558);
-    StartWidgetMotionDefault(self + 0x9558, 0, -1, 0, 0, 1);
-    StartWidgetMotionDefault(self + 0x9558, 0x20, -1, 0, 0, 1);
-    StartWidgetMotionDefault(self + 0x9558, 0x40, -1, 0x40, 0, 1);
+    ClearMotion(self + 0x9558);
+    PushShownMotionKeyframe(self + 0x9558, 0, -1, 0, 0, 1);
+    PushShownMotionKeyframe(self + 0x9558, 0x20, -1, 0, 0, 1);
+    PushShownMotionKeyframe(self + 0x9558, 0x40, -1, 0x40, 0, 1);
     F(self, s32, 0x95E8) = F(gShelfHandlers, s32, 0x18);
     F(self, s32, 0x95EC) = F(gShelfHandlers, s32, 0x1C);
     F(self, u8, 0x9560) &= ~2;
@@ -219,8 +219,8 @@ extern "C" void SetUpShelf(u8 *self, s32 mode, s32 sel, s32 page, s32 bg, u8 fla
         s16 b = GetShelfSlotY(self, r, q);
         F(rec, s16, 0xFC) = GetShelfSlotX(self, r, q);
         F(rec, s16, 0xFE) = b;
-        UpdateAnimationTimer(o + 0x24);
-        SetWidgetPosition(o, 0, 0);
+        ClearMotion(o + 0x24);
+        SetMotionOffset(o, 0, 0);
         F(rec, u8, 0x1A4) = (u8)n;
         F(o, u8, 0x20) &= ~0x80;
         F(rec, u8 *, 0xF0) = self + 0x8804;

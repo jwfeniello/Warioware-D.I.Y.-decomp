@@ -17,13 +17,13 @@
 #define SetSaveGroupEntry target_0202a460
 #define WriteSaveRecordWithChecksum target_0202c7a0
 #define DestroySoundHandle target_02005b70
-#define DestructWidgetList_02011b80 target_02011b80
+#define DestructDisplayContainerBase target_02011b80
 #define SwitchSaveCopy target_0202c2e8
 #define FlushAndWriteSaveChecksum target_0202c364
 #define ReleaseKeyboardSprites target_0203b2e8
 #define AdvanceSequenceCounter target_02001c50
 #define OperatorDelete_02002878 target_02002878
-#define AdvanceComponentTimeIfActive target_0200df2c
+#define TickDisplayObject target_0200df2c
 #define ReadSaveBlock target_0202c4e0
 #define FinishPromptSprite target_0203a394
 #define SetUpTutorialBalloon target_020440cc
@@ -41,8 +41,8 @@ typedef s32 M2C_UNK;
  AdvanceSequenceCounter();
  OperatorDelete_02002878();
  DestroySoundHandle();
- AdvanceComponentTimeIfActive();
- DestructWidgetList_02011b80();
+ TickDisplayObject();
+ DestructDisplayContainerBase();
  DestructWidget_02012898();
  SetRecordSlotHalfword();
  SetMenuSlotHalfword();
@@ -75,7 +75,7 @@ void UpdatePreviewPageWidget(void *arg0) {
     u32 temp_r0_3;
     u32 temp_r1;
 
-    AdvanceComponentTimeIfActive();
+    TickDisplayObject();
     if (M2C_FIELD(arg0, u32 *, 0x170) == 0) {
         return;
     }
@@ -275,7 +275,7 @@ M2C_UNK ** DestructMenuWidget(M2C_UNK **arg0) {
     DestroyArray(((void *)arg0) + 0x138, 0x24, 0x28, DestructImageBuffer);
     DestructImageBuffer(((void *)arg0) + 0x110);
     DestructImageBuffer(((void *)arg0) + 0xE8);
-    DestructWidgetList_02011b80(arg0);
+    DestructDisplayContainerBase(arg0);
     return arg0;
 }
 
@@ -297,7 +297,7 @@ M2C_UNK ** DestructMenuWidgetDeleting(M2C_UNK **arg0) {
     DestroyArray(((void *)arg0) + 0x138, 0x24, 0x28, DestructImageBuffer);
     DestructImageBuffer(((void *)arg0) + 0x110);
     DestructImageBuffer(((void *)arg0) + 0xE8);
-    DestructWidgetList_02011b80(arg0);
+    DestructDisplayContainerBase(arg0);
     OperatorDelete_02002878(arg0);
     return arg0;
 }

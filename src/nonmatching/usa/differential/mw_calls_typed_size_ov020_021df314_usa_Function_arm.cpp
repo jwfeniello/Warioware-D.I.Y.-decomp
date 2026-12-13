@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define StartWidgetMotionDefault target_0200d75c
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define PushShownMotionKeyframe target_0200d75c
+#define AddDisplayChild target_02010eb0
 #define gPlayMode target_021a2c38
 #define gPlaySet target_021a2c78
 #define LoadSceneResourceDefault target_02007a58
@@ -9,7 +9,7 @@
 #define LoadCanvasCharFileWithFormat target_01ff8540
 #define LoadScreenTilemap target_02009380
 #define SetSpriteAnimParams target_020118bc
-#define LoadPaletteFile_02007a6c target_02007a6c
+#define LoadPaletteFileToBuffer target_02007a6c
 #define SetSpriteAnimationIndex target_0200aa2c
 #define gRandom target_01ffe200
 #define gPalettes target_021a0a6c
@@ -24,14 +24,15 @@
 #define LoadAndRegisterTextureFile target_0200b360
 #define LoadValidatedArchiveRecordB target_0202bddc
 #define FillTileGrid_02009718 target_02009718
-#define LoadSceneCharResource target_0200aff0
-#define ShowControlWithParams target_02012198
+#define LoadObjCharFile target_0200aff0
+#define StartDisplayFade target_02012198
 #define NNS_G2dFontInitAuto target_02089fc4
+#define gSound target_020ca010
 #define gBgLayers target_021a0ad0
 #define LoadFile target_02001304
 #define LoadCanvasCharFile target_01ff863c
 #define ResetMicrogameRuntime target_01ff9ccc
-#define AllocateWorkBuffers target_02005dc0
+#define AllocSoundHeaps target_02005dc0
 #define LoadSoundDataWhenIdle target_02005fb0
 #define SetupSpriteWithResource target_02007a40
 #define LoadBackgroundDefault target_02007f08
@@ -110,29 +111,29 @@ extern "C" M2C_UNK LoadCanvasCharFileWithFormat(...);
 extern "C" M2C_UNK LoadCanvasCharFile(...);
 extern "C" M2C_UNK ResetMicrogameRuntime(...);
 extern "C" M2C_UNK LoadTwoResources(...);
-extern "C" M2C_UNK AllocateWorkBuffers(...);
+extern "C" M2C_UNK AllocSoundHeaps(...);
 extern "C" M2C_UNK LoadSoundDataWhenIdle(...);
 extern "C" M2C_UNK LoadPaletteResourceAt(...);
 extern "C" M2C_UNK SetupSpriteWithResource(...);
 extern "C" M2C_UNK LoadSceneResourceDefault(...);
-extern "C" M2C_UNK LoadPaletteFile_02007a6c(...);
+extern "C" M2C_UNK LoadPaletteFileToBuffer(...);
 extern "C" M2C_UNK LoadBackgroundDefault(...);
 extern "C" M2C_UNK LoadScreenTilemap(...);
 extern "C" M2C_UNK FillTileGrid_02009718(...);
 extern "C" M2C_UNK ResetBackgroundLayers(...);
 extern "C" M2C_UNK ResetAllBackgroundLayers(...);
 extern "C" M2C_UNK SetSpriteAnimationIndex(...);
-extern "C" M2C_UNK LoadSceneCharResource(...);
-extern "C" M2C_UNK StartWidgetMotionDefault(...);
+extern "C" M2C_UNK LoadObjCharFile(...);
+extern "C" M2C_UNK PushShownMotionKeyframe(...);
 extern "C" M2C_UNK SetControlVisibility(...);
-extern "C" M2C_UNK AttachChildToVector_02010eb0(...);
+extern "C" M2C_UNK AddDisplayChild(...);
 extern "C" M2C_UNK SetSpriteAnimParams(...);
-extern "C" M2C_UNK ShowControlWithParams(...);
+extern "C" M2C_UNK StartDisplayFade(...);
 extern "C" M2C_UNK NNS_G2dFontInitAuto(...);
 extern "C" M2C_UNK StartWidgetSwapMotion(...);
 extern "C" M2C_UNK ResetRecordBuffer_021e4e04(...);
 extern "C" M2C_UNK gRandom;
-extern "C" M2C_UNK target_020ca010;
+extern "C" M2C_UNK gSound;
 extern "C" M2C_UNK gPalettes;
 extern "C" M2C_UNK gBgLayers;
 extern "C" M2C_UNK gSaveManager;
@@ -231,7 +232,7 @@ extern "C" void ov020_021df314_usa_Function(void *arg0) {
 
     ShutdownSceneThread(arg0);
     LoadTwoResources(&target_021e7ddc);
-    LoadSceneCharResource(0x30, &target_021e7de8, 0, 1);
+    LoadObjCharFile(0x30, &target_021e7de8, 0, 1);
     ResetBackgroundLayers(&gBgLayers);
     ResetAllBackgroundLayers(&gBgLayers);
     LoadCanvasCharFileWithFormat(((u8 *)arg0) + 0x2508, &target_021e7dfc, 0, 1);
@@ -283,7 +284,7 @@ extern "C" void ov020_021df314_usa_Function(void *arg0) {
         case 11:
         case 12:
         case 13:
-            LoadPaletteFile_02007a6c(((u8 *)arg0) + 0x25A8, &target_021e7ee4, 0, 0, 0x40);
+            LoadPaletteFileToBuffer(((u8 *)arg0) + 0x25A8, &target_021e7ee4, 0, 0, 0x40);
             break;
         case 0:
         case 1:
@@ -295,22 +296,22 @@ extern "C" void ov020_021df314_usa_Function(void *arg0) {
         case 5:
         case 14:
         case 18:
-            LoadPaletteFile_02007a6c(((u8 *)arg0) + 0x25A8, &target_021e7ee4, 0, 0, 0x40);
+            LoadPaletteFileToBuffer(((u8 *)arg0) + 0x25A8, &target_021e7ee4, 0, 0, 0x40);
             break;
         case 6:
         case 15:
         case 19:
-            LoadPaletteFile_02007a6c(((u8 *)arg0) + 0x25A8, &target_021e7ee4, 0, 0x40, 0x40);
+            LoadPaletteFileToBuffer(((u8 *)arg0) + 0x25A8, &target_021e7ee4, 0, 0x40, 0x40);
             break;
         case 7:
         case 16:
         case 20:
-            LoadPaletteFile_02007a6c(((u8 *)arg0) + 0x25A8, &target_021e7ee4, 0, 0x80, 0x40);
+            LoadPaletteFileToBuffer(((u8 *)arg0) + 0x25A8, &target_021e7ee4, 0, 0x80, 0x40);
             break;
         case 8:
         case 17:
         case 21:
-            LoadPaletteFile_02007a6c(((u8 *)arg0) + 0x25A8, &target_021e7ee4, 0, 0x80, 0x40);
+            LoadPaletteFileToBuffer(((u8 *)arg0) + 0x25A8, &target_021e7ee4, 0, 0x80, 0x40);
             break;
         }
         break;
@@ -408,7 +409,7 @@ extern "C" void ov020_021df314_usa_Function(void *arg0) {
     LoadTwoResources(&target_021e7ddc);
     LoadBackgroundDefault(&gPalettes, 0x38, &target_021e7fec, 0);
     LoadTwoResources(&target_021e7ffc);
-    LoadSceneCharResource(0x30, &target_021e8008, 0x18000, 1);
+    LoadObjCharFile(0x30, &target_021e8008, 0x18000, 1);
     if (gPlayMode != 7) {
         M2C_FIELD(arg0, s32 *, 0x24F8) = LoadAndRegisterPaletteFile(((u8 *)arg0) + 0x2500, &target_021e801c, 0);
         M2C_FIELD(arg0, s32 *, 0x24FC) = LoadAndRegisterTextureFile(((u8 *)arg0) + 0x2504, &target_021e8030, 0);
@@ -418,21 +419,21 @@ extern "C" void ov020_021df314_usa_Function(void *arg0) {
         var_r3 = ((u8 *)arg0) + 0x38;
     }
     M2C_FIELD(arg0, void **, 0x275C) = var_r3;
-    AttachChildToVector_02010eb0(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x2704);
-    AttachChildToVector_02010eb0(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x2C2C);
-    AttachChildToVector_02010eb0(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x6684);
-    AttachChildToVector_02010eb0(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x6BAC);
-    AttachChildToVector_02010eb0(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x6C84);
-    AttachChildToVector_02010eb0(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x262C);
+    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x2704);
+    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x2C2C);
+    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x6684);
+    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x6BAC);
+    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x6C84);
+    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x262C);
     if ((gPlayMode != 2) && (gPlayMode != 0xA)) {
 
     } else {
-        AttachChildToVector_02010eb0(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x703C);
+        AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x703C);
     }
     if ((gPlayMode != 6) && (gPlayMode != 0xB)) {
-        AttachChildToVector_02010eb0(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0xD3F4);
+        AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0xD3F4);
     }
-    AttachChildToVector_02010eb0(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0xD564);
+    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0xD564);
     if ((gPlayMode != 2) && (gPlayMode != 0xA)) {
 
     } else {
@@ -499,31 +500,31 @@ extern "C" void ov020_021df314_usa_Function(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x709C) = (s32) M2C_FIELD(&gPlaySteps, s32 *, 0x64);
         switch (gPlayRoundRule) {
         default:
-            StartWidgetMotionDefault(((u8 *)arg0) + 0x7060, 0, -1, 0, 0x180, 1);
-            StartWidgetMotionDefault(((u8 *)arg0) + 0x7060, 0x118, -1, 0, 0x180, 1);
-            StartWidgetMotionDefault(((u8 *)arg0) + 0x7060, 0x12E, -1, 0, 0x90, 1);
-            StartWidgetMotionDefault(((u8 *)arg0) + 0x7138, 0, -1, 0, 0, 0);
-            StartWidgetMotionDefault(((u8 *)arg0) + 0x7138, 0xBE, -1, 0, 0, 1);
-            StartWidgetMotionDefault(((u8 *)arg0) + 0x7138, 0xDC, -1, 0xC8, 0, 0);
-            StartWidgetMotionDefault(((u8 *)arg0) + 0x7138, 0xE6, var_r4, -0xC8, 0, 1);
-            StartWidgetMotionDefault(((u8 *)arg0) + 0x7138, 0x104, -1, 0, 0, 0);
-            StartWidgetMotionDefault(((u8 *)arg0) + 0x76F8, 0, -1, 0xC8, 0, 0);
-            StartWidgetMotionDefault(((u8 *)arg0) + 0x76F8, 0x96, -1, 0xC8, 0, 1);
-            StartWidgetMotionDefault(((u8 *)arg0) + 0x76F8, 0xB4, -1, 0, 0, 1);
-            StartWidgetMotionDefault(((u8 *)arg0) + 0x76F8, 0xBE, -1, 0, 0, 1);
-            StartWidgetMotionDefault(((u8 *)arg0) + 0x76F8, 0xDC, -1, 0xC8, 0, 0);
-            StartWidgetMotionDefault(((u8 *)arg0) + 0x76F8, 0xE6, 0xA, -0xC8, 0, 1);
-            StartWidgetMotionDefault(((u8 *)arg0) + 0x76F8, 0x104, -1, 0, 0, 0);
-            StartWidgetMotionDefault(((u8 *)arg0) + 0x76F8, 0x118, 0, 0, 0, 0);
+            PushShownMotionKeyframe(((u8 *)arg0) + 0x7060, 0, -1, 0, 0x180, 1);
+            PushShownMotionKeyframe(((u8 *)arg0) + 0x7060, 0x118, -1, 0, 0x180, 1);
+            PushShownMotionKeyframe(((u8 *)arg0) + 0x7060, 0x12E, -1, 0, 0x90, 1);
+            PushShownMotionKeyframe(((u8 *)arg0) + 0x7138, 0, -1, 0, 0, 0);
+            PushShownMotionKeyframe(((u8 *)arg0) + 0x7138, 0xBE, -1, 0, 0, 1);
+            PushShownMotionKeyframe(((u8 *)arg0) + 0x7138, 0xDC, -1, 0xC8, 0, 0);
+            PushShownMotionKeyframe(((u8 *)arg0) + 0x7138, 0xE6, var_r4, -0xC8, 0, 1);
+            PushShownMotionKeyframe(((u8 *)arg0) + 0x7138, 0x104, -1, 0, 0, 0);
+            PushShownMotionKeyframe(((u8 *)arg0) + 0x76F8, 0, -1, 0xC8, 0, 0);
+            PushShownMotionKeyframe(((u8 *)arg0) + 0x76F8, 0x96, -1, 0xC8, 0, 1);
+            PushShownMotionKeyframe(((u8 *)arg0) + 0x76F8, 0xB4, -1, 0, 0, 1);
+            PushShownMotionKeyframe(((u8 *)arg0) + 0x76F8, 0xBE, -1, 0, 0, 1);
+            PushShownMotionKeyframe(((u8 *)arg0) + 0x76F8, 0xDC, -1, 0xC8, 0, 0);
+            PushShownMotionKeyframe(((u8 *)arg0) + 0x76F8, 0xE6, 0xA, -0xC8, 0, 1);
+            PushShownMotionKeyframe(((u8 *)arg0) + 0x76F8, 0x104, -1, 0, 0, 0);
+            PushShownMotionKeyframe(((u8 *)arg0) + 0x76F8, 0x118, 0, 0, 0, 0);
             break;
         case 0:
         case 1:
         case 2:
         case 3:
         case 4:
-            StartWidgetMotionDefault(((u8 *)arg0) + 0x7060, 0, -1, 0, 0x180, 1);
-            StartWidgetMotionDefault(((u8 *)arg0) + 0x7060, 0x94, -1, 0, 0x180, 1);
-            StartWidgetMotionDefault(((u8 *)arg0) + 0x7060, 0xB4, -1, 0, 0, 1);
+            PushShownMotionKeyframe(((u8 *)arg0) + 0x7060, 0, -1, 0, 0x180, 1);
+            PushShownMotionKeyframe(((u8 *)arg0) + 0x7060, 0x94, -1, 0, 0x180, 1);
+            PushShownMotionKeyframe(((u8 *)arg0) + 0x7060, 0xB4, -1, 0, 0, 1);
             break;
         }
         SetSpriteAnimParams(((u8 *)arg0) + 0x7284, M2C_FIELD(arg0, s32 *, 0x24F0), M2C_FIELD(arg0, s32 *, 0x24F4), 0);
@@ -531,13 +532,13 @@ extern "C" void ov020_021df314_usa_Function(void *arg0) {
         SetSpriteAnimationIndex(((u8 *)arg0) + 0x734C, var_r4);
         M2C_FIELD(arg0, s16 *, 0x7298) = 0x80;
         M2C_FIELD(arg0, s16 *, 0x729A) = -0x3C;
-        AttachChildToVector_02010eb0(((u8 *)arg0) + 0x703C, ((u8 *)arg0) + 0x7284);
+        AddDisplayChild(((u8 *)arg0) + 0x703C, ((u8 *)arg0) + 0x7284);
         SetSpriteAnimParams(((u8 *)arg0) + 0x7114, M2C_FIELD(arg0, s32 *, 0x24F0), M2C_FIELD(arg0, s32 *, 0x24F4), 0);
         M2C_FIELD(arg0, s16 *, 0x7280) = 0x18;
         SetSpriteAnimationIndex(((u8 *)arg0) + 0x71DC, 1);
         M2C_FIELD(arg0, s16 *, 0x7128) = 0x80;
         M2C_FIELD(arg0, s16 *, 0x712A) = -0xFC;
-        AttachChildToVector_02010eb0(((u8 *)arg0) + 0x703C, ((u8 *)arg0) + 0x7114);
+        AddDisplayChild(((u8 *)arg0) + 0x703C, ((u8 *)arg0) + 0x7114);
         switch (gPlayRoundRule) {
         case 0:
         case 1:
@@ -551,19 +552,19 @@ extern "C" void ov020_021df314_usa_Function(void *arg0) {
             SetSpriteAnimationIndex(((u8 *)arg0) + 0x779C, 9);
             M2C_FIELD(arg0, s16 *, 0x76E8) = 0x80;
             M2C_FIELD(arg0, s16 *, 0x76EA) = -0xEF;
-            AttachChildToVector_02010eb0(((u8 *)arg0) + 0x703C, ((u8 *)arg0) + 0x76D4);
+            AddDisplayChild(((u8 *)arg0) + 0x703C, ((u8 *)arg0) + 0x76D4);
             SetSpriteAnimParams(((u8 *)arg0) + 0x7564, M2C_FIELD(arg0, s32 *, 0x24F0), M2C_FIELD(arg0, s32 *, 0x24F4), 0);
             M2C_FIELD(arg0, s16 *, 0x76D0) = 0x28;
             SetSpriteAnimationIndex(((u8 *)arg0) + 0x762C, 3);
             M2C_FIELD(arg0, s16 *, 0x7578) = 0x80;
             M2C_FIELD(arg0, s16 *, 0x757A) = -0xA;
-            AttachChildToVector_02010eb0(((u8 *)arg0) + 0x703C, ((u8 *)arg0) + 0x7564);
+            AddDisplayChild(((u8 *)arg0) + 0x703C, ((u8 *)arg0) + 0x7564);
             SetSpriteAnimParams(((u8 *)arg0) + 0x73F4, M2C_FIELD(arg0, s32 *, 0x24F0), M2C_FIELD(arg0, s32 *, 0x24F4), 0);
             M2C_FIELD(arg0, s16 *, 0x7560) = 0x18;
             SetSpriteAnimationIndex(((u8 *)arg0) + 0x74BC, 3);
             M2C_FIELD(arg0, s16 *, 0x7408) = 0x80;
             M2C_FIELD(arg0, s16 *, 0x740A) = -0xCA;
-            AttachChildToVector_02010eb0(((u8 *)arg0) + 0x703C, ((u8 *)arg0) + 0x73F4);
+            AddDisplayChild(((u8 *)arg0) + 0x703C, ((u8 *)arg0) + 0x73F4);
             break;
         }
         var_r4_2 = 0;
@@ -596,7 +597,7 @@ loop_194:
             }
             M2C_FIELD(temp_r11_2, s16 *, 0x79B0) = (s16) (var_r0 | 8);
             SetControlVisibility(((u8 *)temp_r7) + temp_r8, 0);
-            AttachChildToVector_02010eb0(((u8 *)spC) + 0x7000, ((u8 *)temp_r7) + temp_r8);
+            AddDisplayChild(((u8 *)spC) + 0x7000, ((u8 *)temp_r7) + temp_r8);
             M2C_FIELD(temp_r11_2, s32 *, 0x784C) = 0;
             temp_r0_2 = ((u8 *)arg0) + temp_r8;
             var_r5 += 1;
@@ -738,9 +739,9 @@ loop_270:
     M2C_FIELD(arg0, void **, 0xD5BC) = var_r1_2;
     M2C_FIELD(arg0, u8 *, 0xD585) = (u8) ((M2C_FIELD(arg0, u8 *, 0xD585) & ~1) | 1);
     if (gPlayMode == 1) {
-        ShowControlWithParams(((u8 *)arg0) + 0xD564, 1, 1, 1, 1);
+        StartDisplayFade(((u8 *)arg0) + 0xD564, 1, 1, 1, 1);
     } else {
-        ShowControlWithParams(((u8 *)arg0) + 0xD564, 1, 0x10, 1, 1);
+        StartDisplayFade(((u8 *)arg0) + 0xD564, 1, 0x10, 1, 1);
     }
     ResetRecordBuffer_021e4e04(((u8 *)arg0) + 0x409AC);
     M2C_FIELD(arg0, void **, 0x409AC) = arg0;
@@ -752,8 +753,8 @@ loop_270:
     ((MethodTable43 *)(arg0))->invoke();
     StartPlayOpening(arg0);
     if ((gPlayMode == 2) && (gPlaySet == 1)) {
-        AllocateWorkBuffers(&target_020ca010);
-        LoadSoundDataWhenIdle(&target_020ca010, 1, 0x26);
+        AllocSoundHeaps(&gSound);
+        LoadSoundDataWhenIdle(&gSound, 1, 0x26);
     }
 }
 

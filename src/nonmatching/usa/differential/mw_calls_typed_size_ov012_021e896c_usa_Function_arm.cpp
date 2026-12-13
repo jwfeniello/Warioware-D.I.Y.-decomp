@@ -5,10 +5,10 @@
 #define SetControlVisibility target_0200ea20
 #define GetObjectArtFrameCount target_02031458
 #define SetSpriteAnimationIndex target_0200aa2c
-#define StartWidgetMotion target_0200d78c
+#define PushMotionKeyframe target_0200d78c
 #define gMakerCallbacks target_021ecd00
 #define GetObjectSize target_02030fec
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define GetObjectArtRate target_020310a4
 #define _s32_div_f target_020b3f68
 /* NAMES END */
@@ -23,10 +23,10 @@ extern "C" {
 void SetControlVisibility(...);
 s32 GetObjectArtFrameCount(...);
 s32 GetObjectSize(...);
-void UpdateAnimationTimer(...);
+void ClearMotion(...);
 s32 GetObjectArtRate(...);
 s32 _s32_div_f(...);
-void StartWidgetMotion(...);
+void PushMotionKeyframe(...);
 void SetSpriteAnimationIndex(...);
 
 extern void *gSaveWriteRecord;
@@ -66,11 +66,11 @@ void LayoutMakerAnimationPreviews(void *self, s32 a, s32 b)
 
         e = P(0xed44) + i * 0x170;
         e[0x2c] |= 2;
-        UpdateAnimationTimer(e + 0x24);
+        ClearMotion(e + 0x24);
         *(s32 *)(e + 0x30) = _s32_div_f(0x1000000,
             target_021ea1b4[GetObjectArtRate(gSaveWriteRecord, a, i)]);
-        StartWidgetMotion(e + 0x24, 0, -1, 0, 0, 0, 1);
-        StartWidgetMotion(e + 0x24, 1, -1, 0, 0, 0, 9);
+        PushMotionKeyframe(e + 0x24, 0, -1, 0, 0, 0, 1);
+        PushMotionKeyframe(e + 0x24, 1, -1, 0, 0, 0, 9);
 
         e = P(0xe000) + i * 0x170;
         *(void **)(e + 0xd9c) = self ? P(0x38) : 0;

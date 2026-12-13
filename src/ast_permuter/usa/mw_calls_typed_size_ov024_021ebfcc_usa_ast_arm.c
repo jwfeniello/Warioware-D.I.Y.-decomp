@@ -7,7 +7,7 @@
 #define PlaySoundEffect target_02005ba4
 #define PlaySoundEffectAlt target_02005bb0
 #define SetSpriteAnimationIndex target_0200aa2c
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define SetPlayMusicTempo target_021e41c4
 #define SetTrackTempoAndPitch target_021e42ec
 #define gPlayTempo target_020c0b70
@@ -24,7 +24,7 @@ M2C_UNK PlaySoundIfEnabled();
 M2C_UNK PlaySoundEffect();
 M2C_UNK PlaySoundEffectAlt();
 M2C_UNK SetSpriteAnimationIndex();
-M2C_UNK UpdateAnimationTimer();
+M2C_UNK ClearMotion();
 M2C_UNK SetControlVisibility();
 M2C_UNK SetPlayMusicTempo();
 M2C_UNK SetTrackTempoAndPitch();
@@ -77,7 +77,7 @@ void UpdateSceneActorAnimationSound(void *arg0)
     temp_r9 = (arg0 + 0x43328) + temp_r0;
     *((s16 *) (((u8 *) temp_r1) + 0x4333C)) = 0;
     *((s16 *) (((u8 *) temp_r1) + 0x4333E)) = 0;
-    UpdateAnimationTimer(temp_r9 + 0x24);
+    ClearMotion(temp_r9 + 0x24);
     SetControlVisibility((arg0 + 0x43328) + temp_r0, 0);
     var_r8 += 1;
   }

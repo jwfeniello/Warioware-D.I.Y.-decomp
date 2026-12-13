@@ -13,7 +13,7 @@
 #define CloseControlIfOpen target_0200e4a4
 #define ClearTopScreenTilemap target_02038c68
 #define SetWidgetListVisibility target_020116a4
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define SelectShipLogoColor target_021e3684
 #define SelectShipLogoStyle target_021e37c4
 #define GetMessageString target_0200c3cc
@@ -33,7 +33,7 @@ extern MemberCallbackRecord gShipCallbacks[];
 void LoadTwoResources(u8 *), LoadScreenTilemap(u8 *, int, int, int),
     SetSceneControlsVisibility_021e2e78(u8 *), DrawPromptText(u8 *, u8 *, u8 *),
     SetControlVisibility(u8 *, int), CloseControlIfOpen(u8 *), ClearTopScreenTilemap(u8 *),
-    SetWidgetListVisibility(u8 *, int), SetAnimationActive(u8 *, int),
+    SetWidgetListVisibility(u8 *, int), SetMotionReverse(u8 *, int),
     SelectShipLogoColor(u8 *, int), SelectShipLogoStyle(u8 *, int);
 u8 *GetMessageString(u8 *, int);
 }
@@ -59,7 +59,7 @@ extern "C" void OpenScenePaletteScreen(u8 *s) {
   for (int i = 0; i < 3; i++) {
     int shown = i != 0;
     SetControlVisibility(s + 0x56f0 + i * 0x170, shown);
-    SetAnimationActive(s + 0x56f0 + i * 0x170, shown);
+    SetMotionReverse(s + 0x56f0 + i * 0x170, shown);
   }
   SetControlVisibility(s + 0x2628, 1);
   *(short *)(s + 0x263e) = 0;

@@ -1,49 +1,43 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define MoveWidgetToAbsolutePosition main_0200efac_usa_calls
-#define StartWidgetMotionDefault target_0200d75c
+#define MoveDisplayObjectBy main_0200efac_usa_calls
+#define PushShownMotionKeyframe target_0200d75c
 #define GetAbsoluteX target_0200eed4
 #define GetAbsoluteY target_0200eeec
-#define UpdateAnimationTimer target_0200d814
-#define SetWidgetPosition target_0200e560
+#define ClearMotion target_0200d814
+#define SetMotionOffset target_0200e560
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
+#include "wwdiy/display.h"
+#include "wwdiy/widget.h"
 
-typedef unsigned char uchar;
-typedef unsigned short ushort;
-typedef int bool;
-typedef unsigned char undefined;
-typedef unsigned short undefined2;
-extern s16 GetAbsoluteX();
-extern s16 GetAbsoluteY();
-extern void StartWidgetMotionDefault();
-extern void UpdateAnimationTimer();
-extern void SetWidgetPosition();
+extern short GetAbsoluteX(DisplayObject *object);
+extern short GetAbsoluteY(DisplayObject *object);
+extern void PushShownMotionKeyframe(WidgetMotion *motion, unsigned short time, short animation,
+                                     short x, short y, unsigned char curve);
+extern void ClearMotion(WidgetMotion *motion);
+extern void SetMotionOffset(DisplayObject *object, short x, short y);
 
-void MoveWidgetToAbsolutePosition(undefined *arg0,int arg1,int arg2,ushort arg3,uchar arg4)
-
+/* Moves an object by (dx, dy) over `frames` frames along `curve`: its
+ * position (x, y plus the motion offset) moves into the motion offset,
+ * x and y become 0, and the motion is replaced by keyframes from there to
+ * the new position. */
+void MoveDisplayObjectBy(DisplayObject *object, int dx, int dy, unsigned short frames,
+                                  unsigned char curve)
 {
-  int arg3_00;
-  int arg4_00;
-  short sVar1;
-  short arg1_00;
-  short arg2_00;
-  
-  arg1_00 = GetAbsoluteX(arg0);
-  arg2_00 = GetAbsoluteY(arg0);
-  arg3_00 = (arg1_00 + arg1) * 0x10000 >> 0x10;
-  arg4_00 = (arg2_00 + arg2) * 0x10000 >> 0x10;
-  *(undefined2 *)(arg0 + 0x14) = 0;
-  *(undefined2 *)(arg0 + 0x16) = 0;
-  SetWidgetPosition(arg0,arg1_00,arg2_00);
-  UpdateAnimationTimer(arg0 + 0x24);
-  sVar1 = (short)arg0;
-  StartWidgetMotionDefault(arg0 + 0x24, 0U, -1, (int)arg1_00, (int)arg2_00, (s32) arg4);
-  StartWidgetMotionDefault(arg0 + 0x24, arg3, -1, arg3_00, arg4_00, 0);
-  StartWidgetMotionDefault(arg0 + 0x24, (u16) (arg3 + 1), -1, arg3_00, arg4_00, 0);
-  return;
-}
+  short toX;
+  short toY;
+  short fromX;
+  short fromY;
 
+  fromX = GetAbsoluteX(object);
+  fromY = GetAbsoluteY(object);
+  toX = fromX + dx;
+  toY = fromY + dy;
+  object->x = 0;
+  object->y = 0;
+  SetMotionOffset(object, fromX, fromY);
+  ClearMotion(WIDGET_MOTION(object));
+  PushShownMotionKeyframe(WIDGET_MOTION(object), 0, -1, fromX, fromY, curve);
+  PushShownMotionKeyframe(WIDGET_MOTION(object), frames, -1, toX, toY, MOTION_CURVE_HOLD);
+  PushShownMotionKeyframe(WIDGET_MOTION(object), frames + 1, -1, toX, toY, MOTION_CURVE_HOLD);
+}

@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetUpComicHome ov014_021defd8_usa_Function
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define LoadBgPaletteSlot target_020085c0
 #define AttachSpriteWidgetToVector target_020114b0
 #define gBgLayers target_021a0ad0
@@ -17,25 +17,26 @@
 #define LoadMessageBank target_0200c2e0
 #define SetSpriteAnimParams target_020118bc
 #define gNoCallback target_020bfc00
+#define gSound target_020ca010
 #define gPalettes target_021a0a6c
 #define LoadCanvasCharFileWithFormat target_01ff8540
 #define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
-#define StartScreenFadeOnce target_02005f30
+#define PlayMusicOnce target_02005f30
 #define CheckFileExistsWhenIdle target_0200604c
 #define AllocateTileBuffer target_02008d08
 #define ResetBackgroundLayers target_02009b20
 #define ReloadBackgroundPalettes target_02009b8c
-#define LoadSceneCharResource target_0200aff0
+#define LoadObjCharFile target_0200aff0
 #define LoadAndRegisterPaletteFile target_0200b288
 #define LoadAndRegisterTextureFile target_0200b360
 #define GetMessageString target_0200c3cc
 #define SeekControlAnimationToEnd target_0200e360
-#define SetAnimationCallback target_0200ee5c
+#define PlayMotionWithCallback target_0200ee5c
 #define StartSlideInFromLeft target_0200f3b4
-#define SelectNodeEntry target_02011cc8
-#define SetWidgetHandler target_02011dbc
-#define AttachSpriteWidgetWithCallbacks target_02011ddc
+#define SelectRadioButton target_02011cc8
+#define SetRadioChangeHandler target_02011dbc
+#define AddRadioButtonArray target_02011ddc
 #define InitializeScenePromptControls target_02035678
 #define ResetGlobalMask1E8 target_02038dd0
 #define InitSceneMessageWindow target_02038de4
@@ -70,7 +71,7 @@ s32 LoadCanvasCharFileWithFormat(...);
 s32 LoadTwoResources(...);
 s32 ResetScreenSettings(...);
 s32 ApplyDisplaySettings(...);
-s32 StartScreenFadeOnce(...);
+s32 PlayMusicOnce(...);
 s32 CheckFileExistsWhenIdle(...);
 s32 LoadBackgroundDefault(...);
 s32 LoadBgPaletteSlot(...);
@@ -80,22 +81,22 @@ s32 LoadScreenTilemap(...);
 s32 ResetBackgroundLayers(...);
 s32 ReloadBackgroundPalettes(...);
 s32 SetSpriteAnimationIndex(...);
-s32 LoadSceneCharResource(...);
+s32 LoadObjCharFile(...);
 s32 LoadAndRegisterPaletteFile(...);
 s32 LoadAndRegisterTextureFile(...);
 s32 LoadMessageBank(...);
 s32 GetMessageString(...);
 s32 SeekControlAnimationToEnd(...);
 s32 SetControlVisibility(...);
-s32 SetAnimationCallback(...);
+s32 PlayMotionWithCallback(...);
 s32 StartSlideInFromLeft(...);
-s32 AttachChildToVector_02010eb0(...);
+s32 AddDisplayChild(...);
 s32 AttachSpriteWidgetToVector(...);
 s32 SetSpriteAnimParams(...);
 s32 SetEntryAnimation(...);
-s32 SelectNodeEntry(...);
-s32 SetWidgetHandler(...);
-s32 AttachSpriteWidgetWithCallbacks(...);
+s32 SelectRadioButton(...);
+s32 SetRadioChangeHandler(...);
+s32 AddRadioButtonArray(...);
 s32 InitializeScenePromptControls(...);
 s32 ResetGlobalMask1E8(...);
 s32 InitSceneMessageWindow(...);
@@ -113,7 +114,7 @@ s32 DrawComicPanelThumbnails(...);
 
 extern u8 gNoCallback[];
 extern u8 gScreens[];
-extern u8 target_020ca010[];
+extern u8 gSound[];
 extern u8 gPalettes[];
 extern u8 gBgLayers[];
 extern u8 gSubBg1[];
@@ -191,7 +192,7 @@ extern "C" void SetUpComicHome(u8 *p) {
     LoadCharacterGraphicsFile(0x16, target_021e3980, 0, 1);
     LoadCharacterGraphicsFile(0x24, target_021e3980, 0, 1);
     LoadCharacterGraphicsFile(0x25, target_021e3980, 0, 1);
-    LoadSceneCharResource(0x30, target_021e398c, 0, 1);
+    LoadObjCharFile(0x30, target_021e398c, 0, 1);
     InitCanvasSurface(p + 0x2500, 0x18, 0x10);
     H(0x2514) = 0;
     for (i = 0; i < 4; i++) {
@@ -241,7 +242,7 @@ extern "C" void SetUpComicHome(u8 *p) {
     t = gComicHomeCallbacks;
     StartSlideInFromLeft(p + 0x66c4, 0x48, 8, BASE, *(u32 *)(t + 0x188), *(s32 *)(t + 0x18c) - 0x70);
     SetSpriteAnimationIndex(p + 0x678c, (s16)(gComicGuidePose + 0x4b));
-    AttachSpriteWidgetWithCallbacks(p + 0x262c, p + 0x2714, target_021e27bc, 2, BASE, W(0x24d0), W(0x24d4), 0);
+    AddRadioButtonArray(p + 0x262c, p + 0x2714, target_021e27bc, 2, BASE, W(0x24d0), W(0x24d4), 0);
     AttachSpriteWidgetToVector(p + 0x29fc, p + 0x2ad4, target_021e335c, 4, BASE, W(0x24d0), W(0x24d4), 0);
     W(0x2a54) = (u32)BASE;
     AttachSpriteWidgetToVector(p + 0x3094, p + 0x316c, target_021e2e9c, 2, BASE, W(0x24d0), W(0x24d4), 0);
@@ -257,25 +258,25 @@ extern "C" void SetUpComicHome(u8 *p) {
     AttachSpriteWidgetToVector(p + 0x4eac, p + 0x4f84, target_021e369c, 0xb, BASE, W(0x24d0), W(0x24d4), 0);
     W(0x4f04) = (u32)BASE;
     B(0x5bc0) = 0;
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x262c);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x29fc);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x3094);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x344c);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x3974);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x3d2c);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x4af4);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x4eac);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x65ec);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x5f54);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x6834);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0xc84);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x7318);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x19c);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x6aa0);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0xedc);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x6c10);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x69c4);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x7000);
+    AddDisplayChild(p + 0x38, p + 0x262c);
+    AddDisplayChild(p + 0x38, p + 0x29fc);
+    AddDisplayChild(p + 0x38, p + 0x3094);
+    AddDisplayChild(p + 0x38, p + 0x344c);
+    AddDisplayChild(p + 0x38, p + 0x3974);
+    AddDisplayChild(p + 0x38, p + 0x3d2c);
+    AddDisplayChild(p + 0x38, p + 0x4af4);
+    AddDisplayChild(p + 0x38, p + 0x4eac);
+    AddDisplayChild(p + 0x38, p + 0x65ec);
+    AddDisplayChild(p + 0x38, p + 0x5f54);
+    AddDisplayChild(p + 0x38, p + 0x6834);
+    AddDisplayChild(p + 0x38, p + 0xc84);
+    AddDisplayChild(p + 0x38, p + 0x7318);
+    AddDisplayChild(p + 0x38, p + 0x19c);
+    AddDisplayChild(p + 0x38, p + 0x6aa0);
+    AddDisplayChild(p + 0x38, p + 0xedc);
+    AddDisplayChild(p + 0x38, p + 0x6c10);
+    AddDisplayChild(p + 0x38, p + 0x69c4);
+    AddDisplayChild(p + 0x38, p + 0x7000);
 
     if (CheckScriptSceneReady(p + 0x7000)) {
         InitSceneScriptControls(p);
@@ -312,8 +313,8 @@ extern "C" void SetUpComicHome(u8 *p) {
     SetControlVisibility(p + 0x6834, 0);
     W(0x6a1c) = (u32)BASE;
     B(0x69e5) = (B(0x69e5) & ~1) | 1;
-    SetWidgetHandler(p + 0x262c, BASE, *(u32 *)(t + 0x180), *(s32 *)(t + 0x184) - 0x70);
-    SelectNodeEntry(p + 0x262c, (s16)gComicHomeTab);
+    SetRadioChangeHandler(p + 0x262c, BASE, *(u32 *)(t + 0x180), *(s32 *)(t + 0x184) - 0x70);
+    SelectRadioButton(p + 0x262c, (s16)gComicHomeTab);
     DrawComicTitle(p);
     DrawComicPanelThumbnails(p);
     ChooseComicPanel(p, gComicSelectedPanel);
@@ -321,11 +322,11 @@ extern "C" void SetUpComicHome(u8 *p) {
     if (gEditLock == 3) {
         ((VFunc0)(*(u32 *)(*(u32 *)p + 0x40)))(p);
         ResetGlobalMask1E8(p);
-        SetAnimationCallback(p + 0x66c4, 0, ((u32 *)gNoCallback)[0], ((u32 *)gNoCallback)[1]);
+        PlayMotionWithCallback(p + 0x66c4, 0, ((u32 *)gNoCallback)[0], ((u32 *)gNoCallback)[1]);
         SeekControlAnimationToEnd(p + 0x66c4);
     }
-    CheckFileExistsWhenIdle(target_020ca010, 0x18);
+    CheckFileExistsWhenIdle(gSound, 0x18);
     if (IsSceneEnabled()) {
-        StartScreenFadeOnce(target_020ca010, 0x163);
+        PlayMusicOnce(gSound, 0x163);
     }
 }

@@ -6,7 +6,7 @@
 #define DoNothing_02009ec8 target_02009ec8
 #define SetSpriteAnimationIndex target_0200aa2c
 #define DestroyMemberAt20 target_0200cd04
-#define ConstructWidgetList_02011758 target_02011758
+#define ConstructSpriteB target_02011758
 #define SetSpriteAnimParams target_020118bc
 #define GetSpriteTileNumber target_0200aa84
 /* NAMES END */
@@ -22,7 +22,7 @@ M2C_UNK DestroySoundHandle();
 M2C_UNK DoNothing_02009ec8();
 M2C_UNK SetSpriteAnimationIndex();
 M2C_UNK DestroyMemberAt20();
-M2C_UNK ConstructWidgetList_02011758();
+M2C_UNK ConstructSpriteB();
 M2C_UNK SetSpriteAnimParams();
 s32 GetSpriteTileNumber();
 
@@ -33,7 +33,7 @@ s32 GetSpriteTileNumber();
 void DrawEditorGlyphWithSprite(GraphicsEditor *editor, M2C_UNK vramTarget) {
     GraphicsWidget sprite;
 
-    ConstructWidgetList_02011758(&sprite);
+    ConstructSpriteB(&sprite);
     SetSpriteAnimParams(&sprite, editor->spriteParams[0], editor->spriteParams[1], 0);
     SetSpriteAnimationIndex(sprite.image, 0x47);
     CopyCanvasToVram(&editor->glyphSurface, vramTarget, GetSpriteTileNumber(sprite.image) << 7);

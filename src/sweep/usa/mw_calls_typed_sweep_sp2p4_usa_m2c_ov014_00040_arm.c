@@ -5,7 +5,7 @@
 #define DrawSpriteText_0203779c target_0203779c
 #define HideLockedComicButtons target_021e21d4
 #define gSaveManagerHigh target_021cad24
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define MoveControlToControl target_0200ef78
 #define DrawSpriteText_0203753c target_0203753c
 #define gEditLock target_021a2c24
@@ -19,7 +19,7 @@ typedef unsigned char u8;
 typedef s32 M2C_UNK;
 
 void SetControlVisibility(void *control, s32 visible);
-void SetAnimationActive(void *sprite, s32 active);
+void SetMotionReverse(void *sprite, s32 active);
 void MoveControlToControl(MenuSprite *sprite, MenuSprite *target);
 void DrawSpriteText_0203753c(MenuSprite *sprite, unsigned char *text);
 void DrawSpriteText_0203779c(MenuSprite *sprite, unsigned char *text, unsigned char *font, s32, s32, s32);
@@ -76,7 +76,7 @@ void UpdateComicGuidePose(ComicHome *home) {
         return;
     }
     gComicGuidePose = pose;
-    SetAnimationActive(&home->guide, 0);
+    SetMotionReverse(&home->guide, 0);
 }
 
 /* Shows the buttons for the tab and the chosen panel (proposed

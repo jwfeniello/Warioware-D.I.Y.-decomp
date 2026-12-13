@@ -6,9 +6,9 @@
 #define ConstructArrayElements target_020b5f70
 #define DestroySoundHandle target_02005b70
 #define DestructWidgetParts_0203237c target_0203237c
-#define ConstructMenuWidget target_02012a90
+#define ConstructBitmapData target_02012a90
 #define ConstructDisplaySprite target_020322c4
-#define InitWidgetArray target_0201683c
+#define InitTileLayer target_0201683c
 /* NAMES END */
 #include "wwdiy/microgame_engine.h"
 typedef unsigned int u32;
@@ -19,10 +19,10 @@ extern s32 DestructWidgetParts_0203237c();
 extern u32 target_020c0ea0;  /* the display's vtable */
 extern u32 target_020c0efc;  /* the vtable of its base class */
 extern void * InitSoundHandle();
-extern void * ConstructMenuWidget();
+extern void * ConstructBitmapData();
 extern void * ConstructDisplaySprite();
 extern void ConstructPaletteResource();
-extern void InitWidgetArray();
+extern void InitTileLayer();
 /* (array, count, element size, constructor, destructor) */
 extern void ConstructArrayElements();
 
@@ -49,8 +49,8 @@ MicrogameDisplay *ConstructMicrogameDisplay(MicrogameDisplay *display)
   InitSoundHandle(display->sound10C0);
   InitSoundHandle(display->soundPlayer);
   InitSoundHandle(display->resultPlayer);
-  ConstructMenuWidget(&display->background);
-  InitWidgetArray(display->backgroundLayer);
+  ConstructBitmapData(&display->background);
+  InitTileLayer(display->backgroundLayer);
   display->target = DISPLAY_TARGET_MAIN;
   display->bgPalette = 0;
   display->objPalette = 0;

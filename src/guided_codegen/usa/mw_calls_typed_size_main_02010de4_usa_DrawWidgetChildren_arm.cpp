@@ -2,15 +2,20 @@
 #define DrawWidgetChildren main_02010de4_usa_DrawWidgetChildren
 #define GetVectorElementPtr target_0200ffe0
 /* NAMES END */
-#include "src/guided_codegen/usa/widget_children.h"
+#include "wwdiy/display.h"
 
-extern "C" void DrawWidgetChildren(Collection *owner) {
-  if (!owner->flags.visible || !owner->state.active)
+extern "C" void GetVectorElementPtr(DisplayObject ***end, DisplayChildVector *children);
+
+/* CDisplayObjectContainer's DRAW (vtable slot 8): while visible and
+ * shown, draws every child from the first to the last.
+ * GetVectorElementPtr is the vector's end(). */
+extern "C" void DrawWidgetChildren(DisplayContainer *container) {
+  if (!container->object.flags.visible || !container->object.motionFlags.shown)
     return;
-  Item **it = owner->list;
-  Item **end;
-  while ((GetVectorElementPtr(&end, &owner->list), it != end)) {
-    Item *item = *it++;
-    item->methods[8](item);
+  DisplayObject **it = container->children.data;
+  DisplayObject **end;
+  while ((GetVectorElementPtr(&end, &container->children), it != end)) {
+    DisplayObject *child = *it++;
+    child->methods->draw(child);
   }
 }

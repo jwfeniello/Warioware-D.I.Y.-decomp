@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CommitGraphicsEditorLayer ov017_021e76b4_usa_CommitGraphicsEditorLayer
 #define CopyCanvasLayerBuffer target_02012c1c
-#define GetEntryAt target_0201168c
+#define GetDisplayChild target_0201168c
 #define SetPromptTextFromTable target_02037cb4
 #define FillCanvasRectangle target_02013a84
 #define GetSpriteTileOffsetForEngine target_020168f8
@@ -13,7 +13,7 @@ typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
 
 extern "C" {
-u8 *GetEntryAt(GraphicsButtonGroup *, int);
+u8 *GetDisplayChild(GraphicsButtonGroup *, int);
 void SetPromptTextFromTable(GraphicsEditor *, u8 *, int), CopyCanvasLayerBuffer(GraphicsCanvas *, GraphicsCanvas *),
     FillCanvasRectangle(GraphicsCanvas *, int, int, int, int, int), GetSpriteTileOffsetForEngine(GraphicsTileLayer *),
     PlaySoundEffect(GraphicsSound *, int), ResetEditorIdleTimer(GraphicsEditor *);
@@ -27,7 +27,7 @@ int GetCanvasClearColor(GraphicsEditor *); /* canvas clear colour */
  * engine copy and tile layer. */
 extern "C" void CommitGraphicsEditorLayer(GraphicsEditor *editor) {
   SetPromptTextFromTable(
-      editor, GetEntryAt(&editor->selectionOptionGroup, editor->selectionOptionGroup.selected), 0);
+      editor, GetDisplayChild(&editor->selectionOptionGroup, editor->selectionOptionGroup.selected), 0);
   if (editor->toolStep == 5) {
     editor->canvasChanged = 1;
     for (int i = 0; i < 4; i++)

@@ -2,9 +2,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartGraphicsEditorExit ov017_021f4fec_usa_point_update
 #define StopSoundHandle_02005be0 target_02005be0_a2
+#define gSound target_020ca010
 #define gGraphicsEditTarget target_021a2c94
 #define ResetMenuSoundState target_02005f8c_a2
-#define ShowControlWithParams target_02012198_a5
+#define StartDisplayFade target_02012198_a5
 #define WriteCanvasToEditTarget target_021f51f4_a1
 /* NAMES END */
 typedef unsigned int u32;
@@ -12,12 +13,12 @@ typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
 
-extern u8 target_020ca010[];
+extern u8 gSound[];
 extern s32 gGraphicsEditTarget; /* enum GraphicsEditTarget */
 extern GraphicsCallback target_02202600[]; /* the callback table */
 extern void StopSoundHandle_02005be0(GraphicsSound *, s32);
 extern void ResetMenuSoundState(void *, s32);
-extern void ShowControlWithParams(void *, s32, s32, s32, u8);
+extern void StartDisplayFade(void *, s32, s32, s32, u8);
 extern void WriteCanvasToEditTarget(GraphicsEditor *);
 
 /* Entry 20 of the callback table: SaveSelectionAndExitScene. */
@@ -34,14 +35,14 @@ void StartGraphicsEditorExit(GraphicsEditor *editor)
   StopSoundHandle_02005be0(&editor->strokeSound, 0);
   StopSoundHandle_02005be0(&editor->canvasScrollSound, 0);
   editor->controlFlags = editor->controlFlags | GRAPHICS_SCENE_BUSY;
-  ShowControlWithParams(editor->gridControl, 2, 0x10, 1, 1);
+  StartDisplayFade(editor->gridControl, 2, 0x10, 1, 1);
   {
       GraphicsCallback callback = target_02202600[CALLBACK_EXIT_SCENE];
       callback.thisAdjust -= 0x70;
       editor->gridControlCallback = callback;
   }
   if (gGraphicsEditTarget != GRAPHICS_EDIT_OBJECT) {
-    ResetMenuSoundState(target_020ca010, 0x10);
+    ResetMenuSoundState(gSound, 0x10);
   }
   return;
 }

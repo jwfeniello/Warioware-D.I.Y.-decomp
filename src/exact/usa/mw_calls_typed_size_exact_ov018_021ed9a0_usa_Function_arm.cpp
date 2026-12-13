@@ -2,7 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitSongArrangementScene ov018_021ed9a0_usa_Function
 #define SetControlVisibility target_0200ea20
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define gBgLayers target_021a0ad0
 #define LoadScreenTilemap target_02009380
 #define FillTilemapRange target_02008e20
@@ -19,7 +19,7 @@
 #define SetSceneLayerParams target_02008ddc
 #define LoadTwoResources target_0200136c
 #define LoadCharacterGraphicsFile target_020088e0
-#define LoadSceneCharResource target_0200aff0
+#define LoadObjCharFile target_0200aff0
 #define GetShownSongTempo target_021f78a0
 #define _s32_div_f target_020b3f68
 #define IsSoundOptionFlag3Clear target_021f7a04
@@ -55,12 +55,13 @@
 #define InitSceneSubobjectD4C target_02039934
 #define ResetArrangementPickerCursors target_021f7338
 #define CheckFileExistsWhenIdle target_0200604c
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define gPalettes target_021a0a6c
 #define gMainBg1 target_021a0ae4
 #define gSubBg1 target_021a0b34
 #define gArrangementLayout target_0220b5dc
 #define gArrangementSelectedSlot target_021a2bfc
+#define gSound target_020ca010
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -79,7 +80,7 @@ extern "C" void LoadTwoResources(...);
 extern "C" s32 GetSpriteShapeSizeIndex(...);
 extern "C" void LoadSceneResourceDefault(...);
 extern "C" void LoadCharacterGraphicsFile(...);
-extern "C" void LoadSceneCharResource(...);
+extern "C" void LoadObjCharFile(...);
 extern "C" void ResetBackgroundLayers(...);
 extern "C" void FillTilemapRange(...);
 extern "C" s32 IsArrangementHighlighting(...);
@@ -90,7 +91,7 @@ extern "C" void LoadCanvasCharFileWithFormat(...);
 extern "C" void LoadBgPaletteSlot(...);
 extern "C" void InitWidgets(...);
 extern "C" void AttachSpriteWidgetToVector(...);
-extern "C" s32 AttachChildToVector_02010eb0(...);
+extern "C" s32 AddDisplayChild(...);
 extern "C" s32 CheckScriptSceneReady(...);
 extern "C" void InitSceneScriptControls(...);
 extern "C" void HideControlAndRefresh(...);
@@ -116,7 +117,7 @@ extern "C" void HideElementAtD4C(...);
 extern "C" void InitSceneSubobjectD4C(...);
 extern "C" void ResetArrangementPickerCursors(...);
 extern "C" void CheckFileExistsWhenIdle(...);
-extern "C" void ShowControlWithParams(...);
+extern "C" void StartDisplayFade(...);
 
 /* Graphics state and resource names (file name strings in 0220c2dc and
  * after). */
@@ -173,7 +174,7 @@ extern "C" u8 target_021a2b75;
 extern "C" s32 gArrangementSelectedSlot;    /* selected slot */
 extern "C" s32 gEditLock;    /* edit lock, MUSIC_EDIT_* */
 extern "C" MusicCallback gNoCallback; /* empty callback */
-extern "C" u8 target_020ca010[];
+extern "C" u8 gSound[];
 
 struct Gadget {
     virtual void m0(); virtual void m1(); virtual void m2(); virtual void m3();
@@ -245,8 +246,8 @@ extern "C" void InitSongArrangementScene(ArrangementScene *scene)
     LOAD_PAL(0x28, target_0220c2f4);
     LoadCharacterGraphicsFile(0x14, target_0220c300, 0, 1);
     LoadCharacterGraphicsFile(0x24, target_0220c300, 0, 1);
-    LoadSceneCharResource(0x10, target_0220c30c, 0, 1);
-    LoadSceneCharResource(0x20, target_0220c30c, 0, 1);
+    LoadObjCharFile(0x10, target_0220c30c, 0, 1);
+    LoadObjCharFile(0x20, target_0220c30c, 0, 1);
     ResetBackgroundLayers(gBgLayers);
     SetSceneLayerParams(target_021a0b5c, 3, 0);
     gBgLayers[0x10] = 1;
@@ -322,28 +323,28 @@ extern "C" void InitSongArrangementScene(ArrangementScene *scene)
     LOAD_WIDGETS(volumePickerList, volumePicker, target_0220ae9c, 8);
     LOAD_WIDGETS(panPickerList, panPicker, target_0220b09c, 8);
 
-    AttachChildToVector_02010eb0(&scene->vtable38, &scene->songSettingsList);
-    AttachChildToVector_02010eb0(&scene->vtable38, &scene->usedSlotMenu);
-    AttachChildToVector_02010eb0(&scene->vtable38, &scene->blankSlotMenu);
-    AttachChildToVector_02010eb0(&scene->vtable38, &scene->listC64C);
-    AttachChildToVector_02010eb0(&scene->vtable38, &scene->listCDBC);
-    AttachChildToVector_02010eb0(&scene->vtable38, &scene->timeDigitList);
-    AttachChildToVector_02010eb0(&scene->vtable38, &scene->widgetList);
-    AttachChildToVector_02010eb0(&scene->vtable38, &scene->listCA04);
-    AttachChildToVector_02010eb0(&scene->vtable38, &scene->beatMarkList);
-    AttachChildToVector_02010eb0(&scene->vtable38, &scene->listC124);
-    AttachChildToVector_02010eb0(&scene->vtable38, scene->object0C84);
-    AttachChildToVector_02010eb0(&scene->vtable38, BASE_OBJECT(0x19c));
-    AttachChildToVector_02010eb0(&scene->vtable38, &scene->listA834);
-    AttachChildToVector_02010eb0(&scene->vtable38, &scene->trackPickerList);
-    AttachChildToVector_02010eb0(&scene->vtable38, &scene->volumePickerList);
-    AttachChildToVector_02010eb0(&scene->vtable38, &scene->panPickerList);
-    AttachChildToVector_02010eb0(&scene->vtable38, &scene->picker);
-    AttachChildToVector_02010eb0(&scene->vtable38, &scene->widget1BD60);
-    AttachChildToVector_02010eb0(&scene->vtable38, BASE_OBJECT(0xedc));
-    AttachChildToVector_02010eb0(&scene->vtable38, scene->sceneObject);
-    AttachChildToVector_02010eb0(&scene->vtable38, scene->listControl);
-    AttachChildToVector_02010eb0(&scene->vtable38, scene->textPanel);
+    AddDisplayChild(&scene->vtable38, &scene->songSettingsList);
+    AddDisplayChild(&scene->vtable38, &scene->usedSlotMenu);
+    AddDisplayChild(&scene->vtable38, &scene->blankSlotMenu);
+    AddDisplayChild(&scene->vtable38, &scene->listC64C);
+    AddDisplayChild(&scene->vtable38, &scene->listCDBC);
+    AddDisplayChild(&scene->vtable38, &scene->timeDigitList);
+    AddDisplayChild(&scene->vtable38, &scene->widgetList);
+    AddDisplayChild(&scene->vtable38, &scene->listCA04);
+    AddDisplayChild(&scene->vtable38, &scene->beatMarkList);
+    AddDisplayChild(&scene->vtable38, &scene->listC124);
+    AddDisplayChild(&scene->vtable38, scene->object0C84);
+    AddDisplayChild(&scene->vtable38, BASE_OBJECT(0x19c));
+    AddDisplayChild(&scene->vtable38, &scene->listA834);
+    AddDisplayChild(&scene->vtable38, &scene->trackPickerList);
+    AddDisplayChild(&scene->vtable38, &scene->volumePickerList);
+    AddDisplayChild(&scene->vtable38, &scene->panPickerList);
+    AddDisplayChild(&scene->vtable38, &scene->picker);
+    AddDisplayChild(&scene->vtable38, &scene->widget1BD60);
+    AddDisplayChild(&scene->vtable38, BASE_OBJECT(0xedc));
+    AddDisplayChild(&scene->vtable38, scene->sceneObject);
+    AddDisplayChild(&scene->vtable38, scene->listControl);
+    AddDisplayChild(&scene->vtable38, scene->textPanel);
 
     if (CheckScriptSceneReady(scene->textPanel) != 0) {
         InitSceneScriptControls(scene);
@@ -491,7 +492,7 @@ extern "C" void InitSongArrangementScene(ArrangementScene *scene)
     scene->beatMarkList.flags &= ~0x10;
     scene->timeDigitList.flags &= ~0x10;
     FillTilemapRange(target_021a0b5c, 0);
-    CheckFileExistsWhenIdle(target_020ca010, 0x1d);
-    ShowControlWithParams(scene->listControl, 1, 0x10, 1, 1);
+    CheckFileExistsWhenIdle(gSound, 0x1d);
+    StartDisplayFade(scene->listControl, 1, 0x10, 1, 1);
     ((MusicListControl *)scene->listControl)->callback = gNoCallback;
 }

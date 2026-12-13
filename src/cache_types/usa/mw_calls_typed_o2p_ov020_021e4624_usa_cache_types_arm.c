@@ -1,23 +1,23 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartWidgetSwapMotion ov020_021e4624_usa_cache_types
-#define StartWidgetMotionDefault target_0200d75c_a6
+#define PushShownMotionKeyframe target_0200d75c_a6
 #define SetShelfMediaLook target_0203d36c_a3
 #define PushAnimationKeyframe target_0200d7bc_a8
-#define UpdateAnimationTimer target_0200d814_a1
+#define ClearMotion target_0200d814_a1
 #define SetControlVisibility target_0200ea20_a2
 #define RandomRangeInclusive_01ff80b4 target_01ff80b4_a3
-#define StartWidgetMotion target_0200d78c_a7
+#define PushMotionKeyframe target_0200d78c_a7
 /* NAMES END */
 #include "wwdiy/microgame_play.h"
 
 extern int RandomRangeInclusive_01ff80b4(RandomState *, int, int);
 /* Motion keyframes: (motion, time, -1, x, y, ...). */
-extern void StartWidgetMotionDefault(void *motion, unsigned short time, short, short x, short y, unsigned char);
-extern void StartWidgetMotion(void *motion, unsigned short time, short, short x, short y, unsigned char, unsigned char);
+extern void PushShownMotionKeyframe(void *motion, unsigned short time, short, short x, short y, unsigned char);
+extern void PushMotionKeyframe(void *motion, unsigned short time, short, short x, short y, unsigned char, unsigned char);
 extern void PushAnimationKeyframe(void *motion, unsigned short time, short, short x, short y, unsigned char,
                                   unsigned char, short);
-extern void UpdateAnimationTimer(void *motion);
+extern void ClearMotion(void *motion);
 extern void SetControlVisibility(PlayWidget *, int);
 extern void SetShelfMediaLook(PlayWidget *, unsigned, int);
 
@@ -45,15 +45,15 @@ void StartWidgetSwapMotion(MicrogamePlay *scene, PlayWidget *leaving, PlayWidget
   random = RandomRangeInclusive_01ff80b4(&gRandom, MOTION_X_MIN, MOTION_X_MAX);
   SetShelfMediaLook(leaving, value, 0);
   SetControlVisibility(leaving, 1);
-  UpdateAnimationTimer(leaving->motion);
+  ClearMotion(leaving->motion);
   x = random;
-  StartWidgetMotionDefault(leaving->motion, 0, -1, x, FALL_START_Y, 0);
+  PushShownMotionKeyframe(leaving->motion, 0, -1, x, FALL_START_Y, 0);
   PushAnimationKeyframe(leaving->motion, holdTime, -1, x, FALL_START_Y, 1, 1, 0x21);
   PushAnimationKeyframe(leaving->motion, endTime, -1, x, FALL_END_Y, 0, 0, 0x22);
   SetShelfMediaLook(entering, value, 0);
   SetControlVisibility(entering, 1);
-  UpdateAnimationTimer(entering->motion);
-  StartWidgetMotionDefault(entering->motion, 0, -1, x, ENTER_START_Y, 0);
-  StartWidgetMotionDefault(entering->motion, holdTime, -1, x, ENTER_START_Y, 1);
-  StartWidgetMotion(entering->motion, endTime, -1, x, ENTER_END_Y, 0, 0);
+  ClearMotion(entering->motion);
+  PushShownMotionKeyframe(entering->motion, 0, -1, x, ENTER_START_Y, 0);
+  PushShownMotionKeyframe(entering->motion, holdTime, -1, x, ENTER_START_Y, 1);
+  PushMotionKeyframe(entering->motion, endTime, -1, x, ENTER_END_Y, 0, 0);
 }

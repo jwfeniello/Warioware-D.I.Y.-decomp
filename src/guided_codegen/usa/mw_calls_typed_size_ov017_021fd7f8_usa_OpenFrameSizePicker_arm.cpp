@@ -10,10 +10,10 @@
 #define DrawEditorPromptBackground target_02038ca0
 #define DrawFrameSizePickerTilemap_021fe378 target_021fe378
 #define GetSpriteTileOffsetForEngine target_020168f8
-#define DrawTileGraphicToLayers target_020169b0
+#define MapTileLayerToBg target_020169b0
 #define DrawTiledWindow target_0200910c
 #define MoveControlToControl target_0200ef78
-#define SetModeIfChanged target_020176c4
+#define SetHelpText target_020176c4
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
@@ -28,10 +28,10 @@ unsigned SquarePlusOne16(int);
 u8 *GetMessageString(u8 *, int);
 void SetEntryAnimation(void *, int, int), DrawEditorPromptBackground(GraphicsObjectMenu *, GraphicsSurface *, u8 *),
     DrawFrameSizePickerTilemap_021fe378(GraphicsObjectMenu *), GetSpriteTileOffsetForEngine(GraphicsTileLayer *),
-    DrawTileGraphicToLayers(GraphicsTileLayer *, int, int, int, int, int, int),
+    MapTileLayerToBg(GraphicsTileLayer *, int, int, int, int, int, int),
     DrawTiledWindow(u8 *, int, int, int, int, GraphicsImageC *),
     MoveControlToControl(GraphicsWidget *, void *), SetControlVisibility(void *, int),
-    SetModeIfChanged(u8 *, u8 *);
+    SetHelpText(u8 *, u8 *);
 }
 
 #define GAME_BYTE_3101 0x3101          /* as in wwdiy/microgame.h; meaning unknown */
@@ -60,7 +60,7 @@ extern "C" void OpenObjectSizePicker(GraphicsObjectMenu *menu) {
   DrawFrameSizePickerTilemap_021fe378(menu);
   if (!(*owner)[GAME_BYTE_3101]) {
     GetSpriteTileOffsetForEngine(&menu->backgroundLayer);
-    DrawTileGraphicToLayers(&menu->backgroundLayer, 4, 4, 1, 1, 0, 0);
+    MapTileLayerToBg(&menu->backgroundLayer, 4, 4, 1, 1, 0, 0);
     DrawTiledWindow(target_021a0b20, 3, 3, 26, 18, &menu->tilemaps[5]);
   }
   SetEntryAnimation(&menu->sizePickerWidgets[SIZE_PICKER_CURSOR], 0, menu->objectSize);
@@ -81,5 +81,5 @@ extern "C" void OpenObjectSizePicker(GraphicsObjectMenu *menu) {
   SetControlVisibility(&menu->previewList, 0);
   SetControlVisibility(&menu->listC3B8, 0);
   SetControlVisibility(&menu->sizeIconList, 1);
-  SetModeIfChanged(menu->helpText, GetMessageString(gMessageBank, HELP_SIZE_PICKER));
+  SetHelpText(menu->helpText, GetMessageString(gMessageBank, HELP_SIZE_PICKER));
 }

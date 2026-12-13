@@ -2,8 +2,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressSourceSelectorCancel ov017_021f9fa8_usa_point_update
 #define gNoCallback target_020bfc00
-#define SetAnimationCallback target_0200ee5c
-#define ShowControlWithParams target_02012198
+#define PlayMotionWithCallback target_0200ee5c
+#define StartDisplayFade target_02012198
 #define ActivateButtonAndPlaySound target_02037bd4
 /* NAMES END */
 typedef int s32;
@@ -14,8 +14,8 @@ typedef unsigned char u8;
  * the empty callback. */
 extern GraphicsCallback gNoCallback;
 extern GraphicsCallback target_02205524[];
-void SetAnimationCallback();
-void ShowControlWithParams();
+void PlayMotionWithCallback();
+void StartDisplayFade();
 void ActivateButtonAndPlaySound();
 
 #define CALLBACK_BACK_TO_OBJECT_SCREEN 66 /* ResetObjectFrameEditor */
@@ -28,8 +28,8 @@ void ActivateButtonAndPlaySound();
 void PressSourceSelectorCancel(GraphicsObjectMenu *menu, GraphicsWidget *button) {
     menu->controlFlags |= GRAPHICS_SCENE_BUSY;
     ActivateButtonAndPlaySound(menu, button, 0, 1, 0);
-    SetAnimationCallback(&menu->sourceNameList, 0, gNoCallback);
-    ShowControlWithParams(menu->fadeControl, 2, 16, 1, 1);
+    PlayMotionWithCallback(&menu->sourceNameList, 0, gNoCallback);
+    StartDisplayFade(menu->fadeControl, 2, 16, 1, 1);
     {
         GraphicsCallback callback = target_02205524[CALLBACK_BACK_TO_OBJECT_SCREEN];
         callback.thisAdjust = callback.thisAdjust - 0x70;

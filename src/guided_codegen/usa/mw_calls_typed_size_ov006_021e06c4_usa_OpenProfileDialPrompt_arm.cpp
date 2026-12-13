@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenEraseTimingGame ov006_021e06c4_usa_OpenProfileDialPrompt
-#define StartWidgetMotionDefault target_0200d75c
-#define UpdateAnimationTimer target_0200d814
+#define PushShownMotionKeyframe target_0200d75c
+#define ClearMotion target_0200d814
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define ActivateButtonAndPlaySound target_02037bd4
@@ -21,8 +21,8 @@ void SetPromptLayout(FactoryScene *, int x, int y, int width, int height, int te
                      int textY, int textWidth, int textHeight, void *frame, int message,
                      int firstTile, int, int, int, int openSound, int closeSound),
     ShowPromptPlain(FactoryScene *, SceneList *, SceneCallback),
-    UpdateAnimationTimer(void *motion),
-    StartWidgetMotionDefault(void *motion, int time, int, int x, int y, int);
+    ClearMotion(void *motion),
+    PushShownMotionKeyframe(void *motion, int time, int, int x, int y, int);
 }
 
 /* FACTORY_STEP_OPEN_ERASE_GAME: opens a prompt window that holds eraseList,
@@ -37,7 +37,7 @@ extern "C" void OpenEraseTimingGame(FactoryScene *scene) {
   SceneCallback next = gFactorySteps[FACTORY_STEP_ERASE_RESULT];
   next.adjust -= SCENE_CALLBACK_ADJUST;
   ShowPromptPlain(scene, &scene->eraseList, next);
-  UpdateAnimationTimer(scene->eraseSprites[1].motion);
+  ClearMotion(scene->eraseSprites[1].motion);
   scene->eraseSprites[1].motionX = 0;
   scene->eraseSprites[1].motionY = 0;
   ActivateButtonAndPlaySound(scene, &scene->eraseSprites[2], 0, 0, 0);
@@ -45,11 +45,11 @@ extern "C" void OpenEraseTimingGame(FactoryScene *scene) {
   scene->eraseSprites[2].unknownDE = 0;
   u8 *swing = scene->eraseSprites[2].motion;
   if (swing) {
-    UpdateAnimationTimer(swing);
-    StartWidgetMotionDefault(swing, 0, -1, 0, 0, 1);
-    StartWidgetMotionDefault(swing, 30, -1, FACTORY_ERASE_SWING, 0, 1);
-    StartWidgetMotionDefault(swing, 90, -1, -FACTORY_ERASE_SWING, 0, 1);
-    StartWidgetMotionDefault(swing, 120, -1, 0, 0, 1);
+    ClearMotion(swing);
+    PushShownMotionKeyframe(swing, 0, -1, 0, 0, 1);
+    PushShownMotionKeyframe(swing, 30, -1, FACTORY_ERASE_SWING, 0, 1);
+    PushShownMotionKeyframe(swing, 90, -1, -FACTORY_ERASE_SWING, 0, 1);
+    PushShownMotionKeyframe(swing, 120, -1, 0, 0, 1);
     swing[8] |= 2;                 /* motionFlags: loop */
   }
   scene->eraseSprites[0].flags &= ~SCENE_CONTROL_LOCKED;

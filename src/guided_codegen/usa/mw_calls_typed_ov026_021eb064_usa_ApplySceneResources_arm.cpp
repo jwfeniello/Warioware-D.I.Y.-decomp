@@ -11,7 +11,7 @@
 #define SetSpriteAnimParams target_020118bc
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define PlaySoundEffectAlt target_02005bb0
 /* NAMES END */
 typedef unsigned char u8;
@@ -27,7 +27,7 @@ void LoadSceneResourceDefault(Resource *, u8 *, int),
     LoadPaletteFromBuffer(Resource *, u8 *, int), LoadTwoResources(u8 *),
     LoadSceneTileResources_021ebe70(u8 *), PlaySoundIfEnabled(u8 *, int),
     SetSpriteAnimParams(u8 *, int, int, int), SetSpriteAnimationIndex(u8 *, int),
-    SetControlVisibility(u8 *, int), AttachChildToVector_02010eb0(u8 *, u8 *),
+    SetControlVisibility(u8 *, int), AddDisplayChild(u8 *, u8 *),
     PlaySoundEffectAlt(u8 *, int);
 }
 extern "C" void ApplySceneResources(u8 *state) {

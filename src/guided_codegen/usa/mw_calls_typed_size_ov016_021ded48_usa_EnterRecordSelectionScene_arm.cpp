@@ -14,7 +14,7 @@
 #define LoadShipSettings target_021e0464
 #define SetUpShipScreen target_021df020
 #define EnterShipScreenState target_021e2f24
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define GoToShopForShipping target_021e28bc
 #define NextMicrogameRandomValue target_01ff8024
 #define GetLatestDate target_0202d3c4
@@ -31,7 +31,7 @@ void CallInitializeScenePromptControls(ShipScreen *), RateShippedGame(u8 *),
     GenerateRecordPreviewAndCode(u8 *, int, int, int), InitRecordFromProfile(u8 *, int, int, int),
     InitRecordSelectionEntry(u8 *, int, int, int), LoadShipSettings(ShipScreen *),
     SetUpShipScreen(ShipScreen *), EnterShipScreenState(ShipScreen *, int),
-    ShowControlWithParams(SceneFade *, int, int, int, int), GoToShopForShipping(ShipScreen *, int);
+    StartDisplayFade(SceneFade *, int, int, int, int), GoToShopForShipping(ShipScreen *, int);
 int NextMicrogameRandomValue(u8 *), GetLatestDate();
 }
 
@@ -73,7 +73,7 @@ extern "C" void StartShipScreen(ShipScreen *ship) {
   if (gEditLock != SHIP_EDIT_JOB) {
     SetUpShipScreen(ship);
     EnterShipScreenState(ship, *gShipShowIntro);
-    ShowControlWithParams(&ship->fade, SCENE_FADE_IN, SHIP_FADE_FRAMES, 1, 1);
+    StartDisplayFade(&ship->fade, SCENE_FADE_IN, SHIP_FADE_FRAMES, 1, 1);
     ship->fade.done = gNoCallback;
   } else
     GoToShopForShipping(ship, 0);

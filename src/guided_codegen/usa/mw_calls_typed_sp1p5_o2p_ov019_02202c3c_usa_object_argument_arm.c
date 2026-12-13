@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenWinConditionGroupList ov019_02202c3c_usa_object_argument
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define gPalettes target_021a0a6c
 #define IsEditorRuleSet target_02030ad8
 #define LoadBackgroundDefault target_02007f08
@@ -37,7 +37,7 @@ u32 SeekControlAnimationToEnd(EditorControl *);
 void LoadTwoResources(s32 *);
 void LoadBackgroundDefault(u8 *layer, s32, s32 *file, s32);
 void SetControlVisibility(EditorControl *, s32);
-void SetAnimationActive(EditorControl *, s32);
+void SetMotionReverse(EditorControl *, s32);
 void SetControlPositionAndRefresh(EditorControl *, s16 x, s16 y);
 void DrawWinConditionGroupList(MicrogameEditor *);
 void LoadEditorToolbarTilesBottom(MicrogameEditor *);
@@ -69,21 +69,21 @@ void OpenWinConditionGroupList(MicrogameEditor *editor, s32 reverse) {
     button = &editor->ruleButtons[editor->rule];
     SetControlPositionAndRefresh(&editor->GROUP_CURSOR, button->x, button->y);
     ShowSlidingEditorControl_02203498(editor, &editor->rulePanel, reverse, 1);
-    SetAnimationActive(&editor->TOOLBAR(2), 1);
-    SetAnimationActive(&editor->TOOLBAR(3), IsEditorRuleSet(EDITED_GAME, editor->rule));
-    SetAnimationActive(&editor->TOOLBAR(4), 0);
-    SetAnimationActive(&editor->TOOLBAR(9), 0);
-    SetAnimationActive(&editor->TOOLBAR(11), 0);
-    SetAnimationActive(&editor->TOOLBAR(15), 0);
-    SetAnimationActive(&editor->TOOLBAR(16), 0);
-    SetAnimationActive(&editor->TOOLBAR(17), 0);
-    SetAnimationActive(&editor->TOOLBAR(18), 0);
-    SetAnimationActive(&editor->TOOLBAR(28), 0);
-    SetAnimationActive(&editor->TOOLBAR(29), 0);
+    SetMotionReverse(&editor->TOOLBAR(2), 1);
+    SetMotionReverse(&editor->TOOLBAR(3), IsEditorRuleSet(EDITED_GAME, editor->rule));
+    SetMotionReverse(&editor->TOOLBAR(4), 0);
+    SetMotionReverse(&editor->TOOLBAR(9), 0);
+    SetMotionReverse(&editor->TOOLBAR(11), 0);
+    SetMotionReverse(&editor->TOOLBAR(15), 0);
+    SetMotionReverse(&editor->TOOLBAR(16), 0);
+    SetMotionReverse(&editor->TOOLBAR(17), 0);
+    SetMotionReverse(&editor->TOOLBAR(18), 0);
+    SetMotionReverse(&editor->TOOLBAR(28), 0);
+    SetMotionReverse(&editor->TOOLBAR(29), 0);
     SeekControlAnimationToEnd(&editor->TOOLBAR(15));
-    SetAnimationActive(&editor->TOOLBAR(23), 0);
-    SetAnimationActive(&editor->TOOLBAR(24), 0);
-    SetAnimationActive(&editor->TOOLBAR(25), 0);
+    SetMotionReverse(&editor->TOOLBAR(23), 0);
+    SetMotionReverse(&editor->TOOLBAR(24), 0);
+    SetMotionReverse(&editor->TOOLBAR(25), 0);
     LoadTwoResources(&target_0220f170);
     LoadBackgroundDefault(gPalettes, 0x34, &target_0220f31c, 0);
     LoadBackgroundDefault(gPalettes, 0x18, &target_0220f328, 0);

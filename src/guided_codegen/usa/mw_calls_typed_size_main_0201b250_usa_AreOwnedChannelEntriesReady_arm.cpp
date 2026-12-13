@@ -1,14 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AreOwnedChannelEntriesReady main_0201b250_usa_AreOwnedChannelEntriesReady
 /* NAMES END */
-#include "src/guided_codegen/usa/channel_entries.h"
+#include "wwdiy/multiplayer.h"
 
-extern "C" int
-AreOwnedChannelEntriesReady(ChannelList *s,
-                                              ChannelOwner *owner) {
-  for (unsigned i = 0; i < s->count; ++i) {
-    ChannelEntry *e = &s->entries[i];
-    if (e->owner == owner && !e->ready)
+/* Whether the claim records of every remote port `sender` has claimed
+ * have been sent (all marked ready). */
+extern "C" int AreOwnedChannelEntriesReady(MpSRMgr *manager, MpSendHandle *sender) {
+  for (unsigned i = 0; i < manager->remotePortCount; ++i) {
+    MpRemotePort *entry = &manager->remotePorts[i];
+    if (entry->owner == sender && !entry->ready)
       return 0;
   }
   return 1;

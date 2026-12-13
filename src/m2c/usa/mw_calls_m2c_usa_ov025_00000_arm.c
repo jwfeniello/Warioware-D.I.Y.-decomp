@@ -6,7 +6,7 @@
 #define LoadTileResourceAt target_02008fac
 #define PlaySoundIfEnabled target_02005b84
 #define PlaySoundEffectAlt target_02005bb0
-#define SetWidgetSpritePriority target_0200a90c
+#define UpdateSpriteImageMatrix target_0200a90c
 #define SetControlVisibility target_0200ea20
 #define GetSceneVariantSoundFlag target_021e42cc
 /* NAMES END */
@@ -17,7 +17,7 @@ typedef s32 M2C_UNK;
  PlaySoundIfEnabled();
  PlaySoundEffectAlt();
  LoadTileResourceAt();
- SetWidgetSpritePriority();
+ UpdateSpriteImageMatrix();
  SetControlVisibility();
 extern M2C_UNK target_021a0af8;
 extern M2C_UNK target_021a0b48;
@@ -38,7 +38,7 @@ void LoadSceneTileResourceAndShow(s32 arg0, s32 arg1) {
         return;
     }
     SetControlVisibility(arg0 + 0x438DC, 1);
-    SetWidgetSpritePriority(arg0 + 0x439A4);
+    UpdateSpriteImageMatrix(arg0 + 0x439A4);
 }
 
 void SetHelpMessageByMode_021eb13c(s32 arg0) {

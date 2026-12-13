@@ -1,37 +1,42 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DispatchCollectionItems main_02001750_usa_DispatchCollectionItems
-#define InitializeReverseEnd target_020017e4
-#define InitializeReverseCursor target_02001840
-#define PopVectorBack_02001820 target_02001820
+#define GetVectorReverseBegin target_020017e4
+#define MakeReverseIterator target_02001840
+#define PostIncrementReverseIterator target_02001820
 #define IteratorNotEqual_020017cc target_020017cc
-#define DecrementIterator target_0200180c
+#define DereferenceReverseIterator target_0200180c
 /* NAMES END */
 struct Item;
 typedef void (*Method)(Item *);
 struct Item {
   Method *methods;
 };
-struct Iterator {
-  void *context;
+/* A std::reverse_iterator over a vector of Item pointers: `cursor` caches
+ * base - 1 when it is dereferenced. */
+struct ReverseIterator {
   Item **cursor;
+  Item **base;
 };
 struct Collection {
-  int pad;
-  void *list;
+  int pad0;
+  void *list;                      /* 0x04 a PointerVector of Item (address taken) */
 };
 extern "C" {
-void InitializeReverseEnd(Iterator *, void *), InitializeReverseCursor(Iterator *, void *),
-    PopVectorBack_02001820(Iterator *, Iterator *, int);
-int IteratorNotEqual_020017cc(Iterator *, Iterator *);
-Item **DecrementIterator(Iterator *);
+void GetVectorReverseBegin(ReverseIterator *, void *),       /* rbegin() */
+    MakeReverseIterator(ReverseIterator *, void *),     /* rend() */
+    PostIncrementReverseIterator(ReverseIterator *, ReverseIterator *, int); /* it++ */
+int IteratorNotEqual_020017cc(ReverseIterator *, ReverseIterator *);
+Item **DereferenceReverseIterator(ReverseIterator *);               /* &*it */
 }
 
+/* Calls virtual slot 7 of every item of the owner's list, from the last
+ * to the first. */
 extern "C" void DispatchCollectionItems(Collection *owner) {
-  Iterator it, previous, end;
-  InitializeReverseEnd(&it, &owner->list);
-  while ((InitializeReverseCursor(&end, &owner->list), IteratorNotEqual_020017cc(&it, &end))) {
-    Item *item = *DecrementIterator(&it);
+  ReverseIterator it, previous, end;
+  GetVectorReverseBegin(&it, &owner->list);
+  while ((MakeReverseIterator(&end, &owner->list), IteratorNotEqual_020017cc(&it, &end))) {
+    Item *item = *DereferenceReverseIterator(&it);
     item->methods[7](item);
-    PopVectorBack_02001820(&previous, &it, 0);
+    PostIncrementReverseIterator(&previous, &it, 0);
   }
 }

@@ -2,7 +2,7 @@
 #define AnimateEntryCapacityRefund ov012_021e5d78_usa_AnimateEntryCapacityRefund
 #define gMakerArtItem target_021a2ca8
 #define DrawNumber target_02037970
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define gSaveManagerHigh target_021cad24
 #define gBgLayers target_021a0ad0
 #define GetFreeObjectTileCount target_0203135c
@@ -32,7 +32,7 @@ void PlaySoundEffect(u8 *, int), CopyTilemap(u8 *, int, int, u8 *),
     DrawNumberAlt(u8 *, int, int, int, int, int),
     DrawNumber(u8 *, int, int, int, int, int), ShowArtCapacityDigits(u8 *, int),
     DeleteObjectArt(u8 *, int), target_021e7318(u8 *), RefreshMakerArtButtons(u8 *),
-    LayoutMakerAnimationPreviews(u8 *, int, int), SetAnimationActive(u8 *, int);
+    LayoutMakerAnimationPreviews(u8 *, int, int), SetMotionReverse(u8 *, int);
 }
 
 extern "C" int AnimateEntryCapacityRefund(u8 *scene,
@@ -58,7 +58,7 @@ extern "C" int AnimateEntryCapacityRefund(u8 *scene,
   target_021e7318(scene);
   RefreshMakerArtButtons(scene);
   LayoutMakerAnimationPreviews(scene, gMakerArtItem - 1, 0);
-  SetAnimationActive(scene + 0xcca4, 0);
-  SetAnimationActive(scene + 0xd05c, 0);
+  SetMotionReverse(scene + 0xcca4, 0);
+  SetMotionReverse(scene + 0xd05c, 0);
   return 1;
 }

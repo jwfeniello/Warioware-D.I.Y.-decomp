@@ -19,7 +19,7 @@
 #define GetObjectArtName target_02031018
 #define GetEditorTimelineScale target_02206258
 #define DrawTaggedTextOptionallyCentered target_0200bfd4
-#define ProcessScriptOperandWidth target_0200b9d8
+#define HandleTextColorTag target_0200b9d8
 #define DrawRegionPreviewIcon target_02205fc4
 #define gSaveManagerHigh target_021cad24
 /* NAMES END */
@@ -51,7 +51,7 @@ extern "C" void sprintf(void *buf, const void *fmt, ...);
 extern "C" void CopyTextUntilMarker(void *dst, void *src, s32 mode);
 extern "C" s32 MeasureTextLine(void *font, s32 a, u8 *text, s32 b);
 extern "C" s32 DrawTaggedTextOptionallyCentered(void *a, s32 b, s32 c, s32 d, u8 *text, void *cb, s32 e, s32 f);
-extern "C" void ProcessScriptOperandWidth(void);
+extern "C" void HandleTextColorTag(void);
 extern "C" void DrawRegionPreviewIcon(void *self, s32 a, s32 b, s32 c, s32 d, void *e, s32 f, s32 g);
 extern "C" void ShowDescriptionBalloon(void *self, s32 x, s32 y, s32 kind);
 
@@ -184,7 +184,7 @@ extern "C" s32 ov019_021f3fd4_usa_Function(void *self, s32 enabled, void *data, 
         s32 mode;
 
         ExpandTextMarkers(&args, text);
-        width = DrawTaggedTextOptionallyCentered(dest, x, y, 2, args.text, (void *)ProcessScriptOperandWidth, 0, kind);
+        width = DrawTaggedTextOptionallyCentered(dest, x, y, 2, args.text, (void *)HandleTextColorTag, 0, kind);
         mark = 0;
         cross = 0;
         mode = 0;

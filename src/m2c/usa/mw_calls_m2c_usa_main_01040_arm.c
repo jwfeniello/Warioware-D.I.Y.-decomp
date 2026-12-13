@@ -1,15 +1,15 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define MarkConnectionStateDone main_02023a14_usa_m2c
-#define QueueStateReset main_020234d8_usa_m2c
+#define UpdateErrorReported main_02023a14_usa_m2c
+#define MarkLevelCommit main_020234d8_usa_m2c
 #define ResetStateFlags main_02024468_usa_m2c
-#define GetActiveTransferHandle main_0202364c_usa_m2c
-#define SetPendingConnectionOp main_020239a8_usa_m2c
-#define GetPendingNegatedValue main_02023664_usa_m2c
+#define GetReportedErrorState main_0202364c_usa_m2c
+#define SetTransferErrorState main_020239a8_usa_m2c
+#define GetReportedErrorCode main_02023664_usa_m2c
 #define ValidateAndQueueStateTransition main_02022e68_usa_m2c
 #define QueueStateTransitionIfIdle main_02022ec4_usa_m2c
-#define SetConnectionState main_020239dc_usa_m2c
-#define MemClearWrapper target_02020b8c
+#define SetLocalTransferError main_020239dc_usa_m2c
+#define TransferAssertFailed target_02020b8c
 #define IsTransferIdleState target_02022f04
 #define QueueStateTransition target_02023130
 /* NAMES END */
@@ -19,13 +19,13 @@ typedef unsigned char u8;
 typedef signed char s8;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
- MemClearWrapper();
+ TransferAssertFailed();
  QueueStateTransition();
  target_022171ec();
 s32 IsTransferIdleState();
 s32 target_02215a14();
 
-void MarkConnectionStateDone(u8 *arg0) {
+void UpdateErrorReported(u8 *arg0) {
     s32 var_r2;
     u32 temp_r1;
 
@@ -66,9 +66,9 @@ void MarkConnectionStateDone(u8 *arg0) {
     }
 }
 
-void QueueStateReset(u8 *arg0, s32 arg1, s32 arg2) {
+void MarkLevelCommit(u8 *arg0, s32 arg1, s32 arg2) {
     if (M2C_FIELD(arg0, s32 *, 0xF78) != 0) {
-        MemClearWrapper(0xEE4);
+        TransferAssertFailed(0xEE4);
     }
     if ((arg2 != 3) && (arg2 != M2C_FIELD(arg0, s32 *, 0xF20))) {
         return;
@@ -86,7 +86,7 @@ void ResetStateFlags(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0xF6A) = 0;
 }
 
-s32 GetActiveTransferHandle(void *arg0) {
+s32 GetReportedErrorState(void *arg0) {
     s32 temp_r0;
 
     if (M2C_FIELD(arg0, u8 *, 0xF8E) != 0) {
@@ -98,16 +98,16 @@ s32 GetActiveTransferHandle(void *arg0) {
     return 0;
 }
 
-void SetPendingConnectionOp(u8 *arg0, s32 arg1) {
+void SetTransferErrorState(u8 *arg0, s32 arg1) {
     if (M2C_FIELD(arg0, s32 *, 0xF84) != 0) {
-        MemClearWrapper(0x1110);
+        TransferAssertFailed(0x1110);
     }
     if (M2C_FIELD(arg0, s32 *, 0xF84) == 0) {
         M2C_FIELD(arg0, s32 *, 0xF84) = arg1;
     }
 }
 
-s32 GetPendingNegatedValue(void *arg0) {
+s32 GetReportedErrorCode(void *arg0) {
     if ((M2C_FIELD(arg0, u8 *, 0xF8E) != 0) && (M2C_FIELD(arg0, s32 *, 0xF84) != 0)) {
         return 0 - M2C_FIELD(arg0, s32 *, 0xF94);
     }
@@ -116,10 +116,10 @@ s32 GetPendingNegatedValue(void *arg0) {
 
 void ValidateAndQueueStateTransition(u8 *arg0) {
     if (*arg0 == 0) {
-        MemClearWrapper(0xC61);
+        TransferAssertFailed(0xC61);
     }
     if (IsTransferIdleState(arg0) == 0) {
-        MemClearWrapper(0xC63);
+        TransferAssertFailed(0xC63);
     }
     if (IsTransferIdleState(arg0) == 0) {
         return;
@@ -129,7 +129,7 @@ void ValidateAndQueueStateTransition(u8 *arg0) {
 
 void QueueStateTransitionIfIdle(u8 *arg0) {
     if (*arg0 == 0) {
-        MemClearWrapper(0xC6D);
+        TransferAssertFailed(0xC6D);
     }
     if (IsTransferIdleState(arg0) != 0) {
         return;
@@ -137,9 +137,9 @@ void QueueStateTransitionIfIdle(u8 *arg0) {
     QueueStateTransition(arg0, 0);
 }
 
-void SetConnectionState(u8 *arg0, s32 arg1) {
+void SetLocalTransferError(u8 *arg0, s32 arg1) {
     if ((arg1 != 4) && (arg1 != 5)) {
-        MemClearWrapper(0x1122);
+        TransferAssertFailed(0x1122);
     }
     if (target_02215a14(0) == 0) {
         M2C_FIELD(arg0, s32 *, 0xF88) = arg1;

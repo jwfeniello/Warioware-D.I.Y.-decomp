@@ -1,28 +1,62 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateWidgetFadeMotion main_02011fec_usa_finish_event
+#define UpdateDisplayFade main_02011fec_usa_finish_event
 #define gScreens target_020c94f4
 #define LinearInterpolate target_0200c4b8
 #define ClampInt_0201217c target_0201217c
-#define AdvanceComponentTimeIfActive target_0200df2c
+#define TickDisplayObject target_0200df2c
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
-typedef unsigned char u8;struct Receiver {};typedef void (Receiver::*Callback)(void*);
-extern "C" u8 gScreens[];extern "C" int LinearInterpolate(int,int,int,int,int);extern "C" void AdvanceComponentTimeIfActive(void*),ClampInt_0201217c(int*,int,int),SetControlVisibility(void*,int);
-extern "C" void UpdateWidgetFadeMotion(u8 *self){
- AdvanceComponentTimeIfActive(self);
- if(!*(int *)(self+0xcc))return;
- int level=0;
- switch(*(int *)(self+0xcc)){
- case 1:level=LinearInterpolate(*(int *)(self+0xc),0,*(int *)(self+0xd0)<<12,self[0xd8]?-16:16,0);break;
- case 2:level=LinearInterpolate(*(int *)(self+0xc),0,*(int *)(self+0xd0)<<12,0,self[0xd8]?-16:16);break;
- }
- if(self[0xd8])ClampInt_0201217c(&level,-16,0);else ClampInt_0201217c(&level,0,16);
- switch(*(int *)(self+0xc8)&0x30){
- case 16:*(int *)(gScreens+0xc)=level;break;
- case 32:*(int *)(gScreens+0x134)=level;break;
- case 48:*(int *)(gScreens+0xc)=level;*(int *)(gScreens+0x134)=level;break;
- }
- if(*(int *)(self+0xc)<((*(int *)(self+0xd0)+*(int *)(self+0xd4))<<12))return;
- if(*(int *)(self+0xcc)==1){SetControlVisibility(self,0);}*(int *)(self+0xcc)=0;
- Receiver *receiver=*(Receiver **)(self+0x58);if(receiver && *(Callback *)(self+0xb4)) (receiver->*(*(Callback *)(self+0xb4)))(self);
+#include "wwdiy/display.h"
+struct Receiver {};
+typedef void (Receiver::*Callback)(void *);
+extern "C" int LinearInterpolate(int time, int start, int end, int from, int to);
+extern "C" void TickDisplayObject(DisplayFade *fade, int delta), ClampInt_0201217c(int *value, int min, int max),
+    SetControlVisibility(DisplayFade *fade, int visible);
+
+/* CDisplayObjectFade's TICK (vtable slot 4): advances the timer and, while
+ * a fade runs, sets the master brightness of the chosen screens: from
+ * +-16 to 0 over `duration` frames for DISPLAY_FADE_IN, from 0 to +-16 for
+ * DISPLAY_FADE_OUT (-16 when toBlack). When `hold` more frames have passed
+ * the fade ends: a fade-in hides the object, the mode returns to none and
+ * the `done` callback runs on the receiver. */
+extern "C" void UpdateDisplayFade(DisplayFade *fade, int delta) {
+  TickDisplayObject(fade, delta);
+  if (!fade->mode)
+    return;
+  int level = 0;
+  switch (fade->mode) {
+  case DISPLAY_FADE_IN:
+    level = LinearInterpolate(fade->object.timer, 0, fade->duration << 12,
+                              fade->toBlack ? -DISPLAY_BRIGHTNESS_MAX : DISPLAY_BRIGHTNESS_MAX, 0);
+    break;
+  case DISPLAY_FADE_OUT:
+    level = LinearInterpolate(fade->object.timer, 0, fade->duration << 12, 0,
+                              fade->toBlack ? -DISPLAY_BRIGHTNESS_MAX : DISPLAY_BRIGHTNESS_MAX);
+    break;
+  }
+  if (fade->toBlack)
+    ClampInt_0201217c(&level, -DISPLAY_BRIGHTNESS_MAX, 0);
+  else
+    ClampInt_0201217c(&level, 0, DISPLAY_BRIGHTNESS_MAX);
+  switch (fade->screens & DISPLAY_FADE_BOTH) {
+  case DISPLAY_FADE_MAIN:
+    gScreens[SCREEN_MAIN].busy = level;
+    break;
+  case DISPLAY_FADE_SUB:
+    gScreens[SCREEN_SUB].busy = level;
+    break;
+  case DISPLAY_FADE_BOTH:
+    gScreens[SCREEN_MAIN].busy = level;
+    gScreens[SCREEN_SUB].busy = level;
+    break;
+  }
+  if (fade->object.timer < ((fade->duration + fade->hold) << 12))
+    return;
+  if (fade->mode == DISPLAY_FADE_IN) {
+    SetControlVisibility(fade, 0);
+  }
+  fade->mode = DISPLAY_FADE_NONE;
+  Receiver *receiver = (Receiver *)fade->object.receiver;
+  if (receiver && *(Callback *)&fade->object.done)
+    (receiver->*(*(Callback *)&fade->object.done))(fade);
 }

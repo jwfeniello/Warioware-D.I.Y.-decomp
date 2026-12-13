@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenEditorListPanel ov019_021fde10_usa_menu_arguments
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define gNoCallback target_020bfc00
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
@@ -11,7 +11,7 @@
 #define IsSceneEnabled target_02039dbc
 #define SeekControlAnimationToEnd target_0200e360
 #define PlaySoundIfEnabled target_02005b84
-#define SetAnimationCallback target_0200ee5c
+#define PlayMotionWithCallback target_0200ee5c
 #define MoveControlToControl target_0200ef78
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define LoadEditorPanelTiles_Surface25A0 target_021f697c
@@ -37,8 +37,8 @@ s32 IsSceneEnabled(void);
 s8 *GetMessageString(s32 *bank, s32 id);
 u32 SeekControlAnimationToEnd(EditorControl *);
 void PlaySoundIfEnabled(u8 *sound, s32 id);
-void SetAnimationActive(EditorControl *, s32 active);
-void SetAnimationCallback(EditorPanel *, s32, EditorCallback);
+void SetMotionReverse(EditorControl *, s32 active);
+void PlayMotionWithCallback(EditorPanel *, s32, EditorCallback);
 void MoveControlToControl(EditorControl *, EditorControl *);
 void MoveWidgetToAbsolutePositionAlt(EditorPanel *, s32 x, s32 y, u32, u8);
 void DrawEditorPromptBackground(MicrogameEditor *, u8 *image, s32 text);
@@ -79,7 +79,7 @@ void OpenEditorListPanel(MicrogameEditor *editor, s32 reverse) {
     editor->control.flags |= CONTROL_BUSY;
     offset = GetEditorToolbarOffset(editor);
     MoveWidgetToAbsolutePositionAlt(&editor->objectInfoPanel, 0x100, (s32) offset, 8U, 4);
-    SetAnimationCallback(&editor->objectInfoPanel, 0, gNoCallback);
+    PlayMotionWithCallback(&editor->objectInfoPanel, 0, gNoCallback);
     PositionEditorPanel_0220421c(editor, gNoCallback);
     switch (editor->state.current) {
     case EDITOR_RULE_ITEM:
@@ -89,14 +89,14 @@ void OpenEditorListPanel(MicrogameEditor *editor, s32 reverse) {
         DrawEditorPromptBackground(editor, editor->images[1], (s32) GetMessageString(&gMessageBank, WIN_CONDITIONS_TITLE));
         break;
     }
-    SetAnimationActive(&editor->TOOLBAR(2), 0);
-    SetAnimationActive(&editor->TOOLBAR(3), 0);
-    SetAnimationActive(&editor->TOOLBAR(9), 0);
-    SetAnimationActive(&editor->TOOLBAR(11), 1);
-    SetAnimationActive(&editor->TOOLBAR(15), 0);
-    SetAnimationActive(&editor->TOOLBAR(16), 0);
-    SetAnimationActive(&editor->TOOLBAR(17), 0);
-    SetAnimationActive(&editor->TOOLBAR(18), 0);
+    SetMotionReverse(&editor->TOOLBAR(2), 0);
+    SetMotionReverse(&editor->TOOLBAR(3), 0);
+    SetMotionReverse(&editor->TOOLBAR(9), 0);
+    SetMotionReverse(&editor->TOOLBAR(11), 1);
+    SetMotionReverse(&editor->TOOLBAR(15), 0);
+    SetMotionReverse(&editor->TOOLBAR(16), 0);
+    SetMotionReverse(&editor->TOOLBAR(17), 0);
+    SetMotionReverse(&editor->TOOLBAR(18), 0);
     SeekControlAnimationToEnd(&editor->TOOLBAR(15));
     switch (editor->state.current) {
     case EDITOR_RULE_ITEM:

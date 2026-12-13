@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RefreshEditorObjectToolbar ov019_021fd5b0_usa_RefreshEditorObjectToolbar
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define SetControlVisibility target_0200ea20
 #define CloseControlIfOpen target_0200e4a4
 #define IsEditedGameComplete target_02206b60
@@ -17,7 +17,7 @@
 #define gEditLock target_021a2c24
 #define SetEditorInputMode1 target_022043bc
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
-#define SetAnimationCallback target_0200ee5c
+#define PlayMotionWithCallback target_0200ee5c
 #define GetSpriteTileOffsetForEngine target_020168f8
 #define LoadEditorTabBackground target_021f77f8
 #define InitStageDisplaySprites target_021f8960
@@ -49,10 +49,10 @@ extern int gEditLock;  /* edit permission (EDIT_SESSION_LESSON in a lesson) */
 void SetEditorInputMode1(MicrogameEditor *), RebuildEditorObjectDrawList(MicrogameEditor *),
     ShowObjectInfoPanel(MicrogameEditor *),
     MoveWidgetToAbsolutePositionAlt(EditorPanel *, int x, int y, int, int),
-    SetAnimationCallback(EditorPanel *, int, MemberCallbackRecord),
+    PlayMotionWithCallback(EditorPanel *, int, MemberCallbackRecord),
     PositionEditorPanel_02204278(MicrogameEditor *, MemberCallbackRecord onFinish),
     CloseControlIfOpen(void *), SetControlVisibility(void *, int),
-    SetAnimationActive(void *, int), SetEntryAnimation(EditorControl *, int, int),
+    SetMotionReverse(void *, int), SetEntryAnimation(EditorControl *, int, int),
     GetSpriteTileOffsetForEngine(u8 *tileGraphic),
     LoadEditorTabBackground(MicrogameEditor *, int), InitStageDisplaySprites(MicrogameEditor *),
     UpdateChosenObjectMarker(MicrogameEditor *),
@@ -111,7 +111,7 @@ extern "C" void RefreshEditorObjectToolbar(MicrogameEditor *editor, int reset,
       ShowObjectInfoPanel(editor);
   } else {
     MoveWidgetToAbsolutePositionAlt(&editor->objectInfoPanel, 256, GetEditorToolbarOffset(editor), 8, 4);
-    SetAnimationCallback(&editor->objectInfoPanel, 0, gNoCallback);
+    PlayMotionWithCallback(&editor->objectInfoPanel, 0, gNoCallback);
   }
   if (refresh) {
     PositionEditorPanel_02204278(editor, cursorCallback(CLOSE_SETUP_CALLBACK));
@@ -119,46 +119,46 @@ extern "C" void RefreshEditorObjectToolbar(MicrogameEditor *editor, int reset,
   }
   if (!selected)
     PositionEditorPanel_02204278(editor, gNoCallback);
-  SetAnimationActive(&editor->TOOLBAR(0), !selected);
-  SetAnimationActive(&editor->TOOLBAR(1), !selected);
+  SetMotionReverse(&editor->TOOLBAR(0), !selected);
+  SetMotionReverse(&editor->TOOLBAR(1), !selected);
   SetEntryAnimation(&editor->TOOLBAR(1), IsEditedGameComplete(editor), 0);
   CloseControlIfOpen(&editor->TOOLBAR(2));
-  SetAnimationActive(&editor->TOOLBAR(3), selected && !empty);
-  SetAnimationActive(&editor->TOOLBAR(4), !selected && CountActiveMicrogameObjects(EDITED_GAME) >= 1);
-  SetAnimationActive(&editor->TOOLBAR(5), !selected && CountActiveMicrogameObjects(EDITED_GAME) >= 2);
-  SetAnimationActive(&editor->TOOLBAR(6), selected && !empty &&
+  SetMotionReverse(&editor->TOOLBAR(3), selected && !empty);
+  SetMotionReverse(&editor->TOOLBAR(4), !selected && CountActiveMicrogameObjects(EDITED_GAME) >= 1);
+  SetMotionReverse(&editor->TOOLBAR(5), !selected && CountActiveMicrogameObjects(EDITED_GAME) >= 2);
+  SetMotionReverse(&editor->TOOLBAR(6), selected && !empty &&
                                               !IsObjectRulesLocked(editor, editor->chosenObject));
-  SetAnimationActive(&editor->TOOLBAR(7), selected && !empty &&
+  SetMotionReverse(&editor->TOOLBAR(7), selected && !empty &&
                                               IsObjectRulesLocked(editor, editor->chosenObject));
-  SetAnimationActive(&editor->TOOLBAR(9), 0);
-  SetAnimationActive(&editor->TOOLBAR(11), 0);
-  SetAnimationActive(&editor->TOOLBAR(12), 0);
-  SetAnimationActive(&editor->TOOLBAR(13), selected);
-  SetAnimationActive(&editor->TOOLBAR(15), 0);
-  SetAnimationActive(&editor->TOOLBAR(16), 0);
-  SetAnimationActive(&editor->TOOLBAR(17), 0);
-  SetAnimationActive(&editor->TOOLBAR(18), 0);
-  SetAnimationActive(&editor->TOOLBAR(20), 0);
-  SetAnimationActive(&editor->TOOLBAR(21), 0);
-  SetAnimationActive(&editor->TOOLBAR(22), 0);
-  SetAnimationActive(&editor->TOOLBAR(23), !selected);
-  SetAnimationActive(&editor->TOOLBAR(24), !selected);
-  SetAnimationActive(&editor->TOOLBAR(25), !selected);
+  SetMotionReverse(&editor->TOOLBAR(9), 0);
+  SetMotionReverse(&editor->TOOLBAR(11), 0);
+  SetMotionReverse(&editor->TOOLBAR(12), 0);
+  SetMotionReverse(&editor->TOOLBAR(13), selected);
+  SetMotionReverse(&editor->TOOLBAR(15), 0);
+  SetMotionReverse(&editor->TOOLBAR(16), 0);
+  SetMotionReverse(&editor->TOOLBAR(17), 0);
+  SetMotionReverse(&editor->TOOLBAR(18), 0);
+  SetMotionReverse(&editor->TOOLBAR(20), 0);
+  SetMotionReverse(&editor->TOOLBAR(21), 0);
+  SetMotionReverse(&editor->TOOLBAR(22), 0);
+  SetMotionReverse(&editor->TOOLBAR(23), !selected);
+  SetMotionReverse(&editor->TOOLBAR(24), !selected);
+  SetMotionReverse(&editor->TOOLBAR(25), !selected);
   if (gEditLock == EDIT_SESSION_LESSON && selected) {
-    SetAnimationActive(&editor->TOOLBAR(8),
+    SetMotionReverse(&editor->TOOLBAR(8),
                        selected && empty &&
                            !IsRuleItemLocked(editor, editor->chosenObject, 0, EDITOR_FIRST_ACTION_ITEM));
-    SetAnimationActive(&editor->TOOLBAR(19),
+    SetMotionReverse(&editor->TOOLBAR(19),
                        selected && !empty &&
                            !IsRuleItemLocked(editor, editor->chosenObject, 0, EDITOR_FIRST_ACTION_ITEM));
   } else {
-    SetAnimationActive(&editor->TOOLBAR(8), selected && empty && !IsNewRuleLocked(editor));
-    SetAnimationActive(&editor->TOOLBAR(19), selected && !empty && !IsNewRuleLocked(editor));
+    SetMotionReverse(&editor->TOOLBAR(8), selected && empty && !IsNewRuleLocked(editor));
+    SetMotionReverse(&editor->TOOLBAR(19), selected && !empty && !IsNewRuleLocked(editor));
   }
   CloseControlIfOpen(&editor->TOOLBAR(28));
   CloseControlIfOpen(&editor->TOOLBAR(29));
-  SetAnimationActive(&editor->panel55E8, !selected);
-  SetAnimationActive(&editor->panel63B0, !selected);
+  SetMotionReverse(&editor->panel55E8, !selected);
+  SetMotionReverse(&editor->panel63B0, !selected);
   if (selected && !empty)
     SetEntryAnimation(&editor->TOOLBAR(19), 0,
                       IsMicrogameObjectInUse(EDITED_GAME, editor->chosenObject) ? 2 : 0);

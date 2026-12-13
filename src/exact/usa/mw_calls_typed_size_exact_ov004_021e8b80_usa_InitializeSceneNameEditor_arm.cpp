@@ -15,7 +15,7 @@
 #define SetKeyboardPage target_0203b2b8
 #define ResetKeyboardResult target_0203b330
 #define SetKeyboardText target_0203b350
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define gPalettes target_021a0a6c
 #define gBgLayers target_021a0ad0
 /* NAMES END */
@@ -35,7 +35,7 @@ void PickRandomMessageFromBank55(), LoadTwoResources(u8 *),
     ShowKeyboardRandomButton(Keyboard *, int), SetSpriteAnimationIndex(u8 *, int),
     SetControlVisibility(void *, int), SetKeyboardPage(Keyboard *, int),
     ResetKeyboardResult(Keyboard *), SetKeyboardText(Keyboard *, u8 *),
-    ShowControlWithParams(SceneFade *, int, int, int, int);
+    StartDisplayFade(SceneFade *, int, int, int, int);
 }
 
 /* The scene seen as its control (SceneBase.control at 0x38): the
@@ -87,6 +87,6 @@ extern "C" void OpenBrandKeyboard(CompanyScene *s) {
   ResetKeyboardResult(&s->keyboard);
   SetKeyboardText(&s->keyboard, s->brand);
   s->keyboard.randomText = (void (*)(unsigned char *))PickRandomMessageFromBank55;
-  ShowControlWithParams(&s->fade, SCENE_FADE_IN, COMPANY_FADE_FRAMES, 1, 1);
+  StartDisplayFade(&s->fade, SCENE_FADE_IN, COMPANY_FADE_FRAMES, 1, 1);
   s->fade.done = gNoCallback;
 }

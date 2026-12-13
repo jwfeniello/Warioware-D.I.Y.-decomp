@@ -6,7 +6,7 @@
 #define GetBuiltinGameBPath target_0202d284
 #define MemCopy32 target_020955c4
 #define StartCardReadThread target_02006ec8
-#define ReadDeviceDataWithRetry target_02006d1c
+#define ReadBackupData target_02006d1c
 #define ClearGameSlotTables target_02028b90
 #define GetBuiltinTPath target_0202d1dc
 #define GetBuiltinTSPath target_0202d230
@@ -43,7 +43,7 @@ void ReadBuiltinCreationFile(SaveManager *manager, u8 *buffer, u32 kind, const c
 void MemCopy32(const void *source, void *dest, u32 size);
 u32 GetSaveBlockOffset(u32 kind, u32 id);
 void StartCardReadThread(void *device, u32 offset, void *dest, u32 size);
-void ReadDeviceDataWithRetry(void *device, u32 offset, void *dest, u32 size);
+void ReadBackupData(void *device, u32 offset, void *dest, u32 size);
 s32 IsCreationHeaderChecksumValid(void *buffer, u32 a);
 s32 IsValidArchiveHeader(void *buffer);
 void ClearGameSlotTables(SaveRecord *save, u32 kind, u32 slot, void *unused);
@@ -110,9 +110,9 @@ static inline void SetBusy(SaveManager *manager) { manager->loadState = SAVE_LOA
         } \
     } else { \
         if (withHeader) { \
-            ReadDeviceDataWithRetry(gBackupDevice, offset, buffer, size); \
+            ReadBackupData(gBackupDevice, offset, buffer, size); \
         } else { \
-            ReadDeviceDataWithRetry(gBackupDevice, offset + SAVE_HEADER_SIZE, buffer + SAVE_HEADER_SIZE, \
+            ReadBackupData(gBackupDevice, offset + SAVE_HEADER_SIZE, buffer + SAVE_HEADER_SIZE, \
                                     size - SAVE_HEADER_SIZE); \
         } \
     } \

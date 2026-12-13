@@ -13,11 +13,12 @@
 #define CallInitScriptPointSceneB main_0204d7c0_usa_m2c
 #define SetSpriteParam08 main_0204f530_usa_m2c
 #define SetEntryAnimation target_02011960
+#define gSound target_020ca010
 #define InitScriptPointScene target_0204d808
 #define ReplaceSceneMode target_02002288
 #define RequestSceneMode target_02002298
 #define ReturnToPreviousScene target_020022b0
-#define StartScreenFadeOnce target_02005f30
+#define PlayMusicOnce target_02005f30
 #define ResetMenuSoundState target_02005f8c
 #define CheckFileExistsWhenIdle target_0200604c
 #define CancelPromptWindow target_020387d4
@@ -32,7 +33,7 @@ typedef s32 M2C_UNK;
  ReplaceSceneMode();
  RequestSceneMode();
  ReturnToPreviousScene();
- StartScreenFadeOnce();
+ PlayMusicOnce();
  ResetMenuSoundState();
  CheckFileExistsWhenIdle();
  SetEntryAnimation();
@@ -40,7 +41,7 @@ typedef s32 M2C_UNK;
  InitScriptPointScene();
  ShutdownSceneResources_0204e794();
  target_0204f580();
-extern M2C_UNK target_020ca010;
+extern M2C_UNK gSound;
 
 void ApplySpriteEntryParams(void *arg0) {
     s32 temp_r0;
@@ -69,8 +70,8 @@ void ApplySpriteEntryParams(void *arg0) {
 }
 
 void PlayMenuSound(void) {
-    CheckFileExistsWhenIdle(&target_020ca010, 0xF);
-    StartScreenFadeOnce(&target_020ca010, 0x154);
+    CheckFileExistsWhenIdle(&gSound, 0xF);
+    PlayMusicOnce(&gSound, 0x154);
 }
 
 void FreeField10_0204ecfc(void *arg0) {
@@ -82,7 +83,7 @@ void CallShutdownSceneResources_0204e794(void) {
 }
 
 void ClearGlobalBuffer(void) {
-    ResetMenuSoundState(&target_020ca010, 0x10);
+    ResetMenuSoundState(&gSound, 0x10);
 }
 
 void CallInitScriptPointSceneA(void) {

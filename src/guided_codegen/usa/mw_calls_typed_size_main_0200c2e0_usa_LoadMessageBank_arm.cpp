@@ -1,38 +1,41 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadMessageBank main_0200c2e0_usa_LoadMessageBank
+#define gMessageBankFileNames target_020c03d8
 #define LoadTwoResources target_0200136c
-#define FreeResourceSlot target_0200c390
+#define FreeMessageBank target_0200c390
 #define LoadFile target_02001304
 /* NAMES END */
+#include "wwdiy/widget.h"
 typedef unsigned char u8;
-struct Bank {
-  u8 *info[61], *entries[61], *strings[61], *files[61];
-};
 extern "C" {
-extern const char target_020c04cc[], *target_020c03d8[];
-void LoadTwoResources(const char *), FreeResourceSlot(Bank *, int);
+/* data_020c04cc "Data", the directory of the message files (probably);
+ * data_020c03d8 the file names of the MESSAGE_BANKS banks. */
+extern const char target_020c04cc[], *gMessageBankFileNames[];
+void LoadTwoResources(const char *), FreeMessageBank(MessageBank *, int);
 u8 *LoadFile(const char *, int);
 }
 
-extern "C" void LoadMessageBank(Bank *bank, int id) {
+/* Loads message bank `bank` (a BMG file) in place of the one loaded
+ * before, and records where its INF1 entries and DAT1 strings are. */
+extern "C" void LoadMessageBank(MessageBank *banks, int bank) {
   unsigned i;
   LoadTwoResources(target_020c04cc);
-  if (id < 0 || id >= 61)
+  if (bank < 0 || bank >= MESSAGE_BANKS)
     return;
-  FreeResourceSlot(bank, id);
-  u8 *file = LoadFile(target_020c03d8[id], 0);
-  bank->files[id] = file;
-  u8 *chunk = file + 32;
-  for (i = 0; i < *(unsigned *)(file + 12); i++) {
-    switch (*(unsigned *)chunk) {
-    case 0x31464e49:
-      bank->info[id] = chunk;
-      bank->entries[id] = chunk + 16;
+  FreeMessageBank(banks, bank);
+  u8 *file = LoadFile(gMessageBankFileNames[bank], 0);
+  banks->files[bank] = file;
+  u8 *block = file + BMG_HEADER_SIZE;
+  for (i = 0; i < *(unsigned *)(file + BMG_BLOCK_COUNT); i++) {
+    switch (((BmgBlock *)block)->magic) {
+    case BMG_INF1:
+      banks->info[bank] = block;
+      banks->entries[bank] = block + BMG_INF1_ENTRIES;
       break;
-    case 0x31544144:
-      bank->strings[id] = chunk + 8;
+    case BMG_DAT1:
+      banks->strings[bank] = block + BMG_DAT1_DATA;
       break;
     }
-    chunk += *(unsigned *)(chunk + 4);
+    block += ((BmgBlock *)block)->size;
   }
 }

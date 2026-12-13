@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetControlVisibility target_0200ea20_a2
-#define ShowControlWithParams target_02012198_a5
+#define StartDisplayFade target_02012198_a5
 #define ShowComicHomeTab target_021e18a8_a1
 #define ChooseComicPanel target_021e1c78_a2
 #define DrawComicTitle target_021e1dd8_a1
@@ -16,7 +16,7 @@ typedef struct Callback { s32 function, adjust; } Callback;
 extern s32 gComicSelectedPanel;
 extern Callback gComicHomeCallbacks[COMIC_HOME_CALLBACKS];
 extern void SetControlVisibility(void *, s32);
-extern void ShowControlWithParams(SceneFade *, s32, s32, s32, u8);
+extern void StartDisplayFade(SceneFade *, s32, s32, s32, u8);
 extern void ShowComicHomeTab(ComicHome *);
 extern void ChooseComicPanel(ComicHome *, s32);
 extern void DrawComicTitle(ComicHome *);
@@ -44,5 +44,5 @@ void ov014_021e0f6c_usa_point_update(ComicHome *home)
       onFaded.adjust = gComicHomeCallbacks[COMIC_CB_SAY_IMPORTED].adjust - SCENE_CALLBACK_ADJUST;
       *(Callback *)&home->fade.done = onFaded;
   }
-  ShowControlWithParams(&home->fade, COMIC_FADE_IN, COMIC_FADE_FRAMES, 1, 1);
+  StartDisplayFade(&home->fade, COMIC_FADE_IN, COMIC_FADE_FRAMES, 1, 1);
 }

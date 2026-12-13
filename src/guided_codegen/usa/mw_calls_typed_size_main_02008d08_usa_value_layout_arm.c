@@ -1,58 +1,62 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AllocateTileBuffer main_02008d08_usa_value_layout
-#define AllocWithFlags target_02002730
 #define ReleaseTileBuffer target_02008dec
+#define AllocWithFlags target_02002730
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
+#include "wwdiy/widget.h"
 typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-u32 * AllocWithFlags();
-void ReleaseTileBuffer();
+void *AllocWithFlags(unsigned int size, int flags);
+void ReleaseTileBuffer(Tilemap *map);
 
-void AllocateTileBuffer(void *arg0, u32 arg1) {
-    s32 var_r3;
+/* Frees the map's cells and allocates new ones for one of the BG screen
+ * sizes (enum TilemapSize) in the map's format. Size 6 and unknown sizes
+ * keep the width and height ReleaseTileBuffer left (0). */
+void AllocateTileBuffer(Tilemap *map, unsigned int screenSize) {
+    int cellBytes;
 
-    ReleaseTileBuffer();
-    switch (arg1) {
+    ReleaseTileBuffer(map);
+    switch (screenSize) {
     case 6:
     default:
         break;
-    case 0:
-        M2C_FIELD(arg0, u16 *, 0xA) = 0x10U;
-        M2C_FIELD(arg0, u16 *, 0xC) = 0x10U;
+    case TILEMAP_SIZE_16x16:
+        map->width = 16;
+        map->height = 16;
         break;
-    case 1:
-        M2C_FIELD(arg0, u16 *, 0xA) = 0x20U;
-        M2C_FIELD(arg0, u16 *, 0xC) = 0x20U;
+    case TILEMAP_SIZE_32x32:
+        map->width = 32;
+        map->height = 32;
         break;
-    case 2:
-        M2C_FIELD(arg0, u16 *, 0xA) = 0x20U;
-        M2C_FIELD(arg0, u16 *, 0xC) = 0x40U;
+    case TILEMAP_SIZE_32x64:
+        map->width = 32;
+        map->height = 64;
         break;
-    case 3:
-        M2C_FIELD(arg0, u16 *, 0xA) = 0x40U;
-        M2C_FIELD(arg0, u16 *, 0xC) = 0x20U;
+    case TILEMAP_SIZE_64x32:
+        map->width = 64;
+        map->height = 32;
         break;
-    case 4:
-        M2C_FIELD(arg0, u16 *, 0xA) = 0x40U;
-        M2C_FIELD(arg0, u16 *, 0xC) = 0x40U;
+    case TILEMAP_SIZE_64x64:
+        map->width = 64;
+        map->height = 64;
         break;
-    case 5:
-        M2C_FIELD(arg0, u16 *, 0xA) = 0x80U;
-        M2C_FIELD(arg0, u16 *, 0xC) = 0x80U;
+    case TILEMAP_SIZE_128x128:
+        map->width = 128;
+        map->height = 128;
         break;
     }
-    if (M2C_FIELD(arg0, u16 *, 0xE) == 1) {
-        var_r3 = 1;
+    if (map->format == TILEMAP_AFFINE) {
+        cellBytes = 1;
     } else {
-        var_r3 = 2;
+        cellBytes = 2;
     }
-    s32 first=M2C_FIELD(arg0, u16 *, 0xA)*M2C_FIELD(arg0, u16 *, 0xC); s32 area=first*var_r3;
-    M2C_FIELD(arg0, s16 *, 8) = (u16) (area);
-    M2C_FIELD(arg0, u32 **, 4) = AllocWithFlags((u32) M2C_FIELD(arg0, u16 *, 8), 0);
+    {
+        /* The size goes through two locals; computed in one expression it
+         * compiles differently. */
+        int cells = map->width * map->height;
+        int size = cells * cellBytes;
+        map->size = (u16) size;
+    }
+    map->cells = AllocWithFlags(map->size, 0);
 }

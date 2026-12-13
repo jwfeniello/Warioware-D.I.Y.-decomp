@@ -3,7 +3,7 @@
 #define ReleaseImageBuffer target_01ff8364
 #define gMessageBank target_021a2760
 #define FreeHeapLocked target_0200274c
-#define FreeResourceSlot target_0200c390
+#define FreeMessageBank target_0200c390
 #define DestroySceneWidgetResources target_02035ad4
 #define ReleaseKeyboardSprites target_0203b2e8
 /* NAMES END */
@@ -27,7 +27,7 @@ extern "C" {
 extern u8 gMessageBank[];
 void DestroySceneWidgetResources(ComicHome *), ReleaseImageBuffer(CanvasSurface *),
     ReleaseTileBuffer(u8 *), FreeHeapLocked(void *), ReleaseKeyboardSprites(Keyboard *),
-    FreeResourceSlot(u8 *, int);
+    FreeMessageBank(u8 *, int);
 }
 
 /* Releases what the setup loaded (proposed ReleaseComicHomeResources): the
@@ -55,6 +55,6 @@ extern "C" void ov014_021dfc24_usa_ReleaseSceneResources(ComicHome *home) {
     home->sprites.files[1] = 0;
   }
   ReleaseKeyboardSprites(&home->keyboard);
-  FreeResourceSlot(gMessageBank, COMIC_MESSAGE_BANK);
-  FreeResourceSlot(gMessageBank, COMIC_HELP_BANK);
+  FreeMessageBank(gMessageBank, COMIC_MESSAGE_BANK);
+  FreeMessageBank(gMessageBank, COMIC_HELP_BANK);
 }

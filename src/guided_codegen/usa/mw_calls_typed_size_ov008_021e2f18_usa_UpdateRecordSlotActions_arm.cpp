@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateMakerSlotButtons ov008_021e2f18_usa_UpdateRecordSlotActions
 #define IsValidArchiveHeader target_0202da58
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define DrawMakerSlotTitle target_021e2bc4
 #define gMessageBank target_021a2760
 #define SetEntryAnimation target_02011960
@@ -13,7 +13,7 @@ typedef unsigned char u8;
 extern "C" {
 extern u8 gMessageBank[];
 int IsValidArchiveHeader(u8 *);
-void SetAnimationActive(MakerMaticSprite *, int);
+void SetMotionReverse(MakerMaticSprite *, int);
 void DrawMakerSlotTitle(MakerMatic *, MakerMaticSprite *, u8 *), SetEntryAnimation(MakerMaticSprite *, int, int),
     SetControlVisibility(MakerMaticSprite *, int);
 u8 *GetMessageString(u8 *, int);
@@ -46,9 +46,9 @@ extern "C" void UpdateMakerSlotButtons(MakerMatic *scene) {
   u8 *chosen = scene->slotData[gMakerMaticSlot];
   u8 *other = scene->slotData[!gMakerMaticSlot];
   SetControlVisibility(&scene->slotButtons[MAKERMATIC_SLOT_COPY], 1);
-  SetAnimationActive(&scene->slotButtons[MAKERMATIC_SLOT_BACK], 1);
-  SetAnimationActive(&scene->slotButtons[MAKERMATIC_SLOT_COPY_CANCEL], 0);
-  SetAnimationActive(&scene->slotButtons[MAKERMATIC_SLOT_COPY_HERE], 0);
+  SetMotionReverse(&scene->slotButtons[MAKERMATIC_SLOT_BACK], 1);
+  SetMotionReverse(&scene->slotButtons[MAKERMATIC_SLOT_COPY_CANCEL], 0);
+  SetMotionReverse(&scene->slotButtons[MAKERMATIC_SLOT_COPY_HERE], 0);
   if (IsValidArchiveHeader(chosen)) {
     scene->slotButtons[MAKERMATIC_SLOT_NEW].active = 0;
     scene->slotButtons[MAKERMATIC_SLOT_EDIT].active = 1;

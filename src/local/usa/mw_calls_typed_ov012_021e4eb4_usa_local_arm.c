@@ -2,7 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ToggleMakerImportAnimation ov012_021e4eb4_usa_local
 #define PlaySoundEffect target_02005ba4
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define LayoutMakerAnimationPreviews target_021e896c
 #define UpdateMakerImportAnimationsButton target_021e94fc
 #define DrawMakerImportAnimationRow target_021e95a0
@@ -14,7 +14,7 @@ typedef unsigned char u8;
 
 extern s32 gMakerObject;
 void PlaySoundEffect(void *sound, s32 effect);
-void SetAnimationActive(void *control, s32 active);
+void SetMotionReverse(void *control, s32 active);
 void LayoutMakerAnimationPreviews(MicrogameMaker *scene, s32 object, s32 onlyMarked);
 void UpdateMakerImportAnimationsButton(MicrogameMaker *scene);
 void DrawMakerImportAnimationRow(MicrogameMaker *scene, s32 animation);
@@ -44,5 +44,5 @@ void ToggleMakerImportAnimation(MicrogameMaker *scene, MakerWidget *toggle) {
     DrawMakerImportAnimationRow(scene, animation);
     UpdateMakerImportAnimationsButton(scene);
     LayoutMakerAnimationPreviews(scene, gMakerObject, 1);
-    SetAnimationActive(&scene->costList, 0);
+    SetMotionReverse(&scene->costList, 0);
 }

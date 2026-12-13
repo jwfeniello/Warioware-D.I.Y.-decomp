@@ -6,11 +6,11 @@
  * has 22 stages, each with three best scores in the save
  * (SaveRecord.menuEntryState and menuEntryScores in wwdiy/save.h); the scene
  * ranks scores into top-five tables. ov029 (record rating) sits right after
- * ov002 in memory; UpdateDailyRecords calls its RollRecordRatingBonus.
+ * ov002 in memory; UpdateDailyRecords calls its RollDailyGameSales.
  * Notes: scratchpad mnotes/ov002.md (to become docs/game_menus.md).
  *
  * The scene object is laid out from its constructor (0x021de824) and
- * destructor (DestructMenuScene, 0x021dee74). Members are named after what
+ * destructor (DestructShopScene, 0x021dee74). Members are named after what
  * the code shows; names with an offset in them (list275C) are members whose
  * use is not known yet. The control classes of the main binary (widget
  * lists, widgets) are the types of wwdiy/scene.h and the sprites and the
@@ -23,7 +23,7 @@
  * Two shapes compile differently from the retail code in some functions
  * and are kept there: an address given as scene + SHOP_OFFSET(field) in an
  * integer expression (write the literal offset), and a store through
- * gScreens typed as ScreenSettings (HighlightSelectedMenuMode declares it
+ * gScreens typed as ScreenSettings (OpenUnlockAnnouncement declares it
  * as an int array and does not include this header).
  *
  * To add a field: split the pad that covers its offset and add a check.
@@ -47,16 +47,16 @@
  * place. Names are proposals (renames file); the declarations stay in each
  * source because their types differ between sources. */
 /* data_020c0b64: the view (enum ShopView). The start routine and
- * SlideToAdjacentMenuPage set it; ShowSceneGridMenuScreen copies it to
- * ShopScene.view, and SetMenuDisplayStateAndZoom and
- * LoadMenuScreenBackgrounds take it as their page. */
+ * SlideToAdjacentBooth set it; ResumeShopScene copies it to
+ * ShopScene.view, and SetViewDisplay and
+ * LoadViewBackgrounds take it as their page. */
 #define gShopView target_020c0b64
-/* data_021a2bdc: the booth, 0-3, on a 2 x 2 grid: SlideToAdjacentMenuPage
+/* data_021a2bdc: the booth, 0-3, on a 2 x 2 grid: SlideToAdjacentBooth
  * moves it by 2 for up and down and by 1 for left and right. Indexes the
  * per-booth resources (ShopBBackT{G,R,M,I}, ShopBooth{G,R,M,I}). */
 #define gShopBooth target_021a2bdc
 /* data_021a2c04: the SaveKind the booth shows: the booth for 0-2, 0 for
- * booth 3 (SlideToAdjacentMenuPage, SelectMenuCategoryAndLoad). */
+ * booth 3 (SlideToAdjacentBooth, SelectMenuCategoryAndLoad). */
 #define gShopKind target_021a2c04
 /* data_021a2c60: how the shop was entered. The shop is scene mode 4: the
  * screens that request it set this first, with data_021a2b94 (the booth
@@ -74,7 +74,7 @@
  * gShopView, gShopBooth, gShopKind, gShopOption and the positions. */
 #define gShopFreshEntry target_020c0b55
 /* data_021a2be0: the option chosen in a booth: SelectSingleMenuOptionIfChanged
- * compares an option sprite's id with it, LoadMenuSlotTilemap picks the
+ * compares an option sprite's id with it, LoadRackTilemap picks the
  * rack tilemap by it and HandleMenuSlotZoomButton shows view 5 + it. */
 #define gShopOption target_021a2be0
 /* data_021a2c7c and data_021a2cc4: the shelf position kept between visits
@@ -89,7 +89,7 @@
  * the pressed sprite's id). */
 #define gShopEntryTab target_021a2cc0
 /* The view (gShopView, ShopScene.view): the page argument of
- * LoadMenuScreenBackgrounds, which loads these screens for it. */
+ * LoadViewBackgrounds, which loads these screens for it. */
 enum ShopView {
     SHOP_VIEW_HOME = 0,          /* ShopHBack, ShopBlind, ShopHSelect; ShowSceneSelectionControls */
     SHOP_VIEW_HOME_OPEN = 1,     /* the same without the blind; SelectFourOptionMenuEntry */
@@ -100,7 +100,7 @@ enum ShopView {
 #define SHOP_BOOTHS 4
 #define SHOP_BOOTH_COLUMNS 2
 /* The arrows of a booth view, ShopScene.categorySprites[7]-[10], in the
- * order SlideToAdjacentMenuPage reads their ids (id - SHOP_ARROW_UP); each
+ * order SlideToAdjacentBooth reads their ids (id - SHOP_ARROW_UP); each
  * is shown only where a booth lies that way. [11]-[14] are shown with
  * [7]-[10] (SetMenuCategoryControlVisibility). */
 enum ShopArrow {
@@ -122,7 +122,7 @@ enum ShopArrow {
 typedef struct ShopControl {
     void *vtable;
     unsigned char pad4[0x20 - 0x4];
-    /* 0x20 control flags (SCENE_CONTROL_LOCKED; ResetWidgetCallbacks sets
+    /* 0x20 control flags (SCENE_CONTROL_LOCKED; SetWidgetListEnabled sets
      * bit 7 as a bit field). */
     unsigned char flags;
     unsigned char pad21[0x58 - 0x21];
@@ -207,7 +207,7 @@ enum ShopStep {
     /* Past the 150 entries listed in the notes: the table goes on to entry
      * 184 (the asm: 150 InitControlAndSetCallback65B4, 151
      * ToggleMenuPanelMode, ..., 159-180 mostly SelectEntryIfAvailable, 181
-     * RefreshMenuRecordAvailability). */
+     * WaitForItemLoad). */
     SHOP_STEP_START_SCORE_DELAY_B = 150    /* InitControlAndSetCallback65B4 */
 };
 /* The table has 185 entries (0-184; the asm shows the vtable
@@ -219,10 +219,10 @@ enum ShopStep {
 /* ---- Stages ---------------------------------------------------------------
  * The 22 stages of the game booth (MENU_ENTRIES in wwdiy/save.h): a tile
  * each (ShopScene.stageTiles, stageMarks) and an availability byte
- * (stageAvailable). OpenRecordTileMenu: 0-8 and 18-21 follow
+ * (stageAvailable). OpenStageMenu: 0-8 and 18-21 follow
  * SaveRecord.menuEntryState; 9-13 are available when an item of built-in
  * game row stage - 9 (18 items a row) is obtained; 14-17 when any of 9-13
- * is. DrawMenuEntryPreview shows messages 0x60016 + stage and
+ * is. DrawStagePlate shows messages 0x60016 + stage and
  * 0x50046 + stage, and treats 9-17 as one kind of stage. */
 #define SHOP_STAGES 22
 #define SHOP_STAGE_ROWS_FIRST 9      /* 9-13: one per row of built-in games */
@@ -236,18 +236,18 @@ enum ShopStep {
  * ultra-speed and mirrored. 7, 8, 16, 17 and 21 have no text.
  * Stages 9-13 are the Shuffle stages whose theme the player can change
  * ("Change Design", once SHOP_FLAG2_LAST_STAGES is set):
- * GetMenuBadgeIndex returns stage - 9 for them and -1 for the others. */
+ * GetThemeStageIndex returns stage - 9 for them and -1 for the others. */
 #define SHOP_STAGE_CHARACTER_LAST 4
 #define SHOP_THEME_STAGES 5
 /* data_021a5a97 = SaveRecord.unknown2d73[5] (wwdiy/save.h): the theme of
  * each Shuffle stage, 1-4 (0 or another value: the default). It is also
  * the index of the theme's sprite in ShopScene.dialogSprites.
- * HandleMenuBadgeSelection maps it to the play round rule and scene mode:
+ * StartStagePlay maps it to the play round rule and scene mode:
  * 1 -> 0 (mode 20), 2 -> 2 (22), 3 -> 3 (23), 4 -> 4 (24). */
 #define gSaveStageThemes target_021a5a97
 #define SHOP_THEMES 4
 
-/* A ranked score entry, 0x30 bytes (CopySelectionEntry,
+/* A ranked score entry, 0x30 bytes (CopyRankEntry,
  * CompareScoreRecords). The tables sort by `value`, highest first, then by
  * group * 100 + index, lowest first. An entry with index -1 or value 0 is
  * empty (IsMenuRecordValid). */
@@ -265,9 +265,9 @@ SHOP_CHECK(sizeof(ShopRankEntry) == 0x30);
 
 /* ---- Cases ----------------------------------------------------------------
  * The 0x2BC-byte panel control of main that ShopScene.itemPanel is
- * (InitSceneControlBase 0x02040814, destructor 0x0204094c: class CCase in
+ * (ConstructCaseBase 0x02040814, destructor 0x0204094c: class CCase in
  * wwdiy/menu_ui.h) and the stage plate derives from (constructor
- * 0x020406dc, destructor 0x02040a24). ConfigureMenuWidget and the
+ * 0x020406dc, destructor 0x02040a24). SetUpCase and the
  * SetTextControl* setters of main fill it. Only the fields ov002 uses are
  * named. */
 typedef struct ShopCase {
@@ -307,9 +307,9 @@ SHOP_FIELD(ShopCase, callbackReceiver, 0x2B0);
 SHOP_FIELD(ShopCase, callback, 0x2B4);
 SHOP_CHECK(sizeof(ShopCase) == 0x2BC);
 
-/* CShop::CStagePlate (ConstructMenuScenePanel, vtable
+/* CShop::CStagePlate (ConstructStagePlate, vtable
  * data_ov002_021f00f8): a case followed by a canvas and a palette. It
- * shows the selected stage (DrawMenuEntryPreview, InitCanvasSceneResources). */
+ * shows the selected stage (DrawStagePlate, InitStagePlateResources). */
 typedef struct ShopStagePlate {
     ShopCase base;
     /* 0x2BC ShopBStage.NCGR: one SHOP_STAGE_IMAGE_BYTES picture per stage,
@@ -335,20 +335,20 @@ SHOP_CHECK(sizeof(ShopStagePlate) == 0x2F0);
  *   SHOP_STEP_AVAILABLE_CONTROLS, onDrop SHOP_STEP_RECORD_ACTIONS;
  * - record, passed to ClearTileCellAndUpdate and SortMenuEntriesByScore: in
  *   view 4 the stat panel and GetItemStatus/SetItemStatus read the save
- *   through it, other views use gSaveManager (RefreshMenuStatPanel). */
+ *   through it, other views use gSaveManager (ShowStatPanel). */
 #define SHOP_SHELF_SAVING 0x80
 
 /* ---- The text window -----------------------------------------------------
  * A MenuMask (wwdiy/menu_ui.h). The shop uses it as the window that
- * announces an unlocked stage (HighlightSelectedMenuMode): it is placed on
+ * announces an unlocked stage (OpenUnlockAnnouncement): it is placed on
  * the stage's tile (half size 20 x 20, MASK_SHAPE_CIRCLE, radius 20, MASK_ENABLED
- * set), opened with SetMenuControlsVisibility(widget, 1, 16, -1) and closed
+ * set), opened with StartMaskTransition(widget, 1, 16, -1) and closed
  * with (2, 16, -1); `done` runs when that ends. */
 
 /* ---- The fade -------------------------------------------------------------
  * The screen fade is SceneFade (wwdiy/menu_ui.h). The scene starts it with
- * ShowControlWithParams(fade, 1, 16, 1, 1) (fade in over 16 frames) when it
- * starts and with (2, frames, 8, 1) (fade out) in StartCursorTransition;
+ * StartDisplayFade(fade, 1, 16, 1, 1) (fade in over 16 frames) when it
+ * starts and with (2, frames, 8, 1) (fade out) in StartClosingFade;
  * `done` runs when it ends. */
 
 /* ---- The scene ------------------------------------------------------------
@@ -358,21 +358,21 @@ SHOP_CHECK(sizeof(ShopStagePlate) == 0x2F0);
 #define SHOP_FLAG_RANK_VALID 0x02      /* the first ranked record is not empty */
 /* 0x04: set by the constructor, SceneInit and HandleMenuSlotZoomButton,
  * cleared by PrepareSelectedEntryPanel, which passes it to
- * ConfigureRecordMenuActions. */
+ * SetUpShelfView. */
 #define SHOP_FLAG_04 0x04
 /* 0x08: the chosen item is ready: RefreshAvailableMenuControls sets it with
  * 0x10, PrepareSelectedEntryPanel clears it, RefreshMenuPanelWhenReady
  * waits for it, and RefreshRecordMenuActions passes it to
- * RefreshEntryActionVisibility. */
+ * RefreshShelfButtons. */
 #define SHOP_FLAG_ITEM_READY 0x08
 #define SHOP_FLAG_10 0x10              /* set by PrepareSelectedEntryPanel and RefreshAvailableMenuControls */
 #define SHOP_FLAG_20 0x20              /* set by SceneInit and ToggleMenuPanelMode */
 #define SHOP_FLAG_BADGE_SHOWN 0x40     /* ShowEntryBadgeAndScore; ToggleMenuPanelMode clears it */
 /* 0x80 (ShopFlagBits.statsShown): the stat rows or the score digits are shown:
- * RefreshMenuStatPanel and ShowEntryScoreDigits set it when they show them
+ * ShowStatPanel and ShowStageScorePanel set it when they show them
  * and clear it otherwise; the panel routines refresh them only while it is
- * clear (RefreshMenuPanelLayout, SetUpMenuEntryBadge, the delay steps;
- * also ShowMenuEntryDetailPanel and UpdateMenuEntryTabsAndPreview). */
+ * clear (RefreshMenuPanelLayout, ShowStagePlate, the delay steps;
+ * also ShowStageDetail and RefreshRankingTabs). */
 #define SHOP_FLAG_STATS_SHOWN 0x80
 /* Item status 2 (SaveRecord.itemStatus; save.h names 0, 1 and 3): the
  * shop sets it on a built-in item that is played or edited from the shelf
@@ -459,7 +459,7 @@ typedef struct ShopScene {
     MenuSprite plateSprites[3];             /* 0x173D8 (SetUpMenuEntryBadge) */
     SceneList list17828;                     /* 0x17828 */
     /* 0x17900 [1] is shown while the scene has the focus
-     * (UpdateMenuPageScroll, UpdateMenuCursorSelection). */
+     * (UpdateShopFrame, UpdateMenuCursorSelection). */
     MenuSprite sprites17900[2];
     SceneList slideList;                     /* 0x17BE0 ScrollPanelUp / ScrollPanelReset move it */
     MenuSprite slideSprites[2];             /* 0x17CB8 */
@@ -472,20 +472,20 @@ typedef struct ShopScene {
     MenuMask textWidget;                     /* 0x21C9C */
     SceneFade fade;                          /* 0x2208C */
     MenuSprite sprite22168;                 /* 0x22168 */
-    /* 0x222D8 the tutorial script's control (InitPromptSprite,
+    /* 0x222D8 the tutorial script's control (ConstructEventProc,
      * CheckScriptSceneReady, 0x30C bytes). */
     unsigned char script[0x30C];
-    /* 0x225E4 the keyboard (CKeyboard: ConstructSceneMenuControls,
-     * InitializeSceneNameEditor_021ecce8). */
+    /* 0x225E4 the keyboard (CKeyboard: ConstructKeyboard,
+     * OpenNameKeyboard). */
     Keyboard keyboard;
-    /* 0x2DC30 WriteEditedText_0203b55c writes the keyboard's text here. */
+    /* 0x2DC30 GetKeyboardResult writes the keyboard's text here. */
     unsigned char editedName[0x14];
     int view;                                /* 0x2DC44 enum ShopView, a copy of gShopView */
     /* 0x2DC48 the item or stage the panel shows: shelf.selected
      * (PrepareSelectedEntryPanel, RefreshRecordMenuActions). */
     int shownEntry;
     /* 0x2DC4C the stage whose unlock is being announced (5, 6 and 18
-     * seen: HighlightSelectedMenuMode); 0 none. */
+     * seen: OpenUnlockAnnouncement); 0 none. */
     int announcedStage;
     unsigned short transitionFrames;         /* 0x2DC50 StartCursorTransition */
     unsigned char flags;                     /* 0x2DC52 SHOP_FLAG_* */
@@ -495,7 +495,7 @@ typedef struct ShopScene {
     /* 0x2DC70 set to 20; RefreshMenuPanelWhenReady counts it down. */
     int panelDelay;
     int scoreDelay;                          /* 0x2DC74 set to 10 (SetControlCallback_021e6574/65b4) */
-    /* 0x2DC78 the zoom of the main screen, 20.12: UpdateMenuPageScroll
+    /* 0x2DC78 the zoom of the main screen, 20.12: UpdateShopFrame
      * moves `zoom` by `zoomStep` until it reaches `zoomTarget`
      * (SetMenuZoomScale writes it to the BG affine matrix). 1.0 at
      * construction. */
@@ -509,16 +509,16 @@ typedef struct ShopScene {
     ShopRankEntry ownRanks[SHOP_KINDS][SHOP_RANKS];
     ShopRankEntry builtinRanks[SHOP_KINDS][SHOP_RANKS];
     /* 0x2E8B4 four tables of one byte per built-in item (SortMenuEntriesByScore
-     * clears them; RankMenuEntriesByScore fills them). */
+     * clears them; SplitRankingByGroup fills them). */
     unsigned char itemRanks[4][90];
     unsigned char musicPlaying;              /* 0x2EA1C AdvanceMenuMusicSequence runs while set */
     unsigned char pad2EA1D[3];
     /* 0x2EA20 ConstructTempoTiming (0x1C bytes): the shop music's timing
-     * (LoadMenuTimingSettings, AdvanceMenuMusicSequence). */
+     * (StartPreviewMusic, UpdatePreviewMusic). */
     unsigned char musicTiming[0x1C];
     unsigned char musicSounds[4][8];         /* 0x2EA3C sound handles */
     unsigned char sound2EA5C[8];             /* 0x2EA5C sound handle */
-    /* 0x2EA64 the virtual base (ConstructResourceHandle; vtable
+    /* 0x2EA64 the virtual base (ConstructTask; vtable
      * data_ov002_021f04f0). */
     void *virtualBaseVtable;
 } ShopScene;
@@ -596,8 +596,8 @@ SHOP_FIELD(ShopScene, virtualBaseVtable, 0x2EA64);
  * The home view has one option per booth (homeSprites[5]-[8]) and a marker
  * (homeSprites[4]) that moves onto homeSprites[0]-[3]; a booth has three
  * options (categorySprites[4]-[6], marker [3]) and booth 3 one
- * (optionSprites[2], marker [1]) (SelectFourOptionMenuEntry,
- * SelectMenuCategory, SelectSingleMenuOption). */
+ * (optionSprites[2], marker [1]) (SelectHomeOption,
+ * SelectBoothOption, SelectRankingBoothOption). */
 #define SHOP_HOME_MARKER 4
 #define SHOP_HOME_OPTIONS 5
 #define SHOP_CATEGORY_MARKER 3
@@ -619,21 +619,21 @@ typedef struct ShopKindMessages {
     int kind[SHOP_KINDS];
 } ShopKindMessages;
 /* data_ov002_021ed2a0 {0x50035, 0x5003A, 0x50038}: the first description of
- * a booth's options (SelectMenuCategory adds the option): games "your
+ * a booth's options (SelectBoothOption adds the option): games "your
  * original and customized games", "the games from Diamond Software", "play
  * different mixes of games" (the stages); records 0x5003A-0x5003C the same
  * for records; comics 0x50038-0x50039. */
 #define gShopBoothOptionMessages target_021ed2a0
 /* Scene modes the shop requests (RequestSceneMode), by what starts them.
- * Edit a shelf item (StartSelectedMenuSequence), by gShopKind: */
+ * Edit a shelf item (StartItemEditor), by gShopKind: */
 #define SHOP_MODE_EDIT_GAME 10         /* ov012, the microgame maker */
 #define SHOP_MODE_EDIT_RECORD 16       /* ov013, the record maker */
 #define SHOP_MODE_EDIT_COMIC 18        /* ov014, the comic maker (CMTHome) */
-/* Play a shelf item (StartMenuSelectionDetail), by gShopKind: */
+/* Play a shelf item (StartItemPlayer), by gShopKind: */
 #define SHOP_MODE_PLAY_GAME 19         /* ov020, microgame play */
 #define SHOP_MODE_PLAY_RECORD 25       /* ov027, the record DJ (CRPlay) */
 #define SHOP_MODE_READ_COMIC 27        /* ov028, the comic player */
-/* Play a stage (HandleMenuBadgeSelection): 19, or 20 + the round rule
+/* Play a stage (StartStagePlay): 19, or 20 + the round rule
  * (0-4) for stages 0-4 and for the Shuffle stages with a theme. */
 #define SHOP_MODE_PLAY_STAGE 19
 #define SHOP_MODE_PLAY_STAGE_RULE 20
@@ -642,7 +642,7 @@ typedef struct ShopKindMessages {
 /* MesgShopW messages of the prompts and the message window (sources of
  * 0x021e3400-0x021e7a00). */
 /* 0x5003D "The newest sales rankings are in! Check the Sales Charts!"
- * (ShowPendingMenuNotification, after the daily ranking changed). */
+ * (ShowPendingNotice, after the daily ranking changed). */
 #define SHOP_MSG_RANKINGS_IN 0x5003D
 /* 0x5003E + i for SaveRecord.flags bit 2 + i: "We just got in Mona / Jimmy
  * T. / Ashley / Orbulon / 9-Volt games! Try them out with the Game
@@ -650,25 +650,25 @@ typedef struct ShopKindMessages {
  * Diamond Publishing (6). */
 #define SHOP_MSG_NEW_ARRIVAL 0x5003E
 /* 0x5005C "You can now change the Shuffle stage theme for D.I.Y. 1 through
- * 5!" (OpenSelectedEntryPrompt). */
+ * 5!" (AnnounceStageThemes). */
 #define SHOP_MSG_THEMES_UNLOCKED 0x5005C
 #define SHOP_MSG_CORRUPTED 0x5005D      /* + kind: "This game's data is corrupted. Is it OK to delete?" */
 #define SHOP_MSG_CHANGE_DESIGN 0x50060  /* "Change Design" (ShowSelectedRecordDialog) */
 #define SHOP_MSG_DELETE_ITEM 0x50061    /* + kind: "Is it OK to delete this game?" */
 #define SHOP_MSG_DELETE_SCORES 0x50064  /* "Delete high scores?" */
 /* 0x50065 + kind: "You will lose the game resting on the hand. Is this
- * OK?" (ShowShopRecordResult). */
+ * OK?" (FinishPlacingItem). */
 #define SHOP_MSG_LOSE_HELD_ITEM 0x50065
 #define SHOP_MSG_NEW_INFO 0x50005        /* "New information!" (SetSceneTransitionMode) */
 #define SHOP_MSG_TOP_TEN 0x50006         /* "Top 10 sales ranking!" (RefreshMenuEntryDisplay) */
-/* 0x50034: "Wanna play some games? Select a stage!" (OpenRecordTileMenu). */
+/* 0x50034: "Wanna play some games? Select a stage!" (OpenStageMenu). */
 #define SHOP_MSG_SELECT_STAGE 0x50034
 /* 0x60000 + stage: the stage's description, shown on the bottom screen
- * (UpdateSelectedEntryActions); 0x60016 + stage is its name. */
+ * (SelectStage); 0x60016 + stage is its name. */
 #define SHOP_MSG_STAGE_TEXT 0x60000
 
 /* ---- The stage menu -------------------------------------------------------
- * View 7 (OpenRecordTileMenu): the 22 stage tiles, stageTiles[22] the
+ * View 7 (OpenStageMenu): the 22 stage tiles, stageTiles[22] the
  * cursor. Names from MesgShopB.bmg 0x16 + stage: 0-4 Mona, Jimmy T.,
  * Ashley, Orbulon, 9-Volt; 5 "Diamond Software: Shuffle"; 6 "Diamond
  * Software: Ultra Hard!"; 9-13 "D.I.Y. 1-5: Shuffle" (one row of 18 of the
@@ -677,16 +677,16 @@ typedef struct ShopKindMessages {
  * 17 and 21 have no name. */
 #define SHOP_STAGE_LAST_FIRST 18     /* 18-21 exist only with SHOP_FLAG2_LAST_STAGES */
 #define SHOP_STAGE_CURSOR 22         /* stageTiles[22] */
-/* gShopSteps[27], HighlightSelectedMenuMode: run after an unlock is found
- * (OpenRecordTileMenu). */
+/* gShopSteps[27], OpenUnlockAnnouncement: run after an unlock is found
+ * (OpenStageMenu). */
 #define SHOP_STEP_HIGHLIGHT_MODE 27
-/* gShopSteps[9], ShowEntryBadgeAndScore (ShowMenuEntryDetailPanel). */
+/* gShopSteps[9], ShowEntryBadgeAndScore (ShowStageDetail). */
 #define SHOP_STEP_BADGE_AND_SCORE 9
 /* ---- The preview music ----------------------------------------------------
  * ShopScene.musicTiming is a tempo timing block (ConstructTempoTiming, 0x1C bytes;
  * the layout of MicrogameTiming in wwdiy/microgame_engine.h and MusicTiming
- * in wwdiy/music_editor.h). LoadMenuTimingSettings starts it for the song
- * of the chosen creation, AdvanceMenuMusicSequence plays that song's steps
+ * in wwdiy/music_editor.h). StartPreviewMusic starts it for the song
+ * of the chosen creation, UpdatePreviewMusic plays that song's steps
  * on the four musicSounds and sound2EA5C (drums). */
 typedef struct ShopMusicTiming {
     int swingActive;               /* 0x00 */
@@ -710,17 +710,17 @@ SHOP_CHECK(sizeof(ShopMusicTiming) == 0x1C);
 #define SHOP_MUSIC_DRUM_PLAYER 15      /* sound player of the drums; melodic tracks 11-14 */
 #define SHOP_MUSIC_FIRST_PLAYER 11
 
-/* gShopSteps[26], StartDefaultMenuCursorTransition (ExitShop): the press
- * callback of pairSprites[0] (SetPairedWidgetVisibility). */
+/* gShopSteps[26], ExitShop (ExitShop): the press
+ * callback of pairSprites[0] (SetExitButtonEnabled). */
 #define SHOP_STEP_EXIT 26
-/* gShopSteps[147], WriteEditedTextAndShowControl_Ov002: the name
- * keyboard's confirm callback (InitializeSceneNameEditor_021ecce8). */
+/* gShopSteps[147], ConfirmNameKeyboard: the name
+ * keyboard's confirm callback (OpenNameKeyboard). */
 #define SHOP_STEP_NAME_CONFIRMED 147
-/* gShopSteps[117], InitializeSceneNameEditor_021ecce8: opens the name
- * keyboard when the fade of UpdateSceneControls_021ed10c ends. */
+/* gShopSteps[117], OpenNameKeyboard: opens the name
+ * keyboard when the fade of StartNameKeyboard ends. */
 #define SHOP_STEP_OPEN_NAME_KEYBOARD 117
-/* flags2 bit 2: the name keyboard is open (UpdateSceneControls_021ed10c
- * sets it, ShowMenuScreenAndReleaseWidgets clears it). ShopFlag2Bits.nameKeyboard. */
+/* flags2 bit 2: the name keyboard is open (StartNameKeyboard
+ * sets it, CloseNameKeyboard clears it). ShopFlag2Bits.nameKeyboard. */
 #define SHOP_FLAG2_NAME_KEYBOARD 0x04
 
 /* data_021cc990: the tutorial script runner of main; the shop shows its own
@@ -729,17 +729,17 @@ SHOP_CHECK(sizeof(ShopMusicTiming) == 0x1C);
 
 /* ---- ov029: the sales rating of a game ----------------------------------
  * ov029 (loaded after ov002) rates a game when it is shipped
- * (CalculateRecordRating, called by ov016) and rolls its daily sales
- * (RollRecordRatingBonus, called by ov002's UpdateDailyRecords, which adds
+ * (RateShippedGame, called by ov016) and rolls its daily sales
+ * (RollDailyGameSales, called by ov002's UpdateDailyRecords, which adds
  * them to the per-slot sales tables of the save that the ranking shows).
  * A game (the creation with its CreationHeader, wwdiy/save.h and
  * wwdiy/microgame.h) as ov029 reads and writes it: */
 typedef struct ShopRatedGame {
     unsigned char pad0[0xEA];
     /* 0x0EA (CreationHeader byte 0xEA) the rating, 0-19
-     * (SHOP_RATING_LEVELS), written by CalculateRecordRating. */
+     * (SHOP_RATING_LEVELS), written by RateShippedGame. */
     unsigned short rating;
-    /* 0x0EC the strongest of the three scores (IndexOfHighestRating):
+    /* 0x0EC the strongest of the three scores (GetStrongestRatingAspect):
      * enum ShopRatingAspect. */
     unsigned short aspect;
     unsigned char padEE[0xEA6C - 0xEE];
@@ -780,7 +780,7 @@ enum ShopRatingAspect {
 #define gShopSalesChance target_021f2c80
 
 /* Views 5-7 (gShopView, ShopScene.view; enum ShopView names 0-4), from
- * SelectMenuCategoryAndRefresh and the resume routine 0x021e501c. */
+ * SetUpViewControls and the resume routine 0x021e501c. */
 enum ShopOptionView {
     SHOP_VIEW_RANKING = 5,       /* booth 3: the sales ranking board (ShopBoard.NSCR): RefreshMenuEntryDisplay */
     SHOP_VIEW_6 = 6,             /* a second board (ShopFrame.NSCR, LoadMenuScreenBackgrounds): SetSceneTransitionMode */
@@ -793,8 +793,8 @@ enum ShopOptionView {
  * tabSprites[0]-[2], marker [6]) and gShopEntryTab the period (tabs
  * tabSprites[3]-[5], marker [7]); gShopSlot is the rank under the cursor
  * (entrySprites[20]). entrySprites[0]-[9] show each rank's group (own or
- * built-in) and [10]-[19] its rank number (RefreshMenuEntryDisplay,
- * UpdateMenuEntryTabsAndPreview, DrawMenuEntryDetails). */
+ * built-in) and [10]-[19] its rank number (OpenSalesRanking,
+ * RefreshRankingTabs, DrawSalesRanking). */
 enum ShopRankingList {           /* GetRankedMenuRecord */
     SHOP_RANKING_ALL = 0,        /* ownRanks and builtinRanks merged by value */
     SHOP_RANKING_BUILTIN = 1,    /* builtinRanks: built-in games (group 1) */
@@ -802,7 +802,7 @@ enum ShopRankingList {           /* GetRankedMenuRecord */
 };
 /* The period, the first index of ownRanks / builtinRanks. SortMenuEntriesByScore
  * fills [0] from SaveRecord.stat0D88/0E3E, [1] from stat2154/220A and [2]
- * from stat0C1E/0CD4. DrawMenuEntryDetails shows the day before
+ * from stat0C1E/0CD4. DrawSalesRanking shows the day before
  * SaveRecord.saveDay for 0, the week before for 1 and no date for 2, so
  * probably daily, weekly and all-time sales. */
 enum ShopRankingPeriod {
@@ -822,7 +822,7 @@ enum ShopRankingPeriod {
 #define SHOP_RANKING_NUMBERS 10      /* entrySprites[10]-[19] */
 #define SHOP_RANKING_CURSOR 20       /* entrySprites[20] */
 /* The x of the six digit sprites of a ranking date (pairs: year, month,
- * day; the date reads month/day/year), short[6] each (DrawMenuEntryDetails):
+ * day; the date reads month/day/year), short[6] each (DrawSalesRanking):
  * the daily date, the weekly start and end dates, and the same for a week
  * across two years. */
 #define gShopDayDigitX target_021ed2d0           /* 126 130  90  94 104 108 */

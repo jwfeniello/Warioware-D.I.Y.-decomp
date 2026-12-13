@@ -1,30 +1,32 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RemoveOwnedChannelEntries main_0201b298_usa_RemoveOwnedChannelEntries
-#define EnqueueChannelRecordType7 target_0201bd40
+#define QueueRejectRecord target_0201bd40
 #define RemoveChannelEntryAt target_0201b0d4
 /* NAMES END */
-#include "src/guided_codegen/usa/channel_entries.h"
+#include "wwdiy/multiplayer.h"
 extern "C" {
-void EnqueueChannelRecordType7(ChannelList *, unsigned, unsigned);
-void RemoveChannelEntryAt(ChannelList *, unsigned);
+/* queues an MP_RECORD_REJECT record for `tag` to `aid` */
+void QueueRejectRecord(MpSRMgr *, unsigned aid, unsigned tag);
+void RemoveChannelEntryAt(MpSRMgr *, unsigned index);
 }
 
-extern "C" void RemoveOwnedChannelEntries(ChannelList *s,
-                                                            ChannelOwner *owner,
-                                                            int notify) {
-  if (owner->type == 13)
+/* Removes every remote port `sender` has claimed, queuing a reject record
+ * to its peer for each when `notify` is set. The managers' record senders
+ * (ports 13 and 14) claim none and are skipped. */
+extern "C" void RemoveOwnedChannelEntries(MpSRMgr *manager, MpSendHandle *sender, int notify) {
+  if (sender->port == MP_PORT_RECORDS)
     return;
-  if (owner->type == 14)
+  if (sender->port == MP_PORT_RECORDS_8_TO_10)
     return;
   int found;
   do {
     found = 0;
-    for (unsigned i = 0; i < s->count; ++i) {
-      ChannelEntry *e = &s->entries[i];
-      if (e->owner == owner) {
+    for (unsigned i = 0; i < manager->remotePortCount; ++i) {
+      MpRemotePort *entry = &manager->remotePorts[i];
+      if (entry->owner == sender) {
         if (notify)
-          EnqueueChannelRecordType7(s, e->channel, e->key);
-        RemoveChannelEntryAt(s, i);
+          QueueRejectRecord(manager, entry->aid, entry->tag);
+        RemoveChannelEntryAt(manager, i);
         found = 1;
         break;
       }

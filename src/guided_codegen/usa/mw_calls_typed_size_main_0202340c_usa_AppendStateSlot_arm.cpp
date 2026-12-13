@@ -1,21 +1,20 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define AppendStateSlot main_0202340c_usa_AppendStateSlot
-#define SetConnectionState target_020239dc
+#define AppendQueuedLevel main_0202340c_usa_AppendStateSlot
+#define SetLocalTransferError target_020239dc
 /* NAMES END */
-struct State {
-  char pad[3872];
-  int slots[16];
-};
-extern "C" void SetConnectionState(State *, int, int);
+#include "wwdiy/transfer_worker.h"
+extern "C" void SetLocalTransferError(TransferWorker *, int, int);
 
-extern "C" void AppendStateSlot(State *s, int value) {
-  for (int i = 0; i < 16; ++i) {
-    if (s->slots[i] == 3) {
-      s->slots[i] = value;
-      if (i + 1 < 16)
-        s->slots[i + 1] = 3;
+/* Appends `level` to the level queue and moves the end marker behind it.
+ * A full queue raises local error 5 (fatal), passing the line number. */
+extern "C" void AppendQueuedLevel(TransferWorker *worker, int level) {
+  for (int i = 0; i < TRANSFER_LEVEL_QUEUE_SIZE; ++i) {
+    if (worker->levelQueue[i] == TRANSFER_LEVEL_NONE) {
+      worker->levelQueue[i] = level;
+      if (i + 1 < TRANSFER_LEVEL_QUEUE_SIZE)
+        worker->levelQueue[i + 1] = TRANSFER_LEVEL_NONE;
       return;
     }
   }
-  SetConnectionState(s, 5, 3750);
+  SetLocalTransferError(worker, TRANSFER_ERROR_LOCAL_FATAL, 3750);
 }

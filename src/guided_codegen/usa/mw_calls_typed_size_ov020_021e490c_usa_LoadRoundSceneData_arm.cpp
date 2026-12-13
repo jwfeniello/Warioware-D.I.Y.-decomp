@@ -2,6 +2,7 @@
 #define LoadPlayRoundGame ov020_021e490c_usa_LoadRoundSceneData
 #define LoadSaveRecordToBuffer target_0202be60
 #define BuildTextGlyphs target_020123a0
+#define gSound target_020ca010
 #define LoadTwoResources target_0200136c
 #define ReadSaveRecordFromCard target_0202bcd0
 #define RestartMicrogameRuntime target_01ff9d5c
@@ -21,7 +22,7 @@
 extern "C" {
 extern SaveManagerHigh gSaveManagerHigh;
 extern SaveManager gSaveManager;
-extern u8 gSaveWorkBuffer[], target_021e8078[], target_020ca010[];
+extern u8 gSaveWorkBuffer[], target_021e8078[], gSound[];
 extern int gPlayLengthTicks[];
 void LoadSaveRecordToBuffer(SaveManager *, u8 *buffer, int kind, int group, int index),
     LoadTwoResources(u8 *), ReadSaveRecordFromCard(SaveManager *, u8 *buffer, int kind, int id),
@@ -117,6 +118,6 @@ extern "C" void LoadPlayRoundGame(MicrogamePlay *play) {
                   25, 15, 2, 32, 16, 16, subtitle + GAME_SUBTITLE, 1, play->fontSmall, 1, 1, 1);
   if (gPlayMode == PLAY_MODE_SETS && gPlaySet == PLAY_SET_MUSIC_CUES) {
     int n = play->gamesInLevel % MUSIC_CUES;
-    LoadSoundDataWhenIdle(target_020ca010, MUSIC_CUE_SLOT_FIRST + (n & 1), MUSIC_CUE_DATA_FIRST + n);
+    LoadSoundDataWhenIdle(gSound, MUSIC_CUE_SLOT_FIRST + (n & 1), MUSIC_CUE_DATA_FIRST + n);
   }
 }

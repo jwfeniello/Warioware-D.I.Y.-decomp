@@ -3,30 +3,28 @@
 #define GetSpriteFrameEntry target_020883f8
 #define NNS_G2dMakeCellToOams target_02089b5c
 /* NAMES END */
-typedef unsigned char u8;
-struct Oam {
-  unsigned short attr0, attr1;
-  unsigned tile : 10;
-  unsigned rest : 22;
-};
+#include "wwdiy/widget.h"
 extern "C" {
-void *GetSpriteFrameEntry(void *, unsigned short);
-int NNS_G2dMakeCellToOams(Oam *, int, void *, void *, void *, int, int);
+const void *GetSpriteFrameEntry(const void *, unsigned short);
+int NNS_G2dMakeCellToOams(SpriteOam *, int, const void *, void *, void *, int, int);
 }
+/* SpriteImage.attributes as a bit field, as the code reads it. */
 struct TileBits {
   unsigned short tile : 10;
   unsigned short rest : 6;
 };
 
-extern "C" int GetSpriteTileNumber(u8 *sprite) {
-  Oam entries[128];
-  void *cell;
-  if (*(void **)(sprite + 0x1c))
-    cell = *(void **)(sprite + 0x50);
+/* Returns the OBJ tile number of the image's first OAM entry: the tile of
+ * the current cell's first entry plus the image's tile adjustment. 0 when
+ * the cell gives no entries. */
+extern "C" int GetSpriteTileNumber(SpriteImage *image) {
+  SpriteOam entries[SPRITE_MAX_OAM];
+  const void *cell;
+  if (image->animations)
+    cell = image->currentCell;
   else
-    cell =
-        GetSpriteFrameEntry(*(void **)(sprite + 0x18), *(unsigned short *)sprite);
-  if (!NNS_G2dMakeCellToOams(entries, 128, cell, 0, sprite + 4, 0, 1))
+    cell = GetSpriteFrameEntry(image->cells, image->cell);
+  if (!NNS_G2dMakeCellToOams(entries, SPRITE_MAX_OAM, cell, 0, &image->x, 0, 1))
     return 0;
-  return (entries[0].tile) + (((TileBits *)(sprite + 0x9c))->tile);
+  return (entries[0].tile) + (((TileBits *)&image->attributes)->tile);
 }

@@ -1,18 +1,18 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartShipFinaleTiles ov016_021e1484_usa_InitializeScenePulseLayers
 #define LoadTileResourceAt target_02008fac
-#define StartWidgetMotion target_0200d78c
+#define PushMotionKeyframe target_0200d78c
 #define gNoCallback target_020bfc00
 #define gScreens target_020c94f4
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define gBgLayers target_021a0ad0
 /* NAMES END */
 #include "wwdiy/ship_screen.h"
 typedef unsigned char u8;
 extern "C" {
 extern SceneCallback gShipCallbacks[], gNoCallback;
-void UpdateAnimationTimer(u8 *),
-    StartWidgetMotion(u8 *, unsigned short, int, int, int, int, int),
+void ClearMotion(u8 *),
+    PushMotionKeyframe(u8 *, unsigned short, int, int, int, int, int),
     LoadTileResourceAt(BgLayer *, int, BgLayer *);
 }
 
@@ -38,11 +38,11 @@ extern "C" void StartShipFinaleTiles(ShipScreen *ship,
   ship->animationStep = 0;
   u8 *track = ship->timer.motion;
   if (track) {
-    UpdateAnimationTimer(track);
-    StartWidgetMotion(track, 0, -1, 0, 0, 0, 0);
+    ClearMotion(track);
+    PushMotionKeyframe(track, 0, -1, 0, 0, 0, 0);
     for (i = 15; i < 50; i += 5)
-      StartWidgetMotion(track, i, -1, 0, 0, 0, 8);
-    StartWidgetMotion(track, 50, -1, 0, 0, 0, 0);
+      PushMotionKeyframe(track, i, -1, 0, 0, 0, 8);
+    PushMotionKeyframe(track, 50, -1, 0, 0, 0, 0);
   }
   SHIP_SET_CALLBACK(ship->timer.keyframe, SHIP_CB_TOGGLE_TILE_FRAME);
   SHIP_SET_CALLBACK(ship->timer.done, SHIP_CB_FINALE_BOX);

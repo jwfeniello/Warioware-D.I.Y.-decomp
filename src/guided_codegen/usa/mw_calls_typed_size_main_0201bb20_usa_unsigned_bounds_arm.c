@@ -1,60 +1,54 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateChannelRecordQueue_0201bb20 main_0201bb20_usa_unsigned_bounds
+#define QueuePeerStateRecords main_0201bb20_usa_unsigned_bounds
 #define EnqueueChannelRecord target_0201b9c4
-#define GetChannelSlotValue target_0201a64c
+#define GetMpPeerValue target_0201a64c
 #define GetActiveChannelMask_0201996c target_0201996c
 #define ClearChannelRecord target_0201b554
 /* NAMES END */
+#include "wwdiy/multiplayer.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 extern s32 EnqueueChannelRecord();
-s16 GetChannelSlotValue();
+/* MpPeer.value of `aid`, 0 if not connected */
+s16 GetMpPeerValue();
 s32 GetActiveChannelMask_0201996c();
 void ClearChannelRecord();
 
-void UpdateChannelRecordQueue_0201bb20(s32 *arg0, u8 arg1, s8 arg2) {
-    struct {
-        u8 sp0;
-        u8 pad_1[3];
-        u8 sp4;
-        s8 sp5;
-        s16 sp6;
-        u8 pad_8[8];
-        u8 sp10;
-        u8 pad_11[7];
-    } frame;
+/* Queues a peer-state record about `aid` (its state and its peer value):
+ * on the parent to every connected AID, on a child to the parent. */
+void QueuePeerStateRecords(MpSRMgr *manager, u8 aid, s8 state) {
+    MpRecord record;
 
-    s32 var_r0;
-    s32 var_r8;
-    u8 var_r7;
+    s32 isParent;
+    s32 destinations;
+    u8 to;
 
-    ClearChannelRecord(arg0, (s32) &frame.sp0);
-    frame.sp0 = 3;
-    frame.sp4 = arg1;
-    frame.sp5 = arg2;
-    frame.sp6 = GetChannelSlotValue(arg0, arg1);
-    if (M2C_FIELD(arg0, u8 *, 4) == 0) {
-        var_r0 = 1;
+    ClearChannelRecord(manager, &record);
+    record.kind = MP_RECORD_PEER_STATE;
+    record.u.peer.aid = aid;
+    record.u.peer.state = state;
+    record.u.peer.value = GetMpPeerValue(manager, aid);
+    if (manager->myAid == MP_PARENT_AID) {
+        isParent = 1;
     } else {
-        var_r0 = 0;
+        isParent = 0;
     }
-    if (var_r0 <= 0U) {
-        var_r8 = 1;
+    if (isParent <= 0U) {
+        destinations = 1 << MP_PARENT_AID;
     } else {
-        var_r8 = GetActiveChannelMask_0201996c(arg0, 0);
+        destinations = GetActiveChannelMask_0201996c(manager, 0);
     }
-    var_r7 = 0;
+    to = 0;
     do {
-        if (var_r8 & (1 << var_r7)) {
-            frame.sp10 = var_r7;
-            EnqueueChannelRecord((s32) arg0, &frame.sp0);
+        if (destinations & (1 << to)) {
+            record.aid = to;
+            EnqueueChannelRecord(manager, &record);
         }
-        var_r7 += 1;
-    } while ((u32) var_r7 < 0x10U);
+        to += 1;
+    } while ((u32) to < MP_MAX_PEERS);
 }

@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConfirmNameKeyboard ov002_021eceac_usa_point_update
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define GetKeyboardResult target_0203b55c
 /* NAMES END */
 typedef unsigned int u32;
@@ -14,7 +14,7 @@ typedef s32 M2C_UNK;
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 
 extern M2C_UNK target_021ef7c0;   /* gShopSteps (wwdiy/shop.h) */
-extern s32 ShowControlWithParams();
+extern s32 StartDisplayFade();
 extern s32 GetKeyboardResult();
 /* data_021a2d5f: gSaveManager + 0x3B, SaveRecord.playerName[19]
  * (wwdiy/save.h), probably the player's name. */
@@ -46,7 +46,7 @@ void ConfirmNameKeyboard(void *scene) {
     }
     VOL_FIELD(scene, s32 *, 0x22154) = 0x10;
     outgoing_0 = 1;
-    ShowControlWithParams((s32) (scene + 0x2208C), 2, 0x10, 8, outgoing_0);
+    StartDisplayFade((s32) (scene + 0x2208C), 2, 0x10, 8, outgoing_0);
     {
         struct Point { s32 x, y; } point;
         point.x = VOL_FIELD(&target_021ef7c0, s32 *, 0x1E8);

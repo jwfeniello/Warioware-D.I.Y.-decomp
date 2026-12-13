@@ -6,8 +6,8 @@
 #define gNoCallback target_020bfc00
 #define gSaveWorkBuffer target_021a5d24
 #define GetRankingEntry target_021eb42c
-#define RestartControlAnimation target_0200f274
-#define SetAnimationActive target_0200ee2c
+#define StartMotionDelay target_0200f274
+#define SetMotionReverse target_0200ee2c
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
 typedef unsigned char u8;
@@ -27,8 +27,8 @@ extern int gShopShelfPage, gShopEntryTab, gShopSlot, gShopKind;
 extern u8 gSaveManager[], gSaveWorkBuffer[];
 ShopRankEntry *GetRankingEntry(ShopScene *, int, int, int);
 int OpenRecordEntry(u8 *, u8 *, int, int, int);
-void RestartControlAnimation(SceneList *, int), SetSelectedEntryPanelCallback(ShopScene *, int),
-    SetAnimationActive(MenuSprite *, int), SetControlVisibility(MenuSprite *, int);
+void StartMotionDelay(SceneList *, int), SetSelectedEntryPanelCallback(ShopScene *, int),
+    SetMotionReverse(MenuSprite *, int), SetControlVisibility(MenuSprite *, int);
 }
 
 static inline int getEntryGroup(int group) {
@@ -61,7 +61,7 @@ extern "C" void LoadRankedItem(ShopScene *scene, ShopControl *control) {
       p.v[1] -= SCENE_CALLBACK_ADJUST;
       *(Point *)&control->step = p;
     }
-    RestartControlAnimation(&scene->list6954, 1);
+    StartMotionDelay(&scene->list6954, 1);
     {
       Point p = gShopSteps[SHOP_STEP_PANEL_AND_SET_POS_C];
       p.v[1] -= SCENE_CALLBACK_ADJUST;
@@ -70,7 +70,7 @@ extern "C" void LoadRankedItem(ShopScene *scene, ShopControl *control) {
   } else {
     if (((ShopFlagBits *)&scene->flags)->statsShown)
       SetSelectedEntryPanelCallback(scene, 0);
-    SetAnimationActive(&scene->secondaryActionButtons[3], 0);
+    SetMotionReverse(&scene->secondaryActionButtons[3], 0);
     SetControlVisibility(&scene->entrySprites[20], 0);
   }
 }

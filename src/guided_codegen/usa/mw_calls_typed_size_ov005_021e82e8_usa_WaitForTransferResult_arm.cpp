@@ -11,7 +11,7 @@
 #define SelectTransferDialogSprites target_021fc8ec
 #define CancelPromptWindow target_020387d4
 #define SetTransferDialogText target_021fc71c
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define SetTransferPanelCallback target_021fbcd8
 #define ShowTransferSelectionDialog_021ea6ac target_021ea6ac
 #define gNoCallback target_020bfc00
@@ -28,7 +28,7 @@ int CheckTransferSecondaryDoneAndFlag(u8 *), CheckTransferDoneAndFlag(u8 *), Get
 void RestoreTransferState(u8 *), ShowTransferSelectionPreview(u8 *, int, int, int),
     QueueTransferChannelItem(u8 *, int, u8 *, int), SelectTransferDialogSprites(u8 *, int),
     CancelPromptWindow(u8 *), SetTransferDialogText(u8 *, int, int),
-    ShowControlWithParams(u8 *, int, int, int, int),
+    StartDisplayFade(u8 *, int, int, int, int),
     SetTransferPanelCallback(u8 *, MemberCallbackRecord, int),
     ShowTransferSelectionDialog_021ea6ac(u8 *, u8 *);
 }

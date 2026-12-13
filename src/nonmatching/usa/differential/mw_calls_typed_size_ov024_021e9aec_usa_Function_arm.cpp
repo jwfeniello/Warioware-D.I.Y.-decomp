@@ -4,12 +4,12 @@
 #define gSubBg1 target_021a0b34
 #define CopyTilemapRectangle target_0200906c
 #define SetControlVisibility target_0200ea20
-#define UpdateAnimationTimer target_0200d814
-#define StartWidgetMotionDefault target_0200d75c
-#define StartWidgetMotion target_0200d78c
+#define ClearMotion target_0200d814
+#define PushShownMotionKeyframe target_0200d75c
+#define PushMotionKeyframe target_0200d78c
 #define PushAnimationKeyframe target_0200d7bc
 #define PlaySoundIfEnabled target_02005b84
-#define LoadSceneResourceMemory target_0200b1c0
+#define QueueObjCharData target_0200b1c0
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadPaletteFromBuffer target_02007b0c
 #define FillTileRect_02008ec0 target_02008ec0
@@ -25,6 +25,7 @@
 #define SelectSecondaryEntry target_021ef448
 #define LoadTileResourcePairSub target_021ef564
 #define gScreens target_020c94f4
+#define gOamSystem target_021a0b70
 #define gPalettes target_021a0a6c
 #define gMessageBank target_021a2760
 /* NAMES END */
@@ -39,13 +40,13 @@ struct Entry5 {
 };
 
 extern "C" void SetControlVisibility(void *, int);
-extern "C" void UpdateAnimationTimer(void *);
-extern "C" void StartWidgetMotionDefault(void *, int, int, int, int, int);
-extern "C" void StartWidgetMotion(void *, int, int, int, int, int, int);
+extern "C" void ClearMotion(void *);
+extern "C" void PushShownMotionKeyframe(void *, int, int, int, int, int);
+extern "C" void PushMotionKeyframe(void *, int, int, int, int, int, int);
 extern "C" void PushAnimationKeyframe(void *, int, int, int, int, int, int, int);
 extern "C" void PlaySoundEffect(void *, int);
 extern "C" void PlaySoundIfEnabled(void *, int);
-extern "C" void LoadSceneResourceMemory(void *, int, void *, int, int);
+extern "C" void QueueObjCharData(void *, int, void *, int, int);
 extern "C" int GetSpriteShapeSizeIndex(int);
 extern "C" void LoadPaletteFromBuffer(void *, u32, int);
 extern "C" void CopyTilemapRectangle(void *, int, int, int, int, void *, int, int);
@@ -65,7 +66,7 @@ extern "C" void SelectSecondaryEntry(u8 *, s32);
 extern "C" void LoadTileResourcePairSub(u8 *, s32);
 
 extern "C" u8 gScreens[];
-extern "C" u8 target_021a0b70[];
+extern "C" u8 gOamSystem[];
 extern "C" u8 target_021f2df0[];
 extern "C" u8 gPalettes[];
 extern "C" u32 target_021f04b8[];
@@ -78,9 +79,9 @@ extern "C" Entry5 target_021efd40[];
 #define W32(off) (*(s32 *)(p + (off)))
 #define H16(off) (*(u16 *)(p + (off)))
 #define SHOW(off, v) SetControlVisibility(AT(off), (v))
-#define RESET(h) (H16(h) = 0, H16((h) + 2) = 0, UpdateAnimationTimer(AT((h) + 0x10)))
-#define K(o, a, b, c, d, e) StartWidgetMotionDefault(AT(o), a, b, c, d, e)
-#define K7(o, a, b, c, d, e, f) StartWidgetMotion(AT(o), a, b, c, d, e, f)
+#define RESET(h) (H16(h) = 0, H16((h) + 2) = 0, ClearMotion(AT((h) + 0x10)))
+#define K(o, a, b, c, d, e) PushShownMotionKeyframe(AT(o), a, b, c, d, e)
+#define K7(o, a, b, c, d, e, f) PushMotionKeyframe(AT(o), a, b, c, d, e, f)
 #define K8(o, a, b, c, d, e, f, g) PushAnimationKeyframe(AT(o), a, b, c, d, e, f, g)
 #define CLR2(off) (p[off] &= ~2)
 #define G32(off) (*(s32 *)(gScreens + (off)))
@@ -250,7 +251,7 @@ extern "C" int ov024_021e9aec_usa_Function(u8 *p, int arg) {
     s16 sum = (s16)(*(s16 *)AT(0x44f6e) + *(s16 *)AT(0x44f92));
     if (sum < -64) {
       if (p[0x45bc0] == 0) {
-        LoadSceneResourceMemory(target_021a0b70, 0x10, target_021f2df0, 0, 0);
+        QueueObjCharData(gOamSystem, 0x10, target_021f2df0, 0, 0);
         p[0x45bc0] = 1;
       } else if (p[0x45bc1] == 0) {
         int r = GetSpriteShapeSizeIndex(0x18);

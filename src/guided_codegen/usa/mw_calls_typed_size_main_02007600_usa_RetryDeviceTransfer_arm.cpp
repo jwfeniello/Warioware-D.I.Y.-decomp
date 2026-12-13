@@ -1,36 +1,42 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RetryDeviceTransfer main_02007600_usa_RetryDeviceTransfer
+#define GetCardStatus target_02003ab4
+#define RetryCardOperation target_020076b4
 #define AcquireDeviceLock target_02007780
 #define UnlockCartridge target_02092b9c
-#define RetryCardOperation target_020076b4
 #define RetryCardCommandB5 target_020038a0
 #define ReadCardWithRetry target_02003928
-#define GetCardStatus target_02003ab4
 /* NAMES END */
+#include "wwdiy/system.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 extern "C" {
-void RetryCardOperation(u8 *), AcquireDeviceLock(u8 *), UnlockCartridge(u16),
-    RetryCardCommandB5();
-int ReadCardWithRetry(unsigned, void *, unsigned, int), GetCardStatus();
+void RetryCardOperation(BackupDevice *), AcquireDeviceLock(BackupDevice *),
+    UnlockCartridge(u16), RetryCardCommandB5();
+int ReadCardWithRetry(void *, unsigned, unsigned, int), GetCardStatus();
 }
 
-extern "C" int RetryDeviceTransfer(u8 *state,
-                                                     unsigned address,
-                                                     void *data,
-                                                     unsigned size) {
+#define CARD_STATUS_RECOVERABLE 3  /* GetCardStatus: worth a 0xB5 recovery */
+
+/* Reads `size` bytes of the save area at `offset` into `dst` by the CPU
+ * (ReadCardWithRetry, under the card lock), after RetryCardOperation
+ * checks the chip. A failed read is retried up to 16 times as long as
+ * GetCardStatus reports 3, with a 0xB5 recovery (RetryCardCommandB5)
+ * between tries. Returns 1 on success, else 0. */
+extern "C" int RetryDeviceTransfer(BackupDevice *device, void *dst,
+                                   unsigned offset, unsigned size) {
   int ok = 1;
-  RetryCardOperation(state);
-  for (int i = 0; i < 16; i++) {
-    AcquireDeviceLock(state);
-    ok = ReadCardWithRetry(address, data, size, -1);
-    UnlockCartridge((u16) * (int *)(state + 0x10cc));
+  RetryCardOperation(device);
+  for (int i = 0; i < BACKUP_RETRIES; i++) {
+    AcquireDeviceLock(device);
+    ok = ReadCardWithRetry(dst, offset, size, -1);
+    UnlockCartridge((u16)device->lockId);
     if (ok)
       break;
-    if (GetCardStatus() == 3) {
-      AcquireDeviceLock(state);
+    if (GetCardStatus() == CARD_STATUS_RECOVERABLE) {
+      AcquireDeviceLock(device);
       RetryCardCommandB5();
-      UnlockCartridge((u16) * (int *)(state + 0x10cc));
+      UnlockCartridge((u16)device->lockId);
     } else
       return 0;
   }

@@ -3,7 +3,7 @@
 #define CopyTilemapRectangle target_0200906c
 #define FillTileRect_02008ec0 target_02008ec0
 #define UpdateEditorAnimationE8 target_02011910
-#define SetWidgetPosition target_0200e560
+#define SetMotionOffset target_0200e560
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
 typedef unsigned char u8;
@@ -23,7 +23,7 @@ extern MemberCallbackRecord target_0220b5e0[];  /* the editor's member callbacks
 extern u8 target_021a0b20[];  /* a tile layer, probably on the sub screen */
 void CopyTilemapRectangle(u8 *, int, int, int, int, u8 *, int, int),
     FillTileRect_02008ec0(u8 *, int, int, int, int, int), UpdateEditorAnimationE8(EditorControl *),
-    SetWidgetPosition(EditorSprite *, short, short), SetControlVisibility(EditorPanel *, int);
+    SetMotionOffset(EditorSprite *, short, short), SetControlVisibility(EditorPanel *, int);
 }
 
 /* Preview step run from panelF370's onUpdate, like
@@ -40,7 +40,7 @@ extern "C" void UpdateEditorControlAnimation_021ea67c(MicrogameEditor *editor) {
     editor->previewX = 0;
     editor->previewY = 0;
     UpdateEditorAnimationE8(&editor->controlF448);
-    SetWidgetPosition(&editor->spriteF5B8, (short)(editor->previewX / 4096),
+    SetMotionOffset(&editor->spriteF5B8, (short)(editor->previewX / 4096),
                       (short)(editor->previewY / 4096));
     SetControlVisibility(&editor->panelF370, 1);
     editor->panelF370.time = 0;

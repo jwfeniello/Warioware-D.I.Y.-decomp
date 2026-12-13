@@ -3,7 +3,7 @@
 #define DestructGraphicsEditorPanel_021f6b84 ov017_021f6b84_usa_global_method
 #define DestroyArray target_020b6020_a4
 #define DestructWidget_02012898 target_02012898
-#define DestructWidgetList_02012908 target_02012908_a1
+#define DestructDisplayContainer target_02012908_a1
 #define DestructTilemap target_02008c44_a1
 #define DestroySoundHandle target_02005b70_a1
 #define DestructImageBuffer target_01ff81fc_a1
@@ -22,8 +22,8 @@ typedef unsigned char u8;
 
 /* Member destructors. Those passed to DestroyArray(array, count, size,
  * destructor) are declared a second time under their plain link name. */
-extern "C" void *target_02012908(...);        /* DestructWidgetList_02012908 */
-extern "C" void *DestructWidgetList_02012908(GraphicsWidgetList *);
+extern "C" void *target_02012908(...);        /* DestructDisplayContainer */
+extern "C" void *DestructDisplayContainer(GraphicsWidgetList *);
 extern "C" s32 **DestructMenuWidget(void *);
 extern "C" s32 FreeHeapLocked(void *);
 extern "C" s32 DestroySoundHandle(GraphicsSound *);
@@ -89,42 +89,42 @@ extern "C" void * DestructGraphicsEditorPanel_021f6b84(GraphicsObjectMenu *menu)
   DestroySceneObject(menu->textWidget);
   target_02012898_a1(&menu->widgetF278);
   DestroyArray(&menu->sizeIcon, 1, 0x170, DestructWidget_02012898);
-  DestructWidgetList_02012908(&menu->sizeIconList);
+  DestructDisplayContainer(&menu->sizeIconList);
   DestroyArray(menu->frameMarks, 0x10, 0x170, DestructWidget_02012898);
   DestroyArray(menu->animationPreviewSprites, 4, 0x170, DestructWidget_02012898);
   DestroyArray(menu->widgetsCDB0, 4, 0x170, DestructWidget_02012898);
   DestroyArray(menu->widgetsC7F0, 4, 0x170, DestructWidget_02012898);
   DestroyArray(menu->listsC490, 4, 0xd8, target_02012908);
-  DestructWidgetList_02012908(&menu->listC3B8);
+  DestructDisplayContainer(&menu->listC3B8);
   target_02012898_a1(&menu->previewSpeedIcon);
   DestroyArray(menu->previewFrameNumbers, 4, 0x170, DestructWidget_02012898);
   target_02012898_a1(&menu->widgetBB18);
   target_02012898_a1(&menu->previewSizeIcon);
   DestroyArray(menu->previewFrameSprites, 4, 0x170, DestructWidget_02012898);
   DestroyArray(menu->previewFrames, 4, 0xd8, target_02012908);
-  DestructWidgetList_02012908(&menu->previewList);
+  DestructDisplayContainer(&menu->previewList);
   DestroyArray(menu->digits, 4, 0x170, DestructWidget_02012898);
-  DestructWidgetList_02012908(&menu->digitList);
+  DestructDisplayContainer(&menu->digitList);
   DestroyArray(menu->costWidgets, 4, 0x170, DestructWidget_02012898);
-  DestructWidgetList_02012908(&menu->costList);
+  DestructDisplayContainer(&menu->costList);
   DestroyArray(menu->framePanelWidgets, 2, 0x170, DestructWidget_02012898);
-  DestructWidgetList_02012908(&menu->framePanel);
+  DestructDisplayContainer(&menu->framePanel);
   DestroyArray(menu->sourceNameWidgets, 2, 0x170, DestructWidget_02012898);
-  DestructWidgetList_02012908(&menu->sourceNameList);
+  DestructDisplayContainer(&menu->sourceNameList);
   DestroyArray(&menu->modeIcon, 1, 0x170, DestructWidget_02012898);
-  DestructWidgetList_02012908(&menu->modeIconList);
+  DestructDisplayContainer(&menu->modeIconList);
   DestroyArray(menu->slideWidgets, 6, 0x170, DestructWidget_02012898);
-  DestructWidgetList_02012908(&menu->slidePanel);
+  DestructDisplayContainer(&menu->slidePanel);
   DestroyArray(menu->resizeWidgets, 3, 0x170, DestructWidget_02012898);
-  DestructWidgetList_02012908(&menu->resizePanel);
+  DestructDisplayContainer(&menu->resizePanel);
   DestroyArray(menu->sizePickerWidgets, 7, 0x170, DestructWidget_02012898);
-  DestructWidgetList_02012908(&menu->sizePickerList);
+  DestructDisplayContainer(&menu->sizePickerList);
   DestroyArray(menu->objectWidgets, 0x10, 0x170, DestructWidget_02012898);
-  DestructWidgetList_02012908(&menu->objectList);
+  DestructDisplayContainer(&menu->objectList);
   DestroyArray(menu->animationWidgets, 0x22, 0x170, DestructWidget_02012898);
-  DestructWidgetList_02012908(&menu->animationList);
+  DestructDisplayContainer(&menu->animationList);
   DestroyArray(menu->menuButtons, 10, 0x170, DestructWidget_02012898);
-  DestructWidgetList_02012908(&menu->menuList);
+  DestructDisplayContainer(&menu->menuList);
   DestroySoundHandle(&menu->dragSound);
   DestroySoundHandle(&menu->soundEffects);
   DestructTilemap(&menu->tilemaps[5]);

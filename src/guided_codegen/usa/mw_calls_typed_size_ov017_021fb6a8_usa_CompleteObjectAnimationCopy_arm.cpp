@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CompleteObjectAnimationCopy ov017_021fb6a8_usa_CompleteObjectAnimationCopy
 #define gNoCallback target_020bfc00
-#define SetAnimationCallback target_0200ee5c
+#define PlayMotionWithCallback target_0200ee5c
 #define gGraphicsSelectorObject target_021a2ba4
 #define PlaySoundEffect target_02005ba4
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
@@ -13,7 +13,7 @@
 #define SetFrameCopySprite_021ff414 target_021ff414
 #define CopyObjectAnimation target_0202f5e8
 #define UpdateObjectMenuButtons target_021fe5a8
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
@@ -30,9 +30,9 @@ void PlaySoundEffect(GraphicsSound *, int), SetFrameCopySprite_021ff414(Graphics
     /* (game, source object, destination object, source animation,
      *  destination animation, 1, x offset, y offset) */
     CopyObjectAnimation(u8 *, int, int, int, int, int, int, int),
-    SetAnimationCallback(void *, int, MemberCallbackRecord),
+    PlayMotionWithCallback(void *, int, MemberCallbackRecord),
     MoveWidgetToAbsolutePositionAlt(GraphicsWidgetList *, int, int, int, int),
-    UpdateObjectMenuButtons(GraphicsObjectMenu *), RestartControlAnimation(void *, int);
+    UpdateObjectMenuButtons(GraphicsObjectMenu *), StartMotionDelay(void *, int);
 }
 
 #define CALLBACK_OPEN_OBJECT_SCREEN 96 /* OpenObjectFrameEditor */
@@ -63,15 +63,15 @@ extern "C" void CompleteObjectAnimationCopy(GraphicsObjectMenu *menu) {
     *(MemberCallbackRecord *)&menu->updateCallback = gNoCallback;
     CopyObjectAnimation(*game, gGraphicsSelectorObject, gGraphicsSelectorObject,
                     menu->copySourceAnimation, menu->animation, 1, 0, 0);
-    SetAnimationCallback(menu->controlC84, 0, gNoCallback);
+    PlayMotionWithCallback(menu->controlC84, 0, gNoCallback);
     MoveWidgetToAbsolutePositionAlt(&menu->animationList, 0, 0, 8, 4);
-    SetAnimationCallback(&menu->framePanel, 0, gNoCallback);
-    SetAnimationCallback(&menu->costList, 0, gNoCallback);
+    PlayMotionWithCallback(&menu->framePanel, 0, gNoCallback);
+    PlayMotionWithCallback(&menu->costList, 0, gNoCallback);
     MoveWidgetToAbsolutePositionAlt(&menu->digitList, 0, 0, 8, 4);
     gGraphicsMenuAnimation = menu->animation;
     menu->copySourceAnimation = -1;
     UpdateObjectMenuButtons(menu);
-    RestartControlAnimation(&menu->vtable38, 8);
+    StartMotionDelay(&menu->vtable38, 8);
     MemberCallbackRecord cb = target_02205524[CALLBACK_OPEN_OBJECT_SCREEN];
     cb.encodedThisAdjustment -= 112;
     *(MemberCallbackRecord *)&menu->animationEndCallback = cb;

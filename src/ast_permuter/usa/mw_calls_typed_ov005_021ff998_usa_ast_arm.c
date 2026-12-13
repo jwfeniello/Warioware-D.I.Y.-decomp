@@ -1,6 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GetTransferChannelStatus ov005_021ff998_usa_ast
+#define gMpMgr target_021a2b34
 #define HasTransferField0C target_0201daf4
 #define GetTransferStateByte target_0201dc54
 #define GetTransferChannelMode target_0201dc78
@@ -10,7 +11,7 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 
-extern void *target_021a2b34;
+extern void *gMpMgr;
 s32 HasTransferField0C();
 s32 GetTransferStateByte();
 s32 GetTransferChannelMode();
@@ -24,7 +25,7 @@ s32 GetTransferChannelStatus(void *arg0)
   s32 var_r6;
   s32 var_r7;
   void *temp_r8;
-  temp_r8 = target_021a2b34;
+  temp_r8 = gMpMgr;
   var_r5 = 0;
   temp_r4 = *((u8 *) (((u8 *) arg0) + 0x28E82));
   var_r6 = 0;

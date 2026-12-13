@@ -1,12 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetAlternateSceneMotionSequence ov025_021ec1dc_usa_SetAlternateSceneMotionSequence
-#define StartWidgetMotionDefault target_0200d75c
+#define PushShownMotionKeyframe target_0200d75c
 #define gScreens target_020c94f4
 #define SetControlVisibility target_0200ea20
 #define gPalettes target_021a0a6c
 #define LoadPaletteFromBuffer target_02007b0c
 #define GetSpriteShapeSizeIndex target_02007eb0
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define _s32_div_f target_020b3f68
 #define gPlayTempo target_020c0b70
 #define SetAnimationIfChanged target_0200aa6c
@@ -62,46 +62,46 @@ extern "C" void SetAlternateSceneMotionSequence(u8 *scene) {
   }
   *(short *)(scene + 0x42ee0) = 0;
   *(short *)(scene + 0x42ee2) = 0;
-  UpdateAnimationTimer(scene + 0x42ef0);
-  StartWidgetMotionDefault(scene + 0x42ef0,
+  ClearMotion(scene + 0x42ef0);
+  PushShownMotionKeyframe(scene + 0x42ef0,
                   (unsigned short)_s32_div_f(0, gPlayTempo), 3, 118,
                   86, 2);
-  StartWidgetMotionDefault(scene + 0x42ef0, SCENE_MOTION_TIME(480), 3, 118, 123, 2);
-  StartWidgetMotionDefault(scene + 0x42ef0, SCENE_MOTION_TIME(600), 4, 120, 125, 4);
-  StartWidgetMotionDefault(scene + 0x42ef0, SCENE_MOTION_TIME(3480), 4, 120, 125, 4);
-  StartWidgetMotionDefault(scene + 0x42ef0, SCENE_MOTION_TIME(3600), 10, 121, 121, 4);
-  StartWidgetMotionDefault(scene + 0x42ef0, SCENE_MOTION_TIME(5280), 10, 121, 121, 4);
+  PushShownMotionKeyframe(scene + 0x42ef0, SCENE_MOTION_TIME(480), 3, 118, 123, 2);
+  PushShownMotionKeyframe(scene + 0x42ef0, SCENE_MOTION_TIME(600), 4, 120, 125, 4);
+  PushShownMotionKeyframe(scene + 0x42ef0, SCENE_MOTION_TIME(3480), 4, 120, 125, 4);
+  PushShownMotionKeyframe(scene + 0x42ef0, SCENE_MOTION_TIME(3600), 10, 121, 121, 4);
+  PushShownMotionKeyframe(scene + 0x42ef0, SCENE_MOTION_TIME(5280), 10, 121, 121, 4);
   PushAnimationKeyframe(scene + 0x42ef0, SCENE_MOTION_TIME(5400), 10, 121, 121, 3, 1,
                   284);
-  StartWidgetMotionDefault(scene + 0x42ef0, SCENE_MOTION_TIME(7080), 10, 121, 184, 3);
-  StartWidgetMotionDefault(scene + 0x42ef0, SCENE_MOTION_TIME(10560), 10, 121, 184, 3);
+  PushShownMotionKeyframe(scene + 0x42ef0, SCENE_MOTION_TIME(7080), 10, 121, 184, 3);
+  PushShownMotionKeyframe(scene + 0x42ef0, SCENE_MOTION_TIME(10560), 10, 121, 184, 3);
   if (*(int *)(scene + 0x411f4)) {
-    StartWidgetMotionDefault(scene + 0x42ef0, SCENE_MOTION_TIME(10680), 6, 120, 125, 0);
+    PushShownMotionKeyframe(scene + 0x42ef0, SCENE_MOTION_TIME(10680), 6, 120, 125, 0);
   }
   scene[0x42ef8] &= ~2;
   *(short *)(scene + 0x434a0) = 0;
   *(short *)(scene + 0x434a2) = 0;
-  UpdateAnimationTimer(scene + 0x434b0);
-  StartWidgetMotionDefault(scene + 0x434b0,
+  ClearMotion(scene + 0x434b0);
+  PushShownMotionKeyframe(scene + 0x434b0,
                   (unsigned short)_s32_div_f(0, gPlayTempo), -1, -32,
                   -32, 0);
-  StartWidgetMotionDefault(scene + 0x434b0, SCENE_MOTION_TIME(3480), -1, -32, -32, 0);
-  StartWidgetMotionDefault(scene + 0x434b0, SCENE_MOTION_TIME(3600), 0, 121, 121, 0);
-  StartWidgetMotionDefault(scene + 0x434b0, SCENE_MOTION_TIME(5280), 0, 121, 121, 2);
-  StartWidgetMotionDefault(scene + 0x434b0, SCENE_MOTION_TIME(5400), 0, 120, 125, 2);
-  StartWidgetMotionDefault(scene + 0x434b0, SCENE_MOTION_TIME(7080), 0, 120, 188, 2);
+  PushShownMotionKeyframe(scene + 0x434b0, SCENE_MOTION_TIME(3480), -1, -32, -32, 0);
+  PushShownMotionKeyframe(scene + 0x434b0, SCENE_MOTION_TIME(3600), 0, 121, 121, 0);
+  PushShownMotionKeyframe(scene + 0x434b0, SCENE_MOTION_TIME(5280), 0, 121, 121, 2);
+  PushShownMotionKeyframe(scene + 0x434b0, SCENE_MOTION_TIME(5400), 0, 120, 125, 2);
+  PushShownMotionKeyframe(scene + 0x434b0, SCENE_MOTION_TIME(7080), 0, 120, 188, 2);
   scene[0x434b8] &= ~2;
   *(short *)(scene + 0x43610) = 0;
   *(short *)(scene + 0x43612) = 0;
-  UpdateAnimationTimer(scene + 0x43620);
-  StartWidgetMotionDefault(scene + 0x43620,
+  ClearMotion(scene + 0x43620);
+  PushShownMotionKeyframe(scene + 0x43620,
                   (unsigned short)_s32_div_f(0, gPlayTempo), -1, -32,
                   -32, 0);
-  StartWidgetMotionDefault(scene + 0x43620, SCENE_MOTION_TIME(3480), -1, -32, -32, 0);
-  StartWidgetMotionDefault(scene + 0x43620, SCENE_MOTION_TIME(3600), 11, 121, 121, 0);
-  StartWidgetMotionDefault(scene + 0x43620, SCENE_MOTION_TIME(7680), 11, 121, 121, 2);
-  StartWidgetMotionDefault(scene + 0x43620, SCENE_MOTION_TIME(7800), 11, 121, 121, 2);
-  StartWidgetMotionDefault(scene + 0x43620, SCENE_MOTION_TIME(8880), 11, 121, 184, 2);
+  PushShownMotionKeyframe(scene + 0x43620, SCENE_MOTION_TIME(3480), -1, -32, -32, 0);
+  PushShownMotionKeyframe(scene + 0x43620, SCENE_MOTION_TIME(3600), 11, 121, 121, 0);
+  PushShownMotionKeyframe(scene + 0x43620, SCENE_MOTION_TIME(7680), 11, 121, 121, 2);
+  PushShownMotionKeyframe(scene + 0x43620, SCENE_MOTION_TIME(7800), 11, 121, 121, 2);
+  PushShownMotionKeyframe(scene + 0x43620, SCENE_MOTION_TIME(8880), 11, 121, 184, 2);
   scene[0x43628] &= ~2;
   SetAnimationIfChanged(scene + 0x43104, 14);
 }

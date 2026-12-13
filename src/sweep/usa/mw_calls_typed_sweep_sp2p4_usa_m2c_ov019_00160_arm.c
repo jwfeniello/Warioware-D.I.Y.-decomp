@@ -11,7 +11,7 @@
 #define InitCanvasSurface target_01ff82f0
 #define QueueCanvasToVram target_01ff87cc
 #define QueueCanvasToVramDmaCopy target_01ff87fc
-#define ClearFlagAndRefresh_0200d49c target_0200d49c
+#define JumpMotionToEnd target_0200d49c
 #define Copy32 target_02095540
 #define AnimateEditorSlotControlMove target_021fd270
 #define GetCanvasPixelAddress target_02012d44
@@ -28,7 +28,7 @@ typedef s32 M2C_UNK;
  InitCanvasSurface();
  QueueCanvasToVram();
  QueueCanvasToVramDmaCopy();
- ClearFlagAndRefresh_0200d49c();
+ JumpMotionToEnd();
  Copy32();
  AnimateEditorSlotControlMove();
 s32 GetSpriteTileNumber();
@@ -90,7 +90,7 @@ void ShowConditionKindIcon(MicrogameEditor *editor) {
     kind = ClampUnsigned_021e389c(ReadRuleBits((s32) &editor->editingRule.conditions[editor->conditionIndex], 0, 4), 0, CONDITION_OUTCOME);
     COPY_ICON(editor, kind + 8, &editor->controlsEDB0[1]);
     AnimateEditorSlotControlMove(editor, 1, 2);
-    ClearFlagAndRefresh_0200d49c(editor->controlsEDB0[1].animation);
+    JumpMotionToEnd(editor->controlsEDB0[1].animation);
     editor->controlsEDB0[1].inputFlags = (u8) ((editor->controlsEDB0[1].inputFlags & ~CONTROL_ENABLED) | CONTROL_ENABLED);
 }
 
@@ -102,7 +102,7 @@ void ShowActionKindIcon(MicrogameEditor *editor) {
     kind = ClampUnsigned_021e389c(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 0, 4), 0, 7);
     COPY_ICON(editor, kind + 0xE, &editor->controlsEDB0[1]);
     AnimateEditorSlotControlMove(editor, 1, 2);
-    ClearFlagAndRefresh_0200d49c(editor->controlsEDB0[1].animation);
+    JumpMotionToEnd(editor->controlsEDB0[1].animation);
     editor->controlsEDB0[1].inputFlags = (u8) ((editor->controlsEDB0[1].inputFlags & ~CONTROL_ENABLED) | CONTROL_ENABLED);
 }
 

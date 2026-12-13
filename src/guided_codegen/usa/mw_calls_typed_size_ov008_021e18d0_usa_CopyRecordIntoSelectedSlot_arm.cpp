@@ -5,8 +5,8 @@
 #define ActivateButtonAndPlaySound target_02037bd4
 #define MemCopy32 target_020955c4
 #define SetRecordSlotHalfword target_0202a3dc
-#define SetAnimationActive target_0200ee2c
-#define RestartControlAnimation target_0200f274
+#define SetMotionReverse target_0200ee2c
+#define StartMotionDelay target_0200f274
 #define PlaySoundEffect target_02005ba4
 #define GetSaveRecordSize target_0202d410
 #define GetRecordSlotHalfword target_0202a3f0
@@ -17,7 +17,7 @@ extern "C" {
 extern u8 gSaveManager[], gSaveManagerHigh[];
 void ActivateButtonAndPlaySound(MakerMatic *, MakerMaticSprite *, int, int, int),
     MemCopy32(u8 *, u8 *, unsigned), SetRecordSlotHalfword(u8 *, int, int, int),
-    SetAnimationActive(MakerMaticSprite *, int), RestartControlAnimation(SceneList *, int),
+    SetMotionReverse(MakerMaticSprite *, int), StartMotionDelay(SceneList *, int),
     PlaySoundEffect(u8 *, int);
 unsigned GetSaveRecordSize(int);
 short GetRecordSlotHalfword(u8 *, int, int);
@@ -38,10 +38,10 @@ extern "C" void CopyMakerSlot(MakerMatic *scene, MakerMaticSprite *button) {
       gSaveManager, gMakerMaticKind, gMakerMaticSlot,
       GetRecordSlotHalfword(gSaveManager, gMakerMaticKind, scene->copySource));
   gSaveManagerHigh[HIGH_DIRTY] = 1;
-  SetAnimationActive(&scene->slotButtons[MAKERMATIC_SLOT_COPY_HERE], 0);
+  SetMotionReverse(&scene->slotButtons[MAKERMATIC_SLOT_COPY_HERE], 0);
   MAKERMATIC_WIDGET0_ACTIVE_BYTE(scene) &= ~MAKERMATIC_ACTIVE_BIT;
   scene->base.control.flags |= SCENE_CONTROL_LOCKED;
-  RestartControlAnimation(&scene->base.control, MAKERMATIC_COPY_FRAMES);
+  StartMotionDelay(&scene->base.control, MAKERMATIC_COPY_FRAMES);
   MAKERMATIC_SET_CALLBACK(scene->base.control.done, MAKERMATIC_CB_COPY_END_B);
   PlaySoundEffect(scene->sounds[0], MAKERMATIC_SOUND_STORED);
 }

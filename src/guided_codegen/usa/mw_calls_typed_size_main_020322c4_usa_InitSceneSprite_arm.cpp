@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructDisplaySprite main_020322c4_usa_InitSceneSprite
-#define ConstructWidget_0200dc94 target_0200dc94
+#define ConstructDisplayObject target_0200dc94
 /* NAMES END */
 #include "wwdiy/microgame_engine.h"
 
@@ -13,7 +13,7 @@ struct SpriteFlags {
 };
 extern "C" {
 extern u8 target_020c0e58[];  // the sprite's vtable
-void ConstructWidget_0200dc94(DisplaySprite *);
+void ConstructDisplayObject(DisplaySprite *);
 }
 
 // Constructs a display sprite (one per microgame object, 0x118 bytes): the
@@ -21,7 +21,7 @@ void ConstructWidget_0200dc94(DisplaySprite *);
 // 3, OAM tiles from DISPLAY_FIRST_TILE, palette 0, no art, the art's own
 // frame rate, and flag bit 7 set with bits 4 and 5 cleared.
 extern "C" DisplaySprite *ConstructDisplaySprite(DisplaySprite *sprite) {
-  ConstructWidget_0200dc94(sprite);
+  ConstructDisplayObject(sprite);
   sprite->vtable = target_020c0e58;
   sprite->game = 0;
   sprite->shown = 0;

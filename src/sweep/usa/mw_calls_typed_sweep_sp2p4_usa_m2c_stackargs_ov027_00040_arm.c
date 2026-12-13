@@ -2,7 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RotateRecordDjDisc ov027_021e11bc_usa_m2c_stackargs_sweep_sp2p4_byte
 #define _s32_div_f target_020b3f68
-#define SetWidgetSpritePriority target_0200a90c
+#define UpdateSpriteImageMatrix target_0200a90c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -17,7 +17,7 @@ typedef s32 M2C_UNK;
  * it returns in r1. */
 extern u64 target_020b3f68_pair();
 s32 _s32_div_f(s32, s32);
-void SetWidgetSpritePriority(void *);
+void UpdateSpriteImageMatrix(void *);
 
 /* Turns the disc to the playback position: one turn per pattern
  * ((position % MUSIC_PATTERN_TIME) * 256 / MUSIC_PATTERN_TIME, in 256ths of
@@ -31,5 +31,5 @@ void RotateRecordDjDisc(RecordDj *dj) {
         angle += 0x100;
     }
     dj->controls[RECORD_DJ_DISC].rotation = (s16) (angle << 8);
-    SetWidgetSpritePriority(dj->controls[RECORD_DJ_DISC].image);
+    UpdateSpriteImageMatrix(dj->controls[RECORD_DJ_DISC].image);
 }

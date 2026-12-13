@@ -1,41 +1,31 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RemoveMatchingChannelRecords main_0201c0ac_usa_RemoveMatchingChannelRecords
-#define UpdateChannelRecordQueue_0201bfc8 target_0201bfc8
-#define ClearChannelRecord target_0201b554
-#define EnqueueChannelRecord target_0201b9c4
-#define SetRecordBlockField30 target_02018c00
-#define FindChannelSlotById target_0201bf60
-#define CopyChannelRecord target_020196a0
-#define MemCopyWrapper target_0201856c
+#define CancelWindowRecords main_0201c0ac_usa_RemoveMatchingChannelRecords
+#define RemoveQueuedRecord target_0201bfc8
 /* NAMES END */
-#include "src/guided_codegen/usa/pending_records.h"
+#include "wwdiy/multiplayer.h"
 extern "C" {
-void ClearChannelRecord(RecordQueue *, PendingRecord *),
-    EnqueueChannelRecord(RecordQueue *, PendingRecord *),
-    SetRecordBlockField30(RecordOwner *, unsigned);
-int FindChannelSlotById(RecordQueue *, PendingRecord *);
-void UpdateChannelRecordQueue_0201bfc8(RecordQueue *, PendingRecord *);
-void CopyChannelRecord(PendingRecord *, PendingRecord *);
-void MemCopyWrapper(int);
+void RemoveQueuedRecord(MpSRMgr *, MpRecord *);
 }
 
+/* Handles an MP_RECORD_10 (the sender's answer to a window record): every
+ * queued MP_RECORD_9 for the same AID, tag, window and port loses its
+ * resend interval and is taken out of the queue. */
 extern "C" void
-RemoveMatchingChannelRecords(RecordQueue *s, unsigned channel,
-                                               unsigned key, unsigned arg,
-                                               unsigned option) {
-  for (unsigned i = 0; i < s->count; ++i) {
-    PendingRecord *p = s->items[i];
-    if (p->kind == 9) {
-      bool match = p->channel == (RecordByte)channel;
+CancelWindowRecords(MpSRMgr *manager, unsigned aid, unsigned tag,
+                             unsigned window, unsigned port) {
+  for (unsigned i = 0; i < manager->queueCount; ++i) {
+    MpRecord *record = manager->queue[i];
+    if (record->kind == MP_RECORD_9) {
+      bool match = record->aid == (unsigned char)aid;
       if (match)
-        match = p->key == key;
+        match = record->u.window.tag == tag;
       if (match)
-        match = p->argument == arg;
+        match = record->u.window.window == window;
       if (match)
-        match = p->option == option;
+        match = record->u.window.port == port;
       if (match) {
-        p->status = 0;
-        UpdateChannelRecordQueue_0201bfc8(s, p);
+        record->interval = 0;
+        RemoveQueuedRecord(manager, record);
       }
     }
   }

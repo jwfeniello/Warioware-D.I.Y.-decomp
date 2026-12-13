@@ -17,7 +17,7 @@
 #define PlaySoundEffectAlt target_02005bb0
 #define PlaySoundIfEnabled target_02005b84
 #define SetSpriteAnimParams target_020118bc
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define LoadPaletteFromBuffer target_02007b0c
 /* NAMES END */
 typedef unsigned char u8;
@@ -27,7 +27,7 @@ extern u8 target_021ee15c[], gPalettes[], target_021eee54[],
 int GetSpriteShapeSizeIndex(int);
 void LoadTwoResources(void *), PlaySoundEffectAlt(void *, int),
     PlaySoundIfEnabled(void *, int), SetSpriteAnimParams(void *, int, int, int),
-    SetSpriteAnimationIndex(void *, int), AttachChildToVector_02010eb0(void *, void *),
+    SetSpriteAnimationIndex(void *, int), AddDisplayChild(void *, void *),
     LoadPaletteFromBuffer(void *, void *, int), LoadSceneResourceDefault(void *, void *, int);
 }
 extern "C" {

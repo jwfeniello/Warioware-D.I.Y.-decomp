@@ -2,49 +2,56 @@
 #define GetGraphicsTileBase main_02008ac0_usa_GetGraphicsTileBase
 #define gScreens target_020c94f4
 /* NAMES END */
+#include "wwdiy/widget.h"
 typedef unsigned char u8;
-extern "C" unsigned gScreens[];
 
-extern "C" u8 *GetGraphicsTileBase(unsigned flags) {
-  switch (flags & 48) {
-  case 16:
-    switch (flags & 12) {
-    case 4: {
+/* The character base of one BG of a screen, as an address offset. */
+#define CHAR_BASE(screen, field) ((unsigned)gScreens[screen].field << BG_CHAR_BASE_SHIFT)
+
+/* Returns the VRAM address of the characters of one target: a main or sub
+ * BG (its character base from gScreens; main BGs also add the DISPCNT
+ * character base), or the start of main or sub OBJ VRAM. 0 for anything
+ * else. */
+extern "C" u8 *GetGraphicsTileBase(unsigned target) {
+  switch (target & GRAPHICS_ENGINE_MASK) {
+  case GRAPHICS_MAIN_ENGINE:
+    switch (target & GRAPHICS_KIND_MASK) {
+    case GRAPHICS_BG: {
       unsigned offset =
-          (((*(volatile unsigned *)0x04000000) & 0x07000000) >> 24) << 16;
-      switch (flags & 3) {
+          (((*(volatile unsigned *)REG_DISPCNT) & DISPCNT_CHAR_BASE_MASK) >> DISPCNT_CHAR_BASE_SHIFT) << 16;
+      switch (target & GRAPHICS_BG_MASK) {
       case 0:
-        return (u8 *)(0x06000000 + offset + (gScreens[8] << 14));
+        return (u8 *)(VRAM_MAIN_BG + offset + CHAR_BASE(SCREEN_MAIN, bg0CharBase));
       case 1:
-        return (u8 *)(0x06000000 + offset + (gScreens[12] << 14));
+        return (u8 *)(VRAM_MAIN_BG + offset + CHAR_BASE(SCREEN_MAIN, bg1CharBase));
       case 2:
-        return (u8 *)(0x06000000 + offset + (gScreens[18] << 14));
+        return (u8 *)(VRAM_MAIN_BG + offset + CHAR_BASE(SCREEN_MAIN, unknown48));
       case 3:
-        return (u8 *)(0x06000000 + offset + (gScreens[24] << 14));
+        return (u8 *)(VRAM_MAIN_BG + offset + CHAR_BASE(SCREEN_MAIN, unknown60));
       }
       break;
     }
-    case 8:
-      return (u8 *)0x06400000;
+    case GRAPHICS_OBJ:
+      return (u8 *)VRAM_MAIN_OBJ;
     }
     break;
-  case 32:
-    switch (flags & 12) {
-    case 4: {
-      switch (flags & 3) {
+  case GRAPHICS_SUB_ENGINE:
+    switch (target & GRAPHICS_KIND_MASK) {
+    case GRAPHICS_BG: {
+      switch (target & GRAPHICS_BG_MASK) {
       case 0:
-        return (u8 *)(0x06200000 + (gScreens[82] << 14));
+        return (u8 *)(VRAM_SUB_BG + CHAR_BASE(SCREEN_SUB, bg0CharBase));
       case 1:
-        return (u8 *)(0x06200000 + (gScreens[86] << 14));
+        return (u8 *)(VRAM_SUB_BG + CHAR_BASE(SCREEN_SUB, bg1CharBase));
       case 2:
-        return (u8 *)(0x06200000 + (gScreens[92] << 14));
+        return (u8 *)(VRAM_SUB_BG + CHAR_BASE(SCREEN_SUB, unknown48));
       case 3:
-        return (u8 *)(0x06200000 + (gScreens[98] << 14));
+        return (u8 *)(VRAM_SUB_BG + CHAR_BASE(SCREEN_SUB, unknown60));
       }
       break;
     }
-    case 8:
-      return (u8 *)0x06600000;
+    case GRAPHICS_OBJ:
+      return (u8 *)VRAM_SUB_OBJ;
     }
     break;
   }

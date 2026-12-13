@@ -1,11 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectMenuEntryTab ov002_021e2114_usa_SelectMenuEntryTab
-#define StartWidgetMotionDefault target_0200d75c
+#define PushShownMotionKeyframe target_0200d75c
 #define PlayEntrySoundEffect_021e66b0 target_021e66b0
 #define MoveSpriteToObjectPos target_0200f144
 #define SetEntryAnimation target_02011960
 #define MoveControlToControl target_0200ef78
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define RefreshRankingTabs target_021e832c
 #define DrawSalesRanking target_021e8550
 /* NAMES END */
@@ -18,7 +18,7 @@ extern MemberCallbackRecord gShopSteps[];
 extern int gShopShelfPage, gShopSlot;
 void PlayEntrySoundEffect_021e66b0(ShopScene *, MenuSprite *, int), MoveSpriteToObjectPos(MenuSprite *, MenuSprite *, int, int),
     SetEntryAnimation(MenuSprite *, int, int), MoveControlToControl(MenuSprite *, MenuSprite *),
-    UpdateAnimationTimer(u8 *), StartWidgetMotionDefault(u8 *, int, int, int, int, int),
+    ClearMotion(u8 *), PushShownMotionKeyframe(u8 *, int, int, int, int, int),
     RefreshRankingTabs(ShopScene *, int), DrawSalesRanking(ShopScene *);
 }
 
@@ -43,9 +43,9 @@ extern "C" void SelectMenuEntryTab(ShopScene *scene, MenuSprite *tab) {
   u8 *motion = (u8 *)scene + 0x9088;
   *(short *)(motion + 20) = 0; /* the motion's x and y */
   *(short *)(motion + 22) = 0;
-  UpdateAnimationTimer(motion);
-  StartWidgetMotionDefault(motion, 0, -1, 256, 0, 4);
-  StartWidgetMotionDefault(motion, 8, -1, 0, 0, 0);
+  ClearMotion(motion);
+  PushShownMotionKeyframe(motion, 0, -1, 256, 0, 4);
+  PushShownMotionKeyframe(motion, 8, -1, 0, 0, 0);
   MemberCallbackRecord callback = gShopSteps[SHOP_STEP_SCROLL_FROM_WIDGET];
   callback.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
   *(MemberCallbackRecord *)&scene->entryList.step = callback;

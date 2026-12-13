@@ -15,7 +15,7 @@
 #define GetObjectArtFrameCount target_02031458
 #define CopyTilemap target_02008fe0
 #define DrawNumberAlt target_02037ad4
-#define SetupSpriteTileOffset target_02016860
+#define UploadTileLayer target_02016860
 #define ReadPackedTileRegion target_01ff8ab0
 #define AppendAnimationFrame target_0202eed8
 #define ResetGraphicsCanvasForAssetType target_021e4ff0
@@ -39,7 +39,7 @@ u8 *GetGraphicsEditTargetData(u8 *, int, int);
 void PlaySoundEffect(u8 *, int), CopyTilemap(u8 *, int, int, u8 *),
     DrawNumberAlt(u8 *, int, int, int, int, int),
     DrawNumber(u8 *, int, int, int, int, int), CopyCanvasLayerBuffer(u8 *, u8 *),
-    SetupSpriteTileOffset(u8 *), ReadPackedTileRegion(u8 *, u8 *),
+    UploadTileLayer(u8 *), ReadPackedTileRegion(u8 *, u8 *),
     AppendAnimationFrame(u8 *, int, int), ResetGraphicsCanvasForAssetType(u8 *, int, u8 *),
     UpdateFrameIndicator(u8 *), UpdateFrameAddDeleteButtons(u8 *), UpdateFrameAnimationControls(u8 *),
     UpdateFrameOverlayButton(u8 *), UpdateGraphicsMenuObjects(u8 *, int), RenderPreviousFrameOnionSkin(u8 *),
@@ -67,7 +67,7 @@ extern "C" int AnimateGraphicsFrameCreation(u8 *s, u8 *b) {
     CopyCanvasLayerBuffer(
         s + 0x1d440 + gGraphicsEditFrame * 128,
         (s + 0x1ce40 + gGraphicsEditFrame * 256 + *(int *)(s + 0x1dd40) * 128));
-    SetupSpriteTileOffset(s + 0x1ce04 + gGraphicsEditFrame * 12);
+    UploadTileLayer(s + 0x1ce04 + gGraphicsEditFrame * 12);
     ReadPackedTileRegion(
         (s + 0x1ce40 + gGraphicsEditFrame * 256 + *(int *)(s + 0x1dd40) * 128),
         GetGraphicsEditTargetData(s, gGraphicsEditTarget, gGraphicsEditFrame));

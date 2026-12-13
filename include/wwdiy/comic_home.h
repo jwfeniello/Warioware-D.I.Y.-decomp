@@ -20,9 +20,9 @@
  *
  * Under both tabs are four menu buttons: Quit, Save, View (the comic
  * player, scene mode 27, ov028) and Ship (scene mode 28). The shop (ov002,
- * StartSelectedMenuSequence) opens the screen read-only (gEditLock 1,
+ * StartItemEditor) opens the screen read-only (gEditLock 1,
  * "Quit viewing comic?") on a comic it loaded into work buffer 0; the
- * Super MakerMatic 21 (ov008, EnterSceneMode18WithDefaultRecord) opens it
+ * Super MakerMatic 21 (ov008, OpenComicMaker) opens it
  * on the comic in work buffer 1.
  *
  * Old names of this overlay ("record tabs", "record slot", "transfer
@@ -31,7 +31,7 @@
  * menu pass); notes: the ov014 notes (to become docs/game_menus.md).
  *
  * The scene object derives from SceneBase (wwdiy/scene.h); its members
- * come from the constructor (ConstructOverlay14Scene) and the destructors.
+ * come from the constructor (ConstructComicHome) and the destructors.
  * Only fields that matched code uses are named; the gaps are padding named
  * after their start offset. COMIC_HOME_FIELD checks each named field's
  * offset when a source includes this header. C and C++ compatible, plain C
@@ -50,7 +50,7 @@
 
 /* ---- The comic -------------------------------------------------------------
  * A kind 2 creation (SAVE_KIND_COMIC of wwdiy/save.h), 0x3800 bytes
- * (ClearBuffer3800_020320d0, AreComicsEqual). GetRecordSlotData (0x02032274,
+ * (ClearBuffer3800_020320d0, AreComicsEqual). GetComicPanel (0x02032274,
  * proposed GetComicPanel) returns panels[panel]; IsComicPanelDrawn tests
  * it for a set pixel. */
 #define COMIC_HOME_PANELS 4
@@ -140,7 +140,7 @@ COMIC_HOME_CHECK(sizeof(ComicData) == COMIC_BYTES);
 #define COMIC_MODE_PAINT 11            /* ov017 paint screen */
 #define COMIC_MODE_HOME 18             /* this screen */
 #define COMIC_MODE_PLAYER 27           /* ov028 comic player (View) */
-/* Ship: passed to SetSpriteAnimation (0x02002288, a scene manager call).
+/* Ship: passed to ReplaceSceneMode (0x02002288, a scene manager call).
  * The screen keeps its tab and panel when the manager's current mode
  * (manager + 0x74) is this one on entry. */
 #define COMIC_MODE_SHIP 28
@@ -173,9 +173,9 @@ COMIC_HOME_CHECK(sizeof(ComicData) == COMIC_BYTES);
 
 /* The arguments every prompt here passes to SizePromptToText after the
  * message: SceneBase.textFirstTile, unknown198, the open and close sounds
- * and the extra height (the menu_ui notes). ConfigurePromptActions_02038290
- * then opens it as a two-button choice (yes, no), ConfigurePromptWindow_02038514
- * with one button and ConfigurePromptWindow_020386ec with none (the
+ * and the extra height (the menu_ui notes). ShowPromptChoice2
+ * then opens it as a two-button choice (yes, no), ShowPromptSingleA
+ * with one button and ShowPromptPlain with none (the
  * saving window). */
 #define COMIC_PROMPT_ARGS 640, 1, 11, 12, 20
 
@@ -189,11 +189,11 @@ COMIC_HOME_CHECK(sizeof(ComicData) == COMIC_BYTES);
 /* data_020ca010, probably the menu music player: ResetMenuSoundState(.., 16)
  * before the screen fades out. */
 #define COMIC_MUSIC_FADE_FRAMES 16
-/* The fade: ShowControlWithParams(&fade, mode, COMIC_FADE_FRAMES, 1, 1). */
+/* The fade: StartDisplayFade(&fade, mode, COMIC_FADE_FRAMES, 1, 1). */
 #define COMIC_FADE_IN 1
 #define COMIC_FADE_OUT 2
 #define COMIC_FADE_FRAMES 16
-/* RestartControlAnimation(&base.control, n) before its `done` runs: 8
+/* StartMotionDelay(&base.control, n) before its `done` runs: 8
  * frames, or 32 after an import. */
 #define COMIC_CONTROL_FRAMES 8
 #define COMIC_CONTROL_FRAMES_LONG 32
@@ -330,13 +330,13 @@ enum ComicMenuButton {
 #define COMIC_PREVIEW_FRAME_Y 3
 #define COMIC_PREVIEW_FRAME_WIDTH 26
 #define COMIC_PREVIEW_FRAME_HEIGHT 18
-/* The keyboard: its layout (InitializeNameKeyboardLayout(keyboard, 880,
+/* The keyboard: its layout (LoadKeyboard(keyboard, 880,
  * 12, 104, 52)), as the other title keyboards. */
 #define COMIC_KEYBOARD_ARGS 880, 12, 104, 52
 
 /* ---- Controls ---------------------------------------------------------- */
 
-/* A page tab: a 0x174-byte button (ConstructDerivedObject,
+/* A page tab: a 0x174-byte button (ConstructDisplayButton,
  * DestructWidget_020129c0). */
 typedef struct ComicTab {
     MenuSprite sprite;
@@ -351,7 +351,7 @@ typedef struct ComicSpriteAttributes {
     unsigned short palette : 4;
 } ComicSpriteAttributes;
 
-/* The 0xE8-byte group in front of the tabs (InitCallbackWidget,
+/* The 0xE8-byte group in front of the tabs (ConstructRadioButtonContainer,
  * DestructWidgetBase_02012a18): `selected` is the tab pressed. */
 typedef struct ComicTabGroup {
     unsigned char head[0x20];
@@ -365,12 +365,12 @@ COMIC_HOME_FIELD(ComicTabGroup, selected, 0xD6);
 COMIC_HOME_CHECK(sizeof(ComicTabGroup) == 0xE8);
 
 /* The saving window (MenuPromptSprite, wwdiy/menu_ui.h), placed at (128, 108)
- * and opened by ConfigurePromptWindow_020386ec; the screen's frame update calls
+ * and opened by ShowPromptPlain; the screen's frame update calls
  * IncrementCounter only while its state is 0. */
 
 /* The screen fade control is SceneFade (wwdiy/menu_ui.h). */
 
-/* The lesson script (InitPromptSprite, DestructTextPanel): set up only
+/* The lesson script (ConstructEventProc, DestructTextPanel): set up only
  * when CheckScriptSceneReady says a script runs; it gets pointers to the
  * scene's prompt parts (RecordHomeScript in wwdiy/record_home.h). */
 typedef struct ComicScript {
@@ -392,8 +392,8 @@ COMIC_HOME_FIELD(ComicScript, windowFrame, 0x110);
 COMIC_HOME_FIELD(ComicScript, text, 0x124);
 COMIC_HOME_CHECK(sizeof(ComicScript) == 0x30C);
 
-/* The tile placement of the large panel (InitWidgetArray at construction,
- * InitPreviewDescriptor, DrawTileGraphicToLayers): word 0 points at the
+/* The tile placement of the large panel (InitTileLayer at construction,
+ * SetTileLayer, MapTileLayerToBg): word 0 points at the
  * image drawn. */
 typedef struct ComicPreviewView {
     CanvasSurface *image;
@@ -401,7 +401,7 @@ typedef struct ComicPreviewView {
 } ComicPreviewView;
 COMIC_HOME_CHECK(sizeof(ComicPreviewView) == 0xC);
 
-/* The scene's help text is SceneBase.helpText (wwdiy/scene.h); ResetScrollState
+/* The scene's help text is SceneBase.helpText (wwdiy/scene.h); RestartHelpText
  * restarts it. */
 
 /* ---- The scene -------------------------------------------------------------
@@ -417,7 +417,7 @@ typedef struct ComicHome {
     /* 0x2528 the panels' thumbnails, 8 x 8 tiles each (drawn by
      * func_ov014_021e1f4c, not matched). */
     CanvasSurface thumbnails[COMIC_HOME_PANELS];
-    /* 0x25C8 0x14-byte tilemaps (ConstructSceneControlBase,
+    /* 0x25C8 0x14-byte tilemaps (ConstructTilemap,
      * LoadScreenTilemap): the frame around the large panel (MTHCanvas.NSCR). */
     unsigned char previewFrame[0x14];
     unsigned char tabBackgrounds[COMIC_HOME_TABS][0x14]; /* 0x25DC MTH0.NSCR, MTH1.NSCR on main BG0 */
@@ -458,7 +458,7 @@ typedef struct ComicHome {
     /* 0x12968 the panel shown large: the chosen panel, or in the import
      * picker the chosen panel of the other comic. */
     int shownPanel;
-    /* 0x1296C the virtual base (ConstructResourceHandle, built first): its
+    /* 0x1296C the virtual base (ConstructTask, built first): its
      * vtable. The code finds it through vtable[-3]. */
     void *virtualBase;
 } ComicHome;
@@ -519,7 +519,7 @@ COMIC_HOME_FIELD(ComicHome, shownPanel, 0x12968);
 COMIC_HOME_FIELD(ComicHome, virtualBase, 0x1296C);
 COMIC_HOME_FIELD(ComicHome, base.helpText, 0x22E4);
 #define COMIC_HELP(home) SCENE_HELP_TEXT(&(home)->base)
-/* SceneBase.widgets[0] byte 0x2C, bit 0 of which SetAnimationActive
+/* SceneBase.widgets[0] byte 0x2C, bit 0 of which SetMotionReverse
  * writes: set while a message is shown on the prompt background and
  * cleared when it goes. */
 #define COMIC_WIDGET_ACTIVE_BYTE 0x2C

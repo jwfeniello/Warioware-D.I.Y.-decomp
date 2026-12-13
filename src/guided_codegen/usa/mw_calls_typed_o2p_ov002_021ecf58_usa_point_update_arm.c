@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CloseNameKeyboard ov002_021ecf58_usa_point_update
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define ReleaseKeyboardSprites target_0203b2e8
 #define SetViewDisplay target_021e66e0
 #define LoadViewBackgrounds target_021e69a8
@@ -16,7 +16,7 @@ typedef unsigned int undefined4;
 
 extern u8 target_020c0b64[];   /* gShopView (wwdiy/shop.h) */
 extern u8 target_021ef7c0[];   /* gShopSteps */
-extern void ShowControlWithParams();
+extern void StartDisplayFade();
 extern void ReleaseKeyboardSprites();
 extern void SetViewDisplay();
 extern void LoadViewBackgrounds();
@@ -37,7 +37,7 @@ void CloseNameKeyboard(undefined *scene)
   SetViewDisplay(scene,(*(u32 *)target_020c0b64),0,1);
   LoadViewBackgrounds(scene,(*(u32 *)target_020c0b64),0,1);
   SetUpViewControls(scene,(*(u32 *)target_020c0b64));
-  ShowControlWithParams(scene + 0x2208c,1,0x10,1,'\x01');
+  StartDisplayFade(scene + 0x2208c,1,0x10,1,'\x01');
   {
       struct Point { int x,y; } point;
       point.x = (*(u32 *)(target_021ef7c0+0x98));

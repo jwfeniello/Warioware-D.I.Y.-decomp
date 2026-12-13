@@ -1,8 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define MixStereoSamples main_02006688_usa_Function
+#define StreamEffectDistort main_02006688_usa_Function
 #define _s32_div_f target_020b3f68
 #define RuntimeU32Div target_020b4174
 /* NAMES END */
+#include "wwdiy/system.h"
 typedef unsigned char u8;
 typedef signed short s16;
 typedef unsigned int u32;
@@ -13,14 +14,14 @@ u32 RuntimeU32Div(u32 num, u32 den);
 s32 _s32_div_f(s32 num, s32 den);
 }
 
-struct State {
-    u32 counter;
-    u8 level;
-    s16 *hist;
-    u32 *rate;
-};
-
-extern "C" void MixStereoSamples(s16 *left, s16 *right, u32 count, int skip, void *arg)
+/* Stream effect 4 (SOUND_EFFECT_DISTORT; the name StreamEffectDistort is
+ * probably wrong), called for each block of the left and right channels
+ * (`count` bytes, count / 2 samples each): amplifies by 8 to 20 with the
+ * level, clips to 16 bits, adds the noise file (samples, the part for this
+ * callback of 15) and scales the result down (to 0.2-0.1 of it with the
+ * level, or by *rate / 250 when that is set). Does nothing when `skip` is set or there is no state or
+ * noise. */
+extern "C" void StreamEffectDistort(s16 *left, s16 *right, u32 count, int skip, void *arg)
 {
     u32 level;
     s32 drive;
@@ -31,14 +32,14 @@ extern "C" void MixStereoSamples(s16 *left, s16 *right, u32 count, int skip, voi
     s16 *hist;
     u32 i;
 
-    State *state;
+    SoundEffectState *state;
     if (skip != 0)
         return;
-    state = (State *)arg;
-    if (state == 0 || state->hist == 0)
+    state = (SoundEffectState *)arg;
+    if (state == 0 || state->samples == 0)
         return;
     state->counter++;
-    if (state->counter >= 15)
+    if (state->counter >= SOUND_EFFECT_PERIOD)
         state->counter = 0;
     level = state->level;
     drive = _s32_div_f((level * 3) << 14, 0x7f) + 0x8000;
@@ -47,7 +48,7 @@ extern "C" void MixStereoSamples(s16 *left, s16 *right, u32 count, int skip, voi
     rate = state->rate;
     if (rate != 0 && *rate != 0)
         volume = RuntimeU32Div(*rate << 12, 0xfa);
-    hist = state->hist;
+    hist = state->samples;
     feedback = _s32_div_f(drive, 0x50);
 
     for (i = 0; i < (count >> 1); i++) {

@@ -3,7 +3,7 @@
 #define SetTextFieldValue ov002_021ed090_usa_point_update
 #define DrawEditorTextFieldTiles target_020399c8
 #define CloseMessageWindow target_02043ad0
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -14,7 +14,7 @@ typedef s32 M2C_UNK;
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 
 extern M2C_UNK target_021ef7c0;   /* gShopSteps (wwdiy/shop.h) */
-extern s32 SetAnimationActive();
+extern s32 SetMotionReverse();
 extern s32 DrawEditorTextFieldTiles();
 extern s32 CloseMessageWindow();
 
@@ -32,7 +32,7 @@ void SetTextFieldValue(void *scene, s8 value, u8 immediate) {
         return;
     }
     VOL_FIELD(scene, s8 *, 0x179BC) = value;
-    SetAnimationActive(scene + 0x17900, 1);
+    SetMotionReverse(scene + 0x17900, 1);
     CloseMessageWindow((s32) (scene + 0x23E8), 0);
     {
         struct Point { s32 x, y; } point;

@@ -8,12 +8,8 @@
 #define strcpy target_020ab428
 #define strncpy target_020ab4f0
 /* NAMES END */
+#include "wwdiy/widget.h"
 typedef unsigned char u8;
-struct Text {
-  const u8 *source;
-  u8 *buffer;
-  const u8 *replacements[17];
-};
 extern "C" {
 u8 *AllocWithFlags(unsigned, int);
 void FreeHeapLocked(void *), MemCopyBytes(void *, const void *, unsigned);
@@ -25,38 +21,42 @@ u8 *strcpy(u8 *, const u8 *);
 void *strncpy(void *, const void *, unsigned);
 }
 
-extern "C" u8 *ExpandTextMarkers(Text *text, const u8 *p) {
-  if (text->buffer) {
-    FreeHeapLocked(text->buffer);
-    text->buffer = 0;
+/* Copies `text` into a new buffer of `message` (freeing the old one), with
+ * each marker tag n replaced by the string args[n]; markers without an
+ * argument are dropped, other tags are copied as they are. Returns the
+ * copy. */
+extern "C" u8 *ExpandTextMarkers(MessageText *message, const u8 *text) {
+  if (message->text) {
+    FreeHeapLocked(message->text);
+    message->text = 0;
   }
-  text->source = p;
-  u8 *out = text->buffer = AllocWithFlags(4096, 0);
+  message->source = text;
+  u8 *out = message->text = AllocWithFlags(MESSAGE_TEXT_SIZE, 0);
   *out = 0;
-  while (*p) {
-    if (*p == 26) {
-      const u8 *code = p;
-      int len = (signed char)p[1];
-      p += len;
-      if (code[2] == 254) {
-        int index = code[3];
-        if (index >= 0 && index < 17 && text->replacements[index]) {
-          strcpy(out, text->replacements[index]);
-          out += Strlen_020ab40c(text->replacements[index]);
+  while (*text) {
+    if (*text == TEXT_TAG) {
+      const u8 *tag = text;
+      int length = (signed char)text[TEXT_TAG_LENGTH];
+      text += length;
+      if (tag[TEXT_TAG_GROUP] == TEXT_GROUP_MARKER) {
+        int index = tag[TEXT_TAG_ARG0];
+        if (index >= 0 && index < MESSAGE_ARGS && message->args[index]) {
+          strcpy(out, message->args[index]);
+          out += Strlen_020ab40c(message->args[index]);
           *out = 0;
         }
       } else {
-        MemCopyBytes(out, code, len);
-        out += len;
+        MemCopyBytes(out, tag, length);
+        out += length;
         *out = 0;
       }
     } else {
-      int len = GetUtf8SequenceLength(p);
-      strncpy(out, p, len);
-      p += len;
-      out += len;
+      int length = GetUtf8SequenceLength(text);
+      strncpy(out, text, length);
+      text += length;
+      out += length;
       *out = 0;
     }
   }
-  return text->buffer;
+  return message->text;
 }

@@ -4,12 +4,12 @@
 #define ConstructArrayElements target_020b5f70
 #define ConstructTilemap target_02008c18
 #define DestructTilemap target_02008c44
-#define ConstructWidgetList_02011758 target_02011758
+#define ConstructSpriteB target_02011758
 #define DestructWidget_02012898 target_02012898
 #define ConstructImageBuffer target_01ff81c4
 #define DestructImageBuffer target_01ff81fc
 #define InitSoundHandle target_02005b54
-#define ConstructResourceHandle target_0200138c
+#define ConstructTask target_0200138c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -25,15 +25,15 @@ s32 DestructWidget_02012898(void *);
 void * DestructImageBuffer(void *);
 void * InitSoundHandle(void *);
 void * DestructTilemap(void *);
-void * ConstructWidgetList_02011758(void *);
+void * ConstructSpriteB(void *);
 void * target_021de4e0(void *, M2C_UNK *);
 void ConstructImageBuffer(void *);
-void ConstructResourceHandle(void *);
+void ConstructTask(void *);
 void ConstructTilemap(void *);
 void ConstructArrayElements(void *, s32, s32, void *, void *);
 
 void * ConstructMicrogameScene_021e8080(void *arg0) {
-    ConstructResourceHandle(((void *)arg0) + 0x461B0);
+    ConstructTask(((void *)arg0) + 0x461B0);
     target_021de4e0(arg0, &target_021ed894);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021ede50;
     M2C_FIELD(arg0, M2C_UNK **, 0x461B0) = &target_021edfb0;
@@ -57,16 +57,16 @@ void * ConstructMicrogameScene_021e8080(void *arg0) {
     ConstructArrayElements(((void *)arg0) + 0x427DC, 6, 0x14, ConstructTilemap, DestructTilemap);
     ConstructArrayElements(((void *)arg0) + 0x42854, 3, 0x14, ConstructTilemap, DestructTilemap);
     InitSoundHandle(((void *)arg0) + 0x42890);
-    ConstructArrayElements(((void *)arg0) + 0x42898, 6, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructArrayElements(((void *)arg0) + 0x43138, 3, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructArrayElements(((void *)arg0) + 0x43588, 4, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructArrayElements(((void *)arg0) + 0x43B48, 4, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructArrayElements(((void *)arg0) + 0x44108, 7, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructWidgetList_02011758(((void *)arg0) + 0x44B18);
-    ConstructArrayElements(((void *)arg0) + 0x44C88, 2, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructWidgetList_02011758(((void *)arg0) + 0x44F68);
-    ConstructArrayElements(((void *)arg0) + 0x450D8, 0xA, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructWidgetList_02011758(((void *)arg0) + 0x4602C);
+    ConstructArrayElements(((void *)arg0) + 0x42898, 6, 0x170, ConstructSpriteB, DestructWidget_02012898);
+    ConstructArrayElements(((void *)arg0) + 0x43138, 3, 0x170, ConstructSpriteB, DestructWidget_02012898);
+    ConstructArrayElements(((void *)arg0) + 0x43588, 4, 0x170, ConstructSpriteB, DestructWidget_02012898);
+    ConstructArrayElements(((void *)arg0) + 0x43B48, 4, 0x170, ConstructSpriteB, DestructWidget_02012898);
+    ConstructArrayElements(((void *)arg0) + 0x44108, 7, 0x170, ConstructSpriteB, DestructWidget_02012898);
+    ConstructSpriteB(((void *)arg0) + 0x44B18);
+    ConstructArrayElements(((void *)arg0) + 0x44C88, 2, 0x170, ConstructSpriteB, DestructWidget_02012898);
+    ConstructSpriteB(((void *)arg0) + 0x44F68);
+    ConstructArrayElements(((void *)arg0) + 0x450D8, 0xA, 0x170, ConstructSpriteB, DestructWidget_02012898);
+    ConstructSpriteB(((void *)arg0) + 0x4602C);
     M2C_FIELD(arg0, s32 *, 0x422EC) = 0;
     M2C_FIELD(arg0, s32 *, 0x422F0) = 0;
     M2C_FIELD(arg0, s32 *, 0x422F4) = 0;

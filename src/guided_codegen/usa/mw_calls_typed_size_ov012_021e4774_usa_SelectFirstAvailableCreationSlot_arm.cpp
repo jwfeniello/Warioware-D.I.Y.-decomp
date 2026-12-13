@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartMakerObjectImport ov012_021e4774_usa_SelectFirstAvailableCreationSlot
 #define SetControlVisibility target_0200ea20
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define OpenMakerImportObjectPicker target_021e45a8
 #define MoveControlToControl target_0200ef78
 #define SeekControlAnimationToEnd target_0200e360
@@ -11,7 +11,7 @@ typedef unsigned char u8;
 extern "C" {
 extern int gMakerObject;
 void SetControlVisibility(void *control, int visible), MoveControlToControl(void *control, void *target),
-    SetAnimationActive(void *control, int active), OpenMakerImportObjectPicker(MicrogameMaker *scene),
+    SetMotionReverse(void *control, int active), OpenMakerImportObjectPicker(MicrogameMaker *scene),
     SeekControlAnimationToEnd(void *control);
 }
 
@@ -30,13 +30,13 @@ extern "C" void StartMakerObjectImport(MicrogameMaker *scene) {
       scene->importWidgets[IMPORT_CURSOR].id = i;
       MoveControlToControl(&scene->importWidgets[IMPORT_CURSOR], object);
       gMakerObject = i;
-      SetAnimationActive(&scene->objectNameList, 0);
+      SetMotionReverse(&scene->objectNameList, 0);
       break;
     }
   }
   SetControlVisibility(&scene->importWidgets[IMPORT_BUTTON_OK],
                        MENU_CONTROL_BITS(&scene->importWidgets[IMPORT_CURSOR])->visible != 0);
-  SetAnimationActive(&scene->costList, 0);
+  SetMotionReverse(&scene->costList, 0);
   OpenMakerImportObjectPicker(scene);
   SeekControlAnimationToEnd(&scene->base.widgets[0]);
 }

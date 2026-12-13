@@ -3,12 +3,13 @@
 #define PlaySoundEffectAlt target_02005bb0
 #define ReturnToPreviousScene target_020022b0
 #define CommitSaveWithWorkerSync target_0202c25c
+#define gLid target_021a2b3c
 /* NAMES END */
 #include "wwdiy/microgame_play.h"
 #include "wwdiy/save.h"
 extern "C" {
 /* data_021a2b3c, the object InitLidCallbacks gets at start-up. */
-extern unsigned char target_021a2b3c[];
+extern unsigned char gLid[];
 extern SaveManager gSaveManager;
 extern u8 gSaveMenuEntryState[MENU_ENTRIES];
 extern SaveManagerHigh gSaveManagerHigh;
@@ -31,7 +32,7 @@ void ReturnToPreviousScene(void *), PlaySoundEffectAlt(unsigned char *, int),
  * in every mode but PLAY_MODE_SETS_TO_BOSS. */
 extern "C" void LeavePlayScene(MicrogamePlay *play) {
   ReturnToPreviousScene(play->manager);
-  target_021a2b3c[LID_STATE_BYTE] |= LID_STATE_PLAYING;
+  gLid[LID_STATE_BYTE] |= LID_STATE_PLAYING;
   PlaySoundEffectAlt(play->music, 0);
   PlaySoundEffectAlt(play->music2, 0);
   PlaySoundEffectAlt(play->effectSounds, 0);

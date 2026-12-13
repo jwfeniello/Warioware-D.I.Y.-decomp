@@ -1,7 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gSound target_020ca010
 #define gNoCallback target_020bfc00
 #define PlaySoundEffect target_02005ba4
-#define StartScreenFadeOnce target_02005f30
+#define PlayMusicOnce target_02005f30
 #define CheckFileExistsWhenIdle target_0200604c
 #define IsSceneEnabled target_02039dbc
 #define GetMessageString target_0200c3cc
@@ -18,9 +19,9 @@ extern MemberCallbackRecord gComicHomeCallbacks[COMIC_HOME_CALLBACKS];
  * u8 pointers. */
 #define SCENE(home) ((u8 *)(home))
 extern "C" {
-extern u8 target_020ca010[];
+extern u8 gSound[];
 void PlaySoundEffect(unsigned char *, int);
-void StartScreenFadeOnce(u8 *, int);
+void PlayMusicOnce(u8 *, int);
 int CheckFileExistsWhenIdle(u8 *, int);
 int IsSceneEnabled();
 }
@@ -40,10 +41,10 @@ extern "C" void ov014_021e102c_usa_UpdateControlCallbacks(ComicHome *home,
   int message = GetMessageString(gMessageBank, COMIC_MSG_PANEL_IMPORTED);
   SizePromptToText(SCENE(home), home->windowFrame, message, COMIC_PROMPT_ARGS);
   ShowPromptSingleA(SCENE(home), gNoCallback, gNoCallback);
-  int loaded = CheckFileExistsWhenIdle(target_020ca010, MENU_MUSIC_GROUP);
+  int loaded = CheckFileExistsWhenIdle(gSound, MENU_MUSIC_GROUP);
   int enabled = IsSceneEnabled();
   if (enabled != 0) {
-    StartScreenFadeOnce(target_020ca010, MENU_MUSIC_SEQUENCE);
+    PlayMusicOnce(gSound, MENU_MUSIC_SEQUENCE);
   }
   PlaySoundEffect(home->base.sounds[0], COMIC_SOUND_PANEL_ADDED);
 }

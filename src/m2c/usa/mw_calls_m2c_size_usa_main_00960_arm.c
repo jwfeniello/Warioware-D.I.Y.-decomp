@@ -1,22 +1,22 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define FinishBackgroundOperation main_02020c98_usa_m2c
+#define BeginTransferOperation main_02020c98_usa_m2c
 #define FinishPendingOperation main_02020ce8_usa_m2c
-#define MemClearWrapper target_02020b8c
+#define TransferAssertFailed target_02020b8c
 /* NAMES END */
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef signed char s8;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
- MemClearWrapper();
+ TransferAssertFailed();
 
-void FinishBackgroundOperation(void *arg0) {
+void BeginTransferOperation(void *arg0) {
     if (M2C_FIELD(arg0, u8 *, 4) == 0) {
-        MemClearWrapper(0x1A8);
+        TransferAssertFailed(0x1A8);
     }
     if (M2C_FIELD(arg0, u8 *, 3) != 0) {
-        MemClearWrapper(0x1A9);
+        TransferAssertFailed(0x1A9);
     }
     if (M2C_FIELD(arg0, u8 *, 2) == 0) {
         M2C_FIELD(arg0, u8 *, 4) = 0U;
@@ -26,10 +26,10 @@ void FinishBackgroundOperation(void *arg0) {
 
 void FinishPendingOperation(void *arg0) {
     if (M2C_FIELD(arg0, u8 *, 2) == 0) {
-        MemClearWrapper(0x1B6);
+        TransferAssertFailed(0x1B6);
     }
     if (M2C_FIELD(arg0, u8 *, 1) != 0) {
-        MemClearWrapper(0x1B7);
+        TransferAssertFailed(0x1B7);
     }
     if (M2C_FIELD(arg0, u8 *, 4) == 0) {
         M2C_FIELD(arg0, u8 *, 2) = 0U;

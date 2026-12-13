@@ -1,14 +1,14 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ClearFlagAndRefresh_0200d49c main_0200d49c_usa_m2c
-#define SetFlagAndRefresh_0200d480 main_0200d480_usa_m2c
-#define UpdateAnimationTimer main_0200d814_usa_m2c
+#define JumpMotionToEnd main_0200d49c_usa_m2c
+#define JumpMotionToStart main_0200d480_usa_m2c
+#define ClearMotion main_0200d814_usa_m2c
 #define DestroyVectorStorage_0200db3c main_0200db3c_usa_m2c
 #define DestroyVectorStorage_0200dc54 main_0200dc54_usa_m2c
 #define MemClear target_020b68d0
 #define OperatorDelete_02002878 target_02002878
 #define SeekKeyframeToEnd target_0200d3d8
-#define ResetAnimationTimer_0200d4b4 target_0200d4b4
+#define RewindMotion target_0200d4b4
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -18,24 +18,24 @@ typedef s32 M2C_UNK;
 
  OperatorDelete_02002878();
  SeekKeyframeToEnd();
- ResetAnimationTimer_0200d4b4();
+ RewindMotion();
  MemClear();
 
-void ClearFlagAndRefresh_0200d49c(void *arg0) {
+void JumpMotionToEnd(void *arg0) {
     M2C_FIELD(arg0, u8 *, 8) = (u8) (M2C_FIELD(arg0, u8 *, 8) & ~1);
     SeekKeyframeToEnd();
 }
 
-void SetFlagAndRefresh_0200d480(void *arg0) {
+void JumpMotionToStart(void *arg0) {
     M2C_FIELD(arg0, u8 *, 8) = (u8) ((M2C_FIELD(arg0, u8 *, 8) & ~1) | 1);
     SeekKeyframeToEnd();
 }
 
-void UpdateAnimationTimer(void *arg0) {
+void ClearMotion(void *arg0) {
     M2C_UNK sp0;
     s32 temp_r4;
 
-    ResetAnimationTimer_0200d4b4();
+    RewindMotion();
     temp_r4 = M2C_FIELD(arg0, s32 *, 0x24);
     MemClear(&sp0, 1);
     M2C_FIELD(arg0, s32 *, 0x24) = (s32) (M2C_FIELD(arg0, s32 *, 0x24) - temp_r4);

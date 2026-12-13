@@ -6,7 +6,7 @@
 #define IsRecordSongBlank target_021e2044
 #define GetMessageString target_0200c3cc
 #define LoadTileResourceAt target_02008fac
-#define ResetScrollState target_02017330
+#define RestartHelpText target_02017330
 #define gBgLayers target_021a0ad0
 /* NAMES END */
 #include "wwdiy/record_home.h"
@@ -14,7 +14,7 @@ typedef unsigned char u8;
 extern "C" {
 extern u8 gMessageBank[];
 void LoadTileResourceAt(BgLayer *, int, void *), SetControlVisibility(void *, int),
-    ResetScrollState(void *), ApplyRecordEditLock(RecordHome *);
+    RestartHelpText(void *), ApplyRecordEditLock(RecordHome *);
 int IsRecordSongBlank(RecordHome *);
 const char *GetMessageString(u8 *, int);
 }
@@ -59,7 +59,7 @@ extern "C" void SelectPreviewScenePage(RecordHome *home) {
     RECORD_HOME_HELP(home)->text = GetMessageString(gMessageBank, RECORD_HOME_MSG_TITLE_HELP);
     break;
   }
-  ResetScrollState(home->base.helpText);
+  RestartHelpText(home->base.helpText);
   RECORD_HOME_HELP(home)->changed = 1;
   ApplyRecordEditLock(home);
 }

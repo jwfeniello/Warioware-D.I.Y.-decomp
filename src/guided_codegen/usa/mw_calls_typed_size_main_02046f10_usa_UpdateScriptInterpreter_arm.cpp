@@ -2,7 +2,7 @@
 #define UpdateScriptInterpreter main_02046f10_usa_UpdateScriptInterpreter
 #define IsTutorialScriptDone target_02034e88
 #define gTutorialScript target_021cc990
-#define UpdateChildWidgetsWithTime target_0200fef8
+#define TickDisplayContainer target_0200fef8
 #define AdvanceScriptCommand target_02034ec0
 #define UpdateScriptTouchInputAnimation target_0204cfe0
 #define ExecuteScriptCommand target_0204700c
@@ -17,7 +17,7 @@ struct ScriptState {
 };
 extern "C" {
 extern ScriptState gTutorialScript;
-void UpdateChildWidgetsWithTime(EventProc *), AdvanceScriptCommand(ScriptState *),
+void TickDisplayContainer(EventProc *), AdvanceScriptCommand(ScriptState *),
     UpdateScriptTouchInputAnimation(EventProc *);
 int IsTutorialScriptDone(ScriptState *), ExecuteScriptCommand(EventProc *, int);
 }
@@ -30,7 +30,7 @@ int IsTutorialScriptDone(ScriptState *), ExecuteScriptCommand(EventProc *, int);
  * unless it is SCRIPT_COMMAND_WAIT or the script ended. Then the touch
  * input animation, when on. */
 extern "C" void UpdateScriptInterpreter(EventProc *proc) {
-  UpdateChildWidgetsWithTime(proc);
+  TickDisplayContainer(proc);
   ScriptState *state = &gTutorialScript;
   if (IsTutorialScriptDone(state))
     return;

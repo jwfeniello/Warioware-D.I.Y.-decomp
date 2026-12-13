@@ -1,32 +1,39 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ProcessScriptOperandWidth main_0200b9d8_usa_operand_width
+#define HandleTextColorTag main_0200b9d8_usa_operand_width
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/widget.h"
 
-void  ProcessScriptOperandWidth(int a1, void *a2)
+/* Byte `field` of the tag (TEXT_TAG_GROUP etc.), from info->text, which
+ * is at the length byte. */
+#define TAG(field) tag[(field) - TEXT_TAG_LENGTH]
+
+/* Tag callback of the text drawing: moves past the tag, and for a colour
+ * tag (group TEXT_GROUP_COLOR, ARG0 0) sets the drawing colour from
+ * colour code ARG2: 0, 2, 3 and 4 give colours 2, 5, 8 and 11. */
+void HandleTextColorTag(int c, TextTagInfo *info)
 {
-  unsigned char *v2;
+  const unsigned char *tag;
 
-  if ( a1 == 26 )
+  if ( c == TEXT_TAG )
   {
-    v2 = *((unsigned char **)a2 + 4);
-    *((unsigned char **)a2 + 4) = (v2 + *v2) - 1;
-    if ( v2[1] == 255 && v2[2] == 0 )
+    tag = info->text;
+    info->text = (tag + TAG(TEXT_TAG_LENGTH)) - 1;
+    if ( TAG(TEXT_TAG_GROUP) == TEXT_GROUP_COLOR && TAG(TEXT_TAG_ARG0) == 0 )
     {
-      switch ( v2[4] )
+      switch ( TAG(TEXT_TAG_ARG2) )
       {
         case 0u:
-          *((u32 *)a2 + 7) = 2;
+          info->color = 2;
           break;
         case 2u:
-          *((u32 *)a2 + 7) = 5;
+          info->color = 5;
           break;
         case 3u:
-          *((u32 *)a2 + 7) = 8;
+          info->color = 8;
           break;
         case 4u:
-          *((u32 *)a2 + 7) = 11;
+          info->color = 11;
           break;
         default:
           return;

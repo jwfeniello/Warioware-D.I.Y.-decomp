@@ -1,17 +1,22 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetAnimationCallback main_0200ee5c_usa_SetAnimationCallback
-#define SetAnimationActive target_0200ee2c
+#define PlayMotionWithCallback main_0200ee5c_usa_SetAnimationCallback
+#define SetMotionReverse target_0200ee2c
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/display.h"
 class Receiver;
-typedef void (Receiver::*Callback)(u8 *);
-extern "C" void SetAnimationActive(u8 *, int);
+typedef void (Receiver::*Callback)(DisplayObject *);
+/* 0x0200ee2c: sets the motion's direction (MotionControl.reverse) and
+ * runs the callback of that end at once if the motion is already there. */
+extern "C" void SetMotionReverse(DisplayObject *, int reverse);
 
-extern "C" void SetAnimationCallback(u8 *self, int first,
-                                                       Callback callback) {
-  if (first)
-    *(Callback *)(self + 0xac) = callback;
+/* Plays the object's motion backwards (`reverse` nonzero) with `callback`
+ * as callbackAC, called on reaching the start, or forwards with it as
+ * `done`, called on reaching the end. */
+extern "C" void PlayMotionWithCallback(DisplayObject *object, int reverse,
+                                     Callback callback) {
+  if (reverse)
+    *(Callback *)&object->callbackAC = callback;
   else
-    *(Callback *)(self + 0xb4) = callback;
-  SetAnimationActive(self, first);
+    *(Callback *)&object->done = callback;
+  SetMotionReverse(object, reverse);
 }

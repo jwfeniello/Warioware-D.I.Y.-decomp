@@ -1,10 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartStageParadeTracks ov023_021eadc0_usa_StartStageParadeTracks
 #define gPlayTempo target_020c0b70
-#define StartWidgetMotionDefault target_0200d75c
+#define PushShownMotionKeyframe target_0200d75c
 #define _s32_div_f target_020b3f68
 #define SetControlVisibility target_0200ea20
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define SetSpriteAnimationIndex target_0200aa2c
 #define gPlayMaxLives target_021a2c44
 #define PlaySoundIfEnabled target_02005b84
@@ -41,8 +41,8 @@ extern int target_021ee0a4[], target_021ee08c[], target_021ee098[];
 }
 extern "C" {
 extern u8 target_021ee330[], target_021ee3b4[];
-void UpdateAnimationTimer(void *),
-    StartWidgetMotionDefault(void *, unsigned short, short, short, short, int);
+void ClearMotion(void *),
+    PushShownMotionKeyframe(void *, unsigned short, short, short, short, int);
 int _s32_div_f(int, int);
 }
 
@@ -58,49 +58,49 @@ extern "C" void StartStageParadeTracks(u8 *s) {
   (*(short *)(s + 0x44328)) = 0;
   (*(short *)(s + 0x4432A)) = 0;
   SetControlVisibility(s + 0x44314, 1);
-  UpdateAnimationTimer(s + 0x44338);
-  StartWidgetMotionDefault((s + 0x44338), _s32_div_f(0, gPlayTempo), -1, 0x130,
+  ClearMotion(s + 0x44338);
+  PushShownMotionKeyframe((s + 0x44338), _s32_div_f(0, gPlayTempo), -1, 0x130,
                   0x83, 1);
-  StartWidgetMotionDefault((s + 0x44338), _s32_div_f(0x78, gPlayTempo), 7,
+  PushShownMotionKeyframe((s + 0x44338), _s32_div_f(0x78, gPlayTempo), 7,
                   0x130, 0x83, 1);
-  StartWidgetMotionDefault((s + 0x44338), _s32_div_f(0x3840, gPlayTempo), 7,
+  PushShownMotionKeyframe((s + 0x44338), _s32_div_f(0x3840, gPlayTempo), 7,
                   -0xB4, 0x83, 1);
   s[0x44340] &= ~2;
   (*(short *)(s + 0x44498)) = 0;
   (*(short *)(s + 0x4449A)) = 0;
   SetControlVisibility(s + 0x44484, 1);
-  UpdateAnimationTimer(s + 0x444A8);
-  StartWidgetMotionDefault((s + 0x444A8), _s32_div_f(0, gPlayTempo), -1, 0x1B4,
+  ClearMotion(s + 0x444A8);
+  PushShownMotionKeyframe((s + 0x444A8), _s32_div_f(0, gPlayTempo), -1, 0x1B4,
                   0x8B, 1);
-  StartWidgetMotionDefault((s + 0x444A8), _s32_div_f(0x1E0, gPlayTempo), 7,
+  PushShownMotionKeyframe((s + 0x444A8), _s32_div_f(0x1E0, gPlayTempo), 7,
                   0x1B4, 0x8B, 1);
-  StartWidgetMotionDefault((s + 0x444A8), _s32_div_f(0x3840, gPlayTempo), 7,
+  PushShownMotionKeyframe((s + 0x444A8), _s32_div_f(0x3840, gPlayTempo), 7,
                   -0x30, 0x8B, 1);
   s[0x444B0] &= ~2;
   (*(short *)(s + 0x44608)) = 0;
   (*(short *)(s + 0x4460A)) = 0;
   SetControlVisibility(s + 0x445F4, 1);
-  UpdateAnimationTimer(s + 0x44618);
-  StartWidgetMotionDefault((s + 0x44618), _s32_div_f(0, gPlayTempo), -1, 0x177,
+  ClearMotion(s + 0x44618);
+  PushShownMotionKeyframe((s + 0x44618), _s32_div_f(0, gPlayTempo), -1, 0x177,
                   0x95, 1);
-  StartWidgetMotionDefault((s + 0x44618), _s32_div_f(0xF0, gPlayTempo), 7,
+  PushShownMotionKeyframe((s + 0x44618), _s32_div_f(0xF0, gPlayTempo), 7,
                   0x177, 0x95, 1);
-  StartWidgetMotionDefault((s + 0x44618), _s32_div_f(0x3840, gPlayTempo), 7,
+  PushShownMotionKeyframe((s + 0x44618), _s32_div_f(0x3840, gPlayTempo), 7,
                   -0x6D, 0x95, 1);
   s[0x44620] &= ~2;
   (*(short *)(s + 0x43D68)) = 0;
   (*(short *)(s + 0x43D6A)) = 0;
   SetControlVisibility(s + 0x43D54, 1);
-  UpdateAnimationTimer(s + 0x43D78);
-  StartWidgetMotionDefault((s + 0x43D78), _s32_div_f(0, gPlayTempo), 3, 0x180,
+  ClearMotion(s + 0x43D78);
+  PushShownMotionKeyframe((s + 0x43D78), _s32_div_f(0, gPlayTempo), 3, 0x180,
                   0x61, 4);
-  StartWidgetMotionDefault((s + 0x43D78), _s32_div_f(0x1C20, gPlayTempo), 3,
+  PushShownMotionKeyframe((s + 0x43D78), _s32_div_f(0x1C20, gPlayTempo), 3,
                   0x180, 0x61, 4);
-  StartWidgetMotionDefault((s + 0x43D78), _s32_div_f(0x32A0, gPlayTempo), 3,
+  PushShownMotionKeyframe((s + 0x43D78), _s32_div_f(0x32A0, gPlayTempo), 3,
                   0x80, 0x61, 2);
-  StartWidgetMotionDefault((s + 0x43D78), _s32_div_f(0x5DC0, gPlayTempo), 3,
+  PushShownMotionKeyframe((s + 0x43D78), _s32_div_f(0x5DC0, gPlayTempo), 3,
                   0x80, 0x61, 2);
-  StartWidgetMotionDefault((s + 0x43D78), _s32_div_f(0x6BD0, gPlayTempo), 3,
+  PushShownMotionKeyframe((s + 0x43D78), _s32_div_f(0x6BD0, gPlayTempo), 3,
                   -0x80, 0x61, 2);
 
   s[0x43D80] &= ~2;
@@ -110,16 +110,16 @@ extern "C" void StartStageParadeTracks(u8 *s) {
     *(short *)(row + 0x43ed8) = 0;
     *(short *)(row + 0x43eda) = 0;
     SetControlVisibility(w, 1);
-    UpdateAnimationTimer(w + 0x24);
-    StartWidgetMotionDefault(w + 0x24, _s32_div_f(0, gPlayTempo),
+    ClearMotion(w + 0x24);
+    PushShownMotionKeyframe(w + 0x24, _s32_div_f(0, gPlayTempo),
                     (short)(i + 4), 384, 97, 4);
-    StartWidgetMotionDefault(w + 0x24, _s32_div_f((i + 60) * 120, gPlayTempo),
+    PushShownMotionKeyframe(w + 0x24, _s32_div_f((i + 60) * 120, gPlayTempo),
                     (short)(i + 4), 384, 97, 4);
-    StartWidgetMotionDefault(w + 0x24, _s32_div_f((i + 108) * 120, gPlayTempo),
+    PushShownMotionKeyframe(w + 0x24, _s32_div_f((i + 108) * 120, gPlayTempo),
                     (short)(i + 4), 128, 97, 2);
-    StartWidgetMotionDefault(w + 0x24, _s32_div_f((i + 200) * 120, gPlayTempo),
+    PushShownMotionKeyframe(w + 0x24, _s32_div_f((i + 200) * 120, gPlayTempo),
                     (short)(i + 4), 128, 97, 2);
-    StartWidgetMotionDefault(w + 0x24, _s32_div_f((i + 230) * 120, gPlayTempo),
+    PushShownMotionKeyframe(w + 0x24, _s32_div_f((i + 230) * 120, gPlayTempo),
                     (short)(i + 4), -128, 97, 2);
     w[0x2c] &= ~2;
   }

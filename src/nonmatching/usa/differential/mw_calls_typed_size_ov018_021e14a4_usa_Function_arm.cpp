@@ -10,8 +10,8 @@
 #define ClampInt_021de4e0 target_021de4e0
 #define SelectMusicEditorTrack target_021eb670
 #define InitTempoTiming target_020346e8
-#define UpdateAnimationTimer target_0200d814
-#define StartWidgetMotionDefault target_0200d75c
+#define ClearMotion target_0200d814
+#define PushShownMotionKeyframe target_0200d75c
 #define StartAnimationSimple target_0200d730
 #define gMusicEditSong target_021a2c50
 #define gMusicEditPatternIndex target_021a2bac
@@ -43,6 +43,7 @@
 #define ResetEditorIdleTimer target_02039d3c
 #define DecrementCounter_02039d1c target_02039d1c
 #define IncrementCounter target_02039d4c
+#define gLid target_021a2b3c
 #define gEditLock target_021a2c24
 #define gScreens target_020c94f4
 #define gBgLayers target_021a0ad0
@@ -84,8 +85,8 @@ void SeekTempoTiming(void *, s32);
 void UpdatePlayheadSprites(void *);
 void InitTempoTiming(void *, int);
 void SetEntryAnimation(void *, int, int);
-void UpdateAnimationTimer(void *);
-void StartWidgetMotionDefault(void *, int, int, int, int, int);
+void ClearMotion(void *);
+void PushShownMotionKeyframe(void *, int, int, int, int, int);
 void SelectSoundPanelEntry_021e50c4(void *, void *);
 void ShowMessageBarText(void *, int);
 int GetMessageString(void *, int);
@@ -108,7 +109,7 @@ void ResetEditorIdleTimer(void *);
 int DecrementCounter_02039d1c(void *);
 void IncrementCounter(void *, int);
 
-extern u8 target_021a2b3c[];
+extern u8 gLid[];
 extern s32 gEditLock;
 extern s32 gMusicEditTrack; /* 0-3 melodic, 4 rhythm */
 extern s32 target_021a2c40;
@@ -164,7 +165,7 @@ extern u8 gTouchInput[];
  * the step), and playing and flashing the notes and rhythm hits of the step.
  * Then runs per-frame helpers and counters. */
 extern "C" void ov018_021e14a4_usa_Function(u8 *editor) {
-  if ((target_021a2b3c[5] & 2) && gEditLock != 3 && !(B(0x58) & 0x80) &&
+  if ((gLid[5] & 2) && gEditLock != 3 && !(B(0x58) & 0x80) &&
       gMusicEditTrack != 4 && MODE() != 3 && !(B(0x21cf4) & 0x80) && !(B(0x21c2d) & 0x40) &&
       !(B(0x21cf5) & 0x40) && !(B(0x4b8d) & 0x40) && !(B(0x21dbc) & 8)) {
     StartAnimatedSoundNotes(editor);
@@ -275,9 +276,9 @@ extern "C" void ov018_021e14a4_usa_Function(u8 *editor) {
         SetControlVisibility(editor + 0x6664, 1);
         H(0x6678) = H(0x6508);
         H(0x667a) = H(0x650a);
-        UpdateAnimationTimer(editor + 0x6688);
-        StartWidgetMotionDefault(editor + 0x6688, 0, -1, 0, 0, 1);
-        StartWidgetMotionDefault(editor + 0x6688, 0x5a, -1, 0x48, 0, 0);
+        ClearMotion(editor + 0x6688);
+        PushShownMotionKeyframe(editor + 0x6688, 0, -1, 0, 0, 1);
+        PushShownMotionKeyframe(editor + 0x6688, 0x5a, -1, 0x48, 0, 0);
         if (MODE() == 3) {
           SelectSoundPanelEntry_021e50c4(editor, editor + 0x342c);
           ShowMessageBarText(editor, 0);
@@ -416,7 +417,7 @@ extern "C" void ov018_021e14a4_usa_Function(u8 *editor) {
           if (any) {
             s16 label = PICK(0x96, 0x93, 0x90);
             SetEntryAnimation(editor + 0x64f4, 0, PICK(6, 3, 0) + 2);
-            UpdateAnimationTimer(editor + 0x6518);
+            ClearMotion(editor + 0x6518);
             StartAnimationSimple(editor + 0x6518, 0, -1);
             StartAnimationSimple(editor + 0x6518, 9, label);
           }

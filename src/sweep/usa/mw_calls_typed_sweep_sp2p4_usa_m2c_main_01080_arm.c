@@ -3,10 +3,10 @@
 #define ResetConnectionEntryState main_02024770_usa_m2c_sweep_sp2p4_flags_var_r4_2
 #define GetNetworkStatusFlags main_020249b4_usa_m2c_sweep_sp2p4_flags_var_r4
 #define BeginWorkerUpdate main_020251f4_usa_m2c_sweep_sp2p4_byte
-#define MemClearWrapper target_02020b8c
+#define TransferAssertFailed target_02020b8c
 #define BeginPendingOperation target_02025620
 #define ClearPendingOperationFlag_02025678 target_02025678
-#define IsTransferReadyToSend target_02025148
+#define CanStartNdRequest target_02025148
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -14,10 +14,10 @@ typedef unsigned char u8;
 typedef signed char s8;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
- MemClearWrapper();
+ TransferAssertFailed();
  BeginPendingOperation();
  ClearPendingOperationFlag_02025678();
-extern s32 IsTransferReadyToSend();
+extern s32 CanStartNdRequest();
 s32 target_02216bbc();
 s32 target_02244e10();
 s32 target_02245434();
@@ -32,10 +32,10 @@ s32 ResetConnectionEntryState(void *arg0) {
     s32 var_r4_2;
 
     if (M2C_FIELD(arg0, u8 *, 0) == 0) {
-        MemClearWrapper(0x1720);
+        TransferAssertFailed(0x1720);
     }
     if (M2C_FIELD(arg0, s32 *, 0x78) == 0) {
-        MemClearWrapper(0x1721);
+        TransferAssertFailed(0x1721);
     }
     var_r4_2 = 0;
     if (target_02245464(M2C_FIELD(arg0, s32 *, 0x78)) != 0) {
@@ -89,7 +89,7 @@ s32 GetNetworkStatusFlags(s32 arg0) {
 }
 
 void BeginWorkerUpdate(void *arg0) {
-    if (IsTransferReadyToSend() == 0) {
+    if (CanStartNdRequest() == 0) {
         M2C_FIELD(arg0, s8 *, 0xFC7) = 1;
         return;
     }

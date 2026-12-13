@@ -6,10 +6,11 @@
 #define GetMessageString target_0200c3cc
 #define SetSpriteAnimationIndex target_0200aa2c
 #define DrawSceneText_02201974 target_02201974
+#define gMpMgr target_021a2b34
 #define InitializeTransferChannel target_021ff3b8
 #define ConfigureTransferPrompt target_021fff34
 #define GetTransferModeIndex target_021ff568
-#define RequestChannelClose_0201de8c target_0201de8c
+#define StartMpChildSearch target_0201de8c
 #define GetChannelPeerInfo target_0201dfa8
 #define GetTransferStateByte target_0201dc54
 #define MemClear target_020b68d0
@@ -34,7 +35,7 @@ struct Sprite {
 };
 
 extern "C" {
-extern u8 *target_021a2b34;
+extern u8 *gMpMgr;
 extern u8 target_02204fa0[];
 extern u8 gMessageBank[];
 extern Pair target_022055f8;
@@ -43,7 +44,7 @@ int GetTransferChannelMode(u8 *);
 void ConfigureTransferPrompt(u8 *, int, int, Pair);
 void ResetTransferPromptState(u8 *);
 int GetTransferModeIndex(u8 *);
-void RequestChannelClose_0201de8c(u8 *, int);
+void StartMpChildSearch(u8 *, int);
 u8 *GetChannelPeerInfo(u8 *, int);
 int GetTransferStateByte(u8 *);
 void MemClear(void *, int);
@@ -71,7 +72,7 @@ extern "C" void DrawTransferPeerStatusPrompt(u8 *self) {
   char buf[0x13];
   InitializeTransferChannel(self);
   has = **(u8 **)(self + 0x28e7c);
-  mgr = target_021a2b34;
+  mgr = gMpMgr;
   done = 0;
   if (has != 0) {
     if (GetTransferChannelMode(mgr) == 1) {
@@ -87,7 +88,7 @@ extern "C" void DrawTransferPeerStatusPrompt(u8 *self) {
     if (GetTransferChannelMode(mgr) != 0)
       ResetTransferPromptState(self);
     else if (mgr[0x23c4] == 0)
-      RequestChannelClose_0201de8c(mgr, GetTransferModeIndex(self));
+      StartMpChildSearch(mgr, GetTransferModeIndex(self));
   }
   i = 0;
   ok = done == 0;

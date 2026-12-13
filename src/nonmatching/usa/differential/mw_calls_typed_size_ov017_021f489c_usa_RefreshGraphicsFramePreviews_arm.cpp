@@ -3,7 +3,7 @@
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimationIndex target_0200aa2c
 #define gGraphicsEditFrame target_021a2c88
-#define SetWidgetPosition target_0200e560
+#define SetMotionOffset target_0200e560
 #define gSaveWriteRecord target_021cb850
 #define gGraphicsEditObject target_021a2bcc
 #define gGraphicsEditAnimation target_021a2c8c
@@ -56,7 +56,7 @@ void SetEntryAnimation(u8 *obj, int a, int b);
 void SetSpriteAnimationIndex(u8 *obj, s16 v);
 int GetSpriteTileNumber(u8 *obj);
 void SetControlVisibility(u8 *obj, int visible);
-void SetWidgetPosition(u8 *obj, s16 x, s16 y);
+void SetMotionOffset(u8 *obj, s16 x, s16 y);
 void MoveControlToControl(u8 *obj, u8 *target);
 void SetSpritePosition_021e30a0(u8 *obj, s16 x, s16 y);
 }
@@ -115,8 +115,8 @@ extern "C" void RefreshGraphicsFramePreviews(u8 *self, int upload)
     for (int i = 0; i < 4; i++) {
         s16 x = (s16)((i % 2) * 100 - 0x32);
         s16 y = (s16)((i / 2) * 0x46 - 0x23);
-        SetWidgetPosition(self + 0x180f8 + i * 0xd8, (s16)(x + 0x6a), (s16)(y + 0x64));
-        SetWidgetPosition(self + 0x19da0 + i * 0xd8, (s16)(x + 0x80), (s16)(y + 0x60));
+        SetMotionOffset(self + 0x180f8 + i * 0xd8, (s16)(x + 0x6a), (s16)(y + 0x64));
+        SetMotionOffset(self + 0x19da0 + i * 0xd8, (s16)(x + 0x80), (s16)(y + 0x60));
         if (i < n) {
             u8 *o;
             u32 tile;
@@ -127,9 +127,9 @@ extern "C" void RefreshGraphicsFramePreviews(u8 *self, int upload)
             SetControlVisibility(o, 1);
             if (SEL == gGraphicsEditAnimation && i == gGraphicsEditFrame) {
                 SetControlVisibility(self + 0x19b58, 1);
-                SetWidgetPosition(self + 0x19b58, (s16)(x + 0x5e - (D90 + 1) * 8), (s16)(y + 0x74));
+                SetMotionOffset(self + 0x19b58, (s16)(x + 0x5e - (D90 + 1) * 8), (s16)(y + 0x74));
                 SetControlVisibility(self + 0x1b800, 1);
-                SetWidgetPosition(self + 0x1b800, (s16)(x + 0x74 - (D90 + 1) * 8), (s16)(y + 0x70));
+                SetMotionOffset(self + 0x1b800, (s16)(x + 0x74 - (D90 + 1) * 8), (s16)(y + 0x70));
             }
             tile = (u16)GetSpriteTileNumber(o + 0xc8);
             if (gGraphicsEditAnimation == SEL && gGraphicsEditFrame == i) {

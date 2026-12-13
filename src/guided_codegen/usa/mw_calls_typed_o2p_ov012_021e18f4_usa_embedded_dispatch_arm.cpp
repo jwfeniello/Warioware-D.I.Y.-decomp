@@ -5,7 +5,7 @@
 #define ReleaseTileBuffer target_02008dec
 #define FreeHeapLocked target_0200274c
 #define gMessageBank target_021a2760
-#define FreeResourceSlot target_0200c390
+#define FreeMessageBank target_0200c390
 #define DestroySceneWidgetResources target_02035ad4
 #define ReleaseKeyboardSprites target_0203b2e8
 /* NAMES END */
@@ -20,7 +20,7 @@ extern s32 gMessageBank;
 extern "C" void ReleaseImageBuffer(CanvasSurface *);
 extern "C" void FreeHeapLocked(void *);
 extern "C" void ReleaseTileBuffer(MakerTilemap *);
-extern "C" void FreeResourceSlot(M2C_UNK *, s32);
+extern "C" void FreeMessageBank(M2C_UNK *, s32);
 extern "C" void DestroySceneWidgetResources(void);
 extern "C" void ReleaseKeyboardSprites(Keyboard *);
 
@@ -78,6 +78,6 @@ extern "C" void ReleaseMakerResources(MicrogameMaker *scene) {
         scene->fontFile = 0;
     }
     ReleaseKeyboardSprites(&scene->textEditor);
-    FreeResourceSlot((M2C_UNK *) &gMessageBank, MAKER_MESSAGE_BANK_A);
-    FreeResourceSlot((M2C_UNK *) &gMessageBank, MAKER_MESSAGE_BANK_B);
+    FreeMessageBank((M2C_UNK *) &gMessageBank, MAKER_MESSAGE_BANK_A);
+    FreeMessageBank((M2C_UNK *) &gMessageBank, MAKER_MESSAGE_BANK_B);
 }

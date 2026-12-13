@@ -7,9 +7,10 @@
 #define LoadCanvasCharFileWithFormat target_01ff8540
 #define LoadScreenTilemap target_02009380
 #define SetControlOffsetYAndRefresh target_0200f67c
+#define gSound target_020ca010
 #define ApplyDisplaySettings target_02003e9c
 #define LoadBackgroundDefault target_02007f08
-#define LoadSceneCharResource target_0200aff0
+#define LoadObjCharFile target_0200aff0
 #define AllocateTileBuffer target_02008d08
 #define LoadAndRegisterPaletteFile target_0200b288
 #define LoadAndRegisterTextureFile target_0200b360
@@ -21,10 +22,10 @@
 #define SetUpCase target_02040a8c
 #define SetTextControl220 target_02042af0
 #define SetTextControl224 target_02042b08
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define SetWidgetPositionX target_0200f5e0
 #define CheckFileExistsWhenIdle target_0200604c
-#define StartScreenFadeOnce target_02005f30
+#define PlayMusicOnce target_02005f30
 #define gMessageBank target_021a2760
 #define gPalettes target_021a0a6c
 #define ReleaseSceneResources_021e1964 target_021e1964
@@ -40,7 +41,7 @@
 #define LoadRackTilemap target_021e74ac
 #define LoadBgPaletteSlot target_020085c0
 #define AttachSpriteWidgetToVector target_020114b0
-#define MoveWidgetToAbsolutePosition target_0200efac
+#define MoveDisplayObjectBy target_0200efac
 #define SeekControlAnimationToEnd target_0200e360
 #define SetTextOffsetAndApply target_02042b20
 #define SetTextControl22C target_02042b3c
@@ -60,8 +61,8 @@
 #define CallLoadCanvasTextScreen target_02043688
 #define OpenMessageWindow target_02043aa0
 #define FillTilemapRange target_02008e20
-#define DrawTextToBackgroundLayer target_02016fe4
-#define InitAndSetField40 target_020176ac
+#define SetupHelpTextLayer target_02016fe4
+#define SetHelpTextAndRestart target_020176ac
 #define HideControlAndRefresh target_02045e50
 #define CheckScriptSceneReady target_02046d6c
 #define InitSceneScriptControls target_02039d9c
@@ -89,7 +90,7 @@ void LoadBackgroundDefault(void *, s32, void *, s32);
 void AllocDynamicBuffer(void *, s32);
 void LoadSceneResourceDefault(void *, void *, s32);
 void LoadCharacterGraphicsFile(s32, void *, s32, s32);
-void LoadSceneCharResource(s32, void *, s32, s32);
+void LoadObjCharFile(s32, void *, s32, s32);
 void LoadCanvasCharFileWithFormat(void *, void *, s32, s32);
 void InitCanvasSurface(void *, s32, s32);
 void ResetBackgroundLayers(void *);
@@ -102,7 +103,7 @@ u32 LoadAndRegisterPaletteFile(void *, void *, s32);
 u32 LoadAndRegisterTextureFile(void *, void *, s32);
 void LoadBgPaletteSlot(s32, s32);
 void AttachSpriteWidgetToVector(void *, void *, void *, s32, u8 *, u32, u32, s32);
-void MoveWidgetToAbsolutePosition(void *, s32, s32, s32, s32);
+void MoveDisplayObjectBy(void *, s32, s32, s32, s32);
 void SeekControlAnimationToEnd(void *);
 void SetControlOffsetYAndRefresh(void *, s32);
 void SetUpCase(void *, s32, s32, s32);
@@ -122,7 +123,7 @@ void StartSlideInVertical(void *, s32);
 void SetSpriteAnimParams(void *, u32, u32, s32);
 void SetSpriteAnimationIndex(void *, s32);
 void SetSpritePosition_021e194c(void *, s32, s32);
-int AttachChildToVector_02010eb0(void *, void *);
+int AddDisplayChild(void *, void *);
 void LoadShelf(void *, u32, u32, s32);
 void SetScrollY(void *, s32);
 void SetWidgetPositionX(void *, s32);
@@ -131,15 +132,15 @@ void SetMenuPanelControlsVisibility(ShopScene *);
 void CallLoadCanvasTextScreen(void *);
 void OpenMessageWindow(void *, s32);
 void FillTilemapRange(void *, s32);
-void DrawTextToBackgroundLayer(void *, s32, s32, void *, s32, s32);
-void InitAndSetField40(void *, s32);
+void SetupHelpTextLayer(void *, s32, s32, void *, s32, s32);
+void SetHelpTextAndRestart(void *, s32);
 void HideControlAndRefresh(void *);
 s32 CheckScriptSceneReady(void *);
 void InitSceneScriptControls(ShopScene *);
 void SetUpEventProcSprite(void *, u32, u32, s32, s32);
 void StartMenuZoom(ShopScene *, s32, s32, s32);
 void CheckFileExistsWhenIdle(void *, s32);
-void StartScreenFadeOnce(void *, s32);
+void PlayMusicOnce(void *, s32);
 
 extern u8 gMessageBank[];
 /* File names: Menu/Shop and the shop's palettes (NCLR), characters (NCGR),
@@ -196,7 +197,7 @@ extern u8 target_021f060c[];
 extern u8 target_021ed484[];
 extern s32 gShopView;
 extern u8 target_0219f010[];
-extern u8 target_020ca010[];
+extern u8 gSound[];
 }
 
 /* A layout record (0x40 bytes) of the stage tiles' table. */
@@ -221,7 +222,7 @@ struct Vec2 { s32 x, y; };
  * by SCENE_CALLBACK_ADJUST (copied as two words, as the matched code was
  * compiled). */
 #define STEP(dst, index)     { Vec2 t_ = *(Vec2 *)(gShopSteps + (index) * 8); t_.y -= SCENE_CALLBACK_ADJUST; *(Vec2 *)&(dst) = t_; }
-#define ADDOBJ(member) AttachChildToVector_02010eb0(&scene->base.control, &(member))
+#define ADDOBJ(member) AddDisplayChild(&scene->base.control, &(member))
 
 /* Sets the shop scene up (called by the start routine and
  * ShowSceneGridMenuScreen): frees what was loaded, loads message banks 5
@@ -287,9 +288,9 @@ extern "C" void SetUpShopScene(ShopScene *scene)
     AllocDynamicBuffer(&scene->logoPalette, 0x100);
     LoadSceneResourceDefault(&scene->logoPalette, target_021f2450, 0);
     LoadCharacterGraphicsFile(0x34, target_021f2460, 0, 1);
-    LoadSceneCharResource(0x10, target_021f2474, 0, 1);
-    LoadSceneCharResource(0x10, target_021f2484, 0x18000, 1);
-    LoadSceneCharResource(0x20, target_021f2498, 0, 1);
+    LoadObjCharFile(0x10, target_021f2474, 0, 1);
+    LoadObjCharFile(0x10, target_021f2484, 0x18000, 1);
+    LoadObjCharFile(0x20, target_021f2498, 0, 1);
     for (s32 i = 0; i < SHOP_BOOTHS; i++) {
         LoadCanvasCharFileWithFormat(&scene->boothTopImages[i], target_021ed31c[i], 0, 1);
         LoadCanvasCharFileWithFormat(&scene->boothImages[i], target_021ed33c[i], 0, 1);
@@ -333,7 +334,7 @@ extern "C" void SetUpShopScene(ShopScene *scene)
     /* Sprite set 1 (ShopO_01): */
     ATTACH(scene->list275C, scene->sprites2834, target_021edcdc, 0xf, scene->spriteSets[1]);
     scene->list275C.receiver = RECEIVER;
-    MoveWidgetToAbsolutePosition(&scene->list275C, 0, -0xc0, 0x10, 2);
+    MoveDisplayObjectBy(&scene->list275C, 0, -0xc0, 0x10, 2);
     SeekControlAnimationToEnd(&scene->list275C);
     for (s32 i = 0; i <= 4; i++) {
         /* OAM priority 1 (SCENE_SPRITE_PRIORITY_MASK of `attributes`); the
@@ -432,7 +433,7 @@ extern "C" void SetUpShopScene(ShopScene *scene)
         SetControlVisibility((u8 *)scene->stageMarks + off, 0);
         *((u8 *)scene + off + 0xd5bc) = 1; /* stageMarks[i] + 0x18 */
         SetSpritePosition_021e194c((u8 *)scene->stageMarks + off, ((Rec40 *)gShopStageTileLayout)[i].x, ((Rec40 *)gShopStageTileLayout)[i].y);
-        AttachChildToVector_02010eb0(&scene->stageList, (u8 *)scene->stageMarks + off);
+        AddDisplayChild(&scene->stageList, (u8 *)scene->stageMarks + off);
     }
     scene->stageList.receiver = RECEIVER;
 
@@ -557,10 +558,10 @@ extern "C" void SetUpShopScene(ShopScene *scene)
     saved = gScreens[SCREEN_MAIN].unknown60;
     gScreens[SCREEN_MAIN].unknown60 = 4;
     ApplyDisplaySettings(gScreens);
-    DrawTextToBackgroundLayer(scene->base.helpText, 0x17, 1, gFont, 2, 0x15);
+    SetupHelpTextLayer(scene->base.helpText, 0x17, 1, gFont, 2, 0x15);
     gBgLayers[3].visible = 1;
     scene->base.helpText[0x2334 - 0x22e4] = 1;
-    InitAndSetField40(scene->base.helpText, 0);
+    SetHelpTextAndRestart(scene->base.helpText, 0);
     gScreens[SCREEN_MAIN].unknown60 = saved;
     ApplyDisplaySettings(gScreens);
 
@@ -603,10 +604,10 @@ extern "C" void SetUpShopScene(ShopScene *scene)
             target_0219f010[0xd3] = 1;
             *(u32 *)(target_0219f010 + 0xd4) = 0;
         }
-        CheckFileExistsWhenIdle(target_020ca010, 0xc);
-        StartScreenFadeOnce(target_020ca010, 0x151);
+        CheckFileExistsWhenIdle(gSound, 0xc);
+        PlayMusicOnce(gSound, 0x151);
     } else {
-        CheckFileExistsWhenIdle(target_020ca010, 0x14);
-        StartScreenFadeOnce(target_020ca010, 0x170);
+        CheckFileExistsWhenIdle(gSound, 0x14);
+        PlayMusicOnce(gSound, 0x170);
     }
 }

@@ -1,37 +1,57 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CompleteChannelRequestWithCopy main_0201fe10_usa_lines
-#define MemCopyWrapper target_0201856c
-#define CompleteChannelRequest target_0201c3f8
+#define HandlePortSendResult main_0201fe10_usa_lines
+#define MpAssertFailed target_0201856c
+#define CompleteMpSendRequest target_0201c3f8
 /* NAMES END */
+#include "wwdiy/multiplayer.h"
 typedef unsigned int u32;
 typedef unsigned short u16;
 
-typedef int bool;
-typedef unsigned char undefined;
-extern void MemCopyWrapper();
-extern void CompleteChannelRequest();
+/* The fields of WMPortSendCallback this callback reads. */
+struct PortSendResult {
+    u16 apiid;
+    u16 errcode;       /* 0x02 */
+    u16 wlCmdID;
+    u16 wlResult;
+    u16 state;         /* 0x08 */
+    u16 port;
+    u16 destBitmap;
+    u16 restBitmap;    /* 0x0E AIDs the data did not reach */
+    unsigned char pad10[0x20 - 0x10];
+    u32 arg;           /* 0x20 the id of the MpSendRequest */
+};
+#define WM_ERRCODE_SEND_QUEUE_FULL 10
+#define WM_ERRCODE_SEND_FAILED 15
+#define WM_STATECODE_PORT_SEND 20
 
-void CompleteChannelRequestWithCopy(undefined *arg0,undefined *arg1)
+extern void MpAssertFailed();
+extern void CompleteMpSendRequest();
+
+/* WM_SetMPDataToPortEx callback (through
+ * Wireless_CompleteChannelRequestWithCopy): completes the send request
+ * whose id was passed as the callback argument, as failed when WM
+ * reports an error (only a full send queue or a failed send are
+ * expected). On success every destination must have been reached. */
+void HandlePortSendResult(MpMgr *session,struct PortSendResult *result)
 
 {
-  u16 sVar1;
-  
-  sVar1 = *(short *)(arg1 + 2);
-  if (sVar1 != 0) {
-    if (sVar1 != 10 && sVar1 != 0xf) {
-      MemCopyWrapper(0x217a);
+  u16 errcode;
+
+  errcode = result->errcode;
+  if (errcode != 0) {
+    if (errcode != WM_ERRCODE_SEND_QUEUE_FULL && errcode != WM_ERRCODE_SEND_FAILED) {
+      MpAssertFailed(0x217a);
     }
-    CompleteChannelRequest(*(undefined **)(arg0 + 0x1750),*(int *)(arg1 + 0x20),'\x01');
+    CompleteMpSendRequest(session->srMgr,result->arg,(unsigned char)1);
     return;
   }
-  if (*(u16 *)(arg1 + 8) != 0x14) {
-    MemCopyWrapper(0x2185);
+  if (result->state != WM_STATECODE_PORT_SEND) {
+    MpAssertFailed(0x2185);
   }
-  if (*(u16 *)(arg1 + 0xe) != 0) {
-    MemCopyWrapper(0x2186);
+  if (result->restBitmap != 0) {
+    MpAssertFailed(0x2186);
   }
-  CompleteChannelRequest(*(undefined **)(arg0 + 0x1750),*(int *)(arg1 + 0x20),'\0');
+  CompleteMpSendRequest(session->srMgr,result->arg,(unsigned char)0);
   return;
 }
-

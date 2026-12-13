@@ -2,7 +2,7 @@
 #define InitializeUoreSettings ov005_021e0bbc_usa_InitializeUoreSettings
 #define AllocateSceneMemory target_02027ae0
 #define FreeSceneMemory target_02027b5c
-#define CopyWideStringName25 target_02020c24
+#define SetTransferConfigName target_02020c24
 /* NAMES END */
 typedef int (*Callback)(int);
 struct Config {
@@ -17,7 +17,7 @@ extern "C" {
 int AllocateSceneMemory(int), FreeSceneMemory(int);
 extern const int target_020b7b48, target_020b7b4c, target_020b7b50,
     target_020b7b54, target_020b7b58;
-void CopyWideStringName25(Config *, int);
+void SetTransferConfigName(Config *, int);
 }
 
 extern "C" void InitializeUoreSettings(Config *c) {
@@ -30,7 +30,7 @@ extern "C" void InitializeUoreSettings(Config *c) {
   c->size = 0x2c68;
   c->a = target_020b7b48;
   c->b = target_020b7b4c;
-  CopyWideStringName25(c, target_020b7b50);
+  SetTransferConfigName(c, target_020b7b50);
   c->enabled = 1;
   c->period = 20;
   c->x = target_020b7b54;

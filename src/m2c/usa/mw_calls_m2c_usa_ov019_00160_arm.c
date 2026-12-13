@@ -18,7 +18,7 @@
 #define FillTilemapSequence target_02009770
 #define LoadTileResourceAt target_02008fac
 #define CopyTilemapRectangle target_0200906c
-#define DrawTileGraphicToLayers target_020169b0
+#define MapTileLayerToBg target_020169b0
 /* NAMES END */
 typedef int s32;
 typedef unsigned char u8;
@@ -32,7 +32,7 @@ typedef s32 M2C_UNK;
  CopyTilemapRectangle();
  LoadScreenTilemap();
  FillTilemapSequence();
- DrawTileGraphicToLayers();
+ MapTileLayerToBg();
 /* The loaders below set gScreens (data_020c94f4, the settings of both
  * screens; words 0x70 and 0x198 have no field name yet) and the BG
  * scrolls. data_021a0ad0 (gBgLayers)/021a0b0c are the main-screen
@@ -174,7 +174,7 @@ void LoadEditorCursorTilemap_021f7950(MicrogameEditor *editor, s32 graphic) {
     LoadScreenTilemap(&gSubBg0, &target_0220f388, 0, 0);
     LoadScreenTilemap(&gSubBg0, &target_0220f398, 0x800, 0);
     FillTilemapRange(&target_021a0b5c, 0);
-    DrawTileGraphicToLayers(&editor->tileGraphics[1], 0, 0, graphic, 1, 0, 0);
+    MapTileLayerToBg(&editor->tileGraphics[1], 0, 0, graphic, 1, 0, 0);
 }
 
 /* Loads the main-screen tilemap 0220f3f8 and fills a 28 x 20 tile sequence. */

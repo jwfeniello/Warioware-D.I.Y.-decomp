@@ -5,149 +5,126 @@
 #define IsModeNot2 target_021e09d4
 #define UnloadTransferOverlay target_021e0b80
 /* NAMES END */
+#include "wwdiy/scene_manager.h"
+
 extern "C" {
 void FS_UnloadOverlay(int, unsigned);
 int IsModeNot3(), IsModeNot2();
 void UnloadTransferOverlay();
-extern char target_00000000;
-extern char target_00000001;
-extern char target_00000002;
-extern char target_00000003;
-extern char target_00000004;
-extern char target_00000005;
-extern char target_00000006;
-extern char target_00000007;
-extern char target_00000008;
-extern char target_00000009;
-extern char target_0000000a;
-extern char target_0000000b;
-extern char target_0000000c;
-extern char target_0000000d;
-extern char target_0000000e;
-extern char target_0000000f;
-extern char target_00000010;
-extern char target_00000011;
-extern char target_00000012;
-extern char target_00000013;
-extern char target_00000014;
-extern char target_00000015;
-extern char target_00000016;
-extern char target_00000017;
-extern char target_00000018;
-extern char target_00000019;
-extern char target_0000001a;
-extern char target_0000001b;
-extern char target_0000001c;
-extern char target_0000001d;
-extern char target_0000001e;
 }
 
-extern "C" void UnloadSceneOverlays(void *, unsigned scene) {
-  switch (scene) {
-  case 1:
-    FS_UnloadOverlay(0, (unsigned)&target_00000000);
+/* Slot 2 of the scene factory (a scene was suspended), also called by slot
+ * 1 when a scene leaves: unloads the overlays LoadSceneOverlays loaded for
+ * the mode. For the Center (mode 7) it asks ov005 first: IsModeNot3
+ * (0x021e09b8) and IsModeNot2 (0x021e09d4) decide whether its network
+ * part (UnloadTransferOverlay), ov005 itself and ov030 go. */
+extern "C" void UnloadSceneOverlays(struct SceneFactory *factory, unsigned mode) {
+  switch (mode) {
+  case SCENE_MODE_TITLE:
+    FS_UnloadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov000));
     break;
-  case 2:
-    FS_UnloadOverlay(0, (unsigned)&target_00000001);
+  case SCENE_MODE_MAIN_MENU:
+    FS_UnloadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov001));
     break;
-  case 3:
-    FS_UnloadOverlay(0, (unsigned)&target_00000008);
+  case SCENE_MODE_MAKERMATIC:
+    FS_UnloadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov008));
     break;
-  case 4:
-    FS_UnloadOverlay(0, (unsigned)&target_00000002);
-    FS_UnloadOverlay(0, (unsigned)&target_0000001d);
+  case SCENE_MODE_SHOP:
+    FS_UnloadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov002));
+    FS_UnloadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov029));
     break;
-  case 5:
-    FS_UnloadOverlay(0, (unsigned)&target_00000003);
+  case SCENE_MODE_DIY_STUDIO:
+    FS_UnloadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov003));
     break;
-  case 6:
-    FS_UnloadOverlay(0, (unsigned)&target_00000004);
+  case SCENE_MODE_COMPANY:
+    FS_UnloadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov004));
     break;
-  case 7: {
-    int keep = IsModeNot3();
-    int loaded = IsModeNot2();
-    if (keep)
+  case SCENE_MODE_CENTER:
+  {
+    int keepNetwork = IsModeNot3();
+    int centerLoaded = IsModeNot2();
+    if (keepNetwork)
       UnloadTransferOverlay();
-    if (loaded)
-      FS_UnloadOverlay(0, (unsigned)&target_00000005);
-    if (!keep)
-      FS_UnloadOverlay(0, (unsigned)&target_0000001e);
+    if (centerLoaded)
+      FS_UnloadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov005));
+    if (!keepNetwork)
+      FS_UnloadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov030));
   } break;
-  case 9:
-    FS_UnloadOverlay(0, (unsigned)&target_00000006);
+  case SCENE_MODE_FACTORY:
+    FS_UnloadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov006));
     break;
-  case 10:
-    FS_UnloadOverlay(0, (unsigned)&target_0000000c);
+  case SCENE_MODE_GAME_MAKER:
+    FS_UnloadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov012));
     break;
-  case 11:
-    FS_UnloadOverlay(0, (unsigned)&target_00000011);
+  case SCENE_MODE_PAINT:
+    FS_UnloadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov017));
     break;
-  case 12:
-    FS_UnloadOverlay(0, (unsigned)&target_00000012);
+  case SCENE_MODE_GAME_MUSIC:
+    FS_UnloadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov018));
     break;
-  case 13:
-    FS_UnloadOverlay(0, (unsigned)&target_00000013);
+  case SCENE_MODE_MICROGAME_EDITOR:
+    FS_UnloadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov019));
     break;
-  case 14:
-    FS_UnloadOverlay(0, (unsigned)&target_00000011);
+  case SCENE_MODE_OBJECT_EDITOR:
+    FS_UnloadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov017));
     break;
-  case 15:
-    FS_UnloadOverlay(0, (unsigned)&target_0000000f);
+  case SCENE_MODE_JOB_EDITOR:
+    FS_UnloadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov015));
     break;
-  case 16:
-    FS_UnloadOverlay(0, (unsigned)&target_0000000d);
+  case SCENE_MODE_RECORD_MAKER:
+    FS_UnloadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov013));
     break;
-  case 17:
-    FS_UnloadOverlay(0, (unsigned)&target_00000012);
+  case SCENE_MODE_RECORD_MUSIC:
+    FS_UnloadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov018));
     break;
-  case 18:
-    FS_UnloadOverlay(0, (unsigned)&target_0000000e);
+  case SCENE_MODE_COMIC_MAKER:
+    FS_UnloadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov014));
     break;
-  case 20:
-    FS_UnloadOverlay(0, (unsigned)&target_00000014);
-    FS_UnloadOverlay(0, (unsigned)&target_00000015);
+  case SCENE_MODE_PLAY_MONA:
+    FS_UnloadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov020));
+    FS_UnloadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov021));
     break;
-  case 21:
-    FS_UnloadOverlay(0, (unsigned)&target_00000014);
-    FS_UnloadOverlay(0, (unsigned)&target_00000016);
+  case SCENE_MODE_PLAY_JIMMY:
+    FS_UnloadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov020));
+    FS_UnloadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov022));
     break;
-  case 22:
-    FS_UnloadOverlay(0, (unsigned)&target_00000014);
-    FS_UnloadOverlay(0, (unsigned)&target_00000017);
+  case SCENE_MODE_PLAY_ASHLEY:
+    FS_UnloadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov020));
+    FS_UnloadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov023));
     break;
-  case 23:
-    FS_UnloadOverlay(0, (unsigned)&target_00000014);
-    FS_UnloadOverlay(0, (unsigned)&target_00000018);
+  case SCENE_MODE_PLAY_ORBULON:
+    FS_UnloadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov020));
+    FS_UnloadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov024));
     break;
-  case 24:
-    FS_UnloadOverlay(0, (unsigned)&target_00000014);
-    FS_UnloadOverlay(0, (unsigned)&target_00000019);
+  case SCENE_MODE_PLAY_NINE_VOLT:
+    FS_UnloadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov020));
+    FS_UnloadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov025));
     break;
-  case 19:
-    FS_UnloadOverlay(0, (unsigned)&target_00000014);
-    FS_UnloadOverlay(0, (unsigned)&target_0000001a);
+  case SCENE_MODE_PLAY:
+    FS_UnloadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov020));
+    FS_UnloadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov026));
     break;
-  case 25:
-    FS_UnloadOverlay(0, (unsigned)&target_0000001b);
+  case SCENE_MODE_RECORD_DJ:
+    FS_UnloadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov027));
     break;
-  case 26:
-    FS_UnloadOverlay(0, (unsigned)&target_00000007);
+  case SCENE_MODE_RECORD_ROOM:
+    FS_UnloadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov007));
     break;
-  case 27:
-    FS_UnloadOverlay(0, (unsigned)&target_0000001c);
+  case SCENE_MODE_COMIC_PLAYER:
+    FS_UnloadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov028));
     break;
-  case 28:
-    FS_UnloadOverlay(0, (unsigned)&target_00000010);
-    FS_UnloadOverlay(0, (unsigned)&target_0000001d);
+  case SCENE_MODE_SHIP:
+    FS_UnloadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov016));
+    FS_UnloadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov029));
     break;
-  case 30:
-    FS_UnloadOverlay(0, (unsigned)&target_00000009);
+  case SCENE_MODE_MESSAGE_BOARD:
+    FS_UnloadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov009));
     break;
-  case 31:
-    FS_UnloadOverlay(0, (unsigned)&target_0000000a);
+  case SCENE_MODE_DIY_DATA:
+    FS_UnloadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov010));
     break;
-  case 32:
-    FS_UnloadOverlay(0, (unsigned)&target_0000000b);
+  case SCENE_MODE_STAFF_ROLL:
+    FS_UnloadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov011));
     break;
   }
 }

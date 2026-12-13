@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CloseEditorObjectOrder ov019_021e872c_usa_ResetEditorToolbarSelection
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define SetControlVisibility target_0200ea20
 #define FillTilemapRange target_02008e20
 #define gBgLayers target_021a0ad0
@@ -29,7 +29,7 @@ extern Action target_0220b5e0[];   /* the editor's member callbacks */
 extern u8 gBgLayers[], target_021a0b0c[];  /* main-screen tile layers */
 void ActivateButtonAndPlaySound(MicrogameEditor *, void *, int, int, int), ReleaseImageBuffer(void *),
     RebuildEditorObjectDrawList(MicrogameEditor *), SetControlVisibility(void *, int),
-    MoveWidgetToAbsolutePositionAlt(void *, int, int, int, int), SetAnimationActive(void *, int),
+    MoveWidgetToAbsolutePositionAlt(void *, int, int, int, int), SetMotionReverse(void *, int),
     FillTilemapRange(u8 *, int);
 }
 
@@ -55,20 +55,20 @@ extern "C" void CloseEditorObjectOrder(MicrogameEditor *editor,
   MoveWidgetToAbsolutePositionAlt(&editor->panel21678, 0, 0, 8, 4);
   *(Callback *)&editor->panel21678.onFinish = static_cast<Callback>(target_0220b5e0[100]);
   SetControlVisibility(&editor->panel22F28, 0);
-  SetAnimationActive(&editor->sceneControlC84, 0);
+  SetMotionReverse(&editor->sceneControlC84, 0);
   if (pressed == &editor->controls2AC8[28])
-    SetAnimationActive(&editor->controls2AC8[29], 0);
+    SetMotionReverse(&editor->controls2AC8[29], 0);
   else
-    SetAnimationActive(&editor->controls2AC8[28], 0);
-  SetAnimationActive(&editor->controls2AC8[0], 1);
-  SetAnimationActive(&editor->controls2AC8[1], 1);
-  SetAnimationActive(&editor->controls2AC8[4], 1);
-  SetAnimationActive(&editor->controls2AC8[5], 1);
-  SetAnimationActive(&editor->controls2AC8[3], 0);
-  SetAnimationActive(&editor->controls2AC8[23], 1);
-  SetAnimationActive(&editor->controls2AC8[24], 1);
-  SetAnimationActive(&editor->controls2AC8[25], 1);
-  SetAnimationActive(&editor->panel55E8, 1);
+    SetMotionReverse(&editor->controls2AC8[28], 0);
+  SetMotionReverse(&editor->controls2AC8[0], 1);
+  SetMotionReverse(&editor->controls2AC8[1], 1);
+  SetMotionReverse(&editor->controls2AC8[4], 1);
+  SetMotionReverse(&editor->controls2AC8[5], 1);
+  SetMotionReverse(&editor->controls2AC8[3], 0);
+  SetMotionReverse(&editor->controls2AC8[23], 1);
+  SetMotionReverse(&editor->controls2AC8[24], 1);
+  SetMotionReverse(&editor->controls2AC8[25], 1);
+  SetMotionReverse(&editor->panel55E8, 1);
   FillTilemapRange(gBgLayers, 0);
   FillTilemapRange(target_021a0b0c, 0);
 }

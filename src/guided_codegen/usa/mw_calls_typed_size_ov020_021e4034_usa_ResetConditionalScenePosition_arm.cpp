@@ -1,10 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartPlaySessionIntro ov020_021e4034_usa_ResetConditionalScenePosition
 #define LoadSoundDataWhenIdle target_02005fb0
+#define gSound target_020ca010
 /* NAMES END */
 #include "wwdiy/microgame_play.h"
 extern "C" {
-extern unsigned char target_020ca010[]; /* the sound system (FreeSoundDataBuffers) */
+extern unsigned char gSound[]; /* the sound system (FreeSoundDataBuffers) */
 void LoadSoundDataWhenIdle(unsigned char *, int, int);
 }
 
@@ -21,7 +22,7 @@ void LoadSoundDataWhenIdle(unsigned char *, int, int);
 extern "C" void StartPlaySessionIntro(MicrogamePlayScene *scene) {
   MicrogamePlay *play = PLAY(scene);
   if (gPlayMode == PLAY_MODE_SETS && gPlaySet == PLAY_SET_MUSIC_CUES)
-    LoadSoundDataWhenIdle(target_020ca010, MUSIC_CUE_SLOT_FIRST, MUSIC_CUE_DATA_FIRST);
+    LoadSoundDataWhenIdle(gSound, MUSIC_CUE_SLOT_FIRST, MUSIC_CUE_DATA_FIRST);
   play->time = 0;
   play->previousTime = 0;
   play->gamesInLevel = 0;

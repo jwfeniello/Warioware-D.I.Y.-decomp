@@ -12,7 +12,7 @@
 #define gNoCallback target_020bfc00
 #define LoadEditorRegionBounds target_02201284
 #define OpenEditorSpeedChoice target_02201d1c
-#define ClearFlagAndRefresh_0200d49c target_0200d49c
+#define JumpMotionToEnd target_0200d49c
 #define LoadEditorRecordControls target_021fdb88
 #define GetObjectArtFrameCount target_02031458
 #define SetControlVisibility target_0200ea20
@@ -56,7 +56,7 @@ void AdvanceSequenceCounter(EditorStateMachine *, s32);
 void PlaySoundIfEnabled(void *, s32);
 void PlaySoundEffectAlt(void *, s32);
 void StopSoundHandle_02005be0(void *, s32);
-void ClearFlagAndRefresh_0200d49c(void *);
+void JumpMotionToEnd(void *);
 void SetControlVisibility(void *, s32);
 void SetControlPositionAndRefresh(EditorPanel *, s16, s16);
 void NNS_SndPlayerSetVolume(u32 *, s8);
@@ -347,9 +347,9 @@ void AdvanceEditorRuleWizardState(MicrogameEditor *editor, EditorPanel *panel) {
         editor->state.next = EDITOR_PICK_ACTION;
         AdvanceSequenceCounter(&editor->state, 0);
         LoadEditorChoiceGrid(editor, 0);
-        ClearFlagAndRefresh_0200d49c(editor->controlsEDB0[2].animation);
-        ClearFlagAndRefresh_0200d49c(editor->controlsEDB0[1].animation);
-        ClearFlagAndRefresh_0200d49c(editor->controlsEDB0[0].animation);
+        JumpMotionToEnd(editor->controlsEDB0[2].animation);
+        JumpMotionToEnd(editor->controlsEDB0[1].animation);
+        JumpMotionToEnd(editor->controlsEDB0[0].animation);
         LoadEditorPanelTiles1400(editor);
         if (IsSceneEnabled() == 0) {
             return;

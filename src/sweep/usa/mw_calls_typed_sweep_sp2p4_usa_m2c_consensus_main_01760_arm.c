@@ -2,7 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressKeyboardPageTab main_0203ba58_usa_m2c_consensus_sweep_sp2p4_byte
 #define UpdateKeyboardOkButton main_0203c970_usa_m2c_consensus_sweep_sp2p4_byte
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define IsKeyboardTextFull target_0203cc40
 #define IsKeyboardTextBlank target_0203cd60
 #define PlaySoundEffect target_02005ba4
@@ -16,7 +16,7 @@ typedef unsigned char u8;
 s32 IsKeyboardTextFull(void *);
 s32 IsKeyboardTextBlank(void *);
 void PlaySoundEffect(void *, s32);
-void SetAnimationActive(void *, s32);
+void SetMotionReverse(void *, s32);
 void SetKeyboardPage(void *, s32);
 
 void PressKeyboardPageTab(void *arg0, void *arg1) {
@@ -42,10 +42,10 @@ void UpdateKeyboardOkButton(void *arg0) {
         } else {
             var_r1 = 0;
         }
-        SetAnimationActive(((void *)arg0) + 0xAC30, var_r1);
+        SetMotionReverse(((void *)arg0) + 0xAC30, var_r1);
         return;
     case 1:
-        SetAnimationActive(((void *)arg0) + 0xAC30, IsKeyboardTextFull(arg0));
+        SetMotionReverse(((void *)arg0) + 0xAC30, IsKeyboardTextFull(arg0));
         return;
     }
 }

@@ -4,7 +4,7 @@
 #define ReleaseImageBuffer target_01ff8364
 #define ReleaseTileBuffer target_02008dec
 #define gMessageBank target_021a2760
-#define FreeResourceSlot target_0200c390
+#define FreeMessageBank target_0200c390
 #define DestroySceneWidgetResources target_02035ad4
 #define ReleaseKeyboardSprites target_0203b2e8
 #define FreeDynamicBuffer target_020079c0
@@ -41,7 +41,7 @@ struct MemberVirtuals {
 extern "C" {
 extern u8 gMessageBank[];
 void DestroySceneWidgetResources(ShopScene *), ReleaseImageBuffer(CanvasSurface *), ReleaseTileBuffer(BgLayer *),
-    FreeHeapLocked(void *), ReleaseKeyboardSprites(Keyboard *), FreeResourceSlot(u8 *, int);
+    FreeHeapLocked(void *), ReleaseKeyboardSprites(Keyboard *), FreeMessageBank(u8 *, int);
 }
 
 extern "C" {
@@ -97,6 +97,6 @@ extern "C" void ReleaseSceneResources_021e1964(ShopScene *scene) {
     FreeHeapLocked(scene->spriteSets[2].files[1]);
     scene->spriteSets[2].files[1] = 0;
   }
-  FreeResourceSlot(gMessageBank, 5);
-  FreeResourceSlot(gMessageBank, 6);
+  FreeMessageBank(gMessageBank, 5);
+  FreeMessageBank(gMessageBank, 6);
 }

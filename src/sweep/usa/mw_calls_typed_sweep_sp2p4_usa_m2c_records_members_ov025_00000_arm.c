@@ -4,7 +4,7 @@
 #define SetTrackTempoAndShowControl ov025_021ed61c_usa_m2c_records_members_sweep_sp2p4_natural
 #define PlaySoundEffect target_02005ba4
 #define LoadTileResourceAt target_02008fac
-#define SetWidgetSpritePriority target_0200a90c
+#define UpdateSpriteImageMatrix target_0200a90c
 #define SetControlVisibility target_0200ea20
 #define SetTrackTempoAndPitch target_021e42ec
 #define SetAnimationIfChanged target_0200aa6c
@@ -53,7 +53,7 @@ extern M2C_UNK target_021a0af8;
 extern M2C_UNK target_021a0b48;
 void PlaySoundEffect(void *, s32);
 void LoadTileResourceAt(void *, s32, struct Data_LoadTileResourceAt_arg2 *);
-void SetWidgetSpritePriority(struct Data_SetWidgetSpritePriority_arg0 *);
+void UpdateSpriteImageMatrix(struct Data_SetWidgetSpritePriority_arg0 *);
 void SetAnimationIfChanged(struct Data_SetAnimationIfChanged_arg0 *, s32);
 void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
 void SetTrackTempoAndPitch(void *, void *);
@@ -66,7 +66,7 @@ void UpdateScrollListSceneState(struct Data_func_ov025_021ed17c_arg0 *arg0, s32 
     UpdateScrollOffsetFromWidgetY(arg0);
     if (temp_r4 >= 6) {
         SetControlVisibility((struct Data_SetControlVisibility_arg0 *) &arg0->padding_411f8[0x26E4], 1);
-        SetWidgetSpritePriority((struct Data_SetWidgetSpritePriority_arg0 *) &arg0->padding_411f8[0x27AC]);
+        UpdateSpriteImageMatrix((struct Data_SetWidgetSpritePriority_arg0 *) &arg0->padding_411f8[0x27AC]);
     }
     if ((arg0->field_44fe0 != 0) && (temp_r4 >= 6)) {
         LoadTileResourceAt(&target_021a0af8, 0, (struct Data_LoadTileResourceAt_arg2 *) &arg0->padding_411f8[0x15D4]);
@@ -98,6 +98,6 @@ void SetTrackTempoAndShowControl(struct Data_func_ov025_021ed61c_arg0 *arg0, s32
         return;
     }
     SetControlVisibility((struct Data_SetControlVisibility_arg0 *) &arg0->padding_0[0x438DC], 1);
-    SetWidgetSpritePriority((struct Data_SetWidgetSpritePriority_arg0 *) &arg0->padding_0[0x439A4]);
+    UpdateSpriteImageMatrix((struct Data_SetWidgetSpritePriority_arg0 *) &arg0->padding_0[0x439A4]);
 }
 

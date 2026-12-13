@@ -1,14 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetTransferSlotEnabled target_0220185c
 #define SetControlVisibility target_0200ea20
-#define HandleResourceChunk1A target_0200b8a0
+#define HandleTextColorModeTag target_0200b8a0
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define DrawCenteredTaggedText target_0200bea0
 #define GetTransferContext_020263b8 target_020263b8
 #define DrawTransferModeTilemap target_021fb9c4
 #define SetTransferWidgetAnimations target_022025a8
-#define InitWideStringNameEntry target_02020b98
+#define InitTransferConfig target_02020b98
 #define InitializeUoreSettings target_021e0bbc
 #define TransferInitializeWorkerStorage target_020263f0
 #define Transfer_GetByte31F8 target_02026428
@@ -53,13 +53,13 @@ extern "C" u8 target_021a2b65;
 extern "C" u8 gMessageBank[];
 extern "C" u8 target_021a2d5f[];
 extern "C" u8 target_02204fa0[];
-extern "C" void HandleResourceChunk1A(void);
+extern "C" void HandleTextColorModeTag(void);
 
 extern "C" void *GetTransferContext_020263b8(void);
 extern "C" void DrawTransferModeTilemap(u8 *p);
 extern "C" void SetTransferSlotEnabled(u8 *p, s32 a, s32 b, s32 c);
 extern "C" void SetTransferWidgetAnimations(u8 *p, s32 a);
-extern "C" void InitWideStringNameEntry(void *b);
+extern "C" void InitTransferConfig(void *b);
 extern "C" void InitializeUoreSettings(void *b);
 extern "C" void TransferInitializeWorkerStorage(void *w, void *b, void *x, void *y, s32 e, s32 f);
 extern "C" u8 Transfer_GetByte31F8(void *w);
@@ -123,7 +123,7 @@ extern "C" void ov005_021f78ac_usa_Function(u8 *p, s32 a, s32 b, s32 c)
             u8 *g;
             target_021a2bc8 = -1;
             target_021a2b84 = -1;
-            InitWideStringNameEntry(info);
+            InitTransferConfig(info);
             InitializeUoreSettings(info);
             g = target_021a2b90;
             TransferInitializeWorkerStorage(w, info, g + 0x1c, g + 0x8c, 0x32, 1);
@@ -161,7 +161,7 @@ extern "C" void ov005_021f78ac_usa_Function(u8 *p, s32 a, s32 b, s32 c)
             s[1] = q.b;
             s[0] = q.a;
         }
-        DrawCenteredTaggedText(p + 0x28bc8, 0x68, 0xf - (s32)s[1] / 2, 1, *(u32 *)(p + 0x28ccc), HandleResourceChunk1A, 0);
+        DrawCenteredTaggedText(p + 0x28bc8, 0x68, 0xf - (s32)s[1] / 2, 1, *(u32 *)(p + 0x28ccc), HandleTextColorModeTag, 0);
         if (r != 0) {
             u8 *o6 = p + 0x3434;
             s32 x, y;
@@ -179,12 +179,12 @@ extern "C" void ov005_021f78ac_usa_Function(u8 *p, s32 a, s32 b, s32 c)
                 v = NNSi_G2dGetTextDirection(*(u32 *)(p + 0x28bcc));
                 t.a = (u8)v;
                 t.b = (u8)(v >> 8);
-                NNSi_G2dTextCanvasDrawTaggedText(p + 0x28bc8, x, y, 1, tmp, HandleResourceChunk1A, 0, t);
+                NNSi_G2dTextCanvasDrawTaggedText(p + 0x28bc8, x, y, 1, tmp, HandleTextColorModeTag, 0, t);
                 x += 0x10;
             }
         } else {
             DrawCenteredTaggedText(p + 0x28bc8, 0x68, *(s16 *)(p + 0x344a) - 0x34, 1,
-                            (u32)GetMessageString(gMessageBank, 0x700a0), HandleResourceChunk1A, 0);
+                            (u32)GetMessageString(gMessageBank, 0x700a0), HandleTextColorModeTag, 0);
         }
         QueueCanvasToVram(p + 0x28b88, 0x27, 0x6fc0);
         p[0x3218] = (p[0x3218] & ~1) | 1;

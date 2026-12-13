@@ -38,7 +38,7 @@
 
 /* ---- Session globals (main binary bss) ---------------------------------
  * Set by the screen that starts a play session (ov004's
- * ResetSceneModeSettings resets them all) and read by ov020 and the slot B
+ * PlayTechniqueGame resets them all) and read by ov020 and the slot B
  * overlays. The names are proposals (renames file); the link names stay
  * target_XXXXXXXX. */
 #define gPlayTempo target_020c0b70      /* data_020c0b70 */
@@ -368,7 +368,7 @@ typedef struct PlayWidget {
     PlayCallback done;             /* 0xB4 called when its animation ends */
     unsigned char id;              /* 0xBC */
     unsigned char padBD[0xC8 - 0xBD];
-    /* 0xC8 the sprite image (SetSpriteAnimationIndex, SetWidgetSpritePriority). */
+    /* 0xC8 the sprite image (SetSpriteAnimationIndex, UpdateSpriteImageMatrix). */
     unsigned char image[0xC];
     int scaleX;                    /* 0xD4 image + 0xC: 0x1000 is full size, negative mirrors */
     int scaleY;                    /* 0xD8 image + 0x10 */
@@ -405,7 +405,7 @@ MICROGAME_PLAY_CHECK(sizeof(PlayWidget) == 0x170);
 #define PLAY_WIDGET_PALETTE 0x9000
 #define PLAY_SPRITE_FULL_SCALE 0x1000
 
-/* The 0x174-byte button (DestructWidget_0203d6e4). */
+/* The 0x174-byte button (DestructShelfMedia). */
 typedef struct PlayButton {
     PlayWidget widget;
     unsigned char pad170[2];
@@ -415,8 +415,8 @@ typedef struct PlayButton {
 MICROGAME_PLAY_FIELD(PlayButton, flags172, 0x172);
 MICROGAME_PLAY_CHECK(sizeof(PlayButton) == 0x174);
 
-/* The 0xD8-byte widget list (DestructWidgetList_02012908): it draws and
- * updates the controls attached to it (AttachChildToVector_02010eb0). */
+/* The 0xD8-byte widget list (DestructDisplayContainer): it draws and
+ * updates the controls attached to it (AddDisplayChild). */
 typedef struct PlayList {
     void *vtable;
     unsigned char pad4[0xC - 0x4];
@@ -435,7 +435,7 @@ MICROGAME_PLAY_FIELD(PlayList, step, 0x5C);
 MICROGAME_PLAY_FIELD(PlayList, done, 0xB4);
 MICROGAME_PLAY_CHECK(sizeof(PlayList) == 0xD8);
 
-/* A 0xDC-byte text label (freed with DestructControlWithVirtualCleanup; its
+/* A 0xDC-byte text label (freed with DestructActiveMessage; its
  * text is drawn with BuildTextGlyphs). */
 typedef struct PlayLabel {
     void *vtable;
@@ -452,7 +452,7 @@ MICROGAME_PLAY_FIELD(PlayLabel, x, 0x14);
 MICROGAME_PLAY_FIELD(PlayLabel, highlighted, 0xD8);
 MICROGAME_PLAY_CHECK(sizeof(PlayLabel) == 0xDC);
 
-/* The screen fade (SceneFade, wwdiy/menu_ui.h): ShowControlWithParams(fade,
+/* The screen fade (SceneFade, wwdiy/menu_ui.h): StartDisplayFade(fade,
  * 2, 1 or 16, 1, 1) starts it when the session ends; its animation-end
  * callback is `done`. */
 
@@ -506,7 +506,7 @@ typedef struct MicrogamePlay {
     void **vtable;
     unsigned char pad4[0x10 - 0x4];
     /* 0x10 probably the scene manager: LeavePlayScene passes it to
-     * SetSceneDirtyFlag when the scene ends, as other scenes do. */
+     * ReturnToPreviousScene when the scene ends, as other scenes do. */
     void *manager;
     unsigned char pad14[0x38 - 0x14];
     /* 0x38 the scene control: a base class with its own vtable (widget

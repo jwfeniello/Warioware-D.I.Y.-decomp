@@ -1,8 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructSceneBase main_02035084_usa_ghidra_callback
-#define ConstructWidgetList_02011758 target_02011758_a1
-#define ConstructWidget_0200dcd0 target_0200dcd0_a1
+#define ConstructSpriteB target_02011758_a1
+#define ConstructDisplayObjectB target_0200dcd0_a1
 #define ConstructStreamBaseVirtual target_02028464_a2
 #define InitSoundHandle target_02005b54_a1
 #define ConstructImageBuffer target_01ff81c4_a1
@@ -11,7 +11,7 @@
 #define InitMessageWindow target_020435b8_a1
 #define ConstructTutorialBalloon target_02043d54_a1
 #define ConstructTilemap target_02008c18_a1
-#define InitAudioStreamFields target_02016fac_a1
+#define InitHelpText target_02016fac_a1
 /* NAMES END */
 #include "wwdiy/scene.h"
 typedef unsigned int u32;
@@ -32,17 +32,17 @@ struct SceneVtables {
     u32 virtualBase;
 };
 
-extern "C" void *ConstructWidget_0200dcd0(void *);
+extern "C" void *ConstructDisplayObjectB(void *);
 extern "C" int ConstructMenuControlBase(int);
 extern "C" u8 target_020c19f8[];   // the scene control's vtable
 extern "C" void *InitSoundHandle(void *);
 extern "C" void *ConstructMenuControlBaseB(void *);
-extern "C" void *ConstructWidgetList_02011758(void *);
+extern "C" void *ConstructSpriteB(void *);
 extern "C" void *InitMessageWindow(void *);
 extern "C" void *ConstructTutorialBalloon(void *);
 extern "C" void ConstructImageBuffer(void *);
 extern "C" void ConstructTilemap(void *);
-extern "C" void InitAudioStreamFields(void *);
+extern "C" void InitHelpText(void *);
 extern "C" void ConstructStreamBaseVirtual(void *, void *);
 
 // Constructs the scene base (SceneBase in wwdiy/scene.h): the stream base
@@ -64,18 +64,18 @@ extern "C" void * ConstructSceneBase(SceneBase *scene, SceneVtables *vtables)
   InitSoundHandle(scene->sounds[0]);
   InitSoundHandle(scene->sounds[1]);
   ConstructMenuControlBaseB(&scene->promptList);
-  ConstructWidgetList_02011758(&scene->promptButtons[0]);
-  ConstructWidgetList_02011758(&scene->promptButtons[1]);
-  ConstructWidgetList_02011758(&scene->promptButtons[2]);
-  ConstructWidgetList_02011758(&scene->promptButtons[3]);
-  ConstructWidgetList_02011758(&scene->promptButtons[4]);
-  ConstructWidgetList_02011758(&scene->promptButtons[5]);
-  ConstructWidgetList_02011758(&scene->promptButtons[6]);
-  ConstructWidget_0200dcd0(&scene->widgets[0]);
-  ConstructWidget_0200dcd0(&scene->widgets[1]);
-  ConstructWidget_0200dcd0(&scene->widgets[2]);
+  ConstructSpriteB(&scene->promptButtons[0]);
+  ConstructSpriteB(&scene->promptButtons[1]);
+  ConstructSpriteB(&scene->promptButtons[2]);
+  ConstructSpriteB(&scene->promptButtons[3]);
+  ConstructSpriteB(&scene->promptButtons[4]);
+  ConstructSpriteB(&scene->promptButtons[5]);
+  ConstructSpriteB(&scene->promptButtons[6]);
+  ConstructDisplayObjectB(&scene->widgets[0]);
+  ConstructDisplayObjectB(&scene->widgets[1]);
+  ConstructDisplayObjectB(&scene->widgets[2]);
   ConstructTutorialBalloon(scene->panel);
-  InitAudioStreamFields(scene->helpText);
+  InitHelpText(scene->helpText);
   ConstructImageBuffer(&scene->barImages[0]);
   ConstructImageBuffer(&scene->barImages[1]);
   ConstructTilemap(scene->barTilemap);

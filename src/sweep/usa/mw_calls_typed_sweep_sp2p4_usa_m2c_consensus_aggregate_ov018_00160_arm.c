@@ -7,7 +7,7 @@
 #define gBgLayers target_021a0ad0
 #define GetShownSongTempo target_021f78a0
 #define PlaySoundEffect target_02005ba4
-#define CopyGraphicsDataToVram target_02008f1c
+#define CopyTilemapCells target_02008f1c
 #define SetEntryAnimation target_02011960
 #define ReturnMessageBar target_02039864
 #define SaveSongUndoSnapshotFromSource target_021f46b4
@@ -24,7 +24,7 @@ extern MusicCallback gNoCallback; /* empty callback */
 extern M2C_UNK gBgLayers;
 u8 GetShownSongTempo(void *);
 void PlaySoundEffect(void *, s32);
-void CopyGraphicsDataToVram(void *, s32, void *, s32, u32);
+void CopyTilemapCells(void *, s32, void *, s32, u32);
 void SetControlVisibility(void *, s32);
 void SetEntryAnimation(void *, s32, s32);
 void ReturnMessageBar(void *);
@@ -34,7 +34,7 @@ void SaveSongUndoSnapshotFromSource(void *);
  * back into VRAM, clears bit 7 of flags58 and the callbacks at 0x94 and
  * 0xEC, shows the keyboard list and hides the list at 0x1F424. */
 void RestoreScoreScreenGraphics(NoteEditor *editor) {
-    CopyGraphicsDataToVram(&gBgLayers, 0, editor->images[3].data, 0, (u32) editor->images[3].size);
+    CopyTilemapCells(&gBgLayers, 0, editor->images[3].data, 0, (u32) editor->images[3].size);
     editor->flags58 = (u8) (editor->flags58 & ~0x80);
     editor->callback94 = gNoCallback;
     editor->callbackEC = gNoCallback;

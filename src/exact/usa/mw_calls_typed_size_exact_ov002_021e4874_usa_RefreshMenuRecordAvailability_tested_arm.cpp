@@ -2,7 +2,7 @@
 #define WaitForItemLoad ov002_021e4874_usa_RefreshMenuRecordAvailability
 #define gSaveManager target_021a2d24
 #define UpdateSaveLoad target_0202c054
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define gNoCallback target_020bfc00
 #define IsValidArchiveHeader target_0202da58
 /* NAMES END */
@@ -18,7 +18,7 @@ extern ControlCallback gNoCallback;
 extern u8 gSaveManager[];
 int IsValidArchiveHeader(u8 *);
 u8 UpdateSaveLoad(u8 *, u8 *);
-void SetAnimationActive(MenuSprite *, int);
+void SetMotionReverse(MenuSprite *, int);
 }
 
 /* Step run every frame while the chosen item loads into work buffer 0
@@ -34,10 +34,10 @@ extern "C" void WaitForItemLoad(ShopScene *scene, ShopControl *control) {
   ((ShopFlagBits *)&scene->flags)->bit4 = 1;
   *(ControlCallback *)&control->step = gNoCallback;
   if (!data || !IsValidArchiveHeader(data)) {
-    SetAnimationActive(&scene->secondaryActionButtons[3], 0);
+    SetMotionReverse(&scene->secondaryActionButtons[3], 0);
     scene->secondaryActionButtons[3].flags |= SCENE_CONTROL_LOCKED;
   } else {
-    SetAnimationActive(&scene->secondaryActionButtons[3], 1);
+    SetMotionReverse(&scene->secondaryActionButtons[3], 1);
     scene->secondaryActionButtons[3].flags &= ~SCENE_CONTROL_LOCKED;
   }
 }

@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawSceneText_02201974 ov005_02201974_usa_DrawSceneText
 #define NNSi_G2dGetTextDirection target_02037360
-#define HandleResourceChunk1A target_0200b8a0
+#define HandleTextColorModeTag target_0200b8a0
 #define NNSi_G2dTextCanvasDrawTaggedText target_0208b9cc
 #define DrawTextWithRect target_021f7e90
 #define gFont target_021a0a38
@@ -38,7 +38,7 @@ struct TextExtent {
   int width, height;
 };
 extern "C" {
-extern u8 HandleResourceChunk1A[], gMessageBank[], gBgLayers[],
+extern u8 HandleTextColorModeTag[], gMessageBank[], gBgLayers[],
     *target_021a2b90;
 void NNSi_G2dTextCanvasDrawTaggedText(TextCanvas *, int, int, int, const char *, u8 *, void *,
                      Direction);
@@ -64,6 +64,6 @@ extern "C" void DrawSceneText_02201974(u8 *scene, const char *text,
       y -= size.height;
   }
   NNSi_G2dTextCanvasDrawTaggedText((TextCanvas *)(scene + 0x28c18), x, y, color, text,
-                  HandleResourceChunk1A, 0,
+                  HandleTextColorModeTag, 0,
                   NNSi_G2dGetTextDirection(((TextCanvas *)(scene + 0x28c18))->font));
 }

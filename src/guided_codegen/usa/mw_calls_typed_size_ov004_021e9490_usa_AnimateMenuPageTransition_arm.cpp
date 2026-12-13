@@ -2,10 +2,11 @@
 #define UpdateDojoBoard ov004_021e9490_usa_AnimateMenuPageTransition
 #define LoadTileResourceAt target_02008fac
 #define SetControlVisibility target_0200ea20
+#define gSound target_020ca010
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define ResetMenuSoundState target_02005f8c
-#define StartScreenFadeOnce target_02005f30
+#define PlayMusicOnce target_02005f30
 #define ShowTechniqueDetails target_021e5928
 #define gBgLayers target_021a0ad0
 /* NAMES END */
@@ -30,10 +31,10 @@ extern "C" {
 extern Action gCompanyCallbacks[];
 extern u8 gCompanyRoom;
 extern short gCompanyEntry;
-extern u8 target_020ca010[];   /* probably the menu music player */
+extern u8 gSound[];   /* probably the menu music player */
 void LoadTileResourceAt(BgLayer *, int, CompanyTilemap *), SetControlVisibility(CompanySprite *, int),
-    ShowControlWithParams(SceneFade *, int, int, int, int), ResetMenuSoundState(u8 *, int),
-    StartScreenFadeOnce(u8 *, int), MoveWidgetToAbsolutePositionAlt(MenuWidget *, short, short, int, int),
+    StartDisplayFade(SceneFade *, int, int, int, int), ResetMenuSoundState(u8 *, int),
+    PlayMusicOnce(u8 *, int), MoveWidgetToAbsolutePositionAlt(MenuWidget *, short, short, int, int),
     ShowTechniqueDetails(CompanyScene *, int, int);
 }
 
@@ -67,11 +68,11 @@ extern "C" void UpdateDojoBoard(CompanyScene *s) {
         s->pageFrame = 1;
         MoveWidgetToAbsolutePositionAlt(&s->widgets[3], 0, 0, PANEL_FRAMES, 4);
         MoveWidgetToAbsolutePositionAlt(&s->widgets[4], 0, 0, PANEL_FRAMES, 4);
-        StartScreenFadeOnce(target_020ca010, COMPANY_SEQ_PROBLEM_START);
+        PlayMusicOnce(gSound, COMPANY_SEQ_PROBLEM_START);
       } else if (time == START_GAME_TIME) {
-        ShowControlWithParams(&s->fade, SCENE_FADE_OUT, COMPANY_FADE_FRAMES, 1, 1);
+        StartDisplayFade(&s->fade, SCENE_FADE_OUT, COMPANY_FADE_FRAMES, 1, 1);
         FADE_DONE(s) = CALLBACK(COMPANY_CALLBACK_OPEN_TECHNIQUE);
-        ResetMenuSoundState(target_020ca010, COMPANY_MUSIC_FADE_FRAMES);
+        ResetMenuSoundState(gSound, COMPANY_MUSIC_FADE_FRAMES);
       }
     }
   }

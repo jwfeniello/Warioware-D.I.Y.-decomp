@@ -16,7 +16,7 @@
 #define ShowExamplePage target_02203ea0
 #define ResetEditorPanelControlVisibility target_021fc9c0
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
-#define SetAnimationCallback target_0200ee5c
+#define PlayMotionWithCallback target_0200ee5c
 #define NNS_SndPlayerSetVolume target_0208c368
 /* NAMES END */
 typedef unsigned char u8;
@@ -35,7 +35,7 @@ void SetControlVisibility(EditorControl *, int), MoveControlToControl(EditorCont
     DrawEditorPromptBackground(MicrogameEditor *, u8 *image, int text),
     ResetEditorPanelControlVisibility(MicrogameEditor *),
     MoveWidgetToAbsolutePositionAlt(EditorPanel *, int x, int y, int, int),
-    SetAnimationCallback(EditorPanel *, int, MemberCallbackRecord), target_021fe774(MicrogameEditor *),
+    PlayMotionWithCallback(EditorPanel *, int, MemberCallbackRecord), target_021fe774(MicrogameEditor *),
     NNS_SndPlayerSetVolume(u8 *sound, int volume);
 }
 /* EditorControl.flags bit 7 (CONTROL_BUSY, probably "disabled") as a
@@ -164,7 +164,7 @@ extern "C" void LoadEditorChoiceGrid(MicrogameEditor *editor, int refresh) {
     ((ByteFlags *)&editor->optionButtons[5].flags)->high = disabled;
   }
   MoveWidgetToAbsolutePositionAlt(&editor->objectInfoPanel, 256, GetEditorToolbarOffset(editor), 8, 4);
-  SetAnimationCallback(&editor->objectInfoPanel, 0, gNoCallback);
+  PlayMotionWithCallback(&editor->objectInfoPanel, 0, gNoCallback);
   switch (editor->state.current) {
   case EDITOR_PICK_CONDITION:
   case 27:

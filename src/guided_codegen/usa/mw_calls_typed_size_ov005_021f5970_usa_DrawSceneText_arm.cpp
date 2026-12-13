@@ -14,7 +14,7 @@
 #define NNSi_G2dTextCanvasDrawText target_0208b7c8
 #define GetUtf8SequenceLength target_020011ec
 #define NNSi_G2dFontGetTextWidth target_0208a1cc
-#define HandleResourceChunk1A target_0200b8a0
+#define HandleTextColorModeTag target_0200b8a0
 #define NNSi_G2dTextCanvasDrawTaggedText target_0208b9cc
 #define DrawTextWithRect target_021f7e90
 /* NAMES END */
@@ -38,7 +38,7 @@ struct TextExtent {
   int width, height;
 };
 extern "C" {
-extern u8 HandleResourceChunk1A[], gMessageBank[], gBgLayers[],
+extern u8 HandleTextColorModeTag[], gMessageBank[], gBgLayers[],
     *target_021a2b90;
 void NNSi_G2dTextCanvasDrawTaggedText(TextCanvas *, int, int, int, const char *, u8 *, void *,
                      Direction);

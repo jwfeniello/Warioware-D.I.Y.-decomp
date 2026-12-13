@@ -1,26 +1,26 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructSoundEditorScene_021e039c ov018_021e039c_usa_guided
-#define ConstructWidgetList_02011758 target_02011758
+#define ConstructSpriteB target_02011758
 #define ConstructArrayElements target_020b5f70
 #define ConstructMenuControlBaseB target_0200feb4
 #define DestructWidget_02012898 target_02012898
 #define ConstructTilemap target_02008c18
 #define InitSoundHandle target_02005b54
 #define SetFields70And74 target_02004f40
-#define ConstructWidget_0200dcd0 target_0200dcd0
-#define ConstructDerivedObject target_02011b58
-#define InitCallbackWidget target_02011bc0
+#define ConstructDisplayObjectB target_0200dcd0
+#define ConstructDisplayButton target_02011b58
+#define ConstructRadioButtonContainer target_02011bc0
 #define DestructWidget_020129c0 target_020129c0
 #define gKeyInput target_020c975c
-#define ConstructResourceHandle target_0200138c
+#define ConstructTask target_0200138c
 #define DestroySoundHandle target_02005b70
-#define ConstructSpriteObject target_020119c8
-#define ConstructListControl target_02011f90
+#define ConstructSpriteEx2 target_020119c8
+#define ConstructDisplayFade target_02011f90
 #define DestructWidget_02012968 target_02012968
-#define ConstructMenuWidget target_02012a90
-#define InitWidgetArray target_0201683c
-#define InitAudioStreamFields target_02016fac
+#define ConstructBitmapData target_02012a90
+#define InitTileLayer target_0201683c
+#define InitHelpText target_02016fac
 #define ConstructWaveChannel target_020184f8
 #define ConstructTempoTiming target_020346c0
 #define ConstructSceneBase target_02035084
@@ -37,24 +37,24 @@ typedef signed char s8;
 typedef s32 M2C_UNK;
 #include "wwdiy/music_editor.h"
 
-M2C_UNK ConstructResourceHandle();
+M2C_UNK ConstructTask();
 M2C_UNK SetFields70And74();
 M2C_UNK InitSoundHandle();
 M2C_UNK DestroySoundHandle();
 M2C_UNK ConstructTilemap();
-M2C_UNK ConstructWidget_0200dcd0();
+M2C_UNK ConstructDisplayObjectB();
 M2C_UNK ConstructMenuControlBaseB();
-M2C_UNK ConstructWidgetList_02011758();
-M2C_UNK ConstructSpriteObject();
-M2C_UNK ConstructDerivedObject();
-M2C_UNK InitCallbackWidget();
-M2C_UNK ConstructListControl();
+M2C_UNK ConstructSpriteB();
+M2C_UNK ConstructSpriteEx2();
+M2C_UNK ConstructDisplayButton();
+M2C_UNK ConstructRadioButtonContainer();
+M2C_UNK ConstructDisplayFade();
 M2C_UNK DestructWidget_02012898();
 M2C_UNK DestructWidget_02012968();
 M2C_UNK DestructWidget_020129c0();
-M2C_UNK ConstructMenuWidget();
-M2C_UNK InitWidgetArray();
-M2C_UNK InitAudioStreamFields();
+M2C_UNK ConstructBitmapData();
+M2C_UNK InitTileLayer();
+M2C_UNK InitHelpText();
 M2C_UNK ConstructWaveChannel();
 M2C_UNK ConstructTempoTiming();
 M2C_UNK ConstructSceneBase();
@@ -82,7 +82,7 @@ NoteEditor *ConstructSoundEditorScene_021e039c(NoteEditor *editor)
 {
   s32 step;
   s32 row;
-  ConstructResourceHandle(&editor->vtable30548);
+  ConstructTask(&editor->vtable30548);
   ConstructSceneBase(editor, &target_02207d8c);
   *((M2C_UNK **) &editor->vtable) = &target_02207f6c;
   *((M2C_UNK **) &editor->vtable30548) = &target_0220803c;
@@ -100,53 +100,53 @@ NoteEditor *ConstructSoundEditorScene_021e039c(NoteEditor *editor)
   ConstructTilemap(&editor->images[10]);
   ConstructTilemap(&editor->images[11]);
   ConstructTilemap(&editor->images[12]);
-  InitCallbackWidget(&editor->toolGroup);
-  ConstructArrayElements(editor->toolButtons, 4, BUTTON_SIZE, ConstructDerivedObject, DestructWidget_020129c0);
-  InitCallbackWidget(&editor->group2CA4);
-  ConstructArrayElements(editor->buttons2D8C, 2, BUTTON_SIZE, ConstructDerivedObject, DestructWidget_020129c0);
+  ConstructRadioButtonContainer(&editor->toolGroup);
+  ConstructArrayElements(editor->toolButtons, 4, BUTTON_SIZE, ConstructDisplayButton, DestructWidget_020129c0);
+  ConstructRadioButtonContainer(&editor->group2CA4);
+  ConstructArrayElements(editor->buttons2D8C, 2, BUTTON_SIZE, ConstructDisplayButton, DestructWidget_020129c0);
   ConstructMenuControlBaseB(&editor->list3074);
-  ConstructArrayElements(editor->widgets314C, 13, WIDGET_SIZE, ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructArrayElements(editor->widgets314C, 13, WIDGET_SIZE, ConstructSpriteB, DestructWidget_02012898);
   ConstructMenuControlBaseB(&editor->list43FC);
-  ConstructArrayElements(editor->widgets44D4, 4, WIDGET_SIZE, ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructArrayElements(editor->widgets44D4, 4, WIDGET_SIZE, ConstructSpriteB, DestructWidget_02012898);
   ConstructMenuControlBaseB(&editor->panelList);
-  ConstructArrayElements(editor->panelWidgets, 5, WIDGET_SIZE, ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructArrayElements(editor->panelWidgets, 5, WIDGET_SIZE, ConstructSpriteB, DestructWidget_02012898);
   ConstructMenuControlBaseB(&editor->list529C);
-  ConstructArrayElements(editor->widgets5374, 7, WIDGET_SIZE, ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructArrayElements(editor->widgets5374, 7, WIDGET_SIZE, ConstructSpriteB, DestructWidget_02012898);
   ConstructMenuControlBaseB(&editor->list5D84);
-  ConstructArrayElements(editor->widgets5E5C, 2, WIDGET_SIZE, ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructArrayElements(editor->widgets5E5C, 2, WIDGET_SIZE, ConstructSpriteB, DestructWidget_02012898);
   ConstructMenuControlBaseB(&editor->overviewList);
-  ConstructArrayElements(editor->overview, 54, WIDGET_SIZE, ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructArrayElements(editor->overview, 54, WIDGET_SIZE, ConstructSpriteB, DestructWidget_02012898);
   ConstructMenuControlBaseB(&editor->noteSpriteList);
-  ConstructArrayElements(editor->noteSprites, 4 * MUSIC_STEPS, WIDGET_SIZE, ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructArrayElements(editor->noteSprites, 4 * MUSIC_STEPS, WIDGET_SIZE, ConstructSpriteB, DestructWidget_02012898);
   ConstructMenuControlBaseB(&editor->beatList);
-  ConstructArrayElements(editor->beatWidgets, MUSIC_BEATS, WIDGET_SIZE, ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructArrayElements(editor->beatWidgets, MUSIC_BEATS, WIDGET_SIZE, ConstructSpriteB, DestructWidget_02012898);
   ConstructMenuControlBaseB(&editor->list174E4);
-  ConstructArrayElements(editor->widgets175BC, 32, WIDGET_SIZE, ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructArrayElements(editor->widgets175BC, 32, WIDGET_SIZE, ConstructSpriteB, DestructWidget_02012898);
   ConstructMenuControlBaseB(&editor->list1A3BC);
-  ConstructArrayElements(editor->widgets1A494, 2, WIDGET_SIZE, ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructArrayElements(editor->widgets1A494, 2, WIDGET_SIZE, ConstructSpriteB, DestructWidget_02012898);
   ConstructMenuControlBaseB(&editor->list1A774);
-  ConstructArrayElements(editor->widgets1A84C, 2, WIDGET_SIZE, ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructArrayElements(editor->widgets1A84C, 2, WIDGET_SIZE, ConstructSpriteB, DestructWidget_02012898);
   ConstructMenuControlBaseB(&editor->list1AB2C);
-  ConstructArrayElements(editor->widgets1AC04, 10, WIDGET_SIZE, ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructArrayElements(editor->widgets1AC04, 10, WIDGET_SIZE, ConstructSpriteB, DestructWidget_02012898);
   ConstructMenuControlBaseB(&editor->drumIconList);
-  ConstructArrayElements(editor->drumIcons, MUSIC_DRUM_IDS, WIDGET_SIZE, ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructArrayElements(editor->drumIcons, MUSIC_DRUM_IDS, WIDGET_SIZE, ConstructSpriteB, DestructWidget_02012898);
   ConstructMenuControlBaseB(&editor->keyList);
-  ConstructArrayElements(editor->keys, MUSIC_NOTE_SLOTS, WIDGET_SIZE, ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructArrayElements(editor->keys, MUSIC_NOTE_SLOTS, WIDGET_SIZE, ConstructSpriteB, DestructWidget_02012898);
   ConstructMenuControlBaseB(&editor->flyingNotesList);
-  ConstructArrayElements(editor->flyingNotes, 10, WIDGET_SIZE, ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructArrayElements(editor->flyingNotes, 10, WIDGET_SIZE, ConstructSpriteB, DestructWidget_02012898);
   ConstructMenuControlBaseB(&editor->volumePickerList);
-  ConstructArrayElements(editor->volumePicker, 8, WIDGET_SIZE, ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructArrayElements(editor->volumePicker, 8, WIDGET_SIZE, ConstructSpriteB, DestructWidget_02012898);
   ConstructMenuControlBaseB(&editor->panPickerList);
-  ConstructArrayElements(editor->panPicker, 8, WIDGET_SIZE, ConstructWidgetList_02011758, DestructWidget_02012898);
-  ConstructWidget_0200dcd0(editor->listControl21C0C);
-  ConstructWidget_0200dcd0(editor->listControl21CD4);
-  ConstructWidgetList_02011758(&editor->noteLabel);
-  ConstructWidgetList_02011758(&editor->widget21F0C);
-  ConstructWidgetList_02011758(&editor->widget2207C);
-  ConstructArrayElements(editor->particles, 6, 0x18C, ConstructSpriteObject, DestructWidget_02012968);
-  ConstructListControl(editor->listControl22B34);
+  ConstructArrayElements(editor->panPicker, 8, WIDGET_SIZE, ConstructSpriteB, DestructWidget_02012898);
+  ConstructDisplayObjectB(editor->listControl21C0C);
+  ConstructDisplayObjectB(editor->listControl21CD4);
+  ConstructSpriteB(&editor->noteLabel);
+  ConstructSpriteB(&editor->widget21F0C);
+  ConstructSpriteB(&editor->widget2207C);
+  ConstructArrayElements(editor->particles, 6, 0x18C, ConstructSpriteEx2, DestructWidget_02012968);
+  ConstructDisplayFade(editor->listControl22B34);
   ConstructMask(editor->sceneObject);
-  ConstructWidgetList_02011758(&editor->widget23000);
+  ConstructSpriteB(&editor->widget23000);
   ConstructEventProc(editor->textPanel);
   InitSoundHandle(&editor->soundEffects);
   InitSoundHandle(&editor->sound23484);
@@ -154,9 +154,9 @@ NoteEditor *ConstructSoundEditorScene_021e039c(NoteEditor *editor)
   InitSoundHandle(&editor->trackSounds[MUSIC_RHYTHM_TRACK]);
   ConstructSoundMenuControl_021de6f0(&editor->picker);
   ConstructTempoTiming(&editor->timing);
-  InitWidgetArray(editor->object2BE6C);
-  ConstructMenuWidget(editor->imageBuffer);
-  InitAudioStreamFields(editor->audioStream);
+  InitTileLayer(editor->object2BE6C);
+  ConstructBitmapData(editor->imageBuffer);
+  InitHelpText(editor->audioStream);
   ConstructWaveChannel(editor->micInput);
   InitializeSongGenerator(&editor->generator);
   step = 0;

@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowNextComicPage ov028_021df270_usa_ghidra
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define EnableButtonAndRefresh target_0200e47c
 #define SetControlVisibility target_0200ea20
 #define IsSceneEnabled target_02039dbc
@@ -17,7 +17,7 @@ extern unsigned short gComicEndJingles[COMIC_JINGLES];
 extern void PlaySoundIfEnabled();
 extern void EnableButtonAndRefresh();
 extern void SetControlVisibility();
-extern void SetAnimationActive();
+extern void SetMotionReverse();
 extern void PlaySpritePressSound();
 extern void DrawComicPanel();
 extern void SetComicButtonsActive();
@@ -35,12 +35,12 @@ void ShowNextComicPage(ComicPlayer *scene, MenuSprite *sprite)
   scene->page = scene->page + 1;
   SetControlVisibility(&scene->widget2B20, 0);
   EnableButtonAndRefresh(&scene->widget2B20);
-  SetAnimationActive(&scene->widget2B20, 0);
+  SetMotionReverse(&scene->widget2B20, 0);
   SetControlVisibility(&scene->titleList, 0);
   EnableButtonAndRefresh(&scene->titleList);
-  SetAnimationActive(&scene->titleList, 0);
+  SetMotionReverse(&scene->titleList, 0);
   if (scene->page < COMIC_PAGES) {
-    SetAnimationActive(&scene->list2EC8, 1);
+    SetMotionReverse(&scene->list2EC8, 1);
     DrawComicPanel(scene);
     return;
   }

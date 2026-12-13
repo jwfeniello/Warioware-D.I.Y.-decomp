@@ -19,7 +19,7 @@
 #define OpenStageMenu target_021e907c
 #define OpenSalesRanking target_021e812c
 #define SetSceneTransitionMode target_021e8fe4
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define gSaveManagerHigh target_021cad24
 /* NAMES END */
 #pragma always_inline on
@@ -43,7 +43,7 @@ void SetUpShelfView(void *, int, int);
 void OpenStageMenu(void *, int);
 void OpenSalesRanking(void *, int, int, int);
 void SetSceneTransitionMode(void *, int);
-void ShowControlWithParams(void *, int, int, int, int);
+void StartDisplayFade(void *, int, int, int, int);
 /* RTTI descriptors for DynamicCast: the control base class and the fade's
  * class. */
 extern u8 target_020c0544[], target_020c0570[];
@@ -143,7 +143,7 @@ extern "C" void EnterView(ShopScene *scene, void *control)
         }
     }
     gShopView = scene->view;
-    ShowControlWithParams(fade, SCENE_FADE_IN, scene->transitionFrames, 1, 1);
+    StartDisplayFade(fade, SCENE_FADE_IN, scene->transitionFrames, 1, 1);
     Pos step = *(Pos *)(gShopSteps + SHOP_STEP_RESET_FADE * 8);
     step.y -= SCENE_CALLBACK_ADJUST;
     *(Pos *)&((SceneFade *)fade)->done = step;

@@ -7,20 +7,22 @@
 #define MI_DmaFill32 target_02094eec
 #define FreeHeapLocked target_0200274c
 /* NAMES END */
-struct DmaWord {
-  unsigned address : 28, channel : 2, wide : 1, fill : 1;
-};
-struct DmaCommand {
+#include "wwdiy/system.h"
+
+/* DmaQueue and DmaCommand (wwdiy/system.h) with the source word readable
+ * both as a 28-bit address (a copy; the retail code masks it) and as the
+ * whole fill value. */
+struct QueueEntry {
   union {
-    DmaWord source;
+    DmaTarget source;
     unsigned value;
   };
-  DmaWord dest;
+  DmaTarget dest;
   unsigned bytes;
   void *owned;
 };
-struct DmaQueue {
-  DmaCommand commands[192];
+struct Queue {
+  QueueEntry commands[DMA_QUEUE_LENGTH];
   unsigned count;
 };
 extern "C" {
@@ -32,9 +34,13 @@ void DC_FlushRange(unsigned, unsigned),
     FreeHeapLocked(void *);
 }
 
-extern "C" void ProcessDmaQueue(DmaQueue *queue) {
+/* Runs the queued DMA transfers (copies, or fills with the value) in
+ * order, flushing the data cache over the source and destination first,
+ * frees the heap block of each copy that owns one, and empties the queue.
+ * Entries of size 0 are skipped. */
+extern "C" void ProcessDmaQueue(Queue *queue) {
   for (unsigned i = 0; i < queue->count; ++i) {
-    DmaCommand &cmd = queue->commands[i];
+    QueueEntry &cmd = queue->commands[i];
     if (!cmd.bytes)
       continue;
     DC_FlushRange(cmd.source.address, cmd.bytes);

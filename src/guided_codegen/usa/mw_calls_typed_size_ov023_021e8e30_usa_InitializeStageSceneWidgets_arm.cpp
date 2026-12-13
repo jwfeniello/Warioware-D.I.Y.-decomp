@@ -4,10 +4,11 @@
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetSpriteAnimParams target_020118bc
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define gPalettes target_021a0a6c
+#define gOamSystem target_021a0b70
 #define LoadSceneResourceDefault target_02007a58
-#define LoadSceneResourceFile target_0200b0d8
+#define QueueObjCharFile target_0200b0d8
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define PlaySoundIfEnabled target_02005b84
 #define PlaySoundEffect target_02005ba4
@@ -24,8 +25,8 @@
 #define ApplySceneLayerStep_021ed7c4 target_021ed7c4
 #define ApplySceneLayerStep_021ed69c target_021ed69c
 #define SetTrackTempoAndPitch target_021e42ec
-#define UpdateAnimationTimer target_0200d814
-#define StartWidgetMotionDefault target_0200d75c
+#define ClearMotion target_0200d814
+#define PushShownMotionKeyframe target_0200d75c
 #define _s32_div_f target_020b3f68
 /* NAMES END */
 typedef unsigned char u8;
@@ -51,20 +52,20 @@ extern int target_021ee0a4[], target_021ee08c[], target_021ee098[];
 }
 extern "C" {
 extern u8 target_021ee330[], target_021ee3b4[];
-void UpdateAnimationTimer(void *),
-    StartWidgetMotionDefault(void *, unsigned short, int, int, int, int);
+void ClearMotion(void *),
+    PushShownMotionKeyframe(void *, unsigned short, int, int, int, int);
 int _s32_div_f(int, int);
 }
 extern "C" {
 extern u8 target_021f03f4[], target_021a0af8[], target_021eeb1c[],
-    target_021ee264[], gPalettes[], target_021f0420[], target_021a0b70[],
+    target_021ee264[], gPalettes[], target_021f0420[], gOamSystem[],
     target_021f0430[];
 void LoadTwoResources(void *), SetSceneLayerParams(void *, int, int),
     ApplyStageBackgroundCue(void *, int, void *, int),
     ApplySceneTileLayerStep(void *, int, void *, int),
     LoadSceneResourceDefault(void *, void *, int),
-    LoadSceneResourceFile(void *, int, void *, int, int),
-    SetSpriteAnimParams(void *, int, int, int), AttachChildToVector_02010eb0(void *, void *);
+    QueueObjCharFile(void *, int, void *, int, int),
+    SetSpriteAnimParams(void *, int, int, int), AddDisplayChild(void *, void *);
 int GetSpriteShapeSizeIndex(int);
 }
 
@@ -90,8 +91,8 @@ extern "C" void InitializeStageSceneWidgets(u8 *s) {
                   target_021f0420, 0);
   LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x28)) + gPalettes,
                   target_021f0420, 0);
-  LoadSceneResourceFile(target_021a0b70, 0x10, target_021f0430, 0, 1U);
-  LoadSceneResourceFile(target_021a0b70, 0x20, target_021f0430, 0, 1U);
+  QueueObjCharFile(gOamSystem, 0x10, target_021f0430, 0, 1U);
+  QueueObjCharFile(gOamSystem, 0x20, target_021f0430, 0, 1U);
   SetSpriteAnimParams(s + 0x45050, (*(int *)(s + 0x422F4)), (*(int *)(s + 0x422F8)),
                   0);
   (*(short *)(s + 0x451BC)) = 0x18;
@@ -126,12 +127,12 @@ extern "C" void InitializeStageSceneWidgets(u8 *s) {
   (*(short *)(s + 0x44EAA)) = 0x89;
   SetSpriteAnimationIndex(s + 0x44F5C, 0xA);
   SetControlVisibility(s + 0x44E94, 0);
-  AttachChildToVector_02010eb0(s + 0x2704, s + 0x45050);
-  AttachChildToVector_02010eb0(s + 0x2704, s + 0x451c0);
-  AttachChildToVector_02010eb0(s + 0x2704, s + 0x45330);
-  AttachChildToVector_02010eb0(s + 0x2704, s + 0x454a0);
-  AttachChildToVector_02010eb0(s + 0x2704, s + 0x45610);
-  AttachChildToVector_02010eb0(s + 0x2704, s + 0x44e94);
+  AddDisplayChild(s + 0x2704, s + 0x45050);
+  AddDisplayChild(s + 0x2704, s + 0x451c0);
+  AddDisplayChild(s + 0x2704, s + 0x45330);
+  AddDisplayChild(s + 0x2704, s + 0x454a0);
+  AddDisplayChild(s + 0x2704, s + 0x45610);
+  AddDisplayChild(s + 0x2704, s + 0x44e94);
   (*(int *)(s + 0x45780)) = 0;
   (*(u8 *)(s + 0x4501C)) = 0;
   PlaySoundIfEnabled((s + 0x411C8), 0x1E0);

@@ -2,57 +2,57 @@
 #define StepInsetBrushEllipse main_0201463c_usa_StepInsetBrushEllipse
 #define StampCanvasBrush target_02012e3c
 /* NAMES END */
-struct Canvas {
-  char pad[44];
-  int left, top, right, bottom, unused, step, radius, error;
-};
-extern "C" {
-void StampCanvasBrush(Canvas *, int, int, int);
-}
+#include "wwdiy/canvas.h"
 
-extern "C" int StepInsetBrushEllipse(Canvas *c) {
-  int w = c->right - c->left, h = c->bottom - c->top;
-  int ox = ((w + 1) & 1) == 0, oy = ((h + 1) & 1) == 0;
-  int rx = w / 2, ry = h / 2, cx = (c->left + c->right) / 2,
-      cy = (c->top + c->bottom) / 2;
-  if (rx == ry && w <= 1) {
-    StampCanvasBrush(c, cx, cy, 0);
-    StampCanvasBrush(c, cx, cy + oy, 0);
-    StampCanvasBrush(c, cx + ox, cy, 0);
-    StampCanvasBrush(c, cx + ox, cy + oy, 0);
+extern "C" void StampCanvasBrush(CanvasBitmap *, int x, int y, int color);
+
+/* StepBrushEllipse with the left and top halves drawn one pixel further
+ * right and down (the "+ 1"s), so the ellipse is probably one pixel smaller
+ * on those sides. Same setup (canvas->tool.ellipse) and return value. */
+extern "C" int StepInsetBrushEllipse(CanvasBitmap *canvas) {
+  CanvasEllipseState *ellipse = &canvas->tool.ellipse;
+  int width = ellipse->right - ellipse->left, height = ellipse->bottom - ellipse->top;
+  int shiftX = ((width + 1) & 1) == 0, shiftY = ((height + 1) & 1) == 0;
+  int radiusX = width / 2, radiusY = height / 2, centerX = (ellipse->left + ellipse->right) / 2,
+      centerY = (ellipse->top + ellipse->bottom) / 2;
+  if (radiusX == radiusY && width <= 1) {
+    StampCanvasBrush(canvas, centerX, centerY, 0);
+    StampCanvasBrush(canvas, centerX, centerY + shiftY, 0);
+    StampCanvasBrush(canvas, centerX + shiftX, centerY, 0);
+    StampCanvasBrush(canvas, centerX + shiftX, centerY + shiftY, 0);
     return 1;
   }
-  if (rx >= ry) {
-    if (c->error < 0)
-      c->error += 4 * c->step + 6;
+  if (radiusX >= radiusY) {
+    if (ellipse->error < 0)
+      ellipse->error += 4 * ellipse->step + 6;
     else
-      c->error += 4 * c->step + 10 - 4 * c->radius--;
-    int a = c->step * ry / rx, b = c->radius * ry / rx;
-    StampCanvasBrush(c, ox + (c->radius + cx), oy + (a + cy), 0);
-    StampCanvasBrush(c, ox + (c->step + cx), oy + (b + cy), 0);
-    StampCanvasBrush(c, cx - c->step + 1, oy + (b + cy), 0);
-    StampCanvasBrush(c, cx - c->radius + 1, oy + (a + cy), 0);
-    StampCanvasBrush(c, cx - c->radius + 1, cy - a + 1, 0);
-    StampCanvasBrush(c, cx - c->step + 1, cy - b + 1, 0);
-    StampCanvasBrush(c, ox + (c->step + cx), cy - b + 1, 0);
-    StampCanvasBrush(c, ox + (c->radius + cx), cy - a + 1, 0);
+      ellipse->error += 4 * ellipse->step + 10 - 4 * ellipse->radius--;
+    int stepScaled = ellipse->step * radiusY / radiusX, radiusScaled = ellipse->radius * radiusY / radiusX;
+    StampCanvasBrush(canvas, shiftX + (ellipse->radius + centerX), shiftY + (stepScaled + centerY), 0);
+    StampCanvasBrush(canvas, shiftX + (ellipse->step + centerX), shiftY + (radiusScaled + centerY), 0);
+    StampCanvasBrush(canvas, centerX - ellipse->step + 1, shiftY + (radiusScaled + centerY), 0);
+    StampCanvasBrush(canvas, centerX - ellipse->radius + 1, shiftY + (stepScaled + centerY), 0);
+    StampCanvasBrush(canvas, centerX - ellipse->radius + 1, centerY - stepScaled + 1, 0);
+    StampCanvasBrush(canvas, centerX - ellipse->step + 1, centerY - radiusScaled + 1, 0);
+    StampCanvasBrush(canvas, shiftX + (ellipse->step + centerX), centerY - radiusScaled + 1, 0);
+    StampCanvasBrush(canvas, shiftX + (ellipse->radius + centerX), centerY - stepScaled + 1, 0);
   } else {
-    if (c->error < 0)
-      c->error += 4 * c->step + 6;
+    if (ellipse->error < 0)
+      ellipse->error += 4 * ellipse->step + 6;
     else
-      c->error += 4 * c->step + 10 - 4 * c->radius--;
-    int a = c->step * rx / ry, b = c->radius * rx / ry;
-    StampCanvasBrush(c, ox + (b + cx), oy + (c->step + cy), 0);
-    StampCanvasBrush(c, ox + (a + cx), oy + (c->radius + cy), 0);
-    StampCanvasBrush(c, cx - a + 1, oy + (c->radius + cy), 0);
-    StampCanvasBrush(c, cx - b + 1, oy + (c->step + cy), 0);
-    StampCanvasBrush(c, cx - b + 1, cy - c->step + 1, 0);
-    StampCanvasBrush(c, cx - a + 1, cy - c->radius + 1, 0);
-    StampCanvasBrush(c, ox + (a + cx), cy - c->radius + 1, 0);
-    StampCanvasBrush(c, ox + (b + cx), cy - c->step + 1, 0);
+      ellipse->error += 4 * ellipse->step + 10 - 4 * ellipse->radius--;
+    int stepScaled = ellipse->step * radiusX / radiusY, radiusScaled = ellipse->radius * radiusX / radiusY;
+    StampCanvasBrush(canvas, shiftX + (radiusScaled + centerX), shiftY + (ellipse->step + centerY), 0);
+    StampCanvasBrush(canvas, shiftX + (stepScaled + centerX), shiftY + (ellipse->radius + centerY), 0);
+    StampCanvasBrush(canvas, centerX - stepScaled + 1, shiftY + (ellipse->radius + centerY), 0);
+    StampCanvasBrush(canvas, centerX - radiusScaled + 1, shiftY + (ellipse->step + centerY), 0);
+    StampCanvasBrush(canvas, centerX - radiusScaled + 1, centerY - ellipse->step + 1, 0);
+    StampCanvasBrush(canvas, centerX - stepScaled + 1, centerY - ellipse->radius + 1, 0);
+    StampCanvasBrush(canvas, shiftX + (stepScaled + centerX), centerY - ellipse->radius + 1, 0);
+    StampCanvasBrush(canvas, shiftX + (radiusScaled + centerX), centerY - ellipse->step + 1, 0);
   }
-  if (c->step >= c->radius)
+  if (ellipse->step >= ellipse->radius)
     return 1;
-  ++c->step;
+  ++ellipse->step;
   return 0;
 }

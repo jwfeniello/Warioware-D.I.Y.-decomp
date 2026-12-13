@@ -8,8 +8,8 @@
 #define LoadSaveRecordToBuffer target_0202be60
 #define AdoptMakerSlotCreations target_021e3578
 #define LoadTwoResources target_0200136c
-#define ShowControlWithParams target_02012198
-#define RestartControlAnimation target_0200f274
+#define StartDisplayFade target_02012198
+#define StartMotionDelay target_0200f274
 #define IsStorageFlag2Clear target_02039df4
 #define gScreens target_020c94f4
 #define gBgLayers target_021a0ad0
@@ -25,8 +25,8 @@ extern char *target_021e5700[], *target_021e56dc[];
 extern SceneCallback gNoCallback;
 void LoadSaveRecordToBuffer(u8 *, u8 *, int, int, int), AdoptMakerSlotCreations(MakerMatic *),
     LoadTwoResources(char *), LoadScreenTilemap(BgLayer *, char *, int, int),
-    SetControlVisibility(void *, int), ShowControlWithParams(SceneFade *, int, int, int, int),
-    PlaySoundIfEnabled(u8 *, int), RestartControlAnimation(SceneList *, int);
+    SetControlVisibility(void *, int), StartDisplayFade(SceneFade *, int, int, int, int),
+    PlaySoundIfEnabled(u8 *, int), StartMotionDelay(SceneList *, int);
 int IsStorageFlag2Clear();
 }
 #define MAKERMATIC_SOUND_SLOTS_OPEN 200    /* PlaySoundIfEnabled on sounds[0] */
@@ -58,12 +58,12 @@ extern "C" void OpenMakerSlotScreen(MakerMatic *scene) {
   SetControlVisibility(&scene->longList, 0);
   SetControlVisibility(&scene->patternList, 0);
   SetControlVisibility(&scene->comicList, 0);
-  ShowControlWithParams(&scene->fade, SCENE_FADE_IN, 16, 1, 1);
+  StartDisplayFade(&scene->fade, SCENE_FADE_IN, 16, 1, 1);
   scene->fade.done = gNoCallback;
   if (IsStorageFlag2Clear())
     PlaySoundIfEnabled(scene->sounds[0], MAKERMATIC_SOUND_SLOTS_OPEN);
   scene->base.control.timer = 0;
-  RestartControlAnimation(&scene->base.control, MAKERMATIC_SLOTS_OPEN_FRAMES);
+  StartMotionDelay(&scene->base.control, MAKERMATIC_SLOTS_OPEN_FRAMES);
   MAKERMATIC_SET_CALLBACK(scene->base.control.done, MAKERMATIC_CB_SLOTS_OPENED);
   MAKERMATIC_SET_CALLBACK(scene->base.control.step, MAKERMATIC_CB_SLOTS_STEP);
 }

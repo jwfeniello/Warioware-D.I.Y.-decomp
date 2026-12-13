@@ -5,7 +5,7 @@
 #define GetZoomLevelIndex target_021f5e64
 #define PlaySoundEffect target_02005ba4
 #define StartAnimationSimple target_0200d730
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define AnimatePromptTextFromTable target_02037cf8
 #define SetSpriteAnimationIndex target_0200aa2c
 #define ClampInt_021e4664 target_021e4664
@@ -27,7 +27,7 @@ s32 GetZoomLevelIndex(GraphicsEditor *); /* 0-4 for zoom 1, 2, 4, 8, 16 */
 void PlaySoundEffect(GraphicsSound *, s32);
 void SetSpriteAnimationIndex(void *, s16);
 void StartAnimationSimple(void *, s32, s32);
-void UpdateAnimationTimer(void *);
+void ClearMotion(void *);
 void AnimatePromptTextFromTable(GraphicsEditor *, void *, s32, s32);
 void ClampInt_021e4664(s32 *, s32, s32);
 void DrawGraphicsEditorBrushPanel_021f33b0(GraphicsEditor *);
@@ -64,10 +64,10 @@ void ZoomOutGraphicsCanvas(GraphicsEditor *editor, GraphicsWidget *button) {
     editor->zoom = half;
     editor->zoomStep = ((0 - half) << 0xC) / 8;
     if (editor->zoom > editor->zoomMin) {
-        UpdateAnimationTimer(((GraphicsWidget *)entry)->motion);
+        ClearMotion(((GraphicsWidget *)entry)->motion);
         StartAnimationSimple(((GraphicsWidget *)entry)->motion, 0, 0xD0);
     } else {
-        UpdateAnimationTimer(((GraphicsWidget *)entry)->motion);
+        ClearMotion(((GraphicsWidget *)entry)->motion);
         StartAnimationSimple(((GraphicsWidget *)entry)->motion, 0, 0xD2);
     }
     ClampInt_021e4664(&editor->zoom, editor->zoomMin, editor->zoomMax);

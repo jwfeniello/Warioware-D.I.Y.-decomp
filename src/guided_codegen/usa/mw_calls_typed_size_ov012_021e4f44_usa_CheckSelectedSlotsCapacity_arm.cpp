@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConfirmMakerImportAnimations ov012_021e4f44_usa_CheckSelectedSlotsCapacity
 #define ShowSelectionPromptMessage target_02038ab8
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define gNoCallback target_020bfc00
 #define gSaveManagerHigh target_021cad24
 #define GetFreeObjectTileCount target_0203135c
@@ -9,7 +9,7 @@
 #define PlaySoundEffect target_02005ba4
 #define ShowPromptSingleA target_02038514
 #define ActivateButtonAndPlaySound target_02037bd4
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 /* NAMES END */
 typedef unsigned char u8;
@@ -24,9 +24,9 @@ void PlaySoundEffect(void *sound, int effect),
     ShowSelectionPromptMessage(void *scene, int message, void *tiles, int firstTile),
     ShowPromptSingleA(void *scene, SceneCallback onClose, SceneCallback onFirst),
     ActivateButtonAndPlaySound(void *scene, void *button, int, int, int),
-    RestartControlAnimation(void *control, int animation),
+    StartMotionDelay(void *control, int animation),
     MoveWidgetToAbsolutePositionAlt(void *control, int x, int y, int, int),
-    SetAnimationActive(void *control, int active);
+    SetMotionReverse(void *control, int active);
 }
 
 /* Prompt text: first BG1 character (ShowSelectionPromptMessage). */
@@ -47,13 +47,13 @@ extern "C" void ConfirmMakerImportAnimations(MicrogameMaker *scene, MakerWidget 
     ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
     MAKER_BASE_WIDGET_FLAGS(scene) &= ~MAKER_ACTIVE;
     MoveWidgetToAbsolutePositionAlt(&scene->capacityList, 72, 0, 8, 4);
-    SetAnimationActive(&scene->capacityList, 0);
+    SetMotionReverse(&scene->capacityList, 0);
     scene->base.control.flags |= MAKER_LOCKED;
-    RestartControlAnimation(&scene->base.control, MAKER_ANIMATION_CLOSE);
+    StartMotionDelay(&scene->base.control, MAKER_ANIMATION_CLOSE);
     SceneCallback done = gMakerCallbacks[MAKER_CB_ASK_IMPORT_OBJECT_B];
     done.adjust -= SCENE_CALLBACK_ADJUST;
     scene->base.control.done = done;
-    SetAnimationActive(&scene->importAnimationWidgets[IMPORT_ANIMATION_BACK], 0);
+    SetMotionReverse(&scene->importAnimationWidgets[IMPORT_ANIMATION_BACK], 0);
   } else {
     PlaySoundEffect(scene->sound, MAKER_SOUND_ERROR);
     ShowSelectionPromptMessage(scene, MAKER_MSG_NO_IMPORT_SPACE, &scene->errorPromptTiles, PROMPT_TEXT_TILE);

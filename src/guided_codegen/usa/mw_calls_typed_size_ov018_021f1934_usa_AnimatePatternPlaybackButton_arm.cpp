@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AnimateArrangementUndoButton ov018_021f1934_usa_AnimatePatternPlaybackButton
-#define StartWidgetMotion target_0200d78c
-#define UpdateAnimationTimer target_0200d814
+#define PushMotionKeyframe target_0200d78c
+#define ClearMotion target_0200d814
 #define AnimatePromptTextFromTable target_02037cf8
 #define PlaySoundEffect target_02005ba4
 #define DynamicCast target_020b6384
@@ -16,8 +16,8 @@ extern MemberCallbackRecord target_0220a244[];
 MusicWidget *DynamicCast(MusicWidget *, u8 *, u8 *, int);
 u8 *GetArrayElement16(void *, int);
 int SumAnimFrameDurations(u8 *);
-void UpdateAnimationTimer(u8 *),
-    StartWidgetMotion(u8 *, unsigned short, short, short, short, int, int),
+void ClearMotion(u8 *),
+    PushMotionKeyframe(u8 *, unsigned short, short, short, short, int, int),
     AnimatePromptTextFromTable(ArrangementScene *, MusicWidget *, int, int),
     PlaySoundEffect(MusicSound *, int);
 }
@@ -64,10 +64,10 @@ extern "C" void AnimateArrangementUndoButton(ArrangementScene *scene, MusicWidge
     int t = DURATION(scene, ANIM_UNDO_PRESS);
     end = t + DURATION(scene, ANIM_AFTER_UNDO);
     button->motionFlags &= ~1;
-    UpdateAnimationTimer(button->motion);
-    StartWidgetMotion(button->motion, 0, ANIM_UNDO_PRESS, 0, 0, 0, 1);
-    StartWidgetMotion(button->motion, t, ANIM_AFTER_UNDO, 0, 0, 0, 9);
-    StartWidgetMotion(button->motion, end, -1, 0, 0, 0, 9);
+    ClearMotion(button->motion);
+    PushMotionKeyframe(button->motion, 0, ANIM_UNDO_PRESS, 0, 0, 0, 1);
+    PushMotionKeyframe(button->motion, t, ANIM_AFTER_UNDO, 0, 0, 0, 9);
+    PushMotionKeyframe(button->motion, end, -1, 0, 0, 0, 9);
     SET_CALLBACK(button, callbackA4, 49);
     AnimatePromptTextFromTable(scene, widget, 1, 0);
     PlaySoundEffect(&scene->soundEffects, SOUND_UNDO);
@@ -75,19 +75,19 @@ extern "C" void AnimateArrangementUndoButton(ArrangementScene *scene, MusicWidge
     int t = DURATION(scene, ANIM_REDO_PRESS);
     end = t + DURATION(scene, ANIM_AFTER_REDO);
     button->motionFlags &= ~1;
-    UpdateAnimationTimer(button->motion);
-    StartWidgetMotion(button->motion, 0, ANIM_REDO_PRESS, 0, 0, 0, 1);
-    StartWidgetMotion(button->motion, t, ANIM_AFTER_REDO, 0, 0, 0, 9);
-    StartWidgetMotion(button->motion, end, -1, 0, 0, 0, 9);
+    ClearMotion(button->motion);
+    PushMotionKeyframe(button->motion, 0, ANIM_REDO_PRESS, 0, 0, 0, 1);
+    PushMotionKeyframe(button->motion, t, ANIM_AFTER_REDO, 0, 0, 0, 9);
+    PushMotionKeyframe(button->motion, end, -1, 0, 0, 0, 9);
     SET_CALLBACK(button, callbackA4, 48);
     AnimatePromptTextFromTable(scene, widget, 2, 0);
     PlaySoundEffect(&scene->soundEffects, SOUND_REDO);
   } else {
     unsigned short t = DURATION(scene, ANIM_NONE_PRESS);
     button->motionFlags &= ~1;
-    UpdateAnimationTimer(button->motion);
-    StartWidgetMotion(button->motion, 0, ANIM_NONE_PRESS, 0, 0, 0, 1);
-    StartWidgetMotion(button->motion, t, ANIM_NONE, 0, 0, 0, 9);
+    ClearMotion(button->motion);
+    PushMotionKeyframe(button->motion, 0, ANIM_NONE_PRESS, 0, 0, 0, 1);
+    PushMotionKeyframe(button->motion, t, ANIM_NONE, 0, 0, 0, 9);
     SET_CALLBACK(button, callbackA4, 47);
     AnimatePromptTextFromTable(scene, widget, 0, 0);
     PlaySoundEffect(&scene->soundEffects, SOUND_NONE);

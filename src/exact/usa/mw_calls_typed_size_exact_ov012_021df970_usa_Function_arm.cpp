@@ -12,7 +12,7 @@
 #define InitTempoTiming target_020346e8
 #define StopSongPreview target_021e2acc
 #define SetSpriteAnimationIndex target_0200aa2c
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define UpdateScrollWithSpeedButton target_02038d04
 #define ScrollBackgroundStep target_02038d8c
 #define UpdatePromptPaletteCycle target_020378f8
@@ -40,7 +40,7 @@ void SetControlVisibility(void *, int);
 void PlayMakerPreviewNote(void *, int, int, int);
 void PlayMakerPreviewDrum(void *, int, int);
 void SetSpriteAnimationIndex(void *, int);
-void UpdateAnimationTimer(void *);
+void ClearMotion(void *);
 void StartAnimationSimple(void *, int, int);
 void UpdateScrollWithSpeedButton(void *);
 void ScrollBackgroundStep(void *);
@@ -136,7 +136,7 @@ extern "C" void UpdateMicrogameMaker(MicrogameMaker *scene) {
       }
       if (found) {
         SetSpriteAnimationIndex(scene->songWidgets[SONG_PLAYHEAD].image, SONG_PLAYHEAD_HIT);
-        UpdateAnimationTimer(scene->songWidgets[SONG_PLAYHEAD].motion);
+        ClearMotion(scene->songWidgets[SONG_PLAYHEAD].motion);
         StartAnimationSimple(scene->songWidgets[SONG_PLAYHEAD].motion, 0, -1);
         StartAnimationSimple(scene->songWidgets[SONG_PLAYHEAD].motion, 9, SONG_PLAYHEAD_PLAYING);
       }

@@ -1,14 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetUpSongGeneratorControls ov018_021f7fec_usa_SetUpSongGeneratorControls
 #define SetEntryAnimation target_02011960
-#define AttachChildToVector_02010eb0 target_02010eb0
-#define StartWidgetMotion target_0200d78c
+#define AddDisplayChild target_02010eb0
+#define PushMotionKeyframe target_0200d78c
 #define SetControlVisibility target_0200ea20
 #define GetArrayElement16 target_02088374
 #define LoadTwoResources target_0200136c
 #define LoadScreenTilemap target_02009380
 #define AttachSpriteWidgetToVector target_020114b0
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define EnableButtonAndRefresh target_0200e47c
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
@@ -22,9 +22,9 @@ extern u8 target_0220cb34[], target_0220cb40[], target_0220c634[],
 void LoadTwoResources(void *), LoadScreenTilemap(void *, void *, int, int),
     AttachSpriteWidgetToVector(void *, void *, void *, int, void *, int, int, int),
     SetEntryAnimation(void *, int, int), SetControlVisibility(void *, int),
-    UpdateAnimationTimer(void *),
-    StartWidgetMotion(void *, unsigned short, int, int, int, int, int),
-    EnableButtonAndRefresh(void *), AttachChildToVector_02010eb0(void *, void *);
+    ClearMotion(void *),
+    PushMotionKeyframe(void *, unsigned short, int, int, int, int, int),
+    EnableButtonAndRefresh(void *), AddDisplayChild(void *, void *);
 u8 *GetArrayElement16(int, int);
 }
 
@@ -88,10 +88,10 @@ extern "C" void SetUpSongGeneratorControls(SongGeneratorPanel *panel) {
   }
   u8 *motion = panel->widgets21FC[2].motion;
   if (motion) {
-    UpdateAnimationTimer(motion);
-    StartWidgetMotion(motion, 0, -1, 256, 0, 0, 0);
-    StartWidgetMotion(motion, duration, -1, 0, 0, 0, 1);
-    StartWidgetMotion(motion, duration + 30, -1, 0, 0, 0, 1);
+    ClearMotion(motion);
+    PushMotionKeyframe(motion, 0, -1, 256, 0, 0, 0);
+    PushMotionKeyframe(motion, duration, -1, 0, 0, 0, 1);
+    PushMotionKeyframe(motion, duration + 30, -1, 0, 0, 0, 1);
     /* motionFlags through the motion pointer (+8 = widget +0x2C); the
      * member form compiles differently. */
     motion[8] &= ~2;
@@ -107,11 +107,11 @@ extern "C" void SetUpSongGeneratorControls(SongGeneratorPanel *panel) {
   ATTACH(summaryList, summary, target_02200d18, 6);
   for (int i = 0; i < 6; ++i)
     SetEntryAnimation(&panel->summary[i], 0, panel->animBase);
-  AttachChildToVector_02010eb0(panel->prompt, &panel->randomPrompt);
-  AttachChildToVector_02010eb0(panel->prompt, &panel->levelPrompt);
-  AttachChildToVector_02010eb0(panel->prompt, &panel->stylePrompt);
-  AttachChildToVector_02010eb0(panel->prompt, &panel->list2124);
-  AttachChildToVector_02010eb0(panel->prompt, &panel->list264C);
-  AttachChildToVector_02010eb0(panel->prompt, &panel->summaryList);
-  AttachChildToVector_02010eb0(panel, panel->prompt);
+  AddDisplayChild(panel->prompt, &panel->randomPrompt);
+  AddDisplayChild(panel->prompt, &panel->levelPrompt);
+  AddDisplayChild(panel->prompt, &panel->stylePrompt);
+  AddDisplayChild(panel->prompt, &panel->list2124);
+  AddDisplayChild(panel->prompt, &panel->list264C);
+  AddDisplayChild(panel->prompt, &panel->summaryList);
+  AddDisplayChild(panel, panel->prompt);
 }

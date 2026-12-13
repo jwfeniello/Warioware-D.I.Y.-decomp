@@ -3,15 +3,15 @@
 #define TransferSetCommand5 main_02026844_usa_ghidra_infer
 #define SetWorkerCommand5 target_02022434
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/transfer_worker.h"
 
-typedef int bool;
-extern u32 * SetWorkerCommand5();
+extern unsigned int *SetWorkerCommand5();
 
-void TransferSetCommand5(int *param_1,int param_2,int param_3,int param_4,int param_5,int param_6)
-
+/* Game-side wrapper: passes the arguments to SetWorkerCommand5
+ * (0x02022434) on the worker of a holder (gTransferWorkerHolder style:
+ * its first word is the worker). */
+void TransferSetCommand5(TransferWorker **holder, int arg1, int arg2, int arg3, int arg4, int arg5)
 {
-  SetWorkerCommand5(*param_1,param_2,param_3,param_4,param_5,param_6);
+  SetWorkerCommand5(*holder, arg1, arg2, arg3, arg4, arg5);
   return;
 }
-

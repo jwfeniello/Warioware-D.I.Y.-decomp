@@ -6,7 +6,7 @@
 #define FillCanvas target_01ff8398
 #define IsGamePartPainted target_02030b08
 #define GetSpriteTileOffsetForEngine target_020168f8
-#define DrawTileGraphicToLayers target_020169b0
+#define MapTileLayerToBg target_020169b0
 #define DrawTiledWindow target_0200910c
 #define DrawScaledObjectFrame target_0202ce24
 #define CopyBackgroundArea target_021e16e8
@@ -25,7 +25,7 @@ void InitCanvasSurface(CanvasSurface *canvas, int widthTiles, int heightTiles);
 void FillCanvas(CanvasSurface *canvas, int color);
 int IsGamePartPainted(u32 game, u32 part);
 void GetSpriteTileOffsetForEngine(CanvasSurface **view);
-void DrawTileGraphicToLayers(CanvasSurface **view, int x, int y, int c, int d, int e, int f);
+void MapTileLayerToBg(CanvasSurface **view, int x, int y, int c, int d, int e, int f);
 void DrawTiledWindow(BgLayer *layer, int x, int y, int w, int h, u8 *tiles);
 void DrawScaledObjectFrame(u32 game, CanvasSurface *canvas, s32 object, s32 animation, s32 frame,
                            int x, int y, int width, int height, int step);
@@ -48,7 +48,7 @@ extern u32 gJobSelectedPart;
 
 #define SHOW_PREVIEW()                                                        \
     GetSpriteTileOffsetForEngine(&editor->partCanvasView);                    \
-    DrawTileGraphicToLayers(&editor->partCanvasView, CENTRE_X(part),          \
+    MapTileLayerToBg(&editor->partCanvasView, CENTRE_X(part),          \
                     CENTRE_Y(part), 0, 1, 0, 0)
 
 /* Draws the chosen part, centred on sub BG0 at full size: for a painted

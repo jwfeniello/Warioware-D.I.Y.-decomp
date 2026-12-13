@@ -2,7 +2,7 @@
 #define ToggleMenuPanelMode ov002_021e2ff4_usa_ToggleMenuPanelMode
 #define ActivateButtonAndPlaySound target_02037bd4
 #define ShowStatPanel target_021eae70
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 #define ResetMenuPanelLayout target_0204263c
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
@@ -13,7 +13,7 @@ extern "C" {
 extern int gShopKind;
 extern MemberCallbackRecord gShopSteps[];
 void ActivateButtonAndPlaySound(ShopScene *, int, int, int, int);
-void ShowStatPanel(ShopScene *, int), RestartControlAnimation(SceneList *, int),
+void ShowStatPanel(ShopScene *, int), StartMotionDelay(SceneList *, int),
     ResetMenuPanelLayout(ShopCase *);
 }
 
@@ -33,7 +33,7 @@ extern "C" void ToggleMenuPanelMode(ShopScene *scene, int button) {
     scene->flags &= ~SHOP_FLAG_BADGE_SHOWN;
   }
   ((ShopFlag2Bits *)&scene->flags2)->panelToggled = 1;
-  RestartControlAnimation(&scene->panelList, 1);
+  StartMotionDelay(&scene->panelList, 1);
   MemberCallbackRecord p = gShopSteps[SHOP_STEP_PANEL_AND_SET_POS];
   p.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
   *(MemberCallbackRecord *)&scene->panelList.done = p;

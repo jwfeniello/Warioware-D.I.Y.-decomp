@@ -13,6 +13,7 @@
 #define CommitSaveWithWorkerSync target_0202c25c
 #define CloseTransferDialog target_021ff514
 #define gSaveManager target_021a2d24
+#define gMpMgr target_021a2b34
 #define IsChannelIdle target_0201dc28
 #define MarkTransferPromptRequestAndCheckIdle target_021fc1d8
 /* NAMES END */
@@ -36,7 +37,7 @@ extern M2C_UNK target_02205ff0;
 extern M2C_UNK target_02206038;
 extern M2C_UNK target_02206078;
 extern s32 target_021e5c74();
-extern void *target_021a2b34;
+extern void *gMpMgr;
 s32 IsChannelIdle();
 s32 MarkTransferPromptRequestAndCheckIdle();
 
@@ -70,7 +71,7 @@ void ResumeTransferPromptIfIdle(void *arg0, s32 arg1) {
     }
     if (arg1 != 0) {
         CloseTransferDialog(arg0, 0);
-        if (IsChannelIdle(target_021a2b34) == 0) {
+        if (IsChannelIdle(gMpMgr) == 0) {
             return;
         }
     }

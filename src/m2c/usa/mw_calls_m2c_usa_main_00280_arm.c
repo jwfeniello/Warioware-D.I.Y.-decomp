@@ -2,7 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FillTilemapRange main_02008e20_usa_m2c
 #define ConstructStaticArray8x20 main_02009ae8_usa_m2c
-#define FillBackgroundLayerDma target_02008e38
+#define FillTilemapCells target_02008e38
 #define ConstructArrayElements target_020b5f70
 #define DestructTilemap target_02008c44
 #define ConstructTilemap target_02008c18
@@ -13,13 +13,13 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
- FillBackgroundLayerDma();
+ FillTilemapCells();
  ConstructArrayElements();
 void * DestructTilemap();
 void ConstructTilemap();
 
 void FillTilemapRange(void *arg0, u16 arg1) {
-    FillBackgroundLayerDma(arg0, 0, arg1, M2C_FIELD(arg0, u16 *, 8));
+    FillTilemapCells(arg0, 0, arg1, M2C_FIELD(arg0, u16 *, 8));
 }
 
 s32 ConstructStaticArray8x20(s32 arg0) {

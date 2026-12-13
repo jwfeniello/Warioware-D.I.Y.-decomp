@@ -1,146 +1,117 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadSceneOverlays main_02027794_usa_LoadSceneOverlays
 #define FS_LoadOverlay target_020997cc
-#define IsModeNot3 target_021e09b8
-#define IsModeNot2 target_021e09d4
-#define UnloadTransferOverlay target_021e0b80
 /* NAMES END */
+#include "wwdiy/scene_manager.h"
+
 extern "C" {
 void FS_LoadOverlay(int, unsigned);
-int IsModeNot3(), IsModeNot2();
-void UnloadTransferOverlay();
-extern char target_00000000;
-extern char target_00000001;
-extern char target_00000002;
-extern char target_00000003;
-extern char target_00000004;
-extern char target_00000005;
-extern char target_00000006;
-extern char target_00000007;
-extern char target_00000008;
-extern char target_00000009;
-extern char target_0000000a;
-extern char target_0000000b;
-extern char target_0000000c;
-extern char target_0000000d;
-extern char target_0000000e;
-extern char target_0000000f;
-extern char target_00000010;
-extern char target_00000011;
-extern char target_00000012;
-extern char target_00000013;
-extern char target_00000014;
-extern char target_00000015;
-extern char target_00000016;
-extern char target_00000017;
-extern char target_00000018;
-extern char target_00000019;
-extern char target_0000001a;
-extern char target_0000001b;
-extern char target_0000001c;
-extern char target_0000001d;
-extern char target_0000001e;
 }
 
-extern "C" void LoadSceneOverlays(void *, unsigned scene) {
-  switch (scene) {
-  case 1:
-    FS_LoadOverlay(0, (unsigned)&target_00000000);
+/* Factory helper for CreateScene: loads the overlays of a scene mode into
+ * the overlay slots (the table is in wwdiy/scene_manager.h). Modes 0, 8 and
+ * 29 live in the main binary or in an overlay already loaded. The
+ * order of the cases is the retail one. */
+extern "C" void LoadSceneOverlays(struct SceneFactory *factory, unsigned mode) {
+  switch (mode) {
+  case SCENE_MODE_TITLE:
+    FS_LoadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov000));
     break;
-  case 2:
-    FS_LoadOverlay(0, (unsigned)&target_00000001);
+  case SCENE_MODE_MAIN_MENU:
+    FS_LoadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov001));
     break;
-  case 3:
-    FS_LoadOverlay(0, (unsigned)&target_00000008);
+  case SCENE_MODE_MAKERMATIC:
+    FS_LoadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov008));
     break;
-  case 4:
-    FS_LoadOverlay(0, (unsigned)&target_00000002);
-    FS_LoadOverlay(0, (unsigned)&target_0000001d);
+  case SCENE_MODE_SHOP:
+    FS_LoadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov002));
+    FS_LoadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov029));
     break;
-  case 5:
-    FS_LoadOverlay(0, (unsigned)&target_00000003);
+  case SCENE_MODE_DIY_STUDIO:
+    FS_LoadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov003));
     break;
-  case 6:
-    FS_LoadOverlay(0, (unsigned)&target_00000004);
+  case SCENE_MODE_COMPANY:
+    FS_LoadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov004));
     break;
-  case 7:
-    FS_LoadOverlay(0, (unsigned)&target_00000005);
+  case SCENE_MODE_CENTER:
+    /* ov030 is loaded later by CreateScene when ov005 asks for it. */
+    FS_LoadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov005));
     break;
-  case 9:
-    FS_LoadOverlay(0, (unsigned)&target_00000006);
+  case SCENE_MODE_FACTORY:
+    FS_LoadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov006));
     break;
-  case 10:
-    FS_LoadOverlay(0, (unsigned)&target_0000000c);
+  case SCENE_MODE_GAME_MAKER:
+    FS_LoadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov012));
     break;
-  case 11:
-    FS_LoadOverlay(0, (unsigned)&target_00000011);
+  case SCENE_MODE_PAINT:
+    FS_LoadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov017));
     break;
-  case 12:
-    FS_LoadOverlay(0, (unsigned)&target_00000012);
+  case SCENE_MODE_GAME_MUSIC:
+    FS_LoadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov018));
     break;
-  case 13:
-    FS_LoadOverlay(0, (unsigned)&target_00000013);
+  case SCENE_MODE_MICROGAME_EDITOR:
+    FS_LoadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov019));
     break;
-  case 14:
-    FS_LoadOverlay(0, (unsigned)&target_00000011);
+  case SCENE_MODE_OBJECT_EDITOR:
+    FS_LoadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov017));
     break;
-  case 15:
-    FS_LoadOverlay(0, (unsigned)&target_0000000f);
+  case SCENE_MODE_JOB_EDITOR:
+    FS_LoadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov015));
     break;
-  case 16:
-    FS_LoadOverlay(0, (unsigned)&target_0000000d);
+  case SCENE_MODE_RECORD_MAKER:
+    FS_LoadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov013));
     break;
-  case 17:
-    FS_LoadOverlay(0, (unsigned)&target_00000012);
+  case SCENE_MODE_RECORD_MUSIC:
+    FS_LoadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov018));
     break;
-  case 18:
-    FS_LoadOverlay(0, (unsigned)&target_0000000e);
+  case SCENE_MODE_COMIC_MAKER:
+    FS_LoadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov014));
     break;
-  case 20:
-    FS_LoadOverlay(0, (unsigned)&target_00000014);
-    FS_LoadOverlay(0, (unsigned)&target_00000015);
+  case SCENE_MODE_PLAY_MONA:
+    FS_LoadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov020));
+    FS_LoadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov021));
     break;
-  case 21:
-    FS_LoadOverlay(0, (unsigned)&target_00000014);
-    FS_LoadOverlay(0, (unsigned)&target_00000016);
+  case SCENE_MODE_PLAY_JIMMY:
+    FS_LoadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov020));
+    FS_LoadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov022));
     break;
-  case 22:
-    FS_LoadOverlay(0, (unsigned)&target_00000014);
-    FS_LoadOverlay(0, (unsigned)&target_00000017);
+  case SCENE_MODE_PLAY_ASHLEY:
+    FS_LoadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov020));
+    FS_LoadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov023));
     break;
-  case 23:
-    FS_LoadOverlay(0, (unsigned)&target_00000014);
-    FS_LoadOverlay(0, (unsigned)&target_00000018);
+  case SCENE_MODE_PLAY_ORBULON:
+    FS_LoadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov020));
+    FS_LoadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov024));
     break;
-  case 24:
-    FS_LoadOverlay(0, (unsigned)&target_00000014);
-    FS_LoadOverlay(0, (unsigned)&target_00000019);
+  case SCENE_MODE_PLAY_NINE_VOLT:
+    FS_LoadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov020));
+    FS_LoadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov025));
     break;
-  case 19:
-    FS_LoadOverlay(0, (unsigned)&target_00000014);
-    FS_LoadOverlay(0, (unsigned)&target_0000001a);
+  case SCENE_MODE_PLAY:
+    FS_LoadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov020));
+    FS_LoadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov026));
     break;
-  case 25:
-    FS_LoadOverlay(0, (unsigned)&target_0000001b);
+  case SCENE_MODE_RECORD_DJ:
+    FS_LoadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov027));
     break;
-  case 26:
-    FS_LoadOverlay(0, (unsigned)&target_00000007);
+  case SCENE_MODE_RECORD_ROOM:
+    FS_LoadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov007));
     break;
-  case 27:
-    FS_LoadOverlay(0, (unsigned)&target_0000001c);
+  case SCENE_MODE_COMIC_PLAYER:
+    FS_LoadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov028));
     break;
-  case 28:
-    FS_LoadOverlay(0, (unsigned)&target_00000010);
-    FS_LoadOverlay(0, (unsigned)&target_0000001d);
+  case SCENE_MODE_SHIP:
+    FS_LoadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov016));
+    FS_LoadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov029));
     break;
-  case 30:
-    FS_LoadOverlay(0, (unsigned)&target_00000009);
+  case SCENE_MODE_MESSAGE_BOARD:
+    FS_LoadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov009));
     break;
-  case 31:
-    FS_LoadOverlay(0, (unsigned)&target_0000000a);
+  case SCENE_MODE_DIY_DATA:
+    FS_LoadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov010));
     break;
-  case 32:
-    FS_LoadOverlay(0, (unsigned)&target_0000000b);
+  case SCENE_MODE_STAFF_ROLL:
+    FS_LoadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov011));
     break;
   }
 }

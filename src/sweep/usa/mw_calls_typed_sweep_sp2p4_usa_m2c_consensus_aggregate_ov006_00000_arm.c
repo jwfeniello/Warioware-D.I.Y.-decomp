@@ -8,7 +8,7 @@
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define LoadScreenTilemap target_02009380
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define InitFactoryDisplay target_021debac
 #define SeekControlAnimationToEnd target_0200e360
 #define LoadTwoResources target_0200136c
@@ -42,7 +42,7 @@ void LoadScreenTilemap(BgLayer *, u8 *, int, int);
 void SetSpriteAnimationIndex(void *, short);
 void CloseControlIfOpen(void *);
 void SetControlVisibility(void *, int);
-void ShowControlWithParams(void *, int, int, int, unsigned char);
+void StartDisplayFade(void *, int, int, int, unsigned char);
 void DrawPromptText(FactoryScene *, CanvasSurface *, char *);
 void ClearTopScreenTilemap(FactoryScene *);
 void PickRandomMessageFromBank54(unsigned char *);
@@ -68,7 +68,7 @@ void ResumeFactoryScene(FactoryScene *scene) {
     LoadFactorySettings(scene);
     InitFactoryDisplay(scene);
     ShowFactoryMenu(scene, &scene->menuList);
-    ShowControlWithParams(&scene->fade, FACTORY_FADE_IN, FACTORY_FADE_COLOR, 1, 1U);
+    StartDisplayFade(&scene->fade, FACTORY_FADE_IN, FACTORY_FADE_COLOR, 1, 1U);
     scene->fade.done = gNoCallback;
 }
 
@@ -96,6 +96,6 @@ void OpenNameEntry(FactoryScene *scene) {
     ShowFactoryKeyboard(scene);
     SetKeyboardText(&scene->keyboard, scene->name);
     scene->keyboard.randomText = PickRandomMessageFromBank54;
-    ShowControlWithParams(&scene->fade, FACTORY_FADE_IN, FACTORY_FADE_COLOR, 1, 1U);
+    StartDisplayFade(&scene->fade, FACTORY_FADE_IN, FACTORY_FADE_COLOR, 1, 1U);
     scene->fade.done = gNoCallback;
 }

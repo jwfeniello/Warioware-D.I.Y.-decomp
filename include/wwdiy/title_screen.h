@@ -6,7 +6,7 @@
  *
  * The scene runs a 16-step sequence (TitleScreen.sequence, steps 0-15,
  * func_ov000_021de96c, not matched yet); LayoutTitleScreen starts step 14
- * and LoadMenuTilePanels step 15, which UpdateIfStateActive jumps to from
+ * and ShowTitle step 15, which SkipOpening jumps to from
  * any step but 0 and 15 (probably skipping the opening).
  *
  * Only fields that matched code uses are named; the gaps are padding named
@@ -41,12 +41,12 @@
 
 /* The files: data_ov000_021e2fec lists the character files of the 25
  * images, data_ov000_021e3158 the 39 tilemaps, data_ov000_021e2f9c the
- * palette files; LoadScreenGraphicsByIndex loads palette file `index` with
+ * palette files; LoadTitlePalette loads palette file `index` with
  * the start, offset and size (x 32) of record `index` of
  * data_ov000_021e2020 (12 bytes each). */
 #define TITLE_IMAGES 25
 #define TITLE_TILEMAPS 39
-/* The panels (LoadTilePanelSmall and its variants): panel k shows tilemap
+/* The panels (LoadTitlePanelMainBg0 and its variants): panel k shows tilemap
  * k with image data_ov000_021e1ee8[k] and palette data_ov000_021e1f84[k]. */
 #define TITLE_PANEL_TITLE_TOP 0x25     /* main BG0 at step 15 */
 #define TITLE_PANEL_TITLE_TOP_1 0x24   /* main BG1 at step 15 */
@@ -57,8 +57,8 @@
 #define TITLE_STEP_TITLE 14            /* LayoutTitleScreen */
 #define TITLE_STEP_TITLE_PANELS 15     /* LoadMenuTilePanels */
 
-/* The fade level: SetFadeLevelNegative clamps to -16..0, SetFadeLevelPositive
- * to 0..16, and both pass it to SetEditorInputParams with the layers. */
+/* The fade level: SetTitleBrightnessDark clamps to -16..0, SetTitleBrightnessLight
+ * to 0..16, and both pass it to SetBothScreensBrightness with the layers. */
 #define TITLE_FADE_MAX 16
 
 /* The callback table data_ov000_021e2a20. */
@@ -69,7 +69,7 @@ enum TitleCallback {
 
 /* The screen fade control is SceneFade (wwdiy/menu_ui.h). */
 
-/* A step sequence (ClearFiveWords, AdvanceSequenceCounter): each frame the
+/* A step sequence (ClearSequenceCounter, AdvanceSequenceCounter): each frame the
  * requested step, if any, becomes the step with its frames and time reset;
  * otherwise frames counts up and time adds the frame time. */
 typedef struct TitleSequence {
@@ -81,14 +81,14 @@ typedef struct TitleSequence {
 } TitleSequence;
 TITLE_SCREEN_CHECK(sizeof(TitleSequence) == 0x14);
 
-/* A 0x14-byte tilemap (ConstructSceneControlBase / DestructImageBufferC,
+/* A 0x14-byte tilemap (ConstructTilemap / DestructTilemap,
  * LoadScreenTilemap), as SceneBase.barTilemap. */
 typedef struct TitleTilemap {
     unsigned char bytes[0x14];
 } TitleTilemap;
 
-/* A caption (ConstructMenuControl, 0xDC bytes: ConstructMenuControlBase,
- * vtable data_020c07b4; DestructControlWithVirtualCleanup): a control
+/* A caption (ConstructTitleCaption, 0xDC bytes: ConstructMenuControlBase,
+ * vtable data_020c07b4; DestructActiveMessage): a control
  * holding text glyphs (BuildTextGlyphs). */
 typedef struct TitleCaption {
     void *vtable;
@@ -102,7 +102,7 @@ TITLE_SCREEN_FIELD(TitleCaption, x, 0x14);
 TITLE_SCREEN_FIELD(TitleCaption, unknownD8, 0xD8);
 TITLE_SCREEN_CHECK(sizeof(TitleCaption) == 0xDC);
 
-/* The 0xC8-byte widget at 0x91A0 (ConstructWidget_0200dcd0), the layout
+/* The 0xC8-byte widget at 0x91A0 (ConstructDisplayObjectB), the layout
  * of SceneWidget with the fields set at set-up named. */
 typedef struct TitleWidget {
     void *vtable;
@@ -132,7 +132,7 @@ TITLE_SCREEN_FIELD(TitleWidget, sound, 0xC0);
 TITLE_SCREEN_CHECK(sizeof(TitleWidget) == 0xC8);
 
 /* The title sprites (TitleScreen.actors), as LayoutTitleScreen and
- * InitSceneDisplayResources use them. */
+ * SetUpTitleScene use them. */
 #define TITLE_ACTORS 36
 #define TITLE_ACTOR_FIRST_LOGO 27      /* 27-32 shown at the title */
 #define TITLE_PARTICLES 32
@@ -172,7 +172,7 @@ typedef struct TitleScreen {
     unsigned char pad982E[0x983A - 0x982E];
     unsigned char unknown983A;
     unsigned char unknown983B;
-    /* 0x983C the scene's virtual base (ConstructResourceHandle); its field
+    /* 0x983C the scene's virtual base (ConstructTask); its field
      * +0x1C (probably the frame time) advances the sequence. */
     void *virtualBaseVtable;
     unsigned char virtualBase[0x9860 - 0x9840];

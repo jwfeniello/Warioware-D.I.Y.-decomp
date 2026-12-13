@@ -3,7 +3,7 @@
 #define SetControlVisibility target_0200ea20
 #define gGraphicsSelectorObject target_021a2ba4
 #define GetObjectSize target_02030fec
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define SetEntryAnimation target_02011960
 #define ResetAnimationIfActive target_0200e460
 #define gSaveManagerHigh target_021cad24
@@ -14,7 +14,7 @@
 #define LoadFrameResizeScreen target_021fe324
 #define RenderResizedFramePreview target_021fde64
 #define SetUpAnimationPlayer target_021ff4e0
-#define SetModeIfChanged target_020176c4
+#define SetHelpText target_020176c4
 #define GetMessageString target_0200c3cc
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
@@ -28,13 +28,13 @@ extern int gGraphicsMenuObject; /* object chosen on the object screen (the copy 
 extern int gGraphicsSelectorObject; /* object of the animation selector (the copy source) */
 extern MemberCallbackRecord target_02205524[]; /* the object screen's callback table */
 signed char GetObjectSize(u8 *, int); /* object size 0-3 */
-void SetAnimationActive(GraphicsWidget *, int);
+void SetMotionReverse(GraphicsWidget *, int);
 void ShowFrameResizePromptMsg0D(GraphicsObjectMenu *), ShowFrameResizePromptMsg11(GraphicsObjectMenu *),
     LoadFrameResizeScreen(GraphicsObjectMenu *, int),
     RenderResizedFramePreview(GraphicsObjectMenu *, int),
     SetUpAnimationPlayer(GraphicsObjectMenu *, int),
     SetEntryAnimation(GraphicsWidget *, int, int), ResetAnimationIfActive(GraphicsWidget *),
-    SetControlVisibility(GraphicsWidgetList *, int), SetModeIfChanged(void *, u8 *);
+    SetControlVisibility(GraphicsWidgetList *, int), SetHelpText(void *, u8 *);
 u8 *GetMessageString(u8 *, int);
 }
 
@@ -81,8 +81,8 @@ extern "C" void OpenFrameResizeScreen(GraphicsObjectMenu *menu) {
     cb.encodedThisAdjustment -= 112;
     *(MemberCallbackRecord *)&menu->resizeWidgets[RESIZE_CURSOR].updateCallback = cb;
   }
-  SetAnimationActive(&menu->menuButtons[MENU_BUTTON_OK], 1);
-  SetAnimationActive(&menu->menuButtons[MENU_BUTTON_BACK], 1);
+  SetMotionReverse(&menu->menuButtons[MENU_BUTTON_OK], 1);
+  SetMotionReverse(&menu->menuButtons[MENU_BUTTON_BACK], 1);
   ResetAnimationIfActive(&menu->menuButtons[MENU_BUTTON_OK]);
   ResetAnimationIfActive(&menu->menuButtons[MENU_BUTTON_BACK]);
   SetControlVisibility(&menu->menuList, 1);
@@ -98,7 +98,7 @@ extern "C" void OpenFrameResizeScreen(GraphicsObjectMenu *menu) {
     cb.encodedThisAdjustment -= 112;
     *(MemberCallbackRecord *)&menu->menuButtons[MENU_BUTTON_BACK].pressCallback = cb;
   }
-  SetModeIfChanged(
+  SetHelpText(
       menu->helpText,
       GetMessageString(gMessageBank, dest < source ? HELP_RESIZE_SMALLER : HELP_RESIZE_LARGER));
 }

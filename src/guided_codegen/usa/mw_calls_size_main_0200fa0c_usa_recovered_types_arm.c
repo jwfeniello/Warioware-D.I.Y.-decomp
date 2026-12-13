@@ -1,32 +1,32 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define EnableCastSpriteFlag main_0200fa0c_usa_recovered_types
+#define ShowHeldSpritePressed main_0200fa0c_usa_recovered_types
 #define SetEntryAnimation target_02011960
 #define DynamicCast target_020b6384
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/display.h"
 
- SetEntryAnimation();
-extern M2C_UNK target_020c0544;
-extern M2C_UNK target_020c0588;
-extern s32 DynamicCast();
+void SetEntryAnimation(DisplaySpriteControl *sprite, int state, int offset);
+/* The typeinfo objects of CDisplayObject and CSprite (__dynamic_cast). */
+extern int target_020c0544;
+extern int target_020c0588;
+extern DisplaySpriteControl *DynamicCast(DisplayObject *object, int *from, int *to, int hint);
 
-void EnableCastSpriteFlag(void *arg0, s32 arg1) {
-    s32 var_r0;
+/* A touch callback (receiver, object): when the object is held and is a
+ * CSprite, shows the animation after the one of layout state `id`
+ * (SetEntryAnimation offset 1), probably its pressed look. */
+void ShowHeldSpritePressed(void *receiver, DisplayObject *object) {
+    DisplaySpriteControl *sprite;
 
-    if (((u32) (M2C_FIELD(arg1, u8 *, 0x21) << 0x19) >> 0x1F) == 0) {
+    if (!object->flags21.held) {
         return;
     }
-    var_r0 = arg1;
-    if (arg1 != 0) {
-        var_r0 = DynamicCast((s32 *) var_r0, (s32) &target_020c0544, (s32) &target_020c0588, -1);
+    sprite = (DisplaySpriteControl *) object;
+    if (object != 0) {
+        sprite = DynamicCast(object, &target_020c0544, &target_020c0588, -1);
     }
-    if (var_r0 == 0) {
+    if (sprite == 0) {
         return;
     }
-    SetEntryAnimation((void *) var_r0, (s32) M2C_FIELD(arg1, u8 *, 0xBC), 1);
+    SetEntryAnimation(sprite, object->id, 1);
 }

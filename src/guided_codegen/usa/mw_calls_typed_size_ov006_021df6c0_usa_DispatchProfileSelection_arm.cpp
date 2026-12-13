@@ -1,22 +1,23 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenSelectedFactoryItem ov006_021df6c0_usa_DispatchProfileSelection
 #define ResetMenuSoundState target_02005f8c
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define ActivateButtonAndPlaySound target_02037bd4
+#define gSound target_020ca010
 #define AskEraseAllData target_021e053c
 /* NAMES END */
 #include "wwdiy/factory_settings.h"
 extern "C" {
 void ResetMenuSoundState(unsigned char *, int);
-void ShowControlWithParams(void *, int, int, int, int);
+void StartDisplayFade(void *, int, int, int, int);
 void ActivateButtonAndPlaySound(FactoryScene *, FactorySprite *, int, int, int);
-extern unsigned char target_020ca010[];   /* the sound manager */
+extern unsigned char gSound[];   /* the sound manager */
 void AskEraseAllData(FactoryScene *, FactorySprite *);
 }
 
 /* Fades out and then opens the sub-screen of the selected menu item. */
 #define FADE_OUT_TO(scene, step) do { \
-    ShowControlWithParams(&(scene)->fade, FACTORY_FADE_OUT, FACTORY_FADE_COLOR, 8, 1U); \
+    StartDisplayFade(&(scene)->fade, FACTORY_FADE_OUT, FACTORY_FADE_COLOR, 8, 1U); \
     SceneCallback next_ = gFactorySteps[step]; \
     next_.adjust -= SCENE_CALLBACK_ADJUST; \
     (scene)->fade.done = next_; } while (0)
@@ -51,7 +52,7 @@ extern "C" void OpenSelectedFactoryItem(FactoryScene *scene,
     return;
   case FACTORY_ITEM_MODE_32:
     FADE_OUT_TO(scene, FACTORY_STEP_LEAVE_MODE_32);
-    ResetMenuSoundState(target_020ca010, 16);
+    ResetMenuSoundState(gSound, 16);
     return;
   }
 }

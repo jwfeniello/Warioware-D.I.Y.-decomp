@@ -3,7 +3,7 @@
 #define SelectSoundPanelEntry_021e50c4 ov018_021e50c4_usa_game_expression
 #define gScreens target_020c94f4
 #define SetControlVisibility target_0200ea20
-#define SelectNodeEntry target_02011cc8
+#define SelectRadioButton target_02011cc8
 #define ActivateButtonAndPlaySound target_02037bd4
 #define ReturnMessageBar target_02039864
 #define StartPanelScrollTracks target_021e01e4
@@ -19,7 +19,7 @@ typedef s32 M2C_UNK;
 #include "wwdiy/music_editor.h"
 
 M2C_UNK SetControlVisibility();
-M2C_UNK SelectNodeEntry();
+M2C_UNK SelectRadioButton();
 M2C_UNK ActivateButtonAndPlaySound();
 M2C_UNK ReturnMessageBar();
 M2C_UNK StartPanelScrollTracks();
@@ -45,7 +45,7 @@ void SelectSoundPanelEntry_021e50c4(NoteEditor *editor, MusicWidget *button) {
     unsigned char enabled;
     s32 active;
 
-    SelectNodeEntry(&editor->toolGroup, editor->savedTool);
+    SelectRadioButton(&editor->toolGroup, editor->savedTool);
     target_021e48b0(editor);
     RevertPendingScoreEdit(editor);
     ReturnMessageBar(editor);

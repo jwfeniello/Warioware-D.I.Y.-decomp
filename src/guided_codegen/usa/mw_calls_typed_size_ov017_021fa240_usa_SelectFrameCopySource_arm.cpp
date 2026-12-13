@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectFrameCopySource ov017_021fa240_usa_SelectFrameCopySource
 #define gGraphicsSelectorObject target_021a2ba4
-#define SetAnimationCallback target_0200ee5c
+#define PlayMotionWithCallback target_0200ee5c
 #define MoveSpriteToObjectPos target_0200f144
 #define gSaveManagerHigh target_021cad24
 #define GetObjectArtFrameCount target_02031458
@@ -22,7 +22,7 @@ extern MemberCallbackRecord target_02205524[]; /* the object screen's callback t
 int GetObjectArtFrameCount(u8 *, int, int); /* frame count of an animation, 0 when empty */
 int GetObjectSize(u8 *, int);         /* object size 0-3 */
 void PlaySoundEffect(GraphicsSound *, int),
-    SetAnimationCallback(GraphicsWidgetList *, int, MemberCallbackRecord),
+    PlayMotionWithCallback(GraphicsWidgetList *, int, MemberCallbackRecord),
     MoveSpriteToObjectPos(GraphicsWidget *, GraphicsWidget *, int, int),
     UpdateFrameCopyOkButton(GraphicsObjectMenu *),
     RenderResizedAnimationFrames(GraphicsObjectMenu *, int, int, int),
@@ -50,12 +50,12 @@ extern "C" void SelectFrameCopySource(GraphicsObjectMenu *menu,
     {
       MemberCallbackRecord cb = target_02205524[CALLBACK_RESET_ANIM_CALLBACK];
       cb.encodedThisAdjustment -= 112;
-      SetAnimationCallback(&menu->framePanel, 0, cb);
+      PlayMotionWithCallback(&menu->framePanel, 0, cb);
     }
     {
       MemberCallbackRecord cb = target_02205524[CALLBACK_SHOW_COUNTER];
       cb.encodedThisAdjustment -= 112;
-      SetAnimationCallback(&menu->costList, 0, cb);
+      PlayMotionWithCallback(&menu->costList, 0, cb);
     }
     MoveSpriteToObjectPos(&menu->animationWidgets[ANIMATION_MARK], button, 8, 4);
     MoveSpriteToObjectPos(&menu->animationWidgets[ANIMATION_CURSOR], button, 8, 4);

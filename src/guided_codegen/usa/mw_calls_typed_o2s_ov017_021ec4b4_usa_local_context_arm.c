@@ -11,7 +11,7 @@
 #define GetObjectArtFrameCount target_02031458
 #define GetMessageString target_0200c3cc
 #define GetObjectSize target_02030fec
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define MoveControlToControl target_0200ef78
 #define DrawEditorPromptBackground target_02038ca0
 #define RefreshGraphicsFramePreviews target_021f489c
@@ -32,7 +32,7 @@ s32 GetObjectArtFrameCount(s32, s32, s32);
 s8 *GetMessageString(M2C_UNK *, s32);
 u8 GetObjectSize(s32, s32);
 void SetControlVisibility(GraphicsWidget *, s32);
-void SetAnimationActive(GraphicsWidget *, s32);
+void SetMotionReverse(GraphicsWidget *, s32);
 void MoveControlToControl(GraphicsWidget *, GraphicsWidgetList *);
 void SetEntryAnimation(GraphicsWidget *, s32, s32);
 void DrawEditorPromptBackground(GraphicsEditor *, GraphicsSurface *, s32);
@@ -53,7 +53,7 @@ void ShowFramePickerPrompt(GraphicsEditor *editor) {
 
   editor->controlFlags &= ~GRAPHICS_SCENE_BUSY;
   SetControlVisibility(&editor->pickerWidgets[PICKER_CURSOR], 1);
-  SetAnimationActive(&editor->pickerWidgets[PICKER_BACK_BUTTON], 1);
+  SetMotionReverse(&editor->pickerWidgets[PICKER_BACK_BUTTON], 1);
   SetEntryAnimation(&editor->pickerWidgets[PICKER_BACK_BUTTON], 1, 0);
   DrawEditorPromptBackground(editor, &editor->promptImages[0],
       (s32)GetMessageString(&gMessageBank, 0xE001C));

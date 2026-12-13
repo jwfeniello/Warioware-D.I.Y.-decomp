@@ -5,13 +5,13 @@
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimationIndex target_0200aa2c
 #define gNoCallback target_020bfc00
-#define StartWidgetMotion target_0200d78c
+#define PushMotionKeyframe target_0200d78c
 #define GetObjectSize target_02030fec
 #define CountObjectAnimations target_02031408
 #define GetObjectArtFrameCount target_02031458
 #define GetObjectArtRate target_020310a4
 #define _s32_div_f target_020b3f68
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -32,8 +32,8 @@ int GetObjectArtRate(u8 *ctx, int a, int b);
 int _s32_div_f(int a, int b);
 void SetControlVisibility(u8 *obj, int visible);
 void SetSpriteAnimationIndex(u8 *obj, s16 v);
-void UpdateAnimationTimer(u8 *obj);
-void StartWidgetMotion(u8 *obj, u16 frame, int a, int b, int c, int d, int e);
+void ClearMotion(u8 *obj);
+void PushMotionKeyframe(u8 *obj, u16 frame, int a, int b, int c, int d, int e);
 }
 
 #define FLD(p, off, T) (*(T *)((u8 *)(p) + (off)))
@@ -74,12 +74,12 @@ extern "C" void ArrangeEditorFramePreviews(u8 *self)
         SetSpriteAnimationIndex(label + 0xc8, (s16)(size + 0x52));
         widget[0xbc] = (u8)i;
         FLD(widget, 0xc, s32) = 0;
-        UpdateAnimationTimer(widget + 0x24);
+        ClearMotion(widget + 0x24);
         widget[0x2c] |= 2;
         FLD(widget, 0x30, s32) = _s32_div_f(
             0x1000000, target_022010b8[GetObjectArtRate(gSaveWriteRecord, gGraphicsSelectorObject, i)]);
-        StartWidgetMotion(widget + 0x24, 0, -1, 0, 0, 0, 1);
-        for (j = 0; j < frames; j++) StartWidgetMotion(widget + 0x24, (u16)(j + 1), -1, 0, 0, 0, 9);
+        PushMotionKeyframe(widget + 0x24, 0, -1, 0, 0, 0, 1);
+        for (j = 0; j < frames; j++) PushMotionKeyframe(widget + 0x24, (u16)(j + 1), -1, 0, 0, 0, 9);
         FLD(widget, 0x58, u8 *) = self != 0 ? self + 0x38 : 0;
         FLD(widget, 0xa4, u32) = target_02205524[0x338 / 4];
         FLD(widget, 0xa8, u32) = target_02205524[0x33c / 4] - 0x70;

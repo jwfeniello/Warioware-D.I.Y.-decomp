@@ -5,7 +5,7 @@
 #define GetScanlineWindowBounds target_02046298
 #define LinearInterpolate target_0200c4b8
 #define SetMaskBrightness target_020468f8
-#define AdvanceComponentTimeIfActive target_0200df2c
+#define TickDisplayObject target_0200df2c
 #define DrawMaskRoundedRect target_0204656c
 #define DrawCircleScanlineWindow target_02046620
 #define DrawTextRowGradient target_0204668c
@@ -55,7 +55,7 @@ struct Owner {
 #define SCALE(k, v) ((u16)((s32)((k) * (v)) / 4096))
 
 extern "C" {
-void AdvanceComponentTimeIfActive(void *);
+void TickDisplayObject(void *);
 int LinearInterpolate(s32, int, int, int, int);
 void SetMaskBrightness(MenuMask *, int);
 int GetAbsoluteX(void *);
@@ -77,7 +77,7 @@ void GetScanlineWindowBounds(MenuMask *, s32 *, s32 *, s32 *, s32 *);
  * runs. Then it writes the shape's bounding box into its display window's
  * rectangle. */
 void UpdateMask(MenuMask *mask) {
-  AdvanceComponentTimeIfActive(mask);
+  TickDisplayObject(mask);
   gMenuDisplayWindows.transferOn = 0;
   gMenuDisplayWindows.transferSource = 0;
   gMenuDisplayWindows.transferTarget = 0;

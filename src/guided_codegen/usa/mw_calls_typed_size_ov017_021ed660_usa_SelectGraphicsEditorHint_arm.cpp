@@ -12,7 +12,7 @@
 #define BuildTextToolImage target_021f0d50
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define NNS_G2dMapScrToCharText target_0208b14c
-#define ResetAnimationTimer_0200d4b4 target_0200d4b4
+#define RewindMotion target_0200d4b4
 #define G2_GetBG1CharPtr target_02091228
 #define GetMessageString target_0200c3cc
 #define RandomRangeInclusive_01ff80b4 target_01ff80b4
@@ -45,7 +45,7 @@ void PlaySoundEffect(GraphicsSound *, int), SetWidgetTextFromTable(GraphicsEdito
     LoadGraphicsEditorResourceSet(GraphicsEditor *), BuildTextToolImage(GraphicsEditor *, int),
     MoveWidgetToAbsolutePositionAlt(GraphicsWidget *, int, int, int, int),
     NNS_G2dMapScrToCharText(u8 *, int, int, int, int, int, int, int),
-    NNS_G2dCharCanvasInitForBG(HintCanvas *, u8 *, int, int, int), ResetAnimationTimer_0200d4b4(unsigned char *),
+    NNS_G2dCharCanvasInitForBG(HintCanvas *, u8 *, int, int, int), RewindMotion(unsigned char *),
     SetControlVisibility(GraphicsWidget *, int);
 u8 *G2_GetBG1CharPtr();
 const char *GetMessageString(u8 *, int);
@@ -86,7 +86,7 @@ extern "C" void SelectGraphicsFontSet(GraphicsEditor *editor, GraphicsWidget *bu
   editor->hintText = GetMessageString(
       gMessageBank, RandomRangeInclusive_01ff80b4(gRandom, 0, 9) + HINT_MESSAGE);
   editor->hintTextX = 0;
-  ResetAnimationTimer_0200d4b4(editor->fontWidgets[FONT_HINT_TEXT].motion);
+  RewindMotion(editor->fontWidgets[FONT_HINT_TEXT].motion);
   MemberCallbackRecord cb = target_02202600[CALLBACK_DRAW_HINT];
   cb.encodedThisAdjustment -= 112;
   *(MemberCallbackRecord *)&editor->fontWidgets[FONT_HINT_TEXT].callbackA4 = cb;

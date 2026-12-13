@@ -2,7 +2,7 @@
 #define SelectMusicEditorTrack ov018_021eb670_usa_SelectMusicEditorTrack
 #define gMusicEditTrack target_021a2c48
 #define SetSpriteAnimationIndex target_0200aa2c
-#define StartWidgetMotionDefault target_0200d75c
+#define PushShownMotionKeyframe target_0200d75c
 #define gMessageBank target_021a2760
 #define SetMusicSettingSpriteFrame107 target_021eae58
 #define SetMusicSettingSpriteFrame10C target_021eaeac
@@ -21,7 +21,7 @@
 #define NNS_SndPlayerStopSeqByPlayerNo target_0208c240
 #define SetControlVisibility target_0200ea20
 #define AnimatePromptText target_0203956c
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define CopySoundTrackIcon target_021dee6c
 #define PlaySoundEffect target_02005ba4
 /* NAMES END */
@@ -48,8 +48,8 @@ void UpdateTrackSelectorSprite(NoteEditor *), ShowTrackSelectionControls(NoteEdi
     UpdateTrackIndicatorSprite(NoteEditor *), HideScoreControlsWhileBusy(NoteEditor *),
     NNS_SndPlayerStopSeqByPlayerNo(int, int), SetControlVisibility(void *, int),
     AnimatePromptText(NoteEditor *, int, int), SetSpriteAnimationIndex(u8 *, short),
-    UpdateAnimationTimer(u8 *),
-    StartWidgetMotionDefault(u8 *, unsigned short, short, short, short, int),
+    ClearMotion(u8 *),
+    PushShownMotionKeyframe(u8 *, unsigned short, short, short, short, int),
     CopySoundTrackIcon(MusicInstrumentPicker *, MusicWidget *), PlaySoundEffect(MusicSound *, int);
 }
 
@@ -94,9 +94,9 @@ extern "C" void SelectMusicEditorTrack(NoteEditor *editor, int track) {
   UpdateTrackSelectorSprite(editor);
   SetSpriteAnimationIndex(editor->panelWidgets[2].image, 273);
   MusicWidget *selector = &editor->overview[1];
-  UpdateAnimationTimer(selector->motion);
-  StartWidgetMotionDefault(selector->motion, 0, -1, 0, selector->motionY, 4);
-  StartWidgetMotionDefault(selector->motion, 16, -1, 0, gMusicEditTrack * 24, 0);
+  ClearMotion(selector->motion);
+  PushShownMotionKeyframe(selector->motion, 0, -1, 0, selector->motionY, 4);
+  PushShownMotionKeyframe(selector->motion, 16, -1, 0, gMusicEditTrack * 24, 0);
   if (editor->selectState == NOTE_SELECT_SELECTED) {
     ((F *)&editor->widgets314C[10].motionFlags)->low = 1;
     ((F *)&editor->widgets314C[11].motionFlags)->low = 0;

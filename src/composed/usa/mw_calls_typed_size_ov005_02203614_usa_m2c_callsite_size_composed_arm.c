@@ -3,6 +3,7 @@
 #define InitTransferDeviceAndDisplay ov005_02203614_usa_m2c_callsite_size_composed
 #define gScreens target_020c94f4
 #define gTouchInput target_020c97d8
+#define gSound target_020ca010
 #define OS_WaitVBlankIntr target_02094be8
 #define GetTransferContext_020263b8 target_020263b8
 #define GX_VBlankIntr target_0208fd10
@@ -12,7 +13,7 @@
 #define ReturnToPreviousScene target_020022b0_a2
 #define ApplyDisplaySettings target_02003e9c_a2
 #define Call_InitSaveWorkerSession target_020263d8_a5
-#define InitWideStringNameEntry target_02020b98
+#define InitTransferConfig target_02020b98
 #define DoNothing_0200283c target_0200283c
 #define InitDeviceOnce target_02005a70
 #define StopCameraIfActive target_02005ab4
@@ -31,7 +32,7 @@ typedef s32 M2C_UNK;
 M2C_UNK * GetTransferContext_020263b8();
 extern M2C_UNK gScreens;
 extern M2C_UNK gTouchInput;
-extern M2C_UNK target_020ca010;
+extern M2C_UNK gSound;
 extern s32 target_020c88a0;
 s32 GX_VBlankIntr();
 s32 EnableIrq();
@@ -41,7 +42,7 @@ u16 EnableInterrupts_021ea1ec();
 void  ReturnToPreviousScene();
 void  ApplyDisplaySettings();
 void  Call_InitSaveWorkerSession();
-void * InitWideStringNameEntry();
+void * InitTransferConfig();
 void DoNothing_0200283c();
 void InitDeviceOnce();
 void StopCameraIfActive();
@@ -61,10 +62,10 @@ void InitTransferDeviceAndDisplay(void *arg0) {
 
     temp_r4 = GetTransferContext_020263b8();
     StopCameraIfActive(&gTouchInput);
-    ShutdownSoundSystem_02005d5c(&target_020ca010);
+    ShutdownSoundSystem_02005d5c(&gSound);
     OS_WaitVBlankIntr();
     DoNothing_0200283c(&target_020c88a0);
-    InitWideStringNameEntry(&frame.sp4);
+    InitTransferConfig(&frame.sp4);
     InitializeUoreSettings(&frame.sp4);
     outgoing_0 = 0;
     Call_InitSaveWorkerSession(temp_r4, (s32) &frame.sp4, 1, 0, outgoing_0);
@@ -72,7 +73,7 @@ void InitTransferDeviceAndDisplay(void *arg0) {
     EnableInterrupts_021ea1ec();
     EnableIrq();
     InitDeviceOnce(&gTouchInput);
-    InitSoundStreamHeapAndThread(&target_020ca010);
+    InitSoundStreamHeapAndThread(&gSound);
     M2C_FIELD(&gScreens, s32 *, 0xC) = 0x10;
     M2C_FIELD(&gScreens, s32 *, 0x134) = 0x10;
     ApplyDisplaySettings((s32) &gScreens, 0x10);

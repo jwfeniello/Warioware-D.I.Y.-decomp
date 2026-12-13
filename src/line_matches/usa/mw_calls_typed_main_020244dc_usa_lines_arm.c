@@ -1,39 +1,38 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CompleteStateTransitionIfReady main_020244dc_usa_lines
-#define PollStateFlags target_0202359c
-#define QueueStateTransition target_02023130
+#define LoggedInLevelIdle main_020244dc_usa_lines
 #define IsConnectionReady target_020250c4
+#define PollErrorFlags target_0202359c
+#define QueueStateTransition target_02023130
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/transfer_worker.h"
 
-extern s32 PollStateFlags();
-s32 QueueStateTransition();
-s32 IsConnectionReady();
+extern int PollErrorFlags();
+int QueueStateTransition();
+int IsConnectionReady();
 
-void CompleteStateTransitionIfReady(u8 *arg0) {
-    s32 temp_r0;
-    s32 var_r0;
+/* Idle action of level 2 (logged in; table 0x020b79b8): after a
+ * disconnecting error (errorState 2 or 4), once IsConnectionReady allows
+ * it, takes the error flags, queues the move down to level 1 and drops a
+ * session request. */
+void LoggedInLevelIdle(TransferWorker *worker) {
+    int state;
+    int disconnect;
 
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0xF84);
-    if (!((temp_r0 != 2) && (temp_r0 != 4))) {
-        var_r0 = 4;
+    state = worker->errorState;
+    if (!((state != TRANSFER_ERROR_DISCONNECT) && (state != TRANSFER_ERROR_LOCAL_DISCONNECT))) {
+        disconnect = TRANSFER_ERROR_LOCAL_DISCONNECT;
     } else {
-        var_r0 = 0;
+        disconnect = TRANSFER_ERROR_NONE;
     }
-    if (var_r0 != 4) {
+    if (disconnect != TRANSFER_ERROR_LOCAL_DISCONNECT) {
         return;
     }
-    if (IsConnectionReady(arg0) == 0) {
+    if (IsConnectionReady(worker) == 0) {
         return;
     }
-    PollStateFlags(arg0, 1, 0);
-    QueueStateTransition(arg0, 1);
-    M2C_FIELD(arg0, s8 *, 0xF6C) = 0;
-    M2C_FIELD(arg0, s8 *, 0xF6D) = 0;
+    PollErrorFlags(worker, 1, 0);
+    QueueStateTransition(worker, TRANSFER_LEVEL_INTERNET);
+    worker->sessionRequested = 0;
+    worker->sessionArg = 0;
 }
-

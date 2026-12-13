@@ -9,7 +9,7 @@
  *
  * The scene object derives from SceneBase (wwdiy/scene.h). Its members
  * come from the constructor (func_ov007_021de4e0, not matched yet) and the
- * destructors (DestroySceneResources_021de960/_021debfc). Only fields that
+ * destructors (DestructRecordPlayer/_021debfc). Only fields that
  * matched code uses are named; the gaps are padding named after their
  * start offset. RECORD_PLAYER_FIELD checks each named field's offset when a
  * source includes this header. C and C++ compatible, plain C types only.
@@ -28,7 +28,7 @@
     typedef char RECORD_PLAYER_CAT(record_player_check_, __LINE__)[(condition) ? 1 : -1]
 
 /* ---- The loaded record ---------------------------------------------------
- * OpenSelectedRecordSlot loads a record (SAVE_KIND_RECORD) into the save
+ * LoadPlaylistRecord loads a record (SAVE_KIND_RECORD) into the save
  * manager's first work buffer (gSaveManager + 0x3000, data_021a5d24) and
  * keeps a pointer to it in RecordPlayer.record. The first 0x100 bytes are
  * the CreationHeader of wwdiy/save.h; the texts in its title, brand and author fields are
@@ -70,7 +70,7 @@ RECORD_PLAYER_FIELD(RecordFile, song.patterns, 0x107);
 #define RECORD_DEFAULT_BPM 120
 
 /* ---- Banks and the playlist ---------------------------------------------
- * The records are in ten banks of 18. InitGridCellTable gives banks 0-4
+ * The records are in ten banks of 18. InitRecordPlayerBanks gives banks 0-4
  * source 0 and pages 0-4, banks 5-9 source 1 and pages 0-4. A record is
  * loaded with OpenRecordEntry(gSaveManager, buffer, SAVE_KIND_RECORD,
  * source == 1, page * 18 + slot). */
@@ -112,7 +112,7 @@ typedef struct RecordEntry {
  * 1-10 only bank n - 1 (BuildRecordBankPlaylist). */
 #define RECORD_ALL_BANKS 0
 
-/* RecordPlayer.repeatMode, cycled by HandleRecordButtonSound (button
+/* RecordPlayer.repeatMode, cycled by CycleRecordRepeatMode (button
  * animations 1, 3, 5). */
 enum RecordRepeatMode {
     RECORD_REPEAT_OFF = 0,         /* stop after the last record */
@@ -143,7 +143,7 @@ enum RecordRepeatMode {
 #define RECORD_THUMB_TOP 85
 #define RECORD_THUMB_BOTTOM 151
 #define RECORD_THUMB_PIECE 8
-/* The touch area of the list (HandleRecordLabelTouch, HandleRecordLayoutTouch). */
+/* The touch area of the list (StartRecordRowDrag, DragRecordListRow). */
 #define RECORD_LIST_TOUCH_TOP 0x50
 #define RECORD_LIST_TOUCH_BOTTOM 0xA0
 
@@ -250,7 +250,7 @@ typedef struct RecordSprite {
     unsigned char priority;
     unsigned char padDF[0xFC - 0xDF];
     /* 0xFC probably the time per frame of the image's animation (20.12, 0x1000
-     * normal); ComputePlaybackTempoStep scales it by the record's BPM / 120. */
+     * normal); SetRecordBeatSpeed scales it by the record's BPM / 120. */
     int animationSpeed;
     unsigned char pad100[0x140 - 0x100];
     short animation;               /* 0x140 the image's animation index */
@@ -410,7 +410,7 @@ typedef struct RecordPlayer {
     int playlistCount;             /* 0x11384 */
     RecordEntry playlist[RECORD_PLAYLIST_MAX]; /* 0x11388 the records of selectedBank */
     int unknown11928;              /* 0x11928 cleared when a bank is chosen */
-    /* 0x1192C the list's scroll in pixels: RefreshVisibleRecordRows moves it
+    /* 0x1192C the list's scroll in pixels: UpdateRecordList moves it
      * from scrollFrom to scrollTarget in scrollFrames frames. */
     int scroll;
     int scrollTarget;              /* 0x11930 */

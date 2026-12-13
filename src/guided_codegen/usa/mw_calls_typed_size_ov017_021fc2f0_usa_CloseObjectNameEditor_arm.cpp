@@ -1,14 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CancelNewAnimationName ov017_021fc2f0_usa_CloseObjectNameEditor
 #define gNoCallback target_020bfc00
-#define SetAnimationActive target_0200ee2c
-#define SetAnimationCallback target_0200ee5c
+#define SetMotionReverse target_0200ee2c
+#define PlayMotionWithCallback target_0200ee5c
 #define gGraphicsMenuObject target_021a2c64
 #define gGraphicsMenuAnimation target_021a2ba0
 #define gGraphicsObjectExisted target_021a2c68
 #define gSaveManagerHigh target_021cad24
 #define ClearObjectAnimationEntry target_0203039c
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 #define ResetAnimationIfActive target_0200e460
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
@@ -21,9 +21,9 @@ extern int gGraphicsObjectExisted; /* 1: the object existed before, 0: created o
 extern GraphicsAppState gSaveManagerHigh;
 /* The object screen's callback table and the empty callback. */
 extern MemberCallbackRecord target_02205524[], gNoCallback;
-void ClearObjectAnimationEntry(u8 *, int, int), RestartControlAnimation(GraphicsTextEditor *, int),
-    SetAnimationActive(GraphicsWidget *, int), ResetAnimationIfActive(GraphicsWidget *),
-    SetAnimationCallback(void *, int, MemberCallbackRecord);
+void ClearObjectAnimationEntry(u8 *, int, int), StartMotionDelay(GraphicsTextEditor *, int),
+    SetMotionReverse(GraphicsWidget *, int), ResetAnimationIfActive(GraphicsWidget *),
+    PlayMotionWithCallback(void *, int, MemberCallbackRecord);
 }
 
 /* Entries of the callback table. */
@@ -40,7 +40,7 @@ void ClearObjectAnimationEntry(u8 *, int, int), RestartControlAnimation(Graphics
 extern "C" void CancelNewAnimationName(GraphicsObjectMenu *menu) {
   ClearObjectAnimationEntry(gSaveManagerHigh.game, gGraphicsMenuObject, gGraphicsMenuAnimation);
   *(MemberCallbackRecord *)&menu->nameEditor.updateCallback = gNoCallback;
-  RestartControlAnimation(&menu->nameEditor, 8);
+  StartMotionDelay(&menu->nameEditor, 8);
   if (!gGraphicsObjectExisted) {
     MemberCallbackRecord cb0 = target_02205524[CALLBACK_OPEN_SIZE_PICKER];
     cb0.encodedThisAdjustment -= 112;
@@ -49,11 +49,11 @@ extern "C" void CancelNewAnimationName(GraphicsObjectMenu *menu) {
     MemberCallbackRecord cb1 = target_02205524[CALLBACK_OPEN_OBJECT_SCREEN];
     cb1.encodedThisAdjustment -= 112;
     *(MemberCallbackRecord *)&menu->nameEditor.callback = cb1;
-    SetAnimationActive(&menu->nameEditor.buttons[0], 0);
-    SetAnimationActive(&menu->menuButtons[MENU_BUTTON_CREATE], 0);
+    SetMotionReverse(&menu->nameEditor.buttons[0], 0);
+    SetMotionReverse(&menu->menuButtons[MENU_BUTTON_CREATE], 0);
     ResetAnimationIfActive(&menu->menuButtons[MENU_BUTTON_CREATE]);
-    SetAnimationActive(&menu->menuButtons[MENU_BUTTON_CREATE], 1);
+    SetMotionReverse(&menu->menuButtons[MENU_BUTTON_CREATE], 1);
   }
-  SetAnimationCallback(menu->controlC84, 0, gNoCallback);
-  SetAnimationCallback(&menu->costList, 0, gNoCallback);
+  PlayMotionWithCallback(menu->controlC84, 0, gNoCallback);
+  PlayMotionWithCallback(&menu->costList, 0, gNoCallback);
 }

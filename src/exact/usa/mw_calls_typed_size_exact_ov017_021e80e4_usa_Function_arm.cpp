@@ -1,13 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ExitGraphicsZoomedEditMode ov017_021e80e4_usa_Function
-#define SelectNodeEntry target_02011cc8
+#define SelectRadioButton target_02011cc8
 #define gGraphicsEditTarget target_021a2c94
+#define gSound target_020ca010
 #define _s32_div_f target_020b3f68
 #define gGraphicsEditFrame target_021a2c88
 #define gGraphicsColorPage target_021a2bb4
 #define gGraphicsEditColor target_021a2b78
 #define ResetMenuSoundState target_02005f8c
-#define StartScreenFadeOnce target_02005f30
+#define PlayMusicOnce target_02005f30
 #define gGraphicsLastTool target_020c0b5c
 #define gPalettes target_021a0a6c
 #define ActivateButtonAndPlaySound target_02037bd4
@@ -54,7 +55,7 @@ void FinishGraphicsToolStep_021f4ea4(GraphicsEditor *editor);
 int GetFrameTileDataPtr(GraphicsEditor *editor, s32 v);
 void ReadPackedTileRegion(GraphicsCanvas *c, int v);
 int _s32_div_f(int num, int den);
-void SelectNodeEntry(void *a, s16 b);
+void SelectRadioButton(void *a, s16 b);
 void RenderColorButtonIcons(GraphicsEditor *editor);
 void LoadStampSheetAndRenderIcons(GraphicsEditor *editor);
 int GetGraphicsEditTargetData(GraphicsEditor *editor, s32 a, s32 b);
@@ -78,7 +79,7 @@ void DrawGraphicsEditorBrushPanel_021f33b0(GraphicsEditor *editor);
 void FillTilemapRange(void *a, int b);
 int IsSceneEnabled(void);
 void ResetMenuSoundState(void *a, int b);
-void StartScreenFadeOnce(void *a, int b);
+void PlayMusicOnce(void *a, int b);
 void SetControlVisibility(void *a, int b);
 
 extern s32 gGraphicsEditFrame;
@@ -93,7 +94,7 @@ extern u8 gMainBg1[];
  * bytes per screen: +0x198 is word 0x70 of the sub screen's (meaning unknown). */
 extern u8 gScreens[];
 #define SUB_SCREEN_WORD_70 (0x128 + 0x70)
-extern u8 target_020ca010[];
+extern u8 gSound[];
 extern u8 *gPalettes[];
 }
 
@@ -131,14 +132,14 @@ extern "C" void ExitGraphicsZoomedEditMode(GraphicsEditor *editor, int button)
         { int q = _s32_div_f(editor->subEditItem, 0xe); gGraphicsColorPage = q + ((s32)((u32)editor->images2524[0].heightTiles >> 1) - margin); }
         gGraphicsEditColor = (s16)REM(editor->subEditItem, 0xe);
         editor->optionPage = editor->savedOptionPage;
-        SelectNodeEntry(&editor->colorGroup, editor->optionPage == gGraphicsColorPage ? gGraphicsEditColor : -1);
+        SelectRadioButton(&editor->colorGroup, editor->optionPage == gGraphicsColorPage ? gGraphicsEditColor : -1);
         RenderColorButtonIcons(editor);
     } else {
         editor->stampItemPage = _s32_div_f(editor->subEditItem, 0xb);
         editor->stampItem = (s16)REM(editor->subEditItem, 0xb);
         editor->stampPage = editor->savedStampPage;
-        SelectNodeEntry(&editor->stampCategoryGroup, IS_G ? 4 : 3);
-        SelectNodeEntry(&editor->pageItemGroup, editor->stampPage == editor->stampItemPage ? editor->stampItem : -1);
+        SelectRadioButton(&editor->stampCategoryGroup, IS_G ? 4 : 3);
+        SelectRadioButton(&editor->pageItemGroup, editor->stampPage == editor->stampItemPage ? editor->stampItem : -1);
         LoadStampSheetAndRenderIcons(editor);
     }
 
@@ -151,9 +152,9 @@ extern "C" void ExitGraphicsZoomedEditMode(GraphicsEditor *editor, int button)
     PlaceColorMark(editor);
     editor->previousTool = editor->savedTool;
     if (editor->subEditLarge == 0)
-        SelectNodeEntry(&editor->toolGroup, gGraphicsLastTool);
+        SelectRadioButton(&editor->toolGroup, gGraphicsLastTool);
     else
-        SelectNodeEntry(&editor->toolGroup, 6);
+        SelectRadioButton(&editor->toolGroup, 6);
     ApplyGraphicsEditorToolMode(editor);
     ShowMessageBarText(editor, 0);
     SetPromptTextImmediate(editor, GetMessageString(gMessageBank, editor->subEditLarge + 0xf006b));
@@ -173,11 +174,11 @@ extern "C" void ExitGraphicsZoomedEditMode(GraphicsEditor *editor, int button)
 
     if (editor->subEditLarge == 0 && IsSceneEnabled()) {
         if (editor->toolGroup.selected == 5) {
-            ResetMenuSoundState(target_020ca010, 0x10);
-            StartScreenFadeOnce(target_020ca010, editor->flag1CDC4 ? 0x14b : 0x165);
+            ResetMenuSoundState(gSound, 0x10);
+            PlayMusicOnce(gSound, editor->flag1CDC4 ? 0x14b : 0x165);
         } else {
-            ResetMenuSoundState(target_020ca010, 0x10);
-            StartScreenFadeOnce(target_020ca010, editor->flag1CDC4 ? 0x10f : 0x164);
+            ResetMenuSoundState(gSound, 0x10);
+            PlayMusicOnce(gSound, editor->flag1CDC4 ? 0x10f : 0x164);
         }
     }
 

@@ -3,25 +3,24 @@
 #define MemClear target_020b68d0
 #define MemMove target_020a8c64
 /* NAMES END */
-struct Iter {
-  void **position;
-};
-struct Vector {
-  void **data;
-  int size;
-};
+#include "wwdiy/display.h"
 extern "C" {
 void MemClear(void *, unsigned);
 void *MemMove(void *, const void *, unsigned);
 }
 
-extern "C" void EraseWidgetVectorItem(Iter *out, Vector *v,
-                                                        Iter iter) {
-  void **p = (*(volatile Iter *)&iter).position;
+/* std::vector<CDisplayObject *>::erase(position): moves the elements after
+ * `position` down by one, shrinks the vector and returns `position` (now
+ * the element that followed). The MemClear of `scratch` is an inlined
+ * empty-object construction kept from the retail code; the volatile read
+ * of `position` makes it load from the stack as the retail code does. */
+extern "C" void EraseWidgetVectorItem(DisplayIterator *next, DisplayChildVector *children,
+                                      DisplayIterator position) {
+  DisplayObject **p = (*(volatile DisplayIterator *)&position).position;
   char scratch;
   MemClear(&scratch, 1);
-  int n = (int)((char *)(v->data + v->size) - (char *)p) / 4 - 1;
-  MemMove(p, p + 1, n * 4);
-  --v->size;
-  out->position = p;
+  int after = (int)((char *)(children->data + children->size) - (char *)p) / 4 - 1;
+  MemMove(p, p + 1, after * 4);
+  --children->size;
+  next->position = p;
 }

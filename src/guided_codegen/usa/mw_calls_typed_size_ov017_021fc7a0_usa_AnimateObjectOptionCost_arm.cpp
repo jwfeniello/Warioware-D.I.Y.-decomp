@@ -8,9 +8,9 @@
 #define SquarePlusOne16 target_02031868
 #define GetFreeObjectTileCount target_0203135c
 #define PlaySoundEffect target_02005ba4
-#define SetAnimationCallback target_0200ee5c
-#define SetAnimationActive target_0200ee2c
-#define RestartControlAnimation target_0200f274
+#define PlayMotionWithCallback target_0200ee5c
+#define SetMotionReverse target_0200ee2c
+#define StartMotionDelay target_0200f274
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
@@ -26,8 +26,8 @@ extern MemberCallbackRecord target_02205524[], gNoCallback;
 int SquarePlusOne16(int);
 int GetFreeObjectTileCount(u8 *);
 void PlaySoundEffect(GraphicsSound *, int), DrawNumberAlt(u8 *, int, int, int, int, int),
-    SetAnimationCallback(void *, int, MemberCallbackRecord),
-    SetAnimationActive(GraphicsWidget *, int), RestartControlAnimation(void *, int);
+    PlayMotionWithCallback(void *, int, MemberCallbackRecord),
+    SetMotionReverse(GraphicsWidget *, int), StartMotionDelay(void *, int);
 }
 
 #define CALLBACK_OPEN_ANIMATION_NAME 28 /* OpenObjectNameEditor */
@@ -53,10 +53,10 @@ extern "C" void AnimateObjectSizeCost(GraphicsObjectMenu *menu) {
   if (menu->controlTimer >= (cost + COST_END_DELAY) * 4096) {
     *(MemberCallbackRecord *)&menu->updateCallback = gNoCallback;
     gGraphicsMenuAnimation = 0;
-    SetAnimationCallback(menu->controlC84, 0, gNoCallback);
-    SetAnimationActive(&menu->nameEditor.buttons[1], 1);
+    PlayMotionWithCallback(menu->controlC84, 0, gNoCallback);
+    SetMotionReverse(&menu->nameEditor.buttons[1], 1);
     menu->controlFlags |= GRAPHICS_SCENE_BUSY;
-    RestartControlAnimation(&menu->vtable38, 8);
+    StartMotionDelay(&menu->vtable38, 8);
     MemberCallbackRecord cb = target_02205524[CALLBACK_OPEN_ANIMATION_NAME];
     cb.encodedThisAdjustment -= 112;
     *(MemberCallbackRecord *)&menu->animationEndCallback = cb;

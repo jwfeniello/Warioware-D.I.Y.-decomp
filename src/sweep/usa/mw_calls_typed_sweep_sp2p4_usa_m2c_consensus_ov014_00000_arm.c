@@ -4,7 +4,7 @@
 #define DestructComicHomeDeleting ov014_021dea80_usa_m2c_consensus_sweep_sp2p4_byte
 #define DestroyArray target_020b6020
 #define DestructWidget_02012898 target_02012898
-#define DestructWidgetList_02012908 target_02012908
+#define DestructDisplayContainer target_02012908
 #define DestructTilemap target_02008c44
 #define DestructImageBuffer target_01ff81fc
 #define gComicHomeVtable target_021e3170
@@ -33,7 +33,7 @@ extern M2C_UNK gComicHomeVtable;
 extern M2C_UNK gComicHomeVirtualBaseVtable;
 extern M2C_UNK gComicHomeControlVtable;
 extern M2C_UNK gComicHomeBaseVtables;
-void *DestructWidgetList_02012908(void *list);
+void *DestructDisplayContainer(void *list);
 void *DestructMenuWidget(Keyboard *keyboard);
 void *DestroySceneObject(void *text);
 void *DestructTextPanel(ComicScript *script);
@@ -65,23 +65,23 @@ void *DestructComicHome(ComicHome *home) {
     DestroyMemberAt20(home->fade.motion);
     DestructWidget_0203a420(&home->savingWindow);
     DestroyArray(&home->guide, 1, sizeof(MenuSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&home->guideList);
+    DestructDisplayContainer(&home->guideList);
     DestroyArray(home->headerSprites, COMIC_HEADER_SPRITES, sizeof(MenuSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&home->headerList);
+    DestructDisplayContainer(&home->headerList);
     DestroyArray(home->importSprites, COMIC_IMPORT_SPRITES, sizeof(MenuSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&home->importList);
+    DestructDisplayContainer(&home->importList);
     DestroyArray(home->titleSprites, 2, sizeof(MenuSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&home->titleList);
+    DestructDisplayContainer(&home->titleList);
     DestroyArray(home->panelSprites, COMIC_PANEL_SPRITES, sizeof(MenuSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&home->panelList);
+    DestructDisplayContainer(&home->panelList);
     DestroyArray(home->copyButtons, 2, sizeof(MenuSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&home->copyList);
+    DestructDisplayContainer(&home->copyList);
     DestroyArray(home->panelButtons, 3, sizeof(MenuSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&home->panelButtonList);
+    DestructDisplayContainer(&home->panelButtonList);
     DestroyArray(home->emptyButtons, 2, sizeof(MenuSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&home->emptyList);
+    DestructDisplayContainer(&home->emptyList);
     DestroyArray(home->menuButtons, COMIC_MENU_BUTTONS, sizeof(MenuSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&home->menuList);
+    DestructDisplayContainer(&home->menuList);
     DestroyArray(home->tabs, COMIC_HOME_TABS, sizeof(ComicTab), DestructWidget_020129c0);
     DestructWidgetBase_02012a18(&home->tabGroup);
     DestructTilemap(home->windowFrameAlt);
@@ -109,23 +109,23 @@ void *DestructComicHomeDeleting(ComicHome *home) {
     DestroyMemberAt20(home->fade.motion);
     DestructWidget_0203a420(&home->savingWindow);
     DestroyArray(&home->guide, 1, sizeof(MenuSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&home->guideList);
+    DestructDisplayContainer(&home->guideList);
     DestroyArray(home->headerSprites, COMIC_HEADER_SPRITES, sizeof(MenuSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&home->headerList);
+    DestructDisplayContainer(&home->headerList);
     DestroyArray(home->importSprites, COMIC_IMPORT_SPRITES, sizeof(MenuSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&home->importList);
+    DestructDisplayContainer(&home->importList);
     DestroyArray(home->titleSprites, 2, sizeof(MenuSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&home->titleList);
+    DestructDisplayContainer(&home->titleList);
     DestroyArray(home->panelSprites, COMIC_PANEL_SPRITES, sizeof(MenuSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&home->panelList);
+    DestructDisplayContainer(&home->panelList);
     DestroyArray(home->copyButtons, 2, sizeof(MenuSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&home->copyList);
+    DestructDisplayContainer(&home->copyList);
     DestroyArray(home->panelButtons, 3, sizeof(MenuSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&home->panelButtonList);
+    DestructDisplayContainer(&home->panelButtonList);
     DestroyArray(home->emptyButtons, 2, sizeof(MenuSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&home->emptyList);
+    DestructDisplayContainer(&home->emptyList);
     DestroyArray(home->menuButtons, COMIC_MENU_BUTTONS, sizeof(MenuSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908(&home->menuList);
+    DestructDisplayContainer(&home->menuList);
     DestroyArray(home->tabs, COMIC_HOME_TABS, sizeof(ComicTab), DestructWidget_020129c0);
     DestructWidgetBase_02012a18(&home->tabGroup);
     DestructTilemap(home->windowFrameAlt);

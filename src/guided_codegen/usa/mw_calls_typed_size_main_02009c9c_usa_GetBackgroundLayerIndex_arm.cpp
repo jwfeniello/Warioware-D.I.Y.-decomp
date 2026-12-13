@@ -1,11 +1,15 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GetBackgroundLayerIndex main_02009c9c_usa_GetBackgroundLayerIndex
 /* NAMES END */
-extern "C" int GetBackgroundLayerIndex(unsigned flags) {
-  switch (flags & 48) {
-  case 16: {
-    if ((flags & 12) == 4) {
-      switch (flags & 3) {
+#include "wwdiy/widget.h"
+
+/* Returns the index in gBgLayers of a BG target: main BG0-BG3 are 0-3,
+ * sub BG0-BG3 are 4-7. Anything else gives 0. */
+extern "C" int GetBackgroundLayerIndex(unsigned target) {
+  switch (target & GRAPHICS_ENGINE_MASK) {
+  case GRAPHICS_MAIN_ENGINE: {
+    if ((target & GRAPHICS_KIND_MASK) == GRAPHICS_BG) {
+      switch (target & GRAPHICS_BG_MASK) {
       case 0:
         return 0;
       case 1:
@@ -18,9 +22,9 @@ extern "C" int GetBackgroundLayerIndex(unsigned flags) {
     }
     break;
   }
-  case 32: {
-    if ((flags & 12) == 4) {
-      switch (flags & 3) {
+  case GRAPHICS_SUB_ENGINE: {
+    if ((target & GRAPHICS_KIND_MASK) == GRAPHICS_BG) {
+      switch (target & GRAPHICS_BG_MASK) {
       case 0:
         return 4;
       case 1:

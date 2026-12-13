@@ -3,7 +3,7 @@
 #define gMakerArtItem target_021a2ca8
 #define PlaySoundEffect target_02005ba4
 #define GetFreeObjectTileCount target_0203135c
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define SetControlVisibility target_0200ea20
 #define gNoCallback target_020bfc00
 #define CountObjectArtBlocks target_02031188
@@ -40,7 +40,7 @@ void DuplicateMicrogameObject(void *, int, int);
 void CopyMicrogameObjectRules(void *, int, int);
 void MoveSpriteToObjectPos(void *, void *, int, int);
 void LayoutMakerAnimationPreviews(void *, int, int);
-void SetAnimationActive(void *, int);
+void SetMotionReverse(void *, int);
 void target_021e7318(void *);
 void RefreshMakerPartButtons(void *);
 void RefreshMakerArtButtons(void *);
@@ -91,8 +91,8 @@ extern "C" void ov012_021e34b8_usa_Function(u8 *self, u8 *obj) {
   W(obj, 0x60) = gNoCallback.b;
   MoveSpriteToObjectPos(self + 0xb154, base + gMakerArtItem * 0x170, 8, 4);
   LayoutMakerAnimationPreviews(self, gMakerArtItem - 1, 0);
-  SetAnimationActive(self + 0xcca4, 0);
-  SetAnimationActive(self + 0xd05c, 0);
+  SetMotionReverse(self + 0xcca4, 0);
+  SetMotionReverse(self + 0xd05c, 0);
   target_021e7318(self);
   RefreshMakerPartButtons(self);
   RefreshMakerArtButtons(self);

@@ -20,8 +20,8 @@
 #define SetObjectNameLabelsActive target_021fefa4
 #define CloseControlIfOpen target_0200e4a4
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
-#define SetModeIfChanged target_020176c4
-#define ShowControlWithParams target_02012198
+#define SetHelpText target_020176c4
+#define StartDisplayFade target_02012198
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
@@ -43,7 +43,7 @@ void PopulateObjectAnimationSelector(GraphicsObjectMenu *, int, int),
     SetObjectCapacitySprite_021ff348(GraphicsObjectMenu *, int),
     SetObjectNameLabelsActive(GraphicsObjectMenu *, int), CloseControlIfOpen(void *),
     MoveWidgetToAbsolutePositionAlt(GraphicsWidgetList *, int, int, int, int),
-    SetModeIfChanged(void *, u8 *), ShowControlWithParams(void *, int, int, int, int);
+    SetHelpText(void *, u8 *), StartDisplayFade(void *, int, int, int, int);
 }
 
 /* Word 3 (0x0C) of the screen settings: probably a fade in progress. */
@@ -74,7 +74,7 @@ extern "C" void OpenObjectFrameEditor(GraphicsObjectMenu *menu) {
   SetObjectNameLabelsActive(menu, 0);
   CloseControlIfOpen(menu->controlC84);
   MoveWidgetToAbsolutePositionAlt(&menu->digitList, 0, 0, 8, 4);
-  SetModeIfChanged(menu->helpText, GetMessageString(gMessageBank, HELP_OBJECT_SCREEN));
+  SetHelpText(menu->helpText, GetMessageString(gMessageBank, HELP_OBJECT_SCREEN));
   if (gScreens[SCREEN_BUSY])
-    ShowControlWithParams(menu->fadeControl, 1, 16, 1, 1);
+    StartDisplayFade(menu->fadeControl, 1, 16, 1, 1);
 }

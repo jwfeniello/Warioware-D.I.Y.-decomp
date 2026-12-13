@@ -15,11 +15,11 @@
  *
  * The scene is scene mode 6 (SCENE_MODE_COMPANY in wwdiy/main_menu.h).
  * The room shown is the global gCompanyRoom (enum CompanyRoom); the scene
- * loads each room's graphics (LoadMenuBackgroundAssets) and shows its
+ * loads each room's graphics (LoadCompanyRoomGraphics) and shows its
  * widget lists. Field notes: docs/game_menus.md (ov004).
  *
  * The scene object (CompanyScene) comes from its constructor
- * (ConstructMenuListScene_021dee3c) and destructor (DestructMenuListScene).
+ * (ConstructCompanyScene) and destructor (DestructCompanyScene).
  * Only fields that matched code uses are named; the gaps are padding named
  * after their start offset; names with an offset in them (unknown2B4C) are
  * fields whose use is not known yet. COMPANY_FIELD checks each named
@@ -41,8 +41,8 @@
 
 /* ---- Rooms and globals ---------------------------------------------------
  * gCompanyRoom (data_021a2b5d): the room the scene shows. Each value has
- * its own graphics in LoadMenuBackgroundAssets and display set-up in
- * ConfigureMenuDisplayMode. */
+ * its own graphics in LoadCompanyRoomGraphics and display set-up in
+ * SetUpCompanyRoomDisplay. */
 enum CompanyRoom {
     COMPANY_ROOM_LOBBY = 0,        /* CompanyBHome; entrance 0 or 1 by save progressFlags[7] */
     COMPANY_ROOM_JOBS = 1,         /* CompanyBBeit: the job list */
@@ -55,11 +55,11 @@ enum CompanyRoom {
     COMPANY_ROOM_PROBLEM = 6,
     /* CompanyBDojoTHint; sprites22A10: a technique's "Game NN" and
      * "Object NN" and a button that opens its game of save group 9 in the
-     * editor (SetUpMenuSlotLabel, CommitMenuRecordSelection). Probably a
+     * editor (SetUpTechniqueExample, EditTechniqueExample). Probably a
      * worked example; how the player gets here is not known. */
     COMPANY_ROOM_HINT = 7,
     /* CompanyBDojoBResult0/1, Judge: the judging of the technique tried
-     * (AdvanceTimedMenuSequence; gCompanyDojoResult). */
+     * (UpdateResultRoom; gCompanyDojoResult). */
     COMPANY_ROOM_RESULT = 8,
     /* The technique's explanation pages (hintSprites, hintPage,
      * techniqueHints, per-technique pictures data_ov004_021ed2d8 and
@@ -69,7 +69,7 @@ enum CompanyRoom {
 };
 
 /* gCompanyDoor (data_021a2b5c): the lobby door selected
- * (SelectMenuStorageOption0-2, DrawMenuStorageOptions). */
+ * (SelectClassDoor-2, DrawLobbyDoors). */
 enum CompanyDoor {
     COMPANY_DOOR_CLASS = 0,        /* message 0x16C "Come in here for lessons" */
     COMPANY_DOOR_JOBS = 1,         /* message 0x167 "draw art to complete games" */
@@ -77,7 +77,7 @@ enum CompanyDoor {
 };
 
 /* gCompanyLessonKind (data_021a2b73): the kind chosen in the class room,
- * as ShowMenuTransitionMessage words it (messages 0x190-0x192). */
+ * as ShowCompanyRoomMessage words it (messages 0x190-0x192). */
 enum CompanyLessonKind {
     COMPANY_LESSON_GAMES = 0,
     COMPANY_LESSON_RECORDS = 1,
@@ -85,7 +85,7 @@ enum CompanyLessonKind {
 };
 
 /* Lessons and steps. The save keeps the steps cleared per lesson
- * (GetSceneRecordProgress(save, kind, lesson), SaveRecord.unknown0a8b);
+ * (GetLessonProgress(save, kind, lesson), SaveRecord.unknown0a8b);
  * the game lessons have 6, 8 and 8 steps, and a lesson with no more than
  * that many cleared still has a new step. gCompanyLesson (data_021a2b71)
  * is the game lesson whose steps are shown. */
@@ -98,7 +98,7 @@ enum CompanyLessonKind {
 #define COMPANY_TECHNIQUES 32      /* techniqueStates, CountCompletedGroupsOfEight */
 #define COMPANY_HINT_PAGES 5       /* at most, per technique (data_ov004_021ea6dc) */
 
-/* jobStates (ReadMenuSlotStates) and techniqueStates: from the save's
+/* jobStates (ReadJobStates) and techniqueStates: from the save's
  * status bytes (3 complete). */
 #define COMPANY_ENTRY_PLAYED 0     /* status set, no saved entry */
 #define COMPANY_ENTRY_SAVED 1      /* status set and GetSaveGroupEntry non-zero */
@@ -129,7 +129,7 @@ enum CompanyLessonKind {
 #define COMPANY_SOUND_GRAB 44              /* the list's scroll handle grabbed */
 #define COMPANY_SOUND_SCROLL 46            /* the list scrolled by dragging (PlaySoundOnce, sounds[1]) */
 #define COMPANY_SOUND_SAVING 88            /* the saving window opens */
-/* Sequences started on data_020ca010 (StartScreenFadeOnce; probably the
+/* Sequences started on data_020ca010 (PlayMusicOnce; probably the
  * menu music player). ResetMenuSoundState(.., COMPANY_MUSIC_FADE_FRAMES)
  * before a fade out that leaves the room. */
 #define COMPANY_MUSIC_FADE_FRAMES 16
@@ -151,8 +151,8 @@ enum CompanyLessonKind {
 /* ---- Helper objects ------------------------------------------------------ */
 
 /* The 0x8C8-byte label canvases at CompanyScene.labels
- * (ConstructMenuWidgetArrays, InitMenuCanvasResources, ReleaseSceneImageBuffer;
- * the destructor calls ConstructSceneArrays on it, which is its destructor).
+ * (ConstructCompanyLabels, InitCompanyLabels, ReleaseCompanyLabels;
+ * the destructor calls DestructCompanyLabels on it, which is its destructor).
  * Texts are drawn into these surfaces with its own font and queued to
  * VRAM; the two caches remember which text each surface already holds. */
 #define COMPANY_PANELS 2
@@ -173,7 +173,7 @@ typedef struct CompanyLabels {
     unsigned char rowLabelCount;   /* 0x8B9 entries of rowLabelTexts in use */
     unsigned char pad8BA[2];
     /* 0x8BC an NNSG2dFont from Common/PatternFont02_S.NFTR
-     * (LoadResourceAndBindAnimation); DrawCenteredLabel uses it. */
+     * (LoadCompanyLabelFont); DrawCenteredLabel uses it. */
     unsigned char font[8];
     void *fontFile;                /* 0x8C4 the loaded font file */
 } CompanyLabels;
@@ -193,15 +193,15 @@ COMPANY_CHECK(sizeof(CompanyLabels) == 0x8C8);
 typedef struct CompanySprite {
     void *vtable;
     unsigned char pad4[0x8 - 0x4];
-    /* 0x08 a widget the sprite follows (ConfigureMenuWidgetGroups points
+    /* 0x08 a widget the sprite follows (BuildCompanyWidgetTree points
      * it at CompanyScene.widgets[0] or [1]; meaning probably the scroll
      * position). */
     void *follow;
     unsigned char padC[0x10 - 0xC];
     /* 0x10 probably the position on the screen (the list's position
      * added; as MenuSprite.screenX/screenY): the scrolling list compares
-     * the touch y with the scroll handle's screenY (HandleMenuSlotSelection)
-     * and remembers it when the handle is grabbed (BeginMenuSlotTracking). */
+     * the touch y with the scroll handle's screenY (PressListBar)
+     * and remembers it when the handle is grabbed (GrabListHandle). */
     short screenX;
     short screenY;
     short x;                       /* 0x14 */
@@ -233,8 +233,8 @@ COMPANY_CHECK(sizeof(CompanySprite) == sizeof(MenuSprite));
 /* Sprite priority 2 in attribute 2 (SCENE_SPRITE_PRIORITY_MASK). */
 #define COMPANY_SPRITE_PRIORITY_2 0x0800
 
-/* A 0x17C-byte sprite (SpriteWidgetConstructor, DestructWidget_021df430):
- * a sprite control that swings: UpdateSceneComponentAnimation sets its
+/* A 0x17C-byte sprite (ConstructSwingSprite, DestructWidget_021df430):
+ * a sprite control that swings: UpdateSwingSprite sets its
  * rotation from a damped sine while swingTime counts down. The lobby's
  * zoomSprites. */
 typedef struct CompanySwingSprite {
@@ -256,21 +256,21 @@ COMPANY_CHECK(sizeof(CompanySwingSprite) == 0x17C);
 
 /* The tilemaps the rooms load into their BGs (LoadTileResourceAt,
  * CopyTilemapRectangle): the same 0x14-byte class as gBgLayers
- * (ConstructSceneControlBase, freed with DestructImageBufferC /
+ * (ConstructTilemap, freed with DestructTilemap /
  * ReleaseTileBuffer), width at 0x0A and height at 0x0C in tiles. */
 typedef BgLayer CompanyTilemap;
 
 /* The screen fade control is SceneFade (wwdiy/menu_ui.h). */
 
 /* The speech window the notices open in is a MenuMask (wwdiy/menu_ui.h,
- * ConstructSceneTextWidget): `id` is set when a notice's window closes
+ * ConstructMask): `id` is set when a notice's window closes
  * (func_ov004_021e396c): 4 for notice 4 (the Super MakerMatic 21 opens; the
- * brand keyboard follows), else 0. HandleMenuTransitionChoice, its `done`,
+ * brand keyboard follows), else 0. OnNoticeClosed, its `done`,
  * tests it. */
 
 /* ---- The scene ----------------------------------------------------------- */
 
-/* The widget lists, one per group of sprites (ConfigureMenuWidgetGroups
+/* The widget lists, one per group of sprites (BuildCompanyWidgetTree
  * attaches sprites[i] to lists[i] with the layout records named). */
 enum CompanyGroup {
     COMPANY_GROUP_LOBBY = 0,       /* lobbySprites, layout 021ede98 */
@@ -297,24 +297,24 @@ enum CompanyGroup {
 #define COMPANY_JOB_NAME 2         /* the job name label */
 #define COMPANY_JOB_MARK 3         /* animation 1 or 0 from data_ov004_021ea6cc */
 /* Indexes in classSprites, each the first of three, one per
- * CompanyLessonKind (SetUpMenuTransitionPanels, HandleMenuButtonAction). */
+ * CompanyLessonKind (SetUpClassRoomKinds, AnimateClassKindButtons). */
 #define COMPANY_CLASS_KIND 4       /* 4-6 where the kinds are; the cursor moves there */
 #define COMPANY_CLASS_BUTTON 10    /* 10-12 animation 1 on the selected kind */
 #define COMPANY_CLASS_CURSOR 13
 #define COMPANY_CLASS_NEW 14       /* 14-16 shown while the kind has a step to do, probably */
 /* Indexes in lessonSprites, each the first of three, one per game lesson
- * (SelectMenuEntryButton, AnimateModeSelectionWidget). */
+ * (SetUpLessonRoom, AnimateLessonButtons). */
 #define COMPANY_LESSON_TITLE 3     /* the selected lesson's title label */
 #define COMPANY_LESSON_BUTTON 4    /* 4-6 animated when selected; animation -1 while locked */
 #define COMPANY_LESSON_SHOWN 6     /* [6 + lesson] for lessons 1 and 2 ([7], [8]): hidden while locked */
 #define COMPANY_LESSON_SPOT 10     /* 10-12 where the cursor goes; hidden while locked */
 #define COMPANY_LESSON_CURSOR 13   /* on the first lesson with steps left */
 /* dojoSprites: [i] the technique buttons, [33 + i] their marks
- * (UpdateMenuEntryButtons); [68] and [69] the technique number. */
+ * (UpdateTechniqueButtons); [68] and [69] the technique number. */
 #define COMPANY_DOJO_MARK 33
 #define COMPANY_DOJO_NUMBER 68
 /* problemSprites: [0] and [1] the technique number, [2] the object
- * picture, [3] the object name label (SetUpMenuListLabel). */
+ * picture, [3] the object name label (ShowTechniqueProblem). */
 #define COMPANY_PROBLEM_NUMBER 0
 #define COMPANY_PROBLEM_OBJECT 2
 #define COMPANY_PROBLEM_OBJECT_NAME 3
@@ -330,13 +330,13 @@ enum CompanyGroup {
 
 typedef struct CompanyScene {
     SceneBase base;                /* 0x00000 */
-    /* 0x024C8 message texts, filled by LoadMenuTextCollections. */
+    /* 0x024C8 message texts, filled by LoadCompanyMessages. */
     const char *lessonTitles[COMPANY_GAME_LESSONS];       /* 0x024C8 messages 0x18B, 0x18D, 0x18F ("Ladybug") */
     const char *lessonDescriptions[COMPANY_GAME_LESSONS]; /* 0x024D4 messages 0x18A, 0x18C, 0x18E */
     const char *lesson0Steps[COMPANY_LESSON_0_STEPS];     /* 0x024E0 messages 0x172-0x177 */
     const char *lesson1Steps[COMPANY_LESSON_1_STEPS];     /* 0x024F8 messages 0x178-0x17F */
     const char *lesson2Steps[COMPANY_LESSON_2_STEPS];     /* 0x02518 messages 0x180-0x187 */
-    /* 0x02538 and 0x02578: LoadMenuTextCollections writes 30 entries into
+    /* 0x02538 and 0x02578: LoadCompanyMessages writes 30 entries into
      * each (messages 0x21-0x3E and 0x01-0x1E); the later tables overwrite
      * entries 16-29, so only the first 16 (COMPANY_JOBS) survive. */
     const char *jobNames[COMPANY_JOBS];                   /* 0x02538 "WarioQuest", ... */
@@ -349,7 +349,7 @@ typedef struct CompanyScene {
     const char *techniqueHints[COMPANY_TECHNIQUES][COMPANY_HINT_PAGES];
     const char *gameNames[COMPANY_TECHNIQUES];            /* 0x02A38 "Game 01"-"Game 32" */
     const char *objectNames[COMPANY_TECHNIQUES];          /* 0x02AB8 "Object 01"-"Object 32" */
-    /* 0x02B38 steps cleared in the three game lessons (GetSceneRecordProgress
+    /* 0x02B38 steps cleared in the three game lessons (GetLessonProgress
      * kind 0), read at construction. */
     unsigned char lessonProgress[COMPANY_GAME_LESSONS];
     unsigned char stepsCleared;    /* 0x02B3B the sum of lessonProgress */
@@ -359,52 +359,52 @@ typedef struct CompanyScene {
     unsigned char listLastTop;     /* 0x02B3F the largest top row, probably listCount - 4 (four rows shown) */
     short stepRowsLeft;            /* 0x02B40 last step - first row shown (DrawMenuRecordListRows) */
     /* 0x02B42 the frame of the top screen's board animation
-     * (AnimateMenuPageTransition): 0 none; counts up to 20, and from -18
+     * (UpdateDojoBoard): 0 none; counts up to 20, and from -18
      * when Start is pressed (the board closes and opens again). Odd frames
      * load tilemaps2E58[0]-[8] into sub BG1, frame 19 the room's own. */
     signed char pageFrame;
     unsigned char pad2B43;
     /* 0x02B44 the scene time Start was pressed in the problem room
-     * (StartMenuTransitionOnce; 0 before, and the problem room's buttons
+     * (PressProblemStart; 0 before, and the problem room's buttons
      * do nothing meanwhile) or the result room was entered. */
     int pageStartTime;
     unsigned char showNotice;      /* 0x02B48 the lobby checks for a notice when set */
     /* 0x02B49 1 while the list's scroll handle (listSprites[1]) is held
-     * (BeginMenuSlotTracking), 0 once released. */
+     * (GrabListHandle), 0 once released. */
     unsigned char dragging;
-    /* 0x02B4A set by the steps room's back button (UpdateSceneControls_021e7974):
+    /* 0x02B4A set by the steps room's back button (PressStepsBack):
      * the lessons room then keeps its selection instead of restoring it
      * (func_ov004_021e0e38 clears it). 0 at construction. */
     unsigned char unknown2B4A;
     /* 0x02B4B set once the result room's timer has reached 255 frames;
-     * the timer then reads 1 (AdvanceTimedMenuSequence). */
+     * the timer then reads 1 (UpdateResultRoom). */
     unsigned char resultTimerDone;
     /* 0x02B4C which edge row the steps list redrew last while dragged
-     * (HandleMenuListRowInput): 1 the row above, 2 the row below;
-     * DrawMenuRecordListRows sets 3 (all rows drawn). */
+     * (UpdateListHandle): 1 the row above, 2 the row below;
+     * DrawStepRows sets 3 (all rows drawn). */
     int unknown2B4C;
     int notice;                    /* 0x02B50 the notice to show (CheckMenuStorageNotifications); 0 none */
     int scrollState;               /* 0x02B54 0-3 (ConfirmEntriesState, AdvanceMenuListScroll) */
     short dragTouchY;              /* 0x02B58 touch y when the handle was grabbed (GetMenuSlotValue) */
     short dragHandleY;             /* 0x02B5A the handle's screenY then */
     /* 0x02B5C the scroll bar's travel in pixels: the handle's y runs from
-     * 50 to 50 + barTravel (HandleMenuListRowInput). */
+     * 50 to 50 + barTravel (UpdateListHandle). */
     short barTravel;
     unsigned char pad2B5E[0x2B60 - 0x2B5E];
-    /* 0x02B60 per-frame steps of the zoom (SetMenuZoomTransition):
+    /* 0x02B60 per-frame steps of the zoom (StartLobbyZoom):
      * gScreens[0] words 41 and 42 move by zoomStepX/Y, words 37 and 40
      * (the scale) by zoomStepScale. */
     int zoomStepX;
     int zoomStepY;
     int zoomStepScale;
-    /* 0x02B6C rows the next AdvanceMenuListScroll moves by (the drag sets
+    /* 0x02B6C rows the next FinishListScroll moves by (the drag sets
      * it from the distance moved; 1 otherwise). */
     unsigned short scrollSteps;
     /* 0x02B6E further rows to scroll: +3 or -3 for a page (a tap on the
      * bar), counted down one row per scroll. */
     short scrollPending;
     /* 0x02B70 set when the room starts (jobs, lessons): the next
-     * UpdateMenuTransitionScroll slides the details panel (widgets[1]) in
+     * UpdateDetailsPanel slides the details panel (widgets[1]) in
      * and draws it, then clears it. */
     unsigned char detailPending;
     unsigned char hintPage;        /* 0x02B71 the explanation page shown (room 9) */
@@ -415,13 +415,13 @@ typedef struct CompanyScene {
     int jobStates[COMPANY_JOBS];   /* 0x02B74 COMPANY_ENTRY_* (ReadMenuSlotStates) */
     int techniqueStates[COMPANY_TECHNIQUES]; /* 0x02BB4 0-3 (UpdateMenuEntryButtons) */
     int zoomDirection;             /* 0x02C34 0 none, 1 zoom in, 2 zoom out */
-    /* 0x02C38 set by UpdateStorageNotificationState (1, 3, 4, 5) and read
-     * by CheckMenuStorageNotifications (2 shows notice 5). */
+    /* 0x02C38 set by ChooseCompanyStartRoom (1, 3, 4, 5) and read
+     * by CheckCompanyNotice (2 shows notice 5). */
     int startState;
     short zoomFrames;              /* 0x02C3C frames of zoom left */
     unsigned char pad2C3E[2];
     /* 0x02C40 the sprite files of Menu/Company/CompanyO0
-     * (LoadStoragePaletteAndTextures); the widget groups use them. */
+     * (LoadCompanySpriteFiles); the widget groups use them. */
     SceneSpriteSet spriteFiles;
     /* 0x02C50 the rooms' tilemaps, by the room that loads them. */
     CompanyTilemap lobbyTilemaps[5];   /* 0x02C50 [1]/[2] entrance 0/1, [3]/[4] the doors */
@@ -435,7 +435,7 @@ typedef struct CompanyScene {
     CompanyTilemap hintTilemaps[2];    /* 0x02F34 */
     CompanyTilemap resultTilemaps[14]; /* 0x02F5C */
     /* 0x03074 [0] loaded by room 9; [1]-[3] the hint page frames (first,
-     * middle, last; DrawMenuRecordPage). */
+     * middle, last; DrawHintPage). */
     CompanyTilemap tilemaps3074[4];
     /* 0x030C4 Menu/Misc/MBaseWindow1.NSCR and MBaseWindow2.NSCR, window
      * frames; the second is passed to the prompt set-up. */
@@ -447,14 +447,14 @@ typedef struct CompanyScene {
     CanvasSurface jobThumbnail;        /* 0x03114 */
     /* 0x0313C three palette resources (ConstructPaletteResource,
      * FreeDynamicBuffer): CompanyBDojoTRoll.NCLR and CompanyBDojoBRoll.NCLR
-     * (LoadMenuSceneScreenResources; SetupMenuSlotSprite copies from them),
+     * (LoadCompanyTilemaps; SetTechniqueGroupColors copies from them),
      * and one room 9 loads per technique (data_ov004_021ed358). */
     unsigned char palettes[3][0xC];
     CompanyLabels labels;              /* 0x03160 */
     unsigned char promptSprite[0x3BB8 - 0x3A28]; /* 0x03A28 ConstructPromptSprite */
     MenuMask speechWindow;             /* 0x03BB8 the notices */
     Keyboard keyboard;                 /* 0x03FA8 ConstructSceneMenuControls */
-    /* 0x0F5F4 the brand typed on the keyboard (WriteEditedText_0203b55c in
+    /* 0x0F5F4 the brand typed on the keyboard (GetKeyboardResult in
      * the keyboard's onConfirm); its COMPANY_BRAND_SIZE bytes are copied to
      * the save's brand (gSaveBrand). */
     unsigned char brand[COMPANY_BRAND_SIZE];
@@ -474,14 +474,14 @@ typedef struct CompanyScene {
     CompanySprite problemSprites[8];   /* 0x21E90 */
     CompanySprite sprites22A10[4];     /* 0x22A10 */
     CompanySprite hintSprites[7];      /* 0x22FD0 */
-    /* 0x239E0 the screen fade: ShowControlWithParams(&fade, SCENE_FADE_OUT,
+    /* 0x239E0 the screen fade: StartDisplayFade(&fade, SCENE_FADE_OUT,
      * frames, 1, 1) starts it and `done` (a copy of a gCompanyCallbacks
      * entry) runs at its end; the room to show next is set beside it. */
     union {
         SceneFade fade;
         struct {
             unsigned char fadeHead[0xBC];
-            /* 0x23A9C the room SwitchMenuDisplayMode shows when the fade
+            /* 0x23A9C the room SwitchCompanyRoom shows when the fade
              * ends (it reads the byte at +0xBC of the fade it is called
              * with): enum CompanyRoom. */
             unsigned char nextRoom;
@@ -492,7 +492,7 @@ typedef struct CompanyScene {
      * position the sprites follow; reset per room (ResetMenuModeWidgets). */
     MenuWidget widgets[5];
     /* 0x23EA4 a second base class with its own vtable (021ed53c), built
-     * first (ConstructResourceHandle). */
+     * first (ConstructTask). */
     void *resourceVtable;
 } CompanyScene;
 COMPANY_FIELD(CompanyScene, lessonTitles, 0x024C8);
@@ -589,10 +589,10 @@ COMPANY_FIELD(CompanyScene, resourceVtable, 0x23EA4);
 #define gCompanyLesson target_021a2b71     /* data_021a2b71, the game lesson (0-2) */
 #define gCompanyLessonKind target_021a2b73 /* data_021a2b73, enum CompanyLessonKind */
 #define gCompanyEntry target_021a2b76      /* data_021a2b76, the job or technique chosen */
-/* data_021a2b72: cleared when the scene ends (ExitMenuSceneAndUpdateState). */
+/* data_021a2b72: cleared when the scene ends (LeaveCompanyScene). */
 /* The two lists remember their selection and top row across visits
- * (SetSceneSettingValue_0B5A_2B7A and _2B7E_2B7C write them,
- * GetSceneSelectionIndex_021ea560 and _021ea4b8 read them back). The step
+ * (SetCompanyListSelection and _2B7E_2B7C write them,
+ * GetCompanyListSelection and _021ea4b8 read them back). The step
  * list keeps all three game lessons in one numbering: steps from
  * COMPANY_STEP_BASE_* (0, 6, 14), top rows from COMPANY_TOP_BASE_* (0, 3,
  * 8), since lesson 0 has three possible top rows and lesson 1 five. */
@@ -609,15 +609,15 @@ COMPANY_FIELD(CompanyScene, resourceVtable, 0x23EA4);
  * COMPANY_SEQ_PASSED and goes on to the explanation pages; otherwise
  * Result1, COMPANY_SEQ_FAILED and "Try again?"). ResetMenuModeWidgets
  * marks the technique complete for 1; 2 makes the scene start in the dojo
- * instead of the result room (UpdateStorageNotificationState). */
+ * instead of the result room (ChooseCompanyStartRoom). */
 #define gCompanyDojoResult target_021a2b62
 #define COMPANY_DOJO_PASSED 1
 /* SaveRecord.brand (gSaveManager + 0x28): the brand. */
 #define gSaveBrand target_021a2d4c
 /* SaveManagerHigh.unknown28b54 (gSaveManager + 0x28B54): the room setup
  * of the problem room stores gCompanyEntry here, and the technique's
- * games are loaded by it: group 9 into the editor (CommitMenuRecordSelection),
- * group 8 by microgame play mode 8 (ResetSceneModeSettings). */
+ * games are loaded by it: group 9 into the editor (EditTechniqueExample),
+ * group 8 by microgame play mode 8 (PlayTechniqueGame). */
 #define COMPANY_SAVE_GROUP_TECHNIQUE_PLAY 8
 #define COMPANY_SAVE_GROUP_TECHNIQUE_EDIT 9
 /* Save group of the jobs (OpenRecordEntry). */
@@ -641,7 +641,7 @@ COMPANY_FIELD(CompanyScene, resourceVtable, 0x23EA4);
  * prompt button or the keyboard gets a copy with the adjustment lowered by
  * SCENE_CALLBACK_ADJUST; the layout tables take entries as the sprites'
  * press handlers. Many entries hold the same function: the 16 copies of
- * SwitchMenuDisplayMode (it switches to fade.nextRoom) are probably each
+ * SwitchCompanyRoom (it switches to fade.nextRoom) are probably each
  * used by one caller. The entries the sources store, by what they do: */
 enum CompanyCallback {
     COMPANY_CALLBACK_RESULT_TO_DOJO = 4,        /* SwitchMenuDisplayMode: "Try again?" no */

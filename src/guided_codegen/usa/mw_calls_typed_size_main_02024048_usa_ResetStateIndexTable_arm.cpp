@@ -1,39 +1,33 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ResetStateIndexTable main_02024048_usa_ResetStateIndexTable
-#define MemClearWrapper target_02020b8c
-#define SetPendingStateCallback target_020230f0
+#define StartLoginStep main_02024048_usa_ResetStateIndexTable
+#define TransferAssertFailed target_02020b8c
+#define SetLevelStep target_020230f0
 /* NAMES END */
-struct Pair {
-  int first, second;
-};
-struct State {
-  char pad[128];
-  unsigned *values;
-  int gap[2];
-  unsigned count;
-  char rest[0x1040 - 0x90];
-  unsigned char flagA, activeA, padA[2];
-  int valueA;
-  unsigned char flagB, activeB, padB[2];
-  int valueB;
-};
+#include "wwdiy/transfer_worker.h"
+
 extern "C" {
-extern Pair target_020c0b28;
-void MemClearWrapper(int);
-void SetPendingStateCallback(State *, Pair);
+/* 0x020c0b28: the callback record holding UpdateConnectionStages. */
+extern TransferCallback target_020c0b28;
+void TransferAssertFailed(int);
+void SetLevelStep(TransferWorker *, TransferCallback);
 }
 
-extern "C" int ResetStateIndexTable(State *s) {
-  if (s->flagA)
-    MemClearWrapper(5197);
-  s->activeA = 0;
-  s->valueA = 0;
-  if (s->flagB)
-    MemClearWrapper(5201);
-  s->activeB = 0;
-  s->valueB = 0;
-  for (unsigned i = 0; i < s->count; ++i)
-    s->values[i] = i;
-  SetPendingStateCallback(s, target_020c0b28);
+/* Start routine of the level move 1 -> 2 (logging in): asserts that
+ * neither the login nor the server update call is in flight, clears their
+ * results, resets friendOrder to 0..n-1 and installs UpdateConnectionStages
+ * as the level step. Returns 1 (wait for the step). The numbers passed to
+ * TransferAssertFailed are source lines of failed assertions. */
+extern "C" int StartLoginStep(TransferWorker *worker) {
+  if (worker->slots[0].started)
+    TransferAssertFailed(5197);
+  worker->slots[0].answered = 0;
+  worker->slots[0].value = 0;
+  if (worker->slots[1].started)
+    TransferAssertFailed(5201);
+  worker->slots[1].answered = 0;
+  worker->slots[1].value = 0;
+  for (unsigned i = 0; i < worker->friendCount; ++i)
+    worker->friendOrder[i] = i;
+  SetLevelStep(worker, target_020c0b28);
   return 1;
 }

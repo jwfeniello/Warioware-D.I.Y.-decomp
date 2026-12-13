@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ScrollEditorObjectPreview ov019_021e9d6c_usa_ScrollEditorObjectPreview
 #define gScreens target_020c94f4
-#define InitPreviewDescriptor target_02016854
+#define SetTileLayer target_02016854
 #define DrawEditorRegionPreviewBox target_022018bc
 #define ApplyMicrogameObjectVelocity target_01ffd0e0
 #define SubmitMicrogameObjectPosition target_01ffdcbc
@@ -11,7 +11,7 @@ typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
 extern "C" {
 extern u8 gScreens[];  /* background layer settings */
-void InitPreviewDescriptor(void *, void *, int, int), DrawEditorRegionPreviewBox(MicrogameEditor *),
+void SetTileLayer(void *, void *, int, int), DrawEditorRegionPreviewBox(MicrogameEditor *),
     /* probably UpdateMicrogameObjectMotion (steers the object by its motion) */
     target_01ffc2e4(MicrogameRuntime *, int), ApplyMicrogameObjectVelocity(MicrogameRuntime *, int),
     SubmitMicrogameObjectPosition(MicrogameRuntime *, int object, int art, int frame),
@@ -50,11 +50,11 @@ extern "C" void ScrollEditorObjectPreview(MicrogameEditor *editor,
   case 22:
   case 45:
   case 51:
-    InitPreviewDescriptor(editor->tileGraphics[2], editor->canvas2B8F8, 55, 1);
+    SetTileLayer(editor->tileGraphics[2], editor->canvas2B8F8, 55, 1);
     DrawEditorRegionPreviewBox(editor);
     break;
   case 52:
-    InitPreviewDescriptor(editor->tileGraphics[2], editor->canvas2B8F8, 39, 1);
+    SetTileLayer(editor->tileGraphics[2], editor->canvas2B8F8, 39, 1);
     DrawEditorRegionPreviewBox(editor);
     break;
   }

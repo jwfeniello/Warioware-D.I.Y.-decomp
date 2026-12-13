@@ -3,7 +3,7 @@
 #define gScreens target_020c94f4
 #define SetSpriteAnimParams target_020118bc
 #define SetSpriteAnimationIndex target_0200aa2c
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define FreeHeapLocked target_0200274c
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define gPalettes target_021a0a6c
@@ -11,9 +11,10 @@
 #define RegisterTextureFromData target_0200b3cc
 #define SetControlVisibility target_0200ea20
 #define LoadPaletteFromBuffer target_02007b0c
-#define LoadScenePaletteData target_02007bac
-#define SetWidgetSpritePriority target_0200a90c
-#define LoadSceneResourceMemory target_0200b1c0
+#define LoadPaletteFromMemory target_02007bac
+#define gOamSystem target_021a0b70
+#define UpdateSpriteImageMatrix target_0200a90c
+#define QueueObjCharData target_0200b1c0
 #define PlaySoundEffectAlt target_02005bb0
 #define LoadSceneBackgroundCharData target_02008a28
 /* NAMES END */
@@ -30,10 +31,10 @@ extern "C" s32 GetSpriteShapeSizeIndex(...);
 extern "C" u32 * RegisterPaletteFromData(...);
 extern "C" u32 * RegisterTextureFromData(...);
 extern "C" u32 LoadPaletteFromBuffer(...);
-extern "C" u32 LoadScenePaletteData(...);
+extern "C" u32 LoadPaletteFromMemory(...);
 extern "C" u8 gScreens[];
 extern "C" u8 gPalettes[];
-extern "C" u8 target_021a0b70[];
+extern "C" u8 gOamSystem[];
 extern "C" u8 target_021eee54[];
 extern "C" u8 target_021eef14[];
 extern "C" u8 target_021ff258[];
@@ -48,11 +49,11 @@ extern "C" u8 target_0220ea80[];
 extern "C" void FreeHeapLocked(...);
 extern "C" void PlaySoundEffectAlt(...);
 extern "C" void LoadSceneBackgroundCharData(...);
-extern "C" void SetWidgetSpritePriority(...);
+extern "C" void UpdateSpriteImageMatrix(...);
 extern "C" void SetSpriteAnimationIndex(...);
-extern "C" void LoadSceneResourceMemory(...);
+extern "C" void QueueObjCharData(...);
 extern "C" void SetControlVisibility(...);
-extern "C" void AttachChildToVector_02010eb0(...);
+extern "C" void AddDisplayChild(...);
 extern "C" void SetSpriteAnimParams(...);
 
 struct Object_0200ea20 {
@@ -132,11 +133,11 @@ extern "C" void ov021_021ec50c_usa_field_method_members_raw(void *arg0)
   iVar1 = GetSpriteShapeSizeIndex(0x28);
   LoadPaletteFromBuffer((void *)(iVar1 * 0xc + ((u32)gPalettes)),(void *)((u32)target_021eee54),0);
   iVar1 = GetSpriteShapeSizeIndex(0x14);
-  LoadScenePaletteData((void *)(iVar1 * 0xc + ((u32)gPalettes)),(void *)((u32)target_021eef14),0x40,0,0x20);
+  LoadPaletteFromMemory((void *)(iVar1 * 0xc + ((u32)gPalettes)),(void *)((u32)target_021eef14),0x40,0,0x20);
   iVar1 = GetSpriteShapeSizeIndex(0x24);
-  LoadScenePaletteData((void *)(iVar1 * 0xc + ((u32)gPalettes)),(void *)((u32)target_021eef14),0x40,0,0x20);
-  LoadSceneResourceMemory((void *)((u32)target_021a0b70),0x10,(uint *)((u32)target_02200440),0,'\x01');
-  LoadSceneResourceMemory((void *)((u32)target_021a0b70),0x20,(uint *)((u32)target_02202ce4),0,'\x01');
+  LoadPaletteFromMemory((void *)(iVar1 * 0xc + ((u32)gPalettes)),(void *)((u32)target_021eef14),0x40,0,0x20);
+  QueueObjCharData((void *)((u32)gOamSystem),0x10,(uint *)((u32)target_02200440),0,'\x01');
+  QueueObjCharData((void *)((u32)gOamSystem),0x20,(uint *)((u32)target_02202ce4),0,'\x01');
   LoadSceneBackgroundCharData(0x35,(uint *)((u32)target_021ff258),0,1);
   if (owner->field_422fc != 0) {
     FreeHeapLocked();
@@ -191,7 +192,7 @@ extern "C" void ov021_021ec50c_usa_field_method_members_raw(void *arg0)
     *(undefined2 *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x43cb4) = 0x18;
     SetSpriteAnimationIndex((void *)((int)((u8 *)pvVar4) + 200),0xb);
     *(byte *)((int)((u8 *)pvVar4) + 0xdf) = *(byte *)((int)((u8 *)pvVar4) + 0xdf) & 0xfe | 1;
-    SetWidgetSpritePriority((void *)((int)((u8 *)pvVar4) + 200));
+    UpdateSpriteImageMatrix((void *)((int)((u8 *)pvVar4) + 200));
     iVar1 = iVar1 + 1;
   } while (iVar1 < 4);
   iVar1 = 0;
@@ -202,7 +203,7 @@ extern "C" void ov021_021ec50c_usa_field_method_members_raw(void *arg0)
     SetSpriteAnimationIndex((void *)((int)((u8 *)pvVar4) + 200),5);
     SetControlVisibility(pvVar4,0);
     *(byte *)((int)((u8 *)pvVar4) + 0xdf) = *(byte *)((int)((u8 *)pvVar4) + 0xdf) & 0xfe | 1;
-    SetWidgetSpritePriority((void *)((int)((u8 *)pvVar4) + 200));
+    UpdateSpriteImageMatrix((void *)((int)((u8 *)pvVar4) + 200));
     iVar1 = iVar1 + 1;
   } while (iVar1 < 7);
   SetSpriteAnimParams((void *)((int)((u8 *)arg0) + 0x44b18),owner->field_42304,
@@ -238,29 +239,29 @@ extern "C" void ov021_021ec50c_usa_field_method_members_raw(void *arg0)
   owner->member_4602c.method_0200ea20((s32)(0));
   iVar1 = 0;
   do {
-    AttachChildToVector_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x43138));
+    AddDisplayChild((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x43138));
     iVar1 = iVar1 + 1;
   } while (iVar1 < 3);
   iVar1 = 0;
   do {
-    AttachChildToVector_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x43588));
+    AddDisplayChild((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x43588));
     iVar1 = iVar1 + 1;
   } while (iVar1 < 4);
-  AttachChildToVector_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x44b18));
+  AddDisplayChild((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x44b18));
   iVar1 = 0;
   do {
-    AttachChildToVector_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x43b48));
+    AddDisplayChild((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x43b48));
     iVar1 = iVar1 + 1;
   } while (iVar1 < 4);
-  AttachChildToVector_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x4602c));
+  AddDisplayChild((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x4602c));
   iVar1 = 0;
   do {
-    AttachChildToVector_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x44108));
+    AddDisplayChild((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x44108));
     iVar1 = iVar1 + 1;
   } while (iVar1 < 7);
   iVar1 = 0;
   do {
-    AttachChildToVector_02010eb0((void *)((int)((u8 *)arg0) + 0x6bac),(void *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x44c88));
+    AddDisplayChild((void *)((int)((u8 *)arg0) + 0x6bac),(void *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x44c88));
     iVar1 = iVar1 + 1;
   } while (iVar1 < 2);
   SetSpriteAnimParams((void *)((int)((u8 *)arg0) + 0x44f68),owner->field_42304,
@@ -269,7 +270,7 @@ extern "C" void ov021_021ec50c_usa_field_method_members_raw(void *arg0)
   SetSpriteAnimationIndex((void *)((int)((u8 *)arg0) + 0x45030),10);
   owner->member_44f68.method_0200ea20((s32)(0));
   owner->field_450cc = owner->field_450cc & 0xf3ff | 0x400;
-  AttachChildToVector_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x44f68));
+  AddDisplayChild((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x44f68));
   if (owner->field_4231c != 0) {
     FreeHeapLocked();
     *(undefined4 *)((int)((u8 *)arg0) + 0x4231c) = 0;
@@ -293,7 +294,7 @@ extern "C" void ov021_021ec50c_usa_field_method_members_raw(void *arg0)
   } while (iVar1 < 10);
   iVar1 = 0;
   do {
-    AttachChildToVector_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x450d8));
+    AddDisplayChild((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x450d8));
     iVar1 = iVar1 + 1;
   } while (iVar1 < 10);
   PlaySoundEffectAlt((void *)((int)((u8 *)arg0) + 0x42890),0);

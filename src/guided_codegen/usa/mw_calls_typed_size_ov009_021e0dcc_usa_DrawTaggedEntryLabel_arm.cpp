@@ -7,7 +7,7 @@
 #define gFont target_021a0a38
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
-#define HandleResourceChunk1AAlt target_0200bd84
+#define HandleTextColorWidthTag target_0200bd84
 /* NAMES END */
 #include "src/guided_codegen/usa/text_direction.h"
 #include "wwdiy/message_board.h"
@@ -23,7 +23,7 @@ void InitCanvasSurface(CanvasSurface *, int, int),
     NNS_G2dTextCanvasInit(TextCanvas *, CharCanvas *, void *, int, int);
 extern u8 gFont[], gMessageBank[], gBoardThreadStates[];
 const char *GetMessageString(u8 *, int);
-void HandleResourceChunk1AAlt(unsigned short, TagCallbackInfo *),
+void HandleTextColorWidthTag(unsigned short, TagCallbackInfo *),
     DrawOrientedTaggedText(TextCanvas *, int, int, int, const char *, TagCallback,
                     void *);
 }
@@ -41,7 +41,7 @@ extern "C" void DrawThreadTitle(MessageBoard *board, int thread) {
   chars.methods->clear(&chars, 0);
   NNS_G2dTextCanvasInit(&canvas, &chars, gFont, 0, 1);
   const char *text = GetMessageString(gMessageBank, BOARD_MESSAGE_TITLE + thread);
-  DrawOrientedTaggedText(&canvas, 0, 4, 1, text, HandleResourceChunk1AAlt, &tag);
+  DrawOrientedTaggedText(&canvas, 0, 4, 1, text, HandleTextColorWidthTag, &tag);
   int icon = (short)tag.tag;
   if (icon < 0)
     icon = 0;

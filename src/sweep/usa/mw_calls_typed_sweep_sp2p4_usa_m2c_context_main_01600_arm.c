@@ -7,8 +7,8 @@
 #define DestructImageBuffer target_01ff81fc
 #define ConstructVirtualBaseWithVtt target_02002090
 #define DestructTilemap target_02008c44
-#define DestructWidgetList_02011b80 target_02011b80
-#define DestructWidgetList_02012908 target_02012908
+#define DestructDisplayContainerBase target_02011b80
+#define DestructDisplayContainer target_02012908
 #define DestroySceneWidgetResources target_02035ad4
 #define DestructTextLabel target_0204364c
 #define DestructTutorialBalloon target_02043f0c
@@ -27,9 +27,9 @@ extern s32 ConstructVirtualBaseWithVtt();
 extern s32 DestroySoundHandle();
 extern s32 DestructTilemap();
 extern s32 DestroyMemberAt20();
-extern s32 DestructWidgetList_02011b80();
+extern s32 DestructDisplayContainerBase();
 extern s32 DestructWidget_02012898();
-extern s32 DestructWidgetList_02012908();
+extern s32 DestructDisplayContainer();
 extern s32 DestroySceneWidgetResources();
 extern s32 DestructTextLabel();
 extern s32 DestructTutorialBalloon();
@@ -58,10 +58,10 @@ void * DestructSceneControlBase(void *arg0) {
     DestructWidget_02012898((s32) (((void *)arg0) + 0x554));
     DestructWidget_02012898((s32) (((void *)arg0) + 0x3E4));
     DestructWidget_02012898((s32) (((void *)arg0) + 0x274));
-    DestructWidgetList_02012908(((void *)arg0) + 0x19C);
+    DestructDisplayContainer(((void *)arg0) + 0x19C);
     DestroySoundHandle((s32) (((void *)arg0) + 0x128));
     DestroySoundHandle((s32) (((void *)arg0) + 0x120));
-    DestructWidgetList_02011b80(((void *)arg0) + 0x38);
+    DestructDisplayContainerBase(((void *)arg0) + 0x38);
     ConstructVirtualBaseWithVtt((s32 **) arg0, &target_020c1628);
     return arg0;
 }

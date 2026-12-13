@@ -5,14 +5,14 @@
 #define DestructWidget_02012898 target_02012898
 #define DestroyArray target_020b6020
 #define DestructImageBuffer target_01ff81fc
-#define DestructWidgetList_02011b80 target_02011b80
+#define DestructDisplayContainerBase target_02011b80
 #define DestroySoundHandle target_02005b70
 #define ReleaseKeyboardSprites target_0203b2e8
 #define SetUpTutorialBalloon target_020440cc
 /* NAMES END */
 typedef unsigned int u32;
 
-extern int ** DestructWidgetList_02011b80();
+extern int ** DestructDisplayContainerBase();
 extern int DestroySoundHandle();
 extern int DestructWidget_02012898();
 extern void * DestructImageBuffer();
@@ -39,7 +39,7 @@ int ** DestructMenuWidget(int **a1)
   DestroyArray((int)(a1 + 78), 36, 40, 0x01ff81fcu);
   DestructImageBuffer(a1 + 68);
   DestructImageBuffer(a1 + 58);
-  DestructWidgetList_02011b80(a1);
+  DestructDisplayContainerBase(a1);
   return a1;
 }
 

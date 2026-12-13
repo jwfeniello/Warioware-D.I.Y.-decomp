@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define GetKeyboardResult target_0203b55c
 #define DrawComicTitle target_021e1dd8
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 #define HideComicHomeControls target_021e180c
 #define LoadTwoResources target_0200136c
 #define LoadScreenTilemap target_02009380
@@ -27,8 +27,8 @@ void HideComicHomeControls(ComicHome *), LoadTwoResources(u8 *),
     LoadKeyboard(Keyboard *, int, int, int, int), ShowKeyboardRandomButton(Keyboard *, int),
     PickRandomComicTitle(unsigned char *), SetKeyboardText(Keyboard *, u8 *),
     SetControlVisibility(Keyboard *, int), CloseControlIfOpen(MenuSprite *),
-    SetAnimationActive(MenuSprite *, int), GetKeyboardResult(Keyboard *, u8 *, int),
-    DrawComicTitle(ComicHome *), RestartControlAnimation(Keyboard *, int);
+    SetMotionReverse(MenuSprite *, int), GetKeyboardResult(Keyboard *, u8 *, int),
+    DrawComicTitle(ComicHome *), StartMotionDelay(Keyboard *, int);
 }
 
 /* The keyboard's OK (COMIC_CB_COMMIT_TITLE, proposed CommitComicTitle):
@@ -40,11 +40,11 @@ extern "C" void ov014_021e12ec_usa_CommitEditedSceneText(ComicHome *home) {
   gComicWork[COMIC_HOME_TITLE_END] = 0;
   GetKeyboardResult(&home->keyboard, gComicWorkTitle, 0);
   DrawComicTitle(home);
-  RestartControlAnimation(&home->keyboard, COMIC_CONTROL_FRAMES);
+  StartMotionDelay(&home->keyboard, COMIC_CONTROL_FRAMES);
   MemberCallbackRecord done = gComicHomeCallbacks[COMIC_CB_TITLE_DONE];
   done.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
   *(MemberCallbackRecord *)&home->keyboard.list.done = done;
-  SetAnimationActive(&home->keyboard.cancelButton, 0);
-  SetAnimationActive(&home->keyboard.randomButton, 0);
+  SetMotionReverse(&home->keyboard.cancelButton, 0);
+  SetMotionReverse(&home->keyboard.randomButton, 0);
   *COMIC_WIDGET_ACTIVE_FLAGS(home) &= ~1;
 }

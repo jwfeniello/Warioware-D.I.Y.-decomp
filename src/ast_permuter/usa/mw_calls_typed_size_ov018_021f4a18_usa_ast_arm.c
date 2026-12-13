@@ -3,7 +3,7 @@
 #define ResetButtonAndUpdatePatternToggle ov018_021f4a18_usa_ast
 #define SetControlVisibility target_0200ea20
 #define IsPatternInUse target_021ed3c8
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define gNoCallback target_020bfc00
 #define gArrangementSelectedSlot target_021a2bfc
 #define gMusicSong target_021a2c1c
@@ -12,7 +12,7 @@ typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
 
-void UpdateAnimationTimer(u8 *);
+void ClearMotion(u8 *);
 void SetControlVisibility(void *, s32);
 extern MusicCallback gNoCallback; /* empty callback */
 extern s32 gArrangementSelectedSlot;           /* selected slot */
@@ -28,7 +28,7 @@ void ResetButtonAndUpdatePatternToggle(ArrangementScene *scene, MusicWidget *but
 {
   u8 *control;
   button->callbackA4 = gNoCallback;
-  UpdateAnimationTimer(button->motion);
+  ClearMotion(button->motion);
   scene->flags58 &= ~0x80;
   if (scene->mode == ARRANGE_PLAYING)
   {

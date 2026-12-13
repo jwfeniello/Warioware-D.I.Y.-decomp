@@ -10,13 +10,13 @@
 #define ShowSelectionPromptMessage target_02038ab8
 #define ShowPromptSingleA target_02038514
 #define ActivateButtonAndPlaySound target_02037bd4
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 #define DrawEditorPromptBackground target_02038ca0
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define gSaveManagerHigh target_021cad24
 #define CountArtBlocks target_02031200
 #define HasExtendedRuleTime target_02030de4
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define RestoreMakerPanels target_021e3f2c
 #define FillTilemapRange target_02008e20
 #define SizePromptToText target_020388fc
@@ -34,9 +34,9 @@ int CountArtBlocks(u8 *, int, int), GetMessageString(u8 *, int),
     HasExtendedRuleTime(u8 *);
 void PlaySoundEffect(u8 *, int), ShowSelectionPromptMessage(u8 *, int, u8 *, int),
     ShowPromptSingleA(u8 *, MemberCallbackRecord, MemberCallbackRecord),
-    ActivateButtonAndPlaySound(u8 *, int, int, int, int), RestartControlAnimation(u8 *, int),
+    ActivateButtonAndPlaySound(u8 *, int, int, int, int), StartMotionDelay(u8 *, int),
     DrawEditorPromptBackground(u8 *, u8 *, int), SetControlVisibility(u8 *, int),
-    MoveWidgetToAbsolutePositionAlt(u8 *, int, int, int, int), SetAnimationActive(u8 *, int),
+    MoveWidgetToAbsolutePositionAlt(u8 *, int, int, int, int), SetMotionReverse(u8 *, int),
     RestoreMakerPanels(u8 *), FillTilemapRange(u8 *, int),
     SizePromptToText(u8 *, u8 *, int, int, int, int, int, int);
 }
@@ -74,7 +74,7 @@ extern "C" void PressObjectCopyButton(MicrogameMaker *scene,
     return;
   }
   ActivateButtonAndPlaySound((u8 *)scene, button, 0, 1, 0);
-  RestartControlAnimation((u8 *)&scene->base.control, MAKER_ANIMATION_CLOSE);
+  StartMotionDelay((u8 *)&scene->base.control, MAKER_ANIMATION_CLOSE);
   MemberCallbackRecord cb = gMakerCallbacks[CALLBACK_COPY_READY];
   cb.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
   *(MemberCallbackRecord *)&scene->base.control.done = cb;

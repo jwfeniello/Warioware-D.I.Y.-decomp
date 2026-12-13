@@ -10,7 +10,7 @@
 #define MoveSpriteToObjectPos target_0200f144
 #define PushControlAnimationKeyframe target_0200d840
 #define SetExitButtonEnabled target_021e9b38
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
@@ -25,7 +25,7 @@ void SetMenuPanelControlsVisibility(ShopScene *), SetEntryAnimation(MenuSprite *
     MoveSpriteToObjectPos(MenuSprite *, MenuSprite *, int, int), PushControlAnimationKeyframe(u8 *, int);
 }
 extern "C" void SetExitButtonEnabled(ShopScene *, int, MemberCallbackRecord),
-    SetAnimationActive(MenuSprite *, int);
+    SetMotionReverse(MenuSprite *, int);
 
 /* Selects option `choice` of the home view, one per booth (homeSprites[5]-[8]):
  * sets gShopBooth to it, shows its description (message 0x50000 + booth,
@@ -62,6 +62,6 @@ extern "C" void SelectHomeOption(ShopScene *scene, int choice, int immediate) {
     PushControlAnimationKeyframe(sprites[SHOP_HOME_OPTIONS + gShopBooth].motion, 4);
   } else {
     SetControlVisibility(&scene->homeSprites[SHOP_HOME_MARKER], 0);
-    SetAnimationActive(&scene->actionButtons[1], 0);
+    SetMotionReverse(&scene->actionButtons[1], 0);
   }
 }

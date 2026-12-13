@@ -4,7 +4,7 @@
 #define gNoCallback target_020bfc00
 #define gScreens target_020c94f4
 #define SeekControlAnimationToEnd target_0200e360
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define OpenEditorGridPanel target_021ebca4
 #define DrawPickerAnimationName target_021ec440
 #define WriteCanvasToEditTarget target_021f51f4
@@ -24,7 +24,7 @@ extern M2C_UNK gScreens;
 #define SCREEN_SETTINGS_SIZE 0x128
 #define SCREEN_LAYERS 0x10
 u32 SeekControlAnimationToEnd(void *);
-void ShowControlWithParams(void *, s32, s32, s32, u8);
+void StartDisplayFade(void *, s32, s32, s32, u8);
 void OpenEditorGridPanel(GraphicsEditor *);
 void DrawPickerAnimationName(GraphicsEditor *);
 void WriteCanvasToEditTarget(GraphicsEditor *);
@@ -40,7 +40,7 @@ void OpenEditorObjectGridPanel_021ebf90(GraphicsEditor *editor) {
     OpenEditorGridPanel(editor);
     DrawPickerAnimationName(editor);
     SeekControlAnimationToEnd(editor->controlC84);
-    ShowControlWithParams(editor->gridControl, 1, 0x10, 1, 1U);
+    StartDisplayFade(editor->gridControl, 1, 0x10, 1, 1U);
     editor->gridControlCallback = gNoCallback;
     SCREEN_SETTINGS_WORD(SCREEN_LAYERS) = 0x16;
     SCREEN_SETTINGS_WORD(SCREEN_SETTINGS_SIZE + SCREEN_LAYERS) = 0x10;

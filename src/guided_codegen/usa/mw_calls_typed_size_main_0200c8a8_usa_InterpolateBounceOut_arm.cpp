@@ -2,8 +2,12 @@
 #define InterpolateBounceOut main_0200c8a8_usa_InterpolateBounceOut
 /* NAMES END */
 
+/* Motion curve 10 (MOTION_CURVE_BOUNCE): the usual "bounce out" easing,
+ * in floats: reaches `last` at 4/11 of the time, then bounces back three
+ * times, each bounce lower (the constants are 4/11, 8/11, 10/11 and the
+ * middles 6/11, 9/11, 10.5/11 of each bounce). */
 extern "C" int InterpolateBounceOut(int x, int start, int end,
-                                                      int first, int last) {
+                                    int first, int last) {
   if (x == end)
     return last;
   float duration = end - start;

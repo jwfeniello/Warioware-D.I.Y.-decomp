@@ -50,7 +50,7 @@
 #define RECORD_HOME_EDIT_FREE 0
 #define RECORD_HOME_EDIT_READ_ONLY 1   /* "Quit viewing record?"; editing buttons hidden */
 /* 2: the title button is hidden when byte RECORD_HOME_LOCK_BYTE of the
- * record is set (ShowPreviewEntryAnimations); 2 also picks saving window style 11. */
+ * record is set (ApplyRecordEditLock); 2 also picks saving window style 11. */
 #define RECORD_HOME_EDIT_2 2
 /* 3: the header sprite is hidden, topSprites[3] shows animation 0x46 and
  * sub BG1 is turned off (InitPreviewSceneDisplay). */
@@ -93,7 +93,7 @@
 /* The saving window's text, from bank 0 (MesgCommonW.bmg): "Saving
  * record!", or after half an hour (RECORD_HOME_BREAK_TIME frames of the
  * counter at data_021a2cd4 + 0x18) one of three break reminders
- * (PickRandomSceneVariant_021e20ac). */
+ * (PickSavingMessage). */
 #define RECORD_HOME_MSG_SAVING 1
 #define RECORD_HOME_MSG_FIRST_BREAK 5
 #define RECORD_HOME_BREAK_MESSAGES 3
@@ -151,7 +151,7 @@ enum RecordHomeHandler {
 
 /* Scene modes this screen goes to (the scene manager at SceneBase.manager).
  * RequestSceneMode keeps this screen on the manager's stack, so it comes
- * back; SetSpriteAnimation (0x02002288) replaces it; SetSceneDirtyFlag
+ * back; ReplaceSceneMode (0x02002288) replaces it; ReturnToPreviousScene
  * returns to the screen below. */
 #define RECORD_HOME_SCENE_MUSIC_EDITOR 17
 #define RECORD_HOME_SCENE_25 25          /* meaning unknown */
@@ -215,7 +215,7 @@ RECORD_HOME_FIELD(RecordHomeSprite, priority, 0xDE);
 RECORD_HOME_FIELD(RecordHomeSprite, animation, 0x140);
 RECORD_HOME_CHECK(sizeof(RecordHomeSprite) == 0x170);
 
-/* A page tab: a 0x174-byte button (ConstructDerivedObject,
+/* A page tab: a 0x174-byte button (ConstructDisplayButton,
  * DestructWidget_020129c0). */
 typedef struct RecordHomeTab {
     RecordHomeSprite sprite;
@@ -223,7 +223,7 @@ typedef struct RecordHomeTab {
 } RecordHomeTab;
 RECORD_HOME_CHECK(sizeof(RecordHomeTab) == 0x174);
 
-/* The 0xE8-byte group in front of the tabs (InitCallbackWidget,
+/* The 0xE8-byte group in front of the tabs (ConstructRadioButtonContainer,
  * DestructWidgetBase_02012a18): `selected` is the tab chosen. */
 typedef struct RecordHomeTabGroup {
     unsigned char head[0xD6];
@@ -233,10 +233,10 @@ typedef struct RecordHomeTabGroup {
 RECORD_HOME_CHECK(sizeof(RecordHomeTabGroup) == 0xE8);
 
 /* The saving window (MenuPromptSprite, wwdiy/menu_ui.h), placed at (128, 108)
- * and opened by ConfigurePromptWindow_020386ec; the screen's frame update calls
+ * and opened by ShowPromptPlain; the screen's frame update calls
  * IncrementCounter only while its state is 0. */
 
-/* The screen fade (SceneFade, wwdiy/menu_ui.h): ShowControlWithParams(&fade,
+/* The screen fade (SceneFade, wwdiy/menu_ui.h): StartDisplayFade(&fade,
  * 1, ...) fades in and (&fade, 2, ...) fades out, after which `done` runs. */
 #define RECORD_HOME_FADE_IN 1
 #define RECORD_HOME_FADE_OUT 2
@@ -244,7 +244,7 @@ RECORD_HOME_CHECK(sizeof(RecordHomeTabGroup) == 0xE8);
 
 /* The lesson script's text box is a MenuMask (wwdiy/menu_ui.h). */
 
-/* The lesson script (InitPromptSprite, DestructTextPanel): set up only
+/* The lesson script (ConstructEventProc, DestructTextPanel): set up only
  * when CheckScriptSceneReady says a script runs; it gets pointers to the
  * scene's prompt parts. */
 typedef struct RecordHomeScript {
@@ -266,7 +266,7 @@ RECORD_HOME_FIELD(RecordHomeScript, windowFrame, 0x110);
 RECORD_HOME_FIELD(RecordHomeScript, text, 0x124);
 RECORD_HOME_CHECK(sizeof(RecordHomeScript) == 0x30C);
 
-/* The scene's help text (SceneBase.helpText, wwdiy/scene.h); ResetScrollState
+/* The scene's help text (SceneBase.helpText, wwdiy/scene.h); RestartHelpText
  * restarts it. */
 #define RECORD_HOME_HELP(home) SCENE_HELP_TEXT(&(home)->base)
 
@@ -356,7 +356,7 @@ enum RecordHomeTopSprite {
 
 #define HOME_SOUND_SAVING 88          /* on effectSound when the saving window opens */
 #define HOME_SAVING_ANIMATION 196      /* the saving window's image */
-/* SceneBase.widgets[0] byte 0x2C, bit 0 of which SetAnimationActive
+/* SceneBase.widgets[0] byte 0x2C, bit 0 of which SetMotionReverse
  * writes: cleared when the keyboard closes. Addressed from the scene; the
  * form through &widgets[0] compiles differently. */
 #define HOME_WIDGET_ACTIVE_BYTE 0x2C
@@ -371,7 +371,7 @@ typedef struct RecordHome {
     CanvasSurface windowImage;     /* 0x24D8 MBaseBWindow0.NCGR, the prompt window's characters */
     /* 0x2500 the prompt window frame (MBaseWindow1.NSCR), passed to
      * SizePromptToText; windowFrameAlt (MBaseWindow2.NSCR) frames the
-     * delete prompt. 0x14-byte tilemaps (ConstructSceneControlBase). */
+     * delete prompt. 0x14-byte tilemaps (ConstructTilemap). */
     unsigned char windowFrame[0x14];
     unsigned char windowFrameAlt[0x14]; /* 0x2514 */
     unsigned char pageBackgrounds[RECORD_HOME_PAGES][0x14]; /* 0x2528 RTHB0.NSCR, RTHB1.NSCR on main BG0 */
@@ -412,7 +412,7 @@ typedef struct RecordHome {
     unsigned char pad18629[3];
     MusicTiming timing;            /* 0x1862C the playback position (wwdiy/music_editor.h) */
     unsigned char pad18648[0x1864C - 0x18648];
-    /* 0x1864C the virtual base (ConstructResourceHandle, built first): its
+    /* 0x1864C the virtual base (ConstructTask, built first): its
      * vtable. The code finds it through vtable[-3]. */
     void *virtualBase;
 } RecordHome;

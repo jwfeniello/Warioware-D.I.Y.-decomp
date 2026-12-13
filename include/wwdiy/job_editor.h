@@ -148,7 +148,7 @@ enum JobTab {
  * the previous scene: ReenterJobEditor (0x021dedf0) redraws the parts when
  * it is JOB_MODE_GRAPHICS_EDITOR, and InitializeJobEditor keeps the job's
  * state when it is JOB_MODE_28 (meaning unknown). LeaveShippedJob passes
- * 28 to SetSpriteAnimation (0x02002288, a scene manager call). */
+ * 28 to ReplaceSceneMode (0x02002288, a scene manager call). */
 #define JOB_MODE_28 28
 #define JOB_MANAGER_MODE 0x74
 
@@ -222,8 +222,8 @@ typedef struct JobControlFlags {
     unsigned char high : 4;
 } JobControlFlags;
 
-/* The 0xE8-byte tab group (InitCallbackWidget, DestructWidgetBase_02012a18):
- * SelectNodeEntry sets `selected`, its handler is JOB_CB_SWITCH_TAB. */
+/* The 0xE8-byte tab group (ConstructRadioButtonContainer, DestructWidgetBase_02012a18):
+ * SelectRadioButton sets `selected`, its handler is JOB_CB_SWITCH_TAB. */
 typedef struct JobTabGroup {
     unsigned char pad0[0xD6];
     short selected;                /* 0xD6 the tab pressed; ShowJobEditorTab copies it */
@@ -232,7 +232,7 @@ typedef struct JobTabGroup {
 JOB_EDITOR_FIELD(JobTabGroup, selected, 0xD6);
 JOB_EDITOR_CHECK(sizeof(JobTabGroup) == 0xE8);
 
-/* The 0x174-byte tab button (ConstructDerivedObject, DestructWidget_020129c0). */
+/* The 0x174-byte tab button (ConstructDisplayButton, DestructWidget_020129c0). */
 typedef struct JobTabButton {
     SceneSprite sprite;
     unsigned char pad170[4];
@@ -243,12 +243,12 @@ JOB_EDITOR_CHECK(sizeof(JobTabButton) == 0x174);
  * (wwdiy/menu_ui.h; ConfigurePromptWindow and GetScenePromptConfig take it).
  * UpdateJobEditor calls IncrementCounter only while its state is 0. */
 
-/* The screen fade (SceneFade, wwdiy/menu_ui.h): ShowControlWithParams mode
+/* The screen fade (SceneFade, wwdiy/menu_ui.h): StartDisplayFade mode
  * 1 fades in, mode 2 out; the screen's buttons set `done` before fading
  * out. */
 
-/* The 0x30C-byte script panel (InitPromptSprite, DestructTextPanel,
- * InitSceneScriptSpriteControl, CheckScriptSceneReady); probably the shared
+/* The 0x30C-byte script panel (ConstructEventProc, DestructTextPanel,
+ * SetUpEventProcSprite, CheckScriptSceneReady); probably the shared
  * help and menu panel of the screens. It is given the prompt's frame and
  * list, the fade and the scene base's panel. */
 typedef struct JobScriptPanel {
@@ -273,7 +273,7 @@ JOB_EDITOR_FIELD(JobScriptPanel, panel, 0x11C);
 JOB_EDITOR_FIELD(JobScriptPanel, onLeave, 0x2E0);
 JOB_EDITOR_CHECK(sizeof(JobScriptPanel) == 0x30C);
 
-/* The 0xB64C-byte text input editor (ConstructSceneMenuControls,
+/* The 0xB64C-byte text input editor (ConstructKeyboard,
  * DestructMenuWidget), the class of GraphicsTextEditor in
  * wwdiy/graphics_editor.h, which names only two of the three buttons. */
 typedef struct JobTitleEditor {
@@ -332,8 +332,8 @@ typedef struct JobEditor {
     CanvasSurface messageBackground;
     /* 0x12500 the chosen part, drawn on sub BG0 (DrawJobPartPreview). */
     CanvasSurface partCanvas;
-    /* 0x12528 the tile placement of partCanvas (InitPreviewDescriptor,
-     * DrawTileGraphicToLayers); word 0 points at partCanvas. */
+    /* 0x12528 the tile placement of partCanvas (SetTileLayer,
+     * MapTileLayerToBg); word 0 points at partCanvas. */
     CanvasSurface *partCanvasView;
     unsigned char partCanvasView4[0x12534 - 0x1252C];
     /* 0x12534 tilemaps (0x14 bytes each; LoadScreenTilemap). */

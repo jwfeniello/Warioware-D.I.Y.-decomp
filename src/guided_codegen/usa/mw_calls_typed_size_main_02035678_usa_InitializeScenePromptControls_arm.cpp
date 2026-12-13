@@ -2,16 +2,16 @@
 #define InitializeScenePromptControls main_02035678_usa_InitializeScenePromptControls
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimParams target_020118bc
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define LoadTwoResources target_0200136c
-#define LoadSceneCharResource target_0200aff0
+#define LoadObjCharFile target_0200aff0
 #define DestroySceneWidgetResources target_02035ad4
 #define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
 #define LoadScreenTilemap target_02009380
 #define SetControlPositionAndRefresh target_0200ef44
 #define SetControlPositionNegY target_0200f350
-#define ClearFlagAndRefresh_0200d49c target_0200d49c
+#define JumpMotionToEnd target_0200d49c
 #define LoadAndRegisterPaletteFile target_0200b288
 #define LoadAndRegisterTextureFile target_0200b360
 /* NAMES END */
@@ -52,14 +52,14 @@ extern u8 target_020c1a88[], target_020c1a94[], target_020c1aa4[],
 extern SceneCallback gSceneNoCallback;
 void DestroySceneWidgetResources(SceneBase *), LoadTwoResources(u8 *),
     ResetScreenSettings(ScreenSettings *), ApplyDisplaySettings(ScreenSettings *),
-    LoadSceneCharResource(int, u8 *, int, int),
+    LoadObjCharFile(int, u8 *, int, int),
     LoadScreenTilemap(u8 *, u8 *, int, int),
     SetSpriteAnimParams(SceneSprite *, int, int, int),
     SetControlVisibility(void *, int),
     SetControlPositionAndRefresh(SceneWidget *, int, int),
     SetControlPositionNegY(SceneWidget *, int, int, u8 *, SceneCallback),
-    ClearFlagAndRefresh_0200d49c(u8 *),
-    AttachChildToVector_02010eb0(SceneList *, SceneSprite *);
+    JumpMotionToEnd(u8 *),
+    AddDisplayChild(SceneList *, SceneSprite *);
 void *LoadAndRegisterPaletteFile(int *, u8 *, int),
     *LoadAndRegisterTextureFile(int *, u8 *, int);
 }
@@ -92,8 +92,8 @@ extern "C" void InitializeScenePromptControls(SceneBase *scene) {
   gScreens[SCREEN_MAIN].busy = mainBusy;
   gScreens[SCREEN_SUB].busy = subBusy;
   ApplyDisplaySettings(gScreens);
-  LoadSceneCharResource(GRAPHICS_MAIN_ENGINE, target_020c1a94, 0, 1);
-  LoadSceneCharResource(GRAPHICS_SUB_ENGINE, target_020c1a94, 0, 1);
+  LoadObjCharFile(GRAPHICS_MAIN_ENGINE, target_020c1a94, 0, 1);
+  LoadObjCharFile(GRAPHICS_SUB_ENGINE, target_020c1a94, 0, 1);
   LoadScreenTilemap(scene->barTilemap, target_020c1aa4, 0, 0);
   scene->sprites.files[0] =
       LoadAndRegisterPaletteFile(&scene->sprites.palette, target_020c1ab4, 0);
@@ -129,15 +129,15 @@ extern "C" void InitializeScenePromptControls(SceneBase *scene) {
   SetControlPositionAndRefresh(&scene->widgets[0], 0, 0);
   SetControlPositionNegY(&scene->widgets[0], 32, 8, RECEIVER(scene), gSceneNoCallback);
   scene->widgets[0].step = gSceneSteps[SCENE_STEP_BG_SCROLL_C4];
-  ClearFlagAndRefresh_0200d49c(scene->widgets[0].motion);
+  JumpMotionToEnd(scene->widgets[0].motion);
   scene->widgets[0].flags |= SCENE_CONTROL_LOCKED;
-  AttachChildToVector_02010eb0(&scene->promptList, &scene->promptButtons[0]);
-  AttachChildToVector_02010eb0(&scene->promptList, &scene->promptButtons[1]);
-  AttachChildToVector_02010eb0(&scene->promptList, &scene->promptButtons[2]);
-  AttachChildToVector_02010eb0(&scene->promptList, &scene->promptButtons[3]);
-  AttachChildToVector_02010eb0(&scene->promptList, &scene->promptButtons[4]);
-  AttachChildToVector_02010eb0(&scene->promptList, &scene->promptButtons[5]);
-  AttachChildToVector_02010eb0(&scene->promptList, &scene->promptButtons[6]);
+  AddDisplayChild(&scene->promptList, &scene->promptButtons[0]);
+  AddDisplayChild(&scene->promptList, &scene->promptButtons[1]);
+  AddDisplayChild(&scene->promptList, &scene->promptButtons[2]);
+  AddDisplayChild(&scene->promptList, &scene->promptButtons[3]);
+  AddDisplayChild(&scene->promptList, &scene->promptButtons[4]);
+  AddDisplayChild(&scene->promptList, &scene->promptButtons[5]);
+  AddDisplayChild(&scene->promptList, &scene->promptButtons[6]);
   scene->promptList.receiver = RECEIVER(scene);
   SetControlVisibility(&scene->promptList, 0);
   scene->promptList.flag21 = 1;

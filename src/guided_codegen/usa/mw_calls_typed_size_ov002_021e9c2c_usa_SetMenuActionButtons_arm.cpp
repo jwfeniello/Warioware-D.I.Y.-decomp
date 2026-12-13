@@ -5,7 +5,7 @@
 #define SetControlVisibility target_0200ea20
 #define SetControlOffsetYAndRefresh target_0200f67c
 #define SetWidgetPositionX target_0200f5e0
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define SetWidgetListEnabled target_021e9ab0
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
@@ -21,7 +21,7 @@ extern u8 target_021a2b67;
 extern u8 target_021efff0[], target_021ed51c[], target_021ed55c[], target_021f0030[];
 void InitMenuButtonFromLayout(ShopScene *, MenuSprite *, u8 *), SetControlOffsetYAndRefresh(MenuSprite *, int),
     SetWidgetPositionX(MenuSprite *, int), SetWidgetPositionY(MenuSprite *, int),
-    SetControlVisibility(MenuSprite *, int), SetAnimationActive(MenuSprite *, int),
+    SetControlVisibility(MenuSprite *, int), SetMotionReverse(MenuSprite *, int),
     SetWidgetListEnabled(ShopScene *, SceneList *, int, MemberCallbackRecord);
 }
 
@@ -101,6 +101,6 @@ extern "C" void SetMenuActionButtons(ShopScene *scene, int active, int set, Memb
   for (int i = 0; i < 2; i++) {
     MenuSprite *button = &scene->actionButtons[i];
     SetControlVisibility(button, 1);
-    SetAnimationActive(button, active);
+    SetMotionReverse(button, active);
   }
 }

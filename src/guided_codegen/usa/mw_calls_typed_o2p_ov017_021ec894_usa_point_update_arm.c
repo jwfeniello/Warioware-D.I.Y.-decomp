@@ -3,8 +3,8 @@
 #define ReturnToFramePickerAnimations ov017_021ec894_usa_point_update
 #define MoveWidgetToAbsolutePositionAlt target_0200f084_a5
 #define SetControlVisibility target_0200ea20_a2
-#define SetAnimationActive target_0200ee2c_a2
-#define RestartControlAnimation target_0200f274_a2
+#define SetMotionReverse target_0200ee2c_a2
+#define StartMotionDelay target_0200f274_a2
 #define ActivateButtonAndPlaySound target_02037bd4_a5
 /* NAMES END */
 typedef int s32;
@@ -18,9 +18,9 @@ typedef unsigned char u8;
 
 extern GraphicsCallback target_02202600[]; /* the callback table */
 extern void SetControlVisibility(GraphicsWidget *, s32);
-extern void SetAnimationActive(void *, s32);
+extern void SetMotionReverse(void *, s32);
 extern void MoveWidgetToAbsolutePositionAlt(GraphicsWidgetList *, s16, s32, u16, u8);
-extern void RestartControlAnimation(void *, u16);
+extern void StartMotionDelay(void *, u16);
 extern void ActivateButtonAndPlaySound(GraphicsEditor *, GraphicsWidget *, u8, s32, s32);
 
 /* Press handler of picker button [34] while a frame is picked: goes back
@@ -31,12 +31,12 @@ extern void ActivateButtonAndPlaySound(GraphicsEditor *, GraphicsWidget *, u8, s
 void ReturnToFramePickerAnimations(GraphicsEditor *editor, GraphicsWidget *button)
 {
   ActivateButtonAndPlaySound(editor, button, 1, 1, 0);
-  SetAnimationActive(editor->controlC84, 0);
+  SetMotionReverse(editor->controlC84, 0);
   editor->controlFlags |= GRAPHICS_SCENE_BUSY;
   MoveWidgetToAbsolutePositionAlt(&editor->pickerAnimationPanel, 0, 0, 8, 4);
   MoveWidgetToAbsolutePositionAlt(&editor->pickerFramePanel, -22, -192, 8, 4);
   SetControlVisibility(&editor->pickerWidgets[PICKER_CURSOR], 0);
-  RestartControlAnimation(&editor->vtable38, 8);
+  StartMotionDelay(&editor->vtable38, 8);
   {
       GraphicsCallback callback = target_02202600[CALLBACK_OPEN_GRID_PANEL];
       callback.thisAdjust -= 0x70;

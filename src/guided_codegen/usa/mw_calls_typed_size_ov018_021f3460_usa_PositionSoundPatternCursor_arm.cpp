@@ -2,8 +2,8 @@
 #define PositionSoundPatternCursor ov018_021f3460_usa_PositionSoundPatternCursor
 #define GetArrangementBarY target_021f44b0
 #define gArrangementLayoutX target_0220b5de
-#define UpdateAnimationTimer target_0200d814
-#define SetWidgetPosition target_0200e560
+#define ClearMotion target_0200d814
+#define SetMotionOffset target_0200e560
 #define gArrangementHighlightedSlot target_021a2bf4
 #define gArrangementSelectedSlot target_021a2bfc
 #define IsArrangementHighlighting target_021f7928
@@ -18,7 +18,7 @@ extern int gArrangementHighlightedSlot;     /* highlighted slot in ARRANGE_HIGHL
 extern int gArrangementSelectedSlot;     /* selected slot */
 int IsArrangementHighlighting(ArrangementScene *);
 short GetArrangementBarY(ArrangementScene *, int);
-void UpdateAnimationTimer(u8 *), SetWidgetPosition(MusicWidget *, short, short),
+void ClearMotion(u8 *), SetMotionOffset(MusicWidget *, short, short),
     MoveWidgetToAbsolutePositionAlt(MusicWidget *, short, short, int, int);
 }
 
@@ -39,14 +39,14 @@ extern "C" void PositionSoundPatternCursor(ArrangementScene *scene, int immediat
     y = GetArrangementBarY(scene, index);
   }
   if (immediate) {
-    UpdateAnimationTimer(scene->widgets[ARRANGE_SLOT_CURSOR].motion);
+    ClearMotion(scene->widgets[ARRANGE_SLOT_CURSOR].motion);
     scene->widgets[ARRANGE_SLOT_CURSOR].x = x;
     scene->widgets[ARRANGE_SLOT_CURSOR].y = y;
-    SetWidgetPosition(&scene->widgets[ARRANGE_SLOT_CURSOR], 0, 0);
-    UpdateAnimationTimer(scene->widgets[ARRANGE_DROP_MARKER].motion);
+    SetMotionOffset(&scene->widgets[ARRANGE_SLOT_CURSOR], 0, 0);
+    ClearMotion(scene->widgets[ARRANGE_DROP_MARKER].motion);
     scene->widgets[ARRANGE_DROP_MARKER].x = x + 10;
     scene->widgets[ARRANGE_DROP_MARKER].y = y;
-    SetWidgetPosition(&scene->widgets[ARRANGE_DROP_MARKER], 0, 0);
+    SetMotionOffset(&scene->widgets[ARRANGE_DROP_MARKER], 0, 0);
   } else
     MoveWidgetToAbsolutePositionAlt(&scene->widgets[ARRANGE_SLOT_CURSOR], x, y, 8, 4);
 }

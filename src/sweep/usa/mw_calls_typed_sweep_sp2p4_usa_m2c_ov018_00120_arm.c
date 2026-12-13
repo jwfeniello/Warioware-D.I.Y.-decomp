@@ -14,7 +14,7 @@
 #define FillCanvas target_01ff8398
 #define PlaySoundEffect target_02005ba4
 #define StopSoundHandle_02005be0 target_02005be0
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define SetEntryAnimation target_02011960
 #define GetSpriteTileOffsetForEngine target_020168f8
 #define SetPromptTextImmediate target_02039814
@@ -37,7 +37,7 @@ PlaySoundEffect();
 StopSoundHandle_02005be0();
 SetSpriteAnimationIndex();
 SetControlVisibility();
-SetAnimationActive();
+SetMotionReverse();
 SetEntryAnimation();
 GetSpriteTileOffsetForEngine();
 SetPromptTextImmediate();
@@ -149,5 +149,5 @@ void SetSoundEditorFlagAndControlVisibility(NoteEditor *editor, s8 flag) {
     } else {
         active = 0;
     }
-    SetAnimationActive(&editor->widgets314C[1], active);
+    SetMotionReverse(&editor->widgets314C[1], active);
 }

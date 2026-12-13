@@ -3,7 +3,7 @@
 #define gSaveManager target_021a2d24
 #define gSaveManagerHigh target_021cad24
 #define GetLessonProgress target_0202a4b4
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define CommitSaveWithWorkerSync target_0202c25c
 #define ShowCompanyRoomMessage target_021e4cbc
 /* NAMES END */
@@ -27,7 +27,7 @@ typedef void (Parent::*Callback)();
 extern "C" {
 extern Action gCompanyCallbacks[];
 extern u8 gCompanyRoom, gSaveManager[], gSaveManagerHigh[];
-void ShowControlWithParams(SceneFade *, int, int, int, int), CommitSaveWithWorkerSync(u8 *),
+void StartDisplayFade(SceneFade *, int, int, int, int), CommitSaveWithWorkerSync(u8 *),
     ShowCompanyRoomMessage(CompanyScene *, int);
 int GetLessonProgress(u8 *, int, int);
 }
@@ -49,7 +49,7 @@ extern "C" void OnNoticeClosed(CompanyScene *s, MenuMask *window) {
   s->base.control.flags &= ~SCENE_CONTROL_LOCKED;
   if (window->id == NOTICE_GAMES_MAKER) {
     s->fade.engines = BRAND_FADE_C8;
-    ShowControlWithParams(&s->fade, SCENE_FADE_OUT, COMPANY_FADE_FRAMES, BRAND_FADE_FRAMES, 1);
+    StartDisplayFade(&s->fade, SCENE_FADE_OUT, COMPANY_FADE_FRAMES, BRAND_FADE_FRAMES, 1);
     FADE_DONE(s) = CALLBACK(COMPANY_CALLBACK_OPEN_BRAND_KEYBOARD);
     return;
   }

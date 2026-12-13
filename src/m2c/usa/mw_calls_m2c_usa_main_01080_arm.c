@@ -16,11 +16,11 @@
 #define ClearPendingOperationFlag main_020256e0_usa_m2c
 #define ClearPendingOperationFlag_02025678 main_02025678_usa_m2c
 #define ClearFlagFeaAndCheckFee main_0202584c_usa_m2c
-#define MemClearWrapper target_02020b8c
+#define TransferAssertFailed target_02020b8c
 #define StartLocalConnectionStage target_02024800
-#define RefreshLocalEntry target_02024900
+#define RefreshOwnFriendData target_02024900
 #define GetNetworkStatusFlags target_020249b4
-#define IsTransferReadyToSend target_02025148
+#define CanStartNdRequest target_02025148
 #define ResetConnectionEntryState target_02024770
 /* NAMES END */
 typedef unsigned int u32;
@@ -30,14 +30,14 @@ typedef signed char s8;
 typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
- MemClearWrapper();
+ TransferAssertFailed();
  StartLocalConnectionStage();
  target_020248b0();
- RefreshLocalEntry();
+ RefreshOwnFriendData();
  target_02218fcc();
  target_022455bc();
 extern s32 GetNetworkStatusFlags();
-extern s32 IsTransferReadyToSend();
+extern s32 CanStartNdRequest();
 s32 ResetConnectionEntryState();
 s32 target_0202511c();
 s32 target_0202584c();
@@ -46,10 +46,10 @@ s32 target_02216c60();
 
 void StartConnectionStage(void *arg0) {
     if (M2C_FIELD(arg0, u8 *, 0) == 0) {
-        MemClearWrapper(0x176A);
+        TransferAssertFailed(0x176A);
     }
     if (M2C_FIELD(arg0, s32 *, 0x78) == 0) {
-        MemClearWrapper(0x176B);
+        TransferAssertFailed(0x176B);
     }
     target_022455bc(M2C_FIELD(arg0, s32 *, 0x78));
     M2C_FIELD(arg0, s8 *, 2) = 1;
@@ -65,12 +65,12 @@ void UpdateLocalEntryState(void *arg0) {
     } else if ((M2C_FIELD(arg0, u8 *, 2) != 0) || !(temp_r0 & 0x8000)) {
         target_020248b0(arg0);
     }
-    RefreshLocalEntry(arg0);
+    RefreshOwnFriendData(arg0);
 }
 
 s32 IsWorkerEntryFlagSet(void *arg0, u32 arg1) {
     if ((M2C_FIELD(arg0, s32 *, 0x7C) == 0) || (arg1 >= (u32) M2C_FIELD(arg0, u32 *, 0x8C))) {
-        MemClearWrapper(0x186D);
+        TransferAssertFailed(0x186D);
     }
     if (GetNetworkStatusFlags((arg1 * 0xC) + M2C_FIELD(arg0, s32 *, 0x7C)) & 1) {
         return 1;
@@ -80,7 +80,7 @@ s32 IsWorkerEntryFlagSet(void *arg0, u32 arg1) {
 
 void ResetWorkerEntry(u8 *arg0, u32 arg1) {
     if ((M2C_FIELD(arg0, s32 *, 0x7C) == 0) || (arg1 >= (u32) M2C_FIELD(arg0, u32 *, 0x8C))) {
-        MemClearWrapper(0x1917);
+        TransferAssertFailed(0x1917);
     }
     target_02218fcc((arg1 * 0xC) + M2C_FIELD(arg0, s32 *, 0x7C));
     M2C_FIELD(arg0, s8 *, 2) = 1;
@@ -128,7 +128,7 @@ s32 IsWorkerResultReady(void *arg0) {
 }
 
 void CheckConnectionOrSetError(void *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    if (IsTransferReadyToSend() == 0) {
+    if (CanStartNdRequest() == 0) {
         M2C_FIELD(arg0, s8 *, 0xFC7) = 1;
         return;
     }
@@ -139,10 +139,10 @@ void CheckConnectionOrSetError(void *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK a
 
 void BeginPendingOperation(void *arg0) {
     if (M2C_FIELD(arg0, u8 *, 0xFDD) != 0) {
-        MemClearWrapper(0x1B97);
+        TransferAssertFailed(0x1B97);
     }
     if (M2C_FIELD(arg0, u8 *, 0xFC7) != 0) {
-        MemClearWrapper(0x1B98);
+        TransferAssertFailed(0x1B98);
     }
     M2C_FIELD(arg0, u8 *, 0xFDD) = 1U;
     M2C_FIELD(arg0, s8 *, 0xFDE) = 0;
@@ -160,7 +160,7 @@ s32 ClearFlagFc1AndCheckFc5(void *arg0) {
 
 void SetOperationBusyFlag(void *arg0) {
     if (M2C_FIELD(arg0, u8 *, 0xFE8) != 0) {
-        MemClearWrapper(0x1BB0);
+        TransferAssertFailed(0x1BB0);
     }
     M2C_FIELD(arg0, u8 *, 0xFE8) = 1U;
     M2C_FIELD(arg0, s8 *, 0xFE9) = 0;
@@ -175,14 +175,14 @@ void SetFlagFEAGuarded(void *arg0, s8 arg1) {
 
 void ClearPendingOperationFlag(void *arg0) {
     if (M2C_FIELD(arg0, u8 *, 0xFE8) == 0) {
-        MemClearWrapper(0x1BBB);
+        TransferAssertFailed(0x1BBB);
     }
     M2C_FIELD(arg0, u8 *, 0xFE8) = 0U;
 }
 
 void ClearPendingOperationFlag_02025678(void *arg0) {
     if (M2C_FIELD(arg0, u8 *, 0xFDD) == 0) {
-        MemClearWrapper(0x1BA5);
+        TransferAssertFailed(0x1BA5);
     }
     M2C_FIELD(arg0, u8 *, 0xFDD) = 0U;
     M2C_FIELD(arg0, s8 *, 0xFC7) = 1;

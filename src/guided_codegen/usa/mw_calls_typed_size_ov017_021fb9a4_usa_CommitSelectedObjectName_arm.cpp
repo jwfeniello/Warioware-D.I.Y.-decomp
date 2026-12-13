@@ -3,12 +3,12 @@
 #define gNoCallback target_020bfc00
 #define gGraphicsSelectorObject target_021a2ba4
 #define GetKeyboardResult target_0203b55c
-#define SetAnimationCallback target_0200ee5c
+#define PlayMotionWithCallback target_0200ee5c
 #define gSaveWriteRecord target_021cb850
 #define gMessageBank target_021a2760
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 #define ResetKeyboardResult target_0203b330
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define PlaySoundEffect target_02005ba4
 #define ShowPromptSingleA target_02038514
 #define SizePromptToText target_020388fc
@@ -26,9 +26,9 @@ extern int gGraphicsSelectorObject; /* object of the animation selector */
 extern u8 gMessageBank[];
 /* The object screen's callback table and the empty callback. */
 extern MemberCallbackRecord target_02205524[], gNoCallback;
-void GetKeyboardResult(GraphicsTextEditor *, u8 *, int), RestartControlAnimation(void *, int),
-    ResetKeyboardResult(GraphicsTextEditor *), SetAnimationActive(GraphicsWidget *, int),
-    SetAnimationCallback(void *, int, MemberCallbackRecord), PlaySoundEffect(GraphicsSound *, int),
+void GetKeyboardResult(GraphicsTextEditor *, u8 *, int), StartMotionDelay(void *, int),
+    ResetKeyboardResult(GraphicsTextEditor *), SetMotionReverse(GraphicsWidget *, int),
+    PlayMotionWithCallback(void *, int, MemberCallbackRecord), PlaySoundEffect(GraphicsSound *, int),
     ShowPromptSingleA(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord),
     SizePromptToText(GraphicsObjectMenu *, GraphicsImageC *, u8 *, int, int, int, int, int);
 int IsObjectAnimationNameTaken(u8 *, u8 *, int, int);
@@ -55,13 +55,13 @@ extern "C" void CommitAnimationName(GraphicsObjectMenu *menu) {
     GetKeyboardResult(
         &menu->nameEditor,
         GetObjectArtName((*game), gGraphicsSelectorObject, menu->animation), 0);
-    RestartControlAnimation(&menu->nameEditor, 8);
+    StartMotionDelay(&menu->nameEditor, 8);
     MemberCallbackRecord cb = target_02205524[CALLBACK_CLOSE_NAME_EDITOR];
     cb.encodedThisAdjustment -= 112;
     *(MemberCallbackRecord *)&menu->nameEditor.callback = cb;
-    SetAnimationActive(&menu->nameEditor.buttons[1], 0);
-    SetAnimationCallback(&menu->framePanel, 0, gNoCallback);
-    SetAnimationCallback(menu->controlC84, 0, gNoCallback);
+    SetMotionReverse(&menu->nameEditor.buttons[1], 0);
+    PlayMotionWithCallback(&menu->framePanel, 0, gNoCallback);
+    PlayMotionWithCallback(menu->controlC84, 0, gNoCallback);
     PlaySoundEffect(&menu->soundEffects, SOUND_NAME_SAVED);
   } else {
     SizePromptToText(menu, &menu->tilemaps[2], GetMessageString(gMessageBank, PROMPT_NAME_TAKEN),

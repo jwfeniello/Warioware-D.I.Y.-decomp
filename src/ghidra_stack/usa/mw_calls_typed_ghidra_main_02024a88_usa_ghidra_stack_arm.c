@@ -1,35 +1,34 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SendPacketAndRecordResult main_02024a88_usa_ghidra_stack
-#define NetworkSendPacket target_02024a1c
-#define MemClearWrapper target_02020b8c
+#define MakeFriendFromKey main_02024a88_usa_ghidra_stack
+#define IsFriendKeyValid target_02024a1c
+#define TransferAssertFailed target_02020b8c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
+#include "wwdiy/transfer_worker.h"
 
-typedef int bool;
-typedef unsigned char undefined;
-typedef unsigned int undefined4;
-extern s32 NetworkSendPacket();
-extern s32 target_022456c8();
-extern void MemClearWrapper();
+extern int IsFriendKeyValid();
+extern int target_022456c8();      /* probably DWC_CreateFriendKeyToken(friend, u64 key) */
+extern void TransferAssertFailed();
 
-int SendPacketAndRecordResult(undefined *arg0,undefined *arg1,undefined *arg2)
+typedef struct FriendKey {
+  unsigned int low;
+  unsigned int high;
+} FriendKey;
 
+/* Makes the friend record of a friend key: 0 when there is no record or
+ * key or the key is not valid (IsFriendKeyValid), else fills `out` with
+ * the key's token and returns 1. */
+int MakeFriendFromKey(TransferWorker *worker, TransferFriend *out, FriendKey *key)
 {
-  int iVar1;
-  
-  if (*arg0 == '\0') {
-    MemClearWrapper(0x1804);
+  if (worker->initialized == 0) {
+    TransferAssertFailed(0x1804);
   }
-  if (arg2 == (undefined *)0x0 || arg1 == (undefined *)0x0) {
+  if (key == 0 || out == 0) {
     return 0;
   }
-  iVar1 = NetworkSendPacket(arg0,arg2);
-  if (iVar1 == 0) {
+  if (IsFriendKeyValid(worker, key) == 0) {
     return 0;
   }
-  target_022456c8(arg1,*(undefined4 *)arg2,*(undefined4 *)(arg2 + 4));
+  target_022456c8(out, key->low, key->high);
   return 1;
 }
-

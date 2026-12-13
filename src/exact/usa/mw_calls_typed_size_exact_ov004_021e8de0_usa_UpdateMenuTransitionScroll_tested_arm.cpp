@@ -1,12 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateDetailsPanel ov004_021e8de0_usa_UpdateMenuTransitionScroll
-#define StartWidgetMotionDefault target_0200d75c
+#define PushShownMotionKeyframe target_0200d75c
 #define GetAbsoluteX target_0200eed4
 #define gScreens target_020c94f4
 #define SetControlPositionAndRefresh target_0200ef44
 #define ShowJobDetails target_021e4a68
 #define ShowLessonDetails target_021e54b8
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define GetAbsoluteY target_0200eeec
 #define GetCompanyListSelection target_021ea560
 /* NAMES END */
@@ -15,8 +15,8 @@ typedef unsigned char u8;
 extern "C" {
 extern u8 gCompanyRoom, gCompanyLesson;
 void SetControlPositionAndRefresh(MenuWidget *, short, short), ShowJobDetails(CompanyScene *, int),
-    ShowLessonDetails(CompanyScene *, int), UpdateAnimationTimer(u8 *),
-    StartWidgetMotionDefault(u8 *, int, int, int, int, int);
+    ShowLessonDetails(CompanyScene *, int), ClearMotion(u8 *),
+    PushShownMotionKeyframe(u8 *, int, int, int, int, int);
 short GetAbsoluteX(MenuWidget *), GetAbsoluteY(MenuWidget *);
 short GetCompanyListSelection(CompanyScene *, int);
 }
@@ -62,9 +62,9 @@ extern "C" void UpdateDetailsPanel(CompanyScene *s, MenuWidget *panel) {
       break;
     }
     s->detailPending = 0;
-    UpdateAnimationTimer(s->widgets[DETAILS].motion);
-    StartWidgetMotionDefault(s->widgets[DETAILS].motion, 0, -1, 0, 0, 4);
-    StartWidgetMotionDefault(s->widgets[DETAILS].motion, 12, -1, -256, 0, 0);
+    ClearMotion(s->widgets[DETAILS].motion);
+    PushShownMotionKeyframe(s->widgets[DETAILS].motion, 0, -1, 0, 0, 4);
+    PushShownMotionKeyframe(s->widgets[DETAILS].motion, 12, -1, -256, 0, 0);
     break;
   }
   screens[SUB_BG1_SCROLL_X] = -GetAbsoluteX(panel);

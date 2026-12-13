@@ -4,7 +4,7 @@
 #define ReleaseImageBuffer target_01ff8364
 #define gMessageBank target_021a2760
 #define FreeHeapLocked target_0200274c
-#define FreeResourceSlot target_0200c390
+#define FreeMessageBank target_0200c390
 #define DestroySceneWidgetResources target_02035ad4
 #define ReleaseKeyboardSprites target_0203b2e8
 /* NAMES END */
@@ -29,7 +29,7 @@ extern "C" {
 extern u8 gMessageBank[];
 void DestroySceneWidgetResources(MakerMatic *), ReleaseImageBuffer(CanvasSurface *),
     ReleaseTileBuffer(BgLayer *), FreeHeapLocked(void *), ReleaseKeyboardSprites(Keyboard *),
-    FreeResourceSlot(u8 *, int);
+    FreeMessageBank(u8 *, int);
 }
 
 /* Frees what InitNameEntryScene loaded: the base's resources, the images,
@@ -60,6 +60,6 @@ extern "C" void ReleaseSceneResources_021dfc30(MakerMatic *scene) {
   ReleaseKeyboardSprites(&scene->keyboard);
   for (int i = 0; i < MAKERMATIC_COMIC_PANELS; i++)
     ReleaseImageBuffer(&scene->comicPanels[i]);
-  FreeResourceSlot(gMessageBank, MAKERMATIC_MESSAGE_BANK);
-  FreeResourceSlot(gMessageBank, MAKERMATIC_HELP_BANK);
+  FreeMessageBank(gMessageBank, MAKERMATIC_MESSAGE_BANK);
+  FreeMessageBank(gMessageBank, MAKERMATIC_HELP_BANK);
 }

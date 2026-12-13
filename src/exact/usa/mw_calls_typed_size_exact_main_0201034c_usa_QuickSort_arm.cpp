@@ -1,36 +1,47 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define QuickSort main_0201034c_usa_QuickSort
 #define SwapWords_02010af4 target_02010af4
-#define IteratorAdd target_02010c90
 #define QuickSortRef target_0201071c
 #define SelectionSort target_02010be0
+#define IteratorAdd target_02010c90
 #define IteratorSubtract target_02010ca0
 #define SortThreeWidgets target_02010b08
 /* NAMES END */
 typedef unsigned int u32;
 
-// Random-pivot introsort step over 32-bit elements (MSL-style __sort).
+/* The element comparison: nonzero when a sorts before b. */
 typedef int (*Compare)(u32, u32);
 
-struct Iter {
+/* A vector iterator over 32-bit elements (container children). */
+struct SortIterator {
   u32 *p;
 };
 
+/* gQuickSortPivotOffset (data_020c0504, starts at -4): moves the two
+ * sample positions by -4..4 on each call so equal-looking inputs do not
+ * always pick the same pivots. */
+#define gQuickSortPivotOffset target_020c0504
+
 extern "C" {
-extern int target_020c0504;
-void SelectionSort(Iter, Iter, Compare *);
-void IteratorAdd(Iter *, const Iter *, int);
-void IteratorSubtract(Iter *, const Iter *, int);
-void SortThreeWidgets(Iter, Iter, Iter, Compare *);
+extern int gQuickSortPivotOffset;
+void SelectionSort(SortIterator, SortIterator, Compare *);
+void IteratorAdd(SortIterator *, const SortIterator *, int);
+void IteratorSubtract(SortIterator *, const SortIterator *, int);
+void SortThreeWidgets(SortIterator, SortIterator, SortIterator, Compare *);
 void SwapWords_02010af4(u32 *, u32 *);
-void QuickSortRef(Iter, Iter, Compare *);
+void QuickSortRef(SortIterator, SortIterator, Compare *);
 }
 
+/* `a.p < b.p` written inline compiles differently at its one use. */
 #pragma always_inline on
-static inline bool LessR(const Iter &a, const Iter &b) { return a.p < b.p; }
+static inline bool LessR(const SortIterator &a, const SortIterator &b) { return a.p < b.p; }
 
-extern "C" void QuickSort(Iter first, Iter last,
-                                            Compare comp) {
+/* The MSL std::sort step for 32-bit elements, used to sort a container's
+ * children by order (UpdateChildren, FindHitChildWidget): ranges of up to
+ * 20 elements go to SelectionSort; longer ones are partitioned around the
+ * median of three samples (at about 1/4, 3/4 and the end), the smaller
+ * part sorted by recursion (QuickSortRef) and the larger one by the loop. */
+extern "C" void QuickSort(SortIterator first, SortIterator last, Compare comp) {
   for (;;) {
     int n = last.p - first.p;
     if (n <= 1)
@@ -39,15 +50,15 @@ extern "C" void QuickSort(Iter first, Iter last,
       SelectionSort(first, last, &comp);
       return;
     }
-    Iter i;
-    Iter j;
-    Iter piv;
-    IteratorAdd(&i, &first, target_020c0504 % 5 + n / 4);
-    if (++target_020c0504 >= 5)
-      target_020c0504 = -4;
-    IteratorAdd(&j, &first, target_020c0504 % 5 + n * 3 / 4);
-    if (++target_020c0504 >= 5)
-      target_020c0504 = -4;
+    SortIterator i;
+    SortIterator j;
+    SortIterator piv;
+    IteratorAdd(&i, &first, gQuickSortPivotOffset % 5 + n / 4);
+    if (++gQuickSortPivotOffset >= 5)
+      gQuickSortPivotOffset = -4;
+    IteratorAdd(&j, &first, gQuickSortPivotOffset % 5 + n * 3 / 4);
+    if (++gQuickSortPivotOffset >= 5)
+      gQuickSortPivotOffset = -4;
     IteratorSubtract(&piv, &last, 1);
     SortThreeWidgets(i, j, piv, &comp);
     i = first;

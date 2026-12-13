@@ -1,11 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitComicPlayerDisplay ov028_021de9d8_usa_Function
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define LoadBgPaletteSlot target_020085c0
 #define gBgLayers target_021a0ad0
 #define gComicSteps target_021dfa68
-#define StartWidgetMotion target_0200d78c
-#define UpdateAnimationTimer target_0200d814
+#define PushMotionKeyframe target_0200d78c
+#define ClearMotion target_0200d814
 #define gScreens target_020c94f4
 #define LoadTwoResources target_0200136c
 #define LoadFile target_02001304
@@ -15,7 +15,7 @@
 #define AllocateTileBuffer target_02008d08
 #define LoadScreenTilemap target_02009380
 #define LoadTileResourceAt target_02008fac
-#define StartWidgetMotionDefault target_0200d75c
+#define PushShownMotionKeyframe target_0200d75c
 #define AttachSpriteWidgetToVector target_020114b0
 #define SetSpriteAnimParams target_020118bc
 #define gPalettes target_021a0a6c
@@ -24,7 +24,7 @@
 #define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
 #define LoadSceneResourceDefault target_02007a58
-#define LoadSceneCharResource target_0200aff0
+#define LoadObjCharFile target_0200aff0
 #define InitCanvasSurface target_01ff82f0
 #define ResetBackgroundLayers target_02009b20
 #define ReloadBackgroundPalettes target_02009b8c
@@ -33,7 +33,7 @@
 #define DestructTilemap target_02008c44
 #define LoadAndRegisterPaletteFile target_0200b288
 #define LoadAndRegisterTextureFile target_0200b360
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define SeekControlAnimationToEnd target_0200e360
 #define DrawComicTitlePage target_021df664
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -49,6 +49,7 @@
 #define PlaySoundIfEnabled target_02005b84
 #define gSaveManagerHigh target_021cad24
 #define gRandom target_01ffe200
+#define gSound target_020ca010
 #define gComicStartJingles target_021df94c
 /* NAMES END */
 typedef unsigned int u32;
@@ -69,7 +70,7 @@ void ApplyDisplaySettings(void *);
 void LoadBackgroundDefault(void *, s32, void *, s32);
 void LoadSceneResourceDefault(void *, void *, s32);
 void LoadCharacterGraphicsFile(s32, void *, s32, s32);
-void LoadSceneCharResource(s32, void *, s32, s32);
+void LoadObjCharFile(s32, void *, s32, s32);
 void InitCanvasSurface(void *, s32, s32);
 void ResetBackgroundLayers(void *);
 void AllocateTileBuffer(void *, s32);
@@ -82,11 +83,11 @@ void DestructTilemap(void *);
 s32 LoadAndRegisterPaletteFile(void *, void *, s32);
 s32 LoadAndRegisterTextureFile(void *, void *, s32);
 void LoadBgPaletteSlot(s32, s32);
-void AttachChildToVector_02010eb0(void *, void *);
-void UpdateAnimationTimer(void *);
-void StartWidgetMotionDefault(void *, s32, s32, s32, s32, s32);
-void StartWidgetMotion(void *, s32, s32, s32, s32, s32, s32);
-void SetAnimationActive(void *, s32);
+void AddDisplayChild(void *, void *);
+void ClearMotion(void *);
+void PushShownMotionKeyframe(void *, s32, s32, s32, s32, s32);
+void PushMotionKeyframe(void *, s32, s32, s32, s32, s32, s32);
+void SetMotionReverse(void *, s32);
 void SeekControlAnimationToEnd(void *);
 void DrawComicTitlePage(u8 *);
 void AttachSpriteWidgetToVector(void *, void *, void *, s32, void *, s32, s32, s32);
@@ -129,7 +130,7 @@ extern u8 target_021dfb20[];
 extern u8 target_021dfae0[];
 extern u8 target_021df95c[];
 extern u8 gRandom[];
-extern u8 target_020ca010[];
+extern u8 gSound[];
 extern u16 gComicStartJingles[];
 }
 
@@ -179,7 +180,7 @@ extern "C" void InitComicPlayerDisplay(u8 *p)
     LoadSceneResourceDefault(p + 0x2514, target_021dfef4, 0);
     LoadCharacterGraphicsFile(0x34, target_021dff08, 0, 1);
     LoadCharacterGraphicsFile(0x36, target_021dff18, 0, 1);
-    LoadSceneCharResource(0x30, target_021dff2c, 0, 1);
+    LoadObjCharFile(0x30, target_021dff2c, 0, 1);
     InitCanvasSurface(p + 0x24d8, 0x18, 0x10);
     H(0x24ec) = 0;
     ResetBackgroundLayers(gBgLayers);
@@ -214,12 +215,12 @@ extern "C" void InitComicPlayerDisplay(u8 *p)
     LoadBgPaletteSlot(0x27, 0);
 
     *(void **)(p + 0x2f20) = BASE38;
-    AttachChildToVector_02010eb0(p + 0x2ec8, p + 0x2fa0);
-    AttachChildToVector_02010eb0(p + 0x2ec8, p + 0x307c);
-    UpdateAnimationTimer(p + 0x2eec);
-    StartWidgetMotionDefault(p + 0x2eec, 0, -1, 0, 0, 1);
-    StartWidgetMotionDefault(p + 0x2eec, 0xc, -1, 0, 0xc0, 0);
-    SetAnimationActive(p + 0x2ec8, 0);
+    AddDisplayChild(p + 0x2ec8, p + 0x2fa0);
+    AddDisplayChild(p + 0x2ec8, p + 0x307c);
+    ClearMotion(p + 0x2eec);
+    PushShownMotionKeyframe(p + 0x2eec, 0, -1, 0, 0, 1);
+    PushShownMotionKeyframe(p + 0x2eec, 0xc, -1, 0, 0xc0, 0);
+    SetMotionReverse(p + 0x2ec8, 0);
     SeekControlAnimationToEnd(p + 0x2ec8);
 
     W(0x2f24) = gComicSteps[0x18 / 4];
@@ -233,10 +234,10 @@ extern "C" void InitComicPlayerDisplay(u8 *p)
     AttachSpriteWidgetToVector(p + 0x2520, p + 0x25f8, target_021df99c, 1, BASE38, W(0x24d0), W(0x24d4), 0);
     *(void **)(p + 0x2578) = BASE38;
     q = p + 0x2520;
-    UpdateAnimationTimer(q + 0x24);
-    StartWidgetMotion(q + 0x24, 0, -1, 0, 0, 0, 0);
-    StartWidgetMotion(q + 0x24, 8, -1, 0, 0, 0, 1);
-    AttachChildToVector_02010eb0(p + 0x2ec8, p + 0x2520);
+    ClearMotion(q + 0x24);
+    PushMotionKeyframe(q + 0x24, 0, -1, 0, 0, 0, 0);
+    PushMotionKeyframe(q + 0x24, 8, -1, 0, 0, 0, 1);
+    AddDisplayChild(p + 0x2ec8, p + 0x2520);
     SetSpriteAnimParams(p + 0x2d58, W(0x24d0), W(0x24d4), 0);
     H(0x2ec4) = 0x28;
     SetSpriteAnimationIndex(p + 0x2e20, 0x11);
@@ -255,24 +256,24 @@ extern "C" void InitComicPlayerDisplay(u8 *p)
 
     W(0x2b7c) = gComicSteps[0x30 / 4];
     W(0x2b80) = gComicSteps[0x34 / 4] - 0x70;
-    UpdateAnimationTimer(p + 0x2b44);
-    StartWidgetMotion(p + 0x2b44, 0, -1, 0, 0, 0, 0);
-    StartWidgetMotion(p + 0x2b44, 8, -1, 0, 0, 0, 1);
+    ClearMotion(p + 0x2b44);
+    PushMotionKeyframe(p + 0x2b44, 0, -1, 0, 0, 0, 0);
+    PushMotionKeyframe(p + 0x2b44, 8, -1, 0, 0, 0, 1);
     SetSpriteAnimParams(p + 0x2be8, W(0x24d0), W(0x24d4), 0);
     VCALL(p + 0x2be8, target_021df95c, BASE38);
 
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x2ec8);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x2b20);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x2768);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x2be8);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x2d58);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x3158);
+    AddDisplayChild(p + 0x38, p + 0x2ec8);
+    AddDisplayChild(p + 0x38, p + 0x2b20);
+    AddDisplayChild(p + 0x38, p + 0x2768);
+    AddDisplayChild(p + 0x38, p + 0x2be8);
+    AddDisplayChild(p + 0x38, p + 0x2d58);
+    AddDisplayChild(p + 0x38, p + 0x3158);
 
     *(void **)(p + 0x31b0) = BASE38;
     p[0x3179] = (p[0x3179] & ~1) | 1;
     DrawComicPanel(p);
     W(0x3260) = NextMicrogameRandomValue(gRandom) & 3;
-    CheckFileExistsWhenIdle(target_020ca010, 0x3c);
+    CheckFileExistsWhenIdle(gSound, 0x3c);
     if (IsSceneEnabled() != 0)
         PlaySoundIfEnabled(p + 0x3264, gComicStartJingles[W(0x3260)]);
 }

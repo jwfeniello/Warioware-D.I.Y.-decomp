@@ -22,24 +22,24 @@
 #define Transfer_Call02022360 main_020267d0_usa_m2c
 #define Transfer_Call02021ae8 main_02026584_usa_m2c
 #define RequestWorkerStop target_02021ac4
-#define AdvanceState target_02021ae8
+#define AnswerTransferEvent target_02021ae8
 #define CopyToWorkerBuffer target_02021dd0
 #define CopyTransferHeader target_02021df4
-#define CopySessionEntries target_02021e3c
+#define CopyFriendRecords target_02021e3c
 #define ReleaseWorkerEntry target_02021ea0
 #define IsNetworkEntryFlag1Set target_02021eec
 #define IsNetworkEntryFlag2Set target_02021f44
-#define IsNetworkEntryValid target_02021f9c
+#define IsFriendRecordValid target_02021f9c
 #define ProcessWorkerEntry target_02021ff4
-#define FindWorkerRecordIndex target_02022044
+#define FindFriendIndex target_02022044
 #define LookupAndFinalize target_020221b8
 #define SetUniqueEntryAndFinalize target_0202220c
 #define ProcessTransferStateUpdate target_02022258
-#define RequestStateChange_3149 target_02022294
+#define RequestOperationBEnabled target_02022294
 #define HasPendingNetworkFlags target_020222e8
-#define RequestStateChange_317C target_02022360
+#define RequestOperationCEnabled target_02022360
 #define HasPendingConnectionWork target_020223b4
-#define GetMappedState target_02023c64
+#define GetHeadEventGroup target_02023c64
 #define SetPendingRequest target_02026748
 /* NAMES END */
 typedef unsigned int u32;
@@ -48,24 +48,24 @@ typedef unsigned char u8;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
  RequestWorkerStop();
- AdvanceState();
+ AnswerTransferEvent();
  CopyToWorkerBuffer();
  CopyTransferHeader();
- CopySessionEntries();
+ CopyFriendRecords();
  ReleaseWorkerEntry();
  IsNetworkEntryFlag1Set();
  IsNetworkEntryFlag2Set();
- IsNetworkEntryValid();
+ IsFriendRecordValid();
  ProcessWorkerEntry();
- FindWorkerRecordIndex();
+ FindFriendIndex();
  LookupAndFinalize();
  SetUniqueEntryAndFinalize();
  ProcessTransferStateUpdate();
- RequestStateChange_3149();
+ RequestOperationBEnabled();
  HasPendingNetworkFlags();
- RequestStateChange_317C();
+ RequestOperationCEnabled();
  HasPendingConnectionWork();
- GetMappedState();
+ GetHeadEventGroup();
  SetPendingRequest();
 
 void Transfer_Call020221b8(s32 *arg0) {
@@ -85,7 +85,7 @@ void Transfer_Call02021ea0(s32 *arg0) {
 }
 
 void Transfer_Call02022044(s32 *arg0) {
-    FindWorkerRecordIndex(*arg0);
+    FindFriendIndex(*arg0);
 }
 
 void Transfer_Call02022258(s32 *arg0) {
@@ -104,11 +104,11 @@ void Transfer_Call020223b4(s32 *arg0) {
 }
 
 void Transfer_Call02021e3c(s32 *arg0) {
-    CopySessionEntries(*arg0);
+    CopyFriendRecords(*arg0);
 }
 
 void Transfer_Call02023c64(s32 *arg0) {
-    GetMappedState(*arg0);
+    GetHeadEventGroup(*arg0);
 }
 
 void Transfer_Call02021f44(s32 *arg0) {
@@ -128,7 +128,7 @@ void Transfer_Call02021ac4(s32 *arg0) {
 }
 
 void Transfer_Call02022294(s32 *arg0) {
-    RequestStateChange_3149(*arg0);
+    RequestOperationBEnabled(*arg0);
 }
 
 void Transfer_Call02021df4(s32 *arg0) {
@@ -140,7 +140,7 @@ void Transfer_Call02021dd0(s32 *arg0) {
 }
 
 void Transfer_Call02021f9c(s32 *arg0) {
-    IsNetworkEntryValid(*arg0);
+    IsFriendRecordValid(*arg0);
 }
 
 void Transfer_Call020222e8(s32 *arg0) {
@@ -148,10 +148,10 @@ void Transfer_Call020222e8(s32 *arg0) {
 }
 
 void Transfer_Call02022360(s32 *arg0) {
-    RequestStateChange_317C(*arg0);
+    RequestOperationCEnabled(*arg0);
 }
 
 void Transfer_Call02021ae8(s32 *arg0) {
-    AdvanceState(*arg0);
+    AnswerTransferEvent(*arg0);
 }
 

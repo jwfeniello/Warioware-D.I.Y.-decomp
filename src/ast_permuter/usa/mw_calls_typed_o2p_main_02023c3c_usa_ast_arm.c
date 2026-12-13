@@ -1,29 +1,26 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ClearWorkerSlots main_02023c3c_usa_ast
+#define ClearTransferEvents main_02023c3c_usa_ast
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/transfer_worker.h"
 
-typedef int bool;
-typedef unsigned char undefined;
-typedef unsigned int undefined4;
-
-void ClearWorkerSlots(undefined *arg0)
+/* Empties the event queue and resets the link state to 0. The loop keeps
+ * the matched shape (a do-while with the index scaled into a separate
+ * variable); a plain for loop compiles differently. */
+void ClearTransferEvents(TransferWorker *worker)
 {
-  unsigned int new_var;
-  int iVar1;
-  int iVar2;
-  iVar1 = 0;
+  unsigned int offset;
+  int i;
+  int next;
+  i = 0;
   do
   {
-    *((undefined4 *) ((arg0 + (iVar1 * 4)) + 0xf9c)) = 0;
-    new_var = iVar1 * 4;
-    iVar2 = iVar1 + 1;
-    *((undefined4 *) ((arg0 + new_var) + 0xfac)) = 0;
-    iVar1 = iVar2;
+    worker->eventKind[i] = 0;
+    offset = i * 4;
+    next = i + 1;
+    *(int *)((char *)worker->eventValue + offset) = 0;
+    i = next;
   }
-  while (iVar2 < 4);
-  *((undefined4 *) (arg0 + 0xf80)) = 0;
-  return;
+  while (next < TRANSFER_EVENT_SLOTS);
+  worker->linkState = 0;
 }
-

@@ -2,43 +2,40 @@
 #define BlitCanvasBrush main_0201308c_usa_BlitCanvasBrush
 #define SetCanvasPixel target_01ff89bc
 /* NAMES END */
-typedef unsigned char u8;
-struct Brush {
-  u8 *mask;
-  u8 *pixels;
-  unsigned short width, height;
-};
-struct Canvas {
-  char pad[24];
-  unsigned x, other, y, more;
-  Brush *brush;
-};
-extern "C" void SetCanvasPixel(Canvas *, int, int, int);
+#include "wwdiy/canvas.h"
 
-extern "C" void BlitCanvasBrush(Canvas *c, int x, int y) {
-  Brush *p = c->brush;
-  if (!p)
+extern "C" void SetCanvasPixel(CanvasBitmap *, int x, int y, int color);
+
+/* Draws the brush's pattern centred on (x, y) as an image: the pattern
+ * bytes are read one after the other for the pixels the mask allows (all
+ * of them without a mask), and 0 bytes are skipped. Unlike
+ * StampCanvasBrush the pattern does not repeat over the canvas; it is
+ * probably a pasted picture (a stamp or the lifted selection). Does
+ * nothing without a brush or pattern. */
+extern "C" void BlitCanvasBrush(CanvasBitmap *canvas, int x, int y) {
+  CanvasBrush *brush = canvas->brush;
+  if (!brush)
     return;
-  x -= (unsigned)p->width >> 1;
-  y -= (unsigned)p->height >> 1;
-  u8 *pixels = p->pixels;
+  x -= (unsigned)brush->width >> 1;
+  y -= (unsigned)brush->height >> 1;
+  const unsigned char *pixels = brush->pattern;
   if (!pixels)
     return;
-  if (!p->mask) {
-    for (int j = 0; j < c->brush->height; ++j)
-      for (int i = 0; i < c->brush->width; ++i) {
+  if (!brush->mask) {
+    for (int j = 0; j < canvas->brush->height; ++j)
+      for (int i = 0; i < canvas->brush->width; ++i) {
         int color = *pixels++;
         if (color)
-          SetCanvasPixel(c, x + i, y + j, color);
+          SetCanvasPixel(canvas, x + i, y + j, color);
       }
   } else {
-    for (int j = 0; j < c->brush->height; ++j)
-      for (int i = 0; i < c->brush->width; ++i) {
-        if (!(c->brush->mask + i)[j * c->brush->width])
+    for (int j = 0; j < canvas->brush->height; ++j)
+      for (int i = 0; i < canvas->brush->width; ++i) {
+        if (!(canvas->brush->mask + i)[j * canvas->brush->width])
           continue;
         int color = *pixels++;
         if (color)
-          SetCanvasPixel(c, x + i, y + j, color);
+          SetCanvasPixel(canvas, x + i, y + j, color);
       }
   }
 }

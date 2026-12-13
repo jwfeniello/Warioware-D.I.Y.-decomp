@@ -4,7 +4,7 @@
 #define DestructMusicArrangeSceneDeleting ov013_021dea8c_usa_m2c_consensus_sweep_sp2p4_byte
 #define DestroyArray target_020b6020
 #define DestructWidget_02012898 target_02012898
-#define DestructWidgetList_02012908 target_02012908
+#define DestructDisplayContainer target_02012908
 #define DestroySoundHandle target_02005b70
 #define DestructTilemap target_02008c44
 #define DestructMenuWidget target_0203aa6c
@@ -27,7 +27,7 @@ extern int target_021e3878;
 extern int target_021e3948;
 extern int target_021e38d8;
 extern int target_021e358c;
-void *DestructWidgetList_02012908(void *);
+void *DestructDisplayContainer(void *);
 void *DestructMenuWidget(void *);
 void *DestroySceneObject(void *);
 void *DestructTextPanel(void *);
@@ -58,23 +58,23 @@ void ReleaseSceneResources_021dffd4(void *);
     DestroyMemberAt20((home)->fade.motion);                                             \
     DestructWidget_0203a420(&(home)->savingWindow);                                     \
     DestroyArray((home)->patternSprites, RECORD_HOME_PATTERN_SPRITES, sizeof(RecordHomeSprite), DestructWidget_02012898); \
-    DestructWidgetList_02012908(&(home)->patternList);                                  \
+    DestructDisplayContainer(&(home)->patternList);                                  \
     DestroyArray((home)->timeDigits, RECORD_HOME_TIME_DIGITS, sizeof(RecordHomeSprite), DestructWidget_02012898); \
-    DestructWidgetList_02012908(&(home)->timeList);                                     \
+    DestructDisplayContainer(&(home)->timeList);                                     \
     DestroyArray((home)->topSprites, RECORD_HOME_TOP_SPRITES, sizeof(RecordHomeSprite), DestructWidget_02012898); \
-    DestructWidgetList_02012908(&(home)->topList);                                      \
+    DestructDisplayContainer(&(home)->topList);                                      \
     DestroyArray(&(home)->nameButton, 1, sizeof(RecordHomeSprite), DestructWidget_02012898); \
-    DestructWidgetList_02012908(&(home)->nameList);                                     \
+    DestructDisplayContainer(&(home)->nameList);                                     \
     DestroyArray((home)->editButtons, 2, sizeof(RecordHomeSprite), DestructWidget_02012898); \
-    DestructWidgetList_02012908(&(home)->editList);                                     \
+    DestructDisplayContainer(&(home)->editList);                                     \
     DestroyArray(&(home)->makeButton, 1, sizeof(RecordHomeSprite), DestructWidget_02012898); \
-    DestructWidgetList_02012908(&(home)->makeList);                                     \
+    DestructDisplayContainer(&(home)->makeList);                                     \
     DestroyArray((home)->titleSprites, 2, sizeof(RecordHomeSprite), DestructWidget_02012898); \
-    DestructWidgetList_02012908(&(home)->titleList);                                    \
+    DestructDisplayContainer(&(home)->titleList);                                    \
     DestroyArray((home)->bars, RECORD_HOME_BARS, sizeof(RecordHomeSprite), DestructWidget_02012898); \
-    DestructWidgetList_02012908(&(home)->barList);                                      \
+    DestructDisplayContainer(&(home)->barList);                                      \
     DestroyArray((home)->menuButtons, RECORD_HOME_MENU_BUTTONS, sizeof(RecordHomeSprite), DestructWidget_02012898); \
-    DestructWidgetList_02012908(&(home)->menuList);                                     \
+    DestructDisplayContainer(&(home)->menuList);                                     \
     DestroyArray((home)->pageTabs, RECORD_HOME_PAGES, sizeof(RecordHomeTab), DestructWidget_020129c0); \
     DestructWidgetBase_02012a18(&(home)->pageTabGroup);                                 \
     DestroySoundHandle(&(home)->sound2580);                                             \

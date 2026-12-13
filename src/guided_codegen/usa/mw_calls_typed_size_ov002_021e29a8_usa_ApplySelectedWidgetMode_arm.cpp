@@ -4,7 +4,7 @@
 #define FlashStage5Tile target_021e23e0
 #define FlashStage6Tile target_021e2548
 #define UnlockFinalMenuEntries target_021e26b0
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
@@ -13,7 +13,7 @@ typedef unsigned char u8;
 extern "C" {
 extern MemberCallbackRecord gNoCallback, gShopSteps[];
 void FlashStage5Tile(ShopScene *, u8 *), FlashStage6Tile(ShopScene *, u8 *),
-    UnlockFinalMenuEntries(ShopScene *, u8 *), RestartControlAnimation(MenuMask *, int);
+    UnlockFinalMenuEntries(ShopScene *, u8 *), StartMotionDelay(MenuMask *, int);
 }
 
 /* Runs when the unlock announcement window is open: flashes stage 5's or
@@ -32,7 +32,7 @@ extern "C" void RunUnlockAnnouncement(ShopScene *scene,
     break;
   case 18:
     UnlockFinalMenuEntries(scene, widget);
-    RestartControlAnimation(&scene->textWidget, 90);
+    StartMotionDelay(&scene->textWidget, 90);
     MemberCallbackRecord p = gShopSteps[SHOP_STEP_FADE_AND_SET_CURSOR];
     p.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
     *(MemberCallbackRecord *)&scene->textWidget.done = p;

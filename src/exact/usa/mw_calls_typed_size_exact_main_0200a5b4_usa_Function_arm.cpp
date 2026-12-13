@@ -1,105 +1,95 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define BuildSpriteOamEntries main_0200a5b4_usa_Function
 #define NNS_G2dMakeCellToOams target_02089b5c
-#define GetResourceSize target_02009ee8
+#define GetSpriteImageCell target_02009ee8
 #define NNS_G2dEntryOamManagerAffine target_02088d2c
 /* NAMES END */
+#include "wwdiy/widget.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef short s16;
 typedef signed char s8;
-typedef int s32;
 typedef unsigned int u32;
 
-#define I32(p, o) (*(s32 *)((u8 *)(p) + (o)))
-#define S16(p, o) (*(s16 *)((u8 *)(p) + (o)))
+extern "C" const void *GetSpriteImageCell(SpriteImage *);
+extern "C" int NNS_G2dEntryOamManagerAffine(OamManager *, int *);
+extern "C" int NNS_G2dMakeCellToOams(SpriteOam *, int, const void *, int *, int *, int, int);
 
-extern "C" int GetResourceSize(u8 *);
-extern "C" int NNS_G2dEntryOamManagerAffine(u8 *, u8 *);
-extern "C" int NNS_G2dMakeCellToOams(u32 *, int, int, void *, void *, int, int);
-extern "C" u8 target_021a0b70[];
-
-struct Oam {
-  u32 y : 8;
-  u32 r0 : 2;
-  u32 mode : 2;
-  u32 r1 : 18;
-  u32 shape : 2;
-  u32 name : 10;
-  u32 prio : 2;
-  u32 pal : 4;
-  u32 r2 : 16;
+/* SpriteImage.attributes and attributes0 as the bit fields the entries
+ * get added to them; adding through the fields compiles to the retail
+ * code. */
+struct AttributeAdjust {
+  u16 tile : 10;
+  u16 priority : 2;
+  u16 palette : 4;
 };
-struct Ofs9c {
-  u16 name : 10;
-  u16 prio : 2;
-  u16 pal : 4;
-};
-struct Ofs9e {
-  u16 shape : 2;
+struct Attribute0Adjust {
+  u16 size : 2;
   u16 mode : 2;
 };
-struct F17 {
-  u8 f0 : 1;
-  u8 f1 : 1;
-};
+#define ADJUST_2 (*(AttributeAdjust *)&image->attributes)
+#define ADJUST_0 (*(Attribute0Adjust *)&image->attributes0)
 
-#define O9C (*(Ofs9c *)(self + 0x9c))
-#define O9E (*(Ofs9e *)(self + 0x9e))
-#define F (*(F17 *)(self + 0x17))
-
-#define ADJUST(self, e)          \
-  do {                           \
-    (e)->name += O9C.name;       \
-    (e)->prio += O9C.prio;       \
-    (e)->pal += O9C.pal;         \
-    (e)->shape += O9E.shape;     \
-    (e)->mode += O9E.mode;       \
+#define ADJUST(image, entry)                 \
+  do {                                       \
+    (entry)->tile += ADJUST_2.tile;          \
+    (entry)->priority += ADJUST_2.priority;  \
+    (entry)->palette += ADJUST_2.palette;    \
+    (entry)->size += ADJUST_0.size;          \
+    (entry)->mode += ADJUST_0.mode;          \
   } while (0)
 
-extern "C" int BuildSpriteOamEntries(u8 *self, u32 flags, Oam *buf) {
-  int h = I32(self, 0x1c);
-  if (h != 0 && S16(self, 0x78) < 0)
+/* Turns the image's current cell into OAM entries in `entries` (at most
+ * SPRITE_MAX_OAM) and returns how many, or 0 when the image is hidden,
+ * off screen or the cell does not fit. An affine image is placed at its
+ * position with its inverse matrix entered as an affine parameter in the
+ * OAM manager of the engine in `target`. Otherwise the cell is made at
+ * (x, 0) and each entry's y is moved by the image's y afterwards; entries
+ * that end up outside (-64, 192) are left unadjusted. */
+extern "C" int BuildSpriteOamEntries(SpriteImage *image, u32 target, SpriteOam *entries) {
+  int hasAnimation = (int)image->animations;
+  if (hasAnimation != 0 && image->sequence < 0)
     return 0;
-  if (h == 0 && S16(self, 0) < 0)
+  if (hasAnimation == 0 && image->cell < 0)
     return 0;
-  int off = ((flags & 0x10) == 0 ? 1 : 0) * 0x1c;
-  u8 *tbl = target_021a0b70;
-  int r6 = GetResourceSize(self);
-  if (F.f0) {
-    int x = I32(self, 4);
-    if (!(x > -0x80000 && x < 0x180000))
+  /* Byte offset of the engine's OAM manager in gOamSystem. */
+  int offset = ((target & GRAPHICS_MAIN_ENGINE) == 0 ? SCREEN_SUB : SCREEN_MAIN) * sizeof(OamManager);
+  u8 *system = (u8 *)&gOamSystem;
+  const void *cell = GetSpriteImageCell(image);
+  if (image->affine) {
+    int x = image->x;
+    if (!(x > SPRITE_MIN_X && x < SPRITE_MAX_X))
       return 0;
-    int y = I32(self, 8);
-    if (!(y > -0x20000 && y < 0xe0000))
+    int y = image->y;
+    if (!(y > SPRITE_MIN_Y && y < SPRITE_MAX_Y))
       return 0;
-    int m = NNS_G2dEntryOamManagerAffine(tbl + off, self + 0x8c);
-    int n = NNS_G2dMakeCellToOams((u32 *)buf, 0x80, r6, self + 0x7c, self + 4, m, F.f1);
-    if (n == 0xffff)
+    int affineIndex = NNS_G2dEntryOamManagerAffine((OamManager *)(system + offset), image->inverseMatrix);
+    int count = NNS_G2dMakeCellToOams(entries, SPRITE_MAX_OAM, cell, image->matrix, &image->x,
+                                      affineIndex, image->doubleSize);
+    if (count == SPRITE_OAM_FAILED)
       return 0;
-    for (int i = n - 1; i >= 0; i--) {
-      Oam *e = buf + i;
-      ADJUST(self, e);
+    for (int i = count - 1; i >= 0; i--) {
+      SpriteOam *entry = entries + i;
+      ADJUST(image, entry);
     }
-    return n;
+    return count;
   } else {
-    int x = I32(self, 4);
-    if (!(x > -0x80000 && x < 0x180000))
+    int x = image->x;
+    if (!(x > SPRITE_MIN_X && x < SPRITE_MAX_X))
       return 0;
-    int vec[2];
-    vec[0] = *(u32 *)(self + 4);
-    vec[1] = 0;
-    int n = NNS_G2dMakeCellToOams((u32 *)buf, 0x80, r6, 0, vec, 0, 0);
-    if (n == 0xffff)
+    int position[2];
+    position[0] = *(u32 *)&image->x;
+    position[1] = 0;
+    int count = NNS_G2dMakeCellToOams(entries, SPRITE_MAX_OAM, cell, 0, position, 0, 0);
+    if (count == SPRITE_OAM_FAILED)
       return 0;
-    for (int i = n - 1; i >= 0; i--) {
-      Oam *e = buf + i;
-      int v = (s8)e->y + (I32(self, 8) >> 12);
-      if (v > -0x40 && v < 0xc0) {
-        ADJUST(self, e);
-        e->y = v;
+    for (int i = count - 1; i >= 0; i--) {
+      SpriteOam *entry = entries + i;
+      int y = (s8)entry->y + (image->y >> 12);
+      if (y > SPRITE_ENTRY_MIN_Y && y < SPRITE_ENTRY_MAX_Y) {
+        ADJUST(image, entry);
+        entry->y = y;
       }
     }
-    return n;
+    return count;
   }
 }

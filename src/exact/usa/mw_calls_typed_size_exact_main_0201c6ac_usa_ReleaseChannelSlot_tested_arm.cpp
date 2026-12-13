@@ -1,13 +1,43 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ReleaseChannelSlot main_0201c6ac_usa_ReleaseChannelSlot
+#define UnregisterMpSender main_0201c6ac_usa_ReleaseChannelSlot
 #define DisableIrq target_02094b6c
 #define SetIrqDisableBit target_02094b80
-#define MemCopyWrapper target_0201856c
+#define MpAssertFailed target_0201856c
 #define RemoveOwnedChannelEntries target_0201b298
 #define ClearChannelEntry target_0201c3ac
-#define SetChannelSlotMode target_02018774
+#define SetMpHandleRegistered target_02018774
 /* NAMES END */
-struct Owner{char pad[33];unsigned char closed;};struct Request{Owner* owner;unsigned other,key;unsigned char done,result,pad[2];};struct Manager{char pad[0x15e0];Owner* slots[16];char gap[16];unsigned count;Request requests[10];};extern "C"{unsigned DisableIrq();void SetIrqDisableBit(unsigned),MemCopyWrapper(int),RemoveOwnedChannelEntries(Manager*,Owner*,int),ClearChannelEntry(Manager*,Request*),SetChannelSlotMode(Owner*,int);}
-struct ScopeTag{int state;ScopeTag(){}~ScopeTag(){}};
+#include "wwdiy/multiplayer.h"
+extern "C" {
+unsigned DisableIrq();
+void SetIrqDisableBit(unsigned), MpAssertFailed(int),
+    RemoveOwnedChannelEntries(MpSRMgr *, MpSendHandle *, int),
+    ClearChannelEntry(MpSRMgr *, MpSendRequest *), SetMpHandleRegistered(MpSendHandle *, int);
+}
+/* Holds the interrupt state; the empty constructor and destructor keep
+ * the frame layout of the retail code. */
+struct ScopeTag { int state; ScopeTag() {} ~ScopeTag() {} };
 
-extern "C" void ReleaseChannelSlot(Manager* const s,unsigned slot,int keep){if(slot>=16)MemCopyWrapper(3928);if(s->slots[slot]){if(!keep&&!s->slots[slot]->closed)RemoveOwnedChannelEntries(s,s->slots[slot],1);if(!keep){ScopeTag scope;int i;unsigned irq=DisableIrq();for(i=0;i<10;++i)if(((Request*)((char*)s+i*16+0x1634))->owner==s->slots[slot])ClearChannelEntry(s,(Request*)((char*)s+i*16+0x1634));SetIrqDisableBit(irq);}SetChannelSlotMode(s->slots[slot],0);s->slots[slot]=0;}}
+/* Unregisters the sender in `slot`. Unless `keep` is set, a sender that
+ * did not succeed gives up its remote ports (telling the peers) and its
+ * sends in flight are forgotten. The handle goes back to IDLE (or DONE /
+ * FAILED) and the slot is cleared. */
+extern "C" void UnregisterMpSender(MpSRMgr *const manager, unsigned slot, int keep) {
+  if (slot >= MP_MAX_HANDLES)
+    MpAssertFailed(3928);
+  if (manager->senders[slot]) {
+    if (!keep && !manager->senders[slot]->base.succeeded)
+      RemoveOwnedChannelEntries(manager, manager->senders[slot], 1);
+    if (!keep) {
+      ScopeTag scope;
+      int i;
+      unsigned irq = DisableIrq();
+      for (i = 0; i < MP_MAX_SEND_REQUESTS; ++i)
+        if (manager->requests[i].sender == manager->senders[slot])
+          ClearChannelEntry(manager, &manager->requests[i]);
+      SetIrqDisableBit(irq);
+    }
+    SetMpHandleRegistered(manager->senders[slot], 0);
+    manager->senders[slot] = 0;
+  }
+}

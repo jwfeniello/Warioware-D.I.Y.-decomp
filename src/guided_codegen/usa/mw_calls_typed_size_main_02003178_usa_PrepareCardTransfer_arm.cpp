@@ -1,51 +1,53 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define PrepareCardTransfer main_02003178_usa_PrepareCardTransfer
-#define PollCardTransfer target_02003314
-#define ReadCardResponseWords target_02002e78
+#define CheckCardNandLayout main_02003178_usa_PrepareCardTransfer
+#define CloseCardRead target_02003314
+#define ReadCardNandId target_02002e78
 /* NAMES END */
-struct CardState {
-  unsigned capacity, requested, remaining, reserved;
-  unsigned response[4];
-  unsigned cardEnd, start, error, cursor, progress, unused34, transferred,
-      transferMode, flags, statusFlags;
-  unsigned short timeout;
-};
+#include "wwdiy/system.h"
 extern "C" {
-extern CardState target_020c94a8;
-extern unsigned target_020c94b8[];
-int ReadCardResponseWords(unsigned *, unsigned);
-int PollCardTransfer();
+int ReadCardNandId(unsigned *, unsigned);
+int CloseCardRead();
 }
 
-extern "C" int PrepareCardTransfer() {
-  target_020c94a8.timeout = 20;
-  target_020c94a8.remaining = target_020c94a8.requested;
-  target_020c94a8.transferMode = 0;
-  if (target_020c94a8.cardEnd < 0x08000000 || !target_020c94a8.requested ||
-      target_020c94a8.requested > target_020c94a8.capacity) {
-    target_020c94a8.requested = 0;
-    PollCardTransfer();
-    target_020c94a8.error = 2;
+#define CARD_TIMEOUT 20
+
+/* Checks the save layout read from the card header (ReadCardHeaderMemoryInfo
+ * calls this): the chip must hold at least 128 MB, and the save area must
+ * be set, must not start after the end of the read-only area (the two are
+ * probably equal) and must start before the chip's end less 6 MB;
+ * saveSize gets the rest.
+ * Then reads the chip ID. Closes any open read and returns 1 on success;
+ * on failure sets the error, 2 for the layout (and clears saveStart) and 4
+ * for the ID. */
+extern "C" int CheckCardNandLayout() {
+  gCardNand.timeout = CARD_TIMEOUT;
+  gCardNand.readAddress = gCardNand.saveStart;
+  gCardNand.readOpen = 0;
+  if (gCardNand.capacity < CARD_NAND_MIN_CAPACITY || !gCardNand.saveStart ||
+      gCardNand.saveStart > gCardNand.romEnd) {
+    gCardNand.saveStart = 0;
+    CloseCardRead();
+    gCardNand.error = 2;
     return 0;
   }
-  target_020c94a8.cardEnd -= 0x600000;
-  if (target_020c94a8.requested > target_020c94a8.cardEnd) {
-    target_020c94a8.requested = 0;
-    PollCardTransfer();
-    target_020c94a8.error = 2;
+  gCardNand.capacity -= CARD_NAND_RESERVED;
+  if (gCardNand.saveStart > gCardNand.capacity) {
+    gCardNand.saveStart = 0;
+    CloseCardRead();
+    gCardNand.error = 2;
     return 0;
   }
-  target_020c94a8.start = target_020c94a8.cardEnd - target_020c94a8.requested;
-  if (!ReadCardResponseWords(target_020c94b8, target_020c94a8.flags)) {
-    PollCardTransfer();
-    target_020c94a8.error = 4;
+  gCardNand.saveSize = gCardNand.capacity - gCardNand.saveStart;
+  if (!ReadCardNandId(gCardNandId, gCardNand.romControl)) {
+    CloseCardRead();
+    gCardNand.error = 4;
     return 0;
   }
-  target_020c94a8.transferred = 0;
-  target_020c94a8.progress = 0;
-  target_020c94a8.cursor = 0;
-  target_020c94a8.error = 0;
-  PollCardTransfer();
-  target_020c94a8.error = 0;
+  gCardNand.progress = 0;
+  gCardNand.status = 0;
+  gCardNand.statusBits = 0;
+  gCardNand.error = 0;
+  CloseCardRead();
+  gCardNand.error = 0;
   return 1;
 }

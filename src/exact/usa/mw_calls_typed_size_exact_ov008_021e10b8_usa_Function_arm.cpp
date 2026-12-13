@@ -5,9 +5,9 @@
 #define ActivateButtonAndPlaySound target_02037bd4
 #define FreeSaveDataBuffer target_0202b2c0
 #define CallIfEnabled target_020075e0
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define CopyFromSaveSubBuffer target_0202b244
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define MemCopyAsm target_020956d8
 #define AllocAndLoadSceneBuffer target_0202b26c
 #define gSaveWriteRecord target_021cb850
@@ -21,11 +21,11 @@
 #define InitBlankRecordType1 target_02031f18
 #define ClearBuffer3800_020320d0 target_020320d0
 #define InitBlankRecordType2 target_020320e8
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 #define SetControlVisibility target_0200ea20
 #define CloseControlIfOpen target_0200e4a4
 #define GetMessageString target_0200c3cc
-#define SetModeIfChanged target_020176c4
+#define SetHelpText target_020176c4
 /* NAMES END */
 #pragma always_inline on
 #include "wwdiy/makermatic.h"
@@ -57,7 +57,7 @@ extern u8 target_021c3d24[];        /* gMakerMaticGameE000 */
 void CopyFromSaveSubBuffer(u8 *, u8 *, s32);
 s32 IsValidArchiveHeader(u8 *);
 void ActivateButtonAndPlaySound(MakerMatic *, MakerMaticSprite *, s32, s32, s32);
-void ShowControlWithParams(SceneFade *, s32, s32, s32, s32);
+void StartDisplayFade(SceneFade *, s32, s32, s32, s32);
 void MemCopyAsm(u8 *, u8 *, s32);
 void FreeSaveDataBuffer(u8 *);
 void AllocAndLoadSceneBuffer(u8 *, u8 *, s32);
@@ -68,12 +68,12 @@ void InitBlankRecordType1(u8 *, u8 *, u16, s32);
 void ClearBuffer3800_020320d0(u8 *);
 void InitBlankRecordType2(u8 *, u8 *, u16, s32);
 void CallIfEnabled(u8 *, u8 *);
-void RestartControlAnimation(SceneList *, s32);
-void SetAnimationActive(MakerMaticSprite *, s32);
+void StartMotionDelay(SceneList *, s32);
+void SetMotionReverse(MakerMaticSprite *, s32);
 void SetControlVisibility(MakerMaticSprite *, s32);
 void CloseControlIfOpen(MakerMaticSprite *);
 u8 *GetMessageString(u8 *, s32);
-void SetModeIfChanged(u8 *, u8 *);
+void SetHelpText(u8 *, u8 *);
 }
 
 /* SaveRecord fields (wwdiy/save.h) a new creation records as its author. */
@@ -124,7 +124,7 @@ extern "C" void PressMakerSlotEditOrNew(MakerMatic *scene, MakerMaticSprite *but
         CopyFromSaveSubBuffer(gSaveManager, scene->slotData[gMakerMaticSlot], gMakerMaticKind);
         if (IsValidArchiveHeader(scene->slotData[gMakerMaticSlot]) != 0) {
             ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
-            ShowControlWithParams(&scene->fade, SCENE_FADE_OUT, 0x10, 1, 1);
+            StartDisplayFade(&scene->fade, SCENE_FADE_OUT, 0x10, 1, 1);
             u8 *work = (u8 *)&target_021b5d24;
             work[HEADER_A5] = 0;
             *(s16 *)(work + HEADER_D8) = 0;
@@ -169,25 +169,25 @@ extern "C" void PressMakerSlotEditOrNew(MakerMatic *scene, MakerMaticSprite *but
             break;
         }
         scene->base.control.flags |= SCENE_CONTROL_LOCKED;
-        RestartControlAnimation(&scene->base.control, MAKERMATIC_NEW_FRAMES);
+        StartMotionDelay(&scene->base.control, MAKERMATIC_NEW_FRAMES);
         MAKERMATIC_SET_CALLBACK(scene->base.control.done, MAKERMATIC_CB_OPEN_NAME_ENTRY);
         MAKERMATIC_WIDGET0_ACTIVE_BYTE(scene) &= ~MAKERMATIC_ACTIVE_BIT;
         gMakerMaticLabel = MAKERMATIC_LABEL_NEW;
-        SetAnimationActive(&scene->slotButtons[MAKERMATIC_SLOT_BACK], 0);
+        SetMotionReverse(&scene->slotButtons[MAKERMATIC_SLOT_BACK], 0);
         SetControlVisibility(&scene->slotButtons[MAKERMATIC_SLOT_CANCEL], 1);
         CloseControlIfOpen(&scene->slotButtons[MAKERMATIC_SLOT_CANCEL]);
-        SetAnimationActive(&scene->slotButtons[MAKERMATIC_SLOT_CANCEL], 1);
-        SetAnimationActive(&scene->slotButtons[MAKERMATIC_SLOT_LABEL], 0);
+        SetMotionReverse(&scene->slotButtons[MAKERMATIC_SLOT_CANCEL], 1);
+        SetMotionReverse(&scene->slotButtons[MAKERMATIC_SLOT_LABEL], 0);
         scene->slotButtons[MAKERMATIC_SLOT_IMPORT].active = 0;
         u8 *help = GetMessageString(gMessageBank, gMakerMaticKind + MAKERMATIC_HELP_NAME);
-        SetModeIfChanged(scene->base.helpText, help);
+        SetHelpText(scene->base.helpText, help);
         FreeSaveDataBuffer(gSaveManager);
         AllocAndLoadSceneBuffer(gSaveManager, (u8 *)&target_021b5d24, gMakerMaticKind);
     } else {
         scene->base.control.flags |= SCENE_CONTROL_LOCKED;
         target_021c3d24[MAKERMATIC_GAME_LENGTH_BYTE] = (u8)scene->length;
         ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
-        ShowControlWithParams(&scene->fade, SCENE_FADE_OUT, 0x10, 1, 1);
+        StartDisplayFade(&scene->fade, SCENE_FADE_OUT, 0x10, 1, 1);
         MAKERMATIC_SET_CALLBACK(scene->fade.done, MAKERMATIC_CB_OPEN_GAME_MAKER_B);
     }
 }

@@ -4,7 +4,7 @@
 #define DeleteShipScreen ov016_021deab4_usa_m2c_consensus_sweep_sp2p4_byte
 #define DestroyArray target_020b6020
 #define DestructWidget_02012898 target_02012898
-#define DestructWidgetList_02012908 target_02012908
+#define DestructDisplayContainer target_02012908
 #define DestroySoundHandle target_02005b70
 #define DestroyMemberAt20 target_0200cd04
 #define DestructImageBuffer target_01ff81fc
@@ -24,7 +24,7 @@ typedef unsigned char u8;
 typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-M2C_UNK ** DestructWidgetList_02012908(M2C_UNK **);
+M2C_UNK ** DestructDisplayContainer(M2C_UNK **);
 M2C_UNK ** DestructMenuWidget(M2C_UNK **);
 M2C_UNK ** DestructCase(M2C_UNK **);
 M2C_UNK ** DestructTextPanel(M2C_UNK **);
@@ -65,29 +65,29 @@ void * DestructShipScreen(void *ship) {
     DestroyArray(((void *)ship) + SHIP_OFFSET(caseSprites), SHIP_CASE_SPRITES, SHIP_SPRITE_SIZE, DestructWidget_02012898);
     DestructCase(((void *)ship) + SHIP_OFFSET(packageCase));
     DestroyArray(((void *)ship) + SHIP_OFFSET(saved), SHIP_SAVED_SPRITES, SHIP_SPRITE_SIZE, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)ship) + SHIP_OFFSET(savedList));
+    DestructDisplayContainer(((void *)ship) + SHIP_OFFSET(savedList));
     DestroySoundHandle(((void *)ship) + SHIP_OFFSET(timer.sound));
     DestroyMemberAt20(((void *)ship) + SHIP_OFFSET(timer.motion));
     DestroyArray(((void *)ship) + SHIP_OFFSET(truck), SHIP_TRUCK_SPRITES, SHIP_SPRITE_SIZE, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)ship) + SHIP_OFFSET(truckList));
+    DestructDisplayContainer(((void *)ship) + SHIP_OFFSET(truckList));
     DestroyArray(((void *)ship) + SHIP_OFFSET(sprite8B30), 1, SHIP_SPRITE_SIZE, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)ship) + SHIP_OFFSET(list8A58));
+    DestructDisplayContainer(((void *)ship) + SHIP_OFFSET(list8A58));
     DestroyArray(((void *)ship) + SHIP_OFFSET(conveyor), SHIP_CONVEYOR_SPRITES, SHIP_SPRITE_SIZE, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)ship) + SHIP_OFFSET(conveyorList));
+    DestructDisplayContainer(((void *)ship) + SHIP_OFFSET(conveyorList));
     DestroyArray(((void *)ship) + SHIP_OFFSET(finale), SHIP_FINALE_SPRITES, SHIP_SPRITE_SIZE, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)ship) + SHIP_OFFSET(finaleList));
+    DestructDisplayContainer(((void *)ship) + SHIP_OFFSET(finaleList));
     DestroyArray(((void *)ship) + SHIP_OFFSET(preview), SHIP_PREVIEW_SPRITES, SHIP_SPRITE_SIZE, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)ship) + SHIP_OFFSET(previewList));
+    DestructDisplayContainer(((void *)ship) + SHIP_OFFSET(previewList));
     DestroyArray(((void *)ship) + SHIP_OFFSET(navButtons), SHIP_NAV_BUTTONS, SHIP_SPRITE_SIZE, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)ship) + SHIP_OFFSET(navList));
+    DestructDisplayContainer(((void *)ship) + SHIP_OFFSET(navList));
     DestroyArray(((void *)ship) + SHIP_OFFSET(locks), SHIP_LOCK_SPRITES, SHIP_SPRITE_SIZE, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)ship) + SHIP_OFFSET(lockList));
+    DestructDisplayContainer(((void *)ship) + SHIP_OFFSET(lockList));
     DestroyArray(((void *)ship) + SHIP_OFFSET(logos), SHIP_LOGO_SPRITES, SHIP_SPRITE_SIZE, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)ship) + SHIP_OFFSET(logoList));
+    DestructDisplayContainer(((void *)ship) + SHIP_OFFSET(logoList));
     DestroyArray(((void *)ship) + SHIP_OFFSET(shapes), SHIP_SHAPE_SPRITES, SHIP_SPRITE_SIZE, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)ship) + SHIP_OFFSET(shapeList));
+    DestructDisplayContainer(((void *)ship) + SHIP_OFFSET(shapeList));
     DestroyArray(((void *)ship) + SHIP_OFFSET(colors), SHIP_COLOR_SPRITES, SHIP_SPRITE_SIZE, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)ship) + SHIP_OFFSET(colorList));
+    DestructDisplayContainer(((void *)ship) + SHIP_OFFSET(colorList));
     DestructTilemap(((void *)ship) + SHIP_OFFSET(windowTilemap));
     DestroyArray(((void *)ship) + SHIP_OFFSET(tilemaps), SHIP_TILEMAPS, sizeof(BgLayer), DestructTilemap);
     DestructImageBuffer(((void *)ship) + SHIP_OFFSET(helpImage));
@@ -111,29 +111,29 @@ void * DeleteShipScreen(void *ship) {
     DestroyArray(((void *)ship) + SHIP_OFFSET(caseSprites), SHIP_CASE_SPRITES, SHIP_SPRITE_SIZE, DestructWidget_02012898);
     DestructCase(((void *)ship) + SHIP_OFFSET(packageCase));
     DestroyArray(((void *)ship) + SHIP_OFFSET(saved), SHIP_SAVED_SPRITES, SHIP_SPRITE_SIZE, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)ship) + SHIP_OFFSET(savedList));
+    DestructDisplayContainer(((void *)ship) + SHIP_OFFSET(savedList));
     DestroySoundHandle(((void *)ship) + SHIP_OFFSET(timer.sound));
     DestroyMemberAt20(((void *)ship) + SHIP_OFFSET(timer.motion));
     DestroyArray(((void *)ship) + SHIP_OFFSET(truck), SHIP_TRUCK_SPRITES, SHIP_SPRITE_SIZE, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)ship) + SHIP_OFFSET(truckList));
+    DestructDisplayContainer(((void *)ship) + SHIP_OFFSET(truckList));
     DestroyArray(((void *)ship) + SHIP_OFFSET(sprite8B30), 1, SHIP_SPRITE_SIZE, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)ship) + SHIP_OFFSET(list8A58));
+    DestructDisplayContainer(((void *)ship) + SHIP_OFFSET(list8A58));
     DestroyArray(((void *)ship) + SHIP_OFFSET(conveyor), SHIP_CONVEYOR_SPRITES, SHIP_SPRITE_SIZE, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)ship) + SHIP_OFFSET(conveyorList));
+    DestructDisplayContainer(((void *)ship) + SHIP_OFFSET(conveyorList));
     DestroyArray(((void *)ship) + SHIP_OFFSET(finale), SHIP_FINALE_SPRITES, SHIP_SPRITE_SIZE, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)ship) + SHIP_OFFSET(finaleList));
+    DestructDisplayContainer(((void *)ship) + SHIP_OFFSET(finaleList));
     DestroyArray(((void *)ship) + SHIP_OFFSET(preview), SHIP_PREVIEW_SPRITES, SHIP_SPRITE_SIZE, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)ship) + SHIP_OFFSET(previewList));
+    DestructDisplayContainer(((void *)ship) + SHIP_OFFSET(previewList));
     DestroyArray(((void *)ship) + SHIP_OFFSET(navButtons), SHIP_NAV_BUTTONS, SHIP_SPRITE_SIZE, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)ship) + SHIP_OFFSET(navList));
+    DestructDisplayContainer(((void *)ship) + SHIP_OFFSET(navList));
     DestroyArray(((void *)ship) + SHIP_OFFSET(locks), SHIP_LOCK_SPRITES, SHIP_SPRITE_SIZE, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)ship) + SHIP_OFFSET(lockList));
+    DestructDisplayContainer(((void *)ship) + SHIP_OFFSET(lockList));
     DestroyArray(((void *)ship) + SHIP_OFFSET(logos), SHIP_LOGO_SPRITES, SHIP_SPRITE_SIZE, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)ship) + SHIP_OFFSET(logoList));
+    DestructDisplayContainer(((void *)ship) + SHIP_OFFSET(logoList));
     DestroyArray(((void *)ship) + SHIP_OFFSET(shapes), SHIP_SHAPE_SPRITES, SHIP_SPRITE_SIZE, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)ship) + SHIP_OFFSET(shapeList));
+    DestructDisplayContainer(((void *)ship) + SHIP_OFFSET(shapeList));
     DestroyArray(((void *)ship) + SHIP_OFFSET(colors), SHIP_COLOR_SPRITES, SHIP_SPRITE_SIZE, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)ship) + SHIP_OFFSET(colorList));
+    DestructDisplayContainer(((void *)ship) + SHIP_OFFSET(colorList));
     DestructTilemap(((void *)ship) + SHIP_OFFSET(windowTilemap));
     DestroyArray(((void *)ship) + SHIP_OFFSET(tilemaps), SHIP_TILEMAPS, sizeof(BgLayer), DestructTilemap);
     DestructImageBuffer(((void *)ship) + SHIP_OFFSET(helpImage));

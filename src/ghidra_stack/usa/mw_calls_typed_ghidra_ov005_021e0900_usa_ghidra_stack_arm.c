@@ -2,9 +2,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShutdownTransferScene ov005_021e0900_usa_ghidra_stack
 #define FreeHeapLocked target_0200274c
+#define gSound target_020ca010
+#define gMpMgr target_021a2b34
 #define PlaySoundEffectAlt target_02005bb0
 #define SetMasterVolume target_0200620c
-#define DrainChannelAndReset target_0201db08
+#define ShutDownMpSession target_0201db08
 #define CallSceneManagerFunc0202c1a4 target_020402b8
 #define ReleaseTransferSceneResources target_021e0aa8
 #define InspectRelease target_021e3c58
@@ -18,13 +20,13 @@ typedef int bool;
 typedef unsigned char undefined;
 typedef unsigned int undefined4;
 extern u8 target_020c0b78[];
-extern u8 target_020ca010[];
+extern u8 gSound[];
 extern u8 target_0219f010[];
-extern u8 target_021a2b34[];
+extern u8 gMpMgr[];
 extern void FreeHeapLocked();
 extern void PlaySoundEffectAlt();
 extern void SetMasterVolume();
-extern void DrainChannelAndReset();
+extern void ShutDownMpSession();
 extern void CallSceneManagerFunc0202c1a4();
 extern void ReleaseTransferSceneResources();
 extern void InspectRelease();
@@ -35,8 +37,8 @@ void ShutdownTransferScene(undefined *arg0)
 {
   InspectRelease(arg0);
   PlaySoundEffectAlt(arg0 + 0x4bb80,0xf);
-  SetMasterVolume((undefined *)((u32)target_020ca010),(*(s32 *)(target_0219f010+0xdc)),0);
-  DrainChannelAndReset((*(u32 * *)target_021a2b34));
+  SetMasterVolume((undefined *)((u32)gSound),(*(s32 *)(target_0219f010+0xdc)),0);
+  ShutDownMpSession((*(u32 * *)gMpMgr));
   CallSceneManagerFunc0202c1a4((int)(arg0 + 0x191f4));
   ClearSceneSlots(arg0);
   if (*(int *)(arg0 + 0x39fac) != 0) {

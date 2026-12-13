@@ -9,12 +9,12 @@
 #define DrawScoreGridTiles target_021ea40c
 #define gMusicEditSong target_021a2c50
 #define GetTouchHistoryEntry target_02005950
-#define StartWidgetMotionDefault target_0200d75c
+#define PushShownMotionKeyframe target_0200d75c
 #define PlaySoundEffect target_02005ba4
 #define gMusicEditPatternIndex target_021a2bac
 #define IsEditedPatternLocked target_021ec084
 #define GetTouchYRelative_021e6d90 target_021e6d90
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define ShowDrawnNoteLabel target_021eb22c
 #define PlayMelodicTrackNote target_021eb994
 #define StopSoundHandle_02005be0 target_02005be0
@@ -44,8 +44,8 @@ extern "C" int _s32_div_f(int, int);
 extern "C" void ClampInt_021de4e0(int *, int, int);
 extern "C" void DrawScoreGridTiles(NoteEditor *);
 extern "C" void UpdateScoreBlendStep(NoteEditor *);
-extern "C" void UpdateAnimationTimer(void *);
-extern "C" void StartWidgetMotionDefault(void *, int, int, int, int, int);
+extern "C" void ClearMotion(void *);
+extern "C" void PushShownMotionKeyframe(void *, int, int, int, int, int);
 extern "C" void ShowDrawnNoteLabel(NoteEditor *, int);
 extern "C" void PlayMelodicTrackNote(NoteEditor *, int, int, int, int, int);
 extern "C" void PlaySoundEffect(MusicSound *, int);
@@ -139,9 +139,9 @@ extern "C" void HandleScoreGridNoteTouch_021e7b4c(NoteEditor *editor, MusicWidge
       editor->drawSprite->y = -newSlot * NOTE_ROW_HEIGHT + 0x48;
       if (oldSlot != MUSIC_NO_NOTE) {
         /* Slide the sprite from the old slot to the new one. */
-        UpdateAnimationTimer(&editor->drawSprite->motion);
-        StartWidgetMotionDefault(&editor->drawSprite->motion, 0, -1, 0, (s16)((newSlot - oldSlot) * NOTE_ROW_HEIGHT), 4);
-        StartWidgetMotionDefault(&editor->drawSprite->motion, 8, -1, 0, 0, 0);
+        ClearMotion(&editor->drawSprite->motion);
+        PushShownMotionKeyframe(&editor->drawSprite->motion, 0, -1, 0, (s16)((newSlot - oldSlot) * NOTE_ROW_HEIGHT), 4);
+        PushShownMotionKeyframe(&editor->drawSprite->motion, 8, -1, 0, 0, 0);
       }
       ShowDrawnNoteLabel(editor, newSlot);
       PlayMelodicTrackNote(editor, 0xb, gMusicEditTrack, newSlot, 0, 0);

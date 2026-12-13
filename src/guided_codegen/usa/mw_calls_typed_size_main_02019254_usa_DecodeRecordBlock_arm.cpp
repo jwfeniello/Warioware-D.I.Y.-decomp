@@ -1,114 +1,116 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DecodeRecordBlock main_02019254_usa_DecodeRecordBlock
-#define CopyBoundedBytes target_02018578
-#define MemCopyWrapper target_0201856c
+#define ReceiveRecordPacket main_02019254_usa_DecodeRecordBlock
+#define MpAssertFailed target_0201856c
 #define GetDecodeChunkSize target_0201966c
-#define SetBlockSizeClamped target_02018b30
-#define GetIndexedBlockAddress target_02018a0c
-#define ResetChannelRequest target_020186dc
+#define CopyBoundedBytes target_02018578
+#define SetMpHandleProgress target_02018b30
+#define GetMpHandlePacketNumber target_02018a0c
+#define ResetMpHandle target_020186dc
 #define SetRecordBlockField30 target_02018c00
-#define IsBlockReadComplete target_02018ba0
+#define IsExpectedPacket target_02018ba0
 #define GetEncodedRecordSize target_0201bebc
 #define CopyChannelRecord target_020196a0
 #define MemCopyAsm target_020956d8
 /* NAMES END */
+#include "wwdiy/multiplayer.h"
 typedef unsigned char u8;
 typedef unsigned U;
-struct Packet {
-  unsigned short header;
-  u8 payload[1];
-};
-struct Decoder {
-  U pad[2], size, used, block, count, group, capacity, gap[6];
-  void *reader;
-  u8 data[24];
-  U tag, completed;
-};
 extern "C" {
-void ResetChannelRequest(Decoder *), SetRecordBlockField30(Decoder *, U),
-    MemCopyWrapper(int), SetBlockSizeClamped(Decoder *, U);
-U IsBlockReadComplete(Decoder *, U), GetDecodeChunkSize(Decoder *, U),
-    GetIndexedBlockAddress(Decoder *), CopyBoundedBytes(u8 *, U, U, u8 *, U),
-    GetEncodedRecordSize(void *, u8 *);
-void CopyChannelRecord(u8 *, u8 *), MemCopyAsm(void *, void *, U);
+void ResetMpHandle(MpSysRecvHandle *), SetRecordBlockField30(MpSysRecvHandle *, U tag),
+    MpAssertFailed(int line), SetMpHandleProgress(MpSysRecvHandle *, U progress);
+/* byte offset of a packet: packet * (packetSize - 2), clamped to size */
+U IsExpectedPacket(MpSysRecvHandle *, U packet), GetDecodeChunkSize(MpSysRecvHandle *, U packet),
+    GetMpHandlePacketNumber(MpSysRecvHandle *), CopyBoundedBytes(u8 *, U, U, u8 *, U),
+    GetEncodedRecordSize(MpSRMgr *, u8 *);
+void CopyChannelRecord(u8 *, u8 *), MemCopyAsm(const void *source, void *destination, U size);
 }
 static inline const U &smaller(const U &a, const U &b) { return a < b ? a : b; }
 
-extern "C" void DecodeRecordBlock(Decoder *s, Packet *packet,
-                                                    U length, U id) {
-  U tag = packet->header & 255;
-  if (tag != s->tag) {
-    ResetChannelRequest(s);
+/* CSysRecvHandle's receive function (vtable slot 4). A packet with a new
+ * sequence in its header resets the handle. The expected packet's payload
+ * is added to the encoded record in `data`; the first byte (the kind) gives
+ * the full encoded size. Once all of it has arrived, the record is decoded
+ * field by field (the reverse of EncodeRecordBlock) and the decoded record
+ * replaces the encoded bytes, and lastSequence is set. */
+extern "C" void ReceiveRecordPacket(MpSysRecvHandle *receiver, MpPacket *packet,
+                                  U length, U id) {
+  MpSRHandle *base = &receiver->recv.base;
+  U sequence = packet->header & 255;
+  if (sequence != receiver->sequence) {
+    ResetMpHandle(receiver);
   }
-  s->tag = tag;
-  SetRecordBlockField30(s, tag);
-  if (!IsBlockReadComplete(s, id))
+  receiver->sequence = sequence;
+  SetRecordBlockField30(receiver, sequence);
+  if (!IsExpectedPacket(receiver, id))
     return;
-  if (!s->size)
-    s->size = 24;
-  U offset = GetDecodeChunkSize(s, s->capacity * s->group + id);
-  U amount = smaller(length, U(s->block)) - 2;
-  amount = smaller(s->size - offset, amount);
+  if (!base->size)
+    base->size = MP_RECORD_SIZE;
+  U offset = GetDecodeChunkSize(receiver, base->windowSize * base->window + id);
+  U amount = smaller(length, U(base->packetSize)) - MP_PACKET_HEADER_SIZE;
+  amount = smaller(base->size - offset, amount);
   if (!amount)
-    MemCopyWrapper(1060);
-  MemCopyAsm(packet->payload, s->data + offset, amount);
-  if (s->count >= s->capacity)
-    MemCopyWrapper(1068);
-  ++s->count;
-  SetBlockSizeClamped(s, GetDecodeChunkSize(s, GetIndexedBlockAddress(s)));
-  if (offset < 1 && s->used >= 1) {
-    u8 head[24];
-    CopyBoundedBytes(s->data, 24, 0, head, 1);
-    s->size = GetEncodedRecordSize(s->reader, head);
-    SetBlockSizeClamped(s, GetDecodeChunkSize(s, GetIndexedBlockAddress(s)));
+    MpAssertFailed(1060);
+  MemCopyAsm(packet->payload, receiver->data + offset, amount);
+  if (base->packetIndex >= base->windowSize)
+    MpAssertFailed(1068);
+  ++base->packetIndex;
+  SetMpHandleProgress(receiver, GetDecodeChunkSize(receiver, GetMpHandlePacketNumber(receiver)));
+  if (offset < 1 && base->progress >= 1) {
+    /* the first packet: the kind byte gives the encoded size */
+    u8 head[MP_RECORD_SIZE];
+    CopyBoundedBytes(receiver->data, MP_RECORD_SIZE, 0, head, 1);
+    base->size = GetEncodedRecordSize(receiver->manager, head);
+    SetMpHandleProgress(receiver, GetDecodeChunkSize(receiver, GetMpHandlePacketNumber(receiver)));
   }
-  if (s->used == s->size) {
-    s->completed = s->tag;
-    u8 record[24];
-    U pos = CopyBoundedBytes(s->data, 24, 0, record, 1);
+  if (base->progress == base->size) {
+    receiver->lastSequence = receiver->sequence;
+    u8 record[MP_RECORD_SIZE]; /* an MpRecord */
+#define READ(offset, size) CopyBoundedBytes(receiver->data, MP_RECORD_SIZE, pos, record + (offset), size)
+    U pos = CopyBoundedBytes(receiver->data, MP_RECORD_SIZE, 0, record, 1);
     switch (record[0]) {
     case 1:
-      pos = CopyBoundedBytes(s->data, 24, pos, record + 4, 1);
+      pos = READ(4, 1);
       break;
     case 2:
       break;
-    case 3:
-      pos = CopyBoundedBytes(s->data, 24, pos, record + 4, 1);
-      pos = CopyBoundedBytes(s->data, 24, pos, record + 5, 1);
-      pos = CopyBoundedBytes(s->data, 24, pos, record + 6, 2);
+    case MP_RECORD_PEER_STATE:
+      pos = READ(4, 1);
+      pos = READ(5, 1);
+      pos = READ(6, 2);
       break;
-    case 4:
-      pos = CopyBoundedBytes(s->data, 24, pos, record + 4, 4);
-      pos = CopyBoundedBytes(s->data, 24, pos, record + 8, 1);
+    case MP_RECORD_OPEN:
+      pos = READ(4, 4);
+      pos = READ(8, 1);
       break;
-    case 5:
-      pos = CopyBoundedBytes(s->data, 24, pos, record + 4, 4);
+    case MP_RECORD_CLOSE:
+      pos = READ(4, 4);
       break;
-    case 6:
-      pos = CopyBoundedBytes(s->data, 24, pos, record + 4, 4);
+    case MP_RECORD_CLAIM:
+      pos = READ(4, 4);
       break;
-    case 7:
-      pos = CopyBoundedBytes(s->data, 24, pos, record + 4, 4);
+    case MP_RECORD_REJECT:
+      pos = READ(4, 4);
       break;
     case 8:
-      pos = CopyBoundedBytes(s->data, 24, pos, record + 4, 4);
-      pos = CopyBoundedBytes(s->data, 24, pos, record + 8, 1);
-      pos = CopyBoundedBytes(s->data, 24, pos, record + 12, 4);
+      pos = READ(4, 4);
+      pos = READ(8, 1);
+      pos = READ(12, 4);
       break;
     case 9:
-      pos = CopyBoundedBytes(s->data, 24, pos, record + 4, 4);
-      pos = CopyBoundedBytes(s->data, 24, pos, record + 8, 4);
-      pos = CopyBoundedBytes(s->data, 24, pos, record + 12, 1);
+      pos = READ(4, 4);
+      pos = READ(8, 4);
+      pos = READ(12, 1);
       break;
     case 10:
-      pos = CopyBoundedBytes(s->data, 24, pos, record + 4, 4);
-      pos = CopyBoundedBytes(s->data, 24, pos, record + 8, 4);
-      pos = CopyBoundedBytes(s->data, 24, pos, record + 12, 1);
+      pos = READ(4, 4);
+      pos = READ(8, 4);
+      pos = READ(12, 1);
       break;
     default:
-      MemCopyWrapper(1192);
+      MpAssertFailed(1192);
       break;
     }
-    CopyChannelRecord(s->data, record);
+#undef READ
+    CopyChannelRecord(receiver->data, record);
   }
 }

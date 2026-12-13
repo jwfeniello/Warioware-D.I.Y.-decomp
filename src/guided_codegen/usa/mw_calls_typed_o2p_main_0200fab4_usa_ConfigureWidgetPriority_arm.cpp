@@ -1,40 +1,49 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ConfigureWidgetPriority main_0200fab4_usa_ConfigureWidgetPriority
+#define SetSpritePulse main_0200fab4_usa_ConfigureWidgetPriority
 #define gNoCallback target_020bfc00
+#define gRadioButtonHandlers target_020c050c
 #define DynamicCast target_020b6384
-#define SetWidgetSpritePriority target_0200a90c
+#define UpdateSpriteImageMatrix target_0200a90c
 /* NAMES END */
+#include "wwdiy/display.h"
+#include "wwdiy/widget.h"
 typedef unsigned char u8;
 class Receiver;
 typedef void (Receiver::*Callback)();
-struct Priority {
-  unsigned short reserved : 10, priority : 2, rest : 4;
-};
-struct Enabled {
-  unsigned char enabled : 1, rest : 7;
+/* OAM attribute 2 as bit fields (DisplaySpriteControl.attributes). */
+struct OamAttribute2 {
+  unsigned short character : 10, priority : 2, palette : 4;
 };
 extern "C" {
+/* The typeinfo objects of CDisplayObject and CSprite (__dynamic_cast). */
 extern char target_020c0544[], target_020c0588[];
-extern Callback target_020c050c, gNoCallback;
-u8 *DynamicCast(void *, void *, void *, int);
-void SetWidgetSpritePriority(void *);
+/* data_020c050c: the callback table's entry 0, CastAndDispatchObject
+ * (DISPLAY_RADIO_CAST_DISPATCH); gNoCallback the empty callback. */
+extern Callback gRadioButtonHandlers, gNoCallback;
+DisplaySpriteControl *DynamicCast(void *, void *, void *, int);
+void UpdateSpriteImageMatrix(SpriteImage *);
 }
 
-extern "C" void ConfigureWidgetPriority(u8 *obj, int enable,
-                                                          int priority) {
-  u8 *w = obj;
-  if (w)
-    w = DynamicCast(w, target_020c0544, target_020c0588, -1);
-  if (!w)
+/* Gives a sprite (nothing for other objects) the OAM priority `priority`
+ * and starts or stops its pulse: with `enable` the image becomes affine
+ * and the `step` callback CastAndDispatchObject scales it up and down by
+ * the timer, which restarts at 0; without, the image is no longer affine
+ * and the step callback is cleared. */
+extern "C" void SetSpritePulse(DisplayObject *object, int enable,
+                                        int priority) {
+  DisplaySpriteControl *sprite = (DisplaySpriteControl *)object;
+  if (sprite)
+    sprite = DynamicCast(sprite, target_020c0544, target_020c0588, -1);
+  if (!sprite)
     return;
-  ((Priority *)(w + 0x164))->priority = (u8)priority;
+  ((OamAttribute2 *)&sprite->attributes)->priority = (u8)priority;
   if (enable) {
-    ((Enabled *)(w + 0xdf))->enabled = 1;
-    SetWidgetSpritePriority(w + 0xc8);
-    *(int *)(w + 12) = 0;
-    *(Callback *)(w + 0x5c) = target_020c050c;
+    SPRITE_IMAGE(sprite)->affine = 1;
+    UpdateSpriteImageMatrix(SPRITE_IMAGE(sprite));
+    sprite->object.timer = 0;
+    *(Callback *)&sprite->object.step = gRadioButtonHandlers;
   } else {
-    ((Enabled *)(w + 0xdf))->enabled = 0;
-    *(Callback *)(w + 0x5c) = gNoCallback;
+    SPRITE_IMAGE(sprite)->affine = 0;
+    *(Callback *)&sprite->object.step = gNoCallback;
   }
 }

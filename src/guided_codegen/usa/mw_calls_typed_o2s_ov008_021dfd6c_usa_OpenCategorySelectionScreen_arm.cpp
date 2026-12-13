@@ -2,8 +2,9 @@
 #define OpenCategorySelectionScreen ov008_021dfd6c_usa_OpenCategorySelectionScreen
 #define gScreens target_020c94f4
 #define SetControlVisibility target_0200ea20
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define EnableButtonAndRefresh target_0200e47c
+#define gSound target_020ca010
 #define LoadScreenTilemap target_02009380
 #define SetEntryAnimation target_02011960
 #define gSaveManager target_021a2d24
@@ -15,9 +16,9 @@
 #define gNoCallback target_020bfc00
 #define ResetScreenSettings target_02003b50
 #define CheckFileExistsWhenIdle target_0200604c
-#define StartScreenFadeOnce target_02005f30
+#define PlayMusicOnce target_02005f30
 #define CommitSaveWithWorkerSync target_0202c25c
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define LoadTwoResources target_0200136c
 #define ResetMenuSoundState target_02005f8c
 #define PlaySoundEffect target_02005ba4
@@ -38,7 +39,7 @@ typedef signed char s8;
 typedef int s32;
 extern "C" {
 extern char target_021e5da8[];   /* gMakerMaticCategoryY */
-extern u8 target_020ca010[];     /* probably the menu music player */
+extern u8 gSound[];     /* probably the menu music player */
 extern char target_021e63d0[];   /* "StudioB0.NCGR.P" */
 extern u8 gMessageBank[];
 extern char target_021e5da6[];   /* gMakerMaticCategoryX */
@@ -55,15 +56,15 @@ extern char target_021e63b0[];   /* "StudioB0.NCLR" */
 extern u8 target_0219f010[];
 void ResetScreenSettings(ScreenSettings *);
 void LoadScreenTilemap(BgLayer *, char *, int, int);
-void SetAnimationActive(MakerMaticSprite *, int);
+void SetMotionReverse(MakerMaticSprite *, int);
 void CheckFileExistsWhenIdle(u8 *, int);
-void StartScreenFadeOnce(u8 *, int);
+void PlayMusicOnce(u8 *, int);
 void SetControlPositionAndRefresh(MakerMaticSprite *, int, int);
 void SetControlVisibility(void *, int);
 int GetSpriteShapeSizeIndex(int);
 void SetEntryAnimation(MakerMaticSprite *, int, int);
 void CommitSaveWithWorkerSync(u8 *);
-void ShowControlWithParams(SceneFade *, int, int, int, int);
+void StartDisplayFade(SceneFade *, int, int, int, int);
 void LoadTwoResources(char *);
 void ResetMenuSoundState(u8 *, int);
 void PlaySoundEffect(u8 *, int);
@@ -149,10 +150,10 @@ extern "C" void OpenCategorySelectionScreen(MakerMatic *scene) {
   EnableButtonAndRefresh(&scene->categories[MAKERMATIC_CATEGORY_DECOR + 1]);
   EnableButtonAndRefresh(&scene->categories[MAKERMATIC_CATEGORY_DECOR + 2]);
   EnableButtonAndRefresh(&scene->categories[MAKERMATIC_CATEGORY_DECOR + 3]);
-  SetAnimationActive(&scene->categories[MAKERMATIC_CATEGORY_DECOR], 0);
-  SetAnimationActive(&scene->categories[MAKERMATIC_CATEGORY_DECOR + 1], 0);
-  SetAnimationActive(&scene->categories[MAKERMATIC_CATEGORY_DECOR + 2], 0);
-  SetAnimationActive(&scene->categories[MAKERMATIC_CATEGORY_DECOR + 3], 0);
+  SetMotionReverse(&scene->categories[MAKERMATIC_CATEGORY_DECOR], 0);
+  SetMotionReverse(&scene->categories[MAKERMATIC_CATEGORY_DECOR + 1], 0);
+  SetMotionReverse(&scene->categories[MAKERMATIC_CATEGORY_DECOR + 2], 0);
+  SetMotionReverse(&scene->categories[MAKERMATIC_CATEGORY_DECOR + 3], 0);
   SetControlVisibility(&scene->categoryList, 1);
   SetControlVisibility(&scene->list23714, 0);
   SetControlVisibility(&scene->slotButtonList, 0);
@@ -161,14 +162,14 @@ extern "C" void OpenCategorySelectionScreen(MakerMatic *scene) {
   SetControlVisibility(&scene->longList, 0);
   SetControlVisibility(&scene->patternList, 0);
   SetControlVisibility(&scene->comicList, 0);
-  ShowControlWithParams(&scene->fade, SCENE_FADE_IN, 0x10, 1, 1U);
+  StartDisplayFade(&scene->fade, SCENE_FADE_IN, 0x10, 1, 1U);
   scene->fade.done = gNoCallback;
-  CheckFileExistsWhenIdle(target_020ca010, MAKERMATIC_MUSIC_CATEGORY_FILE);
+  CheckFileExistsWhenIdle(gSound, MAKERMATIC_MUSIC_CATEGORY_FILE);
   if (IsStorageFlag2Clear() != 0) {
-    StartScreenFadeOnce(target_020ca010, MAKERMATIC_MUSIC_CATEGORY);
+    PlayMusicOnce(gSound, MAKERMATIC_MUSIC_CATEGORY);
     PlaySoundEffect(scene->sounds[1], MAKERMATIC_SOUND_CATEGORY_MUSIC);
   } else {
-    ResetMenuSoundState(target_020ca010, MAKERMATIC_MUSIC_FADE_FRAMES);
+    ResetMenuSoundState(gSound, MAKERMATIC_MUSIC_FADE_FRAMES);
   }
   InitSceneMessageWindow(scene,
                   GetMessageString(gMessageBank, gMakerMaticKind + MAKERMATIC_HELP_CATEGORY));

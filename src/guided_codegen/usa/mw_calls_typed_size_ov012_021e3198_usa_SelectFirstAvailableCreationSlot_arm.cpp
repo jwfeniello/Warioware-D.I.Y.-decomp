@@ -2,7 +2,7 @@
 #define BeginObjectCopy ov012_021e3198_usa_SelectFirstAvailableCreationSlot
 #define SetControlVisibility target_0200ea20
 #define IsObjectSlotUsed target_02030964
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define MoveSpriteToObjectPos target_0200f144
 #define LayoutMakerAnimationPreviews target_021e896c
 #define gSaveManagerHigh target_021cad24
@@ -11,7 +11,7 @@
 #define SetControlPositionAndRefresh target_0200ef44
 #define SetSpriteAnimationIndex target_0200aa2c
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
@@ -21,13 +21,13 @@ extern "C" {
 void LoadTileResourceAt(u8 *, int, u8 *), CopyTilemap(u8 *, int, int, u8 *),
     SetControlVisibility(u8 *, int), SetControlPositionAndRefresh(u8 *, int, int),
     SetSpriteAnimationIndex(u8 *, int), MoveWidgetToAbsolutePositionAlt(u8 *, int, int, int, int),
-    RestartControlAnimation(u8 *, u16);
+    StartMotionDelay(u8 *, u16);
 }
 extern "C" {
 extern int gMakerArtItem, gMakerObject;
 int IsObjectSlotUsed(u8 *, int);
 void MoveSpriteToObjectPos(u8 *, u8 *, int, int), LayoutMakerAnimationPreviews(u8 *, int, int),
-    SetAnimationActive(u8 *, int);
+    SetMotionReverse(u8 *, int);
 }
 extern "C" u8 gSaveManagerHigh[];
 
@@ -59,8 +59,8 @@ extern "C" void BeginObjectCopy(MicrogameMaker *scene) {
   }
   MoveSpriteToObjectPos((u8 *)&scene->artButtons[ART_BUTTON_CURSOR], (u8 *)&scene->artButtons[gMakerArtItem], 8, 4);
   LayoutMakerAnimationPreviews((u8 *)scene, gMakerArtItem - 1, 0);
-  SetAnimationActive((u8 *)&scene->objectNameList, 0);
-  SetAnimationActive((u8 *)&scene->costList, 0);
+  SetMotionReverse((u8 *)&scene->objectNameList, 0);
+  SetMotionReverse((u8 *)&scene->costList, 0);
   scene->tabGroup.flags |= MAKER_LOCKED;
   SetControlVisibility((u8 *)&scene->objectPanel, 0);
   SetControlVisibility((u8 *)&scene->copyPanel, 1);

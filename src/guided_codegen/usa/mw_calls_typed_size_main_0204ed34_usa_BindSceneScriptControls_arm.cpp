@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define BindSceneScriptControls main_0204ed34_usa_BindSceneScriptControls
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define InitSceneScriptControls target_02039d9c
 #define HideControlAndRefresh target_02045e50
 #define SetSpriteAnimParams target_020118bc
@@ -13,7 +13,7 @@ typedef unsigned char u8;
 extern "C" {
 extern MemberCallbackRecord target_020c28d0[];
 extern u8 target_020b86d8[];
-void AttachChildToVector_02010eb0(u8 *, u8 *), InitSceneScriptControls(u8 *), HideControlAndRefresh(u8 *),
+void AddDisplayChild(u8 *, u8 *), InitSceneScriptControls(u8 *), HideControlAndRefresh(u8 *),
     SetSpriteAnimParams(u8 *, int, int, int), SetControlVisibility(u8 *, int),
     SetUpEventProcSprite(u8 *, int, int, int, int);
 int CheckScriptSceneReady(u8 *);
@@ -44,7 +44,7 @@ struct Control {
 };
 
 extern "C" void BindSceneScriptControls(u8 *scene) {
-  AttachChildToVector_02010eb0(scene + 0x38, scene + 0xbd50);
+  AddDisplayChild(scene + 0x38, scene + 0xbd50);
   if (CheckScriptSceneReady(scene + 0xbd50)) {
     InitSceneScriptControls(scene);
     *(u8 **)(scene + 0xf34) = (u8 *)(Parent *)(Scene *)scene;

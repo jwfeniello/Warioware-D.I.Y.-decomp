@@ -1,33 +1,43 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define PushScenePanelKeyframes main_0200da28_usa_Function
+#define SetMotionShake main_0200da28_usa_Function
 #define PushAnimationKeyframe target_0200d7bc
-#define UpdateAnimationTimer target_0200d814
+#define gShakeOffsets target_020b7544
+#define ClearMotion target_0200d814
 /* NAMES END */
+#include "wwdiy/widget.h"
 typedef unsigned short u16;
 typedef signed short s16;
 typedef unsigned int u32;
 
-struct Pairs {
-    struct { s16 x, y; } p[4];
+/* data_020b7544: the four shake directions, (-1, -1), (-1, 1), (1, -1)
+ * and (1, 1). */
+#define SHAKE_STEPS 4
+struct ShakeTable {
+    struct { s16 x, y; } p[SHAKE_STEPS];
 };
 
 extern "C" {
-extern Pairs target_020b7544;
-void UpdateAnimationTimer(void *obj);
-void PushAnimationKeyframe(void *obj, int a, int b, int x, int y, int c, int d, int e);
+extern ShakeTable gShakeOffsets;
+void ClearMotion(WidgetMotion *motion);
+void PushAnimationKeyframe(WidgetMotion *motion, int time, int animation, int x, int y,
+                           int curve, int flags, int sound);
 }
 
-extern "C" void PushScenePanelKeyframes(void *obj, int scale, u32 count)
+/* Replaces a motion with a shake: every 2 frames until `frames` the offset
+ * jumps to the next diagonal of `distance` pixels, then back to 0. */
+extern "C" void SetMotionShake(WidgetMotion *motion, int distance, u32 frames)
 {
-    Pairs tbl = target_020b7544;
-    int idx = 0;
-    u16 pos;
+    ShakeTable table = gShakeOffsets;
+    int step = 0;
+    u16 time;
 
-    UpdateAnimationTimer(obj);
-    PushAnimationKeyframe(obj, 0, -1, 0, 0, 0, 1, -1);
-    for (pos = 2; pos < count; pos += 2) {
-        PushAnimationKeyframe(obj, pos, -1, (s16)(scale * tbl.p[idx].x), (s16)(scale * tbl.p[idx].y), 0, 1, -1);
-        idx = (idx + 1) % 4;
+    ClearMotion(motion);
+    PushAnimationKeyframe(motion, 0, -1, 0, 0, MOTION_CURVE_HOLD, MOTION_KEY_SHOWN, -1);
+    for (time = 2; time < frames; time += 2) {
+        PushAnimationKeyframe(motion, time, -1, (s16)(distance * table.p[step].x),
+                              (s16)(distance * table.p[step].y), MOTION_CURVE_HOLD,
+                              MOTION_KEY_SHOWN, -1);
+        step = (step + 1) % SHAKE_STEPS;
     }
-    PushAnimationKeyframe(obj, count, -1, 0, 0, 0, 1, -1);
+    PushAnimationKeyframe(motion, frames, -1, 0, 0, MOTION_CURVE_HOLD, MOTION_KEY_SHOWN, -1);
 }

@@ -1,31 +1,32 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FreeChannelBuffers_0201a950 main_0201a950_usa_ast
+#define gMpMgr target_021a2b34
 #define FreeChannelPtrIfSet_0201a9a0 target_0201a9a0
 #define FreeChannelPtrIfSet_0201a9c4 target_0201a9c4
 #define CallChannelFreeCallback target_0201e2ac
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/multiplayer.h"
 typedef int s32;
-typedef unsigned char u8;
 
-extern s32 *target_021a2b34;
-void FreeChannelPtrIfSet_0201a9a0(s32 *, void *);
-void FreeChannelPtrIfSet_0201a9c4(s32 *, void *);
+extern MpMgr *gMpMgr;   /* the session object */
+/* free *pointer if set and clear it */
+void FreeChannelPtrIfSet_0201a9a0(MpMgr *, void *pointer);
+void FreeChannelPtrIfSet_0201a9c4(MpMgr *, void *pointer);
 void CallChannelFreeCallback(void *, s32);
 
-void FreeChannelBuffers_0201a950(void *arg0)
+/* Frees the three arrays of the packet ring (AllocateAlignedBuffers). */
+void FreeChannelBuffers_0201a950(MpSRMgr *manager)
 {
-  s32 *new_var;
-  s32 temp_r1;
-  new_var = target_021a2b34;
-  temp_r1 = *((s32 *) (((u8 *) arg0) + 0x14));
-  if (temp_r1 != 0)
+  MpMgr *session;
+  s32 sizes;
+  session = gMpMgr;
+  sizes = (s32) manager->packetSizes;
+  if (sizes != 0)
   {
-    CallChannelFreeCallback(new_var, temp_r1);
-    *((s32 *) (((u8 *) arg0) + 0x14)) = 0;
+    CallChannelFreeCallback(session, sizes);
+    manager->packetSizes = 0;
   }
-  FreeChannelPtrIfSet_0201a9c4(target_021a2b34, arg0 + 0x10);
-  FreeChannelPtrIfSet_0201a9a0(target_021a2b34, arg0 + 0xC);
+  FreeChannelPtrIfSet_0201a9c4(gMpMgr, &manager->packetAids);
+  FreeChannelPtrIfSet_0201a9a0(gMpMgr, &manager->packetData);
 }
-

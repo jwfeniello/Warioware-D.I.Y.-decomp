@@ -13,7 +13,7 @@
  * file (later docs/game_menus.md).
  *
  * The scene object derives from SceneBase (wwdiy/scene.h). Its members
- * come from the constructor (ConstructPromptScene, 0x021de4e0) and the
+ * come from the constructor (ConstructShipScreen, 0x021de4e0) and the
  * destructors (0x021de828, 0x021deab4); the setup routine func_ov016_021df020
  * (not matched) shows what each array holds. Only fields that matched code
  * uses are named; the gaps are padding named after their start offset.
@@ -46,7 +46,7 @@
  * was placed in the shop". */
 #define gShipPlaced target_021a2ca0
 /* data_020c0b54 (a byte): the editors set it to 1; with it the screen
- * starts with its intro (ConfigureSceneDisplayControls). The shop sets it
+ * starts with its intro (StartShipIntro). The shop sets it
  * like gShipPlaced. */
 #define gShipShowIntro target_020c0b54
 /* gEditLock (data_021a2c24) as this screen tests it. */
@@ -55,7 +55,7 @@
  * n", the code is "wari" and the screen goes straight to the shop. */
 #define SHIP_EDIT_JOB 2
 /* 3: probably a lesson: the lock texts say "anyone but Wario", the
- * shipping advances the lesson progress (UpdateSceneRecordProgress) and
+ * shipping advances the lesson progress (AdvanceLessonAndStartSavingWindow) and
  * the screen returns to the scene below at the end. */
 #define SHIP_EDIT_LESSON 3
 
@@ -68,7 +68,7 @@
 #define SHIP_MODE_RECORD_EDITOR 16     /* ov013 */
 #define SHIP_MODE_COMIC_EDITOR 18      /* ov014 */
 
-/* Message banks (LoadMessageBank, FreeResourceSlot) and messages
+/* Message banks (LoadMessageBank, FreeMessageBank) and messages
  * (bank << 16 | index). */
 #define SHIP_BANK_TEXT 9               /* MesgShipW.bmg */
 #define SHIP_BANK_LOCK 0x1C            /* MesgShipB.bmg */
@@ -112,7 +112,7 @@ typedef struct ShipHeader {
     unsigned char logoColor;       /* 0xA9 0-7 */
     unsigned char padAA[0xCF - 0xAA];
     /* 0xCF four letters: a MesgBCode message picked by the brand name, or
-     * "wari" for jobs and lessons (SelectFourCharacterLabel). Probably a
+     * "wari" for jobs and lessons (MakeShipCode). Probably a
      * product code shown on the package. */
     char code[SHIP_CODE_BYTES];
     unsigned char padD3[0xE8 - 0xD3];
@@ -135,9 +135,9 @@ SHIP_CHECK(sizeof(ShipHeader) == 0x100);
  * The three control classes of the screen share their first 0xC8 bytes
  * (SceneWidget, SceneList, SceneSprite of wwdiy/scene.h); these views name
  * the fields the screen uses. `motion` is the keyframe animation
- * (UpdateAnimationTimer, StartWidgetMotionDefault, PushAnimationKeyframe);
- * its byte +8 holds flags (bit 0 cleared by AnimateSceneDisplayWidget,
- * bit 1 by AssignNextWidgetPairAction) and its +0x14/+0x16 the x and y the
+ * (ClearMotion, PushShownMotionKeyframe, PushAnimationKeyframe);
+ * its byte +8 holds flags (bit 0 cleared by SlideShipList,
+ * bit 1 by CheckShipSaved) and its +0x14/+0x16 the x and y the
  * keyframes start from. */
 #define SHIP_CONTROL_HEAD \
     void *vtable; \
@@ -174,7 +174,7 @@ SHIP_CHECK(sizeof(ShipHeader) == 0x100);
     unsigned char padBD[0xC0 - 0xBD]; \
     unsigned char sound[8] /* 0xC0 */
 
-/* The 0x170-byte sprite (ConstructWidgetList_02011758). */
+/* The 0x170-byte sprite (ConstructSpriteB). */
 typedef struct ShipSprite {
     SHIP_CONTROL_HEAD;
     unsigned char image[0xF4 - 0xC8]; /* 0xC8 the sprite image */
@@ -225,7 +225,7 @@ SHIP_FIELD(ShipList, keyframe, 0xA4);
 SHIP_FIELD(ShipList, done, 0xB4);
 SHIP_CHECK(sizeof(ShipList) == sizeof(SceneList));
 
-/* The 0xC8-byte widget (ConstructWidget_0200dcd0); the screen uses one as
+/* The 0xC8-byte widget (ConstructDisplayObjectB); the screen uses one as
  * a timer for its tile animations and the shipped message. */
 typedef struct ShipWidget {
     SHIP_CONTROL_HEAD;
@@ -238,9 +238,9 @@ SHIP_FIELD(ShipWidget, done, 0xB4);
 SHIP_FIELD(ShipWidget, sound, 0xC0);
 SHIP_CHECK(sizeof(ShipWidget) == sizeof(SceneWidget));
 
-/* The package preview (class CCase, vtable 020c209c; InitSceneControlBase
- * builds it, DestructResourceWidgetBase destroys it, 0x2BC bytes): the case
- * with the creation's title, the description (DrawTwoLineTextPreview) and
+/* The package preview (class CCase, vtable 020c209c; ConstructCaseBase
+ * builds it, DestructCase destroys it, 0x2BC bytes): the case
+ * with the creation's title, the description (DrawCaseText) and
  * 29 sprites (ShipScreen.caseSprites). Its virtual slot 20 releases its
  * resources. */
 typedef struct ShipCase {
@@ -267,12 +267,12 @@ SHIP_CHECK(sizeof(ShipCase) == 0x2BC);
 #define SHIP_SAVING_KIND_STEP 7
 
 /* The screen fade control is SceneFade (wwdiy/menu_ui.h). */
-/* ShowControlWithParams(&fade, SCENE_FADE_IN or SCENE_FADE_OUT, 16, n, 1);
+/* StartDisplayFade(&fade, SCENE_FADE_IN or SCENE_FADE_OUT, 16, n, 1);
  * this screen sets fade.engines to 16 (main) or 48 (both) before some fades
  * out. */
 #define SHIP_FADE_FRAMES 16
 
-/* The script panel (InitPromptSprite, DestructTextPanel; 0x30C bytes,
+/* The script panel (ConstructEventProc, DestructTextPanel; 0x30C bytes,
  * JobScriptPanel in wwdiy/job_editor.h): set up only when
  * CheckScriptSceneReady says a script runs. */
 typedef struct ShipScriptPanel {
@@ -289,9 +289,9 @@ SHIP_CHECK(sizeof(ShipScriptPanel) == 0x30C);
 
 /* ---- The pages -----------------------------------------------------------
  * ShipScreen.page and nextPage. The pages are opened in order by the next
- * button (CommitSceneRecordSelections), which stores the page's choices in
+ * button (PressShipNext), which stores the page's choices in
  * the creation's header, and left backwards by the back button
- * (DispatchSceneRecordAction). */
+ * (PressShipBack). */
 enum ShipPage {
     SHIP_PAGE_START = 0,           /* before the first page (the intro) */
     SHIP_PAGE_PACKAGE = 1,         /* colour and shape: OpenRecordSelectionScreen */
@@ -346,7 +346,7 @@ enum ShipTilemap {
 enum ShipNavButton {
     /* Only on the package page: hidden for lessons, disabled when the next
      * button leaves the page and on the lock page; probably quit
-     * (ShowSceneControlAndClearBuffer). */
+     * (QuitShipping). */
     SHIP_NAV_QUIT = 0,
     SHIP_NAV_BACK = 1,             /* hidden on the package page */
     SHIP_NAV_NEXT = 2              /* probably */
@@ -362,7 +362,7 @@ typedef struct ShipScreen {
     SceneBase base;                          /* 0x00000 */
     /* 0x024C8 [0] Ship0.NCER / Ship0.NANR (the preview, the case, the
      * shipping animation), [1] Ship1.NCER / Ship1.NANR (the choice rows,
-     * the buttons). The files are freed by ReleaseSceneResources_ov016. */
+     * the buttons). The files are freed by ReleaseShipScreenResources. */
     SceneSpriteSet sprites[2];
     /* 0x024E8 MBaseBWindow0.NCGR (Menu/Misc): DrawPromptText draws each
      * page's instruction into it. */
@@ -394,7 +394,7 @@ typedef struct ShipScreen {
     ShipSprite preview[SHIP_PREVIEW_SPRITES]; /* 0x05C18 */
     /* 0x064B8 the shipping animation (layout data_ov016_021e4570): [1] the
      * shape and [2] the logo of the package; [3] and [4] move together
-     * (PlayTimedWidgetSequence); [7] and [8] a second shape and logo. */
+     * (LiftShipFinaleBox); [7] and [8] a second shape and logo. */
     ShipList finaleList;
     ShipSprite finale[SHIP_FINALE_SPRITES];  /* 0x06590 */
     ShipList conveyorList;                   /* 0x07280 */

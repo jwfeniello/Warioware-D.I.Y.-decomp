@@ -1,180 +1,189 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateChannelState main_0201e4dc_usa_UpdateChannelState
-#define QueueChannelTransition target_0201e300
-#define UpdateChannelPendingFlag target_0201ebe0
-#define MemCopyWrapper target_0201856c
-#define HasChannelRequest target_0201e4a8
+#define UpdateMpSession main_0201e4dc_usa_UpdateChannelState
+#define QueueMpStates target_0201e300
+#define UpdateMpBusyFlag target_0201ebe0
+#define PollChannelReadyState target_0201efdc
+#define MpAssertFailed target_0201856c
+#define HasPendingMpError target_0201e4a8
 #define ResetChannelEntry target_0201eb48
 #define ClearChannelPendingFlags target_0201eab0
+#define FinishMpStep target_0201ee1c
+#define WirelessUpdate target_0201a108
 #define RequestChannelTransition target_0201def8
-#define RequestChannelState target_0201ef74
-#define PollChannelReadyState target_0201efdc
+#define RaiseMpError target_0201ef74
+#define RunChannelHandlers target_0201ec24
 #define DisableIrq target_02094b6c
 #define SetIrqDisableBit target_02094b80
 #define GetChannelCurrentState target_0201e16c
 #define MemCopyAsm target_020956d8
 #define LatchChannelFlag target_0201f020
 #define UpdateChannelStates target_0201f048
-#define AdvanceChannelEntry target_0201ee1c
-#define WirelessUpdate target_0201a108
-#define ClearChannelEntries target_0201e908
-#define CancelChannelPendingState target_0201dc84
+#define ResetMpStateMachine target_0201e908
+#define ClearMpError target_0201dc84
 #define RequestChannelClose_0201dd94 target_0201dd94
-#define RunChannelHandlers target_0201ec24
 /* NAMES END */
+#include "wwdiy/multiplayer.h"
 typedef unsigned char u8;
-struct PeerSlot {
-  u8 data[0xc0];
-  unsigned short timer, reserved;
-};
-struct ChannelState {
-  char prefix[0x2378];
-  int state, queue[16];
-  u8 active, advance, cancel, pending, closing, flag, cached, modeA, modeB,
-      flagC5, flagC6, pad;
-  int request, processing;
-  u8 requestChanged, recover, recoverReady, recoverFailed;
-};
 extern "C" {
 unsigned DisableIrq();
 void SetIrqDisableBit(unsigned);
-void MemCopyWrapper(int);
-int HasChannelRequest(u8 *), GetChannelCurrentState(u8 *), QueueChannelTransition(u8 *, int);
+void MpAssertFailed(int);
+int HasPendingMpError(MpMgr *), GetChannelCurrentState(MpMgr *), QueueMpStates(MpMgr *, int);
 void MemCopyAsm(void *, void *, unsigned);
-void UpdateChannelPendingFlag(u8 *), ResetChannelEntry(u8 *), ClearChannelPendingFlags(u8 *, int),
-    LatchChannelFlag(u8 *), UpdateChannelStates(u8 *), AdvanceChannelEntry(u8 *),
-    WirelessUpdate(u8 *), RequestChannelTransition(u8 *), RequestChannelState(u8 *, int),
-    ClearChannelEntries(u8 *), CancelChannelPendingState(u8 *, int), RequestChannelClose_0201dd94(u8 *),
-    PollChannelReadyState(u8 *), RunChannelHandlers(u8 *);
+void UpdateMpBusyFlag(MpMgr *), ResetChannelEntry(MpMgr *), ClearChannelPendingFlags(MpMgr *, int),
+    LatchChannelFlag(MpMgr *), UpdateChannelStates(MpMgr *), FinishMpStep(MpMgr *),
+    WirelessUpdate(MpSRMgr *), RequestChannelTransition(MpMgr *), RaiseMpError(MpMgr *, int),
+    ResetMpStateMachine(MpMgr *), ClearMpError(MpMgr *, int), RequestChannelClose_0201dd94(MpMgr *),
+    PollChannelReadyState(MpMgr *), RunChannelHandlers(MpMgr *);
 }
+/* Disables interrupts for its lifetime. */
 struct InterruptGuard {
   unsigned prior;
   InterruptGuard() : prior(DisableIrq()) {}
   ~InterruptGuard() { SetIrqDisableBit(prior); }
 };
 
-extern "C" void UpdateChannelState(u8 *s) {
-  if (!*(int *)(s + 12))
+/* The session's per-frame update (nothing before the WM buffers exist):
+ * 1. Finishes a reset after an error: on failure resets again, else the
+ *    session is IDLE with an empty queue, and a pending child reconnect
+ *    is queued (MP_STATE_CHILD_MP) instead of the reset.
+ * 2. Latches field17C9, runs the step handlers' state updates and takes
+ *    the result of the last step (FinishMpStep).
+ * 3. While WM is up, runs the send/receive manager (WirelessUpdate); an
+ *    MP_RECORD_2 from the parent ends a child session with
+ *    MP_ERROR_ENDED_BY_PARENT, a full record queue raises
+ *    MP_ERROR_WM_FAILED.
+ * 4. When shutting down and no error is pending: aborts on a fatal error,
+ *    clears another error once nothing is busy, or else ends parent and
+ *    child mode and queues the steps to IDLE and NONE.
+ * 5. Takes over a pending error one frame after it was raised (notifying
+ *    through PollChannelReadyState in that frame); while an error is in
+ *    effect nothing more is done.
+ * 6. Ages the found parents, taking new scan results into free slots
+ *    with a lifetime of parentLifetime + 60 frames, and runs the step
+ *    handlers (RunChannelHandlers).
+ * 7. In IDLE about to connect as a child, takes a requested reconnect. */
+extern "C" void UpdateMpSession(MpMgr *session) {
+  if (!session->wmBuffer)
     return;
-  ChannelState &ch = *(ChannelState *)s;
-  if (ch.recover) {
+  if (session->resetting) {
     InterruptGuard irq;
-    if (!ch.recoverReady) {
-      UpdateChannelPendingFlag(s);
+    if (!session->resetDone) {
+      UpdateMpBusyFlag(session);
       return;
     }
-    if (ch.recoverFailed) {
-      ResetChannelEntry(s);
-      ClearChannelPendingFlags(s, 1);
+    if (session->resetFailed) {
+      ResetChannelEntry(session);
+      ClearChannelPendingFlags(session, 1);
     } else {
-      ch.state = 3;
-      for (int i = 0; i < 16; ++i)
-        ch.queue[i] = 11;
-      ch.active = 0;
-      ch.advance = 0;
-      ch.cancel = 0;
-      ch.flag = 0;
-      if (!s[0x1c90]) {
-        ResetChannelEntry(s);
-        ClearChannelPendingFlags(s, 1);
+      session->state = MP_STATE_IDLE;
+      for (int i = 0; i < MP_STATE_QUEUE_SIZE; ++i)
+        session->stateQueue[i] = MP_STATE_END;
+      session->stepBusy = 0;
+      session->stepDone = 0;
+      session->stepFailed = 0;
+      session->scanning = 0;
+      if (!session->reconnecting) {
+        ResetChannelEntry(session);
+        ClearChannelPendingFlags(session, 1);
       }
-      if (s[0x1c90]) {
-        s[0x1c90] = 0;
-        ++s[0x1c92];
-        QueueChannelTransition(s, 6);
+      if (session->reconnecting) {
+        session->reconnecting = 0;
+        ++session->field1C92;
+        QueueMpStates(session, MP_STATE_CHILD_MP);
       }
     }
-    ch.recover = 0;
-    ch.recoverReady = 0;
-    ch.recoverFailed = 0;
+    session->resetting = 0;
+    session->resetDone = 0;
+    session->resetFailed = 0;
   }
-  LatchChannelFlag(s);
-  UpdateChannelStates(s);
-  AdvanceChannelEntry(s);
-  if (GetChannelCurrentState(s)) {
-    WirelessUpdate(*(u8 **)(s + 0x1750));
-    if ((*(u8 **)(s + 0x1750))[0x151a]) {
-      if (ch.modeA)
-        MemCopyWrapper(0x18a2);
+  LatchChannelFlag(session);
+  UpdateChannelStates(session);
+  FinishMpStep(session);
+  if (GetChannelCurrentState(session)) {
+    WirelessUpdate(session->srMgr);
+    if (session->srMgr->field151A) {
+      if (session->parentMode)
+        MpAssertFailed(0x18a2);
       else {
-        RequestChannelTransition(s);
-        RequestChannelState(s, 4);
+        RequestChannelTransition(session);
+        RaiseMpError(session, MP_ERROR_ENDED_BY_PARENT);
       }
     }
-    if ((*(u8 **)(s + 0x1750))[0x151c])
-      RequestChannelState(s, 5);
+    if (session->srMgr->queueOverflow)
+      RaiseMpError(session, MP_ERROR_WM_FAILED);
   }
-  UpdateChannelPendingFlag(s);
+  UpdateMpBusyFlag(session);
   u8 notify = 0;
   {
     InterruptGuard irq;
-    if (ch.closing) {
-      if (!ch.pending && !ch.state)
-        MemCopyWrapper(0x18d8);
-      if (!HasChannelRequest(s)) {
-        if (ch.processing == 1) {
-          ClearChannelEntries(s);
-          UpdateChannelPendingFlag(s);
-        } else if (!ch.pending) {
-          if (((volatile ChannelState *)s)->processing)
-            CancelChannelPendingState(s, 0);
+    if (session->shuttingDown) {
+      if (!session->busy && !session->state)
+        MpAssertFailed(0x18d8);
+      if (!HasPendingMpError(session)) {
+        if (session->error == MP_ERROR_FATAL) {
+          ResetMpStateMachine(session);
+          UpdateMpBusyFlag(session);
+        } else if (!session->busy) {
+          if (((volatile MpMgr *)session)->error)
+            ClearMpError(session, 0);
           else {
-            if (ch.modeA)
-              RequestChannelClose_0201dd94(s);
-            if (ch.modeB)
-              RequestChannelTransition(s);
-            QueueChannelTransition(s, 3);
-            QueueChannelTransition(s, 0);
+            if (session->parentMode)
+              RequestChannelClose_0201dd94(session);
+            if (session->childMode)
+              RequestChannelTransition(session);
+            QueueMpStates(session, MP_STATE_IDLE);
+            QueueMpStates(session, MP_STATE_NONE);
           }
         }
       }
     }
-    if (HasChannelRequest(s)) {
-      if (ch.requestChanged) {
-        ch.requestChanged = 0;
+    if (HasPendingMpError(session)) {
+      if (session->errorRaised) {
+        session->errorRaised = 0;
         notify = 1;
       } else {
-        ch.processing = ch.request;
-        ch.request = 0;
+        session->error = session->pendingError;
+        session->pendingError = MP_ERROR_NONE;
       }
     }
   }
   if (notify) {
-    PollChannelReadyState(s);
+    PollChannelReadyState(session);
     return;
   }
   {
     InterruptGuard irq;
-    if (ch.processing)
+    if (session->error)
       return;
   }
   {
     InterruptGuard irq;
-    for (int i = 0; i < 4; ++i) {
-      PeerSlot &peer = ((PeerSlot *)(s + 0x1c94))[i];
-      PeerSlot &incoming = ((PeerSlot *)(s + 0x1fa4))[i];
-      if (peer.timer && !--peer.timer)
-        incoming.timer = 0;
-      if (peer.timer && !incoming.timer)
-        peer.timer = 0;
-      else if (incoming.timer == 1) {
-        incoming.timer = 2;
-        MemCopyAsm(&incoming, &peer, 0xc0);
-        peer.timer = *(unsigned short *)(s + 0x26) + 60;
+    for (int i = 0; i < MP_MAX_FOUND_PARENTS; ++i) {
+      MpFoundParent &parent = session->foundParents[i];
+      MpFoundParent &result = session->scanResults[i];
+      if (parent.timer && !--parent.timer)
+        result.timer = 0;
+      if (parent.timer && !result.timer)
+        parent.timer = 0;
+      else if (result.timer == 1) {
+        result.timer = 2;
+        MemCopyAsm(&result, &parent, MP_WM_BSS_DESC_SIZE);
+        parent.timer = session->parentLifetime + 60;
       }
     }
   }
-  RunChannelHandlers(s);
-  if (ch.state == 3 && ch.queue[0] == 5) {
+  RunChannelHandlers(session);
+  if (session->state == MP_STATE_IDLE && session->stateQueue[0] == MP_STATE_CHILD_CONNECTED) {
     u8 reconnect;
     {
       InterruptGuard irq;
-      reconnect = s[0x1c91];
-      s[0x1c91] = 0;
+      reconnect = session->reconnectRequested;
+      session->reconnectRequested = 0;
     }
     if (reconnect) {
-      PollChannelReadyState(s);
-      s[0x1c90] = 1;
+      PollChannelReadyState(session);
+      session->reconnecting = 1;
     }
   }
 }

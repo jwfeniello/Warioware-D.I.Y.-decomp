@@ -1,40 +1,34 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ReleaseChannelEntriesById main_0201c168_usa_ghidra
-#define UpdateChannelRecordQueue_0201bfc8 target_0201bfc8
+#define DropQueuedRecordsForAid main_0201c168_usa_ghidra
+#define RemoveQueuedRecord target_0201bfc8
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/multiplayer.h"
 
-typedef unsigned int uint;
-typedef unsigned char byte;
-typedef int bool;
-typedef unsigned char undefined;
-typedef unsigned short undefined2;
-#define true 1
-#define false 0
-extern void UpdateChannelRecordQueue_0201bfc8();
+extern void RemoveQueuedRecord();
 
-void ReleaseChannelEntriesById(undefined *arg0,int arg1)
-
+/* Takes every queued record for `aid` out of the send queue, clearing its
+ * resend interval first so it is not queued again. The scan restarts
+ * after each removal because the queue shifts. */
+void DropQueuedRecordsForAid(MpSRMgr *manager, int aid)
 {
-  undefined *arg1_00;
-  uint uVar1;
-  bool bVar2;
-  
+  MpRecord *record;
+  unsigned i;
+  int found;
+
   do {
-    bVar2 = false;
-    for (uVar1 = 0; uVar1 < *(uint *)(arg0 + 0x8ac); uVar1 = uVar1 + 1) {
-      arg1_00 = *(undefined **)(arg0 + uVar1 * 4 + 0x7ac);
-      bVar2 = (uint)(byte)arg1_00[0x10] == arg1;
-      if (bVar2) {
-        *(undefined2 *)(arg1_00 + 0x14) = 0;
-        UpdateChannelRecordQueue_0201bfc8(arg0,arg1_00);
+    found = 0;
+    for (i = 0; i < manager->queueCount; i = i + 1) {
+      record = manager->queue[i];
+      found = (unsigned)record->aid == aid;
+      if (found) {
+        record->interval = 0;
+        RemoveQueuedRecord(manager, record);
         break;
       }
     }
-    if (!bVar2) {
+    if (!found) {
       return;
     }
-  } while( true );
+  } while (1);
 }
-

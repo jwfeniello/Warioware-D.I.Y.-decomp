@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AttachSwingSpritesToList ov004_021dedb0_usa_cppvirtual
-#define AttachChildToVector_02010eb0 target_02010eb0_a2
+#define AddDisplayChild target_02010eb0_a2
 #define SetSpriteAnimParams target_020118bc_a4
 /* NAMES END */
 typedef int s32;
@@ -26,7 +26,7 @@ struct SpriteMethods {
     virtual void method_13();
     virtual int setLayout(...);
 };
-extern "C" void AttachChildToVector_02010eb0(void *, void *);
+extern "C" void AddDisplayChild(void *, void *);
 extern "C" void SetSpriteAnimParams(void *, s32, s32, s32);
 
 #define LAYOUT_WORDS 16                /* one 64-byte layout record */
@@ -47,7 +47,7 @@ extern "C" void AttachSwingSpritesToList(void *list, int sprites, int *layouts, 
     SetSpriteAnimParams(sprite, palette, characters, flags);
     ((SpriteMethods *)(sprite))->setLayout(layouts + i * LAYOUT_WORDS, receiver);
     ((CompanySwingSprite *)sprite)->sprite.id = (char)i;
-    AttachChildToVector_02010eb0(list, sprite);
+    AddDisplayChild(list, sprite);
   }
   return;
 }

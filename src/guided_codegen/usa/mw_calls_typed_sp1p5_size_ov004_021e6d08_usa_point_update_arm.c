@@ -4,7 +4,7 @@
 #define gSaveManagerHigh target_021cad24
 #define OpenJobSavingWindow target_021e6848
 #define gSaveManager target_021a2d24
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define OpenRecordEntry target_0202bff0
 #define ActivateButtonAndPlaySound target_02037bd4
 #define GetCompanyListSelection target_021ea560
@@ -26,7 +26,7 @@ extern u8 gCompanyRoom;
 extern SaveManagerHigh gSaveManagerHigh;
 extern SaveManager gSaveManager;
 extern s32 gCompanyCallbacks[];
-void ShowControlWithParams(SceneFade *fade, s32 mode, s32 frames, s32 v, s8 w);
+void StartDisplayFade(SceneFade *fade, s32 mode, s32 frames, s32 v, s8 w);
 void OpenRecordEntry(SaveManager *save, u8 *buffer, s32 kind, s32 group, s32 index);
 void ActivateButtonAndPlaySound(CompanyScene *scene, CompanySprite *button, s32 state, s32 animation, s32 sound);
 void OpenJobSavingWindow(CompanyScene *scene);
@@ -49,7 +49,7 @@ void StartSelectedJob(CompanyScene *scene, CompanySprite *button) {
         OpenJobSavingWindow(scene);
         return;
     }
-    ShowControlWithParams(&scene->fade, SCENE_FADE_OUT, COMPANY_FADE_FRAMES, 1, 1);
+    StartDisplayFade(&scene->fade, SCENE_FADE_OUT, COMPANY_FADE_FRAMES, 1, 1);
     {
         struct Point { s32 x, y; } point;
         point.x = VOLATILE(gCompanyCallbacks[COMPANY_CALLBACK_START_JOB * 2]);

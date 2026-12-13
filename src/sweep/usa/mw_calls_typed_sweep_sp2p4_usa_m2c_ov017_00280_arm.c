@@ -5,9 +5,9 @@
 #define OpenObjectAnimationSelector_021fbcb0 ov017_021fbcb0_usa_m2c_sweep_sp2p4_byte
 #define gGraphicsMenuObject target_021a2c64
 #define ResetAnimationIfActive target_0200e460
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
-#define SetModeIfChanged target_020176c4
+#define SetHelpText target_020176c4
 #define PopulateObjectAnimationSelector target_021fd148
 #define RenderResizedAnimationFrames target_021fdd2c
 #define SetUpAnimationPlayer target_021ff4e0
@@ -28,9 +28,9 @@ typedef unsigned char u8;
 
 void SetSpriteAnimationIndex(void *, s16);
 void ResetAnimationIfActive(GraphicsWidget *);
-void SetAnimationActive(GraphicsWidget *, s32);
+void SetMotionReverse(GraphicsWidget *, s32);
 void MoveWidgetToAbsolutePositionAlt(GraphicsWidgetList *, s32, s32, s32, s32);
-void SetModeIfChanged(void *, s32);
+void SetHelpText(void *, s32);
 void PopulateObjectAnimationSelector(GraphicsObjectMenu *, s32, s32);
 void RenderResizedAnimationFrames(GraphicsObjectMenu *, s32, s32, s32);
 void DrawAnimationNameLabel(GraphicsObjectMenu *);
@@ -59,7 +59,7 @@ void OpenFrameEditorObjectSelector_021fbbbc(GraphicsObjectMenu *menu) {
     s32 size;
 
     menu->controlFlags &= ~GRAPHICS_SCENE_BUSY;
-    SetAnimationActive(&menu->menuButtons[5], 0);
+    SetMotionReverse(&menu->menuButtons[5], 0);
     ResetAnimationIfActive(&menu->menuButtons[5]);
     PopulateObjectAnimationSelector(menu, gGraphicsMenuObject, gGraphicsMenuAnimation);
     size = GetObjectSize(gSaveManagerHigh.game, gGraphicsMenuObject);
@@ -69,7 +69,7 @@ void OpenFrameEditorObjectSelector_021fbbbc(GraphicsObjectMenu *menu) {
     DrawAnimationNameLabel(menu);
     SetFrameEditorPanelCallback(menu, 0, 1, 1);
     MoveWidgetToAbsolutePositionAlt(&menu->digitList, 0, 0, 8, 4);
-    SetModeIfChanged(menu->helpText, GetMessageString(gMessageBank, 0x110000));
+    SetHelpText(menu->helpText, GetMessageString(gMessageBank, 0x110000));
 }
 
 /* OpenFrameEditorObjectSelector_021fbbbc without the busy flag, the object
@@ -77,7 +77,7 @@ void OpenFrameEditorObjectSelector_021fbbbc(GraphicsObjectMenu *menu) {
 void OpenObjectAnimationSelector_021fbcb0(GraphicsObjectMenu *menu) {
     s32 size;
 
-    SetAnimationActive(&menu->menuButtons[5], 0);
+    SetMotionReverse(&menu->menuButtons[5], 0);
     ResetAnimationIfActive(&menu->menuButtons[5]);
     PopulateObjectAnimationSelector(menu, gGraphicsMenuObject, gGraphicsMenuAnimation);
     size = GetObjectSize(gSaveManagerHigh.game, gGraphicsMenuObject);
@@ -85,5 +85,5 @@ void OpenObjectAnimationSelector_021fbcb0(GraphicsObjectMenu *menu) {
     RenderResizedAnimationFrames(menu, size, 0, 0);
     SetUpAnimationPlayer(menu, size);
     MoveWidgetToAbsolutePositionAlt(&menu->digitList, 0, 0, 8, 4);
-    SetModeIfChanged(menu->helpText, GetMessageString(gMessageBank, 0x110000));
+    SetHelpText(menu->helpText, GetMessageString(gMessageBank, 0x110000));
 }

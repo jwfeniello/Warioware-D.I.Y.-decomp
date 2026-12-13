@@ -9,7 +9,7 @@
 #define SetEntryAnimation target_02011960
 #define InitTempoTiming target_020346e8
 #define PositionArrangementTimelineMarkers target_021e1d4c
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define ShowRecordSongLength target_021e1f64
 #define ShowRecordPlaybackTime target_021e1e60
 #define PlaySoundEffect target_02005ba4
@@ -32,7 +32,7 @@ void MoveWidgetToAbsolutePositionAlt(...);
 void SetEntryAnimation(...);
 void InitTempoTiming(...);
 void PositionArrangementTimelineMarkers(...);
-void UpdateAnimationTimer(...);
+void ClearMotion(...);
 void ShowRecordSongLength(...);
 void ShowRecordPlaybackTime(...);
 void PlaySoundEffect(...);
@@ -77,7 +77,7 @@ void ov013_021e0dc0_usa_Function(void *self)
     target_0219f010[0xd3] = 0;
     InitTempoTiming(P(0x1862c), 0);
     PositionArrangementTimelineMarkers(self);
-    UpdateAnimationTimer(P(0x6d34));
+    ClearMotion(P(0x6d34));
     SetSpriteAnimationIndex(P(0x6dd8), gSaveWriteRecord[0x100] != 0 ? 0x4f : 0x4c);
     ShowRecordSongLength(self);
     ShowRecordPlaybackTime(self);

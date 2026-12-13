@@ -9,9 +9,10 @@
 #define LoadSceneBackgroundCharData target_02008a28
 #define LoadTileResourceAt target_02008fac
 #define GetSpriteShapeSizeIndex target_02007eb0
+#define gOamSystem target_021a0b70
 #define gPlayMaxLives target_021a2c44
 #define PlaySoundIfEnabled target_02005b84
-#define LoadSceneResourceMemory target_0200b1c0
+#define QueueObjCharData target_0200b1c0
 #define ApplySceneLayerStep_021ed7c4 target_021ed7c4
 #define ApplySceneLayerStep_021ed69c target_021ed69c
 #define LinearInterpolate target_0200c4b8
@@ -35,7 +36,7 @@ extern u8 gMainBg1[];
 extern u8 target_021a0af8[];
 extern u8 gSubBg1[];
 extern u8 target_02215d3c[];
-extern u8 target_021a0b70[];
+extern u8 gOamSystem[];
 extern u8 target_021ee708[];
 struct DisplayState {
   u8 pad0[0x10]; s32 main_ctrl; u8 pad14[0x104];
@@ -59,7 +60,7 @@ extern int gPlayMaxLives;
 void PlaySoundIfEnabled(u8 *, int), PlaySoundEffect(u8 *, int),
     SetAnimationIfChanged(u8 *, int), SetSpriteAnimationIndex(u8 *, int),
     SetControlVisibility(u8 *, int), LoadPaletteFromBuffer(u8 *, u8 *, int),
-    LoadSceneResourceMemory(u8 *, int, u8 *, int, int),
+    QueueObjCharData(u8 *, int, u8 *, int, int),
     ApplySceneLayerStep_021ed7c4(u8 *, int, u8 *, int),
     ApplySceneLayerStep_021ed69c(u8 *, int, u8 *, int), LoadSceneBackgroundCharData(int, u8 *, int, int),
     LoadTileResourceAt(u8 *, int, u8 *), SetSpritePosition_021e920c(u8 *, short, short);
@@ -231,7 +232,7 @@ extern "C" void AnimateEndingCharacterSequence(u8 *s,
       *(s32 *)(s + 0x45010) = -1;
       LoadPaletteFromBuffer(((0xC * GetSpriteShapeSizeIndex(0x18)) + gPalettes),
                       target_0223e3d0, 0);
-      LoadSceneResourceMemory(target_021a0b70, 0x10, target_0223e594, 0, 1U);
+      QueueObjCharData(gOamSystem, 0x10, target_0223e594, 0, 1U);
       SetSpriteAnimationIndex(s + 0x459C8, 5);
       *(s16 *)(s + 0x45914) = 0x86;
       *(s16 *)(s + 0x45916) = 0x8D;
@@ -279,7 +280,7 @@ extern "C" void AnimateEndingCharacterSequence(u8 *s,
       SetControlVisibility(s + 0x44E94, 1);
       LoadPaletteFromBuffer(((0xC * GetSpriteShapeSizeIndex(0x18)) + gPalettes),
                       target_021f0d50, 0);
-      LoadSceneResourceMemory(target_021a0b70, 0x10, target_02215d3c, 0, 1U);
+      QueueObjCharData(gOamSystem, 0x10, target_02215d3c, 0, 1U);
       PlaySoundIfEnabled((s + 0x411C8), 0x1EC);
       *(s32 *)(s + 0x45784) = 2;
     }

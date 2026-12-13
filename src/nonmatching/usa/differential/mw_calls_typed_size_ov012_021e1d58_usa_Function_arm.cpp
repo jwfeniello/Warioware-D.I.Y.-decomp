@@ -10,7 +10,7 @@
 #define IsMakerCommandLocked target_021e9f64
 #define IsMakerTitleLocked target_021e9fb8
 #define IsMakerLengthLocked target_021e9ffc
-#define SetAnimationCallback target_0200ee5c
+#define PlayMotionWithCallback target_0200ee5c
 #define gSaveWriteRecord target_021cb850
 #define gMessageBank target_021a2760
 #define IsObjectSlotUsed target_02030964
@@ -23,12 +23,13 @@
 #define IsMakerSongLocked target_021e9ebc
 #define IsMakerRulesLocked target_021e9f10
 #define ActivateButtonAndPlaySound target_02037bd4
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 #define DrawEditorPromptBackground target_02038ca0
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define ResetMenuSoundState target_02005f8c
 #define gSaveManagerHigh target_021cad24
 #define gMakerCallbacks target_021ecd00
+#define gSound target_020ca010
 /* NAMES END */
 typedef unsigned char u8;
 typedef signed short s16;
@@ -57,11 +58,11 @@ int IsMakerObjectLocked(void *, int);
 int IsMakerSongLocked(void *);
 int IsMakerRulesLocked(void *);
 void ActivateButtonAndPlaySound(void *, int, int, int, int);
-void RestartControlAnimation(void *, int);
+void StartMotionDelay(void *, int);
 void DrawEditorPromptBackground(void *, void *, int);
-void ShowControlWithParams(void *, int, int, int, int);
+void StartDisplayFade(void *, int, int, int, int);
 void ResetMenuSoundState(void *, int);
-void SetAnimationCallback(void *, int, u32, u32);
+void PlayMotionWithCallback(void *, int, u32, u32);
 
 extern s32 gMakerArtItem;
 extern s32 gMakerAssemblyItem;
@@ -70,7 +71,7 @@ extern u8 *gSaveWriteRecord;
 extern u8 gSaveManagerHigh[];
 extern u8 gMakerCallbacks[];
 extern u8 gMessageBank[];
-extern u8 target_020ca010[];
+extern u8 gSound[];
 extern Pair gNoCallback;
 }
 
@@ -82,7 +83,7 @@ extern Pair gNoCallback;
   do {                                                                         \
     SHOW(r);                                                                   \
     self[0x58] |= 0x80;                                                        \
-    RestartControlAnimation(self + 0x38, 8);                                           \
+    StartMotionDelay(self + 0x38, 8);                                           \
     W(0xec) = E(o);                                                            \
     W(0xf0) = E((o) + 4) - 0x70;                                               \
   } while (0)
@@ -153,12 +154,12 @@ extern "C" void PressMakerEditButton(u8 *self, int arg) {
     }
     break;
   }
-  ShowControlWithParams(self + 0x1e414, 2, 0x10, 1, 1);
+  StartDisplayFade(self + 0x1e414, 2, 0x10, 1, 1);
   W(0x1e4c8) = E(0x390);
   W(0x1e4cc) = E(0x394) - 0x70;
-  ResetMenuSoundState(target_020ca010, 0x10);
+  ResetMenuSoundState(gSound, 0x10);
   if (STATE == 0 && gMakerArtItem != 0) {
-    SetAnimationCallback(self + 0xcca4, 0, gNoCallback.a, gNoCallback.b);
-    SetAnimationCallback(self + 0xd05c, 0, gNoCallback.a, gNoCallback.b);
+    PlayMotionWithCallback(self + 0xcca4, 0, gNoCallback.a, gNoCallback.b);
+    PlayMotionWithCallback(self + 0xd05c, 0, gNoCallback.a, gNoCallback.b);
   }
 }

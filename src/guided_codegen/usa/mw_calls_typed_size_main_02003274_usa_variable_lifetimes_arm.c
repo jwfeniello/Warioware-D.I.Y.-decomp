@@ -1,40 +1,45 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define WaitCardReadStatus main_02003274_usa_variable_lifetimes
+#define WaitCardReady main_02003274_usa_variable_lifetimes
 #define CardReadStatusByte target_02003068
 /* NAMES END */
+#include "wwdiy/system.h"
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern u8 target_020c94a8[];
+#define REG_VCOUNT (*(volatile u16 *)0x4000006u)
 extern unsigned char CardReadStatusByte();
 
-int  WaitCardReadStatus(int a1)
+/* Polls the save chip's status until it reports ready, giving up after
+ * `limit` changes of the scanline counter (no limit when negative).
+ * Stores each status in gCardNand.status and, once ready, its bits 2-3 in
+ * statusBits. Returns 0 on CARD_STATUS_ERROR or a timeout, 1 when ready. */
+int WaitCardReady(int limit)
 {
-  int v4; 
-  unsigned int v3; 
-  int v2; 
+  int line;
+  unsigned int status;
+  int waited;
 
-  v2 = 1;
-  v3 = CardReadStatusByte((*(u32 *)(target_020c94a8 + 0x44)));
-  (*(u32 *)(target_020c94a8 + 0x30)) = v3;
-  if ( (v3 & 0x80) != 0 )
+  waited = 1;
+  status = CardReadStatusByte(gCardNand.commandFlags);
+  gCardNand.status = status;
+  if ( (status & CARD_STATUS_ERROR) != 0 )
     return 0;
-  v4 = (*(volatile u16 *)0x4000006u);
-  while ( (v3 & 0x20) == 0 )
+  line = REG_VCOUNT;
+  while ( (status & CARD_STATUS_READY) == 0 )
   {
-    if ( a1 >= 0 && v4 != (*(volatile u16 *)0x4000006u) )
+    if ( limit >= 0 && line != REG_VCOUNT )
     {
-      if ( ++v2 > a1 )
+      if ( ++waited > limit )
         return 0;
-      v4 = (*(volatile u16 *)0x4000006u);
+      line = REG_VCOUNT;
     }
-    v3 = CardReadStatusByte((*(u32 *)(target_020c94a8 + 0x44)));
-    (*(u32 *)(target_020c94a8 + 0x30)) = v3;
-    if ( (v3 & 0x80) != 0 )
+    status = CardReadStatusByte(gCardNand.commandFlags);
+    gCardNand.status = status;
+    if ( (status & CARD_STATUS_ERROR) != 0 )
       return 0;
   }
-  (*(u32 *)(target_020c94a8 + 0x2c)) = (v3 >> 2) & 3;
+  gCardNand.statusBits = (status >> 2) & 3;
   return 1;
 }

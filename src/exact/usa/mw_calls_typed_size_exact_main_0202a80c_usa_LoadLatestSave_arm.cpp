@@ -1,12 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadLatestSave main_0202a80c_usa_LoadLatestSave
+#define ReadBackupData target_02006d1c
+#define gSound target_020ca010
 #define gMenuEntryCounts target_020c0df0
 /* NAMES END */
 #include "wwdiy/save.h"
 
 #define FreeSaveDataBuffer target_0202b2c0
 #define InitFileHandle target_02098a98
-#define ReadDeviceDataWithRetry target_02006d1c
+#define ReadDeviceDataWithRetry ReadBackupData
 #define ResetSaveDataAndMarkDirty target_0202876c
 #define MemFill32 target_02095568
 #define FreeHeapLocked target_0200274c
@@ -16,7 +18,7 @@
 #define SaveMatchesMacAddress target_02028870
 #define GetCurrentDayNumber target_0202d37c
 #define gBackupDevice target_0219f920  // cartridge backup (save) device
-#define SoundSettings target_020ca010
+#define SoundSettings gSound
 #define MenuEntryCounts gMenuEntryCounts
 extern "C" {
 extern u8 gBackupDevice[], SoundSettings[];

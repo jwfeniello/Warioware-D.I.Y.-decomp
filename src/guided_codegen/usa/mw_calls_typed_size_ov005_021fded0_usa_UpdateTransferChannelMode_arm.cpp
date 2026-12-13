@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateTransferChannelMode ov005_021fded0_usa_UpdateTransferChannelMode
+#define gMpMgr target_021a2b34
 #define gNoCallback target_020bfc00
 #define GetTransferChannelMode target_0201dc78
 #define GetChannelCurrentState target_0201e16c
@@ -10,7 +11,7 @@
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
 extern "C" {
-extern u8 *target_021a2b34;
+extern u8 *gMpMgr;
 extern MemberCallbackRecord target_02204fa0[], gNoCallback;
 int GetTransferChannelMode(u8 *), GetChannelCurrentState(u8 *);
 void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
@@ -18,7 +19,7 @@ void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
 }
 
 extern "C" void UpdateTransferChannelMode(u8 *s) {
-  u8 *channel = target_021a2b34;
+  u8 *channel = gMpMgr;
   int wait = 0;
   switch (GetTransferChannelMode(channel)) {
   case 0:

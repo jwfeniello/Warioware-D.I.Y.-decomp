@@ -14,11 +14,11 @@
  *                      vtable 020c1d28
  *   5CCase             CreationCase below, vtable 020c209c
  *   16CTutorialBalloon TutorialBalloon below (SceneBase.panel), built by
- *                      ConstructPanel (0x02043d54), vtable 020c2164,
+ *                      ConstructTutorialBalloon (0x02043d54), vtable 020c2164,
  *                      0x1404 bytes
  *   5CMask             MenuMask below, a CDisplayObject (not a CSprite),
  *                      vtable 020c2244; its update is
- *                      UpdateCircleWindowTransition (0x02045e6c)
+ *                      UpdateMask (0x02045e6c)
  *   10CEventProc       EventProc below, the tutorial script runner, vtable
  *                      020c2860
  *
@@ -94,7 +94,7 @@ MENU_UI_CHECK(sizeof(MenuLayout) == 0x40);
 #define MENU_NO_SOUND (-1)
 
 /* The 0x170-byte sprite control (C++ class CSprite, RTTI 020c054c; built by
- * ConstructWidgetList_02011758, destroyed by DestructWidget_02012898, which
+ * ConstructSpriteB, destroyed by DestructWidget_02012898, which
  * frees `image`, `sound` and `motion`). The same class as SceneSprite in
  * wwdiy/scene.h and PlayWidget in wwdiy/microgame_play.h; this view names
  * the fields the menus use. */
@@ -108,10 +108,10 @@ typedef struct MenuSprite {
     void *parent;
     int timer;                     /* 0x0C 20.12 ticks */
     /* 0x10 the position on the screen, probably: x and y with the lists'
-     * positions added. The D.I.Y. Data grid (ov010 ScrollSceneGrid) tests
+     * positions added. The D.I.Y. Data grid (ov010 UpdateDiyData) tests
      * screenX against the visible range while its list scrolls, ov004's
      * lists compare the touch with it, and the shelf passes the touch
-     * minus it to the sprite's virtual slot 10 (HandleTouchDragCallback),
+     * minus it to the sprite's virtual slot 10 (MoveShelfSprite9534ToTouch),
      * probably a move by that much. */
     short screenX;
     short screenY;                 /* 0x12 */
@@ -133,12 +133,12 @@ typedef struct MenuSprite {
     unsigned char flags21;         /* 0x21 MENU_CONTROL_HELD */
     unsigned char pad22[0x24 - 0x22];
     union {
-        /* 0x24 its keyframe animation, 0x1C bytes (StartWidgetMotionDefault;
-         * UpdateAnimationTimer resets it). */
+        /* 0x24 its keyframe animation, 0x1C bytes (PushShownMotionKeyframe;
+         * ClearMotion resets it). */
         unsigned char motion[0x1C];
         struct {
             unsigned char motionPad24[0x2C - 0x24];
-            /* 0x2C motion + 8: bit 0 runs the animation (SetAnimationActive);
+            /* 0x2C motion + 8: bit 0 runs the animation (SetMotionReverse);
              * bit 1 loops it, probably (the shelf sets it for a swing). */
             unsigned char motionFlags;
             unsigned char motionPad2D[0x38 - 0x2D];
@@ -218,8 +218,8 @@ typedef struct MenuWidget {
     unsigned char pad18[0x20 - 0x18];
     unsigned char flags;           /* 0x20 MENU_CONTROL_VISIBLE, SCENE_CONTROL_LOCKED */
     unsigned char pad21[0x24 - 0x21];
-    /* 0x24 its keyframe animation, 0x1C bytes: StartWidgetMotionDefault
-     * adds keyframes, UpdateAnimationTimer resets it. */
+    /* 0x24 its keyframe animation, 0x1C bytes: PushShownMotionKeyframe
+     * adds keyframes, ClearMotion resets it. */
     unsigned char motion[0x16];
     short motionY;                 /* 0x3A the motion's y (motion + 0x16) */
     unsigned char pad3C[0x58 - 0x3C];
@@ -246,7 +246,7 @@ typedef struct MenuList {
     void *vtable;
     unsigned char pad4[0x8 - 0x4];
     /* 0x08 the list it is attached to, as MenuSprite.parent; CEventProc
-     * reads its scene here (ResetScriptSceneState). */
+     * reads its scene here (EndTutorialScript). */
     void *parent;
     int timer;                     /* 0x0C 20.12 ticks */
     unsigned char pad10[0x14 - 0x10];
@@ -310,13 +310,13 @@ typedef struct MenuCharCanvasMethods {
  * The scene base's message bar moves widgets[MENU_BAR_WIDGET]
  * (InitializePromptTextLayers gives it x 2, y 32 and the step
  * SCENE_STEP_BG_SCROLL_1E4); while it is not at y MENU_BAR_REST_Y,
- * SetWidgetValueAndAnimate and HideEditorPanelWithMotion move it there.
+ * ShowMessageBarText and ReturnMessageBar move it there.
  * A second entry of gSceneSteps runs UpdateMessageBar: */
 #define MENU_BAR_WIDGET 2
 #define MENU_BAR_REST_Y 32
 #define MENU_SCENE_STEP_UPDATE_BAR_ALT 22  /* 02037438 UpdateMessageBar */
 /* 02037180 ClosePromptSingleAlt, the copy of SCENE_STEP_CLOSE_SINGLE that
- * HideTransferPromptControls starts. */
+ * CancelPromptWindow starts. */
 #define MENU_SCENE_STEP_CLOSE_SINGLE_ALT 7
 /* The usual prompt sounds (SceneBase.openSound and closeSound): the
  * constructor sets them, SizePromptToText callers pass them and the choice
@@ -330,10 +330,10 @@ typedef struct MenuCharCanvasMethods {
  * ov008, ov012-ov015 and ov017 open it): a widget list whose children are
  * 65 character keys in a 13 x 5 grid, three page tabs, the typed text as
  * one sprite per character cell, and the backspace, OK, cancel and random
- * buttons. ConstructSceneMenuControls (0x0203a888) builds it,
- * InitializeNameKeyboardLayout (0x0203ac8c) loads its sprites and places
- * everything, OpenTextInputEditor loads a starting text, and the scene reads
- * the result with WriteEditedText_0203b55c from its onConfirm callback.
+ * buttons. ConstructKeyboard (0x0203a888) builds it,
+ * LoadKeyboard (0x0203ac8c) loads its sprites and places
+ * everything, SetKeyboardText loads a starting text, and the scene reads
+ * the result with GetKeyboardResult from its onConfirm callback.
  *
  * Text is kept as KEYBOARD_CELLS cells of up to three UTF-8 bytes; an
  * empty cell is three zero bytes. */
@@ -379,11 +379,11 @@ typedef struct Keyboard {
     /* 0x0000 the base class: a widget list (ConstructMenuControlBase,
      * vtable 020c1b7c); every key and button is attached to it and runs
      * its callbacks on it. flags bit 7 (SCENE_CONTROL_LOCKED) is set once
-     * OK is accepted and cleared by ResetTextEditorState. */
+     * OK is accepted and cleared by ResetKeyboardResult. */
     SceneList list;
     SceneSpriteSet sprites;        /* 0x00D8 KB.NCER and KB.NANR (InitializeNameKeyboardLayout) */
     /* 0x00E8 the 16 x 16 key backgrounds, copied from the tiles of
-     * keyFaceSprite and keyFacePressedSprite; DrawGlyph draws a key's
+     * keyFaceSprite and keyFacePressedSprite; DrawKeyboardGlyph draws a key's
      * character on one of them. */
     CanvasSurface keyFace;
     CanvasSurface keyFacePressed;  /* 0x0110 */
@@ -392,22 +392,22 @@ typedef struct Keyboard {
     /* 0x06E0 the character keys, 13 a row; key i has id i and the press
      * handler func_0203b6f4. */
     MenuSprite keys[KEYBOARD_KEYS];
-    /* 0x6450 the page tabs (SelectItemAndPlaySound), shown in
+    /* 0x6450 the page tabs (PressKeyboardPageTab), shown in
      * KEYBOARD_LAYOUT_FULL only. */
     MenuSprite pageTabs[KEYBOARD_PAGES];
     MenuSprite sprites68A0[10];    /* 0x68A0 built and destroyed only; use unknown */
-    /* 0x7700 deletes the character before the cursor (DrawTextEntryGlyphs);
-     * SetTextEditorCursorOrigin places it by layout. */
+    /* 0x7700 deletes the character before the cursor (PressKeyboardBackspace);
+     * PlaceKeyboardBackspace places it by layout. */
     MenuSprite backspaceButton;
     /* 0x7870 the typed text, one sprite per cell (id = cell index,
-     * SelectTextEditorItemWithSound moves the cursor there). */
+     * PressKeyboardCell moves the cursor there). */
     MenuSprite cells[KEYBOARD_CELLS];
-    /* 0xAC30 OK (HandleTextEditorInput); enabled by RefreshTextEditorLines.
+    /* 0xAC30 OK (PressKeyboardOk); enabled by UpdateKeyboardOkButton.
      * It shows animation okAnimation. */
     MenuSprite okButton;
     MenuSprite cancelButton;       /* 0xADA0 (PlayCastSpriteAnimationAndSound); animation cancelAnimation */
-    /* 0xAF10 fills the text from randomText (HandleTextInputKey); hidden
-     * unless the scene shows it (OpenTextEditorField). */
+    /* 0xAF10 fills the text from randomText (PressKeyboardRandom); hidden
+     * unless the scene shows it (ShowKeyboardRandomButton). */
     MenuSprite randomButton;
     MenuSprite cursor;             /* 0xB080 marks cells[cursorIndex] */
     MenuSprite keyFaceSprite;      /* 0xB1F0 not attached; the source of keyFace */
@@ -417,7 +417,7 @@ typedef struct Keyboard {
     int length;                    /* 0xB4D8 cells the text may use, at most KEYBOARD_CELLS */
     int cursorIndex;               /* 0xB4DC the cell typed into next */
     unsigned char text[KEYBOARD_CELLS][KEYBOARD_CELL_BYTES];     /* 0xB4E0 the text being typed */
-    /* 0xB54C the text the keyboard was opened with (LoadTextEditorLinesFromString);
+    /* 0xB54C the text the keyboard was opened with (LoadKeyboardText);
      * OK on a blank text puts it back. */
     unsigned char original[KEYBOARD_CELLS][KEYBOARD_CELL_BYTES];
     /* 0xB5B8 the accepted text, copied from `text` by OK (blank cells
@@ -430,7 +430,7 @@ typedef struct Keyboard {
     short okAnimation;             /* 0xB628 0 at construction */
     short cancelAnimation;         /* 0xB62A 2 at construction */
     /* 0xB62C when set, pages 0 and 1 show messages 29 and 30 instead
-     * (GetObjectKindLabelText; the test does not look at the layout).
+     * (GetKeyboardKeyString; the test does not look at the layout).
      * ov012 sets it for one of its three text fields. */
     unsigned char alternateKeys;
     unsigned char padB62D[3];
@@ -496,16 +496,16 @@ enum KeyboardHandler {
  * Its update (0x02039e48) does nothing while `state` is 0; otherwise it
  * steps `sequence` and switches on `state` (cases 0-22). Once `finished`
  * is set it waits until timer reaches 60 frames and calls
- * FireWidgetCallbackAndPlaySound, which clears `state`, calls `done` and
+ * FinishPromptSprite, which clears `state`, calls `done` and
  * plays sound 89. The screens keep one as promptSprite (ov002, ov006,
  * ov008) or as the saving window shown while a creation is saved
  * (savingSprite or savingWindow: ov013-ov016); GetScenePromptConfig starts
- * its animation and ConfigurePromptWindow_020386ec opens the prompt with
+ * its animation and ShowPromptPlain opens the prompt with
  * it. */
 typedef struct MenuPromptSprite {
     MenuSprite sprite;
     int state;                     /* 0x170 0 idle; the update's case */
-    /* 0x174 a sequence counter (ClearFiveWords at construction,
+    /* 0x174 a sequence counter (ClearSequenceCounter at construction,
      * AdvanceSequenceCounter every frame); the update reads [0]. */
     int sequence[5];
     unsigned char finished;        /* 0x188 set by the update when its sequence ends */
@@ -520,9 +520,9 @@ MENU_UI_CHECK(sizeof(MenuPromptSprite) == 0x190);
 #define MENU_PROMPT_SPRITE_SOUND 89    /* played when it finishes */
 
 /* ---- The screen fade -----------------------------------------------------
- * The 0xDC-byte fade control (ConstructListControl 0x02011f90; the
+ * The 0xDC-byte fade control (ConstructDisplayFade 0x02011f90; the
  * destructor frees `motion` and `sound`), used by every menu screen.
- * ShowControlWithParams(fade, mode, frames, ...) starts it: mode
+ * StartDisplayFade(fade, mode, frames, ...) starts it: mode
  * SCENE_FADE_IN fades in, SCENE_FADE_OUT out; `done` runs when it ends. */
 typedef struct SceneFade {
     void *vtable;
@@ -565,16 +565,16 @@ MENU_UI_CHECK(sizeof(SceneFade) == 0xDC);
  * more slot off the pages (SHELF_EXTRA_SLOT_X/Y; slot pageCount * 18).
  * The player drags an item to another slot to swap the two, and pressing
  * an item selects it and loads it (LoadSaveRecordFromArchive) for the
- * scene to show. ov002 and ov005 build it (ConstructMenuSceneControls
+ * scene to show. ov002 and ov005 build it (ConstructShelf
  * 0x0203d560), the shop embeds one (ShopScene.shelf in wwdiy/shop.h).
  *
  * The slot order is edited on `record`, a heap copy of the save record;
- * SaveData (0x020401b0) copies it back to gSaveManager. */
+ * WriteShelfRecord (0x020401b0) copies it back to gSaveManager. */
 #define SHELF_ITEMS 91                 /* 0x5B items: 90 slots and the extra slot */
 #define SHELF_PAGE_SLOTS 18            /* slots a page (SAVE_ITEM_ROW) */
 #define SHELF_COLUMNS 6
 #define SHELF_PAGE_TABS 5
-/* Slot positions (GetMenuItemPositionY, GetKeyboardKeyXPosition): slot s
+/* Slot positions (GetShelfSlotX, GetShelfSlotY): slot s
  * of page p at x = p * SHELF_PAGE_WIDTH + 48 + (s % 6) * 32,
  * y = 81 + (s / 6) * 34 on the strip; the extra slot at (32, 34). */
 #define SHELF_PAGE_WIDTH 216
@@ -585,8 +585,8 @@ MENU_UI_CHECK(sizeof(SceneFade) == 0xDC);
  * (GetSaveRecordTableEntry(record, kind, 90)): the slot after five pages. */
 #define SHELF_EXTRA_SLOT_ENTRY 90
 /* Frames a dragged item must hover over a page tab or arrow before the
- * page changes (UpdateKeyboardPageScroll), and the frames a press waits
- * before the item follows the touch (UpdateWidgetTouchMotion). */
+ * page changes (UpdateShelfStrip), and the frames a press waits
+ * before the item follows the touch (HoldShelfItem). */
 #define SHELF_HOVER_FRAMES 30
 #define SHELF_DRAG_DELAY 2
 /* gKeyInput buttons that turn the page: Right or A forward, Left or Y
@@ -617,7 +617,7 @@ enum ShelfButton {
 /* Shelf.source: which creations the shelf shows, probably. With
  * SHELF_SOURCE_ITEMS and kind SAVE_KIND_GAME the page tabs of rows not yet
  * unlocked (SaveRecord.menuEntryState) or not obtained (IsItemRowObtained)
- * are drawn differently (UpdateUnlockRowSprites). Source 2 draws like 0. */
+ * are drawn differently (UpdateShelfPageTabs). Source 2 draws like 0. */
 #define SHELF_SOURCE_ITEMS 1
 
 /* The shelf's callback table (data_020c1bf4), in table order; the entries
@@ -640,9 +640,9 @@ enum ShelfHandler {
 };
 
 /* An item of the shelf (C++ class CShelf::CMedia, vtable 020c1d28,
- * constructor RecoveredRoutine_0203d4f4, destructor DestructWidget_0203d6e4):
+ * constructor ConstructShelfMedia, destructor DestructShelfMedia):
  * a sprite whose image cell shows the creation's package, set from its
- * CreationHeader by ClampKeyboardValues (0x0203d36c). */
+ * CreationHeader by SetShelfMediaLook (0x0203d36c). */
 typedef struct ShelfMedia {
     MenuSprite sprite;             /* id = the slot it is in */
     unsigned char color;           /* 0x170 CreationHeader byte 0xA8, 0-7 */
@@ -671,9 +671,9 @@ MENU_UI_CHECK(sizeof(ShelfMedia) == 0x174);
 #define SHELF_MEDIA_MAX_VALUE 7        /* design, sticker and colours are clamped to 0-7 */
 
 /* The shelf (C++ class CShelf, vtable 020c1d70, 0x99E4 bytes;
- * ConstructMenuSceneControls 0x0203d560, destructors 0x0203d70c and
- * 0x0203d7c8). SetPositionAndUpdate (0x0203d88c) stores the sprite files
- * and tail-calls InitializeTextKeyboardControls (0x0203d8a4), which places
+ * ConstructShelf 0x0203d560, destructors 0x0203d70c and
+ * 0x0203d7c8). LoadShelf (0x0203d88c) stores the sprite files
+ * and tail-calls LayoutShelf (0x0203d8a4), which places
  * everything. */
 typedef struct Shelf {
     /* 0x0000 the base class, a widget list; the item list and the button
@@ -686,7 +686,7 @@ typedef struct Shelf {
     int unknownE4;                 /* 0x00E4 0 at construction */
     ShelfMedia media[SHELF_ITEMS]; /* 0x00E8 item i: id = its slot, order i + 3 */
     /* 0x8524 marks the slot under a dragged item and the selected slot
-     * (PositionKeyboardKeyControl, animation 141); slides there when shown. */
+     * (MoveShelfSlotCursor, animation 141); slides there when shown. */
     MenuSprite slotCursor;
     /* 0x8694 marks the slot a drag started from (animation 142; hidden on
      * the drop). */
@@ -701,7 +701,7 @@ typedef struct Shelf {
     MenuList buttonList;
     MenuSprite buttons[SHELF_BUTTONS]; /* 0x89B4 enum ShelfButton (layout table data_020c1dbc) */
     /* 0x9534 a sprite off the strip (animation 147, 16 x 16, order 255):
-     * ShowSaveRecordWidget swings it, HandleTouchDragCallback moves it
+     * SwingShelfSprite9534 swings it, MoveShelfSprite9534ToTouch moves it
      * with the touch while extraSlotEnabled. */
     MenuSprite sprite9534;
     /* 0x96A4 a button over the extra slot (animation 148, at (32, 34),
@@ -741,7 +741,7 @@ typedef struct Shelf {
     SceneCallback onLoaded;        /* 0x99D0 */
     SceneCallback onDrop;          /* 0x99D8 */
     /* 0x99E0 a heap copy of the save record (SAVE_RECORD_SIZE bytes) the
-     * slot order is edited on; freed by ReleaseTextKeyboardResources. */
+     * slot order is edited on; freed by ReleaseShelf. */
     struct SaveRecord *record;
 } Shelf;
 MENU_UI_FIELD(Shelf, palette, 0x00D8);
@@ -778,14 +778,14 @@ MENU_UI_CHECK(sizeof(Shelf) == 0x99E4);
  * A creation's package drawn large on one BG layer: the game case, the
  * record sleeve or the comic cover by `kind`, in the colours and design of
  * its CreationHeader, with its title and (records) its length. C++ class
- * CCase, vtable 020c209c; constructors InitSceneControl (0x020406dc) and
- * InitSceneControlBase (0x02040814, the same code), destructors 0x0204094c,
- * 0x020409b4 and 0x02040a24. ConfigureMenuWidget sets `layer`, `clipWindow`
- * and `kind`, LoadKeyboardScreenResources loads it, ConfigureSceneControlText
+ * CCase, vtable 020c209c; constructors ConstructCase (0x020406dc) and
+ * ConstructCaseBase (0x02040814, the same code), destructors 0x0204094c,
+ * 0x020409b4 and 0x02040a24. SetUpCase sets `layer`, `clipWindow`
+ * and `kind`, LoadCase loads it, DrawCaseHeader
  * draws a header. Its size is not known (fields up to 0x2BC). */
 /* CreationCase.layer is a VRAM target (GRAPHICS_* of wwdiy/canvas.h):
  * the BG number in bits 0-1 and the engine bits. On the sub engine the
- * BG's scroll follows the scrolled control (ApplyLayerScrollAndClip). */
+ * BG's scroll follows the scrolled control (ScrollCase). */
 #define CASE_LAYER_BG_MASK 3
 /* CreationCase.clipWindow: none, or which window's left edge follows the
  * scrolled control. */
@@ -803,7 +803,7 @@ typedef struct CreationCase {
     /* 0x0DC the palette (ConstructPaletteResource; `colors` is the source
      * of LoadPaletteData). */
     PaletteBuffer palette;
-    /* 0x0E8 the title's characters (16 x 3 tiles; DrawOffsetText draws into
+    /* 0x0E8 the title's characters (16 x 3 tiles; DrawCaseTitleImage draws into
      * `pixels` and queues them to BG character 0x7800). */
     CanvasSurface titleImage;
     CanvasSurface image110;        /* 0x110 12 x 8 tiles */
@@ -823,13 +823,13 @@ typedef struct CreationCase {
      * an extra block of tiles is drawn (FillTilemapSequence); cleared for a
      * record. Meaning unknown. */
     unsigned char unknown1C5;
-    /* 0x1C6 which layout is drawn: 0 the package (LayoutTextControlTilemap),
-     * 1 the second one (LayoutMenuPanelBackground). */
+    /* 0x1C6 which layout is drawn: 0 the package (LayoutCaseFront),
+     * 1 the second one (LayoutCaseBack). */
     unsigned char view;
     unsigned char pad1C7;
     int kind;                      /* 0x1C8 enum SaveKind; 0 at construction */
     int unknown1CC;                /* 0x1CC 2 at construction */
-    /* 0x1D0 from the CreationHeader (ConfigureSceneControlText): bytes 0xA8,
+    /* 0x1D0 from the CreationHeader (DrawCaseHeader): bytes 0xA8,
      * 0xA9, 0xA6 and 0xA7. `color` picks 16 colours of the palette, the
      * accent 4; design picks the tilemap rows, sticker a block of tiles. */
     unsigned char color;
@@ -852,8 +852,8 @@ typedef struct CreationCase {
     MenuSprite *backSprites[CASE_BACK_SPRITES]; /* 0x294 the second layout's sprites */
     MenuSprite *backSprite2AC;     /* 0x2AC */
     void *receiver;                /* 0x2B0 the object onScroll runs on */
-    /* 0x2B4 called with the case after ApplyLayerScrollAndClip
-     * (ApplyLayerScrollAndInvokeCallback). */
+    /* 0x2B4 called with the case after ScrollCase
+     * (ScrollCaseAndNotify). */
     SceneCallback onScroll;
 } CreationCase;
 MENU_UI_FIELD(CreationCase, layer, 0x0D8);
@@ -877,12 +877,12 @@ MENU_UI_FIELD(CreationCase, backSprite2AC, 0x2AC);
 MENU_UI_FIELD(CreationCase, receiver, 0x2B0);
 MENU_UI_FIELD(CreationCase, onScroll, 0x2B4);
 /* CreationCase.unknown1CC: where the case's date comes from
- * (GetEntryTextValue): CASE_DATE_OBTAINED reads the save record's
- * obtainedDay[kind][slot] (GetEntryTextChar), any other value the
+ * (GetCaseDay): CASE_DATE_OBTAINED reads the save record's
+ * obtainedDay[kind][slot] (GetItemObtainedDay), any other value the
  * CreationHeader's day at 0xAC. 2 at construction. */
 #define CASE_DATE_OBTAINED 1
 /* CreationCase.sprites234 and letterSprites (the date) are placed per
- * kind by SetRecordCoordinates and SetMenuSpritePosition. */
+ * kind by PlaceCaseSprite234 and PlaceCaseDateSprite. */
 #define CASE_SPRITES_234 15
 #define CASE_DATE_SPRITES 6
 /* The second layout's bar chart (DrawBarChart), drawn into image138 (18 x
@@ -939,8 +939,8 @@ MENU_UI_CHECK(sizeof(MenuTextBuffer) == 0x4C);
 
 /* ---- The message window (SceneBase.messageWindow) ------------------------
  * A text window on sub BG2 that types a message one character at a time:
- * InitMessageWindow (0x020435b8) builds it, LoadCanvasTextScreen
- * (0x02043694) loads it, UpdateMenuTextScroll (0x020437b0) runs it every
+ * InitMessageWindow (0x020435b8) builds it, LoadMessageWindow
+ * (0x02043694) loads it, UpdateMessageWindow (0x020437b0) runs it every
  * frame. It is not a control: it starts with its canvas. 0xD8 bytes. */
 #define MESSAGE_WINDOW_COLUMNS 23      /* canvas width in tiles; 30 when `wide` */
 #define MESSAGE_WINDOW_WIDE_COLUMNS 30
@@ -974,8 +974,8 @@ typedef struct MessageWindow {
     int unknownB0;                 /* 0xB0 -1 at construction */
     int unknownB4;                 /* 0xB4 -1 at construction */
     int position;                  /* 0xB8 bytes of text.text read so far */
-    /* 0xBC frames before the window opens or closes; SetBackgroundControlValue
-     * (open) and SetFieldBCClearFlag2 (close) set it. -1 none. */
+    /* 0xBC frames before the window opens or closes; OpenMessageWindow
+     * (open) and CloseMessageWindow (close) set it. -1 none. */
     int delay;
     int wait;                      /* 0xC0 frames until the next character */
     unsigned char speed;           /* 0xC4 frames between characters */
@@ -1007,10 +1007,10 @@ MENU_UI_CHECK(sizeof(MessageWindow) == 0xD8);
  * Two speakers (Teacher.NCGR) that slide in from the sides, and a speech
  * balloon that opens to the width of its text and types it one character
  * at a time, with tags that move the speakers, pause for a press and call
- * back into the scene. ConstructPanel (0x02043d54) builds it,
- * InitializeWidgetGroups (0x020440cc) and InitWidgetGroupCanvas
- * (0x0204436c) set it up, UpdateMessageTextPanel (0x02044578) runs it and
- * ScrollMessagePanel (0x02044e04) runs its tags. 0x1404 bytes, vtable
+ * back into the scene. ConstructTutorialBalloon (0x02043d54) builds it,
+ * SetUpTutorialBalloon (0x020440cc) and InitTutorialBalloonCanvases
+ * (0x0204436c) set it up, UpdateTutorialBalloon (0x02044578) runs it and
+ * RunBalloonTag (0x02044e04) runs its tags. 0x1404 bytes, vtable
  * 020c2164, callback table data_020c210c.
  *
  * Its controls: list -> panel -> {leftSpeaker, rightSpeaker, balloon ->
@@ -1038,7 +1038,7 @@ enum BalloonSpeaker {
     BALLOON_SPEAKER_RIGHT = 1      /* rightSpeaker; the balloon's tiles are mirrored */
 };
 
-/* Commands of AnimatePanelGuideSpriteLeft/Right (one speaker each); they
+/* Commands of RunLeftSpeakerCommand/Right (one speaker each); they
  * return 1 for the commands that finish at once. */
 enum BalloonSpeakerCommand {
     BALLOON_SPEAKER_HIDE = 0,
@@ -1051,7 +1051,7 @@ enum BalloonSpeakerCommand {
     BALLOON_SPEAKER_KEYFRAMES = 7  /* PushWidgetKeyframes(motion, 2) */
 };
 
-/* Commands of SetScenePanelState (the balloon itself). */
+/* Commands of RunBalloonCommand (the balloon itself). */
 enum BalloonCommand {
     BALLOON_HIDE = 0,
     BALLOON_SHOW = 1,
@@ -1061,7 +1061,7 @@ enum BalloonCommand {
 };
 
 /* Message tags as the balloon runs them (MenuMessageCommand.kind,
- * ScrollMessagePanel). Names follow what the handler does. */
+ * RunBalloonTag). Names follow what the handler does. */
 enum BalloonTag {
     BALLOON_TAG_CLEAR = 0,         /* clear the text, pen to the start */
     BALLOON_TAG_WAIT_PRESS = 1,    /* pause and show nextIcon until a press */
@@ -1106,7 +1106,7 @@ typedef struct TutorialBalloon {
     /* 0x0D8 the empty balloon, 24 x 4 tiles copied from the body's tiles in
      * main OBJ VRAM. */
     CanvasSurface blankImage;
-    /* 0x100 the balloon at its current width (FillScenePanelCanvasRows),
+    /* 0x100 the balloon at its current width (DrawBalloonAtWidth),
      * sent to the body's tiles (UploadSpriteTilesToVram). */
     CanvasSurface image;
     CanvasSurface image128;        /* 0x128 loaded from data_020c21f8 */
@@ -1190,14 +1190,14 @@ MENU_UI_CHECK(sizeof(TutorialBalloon) == 0x1404);
  * A window shape made with a display window, one row of left/right bounds
  * per scanline, double buffered; while it opens or closes it scales the
  * shape and darkens the screen outside it. A CDisplayObject (the 0xC8
- * widget, RTTI 020c0544; not a CSprite): ConstructSceneTextWidget
- * (0x02045d24), vtable 020c2244, update UpdateCircleWindowTransition
+ * widget, RTTI 020c0544; not a CSprite): ConstructMask
+ * (0x02045d24), vtable 020c2244, update UpdateMask
  * (0x02045e6c), destructors 0x02045da8 (DestroySceneObject) and 0x02045df8.
  * 0x3F0 bytes: the screens embed it in 0x3F0-byte members. CEventProc keeps
  * one (EventProc.mask); the screens use one as the window their speech or
  * script text opens in (ov002 ShopScene.textWidget, ov003 DiyStudio.speech,
  * ov004 CompanyScene.speechWindow, ov013/ov014 scriptText), opened and
- * closed with SetMenuControlsVisibility(mask, MASK_OPENING or MASK_CLOSING,
+ * closed with StartMaskTransition(mask, MASK_OPENING or MASK_CLOSING,
  * frames, ...). */
 #define MASK_ROWS 192                  /* scanlines */
 #define MASK_BUFFERS 2
@@ -1264,7 +1264,7 @@ typedef struct MenuMask {
     void *rowTarget;
     /* 0xD8 per scanline (left << 8) | right; a row of 0 is empty. */
     unsigned short rows[MASK_BUFFERS][MASK_ROWS];
-    /* 0x3D8 the display settings RestoreDisplaySettings writes back
+    /* 0x3D8 the display settings RestoreMaskDisplay writes back
      * (MenuDisplayWindows): the three effect words and the brightness. */
     int savedBlend[4];
     int savedWindows;              /* 0x3E8 the window enable bits */
@@ -1360,18 +1360,18 @@ MENU_UI_FIELD(MenuDisplayWindows, transferMode, 0x264);
  * RTTI name): every frame UpdateScriptInterpreter (0x02046f10) runs
  * commands (ExecuteScriptCommand 0x0204700c; the interpreter state is at
  * data_021cc990) until one has to wait. A widget list
- * (CDisplayObjectContainer) built by InitPromptSprite (0x02046ad8), vtable
+ * (CDisplayObjectContainer) built by ConstructEventProc (0x02046ad8), vtable
  * 020c2860, destructors 0x02046c20 and 0x02046c60; 0x30C bytes probably.
  * It drives the scene's tutorial balloon, a mask and the controls the
  * script names. */
 #define EVENT_PROC_SLOTS 5
 #define EVENT_PROC_NO_SELECTION 255    /* EventProc.unknownD6 after a reset */
-/* The script command that waits for input or time (WaitForScriptConditions);
+/* The script command that waits for input or time (ScriptCmdWait);
  * the interpreter goes on after it even when it returns 0. */
 #define SCRIPT_COMMAND_WAIT 2
 
 /* A control the script holds: locked (SCENE_CONTROL_LOCKED) while held,
- * released by ResetScriptSceneState. */
+ * released by EndTutorialScript. */
 typedef struct EventProcSlot {
     MenuSprite *control;
     unsigned char unknown4;
@@ -1413,18 +1413,18 @@ typedef struct EventProc {
     CanvasSurface image;           /* 0xE8 loaded from data_020c28b8 */
     int unknown110;                /* 0x110 */
     int unknown114;                /* 0x114 */
-    /* 0x118 an animated sprite the script plays (ShowControlWithParams);
+    /* 0x118 an animated sprite the script plays (StartDisplayFade);
      * its word 0xCC is nonzero while it plays. */
     MenuSprite *animation;
     TutorialBalloon *balloon;      /* 0x11C the scene's balloon */
-    /* 0x120 a control the script moves (MoveScriptPanel,
-     * ApplyScriptObjectPosition) and points at (UpdateScriptEditorCursor);
+    /* 0x120 a control the script moves (ScriptCmdMoveControl,
+     * ApplyScriptObjectPosition) and points at (ScriptCmdShowBalloonParts);
      * its word 0xF4 is cleared while it moves. */
     MenuSprite *control120;
     MenuMask *mask;                /* 0x124 RunWindowTransition */
     EventProcSlot slots[EVENT_PROC_SLOTS]; /* 0x128 */
     /* 0x150 a prompt sprite placed at screen point (EVENT_PROC_SPRITE_X, _Y)
-     * (InitSceneScriptSpriteControl). */
+     * (SetUpEventProcSprite). */
     MenuPromptSprite sprite;
     SceneCallback callback2E0;     /* 0x2E0 gNoCallback at construction */
     SceneCallback callback2E8;     /* 0x2E8 */

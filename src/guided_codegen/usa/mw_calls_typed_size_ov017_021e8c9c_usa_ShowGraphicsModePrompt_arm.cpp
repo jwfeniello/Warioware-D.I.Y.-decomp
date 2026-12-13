@@ -5,7 +5,7 @@
 #define GetMessageString target_0200c3cc
 #define SetWidgetTextFromTable target_02037c78
 #define gNoCallback target_020bfc00
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define ApplyGraphicsSelection target_021f1dd4
 #define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
 #define SetPromptLayout target_02038880
@@ -29,7 +29,7 @@ void SetWidgetTextFromTable(GraphicsEditor *, GraphicsWidget *, int),
                     int, int, int, int, int, int),
     ShowPromptPair(GraphicsEditor *, GraphicsWidgetList *, MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord, MemberCallbackRecord),
-    UpdateAnimationTimer(unsigned char *), SetSpriteAnimationIndex(unsigned char *, short),
+    ClearMotion(unsigned char *), SetSpriteAnimationIndex(unsigned char *, short),
     ClosePromptAndRestoreState(GraphicsEditor *);
 }
 
@@ -79,7 +79,7 @@ extern "C" void ShowGraphicsModePrompt(GraphicsEditor *editor,
   ShowPromptPair(editor, &editor->subPanelList, showPrompt, openSubPanel, gNoCallback,
                   gNoCallback);
   ClosePromptAndRestoreState(editor);
-  UpdateAnimationTimer(editor->toolPanel[3].motion);
-  UpdateAnimationTimer(editor->subPanelWidgets[2].motion);
+  ClearMotion(editor->toolPanel[3].motion);
+  ClearMotion(editor->subPanelWidgets[2].motion);
   SetSpriteAnimationIndex(editor->subPanelWidgets[2].image, editor->toolPanel[3].imageAnimation);
 }

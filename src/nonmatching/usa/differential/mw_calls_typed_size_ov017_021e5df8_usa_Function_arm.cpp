@@ -13,12 +13,12 @@
 #define UpdateUndoButton target_021f3434
 #define GetCanvasClearColor target_021f5de8
 #define SampleCanvasBrush target_0201318c
-#define ComputeAbsDistanceStep target_02013630
-#define SetLineEndpoints_020138d0 target_020138d0
-#define SetLineEndpoints_02013ae8 target_02013ae8
+#define InitCanvasBrushLine target_02013630
+#define InitCanvasBrushOutline target_020138d0
+#define InitCanvasPatternRectangle target_02013ae8
 #define FillCanvasRectangle target_02013a84
-#define InitCanvasShapeBounds target_02014218
-#define InitAlternateCanvasShapeBounds target_02014a08
+#define InitCanvasEllipse target_02014218
+#define InitCanvasPatternEllipse target_02014a08
 #define CopyCanvasLayerBuffer target_02012c1c
 #define SetControlVisibility target_0200ea20
 #define ClearFieldAndResetCastSprite_021ea254 target_021ea254
@@ -40,12 +40,12 @@ void UpdateUndoButton(u8 *o);
 int GetCanvasClearColor(u8 *o);
 void BlitCanvasBrush(u8 *c, s32 x, s32 y);
 void SampleCanvasBrush(u8 *c, s32 x, s32 y, u8 *p);
-void ComputeAbsDistanceStep(u8 *c, s32 a, s32 b, s32 d, s32 e, int f);
-void SetLineEndpoints_020138d0(u8 *c, s32 a, s32 b, s32 d, s32 e);
-void SetLineEndpoints_02013ae8(u8 *c, s32 a, s32 b, s32 d, s32 e);
+void InitCanvasBrushLine(u8 *c, s32 a, s32 b, s32 d, s32 e, int f);
+void InitCanvasBrushOutline(u8 *c, s32 a, s32 b, s32 d, s32 e);
+void InitCanvasPatternRectangle(u8 *c, s32 a, s32 b, s32 d, s32 e);
 void FillCanvasRectangle(u8 *c, s32 a, s32 b, s32 d, s32 e, int f);
-void InitCanvasShapeBounds(u8 *c, s32 a, s32 b, s32 d, s32 e);
-void InitAlternateCanvasShapeBounds(u8 *c, s32 a, s32 b, s32 d, s32 e);
+void InitCanvasEllipse(u8 *c, s32 a, s32 b, s32 d, s32 e);
+void InitCanvasPatternEllipse(u8 *c, s32 a, s32 b, s32 d, s32 e);
 void CopyCanvasLayerBuffer(u8 *a, u8 *b);
 void PlaySoundEffect(u8 *a, int b);
 void StopSoundHandle_02005be0(u8 *a, int b);
@@ -111,7 +111,7 @@ extern "C" void ov017_021e5df8_usa_Function(u8 *o)
     case 9:
     case 10:
         O8(0x1cda1) = 1;
-        ComputeAbsDistanceStep(CUR, X0, Y0, X1, Y1, STATE == 8 ? 0 : 1);
+        InitCanvasBrushLine(CUR, X0, Y0, X1, Y1, STATE == 8 ? 0 : 1);
         POS(0x298);
         PlaySoundOnce(o + 0x2b6c, STATE + 0xab);
         break;
@@ -134,21 +134,21 @@ extern "C" void ov017_021e5df8_usa_Function(u8 *o)
             ay = b;
             b = a;
         }
-        SetLineEndpoints_020138d0(CUR, X0 + ax, Y0 + ay, X1 + bx, Y1 + b);
+        InitCanvasBrushOutline(CUR, X0 + ax, Y0 + ay, X1 + bx, Y1 + b);
         POS(0x290);
         PlaySoundOnce(o + 0x2b6c, STATE + 0xa8);
         break;
     }
     case 13:
         O8(0x1cda1) = 1;
-        SetLineEndpoints_02013ae8(CUR, X0, Y0, X1, Y1);
+        InitCanvasPatternRectangle(CUR, X0, Y0, X1, Y1);
         POS(0x288);
         PlaySoundOnce(o + 0x2b6c, 0xa6);
         break;
     case 14:
     case 15:
         O8(0x1cda1) = 1;
-        InitCanvasShapeBounds(CUR, X0, Y0, X1, Y1);
+        InitCanvasEllipse(CUR, X0, Y0, X1, Y1);
         if (STATE == 14) {
             POS(0x280);
         } else {
@@ -158,7 +158,7 @@ extern "C" void ov017_021e5df8_usa_Function(u8 *o)
         break;
     case 16:
         O8(0x1cda1) = 1;
-        InitAlternateCanvasShapeBounds(CUR, X0, Y0, X1, Y1);
+        InitCanvasPatternEllipse(CUR, X0, Y0, X1, Y1);
         POS(0x270);
         PlaySoundOnce(o + 0x2b6c, 0xa6);
         break;

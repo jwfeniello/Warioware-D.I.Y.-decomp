@@ -2,14 +2,14 @@
 #define AnimateFrameCreationCost ov017_021f8fec_usa_AnimateFrameCreationCost
 #define gNoCallback target_020bfc00
 #define GetFreeObjectTileCount target_0203135c
-#define SetAnimationActive target_0200ee2c
-#define SetAnimationCallback target_0200ee5c
+#define SetMotionReverse target_0200ee2c
+#define PlayMotionWithCallback target_0200ee5c
 #define gSaveManagerHigh target_021cad24
 #define gGraphicsMenuAnimation target_021a2ba0
 #define SquarePlusOne16 target_02031868
 #define PlaySoundEffect target_02005ba4
 #define SetFrameCopySprite_021ff414 target_021ff414
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 #define SetObjectCapacitySprite_021ff348 target_021ff348
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 /* NAMES END */
@@ -25,9 +25,9 @@ extern MemberCallbackRecord target_02205524[], gNoCallback;
 unsigned short GetFreeObjectTileCount(u8 *);
 int SquarePlusOne16(int); /* 16x16 cells of one frame for a size index */
 void PlaySoundEffect(GraphicsSound *, int), SetFrameCopySprite_021ff414(GraphicsObjectMenu *, int),
-    RestartControlAnimation(void *, int), SetObjectCapacitySprite_021ff348(GraphicsObjectMenu *, int),
-    SetAnimationActive(GraphicsWidget *, int),
-    SetAnimationCallback(GraphicsWidgetList *, int, MemberCallbackRecord),
+    StartMotionDelay(void *, int), SetObjectCapacitySprite_021ff348(GraphicsObjectMenu *, int),
+    SetMotionReverse(GraphicsWidget *, int),
+    PlayMotionWithCallback(GraphicsWidgetList *, int, MemberCallbackRecord),
     MoveWidgetToAbsolutePositionAlt(GraphicsWidgetList *, int, int, int, int);
 }
 
@@ -59,20 +59,20 @@ extern "C" void AnimateFrameCreationCost(GraphicsObjectMenu *menu) {
     *(MemberCallbackRecord *)&menu->updateCallback = gNoCallback;
     gGraphicsMenuAnimation = menu->animation;
     menu->controlFlags |= GRAPHICS_SCENE_BUSY;
-    RestartControlAnimation(&menu->vtable38, 8);
+    StartMotionDelay(&menu->vtable38, 8);
     {
       MemberCallbackRecord cb = target_02205524[CALLBACK_OPEN_NAME_EDITOR];
       cb.encodedThisAdjustment -= 112;
       *(MemberCallbackRecord *)&menu->animationEndCallback = cb;
     }
     SetObjectCapacitySprite_021ff348(menu, cost + GetFreeObjectTileCount(*game) - used);
-    SetAnimationActive(&menu->menuButtons[0], 0);
-    SetAnimationActive(&menu->menuButtons[6], 0);
-    SetAnimationCallback(&menu->framePanel, 0, gNoCallback);
+    SetMotionReverse(&menu->menuButtons[0], 0);
+    SetMotionReverse(&menu->menuButtons[6], 0);
+    PlayMotionWithCallback(&menu->framePanel, 0, gNoCallback);
     {
       MemberCallbackRecord cb = target_02205524[CALLBACK_RESET_COUNTER_DISPLAY];
       cb.encodedThisAdjustment -= 112;
-      SetAnimationCallback(&menu->costList, 0, cb);
+      PlayMotionWithCallback(&menu->costList, 0, cb);
     }
     MoveWidgetToAbsolutePositionAlt(&menu->digitList, 72, 0, 8, 4);
   }

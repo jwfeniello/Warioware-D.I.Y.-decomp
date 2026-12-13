@@ -1,32 +1,29 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ResetWidgetListFlags main_02009e34_usa_flag_sequence
+#define InitSpriteImage main_02009e34_usa_flag_sequence
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/widget.h"
 
-void ResetWidgetListFlags(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0) = -1;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0x1000;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0x1000;
-    M2C_FIELD(arg0, s16 *, 0x14) = 0;
-    M2C_FIELD(arg0, s8 *, 0x16) = 0;
-    M2C_FIELD(arg0, u8 *, 0x17) &= ~1;
-    M2C_FIELD(arg0, u8 *, 0x17) |= 2;
-    M2C_FIELD(arg0, u16 *, 0x9C) = (u16) (M2C_FIELD(arg0, u16 *, 0x9C) & ~0x3FF);
-    M2C_FIELD(arg0, u16 *, 0x9C) = (u16) (M2C_FIELD(arg0, u16 *, 0x9C) & ~0xC00);
-    M2C_FIELD(arg0, u16 *, 0x9C) = (u16) (M2C_FIELD(arg0, u16 *, 0x9C) & ~0xF000);
-    M2C_FIELD(arg0, u16 *, 0x9E) = (u16) (M2C_FIELD(arg0, u16 *, 0x9E) & ~3);
-    M2C_FIELD(arg0, u16 *, 0x9E) = (u16) (M2C_FIELD(arg0, u16 *, 0x9E) & ~0xC);
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    M2C_FIELD(arg0, s16 *, 0x78) = -1;
-    M2C_FIELD(arg0, s8 *, 0xA0) = 0;
+/* Puts a sprite image in its initial state: no cell, bank or animation,
+ * at (0, 0), full size, no rotation, not affine, double size on, no
+ * attribute adjustments. Each attribute field is cleared on its own. */
+void InitSpriteImage(SpriteImage *image) {
+    image->cell = SPRITE_IMAGE_NONE;
+    image->x = 0;
+    image->y = 0;
+    image->scaleX = SPRITE_SCALE_ONE;
+    image->scaleY = SPRITE_SCALE_ONE;
+    image->rotation = 0;
+    image->priority = 0;
+    image->affine = 0;
+    image->doubleSize = 1;
+    image->attributes &= ~TILE_INDEX_MASK;   /* tile number */
+    image->attributes &= ~0xC00;             /* priority */
+    image->attributes &= ~TILE_PALETTE_MASK; /* palette */
+    image->attributes0 &= ~3;                /* size */
+    image->attributes0 &= ~0xC;              /* OBJ mode */
+    image->cells = 0;
+    image->animations = 0;
+    image->sequence = SPRITE_IMAGE_NONE;
+    image->screenGap = 0;
 }

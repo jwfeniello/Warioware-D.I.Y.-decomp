@@ -5,7 +5,7 @@
 #define gGraphicsEditObject target_021a2bcc
 #define GetObjectArtFrameCount target_02031458
 #define PlaySoundEffect target_02005ba4
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define MoveSpriteToObjectPos target_0200f144
 #define RefreshGraphicsFramePreviews target_021f489c
 /* NAMES END */
@@ -20,7 +20,7 @@ extern GraphicsAppState gSaveManagerHigh;
 extern s32 gGraphicsEditObject; /* object being edited */
 s32 GetObjectArtFrameCount(u8 *game, s32 object, s32 animation);
 void PlaySoundEffect(void *, s32);
-void SetAnimationActive(GraphicsWidget *, s32);
+void SetMotionReverse(GraphicsWidget *, s32);
 void MoveSpriteToObjectPos(GraphicsWidget *, GraphicsWidget *, u16, s32);
 void RefreshGraphicsFramePreviews(GraphicsEditor *, s32);
 
@@ -38,7 +38,7 @@ void SelectFramePickerObject(GraphicsEditor *editor, GraphicsWidget *button) {
         MoveSpriteToObjectPos(&editor->pickerWidgets[PICKER_CURSOR], button, 8U, 4);
         i = 0; /* do-while as in the retail code */
         do {
-            SetAnimationActive(&editor->pickerWidgets[PICKER_NAME_WIDGETS + i], 0);
+            SetMotionReverse(&editor->pickerWidgets[PICKER_NAME_WIDGETS + i], 0);
             i += 1;
         } while (i < 2);
         RefreshGraphicsFramePreviews(editor, 0);

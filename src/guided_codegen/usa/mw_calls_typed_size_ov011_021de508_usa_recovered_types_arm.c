@@ -4,14 +4,14 @@
 #define ConstructArrayElements target_020b5f70
 #define DestructWidget_02012898 target_02012898
 #define ConstructMenuControlBaseB target_0200feb4
-#define ConstructWidgetList_02011758 target_02011758
+#define ConstructSpriteB target_02011758
 #define ConstructSceneBase target_02035084
 #define InitSoundHandle target_02005b54
 #define DestructTilemap target_02008c44
 #define ConstructStaffCaption target_021de4e0
 #define ConstructTilemap target_02008c18
-#define ConstructListControl target_02011f90
-#define ConstructResourceHandle target_0200138c
+#define ConstructDisplayFade target_02011f90
+#define ConstructTask target_0200138c
 #define ClearSequenceCounter target_02001c34
 /* NAMES END */
 #include "wwdiy/staff_roll.h"
@@ -27,11 +27,11 @@ int DestructWidget_02012898(void *);
 void *InitSoundHandle(void *);
 void *DestructTilemap(void *);
 void *ConstructMenuControlBaseB(void *);
-void *ConstructWidgetList_02011758(void *);
-void *ConstructListControl(void *);
+void *ConstructSpriteB(void *);
+void *ConstructDisplayFade(void *);
 void *ConstructSceneBase(void *, void *);
 void *ConstructStaffCaption(void *);
-void ConstructResourceHandle(void *);
+void ConstructTask(void *);
 void ClearSequenceCounter(void *);
 void ConstructTilemap(void *);
 void ConstructArrayElements(void *, int, int, void *, void *);
@@ -48,7 +48,7 @@ StaffRoll *ConstructStaffRoll(StaffRoll *scene) {
     int zero;
     int k;
 
-    ConstructResourceHandle(&scene->virtualBaseVtable);
+    ConstructTask(&scene->virtualBaseVtable);
     ConstructSceneBase(scene, &target_021e5bd4);
     scene->base.vtable = &target_021e5e98;
     scene->virtualBaseVtable = &target_021e5f68;
@@ -56,24 +56,24 @@ StaffRoll *ConstructStaffRoll(StaffRoll *scene) {
     ConstructArrayElements(scene->boardOff, STAFF_COLORS, TILEMAP_SIZE, ConstructTilemap, DestructTilemap);
     ConstructArrayElements(scene->boardOn, STAFF_COLORS, TILEMAP_SIZE, ConstructTilemap, DestructTilemap);
     ConstructMenuControlBaseB(&scene->pauseButtonList);
-    ConstructArrayElements(&scene->pauseButton, 1, sizeof(MenuSprite), ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructArrayElements(&scene->pauseButton, 1, sizeof(MenuSprite), ConstructSpriteB, DestructWidget_02012898);
     ConstructMenuControlBaseB(&scene->targetList);
-    ConstructArrayElements(scene->targetSprites, STAFF_TARGET_SPRITES, sizeof(MenuSprite), ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructArrayElements(scene->targetSprites, STAFF_TARGET_SPRITES, sizeof(MenuSprite), ConstructSpriteB, DestructWidget_02012898);
     ConstructMenuControlBaseB(&scene->effectList);
-    ConstructArrayElements(scene->sparks, STAFF_SPARKS + STAFF_PARTICLES, sizeof(MenuSprite), ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructArrayElements(scene->sparks, STAFF_SPARKS + STAFF_PARTICLES, sizeof(MenuSprite), ConstructSpriteB, DestructWidget_02012898);
     ConstructMenuControlBaseB(&scene->fallerList);
-    ConstructArrayElements(scene->fallerSprites, STAFF_FALLERS, sizeof(MenuSprite), ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructArrayElements(scene->fallerSprites, STAFF_FALLERS, sizeof(MenuSprite), ConstructSpriteB, DestructWidget_02012898);
     ConstructMenuControlBaseB(&scene->trailList);
-    ConstructArrayElements(scene->trailSprites, STAFF_TRAILS, sizeof(MenuSprite), ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructArrayElements(scene->trailSprites, STAFF_TRAILS, sizeof(MenuSprite), ConstructSpriteB, DestructWidget_02012898);
     ConstructMenuControlBaseB(&scene->digitList);
-    ConstructArrayElements(scene->digits, STAFF_DIGITS, sizeof(MenuSprite), ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructArrayElements(scene->digits, STAFF_DIGITS, sizeof(MenuSprite), ConstructSpriteB, DestructWidget_02012898);
     ConstructMenuControlBaseB(&scene->stageList);
-    ConstructArrayElements(scene->stageSprites, STAFF_STAGE_SPRITES, sizeof(MenuSprite), ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructArrayElements(scene->stageSprites, STAFF_STAGE_SPRITES, sizeof(MenuSprite), ConstructSpriteB, DestructWidget_02012898);
     ConstructMenuControlBaseB(&scene->boardObjectList);
-    ConstructArrayElements(scene->boardObjects, 8, sizeof(MenuSprite), ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructArrayElements(scene->boardObjects, 8, sizeof(MenuSprite), ConstructSpriteB, DestructWidget_02012898);
     ConstructMenuControlBaseB(&scene->pauseList);
-    ConstructArrayElements(scene->pauseSprites, STAFF_PAUSE_SPRITES, sizeof(MenuSprite), ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructListControl(&scene->fade);
+    ConstructArrayElements(scene->pauseSprites, STAFF_PAUSE_SPRITES, sizeof(MenuSprite), ConstructSpriteB, DestructWidget_02012898);
+    ConstructDisplayFade(&scene->fade);
     ConstructStaffCaption(&scene->captions[0]);
     ConstructStaffCaption(&scene->captions[1]);
     ClearSequenceCounter(&scene->sequence);

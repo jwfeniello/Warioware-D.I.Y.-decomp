@@ -1,92 +1,34 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetWidgetListPosition main_0200e4c8_usa_stack_layout
-#define SetWidgetPosition target_0200e560
+#define ApplyDisplayLayout main_0200e4c8_usa_stack_layout
+#define SetMotionOffset target_0200e560
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef unsigned long long u64;
+#include "wwdiy/display.h"
 
-struct Data_SetWidgetListPosition_arg0 {
-  u8 padding_0[4];
-  u32 field_4;
-  u8 padding_8[12];
-  u16 field_14;
-  u16 field_16;
-  u8 padding_18[2];
-  u16 field_1a;
-  u16 field_1c;
-  u8 padding_1e[58];
-  u32 field_58;
-  u8 padding_5c[8];
-  u32 field_64;
-  u32 field_68;
-  u32 field_6c;
-  u32 field_70;
-  u32 field_74;
-  u32 field_78;
-  u32 field_7c;
-  u32 field_80;
-  u32 field_84;
-  u32 field_88;
-};
-struct Data_SetWidgetListPosition_arg1 {
-  u8 padding_0[2];
-  s16 field_2;
-  s16 field_4;
-  u8 field_6;
-  u8 field_7;
-  u8 padding_8[16];
-  u32 field_18;
-  u32 field_1c;
-  u32 field_20;
-  u32 field_24;
-  u32 field_28;
-  u32 field_2c;
-  u32 field_30;
-  u32 field_34;
-  u32 field_38;
-  u32 field_3c;
-};
-struct Data_SetWidgetPosition_arg0 {
-  u8 padding_0[56];
-  u16 field_38;
-  u16 field_3a;
-};
-void SetWidgetPosition(struct Data_SetWidgetPosition_arg0 *, s16, s16);
+void SetMotionOffset(DisplayObject *object, short x, short y);
 
-void SetWidgetListPosition(struct Data_SetWidgetListPosition_arg0 *arg0,
-                                    struct Data_SetWidgetListPosition_arg1 *arg1,
-                                    s32 arg2) {
-  arg0->field_4 = (u32)arg1;
-  SetWidgetPosition((struct Data_SetWidgetPosition_arg0 *)arg0, 0, 0);
+/* CDisplayObject's APPLY_LAYOUT (vtable slot 14): takes position, touch
+ * size and five callbacks from a layout record, with `receiver` as the
+ * object the callbacks run on, and clears the motion offset. */
+void ApplyDisplayLayout(DisplayObject *object, const DisplayLayout *record, void *receiver) {
+  object->layout = record;
+  SetMotionOffset(object, 0, 0);
+  /* Both values are loaded before either store; plain assignments compile
+   * in another order. */
   {
-    int y = arg1->field_4, x = arg1->field_2;
-    arg0->field_14 = x;
-    arg0->field_16 = y;
+    int y = record->y, x = record->x;
+    object->x = x;
+    object->y = y;
   }
   {
-    int y = arg1->field_7, x = arg1->field_6;
-    arg0->field_1a = x;
-    arg0->field_1c = y;
+    int y = record->touchHeight, x = record->touchWidth;
+    object->touchWidth = x;
+    object->touchHeight = y;
   }
-  arg0->field_58 = (u32)arg2;
-  {
-    *(u64 *)&(arg0->field_64) = *(const u64 *)&(arg1->field_38);
-  }
-  {
-    *(u64 *)&(arg0->field_6c) = *(const u64 *)&(arg1->field_18);
-  }
-  {
-    *(u64 *)&(arg0->field_74) = *(const u64 *)&(arg1->field_20);
-  }
-  {
-    *(u64 *)&(arg0->field_7c) = *(const u64 *)&(arg1->field_28);
-  }
-  {
-    *(u64 *)&(arg0->field_84) = *(const u64 *)&(arg1->field_30);
-  }
+  object->receiver = receiver;
+  object->callback64 = record->callback64;
+  object->press = record->press;
+  object->release = record->release;
+  object->leave = record->leave;
+  object->callback84 = record->callback84;
 }

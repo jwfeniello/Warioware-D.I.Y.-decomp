@@ -5,7 +5,7 @@
 #define LoadRankingNames target_021eb9d4
 #define GetRankingEntry target_021eb42c
 #define IsMenuRecordValid target_021eb548
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define SortMenuEntriesByScore target_021eb5e4
 #define BuildTopFiveMenuEntries target_021eba74
 #define NNS_G2dCharCanvasInitForBG target_0208b098
@@ -18,7 +18,7 @@ typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; ty
 #include "wwdiy/shop.h"
 extern "C" {
 void SetControlVisibility(void *, int);
-void SetAnimationActive(void *, int);
+void SetMotionReverse(void *, int);
 int LoadRankingNames(void *);
 void SortMenuEntriesByScore(void *, int, int);
 void BuildTopFiveMenuEntries(void *, int, int);
@@ -58,7 +58,7 @@ struct V { u32 v[2]; };
 extern "C" void ShowTopFiveSales(ShopScene *scene)
 {
     SetControlVisibility(&scene->list275C, 1);
-    SetAnimationActive(&scene->list275C, 1);
+    SetMotionReverse(&scene->list275C, 1);
     V v;
     v.v[0] = T(SHOP_STEP_BG_SCROLL_FROM_OBJECT * 8);
     v.v[1] = T(SHOP_STEP_BG_SCROLL_FROM_OBJECT * 8 + 4) - SCENE_CALLBACK_ADJUST;

@@ -1,7 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressMakerTestPlayButton ov012_021e1bdc_usa_ResetSceneControlsAndCountUses
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define ResetMenuSoundState target_02005f8c
+#define gSound target_020ca010
 #define gSaveManagerHigh target_021cad24
 #define StopSongPreview target_021e2acc
 #define PlaySoundEffectAlt target_02005bb0
@@ -11,11 +12,11 @@
 #include "wwdiy/microgame_maker.h"
 extern "C" {
 void PlaySoundEffectAlt(u8 *, int);
-void ShowControlWithParams(u8 *, int, int, int, int);
+void StartDisplayFade(u8 *, int, int, int, int);
 }
 
 extern "C" {
-extern u8 gMakerCallbacks[], target_020ca010[], gSaveManagerHigh[];
+extern u8 gMakerCallbacks[], gSound[], gSaveManagerHigh[];
 void StopSongPreview(u8 *, int), ResetMenuSoundState(void *, int);
 }
 /* The game's editing statistics (GAME_EDIT_STATS, 0xEA6C in
@@ -28,7 +29,7 @@ struct Stats {
 #define MAX_COUNTED_PLAYS 800
 /* Callback table entry run when the fade has closed (byte offset 0x2C0). */
 #define CALLBACK_AFTER_FADE (88 * 8)
-/* The fade: ShowControlWithParams(&fade, FADE_OUT, ...) closes the screen. */
+/* The fade: StartDisplayFade(&fade, FADE_OUT, ...) closes the screen. */
 #define FADE_OUT 2
 /* data_020ca010: the sound system; ResetMenuSoundState fades it. */
 #define SOUND_FADE_FRAMES 16
@@ -39,7 +40,7 @@ struct Stats {
 extern "C" void PressMakerTestPlayButton(MicrogameMaker *scene,
                                                                   MakerWidget *control) {
   ActivateButtonAndPlaySound((u8 *)scene, (u8 *)control, 0, 1, 0);
-  ShowControlWithParams((u8 *)&scene->fade, FADE_OUT, 16, 1, 1);
+  StartDisplayFade((u8 *)&scene->fade, FADE_OUT, 16, 1, 1);
   {
     MemberCallbackRecord callback =
         *(MemberCallbackRecord *)(gMakerCallbacks + CALLBACK_AFTER_FADE);
@@ -47,7 +48,7 @@ extern "C" void PressMakerTestPlayButton(MicrogameMaker *scene,
     *(MemberCallbackRecord *)&scene->fade.done = callback;
   }
   StopSongPreview((u8 *)scene, 0);
-  ResetMenuSoundState(target_020ca010, SOUND_FADE_FRAMES);
+  ResetMenuSoundState(gSound, SOUND_FADE_FRAMES);
   Stats *p = (Stats *)(*(u8 **)(gSaveManagerHigh + MAKER_GAME_OFFSET) + GAME_EDIT_STATS_OFFSET);
   if (p->plays < MAX_COUNTED_PLAYS)
     p->plays++;

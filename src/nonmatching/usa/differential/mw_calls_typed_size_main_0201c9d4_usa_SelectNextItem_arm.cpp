@@ -4,8 +4,8 @@
 #define AreOwnedChannelEntriesReady target_0201b250
 #define HasAvailableChannelEntries target_0201b138
 #define ClaimChannelEntries target_0201b1b0
-#define SetChannelStateActive target_020187e4
-#define MemCopyWrapper target_0201856c
+#define StartMpHandle target_020187e4
+#define MpAssertFailed target_0201856c
 /* NAMES END */
 typedef unsigned char u8; typedef unsigned int u32;
 struct Item;
@@ -19,8 +19,8 @@ extern "C" int AreOwnedChannelEntriesReady(u8 *, Item *);
 extern "C" int HasAvailableChannelEntries(u8 *, Item *);
 extern "C" int ClaimChannelEntries(u8 *, Item *);
 extern "C" u32 ComputeChannelMask(u8 *, int, int);
-extern "C" void SetChannelStateActive(Item *, int, int, Item *);
-extern "C" void MemCopyWrapper(int);
+extern "C" void StartMpHandle(Item *, int, int, Item *);
+extern "C" void MpAssertFailed(int);
 
 extern "C" Item *SelectNextItem(u8 *self)
 {
@@ -73,9 +73,9 @@ extern "C" Item *SelectNextItem(u8 *self)
             }
         }
         if (sel->type != 2) {
-            SetChannelStateActive(sel, 16, 1, ITEM(self, 15));
+            StartMpHandle(sel, 16, 1, ITEM(self, 15));
             if (sel->x28 != 0xd && sel->x28 != 0xe) {
-                if (!ClaimChannelEntries(self, sel)) MemCopyWrapper(0x105f);
+                if (!ClaimChannelEntries(self, sel)) MpAssertFailed(0x105f);
                 continue;
             }
         }

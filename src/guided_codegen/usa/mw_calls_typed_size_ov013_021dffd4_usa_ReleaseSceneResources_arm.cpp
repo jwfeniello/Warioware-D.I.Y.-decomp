@@ -3,7 +3,7 @@
 #define ReleaseTileBuffer target_02008dec
 #define gMessageBank target_021a2760
 #define FreeHeapLocked target_0200274c
-#define FreeResourceSlot target_0200c390
+#define FreeMessageBank target_0200c390
 #define DestroySceneWidgetResources target_02035ad4
 #define ReleaseImageBuffer target_01ff8364
 #define ReleaseKeyboardSprites target_0203b2e8
@@ -28,7 +28,7 @@ struct RecordHomeControl {
 extern "C" {
 extern u8 gMessageBank[];
 void DestroySceneWidgetResources(RecordHome *), ReleaseImageBuffer(CanvasSurface *), ReleaseTileBuffer(u8 *),
-    FreeHeapLocked(void *), ReleaseKeyboardSprites(Keyboard *), FreeResourceSlot(u8 *, int);
+    FreeHeapLocked(void *), ReleaseKeyboardSprites(Keyboard *), FreeMessageBank(u8 *, int);
 }
 
 /* Frees what InitPreviewSceneDisplay loaded: the scene base's resources,
@@ -51,6 +51,6 @@ extern "C" void ReleaseSceneResources_021dffd4(RecordHome *home) {
     home->sprites.files[1] = 0;
   }
   ReleaseKeyboardSprites(&home->keyboard);
-  FreeResourceSlot(gMessageBank, RECORD_HOME_PROMPT_BANK);
-  FreeResourceSlot(gMessageBank, RECORD_HOME_HELP_BANK);
+  FreeMessageBank(gMessageBank, RECORD_HOME_PROMPT_BANK);
+  FreeMessageBank(gMessageBank, RECORD_HOME_HELP_BANK);
 }

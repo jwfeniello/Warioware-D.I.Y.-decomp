@@ -3,7 +3,7 @@
 #define FlashStage6Tile ov002_021e2548_usa_point_update
 #define StartAnimationSimple target_0200d730
 #define gNoCallback target_020bfc00
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -15,7 +15,7 @@ typedef s32 M2C_UNK;
 extern M2C_UNK gNoCallback;
 extern M2C_UNK gShopSteps;
 void StartAnimationSimple(void *, s32, s32);
-void UpdateAnimationTimer(void *);
+void ClearMotion(void *);
 
 /* Unlock announcement of stage 6 (ShopScene.announcedStage 6; called
  * by ApplySelectedWidgetMode): stops `control`'s done callback and makes
@@ -30,7 +30,7 @@ void FlashStage6Tile(ShopScene *scene, ShopControl *control) {
         struct CopyPair7 { s32 first, second; };
         *(struct CopyPair7 *)&control->done = *(const struct CopyPair7 *)&(M2C_FIELD(&gNoCallback, u32 *, 0));
     }
-    UpdateAnimationTimer(motion);
+    ClearMotion(motion);
     StartAnimationSimple(motion, 0, 0x8B);
     StartAnimationSimple(motion, 0x1E, 0x8F);
     StartAnimationSimple(motion, 0x2D, 0x8B);

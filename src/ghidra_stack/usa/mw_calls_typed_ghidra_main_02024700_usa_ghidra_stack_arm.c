@@ -1,25 +1,20 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define MarkSlotPending main_02024700_usa_ghidra_stack
-#define MemClearWrapper target_02020b8c
+#define OnBuddyFriend main_02024700_usa_ghidra_stack
+#define TransferAssertFailed target_02020b8c
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/transfer_worker.h"
 
-typedef int bool;
-typedef unsigned char undefined;
-typedef unsigned char undefined1;
-extern void MemClearWrapper();
+extern void TransferAssertFailed();
 
-void MarkSlotPending(undefined *arg0, int slot_1)
-
+/* DWC_SetBuddyFriendCallback's callback (index, param): a friend became a
+ * mutual friend; raises the notice for the game. */
+void OnBuddyFriend(int index, TransferWorker *worker)
 {
-
-  
-  if (slot_1 == 0) {
-    MemClearWrapper(0x16ef);
+  if (worker == 0) {
+    TransferAssertFailed(0x16ef);
   }
-  *(undefined1 *)(slot_1 + 2) = 1;
-  *(undefined1 *)(slot_1 + 3) = 1;
+  worker->notice = 1;
+  worker->noticeChanged = 1;
   return;
 }
-

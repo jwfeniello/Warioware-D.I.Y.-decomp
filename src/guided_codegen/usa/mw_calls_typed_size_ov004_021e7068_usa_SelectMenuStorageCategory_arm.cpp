@@ -1,9 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressClassOk ov004_021e7068_usa_SelectMenuStorageCategory
 #define gNoCallback target_020bfc00
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define gSaveManager target_021a2d24
 #define gMessageBank target_021a2760
+#define gSound target_020ca010
 #define ResetMenuSoundState target_02005f8c
 #define IsStorageCategoryFull target_0202966c
 #define GetMessageString target_0200c3cc
@@ -31,10 +32,10 @@ typedef void (Parent::*Callback)();
 extern "C" {
 extern Action gCompanyCallbacks[];
 extern u8 gCompanyLessonKind, gSaveManager[], gMessageBank[];
-extern u8 target_020ca010[];   /* probably the menu music player */
+extern u8 gSound[];   /* probably the menu music player */
 extern Callback gNoCallback;
 void ActivateButtonAndPlaySound(CompanyScene *, CompanySprite *, int, int, int);
-void ShowControlWithParams(SceneFade *, int, int, int, int);
+void StartDisplayFade(SceneFade *, int, int, int, int);
 void ResetMenuSoundState(u8 *, int);
 /* Non-zero when the shelf of creations of a kind (SaveKind) is full. */
 int IsStorageCategoryFull(u8 *, int);
@@ -53,7 +54,7 @@ extern "C" void PressClassOk(CompanyScene *s, CompanySprite *button) {
   ActivateButtonAndPlaySound(s, button, 0, 1, 0);
   switch (gCompanyLessonKind) {
   case COMPANY_LESSON_GAMES:
-    ShowControlWithParams(&s->fade, SCENE_FADE_OUT, COMPANY_FADE_FRAMES, 1, 1);
+    StartDisplayFade(&s->fade, SCENE_FADE_OUT, COMPANY_FADE_FRAMES, 1, 1);
     s->nextRoom = COMPANY_ROOM_LESSONS;
     FADE_DONE(s) = CALLBACK(COMPANY_CALLBACK_CLASS_TO_LESSONS);
     break;
@@ -65,8 +66,8 @@ extern "C" void PressClassOk(CompanyScene *s, CompanySprite *button) {
       ShowPromptSingleA(s, gNoCallback, gNoCallback);
       return;
     }
-    ShowControlWithParams(&s->fade, SCENE_FADE_OUT, COMPANY_FADE_FRAMES, 1, 1);
-    ResetMenuSoundState(target_020ca010, COMPANY_MUSIC_FADE_FRAMES);
+    StartDisplayFade(&s->fade, SCENE_FADE_OUT, COMPANY_FADE_FRAMES, 1, 1);
+    ResetMenuSoundState(gSound, COMPANY_MUSIC_FADE_FRAMES);
     FADE_DONE(s) = CALLBACK(COMPANY_CALLBACK_START_RECORD_LESSON);
     break;
   case COMPANY_LESSON_COMICS:
@@ -77,8 +78,8 @@ extern "C" void PressClassOk(CompanyScene *s, CompanySprite *button) {
       ShowPromptSingleA(s, gNoCallback, gNoCallback);
       return;
     }
-    ShowControlWithParams(&s->fade, SCENE_FADE_OUT, COMPANY_FADE_FRAMES, 1, 1);
-    ResetMenuSoundState(target_020ca010, COMPANY_MUSIC_FADE_FRAMES);
+    StartDisplayFade(&s->fade, SCENE_FADE_OUT, COMPANY_FADE_FRAMES, 1, 1);
+    ResetMenuSoundState(gSound, COMPANY_MUSIC_FADE_FRAMES);
     FADE_DONE(s) = CALLBACK(COMPANY_CALLBACK_START_COMIC_LESSON);
     break;
   }

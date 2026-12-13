@@ -1,20 +1,26 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define WriteCardCommand main_02002c8c_usa_WriteCardCommand
 /* NAMES END */
+#include "wwdiy/system.h"
 typedef volatile unsigned char Reg8;
 
-extern "C" int WriteCardCommand(unsigned a, unsigned b) {
-  while (*(volatile unsigned *)0x040001a4 & 0x80000000) {
+#define AUXSPICNT_CARD_ROM 0xC0    /* slot enabled, ROM (not SPI) mode */
+
+/* Waits for the card to finish its transfer, then writes an 8-byte card
+ * command, most significant byte first: `command` (the command byte and
+ * its first argument bytes) and `argument`. Always returns 1. */
+extern "C" int WriteCardCommand(unsigned command, unsigned argument) {
+  while (CARD_CONTROL & CARD_CONTROL_BUSY) {
   }
-  Reg8 *reg = (Reg8 *)0x040001a1;
-  reg[0] = 0xc0;
-  reg[7] = a >> 24;
-  reg[8] = a >> 16;
-  reg[9] = a >> 8;
-  reg[10] = a >> 0;
-  reg[11] = b >> 24;
-  reg[12] = b >> 16;
-  reg[13] = b >> 8;
-  reg[14] = b >> 0;
+  Reg8 *reg = CARD_REG_COMMAND;
+  reg[0] = AUXSPICNT_CARD_ROM;
+  reg[7] = command >> 24;
+  reg[8] = command >> 16;
+  reg[9] = command >> 8;
+  reg[10] = command >> 0;
+  reg[11] = argument >> 24;
+  reg[12] = argument >> 16;
+  reg[13] = argument >> 8;
+  reg[14] = argument >> 0;
   return 1;
 }

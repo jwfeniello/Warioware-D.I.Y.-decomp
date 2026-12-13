@@ -5,7 +5,7 @@
 #define gMessageBank target_021a2760
 #define ReleaseImageBuffer target_01ff8364
 #define ReleaseTileBuffer target_02008dec
-#define FreeResourceSlot target_0200c390
+#define FreeMessageBank target_0200c390
 #define DestroySceneWidgetResources target_02035ad4
 #define ReleaseKeyboardSprites target_0203b2e8
 /* NAMES END */
@@ -15,7 +15,7 @@ extern "C" unsigned char gMessageBank[];
 extern "C" void ReleaseImageBuffer(CanvasSurface *);
 extern "C" void FreeHeapLocked(void *);
 extern "C" void ReleaseTileBuffer(BgLayer *);
-extern "C" void FreeResourceSlot(unsigned char *, int);
+extern "C" void FreeMessageBank(unsigned char *, int);
 extern "C" void DestroySceneWidgetResources(ShipScreen *);
 extern "C" void ReleaseKeyboardSprites(Keyboard *);
 
@@ -59,6 +59,6 @@ extern "C" void ReleaseShipScreenResources(ShipScreen *ship) {
         ship->sprites[1].files[1] = 0;
     }
     ReleaseKeyboardSprites(&ship->keyboard);
-    FreeResourceSlot(gMessageBank, SHIP_BANK_TEXT);
-    FreeResourceSlot(gMessageBank, SHIP_BANK_LOCK);
+    FreeMessageBank(gMessageBank, SHIP_BANK_TEXT);
+    FreeMessageBank(gMessageBank, SHIP_BANK_LOCK);
 }

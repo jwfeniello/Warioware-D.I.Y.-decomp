@@ -5,7 +5,7 @@
 #define gSaveManagerHigh target_021cad24
 #define GetObjectArtFrameCount target_02031458
 #define GetObjectArtRate target_020310a4
-#define SetWidgetPosition target_0200e560
+#define SetMotionOffset target_0200e560
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
@@ -16,7 +16,7 @@ extern short target_022010ac[]; /* previewSpeedIcon animation for each animation
 /* The frame count and the speed of animation (object, animation). */
 int GetObjectArtFrameCount(u8 *, int, int), GetObjectArtRate(u8 *, int, int);
 void SetControlVisibility(void *, int), SetSpriteAnimationIndex(u8 *, short),
-    SetWidgetPosition(GraphicsWidgetList *, short, short);
+    SetMotionOffset(GraphicsWidgetList *, short, short);
 }
 
 /* Icons of previewFrameNumbers[i], as in UpdateObjectAnimationFrame. */
@@ -37,7 +37,7 @@ extern "C" void SetUpAnimationPlayer(GraphicsObjectMenu *menu, int size) {
   menu->previewAnimates = frames >= 2;
   SetControlVisibility(&menu->previewList, frames != 0);
   menu->previewList.timer = PREVIEW_START_DELAY;
-  SetWidgetPosition(&menu->previewList, 104, 94);
+  SetMotionOffset(&menu->previewList, 104, 94);
   {
     short speedIcon = ((short *)target_022010ac)[(GetObjectArtRate(
         *owner, menu->selectorObject, menu->animation))];

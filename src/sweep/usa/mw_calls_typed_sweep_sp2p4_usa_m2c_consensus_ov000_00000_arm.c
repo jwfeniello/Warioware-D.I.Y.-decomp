@@ -5,16 +5,17 @@
 #define ShowTitle ov000_021e1a88_usa_m2c_consensus_sweep_sp2p4_byte
 #define gScreens target_020c94f4
 #define DestroyArray target_020b6020
-#define DestructWidgetList_02012908 target_02012908
+#define DestructDisplayContainer target_02012908
 #define DestructWidget_02012898 target_02012898
-#define DestructControlWithVirtualCleanup target_02012838
+#define DestructActiveMessage target_02012838
 #define DestroySoundHandle target_02005b70
 #define DestroyMemberAt20 target_0200cd04
 #define SetControlVisibility target_0200ea20
+#define gSound target_020ca010
 #define DestructImageBuffer target_01ff81fc
 #define DestructTilemap target_02008c44
 #define DestructSceneBase target_0203553c
-#define StartScreenFadeOnce target_02005f30
+#define PlayMusicOnce target_02005f30
 #define FreeTitleSceneResources target_021e0f54
 #define OperatorDelete_02002878 target_02002878
 #define ResetMenuSoundState target_02005f8c
@@ -32,9 +33,9 @@ typedef s32 M2C_UNK;
 
 /* The declarations are those of the matched code (typed prototypes can
  * change the order arguments are loaded in). */
-M2C_UNK ** DestructControlWithVirtualCleanup(M2C_UNK **);
-M2C_UNK ** DestructWidgetList_02012908(M2C_UNK **);
-extern M2C_UNK target_020ca010;
+M2C_UNK ** DestructActiveMessage(M2C_UNK **);
+M2C_UNK ** DestructDisplayContainer(M2C_UNK **);
+extern M2C_UNK gSound;
 /* The vtables: data_ov000_021e3200 (the scene), 021e3260 (its control at
  * 0x38), 021e32d0 (the virtual base at 0x983C); 021e2a34 is the table the
  * scene base takes. */
@@ -49,7 +50,7 @@ void * DestructImageBuffer(void *);
 void * DestructTilemap(void *);
 void * DestructSceneBase(void *, void *);
 void OperatorDelete_02002878(void *);
-void StartScreenFadeOnce(void *, s32);
+void PlayMusicOnce(void *, s32);
 void ResetMenuSoundState(void *, s32);
 void SetControlVisibility(void *, s32);
 void DestroyArray(void *, s32, s32, void *);
@@ -70,18 +71,18 @@ void * DestructTitleScene(TitleScreen *title) {
     *(M2C_UNK **)&title->virtualBaseVtable = &target_021e32d0;
     *(M2C_UNK **)&title->base.control.vtable = &target_021e3260;
     FreeTitleSceneResources(title);
-    DestructControlWithVirtualCleanup((M2C_UNK **)&title->captions[1]);
-    DestructControlWithVirtualCleanup((M2C_UNK **)&title->captions[0]);
+    DestructActiveMessage((M2C_UNK **)&title->captions[1]);
+    DestructActiveMessage((M2C_UNK **)&title->captions[0]);
     DestroySoundHandle(title->fade.sound);
     DestroyMemberAt20(title->fade.motion);
     DestroySoundHandle(title->widget.sound);
     DestroyMemberAt20(title->widget.motion);
     DestroyArray(title->logo, 1, sizeof(SceneSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908((M2C_UNK **)&title->logoList);
+    DestructDisplayContainer((M2C_UNK **)&title->logoList);
     DestroyArray(title->particles, TITLE_PARTICLES, sizeof(SceneSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908((M2C_UNK **)&title->particleList);
+    DestructDisplayContainer((M2C_UNK **)&title->particleList);
     DestroyArray(title->actors, TITLE_ACTORS, sizeof(SceneSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908((M2C_UNK **)&title->actorList);
+    DestructDisplayContainer((M2C_UNK **)&title->actorList);
     DestroyArray(title->tilemaps, TITLE_TILEMAPS, sizeof(TitleTilemap), DestructTilemap);
     DestroyArray(title->images, TITLE_IMAGES, sizeof(CanvasSurface), DestructImageBuffer);
     DestructSceneBase(title, &target_021e2a34);
@@ -94,18 +95,18 @@ void * DeleteTitleScene(TitleScreen *title) {
     *(M2C_UNK **)&title->virtualBaseVtable = &target_021e32d0;
     *(M2C_UNK **)&title->base.control.vtable = &target_021e3260;
     FreeTitleSceneResources(title);
-    DestructControlWithVirtualCleanup((M2C_UNK **)&title->captions[1]);
-    DestructControlWithVirtualCleanup((M2C_UNK **)&title->captions[0]);
+    DestructActiveMessage((M2C_UNK **)&title->captions[1]);
+    DestructActiveMessage((M2C_UNK **)&title->captions[0]);
     DestroySoundHandle(title->fade.sound);
     DestroyMemberAt20(title->fade.motion);
     DestroySoundHandle(title->widget.sound);
     DestroyMemberAt20(title->widget.motion);
     DestroyArray(title->logo, 1, sizeof(SceneSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908((M2C_UNK **)&title->logoList);
+    DestructDisplayContainer((M2C_UNK **)&title->logoList);
     DestroyArray(title->particles, TITLE_PARTICLES, sizeof(SceneSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908((M2C_UNK **)&title->particleList);
+    DestructDisplayContainer((M2C_UNK **)&title->particleList);
     DestroyArray(title->actors, TITLE_ACTORS, sizeof(SceneSprite), DestructWidget_02012898);
-    DestructWidgetList_02012908((M2C_UNK **)&title->actorList);
+    DestructDisplayContainer((M2C_UNK **)&title->actorList);
     DestroyArray(title->tilemaps, TITLE_TILEMAPS, sizeof(TitleTilemap), DestructTilemap);
     DestroyArray(title->images, TITLE_IMAGES, sizeof(CanvasSurface), DestructImageBuffer);
     DestructSceneBase(title, &target_021e2a34);
@@ -118,7 +119,7 @@ void * DeleteTitleScene(TitleScreen *title) {
  * screen and BG0 and OBJ on the sub screen, loads the three title panels,
  * hides the actors, the particles and the logo sprite but shows the logo
  * list, sets the fade level to 0, starts the step and calls
- * StartScreenFadeOnce(data_020ca010, 0x14E) (probably the title music). */
+ * PlayMusicOnce(data_020ca010, 0x14E) (probably the title music). */
 void ShowTitle(TitleScreen *title) {
     gScreens[SCREEN_MAIN].bgScroll[0][1] = 0;
     gScreens[SCREEN_SUB].bgScroll[0][1] = 0;
@@ -142,6 +143,6 @@ void ShowTitle(TitleScreen *title) {
     title->unknown982D = 0;
     SetTitleBrightnessDark(title, 0x13, 0);
     title->sequence.next = TITLE_STEP_TITLE_PANELS;
-    ResetMenuSoundState(&target_020ca010, 0);
-    StartScreenFadeOnce(&target_020ca010, 0x14E);
+    ResetMenuSoundState(&gSound, 0);
+    PlayMusicOnce(&gSound, 0x14E);
 }

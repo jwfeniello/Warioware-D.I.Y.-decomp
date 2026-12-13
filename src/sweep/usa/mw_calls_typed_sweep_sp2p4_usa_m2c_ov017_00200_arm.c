@@ -9,7 +9,7 @@
 #define SetEntryAnimation target_02011960
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimationIndex target_0200aa2c
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define GetObjectArtFrameCount target_02031458
 #define gSaveManagerHigh target_021cad24
 #define gGraphicsEditObject target_021a2bcc
@@ -22,7 +22,7 @@ typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
 
 void SetSpriteAnimationIndex(void *, s16);
-void UpdateAnimationTimer(void *);
+void ClearMotion(void *);
 void SetControlVisibility(GraphicsWidget *, s32);
 void SetEntryAnimation(GraphicsWidget *, u32, u32);
 s32 GetObjectArtFrameCount(u8 *, s32, s32); /* frame count of an animation */
@@ -97,7 +97,7 @@ void UpdateOptionToolIcon(GraphicsEditor *editor) {
     } else {
         icon = base + 0x47;
     }
-    UpdateAnimationTimer(editor->toolPanel[3].motion);
+    ClearMotion(editor->toolPanel[3].motion);
     SetSpriteAnimationIndex(editor->toolPanel[3].image, icon);
 }
 
@@ -112,7 +112,7 @@ void UpdateTextToolIcon(GraphicsEditor *editor) {
     } else {
         icon = base + 0x47;
     }
-    UpdateAnimationTimer(editor->toolPanel[3].motion);
+    ClearMotion(editor->toolPanel[3].motion);
     SetSpriteAnimationIndex(editor->toolPanel[3].image, icon);
 }
 
@@ -127,6 +127,6 @@ void UpdateStampToolIcon(GraphicsEditor *editor) {
     } else {
         icon = base + 0x47;
     }
-    UpdateAnimationTimer(editor->toolPanel[3].motion);
+    ClearMotion(editor->toolPanel[3].motion);
     SetSpriteAnimationIndex(editor->toolPanel[3].image, icon);
 }

@@ -11,7 +11,7 @@
 #define SetMessageArg target_0200c250
 #define SizePromptToText target_020388fc
 #define SetControlVisibility target_0200ea20
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 #define sprintf target_020ab084
 /* NAMES END */
 #include "wwdiy/ship_screen.h"
@@ -26,7 +26,7 @@ void InitTextStringBuffer(u8 *), FreeTextStringBuffer(u8 *),
     ExpandTextMarkers(u8 *, const u8 *), SetMessageArg(u8 *, int, u8 *),
     SizePromptToText(ShipScreen *, BgLayer *, u8 *, int, int, int, int, int),
     ShowPromptPlain(ShipScreen *, int, SceneCallback),
-    SetControlVisibility(ShipWidget *, int), RestartControlAnimation(ShipWidget *, int);
+    SetControlVisibility(ShipWidget *, int), StartMotionDelay(ShipWidget *, int);
 const u8 *GetMessageString(u8 *, int);
 int sprintf(u8 *, const u8 *, ...);
 }
@@ -61,7 +61,7 @@ extern "C" void ShowShippedMessage(ShipScreen *ship) {
   ShowPromptPlain(ship, 0, gNoCallback);
   SetControlVisibility(&ship->timer, 1);
   ship->timer.timer = 0;
-  RestartControlAnimation(&ship->timer, 300);
+  StartMotionDelay(&ship->timer, 300);
   SHIP_SET_CALLBACK(ship->timer.step, SHIP_CB_MESSAGE_STEP);
   SHIP_SET_CALLBACK(ship->timer.done, SHIP_CB_MESSAGE_DONE);
   FreeTextStringBuffer(text);

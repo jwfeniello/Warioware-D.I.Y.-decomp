@@ -1,11 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SelectNodeEntry main_02011cc8_usa_m2c_stackargs_sweep_sp2p4_byte
+#define SelectRadioButton main_02011cc8_usa_m2c_stackargs_sweep_sp2p4_byte
 #define ResetNodeAndUpdate target_02089b3c
 #define DynamicCast target_020b6384
-#define GetEntryAt target_0201168c
+#define GetDisplayChild target_0201168c
 #define SetEntryAnimation target_02011960
-#define ResetAllNodeEntries target_02011d3c
+#define ResetRadioButtons target_02011d3c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -19,21 +19,21 @@ extern s32 target_020c0544;
 extern s32 target_020c0594;
 s32 ResetNodeAndUpdate(void *);
 s32 DynamicCast(s32 *, M2C_UNK *, M2C_UNK *, s32);
-void * GetEntryAt(void *, u32);
+void * GetDisplayChild(void *, u32);
 void SetEntryAnimation(void *, s32, s32);
-void ResetAllNodeEntries(void **);
+void ResetRadioButtons(void **);
 
-void SelectNodeEntry(void *arg0, s16 arg1) {
+void SelectRadioButton(void *arg0, s16 arg1) {
     s32 *temp_r0;
     s32 *var_r4;
 
-    ResetAllNodeEntries((void **) arg0);
+    ResetRadioButtons((void **) arg0);
     M2C_FIELD(arg0, s16 *, 0xD8) = (s16) M2C_FIELD(arg0, s16 *, 0xD6);
     M2C_FIELD(arg0, s16 *, 0xD6) = arg1;
     if ((s32) M2C_FIELD(arg0, s16 *, 0xD6) < 0) {
         return;
     }
-    temp_r0 = GetEntryAt(arg0, (u32) arg1);
+    temp_r0 = GetDisplayChild(arg0, (u32) arg1);
     var_r4 = temp_r0;
     if (var_r4 != NULL) {
         var_r4 = (s32 *) DynamicCast(temp_r0, &target_020c0544, &target_020c0594, -1);

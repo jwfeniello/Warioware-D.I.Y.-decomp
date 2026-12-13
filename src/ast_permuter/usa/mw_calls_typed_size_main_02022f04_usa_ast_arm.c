@@ -3,22 +3,20 @@
 #define IsTransferIdleState main_02022f04_usa_ast
 #define GetLastConnectionState target_0202324c
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
-typedef unsigned char u8;
+#include "wwdiy/transfer_worker.h"
 
-s32 GetLastConnectionState(u8 *);
+s32 GetLastConnectionState(TransferWorker *);
 
-s32 IsTransferIdleState(u8 *arg0)
+/* Whether the worker is offline with no step running and nothing queued. */
+s32 IsTransferIdleState(TransferWorker *worker)
 {
-  if (((*((u8 *) (((u8 *) arg0) + 0xF60))) == 0) && ((*((s32 *) (((u8 *) arg0) + 0xF20))) == 3))
+  if ((worker->levelStepWaiting == 0) && (worker->levelQueue[0] == TRANSFER_LEVEL_NONE))
   {
-    if (GetLastConnectionState(arg0) == 0)
+    if (GetLastConnectionState(worker) == TRANSFER_LEVEL_OFFLINE)
     {
       return 1;
-      return 0;
     }
   }
   return 0;
 }
-

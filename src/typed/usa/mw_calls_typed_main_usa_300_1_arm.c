@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ConstructAudioRecorder main_0201988c_usa_typed
+#define DestructMpSRMgr main_0201988c_usa_typed
 #define ChannelBaseDestructor_02018698 target_02018698
 #define DestroyArray target_020b6020
 #define ResetChannelManagerSlots target_02019f64
@@ -11,7 +11,7 @@ extern void * ChannelBaseDestructor_02018698();
 extern void ResetChannelManagerSlots();
 extern void DestroyArray();
 
-int ** ConstructAudioRecorder(int **a1)
+int ** DestructMpSRMgr(int **a1)
 {
   *a1 = (int *)0x20c09b8u;
   ResetChannelManagerSlots(a1);

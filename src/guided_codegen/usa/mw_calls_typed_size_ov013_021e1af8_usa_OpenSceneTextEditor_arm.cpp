@@ -2,7 +2,7 @@
 #define OpenSceneTextEditor_021e1af8 ov013_021e1af8_usa_OpenSceneTextEditor
 #define SetControlVisibility target_0200ea20
 #define CloseControlIfOpen target_0200e4a4
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define gSaveManagerHigh target_021cad24
 #define PickRandomMessageFromBank30 target_0203a588
 #define ResetKeyboardResult target_0203b330
@@ -26,7 +26,7 @@ extern SceneCallback gRecordHomeHandlers[];
 void PickRandomMessageFromBank30(unsigned char *), ResetKeyboardResult(Keyboard *),
     LoadKeyboard(Keyboard *, int, int, int, int), ShowKeyboardRandomButton(Keyboard *, int),
     SetKeyboardText(Keyboard *, char *), SetControlVisibility(void *, int),
-    CloseControlIfOpen(MenuSprite *), SetAnimationActive(MenuSprite *, int), LoadTwoResources(u8 *),
+    CloseControlIfOpen(MenuSprite *), SetMotionReverse(MenuSprite *, int), LoadTwoResources(u8 *),
     LoadScreenTilemap(BgLayer *, u8 *, int, int), DrawEditorPromptBackground(u8 *, CanvasSurface *, int);
 }
 
@@ -58,9 +58,9 @@ extern "C" void OpenSceneTextEditor_021e1af8(RecordHome *home) {
   CloseControlIfOpen(&home->keyboard.okButton);
   CloseControlIfOpen(&home->keyboard.cancelButton);
   CloseControlIfOpen(&home->keyboard.randomButton);
-  SetAnimationActive(&home->keyboard.okButton, 1);
-  SetAnimationActive(&home->keyboard.cancelButton, 1);
-  SetAnimationActive(&home->keyboard.randomButton, 1);
+  SetMotionReverse(&home->keyboard.okButton, 1);
+  SetMotionReverse(&home->keyboard.cancelButton, 1);
+  SetMotionReverse(&home->keyboard.randomButton, 1);
   LoadTwoResources(target_021e4224);
   LoadScreenTilemap(gBgLayers, target_021e42d8, 0, 0);
   SetControlVisibility(&home->pageTabGroup, 0);

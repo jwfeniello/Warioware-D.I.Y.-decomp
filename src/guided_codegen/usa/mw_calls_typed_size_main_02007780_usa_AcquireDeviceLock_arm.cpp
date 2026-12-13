@@ -5,21 +5,26 @@
 #define OS_Sleep target_020936b0
 #define LockCartridge target_02092b80
 #define TryLockCartridge target_02092bb8
-#define OS_IsThreadTerminated target_02093410
 /* NAMES END */
+#include "wwdiy/system.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 extern "C" {
+/* OSi_ThreadInfo[1] is the current thread; GetField70 reads a thread's
+ * +0x70, its priority (OS_GetThreadPriority). */
 extern int OSi_ThreadInfo[];
 unsigned GetField70(int);
 void OS_Sleep(int), LockCartridge(u16);
-int TryLockCartridge(u16), OS_IsThreadTerminated(u8 *);
+int TryLockCartridge(u16);
 }
 
-extern "C" void AcquireDeviceLock(u8 *state) {
-  if (GetField70(OSi_ThreadInfo[1]) <= 19) {
-    while (TryLockCartridge((u16) * (int *)(state + 0x10cc)))
-      OS_Sleep(5);
+/* Takes the card bus lock with the device's lock ID (OS_LockCard): a
+ * thread of priority 19 or higher (a number of 19 or less) polls with
+ * OS_TryLockCard and 5 ms sleeps; a lower-priority one blocks. */
+extern "C" void AcquireDeviceLock(BackupDevice *device) {
+  if (GetField70(OSi_ThreadInfo[1]) <= BACKUP_POLL_PRIORITY) {
+    while (TryLockCartridge((u16)device->lockId))
+      OS_Sleep(BACKUP_SLEEP_MS);
   } else
-    LockCartridge((u16) * (int *)(state + 0x10cc));
+    LockCartridge((u16)device->lockId);
 }

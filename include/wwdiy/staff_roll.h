@@ -17,7 +17,7 @@
  * save data; leaving saves the data if it changed.
  *
  * StaffRoll derives from SceneBase (wwdiy/scene.h); its own members start
- * at 0x24C8. The members come from the constructor (ConstructRecordListScene,
+ * at 0x24C8. The members come from the constructor (ConstructStaffRoll,
  * 0x021de508), the destructors and the set-up (func_ov011_021df8cc, not
  * matched yet). Only fields that matched code uses are named; the gaps are
  * padding named after their start offset. STAFF_FIELD checks each named
@@ -82,11 +82,11 @@ extern SceneCallback gStaffSteps[];
 #endif
 
 /* ---- The sequence --------------------------------------------------------
- * StaffRoll.sequence (ClearFiveWords, AdvanceSequenceCounter; the layout
+ * StaffRoll.sequence (ClearSequenceCounter, AdvanceSequenceCounter; the layout
  * of TitleSequence in wwdiy/title_screen.h): each frame the requested step,
  * if any, becomes the step with its frames and time reset; otherwise
  * frames counts up and time adds the frame time. The steps of
- * UpdateRecordListScene: */
+ * UpdateStaffRoll: */
 enum StaffRollStep {
     STAFF_ROLL_INTRO = 0,              /* wait STAFF_INTRO_TIME, then lower the hanging figure */
     STAFF_ROLL_OPEN_BOARD = 1,         /* the board opens on the sub screen */
@@ -241,10 +241,10 @@ typedef struct StaffFormation {
 STAFF_CHECK(sizeof(StaffFormation) == 0x28);
 
 /* The lone target: when a section has one name, StaffRoll.lone moves it
- * (SetTargetMotionMode, UpdateSceneMotionPattern) inside STAFF_LONE_LEFT-
+ * (StartLoneTargetMotion, MoveLoneTarget) inside STAFF_LONE_LEFT-
  * STAFF_LONE_RIGHT and top-STAFF_LONE_BOTTOM, where top is
  * STAFF_LONE_TOP minus the creature's offset (32 more for GUARDED).
- * Once freed it glides to the centre (ProcessSceneDataTable). */
+ * Once freed it glides to the centre (GlideLoneTargetToCenter). */
 enum StaffLoneMotion {
     STAFF_LONE_STILL = 0,              /* sections 0-2, and GUARDED */
     STAFF_LONE_BOUNCE = 1,             /* sections 3-12; later 1 or 2 at random */
@@ -450,7 +450,7 @@ enum StaffPauseSprite {
 #define STAFF_PAN_CENTER 128           /* pan = x - 128, clamped to -128..127 */
 #define STAFF_PITCH_CENTER_Y 96        /* pitch = (96 - y) * 8 */
 
-/* The fade (ShowControlWithParams on StaffRoll.fade). */
+/* The fade (StartDisplayFade on StaffRoll.fade). */
 #define STAFF_FADE_COLOR 16
 
 /* Save data: gSaveRecord2000 = gSaveManager + 0x2000 (wwdiy/save.h).
@@ -472,8 +472,8 @@ enum StaffPauseSprite {
 #define STAFF_SCREEN_BG2_PRIORITY 0x64 /* probably: 2 or 3 as the front layer swaps */
 #define STAFF_SCREEN_BG0_PRIORITY 0x6C /* probably */
 
-/* A caption (0xDC bytes; ConstructSceneBase_021de4e0: ConstructMenuControlBase,
- * vtable data_020c07b4, +0xD8 = 0; DestructControlWithVirtualCleanup):
+/* A caption (0xDC bytes; ConstructStaffCaption: ConstructMenuControlBase,
+ * vtable data_020c07b4, +0xD8 = 0; DestructActiveMessage):
  * a control holding text glyphs (BuildTextGlyphs). The layout of
  * TitleCaption in wwdiy/title_screen.h and ComicText in comic_player.h. */
 typedef struct StaffCaption {
@@ -567,7 +567,7 @@ typedef struct StaffRoll {
     unsigned char guardedSection;            /* 0x150BD set once a GUARDED creature came */
     unsigned char pad150BE[2];
     unsigned char sounds[2][8];              /* 0x150C0 STAFF_SOUND_EFFECTS, STAFF_SOUND_PEN_HANDLE */
-    /* 0x150D0 the scene's virtual base (ConstructResourceHandle builds it
+    /* 0x150D0 the scene's virtual base (ConstructTask builds it
      * first); +0x1C the frame time (STAFF_FRAME_TIME). */
     void *virtualBaseVtable;
     unsigned char virtualBase[0x150F4 - 0x150D4];

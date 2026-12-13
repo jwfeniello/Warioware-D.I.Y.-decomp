@@ -4,7 +4,7 @@
 #define gGraphicsSelectorObject target_021a2ba4
 #define gNoCallback target_020bfc00
 #define GetObjectSize target_02030fec
-#define SetWidgetPosition target_0200e560
+#define SetMotionOffset target_0200e560
 #define gSaveManagerHigh target_021cad24
 #define gGraphicsMenuAnimation target_021a2ba0
 #define GetFreeObjectTileCount target_0203135c
@@ -15,9 +15,9 @@
 #define ShowSelectionPromptMessage target_02038ab8
 #define ShowPromptSingleA target_02038514
 #define ActivateButtonAndPlaySound target_02037bd4
-#define RestartControlAnimation target_0200f274
-#define SetAnimationActive target_0200ee2c
-#define SetAnimationCallback target_0200ee5c
+#define StartMotionDelay target_0200f274
+#define SetMotionReverse target_0200ee2c
+#define PlayMotionWithCallback target_0200ee5c
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
@@ -38,10 +38,10 @@ void PlaySoundEffect(GraphicsSound *, int),
     ShowSelectionPromptMessage(GraphicsObjectMenu *, int, GraphicsImageC *, int),
     ShowPromptSingleA(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord),
     ActivateButtonAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int),
-    RestartControlAnimation(void *, int), SetAnimationActive(GraphicsWidget *, int),
-    SetAnimationCallback(void *, int, MemberCallbackRecord),
+    StartMotionDelay(void *, int), SetMotionReverse(GraphicsWidget *, int),
+    PlayMotionWithCallback(void *, int, MemberCallbackRecord),
     MoveWidgetToAbsolutePositionAlt(GraphicsWidgetList *, int, int, int, int),
-    SetWidgetPosition(GraphicsWidget *, int, int);
+    SetMotionOffset(GraphicsWidget *, int, int);
 }
 
 /* Entries of the callback table. */
@@ -80,17 +80,17 @@ extern "C" void PressFrameCopyGridOk(GraphicsObjectMenu *menu, GraphicsWidget *b
   menu->controlFlags |= GRAPHICS_SCENE_BUSY;
   ActivateButtonAndPlaySound(menu, button, 0, 1, 0);
   MoveWidgetToAbsolutePositionAlt(&menu->digitList, 72, 0, 8, 4);
-  SetAnimationCallback(menu->controlC84, 0, gNoCallback);
-  RestartControlAnimation(&menu->vtable38, 8);
+  PlayMotionWithCallback(menu->controlC84, 0, gNoCallback);
+  StartMotionDelay(&menu->vtable38, 8);
   int size = GetObjectSize(*game, gGraphicsMenuObject);
   if (size == GetObjectSize(*game, gGraphicsSelectorObject)) {
-    SetAnimationActive(&menu->menuButtons[MENU_BUTTON_CANCEL], 0);
+    SetMotionReverse(&menu->menuButtons[MENU_BUTTON_CANCEL], 0);
     MemberCallbackRecord cb = target_02205524[CALLBACK_OPEN_COPY_PROMPT];
     cb.encodedThisAdjustment -= 112;
     *(MemberCallbackRecord *)&menu->animationEndCallback = cb;
   } else {
-    SetWidgetPosition(&menu->resizeWidgets[RESIZE_FRAME], 0, 0);
-    SetWidgetPosition(&menu->resizeWidgets[RESIZE_CURSOR], 0, 0);
+    SetMotionOffset(&menu->resizeWidgets[RESIZE_FRAME], 0, 0);
+    SetMotionOffset(&menu->resizeWidgets[RESIZE_CURSOR], 0, 0);
     MemberCallbackRecord cb = target_02205524[CALLBACK_OPEN_RESIZE_SCREEN];
     cb.encodedThisAdjustment -= 112;
     *(MemberCallbackRecord *)&menu->animationEndCallback = cb;

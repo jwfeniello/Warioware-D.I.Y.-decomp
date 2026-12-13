@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DropShipSprite ov016_021e2d30_usa_AnimateSceneWidgetExit
-#define StartWidgetMotionDefault target_0200d75c
+#define PushShownMotionKeyframe target_0200d75c
 #define DynamicCast target_020b6384
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define PushAnimationKeyframe target_0200d7bc
 /* NAMES END */
 #include "wwdiy/ship_screen.h"
@@ -12,7 +12,7 @@ typedef unsigned char u8;
 extern "C" {
 extern u8 target_020c0544[], target_020c0588[];
 ShipSprite *DynamicCast(ShipSprite *, u8 *, u8 *, int);
-void UpdateAnimationTimer(u8 *), StartWidgetMotionDefault(u8 *, int, int, int, int, int),
+void ClearMotion(u8 *), PushShownMotionKeyframe(u8 *, int, int, int, int, int),
     PushAnimationKeyframe(u8 *, int, int, int, int, int, int, int);
 }
 
@@ -31,12 +31,12 @@ extern "C" void DropShipSprite(ShipScreen *, ShipSprite *widget) {
   widget->y = 0;
   widget->motionX = 128;
   widget->motionY = y;
-  UpdateAnimationTimer(widget->motion);
-  StartWidgetMotionDefault(widget->motion, 0, -1, 128, y, 1);
-  StartWidgetMotionDefault(widget->motion, 0, -1, 128, y, 1);
-  StartWidgetMotionDefault(widget->motion, 30, -1, 128, end, 0);
+  ClearMotion(widget->motion);
+  PushShownMotionKeyframe(widget->motion, 0, -1, 128, y, 1);
+  PushShownMotionKeyframe(widget->motion, 0, -1, 128, y, 1);
+  PushShownMotionKeyframe(widget->motion, 30, -1, 128, end, 0);
   if (upper)
     PushAnimationKeyframe(widget->motion, 31, -1, 128, end, 0, 1, 244);
   else
-    StartWidgetMotionDefault(widget->motion, 31, -1, 128, end, 0);
+    PushShownMotionKeyframe(widget->motion, 31, -1, 128, end, 0);
 }

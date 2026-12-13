@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CommitEditorTextField ov012_021e3c60_usa_CommitEditorTextField
 #define GetKeyboardResult target_0203b55c
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define gSaveManagerHigh target_021cad24
 #define IsMicrogameObjectNameTaken target_0203187c
 #define GetObjectName target_02030f94
@@ -9,7 +9,7 @@
 #define DrawCommandText target_021e74ec
 #define ApplyTextFieldBuffer target_02037518
 #define DrawMakerGameTitle target_021e7594
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 #define PlaySoundEffect target_02005ba4
 #define ResetKeyboardResult target_0203b330
 #define gNoCallback target_020bfc00
@@ -27,8 +27,8 @@ extern MemberCallbackRecord gMakerCallbacks[];
 int IsMicrogameObjectNameTaken(u8 *, u8 *, int);
 u8 *GetObjectName(u8 *, int), *ClearTextFieldTerminator(u8 *);
 void GetKeyboardResult(u8 *, u8 *, int), DrawCommandText(u8 *),
-    ApplyTextFieldBuffer(u8 *), DrawMakerGameTitle(u8 *), RestartControlAnimation(u8 *, int),
-    SetAnimationActive(u8 *, int), PlaySoundEffect(u8 *, int),
+    ApplyTextFieldBuffer(u8 *), DrawMakerGameTitle(u8 *), StartMotionDelay(u8 *, int),
+    SetMotionReverse(u8 *, int), PlaySoundEffect(u8 *, int),
     ResetKeyboardResult(u8 *);
 }
 
@@ -75,14 +75,14 @@ extern "C" void CommitEditorTextField(MicrogameMaker *scene) {
       break;
     }
     }
-    RestartControlAnimation((u8 *)&scene->textEditor, MAKER_ANIMATION_CLOSE);
+    StartMotionDelay((u8 *)&scene->textEditor, MAKER_ANIMATION_CLOSE);
     MemberCallbackRecord cb = gMakerCallbacks[CALLBACK_KEYBOARD_CLOSED];
     cb.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
     *(MemberCallbackRecord *)&scene->textEditor.list.done = cb;
-    SetAnimationActive((u8 *)&scene->textEditor.cancelButton, 0);
-    SetAnimationActive((u8 *)&scene->textEditor.randomButton, 0);
+    SetMotionReverse((u8 *)&scene->textEditor.cancelButton, 0);
+    SetMotionReverse((u8 *)&scene->textEditor.randomButton, 0);
     MAKER_BASE_WIDGET_FLAGS(scene) &= ~MAKER_ACTIVE;
-    SetAnimationActive((u8 *)&scene->objectNameList, 0);
+    SetMotionReverse((u8 *)&scene->objectNameList, 0);
     PlaySoundEffect(scene->sound, MAKER_SOUND_TEXT_DONE);
   } else {
     SizePromptToText((u8 *)scene, (u8 *)&scene->errorPromptTiles, GetMessageString(gMessageBank, MAKER_MSG_NAME_TAKEN),

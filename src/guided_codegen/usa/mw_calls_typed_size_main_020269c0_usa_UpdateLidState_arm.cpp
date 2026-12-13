@@ -3,49 +3,41 @@
 #define gBackupDevice target_0219f920
 #define IsLidOrWorkerIdle target_02007558
 #define EnterLidSleep target_02026ae0
-#define WakeSubScreenFromLidClose target_02026d78
-#define HandleLidStateChange target_02026b84
 #define HandleOpenLid target_02026c6c
-#define RetryCardOperation target_020076b4
-#define ForwardLidCall_02006238 target_02006238
-#define PM_GoSleepMode target_0209bd10
-#define OS_GetTick target_02094654
+#define PowerOnLcdsAfterLid target_02026d78
+#define TurnScreensOffForLid target_02026b84
 /* NAMES END */
-typedef unsigned char u8;
-struct Lid {
-  int delay;
-  u8 state;
-  u8 awake : 1, changed : 1, allowSleep : 1, blocked : 1, armed : 1, hold : 1,
-      audio : 1, extra : 1;
-  u8 mainScreen, subScreen;
-};
+#include "wwdiy/scene_manager.h"
 extern "C" {
-extern char gBackupDevice, target_020ca010;
-int IsLidOrWorkerIdle(void *), WakeSubScreenFromLidClose(Lid *);
-void HandleLidStateChange(Lid *), EnterLidSleep(Lid *), HandleOpenLid(Lid *),
-    RetryCardOperation(void *), ForwardLidCall_02006238(void *, int),
-    PM_GoSleepMode(int, int, int);
-unsigned long long OS_GetTick();
+extern char gBackupDevice;
+int IsLidOrWorkerIdle(void *), PowerOnLcdsAfterLid(LidState *);
+void TurnScreensOffForLid(LidState *), EnterLidSleep(LidState *), HandleOpenLid(LidState *);
 }
 
-extern "C" void UpdateLidState(Lid *s) {
-  s->changed = 0;
-  if ((*(volatile unsigned short *)0x027fffa8 & 0x8000) >> 15) {
-    if (!s->state) {
-      if (s->blocked || s->hold) {
-        s->delay = -1;
-        HandleLidStateChange(s);
+/* Once a frame (RunSceneLoop). With the lid closed: the first frame either
+ * only turns the screens off (powerOffOnClose or blankOnClose; the delay
+ * becomes LID_SHOW_SCREENS) or arms a one-frame delay; with the LCDs
+ * already off and sleep allowed again it powers them on and sleeps; when
+ * the delay runs out it sleeps if sleep is allowed and the card is idle,
+ * else it retries next frame. With the lid open HandleOpenLid runs. */
+extern "C" void UpdateLidState(LidState *lid) {
+  lid->opened = 0;
+  if ((*(volatile unsigned short *)LID_KEYS_ADDRESS & (1 << LID_CLOSED_BIT)) >> LID_CLOSED_BIT) {
+    if (!lid->screensOff) {
+      if (lid->powerOffOnClose || lid->blankOnClose) {
+        lid->sleepDelay = LID_SHOW_SCREENS;
+        TurnScreensOffForLid(lid);
       } else
-        s->delay = 1;
-    } else if (s->armed && !s->blocked && s->allowSleep &&
-               IsLidOrWorkerIdle(&gBackupDevice) && WakeSubScreenFromLidClose(s))
-      EnterLidSleep(s);
-    if (s->delay > 0 && !--s->delay) {
-      if (s->allowSleep && IsLidOrWorkerIdle(&gBackupDevice))
-        EnterLidSleep(s);
+        lid->sleepDelay = 1;
+    } else if (lid->lcdOff && !lid->powerOffOnClose && lid->canSuspend &&
+               IsLidOrWorkerIdle(&gBackupDevice) && PowerOnLcdsAfterLid(lid))
+      EnterLidSleep(lid);
+    if (lid->sleepDelay > 0 && !--lid->sleepDelay) {
+      if (lid->canSuspend && IsLidOrWorkerIdle(&gBackupDevice))
+        EnterLidSleep(lid);
       else
-        s->delay = 1;
+        lid->sleepDelay = 1;
     }
   } else
-    HandleOpenLid(s);
+    HandleOpenLid(lid);
 }

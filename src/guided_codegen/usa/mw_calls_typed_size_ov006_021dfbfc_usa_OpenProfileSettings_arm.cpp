@@ -7,7 +7,7 @@
 #define LoadTwoResources target_0200136c
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlOffsetY target_0200f53c
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define gNoCallback target_020bfc00
 #define SetProfileControlsVisibility target_021e0dd8
 #define SelectSoundMode target_021e0f88
@@ -22,7 +22,7 @@ void SetSpriteAnimationIndex(void *, short);
 void SeekControlAnimationToEnd(void *);
 int SetControlVisibility(void *, int);
 void SetControlOffsetY(void *, int);
-void ShowControlWithParams(void *, int, int, int, int);
+void StartDisplayFade(void *, int, int, int, int);
 extern SceneCallback gNoCallback;
 void SetProfileControlsVisibility(FactoryScene *);
 void SelectSoundMode(FactoryScene *, int);
@@ -69,6 +69,6 @@ extern "C" void OpenSoundSettings(FactoryScene *scene) {
   SelectSoundMode(scene, scene->soundMode);
   SeekControlAnimationToEnd(&scene->soundOptions[2]);
   SeekControlAnimationToEnd(&scene->buttons[FACTORY_BUTTON_OK]);
-  ShowControlWithParams(&scene->fade, FACTORY_FADE_IN, FACTORY_FADE_COLOR, 1, 1U);
+  StartDisplayFade(&scene->fade, FACTORY_FADE_IN, FACTORY_FADE_COLOR, 1, 1U);
   scene->fade.done = gNoCallback;
 }

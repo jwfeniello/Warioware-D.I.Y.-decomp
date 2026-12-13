@@ -5,7 +5,7 @@
 #define NNS_G2dCharCanvasInitForBG target_0208b098
 #define NNS_G2dTextCanvasInit target_0203734c
 #define NNSi_G2dFontGetTextWidth target_0208a1cc
-#define HandleResourceChunk1A target_0200b8a0
+#define HandleTextColorModeTag target_0200b8a0
 #define DrawOrientedTaggedText target_0200bf04
 #define QueueCanvasToVram target_01ff87cc
 #define gBgLayers target_021a0ad0
@@ -18,7 +18,7 @@ void FillTilemapSequence(BgLayer *layer, int x, int y, unsigned short firstTile,
 void NNS_G2dCharCanvasInitForBG(SceneCharCanvas *canvas, void *characters, int width, int height, int colorMode);
 void NNS_G2dTextCanvasInit(SceneTextCanvas *text, SceneCharCanvas *canvas, const void *font, int hSpace, int vSpace);
 int NNSi_G2dFontGetTextWidth(const void *font, int hSpace, const char *string);
-void HandleResourceChunk1A(unsigned short tag, void *info);
+void HandleTextColorModeTag(unsigned short tag, void *info);
 void DrawOrientedTaggedText(SceneTextCanvas *text, int x, int y, int color, const char *string,
                             void (*tagHandler)(unsigned short, void *), void *context);
 void QueueCanvasToVram(CanvasSurface *surface, int target, int offset);
@@ -49,6 +49,6 @@ extern "C" void DrawCenteredLabel(CompanyLabels *labels, int target,
   ((const MenuCharCanvasMethods *)chars.methods)->clear(&chars, 2);
   int width = NNSi_G2dFontGetTextWidth(canvas.font, canvas.horizontalSpacing, text);
   DrawOrientedTaggedText(&canvas, (CENTERED_LABEL_PIXELS - width) / 2, 4, 14, text,
-                         HandleResourceChunk1A, 0);
+                         HandleTextColorModeTag, 0);
   QueueCanvasToVram(&labels->centered, target, CENTERED_LABEL_VRAM);
 }

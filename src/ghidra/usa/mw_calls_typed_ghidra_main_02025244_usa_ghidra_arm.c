@@ -1,40 +1,34 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define BeginNetworkRequest main_02025244_usa_ghidra
-#define IsTransferReadyToSend target_02025148
+#define StartNdFileListRequest main_02025244_usa_ghidra
+#define CanStartNdRequest target_02025148
 #define BeginPendingOperation target_02025620
 #define ClearPendingOperationFlag_02025678 target_02025678
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
+#include "wwdiy/transfer_worker.h"
 
-typedef int bool;
-typedef unsigned char undefined;
-typedef unsigned int undefined4;
-extern s32 IsTransferReadyToSend();
-extern s32 target_02216be0();
+extern int CanStartNdRequest();
+extern int target_02216be0();      /* probably DWC_NdGetFileListAsync(list, offset, num) */
 extern void BeginPendingOperation();
 extern void ClearPendingOperationFlag_02025678();
 
-void BeginNetworkRequest(undefined *arg0,int arg1,int arg2,int arg3)
-
+/* Operation B request 3: fetches part of the download file list
+ * (DWC_NdGetFileListAsync, probably) into `list`. A refused request (not
+ * ready, no list or no count) sets ndFailed; a failed start ends the ND
+ * call again. */
+void StartNdFileListRequest(TransferWorker *worker, int list, int offset, int count)
 {
-  int iVar1;
-  
-  iVar1 = IsTransferReadyToSend(arg0);
-  if ((iVar1 == 0 || arg1 == 0) || arg3 == 0) {
-    arg0[0xfc7] = 1;
+  if ((CanStartNdRequest(worker) == 0 || list == 0) || count == 0) {
+    worker->ndFailed = 1;
     return;
   }
-  *(int *)(arg0 + 0xfd4) = arg2;
-  *(int *)(arg0 + 0xfd8) = arg3;
-  arg0[0xfdc] = 0;
-  BeginPendingOperation(arg0);
-  iVar1 = target_02216be0(arg1,*(undefined4 *)(arg0 + 0xfd4),*(undefined4 *)(arg0 + 0xfd8));
-  if (iVar1 == 0) {
-    ClearPendingOperationFlag_02025678(arg0);
+  worker->ndListOffset = offset;
+  worker->ndListCount = count;
+  worker->ndListReady = 0;
+  BeginPendingOperation(worker);
+  if (target_02216be0(list, worker->ndListOffset, worker->ndListCount) == 0) {
+    ClearPendingOperationFlag_02025678(worker);
     return;
   }
   return;
 }
-

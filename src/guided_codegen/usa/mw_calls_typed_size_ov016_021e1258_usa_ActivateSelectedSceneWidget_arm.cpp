@@ -2,7 +2,7 @@
 #define PlayShipIntroFirst ov016_021e1258_usa_ActivateSelectedSceneWidget
 #define gNoCallback target_020bfc00
 #define SetControlVisibility target_0200ea20
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 #define SumAnimFrameDurations target_0204f2b4
 #define GetArrayElement16 target_02088374
 /* NAMES END */
@@ -12,7 +12,7 @@ extern "C" {
 extern SceneCallback gNoCallback;
 extern int gShipKind;
 extern SceneCallback gShipCallbacks[];
-void SetControlVisibility(ShipSprite *, int), RestartControlAnimation(ShipSprite *, unsigned short);
+void SetControlVisibility(ShipSprite *, int), StartMotionDelay(ShipSprite *, unsigned short);
 int SumAnimFrameDurations(int), GetArrayElement16(void *, unsigned short);
 }
 
@@ -28,6 +28,6 @@ extern "C" void PlayShipIntroFirst(ShipScreen *ship,
   unsigned short value = SumAnimFrameDurations(GetArrayElement16(
       (void *)ship->sprites[0].characters,
       ((unsigned short *)ship->preview[0].layout + gShipKind)[SHIP_LAYOUT_ANIMATIONS]));
-  RestartControlAnimation(&ship->preview[0], value);
+  StartMotionDelay(&ship->preview[0], value);
   SHIP_SET_CALLBACK(ship->preview[0].done, SHIP_CB_INTRO_SECOND);
 }

@@ -13,7 +13,7 @@
 #define NNS_G2dCharCanvasInitForOBJ1D target_0208b0c4
 #define gScreens target_020c94f4
 #define LoadCharacterGraphicsFile target_020088e0
-#define LoadSceneCharResource target_0200aff0
+#define LoadObjCharFile target_0200aff0
 #define SetSpriteAnimationIndex target_0200aa2c
 #define MemCopyAsm target_020956d8
 #define gSaveManager target_021a2d24
@@ -29,7 +29,7 @@
 #define LoadAndRegisterPaletteFile target_0200b288
 #define LoadAndRegisterTextureFile target_0200b360
 #define AttachSpriteWidgetToVector target_020114b0
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define LoadValidatedArchiveRecordB target_0202bddc
 #define CloseSceneFileAndWaitDevice target_0202c1a4
 #define IsValidArchiveHeader target_0202da58
@@ -45,7 +45,7 @@
 #define SetRecordBeatSpeed target_021e40bc
 #define UpdateRecordList target_021e2c84
 #define sprintf target_020ab084
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define gPalettes target_021a0a6c
 #define gBgLayers target_021a0ad0
 #define gRecordButtonLayout target_021e57c0
@@ -86,7 +86,7 @@ void LoadTwoResources(void *);
 int GetSpriteShapeSizeIndex(int);
 void LoadSceneResourceDefault(void *, void *, int);
 void LoadCharacterGraphicsFile(int, void *, int, int);
-void LoadSceneCharResource(int, void *, int, int);
+void LoadObjCharFile(int, void *, int, int);
 void ResetBackgroundLayers(void *);
 void SetSceneLayerParams(void *, int, int);
 void FillTilemapRange(void *, int);
@@ -95,7 +95,7 @@ int LoadAndRegisterPaletteFile(void *, void *, int);
 int LoadAndRegisterTextureFile(void *, void *, int);
 void LoadBgPaletteSlot(int, int);
 void AttachSpriteWidgetToVector(void *, void *, void *, int, void *, int, int, int);
-void AttachChildToVector_02010eb0(void *, void *);
+void AddDisplayChild(void *, void *);
 void SetSpriteAnimationIndex(void *, int);
 int LoadValidatedArchiveRecordB(void *, void *, int, int, int);
 void CloseSceneFileAndWaitDevice(void *, void *);
@@ -120,7 +120,7 @@ void UpdateRecordList(void *);
 void NNS_G2dCharCanvasInitForOBJ1D(VObj *, int, int, int, int);
 u64 _s32_div_f(int, int);
 void sprintf(char *, void *, int, int, int);
-void ShowControlWithParams(void *, int, int, int, int);
+void StartDisplayFade(void *, int, int, int, int);
 
 extern u8 gScreens[];
 extern u8 target_021e6e40[];
@@ -159,7 +159,7 @@ extern u8 target_021e6ec8[];
 #define BASE() (self ? self + 0x38 : (u8 *)0)
 #define REG(a, tbl, n) \
   AttachSpriteWidgetToVector(self + (a), self + (a) + 0xd8, tbl, n, BASE(), W(0x24d0), W(0x24d4), 0)
-#define SLOT(o) AttachChildToVector_02010eb0(self + 0x38, self + (o))
+#define SLOT(o) AddDisplayChild(self + 0x38, self + (o))
 #define LOADRES(id, name) \
   LoadSceneResourceDefault(gPalettes + GetSpriteShapeSizeIndex(id) * 12, name, 0)
 #define LAYER(o) (gBgLayers + (o))
@@ -188,8 +188,8 @@ extern "C" void ov007_021defec_usa_Function(u8 *self) {
   LOADRES(0x28, target_021e6e58);
   LoadCharacterGraphicsFile(0x14, target_021e6e64, 0, 1);
   LoadCharacterGraphicsFile(0x24, target_021e6e64, 0, 1);
-  LoadSceneCharResource(0x10, target_021e6e74, 0, 1);
-  LoadSceneCharResource(0x20, target_021e6e74, 0, 1);
+  LoadObjCharFile(0x10, target_021e6e74, 0, 1);
+  LoadObjCharFile(0x20, target_021e6e74, 0, 1);
   ResetBackgroundLayers(LAYER(0));
   SetSceneLayerParams(LAYER(0x64), 1, 0);
   for (int k = 0; k < 8; k++) {
@@ -403,7 +403,7 @@ extern "C" void ov007_021defec_usa_Function(u8 *self) {
   B(0xb384) &= ~0x20;
   B(0xcb5c) &= ~0x20;
   B(0xe8f4) &= ~0x20;
-  ShowControlWithParams(self + 0xf24c, 1, 0x10, 1, 1);
+  StartDisplayFade(self + 0xf24c, 1, 0x10, 1, 1);
   *(u32 *)(self + 0xf300) = gNoCallback.a;
   *(u32 *)(self + 0xf304) = gNoCallback.b;
 }

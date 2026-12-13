@@ -16,8 +16,8 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlPositionAndRefresh target_0200ef44
 #define SetControlOffsetX target_0200f520
-#define InitPreviewDescriptor target_02016854
-#define SetupSpriteTileOffset target_02016860
+#define SetTileLayer target_02016854
+#define UploadTileLayer target_02016860
 #define InitFramePreviewCanvas target_02035d60
 #define WrapValueToRange target_021e98b0
 #define PlaceColorMark target_021f35e0
@@ -42,8 +42,8 @@ void SetSpriteAnimationIndex(void *, s32);
 void SetControlVisibility(void *, s32);
 void SetControlPositionAndRefresh(GraphicsWidget *, s16, s16);
 void SetControlOffsetX(GraphicsWidget *, s32);
-void InitPreviewDescriptor(GraphicsTileLayer *, GraphicsCanvas *, s32, s32);
-void SetupSpriteTileOffset(GraphicsTileLayer *);
+void SetTileLayer(GraphicsTileLayer *, GraphicsCanvas *, s32, s32);
+void UploadTileLayer(GraphicsTileLayer *);
 void InitFramePreviewCanvas(GraphicsSurface *, s32);
 void WrapValueToRange(s32 *, s32, s32);
 void RefreshGraphicsSelectionView();
@@ -177,8 +177,8 @@ void LoadBackgroundBehindObject(GraphicsEditor *editor) {
     editor->backgroundCanvas.surface.format = CANVAS_8BPP;
     InitCanvasSurface(&editor->backgroundCanvas.surface, 0x18U, 0x10U);
     WritePackedTileRegion(&editor->backgroundCanvas.surface, GetGraphicsEditTargetData(editor, GRAPHICS_EDIT_BACKGROUND, 0));
-    InitPreviewDescriptor(&editor->backgroundLayer, &editor->backgroundCanvas, 0x27, 2);
-    SetupSpriteTileOffset(&editor->backgroundLayer);
+    SetTileLayer(&editor->backgroundLayer, &editor->backgroundCanvas, 0x27, 2);
+    UploadTileLayer(&editor->backgroundLayer);
 }
 
 /* When an object frame is edited, draws the frame before the current one

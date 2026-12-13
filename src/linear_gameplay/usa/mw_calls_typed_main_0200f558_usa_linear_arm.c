@@ -1,14 +1,16 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetScrollXY main_0200f558_usa_linear
-#define UpdateWidgetScrollYMotion target_0200f3f0
+#define SetDiagonalSlideOutMotion main_0200f558_usa_linear
+#define SetSlideOutMotion target_0200f3f0
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
+#include "wwdiy/display.h"
 
-extern void UpdateWidgetScrollYMotion(u32, u32, u32, u32, u32);
+/* Declared with int arguments: the retail code narrows only toX. */
+extern void SetSlideOutMotion(DisplayObject *object, int fromX, int fromY, int toX, int toY);
 
-void SetScrollXY(void * arg0, s32 arg1) {
-    UpdateWidgetScrollYMotion(((u32)arg0), 0, 0, ((s32)(((0 - arg1) << 0x10u)) >> 0x10u), arg1);
+/* Sets up the object's slide motion (SetSlideOutMotion) from its
+ * place to (-distance, distance), down and to the left for a positive
+ * distance. */
+void SetDiagonalSlideOutMotion(DisplayObject *object, int distance) {
+    SetSlideOutMotion(object, 0, 0, (short)-distance, distance);
 }
-

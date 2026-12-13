@@ -4,7 +4,7 @@
 #define PlaySoundIfEnabled target_02005b84
 #define ShowsRoundButtons target_021e4c80
 #define NextMicrogameRandomValue target_01ff8024
-#define SetWidgetSpritePriority target_0200a90c
+#define UpdateSpriteImageMatrix target_0200a90c
 #define SetPlayMusicTempo target_021e41c4
 #define CopyShelfMediaLook target_0203d4b8
 /* NAMES END */
@@ -18,7 +18,7 @@ struct PlayButtonClass {
   virtual void slot3(int);
 };
 extern "C" {
-void SetControlVisibility(void *, int), SetWidgetSpritePriority(unsigned char *),
+void SetControlVisibility(void *, int), UpdateSpriteImageMatrix(unsigned char *),
     PlaySoundIfEnabled(unsigned char *, int), SetPlayMusicTempo(MicrogamePlay *),
     CopyShelfMediaLook(PlayButton *, PlayButton *);
 int ShowsRoundButtons(MicrogamePlay *);
@@ -59,7 +59,7 @@ extern "C" void StartPlayRound(MicrogamePlayScene *scene) {
   play->countdown.scaleX = 0;
   play->countdown.scaleY = 0;
   play->countdown.scaled = 1;
-  SetWidgetSpritePriority(play->countdown.image);
+  UpdateSpriteImageMatrix(play->countdown.image);
   PLAY_SET_CALLBACK(play->stepList.step, PLAY_STEP_ROUND_INTRO);
   PLAY_SET_CALLBACK(play->commandText.step, PLAY_STEP_COMMAND_ZOOM);
   SetControlVisibility(&play->pauseButton, 1);

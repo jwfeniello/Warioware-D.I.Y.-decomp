@@ -2,7 +2,7 @@
 #define StartShippingAnimation ov016_021e2abc_usa_InitializeSceneSelectionWidgets
 #define SetControlVisibility target_0200ea20
 #define LoadTileResourceAt target_02008fac
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 #define ShipCreation target_021e0694
 #define gScreens target_020c94f4
 #define gBgLayers target_021a0ad0
@@ -12,7 +12,7 @@ typedef unsigned char u8;
 extern "C" {
 extern SceneCallback gShipCallbacks[];
 void LoadTileResourceAt(BgLayer *, int, BgLayer *), SetControlVisibility(void *, int),
-    RestartControlAnimation(ShipWidget *, int), ShipCreation(ShipScreen *);
+    StartMotionDelay(ShipWidget *, int), ShipCreation(ShipScreen *);
 }
 
 /* Starts the shipping animation (page SHIP_PAGE_SHIPPING): loads ShipTCT0
@@ -39,7 +39,7 @@ extern "C" void StartShippingAnimation(ShipScreen *ship) {
   for (int i = 0; i < SHIP_TRUCK_SPRITES; i++)
     ship->truck[i].imageF4 = 0;
   SetControlVisibility(&ship->timer, 1);
-  RestartControlAnimation(&ship->timer, 30);
+  StartMotionDelay(&ship->timer, 30);
   SHIP_SET_CALLBACK(ship->timer.done, SHIP_CB_FINALE_START);
   ship->saveDone = 0;
   ShipCreation(ship);

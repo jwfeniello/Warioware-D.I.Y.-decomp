@@ -1,13 +1,13 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define AddPendingWorkerEntry main_02023d6c_usa_typed_bounded
-#define SetConnectionState target_020239dc
+#define PushTransferEvent main_02023d6c_usa_typed_bounded
+#define SetLocalTransferError target_020239dc
 /* NAMES END */
 typedef unsigned int u32;
 
-extern void SetConnectionState();
+extern void SetLocalTransferError();
 
-void  AddPendingWorkerEntry(unsigned char *a1, int a2, int a3)
+void  PushTransferEvent(unsigned char *a1, int a2, int a3)
 {
   int i; 
   unsigned char *v4; 
@@ -22,6 +22,6 @@ void  AddPendingWorkerEntry(unsigned char *a1, int a2, int a3)
       return;
     }
   }
-  SetConnectionState(a1, 5, 4815);
+  SetLocalTransferError(a1, 5, 4815);
 }
 

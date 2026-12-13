@@ -1,64 +1,61 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RegisterChannelItem main_020199fc_usa_RegisterChannelItem
-#define MemCopyWrapper target_0201856c
+#define MpAssertFailed target_0201856c
 #define GetActiveChannelMask_0201996c target_0201996c
-#define SetChannelSlotMode target_02018774
+#define SetMpHandleRegistered target_02018774
 /* NAMES END */
-struct Item {
-  char pad[4];
-  int state;
-  char gap[20];
-  int status, other;
-  unsigned mask, type;
-};
-struct Manager {
-  char pad[5600];
-  Item *items[16];
-};
+#include "wwdiy/multiplayer.h"
 extern "C" {
-void MemCopyWrapper(int);
-unsigned GetActiveChannelMask_0201996c(Manager *, int);
-void SetChannelSlotMode(Item *, int);
+void MpAssertFailed(int line);
+/* AIDs of the connected peers; without includeSelf, not the local AID */
+unsigned GetActiveChannelMask_0201996c(MpSRMgr *, int includeSelf);
+void SetMpHandleRegistered(MpSendHandle *, int registered);
 }
 
-extern "C" int RegisterChannelItem(Manager *s, Item *item) {
-  if (!item)
-    MemCopyWrapper(1329);
-  if (item->state)
-    MemCopyWrapper(1330);
-  if (item != (Item *)((char *)s + 0x8f4) &&
-      item != (Item *)((char *)s + 0x944) && item->type > 12)
-    MemCopyWrapper(1333);
-  for (int i = 0; i < 16; ++i)
-    if (s->items[i] == item)
+/* Registers a sender in the manager's sender list: asserts that it is IDLE
+ * and uses a user port (the managers' own record senders excepted).
+ * Returns 0 if it is already listed. Otherwise the list is first packed
+ * (entries moved down over the gaps), the sender gets a window of 256
+ * packets, every peer that is not connected is marked done, and the sender
+ * is added at the first free entry and REGISTERED; returns 1. */
+extern "C" int RegisterChannelItem(MpSRMgr *manager, MpSendHandle *sender) {
+  if (!sender)
+    MpAssertFailed(1329);
+  if (sender->base.state)
+    MpAssertFailed(1330);
+  if (sender != &manager->recordSender.send &&
+      sender != &manager->recordSender14.send && sender->port > MP_MAX_USER_PORT)
+    MpAssertFailed(1333);
+  for (int i = 0; i < MP_MAX_HANDLES; ++i)
+    if (manager->senders[i] == sender)
       return 0;
   {
     int i = 0;
     for (;;) {
-      for (; i < 16; ++i) {
-        if (!s->items[i])
+      for (; i < MP_MAX_HANDLES; ++i) {
+        if (!manager->senders[i])
           break;
       }
       int j;
-      for (j = i + 1; j < 16; ++j) {
-        if (s->items[j]) {
-          s->items[i] = s->items[j];
-          s->items[j] = 0;
+      for (j = i + 1; j < MP_MAX_HANDLES; ++j) {
+        if (manager->senders[j]) {
+          manager->senders[i] = manager->senders[j];
+          manager->senders[j] = 0;
           break;
         }
       }
-      if (j >= 16)
+      if (j >= MP_MAX_HANDLES)
         break;
     }
   }
-  item->mask |= ~GetActiveChannelMask_0201996c(s, 0);
-  for (int i = 0; i < 16; ++i)
-    if (!s->items[i]) {
-      s->items[i] = item;
-      item->status = 256;
-      SetChannelSlotMode(item, 1);
+  sender->base.doneMask |= ~GetActiveChannelMask_0201996c(manager, 0);
+  for (int i = 0; i < MP_MAX_HANDLES; ++i)
+    if (!manager->senders[i]) {
+      manager->senders[i] = sender;
+      sender->base.windowSize = 256;
+      SetMpHandleRegistered(sender, 1);
       return 1;
     }
-  MemCopyWrapper(1385);
+  MpAssertFailed(1385);
   return 0;
 }

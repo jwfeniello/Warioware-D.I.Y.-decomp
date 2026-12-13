@@ -4,12 +4,12 @@
 #define DestroyArray target_020b6020_a4
 #define DestructWidget_02012898 target_02012898
 #define DestructTilemap target_02008c44_a1
-#define DestructWidgetList_02012908 target_02012908_a1
+#define DestructDisplayContainer target_02012908_a1
 #define DestructImageBuffer target_01ff81fc_a1
 #define DestructWidgetBase_02012a18 target_02012a18_a1
 #define DestroySoundHandle target_02005b70_a1
 #define DestructWidget_020129c0 target_020129c0
-#define FreeImageBufferB target_02012b0c
+#define DestructBitmapData target_02012b0c
 #define gMessageBank target_021a2760
 #define FreeHeapLocked target_0200274c_a1
 #define DestroyMemberAt20 target_0200cd04_a1
@@ -27,8 +27,8 @@ typedef unsigned char u8;
 
 /* Member destructors. Those passed to DestroyArray(array, count, size,
  * destructor) are declared a second time under their plain link name. */
-extern "C" void *target_02012908(...);        /* DestructWidgetList_02012908 */
-extern "C" void *DestructWidgetList_02012908(GraphicsWidgetList *);
+extern "C" void *target_02012908(...);        /* DestructDisplayContainer */
+extern "C" void *DestructDisplayContainer(GraphicsWidgetList *);
 extern "C" s32 FreeHeapLocked(void *);
 extern "C" s32 DestroySoundHandle(GraphicsSound *);
 extern "C" s32 DestroyMemberAt20(void *);
@@ -39,8 +39,8 @@ extern "C" u32 *target_01ff81fc(...);          /* DestructImageBuffer */
 extern "C" u32 *DestructImageBuffer(GraphicsSurface *);
 extern "C" u32 *DestructTilemap(GraphicsImageC *);
 extern "C" u32 *DestructWidgetBase_02012a18(GraphicsButtonGroup *);
-extern "C" u32 *FreeImageBufferB(...);
-extern "C" u32 *target_02012b0c_a1(GraphicsCanvas *); /* FreeImageBufferB */
+extern "C" u32 *DestructBitmapData(...);
+extern "C" u32 *target_02012b0c_a1(GraphicsCanvas *); /* DestructBitmapData */
 extern "C" u32 *DestructTextPanel(void *);
 extern "C" s32 gGraphicsEditTarget; /* enum GraphicsEditTarget */
 extern "C" u8 target_02202c28[]; /* passed to DestructSceneBase */
@@ -116,14 +116,14 @@ extern "C" void * DeletingDestructGraphicsEditorScene_021df994(GraphicsEditor *e
     gMessageBank.method_0200c390((s32)(0x34));
     gMessageBank.method_0200c390((s32)(0x35));
   }
-  DestroyArray(editor->frameBackups, 4, 0x80, FreeImageBufferB);
-  DestroyArray(editor->loadedFrames, 4, 0x80, FreeImageBufferB);
+  DestroyArray(editor->frameBackups, 4, 0x80, DestructBitmapData);
+  DestroyArray(editor->loadedFrames, 4, 0x80, DestructBitmapData);
   target_02012b0c_a1(&editor->backgroundUnderObject);
-  DestroyArray(editor->framesWithoutSelection, 4, 0x80, FreeImageBufferB);
+  DestroyArray(editor->framesWithoutSelection, 4, 0x80, DestructBitmapData);
   target_02012b0c_a1(&editor->backgroundCanvas);
-  DestroyArray(editor->subCanvas, 4, 0x80, FreeImageBufferB);
-  DestroyArray(editor->mainCanvas, 4, 0x80, FreeImageBufferB);
-  DestroyArray(editor->canvas, 8, 0x80, FreeImageBufferB);
+  DestroyArray(editor->subCanvas, 4, 0x80, DestructBitmapData);
+  DestroyArray(editor->mainCanvas, 4, 0x80, DestructBitmapData);
+  DestroyArray(editor->canvas, 8, 0x80, DestructBitmapData);
   DestroyArray(editor->sweepWidgets, 2, 0x170, DestructWidget_02012898);
   target_02012898_a1(&editor->toolCursors[4]);
   target_02012898_a1(&editor->toolCursors[3]);
@@ -143,24 +143,24 @@ extern "C" void * DeletingDestructGraphicsEditorScene_021df994(GraphicsEditor *e
   DestroyArray(editor->pickerFrames, 4, 0x170, DestructWidget_02012898);
   DestroyArray(editor->widgets1A100, 4, 0x170, DestructWidget_02012898);
   DestroyArray(editor->pickerFrameSlots, 4, 0xd8, target_02012908);
-  DestructWidgetList_02012908(&editor->pickerFramePanel);
+  DestructDisplayContainer(&editor->pickerFramePanel);
   target_02012898_a1(&editor->widget19B58);
   DestroyArray(editor->widgets19598, 4, 0x170, DestructWidget_02012898);
   DestroyArray(editor->widgets18FD8, 4, 0x170, DestructWidget_02012898);
   DestroyArray(editor->framePreviewSprites, 4, 0x170, DestructWidget_02012898);
   DestroyArray(editor->widgets18458, 4, 0x170, DestructWidget_02012898);
   DestroyArray(editor->lists180F8, 4, 0xd8, target_02012908);
-  DestructWidgetList_02012908(&editor->pickerAnimationPanel);
+  DestructDisplayContainer(&editor->pickerAnimationPanel);
   DestroyArray(editor->pickerWidgets, 0x25, 0x170, DestructWidget_02012898);
-  DestructWidgetList_02012908(&editor->pickerList);
+  DestructDisplayContainer(&editor->pickerList);
   DestroyArray(editor->speedWidgets, 7, 0x170, DestructWidget_02012898);
-  DestructWidgetList_02012908(&editor->speedList);
+  DestructDisplayContainer(&editor->speedList);
   DestroyArray(editor->fontWidgets, 9, 0x170, DestructWidget_02012898);
-  DestructWidgetList_02012908(&editor->fontList);
+  DestructDisplayContainer(&editor->fontList);
   DestroyArray(editor->textColorWidgets, 0xf, 0x170, DestructWidget_02012898);
-  DestructWidgetList_02012908(&editor->textColorList);
+  DestructDisplayContainer(&editor->textColorList);
   DestroyArray(editor->subPanelWidgets, 3, 0x170, DestructWidget_02012898);
-  DestructWidgetList_02012908(&editor->subPanelList);
+  DestructDisplayContainer(&editor->subPanelList);
   target_02012898_a1(&editor->widgets11018[3]);
   target_02012898_a1(&editor->widgets11018[2]);
   target_02012898_a1(&editor->widgets11018[1]);
@@ -171,15 +171,15 @@ extern "C" void * DeletingDestructGraphicsEditorScene_021df994(GraphicsEditor *e
   DestroyArray(editor->objectFrameSprites, 4, 0x170, DestructWidget_02012898);
   DestroyArray(editor->widgetsF358, 4, 0x170, DestructWidget_02012898);
   DestroyArray(editor->playerFrames, 4, 0xd8, target_02012908);
-  DestructWidgetList_02012908(&editor->playerList);
+  DestructDisplayContainer(&editor->playerList);
   DestroyArray(editor->slideWidgets, 6, 0x170, DestructWidget_02012898);
-  DestructWidgetList_02012908(&editor->slidePanel);
+  DestructDisplayContainer(&editor->slidePanel);
   DestroyArray(editor->toolPanel, 9, 0x170, DestructWidget_02012898);
-  DestructWidgetList_02012908(&editor->toolPanelList);
+  DestructDisplayContainer(&editor->toolPanelList);
   DestroyArray(editor->frameWidgets, 0x12, 0x170, DestructWidget_02012898);
-  DestructWidgetList_02012908(&editor->frameList);
+  DestructDisplayContainer(&editor->frameList);
   DestroyArray(editor->buttons, 0x20, 0x170, DestructWidget_02012898);
-  DestructWidgetList_02012908(&editor->buttonList);
+  DestructDisplayContainer(&editor->buttonList);
   target_02012898_a1(&editor->pageItemMark);
   DestroyArray(editor->pageItemButtons, 0xb, 0x174, DestructWidget_020129c0);
   DestructWidgetBase_02012a18(&editor->pageItemGroup);

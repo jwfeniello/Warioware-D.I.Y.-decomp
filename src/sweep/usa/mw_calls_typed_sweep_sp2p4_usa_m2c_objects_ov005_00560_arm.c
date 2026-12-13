@@ -15,6 +15,7 @@
 #define QueueTransferChannelRequest target_021ff5e0
 #define QueueTransferChannelItem target_021ff694
 #define gNoCallback target_020bfc00
+#define gMpMgr target_021a2b34
 #define IsChannelIdle target_0201dc28
 #define GetTransferContext_020263b8 target_020263b8
 #define Transfer_Call02021df4 target_020265b0
@@ -40,7 +41,7 @@ extern M2C_UNK gNoCallback;
 extern M2C_UNK target_02205140;
 extern M2C_UNK target_02205320;
 extern M2C_UNK target_022057d8;
-extern s32 target_021a2b34;
+extern s32 gMpMgr;
 extern void *target_021a2b90;
 s32 IsChannelIdle();
 s32 GetTransferContext_020263b8();
@@ -76,7 +77,7 @@ void FinishTransferPromptWhenIdle(void *arg0) {
     if (MarkTransferPromptRequestAndCheckIdle() == 0) {
         return;
     }
-    if (IsChannelIdle(target_021a2b34) == 0) {
+    if (IsChannelIdle(gMpMgr) == 0) {
         return;
     }
     if ((s32) M2C_FIELD(arg0, s32 *, 0x2534) < 0x3C) {

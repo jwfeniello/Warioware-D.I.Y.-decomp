@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitSceneResourcesAndSounds ov026_021eb154_usa_Function
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define SetSpriteAnimationIndex target_0200aa2c
 #define PlaySoundIfEnabled target_02005b84
 #define GetSpriteShapeSizeIndex target_02007eb0
@@ -34,7 +34,7 @@ extern "C" void LoadTwoResources(void *);
 extern "C" s32 GetSpriteShapeSizeIndex(s32);
 extern "C" void LoadSceneResourceDefault(void *, void *, s32);
 extern "C" void UpdateSceneActorSprites_021ec074(void *);
-extern "C" void AttachChildToVector_02010eb0(void *, void *);
+extern "C" void AddDisplayChild(void *, void *);
 extern "C" void ShowSceneActorsAndBackgrounds(void *);
 extern "C" void SetControlVisibility(void *, s32);
 extern "C" void SetSpriteAnimationIndex(void *, s16);
@@ -69,17 +69,17 @@ extern "C" void InitSceneResourcesAndSounds(u8 *self)
     LoadSceneResourceDefault(&gPalettes[GetSpriteShapeSizeIndex(0x18)], target_021edaa0, 0);
     LoadSceneResourceDefault(&gPalettes[GetSpriteShapeSizeIndex(0x28)], target_021edaac, 0);
     UpdateSceneActorSprites_021ec074(self);
-    AttachChildToVector_02010eb0(self + 0x262c, self + 0x43164);
+    AddDisplayChild(self + 0x262c, self + 0x43164);
     for (i = 0; i < 3; i++)
-        AttachChildToVector_02010eb0(self + 0x262c, self + 0x425e4 + i * 0x170);
+        AddDisplayChild(self + 0x262c, self + 0x425e4 + i * 0x170);
     for (i = 0; i < 4; i++)
-        AttachChildToVector_02010eb0(self + 0x262c, self + 0x42a34 + i * 0x170);
-    AttachChildToVector_02010eb0(self + 0x262c, self + 0x42ff4);
+        AddDisplayChild(self + 0x262c, self + 0x42a34 + i * 0x170);
+    AddDisplayChild(self + 0x262c, self + 0x42ff4);
     for (i = 0; i < 2; i++)
-        AttachChildToVector_02010eb0(self + 0x262c, self + 0x43724 + i * 0x170);
+        AddDisplayChild(self + 0x262c, self + 0x43724 + i * 0x170);
     for (i = 0; i < 2; i++)
-        AttachChildToVector_02010eb0(self + 0x262c, self + 0x43444 + i * 0x170);
-    AttachChildToVector_02010eb0(self + 0x262c, self + 0x43a04);
+        AddDisplayChild(self + 0x262c, self + 0x43444 + i * 0x170);
+    AddDisplayChild(self + 0x262c, self + 0x43a04);
     ShowSceneActorsAndBackgrounds(self);
     for (i = 0; i < 3; i++)
         SetControlVisibility(self + 0x425e4 + i * 0x170, 0);

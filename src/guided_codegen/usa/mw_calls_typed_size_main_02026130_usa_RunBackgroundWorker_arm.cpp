@@ -1,42 +1,46 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RunBackgroundWorker main_02026130_usa_RunBackgroundWorker
+#define UpdateTransferWorker target_02021090
 #define DisableIrq target_02094b6c
 #define SetIrqDisableBit target_02094b80
-#define UpdateBackgroundConnectionState target_02021090
 #define OS_SleepThread target_02093424
 /* NAMES END */
-struct Worker {
-  char pad[0x3110];
-  unsigned char busy, ready, quit;
-};
+#include "wwdiy/transfer_worker.h"
+
 extern "C" {
 unsigned DisableIrq();
 void SetIrqDisableBit(unsigned);
-void UpdateBackgroundConnectionState(Worker *);
+void UpdateTransferWorker(TransferWorker *);
 void OS_SleepThread(int);
 }
+/* Interrupts off for the scope (OS_DisableInterrupts / OS_RestoreInterrupts). */
 struct Guard {
   unsigned irq;
   Guard() : irq(DisableIrq()) {}
   ~Guard() { SetIrqDisableBit(irq); }
 };
 
-extern "C" void RunBackgroundWorker(Worker *s) {
+/* The worker thread's function: loops one worker update
+ * (UpdateTransferWorker) per wake-up. With interrupts off it
+ * clears threadIdle and checks stopThread (then ends, marking itself idle);
+ * after the update it clears updatePending, sets threadIdle and sleeps
+ * until RequestWorkerUpdate wakes it. */
+extern "C" void RunBackgroundWorker(TransferWorker *worker) {
   for (;;) {
     {
       Guard lock;
-      s->ready = 0;
-      if (s->quit) {
-        s->busy = 0;
-        s->ready = 1;
+      worker->threadIdle = 0;
+      if (worker->stopThread) {
+        worker->updatePending = 0;
+        worker->threadIdle = 1;
         break;
       }
     }
-    UpdateBackgroundConnectionState(s);
+    UpdateTransferWorker(worker);
     {
       Guard lock;
-      s->busy = 0;
-      s->ready = 1;
+      worker->updatePending = 0;
+      worker->threadIdle = 1;
     }
     OS_SleepThread(0);
   }

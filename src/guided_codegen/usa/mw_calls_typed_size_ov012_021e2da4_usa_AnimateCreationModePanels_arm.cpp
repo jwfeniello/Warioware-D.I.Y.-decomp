@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartLengthPreview ov012_021e2da4_usa_AnimateCreationModePanels
 #define SetControlPositionAndRefresh target_0200ef44
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimationIndex target_0200aa2c
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
@@ -14,13 +14,13 @@ typedef unsigned short u16;
 #include "wwdiy/microgame_maker.h"
 extern "C" {
 /* data_021ea1a8: per game length, the frames of the length preview's
- * animation (15 more than RestartControlAnimation is given). */
+ * animation (15 more than StartMotionDelay is given). */
 extern int target_021ea1a8[];
 extern MemberCallbackRecord gMakerCallbacks[];
 void LoadTileResourceAt(u8 *, int, u8 *), CopyTilemap(u8 *, int, int, u8 *),
     SetControlVisibility(u8 *, int), SetControlPositionAndRefresh(u8 *, int, int),
     SetSpriteAnimationIndex(u8 *, int), MoveWidgetToAbsolutePositionAlt(u8 *, int, int, int, int),
-    RestartControlAnimation(u8 *, u16);
+    StartMotionDelay(u8 *, u16);
 }
 struct Panel {
   virtual void method0();
@@ -60,7 +60,7 @@ extern "C" void StartLengthPreview(MicrogameMaker *scene) {
   if (scene)
     owner = (u8 *)scene + 56;
   scene->lengthPicker.receiver = owner;
-  RestartControlAnimation((u8 *)&scene->lengthPicker,
+  StartMotionDelay((u8 *)&scene->lengthPicker,
                   target_021ea1a8[scene->lengthChoice] - 15);
   MemberCallbackRecord cb = gMakerCallbacks[CALLBACK_LENGTH_PREVIEW_DONE];
   cb.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;

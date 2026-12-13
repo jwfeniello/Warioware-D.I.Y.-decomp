@@ -1,42 +1,50 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RequestWorkerUpdate main_02020fe4_usa_RequestWorkerUpdate
+#define TransferAssertFailed target_02020b8c
+#define ExchangeTransferRequests target_020225b4
 #define DisableIrq target_02094b6c
 #define SetIrqDisableBit target_02094b80
-#define MemClearWrapper target_02020b8c
-#define UpdateNetworkWorkerRequest target_020225b4
 #define WakeThreadLocked target_020934dc
-#define MemCopyWrapper target_0201856c
+#define MpAssertFailed target_0201856c
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/transfer_worker.h"
 extern "C" {
 int DisableIrq();
-void SetIrqDisableBit(int), MemCopyWrapper(int), MemClearWrapper(int),
-    UpdateNetworkWorkerRequest(u8 *), WakeThreadLocked(u8 *);
+void SetIrqDisableBit(int), MpAssertFailed(int), TransferAssertFailed(int),
+    ExchangeTransferRequests(TransferWorker *), WakeThreadLocked(void *);
 }
+/* Interrupts are off while one of these exists. */
 struct InterruptGuard {
   int saved;
   InterruptGuard() : saved(DisableIrq()) {}
   ~InterruptGuard() { SetIrqDisableBit(saved); }
 };
 
-extern "C" void RequestWorkerUpdate(u8 *state) {
-  if (!state[0] && state[0x3110])
-    MemClearWrapper(750);
-  if (!state[0] || state[1])
+/* Asks the worker thread for one more update (the game calls it once per
+ * frame, probably). Stops (TransferAssertFailed does not return) if an update
+ * is pending on an uninitialized worker. Does nothing for a worker that
+ * the game updates itself. Counts the request; when no update is pending
+ * yet, first runs ExchangeTransferRequests here to exchange requests and
+ * status, then marks one pending and wakes the thread if it sleeps. */
+extern "C" void RequestWorkerUpdate(TransferWorker *worker) {
+  if (!worker->initialized && worker->updatePending)
+    TransferAssertFailed(750);
+  if (!worker->initialized || worker->manualUpdates)
     return;
-  int pending, stopped;
+  int pending, idle;
   {
     InterruptGuard guard;
-    pending = state[0x3110];
-    stopped = state[0x3111];
+    pending = worker->updatePending;
+    idle = worker->threadIdle;
   }
-  ++*(unsigned *)(state + 0xf70);
+  ++worker->updateRequests;
   if (!pending)
-    UpdateNetworkWorkerRequest(state);
+    ExchangeTransferRequests(worker);
   {
     InterruptGuard guard;
-    state[0x3110] = 1;
+    worker->updatePending = 1;
   }
-  if (stopped)
-    WakeThreadLocked(state + 0x1050);
+  if (idle)
+    WakeThreadLocked(worker->thread);
 }

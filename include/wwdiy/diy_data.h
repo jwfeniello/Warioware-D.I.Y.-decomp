@@ -67,14 +67,14 @@
 #define gSaveFlags target_021a5850
 #define gMedalGameNames target_021a5a00
 /* SaveRecord.flags bit set once "You've earned all the medals!" was shown
- * (SetFlag800AndMarkDirty, the prompt's close callback). */
+ * (MarkAllMedalsMessageShown, the prompt's close callback). */
 #define DIY_DATA_SAVE_FLAG_ALL_MEDALS 0x800
 
 /* gMedalStates values. UpdateUnlockFlags sets 0 -> 1 when the medal's
  * condition holds; ApplyUnlockRewards moves 1 or 2 on by 2, and by 2 more
  * when it grants a reward (wwdiy/save.h). Odd values are medals not looked
  * at yet: they show a "new" mark, and selecting one adds 1 and marks the
- * save dirty (SelectSceneGridEntry). */
+ * save dirty (SelectMedal). */
 enum MedalState {
     MEDAL_LOCKED = 0,              /* IsSceneGridEntryEmpty; frame animation 36 */
     MEDAL_EARNED_NEW = 1,          /* IsSceneEntryTypeSelectable: 1, 3 and 5 */
@@ -174,7 +174,7 @@ enum DiyDataDetailSprite {
 typedef struct DiyData {
     SceneBase base;                /* 0x0000 */
     SceneSpriteSet sprites;        /* 0x24C8 OData.NCER and OData.NANR */
-    /* 0x24D8 MBaseWindow1.NSCR (ConstructSceneControlBase, ReleaseTileBuffer):
+    /* 0x24D8 MBaseWindow1.NSCR (ConstructTilemap, ReleaseTileBuffer):
      * the frame of the "all medals" prompt. */
     unsigned char windowTilemap[0x14];
     MenuList buttonList;           /* 0x24EC */
@@ -189,7 +189,7 @@ typedef struct DiyData {
         MenuSprite detail[DIY_DATA_DETAIL_SPRITES];
         struct {
             /* 0x59C4 selecting a medal plays its motion; when it ends,
-             * ShowSceneGridEntryDetails draws the texts. */
+             * ShowMedalDetails draws the texts. */
             MenuSprite detailPanel;
             MenuSprite detailTitle;                /* 0x5B34 */
             MenuSprite detailLines[2];             /* 0x5CA4 */
@@ -203,7 +203,7 @@ typedef struct DiyData {
         MenuSprite gridSprites[3 * DIY_DATA_MEDALS + 1];
         struct {
             /* 0x661C the medals' frames, 7 to a row 28 pixels apart;
-             * press: SelectSceneGridEntry (id = medal). */
+             * press: SelectMedal (id = medal). */
             MenuSprite medalFrames[DIY_DATA_MEDALS];
             MenuSprite cursor;                     /* 0x1129C on the selected medal */
             MenuSprite medalPictures[DIY_DATA_MEDALS]; /* 0x1140C animation 38 + medal */
@@ -232,7 +232,7 @@ typedef struct DiyData {
      * the screen opened). */
     unsigned char medalNew[DIY_DATA_MEDALS];
     unsigned char pad273A0[0x27494 - 0x273A0];
-    /* 0x27494 the scene's virtual base (ConstructResourceHandle builds it,
+    /* 0x27494 the scene's virtual base (ConstructTask builds it,
      * the constructors store its vtable). The code finds it through the
      * offset in vtable[-3] and passes its field +0x1C
      * (DIY_DATA_VIRTUAL_BASE_TIME, probably the frame time) on. */

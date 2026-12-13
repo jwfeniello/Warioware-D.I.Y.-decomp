@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PushAnimationKeyframe main_0200d7bc_usa_m2c_sweep_sp2p4_frame_c
-#define VectorPushBack target_0200d4f0
+#define KeyframeVectorPushBack target_0200d4f0
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -10,7 +10,7 @@ typedef short s16;
 typedef unsigned char u8;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-extern s32 VectorPushBack();
+extern s32 KeyframeVectorPushBack();
 
 void PushAnimationKeyframe(void *arg0, u16 arg1, s16 arg2, s16 arg3, s16 arg4, u8 arg5, u8 arg6, s16 arg7) {
     struct {
@@ -34,6 +34,6 @@ void PushAnimationKeyframe(void *arg0, u16 arg1, s16 arg2, s16 arg3, s16 arg4, u
         M2C_FIELD(arg0, s16 *, 0x14) = arg3;
         M2C_FIELD(arg0, s16 *, 0x16) = arg4;
     }
-    VectorPushBack(arg0 + 0x20, &frame.sp0);
+    KeyframeVectorPushBack(arg0 + 0x20, &frame.sp0);
 }
 

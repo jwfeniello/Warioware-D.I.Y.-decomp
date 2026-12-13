@@ -5,6 +5,7 @@
 #define UnloadTransferOverlay ov005_021e0b80_usa_m2c
 #define IsModeNot3 ov005_021e09b8_usa_m2c
 #define IsModeNot2 ov005_021e09d4_usa_m2c
+#define gLid target_021a2b3c
 #define DoNothing_02027bb4 target_02027bb4
 #define ReleaseMenuLabelSprites target_021deb3c
 #define InspectRelease target_021e3c58
@@ -22,7 +23,7 @@ typedef s32 M2C_UNK;
  ReleaseMenuLabelSprites();
  InspectRelease();
 extern M2C_UNK gMessageBank;
-extern M2C_UNK target_021a2b3c;
+extern M2C_UNK gLid;
 extern s32 target_020c0b78;
 void * GetMessageString();
 
@@ -45,7 +46,7 @@ void UnloadTransferOverlay(void) {
     }
     ReleaseMenuLabelSprites();
     DoNothing_02027bb4();
-    M2C_FIELD(&target_021a2b3c, u8 *, 5) = (u8) (M2C_FIELD(&target_021a2b3c, u8 *, 5) | 0x80);
+    M2C_FIELD(&gLid, u8 *, 5) = (u8) (M2C_FIELD(&gLid, u8 *, 5) | 0x80);
 }
 
 s32 IsModeNot3(void) {

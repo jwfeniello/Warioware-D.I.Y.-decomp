@@ -2,7 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CopyComicPanel target_021e23e4
 #define PlaySoundEffect target_02005ba4
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 #define ActivateButtonAndPlaySound target_02037bd4
 #define DrawComicPanelThumbnails target_021e1f4c
 /* NAMES END */
@@ -16,7 +16,7 @@ extern s32 CopyComicPanel();
 extern s32 gComicSelectedPanel;
 extern Callback gComicHomeCallbacks[COMIC_HOME_CALLBACKS];
 extern void PlaySoundEffect();
-extern void RestartControlAnimation();
+extern void StartMotionDelay();
 extern void ActivateButtonAndPlaySound();
 /* func_ov014_021e1f4c (not matched): draws the panels' thumbnails. */
 extern void DrawComicPanelThumbnails();
@@ -30,7 +30,7 @@ void ov014_021e093c_usa_point_update(ComicHome *home, MenuSprite *button)
   ActivateButtonAndPlaySound(home, button, 0, 1, 0);
   CopyComicPanel(home, home->copySource, gComicSelectedPanel);
   DrawComicPanelThumbnails(home);
-  RestartControlAnimation(&home->base.control, COMIC_CONTROL_FRAMES);
+  StartMotionDelay(&home->base.control, COMIC_CONTROL_FRAMES);
   {
       Callback onDone;
       onDone.function = gComicHomeCallbacks[COMIC_CB_END_COPY_2].function;

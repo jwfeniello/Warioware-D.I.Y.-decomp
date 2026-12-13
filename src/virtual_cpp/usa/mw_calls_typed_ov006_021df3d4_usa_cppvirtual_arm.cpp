@@ -7,7 +7,7 @@
 #define DestroySceneWidgetResources target_02035ad4
 #define gMessageBank target_021a2760
 #define ReleaseImageBuffer target_01ff8364
-#define FreeResourceSlot target_0200c390
+#define FreeMessageBank target_0200c390
 #define ReleaseKeyboardSprites target_0203b2e8
 /* NAMES END */
 #include "wwdiy/factory_settings.h"
@@ -30,7 +30,7 @@ extern "C" u8 gMessageBank[];
 extern "C" void ReleaseImageBuffer(...);
 extern "C" void FreeHeapLocked(...);
 extern "C" void ReleaseTileBuffer(...);
-extern "C" void FreeResourceSlot(...);
+extern "C" void FreeMessageBank(...);
 extern "C" void OpenFileOrPanic(...);
 extern "C" void DestroySceneWidgetResources(...);
 extern "C" void ReleaseKeyboardSprites(...);
@@ -59,6 +59,6 @@ extern "C" void ReleaseFactoryResources(FactoryScene *scene)
   }
   ReleaseKeyboardSprites(&scene->keyboard);
   OpenFileOrPanic(&scene->micInput);
-  FreeResourceSlot((u8 *)((unsigned)gMessageBank), FACTORY_MESSAGE_BANK);
+  FreeMessageBank((u8 *)((unsigned)gMessageBank), FACTORY_MESSAGE_BANK);
   return;
 }

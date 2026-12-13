@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitWideStringNameEntry main_02020b98_usa_m2c_sweep_sp2p4_byte
-#define CopyWideStringName25 target_02020c24
+#define InitTransferConfig main_02020b98_usa_m2c_sweep_sp2p4_byte
+#define SetTransferConfigName target_02020c24
 #define MemClear target_020b68d0
 /* NAMES END */
 typedef unsigned int u32;
@@ -12,12 +12,12 @@ typedef signed char s8;
 typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
- CopyWideStringName25();
+ SetTransferConfigName();
  MemClear();
 extern M2C_UNK target_020c0b4c;
 extern M2C_UNK target_020c0b50;
 
-void * InitWideStringNameEntry(void *arg0) {
+void * InitTransferConfig(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0x10;
@@ -35,7 +35,7 @@ void * InitWideStringNameEntry(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x64) = 0;
     M2C_FIELD(arg0, s32 *, 0x68) = 0;
     M2C_FIELD(arg0, s8 *, 0x6C) = 0;
-    CopyWideStringName25(arg0, &target_020c0b50);
+    SetTransferConfigName(arg0, &target_020c0b50);
     return arg0;
 }
 

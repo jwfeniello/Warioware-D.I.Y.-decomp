@@ -4,7 +4,7 @@
 #define QueueCanvasToVramDmaCopy target_01ff87fc
 #define ReadRuleBits target_0202d690
 #define ClampUnsigned_021e389c target_021e389c
-#define ClearFlagAndRefresh_0200d49c target_0200d49c
+#define JumpMotionToEnd target_0200d49c
 #define AnimateEditorSlotControlMove target_021fd270
 #define GetSpriteTileNumber target_0200aa84
 /* NAMES END */
@@ -14,7 +14,7 @@ typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
 
 void QueueCanvasToVramDmaCopy(CanvasSurface *, s32 vramTarget, s32 source, s32 destination, s32 size);
-void ClearFlagAndRefresh_0200d49c(void *animation);
+void JumpMotionToEnd(void *animation);
 void AnimateEditorSlotControlMove(MicrogameEditor *, s32, s32);
 s32 GetSpriteTileNumber(void *image);
 s32 ReadRuleBits(void *bits, s32 start, s32 width);
@@ -40,6 +40,6 @@ void DrawMoveModeIconSprite(MicrogameEditor *editor) {
     mode = ClampUnsigned_021e389c(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 4, 4), 0, 5);
     QueueCanvasToVramDmaCopy(EDITOR_IMAGE(editor, 2), SUB_OBJ, (mode + MOVE_MODE_ICONS) * EDITOR_ICON_BYTES, GetSpriteTileNumber(editor->controlsEDB0[0].image) << 7, EDITOR_ICON_BYTES);
     AnimateEditorSlotControlMove(editor, 0, 1);
-    ClearFlagAndRefresh_0200d49c(editor->controlsEDB0[0].animation);
+    JumpMotionToEnd(editor->controlsEDB0[0].animation);
     editor->controlsEDB0[0].inputFlags = (u8) ((editor->controlsEDB0[0].inputFlags & ~CONTROL_ENABLED) | CONTROL_ENABLED);
 }

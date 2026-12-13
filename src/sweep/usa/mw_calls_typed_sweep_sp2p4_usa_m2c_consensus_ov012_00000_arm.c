@@ -6,7 +6,7 @@
 #define DestroyArray target_020b6020
 #define DestructTilemap target_02008c44
 #define DestructWidget_02012898 target_02012898
-#define DestructWidgetList_02012908 target_02012908
+#define DestructDisplayContainer target_02012908
 #define DestroySoundHandle target_02005b70
 #define ReleaseMakerResources target_021e18f4
 #define DestructMenuWidget target_0203aa6c
@@ -26,7 +26,7 @@ typedef unsigned char u8;
 typedef s32 M2C_UNK;
 #include "wwdiy/microgame_maker.h"
 
-M2C_UNK ** DestructWidgetList_02012908(M2C_UNK **);
+M2C_UNK ** DestructDisplayContainer(M2C_UNK **);
 M2C_UNK ** DestructMenuWidget(M2C_UNK **);
 M2C_UNK ** DestroySceneObject(M2C_UNK **);
 M2C_UNK ** DestructTextPanel(M2C_UNK **);
@@ -51,7 +51,7 @@ void ReleaseMakerResources(void *);
 /* Frees a widget array and then the list in front of it. */
 #define DESTROY_WIDGETS(widgets, list) \
     DestroyArray(scene->widgets, sizeof(scene->widgets) / sizeof(MakerWidget), sizeof(MakerWidget), DestructWidget_02012898); \
-    DestructWidgetList_02012908((M2C_UNK **)&scene->list)
+    DestructDisplayContainer((M2C_UNK **)&scene->list)
 
 /* Destroys the hub scene: restores the vtables, releases the loaded
  * resources (ReleaseMakerResources) and destroys every member in
@@ -78,20 +78,20 @@ void * DestructMicrogameMaker(MicrogameMaker *scene) {
     DESTROY_WIDGETS(barMarks, barList);
     DESTROY_WIDGETS(songWidgets, songList);
     DESTROY_WIDGETS(musicButtons, musicList);
-    DestructWidgetList_02012908((M2C_UNK **)&scene->musicPanel);
+    DestructDisplayContainer((M2C_UNK **)&scene->musicPanel);
     DestroyArray(scene->frameMarks, 16, sizeof(MakerWidget), DestructWidget_02012898);
     DestroyArray(scene->animationPreviews, 4, sizeof(MakerWidget), DestructWidget_02012898);
     DestroyArray(scene->widgetsE784, 4, sizeof(MakerWidget), DestructWidget_02012898);
     DestroyArray(scene->widgetsE1C4, 4, sizeof(MakerWidget), DestructWidget_02012898);
-    DestroyArray(scene->animationRows, 4, sizeof(MakerList), DestructWidgetList_02012908);
-    DestructWidgetList_02012908((M2C_UNK **)&scene->animationPanel);
+    DestroyArray(scene->animationRows, 4, sizeof(MakerList), DestructDisplayContainer);
+    DestructDisplayContainer((M2C_UNK **)&scene->animationPanel);
     DESTROY_WIDGETS(capacityDigits, capacityList);
     DESTROY_WIDGETS(costDigits, costList);
     DESTROY_WIDGETS(objectNameWidgets, objectNameList);
     DESTROY_WIDGETS(artButtons, artList);
-    DestructWidgetList_02012908((M2C_UNK **)&scene->artPanel);
+    DestructDisplayContainer((M2C_UNK **)&scene->artPanel);
     DestroyArray(&scene->icon, 1, sizeof(MakerWidget), DestructWidget_02012898);
-    DestructWidgetList_02012908((M2C_UNK **)&scene->iconList);
+    DestructDisplayContainer((M2C_UNK **)&scene->iconList);
     DESTROY_WIDGETS(fadeWidgets, fadeList);
     DESTROY_WIDGETS(importAnimationWidgets, importAnimationList);
     DESTROY_WIDGETS(importWidgets, importList);
@@ -156,20 +156,20 @@ void * DeleteMicrogameMaker(MicrogameMaker *scene) {
     DESTROY_WIDGETS(barMarks, barList);
     DESTROY_WIDGETS(songWidgets, songList);
     DESTROY_WIDGETS(musicButtons, musicList);
-    DestructWidgetList_02012908((M2C_UNK **)&scene->musicPanel);
+    DestructDisplayContainer((M2C_UNK **)&scene->musicPanel);
     DestroyArray(scene->frameMarks, 16, sizeof(MakerWidget), DestructWidget_02012898);
     DestroyArray(scene->animationPreviews, 4, sizeof(MakerWidget), DestructWidget_02012898);
     DestroyArray(scene->widgetsE784, 4, sizeof(MakerWidget), DestructWidget_02012898);
     DestroyArray(scene->widgetsE1C4, 4, sizeof(MakerWidget), DestructWidget_02012898);
-    DestroyArray(scene->animationRows, 4, sizeof(MakerList), DestructWidgetList_02012908);
-    DestructWidgetList_02012908((M2C_UNK **)&scene->animationPanel);
+    DestroyArray(scene->animationRows, 4, sizeof(MakerList), DestructDisplayContainer);
+    DestructDisplayContainer((M2C_UNK **)&scene->animationPanel);
     DESTROY_WIDGETS(capacityDigits, capacityList);
     DESTROY_WIDGETS(costDigits, costList);
     DESTROY_WIDGETS(objectNameWidgets, objectNameList);
     DESTROY_WIDGETS(artButtons, artList);
-    DestructWidgetList_02012908((M2C_UNK **)&scene->artPanel);
+    DestructDisplayContainer((M2C_UNK **)&scene->artPanel);
     DestroyArray(&scene->icon, 1, sizeof(MakerWidget), DestructWidget_02012898);
-    DestructWidgetList_02012908((M2C_UNK **)&scene->iconList);
+    DestructDisplayContainer((M2C_UNK **)&scene->iconList);
     DESTROY_WIDGETS(fadeWidgets, fadeList);
     DESTROY_WIDGETS(importAnimationWidgets, importAnimationList);
     DESTROY_WIDGETS(importWidgets, importList);

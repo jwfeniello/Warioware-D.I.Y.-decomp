@@ -1,22 +1,17 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitializeReverseResourceCursor main_0200ffb8_usa_InitializeReverseResourceCursor
+#define ChildVectorRBegin main_0200ffb8_usa_InitializeReverseResourceCursor
 #define GetVectorElementPtr target_0200ffe0
 /* NAMES END */
-struct Cursor {
-  void **position;
-};
-struct ReverseCursor {
-  void **current;
-  Cursor base;
-};
-struct Sequence;
-extern "C" void GetVectorElementPtr(Cursor *, Sequence *);
+#include "wwdiy/display.h"
+/* 0x0200ffe0: the vector's end(). */
+extern "C" void GetVectorElementPtr(DisplayIterator *, DisplayChildVector *);
 
+/* rbegin() of a container's child vector: a reverse iterator whose base
+ * position is end(). */
 extern "C" void
-InitializeReverseResourceCursor(ReverseCursor *self,
-                                                  Sequence *seq) {
-  Cursor end;
-  GetVectorElementPtr(&end, seq);
-  Cursor copy = end;
-  self->base.position = copy.position;
+ChildVectorRBegin(DisplayReverseIterator *it, DisplayChildVector *children) {
+  DisplayIterator end;
+  GetVectorElementPtr(&end, children);
+  DisplayIterator copy = end;
+  it->current = copy.position;
 }

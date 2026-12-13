@@ -6,8 +6,8 @@
 #define DestroyMemberAt20 target_0200cd04
 #define DestructImageBuffer target_01ff81fc
 #define ConstructVirtualBaseWithVtt target_02002090
-#define DestructWidgetList_02011b80 target_02011b80
-#define DestructWidgetList_02012908 target_02012908
+#define DestructDisplayContainerBase target_02011b80
+#define DestructDisplayContainer target_02012908
 #define DestructTutorialBalloon target_02043f0c
 #define DestructTilemap target_02008c44
 #define DestructTextLabel target_0204364c
@@ -27,8 +27,8 @@ typedef struct SceneVtt {
 
 extern unsigned char target_020c19f8[]; /* the scene control's vtable */
 void ConstructVirtualBaseWithVtt(void *, void *);
-void DestructWidgetList_02011b80(SceneList *);
-void DestructWidgetList_02012908(SceneList *);
+void DestructDisplayContainerBase(SceneList *);
+void DestructDisplayContainer(SceneList *);
 void DestructTutorialBalloon(void *);
 void DestroySoundHandle(void *);
 void DestroyMemberAt20(void *);
@@ -72,10 +72,10 @@ unsigned char *DestructSceneBase(unsigned char *scene, unsigned char *vtt)
   DestructWidget_02012898(&base->promptButtons[2]);
   DestructWidget_02012898(&base->promptButtons[1]);
   DestructWidget_02012898(&base->promptButtons[0]);
-  DestructWidgetList_02012908(&base->promptList);
+  DestructDisplayContainer(&base->promptList);
   DestroySoundHandle(base->sounds[1]);
   DestroySoundHandle(base->sounds[0]);
-  DestructWidgetList_02011b80(&base->control);
+  DestructDisplayContainerBase(&base->control);
   ConstructVirtualBaseWithVtt(scene, vtt + 8);
   return scene;
 }

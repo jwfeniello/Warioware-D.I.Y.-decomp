@@ -51,6 +51,7 @@ release, 13 resume.
 
 | Mode | Overlays | Class | Screen | Header |
 | ---: | --- | --- | --- | --- |
+| 0 | none (main `0x020284C0`) | *probably* `CBoot` | the boot scene: the root mode at start and after a soft reset; see [engine.md](engine.md#the-factory-and-the-scene-modes) | - |
 | 1 | ov000 | `CTitle` | opening and title | [title_screen.h](../include/wwdiy/title_screen.h) |
 | 2 | ov001 | `CMainMenu` | main menu (the town) | [main_menu.h](../include/wwdiy/main_menu.h) |
 | 3 | ov008 | `CStudio` | Super MakerMatic 21 | [makermatic.h](../include/wwdiy/makermatic.h) |
@@ -74,7 +75,7 @@ release, 13 resume.
 | 25 | ov027 | `CRPlay` | record DJ (plays one record) | [record_dj.h](../include/wwdiy/record_dj.h) |
 | 26 | ov007 | `CRRoom` | record room (jukebox of all records) | [record_player.h](../include/wwdiy/record_player.h) |
 | 27 | ov028 | `CMPlay` | comic player | [comic_player.h](../include/wwdiy/comic_player.h) |
-| 28 | ov016 | `CShip` | ship screen | [ship_screen.h](../include/wwdiy/ship_screen.h) |
+| 28 | ov016 + ov029 | `CShip` | ship screen | [ship_screen.h](../include/wwdiy/ship_screen.h) |
 | 29 | none (main `0x0204D474`) | | tutorial lesson scene (ov004 starts it with `StartTutorial`) | - |
 | 30 | ov009 | `CBrowser` | message board (D.I.Y. Forum) | [message_board.h](../include/wwdiy/message_board.h) |
 | 31 | ov010 | `COData` | D.I.Y. Data: medals and statistics | [diy_data.h](../include/wwdiy/diy_data.h) |

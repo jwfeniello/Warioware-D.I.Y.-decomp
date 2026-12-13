@@ -5,12 +5,12 @@
 #define StartMenuZoom target_021eb2c8
 #define SetWidgetListVisibility target_020116a4
 #define SetControlVisibility target_0200ea20
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define SetExitButtonEnabled target_021e9b38
 #define ActivateButtonAndPlaySound target_02037bd4
 #define SetMenuEntryAnimationState target_021eb1ec
 #define ChangeView target_021e647c
-#define RestartControlAnimation target_0200f274
+#define StartMotionDelay target_0200f274
 #define gScreens target_020c94f4
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
@@ -21,11 +21,11 @@ extern "C" {
 extern MemberCallbackRecord gNoCallback, gShopSteps[];
 void LoadViewBackgrounds(ShopScene *, int, int, int), StartMenuZoom(ShopScene *, int, int, int),
     SetWidgetListVisibility(SceneList *, int), SetControlVisibility(SceneList *, int),
-    SetAnimationActive(MenuSprite *, int),
+    SetMotionReverse(MenuSprite *, int),
     SetExitButtonEnabled(ShopScene *, int, MemberCallbackRecord),
     ActivateButtonAndPlaySound(ShopScene *, int, int, int, int),
     SetMenuEntryAnimationState(ShopScene *, int, int), ChangeView(ShopScene *, int, int),
-    RestartControlAnimation(SceneList *, int);
+    StartMotionDelay(SceneList *, int);
 }
 
 /* Press callback of a booth's back button (steps 43 and 127): goes back to
@@ -41,12 +41,12 @@ extern "C" void ReturnToHomeView(ShopScene *scene, int button) {
   StartMenuZoom(scene, SHOP_ZOOM_1X / 2, SHOP_ZOOM_1X, 1);
   SetWidgetListVisibility(&scene->categoryList, 0);
   SetControlVisibility(&scene->optionList, 0);
-  SetAnimationActive(&scene->actionButtons[1], 0);
+  SetMotionReverse(&scene->actionButtons[1], 0);
   SetExitButtonEnabled(scene, 1, gNoCallback);
   ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
   SetMenuEntryAnimationState(scene, 0, 0);
   ChangeView(scene, SHOP_VIEW_HOME_OPEN, 0);
-  RestartControlAnimation(&scene->base.control, 8);
+  StartMotionDelay(&scene->base.control, 8);
   MemberCallbackRecord p = gShopSteps[SHOP_STEP_HOME_OPTIONS];
   p.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
   *(MemberCallbackRecord *)&scene->base.control.done = p;

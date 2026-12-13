@@ -1,57 +1,66 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateSpriteAnimationNode main_020117ec_usa_typed_values
+#define AnimateSprite main_020117ec_usa_typed_values
 #define SetSpriteAnimationIndex target_0200aa2c
 #define UpdateSpriteIfActive target_02009ecc
 #define AdvanceAnimationIfActive target_0200e344
 #define GetArrayElement16 target_02088374
 #define UpdateNodeIfChanged target_02089b1c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/display.h"
 
-extern s32 UpdateSpriteIfActive();
-extern s32 SetSpriteAnimationIndex();
-extern s32 AdvanceAnimationIfActive();
-extern s32 GetArrayElement16();
-extern s32 UpdateNodeIfChanged();
+/* A NitroSystem cell animation (NNSG2dAnimSequence, probably): `frameCount`
+ * entries of 8 bytes at `frameData`, each with its length in frames at +4. */
+typedef struct AnimSequence {
+    unsigned short frameCount;
+    unsigned char pad2[0xC - 0x2];
+    unsigned char *frameData;      /* 0x0C */
+} AnimSequence;
+#define ANIM_FRAME_SIZE 8
+#define ANIM_FRAME_LENGTH(frame) (*(unsigned short *)((frame) + 4))
 
-void UpdateSpriteAnimationNode(void *arg0, s32 arg1) {
-    s16 temp_r5;
-    s32 var_r2;
-    u16 *temp_r0;
-    u16 temp_r1;
-    u16 temp_r5_2;
-    u32 var_r3;
+extern int UpdateSpriteIfActive(void *image);
+extern int SetSpriteAnimationIndex(void *image, int animation);
+extern int AdvanceAnimationIfActive(DisplaySpriteControl *sprite, int delta);
+extern AnimSequence *GetArrayElement16(const void *animations, unsigned int index);
+extern int UpdateNodeIfChanged(void *frameTimer, int length);
 
-    UpdateSpriteIfActive(arg0 + 0xC8);
-    if (M2C_FIELD(arg0, s32 *, 0x48) == 0) {
+/* CSprite's ANIMATE (vtable slot 13): advances the image, then, when the
+ * object has keyframes, the keyframe animation. When that moves to a
+ * keyframe with another animation number, the image switches to it; with
+ * motionFlags.playOnce the image is set to play it once (imageMode
+ * DISPLAY_SPRITE_IMAGE_PLAY_ONCE) over the sum of its frame lengths. */
+void AnimateSprite(DisplaySpriteControl *sprite, int delta) {
+    short previous;
+    int length;
+    AnimSequence *sequence;
+    unsigned short frameCount;
+    unsigned int i;
+
+    UpdateSpriteIfActive(sprite->image);
+    if (sprite->object.keyframeCount == 0) {
         return;
     }
-    temp_r5 = M2C_FIELD(arg0, s16 *, 0x34);
-    AdvanceAnimationIfActive(arg0, arg1);
-    if ((M2C_FIELD(arg0, s16 *, 0x34) != temp_r5) && (M2C_FIELD(arg0, s16 *, 0x36) != -1)) {
-        M2C_FIELD(arg0, s32 *, 0x100) = 0;
-        M2C_FIELD(arg0, s32 *, 0xF0) = 0;
-        if (((u32) (M2C_FIELD(arg0, u8 *, 0x40) << 0x1D) >> 0x1F) == 0) {
-            SetSpriteAnimationIndex(arg0 + 0xC8, M2C_FIELD(arg0, s16 *, 0x36));
+    previous = sprite->object.motionAnimation;
+    AdvanceAnimationIfActive(sprite, delta);
+    if ((sprite->object.motionAnimation != previous) && (sprite->object.motionNextAnimation != -1)) {
+        sprite->imageMode = 0;
+        sprite->imageF0 = 0;
+        if (sprite->object.motionFlags.playOnce == 0) {
+            SetSpriteAnimationIndex(sprite->image, sprite->object.motionNextAnimation);
             return;
         }
-        M2C_FIELD(arg0, s32 *, 0x100) = 3;
-        SetSpriteAnimationIndex(arg0 + 0xC8, M2C_FIELD(arg0, s16 *, 0x36));
-        temp_r0 = (u16 *) GetArrayElement16(M2C_FIELD(arg0, void **, 0xE4), (u32) (u16) M2C_FIELD(arg0, s16 *, 0x36));
-        var_r2 = 0;
-        var_r3 = 0;
-        temp_r5_2 = M2C_FIELD(temp_r0, u16 *, 0);
-        while (var_r3 < (u32) temp_r5_2) {
-            temp_r1 = M2C_FIELD((M2C_FIELD(temp_r0, s32 *, 0xC) + (var_r3 * 8)), u16 *, 4);
-            var_r3 += 1;
-            var_r2 += temp_r1;
+        sprite->imageMode = DISPLAY_SPRITE_IMAGE_PLAY_ONCE;
+        SetSpriteAnimationIndex(sprite->image, sprite->object.motionNextAnimation);
+        sequence = GetArrayElement16(sprite->animations, (unsigned short)sprite->object.motionNextAnimation);
+        length = 0;
+        i = 0;
+        frameCount = sequence->frameCount;
+        while (i < frameCount) {
+            unsigned short frameLength = ANIM_FRAME_LENGTH(sequence->frameData + i * ANIM_FRAME_SIZE);
+            i += 1;
+            length += frameLength;
         }
-        UpdateNodeIfChanged(arg0 + 0xE8, var_r2 << 0xC);
+        UpdateNodeIfChanged(sprite->frameTimer, length << 12);
     }
 }

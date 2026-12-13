@@ -2,7 +2,7 @@
 #define OpenGameLengthPicker ov012_021e4108_usa_OpenSavedModeSelector
 #define SetControlVisibility target_0200ea20
 #define CloseControlIfOpen target_0200e4a4
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define gSaveManagerHigh target_021cad24
 #define MoveControlToControl target_0200ef78
 #define LoadTwoResources target_0200136c
@@ -16,7 +16,7 @@ extern "C" {
  * target_021ef1d0 into main BG0. */
 extern u8 gSaveManagerHigh[], target_021ef1d0[], target_021ef33c[];
 void SetControlVisibility(u8 *, int), CloseControlIfOpen(u8 *),
-    SetAnimationActive(u8 *, int), MoveControlToControl(u8 *, u8 *),
+    SetMotionReverse(u8 *, int), MoveControlToControl(u8 *, u8 *),
     LoadTwoResources(u8 *), LoadScreenTilemap(u8 *, u8 *, int, int);
 }
 /* lengthWidgets[4] and [5]: probably the OK and back buttons. */
@@ -38,9 +38,9 @@ extern "C" void OpenGameLengthPicker(MicrogameMaker *scene) {
   SetControlVisibility((u8 *)&scene->objectPanel, 0);
   scene->gameButtonList.flags |= MAKER_LOCKED;
   CloseControlIfOpen((u8 *)&scene->lengthWidgets[LENGTH_BUTTON_A]);
-  SetAnimationActive((u8 *)&scene->lengthWidgets[LENGTH_BUTTON_A], 1);
+  SetMotionReverse((u8 *)&scene->lengthWidgets[LENGTH_BUTTON_A], 1);
   CloseControlIfOpen((u8 *)&scene->lengthWidgets[LENGTH_BUTTON_B]);
-  SetAnimationActive((u8 *)&scene->lengthWidgets[LENGTH_BUTTON_B], 1);
+  SetMotionReverse((u8 *)&scene->lengthWidgets[LENGTH_BUTTON_B], 1);
   int mode = (*(u8 **)(gSaveManagerHigh + MAKER_GAME_OFFSET))[MAKER_GAME_LENGTH];
   scene->lengthChoice = mode;
   MoveControlToControl((u8 *)&scene->lengthWidgets[LENGTH_CURSOR],

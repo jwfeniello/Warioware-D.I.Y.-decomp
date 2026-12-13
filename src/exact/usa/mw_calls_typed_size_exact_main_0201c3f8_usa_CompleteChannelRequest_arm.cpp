@@ -1,33 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CompleteChannelRequest main_0201c3f8_usa_CompleteChannelRequest
-#define MemCopyWrapper target_0201856c
+#define CompleteMpSendRequest main_0201c3f8_usa_CompleteChannelRequest
+#define MpAssertFailed target_0201856c
 #define DisableIrq target_02094b6c
 #define SetIrqDisableBit target_02094b80
-#define RemoveOwnedChannelEntries target_0201b298
-#define ClearChannelEntry target_0201c3ac
-#define SetChannelSlotMode target_02018774
 /* NAMES END */
-struct Owner {
-  char pad[33];
-  unsigned char closed;
-};
-struct Request {
-  Owner *owner;
-  unsigned other, key;
-  unsigned char done, result, pad[2];
-};
-struct Manager {
-  char pad[0x15e0];
-  Owner *slots[16];
-  char gap[16];
-  unsigned count;
-  Request requests[10];
-};
+#include "wwdiy/multiplayer.h"
 extern "C" {
 unsigned DisableIrq();
-void SetIrqDisableBit(unsigned), MemCopyWrapper(int),
-    RemoveOwnedChannelEntries(Manager *, Owner *, int),
-    ClearChannelEntry(Manager *, Request *), SetChannelSlotMode(Owner *, int);
+void SetIrqDisableBit(unsigned), MpAssertFailed(int);
 }
 
 // Empty scope object with a user-declared constructor and destructor; it
@@ -37,27 +17,30 @@ struct ScopeTag {
   ~ScopeTag() {}
 };
 
+/* Called from the WM send callback with the request id it was given:
+ * one send fewer is in flight, and the request with that id is marked
+ * done, failed when `failed` is set. Interrupts are off meanwhile. */
 extern "C" void
-CompleteChannelRequest(Manager *s, unsigned key, int result) {
-  Request *found;
+CompleteMpSendRequest(MpSRMgr *manager, unsigned id, int failed) {
+  MpSendRequest *found;
   ScopeTag scope;
   unsigned irq = DisableIrq();
   found = 0;
-  if (!s->count)
-    MemCopyWrapper(3769);
-  if (s->count)
-    --s->count;
-  for (unsigned i = 0; i < 10; ++i) {
-    if (s->requests[i].owner && key == s->requests[i].key) {
-      found = &s->requests[i];
+  if (!manager->field1630)
+    MpAssertFailed(3769);
+  if (manager->field1630)
+    --manager->field1630;
+  for (unsigned i = 0; i < MP_MAX_SEND_REQUESTS; ++i) {
+    if (manager->requests[i].sender && id == manager->requests[i].id) {
+      found = &manager->requests[i];
       break;
     }
   }
   if (found) {
     if (found->done)
-      MemCopyWrapper(3787);
+      MpAssertFailed(3787);
     found->done = 1;
-    found->result = result;
+    found->failed = failed;
   }
   SetIrqDisableBit(irq);
 }

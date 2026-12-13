@@ -1,25 +1,29 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define PollCardTransfer main_02003314_usa_PollCardTransfer
+#define CloseCardRead main_02003314_usa_PollCardTransfer
 #define SendCardCommand8B target_020030b4
-#define WaitCardReadStatus target_02003274
+#define WaitCardReady target_02003274
 /* NAMES END */
+#include "wwdiy/system.h"
 typedef unsigned char u8;
 extern "C" {
-extern int target_020c94a8[];
-int SendCardCommand8B(int), WaitCardReadStatus(int);
+int SendCardCommand8B(int), WaitCardReady(int);
 }
 
-extern "C" int PollCardTransfer() {
-  switch (target_020c94a8[15]) {
+/* Ends the open read of the save chip, if there is one (card command 0x8B)
+ * and waits for the chip. Returns 1 when no read was open or the chip
+ * became ready, 0 when the command failed or readOpen held another
+ * value. */
+extern "C" int CloseCardRead() {
+  switch (gCardNand.readOpen) {
   case 0:
     return 1;
   case 1:
-    if (!SendCardCommand8B(target_020c94a8[17]))
+    if (!SendCardCommand8B(gCardNand.commandFlags))
       return 0;
     break;
   default:
     return 0;
   }
-  target_020c94a8[15] = 0;
-  return WaitCardReadStatus(-1);
+  gCardNand.readOpen = 0;
+  return WaitCardReady(-1);
 }

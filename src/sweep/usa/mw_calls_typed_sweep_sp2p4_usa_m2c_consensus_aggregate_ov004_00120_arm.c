@@ -9,9 +9,10 @@
 #define StartTutorial target_02034cdc
 #define LoadTileResourceAt target_02008fac
 #define gTutorialScript target_021cc990
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
+#define gSound target_020ca010
 #define GetCompanyListSelection target_021ea560
-#define StartScreenFadeOnce target_02005f30
+#define PlayMusicOnce target_02005f30
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define RequestSceneMode target_02002298
@@ -28,7 +29,7 @@ typedef signed char s8;
 #include "wwdiy/company.h"
 
 extern SceneCallback gNoCallback;
-extern int target_020ca010;
+extern int gSound;
 extern int gTutorialScript;        /* the tutorial state StartTutorial runs on */
 extern s16 gCompanyEntry;
 extern s32 gMessageBank;
@@ -38,9 +39,9 @@ extern u8 gCompanyLessonKind;
 s16 GetCompanyListSelection(void *, u8);
 s8 * GetMessageString(void *, s32);
 void RequestSceneMode(void *, s32);
-void StartScreenFadeOnce(void *, s32);
+void PlayMusicOnce(void *, s32);
 void LoadTileResourceAt(void *, s32, void *);
-void ShowControlWithParams(void *, s32, s32, s32, u8);
+void StartDisplayFade(void *, s32, s32, s32, u8);
 void StartTutorial(void *, s32, s32, s32);
 void SetMessageWindowText(void *, s32);
 void CheckCompanyNotice(void *, u32);
@@ -57,25 +58,25 @@ void ShowExplanationPicture(void *, s16, u8);
 void ShowFadeTilemapControl_Fade159(CompanyScene *scene) {
     LoadTileResourceAt(&gSubBg1, 0, &scene->resultTilemaps[1]);
     LoadTileResourceAt(&gMainBg2, 0, &scene->resultTilemaps[8]);
-    ShowControlWithParams(&scene->fade, SCENE_FADE_IN, 8, 1, 1U);
+    StartDisplayFade(&scene->fade, SCENE_FADE_IN, 8, 1, 1U);
     scene->fade.done = gNoCallback;
-    StartScreenFadeOnce(&target_020ca010, 0x159);
+    PlayMusicOnce(&gSound, 0x159);
 }
 
 /* The same with resultTilemaps[2] and [9] and screen fade 0x15A. */
 void ShowFadeTilemapControl_Fade15A(CompanyScene *scene) {
     LoadTileResourceAt(&gSubBg1, 0, &scene->resultTilemaps[2]);
     LoadTileResourceAt(&gMainBg2, 0, &scene->resultTilemaps[9]);
-    ShowControlWithParams(&scene->fade, SCENE_FADE_IN, 8, 1, 1U);
+    StartDisplayFade(&scene->fade, SCENE_FADE_IN, 8, 1, 1U);
     scene->fade.done = gNoCallback;
-    StartScreenFadeOnce(&target_020ca010, 0x15A);
+    PlayMusicOnce(&gSound, 0x15A);
 }
 
 /* Redraws the hint page hintPage of technique gCompanyEntry and fades in
  * over 16 frames with no callback. */
 void RedrawHintPageAndFadeIn(CompanyScene *scene) {
     ShowExplanationPicture(scene, gCompanyEntry, scene->hintPage);
-    ShowControlWithParams(&scene->fade, SCENE_FADE_IN, 0x10, 1, 1U);
+    StartDisplayFade(&scene->fade, SCENE_FADE_IN, 0x10, 1, 1U);
     scene->fade.done = gNoCallback;
 }
 

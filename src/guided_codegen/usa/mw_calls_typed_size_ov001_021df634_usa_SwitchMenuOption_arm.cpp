@@ -6,8 +6,8 @@
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define LoadCharacterGraphicsFile target_020088e0
 #define LoadScreenTilemap target_02009380
-#define LoadPaletteFile_02007a6c target_02007a6c
-#define SetAnimationCallback target_0200ee5c
+#define LoadPaletteFileToBuffer target_02007a6c
+#define PlayMotionWithCallback target_0200ee5c
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define gScreens target_020c94f4
 #define gPalettes target_021a0a6c
@@ -26,8 +26,8 @@ void ActivateButtonAndPlaySound(MainMenu *, SceneSprite *, int, int, int),
     MoveWidgetToAbsolutePositionAlt(SceneSprite *, int, int, int, int),
     LoadTwoResources(u8 *), LoadCharacterGraphicsFile(int, u8 *, int, int),
     LoadScreenTilemap(BgLayer *, u8 *, int, int),
-    LoadPaletteFile_02007a6c(PaletteBuffer *, u8 *, int, int, int),
-    SetAnimationCallback(SceneSprite *, int, SceneCallback);
+    LoadPaletteFileToBuffer(PaletteBuffer *, u8 *, int, int, int),
+    PlayMotionWithCallback(SceneSprite *, int, SceneCallback);
 int GetSpriteShapeSizeIndex(int);
 }
 
@@ -57,7 +57,7 @@ extern "C" void SelectMainMenuBuilding(MainMenu *menu, SceneSprite *button) {
   LoadCharacterGraphicsFile(GRAPHICS_SUB_ENGINE | GRAPHICS_BG | 2,
                             target_021e0650[gMainMenuSelection], 0, 1);
   LoadScreenTilemap(&gSubBg2, target_021e0664[gMainMenuSelection], 0, 0);
-  LoadPaletteFile_02007a6c(gPalettes + GetSpriteShapeSizeIndex(GRAPHICS_SUB_ENGINE | GRAPHICS_BG),
+  LoadPaletteFileToBuffer(gPalettes + GetSpriteShapeSizeIndex(GRAPHICS_SUB_ENGINE | GRAPHICS_BG),
                   target_021e0678[gMainMenuSelection], 0, 0, 64);
   if (!menu->pictureLoaded) {
     /* Not yet halfway: (re)start the scroll unless it is running. */
@@ -78,5 +78,5 @@ extern "C" void SelectMainMenuBuilding(MainMenu *menu, SceneSprite *button) {
   }
   SceneCallback end = gMainMenuCallbacks[MAIN_MENU_CALLBACK_SHOW_SIGN];
   end.adjust -= SCENE_CALLBACK_ADJUST;
-  SetAnimationCallback(menu->sign, 0, end);
+  PlayMotionWithCallback(menu->sign, 0, end);
 }

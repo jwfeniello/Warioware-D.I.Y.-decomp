@@ -14,7 +14,7 @@
 #define CallFreeSaveDataBuffer target_0202b1a4
 #define FS_LoadOverlay target_020997cc
 #define CreateTransferScene target_021e09f0
-#define ConstructResourceHandle target_0200138c
+#define ConstructTask target_0200138c
 #define ConstructStreamBase target_02027398
 #define IsModeNot3 target_021e09b8
 #define ConstructSceneObject target_020284c0
@@ -26,15 +26,23 @@
 #define ConstructSongArrangementScene target_021ec4d4
 #define ConstructGraphicsEditorScene_021f669c target_021f669c
 /* NAMES END */
+#include "wwdiy/scene_manager.h"
 typedef unsigned char u8;
+
+/* The scene constructors at the start of the overlays (0x021de4e0,
+ * 0x021de508 and slot B's 0x021e8080) have the same address in several
+ * overlays, so they keep their target_ names. */
 extern "C" {
-extern char gBackupDevice, gBgLayers, gPalettes, gSaveManager,
-    target_0000001e, target_02206b34, target_02206b90;
+extern char gBackupDevice, gBgLayers, gPalettes, gSaveManager;
+/* ov005's vtables of the mode 8 object: the table 0x0220644c (virtual
+ * table group: [0] the class, [1] the VTT passed to the base constructor,
+ * [3] the Task part) and the final vtables 0x02206b34 and 0x02206b90. */
+extern char target_02206b34, target_02206b90;
 extern void *target_0220644c[];
-void RetryCardOperation(void *), LoadSceneOverlays(void *, unsigned),
+void RetryCardOperation(void *), LoadSceneOverlays(struct SceneFactory *, unsigned),
     DestroyControlArray8(void *), ResetBackgroundLayers(void *), FreeDynamicBufferArray7(void *),
     InitPaletteBuffers(void *), CallFreeSaveDataBuffer(void *),
-    FS_LoadOverlay(int, unsigned), CreateTransferScene(), ConstructResourceHandle(void *),
+    FS_LoadOverlay(int, unsigned), CreateTransferScene(), ConstructTask(void *),
     ConstructStreamBase(void *, void *);
 int IsModeNot3();
 u8 *Alloc(unsigned);
@@ -52,193 +60,203 @@ u8 *ConstructSongArrangementScene(u8 *);
 u8 *ConstructGraphicsEditorScene_021f669c(u8 *);
 }
 
-extern "C" u8 *CreateScene(void *manager, unsigned scene) {
+/* Slot 0 of the scene factory (CGameSceneFactory): builds the scene of a
+ * mode. It first lets a pending card operation finish, loads the mode's
+ * overlays, then allocates the scene (SCENE_SIZE_*) and runs its
+ * constructor; null when the allocation fails or the mode is unknown. The
+ * main menu (mode 2) also resets the BG layers, the palette buffers and the
+ * save manager's data buffer first. The case order is the retail one. */
+extern "C" u8 *CreateScene(struct SceneFactory *factory, unsigned mode) {
   RetryCardOperation(&gBackupDevice);
-  LoadSceneOverlays(manager, scene);
+  LoadSceneOverlays(factory, mode);
   u8 *object = 0;
-  switch (scene) {
-  case 0:
-    object = Alloc(0x5c);
+  switch (mode) {
+  case SCENE_MODE_BOOT:
+    object = Alloc(SCENE_SIZE_BOOT);
     if (object)
       object = ConstructSceneObject(object);
     break;
-  case 1:
-    object = Alloc(0x9860);
+  case SCENE_MODE_TITLE: /* ov000 CTitle */
+    object = Alloc(SCENE_SIZE_TITLE);
     if (object)
       object = target_021de508(object);
     break;
-  case 2:
+  case SCENE_MODE_MAIN_MENU:
     DestroyControlArray8(&gBgLayers);
     ResetBackgroundLayers(&gBgLayers);
     FreeDynamicBufferArray7(&gPalettes);
     InitPaletteBuffers(&gPalettes);
     CallFreeSaveDataBuffer(&gSaveManager);
-    object = Alloc(0x44c8);
+    object = Alloc(SCENE_SIZE_MAIN_MENU);
     if (object)
       object = target_021de4e0(object);
     break;
-  case 3:
-    object = Alloc(0x3b1c0);
+  case SCENE_MODE_MAKERMATIC: /* ov008 CStudio */
+    object = Alloc(SCENE_SIZE_MAKERMATIC);
     if (object)
       object = target_021de4e0(object);
     break;
-  case 4:
-    object = Alloc(0x2ea88);
+  case SCENE_MODE_SHOP:
+    object = Alloc(SCENE_SIZE_SHOP);
     if (object)
       object = ConstructShopScene(object);
     break;
-  case 5:
-    object = Alloc(0x4c8c);
+  case SCENE_MODE_DIY_STUDIO: /* ov003 CHouse */
+    object = Alloc(SCENE_SIZE_DIY_STUDIO);
     if (object)
       object = target_021de4e0(object);
     break;
-  case 6:
-    object = Alloc(0x23ec8);
+  case SCENE_MODE_COMPANY:
+    object = Alloc(SCENE_SIZE_COMPANY);
     if (object)
       object = ConstructCompanyScene(object);
     break;
-  case 7:
+  case SCENE_MODE_CENTER:
+    /* ov005 decides whether it needs the network overlay ov030. */
     if (!IsModeNot3())
-      FS_LoadOverlay(0, (unsigned)&target_0000001e);
+      FS_LoadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov030));
     CreateTransferScene();
-    object = Alloc(0x4bbc0);
+    object = Alloc(SCENE_SIZE_CENTER);
     if (object)
       object = target_021df008(object);
     break;
-  case 8:
-    object = Alloc(0x5c);
+  case SCENE_MODE_CENTER_8:
+    /* Built in place: a SceneObjectBase with ov005's vtables. */
+    object = Alloc(SCENE_SIZE_CENTER_8);
     if (object) {
-      ConstructResourceHandle(object + 0x38);
+      ConstructTask(object + 0x38); /* the Task virtual base */
       void **table = (void **)target_0220644c;
       ConstructStreamBase(object, ((void **)table + 1));
       *(void **)object = ((void **)table)[0];
+      /* the Task part's vtable, found through the virtual base offset */
       *(void **)(object + *(int *)((char *)*(void **)object - 12)) =
           ((void **)table)[3];
-      *(int *)(object + 0x10) = 0;
-      *(int *)(object + 0x14) = 0;
-      for (int index = 0; index < 8; ++index)
-        ((int *)(object + 0x18))[index] = 0;
-      *(void **)object = &target_02206b34;
-      *(void **)(object + 0x38) = &target_02206b90;
+      SceneObjectBase *scene = (SceneObjectBase *)object;
+      scene->manager = 0;
+      scene->mode = 0;
+      for (int index = 0; index < SCENE_PARAMETERS; ++index)
+        scene->parameters[index] = 0;
+      scene->vtable = &target_02206b34;
+      scene->task.vtable = &target_02206b90;
     }
     break;
-  case 9:
-    object = Alloc(0x11c14);
+  case SCENE_MODE_FACTORY: /* ov006 CFactory */
+    object = Alloc(SCENE_SIZE_FACTORY);
     if (object)
       object = target_021de4e0(object);
     break;
-  case 10:
-    object = Alloc(0x29ed0);
+  case SCENE_MODE_GAME_MAKER: /* ov012 */
+    object = Alloc(SCENE_SIZE_GAME_MAKER);
     if (object)
       object = target_021de4e0(object);
     break;
-  case 11:
-    object = Alloc(0x23e80);
+  case SCENE_MODE_PAINT: /* ov017 */
+    object = Alloc(SCENE_SIZE_PAINT);
     if (object)
       object = target_021de4e0(object);
     break;
-  case 12:
-    object = Alloc(0x3056c);
+  case SCENE_MODE_GAME_MUSIC:
+    object = Alloc(SCENE_SIZE_GAME_MUSIC);
     if (object)
       object = ConstructSoundEditorScene_021e039c(object);
     break;
-  case 13:
-    object = Alloc(0x5ff00);
+  case SCENE_MODE_MICROGAME_EDITOR: /* ov019 */
+    object = Alloc(SCENE_SIZE_MICROGAME_EDITOR);
     if (object)
       object = target_021de4e0(object);
     break;
-  case 14:
-    object = Alloc(0x1b254);
+  case SCENE_MODE_OBJECT_EDITOR:
+    object = Alloc(SCENE_SIZE_OBJECT_EDITOR);
     if (object)
       object = ConstructGraphicsEditorScene_021f669c(object);
     break;
-  case 15:
-    object = Alloc(0x21acc);
+  case SCENE_MODE_JOB_EDITOR: /* ov015 CGTBeit */
+    object = Alloc(SCENE_SIZE_JOB_EDITOR);
     if (object)
       object = target_021de4e0(object);
     break;
-  case 16:
-    object = Alloc(0x18670);
+  case SCENE_MODE_RECORD_MAKER: /* ov013 CRTHome */
+    object = Alloc(SCENE_SIZE_RECORD_MAKER);
     if (object)
       object = target_021de4e0(object);
     break;
-  case 17:
-    object = Alloc(0x22480);
+  case SCENE_MODE_RECORD_MUSIC:
+    object = Alloc(SCENE_SIZE_RECORD_MUSIC);
     if (object)
       object = ConstructSongArrangementScene(object);
     break;
-  case 18:
-    object = Alloc(0x12990);
+  case SCENE_MODE_COMIC_MAKER: /* ov014 CMTHome */
+    object = Alloc(SCENE_SIZE_COMIC_MAKER);
     if (object)
       object = target_021de4e0(object);
     break;
-  case 20:
-    object = Alloc(0x461d4);
+  case SCENE_MODE_PLAY_MONA: /* ov021 CGPMn */
+    object = Alloc(SCENE_SIZE_PLAY_MONA);
     if (object)
       object = target_021e8080(object);
     break;
-  case 21:
-    object = Alloc(0x44474);
+  case SCENE_MODE_PLAY_JIMMY: /* ov022 CGPJm */
+    object = Alloc(SCENE_SIZE_PLAY_JIMMY);
     if (object)
       object = target_021e8080(object);
     break;
-  case 22:
-    object = Alloc(0x46090);
+  case SCENE_MODE_PLAY_ASHLEY: /* ov023 CGPAs */
+    object = Alloc(SCENE_SIZE_PLAY_ASHLEY);
     if (object)
       object = target_021e8080(object);
     break;
-  case 23:
-    object = Alloc(0x4632c);
+  case SCENE_MODE_PLAY_ORBULON: /* ov024 CGPOb */
+    object = Alloc(SCENE_SIZE_PLAY_ORBULON);
     if (object)
       object = ConstructMicrogameSceneDerived(object);
     break;
-  case 24:
-    object = Alloc(0x45020);
+  case SCENE_MODE_PLAY_NINE_VOLT: /* ov025 CGPNv */
+    object = Alloc(SCENE_SIZE_PLAY_NINE_VOLT);
     if (object)
       object = target_021e8080(object);
     break;
-  case 19:
-    object = Alloc(0x43e8c);
+  case SCENE_MODE_PLAY: /* ov026 CGPTv */
+    object = Alloc(SCENE_SIZE_PLAY);
     if (object)
       object = target_021e8080(object);
     break;
-  case 25:
-    object = Alloc(0xd200);
+  case SCENE_MODE_RECORD_DJ: /* ov027 CRPlay */
+    object = Alloc(SCENE_SIZE_RECORD_DJ);
     if (object)
       object = target_021de4e0(object);
     break;
-  case 26:
-    object = Alloc(0x19078);
+  case SCENE_MODE_RECORD_ROOM: /* ov007 CRRoom */
+    object = Alloc(SCENE_SIZE_RECORD_ROOM);
     if (object)
       object = target_021de4e0(object);
     break;
-  case 27:
-    object = Alloc(0x3290);
+  case SCENE_MODE_COMIC_PLAYER: /* ov028 CMPlay */
+    object = Alloc(SCENE_SIZE_COMIC_PLAYER);
     if (object)
       object = target_021de508(object);
     break;
-  case 28:
-    object = Alloc(0x17d64);
+  case SCENE_MODE_SHIP: /* ov016 CShip */
+    object = Alloc(SCENE_SIZE_SHIP);
     if (object)
       object = target_021de4e0(object);
     break;
-  case 29:
-    object = Alloc(0xca78);
+  case SCENE_MODE_TUTORIAL:
+    object = Alloc(SCENE_SIZE_TUTORIAL);
     if (object)
       object = ConstructScriptScene(object);
     break;
-  case 30:
-    object = Alloc(0x112dc);
+  case SCENE_MODE_MESSAGE_BOARD: /* ov009 CBrowser */
+    object = Alloc(SCENE_SIZE_MESSAGE_BOARD);
     if (object)
       object = target_021de4e0(object);
     break;
-  case 31:
-    object = Alloc(0x274b8);
+  case SCENE_MODE_DIY_DATA: /* ov010 COData */
+    object = Alloc(SCENE_SIZE_DIY_DATA);
     if (object)
       object = target_021de4e0(object);
     break;
-  case 32:
-    object = Alloc(0x150f4);
+  case SCENE_MODE_STAFF_ROLL: /* ov011 CStaff */
+    object = Alloc(SCENE_SIZE_STAFF_ROLL);
     if (object)
       object = target_021de508(object);
     break;

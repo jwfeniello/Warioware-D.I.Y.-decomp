@@ -2,12 +2,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConfirmTextEntry ov006_021e0334_usa_point_update
 #define GetKeyboardResult target_0203b55c
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define DrawBrandLabels target_021e1110
 /* NAMES END */
 #include "wwdiy/factory_settings.h"
 
-extern int ShowControlWithParams();
+extern int StartDisplayFade();
 extern int GetKeyboardResult();
 extern int DrawBrandLabels();
 
@@ -27,7 +27,7 @@ void ConfirmTextEntry(FactoryScene *scene) {
         break;
     }
     speed = 1;
-    ShowControlWithParams(&scene->fade, FACTORY_FADE_OUT, FACTORY_FADE_COLOR, 8, speed);
+    StartDisplayFade(&scene->fade, FACTORY_FADE_OUT, FACTORY_FADE_COLOR, 8, speed);
     {
         SceneCallback next = gFactorySteps[FACTORY_STEP_MENU_AFTER_TEXT];
         next.adjust -= SCENE_CALLBACK_ADJUST;

@@ -2,28 +2,25 @@
 #define UpdateSoundVolumeFade main_02005ec8_usa_UpdateSoundVolumeFade
 #define ProcessSoundUpdateLocked target_0208bf3c
 #define NNS_SndPlayerSetVolume target_0208c368
-#define AlignSoundBuffer target_02005ca0
-#define ClearWord target_0208c33c
-#define FreeSoundDataBuffers target_02005e68
-#define AllocWithFlags target_02002730
-#define CreateHeapInRegion target_0208db34
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/system.h"
 extern "C" {
-void AlignSoundBuffer(u8 *), ClearWord(u8 *), ProcessSoundUpdateLocked(),
-    NNS_SndPlayerSetVolume(u8 *, int), FreeSoundDataBuffers(u8 *);
-void *AllocWithFlags(unsigned, int), *CreateHeapInRegion(void *, unsigned);
+void ProcessSoundUpdateLocked(), NNS_SndPlayerSetVolume(void *, int);
 }
 
-extern "C" void UpdateSoundVolumeFade(u8 *self) {
+/* The sound system's frame (RunSceneLoop calls it): runs the sound
+ * update, moves the music volume 4 steps down while fading out and up
+ * otherwise, between minVolume and 127, and applies it to the music
+ * handle. */
+extern "C" void UpdateSoundVolumeFade(SoundSystem *sound) {
   ProcessSoundUpdateLocked();
-  if (self[0xd50d3])
-    (*(int *)(self + 0xd50d4)) -= 4;
+  if (sound->fadingOut)
+    sound->volume -= SOUND_FADE_STEP;
   else
-    (*(int *)(self + 0xd50d4)) += 4;
-  if ((*(int *)(self + 0xd50d4)) < (*(int *)(self + 0xd50d8)))
-    (*(int *)(self + 0xd50d4)) = (*(int *)(self + 0xd50d8));
-  if ((*(int *)(self + 0xd50d4)) > 127)
-    (*(int *)(self + 0xd50d4)) = 127;
-  NNS_SndPlayerSetVolume(self + 0xd50e0, (*(int *)(self + 0xd50d4)));
+    sound->volume += SOUND_FADE_STEP;
+  if (sound->volume < sound->minVolume)
+    sound->volume = sound->minVolume;
+  if (sound->volume > SOUND_MAX_VOLUME)
+    sound->volume = SOUND_MAX_VOLUME;
+  NNS_SndPlayerSetVolume(sound->musicHandle, sound->volume);
 }

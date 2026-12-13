@@ -3,17 +3,17 @@
 #define SetControlOffsetX main_0200f520_usa_m2c
 #define EnableButtonAndRefresh main_0200e47c_usa_m2c
 #define IsPointPairDifferent main_0200e7ac_usa_m2c
-#define SetAnimationActive main_0200ee2c_usa_m2c
+#define SetMotionReverse main_0200ee2c_usa_m2c
 #define MoveControlToControl main_0200ef78_usa_m2c
 #define SetControlPositionNegY main_0200f350_usa_m2c
 #define StartSlideInFromLeft main_0200f3b4_usa_m2c
 #define GetTouchHistoryEntry target_02005950
 #define SetControlPositionFromAbsolute target_0200f2cc
 #define SeekControlAnimationToEnd target_0200e360
-#define InvokeAnimEndCallback target_0200e960
-#define NotifyAnimationEnd target_0200e9b4
+#define NotifyMotionAtStart target_0200e960
+#define NotifyMotionAtEnd target_0200e9b4
 #define SetControlPositionAndRefresh target_0200ef44
-#define UpdateWidgetScrollYMotion target_0200f3f0
+#define SetSlideOutMotion target_0200f3f0
 #define GetAbsoluteX target_0200eed4
 #define GetAbsoluteY target_0200eeec
 /* NAMES END */
@@ -26,17 +26,17 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
  SeekControlAnimationToEnd();
- InvokeAnimEndCallback();
- NotifyAnimationEnd();
+ NotifyMotionAtStart();
+ NotifyMotionAtEnd();
  SetControlPositionAndRefresh();
  SetControlPositionFromAbsolute();
- UpdateWidgetScrollYMotion();
+ SetSlideOutMotion();
 s16 GetAbsoluteX();
 s16 GetAbsoluteY();
 u16 * GetTouchHistoryEntry();
 
 void SetControlOffsetX(void *arg0, s16 arg1) {
-    UpdateWidgetScrollYMotion(arg0, 0, 0, arg1, 0);
+    SetSlideOutMotion(arg0, 0, 0, arg1, 0);
 }
 
 void EnableButtonAndRefresh(void *arg0) {
@@ -63,13 +63,13 @@ s32 IsPointPairDifferent(M2C_UNK *arg0, s32 arg1) {
     return var_r4;
 }
 
-void SetAnimationActive(void *arg0, s32 arg1) {
+void SetMotionReverse(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, u8 *, 0x2C) = (u8) ((M2C_FIELD(arg0, u8 *, 0x2C) & ~1) | (arg1 & 1));
     if (arg1 != 0) {
-        InvokeAnimEndCallback();
+        NotifyMotionAtStart();
         return;
     }
-    NotifyAnimationEnd();
+    NotifyMotionAtEnd();
 }
 
 void MoveControlToControl(void *arg0, void *arg1) {

@@ -1,12 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CloseShipFinaleBox ov016_021e1b58_usa_StartSceneWidgetPulse
 #define gNoCallback target_020bfc00
-#define StartWidgetMotion target_0200d78c
+#define PushMotionKeyframe target_0200d78c
 #define SaveWidgetPositionAndReset target_0200ee98
 #define SetControlVisibility target_0200ea20
 #define SetWidgetListVisibility target_020116a4
-#define UpdateAnimationTimer target_0200d814
-#define RestartControlAnimation target_0200f274
+#define ClearMotion target_0200d814
+#define StartMotionDelay target_0200f274
 #define LoadTileResourceAt target_02008fac
 #define PlaySoundEffect target_02005ba4
 #define gScreens target_020c94f4
@@ -20,9 +20,9 @@ extern "C" {
 extern SceneCallback gShipCallbacks[], gNoCallback;
 extern u8 target_0219f010[];
 void SetWidgetListVisibility(ShipList *, int), SaveWidgetPositionAndReset(ShipSprite *),
-    SetControlVisibility(ShipSprite *, int), UpdateAnimationTimer(u8 *),
-    StartWidgetMotion(u8 *, unsigned short, int, int, int, int, int),
-    RestartControlAnimation(ShipWidget *, int), LoadTileResourceAt(BgLayer *, int, BgLayer *),
+    SetControlVisibility(ShipSprite *, int), ClearMotion(u8 *),
+    PushMotionKeyframe(u8 *, unsigned short, int, int, int, int, int),
+    StartMotionDelay(ShipWidget *, int), LoadTileResourceAt(BgLayer *, int, BgLayer *),
     PlaySoundEffect(u8 *, int);
 }
 
@@ -57,13 +57,13 @@ extern "C" void CloseShipFinaleBox(ShipScreen *ship, ShipList *control) {
   ship->animationStep = 0;
   u8 *track = ship->timer.motion;
   if (track) {
-    UpdateAnimationTimer(track);
-    StartWidgetMotion(track, 0, -1, 0, 0, 0, 0);
+    ClearMotion(track);
+    PushMotionKeyframe(track, 0, -1, 0, 0, 0, 0);
     for (i = 15; i < 60; i += 15)
-      StartWidgetMotion(track, i, -1, 0, 0, 0, 8);
-    StartWidgetMotion(track, 60, -1, 0, 0, 0, 0);
+      PushMotionKeyframe(track, i, -1, 0, 0, 0, 8);
+    PushMotionKeyframe(track, 60, -1, 0, 0, 0, 0);
   } else
-    RestartControlAnimation(&ship->timer, 60);
+    StartMotionDelay(&ship->timer, 60);
   SHIP_SET_CALLBACK(ship->timer.keyframe, SHIP_CB_TILE_FRAME);
   SHIP_SET_CALLBACK(ship->timer.done, SHIP_CB_FINALE_CONVEYOR);
   LoadTileResourceAt(&gSubBg2, 0, &ship->tilemaps[SHIP_TILEMAP_FIN0]);

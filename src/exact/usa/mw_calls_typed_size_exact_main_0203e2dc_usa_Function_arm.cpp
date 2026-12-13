@@ -2,8 +2,8 @@
 #define HoldShelfItem main_0203e2dc_usa_Function
 #define gTouchInput target_020c97d8
 #define GetTouchHistoryEntry target_02005950
-#define StartWidgetMotionDefault target_0200d75c
-#define UpdateAnimationTimer target_0200d814
+#define PushShownMotionKeyframe target_0200d75c
+#define ClearMotion target_0200d814
 /* NAMES END */
 #include "wwdiy/menu_ui.h"
 typedef unsigned char u8;
@@ -13,9 +13,9 @@ typedef int s32;
 extern "C" {
 extern u8 gTouchInput[];
 s16 *GetTouchHistoryEntry(u8 *touch, s32 index);
-void UpdateAnimationTimer(u8 *motion);
+void ClearMotion(u8 *motion);
 /* Adds a keyframe at `time` to a motion: position (x, y), curve `mode`. */
-void StartWidgetMotionDefault(u8 *motion, s32 time, s32 a, s32 x, s32 y, s32 mode);
+void PushShownMotionKeyframe(u8 *motion, s32 time, s32 a, s32 x, s32 y, s32 mode);
 }
 
 /* The sprite class's virtual methods up to slot 11, which tells whether
@@ -83,7 +83,7 @@ extern "C" void HoldShelfItem(Shelf *shelf, MenuSprite *item)
     s32 touchY = GetTouchHistoryEntry(gTouchInput, touch)[1];
     s32 x = item->motionX;
     s32 y = item->motionY;
-    UpdateAnimationTimer(item->motion);
-    StartWidgetMotionDefault(item->motion, 0, -1, x, y, 4);
-    StartWidgetMotionDefault(item->motion, 4, -1, touchX, touchY, 0);
+    ClearMotion(item->motion);
+    PushShownMotionKeyframe(item->motion, 0, -1, x, y, 4);
+    PushShownMotionKeyframe(item->motion, 4, -1, touchX, touchY, 0);
 }

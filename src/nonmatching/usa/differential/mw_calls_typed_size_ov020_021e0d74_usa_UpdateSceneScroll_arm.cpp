@@ -11,7 +11,7 @@
 #define IsPlayIntroSkipped target_021e4870
 #define ShowsRoundButtons target_021e4c80
 #define FreeHeapLocked target_0200274c
-#define AttachChildToVector_02010eb0 target_02010eb0
+#define AddDisplayChild target_02010eb0
 #define SetSpriteAnimParams target_020118bc
 #define SetControlVisibility target_0200ea20
 #define StartPlaySession target_021e32fc
@@ -38,7 +38,7 @@ extern u8 target_021a0b20[];
 s32 IsPlayIntroSkipped(u8 *);
 s32 ShowsRoundButtons(u8 *);
 void FreeHeapLocked(s32);
-void AttachChildToVector_02010eb0(u8 *, u8 *);
+void AddDisplayChild(u8 *, u8 *);
 void SetSpriteAnimParams(u8 *, s32, s32, s32);
 void SetControlVisibility(u8 *, s32);
 void SetSceneLayerParams(u8 *, s32, s32);
@@ -89,7 +89,7 @@ extern "C" void UpdateSceneScroll_021e0d74(u8 *self) {
             for (i = 0; i < 8; i++) {
                 u8 *rec = self + i * 0x174;
                 u8 *obj = rec + 0xbe04;
-                AttachChildToVector_02010eb0(self + 0x703c, obj);
+                AddDisplayChild(self + 0x703c, obj);
                 SetSpriteAnimParams(obj, F32(self, 0x2500), 0, 0x300);
                 F8(rec, 0xbf77) = -1;
                 FU16(obj, 0x164) &= ~0xc00;

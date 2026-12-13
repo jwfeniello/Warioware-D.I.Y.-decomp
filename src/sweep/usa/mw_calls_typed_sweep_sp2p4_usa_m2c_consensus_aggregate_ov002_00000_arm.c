@@ -6,7 +6,7 @@
 #define SetControlVisibility target_0200ea20
 #define SetViewDisplay target_021e66e0
 #define LoadViewBackgrounds target_021e69a8
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define SetUpShopScene target_021e0124
 #define SetUpViewControls target_021e7088
 #define SelectHomeOption target_021e7ba8
@@ -21,7 +21,7 @@ typedef unsigned char u8;
 extern SceneCallback gNoCallback;
 extern u32 gShopView;
 void SetControlVisibility(void *, s32);
-void ShowControlWithParams(void *, s32, s32, s32, u8);
+void StartDisplayFade(void *, s32, s32, s32, u8);
 void SetUpShopScene(ShopScene *);
 void SetViewDisplay(ShopScene *, u32, s32, s32);
 void LoadViewBackgrounds(ShopScene *, u32, s32, s32);
@@ -36,7 +36,7 @@ void ResumeShopScene(ShopScene *scene) {
     scene->view = (u32) gShopView;
     SetUpShopScene(scene);
     SortMenuEntriesByScore(scene, NULL, 0);
-    ShowControlWithParams(&scene->fade, 1, 0x10, 1, 1U);
+    StartDisplayFade(&scene->fade, 1, 0x10, 1, 1U);
     scene->fade.done = gNoCallback;
     SetViewDisplay(scene, gShopView, 1, 1);
     LoadViewBackgrounds(scene, gShopView, 1, 1);

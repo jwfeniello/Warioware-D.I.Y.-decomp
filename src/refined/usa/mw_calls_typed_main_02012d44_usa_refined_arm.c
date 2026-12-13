@@ -1,20 +1,21 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GetCanvasPixelAddress main_02012d44_usa_refined
-#define GetTiledPixelAddress target_02012d9c
+#define Get8bppTiledPixelAddress target_02012d9c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/canvas.h"
 
-s32 GetTiledPixelAddress();
+unsigned char *Get8bppTiledPixelAddress(unsigned char *pixels, int x, int y, int widthTiles);
 
-s32 GetCanvasPixelAddress(void *arg0, s32 arg1, s32 arg2) {
-    if (M2C_FIELD(arg0, u16 *, 0x14) == 0) {
-        return M2C_FIELD(arg0, s32 *, 4) + ((((arg2 >> 3) << 5) * M2C_FIELD(arg0, s32 *, 0xC)) + (((s32) (arg1 & 7) >> 1) + ((arg1 >> 3) << 5)) + ((u32) (arg2 << 0x1D) >> 0x1B));
+/* The address of the byte holding pixel (x, y) of a surface, which must be
+ * inside it. 4-bit surfaces are computed here: 32 bytes a tile, 4 a row,
+ * two pixels a byte (odd x in the high nibble); 8-bit surfaces go to
+ * Get8bppTiledPixelAddress. The expression keeps the retail order of the
+ * additions. */
+unsigned char *GetCanvasPixelAddress(CanvasSurface *surface, int x, int y) {
+    if (surface->format == CANVAS_4BPP) {
+        return surface->pixels + ((((y >> 3) << 5) * surface->widthTiles) + (((x & 7) >> 1) + ((x >> 3) << 5))
+                                  + ((y & 7) << 2));
     }
-    return GetTiledPixelAddress(M2C_FIELD(arg0, s32 *, 4), arg1, arg2, M2C_FIELD(arg0, s32 *, 0xC));
+    return Get8bppTiledPixelAddress(surface->pixels, x, y, surface->widthTiles);
 }
-

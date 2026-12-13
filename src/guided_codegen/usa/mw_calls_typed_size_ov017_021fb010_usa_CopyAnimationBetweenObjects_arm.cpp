@@ -5,12 +5,12 @@
 #define gGraphicsSelectorObject target_021a2ba4
 #define CopyObjectAnimation target_0202f5e8
 #define gNoCallback target_020bfc00
-#define SetAnimationCallback target_0200ee5c
+#define PlayMotionWithCallback target_0200ee5c
 #define GetObjectSize target_02030fec
 #define CountObjectAnimations target_02031408
 #define gSaveManagerHigh target_021cad24
 #define ClearObjectAnimationEntry target_0203039c
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
@@ -27,8 +27,8 @@ void ClearObjectAnimationEntry(u8 *, int, int),
     /* (game, source object, destination object, source animation,
      *  destination animation, 1, x offset, y offset) */
     CopyObjectAnimation(u8 *, int, int, int, int, int, int, int),
-    SetAnimationCallback(GraphicsWidgetList *, int, MemberCallbackRecord),
-    ShowControlWithParams(void *, int, int, int, int);
+    PlayMotionWithCallback(GraphicsWidgetList *, int, MemberCallbackRecord),
+    StartDisplayFade(void *, int, int, int, int);
 }
 
 #define CALLBACK_AFTER_COPY 49 /* ResetAndPlayAnimation_021f8c04 */
@@ -69,10 +69,10 @@ extern "C" void CopyAnimationBetweenObjects(GraphicsObjectMenu *menu) {
                       shift - menu->resizeWidgets[RESIZE_CURSOR].originY);
     }
   }
-  SetAnimationCallback(&menu->sourceNameList, 0, gNoCallback);
-  SetAnimationCallback(&menu->framePanel, 0, gNoCallback);
-  SetAnimationCallback(&menu->costList, 0, gNoCallback);
-  ShowControlWithParams(menu->fadeControl, 2, 16, 1, 1);
+  PlayMotionWithCallback(&menu->sourceNameList, 0, gNoCallback);
+  PlayMotionWithCallback(&menu->framePanel, 0, gNoCallback);
+  PlayMotionWithCallback(&menu->costList, 0, gNoCallback);
+  StartDisplayFade(menu->fadeControl, 2, 16, 1, 1);
   MemberCallbackRecord cb = target_02205524[CALLBACK_AFTER_COPY];
   cb.encodedThisAdjustment -= 112;
   *(MemberCallbackRecord *)&menu->fadeCallback = cb;

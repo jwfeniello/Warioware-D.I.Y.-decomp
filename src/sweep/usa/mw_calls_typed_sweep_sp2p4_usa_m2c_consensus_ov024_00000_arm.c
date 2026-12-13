@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructMicrogameSceneDerived ov024_021e80a8_usa_m2c_consensus_sweep_sp2p4_byte
-#define ConstructWidgetList_02011758 target_02011758
+#define ConstructSpriteB target_02011758
 #define ConstructArrayElements target_020b5f70
 #define ConstructTilemap target_02008c18
 #define DestructTilemap target_02008c44
@@ -10,7 +10,7 @@
 #define DestructImageBuffer target_01ff81fc
 #define InitSoundHandle target_02005b54
 #define ConstructSceneBase_021e8080 target_021e8080
-#define ConstructResourceHandle target_0200138c
+#define ConstructTask target_0200138c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -27,16 +27,16 @@ s32 DestructWidget_02012898(void *);
 void * DestructImageBuffer(void *);
 void * InitSoundHandle(void *);
 void * DestructTilemap(void *);
-void * ConstructWidgetList_02011758(void *);
+void * ConstructSpriteB(void *);
 void * target_021de4e0(void *, M2C_UNK *);
 void * ConstructSceneBase_021e8080(void *);
 void ConstructImageBuffer(void *);
-void ConstructResourceHandle(void *);
+void ConstructTask(void *);
 void ConstructTilemap(void *);
 void ConstructArrayElements(void *, s32, s32, void *, void *);
 
 void * ConstructMicrogameSceneDerived(void *arg0) {
-    ConstructResourceHandle(((void *)arg0) + 0x46308);
+    ConstructTask(((void *)arg0) + 0x46308);
     target_021de4e0(arg0, &target_021f05ac);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021f149c;
     M2C_FIELD(arg0, M2C_UNK **, 0x46308) = &target_021f15fc;
@@ -52,36 +52,36 @@ void * ConstructMicrogameSceneDerived(void *arg0) {
     ConstructArrayElements(((void *)arg0) + 0x42CA0, 8, 0x14, ConstructTilemap, DestructTilemap);
     ConstructTilemap(((void *)arg0) + 0x42D40);
     ConstructTilemap(((void *)arg0) + 0x42D54);
-    ConstructArrayElements(((void *)arg0) + 0x42D68, 3, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructWidgetList_02011758(((void *)arg0) + 0x431B8);
-    ConstructArrayElements(((void *)arg0) + 0x43328, 2, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructWidgetList_02011758(((void *)arg0) + 0x43608);
-    ConstructWidgetList_02011758(((void *)arg0) + 0x43778);
-    ConstructArrayElements(((void *)arg0) + 0x438E8, 4, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructWidgetList_02011758(((void *)arg0) + 0x43EA8);
-    ConstructWidgetList_02011758(((void *)arg0) + 0x44018);
-    ConstructArrayElements(((void *)arg0) + 0x44188, 2, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructWidgetList_02011758(((void *)arg0) + 0x44468);
-    ConstructWidgetList_02011758(((void *)arg0) + 0x445D8);
+    ConstructArrayElements(((void *)arg0) + 0x42D68, 3, 0x170, ConstructSpriteB, DestructWidget_02012898);
+    ConstructSpriteB(((void *)arg0) + 0x431B8);
+    ConstructArrayElements(((void *)arg0) + 0x43328, 2, 0x170, ConstructSpriteB, DestructWidget_02012898);
+    ConstructSpriteB(((void *)arg0) + 0x43608);
+    ConstructSpriteB(((void *)arg0) + 0x43778);
+    ConstructArrayElements(((void *)arg0) + 0x438E8, 4, 0x170, ConstructSpriteB, DestructWidget_02012898);
+    ConstructSpriteB(((void *)arg0) + 0x43EA8);
+    ConstructSpriteB(((void *)arg0) + 0x44018);
+    ConstructArrayElements(((void *)arg0) + 0x44188, 2, 0x170, ConstructSpriteB, DestructWidget_02012898);
+    ConstructSpriteB(((void *)arg0) + 0x44468);
+    ConstructSpriteB(((void *)arg0) + 0x445D8);
     ConstructArrayElements(((void *)arg0) + 0x44768, 7, 0x28, ConstructImageBuffer, DestructImageBuffer);
     ConstructTilemap(((void *)arg0) + 0x44880);
     ConstructArrayElements(((void *)arg0) + 0x44894, 0xD, 0x14, ConstructTilemap, DestructTilemap);
-    ConstructWidgetList_02011758(((void *)arg0) + 0x44998);
-    ConstructWidgetList_02011758(((void *)arg0) + 0x44B08);
-    ConstructWidgetList_02011758(((void *)arg0) + 0x44C78);
-    ConstructWidgetList_02011758(((void *)arg0) + 0x44DE8);
-    ConstructArrayElements(((void *)arg0) + 0x44F58, 2, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructWidgetList_02011758(((void *)arg0) + 0x45238);
-    ConstructWidgetList_02011758(((void *)arg0) + 0x453A8);
-    ConstructArrayElements(((void *)arg0) + 0x45518, 2, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructWidgetList_02011758(((void *)arg0) + 0x457F8);
-    ConstructWidgetList_02011758(((void *)arg0) + 0x45968);
+    ConstructSpriteB(((void *)arg0) + 0x44998);
+    ConstructSpriteB(((void *)arg0) + 0x44B08);
+    ConstructSpriteB(((void *)arg0) + 0x44C78);
+    ConstructSpriteB(((void *)arg0) + 0x44DE8);
+    ConstructArrayElements(((void *)arg0) + 0x44F58, 2, 0x170, ConstructSpriteB, DestructWidget_02012898);
+    ConstructSpriteB(((void *)arg0) + 0x45238);
+    ConstructSpriteB(((void *)arg0) + 0x453A8);
+    ConstructArrayElements(((void *)arg0) + 0x45518, 2, 0x170, ConstructSpriteB, DestructWidget_02012898);
+    ConstructSpriteB(((void *)arg0) + 0x457F8);
+    ConstructSpriteB(((void *)arg0) + 0x45968);
     ConstructSceneBase_021e8080(((void *)arg0) + 0x45AD8);
-    ConstructWidgetList_02011758(((void *)arg0) + 0x45BCC);
-    ConstructWidgetList_02011758(((void *)arg0) + 0x45D3C);
-    ConstructWidgetList_02011758(((void *)arg0) + 0x45EAC);
-    ConstructWidgetList_02011758(((void *)arg0) + 0x4601C);
-    ConstructWidgetList_02011758(((void *)arg0) + 0x4618C);
+    ConstructSpriteB(((void *)arg0) + 0x45BCC);
+    ConstructSpriteB(((void *)arg0) + 0x45D3C);
+    ConstructSpriteB(((void *)arg0) + 0x45EAC);
+    ConstructSpriteB(((void *)arg0) + 0x4601C);
+    ConstructSpriteB(((void *)arg0) + 0x4618C);
     InitSoundHandle(((void *)arg0) + 0x462FC);
     M2C_FIELD(arg0, s32 *, 0x422EC) = 0;
     M2C_FIELD(arg0, s32 *, 0x422F0) = 0;

@@ -1,22 +1,16 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitializeReverseWidgetEnd main_02010028_usa_InitializeReverseWidgetEnd
+#define GetChildrenREnd main_02010028_usa_InitializeReverseWidgetEnd
 /* NAMES END */
-struct Cursor {
-  void **position;
-};
-struct ReverseCursor {
-  void **current;
-  Cursor base;
-};
-struct WidgetList {
-  void **begin;
-};
-extern "C" void
-InitializeReverseWidgetEnd(ReverseCursor *self,
-                                             WidgetList *list) {
-  void **value = list->begin;
-  Cursor end;
-  end.position = value;
-  Cursor copy = end;
-  self->base.position = copy.position;
+#include "wwdiy/display.h"
+
+/* rend() of a container's child vector: a reverse iterator whose base is
+ * the first element. The two iterator copies on the stack are kept from
+ * the inlined std::reverse_iterator constructor; assigning `current`
+ * directly compiles without the stack stores. */
+extern "C" void GetChildrenREnd(DisplayReverseIterator *end, DisplayChildVector *children) {
+  DisplayObject **first = children->data;
+  DisplayIterator base;
+  base.position = first;
+  DisplayIterator copy = base;
+  end->current = copy.position;
 }

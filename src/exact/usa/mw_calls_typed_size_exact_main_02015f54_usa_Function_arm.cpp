@@ -1,62 +1,88 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CopyTiledPixelRegion_02015f54 main_02015f54_usa_Function
-#define GetTiledPixelAddress target_02012d9c
+#define DrawCanvasScatterBand main_02015f54_usa_Function
+#define Get8bppTiledPixelAddress target_02012d9c
 #define MemCopy32 target_020955c4
 #define MemFill32 target_02095568
 /* NAMES END */
+#include "wwdiy/canvas.h"
+
 typedef unsigned char u8;
-typedef short s16;
-typedef int s32;
 typedef unsigned int u32;
 
-#define I32(p, o) (*(s32 *)((u8 *)(p) + (o)))
+extern "C" u8 *Get8bppTiledPixelAddress(void *pixels, int x, int y, int widthTiles);
+extern "C" void MemCopy32(void *source, void *destination, int size);
+extern "C" void MemFill32(u32 value, void *destination, int size);
 
-extern "C" u8 *GetTiledPixelAddress(int, int, int, int);
-extern "C" void MemCopy32(int, int, int);
-extern "C" void MemFill32(u32, int, int);
-
+/* 20.12 fixed-point multiply, rounded. */
 static inline int FX_MUL(int a, int b) {
   return (int)(((long long)a * b + 0x800) >> 12);
 }
 
-struct Vec16 {
-  s16 x, y;
+/* An entry of InitCanvasDisplacementField's table (buffers[0]): how far
+ * the pixel at that distance from the centre moves, per unit of r2. */
+struct CanvasOffset16 {
+  short x, y;
 };
 
-extern "C" int CopyTiledPixelRegion_02015f54(u8 *s) {
+/* Bytes from one 8-pixel tile row to the next in an 8-bit tile. */
+#define TILE_ROW_BYTES 8
+/* Frames after which the effect ends. */
+#define SCATTER_FRAMES 60
+
+/* Draws the next band of rows (rowStart to rowEnd) of the canvas clear
+ * effect that InitCanvasDisplacementField sets up (run by
+ * FreeCanvasToolBuffer 0x02015e9c, graphics editor tool step
+ * ApplyCanvasToolStep_FreeBuffer). Only the top-left quarter is walked;
+ * each pixel and its three mirror images in the other quarters (the
+ * pointers p1-p3 walk the mirrored pixels in the copy in buffers[2]) move
+ * away from the centre by the table entry for their distance times
+ * (frame * 3 / 4)^2 + the squared distance, and are written into
+ * buffers[3] where they stay inside the clip rectangle. After the band
+ * that reaches the centre row the frame is complete: buffers[3] is copied
+ * to the pixels and refilled with fillColor, and `frame` advances. Returns
+ * nonzero after frame 60: the pixels have probably flown off the canvas.
+ * Pointer stepping follows the 8-bit tile layout (64 bytes a tile, 8 a
+ * row; 0x38 and 0x39 cross to the next tile). */
+extern "C" int DrawCanvasScatterBand(CanvasBitmap *canvas) {
+  CanvasEffectState *effect = &canvas->tool.effect;
   u8 done;
-  int half;
-  int w;
-  w = I32(s, 0xc); half = I32(s, 0x40) >> 1; done = 0;
-  u8 *p0 = GetTiledPixelAddress(I32(s, 0x6c), I32(s, 0x18), I32(s, 0x30), w);
-  u8 *p3 = GetTiledPixelAddress(I32(s, 0x6c), I32(s, 0x1c) - 1,
-                           (I32(s, 0x24) - 1) - (I32(s, 0x30) - I32(s, 0x20)), w);
-  int y = I32(s, 0x30);
-  int dy = y - I32(s, 0x54);
-  int my = (I32(s, 0x24) - 1) - (y - I32(s, 0x20));
-  int t = (I32(s, 0x60) << 10) * 3;
-  while (y < I32(s, 0x38)) {
-    int base = -dy * (half + 1);
-    u8 *p1 = p0 + I32(s, 0x48) - 0x39;
-    u8 *p2 = p3 - (I32(s, 0x48) - 0x39);
-    int mx = I32(s, 0x1c) - 1;
-    int dx = I32(s, 0x18) - I32(s, 0x50);
-    int x = I32(s, 0x18);
-    if (x <= I32(s, 0x50)) {
-      while (x <= I32(s, 0x50)) {
-        int r2 = FX_MUL(t, t) + ((dx + 1) * (dx + 1) + (dy + 1) * (dy + 1));
-        int ox = FX_MUL(((Vec16 *)I32(s, 0x64))[base - dx].x, r2);
-        int oy = FX_MUL(((Vec16 *)I32(s, 0x64))[base - dx].y, r2);
-        int sx = x - (ox >> 12);
-        int sy = y - (oy >> 12);
-        if (sx >= I32(s, 0x18) && sx < I32(s, 0x1c) && sy >= I32(s, 0x20) &&
-            sy < I32(s, 0x24)) {
-          int ax = mx + (ox >> 12);
-          int ay = my + (oy >> 12);
-          *GetTiledPixelAddress(I32(s, 0x70), sx, sy, w) = *p0;
-          *GetTiledPixelAddress(I32(s, 0x70), ax, sy, w) = *p1;
-          *GetTiledPixelAddress(I32(s, 0x70), sx, ay, w) = *p2;
-          *GetTiledPixelAddress(I32(s, 0x70), ax, ay, w) = *p3;
+  int halfWidth;
+  int widthTiles;
+  widthTiles = canvas->surface.widthTiles;
+  halfWidth = effect->width >> 1;
+  done = 0;
+  u8 *p0 = Get8bppTiledPixelAddress(canvas->buffers[2], canvas->surface.clipLeft,
+                                effect->rowStart, widthTiles);
+  u8 *p3 = Get8bppTiledPixelAddress(canvas->buffers[2], canvas->surface.clipRight - 1,
+                                (canvas->surface.clipBottom - 1) -
+                                    (effect->rowStart - canvas->surface.clipTop),
+                                widthTiles);
+  int y = effect->rowStart;
+  int dy = y - effect->centerY;
+  int mirrorY = (canvas->surface.clipBottom - 1) - (y - canvas->surface.clipTop);
+  int time = (effect->frame << 10) * 3;
+  while (y < effect->rowEnd) {
+    int tableRow = -dy * (halfWidth + 1);
+    u8 *p1 = p0 + effect->rowBytes - 0x39;
+    u8 *p2 = p3 - (effect->rowBytes - 0x39);
+    int mirrorX = canvas->surface.clipRight - 1;
+    int dx = canvas->surface.clipLeft - effect->centerX;
+    int x = canvas->surface.clipLeft;
+    if (x <= effect->centerX) {
+      while (x <= effect->centerX) {
+        int r2 = FX_MUL(time, time) + ((dx + 1) * (dx + 1) + (dy + 1) * (dy + 1));
+        int moveX = FX_MUL(((CanvasOffset16 *)canvas->buffers[0])[tableRow - dx].x, r2);
+        int moveY = FX_MUL(((CanvasOffset16 *)canvas->buffers[0])[tableRow - dx].y, r2);
+        int toX = x - (moveX >> 12);
+        int toY = y - (moveY >> 12);
+        if (toX >= canvas->surface.clipLeft && toX < canvas->surface.clipRight &&
+            toY >= canvas->surface.clipTop && toY < canvas->surface.clipBottom) {
+          int mirrorToX = mirrorX + (moveX >> 12);
+          int mirrorToY = mirrorY + (moveY >> 12);
+          *Get8bppTiledPixelAddress(canvas->buffers[3], toX, toY, widthTiles) = *p0;
+          *Get8bppTiledPixelAddress(canvas->buffers[3], mirrorToX, toY, widthTiles) = *p1;
+          *Get8bppTiledPixelAddress(canvas->buffers[3], toX, mirrorToY, widthTiles) = *p2;
+          *Get8bppTiledPixelAddress(canvas->buffers[3], mirrorToX, mirrorToY, widthTiles) = *p3;
         }
         p0++;
         p1--;
@@ -69,34 +95,41 @@ extern "C" int CopyTiledPixelRegion_02015f54(u8 *s) {
           p2 += 0x38;
           p3 -= 0x38;
         }
-        x++; mx--;
+        x++;
+        mirrorX--;
         dx++;
       }
     }
-    int st = I32(s, 0x48);
-    int adj = -(st / 2 - 1);
+    int rowBytes = effect->rowBytes;
+    int adjust = -(rowBytes / 2 - 1);
     if ((y & 7) == 7)
-      adj += 0x38 - (I32(s, 0x18) << 4);
+      adjust += 0x38 - (canvas->surface.clipLeft << 4);
     else
-      adj += st - 8;
+      adjust += rowBytes - TILE_ROW_BYTES;
     y++;
-    p0 -= adj;
-    p3 += adj;
-    my--;
+    p0 -= adjust;
+    p3 += adjust;
+    mirrorY--;
     dy++;
   }
-  int end = I32(s, 0x38); if (end >= I32(s, 0x54) + 1) { done = 1; I32(s, 0x30) = I32(s, 0x20); } else I32(s, 0x30) = end;
-  int lim = I32(s, 0x54) + 1;
-  int v = I32(s, 0x30) + I32(s, 0x4c);
-  if (v > lim)
-    v = lim;
-  I32(s, 0x38) = v;
+  /* The next band; after the centre row start again at the top. */
+  int end = effect->rowEnd;
+  if (end >= effect->centerY + 1) {
+    done = 1;
+    effect->rowStart = canvas->surface.clipTop;
+  } else
+    effect->rowStart = end;
+  int limit = effect->centerY + 1;
+  int next = effect->rowStart + effect->rowsPerFrame;
+  if (next > limit)
+    next = limit;
+  effect->rowEnd = next;
   if (done) {
-    MemCopy32(I32(s, 0x70), I32(s, 4), I32(s, 8));
-    u32 c = I32(s, 0x78);
-    MemFill32(c | ((c << 24) | (c << 16) | (c << 8)), I32(s, 0x70),
-                    I32(s, 8));
-    I32(s, 0x60)++;
+    MemCopy32(canvas->buffers[3], canvas->surface.pixels, canvas->surface.size);
+    u32 color = canvas->fillColor;
+    MemFill32(color | ((color << 24) | (color << 16) | (color << 8)), canvas->buffers[3],
+              canvas->surface.size);
+    effect->frame++;
   }
-  return (u32)I32(s, 0x60) > 0x3c;
+  return (u32)effect->frame > SCATTER_FRAMES;
 }

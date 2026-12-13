@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RefreshEditorListEntryButtons ov019_021fd060_usa_m2c_consensus_integers_sweep_sp2p4_boolean
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define IsWinConditionsLocked target_02206698
 #define CountWinConditions target_0202de9c
 #define IsNewRuleLocked target_022063dc
@@ -17,7 +17,7 @@ extern M2C_UNK gSaveManagerHigh;
 s32 CountWinConditions(s32);
 s32 IsNewRuleLocked(MicrogameEditor *);
 s32 IsWinConditionsLocked(MicrogameEditor *);
-void SetAnimationActive(void *, s32);
+void SetMotionReverse(void *, s32);
 void SetEntryAnimation(void *, s32, s32);
 
 /* The game being edited: the pointer at data_021cad24 + 0xB2C (CurrentGame).
@@ -41,27 +41,27 @@ void RefreshEditorListEntryButtons(MicrogameEditor *editor) {
     groupOffset = editor->rule * sizeof(SavedWinConditionGroup);
     winConditions = EDITED_GAME + GAME_WIN_CONDITIONS;
     active = IsWinConditionsLocked(editor) == 0;
-    SetAnimationActive(&editor->controls2AC8[6], active);
-    SetAnimationActive(&editor->controls2AC8[7], IsWinConditionsLocked(editor));
-    SetAnimationActive(&editor->controls2AC8[8], 0);
+    SetMotionReverse(&editor->controls2AC8[6], active);
+    SetMotionReverse(&editor->controls2AC8[7], IsWinConditionsLocked(editor));
+    SetMotionReverse(&editor->controls2AC8[8], 0);
     active = IsWinConditionsLocked(editor) == 0;
-    SetAnimationActive(&editor->controls2AC8[19], active);
-    SetAnimationActive(&editor->controls2AC8[9], 0);
+    SetMotionReverse(&editor->controls2AC8[19], active);
+    SetMotionReverse(&editor->controls2AC8[9], 0);
     SetEntryAnimation(&editor->controls2AC8[19], 0, 0);
     canMoveEarlier = (IsNewRuleLocked(editor) == 0) && (editor->item >= 1) && (editor->item <= (s32) (CountWinConditions(winConditions + groupOffset) - 1));
-    SetAnimationActive(&editor->controls2AC8[20], canMoveEarlier);
+    SetMotionReverse(&editor->controls2AC8[20], canMoveEarlier);
     canMoveLater = (IsNewRuleLocked(editor) == 0) && (editor->item <= (s32) (CountWinConditions(winConditions + groupOffset) - 2));
-    SetAnimationActive(&editor->controls2AC8[21], canMoveLater);
-    SetAnimationActive(&editor->controls2AC8[22], 0);
+    SetMotionReverse(&editor->controls2AC8[21], canMoveLater);
+    SetMotionReverse(&editor->controls2AC8[22], 0);
     if (editor->item == CountWinConditions(winConditions + groupOffset)) {
-        SetAnimationActive(&editor->controls2AC8[6], 0);
-        SetAnimationActive(&editor->controls2AC8[8], 1);
-        SetAnimationActive(&editor->controls2AC8[19], 0);
+        SetMotionReverse(&editor->controls2AC8[6], 0);
+        SetMotionReverse(&editor->controls2AC8[8], 1);
+        SetMotionReverse(&editor->controls2AC8[19], 0);
     } else if (CountWinConditions(winConditions + groupOffset) == 1) {
         activeSingle = IsWinConditionsLocked(editor) == 0;
-        SetAnimationActive(&editor->controls2AC8[6], activeSingle);
-        SetAnimationActive(&editor->controls2AC8[7], IsWinConditionsLocked(editor));
-        SetAnimationActive(&editor->controls2AC8[19], 0);
+        SetMotionReverse(&editor->controls2AC8[6], activeSingle);
+        SetMotionReverse(&editor->controls2AC8[7], IsWinConditionsLocked(editor));
+        SetMotionReverse(&editor->controls2AC8[19], 0);
     }
     SetEntryAnimation(&editor->ruleItemButtons[12], 0, 0);
 }

@@ -2,7 +2,7 @@
 #define UpdateEditorTimelineCounter ov019_021fb778_usa_UpdateEditorTimelineCounter
 #define SetControlVisibility target_0200ea20
 #define SetEntryAnimation target_02011960
-#define GetEntryAt target_0201168c
+#define GetDisplayChild target_0201168c
 #define DynamicCast target_020b6384
 #define GetEditorTimelineScale target_02206258
 /* NAMES END */
@@ -12,7 +12,7 @@ extern "C" {
 extern u8 target_020c0544[], target_020c0588[]; /* RTTI of the widget classes */
 /* Length of the timeline in time units (chosen by the game length). */
 int GetEditorTimelineScale(MicrogameEditor *);
-EditorControl *GetEntryAt(EditorPanel *, int),
+EditorControl *GetDisplayChild(EditorPanel *, int),
     *DynamicCast(EditorControl *, u8 *, u8 *, int);
 void SetEntryAnimation(EditorControl *, int, int), SetControlVisibility(EditorControl *, int);
 }
@@ -35,19 +35,19 @@ extern "C" void UpdateEditorTimelineCounter(MicrogameEditor *editor,
                                             int time) {
   int duration = GetEditorTimelineScale(editor);
   short position = time * TIMELINE_WIDTH / duration;
-  EditorControl *frame = GetEntryAt(counter, 0);
+  EditorControl *frame = GetDisplayChild(counter, 0);
   if (frame)
     frame = DynamicCast(frame, target_020c0544, target_020c0588, -1);
-  EditorControl *tens = GetEntryAt(counter, 1);
+  EditorControl *tens = GetDisplayChild(counter, 1);
   if (tens)
     tens = DynamicCast(tens, target_020c0544, target_020c0588, -1);
-  EditorControl *ones = GetEntryAt(counter, 2);
+  EditorControl *ones = GetDisplayChild(counter, 2);
   if (ones)
     ones = DynamicCast(ones, target_020c0544, target_020c0588, -1);
-  EditorControl *quarter = GetEntryAt(counter, 3);
+  EditorControl *quarter = GetDisplayChild(counter, 3);
   if (quarter)
     quarter = DynamicCast(quarter, target_020c0544, target_020c0588, -1);
-  EditorControl *marker = GetEntryAt(counter, 4);
+  EditorControl *marker = GetDisplayChild(counter, 4);
   if (marker)
     marker = DynamicCast(marker, target_020c0544, target_020c0588, -1);
   cursor->originX = position;

@@ -1,17 +1,17 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FocusMakerSlot ov008_021e3118_usa_FocusSelectedRecordSlot
 #define MoveSpriteToObjectPos target_0200f144
-#define UpdateAnimationTimer target_0200d814
-#define SetWidgetPosition target_0200e560
+#define ClearMotion target_0200d814
+#define SetMotionOffset target_0200e560
 #define PushControlAnimationKeyframe target_0200d840
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 /* NAMES END */
 #include "wwdiy/makermatic.h"
 typedef unsigned char u8;
 extern "C" {
-void MoveSpriteToObjectPos(MakerMaticSprite *, MakerMaticSprite *, int, int), UpdateAnimationTimer(u8 *),
-    SetWidgetPosition(MakerMaticSprite *, int, int), PushControlAnimationKeyframe(u8 *, int),
-    SetAnimationActive(MakerMaticSprite *, int);
+void MoveSpriteToObjectPos(MakerMaticSprite *, MakerMaticSprite *, int, int), ClearMotion(u8 *),
+    SetMotionOffset(MakerMaticSprite *, int, int), PushControlAnimationKeyframe(u8 *, int),
+    SetMotionReverse(MakerMaticSprite *, int);
 }
 
 /* Moves the slot cursor to the chosen slot, makes the chosen slot's title
@@ -23,8 +23,8 @@ extern "C" void FocusMakerSlot(MakerMatic *scene) {
   scene->slots[MAKERMATIC_SLOT_CURSOR].active = 0;
   for (int i = 0; i < MAKERMATIC_SLOTS; i++) {
     MakerMaticSprite *title = &scene->slots[i + MAKERMATIC_SLOT_TITLE];
-    UpdateAnimationTimer((u8 *)title + MAKERMATIC_MOTION_OFFSET);
-    SetWidgetPosition(title, 0, 0);
+    ClearMotion((u8 *)title + MAKERMATIC_MOTION_OFFSET);
+    SetMotionOffset(title, 0, 0);
   }
   /* The motion is addressed as bytes after the sprite: .motion compiles with
    * the offset folded into the array base. */
@@ -41,5 +41,5 @@ extern "C" void FocusMakerSlot(MakerMatic *scene) {
     gMakerMaticLabel = gMakerMaticSlot + MAKERMATIC_LABEL_COMIC;
     break;
   }
-  SetAnimationActive(&scene->slotButtons[MAKERMATIC_SLOT_LABEL], 0);
+  SetMotionReverse(&scene->slotButtons[MAKERMATIC_SLOT_LABEL], 0);
 }

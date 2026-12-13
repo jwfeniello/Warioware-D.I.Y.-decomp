@@ -1,57 +1,49 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CopyConnectionSlotData main_0201f248_usa_return_path
-#define MemCopyWrapper target_0201856c
+#define SetMpConnection main_0201f248_usa_return_path
+#define MpAssertFailed target_0201856c
 /* NAMES END */
+#include "wwdiy/multiplayer.h"
 typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
 typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
+typedef unsigned char u8;
 
-void MemCopyWrapper();
+void MpAssertFailed();
 
-void CopyConnectionSlotData(void *arg0, s8 arg1, u32 arg2, void *arg3, void *arg4) {
-    s32 temp_r2;
-    u32 var_r3;
-    u32 var_r3_2;
-    u8 temp_r1;
-    u8 temp_r1_2;
-    void *temp_r0;
-    void *temp_r0_2;
+/* Records that `aid` connected (`connected` set) or disconnected, raising
+ * the matching event flag. On connection also stores the AID, the 24
+ * bytes at `ssid` and the 6-byte `macAddress` when given. */
+void SetMpConnection(MpMgr *session, s8 connected, u32 aid, u8 *ssid, u8 *macAddress) {
+    MpConnection *entry;
+    u32 i;
 
-    if (arg2 >= 0x10U) {
-        MemCopyWrapper(0x1C87);
+    if (aid >= MP_MAX_PEERS) {
+        MpAssertFailed(0x1C87);
     }
-    temp_r2 = (arg2 * 0x23) + (s32) (arg0 + 0x17CA);
-    M2C_FIELD(temp_r2, s8 *, 0x20) = arg1;
-    if (arg1 != 0) {
-        M2C_FIELD(temp_r2, s8 *, 0x21) = 1;
+    entry = &session->connections[aid];
+    entry->connected = connected;
+    if (connected != 0) {
+        entry->connectedEvent = 1;
     } else {
-        M2C_FIELD(temp_r2, s8 *, 0x22) = 1;
+        entry->disconnectedEvent = 1;
     }
-    if (arg1 != 0) {
-        M2C_FIELD(temp_r2, s8 *, 1) = (s8) arg2;
-        if (arg3 != NULL) {
-            var_r3 = 0;
+    if (connected != 0) {
+        entry->aid = (s8) aid;
+        if (ssid != 0) {
+            i = 0;
             do {
-                temp_r1 = *(u8 *)((u8 *)arg3 + var_r3);
-                temp_r0 = temp_r2 + var_r3;
-                var_r3 += 1;
-                M2C_FIELD(temp_r0, u8 *, 2) = temp_r1;
-            } while (var_r3 < 0x18U);
+                entry->ssid[i] = ssid[i];
+                i += 1;
+            } while (i < 0x18U);
         }
-        if (arg4 == NULL) {
+        if (macAddress == 0) {
             return;
         }
-        var_r3_2 = 0;
+        i = 0;
         do {
-            temp_r1_2 = *(u8 *)((u8 *)arg4 + var_r3_2);
-            temp_r0_2 = temp_r2 + var_r3_2;
-            var_r3_2 += 1;
-            M2C_FIELD(temp_r0_2, u8 *, 0x1A) = temp_r1_2;
-        } while (var_r3_2 < 6U);
+            entry->macAddress[i] = macAddress[i];
+            i += 1;
+        } while (i < 6U);
     } else {
         return;
     }

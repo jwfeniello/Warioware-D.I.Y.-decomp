@@ -1,9 +1,10 @@
 /* ov025 021edacc: timed intro sequence step (hand written from retail disassembly). */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetControlVisibility target_0200ea20
-#define StartWidgetMotionDefault target_0200d75c
-#define UpdateAnimationTimer target_0200d814
-#define LoadSceneResourceMemory target_0200b1c0
+#define PushShownMotionKeyframe target_0200d75c
+#define ClearMotion target_0200d814
+#define gOamSystem target_021a0b70
+#define QueueObjCharData target_0200b1c0
 #define SetSpriteAnimationIndex target_0200aa2c
 #define PushAnimationKeyframe target_0200d7bc
 #define PlaySoundIfEnabled target_02005b84
@@ -37,16 +38,16 @@ extern s16 target_021efd90[];
 extern u8 gPalettes[];
 extern u8 target_021f0d2c[];
 extern u8 target_021f0a4c[];
-extern u8 target_021a0b70[];
+extern u8 gOamSystem[];
 extern u8 target_021f765c[];
 extern u8 target_021f1858[];
 extern u8 target_021f3310[];
 extern u8 gScreens[];
 
 s32 GetInputStateByte810(void *p);
-void UpdateAnimationTimer(void *p);
+void ClearMotion(void *p);
 s32 _s32_div_f(s32 a, s32 b);
-void StartWidgetMotionDefault(void *p, u16 v, s32 a, s32 b, s32 c, s32 d);
+void PushShownMotionKeyframe(void *p, u16 v, s32 a, s32 b, s32 c, s32 d);
 void PushAnimationKeyframe(void *p, u16 v, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
 void SetControlVisibility(void *p, s32 v);
 void PlaySoundEffect(void *p, s32 v);
@@ -55,7 +56,7 @@ s32 RandomRangeInclusive_01ff80b4(void *p, s32 lo, s32 hi);
 void SetSpritePosition_021e982c(void *p, s32 a, s32 b);
 s32 GetSpriteShapeSizeIndex(s32 v);
 void LoadPaletteFromBuffer(void *p, void *q, s32 v);
-void LoadSceneResourceMemory(void *p, s32 a, void *q, s32 b, s32 c);
+void QueueObjCharData(void *p, s32 a, void *q, s32 b, s32 c);
 void SetSpriteAnimationIndex(void *p, s16 v);
 void LoadSpriteTileResource(void *p);
 void LoadSceneSpriteTiles(void *p);
@@ -84,9 +85,9 @@ void ov025_021edacc_usa_Function(u8 *self, s32 time) {
             s32 i;
             AT(s16, 0x44470) = 0;
             AT(s16, 0x44472) = 0;
-            UpdateAnimationTimer(self + 0x44480);
-            StartWidgetMotionDefault(self + 0x44480, SCALE(0), 0x14, 0xc0, 0x54, 1);
-            StartWidgetMotionDefault(self + 0x44480, SCALE(0x708), 0x14, 0xc0, 0x18, 0);
+            ClearMotion(self + 0x44480);
+            PushShownMotionKeyframe(self + 0x44480, SCALE(0), 0x14, 0xc0, 0x54, 1);
+            PushShownMotionKeyframe(self + 0x44480, SCALE(0x708), 0x14, 0xc0, 0x18, 0);
             AT(u8, 0x44488) &= ~2;
             SetControlVisibility(self + 0x4445c, 1);
             PlaySoundEffect(self + 0x44ff0, 0x11f);
@@ -103,8 +104,8 @@ void ov025_021edacc_usa_Function(u8 *self, s32 time) {
                 s32 base;
                 s32 k;
                 SetSpritePosition_021e982c(obj, 0, 0);
-                UpdateAnimationTimer(obj + 0x24);
-                StartWidgetMotionDefault(obj + 0x24, SCALE(0), -1, -0x40, -0x40, 0);
+                ClearMotion(obj + 0x24);
+                PushShownMotionKeyframe(obj + 0x24, SCALE(0), -1, -0x40, -0x40, 0);
                 base = order[i] << 4;
                 for (k = 0; k < 5; k++) {
                     PushAnimationKeyframe(obj + 0x24, SCALE((base + k * 0x3c) * 0x78), 0x13,
@@ -125,15 +126,15 @@ void ov025_021edacc_usa_Function(u8 *self, s32 time) {
             s32 i;
             LOAD_SLOT(0x18, target_021f0d2c);
             LOAD_SLOT(0x28, target_021f0d2c);
-            LoadSceneResourceMemory(target_021a0b70, 0x30, target_021f765c, 0, 1);
+            QueueObjCharData(gOamSystem, 0x30, target_021f765c, 0, 1);
             SetControlVisibility(self + 0x42ecc, 0);
             AT(s16, 0x44300) = 0;
             AT(s16, 0x44302) = 0;
-            UpdateAnimationTimer(self + 0x44310);
-            StartWidgetMotionDefault(self + 0x44310, SCALE(0), 0, -0x16, 0x7d, 0);
+            ClearMotion(self + 0x44310);
+            PushShownMotionKeyframe(self + 0x44310, SCALE(0), 0, -0x16, 0x7d, 0);
             PushAnimationKeyframe(self + 0x44310, SCALE(0x690), 0, -0x16, 0x7d, 4, 1, 0x118);
-            StartWidgetMotionDefault(self + 0x44310, SCALE(0x29b8), 0, 0xc8, 0x7d, 4);
-            StartWidgetMotionDefault(self + 0x44310, SCALE(0x2a30), -1, -0x40, -0x40, 0);
+            PushShownMotionKeyframe(self + 0x44310, SCALE(0x29b8), 0, 0xc8, 0x7d, 4);
+            PushShownMotionKeyframe(self + 0x44310, SCALE(0x2a30), -1, -0x40, -0x40, 0);
             AT(u8, 0x44318) &= ~2;
             SetControlVisibility(self + 0x442ec, 1);
             SetSpriteAnimationIndex(self + 0x44c54, 0xc);
@@ -166,18 +167,18 @@ void ov025_021edacc_usa_Function(u8 *self, s32 time) {
             s32 i;
             LOAD_SLOT(0x18, target_021f0a4c);
             LOAD_SLOT(0x28, target_021f0a4c);
-            LoadSceneResourceMemory(target_021a0b70, 0x10, target_021f1858, 0, 1);
-            LoadSceneResourceMemory(target_021a0b70, 0x20, target_021f3310, 0, 1);
+            QueueObjCharData(gOamSystem, 0x10, target_021f1858, 0, 1);
+            QueueObjCharData(gOamSystem, 0x20, target_021f3310, 0, 1);
             for (i = 0; i < 9; i++)
                 SetControlVisibility(self + 0x442ec + i * 0x170, 0);
             for (i = 0; i < 4; i++)
-                UpdateAnimationTimer(self + 0x442ec + (i + 2) * 0x170 + 0x24);
+                ClearMotion(self + 0x442ec + (i + 2) * 0x170 + 0x24);
             AT(s16, 0x42ee0) = 0;
             AT(s16, 0x42ee2) = 0;
-            UpdateAnimationTimer(self + 0x42ef0);
-            StartWidgetMotionDefault(self + 0x42ef0, SCALE(0), 4, -0x16, 0x7d, 0);
-            StartWidgetMotionDefault(self + 0x42ef0, SCALE(0xe10), 4, -0x16, 0x7d, 4);
-            StartWidgetMotionDefault(self + 0x42ef0, SCALE(0x1ba8), 4, 0x78, 0x7d, 4);
+            ClearMotion(self + 0x42ef0);
+            PushShownMotionKeyframe(self + 0x42ef0, SCALE(0), 4, -0x16, 0x7d, 0);
+            PushShownMotionKeyframe(self + 0x42ef0, SCALE(0xe10), 4, -0x16, 0x7d, 4);
+            PushShownMotionKeyframe(self + 0x42ef0, SCALE(0x1ba8), 4, 0x78, 0x7d, 4);
             AT(u8, 0x42ef8) &= ~2;
             SetControlVisibility(self + 0x42ecc, 1);
             LoadSceneSpriteTiles(self);

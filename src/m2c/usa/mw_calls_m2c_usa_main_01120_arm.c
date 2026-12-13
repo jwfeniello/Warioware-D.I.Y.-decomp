@@ -14,6 +14,7 @@
 #define AdvanceToConnectedState target_02021a78
 #define CheckNetworkRequestReady target_02025d0c
 #define CallWorkerFreeCallback target_0202621c
+#define gTransferWorkerHolder target_021a2b38
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -27,14 +28,14 @@ typedef s32 M2C_UNK;
  AdvanceToConnectedState();
  CheckNetworkRequestReady();
  CallWorkerFreeCallback();
-extern M2C_UNK *target_021a2b38;
+extern M2C_UNK *gTransferWorkerHolder;
 
 void CallCheckNetworkRequestReady(void) {
     CheckNetworkRequestReady();
 }
 
 void Worker_CallFreeCallback(void) {
-    CallWorkerFreeCallback(*target_021a2b38);
+    CallWorkerFreeCallback(*gTransferWorkerHolder);
 }
 
 void Transfer_Call02020fe4_020263c8(s32 *arg0) {

@@ -9,12 +9,12 @@
  *             (OpenCategorySelectionScreen); a kind stays hidden until the
  *             save allows making it (SaveRecord.unknown06b6 + kind)
  *   slots     the two slots of the chosen kind, A and B
- *             (OpenCategoryRecordScreen): each holds one creation, saved in
+ *             (SetUpMakerSlotScreen): each holds one creation, saved in
  *             SaveRecord.groupPairSlots[kind][slot] and loaded into
  *             MakerMatic.slotData. Buttons: edit, new, import, copy, delete
- *   length    "Set to what game length?" (InitRecordScenePrompt), after
+ *   length    "Set to what game length?" (OpenGameLengthScreen), after
  *             naming a new game: a short and a long option
- *   name      the keyboard (OpenTextEditorMode): "Name the game." and the
+ *   name      the keyboard (OpenMakerNameEntry): "Name the game." and the
  *             like, for a new creation
  *
  * Editing a creation copies it to gSaveManager.workBuffers[1] (the editors'
@@ -22,11 +22,11 @@
  * mode 10 (game, ov012), 16 (record, ov013) or 18 (comic, ov014). Import
  * goes to the shop (scene mode 4); a creation it hands back in
  * workBuffers[0] is put in the chosen slot when this screen comes back
- * (SaveRecordWithPrompt, "You imported a game!").
+ * (ReenterMakerMatic, "You imported a game!").
  *
  * The scene object derives from SceneBase (wwdiy/scene.h). Its members come
- * from the constructor (ConstructRecordScene) and the destructor
- * (DestructRecordScene). Only fields that matched code uses are named; the
+ * from the constructor (ConstructMakerMaticScene) and the destructor
+ * (DestructMakerMaticScene). Only fields that matched code uses are named; the
  * gaps are padding named after their start offset. MAKERMATIC_FIELD checks
  * each named field's offset when a source includes this header. C and C++
  * compatible, plain C types only. Notes: the ov008 notes file (later
@@ -118,7 +118,7 @@ extern int gMakerMaticLabel;
 /* Music, on data_020ca010 (probably the menu music player, as in
  * wwdiy/record_home.h): CheckFileExistsWhenIdle(player, file) and, when
  * IsStorageFlag2Clear (probably "music on", SaveRecord.flags bit 1 clear),
- * StartScreenFadeOnce(player, sequence). The slot screen has one per kind. */
+ * PlayMusicOnce(player, sequence). The slot screen has one per kind. */
 #define MAKERMATIC_MUSIC_CATEGORY_FILE 0x15
 #define MAKERMATIC_MUSIC_CATEGORY 0x150
 #define MAKERMATIC_MUSIC_SLOTS_FILE 0x16  /* + kind */
@@ -197,7 +197,7 @@ extern SceneCallback gMakerMaticCallbacks[MAKERMATIC_CALLBACKS];
 /* ---- Widgets -------------------------------------------------------------
  * The 0x170-byte sprite control (MenuSprite of wwdiy/menu_ui.h), with the
  * byte at 0x2C inside its motion: bit 0 is the control's active bit, which
- * SetAnimationActive writes (MakerWidget.flags2C of wwdiy/microgame_maker.h);
+ * SetMotionReverse writes (MakerWidget.flags2C of wwdiy/microgame_maker.h);
  * an inactive button is drawn greyed and ignores presses. */
 typedef struct MakerMaticSprite {
     void *vtable;
@@ -242,7 +242,7 @@ MAKERMATIC_FIELD(MakerMaticSprite, attributes, 0x164);
 MAKERMATIC_FIELD(MakerMaticSprite, target, 0x16C);
 MAKERMATIC_CHECK(sizeof(MakerMaticSprite) == 0x170);
 /* MakerMaticSprite.attributes palettes of the pattern thumbnails
- * (DrawRecordSlotEntry): 2 for every thumbnail, 0 for the patterns the
+ * (DrawMakerSlotContents): 2 for every thumbnail, 0 for the patterns the
  * song uses. */
 #define MAKERMATIC_PALETTE_USED 0
 #define MAKERMATIC_PALETTE_UNUSED 2
@@ -253,9 +253,9 @@ MAKERMATIC_FIELD(MakerMaticSprite, motion, MAKERMATIC_MOTION_OFFSET);
 
 /* The screen fade control is SceneFade (wwdiy/menu_ui.h). */
 
-/* A preview descriptor (InitWidgetArray, InitPreviewDescriptor), as
- * ComicPlayer.preview of wwdiy/comic_player.h: InitPreviewDescriptor(
- * &preview, canvas, 39, 1) and DrawTileGraphicToLayers put a game's
+/* A preview descriptor (InitTileLayer, SetTileLayer), as
+ * ComicPlayer.preview of wwdiy/comic_player.h: SetTileLayer(
+ * &preview, canvas, 39, 1) and MapTileLayerToBg put a game's
  * thumbnail on the sub screen. */
 typedef struct MakerMaticPreview {
     CanvasSurface *canvas;
@@ -266,7 +266,7 @@ MAKERMATIC_CHECK(sizeof(MakerMaticPreview) == 0xC);
 
 /* ---- The sprite arrays ---------------------------------------------------
  * Each array is attached to the widget list after it (AttachSpriteWidgetToVector
- * in InitNameEntryScene, with its layout table). */
+ * in SetUpMakerMaticScreen, with its layout table). */
 
 /* categories (table data_ov008_021e5da4): the category screen. */
 enum MakerMaticCategorySprite {
@@ -292,7 +292,7 @@ enum MakerMaticCategorySprite {
 
 /* slotButtons (table data_ov008_021e6064): the bottom bar and labels of the
  * slot screen, at y 181 unless noted. Whether a slot button can be pressed
- * (`active`) follows the chosen slot (UpdateRecordSlotActions). */
+ * (`active`) follows the chosen slot (UpdateMakerSlotButtons). */
 enum MakerMaticSlotButton {
     /* 0 (x 16): shows animation kind + 1 on the slot screen; probably back
      * to the category screen. */
@@ -300,7 +300,7 @@ enum MakerMaticSlotButton {
     MAKERMATIC_SLOT_OK = 1,            /* (x 234) shown with the length choice */
     MAKERMATIC_SLOT_CANCEL = 2,        /* (x 22) likewise */
     /* 3-7: the slot's actions. An action's `active` bit is set when it can
-     * be used for the chosen slot (UpdateRecordSlotActions): new and import
+     * be used for the chosen slot (UpdateMakerSlotButtons): new and import
      * for an empty slot, edit, delete and copy for a filled one; new and
      * edit share a place, as do import and copy. Which handler each button
      * has is in the layout table (not read); the names follow the slot
@@ -363,7 +363,7 @@ enum MakerMaticLengthSprite {
 #define MAKERMATIC_COMIC_PANEL 4           /* 4-7: show comicPanels[i] */
 #define MAKERMATIC_COMIC_SPRITES 8
 /* A comic panel: 96 x 64 pixels, drawn at 4 bits per pixel into a 12 x 8-tile
- * canvas from the comic's 1-bit panel (GetRecordSlotData); a set bit is
+ * canvas from the comic's 1-bit panel (GetComicPanel); a set bit is
  * colour 1, a clear one colour 14. */
 #define MAKERMATIC_PANEL_WIDTH 96
 #define MAKERMATIC_PANEL_HEIGHT 64
@@ -385,7 +385,7 @@ typedef struct MakerMatic {
      * into (DrawEditorPromptBackground: "Which game?" and the like). */
     CanvasSurface messageImage;
     CanvasSurface comicPanels[MAKERMATIC_COMIC_PANELS]; /* 0x22550 12 x 8 tiles each */
-    /* 0x225F0 tilemaps (ConstructSceneControlBase, ReleaseTileBuffer): the
+    /* 0x225F0 tilemaps (ConstructTilemap, ReleaseTileBuffer): the
      * thumbnail's frame (StudioCanvas.NSCR, DrawTiledWindow), the prompt
      * frames MBaseWindow0-2.NSCR (SizePromptToText: 1 for the import notice,
      * 2 for the other prompts) and StudioBack0.NSCR. */
@@ -399,7 +399,7 @@ typedef struct MakerMatic {
     SceneList categoryList;        /* 0x2266C */
     MakerMaticSprite categories[MAKERMATIC_CATEGORY_SPRITES]; /* 0x22744 enum MakerMaticCategorySprite */
     /* 0x23714 a list with no sprites: shown on the slot screen with its
-     * timer reset (OpenRecordSlotScreen). */
+     * timer reset (OpenMakerSlotScreen). */
     SceneList list23714;
     MakerMaticSprite slotButtons[MAKERMATIC_SLOT_BUTTONS]; /* 0x237EC enum MakerMaticSlotButton */
     /* 0x24A9C visible while the slot screen shows; the scene's update then
@@ -431,7 +431,7 @@ typedef struct MakerMatic {
     unsigned char pad2FB28[0x2FB44 - 0x2FB28];
     MakerMaticPreview preview;     /* 0x2FB44 the chosen slot's game thumbnail */
     /* 0x2FB50 the keyboard of the name entry (wwdiy/menu_ui.h), laid out by
-     * InitializeNameKeyboardLayout(keyboard, 0x370, 12, 0x68, 0x34). */
+     * LoadKeyboard(keyboard, 0x370, 12, 0x68, 0x34). */
     Keyboard keyboard;
     /* 0x3B19C the virtual base: the code finds it through vtable[-3]. */
 } MakerMatic;
@@ -503,6 +503,6 @@ MAKERMATIC_FIELD(MakerMatic, slotData, MAKERMATIC_SLOT_DATA_OFFSET);
 MAKERMATIC_CHECK(sizeof(MakerMaticSprite) == MAKERMATIC_SPRITE_SIZE);
 
 /* The scene's control (SceneBase.control) runs the screen's timed steps:
- * RestartControlAnimation(&control, frames) and then control.done. */
+ * StartMotionDelay(&control, frames) and then control.done. */
 
 #endif

@@ -2,6 +2,7 @@
 #define HandleTransferChannelResult ov005_021fdff0_usa_HandleTransferChannelResult
 #define gNoCallback target_020bfc00
 #define PlaySoundEffectAlt target_02005bb0
+#define gMpMgr target_021a2b34
 #define HandleTransferPromptChoiceState target_021fe940
 #define IsTransferChannelIdle target_021ff5a0
 #define HasTransferChannelResult target_0201dc60
@@ -13,7 +14,7 @@
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
 extern "C" {
-extern u8 *target_021a2b34;
+extern u8 *gMpMgr;
 extern MemberCallbackRecord target_02204fa0[], gNoCallback;
 int HandleTransferPromptChoiceState(u8 *, int, int, int), IsTransferChannelIdle(u8 *),
     HasTransferChannelResult(u8 *);
@@ -39,7 +40,7 @@ extern "C" void HandleTransferChannelResult(u8 *s) {
       RegisterTransferChannelItem(*(u8 **)(s + 0x28e7c));
       RequestTransferChannelItem(s, 3);
     }
-  } else if (IsTransferChannelIdle(s) || HasTransferChannelResult(target_021a2b34)) {
+  } else if (IsTransferChannelIdle(s) || HasTransferChannelResult(gMpMgr)) {
     PlaySoundEffectAlt(s + 0x4bb80, 15);
     MemberCallbackRecord action = target_02204fa0[452];
     action.encodedThisAdjustment -= 112;

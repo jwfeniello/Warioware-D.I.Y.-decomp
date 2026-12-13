@@ -7,6 +7,9 @@ typedef unsigned int u32;
 
 u16 ByteSwap16(u16 value);
 
+/* Stores the low 4 bits of *source in bits 4-7 of the packet header word
+ * *destination; with reverseBytes the header is byte-swapped, so they go
+ * to bits 12-15. GetPacketNibble (0x0201d380) probably reads them back. */
 void PackNibbleIntoHalfword(const u16 *source, u16 *destination, int reverseBytes) {
     u32 result;
 

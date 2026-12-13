@@ -1,20 +1,20 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DeclineImportMakerBackground ov012_021e5ad8_usa_point_update
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 /* NAMES END */
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
 
 extern SceneCallback gMakerCallbacks[];
-void ShowControlWithParams(void *control, s32 direction, s32 frames, s32, s32);
+void StartDisplayFade(void *control, s32 direction, s32 frames, s32, s32);
 
 /* Second button of "Import the background from <game>?": fades the screen
  * out, then MAKER_CB_PICK_OTHER_SOURCE opens scene 4 again to choose
  * another game. */
 void DeclineImportMakerBackground(MicrogameMaker *scene) {
-    ShowControlWithParams(&scene->fade, MAKER_FADE_OUT, MAKER_FADE_FRAMES, 1, 1);
+    StartDisplayFade(&scene->fade, MAKER_FADE_OUT, MAKER_FADE_FRAMES, 1, 1);
     {
         SceneCallback done = gMakerCallbacks[MAKER_CB_PICK_OTHER_SOURCE];
         done.adjust -= SCENE_CALLBACK_ADJUST;

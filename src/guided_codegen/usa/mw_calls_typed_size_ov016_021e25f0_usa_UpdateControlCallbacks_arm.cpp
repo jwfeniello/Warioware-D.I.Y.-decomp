@@ -3,14 +3,15 @@
 #define gNoCallback target_020bfc00
 #define ResetMenuSoundState target_02005f8c
 #define CancelPromptWindow target_020387d4
-#define ShowControlWithParams target_02012198
+#define gSound target_020ca010
+#define StartDisplayFade target_02012198
 /* NAMES END */
 #include "wwdiy/ship_screen.h"
 extern "C" {
 extern SceneCallback gShipCallbacks[], gNoCallback;
-extern unsigned char target_020ca010[];  /* the menu music (ResetMenuSoundState) */
+extern unsigned char gSound[];  /* the menu music (ResetMenuSoundState) */
 void ResetMenuSoundState(unsigned char *, int);
-void ShowControlWithParams(SceneFade *, int, int, int, int);
+void StartDisplayFade(SceneFade *, int, int, int, int);
 void CancelPromptWindow(ShipScreen *);
 }
 
@@ -22,7 +23,7 @@ extern "C" void CloseShippedMessage(ShipScreen *ship,
   CancelPromptWindow(ship);
   timer->step = gNoCallback;
   timer->done = gNoCallback;
-  ShowControlWithParams(&ship->fade, SCENE_FADE_OUT, SHIP_FADE_FRAMES, 1, 1);
+  StartDisplayFade(&ship->fade, SCENE_FADE_OUT, SHIP_FADE_FRAMES, 1, 1);
   SHIP_SET_CALLBACK(ship->fade.done, SHIP_CB_RETURN);
-  ResetMenuSoundState(target_020ca010, 16);
+  ResetMenuSoundState(gSound, 16);
 }

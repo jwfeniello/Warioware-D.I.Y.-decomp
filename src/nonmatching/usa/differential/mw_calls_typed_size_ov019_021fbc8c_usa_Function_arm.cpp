@@ -1,9 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define StartWidgetMotion target_0200d78c
-#define StartWidgetMotionDefault target_0200d75c
+#define PushMotionKeyframe target_0200d78c
+#define PushShownMotionKeyframe target_0200d75c
 #define SetEntryAnimation target_02011960
 #define _s32_div_f target_020b3f68
-#define UpdateAnimationTimer target_0200d814
+#define ClearMotion target_0200d814
 #define gNoCallback target_020bfc00
 #define SetControlPositionAndRefresh target_0200ef44
 #define SetControlVisibility target_0200ea20
@@ -24,10 +24,10 @@ extern "C" u32 gNoCallback[];
 extern "C" void SetControlPositionAndRefresh(void *obj, s32 x, s32 y);
 extern "C" void SetEntryAnimation(void *obj, s32 a, s32 b);
 extern "C" void SetControlVisibility(void *obj, s32 a);
-extern "C" void UpdateAnimationTimer(void *obj);
-extern "C" void StartWidgetMotion(void *obj, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
+extern "C" void ClearMotion(void *obj);
+extern "C" void PushMotionKeyframe(void *obj, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
 extern "C" void SnapWidgetToAbsolutePosition(void *obj);
-extern "C" void StartWidgetMotionDefault(void *obj, s32 a, s32 b, s32 x, s32 y, s32 f);
+extern "C" void PushShownMotionKeyframe(void *obj, s32 a, s32 b, s32 x, s32 y, s32 f);
 extern "C" s32 _s32_div_f(s32 a, s32 b);
 extern "C" s32 GetEditorRemainingSpace(void *p);
 extern "C" void SaveWidgetPositionAndReset(void *obj);
@@ -108,22 +108,22 @@ extern "C" void ov019_021fbc8c_usa_Function(u8 *p, s32 mode, s32 flag)
     SetControlVisibility(p + 0x12768, 1);
     p[0x11cac] &= ~1;
     p[0x12794] &= ~1;
-    UpdateAnimationTimer(p + 0x11ca4);
-    UpdateAnimationTimer(p + 0x1278c);
+    ClearMotion(p + 0x11ca4);
+    ClearMotion(p + 0x1278c);
     if (mode != 0) {
-        StartWidgetMotion(p + 0x11ca4, 0, -1, 0, 0, 0, 0);
-        StartWidgetMotion(p + 0x11ca4, 0x10, -1, 0, 0, 0, 1);
-        StartWidgetMotion(p + 0x11ca4, 0x1c, -1, 0, 0, 0, 1);
-        StartWidgetMotion(p + 0x1278c, 0, -1, 0, 0, 0, 0);
-        StartWidgetMotion(p + 0x1278c, 0x10, -1, 0, 0, 0, 1);
-        StartWidgetMotion(p + 0x1278c, 0x1c, -1, 0, 0, 0, 1);
+        PushMotionKeyframe(p + 0x11ca4, 0, -1, 0, 0, 0, 0);
+        PushMotionKeyframe(p + 0x11ca4, 0x10, -1, 0, 0, 0, 1);
+        PushMotionKeyframe(p + 0x11ca4, 0x1c, -1, 0, 0, 0, 1);
+        PushMotionKeyframe(p + 0x1278c, 0, -1, 0, 0, 0, 0);
+        PushMotionKeyframe(p + 0x1278c, 0x10, -1, 0, 0, 0, 1);
+        PushMotionKeyframe(p + 0x1278c, 0x1c, -1, 0, 0, 0, 1);
     } else {
-        StartWidgetMotion(p + 0x11ca4, 0, -1, 0, 0, 0, 0);
-        StartWidgetMotion(p + 0x11ca4, 1, -1, 0, 0, 0, 1);
-        StartWidgetMotion(p + 0x11ca4, 8, -1, 0, 0, 0, 1);
-        StartWidgetMotion(p + 0x1278c, 0, -1, 0, 0, 0, 0);
-        StartWidgetMotion(p + 0x1278c, 1, -1, 0, 0, 0, 1);
-        StartWidgetMotion(p + 0x1278c, 8, -1, 0, 0, 0, 1);
+        PushMotionKeyframe(p + 0x11ca4, 0, -1, 0, 0, 0, 0);
+        PushMotionKeyframe(p + 0x11ca4, 1, -1, 0, 0, 0, 1);
+        PushMotionKeyframe(p + 0x11ca4, 8, -1, 0, 0, 0, 1);
+        PushMotionKeyframe(p + 0x1278c, 0, -1, 0, 0, 0, 0);
+        PushMotionKeyframe(p + 0x1278c, 1, -1, 0, 0, 0, 1);
+        PushMotionKeyframe(p + 0x1278c, 8, -1, 0, 0, 0, 1);
     }
 
     s32 d = *(s32 *)(q + 0x860) - (*(s32 *)(q + 0x864) + *(s32 *)(q + 0x868));
@@ -147,22 +147,22 @@ extern "C" void ov019_021fbc8c_usa_Function(u8 *p, s32 mode, s32 flag)
             }
             s16 y = (s16)(*(s16 *)(e + 4) + (flag != 0 ? 0 : 0x38));
             if (i >= 0x10) {
-                StartWidgetMotionDefault(o + 0x24, 0, a, (s16)(*(s16 *)(e + 2) + 0x20), y, 4);
-                StartWidgetMotionDefault(o + 0x24, 4, b, *(s16 *)(e + 2), y, 4);
-                StartWidgetMotionDefault(o + 0x24, 0xc, a, *(s16 *)(e + 2), y, 4);
+                PushShownMotionKeyframe(o + 0x24, 0, a, (s16)(*(s16 *)(e + 2) + 0x20), y, 4);
+                PushShownMotionKeyframe(o + 0x24, 4, b, *(s16 *)(e + 2), y, 4);
+                PushShownMotionKeyframe(o + 0x24, 0xc, a, *(s16 *)(e + 2), y, 4);
             } else {
                 s32 t = _s32_div_f(*(s32 *)(q + 0x858) * *(s32 *)(q + 0x870), d);
-                StartWidgetMotionDefault(o + 0x24, 0, a, (s16)(*(s16 *)(e + 2) + 0x20), (s16)(y - t), 4);
+                PushShownMotionKeyframe(o + 0x24, 0, a, (s16)(*(s16 *)(e + 2) + 0x20), (s16)(y - t), 4);
                 t = _s32_div_f(*(s32 *)(q + 0x858) * *(s32 *)(q + 0x870), d);
-                StartWidgetMotionDefault(o + 0x24, 4, b, *(s16 *)(e + 2), (s16)(y - t), 4);
-                StartWidgetMotionDefault(o + 0x24, 0xc, a, *(s16 *)(e + 2), (s16)(*(s16 *)(e + 4) + 0x94), 4);
+                PushShownMotionKeyframe(o + 0x24, 4, b, *(s16 *)(e + 2), (s16)(y - t), 4);
+                PushShownMotionKeyframe(o + 0x24, 0xc, a, *(s16 *)(e + 2), (s16)(*(s16 *)(e + 4) + 0x94), 4);
                 t = _s32_div_f(*(s32 *)(q + 0x858) * *(s32 *)(q + 0x870), d);
                 *slot = (s16)t;
             }
         } else {
             s16 y = (s16)(i >= 0x10 ? *(s16 *)(e + 4) - 0x10 : *(s16 *)(e + 4) - 2);
-            StartWidgetMotionDefault(o + 0x24, 0, -1, *(s16 *)(e + 2), y, 4);
-            StartWidgetMotionDefault(o + 0x24, 4, -1, *(s16 *)(e + 2), y, 4);
+            PushShownMotionKeyframe(o + 0x24, 0, -1, *(s16 *)(e + 2), y, 4);
+            PushShownMotionKeyframe(o + 0x24, 4, -1, *(s16 *)(e + 2), y, 4);
             if (i < 0x10) {
                 s32 t = _s32_div_f(*(s32 *)(q + 0x858) * *(s32 *)(q + 0x870), d);
                 *slot = (s16)t;
@@ -182,23 +182,23 @@ extern "C" void ov019_021fbc8c_usa_Function(u8 *p, s32 mode, s32 flag)
         if (mode != 0) {
             s32 y = TY(target_0220c870, i);
             s16 y2 = (s16)(*(s32 *)(q + 0x870) + (y + 0x1c));
-            StartWidgetMotionDefault(o + 0x24, 0, -1, x, y, 0);
-            StartWidgetMotionDefault(o + 0x24, 4, -1, x, y, 4);
-            StartWidgetMotionDefault(o + 0x24, 0xc, -1, x, y2, 4);
+            PushShownMotionKeyframe(o + 0x24, 0, -1, x, y, 0);
+            PushShownMotionKeyframe(o + 0x24, 4, -1, x, y, 4);
+            PushShownMotionKeyframe(o + 0x24, 0xc, -1, x, y2, 4);
         } else {
             s16 y = (s16)(*(s32 *)(q + 0x870) + (TY(target_0220c870, i) + 0x46));
-            StartWidgetMotionDefault(o + 0x24, 0, -1, x, y, 4);
-            StartWidgetMotionDefault(o + 0x24, 1, -1, x, y, 4);
-            StartWidgetMotionDefault(o + 0x24, 4, -1, x, y, 4);
+            PushShownMotionKeyframe(o + 0x24, 0, -1, x, y, 4);
+            PushShownMotionKeyframe(o + 0x24, 1, -1, x, y, 4);
+            PushShownMotionKeyframe(o + 0x24, 4, -1, x, y, 4);
         }
     }
 
     if (mode != 0) {
         SaveWidgetPositionAndReset(p + 0x2f18);
         p[0x2f44] &= ~1;
-        UpdateAnimationTimer(p + 0x2f3c);
-        StartWidgetMotion(p + 0x2f3c, 0, -1, 0, 0, 0, 1);
-        StartWidgetMotion(p + 0x2f3c, 0x14, -1, 0, 0, 0, 0);
-        StartWidgetMotion(p + 0x2f3c, 0x1c, -1, 0, 0, 0, 0);
+        ClearMotion(p + 0x2f3c);
+        PushMotionKeyframe(p + 0x2f3c, 0, -1, 0, 0, 0, 1);
+        PushMotionKeyframe(p + 0x2f3c, 0x14, -1, 0, 0, 0, 0);
+        PushMotionKeyframe(p + 0x2f3c, 0x1c, -1, 0, 0, 0, 0);
     }
 }

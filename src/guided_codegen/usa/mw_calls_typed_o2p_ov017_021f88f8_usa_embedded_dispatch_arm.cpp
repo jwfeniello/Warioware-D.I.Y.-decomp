@@ -4,7 +4,7 @@
 #define gMessageBank target_021a2760
 #define ReleaseImageBuffer target_01ff8364
 #define ReleaseTileBuffer target_02008dec
-#define FreeResourceSlot target_0200c390
+#define FreeMessageBank target_0200c390
 #define FreeHeapLocked target_0200274c
 #define DestroySceneWidgetResources target_02035ad4
 #define ReleaseKeyboardSprites target_0203b2e8
@@ -17,7 +17,7 @@ extern u8 gMessageBank[];
 extern "C" void ReleaseImageBuffer(GraphicsSurface *);
 extern "C" void FreeHeapLocked(void *);
 extern "C" void ReleaseTileBuffer(GraphicsImageC *);
-extern "C" void FreeResourceSlot(u8 *, s32);
+extern "C" void FreeMessageBank(u8 *, s32);
 extern "C" void DestroySceneWidgetResources(void);
 extern "C" void ReleaseKeyboardSprites(GraphicsTextEditor *);
 
@@ -54,8 +54,8 @@ extern "C" void ReleaseObjectMenuResources(GraphicsObjectMenu *menu) {
     ReleaseImageBuffer(&menu->images25A0[0]);
     ReleaseImageBuffer(&menu->promptImage);
     ReleaseKeyboardSprites(&menu->nameEditor);
-    FreeResourceSlot(gMessageBank, 0x10);
-    FreeResourceSlot(gMessageBank, 0x11);
-    FreeResourceSlot(gMessageBank, 0xE);
-    FreeResourceSlot(gMessageBank, 0xF);
+    FreeMessageBank(gMessageBank, 0x10);
+    FreeMessageBank(gMessageBank, 0x11);
+    FreeMessageBank(gMessageBank, 0xE);
+    FreeMessageBank(gMessageBank, 0xF);
 }

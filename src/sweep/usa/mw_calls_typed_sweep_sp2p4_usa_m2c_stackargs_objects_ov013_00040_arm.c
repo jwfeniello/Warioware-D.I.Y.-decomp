@@ -3,18 +3,18 @@
 #define StartAnimationAndSetFrame_021e1d04 ov013_021e1d04_usa_m2c_stackargs_objects_sweep_sp2p4_args
 #define gNoCallback target_020bfc00
 #define SetSpriteAnimationIndex target_0200aa2c
-#define SetAnimationCallback target_0200ee5c
+#define PlayMotionWithCallback target_0200ee5c
 /* NAMES END */
 #include "wwdiy/record_home.h"
 
 extern SceneCallback gNoCallback;
 void SetSpriteAnimationIndex();
-void SetAnimationCallback();
+void PlayMotionWithCallback();
 
 /* Runs when the header sprite has slid in (HOME_HANDLER_HEADER_SHOWN):
  * sets its animation state 1 with no callback and shows the header of the
  * current page. */
 void StartAnimationAndSetFrame_021e1d04(RecordHome *home) {
-    SetAnimationCallback(&home->topSprites[HOME_TOP_HEADER], 1, gNoCallback);
+    PlayMotionWithCallback(&home->topSprites[HOME_TOP_HEADER], 1, gNoCallback);
     SetSpriteAnimationIndex(home->topSprites[HOME_TOP_HEADER].image, (short)(home->page + HOME_HEADER_ANIMATION));
 }

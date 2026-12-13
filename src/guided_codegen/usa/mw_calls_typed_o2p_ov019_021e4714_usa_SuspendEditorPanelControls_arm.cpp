@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SuspendEditorPanelControls ov019_021e4714_usa_SuspendEditorPanelControls
-#define SetAnimationActive target_0200ee2c
+#define SetMotionReverse target_0200ee2c
 #define gNoCallback target_020bfc00
 #define SetControlVisibility target_0200ea20
 #define StopSoundHandle_02005be0 target_02005be0
@@ -8,7 +8,7 @@
 #define ActivateButtonAndPlaySound target_02037bd4
 #define ReturnMessageBar target_02039864
 #define FillTilemapRange target_02008e20
-#define SetAnimationCallback target_0200ee5c
+#define PlayMotionWithCallback target_0200ee5c
 #define SetupSuspendPanelSlide target_02202e2c
 #define GetEditorToolbarOffset target_02203634
 #define gSaveManagerHigh target_021cad24
@@ -36,8 +36,8 @@ extern MemberCallbackRecord gNoCallback, target_0220b5e0[];
 int StopSoundHandle_02005be0(void *, int);
 int FillTilemapRange(void *, int);
 int SetControlVisibility(void *, int);
-int SetAnimationActive(void *, int);
-int SetAnimationCallback(void *, int, MemberCallbackRecord);
+int SetMotionReverse(void *, int);
+int PlayMotionWithCallback(void *, int, MemberCallbackRecord);
 int MoveWidgetToAbsolutePositionAlt(void *, int, int, int, int);
 int SetEntryAnimation(void *, int, int);
 int IsObjectRuleSlotUsed(void *, int, int);
@@ -101,27 +101,27 @@ extern "C" void SuspendEditorPanelControls(MicrogameEditor *editor,
     MoveWidgetToAbsolutePositionAlt(&editor->firstTabPanel, 0, 0, 8, 4);
     *(MemberCallbackRecord *)&editor->firstTabPanel.onFinish = adjustedCallback(130);
     PositionEditorPanel_02204278(editor, gNoCallback);
-    SetAnimationActive(&editor->controls2AC8[0], 0);
-    SetAnimationActive(&editor->controls2AC8[1], 0);
-    SetAnimationActive(&editor->controls2AC8[4], 0);
-    SetAnimationActive(&editor->controls2AC8[5], 0);
+    SetMotionReverse(&editor->controls2AC8[0], 0);
+    SetMotionReverse(&editor->controls2AC8[1], 0);
+    SetMotionReverse(&editor->controls2AC8[4], 0);
+    SetMotionReverse(&editor->controls2AC8[5], 0);
     if (empty == 0) {
       occupied = 1;
     } else {
       occupied = 0;
     }
-    SetAnimationActive(&editor->controls2AC8[2], occupied);
-    SetAnimationActive(&editor->controls2AC8[8], empty);
-    SetAnimationActive(&editor->controls2AC8[13], 0);
-    SetAnimationActive(&editor->controls2AC8[19], 0);
-    SetAnimationActive(&editor->controls2AC8[20], 0);
-    SetAnimationActive(&editor->controls2AC8[21], 0);
-    SetAnimationActive(&editor->controls2AC8[22], 0);
-    SetAnimationActive(&editor->controls2AC8[23], 0);
-    SetAnimationActive(&editor->controls2AC8[24], 0);
-    SetAnimationActive(&editor->controls2AC8[25], 0);
-    SetAnimationActive(&editor->panel55E8, 0);
-    SetAnimationActive(&editor->panel63B0, 0);
+    SetMotionReverse(&editor->controls2AC8[2], occupied);
+    SetMotionReverse(&editor->controls2AC8[8], empty);
+    SetMotionReverse(&editor->controls2AC8[13], 0);
+    SetMotionReverse(&editor->controls2AC8[19], 0);
+    SetMotionReverse(&editor->controls2AC8[20], 0);
+    SetMotionReverse(&editor->controls2AC8[21], 0);
+    SetMotionReverse(&editor->controls2AC8[22], 0);
+    SetMotionReverse(&editor->controls2AC8[23], 0);
+    SetMotionReverse(&editor->controls2AC8[24], 0);
+    SetMotionReverse(&editor->controls2AC8[25], 0);
+    SetMotionReverse(&editor->panel55E8, 0);
+    SetMotionReverse(&editor->panel63B0, 0);
     SetEntryAnimation(&editor->controls2AC8[2], 0, 0);
     ReturnMessageBar(editor);
     SetControlVisibility(&editor->firstTabPanel, 0);
@@ -139,17 +139,17 @@ extern "C" void SuspendEditorPanelControls(MicrogameEditor *editor,
     SetEditorInputMode1(editor);
     SetupSuspendPanelSlide(editor, &editor->rulePanel);
     MoveWidgetToAbsolutePositionAlt(&editor->objectInfoPanel, 0x100, GetEditorToolbarOffset(editor), 8, 4);
-    SetAnimationCallback(&editor->objectInfoPanel, 0, gNoCallback);
+    PlayMotionWithCallback(&editor->objectInfoPanel, 0, gNoCallback);
     PositionEditorPanel_0220421c(editor, gNoCallback);
     ReturnMessageBar(editor);
-    SetAnimationActive(&editor->controls2AC8[19], 0);
-    SetAnimationActive(&editor->controls2AC8[20], 0);
-    SetAnimationActive(&editor->controls2AC8[21], 0);
-    SetAnimationActive(&editor->controls2AC8[22], 0);
-    SetAnimationActive(&editor->controls2AC8[2], 0);
+    SetMotionReverse(&editor->controls2AC8[19], 0);
+    SetMotionReverse(&editor->controls2AC8[20], 0);
+    SetMotionReverse(&editor->controls2AC8[21], 0);
+    SetMotionReverse(&editor->controls2AC8[22], 0);
+    SetMotionReverse(&editor->controls2AC8[2], 0);
     if ((editor->state.current == EDITOR_WIN_GROUP) ||
         (editor->rule != 0)) {
-      SetAnimationActive(&editor->controls2AC8[3], 0);
+      SetMotionReverse(&editor->controls2AC8[3], 0);
     }
     break;
   case EDITOR_WIN_CONDITION:
@@ -161,13 +161,13 @@ extern "C" void SuspendEditorPanelControls(MicrogameEditor *editor,
     SetEditorBlendMode1(editor);
     SlideEditorControl_02202ecc(editor, &editor->ruleItemPanel);
     MoveWidgetToAbsolutePositionAlt(&editor->objectInfoPanel, 0x100, GetEditorToolbarOffset(editor), 8, 4);
-    SetAnimationCallback(&editor->objectInfoPanel, 0, gNoCallback);
-    SetAnimationActive(&editor->sceneControlC84, 0);
+    PlayMotionWithCallback(&editor->objectInfoPanel, 0, gNoCallback);
+    SetMotionReverse(&editor->sceneControlC84, 0);
     ReturnMessageBar(editor);
-    SetAnimationActive(&editor->controls2AC8[19], 0);
-    SetAnimationActive(&editor->controls2AC8[20], 0);
-    SetAnimationActive(&editor->controls2AC8[21], 0);
-    SetAnimationActive(&editor->controls2AC8[22], 0);
+    SetMotionReverse(&editor->controls2AC8[19], 0);
+    SetMotionReverse(&editor->controls2AC8[20], 0);
+    SetMotionReverse(&editor->controls2AC8[21], 0);
+    SetMotionReverse(&editor->controls2AC8[22], 0);
     InvalidateEditorListItems(editor);
     break;
   }

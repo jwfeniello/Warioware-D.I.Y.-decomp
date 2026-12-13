@@ -27,7 +27,7 @@
 #define IsMenuRecordValid target_021eb548
 #define UpdateDailyRecords target_021ebeec
 #define GetRankingEntry target_021eb42c
-#define ShowControlWithParams target_02012198
+#define StartDisplayFade target_02012198
 #define ResetTileRowAndPointer target_0202b428
 #define CommitSaveWithWorkerSync target_0202c25c
 #define CallInitializeScenePromptControls target_0203566c
@@ -77,7 +77,7 @@ s32 IsMenuRecordValid(void *, ShopRankEntry *);
 s32 UpdateDailyRecords(void *);
 ShopRankEntry *GetRankingEntry(void *, s32, s32, s32);
 u32 SeekControlAnimationToEnd(void *);
-void ShowControlWithParams(void *, s32, s32, s32, u8);
+void StartDisplayFade(void *, s32, s32, s32, u8);
 void ResetTileRowAndPointer(void *, s32);
 void CommitSaveWithWorkerSync(void *);
 void StartTutorialFile(void *, s32);
@@ -139,7 +139,7 @@ void StartShopScene(ShopScene *scene) {
     CallInitializeScenePromptControls(scene);
     SetUpShopScene(scene);
     fadeArg = 1;
-    ShowControlWithParams(&scene->fade, 1, 0x10, 1, fadeArg);
+    StartDisplayFade(&scene->fade, 1, 0x10, 1, fadeArg);
     scene->fade.done = gNoCallback;
     ranked = 0;
     switch (gShopEntryMode) {
