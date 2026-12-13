@@ -1,5 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ConfigureMenuMusicTrack ov002_021eca48_usa_ConfigureMenuMusicTrack
+#define PlayPreviewNote ov002_021eca48_usa_ConfigureMenuMusicTrack
+#define gShopVolumeByIndex target_021ed43c
+#define gShopPanByIndex target_021ed434
 #define NNS_SndArcPlayerStartSeqArcEx target_0208e9f8
 #define NNS_SndPlayerSetVolume target_0208c368
 #define SndPlayerSetTrackPan target_0208c3d0
@@ -9,37 +11,43 @@
 #define GetTempoScaledValue target_02034698
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/shop.h"
+#include "wwdiy/music.h"
+
 extern "C" {
-extern u8 target_021ed43c[];
-extern signed char target_021ed434[];
+/* data_ov002_021ed43c {0, 32, 64, 96, 127}: volume by index;
+ * data_ov002_021ed434 {-64, -32, 0, 32, 64}: pan by index. */
+extern u8 gShopVolumeByIndex[];
+extern signed char gShopPanByIndex[];
 void NNS_SndArcPlayerStartSeqArcEx(u8 *, int, int, int, int, int), NNS_SndPlayerSetVolume(u8 *, int),
     SndPlayerSetTrackPan(u8 *, int, int), NNS_SndPlayerSetTempoRatio(u8 *, int),
     NNS_SndPlayerSetTrackPitch(u8 *, int, int);
 int ShiftLeft6(int, int), GetTempoScaledValue(int, int);
 }
-struct Player {
-  u8 state[8];
-};
-struct Scene {
-  u8 pad[0x2ea3c];
-  Player handles[5];
-};
 
-extern "C" void ConfigureMenuMusicTrack(
-    u8 *scene, u8 *settings, u8 *sequence, int player, int track, int base) {
+#define ALL_TRACKS 0xFFFF                /* track mask of the sound calls */
+
+/* Plays note `note` of melodic track `track` of `pattern` (MusicPattern,
+ * read as bytes) on sound player `player` with handle musicSounds[track]:
+ * sequence archive instrument / 8, sequence note + 25 * (instrument % 8)
+ * (25 note slots per instrument), the track's volume and pan from the
+ * tables, and the song's tempo (song byte 1; 120 bpm for -1) as tempo
+ * ratio and pitch. */
+extern "C" void PlayPreviewNote(ShopScene *scene, u8 *song, u8 *pattern, int player, int track, int note) {
   int vol;
   int pan;
-  int index = (sequence + track)[266];
-  u8 *handle = scene + 0x2ea3c + track * 8;
-  NNS_SndArcPlayerStartSeqArcEx(handle, player, -1, -1, index / 8, base + 25 * (index % 8));
-  vol = (sequence + track)[256];
-  pan = (sequence + track)[261];
-  NNS_SndPlayerSetVolume(handle, target_021ed43c[vol]);
-  SndPlayerSetTrackPan(handle, 65535, target_021ed434[pan]);
-  int speed = settings[1];
-  int tempo = speed == -1 ? 120 : 60 + 10 * speed;
-  int pitch = ShiftLeft6(tempo, 0);
-  int scale = GetTempoScaledValue(tempo, 0);
-  NNS_SndPlayerSetTempoRatio((u8 *)&((Scene *)scene)->handles[track], scale);
-  NNS_SndPlayerSetTrackPitch((u8 *)&((Scene *)scene)->handles[track], 65535, pitch);
+  int index = (pattern + track)[MUSIC_PATTERN_INSTRUMENT_OFFSET];
+  u8 *handle = scene->musicSounds[track];
+  NNS_SndArcPlayerStartSeqArcEx(handle, player, -1, -1, index / MUSIC_INSTRUMENT_GROUP,
+                                note + MUSIC_NOTE_SLOTS * (index % MUSIC_INSTRUMENT_GROUP));
+  vol = (pattern + track)[MUSIC_PATTERN_VOLUME_OFFSET];
+  pan = (pattern + track)[MUSIC_PATTERN_PAN_OFFSET];
+  NNS_SndPlayerSetVolume(handle, gShopVolumeByIndex[vol]);
+  SndPlayerSetTrackPan(handle, ALL_TRACKS, gShopPanByIndex[pan]);
+  int tempo = song[1];
+  int bpm = tempo == -1 ? 120 : 60 + 10 * tempo;
+  int pitch = ShiftLeft6(bpm, 0);
+  int scale = GetTempoScaledValue(bpm, 0);
+  NNS_SndPlayerSetTempoRatio(scene->musicSounds[track], scale);
+  NNS_SndPlayerSetTrackPitch(scene->musicSounds[track], ALL_TRACKS, pitch);
 }

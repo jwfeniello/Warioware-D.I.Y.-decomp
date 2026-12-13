@@ -1,64 +1,42 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ConstructSceneTextWidget main_02045d24_usa_ast
+#define ConstructMask main_02045d24_usa_ast
 #define ConstructWidget_0200dc94 target_0200dc94
 #define SetControlVisibility target_0200ea20
 #define ClearTextRowBuffer target_0204645c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
+#include "wwdiy/menu_ui.h"
 typedef unsigned short u16;
-typedef unsigned char u8;
 typedef signed char s8;
-typedef s32 M2C_UNK;
 
-struct Data_SetControlVisibility_arg0 {
-    u8 padding_0[32];
-    u8 field_20;
-    u8 field_21;
-};
-struct Data_ConstructSceneTextWidget_arg0 {
-    u32 field_0;
-    u8 padding_4[28];
-    u8 field_20;
-    u8 padding_21[167];
-    u8 field_c8;
-    u8 field_c9;
-    u8 field_ca;
-    u8 field_cb;
-    u16 field_cc;
-    u16 field_ce;
-    u16 field_d0;
-    u8 padding_d2[2];
-    u32 field_d4;
-};
-struct Data_ClearTextRowBuffer_arg0 {
-    u8 padding_0[203];
-    u8 field_cb;
-};
-M2C_UNK ** ConstructWidget_0200dc94(void);
-extern M2C_UNK target_020c2244;
-void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
-void ClearTextRowBuffer(struct Data_ClearTextRowBuffer_arg0 *);
+void ConstructWidget_0200dc94(MenuMask *);
+/* CMask's vtable. */
+extern int target_020c2244;
+void SetControlVisibility(MenuMask *, int);
+void ClearTextRowBuffer(MenuMask *);
 
-void *ConstructSceneTextWidget(struct Data_ConstructSceneTextWidget_arg0 *arg0)
+/* Constructs a mask (CMask) on the CDisplayObject base: no shape, idle,
+ * radius 1, scale 4, on main screen window 0 and drawn; hidden and
+ * locked, its rows cleared. */
+void *ConstructMask(MenuMask *mask)
 {
-  u16 temp_ip;
-  ConstructWidget_0200dc94();
-  arg0->field_0 = (u32) (&target_020c2244);
-  arg0->field_c9 = 0;
-  arg0->field_ca = 4;
-  arg0->field_cb = 0;
-  arg0->field_cc = 1;
-  temp_ip = (arg0->field_c8 = arg0->field_c8 | 4);
-  arg0->field_c8 = (s8) ((temp_ip & (~1)) | 1);
-  arg0->field_c8 = arg0->field_c8 | 2;
-  arg0->field_d4 = 0;
-  arg0->field_ce = 0;
-  arg0->field_d0 = 4;
-  SetControlVisibility((struct Data_SetControlVisibility_arg0 *) arg0, 0);
-  arg0->field_20 |= 0x80;
-  ClearTextRowBuffer((struct Data_ClearTextRowBuffer_arg0 *) arg0);
-  return arg0;
+  u16 bits;
+  ConstructWidget_0200dc94(mask);
+  mask->vtable = &target_020c2244;
+  mask->mode = MASK_IDLE;
+  mask->shape = MASK_SHAPE_NONE;
+  mask->buffer = 0;
+  mask->radius = 1;
+  /* enabled, mainScreen and window0 set as byte operations in this
+   * order (MaskBits). */
+  bits = (mask->bits = mask->bits | 4);
+  mask->bits = (s8) ((bits & (~1)) | 1);
+  mask->bits = mask->bits | 2;
+  mask->rowTarget = 0;
+  mask->duration = 0;
+  mask->scale = 4;
+  SetControlVisibility(mask, 0);
+  mask->flags |= SCENE_CONTROL_LOCKED;
+  ClearTextRowBuffer(mask);
+  return mask;
 }
-

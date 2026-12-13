@@ -4,7 +4,7 @@
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define SizePromptToText target_020388fc
-#define ConfigurePromptActions_02038290 target_02038290
+#define ShowPromptChoice2 target_02038290
 #define ClosePromptAndRestoreState target_021eca38
 #define SetControlVisibility target_0200ea20
 #define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
@@ -21,7 +21,7 @@ extern MemberCallbackRecord gNoCallback; /* the empty callback */
 extern u8 gMessageBank[];
 int GetMessageString(u8 *, int);
 void SizePromptToText(GraphicsEditor *, GraphicsImageC *, int, int, int, int, int, int),
-    ConfigurePromptActions_02038290(GraphicsEditor *, int, MemberCallbackRecord, MemberCallbackRecord,
+    ShowPromptChoice2(GraphicsEditor *, int, MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord);
 void ClosePromptAndRestoreState(GraphicsEditor *), SetControlVisibility(GraphicsWidget *, int);
@@ -45,7 +45,7 @@ extern "C" void ConfigureSelectionPrompt_021eae30(GraphicsEditor *editor,
   refresh.encodedThisAdjustment -= 112;
   initGrid = target_02202600[45];
   initGrid.encodedThisAdjustment -= 112;
-  ConfigurePromptActions_02038290(editor, 0, initGrid, refresh, gNoCallback, gNoCallback,
+  ShowPromptChoice2(editor, 0, initGrid, refresh, gNoCallback, gNoCallback,
                   gNoCallback);
   ClosePromptAndRestoreState(editor);
   for (int i = 0; i < 2; i++)

@@ -4,29 +4,36 @@
 #define gMessageBank target_021a2760
 #define SetMenuPanelControlsVisibility target_021e751c
 #define SetMenuActionButtons target_021e9c2c
-#define RefreshMenuEntryAndChildren target_021ea6d4
-#define SetMenuMessageTextExpanded target_02043ae4
+#define FinishListAnimations target_021ea6d4
+#define SetMessageWindowText target_02043ae4
 #define IsTutorialScriptDone target_02034e88
 #define GetMessageString target_0200c3cc
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
+#include "wwdiy/shop.h"
 
 extern "C" {
 extern MemberCallbackRecord gNoCallback;
-extern u8 target_021cc990[], gMessageBank[];
-extern int target_021a2c7c;
-void SetMenuPanelControlsVisibility(u8 *),
-    SetMenuActionButtons(u8 *, int, int, MemberCallbackRecord),
-    RefreshMenuEntryAndChildren(u8 *, u8 *), SetMenuMessageTextExpanded(u8 *, int);
+extern u8 gTutorialScript[], gMessageBank[];
+extern int gShopShelfPage;
+void SetMenuPanelControlsVisibility(ShopScene *),
+    SetMenuActionButtons(ShopScene *, int, int, MemberCallbackRecord),
+    FinishListAnimations(ShopScene *, SceneList *), SetMessageWindowText(u8 *, int);
 int IsTutorialScriptDone(u8 *), GetMessageString(u8 *, int);
 }
 
-extern "C" void SetSceneTransitionMode(u8 *scene, int next) {
+/* Sets up view 6, the second board of booth 3 (ShopFrame.NSCR on the
+ * board background; SelectMenuCategoryAndRefresh, InitRecordMenuScene):
+ * action buttons set 6, the action list refreshed, "New information!"
+ * (SHOP_MSG_NEW_INFO) in the message window once the tutorial script is
+ * done, and gShopShelfPage set to `next` (the callers pass gShopShelfPage
+ * or 0). What the board shows is not known yet. */
+extern "C" void SetSceneTransitionMode(ShopScene *scene, int next) {
   SetMenuPanelControlsVisibility(scene);
   SetMenuActionButtons(scene, 1, 6, gNoCallback);
-  RefreshMenuEntryAndChildren(scene, scene + 0x1062c);
-  if (IsTutorialScriptDone(target_021cc990))
-    SetMenuMessageTextExpanded(scene + 0x23e8, GetMessageString(gMessageBank, 0x50005));
-  target_021a2c7c = next;
+  FinishListAnimations(scene, &scene->actionList);
+  if (IsTutorialScriptDone(gTutorialScript))
+    SetMessageWindowText(scene->base.messageWindow, GetMessageString(gMessageBank, SHOP_MSG_NEW_INFO));
+  gShopShelfPage = next;
 }

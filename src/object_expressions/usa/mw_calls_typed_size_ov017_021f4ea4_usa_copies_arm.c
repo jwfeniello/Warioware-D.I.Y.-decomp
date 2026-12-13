@@ -8,7 +8,7 @@
 #define gGraphicsEditFrame target_021a2c88
 #define PlaySoundEffect target_02005ba4
 #define FreeEditorBuffers target_020167d0
-#define HideEditorPanelWithMotion target_02039864
+#define ReturnMessageBar target_02039864
 #define UpdateUndoButton target_021f3434
 /* NAMES END */
 typedef int s32;
@@ -23,7 +23,7 @@ void StopSoundHandle_02005be0(GraphicsSound *, s32);
 void SetSpriteAnimationIndex(void *, s16);
 void SetEntryAnimation(GraphicsWidget *, s32, s32);
 void FreeEditorBuffers(GraphicsCanvas *);
-void HideEditorPanelWithMotion(GraphicsEditor *);
+void ReturnMessageBar(GraphicsEditor *);
 void UpdateUndoButton(GraphicsEditor *);
 
 #define TOOL_ERASER 9 /* tool 9, probably the eraser */
@@ -42,7 +42,7 @@ s32 FinishGraphicsToolStep_021f4ea4(GraphicsEditor *editor) {
         UpdateUndoButton(editor);
         editor->buttons[BUTTON_UNDO].active = 1;
         if (editor->toolGroup.selected == TOOL_ERASER) {
-            HideEditorPanelWithMotion(editor);
+            ReturnMessageBar(editor);
         }
         SetEntryAnimation(&editor->buttons[12], 0, 0);
         SetEntryAnimation(&editor->buttons[13], 0, 0);

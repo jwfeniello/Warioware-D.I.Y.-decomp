@@ -1,24 +1,39 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetupPrompt_021e6ef0 ov004_021e6ef0_usa_SetupPrompt
+#define AskEraseJob ov004_021e6ef0_usa_SetupPrompt
 #define gNoCallback target_020bfc00
+#define gMessageBank target_021a2760
+#define GetMessageString target_0200c3cc
 #define ActivateButtonAndPlaySound target_02037bd4
 #define SizePromptToText target_020388fc
-#define GetMessageString target_0200c3cc
-#define gMessageBank target_021a2760
-#define ConfigurePromptActions_02038290 target_02038290
+#define ShowPromptChoice2 target_02038290
 /* NAMES END */
-#include "src/guided_codegen/usa/prompt_positions.h"
+typedef unsigned char u8;
+#include "wwdiy/company.h"
 extern "C" {
-extern MemberCallbackRecord target_021eb480[];
+extern SceneCallback gNoCallback;
+extern SceneCallback gCompanyCallbacks[];
+extern u8 gMessageBank[];
+int GetMessageString(u8 *, int);
+void ActivateButtonAndPlaySound(CompanyScene *, CompanySprite *, int, int, int);
+void SizePromptToText(CompanyScene *, CompanyTilemap *frame, int message, int firstTile, int unknown,
+                      int openSound, int closeSound, int buttonRise);
+/* Opens a choice window with the callbacks of its buttons (the second
+ * argument is 0 in every call here). */
+void ShowPromptChoice2(CompanyScene *, int kind, SceneCallback first, SceneCallback,
+                                     SceneCallback, SceneCallback, SceneCallback);
 }
-extern "C" void SetupPrompt_021e6ef0(u8 *editor, u8 *control) {
-  ActivateButtonAndPlaySound(editor, control, 0, 1, 0);
-  SizePromptToText(editor, editor + 0x30d8,
-                  GetMessageString(gMessageBank, 0x8001f), 576, 1, 11, 12,
-                  20);
-  MemberCallbackRecord pos0;
-  pos0 = target_021eb480[61];
-  pos0.encodedThisAdjustment -= 112;
-  ConfigurePromptActions_02038290(editor, 0, pos0, gNoCallback, gNoCallback,
-                  gNoCallback, gNoCallback);
+
+/* The jobs room's erase button (jobSprites[6]): asks "Delete this job
+ * data?"; the first button erases it (COMPANY_CALLBACK_ERASE_JOB:
+ * ClearSelectedMenuSlot). */
+extern "C" void AskEraseJob(CompanyScene *s, CompanySprite *button) {
+  ActivateButtonAndPlaySound(s, button, 0, 1, 0);
+  SizePromptToText(s, &s->windowTilemap2,
+                   GetMessageString(gMessageBank, COMPANY_MESSAGE(COMPANY_MSG_ERASE_JOB)),
+                   COMPANY_PROMPT_ARGS);
+  SceneCallback erase;
+  erase = gCompanyCallbacks[COMPANY_CALLBACK_ERASE_JOB];
+  erase.adjust -= SCENE_CALLBACK_ADJUST;
+  ShowPromptChoice2(s, 0, erase, gNoCallback, gNoCallback,
+                                  gNoCallback, gNoCallback);
 }

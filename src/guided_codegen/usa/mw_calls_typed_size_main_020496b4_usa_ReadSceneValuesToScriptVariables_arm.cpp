@@ -3,6 +3,7 @@
 #define DynamicCast target_020b6384
 #define ResolveScriptVariableOperandU8 target_0204c6d4
 #define GetScriptVariableSlot target_02048db8
+#define gTutorialScript target_021cc990
 /* NAMES END */
 #include "src/guided_codegen/usa/script_command.h"
 extern "C" {
@@ -20,7 +21,7 @@ extern "C" int ReadSceneValuesToScriptVariables(u8 *script) {
         u8 slot = 0;
         ResolveScriptVariableOperandU8(script, &slot, command + 4 + i * 8);
         if (slot < 8) {
-          ScriptValue *out = GetScriptVariableSlot(target_021cc990, slot);
+          ScriptValue *out = GetScriptVariableSlot(gTutorialScript, slot);
           if (out) {
             out->kind = 0;
             switch (i) {
@@ -51,7 +52,7 @@ extern "C" int ReadSceneValuesToScriptVariables(u8 *script) {
         u8 slot = 0;
         ResolveScriptVariableOperandU8(script, &slot, command + 4 + i * 8);
         if (slot < 8) {
-          ScriptValue *out = GetScriptVariableSlot(target_021cc990, slot);
+          ScriptValue *out = GetScriptVariableSlot(gTutorialScript, slot);
           if (out) {
             out->kind = 0;
             switch (i) {

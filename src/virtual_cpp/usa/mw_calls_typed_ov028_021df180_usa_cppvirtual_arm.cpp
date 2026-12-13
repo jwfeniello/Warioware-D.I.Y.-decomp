@@ -1,17 +1,16 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ReleaseSceneBuffers ov028_021df180_usa_cppvirtual
+#define ReleaseComicPlayerResources ov028_021df180_usa_cppvirtual
 #define FreeHeapLocked target_0200274c
 #define ReleaseImageBuffer target_01ff8364
 #define FreeDynamicBuffer target_020079c0
 #define ReleaseTileBuffer target_02008dec
 #define DestroySceneWidgetResources target_02035ad4
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/comic_player.h"
 
-typedef unsigned char undefined;
-typedef unsigned int undefined4;
-struct DispatchSlot9 {
+/* The scene control's virtual functions; slot 9 releases its children. */
+struct SceneControlMethods {
     virtual void method_0();
     virtual void method_1();
     virtual void method_2();
@@ -29,31 +28,33 @@ extern "C" void FreeDynamicBuffer(...);
 extern "C" void ReleaseTileBuffer(...);
 extern "C" void DestroySceneWidgetResources(...);
 
-extern "C" void ReleaseSceneBuffers(undefined *arg0)
+/* Frees what the display setup loads: the scene base's sprites, the
+ * canvas, its frame, the palette file, the control's children, the two
+ * sprite files and the two font files. */
+extern "C" void ReleaseComicPlayerResources(ComicPlayer *scene)
 
 {
-  DestroySceneWidgetResources(arg0);
-  ReleaseImageBuffer(arg0 + 0x24d8);
-  ReleaseTileBuffer(arg0 + 0x2500);
-  FreeDynamicBuffer(arg0 + 0x2514);
-  ((DispatchSlot9 *)((arg0 + 0x38)))->method_9();
-  if (*(int *)(arg0 + 0x24c8) != 0) {
-    FreeHeapLocked(*(int *)(arg0 + 0x24c8));
-    *(undefined4 *)(arg0 + 0x24c8) = 0;
+  DestroySceneWidgetResources(scene);
+  ReleaseImageBuffer(&scene->canvas);
+  ReleaseTileBuffer(scene->frameTilemap);
+  FreeDynamicBuffer(&scene->palette);
+  ((SceneControlMethods *)&scene->base.control)->method_9();
+  if (scene->sprites.files[0] != 0) {
+    FreeHeapLocked(scene->sprites.files[0]);
+    scene->sprites.files[0] = 0;
   }
-  if (*(int *)(arg0 + 0x24cc) != 0) {
-    FreeHeapLocked(*(int *)(arg0 + 0x24cc));
-    *(undefined4 *)(arg0 + 0x24cc) = 0;
+  if (scene->sprites.files[1] != 0) {
+    FreeHeapLocked(scene->sprites.files[1]);
+    scene->sprites.files[1] = 0;
   }
-  if (*(int *)(arg0 + 0x3254) != 0) {
-    FreeHeapLocked(*(int *)(arg0 + 0x3254));
-    *(undefined4 *)(arg0 + 0x3254) = 0;
+  if (scene->font16File != 0) {
+    FreeHeapLocked(scene->font16File);
+    scene->font16File = 0;
   }
-  if (*(int *)(arg0 + 0x3248) == 0) {
+  if (scene->font24File == 0) {
     return;
   }
-  FreeHeapLocked(*(int *)(arg0 + 0x3248));
-  *(undefined4 *)(arg0 + 0x3248) = 0;
+  FreeHeapLocked(scene->font24File);
+  scene->font24File = 0;
   return;
 }
-

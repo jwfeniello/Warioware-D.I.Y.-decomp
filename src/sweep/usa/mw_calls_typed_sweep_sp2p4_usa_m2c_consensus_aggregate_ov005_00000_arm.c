@@ -6,15 +6,15 @@
 #define DestructWidget_02012898 target_02012898
 #define DestroyArray target_020b6020
 #define DestructWidgetList_02011b80 target_02011b80
-#define DestructImageBufferC target_02008c44
+#define DestructTilemap target_02008c44
 #define DestroySoundHandle target_02005b70
 #define DestroyMemberAt20 target_0200cd04
 #define DestructImageBuffer target_01ff81fc
 #define DestructWidget_0203a420 target_0203a420
-#define DestructWidget_0203d6e4 target_0203d6e4
+#define DestructShelfMedia target_0203d6e4
 #define OperatorDelete_02002878 target_02002878
-#define DestructTextKeyboardScene target_0203d70c
-#define DestructResourceWidgetBase target_0204094c
+#define DestructShelf target_0203d70c
+#define DestructCase target_0204094c
 #define FreeTextStringBuffer target_0200c05c
 #define DestructSceneBase target_0203553c
 #define ConstructTransferChannelA target_021defa8
@@ -33,8 +33,8 @@ typedef s32 M2C_UNK;
 
 typedef struct { u32 word[2]; } Copy2;
 M2C_UNK ** DestructWidgetList_02011b80(M2C_UNK **);
-M2C_UNK ** DestructTextKeyboardScene(M2C_UNK **);
-M2C_UNK ** DestructResourceWidgetBase(M2C_UNK **);
+M2C_UNK ** DestructShelf(M2C_UNK **);
+M2C_UNK ** DestructCase(M2C_UNK **);
 extern M2C_UNK gNoCallback;
 extern M2C_UNK target_02206464;
 extern M2C_UNK target_02206e84;
@@ -44,9 +44,9 @@ s32 DestroySoundHandle(void *);
 s32 DestroyMemberAt20(void *);
 s32 DestructWidget_02012898(void *);
 s32 DestructWidget_0203a420(void *);
-s32 DestructWidget_0203d6e4(void *);
+s32 DestructShelfMedia(void *);
 void * DestructImageBuffer(void *);
-void * DestructImageBufferC(void *);
+void * DestructTilemap(void *);
 void * FreeTextStringBuffer(void *);
 void * DestructSceneBase(void *, void *);
 void * ConstructTransferChannelA(void *);
@@ -89,17 +89,17 @@ void * DestructTransferScene(void *arg0) {
     DestructImageBuffer(arg0 + 0x28C28);
     DestructImageBuffer(arg0 + 0x28BD8);
     DestructImageBuffer(arg0 + 0x28B88);
-    DestructImageBufferC(arg0 + 0x28B74);
-    DestructImageBufferC(arg0 + 0x28B60);
-    DestructImageBufferC(arg0 + 0x28B4C);
-    DestructImageBufferC(arg0 + 0x28B38);
-    DestructImageBufferC(arg0 + 0x28B24);
-    DestructImageBufferC(arg0 + 0x28B10);
-    DestructImageBufferC(arg0 + 0x28AFC);
-    DestructImageBufferC(arg0 + 0x28AE8);
-    DestructImageBufferC(arg0 + 0x28AD4);
-    DestroyArray(arg0 + 0x288CC, 0x1A, 0x14, DestructImageBufferC);
-    DestroyArray(arg0 + 0x2887C, 4, 0x14, DestructImageBufferC);
+    DestructTilemap(arg0 + 0x28B74);
+    DestructTilemap(arg0 + 0x28B60);
+    DestructTilemap(arg0 + 0x28B4C);
+    DestructTilemap(arg0 + 0x28B38);
+    DestructTilemap(arg0 + 0x28B24);
+    DestructTilemap(arg0 + 0x28B10);
+    DestructTilemap(arg0 + 0x28AFC);
+    DestructTilemap(arg0 + 0x28AE8);
+    DestructTilemap(arg0 + 0x28AD4);
+    DestroyArray(arg0 + 0x288CC, 0x1A, 0x14, DestructTilemap);
+    DestroyArray(arg0 + 0x2887C, 4, 0x14, DestructTilemap);
     DestroySoundHandle(arg0 + 0x28860);
     DestroyMemberAt20(arg0 + 0x287C4);
     DestroySoundHandle(arg0 + 0x28798);
@@ -119,12 +119,12 @@ void * DestructTransferScene(void *arg0) {
     DestructWidget_02012898(arg0 + 0x263C8);
     DestructWidget_02012898(arg0 + 0x26258);
     DestroyArray(arg0 + 0x22E98, 0x24, 0x170, DestructWidget_02012898);
-    DestructResourceWidgetBase(arg0 + 0x22BDC);
+    DestructCase(arg0 + 0x22BDC);
     temp_r0 = M2C_FIELD(arg0, void ***, 0x22BD8);
     if (temp_r0 != NULL) {
         M2C_FIELD(*temp_r0, M2C_UNK (**)(), 4)(temp_r0);
     }
-    DestructTextKeyboardScene(arg0 + 0x191F4);
+    DestructShelf(arg0 + 0x191F4);
     DestructWidget_02012898(arg0 + 0x19084);
     DestroyArray(arg0 + 0x18C34, 3, 0x170, DestructWidget_02012898);
     DestroyArray(arg0 + 0x187E4, 3, 0x170, DestructWidget_02012898);
@@ -138,7 +138,7 @@ void * DestructTransferScene(void *arg0) {
     DestructWidgetList_02011b80(arg0 + 0x174B4);
     DestroyArray(arg0 + 0x16934, 8, 0x170, DestructWidget_02012898);
     DestroyArray(arg0 + 0x15DB4, 8, 0x170, DestructWidget_02012898);
-    DestroyArray(arg0 + 0x15214, 8, 0x174, DestructWidget_0203d6e4);
+    DestroyArray(arg0 + 0x15214, 8, 0x174, DestructShelfMedia);
     DestroyArray(arg0 + 0x14694, 8, 0x170, DestructWidget_02012898);
     DestructWidgetList_02011b80(arg0 + 0x145BC);
     DestructWidgetList_02011b80(arg0 + 0x144E4);
@@ -147,7 +147,7 @@ void * DestructTransferScene(void *arg0) {
     DestroyArray(arg0 + 0x11BCC, 0x18, 0x170, DestructWidget_02012898);
     DestructWidgetList_02011b80(arg0 + 0x11AF4);
     DestroyArray(arg0 + 0x11254, 6, 0x170, DestructWidget_02012898);
-    DestroyArray(arg0 + 0x1099C, 6, 0x174, DestructWidget_0203d6e4);
+    DestroyArray(arg0 + 0x1099C, 6, 0x174, DestructShelfMedia);
     DestroyArray(arg0 + 0x1054C, 3, 0x170, DestructWidget_02012898);
     DestructWidgetList_02011b80(arg0 + 0x10474);
     DestroyArray(arg0 + 0x10194, 2, 0x170, DestructWidget_02012898);
@@ -203,17 +203,17 @@ void * DeletingDestructTransferScene(void *arg0) {
     DestructImageBuffer(arg0 + 0x28C28);
     DestructImageBuffer(arg0 + 0x28BD8);
     DestructImageBuffer(arg0 + 0x28B88);
-    DestructImageBufferC(arg0 + 0x28B74);
-    DestructImageBufferC(arg0 + 0x28B60);
-    DestructImageBufferC(arg0 + 0x28B4C);
-    DestructImageBufferC(arg0 + 0x28B38);
-    DestructImageBufferC(arg0 + 0x28B24);
-    DestructImageBufferC(arg0 + 0x28B10);
-    DestructImageBufferC(arg0 + 0x28AFC);
-    DestructImageBufferC(arg0 + 0x28AE8);
-    DestructImageBufferC(arg0 + 0x28AD4);
-    DestroyArray(arg0 + 0x288CC, 0x1A, 0x14, DestructImageBufferC);
-    DestroyArray(arg0 + 0x2887C, 4, 0x14, DestructImageBufferC);
+    DestructTilemap(arg0 + 0x28B74);
+    DestructTilemap(arg0 + 0x28B60);
+    DestructTilemap(arg0 + 0x28B4C);
+    DestructTilemap(arg0 + 0x28B38);
+    DestructTilemap(arg0 + 0x28B24);
+    DestructTilemap(arg0 + 0x28B10);
+    DestructTilemap(arg0 + 0x28AFC);
+    DestructTilemap(arg0 + 0x28AE8);
+    DestructTilemap(arg0 + 0x28AD4);
+    DestroyArray(arg0 + 0x288CC, 0x1A, 0x14, DestructTilemap);
+    DestroyArray(arg0 + 0x2887C, 4, 0x14, DestructTilemap);
     DestroySoundHandle(arg0 + 0x28860);
     DestroyMemberAt20(arg0 + 0x287C4);
     DestroySoundHandle(arg0 + 0x28798);
@@ -233,12 +233,12 @@ void * DeletingDestructTransferScene(void *arg0) {
     DestructWidget_02012898(arg0 + 0x263C8);
     DestructWidget_02012898(arg0 + 0x26258);
     DestroyArray(arg0 + 0x22E98, 0x24, 0x170, DestructWidget_02012898);
-    DestructResourceWidgetBase(arg0 + 0x22BDC);
+    DestructCase(arg0 + 0x22BDC);
     temp_r0 = M2C_FIELD(arg0, void ***, 0x22BD8);
     if (temp_r0 != NULL) {
         M2C_FIELD(*temp_r0, M2C_UNK (**)(), 4)(temp_r0);
     }
-    DestructTextKeyboardScene(arg0 + 0x191F4);
+    DestructShelf(arg0 + 0x191F4);
     DestructWidget_02012898(arg0 + 0x19084);
     DestroyArray(arg0 + 0x18C34, 3, 0x170, DestructWidget_02012898);
     DestroyArray(arg0 + 0x187E4, 3, 0x170, DestructWidget_02012898);
@@ -252,7 +252,7 @@ void * DeletingDestructTransferScene(void *arg0) {
     DestructWidgetList_02011b80(arg0 + 0x174B4);
     DestroyArray(arg0 + 0x16934, 8, 0x170, DestructWidget_02012898);
     DestroyArray(arg0 + 0x15DB4, 8, 0x170, DestructWidget_02012898);
-    DestroyArray(arg0 + 0x15214, 8, 0x174, DestructWidget_0203d6e4);
+    DestroyArray(arg0 + 0x15214, 8, 0x174, DestructShelfMedia);
     DestroyArray(arg0 + 0x14694, 8, 0x170, DestructWidget_02012898);
     DestructWidgetList_02011b80(arg0 + 0x145BC);
     DestructWidgetList_02011b80(arg0 + 0x144E4);
@@ -261,7 +261,7 @@ void * DeletingDestructTransferScene(void *arg0) {
     DestroyArray(arg0 + 0x11BCC, 0x18, 0x170, DestructWidget_02012898);
     DestructWidgetList_02011b80(arg0 + 0x11AF4);
     DestroyArray(arg0 + 0x11254, 6, 0x170, DestructWidget_02012898);
-    DestroyArray(arg0 + 0x1099C, 6, 0x174, DestructWidget_0203d6e4);
+    DestroyArray(arg0 + 0x1099C, 6, 0x174, DestructShelfMedia);
     DestroyArray(arg0 + 0x1054C, 3, 0x170, DestructWidget_02012898);
     DestructWidgetList_02011b80(arg0 + 0x10474);
     DestroyArray(arg0 + 0x10194, 2, 0x170, DestructWidget_02012898);

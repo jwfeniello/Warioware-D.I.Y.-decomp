@@ -1,13 +1,14 @@
 ﻿/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadTransferSelectionPreview ov005_02202018_usa_LoadTransferSelectionPreview_v0
+#define gSaveWorkBuffer target_021a5d24
 #define GetTransferRecordData target_021f5bb4
 #define gNoCallback target_020bfc00
 #define SetControlVisibility target_0200ea20
 #define DispatchByModeType target_02041238
-#define StartWidgetFadeOutAnimation target_02042694
+#define SlideCaseIn target_02042694
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
-typedef unsigned char u8;extern "C"{extern u8* target_021a2bb8;extern u8 target_021a5d24[];extern MemberCallbackRecord gNoCallback;u8* GetTransferRecordData(u8*,int);void SetControlVisibility(u8*,int),DispatchByModeType(u8*,int,u8*,int,int),StartWidgetFadeOutAnimation(u8*);}
+typedef unsigned char u8;extern "C"{extern u8* target_021a2bb8;extern u8 gSaveWorkBuffer[];extern MemberCallbackRecord gNoCallback;u8* GetTransferRecordData(u8*,int);void SetControlVisibility(u8*,int),DispatchByModeType(u8*,int,u8*,int,int),SlideCaseIn(u8*);}
 
 extern "C" void LoadTransferSelectionPreview(u8 *s) {
     u8 *alternate; int kind; int flag; int mode; u8 *third; int empty; u8 *selected; int index; u8 *first, *second;
@@ -22,16 +23,16 @@ extern "C" void LoadTransferSelectionPreview(u8 *s) {
         first = GetTransferRecordData(s, *(int *)(s + 0x28e34));
     } else if (type == 4) {
         first = GetTransferRecordData(s, *(int *)(s + 0x28e34));
-        alternate = target_021a5d24;
+        alternate = gSaveWorkBuffer;
     } else if (type == 1 || type == 2) {
         index = *(int *)(s + 0x28e34);
         first = target_021a2bb8 + index * 256;
         second = (target_021a2bb8 + 512) + index * 256;
         third = (target_021a2bb8 + 1024) + index * 256;
         if (!kind && s[0x28e38])
-            alternate = target_021a5d24;
+            alternate = gSaveWorkBuffer;
     } else if (*(int *)(s + 0x28e34) < 0) {
-        third = second = first = target_021a5d24;
+        third = second = first = gSaveWorkBuffer;
         empty = 1;
     } else {
         index = *(int *)(s + 0x28e34);
@@ -50,6 +51,6 @@ extern "C" void LoadTransferSelectionPreview(u8 *s) {
     *(u8 **)(s + 0x2554) = kind ? 0 : selected;
     if (alternate)
         *(u8 **)(s + 0x2554) = alternate;
-    StartWidgetFadeOutAnimation(s + 0x22bdc);
+    SlideCaseIn(s + 0x22bdc);
 }
 

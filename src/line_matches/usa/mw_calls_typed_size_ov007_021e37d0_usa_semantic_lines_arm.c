@@ -1,68 +1,69 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RefreshRecordPlaybackOrder ov007_021e37d0_usa_semantic_lines
-#define UpdateSceneControls_021e3714 target_021e3714
-#define OpenSelectedRecordSlot target_021e2be8
+#define PlayNextRecord ov007_021e37d0_usa_semantic_lines
+#define StopRecordPlayback target_021e3714
+#define LoadPlaylistRecord target_021e2be8
 #define InitTempoTiming target_020346e8
 #define DrawRecordCardLabels target_021e30b0
 #define BuildRecordPlayOrder target_021e3be4
 #define ScrollSelectedRecordIntoView target_021e3f40
-#define ComputePlaybackTempoStep target_021e40bc
+#define SetRecordBeatSpeed target_021e40bc
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 
 typedef unsigned int uint;
 typedef unsigned char byte;
-typedef int bool;
-typedef unsigned char undefined;
-typedef unsigned int undefined4;
-extern s32 OpenSelectedRecordSlot();
+#include "wwdiy/record_player.h"
+extern s32 LoadPlaylistRecord();
 extern void InitTempoTiming();
 extern void DrawRecordCardLabels();
-extern void UpdateSceneControls_021e3714();
+extern void StopRecordPlayback();
 extern void BuildRecordPlayOrder();
 extern void ScrollSelectedRecordIntoView();
-extern void ComputePlaybackTempoStep();
+extern void SetRecordBeatSpeed();
 
-void RefreshRecordPlaybackOrder(undefined *arg0)
-
+/* Goes to the next record, after a gap of RECORD_GAP_TIME (none when the
+ * record repeats). After the last record playback stops when repeat is off,
+ * and the order is built again (reshuffled) from the first record. Loads
+ * the record and fills the card; stops playback if it cannot be loaded. */
+void PlayNextRecord(RecordPlayer *player)
 {
-  int iVar1;
-  
-  *(undefined4 *)(arg0 + 0x11f30) = 0xb4000;
-  if (!(2 == *(int *)(arg0 + 0x11f38))) {
-    *(int *)(arg0 + 0x11c40) = *(int *)(arg0 + 0x11c40) + 1;
+  int loaded;
+
+  player->gapTime = RECORD_GAP_TIME;
+  if (!(RECORD_REPEAT_ONE == player->repeatMode)) {
+    player->current = player->current + 1;
   }
   else {
-    *(undefined4 *)(arg0 + 0x11f30) = 0;
+    player->gapTime = 0;
   }
-  if (*(int *)(arg0 + 0x11c40) >= *(int *)(arg0 + 0x11384)) {
-    if (0 == *(int *)(arg0 + 0x11f38)) {
-      UpdateSceneControls_021e3714(arg0);
-      *(undefined4 *)(arg0 + 0x11f30) = 0;
+  if (player->current >= player->playlistCount) {
+    if (RECORD_REPEAT_OFF == player->repeatMode) {
+      StopRecordPlayback(player);
+      player->gapTime = 0;
     }
-    *(undefined4 *)(arg0 + 0x11c40) = 0;
-    BuildRecordPlayOrder(arg0,arg0[0x11f3c]);
+    player->current = 0;
+    BuildRecordPlayOrder(player, player->shuffle);
   }
-  iVar1 = OpenSelectedRecordSlot(arg0,*(int *)(arg0 + *(int *)(arg0 + 0x11c40) * 4 + 0x11c44));
-  if (!(0 == iVar1)) {
-    DrawRecordCardLabels(arg0);
-    *(uint *)(arg0 + 0x11f18) = (uint)*(byte *)(*(int *)(arg0 + 0x11fb0) + 0x100);
-    if (0xffffffff == *(byte *)(*(int *)(arg0 + 0x11fb0) + 0x101)) {
-      iVar1 = 0x78;
+  loaded = LoadPlaylistRecord(player, player->order[player->current]);
+  if (!(0 == loaded)) {
+    DrawRecordCardLabels(player);
+    player->timing.option = (uint)(byte)player->record->song.option;
+    /* Never true: the tempo is read unsigned. */
+    if (0xffffffff == (byte)player->record->song.tempo) {
+      loaded = RECORD_DEFAULT_BPM;
     }
     else {
-      iVar1 = (uint)*(byte *)(*(int *)(arg0 + 0x11fb0) + 0x101) * 10 + 0x3c;
+      loaded = (uint)(byte)player->record->song.tempo * 10 + 0x3c;
     }
-    *(int *)(arg0 + 0x11f1c) = iVar1;
-    ComputePlaybackTempoStep(arg0);
+    player->timing.bpm = loaded;
+    SetRecordBeatSpeed(player);
   }
   else {
-    UpdateSceneControls_021e3714(arg0);
+    StopRecordPlayback(player);
   }
-  InitTempoTiming(arg0 + 0x11f14,0);
-  ScrollSelectedRecordIntoView(arg0);
+  InitTempoTiming(&player->timing, 0);
+  ScrollSelectedRecordIntoView(player);
   return;
 }
-

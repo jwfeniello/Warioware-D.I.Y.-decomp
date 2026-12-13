@@ -1,18 +1,18 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define OpenRecordTileMenu ov002_021e907c_usa_OpenRecordTileMenu
+#define OpenStageMenu ov002_021e907c_usa_OpenRecordTileMenu
 #define SetControlVisibility target_0200ea20
 #define SeekControlAnimationToEnd target_0200e360
 #define SetEntryAnimation target_02011960
+#define IsStageItemRowObtained target_021e9774
 #define GetItemStatus target_0202a48c
 #define SetMenuPanelControlsVisibility target_021e751c
 #define SetMenuSecondaryActionButtons target_021e9fe4
-#define RefreshMenuEntryAndChildren target_021ea6d4
-#define IsMenuUnlockFlagSet target_021e9774
+#define FinishListAnimations target_021ea6d4
 #define GetSaveRecordTableEntry target_0202a41c
-#define UpdateSelectedEntryActions target_021e9494
+#define SelectStage target_021e9494
 #define IsTutorialScriptDone target_02034e88
 #define GetMessageString target_0200c3cc
-#define SetMenuMessageTextExpanded target_02043ae4
+#define SetMessageWindowText target_02043ae4
 #define RestartControlAnimation target_0200f274
 #define gNoCallback target_020bfc00
 #define gSaveManager target_021a2d24
@@ -22,142 +22,153 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef int s32;
-
-struct Pair8 {
-    u32 a;
-    u32 b;
-};
+#include "src/guided_codegen/usa/member_callback.h"
+#include "wwdiy/shop.h"
+#include "wwdiy/save.h"
 
 extern "C" {
-void SetMenuPanelControlsVisibility(u8 *self);
-void SetMenuSecondaryActionButtons(u8 *self, int a, int b, Pair8 p);
-void RefreshMenuEntryAndChildren(u8 *self, u8 *p);
-void SetControlVisibility(u8 *p, int v);
-int IsMenuUnlockFlagSet(u8 *self, int idx);
-void SetEntryAnimation(u8 *p, int v, int w);
-int GetSaveRecordTableEntry(u8 *save, int a, int idx);
-void UpdateSelectedEntryActions(u8 *self, int arg);
-void SeekControlAnimationToEnd(u8 *p);
-int IsTutorialScriptDone(u8 *p);
-void *GetMessageString(u8 *p, u32 id);
-void SetMenuMessageTextExpanded(u8 *p, void *r);
-int GetItemStatus(u8 *save, int a, int idx);
-void RestartControlAnimation(u8 *p, int v);
+void SetMenuPanelControlsVisibility(ShopScene *);
+void SetMenuSecondaryActionButtons(ShopScene *, int, int, MemberCallbackRecord);
+void FinishListAnimations(ShopScene *, SceneList *);
+void SetControlVisibility(void *, int);
+int IsStageItemRowObtained(ShopScene *, int);
+void SetEntryAnimation(MenuSprite *, int, int);
+int GetSaveRecordTableEntry(SaveRecord *, int, int);
+void SelectStage(ShopScene *, int);
+void SeekControlAnimationToEnd(MenuSprite *);
+int IsTutorialScriptDone(u8 *);
+void *GetMessageString(u8 *, u32);
+void SetMessageWindowText(u8 *, void *);
+int GetItemStatus(SaveRecord *, int, int);
+void RestartControlAnimation(SceneList *, int);
 
-extern Pair8 gNoCallback;
-struct SaveData {
-    u8 pad0[0x2a82];
-    u8 tiles[22];
-    u8 pad2a98[0x2ab6 - 0x2a98];
-    u16 x2ab6;
-    u8 pad2ab8[4];
-    u16 x2abc;
-};
-extern SaveData gSaveManager;
-extern u8 target_021cc990[];
+extern MemberCallbackRecord gNoCallback;
+extern SaveRecord gSaveManager;
+extern u8 gTutorialScript[];
 extern u8 gMessageBank[];
-extern u8 target_021ef7c0[];
+extern u8 gShopSteps[];
 }
 
-struct Vec { s32 v[2]; };
-struct Bits { u8 lo : 3; u8 f : 1; u8 hi : 4; };
-#define SAVE (*save)
-#define CFG target_021ef7c0
-#define B(off) (*(u8 *)(self + (off)))
-#define W(off) (*(s32 *)(self + (off)))
-struct Tile { u8 d[0x170]; };
-#define TILE(i) ((u8 *)&((Tile *)(self + 0xb044))[i])
-#define TILEFLAG(i) ((u8 *)&((Tile *)(self + 0xd5a4))[i])
-#define STATE W(0x2dc4c)
+/* Entry 0 of gShopSteps is not a callback but two score thresholds:
+ * {15, 30}. */
+#define STAGE_18_SCORE (*(s32 *)(gShopSteps + 0))  /* 15 */
+#define STAGE_6_SCORE (*(s32 *)(gShopSteps + 4))   /* 30 */
 
-extern "C" void OpenRecordTileMenu(u8 *self, int arg)
+/* stageAvailable[i] (0x2DC54) as a byte address: the member form
+ * compiles differently. */
+#define AVAILABLE(i) (((u8 *)self + (i))[0x2dc54])
+
+struct CallbackWords { s32 v[2]; };
+/* flags2 bit 3 (SHOP_FLAG2_LAST_STAGES), and bit 3 (visible) of a
+ * sprite's flags, as a bit field. */
+struct Bit3 { u8 lo : 3; u8 f : 1; u8 hi : 4; };
+
+/* Opens the stage menu of the game booth (view 7): secondary action buttons
+ * set 7, the stage list shown, and each stage tile set from the save:
+ * stages 0-8 and 18-21 by SaveRecord.menuEntryState (the state is the
+ * animation, probably 0 locked, 1 new, 2 open; a state-2 stage whose IsStageItemRowObtained is 0 shows
+ * 1), with the mark shown for state 1. Stages 9-13 (D.I.Y. 1-5 Shuffle) are
+ * available when the player has a game in the matching row of 18 slots,
+ * and 14-17 (D.I.Y. Mix) when any of them is. The marks of hidden tiles
+ * 18-21 are hidden. Then it selects stage `stage`, shows "Wanna play some
+ * games? Select a stage!" (0x50034) once the tutorial script is done, and
+ * looks for a stage to unlock (announcedStage): 5 ("Diamond Software:
+ * Shuffle") when every built-in game is obtained (status 1 or 2), 6
+ * ("Diamond Software: Ultra Hard!") when stage 5's best score reaches 30,
+ * 18 ("Mix All: Shuffle", with 19-21) when stages 18-21 do not exist yet
+ * and stage 6's best score reaches 15.
+ * With one, the scene control runs HighlightSelectedMenuMode (step 27)
+ * after 16 frames and is locked meanwhile. */
+extern "C" void OpenStageMenu(ShopScene *self, int stage)
 {
     int i;
-    SaveData *save = &gSaveManager;
+    SaveRecord *save = &gSaveManager;
 
     u8 any;
 
     SetMenuPanelControlsVisibility(self);
     SetMenuSecondaryActionButtons(self, 1, 7, gNoCallback);
-    RefreshMenuEntryAndChildren(self, self + 0x1062c);
-    SetControlVisibility(self + 0xaf6c, 1);
+    FinishListAnimations(self, &self->actionList);
+    SetControlVisibility(&self->stageList, 1);
     any = 0;
 
-    for (i = 0; i < 22; i++) {
-        u8 v = SAVE.tiles[i];
+    for (i = 0; i < SHOP_STAGES; i++) {
+        u8 state = save->menuEntryState[i];
         int forced;
-        (self + i)[0x2dc54] = v >= 1;
-        forced = v == 2;
+        AVAILABLE(i) = state >= 1;
+        forced = state == 2;
         if (forced)
-            forced = IsMenuUnlockFlagSet(self, i) == 0;
-        SetEntryAnimation(TILE(i), forced ? 1 : v, 0);
-        SetControlVisibility(TILEFLAG(i), v == 1);
+            forced = IsStageItemRowObtained(self, i) == 0;
+        SetEntryAnimation(&self->stageTiles[i], forced ? 1 : state, 0);
+        SetControlVisibility(&self->stageMarks[i], state == 1);
     }
 
-    for (i = 9; i <= 13; i++) {
-        u8 *p = self + i + 0x2dc54;
+    for (i = SHOP_STAGE_ROWS_FIRST; i <= SHOP_STAGE_ROWS_LAST; i++) {
+        /* &AVAILABLE(i): (u8 *)self + i + 0x2dc54 compiles differently. */
+        u8 *available = &AVAILABLE(i);
         int j;
-        (self + i)[0x2dc54] = 0;
+        AVAILABLE(i) = 0;
 
-        for (j = 0; j < 18; j++) {
-            if (GetSaveRecordTableEntry((u8 *)&SAVE, 0, j + (i - 9) * 18) != 0) {
-                *p = 1;
+        for (j = 0; j < SAVE_ITEM_ROW; j++) {
+            if (GetSaveRecordTableEntry(save, SAVE_KIND_GAME, j + (i - SHOP_STAGE_ROWS_FIRST) * SAVE_ITEM_ROW) != 0) {
+                *available = 1;
                 any = 1;
                 break;
             }
         }
-        SetEntryAnimation(TILE(i), *p ? 2 : 1, 0);
-        SetControlVisibility(TILEFLAG(i), 0);
+        SetEntryAnimation(&self->stageTiles[i], *available ? 2 : 1, 0);
+        SetControlVisibility(&self->stageMarks[i], 0);
     }
 
-    for (i = 14; i <= 17; i++) {
-        (self + i)[0x2dc54] = any;
-        SetEntryAnimation(TILE(i), any ? 2 : 1, 0);
-        SetControlVisibility(TILEFLAG(i), 0);
+    for (i = SHOP_STAGE_ROWS_LAST + 1; i <= SHOP_STAGE_SPECIAL_LAST; i++) {
+        AVAILABLE(i) = any;
+        SetEntryAnimation(&self->stageTiles[i], any ? 2 : 1, 0);
+        SetControlVisibility(&self->stageMarks[i], 0);
     }
 
-    for (i = 18; i <= 21; i++) {
-        if (((Bits *)(self + i * 0x170 + 0xb064))->f == 0)
-            SetControlVisibility(TILEFLAG(i), 0);
+    for (i = SHOP_STAGE_LAST_FIRST; i <= SHOP_STAGES - 1; i++) {
+        if (((Bit3 *)&self->stageTiles[i].flags)->f == 0)
+            SetControlVisibility(&self->stageMarks[i], 0);
     }
 
-    UpdateSelectedEntryActions(self, arg);
-    SeekControlAnimationToEnd(self + 0xcfe4);
-    SeekControlAnimationToEnd(self + 0x10c2c);
-    SeekControlAnimationToEnd(self + 0x10d9c);
-    SeekControlAnimationToEnd(self + 0x10f0c);
+    SelectStage(self, stage);
+    SeekControlAnimationToEnd(&self->stageTiles[SHOP_STAGE_CURSOR]);
+    SeekControlAnimationToEnd(&self->secondaryActionButtons[1]);
+    SeekControlAnimationToEnd(&self->secondaryActionButtons[2]);
+    SeekControlAnimationToEnd(&self->secondaryActionButtons[3]);
 
-    if (IsTutorialScriptDone(target_021cc990)) {
-        void *r = GetMessageString(gMessageBank, 0x50034);
-        SetMenuMessageTextExpanded(self + 0x23e8, r);
+    if (IsTutorialScriptDone(gTutorialScript)) {
+        void *text = GetMessageString(gMessageBank, SHOP_MSG_SELECT_STAGE);
+        SetMessageWindowText(self->base.messageWindow, text);
     }
 
-    STATE = 0;
-    if (SAVE.tiles[5] == 0) {
-        int ok = 1;
-        for (i = 0; i < 90; i++) {
-            if (GetItemStatus((u8 *)&SAVE, 0, i) == 0 || GetItemStatus((u8 *)&SAVE, 0, i) == 3) {
-                ok = 0;
+    self->announcedStage = 0;
+    if (save->menuEntryState[5] == 0) {
+        int all = 1;
+        for (i = 0; i < SAVE_ITEMS; i++) {
+            if (GetItemStatus(save, SAVE_KIND_GAME, i) == ITEM_NONE || GetItemStatus(save, SAVE_KIND_GAME, i) == ITEM_DONE) {
+                all = 0;
                 break;
             }
         }
-        if (ok)
-            STATE = 5;
-    } else if (SAVE.tiles[6] == 0) {
-        if (SAVE.x2ab6 >= *(s32 *)(CFG + 4))
-            STATE = 6;
-    } else if (((Bits *)(self + 0x2dc53))->f == 0 && ((Bits *)(self + 0x2dc53))->f == 0) {
-
-        if (SAVE.x2abc >= *(s32 *)(CFG + 0))
-            STATE = 0x12;
+        if (all)
+            self->announcedStage = 5;
+    } else if (save->menuEntryState[6] == 0) {
+        if (save->menuEntryScores[5][0] >= STAGE_6_SCORE)
+            self->announcedStage = 6;
+    } else if (((Bit3 *)&self->flags2)->f == 0 && ((Bit3 *)&self->flags2)->f == 0) {
+        /* The test is made twice in the retail code. */
+        if (save->menuEntryScores[6][0] >= STAGE_18_SCORE)
+            self->announcedStage = SHOP_STAGE_LAST_FIRST;
     }
 
-    if (STATE != 0) {
-        RestartControlAnimation(self + 0x38, 0x10);
-        Vec t;
-        t.v[0] = *(s32 *)(CFG + 0xd8);
-        t.v[1] = *(s32 *)(CFG + 0xdc) - 0x70;
-        *(Vec *)(self + 0xec) = t;
-        B(0x58) |= 0x80;
+    if (self->announcedStage != 0) {
+        RestartControlAnimation(&self->base.control, 0x10);
+        /* gShopSteps[SHOP_STEP_HIGHLIGHT_MODE] with the stored adjustment. */
+        CallbackWords callback;
+        callback.v[0] = *(s32 *)(gShopSteps + SHOP_STEP_HIGHLIGHT_MODE * 8);
+        callback.v[1] = *(s32 *)(gShopSteps + SHOP_STEP_HIGHLIGHT_MODE * 8 + 4) - SCENE_CALLBACK_ADJUST;
+        *(CallbackWords *)&self->base.control.done = callback;
+        self->base.control.flags |= SCENE_CONTROL_LOCKED;
     }
 }

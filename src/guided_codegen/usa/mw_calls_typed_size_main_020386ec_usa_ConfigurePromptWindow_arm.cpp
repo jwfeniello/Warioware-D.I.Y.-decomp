@@ -1,32 +1,44 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ConfigurePromptWindow_020386ec main_020386ec_usa_ConfigurePromptWindow
+#define ShowPromptPlain main_020386ec_usa_ConfigurePromptWindow
 #define gNoCallback target_020bfc00
 #define G2_GetBG1CharPtr target_02091228
 #define DrawPromptWindowText target_02037ebc
-#define gFont target_021a0a38
 #define SetControlVisibility target_0200ea20
-#define gSceneSteps target_020c1478
 #define PlaySoundEffect target_02005ba4
+#define gFont target_021a0a38
+#define gSceneSteps target_020c1478
 /* NAMES END */
-#include "src/guided_codegen/usa/prompt_setup.h"
+#include "wwdiy/menu_ui.h"
+typedef unsigned char u8;
+extern "C" {
+extern SceneCallback gNoCallback;
+u8 *G2_GetBG1CharPtr();
+// (top, width, height, message, characters, font, background): draws a
+// message into BG1 characters.
+void DrawPromptWindowText(int, int, int, int, u8 *, u8 *, int);
+void SetControlVisibility(void *, int), PlaySoundEffect(void *, int);
+}
 
+// Opens the window without buttons (SCENE_STEP_OPEN_PLAIN) with `control`
+// as promptControl and no onOpen; otherwise the same as
+// ConfigurePromptWindow_02038514.
 extern "C" void
-ConfigurePromptWindow_020386ec(u8 *scene, u8 *control,
-                                        MemberCallbackRecord onClose) {
-  *(u8 **)(scene + 0x150) = control;
-  *(MemberCallbackRecord *)(scene + 0x158) = onClose;
-  *(MemberCallbackRecord *)(scene + 0x178) = gNoCallback;
-  *(MemberCallbackRecord *)(scene + 0x180) = gNoCallback;
-  u8 *tiles = G2_GetBG1CharPtr() + 32 * (*(unsigned short *)(scene + 0x148));
-  int message = *(int *)(scene + 0x144);
+ShowPromptPlain(SceneBase *scene, void *control,
+                               SceneCallback onClose) {
+  scene->promptControl = control;
+  scene->onClose = onClose;
+  scene->onOpen = gNoCallback;
+  scene->confirmFirst = gNoCallback;
+  u8 *characters = G2_GetBG1CharPtr() + CANVAS_TILE_BYTES_4BPP * scene->textFirstTile;
+  int message = scene->promptMessage;
   if (message)
-    DrawPromptWindowText(*(u8 **)(scene + 0x14c), *(unsigned short *)(scene + 0x13c),
-                    *(unsigned short *)(scene + 0x13e), message, tiles,
-                    gFont, *(int *)(scene + 0x190));
-  SetControlVisibility(scene + 0x19c, 1);
-  *(int *)(scene + 0x1a8) = 0;
-  MemberCallbackRecord opening = gSceneSteps[29];
-  opening.encodedThisAdjustment -= 112;
-  *(MemberCallbackRecord *)(scene + 0x1f8) = opening;
-  PlaySoundEffect(scene + 0x120, *(short *)(scene + 0x194));
+    DrawPromptWindowText(scene->textTop, scene->textWidth,
+                         scene->textHeight, message, characters,
+                         gFont, scene->textBackground);
+  SetControlVisibility(&scene->promptList, 1);
+  scene->promptList.timer = 0;
+  SceneCallback opening = gSceneSteps[SCENE_STEP_OPEN_PLAIN];
+  opening.adjust -= SCENE_CALLBACK_ADJUST;
+  scene->promptList.step = opening;
+  PlaySoundEffect(scene->sounds[0], scene->openSound);
 }

@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define PickRandomSceneVariant_021e9da8 ov012_021e9da8_usa_m2c_stackargs_sweep_sp2p4_natural
+#define PickMakerSavingMessage ov012_021e9da8_usa_m2c_stackargs_sweep_sp2p4_natural
 #define gRandom target_01ffe200
 #define NextMicrogameRandomValue target_01ff8024
 /* NAMES END */
@@ -17,10 +17,16 @@ extern M2C_UNK target_021a2cd4;
 extern u64 target_020b4174_pair();
 s32 NextMicrogameRandomValue(void *);
 
-s32 PickRandomSceneVariant_021e9da8(void) {
-    if ((u32) M2C_FIELD(&target_021a2cd4, u32 *, 0x18) <= 0x1A5E0U) {
+/* data_021a2cd4: a main-binary block; its word at +0x18 counts frames
+ * (compared with 30 minutes here). */
+#define PLAY_TIME_FRAMES 0x18
+#define THIRTY_MINUTES (30 * 60 * 60)  /* 0x1A5E0 frames */
+
+/* Returns 0 until the frame count passes 30 minutes, then 5, 6 or 7 at
+ * random (the remainder of the division helper, read from r1). */
+s32 PickMakerSavingMessage(void) {
+    if ((u32) M2C_FIELD(&target_021a2cd4, u32 *, PLAY_TIME_FRAMES) <= (u32) THIRTY_MINUTES) {
         return 0;
     }
     return SECOND_REG(target_020b4174_pair(NextMicrogameRandomValue(&gRandom), 3)) + 5;
 }
-

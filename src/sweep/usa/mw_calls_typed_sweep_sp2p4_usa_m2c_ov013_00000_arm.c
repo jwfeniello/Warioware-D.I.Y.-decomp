@@ -6,101 +6,114 @@
 #define ConstructMenuControlBaseB target_0200feb4
 #define DestructWidget_02012898 target_02012898
 #define InitSoundHandle target_02005b54
-#define ConstructSceneControlBase target_02008c18
+#define ConstructTilemap target_02008c18
 #define ConstructImageBuffer target_01ff81c4
 #define ConstructResourceHandle target_0200138c
 #define DestroySoundHandle target_02005b70
-#define DestructImageBufferC target_02008c44
+#define DestructTilemap target_02008c44
 #define InitCallbackWidget target_02011bc0
 #define ConstructListControl target_02011f90
 #define ConstructTempoTiming target_020346c0
 #define ConstructSceneBase target_02035084
 #define ConstructPromptSprite target_02039e10
-#define ConstructSceneMenuControls target_0203a888
-#define ConstructSceneTextWidget target_02045d24
-#define InitPromptSprite target_02046ad8
+#define ConstructKeyboard target_0203a888
+#define ConstructMask target_02045d24
+#define ConstructEventProc target_02046ad8
 #define ConstructDerivedObject target_02011b58
 #define DestructWidget_020129c0 target_020129c0
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/record_home.h"
 
- ConstructImageBuffer();
- ConstructResourceHandle();
- InitSoundHandle();
- DestroySoundHandle();
- ConstructSceneControlBase();
- DestructImageBufferC();
- ConstructMenuControlBaseB();
- ConstructWidgetList_02011758();
- InitCallbackWidget();
- ConstructListControl();
- DestructWidget_02012898();
- ConstructTempoTiming();
- ConstructSceneBase();
- ConstructPromptSprite();
- ConstructSceneMenuControls();
- ConstructSceneTextWidget();
- InitPromptSprite();
- ConstructArrayElements();
-M2C_UNK ConstructDerivedObject();
-M2C_UNK DestructWidget_020129c0();
-extern M2C_UNK target_021e358c;
-extern M2C_UNK target_021e3878;
-extern M2C_UNK target_021e38d8;
-extern M2C_UNK target_021e3948;
+/* Old-style declarations returning int, as the matched source had them
+ * (implicit int): declared void, the calls are scheduled differently. */
+int ConstructImageBuffer();
+int ConstructResourceHandle();
+int InitSoundHandle();
+int DestroySoundHandle();
+int ConstructTilemap();
+int DestructTilemap();
+int ConstructMenuControlBaseB();
+int ConstructWidgetList_02011758();
+int InitCallbackWidget();
+int ConstructListControl();
+int DestructWidget_02012898();
+int ConstructTempoTiming();
+int ConstructSceneBase();
+int ConstructPromptSprite();
+int ConstructKeyboard();
+int ConstructMask();
+int ConstructEventProc();
+int ConstructArrayElements();
+int ConstructDerivedObject();
+int DestructWidget_020129c0();
+/* The vtables of the scene, its virtual base and its control, and the
+ * table of vtables (VTT) passed to the SceneBase constructor. */
+extern int target_021e358c;
+extern int target_021e3878;
+extern int target_021e38d8;
+extern int target_021e3948;
 
-void * ConstructMusicArrangeScene(void *arg0) {
-    ConstructResourceHandle(arg0 + 0x1864C);
-    ConstructSceneBase(arg0, &target_021e358c);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021e3878;
-    M2C_FIELD(arg0, M2C_UNK **, 0x1864C) = &target_021e3948;
-    M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021e38d8;
-    ConstructImageBuffer(arg0 + 0x24D8);
-    ConstructSceneControlBase(arg0 + 0x2500);
-    ConstructSceneControlBase(arg0 + 0x2514);
-    ConstructArrayElements(arg0 + 0x2528, 2, 0x14, ConstructSceneControlBase, DestructImageBufferC);
-    ConstructArrayElements(arg0 + 0x2550, 4, 8, InitSoundHandle, DestroySoundHandle);
-    InitSoundHandle(arg0 + 0x2570);
-    InitSoundHandle(arg0 + 0x2578);
-    InitSoundHandle(arg0 + 0x2580);
-    InitCallbackWidget(arg0 + 0x2588);
-    ConstructArrayElements(arg0 + 0x2670, 2, 0x174, ConstructDerivedObject, DestructWidget_020129c0);
-    ConstructMenuControlBaseB(arg0 + 0x2958);
-    ConstructArrayElements(arg0 + 0x2A30, 4, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructMenuControlBaseB(arg0 + 0x2FF0);
-    ConstructArrayElements(arg0 + 0x30C8, 0x1B, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructMenuControlBaseB(arg0 + 0x5798);
-    ConstructArrayElements(arg0 + 0x5870, 2, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructMenuControlBaseB(arg0 + 0x5B50);
-    ConstructArrayElements(arg0 + 0x5C28, 1, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructMenuControlBaseB(arg0 + 0x5D98);
-    ConstructArrayElements(arg0 + 0x5E70, 2, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructMenuControlBaseB(arg0 + 0x6150);
-    ConstructArrayElements(arg0 + 0x6228, 1, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructMenuControlBaseB(arg0 + 0x6398);
-    ConstructArrayElements(arg0 + 0x6470, 8, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructMenuControlBaseB(arg0 + 0x6FF0);
-    ConstructArrayElements(arg0 + 0x70C8, 6, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructMenuControlBaseB(arg0 + 0x7968);
-    ConstructArrayElements(arg0 + 0x7A40, 0x34, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructPromptSprite(arg0 + 0xC500);
-    ConstructListControl(arg0 + 0xC690);
-    ConstructWidgetList_02011758(arg0 + 0xC76C);
-    ConstructSceneTextWidget(arg0 + 0xC8DC);
-    InitPromptSprite(arg0 + 0xCCCC);
-    ConstructSceneMenuControls(arg0 + 0xCFD8);
-    ConstructTempoTiming(arg0 + 0x1862C);
-    M2C_FIELD(arg0, s32 *, 0x24C8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24CC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24D0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24D4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18624) = 0;
-    M2C_FIELD(arg0, s8 *, 0x18628) = 0;
-    return arg0;
+/* The scene's constructor (class CRTHome): the virtual base first, then
+ * the scene base, the vtables, and the members in layout order; clears
+ * the sprite files, the page and the playing flag. */
+void *ConstructMusicArrangeScene(RecordHome *home) {
+    ConstructResourceHandle(&home->virtualBase);
+    ConstructSceneBase(home, &target_021e358c);
+    home->base.vtable = &target_021e3878;
+    home->virtualBase = &target_021e3948;
+    home->base.control.vtable = &target_021e38d8;
+    ConstructImageBuffer(&home->windowImage);
+    ConstructTilemap(home->windowFrame);
+    ConstructTilemap(home->windowFrameAlt);
+    ConstructArrayElements(home->pageBackgrounds, RECORD_HOME_PAGES, sizeof(home->pageBackgrounds[0]),
+                           ConstructTilemap, DestructTilemap);
+    ConstructArrayElements(home->trackSounds, MUSIC_MELODIC_TRACKS, sizeof(MusicSound),
+                           InitSoundHandle, DestroySoundHandle);
+    InitSoundHandle(&home->rhythmSound);
+    InitSoundHandle(&home->effectSound);
+    InitSoundHandle(&home->sound2580);
+    InitCallbackWidget(&home->pageTabGroup);
+    ConstructArrayElements(home->pageTabs, RECORD_HOME_PAGES, sizeof(RecordHomeTab),
+                           ConstructDerivedObject, DestructWidget_020129c0);
+    ConstructMenuControlBaseB(&home->menuList);
+    ConstructArrayElements(home->menuButtons, RECORD_HOME_MENU_BUTTONS, sizeof(RecordHomeSprite),
+                           ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructMenuControlBaseB(&home->barList);
+    ConstructArrayElements(home->bars, RECORD_HOME_BARS, sizeof(RecordHomeSprite),
+                           ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructMenuControlBaseB(&home->titleList);
+    ConstructArrayElements(home->titleSprites, 2, sizeof(RecordHomeSprite),
+                           ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructMenuControlBaseB(&home->makeList);
+    ConstructArrayElements(&home->makeButton, 1, sizeof(RecordHomeSprite),
+                           ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructMenuControlBaseB(&home->editList);
+    ConstructArrayElements(home->editButtons, 2, sizeof(RecordHomeSprite),
+                           ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructMenuControlBaseB(&home->nameList);
+    ConstructArrayElements(&home->nameButton, 1, sizeof(RecordHomeSprite),
+                           ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructMenuControlBaseB(&home->topList);
+    ConstructArrayElements(home->topSprites, RECORD_HOME_TOP_SPRITES, sizeof(RecordHomeSprite),
+                           ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructMenuControlBaseB(&home->timeList);
+    ConstructArrayElements(home->timeDigits, RECORD_HOME_TIME_DIGITS, sizeof(RecordHomeSprite),
+                           ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructMenuControlBaseB(&home->patternList);
+    ConstructArrayElements(home->patternSprites, RECORD_HOME_PATTERN_SPRITES, sizeof(RecordHomeSprite),
+                           ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructPromptSprite(&home->savingWindow);
+    ConstructListControl(&home->fade);
+    ConstructWidgetList_02011758(&home->scriptSprite);
+    ConstructMask(&home->scriptText);
+    ConstructEventProc(&home->script);
+    ConstructKeyboard(&home->keyboard);
+    ConstructTempoTiming(&home->timing);
+    home->sprites.files[0] = 0;
+    home->sprites.files[1] = 0;
+    home->sprites.palette = 0;
+    home->sprites.characters = 0;
+    home->page = RECORD_HOME_PAGE_SONG;
+    home->playing = 0;
+    return home;
 }
-

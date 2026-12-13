@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ResetSceneControls_021e0828 ov013_021e0828_usa_ResetSceneControls
+#define PauseRecordPlayback ov013_021e0828_usa_ResetSceneControls
 #define SetSpriteAnimationIndex target_0200aa2c
 #define gSaveManagerHigh target_021cad24
 #define UpdateAnimationTimer target_0200d814
@@ -7,30 +7,33 @@
 #define ActivateButtonAndPlaySound target_02037bd4
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
+#include "wwdiy/record_home.h"
 extern "C" {
 extern u8 target_0219f010[];
-extern u8 gSaveManagerHigh[];
-extern u8 target_021e3440[];
+extern SaveManagerHigh gSaveManagerHigh;
+extern SceneCallback gRecordHomeHandlers[];
 void SetSpriteAnimationIndex(u8 *, int);
 void UpdateAnimationTimer(u8 *);
 }
-extern "C" void HideBgLayers_021e1984(u8 *);
+extern "C" void HideBgLayers_021e1984(RecordHome *);
 
-extern "C" void ResetSceneControls_021e0828(u8 *editor, u8 *control) {
-  ActivateButtonAndPlaySound(editor, control, 1, 1, 0);
+/* The play button while the song plays (pause): its next press plays
+ * again (HOME_HANDLER_PLAY_35); clears the busy flag, stops the song where
+ * it is and shows the stopped playhead. */
+extern "C" void PauseRecordPlayback(RecordHome *home, RecordHomeSprite *button) {
+  ActivateButtonAndPlaySound((u8 *)home, (u8 *)button, 1, 1, 0);
   {
-    MemberCallbackRecord callback =
-        *(MemberCallbackRecord *)(target_021e3440 + 0x118);
-    callback.encodedThisAdjustment -= 112;
-    *(MemberCallbackRecord *)(control + 0x6c) = callback;
+    SceneCallback onPress = gRecordHomeHandlers[HOME_HANDLER_PLAY_35];
+    onPress.adjust -= SCENE_CALLBACK_ADJUST;
+    button->press = onPress;
   }
-  *(u8 *)(target_0219f010 + 0xd3) = 0;
-  *(u8 *)(editor + 0x18628) = 0;
-  UpdateAnimationTimer(editor + 0x6d34);
-  if (*(u8 *)((*(int *)(gSaveManagerHigh + 0xb2c) + 256)) != 0) {
-    SetSpriteAnimationIndex(editor + 0x6dd8, 79);
+  target_0219f010[HOME_SYSTEM_BUSY] = 0;
+  home->playing = 0;
+  UpdateAnimationTimer(home->topSprites[HOME_TOP_PLAYHEAD].motion);
+  if (HOME_UBYTE(((RecordFile *)gSaveManagerHigh.writeRecord)->song.option) != 0) {
+    SetSpriteAnimationIndex(home->topSprites[HOME_TOP_PLAYHEAD].image, HOME_PLAYHEAD_OPTION_STOPPED);
   } else {
-    SetSpriteAnimationIndex(editor + 0x6dd8, 76);
+    SetSpriteAnimationIndex(home->topSprites[HOME_TOP_PLAYHEAD].image, HOME_PLAYHEAD_STOPPED);
   }
-  HideBgLayers_021e1984(editor);
+  HideBgLayers_021e1984(home);
 }

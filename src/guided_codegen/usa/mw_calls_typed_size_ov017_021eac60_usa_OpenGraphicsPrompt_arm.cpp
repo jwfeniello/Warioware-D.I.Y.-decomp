@@ -9,8 +9,8 @@
 #define GetMessageString target_0200c3cc
 #define SetWidgetTextFromTable target_02037c78
 #define PlaySoundEffect target_02005ba4
-#define SetSelectionPromptLayout target_02038880
-#define ConfigurePromptActions_02038290 target_02038290
+#define SetPromptLayout target_02038880
+#define ShowPromptChoice2 target_02038290
 #define ClosePromptAndRestoreState target_021eca38
 #define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
 #define AnimatePromptTextFromTable target_02037cf8
@@ -29,9 +29,9 @@ extern GraphicsAppState gSaveManagerHigh;
 extern int gGraphicsEditObject, gGraphicsEditAnimation; /* object and animation being edited */
 int GetObjectArtFrameCount(u8 *, int, int), GetMessageString(u8 *, int);
 void SetWidgetTextFromTable(GraphicsEditor *, GraphicsWidget *, int), PlaySoundEffect(GraphicsSound *, int),
-    SetSelectionPromptLayout(GraphicsEditor *, int, int, int, int, int, int, int, int, GraphicsImageC *, int,
+    SetPromptLayout(GraphicsEditor *, int, int, int, int, int, int, int, int, GraphicsImageC *, int,
                     int, int, int, int, int, int),
-    ConfigurePromptActions_02038290(GraphicsEditor *, int, MemberCallbackRecord, MemberCallbackRecord,
+    ShowPromptChoice2(GraphicsEditor *, int, MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord),
     ClosePromptAndRestoreState(GraphicsEditor *);
@@ -54,7 +54,7 @@ extern "C" void OpenGraphicsPrompt_021eac60(GraphicsEditor *editor, GraphicsWidg
   }
   ActivateButtonAndPlaySound((u8 *)editor, (u8 *)control, 0, 1, 0);
   SetWidgetTextFromTable(editor, control, 0);
-  SetSelectionPromptLayout(editor, 2, 4, 28, 16, 3, 12, 26, 6, &editor->tilemaps[10],
+  SetPromptLayout(editor, 2, 4, 28, 16, 3, 12, 26, 6, &editor->tilemaps[10],
                   GetMessageString(gMessageBank, 0xe0003), 512, 0, 1, 2, 11,
                   12);
   MemberCallbackRecord prompt26, prompt25, disable, action46;
@@ -66,6 +66,6 @@ extern "C" void OpenGraphicsPrompt_021eac60(GraphicsEditor *editor, GraphicsWidg
   prompt25.encodedThisAdjustment -= 112;
   prompt26 = target_02202600[49];
   prompt26.encodedThisAdjustment -= 112;
-  ConfigurePromptActions_02038290(editor, 0, prompt26, prompt25, disable, action46, gNoCallback);
+  ShowPromptChoice2(editor, 0, prompt26, prompt25, disable, action46, gNoCallback);
   ClosePromptAndRestoreState(editor);
 }

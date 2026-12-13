@@ -21,6 +21,7 @@
 #define UpdateGraphicsMenuObjects target_021f3ae8
 #define ResetGraphicsFrameAnim target_021f34a4
 #define ResetAnimationTimer target_021f4238
+#define gSaveWriteRecord target_021cb850
 #define gMainBg1 target_021a0ae4
 /* NAMES END */
 typedef unsigned char u8;
@@ -48,7 +49,7 @@ void UpdateGraphicsMenuObjects(u8 *self, int v);
 void ResetGraphicsFrameAnim(u8 *self);
 void ResetAnimationTimer(u8 *self);
 
-extern void *target_021cb850;
+extern void *gSaveWriteRecord;
 extern int gGraphicsEditObject;
 extern int gGraphicsEditAnimation;
 extern int gGraphicsEditFrame;
@@ -65,7 +66,7 @@ struct Entry {
 
 extern "C" int ov017_021ede5c_usa_Function(u8 *self, u8 *p)
 {
-    void **gp = (void **)&target_021cb850;
+    void **gp = (void **)&gSaveWriteRecord;
     s32 v = *(s32 *)(p + 0xc);
     int n = v >> 12;
     int base = GetFreeObjectTileCount(*gp);

@@ -7,6 +7,14 @@
 typedef unsigned char u8;
 extern "C" void MemCopy32(const u8 *, u8 *, unsigned);
 extern "C" void MemFill32(int, u8 *, unsigned);
+/* One tile row of the tutorial balloon at `width` tiles for the right
+ * speaker, the mirror image of CopyTileRowsAndClearPadding
+ * (FillScenePanelCanvasRows): the balloon's right end tile (src +
+ * sourceRight) goes mirrored to dest + leftOffset and its left end tile
+ * (src + sourceLeft) mirrored to dest + rightOffset (4bpp: bytes reversed
+ * in a row, nibbles swapped); when wider than 3 tiles the tile after the
+ * left end goes to dest + middleOffset unchanged. Then the tiles of the
+ * 8-tile block before leftOffset are cleared. */
 extern "C" void MirrorSpriteTiles(u8 *dest, const u8 *src, int leftOffset, int rightOffset, int middleOffset, int sourceLeft, int sourceRight, u8 width)
 {
   const u8 *readLeft;

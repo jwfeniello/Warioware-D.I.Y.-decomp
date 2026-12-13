@@ -1,51 +1,55 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CallShutdownCalendarScene ov003_021de7cc_usa_m2c
-#define CallInitializeCalendarScene ov003_021de7d8_usa_m2c
-#define FreeField10_021df3b0 ov003_021df3b0_usa_m2c
-#define RequestSceneModeForSelection ov003_021df2cc_usa_m2c
+#define CallShutdownStudioScene ov003_021de7cc_usa_m2c
+#define CallSetUpStudioScene ov003_021de7d8_usa_m2c
+#define LeaveStudio ov003_021df3b0_usa_m2c
+#define EnterStudioOption ov003_021df2cc_usa_m2c
 #define RequestSceneMode target_02002298
-#define SetSceneDirtyFlag target_020022b0
-#define InitializeCalendarScene target_021de7e4
-#define ShutdownCalendarScene target_021def6c
+#define SetUpStudioScene target_021de7e4
+#define ShutdownStudioScene target_021def6c
+#define ReturnToPreviousScene target_020022b0
 #define gEditLock target_021a2c24
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/diy_studio.h"
 
- RequestSceneMode();
- SetSceneDirtyFlag();
- InitializeCalendarScene();
- ShutdownCalendarScene();
-extern s32 gEditLock;
-extern s32 target_021a2cbc;
+void RequestSceneMode(void *manager, int mode);
+void ReturnToPreviousScene(void *manager);
+void SetUpStudioScene(DiyStudio *studio);
+void ShutdownStudioScene(DiyStudio *studio);
+/* The graphics editor's edit lock (docs/graphics_editor.md); the studio
+ * clears it before it opens the MakerMatic. */
+extern int gEditLock;
+extern int gStudioSelection;
 
-void CallShutdownCalendarScene(void) {
-    ShutdownCalendarScene();
+/* Calls ShutdownStudioScene (a callback slot of the scene). */
+void CallShutdownStudioScene(DiyStudio *studio) {
+    ShutdownStudioScene(studio);
 }
 
-void CallInitializeCalendarScene(void) {
-    InitializeCalendarScene();
+/* Calls SetUpStudioScene (a callback slot of the scene). */
+void CallSetUpStudioScene(DiyStudio *studio) {
+    SetUpStudioScene(studio);
 }
 
-void FreeField10_021df3b0(void *arg0) {
-    SetSceneDirtyFlag(M2C_FIELD(arg0, s32 *, 0x10));
+/* Ends the studio scene (STUDIO_CALLBACK_LEAVE, after the back button's
+ * fade-out); probably back to the scene it came from, the main menu. */
+void LeaveStudio(DiyStudio *studio) {
+    ReturnToPreviousScene(studio->base.manager);
 }
 
-void RequestSceneModeForSelection(void *arg0) {
-    switch (target_021a2cbc) {
-    case 0:
-        RequestSceneMode(M2C_FIELD(arg0, s32 *, 0x10), 3);
+/* Opens the selected option's screen (STUDIO_CALLBACK_ENTER_OPTION, after
+ * the open button's fade-out). */
+void EnterStudioOption(DiyStudio *studio) {
+    switch (gStudioSelection) {
+    case STUDIO_OPTION_MAKERMATIC:
+        RequestSceneMode(studio->base.manager, SCENE_MODE_MAKE_SLOTS);
         gEditLock = 0;
         return;
-    case 1:
-        RequestSceneMode(M2C_FIELD(arg0, s32 *, 0x10), 0x1F);
+    case STUDIO_OPTION_DIY_DATA:
+        RequestSceneMode(studio->base.manager, SCENE_MODE_DIY_DATA);
         return;
-    case 2:
-        RequestSceneMode(M2C_FIELD(arg0, s32 *, 0x10), 0x1E);
+    case STUDIO_OPTION_MESSAGE_BOARD:
+        RequestSceneMode(studio->base.manager, SCENE_MODE_MESSAGE_BOARD);
         return;
     }
 }
-

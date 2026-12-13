@@ -1,54 +1,59 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SelectSceneGridEntry ov010_021df4a0_usa_SelectSceneGridEntry
+#define SelectMedal ov010_021df4a0_usa_SelectSceneGridEntry
 #define SetControlVisibility target_0200ea20
 #define StartWidgetMotionDefault target_0200d75c
 #define gSaveManagerHigh target_021cad24
 #define PlaySoundEffect target_02005ba4
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define UpdateAnimationTimer target_0200d814
-#define IsSceneEntryTypeSelectable target_021dffe4
+#define IsMedalNew target_021dffe4
 /* NAMES END */
-#include "src/guided_codegen/usa/member_callback.h"
-typedef unsigned char u8;
-typedef MemberCallbackRecord CB;
+#include "wwdiy/diy_data.h"
+#include "wwdiy/save.h"
 extern "C" {
-extern CB target_021e1920[];
-extern u8 target_021a5955[], gSaveManagerHigh[];
-void PlaySoundEffect(u8 *, int), MoveWidgetToAbsolutePositionAlt(u8 *, short, short, int, int),
-    SetControlVisibility(u8 *, int), UpdateAnimationTimer(u8 *),
+extern SceneCallback gDiyDataHandlers[];
+extern u8 gMedalStates[];
+extern SaveManagerHigh gSaveManagerHigh;
+void PlaySoundEffect(u8 *, int), MoveWidgetToAbsolutePositionAlt(MenuSprite *, short, short, int, int),
+    SetControlVisibility(MenuSprite *, int), UpdateAnimationTimer(u8 *),
     StartWidgetMotionDefault(u8 *, unsigned short, short, short, short, int);
-int IsSceneEntryTypeSelectable(u8 *, int);
+int IsMedalNew(DiyData *, int);
 }
 
-extern "C" void SelectSceneGridEntry(u8 *s, u8 *w) {
-  int index = w[188];
-  if (index == (*(int *)(s + 0x27314)))
+/* A medal is touched (DIY_DATA_HANDLER_MEDAL; the medal's number is the
+ * sprite's id): unless it is already selected, moves the cursor to it,
+ * hides the details and replays the details panel's motion, which then
+ * draws the new details (ShowSceneGridEntryDetails). A new medal becomes
+ * seen (its state goes up by one) and the save is marked dirty. */
+extern "C" void SelectMedal(DiyData *data, MenuSprite *medal) {
+  int index = medal->id;
+  if (index == data->selectedMedal)
     return;
-  (*(int *)(s + 0x27314)) = index;
-  PlaySoundEffect(s + 0x120, 14);
-  MoveWidgetToAbsolutePositionAlt(s + 0x1129c, *(short *)(w + 20), *(short *)(w + 22), 8, 4);
-  SetControlVisibility(s + 0x5b34, 0);
-  SetControlVisibility(s + 0x5ca4, 0);
-  SetControlVisibility(s + 0x5e14, 0);
-  SetControlVisibility(s + 0x5f84, 0);
-  SetControlVisibility(s + 0x60f4, 0);
-  SetControlVisibility(s + 0x6264, 0);
-  SetControlVisibility(s + 0x63d4, 0);
-  UpdateAnimationTimer(s + 0x59e8);
-  StartWidgetMotionDefault(s + 0x59e8, 0, 37, 0, 0, 0);
-  StartWidgetMotionDefault(s + 0x59e8, 14, -1, 0, 0, 0);
-  s[0x59f0] &= ~2;
-  CB cb = target_021e1920[20];
-  cb.encodedThisAdjustment -= 112;
-  *(CB *)(s + 0x5a78) = cb;
-  if (IsSceneEntryTypeSelectable(s, (*(int *)(s + 0x27314)))) {
-    u8 *states = (u8 *)target_021a5955;
-    if (((u8 *)states)[(*(int *)(s + 0x27314))] == 1)
-      ((u8 *)states)[(*(int *)(s + 0x27314))] = 2;
-    if (((u8 *)states)[(*(int *)(s + 0x27314))] == 3)
-      ((u8 *)states)[(*(int *)(s + 0x27314))] = 4;
-    if (((u8 *)states)[(*(int *)(s + 0x27314))] == 5)
-      ((u8 *)states)[(*(int *)(s + 0x27314))] = 6;
-    gSaveManagerHigh[0xb08] = 1;
+  data->selectedMedal = index;
+  PlaySoundEffect(data->base.sounds[0], DIY_DATA_SOUND_SELECT);
+  MoveWidgetToAbsolutePositionAlt(&data->cursor, medal->x, medal->y, 8, 4);
+  SetControlVisibility(&data->detailTitle, 0);
+  SetControlVisibility(&data->detailLines[0], 0);
+  SetControlVisibility(&data->detailLines[1], 0);
+  SetControlVisibility(&data->detailNumber[0], 0);
+  SetControlVisibility(&data->detailNumber[1], 0);
+  SetControlVisibility(&data->detailNumber[2], 0);
+  SetControlVisibility(&data->rewardIcon, 0);
+  UpdateAnimationTimer(data->detailPanel.motion);
+  StartWidgetMotionDefault(data->detailPanel.motion, 0, DIY_DATA_ANIM_PANEL, 0, 0, 0);
+  StartWidgetMotionDefault(data->detailPanel.motion, 14, -1, 0, 0, 0);
+  data->detailPanel.motionFlags &= ~2;
+  SceneCallback done = gDiyDataHandlers[DIY_DATA_HANDLER_SHOW_DETAILS];
+  done.adjust -= SCENE_CALLBACK_ADJUST;
+  data->detailPanel.done = done;
+  if (IsMedalNew(data, data->selectedMedal)) {
+    u8 *states = gMedalStates;
+    if (states[data->selectedMedal] == MEDAL_EARNED_NEW)
+      states[data->selectedMedal] = MEDAL_EARNED;
+    if (states[data->selectedMedal] == MEDAL_CHECKED_NEW)
+      states[data->selectedMedal] = MEDAL_CHECKED;
+    if (states[data->selectedMedal] == MEDAL_REWARDED_NEW)
+      states[data->selectedMedal] = MEDAL_REWARDED;
+    gSaveManagerHigh.dirty = 1;
   }
 }

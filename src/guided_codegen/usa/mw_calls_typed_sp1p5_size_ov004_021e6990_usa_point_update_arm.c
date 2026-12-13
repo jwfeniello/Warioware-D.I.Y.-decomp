@@ -1,29 +1,33 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define StartFadeAndSetCursor_021e6990 ov004_021e6990_usa_point_update
+#define FadeToNextExplanationPicture ov004_021e6990_usa_point_update
 #define ShowControlWithParams target_02012198
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/company.h"
 typedef int s32;
-typedef unsigned char u8;
 typedef signed char s8;
-typedef s32 M2C_UNK;
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
+/* The accesses are volatile and the callback is copied as a two-word
+ * struct: the plain forms compile differently. */
+#define VOLATILE(field) (*(volatile __typeof__(field) *)&(field))
 
-extern M2C_UNK target_021eb480;
-extern s32 ShowControlWithParams();
+/* fade.engines for a page turn (0x30 at construction). */
+#define PAGE_FADE_C8 0x20
 
-void StartFadeAndSetCursor_021e6990(void *arg0) {
-    s8 outgoing_0;
+extern s32 gCompanyCallbacks[];
+void ShowControlWithParams(SceneFade *fade, s32 mode, s32 frames, s32 v, s8 w);
 
-    VOL_FIELD(arg0, s32 *, 0x23AA8) = 0x20;
-    outgoing_0 = 1;
-    ShowControlWithParams((s32) (arg0 + 0x239E0), 2, 0x10, 1, outgoing_0);
+/* The page turn of the explanation pages (HandleMenuRecordNextPage and
+ * HandleMenuRecordPrevPage): fades out with fade.engines PAGE_FADE_C8,
+ * then RefreshMenuSelectionAndFade shows the new page's picture and fades
+ * back in (COMPANY_CALLBACK_SHOW_PAGE_PICTURE). */
+void FadeToNextExplanationPicture(CompanyScene *scene) {
+    VOLATILE(scene->fade.engines) = PAGE_FADE_C8;
+    ShowControlWithParams(&scene->fade, SCENE_FADE_OUT, COMPANY_FADE_FRAMES, 1, 1);
     {
         struct Point { s32 x, y; } point;
-        point.x = VOL_FIELD(&target_021eb480, s32 *, 0x338);
-        point.y = VOL_FIELD(&target_021eb480, s32 *, 0x33C) - 0x70;
-        *(struct Point *)&(VOL_FIELD(arg0, s32 *, 0x23A94)) = point;
+        point.x = VOLATILE(gCompanyCallbacks[COMPANY_CALLBACK_SHOW_PAGE_PICTURE * 2]);
+        point.y = VOLATILE(gCompanyCallbacks[COMPANY_CALLBACK_SHOW_PAGE_PICTURE * 2 + 1]) - SCENE_CALLBACK_ADJUST;
+        *(struct Point *)&VOLATILE(scene->fade.done) = point;
     }
 }

@@ -2,9 +2,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CallMember38Virtual08_021ded20 ov008_021ded20_usa_idavirtual
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/makermatic.h"
 
-struct VirtualInterface0 {
+/* The scene's control (SceneBase.control); slot 8 of its vtable. */
+struct MakerMaticControl {
     virtual void method_0();
     virtual void method_1();
     virtual void method_2();
@@ -13,11 +14,11 @@ struct VirtualInterface0 {
     virtual void method_5();
     virtual void method_6();
     virtual void method_7();
-    virtual void invoke();
+    virtual void method_8();
 };
 
-extern "C" void  CallMember38Virtual08_021ded20(void *a1)
+/* Calls virtual slot 8 of the scene's control (meaning unknown). */
+extern "C" void CallMember38Virtual08_021ded20(MakerMatic *scene)
 {
-  ((VirtualInterface0 *)((char *)a1 + 56))->invoke();
+  ((MakerMaticControl *)&scene->base.control)->method_8();
 }
-

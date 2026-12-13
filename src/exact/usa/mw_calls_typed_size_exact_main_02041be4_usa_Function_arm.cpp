@@ -1,49 +1,49 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define LayoutTextControlTilemap main_02041be4_usa_Function
+#define LayoutCaseFront main_02041be4_usa_Function
 #define CopyTilemapRectangle target_0200906c
-#define gBgLayers target_021a0ad0
 #define RestartSpriteAnimation target_02042e00
 #define LoadPaletteData target_02007a08
 #define GetBackgroundLayerIndex target_02009c9c
 #define UpdateAnimationTimer target_0200d814
 #define StartWidgetMotion target_0200d78c
-#define gPalettes target_021a0a6c
-#define GetTextControlPos220 target_02042420
+#define PlaceCaseSprite220 target_02042420
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define FillTilemapRange target_02008e20
 #define SetTilemapRectPalette target_02009578
 #define FillTilemapSequence target_02009770
 #define SetBackgroundTileRegion target_02042a60
-#define SetEntryPointFromTableA target_020423c8
+#define PlaceCase target_020423c8
+#define gBgLayers target_021a0ad0
+#define gPalettes target_021a0a6c
 /* NAMES END */
+#include "wwdiy/menu_ui.h"
 typedef unsigned char u8;
 typedef signed short s16;
 typedef unsigned int u32;
 typedef signed int s32;
 
-#define U8(p, o) (*(u8 *)((u8 *)(p) + (o)))
-#define S32(p, o) (*(s32 *)((u8 *)(p) + (o)))
-#define PTR(p, o) (*(u8 **)((u8 *)(p) + (o)))
-
+/* Stops a sprite's motion and puts it back at its start. */
 #define RESET_ANIM(p)                                     \
   do {                                                    \
-    u8 *q_ = (p);                                         \
+    MenuSprite *q_ = (p);                                 \
     if (q_ != 0) {                                        \
-      UpdateAnimationTimer(q_ + 0x24);                         \
-      StartWidgetMotion(q_ + 0x24, 0, -1, 0, 0, 0, 1);      \
+      UpdateAnimationTimer(q_->motion);                   \
+      StartWidgetMotion(q_->motion, 0, -1, 0, 0, 0, 1);   \
     }                                                     \
   } while (0)
 
+/* Tilemap rows of one design in CreationCase.tilemap. */
+#define CASE_DESIGN_ROWS 0x12
+
 extern "C" {
-extern u8 gPalettes[];
-extern u8 gBgLayers[];
+/* Per kind: the fill colour of the text and its x and y. */
 extern const u8 target_020b8030[];
 extern const s16 target_020b805c[];
 extern const s16 target_020b8086[];
-void GetTextControlPos220(void *, void *);
+void PlaceCaseSprite220(CreationCase *, MenuSprite *);
 void UpdateAnimationTimer(void *);
 void StartWidgetMotion(void *, int, int, int, int, int, int);
-void RestartSpriteAnimation(void *, s32, int);
+void RestartSpriteAnimation(CreationCase *, MenuSprite *, int);
 int GetSpriteShapeSizeIndex(s32);
 void LoadPaletteData(void *, int, s32, int, int);
 int GetBackgroundLayerIndex(s32);
@@ -52,53 +52,61 @@ void CopyTilemapRectangle(void *, int, int, int, int, void *, int, int);
 void SetTilemapRectPalette(void *, int, int, int, int, int);
 void FillTilemapSequence(void *, int, int, int, int, int);
 void SetBackgroundTileRegion(void *, int, int, int, int, int, int);
-void SetEntryPointFromTableA(void *);
+void PlaceCase(void *);
 
-void LayoutTextControlTilemap(u8 *obj) {
+/* Draws the case's package layout (view 0): places sprite220, resets
+ * the package sprites' motions and restarts the second layout's sprites
+ * (RestartSpriteAnimation, probably to hide them), loads the colour's 16
+ * colours and the accent colour's 4 into BG palette 5, and draws the
+ * package tilemap (24 x 18 tiles) by kind: a game case by whether the
+ * design is special (rows 2-3, or 0-1 while unknown1C5), a record sleeve by
+ * design with its 4 x 4 sticker at (10, 7), a comic cover with its 6 x 6
+ * sticker at (9, 6). Then the text area and the case's position. */
+void LayoutCaseFront(CreationCase *box) {
   int i, j, k;
-  U8(obj, 0x1c6) = 0;
-  if (PTR(obj, 0x220) != 0)
-    GetTextControlPos220(obj, PTR(obj, 0x220));
-  RESET_ANIM(PTR(obj, 0x224));
-  RESET_ANIM(PTR(obj, 0x228));
-  RESET_ANIM(PTR(obj, 0x22c));
-  RESET_ANIM(PTR(obj, 0x230));
+  box->view = 0;
+  if (box->sprite220 != 0)
+    PlaceCaseSprite220(box, box->sprite220);
+  RESET_ANIM(box->titleLabel);
+  RESET_ANIM(box->sprite228);
+  RESET_ANIM(box->sprite22C);
+  RESET_ANIM(box->sprite230);
   for (i = 0; i < 15; i++)
-    RESET_ANIM(PTR(obj + i * 4, 0x234));
+    RESET_ANIM(box->sprites234[i]);
   for (j = 0; j < 6; j++)
-    RESET_ANIM(PTR(obj + j * 4, 0x270));
+    RESET_ANIM(box->letterSprites[j]);
   for (k = 0; k < 3; k++)
-    RESET_ANIM(PTR(obj + k * 4, 0x288));
-  for (i = 0; i < 6; i++)
-    RestartSpriteAnimation(obj, S32(obj + i * 4, 0x294), 0);
-  RestartSpriteAnimation(obj, S32(obj, 0x2ac), 0);
+    RESET_ANIM(box->lengthDigits[k]);
+  for (i = 0; i < CASE_BACK_SPRITES; i++)
+    RestartSpriteAnimation(box, box->backSprites[i], 0);
+  RestartSpriteAnimation(box, box->backSprite2AC, 0);
 
-  u8 *bg = gPalettes + GetSpriteShapeSizeIndex(S32(obj, 0xd8)) * 0xc;
-  LoadPaletteData(bg, 0xa0, S32(obj, 0xe0), U8(obj, 0x1d0) << 5, 0x20);
-  LoadPaletteData(bg, 0xb8, S32(obj, 0xe0), (U8(obj, 0x1d1) << 5) + 0x18, 8);
+  u8 *palette = (u8 *)gPalettes + GetSpriteShapeSizeIndex(box->layer) * sizeof(PaletteBuffer);
+  LoadPaletteData(palette, 0xa0, (s32)box->palette.colors, box->color << 5, 0x20);
+  LoadPaletteData(palette, 0xb8, (s32)box->palette.colors, (box->accentColor << 5) + 0x18, 8);
 
-  u8 *tm = gBgLayers + GetBackgroundLayerIndex(S32(obj, 0xd8)) * 0x14;
-  FillTilemapRange(tm, 0);
-  switch (S32(obj, 0x1c8)) {
+  u8 *tilemap = (u8 *)gBgLayers + GetBackgroundLayerIndex(box->layer) * sizeof(BgLayer);
+  FillTilemapRange(tilemap, 0);
+  switch (box->kind) {
   case 0: {
-    int base = U8(obj, 0x1c5) != 0 ? 0 : 2;
-    CopyTilemapRectangle(tm, 0, 0, 0x18, 0x12, obj + 0x188, 0, (base + ((u32)U8(obj, 0x1d2) >> 3)) * 0x12);
+    int base = box->unknown1C5 != 0 ? 0 : 2;
+    CopyTilemapRectangle(tilemap, 0, 0, 0x18, 0x12, &box->tilemap, 0, (base + ((u32)box->design >> 3)) * CASE_DESIGN_ROWS);
     break;
   }
   case 1:
-    CopyTilemapRectangle(tm, 0, 0, 0x18, 0x12, obj + 0x188, 0, U8(obj, 0x1d2) * 0x12);
-    CopyTilemapRectangle(tm, 10, 7, 4, 4, obj + 0x188, 0x18, U8(obj, 0x1d3) << 2);
+    CopyTilemapRectangle(tilemap, 0, 0, 0x18, 0x12, &box->tilemap, 0, box->design * CASE_DESIGN_ROWS);
+    CopyTilemapRectangle(tilemap, 10, 7, 4, 4, &box->tilemap, 0x18, box->sticker << 2);
     break;
   case 2:
-    CopyTilemapRectangle(tm, 0, 0, 0x18, 0x12, obj + 0x188, 0, 0);
-    CopyTilemapRectangle(tm, 9, 6, 6, 6, obj + 0x188, 0x18, U8(obj, 0x1d3) * 6);
+    CopyTilemapRectangle(tilemap, 0, 0, 0x18, 0x12, &box->tilemap, 0, 0);
+    CopyTilemapRectangle(tilemap, 9, 6, 6, 6, &box->tilemap, 0x18, box->sticker * 6);
     break;
   }
-  SetTilemapRectPalette(tm, 0, 0, 0x18, 0x12, 5);
-  if (U8(obj, 0x1c5) != 0)
-    FillTilemapSequence(gBgLayers + GetBackgroundLayerIndex(S32(obj, 0xd8)) * 0x14, 10, 4, 0x2a0, 0xc, 8);
-  s32 m = S32(obj, 0x1c8);
-  SetBackgroundTileRegion(obj, target_020b805c[m], target_020b8086[m], 0x10, 3, target_020b8030[m], 0x3c0);
-  SetEntryPointFromTableA(obj);
+  SetTilemapRectPalette(tilemap, 0, 0, 0x18, 0x12, 5);
+  if (box->unknown1C5 != 0)
+    FillTilemapSequence((u8 *)gBgLayers + GetBackgroundLayerIndex(box->layer) * sizeof(BgLayer), 10, 4, 0x2a0, 0xc, 8);
+  s32 kind = box->kind;
+  SetBackgroundTileRegion(box, target_020b805c[kind], target_020b8086[kind], 0x10, 3, target_020b8030[kind], 0x3c0);
+  PlaceCase(box);
 }
 }

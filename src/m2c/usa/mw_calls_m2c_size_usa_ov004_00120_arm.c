@@ -1,29 +1,33 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define AdvanceMenuScrollCounter ov004_021ea188_usa_m2c
-#define GetSceneSelectionIndex_021ea4b8 target_021ea4b8
+#define ScrollCompanyListDown ov004_021ea188_usa_m2c
+#define GetCompanyListTop target_021ea4b8
 /* NAMES END */
 typedef unsigned int u32;
 typedef short s16;
 typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/company.h"
 
-extern s16 target_021a2b7c;
-extern s16 target_021a2b7e;
-s16 GetSceneSelectionIndex_021ea4b8();
+extern s16 gCompanyStepTop;
+extern s16 gCompanyJobTop;
+/* Declared without parameters: the call below passes nothing and relies
+ * on the scene and room still being in r0 and r1. */
+s16 GetCompanyListTop();
 
-void AdvanceMenuScrollCounter(void *arg0, u8 arg1) {
-    switch (arg1) {
-    case 1:
-        if (target_021a2b7e != M2C_FIELD(arg0, u8 *, 0x2B3F)) {
-            target_021a2b7e += 1;
+/* Moves the list of `room` down one row unless its top row is already the
+ * last (listLastTop): the job list's gCompanyJobTop or the step list's
+ * gCompanyStepTop. */
+void ScrollCompanyListDown(CompanyScene *scene, u8 room) {
+    switch (room) {
+    case COMPANY_ROOM_JOBS:
+        if (gCompanyJobTop != scene->listLastTop) {
+            gCompanyJobTop += 1;
         }
         return;
-    case 4:
-        if (M2C_FIELD(arg0, u8 *, 0x2B3F) != GetSceneSelectionIndex_021ea4b8()) {
-            target_021a2b7c += 1;
+    case COMPANY_ROOM_STEPS:
+        if (scene->listLastTop != GetCompanyListTop()) {
+            gCompanyStepTop += 1;
         }
         return;
     }
 }
-

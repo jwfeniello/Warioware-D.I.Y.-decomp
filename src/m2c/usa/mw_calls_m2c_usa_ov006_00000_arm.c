@@ -1,63 +1,71 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define FreeField10_021e0db4 ov006_021e0db4_usa_m2c
-#define CallReleaseSceneResources_021df3d4 ov006_021deb2c_usa_m2c
-#define OpenSceneAndActivate ov006_021df690_usa_m2c
-#define HideTransferPromptControlsThunk_021e0ab4 ov006_021e0ab4_usa_m2c
-#define InitProfileSubScene ov006_021dff00_usa_m2c
-#define InitProfileMenuScene ov006_021df664_usa_m2c
+#define EndFactoryScene ov006_021e0db4_usa_m2c
+#define CallReleaseFactoryResources ov006_021deb2c_usa_m2c
+#define PressFactoryBackButton ov006_021df690_usa_m2c
+#define CloseFactoryPrompt ov006_021e0ab4_usa_m2c
+#define PressSoundOption ov006_021dff00_usa_m2c
+#define PressFactoryMenuItem ov006_021df664_usa_m2c
 #define SetSpriteFieldA4Zero ov006_021e0dc4_usa_m2c
 #define ActivateButtonAndPlaySound target_02037bd4
-#define SetSceneDirtyFlag target_020022b0
+#define ReturnToPreviousScene target_020022b0
 #define SetSpriteFieldA4 target_020022bc
-#define HideTransferPromptControls target_020387d4
-#define ReleaseSceneResources_021df3d4 target_021df3d4
-#define StartFadeSetCursorAndResetSound_021e0d4c target_021e0d4c
-#define SelectProfileMenuItem target_021e0e64
-#define ShowProfileSettingsEntry target_021e0f88
+#define CancelPromptWindow target_020387d4
+#define ReleaseFactoryResources target_021df3d4
+#define LeaveFactoryScene target_021e0d4c
+#define SelectFactoryMenuItem target_021e0e64
+#define SelectSoundMode target_021e0f88
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/factory_settings.h"
 
- SetSceneDirtyFlag();
+/* Declared without prototypes, as the generated source had them. */
+ ReturnToPreviousScene();
  SetSpriteFieldA4();
  ActivateButtonAndPlaySound();
- HideTransferPromptControls();
- ReleaseSceneResources_021df3d4();
- StartFadeSetCursorAndResetSound_021e0d4c();
- SelectProfileMenuItem();
- ShowProfileSettingsEntry();
+ CancelPromptWindow();
+ ReleaseFactoryResources();
+ LeaveFactoryScene();
+ SelectFactoryMenuItem();
+ SelectSoundMode();
 
-void FreeField10_021e0db4(void *arg0) {
-    SetSceneDirtyFlag(M2C_FIELD(arg0, s32 *, 0x10));
+/* FACTORY_STEP_END, after the leaving fade: ends the scene
+ * (ReturnToPreviousScene on the scene manager). */
+void EndFactoryScene(FactoryScene *scene) {
+    ReturnToPreviousScene(scene->base.manager);
 }
 
-void CallReleaseSceneResources_021df3d4(void) {
-    ReleaseSceneResources_021df3d4();
+/* A scene virtual function: releases the scene's resources. */
+void CallReleaseFactoryResources(void) {
+    ReleaseFactoryResources();
 }
 
-void OpenSceneAndActivate(void *arg0, void *arg1) {
-    ActivateButtonAndPlaySound(arg0, arg1, 0, 1, 0);
-    StartFadeSetCursorAndResetSound_021e0d4c(arg0, 0);
+/* Press handler of the menu's back button (FACTORY_STEP_PRESS_BACK). */
+void PressFactoryBackButton(FactoryScene *scene, FactorySprite *button) {
+    ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
+    LeaveFactoryScene(scene, 0);
 }
 
-void HideTransferPromptControlsThunk_021e0ab4(void) {
-    HideTransferPromptControls();
+/* FACTORY_STEP_CLOSE_PROMPT: closes the prompt window. */
+void CloseFactoryPrompt(void) {
+    CancelPromptWindow();
 }
 
-void InitProfileSubScene(void *arg0, void *arg1) {
-    ActivateButtonAndPlaySound(arg0, arg1, 0, 1, 0);
-    ShowProfileSettingsEntry(arg0, (s32) M2C_FIELD(arg1, u8 *, 0xBC));
+/* Press handler of a sound mode (FACTORY_STEP_PRESS_SOUND): selects the
+ * mode with the sprite's id. */
+void PressSoundOption(FactoryScene *scene, FactorySprite *option) {
+    ActivateButtonAndPlaySound(scene, option, 0, 1, 0);
+    SelectSoundMode(scene, (int) option->id);
 }
 
-void InitProfileMenuScene(void *arg0, void *arg1) {
-    ActivateButtonAndPlaySound(arg0, arg1, 0, 1, 0);
-    SelectProfileMenuItem(arg0, (s32) M2C_FIELD(arg1, u8 *, 0xBC));
+/* Press handler of a menu item (FACTORY_STEP_PRESS_MENU_ITEM): selects the
+ * item with the sprite's id. */
+void PressFactoryMenuItem(FactoryScene *scene, FactorySprite *item) {
+    ActivateButtonAndPlaySound(scene, item, 0, 1, 0);
+    SelectFactoryMenuItem(scene, (int) item->id);
 }
 
-void SetSpriteFieldA4Zero(void *arg0) {
-    SetSpriteFieldA4(M2C_FIELD(arg0, s32 *, 0x10), 0);
+/* FACTORY_STEP_RESTART, after the erase: SetSpriteFieldA4(manager, 0),
+ * probably restarting the game from its first scene. */
+void SetSpriteFieldA4Zero(FactoryScene *scene) {
+    SetSpriteFieldA4(scene->base.manager, 0);
 }
-

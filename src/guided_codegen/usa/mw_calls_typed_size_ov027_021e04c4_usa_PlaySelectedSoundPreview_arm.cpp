@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define PlaySelectedSoundPreview ov027_021e04c4_usa_PlaySelectedSoundPreview
+#define PlayRecordDjPad ov027_021e04c4_usa_PlaySelectedSoundPreview
 #define ActivateButtonAndPlaySound target_02037bd4
 #define SetEntryAnimation target_02011960
 #define PlaySoundEffect target_02005ba4
@@ -9,24 +9,29 @@
 #define ShiftLeft6 target_020346b8
 #define GetTempoScaledValue target_02034698
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/record_dj.h"
 extern "C" {
-extern int target_021e1464[][4];
-void ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int),
-    SetEntryAnimation(u8 *, int, int), PlaySoundEffect(u8 *, int),
-    NNS_SndPlayerSetVolume(u8 *, int), NNS_SndPlayerSetTempoRatio(u8 *, int),
-    NNS_SndPlayerSetTrackPitch(u8 *, int, int);
+extern int gRecordDjPadSounds[RECORD_DJ_BANKS][RECORD_DJ_PAD_COUNT];
+void ActivateButtonAndPlaySound(void *, void *, int, int, int),
+    SetEntryAnimation(void *, int, int), PlaySoundEffect(void *, int),
+    NNS_SndPlayerSetVolume(void *, int), NNS_SndPlayerSetTempoRatio(void *, int),
+    NNS_SndPlayerSetTrackPitch(void *, int, int);
+/* See PlaySceneInstrumentVoice: the track pitch and the tempo ratio of a
+ * BPM raised by `pitch` semitones. */
 int ShiftLeft6(int, int), GetTempoScaledValue(int, int);
 }
 
-extern "C" void PlaySelectedSoundPreview(u8 *s, u8 *widget) {
-  ActivateButtonAndPlaySound(s, widget, 0, 1, 0);
-  SetEntryAnimation(s + 0x8d18 + (widget[188] + 4) * 0x170, 0,
-                  *(int *)(s + 0xd1d4) * 8 + 1);
-  PlaySoundEffect(s + 0xd154,
-                  target_021e1464[*(int *)(s + 0xd1d4)][widget[188]]);
-  NNS_SndPlayerSetVolume(s + 0xd154, 127);
-  int value = ShiftLeft6(120, *(int *)(s + 0xd1d0));
-  NNS_SndPlayerSetTempoRatio(s + 0xd154, GetTempoScaledValue(120, *(int *)(s + 0xd1d0)));
-  NNS_SndPlayerSetTrackPitch(s + 0xd154, 65535, value);
+/* Press handler of the four sample pads (also called by the scene update
+ * for the keys): shows the pad's face played and plays the pad's sound of
+ * the current bank at full volume, raised by the pitch knob like the
+ * record. */
+extern "C" void PlayRecordDjPad(RecordDj *dj, RecordDjSprite *pad) {
+  ActivateButtonAndPlaySound(dj, pad, 0, 1, 0);
+  SetEntryAnimation(&dj->pads[pad->id + RECORD_DJ_PAD_FACE], 0,
+                    dj->padBank * RECORD_DJ_BANK_ANIMATIONS + 1);
+  PlaySoundEffect(dj->sound, gRecordDjPadSounds[dj->padBank][pad->id]);
+  NNS_SndPlayerSetVolume(dj->sound, 127);
+  int pitchShift = ShiftLeft6(RECORD_DEFAULT_BPM, dj->pitch);
+  NNS_SndPlayerSetTempoRatio(dj->sound, GetTempoScaledValue(RECORD_DEFAULT_BPM, dj->pitch));
+  NNS_SndPlayerSetTrackPitch(dj->sound, 65535, pitchShift);
 }

@@ -3,19 +3,23 @@
 #define SetSceneAnimCallbackPos_021df08c ov013_021df08c_usa_linear_blocks
 #define SetAnimationCallback target_0200ee5c_a539956157
 /* NAMES END */
+#include "wwdiy/record_home.h"
+
 typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
 
-typedef struct { u32 words[2]; } GameWords2;
-extern u8 target_021e3440[];
-extern void SetAnimationCallback(void *, s32, GameWords2);
+/* A callback passed by value, as its two words. */
+typedef struct { u32 words[2]; } CallbackWords;
+extern SceneCallback gRecordHomeHandlers[];
+extern void SetAnimationCallback(void *, int, CallbackWords);
 
-void SetSceneAnimCallbackPos_021df08c(void * arg0) {
-    u32 value0 = *(u32 *)((((u32)target_021e3440) + 0xd4));
-    u32 value1 = *(u32 *)((((u32)target_021e3440) + 0xd0));
-    GameWords2 value2 = (GameWords2){{value1, (value0 - 0x70)}};
-    SetAnimationCallback((void *)((((u32)arg0) + 0x6470)), 0, value2);
-    *(u8 *)((((u32)arg0) + 0x24c5)) = 0;
+/* Slides the header sprite in again: its animation state 0 with the
+ * callback HOME_HANDLER_HEADER_SHOWN_26, and clears SceneBase.unknown24C5
+ * (StartSceneExitAnimation_021df058 sets it). The adjustment is read
+ * before the function word, as in the retail code. */
+void SetSceneAnimCallbackPos_021df08c(RecordHome *home) {
+    u32 adjust = gRecordHomeHandlers[HOME_HANDLER_HEADER_SHOWN_26].adjust;
+    u32 function = gRecordHomeHandlers[HOME_HANDLER_HEADER_SHOWN_26].function;
+    CallbackWords callback = (CallbackWords){{function, (adjust - SCENE_CALLBACK_ADJUST)}};
+    SetAnimationCallback(&home->topSprites[HOME_TOP_HEADER], 0, callback);
+    home->base.unknown24C5 = 0;
 }
-

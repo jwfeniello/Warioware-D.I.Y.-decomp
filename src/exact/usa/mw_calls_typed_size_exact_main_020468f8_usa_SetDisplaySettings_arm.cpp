@@ -1,35 +1,37 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetDisplaySettings main_020468f8_usa_SetDisplaySettings
-#define gScreens target_020c94f4
+#define SetMaskBrightness main_020468f8_usa_SetDisplaySettings
 /* NAMES END */
-typedef unsigned char u8;
-struct DisplayFlags {
-  u8 first : 1, alternate : 1, unused : 6;
-};
-struct Self { u8 pad[0xc8]; DisplayFlags flags; };
-extern "C" u8 gScreens[];
+#include "wwdiy/menu_ui.h"
 
-extern "C" void SetDisplaySettings(Self *self, int value) {
-  u8 *g = gScreens;
-  if (self->flags.first) {
-    *(int *)(g + 0x118) = 2;
-    *(int *)(g + 0x11c) = 61;
-    *(int *)(g + 0x120) = 61;
-    *(int *)(g + 0x12c) = value;
-    if (self->flags.alternate)
-      g[0xf8] = 0;
+/* Values SetMaskBrightness writes to the effect words (mainEffect[3]):
+ * probably the effect mode and the two plane masks (0x3D: every layer
+ * but BG1). */
+#define MASK_EFFECT_MODE 2
+#define MASK_EFFECT_PLANES 61
+
+/* Sets the colour effect of the mask's screen to `brightness` (0 to -8
+ * while a mask opens) and clears the layer byte of the mask's window. */
+extern "C" void SetMaskBrightness(MenuMask *mask, int brightness) {
+  MenuDisplayWindows *g = &gMenuDisplayWindows;
+  if (MASK_BITS(mask)->mainScreen) {
+    g->mainEffect[0] = MASK_EFFECT_MODE;
+    g->mainEffect[1] = MASK_EFFECT_PLANES;
+    g->mainEffect[2] = MASK_EFFECT_PLANES;
+    g->mainBrightness = brightness;
+    if (MASK_BITS(mask)->window0)
+      g->mainWindow0Layers = 0;
     else
-      g[0x100] = 0;
-    g[0x110] = 1;
+      g->mainWindow1Layers = 0;
+    g->mainEffectOn = 1;
   } else {
-    *(int *)(g + 0x240) = 2;
-    *(int *)(g + 0x244) = 61;
-    *(int *)(g + 0x248) = 61;
-    *(int *)(g + 0x254) = value;
-    if (self->flags.alternate)
-      g[0x220] = 0;
+    g->subEffect[0] = MASK_EFFECT_MODE;
+    g->subEffect[1] = MASK_EFFECT_PLANES;
+    g->subEffect[2] = MASK_EFFECT_PLANES;
+    g->subBrightness = brightness;
+    if (MASK_BITS(mask)->window0)
+      g->subWindow0Layers = 0;
     else
-      g[0x228] = 0;
-    g[0x238] = 1;
+      g->subWindow1Layers = 0;
+    g->subEffectOn = 1;
   }
 }

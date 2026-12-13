@@ -1,52 +1,45 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define FocusSelectedRecordSlot ov008_021e3118_usa_FocusSelectedRecordSlot
+#define FocusMakerSlot ov008_021e3118_usa_FocusSelectedRecordSlot
 #define MoveSpriteToObjectPos target_0200f144
 #define UpdateAnimationTimer target_0200d814
 #define SetWidgetPosition target_0200e560
 #define PushControlAnimationKeyframe target_0200d840
 #define SetAnimationActive target_0200ee2c
-#define IsValidArchiveHeader target_0202da58
-#define InitPreviewDescriptor target_02016854
-#define DrawTileGraphicToLayers target_020169b0
-#define DrawTiledWindow target_0200910c
-#define FillTilemapRange target_02008e20
 /* NAMES END */
+#include "wwdiy/makermatic.h"
 typedef unsigned char u8;
-struct Widget {
-  u8 data[368];
-};
 extern "C" {
-extern int target_021a2bec, target_021a2c34, target_021a2bf0;
-extern u8 target_021a0b20[], target_021a0b5c[];
-int IsValidArchiveHeader(u8 *);
-void InitPreviewDescriptor(u8 *, u8 *, int, int),
-    DrawTileGraphicToLayers(u8 *, int, int, int, int, int, int),
-    DrawTiledWindow(u8 *, int, int, int, int, u8 *), FillTilemapRange(u8 *, int),
-    MoveSpriteToObjectPos(void *, void *, int, int), UpdateAnimationTimer(u8 *),
-    SetWidgetPosition(void *, int, int), PushControlAnimationKeyframe(u8 *, int),
-    SetAnimationActive(u8 *, int);
+void MoveSpriteToObjectPos(MakerMaticSprite *, MakerMaticSprite *, int, int), UpdateAnimationTimer(u8 *),
+    SetWidgetPosition(MakerMaticSprite *, int, int), PushControlAnimationKeyframe(u8 *, int),
+    SetAnimationActive(MakerMaticSprite *, int);
 }
 
-extern "C" void FocusSelectedRecordSlot(u8 *s) {
-  MoveSpriteToObjectPos(s + 0x24e54, &((Widget *)(s + 0x24b74))[target_021a2bec], 8,
+/* Moves the slot cursor to the chosen slot, makes the chosen slot's title
+ * bounce (the other's at rest), sets the slot label and greys out the
+ * label sprite. */
+extern "C" void FocusMakerSlot(MakerMatic *scene) {
+  MoveSpriteToObjectPos(&scene->slots[MAKERMATIC_SLOT_CURSOR], &scene->slots[gMakerMaticSlot], 8,
                   4);
-  s[0x24e80] &= ~1;
-  for (int i = 0; i < 2; i++) {
-    Widget *w = &((Widget *)(s + 0x24b74))[i + 3];
-    UpdateAnimationTimer(w->data + 36);
-    SetWidgetPosition(w, 0, 0);
+  scene->slots[MAKERMATIC_SLOT_CURSOR].active = 0;
+  for (int i = 0; i < MAKERMATIC_SLOTS; i++) {
+    MakerMaticSprite *title = &scene->slots[i + MAKERMATIC_SLOT_TITLE];
+    UpdateAnimationTimer((u8 *)title + MAKERMATIC_MOTION_OFFSET);
+    SetWidgetPosition(title, 0, 0);
   }
-  PushControlAnimationKeyframe(((Widget *)(s + 0x24b74))[target_021a2bec + 3].data + 36, 3);
-  switch (target_021a2c34) {
-  case 0:
-    target_021a2bf0 = target_021a2bec + 1;
+  /* The motion is addressed as bytes after the sprite: .motion compiles with
+   * the offset folded into the array base. */
+  PushControlAnimationKeyframe((u8 *)&scene->slots[gMakerMaticSlot + MAKERMATIC_SLOT_TITLE] + MAKERMATIC_MOTION_OFFSET,
+                               MAKERMATIC_TITLE_BOUNCE);
+  switch (gMakerMaticKind) {
+  case MAKERMATIC_KIND_GAME:
+    gMakerMaticLabel = gMakerMaticSlot + MAKERMATIC_LABEL_GAME;
     break;
-  case 1:
-    target_021a2bf0 = target_021a2bec + 3;
+  case MAKERMATIC_KIND_RECORD:
+    gMakerMaticLabel = gMakerMaticSlot + MAKERMATIC_LABEL_RECORD;
     break;
-  case 2:
-    target_021a2bf0 = target_021a2bec + 5;
+  case MAKERMATIC_KIND_COMIC:
+    gMakerMaticLabel = gMakerMaticSlot + MAKERMATIC_LABEL_COMIC;
     break;
   }
-  SetAnimationActive(s + 0x2464c, 0);
+  SetAnimationActive(&scene->slotButtons[MAKERMATIC_SLOT_LABEL], 0);
 }

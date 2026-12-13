@@ -1,28 +1,22 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitControlAnimAndPosition ov006_021e02d8_usa_point_update
+#define CancelTextEntry ov006_021e02d8_usa_point_update
 #define ShowControlWithParams target_02012198
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
+#include "wwdiy/factory_settings.h"
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
+extern int ShowControlWithParams();
 
-extern M2C_UNK target_021e17a0;
-extern s32 ShowControlWithParams();
+/* The keyboard's onCancel (FACTORY_STEP_CANCEL_TEXT): fades back to the
+ * menu without keeping the text. */
+void CancelTextEntry(FactoryScene *scene) {
+    signed char speed;
 
-void InitControlAnimAndPosition(void *arg0) {
-    s8 outgoing_0;
-
-    outgoing_0 = 1;
-    ShowControlWithParams((s32) (arg0 + 0x5438), 2, 0x10, 8, outgoing_0);
+    speed = 1;
+    ShowControlWithParams(&scene->fade, FACTORY_FADE_OUT, FACTORY_FADE_COLOR, 8, speed);
     {
-        struct Point { s32 x, y; } point;
-        point.x = VOL_FIELD(&target_021e17a0, s32 *, 0xF0);
-        point.y = VOL_FIELD(&target_021e17a0, s32 *, 0xF4) - 0x70;
-        *(struct Point *)&(VOL_FIELD(arg0, s32 *, 0x54EC)) = point;
+        SceneCallback next = gFactorySteps[FACTORY_STEP_MENU_AFTER_CANCEL];
+        next.adjust -= SCENE_CALLBACK_ADJUST;
+        scene->fade.done = next;
     }
 }

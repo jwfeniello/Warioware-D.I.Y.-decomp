@@ -4,6 +4,7 @@
 #define gGraphicsEditAnimation target_021a2c8c
 #define IsGraphicsEditLocked target_021f5f7c
 #define GetObjectArtRate target_020310a4
+#define gSaveWriteRecord target_021cb850
 #define GetObjectArtFrameCount target_02031458
 #define SetSpriteAnimationIndex target_0200aa2c
 /* NAMES END */
@@ -16,7 +17,7 @@ extern int gGraphicsEditObject, gGraphicsEditAnimation; /* object and animation 
 /* 021cb850: the microgame being edited (GraphicsAppState.game). */
 extern struct GameRef {
   u8 *game;
-} target_021cb850;
+} gSaveWriteRecord;
 int GetObjectArtFrameCount(u8 *, int, int);
 /* Icons of the play button: [state][speed], state 0 playing, 1 playing
  * and pressed, 2 stopped. */
@@ -33,7 +34,7 @@ void SetSpriteAnimationIndex(u8 *, short);
  * (GetObjectArtRate). */
 extern "C" void UpdatePlayButtonIcon(GraphicsEditor *editor,
                                                            int pressed) {
-  GameRef *ctx = &target_021cb850;
+  GameRef *ctx = &gSaveWriteRecord;
   if (GetObjectArtFrameCount(ctx->game, gGraphicsEditObject, gGraphicsEditAnimation) <= 1)
     editor->animationPlaying = 0;
   int playing = editor->animationPlaying;

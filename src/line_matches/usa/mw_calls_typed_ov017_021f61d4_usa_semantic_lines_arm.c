@@ -34,14 +34,14 @@ void SaveOwnPatternsAndStamps(GraphicsEditor *editor)
 {
   if (editor->patternsChanged != 0) {
     if (gEditLock == EDIT_LOCK_3) {
-      if (gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT) {
+      if (gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL) {
         WriteChecksummedSaveBlock(((u32)gSaveManager), 3, (u32 *)editor->patternData, PATTERN_SET_BYTES);
       }
       else {
         WriteChecksummedSaveBlock(((u32)gSaveManager), 2, (u32 *)editor->patternData, PATTERN_SET_BYTES);
       }
     }
-    else if (gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT) {
+    else if (gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL) {
       WriteChecksummedSaveBlock(((u32)gSaveManager), 1, (u32 *)editor->patternData, PATTERN_SET_BYTES);
     }
     else {
@@ -52,14 +52,14 @@ void SaveOwnPatternsAndStamps(GraphicsEditor *editor)
   }
   if (editor->stampsChanged != 0) {
     if (gEditLock == EDIT_LOCK_3) {
-      if (gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT) {
+      if (gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL) {
         WriteChecksummedSaveBlock(((u32)gSaveManager), 7, (u32 *)editor->stampData, STAMP_SET_BYTES);
       }
       else {
         WriteChecksummedSaveBlock(((u32)gSaveManager), 6, (u32 *)editor->stampData, STAMP_SET_BYTES);
       }
     }
-    else if (gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT) {
+    else if (gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL) {
       WriteChecksummedSaveBlock(((u32)gSaveManager), 5, (u32 *)editor->stampData, STAMP_SET_BYTES);
     }
     else {

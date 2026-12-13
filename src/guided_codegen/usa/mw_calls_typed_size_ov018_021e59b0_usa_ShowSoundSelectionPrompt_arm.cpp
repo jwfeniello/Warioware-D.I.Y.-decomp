@@ -9,8 +9,8 @@
 #define GetMessageString target_0200c3cc
 #define ActivateButtonAndPlaySound target_02037bd4
 #define SetWidgetTextFromTable target_02037c78
-#define SetSelectionPromptLayout target_02038880
-#define ConfigurePromptWindow_0203812c target_0203812c
+#define SetPromptLayout target_02038880
+#define ShowPromptPair target_0203812c
 #define LoadUpperScoreBackground target_021ea640
 #define SetSoundEditorPanelFlags_021e6f48 target_021e6f48
 #define ResetInstrumentPickerSprites target_021deb10
@@ -26,9 +26,9 @@ extern int gMusicEditPatternIndex, gMusicEditTrack;
 int IsEditedPatternLocked(NoteEditor *), GetMessageString(u8 *, int);
 void ActivateButtonAndPlaySound(NoteEditor *, MusicWidget *, int, int, int),
     SetWidgetTextFromTable(NoteEditor *, MusicWidget *, int),
-    SetSelectionPromptLayout(NoteEditor *, int, int, int, int, int, int, int, int, MusicImage *, int,
+    SetPromptLayout(NoteEditor *, int, int, int, int, int, int, int, int, MusicImage *, int,
                     int, int, int, int, int, int),
-    ConfigurePromptWindow_0203812c(NoteEditor *, MusicInstrumentPicker *, MemberCallbackRecord, MemberCallbackRecord,
+    ShowPromptPair(NoteEditor *, MusicInstrumentPicker *, MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord, MemberCallbackRecord),
     LoadUpperScoreBackground(NoteEditor *), SetSoundEditorPanelFlags_021e6f48(NoteEditor *, int);
 void ResetInstrumentPickerSprites(MusicInstrumentPicker *);
@@ -52,7 +52,7 @@ extern "C" void OpenInstrumentPickerPrompt(NoteEditor *editor,
   editor->pickerValue = (u8)EDIT_PATTERN.instrument[gMusicEditTrack];
   if (editor->pickerValue > MUSIC_INSTRUMENTS - 1)
     editor->pickerValue = MUSIC_INSTRUMENTS - 1;
-  SetSelectionPromptLayout(editor, 1, 0, 30, 21, 7, 1, 18, 2, &editor->images[0],
+  SetPromptLayout(editor, 1, 0, 30, 21, 7, 1, 18, 2, &editor->images[0],
                   GetMessageString(gMessageBank,
                                   gMusicEditTrack != MUSIC_RHYTHM_TRACK ? 0x12000a : 0x120009),
                   768, 4, 1, 2, 11, 12);
@@ -65,7 +65,7 @@ extern "C" void OpenInstrumentPickerPrompt(NoteEditor *editor,
   p47.encodedThisAdjustment -= 112;
   p48 = target_02207820[48];
   p48.encodedThisAdjustment -= 112;
-  ConfigurePromptWindow_0203812c(editor, &editor->picker, p48, p47, p96, p45);
+  ShowPromptPair(editor, &editor->picker, p48, p47, p96, p45);
   int instrument = (u8)EDIT_PATTERN.instrument[gMusicEditTrack];
   SetWidgetTextFromTable(editor, button, instrument + (gMusicEditTrack == MUSIC_RHYTHM_TRACK ? PICKER_RHYTHM_ICONS : 0));
   LoadUpperScoreBackground(editor);

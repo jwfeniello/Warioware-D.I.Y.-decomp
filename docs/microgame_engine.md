@@ -485,10 +485,12 @@ stored copy has the adjustment lowered by 0x70 = 2 * 0x38, which turns
 | `0x0C84` | `widgets[3]` | 0xC8-byte widgets; [0]'s step scrolls a BG, [2] animates the message bar |
 | `0x0EDC` | `panel` | `ConstructPanel` |
 | `0x22E0` | `paletteCycleTime` | `UpdatePromptPaletteCycle` (below) |
+| `0x22E4` | `helpText` | the sub screen's scrolling help text (`SceneHelpText`: text pointer `+0x40`, changed flag `+0x50`); `InitAudioStreamFields`, `ResetScrollState`, `SetModeIfChanged` (menus ov002, ov008, ov012-ov015) |
 | `0x233C` | `barImages[2]` | the message bar's 27 x 3-tile canvases |
 | `0x238C` | `barTilemap` | the bar's frames (`LoadScreenTilemap`) |
 | `0x23A0` / `0x23B8` | `barCanvas`, `barTextCanvas` | NitroSystem character and text canvases |
-| `0x23C8`-`0x23D8` | `barMessage`, `barShownMessage`, `barDefaultMessage`, `barPendingMessage`, `barText` | `SetWidgetValueAndAnimate`, `UpdateMessageBar`, `DrawMessageBarText` |
+| `0x23C8`-`0x23D8` | `barMessage`, `barShownMessage`, `barDefaultMessage`, `barPendingMessage`, `barText` | text pointers: `SetWidgetValueAndAnimate`, `UpdateMessageBar`, `DrawMessageBarText`; `DrawNextMessageGlyph` draws `barMessage` one character a call and steps it |
+| `0x23DC` / `0x23E0` / `0x23E4` | `barPenX`, `barPenY`, `barColor` | the pen of `DrawNextMessageGlyph` (reset to 2, 1; a newline: x 2, y + 11) and the text colour (2 after a reset, colour tags change it) |
 | `0x23E5` | `barAlternate` | 1 at construction; with the default message shown, the bar uses its alternate frame |
 | `0x23E8` | `messageWindow` | `InitMessageWindow` |
 | `0x24C0` | `unknown24C0` | ov019's `MicrogameEditor.idleTimer` |
@@ -517,7 +519,8 @@ button hides the buttons and `promptControl`, redraws the bare window and
 plays sound 8, 6 or 7, then `closeSound`. Closing shrinks the window to
 nothing (max(width, height) / 2 steps), hides `promptList` and calls the
 chosen button's callback. `ClosePromptSingleAlt` is a copy of the
-single-button close (table entry 7; no user found). Which button pressed
+single-button close (table entry 7, `SCENE_STEP_CLOSE_SINGLE_ALT`;
+`HideTransferPromptControls`, `0x020387D4`, starts it). Which button pressed
 calls which handler is set by the button descriptions
 (`data_020C173C` ...), *probably* through their press handlers.
 
@@ -778,7 +781,7 @@ attributes `+0x164`, whose bits 12-15 the scene sets to 9 (*probably* the
 OAM palette). `PlayButton` (0x174) adds a flag byte at `+0x172` (bit 6 set
 for a shown round button). `PlayList` (0xD8): `timer` `+0x0C`, `receiver` /
 `step` `+0x58` / `+0x5C`, `done` `+0xB4`. `PlayLabel` (0xDC): position
-`+0x14`, `highlighted` `+0xD8`. `PlayFade` (0xDC): bit 0 of `+0x21`,
+`+0x14`, `highlighted` `+0xD8`. The fade (`SceneFade` of wwdiy/menu_ui.h, 0xDC): bit 0 of `+0x21`,
 `motion`, `receiver`, `done` `+0xB4`, `sound` `+0xC0`.
 
 ### Scene fields
@@ -1055,10 +1058,9 @@ The ITCM also holds the NitroSDK `OS_IrqHandler` (`01FFDEDC`) and
   move fields at bits 8-11 mean exactly; what the editor's message
   0x14018B (win kind 3) says.
 - Scene base: the meaning of `SceneWidget.callbackA4`, `SceneList.flag21`,
-  the bytes `0x198`, `0x23E4`, `0x23E6` and the ints `0x23DC` / `0x23E0`;
+  the bytes `0x198` and `0x23E6`;
   which buttons' press handlers are the `DismissPromptWindow_*` routines
-  (the button descriptions `data_020C167C`-`data_020C17FC` are not decoded);
-  what starts table entry 7 (`ClosePromptSingleAlt`).
+  (the button descriptions `data_020C167C`-`data_020C17FC` are not decoded).
 - Play scene: what modes 0, 4, 5, 7, 9 and 11 are in the game's menus;
   which slot B overlay goes with which mode; step entries 12 (`0200FC40`)
   and 22 (no user seen); `flag6` (nothing matched sets it); what

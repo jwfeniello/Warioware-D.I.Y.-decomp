@@ -4,10 +4,10 @@
 #define gBgLayers target_021a0ad0
 #define LoadScreenTilemap target_02009380
 #define gScreens target_020c94f4
-#define ConstructSceneControlBase target_02008c18
+#define ConstructTilemap target_02008c18
 #define FillTilemapRange target_02008e20
 #define LoadTwoResources target_0200136c
-#define DestructImageBufferC target_02008c44
+#define DestructTilemap target_02008c44
 #define CopyTilemapRectangle target_0200906c
 #define DrawTileGraphicToLayers target_020169b0
 /* NAMES END */
@@ -25,8 +25,8 @@ extern char target_0220f198[]; /* "GTCE0.NSCR" */
 extern char target_0220f370[]; /* "GTCE1.NSCR" */
 extern char target_0220f37c[]; /* "GTCE2.NSCR" */
 extern s32 LoadTwoResources();
-extern s32 ConstructSceneControlBase();
-extern s32 DestructImageBufferC();
+extern s32 ConstructTilemap();
+extern s32 DestructTilemap();
 extern s32 FillTilemapRange();
 extern s32 CopyTilemapRectangle();
 extern s32 LoadScreenTilemap();
@@ -43,7 +43,7 @@ extern s32 DrawTileGraphicToLayers();
  * layer settings 0x64 and 0x70 to 2 and 3; tab 1 copies a 24 x 16 tile
  * area of GTCE2.NSCR (a temporary tilemap) to (4, 4). */
 void LoadEditorTabBackground(MicrogameEditor *editor, u8 firstScreen) {
-    /* A tilemap buffer like MicrogameEditor.tilemaps (ConstructSceneControlBase). */
+    /* A tilemap buffer like MicrogameEditor.tilemaps (ConstructTilemap). */
     struct { void *methods; void *data; u16 dimensions[4]; u8 flags; } tilemap;
 
     LoadTwoResources(target_0220f170);
@@ -65,11 +65,11 @@ void LoadEditorTabBackground(MicrogameEditor *editor, u8 firstScreen) {
         } else {
             LoadScreenTilemap(gBgLayers, target_0220f370, 0, 0);
         }
-        ConstructSceneControlBase(&tilemap);
+        ConstructTilemap(&tilemap);
         LoadScreenTilemap(&tilemap, target_0220f37c, 0, 0);
         CopyTilemapRectangle(gBgLayers, 4, 4, 24, 16, &tilemap, 4, 4);
         FillTilemapRange(target_021a0b0c, 0);
-        DestructImageBufferC(&tilemap);
+        DestructTilemap(&tilemap);
         return;
     }
 }

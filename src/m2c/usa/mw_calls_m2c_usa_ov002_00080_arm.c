@@ -3,36 +3,41 @@
 #define SaveAndReleaseScene ov002_021e4fa0_usa_m2c
 #define CallClearBgFlagAndCallbacks ov002_021e5434_usa_m2c
 #define SaveAndCloseScene ov002_021e4e80_usa_m2c
+#define ReplaceSceneMode target_02002288
+#define ReturnToPreviousScene target_020022b0
 #define CloseSceneFileAndWaitDevice target_0202c1a4
-#define gSaveManager target_021a2d24
-#define SetSpriteAnimation target_02002288
-#define SetSceneDirtyFlag target_020022b0
 #define ClearBgFlagAndCallbacks target_021e5390
+#define gSaveManager target_021a2d24
+#define gSaveWorkBuffer target_021a5d24
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
-typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/shop.h"
 
- SetSpriteAnimation();
- SetSceneDirtyFlag();
+/* Declared without prototypes, as the matched code was compiled. */
+ ReplaceSceneMode();
+ ReturnToPreviousScene();
  CloseSceneFileAndWaitDevice();
  ClearBgFlagAndCallbacks();
 extern M2C_UNK gSaveManager;
-extern M2C_UNK target_021a5d24;
+extern M2C_UNK gSaveWorkBuffer;
 
-void SaveAndReleaseScene(void *arg0) {
-    CloseSceneFileAndWaitDevice(&gSaveManager, &target_021a5d24);
-    SetSceneDirtyFlag(M2C_FIELD(arg0, s32 *, 0x10));
+/* Step: waits for the save file to close, then marks the scene manager's
+ * scene as finished (ReturnToPreviousScene), probably leaving the shop. */
+void SaveAndReleaseScene(ShopScene *scene) {
+    CloseSceneFileAndWaitDevice(&gSaveManager, &gSaveWorkBuffer);
+    ReturnToPreviousScene(scene->base.manager);
 }
 
+/* Step wrapper around ClearBgFlagAndCallbacks. */
 void CallClearBgFlagAndCallbacks(void) {
     ClearBgFlagAndCallbacks();
 }
 
-void SaveAndCloseScene(void *arg0) {
-    CloseSceneFileAndWaitDevice(&gSaveManager, &target_021a5d24);
-    SetSpriteAnimation(M2C_FIELD(arg0, s32 *, 0x10), 0x11);
+/* Step: waits for the save file to close, then requests scene mode 0x11.
+ * 0x02002288 (named ReplaceSceneMode) stores the mode at manager + 0x70
+ * as RequestSceneMode does, but sets the flag at + 0xA0 instead of + 0xA1. */
+void SaveAndCloseScene(ShopScene *scene) {
+    CloseSceneFileAndWaitDevice(&gSaveManager, &gSaveWorkBuffer);
+    ReplaceSceneMode(scene->base.manager, 0x11);
 }
-

@@ -2,7 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestructMicrogameScene_021e8474 ov021_021e8474_usa_ghidra
 #define DestroyArray target_020b6020
-#define DestructImageBufferC target_02008c44
+#define DestructTilemap target_02008c44
 #define DestructWidget_02012898 target_02012898
 #define FreeHeapLocked target_0200274c
 #define DestructImageBuffer target_01ff81fc
@@ -24,7 +24,7 @@ extern u8 target_021ede50[];
 extern u8 target_021edeb0[];
 extern u8 target_021edfb0[];
 extern void * DestructImageBuffer();
-extern void * DestructImageBufferC();
+extern void * DestructTilemap();
 extern void FreeHeapLocked();
 extern void DestroyArray();
 
@@ -77,21 +77,21 @@ undefined * DestructMicrogameScene_021e8474(undefined *arg0)
   DestroyArray((int)(arg0 + 0x43138),3,0x170,DestructWidget_02012898);
   DestroyArray((int)(arg0 + 0x42898),6,0x170,DestructWidget_02012898);
   DestroySoundHandle((int)(arg0 + 0x42890));
-  DestroyArray((int)(arg0 + 0x42854),3,0x14,DestructImageBufferC);
-  DestroyArray((int)(arg0 + 0x427dc),6,0x14,DestructImageBufferC);
-  DestroyArray((int)(arg0 + 0x42764),6,0x14,DestructImageBufferC);
-  DestroyArray((int)(arg0 + 0x42714),4,0x14,DestructImageBufferC);
-  DestroyArray((int)(arg0 + 0x4269c),6,0x14,DestructImageBufferC);
-  DestructImageBufferC(arg0 + 0x42688);
-  DestructImageBufferC(arg0 + 0x42674);
-  DestroyArray((int)(arg0 + 0x42624),4,0x14,DestructImageBufferC);
-  DestroyArray((int)(arg0 + 0x425d4),4,0x14,DestructImageBufferC);
-  DestroyArray((int)(arg0 + 0x42584),4,0x14,DestructImageBufferC);
-  DestroyArray((int)(arg0 + 0x42534),4,0x14,DestructImageBufferC);
-  DestroyArray((int)(arg0 + 0x424bc),6,0x14,DestructImageBufferC);
-  DestroyArray((int)(arg0 + 0x42444),6,0x14,DestructImageBufferC);
-  DestructImageBufferC(arg0 + 0x42430);
-  DestroyArray((int)(arg0 + 0x423f4),3,0x14,DestructImageBufferC);
+  DestroyArray((int)(arg0 + 0x42854),3,0x14,DestructTilemap);
+  DestroyArray((int)(arg0 + 0x427dc),6,0x14,DestructTilemap);
+  DestroyArray((int)(arg0 + 0x42764),6,0x14,DestructTilemap);
+  DestroyArray((int)(arg0 + 0x42714),4,0x14,DestructTilemap);
+  DestroyArray((int)(arg0 + 0x4269c),6,0x14,DestructTilemap);
+  DestructTilemap(arg0 + 0x42688);
+  DestructTilemap(arg0 + 0x42674);
+  DestroyArray((int)(arg0 + 0x42624),4,0x14,DestructTilemap);
+  DestroyArray((int)(arg0 + 0x425d4),4,0x14,DestructTilemap);
+  DestroyArray((int)(arg0 + 0x42584),4,0x14,DestructTilemap);
+  DestroyArray((int)(arg0 + 0x42534),4,0x14,DestructTilemap);
+  DestroyArray((int)(arg0 + 0x424bc),6,0x14,DestructTilemap);
+  DestroyArray((int)(arg0 + 0x42444),6,0x14,DestructTilemap);
+  DestructTilemap(arg0 + 0x42430);
+  DestroyArray((int)(arg0 + 0x423f4),3,0x14,DestructTilemap);
   DestructImageBuffer(arg0 + 0x423cc);
   DestructImageBuffer(arg0 + 0x423a4);
   DestroyArray((int)(arg0 + 0x4232c),3,0x28,DestructImageBuffer);

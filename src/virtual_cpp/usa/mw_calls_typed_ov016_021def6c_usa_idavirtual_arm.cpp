@@ -2,8 +2,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CallMember38Virtual08_021def6c ov016_021def6c_usa_idavirtual
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/ship_screen.h"
 
+/* The scene's control (SceneBase.control) as a C++ object; only its
+ * virtual slot 8 is called here. */
 struct VirtualInterface0 {
     virtual void method_0();
     virtual void method_1();
@@ -16,8 +18,9 @@ struct VirtualInterface0 {
     virtual void invoke();
 };
 
-extern "C" void  CallMember38Virtual08_021def6c(void *a1)
+/* Virtual slot 9 of the ship screen: calls virtual slot 8 of its control
+ * (meaning unknown). */
+extern "C" void CallMember38Virtual08_021def6c(ShipScreen *ship)
 {
-  ((VirtualInterface0 *)((char *)a1 + 56))->invoke();
+  ((VirtualInterface0 *)&ship->base.control)->invoke();
 }
-

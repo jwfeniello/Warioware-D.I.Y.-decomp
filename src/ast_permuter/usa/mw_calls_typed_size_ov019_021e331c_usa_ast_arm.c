@@ -6,7 +6,7 @@
 #define gMessageBank target_021a2760
 #define gEditLock target_021a2c24
 #define ActivateButtonAndPlaySound target_02037bd4
-#define ConfigurePromptPositions_02038a28 target_02038a28
+#define ShowSizedPromptChoice2 target_02038a28
 #define SetEditorPanelInputDisabled target_021e31d0
 #define InitEditorLayout target_021e943c
 /* NAMES END */
@@ -24,7 +24,7 @@ extern s32 gMessageBank;
 extern s32 gEditLock;   /* edit permission */
 s8 *  GetMessageString(M2C_UNK *, s32, s32, s32);
 void ActivateButtonAndPlaySound();
-void ConfigurePromptPositions_02038a28();
+void ShowSizedPromptChoice2();
 void SetEditorPanelInputDisabled();
 void InitEditorLayout();
 
@@ -59,5 +59,5 @@ void HandleEditorPromptButton(MicrogameEditor *editor, void *button)
   yesAdjustment = target_0220b5e0[141].words[1] - 0x70;
   onYes.words[1] = yesAdjustment;
   message = GetMessageString(&gMessageBank, 0x140056, yesAdjustment, target_0220b5e0[141].words[0]);
-  ConfigurePromptPositions_02038a28(editor, editor->tilemaps[9], (s32) message, 0x280, onYes, onNo, gNoCallback);
+  ShowSizedPromptChoice2(editor, editor->tilemaps[9], (s32) message, 0x280, onYes, onNo, gNoCallback);
 }

@@ -6,57 +6,54 @@
 #define PlaySoundEffectAlt target_02005bb0
 #define SetControlPositionAndRefresh target_0200ef44
 /* NAMES END */
+#include "wwdiy/record_player.h"
 typedef unsigned char u8;
-struct Part {
-  u8 pad[0xe0];
-  short y;
-};
 extern "C" {
 extern u8 gTouchInput[];
 unsigned short *GetTouchPosition(void *);
 void PlaySoundEffect(void *, int), PlaySoundEffectAlt(void *, int),
     SetControlPositionAndRefresh(void *, short, short);
 }
-struct Group {
-  u8 pad[0x9900];
-  Part parts[1];
-};
 
-extern "C" void DragRecordScrollThumb(u8 *s) {
+/* Called every frame while the scroll thumb is held: moves the thumb with
+ * the stylus inside its range, scrolls the list to the matching position,
+ * keeps the play marker on the current record's row, and starts or stops
+ * the thumb's move sound as it moves or stops. */
+extern "C" void DragRecordScrollThumb(RecordPlayer *player) {
   int touch = GetTouchPosition(gTouchInput)[1];
-  int y = (*(int *)(s + 0x11f68)) + (touch - (*(int *)(s + 0x11f58)));
-  int top = (*(int *)(s + 0x11f88)), range = (*(int *)(s + 0x11fac)),
+  int y = player->thumbY + (touch - player->touchY);
+  int top = player->thumbPieceY[0], range = player->thumbRange,
       bottom = top + range;
   if (y < top)
     y = top;
   if (y > bottom)
     y = bottom;
-  int old = (*(int *)(s + 0x11930));
+  int old = player->scrollTarget;
   int ratio = ((y - top) << 12) / range;
-  int pos = (*(int *)(s + 0x11938)) * ratio / 4096;
-  (*(int *)(s + 0x1192c)) = pos;
-  (*(int *)(s + 0x11930)) = pos;
-  int offset = (*(int *)(s + 0x1192c));
-  int index = *(int *)(s + (*(int *)(s + 0x11c40)) * 4 + 0x11c44);
-  SetControlPositionAndRefresh(s + 0x872c, 124,
-                  (index - offset / 16) * 16 + 90 - offset % 16);
-  if (!s[0x19038]) {
-    if (old == (*(int *)(s + 0x11930))) {
-      PlaySoundEffectAlt(s + 0xf350, 1);
-      s[0x19038] = 1;
+  int pos = player->scrollMax * ratio / 4096;
+  player->scroll = pos;
+  player->scrollTarget = pos;
+  int offset = player->scroll;
+  int index = player->order[player->current];
+  SetControlPositionAndRefresh(&player->list[RECORD_LIST_PLAY_MARKER], RECORD_MARKER_X,
+                  (index - offset / RECORD_ROW_HEIGHT) * RECORD_ROW_HEIGHT +
+                      RECORD_LIST_TOP - offset % RECORD_ROW_HEIGHT);
+  if (!player->thumbStill) {
+    if (old == player->scrollTarget) {
+      PlaySoundEffectAlt(player->sound, 1);
+      player->thumbStill = 1;
     }
-  } else if (old != (*(int *)(s + 0x11930))) {
-    PlaySoundEffect(s + 0xf350, 46);
-    s[0x19038] = 0;
+  } else if (old != player->scrollTarget) {
+    PlaySoundEffect(player->sound, RECORD_SOUND_THUMB_MOVE);
+    player->thumbStill = 0;
   }
-  for (int i = 0; i < 9; i++)
-    *(short *)(s + i * 368 + 0x99f2) = *(int *)(s + i * 4 + 0x11f88);
-  (*(short *)(s + 0xa6e2)) = (*(short *)(s + 0x99f2)) - 2;
-  (*(short *)(s + 0xa852)) = (*(short *)(s + 0xa572)) + 2;
-  short delta = y - (*(int *)(s + 0x11f88));
-  for (int i = 0; i < 9; i++)
-    ((Group *)(s + i * 368 + 0x12))->parts[0].y =
-        delta + ((Group *)(s + i * 368 + 0x12))->parts[0].y;
-  (*(short *)(s + 0xa6e2)) += delta;
-  (*(short *)(s + 0xa852)) += delta;
+  for (int i = 0; i < RECORD_THUMB_PIECES; i++)
+    player->list[RECORD_LIST_THUMB + i].y = player->thumbPieceY[i];
+  player->list[RECORD_LIST_THUMB_TOP].y = player->list[RECORD_LIST_THUMB].y - 2;
+  player->list[RECORD_LIST_THUMB_BOTTOM].y = player->list[RECORD_LIST_THUMB + 8].y + 2;
+  short delta = y - player->thumbPieceY[0];
+  for (int i = 0; i < RECORD_THUMB_PIECES; i++)
+    player->list[RECORD_LIST_THUMB + i].y = delta + player->list[RECORD_LIST_THUMB + i].y;
+  player->list[RECORD_LIST_THUMB_TOP].y += delta;
+  player->list[RECORD_LIST_THUMB_BOTTOM].y += delta;
 }

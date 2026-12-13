@@ -5,29 +5,28 @@
 #define gNoCallback target_020bfc00
 #define ShowControlWithParams target_02012198
 #define CallInitializeScenePromptControls target_0203566c
+#define InitComicPlayerDisplay target_021de9d8
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/comic_player.h"
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK gNoCallback;
-void ShowControlWithParams(void *, s32, s32, s32, u8);
+extern SceneCallback gNoCallback;
+void ShowControlWithParams(void *, int, int, int, unsigned char);
 void CallInitializeScenePromptControls(void);
-void target_021de9d8(void *);
+void InitComicPlayerDisplay(ComicPlayer *);   /* func_ov028_021de9d8, the display setup */
 
-void InitSceneFadeAndResetPos_021de8dc(void *arg0) {
+/* A scene virtual function: sets up the prompt controls and the display,
+ * then fades in. CallInitializeScenePromptControls gets the scene in r0
+ * from the entry, as the retail code does. */
+void InitSceneFadeAndResetPos_021de8dc(ComicPlayer *scene) {
     CallInitializeScenePromptControls();
-    target_021de9d8(arg0);
-    ShowControlWithParams(arg0 + 0x3158, 1, 0x10, 1, 1U);
-    M2C_FIELD(arg0, Copy2 *, 0x320c) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
+    InitComicPlayerDisplay(scene);
+    ShowControlWithParams(&scene->fade, COMIC_FADE_IN, COMIC_FADE_COLOR, 1, 1U);
+    scene->fade.done = gNoCallback;
 }
 
-void InitSceneFadeAndResetPos_021de988(void *arg0) {
-    target_021de9d8(arg0);
-    ShowControlWithParams(arg0 + 0x3158, 1, 0x10, 1, 1U);
-    M2C_FIELD(arg0, Copy2 *, 0x320c) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
+/* A scene virtual function: sets up the display and fades in. */
+void InitSceneFadeAndResetPos_021de988(ComicPlayer *scene) {
+    InitComicPlayerDisplay(scene);
+    ShowControlWithParams(&scene->fade, COMIC_FADE_IN, COMIC_FADE_COLOR, 1, 1U);
+    scene->fade.done = gNoCallback;
 }
-

@@ -4,6 +4,7 @@
 #define ReadScriptBoolean target_0204c52c
 #define ResolveScriptVariableOperandU8 target_0204c6d4
 #define JumpToScriptLabel target_02034f04
+#define gTutorialScript target_021cc990
 /* NAMES END */
 #include "src/guided_codegen/usa/script_command.h"
 
@@ -21,7 +22,7 @@ extern "C" int BranchOnSlotState(u8 *script) {
   if (label != 255) {
     if ((active && *(u8 **)(script + slot * 8 + 0x128)) ||
         (!active && !*(u8 **)(script + slot * 8 + 0x128))) {
-      JumpToScriptLabel(target_021cc990, label, 0);
+      JumpToScriptLabel(gTutorialScript, label, 0);
       return 0;
     }
   }

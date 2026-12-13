@@ -3,7 +3,7 @@
 #define gMusicSong target_021a2c1c
 #define PlaySoundEffectAlt target_02005bb0
 #define gArrangementLayoutX target_0220b5de
-#define HideEditorPanelWithMotion target_02039864
+#define ReturnMessageBar target_02039864
 #define PlaySoundEffect target_02005ba4
 #define SetArrangementMode target_021f66a4
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
@@ -22,7 +22,7 @@ extern "C" {
 extern MemberCallbackRecord target_0220a244[];
 extern const short gArrangementLayoutX[]; /* layout x, see ArrangementLayout */
 extern MusicSong *gMusicSong;
-void HideEditorPanelWithMotion(ArrangementScene *), PlaySoundEffectAlt(MusicSound *, int),
+void ReturnMessageBar(ArrangementScene *), PlaySoundEffectAlt(MusicSound *, int),
     PlaySoundEffect(MusicSound *, int), SetArrangementMode(ArrangementScene *, int),
     MoveWidgetToAbsolutePositionAlt(MusicWidget *, short, short, unsigned short, int),
     SetSpriteAnimationIndex(u8 *, int), MoveArrangementPlaybackToSlot(ArrangementScene *, int),
@@ -50,7 +50,7 @@ short GetArrangementBarY(ArrangementScene *, int);
  * the count to pattern_count and refreshes the time digits and pattern
  * highlights. */
 extern "C" void DropArrangementEndMarker(ArrangementScene *scene, MusicWidget *widget) {
-  HideEditorPanelWithMotion(scene);
+  ReturnMessageBar(scene);
   *(MemberCallbackRecord *)&widget->callback74 = gNoCallback;
   *(MemberCallbackRecord *)&widget->callback5C = gNoCallback;
   PlaySoundEffectAlt(&scene->soundEffects, 1);

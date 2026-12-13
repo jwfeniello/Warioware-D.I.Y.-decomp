@@ -1,8 +1,7 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define GetMenuEntryStatusByKind ov002_021ebd1c_usa_recovered_types
-#define GetItemStatus target_0202a48c
+#define IsRankableItem ov002_021ebd1c_usa_recovered_types
 #define GetSaveRecordTableEntry target_0202a41c
+#define GetItemStatus target_0202a48c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -10,22 +9,27 @@ typedef int s32;
 s32 GetSaveRecordTableEntry();
 s32 GetItemStatus();
 
-s32 GetMenuEntryStatusByKind(s32 arg0, s32 arg1, u32 arg2, s32 arg3) {
-    s32 var_r0;
+/* Whether item `item` of group `group` takes part in the ranking
+ * (CollectScoredMenuEntries): for group 0 (own) when the save's slot holds
+ * a creation (GetSaveRecordTableEntry), for group 1 (built-in) when the
+ * item's status is 1 or 2 (obtained); else 0. `kind` is passed on as the
+ * SaveKind. */
+s32 IsRankableItem(s32 save, s32 group, u32 kind, s32 item) {
+    s32 result;
 
-    switch (arg1) {
+    switch (group) {
     case 0:
-        if (GetSaveRecordTableEntry(arg0, arg2, arg3) != 0) {
-            var_r0 = 1;
+        if (GetSaveRecordTableEntry(save, kind, item) != 0) {
+            result = 1;
         } else {
-            var_r0 = 0;
+            result = 0;
         }
-        return var_r0;
+        return result;
     case 1:
-        if (GetItemStatus(arg0, arg2, arg3) == 1) {
+        if (GetItemStatus(save, kind, item) == 1) {
             return 1;
         }
-        if (GetItemStatus(arg0, arg2, arg3) == 2) {
+        if (GetItemStatus(save, kind, item) == 2) {
             return 1;
         }
     default:

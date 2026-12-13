@@ -2,32 +2,34 @@
 #define gNoCallback target_020bfc00
 #define ActivateButtonAndPlaySound target_02037bd4
 #define SetSelectedEntryPanelCallback target_021e5c04
-#define ShowMenuEntryControl target_021e647c
+#define ChangeView target_021e647c
 #define CancelPendingSaveOperation target_0202c010
+#define gShopSlot target_021a2cc4
+#define gShopSteps target_021ef7c0
 #define gSaveManager target_021a2d24
 /* NAMES END */
 typedef unsigned char u8; typedef unsigned int u32;
 extern "C" {
 void ActivateButtonAndPlaySound(void *, int, int, int, int);
 void SetSelectedEntryPanelCallback(void *, int);
-void ShowMenuEntryControl(void *, int, int);
+void ChangeView(void *, int, int);
 void CancelPendingSaveOperation(void *);
-extern u32 target_021a2cc4;
+extern u32 gShopSlot;
 extern u32 gNoCallback[];
-extern u8 target_021ef7c0[];
+extern u8 gShopSteps[];
 extern u8 gSaveManager[];
 }
 #define B(o) ((u8 *)self + (o))
 #define W32(o) (*(u32 *)B(o))
-#define T(o) (*(u32 *)(target_021ef7c0 + (o)))
+#define T(o) (*(u32 *)(gShopSteps + (o)))
 #define DIFFERS(x, y, tx, ty) ((x) != (tx) || ((y) != (ty) && (x) != 0))
 
 extern "C" void ov002_021e381c_usa_Function(void *self, int arg)
 {
-    target_021a2cc4 = 0;
+    gShopSlot = 0;
     ActivateButtonAndPlaySound(self, arg, 0, 1, 0);
     SetSelectedEntryPanelCallback(self, 0);
-    ShowMenuEntryControl(self, 3, 0);
+    ChangeView(self, 3, 0);
     W32(0x2dc7c) = 0x2000;
     W32(0x90c0) = gNoCallback[0]; W32(0x90c4) = gNoCallback[1];
     W32(0x69b0) = gNoCallback[0]; W32(0x69b4) = gNoCallback[1];

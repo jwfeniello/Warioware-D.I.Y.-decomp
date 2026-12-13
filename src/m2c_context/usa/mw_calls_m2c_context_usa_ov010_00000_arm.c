@@ -1,17 +1,15 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define IsSceneGridEntryEmpty ov010_021dffc8_usa_context
+#define IsMedalLocked ov010_021dffc8_usa_context
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
+#include "wwdiy/diy_data.h"
 
-extern u8 target_021a5955;
+extern unsigned char gMedalStates[];
 
-s32 IsSceneGridEntryEmpty(void *arg0, s32 arg1) {
-    if ((&target_021a5955)[arg1] == 0) {
+/* Returns 1 when medal `medal` is MEDAL_LOCKED (not earned yet). */
+int IsMedalLocked(DiyData *data, int medal) {
+    if (gMedalStates[medal] == MEDAL_LOCKED) {
         return 1;
     }
     return 0;
 }
-

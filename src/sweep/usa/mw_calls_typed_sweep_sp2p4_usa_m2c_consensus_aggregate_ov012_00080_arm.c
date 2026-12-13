@@ -7,17 +7,16 @@
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_maker.h"
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK gNoCallback;
+extern SceneCallback gNoCallback;
 void SetControlVisibility(void *, s32);
 
-void ShowControlsAndClearCallback(void *arg0, void *arg1) {
-    SetControlVisibility(arg0 + 0x9A54, 1);
-    SetControlVisibility(arg0 + 0xC9C4, 1);
-    M2C_FIELD(arg0, u8 *, 0x58) = (u8) (M2C_FIELD(arg0, u8 *, 0x58) & ~0x80);
-    M2C_FIELD(arg1, Copy2 *, 0xb4) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
+/* Animation end callback: shows art buttons 0 and 33 again, unlocks the
+ * scene's input and clears the control's callback. */
+void ShowControlsAndClearCallback(MicrogameMaker *scene, MakerList *control) {
+    SetControlVisibility(&scene->artButtons[ART_BUTTON_BACKGROUND], 1);
+    SetControlVisibility(&scene->artButtons[33], 1);
+    scene->base.control.flags = (u8) (scene->base.control.flags & ~MAKER_LOCKED);
+    control->done = gNoCallback;
 }
-

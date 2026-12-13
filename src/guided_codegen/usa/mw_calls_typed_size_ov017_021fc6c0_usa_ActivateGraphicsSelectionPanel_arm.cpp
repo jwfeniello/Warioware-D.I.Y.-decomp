@@ -4,8 +4,8 @@
 #define gSaveManagerHigh target_021cad24
 #define gGraphicsMenuObject target_021a2c64
 #define gNoCallback target_020bfc00
-#define ResetTextEditorState target_0203b330
-#define OpenTextInputEditor target_0203b350
+#define ResetKeyboardResult target_0203b330
+#define SetKeyboardText target_0203b350
 #define ActivateButtonAndPlaySound target_02037bd4
 #define RestartControlAnimation target_0200f274
 #define SetAnimationCallback target_0200ee5c
@@ -21,7 +21,7 @@ extern GraphicsAppState gSaveManagerHigh;
 extern int gGraphicsMenuObject; /* object chosen on the object screen */
 /* The object screen's callback table and the empty callback. */
 extern MemberCallbackRecord target_02205524[], gNoCallback;
-void ResetTextEditorState(GraphicsTextEditor *), OpenTextInputEditor(GraphicsTextEditor *, u8 *),
+void ResetKeyboardResult(GraphicsTextEditor *), SetKeyboardText(GraphicsTextEditor *, u8 *),
     SetAnimationActive(GraphicsWidget *, int),
     ActivateButtonAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int),
     RestartControlAnimation(void *, int), SetAnimationCallback(void *, int, MemberCallbackRecord),
@@ -40,8 +40,8 @@ u8 *GetObjectName(u8 *, int);
  * object name labels. */
 extern "C" void PressObjectSizeBack(GraphicsObjectMenu *menu, GraphicsWidget *button) {
   ActivateButtonAndPlaySound(menu, button, 0, 1, 0);
-  ResetTextEditorState(&menu->nameEditor);
-  OpenTextInputEditor(&menu->nameEditor, GetObjectName(gSaveManagerHigh.game, gGraphicsMenuObject));
+  ResetKeyboardResult(&menu->nameEditor);
+  SetKeyboardText(&menu->nameEditor, GetObjectName(gSaveManagerHigh.game, gGraphicsMenuObject));
   SetAnimationActive(&menu->nameEditor.buttons[1], 1);
   RestartControlAnimation(&menu->vtable38, 8);
   {

@@ -1,50 +1,48 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShowSaveRestorePrompt ov013_021e13d8_usa_point_update
+#define FadeOutRecordHome ov013_021e13d8_usa_point_update
 #define ResetMenuSoundState target_02005f8c
 #define ShowControlWithParams target_02012198
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/record_home.h"
+
 typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-
-extern M2C_UNK target_020ca010;
-extern M2C_UNK target_0219f010;
-extern M2C_UNK target_021e3440;
+extern unsigned char target_020ca010[];  /* probably the menu music player */
+extern unsigned char target_0219f010[];
+extern SceneCallback gRecordHomeHandlers[];
 void ResetMenuSoundState(void *, s32);
-void ShowControlWithParams(void *, s32, s32, s32, u8);
+void ShowControlWithParams(void *, s32, s32, s32, unsigned char);
 
-void ShowSaveRestorePrompt(void *arg0) {
-    M2C_UNK outgoing_8;
-    M2C_UNK outgoing_4;
-    u8 outgoing_0;
-    s32 temp_r0;
-    s32 temp_r2;
-    s32 var_r0;
-    void *temp_r1;
+/* The scene mode below this screen that keeps the menu music playing. */
+#define MUSIC_KEEPING_MODE 3
 
-    outgoing_0 = 1;
-    ShowControlWithParams(arg0 + 0xC690, 2, 0x10, 1, outgoing_0);
+/* Leaves the screen (HOME_HANDLER_LEAVE_NOW and the end of the quit
+ * prompts): fades the screen out, then HOME_HANDLER_LEAVE; fades the menu
+ * music out unless the screen below is scene mode 3; clears the busy flag.
+ * The loads and stores are volatile, as in the matched source; plain
+ * accesses are scheduled differently. */
+void FadeOutRecordHome(RecordHome *home) {
+    RecordHomeManager *manager;
+    s32 top;
+    s32 below;
+
+    ShowControlWithParams(&home->fade, RECORD_HOME_FADE_OUT, RECORD_HOME_FADE_FRAMES, 1, 1);
     {
         struct Point { s32 x, y; } point;
-        point.x = M2C_FIELD(&target_021e3440, s32 *, 0x40);
-        point.y = M2C_FIELD(&target_021e3440, s32 *, 0x44) - 0x70;
-        *(struct Point *)&(VOL_FIELD(arg0, s32 *, 0xC744)) = point;
+        point.x = gRecordHomeHandlers[HOME_HANDLER_LEAVE].function;
+        point.y = gRecordHomeHandlers[HOME_HANDLER_LEAVE].adjust - SCENE_CALLBACK_ADJUST;
+        *(struct Point *)&((volatile RecordHome *)home)->fade.done = point;
     }
-    temp_r1 = VOL_FIELD(arg0, void **, 0x10);
-    temp_r0 = VOL_FIELD(temp_r1, s32 *, 0x6C) - 1;
-    if (temp_r0 >= 0) {
-        var_r0 = VOL_FIELD((temp_r1 + (temp_r0 * 4)), s32 *, 0x4C);
+    manager = ((volatile RecordHome *)home)->base.manager;
+    top = ((volatile RecordHomeManager *)manager)->depth - 1;
+    if (top >= 0) {
+        below = ((volatile RecordHomeManager *)manager)->stackModes[top];
     } else {
-        var_r0 = -1;
+        below = -1;
     }
-    if (var_r0 != 3) {
-        ResetMenuSoundState(&target_020ca010, 0x10);
+    if (below != MUSIC_KEEPING_MODE) {
+        ResetMenuSoundState(target_020ca010, HOME_MUSIC_FADE_FRAMES);
     }
-    VOL_FIELD(&target_0219f010, s8 *, 0xD3) = 0;
+    ((volatile unsigned char *)target_0219f010)[HOME_SYSTEM_BUSY] = 0;
 }

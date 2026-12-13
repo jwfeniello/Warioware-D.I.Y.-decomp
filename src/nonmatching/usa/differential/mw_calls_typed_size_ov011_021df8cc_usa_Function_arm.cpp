@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetupStaffRoll ov011_021df8cc_usa_Function
 #define SetControlVisibility target_0200ea20
 #define FillTilemapRange target_02008e20
 #define LoadCharacterGraphicsFile target_020088e0
@@ -16,7 +17,13 @@
 #define LoadSceneCharResource target_0200aff0
 #define gMessageBank target_021a2760
 #define gPalettes target_021a0a6c
-#define FreeSceneResources_021e0324 target_021e0324
+#define gStaffPauseButtonLayout target_021e5c84
+#define gStaffTargetLayout target_021e4320
+#define gStaffDigitLayout target_021e3b38
+#define gStaffStageLayout target_021e6084
+#define gStaffBoardObjectLayout target_021e4120
+#define gStaffPauseLayout target_021e5dcc
+#define FreeStaffRollResources target_021e0324
 #define InitializeScenePromptControls target_02035678
 #define LoadFile target_02001304
 #define NNS_G2dFontInitAuto target_02089fc4
@@ -30,6 +37,7 @@
 #define LoadAndRegisterTextureFile target_0200b360
 #define AttachSpriteWidgetToVector target_020114b0
 #define SetSpriteAnimationIndex target_0200aa2c
+#define SetupStaffSection target_021e06b8
 #define AdvanceSequenceCounter target_02001c50
 #define InitFallingSceneParticles target_021e23ec
 #define UpdateFallingSceneParticles target_021e24f4
@@ -81,14 +89,14 @@ extern char target_021e643c[];
 extern char target_021e644c[];
 extern char target_021e645c[];
 extern char target_021e646c[];
-extern u8 target_021e5c84[];
-extern u8 target_021e4320[];
-extern u8 target_021e3b38[];
-extern u8 target_021e6084[];
-extern u8 target_021e4120[];
-extern u8 target_021e5dcc[];
+extern u8 gStaffPauseButtonLayout[];
+extern u8 gStaffTargetLayout[];
+extern u8 gStaffDigitLayout[];
+extern u8 gStaffStageLayout[];
+extern u8 gStaffBoardObjectLayout[];
+extern u8 gStaffPauseLayout[];
 
-void FreeSceneResources_021e0324(u8 *);
+void FreeStaffRollResources(u8 *);
 void InitializeScenePromptControls(u8 *);
 void LoadTwoResources(const char *);
 u32 LoadFile(const char *, int);
@@ -112,7 +120,7 @@ void SetSpriteAnimParams(void *, u32, u32, int);
 void SetSpriteAnimationIndex(void *, int);
 void AttachChildToVector_02010eb0(void *, void *);
 void SetControlVisibility(void *, int);
-void target_021e06b8(u8 *);
+void SetupStaffSection(u8 *);
 void AdvanceSequenceCounter(void *, u32);
 void InitFallingSceneParticles(u8 *);
 void UpdateFallingSceneParticles(u8 *);
@@ -129,14 +137,14 @@ void ShowControlWithParams(void *, int, int, int, int);
 #define ADD_CHILD(o) AttachChildToVector_02010eb0(self + 0x38, self + (o))
 #define HIDE(o) SetControlVisibility(self + (o), 0)
 
-void ov011_021df8cc_usa_Function(u8 *self)
+void SetupStaffRoll(u8 *self)
 {
     int i;
     u32 h;
     u8 *p;
     u32 off;
 
-    FreeSceneResources_021e0324(self);
+    FreeStaffRollResources(self);
     InitializeScenePromptControls(self);
     LoadTwoResources(target_021e638c);
     h = LoadFile(target_021e6394, 0);
@@ -209,12 +217,12 @@ void ov011_021df8cc_usa_Function(u8 *self)
     U32(0x24c8) = LoadAndRegisterPaletteFile(self + 0x24d0, target_021e645c, 0);
     U32(0x24cc) = LoadAndRegisterTextureFile(self + 0x24d4, target_021e646c, 0);
 
-    MAKE_LIST(0x255c, 0x2634, target_021e5c84, 1);
-    MAKE_LIST(0x27a4, 0x287c, target_021e4320, 0x12);
-    MAKE_LIST(0x11f64, 0x1203c, target_021e3b38, 3);
-    MAKE_LIST(0x1248c, 0x12564, target_021e6084, 0xb);
-    MAKE_LIST(0x13534, 0x1360c, target_021e4120, 8);
-    MAKE_LIST(0x1418c, 0x14264, target_021e5dcc, 3);
+    MAKE_LIST(0x255c, 0x2634, gStaffPauseButtonLayout, 1);
+    MAKE_LIST(0x27a4, 0x287c, gStaffTargetLayout, 0x12);
+    MAKE_LIST(0x11f64, 0x1203c, gStaffDigitLayout, 3);
+    MAKE_LIST(0x1248c, 0x12564, gStaffStageLayout, 0xb);
+    MAKE_LIST(0x13534, 0x1360c, gStaffBoardObjectLayout, 8);
+    MAKE_LIST(0x1418c, 0x14264, gStaffPauseLayout, 3);
 
     for (i = 0; i < 0x50; i++) {
         p = self + 0x4334 + i * 0x170;
@@ -280,7 +288,7 @@ void ov011_021df8cc_usa_Function(u8 *self)
 
     U8(0x14948) = 0;
     U32(0x14964) = 0;
-    target_021e06b8(self);
+    SetupStaffSection(self);
     U32(0x14950) = 0;
     off = (*(u32 **)self)[-3];
     AdvanceSequenceCounter(self + 0x1494c, *(u32 *)(self + off + 0x1c));

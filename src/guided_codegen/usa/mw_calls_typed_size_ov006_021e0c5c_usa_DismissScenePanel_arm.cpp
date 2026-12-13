@@ -1,27 +1,32 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DismissScenePanel ov006_021e0c5c_usa_DismissScenePanel
+#define FinishEraseAllData ov006_021e0c5c_usa_DismissScenePanel
 #define gSaveManager target_021a2d24
-#define HideTransferPromptControls target_020387d4
+#define CancelPromptWindow target_020387d4
 #define UpdateSaveDayAndMacCheck target_0202b1b0
 #define ShowControlWithParams target_02012198
 #define ResetMenuSoundState target_02005f8c
 /* NAMES END */
-#include "src/guided_codegen/usa/member_callback.h"
+#include "wwdiy/factory_settings.h"
+#include "wwdiy/save.h"
 typedef unsigned char u8;
 extern "C" {
-extern u8 target_0219f010[], gSaveManager[], target_020ca010[];
-extern MemberCallbackRecord target_021e17a0;
-void HideTransferPromptControls(u8 *), UpdateSaveDayAndMacCheck(u8 *),
-    ShowControlWithParams(u8 *, int, int, int, int), ResetMenuSoundState(u8 *, int);
+extern u8 target_0219f010[], target_020ca010[];   /* see OpenSceneActionPrompt_021e0b70; the sound manager */
+extern SaveManager gSaveManager;
+void CancelPromptWindow(FactoryScene *), UpdateSaveDayAndMacCheck(SaveManager *),
+    ShowControlWithParams(void *, int, int, int, int), ResetMenuSoundState(u8 *, int);
 }
+#define UNKNOWN_0219F010_D3 0xD3
 
-extern "C" void DismissScenePanel(u8 *s) {
-  HideTransferPromptControls(s);
-  target_0219f010[0xd3] = 0;
-  UpdateSaveDayAndMacCheck(gSaveManager);
-  ShowControlWithParams(s + 0x5438, 2, 16, 1, 1);
-  MemberCallbackRecord cb = target_021e17a0;
-  cb.encodedThisAdjustment -= 112;
-  *(MemberCallbackRecord *)(s + 0x54ec) = cb;
+/* FACTORY_STEP_AFTER_ERASE: closes the prompt, clears the flag set by the
+ * erase, refreshes the save's day and console checks and fades out to
+ * FACTORY_STEP_RESTART. */
+extern "C" void FinishEraseAllData(FactoryScene *scene) {
+  CancelPromptWindow(scene);
+  target_0219f010[UNKNOWN_0219F010_D3] = 0;
+  UpdateSaveDayAndMacCheck(&gSaveManager);
+  ShowControlWithParams(&scene->fade, FACTORY_FADE_OUT, FACTORY_FADE_COLOR, 1, 1);
+  SceneCallback next = gFactorySteps[FACTORY_STEP_RESTART];
+  next.adjust -= SCENE_CALLBACK_ADJUST;
+  scene->fade.done = next;
   ResetMenuSoundState(target_020ca010, 16);
 }

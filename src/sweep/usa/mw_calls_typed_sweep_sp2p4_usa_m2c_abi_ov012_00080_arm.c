@@ -1,12 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CreateMicrogamePreviewRuntime ov012_021e7014_usa_m2c_abi_sweep_sp2p4_natural
-#define SetCreationCapacitySprite ov012_021e87d4_usa_m2c_abi_sweep_sp2p4_byte
-#define SetCreationPreviewSprite ov012_021e88a0_usa_m2c_abi_sweep_sp2p4_natural
+#define DrawGameStartPictures ov012_021e7014_usa_m2c_abi_sweep_sp2p4_natural
+#define ShowArtCapacityDigits ov012_021e87d4_usa_m2c_abi_sweep_sp2p4_byte
+#define ShowArtCapacityDigitsAlt ov012_021e88a0_usa_m2c_abi_sweep_sp2p4_natural
+#define DrawMicrogameThumbnail target_0202c934
+#define InitCanvasSurface target_01ff82f0
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
-#define InitCanvasSurface target_01ff82f0
-#define DrawMicrogameThumbnail target_0202c934
 #define _s32_div_f target_020b3f68
 #define DestructMicrogameRuntime target_01ff9ca0
 #define ResetMicrogameRuntime target_01ff9ccc
@@ -26,7 +26,7 @@ typedef unsigned long long u64;
 typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 #define NULL 0
-#define SECOND_REG(value) ((u32)((u64)(value) >> 32))
+#include "wwdiy/microgame_maker.h"
 
 M2C_UNK InitCanvasSurface();
 M2C_UNK DestructMicrogameRuntime();
@@ -38,78 +38,83 @@ M2C_UNK SetControlVisibility();
 M2C_UNK DrawMicrogameThumbnail();
 extern M2C_UNK gRandom;
 extern M2C_UNK gSaveManagerHigh;
-extern u64 target_020b3f68_pair();
 s32 * ConstructMicrogameRuntime_01ff9bc0();
 s32 * Alloc();
 s32 NextMicrogameRandomValue();
-s32 _s32_div_f();
 
-void CreateMicrogamePreviewRuntime(s32 arg0) {
-    s32 *var_r4;
+#define RUNTIME_SIZE 0x321E4       /* sizeof(MicrogameRuntime), wwdiy/microgame.h */
 
-    var_r4 = Alloc(0x321E4);
-    if (var_r4 != NULL) {
-        var_r4 = ConstructMicrogameRuntime_01ff9bc0();
+/* Builds a temporary microgame runtime on the game being edited (random
+ * seed), decodes its rules and draws the game's start into the four
+ * pictures: backgroundPicture and scenePicture at full size (24 x 16
+ * tiles), the small ones at scale 4 into 8 x 8 tiles. The third argument
+ * of DrawMicrogameThumbnail is 0 for the background pictures and 1 for the
+ * scene pictures (probably: with the objects). Then frees the runtime. */
+void DrawGameStartPictures(MicrogameMaker *scene) {
+    s32 *runtime;
+
+    runtime = Alloc(RUNTIME_SIZE);
+    if (runtime != NULL) {
+        runtime = ConstructMicrogameRuntime_01ff9bc0();
     }
-    ResetMicrogameRuntime(var_r4, NextMicrogameRandomValue(&gRandom));
-    *var_r4 = M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB2C);
-    DecodeMicrogameRulesAndInitializeObjects(var_r4);
-    InitCanvasSurface(arg0 + 0x25A0, 0x18, 0x10);
-    InitCanvasSurface(arg0 + 0x25C8, 0x18, 0x10);
-    InitCanvasSurface(arg0 + 0x25F0, 8, 8);
-    InitCanvasSurface(arg0 + 0x2618, 8, 8);
-    DrawMicrogameThumbnail(var_r4, arg0 + 0x25A0, 0, 0, 1);
-    DrawMicrogameThumbnail(var_r4, arg0 + 0x25C8, 1, 0, 1);
-    DrawMicrogameThumbnail(var_r4, arg0 + 0x25F0, 0, 1, 4);
-    DrawMicrogameThumbnail(var_r4, arg0 + 0x2618, 1, 1, 4);
-    if (var_r4 == NULL) {
+    ResetMicrogameRuntime(runtime, NextMicrogameRandomValue(&gRandom));
+    *runtime = M2C_FIELD(&gSaveManagerHigh, s32 *, MAKER_GAME_OFFSET); /* runtime->game */
+    DecodeMicrogameRulesAndInitializeObjects(runtime);
+    InitCanvasSurface(&scene->backgroundPicture, 0x18, 0x10);
+    InitCanvasSurface(&scene->scenePicture, 0x18, 0x10);
+    InitCanvasSurface(&scene->smallBackgroundPicture, 8, 8);
+    InitCanvasSurface(&scene->smallScenePicture, 8, 8);
+    DrawMicrogameThumbnail(runtime, &scene->backgroundPicture, 0, 0, 1);
+    DrawMicrogameThumbnail(runtime, &scene->scenePicture, 1, 0, 1);
+    DrawMicrogameThumbnail(runtime, &scene->smallBackgroundPicture, 0, 1, 4);
+    DrawMicrogameThumbnail(runtime, &scene->smallScenePicture, 1, 1, 4);
+    if (runtime == NULL) {
         return;
     }
-    DestructMicrogameRuntime(var_r4);
-    OperatorDelete_02002878(var_r4);
+    DestructMicrogameRuntime(runtime);
+    OperatorDelete_02002878(runtime);
 }
 
-void SetCreationCapacitySprite(void *arg0, s32 arg1) {
-    s32 var_r1;
-    s32 var_r1_2;
+/* The digits come from the runtime division helper _s32_div_f, which
+ * returns the quotient in r0 and the remainder in r1; REMAINDER reads r1.
+ * Plain / and % compile to other code here. */
+#define SECOND_REG(value) ((u32)((u64)(value) >> 32))
+extern u64 target_020b3f68_pair();
+s32 _s32_div_f();
+#define REMAINDER(a, b) SECOND_REG(target_020b3f68_pair((a), (b)))
 
-    SetSpriteAnimationIndex(((void *)arg0) + 0xDA04, (s16) (SECOND_REG(target_020b3f68_pair(arg1, 0xA)) + 0x93));
-    SetSpriteAnimationIndex(((void *)arg0) + 0xDB74, (s16) (SECOND_REG(target_020b3f68_pair(_s32_div_f(arg1, 0xA), 0xA)) + 0x93));
-    SetSpriteAnimationIndex(((void *)arg0) + 0xDCE4, (s16) (SECOND_REG(target_020b3f68_pair(_s32_div_f(arg1, 0x64), 0xA)) + 0x93));
-    SetControlVisibility(((void *)arg0) + 0xD93C, 1);
-    if (arg1 >= 0xA) {
-        var_r1 = 1;
-    } else {
-        var_r1 = 0;
-    }
-    SetControlVisibility(((void *)arg0) + 0xDAAC, var_r1);
-    if (arg1 >= 0x64) {
-        var_r1_2 = 1;
-    } else {
-        var_r1_2 = 0;
-    }
-    SetControlVisibility(((void *)arg0) + 0xDC1C, var_r1_2);
+/* Shows a number of up to three digits on capacityDigits, each digit as
+ * sprite animation `first` + digit, hiding the leading zeros. */
+#define SHOW_DIGITS(scene, value, first) \
+    SetSpriteAnimationIndex((scene)->capacityDigits[CAPACITY_ONES].image, (s16) (REMAINDER(value, 10) + (first))); \
+    SetSpriteAnimationIndex((scene)->capacityDigits[CAPACITY_TENS].image, (s16) (REMAINDER(_s32_div_f(value, 10), 10) + (first))); \
+    SetSpriteAnimationIndex((scene)->capacityDigits[CAPACITY_HUNDREDS].image, (s16) (REMAINDER(_s32_div_f(value, 100), 10) + (first))); \
+    SetControlVisibility(&(scene)->capacityDigits[CAPACITY_ONES], 1); \
+    if ((value) >= 10) { \
+        shown = 1; \
+    } else { \
+        shown = 0; \
+    } \
+    SetControlVisibility(&(scene)->capacityDigits[CAPACITY_TENS], shown); \
+    if ((value) >= 100) { \
+        shownHundreds = 1; \
+    } else { \
+        shownHundreds = 0; \
+    } \
+    SetControlVisibility(&(scene)->capacityDigits[CAPACITY_HUNDREDS], shownHundreds)
+
+/* Shows the free art capacity `value` in the capacity digits. */
+void ShowArtCapacityDigits(MicrogameMaker *scene, s32 value) {
+    s32 shown;
+    s32 shownHundreds;
+
+    SHOW_DIGITS(scene, value, CAPACITY_DIGIT_ANIMATION);
 }
 
-void SetCreationPreviewSprite(s32 arg0, s32 arg1) {
-    s32 var_r1;
-    s32 var_r1_2;
+/* The same with the second digit set (animations 0xA7 + digit). */
+void ShowArtCapacityDigitsAlt(MicrogameMaker *scene, s32 value) {
+    s32 shown;
+    s32 shownHundreds;
 
-    SetSpriteAnimationIndex(arg0 + 0xDA04, (s16) (SECOND_REG(target_020b3f68_pair(arg1, 0xA)) + 0xA7));
-    SetSpriteAnimationIndex(arg0 + 0xDB74, (s16) (SECOND_REG(target_020b3f68_pair(_s32_div_f(arg1, 0xA), 0xA)) + 0xA7));
-    SetSpriteAnimationIndex(arg0 + 0xDCE4, (s16) (SECOND_REG(target_020b3f68_pair(_s32_div_f(arg1, 0x64), 0xA)) + 0xA7));
-    SetControlVisibility(arg0 + 0xD93C, 1);
-    if (arg1 >= 0xA) {
-        var_r1 = 1;
-    } else {
-        var_r1 = 0;
-    }
-    SetControlVisibility(arg0 + 0xDAAC, var_r1);
-    if (arg1 >= 0x64) {
-        var_r1_2 = 1;
-    } else {
-        var_r1_2 = 0;
-    }
-    SetControlVisibility(arg0 + 0xDC1C, var_r1_2);
+    SHOW_DIGITS(scene, value, CAPACITY_PREVIEW_DIGIT_ANIMATION);
 }
-

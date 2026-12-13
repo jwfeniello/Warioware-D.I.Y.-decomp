@@ -2,9 +2,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CallMember38Virtual08_021dedd0 ov015_021dedd0_usa_idavirtual
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/job_editor.h"
 
-struct VirtualInterface0 {
+/* The scene's control (SceneBase.control) seen through its vtable. */
+struct ControlInterface {
     virtual void method_0();
     virtual void method_1();
     virtual void method_2();
@@ -16,8 +17,9 @@ struct VirtualInterface0 {
     virtual void invoke();
 };
 
-extern "C" void  CallMember38Virtual08_021dedd0(void *a1)
+/* A virtual of the job editor: calls virtual slot 8 of the scene's control
+ * (probably its draw). */
+extern "C" void CallMember38Virtual08_021dedd0(JobEditor *editor)
 {
-  ((VirtualInterface0 *)((char *)a1 + 56))->invoke();
+  ((ControlInterface *)&editor->base.control)->invoke();
 }
-

@@ -1,33 +1,38 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ApplyMathOpField ov001_021dfb54_usa_recovered_operand
+#define ZoomMainMenuPictures ov001_021dfb54_usa_recovered_operand
 #define gScreens target_020c94f4
-#define MathOp208f764ThenConvert target_0208f6e8
 /* NAMES END */
+#include "wwdiy/main_menu.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-extern M2C_UNK gScreens;
-s32 MathOp208f764ThenConvert(s32);
+/* The four words (pa, pb, pc, pd) of a sub screen affine matrix. */
+#define SUB_MATRIX(offset) ((s32 *)((u8 *)&gScreens[SCREEN_SUB] + (offset)))
+s32 target_0208f6e8(s32);
 
-void ApplyMathOpField(void *arg0) {
-    s32 temp_r0;
-    s32 temp_r0_2;
+/* The zoom while a building opens, the fade's step
+ * (MAIN_MENU_CALLBACK_ZOOM): grows zoomBg2 and zoomBg3 by
+ * 0x800 - zoomStep * 0x80 and sets the sub screen's BG2 and BG3 matrices
+ * to its reciprocal on the diagonal (target_0208f6e8 is FX_Inv:
+ * it divides 0x1000 << 32 by the value with the hardware divider), so the
+ * pictures grow. */
+void ZoomMainMenuPictures(MainMenu *menu) {
+    s32 scale;
+    s32 scale_2;
 
-    M2C_FIELD(arg0, s32 *, 0x448C) = (s32) (M2C_FIELD(arg0, s32 *, 0x448C) + (0x800 - (M2C_FIELD(arg0, s32 *, 0x4494) << 7)));
-    temp_r0 = MathOp208f764ThenConvert(M2C_FIELD(arg0, s32 *, 0x448C));
-    M2C_FIELD(&gScreens, s32 *, 0x19C) = temp_r0;
-    M2C_FIELD(&gScreens, s32 *, 0x1A0) = 0;
-    M2C_FIELD(&gScreens, s32 *, 0x1A4) = 0;
-    M2C_FIELD(&gScreens, s32 *, 0x1A8) = temp_r0;
-    M2C_FIELD(arg0, s32 *, 0x4490) = (s32) (M2C_FIELD(arg0, s32 *, 0x4490) + (0x800 - (M2C_FIELD(arg0, s32 *, 0x4494) << 7)));
-    temp_r0_2 = MathOp208f764ThenConvert(M2C_FIELD(arg0, s32 *, 0x4490));
-    M2C_FIELD(&gScreens, s32 *, 0x1BC) = temp_r0_2;
-    M2C_FIELD(&gScreens, s32 *, 0x1C0) = 0;
-    M2C_FIELD(&gScreens, s32 *, 0x1C4) = 0;
-    M2C_FIELD(&gScreens, s32 *, 0x1C8) = temp_r0_2;
-    M2C_FIELD(arg0, s32 *, 0x4494) = (s32) (M2C_FIELD(arg0, s32 *, 0x4494) + 1);
+    menu->zoomBg2 = (s32) (menu->zoomBg2 + (0x800 - (menu->zoomStep << 7)));
+    scale = target_0208f6e8(menu->zoomBg2);
+    SUB_MATRIX(MAIN_MENU_BG2_MATRIX)[0] = scale;
+    SUB_MATRIX(MAIN_MENU_BG2_MATRIX)[1] = 0;
+    SUB_MATRIX(MAIN_MENU_BG2_MATRIX)[2] = 0;
+    SUB_MATRIX(MAIN_MENU_BG2_MATRIX)[3] = scale;
+    menu->zoomBg3 = (s32) (menu->zoomBg3 + (0x800 - (menu->zoomStep << 7)));
+    scale_2 = target_0208f6e8(menu->zoomBg3);
+    SUB_MATRIX(MAIN_MENU_BG3_MATRIX)[0] = scale_2;
+    SUB_MATRIX(MAIN_MENU_BG3_MATRIX)[1] = 0;
+    SUB_MATRIX(MAIN_MENU_BG3_MATRIX)[2] = 0;
+    SUB_MATRIX(MAIN_MENU_BG3_MATRIX)[3] = scale_2;
+    menu->zoomStep = (s32) (menu->zoomStep + 1);
 }

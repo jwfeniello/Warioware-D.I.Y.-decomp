@@ -1,25 +1,27 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CallVirtual3AndDestroyBase ov028_021de934_usa_cppvirtual
+#define UpdateComicPlayer ov028_021de934_usa_cppvirtual
 #define UpdateTransferCountDisplay target_021df880_a1
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/comic_player.h"
 
-typedef unsigned char undefined;
-typedef unsigned int undefined4;
-struct DispatchSlot3 {
+/* The scene control's virtual functions; slot 3 is its per-frame update. */
+struct SceneControlMethods {
     virtual void method_0();
     virtual void method_1();
     virtual void method_2();
-    virtual int method_3(...);
+    virtual int update(...);
 };
-extern "C" void UpdateTransferCountDisplay(void *);
+extern "C" void UpdateTransferCountDisplay(ComicPlayer *);
 
-extern "C" void CallVirtual3AndDestroyBase(undefined *arg0)
+/* The scene's per-frame update: updates the scene control with a value of
+ * the virtual base (the word at +0x1C of the object whose offset
+ * vtable[-3] holds), then the transfer count. */
+extern "C" void UpdateComicPlayer(ComicPlayer *scene)
 
 {
-  ((DispatchSlot3 *)((arg0 + 0x38)))->method_3(*(undefined4 *)(arg0 + *(int *)(*(int *)arg0 + -0xc) + 0x1c));
-  UpdateTransferCountDisplay(arg0);
+  ((SceneControlMethods *)&scene->base.control)->update(
+      *(unsigned *)((unsigned char *)scene + ((int *)scene->base.vtable)[-3] + 0x1c));
+  UpdateTransferCountDisplay(scene);
   return;
 }
-

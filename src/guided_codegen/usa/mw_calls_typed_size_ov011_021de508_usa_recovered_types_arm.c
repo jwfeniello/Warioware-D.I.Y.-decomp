@@ -1,124 +1,130 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ConstructRecordListScene ov011_021de508_usa_recovered_types
+#define ConstructStaffRoll ov011_021de508_usa_recovered_types
 #define ConstructArrayElements target_020b5f70
 #define DestructWidget_02012898 target_02012898
 #define ConstructMenuControlBaseB target_0200feb4
 #define ConstructWidgetList_02011758 target_02011758
-#define InitSoundHandle target_02005b54
-#define DestructImageBufferC target_02008c44
-#define ConstructSceneBase_021de4e0 target_021de4e0
-#define ConstructSceneControlBase target_02008c18
-#define ConstructListControl target_02011f90
 #define ConstructSceneBase target_02035084
+#define InitSoundHandle target_02005b54
+#define DestructTilemap target_02008c44
+#define ConstructStaffCaption target_021de4e0
+#define ConstructTilemap target_02008c18
+#define ConstructListControl target_02011f90
 #define ConstructResourceHandle target_0200138c
-#define ClearFiveWords target_02001c34
+#define ClearSequenceCounter target_02001c34
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/staff_roll.h"
 
-extern M2C_UNK target_021e5bd4;
-extern M2C_UNK target_021e5e98;
-extern M2C_UNK target_021e5ef8;
-extern M2C_UNK target_021e5f68;
-s32 DestructWidget_02012898(void *);
-void * InitSoundHandle(void *);
-void * DestructImageBufferC(void *);
-void * ConstructMenuControlBaseB(void *);
-void * ConstructWidgetList_02011758(void *);
-void * ConstructListControl(void *);
-void * ConstructSceneBase(void *, void *);
-void * ConstructSceneBase_021de4e0(void *);
+/* The vtables: data_ov011_021e5bd4 the table ConstructSceneBase sets the
+ * base's from; 021e5e98 the scene's, 021e5ef8 its control's and 021e5f68
+ * its virtual base's. */
+extern int target_021e5bd4;
+extern int target_021e5e98;
+extern int target_021e5ef8;
+extern int target_021e5f68;
+int DestructWidget_02012898(void *);
+void *InitSoundHandle(void *);
+void *DestructTilemap(void *);
+void *ConstructMenuControlBaseB(void *);
+void *ConstructWidgetList_02011758(void *);
+void *ConstructListControl(void *);
+void *ConstructSceneBase(void *, void *);
+void *ConstructStaffCaption(void *);
 void ConstructResourceHandle(void *);
-void ClearFiveWords(void *);
-void ConstructSceneControlBase(void *);
-void ConstructArrayElements(void *, s32, s32, void *, void *);
+void ClearSequenceCounter(void *);
+void ConstructTilemap(void *);
+void ConstructArrayElements(void *, int, int, void *, void *);
 
-void * ConstructRecordListScene(void *arg0) {
-    void *temp_r1;
-    void *temp_r0;
-    s32 var_r3;
-    s32 var_ip;
+#define TILEMAP_SIZE 0x14
 
-    ConstructResourceHandle(((void *)arg0) + 0x150D0);
-    ConstructSceneBase(arg0, &target_021e5bd4);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021e5e98;
-    M2C_FIELD(arg0, M2C_UNK **, 0x150D0) = &target_021e5f68;
-    M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021e5ef8;
-    ConstructArrayElements(((void *)arg0) + 0x24E4, 3, 0x14, ConstructSceneControlBase, DestructImageBufferC);
-    ConstructArrayElements(((void *)arg0) + 0x2520, 3, 0x14, ConstructSceneControlBase, DestructImageBufferC);
-    ConstructMenuControlBaseB(((void *)arg0) + 0x255C);
-    ConstructArrayElements(((void *)arg0) + 0x2634, 1, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructMenuControlBaseB(((void *)arg0) + 0x27A4);
-    ConstructArrayElements(((void *)arg0) + 0x287C, 0x12, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructMenuControlBaseB(((void *)arg0) + 0x425C);
-    ConstructArrayElements(((void *)arg0) + 0x4334, 0x50, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructMenuControlBaseB(((void *)arg0) + 0xB634);
-    ConstructArrayElements(((void *)arg0) + 0xB70C, 0x18, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructMenuControlBaseB(((void *)arg0) + 0xD98C);
-    ConstructArrayElements(((void *)arg0) + 0xDA64, 0x30, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructMenuControlBaseB(((void *)arg0) + 0x11F64);
-    ConstructArrayElements(((void *)arg0) + 0x1203C, 3, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructMenuControlBaseB(((void *)arg0) + 0x1248C);
-    ConstructArrayElements(((void *)arg0) + 0x12564, 0xB, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructMenuControlBaseB(((void *)arg0) + 0x13534);
-    ConstructArrayElements(((void *)arg0) + 0x1360C, 8, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructMenuControlBaseB(((void *)arg0) + 0x1418C);
-    ConstructArrayElements(((void *)arg0) + 0x14264, 3, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructListControl(((void *)arg0) + 0x146B4);
-    ConstructSceneBase_021de4e0(((void *)arg0) + 0x14790);
-    ConstructSceneBase_021de4e0(((void *)arg0) + 0x1486C);
-    ClearFiveWords(((void *)arg0) + 0x1494C);
-    InitSoundHandle(((void *)arg0) + 0x150C0);
-    InitSoundHandle(((void *)arg0) + 0x150C8);
-    var_r3 = 0;
-    M2C_FIELD(arg0, s32 *, 0x24C8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24CC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24D0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24D4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14B64) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14964) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14968) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14B84) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14B88) = 0;
-    M2C_FIELD(arg0, s8 *, 0x14B8C) = 1;
-    M2C_FIELD(arg0, s32 *, 0x14B90) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14BF4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14BF8) = -1;
-    M2C_FIELD(arg0, s32 *, 0x14BFC) = -1;
-    M2C_FIELD(arg0, s32 *, 0x24D8) = 0;
-    var_ip = 0;
+/* The constructor of CStaff (scene mode 32, 0x150F4 bytes): builds the
+ * virtual base, the scene base and the members, and sets the starting
+ * values: no touch (-1), speed 1.0, a perfect run so far. The sprites are
+ * set up later (func_ov011_021df8cc). */
+StaffRoll *ConstructStaffRoll(StaffRoll *scene) {
+    StaffRoll *at;
+    int i;
+    int zero;
+    int k;
+
+    ConstructResourceHandle(&scene->virtualBaseVtable);
+    ConstructSceneBase(scene, &target_021e5bd4);
+    scene->base.vtable = &target_021e5e98;
+    scene->virtualBaseVtable = &target_021e5f68;
+    scene->base.control.vtable = &target_021e5ef8;
+    ConstructArrayElements(scene->boardOff, STAFF_COLORS, TILEMAP_SIZE, ConstructTilemap, DestructTilemap);
+    ConstructArrayElements(scene->boardOn, STAFF_COLORS, TILEMAP_SIZE, ConstructTilemap, DestructTilemap);
+    ConstructMenuControlBaseB(&scene->pauseButtonList);
+    ConstructArrayElements(&scene->pauseButton, 1, sizeof(MenuSprite), ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructMenuControlBaseB(&scene->targetList);
+    ConstructArrayElements(scene->targetSprites, STAFF_TARGET_SPRITES, sizeof(MenuSprite), ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructMenuControlBaseB(&scene->effectList);
+    ConstructArrayElements(scene->sparks, STAFF_SPARKS + STAFF_PARTICLES, sizeof(MenuSprite), ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructMenuControlBaseB(&scene->fallerList);
+    ConstructArrayElements(scene->fallerSprites, STAFF_FALLERS, sizeof(MenuSprite), ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructMenuControlBaseB(&scene->trailList);
+    ConstructArrayElements(scene->trailSprites, STAFF_TRAILS, sizeof(MenuSprite), ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructMenuControlBaseB(&scene->digitList);
+    ConstructArrayElements(scene->digits, STAFF_DIGITS, sizeof(MenuSprite), ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructMenuControlBaseB(&scene->stageList);
+    ConstructArrayElements(scene->stageSprites, STAFF_STAGE_SPRITES, sizeof(MenuSprite), ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructMenuControlBaseB(&scene->boardObjectList);
+    ConstructArrayElements(scene->boardObjects, 8, sizeof(MenuSprite), ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructMenuControlBaseB(&scene->pauseList);
+    ConstructArrayElements(scene->pauseSprites, STAFF_PAUSE_SPRITES, sizeof(MenuSprite), ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructListControl(&scene->fade);
+    ConstructStaffCaption(&scene->captions[0]);
+    ConstructStaffCaption(&scene->captions[1]);
+    ClearSequenceCounter(&scene->sequence);
+    InitSoundHandle(scene->sounds[0]);
+    InitSoundHandle(scene->sounds[1]);
+    i = 0;
+    scene->sprites.files[0] = 0;
+    scene->sprites.files[1] = 0;
+    scene->sprites.palette = 0;
+    scene->sprites.characters = 0;
+    scene->targetCount = 0;
+    scene->section = 0;
+    scene->unknown14968 = 0;
+    scene->score = 0;
+    scene->streak = 0;
+    scene->perfect = 1;
+    scene->nextSpark = 0;
+    scene->nextTrail = 0;
+    scene->touchX = -1;
+    scene->touchY = -1;
+    scene->fontFile = 0;
+    zero = 0;
     do {
-        temp_r0 = arg0 + (var_r3 * 0x10);
-        M2C_FIELD(temp_r0, s8 *, 0x14B94) = var_ip;
-        M2C_FIELD(temp_r0, s32 *, 0x14B98) = var_ip;
-        M2C_FIELD(temp_r0, s32 *, 0x14B9C) = var_ip;
-        var_r3 += 1;
-        M2C_FIELD(temp_r0, s32 *, 0x14BA0) = var_ip;
-    } while (var_r3 < 6);
-    var_ip = 0;
+        at = STAFF_ELEMENT(scene, explosions, i);
+        at->explosions[0].active = zero;
+        at->explosions[0].x = zero;
+        at->explosions[0].y = zero;
+        i += 1;
+        at->explosions[0].frames = zero;
+    } while (i < STAFF_EXPLOSIONS);
+    zero = 0;
+    /* particles[i].active = 0, written as the retail code adds it up:
+     * scene + i * 0x18 + 0x14000, then + 0xC00 (0x14C00 = particles). */
     do {
-        temp_r1 = (var_ip * 0x18) + (s32) ((void *)arg0) + 0x14000;
-        var_ip += 1;
-        M2C_FIELD(temp_r1, s8 *, 0xC00) = 0;
-    } while (var_ip < 0x20);
-    M2C_FIELD(arg0, s8 *, 0x150BC) = 0;
-    M2C_FIELD(arg0, s8 *, 0x150BD) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14F00) = 0;
-    M2C_FIELD(arg0, s32 *, 0x15088) = 0;
-    M2C_FIELD(arg0, s32 *, 0x15090) = 0;
-    M2C_FIELD(arg0, s32 *, 0x15094) = 0;
-    M2C_FIELD(arg0, s32 *, 0x15098) = 0;
-    M2C_FIELD(arg0, s32 *, 0x150A8) = 0x1000;
-    M2C_FIELD(arg0, s32 *, 0x1509C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x150A0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x150A4) = 0;
-    M2C_FIELD(arg0, s8 *, 0x150AC) = 0;
-    M2C_FIELD(arg0, s8 *, 0x150AD) = 0;
-    M2C_FIELD(arg0, s32 *, 0x150B0) = 0;
-    return arg0;
+        unsigned char *high = (unsigned char *)STAFF_ELEMENT(scene, particles, zero) + 0x14000;
+        zero += 1;
+        high[0xC00] = 0;
+    } while (zero < STAFF_PARTICLES);
+    scene->inputLocked = 0;
+    scene->guardedSection = 0;
+    scene->scroll = 0;
+    scene->frontLayer = 0;
+    scene->color = 0;
+    scene->nextColor = 0;
+    scene->colorFade = 0;
+    scene->speed = STAFF_SPEED_NORMAL;
+    scene->revealLimit = 0;
+    scene->revealIndex = 0;
+    scene->unknown150A4 = 0;
+    scene->hangActive = 0;
+    scene->hangReturning = 0;
+    scene->hangFrames = 0;
+    return scene;
 }

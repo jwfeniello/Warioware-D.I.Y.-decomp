@@ -2,7 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ClearLockBit main_0208c110_usa_m2c
 #define StopSoundChannels main_0208c058_usa_m2c
-#define ReleaseHandleAlt main_0208c2dc_usa_m2c
+#define NNS_SndPlayerPause main_0208c2dc_usa_m2c
 #define ClearSoundFlags main_0208c0ac_usa_m2c
 #define LockSoundChannels main_0208c010_usa_m2c
 #define CallSendSoundCommand17 main_0208bf6c_usa_m2c
@@ -58,7 +58,7 @@ void StopSoundChannels(s32 arg0) {
     M2C_FIELD(&target_021d2940, s32 *, 8) = (s32) (M2C_FIELD(&target_021d2940, s32 *, 8) & ~arg0);
 }
 
-void ReleaseHandleAlt(s32 *arg0) {
+void NNS_SndPlayerPause(s32 *arg0) {
     target_0208c7b8(*arg0);
 }
 

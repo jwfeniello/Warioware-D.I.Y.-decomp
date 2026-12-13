@@ -5,7 +5,7 @@
 #define DestructWidget_02012898 target_02012898
 #define DestroyArray target_020b6020
 #define DestructWidgetList_02012908 target_02012908
-#define DestructImageBufferC target_02008c44
+#define DestructTilemap target_02008c44
 #define DestroySoundHandle target_02005b70
 #define DestroySceneObject target_02045da8
 #define DestructTextPanel target_02046c20
@@ -33,7 +33,7 @@ s32 DestroySoundHandle(void *);
 s32 DestroyMemberAt20(void *);
 s32 DestructWidget_02012898(void *);
 void * DestructImageBuffer(void *);
-void * DestructImageBufferC(void *);
+void * DestructTilemap(void *);
 void * DestructSceneBase(void *, void *);
 void * DestructInstrumentPickerPanel(void *);
 void OperatorDelete_02002878(void *);
@@ -85,12 +85,12 @@ ArrangementScene *DestructSongArrangementScene(ArrangementScene *scene) {
     DestroySoundHandle(&scene->soundEffects);
     DestroySoundHandle(&scene->trackSounds[MUSIC_RHYTHM_TRACK]);
     DestroyArray(scene->trackSounds, MUSIC_MELODIC_TRACKS, 8, DestroySoundHandle);
-    DestructImageBufferC(&scene->images[5]);
-    DestructImageBufferC(&scene->images[4]);
-    DestructImageBufferC(&scene->images[3]);
-    DestructImageBufferC(&scene->images[2]);
-    DestructImageBufferC(&scene->images[1]);
-    DestructImageBufferC(&scene->images[0]);
+    DestructTilemap(&scene->images[5]);
+    DestructTilemap(&scene->images[4]);
+    DestructTilemap(&scene->images[3]);
+    DestructTilemap(&scene->images[2]);
+    DestructTilemap(&scene->images[1]);
+    DestructTilemap(&scene->images[0]);
     DestructImageBuffer(scene->image24D8);
     DestructSceneBase(scene, &target_0220a600);
     return scene;
@@ -139,12 +139,12 @@ ArrangementScene *DeleteSongArrangementScene(ArrangementScene *scene) {
     DestroySoundHandle(&scene->soundEffects);
     DestroySoundHandle(&scene->trackSounds[MUSIC_RHYTHM_TRACK]);
     DestroyArray(scene->trackSounds, MUSIC_MELODIC_TRACKS, 8, DestroySoundHandle);
-    DestructImageBufferC(&scene->images[5]);
-    DestructImageBufferC(&scene->images[4]);
-    DestructImageBufferC(&scene->images[3]);
-    DestructImageBufferC(&scene->images[2]);
-    DestructImageBufferC(&scene->images[1]);
-    DestructImageBufferC(&scene->images[0]);
+    DestructTilemap(&scene->images[5]);
+    DestructTilemap(&scene->images[4]);
+    DestructTilemap(&scene->images[3]);
+    DestructTilemap(&scene->images[2]);
+    DestructTilemap(&scene->images[1]);
+    DestructTilemap(&scene->images[0]);
     DestructImageBuffer(scene->image24D8);
     DestructSceneBase(scene, &target_0220a600);
     OperatorDelete_02002878(scene);

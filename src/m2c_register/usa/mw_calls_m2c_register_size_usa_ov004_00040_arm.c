@@ -1,110 +1,123 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ApplySceneSettingSelection ov004_021e657c_usa_m2c_register
-#define SetSceneSettingValue_2B7E_2B7C target_021ea114
-#define SetSceneSettingValue_0B5A_2B7A target_021ea444
-#define GetSceneSelectionIndex_021ea560 target_021ea560
-#define GetSceneSelectionIndex_021ea4b8 target_021ea4b8
+#define RestoreCompanyListSelection ov004_021e657c_usa_m2c_register
+#define SetCompanyListTop target_021ea114
+#define SetCompanyListSelection target_021ea444
+#define GetCompanyListSelection target_021ea560
+#define GetCompanyListTop target_021ea4b8
 #define gSaveManagerHigh target_021cad24
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/company.h"
 
- SetSceneSettingValue_2B7E_2B7C();
- SetSceneSettingValue_0B5A_2B7A();
-extern M2C_UNK gSaveManagerHigh;
-extern u8 target_021a2b71;
-s16 GetSceneSelectionIndex_021ea4b8();
-s16 GetSceneSelectionIndex_021ea560();
+/* Declared without parameters, as the matched code was built: several
+ * calls below pass nothing and rely on the scene and room still being in
+ * r0 and r1. */
+void SetCompanyListTop();
+void SetCompanyListSelection();
+extern unsigned char gSaveManagerHigh[];  /* gSaveManager + 0x28000 */
+extern u8 gCompanyLesson;
+s16 GetCompanyListTop();
+s16 GetCompanyListSelection();
 
-void ApplySceneSettingSelection(void *arg0, u8 arg1) {
-    s16 var_r6;
-    void *var_r5;
-    u8 var_r4;
-    u8 temp_r2;
-    u8 temp_r2_3;
-    u8 temp_r2_2;
+/* SaveManager.selection[0] (0x28B48), as an offset from gSaveManagerHigh. */
+#define SAVE_SELECTION_HIGH 0xB48
+/* The list shows four rows; the top row is at most 12 in the job list
+ * (16 jobs) and the selection minus 3 in the step list. */
+#define JOB_LIST_LAST_TOP 12
+#define LIST_ROWS_ABOVE 3
 
-    var_r4 = arg1;
-    var_r5 = arg0;
-    switch (var_r4) {
-    case 1:
-        if (GetSceneSelectionIndex_021ea560() != -1) {
+/* Chooses the starting entry of a room's list. Jobs: when no entry is
+ * selected yet (GetCompanyListSelection is -1), the save's
+ * selection, with the top row at most 12. Lessons: the first game lesson
+ * with a step left. Steps: the last cleared step of a lesson with steps
+ * left (top row three above it), else the stored selection. */
+void RestoreCompanyListSelection(CompanyScene *scene, u8 room) {
+    s16 entry;
+    CompanyScene *s;
+    u8 r;
+    u8 progress0;
+    u8 progress2;
+    u8 progress1;
+
+    r = room;
+    s = scene;
+    switch (r) {
+    case COMPANY_ROOM_JOBS:
+        if (GetCompanyListSelection() != -1) {
             return;
         }
-        var_r6 = (s16) M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB48);
-        SetSceneSettingValue_0B5A_2B7A(var_r5, var_r4, var_r6);
-        if ((s32) var_r6 > 0xC) {
-            var_r6 = 0xC;
+        entry = (s16) *(s32 *)(gSaveManagerHigh + SAVE_SELECTION_HIGH);
+        SetCompanyListSelection(s, r, entry);
+        if ((s32) entry > JOB_LIST_LAST_TOP) {
+            entry = JOB_LIST_LAST_TOP;
         }
-        SetSceneSettingValue_2B7E_2B7C(var_r5, var_r4, var_r6);
+        SetCompanyListTop(s, r, entry);
         return;
-    case 3:
-        if ((u32) M2C_FIELD(var_r5, u8 *, 0x2B38) <= 6U) {
-            target_021a2b71 = 0;
+    case COMPANY_ROOM_LESSONS:
+        if ((u32) s->lessonProgress[0] <= COMPANY_LESSON_0_STEPS) {
+            gCompanyLesson = 0;
             return;
         }
-        if ((u32) M2C_FIELD(var_r5, u8 *, 0x2B39) <= 8U) {
-            target_021a2b71 = 1;
+        if ((u32) s->lessonProgress[1] <= COMPANY_LESSON_1_STEPS) {
+            gCompanyLesson = 1;
             return;
         }
-        if ((u32) M2C_FIELD(var_r5, u8 *, 0x2B3A) <= 8U) {
-            target_021a2b71 = 2;
+        if ((u32) s->lessonProgress[2] <= COMPANY_LESSON_2_STEPS) {
+            gCompanyLesson = 2;
         }
         return;
-    case 4:
-        switch (target_021a2b71) {
+    case COMPANY_ROOM_STEPS:
+        switch (gCompanyLesson) {
         case 0:
-            temp_r2 = M2C_FIELD(var_r5, u8 *, 0x2B38);
-            if ((u32) temp_r2 <= 6U) {
-                var_r6 = temp_r2 - 1;
-                SetSceneSettingValue_0B5A_2B7A(arg0, arg1, var_r6);
-                var_r6 -= 3;
-                if ((s32) var_r6 < 0) {
-                    var_r6 = 0;
+            progress0 = s->lessonProgress[0];
+            if ((u32) progress0 <= COMPANY_LESSON_0_STEPS) {
+                entry = progress0 - 1;
+                SetCompanyListSelection(scene, room, entry);
+                entry -= LIST_ROWS_ABOVE;
+                if ((s32) entry < 0) {
+                    entry = 0;
                 }
-                SetSceneSettingValue_2B7E_2B7C(var_r5, var_r4, var_r6);
+                SetCompanyListTop(s, r, entry);
                 return;
             }
-            SetSceneSettingValue_0B5A_2B7A(var_r5, var_r4, GetSceneSelectionIndex_021ea560());
-            SetSceneSettingValue_2B7E_2B7C(var_r5, var_r4, GetSceneSelectionIndex_021ea4b8(var_r5, var_r4));
+            SetCompanyListSelection(s, r, GetCompanyListSelection());
+            SetCompanyListTop(s, r, GetCompanyListTop(s, r));
             return;
         case 1:
-            temp_r2_2 = M2C_FIELD(var_r5, u8 *, 0x2B39);
-            if ((u32) temp_r2_2 <= 8U) {
-                var_r6 = temp_r2_2 - 1;
-                SetSceneSettingValue_0B5A_2B7A(arg0, arg1, var_r6);
-                var_r6 -= 3;
-                if ((s32) var_r6 < 0) {
-                    var_r6 = 0;
+            progress1 = s->lessonProgress[1];
+            if ((u32) progress1 <= COMPANY_LESSON_1_STEPS) {
+                entry = progress1 - 1;
+                SetCompanyListSelection(scene, room, entry);
+                entry -= LIST_ROWS_ABOVE;
+                if ((s32) entry < 0) {
+                    entry = 0;
                 }
-                SetSceneSettingValue_2B7E_2B7C(var_r5, var_r4, var_r6);
+                SetCompanyListTop(s, r, entry);
                 return;
             }
-            SetSceneSettingValue_0B5A_2B7A(var_r5, var_r4, GetSceneSelectionIndex_021ea560());
-            SetSceneSettingValue_2B7E_2B7C(var_r5, var_r4, GetSceneSelectionIndex_021ea4b8(var_r5, var_r4));
+            SetCompanyListSelection(s, r, GetCompanyListSelection());
+            SetCompanyListTop(s, r, GetCompanyListTop(s, r));
             return;
         case 2:
-            temp_r2_3 = M2C_FIELD(var_r5, u8 *, 0x2B3A);
-            if ((u32) temp_r2_3 <= 8U) {
-                var_r6 = temp_r2_3 - 1;
-                SetSceneSettingValue_0B5A_2B7A(arg0, arg1, var_r6);
-                var_r6 -= 3;
-                if ((s32) var_r6 < 0) {
-                    var_r6 = 0;
+            progress2 = s->lessonProgress[2];
+            if ((u32) progress2 <= COMPANY_LESSON_2_STEPS) {
+                entry = progress2 - 1;
+                SetCompanyListSelection(scene, room, entry);
+                entry -= LIST_ROWS_ABOVE;
+                if ((s32) entry < 0) {
+                    entry = 0;
                 }
-                SetSceneSettingValue_2B7E_2B7C(var_r5, var_r4, var_r6);
+                SetCompanyListTop(s, r, entry);
                 return;
             }
-            SetSceneSettingValue_0B5A_2B7A(var_r5, var_r4, GetSceneSelectionIndex_021ea560());
-            SetSceneSettingValue_2B7E_2B7C(var_r5, var_r4, GetSceneSelectionIndex_021ea4b8(var_r5, var_r4));
+            SetCompanyListSelection(s, r, GetCompanyListSelection());
+            SetCompanyListTop(s, r, GetCompanyListTop(s, r));
             return;
         }
         break;
     }
 }
-

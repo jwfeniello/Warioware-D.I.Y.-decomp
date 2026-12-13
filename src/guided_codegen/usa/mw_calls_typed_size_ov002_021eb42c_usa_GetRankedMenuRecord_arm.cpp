@@ -1,43 +1,48 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define GetRankedMenuRecord ov002_021eb42c_usa_GetRankedMenuRecord
+#define GetRankingEntry ov002_021eb42c_usa_GetRankedMenuRecord
 #define GetRankedRecordValue2E315 target_021eb57c
 #define GetRankedRecordValue2DD75 target_021eb5b0
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/shop.h"
+
 extern "C" {
-int GetRankedRecordValue2E315(u8 *, int, int), GetRankedRecordValue2DD75(u8 *, int, int);
+int GetRankedRecordValue2E315(ShopScene *, int, int), GetRankedRecordValue2DD75(ShopScene *, int, int);
 }
 
-extern "C" unsigned char *GetRankedMenuRecord(u8 *scene,
-                                                                 int mode,
-                                                                 int group,
-                                                                 int rank) {
-  if (rank < 0 || rank >= 10)
+/* Returns the entry at place `rank` (0-9) of sales ranking `list` (enum
+ * ShopRankingList) for period `period`, or null for a rank outside 0-9:
+ * builtinRanks[period][rank] for the built-in list, ownRanks[period][rank] for the
+ * own list, and for the merged list (and any other value) the rank-th
+ * entry of the two tables merged by value, a built-in entry first only
+ * when its value is higher. The entry may be empty (index -1). */
+extern "C" ShopRankEntry *GetRankingEntry(ShopScene *scene, int list, int period, int rank) {
+  if (rank < 0 || rank >= SHOP_RANKS)
     return 0;
-  switch (mode) {
-  case 0:
+  switch (list) {
+  case SHOP_RANKING_ALL:
   default: {
-    int b;
-    int a;
+    int own;
+    int builtin;
     int i;
-    a = b = 0;
+    builtin = own = 0;
     for (i = 0; i <= rank; i++) {
-      if (GetRankedRecordValue2E315(scene, group, a) > GetRankedRecordValue2DD75(scene, group, b)) {
+      if (GetRankedRecordValue2E315(scene, period, builtin) > GetRankedRecordValue2DD75(scene, period, own)) {
         if (i == rank)
-          return scene + 0x2e314 + group * 480 + a * 48;
-        a++;
+          return &scene->builtinRanks[period][builtin];
+        builtin++;
       } else {
         if (i == rank)
-          return scene + 0x2dd74 + group * 480 + b * 48;
-        b++;
+          return &scene->ownRanks[period][own];
+        own++;
       }
     }
     break;
   }
-  case 1:
-    return scene + 0x2e314 + group * 480 + rank * 48;
-  case 2:
-    return scene + 0x2dd74 + group * 480 + rank * 48;
+  case SHOP_RANKING_BUILTIN:
+    return &scene->builtinRanks[period][rank];
+  case SHOP_RANKING_OWN:
+    return &scene->ownRanks[period][rank];
   }
   return 0;
 }

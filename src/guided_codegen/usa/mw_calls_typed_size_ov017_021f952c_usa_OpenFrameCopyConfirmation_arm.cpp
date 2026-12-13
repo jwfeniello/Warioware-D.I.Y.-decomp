@@ -11,7 +11,7 @@
 #define GetFreeObjectTileCount target_0203135c
 #define PlaySoundEffect target_02005ba4
 #define ShowSelectionPromptMessage target_02038ab8
-#define ConfigurePromptWindow_02038514 target_02038514
+#define ShowPromptSingleA target_02038514
 #define ActivateButtonAndPlaySound target_02037bd4
 #define RestartControlAnimation target_0200f274
 /* NAMES END */
@@ -29,7 +29,7 @@ unsigned short GetFreeObjectTileCount(u8 *);
 unsigned short CountArtBlocks(u8 *, int, int); /* tiles used by an animation */
 void PlaySoundEffect(GraphicsSound *, int),
     ShowSelectionPromptMessage(GraphicsObjectMenu *, int, GraphicsImageC *, int),
-    ConfigurePromptWindow_02038514(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord),
+    ShowPromptSingleA(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord),
     ActivateButtonAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int),
     RestartControlAnimation(void *, int), SetControlVisibility(GraphicsWidget *, int),
     SetAnimationCallback(GraphicsWidgetList *, int, MemberCallbackRecord),
@@ -69,7 +69,7 @@ extern "C" void PressCopyAnimationButton(GraphicsObjectMenu *menu,
     ShowSelectionPromptMessage(menu, PROMPT_NO_ROOM_FOR_COPY, &menu->tilemaps[2], 512);
     MemberCallbackRecord cb = target_02205524[CALLBACK_REFRESH_VIEW];
     cb.encodedThisAdjustment -= 112;
-    ConfigurePromptWindow_02038514(menu, gNoCallback, cb);
+    ShowPromptSingleA(menu, gNoCallback, cb);
     return;
   }
   ActivateButtonAndPlaySound(menu, button, 0, 1, 0);

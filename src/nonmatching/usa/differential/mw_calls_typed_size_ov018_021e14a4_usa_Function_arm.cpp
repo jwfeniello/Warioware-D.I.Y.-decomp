@@ -26,7 +26,7 @@
 #define SeekTempoTiming target_02034728
 #define UpdatePlayheadSprites target_021eb160
 #define SelectSoundPanelEntry_021e50c4 target_021e50c4
-#define SetWidgetValueAndAnimate target_02039324
+#define ShowMessageBarText target_02039324
 #define GetMessageString target_0200c3cc
 #define AnimatePromptText target_0203956c
 #define CopyTilemapRectangle target_0200906c
@@ -87,7 +87,7 @@ void SetEntryAnimation(void *, int, int);
 void UpdateAnimationTimer(void *);
 void StartWidgetMotionDefault(void *, int, int, int, int, int);
 void SelectSoundPanelEntry_021e50c4(void *, void *);
-void SetWidgetValueAndAnimate(void *, int);
+void ShowMessageBarText(void *, int);
 int GetMessageString(void *, int);
 void AnimatePromptText(void *, int, int);
 void CopyTilemapRectangle(void *, int, int, int, int, void *, int, int);
@@ -280,7 +280,7 @@ extern "C" void ov018_021e14a4_usa_Function(u8 *editor) {
         StartWidgetMotionDefault(editor + 0x6688, 0x5a, -1, 0x48, 0, 0);
         if (MODE() == 3) {
           SelectSoundPanelEntry_021e50c4(editor, editor + 0x342c);
-          SetWidgetValueAndAnimate(editor, 0);
+          ShowMessageBarText(editor, 0);
           AnimatePromptText(editor, GetMessageString(gMessageBank, 0x130062), 0);
         }
       } else {

@@ -5,7 +5,7 @@
 #define ConstructArrayElements target_020b5f70
 #define ConstructMenuControlBaseB target_0200feb4
 #define DestructWidget_02012898 target_02012898
-#define ConstructSceneControlBase target_02008c18
+#define ConstructTilemap target_02008c18
 #define InitSoundHandle target_02005b54
 #define gMusicSong target_021a2c1c
 #define ConstructImageBuffer target_01ff81c4
@@ -14,8 +14,8 @@
 #define ConstructListControl target_02011f90
 #define ConstructTempoTiming target_020346c0
 #define ConstructSceneBase target_02035084
-#define ConstructSceneTextWidget target_02045d24
-#define InitPromptSprite target_02046ad8
+#define ConstructMask target_02045d24
+#define ConstructEventProc target_02046ad8
 #define ConstructSoundMenuControl_021de6f0 target_021de6f0
 /* NAMES END */
 typedef int s32;
@@ -29,15 +29,15 @@ M2C_UNK ConstructImageBuffer();
 M2C_UNK ConstructResourceHandle();
 M2C_UNK InitSoundHandle();
 M2C_UNK DestroySoundHandle();
-M2C_UNK ConstructSceneControlBase();
+M2C_UNK ConstructTilemap();
 M2C_UNK ConstructMenuControlBaseB();
 M2C_UNK ConstructWidgetList_02011758();
 M2C_UNK ConstructListControl();
 M2C_UNK DestructWidget_02012898();
 M2C_UNK ConstructTempoTiming();
 M2C_UNK ConstructSceneBase();
-M2C_UNK ConstructSceneTextWidget();
-M2C_UNK InitPromptSprite();
+M2C_UNK ConstructMask();
+M2C_UNK ConstructEventProc();
 M2C_UNK ConstructArrayElements();
 M2C_UNK ConstructSoundMenuControl_021de6f0();
 extern M2C_UNK *target_021a2c20;
@@ -59,12 +59,12 @@ ArrangementScene *ConstructSongArrangementScene(ArrangementScene *scene) {
     scene->vtable2245C = &target_0220ab00;
     scene->vtable38 = &target_0220aa90;
     ConstructImageBuffer(scene->image24D8);
-    ConstructSceneControlBase(&scene->images[0]);
-    ConstructSceneControlBase(&scene->images[1]);
-    ConstructSceneControlBase(&scene->images[2]);
-    ConstructSceneControlBase(&scene->images[3]);
-    ConstructSceneControlBase(&scene->images[4]);
-    ConstructSceneControlBase(&scene->images[5]);
+    ConstructTilemap(&scene->images[0]);
+    ConstructTilemap(&scene->images[1]);
+    ConstructTilemap(&scene->images[2]);
+    ConstructTilemap(&scene->images[3]);
+    ConstructTilemap(&scene->images[4]);
+    ConstructTilemap(&scene->images[5]);
     ConstructArrayElements(scene->trackSounds, MUSIC_MELODIC_TRACKS, 8, InitSoundHandle, DestroySoundHandle);
     InitSoundHandle(&scene->trackSounds[MUSIC_RHYTHM_TRACK]);
     InitSoundHandle(&scene->soundEffects);
@@ -99,8 +99,8 @@ ArrangementScene *ConstructSongArrangementScene(ArrangementScene *scene) {
     ConstructArrayElements(scene->panPicker, 8, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
     ConstructListControl(scene->listControl);
     ConstructWidgetList_02011758(&scene->widget1BD60);
-    ConstructSceneTextWidget(scene->sceneObject);
-    InitPromptSprite(scene->textPanel);
+    ConstructMask(scene->sceneObject);
+    ConstructEventProc(scene->textPanel);
     ConstructTempoTiming(&scene->timing);
     scene->paletteHandle = 0;
     scene->textureHandle = 0;

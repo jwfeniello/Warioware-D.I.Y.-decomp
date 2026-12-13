@@ -10,7 +10,7 @@
 #define SetTransferPromptCallback target_021fc004
 #define PlaySoundEffectAlt target_02005bb0
 #define ResetMenuSoundState target_02005f8c
-#define HideTransferPromptControls target_020387d4
+#define CancelPromptWindow target_020387d4
 #define DisableAllTransferSlots target_0220193c
 #define ConfigureTransferTransition target_0220276c
 #define CheckTransferPromptState target_021fc1f4
@@ -24,7 +24,7 @@ typedef s32 M2C_UNK;
 typedef struct { u32 word[2]; } Copy2;
 M2C_UNK PlaySoundEffectAlt();
 M2C_UNK ResetMenuSoundState();
-M2C_UNK HideTransferPromptControls();
+M2C_UNK CancelPromptWindow();
 M2C_UNK SetTransferPanelCallback();
 M2C_UNK SetTransferPromptCallback();
 M2C_UNK DisableAllTransferSlots();
@@ -45,7 +45,7 @@ void FinishTransferPromptWithSound(void *arg0) {
     if ((s32) M2C_FIELD(arg0, s32 *, 0x2534) < 0x3C) {
         return;
     }
-    HideTransferPromptControls(arg0);
+    CancelPromptWindow(arg0);
     SetTransferPromptCallback(arg0, 0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
     PlaySoundEffectAlt(arg0 + 0x4BB80, 0xF);
 }

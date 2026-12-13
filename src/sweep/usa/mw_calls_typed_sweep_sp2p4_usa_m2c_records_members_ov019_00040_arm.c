@@ -5,7 +5,7 @@
 #define GetTouchPosition target_020059b4
 #define PlaySoundEffect target_02005ba4
 #define MoveSpriteToObjectPos target_0200f144
-#define HideEditorPanelWithMotion target_02039864
+#define ReturnMessageBar target_02039864
 #define ResetEditorIdleTimer target_02039d3c
 #define RefreshEditorRecordButtons target_021fae68
 #define RefreshEditorListEntryButtons target_021fd060
@@ -26,7 +26,7 @@ extern u8 gTouchInput;   /* touch input state */
 TouchPoint *GetTouchPosition(void *);
 void PlaySoundEffect(void *, s32);
 void MoveSpriteToObjectPos(void *, void *, u16, s32);
-void HideEditorPanelWithMotion(MicrogameEditor *);
+void ReturnMessageBar(MicrogameEditor *);
 void ResetEditorIdleTimer(MicrogameEditor *);
 void RefreshEditorRecordButtons(MicrogameEditor *);
 void RefreshEditorListEntryButtons(MicrogameEditor *);
@@ -49,7 +49,7 @@ void SelectEditorListItemOnTouch(MicrogameEditor *editor, EditorControl *button)
         return;
     }
     editor->item = button->id;
-    HideEditorPanelWithMotion(editor);
+    ReturnMessageBar(editor);
     MoveSpriteToObjectPos(&editor->ruleItemButtons[12], button, 8, 4);
     state = editor->state.current;
     switch (state) {

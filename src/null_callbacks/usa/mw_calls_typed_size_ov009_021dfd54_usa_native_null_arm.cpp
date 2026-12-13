@@ -1,18 +1,18 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ClearSceneCallbackSlots ov009_021dfd54_usa_native_null
+#define StopScrollBarPaging ov009_021dfd54_usa_native_null
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/message_board.h"
 
+/* The stored callbacks are written as null C++ member function pointers;
+ * storing gNoCallback compiles differently. */
 class CallbackOwner;
 typedef void (CallbackOwner::*Callback)();
 
-extern "C" void ClearSceneCallbackSlots(void *arg0, s32 arg1) {
-    M2C_FIELD(arg1, Callback *, 0x74) = 0;
-    M2C_FIELD(arg1, Callback *, 0x7C) = 0;
-    M2C_FIELD(arg1, Callback *, 0x5C) = 0;
+/* The scroll bar track is let go (BOARD_HANDLER_PAGE_STOP): clears the
+ * release callbacks and the repeat step PageScrollBarAtTouch set. */
+extern "C" void StopScrollBarPaging(MessageBoard *board, MenuSprite *track) {
+    *(Callback *)&track->release = 0;
+    *(Callback *)&track->leave = 0;
+    *(Callback *)&track->step = 0;
 }
-

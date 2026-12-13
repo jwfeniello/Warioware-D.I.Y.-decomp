@@ -1,83 +1,97 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateSlidingScenePanels ov011_021e2804_usa_UpdateSlidingScenePanels
+#define UpdateHangingFigure ov011_021e2804_usa_UpdateSlidingScenePanels
 #define SetControlVisibility target_0200ea20
-#define UpdateSlidingPanelControls target_021e2aa8
+#define RaiseHangingFigure target_021e2aa8
 #define SetSpriteAnimationIndex target_0200aa2c
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/staff_roll.h"
 extern "C" {
-void UpdateSlidingPanelControls(u8 *), SetSpriteAnimationIndex(u8 *, int),
-    SetControlVisibility(u8 *, int);
+void RaiseHangingFigure(StaffRoll *), SetSpriteAnimationIndex(unsigned char *, int),
+    SetControlVisibility(MenuSprite *, int);
 }
 
-extern "C" void UpdateSlidingScenePanels(u8 *s) {
-  if (!s[0x150ac])
+#define HANGER_SUB scene->stageSprites[STAFF_STAGE_HANGER_SUB]
+#define HANGER_MAIN scene->stageSprites[STAFF_STAGE_HANGER_MAIN]
+#define HANGER_HIT_SUB scene->stageSprites[STAFF_STAGE_HANGER_HIT_SUB]
+#define HANGER_HIT_MAIN scene->stageSprites[STAFF_STAGE_HANGER_HIT_MAIN]
+
+/* Runs the hanging figure each frame while it is active. Coming back
+ * (hangReturning, only in sequence steps 4-7) it moves right one pixel a
+ * frame until x STAFF_HANGER_X, then goes away (RaiseHangingFigure)
+ * with its pokes reset. Otherwise, with pokes left, it drops in, bobs and
+ * pulls back up over 94 frames (hangDrop by hangFrames); knocked down it
+ * falls STAFF_HANGER_FALL pixels a frame, and once below the main screen
+ * it is put back at STAFF_HANGER_START_X, unpoked, to come back. Each
+ * sprite pair spans the two screens: the sub part at hangDrop + 144, the
+ * main part at hangDrop - 48. */
+extern "C" void UpdateHangingFigure(StaffRoll *scene) {
+  if (!scene->hangActive)
     return;
-  if (s[0x150ad]) {
-    if ((unsigned)((*(int *)(s + 0x1494c)) - 4) > 3)
+  if (scene->hangReturning) {
+    if ((unsigned)(scene->sequence.step - STAFF_ROLL_SECTION) > STAFF_ROLL_KEEP_PLAYING - STAFF_ROLL_SECTION)
       return;
-    ++(*(short *)(s + 0x12e18));
-    ++(*(short *)(s + 0x12f88));
-    ++(*(short *)(s + 0x130f8));
-    ++(*(short *)(s + 0x13268));
-    if ((*(short *)(s + 0x12e18)) >= 25) {
-      (*(short *)(s + 0x12e18)) = 25;
-      (*(short *)(s + 0x12f88)) = 25;
-      (*(short *)(s + 0x130f8)) = 25;
-      (*(short *)(s + 0x13268)) = 25;
-      s[0x150ad] = 0;
-      (*(int *)(s + 0x150b8)) = 3;
-      UpdateSlidingPanelControls(s);
+    ++HANGER_SUB.x;
+    ++HANGER_MAIN.x;
+    ++HANGER_HIT_SUB.x;
+    ++HANGER_HIT_MAIN.x;
+    if (HANGER_SUB.x >= STAFF_HANGER_X) {
+      HANGER_SUB.x = STAFF_HANGER_X;
+      HANGER_MAIN.x = STAFF_HANGER_X;
+      HANGER_HIT_SUB.x = STAFF_HANGER_X;
+      HANGER_HIT_MAIN.x = STAFF_HANGER_X;
+      scene->hangReturning = 0;
+      scene->hangPokesLeft = STAFF_HANGER_POKES;
+      RaiseHangingFigure(scene);
     }
     return;
   }
-  ++(*(int *)(s + 0x150b0));
-  if ((*(int *)(s + 0x150b8)) > 0) {
-    if ((*(int *)(s + 0x150b0)) <= 11)
-      (*(int *)(s + 0x150b4)) = 0;
-    else if ((*(int *)(s + 0x150b0)) <= 14)
-      (*(int *)(s + 0x150b4)) = 24;
-    else if ((*(int *)(s + 0x150b0)) <= 17)
-      (*(int *)(s + 0x150b4)) = 48;
-    else if ((*(int *)(s + 0x150b0)) <= 22)
-      (*(int *)(s + 0x150b4)) = 64;
-    else if ((*(int *)(s + 0x150b0)) <= 27)
-      (*(int *)(s + 0x150b4)) = 72;
-    else if ((*(int *)(s + 0x150b0)) <= 37)
-      (*(int *)(s + 0x150b4)) = 64;
-    else if ((*(int *)(s + 0x150b0)) <= 47)
-      (*(int *)(s + 0x150b4)) = 72;
-    else if ((*(int *)(s + 0x150b0)) <= 57)
-      (*(int *)(s + 0x150b4)) = 64;
-    else if ((*(int *)(s + 0x150b0)) <= 87)
-      (*(int *)(s + 0x150b4)) = 72;
-    else if ((*(int *)(s + 0x150b0)) <= 90)
-      (*(int *)(s + 0x150b4)) = 48;
-    else if ((*(int *)(s + 0x150b0)) <= 93)
-      (*(int *)(s + 0x150b4)) = 24;
+  ++scene->hangFrames;
+  if (scene->hangPokesLeft > 0) {
+    if (scene->hangFrames <= 11)
+      scene->hangDrop = 0;
+    else if (scene->hangFrames <= 14)
+      scene->hangDrop = 24;
+    else if (scene->hangFrames <= 17)
+      scene->hangDrop = 48;
+    else if (scene->hangFrames <= 22)
+      scene->hangDrop = 64;
+    else if (scene->hangFrames <= 27)
+      scene->hangDrop = 72;
+    else if (scene->hangFrames <= 37)
+      scene->hangDrop = 64;
+    else if (scene->hangFrames <= 47)
+      scene->hangDrop = 72;
+    else if (scene->hangFrames <= 57)
+      scene->hangDrop = 64;
+    else if (scene->hangFrames <= 87)
+      scene->hangDrop = 72;
+    else if (scene->hangFrames <= 90)
+      scene->hangDrop = 48;
+    else if (scene->hangFrames <= 93)
+      scene->hangDrop = 24;
     else
-      (*(int *)(s + 0x150b4)) = 0;
+      scene->hangDrop = 0;
   } else {
-    SetSpriteAnimationIndex(s + 0x1331c, 24);
-    (*(int *)(s + 0x150b4)) += 3;
+    SetSpriteAnimationIndex(HANGER_HIT_MAIN.image, STAFF_ANIM_HANGER_HIT);
+    scene->hangDrop += STAFF_HANGER_FALL;
   }
-  (*(short *)(s + 0x12e1a)) = (*(int *)(s + 0x150b4)) + 144;
-  (*(short *)(s + 0x12f8a)) = (*(int *)(s + 0x150b4)) - 48;
-  (*(short *)(s + 0x130fa)) = (*(int *)(s + 0x150b4)) + 144;
-  (*(short *)(s + 0x1326a)) = (*(int *)(s + 0x150b4)) - 48;
-  if ((*(short *)(s + 0x12f8a)) >= 208) {
-    (*(short *)(s + 0x12e18)) = -39;
-    (*(short *)(s + 0x12e1a)) = 144;
-    (*(short *)(s + 0x12f88)) = -39;
-    (*(short *)(s + 0x12f8a)) = -48;
-    (*(short *)(s + 0x130f8)) = -39;
-    (*(short *)(s + 0x130fa)) = 144;
-    (*(short *)(s + 0x13268)) = -39;
-    (*(short *)(s + 0x1326a)) = -48;
-    SetControlVisibility(s + 0x12e04, 1);
-    SetControlVisibility(s + 0x12f74, 1);
-    SetControlVisibility(s + 0x130e4, 0);
-    SetControlVisibility(s + 0x13254, 0);
-    s[0x150ad] = 1;
+  HANGER_SUB.y = scene->hangDrop + STAFF_HANGER_SUB_Y;
+  HANGER_MAIN.y = scene->hangDrop + STAFF_HANGER_MAIN_Y;
+  HANGER_HIT_SUB.y = scene->hangDrop + STAFF_HANGER_SUB_Y;
+  HANGER_HIT_MAIN.y = scene->hangDrop + STAFF_HANGER_MAIN_Y;
+  if (HANGER_MAIN.y >= STAFF_HANGER_GONE_Y) {
+    HANGER_SUB.x = STAFF_HANGER_START_X;
+    HANGER_SUB.y = STAFF_HANGER_SUB_Y;
+    HANGER_MAIN.x = STAFF_HANGER_START_X;
+    HANGER_MAIN.y = STAFF_HANGER_MAIN_Y;
+    HANGER_HIT_SUB.x = STAFF_HANGER_START_X;
+    HANGER_HIT_SUB.y = STAFF_HANGER_SUB_Y;
+    HANGER_HIT_MAIN.x = STAFF_HANGER_START_X;
+    HANGER_HIT_MAIN.y = STAFF_HANGER_MAIN_Y;
+    SetControlVisibility(&HANGER_SUB, 1);
+    SetControlVisibility(&HANGER_MAIN, 1);
+    SetControlVisibility(&HANGER_HIT_SUB, 0);
+    SetControlVisibility(&HANGER_HIT_MAIN, 0);
+    scene->hangReturning = 1;
   }
 }

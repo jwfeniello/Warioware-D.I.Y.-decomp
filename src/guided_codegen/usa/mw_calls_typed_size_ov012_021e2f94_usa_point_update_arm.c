@@ -10,25 +10,30 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
+#include "wwdiy/microgame_maker.h"
 
+/* The callback is read through volatile accesses: plain reads compile to
+ * a different instruction order. */
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 
-extern M2C_UNK target_021ecd00;
+extern M2C_UNK gMakerCallbacks;
 void SetSpriteAnimationIndex(void *, s16);
 void RestartControlAnimation(void *, u16);
 
-void SetSceneSpritesAndCursor(void *arg0) {
-    M2C_UNK outgoing_4;
-    M2C_UNK outgoing_0;
-    s32 temp_r1;
+#define PREVIEW_SPRITE_END 0xC8
+/* Callback table entry 3 (byte offset 0x18). */
+#define CALLBACK_ENTRY (3 * 8)
 
-    SetSpriteAnimationIndex(arg0 + 0x18E04, 0xC8);
-    SetSpriteAnimationIndex(arg0 + 0x1AA2C, 0xC8);
-    RestartControlAnimation(arg0 + 0x182EC, 0xFU);
+/* Shows the end sprite on both length previews and runs the length
+ * picker's animation for 15 frames, with callback 3 at its end. */
+void SetSceneSpritesAndCursor(MicrogameMaker *scene) {
+    SetSpriteAnimationIndex(scene->shortPreview[0].image, PREVIEW_SPRITE_END);
+    SetSpriteAnimationIndex(scene->longPreview[0].image, PREVIEW_SPRITE_END);
+    RestartControlAnimation(&scene->lengthPicker, 0xFU);
     {
         struct Point { s32 x, y; } point;
-        point.x = VOL_FIELD(&target_021ecd00, s32 *, 0x18);
-        point.y = VOL_FIELD(&target_021ecd00, s32 *, 0x1C) - 0x70;
-        *(struct Point *)&(VOL_FIELD(arg0, s32 *, 0x183A0)) = point;
+        point.x = VOL_FIELD(&gMakerCallbacks, s32 *, CALLBACK_ENTRY);
+        point.y = VOL_FIELD(&gMakerCallbacks, s32 *, CALLBACK_ENTRY + 4) - SCENE_CALLBACK_ADJUST;
+        *(struct Point *)&(VOL_FIELD(&scene->lengthPicker.done, s32 *, 0)) = point;
     }
 }

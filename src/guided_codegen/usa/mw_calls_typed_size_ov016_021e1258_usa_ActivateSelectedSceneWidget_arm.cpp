@@ -1,29 +1,33 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ActivateSelectedSceneWidget_021e1258 ov016_021e1258_usa_ActivateSelectedSceneWidget
+#define PlayShipIntroFirst ov016_021e1258_usa_ActivateSelectedSceneWidget
+#define gNoCallback target_020bfc00
 #define SetControlVisibility target_0200ea20
 #define RestartControlAnimation target_0200f274
 #define SumAnimFrameDurations target_0204f2b4
 #define GetArrayElement16 target_02088374
-#define gNoCallback target_020bfc00
 /* NAMES END */
-#include "src/guided_codegen/usa/prompt_positions.h"
+#include "wwdiy/ship_screen.h"
+typedef unsigned char u8;
 extern "C" {
-extern int target_021a2c90;
-extern MemberCallbackRecord target_021e53f0[];
-void SetControlVisibility(u8 *, int), RestartControlAnimation(u8 *, unsigned short);
+extern SceneCallback gNoCallback;
+extern int gShipKind;
+extern SceneCallback gShipCallbacks[];
+void SetControlVisibility(ShipSprite *, int), RestartControlAnimation(ShipSprite *, unsigned short);
 int SumAnimFrameDurations(int), GetArrayElement16(void *, unsigned short);
 }
 
-extern "C" void ActivateSelectedSceneWidget_021e1258(u8 *s,
-                                                               u8 *widget) {
-  *(MemberCallbackRecord *)(widget + 0xb4) = gNoCallback;
-  SetControlVisibility(s + 23576, 1);
-  *(int *)(s + 23820) = 1;
+/* SHIP_CB_INTRO_FIRST, preview[0]'s `done` after the intro's first 30
+ * frames (ConfigureSceneDisplayControls): shows preview[0] and runs it for as long as its animation for the kind lasts
+ * (the animation index from its layout row, the frame times summed from
+ * Ship0.NANR), then SHIP_CB_INTRO_SECOND. */
+extern "C" void PlayShipIntroFirst(ShipScreen *ship,
+                                                     ShipSprite *sprite) {
+  sprite->done = gNoCallback;
+  SetControlVisibility(&ship->preview[0], 1);
+  ship->preview[0].imageF4 = 1;
   unsigned short value = SumAnimFrameDurations(GetArrayElement16(
-      *(void **)(s + 0x24d4),
-      ((*(unsigned short **)(s + 23580)) + target_021a2c90)[4]));
-  RestartControlAnimation(s + 23576, value);
-  MemberCallbackRecord cb = target_021e53f0[53];
-  cb.encodedThisAdjustment -= 112;
-  *(MemberCallbackRecord *)(s + 23756) = cb;
+      (void *)ship->sprites[0].characters,
+      ((unsigned short *)ship->preview[0].layout + gShipKind)[SHIP_LAYOUT_ANIMATIONS]));
+  RestartControlAnimation(&ship->preview[0], value);
+  SHIP_SET_CALLBACK(ship->preview[0].done, SHIP_CB_INTRO_SECOND);
 }

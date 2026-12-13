@@ -1,37 +1,39 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SceneViewToggleHandler ov016_021def8c_usa_range_fields
+#define ResumeShipScreen ov016_021def8c_usa_range_fields
+#define SetUpShipScreen target_021df020
 #define ShowControlWithParams target_02012198
-#define SetWidgetSpriteAnimation target_021e2834
-#define InitSceneSelectionScreen target_021e2f24
+#define ReturnToCreationEditor target_021e2834
+#define EnterShipScreenState target_021e2f24
 #define gNoCallback target_020bfc00
 #define gEditLock target_021a2c24
-#define LoadSceneRecordSelections target_021e0464
+#define LoadShipSettings target_021e0464
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef signed char s8;
-typedef s32 M2C_UNK;
+#include "wwdiy/ship_screen.h"
 
-M2C_UNK ShowControlWithParams();
-M2C_UNK SetWidgetSpriteAnimation();
-M2C_UNK InitSceneSelectionScreen();
-extern M2C_UNK gNoCallback;
-extern s32 gEditLock;
-extern s32 target_021a2ca0;
-void target_021df020();
-void LoadSceneRecordSelections();
+void ShowControlWithParams(SceneFade *, int, int, int, int);
+void ReturnToCreationEditor(ShipScreen *, int);
+void EnterShipScreenState(ShipScreen *, unsigned char);
+extern SceneCallback gNoCallback;
+extern int gEditLock;
+extern int gShipPlaced;
+void SetUpShipScreen(ShipScreen *);
+void LoadShipSettings();
 
-void SceneViewToggleHandler(s8 *arg0) {
-    s32 var_z;
-
-    LoadSceneRecordSelections();
-    if ((gEditLock == 2) && (target_021a2ca0 == 0)) {
-        SetWidgetSpriteAnimation(arg0, 0);
+/* Virtual slot 13 of the ship screen; probably run when the scene is
+ * resumed after the shop returns. Reloads the settings (the call passes
+ * no argument: the scene is still in r0); a job the shop did not take goes
+ * back to the job editor, otherwise the screen is set up again
+ * (SetUpShipScreen) and continues with gShipPlaced: the description page
+ * again, or the shipping animation. Then it fades in. */
+void ResumeShipScreen(ShipScreen *ship) {
+    LoadShipSettings();
+    if ((gEditLock == SHIP_EDIT_JOB) && (gShipPlaced == 0)) {
+        ReturnToCreationEditor(ship, 0);
         return;
     }
-    target_021df020(arg0);
-    InitSceneSelectionScreen(arg0, 0U);
-    ShowControlWithParams(arg0 + 0xC2D4, 1, 0x10, 1, 1);
-struct Pair {s32 x,y;};*(struct Pair *)(arg0+0xC388)=*(const struct Pair *)&gNoCallback;
+    SetUpShipScreen(ship);
+    EnterShipScreenState(ship, 0U);
+    ShowControlWithParams(&ship->fade, SCENE_FADE_IN, SHIP_FADE_FRAMES, 1, 1);
+    ship->fade.done = gNoCallback;
 }

@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShowMenuEntryControl ov002_021e647c_usa_point_update
+#define ChangeView ov002_021e647c_usa_point_update
 #define ShowControlWithParams target_02012198
 /* NAMES END */
 typedef unsigned int u32;
@@ -8,94 +8,62 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
+#include "wwdiy/shop.h"
 
-struct Data_ShowControlWithParams_arg0 {
-    u8 padding_0[12];
-    u32 field_c;
-    u8 padding_10[16];
-    u8 field_20;
-    u8 field_21;
-    u8 padding_22[170];
-    u32 field_cc;
-    u32 field_d0;
-    u32 field_d4;
-    u8 field_d8;
-};
-struct Data_func_0204020c_arg0 {
-    u8 padding_0[35128];
-    u32 field_8938;
-    u32 field_893c;
-};
-struct Data_func_ov002_021e647c_arg0 {
-    u8 padding_0[133728];
-    u32 field_20a60;
-    u32 field_20a64;
-    u8 padding_20a68[5680];
-    u32 field_22098;
-    u8 padding_2209c[16];
-    u8 field_220ac;
-    u8 field_220ad;
-    u8 padding_220ae[146];
-    u32 field_22140;
-    u32 field_22144;
-    u8 padding_22148[16];
-    u32 field_22158;
-    u32 field_2215c;
-    u32 field_22160;
-    u8 field_22164;
-    u8 padding_22165[47839];
-    u32 field_2dc44;
-    u8 padding_2dc48[8];
-    u16 field_2dc50;
-};
+/* The fade's screens and the table entry are accessed through volatile
+ * pointers, as the matched code was compiled. */
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 
-extern M2C_UNK target_021ef7c0;
-extern u32 target_020c0b64;
-s32 target_0204020c(struct Data_func_0204020c_arg0 *);
-void ShowControlWithParams(struct Data_ShowControlWithParams_arg0 *, s32, s32, s32, u8);
+extern M2C_UNK gShopSteps;
+extern u32 gShopView;
+/* func_0204020c: called with the shelf before a view change. */
+s32 target_0204020c(Shelf *);
+void ShowControlWithParams(SceneFade *, s32, s32, s32, u8);
 
-void ShowMenuEntryControl(struct Data_func_ov002_021e647c_arg0 *arg0, s32 arg1, u16 arg2) {
-    M2C_UNK outgoing_8;
-    M2C_UNK outgoing_4;
-    u8 outgoing_0;
-    u16 var_r4;
-    u32 temp_r1;
+/* Changes the view: keeps `view` in ShopScene.view, picks the screens the
+ * fade covers by the current view (gShopView: from 1, and from 2-3 to a
+ * view below 4, the sub screen; from 2-3 to 4 and up and from 4-7, the
+ * main screen; from 0 unchanged), calls func_0204020c on the shelf and
+ * fades out over `frames` (8 when 0). InitRecordMenuScene
+ * (SHOP_STEP_ENTER_VIEW) enters the view when the fade ends. */
+void ChangeView(ShopScene *scene, s32 view, u16 frames) {
+    u8 last;
+    u16 count;
 
-    arg0->field_2dc44 = (u32) arg1;
-    var_r4 = arg2;
-    switch (target_020c0b64) {
+    scene->view = view;
+    count = frames;
+    switch (gShopView) {
     default:
         break;
-    case 1:
-        VOL_FIELD(arg0, s32 *, 0x22154) = 0x20;
+    case SHOP_VIEW_HOME_OPEN:
+        VOL_FIELD(&scene->fade, s32 *, 0xC8) = GRAPHICS_SUB_ENGINE; /* engines */
         break;
-    case 2:
-    case 3:
-        if ((s32) arg0->field_2dc44 < 4) {
-            VOL_FIELD(arg0, s32 *, 0x22154) = 0x20;
+    case SHOP_VIEW_BOOTH:
+    case SHOP_VIEW_FOURTH_BOOTH:
+        if ((s32) scene->view < SHOP_VIEW_SHELF) {
+            VOL_FIELD(&scene->fade, s32 *, 0xC8) = GRAPHICS_SUB_ENGINE;
         } else {
-            VOL_FIELD(arg0, s32 *, 0x22154) = 0x10;
+            VOL_FIELD(&scene->fade, s32 *, 0xC8) = GRAPHICS_MAIN_ENGINE;
         }
         break;
-    case 4:
+    case SHOP_VIEW_SHELF:
     case 5:
     case 6:
     case 7:
-        VOL_FIELD(arg0, s32 *, 0x22154) = 0x10;
+        VOL_FIELD(&scene->fade, s32 *, 0xC8) = GRAPHICS_MAIN_ENGINE;
         break;
     }
-    target_0204020c((struct Data_func_0204020c_arg0 *) (&arg0->padding_0[0x128] + 0x18000));
-    if (var_r4 == 0) {
-        var_r4 = 8;
+    target_0204020c(&scene->shelf);
+    if (count == 0) {
+        count = 8;
     }
-    arg0->field_2dc50 = var_r4;
-    outgoing_0 = 1;
-    ShowControlWithParams((struct Data_ShowControlWithParams_arg0 *) (&arg0->padding_0[0x8C] + 0x22000), 2, (s32) arg0->field_2dc50, 8, outgoing_0);
+    scene->transitionFrames = count;
+    last = 1;
+    ShowControlWithParams(&scene->fade, SCENE_FADE_OUT, (s32) scene->transitionFrames, 8, last);
     {
         struct Point { s32 x, y; } point;
-        point.x = VOL_FIELD(&target_021ef7c0, u32 *, 0xC0);
-        point.y = VOL_FIELD(&target_021ef7c0, s32 *, 0xC4) - 0x70;
-        *(struct Point *)&(arg0->field_22140) = point;
+        point.x = VOL_FIELD(&gShopSteps, u32 *, SHOP_STEP_ENTER_VIEW * 8);
+        point.y = VOL_FIELD(&gShopSteps, s32 *, SHOP_STEP_ENTER_VIEW * 8 + 4) - SCENE_CALLBACK_ADJUST;
+        *(struct Point *)&scene->fade.done = point;
     }
 }

@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestructMicrogameScene_021e846c ov025_021e846c_usa_ghidra
-#define DestructImageBufferC target_02008c44
+#define DestructTilemap target_02008c44
 #define DestructWidget_02012898 target_02012898
 #define DestroyArray target_020b6020
 #define FreeHeapLocked target_0200274c
@@ -24,7 +24,7 @@ extern u8 target_021f0504[];
 extern u8 target_021f0564[];
 extern u8 target_021f0664[];
 extern void * DestructImageBuffer();
-extern void * DestructImageBufferC();
+extern void * DestructTilemap();
 extern void FreeHeapLocked();
 extern void DestroyArray();
 
@@ -74,31 +74,31 @@ undefined * DestructMicrogameScene_021e846c(undefined *arg0)
   DestructWidget_02012898((int)(arg0 + 0x42ecc));
   DestructWidget_02012898((int)(arg0 + 0x42d5c));
   DestroyArray((int)(arg0 + 0x4290c),3,0x170,DestructWidget_02012898);
-  DestructImageBufferC(arg0 + 0x428f8);
-  DestructImageBufferC(arg0 + 0x428e4);
-  DestructImageBufferC(arg0 + 0x428d0);
-  DestructImageBufferC(arg0 + 0x428bc);
-  DestructImageBufferC(arg0 + 0x428a8);
-  DestructImageBufferC(arg0 + 0x42894);
-  DestructImageBufferC(arg0 + 0x42880);
-  DestructImageBufferC(arg0 + 0x4286c);
-  DestructImageBufferC(arg0 + 0x42858);
-  DestructImageBufferC(arg0 + 0x42844);
-  DestructImageBufferC(arg0 + 0x42830);
-  DestructImageBufferC(arg0 + 0x4281c);
-  DestructImageBufferC(arg0 + 0x42808);
-  DestructImageBufferC(arg0 + 0x427f4);
-  DestructImageBufferC(arg0 + 0x427e0);
-  DestructImageBufferC(arg0 + 0x427cc);
-  DestructImageBufferC(arg0 + 0x427b8);
-  DestructImageBufferC(arg0 + 0x427a4);
-  DestroyArray((int)(arg0 + 0x4272c),6,0x14,DestructImageBufferC);
-  DestroyArray((int)(arg0 + 0x42664),10,0x14,DestructImageBufferC);
-  DestroyArray((int)(arg0 + 0x4259c),10,0x14,DestructImageBufferC);
-  DestroyArray((int)(arg0 + 0x424d4),10,0x14,DestructImageBufferC);
-  DestroyArray((int)(arg0 + 0x4240c),10,0x14,DestructImageBufferC);
-  DestroyArray((int)(arg0 + 0x423a8),5,0x14,DestructImageBufferC);
-  DestroyArray((int)(arg0 + 0x42344),5,0x14,DestructImageBufferC);
+  DestructTilemap(arg0 + 0x428f8);
+  DestructTilemap(arg0 + 0x428e4);
+  DestructTilemap(arg0 + 0x428d0);
+  DestructTilemap(arg0 + 0x428bc);
+  DestructTilemap(arg0 + 0x428a8);
+  DestructTilemap(arg0 + 0x42894);
+  DestructTilemap(arg0 + 0x42880);
+  DestructTilemap(arg0 + 0x4286c);
+  DestructTilemap(arg0 + 0x42858);
+  DestructTilemap(arg0 + 0x42844);
+  DestructTilemap(arg0 + 0x42830);
+  DestructTilemap(arg0 + 0x4281c);
+  DestructTilemap(arg0 + 0x42808);
+  DestructTilemap(arg0 + 0x427f4);
+  DestructTilemap(arg0 + 0x427e0);
+  DestructTilemap(arg0 + 0x427cc);
+  DestructTilemap(arg0 + 0x427b8);
+  DestructTilemap(arg0 + 0x427a4);
+  DestroyArray((int)(arg0 + 0x4272c),6,0x14,DestructTilemap);
+  DestroyArray((int)(arg0 + 0x42664),10,0x14,DestructTilemap);
+  DestroyArray((int)(arg0 + 0x4259c),10,0x14,DestructTilemap);
+  DestroyArray((int)(arg0 + 0x424d4),10,0x14,DestructTilemap);
+  DestroyArray((int)(arg0 + 0x4240c),10,0x14,DestructTilemap);
+  DestroyArray((int)(arg0 + 0x423a8),5,0x14,DestructTilemap);
+  DestroyArray((int)(arg0 + 0x42344),5,0x14,DestructTilemap);
   DestructImageBuffer(arg0 + 0x4231c);
   DestructMicrogameRuntimeSceneBase(arg0,((u32)target_021efe54));
   return arg0;

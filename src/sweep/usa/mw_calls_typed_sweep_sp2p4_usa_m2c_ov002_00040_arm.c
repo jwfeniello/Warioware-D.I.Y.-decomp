@@ -4,82 +4,94 @@
 #define SaveSelectedEntryAndRefresh ov002_021e3ea4_usa_m2c_sweep_sp2p4_byte
 #define SaveMenuAndClearTileCell ov002_021e45d8_usa_m2c_sweep_sp2p4_byte
 #define SetControlVisibility target_0200ea20
+#define ClearTileCellAndUpdate target_02028b6c
 #define ActivateButtonAndPlaySound target_02037bd4
-#define SaveData target_020401b0
-#define ShowMenuEntryControl target_021e647c
+#define WriteShelfRecord target_020401b0
+#define ChangeView target_021e647c
 #define PlaySoundEffect target_02005ba4
 #define SetEntryAnimation target_02011960
-#define ClearTileCellAndUpdate target_02028b6c
-#define AnimateMenuSlotTransition target_021e59cc
+#define StartSlotWidgetSlide target_021e59cc
 #define SetSelectedEntryPanelCallback target_021e5c04
-#define RefreshMenuSlotVisibility target_021e72a0
-#define ConfigureRecordMenuActions target_021e97e8
+#define SetUpShopShelf target_021e72a0
+#define SetUpShelfView target_021e97e8
 #define StartMenuZoom target_021eb2c8
 #define SetBgLayersVisibility_021ecc44 target_021ecc44
 #define gSaveManagerHigh target_021cad24
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
+typedef unsigned short u16;
 typedef unsigned char u8;
 typedef signed char s8;
 typedef s32 M2C_UNK;
+#include "wwdiy/shop.h"
+#include "wwdiy/save.h"
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
+/* Declared without prototypes, as the matched code was compiled. */
  PlaySoundEffect();
  SetControlVisibility();
  SetEntryAnimation();
  ClearTileCellAndUpdate();
  ActivateButtonAndPlaySound();
- SaveData();
- AnimateMenuSlotTransition();
+ WriteShelfRecord();
+ StartSlotWidgetSlide();
  SetSelectedEntryPanelCallback();
- ShowMenuEntryControl();
- RefreshMenuSlotVisibility();
- ConfigureRecordMenuActions();
+ ChangeView();
+ SetUpShopShelf();
+ SetUpShelfView();
  StartMenuZoom();
  SetBgLayersVisibility_021ecc44();
 extern M2C_UNK target_0219f010;
-extern M2C_UNK gSaveManagerHigh;
-extern s32 target_021a2be0;
-extern s32 target_021a2c04;
-extern s32 target_021a2c7c;
-extern s32 target_021a2cc4;
+extern SaveManagerHigh gSaveManagerHigh;
+extern s32 gShopOption;
+extern s32 gShopKind;
+extern s32 gShopShelfPage;
+extern s32 gShopSlot;
 extern u8 target_021a2b68;
 
-void HandleMenuSlotZoomButton(void *arg0, M2C_UNK arg1) {
-    M2C_FIELD(arg0, u8 *, 0x2DC52) = (u8) (M2C_FIELD(arg0, u8 *, 0x2DC52) | 4);
-    M2C_FIELD(arg0, u8 *, 0x2DC53) = (u8) (M2C_FIELD(arg0, u8 *, 0x2DC53) & ~2);
-    SetEntryAnimation(((void *)arg0) + 0x10104, 0U, 0U);
-    SetControlVisibility(((void *)arg0) + 0x4C54, 0);
-    SetControlVisibility(((void *)arg0) + 0x642C, 0);
-    AnimateMenuSlotTransition(arg0, 0);
-    ShowMenuEntryControl(arg0, target_021a2be0 + 5, 0);
-    StartMenuZoom(arg0, 0x2000, 0x1000, 3);
-    ActivateButtonAndPlaySound(arg0, arg1, 0, 1, 0);
+/* Button step (HandleMenuSlotZoomButton): hides the category and option
+ * lists, starts the slot transition, shows the controls of view
+ * 5 + gShopOption and zooms the main screen from 2.0 to 1.0. */
+void HandleMenuSlotZoomButton(ShopScene *scene, M2C_UNK button) {
+    scene->flags = (u8) (scene->flags | SHOP_FLAG_04);
+    scene->flags2 = (u8) (scene->flags2 & ~SHOP_FLAG2_PANEL_PAGE);
+    SetEntryAnimation(&scene->panelSprites[1], 0U, 0U);
+    SetControlVisibility(&scene->categoryList, 0);
+    SetControlVisibility(&scene->optionList, 0);
+    StartSlotWidgetSlide(scene, 0);
+    ChangeView(scene, gShopOption + 5, 0);
+    StartMenuZoom(scene, SHOP_ZOOM_2X, SHOP_ZOOM_1X, 3);
+    ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
 }
 
-void SaveSelectedEntryAndRefresh(void *arg0, M2C_UNK arg1) {
-    ActivateButtonAndPlaySound(arg0, arg1, 0, 1, 0);
-    SetSelectedEntryPanelCallback(arg0, 0);
-    ShowMenuEntryControl(arg0, 2, 0);
-    SaveData(((void *)arg0) + 0x18128);
-    M2C_FIELD(arg0, u8 *, 0x18148) = (u8) (M2C_FIELD(arg0, u8 *, 0x18148) | 0x80);
-    M2C_FIELD(arg0, s32 *, 0x2DC7C) = 0x2000;
-    M2C_FIELD(arg0, s8 *, 0x2EA1C) = 0;
-    SetBgLayersVisibility_021ecc44(arg0, 0x10);
+/* Button step: presses `button`, shows the view-2 controls and has the
+ * shelf save (its flag SHOP_SHELF_SAVING stays set meanwhile); stops the
+ * shop music and sets the zoom to 2.0. */
+void SaveSelectedEntryAndRefresh(ShopScene *scene, M2C_UNK button) {
+    ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
+    SetSelectedEntryPanelCallback(scene, 0);
+    ChangeView(scene, 2, 0);
+    WriteShelfRecord(&scene->shelf);
+    scene->shelf.list.flags = (u8) (scene->shelf.list.flags | SHOP_SHELF_SAVING);
+    scene->zoom = SHOP_ZOOM_2X;
+    scene->musicPlaying = 0;
+    SetBgLayersVisibility_021ecc44(scene, 0x10);
     if (target_021a2b68 != 0) {
         M2C_FIELD(&target_0219f010, s8 *, 0xD3) = 0;
     }
 }
 
-void SaveMenuAndClearTileCell(void *arg0) {
-    target_021a2cc4 = 0;
-    target_021a2c7c = M2C_FIELD(arg0, s32 *, 0x21AB4);
-    ClearTileCellAndUpdate(M2C_FIELD(arg0, s32 *, 0x21B08), target_021a2c04, M2C_FIELD(arg0, s32 *, 0x21AB8));
-    SaveData(((void *)arg0) + 0x18128);
-    M2C_FIELD(&gSaveManagerHigh, s8 *, 0xB08) = 1;
-    RefreshMenuSlotVisibility(arg0, 1, 0, 1);
-    ConfigureRecordMenuActions(arg0, 0, 0U);
-    PlaySoundEffect(((void *)arg0) + 0x120, 0x24);
+/* Clears the chosen shelf cell (ClearTileCellAndUpdate on the save data of
+ * gShopKind), saves, marks the save dirty and refreshes the shelf and its
+ * actions; keeps the shelf page in gShopShelfPage. */
+void SaveMenuAndClearTileCell(ShopScene *scene) {
+    gShopSlot = 0;
+    gShopShelfPage = scene->shelf.page;
+    ClearTileCellAndUpdate(scene->shelf.record, gShopKind, scene->shelf.selected);
+    WriteShelfRecord(&scene->shelf);
+    gSaveManagerHigh.dirty = 1;
+    SetUpShopShelf(scene, 1, 0, 1);
+    SetUpShelfView(scene, 0, 0U);
+    PlaySoundEffect(scene->base.sounds[0], 0x24);
 }
-

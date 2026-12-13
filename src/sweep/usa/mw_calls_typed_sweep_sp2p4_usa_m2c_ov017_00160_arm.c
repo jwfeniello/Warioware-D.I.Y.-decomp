@@ -107,7 +107,7 @@ void ShowGraphicsStampModeControls(GraphicsEditor *editor) {
     editor->buttons[3].active = 0;
     if (editor->subEdit == 0) {
         isRecordSlot = 1;
-        if ((gGraphicsEditTarget != GRAPHICS_EDIT_RECORD_SLOT) && (gGraphicsEditTarget != GRAPHICS_EDIT_RECORD_SLOT_PART)) {
+        if ((gGraphicsEditTarget != GRAPHICS_EDIT_COMIC_PANEL) && (gGraphicsEditTarget != GRAPHICS_EDIT_COMIC_PANEL_PART)) {
             isRecordSlot = 0;
         }
         if (isRecordSlot == 0) {
@@ -155,7 +155,7 @@ void ShowGraphicsTextModeControls(GraphicsEditor *editor) {
     editor->buttons[3].active = 0;
     editor->buttons[5].active = 0;
     editor->buttons[24].active = 0;
-    if (gGraphicsEditTarget != GRAPHICS_EDIT_RECORD_SLOT) {
+    if (gGraphicsEditTarget != GRAPHICS_EDIT_COMIC_PANEL) {
         active = 1;
     } else {
         active = 0;

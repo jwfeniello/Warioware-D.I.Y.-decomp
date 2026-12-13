@@ -4,41 +4,41 @@
 #define gTouchInput target_020c97d8
 #define GetTouchPosition target_020059b4
 /* NAMES END */
-#include "src/guided_codegen/usa/prompt_positions.h"
+#include "wwdiy/message_board.h"
 extern "C" {
-extern MemberCallbackRecord target_021e1b80[];
-void PlaySoundEffect(u8 *, int);
-}
-extern "C" {
-extern u8 gTouchInput[];
-unsigned short *GetTouchPosition(u8 *);
+void PlaySoundEffect(unsigned char *, int);
+extern unsigned char gTouchInput[];
+unsigned short *GetTouchPosition(unsigned char *);
 }
 
-extern "C" void RepeatScrollBarPage(u8 *s) {
-  if (--(*(int *)(s + 0x11274)) >= 0)
+/* Step of the held scroll bar track (BOARD_HANDLER_PAGE_REPEAT): every
+ * BOARD_SCROLL_FRAMES frames pages the list again towards the touch, as
+ * PageScrollBarAtTouch does. */
+extern "C" void RepeatScrollBarPage(MessageBoard *board) {
+  if (--board->repeatTimer >= 0)
     return;
   int touchY = GetTouchPosition(gTouchInput)[1];
-  short top = *(short *)(s + 0xe05e);
-  short bottom = *(short *)(s + 0xe1ce);
+  short top = board->scrollBar[BOARD_BAR_THUMB_TOP].y;
+  short bottom = board->scrollBar[BOARD_BAR_THUMB_BOTTOM].y;
   if (touchY < top) {
-    (*(int *)(s + 0x11268)) -= 133;
-    (*(int *)(s + 0x1126c)) = (*(int *)(s + 0x11264));
-    if ((*(int *)(s + 0x11268)) < 0)
-      (*(int *)(s + 0x11268)) = 0;
+    board->scrollTarget -= BOARD_PAGE_PIXELS;
+    board->scrollFrom = board->scrollY;
+    if (board->scrollTarget < 0)
+      board->scrollTarget = 0;
     else
-      PlaySoundEffect(s + 0x120, 5);
-    (*(int *)(s + 0x11270)) = 8;
-    PlaySoundEffect(s + 0x120, 5);
+      PlaySoundEffect(board->base.sounds[0], BOARD_SOUND_SCROLL);
+    board->scrollFrames = BOARD_SCROLL_FRAMES;
+    PlaySoundEffect(board->base.sounds[0], BOARD_SOUND_SCROLL);
   } else if (touchY > bottom) {
-    (*(int *)(s + 0x11268)) += 133;
-    (*(int *)(s + 0x1126c)) = (*(int *)(s + 0x11264));
-    int max = ((*(int *)(s + 0x11258)) - 7) * 19;
-    if ((*(int *)(s + 0x11268)) > max)
-      (*(int *)(s + 0x11268)) = max;
+    board->scrollTarget += BOARD_PAGE_PIXELS;
+    board->scrollFrom = board->scrollY;
+    int end = (board->threadCount - BOARD_PAGE_ROWS) * BOARD_ROW_HEIGHT;
+    if (board->scrollTarget > end)
+      board->scrollTarget = end;
     else
-      PlaySoundEffect(s + 0x120, 5);
-    (*(int *)(s + 0x11270)) = 8;
-    PlaySoundEffect(s + 0x120, 5);
+      PlaySoundEffect(board->base.sounds[0], BOARD_SOUND_SCROLL);
+    board->scrollFrames = BOARD_SCROLL_FRAMES;
+    PlaySoundEffect(board->base.sounds[0], BOARD_SOUND_SCROLL);
   }
-  (*(int *)(s + 0x11274)) = 8;
+  board->repeatTimer = BOARD_SCROLL_FRAMES;
 }

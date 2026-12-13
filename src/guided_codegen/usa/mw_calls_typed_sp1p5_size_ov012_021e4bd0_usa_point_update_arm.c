@@ -1,32 +1,25 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define StartFadeAndSetCursor_021e4bd0 ov012_021e4bd0_usa_point_update
+#define LeaveMakerObjectImport ov012_021e4bd0_usa_point_update
 #define ShowControlWithParams target_02012198
 #define ActivateButtonAndPlaySound target_02037bd4
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
+#include "wwdiy/microgame_maker.h"
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
+extern SceneCallback gMakerCallbacks[];
+void ShowControlWithParams(void *control, s32 direction, s32 frames, s32, s32);
+void ActivateButtonAndPlaySound(void *scene, void *button, s32, s32, s32);
 
-extern M2C_UNK target_021ecd00;
-extern s32 ShowControlWithParams();
-extern s32 ActivateButtonAndPlaySound();
-
-void StartFadeAndSetCursor_021e4bd0(void *arg0, s32 arg1) {
-    s32 outgoing_0;
-
-    outgoing_0 = 0;
-    ActivateButtonAndPlaySound((s32) arg0, (void *) arg1, 0U, 1, outgoing_0);
-    outgoing_0 = 1;
-    ShowControlWithParams((s32) (arg0 + 0x1E414), 2, 0x10, 1, (s8) outgoing_0);
+/* The import picker's back button: fades the screen out, then
+ * MAKER_CB_PICK_OTHER_SOURCE_B opens scene 4 again to choose another game. */
+void LeaveMakerObjectImport(MicrogameMaker *scene, MakerWidget *button) {
+    ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
+    ShowControlWithParams(&scene->fade, MAKER_FADE_OUT, MAKER_FADE_FRAMES, 1, 1);
     {
-        struct Point { s32 x, y; } point;
-        point.x = VOL_FIELD(&target_021ecd00, s32 *, 0x350);
-        point.y = VOL_FIELD(&target_021ecd00, s32 *, 0x354) - 0x70;
-        *(struct Point *)&(VOL_FIELD(arg0, s32 *, 0x1E4C8)) = point;
+        SceneCallback done = gMakerCallbacks[MAKER_CB_PICK_OTHER_SOURCE_B];
+        done.adjust -= SCENE_CALLBACK_ADJUST;
+        scene->fade.done = done;
     }
 }

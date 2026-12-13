@@ -47,7 +47,7 @@ extern "C" void SelectGraphicsStampCategory(GraphicsEditor *editor) {
   ApplyGraphicsSelection(editor);
   FinishGraphicsToolStep_021f4ea4(editor);
   editor->toolStep = 0;
-  if (gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT || gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT_PART)
+  if (gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL || gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL_PART)
     SetGraphicsEditorPalette(
         editor,
         GetMessageString(gMessageBank, editor->stampCategoryGroup.selected + 0xf0089));
@@ -62,7 +62,7 @@ extern "C" void SelectGraphicsStampCategory(GraphicsEditor *editor) {
   PlaceStampMark(editor);
   int lastCategory = 0;
   if (!editor->subEdit) {
-    int recordSlot = gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT || gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT_PART;
+    int recordSlot = gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL || gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL_PART;
     if (editor->stampCategoryGroup.selected == 4 - (!recordSlot))
       lastCategory = 1;
   }
@@ -73,7 +73,7 @@ extern "C" void SelectGraphicsStampCategory(GraphicsEditor *editor) {
   LoadTwoResources(target_022052c4);
   ReleaseImageBuffer(&editor->stampSheet);
   int category = editor->stampCategoryGroup.selected;
-  int recordSlot = gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT || gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT_PART;
+  int recordSlot = gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL || gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL_PART;
   LoadCanvasCharFile(&editor->stampSheet, target_02202c6c[recordSlot][category], 0, 1);
   BuildRotatedStampImage(editor, 56);
   PlaySoundEffect(&editor->soundEffects, 5);

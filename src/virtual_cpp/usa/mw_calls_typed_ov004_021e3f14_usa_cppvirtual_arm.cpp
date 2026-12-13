@@ -3,8 +3,11 @@
 #define CallMember38Virtual08_021e3f14 ov004_021e3f14_usa_cppvirtual
 /* NAMES END */
 typedef unsigned int u32;
+#include "wwdiy/company.h"
 
-struct DispatchSlot8 {
+/* The control's virtual methods; slot 8 is called here (meaning unknown,
+ * probably drawing). */
+struct ControlMethods {
     virtual void method_0();
     virtual void method_1();
     virtual void method_2();
@@ -16,10 +19,11 @@ struct DispatchSlot8 {
     virtual int method_8(...);
 };
 
-extern "C" void CallMember38Virtual08_021e3f14(void *arg0)
+/* Calls virtual slot 8 of the scene's control (scene + 0x38); probably a
+ * scene method that forwards to it. */
+extern "C" void CallMember38Virtual08_021e3f14(CompanyScene *scene)
 
 {
-  ((DispatchSlot8 *)(((int)arg0 + 0x38)))->method_8();
+  ((ControlMethods *)(&scene->base.control))->method_8();
   return;
 }
-

@@ -8,7 +8,7 @@
 #define IsArrangementBarEditable target_021f7a8c
 #define gMusicSong target_021a2c1c
 #define gEditLock target_021a2c24
-#define HideEditorPanelWithMotion target_02039864
+#define ReturnMessageBar target_02039864
 #define PlaySoundEffectAlt target_02005bb0
 #define PlaySoundEffect target_02005ba4
 #define SetArrangementMode target_021f66a4
@@ -31,7 +31,7 @@ extern short gArrangementLayoutX[];
 extern const u8 gArrangementLayout[];
 extern MusicSong *gMusicSong;
 extern int gEditLock;
-void HideEditorPanelWithMotion(u8 *), PlaySoundEffectAlt(void *, int),
+void ReturnMessageBar(u8 *), PlaySoundEffectAlt(void *, int),
     PlaySoundEffect(void *, int), SetArrangementMode(u8 *, int),
     SelectArrangementSlot(u8 *, int, int),
     MoveWidgetToAbsolutePositionAlt(void *, short, short, unsigned short, int);
@@ -52,7 +52,7 @@ short GetArrangementBarY(u8 *, int), GetAbsoluteX(void *),
 // dragged pattern and every pattern it passes; otherwise the pattern
 // returns to its slot, taking longer when it is farther away.
 extern "C" void DropArrangementPattern(u8 *scene, u8 *control) {
-    HideEditorPanelWithMotion(scene);
+    ReturnMessageBar(scene);
     CALLBACK(control, 0x74) = gNoCallback;
     CALLBACK(control, 0x5c) = gNoCallback;
     PlaySoundEffectAlt(scene + 0x25a0, 1);

@@ -1,9 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define GetSceneRecordProgress target_0202a4b4
+#define gCompanyCallbacks target_021eb480
+#define GetLessonProgress target_0202a4b4
 #define SetSceneRecordProgress target_0202a4a0
 #define gSaveManager target_021a2d24
 #define SetControlVisibility target_0200ea20
-#define SetMenuControlsVisibility target_020463c0
+#define StartMaskTransition target_020463c0
 /* NAMES END */
 typedef unsigned char u8;
 typedef int s32;
@@ -14,11 +15,11 @@ extern "C" u8 target_021a2b6d[];
 extern "C" u8 target_021a2b64[];
 extern "C" u8 target_021a2b6f[];
 extern "C" u8 target_021a2b6c[];
-extern "C" u8 target_021eb480[];
+extern "C" u8 gCompanyCallbacks[];
 extern "C" void SetControlVisibility(void *a, s32 b);
-extern "C" s32 GetSceneRecordProgress(void *a, s32 b, s32 c);
+extern "C" s32 GetLessonProgress(void *a, s32 b, s32 c);
 extern "C" void SetSceneRecordProgress(void *a, s32 b, s32 c, s32 d);
-extern "C" void SetMenuControlsVisibility(void *a, s32 b, s32 c, s32 d, s32 e, s32 f);
+extern "C" void StartMaskTransition(void *a, s32 b, s32 c, s32 d, s32 e, s32 f);
 
 #define B(x) (*(u8 *)(x))
 #define W(x) (*(u32 *)(x))
@@ -41,12 +42,12 @@ extern "C" void ov004_021e396c_usa_Function(u8 *p, u8 *q, void *r)
         W(g + 0x2b2c) |= 0x10000;
         break;
     case 2:
-        if (GetSceneRecordProgress(g, 1, 0) == 0) {
+        if (GetLessonProgress(g, 1, 0) == 0) {
             SetSceneRecordProgress(g, 1, 0, 1);
         }
         break;
     case 3:
-        if (GetSceneRecordProgress(g, 2, 0) == 0) {
+        if (GetLessonProgress(g, 2, 0) == 0) {
             SetSceneRecordProgress(g, 2, 0, 1);
         }
         break;
@@ -79,10 +80,10 @@ extern "C" void ov004_021e396c_usa_Function(u8 *p, u8 *q, void *r)
         break;
     }
     B(p + 0x3c74) = (S(p + 0x2b50) == 4) ? 4 : 0;
-    s32 x = S(target_021eb480 + 0x2c0);
-    s32 y = S(target_021eb480 + 0x2c4) - 0x70;
+    s32 x = S(gCompanyCallbacks + 0x2c0);
+    s32 y = S(gCompanyCallbacks + 0x2c4) - 0x70;
     S(p + 0x3c6c) = x;
     S(p + 0x3c70) = y;
-    SetMenuControlsVisibility(p + 0x3bb8, 2, 0x10, -1, x, y);
+    StartMaskTransition(p + 0x3bb8, 2, 0x10, -1, x, y);
     S(p + 0x2b50) = 0;
 }

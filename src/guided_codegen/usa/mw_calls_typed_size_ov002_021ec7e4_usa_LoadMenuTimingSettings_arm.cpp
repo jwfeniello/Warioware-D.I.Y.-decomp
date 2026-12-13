@@ -1,33 +1,40 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define LoadMenuTimingSettings ov002_021ec7e4_usa_LoadMenuTimingSettings
+#define StartPreviewMusic ov002_021ec7e4_usa_LoadMenuTimingSettings
 #define InitTempoTiming target_020346e8
-#define gSaveManager target_021a2d24
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/shop.h"
+
 extern "C" {
-extern int target_021a2c04;
-extern u8 target_021a5e24[], target_021b167e[], gSaveManager[];
-void InitTempoTiming(u8 *, int);
+extern int gShopKind;
+extern u8 gShopRecordSong[], gShopGameSong[];
+void InitTempoTiming(ShopMusicTiming *, int);
 }
 
-extern "C" void LoadMenuTimingSettings(u8 *scene) {
-  scene[0x2ea1c] = 1;
-  InitTempoTiming(scene + 0x2ea20, 0);
-  u8 *settings = 0;
-  switch (target_021a2c04) {
+/* Starts the preview music of the chosen creation: sets musicPlaying,
+ * starts the timing at step 0 and takes the swing and the tempo from the
+ * song of gShopKind (a game's or a record's, in work buffer 0): bpm
+ * 60 + 10 * tempo, or 120 for tempo -1. Without a song (comics) the swing
+ * is 0 and the bpm 120. The song is read as bytes: [0] swing, [1] tempo
+ * (unsigned, so the test for -1 never holds). */
+extern "C" void StartPreviewMusic(ShopScene *scene) {
+  scene->musicPlaying = 1;
+  InitTempoTiming(SHOP_MUSIC_TIMING(scene), 0);
+  u8 *song = 0;
+  switch (gShopKind) {
   case 0:
-    settings = target_021b167e;
+    song = gShopGameSong;
     break;
   case 1:
-    settings = target_021a5e24;
+    song = gShopRecordSong;
     break;
   }
-  if (settings) {
-    *(int *)(scene + 0x2ea24) = settings[0];
-    int speed = settings[1];
-    *(int *)(scene + 0x2ea28) = speed == -1 ? 120 : 60 + speed * 10;
+  if (song) {
+    SHOP_MUSIC_TIMING(scene)->swing = song[0];
+    int tempo = song[1];
+    SHOP_MUSIC_TIMING(scene)->bpm = tempo == -1 ? 120 : 60 + tempo * 10;
   } else {
-    *(int *)(scene + 0x2ea24) = 0;
-    *(int *)(scene + 0x2ea28) = 120;
+    SHOP_MUSIC_TIMING(scene)->swing = 0;
+    SHOP_MUSIC_TIMING(scene)->bpm = 120;
   }
 }

@@ -1,23 +1,21 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define StartFadeSetCursorAndResetSound_021e0d4c ov006_021e0d4c_usa_point_sound
+#define LeaveFactoryScene ov006_021e0d4c_usa_point_sound
 #define ResetMenuSoundState target_02005f8c
 #define ShowControlWithParams target_02012198
-#define ActivateButtonAndPlaySound target_02037bd4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/factory_settings.h"
 
-extern int target_020ca010,target_021e17a0;
-extern int ResetMenuSoundState(),ShowControlWithParams(),ActivateButtonAndPlaySound();
+extern unsigned char target_020ca010[];   /* the sound manager */
+extern int ResetMenuSoundState(), ShowControlWithParams();
 
-void StartFadeSetCursorAndResetSound_021e0d4c(void *arg0,void *arg1) {
-struct Point { s32 x,y; } point;
-ShowControlWithParams((u8*)arg0+21560,2,16,1,1);
-point.x=M2C_FIELD(&target_021e17a0,s32 *,224);
-point.y=M2C_FIELD(&target_021e17a0,s32 *,228)-0x70;
-*(struct Point*)((u8*)arg0+21740)=point;
-ResetMenuSoundState(&target_020ca010,16);
+/* Leaves the screen (after the menu's back button, OpenSceneAndActivate):
+ * fades out, then FACTORY_STEP_END ends the scene. */
+void LeaveFactoryScene(FactoryScene *scene, FactorySprite *button) {
+    SceneCallback next;
+    ShowControlWithParams(&scene->fade, FACTORY_FADE_OUT, FACTORY_FADE_COLOR, 1, 1);
+    next.function = gFactorySteps[FACTORY_STEP_END].function;
+    next.adjust = gFactorySteps[FACTORY_STEP_END].adjust - SCENE_CALLBACK_ADJUST;
+    scene->fade.done = next;
+    ResetMenuSoundState(target_020ca010, 16);
 }

@@ -4,15 +4,18 @@
 typedef unsigned char u8;
 typedef int s32;
 
-extern "C" s32 IsBlankChar(void *obj, u8 *c)
+/* 1 when a keyboard text cell (KEYBOARD_CELL_BYTES UTF-8 bytes, wwdiy/
+ * menu_ui.h) is blank: empty, a space, or the ideographic space U+3000
+ * (E3 80 80). The keyboard argument is not used. */
+extern "C" s32 IsBlankChar(void *keyboard, u8 *cell)
 {
-    if (c[0] == 0 && c[1] == 0 && c[2] == 0) {
+    if (cell[0] == 0 && cell[1] == 0 && cell[2] == 0) {
         return 1;
     }
-    if (c[0] == 0x20 && c[1] == 0 && c[2] == 0) {
+    if (cell[0] == ' ' && cell[1] == 0 && cell[2] == 0) {
         return 1;
     }
-    if (c[0] == 0xe3 && c[1] == 0x80 && c[2] == 0x80) {
+    if (cell[0] == 0xe3 && cell[1] == 0x80 && cell[2] == 0x80) {
         return 1;
     }
     return 0;

@@ -1,10 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressObjectSizeOk ov017_021fc584_usa_ConfirmObjectEditorOption
 #define gGraphicsMenuObject target_021a2c64
+#define gSaveWriteRecord target_021cb850
 #define gNoCallback target_020bfc00
 #define PlaySoundEffect target_02005ba4
 #define ShowSelectionPromptMessage target_02038ab8
-#define ConfigurePromptWindow_02038514 target_02038514
+#define ShowPromptSingleA target_02038514
 #define ActivateButtonAndPlaySound target_02037bd4
 #define CreateObjectAnimation target_0202ed94
 #define SetObjectSize target_02030fd8
@@ -17,12 +18,12 @@ typedef unsigned char u8;
 
 extern "C" {
 extern int gGraphicsMenuObject;   /* object chosen on the object screen */
-extern u8 *target_021cb850;   /* the current game: GraphicsAppState.game of 021cad24 */
+extern u8 *gSaveWriteRecord;   /* the current game: GraphicsAppState.game of 021cad24 */
 /* The object screen's callback table and the empty callback. */
 extern MemberCallbackRecord target_02205524[], gNoCallback;
 void PlaySoundEffect(GraphicsSound *, int),
     ShowSelectionPromptMessage(GraphicsObjectMenu *, int, GraphicsImageC *, int),
-    ConfigurePromptWindow_02038514(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord),
+    ShowPromptSingleA(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord),
     ActivateButtonAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int),
     CreateObjectAnimation(u8 *, int, int);
 /* Writes the size index (byte 0 of the object record). */
@@ -46,7 +47,7 @@ unsigned GetFreeObjectTileCount(u8 *);
  * callback (the control timer counts its frames). */
 extern "C" void PressObjectSizeOk(GraphicsObjectMenu *menu, GraphicsWidget *button) {
   int size;
-  u8 **game = &target_021cb850;
+  u8 **game = &gSaveWriteRecord;
   unsigned capacity;
   size = menu->objectSize;
   capacity = GetFreeObjectTileCount(*game);
@@ -56,7 +57,7 @@ extern "C" void PressObjectSizeOk(GraphicsObjectMenu *menu, GraphicsWidget *butt
     ShowSelectionPromptMessage(menu, PROMPT_SIZE_DOES_NOT_FIT, &menu->tilemaps[2], 512);
     MemberCallbackRecord cb0 = target_02205524[CALLBACK_SHOW_COST];
     cb0.encodedThisAdjustment -= 112;
-    ConfigurePromptWindow_02038514(menu, gNoCallback, cb0);
+    ShowPromptSingleA(menu, gNoCallback, cb0);
   } else {
     ActivateButtonAndPlaySound(menu, button, 0, 1, 0);
     SetObjectSize(*game, gGraphicsMenuObject, menu->objectSize);

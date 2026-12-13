@@ -7,17 +7,23 @@
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 /* NAMES END */
+#include "wwdiy/staff_roll.h"
 typedef unsigned char u8;
 extern "C" {
 extern u8 gMessageBank[];
 char *GetMessageString(u8 *, int), *strcpy(char *, const char *);
 int GetUtf8SequenceLength(const char *);
-void SetControlVisibility(u8 *, int),
-    BuildTextGlyphs(u8 *, int, int, int, int, int, int, int, int, char *, int,
+void SetControlVisibility(StaffCaption *, int),
+    BuildTextGlyphs(StaffCaption *, int, int, int, int, int, int, int, int, char *, int,
                     u8 *, int, int, int);
 }
 
-extern "C" void DisplayTwoLineSceneMessage(u8 *s, int id) {
+/* Shows message `id` on the board: the text up to a line break in the
+ * first caption and the rest in the second. One line is centred at
+ * (STAFF_CAPTION_X, STAFF_CAPTION_Y) and the second caption hidden; two
+ * lines go above and below it. captionShown records which are shown
+ * (SetSceneViewModeControls restores them after the pause). */
+extern "C" void DisplayTwoLineSceneMessage(StaffRoll *scene, int id) {
   char first[256], second[256];
   char *text = GetMessageString(gMessageBank, id);
   strcpy(first, text);
@@ -26,30 +32,30 @@ extern "C" void DisplayTwoLineSceneMessage(u8 *s, int id) {
   for (;;) {
     if (!*text)
       break;
-    if (*text == 10) {
+    if (*text == '\n') {
       first[pos] = 0;
       strcpy(second, text + 1);
     }
     pos += GetUtf8SequenceLength(text);
     text += GetUtf8SequenceLength(text);
   }
-  BuildTextGlyphs(s + 0x14790, *(int *)(s + 0x24d0), 0, 50, 6, 0, 32, 16, 16,
-                  first, 0, s + 0x24dc, 12, 2, 2);
-  SetControlVisibility(s + 0x14790, 1);
-  s[0x14949] = 1;
+  BuildTextGlyphs(&scene->captions[0], scene->sprites.palette, 0, 50, 6, 0, 32, 16, 16,
+                  first, 0, scene->font, 12, 2, 2);
+  SetControlVisibility(&scene->captions[0], 1);
+  scene->captionShown[0] = 1;
   if (!second[0]) {
-    *(short *)(s + 0x147a4) = 128;
-    *(short *)(s + 0x147a6) = 93;
-    SetControlVisibility(s + 0x1486c, 0);
-    s[0x1494a] = 0;
+    scene->captions[0].x = STAFF_CAPTION_X;
+    scene->captions[0].y = STAFF_CAPTION_Y;
+    SetControlVisibility(&scene->captions[1], 0);
+    scene->captionShown[1] = 0;
   } else {
-    *(short *)(s + 0x147a4) = 128;
-    *(short *)(s + 0x147a6) = 80;
-    BuildTextGlyphs(s + 0x1486c, *(int *)(s + 0x24d0), 0, 70, 6, 0, 32, 16, 16,
-                    second, 0, s + 0x24dc, 12, 2, 2);
-    *(short *)(s + 0x14880) = 128;
-    *(short *)(s + 0x14882) = 106;
-    SetControlVisibility(s + 0x1486c, 1);
-    s[0x1494a] = 1;
+    scene->captions[0].x = STAFF_CAPTION_X;
+    scene->captions[0].y = STAFF_CAPTION_FIRST_Y;
+    BuildTextGlyphs(&scene->captions[1], scene->sprites.palette, 0, 70, 6, 0, 32, 16, 16,
+                    second, 0, scene->font, 12, 2, 2);
+    scene->captions[1].x = STAFF_CAPTION_X;
+    scene->captions[1].y = STAFF_CAPTION_SECOND_Y;
+    SetControlVisibility(&scene->captions[1], 1);
+    scene->captionShown[1] = 1;
   }
 }

@@ -1,613 +1,83 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define HandleRecordScreenSelection ov016_021e2688_usa_point_update
-#define SeekControlAnimationToEnd target_0200e360
+#define OpenShipPageAfterFade ov016_021e2688_usa_point_update
 #define DynamicCast target_020b6384
+#define SeekControlAnimationToEnd target_0200e360
+#define gShipFiles target_021e419c
 #define LoadTwoResources target_0200136c
 #define LoadCharacterGraphicsFile target_020088e0
 #define ShowControlWithParams target_02012198
 #define OpenRecordSelectionScreen target_021e2ffc
 #define OpenScenePaletteScreen target_021e3470
-#define ShowRecordScenePrompt_021e390c target_021e390c
-#define OpenTextPreviewEditor target_021e3dec
+#define OpenShipLockPage target_021e390c
+#define OpenShipDescriptionPage target_021e3dec
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/ship_screen.h"
 #define NULL 0
 
-struct Data_SeekControlAnimationToEnd_arg0 {
-    u8 padding_0[36];
-    s32 field_24;
-    u32 field_28;
-    u8 field_2c;
-    u8 padding_2d[1];
-    u16 field_2e;
-    u32 field_30;
-    s16 field_34;
-    u16 field_36;
-    u16 field_38;
-    u16 field_3a;
-    s16 field_3c;
-    u16 field_3e;
-    u8 field_40;
-    u8 padding_41[3];
-    u16 * field_44;
-    u32 field_48;
-    u8 padding_4c[12];
-    u32 field_58;
-    u8 padding_5c[72];
-    u32 field_a4;
-    s32 field_a8;
-    u32 field_ac;
-    s32 field_b0;
-    u32 field_b4;
-    s32 field_b8;
-};
-struct Data_ShowControlWithParams_arg0 {
-    u8 padding_0[12];
-    u32 field_c;
-    u8 padding_10[16];
-    u8 field_20;
-    u8 field_21;
-    u8 padding_22[170];
-    u32 field_cc;
-    u32 field_d0;
-    u32 field_d4;
-    u8 field_d8;
-};
-struct Data_func_ov016_021e2688_arg0 {
-    u8 padding_0[88];
-    u8 field_58;
-    u8 padding_59[3151];
-    u32 field_ca8;
-    u8 padding_cac[4];
-    u8 field_cb0;
-    u8 padding_cb1[15];
-    s16 field_cc0;
-    u8 padding_cc2[2];
-    u8 field_cc4;
-    u8 padding_cc5[3];
-    void * field_cc8;
-    u32 field_ccc;
-    u8 padding_cd0[12];
-    u32 field_cdc;
-    u8 padding_ce0[72];
-    u32 field_d28;
-    s32 field_d2c;
-    u32 field_d30;
-    s32 field_d34;
-    u32 field_d38;
-    s32 field_d3c;
-    u8 padding_d40[47488];
-    u32 field_c6c0;
-    u32 field_c6c4;
-};
-struct Data_func_ov016_021e2ffc_arg0 {
-    u8 padding_0[3236];
-    u8 field_ca4;
-    u8 field_ca5;
-    u8 padding_ca6[10];
-    u8 field_cb0;
-    u8 padding_cb1[15];
-    s16 field_cc0;
-    u8 padding_cc2[2];
-    u8 field_cc4;
-    u8 padding_cc5[7];
-    u32 field_ccc;
-    u8 padding_cd0[12];
-    u32 field_cdc;
-    u8 padding_ce0[72];
-    u32 field_d28;
-    s32 field_d2c;
-    u32 field_d30;
-    s32 field_d34;
-    u32 field_d38;
-    s32 field_d3c;
-    u8 padding_d40[6064];
-    u32 field_24f0;
-    u8 padding_24f4[330];
-    u16 field_263e;
-    u8 padding_2640[8];
-    u8 field_2648;
-    u8 field_2649;
-    u8 padding_264a[3158];
-    u8 field_32a0;
-    u8 field_32a1;
-    u8 padding_32a2[26];
-    s16 field_32bc;
-    u8 padding_32be[2];
-    u8 field_32c0;
-    u8 padding_32c1[7];
-    u32 field_32c8;
-    u8 padding_32cc[12];
-    u32 field_32d8;
-    u8 padding_32dc[72];
-    u32 field_3324;
-    s32 field_3328;
-    u32 field_332c;
-    s32 field_3330;
-    u32 field_3334;
-    s32 field_3338;
-    u8 padding_333c[212];
-    u8 field_3410;
-    u8 field_3411;
-    u8 padding_3412[3158];
-    u8 field_4068;
-    u8 field_4069;
-    u8 padding_406a[366];
-    u8 field_41d8;
-    u8 field_41d9;
-    u8 padding_41da[26];
-    s16 field_41f4;
-    u8 padding_41f6[2];
-    u8 field_41f8;
-    u8 padding_41f9[7];
-    u32 field_4200;
-    u8 padding_4204[12];
-    u32 field_4210;
-    u8 padding_4214[72];
-    u32 field_425c;
-    s32 field_4260;
-    u32 field_4264;
-    s32 field_4268;
-    u32 field_426c;
-    s32 field_4270;
-    u8 padding_4274[212];
-    u8 field_4348;
-    u8 field_4349;
-    u8 padding_434a[3526];
-    u8 field_5110;
-    u8 field_5111;
-    u8 padding_5112[1318];
-    u8 field_5638;
-    u8 field_5639;
-    u8 padding_563a[214];
-    u8 field_5710;
-    u8 field_5711;
-    u8 padding_5712[1102];
-    u8 field_5b60;
-    u8 field_5b61;
-    u8 padding_5b62[170];
-    u32 field_5c0c;
-    u8 padding_5c10[1144];
-    u8 field_6088;
-    u8 field_6089;
-    u8 padding_608a[322];
-    u16 field_61cc;
-    u8 padding_61ce[778];
-    u8 field_64d8;
-    u8 field_64d9;
-    u8 padding_64da[9630];
-    u8 field_8a78;
-    u8 field_8a79;
-    u8 padding_8a7a[15438];
-    u32 field_c6c8;
-    u32 field_c6cc;
-    u8 padding_c6d0[68];
-    u8 field_c714;
-    u8 field_c715;
-};
-struct Data_func_ov016_021e3470_arg0 {
-    u8 padding_0[3236];
-    u8 field_ca4;
-    u8 field_ca5;
-    u8 padding_ca6[10];
-    u8 field_cb0;
-    u8 padding_cb1[15];
-    s16 field_cc0;
-    u8 padding_cc2[2];
-    u8 field_cc4;
-    u8 padding_cc5[7];
-    u32 field_ccc;
-    u8 padding_cd0[12];
-    u32 field_cdc;
-    u8 padding_ce0[72];
-    u32 field_d28;
-    s32 field_d2c;
-    u32 field_d30;
-    s32 field_d34;
-    u32 field_d38;
-    s32 field_d3c;
-    u8 padding_d40[6064];
-    u32 field_24f0;
-    u8 padding_24f4[330];
-    u16 field_263e;
-    u8 padding_2640[8];
-    u8 field_2648;
-    u8 field_2649;
-    u8 padding_264a[3158];
-    u8 field_32a0;
-    u8 field_32a1;
-    u8 padding_32a2[26];
-    s16 field_32bc;
-    u8 padding_32be[2];
-    u8 field_32c0;
-    u8 padding_32c1[7];
-    u32 field_32c8;
-    u8 padding_32cc[12];
-    u32 field_32d8;
-    u8 padding_32dc[72];
-    u32 field_3324;
-    s32 field_3328;
-    u32 field_332c;
-    s32 field_3330;
-    u32 field_3334;
-    s32 field_3338;
-    u8 padding_333c[212];
-    u8 field_3410;
-    u8 field_3411;
-    u8 padding_3412[3894];
-    u8 field_4348;
-    u8 field_4349;
-    u8 padding_434a[3158];
-    u8 field_4fa0;
-    u8 field_4fa1;
-    u8 padding_4fa2[26];
-    s16 field_4fbc;
-    u8 padding_4fbe[2];
-    u8 field_4fc0;
-    u8 padding_4fc1[7];
-    u32 field_4fc8;
-    u8 padding_4fcc[12];
-    u32 field_4fd8;
-    u8 padding_4fdc[72];
-    u32 field_5024;
-    s32 field_5028;
-    u32 field_502c;
-    s32 field_5030;
-    u32 field_5034;
-    s32 field_5038;
-    u8 padding_503c[212];
-    u8 field_5110;
-    u8 field_5111;
-    u8 padding_5112[1318];
-    u8 field_5638;
-    u8 field_5639;
-    u8 padding_563a[1318];
-    u8 field_5b60;
-    u8 field_5b61;
-    u8 padding_5b62[170];
-    u32 field_5c0c;
-    u8 padding_5c10[1144];
-    u8 field_6088;
-    u8 field_6089;
-    u8 padding_608a[366];
-    u8 field_61f8;
-    u8 field_61f9;
-    u8 padding_61fa[322];
-    u16 field_633c;
-    u8 padding_633e[410];
-    u8 field_64d8;
-    u8 field_64d9;
-    u8 padding_64da[9630];
-    u8 field_8a78;
-    u8 field_8a79;
-    u8 padding_8a7a[15438];
-    u32 field_c6c8;
-    u8 padding_c6cc[4];
-    u32 field_c6d0;
-    u32 field_c6d4;
-    u8 padding_c6d8[60];
-    u8 field_c714;
-    u8 field_c715;
-};
-struct Data_func_ov016_021e390c_arg0 {
-    u8 padding_0[3236];
-    u8 field_ca4;
-    u8 field_ca5;
-    u8 padding_ca6[10];
-    u8 field_cb0;
-    u8 padding_cb1[15];
-    s16 field_cc0;
-    u8 padding_cc2[2];
-    u8 field_cc4;
-    u8 padding_cc5[7];
-    u32 field_ccc;
-    u8 padding_cd0[12];
-    u32 field_cdc;
-    u8 padding_ce0[72];
-    u32 field_d28;
-    s32 field_d2c;
-    u32 field_d30;
-    s32 field_d34;
-    u32 field_d38;
-    s32 field_d3c;
-    u8 padding_d40[6064];
-    u32 field_24f0;
-    u8 padding_24f4[32];
-    u32 field_2514;
-    u8 padding_2518[304];
-    u8 field_2648;
-    u8 field_2649;
-    u8 padding_264a[3158];
-    u8 field_32a0;
-    u8 field_32a1;
-    u8 padding_32a2[366];
-    u8 field_3410;
-    u8 field_3411;
-    u8 padding_3412[3894];
-    u8 field_4348;
-    u8 field_4349;
-    u8 padding_434a[3526];
-    u8 field_5110;
-    u8 field_5111;
-    u8 padding_5112[950];
-    u8 field_54c8;
-    u8 field_54c9;
-    u8 padding_54ca[26];
-    s16 field_54e4;
-    u8 padding_54e6[2];
-    u8 field_54e8;
-    u8 padding_54e9[7];
-    u32 field_54f0;
-    u8 padding_54f4[12];
-    u32 field_5500;
-    u8 padding_5504[72];
-    u32 field_554c;
-    s32 field_5550;
-    u32 field_5554;
-    s32 field_5558;
-    u32 field_555c;
-    s32 field_5560;
-    u8 padding_5564[212];
-    u8 field_5638;
-    u8 field_5639;
-    u8 padding_563a[1318];
-    u8 field_5b60;
-    u8 field_5b61;
-    u8 padding_5b62[170];
-    u32 field_5c0c;
-    u8 padding_5c10[1144];
-    u8 field_6088;
-    u8 field_6089;
-    u8 padding_608a[366];
-    u8 field_61f8;
-    u8 field_61f9;
-    u8 padding_61fa[366];
-    u8 field_6368;
-    u8 field_6369;
-    u8 padding_636a[366];
-    u8 field_64d8;
-    u8 field_64d9;
-    u8 padding_64da[9630];
-    u8 field_8a78;
-    u8 field_8a79;
-    u8 padding_8a7a[15454];
-    u32 field_c6d8;
-    u8 padding_c6dc[56];
-    u8 field_c714;
-    u8 field_c715;
-};
-struct Data_func_ov016_021e3dec_arg0_field96fc {
-    u8 padding_0[364];
-    s16 field_16c;
-};
-struct Data_func_ov016_021e3dec_arg0_field9700 {
-    u8 padding_0[4];
-    u32 field_4;
-    u8 padding_8[12];
-    u16 field_14;
-    u16 field_16;
-    u8 padding_18[8];
-    u8 field_20;
-    u8 field_21;
-    u8 padding_22[332];
-    s16 field_16e;
-};
-struct Data_func_ov016_021e3dec_arg0_fieldc6bc {
-    u8 padding_0[90];
-    u8 field_5a;
-    u8 field_5b;
-    u8 padding_5c[71];
-    u8 field_a3;
-    u8 padding_a4[1];
-    u8 field_a5;
-    u8 field_a6;
-    u8 field_a7;
-    u8 field_a8;
-    u8 field_a9;
-    u8 padding_aa[2];
-    u16 field_ac;
-    u8 padding_ae[38];
-    u32 field_d4;
-    u16 field_d8;
-};
-struct Data_func_ov016_021e3dec_arg0 {
-    u8 padding_0[3236];
-    u8 field_ca4;
-    u8 field_ca5;
-    u8 padding_ca6[10];
-    u8 field_cb0;
-    u8 padding_cb1[15];
-    s16 field_cc0;
-    u8 padding_cc2[2];
-    u8 field_cc4;
-    u8 padding_cc5[7];
-    u32 field_ccc;
-    u8 padding_cd0[12];
-    u32 field_cdc;
-    u8 padding_ce0[72];
-    u32 field_d28;
-    s32 field_d2c;
-    u32 field_d30;
-    s32 field_d34;
-    u32 field_d38;
-    s32 field_d3c;
-    u8 padding_d40[6064];
-    u32 field_24f0;
-    u8 padding_24f4[340];
-    u8 field_2648;
-    u8 field_2649;
-    u8 padding_264a[3526];
-    u8 field_3410;
-    u8 field_3411;
-    u8 padding_3412[3894];
-    u8 field_4348;
-    u8 field_4349;
-    u8 padding_434a[3526];
-    u8 field_5110;
-    u8 field_5111;
-    u8 padding_5112[1318];
-    u8 field_5638;
-    u8 field_5639;
-    u8 padding_563a[1318];
-    u8 field_5b60;
-    u8 field_5b61;
-    u8 padding_5b62[2422];
-    u8 field_64d8;
-    u8 field_64d9;
-    u8 padding_64da[9630];
-    u8 field_8a78;
-    u8 field_8a79;
-    u8 padding_8a7a[2674];
-    u16 field_94ec;
-    u16 field_94ee;
-    u8 padding_94f0[8];
-    u8 field_94f8;
-    u8 field_94f9;
-    u8 padding_94fa[38];
-    u32 field_9520;
-    u8 padding_9524[16];
-    u32 field_9534;
-    u32 field_9538;
-    u8 padding_953c[80];
-    u32 field_958c;
-    u32 field_9590;
-    u8 padding_9594[28];
-    u32 field_95b0;
-    u8 padding_95b4[4];
-    u32 field_95b8;
-    u8 padding_95bc[8];
-    u32 field_95c4;
-    u8 padding_95c8[213];
-    u8 field_969d;
-    u8 field_969e;
-    u8 padding_969f[1];
-    u32 field_96a0;
-    u8 padding_96a4[4];
-    u8 field_96a8;
-    u8 field_96a9;
-    u8 field_96aa;
-    u8 field_96ab;
-    u8 field_96ac;
-    u8 padding_96ad[75];
-    u32 field_96f8;
-    struct Data_func_ov016_021e3dec_arg0_field96fc * field_96fc;
-    struct Data_func_ov016_021e3dec_arg0_field9700 * field_9700;
-    u32 field_9704;
-    u32 field_9708;
-    u32 field_970c;
-    u32 field_9710;
-    u8 padding_9714[16];
-    u32 field_9724;
-    u8 padding_9728[16];
-    u32 field_9738;
-    u8 padding_973c[12];
-    u32 field_9748;
-    u32 field_974c;
-    u32 field_9750;
-    u32 field_9754;
-    u32 field_9758;
-    u32 field_975c;
-    u8 padding_9760[36];
-    u32 field_9784;
-    u8 padding_9788[12084];
-    struct Data_func_ov016_021e3dec_arg0_fieldc6bc * field_c6bc;
-    u8 padding_c6c0[84];
-    u8 field_c714;
-    u8 field_c715;
-    u8 padding_c716[44814];
-    u8 field_17624;
-    u8 padding_17625[1439];
-    u32 field_17bc4;
-    u8 padding_17bc8[4];
-    s32 field_17bcc;
-    u32 field_17bd0;
-    u8 padding_17bd4[108];
-    u8 field_17c40;
-    u8 padding_17c41[215];
-    u8 field_17d18;
-    u8 field_17d19;
-    u8 field_17d1a;
-    u8 padding_17d1b[9];
-    u32 field_17d24;
-    u32 field_17d28;
-    u32 field_17d2c;
-    u32 field_17d30;
-    u32 field_17d34;
-    u32 field_17d38;
-};
+/* data_ov016_021e419c, the screen's file name table; byte 0x1C holds the
+ * name ShipB1.NCGR. */
+extern unsigned char gShipFiles[];
+#define SHIP_FILE_SHIPB1 0x1C
+extern SceneCallback gShipCallbacks[];
+/* The C++ type descriptors DynamicCast converts between (data_020c0544 and
+ * data_020c0570, probably the fade's class). */
+extern int target_020c0544;
+extern int target_020c0570;
+extern unsigned char target_021e6108[];  /* "Menu/Ship" */
+SceneFade *DynamicCast(SceneFade *, int *, int *, int);
+unsigned int SeekControlAnimationToEnd(void *);
+void LoadTwoResources(unsigned char *);
+void LoadCharacterGraphicsFile(int, char *, int, int);
+void ShowControlWithParams(SceneFade *, int, int, int, unsigned char);
+void OpenRecordSelectionScreen(ShipScreen *);
+void OpenScenePaletteScreen(ShipScreen *);
+void OpenShipLockPage(ShipScreen *);
+void OpenShipDescriptionPage(ShipScreen *);
 
-extern M2C_UNK target_021e419c;
-extern M2C_UNK target_021e53f0;
-extern s32 target_020c0544;
-extern s32 target_020c0570;
-extern u8 target_021e6108;
-s32 DynamicCast(u32 *, M2C_UNK *, M2C_UNK *, s32);
-u32 SeekControlAnimationToEnd(struct Data_SeekControlAnimationToEnd_arg0 *);
-void LoadTwoResources(u8 *);
-void LoadCharacterGraphicsFile(s32, M2C_UNK *, s32, s32);
-void ShowControlWithParams(struct Data_ShowControlWithParams_arg0 *, s32, s32, s32, u8);
-void OpenRecordSelectionScreen(struct Data_func_ov016_021e2ffc_arg0 *);
-void OpenScenePaletteScreen(struct Data_func_ov016_021e3470_arg0 *);
-void ShowRecordScenePrompt_021e390c(struct Data_func_ov016_021e390c_arg0 *);
-void OpenTextPreviewEditor(struct Data_func_ov016_021e3dec_arg0 *);
+/* SHIP_CB_OPEN_FIRST_PAGE, SHIP_CB_OPEN_PAGE_BACK and SHIP_CB_OPEN_PAGE_NEXT,
+ * the fade's `done` after it faded out: unlocks the screen and opens
+ * nextPage (coming from the intro, ShipB1.NCGR is loaded on main OBJ
+ * first), puts the buttons and SceneBase.widgets[0] at the end of their
+ * animations, makes nextPage the page and fades in (SHIP_CB_FADE_IN_DONE). */
+void OpenShipPageAfterFade(ShipScreen *ship, SceneFade *fade) {
+    int i;
+    unsigned int page;
 
-void HandleRecordScreenSelection(struct Data_func_ov016_021e2688_arg0 *arg0, u32 *arg1) {
-    M2C_UNK outgoing_8;
-    M2C_UNK outgoing_4;
-    u8 outgoing_0;
-    s32 temp_r0;
-    s32 var_r8;
-    u32 *var_r4;
-    u32 temp_r1;
-
-    var_r4 = arg1;
-    LoadTwoResources(&target_021e6108);
-    arg0->field_58 &= ~0x80;
-    if (var_r4 != NULL) {
-        var_r4 = (u32 *) DynamicCast(var_r4, &target_020c0544, &target_020c0570, -1);
+    LoadTwoResources(target_021e6108);
+    ship->base.control.flags &= ~SCENE_CONTROL_LOCKED;
+    if (fade != NULL) {
+        fade = DynamicCast(fade, &target_020c0544, &target_020c0570, -1);
     }
-    if (var_r4 != NULL) {
-        temp_r1 = arg0->field_c6c4;
-        switch (temp_r1) {
+    if (fade != NULL) {
+        page = ship->nextPage;
+        switch (page) {
         default:
             break;
-        case 1:
-            if (arg0->field_c6c0 == 0) {
-                LoadCharacterGraphicsFile(0x14, M2C_FIELD(&target_021e419c, s32 **, 0x1C), 0, 1);
+        case SHIP_PAGE_PACKAGE:
+            if (ship->page == SHIP_PAGE_START) {
+                LoadCharacterGraphicsFile(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG, *(char **)(gShipFiles + SHIP_FILE_SHIPB1), 0, 1);
             }
-            OpenRecordSelectionScreen((struct Data_func_ov016_021e2ffc_arg0 *) arg0);
+            OpenRecordSelectionScreen(ship);
             break;
-        case 2:
-            OpenScenePaletteScreen((struct Data_func_ov016_021e3470_arg0 *) arg0);
+        case SHIP_PAGE_LOGO:
+            OpenScenePaletteScreen(ship);
             break;
-        case 3:
-            ShowRecordScenePrompt_021e390c((struct Data_func_ov016_021e390c_arg0 *) arg0);
+        case SHIP_PAGE_LOCK:
+            OpenShipLockPage(ship);
             break;
-        case 4:
-            OpenTextPreviewEditor((struct Data_func_ov016_021e3dec_arg0 *) arg0);
+        case SHIP_PAGE_DESCRIPTION:
+            OpenShipDescriptionPage(ship);
             break;
         }
-        var_r8 = 0;
+        i = 0;
         do {
-            SeekControlAnimationToEnd((struct Data_SeekControlAnimationToEnd_arg0 *) ((var_r8 * 0x170) + (s32) (&arg0->padding_59[0x697] + 0x5000)));
-            var_r8 += 1;
-        } while (var_r8 < 3);
-        SeekControlAnimationToEnd((struct Data_SeekControlAnimationToEnd_arg0 *) (&arg0->padding_59[0x2B] + 0xC00));
-        arg0->field_c6c0 = arg0->field_c6c4;
-        outgoing_0 = 1;
-        ShowControlWithParams((struct Data_ShowControlWithParams_arg0 *) var_r4, 1, 0x10, 1, outgoing_0);
-        {
-            struct Point { s32 x, y; } point;
-            point.x = M2C_FIELD(&target_021e53f0, s32 *, 0x58);
-            point.y = M2C_FIELD(&target_021e53f0, s32 *, 0x5C) - 0x70;
-            *(struct Point *)&(M2C_FIELD(var_r4, s32 *, 0xB4)) = point;
-        }
+            SeekControlAnimationToEnd(&ship->navButtons[i]);
+            i += 1;
+        } while (i < SHIP_NAV_BUTTONS);
+        SeekControlAnimationToEnd(&ship->base.widgets[0]);
+        ship->page = ship->nextPage;
+        ShowControlWithParams(fade, SCENE_FADE_IN, SHIP_FADE_FRAMES, 1, 1);
+        SHIP_SET_CALLBACK(fade->done, SHIP_CB_FADE_IN_DONE);
     }
 }

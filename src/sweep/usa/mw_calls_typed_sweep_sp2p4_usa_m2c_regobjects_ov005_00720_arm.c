@@ -2,7 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateTransferPromptChoice ov005_022004ac_usa_m2c_regobjects_sweep_sp2p4_registers_open
 #define PlaySoundEffectAlt target_02005bb0
-#define HideTransferPromptControls target_020387d4
+#define CancelPromptWindow target_020387d4
 #define gNoCallback target_020bfc00
 #define GetTransferContext_020263b8 target_020263b8
 #define IsTransferStateAReady target_020264ac
@@ -21,7 +21,7 @@ typedef s32 M2C_UNK;
 
 typedef struct { u32 word[2]; } Copy2;
 M2C_UNK PlaySoundEffectAlt();
-M2C_UNK HideTransferPromptControls();
+M2C_UNK CancelPromptWindow();
 extern M2C_UNK gNoCallback;
 extern u8 *target_021a2b90;
 s32 GetTransferContext_020263b8();
@@ -55,7 +55,7 @@ s32 UpdateTransferPromptChoice(void *arg0, s32 arg1, s32 arg2) {
     }
     if (var_r6 != 0) {
         if ((IsTransferWidgetActive(arg0) != 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x2534) >= 0x3C)) {
-            HideTransferPromptControls(arg0);
+            CancelPromptWindow(arg0);
             SetTransferPromptCallback(arg0, 0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
             PlaySoundEffectAlt(arg0 + 0x4BB80, 0xF);
         }

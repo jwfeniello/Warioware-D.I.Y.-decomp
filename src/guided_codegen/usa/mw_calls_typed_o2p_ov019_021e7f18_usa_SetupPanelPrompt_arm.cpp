@@ -5,7 +5,7 @@
 #define GetMessageString target_0200c3cc
 #define ActivateButtonAndPlaySound target_02037bd4
 #define SizePromptToText target_020388fc
-#define ConfigurePromptActions_02038290 target_02038290
+#define ShowPromptChoice2 target_02038290
 #define SetEditorPanelInputDisabled target_021e31d0
 #define StopSoundHandle_02005be0 target_02005be0
 #define ResetEditorIdleTimer target_02039d3c
@@ -18,7 +18,7 @@ extern u8 gMessageBank[];
 int GetMessageString(u8 *, int);
 void ActivateButtonAndPlaySound(u8 *, int, int, int, int),
     SizePromptToText(u8 *, u8 *, int, int, int, int, int, int),
-    ConfigurePromptActions_02038290(u8 *, int, MemberCallbackRecord, MemberCallbackRecord,
+    ShowPromptChoice2(u8 *, int, MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord);
 void SetEditorPanelInputDisabled(u8 *, int), StopSoundHandle_02005be0(u8 *, int),
@@ -47,7 +47,7 @@ extern "C" void SetupPanelPrompt_021e7f18(u8 *editor, int button) {
   SizePromptToText(editor, editor + EDITOR_TILEMAP_10,
                   GetMessageString(gMessageBank, 0x140014), 640, 1, 11, 12,
                   20);
-  ConfigurePromptActions_02038290(editor, 0, panelCallback(108), panelCallback(107),
+  ShowPromptChoice2(editor, 0, panelCallback(108), panelCallback(107),
                   gNoCallback, gNoCallback, gNoCallback);
   ResetEditorIdleTimer(editor);
 }

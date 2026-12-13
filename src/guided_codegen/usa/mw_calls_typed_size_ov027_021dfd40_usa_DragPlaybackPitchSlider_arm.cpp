@@ -2,59 +2,68 @@
 #define DragPlaybackPitchSlider ov027_021dfd40_usa_DragPlaybackPitchSlider
 #define gTouchInput target_020c97d8
 #define GetTouchPosition target_020059b4
-#define gSaveManagerHigh target_021cad24
 #define ApplyPitchScale target_0203465c
-#define RefreshSignedLevelIndicator target_021e1310
+#define ShowRecordDjPitch target_021e1310
 #define PlaySoundEffect target_02005ba4
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/record_dj.h"
 typedef unsigned short u16;
 extern "C" {
-extern u8 gTouchInput[], gSaveManagerHigh[];
+extern u8 gTouchInput[];
 u16 *GetTouchPosition(u8 *);
-int ApplyPitchScale(int, int);
-void RefreshSignedLevelIndicator(u8 *), PlaySoundEffect(u8 *, int);
+/* The BPM raised by `pitch` semitones: bpm + bpm * pitch / 12 up,
+ * bpm + bpm * pitch / 24 down. */
+int ApplyPitchScale(int bpm, int pitch);
+void ShowRecordDjPitch(RecordDj *), PlaySoundEffect(void *, int);
 }
 
-extern "C" void DragPlaybackPitchSlider(u8 *s, u8 *slider) {
-  int delta = *GetTouchPosition(gTouchInput) - (*(int *)(s + 0xd184));
-  int x = (*(int *)(s + 0xd190)) + delta;
-  if (x > 158)
-    x = 158;
-  if (x < 98)
-    x = 98;
-  if ((*(int *)(s + 0xd190)) < 126 && x > 128) {
-    if (x < 140)
-      x = 128 + (x - 128) / 4;
+/* Step callback of the pitch knob while it is held (RECORD_DJ_CB_DRAG_PITCH):
+ * the knob follows the stylus between x 98 and 158. Crossing the notch at
+ * 126-130 from one side, it moves at a quarter of the stylus's speed until
+ * the stylus is 12 pixels past the notch's middle, where the drag starts
+ * again from there. Each 2 pixels outside the notch are a semitone (at
+ * most 12); the record's BPM follows (timing.bpm), the lamps show the
+ * pitch, and a tick sounds when it changes. */
+extern "C" void DragPlaybackPitchSlider(RecordDj *dj, RecordDjSprite *knob) {
+  int delta = *GetTouchPosition(gTouchInput) - dj->touchX;
+  int x = dj->pitchKnobX + delta;
+  if (x > RECORD_DJ_PITCH_RIGHT)
+    x = RECORD_DJ_PITCH_RIGHT;
+  if (x < RECORD_DJ_PITCH_LEFT)
+    x = RECORD_DJ_PITCH_LEFT;
+  if (dj->pitchKnobX < RECORD_DJ_PITCH_NOTCH_LOW && x > RECORD_DJ_PITCH_NOTCH_MIDDLE) {
+    if (x < RECORD_DJ_PITCH_NOTCH_MIDDLE + RECORD_DJ_PITCH_NOTCH_PULL)
+      x = RECORD_DJ_PITCH_NOTCH_MIDDLE + (x - RECORD_DJ_PITCH_NOTCH_MIDDLE) / 4;
     else {
-      (*(int *)(s + 0xd184)) = *GetTouchPosition(gTouchInput);
-      (*(int *)(s + 0xd190)) = x;
+      dj->touchX = *GetTouchPosition(gTouchInput);
+      dj->pitchKnobX = x;
     }
   }
-  if ((*(int *)(s + 0xd190)) > 130 && x < 128) {
-    if (x > 116)
-      x = 128 + (x - 128) / 4;
+  if (dj->pitchKnobX > RECORD_DJ_PITCH_NOTCH_HIGH && x < RECORD_DJ_PITCH_NOTCH_MIDDLE) {
+    if (x > RECORD_DJ_PITCH_NOTCH_MIDDLE - RECORD_DJ_PITCH_NOTCH_PULL)
+      x = RECORD_DJ_PITCH_NOTCH_MIDDLE + (x - RECORD_DJ_PITCH_NOTCH_MIDDLE) / 4;
     else {
-      (*(int *)(s + 0xd184)) = *GetTouchPosition(gTouchInput);
-      (*(int *)(s + 0xd190)) = x;
+      dj->touchX = *GetTouchPosition(gTouchInput);
+      dj->pitchKnobX = x;
     }
   }
-  *(short *)(slider + 20) = x;
-  int prev = (*(int *)(s + 0xd1d0));
-  if (x < 126)
-    (*(int *)(s + 0xd1d0)) = (x - 126) / 2;
-  else if (x > 130)
-    (*(int *)(s + 0xd1d0)) = (x - 130) / 2;
+  knob->x = x;
+  int previous = dj->pitch;
+  if (x < RECORD_DJ_PITCH_NOTCH_LOW)
+    dj->pitch = (x - RECORD_DJ_PITCH_NOTCH_LOW) / 2;
+  else if (x > RECORD_DJ_PITCH_NOTCH_HIGH)
+    dj->pitch = (x - RECORD_DJ_PITCH_NOTCH_HIGH) / 2;
   else
-    (*(int *)(s + 0xd1d0)) = 0;
-  if ((*(int *)(s + 0xd1d0)) < -12)
-    (*(int *)(s + 0xd1d0)) = -12;
-  if ((*(int *)(s + 0xd1d0)) > 12)
-    (*(int *)(s + 0xd1d0)) = 12;
-  int tempo = (*(u8 **)(gSaveManagerHigh + 0xb2c))[257];
-  *(int *)(s + 0xd1ac) = ApplyPitchScale(tempo == -1 ? 120 : tempo * 10 + 60,
-                                         (*(int *)(s + 0xd1d0)));
-  RefreshSignedLevelIndicator(s);
-  if (prev != (*(int *)(s + 0xd1d0)))
-    PlaySoundEffect(s + 0xd154, 58);
+    dj->pitch = 0;
+  if (dj->pitch < -RECORD_DJ_PITCH_MAX)
+    dj->pitch = -RECORD_DJ_PITCH_MAX;
+  if (dj->pitch > RECORD_DJ_PITCH_MAX)
+    dj->pitch = RECORD_DJ_PITCH_MAX;
+  int tempo = RECORD_DJ_UBYTE(RECORD_DJ_RECORD->song.tempo);
+  /* Never true: the tempo is read unsigned. */
+  dj->timing.bpm = ApplyPitchScale(tempo == -1 ? RECORD_DEFAULT_BPM : MUSIC_TEMPO_BPM(tempo),
+                                   dj->pitch);
+  ShowRecordDjPitch(dj);
+  if (previous != dj->pitch)
+    PlaySoundEffect(dj->sound, RECORD_DJ_SOUND_KNOB_TICK);
 }

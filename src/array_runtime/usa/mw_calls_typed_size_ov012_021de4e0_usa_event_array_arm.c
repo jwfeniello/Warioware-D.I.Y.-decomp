@@ -1,14 +1,14 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ConstructCreationModeScene ov012_021de4e0_usa_event_array
+#define ConstructMicrogameMaker ov012_021de4e0_usa_event_array
 #define ConstructArrayElements target_020b5f70
 #define ConstructWidgetList_02011758 target_02011758
 #define ConstructMenuControlBaseB target_0200feb4
 #define DestructWidget_02012898 target_02012898
 #define ConstructImageBuffer target_01ff81c4
-#define ConstructSceneControlBase target_02008c18
+#define ConstructTilemap target_02008c18
 #define InitSoundHandle target_02005b54
-#define DestructImageBufferC target_02008c44
+#define DestructTilemap target_02008c44
 #define DestructImageBuffer target_01ff81fc
 #define DestroySoundHandle target_02005b70
 #define ConstructDerivedObject target_02011b58
@@ -19,9 +19,9 @@
 #define ConstructTempoTiming target_020346c0
 #define ConstructSceneBase target_02035084
 #define ConstructPromptSprite target_02039e10
-#define ConstructSceneMenuControls target_0203a888
-#define ConstructSceneTextWidget target_02045d24
-#define InitPromptSprite target_02046ad8
+#define ConstructKeyboard target_0203a888
+#define ConstructMask target_02045d24
+#define ConstructEventProc target_02046ad8
 #define ConstructResourceHandle target_0200138c
 #define InitWidgetArray target_0201683c
 /* NAMES END */
@@ -29,23 +29,23 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
+#include "wwdiy/microgame_maker.h"
 
-typedef int bool;
-typedef unsigned char undefined;
-typedef unsigned int undefined4;
 typedef M2C_UNK ArrayElement();
 extern ArrayElement ConstructImageBuffer;
 extern ArrayElement DestructImageBuffer;
 extern ArrayElement InitSoundHandle;
 extern ArrayElement DestroySoundHandle;
-extern ArrayElement ConstructSceneControlBase;
-extern ArrayElement DestructImageBufferC;
+extern ArrayElement ConstructTilemap;
+extern ArrayElement DestructTilemap;
 extern ArrayElement ConstructMenuControlBaseB;
 extern ArrayElement ConstructWidgetList_02011758;
 extern ArrayElement ConstructDerivedObject;
 extern ArrayElement DestructWidget_02012898;
 extern ArrayElement DestructWidgetList_02012908;
 extern ArrayElement DestructWidget_020129c0;
+/* The vtables: the scene base's construction table, the scene, its
+ * control (0x38) and its virtual base (0x29EAC). */
 extern u8 target_021ed184[];
 extern u8 target_021ed6e0[];
 extern u8 target_021ed740[];
@@ -55,135 +55,137 @@ extern void * ConstructListControl();
 extern void * ConstructTempoTiming();
 extern void * ConstructSceneBase();
 extern void * ConstructPromptSprite();
-extern void * ConstructSceneMenuControls();
-extern void * ConstructSceneTextWidget();
-extern void * InitPromptSprite();
+extern void * ConstructKeyboard();
+extern void * ConstructMask();
+extern void * ConstructEventProc();
 extern void ConstructResourceHandle();
 extern void InitWidgetArray();
 extern void ConstructArrayElements(void *, unsigned, unsigned, ArrayElement *, ArrayElement *);
 
-undefined * ConstructCreationModeScene(undefined *arg0)
-
+/* Builds the hub scene: the scene base, then every member in order (the
+ * canvases, tilemaps and sound handles, the tab group and its buttons, each
+ * widget list followed by its widget array, the sprites, the fade, the
+ * text editor), and clears the scene's own fields. Sets the three vtables
+ * (scene, control at 0x38, virtual base at 0x29EAC). */
+MicrogameMaker * ConstructMicrogameMaker(MicrogameMaker *scene)
 {
-  int iVar1;
-  int iVar2;
-  
-  ConstructResourceHandle(arg0 + 0x29eac);
-  ConstructSceneBase(arg0,(undefined *)((u32)target_021ed184));
-  *(undefined4 *)arg0 = ((u32)target_021ed6e0);
-  *(undefined4 *)(arg0 + 0x29eac) = ((u32)target_021ed7b0);
-  *(undefined4 *)(arg0 + 0x38) = ((u32)target_021ed740);
-  ConstructArrayElements(arg0 + 0x24d8,4,0x28,ConstructImageBuffer,DestructImageBuffer);
-  ConstructImageBuffer(arg0 + 0x2578);
-  ConstructImageBuffer(arg0 + 0x25a0);
-  ConstructImageBuffer(arg0 + 0x25c8);
-  ConstructImageBuffer(arg0 + 0x25f0);
-  ConstructImageBuffer(arg0 + 0x2618);
-  ConstructImageBuffer(arg0 + 0x2640);
-  ConstructImageBuffer(arg0 + 0x2668);
-  ConstructImageBuffer(arg0 + 0x2690);
-  ConstructImageBuffer(arg0 + 0x26b8);
-  ConstructImageBuffer(arg0 + 0x26e0);
-  ConstructImageBuffer(arg0 + 0x2708);
-  ConstructSceneControlBase(arg0 + 0x2730);
-  ConstructSceneControlBase(arg0 + 0x2744);
-  ConstructSceneControlBase(arg0 + 0x2758);
-  ConstructSceneControlBase(arg0 + 0x276c);
-  ConstructArrayElements(arg0 + 0x2780,4,0x14,ConstructSceneControlBase,DestructImageBufferC);
-  ConstructSceneControlBase(arg0 + 0x27d0);
-  ConstructSceneControlBase(arg0 + 0x27e4);
-  ConstructSceneControlBase(arg0 + 0x27f8);
-  ConstructSceneControlBase(arg0 + 0x280c);
-  ConstructSceneControlBase(arg0 + 0x2820);
-  ConstructArrayElements(arg0 + 0x2834,2,0x14,ConstructSceneControlBase,DestructImageBufferC);
-  InitSoundHandle(arg0 + 0x285c);
-  InitSoundHandle(arg0 + 0x2864);
-  ConstructArrayElements(arg0 + 0x286c,4,8,InitSoundHandle,DestroySoundHandle);
-  InitSoundHandle(arg0 + 0x288c);
-  InitCallbackWidget(arg0 + 0x2894);
-  ConstructArrayElements(arg0 + 0x297c,4,0x174,ConstructDerivedObject,DestructWidget_020129c0);
-  ConstructMenuControlBaseB(arg0 + 0x2f4c);
-  ConstructArrayElements(arg0 + 0x3024,4,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
-  ConstructMenuControlBaseB(arg0 + 0x35e4);
-  ConstructArrayElements(arg0 + 0x36bc,2,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
-  ConstructMenuControlBaseB(arg0 + 0x399c);
-  ConstructArrayElements(arg0 + 0x3a74,2,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
-  ConstructMenuControlBaseB(arg0 + 0x3d54);
-  ConstructArrayElements(arg0 + 0x3e2c,4,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
-  ConstructMenuControlBaseB(arg0 + 0x43ec);
-  ConstructArrayElements(arg0 + 0x44c4,2,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
-  ConstructMenuControlBaseB(arg0 + 0x47a4);
-  ConstructArrayElements(arg0 + 0x487c,0x13,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
-  ConstructMenuControlBaseB(arg0 + 0x63cc);
-  ConstructArrayElements(arg0 + 0x64a4,0x1e,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
-  ConstructMenuControlBaseB(arg0 + 0x8fc4);
-  ConstructArrayElements(arg0 + 0x909c,4,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
-  ConstructMenuControlBaseB(arg0 + 0x965c);
-  ConstructArrayElements(arg0 + 0x9734,1,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
-  ConstructMenuControlBaseB(arg0 + 0x98a4);
-  ConstructMenuControlBaseB(arg0 + 0x997c);
-  ConstructArrayElements(arg0 + 0x9a54,0x23,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
-  ConstructMenuControlBaseB(arg0 + 0xcca4);
-  ConstructArrayElements(arg0 + 0xcd7c,2,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
-  ConstructMenuControlBaseB(arg0 + 0xd05c);
-  ConstructArrayElements(arg0 + 0xd134,4,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
-  ConstructMenuControlBaseB(arg0 + 0xd6f4);
-  ConstructArrayElements(arg0 + 0xd7cc,4,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
-  ConstructMenuControlBaseB(arg0 + 0xdd8c);
-  ConstructArrayElements(arg0 + 0xde64,4,0xd8,ConstructMenuControlBaseB,DestructWidgetList_02012908);
-  ConstructArrayElements(arg0 + 0xe1c4,4,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
-  ConstructArrayElements(arg0 + 0xe784,4,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
-  ConstructArrayElements(arg0 + 0xed44,4,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
-  ConstructArrayElements(arg0 + 0xf304,0x10,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
-  ConstructMenuControlBaseB(arg0 + 0x10a04);
-  ConstructMenuControlBaseB(arg0 + 0x10adc);
-  ConstructArrayElements(arg0 + 0x10bb4,6,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
-  ConstructMenuControlBaseB(arg0 + 0x11454);
-  ConstructArrayElements(arg0 + 0x1152c,0x32,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
-  ConstructMenuControlBaseB(arg0 + 0x15d0c);
-  ConstructArrayElements(arg0 + 0x15de4,9,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
-  ConstructMenuControlBaseB(arg0 + 0x16ad4);
-  ConstructArrayElements(arg0 + 0x16bac,9,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
-  ConstructMenuControlBaseB(arg0 + 0x1789c);
-  ConstructArrayElements(arg0 + 0x17974,3,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
-  ConstructMenuControlBaseB(arg0 + 0x17dc4);
-  ConstructArrayElements(arg0 + 0x17e9c,3,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
-  ConstructMenuControlBaseB(arg0 + 0x182ec);
-  ConstructArrayElements(arg0 + 0x183c4,6,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
-  ConstructMenuControlBaseB(arg0 + 0x18c64);
-  ConstructArrayElements(arg0 + 0x18d3c,0x13,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
-  ConstructMenuControlBaseB(arg0 + 0x1a88c);
-  ConstructArrayElements(arg0 + 0x1a964,0x23,0x170,ConstructWidgetList_02011758,DestructWidget_02012898);
-  ConstructWidgetList_02011758(arg0 + 0x1dbb4);
-  ConstructPromptSprite(arg0 + 0x1dd24);
-  ConstructWidgetList_02011758(arg0 + 0x1deb4);
-  ConstructSceneTextWidget(arg0 + 0x1e024);
-  ConstructListControl(arg0 + 0x1e414);
-  InitPromptSprite(arg0 + 0x1e4f0);
-  InitWidgetArray(arg0 + 0x1e82c);
-  ConstructTempoTiming(arg0 + 0x1e838);
-  ConstructSceneMenuControls(arg0 + 0x1e854);
-  iVar1 = 0;
-  *(undefined4 *)(arg0 + 0x24c8) = 0;
-  *(undefined4 *)(arg0 + 0x24cc) = 0;
-  *(undefined4 *)(arg0 + 0x24d0) = 0;
-  *(undefined4 *)(arg0 + 0x24d4) = 0;
-  *(undefined4 *)(arg0 + 0x1e7fc) = 0;
-  *(undefined4 *)(arg0 + 0x1e800) = 0xffffffff;
-  *(undefined4 *)(arg0 + 0x1e814) = 1;
-  for (; iVar1 != 4; ++iVar1) {
-    *((unsigned *)(arg0 + iVar1 * 4) + 0x7a01) = 0;
-  }
-  arg0[0x1e818] = 0;
-  *(undefined4 *)(arg0 + 0x1e81c) = 0;
-  *(undefined4 *)(arg0 + 0x1e820) = 0;
-  *(undefined4 *)(arg0 + 0x1e824) = 0;
-  iVar1 = 0;
-  do {
-    arg0[iVar1 + 0x1e828] = 1;
-    ++iVar1;
-  } while (iVar1 < 4);
-  *(undefined4 *)(arg0 + 0x29ea0) = 0;
-  return arg0;
-}
+  int i;
 
+  ConstructResourceHandle(&scene->vtable29EAC);
+  ConstructSceneBase(scene, target_021ed184);
+  scene->base.vtable = target_021ed6e0;
+  scene->vtable29EAC = target_021ed7b0;
+  scene->base.control.vtable = target_021ed740;
+  ConstructArrayElements(scene->animationFrames, 4, sizeof(CanvasSurface), ConstructImageBuffer, DestructImageBuffer);
+  ConstructImageBuffer(&scene->promptImage);
+  ConstructImageBuffer(&scene->backgroundPicture);
+  ConstructImageBuffer(&scene->scenePicture);
+  ConstructImageBuffer(&scene->smallBackgroundPicture);
+  ConstructImageBuffer(&scene->smallScenePicture);
+  ConstructImageBuffer(&scene->image2640);
+  ConstructImageBuffer(&scene->commandImage);
+  ConstructImageBuffer(&scene->overviewBlank1);
+  ConstructImageBuffer(&scene->overviewBlank2);
+  ConstructImageBuffer(&scene->overview1);
+  ConstructImageBuffer(&scene->overview2);
+  ConstructTilemap(&scene->frameTiles);
+  ConstructTilemap(&scene->panelTilemap);
+  ConstructTilemap(&scene->tilemap2758);
+  ConstructTilemap(&scene->tilemap276C);
+  ConstructArrayElements(scene->tabTilemaps, 4, sizeof(MakerTilemap), ConstructTilemap, DestructTilemap);
+  ConstructTilemap(&scene->tilemap27D0);
+  ConstructTilemap(&scene->promptTiles);
+  ConstructTilemap(&scene->errorPromptTiles);
+  ConstructTilemap(&scene->spendTiles);
+  ConstructTilemap(&scene->refundTiles);
+  ConstructArrayElements(scene->blinkTilemaps, 2, sizeof(MakerTilemap), ConstructTilemap, DestructTilemap);
+  InitSoundHandle(scene->sound);
+  InitSoundHandle(scene->sound2864);
+  ConstructArrayElements(scene->trackSounds, 4, 8, InitSoundHandle, DestroySoundHandle);
+  InitSoundHandle(scene->drumSound);
+  InitCallbackWidget(&scene->tabGroup);
+  ConstructArrayElements(scene->tabButtons, MAKER_TABS, sizeof(MakerButton), ConstructDerivedObject, DestructWidget_020129c0);
+  ConstructMenuControlBaseB(&scene->gameButtonList);
+  ConstructArrayElements(scene->gameButtons, 4, sizeof(MakerWidget), ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructMenuControlBaseB(&scene->newPartPanel);
+  ConstructArrayElements(scene->newPartButtons, 2, sizeof(MakerWidget), ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructMenuControlBaseB(&scene->partPanel);
+  ConstructArrayElements(scene->partButtons, 2, sizeof(MakerWidget), ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructMenuControlBaseB(&scene->objectPanel);
+  ConstructArrayElements(scene->objectButtons, 4, sizeof(MakerWidget), ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructMenuControlBaseB(&scene->copyPanel);
+  ConstructArrayElements(scene->copyPanelWidgets, 2, sizeof(MakerWidget), ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructMenuControlBaseB(&scene->importList);
+  ConstructArrayElements(scene->importWidgets, 19, sizeof(MakerWidget), ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructMenuControlBaseB(&scene->importAnimationList);
+  ConstructArrayElements(scene->importAnimationWidgets, 30, sizeof(MakerWidget), ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructMenuControlBaseB(&scene->fadeList);
+  ConstructArrayElements(scene->fadeWidgets, 4, sizeof(MakerWidget), ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructMenuControlBaseB(&scene->iconList);
+  ConstructArrayElements(&scene->icon, 1, sizeof(MakerWidget), ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructMenuControlBaseB(&scene->artPanel);
+  ConstructMenuControlBaseB(&scene->artList);
+  ConstructArrayElements(scene->artButtons, ART_BUTTONS, sizeof(MakerWidget), ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructMenuControlBaseB(&scene->objectNameList);
+  ConstructArrayElements(scene->objectNameWidgets, 2, sizeof(MakerWidget), ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructMenuControlBaseB(&scene->costList);
+  ConstructArrayElements(scene->costDigits, 4, sizeof(MakerWidget), ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructMenuControlBaseB(&scene->capacityList);
+  ConstructArrayElements(scene->capacityDigits, 4, sizeof(MakerWidget), ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructMenuControlBaseB(&scene->animationPanel);
+  ConstructArrayElements(scene->animationRows, 4, sizeof(MakerList), ConstructMenuControlBaseB, DestructWidgetList_02012908);
+  ConstructArrayElements(scene->widgetsE1C4, 4, sizeof(MakerWidget), ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructArrayElements(scene->widgetsE784, 4, sizeof(MakerWidget), ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructArrayElements(scene->animationPreviews, 4, sizeof(MakerWidget), ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructArrayElements(scene->frameMarks, 16, sizeof(MakerWidget), ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructMenuControlBaseB(&scene->musicPanel);
+  ConstructMenuControlBaseB(&scene->musicList);
+  ConstructArrayElements(scene->musicButtons, 6, sizeof(MakerWidget), ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructMenuControlBaseB(&scene->songList);
+  ConstructArrayElements(scene->songWidgets, 50, sizeof(MakerWidget), ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructMenuControlBaseB(&scene->barList);
+  ConstructArrayElements(scene->barMarks, 9, sizeof(MakerWidget), ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructMenuControlBaseB(&scene->secondBarList);
+  ConstructArrayElements(scene->secondBarMarks, 9, sizeof(MakerWidget), ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructMenuControlBaseB(&scene->assemblyList);
+  ConstructArrayElements(scene->assemblyItems, 3, sizeof(MakerWidget), ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructMenuControlBaseB(&scene->infoList);
+  ConstructArrayElements(scene->infoWidgets, 3, sizeof(MakerWidget), ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructMenuControlBaseB(&scene->lengthPicker);
+  ConstructArrayElements(scene->lengthWidgets, 6, sizeof(MakerWidget), ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructMenuControlBaseB(&scene->shortPreviewList);
+  ConstructArrayElements(scene->shortPreview, 19, sizeof(MakerWidget), ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructMenuControlBaseB(&scene->longPreviewList);
+  ConstructArrayElements(scene->longPreview, 35, sizeof(MakerWidget), ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructWidgetList_02011758(&scene->commandSprite);
+  ConstructPromptSprite(scene->promptSprite);
+  ConstructWidgetList_02011758(&scene->scriptSprite);
+  ConstructMask(scene->sceneText);
+  ConstructListControl(&scene->fade);
+  ConstructEventProc(scene->scriptPanel);
+  InitWidgetArray(&scene->previewLayer);
+  ConstructTempoTiming(&scene->songTiming);
+  ConstructKeyboard(&scene->textEditor);
+  i = 0;
+  scene->paletteFile = 0;
+  scene->textureFile = 0;
+  scene->spritePalette = 0;
+  scene->spriteCharacters = 0;
+  scene->previousArtItem = 0;
+  scene->copySourceItem = MAKER_NO_ITEM;
+  scene->copyCost = 1;
+  for (; i != 4; ++i) {
+    scene->previewFrame[i] = 0;
+  }
+  scene->copyRules = 0;
+  scene->songState = SONG_STOPPED;
+  scene->songPass = 0;
+  scene->lengthChoice = 0;
+  i = 0;
+  do {
+    scene->importAnimations[i] = 1;
+    ++i;
+  } while (i < 4);
+  scene->fontFile = 0;
+  return scene;
+}

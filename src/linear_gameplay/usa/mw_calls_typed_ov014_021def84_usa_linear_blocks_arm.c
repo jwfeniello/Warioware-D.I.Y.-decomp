@@ -3,19 +3,21 @@
 #define SetSceneAnimCallbackPos_021def84 ov014_021def84_usa_linear_blocks
 #define SetAnimationCallback target_0200ee5c_a539956157
 /* NAMES END */
+#include "wwdiy/comic_home.h"
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned char u8;
 
 typedef struct { u32 words[2]; } GameWords2;
-extern u8 target_021e2c00[];
+extern GameWords2 gComicHomeCallbacks[COMIC_HOME_CALLBACKS];
 extern void SetAnimationCallback(void *, s32, GameWords2);
 
-void SetSceneAnimCallbackPos_021def84(void * arg0) {
-    u32 value0 = *(u32 *)((((u32)target_021e2c00) + 0x194));
-    u32 value1 = *(u32 *)((((u32)target_021e2c00) + 0x190));
-    GameWords2 value2 = (GameWords2){{value1, (value0 - 0x70)}};
-    SetAnimationCallback((void *)((((u32)arg0) + 0x66c4)), 0, value2);
-    *(u8 *)((((u32)arg0) + 0x24c5)) = 0;
+/* Virtual slot 17 of the scene: the guide's `done` becomes
+ * COMIC_CB_GUIDE_ARRIVED_2 (it shows the tab's pose when the guide has
+ * slid in) and SceneBase.unknown24C5 is cleared. */
+void SetSceneAnimCallbackPos_021def84(ComicHome *home) {
+    u32 adjust = gComicHomeCallbacks[COMIC_CB_GUIDE_ARRIVED_2].words[1];
+    u32 function = gComicHomeCallbacks[COMIC_CB_GUIDE_ARRIVED_2].words[0];
+    GameWords2 callback = (GameWords2){{function, (adjust - SCENE_CALLBACK_ADJUST)}};
+    SetAnimationCallback(&home->guide, 0, callback);
+    home->base.unknown24C5 = 0;
 }
-

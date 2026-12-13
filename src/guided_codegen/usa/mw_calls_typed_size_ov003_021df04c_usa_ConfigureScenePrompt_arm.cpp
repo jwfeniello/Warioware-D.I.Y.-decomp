@@ -1,24 +1,28 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ConfigureScenePrompt ov003_021df04c_usa_ConfigureScenePrompt
+#define ShowLessonFirstMessage ov003_021df04c_usa_ConfigureScenePrompt
 #define gNoCallback target_020bfc00
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
-#define SetMenuMessageTextExpanded target_02043ae4
+#define SetMessageWindowText target_02043ae4
 /* NAMES END */
-#include "src/guided_codegen/usa/member_callback.h"
+#include "wwdiy/diy_studio.h"
 typedef unsigned char u8;
 extern "C" {
-extern MemberCallbackRecord gNoCallback;
-extern MemberCallbackRecord target_021dfa00[];
+extern SceneCallback gNoCallback;
+extern SceneCallback gStudioCallbacks[];
 extern u8 gMessageBank[];
 int GetMessageString(u8 *, int);
-void SetMenuMessageTextExpanded(u8 *, int);
+void SetMessageWindowText(u8 *, int);
 }
-extern "C" void ConfigureScenePrompt(u8 *scene,
-                                                        u8 *control) {
-  *(MemberCallbackRecord *)(control + 0xb4) = gNoCallback;
-  MemberCallbackRecord callback = target_021dfa00[8];
-  callback.encodedThisAdjustment -= 112;
-  *(MemberCallbackRecord *)(control + 0x5c) = callback;
-  SetMenuMessageTextExpanded(scene + 0x23e8, GetMessageString(gMessageBank, 0x220000));
+
+/* Runs once the speech window is open (STUDIO_CALLBACK_LESSON_MESSAGE):
+ * shows the "finish Lesson 1" message and gives the window the step that
+ * waits for it to be read (STUDIO_CALLBACK_WAIT_MESSAGE). */
+extern "C" void ShowLessonFirstMessage(DiyStudio *studio, MenuMask *window) {
+  window->done = gNoCallback;
+  SceneCallback callback = gStudioCallbacks[STUDIO_CALLBACK_WAIT_MESSAGE];
+  callback.adjust -= SCENE_CALLBACK_ADJUST;
+  window->step = callback;
+  SetMessageWindowText(studio->base.messageWindow,
+                             GetMessageString(gMessageBank, STUDIO_MESSAGE(STUDIO_MESSAGE_LESSON_FIRST)));
 }

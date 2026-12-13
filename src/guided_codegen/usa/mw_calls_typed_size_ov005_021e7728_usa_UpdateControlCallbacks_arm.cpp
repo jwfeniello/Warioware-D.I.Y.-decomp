@@ -14,7 +14,7 @@
 #define StartTransferPromptAnimation target_02202800
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
-#define ConfigurePromptActions_02038290 target_02038290
+#define ShowPromptChoice2 target_02038290
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 class Receiver;
@@ -51,7 +51,7 @@ extern "C" void UpdateControlCallbacks_021e7728(u8 *editor) {
   callback1.encodedThisAdjustment -= 112;
   callback0 = target_02204fa0[412];
   callback0.encodedThisAdjustment -= 112;
-  ConfigurePromptActions_02038290(editor, 0, callback0, callback1, gNoCallback,
+  ShowPromptChoice2(editor, 0, callback0, callback1, gNoCallback,
                   gNoCallback, gNoCallback);
   ResetControlCallbackState(editor);
   target_021fcbf4(editor, 0, 1, *(int *)(editor + 0x25b8),

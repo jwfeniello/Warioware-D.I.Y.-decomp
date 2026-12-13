@@ -4,7 +4,7 @@
 #define gSaveManagerHigh target_021cad24
 #define InitTempoTiming target_020346e8
 #define PositionArrangementTimelineMarkers target_021e1d4c
-#define SetPreviewPlaybackTimedAnimation target_021e1e60
+#define ShowRecordPlaybackTime target_021e1e60
 #define UpdateAnimationTimer target_0200d814
 #define SetEntryAnimation target_02011960
 #define HideBgLayers_021e1984 target_021e1984
@@ -15,34 +15,40 @@
 #define ActivateButtonAndPlaySound target_02037bd4
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
-typedef MemberCallbackRecord CB;
+#include "wwdiy/record_home.h"
 extern "C" {
-extern u8 target_0219f010[], gSaveManagerHigh[], target_020ca010[];
+extern u8 target_0219f010[], target_020ca010[];
+extern SaveManagerHigh gSaveManagerHigh;
 extern int gEditLock;
-extern CB target_021e3440[];
-void InitTempoTiming(u8 *, int), PositionArrangementTimelineMarkers(u8 *), SetPreviewPlaybackTimedAnimation(u8 *),
+extern SceneCallback gRecordHomeHandlers[];
+void InitTempoTiming(MusicTiming *, int), PositionArrangementTimelineMarkers(RecordHome *),
+    ShowRecordPlaybackTime(RecordHome *),
     UpdateAnimationTimer(u8 *), SetSpriteAnimationIndex(u8 *, short),
-    SetEntryAnimation(u8 *, int, int), HideBgLayers_021e1984(u8 *),
+    SetEntryAnimation(RecordHomeSprite *, int, int), HideBgLayers_021e1984(RecordHome *),
     RestartControlAnimation(u8 *, int), ResetMenuSoundState(u8 *, int),
     ShowControlWithParams(u8 *, int, int, int, int);
 }
 
-extern "C" void ResetPreviewPlayback(u8 *s, u8 *w) {
-  if (w)
-    ActivateButtonAndPlaySound(s, w, 0, 1, 0);
-  target_0219f010[0xd3] = 0;
-  s[0x18628] = 0;
-  InitTempoTiming(s + 0x1862c, 0);
-  PositionArrangementTimelineMarkers(s);
-  SetPreviewPlaybackTimedAnimation(s);
-  UpdateAnimationTimer(s + 0x6d34);
-  if ((*(u8 **)(gSaveManagerHigh + 0xb2c))[256])
-    SetSpriteAnimationIndex(s + 0x6dd8, 79);
+/* The rewind button (bars[HOME_BAR_REWIND]; also called with no button
+ * before the quit prompts): stops the song, puts the playhead and the time
+ * back to the start, shows the stopped playhead and the play button, whose
+ * next press plays (HOME_HANDLER_PLAY_37). */
+extern "C" void ResetPreviewPlayback(RecordHome *home, RecordHomeSprite *button) {
+  if (button)
+    ActivateButtonAndPlaySound((u8 *)home, (u8 *)button, 0, 1, 0);
+  target_0219f010[HOME_SYSTEM_BUSY] = 0;
+  home->playing = 0;
+  InitTempoTiming(&home->timing, 0);
+  PositionArrangementTimelineMarkers(home);
+  ShowRecordPlaybackTime(home);
+  UpdateAnimationTimer(home->topSprites[HOME_TOP_PLAYHEAD].motion);
+  if (HOME_UBYTE(((RecordFile *)gSaveManagerHigh.writeRecord)->song.option))
+    SetSpriteAnimationIndex(home->topSprites[HOME_TOP_PLAYHEAD].image, HOME_PLAYHEAD_OPTION_STOPPED);
   else
-    SetSpriteAnimationIndex(s + 0x6dd8, 76);
-  SetEntryAnimation(s + 0x54b8, 0, 0);
-  CB cb = target_021e3440[37];
-  cb.encodedThisAdjustment -= 112;
-  *(CB *)(s + 0x5524) = cb;
-  HideBgLayers_021e1984(s);
+    SetSpriteAnimationIndex(home->topSprites[HOME_TOP_PLAYHEAD].image, HOME_PLAYHEAD_STOPPED);
+  SetEntryAnimation(&home->bars[HOME_BAR_PLAY], 0, 0);
+  SceneCallback onPress = gRecordHomeHandlers[HOME_HANDLER_PLAY_37];
+  onPress.adjust -= SCENE_CALLBACK_ADJUST;
+  home->bars[HOME_BAR_PLAY].press = onPress;
+  HideBgLayers_021e1984(home);
 }

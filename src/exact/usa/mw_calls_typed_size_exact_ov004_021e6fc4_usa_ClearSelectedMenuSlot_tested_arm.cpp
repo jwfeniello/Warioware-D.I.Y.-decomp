@@ -1,37 +1,53 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ClearSelectedMenuSlot ov004_021e6fc4_usa_ClearSelectedMenuSlot
+#define EraseSelectedJob ov004_021e6fc4_usa_ClearSelectedMenuSlot
 #define gSaveManagerHigh target_021cad24
 #define gSaveManager target_021a2d24
-#define CommitSaveWithWorkerSync target_0202c25c
-#define PlaySoundEffect target_02005ba4
 #define SetMenuSlotHalfword target_0202a434
-#define GetSceneSelectionIndex_021ea560 target_021ea560
-#define GetSceneSelectionIndex_021ea4b8 target_021ea4b8
-#define gPalettes target_021a0a6c
-#define gBgLayers target_021a0ad0
-#define LoadTwoResources target_0200136c
-#define ReleaseWidgetBuffers target_0203b2e8
-#define LoadSceneResourceDefault target_02007a58
-#define LoadCharacterGraphicsFile target_020088e0
-#define LoadTileResourceAt target_02008fac
-#define SetWidgetListVisibility target_020116a4
-#define SetControlVisibility target_0200ea20
-#define SetUpMenuTransitionPanels target_021e27e0
-#define ShowControlWithParams target_02012198
-#define ShowMenuTransitionMessage target_021e4cbc
-#define GetSpriteShapeSizeIndex target_02007eb0
-#define GetSceneRecordProgress target_0202a4b4
-#define gTouchInput target_020c97d8
-#define gEditLock target_021a2c24
-#define RequestSceneMode target_02002298
-#define LoadSaveRecordToBuffer target_0202be60
-#define ActivateButtonAndPlaySound target_02037bd4
-#define MoveSpriteToObjectPos target_0200f144
-#define SetupMenuSlotSprite target_021e5a4c
-#define GetMenuSlotValue target_021e7c00
+#define PlaySoundEffect target_02005ba4
+#define CommitSaveWithWorkerSync target_0202c25c
+#define DrawJobListRows target_021e4764
+#define GetCompanyListSelection target_021ea560
+#define GetCompanyListTop target_021ea4b8
 /* NAMES END */
-typedef unsigned char u8;struct Receiver{u8 base[56];};struct Parent{int entry;};struct Scene:Receiver,Parent{};typedef void(Scene::*Action)();typedef void(Parent::*Callback)();extern "C"{extern Action target_021eb480[];extern u8 target_021f0db8[],gPalettes[],target_021f0e5c[],target_021f0e84[],gBgLayers[],target_021a2b73,target_021a2b5d,gSaveManager[];void LoadTwoResources(u8*),ReleaseWidgetBuffers(u8*),LoadSceneResourceDefault(u8*,u8*,int),LoadCharacterGraphicsFile(int,u8*,int,int),LoadTileResourceAt(u8*,int,u8*),SetWidgetListVisibility(u8*,int),SetControlVisibility(u8*,int),SetUpMenuTransitionPanels(u8*,int),ShowControlWithParams(u8*,int,int,int,int),CommitSaveWithWorkerSync(u8*),ShowMenuTransitionMessage(u8*,int);int GetSpriteShapeSizeIndex(int),GetSceneRecordProgress(u8*,int,int);}
-extern "C"{extern u8 gTouchInput[],target_021a5d24[];extern short target_021a2b76;extern int gEditLock;void RequestSceneMode(u8*,int),LoadSaveRecordToBuffer(u8*,u8*,int,int,int),PlaySoundEffect(u8*,int),ActivateButtonAndPlaySound(u8*,u8*,int,int,int),MoveSpriteToObjectPos(u8*,u8*,int,int),SetupMenuSlotSprite(u8*,int,int),SetMenuSlotHalfword(u8*,int,int,int),target_021e4764(u8*,int);short GetSceneSelectionIndex_021ea560(u8*,int),GetSceneSelectionIndex_021ea4b8(u8*,int),GetMenuSlotValue(u8*);}
+#include "wwdiy/company.h"
+#include "wwdiy/save.h"
+extern "C" {
+extern u8 gCompanyRoom;
+extern u8 gSaveManager[];
+void PlaySoundEffect(u8 *, int), SetMenuSlotHalfword(u8 *, int, int, int),
+    CommitSaveWithWorkerSync(u8 *), DrawJobListRows(CompanyScene *, int);
+short GetCompanyListSelection(CompanyScene *, int), GetCompanyListTop(CompanyScene *, int);
+}
 
-struct CadT{u8 p0[0xb08];u8 flag;u8 p1[0xb48-0xb09];int value;};struct A4T{u8 p[0xd72];u8 b;};extern "C" CadT gSaveManagerHigh;extern "C" A4T target_021a4d24;
-extern "C" void ClearSelectedMenuSlot(u8*s){short id=GetSceneSelectionIndex_021ea560(s,target_021a2b5d);PlaySoundEffect(s+0x120,36);SetMenuSlotHalfword(gSaveManager,0,id,0);((int*)(s+0x2b74))[id]=0;target_021e4764(s,GetSceneSelectionIndex_021ea4b8(s,target_021a2b5d));gSaveManagerHigh.value=0;target_021a4d24.b=0;gSaveManagerHigh.flag=1;if(gSaveManagerHigh.flag)CommitSaveWithWorkerSync(gSaveManager);}
+/* SaveManager.selection[0] (0x28B48) through gSaveManagerHigh. */
+struct HighSelection {
+  u8 pad[0x28b08 - SAVE_MANAGER_HIGH];
+  u8 dirty;                        /* SaveManagerHigh.dirty */
+  u8 pad1[0x28b48 - 0x28b09];
+  int selection;
+};
+/* SaveRecord.selectedEntry (0x2D72) through data_021a4d24
+ * (gSaveManager + 0x2000). */
+struct Record2000 {
+  u8 pad[0x2d72 - 0x2000];
+  u8 selectedEntry;
+};
+extern "C" HighSelection gSaveManagerHigh;
+extern "C" Record2000 target_021a4d24;
+
+/* The erase prompt's first button (COMPANY_CALLBACK_ERASE_JOB): erases the
+ * selected job's saved data (SetMenuSlotHalfword), marks it played, redraws
+ * the job list from its top row (func_ov004_021e4764), clears the save's
+ * selection and selected entry, and writes the save. */
+extern "C" void EraseSelectedJob(CompanyScene *s) {
+  short job = GetCompanyListSelection(s, gCompanyRoom);
+  PlaySoundEffect(s->base.sounds[0], COMPANY_SOUND_ERASED);
+  SetMenuSlotHalfword(gSaveManager, 0, job, 0);
+  s->jobStates[job] = COMPANY_ENTRY_PLAYED;
+  DrawJobListRows(s, GetCompanyListTop(s, gCompanyRoom));
+  gSaveManagerHigh.selection = 0;
+  target_021a4d24.selectedEntry = 0;
+  gSaveManagerHigh.dirty = 1;
+  if (gSaveManagerHigh.dirty)
+    CommitSaveWithWorkerSync(gSaveManager);
+}

@@ -1,51 +1,37 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define TickMenuEntryBadgeDelay ov002_021e54e0_usa_pair_copies
+#define TickStatRowsDelay ov002_021e54e0_usa_pair_copies
 #define gNoCallback target_020bfc00
-#define RefreshMenuStatPanel target_021eae70
+#define ShowStatPanel target_021eae70
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
+#include "wwdiy/shop.h"
 
-struct Data_func_ov002_021e54e0_arg0 {
-    u8 padding_0[187474];
-    u8 field_2dc52;
-    u8 padding_2dc53[33];
-    u32 field_2dc74;
-};
-struct Data_func_ov002_021e54e0_arg1 {
-    u8 padding_0[92];
-    u32 field_5c;
-    u32 field_60;
-};
-struct Data_func_ov002_021eae70_arg0 {
-    u8 padding_0[69848];
-    u32 field_110d8;
-    u32 field_110dc;
-    u8 padding_110e0[117618];
-    u8 field_2dc52;
-    u8 field_2dc53;
-};
 extern M2C_UNK gNoCallback;
+/* A callback copied as two words. */
 typedef struct { u32 first, second; } RecoveredPair;
-void RefreshMenuStatPanel(struct Data_func_ov002_021eae70_arg0 *, s32);
+void ShowStatPanel(ShopScene *, s32);
 
-void TickMenuEntryBadgeDelay(struct Data_func_ov002_021e54e0_arg0 *arg0, struct Data_func_ov002_021e54e0_arg1 *arg1) {
-    u32 temp_r3;
-    u8 temp_r3_2;
+/* Step of the stat list (step 135, set by SetControlCallback_021e6574):
+ * counts scoreDelay down; at 0 sets SHOP_FLAG_BADGE_SHOWN, shows the stat
+ * rows unless they are shown already (SHOP_FLAG_STATS_SHOWN), and stops. */
+void TickStatRowsDelay(ShopScene *scene, ShopControl *control) {
+    u32 delay;
+    u8 flags;
 
-    temp_r3 = arg0->field_2dc74;
-    if (temp_r3 != 0) {
-        arg0->field_2dc74 = temp_r3 - 1;
+    delay = scene->scoreDelay;
+    if (delay != 0) {
+        scene->scoreDelay = delay - 1;
         return;
     }
-    temp_r3_2 = arg0->field_2dc52 | 0x40;
-    arg0->field_2dc52 = temp_r3_2;
-    if (((u32) (temp_r3_2 << 0x18) >> 0x1F) == 0) {
-        RefreshMenuStatPanel((struct Data_func_ov002_021eae70_arg0 *) arg0, 1);
+    flags = scene->flags | SHOP_FLAG_BADGE_SHOWN;
+    scene->flags = flags;
+    if (((u32) (flags << 0x18) >> 0x1F) == 0) { /* SHOP_FLAG_STATS_SHOWN clear; a mask
+                                                    * test compiles differently */
+        ShowStatPanel(scene, 1);
     }
-    *(RecoveredPair *)&arg1->field_5c = *(const RecoveredPair *)&gNoCallback;
+    *(RecoveredPair *)&control->step = *(const RecoveredPair *)&gNoCallback;
 }
-

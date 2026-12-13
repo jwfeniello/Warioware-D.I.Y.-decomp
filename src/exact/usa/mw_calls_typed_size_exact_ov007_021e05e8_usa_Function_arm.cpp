@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define HandleRecordPlayerTouch ov007_021e05e8_usa_Function
+#define SelectRecordBank ov007_021e05e8_usa_Function
 #define PlaySoundEffect target_02005ba4
 #define SetEntryAnimation target_02011960
 #define GetTouchPosition target_020059b4
@@ -8,184 +8,113 @@
 #define GetAbsoluteY target_0200eeec
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define InitTempoTiming target_020346e8
-#define UpdateSceneControls_021e3714 target_021e3714
-#define HideBgLayers_021e2bb4 target_021e2bb4
+#define StopRecordPlayback target_021e3714
+#define StopRecordVoices target_021e2bb4
 #define BuildRecordBankPlaylist target_021e39ac
 #define BuildRecordPlayOrder target_021e3be4
-#define OpenSelectedRecordSlot target_021e2be8
+#define LoadPlaylistRecord target_021e2be8
 #define DrawRecordCardLabels target_021e30b0
-#define ComputePlaybackTempoStep target_021e40bc
+#define SetRecordBeatSpeed target_021e40bc
 #define SetControlPositionAndRefresh target_0200ef44
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;
 typedef int s32;
+#include "wwdiy/record_player.h"
 #pragma always_inline on
-
-struct Pair {
-  s32 v[2];
-};
-
-struct Slot {
-  u8 pad[0xc2];
-  u8 mark;
-  u8 pad2[0x154 - 0xc3];
-  u8 sprite[0x170 - 0x154];
-};
-
-struct Entry {
-  s32 a;
-  s32 b;
-  s32 c;
-};
-
-struct Info {
-  u8 pad[0x100];
-  u8 a;
-  u8 b;
-};
-
-struct Obj {
-  u8 pad[0x14];
-  s16 x;
-  s16 y;
-  u8 pad18[0x5c - 0x18];
-  Pair p5c;
-  u8 pad64[0x74 - 0x64];
-  Pair p74;
-  u8 pad7c[0xbc - 0x7c];
-  u8 idx;
-};
-
-struct Scene {
-  u8 pad0[0x4000];
-  Slot slots[0xb];
-  u8 pad4fb4[0xf350 - 0x4000 - 0xb * 0x170];
-  u8 snd[8];
-  u8 snd2[8];
-  Entry entries[11];
-  u8 padf3e0[0x11380 - 0xf360 - 11 * 12];
-  s32 cur;
-  u8 pad11384[0x11928 - 0x11384];
-  s32 f928;
-  s32 scroll;
-  s32 f930;
-  s32 f934;
-  s32 f938;
-  s32 f93c;
-  s32 top;
-  s32 order[6];
-  u8 pad1195c[0x11c40 - 0x1195c];
-  s32 sel;
-  s32 ids[(0x11f14 - 0x11c44) / 4];
-  u8 f14[4];
-  s32 f18;
-  s32 f1c;
-  u8 pad20[0x11f3c - 0x11f20];
-  u8 f3c;
-  u8 pad3d[0x11f54 - 0x11f3d];
-  s32 f54;
-  s32 f58;
-  u8 pad5c[0x11f74 - 0x11f5c];
-  s32 f74;
-  s32 f78;
-  u8 pad7c[0x11fb0 - 0x11f7c];
-  Info *info;
-};
-
-struct Layout {
-  u8 pad[0x18];
-  Pair p18;
-  u8 pad20[0x108 - 0x20];
-  Pair p108;
-};
 
 extern "C" void PlaySoundEffect(void *, int);
 extern "C" void SetEntryAnimation(void *, int, int);
-extern "C" int GetAbsoluteX(Obj *);
-extern "C" int GetAbsoluteY(Obj *);
+extern "C" int GetAbsoluteX(RecordSprite *);
+extern "C" int GetAbsoluteY(RecordSprite *);
 extern "C" void MoveWidgetToAbsolutePositionAlt(void *, int, int, int, int);
-extern "C" void InitTempoTiming(void *, int);
-extern "C" void UpdateSceneControls_021e3714(Scene *);
-extern "C" void HideBgLayers_021e2bb4(Scene *);
-extern "C" void BuildRecordBankPlaylist(Scene *, int);
-extern "C" void BuildRecordPlayOrder(Scene *, int);
-extern "C" int OpenSelectedRecordSlot(Scene *, int);
-extern "C" void DrawRecordCardLabels(Scene *);
-extern "C" void ComputePlaybackTempoStep(Scene *);
+extern "C" void InitTempoTiming(MusicTiming *, int);
+extern "C" void StopRecordPlayback(RecordPlayer *);
+extern "C" void StopRecordVoices(RecordPlayer *);
+extern "C" void BuildRecordBankPlaylist(RecordPlayer *, int);
+extern "C" void BuildRecordPlayOrder(RecordPlayer *, int);
+extern "C" int LoadPlaylistRecord(RecordPlayer *, int);
+extern "C" void DrawRecordCardLabels(RecordPlayer *);
+extern "C" void SetRecordBeatSpeed(RecordPlayer *);
 extern "C" void SetControlPositionAndRefresh(void *, int, s16);
 extern "C" u16 *GetTouchPosition(void *);
-extern "C" Layout target_021e5260;
+extern "C" SceneCallback gRecordPlayerCallbacks[];
 extern "C" u8 gTouchInput[];
 
-extern "C" void HandleRecordPlayerTouch(Scene *self, Obj *obj) {
-  int idx = obj->idx;
-  if (idx != 0 && self->entries[idx - 1].a == -1)
+/* Press handler of the bank row's tabs (banks[0] all banks, banks[1-10]
+ * the discs; a disc of a bank that is not set up does nothing). Chooses the
+ * bank: moves the cursor there, stops playback, resets the list, builds
+ * the playlist and order when the choice changed, loads the first record
+ * and fills the card, numbers the discs by their play position and moves
+ * the play marker. On a disc it also starts dragging it
+ * (RECORD_CB_DRAG_BANK every frame, RECORD_CB_DROP_BANK on release). */
+extern "C" void SelectRecordBank(RecordPlayer *player, RecordSprite *tab) {
+  int idx = tab->id;
+  if (idx != RECORD_BANK_ALL && player->recordBanks[idx - RECORD_BANK_DISC].source == -1)
     return;
   int same = 0;
-  if (self->cur == idx)
+  if (player->selectedBank == idx)
     same = 1;
-  if (!same || idx != 0)
-    PlaySoundEffect(self->snd, 0xe);
-  self->cur = idx;
-  if (idx == 0)
-    SetEntryAnimation(self->slots[10].sprite, 0, 0);
+  if (!same || idx != RECORD_BANK_ALL)
+    PlaySoundEffect(player->sound, RECORD_SOUND_BANK);
+  player->selectedBank = idx;
+  if (idx == RECORD_BANK_ALL)
+    SetEntryAnimation(&player->banks[RECORD_BANK_CURSOR], 0, 0);
   else
-    SetEntryAnimation(self->slots[10].sprite, 0, 1);
-  int a = GetAbsoluteX(obj);
-  int b = GetAbsoluteY(obj);
-  MoveWidgetToAbsolutePositionAlt(self->slots[10].sprite, a, b, 8, 4);
-  InitTempoTiming(self->f14, 0);
-  UpdateSceneControls_021e3714(self);
-  HideBgLayers_021e2bb4(self);
-  self->sel = 0;
-  self->f928 = 0;
-  self->scroll = 0;
-  self->f930 = 0;
-  self->f93c = 0;
-  self->f934 = self->scroll;
-  self->top = 0;
-  for (int i = 0; i < 6; i++)
-    self->order[i] = i;
+    SetEntryAnimation(&player->banks[RECORD_BANK_CURSOR], 0, 1);
+  int x = GetAbsoluteX(tab);
+  int y = GetAbsoluteY(tab);
+  MoveWidgetToAbsolutePositionAlt(&player->banks[RECORD_BANK_CURSOR], x, y, 8, 4);
+  InitTempoTiming(&player->timing, 0);
+  StopRecordPlayback(player);
+  StopRecordVoices(player);
+  player->current = 0;
+  player->unknown11928 = 0;
+  player->scroll = 0;
+  player->scrollTarget = 0;
+  player->scrollFrames = 0;
+  player->scrollFrom = player->scroll;
+  player->firstRow = 0;
+  for (int i = 0; i < RECORD_ROW_WIDGETS; i++)
+    player->rowItems[i] = i;
   if (!same) {
-    BuildRecordBankPlaylist(self, self->cur);
-    BuildRecordPlayOrder(self, self->f3c);
+    BuildRecordBankPlaylist(player, player->selectedBank);
+    BuildRecordPlayOrder(player, player->shuffle);
   }
-  if (OpenSelectedRecordSlot(self, self->ids[self->sel])) {
-    DrawRecordCardLabels(self);
-    self->f18 = self->info->a;
-    int v = self->info->b;
-    if (v == -1)
-      v = 0x78;
+  if (LoadPlaylistRecord(player, player->order[player->current])) {
+    DrawRecordCardLabels(player);
+    player->timing.option = (u8)player->record->song.option;
+    int bpm = (u8)player->record->song.tempo;
+    /* Never true: the tempo is read unsigned. */
+    if (bpm == -1)
+      bpm = RECORD_DEFAULT_BPM;
     else
-      v = v * 10 + 0x3c;
-    self->f1c = v;
-    ComputePlaybackTempoStep(self);
+      bpm = bpm * 10 + 0x3c;
+    player->timing.bpm = bpm;
+    SetRecordBeatSpeed(player);
   }
-  for (int i = 0; i < 10; i++) {
-    int s = self->entries[i].c;
-    if (s >= 0)
-      *((u8 *)self + (i + 1) * 0x170 + 0x40c2) = s + 1;
+  for (int i = 0; i < RECORD_BANKS; i++) {
+    int position = player->recordBanks[i].position;
+    /* banks[RECORD_BANK_DISC + i].priority, addressed as bytes as the
+     * retail code does; the member access compiles differently. */
+    if (position >= 0)
+      *((u8 *)player + (i + RECORD_BANK_DISC) * RECORD_SPRITE_SIZE +
+        RECORD_PLAYER_BANK_PRIORITY_OFFSET) = position + 1;
   }
-  int scroll = self->scroll;
-  int base = self->ids[self->sel];
-  SetControlPositionAndRefresh((u8 *)self + 0x872c, 0x7c,
-                  (s16)((base - scroll / 16) * 16 + 0x5a - scroll % 16));
-  if (idx != 0) {
-    Pair p1;
-    Pair p2;
-    p1 = target_021e5260.p108;
-    p1.v[1] -= 0x70;
-    obj->p74 = p1;
-    p2 = target_021e5260.p18;
-    p2.v[1] -= 0x70;
-    obj->p5c = p2;
-    self->f54 = GetTouchPosition(gTouchInput)[0];
-    self->f58 = GetTouchPosition(gTouchInput)[1];
-    self->f74 = obj->x;
-    self->f78 = obj->y;
-    self->slots[idx].mark = 0;
-    PlaySoundEffect(self->snd2, 0xee);
+  int scroll = player->scroll;
+  int row = player->order[player->current];
+  SetControlPositionAndRefresh(&player->list[RECORD_LIST_PLAY_MARKER], RECORD_MARKER_X,
+                  (s16)((row - scroll / RECORD_ROW_HEIGHT) * RECORD_ROW_HEIGHT + RECORD_LIST_TOP -
+                        scroll % RECORD_ROW_HEIGHT));
+  if (idx != RECORD_BANK_ALL) {
+    RECORD_SET_CALLBACK(tab->release, RECORD_CB_DROP_BANK);
+    RECORD_SET_CALLBACK(tab->step, RECORD_CB_DRAG_BANK);
+    player->touchX = GetTouchPosition(gTouchInput)[0];
+    player->touchY = GetTouchPosition(gTouchInput)[1];
+    player->bankX = tab->x;
+    player->bankY = tab->y;
+    player->banks[idx].priority = 0;
+    PlaySoundEffect(player->soundB, RECORD_SOUND_BANK_GRAB);
   }
 }

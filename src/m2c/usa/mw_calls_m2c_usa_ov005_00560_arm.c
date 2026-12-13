@@ -8,7 +8,7 @@
 #define UpdateTransferEntryScrollAnimation target_021f8c80
 #define GetTransferContext_020263b8 target_020263b8
 #define Transfer_Call02022258 target_020266d4
-#define ResetTextEditorState target_0203b330
+#define ResetKeyboardResult target_0203b330
 #define SaveTransferChanges target_021f8284
 #define RefreshTransferSlotActions target_021f8304
 #define DrawTransferEntryStatusText target_021f84b0
@@ -22,7 +22,7 @@ typedef signed char s8;
 
  GetTransferContext_020263b8();
  Transfer_Call02022258();
- ResetTextEditorState();
+ ResetKeyboardResult();
  SaveTransferChanges();
  RefreshTransferSlotActions();
  DrawTransferEntryStatusText();
@@ -38,7 +38,7 @@ void UpdateTransferEntryScrollAnimationForwardA(void *arg0) {
 }
 
 void ProcessField22BD8(void *arg0) {
-    ResetTextEditorState(M2C_FIELD(arg0, s32 *, 0x22BD8));
+    ResetKeyboardResult(M2C_FIELD(arg0, s32 *, 0x22BD8));
 }
 
 void CommitTransferSlotChanges(void *arg0) {

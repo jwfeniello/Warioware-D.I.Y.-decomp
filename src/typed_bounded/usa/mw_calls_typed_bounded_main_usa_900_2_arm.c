@@ -1,17 +1,18 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResetScriptSceneSlots main_0204d1ec_usa_typed_bounded
+#define gTutorialScript target_021cc990
 /* NAMES END */
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-extern u8 target_021cc990[];
+extern u8 gTutorialScript[];
 
 int  ResetScriptSceneSlots()
 {
   int result; 
 
-  switch ( (*(u32 *)(target_021cc990 + 0xd0)) )
+  switch ( (*(u32 *)(gTutorialScript + 0xd0)) )
   {
     case 0:
       result = 1;

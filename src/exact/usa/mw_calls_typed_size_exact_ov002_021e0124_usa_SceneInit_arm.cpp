@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. ov002 scene object initialisation. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SceneInit_021e0124 ov002_021e0124_usa_SceneInit
+#define SetUpShopScene ov002_021e0124_usa_SceneInit
 #define gScreens target_020c94f4
 #define SetControlVisibility target_0200ea20
 #define gBgLayers target_021a0ad0
@@ -15,10 +15,10 @@
 #define LoadAndRegisterTextureFile target_0200b360
 #define SetSpriteAnimParams target_020118bc
 #define SetWidgetPositionY target_0200f610
-#define gPalettes target_021a0a6c
+#define gShopStageTileLayout target_021f1d4c
 #define LoadMessageBank target_0200c2e0
 #define LoadTwoResources target_0200136c
-#define ConfigureMenuWidget target_02040a8c
+#define SetUpCase target_02040a8c
 #define SetTextControl220 target_02042af0
 #define SetTextControl224 target_02042b08
 #define AttachChildToVector_02010eb0 target_02010eb0
@@ -26,6 +26,7 @@
 #define CheckFileExistsWhenIdle target_0200604c
 #define StartScreenFadeOnce target_02005f30
 #define gMessageBank target_021a2760
+#define gPalettes target_021a0a6c
 #define ReleaseSceneResources_021e1964 target_021e1964
 #define InitializeScenePromptControls target_02035678
 #define ResetScreenSettings target_02003b50
@@ -36,7 +37,7 @@
 #define ResetBackgroundLayers target_02009b20
 #define SetSceneLayerParams target_02008ddc
 #define ReloadBackgroundPalettes target_02009b8c
-#define LoadMenuSlotTilemap target_021e74ac
+#define LoadRackTilemap target_021e74ac
 #define LoadBgPaletteSlot target_020085c0
 #define AttachSpriteWidgetToVector target_020114b0
 #define MoveWidgetToAbsolutePosition target_0200efac
@@ -53,18 +54,18 @@
 #define StartSlideInVertical target_0200f5a4
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetSpritePosition_021e194c target_021e194c
-#define SetPositionAndUpdate target_0203d88c
+#define LoadShelf target_0203d88c
 #define SetScrollY target_0200f4f8
 #define SetMenuPanelControlsVisibility target_021e751c
 #define CallLoadCanvasTextScreen target_02043688
-#define SetBackgroundControlValue target_02043aa0
+#define OpenMessageWindow target_02043aa0
 #define FillTilemapRange target_02008e20
 #define DrawTextToBackgroundLayer target_02016fe4
 #define InitAndSetField40 target_020176ac
 #define HideControlAndRefresh target_02045e50
 #define CheckScriptSceneReady target_02046d6c
 #define InitSceneScriptControls target_02039d9c
-#define InitSceneScriptSpriteControl target_02046ca8
+#define SetUpEventProcSprite target_02046ca8
 #define StartMenuZoom target_021eb2c8
 #define gSubBg1 target_021a0b34
 #define gFont target_021a0a38
@@ -74,104 +75,102 @@ typedef int s32;
 typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
-typedef void (*VFn2)(u8 *, void *, u8 *);
+#include "wwdiy/shop.h"
+typedef void (*VFn2)(void *, void *, u8 *);
 
 extern "C" {
-void ReleaseSceneResources_021e1964(u8 *);
-void InitializeScenePromptControls(u8 *);
+void ReleaseSceneResources_021e1964(ShopScene *);
+void InitializeScenePromptControls(ShopScene *);
 void LoadMessageBank(void *, s32);
 void ResetScreenSettings(void *);
 void ApplyDisplaySettings(void *);
 void LoadTwoResources(void *);
 void LoadBackgroundDefault(void *, s32, void *, s32);
-void AllocDynamicBuffer(u8 *, s32);
-void LoadSceneResourceDefault(u8 *, void *, s32);
+void AllocDynamicBuffer(void *, s32);
+void LoadSceneResourceDefault(void *, void *, s32);
 void LoadCharacterGraphicsFile(s32, void *, s32, s32);
 void LoadSceneCharResource(s32, void *, s32, s32);
-void LoadCanvasCharFileWithFormat(u8 *, void *, s32, s32);
-void InitCanvasSurface(u8 *, s32, s32);
+void LoadCanvasCharFileWithFormat(void *, void *, s32, s32);
+void InitCanvasSurface(void *, s32, s32);
 void ResetBackgroundLayers(void *);
 void AllocateTileBuffer(void *, s32);
 void SetSceneLayerParams(void *, s32, s32);
 void ReloadBackgroundPalettes(void *);
-void LoadScreenTilemap(u8 *, void *, s32, s32);
-void LoadMenuSlotTilemap(u8 *, u32);
-u32 LoadAndRegisterPaletteFile(u8 *, void *, s32);
-u32 LoadAndRegisterTextureFile(u8 *, void *, s32);
+void LoadScreenTilemap(void *, void *, s32, s32);
+void LoadRackTilemap(ShopScene *, u32);
+u32 LoadAndRegisterPaletteFile(void *, void *, s32);
+u32 LoadAndRegisterTextureFile(void *, void *, s32);
 void LoadBgPaletteSlot(s32, s32);
-void AttachSpriteWidgetToVector(u8 *, u8 *, void *, s32, u8 *, u32, u32, s32);
-void MoveWidgetToAbsolutePosition(u8 *, s32, s32, s32, s32);
-void SeekControlAnimationToEnd(u8 *);
-void SetControlOffsetYAndRefresh(u8 *, s32);
-void ConfigureMenuWidget(u8 *, s32, s32, s32);
-void SetTextControl220(u8 *, u8 *);
-void SetTextControl224(u8 *, u8 *);
-void SetTextOffsetAndApply(u8 *, u8 *);
-void SetTextControl22C(u8 *, u8 *);
-void SetTextControl230(u8 *, u8 *);
-void SetTextControlLayout(u8 *, u8 *, u8 *, u8 *);
-void SetRecordSlotPointer(u8 *, s32, u8 *);
-void SetMenuSpriteSlotPointer(u8 *, s32, u8 *);
-void SetMenuSlotPointer(u8 *, s32, u8 *);
-void SetField2AC(u8 *, u8 *);
-void SetControlVisibility(u8 *, s32);
-void InitSceneFadeAnimation(u8 *);
-void StartSlideInVertical(u8 *, s32);
-void SetSpriteAnimParams(u8 *, u32, u32, s32);
-void SetSpriteAnimationIndex(u8 *, s32);
-void SetSpritePosition_021e194c(u8 *, s32, s32);
-int AttachChildToVector_02010eb0(u8 *, u8 *);
-void SetPositionAndUpdate(u8 *, u32, u32, s32);
-void SetScrollY(u8 *, s32);
-void SetWidgetPositionX(u8 *, s32);
-void SetWidgetPositionY(u8 *, s32);
-void SetMenuPanelControlsVisibility(u8 *);
-void CallLoadCanvasTextScreen(u8 *);
-void SetBackgroundControlValue(u8 *, s32);
+void AttachSpriteWidgetToVector(void *, void *, void *, s32, u8 *, u32, u32, s32);
+void MoveWidgetToAbsolutePosition(void *, s32, s32, s32, s32);
+void SeekControlAnimationToEnd(void *);
+void SetControlOffsetYAndRefresh(void *, s32);
+void SetUpCase(void *, s32, s32, s32);
+void SetTextControl220(void *, void *);
+void SetTextControl224(void *, void *);
+void SetTextOffsetAndApply(void *, void *);
+void SetTextControl22C(void *, void *);
+void SetTextControl230(void *, void *);
+void SetTextControlLayout(void *, void *, void *, void *);
+void SetRecordSlotPointer(void *, s32, void *);
+void SetMenuSpriteSlotPointer(void *, s32, void *);
+void SetMenuSlotPointer(void *, s32, void *);
+void SetField2AC(void *, void *);
+void SetControlVisibility(void *, s32);
+void InitSceneFadeAnimation(void *);
+void StartSlideInVertical(void *, s32);
+void SetSpriteAnimParams(void *, u32, u32, s32);
+void SetSpriteAnimationIndex(void *, s32);
+void SetSpritePosition_021e194c(void *, s32, s32);
+int AttachChildToVector_02010eb0(void *, void *);
+void LoadShelf(void *, u32, u32, s32);
+void SetScrollY(void *, s32);
+void SetWidgetPositionX(void *, s32);
+void SetWidgetPositionY(void *, s32);
+void SetMenuPanelControlsVisibility(ShopScene *);
+void CallLoadCanvasTextScreen(void *);
+void OpenMessageWindow(void *, s32);
 void FillTilemapRange(void *, s32);
-void DrawTextToBackgroundLayer(u8 *, s32, s32, void *, s32, s32);
-void InitAndSetField40(u8 *, s32);
-void HideControlAndRefresh(u8 *);
-s32 CheckScriptSceneReady(u8 *);
-void InitSceneScriptControls(u8 *);
-void InitSceneScriptSpriteControl(u8 *, u32, u32, s32, s32);
-void StartMenuZoom(u8 *, s32, s32, s32);
+void DrawTextToBackgroundLayer(void *, s32, s32, void *, s32, s32);
+void InitAndSetField40(void *, s32);
+void HideControlAndRefresh(void *);
+s32 CheckScriptSceneReady(void *);
+void InitSceneScriptControls(ShopScene *);
+void SetUpEventProcSprite(void *, u32, u32, s32, s32);
+void StartMenuZoom(ShopScene *, s32, s32, s32);
 void CheckFileExistsWhenIdle(void *, s32);
 void StartScreenFadeOnce(void *, s32);
 
 extern u8 gMessageBank[];
-extern u8 gScreens[];
-extern u8 target_021f2414[];
-extern u8 gPalettes[];
-extern u8 target_021f2420[];
-extern u8 target_021f2430[];
-extern u8 target_021f2440[];
-extern u8 target_021f2450[];
-extern u8 target_021f2460[];
-extern u8 target_021f2474[];
-extern u8 target_021f2484[];
-extern u8 target_021f2498[];
-extern void *target_021ed31c[];
-extern void *target_021ed33c[];
-extern u8 target_021f24a8[];
-extern u8 gBgLayers[];
-extern u8 gSubBg1[];
-extern u8 target_021a0b5c[];
-extern u8 target_021a0af8[];
-extern u8 target_021a0b0c[];
-extern void *target_021ed3f0[];
-extern s32 target_021a2c60;
-extern u8 target_021f24bc[];
-extern u32 target_021a2be0;
-extern u8 target_021f24cc[];
-extern u8 target_021f24dc[];
-extern u8 target_021f24ec[];
-extern u8 target_021f24fc[];
-extern u8 target_021f250c[];
-extern u8 target_021f2520[];
-extern u8 target_021f2534[];
-extern u8 target_021f2540[];
-extern u8 target_021f2554[];
+/* File names: Menu/Shop and the shop's palettes (NCLR), characters (NCGR),
+ * cells (NCER) and animations (NANR); see the strings at 021f2414-021f2554. */
+extern u8 target_021f2414[]; /* "Menu/Shop" */
+extern u8 target_021f2420[]; /* "ShopBHome.NCLR" */
+extern u8 target_021f2430[]; /* "ShopO_00.NCLR" */
+extern u8 target_021f2440[]; /* "ShopO_01.NCLR" */
+extern u8 target_021f2450[]; /* "ShopBLogo.NCLR" */
+extern u8 target_021f2460[]; /* "ShopBHome.NCGR.P" */
+extern u8 target_021f2474[]; /* "ShopO_00.NCGR.P" */
+extern u8 target_021f2484[]; /* "ShopO_Shelf.NCGR.P" */
+extern u8 target_021f2498[]; /* "ShopO_01.NCGR.P" */
+extern void *target_021ed31c[]; /* ShopBBackT{G,R,M,I}.NCGR.P */
+extern void *target_021ed33c[]; /* ShopBBooth{G,R,M,I}.NCGR.P */
+extern u8 target_021f24a8[]; /* "ShopBLogo.NCGR.P" */
+extern u8 target_021a0b5c[]; /* gBgLayers[7] */
+extern void *target_021ed3f0[]; /* ShopBooth{G,R,M,I}0.NSCR, then ...1 */
+extern s32 gShopEntryMode;
+extern u8 target_021f24bc[]; /* "ShopLogo.NSCR" */
+extern u32 gShopOption;
+extern u8 target_021f24cc[]; /* "ShopO_00.NCER" */
+extern u8 target_021f24dc[]; /* "ShopO_00.NANR" */
+extern u8 target_021f24ec[]; /* "ShopO_01.NCER" */
+extern u8 target_021f24fc[]; /* "ShopO_01.NANR" */
+extern u8 target_021f250c[]; /* "ShopO_Shelf.NCER" */
+extern u8 target_021f2520[]; /* "ShopO_Shelf.NANR" */
+extern u8 target_021f2534[]; /* "Menu/Misc" */
+extern u8 target_021f2540[]; /* "MBaseWindow1.NSCR" */
+extern u8 target_021f2554[]; /* "MBaseWindow2.NSCR" */
+/* Layout tables of the sprite lists (0x40-byte records: x at +2, y at +4). */
 extern u8 target_021edcdc[];
 extern u8 target_021ee09c[];
 extern u8 target_021ee49c[];
@@ -179,408 +178,430 @@ extern u8 target_021ed75c[];
 extern u8 target_021ed69c[];
 extern u8 target_021ed59c[];
 extern u8 target_021ed61c[];
-extern u8 target_021ef7c0[];
+extern u8 gShopSteps[];
 extern u8 target_021f088c[];
 extern u8 target_021f0dcc[];
 extern u8 target_021f0354[];
 extern u8 target_021ed444[];
 extern u8 target_021f170c[];
 extern u8 target_021f11cc[];
-extern u8 target_021f1d4c[];
-extern u8 target_021a4d24[];
+extern u8 gShopStageTileLayout[];
+extern u8 target_021a4d24[]; /* gSaveManager + 0x2000 */
 extern u8 target_021f070c[];
 extern u8 target_021a2b68;
 extern u8 target_021f014c[];
 extern u8 target_021f01cc[];
 extern u8 target_021ed51c[];
 extern u8 target_021f060c[];
-extern u8 target_021a0b48[];
-extern u8 gFont[];
 extern u8 target_021ed484[];
-extern s32 target_020c0b64;
+extern s32 gShopView;
 extern u8 target_0219f010[];
 extern u8 target_020ca010[];
 }
 
-#define B8(o) (*(u8 *)(p + (o)))
-#define H16(o) (*(u16 *)(p + (o)))
-#define S16(o) (*(s16 *)(p + (o)))
-#define W32(o) (*(u32 *)(p + (o)))
-#define G8(g, o) (*(u8 *)((g) + (o)))
-#define G32(g, o) (*(u32 *)((g) + (o)))
+/* A layout record (0x40 bytes) of the stage tiles' table. */
 struct Rec40 { s16 a, x, y; u8 pad[0x3a]; };
-struct Ent { u8 b[0x18]; u8 flag; u8 rest[0x157]; };
-struct SceneL { u8 pad[0xd5a4]; Ent ents[0x16]; };
-struct Head { u8 pad[0x38]; };
-struct Owner { int dummy; };
-struct Scene : Head, Owner {};
-struct Attr2 { u16 low : 10, mid : 2, high : 4; };
-struct Bits3 { u8 lo : 3, b3 : 1; };
-struct VS { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); };
-struct BF8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
-struct Bit0 { u8 b : 1; };
-#define OWN ((u8 *)static_cast<Owner *>((Scene *)p))
-#define INIT(a, b, tbl, n, res) \
-    AttachSpriteWidgetToVector(p + (a), p + (b), (tbl), (n), OWN, W32(res), W32((res) + 4), 0)
+/* The scene as C++ classes: the base up to the control, and the control
+ * as a second base class. RECEIVER casts to the second base, which tests
+ * for null as the retail code does; plain &scene->base.control compiles
+ * differently. */
+struct SceneHead { u8 pad[0x38]; };
+struct SceneControlPart { int dummy; };
+struct SceneAsClasses : SceneHead, SceneControlPart {};
+/* The scene's own virtual functions; slot 16 is ShowEditorPanel. */
+struct SceneVirtuals { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void showEditorPanel(); };
+#define RECEIVER ((u8 *)static_cast<SceneControlPart *>((SceneAsClasses *)scene))
+/* Attaches `count` sprites of `sprites` to `list` from layout `table`,
+ * drawn with sprite set `set`. */
+#define ATTACH(list, sprites, table, count, set) \
+    AttachSpriteWidgetToVector(&(list), (sprites), (table), (count), RECEIVER, (set).palette, (set).characters, 0)
 #pragma always_inline on
 struct Vec2 { s32 x, y; };
-#define POS(dst, src)     { Vec2 t_ = *(Vec2 *)(target_021ef7c0 + (src)); t_.y -= 0x70; *(Vec2 *)(p + (dst)) = t_; }
-#define ADDOBJ(o) AttachChildToVector_02010eb0(p + 0x38, p + (o))
+/* Stores entry `index` of gShopSteps in `dst` with the adjustment lowered
+ * by SCENE_CALLBACK_ADJUST (copied as two words, as the matched code was
+ * compiled). */
+#define STEP(dst, index)     { Vec2 t_ = *(Vec2 *)(gShopSteps + (index) * 8); t_.y -= SCENE_CALLBACK_ADJUST; *(Vec2 *)&(dst) = t_; }
+#define ADDOBJ(member) AttachChildToVector_02010eb0(&scene->base.control, &(member))
 
-extern "C" void SceneInit_021e0124(u8 *p)
+/* Sets the shop scene up (called by the start routine and
+ * ShowSceneGridMenuScreen): frees what was loaded, loads message banks 5
+ * and 6, sets both screens up, loads the shop's graphics, builds every
+ * sprite list from its layout table and attaches the members to the
+ * scene's control, hides the last four stages unless they are unlocked,
+ * starts the tutorial control when a tutorial script is ready, resets the
+ * zoom to 1.0 and starts the music. */
+extern "C" void SetUpShopScene(ShopScene *scene)
 {
 
     u32 saved;
-    u8 v;
     u8 flag;
 
-    ReleaseSceneResources_021e1964(p);
-    InitializeScenePromptControls(p);
+    ReleaseSceneResources_021e1964(scene);
+    InitializeScenePromptControls(scene);
     LoadMessageBank(gMessageBank, 5);
     LoadMessageBank(gMessageBank, 6);
+    /* Both screens' settings; the fields scene.h does not name are written
+     * by byte offset from gScreens[0] (0x128 and up: the sub screen). */
     ResetScreenSettings(gScreens);
-    G32(gScreens, 0x138) = 0x15;
-    G32(gScreens, 0x194) = 0;
-    G32(gScreens, 0x190) = 1;
-    G32(gScreens, 0x198) = 2;
-    G32(gScreens, 0x18c) = 3;
-    G32(gScreens, 0x13c) = 0;
-    G32(gScreens, 0x14c) = 1;
-    G32(gScreens, 0x15c) = 0;
-    G32(gScreens, 0x174) = 0;
-    G32(gScreens, 0x148) = 1;
-    G32(gScreens, 0x158) = 5;
-    G32(gScreens, 0x170) = 3;
-    G32(gScreens, 0x188) = 7;
-    G32(gScreens, 0x224) = 0x1f;
-    G32(gScreens, 0x234) = 0x1d;
-    G32(gScreens, 0x4) = 2;
-    G32(gScreens, 0x10) = 0x13;
-    G32(gScreens, 0x68) = 0;
-    G32(gScreens, 0x70) = 1;
-    G32(gScreens, 0x6c) = 2;
-    G32(gScreens, 0x64) = 3;
-    G32(gScreens, 0x14) = 0;
-    G32(gScreens, 0x24) = 0;
-    G32(gScreens, 0x34) = 2;
-    G32(gScreens, 0x38) = 1;
-    G32(gScreens, 0x50) = 1;
-    G32(gScreens, 0x20) = 1;
-    G32(gScreens, 0x30) = 1;
-    G32(gScreens, 0x48) = 5;
-    G32(gScreens, 0x60) = 3;
-    G32(gScreens, 0x114) = 0;
-    G32(gScreens, 0xd4) = 0;
-    G32(gScreens, 0xdc) = 0;
-    G32(gScreens, 0xd8) = 0;
-    G32(gScreens, 0xe0) = 0xc0;
+    gScreens[SCREEN_SUB].layers = 0x15;
+    gScreens[SCREEN_SUB].unknown6C = 0;
+    SHOP_SCREEN_WORD(0x190) = 1;
+    SHOP_SCREEN_WORD(0x198) = 2;
+    gScreens[SCREEN_SUB].unknown64 = 3;
+    gScreens[SCREEN_SUB].unknown14 = 0;
+    SHOP_SCREEN_WORD(0x14c) = 1;
+    SHOP_SCREEN_WORD(0x15c) = 0;
+    SHOP_SCREEN_WORD(0x174) = 0;
+    SHOP_SCREEN_WORD(0x148) = 1;
+    SHOP_SCREEN_WORD(0x158) = 5;
+    gScreens[SCREEN_SUB].unknown48 = 3;
+    gScreens[SCREEN_SUB].unknown60 = 7;
+    SHOP_SCREEN_WORD(0x224) = 0x1f;
+    SHOP_SCREEN_WORD(0x234) = 0x1d;
+    SHOP_SCREEN_WORD(0x4) = 2;
+    gScreens[SCREEN_MAIN].layers = 0x13;
+    SHOP_SCREEN_WORD(0x68) = 0;
+    SHOP_SCREEN_WORD(0x70) = 1;
+    gScreens[SCREEN_MAIN].unknown6C = 2;
+    gScreens[SCREEN_MAIN].unknown64 = 3;
+    gScreens[SCREEN_MAIN].unknown14 = 0;
+    SHOP_SCREEN_WORD(0x24) = 0;
+    SHOP_SCREEN_WORD(0x34) = 2;
+    SHOP_SCREEN_WORD(0x38) = 1;
+    SHOP_SCREEN_WORD(0x50) = 1;
+    SHOP_SCREEN_WORD(0x20) = 1;
+    SHOP_SCREEN_WORD(0x30) = 1;
+    gScreens[SCREEN_MAIN].unknown48 = 5;
+    gScreens[SCREEN_MAIN].unknown60 = 3;
+    SHOP_SCREEN_WORD(0x114) = 0;
+    SHOP_SCREEN_WORD(0xd4) = 0;
+    SHOP_SCREEN_WORD(0xdc) = 0;
+    SHOP_SCREEN_WORD(0xd8) = 0;
+    SHOP_SCREEN_WORD(0xe0) = 0xc0;
     ApplyDisplaySettings(gScreens);
 
     LoadTwoResources(target_021f2414);
     LoadBackgroundDefault(gPalettes, 0x34, target_021f2420, 0);
     LoadBackgroundDefault(gPalettes, 0x18, target_021f2430, 0);
     LoadBackgroundDefault(gPalettes, 0x28, target_021f2440, 0);
-    AllocDynamicBuffer(p + 0x2750, 0x100);
-    LoadSceneResourceDefault(p + 0x2750, target_021f2450, 0);
+    AllocDynamicBuffer(&scene->logoPalette, 0x100);
+    LoadSceneResourceDefault(&scene->logoPalette, target_021f2450, 0);
     LoadCharacterGraphicsFile(0x34, target_021f2460, 0, 1);
     LoadSceneCharResource(0x10, target_021f2474, 0, 1);
     LoadSceneCharResource(0x10, target_021f2484, 0x18000, 1);
     LoadSceneCharResource(0x20, target_021f2498, 0, 1);
-    for (s32 i = 0; i < 4; i++) {
-        LoadCanvasCharFileWithFormat(p + 0x24f8 + i * 0x28, target_021ed31c[i], 0, 1);
-        LoadCanvasCharFileWithFormat(p + 0x2598 + i * 0x28, target_021ed33c[i], 0, 1);
+    for (s32 i = 0; i < SHOP_BOOTHS; i++) {
+        LoadCanvasCharFileWithFormat(&scene->boothTopImages[i], target_021ed31c[i], 0, 1);
+        LoadCanvasCharFileWithFormat(&scene->boothImages[i], target_021ed33c[i], 0, 1);
     }
-    LoadCanvasCharFileWithFormat(p + 0x2638, target_021f2460, 0, 1);
-    LoadCanvasCharFileWithFormat(p + 0x2660, target_021f24a8, 0, 1);
-    InitCanvasSurface(p + 0x2688, 0x17, 0x11);
+    LoadCanvasCharFileWithFormat(&scene->homeImage, target_021f2460, 0, 1);
+    LoadCanvasCharFileWithFormat(&scene->logoImage, target_021f24a8, 0, 1);
+    InitCanvasSurface(&scene->image2688, 0x17, 0x11);
 
     ResetBackgroundLayers(gBgLayers);
-    AllocateTileBuffer(gSubBg1, 3);
+    AllocateTileBuffer(&gSubBg1, 3);
     AllocateTileBuffer(target_021a0b5c, 3);
-    AllocateTileBuffer(target_021a0af8, 2);
-    SetSceneLayerParams(target_021a0b0c, 3, 0);
+    AllocateTileBuffer(&gMainBg2, 2);
+    SetSceneLayerParams(&gMainBg3, 3, 0);
     ReloadBackgroundPalettes(gBgLayers);
-    G8(gBgLayers, 0x10) = 1;
-    G8(gBgLayers, 0x24) = 1;
-    G8(gBgLayers, 0x38) = 1;
-    G8(gBgLayers, 0x4c) = 1;
-    G8(gBgLayers, 0x60) = 1;
-    G8(gBgLayers, 0x74) = 1;
-    G8(gBgLayers, 0x9c) = 1;
-    G8(gBgLayers, 0x88) = 1;
-    for (s32 i = 0; i < 4; i++) {
-        LoadScreenTilemap(p + 0x26b0 + i * 0x14,
-                        target_021ed3f0[i + (target_021a2c60 == 2 ? 4 : 0)], 0, 0);
+    gBgLayers[0].visible = 1;
+    gBgLayers[1].visible = 1;
+    gBgLayers[2].visible = 1;
+    gBgLayers[3].visible = 1;
+    gBgLayers[4].visible = 1;
+    gBgLayers[5].visible = 1;
+    gBgLayers[7].visible = 1;
+    gBgLayers[6].visible = 1;
+    for (s32 i = 0; i < SHOP_BOOTHS; i++) {
+        LoadScreenTilemap(&scene->boothTilemaps[i],
+                        target_021ed3f0[i + (gShopEntryMode == 2 ? 4 : 0)], 0, 0);
     }
-    LoadScreenTilemap(p + 0x2700, target_021f24bc, 0, 0);
-    LoadMenuSlotTilemap(p, target_021a2be0);
+    LoadScreenTilemap(&scene->logoTilemap, target_021f24bc, 0, 0);
+    LoadRackTilemap(scene, gShopOption);
 
-    W32(0x24c8) = LoadAndRegisterPaletteFile(p + 0x24d0, target_021f24cc, 0);
-    W32(0x24cc) = LoadAndRegisterTextureFile(p + 0x24d4, target_021f24dc, 0);
-    W32(0x24d8) = LoadAndRegisterPaletteFile(p + 0x24e0, target_021f24ec, 0);
-    W32(0x24dc) = LoadAndRegisterTextureFile(p + 0x24e4, target_021f24fc, 0);
-    W32(0x24e8) = LoadAndRegisterPaletteFile(p + 0x24f0, target_021f250c, 0);
-    W32(0x24ec) = LoadAndRegisterTextureFile(p + 0x24f4, target_021f2520, 0);
+    scene->spriteSets[0].files[0] = (void *)LoadAndRegisterPaletteFile(&scene->spriteSets[0].palette, target_021f24cc, 0);
+    scene->spriteSets[0].files[1] = (void *)LoadAndRegisterTextureFile(&scene->spriteSets[0].characters, target_021f24dc, 0);
+    scene->spriteSets[1].files[0] = (void *)LoadAndRegisterPaletteFile(&scene->spriteSets[1].palette, target_021f24ec, 0);
+    scene->spriteSets[1].files[1] = (void *)LoadAndRegisterTextureFile(&scene->spriteSets[1].characters, target_021f24fc, 0);
+    scene->spriteSets[2].files[0] = (void *)LoadAndRegisterPaletteFile(&scene->spriteSets[2].palette, target_021f250c, 0);
+    scene->spriteSets[2].files[1] = (void *)LoadAndRegisterTextureFile(&scene->spriteSets[2].characters, target_021f2520, 0);
     LoadBgPaletteSlot(0x27, 0);
     LoadTwoResources(target_021f2534);
-    LoadScreenTilemap(p + 0x2728, target_021f2540, 0, 0);
-    LoadScreenTilemap(p + 0x273c, target_021f2554, 0, 0);
+    LoadScreenTilemap(&scene->windowTilemap, target_021f2540, 0, 0);
+    LoadScreenTilemap(&scene->windowTilemap2, target_021f2554, 0, 0);
 
-    INIT(0x275c, 0x2834, target_021edcdc, 0xf, 0x24e0);
-    W32(0x27b4) = (u32)OWN;
-    MoveWidgetToAbsolutePosition(p + 0x275c, 0, -0xc0, 0x10, 2);
-    SeekControlAnimationToEnd(p + 0x275c);
+    /* Sprite set 1 (ShopO_01): */
+    ATTACH(scene->list275C, scene->sprites2834, target_021edcdc, 0xf, scene->spriteSets[1]);
+    scene->list275C.receiver = RECEIVER;
+    MoveWidgetToAbsolutePosition(&scene->list275C, 0, -0xc0, 0x10, 2);
+    SeekControlAnimationToEnd(&scene->list275C);
     for (s32 i = 0; i <= 4; i++) {
-        u8 *e = p + 0x2834 + i * 0x170;
-        ((Attr2 *)(e + 0x164))->mid = 1;
+        /* OAM priority 1 (SCENE_SPRITE_PRIORITY_MASK of `attributes`); the
+         * address is computed by bytes, as the matched code was compiled. */
+        struct Attr2 { u16 low : 10, priority : 2, palette : 4; };
+        u8 *sprite = (u8 *)scene->sprites2834 + i * 0x170;
+        ((Attr2 *)(sprite + 0x164))->priority = 1;
     }
 
-    INIT(0x1107c, 0x11154, target_021ee09c, 0x10, 0x24e0);
-    W32(0x110d4) = (u32)OWN;
-    SetControlOffsetYAndRefresh(p + 0x1107c, 0x40);
+    ATTACH(scene->statList, scene->statSprites, target_021ee09c, 0x10, scene->spriteSets[1]);
+    scene->statList.receiver = RECEIVER;
+    SetControlOffsetYAndRefresh(&scene->statList, 0x40);
 
-    ConfigureMenuWidget(p + 0x12854, 0x25, 0, 0);
-    W32(0x12b04) = (u32)OWN;
-    INIT(0x12854, 0x12b10, target_021ee49c, 0x26, 0x24e0);
-    SetTextControl220(p + 0x12854, p + 0x12b10);
-    SetTextControl224(p + 0x12854, p + 0x12c80);
-    SetTextOffsetAndApply(p + 0x12854, p + 0x12df0);
-    SetTextControl22C(p + 0x12854, p + 0x130d0);
-    SetTextControl230(p + 0x12854, p + 0x12f60);
-    SetTextControlLayout(p + 0x12854, p + 0x13240, p + 0x133b0, p + 0x13520);
+    SetUpCase(&scene->itemPanel, 0x25, 0, 0);
+    scene->itemPanel.callbackReceiver = RECEIVER;
+    ATTACH(scene->itemPanel, scene->itemSprites, target_021ee49c, 0x26, scene->spriteSets[1]);
+    SetTextControl220(&scene->itemPanel, &scene->itemSprites[0]);
+    SetTextControl224(&scene->itemPanel, &scene->itemSprites[1]);
+    SetTextOffsetAndApply(&scene->itemPanel, &scene->itemSprites[2]);
+    SetTextControl22C(&scene->itemPanel, &scene->itemSprites[4]);
+    SetTextControl230(&scene->itemPanel, &scene->itemSprites[3]);
+    SetTextControlLayout(&scene->itemPanel, &scene->itemSprites[5], &scene->itemSprites[6], &scene->itemSprites[7]);
     for (s32 i = 0; i < 0xf; i++)
-        SetRecordSlotPointer(p + 0x12854, i, p + 0x12b10 + (i + 8) * 0x170);
+        SetRecordSlotPointer(&scene->itemPanel, i, &scene->itemSprites[i + 8]);
     for (s32 i = 0; i < 6; i++)
-        SetMenuSpriteSlotPointer(p + 0x12854, i, p + 0x12b10 + (i + 0x17) * 0x170);
+        SetMenuSpriteSlotPointer(&scene->itemPanel, i, &scene->itemSprites[i + 0x17]);
     for (s32 i = 0; i < 6; i++)
-        SetMenuSlotPointer(p + 0x12854, i, p + 0x12b10 + (i + 0x1d) * 0x170);
-    SetField2AC(p + 0x12854, p + 0x15d60);
-    H16(0x1288c) = 0x100;
+        SetMenuSlotPointer(&scene->itemPanel, i, &scene->itemSprites[i + 0x1d]);
+    SetField2AC(&scene->itemPanel, &scene->itemSprites[35]);
+    scene->itemPanel.unknown38 = 0x100;
 
-    INIT(0x161b0, 0x16288, target_021ed75c, 0xa, 0x24e0);
-    W32(0x16208) = (u32)OWN;
-    SetControlOffsetYAndRefresh(p + 0x161b0, 0x40);
+    ATTACH(scene->scoreList, scene->scoreDigits, target_021ed75c, 0xa, scene->spriteSets[1]);
+    scene->scoreList.receiver = RECEIVER;
+    SetControlOffsetYAndRefresh(&scene->scoreList, 0x40);
 
-    ConfigureMenuWidget(p + 0x170e8, 0x25, 2, 0);
-    SetTextControl220(p + 0x170e8, p + 0x173d8);
-    SetTextControl224(p + 0x170e8, p + 0x17548);
-    W32(0x17398) = (u32)OWN;
-    INIT(0x170e8, 0x173d8, target_021ed69c, 3, 0x24e0);
-    H16(0x170fc) = 0x44;
-    H16(0x170fe) = 0x20;
-    H16(0x17120) = 0x100;
+    SetUpCase(&scene->stagePlate, 0x25, 2, 0);
+    SetTextControl220(&scene->stagePlate, &scene->plateSprites[0]);
+    SetTextControl224(&scene->stagePlate, &scene->plateSprites[1]);
+    scene->stagePlate.base.callbackReceiver = RECEIVER;
+    ATTACH(scene->stagePlate, scene->plateSprites, target_021ed69c, 3, scene->spriteSets[1]);
+    scene->stagePlate.base.x = 0x44;
+    scene->stagePlate.base.y = 0x20;
+    scene->stagePlate.base.unknown38 = 0x100;
 
-    INIT(0x17828, 0x17900, target_021ed59c, 2, 0x24e0);
-    W32(0x17880) = (u32)OWN;
-    SetControlVisibility(p + 0x17a70, 0);
-    InitSceneFadeAnimation(p + 0x17900);
+    ATTACH(scene->list17828, scene->sprites17900, target_021ed59c, 2, scene->spriteSets[1]);
+    scene->list17828.receiver = RECEIVER;
+    SetControlVisibility(&scene->sprites17900[1], 0);
+    InitSceneFadeAnimation(&scene->sprites17900[0]);
 
-    INIT(0x17be0, 0x17cb8, target_021ed61c, 2, 0x24e0);
-    W32(0x17c38) = (u32)OWN;
-    SetControlVisibility(p + 0x17cb8, 0);
+    ATTACH(scene->slideList, scene->slideSprites, target_021ed61c, 2, scene->spriteSets[1]);
+    scene->slideList.receiver = RECEIVER;
+    SetControlVisibility(&scene->slideSprites[0], 0);
 
-    W32(0x3e1c) = (u32)OWN;
-    H16(0x3dd8) = 0x80;
-    H16(0x3dda) = 0x60;
-    H16(0x3dde) = 0x80;
-    H16(0x3de0) = 0x60;
-    POS(0x3e30, 0x1c8);
+    scene->widget3DC4.receiver = RECEIVER;
+    *(u16 *)((u8 *)&scene->widget3DC4 + 0x14) = 0x80;
+    *(u16 *)((u8 *)&scene->widget3DC4 + 0x16) = 0x60;
+    *(u16 *)((u8 *)&scene->widget3DC4 + 0x1a) = 0x80;
+    *(u16 *)((u8 *)&scene->widget3DC4 + 0x1c) = 0x60;
+    STEP(*(SceneCallback *)((u8 *)&scene->widget3DC4 + 0x6c), SHOP_STEP_ACTIVATE_CURSOR);
 
-    INIT(0x3e8c, 0x3f64, target_021f088c, 9, 0x24d0);
+    /* Sprite set 0 (ShopO_00): */
+    ATTACH(scene->homeList, scene->homeSprites, target_021f088c, 9, scene->spriteSets[0]);
     for (s32 i = 0; i < 4; i++)
-        (*(u8 *)(p + i * 0x170 + 0x4750)) = (u8)i;
-    W32(0x3ee4) = (u32)OWN;
+        scene->homeSprites[5 + i].id = (u8)i;
+    scene->homeList.receiver = RECEIVER;
 
-    INIT(0x4c54, 0x4d2c, target_021f0dcc, 0x10, 0x24d0);
+    ATTACH(scene->categoryList, scene->categorySprites, target_021f0dcc, 0x10, scene->spriteSets[0]);
     for (s32 i = 0; i < 3; i++)
-        (*(u8 *)(p + i * 0x170 + 0x53a8)) = (u8)i;
-    W32(0x4cac) = (u32)OWN;
-    StartSlideInVertical(p + 0x62bc, 0x20);
+        scene->categorySprites[4 + i].id = (u8)i;
+    scene->categoryList.receiver = RECEIVER;
+    StartSlideInVertical(&scene->categorySprites[15], 0x20);
 
-    INIT(0x642c, 0x6504, target_021f0354, 3, 0x24d0);
-    B8(0x68a0) = 0;
-    W32(0x6484) = (u32)OWN;
+    ATTACH(scene->optionList, scene->optionSprites, target_021f0354, 3, scene->spriteSets[0]);
+    scene->optionSprites[2].id = 0;
+    scene->optionList.receiver = RECEIVER;
 
-    INIT(0x6954, 0x6a2c, target_021ed444, 1, 0x24d0);
-    W32(0x69ac) = (u32)OWN;
+    ATTACH(scene->list6954, scene->sprites6A2C, target_021ed444, 1, scene->spriteSets[0]);
+    scene->list6954.receiver = RECEIVER;
 
-    INIT(0x6b9c, 0x6c74, target_021f170c, 0x19, 0x24d0);
-    W32(0x6bf4) = (u32)OWN;
+    ATTACH(scene->tabList, scene->tabSprites, target_021f170c, 0x19, scene->spriteSets[0]);
+    scene->tabList.receiver = RECEIVER;
     for (s32 i = 0; i < 3; i++)
-        (*(u8 *)(p + i * 0x170 + 0x7180)) = (u8)i;
+        scene->tabSprites[3 + i].id = (u8)i;
 
-    INIT(0x9064, 0x913c, target_021f11cc, 0x15, 0x24d0);
-    W32(0x90bc) = (u32)OWN;
+    ATTACH(scene->entryList, scene->entrySprites, target_021f11cc, 0x15, scene->spriteSets[0]);
+    scene->entryList.receiver = RECEIVER;
 
-    INIT(0xaf6c, 0xb044, (void *)target_021f1d4c, 0x1a, 0x24d0);
-    for (s32 i = 0; i < 0x16; i++) {
+    /* The stages: 26 tiles from the table, and a mark over each of the 22
+     * stages at its tile's position. */
+    ATTACH(scene->stageList, scene->stageTiles, (void *)gShopStageTileLayout, 0x1a, scene->spriteSets[0]);
+    for (s32 i = 0; i < SHOP_STAGES; i++) {
         s32 off = i * 0x170;
-        SetSpriteAnimParams((u8 *)((SceneL *)p)->ents + off, W32(0x24d0), W32(0x24d4), 0);
-        SetSpriteAnimationIndex((u8 *)((SceneL *)p)->ents + off + 0xc8, 0x70);
-        SetControlVisibility((u8 *)((SceneL *)p)->ents + off, 0);
-        *(p + off + 0xd5bc) = 1;
-        SetSpritePosition_021e194c((u8 *)((SceneL *)p)->ents + off, ((Rec40 *)target_021f1d4c)[i].x, ((Rec40 *)target_021f1d4c)[i].y);
-        AttachChildToVector_02010eb0(p + 0xaf6c, (u8 *)((SceneL *)p)->ents + off);
+        /* Byte offsets from the array, as the matched code was compiled. */
+        SetSpriteAnimParams((u8 *)scene->stageMarks + off, scene->spriteSets[0].palette, scene->spriteSets[0].characters, 0);
+        SetSpriteAnimationIndex((u8 *)scene->stageMarks + off + 0xc8, 0x70);
+        SetControlVisibility((u8 *)scene->stageMarks + off, 0);
+        *((u8 *)scene + off + 0xd5bc) = 1; /* stageMarks[i] + 0x18 */
+        SetSpritePosition_021e194c((u8 *)scene->stageMarks + off, ((Rec40 *)gShopStageTileLayout)[i].x, ((Rec40 *)gShopStageTileLayout)[i].y);
+        AttachChildToVector_02010eb0(&scene->stageList, (u8 *)scene->stageMarks + off);
     }
-    W32(0xafc4) = (u32)OWN;
+    scene->stageList.receiver = RECEIVER;
 
-    if (G8(target_021a4d24, 0xa94) != 0 && (G32(target_021a4d24, 0xb2c) & 0x20000) != 0)
+    /* Stages 18-21 are there when menuEntryState[18] is set (0x021a4d24 +
+     * 0xA94 = SaveRecord + 0x2A94) and SaveRecord.flags (+ 0xB2C) has bit
+     * 0x20000. Without them stages 0-8 and tile 24 move 16 pixels right,
+     * 9-17 and tile 23 16 pixels left, and 18-21 and tile 25 are hidden. */
+    if (target_021a4d24[0xa94] != 0 && (*(u32 *)(target_021a4d24 + 0xb2c) & 0x20000) != 0)
         flag = 1;
     else
         flag = 0;
-    ((Bits3 *)(p + 0x2dc53))->b3 = flag;
-    if (((Bits3 *)(p + 0x2dc53))->b3 == 0) {
+    ((ShopFlag2Bits *)&scene->flags2)->lastStages = flag;
+    if (((ShopFlag2Bits *)&scene->flags2)->lastStages == 0) {
         for (s32 i = 0; i <= 8; i++) {
-            (*(s16 *)(p + i * 0x170 + 0xb058)) += 0x10;
-            (*(s16 *)(p + i * 0x170 + 0xd5b8)) += 0x10;
+            scene->stageTiles[i].x += 0x10;
+            scene->stageMarks[i].x += 0x10;
         }
-        S16(0xd2d8) += 0x10;
+        scene->stageTiles[24].x += 0x10;
         for (s32 i = 9; i <= 0x11; i++) {
-            (*(s16 *)(p + i * 0x170 + 0xb058)) -= 0x10;
-            (*(s16 *)(p + i * 0x170 + 0xd5b8)) -= 0x10;
+            scene->stageTiles[i].x -= 0x10;
+            scene->stageMarks[i].x -= 0x10;
         }
-        S16(0xd168) -= 0x10;
+        scene->stageTiles[23].x -= 0x10;
         for (s32 i = 0x12; i <= 0x15; i++) {
-            SetControlVisibility(p + 0xb044 + i * 0x170, 0);
-            (*(s16 *)(p + i * 0x170 + 0xb05a)) -= 0xc0;
-            SetControlVisibility(p + 0xd5a4 + i * 0x170, 0);
-            (*(s16 *)(p + i * 0x170 + 0xd5ba)) -= 0xc0;
+            SetControlVisibility(&scene->stageTiles[i], 0);
+            scene->stageTiles[i].y -= 0xc0;
+            SetControlVisibility(&scene->stageMarks[i], 0);
+            scene->stageMarks[i].y -= 0xc0;
         }
-        SetControlVisibility(p + 0xd434, 0);
-        S16(0xd44a) -= 0xc0;
+        SetControlVisibility(&scene->stageTiles[25], 0);
+        scene->stageTiles[25].y -= 0xc0;
     }
 
-    INIT(0xf544, 0xf61c, target_021f070c, 6, 0x24d0);
-    W32(0xf59c) = (u32)OWN;
-    SetPositionAndUpdate(p + 0x18128, W32(0x24f0), W32(0x24f4), 0x300);
-    W32(0x18180) = (u32)OWN;
-    POS(0x21ae8, 0x3f0);
-    POS(0x21af0, 0x170);
-    POS(0x21af8, 0x458);
-    POS(0x21b00, 0x1c0);
-    B8(0x21adc) = target_021a2b68;
+    ATTACH(scene->dialogList, scene->dialogSprites, target_021f070c, 6, scene->spriteSets[0]);
+    scene->dialogList.receiver = RECEIVER;
+    /* The shelf, drawn with sprite set 2 (ShopO_Shelf). */
+    LoadShelf(&scene->shelf, scene->spriteSets[2].palette, scene->spriteSets[2].characters, 0x300);
+    *(u8 **)&scene->shelf.list.receiver = RECEIVER;
+    STEP(scene->shelf.onLoadStart, SHOP_STEP_PREPARE_PANEL);
+    STEP(scene->shelf.onPageChange, SHOP_STEP_SELECTED_MESSAGE);
+    STEP(scene->shelf.onLoaded, SHOP_STEP_AVAILABLE_CONTROLS);
+    STEP(scene->shelf.onDrop, SHOP_STEP_RECORD_ACTIONS);
+    scene->shelf.showSlotMark = target_021a2b68;
 
-    INIT(0xfebc, 0xff94, target_021f014c, 2, 0x24d0);
-    W32(0xff14) = (u32)OWN;
-    SetScrollY(p + 0x10104, 0x20);
+    ATTACH(scene->panelList, scene->panelSprites, target_021f014c, 2, scene->spriteSets[0]);
+    scene->panelList.receiver = RECEIVER;
+    SetScrollY(&scene->panelSprites[1], 0x20);
 
-    INIT(0x10274, 0x1034c, target_021f01cc, 2, 0x24d0);
-    W32(0x102cc) = (u32)OWN;
-    SetControlOffsetYAndRefresh(p + 0x1034c, 0x30);
-    SetWidgetPositionX(p + 0x104bc, 0x30);
+    ATTACH(scene->pairList, scene->pairSprites, target_021f01cc, 2, scene->spriteSets[0]);
+    scene->pairList.receiver = RECEIVER;
+    SetControlOffsetYAndRefresh(&scene->pairSprites[0], 0x30);
+    SetWidgetPositionX(&scene->pairSprites[1], 0x30);
 
-    INIT(0x1062c, 0x10704, target_021ed51c, 2, 0x24d0);
-    W32(0x10684) = (u32)OWN;
-    SetControlOffsetYAndRefresh(p + 0x10704, 0x3a);
-    SetWidgetPositionX(p + 0x10874, 0x3a);
+    ATTACH(scene->actionList, scene->actionButtons, target_021ed51c, 2, scene->spriteSets[0]);
+    scene->actionList.receiver = RECEIVER;
+    SetControlOffsetYAndRefresh(&scene->actionButtons[0], 0x3a);
+    SetWidgetPositionX(&scene->actionButtons[1], 0x3a);
 
-    INIT(0x109e4, 0x10abc, target_021f060c, 4, 0x24d0);
-    W32(0x10a3c) = (u32)OWN;
-    SetWidgetPositionY(p + 0x10c2c, 0x20);
-    SetWidgetPositionY(p + 0x10d9c, 0x20);
-    SetWidgetPositionY(p + 0x10f0c, 0x20);
+    ATTACH(scene->secondaryActionList, scene->secondaryActionButtons, target_021f060c, 4, scene->spriteSets[0]);
+    scene->secondaryActionList.receiver = RECEIVER;
+    SetWidgetPositionY(&scene->secondaryActionButtons[1], 0x20);
+    SetWidgetPositionY(&scene->secondaryActionButtons[2], 0x20);
+    SetWidgetPositionY(&scene->secondaryActionButtons[3], 0x20);
 
-    if (target_021a2c60 != 1 && target_021a2c60 == 2) {
-        SetControlVisibility(p + 0x4244, 0);
-        SetControlVisibility(p + 0x43b4, 0);
-        SetControlVisibility(p + 0x4974, 0);
-        SetControlVisibility(p + 0x4ae4, 0);
+    if (gShopEntryMode != 1 && gShopEntryMode == 2) {
+        SetControlVisibility(&scene->homeSprites[2], 0);
+        SetControlVisibility(&scene->homeSprites[3], 0);
+        SetControlVisibility(&scene->homeSprites[7], 0);
+        SetControlVisibility(&scene->homeSprites[8], 0);
     }
 
-    SetSpriteAnimParams(p + 0x21b0c, W32(0x24d0), W32(0x24d4), 0);
-    H16(0x21b20) = 0x80;
-    H16(0x21b22) = 0x74;
-    W32(0x21b64) = (u32)OWN;
-    POS(0x21bc0, 0x1d0);
-    SetControlVisibility(p + 0x21b0c, 0);
-    W32(0x17ff0) = (u32)OWN;
-    W32(0x180b8) = (u32)OWN;
+    SetSpriteAnimParams(&scene->promptSprite, scene->spriteSets[0].palette, scene->spriteSets[0].characters, 0);
+    scene->promptSprite.sprite.x = 0x80;
+    scene->promptSprite.sprite.y = 0x74;
+    scene->promptSprite.sprite.receiver = RECEIVER;
+    STEP(scene->promptSprite.sprite.done, SHOP_STEP_FINISH_ROUND);
+    SetControlVisibility(&scene->promptSprite, 0);
+    scene->pageWidget.receiver = RECEIVER;
+    scene->slotWidget.receiver = RECEIVER;
 
-    ADDOBJ(0x3e8c);
-    ADDOBJ(0x4c54);
-    ADDOBJ(0x642c);
-    ADDOBJ(0x6954);
-    ADDOBJ(0x6b9c);
-    ADDOBJ(0x9064);
-    ADDOBJ(0xaf6c);
-    ADDOBJ(0xfebc);
-    ADDOBJ(0x275c);
-    ADDOBJ(0x3dc4);
-    ADDOBJ(0x1107c);
-    ADDOBJ(0x161b0);
-    ADDOBJ(0x12854);
-    ADDOBJ(0x170e8);
-    ADDOBJ(0x18128);
-    ADDOBJ(0x10274);
-    ADDOBJ(0x1062c);
-    ADDOBJ(0x109e4);
-    ADDOBJ(0x17828);
-    ADDOBJ(0x17be0);
-    ADDOBJ(0x17f98);
-    ADDOBJ(0x18060);
-    ADDOBJ(0x225e4);
-    ADDOBJ(0x21b0c);
-    ADDOBJ(0x19c);
-    ADDOBJ(0xf544);
-    ADDOBJ(0x22168);
-    ADDOBJ(0xedc);
-    ADDOBJ(0x21c9c);
-    ADDOBJ(0x2208c);
-    ADDOBJ(0x222d8);
+    ADDOBJ(scene->homeList);
+    ADDOBJ(scene->categoryList);
+    ADDOBJ(scene->optionList);
+    ADDOBJ(scene->list6954);
+    ADDOBJ(scene->tabList);
+    ADDOBJ(scene->entryList);
+    ADDOBJ(scene->stageList);
+    ADDOBJ(scene->panelList);
+    ADDOBJ(scene->list275C);
+    ADDOBJ(scene->widget3DC4);
+    ADDOBJ(scene->statList);
+    ADDOBJ(scene->scoreList);
+    ADDOBJ(scene->itemPanel);
+    ADDOBJ(scene->stagePlate);
+    ADDOBJ(scene->shelf);
+    ADDOBJ(scene->pairList);
+    ADDOBJ(scene->actionList);
+    ADDOBJ(scene->secondaryActionList);
+    ADDOBJ(scene->list17828);
+    ADDOBJ(scene->slideList);
+    ADDOBJ(scene->pageWidget);
+    ADDOBJ(scene->slotWidget);
+    ADDOBJ(scene->keyboard);
+    ADDOBJ(scene->promptSprite);
+    ADDOBJ(scene->base.promptList);
+    ADDOBJ(scene->dialogList);
+    ADDOBJ(scene->sprite22168);
+    ADDOBJ(scene->base.panel);
+    ADDOBJ(scene->textWidget);
+    ADDOBJ(scene->fade);
+    ADDOBJ(scene->script);
 
-    SetMenuPanelControlsVisibility(p);
-    W32(0x220e4) = (u32)OWN;
-    ((Bit0 *)(p + 0x220ad))->b = 1;
-    CallLoadCanvasTextScreen(p + 0x23e8);
-    SetBackgroundControlValue(p + 0x23e8, 0x18);
-    FillTilemapRange(target_021a0b48, 0);
+    SetMenuPanelControlsVisibility(scene);
+    scene->fade.receiver = RECEIVER;
+    scene->fade.flag21 = 1;
+    CallLoadCanvasTextScreen(scene->base.messageWindow);
+    OpenMessageWindow(scene->base.messageWindow, 0x18);
+    FillTilemapRange(&gSubBg2, 0);
 
-    saved = G32(gScreens, 0x60);
-    G32(gScreens, 0x60) = 4;
+    /* Draws the message bar's text with main layer 4 settings, then puts
+     * the old value back. */
+    saved = gScreens[SCREEN_MAIN].unknown60;
+    gScreens[SCREEN_MAIN].unknown60 = 4;
     ApplyDisplaySettings(gScreens);
-    DrawTextToBackgroundLayer(p + 0x22e4, 0x17, 1, gFont, 2, 0x15);
-    G8(gBgLayers, 0x4c) = 1;
-    B8(0x2334) = 1;
-    InitAndSetField40(p + 0x22e4, 0);
-    G32(gScreens, 0x60) = saved;
+    DrawTextToBackgroundLayer(scene->base.helpText, 0x17, 1, gFont, 2, 0x15);
+    gBgLayers[3].visible = 1;
+    scene->base.helpText[0x2334 - 0x22e4] = 1;
+    InitAndSetField40(scene->base.helpText, 0);
+    gScreens[SCREEN_MAIN].unknown60 = saved;
     ApplyDisplaySettings(gScreens);
 
-    ((BF8 *)(p + 0x2dc52))->b5 = 1;
-    ((BF8 *)(p + 0x2dc52))->b6 = 0;
-    ((BF8 *)(p + 0x2dc52))->b7 = 0;
-    W32(0x2dc70) = 0;
-    W32(0x2dc74) = 0;
-    B8(0x2dc52) = (u8)(B8(0x2dc52) | 4);
-    HideControlAndRefresh(p + 0x21c9c);
-    W32(0x21cf4) = (u32)OWN;
+    ((ShopFlagBits *)&scene->flags)->bit5 = 1;
+    ((ShopFlagBits *)&scene->flags)->badgeShown = 0;
+    ((ShopFlagBits *)&scene->flags)->statsShown = 0;
+    scene->panelDelay = 0;
+    scene->scoreDelay = 0;
+    scene->flags = (u8)(scene->flags | SHOP_FLAG_04);
+    HideControlAndRefresh(&scene->textWidget);
+    *(u8 **)&scene->textWidget.receiver = RECEIVER;
 
-    if (CheckScriptSceneReady(p + 0x222d8) != 0) {
+    /* With a tutorial script ready: the tutorial's sprite and control,
+     * pointed at the controls it shows. */
+    if (CheckScriptSceneReady(scene->script) != 0) {
         u8 *obj;
-        InitSceneScriptControls(p);
-        SetSpriteAnimParams(p + 0x22168, W32(0x24d0), W32(0x24d4), 0);
-        obj = p + 0x22168;
-        (*(VFn2 *)(*(u8 **)obj + 0x38))(obj, target_021ed484, OWN);
-        SetControlVisibility(p + 0x22168, 0);
-        B8(0x22180) = 1;
-        InitSceneScriptSpriteControl(p + 0x222d8, W32(0x24d0), W32(0x24d4), 0, 0x71);
-        W32(0x22330) = (u32)OWN;
-        W32(0x223f0) = (u32)(p + 0x2208c);
-        W32(0x223f4) = (u32)(p + 0xedc);
-        W32(0x223f8) = (u32)(p + 0x22168);
-        W32(0x223fc) = (u32)(p + 0x21c9c);
-        W32(0x223ec) = (u32)(p + 0x19c);
-        W32(0x223e8) = (u32)(p + 0x2728);
-        H16(0x223b0) = 0x300;
-        POS(0x225c0, 0x1e0);
-        POS(0x225c8, 0x40);
-        ((VS *)p)->v16();
+        InitSceneScriptControls(scene);
+        SetSpriteAnimParams(&scene->sprite22168, scene->spriteSets[0].palette, scene->spriteSets[0].characters, 0);
+        obj = (u8 *)&scene->sprite22168;
+        (*(VFn2 *)(*(u8 **)obj + 0x38))(obj, target_021ed484, RECEIVER);
+        SetControlVisibility(&scene->sprite22168, 0);
+        *((u8 *)&scene->sprite22168 + 0x18) = 1;
+        SetUpEventProcSprite(scene->script, scene->spriteSets[0].palette, scene->spriteSets[0].characters, 0, 0x71);
+        *(u8 **)(scene->script + 0x58) = RECEIVER;
+        *(void **)(scene->script + 0x118) = &scene->fade;
+        *(void **)(scene->script + 0x11c) = scene->base.panel;
+        *(void **)(scene->script + 0x120) = &scene->sprite22168;
+        *(void **)(scene->script + 0x124) = &scene->textWidget;
+        *(void **)(scene->script + 0x114) = &scene->base.promptList;
+        *(void **)(scene->script + 0x110) = &scene->windowTilemap;
+        *(u16 *)(scene->script + 0xd8) = 0x300;
+        STEP(*(SceneCallback *)(scene->script + 0x2e8), 60); /* ApplySceneSettingByte_021ed038 */
+        STEP(*(SceneCallback *)(scene->script + 0x2f0), 8);  /* ApplySceneSettingByteAlt */
+        ((SceneVirtuals *)scene)->showEditorPanel();
     }
 
-    StartMenuZoom(p, 0x1000, 0x1000, 1);
-    if (target_021a2c60 != 1) {
-        if (target_021a2b68 != 0 && target_020c0b64 == 4) {
-            G8(target_0219f010, 0xd3) = 1;
-            G32(target_0219f010, 0xd4) = 0;
+    StartMenuZoom(scene, SHOP_ZOOM_1X, SHOP_ZOOM_1X, 1);
+    if (gShopEntryMode != 1) {
+        if (target_021a2b68 != 0 && gShopView == SHOP_VIEW_SHELF) {
+            target_0219f010[0xd3] = 1;
+            *(u32 *)(target_0219f010 + 0xd4) = 0;
         }
         CheckFileExistsWhenIdle(target_020ca010, 0xc);
         StartScreenFadeOnce(target_020ca010, 0x151);

@@ -104,7 +104,7 @@ void ApplyGraphicsListSelection(GraphicsEditor *editor, void *button) {
         lastCategory = 0;
         if (editor->subEdit == 0) {
             recordSlot = 1;
-            if ((gGraphicsEditTarget != GRAPHICS_EDIT_RECORD_SLOT) && (gGraphicsEditTarget != GRAPHICS_EDIT_RECORD_SLOT_PART)) {
+            if ((gGraphicsEditTarget != GRAPHICS_EDIT_COMIC_PANEL) && (gGraphicsEditTarget != GRAPHICS_EDIT_COMIC_PANEL_PART)) {
                 recordSlot = 0;
             }
             if (recordSlot == 0) {
@@ -160,7 +160,7 @@ void ApplyGraphicsListSelection(GraphicsEditor *editor, void *button) {
         patternPage = 0;
         if (editor->subEdit == 0) {
             recordSlot = 1;
-            if ((gGraphicsEditTarget != GRAPHICS_EDIT_RECORD_SLOT) && (gGraphicsEditTarget != GRAPHICS_EDIT_RECORD_SLOT_PART)) {
+            if ((gGraphicsEditTarget != GRAPHICS_EDIT_COMIC_PANEL) && (gGraphicsEditTarget != GRAPHICS_EDIT_COMIC_PANEL_PART)) {
                 recordSlot = 0;
             }
             if (recordSlot != 0) {
@@ -176,7 +176,7 @@ void ApplyGraphicsListSelection(GraphicsEditor *editor, void *button) {
             SetSpriteAnimationIndex(editor->buttons[5].image, 0x5F);
         }
         GRAPHICS_SET_ACTIVE(&editor->buttons[5], patternPage);
-        if (gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT || gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT_PART) {
+        if (gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL || gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL_PART) {
             AnimatePromptText(editor, (s32) GetMessageString(&gMessageBank, editor->optionPage + 0xF005D), 0);
         } else {
             AnimatePromptText(editor, (s32) GetMessageString(&gMessageBank, editor->optionPage + 0xF0053), 0);

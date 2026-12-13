@@ -39,15 +39,21 @@
 #define FormatTwoLineText target_0202d44c
 #define BuildRecordBankPlaylist target_021e39ac
 #define BuildRecordPlayOrder target_021e3be4
-#define OpenSelectedRecordSlot target_021e2be8
+#define LoadPlaylistRecord target_021e2be8
 #define DrawRecordCardLabels target_021e30b0
 #define InitTempoTiming target_020346e8
-#define ComputePlaybackTempoStep target_021e40bc
-#define RefreshVisibleRecordRows target_021e2c84
+#define SetRecordBeatSpeed target_021e40bc
+#define UpdateRecordList target_021e2c84
 #define sprintf target_020ab084
 #define ShowControlWithParams target_02012198
 #define gPalettes target_021a0a6c
 #define gBgLayers target_021a0ad0
+#define gRecordButtonLayout target_021e57c0
+#define gRecordClockLayout target_021e59c0
+#define gRecordBankLayout target_021e5c00
+#define gRecordListLayout target_021e5f00
+#define gSaveWorkBuffer target_021a5d24
+#define gRecordBankX target_021e5478
 /* NAMES END */
 typedef unsigned char u8;
 typedef signed char s8;
@@ -105,12 +111,12 @@ void DrawOrientedText(Text *, int, int, int, int, void *);
 void SetControlVisibility(void *, int);
 void BuildRecordBankPlaylist(void *, int);
 void BuildRecordPlayOrder(void *, int);
-int OpenSelectedRecordSlot(void *, int, int, void *);
+int LoadPlaylistRecord(void *, int, int, void *);
 void DrawRecordCardLabels(void *);
 void InitTempoTiming(void *, int);
-void ComputePlaybackTempoStep(void *);
+void SetRecordBeatSpeed(void *);
 void CopyTilemapRectangle(void *, int, int, int, int, void *, int, int);
-void RefreshVisibleRecordRows(void *);
+void UpdateRecordList(void *);
 void NNS_G2dCharCanvasInitForOBJ1D(VObj *, int, int, int, int);
 u64 _s32_div_f(int, int);
 void sprintf(char *, void *, int, int, int);
@@ -129,21 +135,21 @@ extern u8 target_021e6e90[];
 extern u8 target_021e6ea4[];
 extern u8 target_021e6eb0[];
 extern u8 target_021e6ebc[];
-extern u8 target_021e57c0[];
-extern u8 target_021e59c0[];
-extern u8 target_021e5c00[];
-extern u8 target_021e5f00[];
+extern u8 gRecordButtonLayout[];
+extern u8 gRecordClockLayout[];
+extern u8 gRecordBankLayout[];
+extern u8 gRecordListLayout[];
 extern u8 target_021e4240[];
 extern u8 target_021e42c0[];
 extern u8 target_021e4200[];
 extern u8 target_021e44c0[];
 extern u8 target_021e48c0[];
 extern u8 target_021e4340[];
-extern u8 target_021a5d24[];
+extern u8 gSaveWorkBuffer[];
 extern u8 gSaveManager[];
 extern u8 gFont[];
 extern Pair gNoCallback;
-extern s16 *target_021e5478[];
+extern s16 *gRecordBankX[];
 extern u8 target_021e6ec8[];
 }
 
@@ -209,10 +215,10 @@ extern "C" void ov007_021defec_usa_Function(u8 *self) {
   LoadBgPaletteSlot(0x16, 0);
   LoadBgPaletteSlot(0x17, 0);
 
-  REG(0x24ec, target_021e57c0, 8);
-  REG(0x3144, target_021e59c0, 9);
-  REG(0x3f0c, target_021e5c00, 0xc);
-  REG(0x5124, target_021e5f00, 0x3d);
+  REG(0x24ec, gRecordButtonLayout, 8);
+  REG(0x3144, gRecordClockLayout, 9);
+  REG(0x3f0c, gRecordBankLayout, 0xc);
+  REG(0x5124, gRecordListLayout, 0x3d);
   REG(0xa9ac, target_021e4240, 2);
   REG(0xad64, target_021e42c0, 2);
   REG(0xb11c, target_021e4200, 1);
@@ -254,7 +260,7 @@ extern "C" void ov007_021defec_usa_Function(u8 *self) {
       continue;
     }
     int found = 0;
-    u8 *f = target_021a5d24;
+    u8 *f = gSaveWorkBuffer;
     u8 *nick = f + 0x5b;
     for (int j = 0; j < 0x12; j++) {
       VObj obj;
@@ -300,7 +306,7 @@ extern "C" void ov007_021defec_usa_Function(u8 *self) {
   for (int i = 0; i < 10; i++) {
     s32 rank = *(s32 *)(ROW(i) + 0xf368);
     if (rank >= 0) {
-      *(s16 *)(self + i * 0x170 + 0x4168) = target_021e5478[W(0xf3d8) - 1][rank];
+      *(s16 *)(self + i * 0x170 + 0x4168) = gRecordBankX[W(0xf3d8) - 1][rank];
       *(u8 *)(self + (i + 1) * 0x170 + 0x40c2) = *(s32 *)(ROW(i) + 0xf368) + 1;
     }
   }
@@ -309,14 +315,14 @@ extern "C" void ov007_021defec_usa_Function(u8 *self) {
   BuildRecordPlayOrder(self, B(0x11f3c));
   if (any) {
     /* r3 is not a real argument; the emulator reads the leftover from retail's conditional moveq/movne */
-    if (OpenSelectedRecordSlot(self, *(s32 *)(self + W(0x11c40) * 4 + 0x11c44), 0, self + 0xf000) != 0) {
+    if (LoadPlaylistRecord(self, *(s32 *)(self + W(0x11c40) * 4 + 0x11c44), 0, self + 0xf000) != 0) {
       DrawRecordCardLabels(self);
     }
     InitTempoTiming(self + 0x11f14, 0);
     W(0x11f18) = (*(u8 **)(self + 0x11fb0))[0x100];
     u32 t = (*(u8 **)(self + 0x11fb0))[0x101];
     W(0x11f1c) = t == 0xffffffff ? 0x78 : t * 10 + 0x3c;
-    ComputePlaybackTempoStep(self);
+    SetRecordBeatSpeed(self);
   } else {
     B(0x2754) |= 0x80;
     B(0x28c4) |= 0x80;
@@ -340,7 +346,7 @@ extern "C" void ov007_021defec_usa_Function(u8 *self) {
   CopyTilemapRectangle(LAYER(0x3c), 0, 8, 0x1d, 4, self + 0x24d8, 0, 0);
   CopyTilemapRectangle(LAYER(0x3c), 0, 0xc, 0x1d, 4, self + 0x24d8, 0, 0);
   CopyTilemapRectangle(LAYER(0x3c), 0, 0x1c, 0x1d, 4, self + 0x24d8, 0, 0);
-  RefreshVisibleRecordRows(self);
+  UpdateRecordList(self);
   for (int k = 0x2b; k <= 0x2e; k++) {
     SetControlVisibility(self + 0x51fc + k * 0x170, 0);
   }

@@ -2,64 +2,64 @@
 #define SelectPreviewScenePage ov013_021e0110_usa_SelectPreviewScenePage
 #define SetControlVisibility target_0200ea20
 #define gMessageBank target_021a2760
+#define ApplyRecordEditLock target_021e1684
+#define IsRecordSongBlank target_021e2044
 #define GetMessageString target_0200c3cc
-#define gBgLayers target_021a0ad0
 #define LoadTileResourceAt target_02008fac
 #define ResetScrollState target_02017330
-#define ShowPreviewEntryAnimations target_021e1684
-#define AreAllSoundPatternsActive target_021e2044
+#define gBgLayers target_021a0ad0
 /* NAMES END */
+#include "wwdiy/record_home.h"
 typedef unsigned char u8;
-struct Widget {
-  u8 pad[0x164];
-  unsigned short low : 10, priority : 2, top : 4;
-  u8 tail[14];
-};
 extern "C" {
-extern u8 gBgLayers[], gMessageBank[];
-void LoadTileResourceAt(u8 *, int, void *), SetControlVisibility(u8 *, int),
-    ResetScrollState(u8 *), ShowPreviewEntryAnimations(u8 *);
-int AreAllSoundPatternsActive(u8 *);
-u8 *GetMessageString(u8 *, int);
+extern u8 gMessageBank[];
+void LoadTileResourceAt(BgLayer *, int, void *), SetControlVisibility(void *, int),
+    ResetScrollState(void *), ApplyRecordEditLock(RecordHome *);
+int IsRecordSongBlank(RecordHome *);
+const char *GetMessageString(u8 *, int);
 }
-static inline void setWidgetPriority(Widget *w, int value) {
-  w->priority = (u8)value;
+static inline void setTabPriority(RecordHomeTab *tab, int value) {
+  tab->sprite.objPriority = (u8)value;
 }
 
-extern "C" void SelectPreviewScenePage(u8 *s) {
-  *(int *)(s + 0x18624) = *(short *)(s + 0x265e);
-  for (int i = 0; i < 2; ++i) {
-    int sel = *(int *)(s + 0x18624);
-    Widget *w = ((Widget *)(s + 0x2670)) + i;
-    setWidgetPriority(w, i != sel);
+/* Shows the page of the chosen tab: draws its tab in front, loads its
+ * background into main BG0, shows its lists (the song page's Make or
+ * Make/Delete list by IsRecordSongBlank) and its help text, then
+ * applies the edit lock (ApplyRecordEditLock). */
+extern "C" void SelectPreviewScenePage(RecordHome *home) {
+  home->page = home->pageTabGroup.selected;
+  for (int tab = 0; tab < RECORD_HOME_PAGES; ++tab) {
+    int page = home->page;
+    RecordHomeTab *pageTab = home->pageTabs + tab;
+    setTabPriority(pageTab, tab != page);
   }
-  LoadTileResourceAt(gBgLayers, 0, s + 0x2528 + *(int *)(s + 0x18624) * 20);
-  switch (*(int *)(s + 0x18624)) {
-  case 0:
-    SetControlVisibility(s + 0x2ff0, 1);
-    SetControlVisibility(s + 0x5798, 0);
-    SetControlVisibility(s + 0x6ff0, 1);
-    if (AreAllSoundPatternsActive(s)) {
-      SetControlVisibility(s + 0x5b50, 1);
-      SetControlVisibility(s + 0x5d98, 0);
+  LoadTileResourceAt(gBgLayers, 0, home->pageBackgrounds[home->page]);
+  switch (home->page) {
+  case RECORD_HOME_PAGE_SONG:
+    SetControlVisibility(&home->barList, 1);
+    SetControlVisibility(&home->titleList, 0);
+    SetControlVisibility(&home->timeList, 1);
+    if (IsRecordSongBlank(home)) {
+      SetControlVisibility(&home->makeList, 1);
+      SetControlVisibility(&home->editList, 0);
     } else {
-      SetControlVisibility(s + 0x5b50, 0);
-      SetControlVisibility(s + 0x5d98, 1);
+      SetControlVisibility(&home->makeList, 0);
+      SetControlVisibility(&home->editList, 1);
     }
-    SetControlVisibility(s + 0x6150, 0);
-    *(u8 **)(s + 0x2324) = GetMessageString(gMessageBank, 0xd0001);
+    SetControlVisibility(&home->nameList, 0);
+    RECORD_HOME_HELP(home)->text = GetMessageString(gMessageBank, RECORD_HOME_MSG_SONG_HELP);
     break;
-  case 1:
-    SetControlVisibility(s + 0x2ff0, 0);
-    SetControlVisibility(s + 0x5798, 1);
-    SetControlVisibility(s + 0x6ff0, 0);
-    SetControlVisibility(s + 0x5b50, 0);
-    SetControlVisibility(s + 0x5d98, 0);
-    SetControlVisibility(s + 0x6150, 1);
-    *(u8 **)(s + 0x2324) = GetMessageString(gMessageBank, 0xd0000);
+  case RECORD_HOME_PAGE_TITLE:
+    SetControlVisibility(&home->barList, 0);
+    SetControlVisibility(&home->titleList, 1);
+    SetControlVisibility(&home->timeList, 0);
+    SetControlVisibility(&home->makeList, 0);
+    SetControlVisibility(&home->editList, 0);
+    SetControlVisibility(&home->nameList, 1);
+    RECORD_HOME_HELP(home)->text = GetMessageString(gMessageBank, RECORD_HOME_MSG_TITLE_HELP);
     break;
   }
-  ResetScrollState(s + 0x22e4);
-  s[0x2334] = 1;
-  ShowPreviewEntryAnimations(s);
+  ResetScrollState(home->base.helpText);
+  RECORD_HOME_HELP(home)->changed = 1;
+  ApplyRecordEditLock(home);
 }

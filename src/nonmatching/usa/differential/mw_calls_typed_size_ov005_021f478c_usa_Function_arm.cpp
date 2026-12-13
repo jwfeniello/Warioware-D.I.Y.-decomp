@@ -18,7 +18,7 @@
 #define GetTransferRecordSlotAtOffset target_021f5b68
 #define GetTransferRecordData target_021f5bb4
 #define GetTransferRecordByte target_021f5c58
-#define ClampKeyboardValues target_0203d36c
+#define SetShelfMediaLook target_0203d36c
 #define GetTransferRecordActionValue target_021f5cd0
 #define SetSpriteAnimationIndex target_0200aa2c
 #define QueueCanvasToVramDmaCopy target_01ff87fc
@@ -41,7 +41,7 @@ extern "C" void SetupBgWithResource(void *obj, s32 a, u8 *tex, s32 b, s32 c);
 extern "C" s32 GetTransferRecordSlotAtOffset(u8 *self, s32 index);
 extern "C" u8 *GetTransferRecordData(u8 *self, s32 id);
 extern "C" s32 GetTransferRecordByte(u8 *self, s32 id);
-extern "C" void ClampKeyboardValues(u8 *obj, u8 *item, s32 zero);
+extern "C" void SetShelfMediaLook(u8 *obj, u8 *item, s32 zero);
 extern "C" s32 GetTransferRecordActionValue(u8 *self, s32 id);
 extern "C" u8 *GetTransferColumn0A24(u8 *self, s32 id);
 extern "C" u8 *GetTransferColumn0B84(u8 *self, s32 id);
@@ -216,7 +216,7 @@ extern "C" s32 ov005_021f478c_usa_Function(u8 *self, s32 draw, s32 force)
                 if (has && item != 0) {
                     *(s16 *)(o + 0x14) = xb;
                     *(s16 *)(o + 0x16) = yB;
-                    ClampKeyboardValues(o, item, 0);
+                    SetShelfMediaLook(o, item, 0);
                     o[0x172] = (o[0x172] & ~1) | (GetTransferRecordActionValue(self, id) & 1);
                 }
                 o = self + 0x15db4 + slot * 0x170;

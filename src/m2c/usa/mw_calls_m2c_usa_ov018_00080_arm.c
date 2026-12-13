@@ -3,7 +3,7 @@
 #define OpenPromptWithModeFlag_021e77bc ov018_021e77bc_usa_m2c
 #define MarkSoundEditorSceneDirty ov018_021e9708_usa_m2c
 #define ChangeSceneAndSetFlag ov018_021e9718_usa_m2c
-#define SetSceneDirtyFlag target_020022b0
+#define ReturnToPreviousScene target_020022b0
 #define RequestSceneMode target_02002298
 #define AnimatePromptTextFromTable target_02037cf8
 #define gMusicEditTrack target_021a2c48
@@ -14,7 +14,7 @@ typedef signed char s8;
 #include "wwdiy/music_editor.h"
 
  RequestSceneMode();
- SetSceneDirtyFlag();
+ ReturnToPreviousScene();
  AnimatePromptTextFromTable();
 extern s32 gMusicEditTrack; /* 0-3 melodic, 4 rhythm */
 extern s8 target_021a2b75;
@@ -32,9 +32,9 @@ void OpenPromptWithModeFlag_021e77bc(NoteEditor *editor, MusicWidget *widget) {
     AnimatePromptTextFromTable(editor, widget, entry, 0);
 }
 
-/* Calls SetSceneDirtyFlag on the scene manager. */
+/* Calls ReturnToPreviousScene on the scene manager. */
 void MarkSoundEditorSceneDirty(NoteEditor *editor) {
-    SetSceneDirtyFlag(editor->sceneManager);
+    ReturnToPreviousScene(editor->sceneManager);
 }
 
 /* Requests scene mode 0x11 from the scene manager and sets target_021a2b75. */

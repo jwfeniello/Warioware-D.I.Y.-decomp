@@ -60,7 +60,7 @@ void ResetGraphicsCanvasForAssetType(GraphicsEditor *editor, s32 frame, s32 data
     }
     switch (gGraphicsEditTarget) {
     case GRAPHICS_EDIT_BACKGROUND:
-    case GRAPHICS_EDIT_RECORD_SLOT:
+    case GRAPHICS_EDIT_COMIC_PANEL:
         InitPreviewDescriptor(&editor->mainLayers[frame], &editor->mainCanvas[frame], MAIN_BG3, 2);
         InitPreviewDescriptor(&editor->subLayers[frame], &editor->subCanvas[frame], SUB_BG3, 2);
         editor->viewX = 0;
@@ -97,7 +97,7 @@ void ResetGraphicsCanvasForAssetType(GraphicsEditor *editor, s32 frame, s32 data
         break;
     case GRAPHICS_EDIT_BACKGROUND_PART:
     case GRAPHICS_EDIT_OBJECT_PART:
-    case GRAPHICS_EDIT_RECORD_SLOT_PART:
+    case GRAPHICS_EDIT_COMIC_PANEL_PART:
         InitPreviewDescriptor(&editor->mainLayers[frame], &editor->mainCanvas[frame], MAIN_BG3, 2);
         InitPreviewDescriptor(&editor->subLayers[frame], &editor->subCanvas[frame], SUB_BG3, 2);
         editor->viewX = 0;

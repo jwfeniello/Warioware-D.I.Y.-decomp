@@ -4,46 +4,34 @@
 #define PlaySoundEffect target_02005ba4
 #define BuildRecordPlayOrder target_021e3be4
 #define ScrollSelectedRecordIntoView target_021e3f40
-#define gRandom target_01ffe200
-#define BuildRecordBankPlaylist target_021e39ac
-#define CopyWordPair_021e16f4 target_021e16f4
-#define RandomRangeInclusive_01ff80b4 target_01ff80b4
 /* NAMES END */
-typedef unsigned char u8;
-struct Entry {
-  int bank, slot;
-};
+#include "wwdiy/record_player.h"
 extern "C" {
-extern u8 gRandom[];
 void ActivateButtonAndPlaySound(void *, void *, int, int, int),
-    BuildRecordPlayOrder(void *, u8), ScrollSelectedRecordIntoView(void *),
-    PlaySoundEffect(void *, int), BuildRecordBankPlaylist(void *, int),
-    CopyWordPair_021e16f4(void *, void *);
-int RandomRangeInclusive_01ff80b4(void *, int, int);
+    BuildRecordPlayOrder(RecordPlayer *, unsigned char),
+    ScrollSelectedRecordIntoView(RecordPlayer *), PlaySoundEffect(void *, int);
 }
 
-extern "C" void ToggleRecordShuffle(u8 *s, u8 *w) {
-  Entry keep =
-      *(Entry *)(s + 8 * (*(int *)(s + 4 * (*(int *)(s + 0x11c40)) + 0x11c44)) +
-                 0x11388);
-  if (s[0x11f3c]) {
-    ActivateButtonAndPlaySound(s, w, 0, 2, 0);
-    s[0x11f3c] = 0;
+/* Press handler of the shuffle button: toggles shuffle, builds the play
+ * order again and keeps the record that was current selected in it. */
+extern "C" void ToggleRecordShuffle(RecordPlayer *player, RecordSprite *button) {
+  RecordEntry keep = player->playlist[player->order[player->current]];
+  if (player->shuffle) {
+    ActivateButtonAndPlaySound(player, button, 0, 2, 0);
+    player->shuffle = 0;
   } else {
-    ActivateButtonAndPlaySound(s, w, 0, 1, 0);
-    s[0x11f3c] = 1;
+    ActivateButtonAndPlaySound(player, button, 0, 1, 0);
+    player->shuffle = 1;
   }
-  BuildRecordPlayOrder(s, s[0x11f3c]);
-  for (int i = 0; i < *(int *)(s + 0x11384); i++) {
-    if (keep.bank ==
-            *(int *)(s + 8 * (*(int *)(s + 4 * i + 0x11c44)) + 0x11388) &&
-        keep.slot ==
-            *(int *)(s + 8 * (*(int *)(s + 4 * i + 0x11c44)) + 0x1138c))
-      *(int *)(s + 0x11c40) = i;
+  BuildRecordPlayOrder(player, player->shuffle);
+  for (int i = 0; i < player->playlistCount; i++) {
+    if (keep.bank == player->playlist[player->order[i]].bank &&
+        keep.slot == player->playlist[player->order[i]].slot)
+      player->current = i;
   }
-  ScrollSelectedRecordIntoView(s);
-  if (s[0x11f3c])
-    PlaySoundEffect(s + 0xf350, 52);
+  ScrollSelectedRecordIntoView(player);
+  if (player->shuffle)
+    PlaySoundEffect(player->sound, RECORD_SOUND_ON);
   else
-    PlaySoundEffect(s + 0xf350, 53);
+    PlaySoundEffect(player->sound, RECORD_SOUND_OFF);
 }

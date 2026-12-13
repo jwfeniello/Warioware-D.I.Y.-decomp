@@ -1,126 +1,129 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define HandleKeyboardKeyTouch_0203dca8 main_0203dca8_usa_Function
+#define PressShelfItem main_0203dca8_usa_Function
 #define gTouchInput target_020c97d8
+#define DynamicCast target_020b6384
+#define GetShelfSlotX target_020402fc
+#define GetShelfSlotY target_02040340
 #define GetTouchHistoryEntry target_02005950
 #define SetControlVisibility target_0200ea20
+#define gShelfHandlers target_020c1bf4
 #define gNoCallback target_020bfc00
-#define GetMenuItemPositionY target_020402fc
-#define GetKeyboardKeyXPosition target_02040340
 #define UpdateAnimationTimer target_0200d814
 #define GetAbsoluteY target_0200eeec
 #define GetAbsoluteX target_0200eed4
 #define SetWidgetPosition target_0200e560
-#define DynamicCast target_020b6384
 #define SetControlPositionAndRefresh target_0200ef44
 #define PlaySoundOnce target_02005bbc
-#define PositionKeyboardKeyControl target_0203ff2c
+#define MoveShelfSlotCursor target_0203ff2c
 #define PlaySoundEffect target_02005ba4
 /* NAMES END */
+#include "wwdiy/menu_ui.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;
 typedef int s32;
 typedef unsigned int u32;
 
-#define F(p, t, o) (*(t *)((u8 *)(p) + (o)))
-
 extern "C" {
 extern u8 gTouchInput[];
-extern u8 target_020c1bf4[];
-extern u8 gNoCallback[];
-extern u8 target_020c0544[];
+extern SceneCallback gShelfHandlers[];   /* the shelf's callback table, enum ShelfHandler */
+extern SceneCallback gNoCallback;
+extern u8 target_020c0544[];              /* RTTI of the control classes (DynamicCast to CSprite) */
 extern u8 target_020c0588[];
-s32 GetMenuItemPositionY(u8 *self, s32 rem, s32 quot);
-s32 GetKeyboardKeyXPosition(u8 *self, s32 rem, s32 quot);
-void UpdateAnimationTimer(u8 *p);
-s32 GetAbsoluteY(u8 *p);
-s32 GetAbsoluteX(u8 *p);
-s16 *GetTouchHistoryEntry(u8 *table, s32 idx);
-void SetWidgetPosition(u8 *obj, s32 x, s32 y);
-u8 *DynamicCast(u8 *obj, void *src, void *dst, s32 off);
-void SetControlVisibility(u8 *p, s32 v);
-void SetControlPositionAndRefresh(u8 *p, s32 a, s32 b);
-void PlaySoundOnce(u8 *p, s32 v);
-void PositionKeyboardKeyControl(u8 *self, s32 idx);
-void target_0203ed90(u8 *self);
-void PlaySoundEffect(u8 *p, s32 v);
+/* The position of slot `column` (0-17) of `page` on the strip; the extra
+ * slot's position for page >= pageCount. GetShelfSlotX returns x,
+ * GetShelfSlotY y. */
+s32 GetShelfSlotX(Shelf *shelf, s32 column, s32 page);
+s32 GetShelfSlotY(Shelf *shelf, s32 column, s32 page);
+void UpdateAnimationTimer(u8 *motion);
+s32 GetAbsoluteY(void *control);
+s32 GetAbsoluteX(void *control);
+s16 *GetTouchHistoryEntry(u8 *touch, s32 index);
+void SetWidgetPosition(MenuSprite *sprite, s32 x, s32 y);
+MenuSprite *DynamicCast(MenuSprite *object, void *from, void *to, s32 offset);
+void SetControlVisibility(void *control, s32 visible);
+void SetControlPositionAndRefresh(void *control, s32 x, s32 y);
+void PlaySoundOnce(u8 *sound, s32 id);
+void MoveShelfSlotCursor(Shelf *shelf, s32 slot);
+/* Starts loading the selected creation, probably (SHELF_HANDLER_PREVIEW). */
+void target_0203ed90(Shelf *shelf);
+void PlaySoundEffect(u8 *sound, s32 id);
 }
 
-struct Inner {
-    u8 pad[0x64];
-    u16 flags;
-    u8 pad2[0x0e];
-};
-struct Elem {
-    u8 pad[0x100];
-    Inner inner;
+/* A shelf item split at 0x100, as the retail code addresses its OAM
+ * attributes (media[i] + 0x100 + 0x64); media[i].sprite.attributes
+ * compiles differently. */
+struct ShelfMediaHalves {
+    u8 front[0x100];
+    struct {
+        u8 pad[0x164 - 0x100];
+        u16 attributes;    /* MenuSprite.attributes */
+        u8 pad166[0x174 - 0x166];
+    } back;
 };
 
-#pragma always_inline on
-struct Pair { u32 v[2]; };
-struct Tail {
-    s32 f990;
-    s32 f994;
-    s32 f998;
-    u8 pad[0x9a8 - 0x99c];
-    s32 f9a8;
-    s32 f9ac;
-};
-#define TAIL(self) ((Tail *)((self) + 0x9990))
-
-extern "C" void HandleKeyboardKeyTouch_0203dca8(u8 *self, u8 *obj)
+/* Shelf item press handler (SHELF_HANDLER_ITEM_PRESS). An item on another
+ * page than the one shown (other than the extra slot's) cannot be held.
+ * Otherwise every item goes back to its drawing order and priority; when
+ * dragging is enabled the pressed item comes to the front, follows the
+ * touch (SHELF_HANDLER_DRAG) and the origin mark shows its slot. The slot
+ * cursor moves to the item; pressing the selected item again starts the
+ * drag at once, pressing another selects it, starts its load and plays
+ * SHELF_SOUND_SELECT. */
+extern "C" void PressShelfItem(Shelf *shelf, MenuSprite *item)
 {
-    s32 idx = obj[0xbc];
-    s32 quot = idx / 0x12;
-    if (F(self, s32, 0x998c) != quot && idx != F(self, s32, 0x9998) * 0x12) {
-        obj[0x21] &= ~0x40;
+    s32 slot = item->id;
+    s32 page = slot / SHELF_PAGE_SLOTS;
+    if (shelf->page != page && slot != shelf->pageCount * SHELF_PAGE_SLOTS) {
+        item->flags21 &= ~MENU_CONTROL_HELD;
         return;
     }
-    s32 rem = idx % 0x12;
-    s32 a = GetMenuItemPositionY(self, rem, idx / 0x12);
-    s32 b = GetKeyboardKeyXPosition(self, rem, idx / 0x12);
-    for (s32 i = 0; i < 0x5b; i++) {
-        self[0x100 + i * 0x174] = i + 3;
-        ((Elem *)(self + 0xe8))[i].inner.flags &= ~0xc00;
+    s32 column = slot % SHELF_PAGE_SLOTS;
+    s32 x = GetShelfSlotX(shelf, column, slot / SHELF_PAGE_SLOTS);
+    s32 y = GetShelfSlotY(shelf, column, slot / SHELF_PAGE_SLOTS);
+    for (s32 i = 0; i < SHELF_ITEMS; i++) {
+        shelf->media[i].sprite.order = i + 3;
+        ((ShelfMediaHalves *)shelf->media)[i].back.attributes &= ~SCENE_SPRITE_PRIORITY_MASK;
     }
-    if (self[0x999f] != 0) {
-        obj[0x18] = 1;
-        UpdateAnimationTimer(obj + 0x24);
-        u8 *parent = F(obj, u8 *, 8);
-        if (parent != self + 0x8804) {
-            F(obj, s16, 0x14) = 0;
-            F(obj, s16, 0x16) = 0;
+    if (shelf->dragEnabled != 0) {
+        item->order = 1;
+        UpdateAnimationTimer(item->motion);
+        /* Make the item's position absolute while it follows the touch. */
+        u8 *parent = (u8 *)item->parent;
+        if (parent != (u8 *)&shelf->strip) {
+            item->x = 0;
+            item->y = 0;
         } else {
-            s16 y = -GetAbsoluteY(parent);
-            s32 x = -GetAbsoluteX(F(obj, u8 *, 8));
-            F(obj, s16, 0x14) = x;
-            F(obj, s16, 0x16) = y;
+            s16 parentY = -GetAbsoluteY(parent);
+            s32 parentX = -GetAbsoluteX(item->parent);
+            item->x = parentX;
+            item->y = parentY;
         }
-        s32 c = obj[0x1e];
-        s32 px = GetTouchHistoryEntry(gTouchInput, c)[0];
-        s32 py = GetTouchHistoryEntry(gTouchInput, c)[1];
-        SetWidgetPosition(obj, px, py);
-        F(obj, Pair, 0x5c) = F(target_020c1bf4, Pair, 0xc0);
-        F(obj, Pair, 0xb4) = F(gNoCallback, Pair, 0);
-        u8 *p = obj;
-        if (p != 0) {
-            p = DynamicCast(p, target_020c0544, target_020c0588, -1);
+        s32 touch = item->touchIndex;
+        s32 touchX = GetTouchHistoryEntry(gTouchInput, touch)[0];
+        s32 touchY = GetTouchHistoryEntry(gTouchInput, touch)[1];
+        SetWidgetPosition(item, touchX, touchY);
+        item->step = gShelfHandlers[SHELF_HANDLER_DRAG];
+        item->done = gNoCallback;
+        MenuSprite *sprite = item;
+        if (sprite != 0) {
+            sprite = DynamicCast(sprite, target_020c0544, target_020c0588, -1);
         }
-        F(p, u16, 0x164) = (F(p, u16, 0x164) & ~0xc00) | 0xc00;
-        SetControlVisibility(self + 0x8694, idx != F(self, s32, 0x9998) * 0x12);
-        SetControlPositionAndRefresh(self + 0x8694, a, b);
-        PlaySoundOnce(self + 0x99b8, 0xe9);
+        sprite->attributes = (sprite->attributes & ~SCENE_SPRITE_PRIORITY_MASK) | SCENE_SPRITE_PRIORITY_MASK;
+        SetControlVisibility(&shelf->originMark, slot != shelf->pageCount * SHELF_PAGE_SLOTS);
+        SetControlPositionAndRefresh(&shelf->originMark, x, y);
+        PlaySoundOnce(shelf->sound, SHELF_SOUND_GRAB);
     }
-    PositionKeyboardKeyControl(self, idx);
-    TAIL(self)->f9a8 = 0;
-    TAIL(self)->f9ac = 0;
-    SetControlVisibility(self + 0x96a4, 0);
-    if (TAIL(self)->f990 == idx) {
-        TAIL(self)->f9a8 = 2;
+    MoveShelfSlotCursor(shelf, slot);
+    shelf->dragFrames = 0;
+    shelf->hoverTimer = 0;
+    SetControlVisibility(&shelf->extraSlotButton, 0);
+    if (shelf->selected == slot) {
+        shelf->dragFrames = SHELF_DRAG_DELAY;
         return;
     }
-    TAIL(self)->f990 = idx;
-    TAIL(self)->f994 = idx;
-    target_0203ed90(self);
-    PlaySoundEffect(self + 0xc0, 0xe);
+    shelf->selected = slot;
+    shelf->hoverSlot = slot;
+    target_0203ed90(shelf);
+    PlaySoundEffect(shelf->list.sound, SHELF_SOUND_SELECT);
 }

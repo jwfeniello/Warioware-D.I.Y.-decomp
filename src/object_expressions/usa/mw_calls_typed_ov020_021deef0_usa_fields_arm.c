@@ -8,8 +8,8 @@
 #define DestroyArray target_020b6020_a4
 #define DestroySoundHandle target_02005b70_a1
 #define DestructImageBuffer target_01ff81fc_a1
-#define DestructImageBufferC target_02008c44_a1
-#define DestructWidget_0203d6e4 target_0203d6e4
+#define DestructTilemap target_02008c44_a1
+#define DestructShelfMedia target_0203d6e4
 #define DestructMicrogameRuntime target_01ff9ca0_a1
 #define DestroyMemberAt20 target_0200cd04_a1
 #define DestructMicrogameDisplay target_02033344_a1
@@ -32,10 +32,10 @@ extern int DestroyMemberAt20(void *);
  * same_code tells the two relocations apart. */
 extern int target_02012898();
 extern int DestructWidget_02012898(void *);
-extern int DestructWidget_0203d6e4();
+extern int DestructShelfMedia();
 extern unsigned int * DestructImageBuffer(CanvasSurface *);
 extern unsigned int * DestructPaletteResource(void *);
-extern unsigned int * DestructImageBufferC(void *);
+extern unsigned int * DestructTilemap(void *);
 extern unsigned char * DestructMicrogameDisplay(void *);
 extern unsigned char target_020ca010[];
 extern unsigned char gPlayControlVtable[];
@@ -76,8 +76,8 @@ void * DestructMicrogameRuntimeSceneBase(MicrogamePlay *play, void **vtables)
   DestructControlWithVirtualCleanup(&play->labels[2]);
   DestructControlWithVirtualCleanup(&play->labels[1]);
   DestructControlWithVirtualCleanup(&play->labels[0]);
-  DestroyArray(play->roundButtons, 8, PLAY_BUTTON_SIZE, DestructWidget_0203d6e4);
-  DestroyArray(play->buttons7844, 48, PLAY_BUTTON_SIZE, DestructWidget_0203d6e4);
+  DestroyArray(play->roundButtons, 8, PLAY_BUTTON_SIZE, DestructShelfMedia);
+  DestroyArray(play->buttons7844, 48, PLAY_BUTTON_SIZE, DestructShelfMedia);
   DestructWidget_02012898(&play->widgets7114[4]);
   DestructWidget_02012898(&play->widgets7114[3]);
   DestructWidget_02012898(&play->widgets7114[2]);
@@ -96,9 +96,9 @@ void * DestructMicrogameRuntimeSceneBase(MicrogamePlay *play, void **vtables)
   DestructWidget_02012898(&play->widget27DC);
   DestructWidgetList_02012908(&play->stepList);
   DestructWidgetList_02012908(&play->list262C);
-  DestructImageBufferC(play->bgResources[2]);
-  DestructImageBufferC(play->bgResources[1]);
-  DestructImageBufferC(play->bgResources[0]);
+  DestructTilemap(play->bgResources[2]);
+  DestructTilemap(play->bgResources[1]);
+  DestructTilemap(play->bgResources[0]);
   DestructPaletteResource(play->resources[5]);
   DestructPaletteResource(play->resources[4]);
   DestructPaletteResource(play->resources[3]);

@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ApplyMusicTrackParams ov012_021e9cc0_usa_linear_blocks
+#define PlayMakerPreviewDrum ov012_021e9cc0_usa_linear_blocks
 #define GetGameSongVolume target_02031560
 #define GetGameSongPan target_02031570
 #define GetGameSongInstrument target_02031580
@@ -10,30 +10,41 @@
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned char u8;
 typedef signed char s8;
+typedef unsigned char u8;
+#include "wwdiy/microgame_maker.h"
 
-extern s32 GetGameSongVolume(s32, s32);
-extern s32 GetGameSongPan(s32, s32);
-extern s32 GetGameSongInstrument(s32, s32);
-extern s32 NNS_SndArcPlayerStartSeqArcEx(void *, s32, s32, s32, s32, s32);
-extern u8 target_021cb850[];
-extern u8 target_021ea1c8[];
+extern s32 GetGameSongVolume(s32 game, s32 track);
+extern s32 GetGameSongPan(s32 game, s32 track);
+extern s32 GetGameSongInstrument(s32 game, s32 track);
+extern s32 NNS_SndArcPlayerStartSeqArcEx(void *handle, s32 player, s32 bank, s32 priority, s32 seqArc, s32 index);
+extern u8 MAKER_GAME_SYMBOL[];
+/* The player volume and the track pan of a volume or pan index (0-4). */
+extern s8 target_021ea1c8[];
 extern u8 target_021ea1d0[];
-extern void NNS_SndPlayerSetVolume(void *, s32);
-extern void SndPlayerSetTrackPan(void *, s32, s8);
+extern void NNS_SndPlayerSetVolume(void *handle, s32 volume);
+extern void SndPlayerSetTrackPan(void *handle, s32 tracks, s8 pan);
 
-void ApplyMusicTrackParams(s32 arg0, s32 arg1, s32 arg2) {
-    u32 value0 = *(u32 *)(((u32)target_021cb850));
-    s32 result1 = GetGameSongInstrument(value0, 4);
-    NNS_SndArcPlayerStartSeqArcEx((void *)((arg0 + 0x288c)), arg1, 0xffffffffu, 0xffffffffu, 6, ((result1 * 0xeu) + arg2));
-    u32 value3 = *(u32 *)(((u32)target_021cb850));
-    s32 result4 = GetGameSongVolume(value3, 4);
-    u8 value5 = *(u8 *)((((u32)target_021ea1d0) + result4));
-    NNS_SndPlayerSetVolume((void *)((arg0 + 0x288c)), value5);
-    u32 value6 = *(u32 *)(((u32)target_021cb850));
-    s32 result7 = GetGameSongPan(value6, 4);
-    s8 value8 = *(s8 *)((((u32)target_021ea1c8) + result7));
-    SndPlayerSetTrackPan((void *)((arg0 + 0x288c)), 0xffffu, (s8)(value8));
+/* The rhythm track (MUSIC_RHYTHM_TRACK in wwdiy/music.h): its
+ * "instrument" is the drum kit; the drums are sequence archive 6, 14 per
+ * kit. */
+#define RHYTHM_TRACK 4
+#define DRUM_ARCHIVE 6
+#define DRUMS_PER_KIT 14
+
+/* The game pointer, read through the symbol's address as an integer: as
+ * a pointer the compiler loads the address again for each read and the
+ * code differs. */
+#define GAME (*(u32 *)((u32)MAKER_GAME_SYMBOL))
+
+/* Plays rhythm hit `drum` of the game's song in the song preview, on the
+ * drum sound handle, with the song's drum kit, volume and pan. */
+void PlayMakerPreviewDrum(MicrogameMaker *scene, s32 player, s32 drum) {
+    s32 kit = GetGameSongInstrument(GAME, RHYTHM_TRACK);
+    NNS_SndArcPlayerStartSeqArcEx(scene->drumSound, player, 0xffffffffu, 0xffffffffu, DRUM_ARCHIVE,
+                                  (kit * DRUMS_PER_KIT) + drum);
+    NNS_SndPlayerSetVolume(scene->drumSound,
+                           target_021ea1d0[GetGameSongVolume(GAME, RHYTHM_TRACK)]);
+    SndPlayerSetTrackPan(scene->drumSound, 0xffffu,
+                         target_021ea1c8[GetGameSongPan(GAME, RHYTHM_TRACK)]);
 }
-

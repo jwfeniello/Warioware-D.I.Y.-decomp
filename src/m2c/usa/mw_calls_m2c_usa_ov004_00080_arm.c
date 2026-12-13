@@ -1,25 +1,26 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ExitMenuSceneAndUpdateState ov004_021e85d8_usa_m2c
-#define SetSceneDirtyFlag target_020022b0
+#define LeaveCompanyScene ov004_021e85d8_usa_m2c
+#define ReturnToPreviousScene target_020022b0
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
 typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+typedef unsigned char u8;
+#include "wwdiy/company.h"
 
- SetSceneDirtyFlag();
+/* Declared without parameters, as the matched code was built. */
+void ReturnToPreviousScene();
 extern s8 target_021a2b72;
-extern u8 target_021a2b5d;
+extern u8 gCompanyRoom;
 
-void ExitMenuSceneAndUpdateState(void *arg0) {
+/* Leaves the company scene: clears data_021a2b72, turns the problem and
+ * hint rooms into the result room for the next visit, and tells the scene
+ * manager (ReturnToPreviousScene). */
+void LeaveCompanyScene(CompanyScene *scene) {
     target_021a2b72 = 0;
-    if ((target_021a2b5d != 6) && (target_021a2b5d != 7)) {
+    if ((gCompanyRoom != COMPANY_ROOM_PROBLEM) && (gCompanyRoom != COMPANY_ROOM_HINT)) {
 
     } else {
-        target_021a2b5d = 8;
+        gCompanyRoom = COMPANY_ROOM_RESULT;
     }
-    SetSceneDirtyFlag(M2C_FIELD(arg0, s32 *, 0x10));
+    ReturnToPreviousScene(scene->base.manager);
 }
-

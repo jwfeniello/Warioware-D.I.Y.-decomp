@@ -27,8 +27,9 @@
 #define CountWinConditions target_0202de9c
 #define IsEditorRuleSet target_02030ad8
 #define GetObjectName target_02030f94
-#define ConfigurePromptActions_02038290 target_02038290
+#define ShowPromptChoice2 target_02038290
 #define SizePromptToText target_020388fc
+#define gSaveWriteRecord target_021cb850
 #define DrawObjectRuleList target_021f6a54
 #define LoadEditorPanelTiles1400 target_021f7418
 #define LoadEditorPanelTiles3480 target_021f7684
@@ -68,14 +69,14 @@ int CountWinConditions(u8 *);
 int IsObjectRuleSlotUsed(u8 *, int, int);
 int IsEditorRuleSet(u8 *, int);
 int GetObjectName(u8 *, int);
-void ConfigurePromptActions_02038290(u8 *, int, MemberCallbackRecord, MemberCallbackRecord,
+void ShowPromptChoice2(u8 *, int, MemberCallbackRecord, MemberCallbackRecord,
                      MemberCallbackRecord, MemberCallbackRecord,
                      MemberCallbackRecord);
 int SizePromptToText(u8 *, u8 *, int, int, int, int, int, int);
 int IsSceneEnabled();
 extern int gMessageBank;
 extern int gEditLock;
-extern u8 *target_021cb850;
+extern u8 *gSaveWriteRecord;
 int ClampUnsigned_021e389c(int, int, int);
 int DrawObjectRuleList(u8 *);
 int LoadEditorRowTilesNext(u8 *);
@@ -177,7 +178,7 @@ extern "C" void OpenEditorModePanel(u8 *editor, u8 *panel) {
   *(MemberCallbackRecord *)(panel + OFFSET_OF(EditorPanel, onUpdate)) = gNoCallback;
   *(MemberCallbackRecord *)(panel + OFFSET_OF(EditorPanel, onFinish)) = gNoCallback;
   SetControlVisibility(panel, 0);
-  u8 **const game = &target_021cb850;
+  u8 **const game = &gSaveWriteRecord;
   startRule = (ED->object * GAME_RULES_PER_OBJECT) + ((*game) + GAME_RULES);
   SetControlVisibility(AT(listPanelA), 0);
   StopSoundHandle_02005be0(AT(sound29E0), 0);
@@ -230,7 +231,7 @@ extern "C" void OpenEditorModePanel(u8 *editor, u8 *panel) {
         c81.encodedThisAdjustment -= 112;
         c82 = target_0220b5e0[82];
         c82.encodedThisAdjustment -= 112;
-        ConfigurePromptActions_02038290(editor, 0, c82, c81, gNoCallback, c80,
+        ShowPromptChoice2(editor, 0, c82, c81, gNoCallback, c80,
                                         gNoCallback);
       }
       CloseControlIfOpen(AT(controls2AC8[8]));

@@ -7,9 +7,24 @@
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
+#include "wwdiy/shop.h"
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
+/* A callback copied as two words. */
 struct Point {s32 x,y;};
-extern struct Point gNoCallback;extern int target_021ef7c0;extern void RefreshMenuPanelLayout();
+extern struct Point gNoCallback;
+extern int gShopSteps;
+extern void RefreshMenuPanelLayout();
 
-void RefreshMenuPanelAndSetPos(void *actor,void *p){struct Point point;RefreshMenuPanelLayout(actor);*(struct Point*)((u8*)p+180)=gNoCallback;point.x=M2C_FIELD(&target_021ef7c0,s32 *,832);point.y=M2C_FIELD(&target_021ef7c0,s32 *,836)-112;*(struct Point*)((u8*)p+92)=point;}
+/* Done callback of the panel list (gShopSteps[SHOP_STEP_PANEL_AND_SET_POS_B]): lays the item panel
+ * out, then makes `control` run RefreshMenuPanelWhenReady (gShopSteps[SHOP_STEP_PANEL_WHEN_READY])
+ * every frame. The table entry is read by byte offset, as the matched code
+ * was compiled. */
+void RefreshMenuPanelAndSetPos(void *scene, ShopControl *control) {
+    struct Point step;
+    RefreshMenuPanelLayout(scene);
+    *(struct Point *)&control->done = gNoCallback;
+    step.x = M2C_FIELD(&gShopSteps, s32 *, SHOP_STEP_PANEL_WHEN_READY * 8);
+    step.y = M2C_FIELD(&gShopSteps, s32 *, SHOP_STEP_PANEL_WHEN_READY * 8 + 4) - SCENE_CALLBACK_ADJUST;
+    *(struct Point *)&control->step = step;
+}

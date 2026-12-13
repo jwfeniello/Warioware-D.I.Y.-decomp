@@ -4,6 +4,7 @@
 #define ResolveScriptVariableOperandU8 target_0204c6d4
 #define DynamicCast target_020b6384
 #define JumpToScriptLabel target_02034f04
+#define gTutorialScript target_021cc990
 /* NAMES END */
 #include "src/guided_codegen/usa/script_command.h"
 
@@ -19,7 +20,7 @@ extern "C" int BranchOnSceneValue_0204a4b8(u8 *script) {
     if (object)
       object = DynamicCast(object, target_020c0544, target_020c27b0, -1);
     if (object && expected == object[0x2b82c]) {
-      JumpToScriptLabel(target_021cc990, label, 0);
+      JumpToScriptLabel(gTutorialScript, label, 0);
       return 0;
     }
   }

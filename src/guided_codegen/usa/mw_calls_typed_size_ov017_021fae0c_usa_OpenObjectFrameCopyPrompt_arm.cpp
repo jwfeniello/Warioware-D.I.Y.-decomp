@@ -21,7 +21,7 @@
 #define CloseControlIfOpen target_0200e4a4
 #define OpenObjectFrameCopyPrompt_02038b48 target_02038b48
 #define FreeTextStringBuffer target_0200c05c
-#define ConfigurePromptActions_02038290 target_02038290
+#define ShowPromptChoice2 target_02038290
 #define GetMessageString target_0200c3cc
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
@@ -54,7 +54,7 @@ void RenderResizedFramePreview(GraphicsObjectMenu *, int),
     SetMessageArg(Text *, int, u8 *), ExpandTextMarkers(Text *, u8 *),
     OpenObjectFrameCopyPrompt_02038b48(GraphicsObjectMenu *, u8 *, GraphicsImageC *, int),
     FreeTextStringBuffer(Text *),
-    ConfigurePromptActions_02038290(GraphicsObjectMenu *, int, CB, CB, CB, CB, CB);
+    ShowPromptChoice2(GraphicsObjectMenu *, int, CB, CB, CB, CB, CB);
 /* GetObjectName returns the object's name (and terminates it);
  * GetObjectArtName the name of one of its animations. */
 u8 *GetObjectName(u8 *, int), *GetObjectArtName(u8 *, int, int),
@@ -106,6 +106,6 @@ extern "C" void OpenObjectFrameCopyPrompt(GraphicsObjectMenu *menu) {
   back.encodedThisAdjustment -= 112;
   copy = target_02205524[CALLBACK_COPY];
   copy.encodedThisAdjustment -= 112;
-  ConfigurePromptActions_02038290(menu, 0, copy, back, drawCapacity, animateCapacity, gNoCallback);
+  ShowPromptChoice2(menu, 0, copy, back, drawCapacity, animateCapacity, gNoCallback);
   FreeTextStringBuffer(&text);
 }

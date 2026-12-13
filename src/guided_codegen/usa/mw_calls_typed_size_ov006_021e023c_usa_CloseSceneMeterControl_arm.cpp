@@ -1,28 +1,28 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CloseSceneMeterControl ov006_021e023c_usa_CloseSceneMeterControl
+#define CloseMicTest ov006_021e023c_usa_CloseSceneMeterControl
+#define gNoCallback target_020bfc00
 #define ShowControlWithParams target_02012198
 #define StopSoundStreamIfActive target_020183dc
 #define CallResetPitchDetector target_02017b9c
-#define SetSoundModeBySetting target_020060b8
 #define ActivateButtonAndPlaySound target_02037bd4
-#define gNoCallback target_020bfc00
 /* NAMES END */
-#include "src/guided_codegen/usa/prompt_positions.h"
+#include "wwdiy/factory_settings.h"
 extern "C" {
-extern MemberCallbackRecord target_021e17a0[];
-extern u8 target_020ca010[], target_021a2d5f[], target_021a2d4c[],
-    target_021a4d24[];
-void ShowControlWithParams(u8 *, int, int, int, int), SetSoundModeBySetting(u8 *, int),
-    StopSoundStreamIfActive(u8 *), CallResetPitchDetector(u8 *);
+extern SceneCallback gNoCallback;
+void ShowControlWithParams(void *, int, int, int, int), StopSoundStreamIfActive(FactoryMicInput *),
+    CallResetPitchDetector(void *),
+    ActivateButtonAndPlaySound(FactoryScene *, FactorySprite *, int, int, int);
 }
 
-extern "C" void CloseSceneMeterControl(u8 *s, u8 *w) {
-  ActivateButtonAndPlaySound(s, w, 0, 1, 0);
-  *(MemberCallbackRecord *)(s + 0x94) = gNoCallback;
-  ShowControlWithParams(s + 0x5438, 2, 16, 8, 1);
-  MemberCallbackRecord next = target_021e17a0[31];
-  next.encodedThisAdjustment -= 112;
-  *(MemberCallbackRecord *)(s + 0x54ec) = next;
-  StopSoundStreamIfActive(s + 0x10b88);
-  CallResetPitchDetector(s + 0x10bb8);
+/* Press handler of the microphone test's back button (FACTORY_STEP_CLOSE_MIC):
+ * stops the meter step, fades back to the menu and stops the microphone. */
+extern "C" void CloseMicTest(FactoryScene *scene, FactorySprite *button) {
+  ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
+  scene->base.control.step = gNoCallback;
+  ShowControlWithParams(&scene->fade, FACTORY_FADE_OUT, FACTORY_FADE_COLOR, 8, 1);
+  SceneCallback next = gFactorySteps[FACTORY_STEP_MENU_AFTER_MIC];
+  next.adjust -= SCENE_CALLBACK_ADJUST;
+  scene->fade.done = next;
+  StopSoundStreamIfActive(&scene->micInput);
+  CallResetPitchDetector(scene->micInput.pitchDetector);
 }

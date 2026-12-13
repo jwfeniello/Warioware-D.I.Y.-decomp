@@ -2,8 +2,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CallMember38Virtual08_021decb4 ov027_021decb4_usa_idavirtual
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/record_dj.h"
 
+/* The scene's control (SceneBase.control) as a class: slot 8 is called
+ * here (probably the draw; not looked at). */
 struct VirtualInterface0 {
     virtual void method_0();
     virtual void method_1();
@@ -16,8 +18,9 @@ struct VirtualInterface0 {
     virtual void invoke();
 };
 
-extern "C" void  CallMember38Virtual08_021decb4(void *a1)
+/* A second source of the same function as the _cppvirtual file: calls
+ * virtual slot 8 of the scene's control. */
+extern "C" void  CallMember38Virtual08_021decb4(RecordDj *dj)
 {
-  ((VirtualInterface0 *)((char *)a1 + 56))->invoke();
+  ((VirtualInterface0 *)&dj->base.control)->invoke();
 }
-

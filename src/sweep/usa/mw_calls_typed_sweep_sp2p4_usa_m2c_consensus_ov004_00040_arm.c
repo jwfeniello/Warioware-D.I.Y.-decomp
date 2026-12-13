@@ -1,17 +1,17 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ConfirmEntriesState ov004_021e6478_usa_m2c_consensus_sweep_sp2p4_byte
-#define SelectMenuStorageOption0 ov004_021e6b4c_usa_m2c_consensus_sweep_sp2p4_natural
-#define SelectMenuStorageOption1 ov004_021e6be0_usa_m2c_consensus_sweep_sp2p4_natural
-#define SelectMenuStorageOption2 ov004_021e6c74_usa_m2c_consensus_sweep_sp2p4_natural
+#define SnapListScroll ov004_021e6478_usa_m2c_consensus_sweep_sp2p4_byte
+#define SelectClassDoor ov004_021e6b4c_usa_m2c_consensus_sweep_sp2p4_natural
+#define SelectJobsDoor ov004_021e6be0_usa_m2c_consensus_sweep_sp2p4_natural
+#define SelectDojoDoor ov004_021e6c74_usa_m2c_consensus_sweep_sp2p4_natural
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define PlaySoundEffect target_02005ba4
 #define MoveSpriteToObjectPos target_0200f144
 #define ActivateButtonAndPlaySound target_02037bd4
-#define SetMenuMessageTextExpanded target_02043ae4
-#define DrawMenuStorageOptions target_021e42a4
+#define SetMessageWindowText target_02043ae4
+#define DrawLobbyDoors target_021e42a4
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -19,81 +19,96 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/company.h"
 
 extern s32 gMessageBank;
-extern u8 target_021a2b5c;
-s8 * GetMessageString(M2C_UNK *, s32);
+extern u8 gCompanyDoor;
+s8 * GetMessageString(void *, s32);
 void PlaySoundEffect(void *, s32);
 void MoveWidgetToAbsolutePositionAlt(void *, s16, s32, u16, u8);
 void MoveSpriteToObjectPos(void *, void *, u16, s32);
 void ActivateButtonAndPlaySound(void *, void *, u8, s32, s32);
-void SetMenuMessageTextExpanded(void *, s32);
-void DrawMenuStorageOptions(void *, u8);
+void SetMessageWindowText(void *, s32);
+void DrawLobbyDoors(void *, u8);
 
-void ConfirmEntriesState(void *arg0) {
-    s16 temp_r3;
+/* A halfword at +0x12 of widgets[0], probably its current y (the snap
+ * below compares it with the three rest positions). */
+#define WIDGET_Y12(widget) (*(s16 *)((u8 *)(widget) + 0x12))
+/* The three rest positions of widgets[0] and the scrollState each gives. */
+#define SNAP_TOP_Y (-0x24)         /* scrollState 1 */
+#define SNAP_MIDDLE_Y (-4)         /* scrollState 0 */
+#define SNAP_BOTTOM_Y 0x1C         /* scrollState 2 */
+#define SNAP_FRAMES 4
+/* Sound played on base.sounds[0] when a door is chosen. */
+#define SOUND_DOOR 0xE
 
-    temp_r3 = M2C_FIELD(arg0, s16 *, 0x23ACE);
-    if (((s32) temp_r3 >= 0xC) && ((s32) temp_r3 < 0x1C)) {
-        M2C_FIELD(arg0, s32 *, 0x2B54) = 2;
-        MoveWidgetToAbsolutePositionAlt(((void *)arg0) + 0x23ABC, 0, 0x1C, 4U, 4U);
+/* Moves widgets[0] to the nearest of its three rest positions (y 28 from
+ * 12 up to 28, y -4 from -20 to 12, y -36 from -36 to -20; nothing outside)
+ * over four frames, and records which in scrollState. */
+void SnapListScroll(CompanyScene *scene) {
+    s16 y;
+
+    y = WIDGET_Y12(&scene->widgets[0]);
+    if (((s32) y >= 0xC) && ((s32) y < 0x1C)) {
+        scene->scrollState = 2;
+        MoveWidgetToAbsolutePositionAlt(&scene->widgets[0], 0, SNAP_BOTTOM_Y, SNAP_FRAMES, SNAP_FRAMES);
         return;
     }
-    if (((s32) temp_r3 > -4) && ((s32) temp_r3 < 0xC)) {
-        M2C_FIELD(arg0, s32 *, 0x2B54) = 0;
-        MoveWidgetToAbsolutePositionAlt(((void *)arg0) + 0x23ABC, 0, -4, 4U, 4U);
+    if (((s32) y > -4) && ((s32) y < 0xC)) {
+        scene->scrollState = 0;
+        MoveWidgetToAbsolutePositionAlt(&scene->widgets[0], 0, SNAP_MIDDLE_Y, SNAP_FRAMES, SNAP_FRAMES);
         return;
     }
-    if (((s32) temp_r3 > -0x14) && ((s32) temp_r3 < -4)) {
-        M2C_FIELD(arg0, s32 *, 0x2B54) = 0;
-        MoveWidgetToAbsolutePositionAlt(((void *)arg0) + 0x23ABC, 0, -4, 4U, 4U);
+    if (((s32) y > -0x14) && ((s32) y < -4)) {
+        scene->scrollState = 0;
+        MoveWidgetToAbsolutePositionAlt(&scene->widgets[0], 0, SNAP_MIDDLE_Y, SNAP_FRAMES, SNAP_FRAMES);
         return;
     }
-    if ((s32) temp_r3 <= -0x24) {
+    if ((s32) y <= -0x24) {
         return;
     }
-    if ((s32) temp_r3 > -0x14) {
+    if ((s32) y > -0x14) {
         return;
     }
-    M2C_FIELD(arg0, s32 *, 0x2B54) = 1;
-    MoveWidgetToAbsolutePositionAlt(((void *)arg0) + 0x23ABC, 0, -0x24, 4U, 4U);
+    scene->scrollState = 1;
+    MoveWidgetToAbsolutePositionAlt(&scene->widgets[0], 0, SNAP_TOP_Y, SNAP_FRAMES, SNAP_FRAMES);
 }
 
-void SelectMenuStorageOption0(void *arg0, s32 arg1) {
-    if (target_021a2b5c == 0) {
+/* The three door handlers of the lobby: unless the door is already
+ * selected, select it, redraw the doors, move the cursor to `door` (the
+ * pressed sprite), play the door sound and show the door's message. */
+void SelectClassDoor(CompanyScene *scene, s32 door) {
+    if (gCompanyDoor == COMPANY_DOOR_CLASS) {
         return;
     }
-    target_021a2b5c = 0;
-    DrawMenuStorageOptions(arg0, 0U);
-    ActivateButtonAndPlaySound(arg0, arg0 + 0x10D58, 0U, 0, 0);
-    MoveSpriteToObjectPos(arg0 + 0x10D58, (void *) arg1, 8U, 4);
-    PlaySoundEffect(arg0 + 0x120, 0xE);
-    SetMenuMessageTextExpanded(arg0 + 0x23E8, (s32) GetMessageString(&gMessageBank, 0x8016C));
+    gCompanyDoor = COMPANY_DOOR_CLASS;
+    DrawLobbyDoors(scene, 0U);
+    ActivateButtonAndPlaySound(scene, &scene->lobbySprites[COMPANY_LOBBY_CURSOR], 0U, 0, 0);
+    MoveSpriteToObjectPos(&scene->lobbySprites[COMPANY_LOBBY_CURSOR], (void *) door, 8U, 4);
+    PlaySoundEffect(scene->base.sounds[0], SOUND_DOOR);
+    SetMessageWindowText(scene->base.messageWindow, (s32) GetMessageString(&gMessageBank, COMPANY_MESSAGE(0x16C)));
 }
 
-void SelectMenuStorageOption1(void *arg0, s32 arg1) {
-    if (target_021a2b5c == 1) {
+void SelectJobsDoor(CompanyScene *scene, s32 door) {
+    if (gCompanyDoor == COMPANY_DOOR_JOBS) {
         return;
     }
-    target_021a2b5c = 1;
-    DrawMenuStorageOptions(arg0, 1U);
-    ActivateButtonAndPlaySound(arg0, arg0 + 0x10D58, 0U, 0, 0);
-    MoveSpriteToObjectPos(arg0 + 0x10D58, (void *) arg1, 8U, 4);
-    PlaySoundEffect(arg0 + 0x120, 0xE);
-    SetMenuMessageTextExpanded(arg0 + 0x23E8, (s32) GetMessageString(&gMessageBank, 0x80167));
+    gCompanyDoor = COMPANY_DOOR_JOBS;
+    DrawLobbyDoors(scene, 1U);
+    ActivateButtonAndPlaySound(scene, &scene->lobbySprites[COMPANY_LOBBY_CURSOR], 0U, 0, 0);
+    MoveSpriteToObjectPos(&scene->lobbySprites[COMPANY_LOBBY_CURSOR], (void *) door, 8U, 4);
+    PlaySoundEffect(scene->base.sounds[0], SOUND_DOOR);
+    SetMessageWindowText(scene->base.messageWindow, (s32) GetMessageString(&gMessageBank, COMPANY_MESSAGE(0x167)));
 }
 
-void SelectMenuStorageOption2(void *arg0, s32 arg1) {
-    if (target_021a2b5c == 2) {
+void SelectDojoDoor(CompanyScene *scene, s32 door) {
+    if (gCompanyDoor == COMPANY_DOOR_DOJO) {
         return;
     }
-    target_021a2b5c = 2;
-    DrawMenuStorageOptions(arg0, 2U);
-    ActivateButtonAndPlaySound(arg0, arg0 + 0x10D58, 0U, 1, 0);
-    MoveSpriteToObjectPos(arg0 + 0x10D58, (void *) arg1, 8U, 4);
-    PlaySoundEffect(arg0 + 0x120, 0xE);
-    SetMenuMessageTextExpanded(arg0 + 0x23E8, (s32) GetMessageString(&gMessageBank, 0x80168));
+    gCompanyDoor = COMPANY_DOOR_DOJO;
+    DrawLobbyDoors(scene, 2U);
+    ActivateButtonAndPlaySound(scene, &scene->lobbySprites[COMPANY_LOBBY_CURSOR], 0U, 1, 0);
+    MoveSpriteToObjectPos(&scene->lobbySprites[COMPANY_LOBBY_CURSOR], (void *) door, 8U, 4);
+    PlaySoundEffect(scene->base.sounds[0], SOUND_DOOR);
+    SetMessageWindowText(scene->base.messageWindow, (s32) GetMessageString(&gMessageBank, COMPANY_MESSAGE(0x168)));
 }
-

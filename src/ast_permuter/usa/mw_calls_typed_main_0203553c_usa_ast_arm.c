@@ -8,8 +8,8 @@
 #define ConstructVirtualBaseWithVtt target_02002090
 #define DestructWidgetList_02011b80 target_02011b80
 #define DestructWidgetList_02012908 target_02012908
-#define DestroyWidgetPanelMembers target_02043f0c
-#define DestructImageBufferC target_02008c44
+#define DestructTutorialBalloon target_02043f0c
+#define DestructTilemap target_02008c44
 #define DestructTextLabel target_0204364c
 #define DestroySceneWidgetResources target_02035ad4
 /* NAMES END */
@@ -29,12 +29,12 @@ extern unsigned char target_020c19f8[]; /* the scene control's vtable */
 void ConstructVirtualBaseWithVtt(void *, void *);
 void DestructWidgetList_02011b80(SceneList *);
 void DestructWidgetList_02012908(SceneList *);
-void DestroyWidgetPanelMembers(void *);
+void DestructTutorialBalloon(void *);
 void DestroySoundHandle(void *);
 void DestroyMemberAt20(void *);
 void DestructWidget_02012898(SceneSprite *);
 void DestructImageBuffer(CanvasSurface *);
-void DestructImageBufferC(void *);
+void DestructTilemap(void *);
 void DestructTextLabel(void *);
 void DestroySceneWidgetResources(SceneBase *);
 
@@ -55,10 +55,10 @@ unsigned char *DestructSceneBase(unsigned char *scene, unsigned char *vtt)
   base->control.vtable = target_020c19f8;
   DestroySceneWidgetResources(base);
   DestructTextLabel(base->messageWindow);
-  DestructImageBufferC(base->barTilemap);
+  DestructTilemap(base->barTilemap);
   DestructImageBuffer(&base->barImages[1]);
   DestructImageBuffer(&base->barImages[0]);
-  DestroyWidgetPanelMembers(base->panel);
+  DestructTutorialBalloon(base->panel);
   DestroySoundHandle(base->widgets[2].sound);
   DestroyMemberAt20(base->widgets[2].motion);
   DestroySoundHandle(base->widgets[1].sound);

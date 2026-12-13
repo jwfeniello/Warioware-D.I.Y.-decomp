@@ -5,7 +5,7 @@
 #define DestroyArray target_020b6020
 #define FreeHeapLocked target_0200274c
 #define DestructImageBuffer target_01ff81fc
-#define DestructImageBufferC target_02008c44
+#define DestructTilemap target_02008c44
 #define DestroySoundHandle target_02005b70
 #define DestructMicrogameRuntimeSceneBase target_021deef0
 /* NAMES END */
@@ -24,7 +24,7 @@ extern u8 target_021ed4c8[];
 extern u8 target_021ed528[];
 extern u8 target_021ed628[];
 extern void * DestructImageBuffer();
-extern void * DestructImageBufferC();
+extern void * DestructTilemap();
 extern void FreeHeapLocked();
 extern void DestroyArray();
 
@@ -59,8 +59,8 @@ undefined * SceneDestructor_021e8250(undefined *arg0)
   DestroyArray((int)(arg0 + 0x43744),4,0x170,DestructWidget_02012898);
   DestroyArray((int)(arg0 + 0x43184),4,0x170,DestructWidget_02012898);
   DestroyArray((int)(arg0 + 0x42d34),3,0x170,DestructWidget_02012898);
-  DestroyArray((int)(arg0 + 0x425c8),0x5f,0x14,DestructImageBufferC);
-  DestroyArray((int)(arg0 + 0x424ec),0xb,0x14,DestructImageBufferC);
+  DestroyArray((int)(arg0 + 0x425c8),0x5f,0x14,DestructTilemap);
+  DestroyArray((int)(arg0 + 0x424ec),0xb,0x14,DestructTilemap);
   DestructImageBuffer(arg0 + 0x424c4);
   DestroyArray((int)(arg0 + 0x4230c),0xb,0x28,DestructImageBuffer);
   DestructMicrogameRuntimeSceneBase(arg0,((u32)target_021ecf44));

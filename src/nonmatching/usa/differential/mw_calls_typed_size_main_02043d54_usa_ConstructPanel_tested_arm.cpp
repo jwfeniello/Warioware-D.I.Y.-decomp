@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ConstructPanel main_02043d54_usa_ConstructPanel
+#define ConstructTutorialBalloon main_02043d54_usa_ConstructPanel
 #define ConstructWidgetList_02011758 target_02011758
 #define ConstructImageBuffer target_01ff81c4
 #define ConstructMenuControlBaseB target_0200feb4
@@ -9,7 +9,7 @@
 #define ConstructMenuControlBase target_0200fe84
 /* NAMES END */
 
-typedef unsigned char u8;extern "C"{extern u8 DestructWidget_02012898[];extern u8 target_020c2164[];void ConstructImageBuffer(u8*);void InitTextStringBuffer(u8*);void ConstructMenuControlBase(u8*);void ConstructMenuControlBaseB(u8*);void ConstructWidgetList_02011758(u8*);void ConstructArrayElements(u8*,int,int,void*,void*);}extern "C" u8 *ConstructPanel(u8 *editor){
+typedef unsigned char u8;extern "C"{extern u8 DestructWidget_02012898[];extern u8 target_020c2164[];void ConstructImageBuffer(u8*);void InitTextStringBuffer(u8*);void ConstructMenuControlBase(u8*);void ConstructMenuControlBaseB(u8*);void ConstructWidgetList_02011758(u8*);void ConstructArrayElements(u8*,int,int,void*,void*);}extern "C" u8 *ConstructTutorialBalloon(u8 *editor){
 ConstructMenuControlBase(editor);
 *(u8**)(editor)=target_020c2164;
 ConstructImageBuffer(editor+0xd8);

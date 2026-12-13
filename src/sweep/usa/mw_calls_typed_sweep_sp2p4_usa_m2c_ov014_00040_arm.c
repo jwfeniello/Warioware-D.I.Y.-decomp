@@ -1,133 +1,145 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateRecordTabModeControls ov014_021e1a10_usa_m2c_sweep_sp2p4_byte
-#define UpdateRecordTabSelection ov014_021e1ad0_usa_m2c_sweep_sp2p4_byte
-#define RefreshRecordTabSlots ov014_021e1b2c_usa_m2c_sweep_sp2p4_byte
-#define DrawSceneEditTextLabels_021e1dd8 ov014_021e1dd8_usa_m2c_sweep_sp2p4_byte
+#define UpdateComicGuidePose ov014_021e1ad0_usa_m2c_sweep_sp2p4_byte
 #define SetControlVisibility target_0200ea20
+#define DrawSpriteText_0203779c target_0203779c
+#define HideLockedComicButtons target_021e21d4
 #define gSaveManagerHigh target_021cad24
 #define SetAnimationActive target_0200ee2c
 #define MoveControlToControl target_0200ef78
 #define DrawSpriteText_0203753c target_0203753c
-#define DrawSpriteText_0203779c target_0203779c
-#define RefreshRecordTabControls_021e21d4 target_021e21d4
-#define gFont target_021a0a38
 #define gEditLock target_021a2c24
-#define IsRecordSlotUsed target_021e2330
-#define CountEmptyRecordSlots target_021e25a4
+#define IsComicPanelUsed target_021e2330
+#define CountFreeComicPanels target_021e25a4
+#define gFont target_021a0a38
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/comic_home.h"
 typedef int s32;
 typedef unsigned char u8;
-typedef signed char s8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
- SetControlVisibility();
- SetAnimationActive();
- MoveControlToControl();
- DrawSpriteText_0203753c();
- DrawSpriteText_0203779c();
- target_021e1b2c();
- RefreshRecordTabControls_021e21d4();
-extern M2C_UNK gFont;
+void SetControlVisibility(void *control, s32 visible);
+void SetAnimationActive(void *sprite, s32 active);
+void MoveControlToControl(MenuSprite *sprite, MenuSprite *target);
+void DrawSpriteText_0203753c(MenuSprite *sprite, unsigned char *text);
+void DrawSpriteText_0203779c(MenuSprite *sprite, unsigned char *text, unsigned char *font, s32, s32, s32);
+/* ov014_021e1b2c_usa_m2c_sweep_sp2p4_byte below, called by its retail address (this file's
+ * copy has a link name of its own). */
+void target_021e1b2c(ComicHome *home);
+void HideLockedComicButtons(ComicHome *home);
 extern M2C_UNK gSaveManagerHigh;
-extern s32 target_021a2c10;
-extern s32 target_021a2c18;
+extern s32 gComicHomeTab;
+extern s32 gComicGuidePose;
 extern s32 gEditLock;
-extern s32 target_021a2c28;
-s32 IsRecordSlotUsed();
-s32 CountEmptyRecordSlots();
+extern s32 gComicSelectedPanel;
+s32 IsComicPanelUsed(ComicHome *home, ComicData *comic, s32 panel);
+s32 CountFreeComicPanels(ComicHome *home);
 
-void UpdateRecordTabModeControls(void *arg0) {
-    switch (target_021a2c10) {
-    case 0:
-        SetControlVisibility(((void *)arg0) + 0x3D2C, 1);
-        MoveControlToControl(((void *)arg0) + 0x4984, (target_021a2c28 * 0x170) + (((void *)arg0) + 0x3E04));
-        SetControlVisibility(((void *)arg0) + 0x4AF4, 0);
-        SetControlVisibility(((void *)arg0) + 0x4EAC, 0);
+/* The title sprite's text layout (DrawSpriteText_0203779c). */
+#define TITLE_TEXT_ARGS 0x12, 2, 3
+
+/* Shows the controls of the tab shown (proposed ShowComicTabControls): the
+ * panels with the cursor on the chosen one, or the title; the import
+ * picker is hidden. Then refreshes the buttons. */
+void ov014_021e1a10_usa_m2c_sweep_sp2p4_byte(ComicHome *home) {
+    switch (gComicHomeTab) {
+    case COMIC_TAB_PANELS:
+        SetControlVisibility(&home->panelList, 1);
+        MoveControlToControl(&home->panelSprites[COMIC_CURSOR], &home->panelSprites[gComicSelectedPanel]);
+        SetControlVisibility(&home->titleList, 0);
+        SetControlVisibility(&home->importList, 0);
         break;
-    case 1:
-        SetControlVisibility(((void *)arg0) + 0x3D2C, 0);
-        SetControlVisibility(((void *)arg0) + 0x4AF4, 1);
-        SetControlVisibility(((void *)arg0) + 0x4EAC, 0);
+    case COMIC_TAB_TITLE:
+        SetControlVisibility(&home->panelList, 0);
+        SetControlVisibility(&home->titleList, 1);
+        SetControlVisibility(&home->importList, 0);
         break;
     }
-    target_021e1b2c(arg0);
+    target_021e1b2c(home);
 }
 
-void UpdateRecordTabSelection(void *arg0) {
-    s32 var_r3;
+/* Sets the guide's pose for the tab (proposed UpdateGuidePose); when it
+ * changes, the guide's animation stops until it is shown again. */
+void UpdateComicGuidePose(ComicHome *home) {
+    s32 pose;
 
-    var_r3 = target_021a2c18;
-    switch (target_021a2c10) {
-    case 1:
-        var_r3 = 5;
+    pose = gComicGuidePose;
+    switch (gComicHomeTab) {
+    case COMIC_TAB_TITLE:
+        pose = COMIC_GUIDE_TITLE;
         break;
-    case 0:
-        var_r3 = 1;
+    case COMIC_TAB_PANELS:
+        pose = COMIC_GUIDE_PANELS;
         break;
     }
-    if (target_021a2c18 == var_r3) {
+    if (gComicGuidePose == pose) {
         return;
     }
-    target_021a2c18 = var_r3;
-    SetAnimationActive(((void *)arg0) + 0x66C4, 0);
+    gComicGuidePose = pose;
+    SetAnimationActive(&home->guide, 0);
 }
 
-void RefreshRecordTabSlots(void *arg0) {
-    s32 var_r1;
-    s32 var_r1_2;
-    s32 var_r1_3;
-    s32 var_r5;
+/* Shows the buttons for the tab and the chosen panel (proposed
+ * RefreshComicPanelButtons). Panels tab: Draw and Import for an unused
+ * panel, otherwise Edit, Copy (while there is an unlocked unused panel to
+ * copy to) and Delete (unless read-only). Title tab: the Edit button
+ * alone. The copy buttons are hidden. HideLockedComicButtons
+ * then hides what is locked. */
+void ov014_021e1b2c_usa_m2c_sweep_sp2p4_byte(ComicHome *home) {
+    s32 empty;
+    s32 used;
+    s32 canDelete;
+    s32 canCopy;
 
-    switch (target_021a2c10) {
-    case 0:
-        if (IsRecordSlotUsed(arg0, M2C_FIELD(&gSaveManagerHigh, M2C_UNK **, 0xB2C), target_021a2c28) == 0) {
-            var_r5 = 1;
+    switch (gComicHomeTab) {
+    case COMIC_TAB_PANELS:
+        if (IsComicPanelUsed(home, *(ComicData **)((u8 *)&gSaveManagerHigh + SAVE_HIGH_WRITE_RECORD), gComicSelectedPanel) == 0) {
+            empty = 1;
         } else {
-            var_r5 = 0;
+            empty = 0;
         }
-        SetControlVisibility(((void *)arg0) + 0x3094, var_r5);
-        if (var_r5 == 0) {
-            var_r1 = 1;
+        SetControlVisibility(&home->emptyList, empty);
+        if (empty == 0) {
+            used = 1;
         } else {
-            var_r1 = 0;
+            used = 0;
         }
-        SetControlVisibility(((void *)arg0) + 0x344C, var_r1);
-        SetControlVisibility(((void *)arg0) + 0x316C, var_r5);
-        SetControlVisibility(((void *)arg0) + 0x32DC, var_r5);
-        if (gEditLock != 1) {
-            var_r1_2 = 1;
+        SetControlVisibility(&home->panelButtonList, used);
+        SetControlVisibility(&home->emptyButtons[COMIC_BUTTON_DRAW], empty);
+        SetControlVisibility(&home->emptyButtons[COMIC_BUTTON_IMPORT], empty);
+        if (gEditLock != COMIC_EDIT_READ_ONLY) {
+            canDelete = 1;
         } else {
-            var_r1_2 = 0;
+            canDelete = 0;
         }
-        SetControlVisibility(((void *)arg0) + 0x3804, var_r1_2);
-        if (CountEmptyRecordSlots(arg0) > 0) {
-            var_r1_3 = 1;
+        SetControlVisibility(&home->panelButtons[COMIC_BUTTON_DELETE], canDelete);
+        if (CountFreeComicPanels(home) > 0) {
+            canCopy = 1;
         } else {
-            var_r1_3 = 0;
+            canCopy = 0;
         }
-        SetControlVisibility(((void *)arg0) + 0x3694, var_r1_3);
-        SetControlVisibility(((void *)arg0) + 0x3974, 0);
+        SetControlVisibility(&home->panelButtons[COMIC_BUTTON_COPY], canCopy);
+        SetControlVisibility(&home->copyList, 0);
         break;
-    case 1:
-        SetControlVisibility(((void *)arg0) + 0x3094, 0);
-        SetControlVisibility(((void *)arg0) + 0x344C, 1);
-        SetControlVisibility(((void *)arg0) + 0x3804, 0);
-        SetControlVisibility(((void *)arg0) + 0x3694, 0);
-        SetControlVisibility(((void *)arg0) + 0x3974, 0);
+    case COMIC_TAB_TITLE:
+        SetControlVisibility(&home->emptyList, 0);
+        SetControlVisibility(&home->panelButtonList, 1);
+        SetControlVisibility(&home->panelButtons[COMIC_BUTTON_DELETE], 0);
+        SetControlVisibility(&home->panelButtons[COMIC_BUTTON_COPY], 0);
+        SetControlVisibility(&home->copyList, 0);
         break;
     }
-    RefreshRecordTabControls_021e21d4(arg0);
+    HideLockedComicButtons(home);
 }
 
-void DrawSceneEditTextLabels_021e1dd8(void *arg0) {
-    void *temp_r4;
+/* Draws the shown comic's title into the title tab's sprite and the
+ * header bar (proposed DrawComicTitle), after ending it at
+ * COMIC_HOME_TITLE_END. */
+void ov014_021e1dd8_usa_m2c_sweep_sp2p4_byte(ComicHome *home) {
+    ComicData *comic;
 
-    temp_r4 = M2C_FIELD(&gSaveManagerHigh, void **, 0xB2C);
-    M2C_FIELD(temp_r4, s8 *, 0x34) = 0;
-    DrawSpriteText_0203779c(((void *)arg0) + 0x4BCC, ((void *)temp_r4) + 0x1C, &gFont, 0x12, 2, 3);
-    DrawSpriteText_0203753c(((void *)arg0) + 0x619C, ((void *)temp_r4) + 0x1C);
+    comic = *(ComicData **)((u8 *)&gSaveManagerHigh + SAVE_HIGH_WRITE_RECORD);
+    comic->titleEnd = 0;
+    DrawSpriteText_0203779c(&home->titleSprites[COMIC_TITLE_SPRITE], comic->title, gFont, TITLE_TEXT_ARGS);
+    DrawSpriteText_0203753c(&home->headerSprites[COMIC_HEADER_TITLE], comic->title);
 }
-

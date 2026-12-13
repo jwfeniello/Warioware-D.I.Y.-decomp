@@ -1,44 +1,43 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CreationButtonPressHandler ov014_021e093c_usa_point_update
-#define CopyRecordSlotData target_021e23e4
+#define CopyComicPanel target_021e23e4
 #define PlaySoundEffect target_02005ba4
 #define RestartControlAnimation target_0200f274
 #define ActivateButtonAndPlaySound target_02037bd4
+#define DrawComicPanelThumbnails target_021e1f4c
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/comic_home.h"
 typedef int s32;
 typedef unsigned char u8;
 
-typedef int bool;
-typedef unsigned char undefined;
-typedef unsigned int undefined4;
-
-extern s32 CopyRecordSlotData();
-extern u8 target_021a2c28[];
-extern u8 target_021e2c00[];
+/* A callback as two words: the function and the adjustment. */
+typedef struct Callback { s32 function, adjust; } Callback;
+extern s32 CopyComicPanel();
+extern s32 gComicSelectedPanel;
+extern Callback gComicHomeCallbacks[COMIC_HOME_CALLBACKS];
 extern void PlaySoundEffect();
 extern void RestartControlAnimation();
 extern void ActivateButtonAndPlaySound();
-extern void target_021e1f4c();
+/* func_ov014_021e1f4c (not matched): draws the panels' thumbnails. */
+extern void DrawComicPanelThumbnails();
 
-void CreationButtonPressHandler(undefined *arg0,int arg1)
-
+/* The copy buttons' Paste (COMIC_CB_PASTE, proposed PasteComicPanel):
+ * copies the panel being copied into the chosen one, redraws the
+ * thumbnails, locks the scene's control and ends copying when its
+ * animation ends (COMIC_CB_END_COPY_2), with a sound. */
+void ov014_021e093c_usa_point_update(ComicHome *home, MenuSprite *button)
 {
-  int iVar1;
-  
-  ActivateButtonAndPlaySound(arg0,(undefined *)arg1,'\0',1,0);
-  CopyRecordSlotData(arg0,*(int *)(arg0 + 0x12964),(*(s32 *)target_021a2c28));
-  target_021e1f4c(arg0);
-  RestartControlAnimation(arg0 + 0x38,8);
+  ActivateButtonAndPlaySound(home, button, 0, 1, 0);
+  CopyComicPanel(home, home->copySource, gComicSelectedPanel);
+  DrawComicPanelThumbnails(home);
+  RestartControlAnimation(&home->base.control, COMIC_CONTROL_FRAMES);
   {
-      struct Point { int x,y; } point;
-      point.x = (*(u32 *)(target_021e2c00+0x128));
-      point.y = ((*(s32 *)(target_021e2c00+0x12c)) + -0x70);
-      *(struct Point *)&(*(undefined4 *)(arg0 + 0xec)) = point;
+      Callback onDone;
+      onDone.function = gComicHomeCallbacks[COMIC_CB_END_COPY_2].function;
+      onDone.adjust = gComicHomeCallbacks[COMIC_CB_END_COPY_2].adjust - SCENE_CALLBACK_ADJUST;
+      *(Callback *)&home->base.control.done = onDone;
   }
-  arg0[0x58] = arg0[0x58] | 0x80;
-  arg0[0xcb0] = arg0[0xcb0] & ~0x1u;
-  PlaySoundEffect(arg0 + 0x120,0x23);
-  return;
+  home->base.control.flags |= SCENE_CONTROL_LOCKED;
+  *COMIC_WIDGET_ACTIVE_FLAGS(home) &= ~1;
+  PlaySoundEffect(home->base.sounds[0], COMIC_SOUND_PANEL_ADDED);
 }

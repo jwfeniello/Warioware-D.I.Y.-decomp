@@ -1,65 +1,82 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SwitchMenuOption ov001_021df634_usa_SwitchMenuOption
+#define SelectMainMenuBuilding ov001_021df634_usa_SwitchMenuOption
 #define SetEntryAnimation target_02011960
-#define gScreens target_020c94f4
-#define gPalettes target_021a0a6c
+#define LoadTwoResources target_0200136c
 #define ActivateButtonAndPlaySound target_02037bd4
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
-#define LoadTwoResources target_0200136c
 #define LoadCharacterGraphicsFile target_020088e0
 #define LoadScreenTilemap target_02009380
 #define LoadPaletteFile_02007a6c target_02007a6c
 #define SetAnimationCallback target_0200ee5c
 #define GetSpriteShapeSizeIndex target_02007eb0
+#define gScreens target_020c94f4
+#define gPalettes target_021a0a6c
 /* NAMES END */
-#include "src/guided_codegen/usa/member_callback.h"
+#include "wwdiy/main_menu.h"
 typedef unsigned char u8;
 extern "C" {
-extern int target_021a2b88, gScreens[];
-extern u8 target_021a0b48[], target_021e0f54[], gPalettes[],
-    *target_021e0650[], *target_021e0664[], *target_021e0678[];
-extern MemberCallbackRecord target_021e0580[];
-void ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int),
-    SetEntryAnimation(u8 *, int, int), MoveWidgetToAbsolutePositionAlt(u8 *, int, int, int, int),
+extern int gMainMenuSelection;
+/* data_ov001_021e0f54: the files LoadTwoResources loads (Menu/MainMenu);
+ * 021e0650, 021e0664 and 021e0678: per option, the zoomed picture's
+ * characters, tilemap and palette for the sub screen's affine BGs. */
+extern u8 target_021e0f54[], *target_021e0650[], *target_021e0664[], *target_021e0678[];
+extern SceneCallback gMainMenuCallbacks[];
+void ActivateButtonAndPlaySound(MainMenu *, SceneSprite *, int, int, int),
+    SetEntryAnimation(SceneSprite *, int, int),
+    MoveWidgetToAbsolutePositionAlt(SceneSprite *, int, int, int, int),
     LoadTwoResources(u8 *), LoadCharacterGraphicsFile(int, u8 *, int, int),
-    LoadScreenTilemap(u8 *, u8 *, int, int),
-    LoadPaletteFile_02007a6c(u8 *, u8 *, int, int, int),
-    SetAnimationCallback(u8 *, int, MemberCallbackRecord);
+    LoadScreenTilemap(BgLayer *, u8 *, int, int),
+    LoadPaletteFile_02007a6c(PaletteBuffer *, u8 *, int, int, int),
+    SetAnimationCallback(SceneSprite *, int, SceneCallback);
 int GetSpriteShapeSizeIndex(int);
 }
 
-extern "C" void SwitchMenuOption(u8 *s, u8 *button) {
-  if (target_021a2b88 == button[188])
+/* The sub screen's BG1 x scroll, which the picture scroll advances. */
+#define PICTURE_SCROLL (gScreens[SCREEN_SUB].bgScroll[1][0])
+
+/* A building touched (MAIN_MENU_CALLBACK_SELECT): unless it is already
+ * selected, selects it, highlights it, moves the cursor to it, loads its
+ * zoom graphics into the sub screen's BG2 and starts the picture
+ * scroll on sub BG1 (MAIN_MENU_CALLBACK_SCROLL_PICTURE, run as the
+ * button's step). A selection made while the scroll is in its second half
+ * waits in pendingSelection and speeds the scroll up. The sign slides in
+ * again and then shows the building (MAIN_MENU_CALLBACK_SHOW_SIGN). */
+extern "C" void SelectMainMenuBuilding(MainMenu *menu, SceneSprite *button) {
+  if (gMainMenuSelection == button->id)
     return;
-  ActivateButtonAndPlaySound(s, button, 0, 0, 0);
-  *(int *)(s + 0x449c) = target_021a2b88;
-  target_021a2b88 = button[188];
-  for (int i = 5; i <= 9; i++)
-    SetEntryAnimation(s + 0x2714 + i * 0x170, 0, 0);
-  SetEntryAnimation(s + 0x2714 + (target_021a2b88 + 5) * 0x170, 0, 1);
-  MoveWidgetToAbsolutePositionAlt(s + 0x3574, *(short *)(button + 20), *(short *)(button + 22),
+  ActivateButtonAndPlaySound(menu, button, 0, 0, 0);
+  menu->previousSelection = gMainMenuSelection;
+  gMainMenuSelection = button->id;
+  for (int i = MAIN_MENU_BUTTON_HIGHLIGHT; i <= MAIN_MENU_BUTTON_HIGHLIGHT + MAIN_MENU_OPTIONS - 1; i++)
+    SetEntryAnimation(&menu->buttons[i], 0, 0);
+  SetEntryAnimation(&menu->buttons[gMainMenuSelection + MAIN_MENU_BUTTON_HIGHLIGHT], 0, 1);
+  MoveWidgetToAbsolutePositionAlt(&menu->buttons[MAIN_MENU_BUTTON_CURSOR], button->x, button->y,
                   8, 4);
-  SetEntryAnimation(s + 0x3574, 0, target_021a2b88);
+  SetEntryAnimation(&menu->buttons[MAIN_MENU_BUTTON_CURSOR], 0, gMainMenuSelection);
   LoadTwoResources(target_021e0f54);
-  LoadCharacterGraphicsFile(38, target_021e0650[target_021a2b88], 0, 1);
-  LoadScreenTilemap(target_021a0b48, target_021e0664[target_021a2b88], 0, 0);
-  LoadPaletteFile_02007a6c(gPalettes + 12 * GetSpriteShapeSizeIndex(36),
-                  target_021e0678[target_021a2b88], 0, 0, 64);
-  if (!s[0x4484]) {
-    s[0x4484] = 0;
-    if (!gScreens[121]) {
-      MemberCallbackRecord action = target_021e0580[4];
-      action.encodedThisAdjustment -= 112;
-      *(MemberCallbackRecord *)(button + 92) = action;
-      *(int *)(s + 0x4488) = 0;
+  LoadCharacterGraphicsFile(GRAPHICS_SUB_ENGINE | GRAPHICS_BG | 2,
+                            target_021e0650[gMainMenuSelection], 0, 1);
+  LoadScreenTilemap(&gSubBg2, target_021e0664[gMainMenuSelection], 0, 0);
+  LoadPaletteFile_02007a6c(gPalettes + GetSpriteShapeSizeIndex(GRAPHICS_SUB_ENGINE | GRAPHICS_BG),
+                  target_021e0678[gMainMenuSelection], 0, 0, 64);
+  if (!menu->pictureLoaded) {
+    /* Not yet halfway: (re)start the scroll unless it is running. */
+    menu->pictureLoaded = 0;
+    if (!PICTURE_SCROLL) {
+      SceneCallback action = gMainMenuCallbacks[MAIN_MENU_CALLBACK_SCROLL_PICTURE];
+      action.adjust -= SCENE_CALLBACK_ADJUST;
+      MAIN_MENU_SPRITE_STEP(button) = action;
+      menu->pictureFrames = 0;
     }
   } else {
-    *(int *)(s + 0x4498) = target_021a2b88;
-    int offset = 512 - gScreens[121];
+    /* Past halfway: finish the remaining distance (and 256 more) in 8
+     * frames, then scroll again for the new selection. */
+    menu->pendingSelection = gMainMenuSelection;
+    int offset = MAIN_MENU_PICTURE_END - PICTURE_SCROLL;
     int diff = (int)offset + 256;
-    *(int *)(s + 0x44a0) = diff / 8;
+    menu->pictureSpeed = diff / 8;
   }
-  MemberCallbackRecord end = target_021e0580[7];
-  end.encodedThisAdjustment -= 112;
-  SetAnimationCallback(s + 0x3f2c, 0, end);
+  SceneCallback end = gMainMenuCallbacks[MAIN_MENU_CALLBACK_SHOW_SIGN];
+  end.adjust -= SCENE_CALLBACK_ADJUST;
+  SetAnimationCallback(menu->sign, 0, end);
 }

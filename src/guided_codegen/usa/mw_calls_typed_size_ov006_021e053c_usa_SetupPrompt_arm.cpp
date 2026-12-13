@@ -1,22 +1,37 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetupPrompt_021e053c ov006_021e053c_usa_SetupPrompt
+#define AskEraseAllData ov006_021e053c_usa_SetupPrompt
 #define gNoCallback target_020bfc00
-#define SizePromptToText target_020388fc
-#define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
-#define ConfigurePromptActions_02038290 target_02038290
+#define GetMessageString target_0200c3cc
+#define SizePromptToText target_020388fc
+#define ShowPromptChoice2 target_02038290
 /* NAMES END */
-#include "src/guided_codegen/usa/prompt_positions.h"
+#include "wwdiy/factory_settings.h"
+typedef unsigned char u8;
 extern "C" {
-extern MemberCallbackRecord target_021e17a0[];
+extern SceneCallback gNoCallback;
+extern u8 gMessageBank[];
+u8 *GetMessageString(u8 *, int);
+/* Probably sizes the prompt window to the message and draws it; the
+ * last arguments are the open and close sounds and the button rise. */
+void SizePromptToText(FactoryScene *, void *frame, u8 *message, int firstTile, int unknown,
+                      int openSound, int closeSound, int buttonRise);
+void ShowPromptChoice2(FactoryScene *, int, SceneCallback, SceneCallback,
+                                     SceneCallback, SceneCallback, SceneCallback);
 }
-extern "C" void SetupPrompt_021e053c(u8 *editor) {
-  SizePromptToText(editor, editor + 0x2514,
-                  GetMessageString(gMessageBank, 0x18000b), 768, 1, 11, 12,
-                  20);
-  MemberCallbackRecord pos0;
-  pos0 = target_021e17a0[12];
-  pos0.encodedThisAdjustment -= 112;
-  ConfigurePromptActions_02038290(editor, 0, pos0, gNoCallback, gNoCallback,
+
+/* Prompt layout shared by the screen's prompts. */
+#define PROMPT_FIRST_TILE 768
+
+/* The erase item (FACTORY_ITEM_ERASE): asks the first erase question; its
+ * answer runs FACTORY_STEP_ASK_ERASE_AGAIN. */
+extern "C" void AskEraseAllData(FactoryScene *scene) {
+  SizePromptToText(scene, scene->windowFrames[1],
+                  GetMessageString(gMessageBank, FACTORY_MSG_ERASE_ASK), PROMPT_FIRST_TILE, 1,
+                  MENU_PROMPT_OPEN_SOUND, MENU_PROMPT_CLOSE_SOUND, PROMPT_BUTTON_RISE);
+  SceneCallback next;
+  next = gFactorySteps[FACTORY_STEP_ASK_ERASE_AGAIN];
+  next.adjust -= SCENE_CALLBACK_ADJUST;
+  ShowPromptChoice2(scene, 0, next, gNoCallback, gNoCallback,
                   gNoCallback, gNoCallback);
 }

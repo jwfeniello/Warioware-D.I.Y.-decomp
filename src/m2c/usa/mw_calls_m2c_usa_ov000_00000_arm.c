@@ -1,53 +1,56 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetFadeLevelNegative ov000_021e1208_usa_m2c
-#define CallFreeSceneResources_021e0f54 ov000_021e0854_usa_m2c
-#define SetSpriteFrame2 ov000_021e1044_usa_m2c
-#define SetFadeLevelPositive ov000_021e1228_usa_m2c
-#define SetEditorInputParams target_021e1244
+#define SetTitleBrightnessDark ov000_021e1208_usa_m2c
+#define CallFreeTitleSceneResources ov000_021e0854_usa_m2c
+#define LeaveTitleForMainMenu ov000_021e1044_usa_m2c
+#define SetTitleBrightnessLight ov000_021e1228_usa_m2c
+#define SetBothScreensBrightness target_021e1244
+#define FreeTitleSceneResources target_021e0f54
 #define RequestSceneMode target_02002298
-#define FreeSceneResources_021e0f54 target_021e0f54
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/title_screen.h"
 typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
  RequestSceneMode();
- FreeSceneResources_021e0f54();
- SetEditorInputParams();
+ FreeTitleSceneResources();
+ SetBothScreensBrightness();
 
-void SetFadeLevelNegative(void *arg0, s32 arg1, s32 arg2) {
-    s32 var_r2;
+/* Sets the fade level of the given layers (SetBothScreensBrightness), clamped
+ * to -16..0 (fading to black, probably). */
+void SetTitleBrightnessDark(TitleScreen *title, s32 layers, s32 level) {
+    s32 clamped;
 
-    var_r2 = arg2;
-    if (var_r2 > 0) {
-        var_r2 = 0;
+    clamped = level;
+    if (clamped > 0) {
+        clamped = 0;
     }
-    if (var_r2 < -0x10) {
-        var_r2 = -0x10;
+    if (clamped < -TITLE_FADE_MAX) {
+        clamped = -TITLE_FADE_MAX;
     }
-    SetEditorInputParams(arg0, arg1, var_r2);
+    SetBothScreensBrightness(title, layers, clamped);
 }
 
-void CallFreeSceneResources_021e0f54(void) {
-    FreeSceneResources_021e0f54();
+/* Calls FreeTitleSceneResources (a callback slot of the scene). */
+void CallFreeTitleSceneResources(void) {
+    FreeTitleSceneResources();
 }
 
-void SetSpriteFrame2(void *arg0) {
-    RequestSceneMode(M2C_FIELD(arg0, s32 *, 0x10), 2);
+/* Leaves the title for the main menu (TITLE_CALLBACK_LEAVE). */
+void LeaveTitleForMainMenu(TitleScreen *title) {
+    RequestSceneMode(title->base.manager, SCENE_MODE_MAIN_MENU);
 }
 
-void SetFadeLevelPositive(void *arg0, s32 arg1, s32 arg2) {
-    s32 var_r2;
+/* Sets the fade level of the given layers, clamped to 0..16 (fading to
+ * white, probably). */
+void SetTitleBrightnessLight(TitleScreen *title, s32 layers, s32 level) {
+    s32 clamped;
 
-    var_r2 = arg2;
-    if (var_r2 > 0x10) {
-        var_r2 = 0x10;
+    clamped = level;
+    if (clamped > TITLE_FADE_MAX) {
+        clamped = TITLE_FADE_MAX;
     }
-    if (var_r2 < 0) {
-        var_r2 = 0;
+    if (clamped < 0) {
+        clamped = 0;
     }
-    SetEditorInputParams(arg0, arg1, var_r2);
+    SetBothScreensBrightness(title, layers, clamped);
 }
-

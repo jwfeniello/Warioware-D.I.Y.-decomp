@@ -6,7 +6,7 @@
 #define SelectTransferDialogSprites target_021fc8ec
 #define PlaySoundEffect target_02005ba4
 #define ShowTransferMenuPrompt target_021fcb2c
-#define ConfigurePromptWindow_020386ec target_020386ec_a296093163
+#define ShowPromptPlain target_020386ec_a296093163
 #define StartAlternateTransferPromptAction target_021fc350_a3935904891
 /* NAMES END */
 typedef unsigned int u32;
@@ -26,7 +26,7 @@ void PlaySoundEffect(void *, s32);
 void ShowTransferMenuPrompt(void *, s8 *, void *, void *);
 
 void ShowTransferPromptWithSound(void *arg0) {
-    extern void ConfigurePromptWindow_020386ec(void *, void *, Copy2);
+    extern void ShowPromptPlain(void *, void *, Copy2);
     extern void StartAlternateTransferPromptAction(void *, Copy2);
     Copy2 local_0_2;
 
@@ -37,6 +37,6 @@ void ShowTransferPromptWithSound(void *arg0) {
     ShowTransferMenuPrompt(arg0, GetMessageString(&gMessageBank, 0x70081), temp_r5, arg0 + 0x28B4C);
     local_0_2 = M2C_FIELD(&target_02204fa0, const Copy2 *, 0xD80);
     local_0_2.word[1] = local_0_2.word[1] - 0x70;
-    ConfigurePromptWindow_020386ec(arg0, temp_r5, local_0_2);
+    ShowPromptPlain(arg0, temp_r5, local_0_2);
     PlaySoundEffect(arg0 + 0x4BB80, 0x26);
 }

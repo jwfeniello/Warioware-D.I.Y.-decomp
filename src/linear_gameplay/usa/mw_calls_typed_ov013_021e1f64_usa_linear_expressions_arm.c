@@ -1,46 +1,57 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdatePreviewTempoAnimation ov013_021e1f64_usa_linear_expressions
+#define ShowRecordSongLength ov013_021e1f64_usa_linear_expressions
 #define SetSpriteAnimationIndex target_0200aa2c
 #define _s32_div_f target_020b3f68
 #define GetSongLengthSeconds target_02031e90
 /* NAMES END */
+#define PATTERN_COUNT_IS_ZERO(count) ((count) == 0)
+#include "wwdiy/record_home.h"
+
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned char u8;
 typedef unsigned long long u64;
 
 extern u32 GetSongLengthSeconds(u32);
+/* Declared to return both registers: quotient (low word) and remainder
+ * (high word). */
 extern u64 _s32_div_f(u32, u32);
-extern u8 target_021cb850[];
+/* Read through its address as an integer, as the matched source did. */
+extern RecordFile *gSaveWriteRecord[];
 extern void SetSpriteAnimationIndex(u32, u32);
 
-void UpdatePreviewTempoAnimation(void * arg0) {
-    u32 value0;
-    u32 result1;
-    u32 value2;
-    u8 value3;
-    u64 result4;
-    u64 result5;
-    u64 result6;
-    u64 result7;
-    value0 = *(u32 *)(((u32)target_021cb850));
-    result1 = GetSongLengthSeconds((value0 + 0x100));
-    value2 = *(u32 *)(((u32)target_021cb850));
-    value3 = *(u8 *)((value2 + 0x102));
-    if ((value3 == 0)) {
-        SetSpriteAnimationIndex((((u32)arg0) + 0x75e0), 0xd4u);
-        SetSpriteAnimationIndex((((u32)arg0) + 0x7750), 0xd4u);
-        SetSpriteAnimationIndex((((u32)arg0) + 0x78c0), 0xd4u);
+#define QUOTIENT(result) ((u32)(result))
+#define REMAINDER(result) ((u32)((u64)(result) >> 32))
+/* A digit's animation, as a halfword. */
+#define DIGIT(value) ((s32)((((value) + HOME_DIGIT_ANIMATION) << 0x10u)) >> 0x10u)
+
+/* Shows the song's length (GetSongLengthSeconds) as minutes, tens and
+ * seconds on timeDigits[3-5]; an empty song (pattern_count 0) shows
+ * blanks. */
+void ShowRecordSongLength(RecordHome *home) {
+    RecordFile *record;
+    u32 seconds;
+    u8 patternCount;
+    u64 minutes;
+    u64 minutesAndRest;
+    u64 tens;
+    u64 ones;
+    record = *(RecordFile **)((u32)gSaveWriteRecord);
+    seconds = GetSongLengthSeconds((u32)&record->song);
+    record = *(RecordFile **)((u32)gSaveWriteRecord);
+    patternCount = HOME_UBYTE(record->song.pattern_count);
+    if (PATTERN_COUNT_IS_ZERO(patternCount)) {
+        SetSpriteAnimationIndex((u32)home->timeDigits[HOME_TIME_LENGTH].image, HOME_DIGIT_BLANK);
+        SetSpriteAnimationIndex((u32)home->timeDigits[HOME_TIME_LENGTH + 1].image, HOME_DIGIT_BLANK);
+        SetSpriteAnimationIndex((u32)home->timeDigits[HOME_TIME_LENGTH + 2].image, HOME_DIGIT_BLANK);
         return;
     }
-    result4 = _s32_div_f(result1, 0x3cu);
-    SetSpriteAnimationIndex((((u32)arg0) + 0x75e0), ((s32)(((((u32)result4) + 0xca) << 0x10u)) >> 0x10u));
-    result5 = _s32_div_f(result1, 0x3cu);
-    result6 = _s32_div_f(((u32)((u64)result5 >> 32)), 0xau);
-    SetSpriteAnimationIndex((((u32)arg0) + 0x7750), ((s32)(((((u32)result6) + 0xca) << 0x10u)) >> 0x10u));
-    result7 = _s32_div_f(((u32)((u64)result5 >> 32)), 0xau);
-    SetSpriteAnimationIndex((((u32)arg0) + 0x78c0), ((s32)(((((u32)((u64)result7 >> 32)) + 0xca) << 0x10u)) >> 0x10u));
+    minutes = _s32_div_f(seconds, 60);
+    SetSpriteAnimationIndex((u32)home->timeDigits[HOME_TIME_LENGTH].image, DIGIT(QUOTIENT(minutes)));
+    minutesAndRest = _s32_div_f(seconds, 60);
+    tens = _s32_div_f(REMAINDER(minutesAndRest), 10);
+    SetSpriteAnimationIndex((u32)home->timeDigits[HOME_TIME_LENGTH + 1].image, DIGIT(QUOTIENT(tens)));
+    ones = _s32_div_f(REMAINDER(minutesAndRest), 10);
+    SetSpriteAnimationIndex((u32)home->timeDigits[HOME_TIME_LENGTH + 2].image, DIGIT(REMAINDER(ones)));
     return;
 }
-

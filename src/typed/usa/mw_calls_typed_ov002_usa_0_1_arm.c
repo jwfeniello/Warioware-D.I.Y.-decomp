@@ -2,32 +2,42 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HandleMenuSlotZoomButton ov002_021e3768_usa_typed
 #define SetControlVisibility target_0200ea20
+#define StartMenuZoom target_021eb2c8
 #define SetEntryAnimation target_02011960
 #define ActivateButtonAndPlaySound target_02037bd4
-#define AnimateMenuSlotTransition target_021e59cc
-#define ShowMenuEntryControl target_021e647c
-#define StartMenuZoom target_021eb2c8
+#define StartSlotWidgetSlide target_021e59cc
+#define ChangeView target_021e647c
 /* NAMES END */
 typedef unsigned int u32;
 typedef unsigned char u8;
+#include "wwdiy/shop.h"
 
 extern void SetControlVisibility();
 extern void SetEntryAnimation();
 extern void ActivateButtonAndPlaySound();
-extern void AnimateMenuSlotTransition();
-extern void ShowMenuEntryControl();
+extern void StartSlotWidgetSlide();
+extern void ChangeView();
 extern void StartMenuZoom();
 
-void  HandleMenuSlotZoomButton(void *a1, int a2)
-{
-  *((u8 *)a1 + 187474) |= 4u;
-  *((u8 *)a1 + 187475) &= ~2u;
-  SetEntryAnimation((char *)a1 + 65796, 0, 0);
-  SetControlVisibility((char *)a1 + 19540, 0);
-  SetControlVisibility((char *)a1 + 25644, 0);
-  AnimateMenuSlotTransition(a1, 0);
-  ShowMenuEntryControl(a1, (*(u32 *)0x21a2be0u) + 5, 0);
-  StartMenuZoom(a1, 0x2000, 4096, 3);
-  ActivateButtonAndPlaySound((int)a1, (void *)a2, 0, 1, 0);
-}
+/* gShopOption (data_021a2be0) read through its absolute address: this
+ * build has no relocation for it, so it cannot be an extern. */
+#define SHOP_OPTION (*(u32 *)0x21a2be0u)
 
+/* Step 113, the press callback of actionButtons[1] in booth 3 (button set
+ * 3): sets flags bit 2, clears flags2 bit 1 (panel page), resets
+ * panelSprites[1], hides the category and option lists, starts the slot
+ * transition, shows the controls of view 5 + gShopOption, zooms the main
+ * screen in from 1.0 to 2.0 (StartMenuZoom(target 2.0, current 1.0),
+ * mode 3: on the option) and presses `button`. */
+void  HandleMenuSlotZoomButton(ShopScene *scene, int button)
+{
+  scene->flags |= SHOP_FLAG_04;
+  scene->flags2 &= ~SHOP_FLAG2_PANEL_PAGE;
+  SetEntryAnimation(&scene->panelSprites[1], 0, 0);
+  SetControlVisibility(&scene->categoryList, 0);
+  SetControlVisibility(&scene->optionList, 0);
+  StartSlotWidgetSlide(scene, 0);
+  ChangeView(scene, SHOP_OPTION + 5, 0);
+  StartMenuZoom(scene, SHOP_ZOOM_2X, SHOP_ZOOM_1X, 3);
+  ActivateButtonAndPlaySound((int)scene, (void *)button, 0, 1, 0);
+}

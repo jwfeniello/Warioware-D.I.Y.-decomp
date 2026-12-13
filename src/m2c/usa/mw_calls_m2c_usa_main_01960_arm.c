@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ClampInt_02046814 main_02046814_usa_m2c
-#define SetMenuControlsVisibility main_020463c0_usa_m2c
+#define StartMaskTransition main_020463c0_usa_m2c
 #define _s32_div_f target_020b3f68
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
@@ -25,7 +25,7 @@ void ClampInt_02046814(s32 *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-void SetMenuControlsVisibility(void *arg0, s8 arg1, s16 arg2, s16 arg3) {
+void StartMaskTransition(void *arg0, s8 arg1, s16 arg2, s16 arg3) {
     s32 temp_r0;
     s32 var_r5;
 

@@ -1,21 +1,24 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ValidateTextRowsNotBlank main_0203cc40_usa_Function
+#define IsKeyboardTextFull main_0203cc40_usa_Function
 #define IsBlankChar target_0203ce5c
 /* NAMES END */
+#include "wwdiy/menu_ui.h"
 typedef unsigned char u8;
 typedef int s32;
 
-extern "C" s32 IsBlankChar(u8 *obj, u8 *entry);
+extern "C" s32 IsBlankChar(Keyboard *keyboard, u8 *cell);
 
-extern "C" s32 ValidateTextRowsNotBlank(u8 *obj)
+/* Returns 1 if every cell up to `length` holds a non-blank character, 0
+ * otherwise (OK's condition in KEYBOARD_LAYOUT_NUMBERS). */
+extern "C" s32 IsKeyboardTextFull(Keyboard *keyboard)
 {
     s32 i;
-    for (i = 0; i < *(s32 *)(obj + 0xb4d8); i++) {
-        if (IsBlankChar(obj, obj + 0xb4e0 + i * 3) != 0) {
+    for (i = 0; i < keyboard->length; i++) {
+        if (IsBlankChar(keyboard, keyboard->text[i]) != 0) {
             return 0;
         }
-        for (s32 j = 0; j < 3; j++) {
-            if (obj[0xb4e0 + i * 3 + j] != 0) {
+        for (s32 j = 0; j < KEYBOARD_CELL_BYTES; j++) {
+            if (keyboard->text[i][j] != 0) {
                 break;
             }
             if (j == 2) {

@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawObjectSizeChange_021eda54 ov017_021eda54_usa_DrawObjectSizeChange
 #define DrawNumber target_02037970
+#define gSaveWriteRecord target_021cb850
 #define gGraphicsEditObject target_021a2bcc
 #define gMainBg1 target_021a0ae4
 #define GetFreeObjectTileCount target_0203135c
@@ -11,7 +12,7 @@ typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
 
 extern "C" {
-extern u8 *target_021cb850; /* the microgame being edited */
+extern u8 *gSaveWriteRecord; /* the microgame being edited */
 extern int gGraphicsEditObject; /* object being edited */
 extern u8 gMainBg1[]; /* the BG layer the panel is drawn on */
 int GetFreeObjectTileCount(u8 *), GetObjectFrameTileCount(u8 *, int);
@@ -25,7 +26,7 @@ void CopyTilemap(u8 *, int, int, GraphicsImageC *),
  * subtract is set, free + frame otherwise), each with 15 as the last
  * argument of DrawNumber. */
 extern "C" void DrawObjectSizeChange_021eda54(GraphicsEditor *editor, int subtract) {
-  u8 **const game = &target_021cb850;
+  u8 **const game = &gSaveWriteRecord;
   int total = GetFreeObjectTileCount((*game));
   int part = GetObjectFrameTileCount((*game), gGraphicsEditObject);
   int result = subtract ? total - part : total + part;

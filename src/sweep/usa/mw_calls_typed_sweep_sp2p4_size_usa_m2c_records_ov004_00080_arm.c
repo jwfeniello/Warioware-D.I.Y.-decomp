@@ -1,69 +1,58 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define HandleMenuRecordPrevPage ov004_021e846c_usa_m2c_records_sweep_sp2p4_byte_s
+#define ShowPreviousHintPage ov004_021e846c_usa_m2c_records_sweep_sp2p4_byte_s
 #define SetControlVisibility target_0200ea20
 #define ActivateButtonAndPlaySound target_02037bd4
+#define FadeToNextExplanationPicture target_021e6990
+#define PreviousExplanationPage target_021ea278
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
-#define DrawMenuRecordPage target_021e5d04
-#define StartFadeAndSetCursor_021e6990 target_021e6990
-#define DecrementCounter_021ea278 target_021ea278
+#define DrawHintPage target_021e5d04
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
+#include "wwdiy/company.h"
 
-struct Data_SetControlVisibility_arg0 {
-    u8 padding_0[32];
-    u8 field_20;
-    u8 field_21;
-};
-struct Data_MoveWidgetToAbsolutePositionAlt_arg0 {
-    u8 padding_0[20];
-    u16 field_14;
-    u16 field_16;
-};
-struct Data_func_ov004_021e5d04_arg0 {
-    u8 padding_0[11121];
-    u8 field_2b71;
-};
-struct Data_func_ov004_021e846c_arg0 {
-    u8 padding_0[11121];
-    u8 field_2b71;
-};
-struct Data_func_ov004_021ea278_arg0 {
-    u8 padding_0[11121];
-    u8 field_2b71;
-};
-extern s16 target_021a2b76;
-void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
-void MoveWidgetToAbsolutePositionAlt(struct Data_MoveWidgetToAbsolutePositionAlt_arg0 *, s16, s32, u16, u8);
+extern s16 gCompanyEntry;
+void SetControlVisibility(void *, s32);
+void MoveWidgetToAbsolutePositionAlt(void *, s16, s32, u16, u8);
 void ActivateButtonAndPlaySound(void *, void *, u8, s32, s32);
-void DrawMenuRecordPage(struct Data_func_ov004_021e5d04_arg0 *, s16, u32);
-void StartFadeAndSetCursor_021e6990(void *);
-void DecrementCounter_021ea278(struct Data_func_ov004_021ea278_arg0 *);
+void DrawHintPage(CompanyScene *, s16, u32);
+void FadeToNextExplanationPicture(void *);
+void PreviousExplanationPage(CompanyScene *);
 
-void HandleMenuRecordPrevPage(struct Data_func_ov004_021e846c_arg0 *arg0, void *arg1) {
-    s32 outgoing_0;
-    s16 temp_r4;
-    u8 temp_r5;
+/* The hint pages are side by side, HINT_PAGE_WIDTH pixels apart;
+ * widgets[2] holds the scroll position. */
+#define HINT_PAGE_WIDTH 0x100
+#define HINT_SCROLL_FRAMES 0x14
 
-    temp_r5 = arg0->field_2b71;
-    temp_r4 = target_021a2b76;
-    if (temp_r5 != 0) {
-        outgoing_0 = 0;
-        ActivateButtonAndPlaySound(arg0, arg1, 0U, 1, outgoing_0);
-        outgoing_0 = 0;
-        ActivateButtonAndPlaySound(arg0, &arg0->padding_0[0xFD0] + 0x22000, 0U, 1, outgoing_0);
-        SetControlVisibility(((void *)arg0) + 0x23140, 0);
-        SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_0[0x2B0] + 0x23000), 0);
-        SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_0[0x420] + 0x23000), 0);
-        outgoing_0 = 4;
-        MoveWidgetToAbsolutePositionAlt((struct Data_MoveWidgetToAbsolutePositionAlt_arg0 *) (&arg0->padding_0[0x4C] + 0x23C00), (s16) (0 - ((temp_r5 - 1) << 8)), 0, 0x14U, (u8) outgoing_0);
-        DecrementCounter_021ea278((struct Data_func_ov004_021ea278_arg0 *) arg0);
-        DrawMenuRecordPage((struct Data_func_ov004_021e5d04_arg0 *) arg0, temp_r4, (u32) arg0->field_2b71);
-        StartFadeAndSetCursor_021e6990(arg0);
+/* "Previous page" button of the hint room: unless on the first page,
+ * animates the button and hintSprites[0], hides hintSprites[1]-[3],
+ * scrolls widgets[2] to the previous page over 20 frames, steps hintPage
+ * back (PreviousExplanationPage), redraws the page for the technique
+ * gCompanyEntry and calls FadeToNextExplanationPicture. */
+void ShowPreviousHintPage(CompanyScene *scene, MenuSprite *pressed) {
+    /* The last arguments go through a local, as in the matched code. */
+    s32 last;
+    s16 technique;
+    u8 page;
+
+    page = scene->hintPage;
+    technique = gCompanyEntry;
+    if (page != 0) {
+        last = 0;
+        ActivateButtonAndPlaySound(scene, pressed, 0U, 1, last);
+        last = 0;
+        ActivateButtonAndPlaySound(scene, &scene->hintSprites[0], 0U, 1, last);
+        SetControlVisibility(&scene->hintSprites[1], 0);
+        SetControlVisibility(&scene->hintSprites[2], 0);
+        SetControlVisibility(&scene->hintSprites[3], 0);
+        last = 4;
+        MoveWidgetToAbsolutePositionAlt(&scene->widgets[2], (s16) (0 - ((page - 1) << 8)), 0, HINT_SCROLL_FRAMES, (u8) last);
+        PreviousExplanationPage(scene);
+        DrawHintPage(scene, technique, (u32) scene->hintPage);
+        FadeToNextExplanationPicture(scene);
     }
 }
-

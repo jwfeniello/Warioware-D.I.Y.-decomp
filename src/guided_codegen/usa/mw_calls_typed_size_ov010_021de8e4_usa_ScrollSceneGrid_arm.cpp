@@ -1,13 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ScrollSceneGrid ov010_021de8e4_usa_ScrollSceneGrid
+#define UpdateDiyData ov010_021de8e4_usa_ScrollSceneGrid
 #define SetControlVisibility target_0200ea20
-#define gScreens target_020c94f4
 #define StartInterpolationReversed target_0200c558
+#define gScreens target_020c94f4
 /* NAMES END */
+#include "wwdiy/diy_data.h"
 typedef unsigned char u8;
-struct W {
-  u8 bytes[368];
-};
+/* The scene's control (base.control); its virtual slot 3 updates it with
+ * the frame time. */
 struct View {
   virtual void f0();
   virtual void f1();
@@ -15,36 +15,40 @@ struct View {
   virtual void update(int);
 };
 extern "C" {
-extern u8 gScreens[];
 void SetControlVisibility(void *, int);
 int StartInterpolationReversed(int, int, int, int, int);
 }
 
-extern "C" void ScrollSceneGrid(u8 *s) {
-  if ((*(int *)(s + 0x27324))) {
-    --(*(int *)(s + 0x27324));
-    (*(int *)(s + 0x27318)) =
-        StartInterpolationReversed(16 - (*(int *)(s + 0x27324)), 0, 16,
-                        (*(int *)(s + 0x2731c)), (*(int *)(s + 0x27320)));
-    *(int *)(gScreens + 0xb4) = -(*(int *)(s + 0x27318));
-    *(short *)(s + 0x6558) = (*(int *)(s + 0x27318));
-    for (int i = 0; i < 120; ++i) {
-      int off = i * 368;
-      short x = *(short *)(s + off + 0x662c);
-      if (x < -32 || x > 288) {
-        SetControlVisibility((u8 *)((W *)(s + 0x661c)) + off, 0);
-        SetControlVisibility(&((W *)(s + 0x661c))[i + 121], 0);
-        SetControlVisibility(&((W *)(s + 0x661c))[i + 241], 0);
+/* The screen's per-frame update (Thunk_ScrollSceneGrid): while a page
+ * slides, moves the medals' background (main BG0) and the medal list one
+ * frame, shows only the medal sprites on or near the screen (a "new" mark only
+ * for a new medal) and hides buttons[1] until the slide ends; then updates
+ * the scene's control with the frame time. */
+extern "C" void UpdateDiyData(DiyData *data) {
+  if (data->scrollFrames) {
+    --data->scrollFrames;
+    data->scrollX =
+        StartInterpolationReversed(DIY_DATA_PAGE_FRAMES - data->scrollFrames, 0, DIY_DATA_PAGE_FRAMES,
+                        data->scrollFrom, data->scrollTo);
+    gScreens[SCREEN_MAIN].bgScroll[0][0] = -data->scrollX;
+    data->gridList.x = data->scrollX;
+    for (int i = 0; i < DIY_DATA_MEDALS; ++i) {
+      short x = data->gridSprites[i].screenX;
+      if (x < DIY_DATA_VISIBLE_LEFT || x > DIY_DATA_VISIBLE_RIGHT) {
+        SetControlVisibility(&data->gridSprites[DIY_DATA_GRID_FRAME + i], 0);
+        SetControlVisibility(&data->gridSprites[DIY_DATA_GRID_PICTURE + i], 0);
+        SetControlVisibility(&data->gridSprites[DIY_DATA_GRID_NEW + i], 0);
       } else {
-        SetControlVisibility((u8 *)((W *)(s + 0x661c)) + off, 1);
-        SetControlVisibility(&((W *)(s + 0x661c))[i + 121], 1);
-        if (s[0x27328 + i])
-          SetControlVisibility(&((W *)(s + 0x661c))[i + 241], 1);
+        SetControlVisibility(&data->gridSprites[DIY_DATA_GRID_FRAME + i], 1);
+        SetControlVisibility(&data->gridSprites[DIY_DATA_GRID_PICTURE + i], 1);
+        if (data->medalNew[i])
+          SetControlVisibility(&data->gridSprites[DIY_DATA_GRID_NEW + i], 1);
       }
     }
-    SetControlVisibility(s + 0x2734, 0);
-    if (!(*(int *)(s + 0x27324)))
-      SetControlVisibility(s + 0x2734, 1);
+    SetControlVisibility(&data->buttons[1], 0);
+    if (!data->scrollFrames)
+      SetControlVisibility(&data->buttons[1], 1);
   }
-  ((View *)(s + 56))->update(*(int *)(s + (*(int **)s)[-3] + 28));
+  /* The frame time from the virtual base (vtable[-3] holds its offset). */
+  ((View *)&data->base.control)->update(*(int *)((u8 *)data + (*(int **)data)[-3] + DIY_DATA_VIRTUAL_BASE_TIME));
 }

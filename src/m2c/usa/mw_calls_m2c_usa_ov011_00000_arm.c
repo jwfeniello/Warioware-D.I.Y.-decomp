@@ -1,19 +1,24 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define TailCallLocalFunc_021df8c0 ov011_021df8c0_usa_m2c
+#define ReloadStaffRoll ov011_021df8c0_usa_m2c
 #define CallFreeSceneResources_021e0324 ov011_021df8b4_usa_m2c
-#define FreeSceneResources_021e0324 target_021e0324
+#define FreeStaffRollResources target_021e0324
+#define SetupStaffRoll target_021df8cc
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/staff_roll.h"
 
- target_021df8cc();
- FreeSceneResources_021e0324();
+/* func_ov011_021df8cc (not matched yet) sets the staff roll up: frees
+ * and loads its files and message bank, lays out the sprites, starts the
+ * first section and the music. */
+void SetupStaffRoll(StaffRoll *scene);
+void FreeStaffRollResources(StaffRoll *scene);
 
-void TailCallLocalFunc_021df8c0(void) {
-    target_021df8cc();
+/* Slot 13 of the staff roll's vtable: sets the scene up again. */
+void ReloadStaffRoll(StaffRoll *scene) {
+    SetupStaffRoll(scene);
 }
 
-void CallFreeSceneResources_021e0324(void) {
-    FreeSceneResources_021e0324();
+/* Slot 12 of the staff roll's vtable: FreeStaffRollResources. */
+void CallFreeSceneResources_021e0324(StaffRoll *scene) {
+    FreeStaffRollResources(scene);
 }
-

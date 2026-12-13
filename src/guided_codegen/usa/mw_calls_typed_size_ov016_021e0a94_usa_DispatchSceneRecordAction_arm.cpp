@@ -1,61 +1,52 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DispatchSceneRecordAction ov016_021e0a94_usa_DispatchSceneRecordAction
+#define PressShipBack ov016_021e0a94_usa_DispatchSceneRecordAction
 #define ActivateButtonAndPlaySound target_02037bd4
 #define SetAnimationActive target_0200ee2c
 #define RestartControlAnimation target_0200f274
-#define StartWidgetFadeInAnimation target_02042710
+#define SlideCaseOut target_02042710
 #define ShowControlWithParams target_02012198
 /* NAMES END */
-#include "src/guided_codegen/usa/member_callback.h"
+#include "wwdiy/ship_screen.h"
 typedef unsigned char u8;
 extern "C" {
-extern MemberCallbackRecord target_021e53f0[];
-void ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int), SetAnimationActive(u8 *, int),
-    RestartControlAnimation(u8 *, int), StartWidgetFadeInAnimation(u8 *),
-    ShowControlWithParams(u8 *, int, int, int, int);
+extern SceneCallback gShipCallbacks[];
+void ActivateButtonAndPlaySound(ShipScreen *, ShipSprite *, int, int, int), SetAnimationActive(void *, int),
+    RestartControlAnimation(SceneList *, int), SlideCaseOut(ShipCase *),
+    ShowControlWithParams(SceneFade *, int, int, int, int);
 }
 
-extern "C" void DispatchSceneRecordAction(u8 *s,
-                                                             u8 *widget) {
-  s[88] |= 128;
-  switch (*(int *)(s + 0xc6c0)) {
-  case 2:
-    ActivateButtonAndPlaySound(s, widget, 0, 1, 0);
-    *(int *)(s + 0xc6c4) = 1;
-    SetAnimationActive(s + 0xc84, 0);
-    RestartControlAnimation(s + 56, 8);
-    {
-      MemberCallbackRecord action = target_021e53f0[16];
-      action.encodedThisAdjustment -= 112;
-      *(MemberCallbackRecord *)(s + 0xec) = action;
-    }
+/* The back button and the keyboard's cancel (SHIP_CB_KEYBOARD_CANCEL):
+ * locks the screen and goes to the previous page. From the logo and lock
+ * pages: shows the button pressed, disables SceneBase.widgets[0] and runs
+ * the control for 8 frames, whose `done` opens the page. From the
+ * description page: hides the package case (SlideCaseOut;
+ * SHIP_CB_ZOOM_OUT zooms back when it ends) and fades out and in to the
+ * lock page. */
+extern "C" void PressShipBack(ShipScreen *ship,
+                                          ShipSprite *button) {
+  ship->base.control.flags |= SCENE_CONTROL_LOCKED;
+  switch (ship->page) {
+  case SHIP_PAGE_LOGO:
+    ActivateButtonAndPlaySound(ship, button, 0, 1, 0);
+    ship->nextPage = SHIP_PAGE_PACKAGE;
+    SetAnimationActive(&ship->base.widgets[0], 0);
+    RestartControlAnimation(&ship->base.control, 8);
+    SHIP_SET_CALLBACK(ship->base.control.done, SHIP_CB_BACK_TO_PACKAGE);
     break;
-  case 3:
-    ActivateButtonAndPlaySound(s, widget, 0, 1, 0);
-    *(int *)(s + 0xc6c4) = 2;
-    SetAnimationActive(s + 0xc84, 0);
-    RestartControlAnimation(s + 56, 8);
-    {
-      MemberCallbackRecord action = target_021e53f0[14];
-      action.encodedThisAdjustment -= 112;
-      *(MemberCallbackRecord *)(s + 0xec) = action;
-    }
+  case SHIP_PAGE_LOCK:
+    ActivateButtonAndPlaySound(ship, button, 0, 1, 0);
+    ship->nextPage = SHIP_PAGE_LOGO;
+    SetAnimationActive(&ship->base.widgets[0], 0);
+    RestartControlAnimation(&ship->base.control, 8);
+    SHIP_SET_CALLBACK(ship->base.control.done, SHIP_CB_BACK_TO_LOGO);
     break;
-  case 4:
-    *(int *)(s + 0xc6c4) = 3;
-    StartWidgetFadeInAnimation(s + 0x94d8);
-    {
-      MemberCallbackRecord action = target_021e53f0[61];
-      action.encodedThisAdjustment -= 112;
-      *(MemberCallbackRecord *)(s + 0x978c) = action;
-    }
-    *(int *)(s + 0xc39c) = 16;
-    ShowControlWithParams(s + 0xc2d4, 2, 16, 8, 1);
-    {
-      MemberCallbackRecord action = target_021e53f0[9];
-      action.encodedThisAdjustment -= 112;
-      *(MemberCallbackRecord *)(s + 0xc388) = action;
-    }
+  case SHIP_PAGE_DESCRIPTION:
+    ship->nextPage = SHIP_PAGE_LOCK;
+    SlideCaseOut(&ship->packageCase);
+    SHIP_SET_CALLBACK(ship->packageCase.done, SHIP_CB_ZOOM_OUT);
+    ship->fade.engines = 16;
+    ShowControlWithParams(&ship->fade, SCENE_FADE_OUT, SHIP_FADE_FRAMES, 8, 1);
+    SHIP_SET_CALLBACK(ship->fade.done, SHIP_CB_OPEN_PAGE_BACK);
     break;
   }
 }

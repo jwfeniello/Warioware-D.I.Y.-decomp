@@ -2,7 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestructOverlay26SceneDeleting ov026_021e8508_usa_deleting
 #define DestructWidget_02012898 target_02012898
-#define DestructImageBufferC target_02008c44
+#define DestructTilemap target_02008c44
 #define DestroyArray target_020b6020
 #define FreeHeapLocked target_0200274c
 #define DestroySoundHandle target_02005b70
@@ -25,7 +25,7 @@ extern u8 target_021ed77c[];
 extern u8 target_021ed7dc[];
 extern u8 target_021ed8dc[];
 extern void * DestructImageBuffer();
-extern void * DestructImageBufferC();
+extern void * DestructTilemap();
 extern void FreeHeapLocked();
 extern void DestroyArray();
 
@@ -63,13 +63,13 @@ int DestructOverlay26SceneDeleting(int arg0)
   DestroyArray(arg0 + 0x42a34,4,0x170,DestructWidget_02012898);
   DestroyArray(arg0 + 0x425e4,3,0x170,DestructWidget_02012898);
   DestroySoundHandle(arg0 + 0x425dc);
-  DestructImageBufferC((undefined *)(arg0 + 0x425c8));
-  DestructImageBufferC((undefined *)(arg0 + 0x425b4));
-  DestructImageBufferC((undefined *)(arg0 + 0x425a0));
-  DestructImageBufferC((undefined *)(arg0 + 0x4258c));
-  DestroyArray(arg0 + 0x42474,0xe,0x14,DestructImageBufferC);
-  DestroyArray(arg0 + 0x423c0,9,0x14,DestructImageBufferC);
-  DestroyArray(arg0 + 0x42334,7,0x14,DestructImageBufferC);
+  DestructTilemap((undefined *)(arg0 + 0x425c8));
+  DestructTilemap((undefined *)(arg0 + 0x425b4));
+  DestructTilemap((undefined *)(arg0 + 0x425a0));
+  DestructTilemap((undefined *)(arg0 + 0x4258c));
+  DestroyArray(arg0 + 0x42474,0xe,0x14,DestructTilemap);
+  DestroyArray(arg0 + 0x423c0,9,0x14,DestructTilemap);
+  DestroyArray(arg0 + 0x42334,7,0x14,DestructTilemap);
   DestructImageBuffer((undefined *)(arg0 + 0x4230c));
   DestructMicrogameRuntimeSceneBase(arg0,((u32)target_021ed360));
   OperatorDelete_02002878(arg0);

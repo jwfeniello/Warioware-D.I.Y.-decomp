@@ -1,348 +1,392 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateRecordListScene ov011_021deca4_usa_Function
+#define UpdateStaffRoll ov011_021deca4_usa_Function
 #define SetControlVisibility target_0200ea20
 #define SetAnimationIfChanged target_0200aa6c
 #define SetSpriteAnimationIndex target_0200aa2c
-#define SetSceneControlsVisibility_ov011 target_021e26e8
-#define DisplayTwoLineSceneMessage target_021e14fc
 #define GetTouchPosition target_020059b4
-#define UpdateSlidingPanelControls target_021e2aa8
+#define LowerHangingFigure target_021e26e8
+#define DisplayTwoLineSceneMessage target_021e14fc
+#define RaiseHangingFigure target_021e2aa8
 #define gTouchInput target_020c97d8
-#define SpawnSceneMotionSprite target_021e19d8
+#define SpawnStaffPenTrail target_021e19d8
+#define SetupStaffSection target_021e06b8
 #define LoadScreenTilemap target_02009380
-#define gMainBg1 target_021a0ae4
 #define AdvanceSequenceCounter target_02001c50
 #define PlaySoundEffect target_02005ba4
 #define PlaySoundEffectAlt target_02005bb0
 #define SndPlayerSetTrackPan target_0208c3d0
 #define NNS_SndPlayerSetTrackPitch target_0208c3b0
 #define UpdateFallingSceneParticles target_021e24f4
-#define UpdateSlidingScenePanels target_021e2804
-#define UpdateScrollingBackground target_021e2b54
-#define ResetSceneMotionSlots target_021e14b8
-#define HandleRecordListTouchMotion target_021e0b74
+#define UpdateHangingFigure target_021e2804
+#define UpdateStaffBoard target_021e2b54
+#define SendStaffTargetsAway target_021e14b8
+#define UpdateStaffTarget target_021e0b74
 #define StartInterpolationReversed target_0200c558
 #define LinearInterpolate target_0200c4b8
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadPaletteFile_02007a6c target_02007a6c
 #define ResetMenuSoundState target_02005f8c
 #define ShowControlWithParams target_02012198
-#define UpdateSceneParticles target_021e22f8
-#define UpdateSceneMotionEvents target_021e18fc
-#define gPalettes target_021a0a6c
+#define UpdateStaffBurstParticles target_021e22f8
+#define UpdateStaffExplosions target_021e18fc
 #define gSaveManagerHigh target_021cad24
+#define gMainBg1 target_021a0ae4
 #define gScreens target_020c94f4
+#define gPalettes target_021a0a6c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
+#include "wwdiy/staff_roll.h"
 typedef unsigned short u16;
-typedef short s16;
 typedef unsigned char u8;
 
+/* The touch state GetTouchPosition returns. */
+struct TouchPosition {
+    u16 x;
+    u16 y;
+    u16 touching;                  /* nonzero while the screen is touched */
+};
+
 extern "C" {
-void AdvanceSequenceCounter(u8 *, s32);
-u8 *GetTouchPosition(u8 *);
-void SpawnSceneMotionSprite(u8 *, s32, s32);
-void PlaySoundEffect(u8 *, s32);
-void PlaySoundEffectAlt(u8 *, s32);
-void SndPlayerSetTrackPan(u8 *, s32, s32);
-void NNS_SndPlayerSetTrackPitch(u8 *, s32, s32);
-void UpdateFallingSceneParticles(u8 *);
-void UpdateSlidingScenePanels(u8 *);
-void UpdateScrollingBackground(u8 *);
-void SetSceneControlsVisibility_ov011(u8 *);
-void SetControlVisibility(u8 *, s32);
-void SetAnimationIfChanged(u8 *, s32);
-void SetSpriteAnimationIndex(u8 *, s32);
-void DisplayTwoLineSceneMessage(u8 *, s32);
-void UpdateSlidingPanelControls(u8 *);
-void target_021e06b8(u8 *, s32);
-void ResetSceneMotionSlots(u8 *);
-void HandleRecordListTouchMotion(u8 *, s32);
-void LoadScreenTilemap(u8 *, u8 *, s32, s32);
-s32 StartInterpolationReversed(s32, s32, s32, s32, s32);
-s32 LinearInterpolate(s32, s32, s32, s32, s32);
-s32 GetSpriteShapeSizeIndex(s32);
-void LoadPaletteFile_02007a6c(u8 *, u8 *, s32, s32, s32);
-void ResetMenuSoundState(u8 *, s32);
-void ShowControlWithParams(u8 *, s32, s32, s32, s32);
-void UpdateSceneParticles(u8 *);
-void UpdateSceneMotionEvents(u8 *);
+void AdvanceSequenceCounter(StaffSequence *, int);
+TouchPosition *GetTouchPosition(u8 *);
+void SpawnStaffPenTrail(StaffRoll *, int, int);
+void PlaySoundEffect(u8 *, int);
+void PlaySoundEffectAlt(u8 *, int);
+void SndPlayerSetTrackPan(u8 *, int, int);
+void NNS_SndPlayerSetTrackPitch(u8 *, int, int);
+void UpdateFallingSceneParticles(StaffRoll *);
+void UpdateHangingFigure(StaffRoll *);
+void UpdateStaffBoard(StaffRoll *);
+void LowerHangingFigure(StaffRoll *);
+void SetControlVisibility(void *, int);
+void SetAnimationIfChanged(u8 *, int);
+void SetSpriteAnimationIndex(u8 *, int);
+void DisplayTwoLineSceneMessage(StaffRoll *, int);
+void RaiseHangingFigure(StaffRoll *);
+/* func_ov011_021e06b8 (not matched yet): sets section `section` up: draws
+ * its names into the name sprites, picks a formation and starts the
+ * targets. */
+void SetupStaffSection(StaffRoll *, int section);
+void SendStaffTargetsAway(StaffRoll *);
+void UpdateStaffTarget(StaffRoll *, int);
+void LoadScreenTilemap(BgLayer *, u8 *, int, int);
+int StartInterpolationReversed(int, int, int, int, int);
+int LinearInterpolate(int, int, int, int, int);
+int GetSpriteShapeSizeIndex(int);
+void LoadPaletteFile_02007a6c(PaletteBuffer *, u8 *, int, int, int);
+void ResetMenuSoundState(u8 *, int);
+void ShowControlWithParams(void *, int, int, int, int);
+void UpdateStaffBurstParticles(StaffRoll *);
+void UpdateStaffExplosions(StaffRoll *);
 
 extern u8 gTouchInput[];
-extern u8 target_021e47a0[];
-extern u8 gMainBg1[];
+extern u8 gSaveRecord2000[];
+extern u8 gSaveManagerHigh[];
+/* data_ov011_021e6344 "StaffCopyRights_IS.NSCR",
+ * 021e635c "StaffCopyRights_Nintendo.NSCR", 021e637c "StaffrollB.NCLR". */
 extern u8 target_021e6344[];
 extern u8 target_021e635c[];
 extern u8 target_021e637c[];
-extern u8 gPalettes[];
-extern u8 target_021a4d24[];
-extern u8 gSaveManagerHigh[];
-extern u8 gScreens[];
-extern u8 target_020ca010[];
-extern u8 target_021e5b20[];
+extern u8 target_020ca010[];   /* data_020ca010, the sound manager */
 }
 
-#define W(o) (*(s32 *)(t + (o)))
-#define H(o) (*(u16 *)(t + (o)))
-#define VB (*(s32 *)(t + (*(s32 **)t)[-3] + 0x1c))
+/* A control's virtual slot 3: its update, given the frame time. */
+struct UpdatableControl {
+    virtual void method_0();
+    virtual void method_1();
+    virtual void method_2();
+    virtual void Update(int frameTime);
+};
+#define UPDATE(control) ((UpdatableControl *)(control))->Update(STAFF_FRAME_TIME(scene))
+#define NEXT_STEP() AdvanceSequenceCounter(&scene->sequence, STAFF_FRAME_TIME(scene))
+#define TIME scene->sequence.time
+#define BOARD scene->stageSprites[STAFF_STAGE_BOARD]
+#define BOARD_LEFT scene->stageSprites[STAFF_STAGE_BOARD_LEFT]
+#define BOARD_RIGHT scene->stageSprites[STAFF_STAGE_BOARD_RIGHT]
+#define HANGER_ATTRIBUTES(n) scene->stageSprites[n].attributes
 
-struct Pos2 { s32 v[2]; };
-struct VObj { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(s32); };
-#define VCALL(o) ((VObj *)(t + (o)))->v3(VB)
-#define COMMIT() AdvanceSequenceCounter(t + 0x1494c, VB)
-#define TIME W(0x14958)
-#define SPEED W(0x150a8)
-#define TABLE(i) (*(s32 *)(target_021e47a0 + (i) * 0x4c))
+/* Eases the speed down by `step` to at least `min`. */
+#define Decay(scene, step, min) do { int s_ = scene->speed - (step); scene->speed = s_; if (s_ < (min)) scene->speed = (min); } while (0)
 
-#define Decay(t, step, min) do { s32 s_ = SPEED - (step); SPEED = s_; if (s_ < (min)) SPEED = (min); } while (0)
+/* The pen sound: pan by x, pitch by y (higher up, higher pitch). */
+#define PAN_MIN (-128)
+#define PAN_MAX 127
+#define PITCH_MIN (-0x8000)
+#define PITCH_MAX 0x7FFF
+/* Palettes of the sub BG palette 13 in StaffrollB.NCLR during the last
+ * line, by the ending sprite's y. */
+#define ENDING_PALETTE_SLOT 13
+#define ENDING_PALETTE_BYTES 0x20
 
-extern "C" void UpdateRecordListScene(u8 *t)
+/* The staff roll's update (slot 5 of its vtable). While paused it only
+ * updates the pause button, the pause menu and the fade. Otherwise:
+ * the touch pen leaves a trail (with a sprite between this and the last
+ * frame's point) and plays the pen sound, panned and pitched by the
+ * touch; the falling sprites, the hanging figure and the board run; then
+ * the sequence step (enum StaffRollStep):
+ *   0 waits for the intro, lowers the hanging figure;
+ *   1 opens the board; 2 shows the section's role on it;
+ *   3 lifts the figure and sets the section up;
+ *   4 runs the targets (the speed rises while all names are freed), ends
+ *     them after STAFF_TOUCH_TIME, and after STAFF_SECTION_TIME goes to
+ *     the next section: to step 1, or straight on to 4 for a section
+ *     without a role; after the last one to 5 (a name that escaped
+ *     clears the perfect flag);
+ *   5 the board again with "Thanks for watching" or, for a perfect run,
+ *     "Perfect! Congratulations!" (and the save unlock);
+ *   6 scrolls sub BG3 up; 7 "Keep on playing!" while the ending sprite
+ *     moves and the sub BG palette changes;
+ *   8 fades the music and the screens out, then STAFF_STEP_EXIT leaves.
+ * Then the particles and explosions run and the scene's control updates. */
+extern "C" void UpdateStaffRoll(StaffRoll *scene)
 {
-    if (t[0x14948] != 0) {
-        VCALL(0x1418c);
-        VCALL(0x255c);
-        VCALL(0x146b4);
+    if (scene->paused != 0) {
+        UPDATE(&scene->pauseList);
+        UPDATE(&scene->pauseButtonList);
+        UPDATE(&scene->fade);
     } else {
 
-    COMMIT();
-    W(0x14968) = 0;
-    s32 down = *(u16 *)(GetTouchPosition(gTouchInput) + 4) != 0;
+    NEXT_STEP();
+    scene->unknown14968 = 0;
+    int down = GetTouchPosition(gTouchInput)->touching != 0;
     if (down) {
-        u16 x = *(u16 *)(GetTouchPosition(gTouchInput) + 0);
-        u16 y = *(u16 *)(GetTouchPosition(gTouchInput) + 2);
-        SpawnSceneMotionSprite(t, (s16)x, (s16)y);
-        if (W(0x14bf8) != -1) {
-            s32 sx = (s32)(x + W(0x14bf8)) / 2;
-            s32 sy = (s32)(y + W(0x14bfc)) / 2;
-            SpawnSceneMotionSprite(t, (s16)sx, (s16)sy);
+        u16 x = GetTouchPosition(gTouchInput)->x;
+        u16 y = GetTouchPosition(gTouchInput)->y;
+        SpawnStaffPenTrail(scene, (short)x, (short)y);
+        if (scene->touchX != -1) {
+            int midX = (int)(x + scene->touchX) / 2;
+            int midY = (int)(y + scene->touchY) / 2;
+            SpawnStaffPenTrail(scene, (short)midX, (short)midY);
         } else {
-            PlaySoundEffect(t + 0x150c8, 0x13d);
+            PlaySoundEffect(scene->sounds[STAFF_SOUND_PEN_HANDLE], STAFF_SOUND_PEN);
         }
-        s32 px = (s32)x - 0x80;
-        if (px < -0x80)
-            px = -0x80;
-        if (px > 0x7f)
-            px = 0x7f;
-        SndPlayerSetTrackPan(t + 0x150c8, 0xffff, px);
-        s32 py = -(s32)(y - 0x60) * 8;
-        if (py < -0x8000)
-            py = -0x8000;
-        if (py > 0x7fff)
-            py = 0x7fff;
-        NNS_SndPlayerSetTrackPitch(t + 0x150c8, 0xffff, py);
-        W(0x14bf8) = x;
-        W(0x14bfc) = y;
+        int pan = (int)x - STAFF_PAN_CENTER;
+        if (pan < PAN_MIN)
+            pan = PAN_MIN;
+        if (pan > PAN_MAX)
+            pan = PAN_MAX;
+        SndPlayerSetTrackPan(scene->sounds[STAFF_SOUND_PEN_HANDLE], STAFF_SOUND_FULL_TRACKS, pan);
+        int pitch = -(int)(y - STAFF_PITCH_CENTER_Y) * 8;
+        if (pitch < PITCH_MIN)
+            pitch = PITCH_MIN;
+        if (pitch > PITCH_MAX)
+            pitch = PITCH_MAX;
+        NNS_SndPlayerSetTrackPitch(scene->sounds[STAFF_SOUND_PEN_HANDLE], STAFF_SOUND_FULL_TRACKS, pitch);
+        scene->touchX = x;
+        scene->touchY = y;
     } else {
-        if (W(0x14bf8) != -1)
-            PlaySoundEffectAlt(t + 0x150c8, 0x10);
-        W(0x14bf8) = -1;
-        W(0x14bfc) = -1;
+        if (scene->touchX != -1)
+            PlaySoundEffectAlt(scene->sounds[STAFF_SOUND_PEN_HANDLE], STAFF_SOUND_STOP);
+        scene->touchX = -1;
+        scene->touchY = -1;
     }
 
-    UpdateFallingSceneParticles(t);
-    UpdateSlidingScenePanels(t);
-    UpdateScrollingBackground(t);
+    UpdateFallingSceneParticles(scene);
+    UpdateHangingFigure(scene);
+    UpdateStaffBoard(scene);
 
-    switch (W(0x1494c)) {
-    case 0:
-        if (TIME >= 0x1e0000) {
-            SetSceneControlsVisibility_ov011(t);
-            W(0x14950) = 1;
-            COMMIT();
+    switch (scene->sequence.step) {
+    case STAFF_ROLL_INTRO:
+        if (TIME >= STAFF_INTRO_TIME) {
+            LowerHangingFigure(scene);
+            scene->sequence.next = STAFF_ROLL_OPEN_BOARD;
+            NEXT_STEP();
         }
         break;
-    case 1:
-        Decay(t, 0x200, 0x1000);
-        if (TIME >= 0x14000) {
-            SetControlVisibility(t + 0x12564, 1);
-            SetAnimationIfChanged(t + 0x1262c, 0x12);
-            SetControlVisibility(t + 0x126d4, 1);
-            SetSpriteAnimationIndex(t + 0x1279c, 0x14);
-            SetControlVisibility(t + 0x12844, 1);
-            SetSpriteAnimationIndex(t + 0x1290c, 0x14);
-            W(0x14950) = 2;
-            COMMIT();
+    case STAFF_ROLL_OPEN_BOARD:
+        Decay(scene, STAFF_SPEED_EASE, STAFF_SPEED_NORMAL);
+        if (TIME >= STAFF_BOARD_TIME) {
+            SetControlVisibility(&BOARD, 1);
+            SetAnimationIfChanged(BOARD.image, STAFF_ANIM_BOARD_OPEN);
+            SetControlVisibility(&BOARD_LEFT, 1);
+            SetSpriteAnimationIndex(BOARD_LEFT.image, STAFF_ANIM_BOARD_SIDE);
+            SetControlVisibility(&BOARD_RIGHT, 1);
+            SetSpriteAnimationIndex(BOARD_RIGHT.image, STAFF_ANIM_BOARD_SIDE);
+            scene->sequence.next = STAFF_ROLL_SHOW_ROLE;
+            NEXT_STEP();
         }
         break;
-    case 2:
-        Decay(t, 0x200, 0x1000);
-        if (TIME >= 0x46000) {
-            DisplayTwoLineSceneMessage(t, TABLE(W(0x14964)) + 0x3a0003);
-            SetSpriteAnimationIndex(t + 0x1262c, 0x13);
-            SetControlVisibility(t + 0x126d4, 0);
-            SetControlVisibility(t + 0x12844, 0);
-            W(0x14950) = 3;
-            COMMIT();
+    case STAFF_ROLL_SHOW_ROLE:
+        Decay(scene, STAFF_SPEED_EASE, STAFF_SPEED_NORMAL);
+        if (TIME >= STAFF_ROLE_TIME) {
+            DisplayTwoLineSceneMessage(scene, gStaffSections[scene->section].role + STAFF_MSG_ROLES);
+            SetSpriteAnimationIndex(BOARD.image, STAFF_ANIM_BOARD);
+            SetControlVisibility(&BOARD_LEFT, 0);
+            SetControlVisibility(&BOARD_RIGHT, 0);
+            scene->sequence.next = STAFF_ROLL_START_SECTION;
+            NEXT_STEP();
         }
         break;
-    case 3:
-        Decay(t, 0x200, 0x1000);
-        if (TIME >= 0x1e000) {
-            UpdateSlidingPanelControls(t);
-            target_021e06b8(t, W(0x14964));
-            W(0x14950) = 4;
-            COMMIT();
+    case STAFF_ROLL_START_SECTION:
+        Decay(scene, STAFF_SPEED_EASE, STAFF_SPEED_NORMAL);
+        if (TIME >= STAFF_TARGETS_TIME) {
+            RaiseHangingFigure(scene);
+            SetupStaffSection(scene, scene->section);
+            scene->sequence.next = STAFF_ROLL_SECTION;
+            NEXT_STEP();
         }
         break;
-    case 4: {
-        if (TIME > 0xd2000)
-            ResetSceneMotionSlots(t);
-        s32 all = 1;
-        s32 i;
-        if (W(0x14b64) == 0)
-            all = 0;
-        for (i = 0; i < W(0x14b64); i++) {
-            HandleRecordListTouchMotion(t, i);
-            if (*(s32 *)(t + i * 0x54 + 0x149bc) != 0)
-                all = 0;
+    case STAFF_ROLL_SECTION: {
+        if (TIME > STAFF_TOUCH_TIME)
+            SendStaffTargetsAway(scene);
+        int allFreed = 1;
+        int i;
+        if (scene->targetCount == 0)
+            allFreed = 0;
+        for (i = 0; i < scene->targetCount; i++) {
+            UpdateStaffTarget(scene, i);
+            if (STAFF_ELEMENT(scene, targets, i)->targets[0].hitsLeft != 0)
+                allFreed = 0;
         }
-        if (all) {
-            s32 s = SPEED + 0x100;
-            SPEED = s;
-            if (s > 0x6000)
-                SPEED = 0x6000;
+        if (allFreed) {
+            int speed = scene->speed + STAFF_SPEED_RISE;
+            scene->speed = speed;
+            if (speed > STAFF_SPEED_MAX)
+                scene->speed = STAFF_SPEED_MAX;
         } else {
-            Decay(t, 0x200, 0x1000);
+            Decay(scene, STAFF_SPEED_EASE, STAFF_SPEED_NORMAL);
         }
-        if (TIME < 0xf0000)
+        if (TIME < STAFF_SECTION_TIME)
             break;
-        for (i = 0; i < W(0x14b64); i++) {
-            if (*(s32 *)(t + i * 0x54 + 0x149bc) != 0) {
-                W(0x14b88) = 0;
-                t[0x14b8c] = 0;
+        for (i = 0; i < scene->targetCount; i++) {
+            if (STAFF_ELEMENT(scene, targets, i)->targets[0].hitsLeft != 0) {
+                scene->streak = 0;
+                scene->perfect = 0;
             }
         }
-        W(0x14964) = W(0x14964) + 1;
-        for (i = 0; i < 6; i++) {
-            SetControlVisibility(t + 0x287c + i * 0x170, 0);
-            SetControlVisibility(t + 0x287c + (i + 6) * 0x170, 0);
-            SetControlVisibility(t + 0x287c + (i + 12) * 0x170, 0);
+        scene->section = scene->section + 1;
+        for (i = 0; i < STAFF_TARGETS; i++) {
+            SetControlVisibility(&scene->targetSprites[STAFF_CREATURE(i)], 0);
+            SetControlVisibility(&scene->targetSprites[STAFF_PLATE(i)], 0);
+            SetControlVisibility(&scene->targetSprites[STAFF_NAME(i)], 0);
         }
-        s32 n = W(0x14964);
-        if (n >= 0x3f) {
-            H(0x130d8) = (H(0x130d8) & ~0xc00) | 0x400;
-            H(0x133b8) = (H(0x133b8) & ~0xc00) | 0x400;
-            LoadScreenTilemap(gMainBg1, target_021e6344, 0, 0);
-            SetSceneControlsVisibility_ov011(t);
-            W(0x14960) = 0;
-            W(0x14950) = 5;
-            COMMIT();
-        } else if (TABLE(n) == -1) {
-            target_021e06b8(t, n);
-            W(0x14950) = 4;
-            COMMIT();
+        int section = scene->section;
+        if (section >= STAFF_SECTIONS) {
+            /* the hanging figure's main-screen sprites: OAM priority 1 */
+            HANGER_ATTRIBUTES(STAFF_STAGE_HANGER_MAIN) =
+                (HANGER_ATTRIBUTES(STAFF_STAGE_HANGER_MAIN) & ~SCENE_SPRITE_PRIORITY_MASK) | (1 << SCENE_SPRITE_PRIORITY_SHIFT);
+            HANGER_ATTRIBUTES(STAFF_STAGE_HANGER_HIT_MAIN) =
+                (HANGER_ATTRIBUTES(STAFF_STAGE_HANGER_HIT_MAIN) & ~SCENE_SPRITE_PRIORITY_MASK) | (1 << SCENE_SPRITE_PRIORITY_SHIFT);
+            LoadScreenTilemap(&gMainBg1, target_021e6344, 0, 0);
+            LowerHangingFigure(scene);
+            scene->endingStep = STAFF_ENDING_WAIT;
+            scene->sequence.next = STAFF_ROLL_THANKS;
+            NEXT_STEP();
+        } else if (gStaffSections[section].role == STAFF_NO_ROLE) {
+            SetupStaffSection(scene, section);
+            scene->sequence.next = STAFF_ROLL_SECTION;
+            NEXT_STEP();
         } else {
-            SetSceneControlsVisibility_ov011(t);
-            W(0x14950) = 1;
-            COMMIT();
+            LowerHangingFigure(scene);
+            scene->sequence.next = STAFF_ROLL_OPEN_BOARD;
+            NEXT_STEP();
         }
         break;
     }
-    case 5:
-        Decay(t, 0x40, 0x100);
-        if (W(0x14960) == 0 && TIME > 0x14000) {
-            SetControlVisibility(t + 0x12564, 1);
-            SetAnimationIfChanged(t + 0x1262c, 0x12);
-            SetControlVisibility(t + 0x126d4, 1);
-            SetAnimationIfChanged(t + 0x1279c, 0x14);
-            SetControlVisibility(t + 0x12844, 1);
-            SetAnimationIfChanged(t + 0x1290c, 0x14);
-            W(0x14960) = 1;
+    case STAFF_ROLL_THANKS:
+        Decay(scene, STAFF_SPEED_EASE_ENDING, STAFF_SPEED_ENDING);
+        if (scene->endingStep == STAFF_ENDING_WAIT && TIME > STAFF_BOARD_TIME) {
+            SetControlVisibility(&BOARD, 1);
+            SetAnimationIfChanged(BOARD.image, STAFF_ANIM_BOARD_OPEN);
+            SetControlVisibility(&BOARD_LEFT, 1);
+            SetAnimationIfChanged(BOARD_LEFT.image, STAFF_ANIM_BOARD_SIDE);
+            SetControlVisibility(&BOARD_RIGHT, 1);
+            SetAnimationIfChanged(BOARD_RIGHT.image, STAFF_ANIM_BOARD_SIDE);
+            scene->endingStep = STAFF_ENDING_BOARD_OPEN;
         }
-        if (W(0x14960) == 1 && TIME > 0x5a000) {
-            if (t[0x14b8c] != 0) {
-                DisplayTwoLineSceneMessage(t, 0x3a0001);
-                if (target_021a4d24[0xca8] == 0) {
-                    target_021a4d24[0xca8] = 1;
-                    gSaveManagerHigh[0xb08] = 1;
+        if (scene->endingStep == STAFF_ENDING_BOARD_OPEN && TIME > STAFF_MESSAGE_TIME) {
+            if (scene->perfect != 0) {
+                DisplayTwoLineSceneMessage(scene, STAFF_MSG_PERFECT);
+                if (gSaveRecord2000[STAFF_SAVE_PERFECT_UNLOCK] == 0) {
+                    gSaveRecord2000[STAFF_SAVE_PERFECT_UNLOCK] = 1;
+                    gSaveManagerHigh[STAFF_SAVE_HIGH_DIRTY] = 1;
                 }
             } else {
-                DisplayTwoLineSceneMessage(t, 0x3a0000);
+                DisplayTwoLineSceneMessage(scene, STAFF_MSG_THANKS);
             }
-            SetSpriteAnimationIndex(t + 0x1262c, 0x13);
-            SetControlVisibility(t + 0x126d4, 0);
-            SetControlVisibility(t + 0x12844, 0);
-            W(0x14960) = 2;
+            SetSpriteAnimationIndex(BOARD.image, STAFF_ANIM_BOARD);
+            SetControlVisibility(&BOARD_LEFT, 0);
+            SetControlVisibility(&BOARD_RIGHT, 0);
+            scene->endingStep = STAFF_ENDING_MESSAGE;
         }
-        if (W(0x14960) == 2 && TIME > 0x78000) {
-            UpdateSlidingPanelControls(t);
-            W(0x14960) = 3;
+        if (scene->endingStep == STAFF_ENDING_MESSAGE && TIME > STAFF_CLOSE_BOARD_TIME) {
+            RaiseHangingFigure(scene);
+            scene->endingStep = STAFF_ENDING_BOARD_CLOSED;
         }
-        if (TIME > 0xf0000) {
-            W(0x14950) = 6;
-            COMMIT();
-        }
-        break;
-    case 6: {
-        Decay(t, 0x40, 0x100);
-        s32 r = StartInterpolationReversed(TIME >> 12, 1, 0xf0, 0x30000, 0);
-        W(0x15084) = r;
-        *(s32 *)(gScreens + 0x1f8) = r >> 12;
-        if (TIME > 0xf0000) {
-            SetSceneControlsVisibility_ov011(t);
-            W(0x14960) = 0;
-            LoadScreenTilemap(gMainBg1, target_021e635c, 0, 0);
-            W(0x14950) = 7;
-            COMMIT();
+        if (TIME > STAFF_SECTION_TIME) {
+            scene->sequence.next = STAFF_ROLL_EARTH;
+            NEXT_STEP();
         }
         break;
-    }
-    case 7: {
-        Decay(t, 0x40, 0x100);
-        s32 r = LinearInterpolate(TIME >> 12, 1, 0xf0, 0x1f000, 0x23000);
-        H(0x133da) = r >> 12;
-        s32 idx = 0xd;
-        if (r >= 0x22000)
-            idx = 0xb;
-        else if (r >= 0x20000)
-            idx = 0xc;
-        s32 q = GetSpriteShapeSizeIndex(0x24);
-        LoadPaletteFile_02007a6c(gPalettes + q * 0xc, target_021e637c, 0x1a0, idx << 5, 0x20);
-        if (W(0x14960) == 0 && TIME > 0x14000) {
-            SetControlVisibility(t + 0x12564, 1);
-            SetAnimationIfChanged(t + 0x1262c, 0x12);
-            SetControlVisibility(t + 0x126d4, 1);
-            SetAnimationIfChanged(t + 0x1279c, 0x14);
-            SetControlVisibility(t + 0x12844, 1);
-            SetAnimationIfChanged(t + 0x1290c, 0x14);
-            W(0x14960) = 1;
-        }
-        if (W(0x14960) == 1 && TIME > 0x5a000) {
-            DisplayTwoLineSceneMessage(t, 0x3a0002);
-            SetSpriteAnimationIndex(t + 0x1262c, 0x13);
-            SetControlVisibility(t + 0x126d4, 0);
-            SetControlVisibility(t + 0x12844, 0);
-            W(0x14960) = 2;
-        }
-        if (W(0x14960) == 2 && TIME > 0x78000) {
-            UpdateSlidingPanelControls(t);
-            W(0x14960) = 3;
-        }
-        if (TIME > 0xf0000) {
-            W(0x14950) = 8;
-            COMMIT();
+    case STAFF_ROLL_EARTH: {
+        Decay(scene, STAFF_SPEED_EASE_ENDING, STAFF_SPEED_ENDING);
+        int scroll = StartInterpolationReversed(TIME >> 12, 1, 240, STAFF_FX(48), 0);
+        scene->earthScroll = scroll;
+        gScreens[SCREEN_SUB].bgScroll[3][1] = scroll >> 12;
+        if (TIME > STAFF_ENDING_SKY_TIME) {
+            LowerHangingFigure(scene);
+            scene->endingStep = STAFF_ENDING_WAIT;
+            LoadScreenTilemap(&gMainBg1, target_021e635c, 0, 0);
+            scene->sequence.next = STAFF_ROLL_KEEP_PLAYING;
+            NEXT_STEP();
         }
         break;
     }
-    case 9:
+    case STAFF_ROLL_KEEP_PLAYING: {
+        Decay(scene, STAFF_SPEED_EASE_ENDING, STAFF_SPEED_ENDING);
+        int y = LinearInterpolate(TIME >> 12, 1, 240, STAFF_FX(31), STAFF_FX(35));
+        scene->stageSprites[STAFF_STAGE_ENDING].y = y >> 12;
+        int palette = 13;
+        if (y >= STAFF_FX(34))
+            palette = 11;
+        else if (y >= STAFF_FX(32))
+            palette = 12;
+        int buffer = GetSpriteShapeSizeIndex(GRAPHICS_SUB_ENGINE | GRAPHICS_BG);
+        LoadPaletteFile_02007a6c(&gPalettes[buffer], target_021e637c,
+                                 ENDING_PALETTE_SLOT * ENDING_PALETTE_BYTES, palette << 5, ENDING_PALETTE_BYTES);
+        if (scene->endingStep == STAFF_ENDING_WAIT && TIME > STAFF_BOARD_TIME) {
+            SetControlVisibility(&BOARD, 1);
+            SetAnimationIfChanged(BOARD.image, STAFF_ANIM_BOARD_OPEN);
+            SetControlVisibility(&BOARD_LEFT, 1);
+            SetAnimationIfChanged(BOARD_LEFT.image, STAFF_ANIM_BOARD_SIDE);
+            SetControlVisibility(&BOARD_RIGHT, 1);
+            SetAnimationIfChanged(BOARD_RIGHT.image, STAFF_ANIM_BOARD_SIDE);
+            scene->endingStep = STAFF_ENDING_BOARD_OPEN;
+        }
+        if (scene->endingStep == STAFF_ENDING_BOARD_OPEN && TIME > STAFF_MESSAGE_TIME) {
+            DisplayTwoLineSceneMessage(scene, STAFF_MSG_KEEP_PLAYING);
+            SetSpriteAnimationIndex(BOARD.image, STAFF_ANIM_BOARD);
+            SetControlVisibility(&BOARD_LEFT, 0);
+            SetControlVisibility(&BOARD_RIGHT, 0);
+            scene->endingStep = STAFF_ENDING_MESSAGE;
+        }
+        if (scene->endingStep == STAFF_ENDING_MESSAGE && TIME > STAFF_CLOSE_BOARD_TIME) {
+            RaiseHangingFigure(scene);
+            scene->endingStep = STAFF_ENDING_BOARD_CLOSED;
+        }
+        if (TIME > STAFF_SECTION_TIME) {
+            scene->sequence.next = STAFF_ROLL_FADE_OUT;
+            NEXT_STEP();
+        }
         break;
-    case 8:
-        if (TIME > 0x1e0000) {
-            ResetMenuSoundState(target_020ca010, 0x10);
-            ShowControlWithParams(t + 0x146b4, 2, 0x10, 1, 1);
-            Pos2 p;
-            p.v[0] = *(s32 *)(target_021e5b20 + 0x38);
-            p.v[1] = *(s32 *)(target_021e5b20 + 0x3c) - 0x70;
-            *(Pos2 *)(t + 0x14768) = p;
-            W(0x14950) = 9;
-            COMMIT();
+    }
+    case STAFF_ROLL_DONE:
+        break;
+    case STAFF_ROLL_FADE_OUT:
+        if (TIME > STAFF_FADE_OUT_TIME) {
+            ResetMenuSoundState(target_020ca010, 16);
+            ShowControlWithParams(&scene->fade, SCENE_FADE_OUT, STAFF_FADE_COLOR, 1, 1);
+            SceneCallback step;
+            step.function = gStaffSteps[STAFF_STEP_EXIT].function;
+            step.adjust = gStaffSteps[STAFF_STEP_EXIT].adjust - SCENE_CALLBACK_ADJUST;
+            scene->fade.done = step;
+            scene->sequence.next = STAFF_ROLL_DONE;
+            NEXT_STEP();
         }
         break;
     }
 
-    UpdateSceneParticles(t);
-    UpdateSceneMotionEvents(t);
-    VCALL(0x38);
+    UpdateStaffBurstParticles(scene);
+    UpdateStaffExplosions(scene);
+    UPDATE(&scene->base.control);
     }
 }

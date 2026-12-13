@@ -1,28 +1,25 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitPromptAnimAndPosition ov015_021e0a70_usa_point_update
+#define LeaveJobEditor ov015_021e0a70_usa_point_update
 #define ShowControlWithParams target_02012198
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
-typedef s32 M2C_UNK;
+#include "wwdiy/job_editor.h"
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-
-extern M2C_UNK target_021e3040;
+typedef struct CallbackWords { s32 function, adjust; } CallbackWords;
+extern CallbackWords gJobEditorCallbacks[];
 extern s32 ShowControlWithParams();
 
-void InitPromptAnimAndPosition(void *arg0) {
-    s8 outgoing_0;
-
-    outgoing_0 = 1;
-    ShowControlWithParams((s32) (arg0 + 0x1606C), 2, 0x10, 1, outgoing_0);
+/* JOB_CB_LEAVE: fades the screen out and then closes the job editor
+ * (JOB_CB_CLOSE). */
+void LeaveJobEditor(JobEditor *editor) {
+    ShowControlWithParams(&editor->fade, 2, 0x10, 1, 1);
     {
-        struct Point { s32 x, y; } point;
-        point.x = VOL_FIELD(&target_021e3040, s32 *, 0x90);
-        point.y = VOL_FIELD(&target_021e3040, s32 *, 0x94) - 0x70;
-        *(struct Point *)&(VOL_FIELD(arg0, s32 *, 0x16120)) = point;
+        CallbackWords done;
+        done.function = gJobEditorCallbacks[JOB_CB_CLOSE].function;
+        done.adjust = gJobEditorCallbacks[JOB_CB_CLOSE].adjust - SCENE_CALLBACK_ADJUST;
+        *(CallbackWords *)&editor->fade.done = done;
     }
 }

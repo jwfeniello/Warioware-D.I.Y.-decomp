@@ -1,26 +1,33 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RefreshEntryActionVisibility ov002_021ea33c_usa_RefreshEntryActionVisibility
+#define RefreshShelfButtons ov002_021ea33c_usa_RefreshEntryActionVisibility
 #define SetAnimationActive target_0200ee2c
-#define IsValidArchiveHeader target_0202da58
 #define CanUseSelectedMenuEntry target_021ec65c
-#define gSaveManager target_021a2d24
+#define IsValidArchiveHeader target_0202da58
 #define IsCurrentEntryFlagSet target_021ec6a8
 #define IsSaveRecordMatchDefault target_02040060
+#define gSaveManager target_021a2d24
 /* NAMES END */
 typedef unsigned char u8;
-struct Flags {
-  u8 rest : 7, hidden : 1;
-};
+#include "wwdiy/shop.h"
+#include "wwdiy/save.h"
+
 extern "C" {
-extern u8 gSaveManager[];
-extern int target_021a2be0, target_021a2c60;
-int IsValidArchiveHeader(u8 *), CanUseSelectedMenuEntry(u8 *), IsCurrentEntryFlagSet(u8 *),
-    IsSaveRecordMatchDefault(u8 *);
-void SetAnimationActive(u8 *, int);
+extern SaveManager gSaveManager;
+extern int gShopOption, gShopEntryMode;
+int IsValidArchiveHeader(u8 *), CanUseSelectedMenuEntry(ShopScene *), IsCurrentEntryFlagSet(ShopScene *),
+    IsSaveRecordMatchDefault(Shelf *);
+void SetAnimationActive(MenuSprite *, int);
 }
 
-extern "C" void RefreshEntryActionVisibility(u8 *scene) {
-  u8 *data = gSaveManager + 0x3000;
+/* Enables the shelf's buttons for the creation in work buffer 0 (each
+ * disabled one is locked): secondaryActionButtons[1] always (for
+ * gShopOption 0), [2] when the creation is valid, CanUseSelectedMenuEntry
+ * and IsCurrentEntryFlagSet, [3] when it is valid; actionButtons[1] in
+ * entry mode 2 when it is valid and CanUseSelectedMenuEntry, in entry
+ * mode 1 when the shelf differs from its default
+ * (IsSaveRecordMatchDefault). */
+extern "C" void RefreshShelfButtons(ShopScene *scene) {
+  u8 *data = gSaveManager.workBuffers[0];
   int available = data != 0;
   if (available)
     available = IsValidArchiveHeader(data);
@@ -31,24 +38,24 @@ extern "C" void RefreshEntryActionVisibility(u8 *scene) {
   int loaded = 0;
   if (data && IsValidArchiveHeader(data))
     loaded = 1;
-  int valid = 0;
+  int usable = 0;
   if (data && IsValidArchiveHeader(data) && CanUseSelectedMenuEntry(scene))
-    valid = 1;
-  int empty = !IsSaveRecordMatchDefault(scene + 0x18128);
-  if (target_021a2be0 == 0) {
-    SetAnimationActive(scene + 68652, 1);
-    ((Flags *)(scene + 68684))->hidden = !(1);
+    usable = 1;
+  int changed = !IsSaveRecordMatchDefault(&scene->shelf);
+  if (gShopOption == 0) {
+    SetAnimationActive(&scene->secondaryActionButtons[1], 1);
+    MENU_CONTROL_BITS(&scene->secondaryActionButtons[1])->locked = !(1);
   }
-  SetAnimationActive(scene + 69020, available);
-  ((Flags *)(scene + 69052))->hidden = !(available);
-  SetAnimationActive(scene + 69388, loaded);
-  ((Flags *)(scene + 69420))->hidden = !(loaded);
-  if (target_021a2c60 == 2) {
-    SetAnimationActive(scene + 67700, valid);
-    ((Flags *)(scene + 67732))->hidden = !(valid);
+  SetAnimationActive(&scene->secondaryActionButtons[2], available);
+  MENU_CONTROL_BITS(&scene->secondaryActionButtons[2])->locked = !(available);
+  SetAnimationActive(&scene->secondaryActionButtons[3], loaded);
+  MENU_CONTROL_BITS(&scene->secondaryActionButtons[3])->locked = !(loaded);
+  if (gShopEntryMode == 2) {
+    SetAnimationActive(&scene->actionButtons[1], usable);
+    MENU_CONTROL_BITS(&scene->actionButtons[1])->locked = !(usable);
   }
-  if (target_021a2c60 == 1) {
-    SetAnimationActive(scene + 67700, empty);
-    ((Flags *)(scene + 67732))->hidden = !(empty);
+  if (gShopEntryMode == 1) {
+    SetAnimationActive(&scene->actionButtons[1], changed);
+    MENU_CONTROL_BITS(&scene->actionButtons[1])->locked = !(changed);
   }
 }

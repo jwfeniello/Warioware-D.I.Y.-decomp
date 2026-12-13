@@ -1,25 +1,29 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DrawSceneEditTextLabels_021e1df0 ov013_021e1df0_usa_linear
-#define gFont target_021a0a38
+#define DrawRecordTitle ov013_021e1df0_usa_linear
 #define DrawSpriteText_0203753c target_0203753c
 #define DrawSpriteText_0203779c target_0203779c
+#define gFont target_021a0a38
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
+#include "wwdiy/record_home.h"
 
-extern u8 gFont[];
-extern u8 target_021cb850[];
-extern void DrawSpriteText_0203753c(s32, void *);
-extern void DrawSpriteText_0203779c(void *, void *, void *, s32, s32, s32);
+/* The title's last byte: the title is at most 24 bytes. */
+#define TITLE_END 24
 
-void DrawSceneEditTextLabels_021e1df0(void * arg0) {
-    u32 value0 = *(u32 *)(((u32)target_021cb850));
-    *(u8 *)((value0 + 0x34)) = 0;
-    DrawSpriteText_0203779c((void *)((((u32)arg0) + 0x5870)), (void *)((value0 + 0x1c)), (void *)(((u32)gFont)), 0x12u, 2, 3);
-    u32 value1 = *(u32 *)(((u32)target_021cb850));
-    *(u8 *)((value1 + 0x34)) = 0;
-    DrawSpriteText_0203753c((((u32)arg0) + 0x6750), (void *)((value1 + 0x1c)));
+/* Read through its address as an integer, as the matched source did: the
+ * address is then loaded once and kept; read as a plain pointer variable
+ * it is loaded twice. */
+extern RecordFile *gSaveWriteRecord[];
+extern void DrawSpriteText_0203753c(void *, void *);
+extern void DrawSpriteText_0203779c(void *, void *, void *, int, int, int);
+
+/* Draws the record's title (cut to 24 bytes) on the title page
+ * (titleSprites[0], with gFont) and on topSprites[HOME_TOP_TITLE]. */
+void DrawRecordTitle(RecordHome *home) {
+    RecordFile *record = *(RecordFile **)((unsigned int)gSaveWriteRecord);
+    record->title[TITLE_END] = 0;
+    DrawSpriteText_0203779c(&home->titleSprites[0], record->title, gFont, 0x12, 2, 3);
+    record = *(RecordFile **)((unsigned int)gSaveWriteRecord);
+    record->title[TITLE_END] = 0;
+    DrawSpriteText_0203753c(&home->topSprites[HOME_TOP_TITLE], record->title);
 }
-

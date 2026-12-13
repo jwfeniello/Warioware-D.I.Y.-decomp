@@ -322,7 +322,7 @@ extern "C" int UpdateUnlockFlags(SaveRecord *save) {
   if (!save->unlockStage[UNLOCK_COLLECTION]) {
     int all = 1;
     for (int i = 0; i < 60; ++i) {
-      if (!save->collectedOwned[i]) {
+      if (!save->threadStates[i]) {
         all = 0;
         break;
       }

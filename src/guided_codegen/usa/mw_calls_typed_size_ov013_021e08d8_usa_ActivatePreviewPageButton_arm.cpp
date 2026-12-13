@@ -1,54 +1,50 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ActivatePreviewPageButton ov013_021e08d8_usa_ActivatePreviewPageButton
+#define OnRecordMakeButton ov013_021e08d8_usa_ActivatePreviewPageButton
 #define ActivateButtonAndPlaySound target_02037bd4
 #define gEditLock target_021a2c24
 #define HideBgLayers_021e1984 target_021e1984
 #define RestartControlAnimation target_0200f274
 #define ResetMenuSoundState target_02005f8c
 #define ShowControlWithParams target_02012198
-#define gSaveManagerHigh target_021cad24
-#define InitTempoTiming target_020346e8
-#define PositionArrangementTimelineMarkers target_021e1d4c
-#define SetPreviewPlaybackTimedAnimation target_021e1e60
-#define UpdateAnimationTimer target_0200d814
-#define SetSpriteAnimationIndex target_0200aa2c
-#define SetEntryAnimation target_02011960
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
-typedef MemberCallbackRecord CB;
+#include "wwdiy/record_home.h"
 extern "C" {
-extern u8 target_0219f010[], gSaveManagerHigh[], target_020ca010[];
+extern u8 target_0219f010[], target_020ca010[];
 extern int gEditLock;
-extern CB target_021e3440[];
-void InitTempoTiming(u8 *, int), PositionArrangementTimelineMarkers(u8 *), SetPreviewPlaybackTimedAnimation(u8 *),
-    UpdateAnimationTimer(u8 *), SetSpriteAnimationIndex(u8 *, short),
-    SetEntryAnimation(u8 *, int, int), HideBgLayers_021e1984(u8 *),
-    RestartControlAnimation(u8 *, int), ResetMenuSoundState(u8 *, int),
-    ShowControlWithParams(u8 *, int, int, int, int);
+extern SceneCallback gRecordHomeHandlers[];
+void HideBgLayers_021e1984(RecordHome *),
+    RestartControlAnimation(SceneList *, int), ResetMenuSoundState(u8 *, int),
+    ShowControlWithParams(void *, int, int, int, int);
 }
 
-extern "C" void ActivatePreviewPageButton(u8 *s, u8 *w) {
-  if (*(short *)(s + 0x265e) == 1) {
-    ActivateButtonAndPlaySound(s, w, 0, 1, 0);
-    RestartControlAnimation(s + 56, 8);
-    CB cb = target_021e3440[34];
-    cb.encodedThisAdjustment -= 112;
-    *(CB *)(s + 236) = cb;
-    s[88] |= 128;
+/* The page button of both pages. On the title page it locks the scene's
+ * control and restarts its animation, which opens the keyboard when done
+ * (HOME_HANDLER_OPEN_KEYBOARD). On the song page (Make) it fades the music
+ * out, stops the song, and fades the screen out into the music editor
+ * (HOME_HANDLER_OPEN_EDITOR); a read-only record plays sound variant 3. */
+extern "C" void OnRecordMakeButton(RecordHome *home, RecordHomeSprite *button) {
+  if (home->pageTabGroup.selected == RECORD_HOME_PAGE_TITLE) {
+    ActivateButtonAndPlaySound((u8 *)home, (u8 *)button, 0, 1, 0);
+    RestartControlAnimation(&home->base.control, 8);
+    SceneCallback onDone = gRecordHomeHandlers[HOME_HANDLER_OPEN_KEYBOARD];
+    onDone.adjust -= SCENE_CALLBACK_ADJUST;
+    home->base.control.done = onDone;
+    home->base.control.flags |= SCENE_CONTROL_LOCKED;
     return;
   }
-  ResetMenuSoundState(target_020ca010, 16);
-  if (s[0x18628]) {
-    s[0x18628] = 0;
-    target_0219f010[0xd3] = 0;
-    HideBgLayers_021e1984(s);
+  ResetMenuSoundState(target_020ca010, HOME_MUSIC_FADE_FRAMES);
+  if (home->playing) {
+    home->playing = 0;
+    target_0219f010[HOME_SYSTEM_BUSY] = 0;
+    HideBgLayers_021e1984(home);
   }
-  if (gEditLock == 1)
-    ActivateButtonAndPlaySound(s, w, 0, 3, 0);
+  if (gEditLock == RECORD_HOME_EDIT_READ_ONLY)
+    ActivateButtonAndPlaySound((u8 *)home, (u8 *)button, 0, 3, 0);
   else
-    ActivateButtonAndPlaySound(s, w, 0, 1, 0);
-  ShowControlWithParams(s + 0xc690, 2, 16, 8, 1);
-  CB cb = target_021e3440[14];
-  cb.encodedThisAdjustment -= 112;
-  *(CB *)(s + 0xc744) = cb;
+    ActivateButtonAndPlaySound((u8 *)home, (u8 *)button, 0, 1, 0);
+  ShowControlWithParams(&home->fade, RECORD_HOME_FADE_OUT, RECORD_HOME_FADE_FRAMES, 8, 1);
+  SceneCallback onDone = gRecordHomeHandlers[HOME_HANDLER_OPEN_EDITOR];
+  onDone.adjust -= SCENE_CALLBACK_ADJUST;
+  home->fade.done = onDone;
 }

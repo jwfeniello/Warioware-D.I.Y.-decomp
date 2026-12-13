@@ -4,7 +4,7 @@
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define SizePromptToText target_020388fc
-#define ConfigurePromptActions_02038290 target_02038290
+#define ShowPromptChoice2 target_02038290
 #define ActivateButtonAndPlaySound target_02037bd4
 #define LoadUpperScoreBackground target_021ea640
 #define SetSoundEditorPanelFlags_021e6f48 target_021e6f48
@@ -18,7 +18,7 @@ extern MemberCallbackRecord gNoCallback;
 extern u8 gMessageBank[];
 int GetMessageString(u8 *, int);
 void SizePromptToText(NoteEditor *, MusicImage *, int, int, int, int, int, int),
-    ConfigurePromptActions_02038290(NoteEditor *, int, MemberCallbackRecord, MemberCallbackRecord,
+    ShowPromptChoice2(NoteEditor *, int, MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord);
 extern MemberCallbackRecord target_02207820[];
@@ -43,7 +43,7 @@ extern "C" void ConfigureSelectionPrompt_021e6170(NoteEditor *editor,
   SizePromptToText(editor, &editor->images[1],
                   GetMessageString(gMessageBank, 0x120000), 768, 1, 11, 12,
                   20);
-  ConfigurePromptActions_02038290(editor, 0, panelCallback(85), panelCallback(39),
+  ShowPromptChoice2(editor, 0, panelCallback(85), panelCallback(39),
                   gNoCallback, gNoCallback, gNoCallback);
   if (editor->toolGroup.selected != NOTE_TOOL_MICROPHONE)
     LoadUpperScoreBackground(editor);

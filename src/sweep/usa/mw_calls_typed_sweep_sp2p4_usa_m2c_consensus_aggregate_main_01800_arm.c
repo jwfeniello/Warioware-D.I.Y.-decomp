@@ -3,6 +3,7 @@
 #define BeginPreviewIfReady_0203ef88 main_0203ef88_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define gNoCallback target_020bfc00
 #define gSaveManager target_021a2d24
+#define gSaveWorkBuffer target_021a5d24
 #define UpdateSaveLoad target_0202c054
 /* NAMES END */
 typedef unsigned int u32;
@@ -14,11 +15,11 @@ typedef s32 M2C_UNK;
 typedef struct { u32 word[2]; } Copy2;
 extern M2C_UNK gNoCallback;
 extern s32 gSaveManager;
-extern s32 target_021a5d24;
+extern s32 gSaveWorkBuffer;
 s32 UpdateSaveLoad(void *, M2C_UNK *);
 
 void BeginPreviewIfReady_0203ef88(void *arg0) {
-    if (UpdateSaveLoad(&gSaveManager, &target_021a5d24) == 0) {
+    if (UpdateSaveLoad(&gSaveManager, &gSaveWorkBuffer) == 0) {
         return;
     }
     M2C_FIELD(arg0, Copy2 *, 0x8938) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);

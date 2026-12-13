@@ -1,13 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ReleaseWidgetBuffers main_0203b2e8_usa_cppvirtual
+#define ReleaseKeyboardSprites main_0203b2e8_usa_cppvirtual
 #define FreeHeapLocked target_0200274c
 /* NAMES END */
-typedef unsigned int u32;
-
-typedef unsigned char undefined;
-typedef unsigned int undefined4;
-struct DispatchSlot18 {
+#include "wwdiy/menu_ui.h"
+/* The keyboard's vtable (020c1b7c) as far as this uses it: slot 18 is
+ * func_02011360, inherited from the widget list. */
+struct KeyboardClass {
     virtual void method_0();
     virtual void method_1();
     virtual void method_2();
@@ -28,21 +27,22 @@ struct DispatchSlot18 {
     virtual void method_17();
     virtual int method_18(...);
 };
-extern "C" void FreeHeapLocked(...);
+extern "C" void FreeHeapLocked(void *);
 
-extern "C" void ReleaseWidgetBuffers(undefined *arg0)
-
+/* Calls the keyboard's virtual slot 18 (inherited; probably releases its
+ * children) and frees the two sprite files (KB.NCER, KB.NANR) if loaded.
+ * InitializeNameKeyboardLayout calls it first. */
+extern "C" void ReleaseKeyboardSprites(Keyboard *keyboard)
 {
-  ((DispatchSlot18 *)(arg0))->method_18();
-  if (*(int *)(arg0 + 0xd8) != 0) {
-    FreeHeapLocked();
-    *(undefined4 *)(arg0 + 0xd8) = 0;
+  ((KeyboardClass *)keyboard)->method_18();
+  if (keyboard->sprites.files[0] != 0) {
+    FreeHeapLocked(keyboard->sprites.files[0]);
+    keyboard->sprites.files[0] = 0;
   }
-  if (*(int *)(arg0 + 0xdc) == 0) {
+  if (keyboard->sprites.files[1] == 0) {
     return;
   }
-  FreeHeapLocked();
-  *(undefined4 *)(arg0 + 0xdc) = 0;
+  FreeHeapLocked(keyboard->sprites.files[1]);
+  keyboard->sprites.files[1] = 0;
   return;
 }
-

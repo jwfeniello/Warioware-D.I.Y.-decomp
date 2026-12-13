@@ -4,6 +4,7 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define gGraphicsEditFrame target_021a2c88
 #define SetWidgetPosition target_0200e560
+#define gSaveWriteRecord target_021cb850
 #define gGraphicsEditObject target_021a2bcc
 #define gGraphicsEditAnimation target_021a2c8c
 #define WritePackedTileRegion target_01ff8bc4
@@ -36,7 +37,7 @@ struct Preview {
 };
 
 extern "C" {
-extern u8 *target_021cb850;
+extern u8 *gSaveWriteRecord;
 extern s32 gGraphicsEditObject;
 extern s32 gGraphicsEditAnimation;
 extern s32 gGraphicsEditFrame;
@@ -68,8 +69,8 @@ void SetSpritePosition_021e30a0(u8 *obj, s16 x, s16 y);
 
 extern "C" void RefreshGraphicsFramePreviews(u8 *self, int upload)
 {
-    int type = GetObjectSize(target_021cb850, gGraphicsEditObject);
-    int n = GetObjectArtFrameCount(target_021cb850, gGraphicsEditObject, SEL);
+    int type = GetObjectSize(gSaveWriteRecord, gGraphicsEditObject);
+    int n = GetObjectArtFrameCount(gSaveWriteRecord, gGraphicsEditObject, SEL);
     Preview preview;
     int off;
 
@@ -138,7 +139,7 @@ extern "C" void RefreshGraphicsFramePreviews(u8 *self, int upload)
                 WritePackedTileRegion(&preview, data);
                 FreeHeapLocked(data);
             } else {
-                WritePackedTileRegion(&preview, GetObjectFrameTiles_02031498(target_021cb850, gGraphicsEditObject, SEL, i));
+                WritePackedTileRegion(&preview, GetObjectFrameTiles_02031498(gSaveWriteRecord, gGraphicsEditObject, SEL, i));
             }
             FlushCopyGraphicsTiles(0x28, preview.data, tile << 7, preview.size);
             if (upload) FlushCopyGraphicsTiles(0x18, preview.data, tile << 7, preview.size);

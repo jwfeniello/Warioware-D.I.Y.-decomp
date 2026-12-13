@@ -1,28 +1,22 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define StartSceneFadeAndSetPos ov028_021df420_usa_point_update
+#define LeaveComicPlayer ov028_021df420_usa_point_update
 #define ShowControlWithParams target_02012198
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
+#include "wwdiy/comic_player.h"
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
+extern int ShowControlWithParams();
 
-extern M2C_UNK target_021dfa68;
-extern s32 ShowControlWithParams();
+/* Leaves the player (after the back button): fades out, then COMIC_STEP_END
+ * ends the scene. */
+void LeaveComicPlayer(ComicPlayer *scene) {
+    signed char speed;
 
-void StartSceneFadeAndSetPos(void *arg0) {
-    s8 outgoing_0;
-
-    outgoing_0 = 1;
-    ShowControlWithParams((s32) (arg0 + 0x3158), 2, 0x10, 1, outgoing_0);
+    speed = 1;
+    ShowControlWithParams(&scene->fade, COMIC_FADE_OUT, COMIC_FADE_COLOR, 1, speed);
     {
-        struct Point { s32 x, y; } point;
-        point.x = VOL_FIELD(&target_021dfa68, s32 *, 0x20);
-        point.y = VOL_FIELD(&target_021dfa68, s32 *, 0x24) - 0x70;
-        *(struct Point *)&(VOL_FIELD(arg0, s32 *, 0x320C)) = point;
+        SceneCallback next = gComicSteps[COMIC_STEP_END];
+        next.adjust -= SCENE_CALLBACK_ADJUST;
+        scene->fade.done = next;
     }
 }

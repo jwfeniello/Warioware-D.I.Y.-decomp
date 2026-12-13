@@ -1,37 +1,35 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RestoreDisplaySettings main_02046a2c_usa_RestoreDisplaySettings
-#define gScreens target_020c94f4
+#define RestoreMaskDisplay main_02046a2c_usa_RestoreDisplaySettings
 /* NAMES END */
-typedef unsigned char u8;
-struct DisplayFlags {
-  u8 first : 1, alternate : 1, unused : 6;
-};
-extern "C" u8 gScreens[];
+#include "wwdiy/menu_ui.h"
 
-extern "C" void RestoreDisplaySettings(u8 *self) {
-  u8 *t = gScreens;
-  DisplayFlags *flags = (DisplayFlags *)(self + 0xc8);
-  if (flags->first) {
-    *(int *)(t + 0x118) = *(int *)(self + 0x3d8);
-    *(int *)(t + 0x11c) = *(int *)(self + 0x3dc);
-    *(int *)(t + 0x120) = *(int *)(self + 0x3e0);
-    *(int *)(t + 0x12c) = *(int *)(self + 0x3e4);
-    *(int *)(t + 0x114) = *(int *)(self + 0x3e8);
-    if (flags->alternate)
-      t[0xf8] = self[0x3ec];
+/* Writes the display settings the mask saved back to its screen: the
+ * effect words, the brightness, the window enable bits, its window's
+ * layer byte and the effect switch. */
+extern "C" void RestoreMaskDisplay(MenuMask *mask) {
+  MenuDisplayWindows *t = &gMenuDisplayWindows;
+  MaskBits *flags = MASK_BITS(mask);
+  if (flags->mainScreen) {
+    t->mainEffect[0] = mask->savedBlend[0];
+    t->mainEffect[1] = mask->savedBlend[1];
+    t->mainEffect[2] = mask->savedBlend[2];
+    t->mainBrightness = mask->savedBlend[3];
+    t->mainWindowEnable = mask->savedWindows;
+    if (flags->window0)
+      t->mainWindow0Layers = mask->savedWindowLayers;
     else
-      t[0x100] = self[0x3ec];
-    t[0x110] = self[0x3ed];
+      t->mainWindow1Layers = mask->savedWindowLayers;
+    t->mainEffectOn = mask->savedEffect;
   } else {
-    *(int *)(t + 0x240) = *(int *)(self + 0x3d8);
-    *(int *)(t + 0x244) = *(int *)(self + 0x3dc);
-    *(int *)(t + 0x248) = *(int *)(self + 0x3e0);
-    *(int *)(t + 0x254) = *(int *)(self + 0x3e4);
-    *(int *)(t + 0x23c) = *(int *)(self + 0x3e8);
-    if (flags->alternate)
-      t[0x220] = self[0x3ec];
+    t->subEffect[0] = mask->savedBlend[0];
+    t->subEffect[1] = mask->savedBlend[1];
+    t->subEffect[2] = mask->savedBlend[2];
+    t->subBrightness = mask->savedBlend[3];
+    t->subWindowEnable = mask->savedWindows;
+    if (flags->window0)
+      t->subWindow0Layers = mask->savedWindowLayers;
     else
-      t[0x228] = self[0x3ec];
-    t[0x238] = self[0x3ed];
+      t->subWindow1Layers = mask->savedWindowLayers;
+    t->subEffectOn = mask->savedEffect;
   }
 }

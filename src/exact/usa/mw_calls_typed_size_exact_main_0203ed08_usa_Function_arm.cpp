@@ -1,45 +1,43 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define HandleControlTouchHit main_0203ed08_usa_Function
+#define DragShelfItem main_0203ed08_usa_Function
 #define GetAbsoluteX target_0200eed4
 #define GetAbsoluteY target_0200eeec
-#define HitTestControlAtAbsolutePos target_0204037c
+#define FindShelfSlotAt target_0204037c
 #define PlaySoundEffect target_02005ba4
-#define PositionKeyboardKeyControl target_0203ff2c
+#define MoveShelfSlotCursor target_0203ff2c
 /* NAMES END */
+#include "wwdiy/menu_ui.h"
 typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
 
-#define F(p, t, o) (*(t *)((u8 *)(p) + (o)))
-
-struct Self {
-    u8 pad0[0xc0];
-    u8 sound[0x9994 - 0xc0];
-    s32 sel;
-};
-
 extern "C" {
-s32 GetAbsoluteX(u8 *p);
-s32 GetAbsoluteY(u8 *p);
-s32 HitTestControlAtAbsolutePos(Self *self, u8 *obj);
-void PlaySoundEffect(u8 *p, s32 v);
-void PositionKeyboardKeyControl(Self *self, s32 idx);
+s32 GetAbsoluteX(void *control);
+s32 GetAbsoluteY(void *control);
+/* The slot under a control's position, or SHELF_NO_SLOT. */
+s32 FindShelfSlotAt(Shelf *shelf, MenuSprite *item);
+void PlaySoundEffect(u8 *sound, s32 id);
+void MoveShelfSlotCursor(Shelf *shelf, s32 slot);
 }
 
-extern "C" void HandleControlTouchHit(Self *self, u8 *obj)
+/* The dragged item's step (SHELF_HANDLER_DRAG), every frame: offsets the
+ * item by its parent's position so it stays where the touch is, finds the
+ * slot under it, plays SHELF_SOUND_HOVER when that slot changed and moves
+ * the slot cursor there. */
+extern "C" void DragShelfItem(Shelf *shelf, MenuSprite *item)
 {
-    s32 old = self->sel;
+    s32 old = shelf->hoverSlot;
     s32 x = 0;
     s32 y = 0;
-    if (F(obj, u8 *, 8) != 0) {
-        x = GetAbsoluteX(F(obj, u8 *, 8));
-        y = GetAbsoluteY(F(obj, u8 *, 8));
+    if (item->parent != 0) {
+        x = GetAbsoluteX(item->parent);
+        y = GetAbsoluteY(item->parent);
     }
-    F(obj, s16, 0x14) = -x;
-    F(obj, s16, 0x16) = -y;
-    self->sel = HitTestControlAtAbsolutePos(self, obj);
-    if (self->sel != old) {
-        PlaySoundEffect(self->sound, 0xea);
+    item->x = -x;
+    item->y = -y;
+    shelf->hoverSlot = FindShelfSlotAt(shelf, item);
+    if (shelf->hoverSlot != old) {
+        PlaySoundEffect(shelf->list.sound, SHELF_SOUND_HOVER);
     }
-    PositionKeyboardKeyControl(self, self->sel);
+    MoveShelfSlotCursor(shelf, shelf->hoverSlot);
 }

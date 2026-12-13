@@ -4,7 +4,7 @@
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 #define ActivateButtonAndPlaySound target_02037bd4
-#define ConfigurePromptActions_02038290 target_02038290
+#define ShowPromptChoice2 target_02038290
 #define InitTextStringBuffer target_0200c034
 #define ExpandTextMarkers target_0200c084
 #define ProcessMicrogameSubobject target_02030d4c
@@ -16,8 +16,9 @@
 #define SetEditorPanelInputDisabled target_021e31d0
 #define PlaySoundEffect target_02005ba4
 #define SizePromptToText target_020388fc
-#define ConfigurePromptWindow_02038514 target_02038514
-#define HideEditorPanelWithMotion target_02039864
+#define ShowPromptSingleA target_02038514
+#define ReturnMessageBar target_02039864
+#define gSaveWriteRecord target_021cb850
 /* NAMES END */
 typedef unsigned char u8;
 typedef int s32;
@@ -45,11 +46,11 @@ extern "C" void SetEditorPanelInputDisabled(void *, int);
 extern "C" void StopSoundHandle_02005be0(void *, int);
 extern "C" void PlaySoundEffect(void *, int);
 extern "C" void SizePromptToText(void *, void *, int, int, int, int, int, int);
-extern "C" void ConfigurePromptWindow_02038514(void *, Callback, Callback);
+extern "C" void ShowPromptSingleA(void *, Callback, Callback);
 extern "C" void ActivateButtonAndPlaySound(void *, int, int, int, int);
-extern "C" void ConfigurePromptActions_02038290(void *, int, Callback, Callback, Callback, Callback, Callback);
-extern "C" void HideEditorPanelWithMotion(void *);
-extern "C" int target_021cb850;   /* CurrentGame */
+extern "C" void ShowPromptChoice2(void *, int, Callback, Callback, Callback, Callback, Callback);
+extern "C" void ReturnMessageBar(void *);
+extern "C" int gSaveWriteRecord;   /* CurrentGame */
 extern "C" u8 gMessageBank[];
 extern "C" u8 target_0220b5e0[];   /* the editor's member callbacks */
 extern "C" Callback gNoCallback;   /* the empty callback */
@@ -79,7 +80,7 @@ extern "C" Callback gNoCallback;   /* the empty callback */
 extern "C" void ShowEditorModeConfirmPrompt(MicrogameEditor *editor, int button) {
   u8 str[0x4c];
   InitTextStringBuffer(str);
-  int *cb = &target_021cb850;
+  int *cb = &gSaveWriteRecord;
   SetMessageArg(str, 2, GetObjectName(*cb, editor->object));
   SetEditorPanelInputDisabled(editor, 1);
   StopSoundHandle_02005be0(editor->sound29E0, 0);
@@ -95,20 +96,20 @@ extern "C" void ShowEditorModeConfirmPrompt(MicrogameEditor *editor, int button)
         id += 2;
       ExpandTextMarkers(str, GetMessageString(gMessageBank, id));
       PLACE(editor, MESSAGE_TEXT(str));
-      ConfigurePromptWindow_02038514(editor, CB(129), gNoCallback);
+      ShowPromptSingleA(editor, CB(129), gNoCallback);
       PlaySoundEffect(editor->soundEffects, 3);
     } else {
       ActivateButtonAndPlaySound(editor, button, 0, 1, 0);
       ExpandTextMarkers(str, GetMessageString(gMessageBank, 0x140009));
       PLACE(editor, MESSAGE_TEXT(str));
-      ConfigurePromptActions_02038290(editor, 0, CB(128), CB(127), gNoCallback, gNoCallback, gNoCallback);
+      ShowPromptChoice2(editor, 0, CB(128), CB(127), gNoCallback, gNoCallback, gNoCallback);
     }
     break;
   }
   case EDITOR_OBJECT_RULE: {
     ActivateButtonAndPlaySound(editor, button, 0, 1, 0);
     PLACE(editor, GetMessageString(gMessageBank, editor->rule + 0x140003));
-    ConfigurePromptActions_02038290(editor, 0, CB(126), CB(266), gNoCallback, gNoCallback, gNoCallback);
+    ShowPromptChoice2(editor, 0, CB(126), CB(266), gNoCallback, gNoCallback, gNoCallback);
     break;
   }
   case EDITOR_RULE_ITEM: {
@@ -117,23 +118,23 @@ extern "C" void ShowEditorModeConfirmPrompt(MicrogameEditor *editor, int button)
       PLACE(editor, GetMessageString(gMessageBank, 0x140002));
     else
       PLACE(editor, GetMessageString(gMessageBank, 0x140001));
-    ConfigurePromptActions_02038290(editor, 0, CB(265), CB(262), gNoCallback, gNoCallback, gNoCallback);
+    ShowPromptChoice2(editor, 0, CB(265), CB(262), gNoCallback, gNoCallback, gNoCallback);
     break;
   }
   case EDITOR_WIN_GROUP: {
     ActivateButtonAndPlaySound(editor, button, 0, 1, 0);
     PLACE(editor, GetMessageString(gMessageBank, editor->rule + 0x14000e));
-    ConfigurePromptActions_02038290(editor, 0, CB(261), CB(258), gNoCallback, gNoCallback, gNoCallback);
+    ShowPromptChoice2(editor, 0, CB(261), CB(258), gNoCallback, gNoCallback, gNoCallback);
     break;
   }
   case EDITOR_WIN_CONDITION: {
     ActivateButtonAndPlaySound(editor, button, 0, 1, 0);
     PLACE(editor, GetMessageString(gMessageBank, 0x14000d));
-    ConfigurePromptActions_02038290(editor, 0, CB(120), CB(119), gNoCallback, gNoCallback, gNoCallback);
+    ShowPromptChoice2(editor, 0, CB(120), CB(119), gNoCallback, gNoCallback, gNoCallback);
     break;
   }
   }
-  HideEditorPanelWithMotion(editor);
+  ReturnMessageBar(editor);
   StopSoundHandle_02005be0(editor->sound29E0, 0);
   FreeTextStringBuffer(str);
 }

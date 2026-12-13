@@ -4,13 +4,13 @@
 #define ConstructWidgetList_02011758 target_02011758
 #define ConstructArrayElements target_020b5f70
 #define ConstructResourceHandle target_0200138c
-#define ConstructSceneControlBase target_02008c18
+#define ConstructTilemap target_02008c18
 #define ConstructMenuControlBaseB target_0200feb4
 #define ConstructListControl target_02011f90
 #define ConstructSceneBase target_02035084
 #define ConstructPromptSprite target_02039e10
-#define ConstructSceneTextWidget target_02045d24
-#define InitPromptSprite target_02046ad8
+#define ConstructMask target_02045d24
+#define ConstructEventProc target_02046ad8
 #define ConstructObjectArray3 target_0204f474
 #define DestructWidget_02012898 target_02012898
 #define DoNothing_0204d470 target_0204d470
@@ -22,14 +22,14 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
  ConstructResourceHandle();
- ConstructSceneControlBase();
+ ConstructTilemap();
  ConstructMenuControlBaseB();
  ConstructWidgetList_02011758();
  ConstructListControl();
  ConstructSceneBase();
  ConstructPromptSprite();
- ConstructSceneTextWidget();
- InitPromptSprite();
+ ConstructMask();
+ ConstructEventProc();
  ConstructArrayElements();
 M2C_UNK ConstructObjectArray3();
 extern M2C_UNK target_020c295c;
@@ -45,14 +45,14 @@ void * ConstructScriptScene(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = &target_020c2afc;
     M2C_FIELD(arg0, M2C_UNK **, 0xCA54) = &target_020c2bcc;
     M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_020c2b5c;
-    ConstructSceneControlBase(((void *)arg0) + 0x24D8);
+    ConstructTilemap(((void *)arg0) + 0x24D8);
     ConstructMenuControlBaseB(((void *)arg0) + 0x24EC);
     ConstructArrayElements(((void *)arg0) + 0x25C4, 0x64, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
     ConstructPromptSprite(((void *)arg0) + 0xB584);
     ConstructWidgetList_02011758(((void *)arg0) + 0xB714);
-    ConstructSceneTextWidget(((void *)arg0) + 0xB884);
+    ConstructMask(((void *)arg0) + 0xB884);
     ConstructListControl(((void *)arg0) + 0xBC74);
-    InitPromptSprite(((void *)arg0) + 0xBD50);
+    ConstructEventProc(((void *)arg0) + 0xBD50);
     ConstructArrayElements(((void *)arg0) + 0xC060, 0x5B, 0x1C, ConstructObjectArray3, DoNothing_0204d470);
     M2C_FIELD(arg0, s32 *, 0x24C8) = 0;
     M2C_FIELD(arg0, s32 *, 0x24CC) = 0;

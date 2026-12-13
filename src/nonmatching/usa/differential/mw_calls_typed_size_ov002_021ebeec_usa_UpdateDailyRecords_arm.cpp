@@ -7,11 +7,13 @@
 #define GetDateTimeFields target_0200131c
 #define LoadValidatedArchiveRecordB target_0202bddc
 #define IsCreationFromThisSave target_0202878c
-#define RollRecordRatingBonus target_021f26e0
+#define RollDailyGameSales target_021f26e0
 #define ClampInt_021eaaec target_021eaaec
 #define SetRecordFlagBit target_021dfe10
 #define SetDailyRecordEntry target_0202a688
 #define gSaveManager target_021a2d24
+#define gTutorialScript target_021cc990
+#define gSaveWorkBuffer target_021a5d24
 #define gSaveManagerHigh target_021cad24
 /* NAMES END */
 typedef unsigned char u8;
@@ -25,7 +27,7 @@ int IsTutorialScriptDone(u8 *p);
 void GetDateTimeFields(int day, u32 *year, u32 *month, u32 *mday, u32 *wday);
 int LoadValidatedArchiveRecordB(u8 *save, u8 *data, int a, int kind, int idx);
 int IsCreationFromThisSave(u8 *save, u8 *data, int a);
-u32 RollRecordRatingBonus(u8 *data, u16 id, int days);
+u32 RollDailyGameSales(u8 *data, u16 id, int days);
 void ClampInt_021eaaec(int *p, int a, int now);
 void SetRecordFlagBit(u8 *save, int a, int b);
 int GetItemStatus(u8 *save, int a, int idx);
@@ -33,16 +35,16 @@ void SetItemStatus(u8 *save, int a, int idx, int v);
 void SetDailyRecordEntry(u8 *save, int a, int idx, int v);
 
 extern u8 gSaveManager[];
-extern u8 target_021cc990[];
+extern u8 gTutorialScript[];
 extern s32 target_021ed24c[];
-extern u8 target_021a5d24[];
+extern u8 gSaveWorkBuffer[];
 extern s32 target_021ed3bc[];
 extern u32 target_021ed3d4[];
 extern u8 gSaveManagerHigh[];
 }
 
 #define SAVE gSaveManager
-#define DATA target_021a5d24
+#define DATA gSaveWorkBuffer
 #define S8(off) (*(u8 *)(SAVE + (off)))
 #define S16(off) (*(u16 *)(SAVE + (off)))
 #define S32(off) (*(u32 *)(SAVE + (off)))
@@ -60,7 +62,7 @@ extern "C" int UpdateDailyRecords(void)
     if (last >= now)
         return 0;
 
-    if (IsTutorialScriptDone(target_021cc990)) {
+    if (IsTutorialScriptDone(gTutorialScript)) {
         year = 0;
         wday = 0;
         month = 1;
@@ -115,7 +117,7 @@ extern "C" int UpdateDailyRecords(void)
                         u32 v = 0;
                         u32 t;
                         if (w < 12) {
-                            v = RollRecordRatingBonus(DATA, a0[sl], d);
+                            v = RollDailyGameSales(DATA, a0[sl], d);
                             if (bonus) {
                                 S32(0x2cac) += v;
                                 if (S32(0x2cac) > 999999)

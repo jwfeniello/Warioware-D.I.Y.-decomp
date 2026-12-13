@@ -5,9 +5,9 @@
 #define CallLoadCanvasTextScreen main_02043688_usa_m2c
 #define CanAdvanceEntryIndex main_02044aac_usa_m2c
 #define FlushPendingStreamIfNeeded main_02044db0_usa_m2c
-#define AnimatePanelGuideSpriteLeft target_02045294
-#define AnimatePanelGuideSpriteRight target_020454a4
-#define LoadCanvasTextScreen target_02043694
+#define RunLeftSpeakerCommand target_02045294
+#define RunRightSpeakerCommand target_020454a4
+#define LoadMessageWindow target_02043694
 #define LoadMessageEntryText target_02044b0c
 #define ComputeMessageScrollPosition target_02045c58
 #define gMessageBank target_021a2760
@@ -21,10 +21,10 @@ typedef signed char s8;
 typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
- LoadCanvasTextScreen();
+ LoadMessageWindow();
  LoadMessageEntryText();
- AnimatePanelGuideSpriteLeft();
- AnimatePanelGuideSpriteRight();
+ RunLeftSpeakerCommand();
+ RunRightSpeakerCommand();
  ComputeMessageScrollPosition();
 extern M2C_UNK gMessageBank;
 s32 GetMessageString();
@@ -38,25 +38,25 @@ void SelectMessageEntry(void *arg0, s32 arg1) {
 void SetPanelGuideModes(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg1 != 0) {
         if (arg2 != 0) {
-            AnimatePanelGuideSpriteLeft(arg0, 2U);
+            RunLeftSpeakerCommand(arg0, 2U);
         }
         if (arg3 == 0) {
             return;
         }
-        AnimatePanelGuideSpriteRight(arg0, 2U);
+        RunRightSpeakerCommand(arg0, 2U);
         return;
     }
     if (arg2 != 0) {
-        AnimatePanelGuideSpriteLeft(arg0, 3U);
+        RunLeftSpeakerCommand(arg0, 3U);
     }
     if (arg3 == 0) {
         return;
     }
-    AnimatePanelGuideSpriteRight(arg0, 3U);
+    RunRightSpeakerCommand(arg0, 3U);
 }
 
 void CallLoadCanvasTextScreen(void) {
-    LoadCanvasTextScreen();
+    LoadMessageWindow();
 }
 
 s32 CanAdvanceEntryIndex(void *arg0) {

@@ -6,10 +6,14 @@
 #define FreeHeapLocked target_0200274c
 #define FreeResourceSlot target_0200c390
 #define DestroySceneWidgetResources target_02035ad4
-#define ReleaseWidgetBuffers target_0203b2e8
+#define ReleaseKeyboardSprites target_0203b2e8
 /* NAMES END */
+#include "wwdiy/makermatic.h"
 typedef unsigned char u8;
-struct SceneWidget {
+
+/* The scene's control (SceneBase.control); slot 9 of its vtable releases
+ * the controls attached to it (SceneList in wwdiy/scene.h). */
+struct MakerMaticControl {
   virtual void slot0();
   virtual void slot1();
   virtual void slot2();
@@ -23,34 +27,39 @@ struct SceneWidget {
 };
 extern "C" {
 extern u8 gMessageBank[];
-void DestroySceneWidgetResources(u8 *), ReleaseImageBuffer(u8 *), ReleaseTileBuffer(u8 *),
-    FreeHeapLocked(void *), ReleaseWidgetBuffers(u8 *), FreeResourceSlot(u8 *, int);
+void DestroySceneWidgetResources(MakerMatic *), ReleaseImageBuffer(CanvasSurface *),
+    ReleaseTileBuffer(BgLayer *), FreeHeapLocked(void *), ReleaseKeyboardSprites(Keyboard *),
+    FreeResourceSlot(u8 *, int);
 }
 
-extern "C" void ReleaseSceneResources_021dfc30(u8 *scene) {
+/* Frees what InitNameEntryScene loaded: the base's resources, the images,
+ * the tilemaps, the controls, the sprite files, the keyboard's buffers and
+ * message banks 3 and 4. The comic panel images are released twice, as in
+ * the retail code. */
+extern "C" void ReleaseSceneResources_021dfc30(MakerMatic *scene) {
   DestroySceneWidgetResources(scene);
-  ReleaseImageBuffer(scene + 0x22528);
-  for (int i = 0; i < 2; i++)
-    ReleaseImageBuffer(scene + 0x224d8 + i * 40);
-  for (int i = 0; i < 4; i++)
-    ReleaseImageBuffer(scene + 0x22550 + i * 40);
-  ReleaseTileBuffer(scene + 0x225f0);
-  ReleaseTileBuffer(scene + 0x22604);
-  ReleaseTileBuffer(scene + 0x22618);
-  ReleaseTileBuffer(scene + 0x2262c);
-  ReleaseTileBuffer(scene + 0x22640);
-  ((SceneWidget *)(scene + 0x38))->release();
-  if (*(void **)(scene + 0x224c8)) {
-    FreeHeapLocked(*(void **)(scene + 0x224c8));
-    *(void **)(scene + 0x224c8) = 0;
+  ReleaseImageBuffer(&scene->messageImage);
+  for (int i = 0; i < MAKERMATIC_SLOTS; i++)
+    ReleaseImageBuffer(&scene->thumbnails[i]);
+  for (int i = 0; i < MAKERMATIC_COMIC_PANELS; i++)
+    ReleaseImageBuffer(&scene->comicPanels[i]);
+  ReleaseTileBuffer(&scene->canvasFrame);
+  ReleaseTileBuffer(&scene->windowFrames[0]);
+  ReleaseTileBuffer(&scene->windowFrames[1]);
+  ReleaseTileBuffer(&scene->windowFrames[2]);
+  ReleaseTileBuffer(&scene->backTilemap);
+  ((MakerMaticControl *)&scene->base.control)->release();
+  if (scene->spriteFiles.files[0]) {
+    FreeHeapLocked(scene->spriteFiles.files[0]);
+    scene->spriteFiles.files[0] = 0;
   }
-  if (*(void **)(scene + 0x224cc)) {
-    FreeHeapLocked(*(void **)(scene + 0x224cc));
-    *(void **)(scene + 0x224cc) = 0;
+  if (scene->spriteFiles.files[1]) {
+    FreeHeapLocked(scene->spriteFiles.files[1]);
+    scene->spriteFiles.files[1] = 0;
   }
-  ReleaseWidgetBuffers(scene + 0x2fb50);
-  for (int i = 0; i < 4; i++)
-    ReleaseImageBuffer(scene + 0x22550 + i * 40);
-  FreeResourceSlot(gMessageBank, 3);
-  FreeResourceSlot(gMessageBank, 4);
+  ReleaseKeyboardSprites(&scene->keyboard);
+  for (int i = 0; i < MAKERMATIC_COMIC_PANELS; i++)
+    ReleaseImageBuffer(&scene->comicPanels[i]);
+  FreeResourceSlot(gMessageBank, MAKERMATIC_MESSAGE_BANK);
+  FreeResourceSlot(gMessageBank, MAKERMATIC_HELP_BANK);
 }

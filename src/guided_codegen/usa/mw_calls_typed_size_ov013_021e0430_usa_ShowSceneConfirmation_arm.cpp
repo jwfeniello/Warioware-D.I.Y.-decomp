@@ -1,20 +1,22 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShowSceneConfirmation_021e0430 ov013_021e0430_usa_ShowSceneConfirmation
+#define OnRecordSaveButton ov013_021e0430_usa_ShowSceneConfirmation
 #define gNoCallback target_020bfc00
-#define ResetSceneControls_021e0828 target_021e0828
+#define PauseRecordPlayback target_021e0828
 #define ActivateButtonAndPlaySound target_02037bd4
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 #define SizePromptToText target_020388fc
-#define ConfigurePromptActions_02038290 target_02038290
+#define ShowPromptChoice2 target_02038290
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
+#include "wwdiy/record_home.h"
 extern "C" {
-extern MemberCallbackRecord target_021e3440[];
-void ResetSceneControls_021e0828(u8 *, u8 *);
+extern MemberCallbackRecord gRecordHomeHandlers[];
+void PauseRecordPlayback(RecordHome *, RecordHomeSprite *);
 }
 
-struct ConfirmationWidget {
+/* A sprite's virtual slot 4, given 0x8000 here (meaning unknown). */
+struct RecordHomeSpriteCalls {
   virtual void v0();
   virtual void v1();
   virtual void v2();
@@ -22,17 +24,21 @@ struct ConfirmationWidget {
   virtual void setState(int);
 };
 
-extern "C" void ShowSceneConfirmation_021e0430(u8 *s, u8 *w) {
-  ActivateButtonAndPlaySound(s, w, 0, 1, 0);
-  if (s[0x18628]) {
-    ResetSceneControls_021e0828(s, s + 0x54b8);
-    if (*(int *)(s + 0x18624))
-      ((ConfirmationWidget *)(s + 0x54b8))->setState(0x8000);
+/* The Save button: pauses the song if it plays (and on the title page
+ * calls the play button's slot 4 with 0x8000), then asks "Save?"; yes
+ * goes on to HOME_HANDLER_SAVE_CONFIRMED. */
+extern "C" void OnRecordSaveButton(RecordHome *home, RecordHomeSprite *button) {
+  ActivateButtonAndPlaySound((u8 *)home, (u8 *)button, 0, 1, 0);
+  if (home->playing) {
+    PauseRecordPlayback(home, &home->bars[HOME_BAR_PLAY]);
+    if (home->page)
+      ((RecordHomeSpriteCalls *)&home->bars[HOME_BAR_PLAY])->setState(0x8000);
   }
-  int msg = GetMessageString(gMessageBank, 0xc0005);
-  SizePromptToText(s, s + 0x2500, msg, 512, 1, 11, 12, 20);
-  MemberCallbackRecord cb = target_021e3440[40];
-  cb.encodedThisAdjustment -= 112;
-  ConfigurePromptActions_02038290(s, 0, cb, gNoCallback, gNoCallback, gNoCallback,
+  int message = GetMessageString(gMessageBank, RECORD_HOME_MSG_SAVE);
+  SizePromptToText((u8 *)home, home->windowFrame, message, HOME_PROMPT_FIRST_TILE, 1,
+                   HOME_PROMPT_OPEN_SOUND, HOME_PROMPT_CLOSE_SOUND, HOME_PROMPT_PADDING);
+  MemberCallbackRecord onYes = gRecordHomeHandlers[HOME_HANDLER_SAVE_CONFIRMED];
+  onYes.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
+  ShowPromptChoice2((u8 *)home, 0, onYes, gNoCallback, gNoCallback, gNoCallback,
                   gNoCallback);
 }

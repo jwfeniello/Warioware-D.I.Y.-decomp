@@ -1,25 +1,24 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define LoadTextEditorLinesFromString main_0203caa0_usa_Function
+#define LoadKeyboardText main_0203caa0_usa_Function
 #define GetUtf8SequenceLength target_020011ec
 /* NAMES END */
+#include "wwdiy/menu_ui.h"
 typedef unsigned char u8;
-
-#define I32(p, o) (*(int *)((u8 *)(p) + (o)))
 
 extern "C" int GetUtf8SequenceLength(u8 *);
 
-extern "C" void LoadTextEditorLinesFromString(u8 *obj, u8 *src) {
-    for (int i = 0; i < I32(obj, 0xb4d8); i++) {
+/* Copies the UTF-8 string `source` into both `text` and `original`, one
+ * character per cell, up to `length` cells or the end of the string. */
+extern "C" void LoadKeyboardText(Keyboard *keyboard, u8 *source) {
+    for (int i = 0; i < keyboard->length; i++) {
         int j;
-        int n = GetUtf8SequenceLength(src);
+        int n = GetUtf8SequenceLength(source);
         if (n == 0)
             return;
-        u8 *row = obj + i * 3;
         for (j = 0; j < n; j++) {
-            u8 c = *src++;
-            u8 *p = row + j;
-            p[0xb4e0] = c;
-            p[0xb54c] = c;
+            u8 c = *source++;
+            keyboard->text[i][j] = c;
+            keyboard->original[i][j] = c;
         }
     }
 }

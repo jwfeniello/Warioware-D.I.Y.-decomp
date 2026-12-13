@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CopyRecordIntoSelectedSlot ov008_021e18d0_usa_CopyRecordIntoSelectedSlot
+#define CopyMakerSlot ov008_021e18d0_usa_CopyRecordIntoSelectedSlot
 #define gSaveManager target_021a2d24
 #define gSaveManagerHigh target_021cad24
 #define ActivateButtonAndPlaySound target_02037bd4
@@ -11,35 +11,37 @@
 #define GetSaveRecordSize target_0202d410
 #define GetRecordSlotHalfword target_0202a3f0
 /* NAMES END */
-#include "src/guided_codegen/usa/member_callback.h"
+#include "wwdiy/makermatic.h"
 typedef unsigned char u8;
 extern "C" {
-extern int target_021a2c34, target_021a2bec, target_021a2bf0;
 extern u8 gSaveManager[], gSaveManagerHigh[];
-extern MemberCallbackRecord target_021e5540[];
-void ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int),
+void ActivateButtonAndPlaySound(MakerMatic *, MakerMaticSprite *, int, int, int),
     MemCopy32(u8 *, u8 *, unsigned), SetRecordSlotHalfword(u8 *, int, int, int),
-    SetAnimationActive(u8 *, int), RestartControlAnimation(u8 *, int),
+    SetAnimationActive(MakerMaticSprite *, int), RestartControlAnimation(SceneList *, int),
     PlaySoundEffect(u8 *, int);
 unsigned GetSaveRecordSize(int);
 short GetRecordSlotHalfword(u8 *, int, int);
 }
+#define HIGH_DIRTY 0xb08               /* SaveManagerHigh.dirty (wwdiy/save.h) */
+#define MAKERMATIC_COPY_FRAMES 9
 
-extern "C" void CopyRecordIntoSelectedSlot(u8 *s, u8 *b) {
-  ActivateButtonAndPlaySound(s, b, 0, 1, 0);
-  u8 *src = s + 0x24c8 + *(int *)(s + 0x2fb24) * 65536;
-  u8 *dst = s + 0x24c8 + target_021a2bec * 65536;
-  MemCopy32(src, dst, GetSaveRecordSize(target_021a2c34));
+/* Press handler of the copy-here button: copies the copy source slot's
+ * creation and its slot entry (SaveRecord.groupPairSlots) to the chosen
+ * slot, marks the save dirty, and after 9 frames ends copy mode
+ * (MAKERMATIC_CB_COPY_END_B). */
+extern "C" void CopyMakerSlot(MakerMatic *scene, MakerMaticSprite *button) {
+  ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
+  u8 *source = scene->slotData[scene->copySource];
+  u8 *target = scene->slotData[gMakerMaticSlot];
+  MemCopy32(source, target, GetSaveRecordSize(gMakerMaticKind));
   SetRecordSlotHalfword(
-      gSaveManager, target_021a2c34, target_021a2bec,
-      GetRecordSlotHalfword(gSaveManager, target_021a2c34, *(int *)(s + 0x2fb24)));
-  gSaveManagerHigh[0xb08] = 1;
-  SetAnimationActive(s + 0x247bc, 0);
-  s[0xcb0] &= ~1;
-  s[88] |= 128;
-  RestartControlAnimation(s + 56, 9);
-  MemberCallbackRecord cb = target_021e5540[31];
-  cb.encodedThisAdjustment -= 112;
-  *(MemberCallbackRecord *)(s + 236) = cb;
-  PlaySoundEffect(s + 0x22654, 35);
+      gSaveManager, gMakerMaticKind, gMakerMaticSlot,
+      GetRecordSlotHalfword(gSaveManager, gMakerMaticKind, scene->copySource));
+  gSaveManagerHigh[HIGH_DIRTY] = 1;
+  SetAnimationActive(&scene->slotButtons[MAKERMATIC_SLOT_COPY_HERE], 0);
+  MAKERMATIC_WIDGET0_ACTIVE_BYTE(scene) &= ~MAKERMATIC_ACTIVE_BIT;
+  scene->base.control.flags |= SCENE_CONTROL_LOCKED;
+  RestartControlAnimation(&scene->base.control, MAKERMATIC_COPY_FRAMES);
+  MAKERMATIC_SET_CALLBACK(scene->base.control.done, MAKERMATIC_CB_COPY_END_B);
+  PlaySoundEffect(scene->sounds[0], MAKERMATIC_SOUND_STORED);
 }

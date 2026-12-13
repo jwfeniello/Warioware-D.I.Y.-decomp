@@ -1,15 +1,17 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ConfigurePromptPositions_0203822c main_0203822c_usa_ConfigurePromptCallbacks
-#define ConfigurePromptWindow_0203812c target_0203812c
+#define ShowPromptPairAlt main_0203822c_usa_ConfigurePromptCallbacks
+#define ShowPromptPair target_0203812c
 /* NAMES END */
+#include "wwdiy/menu_ui.h"
+extern "C" void ShowPromptPair(SceneBase *, void *, SceneCallback,
+                                               SceneCallback, SceneCallback,
+                                               SceneCallback);
 
-#include "src/guided_codegen/usa/prompt_positions.h"
-extern "C" void ConfigurePromptWindow_0203812c(u8 *, u8 *, MemberCallbackRecord,
-                                MemberCallbackRecord, MemberCallbackRecord,
-                                MemberCallbackRecord);
-extern "C" void ConfigurePromptPositions_0203822c(
-    u8 *panel, u8 *control, MemberCallbackRecord a, MemberCallbackRecord b,
-    MemberCallbackRecord c, MemberCallbackRecord d) {
-  ConfigurePromptWindow_0203812c(panel, control, a, b, c, d);
-  panel[0x4a0] = 1;
+// Opens the pair window like ShowPromptPair, but the second
+// button shows animation 1 instead of 0.
+extern "C" void ShowPromptPairAlt(
+    SceneBase *scene, void *control, SceneCallback onFirst, SceneCallback onSecond,
+    SceneCallback onOpen, SceneCallback confirm) {
+  ShowPromptPair(scene, control, onFirst, onSecond, onOpen, confirm);
+  scene->promptButtons[PROMPT_PAIR_SECOND].id = 1;
 }

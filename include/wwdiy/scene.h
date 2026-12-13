@@ -43,12 +43,34 @@ typedef struct ScreenSettings {
     int unknown48;                 /* 0x48 4 in play */
     unsigned char pad4C[0x60 - 0x4C];
     int unknown60;                 /* 0x60 6 in play */
-    int unknown64;                 /* 0x64 0 in play and after the result */
+    /* 0x64 and 0x6C: probably BG priorities. 0 in play and after the
+     * result; the shop sets 3 and 0 or 2, and the staff roll (ov011) swaps
+     * 2 and 3 between them as its layers swap. Which BG each one is has
+     * not been confirmed. */
+    int unknown64;
     unsigned char pad68[0x6C - 0x68];
-    int unknown6C;                 /* 0x6C 0 in play */
+    int unknown6C;                 /* 0x6C see unknown64 */
     unsigned char pad70[0xB4 - 0x70];
     int bgScroll[4][2];            /* 0xB4 x and y of BG0-BG3 */
-    unsigned char padD4[0x128 - 0xD4];
+    /* 0xD4 the display windows' rectangles in pixels: window 0, window 1,
+     * each {left, top, right, bottom} (ov016 ConfigureSceneDisplayWindow,
+     * the mask code (MenuDisplayWindows in wwdiy/menu_ui.h), the shelf's
+     * ApplyLayerScrollAndClip). */
+    int windows[2][4];
+    /* 0xF4 the layers shown inside window 0, as DISPCNT bits like `layers`
+     * (ov016 writes 31). The mask code also writes bytes at 0xF8, 0x100 and
+     * 0x110 (see MenuDisplayWindows). */
+    int windowInside;
+    unsigned char padF8[0x10C - 0xF8];
+    int windowOutside;             /* 0x10C the layers shown outside the windows (ov016: 15 or 11) */
+    unsigned char pad110[0x114 - 0x110];
+    int windowEnable;              /* 0x114 bit 0 window 0, bit 1 window 1 */
+    /* 0x118 probably the colour effect registers (BLDCNT, BLDALPHA): the
+     * mode (ov011 writes 1, the mask 2), the two layer masks at 0x11C and
+     * 0x120 and the first weight at 0x124; ov011 writes the second weight
+     * (the two add up to 16) at 0x128, past this record, so the records
+     * probably do not start exactly at gScreens (see MenuDisplayWindows). */
+    int blend[4];
 } ScreenSettings;
 SCENE_FIELD(ScreenSettings, busy, 0x0C);
 SCENE_FIELD(ScreenSettings, layers, 0x10);
@@ -56,6 +78,11 @@ SCENE_FIELD(ScreenSettings, unknown48, 0x48);
 SCENE_FIELD(ScreenSettings, unknown64, 0x64);
 SCENE_FIELD(ScreenSettings, unknown6C, 0x6C);
 SCENE_FIELD(ScreenSettings, bgScroll, 0xB4);
+SCENE_FIELD(ScreenSettings, windows, 0xD4);
+SCENE_FIELD(ScreenSettings, windowInside, 0xF4);
+SCENE_FIELD(ScreenSettings, windowOutside, 0x10C);
+SCENE_FIELD(ScreenSettings, windowEnable, 0x114);
+SCENE_FIELD(ScreenSettings, blend, 0x118);
 SCENE_CHECK(sizeof(ScreenSettings) == 0x128);
 #define SCREEN_MAIN 0
 #define SCREEN_SUB 1
@@ -63,6 +90,11 @@ SCENE_CHECK(sizeof(ScreenSettings) == 0x128);
 #define SCREEN_LAYER_BG2 0x04
 #define SCREEN_LAYER_BG3 0x08
 #define SCREEN_LAYER_OBJ 0x10
+/* ScreenSettings.windows[i] */
+#define SCREEN_WINDOW_LEFT 0
+#define SCREEN_WINDOW_TOP 1
+#define SCREEN_WINDOW_RIGHT 2
+#define SCREEN_WINDOW_BOTTOM 3
 
 /* gPalettes: four palette buffers, [screen * 2 + (OBJ ? 1 : 0)]
  * (GetSpriteShapeSizeIndex turns VRAM target flags into the index:
@@ -109,6 +141,7 @@ SCENE_CHECK(sizeof(BgLayer) == 0x14);
 #define gBgLayers target_021a0ad0        /* data_021a0ad0, main BG0 */
 #define gMainBg1 target_021a0ae4         /* gBgLayers[1]: the prompt window */
 #define gMainBg2 target_021a0af8         /* gBgLayers[2] */
+#define gMainBg3 target_021a0b0c         /* gBgLayers[3] */
 #define gSubBg0 target_021a0b20          /* gBgLayers[4] */
 #define gSubBg1 target_021a0b34          /* gBgLayers[5]: the message bar text */
 #define gSubBg2 target_021a0b48          /* gBgLayers[6]: the message bar */
@@ -123,7 +156,7 @@ extern ScreenSettings gScreens[2];
 extern PaletteBuffer gPalettes[4];
 extern PaletteBuffer gMainObjPalette, gSubBgPalette, gSubObjPalette;
 extern BgLayer gBgLayers[8];
-extern BgLayer gMainBg1, gMainBg2, gSubBg0, gSubBg1, gSubBg2;
+extern BgLayer gMainBg1, gMainBg2, gMainBg3, gSubBg0, gSubBg1, gSubBg2;
 #ifdef __cplusplus
 }
 #endif
@@ -150,6 +183,10 @@ typedef union SceneCallback {
 enum SceneStep {
     SCENE_STEP_UPDATE_BAR = 2,           /* 02037438 UpdateMessageBar */
     SCENE_STEP_PRESS_THIRD = 3,          /* 02036108: three-button window, button 3 */
+    /* 02037180 ClosePromptSingleAlt, a copy of SCENE_STEP_CLOSE_SINGLE;
+     * HideTransferPromptControls (0x020387d4) starts it
+     * (MENU_SCENE_STEP_CLOSE_SINGLE_ALT in wwdiy/menu_ui.h). */
+    SCENE_STEP_CLOSE_SINGLE_ALT = 7,
     SCENE_STEP_PRESS_SECOND = 9,         /* 020360ac: button 2 */
     SCENE_STEP_BG_SCROLL_1E4 = 12,       /* 0200fbd8 SetBgScrollFromWidget1E4 */
     SCENE_STEP_DRAW_BAR_TEXT = 13,       /* 0203724c DrawMessageBarText */
@@ -235,12 +272,15 @@ typedef struct SceneList {
     SceneCallback step;            /* 0x5C called every frame while set */
     unsigned char pad64[0xB4 - 0x64];
     SceneCallback done;            /* 0xB4 */
-    unsigned char padBC[0xD8 - 0xBC];
+    unsigned char padBC[0xC0 - 0xBC];
+    unsigned char sound[8];        /* 0xC0 a sound handle (PlaySoundEffect, MenuList.sound) */
+    unsigned char padC8[0xD8 - 0xC8];
 } SceneList;
 SCENE_FIELD(SceneList, timer, 0x0C);
 SCENE_FIELD(SceneList, flags, 0x20);
 SCENE_FIELD(SceneList, receiver, 0x58);
 SCENE_FIELD(SceneList, step, 0x5C);
+SCENE_FIELD(SceneList, sound, 0xC0);
 SCENE_CHECK(sizeof(SceneList) == 0xD8);
 
 /* The 0x170-byte sprite widget (ConstructWidgetList_02011758,
@@ -365,6 +405,25 @@ enum ScenePromptButton {
 #define BAR_TEXT_TARGET (GRAPHICS_SUB_ENGINE | GRAPHICS_BG | 1)
 #define BAR_TEXT_VRAM 0xE00
 
+/* ---- The help text -------------------------------------------------------
+ * SceneBase.helpText (0x22E4, 0x54 bytes): a scrolling line of help text
+ * on the sub screen, used by the shop (ov002), the MakerMatic (ov008) and
+ * the maker screens ov012-ov015. InitAudioStreamFields (main) builds it
+ * (the function name is a guess from before), ResetScrollState restarts
+ * it, SetModeIfChanged and InitAndSetField40 set a new text and
+ * DrawTextToBackgroundLayer probably sets where it is drawn. Sources reach the
+ * fields through SCENE_HELP_TEXT. */
+typedef struct SceneHelpText {
+    unsigned char pad0[0x40];
+    const char *text;              /* +0x40 the text shown (GetMessageString) */
+    unsigned char pad44[0x50 - 0x44];
+    unsigned char changed;         /* +0x50 set after the text is changed */
+    unsigned char pad51[0x54 - 0x51];
+} SceneHelpText;
+SCENE_FIELD(SceneHelpText, text, 0x40);
+SCENE_FIELD(SceneHelpText, changed, 0x50);
+SCENE_CHECK(sizeof(SceneHelpText) == 0x54);
+
 typedef struct SceneBase {
     void *vtable;                  /* 0x0000 set from the vtable table the derived class passes */
     unsigned char pad4[0x10 - 0x4];
@@ -425,7 +484,9 @@ typedef struct SceneBase {
     /* 0x22E0 20.12 ticks: UpdatePromptPaletteCycle adds the frame time
      * and shows colour (time / 4 ticks) % 3 of gPromptCycleColors. */
     int paletteCycleTime;
-    unsigned char audioStream[0x2338 - 0x22E4]; /* 0x22E4 InitAudioStreamFields */
+    /* 0x22E4 the sub screen's scrolling help text, a SceneHelpText; kept
+     * as bytes because several sources address into it. */
+    unsigned char helpText[0x2338 - 0x22E4];
     int unknown2338;
     /* 0x233C the message bar's two 27 x 3-tile canvases: [0] on sub BG2,
      * [1] on sub BG1 (barText). */
@@ -435,16 +496,24 @@ typedef struct SceneBase {
     unsigned char barTilemap[0x14];
     SceneCharCanvas barCanvas;     /* 0x23A0 on barImages[0] */
     SceneTextCanvas barTextCanvas; /* 0x23B8 */
-    int barMessage;                /* 0x23C8 the bar's message (SetWidgetValueAndAnimate) */
-    int barShownMessage;           /* 0x23CC set with barMessage once it is shown */
+    /* 0x23C8 the bar's text still to draw: SetWidgetValueAndAnimate stores a
+     * text here, DrawNextMessageGlyph draws one character a call and steps
+     * it (null when done). */
+    const char *barMessage;
+    const char *barShownMessage;   /* 0x23CC the text shown, set with barMessage */
     /* 0x23D0 InitializePromptTextLayers' message: the bar shows the alternate
      * frame while it is shown and barAlternate is set. */
-    int barDefaultMessage;
-    int barPendingMessage;         /* 0x23D4 shown by the next SCENE_STEP_UPDATE_BAR; 0 none */
+    const char *barDefaultMessage;
+    const char *barPendingMessage; /* 0x23D4 shown by the next SCENE_STEP_UPDATE_BAR; null none */
     const char *barText;           /* 0x23D8 tagged text drawn into barImages[1]; null none */
-    int unknown23DC;               /* 0x23DC 2 at construction */
-    int unknown23E0;               /* 0x23E0 2 at construction */
-    unsigned char unknown23E4;     /* 0x23E4 14 at construction */
+    /* 0x23DC the pen of DrawNextMessageGlyph in pixels: SetWidgetValueAndAnimate
+     * resets it to (2, 1), a newline moves it to x 2 and 11 pixels down; (2, 2)
+     * at construction. */
+    int barPenX;
+    int barPenY;                   /* 0x23E0 */
+    /* 0x23E4 the bar text's colour: 2 after SetWidgetValueAndAnimate, changed
+     * by colour tags; 14 at construction. */
+    unsigned char barColor;
     unsigned char barAlternate;    /* 0x23E5 1 at construction */
     unsigned char unknown23E6;     /* 0x23E6 1 at construction */
     unsigned char pad23E7;
@@ -486,16 +555,19 @@ SCENE_FIELD(SceneBase, promptButtons[PROMPT_PAIR_SECOND].id, 0x04A0);
 SCENE_FIELD(SceneBase, widgets, 0x0C84);
 SCENE_FIELD(SceneBase, panel, 0x0EDC);
 SCENE_FIELD(SceneBase, paletteCycleTime, 0x22E0);
-SCENE_FIELD(SceneBase, audioStream, 0x22E4);
+SCENE_FIELD(SceneBase, helpText, 0x22E4);
 SCENE_FIELD(SceneBase, barImages, 0x233C);
 SCENE_FIELD(SceneBase, barTilemap, 0x238C);
 SCENE_FIELD(SceneBase, barCanvas, 0x23A0);
 SCENE_FIELD(SceneBase, barTextCanvas, 0x23B8);
 SCENE_FIELD(SceneBase, barMessage, 0x23C8);
 SCENE_FIELD(SceneBase, barText, 0x23D8);
+SCENE_FIELD(SceneBase, barPenX, 0x23DC);
+SCENE_FIELD(SceneBase, barColor, 0x23E4);
 SCENE_FIELD(SceneBase, barAlternate, 0x23E5);
 SCENE_FIELD(SceneBase, messageWindow, 0x23E8);
 SCENE_FIELD(SceneBase, unknown24C5, 0x24C5);
 SCENE_CHECK(sizeof(SceneBase) == 0x24C8);
+#define SCENE_HELP_TEXT(scene) ((SceneHelpText *)(scene)->helpText)
 
 #endif

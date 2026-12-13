@@ -1,32 +1,33 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define StartFadeAndSetCursor_021dffdc ov009_021dffdc_usa_point_update
+#define PressMessageBoardBack ov009_021dffdc_usa_point_update
 #define ShowControlWithParams target_02012198
 #define ActivateButtonAndPlaySound target_02037bd4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
+#include "wwdiy/message_board.h"
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
+/* The accesses are volatile and the callback is copied as a two-word
+ * struct: the plain forms compile differently. */
+#define VOLATILE(field) (*(volatile __typeof__(field) *)&(field))
 
-extern M2C_UNK target_021e1b80;
-extern s32 ShowControlWithParams();
-extern s32 ActivateButtonAndPlaySound();
+extern int gBoardHandlers[];
+extern int ShowControlWithParams();
+extern int ActivateButtonAndPlaySound();
 
-void StartFadeAndSetCursor_021dffdc(void *arg0, void *arg1) {
-    s32 outgoing_0;
+/* The back button (BOARD_HANDLER_BACK): presses it, fades the screen out
+ * and then leaves the board (BOARD_HANDLER_LEAVE,
+ * ExitSceneAndCommitSave_021e0044). */
+void PressMessageBoardBack(MessageBoard *board, void *button) {
+    int outgoing_0;
 
     outgoing_0 = 0;
-    ActivateButtonAndPlaySound((s32) arg0, arg1, 0U, 1, outgoing_0);
+    ActivateButtonAndPlaySound((int) board, button, 0U, 1, outgoing_0);
     outgoing_0 = 1;
-    ShowControlWithParams((s32) (arg0 + 0x11168), 2, 0x10, 1, (s8) outgoing_0);
+    ShowControlWithParams((int) &board->fade, SCENE_FADE_OUT, 0x10, 1, (signed char) outgoing_0);
     {
-        struct Point { s32 x, y; } point;
-        point.x = VOL_FIELD(&target_021e1b80, s32 *, 0x98);
-        point.y = VOL_FIELD(&target_021e1b80, s32 *, 0x9C) - 0x70;
-        *(struct Point *)&(VOL_FIELD(arg0, s32 *, 0x1121C)) = point;
+        struct Point { int x, y; } point;
+        point.x = VOLATILE(gBoardHandlers[BOARD_HANDLER_LEAVE * 2]);
+        point.y = VOLATILE(gBoardHandlers[BOARD_HANDLER_LEAVE * 2 + 1]) - SCENE_CALLBACK_ADJUST;
+        *(struct Point *)&VOLATILE(board->fade.done) = point;
     }
 }

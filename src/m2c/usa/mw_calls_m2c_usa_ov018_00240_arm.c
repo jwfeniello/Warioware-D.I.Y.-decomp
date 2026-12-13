@@ -7,7 +7,7 @@
 #define SetVisibleFalse_021f330c ov018_021f330c_usa_m2c
 #define OpenPromptWithModeFlag_021f3378 ov018_021f3378_usa_m2c
 #define SetSoundEditorPanelVisibilityNarrow_021f74d8 target_021f74d8
-#define SetSceneDirtyFlag target_020022b0
+#define ReturnToPreviousScene target_020022b0
 #define AnimatePromptTextFromTable target_02037cf8
 /* NAMES END */
 typedef unsigned int u32;
@@ -15,7 +15,7 @@ typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
 
- SetSceneDirtyFlag();
+ ReturnToPreviousScene();
  AnimatePromptTextFromTable();
  SetSoundEditorPanelVisibilityNarrow_021f74d8();
 extern u8 target_021a2b75;
@@ -23,7 +23,7 @@ extern u8 target_021a2b75;
 /* Marks the scene dirty through the scene manager and clears
  * target_021a2b75. */
 void ExitSceneAndClearFlag_021f3438(ArrangementScene *scene) {
-    SetSceneDirtyFlag(scene->sceneManager);
+    ReturnToPreviousScene(scene->sceneManager);
     if (target_021a2b75 != 0) {
         target_021a2b75 = 0;
     }

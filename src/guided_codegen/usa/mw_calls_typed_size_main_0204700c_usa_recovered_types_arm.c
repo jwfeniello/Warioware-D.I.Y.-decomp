@@ -3,19 +3,21 @@
 #define ExecuteScriptCommand main_0204700c_usa_recovered_types
 #define ConfigureScriptSceneEntry target_0204c908
 #define ShowScriptChoice target_0204cac4
+#define EndTutorialScript target_02046dc0
 #define PopScriptCallStack target_0203502c
 #define ScriptCallSubroutine target_020499a0
 #define RunScriptCallFrame target_020499f8
+#define gTutorialScript target_021cc990
 #define IsTutorialScriptDone target_02034e88
-#define ConfigureScriptAnimation target_020474e0
-#define WaitForScriptConditions target_020475ac
+#define ScriptCmdPlayAnimation target_020474e0
+#define ScriptCmdWait target_020475ac
 #define UpdateScriptPanelGuide target_020476d8
-#define MoveSceneScriptObject target_02047860
+#define ScriptCmdMoveBalloonPanel target_02047860
 #define ScriptCmdSelectMessage target_0204796c
-#define UpdateScriptEditorCursor target_02047a08
+#define ScriptCmdShowBalloonParts target_02047a08
 #define UpdateSoundEditorPanelAnimation target_02047bac
-#define MoveScriptPanel target_02047db4
-#define RunWindowTransition target_02047e20
+#define ScriptCmdMoveControl target_02047db4
+#define ScriptCmdMask target_02047e20
 #define SetWindowCoordinates target_020480cc
 #define SetScriptWindowParameters target_02048130
 #define MoveScriptWindow target_02048200
@@ -69,29 +71,29 @@
 #define ScriptCmdUpdateSceneControls target_0204bf48
 #define ScriptCmdSetBooleanFlag target_0204bff0
 #define ScriptCmdSetControlVisibility target_0204c4ec
-#define ResetScriptSceneState target_02046dc0
 /* NAMES END */
+#include "wwdiy/menu_ui.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 M2C_UNK PopScriptCallStack();
 M2C_UNK ScriptCallSubroutine();
 M2C_UNK RunScriptCallFrame();
-extern M2C_UNK target_021cc990;
+/* The tutorial script interpreter's state. */
+extern M2C_UNK gTutorialScript;
 s32 IsTutorialScriptDone();
-u8 ConfigureScriptAnimation();
-u8 WaitForScriptConditions();
+u8 ScriptCmdPlayAnimation();
+u8 ScriptCmdWait();
 u8 UpdateScriptPanelGuide();
-u8 MoveSceneScriptObject();
+u8 ScriptCmdMoveBalloonPanel();
 u8 ScriptCmdSelectMessage();
-u8 UpdateScriptEditorCursor();
+u8 ScriptCmdShowBalloonParts();
 u8 UpdateSoundEditorPanelAnimation();
-u8 MoveScriptPanel();
-u8 RunWindowTransition();
+u8 ScriptCmdMoveControl();
+u8 ScriptCmdMask();
 u8 SetWindowCoordinates();
 u8 SetScriptWindowParameters();
 u8 MoveScriptWindow();
@@ -149,241 +151,248 @@ u8 ScriptCmdSetBooleanFlag();
 u8 ScriptCmdSetControlVisibility();
 u8 ConfigureScriptSceneEntry();
 u8 ShowScriptChoice();
-void ResetScriptSceneState();
+void EndTutorialScript();
 
-u8 ExecuteScriptCommand(void *arg0, u32 arg1) {
-    void *menu_state = &target_021cc990;
-    u8 var_r4;
+/* Runs one command of the tutorial script for the event processor: each
+ * operation number calls its handler with the processor (the handlers
+ * read their operands from the interpreter state) and returns its result;
+ * 0x26-0x28 return from, call and run subroutines, 0x36 makes the
+ * processor wait, 0x24 just returns 1, 0x4B does nothing. 0, 0x4A and
+ * unknown operations end the script (EndTutorialScript) if the
+ * interpreter has finished. */
+u8 ExecuteScriptCommand(EventProc *proc, u32 operation) {
+    void *state = &gTutorialScript;
+    u8 result;
 
-    var_r4 = 0;
-    switch (arg1) {
+    result = 0;
+    switch (operation) {
     case 0x1:
-        var_r4 = ConfigureScriptAnimation();
+        result = ScriptCmdPlayAnimation(proc);
         break;
     case 0x2:
-        var_r4 = WaitForScriptConditions();
+        result = ScriptCmdWait(proc);
         break;
     case 0x3:
-        var_r4 = UpdateScriptPanelGuide();
+        result = UpdateScriptPanelGuide(proc);
         break;
     case 0x4:
-        var_r4 = MoveSceneScriptObject();
+        result = ScriptCmdMoveBalloonPanel(proc);
         break;
     case 0x5:
-        var_r4 = ScriptCmdSelectMessage();
+        result = ScriptCmdSelectMessage(proc);
         break;
     case 0x6:
-        var_r4 = UpdateScriptEditorCursor();
+        result = ScriptCmdShowBalloonParts(proc);
         break;
     case 0x7:
-        var_r4 = UpdateSoundEditorPanelAnimation();
+        result = UpdateSoundEditorPanelAnimation(proc);
         break;
     case 0x8:
-        var_r4 = MoveScriptPanel();
+        result = ScriptCmdMoveControl(proc);
         break;
     case 0x9:
-        var_r4 = RunWindowTransition();
+        result = ScriptCmdMask(proc);
         break;
     case 0xA:
-        var_r4 = ScriptCmdSetControlVisibility(arg0, M2C_FIELD(arg0, s32 *, 0x124));
+        result = ScriptCmdSetControlVisibility(proc, proc->mask);
         break;
     case 0xB:
-        var_r4 = SetWindowCoordinates();
+        result = SetWindowCoordinates(proc);
         break;
     case 0xC:
-        var_r4 = SetScriptWindowParameters();
+        result = SetScriptWindowParameters(proc);
         break;
     case 0xD:
-        var_r4 = MoveScriptWindow();
+        result = MoveScriptWindow(proc);
         break;
     case 0xE:
-        var_r4 = SelectScriptObjectAtPoint();
+        result = SelectScriptObjectAtPoint(proc);
         break;
     case 0xF:
-        var_r4 = SetScriptSlotFlags();
+        result = SetScriptSlotFlags(proc);
         break;
     case 0x10:
-        var_r4 = ClearScriptObjectSlotFromArg();
+        result = ClearScriptObjectSlotFromArg(proc);
         break;
     case 0x11:
-        var_r4 = target_020486d4();
+        result = target_020486d4(proc);
         break;
     case 0x12:
-        var_r4 = ReadEntryFlagByte();
+        result = ReadEntryFlagByte(proc);
         break;
     case 0x13:
-        var_r4 = ScriptCmdSetObjectVisibleFlag();
+        result = ScriptCmdSetObjectVisibleFlag(proc);
         break;
     case 0x14:
-        var_r4 = ReadSlotCoordinates();
+        result = ReadSlotCoordinates(proc);
         break;
     case 0x15:
-        var_r4 = ScriptCmdWaitTouchInput();
+        result = ScriptCmdWaitTouchInput(proc);
         break;
     case 0x16:
-        var_r4 = ShowScriptMessage();
+        result = ShowScriptMessage(proc);
         break;
     case 0x17:
-        var_r4 = ShowScriptChoice();
+        result = ShowScriptChoice(proc);
         break;
     case 0x18:
-        var_r4 = ShowScriptChoice();
+        result = ShowScriptChoice(proc);
         break;
     case 0x19:
-        var_r4 = ScriptCmdCastObject();
+        result = ScriptCmdCastObject(proc);
         break;
     case 0x1A:
-        var_r4 = SetScriptFlag();
+        result = SetScriptFlag(proc);
         break;
     case 0x1B:
-        var_r4 = PlayRecordedInput();
+        result = PlayRecordedInput(proc);
         break;
     case 0x1C:
-        var_r4 = PlayScriptedTouchGesture();
+        result = PlayScriptedTouchGesture(proc);
         break;
     case 0x1D:
-        var_r4 = ReadTouchSampleToScriptVariables();
+        result = ReadTouchSampleToScriptVariables(proc);
         break;
     case 0x1E:
-        var_r4 = ReadSceneValuesToScriptVariables();
+        result = ReadSceneValuesToScriptVariables(proc);
         break;
     case 0x1F:
-        var_r4 = ScriptResetVariableSlot();
+        result = ScriptResetVariableSlot(proc);
         break;
     case 0x20:
-        var_r4 = InvokeScriptCallback();
+        result = InvokeScriptCallback(proc);
         break;
     case 0x22:
-        var_r4 = ConfigureScriptSceneEntry();
+        result = ConfigureScriptSceneEntry(proc);
         break;
     case 0x21:
-        var_r4 = ScriptInvokeCallback();
+        result = ScriptInvokeCallback(proc);
         break;
     case 0x23:
-        var_r4 = ConfigureScriptSceneEntry();
+        result = ConfigureScriptSceneEntry(proc);
         break;
     case 0x24:
-        var_r4 = 1;
+        result = 1;
         break;
     case 0x25:
-        var_r4 = JumpToScriptChoiceLabel();
+        result = JumpToScriptChoiceLabel(proc);
         break;
     case 0x27:
-        ScriptCallSubroutine();
+        ScriptCallSubroutine(proc);
         break;
     case 0x26:
-        PopScriptCallStack(menu_state);
+        PopScriptCallStack(state);
         break;
     case 0x28:
-        RunScriptCallFrame();
+        RunScriptCallFrame(proc);
         break;
     case 0x29:
-        var_r4 = AssignScriptVariable();
+        result = AssignScriptVariable(proc);
         break;
     case 0x2A:
-        var_r4 = EvaluateIntegerCommand();
+        result = EvaluateIntegerCommand(proc);
         break;
     case 0x2B:
-        var_r4 = BranchOnIntegerComparison();
+        result = BranchOnIntegerComparison(proc);
         break;
     case 0x2C:
-        var_r4 = BranchOnInputState();
+        result = BranchOnInputState(proc);
         break;
     case 0x2D:
-        var_r4 = BranchOnSlotState();
+        result = BranchOnSlotState(proc);
         break;
     case 0x2E:
-        var_r4 = BranchOnPointInSlot();
+        result = BranchOnPointInSlot(proc);
         break;
     case 0x2F:
-        var_r4 = BranchOnSceneValue_0204a148();
+        result = BranchOnSceneValue_0204a148(proc);
         break;
     case 0x30:
-        var_r4 = BranchOnSceneValue_0204a1ec();
+        result = BranchOnSceneValue_0204a1ec(proc);
         break;
     case 0x31:
-        var_r4 = BranchOnSceneValue_0204a290();
+        result = BranchOnSceneValue_0204a290(proc);
         break;
     case 0x32:
-        var_r4 = BranchOnSceneSelection();
+        result = BranchOnSceneSelection(proc);
         break;
     case 0x33:
-        var_r4 = BranchOnSceneValue_0204a410();
+        result = BranchOnSceneValue_0204a410(proc);
         break;
     case 0x34:
-        var_r4 = BranchOnSceneValue_0204a4b8();
+        result = BranchOnSceneValue_0204a4b8(proc);
         break;
     case 0x35:
-        var_r4 = BranchOnSceneValue_0204a560();
+        result = BranchOnSceneValue_0204a560(proc);
         break;
     case 0x36:
-        M2C_FIELD(arg0, s8 *, 0xD5) = 1;
+        proc->waiting = 1;
         break;
     case 0x37:
-        var_r4 = ScriptCmdCallEditorHandler57ac();
+        result = ScriptCmdCallEditorHandler57ac(proc);
         break;
     case 0x38:
-        var_r4 = ScriptCmdCallEditorHandler5800();
+        result = ScriptCmdCallEditorHandler5800(proc);
         break;
     case 0x39:
-        var_r4 = target_0204a69c();
+        result = target_0204a69c(proc);
         break;
     case 0x3A:
-        var_r4 = PrepareScriptSceneData();
+        result = PrepareScriptSceneData(proc);
         break;
     case 0x3B:
-        var_r4 = DispatchSceneSlotCommand();
+        result = DispatchSceneSlotCommand(proc);
         break;
     case 0x3C:
-        var_r4 = RunTimedSceneAction();
+        result = RunTimedSceneAction(proc);
         break;
     case 0x3D:
-        var_r4 = SetSceneOption();
+        result = SetSceneOption(proc);
         break;
     case 0x3E:
-        var_r4 = SetSceneScriptParameters();
+        result = SetSceneScriptParameters(proc);
         break;
     case 0x3F:
-        var_r4 = ApplyCommandAtPosition();
+        result = ApplyCommandAtPosition(proc);
         break;
     case 0x40:
-        var_r4 = InitSoundEditorPanelControls();
+        result = InitSoundEditorPanelControls(proc);
         break;
     case 0x41:
-        var_r4 = ScriptCmdCallSoundHandler();
+        result = ScriptCmdCallSoundHandler(proc);
         break;
     case 0x42:
-        var_r4 = ScriptCmdCloseSceneMeter();
+        result = ScriptCmdCloseSceneMeter(proc);
         break;
     case 0x43:
-        var_r4 = SetScriptSceneFlag();
+        result = SetScriptSceneFlag(proc);
         break;
     case 0x44:
-        var_r4 = ScriptCmdSetEditorFlag();
+        result = ScriptCmdSetEditorFlag(proc);
         break;
     case 0x45:
-        var_r4 = SetScriptControlVisibility();
+        result = SetScriptControlVisibility(proc);
         break;
     case 0x46:
-        var_r4 = GetScriptObjectMessage();
+        result = GetScriptObjectMessage(proc);
         break;
     case 0x47:
-        var_r4 = RunTimedSceneCommand();
+        result = RunTimedSceneCommand(proc);
         break;
     case 0x48:
-        var_r4 = ScriptCmdUpdateSceneControls();
+        result = ScriptCmdUpdateSceneControls(proc);
         break;
     case 0x49:
-        var_r4 = ScriptCmdSetBooleanFlag();
+        result = ScriptCmdSetBooleanFlag(proc);
         break;
     case 0x4B: break;
     default:
     case 0x0:
     case 0x4A:
-        if (IsTutorialScriptDone(menu_state) != 0) {
-            ResetScriptSceneState(arg0);
+        if (IsTutorialScriptDone(state) != 0) {
+            EndTutorialScript(proc);
         }
         break;
     }
-    return var_r4;
+    return result;
 }

@@ -11,15 +11,15 @@ extern "C" int AddCollectedItem(SaveRecord *save, int item, int ignoreLimit) {
     return 0;
   if (!ignoreLimit && save->itemsToday >= SAVE_ITEMS_PER_DAY)
     return 0;
-  u8 count = save->collectedCount;
+  u8 count = save->threadCount;
   if (count >= SAVE_COLLECTION)
     return 0;
   for (int i = 0; i < count; ++i)
-    if (save->collectedOrder[i] == item - 1)
+    if (save->threadOrder[i] == item - 1)
       return 0;
-  save->collectedOwned[item - 1] = 1;
-  save->collectedOrder[save->collectedCount] = item - 1;
-  ++save->collectedCount;
+  save->threadStates[item - 1] = 1;
+  save->threadOrder[save->threadCount] = item - 1;
+  ++save->threadCount;
   ++save->itemsToday;
   return 1;
 }

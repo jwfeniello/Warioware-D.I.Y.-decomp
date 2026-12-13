@@ -1,19 +1,17 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitProfileSelectionSceneDisplay ov006_021debac_usa_register_args
-#define gScreens target_020c94f4
+#define InitFactoryDisplay ov006_021debac_usa_register_args
 #define AttachChildToVector_02010eb0 target_02010eb0
 #define gBgLayers target_021a0ad0
 #define SetControlVisibility target_0200ea20
 #define AttachSpriteWidgetToVector target_020114b0
 #define LoadCharacterGraphicsFile target_020088e0
 #define LoadScreenTilemap target_02009380
-#define gPalettes target_021a0a6c
+#define gScreens target_020c94f4
 #define LoadTwoResources target_0200136c
 #define LoadBackgroundDefault target_02007f08
-#define gSubBg1 target_021a0b34
-#define gMessageBank target_021a2760
 #define gSaveManager target_021a2d24
+#define gMessageBank target_021a2760
 #define LoadCanvasCharFileWithFormat target_01ff8540
 #define CheckFileExistsWhenIdle target_0200604c
 #define LoadAndRegisterPaletteFile target_0200b288
@@ -32,615 +30,256 @@
 #define InitMicSampler target_02018318
 #define InitializeScenePromptControls target_02035678
 #define InitSceneFadeAnimation target_02039948
-#define InitializeNameKeyboardLayout target_0203ac8c
-#define OpenTextEditorField target_0203cd4c
+#define LoadKeyboard target_0203ac8c
+#define ShowKeyboardRandomButton target_0203cd4c
 #define CallLoadCanvasTextScreen target_02043688
-#define SetBackgroundControlValue target_02043aa0
-#define ReleaseSceneResources_021df3d4 target_021df3d4
+#define OpenMessageWindow target_02043aa0
+#define ReleaseFactoryResources target_021df3d4
+#define gPalettes target_021a0a6c
+#define gSubBg1 target_021a0b34
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
+#include "wwdiy/factory_settings.h"
+#include "wwdiy/save.h"
 typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
 
-struct Data_DestructSceneBase_arg0 {
-    u32 field_0;
-    u32 field_4;
-    u32 field_8;
-    u32 field_c;
-    u32 field_10;
-    u32 field_14;
-    u32 field_18;
-    u32 field_1c;
-    u32 field_20;
-    u32 field_24;
-    u32 field_28;
-    u32 field_2c;
-    u32 field_30;
-    u32 field_34;
-    u32 field_38;
-    u32 field_3c;
-    u32 field_40;
-    u32 field_44;
-    u32 field_48;
-    u32 field_4c;
-    u32 field_50;
-    u32 field_54;
-    u32 field_58;
-    u32 field_5c;
-    u32 field_60;
-    u32 field_64;
-    u32 field_68;
-    u32 field_6c;
-    u32 field_70;
-    u32 field_74;
-    u32 field_78;
-    u32 field_7c;
-    u32 field_80;
-    u32 field_84;
-    u32 field_88;
-    u32 field_8c;
-    u32 field_90;
-    u32 field_94;
-    u32 field_98;
-    u32 field_9c;
-    u32 field_a0;
-    u32 field_a4;
-    u32 field_a8;
-    u32 field_ac;
-    u32 field_b0;
-    u32 field_b4;
-    u32 field_b8;
-    u32 field_bc;
-    u32 field_c0;
-    u32 field_c4;
-    u32 field_c8;
-    u32 field_cc;
-    u32 field_d0;
-    u32 field_d4;
-    u32 field_d8;
-    u32 field_dc;
-    u32 field_e0;
-    u32 field_e4;
-    u32 field_e8;
-    u32 field_ec;
-    u32 field_f0;
-    u32 field_f4;
-    u8 field_f8;
-    u8 padding_f9[3];
-    u32 field_fc;
-    u8 field_100;
-    u8 padding_101[3];
-    u32 field_104;
-    u8 field_108;
-    u8 padding_109[3];
-    u32 field_10c;
-    u8 field_110;
-    u8 padding_111[3];
-    u32 field_114;
-    u32 field_118;
-    u32 field_11c;
-    u32 field_120;
-    u32 field_124;
-    u32 field_128;
-    u32 field_12c;
-    u32 field_130;
-    u32 field_134;
-    u32 field_138;
-    u32 field_13c;
-    u32 field_140;
-    u32 field_144;
-    u32 field_148;
-    u32 field_14c;
-    u32 field_150;
-    u32 field_154;
-    u32 field_158;
-    u32 field_15c;
-    u32 field_160;
-    u32 field_164;
-    u32 field_168;
-    u32 field_16c;
-    u32 field_170;
-    u32 field_174;
-    u32 field_178;
-    u32 field_17c;
-    u32 field_180;
-    u32 field_184;
-    u32 field_188;
-    u32 field_18c;
-    u32 field_190;
-    u32 field_194;
-    u32 field_198;
-    u32 field_19c;
-    u32 field_1a0;
-    u32 field_1a4;
-    u32 field_1a8;
-    u32 field_1ac;
-    u32 field_1b0;
-    u32 field_1b4;
-    u32 field_1b8;
-    u32 field_1bc;
-    u32 field_1c0;
-    u32 field_1c4;
-    u32 field_1c8;
-    u32 field_1cc;
-    u32 field_1d0;
-    u8 padding_1d4[8];
-    u32 field_1dc;
-    u32 field_1e0;
-    u32 field_1e4;
-    u32 field_1e8;
-    u32 field_1ec;
-    u32 field_1f0;
-    u32 field_1f4;
-    u32 field_1f8;
-    u32 field_1fc;
-    u32 field_200;
-    u32 field_204;
-    u32 field_208;
-    u32 field_20c;
-    u32 field_210;
-    u32 field_214;
-    u32 field_218;
-    u32 field_21c;
-    u8 field_220;
-    u8 padding_221[3];
-    u32 field_224;
-    u8 field_228;
-    u8 padding_229[3];
-    u32 field_22c;
-    u8 field_230;
-    u8 padding_231[3];
-    u32 field_234;
-    u8 field_238;
-    u8 padding_239[3];
-    u32 field_23c;
-    u32 field_240;
-    u32 field_244;
-    u32 field_248;
-    u32 field_24c;
-    u32 field_250;
-    u32 field_254;
-    u8 field_258;
-    u8 field_259;
-    u8 padding_25a[2];
-    u32 field_25c;
-    u32 field_260;
-    u32 field_264;
-};
-struct Data_FillTilemapRange_arg0 {
-    u8 padding_0[8];
-    u16 field_8;
-};
-struct Data_SetSpriteAnimationIndex_arg0 {
-    u8 padding_0[120];
-    s16 field_78;
-};
-struct Data_SetControlVisibility_arg0 {
-    u8 padding_0[32];
-    u8 field_20;
-    u8 field_21;
-};
-struct Data_AttachChildToVector_02010eb0_arg0 {
-    u8 padding_0[204];
-    u32 field_cc;
-    u32 field_d0;
-};
-struct Data_SetSpriteAnimParams_arg0 {
-    u8 padding_0[224];
-    u32 field_e0;
-    u32 field_e4;
-};
-struct Data_InitializeScenePromptControls_arg0 {
-    u8 padding_0[272];
-    u32 field_110;
-    u32 field_114;
-    u32 field_118;
-    u32 field_11c;
-    u8 padding_120[157];
-    u8 field_1bd;
-    u8 padding_1be[54];
-    u32 field_1f4;
-    u8 padding_1f8[124];
-    u32 field_274;
-    u8 padding_278[352];
-    u16 field_3d8;
-    u8 padding_3da[10];
-    u32 field_3e4;
-    u8 padding_3e8[352];
-    u16 field_548;
-    u8 padding_54a[10];
-    u32 field_554;
-    u8 padding_558[352];
-    u16 field_6b8;
-    u8 padding_6ba[10];
-    u32 field_6c4;
-    u8 padding_6c8[352];
-    u16 field_828;
-    u8 padding_82a[10];
-    u32 field_834;
-    u8 padding_838[364];
-    u32 field_9a4;
-    u8 padding_9a8[352];
-    u16 field_b08;
-    u8 padding_b0a[10];
-    u32 field_b14;
-    u8 padding_b18[352];
-    u16 field_c78;
-    u8 padding_c7a[42];
-    u8 field_ca4;
-    u8 padding_ca5[59];
-    u32 field_ce0;
-    u32 field_ce4;
-};
-struct Data_InitializeNameKeyboardLayout_arg0 {
-    u8 padding_0[216];
-    u32 field_d8;
-    u32 field_dc;
-    u32 field_e0;
-    u32 field_e4;
-    u8 padding_e8[46060];
-    u32 field_b4d4;
-    u8 padding_b4d8[332];
-    u8 field_b624;
-    u8 field_b625;
-};
-struct Data_SetBackgroundControlValue_arg0 {
-    u8 padding_0[80];
-    u32 field_50;
-    u8 padding_54[104];
-    u32 field_bc;
-    u8 padding_c0[12];
-    u8 field_cc;
-};
-struct Data_Class_CFactory {
-    u32 field_0;
-    u8 padding_4[52];
-    u32 field_38;
-    u8 padding_3c[9356];
-    u32 field_24c8;
-    u32 field_24cc;
-    u32 field_24d0;
-    u32 field_24d4;
-    u8 padding_24d8[168];
-    u32 field_2580;
-    u8 padding_2584[2788];
-    u32 field_3068;
-    u8 padding_306c[3740];
-    u32 field_3f08;
-    u8 padding_3f0c[2136];
-    u32 field_4764;
-    u32 field_4768;
-    u8 padding_476c[1096];
-    u32 field_4bb4;
-    u32 field_4bb8;
-    u8 padding_4bbc[340];
-    u32 field_4d10;
-    u8 padding_4d14[2008];
-    u32 field_54ec;
-    u32 field_54f0;
-    u8 padding_54f4[50928];
-    u32 field_11be4;
-    u8 padding_11be8[4];
-    u32 field_11bec;
-    u32 field_11bf0;
-};
-extern M2C_UNK target_021a0b20;
-extern M2C_UNK gSubBg1;
-extern M2C_UNK target_021a4d24;
-extern s32 target_020ca010;
-extern s32 gPalettes;
-extern s32 gBgLayers;
-extern s32 gMessageBank;
-extern s32 gSaveManager;
-extern s32 target_021e136c;
-extern s32 target_021e13ac;
-extern s32 target_021e146c;
-extern s32 target_021e1a2c;
-extern s32 target_021e1aec;
-extern s32 target_021e1da4;
-extern s32 target_021e1ea4;
-extern s32 target_021e2064;
-extern s32 target_021e2074;
-extern s32 target_021e2080;
-extern s32 target_021e208c;
-extern s32 target_021e209c;
-extern s32 target_021e20ac;
-extern s32 target_021e20bc;
-extern s32 target_021e20cc;
-extern s32 target_021e20d8;
-extern s32 target_021e20e4;
-extern s32 target_021e20f0;
-extern s32 target_021e2104;
-extern s32 target_021e2118;
-extern struct Data_DestructSceneBase_arg0 gScreens;
-extern struct Data_FillTilemapRange_arg0 target_021a0b48;
-s32 LoadCanvasCharFileWithFormat(void *, M2C_UNK *, s32, s32);
-s32 CheckFileExistsWhenIdle(void *, s32);
-u32 * LoadAndRegisterPaletteFile(void *, M2C_UNK *, s32);
-u32 * LoadAndRegisterTextureFile(void *, M2C_UNK *, s32);
-void LoadTwoResources(M2C_UNK *);
-void ResetScreenSettings(struct Data_DestructSceneBase_arg0 *);
-void ApplyDisplaySettings(void *);
-void StartScreenFadeOnce(void *, s32);
-void LoadBackgroundDefault(M2C_UNK *, s32, M2C_UNK *, s32);
-void LoadCharacterGraphicsFile(s32, M2C_UNK *, s32, s32);
-void AllocateTileBuffer(void *, u32);
-void FillTilemapRange(struct Data_FillTilemapRange_arg0 *, u16);
-void LoadScreenTilemap(void *, M2C_UNK *, s32, s32);
-void ResetBackgroundLayers(M2C_UNK *);
-void ReloadBackgroundPalettes(M2C_UNK *);
-void SetSpriteAnimationIndex(struct Data_SetSpriteAnimationIndex_arg0 *, s16);
-void LoadSceneCharResource(s32, M2C_UNK *, s32, s32);
-void LoadMessageBank(M2C_UNK *, s32);
-void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
-void AttachChildToVector_02010eb0(struct Data_AttachChildToVector_02010eb0_arg0 *, void *);
-void AttachSpriteWidgetToVector(void *, void *, M2C_UNK *, s32, void *, s32, s32, s32);
-void SetSpriteAnimParams(struct Data_SetSpriteAnimParams_arg0 *, s32, s32, s32);
-void InitMicSampler(void *);
-void InitializeScenePromptControls(struct Data_InitializeScenePromptControls_arg0 *);
-void InitSceneFadeAnimation(void *);
-void InitializeNameKeyboardLayout(struct Data_InitializeNameKeyboardLayout_arg0 *, s32, s32, s32, s32);
-void OpenTextEditorField(void *, s32);
+/* The display settings of both screens as this function sets them up:
+ * gScreens (wwdiy/scene.h) with the words it stores named after their
+ * offsets. */
+typedef struct ScreenSetup {
+    int unknown00;
+    int unknown04;
+    int unknown08;
+    int unknown0C;
+    int layers;                    /* 0x10 ScreenSettings.layers */
+    int unknown14;
+    int pad18[2];
+    int unknown20;
+    int unknown24;
+    int pad28[2];
+    int unknown30;
+    int unknown34;
+    int pad38[4];
+    int unknown48;
+    int unknown4C;
+    int unknown50;
+    int pad54[3];
+    int unknown60;
+    int unknown64;
+    int unknown68;
+    int unknown6C;
+    int unknown70;
+    int pad74[(0x128 - 0x74) / 4];
+} ScreenSetup;
+FACTORY_CHECK(sizeof(ScreenSetup) == sizeof(ScreenSettings));
+FACTORY_FIELD(ScreenSetup, unknown70, 0x70);
+#define gScreenSetup ((ScreenSetup *)gScreens)
+
+/* data_020ca010, the sound manager. */
+extern u8 target_020ca010[];
+extern SaveManager gSaveManager;
+extern u8 gSaveRecord2000[];
+extern u8 gMessageBank[];
+/* File names (data_ov006_021e20..): */
+extern u8 target_021e2064[];       /* "Menu/Factory" */
+extern u8 target_021e2074[];       /* "FactB.NCLR" */
+extern u8 target_021e2080[];       /* "FactO.NCLR" */
+extern u8 target_021e208c[];       /* "FactBB.NCGR.P" */
+extern u8 target_021e209c[];       /* "FactBT.NCGR.P" */
+extern u8 target_021e20ac[];       /* "FactO.NCGR.P" */
+extern u8 target_021e20bc[];       /* "FactMenuB.NSCR" */
+extern u8 target_021e20cc[];       /* "FactO.NCER" */
+extern u8 target_021e20d8[];       /* "FactO.NANR" */
+extern u8 target_021e20e4[];       /* "Menu/Misc" */
+extern u8 target_021e20f0[];       /* "MBaseBWindow0.NCGR" */
+extern u8 target_021e2104[];       /* "MBaseWindow1.NSCR" */
+extern u8 target_021e2118[];       /* "MBaseWindow2.NSCR" */
+/* Layout tables (FactoryLayout records) of the sprite arrays: */
+extern FactoryLayout target_021e136c[];    /* micMeter */
+extern FactoryLayout target_021e13ac[];    /* titleSprites */
+extern FactoryLayout target_021e146c[];    /* brandSprites */
+extern FactoryLayout target_021e1a2c[];    /* soundOptions */
+extern FactoryLayout target_021e1aec[];    /* eraseSprites */
+extern FactoryLayout target_021e1da4[];    /* buttons */
+extern FactoryLayout target_021e1ea4[];    /* menuItems */
+int LoadCanvasCharFileWithFormat(CanvasSurface *, u8 *, int, int);
+int CheckFileExistsWhenIdle(u8 *, int);
+void *LoadAndRegisterPaletteFile(int *, u8 *, int);
+void *LoadAndRegisterTextureFile(int *, u8 *, int);
+void LoadTwoResources(u8 *);
+void ResetScreenSettings(ScreenSettings *);
+void ApplyDisplaySettings(ScreenSettings *);
+void StartScreenFadeOnce(u8 *, int);
+void LoadBackgroundDefault(PaletteBuffer *, int, u8 *, int);
+void LoadCharacterGraphicsFile(int, u8 *, int, int);
+void AllocateTileBuffer(BgLayer *, unsigned);
+void FillTilemapRange(BgLayer *, unsigned short);
+void LoadScreenTilemap(void *, u8 *, int, int);
+void ResetBackgroundLayers(BgLayer *);
+void ReloadBackgroundPalettes(BgLayer *);
+void SetSpriteAnimationIndex(void *, short);
+void LoadSceneCharResource(int, u8 *, int, int);
+void LoadMessageBank(u8 *, int);
+void SetControlVisibility(void *, int);
+void AttachChildToVector_02010eb0(SceneList *, void *);
+void AttachSpriteWidgetToVector(SceneList *, FactorySprite *, FactoryLayout *, int, void *receiver,
+                                int palette, int characters, int);
+void SetSpriteAnimParams(MenuPromptSprite *, int, int, int);
+void InitMicSampler(FactoryMicInput *);
+void InitializeScenePromptControls(FactoryScene *);
+void InitSceneFadeAnimation(FactorySprite *);
+void LoadKeyboard(Keyboard *, int, int, int, int);
+void ShowKeyboardRandomButton(Keyboard *, int);
 void CallLoadCanvasTextScreen(void *);
-void SetBackgroundControlValue(struct Data_SetBackgroundControlValue_arg0 *, s32);
-void ReleaseSceneResources_021df3d4(struct Data_Class_CFactory *);
+void OpenMessageWindow(void *, int);
+void ReleaseFactoryResources(FactoryScene *);
 
-void InitProfileSelectionSceneDisplay(struct Data_Class_CFactory *arg0) {
-    s32 outgoing_c;
-    s32 outgoing_8;
-    s32 outgoing_4;
-    void *outgoing_0;
-    s32 var_r2_5;
-    struct Data_Class_CFactory *var_r0;
-    struct Data_Class_CFactory *var_r0_2;
-    struct Data_Class_CFactory *var_r0_3;
-    struct Data_Class_CFactory *var_r0_4;
-    struct Data_Class_CFactory *var_r0_5;
-    struct Data_Class_CFactory *var_r1;
-    struct Data_Class_CFactory *var_r1_2;
-    struct Data_Class_CFactory *var_r1_3;
-    struct Data_Class_CFactory *var_r1_4;
-    struct Data_Class_CFactory *var_r2;
-    struct Data_Class_CFactory *var_r2_2;
-    struct Data_Class_CFactory *var_r2_3;
-    struct Data_Class_CFactory *var_r2_4;
-    struct Data_Class_CFactory *var_r2_6;
-    struct Data_Class_CFactory *var_r3;
-    struct Data_Class_CFactory *var_r3_2;
-    struct Data_Class_CFactory *var_r3_3;
-    u32 *temp_r0;
+/* The scene's control, the receiver of every callback, from the scene: a
+ * C++ conversion to a base class, so a null scene gives null. Written as
+ * an assignment and an if (a GNU statement expression), the shape the
+ * retail code has; the ?: form compiles differently. */
+#define CONTROL_OF(scene) ({     void *control_ = (scene);     if ((scene) != 0) {         control_ = &(scene)->base.control;     }     control_; })
 
-    ReleaseSceneResources_021df3d4(arg0);
-    InitializeScenePromptControls((struct Data_InitializeScenePromptControls_arg0 *) arg0);
-    LoadMessageBank(&gMessageBank, 0x18);
-    ResetScreenSettings(&gScreens);
-    gScreens.field_130 = 1;
-    gScreens.field_138 = 0x15;
-    gScreens.field_194 = 0;
-    gScreens.field_190 = 1;
-    gScreens.field_198 = 2;
-    gScreens.field_18c = 3;
-    gScreens.field_13c = 0;
-    gScreens.field_14c = 1;
-    gScreens.field_15c = 0;
-    gScreens.field_178 = 1;
-    gScreens.field_148 = 1;
-    gScreens.field_158 = 5;
-    gScreens.field_170 = 3;
-    gScreens.field_188 = 7;
-    gScreens.field_4 = 0;
-    gScreens.field_10 = 0x13;
-    gScreens.field_68 = 0;
-    gScreens.field_70 = 1;
-    gScreens.field_6c = 2;
-    gScreens.field_64 = 3;
-    gScreens.field_14 = 0;
-    gScreens.field_24 = 0;
-    gScreens.field_34 = 0;
-    gScreens.field_4c = 0;
-    gScreens.field_20 = 1;
-    gScreens.field_30 = 6;
-    gScreens.field_48 = 3;
-    gScreens.field_60 = 1;
-    ApplyDisplaySettings(&gScreens);
-    LoadTwoResources(&target_021e2064);
-    LoadBackgroundDefault(&gPalettes, 0x34, &target_021e2074, 0);
-    LoadBackgroundDefault(&gPalettes, 0x38, &target_021e2080, 0);
-    LoadCharacterGraphicsFile(0x14, &target_021e208c, 0, 1);
-    LoadCharacterGraphicsFile(0x15, &target_021e208c, 0, 1);
-    LoadCharacterGraphicsFile(0x16, &target_021e208c, 0, 1);
-    LoadCharacterGraphicsFile(0x24, &target_021e209c, 0, 1);
-    LoadCharacterGraphicsFile(0x25, &target_021e209c, 0, 1);
-    LoadSceneCharResource(0x30, &target_021e20ac, 0, 1);
-    ResetBackgroundLayers(&gBgLayers);
+/* Builds the screen: frees what was loaded, sets up both screens' display
+ * settings and BG layers, loads the Factory graphics (palettes, BG
+ * characters, the menu tilemap on sub BG0 and main BG0, the sprite cells
+ * and animations) and the prompt window graphics from Menu/Misc. It then
+ * attaches the sprite arrays to their lists, hides the menu items the save
+ * has not unlocked (moving the selection off them), attaches everything to
+ * the scene control, sets up the keyboard, the prompt sprite, the fade and
+ * the microphone, and starts the message bar and the screen fade. */
+void InitFactoryDisplay(FactoryScene *scene) {
+    ReleaseFactoryResources(scene);
+    InitializeScenePromptControls(scene);
+    LoadMessageBank(gMessageBank, FACTORY_MESSAGE_BANK);
+    ResetScreenSettings(gScreens);
+    gScreenSetup[SCREEN_SUB].unknown08 = 1;
+    gScreenSetup[SCREEN_SUB].layers = SCREEN_LAYER_BG0 | SCREEN_LAYER_BG2 | SCREEN_LAYER_OBJ;
+    gScreenSetup[SCREEN_SUB].unknown6C = 0;
+    gScreenSetup[SCREEN_SUB].unknown68 = 1;
+    gScreenSetup[SCREEN_SUB].unknown70 = 2;
+    gScreenSetup[SCREEN_SUB].unknown64 = 3;
+    gScreenSetup[SCREEN_SUB].unknown14 = 0;
+    gScreenSetup[SCREEN_SUB].unknown24 = 1;
+    gScreenSetup[SCREEN_SUB].unknown34 = 0;
+    gScreenSetup[SCREEN_SUB].unknown50 = 1;
+    gScreenSetup[SCREEN_SUB].unknown20 = 1;
+    gScreenSetup[SCREEN_SUB].unknown30 = 5;
+    gScreenSetup[SCREEN_SUB].unknown48 = 3;
+    gScreenSetup[SCREEN_SUB].unknown60 = 7;
+    gScreenSetup[SCREEN_MAIN].unknown04 = 0;
+    gScreenSetup[SCREEN_MAIN].layers = SCREEN_LAYER_BG0 | FACTORY_LAYER_BG1 | SCREEN_LAYER_OBJ;
+    gScreenSetup[SCREEN_MAIN].unknown68 = 0;
+    gScreenSetup[SCREEN_MAIN].unknown70 = 1;
+    gScreenSetup[SCREEN_MAIN].unknown6C = 2;
+    gScreenSetup[SCREEN_MAIN].unknown64 = 3;
+    gScreenSetup[SCREEN_MAIN].unknown14 = 0;
+    gScreenSetup[SCREEN_MAIN].unknown24 = 0;
+    gScreenSetup[SCREEN_MAIN].unknown34 = 0;
+    gScreenSetup[SCREEN_MAIN].unknown4C = 0;
+    gScreenSetup[SCREEN_MAIN].unknown20 = 1;
+    gScreenSetup[SCREEN_MAIN].unknown30 = 6;
+    gScreenSetup[SCREEN_MAIN].unknown48 = 3;
+    gScreenSetup[SCREEN_MAIN].unknown60 = 1;
+    ApplyDisplaySettings(gScreens);
+    LoadTwoResources(target_021e2064);
+    LoadBackgroundDefault(gPalettes, 0x34, target_021e2074, 0);
+    LoadBackgroundDefault(gPalettes, 0x38, target_021e2080, 0);
+    LoadCharacterGraphicsFile(0x14, target_021e208c, 0, 1);
+    LoadCharacterGraphicsFile(0x15, target_021e208c, 0, 1);
+    LoadCharacterGraphicsFile(0x16, target_021e208c, 0, 1);
+    LoadCharacterGraphicsFile(0x24, target_021e209c, 0, 1);
+    LoadCharacterGraphicsFile(0x25, target_021e209c, 0, 1);
+    LoadSceneCharResource(0x30, target_021e20ac, 0, 1);
+    ResetBackgroundLayers(gBgLayers);
     AllocateTileBuffer(&gSubBg1, 3U);
-    ReloadBackgroundPalettes(&gBgLayers);
-    M2C_FIELD(&gBgLayers, s8 *, 0x60) = 1;
-    M2C_FIELD(&gBgLayers, s8 *, 0x74) = 1;
-    M2C_FIELD(&gBgLayers, s8 *, 0x88) = 1;
-    M2C_FIELD(&gBgLayers, s8 *, 0x10) = 1;
-    M2C_FIELD(&gBgLayers, s8 *, 0x24) = 1;
-    M2C_FIELD(&gBgLayers, s8 *, 0x38) = 1;
-    M2C_FIELD(&gBgLayers, s8 *, 0x4C) = 1;
-    LoadScreenTilemap(&target_021a0b20, &target_021e20bc, 0, 0);
-    LoadScreenTilemap(&gBgLayers, &target_021e20bc, 0, 0);
-    arg0->field_24c8 = (u32) LoadAndRegisterPaletteFile(&arg0->padding_3c[0x494] + 0x2000, &target_021e20cc, 0);
-    arg0->field_24cc = (u32) LoadAndRegisterTextureFile(&arg0->padding_3c[0x98] + 0x2400, &target_021e20d8, 0);
-    LoadTwoResources(&target_021e20e4);
-    LoadCanvasCharFileWithFormat(&arg0->padding_3c[0x9C] + 0x2400, &target_021e20f0, 0, 0);
-    LoadScreenTilemap(((void *)arg0) + 0x2500, &target_021e2104, 0, 0);
-    LoadScreenTilemap(&arg0->padding_3c[0xD8] + 0x2400, &target_021e2118, 0, 0);
-    var_r0 = arg0;
-    if (arg0 != NULL) {
-        var_r0 = (struct Data_Class_CFactory *) &arg0->field_38;
+    ReloadBackgroundPalettes(gBgLayers);
+    gBgLayers[4].visible = 1;
+    gBgLayers[5].visible = 1;
+    gBgLayers[6].visible = 1;
+    gBgLayers[0].visible = 1;
+    gBgLayers[1].visible = 1;
+    gBgLayers[2].visible = 1;
+    gBgLayers[3].visible = 1;
+    LoadScreenTilemap(&gSubBg0, target_021e20bc, 0, 0);
+    LoadScreenTilemap(gBgLayers, target_021e20bc, 0, 0);
+    scene->sprites.files[0] = LoadAndRegisterPaletteFile(&scene->sprites.palette, target_021e20cc, 0);
+    scene->sprites.files[1] = LoadAndRegisterTextureFile(&scene->sprites.characters, target_021e20d8, 0);
+    LoadTwoResources(target_021e20e4);
+    LoadCanvasCharFileWithFormat(&scene->windowImage, target_021e20f0, 0, 0);
+    LoadScreenTilemap(scene->windowFrames[0], target_021e2104, 0, 0);
+    LoadScreenTilemap(scene->windowFrames[1], target_021e2118, 0, 0);
+
+    AttachSpriteWidgetToVector(&scene->titleList, scene->titleSprites, target_021e13ac, 3,
+                               CONTROL_OF(scene), scene->sprites.palette, scene->sprites.characters, 0);
+    scene->titleList.receiver = CONTROL_OF(scene);
+    InitSceneFadeAnimation(scene->titleSprites);
+    AttachSpriteWidgetToVector(&scene->brandList, scene->brandSprites, target_021e146c, 6,
+                               CONTROL_OF(scene), scene->sprites.palette, scene->sprites.characters, 0);
+    scene->brandList.receiver = CONTROL_OF(scene);
+    AttachSpriteWidgetToVector(&scene->micList, &scene->micMeter, target_021e136c, 1,
+                               CONTROL_OF(scene), scene->sprites.palette, scene->sprites.characters, 0);
+    scene->micList.receiver = CONTROL_OF(scene);
+    AttachSpriteWidgetToVector(&scene->menuList, scene->menuItems, target_021e1ea4, 7,
+                               CONTROL_OF(scene), scene->sprites.palette, scene->sprites.characters, 0);
+    scene->menuList.receiver = CONTROL_OF(scene);
+    if (gSaveRecord2000[FACTORY_SAVE_UNLOCK_0] == 0) {
+        SetControlVisibility(&scene->menuItems[FACTORY_ITEM_NAME], 0);
+        scene->menuItem = FACTORY_ITEM_BRAND;
     }
-    outgoing_0 = var_r0;
-    outgoing_4 = arg0->field_24d0;
-    outgoing_8 = arg0->field_24d4;
-    outgoing_c = 0;
-    AttachSpriteWidgetToVector(&arg0->padding_3c[0x7C] + 0x4C00, &arg0->padding_3c[0xD54] + 0x4000, &target_021e13ac, 3, outgoing_0, outgoing_4, outgoing_8, outgoing_c);
-    var_r2 = arg0;
-    if (arg0 != NULL) {
-        var_r2 = (struct Data_Class_CFactory *) &arg0->field_38;
-    }
-    arg0->field_4d10 = (u32) var_r2;
-    InitSceneFadeAnimation(&arg0->padding_3c[0xD54] + 0x4000);
-    var_r0_2 = arg0;
-    if (arg0 != NULL) {
-        var_r0_2 = (struct Data_Class_CFactory *) &arg0->field_38;
-    }
-    outgoing_0 = var_r0_2;
-    outgoing_4 = arg0->field_24d0;
-    outgoing_8 = arg0->field_24d4;
-    outgoing_c = 0;
-    AttachSpriteWidgetToVector(&arg0->padding_4[0xC] + 0x3000, &arg0->padding_3c[0xAC] + 0x3000, &target_021e146c, 6, outgoing_0, outgoing_4, outgoing_8, outgoing_c);
-    var_r1 = arg0;
-    if (arg0 != NULL) {
-        var_r1 = (struct Data_Class_CFactory *) &arg0->field_38;
-    }
-    arg0->field_3068 = (u32) var_r1;
-    var_r2_2 = arg0;
-    if (arg0 != NULL) {
-        var_r2_2 = (struct Data_Class_CFactory *) &arg0->field_38;
-    }
-    outgoing_0 = var_r2_2;
-    outgoing_4 = arg0->field_24d0;
-    outgoing_8 = arg0->field_24d4;
-    outgoing_c = 0;
-    AttachSpriteWidgetToVector(&arg0->padding_3c[0xE74] + 0x3000, &arg0->padding_3c[0x34C] + 0x3C00, &target_021e136c, 1, outgoing_0, outgoing_4, outgoing_8, outgoing_c);
-    var_r1_2 = arg0;
-    if (arg0 != NULL) {
-        var_r1_2 = (struct Data_Class_CFactory *) &arg0->field_38;
-    }
-    var_r2_3 = arg0;
-    arg0->field_3f08 = (u32) var_r1_2;
-    if (arg0 != NULL) {
-        var_r2_3 = (struct Data_Class_CFactory *) &arg0->field_38;
-    }
-    outgoing_0 = var_r2_3;
-    outgoing_4 = arg0->field_24d0;
-    outgoing_8 = arg0->field_24d4;
-    outgoing_c = 0;
-    AttachSpriteWidgetToVector(&arg0->padding_3c[0xEC] + 0x2400, ((void *)arg0) + 0x2600, &target_021e1ea4, 7, outgoing_0, outgoing_4, outgoing_8, outgoing_c);
-    var_r2_4 = arg0;
-    if (arg0 != NULL) {
-        var_r2_4 = (struct Data_Class_CFactory *) &arg0->field_38;
-    }
-    arg0->field_2580 = (u32) var_r2_4;
-    if (M2C_FIELD(&target_021a4d24, u8 *, 0xC31) == 0) {
-        SetControlVisibility(((void *)arg0) + 0x2600, 0);
-        arg0->field_11be4 = 1;
-    }
-    if (M2C_FIELD(&gSaveManager, u8 *, 0x6B6) == 0) {
-        SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_3c[0x734] + 0x2000), 0);
-        if (arg0->field_11be4 == 1) {
-            arg0->field_11be4 = 2;
+    if (gSaveManager.record.unknown06b6 == 0) {
+        SetControlVisibility(&scene->menuItems[FACTORY_ITEM_BRAND], 0);
+        if (scene->menuItem == FACTORY_ITEM_BRAND) {
+            scene->menuItem = FACTORY_ITEM_SOUND;
         }
     }
-    if (M2C_FIELD(&target_021a4d24, u8 *, 0xB24) == 0) {
-        SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_3c[0xCF4] + 0x2000), 0);
+    if (gSaveRecord2000[FACTORY_SAVE_PROGRESS_8] == 0) {
+        SetControlVisibility(&scene->menuItems[FACTORY_ITEM_MODE_32], 0);
     }
-    var_r0_3 = arg0;
-    if (arg0 != NULL) {
-        var_r0_3 = (struct Data_Class_CFactory *) &arg0->field_38;
-    }
-    outgoing_0 = var_r0_3;
-    outgoing_4 = arg0->field_24d0;
-    outgoing_8 = arg0->field_24d4;
-    outgoing_c = 0;
-    AttachSpriteWidgetToVector(&arg0->padding_3c[0x14C] + 0x3800, &arg0->padding_3c[0xA24] + 0x3000, &target_021e1a2c, 3, outgoing_0, outgoing_4, outgoing_8, outgoing_c);
-    var_r1_3 = arg0;
-    if (arg0 != NULL) {
-        var_r1_3 = (struct Data_Class_CFactory *) &arg0->field_38;
-    }
-    M2C_FIELD(arg0, struct Data_Class_CFactory **, 0x39E0) = var_r1_3;
-    var_r1_4 = arg0;
-    if (arg0->padding_54f4[0xC6EC] != 0) {
-        var_r2_5 = 1;
-    } else {
-        var_r2_5 = 0;
-    }
-    M2C_FIELD(arg0, s32 *, 0x11BE8) = var_r2_5;
-    if (arg0 != NULL) {
-        var_r1_4 = (struct Data_Class_CFactory *) &arg0->field_38;
-    }
-    outgoing_0 = var_r1_4;
-    outgoing_4 = arg0->field_24d0;
-    outgoing_8 = arg0->field_24d4;
-    outgoing_c = 0;
-    AttachSpriteWidgetToVector(&arg0->padding_3c[0xBC] + 0x4000, &arg0->padding_3c[0x194] + 0x4000, &target_021e1aec, 3, outgoing_0, outgoing_4, outgoing_8, outgoing_c);
-    var_r3 = arg0;
-    if (arg0 != NULL) {
-        var_r3 = (struct Data_Class_CFactory *) &arg0->field_38;
-    }
-    M2C_FIELD(arg0, struct Data_Class_CFactory **, 0x4150) = var_r3;
-    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_3c[0xBC] + 0x4000), 0);
-    var_r0_4 = arg0;
-    if (arg0 != NULL) {
-        var_r0_4 = (struct Data_Class_CFactory *) &arg0->field_38;
-    }
-    outgoing_0 = var_r0_4;
-    outgoing_4 = arg0->field_24d0;
-    outgoing_8 = arg0->field_24d4;
-    outgoing_c = 0;
-    AttachSpriteWidgetToVector(&arg0->padding_3c[0x5E4] + 0x4000, &arg0->padding_3c[0x2BC] + 0x4400, &target_021e1da4, 4, outgoing_0, outgoing_4, outgoing_8, outgoing_c);
-    var_r3_2 = arg0;
-    if (arg0 != NULL) {
-        var_r3_2 = (struct Data_Class_CFactory *) &arg0->field_38;
-    }
-    M2C_FIELD(arg0, struct Data_Class_CFactory **, 0x4678) = var_r3_2;
-    AttachChildToVector_02010eb0((struct Data_AttachChildToVector_02010eb0_arg0 *) &arg0->field_38, &arg0->padding_3c[0xEC] + 0x2400);
-    AttachChildToVector_02010eb0((struct Data_AttachChildToVector_02010eb0_arg0 *) &arg0->field_38, &arg0->padding_4[0xC] + 0x3000);
-    AttachChildToVector_02010eb0((struct Data_AttachChildToVector_02010eb0_arg0 *) &arg0->field_38, &arg0->padding_3c[0x14C] + 0x3800);
-    AttachChildToVector_02010eb0((struct Data_AttachChildToVector_02010eb0_arg0 *) &arg0->field_38, &arg0->padding_3c[0xE74] + 0x3000);
-    AttachChildToVector_02010eb0((struct Data_AttachChildToVector_02010eb0_arg0 *) &arg0->field_38, &arg0->padding_3c[0x5E4] + 0x4000);
-    AttachChildToVector_02010eb0((struct Data_AttachChildToVector_02010eb0_arg0 *) &arg0->field_38, &arg0->padding_3c[0x7C] + 0x4C00);
-    AttachChildToVector_02010eb0((struct Data_AttachChildToVector_02010eb0_arg0 *) &arg0->field_38, &arg0->padding_3c[0x1A4] + 0x5000);
-    AttachChildToVector_02010eb0((struct Data_AttachChildToVector_02010eb0_arg0 *) &arg0->field_38, &arg0->padding_3c[0x48] + 0xC00);
-    AttachChildToVector_02010eb0((struct Data_AttachChildToVector_02010eb0_arg0 *) &arg0->field_38, &arg0->padding_3c[0xD8] + 0x5400);
-    AttachChildToVector_02010eb0((struct Data_AttachChildToVector_02010eb0_arg0 *) &arg0->field_38, &arg0->padding_3c[0x26C] + 0x5000);
-    AttachChildToVector_02010eb0((struct Data_AttachChildToVector_02010eb0_arg0 *) &arg0->field_38, &arg0->padding_3c[0x160]);
-    AttachChildToVector_02010eb0((struct Data_AttachChildToVector_02010eb0_arg0 *) &arg0->field_38, &arg0->padding_3c[0xBC] + 0x4000);
-    temp_r0 = &arg0->field_38;
-    AttachChildToVector_02010eb0((struct Data_AttachChildToVector_02010eb0_arg0 *) temp_r0, ((void *)temp_r0) + 0x5400);
-    var_r2_6 = arg0;
-    if (arg0 != NULL) {
-        var_r2_6 = (struct Data_Class_CFactory *) &arg0->field_38;
-    }
-    M2C_FIELD(arg0, struct Data_Class_CFactory **, 0x556C) = var_r2_6;
-    outgoing_0 = 0x34;
-    InitializeNameKeyboardLayout((struct Data_InitializeNameKeyboardLayout_arg0 *) (&arg0->padding_3c[0xD8] + 0x5400), 0x370, 9, 0x68, (s32) outgoing_0);
-    arg0->padding_54f4[0xB646] = 0;
-    OpenTextEditorField(&arg0->padding_3c[0xD8] + 0x5400, 1);
-    M2C_FIELD(arg0, s16 *, 0x10B3E) = 2;
-    SetSpriteAnimationIndex((struct Data_SetSpriteAnimationIndex_arg0 *) (&arg0->padding_3c[0x340] + 0x10000), 2);
-    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_3c[0xD8] + 0x5400), 0);
-    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_3c[0x48] + 0xC00), 0);
-    SetSpriteAnimParams((struct Data_SetSpriteAnimParams_arg0 *) (&arg0->padding_3c[0x26C] + 0x5000), (s32) arg0->field_24d0, (s32) arg0->field_24d4, 0);
-    M2C_FIELD(arg0, s16 *, 0x52BC) = 0x80;
-    M2C_FIELD(arg0, s16 *, 0x52BE) = 0x74;
-    var_r3_3 = arg0;
-    if (arg0 != NULL) {
-        var_r3_3 = (struct Data_Class_CFactory *) &arg0->field_38;
-    }
-    M2C_FIELD(arg0, struct Data_Class_CFactory **, 0x5300) = var_r3_3;
-    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_3c[0x26C] + 0x5000), 0);
-    var_r0_5 = arg0;
-    if (arg0 != NULL) {
-        var_r0_5 = (struct Data_Class_CFactory *) &arg0->field_38;
-    }
-    M2C_FIELD(arg0, struct Data_Class_CFactory **, 0x5490) = var_r0_5;
-    arg0->padding_4d14[0x745] = (arg0->padding_4d14[0x745] & ~1) | 1;
-    InitMicSampler(&arg0->padding_3c[0x34C] + 0x10800);
-    CallLoadCanvasTextScreen(&arg0->padding_3c[0x3AC] + 0x2000);
-    SetBackgroundControlValue((struct Data_SetBackgroundControlValue_arg0 *) (&arg0->padding_3c[0x3AC] + 0x2000), 0x18);
-    FillTilemapRange(&target_021a0b48, 0U);
-    CheckFileExistsWhenIdle(&target_020ca010, 0x13);
-    StartScreenFadeOnce(&target_020ca010, 0x160);
+    AttachSpriteWidgetToVector(&scene->soundList, scene->soundOptions, target_021e1a2c, 3,
+                               CONTROL_OF(scene), scene->sprites.palette, scene->sprites.characters, 0);
+    scene->soundList.receiver = CONTROL_OF(scene);
+    scene->soundMode = scene->savedSoundMode != 0 ? 1 : 0;
+    AttachSpriteWidgetToVector(&scene->eraseList, scene->eraseSprites, target_021e1aec, 3,
+                               CONTROL_OF(scene), scene->sprites.palette, scene->sprites.characters, 0);
+    scene->eraseList.receiver = CONTROL_OF(scene);
+    SetControlVisibility(&scene->eraseList, 0);
+    AttachSpriteWidgetToVector(&scene->buttonList, scene->buttons, target_021e1da4, 4,
+                               CONTROL_OF(scene), scene->sprites.palette, scene->sprites.characters, 0);
+    scene->buttonList.receiver = CONTROL_OF(scene);
+
+    AttachChildToVector_02010eb0(&scene->base.control, &scene->menuList);
+    AttachChildToVector_02010eb0(&scene->base.control, &scene->brandList);
+    AttachChildToVector_02010eb0(&scene->base.control, &scene->soundList);
+    AttachChildToVector_02010eb0(&scene->base.control, &scene->micList);
+    AttachChildToVector_02010eb0(&scene->base.control, &scene->buttonList);
+    AttachChildToVector_02010eb0(&scene->base.control, &scene->titleList);
+    AttachChildToVector_02010eb0(&scene->base.control, &scene->widget51E0);
+    AttachChildToVector_02010eb0(&scene->base.control, &scene->base.widgets[0]);
+    AttachChildToVector_02010eb0(&scene->base.control, &scene->keyboard);
+    AttachChildToVector_02010eb0(&scene->base.control, &scene->promptSprite);
+    AttachChildToVector_02010eb0(&scene->base.control, &scene->base.promptList);
+    AttachChildToVector_02010eb0(&scene->base.control, &scene->eraseList);
+    AttachChildToVector_02010eb0(&scene->base.control, &scene->fade);
+
+    scene->keyboard.list.receiver = CONTROL_OF(scene);
+    LoadKeyboard(&scene->keyboard, 0x370, 9, 0x68, 0x34);
+    scene->keyboard.allowBlank = 0;
+    ShowKeyboardRandomButton(&scene->keyboard, 1);
+    scene->keyboard.cancelAnimation = 2;
+    SetSpriteAnimationIndex(scene->keyboard.cancelButton.image, 2);
+    SetControlVisibility(&scene->keyboard, 0);
+    SetControlVisibility(&scene->base.widgets[0], 0);
+    SetSpriteAnimParams(&scene->promptSprite, scene->sprites.palette, scene->sprites.characters, 0);
+    scene->promptSprite.sprite.x = 0x80;
+    scene->promptSprite.sprite.y = 0x74;
+    scene->promptSprite.sprite.receiver = CONTROL_OF(scene);
+    SetControlVisibility(&scene->promptSprite, 0);
+    scene->fade.receiver = CONTROL_OF(scene);
+    scene->fade.flag21 = 1;
+    InitMicSampler(&scene->micInput);
+    CallLoadCanvasTextScreen(scene->base.messageWindow);
+    OpenMessageWindow(scene->base.messageWindow, FACTORY_MESSAGE_BANK);
+    FillTilemapRange(&gSubBg2, 0U);
+    CheckFileExistsWhenIdle(target_020ca010, 0x13);
+    StartScreenFadeOnce(target_020ca010, 0x160);
 }

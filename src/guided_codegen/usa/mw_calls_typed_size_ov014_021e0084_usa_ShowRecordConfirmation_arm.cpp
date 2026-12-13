@@ -1,39 +1,49 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShowRecordConfirmation ov014_021e0084_usa_ShowRecordConfirmation
 #define gNoCallback target_020bfc00
 #define gEditLock target_021a2c24
 #define gSaveManagerHigh target_021cad24
 #define AreComicsEqual target_020321e8
-#define ConfigurePromptActions_02038290 target_02038290
+#define ShowPromptChoice2 target_02038290
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 #define SizePromptToText target_020388fc
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
+#include "wwdiy/comic_home.h"
 extern "C" {
-extern MemberCallbackRecord target_021e2c00[];
-extern int gEditLock, target_021c5d24;
+extern MemberCallbackRecord gComicHomeCallbacks[COMIC_HOME_CALLBACKS];
+}
+/* prompt_positions.h declares the scene and controls of these calls as
+ * u8 pointers. */
+#define SCENE(home) ((u8 *)(home))
+extern "C" {
+extern int gEditLock, gComicSaved;
 extern u8 gSaveManagerHigh[];
 int AreComicsEqual(u8 *, int);
 }
 
-extern "C" void ShowRecordConfirmation(u8 *scene) {
-  int enabled = 1;
-  if (gEditLock != 1 &&
-      !AreComicsEqual(*(u8 **)(gSaveManagerHigh + 0xb2c), target_021c5d24))
-    enabled = 0;
+/* Asks to quit (COMIC_CB_ASK_QUIT, proposed AskQuitComicHome): "Quit
+ * viewing comic?" while read-only, else "Quit comic editing?". Yes leaves
+ * at once (COMIC_CB_LEAVE_2) while read-only or when the shown comic equals
+ * the saved copy (gComicSaved); otherwise it asks to save first
+ * (COMIC_CB_ASK_SAVE_BEFORE_QUIT). */
+extern "C" void ov014_021e0084_usa_ShowRecordConfirmation(ComicHome *home) {
+  int unchanged = 1;
+  if (gEditLock != COMIC_EDIT_READ_ONLY &&
+      !AreComicsEqual(*(u8 **)(gSaveManagerHigh + SAVE_HIGH_WRITE_RECORD), gComicSaved))
+    unchanged = 0;
   int msg = GetMessageString(gMessageBank,
-                            gEditLock == 1 ? 0x1a0005 : 0x1a0003);
-  SizePromptToText(scene, scene + 0x2604, msg, 640, 1, 11, 12, 20);
-  if (enabled) {
-    MemberCallbackRecord cb = target_021e2c00[42];
-    cb.encodedThisAdjustment -= 112;
-    ConfigurePromptActions_02038290(scene, 0, cb, gNoCallback, gNoCallback,
+                            gEditLock == COMIC_EDIT_READ_ONLY ? COMIC_MSG_QUIT_VIEWING : COMIC_MSG_QUIT_EDITING);
+  SizePromptToText(SCENE(home), home->windowFrame, msg, COMIC_PROMPT_ARGS);
+  if (unchanged) {
+    MemberCallbackRecord onYes = gComicHomeCallbacks[COMIC_CB_LEAVE_2];
+    onYes.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
+    ShowPromptChoice2(SCENE(home), 0, onYes, gNoCallback, gNoCallback,
                     gNoCallback, gNoCallback);
   } else {
-    MemberCallbackRecord cb = target_021e2c00[41];
-    cb.encodedThisAdjustment -= 112;
-    ConfigurePromptActions_02038290(scene, 0, cb, gNoCallback, gNoCallback,
+    MemberCallbackRecord onYes = gComicHomeCallbacks[COMIC_CB_ASK_SAVE_BEFORE_QUIT];
+    onYes.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
+    ShowPromptChoice2(SCENE(home), 0, onYes, gNoCallback, gNoCallback,
                     gNoCallback, gNoCallback);
   }
 }

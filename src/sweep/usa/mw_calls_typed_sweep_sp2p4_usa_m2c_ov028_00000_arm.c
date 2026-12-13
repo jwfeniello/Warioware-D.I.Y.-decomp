@@ -1,113 +1,120 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SceneConstructor_021de508 ov028_021de508_usa_m2c_sweep_sp2p4_byte
-#define SelectWidgetAndEnable ov028_021df380_usa_m2c_sweep_sp2p4_byte
+#define ConstructComicPlayer ov028_021de508_usa_m2c_sweep_sp2p4_byte
+#define PressComicReplayButton ov028_021df380_usa_m2c_sweep_sp2p4_byte
 #define UpdateTransferCountDisplay ov028_021df880_usa_m2c_sweep_sp2p4_byte
 #define ConstructWidgetList_02011758 target_02011758
 #define ConstructMenuControlBaseB target_0200feb4
-#define SetControlVisibility target_0200ea20
-#define DestructWidget_02012898 target_02012898
 #define ConstructArrayElements target_020b5f70
-#define ConstructSceneBase_021de4e0 target_021de4e0
+#define DestructWidget_02012898 target_02012898
+#define ConstructComicText target_021de4e0
+#define SetControlVisibility target_0200ea20
+#define GetTransferContext_020263b8 target_020263b8
+#define Transfer_GetWord31A4 target_0202645c
 #define ConstructImageBuffer target_01ff81c4
 #define ConstructResourceHandle target_0200138c
-#define InitSoundHandle target_02005b54
-#define ConstructPaletteResource target_02007930
-#define ConstructSceneControlBase target_02008c18
-#define SetSpriteAnimationIndex target_0200aa2c
+#define ConstructTilemap target_02008c18
 #define ConstructWidget_0200dcd0 target_0200dcd0
-#define SetAnimationActive target_0200ee2c
 #define ConstructListControl target_02011f90
-#define InitWidgetArray target_0201683c
-#define GetTransferContext_020263b8 target_020263b8
 #define ConstructSceneBase target_02035084
+#define ConstructPaletteResource target_02007930
+#define InitWidgetArray target_0201683c
+#define InitSoundHandle target_02005b54
 #define ActivateButtonAndPlaySound target_02037bd4
-#define ResetSceneAndApplySprite target_021df3c4
+#define RestartComic target_021df3c4
+#define SetAnimationActive target_0200ee2c
+#define SetSpriteAnimationIndex target_0200aa2c
 #define GetTransferContext_020263a8 target_020263a8
-#define Transfer_GetWord31A4 target_0202645c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/comic_player.h"
 
+/* Declared without prototypes, as the generated source had them. */
  ConstructImageBuffer();
  ConstructResourceHandle();
- InitSoundHandle();
- ConstructPaletteResource();
- ConstructSceneControlBase();
- SetSpriteAnimationIndex();
+ ConstructTilemap();
  ConstructWidget_0200dcd0();
- SetControlVisibility();
- SetAnimationActive();
  ConstructMenuControlBaseB();
- ConstructWidgetList_02011758();
  ConstructListControl();
- DestructWidget_02012898();
- InitWidgetArray();
- GetTransferContext_020263b8();
  ConstructSceneBase();
- ActivateButtonAndPlaySound();
  ConstructArrayElements();
- ConstructSceneBase_021de4e0();
- ResetSceneAndApplySprite();
-extern M2C_UNK target_021dfaac;
-extern M2C_UNK target_021dfcb4;
-extern M2C_UNK target_021dfd14;
-extern M2C_UNK target_021dfd84;
-s32 GetTransferContext_020263a8();
-s32 Transfer_GetWord31A4();
+ ConstructWidgetList_02011758();
+ DestructWidget_02012898();
+ ConstructComicText();
+ ConstructPaletteResource();
+ InitWidgetArray();
+ InitSoundHandle();
+ ActivateButtonAndPlaySound();
+ RestartComic();
+ SetAnimationActive();
+ SetSpriteAnimationIndex();
+ SetControlVisibility();
+ GetTransferContext_020263b8();
+/* data_ov028_021dfaac: the vtables the base class constructor gets;
+ * 021dfcb4 the scene's vtable, 021dfd14 the control's (at 0x38), 021dfd84
+ * the resource handle's. */
+extern int target_021dfaac;
+extern int target_021dfcb4;
+extern int target_021dfd14;
+extern int target_021dfd84;
+int GetTransferContext_020263a8();
+int Transfer_GetWord31A4();
 
-void * SceneConstructor_021de508(void *arg0) {
-    ConstructResourceHandle(((void *)arg0) + 0x326C);
-    ConstructSceneBase(arg0, &target_021dfaac);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021dfcb4;
-    M2C_FIELD(arg0, M2C_UNK **, 0x326C) = &target_021dfd84;
-    M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021dfd14;
-    ConstructImageBuffer(((void *)arg0) + 0x24D8);
-    ConstructSceneControlBase(((void *)arg0) + 0x2500);
-    ConstructPaletteResource(((void *)arg0) + 0x2514);
-    ConstructMenuControlBaseB(((void *)arg0) + 0x2520);
-    ConstructArrayElements(((void *)arg0) + 0x25F8, 1, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructMenuControlBaseB(((void *)arg0) + 0x2768);
-    ConstructArrayElements(((void *)arg0) + 0x2840, 2, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructWidget_0200dcd0(((void *)arg0) + 0x2B20);
-    ConstructWidgetList_02011758(((void *)arg0) + 0x2BE8);
-    ConstructWidgetList_02011758(((void *)arg0) + 0x2D58);
-    ConstructMenuControlBaseB(((void *)arg0) + 0x2EC8);
-    ConstructSceneBase_021de4e0(((void *)arg0) + 0x2FA0);
-    ConstructSceneBase_021de4e0(((void *)arg0) + 0x307C);
-    ConstructListControl(((void *)arg0) + 0x3158);
-    InitWidgetArray(((void *)arg0) + 0x3234);
-    InitSoundHandle(((void *)arg0) + 0x3264);
-    M2C_FIELD(arg0, s32 *, 0x24C8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24CC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24D0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24D4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x3240) = 0;
-    M2C_FIELD(arg0, s32 *, 0x3260) = 0;
-    M2C_FIELD(arg0, s32 *, 0x3244) = 0;
-    M2C_FIELD(arg0, s32 *, 0x3248) = 0;
-    M2C_FIELD(arg0, s32 *, 0x3254) = 0;
-    return arg0;
+/* The scene constructor: builds the scene base, sets the three vtables,
+ * builds every member and clears the sprite files, the page, the comic
+ * pointer and the font files. */
+ComicPlayer *ConstructComicPlayer(ComicPlayer *scene) {
+    ConstructResourceHandle(&scene->resourceVtable);
+    ConstructSceneBase(scene, &target_021dfaac);
+    scene->base.vtable = &target_021dfcb4;
+    scene->resourceVtable = &target_021dfd84;
+    *(int **)&scene->base.control = &target_021dfd14;
+    ConstructImageBuffer(&scene->canvas);
+    ConstructTilemap(scene->frameTilemap);
+    ConstructPaletteResource(&scene->palette);
+    ConstructMenuControlBaseB(&scene->titleList);
+    ConstructArrayElements(&scene->titleSprite, 1, sizeof(MenuSprite), ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructMenuControlBaseB(&scene->buttonList);
+    ConstructArrayElements(scene->buttons, 2, sizeof(MenuSprite), ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructWidget_0200dcd0(&scene->widget2B20);
+    ConstructWidgetList_02011758(&scene->pageNumber);
+    ConstructWidgetList_02011758(&scene->transferCount);
+    ConstructMenuControlBaseB(&scene->list2EC8);
+    ConstructComicText(&scene->titleText);
+    ConstructComicText(&scene->subtitleText);
+    ConstructListControl(&scene->fade);
+    InitWidgetArray(&scene->preview);
+    InitSoundHandle(scene->sound);
+    scene->sprites.files[0] = 0;
+    scene->sprites.files[1] = 0;
+    scene->sprites.palette = 0;
+    scene->sprites.characters = 0;
+    scene->page = 0;
+    scene->jingle = 0;
+    scene->comic = 0;
+    scene->font24File = 0;
+    scene->font16File = 0;
+    return scene;
 }
 
-void SelectWidgetAndEnable(void *arg0, M2C_UNK arg1) {
-    ActivateButtonAndPlaySound(arg0, arg1, 0, 1, 0);
-    ResetSceneAndApplySprite(arg0, arg1);
-    SetAnimationActive(((void *)arg0) + 0x2840, 0);
-    M2C_FIELD(arg0, u8 *, 0x58) = (u8) (M2C_FIELD(arg0, u8 *, 0x58) | 0x80);
+/* COMIC_STEP_PRESS_REPLAY, the replay button's press handler: starts the
+ * comic again from the title page, deactivates the back button and locks
+ * the scene control's input. */
+void PressComicReplayButton(ComicPlayer *scene, MenuSprite *button) {
+    ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
+    RestartComic(scene, button);
+    SetAnimationActive(&scene->buttons[0], 0);
+    scene->base.control.flags = (unsigned char) (scene->base.control.flags | SCENE_CONTROL_LOCKED);
 }
 
-void UpdateTransferCountDisplay(void *arg0) {
+/* Shows transferCount while a transfer runs, with animation 17 minus a
+ * count read from the transfer (Transfer_GetWord31A4, probably on the
+ * context GetTransferContext_020263b8 returns), and hides it otherwise. */
+void UpdateTransferCountDisplay(ComicPlayer *scene) {
     if (GetTransferContext_020263a8() != 0) {
         GetTransferContext_020263b8();
-        SetSpriteAnimationIndex(((void *)arg0) + 0x2E20, (s16) (0x11 - Transfer_GetWord31A4()));
-        SetControlVisibility(((void *)arg0) + 0x2D58, 1);
+        SetSpriteAnimationIndex(scene->transferCount.image, (short) (0x11 - Transfer_GetWord31A4()));
+        SetControlVisibility(&scene->transferCount, 1);
         return;
     }
-    SetControlVisibility(((void *)arg0) + 0x2D58, 0);
+    SetControlVisibility(&scene->transferCount, 0);
 }
-

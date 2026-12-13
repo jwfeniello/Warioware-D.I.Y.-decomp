@@ -1,38 +1,43 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateCreationModeWidgets ov012_021e9768_usa_UpdateCreationModeWidgets
+#define ApplyMakerReadOnly ov012_021e9768_usa_UpdateCreationModeWidgets
 #define SetControlVisibility target_0200ea20
 #define gEditLock target_021a2c24
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/microgame_maker.h"
 extern "C" {
-extern int gEditLock, target_021a2ca4;
-void SetControlVisibility(u8 *, int);
+extern int gEditLock, gMakerAssemblyItem;
+void SetControlVisibility(void *control, int visible);
 }
 
-extern "C" void UpdateCreationModeWidgets(u8 *scene) {
+/* Read only (MAKER_EDIT_READ_ONLY): hides the save, test play and ship
+ * buttons and every editing button but the edit (view) button of the
+ * part panel, which is hidden too for the command text and the info tab.
+ * Nothing changes under the other edit locks. */
+extern "C" void ApplyMakerReadOnly(MicrogameMaker *scene) {
   switch (gEditLock) {
-  case 1:
-    SetControlVisibility(scene + 12692, 0);
-    SetControlVisibility(scene + 13060, 0);
-    SetControlVisibility(scene + 13428, 0);
-    SetControlVisibility(scene + 14012, 0);
-    SetControlVisibility(scene + 14380, 0);
-    SetControlVisibility(scene + 15332, 0);
-    SetControlVisibility(scene + 16284, 0);
-    SetControlVisibility(scene + 16652, 0);
-    SetControlVisibility(scene + 17020, 0);
-    SetControlVisibility(scene + 0x3a74, 1);
-    switch (*(short *)(scene + 0x296a)) {
-    case 2:
-      if (target_021a2ca4)
-        SetControlVisibility(scene + 0x3a74, 0);
+  case MAKER_EDIT_READ_ONLY:
+    SetControlVisibility(&scene->gameButtons[GAME_BUTTON_SAVE], 0);
+    SetControlVisibility(&scene->gameButtons[GAME_BUTTON_TEST_PLAY], 0);
+    SetControlVisibility(&scene->gameButtons[GAME_BUTTON_SHIP], 0);
+    SetControlVisibility(&scene->newPartButtons[PART_BUTTON_EDIT], 0);
+    SetControlVisibility(&scene->newPartButtons[PART_BUTTON_IMPORT], 0);
+    SetControlVisibility(&scene->partButtons[PART_BUTTON_DELETE], 0);
+    SetControlVisibility(&scene->objectButtons[OBJECT_BUTTON_COPY], 0);
+    SetControlVisibility(&scene->objectButtons[OBJECT_BUTTON_DELETE], 0);
+    SetControlVisibility(&scene->objectButtons[OBJECT_BUTTON_NAME], 0);
+    SetControlVisibility(&scene->partButtons[PART_BUTTON_EDIT], 1);
+    switch (scene->tabGroup.selected) {
+    case MAKER_TAB_ASSEMBLY:
+      if (gMakerAssemblyItem)
+        SetControlVisibility(&scene->partButtons[PART_BUTTON_EDIT], 0);
       break;
-    case 3:
-      SetControlVisibility(scene + 0x3a74, 0);
+    case MAKER_TAB_INFO:
+      SetControlVisibility(&scene->partButtons[PART_BUTTON_EDIT], 0);
       break;
     }
     break;
-  case 2:
+  case MAKER_EDIT_2:
   default:
     return;
   }

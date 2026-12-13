@@ -2,6 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateObjectSelectorButtons ov019_021f8a94_usa_field_method_members_raw
 #define SetEntryAnimation target_02011960_a3
+#define gSaveWriteRecord target_021cb850
 #define IsObjectRuleSlotUsed target_02030a34_a3
 #define IsObjectFollowChainClear target_02206288_a3
 #define SetControlVisibility target_0200ea20_a2
@@ -19,7 +20,7 @@ typedef unsigned char u8;
  * arity aliases (target_..._aN) up to their first parenthesis, so the
  * block starts with the data declaration. */
 extern "C" {
-extern u8 target_021cb850[];  /* CurrentGame: pointer to the game being edited */
+extern u8 gSaveWriteRecord[];  /* CurrentGame: pointer to the game being edited */
 s32 IsObjectSlotUsed(s32 game, s32 object);
 s32 IsObjectRuleSlotUsed(void *game, s32 object, s32 rule);
 s32 IsObjectFollowChainClear(void *editor, s32 object, s32 other);
@@ -68,8 +69,8 @@ extern "C" void UpdateObjectSelectorButtons(MicrogameEditor *editor, u8 animate,
     i = 0;
     do {
         icon = &editor->OBJECT_MARKER(i);
-        SetControlVisibility(icon, IsObjectRuleSlotUsed(*(u32 **)target_021cb850, i, 0));
-        if (IsObjectSlotUsed((int)*(u32 **)target_021cb850, i) == 0) {
+        SetControlVisibility(icon, IsObjectRuleSlotUsed(*(u32 **)gSaveWriteRecord, i, 0));
+        if (IsObjectSlotUsed((int)*(u32 **)gSaveWriteRecord, i) == 0) {
             icon = &editor->OBJECT_BUTTON(i);
             SetEntryAnimation(icon, 1, 0);
             FLAGS(icon)->unavailable = 1;
@@ -86,13 +87,13 @@ extern "C" void UpdateObjectSelectorButtons(MicrogameEditor *editor, u8 animate,
             FLAGS(button)->unavailable = 1;
             ATTR(button)->palette = PALETTE_UNAVAILABLE;
             ATTR(icon)->palette = PALETTE_UNAVAILABLE;
-        } else if (allowRule0Unused == 0 && IsObjectRuleSlotUsed(*(u32 **)target_021cb850, i, 0) == 0) {
+        } else if (allowRule0Unused == 0 && IsObjectRuleSlotUsed(*(u32 **)gSaveWriteRecord, i, 0) == 0) {
             button = &editor->OBJECT_BUTTON(i);
             SetEntryAnimation(button, 0, 0);
             FLAGS(button)->unavailable = 1;
             ATTR(button)->palette = PALETTE_UNAVAILABLE;
             ATTR(icon)->palette = PALETTE_UNAVAILABLE;
-        } else if (allowRule0Used == 0 && IsObjectRuleSlotUsed(*(u32 **)target_021cb850, i, 0) != 0) {
+        } else if (allowRule0Used == 0 && IsObjectRuleSlotUsed(*(u32 **)gSaveWriteRecord, i, 0) != 0) {
             button = &editor->OBJECT_BUTTON(i);
             SetEntryAnimation(button, 0, 0);
             FLAGS(button)->unavailable = 1;

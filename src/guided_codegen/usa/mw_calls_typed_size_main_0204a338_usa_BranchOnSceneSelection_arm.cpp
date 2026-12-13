@@ -5,6 +5,7 @@
 #define ReadScriptBoolean target_0204c52c
 #define DynamicCast target_020b6384
 #define JumpToScriptLabel target_02034f04
+#define gTutorialScript target_021cc990
 /* NAMES END */
 #include "src/guided_codegen/usa/script_command.h"
 extern "C" {
@@ -27,7 +28,7 @@ extern "C" int BranchOnSceneSelection(u8 *script) {
     if (object)
       object = DynamicCast(object, target_020c0544, target_020c27c8, -1);
     if (object && expected == CompareTrackPhrase(object, option, enabled)) {
-      JumpToScriptLabel(target_021cc990, label, 0);
+      JumpToScriptLabel(gTutorialScript, label, 0);
       return 0;
     }
   }

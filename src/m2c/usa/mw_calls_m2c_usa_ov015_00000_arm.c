@@ -1,44 +1,51 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ExitSceneAndResetGlobals ov015_021e0ddc_usa_m2c
-#define FreeField10_021e0d88 ov015_021e0d88_usa_m2c
-#define SetSpriteFrameFromBC_021e0d98 ov015_021e0d98_usa_m2c
-#define CallReleasePreviewSceneResources ov015_021dede4_usa_m2c
-#define SetSpriteAnimation target_02002288
+#define LeaveShippedJob ov015_021e0ddc_usa_m2c
+#define CloseJobEditor ov015_021e0d88_usa_m2c
+#define RequestSceneOfWidget ov015_021e0d98_usa_m2c
+#define ReplaceSceneMode target_02002288
 #define RequestSceneMode target_02002298
-#define SetSceneDirtyFlag target_020022b0
-#define ReleasePreviewSceneResources target_021dfa90
+#define ReturnToPreviousScene target_020022b0
+#define gShipKind target_021a2c90
+#define gShipPlaced target_021a2ca0
+#define gShipShowIntro target_020c0b54
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/job_editor.h"
 
- SetSpriteAnimation();
- RequestSceneMode();
- SetSceneDirtyFlag();
- ReleasePreviewSceneResources();
-extern s32 target_021a2c90;
-extern s32 target_021a2ca0;
-extern s8 target_020c0b54;
+/* Scene manager calls (main). */
+void ReplaceSceneMode(void *manager, int mode);
+void RequestSceneMode(void *manager, int mode);
+void ReturnToPreviousScene(void *manager);
+/* Declared without parameters, see CallReleaseJobEditorResources. */
+void target_021dfa90();
+extern int gShipKind;
+extern int gShipPlaced;
+extern signed char gShipShowIntro;
 
-void ExitSceneAndResetGlobals(void *arg0) {
-    SetSpriteAnimation(M2C_FIELD(arg0, s32 *, 0x10), 0x1C);
-    target_021a2c90 = 0;
-    target_021a2ca0 = 0;
-    target_020c0b54 = 1;
+/* JOB_CB_SHIPPED, run when the screen has faded out after "Ship it?":
+ * passes JOB_MODE_28 to the scene manager and resets three globals
+ * (meaning unknown). */
+void LeaveShippedJob(JobEditor *editor) {
+    ReplaceSceneMode(editor->base.manager, JOB_MODE_28);
+    gShipKind = 0;
+    gShipPlaced = 0;
+    gShipShowIntro = 1;
 }
 
-void FreeField10_021e0d88(void *arg0) {
-    SetSceneDirtyFlag(M2C_FIELD(arg0, s32 *, 0x10));
+/* JOB_CB_CLOSE, run when the screen has faded out to leave: probably
+ * returns to the previous scene. */
+void CloseJobEditor(JobEditor *editor) {
+    ReturnToPreviousScene(editor->base.manager);
 }
 
-void SetSpriteFrameFromBC_021e0d98(void *arg0, void *arg1) {
-    RequestSceneMode(M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(arg1, u8 *, 0xBC));
+/* JOB_CB_OPEN_WIDGET_SCENE (the script panel's onOpenScene): requests the
+ * scene mode given by the pressed widget's id. */
+void RequestSceneOfWidget(JobEditor *editor, SceneSprite *widget) {
+    RequestSceneMode(editor->base.manager, widget->id);
 }
 
-void CallReleasePreviewSceneResources(void) {
-    ReleasePreviewSceneResources();
+/* Releases the screen's resources (ReleaseJobEditorResources); the
+ * editor arrives in r0 and is passed on as it is. */
+void ov015_021dede4_usa_m2c(void) {
+    target_021dfa90();
 }
-

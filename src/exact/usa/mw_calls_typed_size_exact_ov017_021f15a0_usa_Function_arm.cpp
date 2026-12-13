@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateCanvasZoom ov017_021f15a0_usa_Function
-#define MathOp208f764ThenConvert target_0208f6e8
+#define FX_Inv target_0208f6e8
 #define ClampInt_021f17f0 target_021f17f0
 #define ClampCanvasScrollAndUpdateArrows target_021f180c
 #define DrawSelectionFrame target_021f2d0c
@@ -15,7 +15,7 @@ typedef long long s64;
 
 extern "C" {
 void ClampCanvasScrollAndUpdateArrows(GraphicsEditor *editor);
-s32 MathOp208f764ThenConvert(s32 v);
+s32 FX_Inv(s32 v);
 void ClampInt_021f17f0(s32 *value, s32 low, s32 high);
 void DrawSelectionFrame(GraphicsEditor *editor);
 void DrawGraphicsEditorBrushPanel_021f33b0(GraphicsEditor *editor);
@@ -39,7 +39,7 @@ static inline s32 FX_Mul(s32 a, s32 b) { return (s32)(((s64)a * b + 0x800) >> 12
 
 /* Per-frame update of the canvas view: clamps the scroll, moves zoomScale
  * one zoomStep towards zoom << 12 and writes the screen transform from it
- * (MathOp208f764ThenConvert is probably the reciprocal) and from the scroll
+ * (FX_Inv is probably the reciprocal) and from the scroll
  * position, clamped so that the image stays in view. While the zoom moves
  * it redraws the selection frame; when it arrives, restores the brush
  * panel and sets the canvas touch area to the shown image size (at most
@@ -58,14 +58,14 @@ extern "C" void UpdateCanvasZoom(GraphicsEditor *editor)
         changed = 1;
         editor->zoomScale = editor->zoomScale + editor->zoomStep;
     }
-    scale = MathOp208f764ThenConvert(editor->zoomScale) & ~0xf;
+    scale = FX_Inv(editor->zoomScale) & ~0xf;
     SCREEN_WORD(SCREEN_MATRIX_A) = scale;
     SCREEN_WORD(SCREEN_MATRIX_B) = 0;
     SCREEN_WORD(SCREEN_MATRIX_C) = 0;
     SCREEN_WORD(SCREEN_MATRIX_D) = scale;
-    shownZoom = MathOp208f764ThenConvert(scale);
+    shownZoom = FX_Inv(scale);
     if (editor->zoomScale < (editor->fitZoom << 12))
-        scale = MathOp208f764ThenConvert(editor->fitZoom << 12) & ~0xf;
+        scale = FX_Inv(editor->fitZoom << 12) & ~0xf;
 
     margin = FX_MUL(((editor->fitZoom * editor->canvasWidth) / 2) << 12, scale);
     ClampInt_021f17f0(&scroll[1], margin, (editor->canvasWidth << 12) - margin);

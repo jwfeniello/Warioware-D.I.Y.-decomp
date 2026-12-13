@@ -3,6 +3,7 @@
 #define gGraphicsEditObject target_021a2bcc
 #define gGraphicsEditFrame target_021a2c88
 #define WritePackedTileRegion target_01ff8bc4
+#define gSaveWriteRecord target_021cb850
 #define gGraphicsEditAnimation target_021a2c8c
 #define GetObjectArtFrameCount target_02031458
 #define GetObjectSize target_02030fec
@@ -24,7 +25,7 @@ typedef unsigned char u8;
 extern "C" {
 extern struct GraphicsContext {
   u8 *data;
-} target_021cb850; /* the microgame being edited */
+} gSaveWriteRecord; /* the microgame being edited */
 extern int gGraphicsEditObject, gGraphicsEditAnimation, gGraphicsEditFrame; /* object, animation, frame being edited */
 int GetObjectArtFrameCount(u8 *, int, int), GetObjectSize(u8 *, int),
     GetSpriteTileNumber(unsigned char *);
@@ -52,7 +53,7 @@ extern Point target_02202600[];
  * framePreviewSprites[frame] on the main engine. The frame being edited is
  * taken from its canvas, the others from the microgame data. */
 extern "C" void RenderGraphicsSelectionFrames(GraphicsEditor *editor) {
-  u8 *ctx = (u8 *)&target_021cb850;
+  u8 *ctx = (u8 *)&gSaveWriteRecord;
   RestartControlAnimation(&editor->vtable38, 7);
   Point p = {target_02202600[35].x, target_02202600[35].y - 112};
   *(Point *)&editor->animationEndCallback = p;

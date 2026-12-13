@@ -1,75 +1,75 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ApplyLayerScrollAndClip main_02040d04_usa_ApplyLayerScrollAndClip
+#define ScrollCase main_02040d04_usa_ApplyLayerScrollAndClip
 #define GetAbsoluteX target_0200eed4
 #define GetAbsoluteY target_0200eeec
 #define gScreens target_020c94f4
 /* NAMES END */
+#include "wwdiy/menu_ui.h"
 typedef unsigned char u8;
+/* The window rectangles after ScreenSettings.bgScroll (0xD4; not named in
+ * wwdiy/scene.h). */
 struct Rectangle {
   int left, top, right, bottom;
 };
-struct Point {
-  int x, y;
-};
-struct DisplayState {
-  u8 pad[0x138];
-  unsigned layers;
-  u8 reserved[0xa0];
-  Point scroll[4];
+struct ScreenWindows {
   Rectangle clip[2];
 };
+#define SUB_WINDOWS ((ScreenWindows *)((u8 *)&screens[SCREEN_SUB] + 0xD4))
 extern "C" {
-extern DisplayState gScreens;
-int GetAbsoluteX(u8 *), GetAbsoluteY(u8 *);
+int GetAbsoluteX(void *), GetAbsoluteY(void *);
 }
 
-extern "C" void ApplyLayerScrollAndClip(u8 *control,
-                                                          u8 *object) {
-  DisplayState *display = &gScreens;
-  unsigned config = *(unsigned *)(control + 0xd8);
-  if (!(config & 32))
+/* For a case on the sub engine, makes its BG (layer bits 0-1) visible and
+ * scrolls it to the control's position, then
+ * puts the left edge of the case's clip window at the control's motion x,
+ * clamped to [clipLeft, clipRight - 1]; the window spans to clipRight,
+ * clipTop and clipBottom. */
+extern "C" void ScrollCase(CreationCase *box, MenuSprite *control) {
+  ScreenSettings *screens = gScreens;
+  unsigned layer = box->layer;
+  if (!(layer & GRAPHICS_SUB_ENGINE))
     return;
-  switch (config & 3) {
+  switch (layer & CASE_LAYER_BG_MASK) {
   case 0:
-    display->layers |= 1;
-    display->scroll[0].x = -GetAbsoluteX(object);
-    display->scroll[0].y = -GetAbsoluteY(object);
+    screens[SCREEN_SUB].layers |= 1;
+    screens[SCREEN_SUB].bgScroll[0][0] = -GetAbsoluteX(control);
+    screens[SCREEN_SUB].bgScroll[0][1] = -GetAbsoluteY(control);
     break;
   case 1:
-    display->layers |= 2;
-    display->scroll[1].x = -GetAbsoluteX(object);
-    display->scroll[1].y = -GetAbsoluteY(object);
+    screens[SCREEN_SUB].layers |= 2;
+    screens[SCREEN_SUB].bgScroll[1][0] = -GetAbsoluteX(control);
+    screens[SCREEN_SUB].bgScroll[1][1] = -GetAbsoluteY(control);
     break;
   case 2:
-    display->layers |= 4;
-    display->scroll[2].x = -GetAbsoluteX(object);
-    display->scroll[2].y = -GetAbsoluteY(object);
+    screens[SCREEN_SUB].layers |= 4;
+    screens[SCREEN_SUB].bgScroll[2][0] = -GetAbsoluteX(control);
+    screens[SCREEN_SUB].bgScroll[2][1] = -GetAbsoluteY(control);
     break;
   case 3:
-    display->layers |= 8;
-    display->scroll[3].x = -GetAbsoluteX(object);
-    display->scroll[3].y = -GetAbsoluteY(object);
+    screens[SCREEN_SUB].layers |= 8;
+    screens[SCREEN_SUB].bgScroll[3][0] = -GetAbsoluteX(control);
+    screens[SCREEN_SUB].bgScroll[3][1] = -GetAbsoluteY(control);
     break;
   }
-  int x = *(short *)(object + 0x38);
-  int high = *(int *)(control + 0x1b8) - 1;
-  int low = *(int *)(control + 0x1b4);
+  int x = control->motionX;
+  int high = box->clipRight - 1;
+  int low = box->clipLeft;
   if (x < low)
     x = low;
   if (x > high)
     x = high;
-  switch (*(int *)(control + 0x1b0)) {
-  case 1:
-    display->clip[0].left = x;
-    display->clip[0].right = *(int *)(control + 0x1b8);
-    display->clip[0].top = *(int *)(control + 0x1bc);
-    display->clip[0].bottom = *(int *)(control + 0x1c0);
+  switch (box->clipWindow) {
+  case CASE_CLIP_WINDOW_0:
+    SUB_WINDOWS->clip[0].left = x;
+    SUB_WINDOWS->clip[0].right = box->clipRight;
+    SUB_WINDOWS->clip[0].top = box->clipTop;
+    SUB_WINDOWS->clip[0].bottom = box->clipBottom;
     break;
-  case 2:
-    display->clip[1].left = x;
-    display->clip[1].right = *(int *)(control + 0x1b8);
-    display->clip[1].top = *(int *)(control + 0x1bc);
-    display->clip[1].bottom = *(int *)(control + 0x1c0);
+  case CASE_CLIP_WINDOW_1:
+    SUB_WINDOWS->clip[1].left = x;
+    SUB_WINDOWS->clip[1].right = box->clipRight;
+    SUB_WINDOWS->clip[1].top = box->clipTop;
+    SUB_WINDOWS->clip[1].bottom = box->clipBottom;
     break;
   }
 }

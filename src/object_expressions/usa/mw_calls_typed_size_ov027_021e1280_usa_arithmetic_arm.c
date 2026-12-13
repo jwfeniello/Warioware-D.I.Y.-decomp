@@ -1,45 +1,48 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetSceneControlsVisibility_021e1280 ov027_021e1280_usa_arithmetic
+#define UpdateRecordDjLevelMeters ov027_021e1280_usa_arithmetic
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/record_dj.h"
 
 M2C_UNK SetControlVisibility();
 
-void SetSceneControlsVisibility_021e1280(s32 arg0) {
-    s32 temp_r0_2;
-    s32 temp_r1;
-    s32 temp_r6;
-    s32 var_r7;
-    s32 var_r8;
-    void *temp_r0;
+/* Shows the level meters: bar b of a track shows while the track's level
+ * (levels >> 12) is at least b. Each level then falls by a quarter.
+ * The loops keep the shape of the retail code (a goto for the inner loop,
+ * the level addressed from a byte pointer); nested for loops over
+ * meters[track][bar] compile differently. Same code as ov007's
+ * UpdateRecordLevelMeters (SetSceneControlsVisibility_021e3020). */
+void UpdateRecordDjLevelMeters(RecordDj *dj) {
+    s32 decayed;
+    s32 piece;
+    s32 track;
+    s32 bar;
+    s32 *level;
 
-    var_r7 = 0;
+    track = 0;
     do {
-        temp_r0 = arg0 + (var_r7 * 4);
-        var_r8 = 0;
+        level = (s32 *)((u8 *)dj + (track * 4) + RECORD_DJ_LEVELS_OFFSET); /* &dj->levels[track] */
+        bar = 0;
 loop_2:
-        temp_r1 = var_r8 + (var_r7 * 4);
-        if (var_r8 < (s32) (((s32) M2C_FIELD(temp_r0, s32 *, 0xD170) >> 0xC) + 1)) {
-            SetControlVisibility((temp_r1 * 0x170) + (arg0 + 0xA8A8), 1);
+        piece = bar + (track * RECORD_DJ_LEVEL_BARS);
+        if (bar < (s32) ((*level >> 0xC) + 1)) {
+            SetControlVisibility(&dj->meters[0][0] + piece, 1);
         } else {
-            SetControlVisibility((temp_r1 * 0x170) + (arg0 + 0xA8A8), 0);
+            SetControlVisibility(&dj->meters[0][0] + piece, 0);
         }
-        var_r8 += 1;
-        if (var_r8 < 4) {
+        bar += 1;
+        if (bar < RECORD_DJ_LEVEL_BARS) {
             goto loop_2;
         }
-        var_r7 += 1;
-        temp_r0_2 = M2C_FIELD(temp_r0, s32 *, 0xD170) - 0x400;
-        M2C_FIELD(temp_r0, s32 *, 0xD170) = temp_r0_2;
-        if (temp_r0_2 < 0) {
-            M2C_FIELD(temp_r0, s32 *, 0xD170) = 0;
+        track += 1;
+        decayed = *level - 0x400;
+        *level = decayed;
+        if (decayed < 0) {
+            *level = 0;
         }
-    } while (var_r7 < 5);
+    } while (track < MUSIC_TRACKS);
 }
-

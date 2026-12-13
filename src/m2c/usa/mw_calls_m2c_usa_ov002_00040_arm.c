@@ -4,59 +4,69 @@
 #define RefreshRecordMenuActions ov002_021e2e2c_usa_m2c
 #define InitEntryDetailPanel ov002_021e3adc_usa_m2c
 #define ActivateButtonAndPlaySound target_02037bd4
-#define ActivateSelectedMenuEntry target_021e49c0
-#define SetEntryDetailPanelCallback target_021e5e4c
-#define ShowMenuEntryControl target_021e647c
-#define RefreshEntryActionVisibility target_021ea33c
+#define LoadRankedItem target_021e49c0
+#define StartStagePlateAnimation target_021e5e4c
+#define ChangeView target_021e647c
+#define RefreshShelfButtons target_021ea33c
 #define SortMenuEntriesByScore target_021eb5e4
 #define gSaveManager target_021a2d24
+#define gSaveWorkBuffer target_021a5d24
 #define UpdateSaveLoad target_0202c054
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/shop.h"
 
+/* Declared without prototypes, as the matched code was compiled. */
  ActivateButtonAndPlaySound();
- ActivateSelectedMenuEntry();
- SetEntryDetailPanelCallback();
- ShowMenuEntryControl();
- RefreshEntryActionVisibility();
+ LoadRankedItem();
+ StartStagePlateAnimation();
+ ChangeView();
+ RefreshShelfButtons();
  SortMenuEntriesByScore();
 extern M2C_UNK gSaveManager;
-extern M2C_UNK target_021a5d24;
-extern s32 target_021a2c04;
+extern M2C_UNK gSaveWorkBuffer;
+extern s32 gShopKind;
 s32 UpdateSaveLoad();
 
-void OnPreviewDoneActivateEntry(M2C_UNK arg0, void *arg1) {
-    if (UpdateSaveLoad(&gSaveManager, &target_021a5d24) == 0) {
+/* Step that waits for the save manager to finish loading, then activates
+ * the selected entry. */
+void OnPreviewDoneActivateEntry(ShopScene *scene, void *widget) {
+    if (UpdateSaveLoad(&gSaveManager, &gSaveWorkBuffer) == 0) {
         return;
     }
-    ActivateSelectedMenuEntry(arg0, arg1);
+    LoadRankedItem(scene, widget);
 }
 
-void RefreshRecordMenuActions(void *arg0) {
-    u32 temp_r1;
+/* Shelf callback (Shelf.onDrop): unless the shelf is saving, makes
+ * the chosen slot the shown entry, refreshes the action buttons when
+ * SHOP_FLAG_ITEM_READY is set and, in the game booth, ranks the scores
+ * again. The shifts read single bits (shelf.list.flags bit 7, flags bit 3);
+ * written as masks they compile differently. */
+void RefreshRecordMenuActions(ShopScene *scene) {
+    u32 flag;
 
-    if (((u32) (M2C_FIELD(arg0, u8 *, 0x18148) << 0x18) >> 0x1F) != 0) {
+    if (((u32) (scene->shelf.list.flags << 0x18) >> 0x1F) != 0) {
         return;
     }
-    M2C_FIELD(arg0, s32 *, 0x2DC48) = (s32) M2C_FIELD(arg0, s32 *, 0x21AB8);
-    temp_r1 = (u32) (M2C_FIELD(arg0, u8 *, 0x2DC52) << 0x1C) >> 0x1F;
-    if (temp_r1 != 0) {
-        RefreshEntryActionVisibility(arg0, temp_r1);
+    scene->shownEntry = scene->shelf.selected;
+    flag = (u32) (scene->flags << 0x1C) >> 0x1F;
+    if (flag != 0) {
+        RefreshShelfButtons(scene, flag);
     }
-    if (target_021a2c04 != 0) {
+    if (gShopKind != 0) {
         return;
     }
-    SortMenuEntriesByScore(arg0, target_021a2c04, M2C_FIELD(arg0, s32 *, 0x21B08));
+    SortMenuEntriesByScore(scene, gShopKind, scene->shelf.record);
 }
 
-void InitEntryDetailPanel(void *arg0, M2C_UNK arg1) {
-    ActivateButtonAndPlaySound(arg0, arg1, 0, 1, 0);
-    SetEntryDetailPanelCallback(arg0, 0);
-    ShowMenuEntryControl(arg0, 2, 0);
-    M2C_FIELD(arg0, s32 *, 0x2DC7C) = 0x2000;
+/* Button step: presses `button`, sets the entry detail panel's callback,
+ * shows the view-2 controls and starts the zoom at 2.0. */
+void InitEntryDetailPanel(ShopScene *scene, M2C_UNK button) {
+    ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
+    StartStagePlateAnimation(scene, 0);
+    ChangeView(scene, 2, 0);
+    scene->zoom = SHOP_ZOOM_2X;
 }
-

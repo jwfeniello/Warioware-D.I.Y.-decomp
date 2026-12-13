@@ -66,8 +66,7 @@ extern "C" void UpdateArrangementPreviewPlayback(ArrangementScene *scene) {
     SelectArrangementSlot(scene, 0, 0);
     InitTempoTiming(&scene->timing, 0);
   }
-  /* timing.stepReached is read as a byte. */
-  if (!*(u8 *)&scene->timing.stepReached)
+  if (!scene->timing.stepReached)
     return;
   if (IsArrangementHighlighting(scene)) {
     int songStep = scene->timing.step;

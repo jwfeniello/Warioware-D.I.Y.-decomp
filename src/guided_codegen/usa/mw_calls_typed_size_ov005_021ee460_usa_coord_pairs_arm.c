@@ -4,7 +4,7 @@
 #define PlaySoundEffect target_02005ba4
 #define ExpandTextMarkers target_0200c084
 #define SetMessageArg target_0200c250
-#define ConfigurePromptWindow_020386ec target_020386ec
+#define ShowPromptPlain target_020386ec
 #define StartAlternateTransferPromptAction target_021fc350
 #define ShowTransferMenuPrompt target_021fcb2c
 #define gMessageBank target_021a2760
@@ -22,7 +22,7 @@ typedef struct { u32 word[2]; } Copy2;
 M2C_UNK PlaySoundEffect();
 M2C_UNK ExpandTextMarkers();
 M2C_UNK SetMessageArg();
-M2C_UNK ConfigurePromptWindow_020386ec();
+M2C_UNK ShowPromptPlain();
 M2C_UNK StartAlternateTransferPromptAction();
 M2C_UNK ShowTransferMenuPrompt();
 extern M2C_UNK gMessageBank;
@@ -44,6 +44,6 @@ void ShowTransferEntryNamePrompt(void *arg0) {
     ShowTransferMenuPrompt(arg0, M2C_FIELD(arg0, s32 *, 0x28CCC), temp_r5, arg0 + 0x28B4C);
     local_0_2 = M2C_FIELD(&target_02204fa0, const Copy2 *, 0x960);
     local_0_2.word[1] = local_0_2.word[1] - 0x70;
-    ConfigurePromptWindow_020386ec(arg0, temp_r5, local_0_2);
+    ShowPromptPlain(arg0, temp_r5, local_0_2);
     PlaySoundEffect(arg0 + 0x4BB80, 0x26);
 }

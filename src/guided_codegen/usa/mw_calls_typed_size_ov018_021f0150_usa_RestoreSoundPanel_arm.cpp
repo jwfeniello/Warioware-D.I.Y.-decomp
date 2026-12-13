@@ -13,7 +13,7 @@
 #define UpdateTempoIndexDigits target_021f3698
 #define ShowControlWithParams target_02012198
 #define SizePromptToText target_020388fc
-#define ConfigurePromptWindow_02038514 target_02038514
+#define ShowPromptSingleA target_02038514
 #define PlaySoundEffect target_02005ba4
 #define UpdateAnimationTimer target_0200d814
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -32,7 +32,7 @@ void SetArrangementMode(ArrangementScene *, int), InitSongArrangementScene(Arran
     UpdateSongLengthTimeDigits(ArrangementScene *), UpdateTempoIndexDigits(ArrangementScene *),
     ShowControlWithParams(u8 *, int, int, int, int),
     SizePromptToText(ArrangementScene *, MusicImage *, int, int, int, int, int, int),
-    ConfigurePromptWindow_02038514(ArrangementScene *, MemberCallbackRecord, MemberCallbackRecord),
+    ShowPromptSingleA(ArrangementScene *, MemberCallbackRecord, MemberCallbackRecord),
     PlaySoundEffect(MusicSound *, int), UpdateAnimationTimer(u8 *),
     SetSpriteAnimationIndex(u8 *, int);
 }
@@ -62,7 +62,7 @@ extern "C" void RestoreSoundPanel(ArrangementScene *scene) {
                   20);
   MemberCallbackRecord p = target_0220a244[56];
   p.encodedThisAdjustment -= 112;
-  ConfigurePromptWindow_02038514(scene, p, gNoCallback);
+  ShowPromptSingleA(scene, p, gNoCallback);
   scene->listA834.flags |= 0x80;
   PlaySoundEffect(&scene->soundEffects, SOUND_PASTE);
   UpdateAnimationTimer(scene->widgetsCADC[0].motion);

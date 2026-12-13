@@ -1,16 +1,24 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetControlCallback_021e65b4 ov002_021e65b4_usa_SetControlCallback
+#define StartStageScoresDelay ov002_021e65b4_usa_SetControlCallback
 /* NAMES END */
-#include "src/guided_codegen/usa/prompt_positions.h"
+#include "src/guided_codegen/usa/member_callback.h"
+typedef unsigned char u8;
+#include "wwdiy/shop.h"
+
 extern "C" {
-extern u8 target_021ef7c0[];
+extern u8 gShopSteps[];
 }
-extern "C" void SetControlCallback_021e65b4(u8 *editor) {
-  *(int *)(editor + 0x2dc74) = 10;
+
+/* Shows the score digits and the stage plate after a 10-frame delay: sets
+ * scoreDelay to 10 and makes TickMenuEntryScoreDelay
+ * (SHOP_STEP_SCORE_DELAY) the score list's step. The table entry is read
+ * by byte offset, as the matched code was compiled. */
+extern "C" void StartStageScoresDelay(ShopScene *scene) {
+  scene->scoreDelay = 10;
   {
     MemberCallbackRecord callback =
-        *(MemberCallbackRecord *)(target_021ef7c0 + 0x428);
-    callback.encodedThisAdjustment -= 112;
-    *(MemberCallbackRecord *)(editor + 0x1620c) = callback;
+        *(MemberCallbackRecord *)(gShopSteps + SHOP_STEP_SCORE_DELAY * 8);
+    callback.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
+    *(MemberCallbackRecord *)&scene->scoreList.step = callback;
   }
 }

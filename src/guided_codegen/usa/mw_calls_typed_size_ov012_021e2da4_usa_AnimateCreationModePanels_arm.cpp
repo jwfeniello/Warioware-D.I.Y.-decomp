@@ -1,21 +1,22 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define AnimateCreationModePanels ov012_021e2da4_usa_AnimateCreationModePanels
+#define StartLengthPreview ov012_021e2da4_usa_AnimateCreationModePanels
 #define SetControlPositionAndRefresh target_0200ef44
+#define RestartControlAnimation target_0200f274
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimationIndex target_0200aa2c
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define LoadTileResourceAt target_02008fac
 #define CopyTilemap target_02008fe0
-#define RestartControlAnimation target_0200f274
-#define gBgLayers target_021a0ad0
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
+#include "wwdiy/microgame_maker.h"
 extern "C" {
-extern u8 target_021a0b20[], target_021a0b48[], gBgLayers[];
+/* data_021ea1a8: per game length, the frames of the length preview's
+ * animation (15 more than RestartControlAnimation is given). */
 extern int target_021ea1a8[];
-extern MemberCallbackRecord target_021ecd00[];
+extern MemberCallbackRecord gMakerCallbacks[];
 void LoadTileResourceAt(u8 *, int, u8 *), CopyTilemap(u8 *, int, int, u8 *),
     SetControlVisibility(u8 *, int), SetControlPositionAndRefresh(u8 *, int, int),
     SetSpriteAnimationIndex(u8 *, int), MoveWidgetToAbsolutePositionAlt(u8 *, int, int, int, int),
@@ -27,31 +28,41 @@ struct Panel {
   virtual void method2();
   virtual void update(int);
 };
+/* Callback table entry run when the length picker's animation ends. */
+#define CALLBACK_LENGTH_PREVIEW_DONE 68
+#define PREVIEW_SPRITE 199
 
-extern "C" void AnimateCreationModePanels(u8 *scene) {
-  LoadTileResourceAt(target_021a0b20, 0, scene + 0x2744);
-  CopyTilemap(target_021a0b48, 4, 4, scene + 0x2758);
-  SetControlVisibility(scene + 0x18c64, *(int *)(scene + 0x1e824) == 0);
-  SetControlVisibility(scene + 0x1a88c, *(int *)(scene + 0x1e824) == 1);
-  *(int *)(scene + 101700) = 0;
-  SetControlPositionAndRefresh(scene + 101692, 80, 104);
-  SetSpriteAnimationIndex(scene + 101892, 199);
-  ((Panel *)(scene + 101692))->update(16384);
-  *(int *)(scene + 108908) = 0;
-  SetControlPositionAndRefresh(scene + 108900, 80, 104);
-  SetSpriteAnimationIndex(scene + 109100, 199);
-  ((Panel *)(scene + 108900))->update(16384);
-  SetControlPositionAndRefresh(scene + 0x18c64, 0, 0);
-  MoveWidgetToAbsolutePositionAlt(scene + 0x18c64, -480, 0, 240, 1);
-  SetControlPositionAndRefresh(scene + 0x1a88c, 0, 0);
-  MoveWidgetToAbsolutePositionAlt(scene + 0x1a88c, -960, 0, 480, 1);
-  u8 *owner = scene;
+/* Starts the preview of the game length chosen: loads the panel tilemap
+ * into sub BG0 and tilemap2758 into sub BG2, shows the short or the long
+ * preview, puts the first sprite of both at (80, 104) and scrolls the
+ * previews left (the short one 480 pixels in 240 frames, the long one 960
+ * in 480), then runs the length picker's animation for the length's time
+ * with callback CALLBACK_LENGTH_PREVIEW_DONE at its end. */
+extern "C" void StartLengthPreview(MicrogameMaker *scene) {
+  LoadTileResourceAt((u8 *)&gSubBg0, 0, (u8 *)&scene->panelTilemap);
+  CopyTilemap((u8 *)&gSubBg2, 4, 4, (u8 *)&scene->tilemap2758);
+  SetControlVisibility((u8 *)&scene->shortPreviewList, scene->lengthChoice == MAKER_LENGTH_SHORT);
+  SetControlVisibility((u8 *)&scene->longPreviewList, scene->lengthChoice == MAKER_LENGTH_LONG);
+  scene->shortPreview[0].unknown08 = 0;
+  SetControlPositionAndRefresh((u8 *)&scene->shortPreview[0], 80, 104);
+  SetSpriteAnimationIndex(scene->shortPreview[0].image, PREVIEW_SPRITE);
+  ((Panel *)&scene->shortPreview[0])->update(0x4000);
+  scene->longPreview[0].unknown08 = 0;
+  SetControlPositionAndRefresh((u8 *)&scene->longPreview[0], 80, 104);
+  SetSpriteAnimationIndex(scene->longPreview[0].image, PREVIEW_SPRITE);
+  ((Panel *)&scene->longPreview[0])->update(0x4000);
+  SetControlPositionAndRefresh((u8 *)&scene->shortPreviewList, 0, 0);
+  MoveWidgetToAbsolutePositionAlt((u8 *)&scene->shortPreviewList, -480, 0, 240, 1);
+  SetControlPositionAndRefresh((u8 *)&scene->longPreviewList, 0, 0);
+  MoveWidgetToAbsolutePositionAlt((u8 *)&scene->longPreviewList, -960, 0, 480, 1);
+  /* The control at 0x38 (null stays null, as a C++ base class pointer). */
+  u8 *owner = (u8 *)scene;
   if (scene)
-    owner = scene + 56;
-  *(u8 **)(scene + 0x18344) = owner;
-  RestartControlAnimation(scene + 0x182ec,
-                  target_021ea1a8[*(int *)(scene + 0x1e824)] - 15);
-  MemberCallbackRecord cb = target_021ecd00[68];
-  cb.encodedThisAdjustment -= 112;
-  *(MemberCallbackRecord *)(scene + 0x183a0) = cb;
+    owner = (u8 *)scene + 56;
+  scene->lengthPicker.receiver = owner;
+  RestartControlAnimation((u8 *)&scene->lengthPicker,
+                  target_021ea1a8[scene->lengthChoice] - 15);
+  MemberCallbackRecord cb = gMakerCallbacks[CALLBACK_LENGTH_PREVIEW_DONE];
+  cb.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
+  *(MemberCallbackRecord *)&scene->lengthPicker.done = cb;
 }

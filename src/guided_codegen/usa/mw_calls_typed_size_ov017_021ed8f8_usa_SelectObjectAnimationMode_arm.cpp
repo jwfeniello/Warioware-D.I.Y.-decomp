@@ -4,6 +4,7 @@
 #define gGraphicsEditAnimation target_021a2c8c
 #define GetObjectArtRate target_020310a4
 #define SetObjectAnimationByte target_02031070
+#define gSaveWriteRecord target_021cb850
 #define PlaySoundEffect target_02005ba4
 #define StopSoundHandle_02005be0 target_02005be0
 #define PlaySoundOnce target_02005bbc
@@ -17,7 +18,7 @@ typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
 
 extern "C" {
-extern void *target_021cb850; /* the microgame being edited */
+extern void *gSaveWriteRecord; /* the microgame being edited */
 extern int gGraphicsEditObject, gGraphicsEditAnimation; /* object and animation being edited */
 int GetObjectArtRate(void *, int, int); /* animation speed */
 void SetObjectAnimationByte(void *, int, int, int), PlaySoundEffect(GraphicsSound *, int),
@@ -35,7 +36,7 @@ void SetObjectAnimationByte(void *, int, int, int), PlaySoundEffect(GraphicsSoun
  * timer and the speed icon. */
 extern "C" void SelectAnimationSpeed(GraphicsEditor *editor,
                                                              GraphicsWidget *choice) {
-  void **gameSlot = &target_021cb850;
+  void **gameSlot = &gSaveWriteRecord;
   unsigned speed = choice->id;
   int current = GetObjectArtRate(*gameSlot, gGraphicsEditObject, gGraphicsEditAnimation);
   if (current == speed)

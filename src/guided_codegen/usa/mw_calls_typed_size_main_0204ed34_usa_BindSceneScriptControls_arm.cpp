@@ -5,7 +5,7 @@
 #define HideControlAndRefresh target_02045e50
 #define SetSpriteAnimParams target_020118bc
 #define SetControlVisibility target_0200ea20
-#define InitSceneScriptSpriteControl target_02046ca8
+#define SetUpEventProcSprite target_02046ca8
 #define CheckScriptSceneReady target_02046d6c
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
@@ -15,7 +15,7 @@ extern MemberCallbackRecord target_020c28d0[];
 extern u8 target_020b86d8[];
 void AttachChildToVector_02010eb0(u8 *, u8 *), InitSceneScriptControls(u8 *), HideControlAndRefresh(u8 *),
     SetSpriteAnimParams(u8 *, int, int, int), SetControlVisibility(u8 *, int),
-    InitSceneScriptSpriteControl(u8 *, int, int, int, int);
+    SetUpEventProcSprite(u8 *, int, int, int, int);
 int CheckScriptSceneReady(u8 *);
 }
 struct Head {
@@ -60,7 +60,7 @@ extern "C" void BindSceneScriptControls(u8 *scene) {
     ((Control *)(scene + 0xb714))
         ->bind(target_020b86d8, (u8 *)(Parent *)(Scene *)scene);
     SetControlVisibility(scene + 0xb714, 0);
-    InitSceneScriptSpriteControl(scene + 0xbd50, *(int *)(scene + 0x24d0),
+    SetUpEventProcSprite(scene + 0xbd50, *(int *)(scene + 0x24d0),
                     *(int *)(scene + 0x24d4), 0, 38);
     *(u8 **)(scene + 0xbda8) = (u8 *)(Parent *)(Scene *)scene;
     *(u8 **)(scene + 0xbe68) = scene + 0xbc74;

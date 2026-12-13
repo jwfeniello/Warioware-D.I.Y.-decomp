@@ -1,21 +1,22 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define LoadKeyboardScreenResources main_02040ad0_usa_m2cvirtual
+#define LoadCase main_02040ad0_usa_m2cvirtual
 #define InitCanvasSurface target_01ff82f0
-#define LoadCanvasCharFileWithFormat target_01ff8540
 #define LoadTwoResources target_0200136c
+#define LoadCanvasCharFileWithFormat target_01ff8540
 #define LoadScreenTilemap target_02009380
 #define LoadMenuScreenResource target_02040c04
-#define LoadKeyboardTilemap target_02040c48
+#define LoadCaseTilemap target_02040c48
 /* NAMES END */
+#include "wwdiy/menu_ui.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-struct MethodTable20 {
+/* CCase's virtual methods up to slot 20, Release (DestroySceneComponentBuffers). */
+struct CaseMethods {
     virtual void reserved_0();
     virtual void reserved_1();
     virtual void reserved_2();
@@ -36,28 +37,34 @@ struct MethodTable20 {
     virtual void reserved_17();
     virtual void reserved_18();
     virtual void reserved_19();
-    virtual M2C_UNK invoke(...);
+    virtual M2C_UNK release(...);
 };
 extern "C" M2C_UNK InitCanvasSurface(...);
 extern "C" M2C_UNK LoadCanvasCharFileWithFormat(...);
 extern "C" M2C_UNK LoadTwoResources(...);
 extern "C" M2C_UNK LoadScreenTilemap(...);
-extern "C" M2C_UNK target_020b803c;
+/* The case's file table: [0] the second layout's tilemap, [3] the
+ * characters of image160 (more entries not used here). */
+extern "C" s32 target_020b803c[];
+/* The case's resource group, loaded before its files (LoadTwoResources). */
 extern "C" M2C_UNK target_020c20f0;
 extern "C" void LoadMenuScreenResource(...);
-extern "C" void LoadKeyboardTilemap(...);
+extern "C" void LoadCaseTilemap(...);
 
-extern "C" void LoadKeyboardScreenResources(void *arg0) {
-    ((MethodTable20 *)(arg0))->invoke();
-    M2C_FIELD(arg0, void **, 0x58) = arg0;
+/* Load (CCase virtual slot 19): releases what was loaded, makes the case
+ * its own receiver, sets up the three drawn images (16 x 3, 12 x 8 and
+ * 18 x 10 tiles), loads image160's characters, the palette and the
+ * kind's tilemap, and the second layout's tilemap. */
+extern "C" void LoadCase(CreationCase *box) {
+    ((CaseMethods *)(box))->release();
+    box->list.receiver = box;
     LoadTwoResources(&target_020c20f0);
-    InitCanvasSurface(((u8 *)arg0) + 0xE8, 0x10, 3);
-    InitCanvasSurface(((u8 *)arg0) + 0x110, 0xC, 8);
-    InitCanvasSurface(((u8 *)arg0) + 0x138, 0x12, 0xA);
-    LoadCanvasCharFileWithFormat(((u8 *)arg0) + 0x160, M2C_FIELD(&target_020b803c, s32 *, 0xC), 0, 0);
-    LoadMenuScreenResource(arg0);
-    LoadKeyboardTilemap(arg0);
-    LoadScreenTilemap(((u8 *)arg0) + 0x19C, M2C_FIELD(&target_020b803c, s32 *, 0), 0, 0);
-    M2C_FIELD(arg0, s8 *, 0x1C4) = 1;
+    InitCanvasSurface(&box->titleImage, 0x10, 3);
+    InitCanvasSurface(&box->image110, 0xC, 8);
+    InitCanvasSurface(&box->image138, 0x12, 0xA);
+    LoadCanvasCharFileWithFormat(&box->image160, target_020b803c[3], 0, 0);
+    LoadMenuScreenResource(box);
+    LoadCaseTilemap(box);
+    LoadScreenTilemap(&box->tilemap19C, target_020b803c[0], 0, 0);
+    box->loaded = 1;
 }
-

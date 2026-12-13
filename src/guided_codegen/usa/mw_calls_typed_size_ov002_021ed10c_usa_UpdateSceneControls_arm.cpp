@@ -1,20 +1,27 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateSceneControls_021ed10c ov002_021ed10c_usa_UpdateSceneControls
+#define StartNameKeyboard ov002_021ed10c_usa_UpdateSceneControls
 #define ShowControlWithParams target_02012198
 /* NAMES END */
-#include "src/guided_codegen/usa/prompt_positions.h"
+#include "src/guided_codegen/usa/member_callback.h"
+typedef unsigned char u8;
+#include "wwdiy/shop.h"
 extern "C" {
-extern u8 target_021ef7c0[];
-void ShowControlWithParams(u8 *, int, int, int, int);
+extern MemberCallbackRecord gShopSteps[];
+void ShowControlWithParams(SceneFade *, int, int, int, int);
 }
-extern "C" void UpdateSceneControls_021ed10c(u8 *editor) {
-  *(int *)(editor + 0x22154) = 16;
-  ShowControlWithParams(editor + 0x2208c, 2, 16, 8, 1);
+
+/* Starts the name keyboard: fades the screen out over 16 frames
+ * (on the main screen: fade.engines = 0x10, the engines it covers) with
+ * InitializeSceneNameEditor_021ecce8
+ * (gShopSteps[117]) as the fade's done callback, and sets flags2 bit 2
+ * (the name keyboard is open; ShowMenuScreenAndReleaseWidgets clears it). */
+extern "C" void StartNameKeyboard(ShopScene *scene) {
+  scene->fade.engines = 16;
+  ShowControlWithParams(&scene->fade, 2, 16, 8, 1);
   {
-    MemberCallbackRecord callback =
-        *(MemberCallbackRecord *)(target_021ef7c0 + 0x3a8);
-    callback.encodedThisAdjustment -= 112;
-    *(MemberCallbackRecord *)(editor + 0x22140) = callback;
+    MemberCallbackRecord callback = gShopSteps[SHOP_STEP_OPEN_NAME_KEYBOARD];
+    callback.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
+    *(MemberCallbackRecord *)&scene->fade.done = callback;
   }
-  *(u8 *)(editor + 0x2dc53) = (*(u8 *)(editor + 0x2dc53) | 4);
+  scene->flags2 = (scene->flags2 | SHOP_FLAG2_NAME_KEYBOARD);
 }

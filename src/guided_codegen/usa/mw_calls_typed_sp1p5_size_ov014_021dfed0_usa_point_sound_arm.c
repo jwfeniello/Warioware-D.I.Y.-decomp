@@ -1,24 +1,27 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ActivateButtonAndResetCursorH ov014_021dfed0_usa_point_sound
 #define ResetMenuSoundState target_02005f8c
 #define ShowControlWithParams target_02012198
 #define ActivateButtonAndPlaySound target_02037bd4
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/comic_home.h"
 typedef int s32;
 typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-extern int target_020ca010,target_021e2c00;
-extern int ResetMenuSoundState(),ShowControlWithParams(),ActivateButtonAndPlaySound();
+/* A callback as two words: the function and the adjustment. */
+typedef struct Callback { s32 function, adjust; } Callback;
+extern int target_020ca010;
+extern Callback gComicHomeCallbacks[COMIC_HOME_CALLBACKS];
+extern int ResetMenuSoundState(), ShowControlWithParams(), ActivateButtonAndPlaySound();
 
-void ActivateButtonAndResetCursorH(void *arg0,void *arg1) {
-struct Point { s32 x,y; } point;
-ActivateButtonAndPlaySound(arg0,arg1,0,1,0);
-ShowControlWithParams((u8*)arg0+27076,2,16,1,1);
-point.x=M2C_FIELD(&target_021e2c00,s32 *,360);
-point.y=M2C_FIELD(&target_021e2c00,s32 *,364)-0x70;
-*(struct Point*)((u8*)arg0+27256)=point;
-ResetMenuSoundState(&target_020ca010,16);
+/* The View button (COMIC_CB_PRESS_VIEW, proposed PressViewComic): fades out
+ * with the menu music, then opens the comic player (COMIC_CB_VIEW). */
+void ov014_021dfed0_usa_point_sound(ComicHome *home, MenuSprite *button) {
+    Callback onFaded;
+    ActivateButtonAndPlaySound(home, button, 0, 1, 0);
+    ShowControlWithParams(&home->fade, COMIC_FADE_OUT, COMIC_FADE_FRAMES, 1, 1);
+    onFaded.function = gComicHomeCallbacks[COMIC_CB_VIEW].function;
+    onFaded.adjust = gComicHomeCallbacks[COMIC_CB_VIEW].adjust - SCENE_CALLBACK_ADJUST;
+    *(Callback *)&home->fade.done = onFaded;
+    ResetMenuSoundState(&target_020ca010, COMIC_MUSIC_FADE_FRAMES);
 }

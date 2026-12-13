@@ -1,28 +1,37 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define LoadMenuPanelTiles ov002_021e7200_usa_LoadMenuPanelTiles
-#define gBgLayers target_021a0ad0
-#define gPalettes target_021a0a6c
+#define ShowBoothOptionLogo ov002_021e7200_usa_LoadMenuPanelTiles
+#define gShopBoothFirstLogo target_021ed3ac
 #define CopyTilemapRectangle target_0200906c
 #define FillTileGrid_02009718 target_02009718
 #define LoadPaletteData target_02007a08
 #define GetSpriteShapeSizeIndex target_02007eb0
-#define gSubBg1 target_021a0b34
+#define gBgLayers target_021a0ad0
+#define gPalettes target_021a0a6c
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/shop.h"
+
 extern "C" {
-extern const int target_021ed3ac[];
-extern u8 gBgLayers[], gSubBg1[], gPalettes[];
-void CopyTilemapRectangle(u8 *, int, int, int, int, u8 *, int, int),
-    FillTileGrid_02009718(u8 *, int), LoadPaletteData(u8 *, int, u8 *, int, int);
+/* data_ov002_021ed3ac {0, 3, 6, 8}: the first logo of each booth in
+ * ShopLogo (three options for G and R, two for M, one for I). */
+extern const int gShopBoothFirstLogo[];
+void CopyTilemapRectangle(BgLayer *, int, int, int, int, BgLayer *, int, int),
+    FillTileGrid_02009718(BgLayer *, int),
+    LoadPaletteData(PaletteBuffer *, int, unsigned short *, int, int);
 int GetSpriteShapeSizeIndex(int);
 }
 
-extern "C" void LoadMenuPanelTiles(u8 *scene, int kind,
-                                                      int item) {
-  int tile = item + target_021ed3ac[kind];
-  u8 *layer = gBgLayers + 100;
-  CopyTilemapRectangle(layer, 8, 5, 16, 14, scene + 0x2700, 0, tile * 14);
+/* Shows the logo of a booth's option on sub BG1 (AnimateMenuSlotTransition
+ * and InitializeMenuSlotDisplay): copies the logo's 16 x 14 tiles from
+ * logoTilemap (ShopLogo.NSCR, 14 rows a logo) to (8, 5), sets the BG's
+ * tile grid and loads the logo's 16 colours (ShopBLogo.NCLR row `logo`)
+ * into palette 5 of the sub BG palette (VRAM target 36 =
+ * GRAPHICS_SUB_ENGINE | GRAPHICS_BG). */
+extern "C" void ShowBoothOptionLogo(ShopScene *scene, int booth, int option) {
+  int logo = option + gShopBoothFirstLogo[booth];
+  BgLayer *layer = &gBgLayers[5];
+  CopyTilemapRectangle(layer, 8, 5, 16, 14, &scene->logoTilemap, 0, logo * 14);
   FillTileGrid_02009718(layer, 5);
-  LoadPaletteData(gPalettes + GetSpriteShapeSizeIndex(36) * 12, 160,
-                  *(u8 **)(scene + 0x2754), tile << 5, 32);
+  LoadPaletteData(&gPalettes[GetSpriteShapeSizeIndex(36)], 160, scene->logoPalette.colors,
+                  logo << 5, 32);
 }

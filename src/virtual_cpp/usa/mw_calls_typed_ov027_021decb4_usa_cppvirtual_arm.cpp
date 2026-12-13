@@ -2,8 +2,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CallMember38Virtual08_021decb4 ov027_021decb4_usa_cppvirtual
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/record_dj.h"
 
+/* The scene's control (SceneBase.control) as a class: slot 8 is called
+ * here (probably the draw; not looked at). */
 struct DispatchSlot8 {
     virtual void method_0();
     virtual void method_1();
@@ -16,10 +18,11 @@ struct DispatchSlot8 {
     virtual int method_8(...);
 };
 
-extern "C" void CallMember38Virtual08_021decb4(void *arg0)
+/* A virtual method of the scene: calls virtual slot 8 of its control,
+ * which runs it on the controls attached to it. */
+extern "C" void CallMember38Virtual08_021decb4(RecordDj *dj)
 
 {
-  ((DispatchSlot8 *)(((int)arg0 + 0x38)))->method_8();
+  ((DispatchSlot8 *)&dj->base.control)->method_8();
   return;
 }
-

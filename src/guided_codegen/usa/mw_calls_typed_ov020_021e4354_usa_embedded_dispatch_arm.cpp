@@ -2,7 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define TogglePlayPause ov020_021e4354_usa_embedded_dispatch
 #define SetControlVisibility target_0200ea20
-#define ReleaseHandleAlt target_0208c2dc
+#define NNS_SndPlayerPause target_0208c2dc
 #define PlaySoundEffect target_02005ba4
 #define NNS_SndPlayerStopSeqByPlayerNo target_0208c240
 #define WakeThreadIfNotDone target_020933e0
@@ -21,7 +21,7 @@ extern "C" void PlaySoundEffect(void *, int);
 extern "C" void PlaySoundEffectAlt(void *, int);
 extern "C" void SetControlVisibility(void *, int);
 extern "C" void NNS_SndPlayerStopSeqByPlayerNo(int player, int frames);
-extern "C" void ReleaseHandleAlt(void *, int);
+extern "C" void NNS_SndPlayerPause(void *, int);
 
 /* Byte 5 of data_021a2b3c, bit 6: cleared while paused (meaning unknown;
  * CommitSceneProgress sets it too). */
@@ -76,8 +76,8 @@ extern "C" void TogglePlayPause(MicrogamePlayScene *scene) {
             player += 1;
         } while (player < PAUSE_STOP_PLAYERS);
         NNS_SndPlayerStopSeqByPlayerNo(PAUSE_STOP_PLAYER_LAST, 0);
-        ReleaseHandleAlt(play->music, 1);
-        ReleaseHandleAlt(play->music2, 1);
+        NNS_SndPlayerPause(play->music, 1);
+        NNS_SndPlayerPause(play->music2, 1);
         PlaySoundEffect(play->effectSounds, PAUSE_SOUND);
         scene->onPause();
         gPalettes[PALETTE_MAIN_BG].colors[PALETTE_BACKDROP] = BACKDROP_PAUSED;
@@ -91,8 +91,8 @@ extern "C" void TogglePlayPause(MicrogamePlayScene *scene) {
     SetControlVisibility(&play->pauseMenu, 0);
     gScreens[SCREEN_MAIN].layers = play->savedLayers[SCREEN_MAIN];
     gScreens[SCREEN_SUB].layers = play->savedLayers[SCREEN_SUB];
-    ReleaseHandleAlt(play->music, 0);
-    ReleaseHandleAlt(play->music2, 0);
+    NNS_SndPlayerPause(play->music, 0);
+    NNS_SndPlayerPause(play->music2, 0);
     PlaySoundEffect(play->effectSounds, RESUME_SOUND);
     scene->onResume();
     gPalettes[PALETTE_MAIN_BG].colors[PALETTE_BACKDROP] = BACKDROP_PLAYING;

@@ -1,6 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetControlPositionAndRefresh target_0200ef44
+#define gSaveWriteRecord target_021cb850
 #define SetSpriteAnimationIndex target_0200aa2c
 #define MoveControlToControl target_0200ef78
 #define GetObjectName target_02030f94
@@ -62,7 +63,7 @@ struct Scene_21f0d80 {
 
 extern "C" void *GetObjectName(s32, s32);
 extern "C" s32 CountActiveMicrogameObjects(s32);
-extern "C" s32 target_021cb850;
+extern "C" s32 gSaveWriteRecord;
 extern "C" DerivedFn target_0220b5e0[];
 extern "C" u8 target_0220f344[];
 extern "C" void PlaySoundEffect(void *, s32);
@@ -119,7 +120,7 @@ extern "C" void ov019_021f0d80_usa_global_method_raw(Scene_21f0d80 *self, Arg_21
         PositionEditorPanel_02204278(self, static_cast<BaseFn>(target_0220b5e0[173]));
     }
     SaveWidgetPositionAndReset(&self->a[self->selected]);
-    count = CountActiveMicrogameObjects(target_021cb850);
+    count = CountActiveMicrogameObjects(gSaveWriteRecord);
     for (found = 0; found < count; found++) {
         if (self->selected == self->ids[found]) {
             break;
@@ -164,7 +165,7 @@ extern "C" void ov019_021f0d80_usa_global_method_raw(Scene_21f0d80 *self, Arg_21
         } else {
             priority = 0xc;
         }
-        DrawObjectLabelText(self, id, d, GetObjectName(target_021cb850, id), priority);
+        DrawObjectLabelText(self, id, d, GetObjectName(gSaveWriteRecord, id), priority);
     }
     PositionObjectSelectionCursor(self);
     LoadEditorBackgrounds(self, 0);

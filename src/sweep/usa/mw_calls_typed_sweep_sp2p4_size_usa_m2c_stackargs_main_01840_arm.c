@@ -2,7 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawModeTypeLabelPanel main_02040f98_usa_m2c_stackargs_sweep_sp2p4_byte_s
 #define DrawDateTimeSprites main_020419f4_usa_m2c_stackargs_sweep_sp2p4_natural_s
-#define LayoutKeyboardTextControls main_020422a8_usa_m2c_stackargs_sweep_sp2p4_natural_s
+#define SetCaseKind main_020422a8_usa_m2c_stackargs_sweep_sp2p4_natural_s
 #define SetKeyboardButtonsVisible main_02042388_usa_m2c_stackargs_sweep_sp2p4_natural_s
 #define SetTextPositionOffset main_020424a0_usa_m2c_stackargs_sweep_sp2p4_natural_s
 #define SetControlVisibility target_0200ea20
@@ -12,16 +12,16 @@
 #define FillCanvasRange target_01ff83b0
 #define QueueCanvasToVram target_01ff87cc
 #define GetDateTimeFields target_0200131c
-#define LoadKeyboardTilemap target_02040c48
+#define LoadCaseTilemap target_02040c48
 #define DrawMenuSubPageEntry target_02040e78
 #define DrawAlignedSpriteLabel target_02041598
-#define SetEntryPointFromTableA target_020423c8
-#define GetTextControlPos220 target_02042420
-#define GetTextControlPos224 target_0204246c
+#define PlaceCase target_020423c8
+#define PlaceCaseSprite220 target_02042420
+#define PlaceCaseTitleLabel target_0204246c
 #define GetTextControlPos22C target_020424b8
 #define GetTextControlPos230 target_020424ec
-#define SetRecordCoordinates target_02042520
-#define SetMenuSpritePosition target_02042568
+#define PlaceCaseSprite234 target_02042520
+#define PlaceCaseDateSprite target_02042568
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -42,18 +42,18 @@ void QueueCanvasToVram(void *, s32, s32);
 void GetDateTimeFields(s32, s32 *, s32 *, s32 *, s32 *);
 void SetControlVisibility(void *, s32);
 void SetEntryAnimation(void *, s32, s32);
-void LoadKeyboardTilemap(void *);
+void LoadCaseTilemap(void *);
 void DrawMenuSubPageEntry(void *, void *, s32);
 void DrawAlignedSpriteLabel(void *, M2C_UNK *, M2C_UNK *, s32, s32, u8, u8, u8, u8, u8);
 void target_020422a8(void *, s32);
 void target_02042388(void *, s32);
-void SetEntryPointFromTableA(void *);
-void GetTextControlPos220(void *, void *);
-void GetTextControlPos224(void *, void *);
+void PlaceCase(void *);
+void PlaceCaseSprite220(void *, void *);
+void PlaceCaseTitleLabel(void *, void *);
 void GetTextControlPos22C(void *, void *);
 void GetTextControlPos230(void *, void *);
-void SetRecordCoordinates(void *, s32, void *);
-void SetMenuSpritePosition(void *, s32, void *);
+void PlaceCaseSprite234(void *, s32, void *);
+void PlaceCaseDateSprite(void *, s32, void *);
 
 void DrawModeTypeLabelPanel(void *arg0, void *arg1, s32 arg2, u8 arg3) {
     u8 outgoing_14;
@@ -156,7 +156,7 @@ void DrawDateTimeSprites(void *arg0, void *arg1, s32 arg2, u8 arg3, u8 arg4) {
     }
 }
 
-void LayoutKeyboardTextControls(void *arg0, s32 arg1) {
+void SetCaseKind(void *arg0, s32 arg1) {
     s32 var_r4;
     s32 var_r4_2;
     void *temp_r1;
@@ -169,15 +169,15 @@ void LayoutKeyboardTextControls(void *arg0, s32 arg1) {
     if ((arg1 >= 0) && (arg1 < 3)) {
         M2C_FIELD(arg0, s32 *, 0x1C8) = arg1;
     }
-    LoadKeyboardTilemap(arg0);
-    SetEntryPointFromTableA(arg0);
+    LoadCaseTilemap(arg0);
+    PlaceCase(arg0);
     temp_r1 = M2C_FIELD(arg0, void **, 0x220);
     if (temp_r1 != NULL) {
-        GetTextControlPos220(arg0, temp_r1);
+        PlaceCaseSprite220(arg0, temp_r1);
     }
     temp_r1_2 = M2C_FIELD(arg0, void **, 0x224);
     if (temp_r1_2 != NULL) {
-        GetTextControlPos224(arg0, temp_r1_2);
+        PlaceCaseTitleLabel(arg0, temp_r1_2);
     }
     temp_r1_3 = M2C_FIELD(arg0, void **, 0x22C);
     if (temp_r1_3 != NULL) {
@@ -191,7 +191,7 @@ void LayoutKeyboardTextControls(void *arg0, s32 arg1) {
     do {
         temp_r2 = M2C_FIELD((arg0 + (var_r4 * 4)), void **, 0x234);
         if (temp_r2 != NULL) {
-            SetRecordCoordinates(arg0, var_r4, temp_r2);
+            PlaceCaseSprite234(arg0, var_r4, temp_r2);
         }
         var_r4 += 1;
     } while (var_r4 < 0xF);
@@ -199,7 +199,7 @@ void LayoutKeyboardTextControls(void *arg0, s32 arg1) {
     do {
         temp_r2_2 = M2C_FIELD((arg0 + (var_r4_2 * 4)), void **, 0x270);
         if (temp_r2_2 != NULL) {
-            SetMenuSpritePosition(arg0, var_r4_2, temp_r2_2);
+            PlaceCaseDateSprite(arg0, var_r4_2, temp_r2_2);
         }
         var_r4_2 += 1;
     } while (var_r4_2 < 6);

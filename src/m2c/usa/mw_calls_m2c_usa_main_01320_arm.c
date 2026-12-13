@@ -4,7 +4,7 @@
 #define IncrementSaveCountersAndUpdate main_0202b3e8_usa_m2c
 #define CallFreeSaveDataBuffer main_0202b1a4_usa_m2c
 #define LoadSaveRecordToBuffer main_0202be60_usa_m2c
-#define GetEntryTextChar main_0202a6a0_usa_m2c
+#define GetItemObtainedDay main_0202a6a0_usa_m2c
 #define LoadValidatedArchiveRecord main_0202bd54_usa_m2c
 #define LoadCreation target_0202b670
 #define IsValidArchiveHeader target_0202da58
@@ -67,7 +67,7 @@ void LoadSaveRecordToBuffer(s32 arg0, s32 *arg1, s32 arg2, u32 arg3, s32 arg4) {
     IsValidArchiveHeader(arg1);
 }
 
-u16 GetEntryTextChar(s32 arg0, s32 arg1, s32 arg2) {
+u16 GetItemObtainedDay(s32 arg0, s32 arg1, s32 arg2) {
     if ((arg2 < 0) || (arg2 >= 0x5A)) {
         return 0U;
     }

@@ -16,7 +16,7 @@
 #define MemClear target_020b68d0
 #define ExpandTextMarkers target_0200c084
 #define ShowTransferMenuPrompt target_021fcb2c
-#define ConfigurePromptWindow_02038514 target_02038514
+#define ShowPromptSingleA target_02038514
 #define ResetTransferPromptFields target_021fff00
 /* NAMES END */
 typedef unsigned char u8;
@@ -42,7 +42,7 @@ void Transfer_Call0202220c(u8 *, u8 *, int), Transfer_Call02022258(u8 *, int),
     SaveTransferChanges(u8 *), MemClear(u8 *, int),
     SetMessageArg(u8 *, int, u8 *), ExpandTextMarkers(u8 *, u8 *),
     ShowTransferMenuPrompt(u8 *, u8 *, u8 *, u8 *),
-    ConfigurePromptWindow_02038514(u8 *, Binding, Binding), ResetTransferPromptFields(u8 *);
+    ShowPromptSingleA(u8 *, Binding, Binding), ResetTransferPromptFields(u8 *);
 u8 *GetMessageString(u8 *, int);
 }
 
@@ -117,7 +117,7 @@ extern "C" void ConfirmTransferRecordSlot(u8 *s) {
   SetMessageArg(s + 0x28cc8, 1, digits);
   ExpandTextMarkers(s + 0x28cc8, GetMessageString(gMessageBank, message));
   ShowTransferMenuPrompt(s, *(u8 **)(s + 0x28ccc), s + 0x28610, s + 0x28b4c);
-  ConfigurePromptWindow_02038514(s, static_cast<Binding>(target_02204fa0[115]),
+  ShowPromptSingleA(s, static_cast<Binding>(target_02204fa0[115]),
                   gNoCallback);
   ResetTransferPromptFields(s);
 }

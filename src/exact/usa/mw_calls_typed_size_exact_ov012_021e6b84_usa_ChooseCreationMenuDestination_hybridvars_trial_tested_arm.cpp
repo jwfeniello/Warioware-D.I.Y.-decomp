@@ -1,7 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ChooseCreationMenuDestination ov012_021e6b84_usa_ChooseCreationMenuDestination
+#define OpenMakerPartEditor ov012_021e6b84_usa_ChooseCreationMenuDestination
 #define RequestSceneMode target_02002298
 #define gGraphicsObjectExisted target_021a2c68
+#define ClearBackgroundBuffer target_0202ea58
 #define IsObjectSlotUsed target_02030964
 #define gSaveManagerHigh target_021cad24
 #define gMusicEditSong target_021a2c50
@@ -10,62 +11,82 @@
 #define gEditLock target_021a2c24
 #define gGraphicsMenuAnimation target_021a2ba0
 #define gMusicEditPatternIndex target_021a2bac
-#define ClearBackgroundBuffer target_0202ea58
 #define CreateMicrogameObject target_0202ea98
-#define ResetCreationPreviewControls target_021e2acc
+#define StopSongPreview target_021e2acc
 #define ClearEntryFlag target_0202ec8c
 #define GetFreeObjectTileCount target_0203135c
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/microgame_maker.h"
 extern "C" {
-extern struct { u8 pad[0xb2c]; u8 *p; } gSaveManagerHigh;
-extern u8 target_0219f0e3, *target_021cb850, *target_021a2be8, *gMusicEditSong, *target_021a2c4c;
-extern int target_021a2ca8, gGraphicsEditTarget, gGraphicsObjectExisted, gGraphicsMenuObject, gEditLock, gGraphicsMenuAnimation, gMusicEditPatternIndex, target_021a2c40, target_020c0b60;
-void RequestSceneMode(u8 *, int), ClearBackgroundBuffer(u8 *), CreateMicrogameObject(u8 *, int, int), ResetCreationPreviewControls(u8 *, u8 *), ClearEntryFlag(u8 *, int);
-int IsObjectSlotUsed(u8 *, int);
-unsigned short GetFreeObjectTileCount(u8 *);
+extern struct { u8 pad[MAKER_GAME_OFFSET]; u8 *game; } gSaveManagerHigh;
+/* data_0219f0e3: data_0219f010[MAKER_SYSTEM_BUSY], linked as a symbol of
+ * its own. */
+extern u8 target_0219f0e3;
+extern u8 *MAKER_GAME_SYMBOL, *gMusicEditSong;
+/* The music editor's session (ov018): the game whose song is edited, its
+ * edit statistics (GAME_EDIT_STATS), and two values set to 0 and -1. */
+extern u8 *target_021a2be8, *target_021a2c4c;
+extern int gMakerArtItem, gGraphicsEditTarget, gGraphicsObjectExisted, gGraphicsMenuObject, gEditLock,
+    gGraphicsMenuAnimation, gMusicEditPatternIndex, target_021a2c40, target_020c0b60;
+void RequestSceneMode(void *manager, int mode), ClearBackgroundBuffer(u8 *game),
+    CreateMicrogameObject(u8 *game, int object, int), StopSongPreview(MicrogameMaker *scene, MakerWidget *button),
+    ClearEntryFlag(u8 *game, int);
+int IsObjectSlotUsed(u8 *game, int object);
+unsigned short GetFreeObjectTileCount(u8 *game);
 }
 
-extern "C" void ChooseCreationMenuDestination(u8 *scene) {
-  u8 *flag = &target_0219f0e3;
-  *flag = 0;
-  switch (*(short *)(scene + 0x296a)) {
-  case 0:
-    if (!target_021a2ca8) {
-      RequestSceneMode(*(u8 **)(scene + 16), 11);
+/* GAME_EDIT_STATS of wwdiy/microgame.h. */
+#define MAKER_GAME_EDIT_STATS 0xea6c
+
+/* Opens the editor of the part shown once the screen has faded out
+ * (callback 114, probably set by the edit button): on the art tab the
+ * paint screen for the background (ClearBackgroundBuffer runs first) or
+ * the object screen for an object, which is created when unused and free
+ * capacity is left (read only: no animation chosen); on the music tab the
+ * music editor on the game's song; on the assembly tab the rule editor.
+ * Clears the system busy byte before and after. */
+extern "C" void OpenMakerPartEditor(MicrogameMaker *scene) {
+  u8 *busy = &target_0219f0e3;
+  *busy = 0;
+  switch (scene->tabGroup.selected) {
+  case MAKER_TAB_ART:
+    if (!gMakerArtItem) {
+      RequestSceneMode(scene->base.manager, MAKER_SCENE_PAINT);
       gGraphicsEditTarget = 0;
-      ClearBackgroundBuffer(gSaveManagerHigh.p);
+      ClearBackgroundBuffer(gSaveManagerHigh.game);
     } else {
-      u8 **save = &target_021cb850;
-      if (IsObjectSlotUsed(*save, target_021a2ca8 - 1) || GetFreeObjectTileCount(*save)) {
-        RequestSceneMode(*(u8 **)(scene + 16), 14);
-        if (IsObjectSlotUsed(*save, target_021a2ca8 - 1)) {
+      u8 **game = &MAKER_GAME_SYMBOL;
+      if (IsObjectSlotUsed(*game, gMakerArtItem - 1) || GetFreeObjectTileCount(*game)) {
+        RequestSceneMode(scene->base.manager, MAKER_SCENE_OBJECT);
+        if (IsObjectSlotUsed(*game, gMakerArtItem - 1)) {
           gGraphicsObjectExisted = 1;
         } else {
-          CreateMicrogameObject(*save, target_021a2ca8 - 1, 0);
+          CreateMicrogameObject(*game, gMakerArtItem - 1, 0);
           gGraphicsObjectExisted = 0;
         }
-        gGraphicsMenuObject = target_021a2ca8 - 1;
-        gGraphicsMenuAnimation = -(gEditLock == 1);
+        gGraphicsMenuObject = gMakerArtItem - 1;
+        gGraphicsMenuAnimation = -(gEditLock == MAKER_EDIT_READ_ONLY);
       }
     }
     break;
-  case 1: {
-    ResetCreationPreviewControls(scene, 0);
-    RequestSceneMode(*(u8 **)(scene + 16), 12);
-    u8 **save = (u8 **)((u8 *)&target_021cb850 + 0);
-    ClearEntryFlag(*save, 0);
-    target_021a2be8 = *save;
-    gMusicEditSong = *save + 0xb95a;
-    target_021a2c4c = *save + 0xea6c;
+  case MAKER_TAB_MUSIC: {
+    StopSongPreview(scene, 0);
+    RequestSceneMode(scene->base.manager, MAKER_SCENE_MUSIC);
+    /* Through a byte pointer: `&MAKER_GAME_SYMBOL` alone compiles differently. */
+    u8 **game = (u8 **)((u8 *)&MAKER_GAME_SYMBOL + 0);
+    ClearEntryFlag(*game, 0);
+    target_021a2be8 = *game;
+    gMusicEditSong = *game + MAKER_GAME_SONG;
+    target_021a2c4c = *game + MAKER_GAME_EDIT_STATS;
     gMusicEditPatternIndex = 0;
     target_021a2c40 = 0;
     target_020c0b60 = -1;
     break;
   }
-  case 2:
-    RequestSceneMode(*(u8 **)(scene + 16), 13);
+  case MAKER_TAB_ASSEMBLY:
+    RequestSceneMode(scene->base.manager, MAKER_SCENE_ASSEMBLY);
     break;
   }
-  *flag = 0;
+  *busy = 0;
 }

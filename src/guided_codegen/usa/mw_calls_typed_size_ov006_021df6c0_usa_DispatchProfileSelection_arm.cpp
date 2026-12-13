@@ -1,75 +1,56 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DispatchProfileSelection ov006_021df6c0_usa_DispatchProfileSelection
-#define ShowControlWithParams target_02012198
+#define OpenSelectedFactoryItem ov006_021df6c0_usa_DispatchProfileSelection
 #define ResetMenuSoundState target_02005f8c
+#define ShowControlWithParams target_02012198
 #define ActivateButtonAndPlaySound target_02037bd4
-#define SetupPrompt_021e053c target_021e053c
+#define AskEraseAllData target_021e053c
 /* NAMES END */
-#include "src/guided_codegen/usa/member_callback.h"
-typedef unsigned char u8;
-typedef unsigned u32;
-#define FIELD_AT(p, t, k) (*(t)((u8 *)(p) + (k)))
+#include "wwdiy/factory_settings.h"
 extern "C" {
-void ResetMenuSoundState(u8 *, int);
-void ShowControlWithParams(u8 *, int, int, int, int);
-void ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int);
-extern u8 target_020ca010[];
-void SetupPrompt_021e053c(u8 *, u8 *);
-extern MemberCallbackRecord target_021e17a0[];
+void ResetMenuSoundState(unsigned char *, int);
+void ShowControlWithParams(void *, int, int, int, int);
+void ActivateButtonAndPlaySound(FactoryScene *, FactorySprite *, int, int, int);
+extern unsigned char target_020ca010[];   /* the sound manager */
+void AskEraseAllData(FactoryScene *, FactorySprite *);
 }
 
-extern "C" void DispatchProfileSelection(u8 *scene,
-                                                            u8 *widget) {
+/* Fades out and then opens the sub-screen of the selected menu item. */
+#define FADE_OUT_TO(scene, step) do { \
+    ShowControlWithParams(&(scene)->fade, FACTORY_FADE_OUT, FACTORY_FADE_COLOR, 8, 1U); \
+    SceneCallback next_ = gFactorySteps[step]; \
+    next_.adjust -= SCENE_CALLBACK_ADJUST; \
+    (scene)->fade.done = next_; } while (0)
 
-  u32 temp_r0;
+/* Press handler of the menu's OK button (FACTORY_STEP_OPEN_ITEM): fades
+ * out to the sub-screen of the selected item. The erase item opens its
+ * first question at once instead. */
+extern "C" void OpenSelectedFactoryItem(FactoryScene *scene,
+                                                            FactorySprite *button) {
 
-  ActivateButtonAndPlaySound(scene, widget, 0U, 1, 0);
-  temp_r0 = FIELD_AT(scene, u32 *, 0x11BE4);
-  switch (temp_r0) {
+  unsigned item;
+
+  ActivateButtonAndPlaySound(scene, button, 0U, 1, 0);
+  item = scene->menuItem;
+  switch (item) {
   default:
     break;
-  case 0:
-    ShowControlWithParams(scene + 0x5438, 2, 0x10, 8, 1U);
-    {
-      MemberCallbackRecord firstCallback = target_021e17a0[18];
-      firstCallback.encodedThisAdjustment -= 112;
-      *(MemberCallbackRecord *)(scene + 0x54EC) = firstCallback;
-    }
+  case FACTORY_ITEM_NAME:
+    FADE_OUT_TO(scene, FACTORY_STEP_OPEN_NAME);
     return;
-  case 1:
-    ShowControlWithParams(scene + 0x5438, 2, 0x10, 8, 1U);
-    {
-      MemberCallbackRecord secondCallback = target_021e17a0[3];
-      secondCallback.encodedThisAdjustment -= 112;
-      *(MemberCallbackRecord *)(scene + 0x54EC) = secondCallback;
-    }
+  case FACTORY_ITEM_BRAND:
+    FADE_OUT_TO(scene, FACTORY_STEP_OPEN_BRAND);
     return;
-  case 2:
-    ShowControlWithParams(scene + 0x5438, 2, 0x10, 8, 1U);
-    {
-      MemberCallbackRecord cb2 = target_021e17a0[17];
-      cb2.encodedThisAdjustment -= 112;
-      *(MemberCallbackRecord *)(scene + 0x54EC) = cb2;
-    }
+  case FACTORY_ITEM_SOUND:
+    FADE_OUT_TO(scene, FACTORY_STEP_OPEN_SOUND);
     return;
-  case 3:
-    ShowControlWithParams(scene + 0x5438, 2, 0x10, 8, 1U);
-    {
-      MemberCallbackRecord cb3 = target_021e17a0[39];
-      cb3.encodedThisAdjustment -= 112;
-      *(MemberCallbackRecord *)(scene + 0x54EC) = cb3;
-    }
+  case FACTORY_ITEM_MIC_TEST:
+    FADE_OUT_TO(scene, FACTORY_STEP_OPEN_MIC_TEST);
     return;
-  case 4:
-    SetupPrompt_021e053c(scene, widget);
+  case FACTORY_ITEM_ERASE:
+    AskEraseAllData(scene, button);
     return;
-  case 5:
-    ShowControlWithParams(scene + 0x5438, 2, 0x10, 8, 1U);
-    {
-      MemberCallbackRecord cb4 = target_021e17a0[38];
-      cb4.encodedThisAdjustment -= 112;
-      *(MemberCallbackRecord *)(scene + 0x54EC) = cb4;
-    }
+  case FACTORY_ITEM_MODE_32:
+    FADE_OUT_TO(scene, FACTORY_STEP_LEAVE_MODE_32);
     ResetMenuSoundState(target_020ca010, 16);
     return;
   }

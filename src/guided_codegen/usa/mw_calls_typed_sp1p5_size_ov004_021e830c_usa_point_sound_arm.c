@@ -1,27 +1,29 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetSceneState5AndResetSound ov004_021e830c_usa_point_sound
+#define DeclineRetry ov004_021e830c_usa_point_sound
 #define ResetMenuSoundState target_02005f8c
 #define ShowControlWithParams target_02012198
-#define ActivateButtonAndPlaySound target_02037bd4
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/company.h"
 typedef int s32;
-typedef unsigned char u8;
 typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
+/* The store is volatile: the plain form compiles differently. */
+#define VOLATILE(field) (*(volatile __typeof__(field) *)&(field))
 
-extern int target_020ca010,target_021eb480;
-extern int ResetMenuSoundState(),ShowControlWithParams(),ActivateButtonAndPlaySound();
+extern unsigned char target_020ca010[];   /* probably the menu music player */
+extern s32 gCompanyCallbacks[];
+void ResetMenuSoundState(unsigned char *player, s32 frames);
+void ShowControlWithParams(SceneFade *fade, s32 mode, s32 frames, s32 v, s8 w);
 
-void SetSceneState5AndResetSound(void *arg0,void *arg1) {
-struct Point { s32 x,y; } point;
-VOL_FIELD(arg0,s8 *,0x23a9c) = 5;
-ShowControlWithParams((u8*)arg0+145888,2,16,1,1);
-point.x=M2C_FIELD(&target_021eb480,s32 *,32);
-point.y=M2C_FIELD(&target_021eb480,s32 *,36)-0x70;
-*(struct Point*)((u8*)arg0+146068)=point;
-ResetMenuSoundState(&target_020ca010,16);
+/* "Try again?" no (COMPANY_CALLBACK_RETRY_NO): fades out to the dojo
+ * (COMPANY_CALLBACK_RESULT_TO_DOJO: SwitchMenuDisplayMode). */
+void DeclineRetry(CompanyScene *scene, CompanySprite *button) {
+    struct Point { s32 x, y; } point;
+    VOLATILE(scene->nextRoom) = COMPANY_ROOM_DOJO;
+    ShowControlWithParams(&scene->fade, SCENE_FADE_OUT, COMPANY_FADE_FRAMES, 1, 1);
+    point.x = gCompanyCallbacks[COMPANY_CALLBACK_RESULT_TO_DOJO * 2];
+    point.y = gCompanyCallbacks[COMPANY_CALLBACK_RESULT_TO_DOJO * 2 + 1] - SCENE_CALLBACK_ADJUST;
+    *(struct Point *)&scene->fade.done = point;
+    ResetMenuSoundState(target_020ca010, COMPANY_MUSIC_FADE_FRAMES);
 }

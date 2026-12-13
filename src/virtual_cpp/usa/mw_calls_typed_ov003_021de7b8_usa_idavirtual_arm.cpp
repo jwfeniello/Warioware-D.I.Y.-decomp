@@ -4,7 +4,9 @@
 /* NAMES END */
 typedef unsigned int u32;
 
-struct VirtualInterface0 {
+/* The scene's control (SceneBase.control at 0x38), as far as its vtable is
+ * used here. */
+struct StudioControl {
     virtual void method_0();
     virtual void method_1();
     virtual void method_2();
@@ -13,11 +15,11 @@ struct VirtualInterface0 {
     virtual void method_5();
     virtual void method_6();
     virtual void method_7();
-    virtual void invoke();
+    virtual void method_8();
 };
 
-extern "C" void  CallMember38Virtual08_021de7b8(void *a1)
+/* Calls virtual slot 8 of the studio scene's control (meaning unknown). */
+extern "C" void  CallMember38Virtual08_021de7b8(void *studio)
 {
-  ((VirtualInterface0 *)((char *)a1 + 56))->invoke();
+  ((StudioControl *)((char *)studio + 0x38))->method_8();
 }
-

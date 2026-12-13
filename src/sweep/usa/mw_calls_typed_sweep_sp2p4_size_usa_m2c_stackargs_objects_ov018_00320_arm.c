@@ -6,17 +6,17 @@
 #define SetControlVisibility target_0200ea20
 #define SetEntryAnimation target_02011960
 #define gNoCallback target_020bfc00
-#define SetSelectionPromptLayout target_02038880
+#define SetPromptLayout target_02038880
 #define gMessageBank target_021a2760
 #define DynamicCast target_020b6384
 #define GetMessageString target_0200c3cc
-#define ConfigurePromptPositions_0203822c target_0203822c
+#define ShowPromptPairAlt target_0203822c
 #define HideSoundOptionControls target_021f99f8
 #define EnableButtonAndRefresh target_0200e47c
 #define RestartControlAnimation target_0200f274
 #define SetWidgetListVisibility target_020116a4
 #define UpdateEditorAnimationE8 target_02011910
-#define ConfigurePromptWindow_020386ec target_020386ec
+#define ShowPromptPlain target_020386ec
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -43,15 +43,15 @@ void RestartControlAnimation();
 void SetWidgetListVisibility();
 void UpdateEditorAnimationE8();
 void SetEntryAnimation();
-void ConfigurePromptPositions_0203822c();
-void ConfigurePromptWindow_020386ec();
-void SetSelectionPromptLayout();
+void ShowPromptPairAlt();
+void ShowPromptPlain();
+void SetPromptLayout();
 void HideSoundOptionControls();
 
-/* The three option prompts below pass SetSelectionPromptLayout's stack
+/* The three option prompts below pass SetPromptLayout's stack
  * arguments through the outgoing_N locals, named after their stack offsets,
  * and also store the 8-byte callbacks given to
- * ConfigurePromptPositions_0203822c into them one word at a time: that is
+ * ShowPromptPairAlt into them one word at a time: that is
  * the shape the retail code compiles from. */
 
 /* Shows the generator's first option prompt (message messageBase + 1):
@@ -96,14 +96,14 @@ void ShowSongGeneratorOptionPrompt1(SongGeneratorPanel *panel) {
         outgoing_28 = 6;
         outgoing_2c = 0xB;
         outgoing_30 = 0xC;
-        SetSelectionPromptLayout(window, 1, 0, 0x1EU, outgoing_0, outgoing_4, outgoing_8, outgoing_c, outgoing_10, outgoing_14, outgoing_18, outgoing_1c, outgoing_20, outgoing_24, outgoing_28, outgoing_2c, outgoing_30);
+        SetPromptLayout(window, 1, 0, 0x1EU, outgoing_0, outgoing_4, outgoing_8, outgoing_c, outgoing_10, outgoing_14, outgoing_18, outgoing_1c, outgoing_20, outgoing_24, outgoing_28, outgoing_2c, outgoing_30);
         outgoing_0 = target_0220c3dc[0x60 / 8].word[0];
         outgoing_4 = target_0220c3dc[0x60 / 8].word[1];
         outgoing_8 = target_0220c3dc[0xA0 / 8].word[0];
         outgoing_c = target_0220c3dc[0xA0 / 8].word[1];
         outgoing_10 = gNoCallback.word[0];
         outgoing_14 = gNoCallback.word[1];
-        ConfigurePromptPositions_0203822c(window, (s32) panel->prompt, target_0220c4cc, target_0220c3dc[0x60 / 8], target_0220c3dc[0xA0 / 8], gNoCallback);
+        ShowPromptPairAlt(window, (s32) panel->prompt, target_0220c4cc, target_0220c3dc[0x60 / 8], target_0220c3dc[0xA0 / 8], gNoCallback);
         SetControlVisibility(&panel->levelPrompt, 1);
         SetControlVisibility(&panel->summaryList, 1);
         SetControlVisibility(&panel->summary[0], 1);
@@ -159,14 +159,14 @@ void ShowSongGeneratorOptionPrompt2(SongGeneratorPanel *panel) {
         outgoing_28 = 6;
         outgoing_2c = 0xB;
         outgoing_30 = 0xC;
-        SetSelectionPromptLayout(window, 1, 0, 0x1EU, outgoing_0, outgoing_4, outgoing_8, outgoing_c, outgoing_10, outgoing_14, outgoing_18, outgoing_1c, outgoing_20, outgoing_24, outgoing_28, outgoing_2c, outgoing_30);
+        SetPromptLayout(window, 1, 0, 0x1EU, outgoing_0, outgoing_4, outgoing_8, outgoing_c, outgoing_10, outgoing_14, outgoing_18, outgoing_1c, outgoing_20, outgoing_24, outgoing_28, outgoing_2c, outgoing_30);
         outgoing_0 = target_0220c3dc[0x90 / 8].word[0];
         outgoing_4 = target_0220c3dc[0x90 / 8].word[1];
         outgoing_8 = target_0220c3dc[0x88 / 8].word[0];
         outgoing_c = target_0220c3dc[0x88 / 8].word[1];
         outgoing_10 = gNoCallback.word[0];
         outgoing_14 = gNoCallback.word[1];
-        ConfigurePromptPositions_0203822c(window, (s32) panel->prompt, target_0220c474, target_0220c3dc[0x90 / 8], target_0220c3dc[0x88 / 8], gNoCallback);
+        ShowPromptPairAlt(window, (s32) panel->prompt, target_0220c474, target_0220c3dc[0x90 / 8], target_0220c3dc[0x88 / 8], gNoCallback);
         SetControlVisibility(&panel->stylePrompt, 1);
         SetControlVisibility(&panel->summaryList, 1);
         SetControlVisibility(&panel->summary[0], 1);
@@ -225,8 +225,8 @@ void ShowSongGeneratorOptionPrompt3(SongGeneratorPanel *panel) {
         outgoing_28 = 2;
         outgoing_2c = 0xB;
         outgoing_30 = 0xC;
-        SetSelectionPromptLayout(window, 8, 6, 0x10U, outgoing_0, outgoing_4, outgoing_8, outgoing_c, outgoing_10, outgoing_14, outgoing_18, outgoing_1c, outgoing_20, outgoing_24, outgoing_28, outgoing_2c, outgoing_30);
-        ConfigurePromptWindow_020386ec(window, panel->prompt, target_0220c45c);
+        SetPromptLayout(window, 8, 6, 0x10U, outgoing_0, outgoing_4, outgoing_8, outgoing_c, outgoing_10, outgoing_14, outgoing_18, outgoing_1c, outgoing_20, outgoing_24, outgoing_28, outgoing_2c, outgoing_30);
+        ShowPromptPlain(window, panel->prompt, target_0220c45c);
         SetControlVisibility(&panel->list2124, 1);
         SetWidgetListVisibility(&panel->list2124, 0);
         if (panel->randomOptions[2].value == 0) {

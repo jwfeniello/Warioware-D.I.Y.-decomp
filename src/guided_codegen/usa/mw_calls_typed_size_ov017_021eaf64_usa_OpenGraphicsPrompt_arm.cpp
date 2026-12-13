@@ -9,8 +9,8 @@
 #define GetMessageString target_0200c3cc
 #define SetWidgetTextFromTable target_02037c78
 #define PlaySoundEffect target_02005ba4
-#define SetSelectionPromptLayout target_02038880
-#define ConfigurePromptWindow_0203812c target_0203812c
+#define SetPromptLayout target_02038880
+#define ShowPromptPair target_0203812c
 #define SetControlPositionAndRefresh target_0200ef44
 #define SetAnimationSpeedIcon target_021f4334
 #define StopSoundHandle_02005be0 target_02005be0
@@ -33,9 +33,9 @@ extern GraphicsAppState gSaveManagerHigh;
 extern int gGraphicsEditObject, gGraphicsEditAnimation; /* object and animation being edited */
 int GetObjectArtRate(u8 *, int, int), GetMessageString(u8 *, int);
 void SetWidgetTextFromTable(GraphicsEditor *, GraphicsWidget *, int), PlaySoundEffect(GraphicsSound *, int),
-    SetSelectionPromptLayout(GraphicsEditor *, int, int, int, int, int, int, int, int, GraphicsImageC *, int,
+    SetPromptLayout(GraphicsEditor *, int, int, int, int, int, int, int, int, GraphicsImageC *, int,
                     int, int, int, int, int, int),
-    ConfigurePromptWindow_0203812c(GraphicsEditor *, GraphicsWidgetList *, MemberCallbackRecord, MemberCallbackRecord,
+    ShowPromptPair(GraphicsEditor *, GraphicsWidgetList *, MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord, MemberCallbackRecord),
     SetControlPositionAndRefresh(GraphicsWidget *, short, short), SetAnimationSpeedIcon(GraphicsEditor *),
     StopSoundHandle_02005be0(GraphicsSound *, int), PlaySoundOnce(GraphicsSound *, short),
@@ -64,7 +64,7 @@ extern "C" void OpenAnimationSpeedPrompt(GraphicsEditor *editor, GraphicsWidget 
   ActivateButtonAndPlaySound((u8 *)editor, (u8 *)control, 0, speed * 3 + 1, 0);
   SetWidgetTextFromTable(editor, &editor->speedWidgets[speed], 0);
   editor->subPanelToggle = speed;
-  SetSelectionPromptLayout(editor, 6, 4, 20, 16, 7, 6, 18, 2, &editor->tilemaps[9],
+  SetPromptLayout(editor, 6, 4, 20, 16, 7, 6, 18, 2, &editor->tilemaps[9],
                   GetMessageString(gMessageBank, 0xe0013), 512, 0, 1, 2, 11,
                   12);
   MemberCallbackRecord showPrompt, commit, stopSound;
@@ -74,7 +74,7 @@ extern "C" void OpenAnimationSpeedPrompt(GraphicsEditor *editor, GraphicsWidget 
   commit.encodedThisAdjustment -= 112;
   showPrompt = target_02202600[43];
   showPrompt.encodedThisAdjustment -= 112;
-  ConfigurePromptWindow_0203812c(editor, &editor->speedList, showPrompt, commit, gNoCallback, stopSound);
+  ShowPromptPair(editor, &editor->speedList, showPrompt, commit, gNoCallback, stopSound);
   ClosePromptAndRestoreState(editor);
   SetControlPositionAndRefresh(&editor->speedWidgets[SPEED_CURSOR],
                   editor->speedWidgets[speed].x,

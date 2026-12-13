@@ -12,6 +12,7 @@
 #define CopyTextUntilMarker target_0200b574
 #define MeasureTextLine target_0200b678
 #define ShowDescriptionBalloon target_021f8fe4
+#define gSaveWriteRecord target_021cb850
 #define InitTextStringBuffer target_0200c034
 #define FreeTextStringBuffer target_0200c05c
 #define GetRuleDescriptionMessage target_021f3ae0
@@ -56,7 +57,7 @@ extern "C" void ShowDescriptionBalloon(void *self, s32 x, s32 y, s32 kind);
 
 extern "C" u8 gMessageBank[];
 extern "C" u8 gSaveManagerHigh[];
-extern "C" void *target_021cb850;
+extern "C" void *gSaveWriteRecord;
 extern "C" u8 target_0220f364[];
 extern "C" u8 target_0220f36c[];
 extern "C" u8 target_021a0a50[];
@@ -136,14 +137,14 @@ extern "C" s32 ov019_021f3fd4_usa_Function(void *self, s32 enabled, void *data, 
         }
         break;
     case 3:
-        SetMessageArg(&args, 1, GetObjectName(target_021cb850, SELF_768(self)));
+        SetMessageArg(&args, 1, GetObjectName(gSaveWriteRecord, SELF_768(self)));
         v = ClampUnsigned_021e389c(ReadRuleBits(data, 4, 2), 0, 2);
         if (v == 0 || v == 1) {
             v = ClampUnsigned_021e389c(ReadRuleBits(data, 0x32, 2), 0, 2);
             if (v == 0) {
                 if (ClampUnsigned_021e389c(ReadRuleBits(data, 6, 4), 0, 0xe) != 0xf) {
                     v = ClampUnsigned_021e389c(ReadRuleBits(data, 6, 4), 0, 0xe);
-                    SetMessageArg(&args, 2, GetObjectName(target_021cb850, v));
+                    SetMessageArg(&args, 2, GetObjectName(gSaveWriteRecord, v));
                 }
             } else if (v == 1) {
                 SetMessageArg(&args, 8, altText);

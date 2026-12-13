@@ -47,7 +47,7 @@ extern u8 target_02202c44[]; /* stamp icon sheet files: [record slot][category] 
 #define BUTTON_PAGE_NEXT 20
 
 #pragma always_inline on
-static inline int IsRecordSlot() { return gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT || gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT_PART; }
+static inline int IsRecordSlot() { return gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL || gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL_PART; }
 #define RECORD_SLOT IsRecordSlot()
 /* The own stamps (64x64 piece edits) are the last category: 4 for record
  * slots, 3 otherwise. */

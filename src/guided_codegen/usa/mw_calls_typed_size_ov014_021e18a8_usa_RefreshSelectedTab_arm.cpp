@@ -1,41 +1,41 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RefreshSelectedTab ov014_021e18a8_usa_RefreshSelectedTab
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define ResetScrollState target_02017330
-#define LoadSelectedTabTilemap target_021e1994
-#define UpdateRecordTabModeControls target_021e1a10
-#define UpdateRecordTabSelection target_021e1ad0
+#define LoadComicHomeTabBackground target_021e1994
+#define ShowComicTabControls target_021e1a10
+#define UpdateComicGuidePose target_021e1ad0
 /* NAMES END */
+#include "wwdiy/comic_home.h"
 typedef unsigned char u8;
-struct Attr {
-  unsigned short low : 10, priority : 2, rest : 4;
-};
 extern "C" {
-extern int target_021a2c10;
+extern int gComicHomeTab;
 extern u8 gMessageBank[];
 u8 *GetMessageString(u8 *, int);
-void ResetScrollState(u8 *), LoadSelectedTabTilemap(u8 *), UpdateRecordTabModeControls(u8 *),
-    UpdateRecordTabSelection(u8 *);
+void ResetScrollState(void *), LoadComicHomeTabBackground(ComicHome *), ShowComicTabControls(ComicHome *),
+    UpdateComicGuidePose(ComicHome *);
 }
 
-extern "C" void RefreshSelectedTab(u8 *s) {
-  for (int i = 0; i < 2; i++) {
-    u8 *widget = s + 0x2714 + i * 0x174;
-    int priority = i != target_021a2c10;
-    ((Attr *)(widget + 0x164))->priority = (u8)priority;
+/* Shows the tab gComicHomeTab (proposed ShowComicHomeTab): the other tab
+ * gets OBJ priority 1 (drawn behind), the help text becomes the tab's, and
+ * the background, controls and guide follow. */
+extern "C" void ov014_021e18a8_usa_RefreshSelectedTab(ComicHome *home) {
+  for (int i = 0; i < COMIC_HOME_TABS; i++) {
+    MenuSprite *tab = &home->tabs[i].sprite;
+    int priority = i != gComicHomeTab;
+    ((ComicSpriteAttributes *)&tab->attributes)->priority = (u8)priority;
   }
-  switch (target_021a2c10) {
-  case 0:
-    *(u8 **)(s + 0x2324) = GetMessageString(gMessageBank, 0x1b0001);
+  switch (gComicHomeTab) {
+  case COMIC_TAB_PANELS:
+    COMIC_HELP(home)->text = (const char *)GetMessageString(gMessageBank, COMIC_MSG_HELP_PANELS);
     break;
-  case 1:
-    *(u8 **)(s + 0x2324) = GetMessageString(gMessageBank, 0x1b0002);
+  case COMIC_TAB_TITLE:
+    COMIC_HELP(home)->text = (const char *)GetMessageString(gMessageBank, COMIC_MSG_HELP_TITLE);
     break;
   }
-  ResetScrollState(s + 0x22e4);
-  s[0x2334] = 1;
-  LoadSelectedTabTilemap(s);
-  UpdateRecordTabModeControls(s);
-  UpdateRecordTabSelection(s);
+  ResetScrollState(home->base.helpText);
+  COMIC_HELP(home)->changed = 1;
+  LoadComicHomeTabBackground(home);
+  ShowComicTabControls(home);
+  UpdateComicGuidePose(home);
 }

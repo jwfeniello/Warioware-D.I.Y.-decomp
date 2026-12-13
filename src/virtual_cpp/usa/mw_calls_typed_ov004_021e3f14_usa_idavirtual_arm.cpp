@@ -3,8 +3,10 @@
 #define CallMember38Virtual08_021e3f14 ov004_021e3f14_usa_idavirtual
 /* NAMES END */
 typedef unsigned int u32;
+#include "wwdiy/company.h"
 
-struct VirtualInterface0 {
+/* The control's virtual methods; slot 8 is called here. */
+struct ControlMethods {
     virtual void method_0();
     virtual void method_1();
     virtual void method_2();
@@ -13,11 +15,12 @@ struct VirtualInterface0 {
     virtual void method_5();
     virtual void method_6();
     virtual void method_7();
-    virtual void invoke();
+    virtual void method_8();
 };
 
-extern "C" void  CallMember38Virtual08_021e3f14(void *a1)
+/* Calls virtual slot 8 of the scene's control (a second build of the same
+ * function). */
+extern "C" void  CallMember38Virtual08_021e3f14(CompanyScene *scene)
 {
-  ((VirtualInterface0 *)((char *)a1 + 56))->invoke();
+  ((ControlMethods *)(&scene->base.control))->method_8();
 }
-

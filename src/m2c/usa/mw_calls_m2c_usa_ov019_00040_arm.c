@@ -9,8 +9,9 @@
 #define SetEditorPlaybackSpeedWidget target_021e9a38
 #define RequestSceneMode target_02002298
 #define IsEditedGameComplete target_02206b60
-#define SetSceneDirtyFlag target_020022b0
+#define ReturnToPreviousScene target_020022b0
 #define gEditLock target_021a2c24
+#define gCompanyDojoResult target_021a2b62
 #define CheckEditorLessonObjectives target_02206ca4
 /* NAMES END */
 typedef int s32;
@@ -18,10 +19,10 @@ typedef signed char s8;
 #include "wwdiy/microgame_editor.h"
 
  RequestSceneMode();
- SetSceneDirtyFlag();
+ ReturnToPreviousScene();
  SetEditorPlaybackSpeedWidget();
 extern s32 gEditLock;   /* EDIT_SESSION_LESSON while a lesson runs */
-extern s8 target_021a2b62;
+extern s8 gCompanyDojoResult;
 extern s8 target_021a2b70;
 extern s8 target_021a2b72;
 s32 IsEditedGameComplete();
@@ -60,7 +61,7 @@ void ClampInt_021e93b8(s32 *value, s32 min, s32 max) {
 void CheckLessonObjectivesOnExit(MicrogameEditor *editor) {
     s8 objectivesMet;
 
-    SetSceneDirtyFlag(editor->sceneManager);
+    ReturnToPreviousScene(editor->sceneManager);
     if (gEditLock != EDIT_SESSION_LESSON) {
         return;
     }
@@ -73,7 +74,7 @@ void CheckLessonObjectivesOnExit(MicrogameEditor *editor) {
     } else {
         objectivesMet = 0;
     }
-    target_021a2b62 = objectivesMet;
+    gCompanyDojoResult = objectivesMet;
 }
 
 /* SetEditorPlaybackSpeedWidget(editor, 0). */

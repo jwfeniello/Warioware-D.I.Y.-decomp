@@ -31,7 +31,7 @@ extern int gGraphicsEditTarget; /* enum GraphicsEditTarget */
 /* VRAM target 0x38: main and sub engine sprite tiles. */
 #define BOTH_SPRITE_VRAM (GRAPHICS_MAIN_ENGINE | GRAPHICS_SUB_ENGINE | GRAPHICS_OBJ)
 /* The last pages are the own patterns: 1 for record slots, 2 otherwise. */
-#define OWN_PATTERN_PAGES ((gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT || gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT_PART) ? 1 : 2)
+#define OWN_PATTERN_PAGES ((gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL || gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL_PART) ? 1 : 2)
 /* colorButtons[i] from the byte address of the array: &editor->colorButtons[i]
  * folds the image offset into the base and compiles differently. */
 #define COLOR_BUTTON(i) ((GraphicsButton *)((u8 *)editor + (unsigned long)&((GraphicsEditor *)0)->colorButtons) + (i))

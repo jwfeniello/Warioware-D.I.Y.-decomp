@@ -10,8 +10,8 @@
 #define ActivateButtonAndPlaySound target_02037bd4
 #define SetMusicSettingSpriteFrame107 target_021eae58
 #define SetWidgetTextFromTable target_02037c78
-#define SetSelectionPromptLayout target_02038880
-#define ConfigurePromptWindow_0203812c target_0203812c
+#define SetPromptLayout target_02038880
+#define ShowPromptPair target_0203812c
 #define LoadUpperScoreBackground target_021ea640
 #define SetSoundEditorPanelFlags_021e6f48 target_021e6f48
 #define SetControlPositionAndRefresh target_0200ef44
@@ -31,9 +31,9 @@ extern short target_0220839a[], target_0220839c[];
 int IsEditedPatternLocked(NoteEditor *), GetMessageString(u8 *, int);
 void ActivateButtonAndPlaySound(NoteEditor *, MusicWidget *, int, int, int), SetMusicSettingSpriteFrame107(NoteEditor *, int),
     SetWidgetTextFromTable(NoteEditor *, MusicWidget *, int),
-    SetSelectionPromptLayout(NoteEditor *, int, int, int, int, int, int, int, int, MusicImage *, int,
+    SetPromptLayout(NoteEditor *, int, int, int, int, int, int, int, int, MusicImage *, int,
                     int, int, int, int, int, int),
-    ConfigurePromptWindow_0203812c(NoteEditor *, MusicWidgetList *, MemberCallbackRecord, MemberCallbackRecord,
+    ShowPromptPair(NoteEditor *, MusicWidgetList *, MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord, MemberCallbackRecord),
     LoadUpperScoreBackground(NoteEditor *), SetSoundEditorPanelFlags_021e6f48(NoteEditor *, int),
     SetControlPositionAndRefresh(MusicWidget *, short, short);
@@ -61,7 +61,7 @@ extern "C" void OpenVolumePickerPrompt(NoteEditor *editor,
   SetWidgetTextFromTable(editor, &editor->volumePicker[option], 0);
   editor->pickerValue =
       (u8)EDIT_PATTERN.volume[gMusicEditTrack];
-  SetSelectionPromptLayout(editor, 6, 4, 20, 16, 8, 6, 16, 2, &editor->images[1],
+  SetPromptLayout(editor, 6, 4, 20, 16, 8, 6, 16, 2, &editor->images[1],
                   GetMessageString(gMessageBank, 0x12000b), 768, 0, 1, 2, 11,
                   12);
   MemberCallbackRecord p1, p0;
@@ -69,7 +69,7 @@ extern "C" void OpenVolumePickerPrompt(NoteEditor *editor,
   p0.encodedThisAdjustment -= 112;
   p1 = target_02207820[44];
   p1.encodedThisAdjustment -= 112;
-  ConfigurePromptWindow_0203812c(editor, &editor->volumePickerList, p1, p0, gNoCallback,
+  ShowPromptPair(editor, &editor->volumePickerList, p1, p0, gNoCallback,
                   gNoCallback);
   LoadUpperScoreBackground(editor);
   SetSoundEditorPanelFlags_021e6f48(editor, 1);

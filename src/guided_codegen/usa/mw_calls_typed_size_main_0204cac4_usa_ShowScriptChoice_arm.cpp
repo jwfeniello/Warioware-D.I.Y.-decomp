@@ -2,6 +2,7 @@
 #define ShowScriptChoice main_0204cac4_usa_ShowScriptChoice
 #define gNoCallback target_020bfc00
 #define DynamicCast target_020b6384
+#define gTutorialScript target_021cc990
 #define gMessageBank target_021a2760
 #define LoadUpperScoreBackground target_021ea640
 #define OpenScriptTextWindow target_021ebde8
@@ -11,9 +12,9 @@
 #define ResolveScriptVariableOperandU8 target_0204c6d4
 #define JumpToScriptLabel target_02034f04
 #define ConfigureScoreWindow target_021ea214
-#define ConfigurePromptActions_02038290 target_02038290
-#define ConfigurePromptActions_02038340 target_02038340
-#define ConfigurePromptWindow_02038514 target_02038514
+#define ShowPromptChoice2 target_02038290
+#define ShowPromptChoice3 target_02038340
+#define ShowPromptSingleA target_02038514
 #define ScriptCmdCastObject target_02049064
 #define ResolveScriptVariableOperandS32 target_0204ce94
 /* NAMES END */
@@ -26,16 +27,16 @@ void LoadUpperScoreBackground(u8 *), OpenScriptTextWindow(u8 *, int),
     SetSoundEditorPanelFlags_021e6f48(u8 *, int), ConfigureScoreWindow(u8 *);
 const char *GetMessageString(u8 *, int);
 void SizePromptToText(u8 *, u8 *, const char *, int, int, int, int, int);
-void ConfigurePromptWindow_02038514(u8 *, MemberCallbackRecord, MemberCallbackRecord);
+void ShowPromptSingleA(u8 *, MemberCallbackRecord, MemberCallbackRecord);
 extern MemberCallbackRecord gNoCallback;
 void ScriptCmdCastObject(u8 *);
 }
 extern "C" {
 extern MemberCallbackRecord target_020c2294[], target_020c22b4, target_020c22a4;
-void ConfigurePromptActions_02038290(u8 *, u8 *, MemberCallbackRecord, MemberCallbackRecord,
+void ShowPromptChoice2(u8 *, u8 *, MemberCallbackRecord, MemberCallbackRecord,
                      MemberCallbackRecord, MemberCallbackRecord,
                      MemberCallbackRecord);
-void ConfigurePromptActions_02038340(u8 *, u8 *, MemberCallbackRecord, MemberCallbackRecord,
+void ShowPromptChoice3(u8 *, u8 *, MemberCallbackRecord, MemberCallbackRecord,
                      MemberCallbackRecord, MemberCallbackRecord,
                      MemberCallbackRecord, MemberCallbackRecord);
 }
@@ -74,7 +75,7 @@ extern "C" int ShowScriptChoice(u8 *script) {
           const char *text = GetMessageString(gMessageBank, message);
           SizePromptToText(object, *(u8 **)(script + 0x110), text,
                           *(unsigned short *)(script + 0xd8), 1, 11, 12, 20);
-          ConfigurePromptActions_02038290(object, 0, target_020c22b4, target_020c2294[1],
+          ShowPromptChoice2(object, 0, target_020c22b4, target_020c2294[1],
                           gNoCallback, gNoCallback, gNoCallback);
           break;
         }
@@ -82,7 +83,7 @@ extern "C" int ShowScriptChoice(u8 *script) {
           const char *text = GetMessageString(gMessageBank, message);
           SizePromptToText(object, *(u8 **)(script + 0x110), text,
                           *(unsigned short *)(script + 0xd8), 1, 11, 12, 40);
-          ConfigurePromptActions_02038340(object, 0, target_020c22a4, target_020c2294[3],
+          ShowPromptChoice3(object, 0, target_020c22a4, target_020c2294[3],
                           target_020c2294[0], gNoCallback, gNoCallback,
                           gNoCallback);
           break;
@@ -105,15 +106,15 @@ extern "C" int ShowScriptChoice(u8 *script) {
   ResolveScriptVariableOperandU8(script, &first, command + 12);
   ResolveScriptVariableOperandU8(script, &second, command + 20);
   ResolveScriptVariableOperandU8(script, &third, command + 28);
-  switch (*(int *)(target_021cc990 + 0x50)) {
+  switch (*(int *)(gTutorialScript + 0x50)) {
   case 0:
-    JumpToScriptLabel(target_021cc990, first, 0);
+    JumpToScriptLabel(gTutorialScript, first, 0);
     break;
   case 1:
-    JumpToScriptLabel(target_021cc990, second, 0);
+    JumpToScriptLabel(gTutorialScript, second, 0);
     break;
   case 2:
-    JumpToScriptLabel(target_021cc990, third, 0);
+    JumpToScriptLabel(gTutorialScript, third, 0);
     break;
   }
   {

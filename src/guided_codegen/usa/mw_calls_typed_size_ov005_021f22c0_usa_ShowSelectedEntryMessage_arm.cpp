@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowSelectedEntryMessage ov005_021f22c0_usa_ShowSelectedEntryMessage
 #define ShowTransferMenuPrompt target_021fcb2c
-#define ConfigurePromptWindow_020386ec target_020386ec
+#define ShowPromptPlain target_020386ec
 #define SelectTransferDialogSprites target_021fc8ec
 #define CanShowTransferEntry target_021f0880
 #define GetTransferMessageBuffer target_02202524
@@ -19,7 +19,7 @@
 #define IsTransferReceiveModeActive target_021ea9f4
 #define CloseTransferDialog target_021ff514
 #define SetTransferPromptCallback target_021fc004
-#define ConfigurePromptWindow_02038514 target_02038514
+#define ShowPromptSingleA target_02038514
 #define gNoCallback target_020bfc00
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
@@ -29,7 +29,7 @@ extern MemberCallbackRecord target_02204fa0[], target_02205fa0[],
 void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
     StartTransferPromptAction(u8 *, MemberCallbackRecord),
     ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *),
-    ConfigurePromptWindow_020386ec(u8 *, u8 *, MemberCallbackRecord),
+    ShowPromptPlain(u8 *, u8 *, MemberCallbackRecord),
     PlaySoundEffect(u8 *, int), RequestTransferChannelItem(u8 *, u8),
     QueueTransferChannelRequest(u8 *, int, u8 *, int);
 u8 *SelectTransferDialogSprites(u8 *, int);
@@ -49,7 +49,7 @@ extern "C" void ShowSelectedEntryMessage(u8 *s) {
                     s + 0x28b60);
     MemberCallbackRecord cb0 = target_02204fa0[223];
     cb0.encodedThisAdjustment -= 112;
-    ConfigurePromptWindow_02038514(s, cb0, gNoCallback);
+    ShowPromptSingleA(s, cb0, gNoCallback);
   } else {
     StartAlternateTransferPromptAction(s, target_02205690);
     SetMessageArg(s + 0x28cc8, 11, GetTransferMessageBuffer(s, *(int *)(s + 0x25cc)));
@@ -58,7 +58,7 @@ extern "C" void ShowSelectedEntryMessage(u8 *s) {
     ShowTransferMenuPrompt(s, *(int *)(s + 0x28ccc), window, s + 0x28b4c);
     MemberCallbackRecord cb1 = target_02204fa0[202];
     cb1.encodedThisAdjustment -= 112;
-    ConfigurePromptWindow_020386ec(s, window, cb1);
+    ShowPromptPlain(s, window, cb1);
     ShowTransferSelectionPreview(s, 4, 0, 0);
   }
 }

@@ -5,7 +5,7 @@
 #define ConstructArrayElements target_020b5f70
 #define DestructWidget_02012898 target_02012898
 #define ConstructMenuControlBaseB target_0200feb4
-#define ConstructSceneControlBase target_02008c18
+#define ConstructTilemap target_02008c18
 #define ConstructImageBuffer target_01ff81c4
 #define ConstructDisplaySprite target_020322c4
 #define InitSoundHandle target_02005b54
@@ -17,14 +17,14 @@
 #define DestructImageBuffer target_01ff81fc
 #define ConstructMicrogameRuntime_01ff9bc0 target_01ff9bc0
 #define ConstructResourceHandle target_0200138c
-#define ClearFiveWords target_02001c34
+#define ClearSequenceCounter target_02001c34
 #define InitTextStringBuffer target_0200c034
 #define ConstructWidget_0200dcd0 target_0200dcd0
 #define ConstructListControl target_02011f90
 #define DestructWidgetParts_0203237c target_0203237c
 #define ConstructSceneBase target_02035084
-#define ConstructSceneTextWidget target_02045d24
-#define InitPromptSprite target_02046ad8
+#define ConstructMask target_02045d24
+#define ConstructEventProc target_02046ad8
 /* NAMES END */
 typedef int s32;
 typedef s32 M2C_UNK;
@@ -34,10 +34,10 @@ typedef s32 M2C_UNK;
  DestructImageBuffer();
  ConstructMicrogameRuntime_01ff9bc0();
  ConstructResourceHandle();
- ClearFiveWords();
+ ClearSequenceCounter();
  InitSoundHandle();
  ConstructPaletteResource();
- ConstructSceneControlBase();
+ ConstructTilemap();
  InitTextStringBuffer();
  ConstructWidget_0200dcd0();
  ConstructMenuControlBaseB();
@@ -50,8 +50,8 @@ typedef s32 M2C_UNK;
  DestructWidgetParts_0203237c();
  ConstructMicrogameDisplay();
  ConstructSceneBase();
- ConstructSceneTextWidget();
- InitPromptSprite();
+ ConstructMask();
+ ConstructEventProc();
  MI_CpuFill8();
  ConstructArrayElements();
 extern M2C_UNK target_0220be54;
@@ -86,18 +86,18 @@ MicrogameEditor * ConstructMicrogameEditorScene_021de4e0(MicrogameEditor *editor
     ConstructImageBuffer(editor->images2848[1]);
     ConstructImageBuffer(editor->images2848[2]);
     ConstructImageBuffer(editor->images2848[3]);
-    ConstructSceneControlBase(editor->tilemaps[0]);
-    ConstructSceneControlBase(editor->tilemaps[1]);
-    ConstructSceneControlBase(editor->tilemaps[2]);
-    ConstructSceneControlBase(editor->tilemaps[3]);
-    ConstructSceneControlBase(editor->tilemaps[4]);
-    ConstructSceneControlBase(editor->tilemaps[5]);
-    ConstructSceneControlBase(editor->tilemaps[6]);
-    ConstructSceneControlBase(editor->tilemaps[7]);
-    ConstructSceneControlBase(editor->tilemaps[8]);
-    ConstructSceneControlBase(editor->tilemaps[9]);
-    ConstructSceneControlBase(editor->tilemaps[10]);
-    ConstructSceneControlBase(editor->tilemaps[11]);
+    ConstructTilemap(editor->tilemaps[0]);
+    ConstructTilemap(editor->tilemaps[1]);
+    ConstructTilemap(editor->tilemaps[2]);
+    ConstructTilemap(editor->tilemaps[3]);
+    ConstructTilemap(editor->tilemaps[4]);
+    ConstructTilemap(editor->tilemaps[5]);
+    ConstructTilemap(editor->tilemaps[6]);
+    ConstructTilemap(editor->tilemaps[7]);
+    ConstructTilemap(editor->tilemaps[8]);
+    ConstructTilemap(editor->tilemaps[9]);
+    ConstructTilemap(editor->tilemaps[10]);
+    ConstructTilemap(editor->tilemaps[11]);
     InitSoundHandle(editor->soundEffects);
     InitSoundHandle(editor->sound29E0);
     InitSoundHandle(editor->sound29E8);
@@ -191,11 +191,11 @@ MicrogameEditor * ConstructMicrogameEditorScene_021de4e0(MicrogameEditor *editor
     ConstructArrayElements(editor->controls25E00, EDITOR_OBJECTS, sizeof(EditorControl), ConstructWidgetList_02011758, DestructWidget_02012898);
     ConstructMenuControlBaseB(&editor->panel27390);
     ConstructArrayElements(editor->controls27468, 40, sizeof(EditorControl), ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructSceneTextWidget(editor->textWidget);
+    ConstructMask(editor->textWidget);
     ConstructListControl(editor->listControl);
     ConstructWidgetList_02011758(&editor->control2B2B4);
-    InitPromptSprite(editor->promptSprite);
-    ClearFiveWords(&editor->state);
+    ConstructEventProc(editor->promptSprite);
+    ClearSequenceCounter(&editor->state);
     ConstructMenuWidget(editor->canvas2B878);
     ConstructMenuWidget(editor->canvas2B8F8);
     InitWidgetArray(editor->tileGraphics[0]);

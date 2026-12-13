@@ -1,27 +1,29 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ResetCreationPreviewAndSound ov012_021e6830_usa_point_sound
+#define StartMakerShipping ov012_021e6830_usa_point_sound
 #define ResetMenuSoundState target_02005f8c
 #define ShowControlWithParams target_02012198
-#define ResetCreationPreviewControls target_021e2acc
-#define ActivateButtonAndPlaySound target_02037bd4
+#define StopSongPreview target_021e2acc
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_maker.h"
 
-extern int target_020ca010,target_021ecd00;
-extern int ResetMenuSoundState(),ShowControlWithParams(),ActivateButtonAndPlaySound();
+extern u8 target_020ca010[];       /* the sound system, probably */
+extern SceneCallback gMakerCallbacks[];
+extern void ResetMenuSoundState(void *sound, s32 frames);
+extern void ShowControlWithParams(void *control, s32 direction, s32 frames, s32, s32);
+extern void StopSongPreview(MicrogameMaker *scene, MakerWidget *button);
 
-extern int ResetCreationPreviewControls();
-
-void ResetCreationPreviewAndSound(void *arg0,void *arg1) {
-struct Point { s32 x,y; } point;
-ShowControlWithParams((u8*)arg0+123924,2,16,1,1);
-point.x=M2C_FIELD(&target_021ecd00,s32 *,440);
-point.y=M2C_FIELD(&target_021ecd00,s32 *,444)-0x70;
-*(struct Point*)((u8*)arg0+124104)=point;
-ResetCreationPreviewControls(arg0,0);
-ResetMenuSoundState(&target_020ca010,16);
+/* First button of "Ship it?": fades the screen out (MAKER_CB_SHIP opens
+ * the shipping scene at the end), stops the song preview and fades the
+ * music out. */
+void StartMakerShipping(MicrogameMaker *scene) {
+    SceneCallback done;
+    ShowControlWithParams(&scene->fade, MAKER_FADE_OUT, MAKER_FADE_FRAMES, 1, 1);
+    done = gMakerCallbacks[MAKER_CB_SHIP];
+    done.adjust -= SCENE_CALLBACK_ADJUST;
+    scene->fade.done = done;
+    StopSongPreview(scene, 0);
+    ResetMenuSoundState(target_020ca010, MAKER_MUSIC_FADE_FRAMES);
 }

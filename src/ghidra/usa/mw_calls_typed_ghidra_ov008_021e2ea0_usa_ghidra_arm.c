@@ -1,35 +1,28 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define LoadTextEditorTilemaps ov008_021e2ea0_usa_ghidra
+#define LoadMakerNameEntryBackgrounds ov008_021e2ea0_usa_ghidra
 #define LoadScreenTilemap target_02009380
-#define gBgLayers target_021a0ad0
 #define LoadTwoResources target_0200136c
 #define FillTilemapRange target_02008e20
+#define gBgLayers target_021a0ad0
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
+#include "wwdiy/makermatic.h"
 
-typedef int bool;
-typedef unsigned char undefined;
-extern u8 gBgLayers[];
-extern u8 target_021a0b20[];
-extern u8 target_021a0b48[];
-extern u8 target_021a2c34[];
-extern u8 target_021e56e8[];
-extern u8 target_021e56f4[];
-extern u8 target_021e63a4[];
+extern char target_021e63a4[];   /* "Menu/Studio" */
+/* Per kind, the name entry's backgrounds: main BG0 and sub BG2. */
+extern char *target_021e56e8[];
+extern char *target_021e56f4[];
 extern void LoadTwoResources();
 extern void FillTilemapRange();
 extern void LoadScreenTilemap();
 
-void LoadTextEditorTilemaps(void)
-
+/* Loads the name entry's backgrounds for the kind: main BG0 and sub BG2
+ * from the kind's tables, sub BG0 cleared. */
+void LoadMakerNameEntryBackgrounds(void)
 {
-  LoadTwoResources((undefined *)((u32)target_021e63a4));
-  LoadScreenTilemap((undefined *)((u32)gBgLayers),*(int *)((*(s32 *)target_021a2c34) * 4 + ((u32)target_021e56e8)),0,0);
-  FillTilemapRange((undefined *)((u32)target_021a0b20),0);
-  LoadScreenTilemap((undefined *)((u32)target_021a0b48),*(int *)((*(s32 *)target_021a2c34) * 4 + ((u32)target_021e56f4)),0,0);
+  LoadTwoResources(target_021e63a4);
+  LoadScreenTilemap(gBgLayers, target_021e56e8[gMakerMaticKind], 0, 0);
+  FillTilemapRange(&gSubBg0, 0);
+  LoadScreenTilemap(&gSubBg2, target_021e56f4[gMakerMaticKind], 0, 0);
   return;
 }
-

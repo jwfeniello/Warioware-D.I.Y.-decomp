@@ -7,7 +7,7 @@
 #define RemoveWinCondition main_02030784_usa_m2c
 #define ProcessMicrogameSubobject main_02030d4c_usa_m2c
 #define RemoveRuleActionChecked main_020306b0_usa_m2c
-#define IsSceneRecordSlotFree main_02030b08_usa_m2c
+#define IsGamePartPainted main_02030b08_usa_m2c
 #define IsEditorRuleSet main_02030ad8_usa_m2c
 #define IsObjectSlotUsed main_02030964_usa_m2c
 #define CopyRecordBlockB95A main_0202fe9c_usa_m2c
@@ -126,7 +126,7 @@ void RemoveRuleActionChecked(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     RemoveRuleAction((arg2 * 0x78) + ((arg1 * 0x2D0) + (arg0 + 0xBB89)), arg3);
 }
 
-s32 IsSceneRecordSlotFree(s32 arg0, s32 arg1) {
+s32 IsGamePartPainted(s32 arg0, s32 arg1) {
     s32 var_r0;
 
     if ((arg1 >= 0) && (arg1 < 5)) {

@@ -5,8 +5,8 @@
 #define ConstructArrayElements target_020b5f70
 #define DestructWidget_02012898 target_02012898
 #define ConstructImageBuffer target_01ff81c4
-#define ConstructSceneControlBase target_02008c18
-#define DestructImageBufferC target_02008c44
+#define ConstructTilemap target_02008c18
+#define DestructTilemap target_02008c44
 #define DestructImageBuffer target_01ff81fc
 #define ConstructResourceHandle target_0200138c
 #define InitSoundHandle target_02005b54
@@ -25,8 +25,8 @@ typedef s32 M2C_UNK;
  DestructWidget_02012898();
  ConstructArrayElements();
  target_021de4e0();
-M2C_UNK ConstructSceneControlBase();
-M2C_UNK DestructImageBufferC();
+M2C_UNK ConstructTilemap();
+M2C_UNK DestructTilemap();
 extern M2C_UNK target_021ecf44;
 extern M2C_UNK target_021ed4c8;
 extern M2C_UNK target_021ed528;
@@ -40,8 +40,8 @@ void * SceneConstructor_021e8080(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021ed528;
     ConstructArrayElements(((void *)arg0) + 0x4230C, 0xB, 0x28, ConstructImageBuffer, DestructImageBuffer);
     ConstructImageBuffer(((void *)arg0) + 0x424C4);
-    ConstructArrayElements(((void *)arg0) + 0x424EC, 0xB, 0x14, ConstructSceneControlBase, DestructImageBufferC);
-    ConstructArrayElements(((void *)arg0) + 0x425C8, 0x5F, 0x14, ConstructSceneControlBase, DestructImageBufferC);
+    ConstructArrayElements(((void *)arg0) + 0x424EC, 0xB, 0x14, ConstructTilemap, DestructTilemap);
+    ConstructArrayElements(((void *)arg0) + 0x425C8, 0x5F, 0x14, ConstructTilemap, DestructTilemap);
     ConstructArrayElements(((void *)arg0) + 0x42D34, 3, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
     ConstructArrayElements(((void *)arg0) + 0x43184, 4, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
     ConstructArrayElements(((void *)arg0) + 0x43744, 4, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);

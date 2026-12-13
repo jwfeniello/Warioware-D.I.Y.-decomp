@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ImportObjectAnimations main_0202f1a8_usa_Function
 #define IsObjectSlotUsed target_02030964
 #define MemCopyAsm target_020956d8
 #define IsMicrogameObjectNameTaken target_0203187c
@@ -35,7 +36,7 @@ extern "C" void SetAnimationSlotByte(u8 *, int, int);
 extern "C" void MemCopy32(const void *, void *, u32);
 extern "C" int AppendAnimationFrame(u8 *, int, int);
 
-extern "C" int main_0202f1a8_usa_Function(u8 *dst, u8 *src, int srcIdx,
+extern "C" int ImportObjectAnimations(u8 *dst, u8 *src, int srcIdx,
                                           int dstIdx, u8 *mask) {
   if (src == 0)
     return 0;

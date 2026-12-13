@@ -4,11 +4,11 @@
 #define gSaveManagerHigh target_021cad24
 #define gSaveManager target_021a2d24
 #define _s32_div_f target_020b3f68
-#define GetEntryTextValue target_02042d58
+#define GetCaseDay target_02042d58
 #define CopyClampedBufferRange target_01ff8488
 #define SetControlVisibility target_0200ea20
 #define DrawDateTimeSprites target_020419f4
-#define LayoutMenuPanelBackground target_02042078
+#define LayoutCaseBack target_02042078
 #define DrawBarChart target_020427e8
 /* NAMES END */
 typedef unsigned int u32;
@@ -24,11 +24,11 @@ typedef s32 M2C_UNK;
 extern M2C_UNK gSaveManagerHigh;
 extern s32 gSaveManager;
 s32 _s32_div_f();
-u16 GetEntryTextValue();
+u16 GetCaseDay();
 void CopyClampedBufferRange();
 void SetControlVisibility();
 void DrawDateTimeSprites();
-void LayoutMenuPanelBackground();
+void LayoutCaseBack();
 void DrawBarChart();
 
 void DrawMenuEntryBarChart(void *arg0, s32 *arg1, s32 *arg2, s32 arg3) {
@@ -51,7 +51,7 @@ void DrawMenuEntryBarChart(void *arg0, s32 *arg1, s32 *arg2, s32 arg3) {
         if (var_r5 == -1) {
             var_r5 = M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB14);
         }
-        temp_r4 = GetEntryTextValue(arg0, arg1, var_r6, var_r5);
+        temp_r4 = GetCaseDay(arg0, arg1, var_r6, var_r5);
         temp_r0 = M2C_FIELD(arg0, void **, 0x2AC);
         if (temp_r0 != NULL) {
             temp_r9 = M2C_FIELD(var_r6, u16 *, 0x26) - temp_r4;
@@ -68,6 +68,6 @@ void DrawMenuEntryBarChart(void *arg0, s32 *arg1, s32 *arg2, s32 arg3) {
         CopyClampedBufferRange(arg0 + 0x138, 0, M2C_FIELD(arg0, s32 *, 0x164), 0, M2C_FIELD(arg0, s32 *, 0x168));
         DrawBarChart(arg0, (s32) arg1, var_r6, M2C_FIELD(arg0, s32 *, 0x1CC), var_r5);
     }
-    LayoutMenuPanelBackground(arg0);
+    LayoutCaseBack(arg0);
 }
 

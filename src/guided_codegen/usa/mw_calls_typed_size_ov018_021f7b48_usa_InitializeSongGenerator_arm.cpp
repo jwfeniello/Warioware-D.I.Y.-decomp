@@ -3,7 +3,7 @@
 #define ConstructMenuControlBaseB target_0200feb4
 #define gNoCallback target_020bfc00
 #define ConstructMenuControlBase target_0200fe84
-#define ConstructSceneControlBase target_02008c18
+#define ConstructTilemap target_02008c18
 #define ConstructWidgetList_02011758 target_02011758
 #define DestructWidget_02012898 target_02012898
 #define ConstructArrayElements target_020b5f70
@@ -12,7 +12,7 @@
 #include "wwdiy/music_editor.h"
 extern "C" {
 extern u8 target_0220c528[]; /* the panel's vtable */
-void ConstructMenuControlBase(void *), ConstructSceneControlBase(void *),
+void ConstructMenuControlBase(void *), ConstructTilemap(void *),
     ConstructMenuControlBaseB(void *), ConstructWidgetList_02011758(u8 *),
     DestructWidget_02012898(u8 *);
 void ConstructArrayElements(void *, int, int, void (*)(u8 *), void (*)(u8 *));
@@ -33,7 +33,7 @@ extern "C" SongGeneratorPanel *InitializeSongGenerator(SongGeneratorPanel *panel
   int k;
   ConstructMenuControlBase(panel);
   panel->vtable = target_0220c528;
-  ConstructSceneControlBase(panel->tilemap);
+  ConstructTilemap(panel->tilemap);
   ConstructMenuControlBaseB(panel->prompt);
   ConstructMenuControlBaseB(&panel->randomPrompt);
   CONSTRUCT_WIDGETS(panel->randomOptions, 5);

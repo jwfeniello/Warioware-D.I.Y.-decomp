@@ -3,7 +3,7 @@
 #define gMessageBank target_021a2760
 #define gNoCallback target_020bfc00
 #define SizePromptToText target_020388fc
-#define ConfigurePromptWindow_02038514 target_02038514
+#define ShowPromptSingleA target_02038514
 #define SetSoundEditorPanelFlags_021e6f48 target_021e6f48
 #define SetControlVisibility target_0200ea20
 #define PlaySoundEffect target_02005ba4
@@ -19,7 +19,7 @@ extern int target_021a2be4; /* pattern to copy a track from, or -1 */
 extern MemberCallbackRecord target_02207820[], gNoCallback;
 void target_021e2770(NoteEditor *),
     SizePromptToText(NoteEditor *, MusicImage *, int, int, int, int, int, int),
-    ConfigurePromptWindow_02038514(NoteEditor *, MemberCallbackRecord, MemberCallbackRecord),
+    ShowPromptSingleA(NoteEditor *, MemberCallbackRecord, MemberCallbackRecord),
     SetSoundEditorPanelFlags_021e6f48(NoteEditor *, int), SetControlVisibility(MusicWidget *, int),
     PlaySoundEffect(MusicSound *, int), MarkNoteEditorEdited(NoteEditor *);
 int GetMessageString(u8 *, int);
@@ -36,7 +36,7 @@ extern "C" void OpenSoundEditorPrompt(NoteEditor *editor) {
                     0x300, 1, 11, 12, 20);
     MemberCallbackRecord cb = target_02207820[78];
     cb.encodedThisAdjustment -= 112;
-    ConfigurePromptWindow_02038514(editor, cb, gNoCallback);
+    ShowPromptSingleA(editor, cb, gNoCallback);
     SetSoundEditorPanelFlags_021e6f48(editor, 1);
     SetControlVisibility(&editor->widgets44D4[3], 0);
     PlaySoundEffect(&editor->soundEffects, 35);

@@ -4,19 +4,15 @@
 #define gNoCallback target_020bfc00
 #define SetAnimationCallback target_0200ee5c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/record_home.h"
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK gNoCallback;
+extern SceneCallback gNoCallback;
 void SetAnimationCallback();
 
-void StartSceneExitAnimation_021df058(void *arg0) {
-    SetAnimationCallback(arg0 + 0x6470, 0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
-    M2C_FIELD(arg0, s8 *, 0x24C5) = 1;
+/* Clears the header sprite's animation callback (state 0, no callback)
+ * and sets SceneBase.unknown24C5; SetSceneAnimCallbackPos_021df08c is the
+ * counterpart that clears it. */
+void StartSceneExitAnimation_021df058(RecordHome *home) {
+    SetAnimationCallback(&home->topSprites[HOME_TOP_HEADER], 0, gNoCallback);
+    home->base.unknown24C5 = 1;
 }
-

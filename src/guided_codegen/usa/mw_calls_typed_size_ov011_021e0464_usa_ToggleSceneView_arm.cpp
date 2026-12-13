@@ -1,19 +1,25 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ToggleSceneView ov011_021e0464_usa_ToggleSceneView
-#define SetSceneViewModeControls target_021e3190
+#define ToggleStaffRollPause ov011_021e0464_usa_ToggleSceneView
 #define ActivateButtonAndPlaySound target_02037bd4
+#define SetStaffRollPaused target_021e3190
 /* NAMES END */
-#include "src/guided_codegen/usa/prompt_positions.h"
-extern "C" void SetSceneViewModeControls(u8 *, int);
+#include "wwdiy/staff_roll.h"
+extern "C" {
+void ActivateButtonAndPlaySound(StaffRoll *, MenuSprite *, int, int, int);
+void SetStaffRollPaused(StaffRoll *, int);
+}
 
-extern "C" void ToggleSceneView(u8 *s, u8 *w) {
-  if (s[0x150bc])
+/* STAFF_STEP_PAUSE, the pause button's press handler: unless a pause menu
+ * item was pressed, plays the button's press animation and sound and
+ * pauses or resumes the staff roll. */
+extern "C" void ToggleStaffRollPause(StaffRoll *scene, MenuSprite *button) {
+  if (scene->inputLocked)
     return;
-  ActivateButtonAndPlaySound(s, w, 0, 1, 0);
-  if (*(u8 *)(s + 0x14948)) {
-    *(u8 *)(s + 0x14948) = 0;
+  ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
+  if (scene->paused) {
+    scene->paused = 0;
   } else {
-    *(u8 *)(s + 0x14948) = 1;
+    scene->paused = 1;
   }
-  SetSceneViewModeControls(s, s[0x14948]);
+  SetStaffRollPaused(scene, scene->paused);
 }

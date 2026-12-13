@@ -1,91 +1,98 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ConfigureRecordMenuActions ov002_021e97e8_usa_ConfigureRecordMenuActions
+#define SetUpShelfView ov002_021e97e8_usa_ConfigureRecordMenuActions
 #define SetAnimationActive target_0200ee2c
-#define gNoCallback target_020bfc00
-#define SetControlVisibility target_0200ea20
 #define SetSelectedEntryPanelCallback target_021e5c04
+#define gNoCallback target_020bfc00
+#define gSaveWorkBuffer target_021a5d24
+#define SetControlVisibility target_0200ea20
+#define StartStatRowsDelay target_021e6574
 #define IsValidArchiveHeader target_0202da58
 #define SetMenuEntryAnimationState target_021eb1ec
 #define SetMenuPanelControlsVisibility target_021e751c
 #define SetWidgetListVisibility target_020116a4
-#define LayoutKeyboardTextControls target_020422a8
+#define SetCaseKind target_020422a8
 #define ActivateButtonAndPlaySound target_02037bd4
 #define ShowSelectedMenuMessage target_021e2c58
 #define SetMenuSecondaryActionButtons target_021e9fe4
 #define SetMenuActionButtons target_021e9c2c
 #define RefreshRecordMenuActions target_021e2e2c
 #define SeekControlAnimationToEnd target_0200e360
-#define SetControlCallback_021e6574 target_021e6574
-#define RefreshMenuEntryAndChildren target_021ea6d4
+#define FinishListAnimations target_021ea6d4
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
-struct MenuFlags {
-  u8 other : 7, selected : 1;
-};
-struct Scene {
-  u8 prefix[0x2dc52];
-  MenuFlags flags;
-};
+#include "wwdiy/shop.h"
+
 extern "C" {
 extern MemberCallbackRecord gNoCallback;
-extern u8 target_021a5d24[];
-extern int target_021a2c04, target_021a2be0, target_021a2c60;
+/* data_021a5d24: gSaveManager + 0x3000, work buffer 0 (wwdiy/save.h), where
+ * the chosen creation is loaded. */
+extern u8 gSaveWorkBuffer[];
+extern int gShopKind, gShopOption, gShopEntryMode;
 int IsValidArchiveHeader(u8 *);
-void SetMenuEntryAnimationState(u8 *, int, int), SetMenuPanelControlsVisibility(u8 *),
-    SetControlVisibility(u8 *, int), SetWidgetListVisibility(u8 *, int),
-    LayoutKeyboardTextControls(u8 *, int), ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int),
-    ShowSelectedMenuMessage(u8 *, int),
-    SetMenuSecondaryActionButtons(u8 *, int, int, MemberCallbackRecord),
-    SetMenuActionButtons(u8 *, int, int, MemberCallbackRecord),
-    RefreshRecordMenuActions(u8 *, u8 *), SetAnimationActive(u8 *, int),
-    SeekControlAnimationToEnd(u8 *), SetControlCallback_021e6574(u8 *), SetSelectedEntryPanelCallback(u8 *, int),
-    RefreshMenuEntryAndChildren(u8 *, u8 *);
+void SetMenuEntryAnimationState(ShopScene *, int, int), SetMenuPanelControlsVisibility(ShopScene *),
+    SetControlVisibility(void *, int), SetWidgetListVisibility(SceneList *, int),
+    SetCaseKind(ShopCase *, int), ActivateButtonAndPlaySound(ShopScene *, MenuSprite *, int, int, int),
+    ShowSelectedMenuMessage(ShopScene *, int),
+    SetMenuSecondaryActionButtons(ShopScene *, int, int, MemberCallbackRecord),
+    SetMenuActionButtons(ShopScene *, int, int, MemberCallbackRecord),
+    RefreshRecordMenuActions(ShopScene *, Shelf *), SetAnimationActive(MenuSprite *, int),
+    SeekControlAnimationToEnd(MenuSprite *), StartStatRowsDelay(ShopScene *),
+    SetSelectedEntryPanelCallback(ShopScene *, int), FinishListAnimations(ShopScene *, SceneList *);
 }
 
-extern "C" void
-ConfigureRecordMenuActions(u8 *scene, int reset, int setup) {
+/* Sets up the shelf view (view 4). With `reset`: shows the panel list and
+ * the shelf, unlocks the shelf, lays out the item panel for gShopKind,
+ * presses panelSprites[0] (gShopOption, gShopKind) and shows the shelf's
+ * message. With `setup`: the secondary action buttons (set 4) in entry mode
+ * 0, otherwise the action buttons (set 4) and the shelf's actions; stops
+ * panelSprites[1]. When work buffer 0 holds a valid creation the item
+ * panel is opened (SetSelectedEntryPanelCallback(1) when flags bit 7 is
+ * set, otherwise StartStatRowsDelay); otherwise it is closed and
+ * the secondary action buttons 1-3 (and in entry mode 2 actionButtons[1])
+ * stopped. Those buttons are locked in both cases. With `setup` the action
+ * list of the entry mode is refreshed last. */
+extern "C" void SetUpShelfView(ShopScene *scene, int reset, int setup) {
   if (reset) {
     SetMenuEntryAnimationState(scene, 1, 1);
     SetMenuPanelControlsVisibility(scene);
-    SetControlVisibility(scene + 0xfebc, 1);
-    SetWidgetListVisibility(scene + 0xfebc, 1);
-    SetControlVisibility(scene + 0x18128, 1);
-    scene[0x18148] &= ~128;
-    LayoutKeyboardTextControls(scene + 0x12854, target_021a2c04);
-    ActivateButtonAndPlaySound(scene, scene + 0xff94, target_021a2be0, target_021a2c04, 0);
+    SetControlVisibility(&scene->panelList, 1);
+    SetWidgetListVisibility(&scene->panelList, 1);
+    SetControlVisibility(&scene->shelf, 1);
+    scene->shelf.list.flags &= ~SCENE_CONTROL_LOCKED;
+    SetCaseKind(&scene->itemPanel, gShopKind);
+    ActivateButtonAndPlaySound(scene, &scene->panelSprites[0], gShopOption, gShopKind, 0);
     ShowSelectedMenuMessage(scene, 0);
   }
   if (setup) {
-    if (!target_021a2c60)
+    if (!gShopEntryMode)
       SetMenuSecondaryActionButtons(scene, 1, 4, gNoCallback);
     else {
       SetMenuActionButtons(scene, 1, 4, gNoCallback);
-      RefreshRecordMenuActions(scene, scene + 0x18128);
+      RefreshRecordMenuActions(scene, &scene->shelf);
     }
-    SetAnimationActive(scene + 0x10104, 0);
-    SeekControlAnimationToEnd(scene + 0x10104);
+    SetAnimationActive(&scene->panelSprites[1], 0);
+    SeekControlAnimationToEnd(&scene->panelSprites[1]);
   }
-  if ((int)target_021a5d24 && IsValidArchiveHeader(target_021a5d24)) {
-    if (!((Scene *)scene)->flags.selected)
-      SetControlCallback_021e6574(scene);
+  if ((int)gSaveWorkBuffer && IsValidArchiveHeader(gSaveWorkBuffer)) {
+    if (!SHOP_FLAG_BITS(scene)->statsShown)
+      StartStatRowsDelay(scene);
     else
       SetSelectedEntryPanelCallback(scene, 1);
   } else {
     SetSelectedEntryPanelCallback(scene, 0);
-    SetAnimationActive(scene + 0x10c2c, 0);
-    SetAnimationActive(scene + 0x10d9c, 0);
-    SetAnimationActive(scene + 0x10f0c, 0);
-    if (target_021a2c60 == 2)
-      SetAnimationActive(scene + 0x10874, 0);
+    SetAnimationActive(&scene->secondaryActionButtons[1], 0);
+    SetAnimationActive(&scene->secondaryActionButtons[2], 0);
+    SetAnimationActive(&scene->secondaryActionButtons[3], 0);
+    if (gShopEntryMode == 2)
+      SetAnimationActive(&scene->actionButtons[1], 0);
   }
-  scene[0x10c4c] |= 128;
-  scene[0x10dbc] |= 128;
-  scene[0x10f2c] |= 128;
-  if (target_021a2c60 == 2)
-    scene[0x10894] |= 128;
-  SetAnimationActive(scene + 0x10104, 0);
+  scene->secondaryActionButtons[1].flags |= SCENE_CONTROL_LOCKED;
+  scene->secondaryActionButtons[2].flags |= SCENE_CONTROL_LOCKED;
+  scene->secondaryActionButtons[3].flags |= SCENE_CONTROL_LOCKED;
+  if (gShopEntryMode == 2)
+    scene->actionButtons[1].flags |= SCENE_CONTROL_LOCKED;
+  SetAnimationActive(&scene->panelSprites[1], 0);
   if (setup)
-    RefreshMenuEntryAndChildren(scene,
-                    target_021a2c60 == 0 ? scene + 0x109e4 : scene + 0x1062c);
+    FinishListAnimations(scene, gShopEntryMode == 0 ? &scene->secondaryActionList : &scene->actionList);
 }

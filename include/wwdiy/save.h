@@ -46,6 +46,9 @@ enum SaveKind {
 #define SAVE_FLAG_SOUND_MODE 0x1       // sound output setting
 #define SAVE_FLAG_100 0x100            // set by UpdateDailyRecords; unknown
 #define SAVE_FLAG_COUNTER_REWARDS 0x400  // lifetime counters award items
+// The D.I.Y. Data screen's "You've earned all the medals!" message was shown
+// (ov010 sets it once all medals are earned, so it shows once).
+#define SAVE_FLAG_ALL_MEDALS_SHOWN 0x800
 #define SAVE_FLAG_STARTED 0x1000       // guess: record in use (else days reset)
 #define SAVE_FLAG_10000 0x10000        // set in ov004; unknown
 
@@ -85,8 +88,15 @@ enum SaveKind {
 #define MENU_ENTRY_SCORES 3
 
 #define SAVE_UNLOCKS 120           // unlockStage
-#define SAVE_COLLECTION 128        // collectedOrder, collectedOwned
-#define SAVE_ITEMS_PER_DAY 10      // AddCollectedItem's daily limit
+#define SAVE_COLLECTION 128        // threadOrder, threadStates
+#define SAVE_ITEMS_PER_DAY 10      // AddCollectedItem's daily limit (threads added a day)
+// SaveRecord.threadStates: the message board's threads (ov009).
+#define THREAD_NONE 0              // not on the board
+#define THREAD_UNREAD 1            // AddCollectedItem adds a thread with this
+#define THREAD_READ 2
+#define SAVE_NAME_BYTES 19         // brand, playerName (CreationHeader.brand, .author)
+#define SAVE_MEDAL_GAME_NAMES 6    // medalGameNames: medals 30-35
+#define SAVE_GAME_NAME_BYTES 25    // a game title: 24 characters and a NUL
 #define SAVE_MAX_DAYS 99           // dayCount saturates here
 #define SAVE_FRAMES_PER_HOUR 216000  // 60 frames * 3600; editTime thresholds
 
@@ -109,8 +119,12 @@ typedef struct SaveRecord {
   u16 unknown0022;  // 0x0022
   u8 unknown0024;  // 0x0024
   u16 saveDay;  // 0x0026: day number of the last save
-  u8 unknown0028[19];  // 0x0028
-  u8 unknown003b[19];  // 0x003b
+  // 0x0028: the brand name, typed in the Factory (ov006) and on the first
+  // visit to the company (ov004); copied into a creation's header (brand).
+  u8 brand[SAVE_NAME_BYTES];
+  // 0x003b: the player's name (ov006, ov002's name keyboard); copied into a
+  // creation's header (author).
+  u8 playerName[SAVE_NAME_BYTES];
   unsigned saveId;  // 0x0050: random value chosen at creation
   u16 createdDay;  // 0x0054: day number at creation
   u8 ownerMac[6];  // 0x0056: console MAC address at creation
@@ -170,9 +184,12 @@ typedef struct SaveRecord {
   u16 menuEntryScores[MENU_ENTRIES][MENU_ENTRY_SCORES];
   u8 progressFlags[13];  // 0x2b1c: 0x2b21 and 0x2b22 start at 1
   unsigned flags;  // 0x2b2c: SAVE_FLAG_*
-  u8 collectedCount;  // 0x2b30: items collected, at most 128
-  u8 collectedOrder[128];  // 0x2b31: item ids in collection order
-  u8 collectedOwned[128];  // 0x2bb1: 1 if the item id is owned
+  // 0x2b30-0x2c30: the message board's threads (ov009). AddCollectedItem
+  // (CollectUnlockedItems, at most SAVE_ITEMS_PER_DAY a day) appends a
+  // thread id to threadOrder and marks it THREAD_UNREAD.
+  u8 threadCount;  // 0x2b30: entries of threadOrder, at most 128
+  u8 threadOrder[SAVE_COLLECTION];  // 0x2b31: thread ids in the board's list order
+  u8 threadStates[SAVE_COLLECTION];  // 0x2bb1: per thread id, THREAD_*
   // 0x2c31: per unlock. UpdateUnlockFlags sets 0 -> 1 when the unlock's
   // condition holds; ApplyUnlockRewards moves 1 or 2 on by 2, and by 2 more
   // when it grants a reward.
@@ -190,7 +207,9 @@ typedef struct SaveRecord {
   unsigned unknown2cd4;  // 0x2cd4: unlock thresholds 1, 3, 5, 10
   u8 dayCount;  // 0x2cd8: days played, at most 99
   u16 lastDay;  // 0x2cda: day number when last loaded
-  u8 unknown2cdc[150];  // 0x2cdc
+  // 0x2cdc: six game titles shown by medals 30-35 of the D.I.Y. Data screen
+  // (ov010, gMedalGameNames); probably the game that reached each sales mark.
+  u8 medalGameNames[SAVE_MEDAL_GAME_NAMES][SAVE_GAME_NAME_BYTES];
   u8 selectedEntry;  // 0x2d72: menu entry selected at load
   u8 unknown2d73[5];  // 0x2d73
   u8 lastMac[6];  // 0x2d78: console MAC address at last save
@@ -215,6 +234,8 @@ WWDIY_CHECK(CheckSaveLastMac, OFFSET_OF(SaveRecord, lastMac) == 0x2d78);
 // checksums use ByteChecksum with 0x04, 0x10 and 0x14 zeroed
 // (ComputeRecordChecksum, ComputeSaveRecordChecksum).
 #define CREATION_VERSION 0x11      // WriteCreationToFreeBlock writes it to both
+#define CREATION_STATE_SHIPPED 2   // CreationHeader.state of a shipped job
+#define CREATION_DESIGN_SPECIAL 8  // CreationHeader.design
 typedef struct CreationHeader {
   u16 version;               // 0x00: IsValidArchiveHeader wants > 0x10
   u16 version2;              // 0x02: likewise
@@ -228,22 +249,60 @@ typedef struct CreationHeader {
   // 0x18: BuildGamePreviewTiles seeds the preview runtime with it
   // (ResetMicrogameRuntime); probably set when the creation is made.
   unsigned previewSeed;
-  u8 unknown1c[0x88];
+  u8 title[SAVE_GAME_NAME_BYTES];  // 0x1c: 24 characters and a NUL
+  u8 brand[SAVE_NAME_BYTES];       // 0x35: SaveRecord.brand when made (0x47 cleared)
+  u8 author[SAVE_NAME_BYTES];      // 0x48: SaveRecord.playerName (0x5a cleared)
+  // 0x5b: the description typed when shipping (ov016), up to 0xa2; 0xa3 is
+  // cleared before the text is written.
+  u8 description[0xa4 - 0x5b];
   u8 kind;                   // 0xa4: enum SaveKind; GetSaveRecordSize(kind)
-  u8 unknownA5;              // 0xa5: nonzero fails IsCreationFromThisSave when asked
-  u8 unknownA6;              // 0xa6: 8 fails IsCreationFromThisSave
-  u8 unknownA7[0x33];
+  // 0xa5: 0 for the player's own creations; ShipJob (ov015) sets it to
+  // CREATION_STATE_SHIPPED. Nonzero fails IsCreationFromThisSave when asked;
+  // ov008 resets the statistics of a creation with 1-4 here; the record
+  // card shows it as an animation and hides the brand when it is set.
+  u8 state;
+  // 0xa6: the package's shape (design), 0-7; CREATION_DESIGN_SPECIAL (8)
+  // fails IsCreationFromThisSave and draws the special package (CCase).
+  u8 design;
+  u8 logoStyle;              // 0xa7: the logo style (CCase's sticker), 0-7
+  u8 color;                  // 0xa8: the package's colour, 0-7
+  u8 logoColor;              // 0xa9: the logo's colour, 0-7
+  // 0xaa-0xcd: 0xac is the date CCase shows for a creation not obtained
+  // from the shop (GetEntryTextValue).
+  u8 unknownAA[0xce - 0xaa];
+  // 0xce: probably a record's length in seconds (CCase shows it as minutes
+  // and seconds).
+  u8 length;
+  // 0xcf: four letters, probably the product code on the package: a
+  // MesgBCode message picked by the brand, or "wari" for jobs and lessons
+  // (ov016 SelectFourCharacterLabel).
+  u8 code[4];
+  u8 unknownD3[0xda - 0xd3];
   // 0xda: who made it: SaveRecord.ownerMac, .createdDay and .saveId of the
   // save that made it (IsCreationFromThisSave compares them).
   u8 authorMac[6];
   u16 authorCreatedDay;      // 0xe0
   unsigned authorSaveId;     // 0xe4
-  u8 unknownE8[8];
+  // 0xe8: the import setting chosen when shipping (ov016): 0 others may
+  // reuse the creation's parts, 1 locked.
+  u8 importLock;
+  // 0xe9: under gEditLock 2-4 the title cannot be edited while it is set
+  // (ov012 IsSceneModeFlagSet_021e9fb8, ov013, ov014).
+  u8 titleLock;
+  // 0xea: the shop reads its rating here, 0-19 (wwdiy/shop.h).
+  u8 unknownEA[0xf0 - 0xea];
   unsigned deviceId[4];      // 0xf0: 16 bytes read through CallIfEnabled(gBackupDevice)
 } CreationHeader;
 
 WWDIY_CHECK(CheckHeaderSeed, OFFSET_OF(CreationHeader, previewSeed) == 0x18);
+WWDIY_CHECK(CheckHeaderBrand, OFFSET_OF(CreationHeader, brand) == 0x35);
+WWDIY_CHECK(CheckHeaderAuthor, OFFSET_OF(CreationHeader, author) == 0x48);
+WWDIY_CHECK(CheckHeaderDescription, OFFSET_OF(CreationHeader, description) == 0x5b);
 WWDIY_CHECK(CheckHeaderKind, OFFSET_OF(CreationHeader, kind) == 0xa4);
+WWDIY_CHECK(CheckHeaderColor, OFFSET_OF(CreationHeader, color) == 0xa8);
+WWDIY_CHECK(CheckHeaderLength, OFFSET_OF(CreationHeader, length) == 0xce);
+WWDIY_CHECK(CheckHeaderCode, OFFSET_OF(CreationHeader, code) == 0xcf);
+WWDIY_CHECK(CheckHeaderImportLock, OFFSET_OF(CreationHeader, importLock) == 0xe8);
 WWDIY_CHECK(CheckHeaderMac, OFFSET_OF(CreationHeader, authorMac) == 0xda);
 WWDIY_CHECK(CheckHeaderSaveId, OFFSET_OF(CreationHeader, authorSaveId) == 0xe4);
 WWDIY_CHECK(CheckHeaderSize, sizeof(CreationHeader) == 0x100);
@@ -265,7 +324,11 @@ enum SaveLoadState {
 typedef struct SaveManager {
   SaveRecord record;                       // 0x00000
   u8 workBuffers[2][SAVE_WORK_BUFFER_SIZE];  // 0x03000, 0x13000
-  int headerCount;                         // 0x23000: cleared at init
+  // 0x23000: the creation as last saved (header and data; data_021c5d24).
+  // Cleared at init; ov012, ov014 and ov015 compare the edited creation with
+  // it (AreGamesEqual, AreComicsEqual) to decide whether leaving asks to
+  // save, and ov012 passes it to the CopyRecordBlock* copies.
+  u8 *savedCopy;
   // 0x23004: one header per slot; LoadCreation (source 2) copies
   // one out.
   CreationHeader headers[91];
@@ -314,6 +377,13 @@ WWDIY_CHECK(CheckManagerStackTop, sizeof(SaveManager) == 0x29c60);
 #define gSaveManagerHigh target_021cad24     // gSaveManager + 0x28000: SaveManagerHigh
 #define SAVE_MANAGER_HIGH 0x28000
 #define SAVE_MENU_ENTRY_STATE (0x021a57a6 - 0x021a2d24)
+// data_021a4d24, gSaveManager + 0x2000: the code reaches the record's last
+// fields (progressFlags, flags, unlockStage, selectedEntry) through this
+// symbol. Each source declares it with the type it reads it as.
+#define gSaveRecord2000 target_021a4d24
+#define SAVE_RECORD_2000 0x2000
+// data_021c5d24, gSaveManager + 0x23000: SaveManager.savedCopy.
+#define gSaveSavedCopy target_021c5d24
 
 // SaveManager from SAVE_MANAGER_HIGH on, the fields reached through
 // gSaveManagerHigh.
@@ -321,11 +391,21 @@ typedef struct SaveManagerHigh {
   u8 headersEnd[SAVE_MANAGER_STATE - SAVE_MANAGER_HIGH];
   int copyIndex;                           // 0x28b04
   u8 dirty;                                // 0x28b08
-  u8 pad28b09[0x28b2c - 0x28b09];
+  u8 pad28b09[0x28b10 - 0x28b09];
+  // 0x28b10: SaveManager.loadSource; ov008 (SaveRecordWithPrompt) reads it
+  // here: 0 the creation came from a save slot, 1 from a built-in file.
+  int loadSource;
+  u8 pad28b14[0x28b2c - 0x28b14];
   // 0x28b2c: SaveManager.writeRecord. The editors keep the game being edited
   // here (data_021cb850 = gSaveManagerHigh + 0xb2c).
   CreationHeader *writeRecord;
-  u8 pad28b30[0x28b54 - 0x28b30];
+  // 0x28b30: SaveManager.pairSlot, [kind] an index into groupPairSlots
+  // (ov008, ov013).
+  int pairSlot[3];
+  u8 pad28b3c[0x28b48 - 0x28b3c];
+  // 0x28b48: SaveManager.selection; [0] is SaveRecord.selectedEntry at load.
+  // ov016 reads it as the job number - 1 when a job is shipped.
+  int selection[3];
   // 0x28b54: an index set outside the save code. ov020 loads the creation
   // at this index of group 8 or 9 in its modes 8 and 9 (LoadPlayRoundGame)
   // and looks it up in data_ov020_021e763c in mode 8.
@@ -334,6 +414,9 @@ typedef struct SaveManagerHigh {
 
 WWDIY_CHECK(CheckHighCopyIndex, SAVE_MANAGER_HIGH + OFFSET_OF(SaveManagerHigh, copyIndex) == OFFSET_OF(SaveManager, copyIndex));
 WWDIY_CHECK(CheckHighDirty, SAVE_MANAGER_HIGH + OFFSET_OF(SaveManagerHigh, dirty) == OFFSET_OF(SaveManager, dirty));
+WWDIY_CHECK(CheckHighLoadSource, SAVE_MANAGER_HIGH + OFFSET_OF(SaveManagerHigh, loadSource) == OFFSET_OF(SaveManager, loadSource));
+WWDIY_CHECK(CheckHighPairSlot, SAVE_MANAGER_HIGH + OFFSET_OF(SaveManagerHigh, pairSlot) == OFFSET_OF(SaveManager, pairSlot));
+WWDIY_CHECK(CheckHighSelection, SAVE_MANAGER_HIGH + OFFSET_OF(SaveManagerHigh, selection) == OFFSET_OF(SaveManager, selection));
 WWDIY_CHECK(CheckHighWriteRecord, SAVE_MANAGER_HIGH + OFFSET_OF(SaveManagerHigh, writeRecord) == OFFSET_OF(SaveManager, writeRecord));
 WWDIY_CHECK(CheckHighUnknown28b54, SAVE_MANAGER_HIGH + OFFSET_OF(SaveManagerHigh, unknown28b54) == OFFSET_OF(SaveManager, unknown28b54));
 WWDIY_CHECK(CheckMenuEntryStateSymbol, SAVE_MENU_ENTRY_STATE == OFFSET_OF(SaveRecord, menuEntryState));

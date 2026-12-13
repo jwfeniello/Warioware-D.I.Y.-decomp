@@ -1,11 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define IsBlankChar target_0203ce5c
+#define gKeyboardHandlers target_020c1b1c
 #define gFont target_021a0a38
-#define RenderObjectKindLabel target_0203c304
+#define DrawKeyboardKey target_0203c304
 #define UpdateAnimationTimer target_0200d814
 #define StartWidgetMotionDefault target_0200d75c
 #define StartWidgetMotion target_0200d78c
-#define GetObjectKindLabelText target_0203cccc
+#define GetKeyboardKeyString target_0203cccc
 #define IsUtf8Char309B target_0203ceb8
 #define IsUtf8Char309C target_0203cedc
 #define ConvertMessageCharacter_0203cb10 target_0203cb10
@@ -13,9 +14,9 @@
 #define IsCharNull3 target_0203ce38
 #define GetUtf8SequenceLength target_020011ec
 #define InitCanvasSurface target_01ff82f0
-#define DrawGlyph target_0203c3c8
-#define SetSelectedEntrySprite target_0203c8e4
-#define RefreshTextEditorLines target_0203c970
+#define DrawKeyboardGlyph target_0203c3c8
+#define MoveKeyboardCursor target_0203c8e4
+#define UpdateKeyboardOkButton target_0203c970
 #define PlaySoundEffect target_02005ba4
 /* NAMES END */
 typedef unsigned char u8;
@@ -26,11 +27,11 @@ typedef int s32;
 typedef void (*SkipFn)(u8 **);
 typedef void (*MemberFn)(u8 *, u8 *);
 
-extern "C" void RenderObjectKindLabel(u8 *, int, int);
+extern "C" void DrawKeyboardKey(u8 *, int, int);
 extern "C" void UpdateAnimationTimer(u8 *);
 extern "C" void StartWidgetMotionDefault(u8 *, int, int, int, int, int);
 extern "C" void StartWidgetMotion(u8 *, int, int, int, int, int, int);
-extern "C" u8 *GetObjectKindLabelText(u8 *);
+extern "C" u8 *GetKeyboardKeyString(u8 *);
 extern "C" int IsUtf8Char309B(u8 *, u8 *);
 extern "C" int IsUtf8Char309C(u8 *, u8 *);
 extern "C" int IsBlankChar(u8 *, u8 *);
@@ -39,22 +40,22 @@ extern "C" int ConvertMessageCharacter_0203cba8(u8 *, u8 *);
 extern "C" int IsCharNull3(u8 *, u8 *);
 extern "C" int GetUtf8SequenceLength(u8 *);
 extern "C" void InitCanvasSurface(u8 *, int, int);
-extern "C" void DrawGlyph(u8 *, u8 *, int, int, u8 *, u8 *, u8 **, int);
-extern "C" void SetSelectedEntrySprite(u8 *, int);
-extern "C" void RefreshTextEditorLines(u8 *);
+extern "C" void DrawKeyboardGlyph(u8 *, u8 *, int, int, u8 *, u8 *, u8 **, int);
+extern "C" void MoveKeyboardCursor(u8 *, int);
+extern "C" void UpdateKeyboardOkButton(u8 *);
 extern "C" void PlaySoundEffect(u8 *, int);
-extern "C" u8 target_020c1b1c[];
+extern "C" u8 gKeyboardHandlers[];
 extern "C" u8 gFont[];
 
 extern "C" void main_0203b6f4_usa_Function(u8 *self, u8 *item) {
-  RenderObjectKindLabel(self, item[0xbc], 1);
+  DrawKeyboardKey(self, item[0xbc], 1);
   UpdateAnimationTimer(item + 0x24);
   StartWidgetMotionDefault(item + 0x24, 0, -1, 0, 0, 0);
   StartWidgetMotion(item + 0x24, 8, -1, 0, 0, 0, 9);
-  I32(item, 0xa4) = I32(target_020c1b1c, 0x38);
-  I32(item, 0xa8) = I32(target_020c1b1c, 0x3c);
+  I32(item, 0xa4) = I32(gKeyboardHandlers, 0x38);
+  I32(item, 0xa8) = I32(gKeyboardHandlers, 0x3c);
 
-  u8 *p = GetObjectKindLabelText(self);
+  u8 *p = GetKeyboardKeyString(self);
   for (int i = 0; i < item[0xbc]; i++) {
     ((SkipFn)I32(gFont, 4))(&p);
     while (*p == 0xd || *p == 0xa)
@@ -102,13 +103,13 @@ extern "C" void main_0203b6f4_usa_Function(u8 *self, u8 *item) {
   u8 *line = self + 0x138 + sb * 0x28;
   InitCanvasSurface(line, 2, 2);
   p = base + sb * 3;
-  DrawGlyph(self, self + 0x7870 + sb * 0x170, 1, 0, line,
+  DrawKeyboardGlyph(self, self + 0x7870 + sb * 0x170, 1, 0, line,
                   gFont, &p, 1);
 
   if (ok) {
     if (I32(self, 0xb4dc) < I32(self, 0xb4d8) - 1) {
       I32(self, 0xb4dc) = I32(self, 0xb4dc) + 1;
-      SetSelectedEntrySprite(self, 0);
+      MoveKeyboardCursor(self, 0);
     }
   }
 
@@ -123,6 +124,6 @@ extern "C" void main_0203b6f4_usa_Function(u8 *self, u8 *item) {
       fn = (MemberFn)I32(self, 0xb640);
     fn(that, self);
   }
-  RefreshTextEditorLines(self);
+  UpdateKeyboardOkButton(self);
   PlaySoundEffect(self + 0x6d8, 0x13);
 }

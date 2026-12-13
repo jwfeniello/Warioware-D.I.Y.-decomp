@@ -4,21 +4,21 @@
 #define ConstructArrayElements target_020b5f70
 #define DestructWidget_02012898 target_02012898
 #define ConstructWithVtable_021def14 target_021def14
-#define ConstructSceneControlBase target_02008c18
+#define ConstructTilemap target_02008c18
 #define ConstructWidget_0200dcd0 target_0200dcd0
 #define ConstructImageBuffer target_01ff81c4
-#define DestructWidget_0203d6e4 target_0203d6e4
+#define DestructShelfMedia target_0203d6e4
 #define InitSoundHandle target_02005b54
-#define DestructImageBufferC target_02008c44
+#define DestructTilemap target_02008c44
 #define ConstructPromptSprite target_02039e10
-#define RecoveredRoutine_0203d4f4 target_0203d4f4
+#define ConstructShelfMedia target_0203d4f4
 #define AllocWithFlags target_02002730
 #define OS_GetMacAddress target_02094c8c
 #define ExpandTextMarkers target_0200c084
 #define ConstructListControl target_02011f90
 #define ConstructSceneBase target_02035084
-#define ConstructMenuSceneControls target_0203d560
-#define InitSceneControlBase target_02040814
+#define ConstructShelf target_0203d560
+#define ConstructCaseBase target_02040814
 #define ConstructTransferPanelState target_021def48
 #define ConstructResourceHandle target_0200138c
 #define Alloc target_02002840
@@ -42,7 +42,7 @@ typedef void (CallbackOwner::*Callback)();
 extern "C" M2C_UNK ** ConstructWidget_0200dcd0(...);
 extern "C" M2C_UNK ** ConstructWithVtable_021def14(...);
 extern "C" s32 DestructWidget_02012898(...);
-extern "C" s32 DestructWidget_0203d6e4(...);
+extern "C" s32 DestructShelfMedia(...);
 extern "C" s32 OS_GetMacAddress(...);
 extern "C" s8 * ExpandTextMarkers(...);
 extern "C" u8 target_02206464[];
@@ -51,20 +51,20 @@ extern "C" u8 target_02206ee4[];
 extern "C" u8 target_02206f54[];
 extern "C" u8 target_022082b0[];
 extern "C" void * InitSoundHandle(...);
-extern "C" void * DestructImageBufferC(...);
+extern "C" void * DestructTilemap(...);
 extern "C" void * ConstructWidgetList_02011758(...);
 extern "C" void * ConstructListControl(...);
 extern "C" void * ConstructSceneBase(...);
 extern "C" void * ConstructPromptSprite(...);
-extern "C" void * RecoveredRoutine_0203d4f4(...);
-extern "C" void * ConstructMenuSceneControls(...);
-extern "C" void * InitSceneControlBase(...);
+extern "C" void * ConstructShelfMedia(...);
+extern "C" void * ConstructShelf(...);
+extern "C" void * ConstructCaseBase(...);
 extern "C" void * ConstructTransferPanelState(...);
 extern "C" void ConstructImageBuffer(...);
 extern "C" void ConstructResourceHandle(...);
 extern "C" u32 AllocWithFlags(...);
 extern "C" void *Alloc(...);
-extern "C" void ConstructSceneControlBase(...);
+extern "C" void ConstructTilemap(...);
 extern "C" void InitTextStringBuffer(...);
 extern "C" void MI_CpuFill8(...);
 extern "C" void ConstructArrayElements(...);
@@ -195,7 +195,7 @@ extern "C" undefined * ov005_021df008_usa_Function(undefined *arg0)
   ConstructArrayElements((int)(arg0 + 0x10194),2,0x170,ConstructWidgetList_02011758,((u32)DestructWidget_02012898));
   ConstructWithVtable_021def14(arg0 + 0x10474);
   ConstructArrayElements((int)(arg0 + 0x1054c),3,0x170,ConstructWidgetList_02011758,((u32)DestructWidget_02012898));
-  ConstructArrayElements((int)(arg0 + 0x1099c),6,0x174,RecoveredRoutine_0203d4f4,((u32)DestructWidget_0203d6e4));
+  ConstructArrayElements((int)(arg0 + 0x1099c),6,0x174,ConstructShelfMedia,((u32)DestructShelfMedia));
   ConstructArrayElements((int)(arg0 + 0x11254),6,0x170,ConstructWidgetList_02011758,((u32)DestructWidget_02012898));
   ConstructWithVtable_021def14(arg0 + 0x11af4);
   ConstructArrayElements((int)(arg0 + 0x11bcc),0x18,0x170,ConstructWidgetList_02011758,((u32)DestructWidget_02012898));
@@ -204,7 +204,7 @@ extern "C" undefined * ov005_021df008_usa_Function(undefined *arg0)
   ConstructWithVtable_021def14(arg0 + 0x144e4);
   ConstructWithVtable_021def14(arg0 + 0x145bc);
   ConstructArrayElements((int)(arg0 + 0x14694),8,0x170,ConstructWidgetList_02011758,((u32)DestructWidget_02012898));
-  ConstructArrayElements((int)(arg0 + 0x15214),8,0x174,RecoveredRoutine_0203d4f4,((u32)DestructWidget_0203d6e4));
+  ConstructArrayElements((int)(arg0 + 0x15214),8,0x174,ConstructShelfMedia,((u32)DestructShelfMedia));
   ConstructArrayElements((int)(arg0 + 0x15db4),8,0x170,ConstructWidgetList_02011758,((u32)DestructWidget_02012898));
   ConstructArrayElements((int)(arg0 + 0x16934),8,0x170,ConstructWidgetList_02011758,((u32)DestructWidget_02012898));
   ConstructWithVtable_021def14(arg0 + 0x174b4);
@@ -218,9 +218,9 @@ extern "C" undefined * ov005_021df008_usa_Function(undefined *arg0)
   ConstructArrayElements((int)(arg0 + 0x187e4),3,0x170,ConstructWidgetList_02011758,((u32)DestructWidget_02012898));
   ConstructArrayElements((int)(arg0 + 0x18c34),3,0x170,ConstructWidgetList_02011758,((u32)DestructWidget_02012898));
   ConstructWidgetList_02011758(arg0 + 0x19084);
-  ConstructMenuSceneControls(arg0 + 0x191f4);
+  ConstructShelf(arg0 + 0x191f4);
   *(undefined4 *)(arg0 + 0x22bd8) = 0;
-  InitSceneControlBase(arg0 + 0x22bdc);
+  ConstructCaseBase(arg0 + 0x22bdc);
   ConstructArrayElements((int)(arg0 + 0x22e98),0x24,0x170,ConstructWidgetList_02011758,((u32)DestructWidget_02012898));
   ConstructWidgetList_02011758(arg0 + 0x26258);
   ConstructWidgetList_02011758(arg0 + 0x263c8);
@@ -235,17 +235,17 @@ extern "C" undefined * ov005_021df008_usa_Function(undefined *arg0)
   ConstructWidget_0200dcd0(arg0 + 0x28610);
   ConstructWidget_0200dcd0(arg0 + 0x286d8);
   ConstructListControl(arg0 + 0x287a0);
-  ConstructArrayElements((int)(arg0 + 0x2887c),4,0x14,ConstructSceneControlBase,((u32)DestructImageBufferC));
-  ConstructArrayElements((int)(arg0 + 0x288cc),0x1a,0x14,ConstructSceneControlBase,((u32)DestructImageBufferC));
-  ConstructSceneControlBase(arg0 + 0x28ad4);
-  ConstructSceneControlBase(arg0 + 0x28ae8);
-  ConstructSceneControlBase(arg0 + 0x28afc);
-  ConstructSceneControlBase(arg0 + 0x28b10);
-  ConstructSceneControlBase(arg0 + 0x28b24);
-  ConstructSceneControlBase(arg0 + 0x28b38);
-  ConstructSceneControlBase(arg0 + 0x28b4c);
-  ConstructSceneControlBase(arg0 + 0x28b60);
-  ConstructSceneControlBase(arg0 + 0x28b74);
+  ConstructArrayElements((int)(arg0 + 0x2887c),4,0x14,ConstructTilemap,((u32)DestructTilemap));
+  ConstructArrayElements((int)(arg0 + 0x288cc),0x1a,0x14,ConstructTilemap,((u32)DestructTilemap));
+  ConstructTilemap(arg0 + 0x28ad4);
+  ConstructTilemap(arg0 + 0x28ae8);
+  ConstructTilemap(arg0 + 0x28afc);
+  ConstructTilemap(arg0 + 0x28b10);
+  ConstructTilemap(arg0 + 0x28b24);
+  ConstructTilemap(arg0 + 0x28b38);
+  ConstructTilemap(arg0 + 0x28b4c);
+  ConstructTilemap(arg0 + 0x28b60);
+  ConstructTilemap(arg0 + 0x28b74);
   ConstructImageBuffer(arg0 + 0x28b88);
   ConstructImageBuffer(arg0 + 0x28bd8);
   ConstructImageBuffer(arg0 + 0x28c28);

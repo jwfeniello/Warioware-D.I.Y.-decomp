@@ -1,57 +1,66 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateScriptInterpreter main_02046f10_usa_UpdateScriptInterpreter
 #define IsTutorialScriptDone target_02034e88
+#define gTutorialScript target_021cc990
 #define UpdateChildWidgetsWithTime target_0200fef8
 #define AdvanceScriptCommand target_02034ec0
 #define UpdateScriptTouchInputAnimation target_0204cfe0
 #define ExecuteScriptCommand target_0204700c
 /* NAMES END */
+#include "wwdiy/menu_ui.h"
 typedef unsigned char u8;
-struct ScriptFlags {
-  u8 visible : 1, input : 1, pad : 2, skipAdvance : 1, rest : 3;
-};
+/* The tutorial script interpreter's state (data_021cc990): the current
+ * command's operation at + 8. */
 struct ScriptState {
   u8 pad[8];
   int operation;
 };
 extern "C" {
-extern ScriptState target_021cc990;
-void UpdateChildWidgetsWithTime(u8 *), AdvanceScriptCommand(ScriptState *),
-    UpdateScriptTouchInputAnimation(u8 *);
-int IsTutorialScriptDone(ScriptState *), ExecuteScriptCommand(u8 *, int);
+extern ScriptState gTutorialScript;
+void UpdateChildWidgetsWithTime(EventProc *), AdvanceScriptCommand(ScriptState *),
+    UpdateScriptTouchInputAnimation(EventProc *);
+int IsTutorialScriptDone(ScriptState *), ExecuteScriptCommand(EventProc *, int);
 }
 
-extern "C" void UpdateScriptInterpreter(u8 *script) {
-  UpdateChildWidgetsWithTime(script);
-  ScriptState *state = &target_021cc990;
+/* The event processor's update (CEventProc). While a script runs and no
+ * delay is pending (delayFrames, counted on list.timer), it copies its
+ * visible bit to the list, then runs commands until one waits: after a
+ * command it advances to the next one unless the command waits or asked
+ * to run again (holdCommand); a command returning 0 also stops the frame
+ * unless it is SCRIPT_COMMAND_WAIT or the script ended. Then the touch
+ * input animation, when on. */
+extern "C" void UpdateScriptInterpreter(EventProc *proc) {
+  UpdateChildWidgetsWithTime(proc);
+  ScriptState *state = &gTutorialScript;
   if (IsTutorialScriptDone(state))
     return;
-  unsigned short delayFrames = *(unsigned short *)(script + 0xda);
+  unsigned short delayFrames = proc->delayFrames;
   if (delayFrames) {
-    if (*(int *)(script + 12) < (delayFrames << 12))
+    if (proc->list.timer < (delayFrames << 12))
       return;
-    *(unsigned short *)(script + 0xda) = 0;
+    proc->delayFrames = 0;
   }
-  ScriptFlags *flags = (ScriptFlags *)(script + 0xe4);
-  ((ScriptFlags *)(script + 0x21))->visible = flags->visible;
+  EventProcBits *flags = EVENT_PROC_BITS(proc);
+  ((EventProcBits *)&proc->list.flags21)->visible = flags->visible;
   int result;
   int *operation;
   do {
     operation = &state->operation;
     if (!operation)
       break;
-    result = ExecuteScriptCommand(script, *operation);
-    if (flags->skipAdvance) {
-      u8 bits = script[0xe4];
+    result = ExecuteScriptCommand(proc, *operation);
+    if (flags->holdCommand) {
+      /* Cleared as a byte operation. */
+      u8 bits = proc->flags;
       bits &= ~(1u << 4);
-      script[0xe4] = bits;
+      proc->flags = bits;
     } else {
-      if (!script[0xd5])
+      if (!proc->waiting)
         AdvanceScriptCommand(state);
-      if (!result && *operation != 2 && !IsTutorialScriptDone(state))
+      if (!result && *operation != SCRIPT_COMMAND_WAIT && !IsTutorialScriptDone(state))
         break;
     }
-  } while (!script[0xd5]);
-  if (flags->input)
-    UpdateScriptTouchInputAnimation(script);
+  } while (!proc->waiting);
+  if (flags->touchInput)
+    UpdateScriptTouchInputAnimation(proc);
 }

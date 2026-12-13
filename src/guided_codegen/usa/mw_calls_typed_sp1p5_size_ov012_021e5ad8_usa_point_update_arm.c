@@ -1,28 +1,23 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitControlAnimAndPosition_Ov012 ov012_021e5ad8_usa_point_update
+#define DeclineImportMakerBackground ov012_021e5ad8_usa_point_update
 #define ShowControlWithParams target_02012198
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
+#include "wwdiy/microgame_maker.h"
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
+extern SceneCallback gMakerCallbacks[];
+void ShowControlWithParams(void *control, s32 direction, s32 frames, s32, s32);
 
-extern M2C_UNK target_021ecd00;
-extern s32 ShowControlWithParams();
-
-void InitControlAnimAndPosition_Ov012(void *arg0) {
-    s8 outgoing_0;
-
-    outgoing_0 = 1;
-    ShowControlWithParams((s32) (arg0 + 0x1E414), 2, 0x10, 1, outgoing_0);
+/* Second button of "Import the background from <game>?": fades the screen
+ * out, then MAKER_CB_PICK_OTHER_SOURCE opens scene 4 again to choose
+ * another game. */
+void DeclineImportMakerBackground(MicrogameMaker *scene) {
+    ShowControlWithParams(&scene->fade, MAKER_FADE_OUT, MAKER_FADE_FRAMES, 1, 1);
     {
-        struct Point { s32 x, y; } point;
-        point.x = VOL_FIELD(&target_021ecd00, s32 *, 0x108);
-        point.y = VOL_FIELD(&target_021ecd00, s32 *, 0x10C) - 0x70;
-        *(struct Point *)&(VOL_FIELD(arg0, s32 *, 0x1E4C8)) = point;
+        SceneCallback done = gMakerCallbacks[MAKER_CB_PICK_OTHER_SOURCE];
+        done.adjust -= SCENE_CALLBACK_ADJUST;
+        scene->fade.done = done;
     }
 }

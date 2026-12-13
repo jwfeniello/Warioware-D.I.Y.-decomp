@@ -9,6 +9,7 @@
 #define IsObjectRuleSlotUsed target_02030a34
 #define GetObjectName target_02030f94
 #define GetMicrogameObjectSlotOrder target_02031618
+#define gSaveWriteRecord target_021cb850
 #define InitCanvasSurface target_01ff82f0
 #define RestartMicrogameRuntime target_01ff9d5c
 #define MoveControlToControl target_0200ef78
@@ -35,7 +36,7 @@ extern "C" s32 GetObjectName(...);
 extern "C" s32 CountActiveMicrogameObjects(...);
 extern "C" s8 GetMicrogameObjectSlotOrder(...);
 extern "C" u8 gScreens[];
-extern "C" u8 target_021cb850[];
+extern "C" u8 gSaveWriteRecord[];
 extern "C" u8 target_0220b5e0[];
 extern "C" void InitCanvasSurface(...);
 extern "C" void RestartMicrogameRuntime(...);
@@ -62,7 +63,7 @@ struct Object_021a0b0c {
     void method_02008e20(s32);
 };
 extern "C" Object_021a0b0c target_021a0b0c;
-#define LIST (*(u32 **)target_021cb850)
+#define LIST (*(u32 **)gSaveWriteRecord)
 extern "C" void ov019_021e3a68_usa_global_method_raw(u8 *a0, u8 *a1)
 {
   int i;

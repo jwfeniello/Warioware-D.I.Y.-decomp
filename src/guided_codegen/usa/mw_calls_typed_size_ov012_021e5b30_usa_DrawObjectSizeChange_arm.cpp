@@ -1,31 +1,35 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DrawObjectSizeChange_021e5b30 ov012_021e5b30_usa_DrawObjectSizeChange
+#define DrawMakerObjectCostWindow ov012_021e5b30_usa_DrawObjectSizeChange
 #define DrawNumber target_02037970
-#define gMainBg1 target_021a0ae4
 #define GetFreeObjectTileCount target_0203135c
 #define CountObjectArtBlocks target_02031188
 #define CopyTilemap target_02008fe0
+#define gMainBg1 target_021a0ae4
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/microgame_maker.h"
 extern "C" {
-extern u8 *target_021cb850;
-extern int target_021a2ca8;
-extern u8 gMainBg1[];
-int GetFreeObjectTileCount(u8 *), CountObjectArtBlocks(u8 *, int);
-void CopyTilemap(u8 *, int, int, u8 *),
-    DrawNumber(u8 *, int, int, int, int, int);
+extern u8 *MAKER_GAME_SYMBOL;
+extern int gMakerArtItem;
+int GetFreeObjectTileCount(u8 *game), CountObjectArtBlocks(u8 *game, int object);
+void CopyTilemap(void *layer, int x, int y, MakerTilemap *tiles),
+    DrawNumber(void *layer, int x, int y, int value, int digits, int palette);
 }
 
-extern "C" void DrawObjectSizeChange_021e5b30(u8 *s, int subtract) {
-  u8 **const game = &target_021cb850;
-  int total = GetFreeObjectTileCount((*game));
-  int part = CountObjectArtBlocks((*game), target_021a2ca8 - 1);
-  if (!part)
-    part = 1;
-  int result = subtract ? total - part : total + part;
-  u8 *const layer = gMainBg1;
-  CopyTilemap(layer, 3, 5, subtract ? s + 0x280c : s + 0x2820);
-  DrawNumber(layer, 9, 7, total, 3, 15);
-  DrawNumber(layer, 17, 7, part, 3, 15);
-  DrawNumber(layer, 25, 7, result, 4, 15);
+/* Draws the count window of the object gMakerArtItem - 1: the free art
+ * capacity, the object's art blocks (at least 1) and the capacity after
+ * spending them (`spend`, spendTiles) or getting them back
+ * (refundTiles). */
+extern "C" void DrawMakerObjectCostWindow(MicrogameMaker *scene, int spend) {
+  u8 **const game = &MAKER_GAME_SYMBOL;
+  int points = GetFreeObjectTileCount((*game));
+  int cost = CountObjectArtBlocks((*game), gMakerArtItem - 1);
+  if (!cost)
+    cost = 1;
+  int result = spend ? points - cost : points + cost;
+  BgLayer *const layer = &gMainBg1;
+  CopyTilemap(layer, COUNT_X, COUNT_Y, spend ? &scene->spendTiles : &scene->refundTiles);
+  DrawNumber(layer, COUNT_POINTS, COUNT_ROW, points, 3, COUNT_PALETTE);
+  DrawNumber(layer, COUNT_COST, COUNT_ROW, cost, 3, COUNT_PALETTE);
+  DrawNumber(layer, COUNT_RESULT, COUNT_ROW, result, 4, COUNT_PALETTE);
 }

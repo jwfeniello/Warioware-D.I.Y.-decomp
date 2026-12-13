@@ -39,7 +39,7 @@ extern "C" void SelectGraphicsColor(GraphicsEditor *editor) {
   gGraphicsEditColor = editor->colorGroup.selected;
   gGraphicsColorPage = editor->optionPage;
   target_021efc38(editor, 24);
-  int margin = (gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT || gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT_PART) ? 1 : 2;
+  int margin = (gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL || gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL_PART) ? 1 : 2;
   if ((unsigned)editor->optionPage <
       ((unsigned)editor->images2524[0].heightTiles >> 1) - margin) {
     editor->buttons[5].active = 0;

@@ -2,9 +2,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CallMember38Virtual08_021de968 ov028_021de968_usa_idavirtual
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/comic_player.h"
 
-struct VirtualInterface0 {
+/* The scene control's virtual functions; only slot 8 is called here. */
+struct SceneControlMethods {
     virtual void method_0();
     virtual void method_1();
     virtual void method_2();
@@ -13,11 +14,12 @@ struct VirtualInterface0 {
     virtual void method_5();
     virtual void method_6();
     virtual void method_7();
-    virtual void invoke();
+    virtual void method_8();
 };
 
-extern "C" void  CallMember38Virtual08_021de968(void *a1)
+/* A scene virtual function: calls slot 8 of the scene control. A second
+ * source of the same function as the _cppvirtual file. */
+extern "C" void CallMember38Virtual08_021de968(ComicPlayer *scene)
 {
-  ((VirtualInterface0 *)((char *)a1 + 56))->invoke();
+  ((SceneControlMethods *)&scene->base.control)->method_8();
 }
-

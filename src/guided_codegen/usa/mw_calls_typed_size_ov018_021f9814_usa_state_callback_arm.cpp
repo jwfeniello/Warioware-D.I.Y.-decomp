@@ -5,7 +5,7 @@
 #define RuntimeU32Div target_020b4174
 #define DynamicCast target_020b6384
 #define PlaySoundEffect target_02005ba4
-#define HideTransferPromptControls target_020387d4
+#define CancelPromptWindow target_020387d4
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
@@ -25,7 +25,7 @@ extern "C" unsigned NextMicrogameRandomValue(void *);
 /* Quotient in the low word, remainder in the high word (r1). */
 extern "C" unsigned long long RuntimeU32Div(unsigned, unsigned);
 extern "C" u8 *DynamicCast(void *, void *, void *, int);
-extern "C" void PlaySoundEffect(void *, int), HideTransferPromptControls(void *);
+extern "C" void PlaySoundEffect(void *, int), CancelPromptWindow(void *);
 #define RANDOM_BELOW(n) (RuntimeU32Div(NextMicrogameRandomValue(gRandom), (n)) >> 32)
 
 /* Confirms the generator options: plays sound 7, calls onStep on the
@@ -44,7 +44,7 @@ extern "C" void ConfirmGeneratorOptionsAndRandomize(SongGeneratorPanel *panel) {
   if (p)
     p = DynamicCast(p, target_020c0544, target_020c165c, -1);
   if (p) {
-    HideTransferPromptControls(p);
+    CancelPromptWindow(p);
     *(Callback *)(p + 0x158) = *(Callback *)(target_0220c3dc + 0x20);
   }
 }

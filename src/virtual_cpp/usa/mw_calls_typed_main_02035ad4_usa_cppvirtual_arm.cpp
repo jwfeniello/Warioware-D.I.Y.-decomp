@@ -5,7 +5,7 @@
 #define FreeHeapLocked target_0200274c
 #define ReleaseTileBuffer target_02008dec
 #define DestroyTextControl target_02043798
-#define ResetWidgetSubObjects target_02044530
+#define ReleaseTutorialBalloon target_02044530
 /* NAMES END */
 #include "wwdiy/scene.h"
 // A widget list's virtual slot 9 releases the controls attached to it.
@@ -25,7 +25,7 @@ extern "C" void ReleaseImageBuffer(...);
 extern "C" void FreeHeapLocked(void *);
 extern "C" void ReleaseTileBuffer(...);
 extern "C" void DestroyTextControl(...);
-extern "C" void ResetWidgetSubObjects(...);
+extern "C" void ReleaseTutorialBalloon(...);
 
 // Frees what the scene base loaded: the message bar's canvases and
 // tilemap, the prompt list's controls, the message window, the panel, and
@@ -37,7 +37,7 @@ extern "C" void DestroySceneWidgetResources(SceneBase *scene)
   ReleaseTileBuffer(scene->barTilemap);
   ((ListMethods *)&scene->promptList)->release();
   DestroyTextControl(scene->messageWindow);
-  ResetWidgetSubObjects(scene->panel);
+  ReleaseTutorialBalloon(scene->panel);
   if (scene->sprites.files[0] != 0) {
     FreeHeapLocked(scene->sprites.files[0]);
     scene->sprites.files[0] = 0;

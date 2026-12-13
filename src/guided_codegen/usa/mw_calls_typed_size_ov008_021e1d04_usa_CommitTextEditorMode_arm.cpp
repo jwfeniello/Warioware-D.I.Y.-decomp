@@ -1,77 +1,98 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CommitTextEditorMode ov008_021e1d04_usa_CommitTextEditorMode
+#define ConfirmMakerName ov008_021e1d04_usa_CommitTextEditorMode
 #define SetAnimationActive target_0200ee2c
-#define WriteEditedText_0203b55c target_0203b55c
+#define GetKeyboardResult target_0203b55c
+#define gNoCallback target_020bfc00
 #define ShowControlWithParams target_02012198
 #define MemCopyAsm target_020956d8
-#define ValidateTextEditorLines target_0203cd60
-#define ResetTextEditorState target_0203b330
-#define RestartControlAnimation target_0200f274
-#define gNoCallback target_020bfc00
-#define SizePromptToText target_020388fc
-#define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
-#define ConfigurePromptWindow_02038514 target_02038514
+#define gSaveWriteRecord target_021cb850
+#define gSaveBrand target_021a2d4c
+#define GetMessageString target_0200c3cc
+#define SizePromptToText target_020388fc
+#define ShowPromptSingleA target_02038514
+#define IsKeyboardTextBlank target_0203cd60
+#define ResetKeyboardResult target_0203b330
+#define RestartControlAnimation target_0200f274
 /* NAMES END */
-#include "src/guided_codegen/usa/prompt_positions.h"
+#include "wwdiy/makermatic.h"
+typedef unsigned char u8;
 extern "C" {
-extern int target_021a2c34;
-extern u8 *target_021cb850, target_021a2d4c[], target_021a2d5f[],
-    target_021b5d24[], target_021b5d40[];
-extern MemberCallbackRecord target_021e5540[];
-int ValidateTextEditorLines(u8 *);
-void WriteEditedText_0203b55c(u8 *, u8 *, int), ResetTextEditorState(u8 *),
-    RestartControlAnimation(u8 *, int), SetAnimationActive(u8 *, int),
-    ShowControlWithParams(u8 *, int, int, int, int), MemCopyAsm(u8 *, u8 *, int);
+extern SceneCallback gNoCallback;
+extern u8 gMessageBank[];
+/* SaveManagerHigh.writeRecord (wwdiy/save.h). */
+extern u8 *gSaveWriteRecord;
+/* SaveRecord.brand and playerName: see HandleNameEntrySaveAction. */
+extern u8 gSaveBrand[], target_021a2d5f[];
+/* gSaveManager.workBuffers[1] and its title (+0x1C). */
+extern u8 target_021b5d24[], target_021b5d40[];
+int GetMessageString(u8 *, int);
+void SizePromptToText(MakerMatic *, BgLayer *, int, int, int, int, int, int);
+void ShowPromptSingleA(MakerMatic *, SceneCallback, SceneCallback);
+int IsKeyboardTextBlank(Keyboard *);
+void GetKeyboardResult(Keyboard *, u8 *, int), ResetKeyboardResult(Keyboard *),
+    RestartControlAnimation(void *, int), SetAnimationActive(void *, int),
+    ShowControlWithParams(SceneFade *, int, int, int, int), MemCopyAsm(u8 *, u8 *, int);
 }
+#define CREATION_TITLE_END 0x34
+#define HEADER_TEXT35 0x35
+#define HEADER_TEXT48 0x48
+#define HEADER_TEXT_LENGTH 19
 
-extern "C" void CommitTextEditorMode(u8 *s) {
-  if (ValidateTextEditorLines(s + 0x2fb50)) {
-    SizePromptToText(s, s + 0x2262c, GetMessageString(gMessageBank, 0x30008),
-                    640, 1, 11, 12, 20);
-    ConfigurePromptWindow_02038514(s, gNoCallback, gNoCallback);
-    ResetTextEditorState(s + 0x2fb50);
+/* The keyboard's OK (MAKERMATIC_CB_NAME_CONFIRM). A blank name gets "Input
+ * something. Anything." and the keyboard is reset. Otherwise the name is
+ * written as the title of the creation in workBuffers[1]; a game then
+ * hides the keyboard (8 frames) and opens the length screen
+ * (MAKERMATIC_CB_OPEN_LENGTH), a record or comic fades out into its maker.
+ * The save's two names are copied into the creation as well. */
+extern "C" void ConfirmMakerName(MakerMatic *scene) {
+  if (IsKeyboardTextBlank(&scene->keyboard)) {
+    SizePromptToText(scene, &scene->windowFrames[2], GetMessageString(gMessageBank, MAKERMATIC_MSG_BLANK_NAME),
+                    MAKERMATIC_PROMPT_WIDTH, 1, MENU_PROMPT_OPEN_SOUND, MENU_PROMPT_CLOSE_SOUND,
+                    MAKERMATIC_PROMPT_ROW);
+    ShowPromptSingleA(scene, gNoCallback, gNoCallback);
+    ResetKeyboardResult(&scene->keyboard);
   } else {
-    switch (target_021a2c34) {
-    case 0: {
-      target_021b5d24[0x34] = 0;
-      WriteEditedText_0203b55c(s + 0x2fb50, target_021b5d40, 0);
-      RestartControlAnimation(s + 0x2fb50, 8);
-      MemberCallbackRecord cb = target_021e5540[17];
-      cb.encodedThisAdjustment -= 112;
-      *(MemberCallbackRecord *)(s + 195588) = cb;
-      SetAnimationActive(s + 0x3a8f0, 0);
-      SetAnimationActive(s + 0x3aa60, 0);
-      s[0xcb0] &= ~1;
-      SetAnimationActive(s + 0x2395c, 1);
-      SetAnimationActive(s + 0x23acc, 1);
+    switch (gMakerMaticKind) {
+    case MAKERMATIC_KIND_GAME: {
+      target_021b5d24[CREATION_TITLE_END] = 0;
+      GetKeyboardResult(&scene->keyboard, target_021b5d40, 0);
+      RestartControlAnimation(&scene->keyboard, 8);
+      SceneCallback callback = gMakerMaticCallbacks[MAKERMATIC_CB_OPEN_LENGTH];
+      callback.adjust -= SCENE_CALLBACK_ADJUST;
+      scene->keyboard.list.done = callback;
+      SetAnimationActive(&scene->keyboard.cancelButton, 0);
+      SetAnimationActive(&scene->keyboard.randomButton, 0);
+      MAKERMATIC_WIDGET0_ACTIVE_BYTE(scene) &= ~MAKERMATIC_ACTIVE_BIT;
+      SetAnimationActive(&scene->slotButtons[MAKERMATIC_SLOT_OK], 1);
+      SetAnimationActive(&scene->slotButtons[MAKERMATIC_SLOT_CANCEL], 1);
       break;
     }
-    case 1: {
-      target_021b5d24[0x34] = 0;
-      WriteEditedText_0203b55c(s + 0x2fb50, target_021b5d40, 0);
-      ShowControlWithParams(s + 0x2fa44, 2, 16, 1, 1);
-      MemberCallbackRecord cb = target_021e5540[27];
-      cb.encodedThisAdjustment -= 112;
-      *(MemberCallbackRecord *)(s + 195320) = cb;
+    case MAKERMATIC_KIND_RECORD: {
+      target_021b5d24[CREATION_TITLE_END] = 0;
+      GetKeyboardResult(&scene->keyboard, target_021b5d40, 0);
+      ShowControlWithParams(&scene->fade, SCENE_FADE_OUT, 16, 1, 1);
+      SceneCallback callback = gMakerMaticCallbacks[MAKERMATIC_CB_OPEN_RECORD_MAKER];
+      callback.adjust -= SCENE_CALLBACK_ADJUST;
+      scene->fade.done = callback;
       break;
     }
-    case 2: {
-      target_021b5d24[0x34] = 0;
-      WriteEditedText_0203b55c(s + 0x2fb50, target_021b5d40, 0);
-      ShowControlWithParams(s + 0x2fa44, 2, 16, 1, 1);
-      MemberCallbackRecord cb = target_021e5540[5];
-      cb.encodedThisAdjustment -= 112;
-      *(MemberCallbackRecord *)(s + 195320) = cb;
+    case MAKERMATIC_KIND_COMIC: {
+      target_021b5d24[CREATION_TITLE_END] = 0;
+      GetKeyboardResult(&scene->keyboard, target_021b5d40, 0);
+      ShowControlWithParams(&scene->fade, SCENE_FADE_OUT, 16, 1, 1);
+      SceneCallback callback = gMakerMaticCallbacks[MAKERMATIC_CB_OPEN_COMIC_MAKER];
+      callback.adjust -= SCENE_CALLBACK_ADJUST;
+      scene->fade.done = callback;
       break;
     }
     }
-    u8 **const game = &target_021cb850;
-    u8 *data = *game;
-    data[0x47] = 0;
-    MemCopyAsm(target_021a2d4c, data + 0x35, 19);
-    data = *game;
-    data[0x5a] = 0;
-    MemCopyAsm(target_021a2d5f, data + 0x48, 19);
+    u8 **const writeRecord = &gSaveWriteRecord;
+    u8 *creation = *writeRecord;
+    creation[HEADER_TEXT35 + HEADER_TEXT_LENGTH - 1] = 0;
+    MemCopyAsm(gSaveBrand, creation + HEADER_TEXT35, HEADER_TEXT_LENGTH);
+    creation = *writeRecord;
+    creation[HEADER_TEXT48 + HEADER_TEXT_LENGTH - 1] = 0;
+    MemCopyAsm(target_021a2d5f, creation + HEADER_TEXT48, HEADER_TEXT_LENGTH);
   }
 }

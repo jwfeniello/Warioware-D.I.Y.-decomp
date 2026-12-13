@@ -5,7 +5,7 @@
 #define DestructWidget_02012898 target_02012898
 #define DestroyArray target_020b6020
 #define DestructWidgetList_02012908 target_02012908
-#define DestructImageBufferC target_02008c44
+#define DestructTilemap target_02008c44
 #define DestroySoundHandle target_02005b70
 #define DestroyMemberAt20 target_0200cd04
 #define DestructWidgetList_02011b80 target_02011b80
@@ -43,7 +43,7 @@ s32 DestroyMemberAt20(void *);
 s32 DestructWidget_02012898(void *);
 s32 DestructWidget_02012968(void *);
 s32 DestructWidget_020129c0(void *);
-void * DestructImageBufferC(void *);
+void * DestructTilemap(void *);
 void * DestructSceneBase(void *, void *);
 void * DestructInstrumentPickerPanel(void *);
 void OperatorDelete_02002878(void *);
@@ -119,19 +119,19 @@ NoteEditor *DestructSoundEditorScene(NoteEditor *editor) {
     DestructWidgetList_02011b80(&editor->group2CA4);
     DestroyArray(editor->toolButtons, 4, 0x174, DestructWidget_020129c0);
     DestructWidgetList_02011b80(&editor->toolGroup);
-    DestructImageBufferC(&editor->images[12]);
-    DestructImageBufferC(&editor->images[11]);
-    DestructImageBufferC(&editor->images[10]);
-    DestructImageBufferC(&editor->images[9]);
-    DestructImageBufferC(&editor->images[8]);
-    DestructImageBufferC(&editor->images[7]);
-    DestructImageBufferC(&editor->images[6]);
-    DestructImageBufferC(&editor->images[5]);
-    DestructImageBufferC(&editor->images[4]);
-    DestructImageBufferC(&editor->images[3]);
-    DestructImageBufferC(&editor->images[2]);
-    DestructImageBufferC(&editor->images[1]);
-    DestructImageBufferC(&editor->images[0]);
+    DestructTilemap(&editor->images[12]);
+    DestructTilemap(&editor->images[11]);
+    DestructTilemap(&editor->images[10]);
+    DestructTilemap(&editor->images[9]);
+    DestructTilemap(&editor->images[8]);
+    DestructTilemap(&editor->images[7]);
+    DestructTilemap(&editor->images[6]);
+    DestructTilemap(&editor->images[5]);
+    DestructTilemap(&editor->images[4]);
+    DestructTilemap(&editor->images[3]);
+    DestructTilemap(&editor->images[2]);
+    DestructTilemap(&editor->images[1]);
+    DestructTilemap(&editor->images[0]);
     DestructSceneBase(editor, &target_02207d8c);
     return editor;
 }
@@ -201,19 +201,19 @@ NoteEditor *DeletingDestructSoundEditorScene_021e0fa0(NoteEditor *editor) {
     DestructWidgetList_02011b80(&editor->group2CA4);
     DestroyArray(editor->toolButtons, 4, 0x174, DestructWidget_020129c0);
     DestructWidgetList_02011b80(&editor->toolGroup);
-    DestructImageBufferC(&editor->images[12]);
-    DestructImageBufferC(&editor->images[11]);
-    DestructImageBufferC(&editor->images[10]);
-    DestructImageBufferC(&editor->images[9]);
-    DestructImageBufferC(&editor->images[8]);
-    DestructImageBufferC(&editor->images[7]);
-    DestructImageBufferC(&editor->images[6]);
-    DestructImageBufferC(&editor->images[5]);
-    DestructImageBufferC(&editor->images[4]);
-    DestructImageBufferC(&editor->images[3]);
-    DestructImageBufferC(&editor->images[2]);
-    DestructImageBufferC(&editor->images[1]);
-    DestructImageBufferC(&editor->images[0]);
+    DestructTilemap(&editor->images[12]);
+    DestructTilemap(&editor->images[11]);
+    DestructTilemap(&editor->images[10]);
+    DestructTilemap(&editor->images[9]);
+    DestructTilemap(&editor->images[8]);
+    DestructTilemap(&editor->images[7]);
+    DestructTilemap(&editor->images[6]);
+    DestructTilemap(&editor->images[5]);
+    DestructTilemap(&editor->images[4]);
+    DestructTilemap(&editor->images[3]);
+    DestructTilemap(&editor->images[2]);
+    DestructTilemap(&editor->images[1]);
+    DestructTilemap(&editor->images[0]);
     DestructSceneBase(editor, &target_02207d8c);
     OperatorDelete_02002878(editor);
     return editor;

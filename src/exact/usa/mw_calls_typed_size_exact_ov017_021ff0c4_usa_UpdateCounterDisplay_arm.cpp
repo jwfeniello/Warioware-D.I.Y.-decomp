@@ -4,6 +4,7 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define gGraphicsSelectorObject target_021a2ba4
 #define SetAnimationCallback target_0200ee5c
+#define gSaveWriteRecord target_021cb850
 #define gNoCallback target_020bfc00
 #define CountArtBlocks target_02031200
 #define GetObjectArtFrameCount target_02031458
@@ -18,7 +19,7 @@ typedef short s16;
 #include "wwdiy/graphics_editor.h"
 
 extern "C" {
-extern s32 *target_021cb850;  /* the current game: GraphicsAppState.game of 021cad24 */
+extern s32 *gSaveWriteRecord;  /* the current game: GraphicsAppState.game of 021cad24 */
 extern s32 *gGraphicsSelectorObject;  /* object shown in the animation selector (a number) */
 extern GraphicsCallback gNoCallback; /* the empty callback */
 /* The tiles and the frame count of animation (object, animation). */
@@ -62,7 +63,7 @@ extern "C" void UpdateAnimationCostDisplay(GraphicsObjectMenu *menu, int y, int 
 
     /* Volatile: the game pointer is loaded again for each call; a plain
      * pointer compiles differently. */
-    s32 *volatile *game = &target_021cb850;
+    s32 *volatile *game = &gSaveWriteRecord;
     tiles = CountArtBlocks(*game, gGraphicsSelectorObject, menu->animation);
     frames = GetObjectArtFrameCount(*game, gGraphicsSelectorObject, menu->animation);
     SetEntryAnimation(&menu->costWidgets[COST_FRAME_COUNT], 0,

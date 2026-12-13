@@ -1,12 +1,15 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetSceneCenteringVelocity ov011_021e1f7c_usa_SetSceneCenteringVelocity
+#define AimLoneTargetAtCenter ov011_021e1f7c_usa_SetSceneCenteringVelocity
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/staff_roll.h"
 
-extern "C" void SetSceneCenteringVelocity(u8 *s, int i) {
-  u8 *p = s + 84 * i;
-  int x = *(int *)(p + 0x14974) - 128;
-  int y = *(int *)(p + 0x14978) - 104;
-  *(int *)(s + 0x14b74) = -(x * 4096) / 8;
-  *(int *)(s + 0x14b78) = -(y * 4096) / 8;
+/* When the lone target i is freed: sets the lone velocity so that it
+ * reaches the centre (STAFF_CENTER_X, STAFF_CENTER_Y) in STAFF_LONE_EASE
+ * frames; ProcessSceneDataTable moves it there. */
+extern "C" void AimLoneTargetAtCenter(StaffRoll *scene, int i) {
+  StaffRoll *at = STAFF_ELEMENT(scene, targets, i);
+  int x = at->targets[0].x - STAFF_CENTER_X;
+  int y = at->targets[0].y - STAFF_CENTER_Y;
+  scene->lone.vx = -STAFF_FX(x) / STAFF_LONE_EASE;
+  scene->lone.vy = -STAFF_FX(y) / STAFF_LONE_EASE;
 }

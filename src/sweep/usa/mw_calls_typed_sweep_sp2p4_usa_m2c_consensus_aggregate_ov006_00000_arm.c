@@ -1,15 +1,15 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define OpenProfileSelection ov006_021deb38_usa_m2c_consensus_sweep_sp2p4_aggregate
-#define OpenSceneTextInputPrompt ov006_021df89c_usa_m2c_consensus_sweep_sp2p4_aggregate
-#define gScreens target_020c94f4
+#define ResumeFactoryScene ov006_021deb38_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define OpenNameEntry ov006_021df89c_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define SetControlVisibility target_0200ea20
+#define gScreens target_020c94f4
 #define gNoCallback target_020bfc00
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define LoadScreenTilemap target_02009380
 #define ShowControlWithParams target_02012198
-#define gBgLayers target_021a0ad0
+#define InitFactoryDisplay target_021debac
 #define SeekControlAnimationToEnd target_0200e360
 #define LoadTwoResources target_0200136c
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -17,80 +17,85 @@
 #define DrawPromptText target_02038bbc
 #define ClearTopScreenTilemap target_02038c68
 #define PickRandomMessageFromBank54 target_0203a708
-#define OpenTextInputEditor target_0203b350
-#define SetMenuMessageTextExpanded target_02043ae4
-#define InitProfileSelectionSceneDisplay target_021debac
-#define OpenProfileSelectionScreen target_021df47c
+#define SetKeyboardText target_0203b350
+#define SetMessageWindowText target_02043ae4
+#define ShowFactoryMenu target_021df47c
 #define SetProfileControlsVisibility target_021e0dd8
-#define ActivateSceneTextEditor target_021e1070
-#define LoadSceneProfileNames target_021e1278
+#define ShowFactoryKeyboard target_021e1070
+#define LoadFactorySettings target_021e1278
+#define gBgLayers target_021a0ad0
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
+#include "wwdiy/factory_settings.h"
 typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK gNoCallback;
-extern M2C_UNK gScreens;
-extern M2C_UNK target_021a0b20;
-extern s32 gBgLayers;
-extern s32 gMessageBank;
-extern s32 target_021e2064;
-extern s32 target_021e212c;
-extern s32 target_021e2138;
-s8 * GetMessageString(M2C_UNK *, s32);
-u32 SeekControlAnimationToEnd(void *);
-void LoadTwoResources(M2C_UNK *);
-void LoadScreenTilemap(void *, M2C_UNK *, s32, s32);
-void SetSpriteAnimationIndex(void *, s16);
+extern SceneCallback gNoCallback;
+extern u8 gMessageBank[];
+/* data_ov006_021e2064 "Menu/Factory", 021e212c "FactIn.NSCR",
+ * 021e2138 "FactNam.NSCR". */
+extern u8 target_021e2064[];
+extern u8 target_021e212c[];
+extern u8 target_021e2138[];
+char *GetMessageString(u8 *, int);
+unsigned SeekControlAnimationToEnd(void *);
+void LoadTwoResources(u8 *);
+void LoadScreenTilemap(BgLayer *, u8 *, int, int);
+void SetSpriteAnimationIndex(void *, short);
 void CloseControlIfOpen(void *);
-void SetControlVisibility(void *, s32);
-void ShowControlWithParams(void *, s32, s32, s32, u8);
-void DrawPromptText(M2C_UNK *, void *, s8 *);
-void ClearTopScreenTilemap(void *);
-void PickRandomMessageFromBank54(s32);
-void OpenTextInputEditor(void *, void *);
-void SetMenuMessageTextExpanded(void *, s32);
-void InitProfileSelectionSceneDisplay(void *);
-void OpenProfileSelectionScreen(void *, void *);
-void SetProfileControlsVisibility(void *);
-void ActivateSceneTextEditor(void *);
-void LoadSceneProfileNames(void *);
+void SetControlVisibility(void *, int);
+void ShowControlWithParams(void *, int, int, int, unsigned char);
+void DrawPromptText(FactoryScene *, CanvasSurface *, char *);
+void ClearTopScreenTilemap(FactoryScene *);
+void PickRandomMessageFromBank54(unsigned char *);
+void SetKeyboardText(Keyboard *, char *);
+void SetMessageWindowText(void *, int);
+void InitFactoryDisplay(FactoryScene *);
+void ShowFactoryMenu(FactoryScene *, SceneList *);
+void SetProfileControlsVisibility(FactoryScene *);
+void ShowFactoryKeyboard(FactoryScene *);
+void LoadFactorySettings(FactoryScene *);
 
-void OpenProfileSelection(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x11BE4) = 5;
-    LoadSceneProfileNames(arg0);
-    InitProfileSelectionSceneDisplay(arg0);
-    OpenProfileSelectionScreen(arg0, arg0 + 0x2528);
-    ShowControlWithParams(arg0 + 0x5438, 1, 0x10, 1, 1U);
-    M2C_FIELD(arg0, Copy2 *, 0x54ec) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
+/* Byte 0x2C of a widget: bit 0 probably enables its animation
+ * (SetAnimationActive writes it). */
+#define WIDGET_ACTIVE(widget) (*((u8 *)(widget) + 0x2C))
+
+/* A scene virtual function that starts the screen with item 5 selected:
+ * loads the settings from the save, builds the display, shows the menu and
+ * fades in (InitFactoryDisplay moves the selection only off
+ * a hidden name item). The other start, 021dea74 (not matched), keeps item
+ * 0; this one is probably the return from scene mode 32. */
+void ResumeFactoryScene(FactoryScene *scene) {
+    scene->menuItem = FACTORY_ITEM_MODE_32;
+    LoadFactorySettings(scene);
+    InitFactoryDisplay(scene);
+    ShowFactoryMenu(scene, &scene->menuList);
+    ShowControlWithParams(&scene->fade, FACTORY_FADE_IN, FACTORY_FADE_COLOR, 1, 1U);
+    scene->fade.done = gNoCallback;
 }
 
-void OpenSceneTextInputPrompt(void *arg0) {
-    LoadTwoResources(&target_021e2064);
-    M2C_FIELD(&gScreens, s32 *, 0x138) = (s32) ((M2C_FIELD(&gScreens, s32 *, 0x138) & ~2) | 5);
-    M2C_FIELD(&gScreens, s32 *, 0x10) = (s32) (M2C_FIELD(&gScreens, s32 *, 0x10) | 4);
-    LoadScreenTilemap(&target_021a0b20, &target_021e212c, 0, 0);
-    LoadScreenTilemap(&gBgLayers, &target_021e2138, 0, 0);
-    SetProfileControlsVisibility(arg0);
-    SetControlVisibility(arg0 + 0x4CB8, 1);
-    SetControlVisibility(arg0 + 0x5070, 1);
-    SetSpriteAnimationIndex(arg0 + 0x5138, 0x21);
-    DrawPromptText((s32 *) arg0, arg0 + 0x24D8, GetMessageString(&gMessageBank, 0x180012));
-    SetControlVisibility(arg0 + 0xC84, 1);
-    CloseControlIfOpen(arg0 + 0xC84);
-    M2C_FIELD(arg0, u8 *, 0xCB0) = (u8) ((M2C_FIELD(arg0, u8 *, 0xCB0) & ~1) | 1);
-    ClearTopScreenTilemap(arg0);
-    SeekControlAnimationToEnd(arg0 + 0xC84);
-    SetMenuMessageTextExpanded(arg0 + 0x23E8, (s32) GetMessageString(&gMessageBank, 0x180008));
-    ActivateSceneTextEditor(arg0);
-    OpenTextInputEditor(arg0 + 0x5514, arg0 + 0x10B60);
-    M2C_FIELD(arg0, void (**)(s32), 0x10B5C) = PickRandomMessageFromBank54;
-    ShowControlWithParams(arg0 + 0x5438, 1, 0x10, 1, 1U);
-    M2C_FIELD(arg0, Copy2 *, 0x54ec) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
+/* Opens the name screen (FACTORY_STEP_OPEN_NAME): its tilemaps and
+ * heading, the prompt text, the help in the message bar, and the keyboard
+ * on `name`, whose random button picks from message bank 54; then fades
+ * in. */
+void OpenNameEntry(FactoryScene *scene) {
+    LoadTwoResources(target_021e2064);
+    gScreens[SCREEN_SUB].layers = (gScreens[SCREEN_SUB].layers & ~FACTORY_LAYER_BG1) | (SCREEN_LAYER_BG0 | SCREEN_LAYER_BG2);
+    gScreens[SCREEN_MAIN].layers = gScreens[SCREEN_MAIN].layers | SCREEN_LAYER_BG2;
+    LoadScreenTilemap(&gSubBg0, target_021e212c, 0, 0);
+    LoadScreenTilemap(&gBgLayers[0], target_021e2138, 0, 0);
+    SetProfileControlsVisibility(scene);
+    SetControlVisibility(&scene->titleList, 1);
+    SetControlVisibility(&scene->titleSprites[2], 1);
+    SetSpriteAnimationIndex(scene->titleSprites[2].image, FACTORY_TITLE_NAME);
+    DrawPromptText(scene, &scene->windowImage, GetMessageString(gMessageBank, FACTORY_MSG_NAME_TITLE));
+    SetControlVisibility(&scene->base.widgets[0], 1);
+    CloseControlIfOpen(&scene->base.widgets[0]);
+    WIDGET_ACTIVE(&scene->base.widgets[0]) = (WIDGET_ACTIVE(&scene->base.widgets[0]) & ~1) | 1;
+    ClearTopScreenTilemap(scene);
+    SeekControlAnimationToEnd(&scene->base.widgets[0]);
+    SetMessageWindowText(scene->base.messageWindow, (int) GetMessageString(gMessageBank, FACTORY_MSG_NAME_HELP));
+    ShowFactoryKeyboard(scene);
+    SetKeyboardText(&scene->keyboard, scene->name);
+    scene->keyboard.randomText = PickRandomMessageFromBank54;
+    ShowControlWithParams(&scene->fade, FACTORY_FADE_IN, FACTORY_FADE_COLOR, 1, 1U);
+    scene->fade.done = gNoCallback;
 }
-

@@ -1,25 +1,22 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SlideToAdjacentMenuPage ov002_021e1e38_usa_SlideToAdjacentMenuPage
+#define SlideToAdjacentBooth ov002_021e1e38_usa_SlideToAdjacentMenuPage
 #define SetControlVisibility target_0200ea20
 #define StartWidgetMotionDefault target_0200d75c
-#define gScreens target_020c94f4
 #define SetMenuEntryAnimationState target_021eb1ec
 #define QueueCanvasToVramDmaCopy target_01ff87fc
 #define LoadTileResourceAt target_02008fac
 #define UpdateAnimationTimer target_0200d814
 #define SetWidgetListVisibility target_020116a4
 #define ActivateButtonAndPlaySound target_02037bd4
-#define ShowMenuEntryControl target_021e647c
-#define IsTutorialScriptDone target_02034e88
-#define UpdateSceneLayerScroll target_02038cf0
-#define AdvanceMenuMusicSequence target_021ec888
-#define UpdateMenuTextScroll target_020437b0
-#define UpdatePromptPaletteCycle target_020378f8
-#define UpdateScrollWithSpeedButton target_02038d04
-#define SetMenuZoomScale target_021eb3fc
-#define ClearModeInputFlag target_021eb3c0
+#define ChangeView target_021e647c
+#define gScreens target_020c94f4
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/shop.h"
+/* The scene as C++ classes, for the callback table's member pointers: the
+ * base up to the control and the control as the second base. A step
+ * stored on a control is the table entry cast to the control's class
+ * (static_cast lowers the adjustment by SCENE_CALLBACK_ADJUST). */
 struct Receiver {
   u8 base[56];
 };
@@ -30,70 +27,76 @@ struct Scene : Receiver, Parent {};
 typedef void (Scene::*Action)();
 typedef void (Parent::*Binding)();
 extern "C" {
-extern u8 target_021cc990[], gScreens[], target_021a0b0c[];
-extern int target_021a2bdc, target_021a2c04, target_020c0b64;
-extern Action target_021ef7c0[];
-int IsTutorialScriptDone(u8 *);
-void UpdateSceneLayerScroll(u8 *), AdvanceMenuMusicSequence(u8 *), UpdateMenuTextScroll(u8 *),
-    UpdatePromptPaletteCycle(u8 *, int, int), UpdateScrollWithSpeedButton(u8 *),
-    SetControlVisibility(u8 *, int), SetMenuZoomScale(u8 *), ClearModeInputFlag(u8 *),
-    SetMenuEntryAnimationState(u8 *, int, int), QueueCanvasToVramDmaCopy(u8 *, int, int, int, int),
-    LoadTileResourceAt(u8 *, int, u8 *), UpdateAnimationTimer(u8 *),
+extern int gShopBooth, gShopKind, gShopView;
+extern Action gShopSteps[];
+void SetControlVisibility(void *, int),
+    SetMenuEntryAnimationState(ShopScene *, int, int), QueueCanvasToVramDmaCopy(CanvasSurface *, int, int, int, int),
+    LoadTileResourceAt(u8 *, int, BgLayer *), UpdateAnimationTimer(u8 *),
     StartWidgetMotionDefault(u8 *, int, int, short, short, int),
-    SetWidgetListVisibility(u8 *, int), ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int),
-    ShowMenuEntryControl(u8 *, int, int);
+    SetWidgetListVisibility(void *, int), ActivateButtonAndPlaySound(ShopScene *, MenuSprite *, int, int, int),
+    ChangeView(ShopScene *, int, int);
 }
 
-extern "C" void SlideToAdjacentMenuPage(u8 *s, u8 *button) {
-  u8 *display = gScreens;
+/* Press callback of the four booth arrows (categorySprites[7]-[10],
+ * enum ShopArrow): moves gShopBooth one booth that way on the 2 x 2 grid
+ * and, when that booth exists, switches to it: view 3 for booth 3, else
+ * view 2 with gShopKind = the booth. Loads the new booth's sub screen
+ * picture and tilemap, sets main screen words 0xAC/0xB0 to the opposite
+ * of the move (probably a scroll offset) and slides the page widget by a
+ * screen (256 x 192) with an eighth-step bounce
+ * (step SHOP_STEP_WIDGET_BOUNDS, then SHOP_STEP_CATEGORY_SLOTS), hides
+ * the option and category lists, and locks the scene's control. */
+extern "C" void SlideToAdjacentBooth(ShopScene *s, MenuSprite *button) {
+  u8 *display = (u8 *)gScreens;
   short dx = 0, dy = 0;
-  int page = target_021a2bdc;
-  switch (button[188] - 7) {
-  case 0:
+  int page = gShopBooth;
+  switch (button->id - SHOP_ARROW_UP) {
+  case SHOP_ARROW_UP - SHOP_ARROW_UP:
     dy = -192;
-    page -= 2;
+    page -= SHOP_BOOTH_COLUMNS;
     break;
-  case 1:
+  case SHOP_ARROW_DOWN - SHOP_ARROW_UP:
     dy = 192;
-    page += 2;
+    page += SHOP_BOOTH_COLUMNS;
     break;
-  case 2:
+  case SHOP_ARROW_LEFT - SHOP_ARROW_UP:
     dx = -256;
     --page;
     break;
-  case 3:
+  case SHOP_ARROW_RIGHT - SHOP_ARROW_UP:
     dx = 256;
     ++page;
     break;
   }
-  if (page < 0 || page >= 4)
+  if (page < 0 || page >= SHOP_BOOTHS)
     return;
   SetMenuEntryAnimationState(s, 0, 0);
-  target_021a2bdc = page;
-  target_020c0b64 = page == 3 ? 3 : 2;
+  gShopBooth = page;
+  gShopView = page == 3 ? SHOP_VIEW_FOURTH_BOOTH : SHOP_VIEW_BOOTH;
   if (page < 3)
-    target_021a2c04 = page;
+    gShopKind = page;
   else
-    target_021a2c04 = 0;
+    gShopKind = 0;
+  /* Main screen words 0x8C-0xB0 (not named in ScreenSettings). */
   *(int *)(display + 0x8c) = 0;
   *(int *)(display + 0x90) = 0;
   *(int *)(display + 0xac) = -dx;
   *(int *)(display + 0xb0) = -dy;
-  QueueCanvasToVramDmaCopy(s + 0x2598 + target_021a2bdc * 40, 23, 0, 0, 0x4000);
-  LoadTileResourceAt(target_021a0b0c, 0, s + 0x26b0 + target_021a2bdc * 20);
-  *(short *)(s + 0x17fac) = 0;
-  *(short *)(s + 0x17fae) = 0;
-  UpdateAnimationTimer(s + 0x17fbc);
-  StartWidgetMotionDefault(s + 0x17fbc, 0, -1, dx, dy, 1);
-  StartWidgetMotionDefault(s + 0x17fbc, 9, -1, -dx / 8, -dy / 8, 0);
-  s[0x18054] = button[188];
-  *(Binding *)(s + 0x17ff4) = static_cast<Binding>(target_021ef7c0[13]);
-  *(Binding *)(s + 0x1804c) = static_cast<Binding>(target_021ef7c0[130]);
-  SetControlVisibility(s + 0x642c, 0);
-  SetWidgetListVisibility(s + 0x4c54, 0);
-  SetControlVisibility(s + 0x62bc, 1);
+  QueueCanvasToVramDmaCopy(&s->boothImages[gShopBooth], 23, 0, 0, 0x4000);
+  LoadTileResourceAt((u8 *)&gMainBg3, 0, &s->boothTilemaps[gShopBooth]);
+  s->pageWidget.x = 0;
+  s->pageWidget.y = 0;
+  UpdateAnimationTimer(s->pageWidget.motion);
+  StartWidgetMotionDefault(s->pageWidget.motion, 0, -1, dx, dy, 1);
+  StartWidgetMotionDefault(s->pageWidget.motion, 9, -1, -dx / 8, -dy / 8, 0);
+  ((u8 *)&s->pageWidget)[0xbc] = button->id; /* the arrow, at pageWidget + 0xBC */
+  *(Binding *)&s->pageWidget.step = static_cast<Binding>(gShopSteps[SHOP_STEP_WIDGET_BOUNDS]);
+  *(Binding *)&s->pageWidget.done = static_cast<Binding>(gShopSteps[SHOP_STEP_CATEGORY_SLOTS]);
+  SetControlVisibility(&s->optionList, 0);
+  SetWidgetListVisibility(&s->categoryList, 0);
+  SetControlVisibility(&s->categorySprites[15], 1);
   SetControlVisibility(button, 1);
   ActivateButtonAndPlaySound(s, button, 0, 1, 0);
-  s[88] |= 128;
-  ShowMenuEntryControl(s, target_020c0b64, 0);
+  s->base.control.flags |= SCENE_CONTROL_LOCKED;
+  ChangeView(s, gShopView, 0);
 }

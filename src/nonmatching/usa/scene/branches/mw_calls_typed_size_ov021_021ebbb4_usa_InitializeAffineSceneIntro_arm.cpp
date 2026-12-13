@@ -10,7 +10,7 @@
 #define LoadCharacterGraphicsFile target_020088e0
 #define SetSceneLayerParams target_02008ddc
 #define LoadScreenTilemap target_02009380
-#define MathOp208f764ThenConvert target_0208f6e8
+#define FX_Inv target_0208f6e8
 #define LoadTwoResources target_0200136c
 #define LoadSceneCharResource target_0200aff0
 #define SetSpriteAnimParams target_020118bc
@@ -27,7 +27,7 @@ extern u8 gScreens[], gPalettes[], gBgLayers[],
     target_021ee248[], target_021ee258[], target_021ee26c[], target_021ee280[],
     target_021ee294[], target_021ee2a4[], target_021ee2b8[], target_021ee2cc[];
 extern short FX_SinCosTable_[];
-int GetSpriteShapeSizeIndex(int), MathOp208f764ThenConvert(int);
+int GetSpriteShapeSizeIndex(int), FX_Inv(int);
 void LoadTwoResources(void *), LoadSceneResourceDefault(void *, void *, int),
     LoadCharacterGraphicsFile(int, void *, int, int),
     LoadSceneCharResource(int, void *, int, int), SetSceneLayerParams(void *, int, int),
@@ -127,7 +127,7 @@ extern "C" void InitializeAffineSceneIntro(u8 *scene) {
   } while (i < 6);
   int angle = (int)(880.f * (65536.f / 360.f));
   int idx = ((angle % 65536) >> 4) * 2;
-  int scale = MathOp208f764ThenConvert(0x2ccc);
+  int scale = FX_Inv(0x2ccc);
   int sine = (FX_SinCosTable_[idx] * scale) >> 12;
   (*(int *)(gScreens + 0x1BC)) =
       ((FX_SinCosTable_[idx + 1] * scale) >> 12);

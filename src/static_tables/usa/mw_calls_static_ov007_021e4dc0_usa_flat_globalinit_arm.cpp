@@ -1,3 +1,23 @@
+/* The record player's (ov007) static data, built by __sinit_ov007_021e4dc0.
+ *
+ * callback_021e5260 ... callback_021e5450 are gRecordPlayerCallbacks
+ * (data_ov007_021e5260, 63 entries; enum RecordPlayerCallback in
+ * wwdiy/record_player.h): pointers to the scene's member functions, named
+ * method_<address>. Owner is the scene: its first base (56 bytes) is the
+ * scene base before the control at +0x38, the second the control.
+ *
+ * The tables after them are widget layout records (RecordLayout, 0x40
+ * bytes: x and y in the first word's high half and the second word's low
+ * half, the animation in the third word), each with the press handler of its
+ * widget converted to the control's pointer-to-member type:
+ *   021e57c0 gRecordButtonLayout: the 8 transport buttons (enum RecordButton)
+ *   021e59c0 gRecordClockLayout: the clock and length digits, the position
+ *            bar and knob (enum RecordDisplay)
+ *   021e5c00 gRecordBankLayout: the "all" tab and the 10 bank discs, each
+ *            pressed through HandleRecordPlayerTouch (021e05e8)
+ *   021e5f00 gRecordListLayout: the list widgets (RECORD_LIST_*): the row
+ *            touch areas (021e0d60), the page area (021e1e5c), the arrows
+ *            (021e1708, 021e18a4) and the thumb pieces (021e1a48). */
 struct FirstBase { char reserved[56]; };
 struct Base { int state;  };
 struct Owner : FirstBase, Base { int state; void method_021e0108(); void method_021e0158(); void method_021e0218(); void method_021e02dc(); void method_021e032c(); void method_021e03ac(); void method_021e0414(); void method_021e04d8(); void method_021e05e8(); void method_021e08f4(); void method_021e0c18(); void method_021e0d60(); void method_021e10e8(); void method_021e12f4(); void method_021e1708(); void method_021e17e4(); void method_021e1848(); void method_021e18a4(); void method_021e1984(); void method_021e19ec(); void method_021e1a48(); void method_021e1b84(); void method_021e1d68(); void method_021e1e5c(); void method_021e1f7c(); void method_021e2058(); void method_021e2094(); void method_021e2140(); void method_021e2224(); void method_021e227c(); void method_021e234c(); void method_021e24d0(); void method_021e2554(); void method_021e264c(); };

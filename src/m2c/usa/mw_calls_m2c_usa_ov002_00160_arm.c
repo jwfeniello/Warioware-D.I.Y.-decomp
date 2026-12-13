@@ -4,8 +4,7 @@
 #define GetRankedRecordValue2DD75 ov002_021eb5b0_usa_m2c
 #define ClampInt_021eaaec ov002_021eaaec_usa_m2c
 #define SetMenuZoomScale ov002_021eb3fc_usa_m2c
-#define ResetScriptSceneGlobals ov002_021ec758_usa_m2c
-#define gScreens target_020c94f4
+#define ResetPlaySettings ov002_021ec758_usa_m2c
 #define gPlayTempo target_020c0b70
 #define gPlayList target_020c0b74
 #define gPlayMode target_021a2c38
@@ -16,17 +15,15 @@
 #define gPlaySet target_021a2c78
 #define gPlayRoundRule target_021a2c80
 #define gPlayListLength target_021a2cac
-#define MathOp208f764ThenConvert target_0208f6e8
+#define FX_Inv target_0208f6e8
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/shop.h"
 
-extern M2C_UNK gScreens;
 extern s32 gPlayTempo;
 extern s32 gPlayList;
 extern s32 gPlayMode;
@@ -37,48 +34,63 @@ extern s32 gPlayHighScoreCount;
 extern s32 gPlaySet;
 extern s32 gPlayRoundRule;
 extern s32 gPlayListLength;
-s32 MathOp208f764ThenConvert();
+s32 FX_Inv();
 
-s32 GetRankedRecordValue2E315(s32 arg0, s32 arg1, s32 arg2) {
-    s32 temp_ip;
+/* The value of entry `rank` of the second rank table of `kind`, or -1 when
+ * the entry is empty. */
+s32 GetRankedRecordValue2E315(s32 scene, s32 kind, s32 rank) {
+    s32 entry;
 
-    temp_ip = (arg2 * 0x30) + ((arg1 * 0x1E0) + arg0);
-    if (M2C_FIELD(temp_ip, s8 *, 0x2E315) != -1) {
-        return (s32) M2C_FIELD(temp_ip, u16 *, 0x2E316);
+    /* Integer arithmetic on the scene and byte offsets of the fields
+     * (builtinRanks = scene + 0x2E314), as the matched code was compiled;
+     * &scene->builtinRanks[kind][rank] compiles differently. */
+    entry = (rank * 0x30) + ((kind * 0x1E0) + scene);
+    if (*(s8 *)(entry + 0x2E315) != -1) {          /* .index */
+        return (s32) *(u16 *)(entry + 0x2E316);    /* .value */
     }
     return -1;
 }
 
-s32 GetRankedRecordValue2DD75(s32 arg0, s32 arg1, s32 arg2) {
-    s32 temp_ip;
+/* The same for the first rank table. */
+s32 GetRankedRecordValue2DD75(s32 scene, s32 kind, s32 rank) {
+    s32 entry;
 
-    temp_ip = (arg2 * 0x30) + ((arg1 * 0x1E0) + arg0);
-    if (M2C_FIELD(temp_ip, s8 *, 0x2DD75) != -1) {
-        return (s32) M2C_FIELD(temp_ip, u16 *, 0x2DD76);
+    /* Integer arithmetic on the scene and byte offsets of the fields
+     * (ownRanks = scene + 0x2DD74), as the matched code was compiled;
+     * &scene->ownRanks[kind][rank] compiles differently. */
+    entry = (rank * 0x30) + ((kind * 0x1E0) + scene);
+    if (*(s8 *)(entry + 0x2DD75) != -1) {          /* .index */
+        return (s32) *(u16 *)(entry + 0x2DD76);    /* .value */
     }
     return -1;
 }
 
-void ClampInt_021eaaec(s32 *arg0, s32 arg1, s32 arg2) {
-    if ((s32) *arg0 < arg1) {
-        *arg0 = arg1;
+/* Clamps *value to [min, max]. */
+void ClampInt_021eaaec(s32 *value, s32 min, s32 max) {
+    if ((s32) *value < min) {
+        *value = min;
     }
-    if ((s32) *arg0 > arg2) {
-        *arg0 = arg2;
+    if ((s32) *value > max) {
+        *value = max;
     }
 }
 
-void SetMenuZoomScale(void *arg0) {
-    s32 temp_r0;
+/* Writes the zoom to main screen words 0x94-0xA0, probably the BG affine
+ * matrix (a scale with no rotation: the diagonal gets the converted zoom,
+ * the other two 0). */
+void SetMenuZoomScale(ShopScene *scene) {
+    s32 scale;
 
-    temp_r0 = MathOp208f764ThenConvert(M2C_FIELD(arg0, s32 *, 0x2DC7C));
-    M2C_FIELD(&gScreens, s32 *, 0x94) = temp_r0;
-    M2C_FIELD(&gScreens, s32 *, 0x98) = 0;
-    M2C_FIELD(&gScreens, s32 *, 0x9C) = 0;
-    M2C_FIELD(&gScreens, s32 *, 0xA0) = temp_r0;
+    scale = FX_Inv(scene->zoom);
+    SHOP_SCREEN_WORD(0x94) = scale;
+    SHOP_SCREEN_WORD(0x98) = 0;
+    SHOP_SCREEN_WORD(0x9C) = 0;
+    SHOP_SCREEN_WORD(0xA0) = scale;
 }
 
-void ResetScriptSceneGlobals(void) {
+/* Resets the play settings (wwdiy/microgame_play.h globals) to their
+ * defaults: tempo 120, four lives, nothing chosen. */
+void ResetPlaySettings(void) {
     gPlayMode = 0;
     gPlayGame = 0;
     gPlayHighScores = 0;
@@ -90,4 +102,3 @@ void ResetScriptSceneGlobals(void) {
     gPlayListLength = 0;
     gPlayMaxLives = 4;
 }
-

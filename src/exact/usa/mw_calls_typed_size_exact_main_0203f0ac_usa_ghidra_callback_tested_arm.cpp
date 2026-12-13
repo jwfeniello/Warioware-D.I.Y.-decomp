@@ -1,23 +1,30 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdatePreviewWorkerTask main_0203f0ac_usa_ghidra_callback
-#define UpdateSaveLoad target_0202c054
+#define WaitShelfLoad main_0203f0ac_usa_ghidra_callback
 #define gSaveManager target_021a2d24
+#define UpdateSaveLoad target_0202c054
+#define gSaveWorkBuffer target_021a5d24
 /* NAMES END */
+#include "wwdiy/menu_ui.h"
 typedef unsigned char u8;
 class CallbackOwner;
-typedef void (CallbackOwner::*Callback)(u8 *);
+typedef void (CallbackOwner::*Callback)(Shelf *);
+/* Nonzero when the save manager is idle. */
 extern "C" int UpdateSaveLoad(...);
 extern "C" u8 gSaveManager[];
-extern "C" u8 target_021a5d24[];
+/* gSaveManager + 0x3000, SaveManager.workBuffers[0]. */
+extern "C" u8 gSaveWorkBuffer[];
 
-extern "C" void UpdatePreviewWorkerTask(u8 *self)
+/* Shelf loading step while a load runs (SHELF_HANDLER_LOAD_WAIT): once the
+ * save manager is idle again, runs the scene's onLoaded and clears the
+ * step. */
+extern "C" void WaitShelfLoad(Shelf *shelf)
 {
-    if (!UpdateSaveLoad(gSaveManager, target_021a5d24))
+    if (!UpdateSaveLoad(gSaveManager, gSaveWorkBuffer))
         return;
-    if (*(Callback *)(self + 0x99d0)) {
-        CallbackOwner *owner = *(CallbackOwner **)(self + 0x58);
+    if (*(Callback *)&shelf->onLoaded) {
+        CallbackOwner *owner = (CallbackOwner *)shelf->list.receiver;
         if (owner)
-            (owner->*(*(Callback *)(self + 0x99d0)))(self);
+            (owner->*(*(Callback *)&shelf->onLoaded))(shelf);
     }
-    *(Callback *)(self + 0x8938) = 0;
+    *(Callback *)&shelf->buttonList.step = 0;
 }

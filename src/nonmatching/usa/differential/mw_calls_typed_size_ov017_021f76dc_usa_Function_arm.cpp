@@ -14,6 +14,7 @@
 #define gScreens target_020c94f4
 #define gEditLock target_021a2c24
 #define gGraphicsObjectExisted target_021a2c68
+#define gSaveWriteRecord target_021cb850
 #define LoadTwoResources target_0200136c
 #define LoadBackgroundDefault target_02007f08
 #define FreeHeapLocked target_0200274c
@@ -40,8 +41,8 @@
 #define CheckScriptSceneReady target_02046d6c
 #define InitSceneScriptControls target_02039d9c
 #define HideControlAndRefresh target_02045e50
-#define InitSceneScriptSpriteControl target_02046ca8
-#define InitializeNameKeyboardLayout target_0203ac8c
+#define SetUpEventProcSprite target_02046ca8
+#define LoadKeyboard target_0203ac8c
 #define InitSceneMessageWindow target_02038de4
 #define InitCanvasSurface target_01ff82f0
 #define GetOffset100 target_02031490
@@ -50,9 +51,9 @@
 #define ApplyTextFieldBuffer target_02037518
 #define ShowObjectNameLabel target_021fdc98
 #define SetObjectAnimationControlsVisibility_021ff690 target_021ff690
-#define ResetTextEditorState target_0203b330
+#define ResetKeyboardResult target_0203b330
 #define GetObjectName target_02030f94
-#define OpenTextInputEditorAlt target_0203b390
+#define SetKeyboardTypedText target_0203b390
 #define SetUpObjectNameEditor target_021fbd7c
 #define EnableButtonAndRefresh target_0200e47c
 #define OpenObjectFrameEditor target_021f8a0c
@@ -110,8 +111,8 @@ extern "C" void SetEntryAnimation(...);
 extern "C" s32 CheckScriptSceneReady(...);
 extern "C" void InitSceneScriptControls(...);
 extern "C" void HideControlAndRefresh(...);
-extern "C" void InitSceneScriptSpriteControl(...);
-extern "C" void InitializeNameKeyboardLayout(...);
+extern "C" void SetUpEventProcSprite(...);
+extern "C" void LoadKeyboard(...);
 extern "C" void InitSceneMessageWindow(...);
 extern "C" void InitCanvasSurface(...);
 extern "C" s32 GetOffset100(...);
@@ -120,9 +121,9 @@ extern "C" void InitPreviewDescriptor(...);
 extern "C" void ApplyTextFieldBuffer(...);
 extern "C" void ShowObjectNameLabel(...);
 extern "C" void SetObjectAnimationControlsVisibility_021ff690(...);
-extern "C" void ResetTextEditorState(...);
+extern "C" void ResetKeyboardResult(...);
 extern "C" s32 GetObjectName(...);
-extern "C" void OpenTextInputEditorAlt(...);
+extern "C" void SetKeyboardTypedText(...);
 extern "C" void SetUpObjectNameEditor(...);
 extern "C" void EnableButtonAndRefresh(...);
 extern "C" void OpenObjectFrameEditor(...);
@@ -141,7 +142,7 @@ extern "C" u8 gScreens[];
 extern "C" s32 gEditLock;
 extern "C" s32 gGraphicsMenuObject;
 extern "C" s32 gGraphicsObjectExisted;
-extern "C" u8 *target_021cb850;
+extern "C" u8 *gSaveWriteRecord;
 extern "C" u8 target_02206ca4[];
 extern "C" u8 target_021a0af8[];
 extern "C" u8 target_02206cb0[];
@@ -412,7 +413,7 @@ extern "C" void ov017_021f76dc_usa_Function(u8 *s)
         VCALL(P(0xf278), 0x38)(P(0xf278), target_0220114c, SUB38);
         SetControlVisibility(P(0xf278), 0);
         B(0xf290) = 1;
-        InitSceneScriptSpriteControl(P(0xf8b4), RES0, RES1, 0, 0x29);
+        SetUpEventProcSprite(P(0xf8b4), RES0, RES1, 0, 0x29);
         *(u8 **)P(0xf90c) = SUB38;
         *(u8 **)P(0xf9cc) = P(0xf7d8);
         *(u8 **)P(0xf9d0) = P(0xedc);
@@ -427,10 +428,10 @@ extern "C" void ov017_021f76dc_usa_Function(u8 *s)
     }
     *(u8 **)P(0xfc30) = SUB38;
     B(0x1b204) = 1;
-    InitializeNameKeyboardLayout(P(0xfbd8), 0x370, 9, 0x68, 0x34);
+    LoadKeyboard(P(0xfbd8), 0x370, 9, 0x68, 0x34);
     InitSceneMessageWindow(s, 0);
     InitCanvasSurface(P(0x25c8), 0x18, 0x10);
-    r = GetOffset100(target_021cb850);
+    r = GetOffset100(gSaveWriteRecord);
     WritePackedTileRegion(P(0x25c8), r);
     InitPreviewDescriptor(P(0x1b224), P(0x25c8), 0x27, 2);
     ApplyTextFieldBuffer(P(0x95e8));
@@ -438,9 +439,9 @@ extern "C" void ov017_021f76dc_usa_Function(u8 *s)
     SetSpriteAnimationIndex(P(0x9a68), gGraphicsObjectExisted == 0 ? 0x9e : 0x9f);
     SetObjectAnimationControlsVisibility_021ff690(s);
     if (gGraphicsObjectExisted == 0) {
-        ResetTextEditorState(P(0xfbd8));
-        r = GetObjectName(target_021cb850, gGraphicsMenuObject);
-        OpenTextInputEditorAlt(P(0xfbd8), r);
+        ResetKeyboardResult(P(0xfbd8));
+        r = GetObjectName(gSaveWriteRecord, gGraphicsMenuObject);
+        SetKeyboardTypedText(P(0xfbd8), r);
         SetUpObjectNameEditor(s);
         EnableButtonAndRefresh(P(0xc84));
     } else if (gGraphicsObjectExisted == 1) {
@@ -466,7 +467,7 @@ extern "C" void ov017_021f76dc_usa_Function(u8 *s)
     W(0xf88c) = *(s32 *)gNoCallback;
     W(0xf890) = *(s32 *)(gNoCallback + 4);
     r = GetMessageString(gMessageBank, 0xe0022);
-    g = target_021cb850;
+    g = gSaveWriteRecord;
     g[0x34] = 0;
     flag = strcmp(g + 0x1c, r) == 0;
     CheckFileExistsWhenIdle(target_020ca010, flag ? 0x1b : 0x19);

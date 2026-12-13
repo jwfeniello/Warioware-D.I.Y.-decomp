@@ -1,44 +1,46 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateAveragedSceneMeter ov006_021e0174_usa_UpdateAveragedSceneMeter
-#define ShowControlWithParams target_02012198
-#define SetSoundModeBySetting target_020060b8
-#define StopSoundStreamIfActive target_020183dc
-#define CallResetPitchDetector target_02017b9c
+#define UpdateMicTestMeter ov006_021e0174_usa_UpdateAveragedSceneMeter
 #define ActivateButtonAndPlaySound target_02037bd4
 /* NAMES END */
-#include "src/guided_codegen/usa/prompt_positions.h"
+#include "wwdiy/factory_settings.h"
 extern "C" {
-extern MemberCallbackRecord target_021e17a0[];
-extern u8 target_020ca010[], target_021a2d5f[], target_021a2d4c[],
-    target_021a4d24[];
-void ShowControlWithParams(u8 *, int, int, int, int), SetSoundModeBySetting(u8 *, int),
-    StopSoundStreamIfActive(u8 *), CallResetPitchDetector(u8 *);
+void ActivateButtonAndPlaySound(FactoryScene *, FactorySprite *, int, int, int);
 }
 
-extern "C" void UpdateAveragedSceneMeter(u8 *s) {
-  for (int i = 7; i > 0; i--) {
-    *(int *)(s + i * 4 + 0x11bc0) = ((int *)(s + i * 4 + 0x11bc0))[-1];
+/* Offset of FactoryScene.micHistory. */
+#define MIC_HISTORY 0x11BC0
+FACTORY_FIELD(FactoryScene, micHistory, MIC_HISTORY);
+
+/* The microphone test's step (FACTORY_STEP_MIC_METER), every frame: pushes
+ * the current level into micHistory (0 until FACTORY_MIC_SETTLE_FRAMES have
+ * passed) and shows the mean of the last 8 as meter animation 0-4. The
+ * shift addresses the history as scene + i * 4 + MIC_HISTORY, in the retail
+ * order; scene->micHistory[i] computes the address differently. */
+extern "C" void UpdateMicTestMeter(FactoryScene *scene) {
+  for (int i = FACTORY_MIC_HISTORY - 1; i > 0; i--) {
+    *(int *)((unsigned char *)scene + i * 4 + MIC_HISTORY) =
+        ((int *)((unsigned char *)scene + i * 4 + MIC_HISTORY))[-1];
   }
   int value;
-  if (*(unsigned *)(s + 0x11bec) < 180)
+  if ((unsigned)scene->micFrames < FACTORY_MIC_SETTLE_FRAMES)
     value = 0;
   else
-    value = 128 + (*(int *)(s + 0x11b48) >> 8);
-  *(int *)(s + 0x11bc0) = value;
+    value = FACTORY_MIC_BASE + (scene->micInput.level >> 8);
+  scene->micHistory[0] = value;
   int total = 0;
-  for (int i = 0; i < 8; i++)
-    total += *(int *)(s + i * 4 + 0x11bc0);
-  int mean = total / 8;
+  for (int i = 0; i < FACTORY_MIC_HISTORY; i++)
+    total += scene->micHistory[i];
+  int mean = total / FACTORY_MIC_HISTORY;
   int level;
-  if (mean > 197)
+  if (mean > FACTORY_MIC_LEVEL_4)
     level = 4;
-  else if (mean > 176)
+  else if (mean > FACTORY_MIC_LEVEL_3)
     level = 3;
-  else if (mean > 162)
+  else if (mean > FACTORY_MIC_LEVEL_2)
     level = 2;
-  else if (mean > 150)
+  else if (mean > FACTORY_MIC_LEVEL_1)
     level = 1;
   else
     level = 0;
-  ActivateButtonAndPlaySound(s, s + 0x3f88, 0, level, 0);
+  ActivateButtonAndPlaySound(scene, &scene->micMeter, 0, level, 0);
 }

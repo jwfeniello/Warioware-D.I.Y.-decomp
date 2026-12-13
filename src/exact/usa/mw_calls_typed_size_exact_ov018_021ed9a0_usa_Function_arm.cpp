@@ -41,7 +41,7 @@
 #define InitSceneScriptControls target_02039d9c
 #define HideControlAndRefresh target_02045e50
 #define SetSpriteAnimParams target_020118bc
-#define InitSceneScriptSpriteControl target_02046ca8
+#define SetUpEventProcSprite target_02046ca8
 #define RefreshArrangementBarImages target_021f3560
 #define DrawSpriteText_0203753c target_0203753c
 #define GetShownSongOption target_021f78e4
@@ -96,7 +96,7 @@ extern "C" void InitSceneScriptControls(...);
 extern "C" void HideControlAndRefresh(...);
 extern "C" void SetSpriteAnimParams(...);
 extern "C" void SetControlVisibility(...);
-extern "C" void InitSceneScriptSpriteControl(...);
+extern "C" void SetUpEventProcSprite(...);
 extern "C" void RefreshArrangementBarImages(...);
 extern "C" s32 GetShownSongTempo(...);
 extern "C" s32 _s32_div_f(...);
@@ -353,7 +353,7 @@ extern "C" void InitSongArrangementScene(ArrangementScene *scene)
         ((Gadget *)&scene->widget1BD60)->Attach(target_021fefec, RECEIVER);
         SetControlVisibility(&scene->widget1BD60, 0);
         ((u8 *)&scene->widget1BD60)[0x18] = 1;
-        InitSceneScriptSpriteControl(scene->textPanel, PALETTE_FILE, TEXTURE_FILE, 0, 0);
+        SetUpEventProcSprite(scene->textPanel, PALETTE_FILE, TEXTURE_FILE, 0, 0);
         TEXT_PANEL_WORD(0x58) = RECEIVER;
         TEXT_PANEL_WORD(0x118) = scene->listControl;
         TEXT_PANEL_WORD(0x11c) = BASE_OBJECT(0xedc);

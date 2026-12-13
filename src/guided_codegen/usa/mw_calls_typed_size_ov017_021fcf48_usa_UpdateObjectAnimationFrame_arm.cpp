@@ -2,6 +2,7 @@
 #define UpdateAnimationPlayer ov017_021fcf48_usa_UpdateObjectAnimationFrame
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimationIndex target_0200aa2c
+#define gSaveWriteRecord target_021cb850
 #define GetObjectArtFrameCount target_02031458
 #define GetObjectArtRate target_020310a4
 /* NAMES END */
@@ -9,7 +10,7 @@ typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
 
 extern "C" {
-extern u8 *target_021cb850; /* the current game: GraphicsAppState.game of 021cad24 */
+extern u8 *gSaveWriteRecord; /* the current game: GraphicsAppState.game of 021cad24 */
 extern int target_022010b8[]; /* timer units per frame for each animation speed */
 /* The frame count and the speed of animation (object, animation). */
 int GetObjectArtFrameCount(u8 *, int, int), GetObjectArtRate(u8 *, int, int);
@@ -33,7 +34,7 @@ extern "C" void UpdateAnimationPlayer(GraphicsObjectMenu *menu, GraphicsWidgetLi
   int frame = player->timer;
   if (frame < 0 && frame >= PREVIEW_START_DELAY)
     return;
-  u8 **const game = &target_021cb850;
+  u8 **const game = &gSaveWriteRecord;
   int count = GetObjectArtFrameCount(*game, menu->selectorObject, menu->animation);
   int duration = target_022010b8[GetObjectArtRate(*game, menu->selectorObject, menu->animation)];
   unsigned wrapped = (unsigned)frame % (duration * count);

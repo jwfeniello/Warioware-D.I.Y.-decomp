@@ -4,6 +4,7 @@
 #define ReadScriptBoolean target_0204c52c
 #define ResolveScriptVariableOperandU8 target_0204c6d4
 #define JumpToScriptLabel target_02034f04
+#define gTutorialScript target_021cc990
 /* NAMES END */
 #include "src/guided_codegen/usa/script_command.h"
 
@@ -48,7 +49,7 @@ extern "C" int BranchOnPointInSlot(u8 *script) {
         hit = true;
     }
     if (expected == hit) {
-      JumpToScriptLabel(target_021cc990, label, 0);
+      JumpToScriptLabel(gTutorialScript, label, 0);
       return 0;
     }
   }

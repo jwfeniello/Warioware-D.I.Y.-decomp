@@ -1,30 +1,29 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ToggleEntryFlagAndPlaySound ov027_021df97c_usa_m2c_consensus_access_sweep_sp2p4_deref_u8_s
+#define ToggleRecordDjTrack ov027_021df97c_usa_m2c_consensus_access_sweep_sp2p4_deref_u8_s
 #define PlaySoundEffect target_02005ba4
 #define ActivateButtonAndPlaySound target_02037bd4
 /* NAMES END */
-typedef unsigned int u32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/record_dj.h"
 
 void PlaySoundEffect();
 void ActivateButtonAndPlaySound();
 
-void ToggleEntryFlagAndPlaySound(void *arg0, void *arg1) {
-    u8 temp_r4;
-    void *temp_r5;
+/* Press handler of the five track buttons: mutes the button's track
+ * (trackOn[id] = 0, animation 2) or turns it on again (animation 1). */
+void ToggleRecordDjTrack(RecordDj *dj, RecordDjSprite *button) {
+    u8 track;
+    u8 *trackOn;
 
-    temp_r4 = M2C_FIELD(arg1, u8 *, 0xBC);
-    temp_r5 = arg0 + 0xD169;
-    if (*(u8 *)((u8 *)temp_r5 + temp_r4) != 0) {
-        ActivateButtonAndPlaySound(arg0, arg1, 0U, 2, 0);
-        *(u8 *)((u8 *)temp_r5 + temp_r4) = 0;
-        PlaySoundEffect(arg0 + 0xD154, 0x35);
+    track = button->id;
+    trackOn = dj->trackOn;
+    if (trackOn[track] != 0) {
+        ActivateButtonAndPlaySound(dj, button, 0U, 2, 0);
+        trackOn[track] = 0;
+        PlaySoundEffect(dj->sound, RECORD_DJ_SOUND_OFF);
         return;
     }
-    ActivateButtonAndPlaySound(arg0, arg1, 0U, 1, 0);
-    *(u8 *)((u8 *)temp_r5 + temp_r4) = 1;
-    PlaySoundEffect(arg0 + 0xD154, 0x34);
+    ActivateButtonAndPlaySound(dj, button, 0U, 1, 0);
+    trackOn[track] = 1;
+    PlaySoundEffect(dj->sound, RECORD_DJ_SOUND_ON);
 }
-

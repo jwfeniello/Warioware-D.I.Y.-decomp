@@ -1,29 +1,25 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateSceneDisplayWindow ov016_021e3fdc_usa_shared_context
-#define AnimateSceneDisplayWidget target_021e2a0c
-#define ConfigureSceneDisplayWindow target_021e4064
+#define FinishShipZoom ov016_021e3fdc_usa_shared_context
+#define SlideShipList target_021e2a0c
+#define SetShipPageWindow target_021e4064
 #define gScreens target_020c94f4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset)                                  \
-  (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/ship_screen.h"
 
-AnimateSceneDisplayWidget();
-ConfigureSceneDisplayWindow();
-extern M2C_UNK gScreens;
+void SlideShipList(ShipScreen *, ShipList *, int);
+void SetShipPageWindow(ShipScreen *, int);
 
-void UpdateSceneDisplayWindow(void *arg0) {
-  M2C_UNK *context = &gScreens;
+/* Called when the zoom reached its target: back at 1.0 the preview slides
+ * in again; at 2.0 (the description page) sub BG0 replaces BG3. Then the
+ * window is set for nextPage. */
+void FinishShipZoom(ShipScreen *ship) {
+  ScreenSettings *context = gScreens;
 
-  if (M2C_FIELD(arg0, s32 *, 0xC6E8) == 0x1000) {
-    AnimateSceneDisplayWidget(arg0, arg0 + 0x5B40, 1);
+  if (ship->zoomTarget == SHIP_ZOOM_NORMAL) {
+    SlideShipList(ship, &ship->previewList, 1);
   } else {
-    M2C_FIELD(&(*context), s32 *, 0x138) =
-        (s32)((M2C_FIELD(&(*context), s32 *, 0x138) | 1) & ~8);
+    context[SCREEN_SUB].layers = (context[SCREEN_SUB].layers | SCREEN_LAYER_BG0) & ~SCREEN_LAYER_BG3;
   }
-  ConfigureSceneDisplayWindow(arg0, M2C_FIELD(arg0, s32 *, 0xC6C4));
+  SetShipPageWindow(ship, ship->nextPage);
 }

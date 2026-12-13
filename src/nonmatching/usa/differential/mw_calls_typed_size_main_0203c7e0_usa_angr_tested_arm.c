@@ -1,5 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define PlaceKeyboardCells main_0203c7e0_usa_angr
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
 typedef unsigned int u32;
@@ -25,7 +26,7 @@ typedef struct st_203c7e0_0 {
 
 extern int SetControlVisibility();
 
-void main_0203c7e0_usa_angr(st_203c7e0_0 *a0, unsigned short a1, short a2, unsigned int a3)
+void PlaceKeyboardCells(st_203c7e0_0 *a0, unsigned short a1, short a2, unsigned int a3)
 {
     int i;
     Entry_203c7e0 *e;

@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define EnterCompanyRoom ov004_021e0e38_usa_Function
 #define SetWidgetListVisibility target_020116a4
 #define SetControlVisibility target_0200ea20
 #define SetControlPositionAndRefresh target_0200ef44
@@ -6,49 +7,57 @@
 #define DrawEditorTextFieldTiles target_020399c8
 #define MoveControlToControl target_0200ef78
 #define InitSceneFadeAnimation target_02039948
-#define CheckMenuStorageNotifications target_021e3b8c
+#define CheckCompanyNotice target_021e3b8c
 #define CallLoadCanvasTextScreen target_02043688
-#define SetBackgroundControlValue target_02043aa0
-#define ShowMenuTransitionMessage target_021e4cbc
-#define GetSceneSelectionIndex_021ea4b8 target_021ea4b8
-#define ApplySceneSettingSelection target_021e657c
-#define GetSceneSelectionIndex_021ea560 target_021ea560
-#define SetUpMenuScrollBarSegments target_021e6170
+#define OpenMessageWindow target_02043aa0
+#define ShowCompanyRoomMessage target_021e4cbc
+#define GetCompanyListTop target_021ea4b8
+#define RestoreCompanyListSelection target_021e657c
+#define GetCompanyListSelection target_021ea560
+#define gLessonStepCounts target_021ea6c4
+#define SetUpListScrollBar target_021e6170
 #define SetWidgetPositionY target_0200f610
-#define SetupMenuSlotSprite target_021e5a4c
+#define SetTechniqueGroupColors target_021e5a4c
 #define ShowControlWithParams target_02012198
+#define gCompanyLesson target_021a2b71
+#define gTechniquePageCounts target_021ea6dc
 #define gNoCallback target_020bfc00
 #define SetSceneWidgetListVisibility target_021e0d4c
-#define SetMenuZoomTransition target_021ea290
-#define SetMenuMessageTextExpanded target_02043ae4
+#define StartLobbyZoom target_021ea290
+#define SetMessageWindowText target_02043ae4
 #define GetMessageString target_0200c3cc
 #define HideMenuSlotControls target_021e612c
-#define SetUpMenuTransitionPanels target_021e27e0
-#define SelectMenuEntryButton target_021e5084
+#define SetUpClassRoomKinds target_021e27e0
+#define SetUpLessonRoom target_021e5084
 #define SetControlOffsetY target_0200f53c
 #define SetWidgetPositionX target_0200f5e0
 #define SetControlOffsetX target_0200f520
 #define SetControlOffsetYAndRefresh target_0200f67c
 #define StartWidgetMotionAtPosition target_021e4c34
-#define DrawMenuTransitionPanelLabel target_021e54b8
-#define DrawMenuRecordListRows target_021e5214
+#define DrawJobListRows target_021e4764
+#define ShowLessonDetails target_021e54b8
+#define DrawStepRows target_021e5214
 #define GetMenuSlotNotificationState target_021e37e4
-#define UpdateMenuEntryButtons target_021e57ac
-#define ShowMenuPageLabel target_021e5928
-#define SetUpMenuListLabel target_021e5c2c
-#define SetUpMenuSlotLabel target_021e605c
-#define SetMenuRecordButtonState target_021e4eb4
-#define DrawMenuRecordPage target_021e5d04
-#define SetupMenuSpriteTilemap target_021e5fcc
+#define UpdateTechniqueButtons target_021e57ac
+#define ShowTechniqueDetails target_021e5928
+#define ShowTechniqueProblem target_021e5c2c
+#define SetUpTechniqueExample target_021e605c
+#define ShowNumberSprites target_021e4eb4
+#define DrawHintPage target_021e5d04
+#define ShowExplanationPicture target_021e5fcc
 #define SetSpriteAnimParams target_020118bc
+#define gCompanyDoor target_021a2b5c
 #define gMessageBank target_021a2760
+#define gCompanyLessonKind target_021a2b73
+#define gCompanyEntry target_021a2b76
+#define gCompanyCallbacks target_021eb480
 /* NAMES END */
 typedef unsigned char u8;
 typedef short s16;
 
 extern "C" void SetSceneWidgetListVisibility(void *, int);
-extern "C" void SetMenuZoomTransition(void *, int, int);
-extern "C" void CheckMenuStorageNotifications(void *, int);
+extern "C" void StartLobbyZoom(void *, int, int);
+extern "C" void CheckCompanyNotice(void *, int);
 extern "C" void DrawEditorTextFieldTiles(void *, int);
 extern "C" void SetWidgetListVisibility(void *, int);
 extern "C" void SetControlVisibility(void *, int);
@@ -56,57 +65,57 @@ extern "C" void ActivateButtonAndPlaySound(void *, void *, int, int, int);
 extern "C" void MoveControlToControl(void *, void *);
 extern "C" void InitSceneFadeAnimation(void *);
 extern "C" void CallLoadCanvasTextScreen(void *);
-extern "C" void SetBackgroundControlValue(void *, int);
-extern "C" void SetMenuMessageTextExpanded(void *, int);
+extern "C" void OpenMessageWindow(void *, int);
+extern "C" void SetMessageWindowText(void *, int);
 extern "C" int GetMessageString(void *, int);
-extern "C" void ShowMenuTransitionMessage(void *, int);
+extern "C" void ShowCompanyRoomMessage(void *, int);
 extern "C" void HideMenuSlotControls(void *, int);
-extern "C" void SetUpMenuTransitionPanels(void *, int);
-extern "C" void ApplySceneSettingSelection(void *, int);
+extern "C" void SetUpClassRoomKinds(void *, int);
+extern "C" void RestoreCompanyListSelection(void *, int);
 extern "C" void SetControlPositionAndRefresh(void *, int, int);
-extern "C" void SelectMenuEntryButton(void *, int);
-extern "C" void SetUpMenuScrollBarSegments(void *);
+extern "C" void SetUpLessonRoom(void *, int);
+extern "C" void SetUpListScrollBar(void *);
 extern "C" void SetWidgetPositionY(void *, int);
 extern "C" void SetControlOffsetY(void *, int);
 extern "C" void SetWidgetPositionX(void *, int);
 extern "C" void SetControlOffsetX(void *, int);
 extern "C" void SetControlOffsetYAndRefresh(void *, int);
-extern "C" int GetSceneSelectionIndex_021ea560(void *, int);
-extern "C" int GetSceneSelectionIndex_021ea4b8(void *, int);
+extern "C" int GetCompanyListSelection(void *, int);
+extern "C" int GetCompanyListTop(void *, int);
 extern "C" void StartWidgetMotionAtPosition(void *, void *);
-extern "C" void target_021e4764(void *, int);
-extern "C" void DrawMenuTransitionPanelLabel(void *, int);
-extern "C" void DrawMenuRecordListRows(void *, int);
+extern "C" void DrawJobListRows(void *, int);
+extern "C" void ShowLessonDetails(void *, int);
+extern "C" void DrawStepRows(void *, int);
 extern "C" void GetMenuSlotNotificationState(void *);
-extern "C" void SetupMenuSlotSprite(void *, int, int);
-extern "C" void UpdateMenuEntryButtons(void *);
-extern "C" void ShowMenuPageLabel(void *, int, int);
-extern "C" void SetUpMenuListLabel(void *, int);
-extern "C" void SetUpMenuSlotLabel(void *, int);
-extern "C" void SetMenuRecordButtonState(void *, void *, int, int, int, int, int, int,
+extern "C" void SetTechniqueGroupColors(void *, int, int);
+extern "C" void UpdateTechniqueButtons(void *);
+extern "C" void ShowTechniqueDetails(void *, int, int);
+extern "C" void ShowTechniqueProblem(void *, int);
+extern "C" void SetUpTechniqueExample(void *, int);
+extern "C" void ShowNumberSprites(void *, void *, int, int, int, int, int, int,
                                 int);
-extern "C" void DrawMenuRecordPage(void *, int, int);
-extern "C" void SetupMenuSpriteTilemap(void *, int, int);
+extern "C" void DrawHintPage(void *, int, int);
+extern "C" void ShowExplanationPicture(void *, int, int);
 extern "C" void SetSpriteAnimParams(void *, int, int, int);
 extern "C" void ShowControlWithParams(void *, int, int, int, int);
 
 extern "C" u8 target_021a5847[];
-extern "C" u8 target_021a2b5c[];
+extern "C" u8 gCompanyDoor[];
 extern "C" u8 gMessageBank[];
-extern "C" u8 target_021a2b73[];
-extern "C" u8 target_021a2b71[];
+extern "C" u8 gCompanyLessonKind[];
+extern "C" u8 gCompanyLesson[];
 extern "C" u8 target_021a2b72[];
-extern "C" s16 target_021a2b76;
+extern "C" s16 gCompanyEntry;
 extern "C" int target_021cb878;
-extern "C" u8 target_021eb480[];
-extern "C" u8 target_021ea6c4[];
-extern "C" u8 target_021ea6dc[];
+extern "C" u8 gCompanyCallbacks[];
+extern "C" u8 gLessonStepCounts[];
+extern "C" u8 gTechniquePageCounts[];
 extern "C" u8 gNoCallback[];
 
 #define W(o) (*(int *)(self + (o)))
 #define H(o) (*(s16 *)(self + (o)))
 #define B(o) (self[(o)])
-#define T(o) (*(int *)(target_021eb480 + (o)))
+#define T(o) (*(int *)(gCompanyCallbacks + (o)))
 #define P38 (self ? self + 0x38 : (u8 *)0)
 #define LINK(at, f, lo)                                                           \
   do {                                                                         \
@@ -114,7 +123,7 @@ extern "C" u8 gNoCallback[];
     W(f) = T(lo);                                                       \
     W((f) + 4) = T((lo) + 4) - 0x70;                                          \
   } while (0)
-#define MSG(id) SetMenuMessageTextExpanded(self + 0x23e8, GetMessageString(gMessageBank, (id)))
+#define MSG(id) SetMessageWindowText(self + 0x23e8, GetMessageString(gMessageBank, (id)))
 #define SETBIT0(o, c)                                                          \
   do {                                                                         \
     if (c)                                                                     \
@@ -123,20 +132,20 @@ extern "C" u8 gNoCallback[];
       B(o) = B(o) & ~1;                                                        \
   } while (0)
 #define LOW5(o, v) (B(o) = (B(o) & ~0x1f) | (v))
-#define G76 ((int)target_021a2b76)
+#define G76 ((int)gCompanyEntry)
 
-extern "C" void ov004_021e0e38_usa_Function(u8 *self, int mode) {
+extern "C" void EnterCompanyRoom(u8 *self, int mode) {
   int i;
   int k;
   int n;
   SetSceneWidgetListVisibility(self, 0);
-  SetMenuZoomTransition(self, 0, 0);
+  StartLobbyZoom(self, 0, 0);
   B(0x3a18) = 0;
   B(0x3a19) = 0;
   B(0x2b42) = 0;
   switch (mode) {
   case 0:
-    CheckMenuStorageNotifications(self, mode);
+    CheckCompanyNotice(self, mode);
     DrawEditorTextFieldTiles(self + 0x156c0, 0);
     W(0x1110c) = 0x1000;
     W(0x11110) = 0x1000;
@@ -154,7 +163,7 @@ extern "C" void ov004_021e0e38_usa_Function(u8 *self, int mode) {
       SetControlVisibility(self + 0x10ec8, 0);
       SetControlVisibility(self + 0x10908, 0);
     }
-    switch (target_021a2b5c[0]) {
+    switch (gCompanyDoor[0]) {
     case 0:
       ActivateButtonAndPlaySound(self, self + 0x10d58, 0, 0, 0);
       MoveControlToControl(self + 0x10d58, self + 0x10628);
@@ -170,7 +179,7 @@ extern "C" void ov004_021e0e38_usa_Function(u8 *self, int mode) {
     }
     InitSceneFadeAnimation(self + 0x101d8);
     CallLoadCanvasTextScreen(self + 0x23e8);
-    SetBackgroundControlValue(self + 0x23e8, 0x18);
+    OpenMessageWindow(self + 0x23e8, 0x18);
     switch (W(0x2b50)) {
     case 1:
       MSG(0x8016b);
@@ -182,21 +191,21 @@ extern "C" void ov004_021e0e38_usa_Function(u8 *self, int mode) {
       MSG(0x80169);
       break;
     default:
-      ShowMenuTransitionMessage(self, mode);
+      ShowCompanyRoomMessage(self, mode);
       break;
     }
     if (B(0x2b48) == 0)
       HideMenuSlotControls(self, 2);
     break;
   case 2:
-    CheckMenuStorageNotifications(self, mode);
+    CheckCompanyNotice(self, mode);
     DrawEditorTextFieldTiles(self + 0x156c0, 1);
     SetWidgetListVisibility(self + 0xfa40, 1);
     SetControlVisibility(self + 0x15830, 0);
     InitSceneFadeAnimation(self + 0x156c0);
-    SetUpMenuTransitionPanels(self, target_021a2b73[0]);
+    SetUpClassRoomKinds(self, gCompanyLessonKind[0]);
     CallLoadCanvasTextScreen(self + 0x23e8);
-    SetBackgroundControlValue(self + 0x23e8, 0x18);
+    OpenMessageWindow(self + 0x23e8, 0x18);
     switch (W(0x2b50)) {
     case 4:
       MSG(0x8016e);
@@ -211,23 +220,23 @@ extern "C" void ov004_021e0e38_usa_Function(u8 *self, int mode) {
       MSG(0x8016d);
       break;
     default:
-      ShowMenuTransitionMessage(self, mode);
+      ShowCompanyRoomMessage(self, mode);
       break;
     }
     break;
   case 3:
     DrawEditorTextFieldTiles(self + 0x156c0, 1);
     if (B(0x2b4a) == 0)
-      ApplySceneSettingSelection(self, 3);
+      RestoreCompanyListSelection(self, 3);
     B(0x2b4a) = 0;
-    k = target_021a2b71[0];
+    k = gCompanyLesson[0];
     B(0x2b70) = 1;
     SetWidgetListVisibility(self + 0xfb18, 1);
     MoveControlToControl(self + 0x17c20, self + 0x16f30 + (k + 10) * 0x170);
     LINK(0x23bdc, 0x23bdc + 4, 0x370);
     SetControlPositionAndRefresh(self + 0x23b84, 0x104, 0x1c);
     InitSceneFadeAnimation(self + 0x17210);
-    SelectMenuEntryButton(self, k);
+    SetUpLessonRoom(self, k);
     break;
   case 1:
     B(0x2b3e) = 0x10;
@@ -238,14 +247,14 @@ extern "C" void ov004_021e0e38_usa_Function(u8 *self, int mode) {
     W(0x2b54) = 3;
     H(0x2b6c) = 1;
     H(0x2b6e) = 0;
-    CheckMenuStorageNotifications(self, mode);
-    ApplySceneSettingSelection(self, 1);
+    CheckCompanyNotice(self, mode);
+    RestoreCompanyListSelection(self, 1);
     B(0x2b70) = 1;
     SetWidgetListVisibility(self + 0xf7b8, 1);
     SetWidgetListVisibility(self + 0xf968, 1);
     SetWidgetListVisibility(self + 0xf890, 1);
     SetControlVisibility(self + 0x11780, 0);
-    SetUpMenuScrollBarSegments(self);
+    SetUpListScrollBar(self);
     SetWidgetPositionY(self + 0x11bd0, 0x30);
     SetControlOffsetY(self + 0x118f0, 0x30);
     LINK(0x19658, 0x19658 + 0x44, 0x310);
@@ -263,8 +272,8 @@ extern "C" void ov004_021e0e38_usa_Function(u8 *self, int mode) {
     LINK(0x23bdc, 0x23bdc + 4, 0x478);
     SetControlPositionAndRefresh(self + 0x23b84, 0x104, 0x1c);
     LINK(0x19938, 0x19994, 0x480);
-    n = GetSceneSelectionIndex_021ea560(self, mode);
-    n -= GetSceneSelectionIndex_021ea4b8(self, mode);
+    n = GetCompanyListSelection(self, mode);
+    n -= GetCompanyListTop(self, mode);
     SetControlPositionAndRefresh(self + 0x198e0, 0x78, (s16)(n * 32 + 0x30));
     LINK(0x187f8, 0x187f8 + 4, 0x230);
     LINK(0x18688, 0x18688 + 0x44, 0x490);
@@ -273,22 +282,22 @@ extern "C" void ov004_021e0e38_usa_Function(u8 *self, int mode) {
     StartWidgetMotionAtPosition(self, self + 0x114a0);
     for (i = 1; i <= 12; i++)
       ActivateButtonAndPlaySound(self, self + 0x18630 + i * 0x170, B(0x2b72), 0, 0);
-    target_021e4764(self, GetSceneSelectionIndex_021ea4b8(self, mode));
-    n = GetSceneSelectionIndex_021ea560(self, mode);
+    DrawJobListRows(self, GetCompanyListTop(self, mode));
+    n = GetCompanyListSelection(self, mode);
     SETBIT0(0x11bfc, *(int *)(self + n * 4 + 0x2b74) == 1);
     CallLoadCanvasTextScreen(self + 0x23e8);
-    SetBackgroundControlValue(self + 0x23e8, 0x18);
+    OpenMessageWindow(self + 0x23e8, 0x18);
     if (W(0x2b50) == 9)
       MSG(0x80020);
     else
-      ShowMenuTransitionMessage(self, mode);
+      ShowCompanyRoomMessage(self, mode);
     break;
   case 4: {
     u8 tbl[3];
-    tbl[0] = target_021ea6c4[0];
-    tbl[1] = target_021ea6c4[1];
-    tbl[2] = target_021ea6c4[2];
-    k = target_021a2b71[0];
+    tbl[0] = gLessonStepCounts[0];
+    tbl[1] = gLessonStepCounts[1];
+    tbl[2] = gLessonStepCounts[2];
+    k = gCompanyLesson[0];
     DrawEditorTextFieldTiles(self + 0x156c0, 1);
     n = tbl[k];
     B(0x2b3e) = n;
@@ -299,11 +308,11 @@ extern "C" void ov004_021e0e38_usa_Function(u8 *self, int mode) {
     W(0x2b54) = 3;
     H(0x2b6c) = 1;
     H(0x2b6e) = 0;
-    ApplySceneSettingSelection(self, 4);
+    RestoreCompanyListSelection(self, 4);
     B(0x2b70) = 0;
     SetWidgetListVisibility(self + 0xfcc8, 1);
     SetWidgetListVisibility(self + 0xfda0, 1);
-    SetUpMenuScrollBarSegments(self);
+    SetUpListScrollBar(self);
     LINK(0x19658, 0x19658 + 0x44, 0x18);
     LOW5(0x19622, 0xf);
     LOW5(0x19623, 0xa);
@@ -317,8 +326,8 @@ extern "C" void ov004_021e0e38_usa_Function(u8 *self, int mode) {
     W(0x23b74) = T(0xec) - 0x70;
     SetControlPositionAndRefresh(self + 0x23abc, 0, -4);
     LINK(0x19938, 0x19994, 0x268);
-    n = GetSceneSelectionIndex_021ea560(self, mode);
-    n -= GetSceneSelectionIndex_021ea4b8(self, mode);
+    n = GetCompanyListSelection(self, mode);
+    n -= GetCompanyListTop(self, mode);
     SetControlPositionAndRefresh(self + 0x198e0, 0x78, (s16)(n * 32 + 0x30));
     LINK(0x187f8, 0x187f8 + 4, 0x120);
     LINK(0x18688, 0x18688 + 0x44, 0x500);
@@ -330,32 +339,32 @@ extern "C" void ov004_021e0e38_usa_Function(u8 *self, int mode) {
     for (i = 1; i <= 12; i++)
       ActivateButtonAndPlaySound(self, self + 0x18630 + i * 0x170, B(0x2b72), 0, 0);
     ActivateButtonAndPlaySound(self, self + 0x1a180, 0, k, 0);
-    DrawMenuTransitionPanelLabel(self, k);
-    DrawMenuRecordListRows(self, GetSceneSelectionIndex_021ea4b8(self, mode));
+    ShowLessonDetails(self, k);
+    DrawStepRows(self, GetCompanyListTop(self, mode));
     break;
   }
   case 5:
     GetMenuSlotNotificationState(self);
-    CheckMenuStorageNotifications(self, mode);
+    CheckCompanyNotice(self, mode);
     DrawEditorTextFieldTiles(self + 0x21480, 2);
     SetWidgetListVisibility(self + 0xfe78, 1);
     SetControlVisibility(self + 0x218d0, 0);
     SetWidgetPositionY(self + 0x21d20, 0x30);
     LINK(0x23ca4, 0x23ca4 + 4, 0x280);
     InitSceneFadeAnimation(self + 0x21480);
-    SetupMenuSlotSprite(self, 5, G76);
+    SetTechniqueGroupColors(self, 5, G76);
     B(0x2b42) = 1;
     MoveControlToControl(self + 0x1e230, self + 0x1b430 + G76 * 0x170);
-    UpdateMenuEntryButtons(self);
+    UpdateTechniqueButtons(self);
     SETBIT0(0x21d4c, *(int *)(self + G76 * 4 + 0x2bb4) == 3);
     CallLoadCanvasTextScreen(self + 0x23e8);
-    SetBackgroundControlValue(self + 0x23e8, 0x18);
+    OpenMessageWindow(self + 0x23e8, 0x18);
     if (W(0x2b50) == 10)
       MSG(0x800e4);
     else if (W(0x2b50) == 11)
       MSG(0x800e3);
     else
-      ShowMenuTransitionMessage(self, mode);
+      ShowCompanyRoomMessage(self, mode);
     break;
   case 6:
     target_021cb878 = G76;
@@ -375,13 +384,13 @@ extern "C" void ov004_021e0e38_usa_Function(u8 *self, int mode) {
     SetControlPositionAndRefresh(self + 0x23d14, -0x100, 0);
     LINK(0x23e34, 0x23e34 + 4, 0x8);
     SetControlPositionAndRefresh(self + 0x23ddc, 0x100, 0);
-    ShowMenuPageLabel(self, 6, G76);
-    SetUpMenuListLabel(self, G76);
-    SetupMenuSlotSprite(self, 6, G76);
+    ShowTechniqueDetails(self, 6, G76);
+    ShowTechniqueProblem(self, G76);
+    SetTechniqueGroupColors(self, 6, G76);
     break;
   case 7:
     SetWidgetListVisibility(self + 0x10028, 1);
-    SetUpMenuSlotLabel(self, G76);
+    SetUpTechniqueExample(self, G76);
     break;
   case 8:
     W(0x2b44) = *(int *)(self + *(int *)(*(u8 **)self - 0xc) + 0x20);
@@ -404,11 +413,11 @@ extern "C" void ov004_021e0e38_usa_Function(u8 *self, int mode) {
     b1 = T(0x2bc) - 0x70;
     W(0x23d00) = b0;
     W(0x23d04) = b1;
-    SetMenuRecordButtonState(self, self + 0x232b0, target_021ea6dc[G76], 0, 1, b0, b1,
+    ShowNumberSprites(self, self + 0x232b0, gTechniquePageCounts[G76], 0, 1, b0, b1,
                     a0, a1);
-    DrawMenuRecordPage(self, G76, B(0x2b71));
-    SetupMenuSpriteTilemap(self, G76, B(0x2b71));
-    if (B(0x2b71) >= target_021ea6dc[G76] - 1) {
+    DrawHintPage(self, G76, B(0x2b71));
+    ShowExplanationPicture(self, G76, B(0x2b71));
+    if (B(0x2b71) >= gTechniquePageCounts[G76] - 1) {
       SETBIT0(0x2389c, 1);
       SETBIT0(0x2372c, 0);
     } else {

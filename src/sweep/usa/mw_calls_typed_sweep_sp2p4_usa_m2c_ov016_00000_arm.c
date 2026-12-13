@@ -1,50 +1,52 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetSceneRecordIconByMode ov016_021e07a8_usa_m2c_sweep_sp2p4_byte
-#define InitSelectedSceneRecordWidget ov016_021e0984_usa_m2c_sweep_sp2p4_byte
+#define StartOwnSavingWindow ov016_021e07a8_usa_m2c_sweep_sp2p4_byte
+#define FinishJobAndStartSavingWindow ov016_021e0984_usa_m2c_sweep_sp2p4_byte
 #define GetScenePromptConfig target_0203a2dc
 #define SetWidgetByteA6DIfPrimary target_0202a4c8
 #define gSaveManager target_021a2d24
 #define gSaveManagerHigh target_021cad24
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/ship_screen.h"
 
- SetWidgetByteA6DIfPrimary();
- GetScenePromptConfig();
-extern M2C_UNK gSaveManager;
-extern M2C_UNK gSaveManagerHigh;
-extern s32 target_021a2c90;
+void SetWidgetByteA6DIfPrimary(void *, int, int, int);
+/* Starts the saving window's animation; the second argument picks the
+ * variant (SHIP_SAVING_*). */
+void GetScenePromptConfig(MenuPromptSprite *, int);
+extern unsigned char gSaveManager[];
+extern unsigned char gSaveManagerHigh[];
+extern int gShipKind;
 
-void SetSceneRecordIconByMode(void *arg0) {
-    switch (target_021a2c90) {
-    case 0:
-        GetScenePromptConfig(((void *)arg0) + 0xC144, 5);
+/* For the player's own creation: starts the saving window with the
+ * variant of the kind shipped. */
+void StartOwnSavingWindow(ShipScreen *ship) {
+    switch (gShipKind) {
+    case SHIP_KIND_GAME:
+        GetScenePromptConfig(&ship->savingWindow, SHIP_SAVING_OWN);
         return;
-    case 1:
-        GetScenePromptConfig(((void *)arg0) + 0xC144, 0xC);
+    case SHIP_KIND_RECORD:
+        GetScenePromptConfig(&ship->savingWindow, SHIP_SAVING_OWN + SHIP_SAVING_KIND_STEP);
         return;
-    case 2:
-        GetScenePromptConfig(((void *)arg0) + 0xC144, 0x13);
+    case SHIP_KIND_COMIC:
+        GetScenePromptConfig(&ship->savingWindow, SHIP_SAVING_OWN + 2 * SHIP_SAVING_KIND_STEP);
         return;
     }
 }
 
-void InitSelectedSceneRecordWidget(void *arg0) {
-    SetWidgetByteA6DIfPrimary(&gSaveManager, 0, M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB48), 3);
-    switch (target_021a2c90) {
-    case 0:
-        GetScenePromptConfig(((void *)arg0) + 0xC144, 7);
+/* For a job: SetWidgetByteA6DIfPrimary(save, 0, SaveManager.selection[0],
+ * 3), probably marking the job (its kind 0 entry) as done, then starts the
+ * saving window with the job variant. */
+void FinishJobAndStartSavingWindow(ShipScreen *ship) {
+    SetWidgetByteA6DIfPrimary(gSaveManager, 0, *(int *)(gSaveManagerHigh + 0xB48), 3);
+    switch (gShipKind) {
+    case SHIP_KIND_GAME:
+        GetScenePromptConfig(&ship->savingWindow, SHIP_SAVING_JOB);
         return;
-    case 1:
-        GetScenePromptConfig(((void *)arg0) + 0xC144, 0xE);
+    case SHIP_KIND_RECORD:
+        GetScenePromptConfig(&ship->savingWindow, SHIP_SAVING_JOB + SHIP_SAVING_KIND_STEP);
         return;
-    case 2:
-        GetScenePromptConfig(((void *)arg0) + 0xC144, 0x15);
+    case SHIP_KIND_COMIC:
+        GetScenePromptConfig(&ship->savingWindow, SHIP_SAVING_JOB + 2 * SHIP_SAVING_KIND_STEP);
         return;
     }
 }
-

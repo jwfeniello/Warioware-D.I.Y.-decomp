@@ -2,7 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HandleControlTouchDrag main_020403e4_usa_m2c
 #define RefreshShopButtons main_020402d4_usa_m2c
-#define HandleTouchDragCallback target_02040520
+#define MoveShelfSprite9534ToTouch target_02040520
 #define ClampInt_0203e654 target_0203e654
 #define SeekControlAnimationToEnd target_0200e360
 #define _s32_div_f target_020b3f68
@@ -15,7 +15,7 @@ typedef unsigned char u8;
 
  SeekControlAnimationToEnd();
  ClampInt_0203e654();
-s32 HandleTouchDragCallback();
+s32 MoveShelfSprite9534ToTouch();
 s32 _s32_div_f();
 
 s32 HandleControlTouchDrag(void *arg0, s16 arg1, s16 arg2) {
@@ -36,7 +36,7 @@ s32 HandleControlTouchDrag(void *arg0, s16 arg1, s16 arg2) {
     sp0 = temp_r0;
     temp_ip = sp4 - 0xA;
     if (temp_ip < 0) {
-        if (HandleTouchDragCallback(arg0) != 0) {
+        if (MoveShelfSprite9534ToTouch(arg0) != 0) {
             var_r0_4 = M2C_FIELD(arg0, s32 *, 0x9998) * 0x12;
         } else {
             var_r0_4 = -1;
@@ -44,7 +44,7 @@ s32 HandleControlTouchDrag(void *arg0, s16 arg1, s16 arg2) {
         return var_r0_4;
     }
     if (temp_ip > 5) {
-        if (HandleTouchDragCallback(arg0) != 0) {
+        if (MoveShelfSprite9534ToTouch(arg0) != 0) {
             var_r0_3 = M2C_FIELD(arg0, s32 *, 0x9998) * 0x12;
         } else {
             var_r0_3 = -1;
@@ -53,7 +53,7 @@ s32 HandleControlTouchDrag(void *arg0, s16 arg1, s16 arg2) {
     }
     temp_r3_2 = temp_r0 - 0xA;
     if (temp_r3_2 < 0) {
-        if (HandleTouchDragCallback(arg0) != 0) {
+        if (MoveShelfSprite9534ToTouch(arg0) != 0) {
             var_r0_2 = M2C_FIELD(arg0, s32 *, 0x9998) * 0x12;
         } else {
             var_r0_2 = -1;
@@ -61,7 +61,7 @@ s32 HandleControlTouchDrag(void *arg0, s16 arg1, s16 arg2) {
         return var_r0_2;
     }
     if (temp_r3_2 > 2) {
-        if (HandleTouchDragCallback(arg0) != 0) {
+        if (MoveShelfSprite9534ToTouch(arg0) != 0) {
             var_r0 = M2C_FIELD(arg0, s32 *, 0x9998) * 0x12;
         } else {
             var_r0 = -1;

@@ -8,15 +8,15 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_maker.h"
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK gNoCallback;
+extern SceneCallback gNoCallback;
 void SetAnimationCallback();
 
-void StartSceneExitAnimation_021e0050(void *arg0) {
-    SetAnimationCallback(arg0 + 0x9734, 0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
-    M2C_FIELD(arg0, s8 *, 0x24C5) = 1;
+/* Clears the item icon's animation callback and sets the base's
+ * unknown24C5 (SetSceneAnimCallbackPos_021e0084 sets a callback and
+ * clears it). */
+void StartSceneExitAnimation_021e0050(MicrogameMaker *scene) {
+    SetAnimationCallback(&scene->icon, 0, gNoCallback);
+    scene->base.unknown24C5 = 1;
 }
-

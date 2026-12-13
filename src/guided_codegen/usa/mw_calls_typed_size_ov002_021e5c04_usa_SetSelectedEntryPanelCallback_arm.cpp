@@ -1,59 +1,48 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetSelectedEntryPanelCallback ov002_021e5c04_usa_SetSelectedEntryPanelCallback
 #define gNoCallback target_020bfc00
+#define SlideCaseOut target_02042710
+#define ShowStatPanel target_021eae70
 #define SetControlVisibility target_0200ea20
-#define StartWidgetFadeInAnimation target_02042710
-#define RefreshMenuStatPanel target_021eae70
-#define gSaveManager target_021a2d24
-#define gSaveManagerHigh target_021cad24
-#define IsValidArchiveHeader target_0202da58
-#define GetItemStatus target_0202a48c
-#define CanUseSelectedMenuEntry target_021ec65c
-#define ActivateButtonAndPlaySound target_02037bd4
-#define StartCursorTransition target_021e63c8
-#define SetItemStatus target_0202a478
-#define SaveData target_020401b0
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
+#include "wwdiy/shop.h"
 
 extern "C" {
-extern u8 gSaveManager[], gSaveManagerHigh[];
-extern int target_021a2c04, target_021a2be0, target_021a2b94, target_021a2c7c,
-    target_021a2cc4;
-extern MemberCallbackRecord target_021ef7c0[];
-int IsValidArchiveHeader(u8 *), GetItemStatus(u8 *, int, int),
-    CanUseSelectedMenuEntry(u8 *);
-void ActivateButtonAndPlaySound(u8 *, int, int, int, int),
-    StartCursorTransition(u8 *, MemberCallbackRecord, int),
-    SetItemStatus(u8 *, int, int, int), SaveData(u8 *);
-}
-extern "C" {
+extern MemberCallbackRecord gShopSteps[];
 extern MemberCallbackRecord gNoCallback;
-void SetControlVisibility(u8 *, int), StartWidgetFadeInAnimation(u8 *),
-    RefreshMenuStatPanel(u8 *, int);
+void SetControlVisibility(ShopCase *, int), SlideCaseOut(ShopCase *),
+    ShowStatPanel(ShopScene *, int);
 }
 
-extern "C" void SetSelectedEntryPanelCallback(u8 *scene,
-                                                                 int selected) {
-  *(MemberCallbackRecord *)(scene + 0xff18) = gNoCallback;
-  *(MemberCallbackRecord *)(scene + 0xff70) = gNoCallback;
-  SetControlVisibility(scene + 0x12854, 1);
-  StartWidgetFadeInAnimation(scene + 0x12854);
+/* Starts the item panel's SlideCaseOut (called by
+ * func_ov002_021e381c, 0x021e832c, ConfigureRecordMenuActions and
+ * ActivateSelectedMenuEntry): clears the panel list's step and done, shows the item panel and starts
+ * the animation, whose callback is InitControlAndSetCallback6574
+ * (SHOP_STEP_START_STAT_DELAY: the stat rows follow after a delay) when
+ * `withStats` is set, else UpdateAndResetGlobal_021e54ac. Hides the stat
+ * list for now (ShowStatPanel(scene, 0)), sets SHOP_FLAG_20 and
+ * clears SHOP_FLAG_BADGE_SHOWN. */
+extern "C" void SetSelectedEntryPanelCallback(ShopScene *scene, int withStats) {
+  *(MemberCallbackRecord *)&scene->panelList.step = gNoCallback;
+  *(MemberCallbackRecord *)&scene->panelList.done = gNoCallback;
+  SetControlVisibility(&scene->itemPanel, 1);
+  SlideCaseOut(&scene->itemPanel);
   MemberCallbackRecord first;
   MemberCallbackRecord second;
   MemberCallbackRecord callback;
-  if (selected) {
-    first = target_021ef7c0[29];
-    first.encodedThisAdjustment -= 112;
+  if (withStats) {
+    first = gShopSteps[SHOP_STEP_START_STAT_DELAY];
+    first.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
     callback = first;
   } else {
-    second = target_021ef7c0[67];
-    second.encodedThisAdjustment -= 112;
+    second = gShopSteps[SHOP_STEP_RESET_GLOBAL_54AC];
+    second.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
     callback = second;
   }
-  *(MemberCallbackRecord *)(scene + 0x12b08) = callback;
-  RefreshMenuStatPanel(scene, 0);
-  scene[0x2dc52] |= 32;
-  scene[0x2dc52] &= ~64;
+  *(MemberCallbackRecord *)&scene->itemPanel.callback = callback;
+  ShowStatPanel(scene, 0);
+  scene->flags |= SHOP_FLAG_20;
+  scene->flags &= ~SHOP_FLAG_BADGE_SHOWN;
 }

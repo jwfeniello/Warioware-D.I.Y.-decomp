@@ -1,30 +1,26 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RefreshEditedTextLabels ov006_021e03f4_usa_m2c_sweep_sp2p4_frame_14_s
-#define WriteEditedText_0203b3d0 target_0203b3d0
-#define DrawThreeSpriteLabels target_021e1110
+#define PreviewBrandLabels ov006_021e03f4_usa_m2c_sweep_sp2p4_frame_14_s
+#define GetKeyboardText target_0203b3d0
+#define DrawBrandLabels target_021e1110
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/factory_settings.h"
 
-M2C_UNK WriteEditedText_0203b3d0();
-M2C_UNK DrawThreeSpriteLabels();
+int GetKeyboardText();
+int DrawBrandLabels();
 
-void RefreshEditedTextLabels(void *arg0) {
+/* The keyboard's onChange (FACTORY_STEP_PREVIEW_BRAND): on the brand
+ * screen, copies the text being typed (with allowBlank set for the copy)
+ * and redraws the three brand labels with it. */
+void PreviewBrandLabels(FactoryScene *scene) {
     struct {
-        M2C_UNK sp0;
-        u8 pad_4[16];
+        char text[20];
     } frame;
 
-    if (M2C_FIELD(arg0, s32 *, 0x11BE4) == 1) {
-        M2C_FIELD(arg0, s8 *, 0x10B3A) = 1;
-        WriteEditedText_0203b3d0(arg0 + 0x5514, &frame.sp0);
-        M2C_FIELD(arg0, s8 *, 0x10B3A) = 0;
-        DrawThreeSpriteLabels(arg0, &frame.sp0);
+    if (scene->menuItem == FACTORY_ITEM_BRAND) {
+        scene->keyboard.allowBlank = 1;
+        GetKeyboardText(&scene->keyboard, frame.text);
+        scene->keyboard.allowBlank = 0;
+        DrawBrandLabels(scene, frame.text);
     }
 }
-

@@ -1,67 +1,79 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShowMenuTransitionMessage ov004_021e4cbc_usa_recovered_types
+#define ShowCompanyRoomMessage ov004_021e4cbc_usa_recovered_types
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
-#define SetMenuMessageTextExpanded target_02043ae4
+#define SetMessageWindowText target_02043ae4
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/company.h"
 
 extern s32 gMessageBank;
-extern u8 target_021a2b5c;
-extern u8 target_021a2b73;
-s8 * GetMessageString(M2C_UNK *, s32);
-void SetMenuMessageTextExpanded(void *, s32);
+extern u8 gCompanyDoor;
+extern u8 gCompanyLessonKind;
+s8 * GetMessageString(void *, s32);
+void SetMessageWindowText(void *, s32);
 
-void ShowMenuTransitionMessage(void *arg0, u32 arg1) {
-    s32 var_r1;
-    s32 var_r2;
+#define SHOW(scene, index) \
+    SetMessageWindowText((scene)->base.messageWindow, (s32) GetMessageString(&gMessageBank, COMPANY_MESSAGE(index)))
 
-    switch (arg1) {
-    case 0:
-        switch (target_021a2b5c) {
-        case 0:
-            SetMenuMessageTextExpanded(arg0 + 0x23E8, (s32) GetMessageString(&gMessageBank, 0x8016C));
+/* Shows the opening message of `room` in the message window: in the lobby
+ * the selected door's (0x16C, 0x167, 0x168); in the job room message 0
+ * ("Which job you wanna take?"); in the class room the selected kind's
+ * (0x190, 0x192, 0x191); in the dojo "There are new techniques" (0xE6)
+ * when a technique's state is 1, else "Select the technique" (0xE5). */
+void ShowCompanyRoomMessage(CompanyScene *scene, u32 room) {
+    s32 found;
+    s32 i;
+
+    switch (room) {
+    case COMPANY_ROOM_LOBBY:
+        switch (gCompanyDoor) {
+        case COMPANY_DOOR_CLASS:
+            SHOW(scene, 0x16C);
             return;
-        case 1:
-            SetMenuMessageTextExpanded(arg0 + 0x23E8, (s32) GetMessageString(&gMessageBank, 0x80167));
+        case COMPANY_DOOR_JOBS:
+            SHOW(scene, 0x167);
             return;
-        case 2:
-            SetMenuMessageTextExpanded(arg0 + 0x23E8, (s32) GetMessageString(&gMessageBank, 0x80168));
+        case COMPANY_DOOR_DOJO:
+            SHOW(scene, 0x168);
             return;
         }
         break;
-    case 1:
-        SetMenuMessageTextExpanded(arg0 + 0x23E8, (s32) GetMessageString(&gMessageBank, 0x80000));
+    case COMPANY_ROOM_JOBS:
+        SHOW(scene, 0x000);
         return;
-    case 2:
-        switch (target_021a2b73) {
-        case 0:
-            SetMenuMessageTextExpanded(arg0 + 0x23E8, (s32) GetMessageString(&gMessageBank, 0x80190));
+    case COMPANY_ROOM_CLASS:
+        switch (gCompanyLessonKind) {
+        case COMPANY_LESSON_GAMES:
+            SHOW(scene, 0x190);
             return;
-        case 1:
-            SetMenuMessageTextExpanded(arg0 + 0x23E8, (s32) GetMessageString(&gMessageBank, 0x80192));
+        case COMPANY_LESSON_RECORDS:
+            SHOW(scene, 0x192);
             return;
-        case 2:
-            SetMenuMessageTextExpanded(arg0 + 0x23E8, (s32) GetMessageString(&gMessageBank, 0x80191));
+        case COMPANY_LESSON_COMICS:
+            SHOW(scene, 0x191);
             return;
         }
         break;
-    case 5:
-        var_r1 = 0;
-        var_r2 = 0;
-while (var_r2 < 0x20) { if (M2C_FIELD((arg0 + (var_r2 * 4)), s32 *, 0x2BB4) == 1) { var_r1 = 1; break; } var_r2++; }
-        if (var_r1 != 0) {
-            SetMenuMessageTextExpanded(arg0 + 0x23E8, (s32) GetMessageString(&gMessageBank, 0x800E6));
+    case COMPANY_ROOM_DOJO:
+        found = 0;
+        i = 0;
+        while (i < COMPANY_TECHNIQUES) {
+            if (scene->techniqueStates[i] == 1) {
+                found = 1;
+                break;
+            }
+            i++;
+        }
+        if (found != 0) {
+            SHOW(scene, 0x0E6);
             return;
         }
-        SetMenuMessageTextExpanded(arg0 + 0x23E8, (s32) GetMessageString(&gMessageBank, 0x800E5));
-        return;
+        SHOW(scene, 0x0E5);
         return;
     default:
         return;

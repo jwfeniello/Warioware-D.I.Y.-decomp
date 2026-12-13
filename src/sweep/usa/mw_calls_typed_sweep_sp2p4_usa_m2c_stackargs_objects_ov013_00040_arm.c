@@ -5,20 +5,16 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetAnimationCallback target_0200ee5c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/record_home.h"
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK gNoCallback;
+extern SceneCallback gNoCallback;
 void SetSpriteAnimationIndex();
 void SetAnimationCallback();
 
-void StartAnimationAndSetFrame_021e1d04(void *arg0) {
-    SetAnimationCallback(arg0 + 0x6470, 1, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
-    SetSpriteAnimationIndex(arg0 + 0x6538, (s16) (M2C_FIELD(arg0, s32 *, 0x18624) + 0x4A));
+/* Runs when the header sprite has slid in (HOME_HANDLER_HEADER_SHOWN):
+ * sets its animation state 1 with no callback and shows the header of the
+ * current page. */
+void StartAnimationAndSetFrame_021e1d04(RecordHome *home) {
+    SetAnimationCallback(&home->topSprites[HOME_TOP_HEADER], 1, gNoCallback);
+    SetSpriteAnimationIndex(home->topSprites[HOME_TOP_HEADER].image, (short)(home->page + HOME_HEADER_ANIMATION));
 }
-

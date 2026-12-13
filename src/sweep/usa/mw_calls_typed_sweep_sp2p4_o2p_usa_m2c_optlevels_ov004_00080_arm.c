@@ -1,8 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ConfirmAllEntriesAndPlaySound ov004_021e7c28_usa_m2c_sweep_sp2p4_natural_o2p
+#define ReleaseListScrollHandle ov004_021e7c28_usa_m2c_sweep_sp2p4_natural_o2p
+#define SnapListScroll target_021e6478
 #define ActivateButtonAndPlaySound target_02037bd4
-#define ConfirmEntriesState target_021e6478
 #define PlaySoundEffect target_02005ba4
 #define StopSoundHandle_02005be0 target_02005be0
 /* NAMES END */
@@ -10,30 +10,39 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/company.h"
 
-M2C_UNK ActivateButtonAndPlaySound();
-M2C_UNK ConfirmEntriesState();
+/* Declared without parameters, as the matched code was built. */
+s32 ActivateButtonAndPlaySound();
+s32 SnapListScroll();
 u32 PlaySoundEffect();
 u32 StopSoundHandle_02005be0();
 
-u32 ConfirmAllEntriesAndPlaySound(void *arg0, void *arg1) {
-    s32 var_r9;
-    u32 temp_r0;
+/* Sound played on base.sounds[0] when the scroll handle is let go. */
+#define SOUND_RELEASE 0x2D
+#define LIST_BAR_FIRST 1
+#define LIST_BAR_LAST 10
 
-    temp_r0 = (u32) (M2C_FIELD(arg1, u8 *, 0x21) << 0x19) >> 0x1F;
-    if (temp_r0 == 0) {
-        return temp_r0;
+/* Touch callback of the list's scroll handle: once bit 6 of the sprite's
+ * flags21 is set (probably "released"), the drag ends: the scroll bar
+ * sprites get barAnimation again, the list snaps to a rest position
+ * (SnapListScroll), the release sound plays and sounds[1] stops.
+ * Returns the stop's result, or 0 while still held. */
+u32 ReleaseListScrollHandle(CompanyScene *scene, MenuSprite *handle) {
+    s32 i;
+    u32 released;
+
+    released = (u32) (handle->flags21 << 0x19) >> 0x1F;
+    if (released == 0) {
+        return released;
     }
-    M2C_FIELD(arg0, s8 *, 0x2B49) = 0;
-    var_r9 = 1;
+    scene->dragging = 0;
+    i = LIST_BAR_FIRST;
     do {
-        ActivateButtonAndPlaySound(arg0, (void *) ((var_r9 * 0x170) + (s32) (arg0 + 0x18630)), M2C_FIELD(arg0, u8 *, 0x2B72), 0, 0);
-        var_r9 += 1;
-    } while (var_r9 <= 0xA);
-    ConfirmEntriesState(arg0);
-    PlaySoundEffect(arg0 + 0x120, 0x2D);
-    return StopSoundHandle_02005be0(arg0 + 0x128, 0);
+        ActivateButtonAndPlaySound(scene, &scene->listSprites[i], scene->barAnimation, 0, 0);
+        i += 1;
+    } while (i <= LIST_BAR_LAST);
+    SnapListScroll(scene);
+    PlaySoundEffect(scene->base.sounds[0], SOUND_RELEASE);
+    return StopSoundHandle_02005be0(scene->base.sounds[1], 0);
 }
-

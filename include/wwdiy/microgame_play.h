@@ -19,12 +19,14 @@
  * C and C++ compatible. It includes wwdiy/microgame.h (for MicrogameRuntime
  * and RandomState), which defines u8, u16 and u64, and wwdiy/scene.h (the
  * scene base MicrogamePlay starts with, the callback type and the display
- * globals); this header defines no basic typedefs of its own. */
+ * globals), and wwdiy/menu_ui.h (SceneFade); this header defines no basic
+ * typedefs of its own. */
 #ifndef WWDIY_MICROGAME_PLAY_H
 #define WWDIY_MICROGAME_PLAY_H
 #include "wwdiy/microgame.h"
 #include "wwdiy/canvas.h"
 #include "wwdiy/scene.h"
+#include "wwdiy/menu_ui.h"
 
 #define MICROGAME_PLAY_CAT2(a, b) a##b
 #define MICROGAME_PLAY_CAT(a, b) MICROGAME_PLAY_CAT2(a, b)
@@ -450,27 +452,9 @@ MICROGAME_PLAY_FIELD(PlayLabel, x, 0x14);
 MICROGAME_PLAY_FIELD(PlayLabel, highlighted, 0xD8);
 MICROGAME_PLAY_CHECK(sizeof(PlayLabel) == 0xDC);
 
-/* The 0xDC-byte screen fade: ShowControlWithParams(fade, 2, 1 or 16, 1, 1)
- * starts it when the session ends; its animation-end callback is `done`. */
-typedef struct PlayFade {
-    unsigned char pad0[0x21];
-    unsigned char flag21 : 1;      /* 0x21 bit 0, set by StartPlaySession */
-    unsigned char flags21 : 7;
-    unsigned char pad22[0x24 - 0x22];
-    unsigned char motion[8];       /* 0x24 its animation (DestroyMemberAt20) */
-    unsigned char pad2C[0x58 - 0x2C];
-    void *receiver;                /* 0x58 */
-    unsigned char pad5C[0xB4 - 0x5C];
-    PlayCallback done;             /* 0xB4 */
-    unsigned char padBC[0xC0 - 0xBC];
-    unsigned char sound[8];        /* 0xC0 DestroySoundHandle */
-    unsigned char padC8[0xDC - 0xC8];
-} PlayFade;
-MICROGAME_PLAY_FIELD(PlayFade, motion, 0x24);
-MICROGAME_PLAY_FIELD(PlayFade, receiver, 0x58);
-MICROGAME_PLAY_FIELD(PlayFade, done, 0xB4);
-MICROGAME_PLAY_FIELD(PlayFade, sound, 0xC0);
-MICROGAME_PLAY_CHECK(sizeof(PlayFade) == 0xDC);
+/* The screen fade (SceneFade, wwdiy/menu_ui.h): ShowControlWithParams(fade,
+ * 2, 1 or 16, 1, 1) starts it when the session ends; its animation-end
+ * callback is `done`. */
 
 /* The label indexes in MicrogamePlay.labels. */
 enum PlayLabelIndex {
@@ -569,7 +553,7 @@ typedef struct MicrogamePlay {
     /* 0xD3F4 the pause button: shown during rounds, hidden at game over;
      * pressing it runs PLAY_STEP_PAUSE_BUTTON. */
     PlayWidget pauseButton;
-    PlayFade fade;                                 /* 0xD564 */
+    SceneFade fade;                                 /* 0xD564 */
     MicrogameRuntime runtime;                      /* 0xD640 */
     /* 0x3F824 the runtime's Display (MicrogameRuntime.display points here):
      * draws the objects, plays their sounds. Its object list starts at +0x18

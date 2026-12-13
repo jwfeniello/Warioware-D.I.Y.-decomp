@@ -8,9 +8,9 @@
 #define gGraphicsMenuAnimation target_021a2ba0
 #define gSaveManagerHigh target_021cad24
 #define GetObjectArtName target_02031018
-#define ResetTextEditorState target_0203b330
+#define ResetKeyboardResult target_0203b330
 #define EnableButtonAndRefresh target_0200e47c
-#define OpenTextInputEditorAlt target_0203b390
+#define SetKeyboardTypedText target_0203b390
 #define ShowGraphicsFrameEditorPanel_021fd698 target_021fd698
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
@@ -26,9 +26,9 @@ extern GraphicsAppState gSaveManagerHigh;
 extern MemberCallbackRecord target_02205524[]; /* the object screen's callback table */
 /* Returns the name of animation (object, animation). */
 u8 *GetObjectArtName(u8 *, int, int);
-void ResetTextEditorState(GraphicsTextEditor *), SetScrollValueBottom_021fb984(GraphicsTextEditor *, int),
+void ResetKeyboardResult(GraphicsTextEditor *), SetScrollValueBottom_021fb984(GraphicsTextEditor *, int),
     CloseControlIfOpen(GraphicsWidget *), SetAnimationActive(GraphicsWidget *, int),
-    EnableButtonAndRefresh(GraphicsWidget *), OpenTextInputEditorAlt(GraphicsTextEditor *, u8 *),
+    EnableButtonAndRefresh(GraphicsWidget *), SetKeyboardTypedText(GraphicsTextEditor *, u8 *),
     ShowGraphicsFrameEditorPanel_021fd698(GraphicsObjectMenu *, int);
 }
 
@@ -44,7 +44,7 @@ void ResetTextEditorState(GraphicsTextEditor *), SetScrollValueBottom_021fb984(G
  * enabled and the icon is 4. */
 extern "C" void OpenNewAnimationNameEditor(GraphicsObjectMenu *menu) {
   menu->controlFlags &= ~GRAPHICS_SCENE_BUSY;
-  ResetTextEditorState(&menu->nameEditor);
+  ResetKeyboardResult(&menu->nameEditor);
   if (gGraphicsObjectExisted == 1) {
     SetScrollValueBottom_021fb984(&menu->nameEditor, 2);
     CloseControlIfOpen(&menu->nameEditor.buttons[0]);
@@ -55,7 +55,7 @@ extern "C" void OpenNewAnimationNameEditor(GraphicsObjectMenu *menu) {
     SetScrollValueBottom_021fb984(&menu->nameEditor, 4);
     EnableButtonAndRefresh(&menu->nameEditor.buttons[1]);
   }
-  OpenTextInputEditorAlt(&menu->nameEditor,
+  SetKeyboardTypedText(&menu->nameEditor,
                          GetObjectArtName(gSaveManagerHigh.game, gGraphicsMenuObject, gGraphicsMenuAnimation));
   menu->nameEditor.timer = 0;
   MemberCallbackRecord commit = target_02205524[CALLBACK_COMMIT_NAME];

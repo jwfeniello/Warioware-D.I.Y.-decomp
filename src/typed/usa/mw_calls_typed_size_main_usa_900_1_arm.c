@@ -1,10 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ClearGridFlags36x3 main_0203ca54_usa_typed
+#define ClearKeyboardTypedText main_0203ca54_usa_typed
 /* NAMES END */
 typedef unsigned int u32;
 
-void  ClearGridFlags36x3(void *a1)
+void  ClearKeyboardTypedText(void *a1)
 {
   int v1; 
   int i; 

@@ -3,7 +3,7 @@
 #define DrawCircleTextRowWindows main_0204647c_usa_typed
 #define GetAbsoluteX target_0200eed4
 #define GetAbsoluteY target_0200eeec
-#define SetupTextRowWindows target_0204656c
+#define DrawMaskRoundedRect target_0204656c
 #define DrawCircleScanlineWindow target_02046620
 #define DrawTextRowGradient target_0204668c
 #define SetTextRowWindows target_02046700
@@ -14,7 +14,7 @@ typedef unsigned char u8;
 
 extern short GetAbsoluteX();
 extern short GetAbsoluteY();
-extern void SetupTextRowWindows();
+extern void DrawMaskRoundedRect();
 extern void DrawCircleScanlineWindow();
 extern void DrawTextRowGradient();
 extern void SetTextRowWindows();
@@ -35,7 +35,7 @@ void  DrawCircleTextRowWindows(void *a1)
     case 0:
       v2 = GetAbsoluteX(a1);
       v3 = GetAbsoluteY(a1);
-      SetupTextRowWindows(a1, v2, v3, *((u16 *)a1 + 13), *((u16 *)a1 + 14), *((u16 *)a1 + 102));
+      DrawMaskRoundedRect(a1, v2, v3, *((u16 *)a1 + 13), *((u16 *)a1 + 14), *((u16 *)a1 + 102));
       break;
     case 1:
       v4 = GetAbsoluteX(a1);

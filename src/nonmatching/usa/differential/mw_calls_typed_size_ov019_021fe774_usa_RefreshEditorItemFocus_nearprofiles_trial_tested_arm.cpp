@@ -6,6 +6,7 @@
 #define LoadEditorModePanelTilemapB target_021f7e8c
 #define DrawRuleIconSlotsTilemap target_021f7dc0
 #define DrawEditorOptionCaption target_021fe924
+#define gSaveWriteRecord target_021cb850
 #define ReadSignedRuleBits target_0202d6f8
 #define GetAbsoluteX target_0200eed4
 #define IsObjectRuleSlotUsed target_02030a34
@@ -49,7 +50,7 @@
 #define LoadRowButtonBackground target_021f7f9c
 #define ShowEditorActionChoiceHelp target_021ffb18
 /* NAMES END */
-typedef unsigned char u8;extern "C"{extern u8* target_021cb850;int ReadRuleBits(u8*,int,int),ClampUnsigned_021e389c(int,int,int),ReadSignedRuleBits(u8*,int,int),GetAbsoluteX(u8*),IsObjectRuleSlotUsed(u8*,int,int),IsSceneEnabled();void SetEditorInputMode1(u8*),SetControlVisibility(u8*,int),MoveControlToControl(u8*,u8*),ShowSlidingEditorControl_02203498(u8*,u8*,int,int),ShowObjectInfoPanel(u8*),SetAnimationActive(u8*,int),SeekControlAnimationToEnd(u8*),LoadEditorBackgrounds(u8*,int),PlaySoundIfEnabled(u8*,int),DrawObjectRuleList(u8*),LoadEditorToolbarTilesTop(u8*),LoadEditorRowTilesNext(u8*),LoadEditorModePanelTilemapA(u8*),RefreshObjectSlotEditButtons(u8*),RefreshObjectAnimationSlotPreviews(u8*);}extern "C"{extern u8 gSaveManagerHigh[],gMessageBank[];void ShowSlidingEditorControl_022032e4(u8*,u8*,int,int),RefreshEditorRangeControls(u8*),ShowRuleTextPage(u8*),DrawEditorPromptBackground(u8*,u8*,int),ResetEditorPanelControlVisibility(u8*),LoadEditorFrameTilemap(u8*);int GetMessageString(u8*,int),IsRuleItemLocked(u8*,int,int,int);}
+typedef unsigned char u8;extern "C"{extern u8* gSaveWriteRecord;int ReadRuleBits(u8*,int,int),ClampUnsigned_021e389c(int,int,int),ReadSignedRuleBits(u8*,int,int),GetAbsoluteX(u8*),IsObjectRuleSlotUsed(u8*,int,int),IsSceneEnabled();void SetEditorInputMode1(u8*),SetControlVisibility(u8*,int),MoveControlToControl(u8*,u8*),ShowSlidingEditorControl_02203498(u8*,u8*,int,int),ShowObjectInfoPanel(u8*),SetAnimationActive(u8*,int),SeekControlAnimationToEnd(u8*),LoadEditorBackgrounds(u8*,int),PlaySoundIfEnabled(u8*,int),DrawObjectRuleList(u8*),LoadEditorToolbarTilesTop(u8*),LoadEditorRowTilesNext(u8*),LoadEditorModePanelTilemapA(u8*),RefreshObjectSlotEditButtons(u8*),RefreshObjectAnimationSlotPreviews(u8*);}extern "C"{extern u8 gSaveManagerHigh[],gMessageBank[];void ShowSlidingEditorControl_022032e4(u8*,u8*,int,int),RefreshEditorRangeControls(u8*),ShowRuleTextPage(u8*),DrawEditorPromptBackground(u8*,u8*,int),ResetEditorPanelControlVisibility(u8*),LoadEditorFrameTilemap(u8*);int GetMessageString(u8*,int),IsRuleItemLocked(u8*,int,int,int);}
 extern "C"{int GetObjectArtRate(u8*,int,int);void ShowFramePreviewPage(u8*),DrawObjectAnimationName(u8*,int,int),DrawMenuLabels_021f6f14(u8*),LoadEditorOptionTilemap_021f80f8(u8*),RefreshAnimationFrameControls(u8*);}
 extern "C"{void ShowExamplePage(u8*),ShowSwitchPreviewPage(u8*),RefreshRowButtonLabels(u8*);int CountActiveMicrogameObjects(u8*);}
 extern "C"{void DrawRowButtonLabels(u8*,int,int,u8*),LoadRowButtonBackground(u8*,int,u8*),ShowEditorActionChoiceHelp(u8*,int);}

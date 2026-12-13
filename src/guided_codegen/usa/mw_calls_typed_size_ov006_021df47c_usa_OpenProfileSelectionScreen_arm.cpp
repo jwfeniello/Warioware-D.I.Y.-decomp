@@ -1,88 +1,75 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define OpenProfileSelectionScreen ov006_021df47c_usa_OpenProfileSelectionScreen
+#define ShowFactoryMenu ov006_021df47c_usa_OpenProfileSelectionScreen
 #define SetControlVisibility target_0200ea20
 #define LoadScreenTilemap target_02009380
 #define SeekControlAnimationToEnd target_0200e360
-#define gScreens target_020c94f4
-#define gBgLayers target_021a0ad0
 #define gNoCallback target_020bfc00
 #define LoadTwoResources target_0200136c
 #define SetMasterVolume target_0200620c
 #define SetProfileControlsVisibility target_021e0dd8
-#define SelectProfileMenuItem target_021e0e64
+#define SelectFactoryMenuItem target_021e0e64
 #define SetControlOffsetY target_0200f53c
 #define ShowControlWithParams target_02012198
-#define gSubBg1 target_021a0b34
-#define gMessageBank target_021a2760
-#define SetSpriteAnimationIndex target_0200aa2c
-#define SetMenuMessageTextExpanded target_02043ae4
-#define StartSoundStreamIfInactive target_020183a4
-#define ActivateButtonAndPlaySound target_02037bd4
-#define GetMessageString target_0200c3cc
+#define gScreens target_020c94f4
+#define gBgLayers target_021a0ad0
 /* NAMES END */
-#include "src/guided_codegen/usa/member_callback.h"
+#include "wwdiy/factory_settings.h"
 typedef unsigned char u8;
 extern "C" {
-extern u8 target_021e2064[], target_020ca010[], target_021a0b20[],
-    gBgLayers[], gSubBg1[], target_021a0b0c[], target_021e212c[],
-    target_021e20bc[], target_021e217c[], target_021e2158[], target_021e218c[],
-    gMessageBank[];
-extern MemberCallbackRecord target_021e17a0[], gNoCallback;
+/* data_ov006_021e2064 "Menu/Factory"; data_020ca010 the sound manager;
+ * data_ov006_021e212c "FactIn.NSCR", data_ov006_021e20bc "FactMenuB.NSCR". */
+extern u8 target_021e2064[], target_020ca010[], target_021e212c[], target_021e20bc[];
+extern SceneCallback gNoCallback;
 void LoadTwoResources(u8 *), SetMasterVolume(u8 *, int, int),
-    LoadScreenTilemap(u8 *, u8 *, int, int), SetProfileControlsVisibility(u8 *),
-    SetControlVisibility(u8 *, int), SelectProfileMenuItem(u8 *, int),
-    SeekControlAnimationToEnd(u8 *), SetControlOffsetY(u8 *, int),
-    target_021e044c(u8 *, u8 *), ShowControlWithParams(u8 *, int, int, int, int),
-    SetSpriteAnimationIndex(u8 *, int), SetMenuMessageTextExpanded(u8 *, u8 *),
-    StartSoundStreamIfInactive(u8 *), ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int);
-u8 *GetMessageString(u8 *, int);
+    LoadScreenTilemap(BgLayer *, u8 *, int, int), SetProfileControlsVisibility(FactoryScene *),
+    SetControlVisibility(void *, int), SelectFactoryMenuItem(FactoryScene *, int),
+    SeekControlAnimationToEnd(void *), SetControlOffsetY(void *, int),
+    target_021e044c(FactoryScene *, u8 *), ShowControlWithParams(void *, int, int, int, int);
 }
-struct Display {
-  u8 p[16];
-  unsigned primary;
-  u8 skip[0x124];
-  unsigned secondary;
-};
-extern "C" Display gScreens;
 
-extern "C" void OpenProfileSelectionScreen(u8 *s,
+/* Shows the menu: the step at the end of each sub-screen's fade
+ * (FACTORY_STEP_MENU_AFTER_*). Turns the volume back up, puts the menu
+ * tilemaps on sub BG0 and main BG0, shows the menu with the back and OK
+ * buttons, selects the current item and fades in. The volatile accesses
+ * keep the retail order of the two layer updates. */
+extern "C" void ShowFactoryMenu(FactoryScene *scene,
                                                               u8 *control) {
   LoadTwoResources(target_021e2064);
-  SetMasterVolume(target_020ca010, 127, 1);
-  volatile Display *d = &gScreens;
-  volatile Display *d2 = &gScreens;
-  unsigned flags = d->secondary;
-  flags &= ~2;
-  flags |= 5;
-  d->secondary = flags;
-  unsigned bits = d2->primary;
-  d2->primary = bits & ~12;
-  LoadScreenTilemap(target_021a0b20, target_021e212c, 0, 0);
-  LoadScreenTilemap(gBgLayers, target_021e20bc, 0, 0);
-  SetProfileControlsVisibility(s);
-  SetControlVisibility(s + 19640, 1);
-  SetControlVisibility(s + 20592, 0);
-  SetControlVisibility(s + 9512, 1);
-  SetControlVisibility(s + 17952, 1);
-  SetControlVisibility(s + 18168, 1);
+  SetMasterVolume(target_020ca010, FACTORY_MENU_VOLUME, 1);
+  volatile ScreenSettings *screens = gScreens;
+  volatile ScreenSettings *screens2 = gScreens;
+  unsigned layers = screens[SCREEN_SUB].layers;
+  layers &= ~FACTORY_LAYER_BG1;
+  layers |= SCREEN_LAYER_BG0 | SCREEN_LAYER_BG2;
+  screens[SCREEN_SUB].layers = layers;
+  unsigned mainLayers = screens2[SCREEN_MAIN].layers;
+  screens2[SCREEN_MAIN].layers = mainLayers & ~(SCREEN_LAYER_BG2 | SCREEN_LAYER_BG3);
+  LoadScreenTilemap(&gSubBg0, target_021e212c, 0, 0);
+  LoadScreenTilemap(&gBgLayers[0], target_021e20bc, 0, 0);
+  SetProfileControlsVisibility(scene);
+  SetControlVisibility(&scene->titleList, 1);
+  SetControlVisibility(&scene->titleSprites[2], 0);
+  SetControlVisibility(&scene->menuList, 1);
+  SetControlVisibility(&scene->buttonList, 1);
+  SetControlVisibility(&scene->buttons[FACTORY_BUTTON_BACK], 1);
   {
-    MemberCallbackRecord cb = target_021e17a0[32];
-    cb.encodedThisAdjustment -= 112;
-    *(MemberCallbackRecord *)(s + 18276) = cb;
+    SceneCallback cb = gFactorySteps[FACTORY_STEP_PRESS_BACK_MENU];
+    cb.adjust -= SCENE_CALLBACK_ADJUST;
+    scene->buttons[FACTORY_BUTTON_BACK].press = cb;
   }
-  SetControlVisibility(s + 18536, 0);
-  SetControlVisibility(s + 18904, 0);
-  SetControlVisibility(s + 19272, 1);
+  SetControlVisibility(&scene->buttons[FACTORY_BUTTON_CANCEL], 0);
+  SetControlVisibility(&scene->buttons[FACTORY_BUTTON_MIC_BACK], 0);
+  SetControlVisibility(&scene->buttons[FACTORY_BUTTON_OK], 1);
   {
-    MemberCallbackRecord cb = target_021e17a0[2];
-    cb.encodedThisAdjustment -= 112;
-    *(MemberCallbackRecord *)(s + 19380) = cb;
+    SceneCallback cb = gFactorySteps[FACTORY_STEP_OPEN_ITEM];
+    cb.adjust -= SCENE_CALLBACK_ADJUST;
+    scene->buttons[FACTORY_BUTTON_OK].press = cb;
   }
-  SelectProfileMenuItem(s, *(int *)(s + 0x11be4));
-  SeekControlAnimationToEnd(s + 0x2ea0);
-  SetControlOffsetY(s + 0x4b48, 32);
-  SeekControlAnimationToEnd(s + 0x4b48);
-  target_021e044c(s, control);
-  ShowControlWithParams(s + 0x5438, 1, 16, 1, 1);
-  *(MemberCallbackRecord *)(s + 0x54ec) = gNoCallback;
+  SelectFactoryMenuItem(scene, scene->menuItem);
+  SeekControlAnimationToEnd(&scene->menuItems[FACTORY_MENU_CURSOR]);
+  SetControlOffsetY(&scene->buttons[FACTORY_BUTTON_OK], FACTORY_BUTTON_OK_Y);
+  SeekControlAnimationToEnd(&scene->buttons[FACTORY_BUTTON_OK]);
+  target_021e044c(scene, control);
+  ShowControlWithParams(&scene->fade, FACTORY_FADE_IN, FACTORY_FADE_COLOR, 1, 1);
+  scene->fade.done = gNoCallback;
 }

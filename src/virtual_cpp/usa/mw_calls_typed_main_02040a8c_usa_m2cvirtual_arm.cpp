@@ -1,23 +1,17 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ConfigureMenuWidget main_02040a8c_usa_m2cvirtual
-#define SetEntryPointFromTableA target_020423c8
+#define SetUpCase main_02040a8c_usa_m2cvirtual
+#define PlaceCase target_020423c8
 /* NAMES END */
+#include "wwdiy/menu_ui.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-struct Data_SetEntryPointFromTableA_arg0 {
-    u8 padding_0[20];
-    u16 field_14;
-    u16 field_16;
-    u8 padding_18[432];
-    u32 field_1c8;
-};
-struct MethodTable19 {
+/* CCase's virtual methods up to slot 19, Load (LoadKeyboardScreenResources). */
+struct CaseMethods {
     virtual void reserved_0();
     virtual void reserved_1();
     virtual void reserved_2();
@@ -37,17 +31,19 @@ struct MethodTable19 {
     virtual void reserved_16();
     virtual void reserved_17();
     virtual void reserved_18();
-    virtual M2C_UNK invoke(...);
+    virtual M2C_UNK load(...);
 };
-extern "C" void SetEntryPointFromTableA(struct Data_SetEntryPointFromTableA_arg0 *);
+/* Places the case by its kind (from tables). */
+extern "C" void PlaceCase(CreationCase *box);
 
-extern "C" void ConfigureMenuWidget(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    if ((arg3 >= 0) && (arg3 < 3)) {
-        M2C_FIELD(arg0, s32 *, 0x1C8) = arg3;
+/* Sets a case up: the kind (if 0-2), then loads it (virtual slot 19),
+ * then sets its BG layer and clip window and places it. */
+extern "C" void SetUpCase(CreationCase *box, s32 layer, s32 clipWindow, s32 kind) {
+    if ((kind >= 0) && (kind < 3)) {
+        box->kind = kind;
     }
-    ((MethodTable19 *)(arg0))->invoke();
-    M2C_FIELD(arg0, s32 *, 0xD8) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x1B0) = arg2;
-    SetEntryPointFromTableA((struct Data_SetEntryPointFromTableA_arg0 *) arg0);
+    ((CaseMethods *)(box))->load();
+    box->layer = layer;
+    box->clipWindow = clipWindow;
+    PlaceCase(box);
 }
-

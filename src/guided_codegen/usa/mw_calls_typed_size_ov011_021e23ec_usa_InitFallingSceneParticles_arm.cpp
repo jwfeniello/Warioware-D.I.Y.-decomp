@@ -3,40 +3,33 @@
 #define gRandom target_01ffe200
 #define RandomRangeInclusive_01ff80b4 target_01ff80b4
 #define SetSpriteAnimationIndex target_0200aa2c
-#define ResetFallingSceneParticle target_021e25f4
 /* NAMES END */
-typedef unsigned char u8;
-struct Particle {
-  int x, y, dx, dy;
-};
-struct Field {
-  u8 before[0x14f04];
-  Particle items[24];
-};
-struct Sprite {
-  u8 head[200], animation[168];
-};
+#include "wwdiy/staff_roll.h"
 extern "C" {
-extern u8 gRandom[];
-int RandomRangeInclusive_01ff80b4(u8 *, int, int);
-void SetSpriteAnimationIndex(u8 *, short), ResetFallingSceneParticle(u8 *, int);
+extern unsigned char gRandom[];
+int RandomRangeInclusive_01ff80b4(unsigned char *, int, int);
+void SetSpriteAnimationIndex(unsigned char *, short);
 }
 
-extern "C" void InitFallingSceneParticles(u8 *s) {
-  for (int i = 0; i < 24; i++) {
-    int x = RandomRangeInclusive_01ff80b4(gRandom, 8 * 4096, 248 * 4096);
-    int y = RandomRangeInclusive_01ff80b4(gRandom, 8 * 4096, 504 * 4096);
-    ((Field *)s)->items[i].x = x;
-    ((Field *)s)->items[i].y = y;
-    int speed = RandomRangeInclusive_01ff80b4(gRandom, 4096, 5 * 4096);
-    ((Field *)s)->items[i].dx = 0;
-    ((Field *)s)->items[i].dy = speed;
-    int pattern = RandomRangeInclusive_01ff80b4(gRandom, 0, 1);
-    if (speed > 3 * 4096)
-      SetSpriteAnimationIndex(((Sprite *)(s + 0xb70c))[i].animation, pattern * 3 + 69);
-    else if (speed > 2 * 4096)
-      SetSpriteAnimationIndex(((Sprite *)(s + 0xb70c))[i].animation, pattern * 3 + 70);
+/* Scatters the falling sprites over the whole fall (x 8-248, y 8-504),
+ * each with a random speed of 1-5 pixels a frame and one of two looks;
+ * the faster ones get the first animation of the look's three. (Their
+ * respawn, ResetFallingSceneParticle, picks the three the other way round.) */
+extern "C" void InitFallingSceneParticles(StaffRoll *scene) {
+  for (int i = 0; i < STAFF_FALLERS; i++) {
+    int x = RandomRangeInclusive_01ff80b4(gRandom, STAFF_FX(8), STAFF_FX(248));
+    int y = RandomRangeInclusive_01ff80b4(gRandom, STAFF_FX(8), STAFF_FX(STAFF_FALL_HEIGHT - 8));
+    scene->fallers[i].x = x;
+    scene->fallers[i].y = y;
+    int speed = RandomRangeInclusive_01ff80b4(gRandom, STAFF_FX(1), STAFF_FX(5));
+    scene->fallers[i].dx = 0;
+    scene->fallers[i].dy = speed;
+    int look = RandomRangeInclusive_01ff80b4(gRandom, 0, 1);
+    if (speed > STAFF_FX(3))
+      SetSpriteAnimationIndex(STAFF_SPRITES(scene->fallerSprites)[i].image, look * 3 + STAFF_ANIM_FALLER);
+    else if (speed > STAFF_FX(2))
+      SetSpriteAnimationIndex(STAFF_SPRITES(scene->fallerSprites)[i].image, look * 3 + STAFF_ANIM_FALLER + 1);
     else
-      SetSpriteAnimationIndex(((Sprite *)(s + 0xb70c))[i].animation, pattern * 3 + 71);
+      SetSpriteAnimationIndex(STAFF_SPRITES(scene->fallerSprites)[i].image, look * 3 + STAFF_ANIM_FALLER + 2);
   }
 }

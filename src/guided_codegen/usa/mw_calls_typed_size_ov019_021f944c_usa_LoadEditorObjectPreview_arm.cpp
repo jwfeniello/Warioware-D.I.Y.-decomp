@@ -4,6 +4,7 @@
 #define SetControlVisibility target_0200ea20
 #define SetEntryAnimation target_02011960
 #define GetObjectSize target_02030fec
+#define gSaveWriteRecord target_021cb850
 #define UpdateEditorObjectAnimationRecord target_02032fd8
 #define ReadRuleBits target_0202d690
 #define UpdateEditorAnimationE8 target_02011910
@@ -16,7 +17,7 @@ typedef int s32;
 typedef unsigned u32;
 #include "wwdiy/microgame_editor.h"
 extern "C" {
-extern u8 *target_021cb850;  /* CurrentGame: the game being edited */
+extern u8 *gSaveWriteRecord;  /* CurrentGame: the game being edited */
 extern MemberCallbackRecord target_0220b5e0[];  /* the editor's member callbacks */
 void UpdateEditorAnimationE8(u8 *), UpdateEditorObjectAnimationRecord(EditorSprite *, u8 *game, int object),
     SetWidgetPosition(u8 *, short, short), SetControlVisibility(void *, int);
@@ -97,7 +98,7 @@ extern "C" void StartEditorSwitchPreview(MicrogameEditor *editor) {
   if (object != -1U) {
     SetControlVisibility(&editor->panelF7E8, 1);
     SetControlVisibility(&editor->spriteFD10, 1);
-    u8 **const model = &target_021cb850;
+    u8 **const model = &gSaveWriteRecord;
     UpdateEditorObjectAnimationRecord(&editor->spriteFD10, (*model), object);
     startRule = (SavedRule *)((object * GAME_RULES_PER_OBJECT) + (s32)((*model) + GAME_RULES));
     editor->spriteFD10.playback =

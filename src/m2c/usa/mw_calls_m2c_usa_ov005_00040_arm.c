@@ -6,7 +6,7 @@
 #define SetUpTransferModeControlsMode0 ov005_021e413c_usa_m2c
 #define OpenTransferDialog0 ov005_021e49ac_usa_m2c
 #define SetTransferPanelMode target_021e4b50
-#define SetSceneDirtyFlag target_020022b0
+#define ReturnToPreviousScene target_020022b0
 #define DrainChannelAndReset target_0201db08
 #define CommitSaveWithWorkerSync target_0202c25c
 #define SetUpTransferModeControls target_021e3f78
@@ -19,7 +19,7 @@ typedef unsigned char u8;
 typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
- SetSceneDirtyFlag();
+ ReturnToPreviousScene();
  DrainChannelAndReset();
  CommitSaveWithWorkerSync();
  SetUpTransferModeControls();
@@ -30,7 +30,7 @@ extern void *target_021a2b34;
 
 void ShutdownTransferChannelAndSave(void *arg0) {
     DrainChannelAndReset(target_021a2b34);
-    SetSceneDirtyFlag(M2C_FIELD(arg0, s32 *, 0x10));
+    ReturnToPreviousScene(M2C_FIELD(arg0, s32 *, 0x10));
     if (M2C_FIELD(&gSaveManagerHigh, u8 *, 0xB08) == 0) {
         return;
     }

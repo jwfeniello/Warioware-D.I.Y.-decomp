@@ -1,62 +1,69 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SelectMenuMessageOption0 ov004_021e735c_usa_m2c_consensus_sweep_sp2p4_natural_s
-#define SelectMenuMessageOption1 ov004_021e73f8_usa_m2c_consensus_sweep_sp2p4_natural_s
-#define MenuStorageSelectButtonHandler ov004_021e7494_usa_m2c_consensus_sweep_sp2p4_natural_s
+#define SelectGamesLessonKind ov004_021e735c_usa_m2c_consensus_sweep_sp2p4_natural_s
+#define SelectRecordsLessonKind ov004_021e73f8_usa_m2c_consensus_sweep_sp2p4_natural_s
+#define SelectComicsLessonKind ov004_021e7494_usa_m2c_consensus_sweep_sp2p4_natural_s
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define PlaySoundEffect target_02005ba4
 #define MoveSpriteToObjectPos target_0200f144
 #define ActivateButtonAndPlaySound target_02037bd4
-#define SetMenuMessageTextExpanded target_02043ae4
-#define HandleMenuButtonAction target_021e5594
+#define SetMessageWindowText target_02043ae4
+#define AnimateClassKindButtons target_021e5594
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef signed char s8;
-typedef s32 M2C_UNK;
+#include "wwdiy/company.h"
 
 extern s32 gMessageBank;
-extern u8 target_021a2b73;
-s8 * GetMessageString(M2C_UNK *, s32);
+extern u8 gCompanyLessonKind;
+s8 * GetMessageString(void *, s32);
 void PlaySoundEffect(void *, s32);
 void MoveSpriteToObjectPos(void *, void *, u16, s32);
 void ActivateButtonAndPlaySound(void *, void *, u8, s32, s32);
-void SetMenuMessageTextExpanded(void *, s32);
-void HandleMenuButtonAction(void *, u8);
+void SetMessageWindowText(void *, s32);
+void AnimateClassKindButtons(void *, u8);
 
-void SelectMenuMessageOption0(void *arg0, void *arg1) {
-    if (target_021a2b73 != 0) {
-        MoveSpriteToObjectPos(arg0 + 0x16690, arg1, 8U, 4);
-        ActivateButtonAndPlaySound(arg0, arg0 + 0x16690, 0U, 0, 0);
-        target_021a2b73 = 0;
-        HandleMenuButtonAction(arg0, 0U);
-        SetMenuMessageTextExpanded(arg0 + 0x23E8, (s32) GetMessageString(&gMessageBank, 0x80190));
-        PlaySoundEffect(arg0 + 0x120, 0xE);
+/* Sound played on base.sounds[0] when a kind is chosen. */
+#define SOUND_KIND 0xE
+
+/* The class room's three kind handlers (games, records, comics): unless
+ * the kind is already selected, move the cursor to the pressed sprite,
+ * select the kind, highlight its button, show its message ("Do you want
+ * to learn how to make games", ... records, ... comics) and play the
+ * sound. */
+void SelectGamesLessonKind(CompanyScene *scene, MenuSprite *pressed) {
+    if (gCompanyLessonKind != COMPANY_LESSON_GAMES) {
+        MoveSpriteToObjectPos(&scene->classSprites[COMPANY_CLASS_CURSOR], pressed, 8U, 4);
+        ActivateButtonAndPlaySound(scene, &scene->classSprites[COMPANY_CLASS_CURSOR], 0U, 0, 0);
+        gCompanyLessonKind = COMPANY_LESSON_GAMES;
+        AnimateClassKindButtons(scene, COMPANY_LESSON_GAMES);
+        SetMessageWindowText(scene->base.messageWindow, (s32) GetMessageString(&gMessageBank, COMPANY_MESSAGE(0x190)));
+        PlaySoundEffect(scene->base.sounds[0], SOUND_KIND);
     }
 }
 
-void SelectMenuMessageOption1(void *arg0, void *arg1) {
-    if (target_021a2b73 != 1) {
-        MoveSpriteToObjectPos(arg0 + 0x16690, arg1, 8U, 4);
-        ActivateButtonAndPlaySound(arg0, arg0 + 0x16690, 0U, 0, 0);
-        target_021a2b73 = 1;
-        HandleMenuButtonAction(arg0, 1U);
-        SetMenuMessageTextExpanded(arg0 + 0x23E8, (s32) GetMessageString(&gMessageBank, 0x80192));
-        PlaySoundEffect(arg0 + 0x120, 0xE);
+void SelectRecordsLessonKind(CompanyScene *scene, MenuSprite *pressed) {
+    if (gCompanyLessonKind != COMPANY_LESSON_RECORDS) {
+        MoveSpriteToObjectPos(&scene->classSprites[COMPANY_CLASS_CURSOR], pressed, 8U, 4);
+        ActivateButtonAndPlaySound(scene, &scene->classSprites[COMPANY_CLASS_CURSOR], 0U, 0, 0);
+        gCompanyLessonKind = COMPANY_LESSON_RECORDS;
+        AnimateClassKindButtons(scene, COMPANY_LESSON_RECORDS);
+        SetMessageWindowText(scene->base.messageWindow, (s32) GetMessageString(&gMessageBank, COMPANY_MESSAGE(0x192)));
+        PlaySoundEffect(scene->base.sounds[0], SOUND_KIND);
     }
 }
 
-void MenuStorageSelectButtonHandler(void *arg0, void *arg1) {
-    if (target_021a2b73 != 2) {
-        MoveSpriteToObjectPos(arg0 + 0x16690, arg1, 8U, 4);
-        ActivateButtonAndPlaySound(arg0, arg0 + 0x16690, 0U, 0, 0);
-        target_021a2b73 = 2;
-        HandleMenuButtonAction(arg0, 2U);
-        SetMenuMessageTextExpanded(arg0 + 0x23E8, (s32) GetMessageString(&gMessageBank, 0x80191));
-        PlaySoundEffect(arg0 + 0x120, 0xE);
+void SelectComicsLessonKind(CompanyScene *scene, MenuSprite *pressed) {
+    if (gCompanyLessonKind != COMPANY_LESSON_COMICS) {
+        MoveSpriteToObjectPos(&scene->classSprites[COMPANY_CLASS_CURSOR], pressed, 8U, 4);
+        ActivateButtonAndPlaySound(scene, &scene->classSprites[COMPANY_CLASS_CURSOR], 0U, 0, 0);
+        gCompanyLessonKind = COMPANY_LESSON_COMICS;
+        AnimateClassKindButtons(scene, COMPANY_LESSON_COMICS);
+        SetMessageWindowText(scene->base.messageWindow, (s32) GetMessageString(&gMessageBank, COMPANY_MESSAGE(0x191)));
+        PlaySoundEffect(scene->base.sounds[0], SOUND_KIND);
     }
 }
-

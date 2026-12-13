@@ -1,48 +1,62 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ClampKeyboardValues main_0203d36c_usa_scoped_locals_v0
+#define SetShelfMediaLook main_0203d36c_usa_scoped_locals_v0
 #define ClampU8 target_0203d480
 #define ClampU32 target_0203d49c
 /* NAMES END */
+#include "wwdiy/menu_ui.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
+/* Clamp a value to [low, high] in place. */
 void ClampU8();
 void ClampU32();
 
-typedef struct { u8 low:4; u8 big:1; u8 hi:1; u8 rest:2; } Bits;
-void ClampKeyboardValues(void *arg0, void *arg1, s32 arg2) {
-    u32 sp4;
-    u32 sp0;
-    s32 var_r0;
+/* CreationHeader bytes the shelf reads (not yet named in wwdiy/save.h):
+ * the design (0-7, 8 or more special), the sticker and the two colours. */
+#define HEADER_DESIGN(header) (((u8 *)(header))[0xA6])
+#define HEADER_STICKER(header) (((u8 *)(header))[0xA7])
+#define HEADER_COLOR(header) (((u8 *)(header))[0xA8])
+#define HEADER_ACCENT_COLOR(header) (((u8 *)(header))[0xA9])
 
-    sp4 = (u32) M2C_FIELD(arg1, u8 *, 0xA6);
-    sp0 = (u32) M2C_FIELD(arg1, u8 *, 0xA7);
-    if (arg2 == 2) {
-        sp4 = 0;
+/* Sets a shelf item's look from its creation's header: the colours, the
+ * special flag (design 8 or more), and the image cell, which picks the
+ * package by kind, design, sticker and whether the two colours match.
+ * Comics (kind 2) always use design 0. The special flag is written with
+ * the mask and shift kept from the retail code; a bit-field store
+ * compiles differently. */
+void SetShelfMediaLook(ShelfMedia *media, void *header, s32 kind) {
+    u32 design;
+    u32 sticker;
+    s32 special;
+
+    design = (u32) HEADER_DESIGN(header);
+    sticker = (u32) HEADER_STICKER(header);
+    if (kind == 2) {
+        design = 0;
     }
-    M2C_FIELD(arg0, u8 *, 0x170) = (u8) M2C_FIELD(arg1, u8 *, 0xA8);
-    M2C_FIELD(arg0, u8 *, 0x171) = (u8) M2C_FIELD(arg1, u8 *, 0xA9);
-    if (sp4 >= 8U) {
-        var_r0 = 1;
+    media->color = (u8) HEADER_COLOR(header);
+    media->accentColor = (u8) HEADER_ACCENT_COLOR(header);
+    if (design >= 8U) {
+        special = 1;
     } else {
-        var_r0 = 0;
+        special = 0;
     }
-    M2C_FIELD(arg0, u8 *, 0x172) = (u8) ((M2C_FIELD(arg0, u8 *, 0x172) & ~0x10) | ((u32) (var_r0 << 0x1F) >> 0x1B));
-    ClampU32(&sp4, 0U, 7U);
-    ClampU8(arg0 + 0x170, 0U, 7U);
-    ClampU32(&sp0, 0U, 7U);
-    ClampU8(arg0 + 0x171, 0U, 7U);
-    if (((Bits *)((u8 *)arg0 + 0x172))->hi) {
-        M2C_FIELD(arg0, s16 *, 0xC8) = 0x11A;
+    ((u8 *)media)[0x172] = (u8) ((((u8 *)media)[0x172] & ~SHELF_MEDIA_SPECIAL) | ((u32) (special << 0x1F) >> 0x1B));
+    ClampU32(&design, 0U, SHELF_MEDIA_MAX_VALUE);
+    ClampU8(&media->color, 0U, SHELF_MEDIA_MAX_VALUE);
+    ClampU32(&sticker, 0U, SHELF_MEDIA_MAX_VALUE);
+    ClampU8(&media->accentColor, 0U, SHELF_MEDIA_MAX_VALUE);
+    if (media->bit5) {
+        MENU_SPRITE_CELL(&media->sprite) = SHELF_CELL_BIT5;
         return;
     }
-    if (((Bits *)((u8 *)arg0 + 0x172))->big) {
-        M2C_FIELD(arg0, s16 *, 0xC8) = 0x119;
+    if (media->special) {
+        MENU_SPRITE_CELL(&media->sprite) = SHELF_CELL_SPECIAL;
         return;
     }
-    M2C_FIELD(arg0, s16 *, 0xC8) = (s16) (((sp0 + (sp4 * 8)) * 2) + 9 + (M2C_FIELD(arg0, u8 *, 0x170) == M2C_FIELD(arg0, u8 *, 0x171) ? 1 : 0) + (arg2 << 7));
+    MENU_SPRITE_CELL(&media->sprite) = (s16) (((sticker + (design * 8)) * 2) + SHELF_CELL_FIRST
+        + (media->color == media->accentColor ? 1 : 0) + (kind << 7));
 }

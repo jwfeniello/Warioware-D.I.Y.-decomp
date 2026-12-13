@@ -353,8 +353,12 @@ WWDIY_CHECK(CheckRuntimeWinConditions, OFFSET_OF(MicrogameRuntime, winConditions
 #define GAME_PREVIEW_SIZE 0xc00
 #define GAME_PREVIEW_WIDTH_TILES 12
 #define GAME_PREVIEW_HEIGHT_TILES 8
-// Five bytes that InitMicrogameArchive sets to 1. Meaning unknown.
-#define GAME_BYTES_F680 0xf680
+// One byte per part of a job's game (GAME_PARTS), 1 while the part is
+// unpainted: InitMicrogameArchive sets them to 1, 0x0202ed64 clears one when
+// the part is first painted, 0x020307e8 sets it again after a delete and
+// 0x02030b08 tests it (ov015, the graphics job editor).
+#define GAME_PART_UNPAINTED 0xf680
+#define GAME_PARTS 5
 
 // The packed rule tables as stored at GAME_RULES. Conditions and actions are
 // little-endian bit fields read with ReadRuleBits: bits 0-3 hold the kind
@@ -421,7 +425,7 @@ WWDIY_CHECK(CheckSavedObjectUnknown85, OFFSET_OF(SavedObject, unknown85) == 0x85
 WWDIY_CHECK(CheckSavedObjectSize, sizeof(SavedObject) == GAME_OBJECT_RECORD_SIZE);
 WWDIY_CHECK(CheckArtBlocksEnd, GAME_ART_BLOCKS + GAME_ART_BLOCK_COUNT * GAME_ART_BLOCK_SIZE == GAME_OBJECT_RECORDS);
 WWDIY_CHECK(CheckBackgroundEnd, GAME_BACKGROUND + GAME_BACKGROUND_WORDS * 4 == 0x3100);
-WWDIY_CHECK(CheckPreviewEnd, GAME_PREVIEW + GAME_PREVIEW_SIZE == GAME_BYTES_F680);
+WWDIY_CHECK(CheckPreviewEnd, GAME_PREVIEW + GAME_PREVIEW_SIZE == GAME_PART_UNPAINTED);
 
 #ifndef __MWERKS__
 #pragma pack(pop)

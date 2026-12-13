@@ -1,25 +1,32 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define PlayCastSpriteAnimationAndSound main_0203c024_usa_callback_state
+#define PressKeyboardCancel main_0203c024_usa_callback_state
 #define DynamicCast target_020b6384
 #define SetSpriteAnimationIndex target_0200aa2c
 #define PlaySoundEffect target_02005ba4
 /* NAMES END */
+#include "wwdiy/menu_ui.h"
 typedef unsigned char u8;
 struct Receiver {};
 typedef void (Receiver::*Callback)(void *);
+/* RTTI of CSprite and of the control class the handlers get. */
 extern "C" u8 target_020c0544[], target_020c0588[];
 extern "C" u8 *DynamicCast(void *, void *, void *, int);
 extern "C" void SetSpriteAnimationIndex(void *, short), PlaySoundEffect(void *, int);
-extern "C" void PlayCastSpriteAnimationAndSound(u8 *self, u8 *p) {
-  if (p)
-    p = DynamicCast(p, target_020c0544, target_020c0588, -1);
-  SetSpriteAnimationIndex(p + 0xc8, (short)(*(short *)(self + 0xb62a) + 1));
-  self[0xb625] = 1;
-  self[0x20] |= 0x80;
+
+/* The cancel button's press handler: shows the button pressed, sets
+ * `cancelled`, locks the keyboard, calls onCancel and plays
+ * KEYBOARD_SOUND_CANCEL. */
+extern "C" void PressKeyboardCancel(Keyboard *keyboard, u8 *source) {
+  if (source)
+    source = DynamicCast(source, target_020c0544, target_020c0588, -1);
+  SetSpriteAnimationIndex(((MenuSprite *)source)->image,
+                          (short)(keyboard->cancelAnimation + 1));
+  keyboard->cancelled = 1;
+  keyboard->list.flags |= SCENE_CONTROL_LOCKED;
   {
-    Receiver *obj = *(Receiver **)(self + 0x58);
-    if (obj && (*(Callback *)(self + 0xb638)))
-      (obj->*(*(Callback *)(self + 0xb638)))(self);
+    Receiver *receiver = (Receiver *)keyboard->list.receiver;
+    if (receiver && (*(Callback *)&keyboard->onCancel))
+      (receiver->*(*(Callback *)&keyboard->onCancel))(keyboard);
   }
-  PlaySoundEffect(self + 0x6d8, 6);
+  PlaySoundEffect(keyboard->sound, KEYBOARD_SOUND_CANCEL);
 }

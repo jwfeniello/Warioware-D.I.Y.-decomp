@@ -1,10 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define OpenProfileEntryScreen ov006_021dff2c_usa_OpenProfileEntryScreen
+#define OpenMicTest ov006_021dff2c_usa_OpenProfileEntryScreen
 #define SetControlVisibility target_0200ea20
 #define LoadScreenTilemap target_02009380
-#define gScreens target_020c94f4
-#define gBgLayers target_021a0ad0
-#define gSubBg1 target_021a0b34
 #define gMessageBank target_021a2760
 #define gNoCallback target_020bfc00
 #define LoadTwoResources target_0200136c
@@ -12,73 +9,70 @@
 #define SetProfileControlsVisibility target_021e0dd8
 #define ShowControlWithParams target_02012198
 #define SetSpriteAnimationIndex target_0200aa2c
-#define SetMenuMessageTextExpanded target_02043ae4
+#define SetMessageWindowText target_02043ae4
 #define StartSoundStreamIfInactive target_020183a4
 #define ActivateButtonAndPlaySound target_02037bd4
 #define GetMessageString target_0200c3cc
-#define SelectProfileMenuItem target_021e0e64
-#define SeekControlAnimationToEnd target_0200e360
-#define SetControlOffsetY target_0200f53c
+#define gScreens target_020c94f4
+#define gSubBg1 target_021a0b34
+#define gBgLayers target_021a0ad0
 /* NAMES END */
-#include "src/guided_codegen/usa/member_callback.h"
+#include "wwdiy/factory_settings.h"
 typedef unsigned char u8;
 extern "C" {
-extern u8 target_021e2064[], target_020ca010[], target_021a0b20[],
-    gBgLayers[], gSubBg1[], target_021a0b0c[], target_021e212c[],
-    target_021e20bc[], target_021e217c[], target_021e2158[], target_021e218c[],
-    gMessageBank[];
-extern MemberCallbackRecord target_021e17a0[], gNoCallback;
+/* data_ov006_021e2064 "Menu/Factory", data_020ca010 the sound manager,
+ * data_ov006_021e212c "FactIn.NSCR", 021e217c "FactMic.NSCR",
+ * 021e2158 "FactSndBack.NSCR", 021e218c "FactMicEx.NSCR". */
+extern u8 target_021e2064[], target_020ca010[], target_021e212c[],
+    target_021e217c[], target_021e2158[], target_021e218c[], gMessageBank[];
+extern SceneCallback gNoCallback;
 void LoadTwoResources(u8 *), SetMasterVolume(u8 *, int, int),
-    LoadScreenTilemap(u8 *, u8 *, int, int), SetProfileControlsVisibility(u8 *),
-    SetControlVisibility(u8 *, int), SelectProfileMenuItem(u8 *, int),
-    SeekControlAnimationToEnd(u8 *), SetControlOffsetY(u8 *, int),
-    target_021e044c(u8 *, u8 *), ShowControlWithParams(u8 *, int, int, int, int),
-    SetSpriteAnimationIndex(u8 *, int), SetMenuMessageTextExpanded(u8 *, u8 *),
-    StartSoundStreamIfInactive(u8 *), ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int);
+    LoadScreenTilemap(BgLayer *, u8 *, int, int), SetProfileControlsVisibility(FactoryScene *),
+    SetControlVisibility(void *, int), ShowControlWithParams(void *, int, int, int, int),
+    SetSpriteAnimationIndex(void *, int), SetMessageWindowText(void *, u8 *),
+    StartSoundStreamIfInactive(FactoryMicInput *),
+    ActivateButtonAndPlaySound(FactoryScene *, FactorySprite *, int, int, int);
 u8 *GetMessageString(u8 *, int);
 }
-struct Display {
-  u8 p[16];
-  unsigned primary;
-  u8 skip[0x124];
-  unsigned secondary;
-};
-extern "C" Display gScreens;
 
-extern "C" void OpenProfileEntryScreen(u8 *s) {
+/* Opens the microphone test (FACTORY_STEP_OPEN_MIC_TEST): turns the volume
+ * down, shows BG0-BG2 on both screens with the test's tilemaps, the meter
+ * and its back button, makes FACTORY_STEP_MIC_METER the scene's step,
+ * starts the microphone, clears the level history and fades in. */
+extern "C" void OpenMicTest(FactoryScene *scene) {
   LoadTwoResources(target_021e2064);
-  SetMasterVolume(target_020ca010, 50, 1);
-  gScreens.secondary |= 7;
-  gScreens.primary |= 9;
-  LoadScreenTilemap(target_021a0b20, target_021e212c, 0, 0);
-  LoadScreenTilemap(gSubBg1, target_021e217c, 0, 0);
-  LoadScreenTilemap(gBgLayers, target_021e2158, 0, 0);
-  LoadScreenTilemap(target_021a0b0c, target_021e218c, 0, 0);
-  SetProfileControlsVisibility(s);
-  SetControlVisibility(s + 19640, 1);
-  SetControlVisibility(s + 20592, 1);
-  SetSpriteAnimationIndex(s + 0x5138, 36);
-  SetControlVisibility(s + 17952, 1);
-  SetControlVisibility(s + 18168, 0);
-  SetControlVisibility(s + 18536, 0);
-  SetControlVisibility(s + 18904, 1);
+  SetMasterVolume(target_020ca010, FACTORY_MIC_VOLUME, 1);
+  gScreens[SCREEN_SUB].layers |= SCREEN_LAYER_BG0 | FACTORY_LAYER_BG1 | SCREEN_LAYER_BG2;
+  gScreens[SCREEN_MAIN].layers |= SCREEN_LAYER_BG0 | SCREEN_LAYER_BG3;
+  LoadScreenTilemap(&gSubBg0, target_021e212c, 0, 0);
+  LoadScreenTilemap(&gSubBg1, target_021e217c, 0, 0);
+  LoadScreenTilemap(&gBgLayers[0], target_021e2158, 0, 0);
+  LoadScreenTilemap(&gMainBg3, target_021e218c, 0, 0);
+  SetProfileControlsVisibility(scene);
+  SetControlVisibility(&scene->titleList, 1);
+  SetControlVisibility(&scene->titleSprites[2], 1);
+  SetSpriteAnimationIndex(scene->titleSprites[2].image, FACTORY_TITLE_MIC);
+  SetControlVisibility(&scene->buttonList, 1);
+  SetControlVisibility(&scene->buttons[FACTORY_BUTTON_BACK], 0);
+  SetControlVisibility(&scene->buttons[FACTORY_BUTTON_CANCEL], 0);
+  SetControlVisibility(&scene->buttons[FACTORY_BUTTON_MIC_BACK], 1);
   {
-    MemberCallbackRecord cb = target_021e17a0[33];
-    cb.encodedThisAdjustment -= 112;
-    *(MemberCallbackRecord *)(s + 19012) = cb;
+    SceneCallback cb = gFactorySteps[FACTORY_STEP_CLOSE_MIC];
+    cb.adjust -= SCENE_CALLBACK_ADJUST;
+    scene->buttons[FACTORY_BUTTON_MIC_BACK].press = cb;
   }
-  SetControlVisibility(s + 19272, 0);
-  SetControlVisibility(s + 16048, 1);
+  SetControlVisibility(&scene->buttons[FACTORY_BUTTON_OK], 0);
+  SetControlVisibility(&scene->micList, 1);
   {
-    MemberCallbackRecord cb = target_021e17a0[13];
-    cb.encodedThisAdjustment -= 112;
-    *(MemberCallbackRecord *)(s + 148) = cb;
+    SceneCallback cb = gFactorySteps[FACTORY_STEP_MIC_METER];
+    cb.adjust -= SCENE_CALLBACK_ADJUST;
+    scene->base.control.step = cb;
   }
-  SetMenuMessageTextExpanded(s + 0x23e8, GetMessageString(gMessageBank, 0x180007));
-  StartSoundStreamIfInactive(s + 0x10b88);
-  for (int i = 0; i < 8; i++)
-    ((int *)(s + 0x11bc0))[i] = 0;
-  ShowControlWithParams(s + 0x5438, 1, 16, 1, 1);
-  *(MemberCallbackRecord *)(s + 0x54ec) = gNoCallback;
-  ActivateButtonAndPlaySound(s, s + 0x3f88, 0, 0, 0);
+  SetMessageWindowText(scene->base.messageWindow, GetMessageString(gMessageBank, FACTORY_MSG_MIC_HELP));
+  StartSoundStreamIfInactive(&scene->micInput);
+  for (int i = 0; i < FACTORY_MIC_HISTORY; i++)
+    scene->micHistory[i] = 0;
+  ShowControlWithParams(&scene->fade, FACTORY_FADE_IN, FACTORY_FADE_COLOR, 1, 1);
+  scene->fade.done = gNoCallback;
+  ActivateButtonAndPlaySound(scene, &scene->micMeter, 0, 0, 0);
 }

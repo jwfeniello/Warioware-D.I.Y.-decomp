@@ -4,7 +4,7 @@
 #define DestroyArray target_020b6020_a4
 #define DestructWidget_02012898 target_02012898
 #define DestructWidgetList_02012908 target_02012908_a1
-#define DestructImageBufferC target_02008c44_a1
+#define DestructTilemap target_02008c44_a1
 #define DestroySoundHandle target_02005b70_a1
 #define DestructImageBuffer target_01ff81fc_a1
 #define gMessageBank target_021a2760
@@ -32,7 +32,7 @@ extern "C" s32 DestructWidget_02012898(...);
 extern "C" s32 target_02012898_a1(GraphicsWidget *); /* DestructWidget_02012898 */
 extern "C" u32 *target_01ff81fc(...);          /* DestructImageBuffer */
 extern "C" u32 *DestructImageBuffer(GraphicsSurface *);
-extern "C" u32 *DestructImageBufferC(GraphicsImageC *);
+extern "C" u32 *DestructTilemap(GraphicsImageC *);
 extern "C" u32 *DestructTextPanel(void *);
 extern "C" u8 target_02205888[]; /* passed to DestructSceneBase */
 extern "C" u8 target_022059f8[]; /* vtable at 0 */
@@ -46,7 +46,7 @@ extern "C" void DestroyArray(void *, s32, s32, void *);
  * and drops the alias declarations, so the calls need these. */
 /* DestroyArray, variadic: the destructors passed to it have different types. */
 extern "C" void target_020b6020(...);
-extern "C" u32 *target_02008c44(GraphicsImageC *); /* DestructImageBufferC */
+extern "C" u32 *target_02008c44(GraphicsImageC *); /* DestructTilemap */
 extern "C" s32 target_02005b70(GraphicsSound *); /* DestroySoundHandle */
 extern "C" void *target_0203553c(void *, void *); /* DestructSceneBase */
 extern "C" s32 **target_0203aa6c(void *); /* DestructMenuWidget */
@@ -127,12 +127,12 @@ extern "C" void * DestructGraphicsEditorPanel_021f6b84(GraphicsObjectMenu *menu)
   DestructWidgetList_02012908(&menu->menuList);
   DestroySoundHandle(&menu->dragSound);
   DestroySoundHandle(&menu->soundEffects);
-  DestructImageBufferC(&menu->tilemaps[5]);
-  DestructImageBufferC(&menu->tilemaps[4]);
-  DestructImageBufferC(&menu->tilemaps[3]);
-  DestructImageBufferC(&menu->tilemaps[2]);
-  DestructImageBufferC(&menu->tilemaps[1]);
-  DestructImageBufferC(&menu->tilemaps[0]);
+  DestructTilemap(&menu->tilemaps[5]);
+  DestructTilemap(&menu->tilemaps[4]);
+  DestructTilemap(&menu->tilemaps[3]);
+  DestructTilemap(&menu->tilemaps[2]);
+  DestructTilemap(&menu->tilemaps[1]);
+  DestructTilemap(&menu->tilemaps[0]);
   DestructImageBuffer(&menu->images25A0[1]);
   DestructImageBuffer(&menu->images25A0[0]);
   DestroyArray(menu->animationPreviews, 4, 0x28, target_01ff81fc);

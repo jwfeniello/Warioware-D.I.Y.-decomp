@@ -9,7 +9,7 @@
 #define EnableIrq target_02094b58
 #define PM_SetLCDPower target_0209c234
 #define EnableInterrupts_021ea1ec target_021ea1ec
-#define SetSceneDirtyFlag target_020022b0_a2
+#define ReturnToPreviousScene target_020022b0_a2
 #define ApplyDisplaySettings target_02003e9c_a2
 #define Call_InitSaveWorkerSession target_020263d8_a5
 #define InitWideStringNameEntry target_02020b98
@@ -38,7 +38,7 @@ s32 EnableIrq();
 s32 OS_WaitVBlankIntr();
 s32 PM_SetLCDPower();
 u16 EnableInterrupts_021ea1ec();
-void  SetSceneDirtyFlag();
+void  ReturnToPreviousScene();
 void  ApplyDisplaySettings();
 void  Call_InitSaveWorkerSession();
 void * InitWideStringNameEntry();
@@ -82,6 +82,6 @@ void InitTransferDeviceAndDisplay(void *arg0) {
     OS_WaitVBlankIntr();
     GX_DispOn();
     *(s32 *)0x04001000 |= 0x10000;
-    SetSceneDirtyFlag(M2C_FIELD(arg0, void **, 0x10), 0x04001000);
+    ReturnToPreviousScene(M2C_FIELD(arg0, void **, 0x10), 0x04001000);
 }
 

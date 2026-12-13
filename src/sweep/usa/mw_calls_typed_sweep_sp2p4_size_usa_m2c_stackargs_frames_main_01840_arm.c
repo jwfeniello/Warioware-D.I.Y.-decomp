@@ -4,8 +4,8 @@
 #define DrawAlignedSpriteLabel target_02041598
 #define SetControlVisibility target_0200ea20
 #define SetEntryAnimation target_02011960
-#define ConfigureSceneControlText target_0204128c
-#define DrawTwoLineTextPreview target_020416b0
+#define DrawCaseHeader target_0204128c
+#define DrawCaseText target_020416b0
 #define FormatRecordLabelText target_02042e48
 /* NAMES END */
 typedef unsigned int u32;
@@ -18,9 +18,9 @@ typedef s32 M2C_UNK;
 
 void SetControlVisibility(void *, s32);
 void SetEntryAnimation(void *, s32, s32);
-void ConfigureSceneControlText(void *, void *);
+void DrawCaseHeader(void *, void *);
 void DrawAlignedSpriteLabel(void *, M2C_UNK *, M2C_UNK *, s32, s32, u8, u8, u8, u8, u8);
-void DrawTwoLineTextPreview(void *, void *, s32);
+void DrawCaseText(void *, void *, s32);
 void FormatRecordLabelText(M2C_UNK *, void *, s32);
 
 void DrawMenuSubPageEntry(void *arg0, void *arg1, s32 arg2) {
@@ -73,9 +73,9 @@ void DrawMenuSubPageEntry(void *arg0, void *arg1, s32 arg2) {
             SetEntryAnimation(temp_r0_2, 0, M2C_FIELD(arg0, s32 *, 0x1C8) + (M2C_FIELD(arg1, u8 *, 0xA5) * 3));
         }
         M2C_FIELD(arg1, s8 *, 0xA3) = 0;
-        DrawTwoLineTextPreview(arg0, arg1 + 0x5B, 1);
+        DrawCaseText(arg0, arg1 + 0x5B, 1);
         M2C_FIELD(arg0, s32 *, 0x1CC) = arg2;
-        ConfigureSceneControlText(arg0, arg1);
+        DrawCaseHeader(arg0, arg1);
     }
 }
 

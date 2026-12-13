@@ -2,33 +2,42 @@
 #define SizeMenuScrollBar ov009_021e0098_usa_SizeMenuScrollBar
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
-typedef unsigned char u8;
-extern "C" void SetControlVisibility(u8 *, int);
+#include "wwdiy/message_board.h"
+extern "C" void SetControlVisibility(void *, int);
 
-extern "C" void SizeMenuScrollBar(u8 *s) {
-  if ((*(int *)(s + 0x11258)) < 8) {
-    SetControlVisibility(s + 0xd3f0, 0);
+/* Sizes the scroll bar thumb for the number of threads (called by the
+ * setup): with fewer than eight threads the bar is hidden. Otherwise the
+ * thumb is 7 / threadCount of BOARD_THUMB_SPAN pixels plus 16, made of
+ * 16-pixel pieces from BOARD_THUMB_TOP (the last one shorter); the unused
+ * pieces get the y of the last one, its ends sit 8 pixels outside it, and
+ * thumbTravel is what is left down to BOARD_THUMB_TRAVEL_END. The second
+ * loop reads and writes the sprites one index lower than the first, as
+ * the retail code does; PositionMenuScrollBar sets them again from thumbY
+ * every frame. */
+extern "C" void SizeMenuScrollBar(MessageBoard *board) {
+  if (board->threadCount < BOARD_PAGE_ROWS + 1) {
+    SetControlVisibility(&board->scrollBarList, 0);
     return;
   }
-  int left = ((7 * 4096 / (*(int *)(s + 0x11258))) * 102) / 4096 + 16;
-  int count = left / 16;
+  int left = ((BOARD_PAGE_ROWS * 4096 / board->threadCount) * BOARD_THUMB_SPAN) / 4096 + BOARD_THUMB_PIECE_HEIGHT;
+  int count = left / BOARD_THUMB_PIECE_HEIGHT;
   count++;
   for (int i = 0; i < count; i++) {
-    if (left >= 16) {
-      *(short *)(s + i * 368 + 0xd64e) = *(int *)(s + i * 4 + 0x11288) =
-          33 + i * 16;
+    if (left >= BOARD_THUMB_PIECE_HEIGHT) {
+      board->scrollBar[BOARD_BAR_THUMB + i].y = board->thumbY[i] =
+          BOARD_THUMB_TOP + i * BOARD_THUMB_PIECE_HEIGHT;
     } else {
-      *(short *)(s + i * 368 + 0xd64e) = *(int *)(s + i * 4 + 0x11288) =
-          33 + (i - 1) * 16 + left;
+      board->scrollBar[BOARD_BAR_THUMB + i].y = board->thumbY[i] =
+          BOARD_THUMB_TOP + (i - 1) * BOARD_THUMB_PIECE_HEIGHT + left;
     }
-    left -= 16;
+    left -= BOARD_THUMB_PIECE_HEIGHT;
   }
-  for (int i = count; i < 7; i++) {
-    int y = *(short *)(s + count * 368 + 0xd4de);
-    *(int *)(s + i * 4 + 0x11288) = y;
-    *(short *)(s + i * 368 + 0xd4de) = y;
+  for (int i = count; i < BOARD_THUMB_PIECES; i++) {
+    int y = board->scrollBar[count].y;
+    board->thumbY[i] = y;
+    board->scrollBar[i].y = y;
   }
-  *(short *)(s + 0xe05e) = (*(int *)(s + 0x11288)) - 8;
-  *(short *)(s + 0xe1ce) = (*(int *)(s + 0x112a0)) + 8;
-  (*(int *)(s + 0x11284)) = 137 - *(short *)(s + 0xe1ce);
+  board->scrollBar[BOARD_BAR_THUMB_TOP].y = board->thumbY[0] - 8;
+  board->scrollBar[BOARD_BAR_THUMB_BOTTOM].y = board->thumbY[BOARD_THUMB_PIECES - 1] + 8;
+  board->thumbTravel = BOARD_THUMB_TRAVEL_END - board->scrollBar[BOARD_BAR_THUMB_BOTTOM].y;
 }

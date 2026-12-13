@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RefreshObjectAnimationSlotPreviews ov019_021f8e24_usa_RefreshObjectAnimationSlotPreviews
 #define SetFlagAndRefresh_0200d480 target_0200d480
+#define gSaveWriteRecord target_021cb850
 #define HasObjectAnimationFrames target_0203099c
 #define SetEntryAnimation target_02011960
 #define gSaveManagerHigh target_021cad24
@@ -18,8 +19,8 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
 extern "C" {
-/* target_021cb850 is CurrentGame; data_021cad24 + 0xB2C is the same word. */
-extern u8 *target_021cb850, gSaveManagerHigh[];
+/* gSaveWriteRecord is CurrentGame; data_021cad24 + 0xB2C is the same word. */
+extern u8 *gSaveWriteRecord, gSaveManagerHigh[];
 int HasObjectAnimationFrames(u8 *game, int object, int art);
 void SetObjectAnimationPreviewParams(EditorSprite *, u8 *game, int object, int art, int),
     SetFlagAndRefresh_0200d480(void *animation),
@@ -47,7 +48,7 @@ void SetObjectAnimationPreviewParams(EditorSprite *, u8 *game, int object, int a
  * other entries get animation 0). */
 extern "C" void RefreshObjectAnimationSlotPreviews(MicrogameEditor *editor) {
   for (int i = 0; i < ARTS_PER_OBJECT; ++i) {
-    u8 **save = &target_021cb850;
+    u8 **save = &gSaveWriteRecord;
     if (HasObjectAnimationFrames(*save, editor->chosenObject, i)) {
       SetObjectAnimationPreviewParams(&editor->artPreview, *save, editor->chosenObject, i, 0);
       editor->artPreview.speedOverride = -1;

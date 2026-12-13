@@ -4,8 +4,8 @@
 #define SetMenuSlotPointer main_02042bf4_usa_context
 #define SetMenuSpriteSlotPointer main_02042b98_usa_context
 #define GetRecordBarChartValue main_02042d84_usa_context
-#define SetRecordCoordinates target_02042520
-#define SetMenuSpritePosition target_02042568
+#define PlaceCaseSprite234 target_02042520
+#define PlaceCaseDateSprite target_02042568
 #define SetMenuSlotWidthFromTable target_02042604
 #define GetRecordStatPrimary target_0202a5a0
 #define GetRecordStatSecondary target_0202a5c0
@@ -16,8 +16,8 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
- SetRecordCoordinates();
- SetMenuSpritePosition();
+ PlaceCaseSprite234();
+ PlaceCaseDateSprite();
  SetMenuSlotWidthFromTable();
 extern s32 GetRecordStatPrimary();
 extern s32 GetRecordStatSecondary();
@@ -33,7 +33,7 @@ void SetRecordSlotPointer(s32 arg0, s32 arg1, s32 arg2) {
     if (arg2 == 0) {
         return;
     }
-    SetRecordCoordinates((void *) arg0, arg1, (void *) arg2);
+    PlaceCaseSprite234((void *) arg0, arg1, (void *) arg2);
 }
 
 void SetMenuSlotPointer(s32 arg0, s32 arg1, s32 arg2) {
@@ -61,7 +61,7 @@ void SetMenuSpriteSlotPointer(s32 arg0, s32 arg1, s32 arg2) {
     if (arg2 == 0) {
         return;
     }
-    SetMenuSpritePosition((void *) arg0, arg1, (void *) arg2);
+    PlaceCaseDateSprite((void *) arg0, arg1, (void *) arg2);
 }
 
 u32 GetRecordBarChartValue(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {

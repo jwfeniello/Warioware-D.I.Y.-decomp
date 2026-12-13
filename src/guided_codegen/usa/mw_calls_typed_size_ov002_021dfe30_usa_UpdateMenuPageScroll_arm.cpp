@@ -1,81 +1,71 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateMenuPageScroll ov002_021dfe30_usa_UpdateMenuPageScroll
+#define UpdateShopFrame ov002_021dfe30_usa_UpdateMenuPageScroll
+#define HideLayerForZoom target_021eb3c0
+#define gTutorialScript target_021cc990
 #define IsTutorialScriptDone target_02034e88
 #define UpdateSceneLayerScroll target_02038cf0
-#define AdvanceMenuMusicSequence target_021ec888
-#define UpdateMenuTextScroll target_020437b0
+#define UpdatePreviewMusic target_021ec888
+#define UpdateMessageWindow target_020437b0
 #define UpdatePromptPaletteCycle target_020378f8
 #define UpdateScrollWithSpeedButton target_02038d04
 #define SetControlVisibility target_0200ea20
 #define SetMenuZoomScale target_021eb3fc
-#define ClearModeInputFlag target_021eb3c0
-#define gScreens target_020c94f4
-#define SetMenuEntryAnimationState target_021eb1ec
-#define QueueCanvasToVramDmaCopy target_01ff87fc
-#define LoadTileResourceAt target_02008fac
-#define UpdateAnimationTimer target_0200d814
-#define StartWidgetMotionDefault target_0200d75c
-#define SetWidgetListVisibility target_020116a4
-#define ActivateButtonAndPlaySound target_02037bd4
-#define ShowMenuEntryControl target_021e647c
 /* NAMES END */
 typedef unsigned char u8;
-struct Receiver {
-  u8 base[56];
-};
-struct Parent {
-  int entry;
-};
-struct Scene : Receiver, Parent {};
-typedef void (Scene::*Action)();
-typedef void (Parent::*Binding)();
-struct Flags {
+#include "wwdiy/shop.h"
+
+/* Bits of the message window's byte at +0xCC (SceneBase.messageWindow;
+ * 0x24B4 in the scene). */
+struct MessageWindowFlags {
   u8 low : 3, focus : 1, rest : 4;
 };
-struct View {
+/* The scene's control's virtual functions: slot 3 updates it. */
+struct ControlVirtuals {
   virtual void a();
   virtual void b();
   virtual void c();
   virtual void update(int);
 };
 extern "C" {
-extern u8 target_021cc990[], gScreens[], target_021a0b0c[];
-extern int target_021a2bdc, target_021a2c04, target_020c0b64;
-extern Action target_021ef7c0[];
+extern u8 gTutorialScript[];  /* the tutorial script state */
 int IsTutorialScriptDone(u8 *);
-void UpdateSceneLayerScroll(u8 *), AdvanceMenuMusicSequence(u8 *), UpdateMenuTextScroll(u8 *),
-    UpdatePromptPaletteCycle(u8 *, int, int), UpdateScrollWithSpeedButton(u8 *),
-    SetControlVisibility(u8 *, int), SetMenuZoomScale(u8 *), ClearModeInputFlag(u8 *),
-    SetMenuEntryAnimationState(u8 *, int, int), QueueCanvasToVramDmaCopy(u8 *, int, int, int, int),
-    LoadTileResourceAt(u8 *, int, u8 *), UpdateAnimationTimer(u8 *),
-    StartWidgetMotionDefault(u8 *, int, int, short, short, int),
-    SetWidgetListVisibility(u8 *, int), ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int),
-    ShowMenuEntryControl(u8 *, int, int);
+void UpdateSceneLayerScroll(ShopScene *), UpdatePreviewMusic(ShopScene *), UpdateMessageWindow(u8 *),
+    UpdatePromptPaletteCycle(ShopScene *, int, int), UpdateScrollWithSpeedButton(ShopScene *),
+    SetControlVisibility(MenuSprite *, int), SetMenuZoomScale(ShopScene *), HideLayerForZoom(ShopScene *);
 }
-struct State {
+/* Bit 0 of the byte at +0x2C of a sprite (inside its motion). */
+struct MotionState {
   u8 active : 1, other : 7;
 };
 
-extern "C" void UpdateMenuPageScroll(u8 *s) {
-  UpdateSceneLayerScroll(s);
-  if (s[0x2ea1c])
-    AdvanceMenuMusicSequence(s);
-  UpdateMenuTextScroll(s + 0x23e8);
-  ((View *)(s + 56))->update(*(int *)(s + (*(int **)s)[-3] + 28));
-  UpdatePromptPaletteCycle(s, 16, *(int *)(s + (*(int **)s)[-3] + 28));
-  if (*(int *)(s + 0x2324))
-    UpdateScrollWithSpeedButton(s);
-  if (!IsTutorialScriptDone(target_021cc990) && !((State *)(s + 0x1792c))->active)
-    SetControlVisibility(s + 0x17a70, ((Flags *)(s + 0x24b4))->focus);
-  if ((*(int *)(s + 0x2dc7c)) == (*(int *)(s + 0x2dc78)))
+/* The shop's frame update (vtable slot 5): scrolls the layers, advances
+ * the shop music while it plays, updates the message window and the
+ * scene's control (passing the frame time kept in the virtual base),
+ * cycles the prompt palette, and shows sprites17900[1] while the message
+ * window has the focus and no tutorial runs. Then moves the zoom one step
+ * towards zoomTarget; on reaching it, HideLayerForZoom. The virtual base
+ * is found through the vtable (offset at vtable[-3]), as C++ does. */
+extern "C" void UpdateShopFrame(ShopScene *scene) {
+  u8 *s = (u8 *)scene;
+  UpdateSceneLayerScroll(scene);
+  if (scene->musicPlaying)
+    UpdatePreviewMusic(scene);
+  UpdateMessageWindow(scene->base.messageWindow);
+  ((ControlVirtuals *)&scene->base.control)->update(*(int *)(s + (*(int **)s)[-3] + 28));
+  UpdatePromptPaletteCycle(scene, 16, *(int *)(s + (*(int **)s)[-3] + 28));
+  if (*(int *)(scene->base.helpText + 0x40)) /* SceneBase + 0x2324 */
+    UpdateScrollWithSpeedButton(scene);
+  if (!IsTutorialScriptDone(gTutorialScript) &&
+      !((MotionState *)((u8 *)&scene->sprites17900[0] + 0x2c))->active)
+    SetControlVisibility(&scene->sprites17900[1],
+                         ((MessageWindowFlags *)(scene->base.messageWindow + 0xcc))->focus);
+  if (scene->zoom == scene->zoomTarget)
     return;
-  (*(int *)(s + 0x2dc7c)) += (*(int *)(s + 0x2dc80));
-  SetMenuZoomScale(s);
-  if (((*(int *)(s + 0x2dc80)) > 0 &&
-       (*(int *)(s + 0x2dc7c)) >= (*(int *)(s + 0x2dc78))) ||
-      ((*(int *)(s + 0x2dc80)) < 0 &&
-       (*(int *)(s + 0x2dc7c)) <= (*(int *)(s + 0x2dc78)))) {
-    (*(int *)(s + 0x2dc7c)) = (*(int *)(s + 0x2dc78));
-    ClearModeInputFlag(s);
+  scene->zoom += scene->zoomStep;
+  SetMenuZoomScale(scene);
+  if ((scene->zoomStep > 0 && scene->zoom >= scene->zoomTarget) ||
+      (scene->zoomStep < 0 && scene->zoom <= scene->zoomTarget)) {
+    scene->zoom = scene->zoomTarget;
+    HideLayerForZoom(scene);
   }
 }

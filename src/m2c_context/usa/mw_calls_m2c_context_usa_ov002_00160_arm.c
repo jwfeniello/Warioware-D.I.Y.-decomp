@@ -19,7 +19,7 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/shop.h"
 
 extern s32 GetSaveTableEntryC1E();
 extern s32 GetSaveTableEntryCD4();
@@ -30,58 +30,67 @@ extern s32 GetSaveTableEntryFA8();
 extern s32 GetSaveTableEntry2154();
 extern s32 GetSaveTableEntry220A();
 
-s32 GetSaveTableEntryC1EOrCD4(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    switch (arg1) {
+/* Reads one of a pair of per-slot u16 stat tables of the save
+ * (SaveRecord.stat*: the primary table for `table` 0, the secondary one for
+ * 1, as named); 0 for other tables. SortMenuEntriesByScore passes these to
+ * CollectScoredMenuEntries. */
+s32 GetSaveTableEntryC1EOrCD4(s32 *save, s32 table, s32 slot, s32 extra) {
+    switch (table) {
     case 0:
-        return (s32) GetSaveTableEntryC1E((s32) arg0, arg2, arg3);
+        return (s32) GetSaveTableEntryC1E((s32) save, slot, extra);
     case 1:
-        return (s32) GetSaveTableEntryCD4((s32) arg0, arg2, arg3);
+        return (s32) GetSaveTableEntryCD4((s32) save, slot, extra);
     default:
         return 0;
     }
 }
 
-s32 GetSaveTableEntry2154Or220A(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    switch (arg1) {
+/* The same for another pair of tables. */
+s32 GetSaveTableEntry2154Or220A(s32 *save, s32 table, s32 slot, s32 extra) {
+    switch (table) {
     case 0:
-        return (s32) GetSaveTableEntry2154((s32) arg0, arg2, arg3);
+        return (s32) GetSaveTableEntry2154((s32) save, slot, extra);
     case 1:
-        return (s32) GetSaveTableEntry220A((s32) arg0, arg2, arg3);
+        return (s32) GetSaveTableEntry220A((s32) save, slot, extra);
     default:
         return 0;
     }
 }
 
-s32 GetSaveTableEntryEF2OrFA8(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    switch (arg1) {
+/* The same for another pair of tables. */
+s32 GetSaveTableEntryEF2OrFA8(s32 *save, s32 table, s32 slot, s32 extra) {
+    switch (table) {
     case 0:
-        return (s32) GetSaveTableEntryEF2((s32) arg0, arg2, arg3);
+        return (s32) GetSaveTableEntryEF2((s32) save, slot, extra);
     case 1:
-        return (s32) GetSaveTableEntryFA8((s32) arg0, arg2, arg3);
+        return (s32) GetSaveTableEntryFA8((s32) save, slot, extra);
     default:
         return 0;
     }
 }
 
-s32 GetSaveTableEntryD88OrE3E(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    switch (arg1) {
+/* The same for another pair of tables. */
+s32 GetSaveTableEntryD88OrE3E(s32 *save, s32 table, s32 slot, s32 extra) {
+    switch (table) {
     case 0:
-        return (s32) GetSaveTableEntryD88((s32) arg0, arg2, arg3);
+        return (s32) GetSaveTableEntryD88((s32) save, slot, extra);
     case 1:
-        return (s32) GetSaveTableEntryE3E((s32) arg0, arg2, arg3);
+        return (s32) GetSaveTableEntryE3E((s32) save, slot, extra);
     default:
         return 0;
     }
 }
 
-s32 IsMenuRecordValid(void *arg0, s32 arg1) {
-    if (arg1 == 0) {
+/* Whether a ranked entry is set: not null, with an index and a nonzero
+ * value. The entry comes in as an int, as the matched code was compiled. */
+s32 IsMenuRecordValid(void *scene, s32 entry) {
+    if (entry == 0) {
         return 0;
     }
-    if (M2C_FIELD(arg1, s8 *, 1) == -1) {
+    if (((ShopRankEntry *) entry)->index == -1) {
         return 0;
     }
-    if (M2C_FIELD(arg1, u16 *, 2) != 0) {
+    if (((ShopRankEntry *) entry)->value != 0) {
         return 1;
     }
     return 0;

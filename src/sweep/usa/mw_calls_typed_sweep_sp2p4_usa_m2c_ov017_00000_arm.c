@@ -130,7 +130,7 @@ void OnGraphicsMode9OptionSelected(GraphicsEditor *editor) {
     variant = 0;
     if (subEdit == 0) {
         isRecordSlot = 1;
-        if ((gGraphicsEditTarget != GRAPHICS_EDIT_RECORD_SLOT) && (gGraphicsEditTarget != GRAPHICS_EDIT_RECORD_SLOT_PART)) {
+        if ((gGraphicsEditTarget != GRAPHICS_EDIT_COMIC_PANEL) && (gGraphicsEditTarget != GRAPHICS_EDIT_COMIC_PANEL_PART)) {
             isRecordSlot = 0;
         }
         if ((isRecordSlot != 0) && (editor->tool9OptionGroup.selected == 4)) {
@@ -139,7 +139,7 @@ void OnGraphicsMode9OptionSelected(GraphicsEditor *editor) {
     }
     if (subEdit != 0) {
         isRecordSlot2 = 1;
-        if ((gGraphicsEditTarget != GRAPHICS_EDIT_RECORD_SLOT) && (gGraphicsEditTarget != GRAPHICS_EDIT_RECORD_SLOT_PART)) {
+        if ((gGraphicsEditTarget != GRAPHICS_EDIT_COMIC_PANEL) && (gGraphicsEditTarget != GRAPHICS_EDIT_COMIC_PANEL_PART)) {
             isRecordSlot2 = 0;
         }
         if ((isRecordSlot2 != 0) && (editor->tool9OptionGroup.selected == 4)) {

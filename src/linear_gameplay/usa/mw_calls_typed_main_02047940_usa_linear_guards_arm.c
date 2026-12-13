@@ -6,18 +6,24 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
 
-s32 IsAnimationFinished(void * arg0) {
-    u32 value0;
-    u32 value1;
-    u32 value2;
-    u16 value3;
-    value0 = *(u32 *)((((u32)arg0) + 0x24));
-    value1 = *(u32 *)((((u32)arg0) + 0x20));
-    value2 = *(u32 *)(((u32)arg0));
-    value3 = *(u16 *)((value1 + ((value0 - 0x1) * 0xcu)));
-    if (((s32)(value2) >= (s32)((value3 << 0xcu)))) {
-    } else {
-    }
-    return (((s32)(value2) >= (s32)((value3 << 0xcu))) ? 1 : 0);
-}
+/* A keyframe of a control's motion; the frame it ends at first. */
+typedef struct MotionFrame {
+    u16 end;
+    u16 pad[5];
+} MotionFrame;
 
+/* A control's motion (control + 0x24): its time (20.12), and its keyframes
+ * at + 0x20 with their count at + 0x24. */
+typedef struct Motion {
+    s32 time;
+    u32 pad4[7];
+    MotionFrame *frames;
+    u32 count;
+} Motion;
+
+/* Whether a motion has reached the end of its last keyframe. */
+s32 IsAnimationFinished(Motion *motion) {
+    u16 end;
+    end = motion->frames[motion->count - 1].end;
+    return ((motion->time >= (end << 0xcu)) ? 1 : 0);
+}

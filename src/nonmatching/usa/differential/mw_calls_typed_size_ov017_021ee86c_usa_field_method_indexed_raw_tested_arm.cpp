@@ -5,6 +5,7 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define GetObjectArtRate target_020310a4
 #define GetObjectArtFrameCount target_02031458
+#define gSaveWriteRecord target_021cb850
 #define gGraphicsEditFrame target_021a2c88
 /* NAMES END */
 typedef unsigned int u32;
@@ -14,7 +15,7 @@ typedef unsigned char u8;
 
 extern "C" u32 GetObjectArtFrameCount(s32, s32, s32);
 extern "C" s32 GetObjectArtRate(s32, s32, s32);
-extern "C" s32 target_021cb850[];
+extern "C" s32 gSaveWriteRecord[];
 extern "C" s32 gGraphicsEditObject;
 extern "C" s32 gGraphicsEditAnimation;
 extern "C" s32 gGraphicsEditFrame;
@@ -51,7 +52,7 @@ struct Scene {
 extern "C" void ov017_021ee86c_usa_field_method_indexed_raw(Scene *self)
 {
     u32 cur = self->counter;
-    s32 *g = target_021cb850;
+    s32 *g = gSaveWriteRecord;
     u32 n;
     u32 d;
     u32 v;

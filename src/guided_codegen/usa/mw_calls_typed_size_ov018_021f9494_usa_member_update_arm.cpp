@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InvokeCallbackAndRefreshChild ov018_021f9494_usa_member_update
 #define DynamicCast target_020b6384
-#define HideTransferPromptControls target_020387d4
+#define CancelPromptWindow target_020387d4
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
@@ -18,7 +18,7 @@ typedef void (Receiver::*Callback)(void *);
   }
 extern "C" u8 target_020c0544[], target_020c165c[];
 extern "C" void *DynamicCast(void *, void *, void *, int);
-extern "C" void HideTransferPromptControls(void *);
+extern "C" void CancelPromptWindow(void *);
 
 /* Calls callback34F4 on the parent, then hides the parent's prompt
  * controls if it is of class 020c165c. */
@@ -28,5 +28,5 @@ extern "C" void InvokeCallbackAndRefreshChild(SongGeneratorPanel *panel) {
   if (p)
     p = DynamicCast(p, target_020c0544, target_020c165c, -1);
   if (p)
-    HideTransferPromptControls(p);
+    CancelPromptWindow(p);
 }

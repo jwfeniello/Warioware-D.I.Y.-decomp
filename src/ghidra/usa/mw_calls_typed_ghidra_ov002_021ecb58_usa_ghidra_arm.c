@@ -1,9 +1,10 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateMenuMusicTrackParams ov002_021ecb58_usa_ghidra
+#define PlayPreviewDrum ov002_021ecb58_usa_ghidra
 #define ShiftLeft6 target_020346b8
 #define NNS_SndArcPlayerStartSeqArcEx target_0208e9f8
 #define GetTempoScaledValue target_02034698
+#define gShopPanByIndex target_021ed434
+#define gShopVolumeByIndex target_021ed43c
 #define NNS_SndPlayerSetVolume target_0208c368
 #define NNS_SndPlayerSetTrackPitch target_0208c3b0
 #define SndPlayerSetTrackPan target_0208c3d0
@@ -17,40 +18,48 @@ typedef unsigned char u8;
 typedef unsigned int uint;
 typedef unsigned char byte;
 typedef unsigned short ushort;
-typedef int bool;
 typedef unsigned char undefined;
 extern s32 ShiftLeft6();
 extern s32 NNS_SndArcPlayerStartSeqArcEx();
 extern u16 GetTempoScaledValue();
-extern u8 target_021ed434[];
-extern u8 target_021ed43c[];
+extern u8 gShopPanByIndex[];   /* pan by index, {-64, -32, 0, 32, 64} */
+extern u8 gShopVolumeByIndex[];   /* volume by index, {0, 32, 64, 96, 127} */
 extern void NNS_SndPlayerSetVolume();
 extern void NNS_SndPlayerSetTrackPitch();
 extern void SndPlayerSetTrackPan();
 extern void NNS_SndPlayerSetTempoRatio();
 
-void UpdateMenuMusicTrackParams(undefined *arg0,undefined *arg1,undefined *arg2,int arg3,int arg4)
+/* ShopScene.sound2EA5C, the drums' sound handle (wwdiy/shop.h). */
+#define DRUM_HANDLE(scene) ((scene) + 0x2ea5c)
+#define DRUM_ARCHIVE 6               /* sequence archive of the drum kits */
+#define KIT_DRUMS 14                 /* MUSIC_DRUM_IDS of wwdiy/music.h */
+
+/* Plays drum `drum` of `pattern` (MusicPattern, read as bytes) on sound
+ * player `player` with the drum handle: sequence archive 6, sequence
+ * drum_kit (0x10E) * 14 + drum, the rhythm track's volume (0x104) and pan
+ * (0x109) from the tables, and the song's tempo (song byte 1; 120 bpm for
+ * -1) as tempo ratio and pitch. */
+void PlayPreviewDrum(undefined *scene,undefined *song,undefined *pattern,int player,int drum)
 
 {
-  byte bVar1;
-  ushort uVar2;
-  int arg2_00;
-  int arg0_00;
-  
-  NNS_SndArcPlayerStartSeqArcEx((int)(arg0 + 0x2ea5c),arg3,-1,-1,6,(uint)(byte)arg2[0x10e] * 0xe + arg4);
-  bVar1 = arg2[0x109];
-  NNS_SndPlayerSetVolume(arg0 + 0x2ea5c,(&(*(u8 *)target_021ed43c))[(byte)arg2[0x104]]);
-  SndPlayerSetTrackPan(arg0 + 0x2ea5c,0xffff,(int)(char)(&(*(u8 *)target_021ed434))[bVar1]);
-  if ((byte)arg1[1] == 0xffffffff) {
-    arg0_00 = 0x78;
+  byte pan;
+  ushort scale;
+  int pitch;
+  int bpm;
+
+  NNS_SndArcPlayerStartSeqArcEx((int)DRUM_HANDLE(scene),player,-1,-1,DRUM_ARCHIVE,(uint)(byte)pattern[0x10e] * KIT_DRUMS + drum);
+  pan = pattern[0x109];
+  NNS_SndPlayerSetVolume(DRUM_HANDLE(scene),(&(*(u8 *)gShopVolumeByIndex))[(byte)pattern[0x104]]);
+  SndPlayerSetTrackPan(DRUM_HANDLE(scene),0xffff,(int)(char)(&(*(u8 *)gShopPanByIndex))[pan]);
+  if ((byte)song[1] == 0xffffffff) {
+    bpm = 0x78;
   }
   else {
-    arg0_00 = (uint)(byte)arg1[1] * 10 + 0x3c;
+    bpm = (uint)(byte)song[1] * 10 + 0x3c;
   }
-  arg2_00 = ShiftLeft6(arg0_00,0);
-  uVar2 = GetTempoScaledValue(arg0_00,0);
-  NNS_SndPlayerSetTempoRatio(arg0 + 0x2ea5c,(uint)uVar2);
-  NNS_SndPlayerSetTrackPitch(arg0 + 0x2ea5c,0xffff,arg2_00);
+  pitch = ShiftLeft6(bpm,0);
+  scale = GetTempoScaledValue(bpm,0);
+  NNS_SndPlayerSetTempoRatio(DRUM_HANDLE(scene),(uint)scale);
+  NNS_SndPlayerSetTrackPitch(DRUM_HANDLE(scene),0xffff,pitch);
   return;
 }
-

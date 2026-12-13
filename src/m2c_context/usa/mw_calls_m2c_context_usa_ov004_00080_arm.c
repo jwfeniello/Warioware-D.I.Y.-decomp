@@ -4,18 +4,18 @@
 #define CallWithStoredByte_021e7a94 ov004_021e7a94_usa_context
 #define ActivateButtonAndPlaySound target_02037bd4
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/company.h"
 
- ActivateButtonAndPlaySound();
+/* Declared without parameters, as the matched code was built. */
+void ActivateButtonAndPlaySound();
 
-void CallWithStoredByte_021e7b54(void *arg0, void *arg1) {
-    ActivateButtonAndPlaySound((s32) arg0, arg1, M2C_FIELD(arg0, u8 *, 0x2B72), 0, 0);
+/* Two identical sprite callbacks: show `sprite` with the list's scroll
+ * bar animation (barAnimation). */
+void CallWithStoredByte_021e7b54(CompanyScene *scene, MenuSprite *sprite) {
+    ActivateButtonAndPlaySound((s32) scene, sprite, scene->barAnimation, 0, 0);
 }
 
-void CallWithStoredByte_021e7a94(void *arg0, void *arg1) {
-    ActivateButtonAndPlaySound((s32) arg0, arg1, M2C_FIELD(arg0, u8 *, 0x2B72), 0, 0);
+void CallWithStoredByte_021e7a94(CompanyScene *scene, MenuSprite *sprite) {
+    ActivateButtonAndPlaySound((s32) scene, sprite, scene->barAnimation, 0, 0);
 }
-

@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateTextEditorModeSprites main_0203c72c_usa_boundedarrays
+#define UpdateKeyboardPageTabs main_0203c72c_usa_boundedarrays
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
@@ -11,32 +11,48 @@ typedef unsigned char u8;
 typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
+/* Keyboard offsets (Keyboard in wwdiy/menu_ui.h). */
+#define KEYBOARD_PAGE_TABS 0x6450      /* pageTabs[3], 0x170 bytes each */
+#define KEYBOARD_LAYOUT 0xB4D0
+#define KEYBOARD_PAGE 0xB4D4
+#define SPRITE_SIZE 0x170
+#define SPRITE_IMAGE 0xC8
+#define ANIM_PAGE_TAB 0xA              /* KEYBOARD_ANIM_PAGE_TAB */
+
 M2C_UNK SetSpriteAnimationIndex();
 M2C_UNK SetControlVisibility();
 
-void UpdateTextEditorModeSprites(void *arg0) {
-    struct ObjectArray_arg0_6450_170_3 { u8 before[25680]; u8 items[3][368]; };
-    s32 temp_r3;
-    s32 var_r1;
-    s32 var_r4;
-    s32 var_r4_2;
+/* Shows the page tabs in KEYBOARD_LAYOUT_FULL (0) only, and gives tab i
+ * animation 10 + 2i, the current page's tab 11 + 2i (selected).
+ *
+ * The keyboard is addressed by byte offsets and the tab addresses are
+ * computed as integers, as generated; written with the Keyboard type
+ * (keyboard->pageTabs[i].image) the compiler shares the address
+ * computations and allocates registers differently. */
+void UpdateKeyboardPageTabs(void *keyboard) {
+    struct Tabs { u8 before[KEYBOARD_PAGE_TABS]; u8 items[3][SPRITE_SIZE]; };
+    s32 page;
+    s32 visible;
+    s32 tab;
+    s32 tab2;
 
-    var_r4 = 0;
+    tab = 0;
     do {
-        if (M2C_FIELD(arg0, s32 *, 0xB4D0) == 0) {
-            var_r1 = 1;
+        if (M2C_FIELD(keyboard, s32 *, KEYBOARD_LAYOUT) == 0) {
+            visible = 1;
         } else {
-            var_r1 = 0;
+            visible = 0;
         }
-        SetControlVisibility((var_r4 * 0x170) + (arg0 + 0x6450), var_r1);
-        var_r4 += 1;
-    } while (var_r4 < 3);
-    var_r4_2 = 0;
+        SetControlVisibility((tab * SPRITE_SIZE) + (keyboard + KEYBOARD_PAGE_TABS), visible);
+        tab += 1;
+    } while (tab < 3);
+    tab2 = 0;
     do {
-        SetSpriteAnimationIndex((s32)(((struct ObjectArray_arg0_6450_170_3 *)arg0)->items[var_r4_2]) + 0xC8, (s16) ((var_r4_2 * 2) + 0xA));
-        var_r4_2 += 1;
-    } while (var_r4_2 < 3);
-    temp_r3 = M2C_FIELD(arg0, s32 *, 0xB4D4);
-    SetSpriteAnimationIndex((temp_r3 * 0x170) + (s32) (arg0 + 0x6450) + 0xC8, (s16) ((temp_r3 * 2) + 0xB));
+        SetSpriteAnimationIndex((s32)(((struct Tabs *)keyboard)->items[tab2]) + SPRITE_IMAGE,
+                                (s16) ((tab2 * 2) + ANIM_PAGE_TAB));
+        tab2 += 1;
+    } while (tab2 < 3);
+    page = M2C_FIELD(keyboard, s32 *, KEYBOARD_PAGE);
+    SetSpriteAnimationIndex((page * SPRITE_SIZE) + (s32) (keyboard + KEYBOARD_PAGE_TABS) + SPRITE_IMAGE,
+                            (s16) ((page * 2) + ANIM_PAGE_TAB + 1));
 }
-

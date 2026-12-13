@@ -4,6 +4,7 @@
 #define AttachSpriteWidgetToVector target_020114b0
 #define LoadScreenTilemap target_02009380
 #define gScreens target_020c94f4
+#define gMakerCallbacks target_021ecd00
 #define LoadBgPaletteSlot target_020085c0
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimParams target_020118bc
@@ -11,12 +12,15 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SeekControlAnimationToEnd target_0200e360
 #define gEditLock target_021a2c24
+#define gMakerImporting target_021a2b66
 #define gNoCallback target_020bfc00
 #define LoadTwoResources target_0200136c
 #define InitCanvasSurface target_01ff82f0
 #define SetEntryAnimation target_02011960
 #define SetupScrollerNoOffset target_0200f388
 #define gMessageBank target_021a2760
+#define gMakerTab target_021a2cb0
+#define gSaveWriteRecord target_021cb850
 #define LoadMessageBank target_0200c2e0
 #define LoadBackgroundDefault target_02007f08
 #define LoadCanvasCharFileWithFormat target_01ff8540
@@ -29,7 +33,8 @@
 #define gPalettes target_021a0a6c
 #define gBgLayers target_021a0ad0
 #define gSubBg1 target_021a0b34
-#define ReleaseSceneResources_021e18f4 target_021e18f4
+#define gMakerArtItem target_021a2ca8
+#define ReleaseMakerResources target_021e18f4
 #define InitializeScenePromptControls target_02035678
 #define ApplyDisplaySettings target_02003e9c
 #define LoadCharacterGraphicsFile target_020088e0
@@ -48,17 +53,18 @@
 #define CheckScriptSceneReady target_02046d6c
 #define InitSceneScriptControls target_02039d9c
 #define HideControlAndRefresh target_02045e50
-#define InitSceneScriptSpriteControl target_02046ca8
+#define SetUpEventProcSprite target_02046ca8
 #define GetMessageString target_0200c3cc
 #define InitSceneMessageWindow target_02038de4
 #define InitTempoTiming target_020346e8
 #define ApplyTextFieldBuffer target_02037518
-#define CreateMicrogamePreviewRuntime target_021e7014
+#define DrawGameStartPictures target_021e7014
 #define GetFreeObjectTileCount target_0203135c
-#define SetCreationCapacitySprite target_021e87d4
-#define RefreshObjectSlotButtons target_021e8460
+#define ShowArtCapacityDigits target_021e87d4
+#define RefreshMakerArtButtons target_021e8460
+#define LayoutMakerAnimationPreviews target_021e896c
 #define DrawSongOverviewNotes target_021e8c5c
-#define SetSpriteAnimationFromGlobalOffset target_021e7c48
+#define ShowMakerItemIcon target_021e7c48
 #define FreeHeapLocked target_0200274c
 #define LoadFile target_02001304
 #define NNS_G2dFontInitAuto target_02089fc4
@@ -66,7 +72,7 @@
 #define DrawRemappedSpriteText target_02039bd8
 #define SelectNodeEntry target_02011cc8
 #define RefreshCreationModeScreen target_021e9884
-#define UpdateCreationModeWidgets target_021e9768
+#define ApplyMakerReadOnly target_021e9768
 #define ResetGlobalMask1E8 target_02038dd0
 #define SetAnimationCallback target_0200ee5c
 #define CheckFileExistsWhenIdle target_0200604c
@@ -84,7 +90,7 @@ typedef unsigned char u8;
 typedef void (*VFn)(...);
 
 extern "C" {
-void ReleaseSceneResources_021e18f4(...);
+void ReleaseMakerResources(...);
 void InitializeScenePromptControls(...);
 void LoadMessageBank(...);
 void ApplyDisplaySettings(...);
@@ -123,22 +129,22 @@ void SetControlOffsetYAndRefresh(...);
 s32 CheckScriptSceneReady(...);
 void InitSceneScriptControls(...);
 void HideControlAndRefresh(...);
-void InitSceneScriptSpriteControl(...);
+void SetUpEventProcSprite(...);
 s32 GetMessageString(...);
 void InitSceneMessageWindow(...);
 void InitTempoTiming(...);
 s32 GetSpriteTileNumber(...);
 void CopyVramToCanvas(...);
 void ApplyTextFieldBuffer(...);
-void CreateMicrogamePreviewRuntime(...);
+void DrawGameStartPictures(...);
 void target_021e7318(...);
 s32 GetFreeObjectTileCount(...);
-void SetCreationCapacitySprite(...);
-void RefreshObjectSlotButtons(...);
-void target_021e896c(...);
+void ShowArtCapacityDigits(...);
+void RefreshMakerArtButtons(...);
+void LayoutMakerAnimationPreviews(...);
 void DrawSongOverviewNotes(...);
 void target_021e914c(...);
-void SetSpriteAnimationFromGlobalOffset(...);
+void ShowMakerItemIcon(...);
 void FreeHeapLocked(...);
 s32 LoadFile(...);
 void NNS_G2dFontInitAuto(...);
@@ -146,7 +152,7 @@ s32 ClearTextFieldTerminator(...);
 void DrawRemappedSpriteText(...);
 void SelectNodeEntry(...);
 void RefreshCreationModeScreen(...);
-void UpdateCreationModeWidgets(...);
+void ApplyMakerReadOnly(...);
 void ResetGlobalMask1E8(...);
 void SetAnimationCallback(...);
 void CheckFileExistsWhenIdle(...);
@@ -209,13 +215,13 @@ extern u8 target_021ed518[];
 extern u8 target_021ed9d0[];
 extern u8 target_021eab58[];
 extern u8 target_021eb018[];
-extern u8 target_021ecd00[];
+extern u8 gMakerCallbacks[];
 extern u8 gSaveManagerHigh[];
-extern u8 target_021a2b66;
-extern s32 target_021a2cb0;
+extern u8 gMakerImporting;
+extern s32 gMakerTab;
 extern s32 gNoCallback[];
-extern s32 target_021a2ca8;
-extern u8 *target_021cb850;
+extern s32 gMakerArtItem;
+extern u8 *gSaveWriteRecord;
 extern u8 target_021ea1d8[];
 extern u8 target_021ef320[];
 extern u8 target_021ef328[];
@@ -237,7 +243,7 @@ extern "C" void ov012_021e00d8_usa_Function(u8 *s)
     s32 i;
     s32 j;
 
-    ReleaseSceneResources_021e18f4(s);
+    ReleaseMakerResources(s);
     InitializeScenePromptControls(s);
     LoadMessageBank(gMessageBank, 10);
     LoadMessageBank(gMessageBank, 11);
@@ -334,7 +340,7 @@ extern "C" void ov012_021e00d8_usa_Function(u8 *s)
     LOAD_SET(AttachSpriteWidgetToVector, 0x18c64, 0x18d3c, target_021eab58, 0x13);
     LOAD_SET(AttachSpriteWidgetToVector, 0x1a88c, 0x1a964, target_021eb018, 0x23);
 
-    SetWidgetHandler(A(0x2894), SUB38, G32(target_021ecd00, 0x2f8), G32(target_021ecd00, 0x2fc) - 0x70);
+    SetWidgetHandler(A(0x2894), SUB38, G32(gMakerCallbacks, 0x2f8), G32(gMakerCallbacks, 0x2fc) - 0x70);
     SetControlOffsetX(A(0x60ec), 0x30);
     SetBgScrollY(A(0x625c), 0x30);
     SetControlOffsetX(A(0x8ce4), 0x30);
@@ -346,25 +352,25 @@ extern "C" void ov012_021e00d8_usa_Function(u8 *s)
         }
         SetEntryAnimation(A(0x937c), 0, v);
     }
-    SetControlVisibility(A(0x937c), target_021a2b66 == 0 ? 1 : 0);
-    SetControlVisibility(A(0x937c), target_021a2b66 == 0 ? 1 : 0);
-    SetControlVisibility(A(0x94ec), target_021a2b66 == 0 ? 1 : 0);
+    SetControlVisibility(A(0x937c), gMakerImporting == 0 ? 1 : 0);
+    SetControlVisibility(A(0x937c), gMakerImporting == 0 ? 1 : 0);
+    SetControlVisibility(A(0x94ec), gMakerImporting == 0 ? 1 : 0);
     SetEntryAnimation(A(0x94ec), 0, gEditLock);
 
-    StartSlideInFromLeft(A(0x9734), 0x48, 8, SUB38, G32(target_021ecd00, 0x2f0), G32(target_021ecd00, 0x2f4) - 0x70);
+    StartSlideInFromLeft(A(0x9734), 0x48, 8, SUB38, G32(gMakerCallbacks, 0x2f0), G32(gMakerCallbacks, 0x2f4) - 0x70);
     SetControlVisibility(A(0x63cc), 0);
-    SetupScrollerNoOffset(A(0xcca4), 0x48, 8, SUB38, G32(target_021ecd00, 0x2e8), G32(target_021ecd00, 0x2ec) - 0x70);
+    SetupScrollerNoOffset(A(0xcca4), 0x48, 8, SUB38, G32(gMakerCallbacks, 0x2e8), G32(gMakerCallbacks, 0x2ec) - 0x70);
     CloseControlIfOpen(A(0xcca4));
     SetAnimationActive(A(0xcca4), 0);
-    SetupScrollerNoOffset(A(0xd05c), 0x48, 8, SUB38, G32(target_021ecd00, 0x2e0), G32(target_021ecd00, 0x2e4) - 0x70);
+    SetupScrollerNoOffset(A(0xd05c), 0x48, 8, SUB38, G32(gMakerCallbacks, 0x2e0), G32(gMakerCallbacks, 0x2e4) - 0x70);
     CloseControlIfOpen(A(0xd05c));
     SetAnimationActive(A(0xd05c), 0);
-    if (target_021a2cb0 != 0) {
+    if (gMakerTab != 0) {
         SeekControlAnimationToEnd(A(0xcca4));
         SeekControlAnimationToEnd(A(0xd05c));
     }
     SetupScrollerNoOffset(A(0xd6f4), 0x48, 8, 0, gNoCallback[0], gNoCallback[1]);
-    if (target_021a2ca8 == 0) {
+    if (gMakerArtItem == 0) {
         ClearFlagAndRefresh_0200d49c(A(0xd718));
     }
     *(u8 **)A(0x99d4) = SUB38;
@@ -409,7 +415,7 @@ extern "C" void ov012_021e00d8_usa_Function(u8 *s)
     F16(0x1dbc8) = 0x80;
     F16(0x1dbca) = 0x60;
     F16(0x1dd20) = 0x28;
-    F32(0x1e824) = target_021cb850[0xe605];
+    F32(0x1e824) = gSaveWriteRecord[0xe605];
     F16(0x183fc) = 0;
     F16(0x1856c) = 0;
     SetControlVisibility(A(0x186a4), 0);
@@ -472,7 +478,7 @@ extern "C" void ov012_021e00d8_usa_Function(u8 *s)
         VCALL(A(0x1deb4), 0x38)(A(0x1deb4), target_021ea1d8, SUB38);
         SetControlVisibility(A(0x1deb4), 0);
         *A(0x1decc) = 1;
-        InitSceneScriptSpriteControl(A(0x1e4f0), RES0, RES1, 0, 0x29);
+        SetUpEventProcSprite(A(0x1e4f0), RES0, RES1, 0, 0x29);
         *(u8 **)A(0x1e548) = SUB38;
         *(u8 **)A(0x1e608) = A(0x1e414);
         *(u8 **)A(0x1e60c) = A(0xedc);
@@ -481,8 +487,8 @@ extern "C" void ov012_021e00d8_usa_Function(u8 *s)
         *(u8 **)A(0x1e604) = A(0x19c);
         *(u8 **)A(0x1e600) = A(0x27e4);
         F16(0x1e5c8) = 0x260;
-        F32(0x1e7d0) = G32(target_021ecd00, 0x2d8);
-        F32(0x1e7d4) = G32(target_021ecd00, 0x2dc) - 0x70;
+        F32(0x1e7d0) = G32(gMakerCallbacks, 0x2d8);
+        F32(0x1e7d4) = G32(gMakerCallbacks, 0x2dc) - 0x70;
     }
 
     InitSceneMessageWindow(s, GetMessageString(gMessageBank, 0xb0005));
@@ -495,14 +501,14 @@ extern "C" void ov012_021e00d8_usa_Function(u8 *s)
     CopyVramToCanvas(A(0x2690), 0x18, GetSpriteTileNumber(A(0x10c7c)) << 7);
     CopyVramToCanvas(A(0x26b8), 0x18, (GetSpriteTileNumber(A(0x10c7c)) << 7) + 0x800);
     ApplyTextFieldBuffer(A(0x920c));
-    CreateMicrogamePreviewRuntime(s);
+    DrawGameStartPictures(s);
     target_021e7318(s);
-    SetCreationCapacitySprite(s, GetFreeObjectTileCount(target_021cb850));
-    RefreshObjectSlotButtons(s);
-    target_021e896c(s, target_021a2ca8 - 1, 0);
+    ShowArtCapacityDigits(s, GetFreeObjectTileCount(gSaveWriteRecord));
+    RefreshMakerArtButtons(s);
+    LayoutMakerAnimationPreviews(s, gMakerArtItem - 1, 0);
     DrawSongOverviewNotes(s);
     target_021e914c(s);
-    SetSpriteAnimationFromGlobalOffset(s);
+    ShowMakerItemIcon(s);
     if (F32(0x29ea0) != 0) {
         FreeHeapLocked(F32(0x29ea0));
         F32(0x29ea0) = 0;
@@ -510,12 +516,12 @@ extern "C" void ov012_021e00d8_usa_Function(u8 *s)
     LoadTwoResources(target_021ef320);
     F32(0x29ea0) = LoadFile(target_021ef328, 0);
     NNS_G2dFontInitAuto(A(0x29ea4), F32(0x29ea0));
-    DrawRemappedSpriteText(A(0x1dbb4), A(0x29ea4), ClearTextFieldTerminator(target_021cb850), 0, 1, 1);
-    SelectNodeEntry(A(0x2894), (s16)target_021a2cb0);
+    DrawRemappedSpriteText(A(0x1dbb4), A(0x29ea4), ClearTextFieldTerminator(gSaveWriteRecord), 0, 1, 1);
+    SelectNodeEntry(A(0x2894), (s16)gMakerTab);
     RefreshCreationModeScreen(s);
-    UpdateCreationModeWidgets(s);
+    ApplyMakerReadOnly(s);
     {
-        u8 *obj = A(0x297c) + target_021a2cb0 * 0x174;
+        u8 *obj = A(0x297c) + gMakerTab * 0x174;
         VCALL(obj, 0xc)(obj, 0x1e000);
     }
     if (gEditLock == 3) {
@@ -526,7 +532,7 @@ extern "C" void ov012_021e00d8_usa_Function(u8 *s)
         VCALL(s, 0x38)(s);
         SeekControlAnimationToEnd(A(0x8fc4));
     }
-    if (target_021a2b66 == 0) {
+    if (gMakerImporting == 0) {
         CheckFileExistsWhenIdle(target_020ca010, 0x16);
         if (IsSceneEnabled() != 0) {
             StartScreenFadeOnce(target_020ca010, 0x161);

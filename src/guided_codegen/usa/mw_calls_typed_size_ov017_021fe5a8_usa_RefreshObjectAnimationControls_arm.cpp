@@ -6,6 +6,7 @@
 #define GetFreeObjectTileCount target_0203135c
 #define ObjectRulesUseArt target_02030b3c
 #define GetObjectFrameTileCount target_0203127c
+#define gSaveWriteRecord target_021cb850
 #define GetObjectArtFrameCount target_02031458
 #define IsEditLock2Or4 target_021ff77c
 #define CountArtBlocks target_02031200
@@ -16,7 +17,7 @@ typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
 
 extern "C" {
-extern u8 *target_021cb850; /* the current game: GraphicsAppState.game of 021cad24 */
+extern u8 *gSaveWriteRecord; /* the current game: GraphicsAppState.game of 021cad24 */
 extern int gGraphicsSelectorObject; /* object shown in the animation selector */
 /* The frame count of animation (object, animation). */
 int GetObjectArtFrameCount(u8 *, int, int);
@@ -44,7 +45,7 @@ void SetEntryAnimation(GraphicsWidget *, int, int), SetControlVisibility(Graphic
  * and copy from another object are on, greyed when one frame does not
  * fit. Exit is always on, OK, cancel and back off. */
 extern "C" void UpdateObjectMenuButtons(GraphicsObjectMenu *menu) {
-  u8 **const game = &target_021cb850;
+  u8 **const game = &gSaveWriteRecord;
   menu->menuButtons[MENU_BUTTON_EXIT].active = 1;
   menu->menuButtons[MENU_BUTTON_OK].active = 0;
   menu->menuButtons[MENU_BUTTON_CANCEL].active = 0;

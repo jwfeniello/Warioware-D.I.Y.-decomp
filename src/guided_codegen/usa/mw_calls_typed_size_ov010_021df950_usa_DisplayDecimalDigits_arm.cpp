@@ -3,30 +3,29 @@
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimationIndex target_0200aa2c
 /* NAMES END */
-typedef unsigned char u8;
-struct Digit {
-  u8 before[200], animation[168];
-};
+#include "wwdiy/diy_data.h"
 extern "C" {
-void SetControlVisibility(Digit *, int), SetSpriteAnimationIndex(u8 *, short);
+void SetControlVisibility(MenuSprite *, int), SetSpriteAnimationIndex(unsigned char *, short);
 }
 
-extern "C" void DisplayDecimalDigits(u8 *scene,
-                                                        unsigned value,
-                                                        int digits, int first) {
-  Digit *ones = ((Digit *)(scene + 0x297c)) + first;
+/* Shows `value` in statDigits[first ... first + digits - 1], ones first
+ * (enum DiyDataStat): each digit sprite shows DIY_DATA_ANIM_STAT_DIGIT +
+ * the digit; digits above the number's highest one are hidden, the ones
+ * digit is always shown. */
+extern "C" void DisplayDecimalDigits(DiyData *data, unsigned value, int digits, int first) {
+  MenuSprite *ones = data->statDigits + first;
   SetControlVisibility(ones, 1);
-  SetSpriteAnimationIndex(ones->animation, value % 10 + 173);
+  SetSpriteAnimationIndex(ones->image, value % DIY_DATA_DIGIT_BASE + DIY_DATA_ANIM_STAT_DIGIT);
   for (int i = 1; i < digits; i++) {
     unsigned power = 1;
     for (int n = 0; n < i; n++)
-      power *= 10;
+      power *= DIY_DATA_DIGIT_BASE;
     if (value < power) {
-      SetControlVisibility(((Digit *)(scene + 0x297c)) + (first + i), 0);
+      SetControlVisibility(data->statDigits + (first + i), 0);
     } else {
-      Digit *digit = ((Digit *)(scene + 0x297c)) + (first + i);
+      MenuSprite *digit = data->statDigits + (first + i);
       SetControlVisibility(digit, 1);
-      SetSpriteAnimationIndex(digit->animation, value / power % 10 + 173);
+      SetSpriteAnimationIndex(digit->image, value / power % DIY_DATA_DIGIT_BASE + DIY_DATA_ANIM_STAT_DIGIT);
     }
   }
 }

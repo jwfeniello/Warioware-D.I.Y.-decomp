@@ -4,8 +4,8 @@
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
-#define SetSelectionPromptLayout target_02038880
-#define ConfigurePromptWindow_0203812c target_0203812c
+#define SetPromptLayout target_02038880
+#define ShowPromptPair target_0203812c
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
 
@@ -19,9 +19,9 @@ extern u8 gMessageBank[];
 /* Layout records of songSettings (same format as the table at 0220b5dc). */
 extern ArrangementLayout target_0220ad1c[];
 int GetMessageString(u8 *, int);
-void SetSelectionPromptLayout(ArrangementScene *, int, int, int, int, int, int, int, int, MusicImage *, int,
+void SetPromptLayout(ArrangementScene *, int, int, int, int, int, int, int, int, MusicImage *, int,
                      int, int, int, int, int, int),
-    ConfigurePromptWindow_0203812c(ArrangementScene *, MusicWidgetList *, MemberCallbackRecord,
+    ShowPromptPair(ArrangementScene *, MusicWidgetList *, MemberCallbackRecord,
                     MemberCallbackRecord, MemberCallbackRecord, MemberCallbackRecord),
     SetSpriteAnimationIndex(u8 *, int), SetControlVisibility(MusicWidget *, int),
     MoveWidgetToAbsolutePositionAlt(MusicWidget *, short, short, int, int);
@@ -40,7 +40,7 @@ void SetSelectionPromptLayout(ArrangementScene *, int, int, int, int, int, int, 
  * and songSettings[1] 32 px below it (ResetPanelCursorPositions swaps them
  * back). */
 extern "C" void RestoreSoundControlGrid(ArrangementScene *scene) {
-  SetSelectionPromptLayout(scene, 1, 0, 30, 21, 9, 2, 12, 2, &scene->images[0],
+  SetPromptLayout(scene, 1, 0, 30, 21, 9, 2, 12, 2, &scene->images[0],
                   GetMessageString(gMessageBank, 0x160009), 544, 0, 1, 2, 11,
                   12);
   MemberCallbackRecord p97, p45, p44, p43;
@@ -52,7 +52,7 @@ extern "C" void RestoreSoundControlGrid(ArrangementScene *scene) {
   p45.encodedThisAdjustment -= 112;
   p97 = target_0220a244[97];
   p97.encodedThisAdjustment -= 112;
-  ConfigurePromptWindow_0203812c(scene, &scene->trackPickerList, p97, p45, p44, p43);
+  ShowPromptPair(scene, &scene->trackPickerList, p97, p45, p44, p43);
   scene->gridFlags[0] = 1;
   scene->gridFlags[1] = 1;
   for (int i = 0; i < 5; ++i) {

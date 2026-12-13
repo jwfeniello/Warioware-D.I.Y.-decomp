@@ -4,7 +4,7 @@
 #define SetAnimationActive target_0200ee2c
 #define SetControlVisibility target_0200ea20
 #define GetEditorToolbarOffset target_02203634
-#define HideEditorPanelWithMotion target_02039864
+#define ReturnMessageBar target_02039864
 #define AnimateEditorPanel target_0220484c
 #define RedrawSetupTextAndLowerPreview target_02204984
 #define AnimateEditorControl target_02204bf0
@@ -30,7 +30,7 @@ void SetControlVisibility(void *control, s32 visible);
 void SetAnimationActive(void *control, s32 active);
 void SetAnimationCallback(EditorPanel *, s32 slot, EditorCallback callback);
 void MoveWidgetToAbsolutePositionAlt(EditorPanel *, s16 x, s32 y, u16, u8);
-void HideEditorPanelWithMotion(MicrogameEditor *);
+void ReturnMessageBar(MicrogameEditor *);
 void target_021fbc8c(MicrogameEditor *, s32, s32 closingSetup);
 void SetEditorInputMode2(MicrogameEditor *);
 void AnimateEditorPanel(MicrogameEditor *);
@@ -44,7 +44,7 @@ void AnimateEditorControl(MicrogameEditor *);
  * objectInfoPanel to (256, GetEditorToolbarOffset) and clears its
  * callback slot 0. Outside states 0-2 (a set-up step) it runs
  * RedrawSetupTextAndLowerPreview, else AnimateEditorPanel; then AnimateEditorControl,
- * 021fbc8c, HideEditorPanelWithMotion. Deactivates sceneControlC84 and the
+ * 021fbc8c, ReturnMessageBar. Deactivates sceneControlC84 and the
  * toolbar buttons, hides every view and set-up panel, clears bit 0 of
  * panel22F28.flags40, plays sound 0xDF and stops sound29E0. */
 void BeginEditorPanelCloseTransition(MicrogameEditor *editor) {
@@ -86,7 +86,7 @@ void BeginEditorPanelCloseTransition(MicrogameEditor *editor) {
     }
     AnimateEditorControl(editor);
     target_021fbc8c(editor, 1, closingSetup);
-    HideEditorPanelWithMotion(editor);
+    ReturnMessageBar(editor);
     SetAnimationActive(&editor->sceneControlC84, 0);
     SetAnimationActive(&editor->controls2AC8[0], 0);
     SetAnimationActive(&editor->controls2AC8[1], 0);

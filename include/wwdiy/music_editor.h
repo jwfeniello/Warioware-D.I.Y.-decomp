@@ -570,8 +570,14 @@ typedef struct MusicTiming {
     int step;      /* 0x0C negative during the microphone count-in */
     int pad10;
     int position;  /* 0x14 MUSIC_STEP_TIME per step */
-    int stepReached; /* 0x18 */
+    /* 0x18 set when a new step starts; a byte (InitTempoTiming stores it
+     * with strb, the players read it with ldrb), as
+     * MicrogameTiming.stepReached of wwdiy/microgame_engine.h. */
+    unsigned char stepReached;
+    unsigned char pad19[3];
 } MusicTiming;
+MUSIC_EDITOR_FIELD(MusicTiming, stepReached, 0x18);
+typedef char music_timing_size_check[sizeof(MusicTiming) == 0x1C ? 1 : -1];
 
 /* Note editor selection tool. */
 enum NoteSelectState {

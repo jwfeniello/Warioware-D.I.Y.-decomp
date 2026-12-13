@@ -23,7 +23,7 @@ void  SetCanvasFrameSprites(GraphicsEditor *editor)
   {
     case GRAPHICS_EDIT_BACKGROUND:
     case GRAPHICS_EDIT_OBJECT:
-    case GRAPHICS_EDIT_RECORD_SLOT:
+    case GRAPHICS_EDIT_COMIC_PANEL:
       SetSpriteAnimationIndex(editor->toolCursors[0].image, 103);
       *(u16 *)&editor->toolCursors[0].x = 96;
       *(u16 *)&editor->toolCursors[0].y = 96;

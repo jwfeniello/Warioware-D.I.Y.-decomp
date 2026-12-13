@@ -1,32 +1,34 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateTitleSequence ov000_021de96c_usa_Function
 #define LoadTileResourceAt target_02008fac
 #define gBgLayers target_021a0ad0
 #define SetSpriteAnimationIndex target_0200aa2c
-#define ShowTimedIntroCaption target_021e126c
-#define HideControlsIfIndexBelowLimit target_021e13bc
+#define ShowOpeningCaption target_021e126c
+#define HideOpeningCaptions target_021e13bc
 #define CopyTilemapRectangle target_0200906c
-#define SetFadeLevelNegative target_021e1208
-#define LoadTilePanelSmall target_021e1058
+#define SetTitleBrightnessDark target_021e1208
+#define LoadTitlePanelMainBg0 target_021e1058
 #define SetControlVisibility target_0200ea20
 #define SetAnimationIfChanged target_0200aa6c
-#define LoadScreenGraphicsByIndex target_021e1d7c
-#define LoadTilePanelSmallAlt target_021e1130
+#define LoadTitlePalette target_021e1d7c
+#define LoadTitlePanelMainBg1 target_021e1130
 #define gTouchInput target_020c97d8
 #define SetSceneLayerParams target_02008ddc
 #define PlaySoundEffect target_02005ba4
 #define gRandom target_01ffe200
 #define gPalettes target_021a0a6c
-#define LoadTilePanelLarge target_021e10c4
+#define LoadTitlePanelSubBg0 target_021e10c4
 #define QueueCanvasToVram target_01ff87cc
 #define StartInterpolationReversed target_0200c558
 #define gSubBg1 target_021a0b34
 #define gMainBg1 target_021a0ae4
 #define RandomRangeInclusive_01ff80b4 target_01ff80b4
-#define LoadTilePanelLargeAlt target_021e119c
+#define LoadTitlePanelSubBg1 target_021e119c
 #define LinearInterpolate target_0200c4b8
 #define GetTouchPosition target_020059b4
 #define SetWidgetSpritePriority target_0200a90c
-#define SetFadeLevelPositive target_021e1228
+#define gTitleCallbacks target_021e2a20
+#define SetTitleBrightnessLight target_021e1228
 #define ScrollIntroScreenLayers target_021e1408
 #define SetSpritePosition_021e0834 target_021e0834
 #define ResetMenuSoundState target_02005f8c
@@ -37,7 +39,7 @@
 #define AdvanceSequenceCounter target_02001c50
 #define LayoutTitleScreen target_021e16cc
 #define ScrollIntroBackgroundRows target_021e1948
-#define LoadMenuTilePanels target_021e1a88
+#define ShowTitle target_021e1a88
 #define LayoutIntroScreen target_021e1b7c
 #define StartScreenFadeOnce target_02005f30
 #define GetInputStateByte811 target_020059e0
@@ -56,23 +58,23 @@ extern "C" {
 extern u8 gRandom[], gScreens[], target_021a0b20[],
     gBgLayers[], gSubBg1[], gMainBg1[], target_020ca010[],
     gPalettes[], gTouchInput[], target_021e33ec[], target_021e33f8[];
-extern s32 target_021e1e68[], target_021e2a20[];
+extern s32 target_021e1e68[], gTitleCallbacks[];
 void NextMicrogameRandomValue(void *);
 void AdvanceSequenceCounter(void *, s32);
 int RandomRangeInclusive_01ff80b4(void *, int, int);
-void SetFadeLevelNegative(u8 *, int, int);
-void SetFadeLevelPositive(u8 *, int, int);
-void ShowTimedIntroCaption(u8 *, int, int);
-void HideControlsIfIndexBelowLimit(u8 *, int, int);
-void LoadScreenGraphicsByIndex(u8 *, int, int);
-void LoadTilePanelSmall(u8 *, int);
-void LoadTilePanelLarge(u8 *, int);
-void LoadTilePanelSmallAlt(u8 *, int);
-void LoadTilePanelLargeAlt(u8 *, int);
+void SetTitleBrightnessDark(u8 *, int, int);
+void SetTitleBrightnessLight(u8 *, int, int);
+void ShowOpeningCaption(u8 *, int, int);
+void HideOpeningCaptions(u8 *, int, int);
+void LoadTitlePalette(u8 *, int, int);
+void LoadTitlePanelMainBg0(u8 *, int);
+void LoadTitlePanelSubBg0(u8 *, int);
+void LoadTitlePanelMainBg1(u8 *, int);
+void LoadTitlePanelSubBg1(u8 *, int);
 void ScrollIntroScreenLayers(u8 *);
 void LayoutTitleScreen(u8 *);
 void ScrollIntroBackgroundRows(u8 *);
-void LoadMenuTilePanels(u8 *);
+void ShowTitle(u8 *);
 void LayoutIntroScreen(u8 *);
 void SetSpritePosition_021e0834(void *, int, int);
 void QueueCanvasToVram(void *, int, int);
@@ -114,7 +116,7 @@ typedef void (*VFunc)(void *, s32);
 #define VBASE (*(s32 *)(*(u8 **)self - 0xc))
 #define STAR(i, o) (*(s32 *)(self + (i) * 0x18 + (o)))
 
-extern "C" void ov000_021de96c_usa_Function(u8 *self) {
+extern "C" void UpdateTitleSequence(u8 *self) {
   s32 t;
   int i;
   NextMicrogameRandomValue(gRandom);
@@ -123,14 +125,14 @@ extern "C" void ov000_021de96c_usa_Function(u8 *self) {
   switch ((unsigned)STATE) {
   case 0:
     if (t >= LIMIT - 0x1e)
-      SetFadeLevelNegative(self, 0x13, (LIMIT - t) / 2 - 0x10);
+      SetTitleBrightnessDark(self, 0x13, (LIMIT - t) / 2 - 0x10);
     if (t < LIMIT)
       break;
     G(0xb8) = 0;
     G(0x1e0) = 0;
     QueueCanvasToVram(P(0x2510), 0x34, 0);
-    LoadScreenGraphicsByIndex(self, 0x14, 1);
-    LoadScreenGraphicsByIndex(self, 0x24, 1);
+    LoadTitlePalette(self, 0x14, 1);
+    LoadTitlePalette(self, 0x24, 1);
     CopyTilemapRectangle(target_021a0b20, 0, 0, 0x20, 0x33, P(0x28f8), 0, 0);
     CopyTilemapRectangle(gBgLayers, 0, 0, 0x20, 0x33, P(0x28f8), 0, 0x18);
     ResetMenuSoundState(target_020ca010, 0);
@@ -138,11 +140,11 @@ extern "C" void ov000_021de96c_usa_Function(u8 *self) {
     W(0x9800) = 1;
     break;
   case 1:
-    ShowTimedIntroCaption(self, 1, 0x53);
-    HideControlsIfIndexBelowLimit(self, 1, 0xb3);
-    ShowTimedIntroCaption(self, 3, 0x18a);
+    ShowOpeningCaption(self, 1, 0x53);
+    HideOpeningCaptions(self, 1, 0xb3);
+    ShowOpeningCaption(self, 3, 0x18a);
     if (t < 0x40)
-      SetFadeLevelNegative(self, 0x13, t / 4 - 0x10);
+      SetTitleBrightnessDark(self, 0x13, t / 4 - 0x10);
     if (t < 0x10e && t > 0xb3)
       G(0xb8) = InterpolateQuadratic(t, 0xb3, 0x10e, 0, 0x67);
     if (t >= 0x10e && t < 0x18a)
@@ -152,32 +154,32 @@ extern "C" void ov000_021de96c_usa_Function(u8 *self) {
     G(0x1e0) = G(0xb8);
     if (t < LIMIT)
       break;
-    HideControlsIfIndexBelowLimit(self, 3, 0);
+    HideOpeningCaptions(self, 3, 0);
     G(0xb8) = 0;
     G(0x1e0) = 0;
-    LoadTilePanelSmall(self, 0xa);
-    LoadTilePanelLarge(self, 0x12);
+    LoadTitlePanelMainBg0(self, 0xa);
+    LoadTitlePanelSubBg0(self, 0x12);
     G(0x10) = 0x13;
-    LoadTilePanelSmallAlt(self, 3);
+    LoadTitlePanelMainBg1(self, 3);
     SHOW(0x2cc0, 1);
     W(0x9800) = 2;
     break;
   case 2:
     if (t < LIMIT)
       break;
-    LoadTilePanelSmall(self, 0xb);
+    LoadTitlePanelMainBg0(self, 0xb);
     G(0x10) = 0x11;
     SHOW(0x2cc0, 0);
     W(0x9800) = 3;
     break;
   case 3:
-    ShowTimedIntroCaption(self, 4, 0x1e);
+    ShowOpeningCaption(self, 4, 0x1e);
     if (t < LIMIT)
       break;
-    HideControlsIfIndexBelowLimit(self, 4, 0);
-    LoadTilePanelSmall(self, 0xa);
+    HideOpeningCaptions(self, 4, 0);
+    LoadTitlePanelMainBg0(self, 0xa);
     G(0x10) = 0x13;
-    LoadTilePanelSmallAlt(self, 3);
+    LoadTitlePanelMainBg1(self, 3);
     SHOW(0x2cc0, 1);
     for (i = 0; i < 0x20; i++) {
       u8 *s;
@@ -223,34 +225,34 @@ extern "C" void ov000_021de96c_usa_Function(u8 *self) {
     }
     if (t >= 0x55) {
       if ((t - 0x55) % 0xc < 6)
-        LoadTilePanelSmallAlt(self, 4);
+        LoadTitlePanelMainBg1(self, 4);
       else
-        LoadTilePanelSmallAlt(self, 5);
+        LoadTitlePanelMainBg1(self, 5);
     }
     if (t < LIMIT)
       break;
-    LoadTilePanelSmall(self, 0xc);
-    LoadTilePanelLarge(self, 0x13);
+    LoadTitlePanelMainBg0(self, 0xc);
+    LoadTitlePanelSubBg0(self, 0x13);
     G(0x10) = 0x11;
     SHOW(0x6080, 0);
     SHOW(0x2cc0, 0);
     W(0x9800) = 5;
-    SetFadeLevelPositive(self, 0x13, 0x10);
+    SetTitleBrightnessLight(self, 0x13, 0x10);
     break;
   case 5:
     if (t <= 0x30)
-      SetFadeLevelPositive(self, 0x13, 0x10 - t / 3);
+      SetTitleBrightnessLight(self, 0x13, 0x10 - t / 3);
     if (t >= LIMIT - 0x20)
-      SetFadeLevelNegative(self, 0x13, (LIMIT - t) / 2 - 0x10);
+      SetTitleBrightnessDark(self, 0x13, (LIMIT - t) / 2 - 0x10);
     if (t >= 0x78)
-      LoadTilePanelSmall(self, 0xd);
+      LoadTitlePanelMainBg0(self, 0xd);
     if (t >= 0xd2) {
       SHOW(0x2e30, 1);
       SHOW(0x2fa0, 1);
     }
     if (t < LIMIT)
       break;
-    SetFadeLevelNegative(self, 3, -0x10);
+    SetTitleBrightnessDark(self, 3, -0x10);
     SHOW(0x2e30, 0);
     SHOW(0x2fa0, 0);
     W(0x9800) = 6;
@@ -287,23 +289,23 @@ extern "C" void ov000_021de96c_usa_Function(u8 *self) {
     }
     if (t < LIMIT)
       break;
-    LoadTilePanelSmall(self, 0xe);
-    LoadTilePanelLarge(self, 0x14);
+    LoadTitlePanelMainBg0(self, 0xe);
+    LoadTitlePanelSubBg0(self, 0x14);
     for (i = 3; i <= 9; i++)
       SetControlVisibility(SPR(i), 0);
     W(0x9800) = 7;
     break;
   case 7:
-    ShowTimedIntroCaption(self, 5, 0x34);
+    ShowOpeningCaption(self, 5, 0x34);
     if (t <= 0x20)
-      SetFadeLevelNegative(self, 0x13, t / 2 - 0x10);
+      SetTitleBrightnessDark(self, 0x13, t / 2 - 0x10);
     if (t >= LIMIT - 0x20)
-      SetFadeLevelNegative(self, 0x13, (LIMIT - t) / 2 - 0x10);
+      SetTitleBrightnessDark(self, 0x13, (LIMIT - t) / 2 - 0x10);
     if (t < LIMIT)
       break;
-    HideControlsIfIndexBelowLimit(self, 5, 0);
-    LoadTilePanelSmall(self, 0xf);
-    LoadTilePanelLarge(self, 0x15);
+    HideOpeningCaptions(self, 5, 0);
+    LoadTitlePanelMainBg0(self, 0xf);
+    LoadTitlePanelSubBg0(self, 0x15);
     for (i = 10; i <= 0x11; i++)
       SetControlVisibility(SPR(i), 1);
     SHOW(0x5da0, 1);
@@ -334,7 +336,7 @@ extern "C" void ov000_021de96c_usa_Function(u8 *self) {
         SPRH(i) = SPRH(i) - 0x190;
     }
     if (t <= 0x20)
-      SetFadeLevelNegative(self, 0x13, t / 2 - 0x10);
+      SetTitleBrightnessDark(self, 0x13, t / 2 - 0x10);
     if (t < LIMIT)
       break;
     SetSpriteAnimationIndex(P(0x4488), 0x17);
@@ -344,12 +346,12 @@ extern "C" void ov000_021de96c_usa_Function(u8 *self) {
   }
   case 9: {
     int odd;
-    ShowTimedIntroCaption(self, 6, 0);
-    HideControlsIfIndexBelowLimit(self, 6, 0x73);
-    ShowTimedIntroCaption(self, 7, 0x17d);
-    HideControlsIfIndexBelowLimit(self, 7, 0x1e7);
-    ShowTimedIntroCaption(self, 8, 0x233);
-    HideControlsIfIndexBelowLimit(self, 8, 0x283);
+    ShowOpeningCaption(self, 6, 0);
+    HideOpeningCaptions(self, 6, 0x73);
+    ShowOpeningCaption(self, 7, 0x17d);
+    HideOpeningCaptions(self, 7, 0x1e7);
+    ShowOpeningCaption(self, 8, 0x233);
+    HideOpeningCaptions(self, 8, 0x283);
     if (t >= 0x17c) {
       SetAnimationIfChanged(P(0x4488), 0x19);
       SHOW(0x43c0, 1);
@@ -394,20 +396,20 @@ extern "C" void ov000_021de96c_usa_Function(u8 *self) {
     break;
   }
   case 10:
-    ShowTimedIntroCaption(self, 9, 0x228);
-    HideControlsIfIndexBelowLimit(self, 9, 0x293);
+    ShowOpeningCaption(self, 9, 0x228);
+    HideOpeningCaptions(self, 9, 0x293);
     if (t <= 4) {
       G(0x138) = 0x13;
-      LoadTilePanelLargeAlt(self, 0x16);
+      LoadTitlePanelSubBg1(self, 0x16);
     } else if (t <= 8) {
       for (i = 0xc; i <= 0xe; i++)
         SetControlVisibility(SPR(i), 0);
       G(0x10) = 0x13;
-      LoadTilePanelSmallAlt(self, 0x10);
-      LoadTilePanelLargeAlt(self, 0x17);
+      LoadTitlePanelMainBg1(self, 0x10);
+      LoadTitlePanelSubBg1(self, 0x17);
     } else if (t <= 0xc) {
-      LoadTilePanelSmallAlt(self, 0x11);
-      LoadTilePanelLargeAlt(self, 0x18);
+      LoadTitlePanelMainBg1(self, 0x11);
+      LoadTitlePanelSubBg1(self, 0x18);
     }
     if (t <= 0x13d) {
       if (t >= 0x50)
@@ -454,10 +456,10 @@ extern "C" void ov000_021de96c_usa_Function(u8 *self) {
     G(0x138) = 0x13;
     QueueCanvasToVram(P(0x25b0), 0x35, 0);
     QueueCanvasToVram(P(0x25d8), 0x34, 0);
-    LoadScreenGraphicsByIndex(self, 0x14, 5);
-    LoadScreenGraphicsByIndex(self, 0x14, 4);
-    LoadScreenGraphicsByIndex(self, 0x24, 5);
-    LoadScreenGraphicsByIndex(self, 0x24, 4);
+    LoadTitlePalette(self, 0x14, 5);
+    LoadTitlePalette(self, 0x14, 4);
+    LoadTitlePalette(self, 0x24, 5);
+    LoadTitlePalette(self, 0x24, 4);
     G(0x14) = 1;
     G(0x13c) = 1;
     G(0x24) = 1;
@@ -476,8 +478,8 @@ extern "C" void ov000_021de96c_usa_Function(u8 *self) {
     W(0x9800) = 0xb;
     break;
   case 11:
-    ShowTimedIntroCaption(self, 0xa, 0x26);
-    HideControlsIfIndexBelowLimit(self, 0xa, 0xcb);
+    ShowOpeningCaption(self, 0xa, 0x26);
+    HideOpeningCaptions(self, 0xa, 0xcb);
     if (t <= 0x73) {
       W(0x9814) = LinearInterpolate(t, 0, 0x73, 0x38000, 0);
       W(0x9818) = StartInterpolationReversed(t, 0, 0x73, 0xb8000, 0x8000);
@@ -525,8 +527,8 @@ extern "C" void ov000_021de96c_usa_Function(u8 *self) {
     SetSceneLayerParams(gMainBg1, 2, 0);
     FillTilemapRange(gMainBg1, 0);
     FillTilemapRange(gSubBg1, 0);
-    LoadTilePanelSmallAlt(self, 0x1a);
-    LoadTilePanelLargeAlt(self, 0x1e);
+    LoadTitlePanelMainBg1(self, 0x1a);
+    LoadTitlePanelSubBg1(self, 0x1e);
     SHOW(0x50b0, 0);
     SHOW(0x5220, 0);
     SHOW(0x5da0, 0);
@@ -540,8 +542,8 @@ extern "C" void ov000_021de96c_usa_Function(u8 *self) {
     break;
   case 12:
     if (t <= 0x1e) {
-      LoadTilePanelSmall(self, 0x1c);
-      LoadTilePanelLarge(self, 0x20);
+      LoadTitlePanelMainBg0(self, 0x1c);
+      LoadTitlePanelSubBg0(self, 0x20);
       **(u16 **)(gPalettes + 4) = 0x7fff;
       **(u16 **)(gPalettes + 0x1c) = 0x7fff;
     } else if (t <= 0x50) {
@@ -652,14 +654,14 @@ extern "C" void ov000_021de96c_usa_Function(u8 *self) {
       B(0x983a) = 1;
     } else if (B(0x983b) == 0) {
       G(0x10) = 0x13;
-      LoadScreenGraphicsByIndex(self, 0x14, 0x13);
+      LoadTitlePalette(self, 0x14, 0x13);
       QueueCanvasToVram(P(0x28a8), 0x14, 0);
       B(0x983b) = 1;
     }
     ScrollIntroBackgroundRows(self);
     if (t < LIMIT)
       break;
-    LoadMenuTilePanels(self);
+    ShowTitle(self);
     break;
   case 15:
     SetWidgetSpritePriority(P(0x90f8));
@@ -696,7 +698,7 @@ extern "C" void ov000_021de96c_usa_Function(u8 *self) {
         }
       } else {
         s32 v = -0x10 - (t - 0xb50);
-        SetFadeLevelNegative(self, 0x13, v);
+        SetTitleBrightnessDark(self, 0x13, v);
         if (v <= -0x10)
           LayoutIntroScreen(self);
       }
@@ -711,8 +713,8 @@ extern "C" void ov000_021de96c_usa_Function(u8 *self) {
         if (W(0x9830) >= 0x78) {
           s32 x, y;
           ShowControlWithParams(P(0x9268), 2, 0x10, 1, 1);
-          x = target_021e2a20[0];
-          y = target_021e2a20[1] - 0x70;
+          x = gTitleCallbacks[0];
+          y = gTitleCallbacks[1] - 0x70;
           W(0x931c) = x;
           W(0x9320) = y;
           ResetMenuSoundState(target_020ca010, 0x10);

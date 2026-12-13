@@ -1,45 +1,32 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ResetWidgetHighlightState main_02040604_usa_angr
+#define SettleShelfItemInExtraSlot main_02040604_usa_angr
 #define DynamicCast target_020b6384
 #define gNoCallback target_020bfc00
+#define gShelfHandlers target_020c1bf4
 /* NAMES END */
+#include "wwdiy/menu_ui.h"
 typedef unsigned int u32;
 typedef unsigned short u16;
 
-typedef struct Pair {
-    u32 a;
-    u32 b;
-} Pair;
-
-typedef struct st_2040604_0 {
-    char padding_0[92];
-    Pair field_5c;
-    char padding_64[80];
-    Pair field_b4;
-    char padding_bc[168];
-    u16 field_164;
-} st_2040604_0;
-
-typedef struct PairTable {
-    char padding_0[0x48];
-    Pair entry_48;
-} PairTable;
-
-extern st_2040604_0 *DynamicCast();
+extern MenuSprite *DynamicCast();
+/* RTTI of the control classes (DynamicCast to CSprite). */
 extern int target_020c0544;
 extern int target_020c0588;
-extern Pair gNoCallback;
-extern PairTable target_020c1bf4;
+extern SceneCallback gNoCallback;
+extern SceneCallback gShelfHandlers[];   /* the shelf's callback table, enum ShelfHandler */
 
-void ResetWidgetHighlightState(unsigned int a0, st_2040604_0 *a1)
+/* Done callback of a shelf item that has slid into the extra slot
+ * (SHELF_HANDLER_SETTLE_EXTRA): puts it back to OAM priority 0, clears the
+ * callback and gives it the extra slot's step (SHELF_HANDLER_EXTRA_SLOT_STEP). */
+void SettleShelfItemInExtraSlot(unsigned int shelf, MenuSprite *item)
 {
-    st_2040604_0 *v0;
+    MenuSprite *sprite;
 
-    v0 = a1;
-    if (a1)
-        v0 = DynamicCast(v0, &target_020c0544, &target_020c0588, -0x1);
-    v0->field_164 &= ~0xc00;
-    a1->field_b4 = gNoCallback;
-    a1->field_5c = target_020c1bf4.entry_48;
+    sprite = item;
+    if (item)
+        sprite = DynamicCast(sprite, &target_020c0544, &target_020c0588, -0x1);
+    sprite->attributes &= ~SCENE_SPRITE_PRIORITY_MASK;
+    item->done = gNoCallback;
+    item->step = gShelfHandlers[SHELF_HANDLER_EXTRA_SLOT_STEP];
 }

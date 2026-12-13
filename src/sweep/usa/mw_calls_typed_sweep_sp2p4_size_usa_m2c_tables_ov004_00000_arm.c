@@ -1,109 +1,99 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define LoadMenuSceneScreenResources ov004_021e30c0_usa_m2c_tables_sweep_sp2p4_array23_s
+#define LoadCompanyTilemaps ov004_021e30c0_usa_m2c_tables_sweep_sp2p4_array23_s
 #define LoadScreenTilemap target_02009380
 #define LoadTwoResources target_0200136c
 #define LoadSceneResourceDefault target_02007a58
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
+#include "wwdiy/company.h"
 
-M2C_UNK LoadTwoResources();
-M2C_UNK LoadSceneResourceDefault();
-M2C_UNK LoadScreenTilemap();
-extern M2C_UNK target_021eb760;
-extern M2C_UNK target_021eb818;
-extern M2C_UNK target_021eb838;
-extern M2C_UNK target_021eb998;
-extern M2C_UNK target_021eb9a8;
-extern M2C_UNK target_021eb9b8;
-extern M2C_UNK target_021eb9c8;
-extern M2C_UNK target_021eb9d8;
-extern M2C_UNK target_021eb9ec;
-extern M2C_UNK target_021eba20;
-extern M2C_UNK target_021eba4c;
-extern M2C_UNK target_021f0db8;
-extern M2C_UNK target_021f1030;
-extern M2C_UNK target_021f103c;
-extern M2C_UNK target_021f1050;
-extern M2C_UNK target_021f1064;
-extern M2C_UNK target_021f107c;
+/* Declared without parameters, as the matched code was built. */
+int LoadTwoResources();
+int LoadSceneResourceDefault();
+int LoadScreenTilemap();
+/* File name tables (.NSCR names in Menu/Company), one per tilemap array. */
+extern const char *target_021eb760[];  /* hintTilemaps */
+extern const char *target_021eb818[];  /* classTilemaps */
+extern const char *target_021eb838[];  /* dojoTilemaps */
+extern const char *target_021eb998[];  /* problemTilemaps */
+extern const char *target_021eb9a8[];  /* tilemaps3074 */
+extern const char *target_021eb9b8[];  /* stepTilemaps */
+extern const char *target_021eb9c8[];  /* jobTilemaps */
+extern const char *target_021eb9d8[];  /* lessonTilemaps */
+extern const char *target_021eb9ec[];  /* lobbyTilemaps */
+extern const char *target_021eba20[];  /* tilemaps2E58 */
+extern const char *target_021eba4c[];  /* resultTilemaps */
+extern int target_021f0db8;            /* "Menu/Company" */
+extern int target_021f1030;            /* "Menu/Misc" */
+extern int target_021f103c;            /* "MBaseWindow1.NSCR" */
+extern int target_021f1050;            /* "MBaseWindow2.NSCR" */
+extern int target_021f1064;            /* "CompanyBDojoTRoll.NCLR" */
+extern int target_021f107c;            /* "CompanyBDojoBRoll.NCLR" */
 
-void LoadMenuSceneScreenResources(void *arg0) {
-    s32 var_r9;
-    s32 var_r9_10;
-    s32 var_r9_11;
-    s32 var_r9_2;
-    s32 var_r9_3;
-    s32 var_r9_4;
-    s32 var_r9_5;
-    s32 var_r9_6;
-    s32 var_r9_7;
-    s32 var_r9_8;
-    s32 var_r9_9;
+/* Loads the tilemaps of every room (from Menu/Misc the two window frames,
+ * from Menu/Company the rest) and the two "Roll" palettes. */
+void LoadCompanyTilemaps(CompanyScene *scene) {
+    int i;
 
     LoadTwoResources(&target_021f1030);
-    LoadScreenTilemap(arg0 + 0x30C4, &target_021f103c, 0, 0);
-    LoadScreenTilemap(arg0 + 0x30D8, &target_021f1050, 0, 0);
+    LoadScreenTilemap(&scene->windowTilemap1, &target_021f103c, 0, 0);
+    LoadScreenTilemap(&scene->windowTilemap2, &target_021f1050, 0, 0);
     LoadTwoResources(&target_021f0db8);
-    var_r9 = 0;
+    i = 0;
     do {
-        LoadScreenTilemap((var_r9 * 0x14) + (arg0 + 0x2C50), *(u32 *)((u8 *)&target_021eb9ec + ((var_r9 * 4))), 0, 0);
-        var_r9 += 1;
-    } while (var_r9 < 5);
-    var_r9_2 = 0;
+        LoadScreenTilemap(&scene->lobbyTilemaps[i], target_021eb9ec[i], 0, 0);
+        i += 1;
+    } while (i < 5);
+    i = 0;
     do {
-        LoadScreenTilemap((var_r9_2 * 0x14) + (arg0 + 0x2CB4), *(u32 *)((u8 *)&target_021eb9c8 + ((var_r9_2 * 4))), 0, 0);
-        var_r9_2 += 1;
-    } while (var_r9_2 < 4);
-    var_r9_3 = 0;
+        LoadScreenTilemap(&scene->jobTilemaps[i], target_021eb9c8[i], 0, 0);
+        i += 1;
+    } while (i < 4);
+    i = 0;
     do {
-        LoadScreenTilemap((var_r9_3 * 0x14) + (arg0 + 0x2D04), *(u32 *)((u8 *)&target_021eb818 + ((var_r9_3 * 4))), 0, 0);
-        var_r9_3 += 1;
-    } while (var_r9_3 < 2);
-    var_r9_4 = 0;
+        LoadScreenTilemap(&scene->classTilemaps[i], target_021eb818[i], 0, 0);
+        i += 1;
+    } while (i < 2);
+    i = 0;
     do {
-        LoadScreenTilemap((var_r9_4 * 0x14) + (arg0 + 0x2D2C), *(u32 *)((u8 *)&target_021eb9d8 + ((var_r9_4 * 4))), 0, 0);
-        var_r9_4 += 1;
-    } while (var_r9_4 < 5);
-    var_r9_5 = 0;
+        LoadScreenTilemap(&scene->lessonTilemaps[i], target_021eb9d8[i], 0, 0);
+        i += 1;
+    } while (i < 5);
+    i = 0;
     do {
-        LoadScreenTilemap((var_r9_5 * 0x14) + (arg0 + 0x2D90), *(u32 *)((u8 *)&target_021eb9b8 + ((var_r9_5 * 4))), 0, 0);
-        var_r9_5 += 1;
-    } while (var_r9_5 < 4);
-    var_r9_6 = 0;
+        LoadScreenTilemap(&scene->stepTilemaps[i], target_021eb9b8[i], 0, 0);
+        i += 1;
+    } while (i < 4);
+    i = 0;
     do {
-        LoadScreenTilemap((var_r9_6 * 0x14) + (arg0 + 0x2DE0), *(u32 *)((u8 *)&target_021eb838 + ((var_r9_6 * 4))), 0, 0);
-        var_r9_6 += 1;
-    } while (var_r9_6 < 2);
-    var_r9_7 = 0;
+        LoadScreenTilemap(&scene->dojoTilemaps[i], target_021eb838[i], 0, 0);
+        i += 1;
+    } while (i < 2);
+    i = 0;
     do {
-        LoadScreenTilemap((var_r9_7 * 0x14) + (arg0 + 0x2E08), *(u32 *)((u8 *)&target_021eb998 + ((var_r9_7 * 4))), 0, 0);
-        var_r9_7 += 1;
-    } while (var_r9_7 < 4);
-    var_r9_8 = 0;
+        LoadScreenTilemap(&scene->problemTilemaps[i], target_021eb998[i], 0, 0);
+        i += 1;
+    } while (i < 4);
+    i = 0;
     do {
-        LoadScreenTilemap((var_r9_8 * 0x14) + (arg0 + 0x2E58), *(u32 *)((u8 *)&target_021eba20 + ((var_r9_8 * 4))), 0, 0);
-        var_r9_8 += 1;
-    } while (var_r9_8 < 0xB);
-    var_r9_9 = 0;
+        LoadScreenTilemap(&scene->tilemaps2E58[i], target_021eba20[i], 0, 0);
+        i += 1;
+    } while (i < 11);
+    i = 0;
     do {
-        LoadScreenTilemap((var_r9_9 * 0x14) + (arg0 + 0x2F34), *(u32 *)((u8 *)&target_021eb760 + ((var_r9_9 * 4))), 0, 0);
-        var_r9_9 += 1;
-    } while (var_r9_9 < 2);
-    var_r9_10 = 0;
+        LoadScreenTilemap(&scene->hintTilemaps[i], target_021eb760[i], 0, 0);
+        i += 1;
+    } while (i < 2);
+    i = 0;
     do {
-        LoadScreenTilemap((var_r9_10 * 0x14) + (arg0 + 0x2F5C), *(u32 *)((u8 *)&target_021eba4c + ((var_r9_10 * 4))), 0, 0);
-        var_r9_10 += 1;
-    } while (var_r9_10 < 0xE);
-    var_r9_11 = 0;
+        LoadScreenTilemap(&scene->resultTilemaps[i], target_021eba4c[i], 0, 0);
+        i += 1;
+    } while (i < 14);
+    i = 0;
     do {
-        LoadScreenTilemap((var_r9_11 * 0x14) + (arg0 + 0x3074), *(u32 *)((u8 *)&target_021eb9a8 + ((var_r9_11 * 4))), 0, 0);
-        var_r9_11 += 1;
-    } while (var_r9_11 < 4);
-    LoadSceneResourceDefault(arg0 + 0x313C, &target_021f1064, 0);
-    LoadSceneResourceDefault(arg0 + 0x3148, &target_021f107c, 0);
+        LoadScreenTilemap(&scene->tilemaps3074[i], target_021eb9a8[i], 0, 0);
+        i += 1;
+    } while (i < 4);
+    LoadSceneResourceDefault(scene->palettes[0], &target_021f1064, 0);
+    LoadSceneResourceDefault(scene->palettes[1], &target_021f107c, 0);
 }
-

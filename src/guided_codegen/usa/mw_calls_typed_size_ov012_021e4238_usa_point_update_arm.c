@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateCreationCursorSpriteAndSound ov012_021e4238_usa_point_update
+#define SelectMakerGameLength ov012_021e4238_usa_point_update
 #define SetControlVisibility target_0200ea20
 #define PlaySoundEffect target_02005ba4
 #define MoveSpriteToObjectPos target_0200f144
@@ -12,56 +12,48 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_maker.h"
 
-struct Data_SetControlVisibility_arg0 {
-    u8 padding_0[32];
-    u8 field_20;
-    u8 field_21;
-};
-struct Data_func_ov012_021e4238_arg1 {
-    u8 padding_0[188];
-    u8 field_bc;
-};
-struct Data_func_ov012_021e4238_arg0 {
-    u8 padding_0[124964];
-    u32 field_1e824;
-};
-extern M2C_UNK target_021ecd00;
+extern M2C_UNK gMakerCallbacks;
 void PlaySoundEffect(void *, s32);
-void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
+void SetControlVisibility(void *, s32);
 void MoveSpriteToObjectPos(void *, void *, u16, s32);
 
-void UpdateCreationCursorSpriteAndSound(struct Data_func_ov012_021e4238_arg0 *arg0, struct Data_func_ov012_021e4238_arg1 *arg1) {
-    M2C_UNK outgoing_4;
-    M2C_UNK outgoing_0;
-    s8 temp_r1;
-    s32 var_r1;
-    s32 var_r1_2;
-    u8 temp_lr;
+/* Callback table entry 54 (byte offset 0x1B0): the length picker's step,
+ * AnimateCreationModePanelTilemap (probably). */
+#define CALLBACK_ENTRY (54 * 8)
 
-    if (arg0->field_1e824 != arg1->field_bc) {
-        PlaySoundEffect(&arg0->padding_0[0x5C] + 0x2800, 0xE);
-        temp_lr = arg1->field_bc;
-        arg0->field_1e824 = (u32) temp_lr;
-        MoveSpriteToObjectPos(&arg0->padding_0[0x14] + 0x18800, (void *) ((temp_lr * 0x170) + (s32) (&arg0->padding_0[0x3C4] + 0x18000)), 8U, 4);
-        if (arg0->field_1e824 == 0) {
-            var_r1 = 1;
+/* Length option press handler: when another length is chosen, plays the
+ * select sound, makes the option's id the length choice, moves the cursor
+ * to it, shows the matching preview and restarts the length picker's step. */
+void SelectMakerGameLength(MicrogameMaker *scene, MakerWidget *option) {
+    u8 choice;
+    s32 isShort;
+    s32 isLong;
+
+    if (scene->lengthChoice != option->id) {
+        PlaySoundEffect(scene->sound, MAKER_SOUND_SELECT);
+        choice = option->id;
+        scene->lengthChoice = (u32) choice;
+        MoveSpriteToObjectPos(&scene->lengthWidgets[LENGTH_CURSOR], &scene->lengthWidgets[choice], 8U, 4);
+        if (scene->lengthChoice == MAKER_LENGTH_SHORT) {
+            isShort = 1;
         } else {
-            var_r1 = 0;
+            isShort = 0;
         }
-        SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_0[0x64] + 0x18C00), var_r1);
-        if (arg0->field_1e824 == 1) {
-            var_r1_2 = 1;
+        SetControlVisibility(&scene->shortPreviewList, isShort);
+        if (scene->lengthChoice == MAKER_LENGTH_LONG) {
+            isLong = 1;
         } else {
-            var_r1_2 = 0;
+            isLong = 0;
         }
-        SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_0[0x8C] + 0x1A800), var_r1_2);
-        M2C_FIELD(arg0, s32 *, 0x182F8) = 0;
+        SetControlVisibility(&scene->longPreviewList, isLong);
+        scene->lengthPicker.timer = 0;
         {
             struct Point { s32 x, y; } point;
-            point.x = M2C_FIELD(&target_021ecd00, s32 *, 0x1B0);
-            point.y = M2C_FIELD(&target_021ecd00, s32 *, 0x1B4) - 0x70;
-            *(struct Point *)&(M2C_FIELD(arg0, s32 *, 0x18348)) = point;
+            point.x = M2C_FIELD(&gMakerCallbacks, s32 *, CALLBACK_ENTRY);
+            point.y = M2C_FIELD(&gMakerCallbacks, s32 *, CALLBACK_ENTRY + 4) - SCENE_CALLBACK_ADJUST;
+            *(struct Point *)&scene->lengthPicker.step = point;
         }
     }
 }

@@ -83,8 +83,8 @@ extern "C" void LoadLatestSave(SaveManager *manager) {
     dest->unknown0022 = latest->unknown0022;
     dest->unknown0024 = latest->unknown0024;
     dest->saveDay = latest->saveDay;
-    CopySaveField(dest->unknown0028, latest->unknown0028);
-    CopySaveField(dest->unknown003b, latest->unknown003b);
+    CopySaveField(dest->brand, latest->brand);
+    CopySaveField(dest->playerName, latest->playerName);
     dest->saveId = latest->saveId;
     dest->createdDay = latest->createdDay;
     CopySaveField(dest->ownerMac, latest->ownerMac);
@@ -126,9 +126,9 @@ extern "C" void LoadLatestSave(SaveManager *manager) {
     CopySaveField(dest->menuEntryScores, latest->menuEntryScores);
     CopySaveField(dest->progressFlags, latest->progressFlags);
     dest->flags = latest->flags;
-    dest->collectedCount = latest->collectedCount;
-    CopySaveField(dest->collectedOrder, latest->collectedOrder);
-    CopySaveField(dest->collectedOwned, latest->collectedOwned);
+    dest->threadCount = latest->threadCount;
+    CopySaveField(dest->threadOrder, latest->threadOrder);
+    CopySaveField(dest->threadStates, latest->threadStates);
     CopySaveField(dest->unlockStage, latest->unlockStage);
     dest->unknown2cac = latest->unknown2cac;
     dest->editTime = latest->editTime;
@@ -141,7 +141,7 @@ extern "C" void LoadLatestSave(SaveManager *manager) {
     dest->unknown2cd4 = latest->unknown2cd4;
     dest->dayCount = latest->dayCount;
     dest->lastDay = latest->lastDay;
-    CopySaveField(dest->unknown2cdc, latest->unknown2cdc);
+    CopySaveField(dest->medalGameNames, latest->medalGameNames);
     dest->selectedEntry = latest->selectedEntry;
     CopySaveField(dest->unknown2d73, latest->unknown2d73);
     CopySaveField(dest->lastMac, latest->lastMac);

@@ -2,9 +2,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define IsSaveRecordMatch main_02040094_usa_m2c
 #define CopyFromMember9534 main_02040598_usa_m2c
-#define SetPositionAndUpdate main_0203d88c_usa_m2c
+#define LoadShelf main_0203d88c_usa_m2c
 #define CallSceneManagerFunc0202c1a4 main_020402b8_usa_m2c
-#define GetKeyboardKeyXPosition main_02040340_usa_m2c
+#define GetShelfSlotY main_02040340_usa_m2c
 #define GetGlobalByteB08 main_020400c8_usa_m2c
 #define IsSaveRecordMatchDefault main_02040060_usa_m2c
 #define CheckShopRecordAvailable main_02040038_usa_m2c
@@ -13,7 +13,8 @@
 #define GetSaveRecordTableEntry target_0202a41c
 #define MoveControlToControl target_0200ef78
 #define CloseSceneFileAndWaitDevice target_0202c1a4
-#define InitializeTextKeyboardControls target_0203d8a4
+#define LayoutShelf target_0203d8a4
+#define gSaveWorkBuffer target_021a5d24
 #define gSaveManagerHigh target_021cad24
 #define gSaveManager target_021a2d24
 #define _s32_div_f target_020b3f68
@@ -28,8 +29,8 @@ typedef s32 M2C_UNK;
 
  MoveControlToControl();
  CloseSceneFileAndWaitDevice();
- InitializeTextKeyboardControls();
-extern M2C_UNK target_021a5d24;
+ LayoutShelf();
+extern M2C_UNK gSaveWorkBuffer;
 extern M2C_UNK gSaveManagerHigh;
 extern s32 gSaveManager;
 s16 GetSaveRecordTableEntry();
@@ -46,18 +47,18 @@ void CopyFromMember9534(s32 arg0, void *arg1) {
     MoveControlToControl(arg1, arg0 + 0x9534);
 }
 
-void SetPositionAndUpdate(void *arg0, s32 arg1, s32 arg2, s16 arg3) {
+void LoadShelf(void *arg0, s32 arg1, s32 arg2, s16 arg3) {
     M2C_FIELD(arg0, s32 *, 0xD8) = arg1;
     M2C_FIELD(arg0, s32 *, 0xDC) = arg2;
     M2C_FIELD(arg0, s16 *, 0xE0) = arg3;
-    InitializeTextKeyboardControls();
+    LayoutShelf();
 }
 
 void CallSceneManagerFunc0202c1a4(void) {
-    CloseSceneFileAndWaitDevice(&gSaveManager, &target_021a5d24);
+    CloseSceneFileAndWaitDevice(&gSaveManager, &gSaveWorkBuffer);
 }
 
-s16 GetKeyboardKeyXPosition(void *arg0, u8 arg1, s32 arg2) {
+s16 GetShelfSlotY(void *arg0, u8 arg1, s32 arg2) {
     if (arg2 >= (s32) M2C_FIELD(arg0, s32 *, 0x9998)) {
         return 0x22;
     }

@@ -4,7 +4,7 @@
 #define CheckTransferSecondaryDoneAndFlag target_021fffd8
 #define GetMessageString target_0200c3cc
 #define RestoreTransferState target_021e6ec4
-#define HideTransferPromptControls target_020387d4
+#define CancelPromptWindow target_020387d4
 #define SetTransferDialogText target_021fc71c
 #define ReadTransferSelectionAndReply target_021e5a34
 #define CheckTransferDoneAndFlag target_021fffb4
@@ -26,7 +26,7 @@ extern u8 gMessageBank[];
 int CheckTransferSecondaryDoneAndFlag(u8 *), CheckTransferDoneAndFlag(u8 *), GetMessageString(u8 *, int);
 void RestoreTransferState(u8 *), ShowTransferSelectionPreview(u8 *, int, int, int),
     QueueTransferChannelItem(u8 *, int, u8 *, int), SelectTransferDialogSprites(u8 *, int),
-    HideTransferPromptControls(u8 *), SetTransferDialogText(u8 *, int, int),
+    CancelPromptWindow(u8 *), SetTransferDialogText(u8 *, int, int),
     ShowControlWithParams(u8 *, int, int, int, int),
     SetTransferPanelCallback(u8 *, MemberCallbackRecord, int),
     ShowTransferSelectionDialog_021ea6ac(u8 *, u8 *);
@@ -40,7 +40,7 @@ extern "C" void ShowTransferSlotMessage(u8 *s) {
     MemberCallbackRecord cb = target_02204fa0[500];
     cb.encodedThisAdjustment -= 112;
     (*(MemberCallbackRecord *)(s + 0x158)) = cb;
-    HideTransferPromptControls(s);
+    CancelPromptWindow(s);
     SetTransferDialogText(
         s, GetMessageString(gMessageBank, s[0x25aa] ? 0x7000d : 0x7000e), 0);
   }

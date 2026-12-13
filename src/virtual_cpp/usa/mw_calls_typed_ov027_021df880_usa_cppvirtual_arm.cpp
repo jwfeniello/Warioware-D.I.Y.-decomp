@@ -4,10 +4,10 @@
 #define FreeHeapLocked target_0200274c
 #define DestroySceneWidgetResources target_02035ad4
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/record_dj.h"
 
-typedef unsigned char undefined;
-typedef unsigned int undefined4;
+/* The scene's control (SceneBase.control) as a class: virtual slot 9
+ * releases the controls attached to it. */
 struct DispatchSlot9 {
     virtual void method_0();
     virtual void method_1();
@@ -20,23 +20,26 @@ struct DispatchSlot9 {
     virtual void method_8();
     virtual int method_9(...);
 };
-extern "C" void FreeHeapLocked(...);
-extern "C" void DestroySceneWidgetResources(...);
+extern "C" void FreeHeapLocked(void *block);
+extern "C" void DestroySceneWidgetResources(RecordDj *dj);
 
-extern "C" void DestroySceneBuffers(undefined *arg0)
+/* Frees the screen's resources: the scene base's widget resources, the
+ * controls attached to the scene's control, and the two sprite files
+ * (RPlay.NCER and RPlay.NANR). Called by the destructors and before the
+ * setup. */
+extern "C" void DestroySceneBuffers(RecordDj *dj)
 
 {
-  DestroySceneWidgetResources();
-  ((DispatchSlot9 *)((arg0 + 0x38)))->method_9();
-  if (*(int *)(arg0 + 0x24c8) != 0) {
-    FreeHeapLocked();
-    *(undefined4 *)(arg0 + 0x24c8) = 0;
+  DestroySceneWidgetResources(dj);
+  ((DispatchSlot9 *)&dj->base.control)->method_9();
+  if (dj->spriteFiles.files[0] != 0) {
+    FreeHeapLocked(dj->spriteFiles.files[0]);
+    dj->spriteFiles.files[0] = 0;
   }
-  if (*(int *)(arg0 + 0x24cc) == 0) {
+  if (dj->spriteFiles.files[1] == 0) {
     return;
   }
-  FreeHeapLocked();
-  *(undefined4 *)(arg0 + 0x24cc) = 0;
+  FreeHeapLocked(dj->spriteFiles.files[1]);
+  dj->spriteFiles.files[1] = 0;
   return;
 }
-

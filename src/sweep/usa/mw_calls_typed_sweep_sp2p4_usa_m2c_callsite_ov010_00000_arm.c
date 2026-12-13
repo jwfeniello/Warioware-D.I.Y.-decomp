@@ -1,23 +1,23 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define StartSceneTransition_021de8b4 ov010_021de8b4_usa_m2c_callsite_sweep_sp2p4_natural
+#define StartDiyData ov010_021de8b4_usa_m2c_callsite_sweep_sp2p4_natural
 #define CallInitializeScenePromptControls target_0203566c_a3
+#define SetUpDiyData target_021dea88
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/diy_data.h"
 
-extern M2C_UNK target_0219f010;
-void  CallInitializeScenePromptControls(s32, s32, s32);
-void target_021dea88(void *);
+extern unsigned char target_0219f010[];
+/* Declared with three arguments (the _a3 link name); the retail call
+ * passes the global and 1 as well. */
+void  CallInitializeScenePromptControls(int, int, int);
+void SetUpDiyData(void *);
 
-void StartSceneTransition_021de8b4(void *arg0) {
-    M2C_FIELD(&target_0219f010, s32 *, 0xD8) = 0x1E;
-    M2C_FIELD(&target_0219f010, s8 *, 0xD3) = 1;
-    CallInitializeScenePromptControls((s32) arg0, (s32) &target_0219f010, 1);
-    target_021dea88(arg0);
+/* The scene's start (Thunk_StartSceneTransition): sets the two system
+ * values, initializes the scene base's prompt controls and sets the screen
+ * up (func_ov010_021dea88). */
+void StartDiyData(DiyData *data) {
+    *(int *)(target_0219f010 + DIY_DATA_SYSTEM_D8) = DIY_DATA_SYSTEM_D8_VALUE;
+    *(signed char *)(target_0219f010 + DIY_DATA_SYSTEM_BUSY) = 1;
+    CallInitializeScenePromptControls((int) data, (int) target_0219f010, 1);
+    SetUpDiyData(data);
 }
-

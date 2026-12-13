@@ -1,64 +1,76 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ActivateSelectedMenuEntry ov002_021e49c0_usa_ActivateSelectedMenuEntry
-#define gNoCallback target_020bfc00
-#define gSaveManager target_021a2d24
-#define GetRankedMenuRecord target_021eb42c
+#define LoadRankedItem ov002_021e49c0_usa_ActivateSelectedMenuEntry
 #define OpenRecordEntry target_0202bff0
-#define RestartControlAnimation target_0200f274
+#define gSaveManager target_021a2d24
 #define SetSelectedEntryPanelCallback target_021e5c04
+#define gNoCallback target_020bfc00
+#define gSaveWorkBuffer target_021a5d24
+#define GetRankingEntry target_021eb42c
+#define RestartControlAnimation target_0200f274
 #define SetAnimationActive target_0200ee2c
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
-enum EntryKind { EntryKindZero, EntryKindNonzero };
 typedef unsigned char u8;
+#include "wwdiy/shop.h"
+
+/* The group of a ranked entry as OpenRecordEntry takes it: 0 the player's
+ * own items, 1 the built-in ones. */
+enum EntryGroup { ENTRY_GROUP_OWN, ENTRY_GROUP_BUILTIN };
+/* A callback copied as two words. */
 struct Point {
   int v[2];
 };
-struct Flags {
-  u8 low : 7, open : 1;
-};
 extern "C" {
-extern Point gNoCallback, target_021ef7c0[];
-extern int target_021a2c7c, target_021a2cc0, target_021a2cc4, target_021a2c04;
-extern u8 gSaveManager[], target_021a5d24[];
-signed char *GetRankedMenuRecord(u8 *, int, int, int);
+extern Point gNoCallback, gShopSteps[];
+extern int gShopShelfPage, gShopEntryTab, gShopSlot, gShopKind;
+/* data_021a5d24 = gSaveManager + 0x3000: SaveManager.workBuffers[0]. */
+extern u8 gSaveManager[], gSaveWorkBuffer[];
+ShopRankEntry *GetRankingEntry(ShopScene *, int, int, int);
 int OpenRecordEntry(u8 *, u8 *, int, int, int);
-void RestartControlAnimation(u8 *, int), SetSelectedEntryPanelCallback(u8 *, int),
-    SetAnimationActive(u8 *, int), SetControlVisibility(u8 *, int);
+void RestartControlAnimation(SceneList *, int), SetSelectedEntryPanelCallback(ShopScene *, int),
+    SetAnimationActive(MenuSprite *, int), SetControlVisibility(MenuSprite *, int);
 }
 
-static inline int getEntryKind(int v) {
-  return (int)(v == 0 ? EntryKindZero : EntryKindNonzero);
+static inline int getEntryGroup(int group) {
+  return (int)(group == 0 ? ENTRY_GROUP_OWN : ENTRY_GROUP_BUILTIN);
 }
 
-extern "C" void ActivateSelectedMenuEntry(u8 *scene,
-                                                             u8 *widget) {
-  if (!widget)
+/* Opens the ranked item at (gShopShelfPage, gShopEntryTab, gShopSlot)
+ * (called by func_ov002_021e471c, step 78, with the control that runs the
+ * step): stops the control's step, clears SHOP_FLAG2_PANEL_TOGGLED, sets
+ * SHOP_FLAG_10, and when the entry exists starts loading it into work
+ * buffer 0. If the load starts, the control polls it with
+ * RefreshMenuRecordAvailability (SHOP_STEP_ITEM_AVAILABILITY) and list6954
+ * restarts its animation 1, then RefreshMenuPanelAndSetPos. Otherwise
+ * SetSelectedEntryPanelCallback(scene, 0) runs when the stats are shown,
+ * secondaryActionButtons[3] stops and the cursor (entrySprites[20]) is
+ * hidden. */
+extern "C" void LoadRankedItem(ShopScene *scene, ShopControl *control) {
+  if (!control)
     return;
-  *(Point *)(widget + 92) = gNoCallback;
-  scene[0x2dc53] &= ~1;
-  scene[0x2dc52] |= 16;
-  signed char *entry =
-      GetRankedMenuRecord(scene, target_021a2c7c, target_021a2cc0, target_021a2cc4);
-  if (!entry || entry[1] == -1)
+  *(Point *)&control->step = gNoCallback;
+  scene->flags2 &= ~SHOP_FLAG2_PANEL_TOGGLED;
+  scene->flags |= SHOP_FLAG_10;
+  ShopRankEntry *entry = GetRankingEntry(scene, gShopShelfPage, gShopEntryTab, gShopSlot);
+  if (!entry || entry->index == -1)
     return;
-  if (OpenRecordEntry(gSaveManager, target_021a5d24, target_021a2c04,
-                      getEntryKind(entry[0]), entry[1])) {
+  if (OpenRecordEntry(gSaveManager, gSaveWorkBuffer, gShopKind, getEntryGroup(entry->group),
+                      entry->index)) {
     {
-      Point p = target_021ef7c0[77];
-      p.v[1] -= 112;
-      *(Point *)(widget + 92) = p;
+      Point p = gShopSteps[SHOP_STEP_ITEM_AVAILABILITY];
+      p.v[1] -= SCENE_CALLBACK_ADJUST;
+      *(Point *)&control->step = p;
     }
-    RestartControlAnimation(scene + 0x6954, 1);
+    RestartControlAnimation(&scene->list6954, 1);
     {
-      Point p = target_021ef7c0[76];
-      p.v[1] -= 112;
-      *(Point *)(scene + 0x6a08) = p;
+      Point p = gShopSteps[SHOP_STEP_PANEL_AND_SET_POS_C];
+      p.v[1] -= SCENE_CALLBACK_ADJUST;
+      *(Point *)&scene->list6954.done = p;
     }
   } else {
-    if (((Flags *)(scene + 0x2dc52))->open)
+    if (((ShopFlagBits *)&scene->flags)->statsShown)
       SetSelectedEntryPanelCallback(scene, 0);
-    SetAnimationActive(scene + 0x10f0c, 0);
-    SetControlVisibility(scene + 0xadfc, 0);
+    SetAnimationActive(&scene->secondaryActionButtons[3], 0);
+    SetControlVisibility(&scene->entrySprites[20], 0);
   }
 }

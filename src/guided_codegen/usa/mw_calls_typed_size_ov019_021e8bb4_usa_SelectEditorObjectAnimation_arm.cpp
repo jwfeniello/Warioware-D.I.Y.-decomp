@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectEditorObjectAnimation ov019_021e8bb4_usa_SelectEditorObjectAnimation
 #define IsRuleItemLocked target_02206510
+#define gSaveWriteRecord target_021cb850
 #define GetObjectArtFrameCount target_02031458
 #define GetObjectArtRate target_020310a4
 #define MoveSpriteToObjectPos target_0200f144
@@ -11,7 +12,7 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
 extern "C" {
-extern u8 *target_021cb850;  /* the game being edited (CurrentGame) */
+extern u8 *gSaveWriteRecord;  /* the game being edited (CurrentGame) */
 int IsRuleItemLocked(MicrogameEditor *, int object, int rule, int item),
     GetObjectArtFrameCount(u8 *game, int object, int art), GetObjectArtRate(u8 *game, int object, int art);
 void MoveSpriteToObjectPos(EditorControl *, EditorControl *, int, int),
@@ -34,7 +35,7 @@ extern "C" void SelectEditorObjectAnimation(MicrogameEditor *editor, EditorContr
   if (IsRuleItemLocked(editor, editor->object, editor->rule, editor->item))
     return;
   int art = button->id - ART_BUTTON_FIRST_ID;
-  u8 **game = &target_021cb850;
+  u8 **game = &gSaveWriteRecord;
   if (GetObjectArtFrameCount(*game, editor->object, art) <= 0)
     return;
   editor->chosenArt = art;

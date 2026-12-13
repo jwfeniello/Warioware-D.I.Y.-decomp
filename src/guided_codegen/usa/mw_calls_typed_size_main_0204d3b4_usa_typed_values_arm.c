@@ -1,6 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResolveScriptVariableOperandS8B main_0204d3b4_usa_typed_values
+#define gTutorialScript target_021cc990
 #define GetScriptVariableSlot target_02048db8
 /* NAMES END */
 typedef unsigned int u32;
@@ -11,7 +12,7 @@ typedef signed char s8;
 typedef s32 M2C_UNK;
 #define NULL 0
 
-extern s32 target_021cc990;
+extern s32 gTutorialScript;
 s8 target_0204d3b4(void *, s8 *, u32 *);
 void * GetScriptVariableSlot(M2C_UNK *, u32);
 
@@ -46,7 +47,7 @@ s8 ResolveScriptVariableOperandS8B(void *context, s8 *destination, const struct 
     case 6:
         index = (s8) value->data.signedByte;
         if (((s32) index >= 0) && ((s32) index < 8)) {
-            target_0204d3b4(context, destination, GetScriptVariableSlot(&target_021cc990, (u8) index));
+            target_0204d3b4(context, destination, GetScriptVariableSlot(&gTutorialScript, (u8) index));
         }
         break;
     }

@@ -5,19 +5,21 @@
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/shop.h"
 
+/* Declared without a prototype, as the matched code was compiled. */
  ReleaseSceneResources_021e1964();
-extern s32 target_021a2c7c;
-extern s32 target_021a2cc4;
-extern u32 target_020c0b64;
+extern s32 gShopShelfPage;
+extern s32 gShopSlot;
+extern u32 gShopView;
 
-void SaveSceneStateAndRelease(void *arg0) {
-    if (target_020c0b64 == 4) {
-        target_021a2c7c = M2C_FIELD(arg0, s32 *, 0x21AB4);
-        target_021a2cc4 = M2C_FIELD(arg0, s32 *, 0x21AB8);
+/* Vtable slot 12, run when the shop is left: in the shelf view it keeps the
+ * shelf's page and slot for the next visit, then frees the scene's
+ * resources. */
+void SaveSceneStateAndRelease(ShopScene *scene) {
+    if (gShopView == SHOP_VIEW_SHELF) {
+        gShopShelfPage = scene->shelf.page;
+        gShopSlot = scene->shelf.selected;
     }
-    ReleaseSceneResources_021e1964(arg0);
+    ReleaseSceneResources_021e1964(scene);
 }
-

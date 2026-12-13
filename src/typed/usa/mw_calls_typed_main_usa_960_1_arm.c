@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DestroyWidgetPanelMembers main_02043f0c_usa_typed
+#define DestructTutorialBalloon main_02043f0c_usa_typed
 #define CopyRecordPreviewTiles main_02042790_usa_typed
 #define UpdateMessageScrollPosition main_02044bfc_usa_typed
 #define DestructWidget_02012898 target_02012898
@@ -16,7 +16,7 @@
 #define ResetMessageScrollState target_02045c94
 #define CopyClampedBufferRange target_01ff8488
 #define QueueCanvasToVram target_01ff87cc
-#define ResetWidgetSubObjects target_02044530
+#define ReleaseTutorialBalloon target_02044530
 #define ComputeMessageScrollPosition target_02045c58
 /* NAMES END */
 typedef unsigned int u32;
@@ -34,14 +34,14 @@ extern void * FreeTextStringBuffer();
 extern void * ResetMessageScrollState();
 extern void CopyClampedBufferRange();
 extern void QueueCanvasToVram();
-extern void ResetWidgetSubObjects();
+extern void ReleaseTutorialBalloon();
 extern void ComputeMessageScrollPosition();
 extern void DestroyArray();
 
-int ** DestroyWidgetPanelMembers(int **a1)
+int ** DestructTutorialBalloon(int **a1)
 {
   *a1 = (int *)0x20c2164u;
-  ResetWidgetSubObjects(a1);
+  ReleaseTutorialBalloon(a1);
   FreeTextStringBuffer(a1 + 1252);
   DestroyArray((int)(a1 + 966), 3, 368, 0x02012898u);
   DestructWidgetList_02012908(a1 + 912);

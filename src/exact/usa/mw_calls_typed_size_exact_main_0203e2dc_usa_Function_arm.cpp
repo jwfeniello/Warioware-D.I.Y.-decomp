@@ -1,22 +1,26 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateWidgetTouchMotion main_0203e2dc_usa_Function
+#define HoldShelfItem main_0203e2dc_usa_Function
 #define gTouchInput target_020c97d8
 #define GetTouchHistoryEntry target_02005950
 #define StartWidgetMotionDefault target_0200d75c
 #define UpdateAnimationTimer target_0200d814
 /* NAMES END */
+#include "wwdiy/menu_ui.h"
 typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
 
 extern "C" {
 extern u8 gTouchInput[];
-s16 *GetTouchHistoryEntry(u8 *table, s32 idx);
-void UpdateAnimationTimer(u8 *p);
-void StartWidgetMotionDefault(u8 *p, s32 time, s32 a, s32 x, s32 y, s32 mode);
+s16 *GetTouchHistoryEntry(u8 *touch, s32 index);
+void UpdateAnimationTimer(u8 *motion);
+/* Adds a keyframe at `time` to a motion: position (x, y), curve `mode`. */
+void StartWidgetMotionDefault(u8 *motion, s32 time, s32 a, s32 x, s32 y, s32 mode);
 }
 
-class Actor {
+/* The sprite class's virtual methods up to slot 11, which tells whether
+ * the touch is over the sprite, probably. */
+class SpriteMethods {
 public:
     virtual void v00();
     virtual void v04();
@@ -29,80 +33,57 @@ public:
     virtual void v20();
     virtual void v24();
     virtual void v28();
-    virtual s32 IsActive();
-    u8 body[0x16c];
+    virtual s32 IsTouched();
 };
+#define IS_TOUCHED(sprite) (((SpriteMethods *)(sprite))->IsTouched())
 
-struct Obj {
-    u8 pad[0x1e];
-    u8 pal;
-    u8 pad1f[2];
-    u8 f21_0 : 6;
-    u8 visible : 1;
-    u8 f21_7 : 1;
-    u8 pad22[2];
-    u8 anim[0x14];
-    s16 x;
-    s16 y;
-    u8 pad3c[0xbc - 0x3c];
-    u8 idx;
-};
-
-struct Scene {
-    u8 pad[0x89b4];
-    Actor actors[8];
-    u8 pad9534[0x9990 - 0x9534];
-    s32 cur;
-    u8 pad9994[0x999f - 0x9994];
-    u8 enabled;
-    u8 pad99a0[8];
-    s32 delay;
-    s32 changed;
-    Actor *active;
-};
-
-extern "C" void UpdateWidgetTouchMotion(Scene *self, Obj *obj)
+/* Shelf item hold handler (SHELF_HANDLER_ITEM_HOLD), every frame while the
+ * selected item is held. After SHELF_DRAG_DELAY frames it finds the page
+ * arrow or tab under the touch (next, previous, then tabs 0-4), restarts
+ * the hover timer when that changed, and moves the item from where it is
+ * to the touch position in four frames. */
+extern "C" void HoldShelfItem(Shelf *shelf, MenuSprite *item)
 {
-    if (self->enabled == 0) {
+    if (shelf->dragEnabled == 0) {
         return;
     }
-    if (obj->visible == 0) {
+    if (MENU_HELD_BITS(item)->held == 0) {
         return;
     }
-    if (self->cur != obj->idx) {
+    if (shelf->selected != item->id) {
         return;
     }
-    if (self->delay <= 2) {
-        self->delay++;
+    if (shelf->dragFrames <= SHELF_DRAG_DELAY) {
+        shelf->dragFrames++;
         return;
     }
-    Actor *prev = self->active;
-    if (self->actors[7].IsActive()) {
-        self->active = &self->actors[7];
-    } else if (self->actors[6].IsActive()) {
-        self->active = &self->actors[6];
-    } else if (self->actors[0].IsActive()) {
-        self->active = &self->actors[0];
-    } else if (self->actors[1].IsActive()) {
-        self->active = &self->actors[1];
-    } else if (self->actors[2].IsActive()) {
-        self->active = &self->actors[2];
-    } else if (self->actors[3].IsActive()) {
-        self->active = &self->actors[3];
-    } else if (self->actors[4].IsActive()) {
-        self->active = &self->actors[4];
+    MenuSprite *previous = shelf->hoverButton;
+    if (IS_TOUCHED(&shelf->buttons[SHELF_BUTTON_NEXT])) {
+        shelf->hoverButton = &shelf->buttons[SHELF_BUTTON_NEXT];
+    } else if (IS_TOUCHED(&shelf->buttons[SHELF_BUTTON_PREVIOUS])) {
+        shelf->hoverButton = &shelf->buttons[SHELF_BUTTON_PREVIOUS];
+    } else if (IS_TOUCHED(&shelf->buttons[0])) {
+        shelf->hoverButton = &shelf->buttons[0];
+    } else if (IS_TOUCHED(&shelf->buttons[1])) {
+        shelf->hoverButton = &shelf->buttons[1];
+    } else if (IS_TOUCHED(&shelf->buttons[2])) {
+        shelf->hoverButton = &shelf->buttons[2];
+    } else if (IS_TOUCHED(&shelf->buttons[3])) {
+        shelf->hoverButton = &shelf->buttons[3];
+    } else if (IS_TOUCHED(&shelf->buttons[4])) {
+        shelf->hoverButton = &shelf->buttons[4];
     } else {
-        self->active = 0;
+        shelf->hoverButton = 0;
     }
-    if (self->active != prev) {
-        self->changed = 1;
+    if (shelf->hoverButton != previous) {
+        shelf->hoverTimer = 1;
     }
-    s32 c = obj->pal;
-    s32 x = GetTouchHistoryEntry(gTouchInput, c)[0];
-    s32 y = GetTouchHistoryEntry(gTouchInput, c)[1];
-    s32 cx = obj->x;
-    s32 cy = obj->y;
-    UpdateAnimationTimer(obj->anim);
-    StartWidgetMotionDefault(obj->anim, 0, -1, cx, cy, 4);
-    StartWidgetMotionDefault(obj->anim, 4, -1, x, y, 0);
+    s32 touch = item->touchIndex;
+    s32 touchX = GetTouchHistoryEntry(gTouchInput, touch)[0];
+    s32 touchY = GetTouchHistoryEntry(gTouchInput, touch)[1];
+    s32 x = item->motionX;
+    s32 y = item->motionY;
+    UpdateAnimationTimer(item->motion);
+    StartWidgetMotionDefault(item->motion, 0, -1, x, y, 4);
+    StartWidgetMotionDefault(item->motion, 4, -1, touchX, touchY, 0);
 }

@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetRecordTempoAnimation ov007_021e3640_usa_m2c_abi_sweep_sp2p4_byte
+#define ShowRecordLength ov007_021e3640_usa_m2c_abi_sweep_sp2p4_byte
 #define SetSpriteAnimationIndex target_0200aa2c
 #define _s32_div_f target_020b3f68
 #define GetSongLengthSeconds target_02031e90
@@ -12,7 +12,10 @@ typedef short s16;
 typedef unsigned char u8;
 typedef unsigned long long u64;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/record_player.h"
+/* _s32_div_f returns the quotient in r0 and the remainder in r1;
+ * target_020b3f68_pair is the same routine declared to return both, and
+ * SECOND_REG takes the remainder. */
 #define SECOND_REG(value) ((u32)((u64)(value) >> 32))
 
 M2C_UNK SetSpriteAnimationIndex();
@@ -20,22 +23,26 @@ extern u64 target_020b3f68_pair();
 s32 GetSongLengthSeconds();
 u16 _s32_div_f();
 
-void SetRecordTempoAnimation(void *arg0) {
-    s32 temp_r0;
-    s32 temp_r0_2;
-    s32 temp_r1;
+/* Shows the loaded record's length as minutes, tens and ones of seconds in
+ * the length digits; 0:00 without a record. */
+void ShowRecordLength(RecordPlayer *player) {
+    RecordFile *record;
+    s32 seconds;
+    s32 rest;
 
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0x11FB0);
-    if (temp_r0 == 0) {
-        SetSpriteAnimationIndex(((void *)arg0) + 0x3734, 0x50);
-        SetSpriteAnimationIndex(((void *)arg0) + 0x38A4, 0x50);
-        SetSpriteAnimationIndex(((void *)arg0) + 0x3A14, 0x50);
+    record = player->record;
+    if (record == 0) {
+        SetSpriteAnimationIndex(player->display[RECORD_DISPLAY_LENGTH].image, RECORD_DIGIT_ANIMATION);
+        SetSpriteAnimationIndex(player->display[RECORD_DISPLAY_LENGTH + 1].image, RECORD_DIGIT_ANIMATION);
+        SetSpriteAnimationIndex(player->display[RECORD_DISPLAY_LENGTH + 2].image, RECORD_DIGIT_ANIMATION);
         return;
     }
-    temp_r0_2 = GetSongLengthSeconds(temp_r0 + 0x100);
-    SetSpriteAnimationIndex(((void *)arg0) + 0x3734, (s16) (_s32_div_f(temp_r0_2, 0x3C) + 0x50));
-    temp_r1 = SECOND_REG(target_020b3f68_pair(temp_r0_2, 0x3C));
-    SetSpriteAnimationIndex(((void *)arg0) + 0x38A4, (s16) (_s32_div_f(temp_r1, 0xA) + 0x50));
-    SetSpriteAnimationIndex(((void *)arg0) + 0x3A14, (s16) (SECOND_REG(target_020b3f68_pair(temp_r1, 0xA)) + 0x50));
+    seconds = GetSongLengthSeconds(&record->song);
+    SetSpriteAnimationIndex(player->display[RECORD_DISPLAY_LENGTH].image,
+                            (s16) (_s32_div_f(seconds, 60) + RECORD_DIGIT_ANIMATION));
+    rest = SECOND_REG(target_020b3f68_pair(seconds, 60));
+    SetSpriteAnimationIndex(player->display[RECORD_DISPLAY_LENGTH + 1].image,
+                            (s16) (_s32_div_f(rest, 10) + RECORD_DIGIT_ANIMATION));
+    SetSpriteAnimationIndex(player->display[RECORD_DISPLAY_LENGTH + 2].image,
+                            (s16) (SECOND_REG(target_020b3f68_pair(rest, 10)) + RECORD_DIGIT_ANIMATION));
 }
-

@@ -1,51 +1,39 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SpawnSceneMotionEffect ov011_021e17ac_usa_SpawnSceneMotionEffect
+#define SpawnStaffSpark ov011_021e17ac_usa_SpawnSceneMotionEffect
 #define PlaySoundEffect target_02005ba4
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SndPlayerSetTrackPan target_0208c3d0
-#define gRandom target_01ffe200
-#define SetSpritePosition_021e0318 target_021e0318
-#define RandomRangeInclusive_01ff80b4 target_01ff80b4
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/staff_roll.h"
 extern "C" {
-extern int target_021e34fc[];
-extern u8 gRandom[];
-void SetSpritePosition_021e0318(u8 *, short, short), SetControlVisibility(u8 *, int),
-    SetSpriteAnimationIndex(u8 *, int), target_021e17ac(u8 *, short, short, int);
-int RandomRangeInclusive_01ff80b4(u8 *, int, int);
-}
-struct Sprite {
-  u8 head[200];
-  u8 animation[168];
-};
-
-extern "C" {
-void PlaySoundEffect(u8 *, int), SndPlayerSetTrackPan(u8 *, int, int);
+void SetControlVisibility(void *, int), SetSpriteAnimationIndex(unsigned char *, int);
+void PlaySoundEffect(unsigned char *, int), SndPlayerSetTrackPan(unsigned char *, int, int);
 }
 
-extern "C" void SpawnSceneMotionEffect(u8 *s, short x,
-                                                          short y,
-                                                          int special) {
-  u8 *p = s + 0x4334 + *(int *)(s + 0x14b90) * 368;
-  *(short *)(p + 20) = x;
-  *(short *)(p + 22) = y;
-  SetControlVisibility(s + 0x4334 + *(int *)(s + 0x14b90) * 368, 1);
-  SetSpriteAnimationIndex(((Sprite *)(s + 0x4334))[*(int *)(s + 0x14b90)].animation,
-                  37);
-  if (++*(int *)(s + 0x14b90) >= 48)
-    *(int *)(s + 0x14b90) = 0;
-  if (s[0x150bd])
-    PlaySoundEffect(s + 0x150c0, 323);
-  else if (special)
-    PlaySoundEffect(s + 0x150c0, 320);
+/* Shows the next spark sprite (STAFF_SPARKS, used in turn) at (x, y) and
+ * plays its sound, panned by x: STAFF_SOUND_GUARDED_SPARK once a guarded
+ * creature came, else STAFF_SOUND_EXPLOSION_SPARK for an explosion's
+ * sparks (`explosion` set) or STAFF_SOUND_SPARK. */
+extern "C" void SpawnStaffSpark(StaffRoll *scene, short x, short y,
+                                       int explosion) {
+  MenuSprite *spark = &scene->sparks[scene->nextSpark];
+  spark->x = x;
+  spark->y = y;
+  SetControlVisibility(&scene->sparks[scene->nextSpark], 1);
+  SetSpriteAnimationIndex(STAFF_SPRITES(scene->sparks)[scene->nextSpark].image, STAFF_ANIM_SPARK);
+  if (++scene->nextSpark >= STAFF_SPARKS)
+    scene->nextSpark = 0;
+  if (scene->guardedSection)
+    PlaySoundEffect(scene->sounds[STAFF_SOUND_EFFECTS], STAFF_SOUND_GUARDED_SPARK);
+  else if (explosion)
+    PlaySoundEffect(scene->sounds[STAFF_SOUND_EFFECTS], STAFF_SOUND_EXPLOSION_SPARK);
   else
-    PlaySoundEffect(s + 0x150c0, 318);
-  int pan = x - 128;
+    PlaySoundEffect(scene->sounds[STAFF_SOUND_EFFECTS], STAFF_SOUND_SPARK);
+  int pan = x - STAFF_PAN_CENTER;
   if (pan < -128)
     pan = -128;
   if (pan > 127)
     pan = 127;
-  SndPlayerSetTrackPan(s + 0x150c0, 65535, pan);
+  SndPlayerSetTrackPan(scene->sounds[STAFF_SOUND_EFFECTS], STAFF_SOUND_FULL_TRACKS, pan);
 }

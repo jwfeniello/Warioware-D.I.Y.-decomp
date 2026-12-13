@@ -1,31 +1,37 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateProfileSceneMic ov006_021deaa4_usa_embedded_dispatch
-#define UpdateMenuTextScroll target_020437b0
+#define UpdateFactoryScene ov006_021deaa4_usa_embedded_dispatch
+#define UpdateMessageWindow target_020437b0
 #define UpdateMicPitchLevel target_02018410
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
+#include "wwdiy/factory_settings.h"
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-extern M2C_UNK target_021a2b3c;
-extern "C" u8 UpdateMenuTextScroll(void *);
-extern "C" void UpdateMicPitchLevel(void *);
+/* data_021a2b3c: probably input state; bit 1 of byte 5 restarts the
+ * microphone test's settle time. */
+extern "C" u8 target_021a2b3c[];
+extern "C" u8 UpdateMessageWindow(void *);
+extern "C" void UpdateMicPitchLevel(FactoryMicInput *);
 
-struct MethodTable3 {
+/* The scene control's virtual functions; slot 3 is its per-frame update. */
+struct SceneControlMethods {
     virtual void reserved_0();
     virtual void reserved_1();
     virtual void reserved_2();
-    virtual M2C_UNK invoke(...);
+    virtual int update(...);
 };
-extern "C" void UpdateProfileSceneMic(void *arg0) {
-    if (((u32) (M2C_FIELD(&target_021a2b3c, u8 *, 5) << 0x1E) >> 0x1F) != 0) {
-        M2C_FIELD(arg0, s32 *, 0x11BEC) = 0;
-    }
-    M2C_FIELD(arg0, s32 *, 0x11BEC) = (s32) (M2C_FIELD(arg0, s32 *, 0x11BEC) + 1);
-    UpdateMenuTextScroll(((u8 *)arg0) + 0x23E8);
-    ((MethodTable3 *)(((u8 *)(arg0) + 0x38)))->invoke(M2C_FIELD((((u8 *)arg0) + M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 *, -0xC)), s32 *, 0x1C));
-    UpdateMicPitchLevel(((u8 *)arg0) + 0x10B88);
+
+/* The scene's per-frame update: counts micFrames, scrolls the message bar
+ * text, updates the scene control with a value of the virtual base (the
+ * word at +0x1C of the object whose offset vtable[-3] holds) and reads the
+ * microphone. */
+extern "C" void UpdateFactoryScene(FactoryScene *scene) {
+  if (((unsigned)(target_021a2b3c[5] << 0x1E) >> 0x1F) != 0) {
+    scene->micFrames = 0;
+  }
+  scene->micFrames = scene->micFrames + 1;
+  UpdateMessageWindow(scene->base.messageWindow);
+  ((SceneControlMethods *)&scene->base.control)->update(
+      *(int *)((u8 *)scene + ((int *)scene->base.vtable)[-3] + 0x1C));
+  UpdateMicPitchLevel(&scene->micInput);
 }

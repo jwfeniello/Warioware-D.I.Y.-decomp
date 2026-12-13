@@ -8,13 +8,14 @@
 #define ClearEditorControlsDirtyFlag target_022036c0
 #define ReadRuleBits target_0202d690
 #define ClampUnsigned_021e389c target_021e389c
+#define gSaveWriteRecord target_021cb850
 #define ActivateButtonAndPlaySound target_02037bd4
 #define CloseEditorPopupWithSound target_02201864
 #define RefreshEditorObjectToolbar target_021fd5b0
 #define RestartControlAnimation target_0200f274
 #define SetEditorBlendMode2 target_02204444
 #define SlideEditorControl_022030bc target_022030bc
-#define HideEditorPanelWithMotion target_02039864
+#define ReturnMessageBar target_02039864
 #define PlaySoundEffect target_02005ba4
 #define StopSoundHandle_02005be0 target_02005be0
 #define CountRuleConditions target_0202dde8
@@ -38,7 +39,7 @@ struct MemberFn {
 extern "C" {
 extern MemberFn gNoCallback;
 extern u8 target_0220b5e0[];
-extern u8 *target_021cb850;
+extern u8 *gSaveWriteRecord;
 void ActivateButtonAndPlaySound(u8 *o, u32 a1, int a2, int a3, int a4);
 void CloseEditorPopupWithSound(u8 *o);
 void RefreshEditorObjectToolbar(u8 *o, int a, int b, int c);
@@ -48,7 +49,7 @@ void SetEditorBlendMode2(u8 *o);
 u32 GetEditorModePanel(u8 *o);
 void SlideEditorControl_02203174(u8 *o, u32 p, int v);
 void SlideEditorControl_022030bc(u8 *o, u32 p, int v);
-void HideEditorPanelWithMotion(u8 *o);
+void ReturnMessageBar(u8 *o);
 void PlaySoundEffect(u8 *p, int v);
 void StopSoundHandle_02005be0(u8 *p, int v);
 void WriteRuleBits(u8 *p, int a, int b, int c);
@@ -70,7 +71,7 @@ void ResetEditorIdleTimer(u8 *o);
 #define W(off) (*(s32 *)(o + (off)))
 #define STATE W(0x2b730)
 #define CLEAR_BIT0(off) (B(off) &= ~1)
-#define SLOT_ENTRY(base) (target_021cb850 + 0xbb89 + W(0x2b768) * 0x2d0 + W(0x2b76c) * 0x78)
+#define SLOT_ENTRY(base) (gSaveWriteRecord + 0xbb89 + W(0x2b768) * 0x2d0 + W(0x2b76c) * 0x78)
 
 extern "C" void ov019_021e74ec_usa_Function(u8 *o, u32 a1)
 {
@@ -113,7 +114,7 @@ extern "C" void ov019_021e74ec_usa_Function(u8 *o, u32 a1)
         SetAnimationActive(o + 0x4788, 0);
         SetAnimationActive(o + 0x48f8, 0);
         SetAnimationActive(o + 0x4a68, 0);
-        HideEditorPanelWithMotion(o);
+        ReturnMessageBar(o);
         break;
     }
     case 0x1c:

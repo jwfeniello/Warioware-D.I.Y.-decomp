@@ -6,7 +6,7 @@
 #define DrawEditedAnimationName ov017_021f29d0_usa_m2c
 #define ShowGraphicsModeControls_NoCursor ov017_021efb6c_usa_m2c
 #define RefreshGraphicsSelectionView target_021ef75c
-#define SetSceneDirtyFlag target_020022b0
+#define ReturnToPreviousScene target_020022b0
 #define DrawSpriteText_020376c4 target_020376c4
 #define gSaveManagerHigh target_021cad24
 #define gGraphicsLastTool target_020c0b5c
@@ -21,7 +21,7 @@ typedef unsigned char u8;
 typedef s32 M2C_UNK;
 #include "wwdiy/graphics_editor.h"
 
-void SetSceneDirtyFlag();
+void ReturnToPreviousScene();
 void DrawSpriteText_020376c4();
 void RefreshGraphicsSelectionView();
 extern GraphicsAppState gSaveManagerHigh;
@@ -43,7 +43,7 @@ void ClampInt_021f17f0(s32 *value, s32 low, s32 high) {
 /* Remembers the current tool and marks the scene dirty. */
 void SaveSelectionAndExitScene(GraphicsEditor *editor) {
     gGraphicsLastTool = editor->toolGroup.selected;
-    SetSceneDirtyFlag(editor->sceneManager);
+    ReturnToPreviousScene(editor->sceneManager);
 }
 
 /* Refreshes the selection view, then sets the active bit of button group

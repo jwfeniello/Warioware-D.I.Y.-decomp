@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetUpRecordDj ov027_021dece0_usa_Function
 #define AttachChildToVector_02010eb0 target_02010eb0
 #define AttachSpriteWidgetToVector target_020114b0
 #define FillTilemapRange target_02008e20
@@ -38,8 +39,8 @@
 #define NNS_G2dMapScrToCharText target_0208b14c
 #define FormatTwoLineText target_0202d44c
 #define InitTempoTiming target_020346e8
-#define RefreshSelectedItemHighlight target_021e1204
-#define RefreshSignedLevelIndicator target_021e1310
+#define HighlightRecordDjPattern target_021e1204
+#define ShowRecordDjPitch target_021e1310
 #define SetAnimationTotalDuration target_0200ac00
 #define SetWidgetSpritePriority target_0200a90c
 #define GetTransferContext_020263a8 target_020263a8
@@ -47,6 +48,16 @@
 #define Transfer_GetWord31A4 target_0202645c
 #define ShowControlWithParams target_02012198
 #define gMainBg1 target_021a0ae4
+#define gRecordDjExitLayout target_021e23a8
+#define gRecordDjControlLayout target_021e3368
+#define gRecordDjPatternLayout target_021e2d68
+#define gRecordDjTrackLayout target_021e26e8
+#define gRecordDjEffectLayout target_021e2828
+#define gRecordDjPadLayout target_021e2968
+#define gRecordDjSpeakerLayout target_021e14b4
+#define gRecordDjMeterLayout target_021e16f4
+#define gRecordDjCardLayout target_021e1534
+#define gSaveWriteRecord target_021cb850
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -102,8 +113,8 @@ void NNS_G2dMapScrToCharText(int, int, int, int, int, int, int, int);
 void FormatTwoLineText(s8 *, void *);
 void InitTempoTiming(u8 *, int);
 void SetSpriteAnimationIndex(u8 *, s16);
-void RefreshSelectedItemHighlight(u8 *);
-void RefreshSignedLevelIndicator(u8 *);
+void HighlightRecordDjPattern(u8 *);
+void ShowRecordDjPitch(u8 *);
 void SetAnimationTotalDuration(u8 *);
 void SetWidgetSpritePriority(u8 *);
 int GetTransferContext_020263a8(void);
@@ -129,16 +140,16 @@ extern u8 target_021e3c2c[];
 extern u8 target_021e3c3c[];
 extern u8 target_021e3c4c[];
 extern u8 target_021e3c58[];
-extern u8 target_021e23a8[];
-extern u8 target_021e3368[];
-extern u8 target_021e2d68[];
-extern u8 target_021e26e8[];
-extern u8 target_021e2828[];
-extern u8 target_021e2968[];
-extern u8 target_021e14b4[];
-extern u8 target_021e16f4[];
-extern u8 target_021e1534[];
-extern u8 *target_021cb850;
+extern u8 gRecordDjExitLayout[];
+extern u8 gRecordDjControlLayout[];
+extern u8 gRecordDjPatternLayout[];
+extern u8 gRecordDjTrackLayout[];
+extern u8 gRecordDjEffectLayout[];
+extern u8 gRecordDjPadLayout[];
+extern u8 gRecordDjSpeakerLayout[];
+extern u8 gRecordDjMeterLayout[];
+extern u8 gRecordDjCardLayout[];
+extern u8 *gSaveWriteRecord;
 extern u8 gFont[];
 extern u8 target_021a0a30[];
 extern u32 gNoCallback[];
@@ -151,7 +162,7 @@ extern u8 target_0219f010[];
 
 static inline u8 *Sub(u8 *a) { return a ? a + 0x38 : a; }
 
-extern "C" void ov027_021dece0_usa_Function(u8 *a)
+extern "C" void SetUpRecordDj(u8 *a)
 {
     struct {
         u8 buf10[0x10];
@@ -165,7 +176,7 @@ extern "C" void ov027_021dece0_usa_Function(u8 *a)
     } f;
     u8 *g;
     int i;
-    u8 **gp = &target_021cb850;
+    u8 **gp = &gSaveWriteRecord;
 
     DestroySceneBuffers(a);
     InitializeScenePromptControls(a);
@@ -210,15 +221,15 @@ extern "C" void ov027_021dece0_usa_Function(u8 *a)
     LoadBgPaletteSlot(0x16, 0);
     LoadBgPaletteSlot(0x17, 0);
 
-    AttachSpriteWidgetToVector(a + 0x24d8, a + 0x25b0, target_021e23a8, 1, Sub(a), U32(0x24d0), U32(0x24d4), 0);
-    AttachSpriteWidgetToVector(a + 0x2720, a + 0x27f8, target_021e3368, 0x22, Sub(a), U32(0x24d0), U32(0x24d4), 0);
-    AttachSpriteWidgetToVector(a + 0x58d8, a + 0x59b0, target_021e2d68, 0x18, Sub(a), U32(0x24d0), U32(0x24d4), 0);
-    AttachSpriteWidgetToVector(a + 0x7c30, a + 0x7d08, target_021e26e8, 5, Sub(a), U32(0x24d0), U32(0x24d4), 0);
-    AttachSpriteWidgetToVector(a + 0x8438, a + 0x8510, target_021e2828, 5, Sub(a), U32(0x24d0), U32(0x24d4), 0);
-    AttachSpriteWidgetToVector(a + 0x8c40, a + 0x8d18, target_021e2968, 0x10, Sub(a), U32(0x24d0), U32(0x24d4), 0);
-    AttachSpriteWidgetToVector(a + 0xa418, a + 0xa4f0, target_021e14b4, 2, Sub(a), U32(0x24d0), U32(0x24d4), 0);
-    AttachSpriteWidgetToVector(a + 0xa7d0, a + 0xa8a8, target_021e16f4, 0x14, Sub(a), U32(0x24d0), U32(0x24d4), 0);
-    AttachSpriteWidgetToVector(a + 0xc568, a + 0xc640, target_021e1534, 7, Sub(a), U32(0x24d0), U32(0x24d4), 0);
+    AttachSpriteWidgetToVector(a + 0x24d8, a + 0x25b0, gRecordDjExitLayout, 1, Sub(a), U32(0x24d0), U32(0x24d4), 0);
+    AttachSpriteWidgetToVector(a + 0x2720, a + 0x27f8, gRecordDjControlLayout, 0x22, Sub(a), U32(0x24d0), U32(0x24d4), 0);
+    AttachSpriteWidgetToVector(a + 0x58d8, a + 0x59b0, gRecordDjPatternLayout, 0x18, Sub(a), U32(0x24d0), U32(0x24d4), 0);
+    AttachSpriteWidgetToVector(a + 0x7c30, a + 0x7d08, gRecordDjTrackLayout, 5, Sub(a), U32(0x24d0), U32(0x24d4), 0);
+    AttachSpriteWidgetToVector(a + 0x8438, a + 0x8510, gRecordDjEffectLayout, 5, Sub(a), U32(0x24d0), U32(0x24d4), 0);
+    AttachSpriteWidgetToVector(a + 0x8c40, a + 0x8d18, gRecordDjPadLayout, 0x10, Sub(a), U32(0x24d0), U32(0x24d4), 0);
+    AttachSpriteWidgetToVector(a + 0xa418, a + 0xa4f0, gRecordDjSpeakerLayout, 2, Sub(a), U32(0x24d0), U32(0x24d4), 0);
+    AttachSpriteWidgetToVector(a + 0xa7d0, a + 0xa8a8, gRecordDjMeterLayout, 0x14, Sub(a), U32(0x24d0), U32(0x24d4), 0);
+    AttachSpriteWidgetToVector(a + 0xc568, a + 0xc640, gRecordDjCardLayout, 7, Sub(a), U32(0x24d0), U32(0x24d4), 0);
 
     AttachChildToVector_02010eb0(a + 0x38, a + 0x24d8);
     AttachChildToVector_02010eb0(a + 0x38, a + 0x2720);
@@ -291,9 +302,9 @@ extern "C" void ov027_021dece0_usa_Function(u8 *a)
         U32(i * 0x170 + 0x5a20) = gNoCallback[1];
     }
     SetEntryAnimation(a + 0x2c48, 0, S32(0xd160) << 1);
-    RefreshSelectedItemHighlight(a);
+    HighlightRecordDjPattern(a);
     ((Slot *)(a + 0x59b0 + S32(0xd160) * 0x170))->m4(0x8000);
-    RefreshSignedLevelIndicator(a);
+    ShowRecordDjPitch(a);
     SetEntryAnimation(a + 0x8510 + (S32(0xd1d8) + 1) * 0x170, 0, 1);
     SetAnimationTotalDuration(a + 0x8510 + (S32(0xd1d8) + 1) * 0x170 + 0xc8);
     a[0x3007] = (a[0x3007] & ~1) | 1;

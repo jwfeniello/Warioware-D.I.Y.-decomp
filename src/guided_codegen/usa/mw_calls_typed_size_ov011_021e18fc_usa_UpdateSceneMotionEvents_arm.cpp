@@ -1,44 +1,34 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateSceneMotionEvents ov011_021e18fc_usa_UpdateSceneMotionEvents
+#define UpdateStaffExplosions ov011_021e18fc_usa_UpdateSceneMotionEvents
 #define gRandom target_01ffe200
 #define RandomRangeInclusive_01ff80b4 target_01ff80b4
-#define SpawnSceneMotionEffect target_021e17ac
-#define SetSpritePosition_021e0318 target_021e0318
-#define SetControlVisibility target_0200ea20
-#define SetSpriteAnimationIndex target_0200aa2c
+#define SpawnStaffSpark target_021e17ac
 /* NAMES END */
-typedef unsigned char u8;
-struct Event {
-  u8 active, pad[3];
-  int x, y, frame;
-};
+#include "wwdiy/staff_roll.h"
 extern "C" {
-extern int target_021e34fc[];
-extern u8 gRandom[];
-void SetSpritePosition_021e0318(u8 *, short, short), SetControlVisibility(u8 *, int),
-    SetSpriteAnimationIndex(u8 *, int), SpawnSceneMotionEffect(u8 *, short, short, int);
-int RandomRangeInclusive_01ff80b4(u8 *, int, int);
+extern unsigned char gRandom[];
+void SpawnStaffSpark(StaffRoll *, short, short, int);
+int RandomRangeInclusive_01ff80b4(unsigned char *, int, int);
 }
-struct Events {
-  u8 prefix[0x14b94];
-  Event entries[6];
-};
 
-extern "C" void UpdateSceneMotionEvents(u8 *s) {
+/* Runs the explosions: every STAFF_EXPLOSION_PERIOD frames an active one
+ * makes a spark within 24 x 16 pixels of its place, and it ends after
+ * STAFF_EXPLOSION_FRAMES. The element pointer taken first is used only
+ * to clear `active`; the other accesses index the scene's array, as the
+ * retail register use needs. */
+extern "C" void UpdateStaffExplosions(StaffRoll *scene) {
   short x;
-  for (int i = 0; i < 6; i++) {
-    Event *e;
-    e = (Event *)(s + i * 16 + 0x14b94);
-    if (!(((Events *)s)->entries[i].active))
+  for (int i = 0; i < STAFF_EXPLOSIONS; i++) {
+    StaffExplosion *explosion;
+    explosion = &STAFF_ELEMENT(scene, explosions, i)->explosions[0];
+    if (!scene->explosions[i].active)
       continue;
-    if ((((Events *)s)->entries[i].frame) % 8 == 0) {
-      x = (((Events *)s)->entries[i].x) +
-          RandomRangeInclusive_01ff80b4(gRandom, -24, 24);
-      short y = (((Events *)s)->entries[i].y) +
-                RandomRangeInclusive_01ff80b4(gRandom, -16, 16);
-      SpawnSceneMotionEffect(s, x, y, 1);
+    if (scene->explosions[i].frames % STAFF_EXPLOSION_PERIOD == 0) {
+      x = scene->explosions[i].x + RandomRangeInclusive_01ff80b4(gRandom, -24, 24);
+      short y = scene->explosions[i].y + RandomRangeInclusive_01ff80b4(gRandom, -16, 16);
+      SpawnStaffSpark(scene, x, y, 1);
     }
-    if (++(((Events *)s)->entries[i].frame) > 64)
-      e->active = 0;
+    if (++scene->explosions[i].frames > STAFF_EXPLOSION_FRAMES)
+      explosion->active = 0;
   }
 }

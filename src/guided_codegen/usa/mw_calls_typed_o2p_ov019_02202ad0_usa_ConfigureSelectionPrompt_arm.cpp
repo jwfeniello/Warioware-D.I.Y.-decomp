@@ -4,7 +4,7 @@
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define SizePromptToText target_020388fc
-#define ConfigurePromptActions_02038290 target_02038290
+#define ShowPromptChoice2 target_02038290
 #define ShowRuleTextPage target_02203818
 #define SeekControlAnimationToEnd target_0200e360
 #define SetEditorPanelInputDisabled target_021e31d0
@@ -18,7 +18,7 @@ extern MemberCallbackRecord gNoCallback;    /* the empty callback */
 extern u8 gMessageBank[];
 int GetMessageString(u8 *, int);
 void SizePromptToText(MicrogameEditor *, u8 *tilemap, int text, int, int, int, int, int),
-    ConfigurePromptActions_02038290(MicrogameEditor *, int, MemberCallbackRecord, MemberCallbackRecord,
+    ShowPromptChoice2(MicrogameEditor *, int, MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord);
 void ShowRuleTextPage(MicrogameEditor *), SeekControlAnimationToEnd(EditorControl *),
@@ -53,6 +53,6 @@ extern "C" void ConfigureSelectionPrompt_02202ad0(MicrogameEditor *editor) {
   SizePromptToText(editor, editor->tilemaps[11],
                   GetMessageString(gMessageBank, SELECTION_PROMPT), 640, 0, 11, 12,
                   20);
-  ConfigurePromptActions_02038290(editor, 0, panelCallback(63), panelCallback(62),
+  ShowPromptChoice2(editor, 0, panelCallback(63), panelCallback(62),
                   gNoCallback, panelCallback(139), panelCallback(60));
 }

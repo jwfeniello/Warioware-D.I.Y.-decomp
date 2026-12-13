@@ -10,7 +10,7 @@
 #define SetEntryAnimation target_02011960
 #define InitTempoTiming target_020346e8
 #define ActivateButtonAndPlaySound target_02037bd4
-#define SetSelectionPromptLayout target_02038880
+#define SetPromptLayout target_02038880
 #define RestoreSoundControlGrid target_021f1d08
 #define RefreshArrangementBarImages target_021f3560
 #define UpdatePlaybackTimeDigits target_021f374c
@@ -35,7 +35,7 @@ SetEntryAnimation();
 InitBlankMusicPattern();
 InitTempoTiming();
 ActivateButtonAndPlaySound();
-SetSelectionPromptLayout();
+SetPromptLayout();
 RestoreSoundControlGrid();
 RefreshArrangementBarImages();
 UpdatePlaybackTimeDigits();
@@ -88,7 +88,7 @@ void RefreshSoundPatternArrangement_021efb48(ArrangementScene *scene) {
  * restores the sound control grid. */
 void OpenSoundControlSelectionPrompt_021f1c64(ArrangementScene *scene, M2C_UNK button) {
     ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
-    SetSelectionPromptLayout(scene, 1, 0, 0x1E, 0x15, 9, 2, 0xC, 2, &scene->images[0],
+    SetPromptLayout(scene, 1, 0, 0x1E, 0x15, 9, 2, 0xC, 2, &scene->images[0],
                              GetMessageString(&gMessageBank, 0x160009), 0x220, 0, 1, 2, 0xB, 0xC);
     RestoreSoundControlGrid(scene);
 }

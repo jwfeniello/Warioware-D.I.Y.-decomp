@@ -1,17 +1,20 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define QueueSceneMotionEvent ov011_021e18b0_usa_QueueSceneMotionEvent
+#define StartStaffExplosion ov011_021e18b0_usa_QueueSceneMotionEvent
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/staff_roll.h"
 
-extern "C" void QueueSceneMotionEvent(u8 *s, int x, int y) {
-  for (int i = 0; i < 6; i++) {
-    u8 *p = s + i * 16;
-    if (p[0x14b94])
+/* Starts an explosion at (x, y) in the first free slot, if any; called
+ * when a BIG or GUARDED creature is freed. UpdateSceneMotionEvents makes
+ * its sparks. */
+extern "C" void StartStaffExplosion(StaffRoll *scene, int x, int y) {
+  for (int i = 0; i < STAFF_EXPLOSIONS; i++) {
+    StaffRoll *at = STAFF_ELEMENT(scene, explosions, i);
+    if (at->explosions[0].active)
       continue;
-    p[0x14b94] = 1;
-    *(int *)(p + 0x14b98) = x;
-    *(int *)(p + 0x14b9c) = y;
-    *(int *)(p + 0x14ba0) = 0;
+    at->explosions[0].active = 1;
+    at->explosions[0].x = x;
+    at->explosions[0].y = y;
+    at->explosions[0].frames = 0;
     return;
   }
 }

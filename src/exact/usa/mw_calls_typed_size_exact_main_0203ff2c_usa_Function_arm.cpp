@@ -1,44 +1,47 @@
 ﻿/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define PositionKeyboardKeyControl main_0203ff2c_usa_Function
+#define MoveShelfSlotCursor main_0203ff2c_usa_Function
 #define SetControlVisibility target_0200ea20
-#define GetMenuItemPositionY target_020402fc
-#define GetKeyboardKeyXPosition target_02040340
+#define GetShelfSlotX target_020402fc
+#define GetShelfSlotY target_02040340
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define SetControlPositionAndRefresh target_0200ef44
 /* NAMES END */
+#include "wwdiy/menu_ui.h"
 typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
 
-#define F(p, t, o) (*(t *)((u8 *)(p) + (o)))
-
 extern "C" {
-void SetControlVisibility(u8 *p, s32 v);
-s32 GetMenuItemPositionY(u8 *self, s32 rem, s32 quot);
-s32 GetKeyboardKeyXPosition(u8 *self, s32 rem, s32 quot);
-void MoveWidgetToAbsolutePositionAlt(u8 *p, s32 a, s32 b, s32 c, s32 d);
-void SetControlPositionAndRefresh(u8 *p, s32 a, s32 b);
+void SetControlVisibility(void *control, s32 visible);
+/* The position of slot `column` of `page`: x and y (see menu_ui.h). */
+s32 GetShelfSlotX(Shelf *shelf, s32 column, s32 page);
+s32 GetShelfSlotY(Shelf *shelf, s32 column, s32 page);
+void MoveWidgetToAbsolutePositionAlt(void *control, s32 x, s32 y, s32 frames, s32 curve);
+void SetControlPositionAndRefresh(void *control, s32 x, s32 y);
 }
 
-typedef struct { u8 lo : 3; u8 flag : 1; u8 hi : 4; } Bits8544;
-extern "C" void PositionKeyboardKeyControl(u8 *self, s32 idx)
+/* Moves the slot cursor to `slot`: hidden (with the slot mark) for no slot
+ * or the extra slot; otherwise it slides there if already shown or jumps
+ * there, and the slot mark is put on the same spot and shown if
+ * showSlotMark. */
+extern "C" void MoveShelfSlotCursor(Shelf *shelf, s32 slot)
 {
-    if (idx == -1 || idx == F(self, s32, 0x9998) * 0x12) {
-        SetControlVisibility(self + 0x8524, 0);
-        SetControlVisibility(self + 0x9814, 0);
+    if (slot == SHELF_NO_SLOT || slot == shelf->pageCount * SHELF_PAGE_SLOTS) {
+        SetControlVisibility(&shelf->slotCursor, 0);
+        SetControlVisibility(&shelf->slotMark, 0);
         return;
     }
-    s32 q = idx / 0x12;
-    s32 r = idx % 0x12;
-    s32 a = GetMenuItemPositionY(self, r, q);
-    s32 b = GetKeyboardKeyXPosition(self, r, q);
-    if (((Bits8544 *)(self + 0x8544))->flag) {
-        MoveWidgetToAbsolutePositionAlt(self + 0x8524, a, b, 8, 4);
+    s32 page = slot / SHELF_PAGE_SLOTS;
+    s32 column = slot % SHELF_PAGE_SLOTS;
+    s32 x = GetShelfSlotX(shelf, column, page);
+    s32 y = GetShelfSlotY(shelf, column, page);
+    if (MENU_CONTROL_BITS(&shelf->slotCursor)->visible) {
+        MoveWidgetToAbsolutePositionAlt(&shelf->slotCursor, x, y, 8, 4);
     } else {
-        SetControlPositionAndRefresh(self + 0x8524, a, b);
+        SetControlPositionAndRefresh(&shelf->slotCursor, x, y);
     }
-    SetControlVisibility(self + 0x8524, 1);
-    F(self, s16, 0x9828) = a;
-    F(self, s16, 0x982a) = b;
-    SetControlVisibility(self + 0x9814, self[0x99b4]);
+    SetControlVisibility(&shelf->slotCursor, 1);
+    shelf->slotMark.x = x;
+    shelf->slotMark.y = y;
+    SetControlVisibility(&shelf->slotMark, shelf->showSlotMark);
 }

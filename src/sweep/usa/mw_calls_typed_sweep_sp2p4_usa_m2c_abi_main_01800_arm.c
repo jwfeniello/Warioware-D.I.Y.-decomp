@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CopyTilemapRowAtPosition main_0203fd00_usa_m2c_abi_sweep_sp2p4_byte
-#define GetMenuItemPositionY main_020402fc_usa_m2c_abi_sweep_sp2p4_natural
+#define GetShelfSlotX main_020402fc_usa_m2c_abi_sweep_sp2p4_natural
 #define GetTilemapCellAddress target_020099ec
 #define MemCopy32 target_020955c4
 #define GetAbsoluteX target_0200eed4
@@ -46,7 +46,7 @@ void CopyTilemapRowAtPosition(void *arg0) {
     MemCopy32((s32 *) GetTilemapCellAddress(M2C_FIELD(arg0, M2C_UNK **, 0xE4), 0, (temp_r6 + 1) * 0x12), temp_r4, 0x480);
 }
 
-s16 GetMenuItemPositionY(void *arg0, u8 arg1, s32 arg2) {
+s16 GetShelfSlotX(void *arg0, u8 arg1, s32 arg2) {
     if (arg2 >= (s32) M2C_FIELD(arg0, s32 *, 0x9998)) {
         return 0x20;
     }

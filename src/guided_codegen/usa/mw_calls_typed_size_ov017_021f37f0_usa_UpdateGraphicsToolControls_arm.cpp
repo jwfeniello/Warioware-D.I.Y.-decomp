@@ -3,6 +3,7 @@
 #define gGraphicsEditObject target_021a2bcc
 #define SetEntryAnimation target_02011960
 #define gGraphicsEditAnimation target_021a2c8c
+#define gSaveWriteRecord target_021cb850
 #define GetObjectArtFrameCount target_02031458
 #define GetObjectFrameTileCount target_0203127c
 #define GetFreeObjectTileCount target_0203135c
@@ -19,7 +20,7 @@ extern int gGraphicsEditObject, gGraphicsEditAnimation; /* object and animation 
  * its own as the code addresses it directly). */
 extern struct GameRef {
   u8 *game;
-} target_021cb850;
+} gSaveWriteRecord;
 int GetObjectArtFrameCount(u8 *, int, int);
 int GetObjectFrameTileCount(u8 *, int), GetFreeObjectTileCount(u8 *);
 void SetEntryAnimation(GraphicsWidget *, int, int);
@@ -32,7 +33,7 @@ extern "C" void UpdateFrameAddDeleteButtons(GraphicsEditor *editor) {
   int frameCount;
   int frameTiles;
   int freeTiles;
-  u8 *ctx = (u8 *)&target_021cb850; /* read through a u8 **: ctx->game compiles differently */
+  u8 *ctx = (u8 *)&gSaveWriteRecord; /* read through a u8 **: ctx->game compiles differently */
   frameCount = GetObjectArtFrameCount(*(u8 **)ctx, gGraphicsEditObject, gGraphicsEditAnimation);
   frameTiles = GetObjectFrameTileCount(*(u8 **)ctx, gGraphicsEditObject);
   freeTiles = GetFreeObjectTileCount(*(u8 **)ctx);

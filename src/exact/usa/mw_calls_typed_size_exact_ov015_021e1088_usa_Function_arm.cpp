@@ -1,72 +1,85 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DrawRuleBackgroundPreview ov015_021e1088_usa_Function
+#define DrawJobPartPreview ov015_021e1088_usa_Function
 #define FillTilemapRange target_02008e20
-#define GetBoundedSceneEditorEntry target_021e1a48
+#define GetSelectedJobPart target_021e1a48
 #define InitCanvasSurface target_01ff82f0
 #define FillCanvas target_01ff8398
-#define IsSceneRecordSlotFree target_02030b08
+#define IsGamePartPainted target_02030b08
 #define GetSpriteTileOffsetForEngine target_020168f8
 #define DrawTileGraphicToLayers target_020169b0
 #define DrawTiledWindow target_0200910c
 #define DrawScaledObjectFrame target_0202ce24
-#define SampleRuleBackgroundPreview target_021e16e8
+#define CopyBackgroundArea target_021e16e8
+#define gSaveWriteRecord target_021cb850
 /* NAMES END */
+#include "wwdiy/job_editor.h"
 typedef unsigned char u8;
 typedef signed short s16;
 typedef int s32;
 typedef unsigned int u32;
 
 extern "C" {
-void FillTilemapRange(u8 *a, int b);
-u8 *GetBoundedSceneEditorEntry(u8 *a);
-void InitCanvasSurface(u8 *a, int x, int y);
-void FillCanvas(u8 *a, int b);
-int IsSceneRecordSlotFree(u32 a, u32 b);
-void GetSpriteTileOffsetForEngine(u8 *a);
-void DrawTileGraphicToLayers(u8 *a, int x, int y, int c, int d, int e, int f);
-void DrawTiledWindow(u8 *a, int x, int y, int w, int h, u8 *p);
-void DrawScaledObjectFrame(u32 a, u8 *b, s32 c, s32 d, s32 e, int f, int g, int h, int i, int j);
-void SampleRuleBackgroundPreview(u8 *a, u32 b, u8 *c, int d, int e, int f, int g, int h);
+void FillTilemapRange(BgLayer *layer, int value);
+JobPart *GetSelectedJobPart(JobEditor *editor);
+void InitCanvasSurface(CanvasSurface *canvas, int widthTiles, int heightTiles);
+void FillCanvas(CanvasSurface *canvas, int color);
+int IsGamePartPainted(u32 game, u32 part);
+void GetSpriteTileOffsetForEngine(CanvasSurface **view);
+void DrawTileGraphicToLayers(CanvasSurface **view, int x, int y, int c, int d, int e, int f);
+void DrawTiledWindow(BgLayer *layer, int x, int y, int w, int h, u8 *tiles);
+void DrawScaledObjectFrame(u32 game, CanvasSurface *canvas, s32 object, s32 animation, s32 frame,
+                           int x, int y, int width, int height, int step);
+void CopyBackgroundArea(JobEditor *editor, u32 game, CanvasSurface *canvas, int x, int y,
+                                 int width, int height, int step);
 
-extern u8 target_021a0b20[];
-extern u32 target_021cb850;
-extern u32 target_020c0b68;
+/* GraphicsAppState.game: the game being worked on, read as a word. */
+extern u32 gSaveWriteRecord;
+extern u32 gJobSelectedPart;
 }
 
-#define S16(p, off) (*(s16 *)((p) + (off)))
-#define S32(p, off) (*(s32 *)((p) + (off)))
+/* The preview fills the 256 x 192 sub screen; the part is centred, in
+ * tiles. */
+#define SCREEN_WIDTH 0x100
+#define SCREEN_HEIGHT 0xc0
+#define CENTRE_X(part) (((SCREEN_WIDTH - (part)->width) / 2) / 8)
+#define CENTRE_Y(part) (((SCREEN_HEIGHT - (part)->height) / 2) / 8)
+/* Fill value of the preview layer (meaning of 0x5080 unknown). */
+#define PREVIEW_FILL 0x5080
 
-#define FINISH()                                                              \
-    GetSpriteTileOffsetForEngine(o + 0x12528);                                             \
-    DrawTileGraphicToLayers(o + 0x12528, ((0x100 - S16(r, 0x10)) / 2) / 8,           \
-                    ((0xc0 - S16(r, 0x12)) / 2) / 8, 0, 1, 0, 0)
+#define SHOW_PREVIEW()                                                        \
+    GetSpriteTileOffsetForEngine(&editor->partCanvasView);                    \
+    DrawTileGraphicToLayers(&editor->partCanvasView, CENTRE_X(part),          \
+                    CENTRE_Y(part), 0, 1, 0, 0)
 
-extern "C" void DrawRuleBackgroundPreview(u8 *o)
+/* Draws the chosen part, centred on sub BG0 at full size: for a painted
+ * part its frame (or background area) inside a border (partFrame); an
+ * unpainted part shows as an empty canvas without border. */
+extern "C" void DrawJobPartPreview(JobEditor *editor)
 {
-    u8 *bg = target_021a0b20;
-    u8 *r;
-    FillTilemapRange(bg, 0);
-    FillTilemapRange(bg, 0x5080);
-    r = GetBoundedSceneEditorEntry(o);
-    InitCanvasSurface(o + 0x12500, S16(r, 0x10) / 8, S16(r, 0x12) / 8);
-    FillCanvas(o + 0x12500, 0);
-    u32 *gp = &target_021cb850;
-    int fail = IsSceneRecordSlotFree(*gp, target_020c0b68) == 0;
-    if (fail) {
-        FINISH();
+    BgLayer *layer = &gSubBg0;
+    JobPart *part;
+    FillTilemapRange(layer, 0);
+    FillTilemapRange(layer, PREVIEW_FILL);
+    part = GetSelectedJobPart(editor);
+    InitCanvasSurface(&editor->partCanvas, part->width / 8, part->height / 8);
+    FillCanvas(&editor->partCanvas, 0);
+    u32 *game = &gSaveWriteRecord;
+    int unpainted = IsGamePartPainted(*game, gJobSelectedPart) == 0;
+    if (unpainted) {
+        SHOW_PREVIEW();
         return;
     }
     {
-        int x = ((0x100 - S16(r, 0x10)) / 2) / 8;
-        int y = ((0xc0 - S16(r, 0x12)) / 2) / 8;
-        DrawTiledWindow(bg, x - 1, y - 1, S16(r, 0x10) / 8 + 2,
-                        S16(r, 0x12) / 8 + 2, o + 0x12598);
+        int x = CENTRE_X(part);
+        int y = CENTRE_Y(part);
+        DrawTiledWindow(layer, x - 1, y - 1, part->width / 8 + 2,
+                        part->height / 8 + 2, editor->partFrame);
     }
-    if (S32(r, 0) >= 0)
-        DrawScaledObjectFrame(*gp, o + 0x12500, S32(r, 0), S32(r, 4), S32(r, 8),
-                        S16(r, 0xc), S16(r, 0xe), S16(r, 0x10), S16(r, 0x12), 1);
+    if (part->object >= 0)
+        DrawScaledObjectFrame(*game, &editor->partCanvas, part->object, part->animation, part->frame,
+                        part->x, part->y, part->width, part->height, 1);
     else
-        SampleRuleBackgroundPreview(o, *gp, o + 0x12500, S16(r, 0xc), S16(r, 0xe),
-                        S16(r, 0x10), S16(r, 0x12), 1);
-    FINISH();
+        CopyBackgroundArea(editor, *game, &editor->partCanvas, part->x, part->y,
+                        part->width, part->height, 1);
+    SHOW_PREVIEW();
 }

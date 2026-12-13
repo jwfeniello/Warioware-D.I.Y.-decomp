@@ -3,8 +3,8 @@
 #define ConstructMicrogameSceneDerived ov024_021e80a8_usa_m2c_consensus_sweep_sp2p4_byte
 #define ConstructWidgetList_02011758 target_02011758
 #define ConstructArrayElements target_020b5f70
-#define ConstructSceneControlBase target_02008c18
-#define DestructImageBufferC target_02008c44
+#define ConstructTilemap target_02008c18
+#define DestructTilemap target_02008c44
 #define DestructWidget_02012898 target_02012898
 #define ConstructImageBuffer target_01ff81c4
 #define DestructImageBuffer target_01ff81fc
@@ -26,13 +26,13 @@ extern s32 target_021f05ac;
 s32 DestructWidget_02012898(void *);
 void * DestructImageBuffer(void *);
 void * InitSoundHandle(void *);
-void * DestructImageBufferC(void *);
+void * DestructTilemap(void *);
 void * ConstructWidgetList_02011758(void *);
 void * target_021de4e0(void *, M2C_UNK *);
 void * ConstructSceneBase_021e8080(void *);
 void ConstructImageBuffer(void *);
 void ConstructResourceHandle(void *);
-void ConstructSceneControlBase(void *);
+void ConstructTilemap(void *);
 void ConstructArrayElements(void *, s32, s32, void *, void *);
 
 void * ConstructMicrogameSceneDerived(void *arg0) {
@@ -42,16 +42,16 @@ void * ConstructMicrogameSceneDerived(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 0x46308) = &target_021f15fc;
     M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021f14fc;
     ConstructImageBuffer(((void *)arg0) + 0x4232C);
-    ConstructArrayElements(((void *)arg0) + 0x42354, 0x33, 0x14, ConstructSceneControlBase, DestructImageBufferC);
-    ConstructArrayElements(((void *)arg0) + 0x42750, 0x27, 0x14, ConstructSceneControlBase, DestructImageBufferC);
-    ConstructArrayElements(((void *)arg0) + 0x42A5C, 8, 0x14, ConstructSceneControlBase, DestructImageBufferC);
-    ConstructArrayElements(((void *)arg0) + 0x42AFC, 9, 0x14, ConstructSceneControlBase, DestructImageBufferC);
-    ConstructArrayElements(((void *)arg0) + 0x42BB0, 2, 0x14, ConstructSceneControlBase, DestructImageBufferC);
-    ConstructArrayElements(((void *)arg0) + 0x42BD8, 8, 0x14, ConstructSceneControlBase, DestructImageBufferC);
-    ConstructArrayElements(((void *)arg0) + 0x42C78, 2, 0x14, ConstructSceneControlBase, DestructImageBufferC);
-    ConstructArrayElements(((void *)arg0) + 0x42CA0, 8, 0x14, ConstructSceneControlBase, DestructImageBufferC);
-    ConstructSceneControlBase(((void *)arg0) + 0x42D40);
-    ConstructSceneControlBase(((void *)arg0) + 0x42D54);
+    ConstructArrayElements(((void *)arg0) + 0x42354, 0x33, 0x14, ConstructTilemap, DestructTilemap);
+    ConstructArrayElements(((void *)arg0) + 0x42750, 0x27, 0x14, ConstructTilemap, DestructTilemap);
+    ConstructArrayElements(((void *)arg0) + 0x42A5C, 8, 0x14, ConstructTilemap, DestructTilemap);
+    ConstructArrayElements(((void *)arg0) + 0x42AFC, 9, 0x14, ConstructTilemap, DestructTilemap);
+    ConstructArrayElements(((void *)arg0) + 0x42BB0, 2, 0x14, ConstructTilemap, DestructTilemap);
+    ConstructArrayElements(((void *)arg0) + 0x42BD8, 8, 0x14, ConstructTilemap, DestructTilemap);
+    ConstructArrayElements(((void *)arg0) + 0x42C78, 2, 0x14, ConstructTilemap, DestructTilemap);
+    ConstructArrayElements(((void *)arg0) + 0x42CA0, 8, 0x14, ConstructTilemap, DestructTilemap);
+    ConstructTilemap(((void *)arg0) + 0x42D40);
+    ConstructTilemap(((void *)arg0) + 0x42D54);
     ConstructArrayElements(((void *)arg0) + 0x42D68, 3, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
     ConstructWidgetList_02011758(((void *)arg0) + 0x431B8);
     ConstructArrayElements(((void *)arg0) + 0x43328, 2, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
@@ -64,8 +64,8 @@ void * ConstructMicrogameSceneDerived(void *arg0) {
     ConstructWidgetList_02011758(((void *)arg0) + 0x44468);
     ConstructWidgetList_02011758(((void *)arg0) + 0x445D8);
     ConstructArrayElements(((void *)arg0) + 0x44768, 7, 0x28, ConstructImageBuffer, DestructImageBuffer);
-    ConstructSceneControlBase(((void *)arg0) + 0x44880);
-    ConstructArrayElements(((void *)arg0) + 0x44894, 0xD, 0x14, ConstructSceneControlBase, DestructImageBufferC);
+    ConstructTilemap(((void *)arg0) + 0x44880);
+    ConstructArrayElements(((void *)arg0) + 0x44894, 0xD, 0x14, ConstructTilemap, DestructTilemap);
     ConstructWidgetList_02011758(((void *)arg0) + 0x44998);
     ConstructWidgetList_02011758(((void *)arg0) + 0x44B08);
     ConstructWidgetList_02011758(((void *)arg0) + 0x44C78);

@@ -1,17 +1,18 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShutdownCalendarScene ov003_021def6c_usa_cppvirtual
+#define ShutdownStudioScene ov003_021def6c_usa_cppvirtual
 #define FreeHeapLocked target_0200274c
+#define DestroySceneWidgetResources target_02035ad4
 #define gMessageBank target_021a2760
 #define FreeResourceSlot target_0200c390
-#define DestroySceneWidgetResources target_02035ad4
 /* NAMES END */
+#include "wwdiy/diy_studio.h"
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-typedef unsigned char undefined;
-typedef unsigned int undefined4;
-struct DispatchSlot9 {
+/* The scene's control (SceneBase.control): slot 9 releases the controls
+ * attached to it. */
+struct StudioControl {
     virtual void method_0();
     virtual void method_1();
     virtual void method_2();
@@ -21,27 +22,33 @@ struct DispatchSlot9 {
     virtual void method_6();
     virtual void method_7();
     virtual void method_8();
-    virtual int method_9(...);
+    virtual int releaseChildren(...);
 };
 extern "C" u8 gMessageBank[];
+/* Declared without parameters and called without arguments: the compiled
+ * code leaves what they take in r0 (the scene for
+ * DestroySceneWidgetResources, the file block just tested for
+ * FreeHeapLocked). */
 extern "C" void FreeHeapLocked(...);
 extern "C" void FreeResourceSlot(...);
 extern "C" void DestroySceneWidgetResources(...);
 
-extern "C" void ShutdownCalendarScene(undefined *arg0)
+/* Frees what InitializeCalendarScene loaded: the scene base's widget
+ * resources, the controls attached to the scene, the sprite files and the
+ * studio's message bank. */
+extern "C" void ShutdownStudioScene(DiyStudio *studio)
 
 {
   DestroySceneWidgetResources();
-  ((DispatchSlot9 *)((arg0 + 0x38)))->method_9();
-  if (*(int *)(arg0 + 0x24c8) != 0) {
+  ((StudioControl *)(&studio->base.control))->releaseChildren();
+  if (studio->sprites.files[0] != 0) {
     FreeHeapLocked();
-    *(undefined4 *)(arg0 + 0x24c8) = 0;
+    studio->sprites.files[0] = 0;
   }
-  if (*(int *)(arg0 + 0x24cc) != 0) {
+  if (studio->sprites.files[1] != 0) {
     FreeHeapLocked();
-    *(undefined4 *)(arg0 + 0x24cc) = 0;
+    studio->sprites.files[1] = 0;
   }
-  FreeResourceSlot((undefined *)((u32)gMessageBank),0x22);
+  FreeResourceSlot((u8 *)((u32)gMessageBank),STUDIO_MESSAGE_BANK);
   return;
 }
-

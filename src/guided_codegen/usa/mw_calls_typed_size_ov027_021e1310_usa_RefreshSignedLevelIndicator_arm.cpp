@@ -1,19 +1,21 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RefreshSignedLevelIndicator ov027_021e1310_usa_RefreshSignedLevelIndicator
+#define ShowRecordDjPitch ov027_021e1310_usa_RefreshSignedLevelIndicator
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
-typedef unsigned char u8;
-extern "C" void SetControlVisibility(u8 *, int);
+#include "wwdiy/record_dj.h"
+extern "C" void SetControlVisibility(void *, int);
 
-extern "C" void RefreshSignedLevelIndicator(u8 *s) {
-  for (int i = 0; i < 25; i++)
-    SetControlVisibility(s + 0x27f8 + (i + 9) * 0x170, 0);
-  SetControlVisibility(s + 0x4628, 1);
-  if (*(int *)(s + 0xd1d0) > 0) {
-    for (int i = 0; i < *(int *)(s + 0xd1d0); i++)
-      SetControlVisibility(s + 0x27f8 + (i + 22) * 0x170, 1);
-  } else if (*(int *)(s + 0xd1d0) < 0) {
-    for (int i = 0; i > *(int *)(s + 0xd1d0); i--)
-      SetControlVisibility(s + 0x27f8 + (i + 20) * 0x170, 1);
+/* Shows the pitch on the lamps above the pitch knob: the lamp for 0 is
+ * always lit, and for a pitch of n semitones the n lamps on its side. */
+extern "C" void ShowRecordDjPitch(RecordDj *dj) {
+  for (int i = 0; i < RECORD_DJ_PITCH_LAMP_COUNT; i++)
+    SetControlVisibility(&dj->controls[i + RECORD_DJ_PITCH_LAMPS], 0);
+  SetControlVisibility(&dj->controls[RECORD_DJ_PITCH_ZERO], 1);
+  if (dj->pitch > 0) {
+    for (int i = 0; i < dj->pitch; i++)
+      SetControlVisibility(&dj->controls[i + RECORD_DJ_PITCH_ZERO + 1], 1);
+  } else if (dj->pitch < 0) {
+    for (int i = 0; i > dj->pitch; i--)
+      SetControlVisibility(&dj->controls[i + RECORD_DJ_PITCH_ZERO - 1], 1);
   }
 }

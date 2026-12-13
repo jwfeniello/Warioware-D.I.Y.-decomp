@@ -1,9 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateMenuListScrollAnimation ov009_021e02ec_usa_Function
-#define gScreens target_020c94f4
-#define DrawTaggedEntryLabel target_021e0dcc
+#define RunMessageBoardSequence ov009_021e02ec_usa_Function
+#define DrawThreadTitle target_021e0dcc
 #define SetControlVisibility target_0200ea20
-#define DrawMenuEntrySelection target_021e06fc
+#define DrawThreadPosts target_021e06fc
 #define gSaveManager target_021a2d24
 #define gSaveManagerHigh target_021cad24
 #define AdvanceSequenceCounter target_02001c50
@@ -11,131 +10,135 @@
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define InterpolateQuadratic target_0200c4e8
 #define StartInterpolationReversed target_0200c558
+#define gScreens target_020c94f4
 /* NAMES END */
-typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
+#include "wwdiy/message_board.h"
+#include "wwdiy/save.h"
 
 extern "C" {
-extern u8 gScreens[];
-extern u8 gSaveManager[];
-extern u8 target_021a5855[];
-extern u8 target_021a58d5[];
-struct CAD { u8 pad[0xb08]; u8 f; }; extern CAD gSaveManagerHigh;
+extern SaveManager gSaveManager;
+extern u8 gBoardThreadOrder[];
+extern u8 gBoardThreadStates[];
+extern SaveManagerHigh gSaveManagerHigh;
 void AdvanceSequenceCounter(void *, int);
-void DrawTaggedEntryLabel(u8 *, int);
+void DrawThreadTitle(MessageBoard *, int);
 void SetControlVisibility(void *, int);
 void SetWidgetSpritePriority(void *);
 void MoveWidgetToAbsolutePositionAlt(void *, int, int, int, int);
 int InterpolateQuadratic(int, int, int, int, int);
 int StartInterpolationReversed(int, int, int, int, int);
-void DrawMenuEntrySelection(u8 *, int);
+void DrawThreadPosts(MessageBoard *, int);
 }
 
-#define W(o) (*(s32 *)(self + (o)))
-#define H(o) (*(s16 *)(self + (o)))
-#define B(o) (*(u8 *)(self + (o)))
-
-extern "C" void UpdateMenuListScrollAnimation(u8 *self) {
-  int i;
-  int r4;
-  int r5;
-  int vb = *(s32 *)(*(u8 **)self - 0xc);
-  AdvanceSequenceCounter(self + 0x11244, *(s32 *)(self + vb + 0x1c));
-  switch (W(0x11244)) {
-  case 0:
-    for (i = 0; i < 0x80; i++) {
-      if (*(self + i + 0x24e8) == 0) {
-        DrawTaggedEntryLabel(self, i);
+/* Runs the board's step sequence (enum BoardStep), called every frame by
+ * UpdateMenuListScroll: the start screen while the thread titles are drawn,
+ * the scroll to the first thread with a new mark, then the sliding of the
+ * thread window. */
+extern "C" void RunMessageBoardSequence(MessageBoard *board) {
+  int thread;
+  int target;
+  int arrived;
+  /* The frame time from the virtual base (vtable[-3] holds its offset). */
+  int virtualBase = *(s32 *)(*(u8 **)board - 0xc);
+  AdvanceSequenceCounter(&board->sequence, *(s32 *)((u8 *)board + virtualBase + BOARD_VIRTUAL_BASE_TIME));
+  switch (board->sequence.step) {
+  case BOARD_STEP_START:
+    for (thread = 0; thread < BOARD_THREADS; thread++) {
+      if (board->titleDrawn[thread] == 0) {
+        DrawThreadTitle(board, thread);
         break;
       }
     }
-    if (W(0x11250) > 0x78000)
-      W(0x11248) = 1;
+    if (board->sequence.time > BOARD_START_TIME)
+      board->sequence.next = BOARD_STEP_CLOSE_START;
     break;
-  case 1: {
-    for (i = 0; i < 0x80; i++) {
-      if (*(self + i + 0x24e8) == 0)
-        DrawTaggedEntryLabel(self, i);
+  case BOARD_STEP_CLOSE_START: {
+    for (thread = 0; thread < BOARD_THREADS; thread++) {
+      if (board->titleDrawn[thread] == 0)
+        DrawThreadTitle(board, thread);
     }
-    int v = (12 - W(0x11250) / 4096) * 0x155;
-    if (v < 1) {
-      SetControlVisibility(self + 0x10ff8, 0);
-      v = 1;
+    int scale = (12 - board->sequence.time / 4096) * BOARD_START_SCALE_STEP;
+    if (scale < 1) {
+      SetControlVisibility(&board->startSprites[1], 0);
+      scale = 1;
     }
-    W(0x110d0) = v;
-    SetWidgetSpritePriority(self + 0x110c0);
-    if (W(0x11250) > 0x10000) {
-      SetControlVisibility(self + 0x10db0, 0);
-      *(s32 *)(gScreens + 0x10) = 0x13;
-      W(0x11248) = 2;
-      W(0x1125c) = 0;
-      for (i = 0; i < 0x80; i++) {
-        if (*(self + gSaveManager[0x2b31 + i] + 0x3b68) != 0) {
-          W(0x1125c) = i;
+    *(s32 *)(board->startSprites[1].image + BOARD_START_SPRITE_SCALE) = scale;
+    SetWidgetSpritePriority(board->startSprites[1].image);
+    if (board->sequence.time > BOARD_CLOSE_START_TIME) {
+      SetControlVisibility(&board->startList, 0);
+      gScreens[SCREEN_MAIN].layers = BOARD_LAYERS_LIST;
+      board->sequence.next = BOARD_STEP_SCROLL_TO_NEW;
+      board->selectedRow = 0;
+      for (thread = 0; thread < BOARD_THREADS; thread++) {
+        if (board->threadNew[gSaveManager.record.threadOrder[thread]] != 0) {
+          board->selectedRow = thread;
           break;
         }
       }
-      MoveWidgetToAbsolutePositionAlt(self + 0xcfa0, 0x78, (s16)(W(0x1125c) * 0x13 + 0x18), 0,
-                      4);
+      MoveWidgetToAbsolutePositionAlt(&board->cursor, 120,
+                                      (s16)(board->selectedRow * BOARD_ROW_HEIGHT + 24), 0, 4);
     }
     break;
   }
-  case 2: {
-    int lim;
-    r4 = W(0x1125c) * 0x13;
-    lim = (W(0x11258) - 7) * 0x13;
-    if (r4 > lim)
-      r4 = lim;
-    if (r4 < 0)
-      r4 = 0;
-    W(0x11264) += 0xc;
-    r5 = 0;
-    if (W(0x11264) >= r4) {
-      W(0x11264) = r4;
-      r5 = 1;
+  case BOARD_STEP_SCROLL_TO_NEW: {
+    int end;
+    target = board->selectedRow * BOARD_ROW_HEIGHT;
+    end = (board->threadCount - BOARD_PAGE_ROWS) * BOARD_ROW_HEIGHT;
+    if (target > end)
+      target = end;
+    if (target < 0)
+      target = 0;
+    board->scrollY += BOARD_SELECT_SCROLL_SPEED;
+    arrived = 0;
+    if (board->scrollY >= target) {
+      board->scrollY = target;
+      arrived = 1;
     }
-    *(s32 *)(gScreens + 0xc0) = W(0x11264) % 0x98;
-    H(0x3e46) = (-W(0x11264)) % 0xab;
-    H(0xcede) = -W(0x11264);
-    if (W(0x11250) > 0x18000 && r5 != 0) {
-      W(0x11264) = r4;
-      W(0x11268) = r4;
-      W(0x112b0) = 8;
-      W(0x112ac) = W(0x112a4);
-      W(0x112a8) = 0;
-      int idx = target_021a5855[W(0x1125c)];
-      W(0x11260) = idx;
-      if (target_021a58d5[idx] == 1) {
-        target_021a58d5[idx] = 2;
-        gSaveManagerHigh.f = 1;
+    gScreens[SCREEN_MAIN].bgScroll[1][1] = board->scrollY % BOARD_BG_REPEAT_PIXELS;
+    board->rowList.y = (-board->scrollY) % BOARD_ROW_GROUP_PIXELS;
+    board->cursorList.y = -board->scrollY;
+    if (board->sequence.time > BOARD_OPEN_TIME && arrived != 0) {
+      board->scrollY = target;
+      board->scrollTarget = target;
+      board->detailFrames = BOARD_DETAIL_FRAMES;
+      board->detailFrom = board->detailY;
+      board->detailTo = 0;
+      thread = gBoardThreadOrder[board->selectedRow];
+      board->selectedThread = thread;
+      if (gBoardThreadStates[thread] == BOARD_THREAD_UNREAD) {
+        gBoardThreadStates[thread] = BOARD_THREAD_READ;
+        gSaveManagerHigh.dirty = 1;
       }
-      DrawMenuEntrySelection(self, W(0x11260));
-      B(0x3c08) &= ~0x80;
-      B(0x3e50) &= ~0x80;
-      B(0xd410) &= ~0x80;
-      W(0x11248) = 3;
+      DrawThreadPosts(board, board->selectedThread);
+      board->backList.flags &= ~SCENE_CONTROL_LOCKED;
+      board->rowList.flags &= ~SCENE_CONTROL_LOCKED;
+      board->scrollBarList.flags &= ~SCENE_CONTROL_LOCKED;
+      board->sequence.next = BOARD_STEP_IDLE;
     }
     break;
   }
-  case 3:
-    if (W(0x11258) != 0 && W(0x11250) > 0x2000 && W(0x112b0) != 0) {
-      W(0x112b0)--;
-      W(0x112a4) =
-          InterpolateQuadratic(8 - W(0x112b0), 0, 8, W(0x112ac), W(0x112a8));
+  case BOARD_STEP_IDLE:
+    if (board->threadCount != 0 && board->sequence.time > BOARD_SLIDE_TIME && board->detailFrames != 0) {
+      board->detailFrames--;
+      board->detailY =
+          InterpolateQuadratic(BOARD_DETAIL_FRAMES - board->detailFrames, 0, BOARD_DETAIL_FRAMES,
+                               board->detailFrom, board->detailTo);
     }
     break;
-  case 4:
-    if (W(0x112b0) != 0) {
-      W(0x112b0)--;
-      W(0x112a4) =
-          StartInterpolationReversed(8 - W(0x112b0), 0, 8, W(0x112ac), W(0x112a8));
-      if (W(0x112b0) == 0 && W(0x112a4) != 0) {
-        W(0x112b0) = 8;
-        W(0x112ac) = W(0x112a4);
-        W(0x112a8) = 0;
-        DrawMenuEntrySelection(self, W(0x11260));
-        W(0x11248) = 3;
+  case BOARD_STEP_CHANGE_THREAD:
+    if (board->detailFrames != 0) {
+      board->detailFrames--;
+      board->detailY =
+          StartInterpolationReversed(BOARD_DETAIL_FRAMES - board->detailFrames, 0, BOARD_DETAIL_FRAMES,
+                                     board->detailFrom, board->detailTo);
+      if (board->detailFrames == 0 && board->detailY != 0) {
+        board->detailFrames = BOARD_DETAIL_FRAMES;
+        board->detailFrom = board->detailY;
+        board->detailTo = 0;
+        DrawThreadPosts(board, board->selectedThread);
+        board->sequence.next = BOARD_STEP_IDLE;
       }
     }
     break;

@@ -4,7 +4,7 @@
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define SelectTransferDialogSprites target_021fc8ec
-#define ConfigurePromptWindow_020386ec target_020386ec
+#define ShowPromptPlain target_020386ec
 #define StartAlternateTransferPromptAction target_021fc350
 #define ShowTransferMenuPrompt target_021fcb2c
 /* NAMES END */
@@ -21,7 +21,7 @@ extern M2C_UNK target_022058c8;
 extern s32 gMessageBank;
 s8 * GetMessageString();
 void * SelectTransferDialogSprites();
-void ConfigurePromptWindow_020386ec();
+void ShowPromptPlain();
 void StartAlternateTransferPromptAction();
 void ShowTransferMenuPrompt();
 
@@ -35,6 +35,6 @@ void ShowTransferAlternatePromptA(void *arg0) {
     ShowTransferMenuPrompt(arg0, GetMessageString(&gMessageBank, 0x7003E), temp_r4, arg0 + 0x28B4C);
     (*(s32 *)&local_0_2.word[0]) = M2C_FIELD(&target_02204fa0, s32 *, 0x5C8);
     (*(s32 *)&local_0_2.word[1]) = M2C_FIELD(&target_02204fa0, s32 *, 0x5CC) - 0x70;
-    ConfigurePromptWindow_020386ec(arg0, temp_r4, local_0_2);
+    ShowPromptPlain(arg0, temp_r4, local_0_2);
 }
 

@@ -1,45 +1,53 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateMenuEntryButtons ov004_021e57ac_usa_arithmetic
+#define UpdateTechniqueButtons ov004_021e57ac_usa_arithmetic
 #define ActivateButtonAndPlaySound target_02037bd4
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/company.h"
 
-M2C_UNK ActivateButtonAndPlaySound();
+/* Declared without parameters, as the matched code was built. */
+s32 ActivateButtonAndPlaySound();
 
-void UpdateMenuEntryButtons(void *arg0) {
-    s32 temp_r7;
-    s32 var_r8;
-    u32 temp_r0;
+/* Animations of the technique buttons and their marks. */
+#define BUTTON_LOCKED 9
+#define BUTTON_DONE 8
+#define BUTTON_NEW 4               /* + technique / 8: one colour per group of eight */
+#define MARK_LOCKED 0x20
+#define MARK_NONE 0
 
-    var_r8 = 0;
+/* Sets the dojo's 32 technique buttons from techniqueStates: 0 locked
+ * (button 9, mark 0x20), 1 new (4 + group), 2 open (group), 3 complete
+ * (8); the groups are of eight techniques. */
+void UpdateTechniqueButtons(CompanyScene *scene) {
+    s32 i;
+    u32 state;
+
+    i = 0;
     do {
-        temp_r0 = M2C_FIELD((arg0 + (var_r8 * 4)), u32 *, 0x2BB4);
-        switch (temp_r0) {
+        state = scene->techniqueStates[i];
+        switch (state) {
         default:
             break;
         case 0:
-            ActivateButtonAndPlaySound(arg0, (var_r8 * 0x170) + (arg0 + 0x1B430), 0, 9, 0);
-            ActivateButtonAndPlaySound(arg0, ((var_r8 + 0x21) * 0x170) + (arg0 + 0x1B430), 0, 0x20, 0);
+            ActivateButtonAndPlaySound(scene, &scene->dojoSprites[i], 0, BUTTON_LOCKED, 0);
+            ActivateButtonAndPlaySound(scene, &scene->dojoSprites[i + COMPANY_DOJO_MARK], 0, MARK_LOCKED, 0);
             break;
         case 1:
-            ActivateButtonAndPlaySound(arg0, (var_r8 * 0x170) + (arg0 + 0x1B430), 0, ((s32) (var_r8 + ((u32) (var_r8 >> 2) >> 0x1D)) >> 3) + 4, 0);
-            ActivateButtonAndPlaySound(arg0, ((var_r8 + 0x21) * 0x170) + (arg0 + 0x1B430), 0, 0, 0);
+            ActivateButtonAndPlaySound(scene, &scene->dojoSprites[i], 0, i / 8 + BUTTON_NEW, 0);
+            ActivateButtonAndPlaySound(scene, &scene->dojoSprites[i + COMPANY_DOJO_MARK], 0, MARK_NONE, 0);
             break;
         case 2:
-            ActivateButtonAndPlaySound(arg0, (var_r8 * 0x170) + (arg0 + 0x1B430), 0, (s32) (var_r8 + ((u32) (var_r8 >> 2) >> 0x1D)) >> 3, 0);
-            ActivateButtonAndPlaySound(arg0, ((var_r8 + 0x21) * 0x170) + (arg0 + 0x1B430), 0, 0, 0);
+            ActivateButtonAndPlaySound(scene, &scene->dojoSprites[i], 0, i / 8, 0);
+            ActivateButtonAndPlaySound(scene, &scene->dojoSprites[i + COMPANY_DOJO_MARK], 0, MARK_NONE, 0);
             break;
         case 3:
-            ActivateButtonAndPlaySound(arg0, (var_r8 * 0x170) + (arg0 + 0x1B430), 0, 8, 0);
-            ActivateButtonAndPlaySound(arg0, ((var_r8 + 0x21) * 0x170) + (arg0 + 0x1B430), 0, 0, 0);
+            ActivateButtonAndPlaySound(scene, &scene->dojoSprites[i], 0, BUTTON_DONE, 0);
+            ActivateButtonAndPlaySound(scene, &scene->dojoSprites[i + COMPANY_DOJO_MARK], 0, MARK_NONE, 0);
             break;
         }
-        var_r8 += 1;
-    } while (var_r8 < 0x20);
+        i += 1;
+    } while (i < COMPANY_TECHNIQUES);
 }
-

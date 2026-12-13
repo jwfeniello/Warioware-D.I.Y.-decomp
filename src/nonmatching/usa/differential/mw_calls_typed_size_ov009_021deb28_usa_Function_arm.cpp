@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetUpMessageBoard ov009_021deb28_usa_Function
 #define gMainBg1 target_021a0ae4
 #define gBgLayers target_021a0ad0
 #define AttachChildToVector_02010eb0 target_02010eb0
@@ -15,12 +16,13 @@
 #define LoadAndRegisterTextureFile target_0200b360
 #define LoadBgPaletteSlot target_020085c0
 #define SetControlVisibility target_0200ea20
-#define DrawTaggedEntryLabel target_021e0dcc
+#define DrawThreadTitle target_021e0dcc
 #define CopyTilemapRectangle target_0200906c
 #define gMessageBank target_021a2760
 #define gPalettes target_021a0a6c
 #define gSaveManager target_021a2d24
-#define ReleaseSceneResourceSlots target_021df5ac
+#define gBoardThreadOrder target_021a5855
+#define ReleaseMessageBoardResources target_021df5ac
 #define InitializeScenePromptControls target_02035678
 #define LoadMessageBank target_0200c2e0
 #define ResetScreenSettings target_02003b50
@@ -63,7 +65,7 @@ extern u8 target_021a0b20[];
 extern u8 gSubBg1[];
 extern u8 target_021a0b48[];
 extern u8 gSaveManager[];
-extern u8 target_021a5855[];
+extern u8 gBoardThreadOrder[];
 extern u32 gNoCallback[];
 extern s32 target_021e0f60[];
 extern s32 target_021e0f7c[];
@@ -90,7 +92,7 @@ extern u8 target_021e206c[];
 extern u8 target_021e10d8[];
 extern u8 target_021e0f98[];
 
-void ReleaseSceneResourceSlots(u8 *);
+void ReleaseMessageBoardResources(u8 *);
 void InitializeScenePromptControls(u8 *);
 void LoadMessageBank(void *, int);
 void ResetScreenSettings(void *);
@@ -111,7 +113,7 @@ void AttachSpriteWidgetToVector(void *, void *, void *, int, void *, u32, u32, i
 void AttachChildToVector_02010eb0(void *, void *);
 void SetControlVisibility(void *, int);
 void SizeMenuScrollBar(u8 *);
-void DrawTaggedEntryLabel(u8 *, int);
+void DrawThreadTitle(u8 *, int);
 int GetBitmapPixel(void *, int);
 void FillTileRect_02008ec0(void *, int, int, int, int, int);
 void CopyTilemapRectangle(void *, int, int, int, int, void *, int, int);
@@ -133,7 +135,7 @@ void PlaySoundOnce(void *, int);
     FillTileRect_02008ec0(gMainBg1, 2, 0, 0x1b, 1, r5);           \
     FillTileRect_02008ec0(gMainBg1, 1, 0x2e, 0x1c, 0x12, r5)
 
-void ov009_021deb28_usa_Function(u8 *self)
+void SetUpMessageBoard(u8 *self)
 {
     int i;
     int n;
@@ -141,7 +143,7 @@ void ov009_021deb28_usa_Function(u8 *self)
     int r5;
     s32 v;
 
-    ReleaseSceneResourceSlots(self);
+    ReleaseMessageBoardResources(self);
     InitializeScenePromptControls(self);
     LoadMessageBank(gMessageBank, 0x21);
     ResetScreenSettings(gScreens);
@@ -246,11 +248,11 @@ void ov009_021deb28_usa_Function(u8 *self)
         SetControlVisibility(self + 0xcfa0, 0);
 
     SizeMenuScrollBar(self);
-    idx = target_021a5855[U32(0x1125c)];
+    idx = gBoardThreadOrder[U32(0x1125c)];
     n = S32(0x11258) - 1;
     U32(0x11260) = idx;
     if (U8(0x24e8 + idx) == 0)
-        DrawTaggedEntryLabel(self, idx);
+        DrawThreadTitle(self, idx);
 
     U16(0xd296) = (u16)(S16(0x3f1e) + n * 0x13 + 0xf);
     r5 = GetBitmapPixel(gMainBg1, 0);
@@ -291,7 +293,7 @@ void ov009_021deb28_usa_Function(u8 *self)
 
     for (i = 0; i < 0x10; i++) {
         if (U8(0x24e8 + i) == 0)
-            DrawTaggedEntryLabel(self, i);
+            DrawThreadTitle(self, i);
     }
 
     ShowControlWithParams(self + 0x11168, 1, 0x10, 1, 1);

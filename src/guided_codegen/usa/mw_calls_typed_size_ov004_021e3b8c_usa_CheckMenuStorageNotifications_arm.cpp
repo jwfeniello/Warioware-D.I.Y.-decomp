@@ -1,146 +1,130 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CheckMenuStorageNotifications ov004_021e3b8c_usa_CheckMenuStorageNotifications
-#define GetSceneRecordProgress target_0202a4b4
+#define CheckCompanyNotice ov004_021e3b8c_usa_CheckMenuStorageNotifications
 #define CountMenuStorageEntries target_0202a29c
-#define gSaveManager target_021a2d24
-#define gNoCallback target_020bfc00
+#define GetLessonProgress target_0202a4b4
 #define HasStorageNotification target_0202a328
 #define UnlockNextEntryRow target_02029f7c
-#define CountCompletedGroupsOfFour target_021e3e34
 #define UnlockNextAlternateRow target_0202a0d0
 #define AreAllSecondaryEntriesComplete target_0202a260
-#define ReadMenuSlotStates target_021e375c
+#define gSaveManager target_021a2d24
+#define gNoCallback target_020bfc00
+#define CountCompletedJobGroups target_021e3e34
+#define ReadJobStates target_021e375c
 #define AreAllPrimaryEntriesComplete target_0202a224
 #define GetMenuSlotNotificationState target_021e37e4
 #define HideControlAndRefresh target_02045e50
-#define SetMenuControlsVisibility target_020463c0
-#define gPalettes target_021a0a6c
-#define gBgLayers target_021a0ad0
-#define gSaveManagerHigh target_021cad24
-#define LoadTwoResources target_0200136c
-#define ReleaseWidgetBuffers target_0203b2e8
-#define LoadSceneResourceDefault target_02007a58
-#define LoadCharacterGraphicsFile target_020088e0
-#define LoadTileResourceAt target_02008fac
-#define SetWidgetListVisibility target_020116a4
-#define SetControlVisibility target_0200ea20
-#define SetUpMenuTransitionPanels target_021e27e0
-#define ShowControlWithParams target_02012198
-#define CommitSaveWithWorkerSync target_0202c25c
-#define ShowMenuTransitionMessage target_021e4cbc
-#define GetSpriteShapeSizeIndex target_02007eb0
-#define gTouchInput target_020c97d8
-#define gEditLock target_021a2c24
-#define RequestSceneMode target_02002298
-#define LoadSaveRecordToBuffer target_0202be60
-#define PlaySoundEffect target_02005ba4
-#define ActivateButtonAndPlaySound target_02037bd4
-#define MoveSpriteToObjectPos target_0200f144
-#define SetupMenuSlotSprite target_021e5a4c
-#define SetMenuSlotHalfword target_0202a434
-#define GetSceneSelectionIndex_021ea560 target_021ea560
-#define GetSceneSelectionIndex_021ea4b8 target_021ea4b8
-#define GetMenuSlotValue target_021e7c00
+#define StartMaskTransition target_020463c0
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/company.h"
 struct Receiver {
   u8 base[56];
 };
+/* The scene seen as its control base (at 0x38), the receiver of the
+ * speech window's callbacks. */
 struct Parent {
   int entry;
 };
 struct Scene : Receiver, Parent {};
-typedef void (Scene::*Action)();
-typedef void (Parent::*Callback)();
 extern "C" {
-extern Action target_021eb480[];
-extern u8 target_021f0db8[], gPalettes[], target_021f0e5c[],
-    target_021f0e84[], gBgLayers[], target_021a2b73, target_021a2b5d,
-    gSaveManager[], gSaveManagerHigh[];
-void LoadTwoResources(u8 *), ReleaseWidgetBuffers(u8 *),
-    LoadSceneResourceDefault(u8 *, u8 *, int), LoadCharacterGraphicsFile(int, u8 *, int, int),
-    LoadTileResourceAt(u8 *, int, u8 *), SetWidgetListVisibility(u8 *, int),
-    SetControlVisibility(u8 *, int), SetUpMenuTransitionPanels(u8 *, int),
-    ShowControlWithParams(u8 *, int, int, int, int), CommitSaveWithWorkerSync(u8 *),
-    ShowMenuTransitionMessage(u8 *, int);
-int GetSpriteShapeSizeIndex(int), GetSceneRecordProgress(u8 *, int, int);
-}
-extern "C" {
-extern u8 gTouchInput[], target_021a5d24[], target_021a4d24[];
-extern short target_021a2b76;
-extern int gEditLock;
-void RequestSceneMode(u8 *, int), LoadSaveRecordToBuffer(u8 *, u8 *, int, int, int),
-    PlaySoundEffect(u8 *, int), ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int),
-    MoveSpriteToObjectPos(u8 *, u8 *, int, int), SetupMenuSlotSprite(u8 *, int, int),
-    SetMenuSlotHalfword(u8 *, int, int, int), target_021e4764(u8 *, int);
-short GetSceneSelectionIndex_021ea560(u8 *, int), GetSceneSelectionIndex_021ea4b8(u8 *, int),
-    GetMenuSlotValue(u8 *);
-}
-extern "C" {
-extern Callback gNoCallback;
-extern short target_020c0b5a, target_021a2b7e;
+extern u8 gSaveManager[];
+extern SceneCallback gNoCallback;
+extern short gCompanyJob, gCompanyJobTop;
+int GetLessonProgress(u8 *, int, int);
 int CountMenuStorageEntries(u8 *, int), HasStorageNotification(u8 *), UnlockNextEntryRow(u8 *),
-    CountCompletedGroupsOfFour(u8 *), UnlockNextAlternateRow(u8 *), AreAllSecondaryEntriesComplete(u8 *);
-void ReadMenuSlotStates(u8 *), AreAllPrimaryEntriesComplete(u8 *), GetMenuSlotNotificationState(u8 *),
-    HideControlAndRefresh(u8 *), SetMenuControlsVisibility(u8 *, int, int, int);
+    CountCompletedJobGroups(CompanyScene *), UnlockNextAlternateRow(u8 *), AreAllSecondaryEntriesComplete(u8 *);
+void ReadJobStates(CompanyScene *), AreAllPrimaryEntriesComplete(u8 *), GetMenuSlotNotificationState(CompanyScene *),
+    HideControlAndRefresh(MenuMask *), StartMaskTransition(MenuMask *, int, int, int);
 }
-#define MSG (*(int *)(s + 0x2b50))
-#define STATE (*(int *)(s + 0x2c38))
-#define FLAGS (*(int *)(save + 0x2b2c))
+/* SaveRecord.flags (0x2B2C) and the bits read here. */
+#define SAVE_FLAGS(save) (*(int *)((save) + 0x2b2c))
+#define SAVE_FLAG_COMPANY_NAMED 0x10000  /* SAVE_FLAG_10000 in wwdiy/save.h; clear: notice 1 */
+#define SAVE_FLAG_JOBS_DONE 0x200        /* probably: all jobs complete was handled */
+#define SAVE_FLAG_TECHNIQUES_DONE 0x400  /* probably: all techniques complete was handled */
+/* Lesson progress that opens the next kind: 7 game steps open records,
+ * 2 record steps open comics (as CountMenuStorageEntries tests). */
+#define RECORDS_OPEN_AT 7
+#define COMICS_OPEN_AT 2
 
-extern "C" void CheckMenuStorageNotifications(u8 *s,
-                                                                 int mode) {
+/* The notices (CompanyScene.notice), shown in the speech window. */
+enum CompanyNotice {
+    NOTICE_NONE = 0,
+    NOTICE_NAME_COMPANY = 1,       /* the company has no name yet (flag 0x10000 clear) */
+    NOTICE_RECORDS_OPEN = 2,       /* the record lesson becomes available */
+    NOTICE_COMICS_OPEN = 3,        /* the comic lesson becomes available */
+    /* 4, 6, 7: a kind's lessons are far enough and its maker is not open
+     * yet (CountMenuStorageEntries); probably the messages 0x16E, 0x171
+     * and 0x170 that open the Super MakerMatic 21, the Record and the
+     * Comic MakerMatic. */
+    NOTICE_GAMES_MAKER = 4,
+    NOTICE_CLASS_START = 5,        /* startState was 2 */
+    NOTICE_RECORDS_MAKER = 6,
+    NOTICE_COMICS_MAKER = 7,
+    NOTICE_STORAGE = 8,            /* HasStorageNotification */
+    NOTICE_NEW_JOBS = 9,           /* UnlockNextEntryRow */
+    NOTICE_NEW_TECHNIQUES = 10,    /* UnlockNextAlternateRow */
+    NOTICE_TECHNIQUES_DONE = 11    /* AreAllSecondaryEntriesComplete */
+};
+#define SPEECH_OPEN 1
+#define SPEECH_FRAMES 16
+
+/* Picks the notice for `room` from the save and the scene, and opens the
+ * speech window for it (locking the scene's input) when there is one.
+ * The lobby checks only when showNotice is set; new jobs also select the
+ * first job of the new group and re-read the job states. */
+extern "C" void CheckCompanyNotice(CompanyScene *s,
+                                                                 int room) {
   u8 *save = gSaveManager;
-  switch (mode) {
-  case 0:
-    if (s[0x2b48]) {
-      if (!(FLAGS & 0x10000))
-        MSG = 1;
-      else if (!GetSceneRecordProgress(save, 1, 0) &&
-               (unsigned)GetSceneRecordProgress(save, 0, 0) >= 7)
-        MSG = 2;
-      else if (!GetSceneRecordProgress(save, 2, 0) &&
-               (unsigned)GetSceneRecordProgress(save, 1, 0) >= 2)
-        MSG = 3;
+  switch (room) {
+  case COMPANY_ROOM_LOBBY:
+    if (s->showNotice) {
+      if (!(SAVE_FLAGS(save) & SAVE_FLAG_COMPANY_NAMED))
+        s->notice = NOTICE_NAME_COMPANY;
+      else if (!GetLessonProgress(save, COMPANY_LESSON_RECORDS, 0) &&
+               (unsigned)GetLessonProgress(save, COMPANY_LESSON_GAMES, 0) >= RECORDS_OPEN_AT)
+        s->notice = NOTICE_RECORDS_OPEN;
+      else if (!GetLessonProgress(save, COMPANY_LESSON_COMICS, 0) &&
+               (unsigned)GetLessonProgress(save, COMPANY_LESSON_RECORDS, 0) >= COMICS_OPEN_AT)
+        s->notice = NOTICE_COMICS_OPEN;
     }
     break;
-  case 2:
-    if (CountMenuStorageEntries(save, 0))
-      MSG = 4;
-    else if (CountMenuStorageEntries(save, 1))
-      MSG = 6;
-    else if (CountMenuStorageEntries(save, 2))
-      MSG = 7;
+  case COMPANY_ROOM_CLASS:
+    if (CountMenuStorageEntries(save, COMPANY_LESSON_GAMES))
+      s->notice = NOTICE_GAMES_MAKER;
+    else if (CountMenuStorageEntries(save, COMPANY_LESSON_RECORDS))
+      s->notice = NOTICE_RECORDS_MAKER;
+    else if (CountMenuStorageEntries(save, COMPANY_LESSON_COMICS))
+      s->notice = NOTICE_COMICS_MAKER;
     else if (HasStorageNotification(save))
-      MSG = 8;
-    if (STATE == 2)
-      MSG = 5;
-    STATE = 0;
+      s->notice = NOTICE_STORAGE;
+    if (s->startState == 2)
+      s->notice = NOTICE_CLASS_START;
+    s->startState = 0;
     break;
-  case 1:
+  case COMPANY_ROOM_JOBS:
     if (UnlockNextEntryRow(save)) {
-      short index = CountCompletedGroupsOfFour(s) * 4;
-      target_020c0b5a = index;
-      target_021a2b7e = index;
-      MSG = 9;
-      ReadMenuSlotStates(s);
-    } else if (!(FLAGS & 512))
+      short index = CountCompletedJobGroups(s) * 4;
+      gCompanyJob = index;
+      gCompanyJobTop = index;
+      s->notice = NOTICE_NEW_JOBS;
+      ReadJobStates(s);
+    } else if (!(SAVE_FLAGS(save) & SAVE_FLAG_JOBS_DONE))
       AreAllPrimaryEntriesComplete(save);
     break;
-  case 5:
+  case COMPANY_ROOM_DOJO:
     if (UnlockNextAlternateRow(save)) {
-      MSG = 10;
+      s->notice = NOTICE_NEW_TECHNIQUES;
       GetMenuSlotNotificationState(s);
-    } else if (!(FLAGS & 1024) && AreAllSecondaryEntriesComplete(save))
-      MSG = 11;
+    } else if (!(SAVE_FLAGS(save) & SAVE_FLAG_TECHNIQUES_DONE) && AreAllSecondaryEntriesComplete(save))
+      s->notice = NOTICE_TECHNIQUES_DONE;
     break;
   }
-  if (!MSG)
+  if (!s->notice)
     return;
-  HideControlAndRefresh(s + 0x3bb8);
-  *(Parent **)(s + 0x3c10) = (Parent *)(Scene *)s;
-  *(Callback *)(s + 0x3c6c) = gNoCallback;
-  s[0x3c80] &= ~4;
-  SetMenuControlsVisibility(s + 0x3bb8, 1, 16, -1);
-  s[0x58] |= 128;
+  HideControlAndRefresh(&s->speechWindow);
+  s->speechWindow.receiver = (Parent *)(Scene *)s;
+  s->speechWindow.done = gNoCallback;
+  s->speechWindow.bits &= ~MASK_ENABLED;
+  StartMaskTransition(&s->speechWindow, SPEECH_OPEN, SPEECH_FRAMES, -1);
+  s->base.control.flags |= SCENE_CONTROL_LOCKED;
 }

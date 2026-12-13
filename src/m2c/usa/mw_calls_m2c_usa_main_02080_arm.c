@@ -14,13 +14,13 @@
 #define SetSpriteParam08 main_0204f530_usa_m2c
 #define SetEntryAnimation target_02011960
 #define InitScriptPointScene target_0204d808
-#define SetSpriteAnimation target_02002288
+#define ReplaceSceneMode target_02002288
 #define RequestSceneMode target_02002298
-#define SetSceneDirtyFlag target_020022b0
+#define ReturnToPreviousScene target_020022b0
 #define StartScreenFadeOnce target_02005f30
 #define ResetMenuSoundState target_02005f8c
 #define CheckFileExistsWhenIdle target_0200604c
-#define HideTransferPromptControls target_020387d4
+#define CancelPromptWindow target_020387d4
 #define ShutdownSceneResources_0204e794 target_0204e794
 /* NAMES END */
 typedef unsigned int u32;
@@ -29,14 +29,14 @@ typedef unsigned char u8;
 typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
- SetSpriteAnimation();
+ ReplaceSceneMode();
  RequestSceneMode();
- SetSceneDirtyFlag();
+ ReturnToPreviousScene();
  StartScreenFadeOnce();
  ResetMenuSoundState();
  CheckFileExistsWhenIdle();
  SetEntryAnimation();
- HideTransferPromptControls();
+ CancelPromptWindow();
  InitScriptPointScene();
  ShutdownSceneResources_0204e794();
  target_0204f580();
@@ -74,7 +74,7 @@ void PlayMenuSound(void) {
 }
 
 void FreeField10_0204ecfc(void *arg0) {
-    SetSceneDirtyFlag(M2C_FIELD(arg0, s32 *, 0x10));
+    ReturnToPreviousScene(M2C_FIELD(arg0, s32 *, 0x10));
 }
 
 void CallShutdownSceneResources_0204e794(void) {
@@ -94,7 +94,7 @@ void SetSpriteFrameFromBC_0204ed0c(void *arg0, void *arg1) {
 }
 
 void SetSpriteAnimationFromBC(void *arg0, void *arg1) {
-    SetSpriteAnimation(M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(arg1, u8 *, 0xBC));
+    ReplaceSceneMode(M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(arg1, u8 *, 0xBC));
 }
 
 s32 SetSpriteParam0C(void *arg0, s32 arg1) {
@@ -106,7 +106,7 @@ s32 SetSpriteParam0C(void *arg0, s32 arg1) {
 }
 
 void HideTransferPromptControlsThunk_0204eafc(void) {
-    HideTransferPromptControls();
+    CancelPromptWindow();
 }
 
 void CallInitScriptPointSceneB(void) {

@@ -19,7 +19,6 @@ typedef s32 M2C_UNK;
  FillTilemapSequence();
 /* gScreens (data_020c94f4): word 0x70 of the main screen has no field name
  * yet. data_021a0ad0 (gBgLayers)/021a0b0c: the main-screen tilemaps. */
-extern M2C_UNK target_021a0b0c;
 extern M2C_UNK target_0220f170;
 extern M2C_UNK target_0220f494;
 extern M2C_UNK target_0220f4a4;
@@ -29,7 +28,7 @@ extern M2C_UNK target_0220f4b4;
 void RestoreEditorBackgroundLayers(void) {
     LoadTwoResources(&target_0220f170);
     LoadScreenTilemap(gBgLayers, &target_0220f494, 0, 0);
-    FillTilemapRange(&target_021a0b0c, 0);
+    FillTilemapRange(&gMainBg3, 0);
     gScreens[SCREEN_MAIN].unknown64 = 3;
     *(s32 *)((u8 *)&gScreens[SCREEN_MAIN] + 0x70) = 2;
 }
@@ -38,8 +37,8 @@ void RestoreEditorBackgroundLayers(void) {
 void LoadEditorMenuRowsTilemap(void) {
     LoadTwoResources(&target_0220f170);
     LoadScreenTilemap(gBgLayers, &target_0220f4b4, 0, 0);
-    FillTilemapRange(&target_021a0b0c, 0);
-    FillTilemapSequence(&target_021a0b0c, 2, 4, 0xA001, 0x1C, 0x14);
+    FillTilemapRange(&gMainBg3, 0);
+    FillTilemapSequence(&gMainBg3, 2, 4, 0xA001, 0x1C, 0x14);
     gScreens[SCREEN_MAIN].unknown64 = 2;
     *(s32 *)((u8 *)&gScreens[SCREEN_MAIN] + 0x70) = 1;
 }
@@ -49,8 +48,8 @@ void LoadEditorMenuRowsTilemap(void) {
 void LoadEditorRegionModeTilemap(void) {
     LoadTwoResources(&target_0220f170);
     LoadScreenTilemap(gBgLayers, &target_0220f4a4, 0, 0);
-    FillTilemapRange(&target_021a0b0c, 0);
-    FillTilemapSequence(&target_021a0b0c, 2, 4, 0xB001, 0x1C, 0x14);
+    FillTilemapRange(&gMainBg3, 0);
+    FillTilemapSequence(&gMainBg3, 2, 4, 0xB001, 0x1C, 0x14);
     gScreens[SCREEN_MAIN].unknown64 = 3;
     *(s32 *)((u8 *)&gScreens[SCREEN_MAIN] + 0x70) = 2;
 }

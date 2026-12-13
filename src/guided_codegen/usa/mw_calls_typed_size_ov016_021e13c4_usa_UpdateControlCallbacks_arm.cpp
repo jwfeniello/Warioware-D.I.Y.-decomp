@@ -1,29 +1,30 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateControlCallbacks_021e13c4 ov016_021e13c4_usa_UpdateControlCallbacks
+#define FinishShipIntro ov016_021e13c4_usa_UpdateControlCallbacks
 #define SetControlVisibility target_0200ea20
-#define ShowControlWithParams target_02012198
 #define gNoCallback target_020bfc00
+#define ShowControlWithParams target_02012198
 /* NAMES END */
-#include "src/guided_codegen/usa/prompt_positions.h"
+#include "wwdiy/ship_screen.h"
+typedef unsigned char u8;
 extern "C" {
-extern u8 target_021e53f0[];
-void SetControlVisibility(u8 *, int);
-void ShowControlWithParams(u8 *, int, int, int, int);
+extern SceneCallback gNoCallback;
+extern SceneCallback gShipCallbacks[];
+void SetControlVisibility(ShipSprite *, int);
+void ShowControlWithParams(SceneFade *, int, int, int, int);
 }
-extern "C" void UpdateControlCallbacks_021e13c4(u8 *editor,
-                                                          u8 *control) {
-  *(MemberCallbackRecord *)(control + 0xb4) = gNoCallback;
-  SetControlVisibility(editor + 0x5c18, 0);
-  SetControlVisibility(editor + 0x5d88, 0);
-  SetControlVisibility(editor + 0x5ef8, 0);
-  SetControlVisibility(editor + 0x6068, 1);
-  *(int *)(editor + 0xc6c4) = 1;
-  *(int *)(editor + 0xc39c) = 16;
-  ShowControlWithParams(editor + 0xc2d4, 2, 16, 8, 1);
-  {
-    MemberCallbackRecord callback =
-        *(MemberCallbackRecord *)(target_021e53f0 + 0x20);
-    callback.encodedThisAdjustment -= 112;
-    *(MemberCallbackRecord *)(editor + 0xc388) = callback;
-  }
+
+/* SHIP_CB_INTRO_END, preview[2]'s `done`: hides the intro's sprites
+ * (preview[0]-[2]), shows the shape (preview[3]) and fades out and in to
+ * the package page (SHIP_CB_OPEN_FIRST_PAGE). */
+extern "C" void FinishShipIntro(ShipScreen *ship,
+                                                ShipSprite *sprite) {
+  sprite->done = gNoCallback;
+  SetControlVisibility(&ship->preview[0], 0);
+  SetControlVisibility(&ship->preview[1], 0);
+  SetControlVisibility(&ship->preview[2], 0);
+  SetControlVisibility(&ship->preview[3], 1);
+  ship->nextPage = SHIP_PAGE_PACKAGE;
+  ship->fade.engines = 16;
+  ShowControlWithParams(&ship->fade, SCENE_FADE_OUT, SHIP_FADE_FRAMES, 8, 1);
+  SHIP_SET_CALLBACK(ship->fade.done, SHIP_CB_OPEN_FIRST_PAGE);
 }

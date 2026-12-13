@@ -1,23 +1,28 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateObjectCapacityIndicator ov012_021e9488_usa_UpdateObjectCapacityIndicator
+#define UpdateMakerImportObjectButton ov012_021e9488_usa_UpdateObjectCapacityIndicator
 #define GetFreeObjectTileCount target_0203135c
 #define CountObjectArtBlocks target_02031188
 #define CountObjectAnimations target_02031408
 #define SetEntryAnimation target_02011960
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/microgame_maker.h"
 extern "C" {
-extern u8 target_021b5d24[], target_021a5d24[];
-int GetFreeObjectTileCount(u8 *), CountObjectArtBlocks(u8 *, int),
-    CountObjectAnimations(u8 *, int);
-void SetEntryAnimation(u8 *, int, int);
+extern u8 gMakerWorkGame[], gMakerImportSource[];
+int GetFreeObjectTileCount(u8 *game), CountObjectArtBlocks(u8 *game, int object),
+    CountObjectAnimations(u8 *game, int object);
+void SetEntryAnimation(void *control, int animation, int frame);
 }
 
-extern "C" void UpdateObjectCapacityIndicator(u8 *scene) {
-  int capacity = GetFreeObjectTileCount(target_021b5d24);
-  u8 *const objectBank = target_021a5d24;
-  int size = CountObjectArtBlocks(objectBank, scene[0x5ec8]);
-  int flag = CountObjectAnimations(objectBank, scene[0x5ec8]);
-  int state = (flag != 1 || capacity >= size) ? 0 : 2;
-  SetEntryAnimation(scene + 0x60ec, 0, state);
+/* Greys out the import picker's OK button when the object chosen in the
+ * other game has a single animation whose art does not fit in the free
+ * capacity of the game being edited (with more animations the chooser
+ * lets some be left out). */
+extern "C" void UpdateMakerImportObjectButton(MicrogameMaker *scene) {
+  int points = GetFreeObjectTileCount(gMakerWorkGame);
+  u8 *const source = gMakerImportSource;
+  int cost = CountObjectArtBlocks(source, scene->importWidgets[IMPORT_CURSOR].id);
+  int animations = CountObjectAnimations(source, scene->importWidgets[IMPORT_CURSOR].id);
+  int animation = (animations != 1 || points >= cost) ? 0 : MAKER_BUTTON_VIEW;
+  SetEntryAnimation(&scene->importWidgets[IMPORT_BUTTON_OK], 0, animation);
 }

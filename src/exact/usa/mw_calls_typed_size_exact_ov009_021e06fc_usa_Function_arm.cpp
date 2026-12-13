@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DrawMenuEntrySelection ov009_021e06fc_usa_Function
+#define DrawThreadPosts ov009_021e06fc_usa_Function
 #define SetControlVisibility target_0200ea20
+#define DrawOrientedTaggedText target_0200bf04
 #define gFont target_021a0a38
 #define gMessageBank target_021a2760
 #define GetSpriteTileNumber target_0200aa84
@@ -8,7 +9,6 @@
 #define NNS_G2dTextCanvasInit target_0203734c
 #define GetMessageString target_0200c3cc
 #define HandleResourceChunk1AAlt target_0200bd84
-#define DrawOrientedTaggedText target_0200bf04
 #define SetEntryAnimation target_02011960
 #define MemClear target_020b68d0
 /* NAMES END */
@@ -18,6 +18,7 @@ typedef short s16;
 typedef int s32;
 typedef unsigned int u32;
 #include "src/guided_codegen/usa/prompt_char_canvas.h"
+#include "wwdiy/message_board.h"
 
 extern "C" {
 extern u8 gFont[];
@@ -33,33 +34,29 @@ void SetControlVisibility(void *, int);
 void MemClear(void *, int);
 }
 
-struct Obj {
-  u8 pad00[0x14];
-  s16 x;
-  s16 y;
-  u8 pad18[0xc8 - 0x18];
-  u8 cell[0x170 - 0xc8];
-};
-
-struct Self {
-  u8 pad0[0xe6e0];
-  Obj objs[17];
-  u8 pad1[0x10018 - (0xe6e0 + 17 * 0x170)];
-  u8 cell[4];
-};
-
+/* The state DrawOrientedTaggedText fills while it draws: word 1 holds the
+ * value of the text's [[2:...]] tag (BOARD_MESSAGE_* in message_board.h),
+ * word 2 the drawn width. */
 struct Metrics {
   s32 v[10];
 };
 
-extern "C" void DrawMenuEntrySelection(Self *self, int sel) {
+/* Draws thread `thread` into the thread window on the top screen: the
+ * title, centred in its sprite; for each post (up to four, until an empty
+ * text) the author's name and picture; the posts' texts, one under the
+ * other, into the postText image; then shows the sprites of the posts
+ * there are, hides the others, and places the posts' sprites with the
+ * balloons sized by the number of lines. */
+extern "C" void DrawThreadPosts(MessageBoard *board, int thread) {
+  /* The canvases and metrics are separate locals per call, as in the
+   * retail stack frame. */
   CharCanvas a;
   TextCanvas b;
   Metrics c;
   CharCanvas d;
   TextCanvas e;
   Metrics f;
-  s32 g[4];
+  s32 lines[BOARD_POSTS];
   CharCanvas h;
   TextCanvas i;
   Metrics j;
@@ -71,84 +68,89 @@ extern "C" void DrawMenuEntrySelection(Self *self, int sel) {
   u8 *vramp;
 #define vram ((u32)vramp)
 
-  int t0 = GetSpriteTileNumber(self->objs[0].cell);
-  vramp = (u8 *)0x6600000;
-  NNS_G2dCharCanvasInitForOBJ1D(&a, (u8 *)(vram + t0 * 128), 0x14, 2, 4);
+  int t0 = GetSpriteTileNumber(board->detailTitle.image);
+  vramp = (u8 *)SCENE_SUB_OBJ_VRAM;
+  NNS_G2dCharCanvasInitForOBJ1D(&a, (u8 *)(vram + t0 * SCENE_OBJ_TILE_BYTES), 0x14, 2, MENU_CHAR_COLORMODE_16);
   a.methods->clear(&a, 0);
   NNS_G2dTextCanvasInit(&b, &a, gFont, 0, 1);
-  DrawOrientedTaggedText(&b, 0, 4, 1, GetMessageString(gMessageBank, sel + 0x210400),
+  DrawOrientedTaggedText(&b, 0, 4, 1, GetMessageString(gMessageBank, thread + BOARD_MESSAGE_TITLE),
                   HandleResourceChunk1AAlt, &c);
-  self->objs[0].x = ((u32)(0xa0 - c.v[2]) >> 1) + 0x80;
+  /* Centre the title (160 pixels wide) on x 128. */
+  board->detailTitle.x = ((u32)(0xa0 - c.v[2]) >> 1) + 0x80;
 
   count = 0;
-  for (int n = 0; n < 4; n++) {
-    str = GetMessageString(gMessageBank, n + (sel * 4 + 0x210200));
+  for (int n = 0; n < BOARD_POSTS; n++) {
+    str = GetMessageString(gMessageBank, BOARD_MESSAGE_AUTHOR(thread, n));
     if (str == 0 || *str == 0)
       break;
-    NNS_G2dCharCanvasInitForOBJ1D(&d, (u8 *)(vram + GetSpriteTileNumber((u8 *)&self->objs[n + 9] + 0xc8) * 128), 6, 2, 4);
+    NNS_G2dCharCanvasInitForOBJ1D(&d, (u8 *)(vram + GetSpriteTileNumber((u8 *)&board->detail[BOARD_DETAIL_AUTHOR_NAME + n] + 0xc8) * SCENE_OBJ_TILE_BYTES), 6, 2, MENU_CHAR_COLORMODE_16);
     d.methods->clear(&d, 0);
     NNS_G2dTextCanvasInit(&e, &d, gFont, 0, 1);
     DrawOrientedTaggedText(&e, 1, 4, 1, str, HandleResourceChunk1AAlt, &f);
-    int v = (s16)f.v[1];
-    if (v < 0)
-      v = 0;
-    if (v >= 0x14)
-      v = 0x13;
-    SetEntryAnimation(&self->objs[n + 5], 0, v);
+    int picture = (s16)f.v[1];
+    if (picture < 0)
+      picture = 0;
+    if (picture >= BOARD_AUTHOR_PICTURES)
+      picture = BOARD_AUTHOR_PICTURES - 1;
+    SetEntryAnimation(&board->detail[BOARD_DETAIL_AUTHOR_PICTURE + n], 0, picture);
     count++;
   }
 
-  for (int n = 0; n < 4; n++) {
+  for (int n = 0; n < BOARD_POSTS; n++) {
     if (n < count) {
-      SetControlVisibility(&self->objs[n + 1], 1);
-      SetControlVisibility(&self->objs[n + 9], 1);
-      SetControlVisibility(&self->objs[n + 5], 1);
-      SetControlVisibility(&self->objs[n + 13], 1);
+      SetControlVisibility(&board->detail[BOARD_DETAIL_POST_FRAME + n], 1);
+      SetControlVisibility(&board->detail[BOARD_DETAIL_AUTHOR_NAME + n], 1);
+      SetControlVisibility(&board->detail[BOARD_DETAIL_AUTHOR_PICTURE + n], 1);
+      SetControlVisibility(&board->detail[BOARD_DETAIL_POST_BALLOON + n], 1);
     } else {
-      SetControlVisibility(&self->objs[n + 1], 0);
-      SetControlVisibility(&self->objs[n + 9], 0);
-      SetControlVisibility(&self->objs[n + 5], 0);
-      SetControlVisibility(&self->objs[n + 13], 0);
+      SetControlVisibility(&board->detail[BOARD_DETAIL_POST_FRAME + n], 0);
+      SetControlVisibility(&board->detail[BOARD_DETAIL_AUTHOR_NAME + n], 0);
+      SetControlVisibility(&board->detail[BOARD_DETAIL_AUTHOR_PICTURE + n], 0);
+      SetControlVisibility(&board->detail[BOARD_DETAIL_POST_BALLOON + n], 0);
     }
   }
 
-  MemClear(g, 0x10);
+  /* First pass: each post's number of lines, from its tag. */
+  MemClear(lines, 0x10);
   for (int n = 0; n < count; n++) {
-    str = GetMessageString(gMessageBank, n + (sel * 4 + 0x210000));
+    str = GetMessageString(gMessageBank, BOARD_MESSAGE_POST(thread, n));
     if (str == 0 || *str == 0)
       continue;
-    NNS_G2dCharCanvasInitForOBJ1D(&h, (u8 *)(vram + GetSpriteTileNumber(self->cell) * 128), 0x18, 0x10, 4);
+    NNS_G2dCharCanvasInitForOBJ1D(&h, (u8 *)(vram + GetSpriteTileNumber(board->postText.image) * SCENE_OBJ_TILE_BYTES), BOARD_POST_TEXT_WIDTH, BOARD_POST_TEXT_HEIGHT, MENU_CHAR_COLORMODE_16);
     NNS_G2dTextCanvasInit(&i, &h, gFont, 0, 1);
     DrawOrientedTaggedText(&i, 5, 3, 1, str, HandleResourceChunk1AAlt, &j);
-    g[n] = j.v[1];
+    lines[n] = j.v[1];
   }
 
+  /* Second pass: the texts, one under the other; a one-line post is
+   * moved down by 6 and followed by 5 more pixels. */
   int y = 2;
-  NNS_G2dCharCanvasInitForOBJ1D(&k, (u8 *)(vram + GetSpriteTileNumber(self->cell) * 128), 0x18, 0x10, 4);
+  NNS_G2dCharCanvasInitForOBJ1D(&k, (u8 *)(vram + GetSpriteTileNumber(board->postText.image) * SCENE_OBJ_TILE_BYTES), BOARD_POST_TEXT_WIDTH, BOARD_POST_TEXT_HEIGHT, MENU_CHAR_COLORMODE_16);
   k.methods->clear(&k, 0);
   NNS_G2dTextCanvasInit(&l, &k, gFont, 0, 0);
   for (int n = 0; n < count; n++) {
-    str = GetMessageString(gMessageBank, n + (sel * 4 + 0x210000));
-    if (g[n] < 2)
+    str = GetMessageString(gMessageBank, BOARD_MESSAGE_POST(thread, n));
+    if (lines[n] < 2)
       y += 6;
     DrawOrientedTaggedText(&l, 5, y, 1, str, HandleResourceChunk1AAlt, &m);
-    y = (g[n] - 1) * 0xb + y + 0x14;
-    if (g[n] < 2)
+    y = (lines[n] - 1) * BOARD_POST_LINE_HEIGHT + y + 0x14;
+    if (lines[n] < 2)
       y += 5;
   }
 
-  int yy = 0x48;
+  /* The posts' sprites, from y BOARD_POST_TOP. */
+  int top = BOARD_POST_TOP;
   for (int n = 0; n < count; n++) {
-    self->objs[n + 13].y = yy;
-    self->objs[n + 1].y = yy - 2;
-    self->objs[n + 5].y = yy;
-    self->objs[n + 9].y = yy - 3;
-    if (g[n] < 2) {
-      SetEntryAnimation(&self->objs[n + 13], 0, 0);
-      yy += 0x1f;
+    board->detail[BOARD_DETAIL_POST_BALLOON + n].y = top;
+    board->detail[BOARD_DETAIL_POST_FRAME + n].y = top - 2;
+    board->detail[BOARD_DETAIL_AUTHOR_PICTURE + n].y = top;
+    board->detail[BOARD_DETAIL_AUTHOR_NAME + n].y = top - 3;
+    if (lines[n] < 2) {
+      SetEntryAnimation(&board->detail[BOARD_DETAIL_POST_BALLOON + n], 0, 0);
+      top += BOARD_POST_SPACING;
     } else {
-      SetEntryAnimation(&self->objs[n + 13], 0, g[n] - 2);
-      yy += (g[n] - 2) * 0xb + 0x1f;
+      SetEntryAnimation(&board->detail[BOARD_DETAIL_POST_BALLOON + n], 0, lines[n] - 2);
+      top += (lines[n] - 2) * BOARD_POST_LINE_HEIGHT + BOARD_POST_SPACING;
     }
   }
 }

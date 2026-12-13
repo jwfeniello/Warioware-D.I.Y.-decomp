@@ -1,60 +1,67 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateSelectedEntryActions ov002_021e9494_usa_UpdateSelectedEntryActions
+#define SelectStage ov002_021e9494_usa_UpdateSelectedEntryActions
 #define SetAnimationActive target_0200ee2c
 #define SetControlVisibility target_0200ea20
+#define HasNonEmptyShopSlotEntry target_021e97a4
+#define IsValidSlotIndex target_021de4e0
+#define GetThemeStageIndex target_021ec6dc
 #define gMessageBank target_021a2760
 #define MoveSpriteToObjectPos target_0200f144
 #define SetEntryAnimation target_02011960
 #define InitAndSetField40 target_020176ac
-#define ShowMenuEntryDetailPanel target_021e96a8
-#define HasNonEmptyShopSlotEntry target_021e97a4
-#define IsValidSlotIndex target_021de4e0
-#define GetMenuBadgeIndex target_021ec6dc
+#define ShowStageDetail target_021e96a8
 #define GetMessageString target_0200c3cc
 /* NAMES END */
 typedef unsigned char u8;
-struct Flags {
-  u8 low : 3, alternate : 1, other : 3, hidden : 1;
-};
+#include "wwdiy/shop.h"
+
 extern "C" {
-extern int target_021a2cc4;
+extern int gShopSlot;
 extern u8 gMessageBank[];
-void SetControlVisibility(u8 *, int), MoveSpriteToObjectPos(u8 *, u8 *, int, int),
-    SetEntryAnimation(u8 *, int, int), SetAnimationActive(u8 *, int),
-    InitAndSetField40(u8 *, int), ShowMenuEntryDetailPanel(u8 *);
-int HasNonEmptyShopSlotEntry(u8 *, int), IsValidSlotIndex(int),
-    GetMenuBadgeIndex(u8 *, int), GetMessageString(u8 *, int);
+void SetControlVisibility(MenuSprite *, int), MoveSpriteToObjectPos(MenuSprite *, MenuSprite *, int, int),
+    SetEntryAnimation(MenuSprite *, int, int), SetAnimationActive(MenuSprite *, int),
+    InitAndSetField40(u8 *, int), ShowStageDetail(ShopScene *);
+int HasNonEmptyShopSlotEntry(ShopScene *, int), IsValidSlotIndex(int),
+    GetThemeStageIndex(ShopScene *, int), GetMessageString(u8 *, int);
 }
 
-extern "C" void UpdateSelectedEntryActions(u8 *scene,
-                                                              int selection) {
-  target_021a2cc4 = selection;
-  if (selection >= 0 && selection < 22) {
-    SetControlVisibility(scene + 0xcfe4, 1);
-    MoveSpriteToObjectPos(scene + 0xcfe4, scene + 0xb044 + target_021a2cc4 * 368, 8,
-                    4);
-    int id = target_021a2cc4;
-    int group = (id >= 0 && id <= 4) || (id >= 9 && id <= 13);
-    SetEntryAnimation(scene + 0xcfe4, 0, !group);
-    int active = HasNonEmptyShopSlotEntry(scene, target_021a2cc4);
+/* Selects stage `stage` of the stage menu (gShopSlot). For 0-21: slides
+ * the cursor (stageTiles[22]) onto its tile over 8 frames, with animation
+ * 0 for stages 0-4 and 9-13 and 1 for the others; secondaryActionButtons[1]
+ * is enabled when HasNonEmptyShopSlotEntry and not IsValidSlotIndex
+ * (probably: the stage has scores), [2] when stages 18-21 exist and
+ * GetThemeStageIndex finds the stage (probably the theme button of the
+ * D.I.Y. stages; message 92 "You can now change the Shuffle stage theme"),
+ * [3] always; a disabled button is locked. The stage's description
+ * (SHOP_MSG_STAGE_TEXT + stage) goes to the scene base at 0x22E4.
+ * Otherwise the cursor is hidden and the three buttons stopped. Then the
+ * detail panel is redrawn. */
+extern "C" void SelectStage(ShopScene *scene, int stage) {
+  gShopSlot = stage;
+  if (stage >= 0 && stage < SHOP_STAGES) {
+    SetControlVisibility(&scene->stageTiles[SHOP_STAGE_CURSOR], 1);
+    MoveSpriteToObjectPos(&scene->stageTiles[SHOP_STAGE_CURSOR], &scene->stageTiles[gShopSlot], 8, 4);
+    int id = gShopSlot;
+    int character = (id >= 0 && id <= 4) || (id >= SHOP_STAGE_ROWS_FIRST && id <= SHOP_STAGE_ROWS_LAST);
+    SetEntryAnimation(&scene->stageTiles[SHOP_STAGE_CURSOR], 0, !character);
+    int active = HasNonEmptyShopSlotEntry(scene, gShopSlot);
     if (active)
-      active = !IsValidSlotIndex(target_021a2cc4);
-    int alt = ((Flags *)(scene + 0x2dc53))->alternate;
-    if (alt)
-      alt = GetMenuBadgeIndex(scene, target_021a2cc4) != -1;
-    SetAnimationActive(scene + 0x10c2c, active);
-    ((Flags *)(scene + 0x10c4c))->hidden = !active;
-    SetAnimationActive(scene + 0x10d9c, alt);
-    ((Flags *)(scene + 0x10dbc))->hidden = !alt;
-    SetAnimationActive(scene + 0x10f0c, 1);
-    ((Flags *)(scene + 0x10f2c))->hidden = 0;
-    InitAndSetField40(scene + 0x22e4, GetMessageString(gMessageBank,
-                                                    target_021a2cc4 + 0x60000));
+      active = !IsValidSlotIndex(gShopSlot);
+    int theme = SHOP_FLAG2_BITS(scene)->lastStages;
+    if (theme)
+      theme = GetThemeStageIndex(scene, gShopSlot) != -1;
+    SetAnimationActive(&scene->secondaryActionButtons[1], active);
+    MENU_CONTROL_BITS(&scene->secondaryActionButtons[1])->locked = !active;
+    SetAnimationActive(&scene->secondaryActionButtons[2], theme);
+    MENU_CONTROL_BITS(&scene->secondaryActionButtons[2])->locked = !theme;
+    SetAnimationActive(&scene->secondaryActionButtons[3], 1);
+    MENU_CONTROL_BITS(&scene->secondaryActionButtons[3])->locked = 0;
+    InitAndSetField40(scene->base.helpText, GetMessageString(gMessageBank, gShopSlot + SHOP_MSG_STAGE_TEXT));
   } else {
-    SetControlVisibility(scene + 0xcfe4, 0);
-    SetAnimationActive(scene + 0x10f0c, 0);
-    SetAnimationActive(scene + 0x10c2c, 0);
-    SetAnimationActive(scene + 0x10d9c, 0);
+    SetControlVisibility(&scene->stageTiles[SHOP_STAGE_CURSOR], 0);
+    SetAnimationActive(&scene->secondaryActionButtons[3], 0);
+    SetAnimationActive(&scene->secondaryActionButtons[1], 0);
+    SetAnimationActive(&scene->secondaryActionButtons[2], 0);
   }
-  ShowMenuEntryDetailPanel(scene);
+  ShowStageDetail(scene);
 }

@@ -3,7 +3,7 @@
 #define GetControlTextId main_02042cfc_usa_m2c_consensus_composed
 #define gSaveManagerHigh target_021cad24
 #define gSaveManager target_021a2d24
-#define GetEntryTextChar target_0202a6a0
+#define GetItemObtainedDay target_0202a6a0
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -14,7 +14,7 @@ typedef s32 M2C_UNK;
 
 extern M2C_UNK gSaveManagerHigh;
 extern s32 gSaveManager;
-u16 GetEntryTextChar();
+u16 GetItemObtainedDay();
 
 u16 GetControlTextId(void *arg0, void *arg1) {
     u8 temp_r2;
@@ -28,7 +28,7 @@ u16 GetControlTextId(void *arg0, void *arg1) {
     case 5:
         return M2C_FIELD(arg1, u16 *, 0xEE);
     case 1:
-        return GetEntryTextChar(&gSaveManager, M2C_FIELD(arg0, s32 *, 0x1C8), M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB14));
+        return GetItemObtainedDay(&gSaveManager, M2C_FIELD(arg0, s32 *, 0x1C8), M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB14));
     default:
         return M2C_FIELD(arg1, u16 *, 0xAC);
     }

@@ -1,33 +1,37 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShowTransferChannelControl ov014_021ded04_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define gNoCallback target_020bfc00
 #define ShowControlWithParams target_02012198
 /* NAMES END */
+#include "wwdiy/comic_home.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK gNoCallback;
-extern s32 target_021a2c10;
-extern s32 target_021a2c18;
-extern s32 target_021a2c28;
-extern u8 target_021a2b6e;
-void ShowControlWithParams(void *, s32, s32, s32, u8);
-void target_021defd8(void *);
+extern Copy2 gNoCallback;
+extern s32 gComicHomeTab;
+extern s32 gComicGuidePose;
+extern s32 gComicSelectedPanel;
+extern u8 gComicImporting;
+void ShowControlWithParams(void *control, s32 mode, s32 frames, s32, u8);
+/* func_ov014_021defd8 (not matched): loads the screen's files and builds
+ * its controls (SetUpComicHome). */
+void target_021defd8(ComicHome *home);
 
-void ShowTransferChannelControl(void *arg0) {
-    if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), s32 *, 0x74) != 0x1C) {
-        target_021a2c10 = 0;
-        target_021a2c18 = 1;
-        target_021a2c28 = 0;
-        target_021a2b6e = 0;
+/* Virtual slot 2 of the scene, its start (proposed InitializeComicHome).
+ * Unless the scene manager's mode (manager + COMIC_MANAGER_MODE) is
+ * COMIC_MODE_SHIP (probably: back from the ship screen), it starts on the
+ * panels tab with panel 0 chosen and no import running. Then sets the
+ * screen up and fades in. */
+void ov014_021ded04_usa_m2c_consensus_sweep_sp2p4_aggregate(ComicHome *home) {
+    if (*(s32 *)((u8 *)home->base.manager + COMIC_MANAGER_MODE) != COMIC_MODE_SHIP) {
+        gComicHomeTab = COMIC_TAB_PANELS;
+        gComicGuidePose = COMIC_GUIDE_PANELS;
+        gComicSelectedPanel = 0;
+        gComicImporting = 0;
     }
-    target_021defd8(arg0);
-    ShowControlWithParams(arg0 + 0x69C4, 1, 0x10, 1, 1U);
-    M2C_FIELD(arg0, Copy2 *, 0x6a78) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
+    target_021defd8(home);
+    ShowControlWithParams(&home->fade, COMIC_FADE_IN, COMIC_FADE_FRAMES, 1, 1U);
+    *(Copy2 *)&home->fade.done = gNoCallback;
 }
-

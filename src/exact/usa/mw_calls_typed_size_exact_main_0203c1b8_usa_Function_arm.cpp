@@ -1,64 +1,58 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DrawTextEditorObjectLabel main_0203c1b8_usa_Function
+#define DrawKeyboardKeys main_0203c1b8_usa_Function
+#define GetKeyboardKeyString target_0203cccc
 #define SetControlVisibility target_0200ea20
 #define gFont target_021a0a38
-#define GetObjectKindLabelText target_0203cccc
 #define ConstructImageBuffer target_01ff81c4
 #define DestructImageBuffer target_01ff81fc
 #define InitCanvasSurface target_01ff82f0
-#define DrawGlyph target_0203c3c8
+#define DrawKeyboardGlyph target_0203c3c8
 /* NAMES END */
+#include "wwdiy/menu_ui.h"
 typedef unsigned char u8;
-typedef short s16;
-
-struct Builder {
-    u8 data[0x28];
-};
-
-struct Entry {
-    u8 pad0[0x14];
-    s16 x;
-    s16 y;
-    u8 pad18[0x170 - 0x18];
-};
-
-struct Obj {
-    u8 pad0[0x6e0];
-    Entry entries[0x41];
-    u8 padEnd[0xb4d0 - 0x6e0 - 0x41 * 0x170];
-    int mode;
-};
 
 extern "C" {
 extern u8 gFont[];
-u8 *GetObjectKindLabelText(void *);
+u8 *GetKeyboardKeyString(void *);
 void SetControlVisibility(void *, int);
-void ConstructImageBuffer(Builder *);
-void DestructImageBuffer(Builder *);
-void InitCanvasSurface(Builder *, int, int);
-void DrawGlyph(void *, void *, int, int, void *, void *, void *, int);
+void ConstructImageBuffer(CanvasSurface *);
+void DestructImageBuffer(CanvasSurface *);
+void InitCanvasSurface(CanvasSurface *, int, int);
+/* (keyboard, sprite, clear, pressed face, image, font, &text, queue): draws
+ * the next character of `text` into the sprite's characters. */
+void DrawKeyboardGlyph(void *, void *, int, int, void *, void *, void *, int);
 }
 
-extern "C" void DrawTextEditorObjectLabel(Obj *obj) {
-    u8 *text = GetObjectKindLabelText(obj);
-    u8 *table = gFont;
-    for (int i = 0; i < 0x41; i++)
-        SetControlVisibility(&obj->entries[i], 0);
-    Builder b;
-    ConstructImageBuffer(&b);
-    InitCanvasSurface(&b, 2, 2);
-    for (int i = 0; i < 0x41; i++) {
+/* Key grid origins by layout (pixels). */
+#define KEYS_FULL_X 0x2c
+#define KEYS_FULL_Y 0x54
+#define KEYS_NUMBERS_X 0x4c
+#define KEYS_NUMBERS_Y 0x6c
+
+/* Draws the keys of the current page: hides all 65 keys, then shows one
+ * key per character of the page's string (GetKeyboardKeyString), drawn
+ * on the key face, in rows of 13 keys 16 pixels apart from the layout's
+ * origin. */
+extern "C" void DrawKeyboardKeys(Keyboard *keyboard) {
+    u8 *text = GetKeyboardKeyString(keyboard);
+    u8 *font = gFont;
+    for (int i = 0; i < KEYBOARD_KEYS; i++)
+        SetControlVisibility(&keyboard->keys[i], 0);
+    CanvasSurface image;
+    ConstructImageBuffer(&image);
+    InitCanvasSurface(&image, 2, 2);
+    for (int i = 0; i < KEYBOARD_KEYS; i++) {
         if (text == 0 || *text == 0)
             break;
-        DrawGlyph(obj, &obj->entries[i], 0, 0, &b, table, &text, 0);
-        SetControlVisibility(&obj->entries[i], 1);
-        if (obj->mode == 0) {
-            obj->entries[i].x = (i % 13) * 16 + 0x2c;
-            obj->entries[i].y = (i / 13) * 16 + 0x54;
+        DrawKeyboardGlyph(keyboard, &keyboard->keys[i], 0, 0, &image, font, &text, 0);
+        SetControlVisibility(&keyboard->keys[i], 1);
+        if (keyboard->layout == KEYBOARD_LAYOUT_FULL) {
+            keyboard->keys[i].x = (i % KEYBOARD_KEY_COLUMNS) * KEYBOARD_KEY_PITCH + KEYS_FULL_X;
+            keyboard->keys[i].y = (i / KEYBOARD_KEY_COLUMNS) * KEYBOARD_KEY_PITCH + KEYS_FULL_Y;
         } else {
-            obj->entries[i].x = (i % 13) * 16 + 0x4c;
-            obj->entries[i].y = (i / 13) * 16 + 0x6c;
+            keyboard->keys[i].x = (i % KEYBOARD_KEY_COLUMNS) * KEYBOARD_KEY_PITCH + KEYS_NUMBERS_X;
+            keyboard->keys[i].y = (i / KEYBOARD_KEY_COLUMNS) * KEYBOARD_KEY_PITCH + KEYS_NUMBERS_Y;
         }
     }
-    DestructImageBuffer(&b);
+    DestructImageBuffer(&image);
 }

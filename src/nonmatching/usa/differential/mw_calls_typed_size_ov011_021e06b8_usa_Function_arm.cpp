@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetupStaffSection ov011_021e06b8_usa_Function
 #define SetControlVisibility target_0200ea20
 #define RandomRangeInclusive_01ff80b4 target_01ff80b4
 #define gRandom target_01ffe200
@@ -8,8 +9,9 @@
 #define GetMessageString target_0200c3cc
 #define MemClear target_020b68d0
 #define NNSi_G2dTextCanvasDrawText target_0208b7c8
-#define PositionSceneMotionSprites target_021e13f0
-#define GetEntrySpriteIndex target_021e1788
+#define PositionStaffTargetSprites target_021e13f0
+#define GetStaffCreatureAnimation target_021e1788
+#define gStaffSections target_021e47a0
 #define gFont target_021a0a38
 #define gMessageBank target_021a2760
 /* NAMES END */
@@ -42,12 +44,12 @@ int GetMessageString(void *, int);
 void MemClear(Pair *, int);
 void NNSi_G2dTextCanvasDrawText(Text *, int, int, int, int, int, Pair);
 int RandomRangeInclusive_01ff80b4(void *, int, int);
-void PositionSceneMotionSprites(void *, int, s32, s32);
+void PositionStaffTargetSprites(void *, int, s32, s32);
 void SetControlVisibility(void *, int);
-int GetEntrySpriteIndex(void *, s32);
+int GetStaffCreatureAnimation(void *, s32);
 void SetSpriteAnimationIndex(void *, int);
 
-extern u8 target_021e47a0[];
+extern u8 gStaffSections[];
 extern u8 gFont[];
 extern u8 gMessageBank[];
 extern u8 gRandom[];
@@ -66,8 +68,8 @@ extern u8 target_021e5bc4[];
 #define TBL(i) W(info, 4 + (i) * 4)
 #define PICK(t) ((u8 **)(t))[idx]
 
-extern "C" void ov011_021e06b8_usa_Function(u8 *self, int which) {
-  u8 *info = target_021e47a0 + which * 0x4c;
+extern "C" void SetupStaffSection(u8 *self, int which) {
+  u8 *info = gStaffSections + which * 0x4c;
   COUNT = 0;
   for (int i = 0; i < 6; i++) {
     if (TBL(i) == -1) {
@@ -161,10 +163,10 @@ extern "C" void ov011_021e06b8_usa_Function(u8 *self, int which) {
   for (int i = 0; i < 6; i++) {
     u8 *e = ENT(i);
     if (i < COUNT) {
-      PositionSceneMotionSprites(self, i, W(e, 8), W(e, 0xc));
+      PositionStaffTargetSprites(self, i, W(e, 8), W(e, 0xc));
       u8 *s = SPR(i);
       SetControlVisibility(s, 1);
-      SetSpriteAnimationIndex(s + 0xc8, GetEntrySpriteIndex(self, W(e, 0x44)));
+      SetSpriteAnimationIndex(s + 0xc8, GetStaffCreatureAnimation(self, W(e, 0x44)));
       s = SPR(i + 6);
       SetControlVisibility(s, 1);
       SetSpriteAnimationIndex(s + 0xc8, 0x37);

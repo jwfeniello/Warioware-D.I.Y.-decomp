@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawWrappedMessage ov016_021e3bec_usa_DrawWrappedMessage
-#define gFont target_021a0a38
 #define MeasureMessageGlyph target_0200b7d4
+#define gFont target_021a0a38
 #define NNS_G2dCharCanvasInitForBG target_0208b098
 #define QueueCanvasToVram target_01ff87cc
 #define GetUtf8SequenceLength target_020011ec
@@ -10,10 +10,11 @@
 #define MemClear target_020b68d0
 /* NAMES END */
 #include "src/guided_codegen/usa/message_command.h"
+#include "wwdiy/ship_screen.h"
 
 extern "C" {
 void NNS_G2dCharCanvasInitForBG(CharCanvas *, u8 *, int, int, int),
-    QueueCanvasToVram(u8 *, int, int);
+    QueueCanvasToVram(CanvasSurface *, int, int);
 extern u8 gFont[];
 void MeasureMessageGlyph(unsigned short, TagCallbackInfo *);
 int GetUtf8SequenceLength(const char *),
@@ -22,13 +23,17 @@ void NNSi_G2dTextCanvasDrawTaggedText(TextCanvas *, int, int, int, const char *,
                      void *, Direction);
 }
 
-extern "C" void DrawWrappedMessage(u8 *scene,
-                                                      const char *text) {
+/* Draws a message into helpImage (24 x 3 characters, cleared to colour
+ * 1): it wraps at a newline or when a character would pass x 192, lines 13
+ * pixels apart, and handles the message tags (0x1A) with
+ * MeasureMessageGlyph. The text direction comes from the font. Then the
+ * image is queued to VRAM (target 23, offset 0x6B00). */
+extern "C" void DrawWrappedMessage(ShipScreen *ship, const char *text) {
   CharCanvas chars;
   TextCanvas canvas;
   TagCallbackInfo tag;
   char glyph[256];
-  NNS_G2dCharCanvasInitForBG(&chars, *(u8 **)(scene + 0x2514), 24, 3, 4);
+  NNS_G2dCharCanvasInitForBG(&chars, ship->helpImage.pixels, 24, 3, MENU_CHAR_COLORMODE_16);
   canvas.characters = &chars;
   canvas.font = gFont;
   canvas.horizontalSpacing = 4;
@@ -81,5 +86,5 @@ extern "C" void DrawWrappedMessage(u8 *scene,
       x += MeasureTextLine(gFont, 2, glyph, 0);
     }
   }
-  QueueCanvasToVram(scene + 0x2510, 23, 0x6b00);
+  QueueCanvasToVram(&ship->helpImage, 23, 0x6b00);
 }

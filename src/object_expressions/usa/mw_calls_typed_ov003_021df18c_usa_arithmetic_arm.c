@@ -1,48 +1,48 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define HandleCalendarButtonAnimation ov003_021df18c_usa_arithmetic
+#define SelectStudioOption ov003_021df18c_usa_arithmetic
 #define SetEntryAnimation target_02011960
 #define PlaySoundEffect target_02005ba4
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
-#define DrawCalendarMessages target_021df3c0
+#define ShowStudioOptionMessage target_021df3c0
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/diy_studio.h"
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-M2C_UNK PlaySoundEffect();
-M2C_UNK MoveWidgetToAbsolutePositionAlt();
-M2C_UNK SetEntryAnimation();
-extern s32 target_021a2cbc;
-void DrawCalendarMessages();
+void PlaySoundEffect(void *sound, int effect);
+void MoveWidgetToAbsolutePositionAlt(SceneSprite *sprite, int x, int y, int a, int b);
+void SetEntryAnimation(SceneSprite *sprite, int a, int b);
+extern s32 gStudioSelection;
+void ShowStudioOptionMessage(DiyStudio *studio);
 
-void HandleCalendarButtonAnimation(void *arg0, void *arg1) {
-    s32 temp_r1;
-    s32 temp_r8;
-    s32 var_r9;
-    u8 temp_r3;
+/* A touched object (STUDIO_CALLBACK_SELECT): unless it is already
+ * selected, selects its option (the button's id), plays sound 14, moves
+ * the cursor to the button, highlights the option and shows its message. */
+void SelectStudioOption(DiyStudio *studio, SceneSprite *button) {
+    s32 next;
+    s32 option;
+    u8 id;
 
-    temp_r3 = M2C_FIELD(arg1, u8 *, 0xBC);
-    if (target_021a2cbc == temp_r3) {
+    id = button->id;
+    if (gStudioSelection == id) {
         return;
     }
-    target_021a2cbc = (s32) temp_r3;
-    PlaySoundEffect(arg0 + 0x120, 0xE);
-    MoveWidgetToAbsolutePositionAlt(arg0 + 0x2E50, M2C_FIELD(arg1, s16 *, 0x14), M2C_FIELD(arg1, s16 *, 0x16), 8, 4);
-    SetEntryAnimation(arg0 + 0x2E50, target_021a2cbc, 0);
-    var_r9 = 0;
+    gStudioSelection = (s32) id;
+    PlaySoundEffect(studio->base.sounds[0], 0xE);
+    MoveWidgetToAbsolutePositionAlt(&studio->buttons[STUDIO_BUTTON_CURSOR], button->x, button->y, 8, 4);
+    SetEntryAnimation(&studio->buttons[STUDIO_BUTTON_CURSOR], gStudioSelection, 0);
+    option = 0;
     do {
-        temp_r1 = var_r9 + 3;
-        if (var_r9 == target_021a2cbc) {
-            SetEntryAnimation((void *) ((temp_r1 * 0x170) + (arg0 + 0x25B0)), 0, 1);
+        /* The index is computed before the test, as in the retail code. */
+        next = option + STUDIO_BUTTON_HIGHLIGHT;
+        if (option == gStudioSelection) {
+            SetEntryAnimation((SceneSprite *) ((next * 0x170) + (u8 *) studio->buttons), 0, 1);
         } else {
-            SetEntryAnimation((void *) ((temp_r1 * 0x170) + (arg0 + 0x25B0)), 0, 0);
+            SetEntryAnimation((SceneSprite *) ((next * 0x170) + (u8 *) studio->buttons), 0, 0);
         }
-        var_r9 += 1;
-    } while (var_r9 < 3);
-    DrawCalendarMessages(arg0);
+        option += 1;
+    } while (option < STUDIO_OPTIONS);
+    ShowStudioOptionMessage(studio);
 }
-

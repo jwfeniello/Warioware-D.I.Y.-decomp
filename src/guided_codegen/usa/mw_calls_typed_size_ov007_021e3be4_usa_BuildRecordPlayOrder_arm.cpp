@@ -4,33 +4,32 @@
 #define gRandom target_01ffe200
 #define BuildRecordBankPlaylist target_021e39ac
 #define RandomRangeInclusive_01ff80b4 target_01ff80b4
-#define ActivateButtonAndPlaySound target_02037bd4
-#define ScrollSelectedRecordIntoView target_021e3f40
-#define PlaySoundEffect target_02005ba4
 /* NAMES END */
+#include "wwdiy/record_player.h"
 typedef unsigned char u8;
-struct Entry {
-  int bank, slot;
-};
 extern "C" {
 extern u8 gRandom[];
-void ActivateButtonAndPlaySound(void *, void *, int, int, int),
-    target_021e3be4(void *, u8), ScrollSelectedRecordIntoView(void *),
-    PlaySoundEffect(void *, int), BuildRecordBankPlaylist(void *, int),
-    CopyWordPair_021e16f4(void *, void *);
+void BuildRecordBankPlaylist(RecordPlayer *, int),
+    CopyWordPair_021e16f4(RecordEntry *, RecordEntry *);
 int RandomRangeInclusive_01ff80b4(void *, int, int);
 }
 
-extern "C" void BuildRecordPlayOrder(u8 *s, u8 shuffle) {
-  for (int i = 0; i < 180; i++)
-    *(int *)(s + i * 4 + 0x11c44) = i;
-  BuildRecordBankPlaylist(s, *(int *)(s + 0x11380));
+/* Builds the play order: the identity, over a fresh playlist of the selected
+ * bank. With `shuffle` set the playlist itself is shuffled, swapping each
+ * entry with a random one. */
+extern "C" void BuildRecordPlayOrder(RecordPlayer *player, u8 shuffle) {
+  for (int i = 0; i < RECORD_PLAYLIST_MAX; i++)
+    player->order[i] = i;
+  BuildRecordBankPlaylist(player, player->selectedBank);
   if (shuffle) {
-    for (int i = 0; i < *(int *)(s + 0x11384); i++) {
-      int idx = RandomRangeInclusive_01ff80b4(gRandom, 0, *(int *)(s + 0x11384) - 1);
-      Entry *a = (Entry *)(s + i * 8 + 0x11388);
-      Entry *b = (Entry *)(s + 0x11388) + idx;
-      Entry tmp = *a;
+    for (int i = 0; i < player->playlistCount; i++) {
+      int idx = RandomRangeInclusive_01ff80b4(gRandom, 0, player->playlistCount - 1);
+      /* Written as byte offsets and pointer arithmetic, as the retail code
+       * computes them; &player->playlist[i] compiles differently. */
+      RecordEntry *a = (RecordEntry *)((u8 *)player + i * sizeof(RecordEntry) +
+                                       RECORD_PLAYER_PLAYLIST_OFFSET);
+      RecordEntry *b = (RecordEntry *)((u8 *)player + RECORD_PLAYER_PLAYLIST_OFFSET) + idx;
+      RecordEntry tmp = *a;
       CopyWordPair_021e16f4(a, b);
       CopyWordPair_021e16f4(b, &tmp);
     }

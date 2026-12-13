@@ -8,10 +8,10 @@
 #define CheckShopRecordAvailable target_02040038
 #define SetTransferDialogText target_021fc71c
 #define IncrementTransferCountAndShowPrompt target_021e8054
-#define ConfigurePromptActions_02038290 target_02038290
+#define ShowPromptChoice2 target_02038290
 #define ConfigureTransferPrompt target_021fff34
 #define StartTransferPromptAction target_021fc26c
-#define ConfigurePromptWindow_020386ec target_020386ec
+#define ShowPromptPlain target_020386ec
 #define PlaySoundEffect target_02005ba4
 #define RequestTransferChannelItem target_021ff748
 #define QueueTransferChannelRequest target_021ff5e0
@@ -24,7 +24,7 @@ extern MemberCallbackRecord target_02204fa0[], target_02205fa0[],
 void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
     StartTransferPromptAction(u8 *, MemberCallbackRecord),
     ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *),
-    ConfigurePromptWindow_020386ec(u8 *, u8 *, MemberCallbackRecord),
+    ShowPromptPlain(u8 *, u8 *, MemberCallbackRecord),
     PlaySoundEffect(u8 *, int), RequestTransferChannelItem(u8 *, u8),
     QueueTransferChannelRequest(u8 *, int, u8 *, int);
 u8 *SelectTransferDialogSprites(u8 *, int);
@@ -44,7 +44,7 @@ extern "C" void ChooseTransferOptionPrompt(u8 *s) {
     second.encodedThisAdjustment -= 112;
     first = target_02204fa0[444];
     first.encodedThisAdjustment -= 112;
-    ConfigurePromptActions_02038290(s, 0, first, second, gNoCallback, gNoCallback,
+    ShowPromptChoice2(s, 0, first, second, gNoCallback, gNoCallback,
                     gNoCallback);
     SetTransferDialogText(s, GetMessageString(gMessageBank, 0x70018), 0);
     *(int *)(s + 0x25c4) = 0;
@@ -53,7 +53,7 @@ extern "C" void ChooseTransferOptionPrompt(u8 *s) {
                     s + 0x28b60);
     MemberCallbackRecord next = target_02204fa0[470];
     next.encodedThisAdjustment -= 112;
-    ConfigurePromptActions_02038290(s, 0, next, gNoCallback, gNoCallback,
+    ShowPromptChoice2(s, 0, next, gNoCallback, gNoCallback,
                     gNoCallback, gNoCallback);
   } else
     IncrementTransferCountAndShowPrompt(s);

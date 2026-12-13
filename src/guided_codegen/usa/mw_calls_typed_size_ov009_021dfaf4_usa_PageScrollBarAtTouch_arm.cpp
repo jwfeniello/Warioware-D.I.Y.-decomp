@@ -4,48 +4,52 @@
 #define gTouchInput target_020c97d8
 #define GetTouchPosition target_020059b4
 /* NAMES END */
-#include "src/guided_codegen/usa/prompt_positions.h"
+#include "wwdiy/message_board.h"
 extern "C" {
-extern MemberCallbackRecord target_021e1b80[];
-void PlaySoundEffect(u8 *, int);
-}
-extern "C" {
-extern u8 gTouchInput[];
-unsigned short *GetTouchPosition(u8 *);
+extern SceneCallback gBoardHandlers[];
+void PlaySoundEffect(unsigned char *, int);
+extern unsigned char gTouchInput[];
+unsigned short *GetTouchPosition(unsigned char *);
 }
 
-extern "C" void PageScrollBarAtTouch(u8 *s, u8 *button) {
+/* The scroll bar track is touched (BOARD_HANDLER_PAGE): sets the track's
+ * release callbacks (ClearSceneCallbackSlots) and its repeat step
+ * (RepeatScrollBarPage), then scrolls the list a page (seven rows) up when
+ * the touch is above the thumb, or down when it is below, at most to the
+ * top or the end. The scroll sound plays when the target was not clamped,
+ * and once more in any case. */
+extern "C" void PageScrollBarAtTouch(MessageBoard *board, MenuSprite *track) {
   int touchY = GetTouchPosition(gTouchInput)[1];
-  short top = *(short *)(s + 0xe05e);
-  short bottom = *(short *)(s + 0xe1ce);
-  MemberCallbackRecord cb0, cb1, cb2;
-  cb0 = target_021e1b80[23];
-  cb0.encodedThisAdjustment -= 112;
-  *(MemberCallbackRecord *)(button + 116) = cb0;
-  cb1 = target_021e1b80[22];
-  cb1.encodedThisAdjustment -= 112;
-  *(MemberCallbackRecord *)(button + 124) = cb1;
-  cb2 = target_021e1b80[2];
-  cb2.encodedThisAdjustment -= 112;
-  *(MemberCallbackRecord *)(button + 92) = cb2;
+  short top = board->scrollBar[BOARD_BAR_THUMB_TOP].y;
+  short bottom = board->scrollBar[BOARD_BAR_THUMB_BOTTOM].y;
+  SceneCallback release, callback7C, repeat;
+  release = gBoardHandlers[BOARD_HANDLER_PAGE_STOP + 1];
+  release.adjust -= SCENE_CALLBACK_ADJUST;
+  track->release = release;
+  callback7C = gBoardHandlers[BOARD_HANDLER_PAGE_STOP];
+  callback7C.adjust -= SCENE_CALLBACK_ADJUST;
+  track->leave = callback7C;
+  repeat = gBoardHandlers[BOARD_HANDLER_PAGE_REPEAT];
+  repeat.adjust -= SCENE_CALLBACK_ADJUST;
+  track->step = repeat;
   if (touchY < top) {
-    (*(int *)(s + 0x11268)) -= 133;
-    (*(int *)(s + 0x1126c)) = (*(int *)(s + 0x11264));
-    if ((*(int *)(s + 0x11268)) < 0)
-      (*(int *)(s + 0x11268)) = 0;
+    board->scrollTarget -= BOARD_PAGE_PIXELS;
+    board->scrollFrom = board->scrollY;
+    if (board->scrollTarget < 0)
+      board->scrollTarget = 0;
     else
-      PlaySoundEffect(s + 0x120, 5);
-    (*(int *)(s + 0x11270)) = 8;
+      PlaySoundEffect(board->base.sounds[0], BOARD_SOUND_SCROLL);
+    board->scrollFrames = BOARD_SCROLL_FRAMES;
   } else if (touchY > bottom) {
-    (*(int *)(s + 0x11268)) += 133;
-    (*(int *)(s + 0x1126c)) = (*(int *)(s + 0x11264));
-    int max = ((*(int *)(s + 0x11258)) - 7) * 19;
-    if ((*(int *)(s + 0x11268)) > max)
-      (*(int *)(s + 0x11268)) = max;
+    board->scrollTarget += BOARD_PAGE_PIXELS;
+    board->scrollFrom = board->scrollY;
+    int end = (board->threadCount - BOARD_PAGE_ROWS) * BOARD_ROW_HEIGHT;
+    if (board->scrollTarget > end)
+      board->scrollTarget = end;
     else
-      PlaySoundEffect(s + 0x120, 5);
-    (*(int *)(s + 0x11270)) = 8;
+      PlaySoundEffect(board->base.sounds[0], BOARD_SOUND_SCROLL);
+    board->scrollFrames = BOARD_SCROLL_FRAMES;
   }
-  (*(int *)(s + 0x11274)) = 8;
-  PlaySoundEffect(s + 0x120, 5);
+  board->repeatTimer = BOARD_SCROLL_FRAMES;
+  PlaySoundEffect(board->base.sounds[0], BOARD_SOUND_SCROLL);
 }

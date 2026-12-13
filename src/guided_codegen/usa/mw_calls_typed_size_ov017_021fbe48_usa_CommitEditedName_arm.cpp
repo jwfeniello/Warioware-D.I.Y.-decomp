@@ -2,15 +2,16 @@
 #define CommitObjectName ov017_021fbe48_usa_CommitEditedName
 #define gNoCallback target_020bfc00
 #define gGraphicsMenuObject target_021a2c64
-#define WriteEditedText_0203b55c target_0203b55c
+#define GetKeyboardResult target_0203b55c
+#define gSaveWriteRecord target_021cb850
 #define gMessageBank target_021a2760
 #define RestartControlAnimation target_0200f274
-#define ResetTextEditorState target_0203b330
+#define ResetKeyboardResult target_0203b330
 #define SetAnimationActive target_0200ee2c
 #define SetAnimationCallback target_0200ee5c
 #define ShowObjectNameLabel target_021fdc98
 #define SetObjectNameLabelsActive target_021fefa4
-#define ConfigurePromptWindow_02038514 target_02038514
+#define ShowPromptSingleA target_02038514
 #define SizePromptToText target_020388fc
 #define IsMicrogameObjectNameTaken target_0203187c
 #define GetObjectName target_02030f94
@@ -21,16 +22,16 @@ typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
 
 extern "C" {
-extern u8 *target_021cb850; /* the current game: GraphicsAppState.game of 021cad24 */
+extern u8 *gSaveWriteRecord; /* the current game: GraphicsAppState.game of 021cad24 */
 extern int gGraphicsMenuObject; /* object chosen on the object screen */
 extern u8 gMessageBank[];
 /* The object screen's callback table and the empty callback. */
 extern MemberCallbackRecord target_02205524[], gNoCallback;
-void WriteEditedText_0203b55c(GraphicsTextEditor *, u8 *, int), RestartControlAnimation(void *, int),
-    ResetTextEditorState(GraphicsTextEditor *), SetAnimationActive(GraphicsWidget *, int),
+void GetKeyboardResult(GraphicsTextEditor *, u8 *, int), RestartControlAnimation(void *, int),
+    ResetKeyboardResult(GraphicsTextEditor *), SetAnimationActive(GraphicsWidget *, int),
     SetAnimationCallback(void *, int, MemberCallbackRecord),
     ShowObjectNameLabel(GraphicsObjectMenu *), SetObjectNameLabelsActive(GraphicsObjectMenu *, int),
-    ConfigurePromptWindow_02038514(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord),
+    ShowPromptSingleA(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord),
     SizePromptToText(GraphicsObjectMenu *, GraphicsImageC *, u8 *, int, int, int, int, int);
 int IsMicrogameObjectNameTaken(u8 *, u8 *, int);
 /* Returns the object's name (and terminates it). */
@@ -50,11 +51,11 @@ u8 *GetMessageString(u8 *, int);
  * Otherwise shows prompt 0x100009 and resets the editor. */
 extern "C" void CommitObjectName(GraphicsObjectMenu *menu) {
   u8 name[NAME_BUFFER];
-  WriteEditedText_0203b55c(&menu->nameEditor, name, 0);
-  u8 **game = &target_021cb850;
+  GetKeyboardResult(&menu->nameEditor, name, 0);
+  u8 **game = &gSaveWriteRecord;
   if (!IsMicrogameObjectNameTaken((*game), name, gGraphicsMenuObject)) {
     menu->objectSize = 0;
-    WriteEditedText_0203b55c(&menu->nameEditor, GetObjectName((*game), gGraphicsMenuObject), 0);
+    GetKeyboardResult(&menu->nameEditor, GetObjectName((*game), gGraphicsMenuObject), 0);
     RestartControlAnimation(&menu->nameEditor, 8);
     MemberCallbackRecord cb = target_02205524[CALLBACK_CLOSE_NAME_EDITOR];
     cb.encodedThisAdjustment -= 112;
@@ -66,7 +67,7 @@ extern "C" void CommitObjectName(GraphicsObjectMenu *menu) {
   } else {
     SizePromptToText(menu, &menu->tilemaps[2], GetMessageString(gMessageBank, PROMPT_NAME_TAKEN),
                     512, 1, 11, 12, 20);
-    ConfigurePromptWindow_02038514(menu, gNoCallback, gNoCallback);
-    ResetTextEditorState(&menu->nameEditor);
+    ShowPromptSingleA(menu, gNoCallback, gNoCallback);
+    ResetKeyboardResult(&menu->nameEditor);
   }
 }

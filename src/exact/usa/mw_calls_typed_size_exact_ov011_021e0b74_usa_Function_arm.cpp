@@ -1,23 +1,24 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define HandleRecordListTouchMotion ov011_021e0b74_usa_Function
+#define UpdateStaffTarget ov011_021e0b74_usa_Function
 #define SetAnimationIfChanged target_0200aa6c
 #define LinearInterpolate target_0200c4b8
 #define gTouchInput target_020c97d8
 #define PlaySoundEffect target_02005ba4
 #define GetTouchPosition target_020059b4
 #define SetSpriteAnimationIndex target_0200aa2c
-#define SetTargetMotionMode target_021e1a54
-#define UpdateSceneMotionPattern target_021e1c88
-#define ProcessSceneDataTable target_021e1fd0
-#define PositionSceneMotionSprites target_021e13f0
+#define StartLoneTargetMotion target_021e1a54
+#define MoveLoneTarget target_021e1c88
+#define GlideLoneTargetToCenter target_021e1fd0
+#define PositionStaffTargetSprites target_021e13f0
 #define GetInputStateByte810 target_020059d8
 #define SetControlVisibility target_0200ea20
-#define SetRecordSpriteAnimation target_021e16f4
-#define SetSceneCenteringVelocity target_021e1f7c
+#define ShowStaffScore target_021e16f4
+#define AimLoneTargetAtCenter target_021e1f7c
 #define SpawnTargetBurstParticles target_021e20c4
-#define QueueSceneMotionEvent target_021e18b0
-#define SpawnSceneMotionEffect target_021e17ac
+#define StartStaffExplosion target_021e18b0
+#define SpawnStaffSpark target_021e17ac
 /* NAMES END */
+#include "wwdiy/staff_roll.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 
@@ -26,153 +27,154 @@ extern u8 gTouchInput[];
 void SetAnimationIfChanged(u8 *, int);
 void SetSpriteAnimationIndex(u8 *, int);
 int LinearInterpolate(int, int, int, int, int);
-void SetTargetMotionMode(u8 *, int);
-void UpdateSceneMotionPattern(u8 *, int);
-void ProcessSceneDataTable(u8 *, int);
-void PositionSceneMotionSprites(u8 *, int, int, int);
+void StartLoneTargetMotion(StaffRoll *, int);
+void MoveLoneTarget(StaffRoll *, int);
+void GlideLoneTargetToCenter(StaffRoll *, int);
+void PositionStaffTargetSprites(StaffRoll *, int, int, int);
+/* Nonzero on the frame the screen is touched, probably. */
 int GetInputStateByte810(void *);
+/* The touch position: x, y. */
 u16 *GetTouchPosition(void *);
 void PlaySoundEffect(u8 *, int);
-void SetControlVisibility(u8 *);
-void SetRecordSpriteAnimation(u8 *);
-void SetSceneCenteringVelocity(u8 *, int);
-void SpawnTargetBurstParticles(u8 *, short, short, int);
-void QueueSceneMotionEvent(u8 *, int, int);
-void SpawnSceneMotionEffect(u8 *, int, int, int);
+/* Declared with one parameter: the retail call passes only the sprite and
+ * leaves r1 as it is. */
+void SetControlVisibility(MenuSprite *);
+void ShowStaffScore(StaffRoll *);
+void AimLoneTargetAtCenter(StaffRoll *, int);
+void SpawnTargetBurstParticles(StaffRoll *, short, short, int);
+void StartStaffExplosion(StaffRoll *, int, int);
+void SpawnStaffSpark(StaffRoll *, int, int, int);
 }
 
-struct Entry {
-    int state, t, x, y, f10, f14, f18, f1c, f20, f24, f28, f2c, f30, f34,
-        f38, f3c, f40, kind, f48, f4c, f50;
+/* MenuSprite.attributes as bit fields: the OAM palette is bits 12-15. */
+struct SpriteAttributes {
+    u16 rest : 12;
+    u16 palette : 4;
 };
+#define PALETTE_OF(sprite) (((SpriteAttributes *)&(sprite)->attributes)->palette)
+/* targetSprites[n].image (see STAFF_SPRITES) */
+#define IMAGE(n) STAFF_SPRITES(scene->targetSprites)[n].image
 
-struct Obj {
-    u8 pad0[0x14];
-    short x, y;
-    u8 pad18[0x38 - 0x18];
-    short ox, oy;
-    u8 pad3c[0xc8 - 0x3c];
-    u8 anim[0x164 - 0xc8];
-    u16 flagsLo : 12;
-    u16 alpha : 4;
-    u8 pad166[0x170 - 0x166];
-};
-struct Scene {
-    u8 pad0[0x287c];
-    Obj objs[18];
-    u8 pad425c[0x14958 - 0x425c];
-    int f14958;
-    u8 pad1495c[0x1496c - 0x1495c];
-    Entry ent[6];
-    int mode;
-    u8 pad14b68[0x14b84 - 0x14b68];
-    int count;
-    int total;
-    u8 pad14b8c[0x15090 - 0x14b8c];
-    int f15090, f15094, f15098, f1509c, f150a0;
-    u8 pad150a4[0x150c0 - 0x150a4];
-    u8 snd[4];
-};
-#define OBJ(n) ((u8 *)&S->objs[n])
-
-extern "C" void HandleRecordListTouchMotion(Scene *S, int i) {
-    u8 *s = (u8 *)S;
-    Entry *e = &S->ent[i];
-    e->f10++;
-    if (e->f50) {
-        if (e->kind == 6 && e->t < e->f3c - 0x3c) {
-            if (e->f10 % 100 < 30)
-                SetAnimationIfChanged(OBJ(i) + 0xc8, 0x2e);
+/* Runs target i for a frame, then handles a touch on its creature.
+ *
+ * Each frame: counts `frames`; while not freed, a guarded creature
+ * blinks (STAFF_GUARDED_PERIOD, 30 frames closed) and a staying one turns
+ * `angle`; a freed one that is leaving fades its name's palette after
+ * STAFF_NAME_FADE_DELAY frames. Then by state: wait `delay`; come in from
+ * start to rest in enterFrames (the lone target then starts moving);
+ * stay (the creature shows its leaving animation for the last
+ * STAFF_LEAVE_WARNING frames; the lone target moves, or glides to the
+ * centre once freed); leave to the end position in leaveFrames, or, when
+ * freed, show the plate's leaving animation.
+ *
+ * A touch counts on the frame it starts, up to STAFF_TOUCH_TIME into the
+ * section, while the target stays, inside the creature's box (by kind,
+ * around its drawn position; a guarded one also needs the touch below it
+ * and its open phase, else STAFF_SOUND_GUARDED_MISS). Each hit takes one
+ * of hitsLeft; the last frees the name: hides the creature, shows the
+ * plate's freed animation and palette, counts the score (and streak),
+ * changes the board's colour every STAFF_POINTS_PER_COLOR points and
+ * allows one more reveal step, bursts the creature into particles and
+ * sparks (an explosion for BIG and GUARDED). Other hits on BIG and
+ * GUARDED play their hit sounds. */
+extern "C" void UpdateStaffTarget(StaffRoll *scene, int i) {
+    StaffTarget *target = &scene->targets[i];
+    target->frames++;
+    if (target->hitsLeft) {
+        if (target->kind == STAFF_KIND_GUARDED && target->timer < target->stayFrames - STAFF_LEAVE_WARNING) {
+            if (target->frames % STAFF_GUARDED_PERIOD < 30)
+                SetAnimationIfChanged(IMAGE(i), STAFF_ANIM_CREATURE + STAFF_KIND_GUARDED);
             else
-                SetAnimationIfChanged(OBJ(i) + 0xc8, 0x2f);
+                SetAnimationIfChanged(IMAGE(i), STAFF_ANIM_GUARDED_OPEN);
         }
-        if (e->state == 2 && e->t < e->f3c - 0x3c) {
-            e->f14 += 0x400;
-            if (e->f14 > 0xffff)
-                e->f14 -= 0xffff;
+        if (target->state == STAFF_TARGET_STAY && target->timer < target->stayFrames - STAFF_LEAVE_WARNING) {
+            target->angle += 0x400;
+            if (target->angle > 0xffff)
+                target->angle -= 0xffff;
         }
-    } else if (e->state == 3) {
-        int v = ++e->f18;
-        if (v > 16) {
-            u16 a = (u16)((v - 16) / 2 + 8);
-            if (a > 15)
-                a = 15;
-            Obj *o = &S->objs[i + 12];
-            o->alpha = a;
+    } else if (target->state == STAFF_TARGET_LEAVE) {
+        int fade = ++target->fadeFrames;
+        if (fade > STAFF_NAME_FADE_DELAY) {
+            u16 palette = (u16)((fade - STAFF_NAME_FADE_DELAY) / 2 + STAFF_NAME_PALETTE_FADE);
+            if (palette > STAFF_NAME_PALETTE_LAST)
+                palette = STAFF_NAME_PALETTE_LAST;
+            MenuSprite *name = &scene->targetSprites[STAFF_NAME(i)];
+            PALETTE_OF(name) = palette;
         }
     }
 
-    switch (e->state) {
-    case 0:
-        if (++e->t >= e->f40) {
-            e->state = 1;
-            e->t = 0;
+    switch (target->state) {
+    case STAFF_TARGET_WAIT:
+        if (++target->timer >= target->delay) {
+            target->state = STAFF_TARGET_ENTER;
+            target->timer = 0;
         }
         break;
-    case 1: {
-        int v = ++e->t;
-        if (v <= e->f34) {
-            e->x = LinearInterpolate(v, 0, e->f34, e->f1c, e->f24);
-            e->y = LinearInterpolate(e->t, 0, e->f34, e->f20, e->f28);
+    case STAFF_TARGET_ENTER: {
+        int timer = ++target->timer;
+        if (timer <= target->enterFrames) {
+            target->x = LinearInterpolate(timer, 0, target->enterFrames, target->startX, target->restX);
+            target->y = LinearInterpolate(target->timer, 0, target->enterFrames, target->startY, target->restY);
         } else {
-            e->x = e->f24;
-            e->y = e->f28;
-            e->state = 2;
-            e->t = 0;
-            if (S->mode == 1)
-                SetTargetMotionMode(s, i);
+            target->x = target->restX;
+            target->y = target->restY;
+            target->state = STAFF_TARGET_STAY;
+            target->timer = 0;
+            if (scene->targetCount == 1)
+                StartLoneTargetMotion(scene, i);
         }
         break;
     }
-    case 2:
-        if (e->f50) {
-            int v = ++e->t;
-            if (v >= e->f3c - 0x3c)
-                SetAnimationIfChanged(OBJ(i) + 0xc8, (short)(e->kind + 0x30));
-            if (e->t >= e->f3c) {
-                e->state = 3;
-                e->t = 0;
+    case STAFF_TARGET_STAY:
+        if (target->hitsLeft) {
+            int timer = ++target->timer;
+            if (timer >= target->stayFrames - STAFF_LEAVE_WARNING)
+                SetAnimationIfChanged(IMAGE(i), (short)(target->kind + STAFF_ANIM_CREATURE_LEAVING));
+            if (target->timer >= target->stayFrames) {
+                target->state = STAFF_TARGET_LEAVE;
+                target->timer = 0;
             }
-            if (S->mode == 1)
-                UpdateSceneMotionPattern(s, i);
+            if (scene->targetCount == 1)
+                MoveLoneTarget(scene, i);
         } else {
-            if (S->mode == 1)
-                ProcessSceneDataTable(s, i);
+            if (scene->targetCount == 1)
+                GlideLoneTargetToCenter(scene, i);
         }
         break;
-    case 3:
-        if (e->f50) {
-            int v = ++e->t;
-            if (v > e->f38)
-                e->t = e->f38;
-            if (e->t <= e->f38) {
-                e->x = LinearInterpolate(e->t, 0, e->f38, e->f24, e->f2c);
-                e->y = LinearInterpolate(e->t, 0, e->f38, e->f28, e->f30);
+    case STAFF_TARGET_LEAVE:
+        if (target->hitsLeft) {
+            int timer = ++target->timer;
+            if (timer > target->leaveFrames)
+                target->timer = target->leaveFrames;
+            if (target->timer <= target->leaveFrames) {
+                target->x = LinearInterpolate(target->timer, 0, target->leaveFrames, target->restX, target->endX);
+                target->y = LinearInterpolate(target->timer, 0, target->leaveFrames, target->restY, target->endY);
             }
         } else {
-            SetAnimationIfChanged(OBJ(i + 6) + 0xc8, (short)(e->kind % 5 + 0x3d));
+            SetAnimationIfChanged(IMAGE(STAFF_PLATE(i)), (short)(target->kind % 5 + STAFF_ANIM_PLATE_LEAVING));
         }
         break;
     }
 
-    PositionSceneMotionSprites(s, i, e->x, (short)e->y);
+    PositionStaffTargetSprites(scene, i, target->x, (short)target->y);
     if (!GetInputStateByte810(gTouchInput))
         return;
-    if (S->f14958 > 0xd2000)
+    if (scene->sequence.time > STAFF_TOUCH_TIME)
         return;
-    if (e->state != 2)
+    if (target->state != STAFF_TARGET_STAY)
         return;
-    int hx, hy, tx;
-    u8 *o;
-    tx = *GetTouchPosition(gTouchInput);
-    int ty = GetTouchPosition(gTouchInput)[1];
-    o = OBJ(i);
-    short py = S->objs[i].y, px = S->objs[i].x;
-    hx = (short)(px + ((Obj *)o)->ox);
-    hy = (short)(py + ((Obj *)o)->oy);
-    int dx = tx - hx;
-    int dy = ty - hy;
-    switch (S->ent[i].kind) {
+    int creatureX, creatureY, touchX;
+    MenuSprite *creature;
+    touchX = *GetTouchPosition(gTouchInput);
+    int touchY = GetTouchPosition(gTouchInput)[1];
+    creature = &scene->targetSprites[STAFF_CREATURE(i)];
+    short spriteY = scene->targetSprites[i].y, spriteX = scene->targetSprites[i].x;
+    creatureX = (short)(spriteX + creature->motionX);
+    creatureY = (short)(spriteY + creature->motionY);
+    int dx = touchX - creatureX;
+    int dy = touchY - creatureY;
+    /* The touch boxes, by kind: half width and half height. */
+    switch (scene->targets[i].kind) {
     case 0:
         if (dx > 10 || dx < -10 || dy > 10 || dy < -10)
             return;
@@ -193,17 +195,21 @@ extern "C" void HandleRecordListTouchMotion(Scene *S, int i) {
         if (dx > 12 || dx < -12 || dy > 12 || dy < -14)
             return;
         break;
-    case 5:
+    case STAFF_KIND_BIG:
         if (dx > 28 || dx < -28 || dy > 24 || dy < -16)
             return;
         break;
-    case 6: {
+    case STAFF_KIND_GUARDED: {
+        /* A hit needs the open phase and the touch within 16 pixels across
+         * and up to 24 above the creature's base; a touch elsewhere in the
+         * larger box is a miss. */
         int miss = 0;
-        if (S->ent[i].t < S->ent[i].f3c - 0x3c && S->ent[i].state == 2) {
-            int r = S->ent[i].f10 % 100;
-            if (r < 45)
+        if (scene->targets[i].timer < scene->targets[i].stayFrames - STAFF_LEAVE_WARNING &&
+            scene->targets[i].state == STAFF_TARGET_STAY) {
+            int phase = scene->targets[i].frames % STAFF_GUARDED_PERIOD;
+            if (phase < 45)
                 miss = 1;
-            if (r > 85)
+            if (phase > 85)
                 miss = 1;
         }
         if (dx > 16)
@@ -217,49 +223,49 @@ extern "C" void HandleRecordListTouchMotion(Scene *S, int i) {
         if (dx > 56 || dx < -56 || dy > 24 || dy < -32)
             return;
         if (miss) {
-            PlaySoundEffect(S->snd, 0x142);
+            PlaySoundEffect(scene->sounds[STAFF_SOUND_EFFECTS], STAFF_SOUND_GUARDED_MISS);
             return;
         }
         break;
     }
     }
 
-    if (S->ent[i].f50 == 0)
+    if (scene->targets[i].hitsLeft == 0)
         return;
-    if (--S->ent[i].f50 <= 0) {
-        S->ent[i].f50 = 0;
-        SetControlVisibility(o);
-        SetSpriteAnimationIndex(OBJ(i + 6) + 0xc8, (short)(S->ent[i].kind % 5 + 0x38));
-        Obj *q = &S->objs[i + 12];
-        q->alpha = 7;
-        int old = S->count;
-        S->count = old + 1;
-        S->total++;
-        if (S->count > 999)
-            S->count = 999;
-        SetRecordSpriteAnimation(s);
-        if (S->count / 10 != old / 10) {
-            S->f15094 = S->f15090 + 1;
-            S->f15098 = 0;
-            if (S->f15094 >= 3)
-                S->f15094 = 0;
-            int v = S->f150a0 + 1;
-            S->f1509c = v;
-            if (v >= 13)
-                S->f1509c = 13;
+    if (--scene->targets[i].hitsLeft <= 0) {
+        scene->targets[i].hitsLeft = 0;
+        SetControlVisibility(creature);
+        SetSpriteAnimationIndex(IMAGE(STAFF_PLATE(i)), (short)(scene->targets[i].kind % 5 + STAFF_ANIM_PLATE_FREED));
+        MenuSprite *name = &scene->targetSprites[STAFF_NAME(i)];
+        PALETTE_OF(name) = STAFF_NAME_PALETTE_FREED;
+        int oldScore = scene->score;
+        scene->score = oldScore + 1;
+        scene->streak++;
+        if (scene->score > STAFF_SCORE_MAX)
+            scene->score = STAFF_SCORE_MAX;
+        ShowStaffScore(scene);
+        if (scene->score / STAFF_POINTS_PER_COLOR != oldScore / STAFF_POINTS_PER_COLOR) {
+            scene->nextColor = scene->color + 1;
+            scene->colorFade = 0;
+            if (scene->nextColor >= STAFF_COLORS)
+                scene->nextColor = 0;
+            int limit = scene->revealIndex + 1;
+            scene->revealLimit = limit;
+            if (limit >= STAFF_REVEALS)
+                scene->revealLimit = STAFF_REVEALS;
         }
-        if (S->mode == 1)
-            SetSceneCenteringVelocity(s, i);
-        SpawnTargetBurstParticles(s, hx, hy, S->ent[i].kind);
-        if ((unsigned)(S->ent[i].kind - 5) <= 1)
-            QueueSceneMotionEvent(s, S->objs[i].x,
-                            S->objs[i].y);
+        if (scene->targetCount == 1)
+            AimLoneTargetAtCenter(scene, i);
+        SpawnTargetBurstParticles(scene, creatureX, creatureY, scene->targets[i].kind);
+        if ((unsigned)(scene->targets[i].kind - STAFF_KIND_BIG) <= STAFF_KIND_GUARDED - STAFF_KIND_BIG)
+            StartStaffExplosion(scene, scene->targetSprites[i].x,
+                            scene->targetSprites[i].y);
         else
-            SpawnSceneMotionEffect(s, S->objs[i].x,
-                            S->objs[i].y, 0);
-    } else if (S->ent[i].kind == 5) {
-        PlaySoundEffect(S->snd, 0x13f);
-    } else if (S->ent[i].kind == 6) {
-        PlaySoundEffect(S->snd, 0x141);
+            SpawnStaffSpark(scene, scene->targetSprites[i].x,
+                            scene->targetSprites[i].y, 0);
+    } else if (scene->targets[i].kind == STAFF_KIND_BIG) {
+        PlaySoundEffect(scene->sounds[STAFF_SOUND_EFFECTS], STAFF_SOUND_BIG_HIT);
+    } else if (scene->targets[i].kind == STAFF_KIND_GUARDED) {
+        PlaySoundEffect(scene->sounds[STAFF_SOUND_EFFECTS], STAFF_SOUND_GUARDED_HIT);
     }
 }

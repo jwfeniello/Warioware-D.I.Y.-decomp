@@ -1,309 +1,259 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ConstructMenuListScene_021dee3c ov004_021dee3c_usa_m2c_consensus_sweep_sp2p4_byte
-#define DestructMenuListScene ov004_021df458_usa_m2c_consensus_sweep_sp2p4_byte
-#define DeletingDestructMenuListScene ov004_021df8c4_usa_m2c_consensus_sweep_sp2p4_byte
-#define DestroyArray target_020b6020
-#define DestructWidget_02012898 target_02012898
-#define DestructImageBufferC target_02008c44
+#define ConstructCompanyScene ov004_021dee3c_usa_m2c_consensus_sweep_sp2p4_byte
+#define DestructCompanyScene ov004_021df458_usa_m2c_consensus_sweep_sp2p4_byte
+#define DeletingDestructCompanyScene ov004_021df8c4_usa_m2c_consensus_sweep_sp2p4_byte
 #define DestructWidgetList_02012908 target_02012908
-#define ConstructArrayElements target_020b5f70
 #define ConstructMenuControlBaseB target_0200feb4
-#define ConstructWidgetList_02011758 target_02011758
-#define ConstructSceneControlBase target_02008c18
 #define DestroySoundHandle target_02005b70
 #define DestroyMemberAt20 target_0200cd04
-#define DestructPaletteResource target_0200794c
 #define ConstructWidget_0200dcd0 target_0200dcd0
 #define gSaveManager target_021a2d24
-#define GetSceneRecordProgress target_0202a4b4
-#define DestructImageBuffer target_01ff81fc
-#define DestructWidget_021df430 target_021df430
+#define GetLessonProgress target_0202a4b4
+#define DestructTilemap target_02008c44
+#define DestructPaletteResource target_0200794c
 #define ConstructPaletteResource target_02007930
+#define ConstructTilemap target_02008c18
+#define ConstructArrayElements target_020b5f70
+#define DestroyArray target_020b6020
+#define DestructWidget_02012898 target_02012898
+#define DestructImageBuffer target_01ff81fc
+#define DestructCompanyLabels target_021de560
+#define DestructWidget_021df430 target_021df430
+#define ConstructImageBuffer target_01ff81c4
+#define ReleaseCompanySceneResources target_021e3f28
 #define DestructWidgetList_02011b80 target_02011b80
 #define DestructMenuWidget target_0203aa6c
 #define DestroySceneObject target_02045da8
-#define DestructWidget_0203a420 target_0203a420
-#define DestructSceneBase target_0203553c
-#define ConstructSceneArrays target_021de560
-#define ConstructImageBuffer target_01ff81c4
-#define ReleaseMenuSceneResources target_021e3f28
 #define ConstructWithVtable_021df3fc target_021df3fc
+#define DestructWidget_0203a420 target_0203a420
+#define ConstructWidgetList_02011758 target_02011758
 #define ConstructListControl target_02011f90
 #define ConstructSceneBase target_02035084
+#define DestructSceneBase target_0203553c
 #define ConstructPromptSprite target_02039e10
-#define ConstructSceneMenuControls target_0203a888
-#define ConstructSceneTextWidget target_02045d24
-#define ConstructMenuWidgetArrays target_021de4e0
-#define SpriteWidgetConstructor target_021dec84
+#define ConstructKeyboard target_0203a888
+#define ConstructMask target_02045d24
+#define ConstructCompanyLabels target_021de4e0
+#define ConstructSwingSprite target_021dec84
 #define ConstructResourceHandle target_0200138c
 #define OperatorDelete_02002878 target_02002878
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/company.h"
 
-M2C_UNK ** DestructPaletteResource(M2C_UNK **);
-M2C_UNK ** ConstructWidget_0200dcd0(M2C_UNK **);
-M2C_UNK ** DestructWidgetList_02011b80(M2C_UNK **);
-M2C_UNK ** DestructWidgetList_02012908(M2C_UNK **);
-M2C_UNK ** DestructMenuWidget(M2C_UNK **);
-M2C_UNK ** DestroySceneObject(M2C_UNK **);
-M2C_UNK ** ConstructWithVtable_021df3fc(M2C_UNK **);
-extern M2C_UNK target_021eba04;
-extern M2C_UNK target_021ed46c;
-extern M2C_UNK target_021ed4cc;
-extern M2C_UNK target_021ed53c;
-extern s32 gSaveManager;
-s32 DestroySoundHandle(void *);
-s32 DestroyMemberAt20(void *);
-s32 DestructWidget_02012898(void *);
-s32 DestructWidget_0203a420(void *);
-u8 GetSceneRecordProgress(M2C_UNK *, s32, s32);
-void * DestructImageBuffer(void *);
-void * DestructImageBufferC(void *);
-void * ConstructMenuControlBaseB(void *);
-void * ConstructWidgetList_02011758(void *);
-void * ConstructListControl(void *);
-void * ConstructSceneBase(void *, void *);
-void * DestructSceneBase(void *, void *);
-void * ConstructPromptSprite(void *);
-void * ConstructSceneMenuControls(void *);
-void * ConstructSceneTextWidget(void *);
-void * ConstructMenuWidgetArrays(void *);
-void * ConstructSceneArrays(void *);
-void * SpriteWidgetConstructor(void *);
-void * DestructWidget_021df430(void *);
+void *DestructPaletteResource(void *);
+void *ConstructWidget_0200dcd0(void *);
+void *DestructWidgetList_02011b80(void *);
+void *DestructWidgetList_02012908(void *);
+void *DestructMenuWidget(void *);
+void *DestroySceneObject(void *);
+void *ConstructWithVtable_021df3fc(void *);
+extern int target_021eba04;        /* passed to the base's constructor and destructor (probably a VTT) */
+extern int target_021ed46c;        /* vtable of CompanyScene */
+extern int target_021ed4cc;        /* vtable of its control (SceneBase.control) */
+extern int target_021ed53c;        /* vtable of the second base at resourceVtable */
+extern int gSaveManager;
+int DestroySoundHandle(void *);
+int DestroyMemberAt20(void *);
+int DestructWidget_02012898(void *);
+int DestructWidget_0203a420(void *);
+unsigned char GetLessonProgress(void *save, int kind, int lesson);
+void *DestructImageBuffer(void *);
+void *DestructTilemap(void *);
+void *ConstructMenuControlBaseB(void *);
+void *ConstructWidgetList_02011758(void *);
+void *ConstructListControl(void *);
+void *ConstructSceneBase(void *, void *);
+void *DestructSceneBase(void *, void *);
+void *ConstructPromptSprite(void *);
+void *ConstructKeyboard(void *);
+void *ConstructMask(void *);
+void *ConstructCompanyLabels(void *);
+void *DestructCompanyLabels(void *);
+void *ConstructSwingSprite(void *);
+void *DestructWidget_021df430(void *);
 void ConstructImageBuffer(void *);
 void ConstructResourceHandle(void *);
 void OperatorDelete_02002878(void *);
 void ConstructPaletteResource(void *);
-void ConstructSceneControlBase(void *);
-void ConstructArrayElements(void *, s32, s32, void *, void *);
-void DestroyArray(void *, s32, s32, void *);
-void ReleaseMenuSceneResources(void *);
+void ConstructTilemap(void *);
+void ConstructArrayElements(void *, int, int, void *, void *);
+void DestroyArray(void *, int, int, void *);
+void ReleaseCompanySceneResources(void *);
 
-void * ConstructMenuListScene_021dee3c(void *arg0) {
-    ConstructResourceHandle(((void *)arg0) + 0x23EA4);
-    ConstructSceneBase(arg0, &target_021eba04);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021ed46c;
-    M2C_FIELD(arg0, M2C_UNK **, 0x23EA4) = &target_021ed53c;
-    M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021ed4cc;
-    ConstructArrayElements(((void *)arg0) + 0x2C50, 5, 0x14, ConstructSceneControlBase, DestructImageBufferC);
-    ConstructArrayElements(((void *)arg0) + 0x2CB4, 4, 0x14, ConstructSceneControlBase, DestructImageBufferC);
-    ConstructArrayElements(((void *)arg0) + 0x2D04, 2, 0x14, ConstructSceneControlBase, DestructImageBufferC);
-    ConstructArrayElements(((void *)arg0) + 0x2D2C, 5, 0x14, ConstructSceneControlBase, DestructImageBufferC);
-    ConstructArrayElements(((void *)arg0) + 0x2D90, 4, 0x14, ConstructSceneControlBase, DestructImageBufferC);
-    ConstructArrayElements(((void *)arg0) + 0x2DE0, 2, 0x14, ConstructSceneControlBase, DestructImageBufferC);
-    ConstructArrayElements(((void *)arg0) + 0x2E08, 4, 0x14, ConstructSceneControlBase, DestructImageBufferC);
-    ConstructArrayElements(((void *)arg0) + 0x2E58, 0xB, 0x14, ConstructSceneControlBase, DestructImageBufferC);
-    ConstructArrayElements(((void *)arg0) + 0x2F34, 2, 0x14, ConstructSceneControlBase, DestructImageBufferC);
-    ConstructArrayElements(((void *)arg0) + 0x2F5C, 0xE, 0x14, ConstructSceneControlBase, DestructImageBufferC);
-    ConstructArrayElements(((void *)arg0) + 0x3074, 4, 0x14, ConstructSceneControlBase, DestructImageBufferC);
-    ConstructSceneControlBase(((void *)arg0) + 0x30C4);
-    ConstructSceneControlBase(((void *)arg0) + 0x30D8);
-    ConstructImageBuffer(((void *)arg0) + 0x30EC);
-    ConstructImageBuffer(((void *)arg0) + 0x3114);
-    ConstructPaletteResource(((void *)arg0) + 0x313C);
-    ConstructPaletteResource(((void *)arg0) + 0x3148);
-    ConstructPaletteResource(((void *)arg0) + 0x3154);
-    ConstructMenuWidgetArrays(((void *)arg0) + 0x3160);
-    ConstructPromptSprite(((void *)arg0) + 0x3A28);
-    ConstructSceneTextWidget(((void *)arg0) + 0x3BB8);
-    ConstructSceneMenuControls(((void *)arg0) + 0x3FA8);
-    ConstructMenuControlBaseB(((void *)arg0) + 0xF608);
-    ConstructWithVtable_021df3fc(((void *)arg0) + 0xF6E0);
-    ConstructMenuControlBaseB(((void *)arg0) + 0xF7B8);
-    ConstructMenuControlBaseB(((void *)arg0) + 0xF890);
-    ConstructMenuControlBaseB(((void *)arg0) + 0xF968);
-    ConstructMenuControlBaseB(((void *)arg0) + 0xFA40);
-    ConstructMenuControlBaseB(((void *)arg0) + 0xFB18);
-    ConstructMenuControlBaseB(((void *)arg0) + 0xFBF0);
-    ConstructMenuControlBaseB(((void *)arg0) + 0xFCC8);
-    ConstructMenuControlBaseB(((void *)arg0) + 0xFDA0);
-    ConstructMenuControlBaseB(((void *)arg0) + 0xFE78);
-    ConstructMenuControlBaseB(((void *)arg0) + 0xFF50);
-    ConstructMenuControlBaseB(((void *)arg0) + 0x10028);
-    ConstructMenuControlBaseB(((void *)arg0) + 0x10100);
-    ConstructArrayElements(((void *)arg0) + 0x101D8, 0xA, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructArrayElements(((void *)arg0) + 0x11038, 2, 0x17C, SpriteWidgetConstructor, DestructWidget_021df430);
-    ConstructArrayElements(((void *)arg0) + 0x11330, 7, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructArrayElements(((void *)arg0) + 0x11D40, 0x22, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructArrayElements(((void *)arg0) + 0x14E20, 4, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructArrayElements(((void *)arg0) + 0x153E0, 0x13, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructArrayElements(((void *)arg0) + 0x16F30, 0x10, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructArrayElements(((void *)arg0) + 0x18630, 0xF, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructArrayElements(((void *)arg0) + 0x19BC0, 7, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructArrayElements(((void *)arg0) + 0x1A5D0, 0xA, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructArrayElements(((void *)arg0) + 0x1B430, 0x4A, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructArrayElements(((void *)arg0) + 0x21E90, 8, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructArrayElements(((void *)arg0) + 0x22A10, 4, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructArrayElements(((void *)arg0) + 0x22FD0, 7, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructListControl(((void *)arg0) + 0x239E0);
-    ConstructWidget_0200dcd0(((void *)arg0) + 0x23ABC);
-    ConstructWidget_0200dcd0(((void *)arg0) + 0x23B84);
-    ConstructWidget_0200dcd0(((void *)arg0) + 0x23C4C);
-    ConstructWidget_0200dcd0(((void *)arg0) + 0x23D14);
-    ConstructWidget_0200dcd0(((void *)arg0) + 0x23DDC);
-    M2C_FIELD(arg0, s32 *, 0x2C40) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C44) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C48) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C4C) = 0;
-    M2C_FIELD(arg0, u8 *, 0x2B38) = GetSceneRecordProgress(&gSaveManager, 0, 0);
-    M2C_FIELD(arg0, u8 *, 0x2B39) = GetSceneRecordProgress(&gSaveManager, 0, 1);
-    M2C_FIELD(arg0, u8 *, 0x2B3A) = GetSceneRecordProgress(&gSaveManager, 0, 2);
-    M2C_FIELD(arg0, u8 *, 0x2B3C) = GetSceneRecordProgress(&gSaveManager, 1, 0);
-    M2C_FIELD(arg0, u8 *, 0x2B3D) = GetSceneRecordProgress(&gSaveManager, 2, 0);
-    M2C_FIELD(arg0, s8 *, 0x2B3B) = (s8) (M2C_FIELD(arg0, u8 *, 0x2B3A) + (M2C_FIELD(arg0, u8 *, 0x2B38) + M2C_FIELD(arg0, u8 *, 0x2B39)));
-    M2C_FIELD(arg0, s8 *, 0x2B4A) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2B50) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C38) = 0;
-    return arg0;
+#define SPRITE_SIZE sizeof(CompanySprite)
+#define TILEMAP_SIZE sizeof(CompanyTilemap)
+#define CONSTRUCT_TILEMAPS(array) \
+    ConstructArrayElements((array), sizeof(array) / TILEMAP_SIZE, TILEMAP_SIZE, ConstructTilemap, DestructTilemap)
+#define CONSTRUCT_SPRITES(array) \
+    ConstructArrayElements((array), sizeof(array) / SPRITE_SIZE, SPRITE_SIZE, ConstructWidgetList_02011758, DestructWidget_02012898)
+#define DESTROY_TILEMAPS(array) DestroyArray((array), sizeof(array) / TILEMAP_SIZE, TILEMAP_SIZE, DestructTilemap)
+#define DESTROY_SPRITES(array) DestroyArray((array), sizeof(array) / SPRITE_SIZE, SPRITE_SIZE, DestructWidget_02012898)
+
+/* Constructs the company scene: the second base (resourceVtable) first,
+ * the scene base, the vtables, then every member in order. Reads the
+ * lesson progress from the save: the three game lessons, their sum, and
+ * the record and comic lessons (the kinds are SaveKind values). */
+void *ConstructCompanyScene(CompanyScene *scene) {
+    ConstructResourceHandle(&scene->resourceVtable);
+    ConstructSceneBase(scene, &target_021eba04);
+    scene->base.vtable = &target_021ed46c;
+    scene->resourceVtable = &target_021ed53c;
+    scene->base.control.vtable = &target_021ed4cc;
+    CONSTRUCT_TILEMAPS(scene->lobbyTilemaps);
+    CONSTRUCT_TILEMAPS(scene->jobTilemaps);
+    CONSTRUCT_TILEMAPS(scene->classTilemaps);
+    CONSTRUCT_TILEMAPS(scene->lessonTilemaps);
+    CONSTRUCT_TILEMAPS(scene->stepTilemaps);
+    CONSTRUCT_TILEMAPS(scene->dojoTilemaps);
+    CONSTRUCT_TILEMAPS(scene->problemTilemaps);
+    CONSTRUCT_TILEMAPS(scene->tilemaps2E58);
+    CONSTRUCT_TILEMAPS(scene->hintTilemaps);
+    CONSTRUCT_TILEMAPS(scene->resultTilemaps);
+    CONSTRUCT_TILEMAPS(scene->tilemaps3074);
+    ConstructTilemap(&scene->windowTilemap1);
+    ConstructTilemap(&scene->windowTilemap2);
+    ConstructImageBuffer(&scene->jobThumbnails);
+    ConstructImageBuffer(&scene->jobThumbnail);
+    ConstructPaletteResource(scene->palettes[0]);
+    ConstructPaletteResource(scene->palettes[1]);
+    ConstructPaletteResource(scene->palettes[2]);
+    ConstructCompanyLabels(&scene->labels);
+    ConstructPromptSprite(scene->promptSprite);
+    ConstructMask(&scene->speechWindow);
+    ConstructKeyboard(&scene->keyboard);
+    ConstructMenuControlBaseB(&scene->lists[COMPANY_GROUP_LOBBY]);
+    ConstructWithVtable_021df3fc(&scene->lists[COMPANY_GROUP_ZOOM]);
+    ConstructMenuControlBaseB(&scene->lists[COMPANY_GROUP_JOBS]);
+    ConstructMenuControlBaseB(&scene->lists[COMPANY_GROUP_JOB_LIST]);
+    ConstructMenuControlBaseB(&scene->lists[COMPANY_GROUP_JOB_DETAIL]);
+    ConstructMenuControlBaseB(&scene->lists[COMPANY_GROUP_CLASS]);
+    ConstructMenuControlBaseB(&scene->lists[COMPANY_GROUP_LESSONS]);
+    ConstructMenuControlBaseB(&scene->lists[COMPANY_GROUP_LIST]);
+    ConstructMenuControlBaseB(&scene->lists[COMPANY_GROUP_8]);
+    ConstructMenuControlBaseB(&scene->lists[COMPANY_GROUP_STEPS]);
+    ConstructMenuControlBaseB(&scene->lists[COMPANY_GROUP_DOJO]);
+    ConstructMenuControlBaseB(&scene->lists[COMPANY_GROUP_PROBLEM]);
+    ConstructMenuControlBaseB(&scene->lists[COMPANY_GROUP_12]);
+    ConstructMenuControlBaseB(&scene->lists[COMPANY_GROUP_HINT]);
+    CONSTRUCT_SPRITES(scene->lobbySprites);
+    ConstructArrayElements(scene->zoomSprites, 2, sizeof(CompanySwingSprite), ConstructSwingSprite, DestructWidget_021df430);
+    CONSTRUCT_SPRITES(scene->jobSprites);
+    CONSTRUCT_SPRITES(scene->jobListSprites);
+    CONSTRUCT_SPRITES(scene->jobDetailSprites);
+    CONSTRUCT_SPRITES(scene->classSprites);
+    CONSTRUCT_SPRITES(scene->lessonSprites);
+    CONSTRUCT_SPRITES(scene->listSprites);
+    CONSTRUCT_SPRITES(scene->sprites19BC0);
+    CONSTRUCT_SPRITES(scene->stepSprites);
+    CONSTRUCT_SPRITES(scene->dojoSprites);
+    CONSTRUCT_SPRITES(scene->problemSprites);
+    CONSTRUCT_SPRITES(scene->sprites22A10);
+    CONSTRUCT_SPRITES(scene->hintSprites);
+    ConstructListControl(&scene->fade);
+    ConstructWidget_0200dcd0(&scene->widgets[0]);
+    ConstructWidget_0200dcd0(&scene->widgets[1]);
+    ConstructWidget_0200dcd0(&scene->widgets[2]);
+    ConstructWidget_0200dcd0(&scene->widgets[3]);
+    ConstructWidget_0200dcd0(&scene->widgets[4]);
+    scene->spriteFiles.files[0] = 0;
+    scene->spriteFiles.files[1] = 0;
+    scene->spriteFiles.palette = 0;
+    scene->spriteFiles.characters = 0;
+    scene->lessonProgress[0] = GetLessonProgress(&gSaveManager, COMPANY_LESSON_GAMES, 0);
+    scene->lessonProgress[1] = GetLessonProgress(&gSaveManager, COMPANY_LESSON_GAMES, 1);
+    scene->lessonProgress[2] = GetLessonProgress(&gSaveManager, COMPANY_LESSON_GAMES, 2);
+    scene->recordProgress = GetLessonProgress(&gSaveManager, COMPANY_LESSON_RECORDS, 0);
+    scene->comicProgress = GetLessonProgress(&gSaveManager, COMPANY_LESSON_COMICS, 0);
+    scene->stepsCleared = (signed char) (scene->lessonProgress[2] + (scene->lessonProgress[0] + scene->lessonProgress[1]));
+    scene->unknown2B4A = 0;
+    scene->notice = 0;
+    scene->startState = 0;
+    return scene;
 }
 
-void * DestructMenuListScene(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021ed46c;
-    M2C_FIELD(arg0, M2C_UNK **, 0x23EA4) = &target_021ed53c;
-    M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021ed4cc;
-    ReleaseMenuSceneResources(arg0);
-    DestroySoundHandle(((void *)arg0) + 0x23E9C);
-    DestroyMemberAt20(((void *)arg0) + 0x23E00);
-    DestroySoundHandle(((void *)arg0) + 0x23DD4);
-    DestroyMemberAt20(((void *)arg0) + 0x23D38);
-    DestroySoundHandle(((void *)arg0) + 0x23D0C);
-    DestroyMemberAt20(((void *)arg0) + 0x23C70);
-    DestroySoundHandle(((void *)arg0) + 0x23C44);
-    DestroyMemberAt20(((void *)arg0) + 0x23BA8);
-    DestroySoundHandle(((void *)arg0) + 0x23B7C);
-    DestroyMemberAt20(((void *)arg0) + 0x23AE0);
-    DestroySoundHandle(((void *)arg0) + 0x23AA0);
-    DestroyMemberAt20(((void *)arg0) + 0x23A04);
-    DestroyArray(((void *)arg0) + 0x22FD0, 7, 0x170, DestructWidget_02012898);
-    DestroyArray(((void *)arg0) + 0x22A10, 4, 0x170, DestructWidget_02012898);
-    DestroyArray(((void *)arg0) + 0x21E90, 8, 0x170, DestructWidget_02012898);
-    DestroyArray(((void *)arg0) + 0x1B430, 0x4A, 0x170, DestructWidget_02012898);
-    DestroyArray(((void *)arg0) + 0x1A5D0, 0xA, 0x170, DestructWidget_02012898);
-    DestroyArray(((void *)arg0) + 0x19BC0, 7, 0x170, DestructWidget_02012898);
-    DestroyArray(((void *)arg0) + 0x18630, 0xF, 0x170, DestructWidget_02012898);
-    DestroyArray(((void *)arg0) + 0x16F30, 0x10, 0x170, DestructWidget_02012898);
-    DestroyArray(((void *)arg0) + 0x153E0, 0x13, 0x170, DestructWidget_02012898);
-    DestroyArray(((void *)arg0) + 0x14E20, 4, 0x170, DestructWidget_02012898);
-    DestroyArray(((void *)arg0) + 0x11D40, 0x22, 0x170, DestructWidget_02012898);
-    DestroyArray(((void *)arg0) + 0x11330, 7, 0x170, DestructWidget_02012898);
-    DestroyArray(((void *)arg0) + 0x11038, 2, 0x17C, DestructWidget_021df430);
-    DestroyArray(((void *)arg0) + 0x101D8, 0xA, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x10100);
-    DestructWidgetList_02012908(((void *)arg0) + 0x10028);
-    DestructWidgetList_02012908(((void *)arg0) + 0xFF50);
-    DestructWidgetList_02012908(((void *)arg0) + 0xFE78);
-    DestructWidgetList_02012908(((void *)arg0) + 0xFDA0);
-    DestructWidgetList_02012908(((void *)arg0) + 0xFCC8);
-    DestructWidgetList_02012908(((void *)arg0) + 0xFBF0);
-    DestructWidgetList_02012908(((void *)arg0) + 0xFB18);
-    DestructWidgetList_02012908(((void *)arg0) + 0xFA40);
-    DestructWidgetList_02012908(((void *)arg0) + 0xF968);
-    DestructWidgetList_02012908(((void *)arg0) + 0xF890);
-    DestructWidgetList_02012908(((void *)arg0) + 0xF7B8);
-    DestructWidgetList_02011b80(((void *)arg0) + 0xF6E0);
-    DestructWidgetList_02012908(((void *)arg0) + 0xF608);
-    DestructMenuWidget(((void *)arg0) + 0x3FA8);
-    DestroySceneObject(((void *)arg0) + 0x3BB8);
-    DestructWidget_0203a420(((void *)arg0) + 0x3A28);
-    ConstructSceneArrays(((void *)arg0) + 0x3160);
-    DestructPaletteResource(((void *)arg0) + 0x3154);
-    DestructPaletteResource(((void *)arg0) + 0x3148);
-    DestructPaletteResource(((void *)arg0) + 0x313C);
-    DestructImageBuffer(((void *)arg0) + 0x3114);
-    DestructImageBuffer(((void *)arg0) + 0x30EC);
-    DestructImageBufferC(((void *)arg0) + 0x30D8);
-    DestructImageBufferC(((void *)arg0) + 0x30C4);
-    DestroyArray(((void *)arg0) + 0x3074, 4, 0x14, DestructImageBufferC);
-    DestroyArray(((void *)arg0) + 0x2F5C, 0xE, 0x14, DestructImageBufferC);
-    DestroyArray(((void *)arg0) + 0x2F34, 2, 0x14, DestructImageBufferC);
-    DestroyArray(((void *)arg0) + 0x2E58, 0xB, 0x14, DestructImageBufferC);
-    DestroyArray(((void *)arg0) + 0x2E08, 4, 0x14, DestructImageBufferC);
-    DestroyArray(((void *)arg0) + 0x2DE0, 2, 0x14, DestructImageBufferC);
-    DestroyArray(((void *)arg0) + 0x2D90, 4, 0x14, DestructImageBufferC);
-    DestroyArray(((void *)arg0) + 0x2D2C, 5, 0x14, DestructImageBufferC);
-    DestroyArray(((void *)arg0) + 0x2D04, 2, 0x14, DestructImageBufferC);
-    DestroyArray(((void *)arg0) + 0x2CB4, 4, 0x14, DestructImageBufferC);
-    DestroyArray(((void *)arg0) + 0x2C50, 5, 0x14, DestructImageBufferC);
-    DestructSceneBase(arg0, &target_021eba04);
-    return arg0;
+/* The members' destruction, in reverse order of construction; shared by
+ * the two destructors below. */
+#define DESTROY_MEMBERS(scene) \
+    scene->base.vtable = &target_021ed46c; \
+    scene->resourceVtable = &target_021ed53c; \
+    scene->base.control.vtable = &target_021ed4cc; \
+    ReleaseCompanySceneResources(scene); \
+    DestroySoundHandle(scene->widgets[4].sound); \
+    DestroyMemberAt20(scene->widgets[4].motion); \
+    DestroySoundHandle(scene->widgets[3].sound); \
+    DestroyMemberAt20(scene->widgets[3].motion); \
+    DestroySoundHandle(scene->widgets[2].sound); \
+    DestroyMemberAt20(scene->widgets[2].motion); \
+    DestroySoundHandle(scene->widgets[1].sound); \
+    DestroyMemberAt20(scene->widgets[1].motion); \
+    DestroySoundHandle(scene->widgets[0].sound); \
+    DestroyMemberAt20(scene->widgets[0].motion); \
+    DestroySoundHandle(scene->fade.sound); \
+    DestroyMemberAt20(scene->fade.motion); \
+    DESTROY_SPRITES(scene->hintSprites); \
+    DESTROY_SPRITES(scene->sprites22A10); \
+    DESTROY_SPRITES(scene->problemSprites); \
+    DESTROY_SPRITES(scene->dojoSprites); \
+    DESTROY_SPRITES(scene->stepSprites); \
+    DESTROY_SPRITES(scene->sprites19BC0); \
+    DESTROY_SPRITES(scene->listSprites); \
+    DESTROY_SPRITES(scene->lessonSprites); \
+    DESTROY_SPRITES(scene->classSprites); \
+    DESTROY_SPRITES(scene->jobDetailSprites); \
+    DESTROY_SPRITES(scene->jobListSprites); \
+    DESTROY_SPRITES(scene->jobSprites); \
+    DestroyArray(scene->zoomSprites, 2, sizeof(CompanySwingSprite), DestructWidget_021df430); \
+    DESTROY_SPRITES(scene->lobbySprites); \
+    DestructWidgetList_02012908(&scene->lists[COMPANY_GROUP_HINT]); \
+    DestructWidgetList_02012908(&scene->lists[COMPANY_GROUP_12]); \
+    DestructWidgetList_02012908(&scene->lists[COMPANY_GROUP_PROBLEM]); \
+    DestructWidgetList_02012908(&scene->lists[COMPANY_GROUP_DOJO]); \
+    DestructWidgetList_02012908(&scene->lists[COMPANY_GROUP_STEPS]); \
+    DestructWidgetList_02012908(&scene->lists[COMPANY_GROUP_8]); \
+    DestructWidgetList_02012908(&scene->lists[COMPANY_GROUP_LIST]); \
+    DestructWidgetList_02012908(&scene->lists[COMPANY_GROUP_LESSONS]); \
+    DestructWidgetList_02012908(&scene->lists[COMPANY_GROUP_CLASS]); \
+    DestructWidgetList_02012908(&scene->lists[COMPANY_GROUP_JOB_DETAIL]); \
+    DestructWidgetList_02012908(&scene->lists[COMPANY_GROUP_JOB_LIST]); \
+    DestructWidgetList_02012908(&scene->lists[COMPANY_GROUP_JOBS]); \
+    DestructWidgetList_02011b80(&scene->lists[COMPANY_GROUP_ZOOM]); \
+    DestructWidgetList_02012908(&scene->lists[COMPANY_GROUP_LOBBY]); \
+    DestructMenuWidget(&scene->keyboard); \
+    DestroySceneObject(&scene->speechWindow); \
+    DestructWidget_0203a420(scene->promptSprite); \
+    DestructCompanyLabels(&scene->labels); \
+    DestructPaletteResource(scene->palettes[2]); \
+    DestructPaletteResource(scene->palettes[1]); \
+    DestructPaletteResource(scene->palettes[0]); \
+    DestructImageBuffer(&scene->jobThumbnail); \
+    DestructImageBuffer(&scene->jobThumbnails); \
+    DestructTilemap(&scene->windowTilemap2); \
+    DestructTilemap(&scene->windowTilemap1); \
+    DESTROY_TILEMAPS(scene->tilemaps3074); \
+    DESTROY_TILEMAPS(scene->resultTilemaps); \
+    DESTROY_TILEMAPS(scene->hintTilemaps); \
+    DESTROY_TILEMAPS(scene->tilemaps2E58); \
+    DESTROY_TILEMAPS(scene->problemTilemaps); \
+    DESTROY_TILEMAPS(scene->dojoTilemaps); \
+    DESTROY_TILEMAPS(scene->stepTilemaps); \
+    DESTROY_TILEMAPS(scene->lessonTilemaps); \
+    DESTROY_TILEMAPS(scene->classTilemaps); \
+    DESTROY_TILEMAPS(scene->jobTilemaps); \
+    DESTROY_TILEMAPS(scene->lobbyTilemaps); \
+    DestructSceneBase(scene, &target_021eba04)
+
+/* Destroys the company scene: releases its resources
+ * (ReleaseCompanySceneResources), then destroys the members and the base.
+ * DestructCompanyLabels is the labels' destructor. */
+void *DestructCompanyScene(CompanyScene *scene) {
+    DESTROY_MEMBERS(scene);
+    return scene;
 }
 
-void * DeletingDestructMenuListScene(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021ed46c;
-    M2C_FIELD(arg0, M2C_UNK **, 0x23EA4) = &target_021ed53c;
-    M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021ed4cc;
-    ReleaseMenuSceneResources(arg0);
-    DestroySoundHandle(((void *)arg0) + 0x23E9C);
-    DestroyMemberAt20(((void *)arg0) + 0x23E00);
-    DestroySoundHandle(((void *)arg0) + 0x23DD4);
-    DestroyMemberAt20(((void *)arg0) + 0x23D38);
-    DestroySoundHandle(((void *)arg0) + 0x23D0C);
-    DestroyMemberAt20(((void *)arg0) + 0x23C70);
-    DestroySoundHandle(((void *)arg0) + 0x23C44);
-    DestroyMemberAt20(((void *)arg0) + 0x23BA8);
-    DestroySoundHandle(((void *)arg0) + 0x23B7C);
-    DestroyMemberAt20(((void *)arg0) + 0x23AE0);
-    DestroySoundHandle(((void *)arg0) + 0x23AA0);
-    DestroyMemberAt20(((void *)arg0) + 0x23A04);
-    DestroyArray(((void *)arg0) + 0x22FD0, 7, 0x170, DestructWidget_02012898);
-    DestroyArray(((void *)arg0) + 0x22A10, 4, 0x170, DestructWidget_02012898);
-    DestroyArray(((void *)arg0) + 0x21E90, 8, 0x170, DestructWidget_02012898);
-    DestroyArray(((void *)arg0) + 0x1B430, 0x4A, 0x170, DestructWidget_02012898);
-    DestroyArray(((void *)arg0) + 0x1A5D0, 0xA, 0x170, DestructWidget_02012898);
-    DestroyArray(((void *)arg0) + 0x19BC0, 7, 0x170, DestructWidget_02012898);
-    DestroyArray(((void *)arg0) + 0x18630, 0xF, 0x170, DestructWidget_02012898);
-    DestroyArray(((void *)arg0) + 0x16F30, 0x10, 0x170, DestructWidget_02012898);
-    DestroyArray(((void *)arg0) + 0x153E0, 0x13, 0x170, DestructWidget_02012898);
-    DestroyArray(((void *)arg0) + 0x14E20, 4, 0x170, DestructWidget_02012898);
-    DestroyArray(((void *)arg0) + 0x11D40, 0x22, 0x170, DestructWidget_02012898);
-    DestroyArray(((void *)arg0) + 0x11330, 7, 0x170, DestructWidget_02012898);
-    DestroyArray(((void *)arg0) + 0x11038, 2, 0x17C, DestructWidget_021df430);
-    DestroyArray(((void *)arg0) + 0x101D8, 0xA, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x10100);
-    DestructWidgetList_02012908(((void *)arg0) + 0x10028);
-    DestructWidgetList_02012908(((void *)arg0) + 0xFF50);
-    DestructWidgetList_02012908(((void *)arg0) + 0xFE78);
-    DestructWidgetList_02012908(((void *)arg0) + 0xFDA0);
-    DestructWidgetList_02012908(((void *)arg0) + 0xFCC8);
-    DestructWidgetList_02012908(((void *)arg0) + 0xFBF0);
-    DestructWidgetList_02012908(((void *)arg0) + 0xFB18);
-    DestructWidgetList_02012908(((void *)arg0) + 0xFA40);
-    DestructWidgetList_02012908(((void *)arg0) + 0xF968);
-    DestructWidgetList_02012908(((void *)arg0) + 0xF890);
-    DestructWidgetList_02012908(((void *)arg0) + 0xF7B8);
-    DestructWidgetList_02011b80(((void *)arg0) + 0xF6E0);
-    DestructWidgetList_02012908(((void *)arg0) + 0xF608);
-    DestructMenuWidget(((void *)arg0) + 0x3FA8);
-    DestroySceneObject(((void *)arg0) + 0x3BB8);
-    DestructWidget_0203a420(((void *)arg0) + 0x3A28);
-    ConstructSceneArrays(((void *)arg0) + 0x3160);
-    DestructPaletteResource(((void *)arg0) + 0x3154);
-    DestructPaletteResource(((void *)arg0) + 0x3148);
-    DestructPaletteResource(((void *)arg0) + 0x313C);
-    DestructImageBuffer(((void *)arg0) + 0x3114);
-    DestructImageBuffer(((void *)arg0) + 0x30EC);
-    DestructImageBufferC(((void *)arg0) + 0x30D8);
-    DestructImageBufferC(((void *)arg0) + 0x30C4);
-    DestroyArray(((void *)arg0) + 0x3074, 4, 0x14, DestructImageBufferC);
-    DestroyArray(((void *)arg0) + 0x2F5C, 0xE, 0x14, DestructImageBufferC);
-    DestroyArray(((void *)arg0) + 0x2F34, 2, 0x14, DestructImageBufferC);
-    DestroyArray(((void *)arg0) + 0x2E58, 0xB, 0x14, DestructImageBufferC);
-    DestroyArray(((void *)arg0) + 0x2E08, 4, 0x14, DestructImageBufferC);
-    DestroyArray(((void *)arg0) + 0x2DE0, 2, 0x14, DestructImageBufferC);
-    DestroyArray(((void *)arg0) + 0x2D90, 4, 0x14, DestructImageBufferC);
-    DestroyArray(((void *)arg0) + 0x2D2C, 5, 0x14, DestructImageBufferC);
-    DestroyArray(((void *)arg0) + 0x2D04, 2, 0x14, DestructImageBufferC);
-    DestroyArray(((void *)arg0) + 0x2CB4, 4, 0x14, DestructImageBufferC);
-    DestroyArray(((void *)arg0) + 0x2C50, 5, 0x14, DestructImageBufferC);
-    DestructSceneBase(arg0, &target_021eba04);
-    OperatorDelete_02002878(arg0);
-    return arg0;
+/* The same, then frees the scene. */
+void *DeletingDestructCompanyScene(CompanyScene *scene) {
+    DESTROY_MEMBERS(scene);
+    OperatorDelete_02002878(scene);
+    return scene;
 }
-

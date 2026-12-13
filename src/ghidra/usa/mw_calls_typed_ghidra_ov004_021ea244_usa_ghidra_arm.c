@@ -1,24 +1,19 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define IncrementPageIndexClamped ov004_021ea244_usa_ghidra
+#define NextExplanationPage ov004_021ea244_usa_ghidra
+#define gTechniquePageCounts target_021ea6dc
 /* NAMES END */
-typedef unsigned int u32;
-typedef short s16;
+#include "wwdiy/company.h"
 typedef unsigned char u8;
 
-typedef unsigned int uint;
-typedef unsigned char byte;
-typedef int bool;
-typedef unsigned char undefined;
-extern u8 target_021a2b76[];
-extern u8 target_021ea6dc[];
+extern short gCompanyEntry;
+/* data_ov004_021ea6dc: the number of explanation pages per technique. */
+extern u8 gTechniquePageCounts[];
 
-void IncrementPageIndexClamped(undefined *arg0)
-
+/* Moves to the next explanation page unless on the last page of the
+ * technique gCompanyEntry. */
+void NextExplanationPage(CompanyScene *scene)
 {
-  if ((int)(uint)(byte)arg0[0x2b71] < (int)((byte)(&(*(u8 *)target_021ea6dc))[(*(s16 *)target_021a2b76)] - 1)) {
-    arg0[0x2b71] = arg0[0x2b71] + 1;
-  }
-  return;
+  if (scene->hintPage < gTechniquePageCounts[gCompanyEntry] - 1)
+    scene->hintPage++;
 }
-

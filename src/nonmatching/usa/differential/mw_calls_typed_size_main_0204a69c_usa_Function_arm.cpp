@@ -8,9 +8,12 @@
 #define CallSceneManagerFunc0202fee4_021e029c target_021e029c
 #define LoadMicrogameArchiveEntry_021ea0c0 target_021ea0c0
 #define GetLatestDate target_0202d3c4
-#define CallSceneManagerFunc0202fec0 target_021ea0a0
+#define CopyWorkGameRules target_021ea0a0
 #define SetDailyRecordEntry target_0202a688
+#define gTutorialScript target_021cc990
 #define gRandom target_01ffe200
+#define gSaveFlags target_021a5850
+#define gSaveWriteRecord target_021cb850
 #define DynamicCast target_020b6384
 #define ResolveScriptVariableOperandU8 target_0204c6d4
 #define WriteCanvasToEditTarget target_021f51f4
@@ -26,7 +29,7 @@
 #define DestructImageBuffer target_01ff81fc
 #define DrawScaledObjectFrame target_0202ce24
 #define CopyObjectFrameTilesToCanvas target_0202cf38
-#define GetSceneRecordProgress target_0202a4b4
+#define GetLessonProgress target_0202a4b4
 #define SetSceneRecordProgress target_0202a4a0
 #define NextMicrogameRandomValue target_01ff8024
 #define GenerateRecordPreviewAndCode target_020307fc
@@ -49,11 +52,11 @@ typedef signed char s8;
 
 extern "C" u8 target_020c0544[], target_020c27f8[], target_020c27c8[], target_020c2840[];
 extern "C" u8 target_020c27b0[], target_020c27e0[], target_020c2798[], target_020c2828[];
-extern "C" u8 target_021cc990[], target_021cc99c[], target_021a4d24[], gSaveManager[];
+extern "C" u8 gTutorialScript[], target_021cc99c[], target_021a4d24[], gSaveManager[];
 extern "C" u8 gSaveManagerHigh[], target_020b83c8[], target_020b8398[], target_021b5df3[];
 extern "C" u8 gRandom[];
-extern "C" u32 target_021a5850;
-extern "C" void *target_021cb850;
+extern "C" u32 gSaveFlags;
+extern "C" void *gSaveWriteRecord;
 
 extern "C" void *DynamicCast(void *, void *, void *, int);
 extern "C" void ResolveScriptVariableOperandU8(void *, u8 *, void *);
@@ -67,7 +70,7 @@ extern "C" void RestoreEditedRule(void *, int, int);
 extern "C" void CallSceneManagerFunc02030260(void *);
 extern "C" void LoadSaveRecordSlot(void *, int);
 extern "C" void target_021ea080(void *);
-extern "C" void CallSceneManagerFunc0202fec0(void *);
+extern "C" void CopyWorkGameRules(void *);
 extern "C" void LoadMicrogameArchiveEntry_021ea0c0(void *, int, int);
 extern "C" void target_021ea0ec(void *);
 extern "C" int GetItemStatus(void *, int, int);
@@ -81,7 +84,7 @@ extern "C" void DrawScaledObjectFrame(void *, void *, int, int, int, int, int, i
 extern "C" void CopyObjectFrameTilesToCanvas(void *, void *, int, int, int, int, int);
 extern "C" int GetLatestDate(void);
 extern "C" void SetDailyRecordEntry(void *, int, int, int);
-extern "C" int GetSceneRecordProgress(void *, int, int);
+extern "C" int GetLessonProgress(void *, int, int);
 extern "C" void SetSceneRecordProgress(void *, int, int, int);
 extern "C" int NextMicrogameRandomValue(void *);
 extern "C" void GenerateRecordPreviewAndCode(u32, u32, int, int);
@@ -138,7 +141,7 @@ extern "C" int main_0204a69c_usa_Function(u8 *self)
     if (p)
         U8(p, 0x22458) = 0;
 
-    switch (S32(target_021cc990, 0xd0)) {
+    switch (S32(gTutorialScript, 0xd0)) {
     case 4:
         p = CAST(*(void **)(self + 8), target_020c27b0);
         if (p) {
@@ -181,7 +184,7 @@ extern "C" int main_0204a69c_usa_Function(u8 *self)
             LoadSaveRecordSlot(p, 1);
             LoadSaveRecordSlot(p, 2);
             target_021ea080(p);
-            CallSceneManagerFunc0202fec0(p);
+            CopyWorkGameRules(p);
         }
         break;
     case 16:
@@ -189,7 +192,7 @@ extern "C" int main_0204a69c_usa_Function(u8 *self)
         p = CAST(*(void **)(self + 8), target_020c2798);
         if (p) {
             LoadSaveRecordSlot(p, 2);
-            CallSceneManagerFunc0202fec0(p);
+            CopyWorkGameRules(p);
         }
         break;
     case 18:
@@ -222,7 +225,7 @@ extern "C" int main_0204a69c_usa_Function(u8 *self)
         Commit(1)
         break;
     case 0x42:
-        target_021a5850 |= 0x4000;
+        gSaveFlags |= 0x4000;
         Commit(1)
         break;
     case 0x43:
@@ -231,7 +234,7 @@ extern "C" int main_0204a69c_usa_Function(u8 *self)
             ConstructImageBuffer(buf);
             InitCanvasSurface(buf, 8, 8);
             FillCanvas(buf, 0);
-            void **gp = &target_021cb850; DrawScaledObjectFrame(*gp, buf, 0, 0, 0, 0, 0, 0x40, 0x40, 1);
+            void **gp = &gSaveWriteRecord; DrawScaledObjectFrame(*gp, buf, 0, 0, 0, 0, 0, 0x40, 0x40, 1);
             for (int j = 0; j < 9; j++) {
                 u8 *e = tbl + j * 16;
                 if (S32(e, 0x18) >= 0)
@@ -262,7 +265,7 @@ extern "C" int main_0204a69c_usa_Function(u8 *self)
                 base->f2b1e = 1;
             if (base->f2b1f == 0)
                 base->f2b1f = 1;
-            if (!GetSceneRecordProgress(base, 0, 0))
+            if (!GetLessonProgress(base, 0, 0))
                 SetSceneRecordProgress(base, 0, 0, 1);
             base->f2b2c |= 0x8000;
             a = base->f6c8;

@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetUpDiyData ov010_021dea88_usa_Function
 #define DisplayDecimalDigits target_021df950
 #define SetControlVisibility target_0200ea20
 #define AttachChildToVector_02010eb0 target_02010eb0
@@ -13,12 +14,14 @@
 #define gNoCallback target_020bfc00
 #define LoadCharacterGraphicsFile target_020088e0
 #define gMessageBank target_021a2760
+#define gDiyDataHandlers target_021e1920
 #define LoadTwoResources target_0200136c
 #define LoadSceneCharResource target_0200aff0
-#define IsSceneEntryTypeSelectable target_021dffe4
+#define IsMedalNew target_021dffe4
 #define SetSpriteAnimationIndex target_0200aa2c
 #define gBgLayers target_021a0ad0
-#define ReleaseSceneResources target_021df424
+#define gMedalRewardIcons target_021e00b0
+#define ReleaseDiyDataResources target_021df424
 #define InitializeScenePromptControls target_02035678
 #define LoadMessageBank target_0200c2e0
 #define ResetScreenSettings target_02003b50
@@ -28,14 +31,14 @@
 #define LoadAndRegisterPaletteFile target_0200b288
 #define LoadAndRegisterTextureFile target_0200b360
 #define UpdateUnlockFlags target_02028c98
-#define IsSceneGridEntryEmpty target_021dffc8
-#define IsEntryType5Or6 target_021e0018
-#define ShowSceneGridEntryDetails target_021dfa3c
+#define IsMedalLocked target_021dffc8
+#define IsMedalRewarded target_021e0018
+#define ShowMedalDetails target_021dfa3c
 #define CommitSaveWithWorkerSync target_0202c25c
 #define ShowControlWithParams target_02012198
 #define GetMessageString target_0200c3cc
 #define SizePromptToText target_020388fc
-#define ConfigurePromptWindow_02038514 target_02038514
+#define ShowPromptSingleA target_02038514
 /* NAMES END */
 typedef unsigned char u8;
 typedef signed char s8;
@@ -77,11 +80,11 @@ extern u8 target_021e1d50[];
 extern u8 gSaveManager[];
 extern u8 target_021a4d24[];
 extern u8 gSaveManagerHigh[];
-extern s8 target_021e00b0[];
+extern s8 gMedalRewardIcons[];
 extern V2 gNoCallback;
-extern u8 target_021e1920[];
+extern u8 gDiyDataHandlers[];
 
-void ReleaseSceneResources(u8 *);
+void ReleaseDiyDataResources(u8 *);
 void InitializeScenePromptControls(u8 *);
 void LoadMessageBank(void *, int);
 void ResetScreenSettings(void *);
@@ -101,16 +104,16 @@ void AttachChildToVector_02010eb0(void *, void *);
 void DisplayDecimalDigits(u8 *, u32, int, int);
 int UpdateUnlockFlags(void *);
 void SetControlVisibility(void *, int);
-int IsSceneGridEntryEmpty(u8 *, int);
-int IsSceneEntryTypeSelectable(u8 *, int);
+int IsMedalLocked(u8 *, int);
+int IsMedalNew(u8 *, int);
 void SetSpriteAnimationIndex(void *, int);
-int IsEntryType5Or6(u8 *, int);
-void ShowSceneGridEntryDetails(u8 *);
+int IsMedalRewarded(u8 *, int);
+void ShowMedalDetails(u8 *);
 void CommitSaveWithWorkerSync(void *);
 void ShowControlWithParams(void *, int, int, int, int);
 void *GetMessageString(void *, int);
 void SizePromptToText(u8 *, void *, void *, int, int, int, int, int);
-void ConfigurePromptWindow_02038514(u8 *, V2, V2);
+void ShowPromptSingleA(u8 *, V2, V2);
 }
 
 #define W(o) (*(s32 *)(self + (o)))
@@ -124,12 +127,12 @@ void ConfigurePromptWindow_02038514(u8 *, V2, V2);
 
 typedef void (*VFn)(void *, int);
 
-extern "C" void ov010_021dea88_usa_Function(u8 *self) {
+extern "C" void SetUpDiyData(u8 *self) {
   u8 *a = gBgLayers;
   int i;
   int flag;
 
-  ReleaseSceneResources(self);
+  ReleaseDiyDataResources(self);
   InitializeScenePromptControls(self);
   LoadMessageBank(gMessageBank, 0x39);
   ResetScreenSettings(gScreens);
@@ -217,11 +220,11 @@ extern "C" void ov010_021dea88_usa_Function(u8 *self) {
   flag = 1;
   for (i = 0; i < 0x78; i++) {
     u8 *o;
-    if (IsSceneGridEntryEmpty(self, i)) {
+    if (IsMedalLocked(self, i)) {
       SetSpriteAnimationIndex(objs + i * 0x170 + 0xc8, 0x24);
       flag = 0;
     }
-    if (IsSceneEntryTypeSelectable(self, i)) {
+    if (IsMedalNew(self, i)) {
       B(0x27328 + i) = 1;
       o = objs + (i + 0xf1) * 0x170;
       SetControlVisibility(o, 1);
@@ -236,7 +239,7 @@ extern "C" void ov010_021dea88_usa_Function(u8 *self) {
       SetControlVisibility(o, 0);
     }
   }
-  if (IsSceneEntryTypeSelectable(self, 0)) {
+  if (IsMedalNew(self, 0)) {
     if (target_021a4d24[0xc31] == 1)
       target_021a4d24[0xc31] = 2;
     if (target_021a4d24[0xc31] == 3)
@@ -246,8 +249,8 @@ extern "C" void ov010_021dea88_usa_Function(u8 *self) {
     gSaveManagerHigh[0xb08] = 1;
   }
   SetControlVisibility(self + 0x63d4, 0);
-  if (IsEntryType5Or6(self, 0)) {
-    int v = target_021e00b0[W(0x27314)];
+  if (IsMedalRewarded(self, 0)) {
+    int v = gMedalRewardIcons[W(0x27314)];
     if (v >= 0) {
       SetSpriteAnimationIndex(self + 0x649c, (s16)(v + 0xbb));
       SetControlVisibility(self + 0x63d4, 1);
@@ -260,7 +263,7 @@ extern "C" void ov010_021dea88_usa_Function(u8 *self) {
     u8 *o = self + 0x59c4;
     (*(VFn **)o)[4](o, 0xe000);
   }
-  ShowSceneGridEntryDetails(self);
+  ShowMedalDetails(self);
   if (gSaveManagerHigh[0xb08])
     CommitSaveWithWorkerSync(gSaveManager);
   ShowControlWithParams(self + 0x27234, 1, 0x10, 1, 1);
@@ -271,8 +274,8 @@ extern "C" void ov010_021dea88_usa_Function(u8 *self) {
                     GetMessageString(gMessageBank, 0x390000), 0x200, 1, 0xb,
                     0xc, 0x14);
     V2 p;
-    p.x = *(s32 *)(target_021e1920 + 0xa8);
-    p.y = *(s32 *)(target_021e1920 + 0xac) - 0x70;
-    ConfigurePromptWindow_02038514(self, p, gNoCallback);
+    p.x = *(s32 *)(gDiyDataHandlers + 0xa8);
+    p.y = *(s32 *)(gDiyDataHandlers + 0xac) - 0x70;
+    ShowPromptSingleA(self, p, gNoCallback);
   }
 }

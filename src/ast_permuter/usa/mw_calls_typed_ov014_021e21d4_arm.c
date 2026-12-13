@@ -1,84 +1,55 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
-typedef unsigned int u32;
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RefreshRecordTabControls_021e21d4 ov014_021e21d4_usa_ast
+#define SetControlVisibility target_0200ea20
+#define SetEntryAnimation target_02011960
+#define gEditLock target_021a2c24
+#define IsRecordTabAvailable target_021e25fc
+#define IsSceneModeFlagSet_021e2648 target_021e2648
+/* NAMES END */
+#include "wwdiy/comic_home.h"
 typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
-
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
 typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
-#define SECOND_REG(value) ((u32)((u64)(value) >> 32))
-static inline u32 ROTATE_RIGHT(u32 value, unsigned shift) {
-    return (value >> (shift & 31)) | (value << ((0u - shift) & 31));
-}
-static inline s32 MULT_HI(s32 a, s32 b) {
-    return (s32)((u64)((s64)a * b) >> 32);
-}
-static inline u32 MULTU_HI(u32 a, u32 b) {
-    return (u32)(((u64)a * b) >> 32);
-}
-#define CLZ(value) __clz(value)
 
+M2C_UNK SetControlVisibility();
+M2C_UNK SetEntryAnimation();
+extern s32 gComicHomeTab;
+extern s32 gEditLock;
+extern s32 gComicSelectedPanel;
+s32 IsRecordTabAvailable();
+s32 IsSceneModeFlagSet_021e2648();
 
-M2C_UNK target_0200ea20();
-M2C_UNK target_02011960();
-extern s32 target_021a2c10;
-extern s32 target_021a2c24;
-extern s32 target_021a2c28;
-s32 target_021e25fc();
-s32 target_021e2648();
-
-void ov014_021e21d4_usa_ast(void *arg0)
-{
-  void *temp_r0;
-  if (target_021a2c24 == 1)
-  {
-    target_0200ea20(arg0 + 0x2C44, 0);
-    target_0200ea20(arg0 + 0x2DB4, 0);
-    target_0200ea20(arg0 + 0x2F24, 0);
-  }
-  switch (target_021a2c10)
-  {
-    case 0:
-      if (target_021e25fc(arg0, target_021a2c28) != 0)
-    {
-      target_0200ea20(arg0 + 0x316C, 0);
-      target_0200ea20(arg0 + 0x32DC, 0);
-      target_0200ea20(arg0 + 0x3694, 0);
-      target_0200ea20(arg0 + 0x3804, 0);
-      target_0200ea20(arg0 + 0x3524, 1);
-      target_02011960((s32) (arg0 + 0x3524), 0, 2);
-      return;
+/* Hides the buttons that can't be used (proposed HideLockedComicButtons):
+ * while read-only the Save, View and Ship buttons. On the panels tab, for a
+ * locked panel everything but Edit, which shows the locked animation; on
+ * the title tab, Edit while the title is locked. */
+void RefreshRecordTabControls_021e21d4(ComicHome *home) {
+    if (gEditLock == COMIC_EDIT_READ_ONLY) {
+        SetControlVisibility(&home->menuButtons[COMIC_BUTTON_SAVE], 0);
+        SetControlVisibility(&home->menuButtons[COMIC_BUTTON_VIEW], 0);
+        SetControlVisibility(&home->menuButtons[COMIC_BUTTON_SHIP], 0);
     }
-      target_0200ea20(arg0 + 0x3524, 1);
-      target_02011960((s32) (arg0 + 0x3524), 0, 0);
-      return;
-
-    case 1:
-      temp_r0 = arg0;
-      temp_r0 = temp_r0 + 0x3524;
-      if (target_021e2648(arg0) != 0)
-    {
-      target_0200ea20(temp_r0, 0);
-      return;
+    switch (gComicHomeTab) {
+    case COMIC_TAB_PANELS:
+        if (IsRecordTabAvailable(home, gComicSelectedPanel) != 0) {
+            SetControlVisibility(&home->emptyButtons[COMIC_BUTTON_DRAW], 0);
+            SetControlVisibility(&home->emptyButtons[COMIC_BUTTON_IMPORT], 0);
+            SetControlVisibility(&home->panelButtons[COMIC_BUTTON_COPY], 0);
+            SetControlVisibility(&home->panelButtons[COMIC_BUTTON_DELETE], 0);
+            SetControlVisibility(&home->panelButtons[COMIC_BUTTON_EDIT], 1);
+            SetEntryAnimation(&home->panelButtons[COMIC_BUTTON_EDIT], 0, COMIC_EDIT_LOCKED_ANIMATION);
+            return;
+        }
+        SetControlVisibility(&home->panelButtons[COMIC_BUTTON_EDIT], 1);
+        SetEntryAnimation(&home->panelButtons[COMIC_BUTTON_EDIT], 0, 0);
+        return;
+    case COMIC_TAB_TITLE:
+        if (IsSceneModeFlagSet_021e2648(home) != 0) {
+            SetControlVisibility(&home->panelButtons[COMIC_BUTTON_EDIT], 0);
+            return;
+        }
+        SetControlVisibility(&home->panelButtons[COMIC_BUTTON_EDIT], 1);
+        SetEntryAnimation(&home->panelButtons[COMIC_BUTTON_EDIT], 0, 0);
+        return;
     }
-      target_0200ea20(temp_r0, 1);
-      target_02011960((s32) (arg0 + 0x3524), 0, 0);
-      return;
-
-  }
-
 }
-
-
-

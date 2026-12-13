@@ -2,6 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define gScreens target_020c94f4
 #define gPlayGame target_021a2c54
+#define gSaveWorkBuffer target_021a5d24
 #define gPalettes target_021a0a6c
 #define gSaveManager target_021a2d24
 #define gPlayMode target_021a2c38
@@ -55,7 +56,7 @@ extern M2C_UNK gScreens;
 extern M2C_UNK target_021a0b0c;
 extern M2C_UNK target_021a0b20;
 extern M2C_UNK target_021a0b5c;
-extern M2C_UNK target_021a5d24;
+extern M2C_UNK gSaveWorkBuffer;
 extern M2C_UNK gSaveManagerHigh;
 extern M2C_UNK gPlaySteps;
 extern s32 gPlayTempo;
@@ -439,16 +440,16 @@ extern "C" void ov020_021e11f0_usa_embedded_dispatch(void *arg0) {
             break;
         case 2:
         case 10:
-            gPlayGame = &target_021a5d24;
+            gPlayGame = &gSaveWorkBuffer;
             break;
         case 8:
-            gPlayGame = &target_021a5d24;
+            gPlayGame = &gSaveWorkBuffer;
             break;
         case 9:
-            gPlayGame = &target_021a5d24;
+            gPlayGame = &gSaveWorkBuffer;
             break;
         case 4:
-            gPlayGame = &target_021a5d24;
+            gPlayGame = &gSaveWorkBuffer;
             break;
         }
         if ((gPlayMode == 2) && (gPlaySet == 1)) {

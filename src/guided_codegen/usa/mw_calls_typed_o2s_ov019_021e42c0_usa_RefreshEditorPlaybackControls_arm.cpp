@@ -10,6 +10,7 @@
 #define NNS_SndPlayerStopSeqByPlayerNo target_0208c240
 #define gSaveManagerHigh target_021cad24
 #define ResetEditorIdleTimer target_02039d3c
+#define gSaveWriteRecord target_021cb850
 #define SetPlaybackSpeedFields target_021e45fc
 #define SelectFirstEditorTab target_021e8274
 #define SetEditorInputMode1 target_022043bc
@@ -37,7 +38,7 @@ int ResetEditorIdleTimer(MicrogameEditor *);
 int NNS_SndPlayerStopSeqByPlayerNo(int, int);
 extern int target_020c94f4;   /* background layer settings */
 extern int gSaveManagerHigh;
-extern int target_021cb850;   /* CurrentGame */
+extern int gSaveWriteRecord;   /* CurrentGame */
 int SetPlaybackSpeedFields(MicrogameRuntime *, int);
 int SelectFirstEditorTab(MicrogameEditor *, int);
 int SetEditorInputMode1(MicrogameEditor *);
@@ -112,7 +113,7 @@ extern "C" void RefreshEditorPlaybackControls(MicrogameEditor *editor,
     }
     PauseMicrogame(&editor->runtime);
     editor->controls6488[3].imageF4 = 0;
-    int *const model = &target_021cb850;
+    int *const model = &gSaveWriteRecord;
     if (CountActiveMicrogameObjects((s32)(*model)) >= 1) {
       enableFirst = 1;
     } else {

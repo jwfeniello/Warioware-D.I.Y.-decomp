@@ -8,7 +8,7 @@
 #define SetTransferDialogText target_021fc71c
 #define Transfer_Call02021ea0 target_02026614
 #define FormatTransferMessageText target_021decc0
-#define InitTextEditor target_0203b250
+#define LayoutKeyboard target_0203b250
 #define ShowTextEditorControls target_02202bcc
 #define gMessageBank target_021a2760
 /* NAMES END */
@@ -26,7 +26,7 @@ extern "C" void SetTransferSlotEnabled(void *, int, int, int);
 extern "C" u64 Transfer_Call02021ea0(int, int, u8 *, int);
 extern "C" void ShowTransferModePanelLayout(void *, int, int, int);
 extern "C" void FormatTransferMessageText(u8 *, u32, u32, int);
-extern "C" void InitTextEditor(int, int, int, int, int);
+extern "C" void LayoutKeyboard(int, int, int, int, int);
 extern "C" void ShowTextEditorControls(void *, u8 *, int, int, int, int, int, int);
 extern "C" void SetTransferMenuAction(void *, int);
 extern "C" void SetControlVisibility(void *, int);
@@ -76,7 +76,7 @@ extern "C" void ov005_021f8d2c_usa_Function(u8 *self, int show, int quiet,
       buf[0] = 0;
     else
       FormatTransferMessageText(buf, lo, hi, 0);
-    InitTextEditor(I32(self, 0x22bd8), 1, 0xc, 0x18, 0x50);
+    LayoutKeyboard(I32(self, 0x22bd8), 1, 0xc, 0x18, 0x50);
     g = target_021a2b90;
     hi = I32(g, 0x748);
     lo = I32(g, 0x744);

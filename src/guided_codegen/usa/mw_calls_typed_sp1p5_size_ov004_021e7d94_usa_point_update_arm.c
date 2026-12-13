@@ -1,33 +1,32 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetSceneState6AndResetCursor ov004_021e7d94_usa_point_update
+#define PressDojoOk ov004_021e7d94_usa_point_update
 #define ShowControlWithParams target_02012198
 #define ActivateButtonAndPlaySound target_02037bd4
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/company.h"
 typedef int s32;
-typedef unsigned char u8;
 typedef signed char s8;
-typedef s32 M2C_UNK;
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
+/* The accesses are volatile and the callback is copied as a two-word
+ * struct: the plain forms compile differently. */
+#define VOLATILE(field) (*(volatile __typeof__(field) *)&(field))
 
-extern M2C_UNK target_021eb480;
-extern s32 ShowControlWithParams();
-extern s32 ActivateButtonAndPlaySound();
+extern s32 gCompanyCallbacks[];
+void ShowControlWithParams(SceneFade *fade, s32 mode, s32 frames, s32 v, s8 w);
+void ActivateButtonAndPlaySound(CompanyScene *scene, CompanySprite *button, s32 state, s32 animation, s32 sound);
 
-void SetSceneState6AndResetCursor(void *arg0, void *arg1) {
-    s32 outgoing_0;
-
-    VOL_FIELD(arg0, s8 *, 0x23A9C) = 6;
-    outgoing_0 = 0;
-    ActivateButtonAndPlaySound((s32) arg0, arg1, 0U, 1, outgoing_0);
-    outgoing_0 = 1;
-    ShowControlWithParams((s32) (arg0 + 0x239E0), 2, 0x10, 1, (s8) outgoing_0);
+/* The dojo's OK button (dojoSprites[71]): fades out to the selected
+ * technique's problem room (COMPANY_CALLBACK_DOJO_TO_PROBLEM:
+ * SwitchMenuDisplayMode). */
+void PressDojoOk(CompanyScene *scene, CompanySprite *button) {
+    VOLATILE(scene->nextRoom) = COMPANY_ROOM_PROBLEM;
+    ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
+    ShowControlWithParams(&scene->fade, SCENE_FADE_OUT, COMPANY_FADE_FRAMES, 1, 1);
     {
         struct Point { s32 x, y; } point;
-        point.x = VOL_FIELD(&target_021eb480, s32 *, 0x3E8);
-        point.y = VOL_FIELD(&target_021eb480, s32 *, 0x3EC) - 0x70;
-        *(struct Point *)&(VOL_FIELD(arg0, s32 *, 0x23A94)) = point;
+        point.x = VOLATILE(gCompanyCallbacks[COMPANY_CALLBACK_DOJO_TO_PROBLEM * 2]);
+        point.y = VOLATILE(gCompanyCallbacks[COMPANY_CALLBACK_DOJO_TO_PROBLEM * 2 + 1]) - SCENE_CALLBACK_ADJUST;
+        *(struct Point *)&VOLATILE(scene->fade.done) = point;
     }
 }

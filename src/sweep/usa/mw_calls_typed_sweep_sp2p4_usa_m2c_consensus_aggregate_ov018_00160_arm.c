@@ -9,7 +9,7 @@
 #define PlaySoundEffect target_02005ba4
 #define CopyGraphicsDataToVram target_02008f1c
 #define SetEntryAnimation target_02011960
-#define HideEditorPanelWithMotion target_02039864
+#define ReturnMessageBar target_02039864
 #define SaveSongUndoSnapshotFromSource target_021f46b4
 /* NAMES END */
 typedef unsigned int u32;
@@ -27,7 +27,7 @@ void PlaySoundEffect(void *, s32);
 void CopyGraphicsDataToVram(void *, s32, void *, s32, u32);
 void SetControlVisibility(void *, s32);
 void SetEntryAnimation(void *, s32, s32);
-void HideEditorPanelWithMotion(void *);
+void ReturnMessageBar(void *);
 void SaveSongUndoSnapshotFromSource(void *);
 
 /* Note editor callback: copies the melodic score background (images[3])
@@ -46,7 +46,7 @@ void RestoreScoreScreenGraphics(NoteEditor *editor) {
  * resets songSettings[5], saves an undo snapshot if the tempo differs from
  * the one saved when the drag started, and plays sound effect 0x39. */
 void ApplySoundControlAndRefresh(ArrangementScene *scene, MusicWidget *widget) {
-    HideEditorPanelWithMotion(scene);
+    ReturnMessageBar(scene);
     widget->callback74 = gNoCallback;
     widget->callback5C = gNoCallback;
     SetEntryAnimation(&scene->songSettings[5], 0, 0);

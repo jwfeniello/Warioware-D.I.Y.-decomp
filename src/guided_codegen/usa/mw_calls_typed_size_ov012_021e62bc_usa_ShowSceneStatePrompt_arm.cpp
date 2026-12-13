@@ -1,41 +1,52 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShowSceneStatePrompt_021e62bc ov012_021e62bc_usa_ShowSceneStatePrompt
+#define ConfirmQuitMaker ov012_021e62bc_usa_ShowSceneStatePrompt
+#define QuitMaker target_021e662c
 #define gNoCallback target_020bfc00
 #define gSaveManagerHigh target_021cad24
 #define gEditLock target_021a2c24
-#define ResetCreationPreviewControls target_021e2acc
+#define StopSongPreview target_021e2acc
 #define AreGamesEqual target_020308d8
-#define ResetCursorAndCheckStack target_021e662c
+#define SizePromptToText target_020388fc
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
-#define SizePromptToText target_020388fc
-#define ConfigurePromptActions_02038290 target_02038290
+#define ShowPromptChoice2 target_02038290
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
+#include "wwdiy/microgame_maker.h"
 extern "C" {
 extern u8 gSaveManagerHigh[];
 extern int gEditLock;
-void ResetCreationPreviewControls(u8 *, int);
+void StopSongPreview(MicrogameMaker *scene, int button);
+/* data_021c5d24 (gSaveManager + 0x23000): a pointer to a game, probably
+ * the copy as it was saved (save.h calls the word savedCopy). */
 extern u8 target_021c5d24[];
-extern MemberCallbackRecord target_021ecd00[];
-int AreGamesEqual(u8 *, u8 *);
-void ResetCursorAndCheckStack(u8 *);
+extern MemberCallbackRecord gMakerCallbacks[];
+int AreGamesEqual(u8 *game, u8 *other);
+void QuitMaker(MicrogameMaker *scene);
 }
+/* Prompt text: first BG1 character (SizePromptToText). */
+#define PROMPT_TEXT_TILE 0x260
 
-extern "C" void ShowSceneStatePrompt_021e62bc(u8 *editor) {
-  ResetCreationPreviewControls(editor, 0);
-  if (gEditLock == 1 || AreGamesEqual(*(u8 **)(gSaveManagerHigh + 0xb2c),
-                                              *(u8 **)target_021c5d24)) {
-    ResetCursorAndCheckStack(editor);
+/* First button of "Quit editing this game?": stops the song preview; when
+ * the game is only viewed or has not changed, leaves at once
+ * (QuitMaker), otherwise asks "Save?": the first button
+ * saves and leaves (MAKER_CB_SAVE_AND_QUIT), the second asks whether to
+ * drop the changes (MAKER_CB_ASK_DISCARD). */
+extern "C" void ConfirmQuitMaker(MicrogameMaker *scene) {
+  StopSongPreview(scene, 0);
+  if (gEditLock == MAKER_EDIT_READ_ONLY ||
+      AreGamesEqual(*(u8 **)(gSaveManagerHigh + MAKER_GAME_OFFSET), *(u8 **)target_021c5d24)) {
+    QuitMaker(scene);
   } else {
-    int resource = GetMessageString(gMessageBank, 655381);
-    SizePromptToText(editor, editor + 0x27e4, resource, 608, 1, 11, 12, 20);
-    MemberCallbackRecord callback0, callback1;
-    callback1 = target_021ecd00[28];
-    callback1.encodedThisAdjustment -= 112;
-    callback0 = target_021ecd00[8];
-    callback0.encodedThisAdjustment -= 112;
-    ConfigurePromptActions_02038290(editor, 0, callback0, callback1, gNoCallback,
-                    gNoCallback, gNoCallback);
+    int text = GetMessageString(gMessageBank, MAKER_MSG_SAVE);
+    SizePromptToText((u8 *)scene, (u8 *)&scene->promptTiles, text, PROMPT_TEXT_TILE, 1,
+                     MENU_PROMPT_OPEN_SOUND, MENU_PROMPT_CLOSE_SOUND, 20);
+    MemberCallbackRecord onFirst, onSecond;
+    onSecond = gMakerCallbacks[MAKER_CB_ASK_DISCARD];
+    onSecond.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
+    onFirst = gMakerCallbacks[MAKER_CB_SAVE_AND_QUIT];
+    onFirst.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
+    ShowPromptChoice2((u8 *)scene, 0, onFirst, onSecond, gNoCallback,
+                                    gNoCallback, gNoCallback);
   }
 }

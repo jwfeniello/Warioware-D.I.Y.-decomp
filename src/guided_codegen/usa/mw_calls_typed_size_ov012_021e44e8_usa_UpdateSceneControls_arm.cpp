@@ -1,37 +1,41 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateSceneControls_021e44e8 ov012_021e44e8_usa_UpdateSceneControls
+#define CancelMakerGameLength ov012_021e44e8_usa_UpdateSceneControls
 #define gSaveManagerHigh target_021cad24
 #define SetAnimationActive target_0200ee2c
 #define RestartControlAnimation target_0200f274
 #define ActivateButtonAndPlaySound target_02037bd4
 /* NAMES END */
-#include "src/guided_codegen/usa/prompt_positions.h"
+typedef unsigned char u8;
+#include "wwdiy/microgame_maker.h"
 extern "C" {
 extern u8 gSaveManagerHigh[];
-extern u8 target_021ecd00[];
-void SetAnimationActive(u8 *, int);
-void RestartControlAnimation(u8 *, int);
+extern SceneCallback gMakerCallbacks[];
+void SetAnimationActive(void *control, int active);
+void RestartControlAnimation(void *control, int animation);
+void ActivateButtonAndPlaySound(void *scene, void *button, int, int, int);
 }
-extern "C" void UpdateSceneControls_021e44e8(u8 *editor,
-                                                       u8 *control) {
-  ActivateButtonAndPlaySound(editor, control, 0, 1, 0);
-  SetAnimationActive(editor + 0x18984, 0);
-  *(u8 *)(editor + 0xcb0) = (*(u8 *)(editor + 0xcb0) & ~1);
-  *(u8 *)(editor + 0x58) = (*(u8 *)(editor + 0x58) | 128);
-  RestartControlAnimation(editor + 0x38, 8);
+
+/* The length picker's cancel button (lengthWidgets[LENGTH_BUTTON_CANCEL]):
+ * the OK button's animation stops and the scene's control closes with
+ * input locked (MAKER_CB_RESTORE_PANELS shows the panels again); the
+ * choice goes back to the game's length and the picker's blink starts
+ * over. */
+extern "C" void CancelMakerGameLength(MicrogameMaker *scene, MakerWidget *button) {
+  ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
+  SetAnimationActive(&scene->lengthWidgets[LENGTH_BUTTON_OK], 0);
+  MAKER_BASE_WIDGET_FLAGS(scene) &= ~MAKER_ACTIVE;
+  scene->base.control.flags |= MAKER_LOCKED;
+  RestartControlAnimation(&scene->base.control, MAKER_ANIMATION_CLOSE);
   {
-    MemberCallbackRecord callback =
-        *(MemberCallbackRecord *)(target_021ecd00 + 0x320);
-    callback.encodedThisAdjustment -= 112;
-    *(MemberCallbackRecord *)(editor + 0xec) = callback;
+    SceneCallback done = gMakerCallbacks[MAKER_CB_RESTORE_PANELS];
+    done.adjust -= SCENE_CALLBACK_ADJUST;
+    scene->base.control.done = done;
   }
-  *(int *)(editor + 0x1e824) =
-      *(u8 *)(((*(int *)(gSaveManagerHigh + 0xb2c) + 57344) + 1541));
-  *(int *)(editor + 0x182f8) = 0;
+  scene->lengthChoice = (*(u8 **)(gSaveManagerHigh + MAKER_GAME_OFFSET))[MAKER_GAME_LENGTH];
+  scene->lengthPicker.timer = 0;
   {
-    MemberCallbackRecord callback =
-        *(MemberCallbackRecord *)(target_021ecd00 + 0x368);
-    callback.encodedThisAdjustment -= 112;
-    *(MemberCallbackRecord *)(editor + 0x18348) = callback;
+    SceneCallback step = gMakerCallbacks[MAKER_CB_LENGTH_BLINK_B];
+    step.adjust -= SCENE_CALLBACK_ADJUST;
+    scene->lengthPicker.step = step;
   }
 }

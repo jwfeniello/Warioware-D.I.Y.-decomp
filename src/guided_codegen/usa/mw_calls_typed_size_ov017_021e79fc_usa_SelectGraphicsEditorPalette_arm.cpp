@@ -39,7 +39,7 @@ extern "C" void SelectGraphicsPageItem(GraphicsEditor *editor) {
     BuildRotatedStampImage(editor, 24);
     int lastCategory = 0;
     if (!editor->subEdit) {
-      int recordSlot = gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT || gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT_PART;
+      int recordSlot = gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL || gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL_PART;
       if (editor->stampCategoryGroup.selected == 4 - (!recordSlot))
         lastCategory = 1;
     }

@@ -5,7 +5,7 @@
 #define GetMessageString target_0200c3cc
 #define ActivateButtonAndPlaySound target_02037bd4
 #define SizePromptToText target_020388fc
-#define ConfigurePromptActions_02038290 target_02038290
+#define ShowPromptChoice2 target_02038290
 /* NAMES END */
 
 #include "src/guided_codegen/usa/ov018_sound_panel.h"
@@ -16,7 +16,7 @@ extern u8 gMessageBank[];
 int GetMessageString(u8 *, int);
 void ActivateButtonAndPlaySound(ArrangementScene *, MusicWidget *, int, int, int),
     SizePromptToText(ArrangementScene *, MusicImage *, int, int, int, int, int, int),
-    ConfigurePromptActions_02038290(ArrangementScene *, int, MemberCallbackRecord, MemberCallbackRecord,
+    ShowPromptChoice2(ArrangementScene *, int, MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord);
 }
@@ -37,7 +37,7 @@ extern "C" void SetupPanelPrompt_021ef5b0(ArrangementScene *scene, MusicWidget *
   SizePromptToText(scene, &scene->images[1],
                   GetMessageString(gMessageBank, 0x160003), 544, 1, 11, 12,
                   20);
-  ConfigurePromptActions_02038290(scene, 0, panelCallback(71), panelCallback(28),
+  ShowPromptChoice2(scene, 0, panelCallback(71), panelCallback(28),
                   gNoCallback, gNoCallback, gNoCallback);
   scene->listA834.flags |= 0x80;
 }

@@ -1,24 +1,28 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define GetEntryTextValue main_02042d58_usa_ast
-#define GetEntryTextChar target_0202a6a0
+#define GetCaseDay main_02042d58_usa_ast
+#define GetItemObtainedDay target_0202a6a0
 /* NAMES END */
+#include "wwdiy/menu_ui.h"
 typedef unsigned int u32;
 typedef unsigned short u16;
 
-extern unsigned short GetEntryTextChar();
+/* SaveRecord.obtainedDay[kind][slot] (0 for a slot out of range). */
+extern unsigned short GetItemObtainedDay();
 
-unsigned short GetEntryTextValue(void *a1, void *a2, int *a3, int a4)
+/* The creation's day for the case's date: with unknown1CC ==
+ * CASE_DATE_OBTAINED the day the save record's item `slot` was obtained,
+ * else the CreationHeader's u16 at 0xAC (header). */
+unsigned short GetCaseDay(CreationCase *box, const u16 *header, int *record, int slot)
 {
-  u32 new_var;
-  if ((*(((u32 *) a1) + 115)) == 1)
+  u32 kind;
+  if (box->unknown1CC == CASE_DATE_OBTAINED)
   {
-    new_var = *(((u32 *) a1) + 114);
-    return GetEntryTextChar(a3, new_var, a4);
+    kind = box->kind;
+    return GetItemObtainedDay(record, kind, slot);
   }
   else
   {
-    return *(((u16 *) a2) + 86);
+    return header[0xAC / 2];
   }
 }
-

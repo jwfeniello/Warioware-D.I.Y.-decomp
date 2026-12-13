@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LeavePlayScene ov020_021e40cc_usa_CommitSceneProgress
 #define PlaySoundEffectAlt target_02005bb0
-#define SetSceneDirtyFlag target_020022b0
+#define ReturnToPreviousScene target_020022b0
 #define CommitSaveWithWorkerSync target_0202c25c
 /* NAMES END */
 #include "wwdiy/microgame_play.h"
@@ -12,7 +12,7 @@ extern unsigned char target_021a2b3c[];
 extern SaveManager gSaveManager;
 extern u8 gSaveMenuEntryState[MENU_ENTRIES];
 extern SaveManagerHigh gSaveManagerHigh;
-void SetSceneDirtyFlag(void *), PlaySoundEffectAlt(unsigned char *, int),
+void ReturnToPreviousScene(void *), PlaySoundEffectAlt(unsigned char *, int),
     CommitSaveWithWorkerSync(SaveManager *);
 }
 
@@ -24,13 +24,13 @@ void SetSceneDirtyFlag(void *), PlaySoundEffectAlt(unsigned char *, int),
 #define MENU_ENTRY_CLEARED 2
 
 /* Step PLAY_STEP_LEAVE (and PLAY_STEP_LEAVE_AFTER_FADE): leaves the scene.
- * Flags the scene's manager (SetSceneDirtyFlag), stops the two music
+ * Flags the scene's manager (ReturnToPreviousScene), stops the two music
  * players and the effect sounds, and in the set modes marks the menu entry
  * gPlaySet cleared (state 2). In PLAY_MODE_SETS that marks the save dirty
  * when it changes, and a dirty save is written (CommitSaveWithWorkerSync)
  * in every mode but PLAY_MODE_SETS_TO_BOSS. */
 extern "C" void LeavePlayScene(MicrogamePlay *play) {
-  SetSceneDirtyFlag(play->manager);
+  ReturnToPreviousScene(play->manager);
   target_021a2b3c[LID_STATE_BYTE] |= LID_STATE_PLAYING;
   PlaySoundEffectAlt(play->music, 0);
   PlaySoundEffectAlt(play->music2, 0);

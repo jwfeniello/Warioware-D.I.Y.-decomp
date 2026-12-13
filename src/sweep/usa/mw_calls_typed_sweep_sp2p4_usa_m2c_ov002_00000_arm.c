@@ -4,32 +4,33 @@
 #define MoveControlToControl target_0200ef78
 #define MoveSpriteToObjectPos target_0200f144
 #define PlayEntrySoundEffect_021e66b0 target_021e66b0
-#define UpdateMenuEntryTabsAndPreview target_021e832c
-#define DrawMenuEntryDetails target_021e8550
+#define RefreshRankingTabs target_021e832c
+#define DrawSalesRanking target_021e8550
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/shop.h"
 
+/* Declared without prototypes, as the matched code was compiled. */
  MoveControlToControl();
  MoveSpriteToObjectPos();
  PlayEntrySoundEffect_021e66b0();
- UpdateMenuEntryTabsAndPreview();
- DrawMenuEntryDetails();
-extern s32 target_021a2cc0;
-extern s32 target_021a2cc4;
+ RefreshRankingTabs();
+ DrawSalesRanking();
+extern s32 gShopEntryTab;
+extern s32 gShopSlot;
 
-void MoveMenuEntryCursor(void *arg0, void *arg1) {
-    if (target_021a2cc0 == M2C_FIELD(arg1, u8 *, 0xBC)) {
+/* Callback of a tab sprite of the entry list: switches to its tab, moves the
+ * tab marker (tabSprites[7]) to it and the cursor (entrySprites[20]) to the
+ * first entry, then redraws the tabs and the details. */
+void MoveMenuEntryCursor(ShopScene *scene, MenuSprite *tab) {
+    if (gShopEntryTab == tab->id) {
         return;
     }
-    PlayEntrySoundEffect_021e66b0(arg0, arg1, 0);
-    target_021a2cc0 = (s32) M2C_FIELD(arg1, u8 *, 0xBC);
-    target_021a2cc4 = 0;
-    MoveSpriteToObjectPos(((void *)arg0) + 0x7684, arg1, 8, 4);
-    MoveControlToControl(((void *)arg0) + 0xADFC, (target_021a2cc4 * 0x170) + (s32) (((void *)arg0) + 0x913C));
-    UpdateMenuEntryTabsAndPreview(arg0, 0);
-    DrawMenuEntryDetails(arg0);
+    PlayEntrySoundEffect_021e66b0(scene, tab, 0);
+    gShopEntryTab = (s32) tab->id;
+    gShopSlot = 0;
+    MoveSpriteToObjectPos(&scene->tabSprites[7], tab, 8, 4);
+    MoveControlToControl(&scene->entrySprites[20], &scene->entrySprites[gShopSlot]);
+    RefreshRankingTabs(scene, 0);
+    DrawSalesRanking(scene);
 }
-

@@ -3,6 +3,7 @@
 #define GetMessageString target_0200c3cc
 #define DrawCommandDescription target_021f4abc
 #define SetControlVisibility target_0200ea20
+#define gSaveWriteRecord target_021cb850
 #define CopyClampedBufferRange target_01ff8488
 #define InitCanvasSurface target_01ff82f0
 #define FillCanvas target_01ff8398
@@ -20,11 +21,11 @@ typedef unsigned char u8;
 #define S32(b, o) (*(s32 *)((u8 *)(b) + (o)))
 #define CUR (S32(self, 0x2b860))
 #define LIST (self + 0x2578)
-#define PAGE(entry) ((u8 *)target_021cb850 + 0xbb89 + S32(self, 0x2b768) * 0x2d0 + (entry) * 0x78)
+#define PAGE(entry) ((u8 *)gSaveWriteRecord + 0xbb89 + S32(self, 0x2b768) * 0x2d0 + (entry) * 0x78)
 #define ROW(n, v) CopyClampedBufferRange(LIST, (n) * 0x380, S32(self, 0x2504), (v), 0x380)
 
 extern "C" {
-extern u8 *target_021cb850;
+extern u8 *gSaveWriteRecord;
 extern u8 target_021a0a50[];
 extern u8 gMessageBank[];
 void SetControlVisibility(void *p, s32 v);

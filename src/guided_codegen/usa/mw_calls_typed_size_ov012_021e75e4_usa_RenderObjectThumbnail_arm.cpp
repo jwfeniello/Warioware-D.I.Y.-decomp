@@ -8,27 +8,35 @@
 #define FillCanvas target_01ff8398
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/microgame_maker.h"
 extern "C" {
-int IsObjectSlotUsed(u8 *, int), GetObjectSize(u8 *, int),
-    GetTiledPixel4bpp(u8 *, int, int, int);
-u8 *GetObjectFrameTiles_02031498(u8 *, int, int, int);
-void FillCanvas(u8 *, int), SetCanvasPixel(u8 *, int, int, int);
+int IsObjectSlotUsed(u8 *game, int object), GetObjectSize(u8 *game, int object),
+    GetTiledPixel4bpp(u8 *tiles, int x, int y, int widthTiles);
+u8 *GetObjectFrameTiles_02031498(u8 *game, int object, int animation, int frame);
+void FillCanvas(u8 *canvas, int color), SetCanvasPixel(u8 *canvas, int x, int y, int color);
 }
 
-extern "C" void RenderObjectThumbnail(void *, u8 *save,
-                                                         u8 *image, int slot,
-                                                         int frame) {
-  if (!IsObjectSlotUsed(save, slot) || !image)
+/* The thumbnail is 32 x 32 pixels. */
+#define THUMBNAIL_SIZE 32
+
+/* Draws the first frame of an animation of an object of `game` into the
+ * 32 x 32 canvas `image` (the animation chooser of an import): object
+ * size 0 (16 x 16) and 1 (32 x 32) are copied centred, size 2 (48 x 48)
+ * keeps two of every three pixels and size 3 (64 x 64) every other pixel.
+ * Nothing is drawn for an unused object or a missing frame. */
+extern "C" void RenderObjectThumbnail(MicrogameMaker *, u8 *game, u8 *image, int object,
+                                      int animation) {
+  if (!IsObjectSlotUsed(game, object) || !image)
     return;
-  u8 *pixels = GetObjectFrameTiles_02031498(save, slot, frame, 0);
+  u8 *pixels = GetObjectFrameTiles_02031498(game, object, animation, 0);
   if (!pixels)
     return;
   FillCanvas(image, 0);
-  int size = GetObjectSize(save, slot);
-  int tiles = (size + 1) * 2;
+  int size = GetObjectSize(game, object);
+  int tiles = (size + 1) * 2; /* the frame's width in 8-pixel tiles */
   switch (size) {
   case 0: {
-    int offset = (32 - tiles * 8) / 2;
+    int offset = (THUMBNAIL_SIZE - tiles * 8) / 2;
     for (int y = 0; y < 16; y++)
       for (int x = 0; x < 16; x++) {
         SetCanvasPixel(image, x + offset, y + offset,
@@ -37,7 +45,7 @@ extern "C" void RenderObjectThumbnail(void *, u8 *save,
     break;
   }
   case 1: {
-    int offset = (32 - tiles * 8) / 2;
+    int offset = (THUMBNAIL_SIZE - tiles * 8) / 2;
     for (int y = 0; y < 32; y++)
       for (int x = 0; x < 32; x++) {
         SetCanvasPixel(image, x + offset, y + offset,
@@ -70,6 +78,8 @@ extern "C" void RenderObjectThumbnail(void *, u8 *save,
     }
     break;
   case 3: {
+    /* Unsigned counters in do-while loops: two for loops over ints compile
+     * differently. */
     unsigned x, y;
     y = 0;
     do {

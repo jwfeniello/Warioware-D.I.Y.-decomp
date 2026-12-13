@@ -4,6 +4,7 @@
 #define GetTouchPosition target_020059b4
 #define PlaySoundEffect target_02005ba4
 /* NAMES END */
+#include "wwdiy/record_player.h"
 typedef unsigned char u8;
 extern "C" {
 extern u8 gTouchInput[];
@@ -11,25 +12,28 @@ unsigned short *GetTouchPosition(void *);
 void PlaySoundEffect(void *, int);
 }
 
-extern "C" void DragRecordVolumeSlider(u8 *s, u8 *widget) {
-  int x = *(int *)(s + 0x11f5c) +
-          (*GetTouchPosition(gTouchInput) - *(int *)(s + 0x11f54));
-  if (x > 243)
-    x = 243;
-  if (x < 197)
-    x = 197;
-  *(short *)(widget + 20) = x;
-  int prev = (*(int *)(s + 0x11f34));
-  (*(int *)(s + 0x11f34)) = ((x - 197) << 12) / 46;
-  if (x >= 243)
-    (*(int *)(s + 0x11f34)) = 4096;
-  if (x <= 197)
-    (*(int *)(s + 0x11f34)) = 0;
+/* Called every frame while the volume knob is held: moves the knob with the
+ * stylus between RECORD_VOLUME_LEFT and RECORD_VOLUME_RIGHT, sets the volume
+ * (0-0x1000) from its place, and ticks when the volume crosses one of 16
+ * marks. */
+extern "C" void DragRecordVolumeSlider(RecordPlayer *player, RecordSprite *knob) {
+  int x = player->volumeKnobX + (*GetTouchPosition(gTouchInput) - player->touchX);
+  if (x > RECORD_VOLUME_RIGHT)
+    x = RECORD_VOLUME_RIGHT;
+  if (x < RECORD_VOLUME_LEFT)
+    x = RECORD_VOLUME_LEFT;
+  knob->x = x;
+  int prev = player->volume;
+  player->volume = ((x - RECORD_VOLUME_LEFT) << 12) / (RECORD_VOLUME_RIGHT - RECORD_VOLUME_LEFT);
+  if (x >= RECORD_VOLUME_RIGHT)
+    player->volume = 4096;
+  if (x <= RECORD_VOLUME_LEFT)
+    player->volume = 0;
   for (int i = 0; i < 16; i++) {
     int threshold = (i << 12) / 16;
-    if ((prev < threshold && (*(int *)(s + 0x11f34)) >= threshold) ||
-        (prev >= threshold && (*(int *)(s + 0x11f34)) < threshold)) {
-      PlaySoundEffect(s + 0xf350, 58);
+    if ((prev < threshold && player->volume >= threshold) ||
+        (prev >= threshold && player->volume < threshold)) {
+      PlaySoundEffect(player->sound, RECORD_SOUND_KNOB_TICK);
       return;
     }
   }

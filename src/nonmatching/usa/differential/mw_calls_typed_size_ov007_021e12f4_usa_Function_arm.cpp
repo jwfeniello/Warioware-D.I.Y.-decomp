@@ -1,13 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DropRecordListRow ov007_021e12f4_usa_Function
 #define gNoCallback target_020bfc00
 #define CopyWordPair_021e16f4 target_021e16f4
 #define PlaySoundEffectAlt target_02005bb0
 #define PlaySoundEffect target_02005ba4
 #define SetControlVisibility target_0200ea20
-#define OpenSelectedRecordSlot target_021e2be8
+#define LoadPlaylistRecord target_021e2be8
 #define DrawRecordCardLabels target_021e30b0
-#define ComputePlaybackTempoStep target_021e40bc
-#define UpdateSceneControls_021e3714 target_021e3714
+#define SetRecordBeatSpeed target_021e40bc
+#define StopRecordPlayback target_021e3714
 #define InitTempoTiming target_020346e8
 /* NAMES END */
 typedef unsigned char u8;
@@ -27,14 +28,14 @@ void PlaySoundEffectAlt(u8 *, s32);
 void PlaySoundEffect(u8 *, s32);
 void SetControlVisibility(u8 *, s32);
 void CopyWordPair_021e16f4(u8 *, u8 *);
-s32 OpenSelectedRecordSlot(u8 *, s32);
+s32 LoadPlaylistRecord(u8 *, s32);
 void DrawRecordCardLabels(u8 *);
-void ComputePlaybackTempoStep(u8 *);
-void UpdateSceneControls_021e3714(u8 *);
+void SetRecordBeatSpeed(u8 *);
+void StopRecordPlayback(u8 *);
 void InitTempoTiming(u8 *, s32);
 }
 
-extern "C" void ov007_021e12f4_usa_Function(u8 *s, u8 *w)
+extern "C" void DropRecordListRow(u8 *s, u8 *w)
 {
     s32 save[2];
     W(w, 0x74) = gNoCallback[0];
@@ -113,15 +114,15 @@ extern "C" void ov007_021e12f4_usa_Function(u8 *s, u8 *w)
         }
     }
     W(s, 0x11c38) = 8;
-    if (OpenSelectedRecordSlot(s, W(s, 0x11c44 + W(s, 0x11c40) * 4)) != 0) {
+    if (LoadPlaylistRecord(s, W(s, 0x11c44 + W(s, 0x11c40) * 4)) != 0) {
         DrawRecordCardLabels(s);
         u8 *p = *(u8 **)(s + 0x11fb0);
         W(s, 0x11f18) = p[0x100];
         s32 b = (*(u8 **)(s + 0x11fb0))[0x101];
         W(s, 0x11f1c) = (b == -1) ? 0x78 : b * 10 + 0x3c;
-        ComputePlaybackTempoStep(s);
+        SetRecordBeatSpeed(s);
     } else {
-        UpdateSceneControls_021e3714(s);
+        StopRecordPlayback(s);
     }
     InitTempoTiming(s + 0x11f14, 0);
 }

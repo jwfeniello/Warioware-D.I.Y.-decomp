@@ -1,61 +1,65 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateObjectCapacityDigits ov012_021e85ec_usa_UpdateObjectCapacityDigits
+#define ShowMakerObjectCost ov012_021e85ec_usa_UpdateObjectCapacityDigits
 #define SetControlVisibility target_0200ea20
-#define _s32_div_f target_020b3f68
 #define SetSpriteAnimationIndex target_0200aa2c
+#define _s32_div_f target_020b3f68
 #define gSaveManagerHigh target_021cad24
 #define CountObjectArtBlocks target_02031188
 #define CountArtBlocks target_02031200
 #define SetEntryAnimation target_02011960
 /* NAMES END */
 typedef unsigned char u8;
-struct Flags {
-  u8 low : 3, enabled : 1, rest : 4;
-};
+#include "wwdiy/microgame_maker.h"
 extern "C" {
 extern u8 gSaveManagerHigh[];
-extern int target_021a2c98;
-int CountObjectArtBlocks(u8 *, int);
-int CountArtBlocks(u8 *, int, int);
-long long _s32_div_f(int, int);
-void SetEntryAnimation(u8 *, int, int), SetControlVisibility(u8 *, int),
-    SetSpriteAnimationIndex(u8 *, short);
+extern int gMakerObject;
+int CountObjectArtBlocks(u8 *game, int object);
+int CountArtBlocks(u8 *game, int object, int animation);
+/* The runtime division helper: the quotient in the low word (r0), the
+ * remainder in the high word (r1). */
+long long _s32_div_f(int dividend, int divisor);
+void SetEntryAnimation(void *control, int animation, int frame), SetControlVisibility(void *control, int visible),
+    SetSpriteAnimationIndex(u8 *image, short animation);
 }
 
-extern "C" void UpdateObjectCapacityDigits(u8 *scene) {
-  int count;
+/* Plain / and % compile to other code here. */
+#define QUOTIENT(a, b) ((int)_s32_div_f((a), (b)))
+#define REMAINDER(a, b) ((int)(_s32_div_f((a), (b)) >> 32))
+
+/* Shows the cost of the object gMakerObject on costDigits: its art blocks,
+ * or during an import (the animation chooser shown) the blocks of the
+ * animations marked "Gimme"; a free object shows copyCost instead of 0.
+ * The label shows which; the digits are hidden for 0, and the leading
+ * zeros too. The visibility bit is read as a bit field: the mask form
+ * compiles to a different test. */
+extern "C" void ShowMakerObjectCost(MicrogameMaker *scene) {
+  int cost;
   int i;
-  u8 **owner;
-  owner = (u8 **)(gSaveManagerHigh + 0xb2c);
-  count = CountObjectArtBlocks(*owner, target_021a2c98);
-  if (((Flags *)(scene + 0x63ec))->enabled) {
-    count = 0;
-    for (i = 0; i < 4; i++)
-      if ((scene + i)[0x1e828])
-        count += CountArtBlocks(*owner, target_021a2c98, i);
+  u8 **game;
+  game = (u8 **)(gSaveManagerHigh + MAKER_GAME_OFFSET);
+  cost = CountObjectArtBlocks(*game, gMakerObject);
+  if (MENU_CONTROL_BITS(&scene->importAnimationList)->visible) {
+    cost = 0;
+    for (i = 0; i < MAKER_ANIMATIONS; i++)
+      if (scene->importAnimations[i])
+        cost += CountArtBlocks(*game, gMakerObject, i);
   }
-  SetEntryAnimation(scene + 0xd134, 0, ((Flags *)(scene + 0x63ec))->enabled != 0);
-  if (!((Flags *)(scene + 0x63ec))->enabled && !count)
-    count = *(int *)(scene + 0x1e814);
-  SetControlVisibility(scene + 53556, count ? 1 : 0);
-  SetControlVisibility(scene + 53924, count ? 1 : 0);
-  SetControlVisibility(scene + 54292, count ? 1 : 0);
-  SetControlVisibility(scene + 54660, count ? 1 : 0);
-  if (!count)
+  SetEntryAnimation(&scene->costDigits[0], 0, MENU_CONTROL_BITS(&scene->importAnimationList)->visible != 0);
+  if (!MENU_CONTROL_BITS(&scene->importAnimationList)->visible && !cost)
+    cost = scene->copyCost;
+  SetControlVisibility(&scene->costDigits[0], cost ? 1 : 0);
+  SetControlVisibility(&scene->costDigits[CAPACITY_ONES], cost ? 1 : 0);
+  SetControlVisibility(&scene->costDigits[CAPACITY_TENS], cost ? 1 : 0);
+  SetControlVisibility(&scene->costDigits[CAPACITY_HUNDREDS], cost ? 1 : 0);
+  if (!cost)
     return;
-  SetSpriteAnimationIndex(scene + 54124,
-                  (short)((int)(_s32_div_f(count, 10) >> 32) + 147));
-  SetSpriteAnimationIndex(
-      scene + 54492,
-      (short)((int)(_s32_div_f((int)_s32_div_f(count, 10), 10) >>
-                    32) +
-              147));
-  SetSpriteAnimationIndex(
-      scene + 54860,
-      (short)((int)(_s32_div_f((int)_s32_div_f(count, 100), 10) >>
-                    32) +
-              147));
-  SetControlVisibility(scene + 0xd2a4, 1);
-  SetControlVisibility(scene + 0xd414, count >= 10);
-  SetControlVisibility(scene + 0xd584, count >= 100);
+  SetSpriteAnimationIndex(scene->costDigits[CAPACITY_ONES].image,
+                          (short)(REMAINDER(cost, 10) + CAPACITY_DIGIT_ANIMATION));
+  SetSpriteAnimationIndex(scene->costDigits[CAPACITY_TENS].image,
+                          (short)(REMAINDER(QUOTIENT(cost, 10), 10) + CAPACITY_DIGIT_ANIMATION));
+  SetSpriteAnimationIndex(scene->costDigits[CAPACITY_HUNDREDS].image,
+                          (short)(REMAINDER(QUOTIENT(cost, 100), 10) + CAPACITY_DIGIT_ANIMATION));
+  SetControlVisibility(&scene->costDigits[CAPACITY_ONES], 1);
+  SetControlVisibility(&scene->costDigits[CAPACITY_TENS], cost >= 10);
+  SetControlVisibility(&scene->costDigits[CAPACITY_HUNDREDS], cost >= 100);
 }

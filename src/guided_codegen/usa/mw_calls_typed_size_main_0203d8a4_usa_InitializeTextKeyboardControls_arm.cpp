@@ -1,103 +1,118 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitializeTextKeyboardControls main_0203d8a4_usa_InitializeTextKeyboardControls
+#define LayoutShelf main_0203d8a4_usa_InitializeTextKeyboardControls
+#define gShelfHandlers target_020c1bf4
 #define AttachChildToVector_02010eb0 target_02010eb0
 #define SetSpriteAnimParams target_020118bc
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
-#define gScreens target_020c94f4
-#define ReleaseTextKeyboardResources target_0203dc58
+#define gShelfButtonLayouts target_020c1dbc
+#define ReleaseShelf target_0203dc58
 #define AllocateTileBuffer target_02008d08
 #define SetControlPositionAndRefresh target_0200ef44
 #define AttachSpriteWidgetToVector target_020114b0
 #define UpdateKeyboardPageArrows target_0203fe00
-#define PositionKeyboardKeyControl target_0203ff2c
+#define MoveShelfSlotCursor target_0203ff2c
 /* NAMES END */
-#include "src/guided_codegen/usa/member_callback.h"
+#include "wwdiy/menu_ui.h"
 typedef unsigned char u8;
 extern "C" {
-extern u8 gScreens[], target_021a0af8[], target_020c1dbc[];
-extern MemberCallbackRecord target_020c1bf4[];
-void ReleaseTextKeyboardResources(u8 *), AllocateTileBuffer(u8 *, int),
-    SetControlPositionAndRefresh(u8 *, int, int), SetSpriteAnimParams(u8 *, int, int, int),
-    SetSpriteAnimationIndex(u8 *, int), SetControlVisibility(u8 *, int),
-    AttachChildToVector_02010eb0(u8 *, u8 *),
-    AttachSpriteWidgetToVector(u8 *, u8 *, u8 *, int, u8 *, int, int, int),
-    UpdateKeyboardPageArrows(u8 *), PositionKeyboardKeyControl(u8 *, int);
+extern MenuLayout gShelfButtonLayouts[];      /* the layout table of Shelf.buttons */
+extern SceneCallback gShelfHandlers[];   /* the shelf's callback table, enum ShelfHandler */
+void ReleaseShelf(Shelf *), AllocateTileBuffer(BgLayer *, int),
+    SetControlPositionAndRefresh(void *, int, int), SetSpriteAnimParams(MenuSprite *, int, int, int),
+    SetSpriteAnimationIndex(u8 *, int), SetControlVisibility(void *, int),
+    AttachChildToVector_02010eb0(void *, void *),
+    AttachSpriteWidgetToVector(MenuList *, MenuSprite *, MenuLayout *, int, Shelf *, int, int, int),
+    UpdateKeyboardPageArrows(Shelf *), MoveShelfSlotCursor(Shelf *, int);
 }
-struct Key {
-  u8 body[0x174];
-};
 
-extern "C" void InitializeTextKeyboardControls(u8 *s) {
-  ReleaseTextKeyboardResources(s);
-  *(int *)(gScreens + 0x34) = 1;
-  AllocateTileBuffer(target_021a0af8, 3);
-  SetControlPositionAndRefresh(s + 0x8804, 0, -2);
-  *(u8 **)(s + 0x885c) = s;
-  *(MemberCallbackRecord *)(s + 0x8860) = target_020c1bf4[0];
-  SetSpriteAnimParams(s + 38196, *(int *)(s + 0xd8), *(int *)(s + 0xdc),
-                  *(unsigned short *)(s + 0xe0));
-  SetSpriteAnimationIndex(s + 38396, 147);
-  SetControlVisibility(s + 38196, 0);
-  *(short *)(s + 0x954e) = 16;
-  *(short *)(s + 0x9550) = 16;
-  s[0x954c] = 255;
-  AttachChildToVector_02010eb0(s + 0x8804, s + 38196);
-  *(int *)(s + 0x953c) = 0;
-  *(u8 **)(s + 0x958c) = s;
-  SetSpriteAnimParams(s + 34452, *(int *)(s + 0xd8), *(int *)(s + 0xdc),
-                  *(unsigned short *)(s + 0xe0));
-  SetSpriteAnimationIndex(s + 34652, 142);
-  SetControlVisibility(s + 34452, 0);
-  s[0x86ac] = 1;
-  AttachChildToVector_02010eb0(s + 0x8804, s + 34452);
-  SetSpriteAnimParams(s + 34084, *(int *)(s + 0xd8), *(int *)(s + 0xdc),
-                  *(unsigned short *)(s + 0xe0));
-  SetSpriteAnimationIndex(s + 34284, 141);
-  AttachChildToVector_02010eb0(s + 0x8804, s + 34084);
-  SetSpriteAnimParams(s + 38564, *(int *)(s + 0xd8), *(int *)(s + 0xdc),
-                  *(unsigned short *)(s + 0xe0));
-  SetSpriteAnimationIndex(s + 38764, 148);
-  SetControlVisibility(s + 38564, 0);
-  *(short *)(s + 0x96b8) = 32;
-  *(short *)(s + 0x96ba) = 34;
-  *(short *)(s + 0x96be) = 16;
-  *(short *)(s + 0x96c0) = 16;
-  AttachChildToVector_02010eb0(s + 0x8804, s + 38564);
-  *(int *)(s + 0x96ac) = 0;
-  SetSpriteAnimParams(s + 38932, *(int *)(s + 0xd8), *(int *)(s + 0xdc),
-                  *(unsigned short *)(s + 0xe0));
-  SetSpriteAnimationIndex(s + 39132, 0);
-  SetControlVisibility(s + 38932, s[0x99b4]);
-  AttachChildToVector_02010eb0(s + 0x8804, s + 38932);
+#define SHELF_ANIM_SPRITE_9534 147
+#define SHELF_ANIM_ORIGIN_MARK 142
+#define SHELF_ANIM_SLOT_CURSOR 141
+#define SHELF_ANIM_EXTRA_SLOT_BUTTON 148
+#define SHELF_ANIM_SLOT_MARK 0
+
+/* Loads the shelf after its sprite files are set (SetPositionAndUpdate,
+ * 0x0203d88c, stores palette, characters and firstTile and jumps here):
+ * releases what was loaded, sets up the strip and its step, builds the single sprites and
+ * the 91 items (hidden, 16 x 16, each with its press, drop and drag
+ * handlers), builds the page buttons from their layout table, attaches the
+ * two lists to the shelf, and draws the arrows and the selected slot. */
+extern "C" void LayoutShelf(Shelf *shelf) {
+  ReleaseShelf(shelf);
+  /* gScreens[0] + 0x34: not named in wwdiy/scene.h. */
+  *(int *)((u8 *)gScreens + 0x34) = 1;
+  AllocateTileBuffer(&gMainBg2, 3);
+  SetControlPositionAndRefresh(&shelf->strip, 0, -2);
+  shelf->strip.receiver = shelf;
+  shelf->strip.step = gShelfHandlers[SHELF_HANDLER_STRIP_STEP];
+  SetSpriteAnimParams(&shelf->sprite9534, shelf->palette, shelf->characters,
+                  shelf->firstTile);
+  SetSpriteAnimationIndex(shelf->sprite9534.image, SHELF_ANIM_SPRITE_9534);
+  SetControlVisibility(&shelf->sprite9534, 0);
+  shelf->sprite9534.touchWidth = 16;
+  shelf->sprite9534.touchHeight = 16;
+  shelf->sprite9534.order = 255;
+  AttachChildToVector_02010eb0(&shelf->strip, &shelf->sprite9534);
+  shelf->sprite9534.parent = 0;
+  shelf->sprite9534.receiver = shelf;
+  SetSpriteAnimParams(&shelf->originMark, shelf->palette, shelf->characters,
+                  shelf->firstTile);
+  SetSpriteAnimationIndex(shelf->originMark.image, SHELF_ANIM_ORIGIN_MARK);
+  SetControlVisibility(&shelf->originMark, 0);
+  shelf->originMark.order = 1;
+  AttachChildToVector_02010eb0(&shelf->strip, &shelf->originMark);
+  SetSpriteAnimParams(&shelf->slotCursor, shelf->palette, shelf->characters,
+                  shelf->firstTile);
+  SetSpriteAnimationIndex(shelf->slotCursor.image, SHELF_ANIM_SLOT_CURSOR);
+  AttachChildToVector_02010eb0(&shelf->strip, &shelf->slotCursor);
+  SetSpriteAnimParams(&shelf->extraSlotButton, shelf->palette, shelf->characters,
+                  shelf->firstTile);
+  SetSpriteAnimationIndex(shelf->extraSlotButton.image, SHELF_ANIM_EXTRA_SLOT_BUTTON);
+  SetControlVisibility(&shelf->extraSlotButton, 0);
+  shelf->extraSlotButton.x = SHELF_EXTRA_SLOT_X;
+  shelf->extraSlotButton.y = SHELF_EXTRA_SLOT_Y;
+  shelf->extraSlotButton.touchWidth = 16;
+  shelf->extraSlotButton.touchHeight = 16;
+  AttachChildToVector_02010eb0(&shelf->strip, &shelf->extraSlotButton);
+  shelf->extraSlotButton.parent = 0;
+  SetSpriteAnimParams(&shelf->slotMark, shelf->palette, shelf->characters,
+                  shelf->firstTile);
+  SetSpriteAnimationIndex(shelf->slotMark.image, SHELF_ANIM_SLOT_MARK);
+  SetControlVisibility(&shelf->slotMark, shelf->showSlotMark);
+  AttachChildToVector_02010eb0(&shelf->strip, &shelf->slotMark);
   int i;
-  Key *keys = (Key *)(s + 0xe8);
-  int stride = 0x174;
-  for (i = 0; i < 91; ++i) {
-    u8 *key = s + 0xe8 + i * stride;
-    SetSpriteAnimParams(key, *(int *)(s + 0xd8), 0, *(unsigned short *)(s + 0xe0));
-    *((s + i * stride) + 420) = i;
-    *(short *)((s + i * stride) + 258) = 16;
-    *(short *)((s + i * stride) + 260) = 16;
-    *((s + i * stride) + 256) = i + 3;
-    SetControlVisibility(key, 0);
-    *(u8 **)((s + i * stride) + 320) = s;
-    *(MemberCallbackRecord *)((s + i * stride) + 340) = target_020c1bf4[26];
-    *(MemberCallbackRecord *)((s + i * stride) + 348) = target_020c1bf4[30];
-    *(MemberCallbackRecord *)((s + i * stride) + 372) = target_020c1bf4[29];
-    *(MemberCallbackRecord *)((s + i * stride) + 380) = target_020c1bf4[28];
-    AttachChildToVector_02010eb0(s + 0x8804, key);
+  /* The items are addressed as the shelf plus i * stride, plus the
+   * field's offset in the shelf: indexing shelf->media[i] compiles
+   * differently. */
+  int stride = sizeof(ShelfMedia);
+  for (i = 0; i < SHELF_ITEMS; ++i) {
+    ShelfMedia *media = (ShelfMedia *)((u8 *)shelf->media + i * stride);
+#define ITEM(field) (((ShelfMedia *)((u8 *)shelf + i * stride + 0xE8))->field)
+    SetSpriteAnimParams(&media->sprite, shelf->palette, 0, shelf->firstTile);
+    ITEM(sprite.id) = i;
+    ITEM(sprite.touchWidth) = 16;
+    ITEM(sprite.touchHeight) = 16;
+    ITEM(sprite.order) = i + 3;
+    SetControlVisibility(media, 0);
+    ITEM(sprite.receiver) = shelf;
+    ITEM(sprite.press) = gShelfHandlers[SHELF_HANDLER_ITEM_PRESS];
+    ITEM(sprite.release) = gShelfHandlers[SHELF_HANDLER_ITEM_DROP];
+    ITEM(sprite.hold8C) = gShelfHandlers[SHELF_HANDLER_ITEM_HOLD + 1];
+    ITEM(sprite.hold94) = gShelfHandlers[SHELF_HANDLER_ITEM_HOLD];
+#undef ITEM
+    AttachChildToVector_02010eb0(&shelf->strip, media);
   }
-  s[0x88d8] = 1;
-  AttachSpriteWidgetToVector(s + 0x88dc, s + 0x89b4, target_020c1dbc, 8, s,
-                  *(int *)(s + 0xd8), *(int *)(s + 0xdc),
-                  *(unsigned short *)(s + 0xe0));
-  *(u8 **)(s + 0x8934) = s;
-  *(MemberCallbackRecord *)(s + 35128) = target_020c1bf4[27];
-  *(MemberCallbackRecord *)(s + 37616) = target_020c1bf4[10];
-  *(MemberCallbackRecord *)(s + 37984) = target_020c1bf4[25];
-  AttachChildToVector_02010eb0(s, s + 0x8804);
-  AttachChildToVector_02010eb0(s, s + 0x88dc);
-  UpdateKeyboardPageArrows(s);
-  PositionKeyboardKeyControl(s, *(int *)(s + 0x9990));
+  shelf->strip.unknownD4 = 1;
+  AttachSpriteWidgetToVector(&shelf->buttonList, shelf->buttons, gShelfButtonLayouts, SHELF_BUTTONS, shelf,
+                  shelf->palette, shelf->characters,
+                  shelf->firstTile);
+  shelf->buttonList.receiver = shelf;
+  shelf->buttonList.step = gShelfHandlers[SHELF_HANDLER_PREVIEW];
+  shelf->buttons[SHELF_BUTTON_PREVIOUS].callback9C = gShelfHandlers[SHELF_HANDLER_PREVIOUS_PAGE];
+  shelf->buttons[SHELF_BUTTON_NEXT].callback9C = gShelfHandlers[SHELF_HANDLER_NEXT_PAGE];
+  AttachChildToVector_02010eb0(shelf, &shelf->strip);
+  AttachChildToVector_02010eb0(shelf, &shelf->buttonList);
+  UpdateKeyboardPageArrows(shelf);
+  MoveShelfSlotCursor(shelf, shelf->selected);
 }

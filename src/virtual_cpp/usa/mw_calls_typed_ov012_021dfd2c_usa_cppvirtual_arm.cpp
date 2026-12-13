@@ -16,10 +16,11 @@ struct DispatchSlot8 {
     virtual int method_8(...);
 };
 
-extern "C" void CallMember38Virtual08_021dfd2c(void *arg0)
-
+/* Calls virtual function 8 of the scene's control (scene + 0x38,
+ * SceneBase.control). */
+extern "C" void CallMember38Virtual08_021dfd2c(void *scene)
 {
-  ((DispatchSlot8 *)(((int)arg0 + 0x38)))->method_8();
+  ((DispatchSlot8 *)(((int)scene + 0x38)))->method_8();
   return;
 }
 

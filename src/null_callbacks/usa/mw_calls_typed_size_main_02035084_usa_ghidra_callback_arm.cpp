@@ -9,8 +9,8 @@
 #define ConstructMenuControlBase target_0200fe84_a1
 #define ConstructMenuControlBaseB target_0200feb4_a1
 #define InitMessageWindow target_020435b8_a1
-#define ConstructPanel target_02043d54_a1
-#define ConstructSceneControlBase target_02008c18_a1
+#define ConstructTutorialBalloon target_02043d54_a1
+#define ConstructTilemap target_02008c18_a1
 #define InitAudioStreamFields target_02016fac_a1
 /* NAMES END */
 #include "wwdiy/scene.h"
@@ -39,9 +39,9 @@ extern "C" void *InitSoundHandle(void *);
 extern "C" void *ConstructMenuControlBaseB(void *);
 extern "C" void *ConstructWidgetList_02011758(void *);
 extern "C" void *InitMessageWindow(void *);
-extern "C" void *ConstructPanel(void *);
+extern "C" void *ConstructTutorialBalloon(void *);
 extern "C" void ConstructImageBuffer(void *);
-extern "C" void ConstructSceneControlBase(void *);
+extern "C" void ConstructTilemap(void *);
 extern "C" void InitAudioStreamFields(void *);
 extern "C" void ConstructStreamBaseVirtual(void *, void *);
 
@@ -74,11 +74,11 @@ extern "C" void * ConstructSceneBase(SceneBase *scene, SceneVtables *vtables)
   ConstructWidget_0200dcd0(&scene->widgets[0]);
   ConstructWidget_0200dcd0(&scene->widgets[1]);
   ConstructWidget_0200dcd0(&scene->widgets[2]);
-  ConstructPanel(scene->panel);
-  InitAudioStreamFields(scene->audioStream);
+  ConstructTutorialBalloon(scene->panel);
+  InitAudioStreamFields(scene->helpText);
   ConstructImageBuffer(&scene->barImages[0]);
   ConstructImageBuffer(&scene->barImages[1]);
-  ConstructSceneControlBase(scene->barTilemap);
+  ConstructTilemap(scene->barTilemap);
   InitMessageWindow(scene->messageWindow);
   scene->sprites.files[0] = 0;
   scene->sprites.files[1] = 0;
@@ -119,9 +119,9 @@ extern "C" void * ConstructSceneBase(SceneBase *scene, SceneVtables *vtables)
   scene->barDefaultMessage = 0;
   scene->barPendingMessage = 0;
   scene->barText = 0;
-  scene->unknown23DC = 2;
-  scene->unknown23E0 = 2;
-  scene->unknown23E4 = 14;
+  scene->barPenX = 2;
+  scene->barPenY = 2;
+  scene->barColor = 14;
   scene->barAlternate = 1;
   scene->unknown23E6 = 1;
   scene->unknown24C0 = 0;

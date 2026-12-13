@@ -1,48 +1,58 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DrawSelectedRecordPreview ov014_021e1e3c_usa_DrawSelectedRecordPreview
 #define FillTilemapRange target_02008e20
-#define FillCanvas target_01ff8398
 #define DrawScaledTileMask target_01ff8f88
 #define InitPreviewDescriptor target_02016854
+#define gBgLayers target_021a0ad0
+#define FillCanvas target_01ff8398
 #define GetSpriteTileOffsetForEngine target_020168f8
 #define DrawTileGraphicToLayers target_020169b0
 #define DrawTiledWindow target_0200910c
-#define GetRecordSlotData target_02032274
-#define IsRecordSlotUsed target_021e2330
-#define gBgLayers target_021a0ad0
+#define GetComicPanel target_02032274
+#define IsComicPanelUsed target_021e2330
 /* NAMES END */
+#include "wwdiy/comic_home.h"
 typedef unsigned char u8;
+/* gBgLayers[7], sub BG3 (data_021a0b5c). */
+#define gSubBg3 target_021a0b5c
 extern "C" {
-extern u8 target_021a0b20[], target_021a0b5c[], *target_021cb850;
-void FillTilemapRange(u8 *, int), FillCanvas(u8 *, int),
-    DrawScaledTileMask(u8 *, u8 *, int, int, int),
-    InitPreviewDescriptor(u8 *, u8 *, int, int), GetSpriteTileOffsetForEngine(u8 *),
-    DrawTileGraphicToLayers(u8 *, int, int, int, int, int, int),
-    DrawTiledWindow(u8 *, int, int, int, int, u8 *);
-u8 *GetRecordSlotData(u8 *, int);
-int IsRecordSlotUsed(u8 *, u8 *, int);
+extern BgLayer gSubBg3;
+extern u8 *gSaveWriteRecord;
+void FillTilemapRange(BgLayer *, int), FillCanvas(CanvasSurface *, int),
+    DrawScaledTileMask(CanvasSurface *, u8 *, int, int, int),
+    InitPreviewDescriptor(ComicPreviewView *, CanvasSurface *, int, int), GetSpriteTileOffsetForEngine(ComicPreviewView *),
+    DrawTileGraphicToLayers(ComicPreviewView *, int, int, int, int, int, int),
+    DrawTiledWindow(BgLayer *, int, int, int, int, u8 *);
+u8 *GetComicPanel(u8 *, int);
+int IsComicPanelUsed(ComicHome *, u8 *, int);
 }
 
-extern "C" u8 gBgLayers[];
-extern "C" u8 target_021a0af8[];
-extern "C" u8 target_021a0b48[];
+/* Arguments of the drawing calls whose meaning is not known. */
+#define PREVIEW_MASK_ARGS 1, 1         /* DrawScaledTileMask, after the colour */
+#define PREVIEW_DESCRIPTOR_ARGS 39, 2  /* InitPreviewDescriptor */
 
-extern "C" void DrawSelectedRecordPreview(u8 *s) {
-  u8 *other = target_021a0b5c;
-  u8 *layer = gBgLayers + (80);
+/* Draws the shown panel of the shown comic large on the sub screen
+ * (proposed DrawComicPanelPreview): clears sub BG3 and BG0; for a used
+ * panel draws it into the preview image in colour COMIC_PREVIEW_COLOR,
+ * places that on BG0 at tile (4, 4) and frames it. The comic is read
+ * through a pointer to gSaveWriteRecord: reading the global twice
+ * compiles differently. */
+extern "C" void ov014_021e1e3c_usa_DrawSelectedRecordPreview(ComicHome *home) {
+  BgLayer *other = &gSubBg3;
+  BgLayer *layer = &gBgLayers[4]; /* sub BG0 */
   FillTilemapRange(other, 0);
   FillTilemapRange(layer, 0);
-  u8 **record = &target_021cb850;
-  u8 *data = *(u8 *volatile *)record;
-  int index = *(volatile int *)(s + 0x12968);
-  if (IsRecordSlotUsed(s, data, index)) {
-    FillCanvas(s + 0x2500, 0);
-    DrawScaledTileMask(s + 0x2500, GetRecordSlotData(*record, *(int *)(s + 0x12968)),
-                    14, 1, 1);
-    InitPreviewDescriptor(s + 0x730c, s + 0x2500, 39, 2);
-    *(u8 **)(s + 0x730c) = s + 0x2500;
-    GetSpriteTileOffsetForEngine(s + 0x730c);
-    DrawTileGraphicToLayers(s + 0x730c, 4, 4, 0, 1, 0, 0);
-    DrawTiledWindow(layer, 3, 3, 26, 18, s + 0x25c8);
+  u8 **record = &gSaveWriteRecord;
+  u8 *comic = *record;
+  int panel = home->shownPanel;
+  if (IsComicPanelUsed(home, comic, panel)) {
+    FillCanvas(&home->preview, 0);
+    DrawScaledTileMask(&home->preview, GetComicPanel(*record, home->shownPanel),
+                    COMIC_PREVIEW_COLOR, PREVIEW_MASK_ARGS);
+    InitPreviewDescriptor(&home->previewView, &home->preview, PREVIEW_DESCRIPTOR_ARGS);
+    home->previewView.image = &home->preview;
+    GetSpriteTileOffsetForEngine(&home->previewView);
+    DrawTileGraphicToLayers(&home->previewView, COMIC_PREVIEW_X, COMIC_PREVIEW_Y, 0, 1, 0, 0);
+    DrawTiledWindow(layer, COMIC_PREVIEW_FRAME_X, COMIC_PREVIEW_FRAME_Y, COMIC_PREVIEW_FRAME_WIDTH,
+                    COMIC_PREVIEW_FRAME_HEIGHT, home->previewFrame);
   }
 }

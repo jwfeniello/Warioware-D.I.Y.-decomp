@@ -2,9 +2,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CallMember38Virtual08_021deb18 ov006_021deb18_usa_cppvirtual
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/factory_settings.h"
 
-struct DispatchSlot8 {
+/* The scene control's virtual functions; only slot 8 is called here. */
+struct SceneControlMethods {
     virtual void method_0();
     virtual void method_1();
     virtual void method_2();
@@ -16,10 +17,10 @@ struct DispatchSlot8 {
     virtual int method_8(...);
 };
 
-extern "C" void CallMember38Virtual08_021deb18(void *arg0)
+/* A scene virtual function: calls slot 8 of the scene control. */
+extern "C" void CallMember38Virtual08_021deb18(FactoryScene *scene)
 
 {
-  ((DispatchSlot8 *)(((int)arg0 + 0x38)))->method_8();
+  ((SceneControlMethods *)&scene->base.control)->method_8();
   return;
 }
-

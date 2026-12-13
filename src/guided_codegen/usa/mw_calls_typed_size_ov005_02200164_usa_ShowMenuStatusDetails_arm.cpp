@@ -4,7 +4,7 @@
 #define ExpandTextMarkers target_0200c084
 #define gNoCallback target_020bfc00
 #define ShowTransferMenuPrompt target_021fcb2c
-#define ConfigurePromptWindow_020386ec target_020386ec
+#define ShowPromptPlain target_020386ec
 #define GetTransferContext_020263b8 target_020263b8
 #define Transfer_GetWord31B4 target_02026514
 #define Transfer_GetWord31B0 target_02026504
@@ -25,7 +25,7 @@
 #define RequestTransferChannelItem target_021ff748
 #define QueueTransferChannelRequest target_021ff5e0
 #define SelectTransferDialogSprites target_021fc8ec
-#define ConfigurePromptWindow_02038514 target_02038514
+#define ShowPromptSingleA target_02038514
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
@@ -34,7 +34,7 @@ extern MemberCallbackRecord target_02204fa0[], target_02205fa0[],
 void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
     StartTransferPromptAction(u8 *, MemberCallbackRecord),
     ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *),
-    ConfigurePromptWindow_020386ec(u8 *, u8 *, MemberCallbackRecord),
+    ShowPromptPlain(u8 *, u8 *, MemberCallbackRecord),
     PlaySoundEffect(u8 *, int), RequestTransferChannelItem(u8 *, u8),
     QueueTransferChannelRequest(u8 *, int, u8 *, int);
 u8 *SelectTransferDialogSprites(u8 *, int);
@@ -74,11 +74,11 @@ ShowMenuStatusDetails(u8 *s, MemberCallbackRecord action) {
   u8 *style = s + 0x28b60;
   ShowTransferMenuPrompt(s, message, window, style);
   if (modal)
-    ConfigurePromptWindow_020386ec(s, 0, gNoCallback);
+    ShowPromptPlain(s, 0, gNoCallback);
   else {
     MemberCallbackRecord cb = action;
     cb.encodedThisAdjustment -= 112;
-    ConfigurePromptWindow_02038514(s, cb, gNoCallback);
+    ShowPromptSingleA(s, cb, gNoCallback);
   }
   FreeTextStringBuffer(msg);
   ShowTransferErrorIndicator(s);

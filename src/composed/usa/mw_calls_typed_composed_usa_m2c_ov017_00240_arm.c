@@ -22,13 +22,13 @@ s32 GetCanvasClearColor(GraphicsEditor *editor) {
         return 0xE;
     case GRAPHICS_EDIT_OBJECT:
         return 0;
-    case GRAPHICS_EDIT_RECORD_SLOT:
+    case GRAPHICS_EDIT_COMIC_PANEL:
         return 0xE;
     case GRAPHICS_EDIT_BACKGROUND_PART:
         return 0xE;
     case GRAPHICS_EDIT_OBJECT_PART:
         return 0;
-    case GRAPHICS_EDIT_RECORD_SLOT_PART:
+    case GRAPHICS_EDIT_COMIC_PANEL_PART:
         return 0xE;
     default:
         return 0;

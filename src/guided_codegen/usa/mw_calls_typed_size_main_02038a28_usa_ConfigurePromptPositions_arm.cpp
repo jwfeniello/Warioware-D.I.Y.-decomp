@@ -1,14 +1,30 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ConfigurePromptPositions_02038a28 main_02038a28_usa_ConfigurePromptCallbacks
+#define ShowSizedPromptChoice2 main_02038a28_usa_ConfigurePromptCallbacks
 #define gNoCallback target_020bfc00
 #define SizePromptToText target_020388fc
-#define ConfigurePromptActions_02038290 target_02038290
+#define ShowPromptChoice2 target_02038290
 /* NAMES END */
+#include "wwdiy/menu_ui.h"
+extern "C" {
+extern SceneCallback gNoCallback;
+// (scene, tiles, message, textFirstTile, unknown198, openSound, closeSound,
+// extra height in pixels): sizes and centres the prompt window around the
+// message's text (SetSelectionPromptLayout).
+void SizePromptToText(SceneBase *, void *, int, int, int, int, int, int);
+void ShowPromptChoice2(SceneBase *, void *, SceneCallback, SceneCallback,
+                                     SceneCallback, SceneCallback, SceneCallback);
+}
 
-#include "src/guided_codegen/usa/prompt_positions.h"
-extern "C" void ConfigurePromptPositions_02038a28(
-    u8 *panel, u8 *control, int text, int width, MemberCallbackRecord a,
-    MemberCallbackRecord b, MemberCallbackRecord c) {
-  SizePromptToText(panel, control, text, width, 1, 11, 12, 20);
-  ConfigurePromptActions_02038290(panel, 0, a, b, gNoCallback, c, gNoCallback);
+// Sizes the prompt window to `message` (frame `tiles`, text from BG1
+// character `textFirstTile`, the usual sounds, and 20 extra pixels,
+// probably room for the buttons), then opens it as a two-button choice
+// window without promptControl or onOpen; `confirmFirst` runs when the
+// first button is chosen.
+extern "C" void ShowSizedPromptChoice2(
+    SceneBase *scene, void *tiles, int message, int textFirstTile, SceneCallback onFirst,
+    SceneCallback onSecond, SceneCallback confirmFirst) {
+  SizePromptToText(scene, tiles, message, textFirstTile, 1, MENU_PROMPT_OPEN_SOUND,
+                   MENU_PROMPT_CLOSE_SOUND, 20);
+  ShowPromptChoice2(scene, 0, onFirst, onSecond, gNoCallback, confirmFirst,
+                                  gNoCallback);
 }

@@ -1,206 +1,168 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateCircleWindowTransition main_02045e6c_usa_Function
-#define gScreens target_020c94f4
+#define UpdateMask main_02045e6c_usa_Function
 #define GetAbsoluteX target_0200eed4
 #define GetAbsoluteY target_0200eeec
 #define GetScanlineWindowBounds target_02046298
 #define LinearInterpolate target_0200c4b8
+#define SetMaskBrightness target_020468f8
 #define AdvanceComponentTimeIfActive target_0200df2c
-#define SetDisplaySettings target_020468f8
-#define SetupTextRowWindows target_0204656c
+#define DrawMaskRoundedRect target_0204656c
 #define DrawCircleScanlineWindow target_02046620
 #define DrawTextRowGradient target_0204668c
 #define SetTextRowWindows target_02046700
 #define SetControlVisibility target_0200ea20
 #define DrawCircleTextRowWindows target_0204647c
 /* NAMES END */
+#include "wwdiy/menu_ui.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef signed short s16;
 typedef unsigned int u32;
 typedef signed int s32;
 
-struct Obj;
 class Target {};
-typedef void (Target::*Callback)(Obj *);
+typedef void (Target::*Callback)(MenuMask *);
 
+/* A keyframe of the motion: the frame it ends at. */
 struct Frame {
   u16 end;
   u8 pad[10];
 };
 
-struct Anim {
+/* The mask's motion (at 0x24): its time, and its keyframes at + 0x20. */
+struct Motion {
   s32 time;
   u8 pad04[0x1c];
   Frame *frames;
   s32 count;
 };
 
-struct Obj {
-  u8 pad00[0xc];
-  s32 time;
-  u8 pad10[0xa];
-  u16 sx;
-  u16 sy;
-  u8 pad1e[2];
-  u8 f20_0 : 1;
-  u8 f20_1 : 1;
-  u8 f20_2 : 1;
-  u8 visible : 1;
-  u8 f20_4 : 4;
-  u8 f21_0 : 1;
-  u8 f21_1 : 7;
-  u8 pad22[2];
-  Anim anim;
-  u8 pad4c[0x40 - 0x4c + 0x10];
+/* Bit 0 of byte 0x40 (MenuMask.unknown40) and of byte 0x21 (flags21). */
+struct Bit0 {
+  u8 set : 1;
+  u8 rest : 7;
 };
 
-struct Obj2 {
-  u8 pad00[0x40];
-  u8 active : 1;
-  u8 f40_1 : 7;
-  u8 pad41[0x58 - 0x41];
+/* MenuMask.receiver and done as C++ types, for the call. */
+struct Owner {
+  u8 pad00[0x58];
   Target *target;
   u8 pad5c[0xb4 - 0x5c];
   Callback cb;
-  u8 pad_bc[0xc8 - 0xbc];
-  u8 posA : 1;
-  u8 posB : 1;
-  u8 scale : 1;
-  u8 fc8_3 : 5;
-  u8 mode;
-  u8 kind;
-  u8 phase;
-  u16 sz;
-  s16 dur;
-  s16 amp;
-  u8 pad_d2[2];
-  s32 pos;
 };
 
-struct Pos {
-  s32 a, b, c, d;
-};
-
-struct G {
-  u8 pad00[0xd4];
-  Pos p0;
-  Pos p1;
-  u8 pad_f4[0x1fc - 0xf4];
-  Pos p2;
-  Pos p3;
-  u8 pad21c[0x258 - 0x21c];
-  u8 x258;
-  u8 x259;
-  u8 pad25a[2];
-  s32 x25c;
-  s32 x260;
-  s32 x264;
-};
-
+/* k (20.12) times a size. */
 #define SCALE(k, v) ((u16)((s32)((k) * (v)) / 4096))
 
 extern "C" {
-extern G gScreens;
 void AdvanceComponentTimeIfActive(void *);
 int LinearInterpolate(s32, int, int, int, int);
-void SetDisplaySettings(void *, int);
+void SetMaskBrightness(MenuMask *, int);
 int GetAbsoluteX(void *);
 int GetAbsoluteY(void *);
-void SetupTextRowWindows(void *, int, int, u32, u32, u32);
-void DrawCircleScanlineWindow(void *, int, int, u32);
-void DrawTextRowGradient(void *, int, int, u32, u32);
-void SetTextRowWindows(void *, int, int, u32, u32);
+void DrawMaskRoundedRect(MenuMask *, int, int, u32, u32, u32);
+void DrawCircleScanlineWindow(MenuMask *, int, int, u32);
+void DrawTextRowGradient(MenuMask *, int, int, u32, u32);
+void SetTextRowWindows(MenuMask *, int, int, u32, u32);
 void SetControlVisibility(void *, int);
-void DrawCircleTextRowWindows(void *);
-void GetScanlineWindowBounds(void *, s32 *, s32 *, s32 *, s32 *);
+void DrawCircleTextRowWindows(MenuMask *);
+void GetScanlineWindowBounds(MenuMask *, s32 *, s32 *, s32 *, s32 *);
 
-void UpdateCircleWindowTransition(Obj *obj) {
-  Obj2 *o2 = (Obj2 *)obj;
-  AdvanceComponentTimeIfActive(obj);
-  gScreens.x258 = 0;
-  gScreens.x25c = 0;
-  gScreens.x260 = 0;
-  gScreens.x264 = 0;
-  gScreens.x259 = 1;
-  if (!obj->visible)
+/* The mask's update (CMask). Clears the row transfer; then, while visible
+ * and active: during a transition (mode) it flips the row buffer, darkens
+ * the screen outside by up to 8 (SetMaskBrightness) and draws the shape
+ * scaled between `scale` times and 1 (opening) or the other way
+ * (closing); at the end a closing mask hides, the mode goes back to idle
+ * and `done` is called. Without a transition it redraws while its motion
+ * runs. Then it writes the shape's bounding box into its display window's
+ * rectangle. */
+void UpdateMask(MenuMask *mask) {
+  AdvanceComponentTimeIfActive(mask);
+  gMenuDisplayWindows.transferOn = 0;
+  gMenuDisplayWindows.transferSource = 0;
+  gMenuDisplayWindows.transferTarget = 0;
+  gMenuDisplayWindows.transferMode = 0;
+  gMenuDisplayWindows.transfer259 = 1;
+  if (!MENU_CONTROL_BITS(mask)->visible)
     return;
-  if (!o2->active)
+  if (!((Bit0 *)&mask->unknown40)->set)
     return;
-  if (o2->mode != 0) {
-    int v = o2->phase + 1;
+  if (mask->mode != MASK_IDLE) {
+    int v = mask->buffer + 1;
     while (v > 1)
       v -= 2;
     while (v < 0)
       v += 2;
-    o2->phase = v;
+    mask->buffer = v;
     int t = 0x1000;
-    switch (o2->mode) {
-    case 1:
-      t = LinearInterpolate(obj->time, 0, o2->dur << 12, 0x1000, 0);
+    switch (mask->mode) {
+    case MASK_OPENING:
+      t = LinearInterpolate(mask->timer, 0, mask->duration << 12, 0x1000, 0);
       break;
-    case 2:
-      t = LinearInterpolate(obj->time, 0, o2->dur << 12, 0, 0x1000);
+    case MASK_CLOSING:
+      t = LinearInterpolate(mask->timer, 0, mask->duration << 12, 0, 0x1000);
       break;
     }
-    SetDisplaySettings(obj, -((0x1000 - t) * 8) / 4096);
-    int k = t * -(1 - o2->amp) + 0x1000;
-    if (o2->scale) {
-      switch (o2->kind) {
-      case 0: {
-        int a = GetAbsoluteX(obj);
-        int b = GetAbsoluteY(obj);
-        SetupTextRowWindows(obj, a, b, SCALE(k, obj->sx), SCALE(k, obj->sy), SCALE(k, o2->sz));
+    SetMaskBrightness(mask, -((0x1000 - t) * 8) / 4096);
+    /* 1 + t * (scale - 1), 20.12 */
+    int k = t * -(1 - mask->scale) + 0x1000;
+    if (MASK_BITS(mask)->enabled) {
+      switch (mask->shape) {
+      case MASK_SHAPE_ROUNDED_RECT: {
+        int a = GetAbsoluteX(mask);
+        int b = GetAbsoluteY(mask);
+        DrawMaskRoundedRect(mask, a, b, SCALE(k, mask->halfWidth), SCALE(k, mask->halfHeight), SCALE(k, mask->radius));
         break;
       }
-      case 1: {
-        int a = GetAbsoluteX(obj);
-        int b = GetAbsoluteY(obj);
-        DrawCircleScanlineWindow(obj, a, b, SCALE(k, o2->sz));
+      case MASK_SHAPE_CIRCLE: {
+        int a = GetAbsoluteX(mask);
+        int b = GetAbsoluteY(mask);
+        DrawCircleScanlineWindow(mask, a, b, SCALE(k, mask->radius));
         break;
       }
-      case 2: {
-        int a = GetAbsoluteX(obj);
-        int b = GetAbsoluteY(obj);
-        DrawTextRowGradient(obj, a, b, SCALE(k, obj->sx), SCALE(k, obj->sy));
+      case MASK_SHAPE_2: {
+        int a = GetAbsoluteX(mask);
+        int b = GetAbsoluteY(mask);
+        DrawTextRowGradient(mask, a, b, SCALE(k, mask->halfWidth), SCALE(k, mask->halfHeight));
         break;
       }
-      case 3: {
-        int a = GetAbsoluteX(obj);
-        int b = GetAbsoluteY(obj);
-        SetTextRowWindows(obj, a, b, SCALE(k, obj->sx), SCALE(k, obj->sy));
+      case MASK_SHAPE_RECT: {
+        int a = GetAbsoluteX(mask);
+        int b = GetAbsoluteY(mask);
+        SetTextRowWindows(mask, a, b, SCALE(k, mask->halfWidth), SCALE(k, mask->halfHeight));
         break;
       }
       }
     }
-    if (obj->time >= o2->dur << 12) {
-      if (o2->mode == 2)
-        SetControlVisibility(obj, 0);
-      o2->mode = 0;
-      if (o2->target != 0 && o2->cb != 0)
-        (o2->target->*o2->cb)(obj);
-      obj->f21_0 = 0;
+    if (mask->timer >= mask->duration << 12) {
+      if (mask->mode == MASK_CLOSING)
+        SetControlVisibility(mask, 0);
+      mask->mode = MASK_IDLE;
+      Owner *owner = (Owner *)mask;
+      if (owner->target != 0 && owner->cb != 0)
+        (owner->target->*owner->cb)(mask);
+      ((Bit0 *)&mask->flags21)->set = 0;
     }
   } else {
-    Anim *anim = &obj->anim;
-    if (anim != 0 && obj->anim.time > 0) {
-      if (anim->time < (anim->frames[anim->count - 1].end << 12))
-        DrawCircleTextRowWindows(obj);
+    Motion *motion = (Motion *)mask->motion;
+    if (motion != 0 && ((Motion *)mask->motion)->time > 0) {
+      if (motion->time < (motion->frames[motion->count - 1].end << 12))
+        DrawCircleTextRowWindows(mask);
     }
   }
-  if (o2->pos == 0)
+  if (mask->rowTarget == 0)
     return;
-  G *g = &gScreens;
-  if (o2->posA) {
-    if (o2->posB)
-      GetScanlineWindowBounds(obj, &g->p0.a, &g->p0.b, &g->p0.c, &g->p0.d);
+  MenuDisplayWindows *g = &gMenuDisplayWindows;
+  if (MASK_BITS(mask)->mainScreen) {
+    if (MASK_BITS(mask)->window0)
+      GetScanlineWindowBounds(mask, &g->mainWindows[0][0], &g->mainWindows[0][1], &g->mainWindows[0][2], &g->mainWindows[0][3]);
     else
-      GetScanlineWindowBounds(obj, &g->p1.a, &g->p1.b, &g->p1.c, &g->p1.d);
+      GetScanlineWindowBounds(mask, &g->mainWindows[1][0], &g->mainWindows[1][1], &g->mainWindows[1][2], &g->mainWindows[1][3]);
   } else {
-    if (o2->posB)
-      GetScanlineWindowBounds(obj, &g->p2.a, &g->p2.b, &g->p2.c, &g->p2.d);
+    if (MASK_BITS(mask)->window0)
+      GetScanlineWindowBounds(mask, &g->subWindows[0][0], &g->subWindows[0][1], &g->subWindows[0][2], &g->subWindows[0][3]);
     else
-      GetScanlineWindowBounds(obj, &g->p3.a, &g->p3.b, &g->p3.c, &g->p3.d);
+      GetScanlineWindowBounds(mask, &g->subWindows[1][0], &g->subWindows[1][1], &g->subWindows[1][2], &g->subWindows[1][3]);
   }
 }
 }

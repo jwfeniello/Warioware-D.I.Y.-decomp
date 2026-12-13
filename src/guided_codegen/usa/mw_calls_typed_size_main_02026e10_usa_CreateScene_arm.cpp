@@ -19,7 +19,8 @@
 #define IsModeNot3 target_021e09b8
 #define ConstructSceneObject target_020284c0
 #define ConstructScriptScene target_0204d474
-#define ConstructMenuListScene_021dee3c target_021dee3c
+#define ConstructShopScene target_021de824
+#define ConstructCompanyScene target_021dee3c
 #define ConstructSoundEditorScene_021e039c target_021e039c
 #define ConstructMicrogameSceneDerived target_021e80a8
 #define ConstructSongArrangementScene target_021ec4d4
@@ -41,8 +42,8 @@ u8 *ConstructSceneObject(u8 *);
 u8 *ConstructScriptScene(u8 *);
 u8 *target_021de4e0(u8 *);
 u8 *target_021de508(u8 *);
-u8 *target_021de824(u8 *);
-u8 *ConstructMenuListScene_021dee3c(u8 *);
+u8 *ConstructShopScene(u8 *);
+u8 *ConstructCompanyScene(u8 *);
 u8 *target_021df008(u8 *);
 u8 *ConstructSoundEditorScene_021e039c(u8 *);
 u8 *target_021e8080(u8 *);
@@ -84,7 +85,7 @@ extern "C" u8 *CreateScene(void *manager, unsigned scene) {
   case 4:
     object = Alloc(0x2ea88);
     if (object)
-      object = target_021de824(object);
+      object = ConstructShopScene(object);
     break;
   case 5:
     object = Alloc(0x4c8c);
@@ -94,7 +95,7 @@ extern "C" u8 *CreateScene(void *manager, unsigned scene) {
   case 6:
     object = Alloc(0x23ec8);
     if (object)
-      object = ConstructMenuListScene_021dee3c(object);
+      object = ConstructCompanyScene(object);
     break;
   case 7:
     if (!IsModeNot3())

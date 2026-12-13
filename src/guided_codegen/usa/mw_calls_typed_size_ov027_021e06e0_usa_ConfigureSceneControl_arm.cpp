@@ -1,22 +1,21 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ConfigureSceneControl ov027_021e06e0_usa_ConfigureSceneControl
-#define HideBgLayers_021e0fd8 target_021e0fd8
+#define PressRecordDjPauseButton ov027_021e06e0_usa_ConfigureSceneControl
+#define StopRecordDjVoices target_021e0fd8
 #define ActivateButtonAndPlaySound target_02037bd4
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
+#include "wwdiy/record_dj.h"
 extern "C" {
-extern u8 target_021e2180[];
-void HideBgLayers_021e0fd8(u8 *);
+/* Stops sequence players 11-15, the record's voices; touches no BG. */
+void StopRecordDjVoices(RecordDj *);
 }
-extern "C" void ConfigureSceneControl(u8 *editor,
-                                                         u8 *control) {
-  ActivateButtonAndPlaySound(editor, control, 0, 1, 0);
-  {
-    MemberCallbackRecord callback =
-        *(MemberCallbackRecord *)(target_021e2180 + 0xb8);
-    callback.encodedThisAdjustment -= 112;
-    *(MemberCallbackRecord *)(control + 0x6c) = callback;
-  }
-  *(u8 *)(editor + 0xd15c) = 0;
-  HideBgLayers_021e0fd8(editor);
+
+/* Press handler of the pause button: stops the playback where it is and
+ * the voices, and the button becomes the play button again
+ * (RECORD_DJ_CB_PLAY). */
+extern "C" void PressRecordDjPauseButton(RecordDj *dj, RecordDjSprite *button) {
+  ActivateButtonAndPlaySound((u8 *)dj, (u8 *)button, 0, 1, 0);
+  RECORD_DJ_SET_CALLBACK(button->press, RECORD_DJ_CB_PLAY);
+  dj->playing = 0;
+  StopRecordDjVoices(dj);
 }

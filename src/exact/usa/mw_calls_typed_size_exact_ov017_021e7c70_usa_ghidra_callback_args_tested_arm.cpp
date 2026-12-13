@@ -2,7 +2,7 @@
 #define ShowGraphicsEditorConfirmPrompt ov017_021e7c70_usa_ghidra_callback_args
 #define ClosePromptAndRestoreState target_021eca38
 #define GetMessageString target_0200c3cc
-#define ConfigurePromptPositions_02038a28 target_02038a28
+#define ShowSizedPromptChoice2 target_02038a28
 #define gMessageBank target_021a2760
 #define InitTextStringBuffer target_0200c034
 #define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
@@ -74,7 +74,7 @@ void ApplyGraphicsSelection(GraphicsEditor *);
 void EnableGraphicsEditorLayerFlags(GraphicsEditor *);
 void ClosePromptAndRestoreState(GraphicsEditor *);
 u8 *GetMessageString(void *, int);
-void ConfigurePromptPositions_02038a28(GraphicsEditor *, u8 *, u8 *, int, Key, Key, Callback);
+void ShowSizedPromptChoice2(GraphicsEditor *, u8 *, u8 *, int, Key, Key, Callback);
 void InitTextStringBuffer(Text *);
 void FreeTextStringBuffer(Text *);
 void SetMessageArg(Text *, int, u32);
@@ -114,14 +114,14 @@ extern "C" void ShowGraphicsEditorConfirmPrompt(GraphicsEditor *editor, u32 *but
     }
     switch (gGraphicsEditTarget) {
     case GRAPHICS_EDIT_BACKGROUND:
-        ConfigurePromptPositions_02038a28(editor, (u8 *)&editor->tilemaps[9], GetMessageString(gMessageBank, 0xe0014), 0x200,
+        ShowSizedPromptChoice2(editor, (u8 *)&editor->tilemaps[9], GetMessageString(gMessageBank, 0xe0014), 0x200,
                         KeyAdj(target_02202600.k268), KeyAdj(target_02202600.k260), 0);
         ClosePromptAndRestoreState(editor);
         break;
     case GRAPHICS_EDIT_BACKGROUND_PART:
     case GRAPHICS_EDIT_OBJECT_PART:
-    case GRAPHICS_EDIT_RECORD_SLOT_PART:
-        ConfigurePromptPositions_02038a28(editor, (u8 *)&editor->tilemaps[9], GetMessageString(gMessageBank, 0xe0015), 0x200,
+    case GRAPHICS_EDIT_COMIC_PANEL_PART:
+        ShowSizedPromptChoice2(editor, (u8 *)&editor->tilemaps[9], GetMessageString(gMessageBank, 0xe0015), 0x200,
                         KeyAdj(target_02202600.k258), KeyAdj(target_02202600.k250), 0);
         ClosePromptAndRestoreState(editor);
         break;
@@ -129,13 +129,13 @@ extern "C" void ShowGraphicsEditorConfirmPrompt(GraphicsEditor *editor, u32 *but
         InitTextStringBuffer(&text);
         SetMessageArg(&text, 3, GetObjectArtName((s32) gSaveManagerHigh.game, gGraphicsEditObject, gGraphicsEditAnimation));
         ExpandTextMarkers(&text, GetMessageString(gMessageBank, 0xe001a));
-        ConfigurePromptPositions_02038a28(editor, (u8 *)&editor->tilemaps[9], text.str, 0x200,
+        ShowSizedPromptChoice2(editor, (u8 *)&editor->tilemaps[9], text.str, 0x200,
                         KeyAdj(target_02202600.k4c8), KeyAdj(target_02202600.k4b8), 0);
         ClosePromptAndRestoreState(editor);
         FreeTextStringBuffer(&text);
         break;
-    case GRAPHICS_EDIT_RECORD_SLOT:
-        ConfigurePromptPositions_02038a28(editor, (u8 *)&editor->tilemaps[9], GetMessageString(gMessageBank, gGraphicsEditFrame + 0xe0016), 0x200,
+    case GRAPHICS_EDIT_COMIC_PANEL:
+        ShowSizedPromptChoice2(editor, (u8 *)&editor->tilemaps[9], GetMessageString(gMessageBank, gGraphicsEditFrame + 0xe0016), 0x200,
                         KeyAdj(target_02202600.k238), KeyAdj(target_02202600.k4a0), 0);
         ClosePromptAndRestoreState(editor);
         break;

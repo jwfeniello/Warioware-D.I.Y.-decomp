@@ -7,8 +7,8 @@
 #define DynamicCast target_020b6384
 #define GetMessageString target_0200c3cc
 #define HideSoundOptionControls target_021f99f8
-#define SetSelectionPromptLayout target_02038880
-#define ConfigurePromptActions_02038290 target_02038290
+#define SetPromptLayout target_02038880
+#define ShowPromptChoice2 target_02038290
 /* NAMES END */
 
 #include "src/guided_codegen/usa/ov018_sound_panel.h"
@@ -19,9 +19,9 @@ extern u8 target_020c0544[], target_020c165c[], gMessageBank[];
 u8 *DynamicCast(void *, u8 *, u8 *, int);
 int GetMessageString(u8 *, int);
 void HideSoundOptionControls(SongGeneratorPanel *),
-    SetSelectionPromptLayout(u8 *, int, int, int, int, int, int, int, int, u8 *, int,
+    SetPromptLayout(u8 *, int, int, int, int, int, int, int, int, u8 *, int,
                     int, int, int, int, int, int),
-    ConfigurePromptActions_02038290(u8 *, u8 *, MemberCallbackRecord, MemberCallbackRecord,
+    ShowPromptChoice2(u8 *, u8 *, MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord),
     SetControlVisibility(void *, int), SetEntryAnimation(MusicWidget *, int, int);
@@ -39,11 +39,11 @@ extern "C" void OpenSoundOptions(SongGeneratorPanel *panel) {
     editor = DynamicCast(editor, target_020c0544, target_020c165c, -1);
   HideSoundOptionControls(panel);
   if (editor) {
-    SetSelectionPromptLayout(
+    SetPromptLayout(
         editor, 1, 0, 30, 21, 4, 2, 24, 4, (u8 *)panel->promptE8,
         GetMessageString(gMessageBank, panel->messageBase + 4),
         panel->promptE2, 6, 1, 6, 11, 12);
-    ConfigurePromptActions_02038290(editor, panel->prompt, target_0220c434, target_0220c3dc[10],
+    ShowPromptChoice2(editor, panel->prompt, target_0220c434, target_0220c3dc[10],
                     target_0220c3dc[26], gNoCallback, gNoCallback);
     SetControlVisibility(&panel->list264C, 1);
     SetControlVisibility(&panel->summaryList, 1);

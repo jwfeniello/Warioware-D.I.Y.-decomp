@@ -1,7 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitComicPlayerDisplay ov028_021de9d8_usa_Function
 #define AttachChildToVector_02010eb0 target_02010eb0
 #define LoadBgPaletteSlot target_020085c0
 #define gBgLayers target_021a0ad0
+#define gComicSteps target_021dfa68
 #define StartWidgetMotion target_0200d78c
 #define UpdateAnimationTimer target_0200d814
 #define gScreens target_020c94f4
@@ -17,7 +19,7 @@
 #define AttachSpriteWidgetToVector target_020114b0
 #define SetSpriteAnimParams target_020118bc
 #define gPalettes target_021a0a6c
-#define ReleaseSceneBuffers target_021df180
+#define ReleaseComicPlayerResources target_021df180
 #define InitializeScenePromptControls target_02035678
 #define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
@@ -26,27 +28,28 @@
 #define InitCanvasSurface target_01ff82f0
 #define ResetBackgroundLayers target_02009b20
 #define ReloadBackgroundPalettes target_02009b8c
-#define ConstructSceneControlBase target_02008c18
+#define ConstructTilemap target_02008c18
 #define FillTileGrid target_020095d4
-#define DestructImageBufferC target_02008c44
+#define DestructTilemap target_02008c44
 #define LoadAndRegisterPaletteFile target_0200b288
 #define LoadAndRegisterTextureFile target_0200b360
 #define SetAnimationActive target_0200ee2c
 #define SeekControlAnimationToEnd target_0200e360
-#define SetRecordLabelsAndPalettes target_021df664
+#define DrawComicTitlePage target_021df664
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
 #define UpdateTransferCountDisplay target_021df880
 #define SetControlOffsetYAndRefreshAlt target_0200f888
 #define SetWidgetOffsetX target_0200f828
-#define SetAllListWidgetsEnabled target_021df840
-#define DrawRecordSlotPreview target_021df540
+#define SetComicButtonsActive target_021df840
+#define DrawComicPanel target_021df540
 #define NextMicrogameRandomValue target_01ff8024
 #define CheckFileExistsWhenIdle target_0200604c
 #define IsSceneEnabled target_02039dbc
 #define PlaySoundIfEnabled target_02005b84
 #define gSaveManagerHigh target_021cad24
 #define gRandom target_01ffe200
+#define gComicStartJingles target_021df94c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -56,7 +59,7 @@ typedef unsigned char u8;
 typedef void (*VFn)(void *, void *, void *);
 
 extern "C" {
-void ReleaseSceneBuffers(u8 *);
+void ReleaseComicPlayerResources(u8 *);
 void InitializeScenePromptControls(u8 *);
 void LoadTwoResources(void *);
 void *LoadFile(void *, s32);
@@ -71,11 +74,11 @@ void InitCanvasSurface(void *, s32, s32);
 void ResetBackgroundLayers(void *);
 void AllocateTileBuffer(void *, s32);
 void ReloadBackgroundPalettes(void *);
-void ConstructSceneControlBase(void *);
+void ConstructTilemap(void *);
 void LoadScreenTilemap(void *, void *, s32, s32);
 void FillTileGrid(void *, s32);
 void LoadTileResourceAt(void *, s32, void *);
-void DestructImageBufferC(void *);
+void DestructTilemap(void *);
 s32 LoadAndRegisterPaletteFile(void *, void *, s32);
 s32 LoadAndRegisterTextureFile(void *, void *, s32);
 void LoadBgPaletteSlot(s32, s32);
@@ -85,7 +88,7 @@ void StartWidgetMotionDefault(void *, s32, s32, s32, s32, s32);
 void StartWidgetMotion(void *, s32, s32, s32, s32, s32, s32);
 void SetAnimationActive(void *, s32);
 void SeekControlAnimationToEnd(void *);
-void SetRecordLabelsAndPalettes(u8 *);
+void DrawComicTitlePage(u8 *);
 void AttachSpriteWidgetToVector(void *, void *, void *, s32, void *, s32, s32, s32);
 void SetSpriteAnimParams(void *, s32, s32, s32);
 void SetSpriteAnimationIndex(void *, s32);
@@ -93,8 +96,8 @@ void SetControlVisibility(void *, s32);
 void UpdateTransferCountDisplay(u8 *);
 void SetControlOffsetYAndRefreshAlt(void *, s32);
 void SetWidgetOffsetX(void *, s32);
-void SetAllListWidgetsEnabled(u8 *, s32);
-void DrawRecordSlotPreview(u8 *);
+void SetComicButtonsActive(u8 *, s32);
+void DrawComicPanel(u8 *);
 u32 NextMicrogameRandomValue(void *);
 void CheckFileExistsWhenIdle(void *, s32);
 s32 IsSceneEnabled(void);
@@ -120,14 +123,14 @@ extern u8 target_021dff3c[];
 extern u8 target_021dff4c[];
 extern u8 target_021dff60[];
 extern u8 target_021dff6c[];
-extern s32 target_021dfa68[];
+extern s32 gComicSteps[];
 extern u8 target_021df99c[];
 extern u8 target_021dfb20[];
 extern u8 target_021dfae0[];
 extern u8 target_021df95c[];
 extern u8 gRandom[];
 extern u8 target_020ca010[];
-extern u16 target_021df94c[];
+extern u16 gComicStartJingles[];
 }
 
 #define W(o) (*(s32 *)(p + (o)))
@@ -136,13 +139,13 @@ extern u16 target_021df94c[];
 #define BASE38 ((void *)(p != 0 ? p + 0x38 : p))
 #define VCALL(obj, a, b) ((*(VFn *)(*(u8 **)(obj) + 0x38))((obj), (a), (b)))
 
-extern "C" void ov028_021de9d8_usa_Function(u8 *p)
+extern "C" void InitComicPlayerDisplay(u8 *p)
 {
     u8 buf[0x14];
     void *r;
     u8 *q;
 
-    ReleaseSceneBuffers(p);
+    ReleaseComicPlayerResources(p);
     InitializeScenePromptControls(p);
     W(0x3244) = *(s32 *)(gSaveManagerHigh + 0xb2c);
     LoadTwoResources(target_021dfea0);
@@ -190,13 +193,13 @@ extern "C" void ov028_021de9d8_usa_Function(u8 *p)
     gBgLayers[0x38] = 1;
     gBgLayers[0x4c] = 1;
 
-    ConstructSceneControlBase(buf);
+    ConstructTilemap(buf);
     LoadScreenTilemap(buf, target_021dff3c, 0, 0);
     FillTileGrid(buf, 3);
     LoadTileResourceAt(target_021a0b48, 0, buf);
     LoadTileResourceAt(target_021a0af8, 0, buf);
     LoadScreenTilemap(p + 0x2500, target_021dff4c, 0, 0);
-    DestructImageBufferC(buf);
+    DestructTilemap(buf);
 
     W(0x24c8) = LoadAndRegisterPaletteFile(p + 0x24d0, target_021dff60, 0);
     W(0x24cc) = LoadAndRegisterTextureFile(p + 0x24d4, target_021dff6c, 0);
@@ -219,14 +222,14 @@ extern "C" void ov028_021de9d8_usa_Function(u8 *p)
     SetAnimationActive(p + 0x2ec8, 0);
     SeekControlAnimationToEnd(p + 0x2ec8);
 
-    W(0x2f24) = target_021dfa68[0x18 / 4];
-    W(0x2f28) = target_021dfa68[0x1c / 4] - 0x70;
-    W(0x2f7c) = target_021dfa68[0x28 / 4];
-    W(0x2f80) = target_021dfa68[0x2c / 4] - 0x70;
-    W(0x2f74) = target_021dfa68[0x38 / 4];
-    W(0x2f78) = target_021dfa68[0x3c / 4] - 0x70;
+    W(0x2f24) = gComicSteps[0x18 / 4];
+    W(0x2f28) = gComicSteps[0x1c / 4] - 0x70;
+    W(0x2f7c) = gComicSteps[0x28 / 4];
+    W(0x2f80) = gComicSteps[0x2c / 4] - 0x70;
+    W(0x2f74) = gComicSteps[0x38 / 4];
+    W(0x2f78) = gComicSteps[0x3c / 4] - 0x70;
 
-    SetRecordLabelsAndPalettes(p);
+    DrawComicTitlePage(p);
     AttachSpriteWidgetToVector(p + 0x2520, p + 0x25f8, target_021df99c, 1, BASE38, W(0x24d0), W(0x24d4), 0);
     *(void **)(p + 0x2578) = BASE38;
     q = p + 0x2520;
@@ -247,11 +250,11 @@ extern "C" void ov028_021de9d8_usa_Function(u8 *p)
     *(void **)(p + 0x27c0) = BASE38;
     SetControlOffsetYAndRefreshAlt(p + 0x2840, 0x30);
     SetWidgetOffsetX(p + 0x29b0, 0x30);
-    SetAllListWidgetsEnabled(p, 0);
+    SetComicButtonsActive(p, 0);
     VCALL(p + 0x2b20, target_021dfae0, BASE38);
 
-    W(0x2b7c) = target_021dfa68[0x30 / 4];
-    W(0x2b80) = target_021dfa68[0x34 / 4] - 0x70;
+    W(0x2b7c) = gComicSteps[0x30 / 4];
+    W(0x2b80) = gComicSteps[0x34 / 4] - 0x70;
     UpdateAnimationTimer(p + 0x2b44);
     StartWidgetMotion(p + 0x2b44, 0, -1, 0, 0, 0, 0);
     StartWidgetMotion(p + 0x2b44, 8, -1, 0, 0, 0, 1);
@@ -267,9 +270,9 @@ extern "C" void ov028_021de9d8_usa_Function(u8 *p)
 
     *(void **)(p + 0x31b0) = BASE38;
     p[0x3179] = (p[0x3179] & ~1) | 1;
-    DrawRecordSlotPreview(p);
+    DrawComicPanel(p);
     W(0x3260) = NextMicrogameRandomValue(gRandom) & 3;
     CheckFileExistsWhenIdle(target_020ca010, 0x3c);
     if (IsSceneEnabled() != 0)
-        PlaySoundIfEnabled(p + 0x3264, target_021df94c[W(0x3260)]);
+        PlaySoundIfEnabled(p + 0x3264, gComicStartJingles[W(0x3260)]);
 }

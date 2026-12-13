@@ -4,40 +4,36 @@
 #define gTouchInput target_020c97d8
 #define GetTouchPosition target_020059b4
 #define SetEntryAnimation target_02011960
-#define PlaySoundEffectAlt target_02005bb0
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
-#define gSaveManagerHigh target_021cad24
 /* NAMES END */
-#include "src/guided_codegen/usa/prompt_positions.h"
+#include "wwdiy/message_board.h"
 extern "C" {
-extern MemberCallbackRecord target_021e1b80[];
-void PlaySoundEffect(u8 *, int);
-}
-extern "C" {
-extern u8 gTouchInput[];
-unsigned short *GetTouchPosition(u8 *);
-}
-extern "C" {
-void SetEntryAnimation(u8 *, int, int), PlaySoundEffectAlt(u8 *, int),
-    MoveWidgetToAbsolutePositionAlt(u8 *, short, short, int, int);
-extern u8 target_021a5855[], target_021a58d5[], gSaveManagerHigh[];
+extern SceneCallback gBoardHandlers[];
+void PlaySoundEffect(unsigned char *, int);
+extern unsigned char gTouchInput[];
+unsigned short *GetTouchPosition(unsigned char *);
+void SetEntryAnimation(MenuSprite *, int, int);
 }
 
-extern "C" void BeginScrollBarDrag(u8 *s, u8 *w) {
-  MemberCallbackRecord a, b;
-  a = target_021e1b80[21];
-  a.encodedThisAdjustment -= 112;
-  *(MemberCallbackRecord *)(w + 116) = a;
-  b = target_021e1b80[20];
-  b.encodedThisAdjustment -= 112;
-  *(MemberCallbackRecord *)(w + 92) = b;
-  PlaySoundEffect(s + 0x120, 5);
-  for (int i = 1; i <= 9; i++)
-    SetEntryAnimation(s + 0xd4c8 + i * 368, 0, 1);
-  (*(int *)(s + 0x11278)) = GetTouchPosition(gTouchInput)[0];
-  (*(int *)(s + 0x1127c)) = GetTouchPosition(gTouchInput)[1];
-  (*(int *)(s + 0x11280)) = *(short *)(s + 0xd64e);
-  PlaySoundEffect(s + 0x120, 44);
-  PlaySoundEffect(s + 0x120, 46);
-  s[0x112b4] = 0;
+/* The scroll bar thumb is touched (BOARD_HANDLER_DRAG_THUMB): sets the
+ * thumb's release callback (SelectEntryAndPlaySound) and its drag step
+ * (UpdateScrollBarDrag), shows animation 1 (held) on the thumb pieces and
+ * both ends, keeps the touch and the thumb's position, and starts the grab
+ * and drag sounds. */
+extern "C" void BeginScrollBarDrag(MessageBoard *board, MenuSprite *thumb) {
+  SceneCallback release, drag;
+  release = gBoardHandlers[BOARD_HANDLER_DROP];
+  release.adjust -= SCENE_CALLBACK_ADJUST;
+  thumb->release = release;
+  drag = gBoardHandlers[BOARD_HANDLER_DRAG];
+  drag.adjust -= SCENE_CALLBACK_ADJUST;
+  thumb->step = drag;
+  PlaySoundEffect(board->base.sounds[0], BOARD_SOUND_SCROLL);
+  for (int piece = BOARD_BAR_THUMB; piece <= BOARD_BAR_THUMB_BOTTOM; piece++)
+    SetEntryAnimation(&board->scrollBar[piece], 0, 1);
+  board->dragStartX = GetTouchPosition(gTouchInput)[0];
+  board->dragStartY = GetTouchPosition(gTouchInput)[1];
+  board->dragStartThumbY = board->scrollBar[BOARD_BAR_THUMB].y;
+  PlaySoundEffect(board->base.sounds[0], BOARD_SOUND_GRAB);
+  PlaySoundEffect(board->base.sounds[0], BOARD_SOUND_DRAG);
+  board->dragResting = 0;
 }

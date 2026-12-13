@@ -1,36 +1,38 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShowBackgroundMessageForSelection ov001_021dfce8_usa_cache_types
+#define ShowMainMenuSign ov001_021dfce8_usa_cache_types
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetAnimationCallback target_0200ee5c
 #define gNoCallback target_020bfc00
-#define DrawBackgroundMessage target_021dfd54
+#define DrawMainMenuDescription target_021dfd54
 /* NAMES END */
+#include "wwdiy/main_menu.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
 
-typedef struct { u32 word[2]; } Copy2;
-M2C_UNK SetSpriteAnimationIndex();
-M2C_UNK SetAnimationCallback();
-extern M2C_UNK gNoCallback;
-extern M2C_UNK target_021e035c;
-extern s32 target_021a2b88;
-void DrawBackgroundMessage();
+void SetSpriteAnimationIndex();
+void SetAnimationCallback();
+extern SceneCallback gNoCallback;
+extern short gMainMenuSignAnimations[];
+extern s32 gMainMenuSelection;
+void DrawMainMenuDescription();
 
-void ShowBackgroundMessageForSelection(void *arg0)
+/* Runs when the sign has slid in (MAIN_MENU_CALLBACK_SHOW_SIGN): shows the
+ * building on the sign (the selection, or while a selection is pending the
+ * one before it) and draws its description. */
+void ShowMainMenuSign(MainMenu *menu)
 {
-  s32 var_r5;
-  if ((*((s32 *) (((u8 *) arg0) + 0x4498))) == (-1))
+  s32 option;
+  if (menu->pendingSelection == MAIN_MENU_NO_SELECTION)
   {
-    var_r5 = target_021a2b88;
+    option = gMainMenuSelection;
   }
   else
   {
-    var_r5 = *((s32 *) (((u8 *) arg0) + 0x449C));
+    option = menu->previousSelection;
   }
-  SetAnimationCallback(((void *) arg0) + 0x3F2C, 1, *((const Copy2 *) (((u8 *) (&gNoCallback)) + 0x0)));
-  SetSpriteAnimationIndex(((void *) arg0) + 0x3FF4, *((short *)(((unsigned char *)(&target_021e035c)) + (var_r5 * 2))));
-  DrawBackgroundMessage(arg0);
+  SetAnimationCallback(menu->sign, 1, gNoCallback);
+  SetSpriteAnimationIndex(menu->sign[0].image, gMainMenuSignAnimations[option]);
+  DrawMainMenuDescription(menu);
 }

@@ -2,7 +2,7 @@
 #define SelectTransferMode ov005_021ebba0_usa_SelectTransferMode
 #define IsTransferReceiveModeActive target_021ea9f4
 #define ShowTransferMenuPrompt target_021fcb2c
-#define ConfigurePromptWindow_020386ec target_020386ec
+#define ShowPromptPlain target_020386ec
 #define PlaySoundEffect target_02005ba4
 #define UpdateTransferContextByte target_021ffffc
 #define CompleteTransferModeSelection target_021ec0f0
@@ -22,7 +22,7 @@ extern MemberCallbackRecord target_02204fa0[], target_02205fa0[],
 void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
     StartTransferPromptAction(u8 *, MemberCallbackRecord),
     ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *),
-    ConfigurePromptWindow_020386ec(u8 *, u8 *, MemberCallbackRecord),
+    ShowPromptPlain(u8 *, u8 *, MemberCallbackRecord),
     PlaySoundEffect(u8 *, int), RequestTransferChannelItem(u8 *, u8),
     QueueTransferChannelRequest(u8 *, int, u8 *, int);
 u8 *SelectTransferDialogSprites(u8 *, int);
@@ -56,7 +56,7 @@ extern "C" void SelectTransferMode(u8 *s) {
       cb.encodedThisAdjustment -= 112;
       MemberCallbackRecord *const next = &cb;
       window = IsTransferReceiveModeActive(s) ? s + 0x263c8 : s + 0x26258;
-      ConfigurePromptWindow_020386ec(s, window, *next);
+      ShowPromptPlain(s, window, *next);
       PlaySoundEffect(s + 0x4bb80, 38);
     }
   }

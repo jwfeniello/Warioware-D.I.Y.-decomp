@@ -6,7 +6,8 @@
 #define MI_CpuFill8 target_0209561c
 #define ResetTileRowAndPointer target_0202b428
 #define ShowTransferModePanelLayout target_021fa784
-#define LayoutKeyboardTextControls target_020422a8
+#define SetCaseKind target_020422a8
+#define SetUpShelf target_0203f134
 #define DisplayTransferName target_02201dd8
 #define CheckFlag10Condition target_022028e4
 #define UpdateTransferSlotAvailability target_021fcf48
@@ -23,9 +24,9 @@ void MemCopyAsm(void *, void *, int);
 int NormalizeTransferMode(int);
 void ResetTileRowAndPointer(void *, int);
 void ShowTransferModePanelLayout(u8 *, int);
-void LayoutKeyboardTextControls(void *, int);
+void SetCaseKind(void *, int);
 void SetControlVisibility(void *, int);
-void target_0203f134(void *, int, int, int, void *, int, int, int, int, int,
+void SetUpShelf(void *, int, int, int, void *, int, int, int, int, int,
                      int, int, int, int);
 void DisplayTransferName(u8 *, int);
 int CheckFlag10Condition(u8 *);
@@ -61,7 +62,7 @@ extern "C" void ov005_021fcbf4_usa_Function(u8 *self, int a, int b, int slot,
   if (a != 0)
     ResetTileRowAndPointer(gSaveManager, NormalizeTransferMode(slot));
   ShowTransferModePanelLayout(self, 0xc);
-  LayoutKeyboardTextControls(self + 0x22bdc, NormalizeTransferMode(slot));
+  SetCaseKind(self + 0x22bdc, NormalizeTransferMode(slot));
   W(0x22b78) = NormalizeTransferMode(slot);
   W(0x22bb4) = x1 = G(0x598);
   W(0x22bb8) = y1 = G(0x59c) - 0x70;
@@ -78,7 +79,7 @@ extern "C" void ov005_021fcbf4_usa_Function(u8 *self, int a, int b, int slot,
     dst = a != 0 ? self + 0x28b24 : self + 0x28afc;
   else
     dst = self + 0x28b10;
-  target_0203f134(self + 0x191f4, b != 0 ? 0 : 2, e & ~(e >> 31), -1, dst, 0,
+  SetUpShelf(self + 0x191f4, b != 0 ? 0 : 2, e & ~(e >> 31), -1, dst, 0,
                   (unsigned)e >> 31, flag, x3, y3, x2, y2, x1, y1);
   SetControlVisibility(self + 0x191f4, 1);
   if (W(0x22b84) < 0)

@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitWidgetGroupCanvas main_0204436c_usa_m2c_stackargs_sweep_sp2p4_natural_o2p
+#define InitTutorialBalloonCanvases main_0204436c_usa_m2c_stackargs_sweep_sp2p4_natural_o2p
 #define AttachChildToVector_02010eb0 target_02010eb0
 #define LoadCanvasCharFile target_01ff863c
 #define InitCanvasSurface target_01ff82f0
@@ -32,7 +32,7 @@ void AttachChildToVector_02010eb0(void *, void *);
 void NNS_G2dTextCanvasInit(M2C_UNK *, M2C_UNK *, M2C_UNK *, s32, s32);
 void NNS_G2dCharCanvasInitForOBJ1D(M2C_UNK *, s32, s32, s32, s32);
 
-void InitWidgetGroupCanvas(void *arg0) {
+void InitTutorialBalloonCanvases(void *arg0) {
     s32 outgoing_0;
     s32 temp_r1;
     s32 var_r7;

@@ -1,80 +1,39 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SlideControlForward ov010_021df720_usa_register_args
+#define ShowNextMedalPage ov010_021df720_usa_register_args
 #define SetControlVisibility target_0200ea20_a2
 #define StartWidgetMotionDefault target_0200d75c_a6
 #define PlaySoundEffect target_02005ba4_a0
 #define SetSpriteAnimationIndex target_0200aa2c_a2
 #define UpdateAnimationTimer target_0200d814_a1
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
+#include "wwdiy/diy_data.h"
 
-typedef unsigned int uint;
-typedef int bool;
-struct Data_SetSpriteAnimationIndex_arg0 {
-    u8 padding_0[28];
-    u32 field_1c;
-    u8 padding_20[12];
-    u32 field_2c;
-    u8 padding_30[72];
-    s16 field_78;
-};
-struct Data_UpdateAnimationTimer_arg0 {
-    u8 padding_0[36];
-    u32 field_24;
-};
-struct Data_SetControlVisibility_arg0 {
-    u8 padding_0[32];
-    u8 field_20;
-    u8 field_21;
-};
-struct Data_func_ov010_021df720_arg0 {
-    u8 padding_0[160528];
-    u32 field_27310;
-    u8 padding_27314[4];
-    u32 field_27318;
-    u32 field_2731c;
-    u32 field_27320;
-    u32 field_27324;
-};
-struct Data_func_ov010_021df720_arg1 {
-    u8 padding_0[44];
-    u8 field_2c;
-};
 extern void PlaySoundEffect();
-extern void SetSpriteAnimationIndex(struct Data_SetSpriteAnimationIndex_arg0 *, s16);
-extern void StartWidgetMotionDefault(void *, u16, s16, s16, s16, u8);
-extern void UpdateAnimationTimer(struct Data_UpdateAnimationTimer_arg0 *);
-extern void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
+extern void SetSpriteAnimationIndex(unsigned char *, short);
+extern void StartWidgetMotionDefault(void *, unsigned short, short, short, short, unsigned char);
+extern void UpdateAnimationTimer(void *);
+extern void SetControlVisibility(MenuSprite *, int);
 
-void SlideControlForward(struct Data_func_ov010_021df720_arg0 *arg0,struct Data_func_ov010_021df720_arg1 *arg1)
-
-{
-  uint uVar1;
-  
-  UpdateAnimationTimer((struct Data_UpdateAnimationTimer_arg0 *)(arg1->padding_0 + 0x24));
-  StartWidgetMotionDefault(arg1->padding_0 + 0x24,0,0x1f,0,0,'\0');
-  StartWidgetMotionDefault(arg1->padding_0 + 0x24,8,0x1e,0,0,'\0');
-  arg1->field_2c = arg1->field_2c & ~0x2u;
-  uVar1 = arg0->field_27310 + 1;
-  arg0->field_27310 = uVar1;
-  if (!((int)uVar1 < 3)) {
-    SetControlVisibility((struct Data_SetControlVisibility_arg0 *)(arg0->padding_0 + 0x270c4),0);
-    arg0->field_27310 = 3;
+/* The next-page arrow (DIY_DATA_HANDLER_NEXT_PAGE): plays the arrow's
+ * pressed motion, moves to the next page (hiding the arrow on the last
+ * one, showing the previous-page arrow), shows the page number and starts
+ * the slide to the page. */
+void ShowNextMedalPage(DiyData *data, MenuSprite *arrow) {
+  UpdateAnimationTimer(arrow->motion);
+  StartWidgetMotionDefault(arrow->motion, 0, DIY_DATA_ANIM_NEXT_PRESSED, 0, 0, 0);
+  StartWidgetMotionDefault(arrow->motion, 8, DIY_DATA_ANIM_NEXT, 0, 0, 0);
+  arrow->motionFlags &= ~0x2u;
+  if (++data->page >= DIY_DATA_LAST_PAGE) {
+    SetControlVisibility(&data->nextPage, 0);
+    data->page = DIY_DATA_LAST_PAGE;
+  } else {
+    SetControlVisibility(&data->nextPage, 1);
   }
-  else {
-    SetControlVisibility((struct Data_SetControlVisibility_arg0 *)(arg0->padding_0 + 0x270c4),1);
-  }
-  SetControlVisibility((struct Data_SetControlVisibility_arg0 *)(arg0->padding_0 + 0x26f54),1);
-  SetSpriteAnimationIndex((struct Data_SetSpriteAnimationIndex_arg0 *)(((u8 *)(arg0->padding_0) + 0x26eac)),
-                (short)((arg0->field_27310 + 0xa8) * 0x10000 >> 0x10));
-  arg0->field_2731c = arg0->field_27318;
-  arg0->field_27320 = arg0->field_27310 * -0x100;
-  arg0->field_27324 = 0x10;
-  PlaySoundEffect(((u8 *)(arg0) + 0x120), 5, ((u8 *)(arg0) + 0x27000), 16);
-  return;
+  SetControlVisibility(&data->previousPage, 1);
+  SetSpriteAnimationIndex(data->pageNumber.image, (short)(data->page + DIY_DATA_ANIM_PAGE));
+  data->scrollFrom = data->scrollX;
+  data->scrollTo = data->page * -DIY_DATA_PAGE_WIDTH;
+  data->scrollFrames = DIY_DATA_PAGE_FRAMES;
+  PlaySoundEffect(data->base.sounds[0], DIY_DATA_SOUND_PAGE);
 }

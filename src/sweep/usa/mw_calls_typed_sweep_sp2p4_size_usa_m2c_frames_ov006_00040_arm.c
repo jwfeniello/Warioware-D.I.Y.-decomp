@@ -1,30 +1,32 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DrawThreeSpriteLabels ov006_021e1110_usa_m2c_sweep_sp2p4_frame_100_s
+#define DrawBrandLabels ov006_021e1110_usa_m2c_sweep_sp2p4_frame_100_s
 #define FormatRecordLabelText target_02042e48
 #define DrawSpriteLabel_021e116c target_021e116c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
+#include "wwdiy/factory_settings.h"
 
-M2C_UNK FormatRecordLabelText();
+int FormatRecordLabelText();
 void DrawSpriteLabel_021e116c();
 
-void DrawThreeSpriteLabels(s32 arg0, M2C_UNK arg1) {
+/* The brand labels: brandSprites[3 + kind] for the three kinds of
+ * creation (games, records, comics). */
+#define BRAND_LABEL_FIRST 3
+#define BRAND_LABELS 3
+
+/* Draws `brand` on the three brand labels: FormatRecordLabelText joins it
+ * with the name of each kind of creation (bank 0 messages 0x11-0x13). */
+void DrawBrandLabels(FactoryScene *scene, const char *brand) {
     struct {
-        M2C_UNK sp0;
-        u8 pad_4[252];
+        char text[256];
     } frame;
 
-    s32 var_r4;
+    int kind;
 
-    var_r4 = 0;
+    kind = 0;
     do {
-        FormatRecordLabelText(&frame.sp0, arg1, var_r4);
-        DrawSpriteLabel_021e116c(arg0, ((var_r4 + 3) * 0x170) + (arg0 + 0x30E8), &frame.sp0);
-        var_r4 += 1;
-    } while (var_r4 < 3);
+        FormatRecordLabelText(frame.text, brand, kind);
+        DrawSpriteLabel_021e116c(scene, &scene->brandSprites[kind + BRAND_LABEL_FIRST], frame.text);
+        kind += 1;
+    } while (kind < BRAND_LABELS);
 }
-

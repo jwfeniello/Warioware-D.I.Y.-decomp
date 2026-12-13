@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define IsCurrentEntryFlagSet ov002_021ec6a8_usa_ghidra_widths
 /* NAMES END */
@@ -7,10 +6,14 @@ typedef int s32;
 typedef unsigned char u8;
 
 typedef unsigned int uint;
-typedef int bool;
-extern u8 target_021a2c04[];
+extern u8 target_021a2c04[];   /* gShopKind */
+/* data_021a33da: gSaveManager + 0x6B6, SaveRecord.unknown06b6, one byte per
+ * kind (wwdiy/save.h). */
 extern u8 target_021a33da[];
 
+/* Whether SaveRecord.unknown06b6[gShopKind] is set; always 0 for comics
+ * (kind 2). SetMenuSecondaryActionButtons shows secondaryActionButtons[2]
+ * only when it is. */
 int IsCurrentEntryFlagSet(void)
 
 {
@@ -19,4 +22,3 @@ int IsCurrentEntryFlagSet(void)
   }
   return (uint)(*(u8 *)((*(s32 *)target_021a2c04) + ((u32)target_021a33da)) != '\0');
 }
-

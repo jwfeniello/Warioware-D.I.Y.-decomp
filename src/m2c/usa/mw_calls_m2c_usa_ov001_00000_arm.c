@@ -1,40 +1,43 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define FreeField10_021df9e4 ov001_021df9e4_usa_m2c
-#define CallFreeSceneBuffers ov001_021dea6c_usa_m2c
-#define CallTerminateAndHalt ov001_021df9f4_usa_m2c
-#define Call_0202c25c_021a2d24 ov001_021e010c_usa_m2c
-#define SetSceneDirtyFlag target_020022b0
+#define LeaveMainMenu ov001_021df9e4_usa_m2c
+#define CallFreeMainMenuResources ov001_021dea6c_usa_m2c
+#define PowerOffForDateChange ov001_021df9f4_usa_m2c
+#define SaveMainMenuDate ov001_021e010c_usa_m2c
+#define FreeMainMenuResources target_021df56c
+#define ReturnToPreviousScene target_020022b0
 #define CommitSaveWithWorkerSync target_0202c25c
 #define TerminateAndHalt target_0209bbe4
-#define FreeSceneBuffers target_021df56c
 #define gSaveManager target_021a2d24
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/main_menu.h"
+#include "wwdiy/save.h"
 
- SetSceneDirtyFlag();
+ ReturnToPreviousScene();
  CommitSaveWithWorkerSync();
  TerminateAndHalt();
- FreeSceneBuffers();
-extern M2C_UNK gSaveManager;
+ FreeMainMenuResources();
+extern SaveManager gSaveManager;
 
-void FreeField10_021df9e4(void *arg0) {
-    SetSceneDirtyFlag(M2C_FIELD(arg0, s32 *, 0x10));
+/* Ends the main menu scene (MAIN_MENU_CALLBACK_LEAVE, after the back
+ * button's fade-out); probably back to the title screen. */
+void LeaveMainMenu(MainMenu *menu) {
+    ReturnToPreviousScene(menu->base.manager);
 }
 
-void CallFreeSceneBuffers(void) {
-    FreeSceneBuffers();
+/* Calls FreeMainMenuResources (a callback slot of the scene). */
+void CallFreeMainMenuResources(void) {
+    FreeMainMenuResources();
 }
 
-void CallTerminateAndHalt(void) {
+/* Turns the system off (MAIN_MENU_CALLBACK_POWER_OFF, after the player was
+ * told to set the system date and time). */
+void PowerOffForDateChange(void) {
     TerminateAndHalt();
 }
 
-void Call_0202c25c_021a2d24(void) {
+/* Writes the save (MAIN_MENU_CALLBACK_SAVE, when the player confirms the
+ * date and time again). */
+void SaveMainMenuDate(void) {
     CommitSaveWithWorkerSync(&gSaveManager);
 }
-

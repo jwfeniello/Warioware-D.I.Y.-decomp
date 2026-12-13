@@ -1,31 +1,30 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ScrollListUp ov007_021e1708_usa_ScrollListUp
+#define ScrollRecordListUp ov007_021e1708_usa_ScrollListUp
 #define PlaySoundEffect target_02005ba4
 #define ActivateButtonAndPlaySound target_02037bd4
 /* NAMES END */
-#include "src/guided_codegen/usa/prompt_positions.h"
+typedef unsigned char u8;
+#include "wwdiy/record_player.h"
 extern "C" {
-extern MemberCallbackRecord target_021e5260[];
-void PlaySoundEffect(u8 *, int);
+extern SceneCallback gRecordPlayerCallbacks[];
+void PlaySoundEffect(void *, int);
+void ActivateButtonAndPlaySound(void *, void *, int, int, int);
 }
 
-extern "C" void ScrollListUp(u8 *s, u8 *button) {
-  PlaySoundEffect(s + 0xf350, 5);
-  ActivateButtonAndPlaySound(s, button, 0, 1, 0);
-  MemberCallbackRecord cb0 = target_021e5260[10];
-  cb0.encodedThisAdjustment -= 112;
-  *(MemberCallbackRecord *)(button + 116) = cb0;
-  MemberCallbackRecord cb1 = target_021e5260[29];
-  cb1.encodedThisAdjustment -= 112;
-  *(MemberCallbackRecord *)(button + 124) = cb1;
-  MemberCallbackRecord cb2 = target_021e5260[28];
-  cb2.encodedThisAdjustment -= 112;
-  *(MemberCallbackRecord *)(button + 92) = cb2;
-  (*(int *)(s + 0x11930)) -= 16;
-  if ((*(int *)(s + 0x11930)) < 0)
-    (*(int *)(s + 0x11930)) = 0;
-  *(int *)(s + 0x1193c) = 8;
-  *(int *)(s + 0x11934) = *(int *)(s + 0x1192c);
-  *(int *)(s + 0x11f7c) = 8;
-  PlaySoundEffect(s + 0xf350, 5);
+/* Press handler of the list's up arrow: scrolls the list one row up and
+ * sets the arrow's callbacks so that holding it repeats the scroll
+ * (RECORD_CB_REPEAT_UP every frame) until it is released. */
+extern "C" void ScrollRecordListUp(RecordPlayer *player, RecordSprite *button) {
+  PlaySoundEffect(player->sound, RECORD_SOUND_SCROLL);
+  ActivateButtonAndPlaySound(player, button, 0, 1, 0);
+  RECORD_SET_CALLBACK(button->release, RECORD_CB_END_SCROLL_UP);
+  RECORD_SET_CALLBACK(button->leave, RECORD_CB_END_SCROLL_UP_B);
+  RECORD_SET_CALLBACK(button->step, RECORD_CB_REPEAT_UP);
+  player->scrollTarget -= RECORD_ROW_HEIGHT;
+  if (player->scrollTarget < 0)
+    player->scrollTarget = 0;
+  player->scrollFrames = RECORD_SCROLL_FRAMES;
+  player->scrollFrom = player->scroll;
+  player->repeatDelay = RECORD_ARROW_REPEAT_DELAY;
+  PlaySoundEffect(player->sound, RECORD_SOUND_SCROLL);
 }

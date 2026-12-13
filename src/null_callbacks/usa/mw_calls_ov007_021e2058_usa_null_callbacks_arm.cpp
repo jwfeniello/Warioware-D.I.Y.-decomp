@@ -4,16 +4,20 @@
 class CallbackOwner;
 typedef void (CallbackOwner::*Callback)();
 
+/* The callback fields of a widget (RecordSprite in wwdiy/record_player.h)
+ * as C++ pointers to members, so that 0 stores the empty callback. */
 struct CallbackSlots {
     unsigned char reserved[0x5c];
-    Callback last;
+    Callback step;                 /* 0x5C */
     unsigned char reserved64[0x10];
-    Callback first;
-    Callback second;
+    Callback release;              /* 0x74 */
+    Callback leave;                /* 0x7C */
 };
 
+/* Release (and slide-off) handler of the scroll bar's track: stops the
+ * repeated page scrolling by clearing the widget's callbacks. */
 extern "C" void ClearThreeCallbackSlots(void *, CallbackSlots *slots) {
-    slots->first = 0;
-    slots->second = 0;
-    slots->last = 0;
+    slots->release = 0;
+    slots->leave = 0;
+    slots->step = 0;
 }

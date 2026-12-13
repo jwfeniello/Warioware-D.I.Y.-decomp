@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define LoadMenuSlotTilemap ov002_021e74ac_usa_m2c_consensus_tables_sweep_sp2p4_array1
+#define LoadRackTilemap ov002_021e74ac_usa_m2c_consensus_tables_sweep_sp2p4_array1
 #define LoadTwoResources target_0200136c
 #define ReleaseTileBuffer target_02008dec
 #define LoadScreenTilemap target_02009380
@@ -9,29 +9,35 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
+#include "wwdiy/shop.h"
 
+/* target_021ed34c: the rack tilemaps, ShopRackO0, ShopRackD, ShopRackO1
+ * and ShopRackM.NSCR; target_021f2414: "Menu/Shop". */
 extern M2C_UNK target_021ed34c;
-extern s32 target_021a2c04;
+extern s32 gShopKind;
 extern s32 target_021f2414;
 void LoadTwoResources(M2C_UNK *);
 void ReleaseTileBuffer(void *);
 void LoadScreenTilemap(void *, M2C_UNK *, s32, s32);
 
-void LoadMenuSlotTilemap(void *arg0, s32 arg1) {
-    s32 var_r4;
+/* Loads the rack tilemap of `option` (gShopOption, 0-3) into rackTilemap;
+ * option 1 in the comic booth (gShopKind 2) uses ShopRackM instead. Other
+ * values load nothing. */
+void LoadRackTilemap(ShopScene *scene, s32 option) {
+    s32 rack;
 
-    var_r4 = arg1;
+    rack = option;
     LoadTwoResources(&target_021f2414);
-    if ((var_r4 == 1) && (target_021a2c04 == 2)) {
-        var_r4 = 3;
+    if ((rack == 1) && (gShopKind == 2)) {
+        rack = 3;
     }
-    if (var_r4 < 0) {
+    if (rack < 0) {
         return;
     }
-    if (var_r4 >= 4) {
+    if (rack >= 4) {
         return;
     }
-    ReleaseTileBuffer(arg0 + 0x2714);
-    LoadScreenTilemap(arg0 + 0x2714, *(u32 *)((u8 *)&target_021ed34c + ((var_r4 * 4))), 0, 0);
+    ReleaseTileBuffer(&scene->rackTilemap);
+    /* Byte offset into the table, as the matched code was compiled. */
+    LoadScreenTilemap(&scene->rackTilemap, *(u32 *)((u8 *)&target_021ed34c + ((rack * 4))), 0, 0);
 }
-

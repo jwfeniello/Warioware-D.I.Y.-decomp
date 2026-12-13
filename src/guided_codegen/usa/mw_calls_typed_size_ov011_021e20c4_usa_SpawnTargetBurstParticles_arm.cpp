@@ -5,70 +5,64 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetSpritePosition_021e0318 target_021e0318
 #define SetControlVisibility target_0200ea20
-#define FX_SinCosTable_ target_020ba9c0
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/staff_roll.h"
 extern "C" {
-extern u8 gRandom[];
-extern const short FX_SinCosTable_[];
-int RandomRangeInclusive_01ff80b4(u8 *, int, int);
+extern unsigned char gRandom[];
+int RandomRangeInclusive_01ff80b4(unsigned char *, int, int);
+void SetSpriteAnimationIndex(unsigned char *, short), SetSpritePosition_021e0318(MenuSprite *, short, short),
+    SetControlVisibility(MenuSprite *, int);
 }
-struct Widget {
-  u8 bytes[368];
-};
-extern "C" {
-extern const int target_021e34e0[];
-void SetSpriteAnimationIndex(u8 *, short), SetSpritePosition_021e0318(u8 *, short, short),
-    SetControlVisibility(u8 *, int);
-}
-struct Particle {
-  u8 active;
-  u8 pad[3];
-  int frame, x, y, dx, dy;
-};
 
-extern "C" void SpawnTargetBurstParticles(u8 *s, short x,
-                                                             short y,
-                                                             int kind) {
-  int count = target_021e34e0[kind];
+/* Particle i, addressed from the scene as the retail code does. */
+#define PARTICLE (STAFF_ELEMENT(scene, particles, i)->particles[0])
+/* The largest particle speed, 4 pixels a frame (20.12). */
+#define BURST_SPEED STAFF_FX(4)
+
+/* Bursts a freed creature of `kind` at (x, y) into gStaffBurstCounts[kind]
+ * particles, taking free slots: in turn up-left, up-right, down-right,
+ * down-left, then two slow ones in any direction, each with a random
+ * animation. */
+extern "C" void SpawnTargetBurstParticles(StaffRoll *scene, short x, short y, int kind) {
+  int count = gStaffBurstCounts[kind];
   int made = 0;
-  for (int i = 0; i < 32; ++i) {
-    u8 *p = s + i * 24;
-    Particle *slot = (Particle *)(p + 0x14c00);
-    if (p[0x14c00])
+  for (int i = 0; i < STAFF_PARTICLES; ++i) {
+    StaffParticle *particle = &PARTICLE;
+    if (PARTICLE.active)
       continue;
-    slot->active = 1;
-    *(int *)(p + 0x14c04) = 0;
-    *(int *)(p + 0x14c08) = x << 12;
-    *(int *)(p + 0x14c0c) = y << 12;
+    particle->active = 1;
+    PARTICLE.frames = 0;
+    PARTICLE.x = x << 12;
+    PARTICLE.y = y << 12;
     switch (made % 6) {
     case 0:
-      *(int *)(p + 85008) = RandomRangeInclusive_01ff80b4(gRandom, -16384, 0);
-      *(int *)(p + 85012) = RandomRangeInclusive_01ff80b4(gRandom, -16384, 0);
+      PARTICLE.dx = RandomRangeInclusive_01ff80b4(gRandom, -BURST_SPEED, 0);
+      PARTICLE.dy = RandomRangeInclusive_01ff80b4(gRandom, -BURST_SPEED, 0);
       break;
     case 1:
-      *(int *)(p + 85008) = RandomRangeInclusive_01ff80b4(gRandom, 0, 16384);
-      *(int *)(p + 85012) = RandomRangeInclusive_01ff80b4(gRandom, -16384, 0);
+      PARTICLE.dx = RandomRangeInclusive_01ff80b4(gRandom, 0, BURST_SPEED);
+      PARTICLE.dy = RandomRangeInclusive_01ff80b4(gRandom, -BURST_SPEED, 0);
       break;
     case 2:
-      *(int *)(p + 85008) = RandomRangeInclusive_01ff80b4(gRandom, 0, 16384);
-      *(int *)(p + 85012) = RandomRangeInclusive_01ff80b4(gRandom, 0, 16384);
+      PARTICLE.dx = RandomRangeInclusive_01ff80b4(gRandom, 0, BURST_SPEED);
+      PARTICLE.dy = RandomRangeInclusive_01ff80b4(gRandom, 0, BURST_SPEED);
       break;
     case 3:
-      *(int *)(p + 85008) = RandomRangeInclusive_01ff80b4(gRandom, -16384, 0);
-      *(int *)(p + 85012) = RandomRangeInclusive_01ff80b4(gRandom, 0, 16384);
+      PARTICLE.dx = RandomRangeInclusive_01ff80b4(gRandom, -BURST_SPEED, 0);
+      PARTICLE.dy = RandomRangeInclusive_01ff80b4(gRandom, 0, BURST_SPEED);
       break;
     case 4:
     default:
-      *(int *)(p + 85008) = RandomRangeInclusive_01ff80b4(gRandom, -4096, 4096);
-      *(int *)(p + 85012) = RandomRangeInclusive_01ff80b4(gRandom, -4096, 4096);
+      PARTICLE.dx = RandomRangeInclusive_01ff80b4(gRandom, -STAFF_FX_ONE, STAFF_FX_ONE);
+      PARTICLE.dy = RandomRangeInclusive_01ff80b4(gRandom, -STAFF_FX_ONE, STAFF_FX_ONE);
       break;
     }
-    short animation = RandomRangeInclusive_01ff80b4(gRandom, 0, 2) + 66;
-    u8 *w = ((Widget *)(s + 0x4334))[i + 48].bytes;
-    SetSpriteAnimationIndex(w + 200, animation);
-    SetSpritePosition_021e0318(w, x, y);
-    SetControlVisibility(w, 1);
+    short animation = RandomRangeInclusive_01ff80b4(gRandom, 0, 2) + STAFF_ANIM_PARTICLE;
+    /* burstSprites[i], indexed from the sparks as the retail code does */
+    MenuSprite *sprite = &STAFF_SPRITES(scene->sparks)[i + STAFF_SPARKS];
+    SetSpriteAnimationIndex(sprite->image, animation);
+    SetSpritePosition_021e0318(sprite, x, y);
+    SetControlVisibility(sprite, 1);
     ++made;
     if (!--count)
       break;

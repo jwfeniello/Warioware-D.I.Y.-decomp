@@ -13,7 +13,7 @@
 #define UpdateStageLayerBlendAndVisibility target_021ed0b4
 #define SetLayerBlendAlpha target_021ed220
 #define LoadPhaseMeterTiles target_021ed160
-#define MathOp208f764ThenConvert target_0208f6e8
+#define FX_Inv target_0208f6e8
 /* NAMES END */
 typedef unsigned char u8;
 typedef signed short s16;
@@ -31,7 +31,7 @@ void ConfigureSceneBackgroundBanks(void *o);
 void UpdateStageLayerBlendAndVisibility(void *o, void *p, int d);
 void SetLayerBlendAlpha(void *o, int v);
 void LoadPhaseMeterTiles(void *o, int d);
-int MathOp208f764ThenConvert(int v);
+int FX_Inv(int v);
 
 extern s32 target_021ed34c[];
 struct G94 {
@@ -155,7 +155,7 @@ extern "C" int UpdatePhaseMeterDisplay(u8 *o, s32 t)
 
     S16(0x428ae) = (s16)(0x87 - _s32_div_f(f, 0x18));
     a = (ang >> 4) * 2;
-    s32 t1 = MathOp208f764ThenConvert(scale % 0x10000);
+    s32 t1 = FX_Inv(scale % 0x10000);
     s32 sn, c;
     s32 vc = FX_SinCosTable_[a + 1];
     s32 vs = FX_SinCosTable_[a];

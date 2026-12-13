@@ -1,12 +1,16 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DestructOverlay14Scene ov014_021de804_usa_m2c_consensus_sweep_sp2p4_byte
-#define DestructOverlay14SceneDeleting ov014_021dea80_usa_m2c_consensus_sweep_sp2p4_byte
+#define DestructComicHome ov014_021de804_usa_m2c_consensus_sweep_sp2p4_byte
+#define DestructComicHomeDeleting ov014_021dea80_usa_m2c_consensus_sweep_sp2p4_byte
 #define DestroyArray target_020b6020
 #define DestructWidget_02012898 target_02012898
 #define DestructWidgetList_02012908 target_02012908
-#define DestructImageBufferC target_02008c44
+#define DestructTilemap target_02008c44
 #define DestructImageBuffer target_01ff81fc
+#define gComicHomeVtable target_021e3170
+#define gComicHomeVirtualBaseVtable target_021e3240
+#define gComicHomeControlVtable target_021e31d0
+#define gComicHomeBaseVtables target_021e2dc4
 #define DestructMenuWidget target_0203aa6c
 #define DestroySceneObject target_02045da8
 #define DestructTextPanel target_02046c20
@@ -16,120 +20,122 @@
 #define DestructWidgetBase_02012a18 target_02012a18
 #define DestructWidget_0203a420 target_0203a420
 #define DestructSceneBase target_0203553c
-#define ReleaseSceneResources_021dfc24 target_021dfc24
+#define ReleaseComicHomeResources target_021dfc24
 #define OperatorDelete_02002878 target_02002878
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/comic_home.h"
 typedef int s32;
-typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-M2C_UNK ** DestructWidgetList_02012908(M2C_UNK **);
-M2C_UNK ** DestructMenuWidget(M2C_UNK **);
-M2C_UNK ** DestroySceneObject(M2C_UNK **);
-M2C_UNK ** DestructTextPanel(M2C_UNK **);
-extern M2C_UNK target_021e2dc4;
-extern M2C_UNK target_021e3170;
-extern M2C_UNK target_021e31d0;
-extern M2C_UNK target_021e3240;
-s32 DestroySoundHandle(void *);
-s32 DestroyMemberAt20(void *);
-s32 DestructWidget_02012898(void *);
-s32 DestructWidget_020129c0(void *);
-s32 DestructWidgetBase_02012a18(void *);
-s32 DestructWidget_0203a420(void *);
-void * DestructImageBuffer(void *);
-void * DestructImageBufferC(void *);
-void * DestructSceneBase(void *, void *);
-void OperatorDelete_02002878(void *);
-void DestroyArray(void *, s32, s32, void *);
-void ReleaseSceneResources_021dfc24(void *);
+/* The vtables: of the scene, of its virtual base, of its control, and the
+ * table passed to the scene base. */
+extern M2C_UNK gComicHomeVtable;
+extern M2C_UNK gComicHomeVirtualBaseVtable;
+extern M2C_UNK gComicHomeControlVtable;
+extern M2C_UNK gComicHomeBaseVtables;
+void *DestructWidgetList_02012908(void *list);
+void *DestructMenuWidget(Keyboard *keyboard);
+void *DestroySceneObject(void *text);
+void *DestructTextPanel(ComicScript *script);
+s32 DestroySoundHandle(void *sound);
+s32 DestroyMemberAt20(void *motion);
+s32 DestructWidget_02012898(void *sprite);
+s32 DestructWidget_020129c0(void *tab);
+s32 DestructWidgetBase_02012a18(void *group);
+s32 DestructWidget_0203a420(void *window);
+void *DestructImageBuffer(void *image);
+void *DestructTilemap(void *tilemap);
+void *DestructSceneBase(void *scene, void *vtables);
+void OperatorDelete_02002878(void *block);
+void DestroyArray(void *array, s32 count, s32 size, void *destructor);
+void ReleaseComicHomeResources(ComicHome *home);
 
-void * DestructOverlay14Scene(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021e3170;
-    M2C_FIELD(arg0, M2C_UNK **, 0x1296C) = &target_021e3240;
-    M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021e31d0;
-    ReleaseSceneResources_021dfc24(arg0);
-    DestructMenuWidget(((void *)arg0) + 0x7318);
-    DestructTextPanel(((void *)arg0) + 0x7000);
-    DestroySceneObject(((void *)arg0) + 0x6C10);
-    DestructWidget_02012898(((void *)arg0) + 0x6AA0);
-    DestroySoundHandle(((void *)arg0) + 0x6A84);
-    DestroyMemberAt20(((void *)arg0) + 0x69E8);
-    DestructWidget_0203a420(((void *)arg0) + 0x6834);
-    DestroyArray(((void *)arg0) + 0x66C4, 1, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x65EC);
-    DestroyArray(((void *)arg0) + 0x602C, 4, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x5F54);
-    DestroyArray(((void *)arg0) + 0x4F84, 0xB, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x4EAC);
-    DestroyArray(((void *)arg0) + 0x4BCC, 2, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x4AF4);
-    DestroyArray(((void *)arg0) + 0x3E04, 9, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x3D2C);
-    DestroyArray(((void *)arg0) + 0x3A4C, 2, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x3974);
-    DestroyArray(((void *)arg0) + 0x3524, 3, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x344C);
-    DestroyArray(((void *)arg0) + 0x316C, 2, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x3094);
-    DestroyArray(((void *)arg0) + 0x2AD4, 4, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x29FC);
-    DestroyArray(((void *)arg0) + 0x2714, 2, 0x174, DestructWidget_020129c0);
-    DestructWidgetBase_02012a18(((void *)arg0) + 0x262C);
-    DestructImageBufferC(((void *)arg0) + 0x2618);
-    DestructImageBufferC(((void *)arg0) + 0x2604);
-    DestroyArray(((void *)arg0) + 0x25DC, 2, 0x14, DestructImageBufferC);
-    DestructImageBufferC(((void *)arg0) + 0x25C8);
-    DestroyArray(((void *)arg0) + 0x2528, 4, 0x28, DestructImageBuffer);
-    DestructImageBuffer(((void *)arg0) + 0x2500);
-    DestructImageBuffer(((void *)arg0) + 0x24D8);
-    DestructSceneBase(arg0, &target_021e2dc4);
-    return arg0;
+/* The destructor: releases the screen's resources and destroys the members
+ * in the reverse order of the constructor, then the scene base. */
+void *DestructComicHome(ComicHome *home) {
+    home->base.vtable = &gComicHomeVtable;
+    home->virtualBase = &gComicHomeVirtualBaseVtable;
+    home->base.control.vtable = &gComicHomeControlVtable;
+    ReleaseComicHomeResources(home);
+    DestructMenuWidget(&home->keyboard);
+    DestructTextPanel(&home->script);
+    DestroySceneObject(&home->scriptText);
+    DestructWidget_02012898(&home->scriptSprite);
+    DestroySoundHandle(home->fade.sound);
+    DestroyMemberAt20(home->fade.motion);
+    DestructWidget_0203a420(&home->savingWindow);
+    DestroyArray(&home->guide, 1, sizeof(MenuSprite), DestructWidget_02012898);
+    DestructWidgetList_02012908(&home->guideList);
+    DestroyArray(home->headerSprites, COMIC_HEADER_SPRITES, sizeof(MenuSprite), DestructWidget_02012898);
+    DestructWidgetList_02012908(&home->headerList);
+    DestroyArray(home->importSprites, COMIC_IMPORT_SPRITES, sizeof(MenuSprite), DestructWidget_02012898);
+    DestructWidgetList_02012908(&home->importList);
+    DestroyArray(home->titleSprites, 2, sizeof(MenuSprite), DestructWidget_02012898);
+    DestructWidgetList_02012908(&home->titleList);
+    DestroyArray(home->panelSprites, COMIC_PANEL_SPRITES, sizeof(MenuSprite), DestructWidget_02012898);
+    DestructWidgetList_02012908(&home->panelList);
+    DestroyArray(home->copyButtons, 2, sizeof(MenuSprite), DestructWidget_02012898);
+    DestructWidgetList_02012908(&home->copyList);
+    DestroyArray(home->panelButtons, 3, sizeof(MenuSprite), DestructWidget_02012898);
+    DestructWidgetList_02012908(&home->panelButtonList);
+    DestroyArray(home->emptyButtons, 2, sizeof(MenuSprite), DestructWidget_02012898);
+    DestructWidgetList_02012908(&home->emptyList);
+    DestroyArray(home->menuButtons, COMIC_MENU_BUTTONS, sizeof(MenuSprite), DestructWidget_02012898);
+    DestructWidgetList_02012908(&home->menuList);
+    DestroyArray(home->tabs, COMIC_HOME_TABS, sizeof(ComicTab), DestructWidget_020129c0);
+    DestructWidgetBase_02012a18(&home->tabGroup);
+    DestructTilemap(home->windowFrameAlt);
+    DestructTilemap(home->windowFrame);
+    DestroyArray(home->tabBackgrounds, COMIC_HOME_TABS, sizeof(home->tabBackgrounds[0]), DestructTilemap);
+    DestructTilemap(home->previewFrame);
+    DestroyArray(home->thumbnails, COMIC_HOME_PANELS, sizeof(CanvasSurface), DestructImageBuffer);
+    DestructImageBuffer(&home->preview);
+    DestructImageBuffer(&home->windowImage);
+    DestructSceneBase(home, &gComicHomeBaseVtables);
+    return home;
 }
 
-void * DestructOverlay14SceneDeleting(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021e3170;
-    M2C_FIELD(arg0, M2C_UNK **, 0x1296C) = &target_021e3240;
-    M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021e31d0;
-    ReleaseSceneResources_021dfc24(arg0);
-    DestructMenuWidget(((void *)arg0) + 0x7318);
-    DestructTextPanel(((void *)arg0) + 0x7000);
-    DestroySceneObject(((void *)arg0) + 0x6C10);
-    DestructWidget_02012898(((void *)arg0) + 0x6AA0);
-    DestroySoundHandle(((void *)arg0) + 0x6A84);
-    DestroyMemberAt20(((void *)arg0) + 0x69E8);
-    DestructWidget_0203a420(((void *)arg0) + 0x6834);
-    DestroyArray(((void *)arg0) + 0x66C4, 1, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x65EC);
-    DestroyArray(((void *)arg0) + 0x602C, 4, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x5F54);
-    DestroyArray(((void *)arg0) + 0x4F84, 0xB, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x4EAC);
-    DestroyArray(((void *)arg0) + 0x4BCC, 2, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x4AF4);
-    DestroyArray(((void *)arg0) + 0x3E04, 9, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x3D2C);
-    DestroyArray(((void *)arg0) + 0x3A4C, 2, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x3974);
-    DestroyArray(((void *)arg0) + 0x3524, 3, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x344C);
-    DestroyArray(((void *)arg0) + 0x316C, 2, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x3094);
-    DestroyArray(((void *)arg0) + 0x2AD4, 4, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x29FC);
-    DestroyArray(((void *)arg0) + 0x2714, 2, 0x174, DestructWidget_020129c0);
-    DestructWidgetBase_02012a18(((void *)arg0) + 0x262C);
-    DestructImageBufferC(((void *)arg0) + 0x2618);
-    DestructImageBufferC(((void *)arg0) + 0x2604);
-    DestroyArray(((void *)arg0) + 0x25DC, 2, 0x14, DestructImageBufferC);
-    DestructImageBufferC(((void *)arg0) + 0x25C8);
-    DestroyArray(((void *)arg0) + 0x2528, 4, 0x28, DestructImageBuffer);
-    DestructImageBuffer(((void *)arg0) + 0x2500);
-    DestructImageBuffer(((void *)arg0) + 0x24D8);
-    DestructSceneBase(arg0, &target_021e2dc4);
-    OperatorDelete_02002878(arg0);
-    return arg0;
+/* The deleting destructor: the same, then frees the scene. */
+void *DestructComicHomeDeleting(ComicHome *home) {
+    home->base.vtable = &gComicHomeVtable;
+    home->virtualBase = &gComicHomeVirtualBaseVtable;
+    home->base.control.vtable = &gComicHomeControlVtable;
+    ReleaseComicHomeResources(home);
+    DestructMenuWidget(&home->keyboard);
+    DestructTextPanel(&home->script);
+    DestroySceneObject(&home->scriptText);
+    DestructWidget_02012898(&home->scriptSprite);
+    DestroySoundHandle(home->fade.sound);
+    DestroyMemberAt20(home->fade.motion);
+    DestructWidget_0203a420(&home->savingWindow);
+    DestroyArray(&home->guide, 1, sizeof(MenuSprite), DestructWidget_02012898);
+    DestructWidgetList_02012908(&home->guideList);
+    DestroyArray(home->headerSprites, COMIC_HEADER_SPRITES, sizeof(MenuSprite), DestructWidget_02012898);
+    DestructWidgetList_02012908(&home->headerList);
+    DestroyArray(home->importSprites, COMIC_IMPORT_SPRITES, sizeof(MenuSprite), DestructWidget_02012898);
+    DestructWidgetList_02012908(&home->importList);
+    DestroyArray(home->titleSprites, 2, sizeof(MenuSprite), DestructWidget_02012898);
+    DestructWidgetList_02012908(&home->titleList);
+    DestroyArray(home->panelSprites, COMIC_PANEL_SPRITES, sizeof(MenuSprite), DestructWidget_02012898);
+    DestructWidgetList_02012908(&home->panelList);
+    DestroyArray(home->copyButtons, 2, sizeof(MenuSprite), DestructWidget_02012898);
+    DestructWidgetList_02012908(&home->copyList);
+    DestroyArray(home->panelButtons, 3, sizeof(MenuSprite), DestructWidget_02012898);
+    DestructWidgetList_02012908(&home->panelButtonList);
+    DestroyArray(home->emptyButtons, 2, sizeof(MenuSprite), DestructWidget_02012898);
+    DestructWidgetList_02012908(&home->emptyList);
+    DestroyArray(home->menuButtons, COMIC_MENU_BUTTONS, sizeof(MenuSprite), DestructWidget_02012898);
+    DestructWidgetList_02012908(&home->menuList);
+    DestroyArray(home->tabs, COMIC_HOME_TABS, sizeof(ComicTab), DestructWidget_020129c0);
+    DestructWidgetBase_02012a18(&home->tabGroup);
+    DestructTilemap(home->windowFrameAlt);
+    DestructTilemap(home->windowFrame);
+    DestroyArray(home->tabBackgrounds, COMIC_HOME_TABS, sizeof(home->tabBackgrounds[0]), DestructTilemap);
+    DestructTilemap(home->previewFrame);
+    DestroyArray(home->thumbnails, COMIC_HOME_PANELS, sizeof(CanvasSurface), DestructImageBuffer);
+    DestructImageBuffer(&home->preview);
+    DestructImageBuffer(&home->windowImage);
+    DestructSceneBase(home, &gComicHomeBaseVtables);
+    OperatorDelete_02002878(home);
+    return home;
 }
-

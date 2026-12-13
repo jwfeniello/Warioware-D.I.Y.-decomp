@@ -1,20 +1,30 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetMenuRecordButtonState ov004_021e4eb4_usa_call_result
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowNumberSprites ov004_021e4eb4_usa_call_result
 #define _s32_div_f target_020b3f68
+#define ActivateButtonAndPlaySound target_02037bd4
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned long long u64;
+/* The second register of a 64-bit result: _s32_div_f returns the
+ * quotient in r0 and the remainder in r1. */
 #define SECOND_REG(v) ((u32)((u64)(v) >> 32))
-struct Slots { u32 field_0; u8 padding[0x16c]; u32 field_170; };
-extern u64 target_020b3f68_pair(s32, s32);
+/* Two consecutive 0x170-byte sprites: the tens and the units digit. */
+struct DigitSprites { u32 tens; u8 padding[0x16c]; u32 units; };
+extern u64 target_020b3f68_pair(s32, s32);   /* _s32_div_f seen as returning both registers */
 extern s32 _s32_div_f(s32, s32);
 extern void ActivateButtonAndPlaySound(void *, u32 *, u8, s32, s32);
-void SetMenuRecordButtonState(void *display, struct Slots *slots, u16 value, s32 layout, u8 style) {
-    s32 outgoing_0;
+
+#define DIGIT_SET_B 0xA            /* animations 10-19: the second digit set */
+
+/* Shows `value` with digit sprites (animation = digit): `digits` 0 shows
+ * value % 10 on the first sprite, 1 shows the tens on the first and the
+ * units on the second. `style` 0 uses the second digit set (animations
+ * 10-19). */
+void ShowNumberSprites(void *scene, struct DigitSprites *sprites, u16 value, s32 digits, u8 style) {
+    s32 last;
     s32 digit;
     s32 tens;
     s32 units;
@@ -22,21 +32,21 @@ void SetMenuRecordButtonState(void *display, struct Slots *slots, u16 value, s32
 
     offset = 0;
     if (style == 0) {
-        offset = 0xA;
+        offset = DIGIT_SET_B;
     }
-    switch (layout) {
+    switch (digits) {
     case 0:
         digit = SECOND_REG(target_020b3f68_pair((s32) value, 0xA)); digit += offset;
-        outgoing_0 = 0;
-        ActivateButtonAndPlaySound(display, &slots->field_0, 0U, digit, outgoing_0);
+        last = 0;
+        ActivateButtonAndPlaySound(scene, &sprites->tens, 0U, digit, last);
         return;
     case 1:
         tens = _s32_div_f((s32)value,10);tens += offset;
-        outgoing_0 = 0;
-        ActivateButtonAndPlaySound(display, &slots->field_0, 0U, tens, outgoing_0);
+        last = 0;
+        ActivateButtonAndPlaySound(scene, &sprites->tens, 0U, tens, last);
         units = SECOND_REG(target_020b3f68_pair((s32) value, 0xA)); units += offset;
-        outgoing_0 = 0;
-        ActivateButtonAndPlaySound(display, &slots->field_170, 0U, units, outgoing_0);
+        last = 0;
+        ActivateButtonAndPlaySound(scene, &sprites->units, 0U, units, last);
         return;
     }
 }

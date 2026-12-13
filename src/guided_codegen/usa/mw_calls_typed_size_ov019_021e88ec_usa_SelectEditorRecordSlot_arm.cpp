@@ -8,7 +8,7 @@
 #define gSaveManagerHigh target_021cad24
 #define IsObjectRuleSlotUsed target_02030a34
 #define IsEditorRuleSet target_02030ad8
-#define HideEditorPanelWithMotion target_02039864
+#define ReturnMessageBar target_02039864
 #define SetControlVisibility target_0200ea20
 #define MoveSpriteToObjectPos target_0200f144
 #define RefreshObjectSlotEditButtons target_021fab54
@@ -24,7 +24,7 @@ extern u8 gSaveManagerHigh[];
 extern MemberCallbackRecord target_0220b5e0[], gNoCallback;
 int IsObjectRuleSlotUsed(u8 *game, int object, int rule), IsEditorRuleSet(u8 *game, int group),
     IsNewRuleLocked(MicrogameEditor *), IsWinConditionsLocked(MicrogameEditor *);
-void LoadEditingRule(MicrogameEditor *), HideEditorPanelWithMotion(MicrogameEditor *),
+void LoadEditingRule(MicrogameEditor *), ReturnMessageBar(MicrogameEditor *),
     SetControlVisibility(EditorControl *, int), MoveSpriteToObjectPos(EditorControl *, EditorControl *, int, int),
     PositionEditorPanel_02204278(MicrogameEditor *, MemberCallbackRecord),
     RefreshObjectSlotEditButtons(MicrogameEditor *), RefreshWinGroupToolbar(MicrogameEditor *),
@@ -73,7 +73,7 @@ extern "C" void SelectEditorRecordSlot(MicrogameEditor *editor,
   }
   editor->rule = button->id;
   LoadEditingRule(editor);
-  HideEditorPanelWithMotion(editor);
+  ReturnMessageBar(editor);
   SetControlVisibility(&editor->RULE_CURSOR, 1);
   MoveSpriteToObjectPos(&editor->RULE_CURSOR, button, 8, 4);
   switch (editor->state.current) {

@@ -3,6 +3,7 @@
 #define JumpToScriptChoiceLabel main_0204995c_usa_m2c
 #define JumpToScriptLabel target_02034f04
 #define ResolveScriptVariableOperandU8 target_0204c6d4
+#define gTutorialScript target_021cc990
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -11,7 +12,7 @@ typedef s32 M2C_UNK;
 
  JumpToScriptLabel();
  ResolveScriptVariableOperandU8();
-extern M2C_UNK target_021cc990;
+extern M2C_UNK gTutorialScript;
 extern M2C_UNK target_021cc99c;
 
 s32 JumpToScriptChoiceLabel(void *arg0) {
@@ -22,7 +23,7 @@ s32 JumpToScriptChoiceLabel(void *arg0) {
     if (sp0 == 0xFF) {
         return 1;
     }
-    JumpToScriptLabel(&target_021cc990, sp0, 0);
+    JumpToScriptLabel(&gTutorialScript, sp0, 0);
     return 0;
 }
 

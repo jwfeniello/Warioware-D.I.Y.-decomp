@@ -1,31 +1,31 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitCategorySceneDisplay ov015_021dee74_usa_Function
+#define SetUpJobEditorScreens ov015_021dee74_usa_Function
 #define AttachChildToVector_02010eb0 target_02010eb0
 #define gBgLayers target_021a0ad0
 #define LoadBgPaletteSlot target_020085c0
-#define FillTilemapRange target_02008e20
 #define AttachSpriteWidgetToVector target_020114b0
+#define FillTilemapRange target_02008e20
 #define LoadScreenTilemap target_02009380
 #define SetControlVisibility target_0200ea20
 #define LoadSceneResourceDefault target_02007a58
 #define GetSpriteShapeSizeIndex target_02007eb0
-#define gPalettes target_021a0a6c
 #define gMessageBank target_021a2760
 #define gNoCallback target_020bfc00
+#define gPalettes target_021a0a6c
 #define LoadTwoResources target_0200136c
+#define StartScreenFadeOnce target_02005f30
+#define CheckFileExistsWhenIdle target_0200604c
 #define LoadCharacterGraphicsFile target_020088e0
 #define SetSpriteAnimationIndex target_0200aa2c
 #define LoadSceneCharResource target_0200aff0
 #define LoadMessageBank target_0200c2e0
 #define GetMessageString target_0200c3cc
-#define DrawRuleBackgroundPreview target_021e1088
-#define GetRuleFrameSizeCategory target_021e19c0
-#define gSubBg1 target_021a0b34
+#define DrawJobPartPreview target_021e1088
+#define GetJobPartShape target_021e19c0
+#define gSaveManager target_021a2d24
 #define LoadCanvasCharFileWithFormat target_01ff8540
 #define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
-#define StartScreenFadeOnce target_02005f30
-#define CheckFileExistsWhenIdle target_0200604c
 #define SetSceneLayerParams target_02008ddc
 #define ResetBackgroundLayers target_02009b20
 #define LoadAndRegisterPaletteFile target_0200b288
@@ -45,17 +45,18 @@
 #define InitializeScenePromptControls target_02035678
 #define DrawSpriteText_020375f0 target_020375f0
 #define InitSceneMessageWindow target_02038de4
-#define InitSceneScriptSpriteControl target_02046ca8
+#define SetUpEventProcSprite target_02046ca8
 #define CheckScriptSceneReady target_02046d6c
-#define ReleasePreviewSceneResources target_021dfa90
-#define DrawSceneEditTextLabels_021e0d18 target_021e0d18
-#define RefreshRuleFrameIcons target_021e13f8
-#define UpdateRuleFrameControlVisibility target_021e1954
+#define ReleaseJobEditorResources target_021dfa90
+#define DrawJobTitle target_021e0d18
+#define RefreshJobPartIcons target_021e13f8
+#define UpdateJobDeleteButton target_021e1954
+#define gSubBg1 target_021a0b34
 #define gScreens target_020c94f4
 #define gMainBg1 target_021a0ae4
-#define gSaveManager target_021a2d24
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
+#include "wwdiy/job_editor.h"
 typedef MemberCallbackRecord CB;
 typedef unsigned int u32;
 typedef int s32;
@@ -88,8 +89,8 @@ s32 EnableButtonAndRefresh(...);
 s32 CloseControlIfOpen(...);
 s32 SetControlVisibility(...);
 s32 SetAnimationActive(...);
-s32 SetupScrollerNoOffset(u8 *, s32, s32, u8 *, CB);
-s32 StartSlideInFromLeft(u8 *, s32, s32, u8 *, CB);
+s32 SetupScrollerNoOffset(SceneList *, s32, s32, u8 *, CB);
+s32 StartSlideInFromLeft(SceneSprite *, s32, s32, u8 *, CB);
 s32 AttachChildToVector_02010eb0(...);
 s32 AttachSpriteWidgetToVector(...);
 s32 SetSpriteAnimParams(...);
@@ -102,42 +103,41 @@ s32 LoadSaveRecordToBuffer(...);
 s32 InitializeScenePromptControls(...);
 s32 DrawSpriteText_020375f0(...);
 s32 InitSceneMessageWindow(...);
-s32 InitSceneScriptSpriteControl(...);
+s32 SetUpEventProcSprite(...);
 s32 CheckScriptSceneReady(...);
-s32 ReleasePreviewSceneResources(...);
-s32 DrawSceneEditTextLabels_021e0d18(...);
-s32 DrawRuleBackgroundPreview(...);
-s32 RefreshRuleFrameIcons(...);
-s32 UpdateRuleFrameControlVisibility(...);
-s32 GetRuleFrameSizeCategory(...);
+s32 ReleaseJobEditorResources(...);
+s32 DrawJobTitle(...);
+s32 DrawJobPartPreview(...);
+s32 RefreshJobPartIcons(...);
+s32 UpdateJobDeleteButton(...);
+s32 GetJobPartShape(...);
 
 extern u32 gNoCallback[];
-extern s32 target_020c0b68;
-extern u8 gScreens[];
+extern s32 gJobSelectedPart;
+/* Probably the sound system: CheckFileExistsWhenIdle and
+ * StartScreenFadeOnce take it. */
 extern u8 target_020ca010[];
-extern u8 gPalettes[];
-extern u8 gBgLayers[];
-extern u8 gMainBg1[];
-extern u8 target_021a0af8[];
-extern u8 target_021a0b0c[];
-extern u8 target_021a0b20[];
-extern u8 gSubBg1[];
-extern u8 target_021a0b48[];
-extern u8 target_021a0b5c[];
+/* gBgLayers[3] and [7], declared apart to keep their own relocations
+ * (see wwdiy/scene.h). */
+extern BgLayer target_021a0b0c, target_021a0b5c;
 extern u8 gMessageBank[];
-extern s32 target_021a2c30;
+extern s32 gJobEditorTab;
 extern u8 gSaveManager[];
+/* gSaveManager.selection[0]: the job chosen before this screen. */
 extern u32 target_021cb86c;
-extern u8 target_021e1c0c[];
-extern u8 target_021e1c8c[];
-extern u8 target_021e1d0c[];
-extern u8 target_021e1d8c[];
-extern u8 target_021e2dcc[];
-extern u8 target_021e3040[];
+/* Widget layout tables (AttachSpriteWidgetToVector), 64 bytes a widget. */
+extern u8 target_021e1c0c[];       /* tabs */
+extern u8 target_021e1c8c[];       /* titleWidgets */
+extern u8 target_021e1d0c[];       /* labelWidgets */
+extern u8 target_021e1d8c[];       /* titleTabWidgets */
+extern u8 target_021e2dcc[];       /* widgets130F4 */
+extern u8 target_021e3204[];       /* partButtons */
+extern u8 target_021e3584[];       /* menuButtons */
+extern u8 target_021e3684[];       /* partWidgets */
+extern u8 gJobEditorCallbacks[];
+/* The names of the two tab backgrounds (gJobEditorCallbacks entry 31). */
 extern u32 target_021e3138[];
-extern u8 target_021e3204[];
-extern u8 target_021e3584[];
-extern u8 target_021e3684[];
+/* File names. */
 extern u8 target_021e3ac4[];
 extern u8 target_021e3ad0[];
 extern u8 target_021e3adc[];
@@ -154,89 +154,102 @@ extern u8 target_021e3b68[];
 extern u8 target_021e3b7c[];
 }
 
-#define W(o) (*(u32 *)(p + (o)))
-#define H(o) (*(u16 *)(p + (o)))
-#define B(o) (*(u8 *)(p + (o)))
+/* The scene seen as C++ classes, for the pointer-to-member conversions: the
+ * scene's control at 0x38 is a second base class (SceneNode). BASE is the
+ * scene converted to it; the conversion checks for null, as the retail
+ * code does. */
 struct SceneHead { u8 head[0x38]; };
 struct SceneNode { u8 node[4]; };
 struct SceneObject : SceneHead, SceneNode {};
 #define BASE ((u8 *)static_cast<SceneNode *>((SceneObject *)(p)))
-
-struct BF { u16 lo : 10; u16 v : 2; u16 hi : 4; };
-struct Sub100 { u8 pad[0x64]; BF bf; };
-struct Ent174 { u8 pad[0x100]; Sub100 sub; u8 pad2[0x174 - 0x100 - 0x66]; };
-struct WBits { u8 a : 3; u8 b3 : 1; u8 c : 4; };
-struct Wid170 { u8 pad[0x14]; s16 x; s16 y; u8 pad2[0x170 - 0x18]; };
-struct WidB { u8 pad[0x14]; s16 x; s16 y; u8 pad2[8]; WBits bits; u8 pad3[0x170 - 0x21]; };
-struct Scene15 { u8 pad[0x13efc]; WidB w[0x11]; };
 typedef void (SceneObject::*Action)();
 typedef void (SceneNode::*Callback)();
-extern "C" void InitCategorySceneDisplay(u8 *p) {
-    u8 *g;
-    s32 r;
-    u8 flag;
+/* Entry `index` of gJobEditorCallbacks converted to a callback of the
+ * control. */
+#define CALLBACK(index) static_cast<Callback>(((Action *)gJobEditorCallbacks)[index])
 
-    ReleasePreviewSceneResources(p);
-    InitializeScenePromptControls(p);
-    { u32 *cb = (u32 *)((u8 *)&target_021cb86c + 0); W(0x21aa0) = *cb;
-    LoadSaveRecordToBuffer(gSaveManager, p + 0x24c8, 0, 7, *cb); }
-    LoadMessageBank(gMessageBank, 0x34);
-    LoadMessageBank(gMessageBank, 0x35);
-    g = gScreens;
-    ResetScreenSettings(g);
-    *(u32 *)(g + 0x130) = 0;
-    *(u32 *)(g + 0x188) = 7;
-    *(u32 *)(g + 0x14c) = 1;
-    *(u32 *)(g + 0x158) = 4;
-    *(u32 *)(g + 0x190) = 1;
-    *(u32 *)(g + 0x18c) = 2;
-    *(u32 *)(g + 0x10) = 0x17;
-    *(u32 *)(g + 0x138) = 0x1b;
-    ApplyDisplaySettings(g);
+/* JobTabButton as the retail code addresses its attributes: through a
+ * member at +0x100. Writing tabs[i].sprite.attributes compiles to
+ * different address arithmetic. */
+struct TabViewPart { u8 pad[0x64]; JobSpriteAttributes attributes; };
+struct TabView { u8 pad[0x100]; TabViewPart part; u8 pad2[0x174 - 0x100 - 0x66]; };
+
+/* Sets up the job editor's screens: loads the job as shipped into
+ * originalGame and the message banks, sets both screens' layers, loads the
+ * graphics, palettes and tilemaps, builds the widgets and attaches them to
+ * the scene's control, sets up the script panel, the title editor and the
+ * fade. Shows the parts tab, puts the cursor on the chosen part (or on the
+ * first visible part if none is chosen yet), draws its preview and label,
+ * then fades in. */
+extern "C" void SetUpJobEditorScreens(JobEditor *editor) {
+    u8 *p = (u8 *)editor;
+    ScreenSettings *screens;
+    s32 r;
+
+    ReleaseJobEditorResources(editor);
+    InitializeScenePromptControls(editor);
+    /* The address goes through a byte pointer (+ 0); &target_021cb86c alone
+     * allocates other registers. */
+    { u32 *job = (u32 *)((u8 *)&target_021cb86c + 0); editor->job = *job;
+    LoadSaveRecordToBuffer(gSaveManager, editor->originalGame, 0 /* SAVE_KIND_GAME */, JOB_SAVE_GROUP, *job); }
+    LoadMessageBank(gMessageBank, JOB_MESSAGE_BANK);
+    LoadMessageBank(gMessageBank, JOB_HELP_BANK);
+    screens = gScreens;
+    ResetScreenSettings(screens);
+    /* Sub screen words 0x08, 0x24, 0x30 and 0x68 are not named in scene.h. */
+    *(u32 *)((u8 *)&screens[SCREEN_SUB] + 0x08) = 0;
+    screens[SCREEN_SUB].unknown60 = 7;
+    *(u32 *)((u8 *)&screens[SCREEN_SUB] + 0x24) = 1;
+    *(u32 *)((u8 *)&screens[SCREEN_SUB] + 0x30) = 4;
+    *(u32 *)((u8 *)&screens[SCREEN_SUB] + 0x68) = 1;
+    screens[SCREEN_SUB].unknown64 = 2;
+    screens[SCREEN_MAIN].layers = SCREEN_LAYER_OBJ | SCREEN_LAYER_BG2 | 3;  /* BG0-2 and OBJ */
+    screens[SCREEN_SUB].layers = SCREEN_LAYER_OBJ | SCREEN_LAYER_BG3 | 3;   /* BG0, 1, 3 and OBJ */
+    ApplyDisplaySettings(screens);
     LoadTwoResources(target_021e3ac4);
-    LoadSceneResourceDefault(gPalettes + 0xc * GetSpriteShapeSizeIndex(0x14), target_021e3ad0, 0);
-    LoadSceneResourceDefault(gPalettes + 0xc * GetSpriteShapeSizeIndex(0x24), target_021e3ad0, 0);
-    LoadSceneResourceDefault(gPalettes + 0xc * GetSpriteShapeSizeIndex(0x18), target_021e3adc, 0);
-    LoadSceneResourceDefault(gPalettes + 0xc * GetSpriteShapeSizeIndex(0x28), target_021e3adc, 0);
+    LoadSceneResourceDefault(&gPalettes[GetSpriteShapeSizeIndex(0x14)], target_021e3ad0, 0);
+    LoadSceneResourceDefault(&gPalettes[GetSpriteShapeSizeIndex(0x24)], target_021e3ad0, 0);
+    LoadSceneResourceDefault(&gPalettes[GetSpriteShapeSizeIndex(0x18)], target_021e3adc, 0);
+    LoadSceneResourceDefault(&gPalettes[GetSpriteShapeSizeIndex(0x28)], target_021e3adc, 0);
     LoadCharacterGraphicsFile(0x14, target_021e3ae8, 0, 1);
     LoadCharacterGraphicsFile(0x24, target_021e3ae8, 0, 1);
     LoadSceneCharResource(0x10, target_021e3af4, 0, 1);
     LoadSceneCharResource(0x20, target_021e3af4, 0, 1);
     ResetBackgroundLayers(gBgLayers);
-    SetSceneLayerParams(gSubBg1, 3, 0);
-    gBgLayers[0x10] = 1;
-    gBgLayers[0x24] = 1;
-    gBgLayers[0x38] = 1;
-    gBgLayers[0x4c] = 1;
-    gBgLayers[0x60] = 1;
-    gBgLayers[0x74] = 1;
-    gBgLayers[0x88] = 1;
-    gBgLayers[0x9c] = 1;
-    FillTilemapRange(gMainBg1, 0);
-    FillTilemapRange(target_021a0af8, 0);
-    FillTilemapRange(target_021a0b0c, 0);
-    FillTilemapRange(target_021a0b20, 0);
-    FillTilemapRange(gSubBg1, 0);
-    FillTilemapRange(target_021a0b48, 0);
-    FillTilemapRange(target_021a0b5c, 0);
+    SetSceneLayerParams(&gSubBg1, 3, 0);
+    gBgLayers[0].visible = 1;
+    gBgLayers[1].visible = 1;
+    gBgLayers[2].visible = 1;
+    gBgLayers[3].visible = 1;
+    gBgLayers[4].visible = 1;
+    gBgLayers[5].visible = 1;
+    gBgLayers[6].visible = 1;
+    gBgLayers[7].visible = 1;
+    FillTilemapRange(&gMainBg1, 0);
+    FillTilemapRange(&gMainBg2, 0);
+    FillTilemapRange(&target_021a0b0c, 0);
+    FillTilemapRange(&gSubBg0, 0);
+    FillTilemapRange(&gSubBg1, 0);
+    FillTilemapRange(&gSubBg2, 0);
+    FillTilemapRange(&target_021a0b5c, 0);
     LoadScreenTilemap(gBgLayers, target_021e3b00, 0, 0);
-    gBgLayers[0x10] = 1;
-    gBgLayers[0x60] = 1;
+    gBgLayers[0].visible = 1;
+    gBgLayers[4].visible = 1;
     {
-    u32 *tbl = target_021e3138;
-    u8 *base = p + 0x12570;
-    for (s32 i = 0; i < 2; i++) {
-        LoadScreenTilemap(base + i * 0x14, tbl[i], 0, 0);
+    u32 *names = target_021e3138;
+    u8 *base = editor->tabBackgrounds[0];
+    for (s32 i = 0; i < JOB_TABS; i++) {
+        LoadScreenTilemap(base + i * 0x14, names[i], 0, 0);
     }
     }
-    LoadScreenTilemap(p + 0x12598, target_021e3b0c, 0, 0);
-    W(0x124c8) = LoadAndRegisterPaletteFile(p + 0x124d0, target_021e3b1c, 0);
-    W(0x124cc) = LoadAndRegisterTextureFile(p + 0x124d4, target_021e3b28, 0);
+    LoadScreenTilemap(editor->partFrame, target_021e3b0c, 0, 0);
+    editor->sprites.files[0] = (void *)LoadAndRegisterPaletteFile(&editor->sprites.palette, target_021e3b1c, 0);
+    editor->sprites.files[1] = (void *)LoadAndRegisterTextureFile(&editor->sprites.characters, target_021e3b28, 0);
     LoadTwoResources(target_021e3b34);
-    LoadCanvasCharFileWithFormat(p + 0x124d8, target_021e3b40, 0, 0);
-    LoadScreenTilemap(p + 0x12534, target_021e3b54, 0, 0);
-    LoadScreenTilemap(p + 0x12548, target_021e3b68, 0, 0);
-    LoadScreenTilemap(p + 0x1255c, target_021e3b7c, 0, 0);
+    LoadCanvasCharFileWithFormat(&editor->messageBackground, target_021e3b40, 0, 0);
+    LoadScreenTilemap(editor->tilemap12534, target_021e3b54, 0, 0);
+    LoadScreenTilemap(editor->promptFrame, target_021e3b68, 0, 0);
+    LoadScreenTilemap(editor->deletePromptFrame, target_021e3b7c, 0, 0);
     LoadBgPaletteSlot(0x14, 0);
     LoadBgPaletteSlot(0x15, 0);
     LoadBgPaletteSlot(0x16, 0);
@@ -247,101 +260,104 @@ extern "C" void InitCategorySceneDisplay(u8 *p) {
     LoadBgPaletteSlot(0x27, 0);
     LoadBgPaletteSlot(0x27, 1);
 
-    AttachSpriteWidgetWithCallbacks(p + 0x125b4, p + 0x1269c, target_021e1c0c, 2, BASE, W(0x124d0), W(0x124d4), 0);
-    AttachSpriteWidgetToVector(p + 0x12984, p + 0x12a5c, target_021e3584, 4, BASE, W(0x124d0), W(0x124d4), 0);
-    AttachSpriteWidgetToVector(p + 0x1301c, p + 0x130f4, target_021e2dcc, 4, BASE, W(0x124d0), W(0x124d4), 0);
-    AttachSpriteWidgetToVector(p + 0x136b4, p + 0x1378c, target_021e1c8c, 2, BASE, W(0x124d0), W(0x124d4), 0);
-    AttachSpriteWidgetToVector(p + 0x13a6c, p + 0x13b44, target_021e1d0c, 2, BASE, W(0x124d0), W(0x124d4), 0);
-    AttachSpriteWidgetToVector(p + 0x13e24, p + 0x13efc, target_021e3684, 0x11, BASE, W(0x124d0), W(0x124d4), 0);
-    AttachSpriteWidgetToVector(p + 0x1576c, p + 0x15844, target_021e1d8c, 2, BASE, W(0x124d0), W(0x124d4), 0);
-    AttachSpriteWidgetToVector(p + 0x15b24, p + 0x15bfc, target_021e3204, 2, BASE, W(0x124d0), W(0x124d4), 0);
-    SetWidgetHandler(p + 0x125b4, BASE, static_cast<Callback>(((Action *)target_021e3040)[5]));
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x125b4);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x12984);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x1301c);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x13a6c);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x136b4);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x13e24);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x1576c);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x15b24);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x15edc);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x16454);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0xc84);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x19c);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x1606c);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x16148);
-    InitSceneScriptSpriteControl(p + 0x16148, W(0x124d0), W(0x124d4), 0, 0x22);
-    W(0x161a0) = (u32)BASE;
-    W(0x16260) = (u32)(p + 0x1606c);
-    W(0x16264) = (u32)(p + 0xedc);
-    W(0x1625c) = (u32)(p + 0x19c);
-    W(0x16258) = (u32)(p + 0x12548);
-    H(0x16220) = 0x200;
-    *(Callback *)(p + 0x16428) = static_cast<Callback>(((Action *)target_021e3040)[27]);
-    *(Callback *)(p + 0x16430) = static_cast<Callback>(((Action *)target_021e3040)[9]);
-    CheckScriptSceneReady(p + 0x16148);
-    InitSceneMessageWindow(p, GetMessageString(gMessageBank, 0x350000));
-    B(0x2334) = 1;
-    W(0x164ac) = (u32)BASE;
-    SetControlVisibility(p + 0x16454, 0);
-    SelectNodeEntry(p + 0x125b4, (s16)target_021a2c30);
-    for (s32 i = 0; i < 2; i++) {
-        flag = (i != target_021a2c30) ? 1 : 0;
-        ((Ent174 *)(p + 0x1269c))[i].sub.bf.v = flag;
+    AttachSpriteWidgetWithCallbacks(&editor->tabGroup, editor->tabs, target_021e1c0c, JOB_TABS, BASE, editor->sprites.palette, editor->sprites.characters, 0);
+    AttachSpriteWidgetToVector(&editor->menuList, editor->menuButtons, target_021e3584, 4, BASE, editor->sprites.palette, editor->sprites.characters, 0);
+    AttachSpriteWidgetToVector(&editor->list1301C, editor->widgets130F4, target_021e2dcc, 4, BASE, editor->sprites.palette, editor->sprites.characters, 0);
+    AttachSpriteWidgetToVector(&editor->titleList, editor->titleWidgets, target_021e1c8c, 2, BASE, editor->sprites.palette, editor->sprites.characters, 0);
+    AttachSpriteWidgetToVector(&editor->labelPanel, editor->labelWidgets, target_021e1d0c, 2, BASE, editor->sprites.palette, editor->sprites.characters, 0);
+    AttachSpriteWidgetToVector(&editor->partList, editor->partWidgets, target_021e3684, JOB_PART_WIDGETS, BASE, editor->sprites.palette, editor->sprites.characters, 0);
+    AttachSpriteWidgetToVector(&editor->titleTabList, editor->titleTabWidgets, target_021e1d8c, 2, BASE, editor->sprites.palette, editor->sprites.characters, 0);
+    AttachSpriteWidgetToVector(&editor->partButtonList, editor->partButtons, target_021e3204, 2, BASE, editor->sprites.palette, editor->sprites.characters, 0);
+    SetWidgetHandler(&editor->tabGroup, BASE, CALLBACK(JOB_CB_SWITCH_TAB));
+    AttachChildToVector_02010eb0(&editor->base.control, &editor->tabGroup);
+    AttachChildToVector_02010eb0(&editor->base.control, &editor->menuList);
+    AttachChildToVector_02010eb0(&editor->base.control, &editor->list1301C);
+    AttachChildToVector_02010eb0(&editor->base.control, &editor->labelPanel);
+    AttachChildToVector_02010eb0(&editor->base.control, &editor->titleList);
+    AttachChildToVector_02010eb0(&editor->base.control, &editor->partList);
+    AttachChildToVector_02010eb0(&editor->base.control, &editor->titleTabList);
+    AttachChildToVector_02010eb0(&editor->base.control, &editor->partButtonList);
+    AttachChildToVector_02010eb0(&editor->base.control, &editor->savingSprite);
+    AttachChildToVector_02010eb0(&editor->base.control, &editor->titleEditor);
+    AttachChildToVector_02010eb0(&editor->base.control, editor->base.widgets);
+    AttachChildToVector_02010eb0(&editor->base.control, &editor->base.promptList);
+    AttachChildToVector_02010eb0(&editor->base.control, &editor->fade);
+    AttachChildToVector_02010eb0(&editor->base.control, &editor->scriptPanel);
+    SetUpEventProcSprite(&editor->scriptPanel, editor->sprites.palette, editor->sprites.characters, 0, 0x22);
+    editor->scriptPanel.receiver = BASE;
+    editor->scriptPanel.fade = &editor->fade;
+    editor->scriptPanel.panel = editor->base.panel;
+    editor->scriptPanel.promptList = &editor->base.promptList;
+    editor->scriptPanel.promptFrame = editor->promptFrame;
+    editor->scriptPanel.unknownD8 = 0x200;
+    *(Callback *)&editor->scriptPanel.onLeave = CALLBACK(JOB_CB_LEAVE_2);
+    *(Callback *)&editor->scriptPanel.onOpenScene = CALLBACK(JOB_CB_OPEN_WIDGET_SCENE);
+    CheckScriptSceneReady(&editor->scriptPanel);
+    InitSceneMessageWindow(editor, GetMessageString(gMessageBank, JOB_MSG_HELP));
+    /* SceneBase.helpText + 0x50 (0x2334): set after the sub screen text
+     * changes; scene.h does not name it. */
+    editor->base.helpText[0x50] = 1;
+    editor->titleEditor.receiver = BASE;
+    SetControlVisibility(&editor->titleEditor, 0);
+    SelectNodeEntry(&editor->tabGroup, (s16)gJobEditorTab);
+    for (s32 i = 0; i < JOB_TABS; i++) {
+        u8 notShown = (i != gJobEditorTab) ? 1 : 0;
+        ((TabView *)editor->tabs)[i].part.attributes.priority = notShown;
     }
-    SetSpriteAnimParams(p + 0x15edc, W(0x124d0), W(0x124d4), 0);
-    H(0x15ef0) = 0x80;
-    H(0x15ef2) = 0x6c;
-    W(0x15f34) = (u32)BASE;
-    SetControlVisibility(p + 0x15edc, 0);
-    SetupScrollerNoOffset(p + 0x13a6c, 0x48, 8, BASE, *(CB *)gNoCallback);
-    CloseControlIfOpen(p + 0x13a6c);
-    SetAnimationActive(p + 0x13a6c, 1);
-    StartSlideInFromLeft(p + 0x133d4, 0x48, 8, BASE, *(CB *)gNoCallback);
-    W(0x160c4) = (u32)BASE;
-    B(0x1608d) = (B(0x1608d) & ~1) | 1;
-    ShowControlWithParams(p + 0x1606c, 1, 0x10, 1, 1);
-    *(CB *)(p + 0x16120) = *(CB *)gNoCallback;
-    InitPreviewDescriptor(p + 0x12528, p + 0x12500, 0x27, 2);
-    W(0x12528) = (u32)(p + 0x12500);
-    DrawSceneEditTextLabels_021e0d18(p);
-    SetControlVisibility(p + 0x13e24, 1);
-    SetControlVisibility(p + 0x1576c, 0);
-    SetControlVisibility(p + 0x15b24, 1);
-    RefreshRuleFrameIcons(p);
-    if (target_020c0b68 == -1) {
-        for (s32 i = 0; i < 5; i++) {
-            if (((Scene15 *)p)->w[i + 1].bits.b3) {
-                r = GetRuleFrameSizeCategory(p, i);
-                SetSpriteAnimationIndex(p + 0x156c4, (s16)(r + 0x45));
+    SetSpriteAnimParams(&editor->savingSprite, editor->sprites.palette, editor->sprites.characters, 0);
+    editor->savingSprite.sprite.x = 0x80;
+    editor->savingSprite.sprite.y = 0x6c;
+    editor->savingSprite.sprite.receiver = BASE;
+    SetControlVisibility(&editor->savingSprite, 0);
+    SetupScrollerNoOffset(&editor->labelPanel, 0x48, 8, BASE, *(CB *)gNoCallback);
+    CloseControlIfOpen(&editor->labelPanel);
+    SetAnimationActive(&editor->labelPanel, 1);
+    StartSlideInFromLeft(&editor->widgets130F4[JOB_WIDGET_TAB_TITLE], 0x48, 8, BASE, *(CB *)gNoCallback);
+    editor->fade.receiver = BASE;
+    editor->fade.flag21 = 1;
+    ShowControlWithParams(&editor->fade, 1, 0x10, 1, 1);
+    *(CB *)&editor->fade.done = *(CB *)gNoCallback;
+    InitPreviewDescriptor(&editor->partCanvasView, &editor->partCanvas, 0x27, 2);
+    editor->partCanvasView = &editor->partCanvas;
+    DrawJobTitle(editor);
+    SetControlVisibility(&editor->partList, 1);
+    SetControlVisibility(&editor->titleTabList, 0);
+    SetControlVisibility(&editor->partButtonList, 1);
+    RefreshJobPartIcons(editor);
+    if (gJobSelectedPart == JOB_NO_PART) {
+        for (s32 i = 0; i < JOB_PARTS; i++) {
+            if (((JobControlFlags *)&editor->partWidgets[JOB_PART_FRAME(i)].flags)->visible) {
+                r = GetJobPartShape(editor, i);
+                SetSpriteAnimationIndex(editor->partWidgets[JOB_CURSOR].image, (s16)(r + JOB_CURSOR_ANIMATION));
                 {
-                    s16 y = ((Scene15 *)p)->w[i + 1].y;
-                    s16 x = ((Scene15 *)p)->w[i + 1].x;
-                    H(0x15610) = x;
-                    H(0x15612) = y;
+                    s16 y = editor->partWidgets[JOB_PART_FRAME(i)].y;
+                    s16 x = editor->partWidgets[JOB_PART_FRAME(i)].x;
+                    editor->partWidgets[JOB_CURSOR].x = x;
+                    editor->partWidgets[JOB_CURSOR].y = y;
                 }
-                target_020c0b68 = i;
-                DrawRuleBackgroundPreview(p);
+                gJobSelectedPart = i;
+                DrawJobPartPreview(editor);
                 break;
             }
         }
     } else {
-        r = GetRuleFrameSizeCategory(p, target_020c0b68);
-        SetSpriteAnimationIndex(p + 0x156c4, (s16)(r + 0x45));
+        r = GetJobPartShape(editor, gJobSelectedPart);
+        SetSpriteAnimationIndex(editor->partWidgets[JOB_CURSOR].image, (s16)(r + JOB_CURSOR_ANIMATION));
         {
-            Wid170 *w = &((Wid170 *)(p + 0x13efc))[target_020c0b68 + 1];
-            s16 y = w->y;
-            s16 x = w->x;
-            H(0x15610) = x;
-            H(0x15612) = y;
+            SceneSprite *frame = &editor->partWidgets[JOB_PART_FRAME(gJobSelectedPart)];
+            s16 y = frame->y;
+            s16 x = frame->x;
+            editor->partWidgets[JOB_CURSOR].x = x;
+            editor->partWidgets[JOB_CURSOR].y = y;
         }
-        DrawRuleBackgroundPreview(p);
+        DrawJobPartPreview(editor);
     }
-    r = GetMessageString(gMessageBank, target_020c0b68 + (W(0x21aa0) * 5 + 6 + 0x340000));
-    DrawSpriteText_020375f0(p + 0x13cb4, r);
-    UpdateRuleFrameControlVisibility(p);
-    EnableButtonAndRefresh(p + 0x13a6c);
+    /* The part's label: JOB_MSG_PART_LABELS + job * JOB_PARTS + part, in
+     * this order of additions. */
+    r = GetMessageString(gMessageBank, gJobSelectedPart + (editor->job * JOB_PARTS + 6 + 0x340000));
+    DrawSpriteText_020375f0(&editor->labelWidgets[1], r);
+    UpdateJobDeleteButton(editor);
+    EnableButtonAndRefresh(&editor->labelPanel);
     CheckFileExistsWhenIdle(target_020ca010, 0x10);
     StartScreenFadeOnce(target_020ca010, 0x155);
 }
-

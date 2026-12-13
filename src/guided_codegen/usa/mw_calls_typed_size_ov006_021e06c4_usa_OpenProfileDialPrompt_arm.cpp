@@ -1,53 +1,56 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define OpenProfileDialPrompt ov006_021e06c4_usa_OpenProfileDialPrompt
+#define OpenEraseTimingGame ov006_021e06c4_usa_OpenProfileDialPrompt
 #define StartWidgetMotionDefault target_0200d75c
 #define UpdateAnimationTimer target_0200d814
-#define SetSelectionPromptLayout target_02038880
-#define ConfigurePromptWindow_020386ec target_020386ec
-#define ShowControlWithParams target_02012198
-#define SetSoundModeBySetting target_020060b8
-#define StopSoundStreamIfActive target_020183dc
-#define CallResetPitchDetector target_02017b9c
-#define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
+#define GetMessageString target_0200c3cc
 #define ActivateButtonAndPlaySound target_02037bd4
+#define SetPromptLayout target_02038880
+#define ShowPromptPlain target_020386ec
 /* NAMES END */
-#include "src/guided_codegen/usa/prompt_positions.h"
+#include "wwdiy/factory_settings.h"
+typedef unsigned char u8;
 extern "C" {
-extern MemberCallbackRecord target_021e17a0[];
-extern u8 target_020ca010[], target_021a2d5f[], target_021a2d4c[],
-    target_021a4d24[];
-void ShowControlWithParams(u8 *, int, int, int, int), SetSoundModeBySetting(u8 *, int),
-    StopSoundStreamIfActive(u8 *), CallResetPitchDetector(u8 *);
-}
-extern "C" {
-void SetSelectionPromptLayout(u8 *, int, int, int, int, int, int, int, int, u8 *, int,
-                     int, int, int, int, int, int),
-    ConfigurePromptWindow_020386ec(u8 *, u8 *, MemberCallbackRecord), UpdateAnimationTimer(u8 *),
-    StartWidgetMotionDefault(u8 *, int, int, int, int, int);
+extern u8 gMessageBank[];
+int GetMessageString(u8 *, int);
+void ActivateButtonAndPlaySound(FactoryScene *, FactorySprite *, int, int, int);
+/* Probably the window (x, y, width, height) and text area in tiles, then
+ * the frame, the message and its first tile, three button settings and
+ * the open and close sounds. */
+void SetPromptLayout(FactoryScene *, int x, int y, int width, int height, int textX,
+                     int textY, int textWidth, int textHeight, void *frame, int message,
+                     int firstTile, int, int, int, int openSound, int closeSound),
+    ShowPromptPlain(FactoryScene *, SceneList *, SceneCallback),
+    UpdateAnimationTimer(void *motion),
+    StartWidgetMotionDefault(void *motion, int time, int, int x, int y, int);
 }
 
-extern "C" void OpenProfileDialPrompt(u8 *s) {
-  int msg = GetMessageString(gMessageBank, 0x18000d);
-  SetSelectionPromptLayout(s, 7, 3, 18, 18, 10, 5, 12, 6, s + 0x2514, msg, 768, 0, 1, 2,
-                  11, 12);
-  MemberCallbackRecord cb = target_021e17a0[11];
-  cb.encodedThisAdjustment -= 112;
-  ConfigurePromptWindow_020386ec(s, s + 0x40f8, cb);
-  UpdateAnimationTimer(s + 0x4364);
-  *(short *)(s + 0x4378) = 0;
-  *(short *)(s + 0x437a) = 0;
-  ActivateButtonAndPlaySound(s, s + 0x44b0, 0, 0, 0);
-  *(short *)(s + 0x44c4) = 128;
-  s[0x458e] = 0;
-  u8 *track = s + 0x44d4;
-  if (track) {
-    UpdateAnimationTimer(track);
-    StartWidgetMotionDefault(track, 0, -1, 0, 0, 1);
-    StartWidgetMotionDefault(track, 30, -1, 25, 0, 1);
-    StartWidgetMotionDefault(track, 90, -1, -25, 0, 1);
-    StartWidgetMotionDefault(track, 120, -1, 0, 0, 1);
-    track[8] |= 2;
+/* FACTORY_STEP_OPEN_ERASE_GAME: opens a prompt window that holds eraseList,
+ * the timing game, whose closing runs FACTORY_STEP_ERASE_RESULT. The piece
+ * (eraseSprites[1]) goes back to its place and the target to FACTORY_ERASE_TARGET_X, where it
+ * swings FACTORY_ERASE_SWING pixels each way in a 120-frame loop; the
+ * button is unlocked. */
+extern "C" void OpenEraseTimingGame(FactoryScene *scene) {
+  int message = GetMessageString(gMessageBank, FACTORY_MSG_ERASE_GAME);
+  SetPromptLayout(scene, 7, 3, 18, 18, 10, 5, 12, 6, scene->windowFrames[1], message, 768, 0, 1, 2,
+                  MENU_PROMPT_OPEN_SOUND, MENU_PROMPT_CLOSE_SOUND);
+  SceneCallback next = gFactorySteps[FACTORY_STEP_ERASE_RESULT];
+  next.adjust -= SCENE_CALLBACK_ADJUST;
+  ShowPromptPlain(scene, &scene->eraseList, next);
+  UpdateAnimationTimer(scene->eraseSprites[1].motion);
+  scene->eraseSprites[1].motionX = 0;
+  scene->eraseSprites[1].motionY = 0;
+  ActivateButtonAndPlaySound(scene, &scene->eraseSprites[2], 0, 0, 0);
+  scene->eraseSprites[2].x = FACTORY_ERASE_TARGET_X;
+  scene->eraseSprites[2].unknownDE = 0;
+  u8 *swing = scene->eraseSprites[2].motion;
+  if (swing) {
+    UpdateAnimationTimer(swing);
+    StartWidgetMotionDefault(swing, 0, -1, 0, 0, 1);
+    StartWidgetMotionDefault(swing, 30, -1, FACTORY_ERASE_SWING, 0, 1);
+    StartWidgetMotionDefault(swing, 90, -1, -FACTORY_ERASE_SWING, 0, 1);
+    StartWidgetMotionDefault(swing, 120, -1, 0, 0, 1);
+    swing[8] |= 2;                 /* motionFlags: loop */
   }
-  s[0x41f0] &= ~128;
+  scene->eraseSprites[0].flags &= ~SCENE_CONTROL_LOCKED;
 }

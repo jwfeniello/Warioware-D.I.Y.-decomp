@@ -7,6 +7,7 @@
 #define gGraphicsEditFrame target_021a2c88
 #define gGraphicsEditAnimation target_021a2c8c
 #define gMessageBank target_021a2760
+#define gSaveWriteRecord target_021cb850
 #define GetObjectArtFrameCount target_02031458
 #define GetMessageString target_0200c3cc
 #define GetObjectSize target_02030fec
@@ -26,7 +27,7 @@ extern s32 gMessageBank;
 extern s32 gGraphicsEditObject; /* object being edited */
 extern s32 gGraphicsEditFrame; /* frame being edited */
 extern s32 gGraphicsEditAnimation; /* animation being edited */
-extern s32 target_021cb850; /* the microgame being edited */
+extern s32 gSaveWriteRecord; /* the microgame being edited */
 s32 GetObjectArtFrameCount(s32, s32, s32);
 s8 *GetMessageString(M2C_UNK *, s32);
 u8 GetObjectSize(s32, s32);
@@ -57,7 +58,7 @@ void ShowFramePickerPrompt(GraphicsEditor *editor) {
   DrawEditorPromptBackground(editor, &editor->promptImages[0],
       (s32)GetMessageString(&gMessageBank, 0xE001C));
   RefreshGraphicsFramePreviews(editor, 1);
-  s32 *context = &target_021cb850;
+  s32 *context = &gSaveWriteRecord;
   GetObjectArtFrameCount((*context), gGraphicsEditObject, (s32)editor->pickerAnimation);
   editor->pickerFrame = 0;
   pickedAnimation = editor->pickerAnimation;

@@ -30,7 +30,7 @@ s32 IsCanvasPixelDifferentFromColor(GraphicsEditor *editor, s32 x, s32 y) {
     if (gGraphicsColorPage != 0) {
         return 1;
     }
-    if (gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT) {
+    if (gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL) {
         if ((s32) gGraphicsEditColor >= 2) {
             return 1;
         }

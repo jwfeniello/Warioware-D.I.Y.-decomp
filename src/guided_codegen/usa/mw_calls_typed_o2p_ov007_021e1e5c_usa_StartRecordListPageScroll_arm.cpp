@@ -4,50 +4,39 @@
 #define GetTouchPosition target_020059b4
 #define PlaySoundEffect target_02005ba4
 /* NAMES END */
+#include "wwdiy/record_player.h"
 typedef unsigned char u8;
 extern "C" {
 extern u8 gTouchInput[];
+extern SceneCallback gRecordPlayerCallbacks[];
 unsigned short *GetTouchPosition(void *);
 void PlaySoundEffect(void *, int);
 }
-struct Callback {
-  int fn, adjust;
-};
-extern "C" u8 target_021e5260[];
 
-extern "C" void StartRecordListPageScroll(u8 *s,
-                                                             u8 *control) {
+/* Press handler of the scroll bar's track: scrolls the list a page (five
+ * rows) toward the touch, above or below the thumb, and repeats that while
+ * the track is held (RECORD_CB_REPEAT_PAGE). */
+extern "C" void StartRecordListPageScroll(RecordPlayer *player,
+                                          RecordSprite *control) {
   int y = GetTouchPosition(gTouchInput)[1];
-  int top = *(short *)(s + 0xa6e2);
-  int bottom = *(short *)(s + 0xa852);
-  {
-    Callback cb = *(Callback *)(target_021e5260 + 0x160);
-    cb.adjust -= 112;
-    *(Callback *)(control + 0x74) = cb;
-  }
-  {
-    Callback cb = *(Callback *)(target_021e5260 + 0xa8);
-    cb.adjust -= 112;
-    *(Callback *)(control + 0x7c) = cb;
-  }
-  {
-    Callback cb = *(Callback *)(target_021e5260 + 0xa0);
-    cb.adjust -= 112;
-    *(Callback *)(control + 0x5c) = cb;
-  }
+  int top = player->list[RECORD_LIST_THUMB_TOP].y;
+  int bottom = player->list[RECORD_LIST_THUMB_BOTTOM].y;
+  RECORD_SET_CALLBACK(control->release, RECORD_CB_CLEAR_B);
+  RECORD_SET_CALLBACK(control->leave, RECORD_CB_CLEAR);
+  RECORD_SET_CALLBACK(control->step, RECORD_CB_REPEAT_PAGE);
   if (y < top) {
-    (*(int *)(s + 0x11930)) -= 80;
-    if ((*(int *)(s + 0x11930)) < 0)
-      (*(int *)(s + 0x11930)) = 0;
-    *(int *)(s + 0x1193c) = 8;
-    *(int *)(s + 0x11934) = *(int *)(s + 0x1192c);
+    player->scrollTarget -= RECORD_PAGE_SCROLL;
+    if (player->scrollTarget < 0)
+      player->scrollTarget = 0;
+    player->scrollFrames = RECORD_SCROLL_FRAMES;
+    player->scrollFrom = player->scroll;
   } else if (y > bottom) {
-    (*(int *)(s + 0x11930)) += 80;
-    if ((*(int *)(s + 0x11930)) > (*(int *)(s + 0x11938)))
-      (*(int *)(s + 0x11930)) = (*(int *)(s + 0x11938));
-    *(int *)(s + 0x1193c) = 8;
-    *(int *)(s + 0x11934) = *(int *)(s + 0x1192c);
+    player->scrollTarget += RECORD_PAGE_SCROLL;
+    if (player->scrollTarget > player->scrollMax)
+      player->scrollTarget = player->scrollMax;
+    player->scrollFrames = RECORD_SCROLL_FRAMES;
+    player->scrollFrom = player->scroll;
   }
-  *(int *)(s + 0x11f7c) = 16;
-  PlaySoundEffect(s + 0xf350, 5);
+  player->repeatDelay = RECORD_REPEAT_DELAY;
+  PlaySoundEffect(player->sound, RECORD_SOUND_SCROLL);
 }

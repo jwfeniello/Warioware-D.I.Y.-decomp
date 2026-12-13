@@ -1,33 +1,41 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CommitEditedSceneText_021e0ae0 ov013_021e0ae0_usa_CommitEditedSceneText
-#define WriteEditedText_0203b55c target_0203b55c
+#define GetKeyboardResult target_0203b55c
 #define SetAnimationActive target_0200ee2c
 #define gSaveManagerHigh target_021cad24
-#define DrawSceneEditTextLabels_021e1df0 target_021e1df0
+#define DrawRecordTitle target_021e1df0
 #define RestartControlAnimation target_0200f274
 #define PlaySoundEffect target_02005ba4
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
+#include "wwdiy/record_home.h"
 extern "C" {
-extern u8 gSaveManagerHigh[];
-extern MemberCallbackRecord target_021e3440[];
-void WriteEditedText_0203b55c(u8 *, u8 *, int), DrawSceneEditTextLabels_021e1df0(u8 *),
-    RestartControlAnimation(u8 *, int), SetAnimationActive(u8 *, int),
+extern SaveManagerHigh gSaveManagerHigh;
+extern SceneCallback gRecordHomeHandlers[];
+void GetKeyboardResult(Keyboard *, char *, int), DrawRecordTitle(RecordHome *),
+    RestartControlAnimation(Keyboard *, int), SetAnimationActive(MenuSprite *, int),
     PlaySoundEffect(u8 *, int);
 }
 
-extern "C" void CommitEditedSceneText_021e0ae0(u8 *s) {
-  u8 text[25];
-  WriteEditedText_0203b55c(s + 53208, text, 0);
-  u8 *data = *(u8 **)(gSaveManagerHigh + 0xb2c);
-  data[0x34] = 0;
-  WriteEditedText_0203b55c(s + 53208, data + 0x1c, 0);
-  DrawSceneEditTextLabels_021e1df0(s);
-  RestartControlAnimation(s + 53208, 8);
-  MemberCallbackRecord cb = target_021e3440[23];
-  cb.encodedThisAdjustment -= 112;
-  *(MemberCallbackRecord *)(s + 53388) = cb;
-  SetAnimationActive(s + 97656, 0);
-  SetAnimationActive(s + 98024, 0);
-  s[0xcb0] &= ~1;
+/* The title's last byte: the title is at most 24 bytes. */
+#define TITLE_END 24
+
+/* The keyboard's OK (HOME_HANDLER_NAME_CONFIRMED): writes the typed text
+ * to a local buffer (not used further) and into the record's title, redraws
+ * the title, and closes the keyboard (HOME_HANDLER_NAME_DONE when its
+ * animation ends) with its cancel and random buttons turned off. */
+extern "C" void CommitEditedSceneText_021e0ae0(RecordHome *home) {
+  char text[25];
+  GetKeyboardResult(&home->keyboard, text, 0);
+  RecordFile *record = (RecordFile *)gSaveManagerHigh.writeRecord;
+  record->title[TITLE_END] = 0;
+  GetKeyboardResult(&home->keyboard, record->title, 0);
+  DrawRecordTitle(home);
+  RestartControlAnimation(&home->keyboard, 8);
+  SceneCallback onDone = gRecordHomeHandlers[HOME_HANDLER_NAME_DONE];
+  onDone.adjust -= SCENE_CALLBACK_ADJUST;
+  home->keyboard.list.done = onDone;
+  SetAnimationActive(&home->keyboard.cancelButton, 0);
+  SetAnimationActive(&home->keyboard.randomButton, 0);
+  HOME_WIDGET_ACTIVE_FLAGS(home) &= ~1;
 }

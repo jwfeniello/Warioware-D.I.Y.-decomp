@@ -3,7 +3,7 @@
 #define GetScriptObjectMessage main_0204bdcc_usa_ast
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
-#define SetMenuMessageTextExpanded target_02043ae4
+#define SetMessageWindowText target_02043ae4
 #define ResolveScriptVariableOperandS32 target_0204ce94
 #define DynamicCast target_020b6384
 /* NAMES END */
@@ -14,7 +14,7 @@ typedef s32 M2C_UNK;
 
 extern M2C_UNK gMessageBank;
 extern s32 GetMessageString();
-extern s32 SetMenuMessageTextExpanded();
+extern s32 SetMessageWindowText();
 extern s32 ResolveScriptVariableOperandS32();
 extern s32 DynamicCast();
 extern s32 target_020c0544;
@@ -41,7 +41,7 @@ s32 GetScriptObjectMessage(void **arg0)
     if ((*((u8 *) (((u8 *) arg0) + 0xD5))) == 0)
     {
       *((u8 *) (((u8 *) arg0) + 0xD5)) = 1U;
-      SetMenuMessageTextExpanded((s32) (((void *) var_r4) + 0x23E8), (s32) GetMessageString((s32) (&gMessageBank), sp0));
+      SetMessageWindowText((s32) (((void *) var_r4) + 0x23E8), (s32) GetMessageString((s32) (&gMessageBank), sp0));
     }
     if ((((u32) ((*((u8 *) (((u8 *) var_r4) + 0x24B4))) << 0x1D)) >> 0x1F) == 0)
     {

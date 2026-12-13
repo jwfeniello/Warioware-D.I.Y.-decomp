@@ -5,6 +5,7 @@
 #define GetFreeObjectTileCount target_0203135c
 #define DrawNumber target_02037970
 #define SetAnimationCallback target_0200ee5c
+#define gSaveWriteRecord target_021cb850
 #define gMainBg1 target_021a0ae4
 #define CountArtBlocks target_02031200
 #define GetObjectSize target_02030fec
@@ -22,7 +23,7 @@ typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
 
 extern "C" {
-extern u8 *target_021cb850;  /* the current game: GraphicsAppState.game of 021cad24 */
+extern u8 *gSaveWriteRecord;  /* the current game: GraphicsAppState.game of 021cad24 */
 extern u8 gMainBg1[]; /* the tilemap the cost summary is drawn into */
 extern int gGraphicsMenuObject;  /* object chosen on the object screen */
 extern int gGraphicsSelectorObject;  /* object shown in the animation selector */
@@ -57,7 +58,7 @@ extern "C" int AnimateAnimationDeletion(GraphicsObjectMenu *menu, GraphicsWidget
   int available;
   int cost;
   u8 *data;
-  u8 **const game = &target_021cb850;
+  u8 **const game = &gSaveWriteRecord;
   data = *game;
   frame = clock->timer >> 12;
   available = GetFreeObjectTileCount(data);

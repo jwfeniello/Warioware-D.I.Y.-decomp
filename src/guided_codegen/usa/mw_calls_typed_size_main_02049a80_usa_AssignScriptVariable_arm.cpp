@@ -2,6 +2,7 @@
 #define AssignScriptVariable main_02049a80_usa_AssignScriptVariable
 #define ResolveScriptVariableOperandU8 target_0204c6d4
 #define GetScriptVariableSlot target_02048db8
+#define gTutorialScript target_021cc990
 /* NAMES END */
 #include "src/guided_codegen/usa/script_command.h"
 extern "C" {
@@ -14,7 +15,7 @@ extern "C" int AssignScriptVariable(u8 *script) {
   ResolveScriptVariableOperandU8(script, &slot, command + 4);
   if (slot >= 8)
     return 1;
-  ScriptValue *out = GetScriptVariableSlot(target_021cc990, slot);
+  ScriptValue *out = GetScriptVariableSlot(gTutorialScript, slot);
   if (!out)
     return 1;
   ScriptValue &source = *(ScriptValue *)(command + 12);

@@ -2,7 +2,7 @@
 #define SetupEditorControl_021e80c0 ov019_021e80c0_usa_SetupEditorControl
 #define ActivateButtonAndPlaySound target_02037bd4
 #define SizePromptToText target_020388fc
-#define ConfigurePromptWindow_02038514 target_02038514
+#define ShowPromptSingleA target_02038514
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 #define gSaveManagerHigh target_021cad24
@@ -13,7 +13,7 @@
 extern "C" {
 void ActivateButtonAndPlaySound(u8 *, int, int, int, int),
     SizePromptToText(u8 *, u8 *, int, int, int, int, int, int),
-    ConfigurePromptWindow_02038514(u8 *, MemberCallbackRecord, MemberCallbackRecord);
+    ShowPromptSingleA(u8 *, MemberCallbackRecord, MemberCallbackRecord);
 int GetMessageString(u8 *, int);
 extern u8 gMessageBank[], gSaveManagerHigh[];
 }
@@ -32,5 +32,5 @@ extern "C" void SetupEditorControl_021e80c0(u8 *editor, int button) {
   SizePromptToText(editor, editor + EDITOR_TILEMAP_9, text, 640, 1, 11, 12, 20);
   MemberCallbackRecord p = target_0220b5e0[105];
   p.encodedThisAdjustment -= 112;
-  ConfigurePromptWindow_02038514(editor, p, gNoCallback);
+  ShowPromptSingleA(editor, p, gNoCallback);
 }

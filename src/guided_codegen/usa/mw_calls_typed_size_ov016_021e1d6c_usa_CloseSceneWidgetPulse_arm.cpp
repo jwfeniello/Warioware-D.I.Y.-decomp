@@ -1,79 +1,74 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CloseSceneWidgetPulse ov016_021e1d6c_usa_CloseSceneWidgetPulse
+#define StartShipConveyor ov016_021e1d6c_usa_CloseSceneWidgetPulse
 #define gNoCallback target_020bfc00
 #define SetControlVisibility target_0200ea20
-#define gScreens target_020c94f4
 #define StartWidgetMotion target_0200d78c
 #define RestartControlAnimation target_0200f274
-#define AnimateSceneWidgetExit target_021e2d30
+#define DropShipSprite target_021e2d30
 #define SetWidgetListVisibility target_020116a4
 #define UpdateAnimationTimer target_0200d814
 #define PlaySoundEffect target_02005ba4
-#define ShowNextWidgetPair target_021e1f44
-#define SaveWidgetPositionAndReset target_0200ee98
-#define LoadTileResourceAt target_02008fac
+#define DropNextShipPair target_021e1f44
+#define gScreens target_020c94f4
 /* NAMES END */
-#include "src/guided_codegen/usa/member_callback.h"
+#include "wwdiy/ship_screen.h"
 typedef unsigned char u8;
 extern "C" {
-extern MemberCallbackRecord target_021e53f0[], gNoCallback;
-extern int gScreens[];
-extern u8 target_021a0b48[], target_0219f010[];
-void SetWidgetListVisibility(u8 *, int), SaveWidgetPositionAndReset(u8 *),
-    SetControlVisibility(u8 *, int), UpdateAnimationTimer(u8 *),
-    StartWidgetMotion(u8 *, unsigned short, int, int, int, int, int),
-    RestartControlAnimation(u8 *, int), LoadTileResourceAt(u8 *, int, u8 *),
-    PlaySoundEffect(u8 *, int);
+extern SceneCallback gShipCallbacks[], gNoCallback;
+extern u8 target_0219f010[];
+void SetWidgetListVisibility(ShipList *, int), SetControlVisibility(void *, int),
+    UpdateAnimationTimer(u8 *), StartWidgetMotion(u8 *, unsigned short, int, int, int, int, int),
+    RestartControlAnimation(void *, int), PlaySoundEffect(u8 *, int);
 }
 extern "C" {
-void AnimateSceneWidgetExit(u8 *, u8 *), ShowNextWidgetPair(u8 *, u8 *);
+void DropShipSprite(ShipScreen *, ShipSprite *), DropNextShipPair(ShipScreen *, ShipList *);
 }
 
-extern "C" void CloseSceneWidgetPulse(u8 *s, u8 *widget) {
-  ((volatile int *)gScreens)[78] =
-      (((volatile int *)gScreens)[78] | 1) & ~4;
+/* SHIP_CB_FINALE_CONVEYOR, the timer's `done`: swaps sub BG2 back for BG0,
+ * shows finaleList without the second package, lets the package (finale[1]
+ * and [2], priority cleared) drop away, and starts the conveyor: the first
+ * pair drops in, and each keyframe of conveyorList (frame 0, then 8 with
+ * flag 9, repeating: motion flag bit 1) shows the next pair
+ * (SHIP_CB_NEXT_PAIR). After 60 frames the control's `done`
+ * (SHIP_CB_CONVEYOR_RUNNING) waits for the save. Plays SHIP_SOUND_CONVEYOR.
+ * The volatile accesses keep the retail load order. */
+extern "C" void StartShipConveyor(ShipScreen *ship, ShipWidget *timer) {
+  ((volatile ScreenSettings *)gScreens)[SCREEN_SUB].layers =
+      (((volatile ScreenSettings *)gScreens)[SCREEN_SUB].layers | SCREEN_LAYER_BG0) & ~SCREEN_LAYER_BG2;
   {
     int fn = ((volatile int *)&gNoCallback)[0],
         adj = ((volatile int *)&gNoCallback)[1];
-    ((int *)(widget + 92))[0] = fn;
-    ((int *)(widget + 92))[1] = adj;
+    timer->step.words[0] = fn;
+    timer->step.words[1] = adj;
   }
   {
     int fn = ((volatile int *)&gNoCallback)[0],
         adj = ((volatile int *)&gNoCallback)[1];
-    ((int *)(widget + 180))[0] = fn;
-    ((int *)(widget + 180))[1] = adj;
+    timer->done.words[0] = fn;
+    timer->done.words[1] = adj;
   }
-  SetWidgetListVisibility(s + 0x64b8, 1);
-  SetControlVisibility(s + 0x6fa0, 0);
-  SetControlVisibility(s + 0x7110, 0);
-  *(unsigned short *)(s + 0x6864) &= ~0xc00;
-  *(unsigned short *)(s + 0x69d4) &= ~0xc00;
-  AnimateSceneWidgetExit(s, s + 0x6700);
-  AnimateSceneWidgetExit(s, s + 0x6870);
-  *(int *)(s + 0xc6e0) = 0;
-  ShowNextWidgetPair(s, s + 0x7280);
-  SetControlVisibility(s + 0x7280, 1);
-  u8 *track = s + 0x72a4;
+  SetWidgetListVisibility(&ship->finaleList, 1);
+  SetControlVisibility(&ship->finale[7], 0);
+  SetControlVisibility(&ship->finale[8], 0);
+  ship->finale[1].attributes &= ~SCENE_SPRITE_PRIORITY_MASK;
+  ship->finale[2].attributes &= ~SCENE_SPRITE_PRIORITY_MASK;
+  DropShipSprite(ship, &ship->finale[1]);
+  DropShipSprite(ship, &ship->finale[2]);
+  ship->animationStep = 0;
+  DropNextShipPair(ship, &ship->conveyorList);
+  SetControlVisibility(&ship->conveyorList, 1);
+  u8 *track = ship->conveyorList.motion;
   if (track) {
     UpdateAnimationTimer(track);
     StartWidgetMotion(track, 0, -1, 0, 0, 0, 1);
     StartWidgetMotion(track, 8, -1, 0, 0, 0, 9);
     track[8] |= 2;
   } else
-    RestartControlAnimation(s + 0x7280, 60);
-  {
-    MemberCallbackRecord action = target_021e53f0[39];
-    action.encodedThisAdjustment -= 112;
-    *(MemberCallbackRecord *)(s + 0x7324) = action;
-  }
-  RestartControlAnimation(s + 56, 60);
-  {
-    MemberCallbackRecord action = target_021e53f0[38];
-    action.encodedThisAdjustment -= 112;
-    *(MemberCallbackRecord *)(s + 0xec) = action;
-  }
-  PlaySoundEffect(s + 0x120, 243);
-  *(int *)(target_0219f010 + 216) = 0;
-  target_0219f010[211] = 0;
+    RestartControlAnimation(&ship->conveyorList, 60);
+  SHIP_SET_CALLBACK(ship->conveyorList.keyframe, SHIP_CB_NEXT_PAIR);
+  RestartControlAnimation(&ship->base.control, 60);
+  SHIP_SET_CALLBACK(ship->base.control.done, SHIP_CB_CONVEYOR_RUNNING);
+  PlaySoundEffect(ship->base.sounds[0], SHIP_SOUND_CONVEYOR);
+  *(int *)(target_0219f010 + 0xD8) = 0;
+  target_0219f010[0xD3] = 0;
 }

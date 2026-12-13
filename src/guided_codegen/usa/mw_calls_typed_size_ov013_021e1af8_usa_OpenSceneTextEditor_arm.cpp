@@ -4,60 +4,71 @@
 #define CloseControlIfOpen target_0200e4a4
 #define SetAnimationActive target_0200ee2c
 #define gSaveManagerHigh target_021cad24
-#define gBgLayers target_021a0ad0
 #define PickRandomMessageFromBank30 target_0203a588
-#define ResetTextEditorState target_0203b330
-#define InitializeNameKeyboardLayout target_0203ac8c
-#define OpenTextEditorField target_0203cd4c
-#define OpenTextInputEditor target_0203b350
+#define ResetKeyboardResult target_0203b330
+#define LoadKeyboard target_0203ac8c
+#define ShowKeyboardRandomButton target_0203cd4c
+#define SetKeyboardText target_0203b350
 #define LoadTwoResources target_0200136c
 #define LoadScreenTilemap target_02009380
 #define DrawEditorPromptBackground target_02038ca0
+#define gBgLayers target_021a0ad0
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
+#include "wwdiy/record_home.h"
 extern "C" {
-extern u8 gSaveManagerHigh[], gBgLayers[], target_021e4224[],
-    target_021e42d8[];
-extern MemberCallbackRecord target_021e3440[];
-void PickRandomMessageFromBank30(), ResetTextEditorState(u8 *),
-    InitializeNameKeyboardLayout(u8 *, int, int, int, int), OpenTextEditorField(u8 *, int),
-    OpenTextInputEditor(u8 *, u8 *), SetControlVisibility(u8 *, int),
-    CloseControlIfOpen(u8 *), SetAnimationActive(u8 *, int), LoadTwoResources(u8 *),
-    LoadScreenTilemap(u8 *, u8 *, int, int), DrawEditorPromptBackground(u8 *, u8 *, int);
+extern SaveManagerHigh gSaveManagerHigh;
+extern u8 target_021e4224[];   /* "Menu/RTH" */
+extern u8 target_021e42d8[];   /* "RTHBName.NSCR" */
+extern SceneCallback gRecordHomeHandlers[];
+void PickRandomMessageFromBank30(unsigned char *), ResetKeyboardResult(Keyboard *),
+    LoadKeyboard(Keyboard *, int, int, int, int), ShowKeyboardRandomButton(Keyboard *, int),
+    SetKeyboardText(Keyboard *, char *), SetControlVisibility(void *, int),
+    CloseControlIfOpen(MenuSprite *), SetAnimationActive(MenuSprite *, int), LoadTwoResources(u8 *),
+    LoadScreenTilemap(BgLayer *, u8 *, int, int), DrawEditorPromptBackground(u8 *, CanvasSurface *, int);
 }
 
-extern "C" void OpenSceneTextEditor_021e1af8(u8 *s) {
-  s[0x58] &= ~128;
-  ResetTextEditorState(s + 53208);
-  InitializeNameKeyboardLayout(s + 53208, 880, 12, 104, 52);
-  OpenTextEditorField(s + 53208, 1);
-  *(void (**)())(s + 99872) = PickRandomMessageFromBank30;
-  u8 *data = *(u8 **)(gSaveManagerHigh + 0xb2c);
-  data[0x34] = 0;
-  OpenTextInputEditor(s + 53208, data + 0x1c);
-  SetControlVisibility(s + 53208, 1);
-  MemberCallbackRecord cb0 = target_021e3440[2];
-  cb0.encodedThisAdjustment -= 112;
-  *(MemberCallbackRecord *)(s + 99848) = cb0;
-  MemberCallbackRecord cb1 = target_021e3440[18];
-  cb1.encodedThisAdjustment -= 112;
-  *(MemberCallbackRecord *)(s + 99856) = cb1;
-  CloseControlIfOpen(s + 97288);
-  CloseControlIfOpen(s + 97656);
-  CloseControlIfOpen(s + 98024);
-  SetAnimationActive(s + 97288, 1);
-  SetAnimationActive(s + 97656, 1);
-  SetAnimationActive(s + 98024, 1);
+/* The title's last byte: the title is at most 24 bytes. */
+#define TITLE_END 24
+
+/* Opens the keyboard on the record's title (HOME_HANDLER_OPEN_KEYBOARD,
+ * after the title page's button): unlocks the scene's control, sets the
+ * keyboard up with its random button (random titles from message bank 30)
+ * and the handlers for OK and cancel, enables its three buttons, shows
+ * the name background on main BG0, hides the screen's lists and shows
+ * "Name the record." in the prompt window. */
+extern "C" void OpenSceneTextEditor_021e1af8(RecordHome *home) {
+  home->base.control.flags &= ~SCENE_CONTROL_LOCKED;
+  ResetKeyboardResult(&home->keyboard);
+  LoadKeyboard(&home->keyboard, 880, 12, 104, 52);
+  ShowKeyboardRandomButton(&home->keyboard, 1);
+  home->keyboard.randomText = PickRandomMessageFromBank30;
+  RecordFile *record = (RecordFile *)gSaveManagerHigh.writeRecord;
+  record->title[TITLE_END] = 0;
+  SetKeyboardText(&home->keyboard, record->title);
+  SetControlVisibility(&home->keyboard, 1);
+  SceneCallback onConfirm = gRecordHomeHandlers[HOME_HANDLER_NAME_CONFIRMED];
+  onConfirm.adjust -= SCENE_CALLBACK_ADJUST;
+  home->keyboard.onConfirm = onConfirm;
+  SceneCallback onCancel = gRecordHomeHandlers[HOME_HANDLER_NAME_CANCELLED];
+  onCancel.adjust -= SCENE_CALLBACK_ADJUST;
+  home->keyboard.onCancel = onCancel;
+  CloseControlIfOpen(&home->keyboard.okButton);
+  CloseControlIfOpen(&home->keyboard.cancelButton);
+  CloseControlIfOpen(&home->keyboard.randomButton);
+  SetAnimationActive(&home->keyboard.okButton, 1);
+  SetAnimationActive(&home->keyboard.cancelButton, 1);
+  SetAnimationActive(&home->keyboard.randomButton, 1);
   LoadTwoResources(target_021e4224);
   LoadScreenTilemap(gBgLayers, target_021e42d8, 0, 0);
-  SetControlVisibility(s + 9608, 0);
-  SetControlVisibility(s + 10584, 0);
-  SetControlVisibility(s + 12272, 0);
-  SetControlVisibility(s + 22424, 0);
-  SetControlVisibility(s + 23376, 0);
-  SetControlVisibility(s + 23960, 0);
-  SetControlVisibility(s + 24912, 0);
-  DrawEditorPromptBackground(s, s + 9432, GetMessageString(gMessageBank, 786439));
+  SetControlVisibility(&home->pageTabGroup, 0);
+  SetControlVisibility(&home->menuList, 0);
+  SetControlVisibility(&home->barList, 0);
+  SetControlVisibility(&home->titleList, 0);
+  SetControlVisibility(&home->makeList, 0);
+  SetControlVisibility(&home->editList, 0);
+  SetControlVisibility(&home->nameList, 0);
+  DrawEditorPromptBackground((u8 *)home, &home->windowImage, GetMessageString(gMessageBank, RECORD_HOME_MSG_NAME));
 }

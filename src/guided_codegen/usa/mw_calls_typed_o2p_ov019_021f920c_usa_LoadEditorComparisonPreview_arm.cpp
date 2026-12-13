@@ -5,6 +5,7 @@
 #define IsObjectInFrontOf target_02031b7c
 #define ClampUnsigned_021e389c target_021e389c
 #define ReadRuleBits target_0202d690
+#define gSaveWriteRecord target_021cb850
 #define UpdateEditorAnimationE8 target_02011910
 #define SetWidgetPosition target_0200e560
 /* NAMES END */
@@ -15,7 +16,7 @@ typedef short s16;
 typedef int s32;
 #include "wwdiy/microgame_editor.h"
 extern "C" {
-extern u8 *target_021cb850;  /* CurrentGame: the game being edited */
+extern u8 *gSaveWriteRecord;  /* CurrentGame: the game being edited */
 extern MemberCallbackRecord target_0220b5e0[];  /* the editor's member callbacks */
 void UpdateEditorAnimationE8(EditorControl *), UpdateEditorObjectAnimationRecord(EditorSprite *, u8 *game, int object),
     SetWidgetPosition(EditorSprite *, short, short), SetControlVisibility(EditorSprite *, int);
@@ -50,7 +51,7 @@ extern "C" void LoadEditorComparisonPreview(MicrogameEditor *editor) {
   editor->previewX = 0;
   editor->previewY = 0;
   UpdateEditorAnimationE8(&editor->controlF448);
-  u8 **const model = &target_021cb850;
+  u8 **const model = &gSaveWriteRecord;
   UpdateEditorObjectAnimationRecord(&editor->spriteF5B8, (*model), editor->object);
   editor->spriteF5B8.playback = editor->option;
   editor->spriteF5B8.speedOverride = editor->artSpeed;

@@ -3,72 +3,50 @@
 #define SetAnimationActive target_0200ee2c
 #define gSaveManager target_021a2d24
 #define gNoCallback target_020bfc00
-#define LoadMenuTimingSettings target_021ec7e4
+#define StartPreviewMusic target_021ec7e4
 #define CopyRecordPreviewTiles target_02042790
 #define IsSaveRecordMatch target_02040094
-#define gSaveManagerHigh target_021cad24
-#define IsValidArchiveHeader target_0202da58
-#define GetItemStatus target_0202a48c
-#define CanUseSelectedMenuEntry target_021ec65c
-#define ActivateButtonAndPlaySound target_02037bd4
-#define StartCursorTransition target_021e63c8
-#define SetItemStatus target_0202a478
-#define SaveData target_020401b0
-#define RefreshMenuStatPanel target_021eae70
-#define RestartControlAnimation target_0200f274
-#define ResetMenuPanelLayout target_0204263c
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
+#include "wwdiy/shop.h"
 
 extern "C" {
-extern u8 gSaveManager[], gSaveManagerHigh[];
-extern int target_021a2c04, target_021a2be0, target_021a2b94, target_021a2c7c,
-    target_021a2cc4;
-extern MemberCallbackRecord target_021ef7c0[];
-int IsValidArchiveHeader(u8 *), GetItemStatus(u8 *, int, int),
-    CanUseSelectedMenuEntry(u8 *);
-void ActivateButtonAndPlaySound(u8 *, int, int, int, int),
-    StartCursorTransition(u8 *, MemberCallbackRecord, int),
-    SetItemStatus(u8 *, int, int, int), SaveData(u8 *);
-}
-struct Flags {
-  u8 active : 1, flip : 1, other : 6;
-};
-extern "C" {
-void RefreshMenuStatPanel(u8 *, int), RestartControlAnimation(u8 *, int),
-    ResetMenuPanelLayout(u8 *);
-}
-struct Ready {
-  u8 rest : 3, ready : 1, more : 4;
-};
-extern "C" {
+extern u8 gSaveManager[];
+extern int gShopKind;
 extern MemberCallbackRecord gNoCallback;
 extern u8 target_021a2b68;
-extern int target_021a2c60;
-void LoadMenuTimingSettings(u8 *), CopyRecordPreviewTiles(u8 *, u8 *),
-    SetAnimationActive(u8 *, int);
-int IsSaveRecordMatch(u8 *, int);
+extern int gShopEntryMode;
+void StartPreviewMusic(ShopScene *), CopyRecordPreviewTiles(ShopCase *, u8 *),
+    SetAnimationActive(MenuSprite *, int);
+int IsSaveRecordMatch(Shelf *, int);
 }
 
-extern "C" void RefreshMenuPanelWhenReady(u8 *scene,
-                                                             u8 *widget) {
-  int count = *(int *)(scene + 0x2dc70);
-  if (count || !((Ready *)(scene + 0x2dc52))->ready || !scene[0x12a18]) {
+/* Step (gShopSteps[SHOP_STEP_PANEL_WHEN_READY]) that waits until panelDelay has counted down to
+ * 0, the item is ready (SHOP_FLAG_ITEM_READY) and the item panel is ready,
+ * then stops: loads the music timing (when data_021a2b68 is set and the
+ * panel was not toggled), and in the game booth copies the creation's
+ * preview tiles from work buffer 0 into the item panel and animates
+ * panelSprites[1] (in entry mode 1 only for a slot that does not match the
+ * save record). */
+extern "C" void RefreshMenuPanelWhenReady(ShopScene *scene,
+                                                             u8 *control) {
+  int count = scene->panelDelay;
+  if (count || !((ShopFlagBits *)&scene->flags)->itemReady || !scene->itemPanel.ready) {
     if (count)
-      --*(int *)(scene + 0x2dc70);
+      --scene->panelDelay;
     return;
   }
-  *(MemberCallbackRecord *)(widget + 92) = gNoCallback;
-  if (target_021a2b68 && !((Flags *)(scene + 0x2dc53))->active)
-    LoadMenuTimingSettings(scene);
-  if (target_021a2c04 == 0) {
-    CopyRecordPreviewTiles(scene + 0x12854, gSaveManager + 0x3000);
-    if (target_021a2c60 == 1)
+  *(MemberCallbackRecord *)(control + 92) = gNoCallback; /* step */
+  if (target_021a2b68 && !((ShopFlag2Bits *)&scene->flags2)->panelToggled)
+    StartPreviewMusic(scene);
+  if (gShopKind == 0) {
+    CopyRecordPreviewTiles(&scene->itemPanel, gSaveManager + 0x3000); /* workBuffers[0] */
+    if (gShopEntryMode == 1)
       SetAnimationActive(
-          scene + 0x10104,
-          !IsSaveRecordMatch(scene + 0x18128, *(int *)(scene + 0x21ab8)));
+          &scene->panelSprites[1],
+          !IsSaveRecordMatch(&scene->shelf, scene->shelf.selected));
     else
-      SetAnimationActive(scene + 0x10104, 1);
+      SetAnimationActive(&scene->panelSprites[1], 1);
   }
 }

@@ -1,22 +1,21 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define IsGlobalMode2Or4_021e9de8 ov012_021e9de8_usa_ghidra
+#define IsMakerEditLock2Or4 ov012_021e9de8_usa_ghidra
 #define gEditLock target_021a2c24
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-
 typedef unsigned int uint;
-typedef int bool;
-extern u8 gEditLock[];
+#include "wwdiy/microgame_maker.h"
 
-int IsGlobalMode2Or4_021e9de8(void)
+extern int gEditLock;
+
+/* Returns whether the edit lock is MAKER_EDIT_2 or MAKER_EDIT_LESSON,
+ * where parts can be locked one by one; the copy button is hidden then
+ * (RefreshCreationModeStatusDisplay). */
+int IsMakerEditLock2Or4(void)
 
 {
-  if ((*(s32 *)gEditLock) == 2) {
+  if (gEditLock == MAKER_EDIT_2) {
     return 1;
   }
-  return (uint)((*(s32 *)gEditLock) == 4);
+  return (uint)(gEditLock == MAKER_EDIT_LESSON);
 }
-

@@ -6,41 +6,46 @@
 #define ScrollPanelReset ov002_021e00a4_usa_m2c
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define PlayEntrySoundEffect_021e66b0 target_021e66b0
-#define SelectSingleMenuOption target_021e7f88
+#define SelectRankingBoothOption target_021e7f88
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/shop.h"
 
- MoveWidgetToAbsolutePositionAlt();
- PlayEntrySoundEffect_021e66b0();
- SelectSingleMenuOption();
-extern s32 target_021a2be0;
+/* Declared without prototypes, as the matched code was compiled. */
+MoveWidgetToAbsolutePositionAlt();
+PlayEntrySoundEffect_021e66b0();
+SelectRankingBoothOption();
+extern s32 gShopOption;
 
-void ScrollPanelUp(s32 arg0) {
-    MoveWidgetToAbsolutePositionAlt(arg0 + 0x17BE0, 0, -0x20, 8, 4);
+/* Moves the slide list up by 32 pixels over 8 frames (vtable slot 14). */
+void ScrollPanelUp(ShopScene *scene) {
+    MoveWidgetToAbsolutePositionAlt(&scene->slideList, 0, -0x20, 8, 4);
 }
 
-s32 IsValidSlotIndex(s32 arg0) {
-    if ((arg0 >= 0) && (arg0 <= 8)) {
+/* Returns 1 for stages 0-8 (DrawMenuEntryPreview gives them their own
+ * kind of tile), else 0. */
+s32 IsValidSlotIndex(s32 stage) {
+    if ((stage >= 0) && (stage <= 8)) {
         return 1;
     }
     return 0;
 }
 
-void SelectSingleMenuOptionIfChanged(void *arg0, void *arg1) {
-    u8 temp_r1;
+/* Callback of an option sprite in the fourth booth: selects its option
+ * unless it is already the chosen one, and plays the sound. */
+void SelectSingleMenuOptionIfChanged(ShopScene *scene, MenuSprite *sprite) {
+    u8 option;
 
-    temp_r1 = M2C_FIELD(arg1, u8 *, 0xBC);
-    if (target_021a2be0 == temp_r1) {
+    option = sprite->id;
+    if (gShopOption == option) {
         return;
     }
-    SelectSingleMenuOption(arg0, temp_r1, 0);
-    PlayEntrySoundEffect_021e66b0(arg0, arg1, 0);
+    SelectRankingBoothOption(scene, option, 0);
+    PlayEntrySoundEffect_021e66b0(scene, sprite, 0);
 }
 
-void ScrollPanelReset(s32 arg0) {
-    MoveWidgetToAbsolutePositionAlt(arg0 + 0x17BE0, 0, 0, 8, 4);
+/* Moves the slide list back to y 0 over 8 frames (vtable slot 15). */
+void ScrollPanelReset(ShopScene *scene) {
+    MoveWidgetToAbsolutePositionAlt(&scene->slideList, 0, 0, 8, 4);
 }
-

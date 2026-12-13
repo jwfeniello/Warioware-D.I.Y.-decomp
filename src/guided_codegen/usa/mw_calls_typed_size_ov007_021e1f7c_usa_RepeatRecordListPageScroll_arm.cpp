@@ -4,34 +4,36 @@
 #define gTouchInput target_020c97d8
 #define GetTouchPosition target_020059b4
 /* NAMES END */
+#include "wwdiy/record_player.h"
 typedef unsigned char u8;
 extern "C" {
 extern u8 gTouchInput[];
 unsigned short *GetTouchPosition(void *);
 void PlaySoundEffect(void *, int);
 }
-extern "C" u8 target_021e5260[];
 
-extern "C" void RepeatRecordListPageScroll(u8 *s) {
-  if (--*(int *)(s + 0x11f7c) >= 0)
+/* Called every frame while the scroll bar's track is held: every
+ * RECORD_REPEAT_DELAY + 1 frames it scrolls another page toward the touch. */
+extern "C" void RepeatRecordListPageScroll(RecordPlayer *player) {
+  if (--player->repeatDelay >= 0)
     return;
   int y = GetTouchPosition(gTouchInput)[1];
-  int top = *(short *)(s + 0xa6e2);
-  int bottom = *(short *)(s + 0xa852);
+  int top = player->list[RECORD_LIST_THUMB_TOP].y;
+  int bottom = player->list[RECORD_LIST_THUMB_BOTTOM].y;
   if (y < top) {
-    (*(int *)(s + 0x11930)) -= 80;
-    if ((*(int *)(s + 0x11930)) < 0)
-      (*(int *)(s + 0x11930)) = 0;
-    *(int *)(s + 0x1193c) = 8;
-    *(int *)(s + 0x11934) = *(int *)(s + 0x1192c);
-    PlaySoundEffect(s + 0xf350, 5);
+    player->scrollTarget -= RECORD_PAGE_SCROLL;
+    if (player->scrollTarget < 0)
+      player->scrollTarget = 0;
+    player->scrollFrames = RECORD_SCROLL_FRAMES;
+    player->scrollFrom = player->scroll;
+    PlaySoundEffect(player->sound, RECORD_SOUND_SCROLL);
   } else if (y > bottom) {
-    (*(int *)(s + 0x11930)) += 80;
-    if ((*(int *)(s + 0x11930)) > (*(int *)(s + 0x11938)))
-      (*(int *)(s + 0x11930)) = (*(int *)(s + 0x11938));
-    *(int *)(s + 0x1193c) = 8;
-    *(int *)(s + 0x11934) = *(int *)(s + 0x1192c);
-    PlaySoundEffect(s + 0xf350, 5);
+    player->scrollTarget += RECORD_PAGE_SCROLL;
+    if (player->scrollTarget > player->scrollMax)
+      player->scrollTarget = player->scrollMax;
+    player->scrollFrames = RECORD_SCROLL_FRAMES;
+    player->scrollFrom = player->scroll;
+    PlaySoundEffect(player->sound, RECORD_SOUND_SCROLL);
   }
-  *(int *)(s + 0x11f7c) = 16;
+  player->repeatDelay = RECORD_REPEAT_DELAY;
 }

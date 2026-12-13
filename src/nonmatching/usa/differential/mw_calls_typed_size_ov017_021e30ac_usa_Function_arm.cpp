@@ -23,6 +23,7 @@
 #define GetSpriteTileOffsetForEngine target_020168f8
 #define gKeyInput target_020c975c
 #define gGraphicsEditAnimation target_021a2c8c
+#define gSaveWriteRecord target_021cb850
 #define DrawEditorGlyphWithSprite target_021f1524
 #define RuntimeU32Div target_020b4174
 #define OnGraphicsCanvasTouchDrag target_021e675c
@@ -92,7 +93,7 @@ extern "C" s32 gGraphicsEditTarget;
 extern "C" s32 gGraphicsEditObject;
 extern "C" s32 gGraphicsEditFrame;
 extern "C" s32 gGraphicsEditAnimation;
-extern "C" s32 target_021cb850;
+extern "C" s32 gSaveWriteRecord;
 
 struct Self {
     u8 pad_0[0x44];
@@ -552,10 +553,10 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
         } else if (busy != 0 && (S->f_23e56) != 0) {
             COPY_HI(*(u8 **)(P + 0x1d944));
         } else if ((S->f_1cdaa) != 0 && busy == 0 && gGraphicsEditTarget == 1 &&
-                   GetObjectArtFrameCount(target_021cb850, gGraphicsEditObject, gGraphicsEditAnimation) >= 2) {
+                   GetObjectArtFrameCount(gSaveWriteRecord, gGraphicsEditObject, gGraphicsEditAnimation) >= 2) {
             s32 prev = GIDX - 1;
             if (prev < 0)
-                prev = GetObjectArtFrameCount(target_021cb850, gGraphicsEditObject, gGraphicsEditAnimation) - 1;
+                prev = GetObjectArtFrameCount(gSaveWriteRecord, gGraphicsEditObject, gGraphicsEditAnimation) - 1;
             COPY_HI(*(u8 **)(P + (prev << 8) + ((S->f_1dd40) << 7) + 0x1ce44));
         } else if ((S->f_1cda9) != 0 && (S->f_1cd9c) == 0) {
             u8 *_s = *(u8 **)(P + 0x1d8c4);

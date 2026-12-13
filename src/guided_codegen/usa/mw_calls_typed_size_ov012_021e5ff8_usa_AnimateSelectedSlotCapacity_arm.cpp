@@ -1,53 +1,50 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define AnimateSelectedSlotCapacity ov012_021e5ff8_usa_AnimateSelectedSlotCapacity
+#define CountMakerImportCost ov012_021e5ff8_usa_AnimateSelectedSlotCapacity
 #define DrawNumber target_02037970
 #define gSaveManagerHigh target_021cad24
-#define gBgLayers target_021a0ad0
 #define GetFreeObjectTileCount target_0203135c
 #define CountArtBlocks target_02031200
 #define PlaySoundEffect target_02005ba4
 #define CopyTilemap target_02008fe0
 #define DrawNumberAlt target_02037ad4
+#define gBgLayers target_021a0ad0
 #define gMainBg1 target_021a0ae4
-#define CountObjectArtBlocks target_02031188
-#define SetCreationCapacitySprite target_021e87d4
-#define DeleteObjectArt target_02030328
-#define RefreshObjectSlotButtons target_021e8460
-#define SetAnimationActive target_0200ee2c
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
+#include "wwdiy/microgame_maker.h"
 extern "C" {
-extern u8 *target_021cb850;
-extern u8 target_021b5d24[], gSaveManagerHigh[], gMainBg1[],
-    gBgLayers[];
-extern int target_021a2c98, target_021a2ca8;
-u16 GetFreeObjectTileCount(u8 *), CountObjectArtBlocks(u8 *, int);
-int CountArtBlocks(u8 *, int, int);
-void PlaySoundEffect(u8 *, int), CopyTilemap(u8 *, int, int, u8 *),
-    DrawNumberAlt(u8 *, int, int, int, int, int),
-    DrawNumber(u8 *, int, int, int, int, int), SetCreationCapacitySprite(u8 *, int),
-    DeleteObjectArt(u8 *, int), target_021e7318(u8 *), RefreshObjectSlotButtons(u8 *),
-    target_021e896c(u8 *, int, int), SetAnimationActive(u8 *, int);
+extern u8 gMakerWorkGame[], gSaveManagerHigh[];
+extern int gMakerObject;
+u16 GetFreeObjectTileCount(u8 *game);
+int CountArtBlocks(u8 *game, int object, int animation);
+void PlaySoundEffect(void *sound, int effect), CopyTilemap(void *layer, int x, int y, MakerTilemap *tiles),
+    DrawNumberAlt(void *layer, int x, int y, int value, int digits, int palette),
+    DrawNumber(void *layer, int x, int y, int value, int digits, int palette);
 }
 
-extern "C" int AnimateSelectedSlotCapacity(u8 *scene,
-                                                              u8 *animation) {
-  int amount = *(int *)(animation + 12) >> 12;
-  u16 available = GetFreeObjectTileCount(target_021b5d24);
-  int needed = 0;
-  for (int i = 0; i < 4; i++)
-    if ((scene + i)[0x1e828])
-      needed += CountArtBlocks(*(u8 **)(gSaveManagerHigh + 0xb2c),
-                                target_021a2c98, i);
-  if (amount <= needed && (amount & 1))
-    PlaySoundEffect(scene + 0x285c, 39);
-  if (amount > needed)
-    amount = needed;
-  u8 *layer = (gBgLayers + 20);
-  CopyTilemap(layer, 3, 5, scene + 0x280c);
-  DrawNumberAlt(layer, 9, 7, available - amount, 3, 15);
-  DrawNumber(layer, 17, 7, needed - amount, 3, 15);
-  DrawNumber(layer, 25, 7, available - needed, 3, 15);
-  return *(int *)(animation + 12) >= (needed + 30) * 4096;
+/* Frames the count waits after the last block before it ends. */
+#define COUNT_END_FRAMES 30
+
+/* Animation callback of the import's count window: moves one art block
+ * per frame (the timer of `counter`, 20.12) from the cost to the spent
+ * capacity, with a sound every other block, and returns 1 once the count
+ * has run COUNT_END_FRAMES frames past the last block. */
+extern "C" int CountMakerImportCost(MicrogameMaker *scene, MakerList *counter) {
+  int moved = counter->timer >> 12;
+  u16 points = GetFreeObjectTileCount(gMakerWorkGame);
+  int cost = 0;
+  for (int i = 0; i < MAKER_ANIMATIONS; i++)
+    if (scene->importAnimations[i])
+      cost += CountArtBlocks(*(u8 **)(gSaveManagerHigh + MAKER_GAME_OFFSET), gMakerObject, i);
+  if (moved <= cost && (moved & 1))
+    PlaySoundEffect(scene->sound, MAKER_SOUND_COUNT);
+  if (moved > cost)
+    moved = cost;
+  BgLayer *layer = &gBgLayers[1]; /* gMainBg1 */
+  CopyTilemap(layer, COUNT_X, COUNT_Y, &scene->spendTiles);
+  DrawNumberAlt(layer, COUNT_POINTS, COUNT_ROW, points - moved, 3, COUNT_PALETTE);
+  DrawNumber(layer, COUNT_COST, COUNT_ROW, cost - moved, 3, COUNT_PALETTE);
+  DrawNumber(layer, COUNT_RESULT, COUNT_ROW, points - cost, 3, COUNT_PALETTE);
+  return counter->timer >= (cost + COUNT_END_FRAMES) * 4096;
 }

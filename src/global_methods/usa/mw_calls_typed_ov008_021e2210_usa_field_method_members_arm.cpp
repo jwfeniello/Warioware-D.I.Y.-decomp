@@ -1,96 +1,88 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitRecordScenePrompt ov008_021e2210_usa_field_method_members
+#define OpenGameLengthScreen ov008_021e2210_usa_field_method_members
 #define LoadScreenTilemap target_02009380
-#define gBgLayers target_021a0ad0
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
-#define DestructImageBufferC target_02008c44
+#define DestructTilemap target_02008c44
 #define LoadTwoResources target_0200136c
-#define ConstructSceneControlBase target_02008c18
+#define ConstructTilemap target_02008c18
 #define CopyTilemap target_02008fe0
 #define EnableButtonAndRefresh target_0200e47c
 #define SetAnimationActive target_0200ee2c
 #define MoveControlToControl target_0200ef78
 #define DrawEditorPromptBackground target_02038ca0
-#define StartRecordPanelSlide target_021e2464
+#define StartGameLengthDemo target_021e2464
+#define gBgLayers target_021a0ad0
 /* NAMES END */
+#include "wwdiy/makermatic.h"
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
 
-extern "C" M2C_UNK target_021a0b48;
-extern "C" s32 gBgLayers;
 extern "C" s32 gMessageBank;
-extern "C" s32 target_021e63a4;
-extern "C" s32 target_021e6434;
-extern "C" s32 target_021e6514;
-extern "C" s8 * GetMessageString(M2C_UNK *, s32);
-extern "C" void * DestructImageBufferC(void *);
-extern "C" void LoadTwoResources(M2C_UNK *);
-extern "C" void ConstructSceneControlBase(void *);
+extern "C" s32 target_021e63a4;   /* "Menu/Studio" */
+extern "C" s32 target_021e6434;   /* "StudioBack0.NSCR" */
+extern "C" s32 target_021e6514;   /* "StudioG1.NSCR" */
+extern "C" char * GetMessageString(s32 *, s32);
+extern "C" void * DestructTilemap(void *);
+extern "C" void LoadTwoResources(s32 *);
+extern "C" void ConstructTilemap(void *);
 extern "C" void CopyTilemap(void *, s32, s32, void *);
-extern "C" void LoadScreenTilemap(void *, M2C_UNK *, s32, s32);
+extern "C" void LoadScreenTilemap(void *, s32 *, s32, s32);
 extern "C" void EnableButtonAndRefresh(void *);
 extern "C" void SetAnimationActive(void *, s32);
 extern "C" void MoveControlToControl(void *, void *);
 extern "C" void DrawEditorPromptBackground(void *, void *, s32);
-extern "C" void StartRecordPanelSlide(void *);
+extern "C" void StartGameLengthDemo(void *);
 
+/* SetControlVisibility (0x0200ea20), called as a member function of the
+ * control, as the retail code was matched; the class name is part of the
+ * link name the build resolves. */
 struct Object_0200ea20 {
-    void method_0200ea20(s32);
+    void method_0200ea20(s32 visible);
 };
-struct MemberLayout {
-    u8 reserved_0[146492];
-    Object_0200ea20 member_23c3c;
-    u8 reserved_23c3d[367];
-    Object_0200ea20 member_23dac;
-    u8 reserved_23dad[7055];
-    Object_0200ea20 member_2593c;
-    u8 reserved_2593d[6839];
-    Object_0200ea20 member_273f4;
-    u8 reserved_273f5[12727];
-    Object_0200ea20 member_2a5ac;
-    u8 reserved_2a5ad[21875];
-    s32 field_2fb20;
-    u8 reserved_2fb24[44];
-    Object_0200ea20 member_2fb50;
-};
-extern "C" void InitRecordScenePrompt(void *arg0) {
-    MemberLayout *owner=(MemberLayout *)arg0;
-    struct { u32 words[5]; } sp0;
-    s32 var_r1;
-    s32 var_r1_2;
+#define SHOW(control, visible) ((Object_0200ea20 *)(control))->method_0200ea20((s32)(visible))
 
-    owner->field_2fb20 = 0;
-    owner->member_2fb50.method_0200ea20((s32)(0));
+/* Opens the length screen (MAKERMATIC_CB_OPEN_LENGTH), after a new game was
+ * named: chooses the short length, hides the keyboard, loads the game
+ * background and copies StudioBack0's frame onto sub BG2, shows the
+ * short demonstration and the two options, enables OK and cancel, hides
+ * the edit and new buttons, starts the demonstration, puts the length
+ * cursor on the chosen option and asks "Set to what game length?". */
+extern "C" void OpenGameLengthScreen(MakerMatic *scene) {
+    BgLayer tilemap;
+    s32 isShort;
+    s32 isLong;
+
+    scene->length = MAKERMATIC_LENGTH_SHORT;
+    SHOW(&scene->keyboard, 0);
     LoadTwoResources(&target_021e63a4);
-    LoadScreenTilemap(&gBgLayers, &target_021e6514, 0, 0);
-    ConstructSceneControlBase(&sp0);
-    LoadScreenTilemap(&sp0, &target_021e6434, 0, 0);
-    CopyTilemap(&target_021a0b48, 4, 4, &sp0);
-    if (owner->field_2fb20 == 0) {
-        var_r1 = 1;
+    LoadScreenTilemap(gBgLayers, &target_021e6514, 0, 0);
+    ConstructTilemap(&tilemap);
+    LoadScreenTilemap(&tilemap, &target_021e6434, 0, 0);
+    CopyTilemap(&gSubBg2, 4, 4, &tilemap);
+    if (scene->length == MAKERMATIC_LENGTH_SHORT) {
+        isShort = 1;
     } else {
-        var_r1 = 0;
+        isShort = 0;
     }
-    owner->member_273f4.method_0200ea20((s32)(var_r1));
-    if (owner->field_2fb20 == 1) {
-        var_r1_2 = 1;
+    SHOW(&scene->shortList, isShort);
+    if (scene->length == MAKERMATIC_LENGTH_LONG) {
+        isLong = 1;
     } else {
-        var_r1_2 = 0;
+        isLong = 0;
     }
-    owner->member_2a5ac.method_0200ea20((s32)(var_r1_2));
-    owner->member_2593c.method_0200ea20((s32)(1));
-    EnableButtonAndRefresh(((u8 *)arg0) + 0x2395C);
-    SetAnimationActive(((u8 *)arg0) + 0x23ACC, 1);
-    owner->member_23c3c.method_0200ea20((s32)(0));
-    owner->member_23dac.method_0200ea20((s32)(0));
-    StartRecordPanelSlide(arg0);
-    MoveControlToControl(((u8 *)arg0) + 0x2565C, (void *) ((owner->field_2fb20 * 0x170) + (s32) (((u8 *)arg0) + 0x2537C)));
-    DrawEditorPromptBackground(arg0, ((u8 *)arg0) + 0x22528, (s32) GetMessageString(&gMessageBank, 0x3000A));
-    DestructImageBufferC(&sp0);
+    SHOW(&scene->longList, isLong);
+    SHOW(&scene->lengthList, 1);
+    EnableButtonAndRefresh(&scene->slotButtons[MAKERMATIC_SLOT_OK]);
+    SetAnimationActive(&scene->slotButtons[MAKERMATIC_SLOT_CANCEL], 1);
+    SHOW(&scene->slotButtons[MAKERMATIC_SLOT_NEW], 0);
+    SHOW(&scene->slotButtons[MAKERMATIC_SLOT_EDIT], 0);
+    StartGameLengthDemo(scene);
+    /* The option is addressed from the array as bytes, as the retail code
+     * computes it. */
+    MoveControlToControl(&scene->lengthSprites[MAKERMATIC_LENGTH_CURSOR],
+                         (void *)((scene->length * MAKERMATIC_SPRITE_SIZE) + (s32)scene->lengthSprites));
+    DrawEditorPromptBackground(scene, &scene->messageImage, (s32)GetMessageString(&gMessageBank, MAKERMATIC_MSG_LENGTH));
+    DestructTilemap(&tilemap);
 }
-

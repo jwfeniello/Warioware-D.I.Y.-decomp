@@ -3,8 +3,8 @@
 #define AttachChildToVector_02010eb0 target_02010eb0
 #define SetControlVisibility target_0200ea20
 #define gBgLayers target_021a0ad0
-#define gScreens target_020c94f4
 #define LoadBgPaletteSlot target_020085c0
+#define gScreens target_020c94f4
 #define SetSpriteAnimationIndex target_0200aa2c
 #define FillTilemapRange target_02008e20
 #define LoadScreenTilemap target_02009380
@@ -18,8 +18,8 @@
 #define LoadCharacterGraphicsFile target_020088e0
 #define LoadSceneCharResource target_0200aff0
 #define SetSpriteAnimParams target_020118bc
-#define gPalettes target_021a0a6c
-#define gSubBg1 target_021a0b34
+#define DrawPatternThumbnail target_02039a64
+#define gSaveManagerHigh target_021cad24
 #define gNoCallback target_020bfc00
 #define ReleaseSceneResources_021dffd4 target_021dffd4
 #define InitializeScenePromptControls target_02035678
@@ -36,27 +36,29 @@
 #define CheckScriptSceneReady target_02046d6c
 #define InitSceneScriptControls target_02039d9c
 #define HideControlAndRefresh target_02045e50
-#define InitSceneScriptSpriteControl target_02046ca8
+#define SetUpEventProcSprite target_02046ca8
 #define GetMessageString target_0200c3cc
 #define InitSceneMessageWindow target_02038de4
 #define SelectNodeEntry target_02011cc8
-#define AreAllSoundPatternsActive target_021e2044
-#define DrawGlyphToImageBuffer target_02039a64
-#define IsSoundPatternInactive_021dff98 target_021dff98
+#define IsRecordSongBlank target_021e2044
+#define IsRecordPatternUsed target_021dff98
 #define StartSlideInFromLeft target_0200f3b4
-#define DrawSceneEditTextLabels_021e1df0 target_021e1df0
-#define UpdatePreviewTempoAnimation target_021e1f64
-#define SetPreviewPlaybackTimedAnimation target_021e1e60
-#define ShowPreviewEntryAnimations target_021e1684
+#define DrawRecordTitle target_021e1df0
+#define ShowRecordSongLength target_021e1f64
+#define ShowRecordPlaybackTime target_021e1e60
+#define ApplyRecordEditLock target_021e1684
 #define InitTempoTiming target_020346e8
 #define CheckFileExistsWhenIdle target_0200604c
 #define IsSceneEnabled target_02039dbc
 #define StartScreenFadeOnce target_02005f30
 #define ShowControlWithParams target_02012198
+#define gPalettes target_021a0a6c
+#define gSubBg1 target_021a0b34
 #define gMainBg1 target_021a0ae4
-#define gSaveManagerHigh target_021cad24
 /* NAMES END */
 #pragma always_inline on
+#include "wwdiy/record_home.h"
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef signed short s16;
@@ -64,8 +66,8 @@ typedef unsigned int u32;
 typedef int s32;
 
 extern "C" {
-void ReleaseSceneResources_021dffd4(u8 *self);
-void InitializeScenePromptControls(u8 *self);
+void ReleaseSceneResources_021dffd4(RecordHome *home);
+void InitializeScenePromptControls(RecordHome *home);
 void LoadMessageBank(void *a, int b);
 void ResetScreenSettings(void *a);
 void ApplyDisplaySettings(void *a);
@@ -84,28 +86,32 @@ void LoadCanvasCharFileWithFormat(void *a, void *b, int c, int d);
 void LoadBgPaletteSlot(int a, int b);
 void AttachSpriteWidgetWithCallbacks(void *a, void *b, void *c, int d, void *e, int f, int g, int h);
 void AttachSpriteWidgetToVector(void *a, void *b, void *c, int d, void *e, int f, int g, int h);
+/* A callback passed by value, as its two words. */
 struct Vec2 { int x, y; };
+/* A callback copied as two words (a struct with an array: loads both
+ * words before storing them). */
+struct CallbackWords { u32 words[2]; };
 void SetWidgetHandler(void *a, void *b, Vec2 v);
 int AttachChildToVector_02010eb0(void *a, void *b);
 int CheckScriptSceneReady(void *a);
-void InitSceneScriptControls(u8 *self);
+void InitSceneScriptControls(RecordHome *home);
 void HideControlAndRefresh(void *a);
 void SetSpriteAnimParams(void *a, int b, int c, int d);
 void SetControlVisibility(void *a, int b);
-void InitSceneScriptSpriteControl(void *a, int b, int c, int d, int e);
+void SetUpEventProcSprite(void *a, int b, int c, int d, int e);
 int GetMessageString(void *a, int b);
-void InitSceneMessageWindow(u8 *self, int b);
+void InitSceneMessageWindow(RecordHome *home, int b);
 void SelectNodeEntry(void *a, int b);
-int AreAllSoundPatternsActive(u8 *self);
+int IsRecordSongBlank(RecordHome *home);
 void SetSpriteAnimationIndex(void *a, int b);
-int DrawGlyphToImageBuffer(u8 *self, void *b, void *c, int d);
-int IsSoundPatternInactive_021dff98(void *a, int b);
+int DrawPatternThumbnail(RecordHome *home, void *b, void *c, int d);
+int IsRecordPatternUsed(void *a, int b);
 void SetEntryAnimation(void *a, int b, int c);
 void StartSlideInFromLeft(void *a, int b, int c, void *d, Vec2 v);
-void DrawSceneEditTextLabels_021e1df0(u8 *self);
-void UpdatePreviewTempoAnimation(u8 *self);
-void SetPreviewPlaybackTimedAnimation(u8 *self);
-void ShowPreviewEntryAnimations(u8 *self);
+void DrawRecordTitle(RecordHome *home);
+void ShowRecordSongLength(RecordHome *home);
+void ShowRecordPlaybackTime(RecordHome *home);
+void ApplyRecordEditLock(RecordHome *home);
 void InitTempoTiming(void *a, int b);
 void CheckFileExistsWhenIdle(void *a, int b);
 int IsSceneEnabled(void);
@@ -114,308 +120,327 @@ void ShowControlWithParams(void *a, int b, int c, int d, int e);
 
 extern u8 gMessageBank[];
 extern s32 gEditLock;
-extern u8 target_021e4224[];
-extern u8 gPalettes[];
-extern u8 target_021e4230[];
-extern u8 target_021e423c[];
-extern u8 target_021e4248[];
-extern u8 target_021e4254[];
-extern u8 gBgLayers[];
-extern u8 gMainBg1[];
-extern u8 target_021a0af8[];
-extern u8 target_021a0b0c[];
-extern u8 target_021a0b20[];
-extern u8 gSubBg1[];
-extern u8 target_021a0b48[];
-extern u8 target_021e4260[];
-extern u8 target_021e426c[];
+/* File names (Menu/RTH and Menu/Misc). */
+extern u8 target_021e4224[];   /* "Menu/RTH" */
+extern u8 target_021e4230[];   /* "RTHB.NCLR" */
+extern u8 target_021e423c[];   /* "RTHO.NCLR" */
+extern u8 target_021e4248[];   /* "RTHB.NCGR.P" */
+extern u8 target_021e4254[];   /* "RTHO.NCGR.P" */
+extern u8 target_021e4260[];   /* "RTHB0.NSCR" */
+extern u8 target_021e426c[];   /* "RTHB2.NSCR" */
+extern u8 target_021e4278[];   /* "RTHO.NCER" */
+extern u8 target_021e4284[];   /* "RTHO.NANR" */
+extern u8 target_021e4290[];   /* "Menu/Misc" */
+extern u8 target_021e429c[];   /* "MBaseBWindow0.NCGR" */
+extern u8 target_021e42b0[];   /* "MBaseWindow1.NSCR" */
+extern u8 target_021e42c4[];   /* "MBaseWindow2.NSCR" */
+/* The page background files: gRecordHomeHandlers[HOME_PAGE_BACKGROUND_FILES]. */
 extern void *target_021e3460[];
-extern u8 target_021e4278[];
-extern u8 target_021e4284[];
-extern u8 target_021e4290[];
-extern u8 target_021e429c[];
-extern u8 target_021e42b0[];
-extern u8 target_021e42c4[];
-extern u8 target_021e21ac[];
-extern u8 target_021e3a64[];
-extern u8 target_021e3b64[];
-extern u8 target_021e3664[];
-extern u8 target_021e35e4[];
-extern u8 target_021e36e4[];
-extern u8 target_021e3624[];
-extern u8 target_021e23ac[];
-extern u8 target_021e25ac[];
-extern u8 target_021e222c[];
-extern u8 target_021e3440[];
-extern u8 target_021e216c[];
-extern u8 *target_021cb850;
-extern u8 gSaveManagerHigh[];
+extern BgLayer target_021a0b0c;  /* gBgLayers[3], main BG3 */
+/* Layout tables of the sprite arrays (ArrangementLayout records of
+ * wwdiy/music_editor.h, 0x40 bytes each). */
+extern u8 target_021e21ac[];   /* pageTabs */
+extern u8 target_021e3a64[];   /* menuButtons */
+extern u8 target_021e3b64[];   /* bars */
+extern u8 target_021e3664[];   /* titleSprites */
+extern u8 target_021e35e4[];   /* makeButton */
+extern u8 target_021e36e4[];   /* editButtons */
+extern u8 target_021e3624[];   /* nameButton */
+extern u8 target_021e23ac[];   /* topSprites */
+extern u8 target_021e25ac[];   /* patternSprites */
+extern u8 target_021e222c[];   /* timeDigits */
+extern SceneCallback gRecordHomeHandlers[];
+extern u8 target_021e216c[];   /* scriptSprite's layout */
+extern RecordFile *gSaveWriteRecord;
+extern SaveManagerHigh gSaveManagerHigh;
 extern Vec2 gNoCallback;
+/* Set: the menu music is not started (ExitSceneAndClearFlag_021ded18). */
 extern u8 target_021a2b5e;
+/* Probably the menu music player. */
 extern u8 target_020ca010[];
 }
 
-#define F(o) (self + (o))
-#define W(o) (*(s32 *)(self + (o)))
-#define H(o) (*(u16 *)(self + (o)))
-#define SH(o) (*(s16 *)(self + (o)))
-#define B(o) (*(u8 *)(self + (o)))
-struct Pair { u32 v[2]; };
-struct Attr2 { u16 low : 10, mid : 2, high : 4; };
-struct Spr174 { u8 pad[0x164]; Attr2 a; u8 pad2[0xe]; };
-struct Bit0 { u8 b : 1; };
-struct Head { u8 pad[0x38]; };
-struct Owner { int dummy; };
-struct Scene : Head, Owner {};
-#define BASE ((u8 *)static_cast<Owner *>((Scene *)self))
-#define G32(p, o) (*(s32 *)((u8 *)(p) + (o)))
+/* The scene's control as the callbacks' receiver. The C++ conversion to
+ * the base class at 0x38 includes a null test; &home->base.control
+ * compiles differently. */
+struct SceneHead { u8 pad[0x38]; };
+struct SceneControlBase { int dummy; };
+struct SceneClass : SceneHead, SceneControlBase {};
+#define RECEIVER(home) ((u8 *)static_cast<SceneControlBase *>((SceneClass *)(home)))
 
-#define LOAD_A(o) LoadSceneResourceDefault(gPalettes + GetSpriteShapeSizeIndex(o) * 12, \
+/* A word of gScreens[screen] that wwdiy/scene.h does not name. */
+#define SCREEN_WORD(screen, offset) (*(s32 *)((u8 *)&gScreens[screen] + (offset)))
+#define SCREEN_LAYER_BG1 0x02
+
+/* A word of the save manager that SaveManagerHigh does not name, read
+ * through gSaveManagerHigh. */
+#define SAVE_MANAGER_WORD(offset) (*(s32 *)((u8 *)&gSaveManagerHigh + (offset) - SAVE_MANAGER_HIGH))
+
+#define LOAD_BG_PALETTE(target) LoadSceneResourceDefault(&gPalettes[GetSpriteShapeSizeIndex(target)], \
     target_021e4230, 0)
-#define LOAD_B(o) LoadSceneResourceDefault(gPalettes + GetSpriteShapeSizeIndex(o) * 12, \
+#define LOAD_OBJ_PALETTE(target) LoadSceneResourceDefault(&gPalettes[GetSpriteShapeSizeIndex(target)], \
     target_021e423c, 0)
 
-#define INIT_SPR(a, b, tbl, n) AttachSpriteWidgetToVector(F(a), F(b), tbl, n, BASE, W(0x24d0), W(0x24d4), 0)
+/* Attaches a sprite array to its list with its layout table. */
+#define ATTACH_SPRITES(list, array, layouts, count) \
+    AttachSpriteWidgetToVector(&home->list, array, layouts, count, RECEIVER(home), \
+        home->sprites.palette, home->sprites.characters, 0)
 
-struct Gfx {
-    u8 p0[0x10]; s32 f10; u8 p14[0x130-0x14]; s32 f130; u8 p134[4]; s32 f138;
-    u8 p13c[0x14c-0x13c]; s32 f14c; u8 p150[8]; s32 f158; u8 p15c[0x188-0x15c];
-    s32 f188; u8 p18c[4]; s32 f190;
-};
-extern "C" Gfx gScreens;
-extern "C" void InitPreviewSceneDisplay(u8 *self)
+/* Sets the screen up: releases what a previous setup loaded, loads the
+ * message banks, the display settings, palettes, characters, tilemaps
+ * and the sprite files of Menu/RTH, attaches every sprite array to its
+ * list and every list to the scene's control, sets up the lesson script if
+ * one runs, then shows the song: the page tabs, the Make or Make/Delete
+ * buttons, the pattern thumbnails and bars, the goal flag, tempo, option,
+ * title, length and time, the controls of the edit lock, and starts the
+ * menu music and the fade in. */
+extern "C" void InitPreviewSceneDisplay(RecordHome *home)
 {
-    u8 *g;
+    ReleaseSceneResources_021dffd4(home);
+    InitializeScenePromptControls(home);
+    LoadMessageBank(gMessageBank, RECORD_HOME_PROMPT_BANK);
+    LoadMessageBank(gMessageBank, RECORD_HOME_HELP_BANK);
+    ResetScreenSettings(gScreens);
 
-    ReleaseSceneResources_021dffd4(self);
-    InitializeScenePromptControls(self);
-    LoadMessageBank(gMessageBank, 0xc);
-    LoadMessageBank(gMessageBank, 0xd);
-    ResetScreenSettings(&gScreens);
-
-    gScreens.f130 = 0;
-    gScreens.f188 = 1;
-    gScreens.f14c = 1;
-    gScreens.f158 = 4;
-    gScreens.f190 = 1;
-    gScreens.f10 = 0x17;
-    gScreens.f138 = 0x13;
-    if (gEditLock == 1)
-        gScreens.f138 &= ~2;
-    ApplyDisplaySettings(&gScreens);
+    SCREEN_WORD(SCREEN_SUB, 0x08) = 0;
+    gScreens[SCREEN_SUB].unknown60 = 1;
+    SCREEN_WORD(SCREEN_SUB, 0x24) = 1;
+    SCREEN_WORD(SCREEN_SUB, 0x30) = 4;
+    SCREEN_WORD(SCREEN_SUB, 0x68) = 1;
+    gScreens[SCREEN_MAIN].layers = SCREEN_LAYER_BG0 | SCREEN_LAYER_BG1 | SCREEN_LAYER_BG2 | SCREEN_LAYER_OBJ;
+    gScreens[SCREEN_SUB].layers = SCREEN_LAYER_BG0 | SCREEN_LAYER_BG1 | SCREEN_LAYER_OBJ;
+    if (gEditLock == RECORD_HOME_EDIT_READ_ONLY)
+        gScreens[SCREEN_SUB].layers &= ~SCREEN_LAYER_BG1;
+    ApplyDisplaySettings(gScreens);
     LoadTwoResources(target_021e4224);
 
-    LOAD_A(0x14);
-    LOAD_A(0x24);
-    LOAD_B(0x18);
-    LOAD_B(0x28);
-    LoadCharacterGraphicsFile(0x14, target_021e4248, 0, 1);
-    LoadCharacterGraphicsFile(0x24, target_021e4248, 0, 1);
-    LoadSceneCharResource(0x10, target_021e4254, 0, 1);
-    LoadSceneCharResource(0x20, target_021e4254, 0, 1);
+    LOAD_BG_PALETTE(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG);
+    LOAD_BG_PALETTE(GRAPHICS_SUB_ENGINE | GRAPHICS_BG);
+    LOAD_OBJ_PALETTE(GRAPHICS_MAIN_ENGINE | GRAPHICS_OBJ);
+    LOAD_OBJ_PALETTE(GRAPHICS_SUB_ENGINE | GRAPHICS_OBJ);
+    LoadCharacterGraphicsFile(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG, target_021e4248, 0, 1);
+    LoadCharacterGraphicsFile(GRAPHICS_SUB_ENGINE | GRAPHICS_BG, target_021e4248, 0, 1);
+    LoadSceneCharResource(GRAPHICS_MAIN_ENGINE, target_021e4254, 0, 1);
+    LoadSceneCharResource(GRAPHICS_SUB_ENGINE, target_021e4254, 0, 1);
 
     ResetBackgroundLayers(gBgLayers);
-    SetSceneLayerParams(gSubBg1, 3, 0);
-    gBgLayers[0x10] = 1;
-    gBgLayers[0x24] = 1;
-    gBgLayers[0x38] = 1;
-    gBgLayers[0x4c] = 1;
-    gBgLayers[0x60] = 1;
-    gBgLayers[0x74] = 1;
-    gBgLayers[0x88] = 1;
-    gBgLayers[0x9c] = 1;
-    FillTilemapRange(gMainBg1, 0);
-    FillTilemapRange(target_021a0af8, 0);
-    FillTilemapRange(target_021a0b0c, 0);
-    FillTilemapRange(target_021a0b20, 0);
-    FillTilemapRange(gSubBg1, 0);
-    FillTilemapRange(target_021a0b48, 0);
+    SetSceneLayerParams(&gSubBg1, 3, 0);
+    gBgLayers[0].visible = 1;
+    gBgLayers[1].visible = 1;
+    gBgLayers[2].visible = 1;
+    gBgLayers[3].visible = 1;
+    gBgLayers[4].visible = 1;
+    gBgLayers[5].visible = 1;
+    gBgLayers[6].visible = 1;
+    gBgLayers[7].visible = 1;
+    FillTilemapRange(&gMainBg1, 0);
+    FillTilemapRange(&gMainBg2, 0);
+    FillTilemapRange(&target_021a0b0c, 0);
+    FillTilemapRange(&gSubBg0, 0);
+    FillTilemapRange(&gSubBg1, 0);
+    FillTilemapRange(&gSubBg2, 0);
     LoadScreenTilemap(gBgLayers, target_021e4260, 0, 0);
-    LoadScreenTilemap(target_021a0b20, target_021e426c, 0, 0);
-    gBgLayers[0x10] = 1;
-    gBgLayers[0x60] = 1;
+    LoadScreenTilemap(&gSubBg0, target_021e426c, 0, 0);
+    gBgLayers[0].visible = 1;
+    gBgLayers[4].visible = 1;
 
-    for (int i = 0; i < 2; i++)
-        LoadScreenTilemap(F(0x2528) + i * 0x14, target_021e3460[i], 0, 0);
+    for (int page = 0; page < RECORD_HOME_PAGES; page++)
+        LoadScreenTilemap(home->pageBackgrounds[page], target_021e3460[page], 0, 0);
 
-    W(0x24c8) = LoadAndRegisterPaletteFile(F(0x24d0), target_021e4278, 0);
-    W(0x24cc) = LoadAndRegisterTextureFile(F(0x24d4), target_021e4284, 0);
+    home->sprites.files[0] = (void *)LoadAndRegisterPaletteFile(&home->sprites.palette, target_021e4278, 0);
+    home->sprites.files[1] = (void *)LoadAndRegisterTextureFile(&home->sprites.characters, target_021e4284, 0);
     LoadTwoResources(target_021e4290);
-    LoadCanvasCharFileWithFormat(F(0x24d8), target_021e429c, 0, 0);
-    LoadScreenTilemap(F(0x2500), target_021e42b0, 0, 0);
-    LoadScreenTilemap(F(0x2514), target_021e42c4, 0, 0);
+    LoadCanvasCharFileWithFormat(&home->windowImage, target_021e429c, 0, 0);
+    LoadScreenTilemap(home->windowFrame, target_021e42b0, 0, 0);
+    LoadScreenTilemap(home->windowFrameAlt, target_021e42c4, 0, 0);
 
-    LoadBgPaletteSlot(0x14, 0);
-    LoadBgPaletteSlot(0x15, 0);
-    LoadBgPaletteSlot(0x16, 0);
-    LoadBgPaletteSlot(0x17, 0);
-    LoadBgPaletteSlot(0x24, 0);
-    LoadBgPaletteSlot(0x25, 0);
-    LoadBgPaletteSlot(0x26, 0);
-    LoadBgPaletteSlot(0x27, 0);
-    LoadBgPaletteSlot(0x27, 1);
+    LoadBgPaletteSlot(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG | 0, 0);
+    LoadBgPaletteSlot(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG | 1, 0);
+    LoadBgPaletteSlot(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG | 2, 0);
+    LoadBgPaletteSlot(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG | 3, 0);
+    LoadBgPaletteSlot(GRAPHICS_SUB_ENGINE | GRAPHICS_BG | 0, 0);
+    LoadBgPaletteSlot(GRAPHICS_SUB_ENGINE | GRAPHICS_BG | 1, 0);
+    LoadBgPaletteSlot(GRAPHICS_SUB_ENGINE | GRAPHICS_BG | 2, 0);
+    LoadBgPaletteSlot(GRAPHICS_SUB_ENGINE | GRAPHICS_BG | 3, 0);
+    LoadBgPaletteSlot(GRAPHICS_SUB_ENGINE | GRAPHICS_BG | 3, 1);
 
-    AttachSpriteWidgetWithCallbacks(F(0x2588), F(0x2670), target_021e21ac, 2, BASE, W(0x24d0), W(0x24d4), 0);
-    INIT_SPR(0x2958, 0x2a30, target_021e3a64, 4);
-    INIT_SPR(0x2ff0, 0x30c8, target_021e3b64, 0x1b);
-    INIT_SPR(0x5798, 0x5870, target_021e3664, 2);
-    INIT_SPR(0x5b50, 0x5c28, target_021e35e4, 1);
-    INIT_SPR(0x5d98, 0x5e70, target_021e36e4, 2);
-    INIT_SPR(0x6150, 0x6228, target_021e3624, 1);
-    INIT_SPR(0x6398, 0x6470, target_021e23ac, 8);
-    INIT_SPR(0x7968, 0x7a40, target_021e25ac, 0x34);
-    INIT_SPR(0x6ff0, 0x70c8, target_021e222c, 6);
+    AttachSpriteWidgetWithCallbacks(&home->pageTabGroup, home->pageTabs, target_021e21ac, RECORD_HOME_PAGES,
+                                    RECEIVER(home), home->sprites.palette, home->sprites.characters, 0);
+    ATTACH_SPRITES(menuList, home->menuButtons, target_021e3a64, RECORD_HOME_MENU_BUTTONS);
+    ATTACH_SPRITES(barList, home->bars, target_021e3b64, RECORD_HOME_BARS);
+    ATTACH_SPRITES(titleList, home->titleSprites, target_021e3664, 2);
+    ATTACH_SPRITES(makeList, &home->makeButton, target_021e35e4, 1);
+    ATTACH_SPRITES(editList, home->editButtons, target_021e36e4, 2);
+    ATTACH_SPRITES(nameList, &home->nameButton, target_021e3624, 1);
+    ATTACH_SPRITES(topList, home->topSprites, target_021e23ac, RECORD_HOME_TOP_SPRITES);
+    ATTACH_SPRITES(patternList, home->patternSprites, target_021e25ac, RECORD_HOME_PATTERN_SPRITES);
+    ATTACH_SPRITES(timeList, home->timeDigits, target_021e222c, RECORD_HOME_TIME_DIGITS);
 
     {
-        Vec2 v;
-        v.x = G32(target_021e3440, 0xf8);
-        v.y = G32(target_021e3440, 0xfc) - 0x70;
-        Vec2 *vp = &v;
-        SetWidgetHandler(F(0x2588), BASE, *vp);
+        Vec2 handler;
+        handler.x = gRecordHomeHandlers[HOME_HANDLER_PAGE_TAB].function;
+        handler.y = gRecordHomeHandlers[HOME_HANDLER_PAGE_TAB].adjust - SCENE_CALLBACK_ADJUST;
+        Vec2 *handlerPointer = &handler;
+        SetWidgetHandler(&home->pageTabGroup, RECEIVER(home), *handlerPointer);
     }
 
-    AttachChildToVector_02010eb0(F(0x38), F(0x2588));
-    AttachChildToVector_02010eb0(F(0x38), F(0x2958));
-    AttachChildToVector_02010eb0(F(0x38), F(0x2ff0));
-    AttachChildToVector_02010eb0(F(0x38), F(0x5798));
-    AttachChildToVector_02010eb0(F(0x38), F(0x5b50));
-    AttachChildToVector_02010eb0(F(0x38), F(0x5d98));
-    AttachChildToVector_02010eb0(F(0x38), F(0x6150));
-    AttachChildToVector_02010eb0(F(0x38), F(0x7968));
-    AttachChildToVector_02010eb0(F(0x38), F(0x6398));
-    AttachChildToVector_02010eb0(F(0x38), F(0x6ff0));
-    AttachChildToVector_02010eb0(F(0x38), F(0xc500));
-    AttachChildToVector_02010eb0(F(0x38), F(0xcfd8));
-    AttachChildToVector_02010eb0(F(0x38), F(0xc84));
-    AttachChildToVector_02010eb0(F(0x38), F(0x19c));
-    AttachChildToVector_02010eb0(F(0x38), F(0xc76c));
-    AttachChildToVector_02010eb0(F(0x38), F(0xedc));
-    AttachChildToVector_02010eb0(F(0x38), F(0xc8dc));
-    AttachChildToVector_02010eb0(F(0x38), F(0xc690));
-    AttachChildToVector_02010eb0(F(0x38), F(0xcccc));
+    AttachChildToVector_02010eb0(&home->base.control, &home->pageTabGroup);
+    AttachChildToVector_02010eb0(&home->base.control, &home->menuList);
+    AttachChildToVector_02010eb0(&home->base.control, &home->barList);
+    AttachChildToVector_02010eb0(&home->base.control, &home->titleList);
+    AttachChildToVector_02010eb0(&home->base.control, &home->makeList);
+    AttachChildToVector_02010eb0(&home->base.control, &home->editList);
+    AttachChildToVector_02010eb0(&home->base.control, &home->nameList);
+    AttachChildToVector_02010eb0(&home->base.control, &home->patternList);
+    AttachChildToVector_02010eb0(&home->base.control, &home->topList);
+    AttachChildToVector_02010eb0(&home->base.control, &home->timeList);
+    AttachChildToVector_02010eb0(&home->base.control, &home->savingWindow);
+    AttachChildToVector_02010eb0(&home->base.control, &home->keyboard);
+    AttachChildToVector_02010eb0(&home->base.control, home->base.widgets);
+    AttachChildToVector_02010eb0(&home->base.control, &home->base.promptList);
+    AttachChildToVector_02010eb0(&home->base.control, &home->scriptSprite);
+    AttachChildToVector_02010eb0(&home->base.control, home->base.panel);
+    AttachChildToVector_02010eb0(&home->base.control, &home->scriptText);
+    AttachChildToVector_02010eb0(&home->base.control, &home->fade);
+    AttachChildToVector_02010eb0(&home->base.control, &home->script);
 
-    if (CheckScriptSceneReady(F(0xcccc))) {
-        u8 *obj;
-        InitSceneScriptControls(self);
-        HideControlAndRefresh(F(0xc8dc));
-        *(u8 **)F(0xc934) = BASE;
-        SetSpriteAnimParams(F(0xc76c), W(0x24d0), W(0x24d4), 0);
-        obj = F(0xc76c);
-        (*(void (**)(void *, void *, void *))(*(u8 **)obj + 0x38))(obj, target_021e216c, BASE);
-        SetControlVisibility(F(0xc76c), 0);
-        B(0xc784) = 1;
-        InitSceneScriptSpriteControl(F(0xcccc), W(0x24d0), W(0x24d4), 0, 0xc4);
-        *(u8 **)F(0xcd24) = BASE;
-        *(u8 **)F(0xcde4) = F(0xc690);
-        *(u8 **)F(0xcde8) = F(0xedc);
-        *(u8 **)F(0xcdec) = F(0xc76c);
-        *(u8 **)F(0xcdf0) = F(0xc8dc);
-        *(u8 **)F(0xcde0) = F(0x19c);
-        *(u8 **)F(0xcddc) = F(0x2500);
-        H(0xcda4) = 0x200;
+    if (CheckScriptSceneReady(&home->script)) {
+        RecordHomeSprite *sprite;
+        InitSceneScriptControls(home);
+        HideControlAndRefresh(&home->scriptText);
+        home->scriptText.receiver = RECEIVER(home);
+        SetSpriteAnimParams(&home->scriptSprite, home->sprites.palette, home->sprites.characters, 0);
+        sprite = &home->scriptSprite;
+        /* Virtual slot 14 (vtable + 0x38), given a layout table and the
+         * receiver; probably attaches the sprite to its layout. */
+        (*(void (**)(void *, void *, void *))(*(u8 **)sprite + 0x38))(sprite, target_021e216c, RECEIVER(home));
+        SetControlVisibility(&home->scriptSprite, 0);
+        home->scriptSprite.unknown18 = 1;
+        SetUpEventProcSprite(&home->script, home->sprites.palette, home->sprites.characters, 0, 0xc4);
+        home->script.receiver = RECEIVER(home);
+        home->script.fade = &home->fade;
+        home->script.panel = home->base.panel;
+        home->script.sprite = &home->scriptSprite;
+        home->script.text = &home->scriptText;
+        home->script.promptList = &home->base.promptList;
+        home->script.windowFrame = home->windowFrame;
+        home->script.unknownD8 = 0x200;
     }
 
-    InitSceneMessageWindow(self, GetMessageString(gMessageBank, 0xd0001));
-    B(0x2334) = 1;
-    SetControlVisibility(F(0x2ff0), 1);
-    SetControlVisibility(F(0x5798), 0);
-    *(u8 **)F(0xd030) = BASE;
-    SetControlVisibility(F(0xcfd8), 0);
-    SelectNodeEntry(F(0x2588), (s16)W(0x18624));
+    InitSceneMessageWindow(home, GetMessageString(gMessageBank, RECORD_HOME_MSG_SONG_HELP));
+    RECORD_HOME_HELP(home)->changed = 1;
+    SetControlVisibility(&home->barList, 1);
+    SetControlVisibility(&home->titleList, 0);
+    home->keyboard.list.receiver = RECEIVER(home);
+    SetControlVisibility(&home->keyboard, 0);
+    SelectNodeEntry(&home->pageTabGroup, (s16)home->page);
 
-    for (int i = 0; i < 2; i++) {
-        ((Spr174 *)F(0x2670))[i].a.mid = (u8)((i != W(0x18624)) ? 1 : 0);
+    /* The tab of the page shown is drawn in front. The cast through void *
+     * keeps the array address apart from the field offset; the plain
+     * home->pageTabs[tab] compiles differently. */
+    for (int tab = 0; tab < RECORD_HOME_PAGES; tab++) {
+        ((RecordHomeTab *)(void *)home->pageTabs)[tab].sprite.objPriority = (u8)((tab != home->page) ? 1 : 0);
     }
 
-    if (AreAllSoundPatternsActive(self)) {
-        SetControlVisibility(F(0x5b50), 1);
-        SetControlVisibility(F(0x5d98), 0);
+    if (IsRecordSongBlank(home)) {
+        SetControlVisibility(&home->makeList, 1);
+        SetControlVisibility(&home->editList, 0);
     } else {
-        SetControlVisibility(F(0x5b50), 0);
-        SetControlVisibility(F(0x5d98), 1);
+        SetControlVisibility(&home->makeList, 0);
+        SetControlVisibility(&home->editList, 1);
     }
-    SetControlVisibility(F(0x6150), 0);
+    SetControlVisibility(&home->nameList, 0);
 
-    SetSpriteAnimParams(F(0xc500), W(0x24d0), W(0x24d4), 0);
-    H(0xc514) = 0x80;
-    H(0xc516) = 0x6c;
-    *(u8 **)F(0xc558) = BASE;
-    SetControlVisibility(F(0xc500), 0);
-    *(u8 **)F(0xc6e8) = BASE;
-    ((Bit0 *)F(0xc6b1))->b = 1;
+    SetSpriteAnimParams(&home->savingWindow, home->sprites.palette, home->sprites.characters, 0);
+    home->savingWindow.sprite.x = 0x80;
+    home->savingWindow.sprite.y = 0x6c;
+    home->savingWindow.sprite.receiver = RECEIVER(home);
+    SetControlVisibility(&home->savingWindow, 0);
+    home->fade.receiver = RECEIVER(home);
+    home->fade.flag21 = 1;
 
+    /* Thumbnails, last pattern first. DrawPatternThumbnail returns 0 for
+     * an empty pattern marked blank: it shows the blank thumbnail, and its
+     * bar the blank animation, or is hidden past the song's end. */
     int i;
-    u8 *e;
-    u8 **gp = &target_021cb850;
-    for (i = 0x17; i >= 0; i--) {
-        e = F(0x7a40) + (i + 0x18) * 0x170;
-        SetSpriteAnimationIndex(e + 0xc8, (s16)(i + 0xac));
-        if (DrawGlyphToImageBuffer(self, (*gp) + 0x107 + i * 0x114, e + 0xc8, 0) == 0) {
-            SetSpriteAnimationIndex(e + 0xc8, 0xaa);
-            g = (*gp);
-            if (i >= g[0x102]) {
-                SetControlVisibility(F(0x30c8) + i * 0x170, 0);
-            } else if (IsSoundPatternInactive_021dff98(g + 0x100, i) == 0) {
+    RecordHomeSprite *thumbnail;
+    RecordFile **recordPointer = &gSaveWriteRecord;
+    RecordFile *record;
+    for (i = MUSIC_PATTERNS - 1; i >= 0; i--) {
+        thumbnail = &home->patternSprites[i + HOME_PATTERN_THUMBNAILS];
+        SetSpriteAnimationIndex(thumbnail->image, (s16)(i + HOME_THUMBNAIL_ANIMATION));
+        if (DrawPatternThumbnail(home, &(*recordPointer)->song.patterns[i], thumbnail->image, 0) == 0) {
+            SetSpriteAnimationIndex(thumbnail->image, HOME_THUMBNAIL_BLANK);
+            record = (*recordPointer);
+            if (i >= (u8)record->song.pattern_count) {
+                SetControlVisibility(&home->bars[i], 0);
+            } else if (IsRecordPatternUsed(&record->song, i) == 0) {
                 if (i != 0) {
-                    u8 *o = F(0x30c8) + i * 0x170;
-                    SetSpriteAnimationIndex(o + 0xc8, 0x63);
+                    RecordHomeSprite *bar = &home->bars[i];
+                    SetSpriteAnimationIndex(bar->image, HOME_BAR_BLANK);
                 } else {
-                    u8 *o = F(0x30c8) + i * 0x170;
-                    SetSpriteAnimationIndex(o + 0xc8, 0x64);
+                    RecordHomeSprite *bar = &home->bars[i];
+                    SetSpriteAnimationIndex(bar->image, HOME_BAR_BLANK_PLAYING);
                 }
             }
         }
     }
 
-    if ((*gp)[0x102] != 0) {
-        SH(0x6bb4) = *(s16 *)(self + ((*gp)[0x102] + 0x17) * 0x170 + 0x7a54) + 0xd;
-        SH(0x6bb6) = *(s16 *)(self + ((*gp)[0x102] + 0x17) * 0x170 + 0x7a56) - 0x20;
+    /* The goal flag stands after the last pattern's thumbnail. */
+    if ((u8)(*recordPointer)->song.pattern_count != 0) {
+        home->topSprites[HOME_TOP_GOAL].x =
+            home->patternSprites[(u8)(*recordPointer)->song.pattern_count + HOME_PATTERN_THUMBNAILS - 1].x + 0xd;
+        home->topSprites[HOME_TOP_GOAL].y =
+            home->patternSprites[(u8)(*recordPointer)->song.pattern_count + HOME_PATTERN_THUMBNAILS - 1].y - 0x20;
     }
-    SetSpriteAnimationIndex(F(0xc2e8), (s16)((*gp)[0x101] + 0x65));
-    if ((*gp)[0x100] != 0) {
-        SetSpriteAnimationIndex(F(0xc458), 0x78);
-        SetEntryAnimation(F(0x6d10), 0, 3);
+    SetSpriteAnimationIndex(home->patternSprites[HOME_PATTERN_TEMPO].image,
+                            (s16)((u8)(*recordPointer)->song.tempo + HOME_TEMPO_ANIMATION));
+    if ((u8)(*recordPointer)->song.option != 0) {
+        SetSpriteAnimationIndex(home->patternSprites[HOME_PATTERN_OPTION].image, HOME_OPTION_ANIMATION);
+        SetEntryAnimation(&home->topSprites[HOME_TOP_PLAYHEAD], 0, 3);
     } else {
-        SetControlVisibility(F(0xc390), 0);
+        SetControlVisibility(&home->patternSprites[HOME_PATTERN_OPTION], 0);
     }
 
-    if (gEditLock != 3) {
-        int v;
-        if (gEditLock != 1)
-            v = G32(gSaveManagerHigh, 0xb34);
+    if (gEditLock != RECORD_HOME_EDIT_3) {
+        int entry;
+        if (gEditLock != RECORD_HOME_EDIT_READ_ONLY)
+            entry = SAVE_MANAGER_WORD(OFFSET_OF(SaveManager, pairSlot[SAVE_KIND_RECORD]));
         else
-            v = 2;
-        SetEntryAnimation(F(0x68c0), 0, v);
+            entry = 2;
+        SetEntryAnimation(&home->topSprites[HOME_TOP_3], 0, entry);
     } else {
-        SetSpriteAnimationIndex(F(0x6988), 0x46);
+        SetSpriteAnimationIndex(home->topSprites[HOME_TOP_3].image, 0x46);
     }
-    B(0x6dee) = 1;
-    StartSlideInFromLeft(F(0x6470), 0x48, 8, BASE, gNoCallback);
-    DrawSceneEditTextLabels_021e1df0(self);
-    UpdatePreviewTempoAnimation(self);
-    SetPreviewPlaybackTimedAnimation(self);
+    home->topSprites[HOME_TOP_PLAYHEAD].priority = 1;
+    StartSlideInFromLeft(&home->topSprites[HOME_TOP_HEADER], 0x48, 8, RECEIVER(home), gNoCallback);
+    DrawRecordTitle(home);
+    ShowRecordSongLength(home);
+    ShowRecordPlaybackTime(home);
 
-    for (int i = 0; i < 0x18; i++) {
-        if (i >= (*gp)[0x102]) {
-            u8 *a = F(0x7a40) + (i + 0x18) * 0x170;
-            u8 *b = F(0x30c8) + i * 0x170;
-            ((Attr2 *)(a + 0x164))->high = 2;
-            ((Attr2 *)(b + 0x164))->high = 2;
+    /* Thumbnails and bars past the song's end use palette 2. */
+    for (int pattern = 0; pattern < MUSIC_PATTERNS; pattern++) {
+        if (pattern >= (u8)(*recordPointer)->song.pattern_count) {
+            RecordHomeSprite *thumb = &home->patternSprites[pattern + HOME_PATTERN_THUMBNAILS];
+            RecordHomeSprite *bar = &home->bars[pattern];
+            thumb->palette = 2;
+            bar->palette = 2;
         } else {
-            u8 *a = F(0x7a40) + (i + 0x18) * 0x170;
-            u8 *b = F(0x30c8) + i * 0x170;
-            ((Attr2 *)(a + 0x164))->high = 0;
-            ((Attr2 *)(b + 0x164))->high = 0;
+            RecordHomeSprite *thumb = &home->patternSprites[pattern + HOME_PATTERN_THUMBNAILS];
+            RecordHomeSprite *bar = &home->bars[pattern];
+            thumb->palette = 0;
+            bar->palette = 0;
         }
     }
 
-    SetEntryAnimation(F(0x6a30), 0, gEditLock);
-    ShowPreviewEntryAnimations(self);
-    InitTempoTiming(F(0x1862c), 0);
-    W(0x18630) = (*gp)[0x100];
+    SetEntryAnimation(&home->topSprites[HOME_TOP_LOCK], 0, gEditLock);
+    ApplyRecordEditLock(home);
+    InitTempoTiming(&home->timing, 0);
+    home->timing.option = (u8)(*recordPointer)->song.option;
     {
-        int v = (*gp)[0x101];
-        W(0x18634) = (v == -1) ? 0x78 : v * 10 + 0x3c;
+        int tempo = (u8)(*recordPointer)->song.tempo;
+        /* The 0xFF test never holds for the unsigned read; kept as written. */
+        home->timing.bpm = (tempo == -1) ? RECORD_DEFAULT_BPM : MUSIC_TEMPO_BPM(tempo);
     }
 
     if (target_021a2b5e == 0) {
@@ -423,10 +448,10 @@ extern "C" void InitPreviewSceneDisplay(u8 *self)
         if (IsSceneEnabled())
             StartScreenFadeOnce(target_020ca010, 0x162);
     }
-    if (gEditLock == 3) {
-        SetControlVisibility(F(0x6470), 0);
-        gScreens.f138 &= ~2;
+    if (gEditLock == RECORD_HOME_EDIT_3) {
+        SetControlVisibility(&home->topSprites[HOME_TOP_HEADER], 0);
+        gScreens[SCREEN_SUB].layers &= ~SCREEN_LAYER_BG1;
     }
-    ShowControlWithParams(F(0xc690), 1, 0x10, 1, 1);
-    *(Pair *)F(0xc744) = *(Pair *)&gNoCallback;
+    ShowControlWithParams(&home->fade, RECORD_HOME_FADE_IN, RECORD_HOME_FADE_FRAMES, 1, 1);
+    *(CallbackWords *)&home->fade.done = *(CallbackWords *)&gNoCallback;
 }

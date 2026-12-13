@@ -1,23 +1,23 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShowNextWidgetPair ov016_021e1f44_usa_ShowNextWidgetPair
+#define DropNextShipPair ov016_021e1f44_usa_ShowNextWidgetPair
+#define DropShipSprite target_021e2d30
 #define SetControlVisibility target_0200ea20
-#define AnimateSceneWidgetExit target_021e2d30
 /* NAMES END */
-typedef unsigned char u8;
-struct Widget {
-  u8 bytes[368];
-};
+#include "wwdiy/ship_screen.h"
 extern "C" {
-void SetControlVisibility(u8 *, int), AnimateSceneWidgetExit(u8 *, u8 *);
+void SetControlVisibility(ShipSprite *, int), DropShipSprite(ShipScreen *, ShipSprite *);
 }
 
-extern "C" void ShowNextWidgetPair(u8 *s) {
-  int i = *(int *)(s + 0xc6e0) * 2;
-  u8 *first = ((Widget *)(s + 0x7358))[i].bytes;
+/* SHIP_CB_NEXT_PAIR, conveyorList's keyframe callback: shows conveyor pair
+ * animationStep (package and logo) and drops it through the screens
+ * (DropShipSprite), then moves on to the next of the eight pairs. */
+extern "C" void DropNextShipPair(ShipScreen *ship) {
+  int i = ship->animationStep * 2;
+  ShipSprite *first = &ship->conveyor[i];
   SetControlVisibility(first, 1);
-  u8 *second = ((Widget *)(s + 0x7358))[i + 1].bytes;
+  ShipSprite *second = &ship->conveyor[i + 1];
   SetControlVisibility(second, 1);
-  AnimateSceneWidgetExit(s, first);
-  AnimateSceneWidgetExit(s, second);
-  *(int *)(s + 0xc6e0) = (*(int *)(s + 0xc6e0) + 1) % 8;
+  DropShipSprite(ship, first);
+  DropShipSprite(ship, second);
+  ship->animationStep = (ship->animationStep + 1) % SHIP_CONVEYOR_PAIRS;
 }

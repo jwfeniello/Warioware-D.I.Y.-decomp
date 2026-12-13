@@ -1,38 +1,53 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define OpenSceneActionPrompt_021e6848 ov004_021e6848_usa_OpenSceneActionPrompt
-#define ConfigurePromptWindow_020386ec target_020386ec
+#define OpenJobSavingWindow ov004_021e6848_usa_OpenSceneActionPrompt
+#define gNoCallback target_020bfc00
+#define gMessageBank target_021a2760
+#define GetMessageString target_0200c3cc
+#define SizePromptToText target_020388fc
+#define ShowPromptPlain target_020386ec
 #define SetSpriteAnimationIndex target_0200aa2c
 #define GetScenePromptConfig target_0203a2dc
 #define PlaySoundEffect target_02005ba4
-#define gSaveManagerHigh target_021cad24
-#define gSaveManager target_021a2d24
-#define PickRandomSceneVariant_021e13b8 target_021e13b8
-#define ResetSaveDataAndMarkDirty target_0202876c
-#define GetMessageString target_0200c3cc
-#define gMessageBank target_021a2760
-#define SizePromptToText target_020388fc
-#define gNoCallback target_020bfc00
 /* NAMES END */
-#include "src/guided_codegen/usa/prompt_positions.h"
+typedef unsigned char u8;
+#include "wwdiy/company.h"
 extern "C" {
-extern u8 target_0219f010[], target_021a4d24[], gSaveManagerHigh[],
-    gSaveManager[];
-extern MemberCallbackRecord target_021eb480[];
-int PickRandomSceneVariant_021e13b8(u8 *), target_021e20ac(u8 *);
-void ResetSaveDataAndMarkDirty(u8 *), ConfigurePromptWindow_020386ec(u8 *, u8 *, MemberCallbackRecord),
-    SetSpriteAnimationIndex(u8 *, int), GetScenePromptConfig(u8 *, int),
-    PlaySoundEffect(u8 *, int);
+/* data_0219f010: byte 0xD3 is set while the saving window is open (also
+ * set by ov002, ov006 and main 02044e04); meaning unknown. */
+extern u8 target_0219f010[];
+extern SceneCallback gNoCallback;
+extern SceneCallback gCompanyCallbacks[];
+extern u8 gMessageBank[];
+int GetMessageString(u8 *, int);
+void SizePromptToText(CompanyScene *, CompanyTilemap *frame, int message, int firstTile, int unknown,
+                      int openSound, int closeSound, int buttonRise);
+void ShowPromptPlain(CompanyScene *, MenuPromptSprite *, SceneCallback),
+    SetSpriteAnimationIndex(void *, int), GetScenePromptConfig(MenuPromptSprite *, int),
+    PlaySoundEffect(void *sound, int);
 }
+#define UNKNOWN_0219F010_D3 0xD3
+/* CompanyScene.promptSprite as its type. A local pointer to it compiles
+ * differently (kept in a register). */
+#define PROMPT_SPRITE(s) ((MenuPromptSprite *)(s)->promptSprite)
+/* Its image, as a byte offset into promptSprite: through the cast the
+ * address is computed in more steps. */
+#define PROMPT_IMAGE ((unsigned long)&((MenuSprite *)0)->image)
+/* The prompt sprite's saving animation. */
+#define SAVING_ANIMATION 140
 
-extern "C" void OpenSceneActionPrompt_021e6848(u8 *s) {
-  int msg = GetMessageString(gMessageBank, 3);
-  SizePromptToText(s, s + 12484, msg, 576, 1, 11, 12, 20);
-  ConfigurePromptWindow_020386ec(s, s + 14888, gNoCallback);
-  SetSpriteAnimationIndex(s + 15088, 140);
-  GetScenePromptConfig(s + 14888, 1);
-  MemberCallbackRecord cb = target_021eb480[99];
-  cb.encodedThisAdjustment -= 112;
-  *(MemberCallbackRecord *)(s + 15068) = cb;
-  PlaySoundEffect(s + 288, 88);
-  target_0219f010[0xd3] = 1;
+/* Opens the saving window ("Saving!") with the prompt sprite's saving
+ * animation before a job starts (HandleSceneActionButton, when loading the
+ * job left the save dirty); when the animation ends,
+ * COMPANY_CALLBACK_SAVED_START_JOB fades out to the job editor. */
+extern "C" void OpenJobSavingWindow(CompanyScene *s) {
+  int message = GetMessageString(gMessageBank, COMPANY_COMMON_MSG_SAVING);
+  SizePromptToText(s, &s->windowTilemap1, message, COMPANY_PROMPT_ARGS);
+  ShowPromptPlain(s, PROMPT_SPRITE(s), gNoCallback);
+  SetSpriteAnimationIndex(&s->promptSprite[PROMPT_IMAGE], SAVING_ANIMATION);
+  GetScenePromptConfig(PROMPT_SPRITE(s), 1);
+  SceneCallback next = gCompanyCallbacks[COMPANY_CALLBACK_SAVED_START_JOB];
+  next.adjust -= SCENE_CALLBACK_ADJUST;
+  PROMPT_SPRITE(s)->sprite.done = next;
+  PlaySoundEffect(s->base.sounds[0], COMPANY_SOUND_SAVING);
+  target_0219f010[UNKNOWN_0219F010_D3] = 1;
 }

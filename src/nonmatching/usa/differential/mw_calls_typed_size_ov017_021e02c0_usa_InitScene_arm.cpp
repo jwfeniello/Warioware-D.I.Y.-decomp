@@ -21,6 +21,7 @@
 #define gBgLayers target_021a0ad0
 #define gNoCallback target_020bfc00
 #define AttachSpriteWidgetWithCallbacks target_02011ddc
+#define gSaveWriteRecord target_021cb850
 #define SetControlOffsetYAndRefresh target_0200f67c
 #define FillTilemapRange target_02008e20
 #define LoadMessageBank target_0200c2e0
@@ -61,6 +62,7 @@
 #define GetGraphicsEditTargetData target_021f5ec8
 #define gGraphicsColorPage target_021a2bb4
 #define gMainBg1 target_021a0ae4
+#define gTutorialScript target_021cc990
 #define InitCanvasSurface target_01ff82f0
 #define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
@@ -88,7 +90,7 @@
 #define InitSceneScriptControls target_02039d9c
 #define IsSceneEnabled target_02039dbc
 #define HideControlAndRefresh target_02045e50
-#define InitSceneScriptSpriteControl target_02046ca8
+#define SetUpEventProcSprite target_02046ca8
 #define CheckScriptSceneReady target_02046d6c
 #define strcmp target_020ab570
 #define gGraphicsEditAnimation target_021a2c8c
@@ -140,7 +142,7 @@ extern "C" M2C_UNK target_021a0b0c;
 extern "C" M2C_UNK target_021a0b20;
 extern "C" M2C_UNK target_021a0b5c;
 extern "C" M2C_UNK gSaveManagerHigh;
-extern "C" M2C_UNK target_021cc990;
+extern "C" M2C_UNK gTutorialScript;
 extern "C" M2C_UNK target_021ff968;
 extern "C" M2C_UNK target_021ffa28;
 extern "C" M2C_UNK target_021ffb28;
@@ -239,7 +241,7 @@ extern "C" s32 InitSceneSubobjectD4C(...);
 extern "C" s32 InitSceneScriptControls(...);
 extern "C" s32 IsSceneEnabled(...);
 extern "C" s32 HideControlAndRefresh(...);
-extern "C" s32 InitSceneScriptSpriteControl(...);
+extern "C" s32 SetUpEventProcSprite(...);
 extern "C" s32 CheckScriptSceneReady(...);
 extern "C" s32 strcmp(...);
 extern "C" s32 target_020c0b6c;
@@ -309,7 +311,7 @@ extern "C" s32 target_022054c0;
 extern "C" u32 gGraphicsColorPage;
 extern "C" u32 gGraphicsEditObject;
 extern "C" u32 gGraphicsEditTarget;
-extern "C" void *target_021cb850;
+extern "C" void *gSaveWriteRecord;
 
 extern "C" void InitScene_021e02c0(void *arg0) {
     s32 outgoing_c;
@@ -525,7 +527,7 @@ extern "C" void InitScene_021e02c0(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x1CD90) = GetObjectSize(M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB2C), gGraphicsEditObject);
     }
     M2C_FIELD(arg0, s8 *, 0x24C4) = 0;
-    if (M2C_FIELD(&target_021cc990, s32 *, 0xD0) == 0x43) {
+    if (M2C_FIELD(&gTutorialScript, s32 *, 0xD0) == 0x43) {
         M2C_FIELD(arg0, s8 *, 0x1CDCF) = 1;
     }
     ResetScreenSettings(&gScreens);
@@ -1364,7 +1366,7 @@ extern "C" void InitScene_021e02c0(void *arg0) {
         SetControlVisibility(((u8 *)arg0) + 0x1BF04, 0);
         M2C_FIELD(arg0, s8 *, 0x1BF1C) = 1;
         outgoing_0 = (void *)(0xBE);
-        InitSceneScriptSpriteControl(((u8 *)arg0) + 0x1C074, M2C_FIELD(arg0, s32 *, 0x24D0), M2C_FIELD(arg0, s32 *, 0x24D4), 0, (s32) outgoing_0);
+        SetUpEventProcSprite(((u8 *)arg0) + 0x1C074, M2C_FIELD(arg0, s32 *, 0x24D0), M2C_FIELD(arg0, s32 *, 0x24D4), 0, (s32) outgoing_0);
         var_r5_2 = arg0;
         if (arg0 != NULL) {
             var_r5_2 = ((u8 *)arg0) + 0x38;
@@ -1470,9 +1472,9 @@ extern "C" void InitScene_021e02c0(void *arg0) {
         DrawSpriteText_0203753c((s32) (((u8 *)arg0) + 0xEC40), M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB2C) + 0x1C, 0); /* r2 = 0 left from the strb, counted as read */
         break;
     case 1:
-        M2C_FIELD(target_021cb850, s8 *, 0x34) = 0;
-        DrawSpriteText_0203753c((s32) (((u8 *)arg0) + 0xEC40), ((u8 *)target_021cb850) + 0x1C, 0); /* r2 = 0 left from the strb, counted as read */
-        DrawSpriteText_020375f0(((u8 *)arg0) + 0xE960, (s32 *) GetObjectName((s32) target_021cb850, gGraphicsEditObject), ((u8 *)arg0) + 0x960); /* r2: retail address temp, counted as read */
+        M2C_FIELD(gSaveWriteRecord, s8 *, 0x34) = 0;
+        DrawSpriteText_0203753c((s32) (((u8 *)arg0) + 0xEC40), ((u8 *)gSaveWriteRecord) + 0x1C, 0); /* r2 = 0 left from the strb, counted as read */
+        DrawSpriteText_020375f0(((u8 *)arg0) + 0xE960, (s32 *) GetObjectName((s32) gSaveWriteRecord, gGraphicsEditObject), ((u8 *)arg0) + 0x960); /* r2: retail address temp, counted as read */
         DrawEditedAnimationName((s32) arg0);
         LoadBackgroundBehindObject(arg0);
         RenderPreviousFrameOnionSkin(arg0);
@@ -1485,9 +1487,9 @@ extern "C" void InitScene_021e02c0(void *arg0) {
         break;
     case 2:
     case 5:
-        M2C_FIELD((((u8 *)target_021cb850) + gGraphicsEditFrame), s8 *, 0x3100) = 1;
-        M2C_FIELD(target_021cb850, s8 *, 0x34) = 0;
-        DrawSpriteText_0203753c((s32) (((u8 *)arg0) + 0xEC40), ((u8 *)target_021cb850) + 0x1C, 0); /* r2 = 0 left from the strb, counted as read */
+        M2C_FIELD((((u8 *)gSaveWriteRecord) + gGraphicsEditFrame), s8 *, 0x3100) = 1;
+        M2C_FIELD(gSaveWriteRecord, s8 *, 0x34) = 0;
+        DrawSpriteText_0203753c((s32) (((u8 *)arg0) + 0xEC40), ((u8 *)gSaveWriteRecord) + 0x1C, 0); /* r2 = 0 left from the strb, counted as read */
         break;
     case 3:
     case 4:

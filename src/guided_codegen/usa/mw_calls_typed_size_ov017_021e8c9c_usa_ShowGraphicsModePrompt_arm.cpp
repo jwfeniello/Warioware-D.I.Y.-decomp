@@ -8,8 +8,8 @@
 #define UpdateAnimationTimer target_0200d814
 #define ApplyGraphicsSelection target_021f1dd4
 #define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
-#define SetSelectionPromptLayout target_02038880
-#define ConfigurePromptWindow_0203812c target_0203812c
+#define SetPromptLayout target_02038880
+#define ShowPromptPair target_0203812c
 #define SetSpriteAnimationIndex target_0200aa2c
 #define ClosePromptAndRestoreState target_021eca38
 /* NAMES END */
@@ -25,9 +25,9 @@ extern MemberCallbackRecord gNoCallback; /* the empty callback */
 extern u8 gMessageBank[];
 int GetMessageString(u8 *, int);
 void SetWidgetTextFromTable(GraphicsEditor *, GraphicsWidget *, int),
-    SetSelectionPromptLayout(GraphicsEditor *, int, int, int, int, int, int, int, int, GraphicsImageC *, int,
+    SetPromptLayout(GraphicsEditor *, int, int, int, int, int, int, int, int, GraphicsImageC *, int,
                     int, int, int, int, int, int),
-    ConfigurePromptWindow_0203812c(GraphicsEditor *, GraphicsWidgetList *, MemberCallbackRecord, MemberCallbackRecord,
+    ShowPromptPair(GraphicsEditor *, GraphicsWidgetList *, MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord, MemberCallbackRecord),
     UpdateAnimationTimer(unsigned char *), SetSpriteAnimationIndex(unsigned char *, short),
     ClosePromptAndRestoreState(GraphicsEditor *);
@@ -69,14 +69,14 @@ extern "C" void ShowGraphicsModePrompt(GraphicsEditor *editor,
     message = GetMessageString(gMessageBank, 0xE0005);
     break;
   }
-  SetSelectionPromptLayout(editor, 7, 4, 18, 16, 8, 6, 16, 2, &editor->tilemaps[9], message,
+  SetPromptLayout(editor, 7, 4, 18, 16, 8, 6, 16, 2, &editor->tilemaps[9], message,
                   512, 0, 1, 2, 11, 12);
   MemberCallbackRecord showPrompt, openSubPanel;
   openSubPanel = target_02202600[139];
   openSubPanel.encodedThisAdjustment -= 112;
   showPrompt = target_02202600[22];
   showPrompt.encodedThisAdjustment -= 112;
-  ConfigurePromptWindow_0203812c(editor, &editor->subPanelList, showPrompt, openSubPanel, gNoCallback,
+  ShowPromptPair(editor, &editor->subPanelList, showPrompt, openSubPanel, gNoCallback,
                   gNoCallback);
   ClosePromptAndRestoreState(editor);
   UpdateAnimationTimer(editor->toolPanel[3].motion);

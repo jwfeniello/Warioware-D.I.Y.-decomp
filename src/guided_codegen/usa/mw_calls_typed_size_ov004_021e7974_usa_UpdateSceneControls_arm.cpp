@@ -1,23 +1,27 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateSceneControls_021e7974 ov004_021e7974_usa_UpdateSceneControls
-#define ShowControlWithParams target_02012198
+#define PressStepsBack ov004_021e7974_usa_UpdateSceneControls
 #define ActivateButtonAndPlaySound target_02037bd4
+#define ShowControlWithParams target_02012198
 /* NAMES END */
-#include "src/guided_codegen/usa/prompt_positions.h"
+typedef unsigned char u8;
+#include "wwdiy/company.h"
 extern "C" {
-extern u8 target_021eb480[];
-void ShowControlWithParams(u8 *, int, int, int, int);
+extern SceneCallback gCompanyCallbacks[];
+void ActivateButtonAndPlaySound(CompanyScene *, CompanySprite *, int, int, int);
+void ShowControlWithParams(SceneFade *, int, int, int, int);
 }
-extern "C" void UpdateSceneControls_021e7974(u8 *editor,
-                                                       u8 *control) {
-  *(u8 *)(editor + 0x23a9c) = 3;
-  ActivateButtonAndPlaySound(editor, control, 0, 1, 0);
-  ShowControlWithParams(editor + 0x239e0, 2, 16, 1, 1);
+
+/* The steps room's back button (sprites19BC0[6]): fades out to the
+ * lessons room (COMPANY_CALLBACK_STEPS_TO_LESSONS: SwitchMenuDisplayMode),
+ * which keeps its selection (unknown2B4A). */
+extern "C" void PressStepsBack(CompanyScene *s, CompanySprite *button) {
+  s->nextRoom = COMPANY_ROOM_LESSONS;
+  ActivateButtonAndPlaySound(s, button, 0, 1, 0);
+  ShowControlWithParams(&s->fade, SCENE_FADE_OUT, COMPANY_FADE_FRAMES, 1, 1);
   {
-    MemberCallbackRecord callback =
-        *(MemberCallbackRecord *)(target_021eb480 + 0xc8);
-    callback.encodedThisAdjustment -= 112;
-    *(MemberCallbackRecord *)(editor + 0x23a94) = callback;
+    SceneCallback callback = gCompanyCallbacks[COMPANY_CALLBACK_STEPS_TO_LESSONS];
+    callback.adjust -= SCENE_CALLBACK_ADJUST;
+    s->fade.done = callback;
   }
-  *(u8 *)(editor + 0x2b4a) = 1;
+  s->unknown2B4A = 1;
 }

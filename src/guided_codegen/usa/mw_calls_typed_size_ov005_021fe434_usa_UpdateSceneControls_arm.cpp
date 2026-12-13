@@ -4,7 +4,7 @@
 #define ResetTransferPromptState target_021ff934
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
-#define ConfigurePromptWindow_02038514 target_02038514
+#define ShowPromptSingleA target_02038514
 #define gNoCallback target_020bfc00
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
@@ -20,5 +20,5 @@ extern "C" void UpdateSceneControls_021fe434(u8 *editor) {
   MemberCallbackRecord callback0;
   callback0 = target_02205fa0[132];
   callback0.encodedThisAdjustment -= 112;
-  ConfigurePromptWindow_02038514(editor, callback0, gNoCallback);
+  ShowPromptSingleA(editor, callback0, gNoCallback);
 }

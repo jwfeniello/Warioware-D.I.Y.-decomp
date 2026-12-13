@@ -1,11 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SelectFirstAvailableCreationSlot_021e3198 ov012_021e3198_usa_SelectFirstAvailableCreationSlot
+#define BeginObjectCopy ov012_021e3198_usa_SelectFirstAvailableCreationSlot
 #define SetControlVisibility target_0200ea20
 #define IsObjectSlotUsed target_02030964
 #define SetAnimationActive target_0200ee2c
 #define MoveSpriteToObjectPos target_0200f144
+#define LayoutMakerAnimationPreviews target_021e896c
 #define gSaveManagerHigh target_021cad24
-#define gBgLayers target_021a0ad0
 #define LoadTileResourceAt target_02008fac
 #define CopyTilemap target_02008fe0
 #define SetControlPositionAndRefresh target_0200ef44
@@ -16,50 +16,52 @@
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
+#include "wwdiy/microgame_maker.h"
 extern "C" {
-extern u8 target_021a0b20[], target_021a0b48[], gBgLayers[];
-extern int target_021ea1a8[];
-extern MemberCallbackRecord target_021ecd00[];
 void LoadTileResourceAt(u8 *, int, u8 *), CopyTilemap(u8 *, int, int, u8 *),
     SetControlVisibility(u8 *, int), SetControlPositionAndRefresh(u8 *, int, int),
     SetSpriteAnimationIndex(u8 *, int), MoveWidgetToAbsolutePositionAlt(u8 *, int, int, int, int),
     RestartControlAnimation(u8 *, u16);
 }
 extern "C" {
-extern int target_021a2ca8, target_021a2c98;
-extern u8 *target_021cb850;
+extern int gMakerArtItem, gMakerObject;
 int IsObjectSlotUsed(u8 *, int);
-void MoveSpriteToObjectPos(u8 *, u8 *, int, int), target_021e896c(u8 *, int, int),
+void MoveSpriteToObjectPos(u8 *, u8 *, int, int), LayoutMakerAnimationPreviews(u8 *, int, int),
     SetAnimationActive(u8 *, int);
 }
 extern "C" u8 gSaveManagerHigh[];
 
-extern "C" void SelectFirstAvailableCreationSlot_021e3198(u8 *scene) {
+/* Starts choosing the target of an object copy: unlocks input, keeps the
+ * art item as copySourceItem, greys out and locks the buttons of the used
+ * objects, marks the source button, moves the cursor to the first unused
+ * object and shows the copy panel instead of objectPanel, with the tabs
+ * locked. */
+extern "C" void BeginObjectCopy(MicrogameMaker *scene) {
   int i = 0;
-  u8 **owner = (u8 **)(gSaveManagerHigh + 0xb2c);
-  scene[88] &= ~128;
-  *(int *)(scene + 0x1e800) = target_021a2ca8;
-  for (i = 0; i < 15; i++) {
+  u8 **owner = (u8 **)(gSaveManagerHigh + MAKER_GAME_OFFSET);
+  scene->base.control.flags &= ~MAKER_LOCKED;
+  scene->copySourceItem = gMakerArtItem;
+  for (i = 0; i < MAKER_OBJECTS; i++) {
     if (IsObjectSlotUsed((*owner), i)) {
-      u8 *w = scene + 0x9a54 + (i + 1) * 368;
-      *(u16 *)(w + 356) = (*(u16 *)(w + 356) & ~0xf000) | 8192;
-      w[32] |= 128;
+      MakerWidget *w = &scene->artButtons[i + 1];
+      w->attributes = (w->attributes & ~MAKER_PALETTE_MASK) | MAKER_PALETTE_GREY;
+      w->flags |= MAKER_LOCKED;
     }
   }
-  u8 *old = scene + 0x9a54 + *(int *)(scene + 0x1e800) * 368;
-  *(u16 *)(old + 356) = (*(u16 *)(old + 356) & ~0xf000) | 4096;
-  for (int i = 0; i < 15; i++) {
+  MakerWidget *old = &scene->artButtons[scene->copySourceItem];
+  old->attributes = (old->attributes & ~MAKER_PALETTE_MASK) | MAKER_PALETTE_CHOSEN;
+  for (int i = 0; i < MAKER_OBJECTS; i++) {
     if (!IsObjectSlotUsed((*owner), i)) {
-      target_021a2ca8 = i + 1;
-      target_021a2c98 = target_021a2ca8 - 1;
+      gMakerArtItem = i + 1;
+      gMakerObject = gMakerArtItem - 1;
       break;
     }
   }
-  MoveSpriteToObjectPos(scene + 0xb2c4, scene + 0x9a54 + target_021a2ca8 * 368, 8, 4);
-  target_021e896c(scene, target_021a2ca8 - 1, 0);
-  SetAnimationActive(scene + 0xcca4, 0);
-  SetAnimationActive(scene + 0xd05c, 0);
-  scene[0x28b4] |= 128;
-  SetControlVisibility(scene + 0x3d54, 0);
-  SetControlVisibility(scene + 0x43ec, 1);
+  MoveSpriteToObjectPos((u8 *)&scene->artButtons[ART_BUTTON_CURSOR], (u8 *)&scene->artButtons[gMakerArtItem], 8, 4);
+  LayoutMakerAnimationPreviews((u8 *)scene, gMakerArtItem - 1, 0);
+  SetAnimationActive((u8 *)&scene->objectNameList, 0);
+  SetAnimationActive((u8 *)&scene->costList, 0);
+  scene->tabGroup.flags |= MAKER_LOCKED;
+  SetControlVisibility((u8 *)&scene->objectPanel, 0);
+  SetControlVisibility((u8 *)&scene->copyPanel, 1);
 }

@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ApplyEditorObjectOrder ov019_021e86a4_usa_ApplyEditorObjectOrder
 #define CloseEditorObjectOrder target_021e872c
+#define gSaveWriteRecord target_021cb850
 #define SetObjectOrder target_020315fc
 #define CountActiveMicrogameObjects target_020313b4
 /* NAMES END */
@@ -13,7 +14,7 @@ struct GameData {
   u8 rank[1];  /* GAME_OBJECT_RANK: each object's place in the order */
 };
 extern "C" {
-extern GameData *target_021cb850;  /* the game being edited (CurrentGame) */
+extern GameData *gSaveWriteRecord;  /* the game being edited (CurrentGame) */
 void SetObjectOrder(GameData *, int place, int object),
     CloseEditorObjectOrder(MicrogameEditor *, void *);
 int CountActiveMicrogameObjects(GameData *);
@@ -26,7 +27,7 @@ int CountActiveMicrogameObjects(GameData *);
 extern "C" void ApplyEditorObjectOrder(MicrogameEditor *editor, void *button) {
   int i;
   int j;
-  GameData **game = &target_021cb850;
+  GameData **game = &gSaveWriteRecord;
   for (i = 0; i < EDITOR_OBJECTS; i++)
     SetObjectOrder(*game, i, editor->objectOrder[i]);
   for (j = 0; j < CountActiveMicrogameObjects(*game); j++)

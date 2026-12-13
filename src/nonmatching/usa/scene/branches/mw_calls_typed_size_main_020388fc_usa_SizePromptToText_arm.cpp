@@ -3,14 +3,14 @@
 #define gFont target_021a0a38
 #define GetTextMaxLineWidth target_0200b738
 #define CountTextLines target_0200b788
-#define SetSelectionPromptLayout target_02038880
+#define SetPromptLayout target_02038880
 /* NAMES END */
 typedef unsigned char u8;
 extern "C" {
 extern u8 gFont[];
 int GetTextMaxLineWidth(u8 *, int, const void *),
     CountTextLines(u8 *, int, const void *);
-void SetSelectionPromptLayout(u8 *, short, short, unsigned short, unsigned short, short,
+void SetPromptLayout(u8 *, short, short, unsigned short, unsigned short, short,
                      short, unsigned short, unsigned short, u8 *, const void *,
                      unsigned short, int, u8, int, short, short);
 }
@@ -25,7 +25,7 @@ extern "C" void SizePromptToText(
   int halfHeight = (textHeight + padding + 23) / 16;
   int inset = (halfHeight * 16 - padding - textHeight) / 2;
   int outerWidth = halfWidth + 1, outerHeight = halfHeight + 1;
-  SetSelectionPromptLayout(scene, 15 - halfWidth, 11 - halfHeight, outerWidth * 2,
+  SetPromptLayout(scene, 15 - halfWidth, 11 - halfHeight, outerWidth * 2,
                   outerHeight * 2, 16 - halfWidth, 12 - halfHeight,
                   halfWidth * 2, halfHeight * 2, layer, text, tile, inset,
                   enabled, 2, enterAction, exitAction);

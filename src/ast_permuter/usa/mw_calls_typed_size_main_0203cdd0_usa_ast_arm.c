@@ -1,33 +1,31 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ValidateTextEditorBackupLines main_0203cdd0_usa_ast
+#define IsKeyboardOriginalBlank main_0203cdd0_usa_ast
 #define GetUtf8SequenceLength target_020011ec
 #define IsCharNull3 target_0203ce38
 #define IsBlankChar target_0203ce5c
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/menu_ui.h"
 typedef int s32;
 
+/* Prototypes without parameter lists, as the matched code was compiled. */
 s32 GetUtf8SequenceLength();
 s32 IsCharNull3();
 s32 IsBlankChar();
 
-s32 ValidateTextEditorBackupLines(void *arg0)
+/* Returns 1 if the keyboard's starting text (`original`) is blank, the
+ * same test as ValidateTextEditorLines over all KEYBOARD_CELLS cells. */
+s32 IsKeyboardOriginalBlank(Keyboard *keyboard)
 {
-  s32 temp_r4;
-  s32 temp_r5;
-  s32 var_r6;
-  var_r6 = 0;
-  ;
-  for (; var_r6 < 0x24; var_r6 += 1)
+  s32 cell;
+  for (cell = 0; cell < KEYBOARD_CELLS; cell += 1)
   {
-    temp_r4 = var_r6 * 3;
-    GetUtf8SequenceLength((arg0 + 0xB54C) + temp_r4);
-    if (IsCharNull3(arg0, (arg0 + 0xB54C) + temp_r4) != 0)
+    GetUtf8SequenceLength(keyboard->original[cell]);
+    if (IsCharNull3(keyboard, keyboard->original[cell]) != 0)
     {
       return 1;
     }
-    if (IsBlankChar(arg0, (arg0 + 0xB54C) + temp_r4) == 0)
+    if (IsBlankChar(keyboard, keyboard->original[cell]) == 0)
     {
       return 0;
     }
@@ -35,4 +33,3 @@ s32 ValidateTextEditorBackupLines(void *arg0)
 
   return 1;
 }
-

@@ -23,6 +23,7 @@
 #define gBgLayers target_021a0ad0
 #define gMessageBank target_021a2760
 #define gSaveManager target_021a2d24
+#define gTutorialScript target_021cc990
 #define DoNothing_02002780 target_02002780
 #define ClearFieldC00 target_02002890
 #define ConstructWithArg target_02002bf0
@@ -112,7 +113,7 @@ extern M2C_UNK target_021a2cd4;
 extern M2C_UNK target_021a2d18;
 extern M2C_UNK gSaveManager;
 extern M2C_UNK target_021cc984;
-extern M2C_UNK target_021cc990;
+extern M2C_UNK gTutorialScript;
 
 void __sinit_020b7040(void) {
     ClearSoundStateFields(&gBackupDevice);
@@ -177,8 +178,8 @@ void __sinit_020b712c(void) {
 }
 
 void __sinit_020b7198(void) {
-    ConstructScriptSceneState(&target_021cc990);
-    RegisterGlobalDestructor(&target_021cc990, &DestructBufferObject, (s32) &target_021cc984);
+    ConstructScriptSceneState(&gTutorialScript);
+    RegisterGlobalDestructor(&gTutorialScript, &DestructBufferObject, (s32) &target_021cc984);
 }
 
 void __sinit_020b6f98(void) {

@@ -5,8 +5,11 @@
 #define SetControlVisibility target_0200ea20
 #define gArrangementHighlightedSlot target_021a2bf4
 #define gArrangementSelectedSlot target_021a2bfc
+#define gSaveWorkBuffer target_021a5d24
 #define gSaveManagerHigh target_021cad24
 #define gMessageBank target_021a2760
+#define gShopGameSong target_021b167e
+#define gShopRecordSong target_021a5e24
 #define GetMessageString target_0200c3cc
 #define IsValidArchiveHeader target_0202da58
 #define CopySoundRecord target_02031e70
@@ -15,7 +18,7 @@
 #define SelectArrangementSlot target_021f6df4
 #define gNoCallback target_020bfc00
 #define IsPatternInUse target_021ed3c8
-#define ConfigurePromptWindow_02038514 target_02038514
+#define ShowPromptSingleA target_02038514
 #define MemCopyAsm target_020956d8
 #define ClearAndInitRecord_0202e7c0 target_0202e7c0
 #define DrawEditorPromptBackground target_02038ca0
@@ -48,13 +51,13 @@ extern Binding gNoCallback;          /* empty callback */
 extern Action target_0220a244[];         /* the arrangement scene's callback table */
 extern u8 target_021a2b6b, *target_021a2c08, *target_021a2c20;
 extern MusicSong *gArrangementOwnSong, *gMusicSong;
-extern u8 gMessageBank[], target_021a5d24[], target_021b167e[], target_021a5e24[], gSaveManagerHigh[],
+extern u8 gMessageBank[], gSaveWorkBuffer[], gShopGameSong[], gShopRecordSong[], gSaveManagerHigh[],
     gSaveManager[];
 extern int gArrangementHighlightedSlot;              /* highlighted slot in mode 5 */
 extern int gArrangementSelectedSlot;              /* selected slot */
 u8 *GetMessageString(u8 *, int);
 int IsValidArchiveHeader(u8 *), IsPatternInUse(MusicSong *, int);
-void ConfigurePromptWindow_02038514(ArrangementScene *, Binding, Binding),
+void ShowPromptSingleA(ArrangementScene *, Binding, Binding),
     MemCopyAsm(void *source, void *destination, unsigned size),
     CopySoundRecord(MusicSong *, u8 *, int, int), ClearAndInitRecord_0202e7c0(u8 *),
     DrawEditorPromptBackground(ArrangementScene *, u8 *, u8 *),
@@ -72,11 +75,11 @@ void ConfigurePromptWindow_02038514(ArrangementScene *, Binding, Binding),
 
 /* Sets up the song arrangement screen again after a transfer. If
  * target_021a2b6b is set (cleared here in most paths) and the record at
- * target_021a5d24 has a valid header, either (data_021cad24 + 0xB0C == 0)
+ * gSaveWorkBuffer has a valid header, either (data_021cad24 + 0xB0C == 0)
  * saves the song gArrangementOwnSong as the undo song, applies CopySoundRecord
- * with the record data at target_021b167e, clears that record and shows
+ * with the record data at gShopGameSong, clears that record and shows
  * prompt 0x160002 with the undo button lit, or (otherwise) switches to the
- * song at target_021a5e24 in ARRANGE_HIGHLIGHTING and highlights the first
+ * song at gShopRecordSong in ARRANGE_HIGHLIGHTING and highlights the first
  * slot whose pattern is in use. Without a valid record, gMusicSong goes
  * back to gArrangementOwnSong. */
 extern "C" void RestoreSongEditorAfterTransfer_021ed4a0(ArrangementScene *scene) {
@@ -91,11 +94,11 @@ extern "C" void RestoreSongEditorAfterTransfer_021ed4a0(ArrangementScene *scene)
   if (target_021a2b6b != 0) {
     u8 *record;
     if (*(s32 *)(gSaveManagerHigh + 0xB0C) == 0) {
-      record = target_021a5d24;
+      record = gSaveWorkBuffer;
       if (IsValidArchiveHeader(record) != 0) {
         MemCopyAsm(gArrangementOwnSong, scene->undoSong, sizeof(MusicSong));
         scene->undoAvailable = 1;
-        CopySoundRecord(gArrangementOwnSong, target_021b167e, 0, gArrangementSelectedSlot);
+        CopySoundRecord(gArrangementOwnSong, gShopGameSong, 0, gArrangementSelectedSlot);
         target_021a2c20 = target_021a2c08;
         gMusicSong = gArrangementOwnSong;
         target_021a2b6b = 0;
@@ -108,10 +111,10 @@ extern "C" void RestoreSongEditorAfterTransfer_021ed4a0(ArrangementScene *scene)
         target_021a2b6b = 0;
         scene->mode = ARRANGE_NORMAL;
       }
-    } else if (IsValidArchiveHeader(record = target_021a5d24) != 0) {
+    } else if (IsValidArchiveHeader(record = gSaveWorkBuffer) != 0) {
       scene->mode = ARRANGE_HIGHLIGHTING;
       target_021a2c20 = record;
-      gMusicSong = (MusicSong *)target_021a5e24;
+      gMusicSong = (MusicSong *)gShopRecordSong;
       gArrangementHighlightedSlot = 0;
       chooseSlot = 1;
     } else {
@@ -164,7 +167,7 @@ extern "C" void RestoreSongEditorAfterTransfer_021ed4a0(ArrangementScene *scene)
     }
   } else if (showPrompt != 0) {
     SizePromptToText(scene, &scene->images[0], GetMessageString(gMessageBank, 0x160002), 0x220, 1U, 0xB, 0xC, 0x14);
-    ConfigurePromptWindow_02038514(scene, static_cast<Binding>(target_0220a244[83]), gNoCallback);
+    ShowPromptSingleA(scene, static_cast<Binding>(target_0220a244[83]), gNoCallback);
     PlaySoundEffect(&scene->soundEffects, 35);
     scene->listA834.flags |= 0x80;
     UpdateAnimationTimer(scene->widgetsCADC[0].motion);

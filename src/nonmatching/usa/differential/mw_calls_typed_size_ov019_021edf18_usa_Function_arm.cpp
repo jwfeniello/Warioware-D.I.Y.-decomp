@@ -32,7 +32,7 @@
 #define IsSceneEnabled target_02039dbc
 #define PlaySoundIfEnabled target_02005b84
 #define SelectFirstEditorTab target_021e8274
-#define HideEditorPanelWithMotion target_02039864
+#define ReturnMessageBar target_02039864
 #define LoadEditorPanelTiles3480 target_021f7684
 #define ClampUnsigned_021e389c target_021e389c
 #define CountRuleConditions target_0202dde8
@@ -65,7 +65,7 @@ void RefreshEditorObjectToolbar(u8 *, int, int, int);
 int IsSceneEnabled(void);
 void PlaySoundIfEnabled(u8 *, int);
 void SelectFirstEditorTab(u8 *, int);
-void HideEditorPanelWithMotion(u8 *);
+void ReturnMessageBar(u8 *);
 void CloseControlIfOpen(u8 *);
 void ResetAnimationIfActive(u8 *);
 void LoadEditorRecordControls(u8 *, int);
@@ -154,7 +154,7 @@ extern "C" void ov019_021edf18_usa_Function(u8 *self, u8 *obj) {
     RefreshEditorObjectToolbar(self, 1, 1, 0);
     SOUND(0x168);
     SelectFirstEditorTab(self, 0);
-    HideEditorPanelWithMotion(self);
+    ReturnMessageBar(self);
     CloseControlIfOpen(self + 0x3a98);
     CloseControlIfOpen(self + 0x2ac8);
     SetAnimationActive(self + 0x2ac8, 1);

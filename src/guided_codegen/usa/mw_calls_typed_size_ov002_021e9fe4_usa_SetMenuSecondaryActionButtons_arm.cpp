@@ -5,126 +5,99 @@
 #define SetEntryAnimation target_02011960
 #define EnableButtonAndRefresh target_0200e47c
 #define CloseControlIfOpen target_0200e4a4
-#define ResetWidgetCallbacks target_021e9ab0
 #define IsCurrentEntryFlagSet target_021ec6a8
+#define gSaveWorkBuffer target_021a5d24
+#define SetWidgetListEnabled target_021e9ab0
 #define IsValidArchiveHeader target_0202da58
-#define SetControlOffsetYAndRefresh target_0200f67c
-#define SetWidgetPositionX target_0200f5e0
-#define SetWidgetPositionY target_0200f610
-#define SetAnimationActive target_0200ee2c
 #define gSaveManager target_021a2d24
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
+#include "wwdiy/shop.h"
+
 extern "C" {
-extern MemberCallbackRecord target_021ef7c0[];
-extern int target_021a2c60, target_021a2be0;
-extern u8 target_021a2b67, target_021efff0[], target_021ed51c[],
-    target_021ed55c[], target_021f0030[];
-void InitMenuButtonFromLayout(u8 *, u8 *, u8 *), SetControlOffsetYAndRefresh(u8 *, int),
-    SetWidgetPositionX(u8 *, int), SetWidgetPositionY(u8 *, int),
-    SetControlVisibility(u8 *, int), SetAnimationActive(u8 *, int),
-    ResetWidgetCallbacks(u8 *, u8 *, int, MemberCallbackRecord);
-}
-extern "C" {
-extern int target_021a2c04;
-extern u8 target_021f064c[], target_021f068c[], target_021f0070[],
-    target_021f00b0[], target_021a5d24[], gSaveManager[];
-int IsCurrentEntryFlagSet(u8 *), IsValidArchiveHeader(u8 *);
-void SetEntryAnimation(u8 *, int, int), EnableButtonAndRefresh(u8 *),
-    CloseControlIfOpen(u8 *);
+extern MemberCallbackRecord gShopSteps[];
+extern int gShopEntryMode, gShopOption, gShopKind;
+/* Layout records (MenuLayout) of the secondary action buttons, ov002 data. */
+extern u8 target_021f064c[], target_021f068c[], target_021f0070[], target_021f00b0[];
+/* data_021a5d24: gSaveManager + 0x3000, work buffer 0 (wwdiy/save.h). */
+extern u8 gSaveWorkBuffer[];
+void InitMenuButtonFromLayout(ShopScene *, MenuSprite *, u8 *), SetControlVisibility(MenuSprite *, int),
+    SetWidgetListEnabled(ShopScene *, SceneList *, int, MemberCallbackRecord);
+int IsCurrentEntryFlagSet(ShopScene *), IsValidArchiveHeader(u8 *);
+void SetEntryAnimation(MenuSprite *, int, int), EnableButtonAndRefresh(MenuSprite *),
+    CloseControlIfOpen(MenuSprite *);
 }
 
-extern "C" void SetMenuSecondaryActionButtons(
-    u8 *scene, int active, int mode, MemberCallbackRecord callback) {
+/* Sets the press callback of `sprite` to gShopSteps[step] with the stored
+ * adjustment. */
+#define SET_PRESS(sprite, step)                                     \
+  {                                                                 \
+    MemberCallbackRecord cb = gShopSteps[step];                     \
+    cb.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;              \
+    *(MemberCallbackRecord *)&(sprite).press = cb;                  \
+  }
+
+/* Sets up the four secondary action buttons (secondaryActionButtons[0]-[3])
+ * for button set `set` when `active`, then enables or disables the list
+ * with `callback`. The sets and the steps their buttons run (gShopSteps
+ * index: name):
+ *   4 the shelf: [0] 38 SaveSelectedEntryAndRefresh, [1] 40
+ *     ShowShopRecordMessage (shown in entry mode 0 with gShopOption 0),
+ *     [2] 14 ConfirmSelectedMenuEntry (shown when IsCurrentEntryFlagSet),
+ *     [3] 4 ApplyMenuEntryStatusChange, its animation gShopKind.
+ *   5 the ranking: [0] 12 func_ov002_021e381c, [1] 89
+ *     ShowShopRecordMessage, [3] 34 UpdateSelectedEntryStatus; [1] and
+ *     [2] hidden.
+ *   7 the stages: [0] 32 InitEntryDetailPanel, [1] 33
+ *     ShowShopSlotConfirmation, [2] 80 ShowSelectedRecordDialog, [3] 31
+ *     StartMenuCursorTransition, all shown.
+ * Buttons [1]-[3] are then enabled when work buffer 0 holds a valid
+ * creation and closed otherwise. */
+extern "C" void SetMenuSecondaryActionButtons(ShopScene *scene, int active, int set, MemberCallbackRecord callback) {
   if (active) {
-    switch (mode) {
+    switch (set) {
     case 4:
-      InitMenuButtonFromLayout(scene, scene + 68652, target_021f064c);
-      InitMenuButtonFromLayout(scene, scene + 69020, target_021f068c);
-      SetControlVisibility(scene + 68652,
-                      target_021a2c60 == 0 && target_021a2be0 == 0);
-      SetControlVisibility(scene + 69020, IsCurrentEntryFlagSet(scene));
-      {
-        MemberCallbackRecord cb = target_021ef7c0[40];
-        cb.encodedThisAdjustment -= 112;
-        *(MemberCallbackRecord *)(scene + 68760) = cb;
-      }
-      {
-        MemberCallbackRecord cb = target_021ef7c0[14];
-        cb.encodedThisAdjustment -= 112;
-        *(MemberCallbackRecord *)(scene + 69128) = cb;
-      }
-      {
-        MemberCallbackRecord cb = target_021ef7c0[38];
-        cb.encodedThisAdjustment -= 112;
-        *(MemberCallbackRecord *)(scene + 68392) = cb;
-      }
-      {
-        MemberCallbackRecord cb = target_021ef7c0[4];
-        cb.encodedThisAdjustment -= 112;
-        *(MemberCallbackRecord *)(scene + 69496) = cb;
-      }
-      SetEntryAnimation(scene + 0x10f0c, target_021a2c04, 0);
+      InitMenuButtonFromLayout(scene, &scene->secondaryActionButtons[1], target_021f064c);
+      InitMenuButtonFromLayout(scene, &scene->secondaryActionButtons[2], target_021f068c);
+      SetControlVisibility(&scene->secondaryActionButtons[1], gShopEntryMode == 0 && gShopOption == 0);
+      SetControlVisibility(&scene->secondaryActionButtons[2], IsCurrentEntryFlagSet(scene));
+      SET_PRESS(scene->secondaryActionButtons[1], 40)
+      SET_PRESS(scene->secondaryActionButtons[2], 14)
+      SET_PRESS(scene->secondaryActionButtons[0], 38)
+      SET_PRESS(scene->secondaryActionButtons[3], 4)
+      SetEntryAnimation(&scene->secondaryActionButtons[3], gShopKind, 0);
       break;
     case 5:
-      SetControlVisibility(scene + 69020, 0);
-      SetControlVisibility(scene + 68652, 0);
-      {
-        MemberCallbackRecord cb = target_021ef7c0[89];
-        cb.encodedThisAdjustment -= 112;
-        *(MemberCallbackRecord *)(scene + 68760) = cb;
-      }
-      {
-        MemberCallbackRecord cb = target_021ef7c0[12];
-        cb.encodedThisAdjustment -= 112;
-        *(MemberCallbackRecord *)(scene + 68392) = cb;
-      }
-      {
-        MemberCallbackRecord cb = target_021ef7c0[34];
-        cb.encodedThisAdjustment -= 112;
-        *(MemberCallbackRecord *)(scene + 69496) = cb;
-      }
-      SetEntryAnimation(scene + 0x10f0c, 0, 0);
+      SetControlVisibility(&scene->secondaryActionButtons[2], 0);
+      SetControlVisibility(&scene->secondaryActionButtons[1], 0);
+      SET_PRESS(scene->secondaryActionButtons[1], 89)
+      SET_PRESS(scene->secondaryActionButtons[0], 12)
+      SET_PRESS(scene->secondaryActionButtons[3], 34)
+      SetEntryAnimation(&scene->secondaryActionButtons[3], 0, 0);
       break;
     case 7:
-      InitMenuButtonFromLayout(scene, scene + 68652, target_021f0070);
-      InitMenuButtonFromLayout(scene, scene + 69020, target_021f00b0);
-      SetControlVisibility(scene + 68652, 1);
-      SetControlVisibility(scene + 69020, 1);
-      {
-        MemberCallbackRecord cb = target_021ef7c0[33];
-        cb.encodedThisAdjustment -= 112;
-        *(MemberCallbackRecord *)(scene + 68760) = cb;
-      }
-      {
-        MemberCallbackRecord cb = target_021ef7c0[80];
-        cb.encodedThisAdjustment -= 112;
-        *(MemberCallbackRecord *)(scene + 69128) = cb;
-      }
-      {
-        MemberCallbackRecord cb = target_021ef7c0[32];
-        cb.encodedThisAdjustment -= 112;
-        *(MemberCallbackRecord *)(scene + 68392) = cb;
-      }
-      {
-        MemberCallbackRecord cb = target_021ef7c0[31];
-        cb.encodedThisAdjustment -= 112;
-        *(MemberCallbackRecord *)(scene + 69496) = cb;
-      }
-      SetEntryAnimation(scene + 0x10f0c, 0, 0);
+      InitMenuButtonFromLayout(scene, &scene->secondaryActionButtons[1], target_021f0070);
+      InitMenuButtonFromLayout(scene, &scene->secondaryActionButtons[2], target_021f00b0);
+      SetControlVisibility(&scene->secondaryActionButtons[1], 1);
+      SetControlVisibility(&scene->secondaryActionButtons[2], 1);
+      SET_PRESS(scene->secondaryActionButtons[1], 33)
+      SET_PRESS(scene->secondaryActionButtons[2], 80)
+      SET_PRESS(scene->secondaryActionButtons[0], 32)
+      SET_PRESS(scene->secondaryActionButtons[3], 31)
+      SetEntryAnimation(&scene->secondaryActionButtons[3], 0, 0);
       break;
     }
   }
-  ResetWidgetCallbacks(scene, scene + 0x109e4, active, callback);
-  u8 *p = target_021a5d24;
-  if ((int)p && IsValidArchiveHeader(p)) {
-    EnableButtonAndRefresh(scene + 68652);
-    EnableButtonAndRefresh(scene + 69020);
-    EnableButtonAndRefresh(scene + 69388);
+  SetWidgetListEnabled(scene, &scene->secondaryActionList, active, callback);
+  u8 *creation = gSaveWorkBuffer;
+  if ((int)creation && IsValidArchiveHeader(creation)) {
+    EnableButtonAndRefresh(&scene->secondaryActionButtons[1]);
+    EnableButtonAndRefresh(&scene->secondaryActionButtons[2]);
+    EnableButtonAndRefresh(&scene->secondaryActionButtons[3]);
   } else {
-    CloseControlIfOpen(scene + 68652);
-    CloseControlIfOpen(scene + 69020);
-    CloseControlIfOpen(scene + 69388);
+    CloseControlIfOpen(&scene->secondaryActionButtons[1]);
+    CloseControlIfOpen(&scene->secondaryActionButtons[2]);
+    CloseControlIfOpen(&scene->secondaryActionButtons[3]);
   }
 }

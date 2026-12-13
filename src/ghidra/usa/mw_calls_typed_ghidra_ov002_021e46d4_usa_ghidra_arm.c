@@ -1,32 +1,31 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ApplySelectedMenuBadge ov002_021e46d4_usa_ghidra
-#define GetMenuBadgeIndex target_021ec6dc
+#define ApplyStageTheme ov002_021e46d4_usa_ghidra
+#define GetThemeStageIndex target_021ec6dc
 #define SetEntryAnimation target_02011960
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
+#include "wwdiy/shop.h"
 
-typedef unsigned int uint;
-typedef unsigned char byte;
-typedef int bool;
-typedef unsigned char undefined;
-extern s32 GetMenuBadgeIndex();
-extern u8 target_021a2cc4[];
-extern u8 target_021a5a97[];
+extern s32 GetThemeStageIndex();
+extern s32 gShopSlot;
+extern u8 gSaveStageThemes[];
 extern void SetEntryAnimation();
 
-void ApplySelectedMenuBadge(undefined *arg0)
-
+/* First button of the "Change Design" window (step 91): takes the theme
+ * the marker dialogSprites[5] was left on (its id), shows it on
+ * plateSprites[2] and stores it as the Shuffle stage's theme in the save
+ * (gSaveStageThemes[gShopSlot - 9]). */
+void ApplyStageTheme(ShopScene *scene)
 {
-  byte bVar1;
-  int iVar2;
-  
-  iVar2 = GetMenuBadgeIndex((int)arg0,(*(s32 *)target_021a2cc4));
-  bVar1 = arg0[0xfe08];
-  SetEntryAnimation(arg0 + 0x176b8,0,(uint)bVar1);
-  *(byte *)(iVar2 + ((u32)target_021a5a97)) = bVar1;
+  u8 theme;
+  int index;
+
+  index = GetThemeStageIndex(scene, gShopSlot);
+  theme = scene->dialogSprites[5].id;
+  SetEntryAnimation(&scene->plateSprites[2], 0, (unsigned int)theme);
+  gSaveStageThemes[index] = theme;
   return;
 }
-

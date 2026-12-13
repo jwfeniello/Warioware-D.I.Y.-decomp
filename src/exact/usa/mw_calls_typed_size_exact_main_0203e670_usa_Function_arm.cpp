@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateSliderControlDrag main_0203e670_usa_Function
+#define ShowPreviousShelfPage main_0203e670_usa_Function
 #define gKeyInput target_020c975c
-#define StartAnimationSimple target_0200d730
 #define DynamicCast target_020b6384
+#define StartAnimationSimple target_0200d730
 #define SetEntryAnimation target_02011960
 #define UpdateAnimationTimer target_0200d814
 #define GetAbsoluteX target_0200eed4
@@ -11,73 +11,67 @@
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define MoveSpriteToObjectPos target_0200f144
 /* NAMES END */
+#include "wwdiy/menu_ui.h"
 typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
 typedef unsigned int u32;
 
-#define F(p, t, o) (*(t *)((u8 *)(p) + (o)))
-
 extern "C" {
+/* gKeyInput: word 0 probably the held buttons; valid while byte 0x78 is set. */
 extern u8 gKeyInput[];
-extern u8 target_020c0544[];
+extern u8 target_020c0544[];              /* RTTI of the control classes (DynamicCast to CSprite) */
 extern u8 target_020c0588[];
-u8 *DynamicCast(u8 *obj, void *src, void *dst, s32 off);
-void SetEntryAnimation(u8 *p, s32 a, s32 b);
-void UpdateAnimationTimer(u8 *p);
-void StartAnimationSimple(u8 *p, s32 time, s32 v);
-s32 GetAbsoluteX(u8 *p);
-void ClampInt_0203e654(s32 *v, s32 lo, s32 hi);
-void PlaySoundEffect(u8 *p, s32 v);
-void MoveWidgetToAbsolutePositionAlt(u8 *p, s32 a, s32 b, s32 c, s32 d);
-void MoveSpriteToObjectPos(u8 *p, u8 *q, s32 a, s32 b);
+MenuSprite *DynamicCast(MenuSprite *object, void *from, void *to, s32 offset);
+void SetEntryAnimation(MenuSprite *sprite, s32 a, s32 b);
+void UpdateAnimationTimer(u8 *motion);
+/* Adds a keyframe at `time` showing animation `animation`. */
+void StartAnimationSimple(u8 *motion, s32 time, s32 animation);
+s32 GetAbsoluteX(void *control);
+void ClampInt_0203e654(s32 *value, s32 low, s32 high);
+void PlaySoundEffect(u8 *sound, s32 id);
+void MoveWidgetToAbsolutePositionAlt(void *control, s32 x, s32 y, s32 frames, s32 curve);
+void MoveSpriteToObjectPos(void *sprite, void *target, s32 frames, s32 curve);
 }
 
-class Obj;
-typedef void (Obj::*Handler)(u8 *self);
+struct ShelfReceiver;
+typedef void (ShelfReceiver::*ShelfCallback)(Shelf *shelf);
+#define HELD_BUTTONS() (gKeyInput[0x78] != 0 ? *(u32 *)gKeyInput : 0)
 
-struct Self {
-    u8 pad0[0x58];
-    Obj *obj;            // 0x58
-    u8 pad1a[0x8804 - 0x5c];
-    u8 scroll[0x998c - 0x8804]; // 0x8804
-    s32 page;            // 0x998c
-    u8 pad2[0x9998 - 0x9990];
-    s32 count;           // 0x9998
-    u8 pad3[0x99ac - 0x999c];
-    s32 val;             // 0x99ac
-    u8 pad4[0x99c8 - 0x99b0];
-    Handler handler;     // 0x99c8
-};
-
-extern "C" void UpdateSliderControlDrag(Self *self, u8 *obj)
+/* Shelf previous-page handler (the previous arrow's callback9C,
+ * SHELF_HANDLER_PREVIOUS_PAGE; also Left or Y, and a dragged item hovering
+ * on the arrow). Unless on the first page or Right or A is held: animates
+ * the arrow, turns to the page left of the strip's current scroll, plays
+ * the arrow's press sound if the page changed, scrolls the strip, moves
+ * the tab marker and runs the scene's onPageChange. */
+extern "C" void ShowPreviousShelfPage(Shelf *shelf, MenuSprite *arrow)
 {
-    if (self->page <= 0) {
+    if (shelf->page <= 0) {
         return;
     }
-    u32 flags = gKeyInput[0x78] != 0 ? F(gKeyInput, u32, 0) : 0;
-    if (flags & 0x11) {
+    u32 held = HELD_BUTTONS();
+    if (held & SHELF_KEYS_NEXT) {
         return;
     }
-    u8 *p = obj;
-    if (p != 0) {
-        p = DynamicCast(p, target_020c0544, target_020c0588, -1);
+    MenuSprite *sprite = arrow;
+    if (sprite != 0) {
+        sprite = DynamicCast(sprite, target_020c0544, target_020c0588, -1);
     }
-    u8 *link = F(p, u8 *, 4);
-    SetEntryAnimation(p, 0, 1);
-    UpdateAnimationTimer(p + 0x24);
-    StartAnimationSimple(p + 0x24, 0, 0x90);
-    StartAnimationSimple(p + 0x24, 8, 0x8f);
-    s32 page = (-GetAbsoluteX(self->scroll) + 0xd7) / 0xd8 - 1;
-    ClampInt_0203e654(&page, 0, self->count - 1);
-    if (page != self->page && F(link, s16, 0x14) != -1) {
-        PlaySoundEffect((u8 *)self + 0xc0, F(link, s16, 0x14));
+    const MenuLayout *layout = sprite->layout;
+    SetEntryAnimation(sprite, 0, 1);
+    UpdateAnimationTimer(sprite->motion);
+    StartAnimationSimple(sprite->motion, 0, SHELF_ANIM_PREVIOUS + 1);
+    StartAnimationSimple(sprite->motion, 8, SHELF_ANIM_PREVIOUS);
+    s32 page = (-GetAbsoluteX(&shelf->strip) + SHELF_PAGE_WIDTH - 1) / SHELF_PAGE_WIDTH - 1;
+    ClampInt_0203e654(&page, 0, shelf->pageCount - 1);
+    if (page != shelf->page && layout->pressSound != MENU_NO_SOUND) {
+        PlaySoundEffect(shelf->list.sound, layout->pressSound);
     }
-    self->page = page;
-    MoveWidgetToAbsolutePositionAlt(self->scroll, (s16)(-self->page * 0xd8), -2, 8, 4);
-    MoveSpriteToObjectPos((u8 *)self + 0x90e4, (u8 *)self + 0x89b4 + self->page * 0x170, 8, 4);
-    self->val = 0;
-    if (self->handler != 0 && self->obj != 0) {
-        (self->obj->*self->handler)((u8 *)self);
+    shelf->page = page;
+    MoveWidgetToAbsolutePositionAlt(&shelf->strip, (s16)(-shelf->page * SHELF_PAGE_WIDTH), -2, 8, 4);
+    MoveSpriteToObjectPos(&shelf->buttons[SHELF_BUTTON_MARKER], &shelf->buttons[shelf->page], 8, 4);
+    shelf->hoverTimer = 0;
+    if (*(ShelfCallback *)&shelf->onPageChange != 0 && shelf->list.receiver != 0) {
+        (((ShelfReceiver *)shelf->list.receiver)->**(ShelfCallback *)&shelf->onPageChange)(shelf);
     }
 }

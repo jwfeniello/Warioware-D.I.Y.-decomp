@@ -3,6 +3,7 @@
 #define ScriptCmdCastObject main_02049064_usa_m2c_stackargs_sweep_sp2p4_byte_s
 #define ScriptResetVariableSlot main_02049868_usa_m2c_stackargs_sweep_sp2p4_natural_s
 #define gMusicEditTrack target_021a2c48
+#define gTutorialScript target_021cc990
 #define DynamicCast target_020b6384
 #define ResolveScriptVariableOperandU8 target_0204c6d4
 #define GetScriptVariableSlot target_02048db8
@@ -18,7 +19,7 @@ typedef s32 M2C_UNK;
 extern s32 target_020c0544;
 extern s32 target_020c27c8;
 extern s32 gMusicEditTrack;
-extern s32 target_021cc990;
+extern s32 gTutorialScript;
 extern u32 target_021cc99c;
 s32 DynamicCast(s32 *, M2C_UNK *, M2C_UNK *, s32);
 u8 ResolveScriptVariableOperandU8(void **, u8 *, u32 *);
@@ -57,7 +58,7 @@ s32 ScriptResetVariableSlot(void *arg0) {
     sp0 = 0;
     ResolveScriptVariableOperandU8((void **) arg0, &sp0, &target_021cc99c);
     if ((u32) sp0 < 8U) {
-        temp_r0 = GetScriptVariableSlot(&target_021cc990, (u32) sp0);
+        temp_r0 = GetScriptVariableSlot(&gTutorialScript, (u32) sp0);
         if (temp_r0 != NULL) {
             M2C_FIELD(temp_r0, s32 *, 0) = 0;
             M2C_FIELD(temp_r0, s32 *, 4) = (s32) gMusicEditTrack;

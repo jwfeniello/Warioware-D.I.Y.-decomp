@@ -4,6 +4,7 @@
 #define ScriptCallSubroutine main_020499a0_usa_context
 #define ClearScriptObjectSlotFromArg main_02048680_usa_context
 #define ScriptCmdWaitTouchInput main_02048dcc_usa_context
+#define gTutorialScript target_021cc990
 #define ResolveScriptVariableOperandS32 target_0204ce94
 #define PushScriptCallFrame target_02034fbc
 #define ClearScriptObjectSlot target_0204ca2c
@@ -31,7 +32,7 @@ typedef s32 M2C_UNK;
  ResolveScriptVariableOperandS32();
 extern M2C_UNK gTouchInput;
 extern s32 GetTouchPosition();
-extern s32 target_021cc990;
+extern s32 gTutorialScript;
 extern u32 target_021cc99c;
 
 s32 RunScriptCallFrame(void *arg0) {
@@ -40,12 +41,12 @@ s32 RunScriptCallFrame(void *arg0) {
     sp0 = 0;
     ResolveScriptVariableOperandS32((void **) arg0, &sp0, &target_021cc99c);
     if (sp0 < 0x56) {
-        if ((s32) M2C_FIELD(&target_021cc990, s32 *, 0xCC) > 0) {
-            PopScriptCallStack(&target_021cc990);
-            PushScriptCallFrame(&target_021cc990, sp0);
+        if ((s32) M2C_FIELD(&gTutorialScript, s32 *, 0xCC) > 0) {
+            PopScriptCallStack(&gTutorialScript);
+            PushScriptCallFrame(&gTutorialScript, sp0);
         } else {
-            StopTutorialScript(&target_021cc990);
-            StartTutorialFile(&target_021cc990, sp0);
+            StopTutorialScript(&gTutorialScript);
+            StartTutorialFile(&gTutorialScript, sp0);
         }
         M2C_FIELD(arg0, u8 *, 0xE4) = (u8) (M2C_FIELD(arg0, u8 *, 0xE4) | 0x10);
         return 1;
@@ -61,7 +62,7 @@ s32 ScriptCallSubroutine(void *arg0) {
     if (sp0 >= 0x56) {
         return 0;
     }
-    PushScriptCallFrame(&target_021cc990, sp0);
+    PushScriptCallFrame(&gTutorialScript, sp0);
     M2C_FIELD(arg0, u8 *, 0xE4) = (u8) (M2C_FIELD(arg0, u8 *, 0xE4) | 0x10);
     return 1;
 }

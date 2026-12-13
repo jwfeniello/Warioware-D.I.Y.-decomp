@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define HandleProfileSliderDrag ov027_021dfb58_usa_variable_lifetimes
+#define DragRecordDjVolumeKnob ov027_021dfb58_usa_variable_lifetimes
 #define gTouchInput target_020c97d8
 #define _s32_div_f target_020b3f68
 #define GetTouchPosition target_020059b4
@@ -9,65 +9,52 @@
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
-typedef unsigned char u8;
+#include "wwdiy/record_dj.h"
 
-struct Data_GetTouchPosition_arg0 {
-    u8 padding_0[2068];
-    u32 field_814;
-};
-struct Data_func_ov027_021dfb58_arg0 {
-    u8 padding_0[53636];
-    u32 field_d184;
-    u8 padding_d188[4];
-    u32 field_d18c;
-    u8 padding_d190[48];
-    u32 field_d1c0;
-};
-struct Data_func_ov027_021dfb58_arg1 {
-    u8 padding_0[20];
-    u16 field_14;
-};
-
-extern struct Data_GetTouchPosition_arg0 gTouchInput;
+extern u8 gTouchInput[];
 s32 _s32_div_f(s32, s32);
-u16 * GetTouchPosition(struct Data_GetTouchPosition_arg0 *);
+u16 * GetTouchPosition(u8 *);
 void PlaySoundEffect(void *, s32);
 
-void HandleProfileSliderDrag(struct Data_func_ov027_021dfb58_arg0 *arg0, struct Data_func_ov027_021dfb58_arg1 *arg1) {
-    s32 var_r1;
-    s32 temp_r2;
-    s32 var_r4;
-    u32 temp_r3;
-    u32 temp_r5;
+/* Step callback of the volume knob while it is held (RECORD_DJ_CB_DRAG_VOLUME):
+ * the knob follows the stylus left and right between x 178 and 238, which
+ * sets the volume from 0 to 0x1000. A tick sounds when the volume crosses
+ * a mark. */
+void DragRecordDjVolumeKnob(RecordDj *dj, RecordDjSprite *knob) {
+    s32 mark;
+    s32 markVolume;
+    s32 x;
+    u32 volume;
+    u32 previous;
 
-    var_r4 = arg0->field_d18c + (*GetTouchPosition(&gTouchInput) - arg0->field_d184);
-    if (var_r4 > 0xEE) {
-        var_r4 = 0xEE;
+    x = dj->volumeKnobX + (*GetTouchPosition(gTouchInput) - dj->touchX);
+    if (x > RECORD_DJ_VOLUME_RIGHT) {
+        x = RECORD_DJ_VOLUME_RIGHT;
     }
-    if (var_r4 < 0xB2) {
-        var_r4 = 0xB2;
+    if (x < RECORD_DJ_VOLUME_LEFT) {
+        x = RECORD_DJ_VOLUME_LEFT;
     }
-    arg1->field_14 = (u16) var_r4;
-    temp_r5 = arg0->field_d1c0;
-    arg0->field_d1c0 = (u32) _s32_div_f((var_r4 - 0xB2) << 0xC, 0x3C);
-    if (var_r4 >= 0xEE) {
-        arg0->field_d1c0 = 0x1000;
+    knob->x = (u16) x;
+    previous = dj->volume;
+    dj->volume = (u32) _s32_div_f((x - RECORD_DJ_VOLUME_LEFT) << 0xC, RECORD_DJ_VOLUME_WIDTH);
+    if (x >= RECORD_DJ_VOLUME_RIGHT) {
+        dj->volume = 0x1000;
     }
-    if (var_r4 <= 0xB2) {
-        arg0->field_d1c0 = 0;
+    if (x <= RECORD_DJ_VOLUME_LEFT) {
+        dj->volume = 0;
     }
-    temp_r3 = arg0->field_d1c0;
-    if (temp_r5 == temp_r3) {
+    volume = dj->volume;
+    if (previous == volume) {
         return;
     }
-    var_r1 = 0;
-    while (var_r1 < 0x18) {
-        temp_r2 = var_r1 * 0xAA;
-        if ((((s32) temp_r5 < temp_r2) && ((s32) temp_r3 >= temp_r2)) || (((s32) temp_r5 >= temp_r2) && ((s32) temp_r3 < temp_r2))) {
-            PlaySoundEffect(&arg0->padding_0[0x154] + 0xD000, 0x3A);
+    mark = 0;
+    while (mark < RECORD_DJ_KNOB_TICKS) {
+        markVolume = mark * RECORD_DJ_KNOB_TICK;
+        if ((((s32) previous < markVolume) && ((s32) volume >= markVolume)) || (((s32) previous >= markVolume) && ((s32) volume < markVolume))) {
+            PlaySoundEffect(dj->sound, RECORD_DJ_SOUND_KNOB_TICK);
             return;
         }
-        var_r1 += 1;
+        mark += 1;
     }
     return;
 }

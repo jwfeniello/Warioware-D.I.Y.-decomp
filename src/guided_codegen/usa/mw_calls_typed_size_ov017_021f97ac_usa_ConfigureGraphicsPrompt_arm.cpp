@@ -9,9 +9,9 @@
 #define GetMessageString target_0200c3cc
 #define ShowSelectionPromptMessage target_02038ab8
 #define ActivateButtonAndPlaySound target_02037bd4
-#define ConfigurePromptWindow_02038514 target_02038514
+#define ShowPromptSingleA target_02038514
 #define SizePromptToText target_020388fc
-#define ConfigurePromptActions_02038290 target_02038290
+#define ShowPromptChoice2 target_02038290
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
@@ -28,9 +28,9 @@ int ObjectRulesUseArt(u8 *, int, int);
 int GetMessageString(u8 *, int);
 void ShowSelectionPromptMessage(GraphicsObjectMenu *, int, GraphicsImageC *, int),
     ActivateButtonAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int),
-    ConfigurePromptWindow_02038514(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord),
+    ShowPromptSingleA(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord),
     SizePromptToText(GraphicsObjectMenu *, GraphicsImageC *, int, int, int, int, int, int),
-    ConfigurePromptActions_02038290(GraphicsObjectMenu *, u8 *, MemberCallbackRecord,
+    ShowPromptChoice2(GraphicsObjectMenu *, u8 *, MemberCallbackRecord,
                                     MemberCallbackRecord, MemberCallbackRecord,
                                     MemberCallbackRecord, MemberCallbackRecord);
 }
@@ -59,7 +59,7 @@ extern "C" void PressDeleteAnimationButton(GraphicsObjectMenu *menu,
     PlaySoundEffect(&menu->soundEffects, SOUND_REFUSE);
     int promptText = GetMessageString(gMessageBank, PROMPT_IN_USE);
     SizePromptToText(menu, &menu->tilemaps[2], promptText, 512, 1, 11, 12, 20);
-    ConfigurePromptWindow_02038514(menu, gNoCallback, gNoCallback);
+    ShowPromptSingleA(menu, gNoCallback, gNoCallback);
   } else {
     ActivateButtonAndPlaySound(menu, button, 0, 1, 0);
     ShowSelectionPromptMessage(menu, PROMPT_CONFIRM_DELETE, &menu->tilemaps[2], 512);
@@ -70,7 +70,7 @@ extern "C" void PressDeleteAnimationButton(GraphicsObjectMenu *menu,
     callback1.encodedThisAdjustment -= 112;
     callback0 = target_02205524[CALLBACK_PLAY_SOUND];
     callback0.encodedThisAdjustment -= 112;
-    ConfigurePromptActions_02038290(menu, 0, callback0, gNoCallback, callback1, callback2,
+    ShowPromptChoice2(menu, 0, callback0, gNoCallback, callback1, callback2,
                     gNoCallback);
   }
 }

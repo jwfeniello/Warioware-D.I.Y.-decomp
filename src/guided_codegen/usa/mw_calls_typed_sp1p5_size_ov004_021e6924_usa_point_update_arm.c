@@ -1,33 +1,38 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define StartFadeAndSetCursor_330 ov004_021e6924_usa_point_update
+#define CloseSavingWindowAndStartJob ov004_021e6924_usa_point_update
 #define ShowControlWithParams target_02012198
-#define HideTransferPromptControls target_020387d4
+#define CancelPromptWindow target_020387d4
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/company.h"
 typedef int s32;
-typedef unsigned char u8;
 typedef signed char s8;
-typedef s32 M2C_UNK;
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
+/* The accesses are volatile and the callback is copied as a two-word
+ * struct: the plain forms compile differently. */
+#define VOLATILE(field) (*(volatile __typeof__(field) *)&(field))
 
-extern M2C_UNK target_0219f010;
-extern M2C_UNK target_021eb480;
-extern s32 ShowControlWithParams();
-extern s32 HideTransferPromptControls();
+/* Byte 0xD3 of data_0219f010 (layout unknown): set while the saving
+ * window is open (OpenSceneActionPrompt_021e6848), as in ov013. */
+#define SYSTEM_BUSY 0xD3
 
-void StartFadeAndSetCursor_330(void *arg0) {
-    s8 outgoing_0;
+extern s8 target_0219f010[];
+extern s32 gCompanyCallbacks[];
+void ShowControlWithParams(SceneFade *fade, s32 mode, s32 frames, s32 v, s8 w);
+void CancelPromptWindow(CompanyScene *scene);
 
-    HideTransferPromptControls();
-    VOL_FIELD(&target_0219f010, s8 *, 0xD3) = 0;
-    outgoing_0 = 1;
-    ShowControlWithParams((s32) (arg0 + 0x239E0), 2, 0x10, 1, outgoing_0);
+/* The end of the saving window that OpenSceneActionPrompt_021e6848 opens
+ * before a job starts (COMPANY_CALLBACK_SAVED_START_JOB): closes the
+ * prompt, clears the busy byte and fades out to the job editor
+ * (COMPANY_CALLBACK_START_SAVED_JOB: ExitSceneToMode15). */
+void CloseSavingWindowAndStartJob(CompanyScene *scene) {
+    CancelPromptWindow(scene);
+    VOLATILE(target_0219f010[SYSTEM_BUSY]) = 0;
+    ShowControlWithParams(&scene->fade, SCENE_FADE_OUT, COMPANY_FADE_FRAMES, 1, 1);
     {
         struct Point { s32 x, y; } point;
-        point.x = VOL_FIELD(&target_021eb480, s32 *, 0x330);
-        point.y = VOL_FIELD(&target_021eb480, s32 *, 0x334) - 0x70;
-        *(struct Point *)&(VOL_FIELD(arg0, s32 *, 0x23A94)) = point;
+        point.x = VOLATILE(gCompanyCallbacks[COMPANY_CALLBACK_START_SAVED_JOB * 2]);
+        point.y = VOLATILE(gCompanyCallbacks[COMPANY_CALLBACK_START_SAVED_JOB * 2 + 1]) - SCENE_CALLBACK_ADJUST;
+        *(struct Point *)&VOLATILE(scene->fade.done) = point;
     }
 }

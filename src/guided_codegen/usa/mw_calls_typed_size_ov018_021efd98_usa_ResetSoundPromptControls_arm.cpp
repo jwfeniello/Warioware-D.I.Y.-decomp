@@ -7,7 +7,7 @@
 #define SizePromptToText target_020388fc
 #define SetAnimationActive target_0200ee2c
 #define gScreens target_020c94f4
-#define ConfigurePromptActions_02038290 target_02038290
+#define ShowPromptChoice2 target_02038290
 #define SetControlOffsetYAndRefresh target_0200f67c
 #define EnableButtonAndRefresh target_0200e47c
 /* NAMES END */
@@ -21,7 +21,7 @@ extern u8 target_021a2b75; /* probably the track copy mode */
 extern u8 gScreens[]; /* display settings */
 int GetMessageString(u8 *, int);
 void SizePromptToText(ArrangementScene *, MusicImage *, int, int, int, int, int, int),
-    ConfigurePromptActions_02038290(ArrangementScene *, int, MemberCallbackRecord, MemberCallbackRecord,
+    ShowPromptChoice2(ArrangementScene *, int, MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord),
     SetControlVisibility(void *, int), SetAnimationActive(void *, int),
@@ -51,7 +51,7 @@ extern "C" void ResetSoundPromptControls(ArrangementScene *scene) {
   p60.encodedThisAdjustment -= 112;
   p61 = target_0220a244[61];
   p61.encodedThisAdjustment -= 112;
-  ConfigurePromptActions_02038290(scene, 0, p61, p60, gNoCallback, gNoCallback,
+  ShowPromptChoice2(scene, 0, p61, p60, gNoCallback, gNoCallback,
                   gNoCallback);
   SetControlVisibility(&scene->widgetList, 0);
   *(int *)(gScreens + 16) = 22;

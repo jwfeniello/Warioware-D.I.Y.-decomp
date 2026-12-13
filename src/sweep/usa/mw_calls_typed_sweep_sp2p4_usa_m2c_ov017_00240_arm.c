@@ -5,7 +5,7 @@
 #define ConstructWidgetList_02011758 target_02011758
 #define DestructWidget_02012898 target_02012898
 #define ConstructMenuControlBaseB target_0200feb4
-#define ConstructSceneControlBase target_02008c18
+#define ConstructTilemap target_02008c18
 #define ConstructImageBuffer target_01ff81c4
 #define InitSoundHandle target_02005b54
 #define DestructWidgetList_02012908 target_02012908
@@ -14,9 +14,9 @@
 #define ConstructResourceHandle target_0200138c
 #define ConstructListControl target_02011f90
 #define InitWidgetArray target_0201683c
-#define ConstructSceneMenuControls target_0203a888
-#define ConstructSceneTextWidget target_02045d24
-#define InitPromptSprite target_02046ad8
+#define ConstructKeyboard target_0203a888
+#define ConstructMask target_02045d24
+#define ConstructEventProc target_02046ad8
 #define gGraphicsSelectorObject target_021a2ba4
 /* NAMES END */
 typedef unsigned int u32;
@@ -33,7 +33,7 @@ int ConstructImageBuffer();
 int DestructImageBuffer();
 int ConstructResourceHandle();
 int InitSoundHandle();
-int ConstructSceneControlBase();
+int ConstructTilemap();
 int ConstructMenuControlBaseB();
 int ConstructWidgetList_02011758();
 int ConstructListControl();
@@ -41,9 +41,9 @@ int DestructWidget_02012898();
 int DestructWidgetList_02012908();
 int InitWidgetArray();
 int ConstructSceneBase();
-int ConstructSceneMenuControls();
-int ConstructSceneTextWidget();
-int InitPromptSprite();
+int ConstructKeyboard();
+int ConstructMask();
+int ConstructEventProc();
 int ConstructArrayElements();
 extern u8 target_02205888[]; /* passed to ConstructSceneBase */
 extern u8 target_022059f8[]; /* vtable at 0 */
@@ -65,12 +65,12 @@ GraphicsObjectMenu *ConstructGraphicsEditorScene_021f669c(GraphicsObjectMenu *me
     ConstructArrayElements(menu->animationPreviews, 4, 0x28, ConstructImageBuffer, DestructImageBuffer);
     ConstructImageBuffer(&menu->images25A0[0]);
     ConstructImageBuffer(&menu->images25A0[1]);
-    ConstructSceneControlBase(&menu->tilemaps[0]);
-    ConstructSceneControlBase(&menu->tilemaps[1]);
-    ConstructSceneControlBase(&menu->tilemaps[2]);
-    ConstructSceneControlBase(&menu->tilemaps[3]);
-    ConstructSceneControlBase(&menu->tilemaps[4]);
-    ConstructSceneControlBase(&menu->tilemaps[5]);
+    ConstructTilemap(&menu->tilemaps[0]);
+    ConstructTilemap(&menu->tilemaps[1]);
+    ConstructTilemap(&menu->tilemaps[2]);
+    ConstructTilemap(&menu->tilemaps[3]);
+    ConstructTilemap(&menu->tilemaps[4]);
+    ConstructTilemap(&menu->tilemaps[5]);
     InitSoundHandle(&menu->soundEffects);
     InitSoundHandle(&menu->dragSound);
     ConstructMenuControlBaseB(&menu->menuList);
@@ -111,10 +111,10 @@ GraphicsObjectMenu *ConstructGraphicsEditorScene_021f669c(GraphicsObjectMenu *me
     ConstructMenuControlBaseB(&menu->sizeIconList);
     ConstructArrayElements(&menu->sizeIcon, 1, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
     ConstructWidgetList_02011758(&menu->widgetF278);
-    ConstructSceneTextWidget(menu->textWidget);
+    ConstructMask(menu->textWidget);
     ConstructListControl(menu->fadeControl);
-    InitPromptSprite(menu->promptSprite);
-    ConstructSceneMenuControls(&menu->nameEditor);
+    ConstructEventProc(menu->promptSprite);
+    ConstructKeyboard(&menu->nameEditor);
     InitWidgetArray(&menu->backgroundLayer);
     menu->heap24C8 = 0;
     menu->heap24CC = 0;

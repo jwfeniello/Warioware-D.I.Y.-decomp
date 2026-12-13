@@ -1,20 +1,21 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressAddFrameButton ov017_021ea97c_usa_CheckGraphicsSelectionCapacity
 #define gMessageBank target_021a2760
+#define gSaveWriteRecord target_021cb850
 #define gGraphicsEditObject target_021a2bcc
 #define GetMessageString target_0200c3cc
 #define PlaySoundEffect target_02005ba4
-#define SetSelectionPromptLayout target_02038880
+#define SetPromptLayout target_02038880
 #define ClosePromptAndRestoreState target_021eca38
 #define gNoCallback target_020bfc00
 #define gGraphicsEditAnimation target_021a2c8c
 #define GetObjectFrameTileCount target_0203127c
 #define GetFreeObjectTileCount target_0203135c
 #define CommitCanvasRectFill target_021f1d0c
-#define ConfigurePromptWindow_02038514 target_02038514
+#define ShowPromptSingleA target_02038514
 #define GetObjectArtFrameCount target_02031458
 #define SetWidgetTextFromTable target_02037c78
-#define ConfigurePromptActions_02038290 target_02038290
+#define ShowPromptChoice2 target_02038290
 #define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
 #define AnimatePromptTextFromTable target_02037cf8
 #define ActivateButtonAndPlaySound target_02037bd4
@@ -30,16 +31,16 @@
  * hence the casts at their calls. */
 extern "C" {
 extern MemberCallbackRecord gNoCallback; /* the empty callback */
-extern u8 gMessageBank[], *target_021cb850; /* target_021cb850: the microgame being edited */
+extern u8 gMessageBank[], *gSaveWriteRecord; /* gSaveWriteRecord: the microgame being edited */
 extern int gGraphicsEditObject, gGraphicsEditAnimation; /* object and animation being edited */
 unsigned GetObjectFrameTileCount(u8 *, int), GetFreeObjectTileCount(u8 *);
 void CommitCanvasRectFill(GraphicsEditor *),
-    ConfigurePromptWindow_02038514(GraphicsEditor *, MemberCallbackRecord, MemberCallbackRecord);
+    ShowPromptSingleA(GraphicsEditor *, MemberCallbackRecord, MemberCallbackRecord);
 int GetObjectArtFrameCount(u8 *, int, int), GetMessageString(u8 *, int);
 void SetWidgetTextFromTable(GraphicsEditor *, GraphicsWidget *, int), PlaySoundEffect(GraphicsSound *, int),
-    SetSelectionPromptLayout(GraphicsEditor *, int, int, int, int, int, int, int, int, GraphicsImageC *, int,
+    SetPromptLayout(GraphicsEditor *, int, int, int, int, int, int, int, int, GraphicsImageC *, int,
                     int, int, int, int, int, int),
-    ConfigurePromptActions_02038290(GraphicsEditor *, int, MemberCallbackRecord, MemberCallbackRecord,
+    ShowPromptChoice2(GraphicsEditor *, int, MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord),
     ClosePromptAndRestoreState(GraphicsEditor *);
@@ -58,7 +59,7 @@ extern "C" void PressAddFrameButton(GraphicsEditor *editor,
                                                                   GraphicsWidget *control) {
   if (FinishGraphicsToolStep_021f4ea4((u8 *)editor))
     return;
-  u8 **context = &target_021cb850;
+  u8 **context = &gSaveWriteRecord;
   if (GetObjectArtFrameCount(*context, gGraphicsEditObject, gGraphicsEditAnimation) == MAX_FRAMES) {
     AnimatePromptTextFromTable((u8 *)editor, (u8 *)control, 1, 0);
     PlaySoundEffect(&editor->soundEffects, 3);
@@ -70,7 +71,7 @@ extern "C" void PressAddFrameButton(GraphicsEditor *editor,
   int fits = frameTiles <= freeTiles;
   if (!fits) {
     PlaySoundEffect(&editor->soundEffects, 3);
-    SetSelectionPromptLayout(editor, 2, 4, 28, 16, 3, 12, 26, 6, &editor->tilemaps[9],
+    SetPromptLayout(editor, 2, 4, 28, 16, 3, 12, 26, 6, &editor->tilemaps[9],
                     GetMessageString(gMessageBank, 0xE0001), 512, 0, 1, 2, 11,
                     12);
     MemberCallbackRecord refresh, enable;
@@ -78,14 +79,14 @@ extern "C" void PressAddFrameButton(GraphicsEditor *editor,
     enable.encodedThisAdjustment -= 112;
     refresh = target_02202600[64];
     refresh.encodedThisAdjustment -= 112;
-    ConfigurePromptWindow_02038514(editor, refresh, enable);
+    ShowPromptSingleA(editor, refresh, enable);
     ClosePromptAndRestoreState(editor);
     return;
   }
   ActivateButtonAndPlaySound((u8 *)editor, (u8 *)control, 0, 1, 0);
   SetWidgetTextFromTable(editor, control, 0);
   CommitCanvasRectFill(editor);
-  SetSelectionPromptLayout(editor, 2, 4, 28, 16, 3, 12, 26, 6, &editor->tilemaps[9],
+  SetPromptLayout(editor, 2, 4, 28, 16, 3, 12, 26, 6, &editor->tilemaps[9],
                   GetMessageString(gMessageBank, 0xE0000), 512, 0, 1, 2, 11,
                   12);
   MemberCallbackRecord prompt24, prompt23, enable, createFrame;
@@ -97,6 +98,6 @@ extern "C" void PressAddFrameButton(GraphicsEditor *editor,
   prompt23.encodedThisAdjustment -= 112;
   prompt24 = target_02202600[132];
   prompt24.encodedThisAdjustment -= 112;
-  ConfigurePromptActions_02038290(editor, 0, prompt24, prompt23, enable, createFrame, gNoCallback);
+  ShowPromptChoice2(editor, 0, prompt24, prompt23, enable, createFrame, gNoCallback);
   ClosePromptAndRestoreState(editor);
 }

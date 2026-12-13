@@ -1,63 +1,71 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitPromptSprite main_02046ad8_usa_InitPromptSprite
+#define ConstructEventProc main_02046ad8_usa_InitPromptSprite
 #define gNoCallback target_020bfc00
 #define ConstructImageBuffer target_01ff81c4
 #define InitSoundHandle target_02005b54
 #define ConstructMenuControlBase target_0200fe84
 #define ConstructPromptSprite target_02039e10
 /* NAMES END */
+#include "wwdiy/menu_ui.h"
 typedef unsigned char u8;
+/* Bits of EventProc.flags (as EventProcBits) and of a slot's flags. */
 struct TextFlags {
   u8 a : 1, b : 1, c : 1, d : 1, e : 1, reserved : 3;
 };
-extern "C" void ConstructImageBuffer(u8 *), InitSoundHandle(u8 *);
-#include "src/guided_codegen/usa/member_callback.h"
+extern "C" void ConstructImageBuffer(CanvasSurface *), InitSoundHandle(u8 *);
 extern "C" {
+/* CEventProc's vtable. */
 extern u8 target_020c2860[];
-extern MemberCallbackRecord gNoCallback;
-void ConstructMenuControlBase(u8 *), ConstructPromptSprite(u8 *);
+extern SceneCallback gNoCallback;
+void ConstructMenuControlBase(EventProc *), ConstructPromptSprite(MenuPromptSprite *);
 }
 
-extern "C" u8 *InitPromptSprite(u8 *self) {
-  ConstructMenuControlBase(self);
-  *(u8 **)self = target_020c2860;
-  ConstructImageBuffer(self + 0xe8);
-  ConstructPromptSprite(self + 0x150);
-  InitSoundHandle(self + 0x300);
-  self[0xd5] = 1;
-  *(short *)(self + 0xda) = 0;
-  *(int *)(self + 0x110) = 0;
-  *(short *)(self + 0xd8) = 0;
-  *(int *)(self + 0x114) = 0;
-  *(int *)(self + 0x118) = 0;
-  *(int *)(self + 0x11c) = 0;
-  *(int *)(self + 0x120) = 0;
-  *(int *)(self + 0x124) = 0;
-  for (int i = 0; i < 5; ++i) {
-    u8 *entry = self + 8 * i;
-    *(int *)(entry + 0x128) = 0;
-    entry[0x12c] = 0;
-    TextFlags &bits = *(TextFlags *)&(self + 0x12d)[8 * i];
+/* Constructs the event processor (CEventProc): a 128 x 96 list at
+ * (128, 96), waiting (no command runs until a script starts), no objects,
+ * empty slots, no callbacks. */
+extern "C" EventProc *ConstructEventProc(EventProc *proc) {
+  ConstructMenuControlBase(proc);
+  proc->list.vtable = target_020c2860;
+  ConstructImageBuffer(&proc->image);
+  ConstructPromptSprite(&proc->sprite);
+  InitSoundHandle(proc->sound);
+  proc->waiting = 1;
+  proc->delayFrames = 0;
+  proc->unknown110 = 0;
+  proc->unknownD8 = 0;
+  proc->unknown114 = 0;
+  proc->animation = 0;
+  proc->balloon = 0;
+  proc->control120 = 0;
+  proc->mask = 0;
+  for (int i = 0; i < EVENT_PROC_SLOTS; ++i) {
+    /* The slot addressed as the object moved by 8 * i bytes;
+     * &proc->slots[i] compiles differently. */
+    EventProc *entry = (EventProc *)((u8 *)proc + sizeof(EventProcSlot) * i);
+    entry->slots[0].control = 0;
+    entry->slots[0].unknown4 = 0;
+    /* slots[i].flags, indexed from slot 0's flags byte. */
+    TextFlags &bits = *(TextFlags *)&(&proc->slots[0].flags)[8 * i];
     bits.a = 0;
     bits.c = 0;
   }
-  self[0xd6] = 255;
-  TextFlags &flags = *(TextFlags *)(self + 0xe4);
+  proc->unknownD6 = EVENT_PROC_NO_SELECTION;
+  TextFlags &flags = *(TextFlags *)&proc->flags;
   flags.a = 0;
   flags.b = 0;
   flags.c = 0;
   flags.d = 0;
   flags.e = 0;
-  *(MemberCallbackRecord *)(self + 0x2e8) = gNoCallback;
-  *(MemberCallbackRecord *)(self + 0x2e0) = gNoCallback;
-  *(MemberCallbackRecord *)(self + 0x2f0) = gNoCallback;
-  *(MemberCallbackRecord *)(self + 0x2f8) = gNoCallback;
-  *(int *)(self + 0x308) = 0;
-  self[0xdc] = 1;
-  *(int *)(self + 0xe0) = 1;
-  *(short *)(self + 0x14) = 128;
-  *(short *)(self + 0x16) = 96;
-  *(short *)(self + 0x1a) = 128;
-  *(short *)(self + 0x1c) = 96;
-  return self;
+  proc->callback2E8 = gNoCallback;
+  proc->callback2E0 = gNoCallback;
+  proc->callback2F0 = gNoCallback;
+  proc->callback2F8 = gNoCallback;
+  proc->heap308 = 0;
+  proc->unknownDC = 1;
+  proc->unknownE0 = 1;
+  proc->list.x = 128;
+  proc->list.y = 96;
+  proc->list.touchWidth = 128;
+  proc->list.touchHeight = 96;
+  return proc;
 }

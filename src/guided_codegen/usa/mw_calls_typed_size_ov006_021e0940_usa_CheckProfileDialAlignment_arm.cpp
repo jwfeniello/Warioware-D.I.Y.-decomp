@@ -1,63 +1,68 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CheckProfileDialAlignment ov006_021e0940_usa_CheckProfileDialAlignment
+#define CheckEraseTimingHit ov006_021e0940_usa_CheckProfileDialAlignment
 #define RestartControlAnimation target_0200f274
 #define PlaySoundEffect target_02005ba4
+#define ActivateButtonAndPlaySound target_02037bd4
 #define SaveWidgetPositionAndReset target_0200ee98
 #define GetArrayElement16 target_02088374
-#define ShowControlWithParams target_02012198
-#define SetSoundModeBySetting target_020060b8
-#define StopSoundStreamIfActive target_020183dc
-#define CallResetPitchDetector target_02017b9c
-#define ActivateButtonAndPlaySound target_02037bd4
 /* NAMES END */
-#include "src/guided_codegen/usa/prompt_positions.h"
+#include "wwdiy/factory_settings.h"
+typedef unsigned char u8;
 extern "C" {
-extern MemberCallbackRecord target_021e17a0[];
-extern u8 target_020ca010[], target_021a2d5f[], target_021a2d4c[],
-    target_021a4d24[];
-void ShowControlWithParams(u8 *, int, int, int, int), SetSoundModeBySetting(u8 *, int),
-    StopSoundStreamIfActive(u8 *), CallResetPitchDetector(u8 *);
-}
-extern "C" {
-void SaveWidgetPositionAndReset(u8 *), RestartControlAnimation(u8 *, unsigned short),
-    PlaySoundEffect(u8 *, int);
+void ActivateButtonAndPlaySound(FactoryScene *, FactorySprite *, int, int, int);
+void SaveWidgetPositionAndReset(FactorySprite *), RestartControlAnimation(SceneList *, unsigned short),
+    PlaySoundEffect(void *sound, int);
 u8 *GetArrayElement16(u8 *, unsigned short);
 }
 
-extern "C" void CheckProfileDialAlignment(u8 *s) {
-  SaveWidgetPositionAndReset(s + 0x44b0);
-  int diff = *(short *)(s + 0x4354) - *(short *)(s + 0x44c4);
-  int mode;
-  if (diff > -8 && diff < 8)
-    mode = 3;
+/* NitroSystem animation data (NNSG2dAnimSequence, NNSG2dAnimFrameData):
+ * the frame count, and per frame its length in frames. */
+#define ANIM_FRAME_COUNT 0x0           /* u16 */
+#define ANIM_FRAMES 0xC                /* pointer to the frame array */
+#define ANIM_FRAME_SIZE 8
+#define ANIM_FRAME_LENGTH 4            /* u16 */
+
+/* FACTORY_STEP_CHECK_ERASE_DROP, when the launched piece's animation ends:
+ * stops the swinging target and compares the two x positions. Within
+ * FACTORY_ERASE_TOLERANCE pixels the target snaps under the piece, shows
+ * FACTORY_ERASE_HIT and eraseConfirmed is set; the game list then waits
+ * for the hit animation plus 30 frames. A miss shows which side the piece
+ * landed on and waits 60 frames. Either way the list's end closes the
+ * prompt (FACTORY_STEP_CLOSE_PROMPT). */
+extern "C" void CheckEraseTimingHit(FactoryScene *scene) {
+  SaveWidgetPositionAndReset(&scene->eraseSprites[2]);
+  int diff = scene->eraseSprites[1].x - scene->eraseSprites[2].x;
+  int result;
+  if (diff > -FACTORY_ERASE_TOLERANCE && diff < FACTORY_ERASE_TOLERANCE)
+    result = FACTORY_ERASE_HIT;
   else if (diff > 0)
-    mode = 2;
+    result = FACTORY_ERASE_MISS_RIGHT;
   else
-    mode = 1;
-  ActivateButtonAndPlaySound(s, s + 0x44b0, mode, 0, 0);
-  if (mode == 3) {
-    u8 *data = *(u8 **)(s + 0x44b4);
-    if (data) {
-      u8 *anim = GetArrayElement16(*(u8 **)(s + 0x24d4),
-                                 *(unsigned short *)(data + 8 + mode * 2));
+    result = FACTORY_ERASE_MISS_LEFT;
+  ActivateButtonAndPlaySound(scene, &scene->eraseSprites[2], result, 0, 0);
+  if (result == FACTORY_ERASE_HIT) {
+    const FactoryLayout *layout = scene->eraseSprites[2].layout;
+    if (layout) {
+      u8 *anim = GetArrayElement16((u8 *)scene->sprites.characters,
+                                 layout->animations[result]);
       int frames = 0;
       unsigned i;
-      unsigned nframes;
-      nframes = *(unsigned short *)anim;
-      for (i = 0; i < nframes; i++)
-        frames += *(unsigned short *)(*(u8 **)(anim + 12) + i * 8 + 4);
-      RestartControlAnimation(s + 0x40f8, frames + 30);
+      unsigned count;
+      count = *(unsigned short *)(anim + ANIM_FRAME_COUNT);
+      for (i = 0; i < count; i++)
+        frames += *(unsigned short *)(*(u8 **)(anim + ANIM_FRAMES) + i * ANIM_FRAME_SIZE + ANIM_FRAME_LENGTH);
+      RestartControlAnimation(&scene->eraseList, frames + 30);
     }
-    *(short *)(s + 0x44c4) += (short)diff;
-    s[0x11be1] = 1;
-    PlaySoundEffect(s + 0x120, 329);
+    scene->eraseSprites[2].x += (short)diff;
+    scene->eraseConfirmed = 1;
+    PlaySoundEffect(scene->base.sounds[0], FACTORY_SOUND_ERASE_HIT);
   } else {
-    s[0x458e] = 1;
-    RestartControlAnimation(s + 0x40f8, 60);
-    s[0x11be1] = 0;
-    PlaySoundEffect(s + 0x120, 330);
+    scene->eraseSprites[2].unknownDE = 1;
+    RestartControlAnimation(&scene->eraseList, 60);
+    scene->eraseConfirmed = 0;
+    PlaySoundEffect(scene->base.sounds[0], FACTORY_SOUND_ERASE_MISS);
   }
-  MemberCallbackRecord cb = target_021e17a0[15];
-  cb.encodedThisAdjustment -= 112;
-  *(MemberCallbackRecord *)(s + 0x41ac) = cb;
+  SceneCallback next = gFactorySteps[FACTORY_STEP_CLOSE_PROMPT];
+  next.adjust -= SCENE_CALLBACK_ADJUST;
+  scene->eraseList.done = next;
 }

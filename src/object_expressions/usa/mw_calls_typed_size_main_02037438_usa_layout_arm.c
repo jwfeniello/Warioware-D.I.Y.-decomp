@@ -4,7 +4,7 @@
 #define CopyTilemapRectangle target_0200906c
 #define SetTilemapRectPalette target_02009578
 #define FillTilemapSequence target_02009770
-#define SetWidgetValueAndAnimate target_02039324
+#define ShowMessageBarText target_02039324
 /* NAMES END */
 #include "wwdiy/scene.h"
 
@@ -18,7 +18,7 @@ void SetTilemapRectPalette(BgLayer *, unsigned, unsigned, int, int, int);
  * values counting up from `first`. */
 void FillTilemapSequence(BgLayer *, unsigned, int, unsigned short, unsigned, unsigned);
 /* Shows a message in the bar: animates the change, or sets it at once. */
-void SetWidgetValueAndAnimate(SceneBase *, int);
+void ShowMessageBarText(SceneBase *, const char *);
 
 #define BAR_TEXT_CELLS 0xD010      /* BAR_PALETTE, from character 0x10 */
 
@@ -27,12 +27,12 @@ void SetWidgetValueAndAnimate(SceneBase *, int);
  * barAlternate is set and the default message is shown), the text cells,
  * and palette 13 over the bar. */
 void UpdateMessageBar(SceneBase *scene) {
-    int pending;
+    const char *pending;
     int alternate;
 
     pending = scene->barPendingMessage;
     if (pending != 0) {
-        SetWidgetValueAndAnimate(scene, pending);
+        ShowMessageBarText(scene, pending);
         scene->barPendingMessage = 0;
     }
     if ((scene->barAlternate != 0) && (scene->barShownMessage == scene->barDefaultMessage)) {

@@ -7,7 +7,7 @@
 #define gEditLock target_021a2c24
 #define SetControlVisibility target_0200ea20
 #define ActivateButtonAndPlaySound target_02037bd4
-#define ConfigurePromptPositions_02038a28 target_02038a28
+#define ShowSizedPromptChoice2 target_02038a28
 #define SetSoundEditorPanelFlags_021e6f48 target_021e6f48
 #define StopPlaybackAndShowControl target_021e7670
 #define LoadUpperScoreBackground target_021ea640
@@ -27,7 +27,7 @@ extern s32 gEditLock; /* edit lock, MUSIC_EDIT_* */
 s8 *  GetMessageString(s32 *, s32, s32, s32);
 void SetControlVisibility();
 void ActivateButtonAndPlaySound();
-void ConfigurePromptPositions_02038a28();
+void ShowSizedPromptChoice2();
 void SetSoundEditorPanelFlags_021e6f48();
 void StopPlaybackAndShowControl();
 void LoadUpperScoreBackground();
@@ -56,7 +56,7 @@ void ShowSoundEditorPromptWindow(NoteEditor *editor, MusicWidget *button) {
         adjust = target_02207820[54].word[1] - 0x70;
         first.word[1] = adjust;
         message = GetMessageString(&gMessageBank, 0x120008, adjust, target_02207820[54].word[0]);
-        ConfigurePromptPositions_02038a28(editor, &editor->images[1], (s32) message, 0x300, first, second, gNoCallback);
+        ShowSizedPromptChoice2(editor, &editor->images[1], (s32) message, 0x300, first, second, gNoCallback);
         if (editor->toolGroup.selected != NOTE_TOOL_MICROPHONE) {
             LoadUpperScoreBackground(editor);
         }

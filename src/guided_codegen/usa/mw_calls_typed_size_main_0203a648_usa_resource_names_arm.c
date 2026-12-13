@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define PickRandomMessageFromBank31 main_0203a648_usa_resource_names
+#define PickRandomComicTitle main_0203a648_usa_resource_names
 #define gMessageBank target_021a2760
 #define NextMicrogameRandomValue target_01ff8024
 #define GetUtf8SequenceLength target_020011ec
@@ -15,9 +15,10 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 
+/* Prototypes without parameter lists, as the matched code was compiled. */
 extern int NextMicrogameRandomValue();
 extern int GetUtf8SequenceLength();
-extern unsigned long long RuntimeU32Div();
+extern unsigned long long RuntimeU32Div(); /* the remainder in the high word */
 extern signed char * GetMessageString();
 extern u8 gRandom[];
 extern u8 gMessageBank[];
@@ -26,7 +27,17 @@ extern void FreeResourceSlot();
 extern void MemCopyBytes();
 extern void MemClear();
 
-void PickRandomMessageFromBank31(char *destination)
+#define RANDOM_BANK 31
+#define RANDOM_BANK_ENTRIES 100
+#define RANDOM_TEXT_CELLS 12           /* characters copied */
+#define CELL_BYTES 3                   /* bytes per character cell (KEYBOARD_CELL_BYTES) */
+#define MESSAGE_ID(bank, entry) (((bank) << 16) + (entry))
+
+/* Picks one of the first 100 messages of bank 31 at random and writes up
+ * to 12 of its characters into `destination` as 3-byte cells (36 bytes, a
+ * keyboard's text). A keyboard's randomText function (Keyboard in
+ * wwdiy/menu_ui.h), probably a random name. */
+void PickRandomComicTitle(char *destination)
 {
   int randomValue;
   int entryIndex;
@@ -35,14 +46,15 @@ void PickRandomMessageFromBank31(char *destination)
   int characterBytes;
   int offset;
   char byte;
-  char buffer[36];
+  char buffer[RANDOM_TEXT_CELLS * CELL_BYTES];
 
-  LoadMessageBank((void *)gMessageBank, 31);
+  LoadMessageBank((void *)gMessageBank, RANDOM_BANK);
   randomValue = NextMicrogameRandomValue((void *)gRandom);
-  entryIndex = (int)(RuntimeU32Div(randomValue, 100) >> 32);
-  text = (unsigned char *)GetMessageString((void *)gMessageBank, entryIndex + 0x1f0000);
-  MemClear(buffer, 36);
-  for (character = 0; character < 12; ++character)
+  entryIndex = (int)(RuntimeU32Div(randomValue, RANDOM_BANK_ENTRIES) >> 32);
+  text = (unsigned char *)GetMessageString((void *)gMessageBank,
+                                           MESSAGE_ID(RANDOM_BANK, entryIndex));
+  MemClear(buffer, RANDOM_TEXT_CELLS * CELL_BYTES);
+  for (character = 0; character < RANDOM_TEXT_CELLS; ++character)
   {
     characterBytes = GetUtf8SequenceLength(text);
     if (characterBytes == 0)
@@ -50,9 +62,9 @@ void PickRandomMessageFromBank31(char *destination)
     for (offset = 0; offset < characterBytes; ++offset)
     {
       byte = *text++;
-      buffer[3 * character + offset] = byte;
+      buffer[CELL_BYTES * character + offset] = byte;
     }
   }
-  MemCopyBytes(destination, buffer, 36);
-  FreeResourceSlot((void *)gMessageBank, 31);
+  MemCopyBytes(destination, buffer, RANDOM_TEXT_CELLS * CELL_BYTES);
+  FreeResourceSlot((void *)gMessageBank, RANDOM_BANK);
 }

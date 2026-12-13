@@ -139,7 +139,7 @@ extern "C" void SetupGraphicsCanvasView(GraphicsEditor *editor, int frame, int c
             WritePackedTileRegion(CURRENT_CANVAS, data);
         } else {
             switch (gGraphicsEditTarget) {
-            case GRAPHICS_EDIT_RECORD_SLOT:
+            case GRAPHICS_EDIT_COMIC_PANEL:
                 FillCanvas(CURRENT_CANVAS, 0);
                 DrawScaledTileMask(CURRENT_CANVAS, data, 0xe, 1, 1);
                 break;
@@ -170,7 +170,7 @@ extern "C" void SetupGraphicsCanvasView(GraphicsEditor *editor, int frame, int c
                     DestructImageBuffer(objectFrame);
                 }
                 break;
-            case GRAPHICS_EDIT_RECORD_SLOT_PART:
+            case GRAPHICS_EDIT_COMIC_PANEL_PART:
                 break;
             case GRAPHICS_EDIT_BACKGROUND:
             case GRAPHICS_EDIT_OBJECT:

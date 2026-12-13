@@ -1,12 +1,15 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetUpShelf main_0203f134_usa_Function
 #define SetControlVisibility target_0200ea20
+#define gShelfHandlers target_020c1bf4
 #define GetItemStatus target_0202a48c
 #define _s32_div_f target_020b3f68
 #define gSaveManager target_021a2d24
+#define gSaveWorkBuffer target_021a5d24
 #define gNoCallback target_020bfc00
 #define IsValidArchiveHeader target_0202da58
 #define StartWidgetMotionDefault target_0200d75c
-#define ClampKeyboardValues target_0203d36c
+#define SetShelfMediaLook target_0203d36c
 #define SetSpriteAnimationIndex target_0200aa2c
 #define LoadCharacterDataFile target_0200897c
 #define GetSaveRecordTableEntry target_0202a41c
@@ -23,8 +26,8 @@
 #define MoveControlToControl target_0200ef78
 #define SetControlPositionAndRefresh target_0200ef44
 #define Alloc target_02002840
-#define GetKeyboardKeyXPosition target_02040340
-#define GetMenuItemPositionY target_020402fc
+#define GetShelfSlotY target_02040340
+#define GetShelfSlotX target_020402fc
 #define SetWidgetPosition target_0200e560
 #define IsCreationFromThisSave target_0202878c
 #define OperatorDelete_02002878 target_02002878
@@ -33,9 +36,9 @@
 #define SetTilemapCell target_020094f0
 #define CopyTilemapRowAtPosition target_0203fd00
 #define UpdateKeyboardPageArrows target_0203fe00
-#define UpdateUnlockRowSprites target_0203fe68
+#define UpdateShelfPageTabs target_0203fe68
 #define SetEntryAnimation target_02011960
-#define PositionKeyboardKeyControl target_0203ff2c
+#define MoveShelfSlotCursor target_0203ff2c
 #define ClearAndInitRecord_0202e7c0 target_0202e7c0
 #define InitBlankRecord target_02031ebc
 #define ClearBuffer3800_020320d0 target_020320d0
@@ -71,20 +74,20 @@ extern "C" void StartWidgetMotionDefault(void *, s32, s32, s32, s32, s32);
 extern "C" void SetControlPositionAndRefresh(void *, s32, s32);
 extern "C" u8 *Alloc(s32);
 extern "C" s32 LoadValidatedArchiveRecord(void *, void *, u32, s32, s32, s32);
-extern "C" s16 GetKeyboardKeyXPosition(void *, s32, s32);
-extern "C" s16 GetMenuItemPositionY(void *, s32, s32);
+extern "C" s16 GetShelfSlotY(void *, s32, s32);
+extern "C" s16 GetShelfSlotX(void *, s32, s32);
 extern "C" void SetWidgetPosition(void *, s32, s32);
 extern "C" s32 IsCreationFromThisSave(s32, void *, s32);
-extern "C" void ClampKeyboardValues(void *, void *, u32);
+extern "C" void SetShelfMediaLook(void *, void *, u32);
 extern "C" void OperatorDelete_02002878(void *);
 extern "C" void ClearGameSlotTables(s32, u32, s32, s32);
 extern "C" void FillTilemapRange(void *, s32);
 extern "C" void SetTilemapCell(s32, u32, u32, s32);
 extern "C" void CopyTilemapRowAtPosition(void *);
 extern "C" void UpdateKeyboardPageArrows(void *);
-extern "C" void UpdateUnlockRowSprites(void *);
+extern "C" void UpdateShelfPageTabs(void *);
 extern "C" void SetEntryAnimation(void *, s32, s32);
-extern "C" void PositionKeyboardKeyControl(void *, s32);
+extern "C" void MoveShelfSlotCursor(void *, s32);
 extern "C" void ClearAndInitRecord_0202e7c0(void *);
 extern "C" void InitBlankRecord(void *);
 extern "C" void ClearBuffer3800_020320d0(void *);
@@ -94,8 +97,8 @@ extern "C" u8 target_020c1fc8[];
 extern "C" u8 target_020c1fdc[];
 extern "C" u8 gSaveManager[];
 extern "C" u8 target_021c5d28[];
-extern "C" u8 target_020c1bf4[];
-extern "C" u8 target_021a5d24[];
+extern "C" u8 gShelfHandlers[];
+extern "C" u8 gSaveWorkBuffer[];
 extern "C" u8 gNoCallback[];
 extern "C" u8 gSaveManagerHigh[];
 extern "C" u8 target_021a0af8[];
@@ -103,7 +106,7 @@ extern "C" u8 target_021a0af8[];
 #define RESULT_KIND(h, e) (F(e, u8, 0xE8) == 0 ? 0 : (IsCreationFromThisSave(h, e, 1) != 0 ? 1 : 2))
 #define SET_KIND(o, k) (F(o, u8, 0x172) = (u8)((F(o, u8, 0x172) & ~6) | ((((u32)(u8)(k)) << 30) >> 29)))
 
-extern "C" void main_0203f134_usa_Function(u8 *self, s32 mode, s32 sel, s32 page, s32 bg, u8 flagA, u8 flagB, u8 flagC) {
+extern "C" void SetUpShelf(u8 *self, s32 mode, s32 sel, s32 page, s32 bg, u8 flagA, u8 flagB, u8 flagC) {
     u8 buf[0xA4];
     s32 i;
 
@@ -183,8 +186,8 @@ extern "C" void main_0203f134_usa_Function(u8 *self, s32 mode, s32 sel, s32 page
     if (F(self, s32, 0x998C) == -1) {
         F(self, s32, 0x998C) = (s32)_s32_div_f(F(self, s32, 0x9990), 0x12);
     }
-    F(self, s32, 0x8938) = F(target_020c1bf4, s32, 0x70);
-    F(self, s32, 0x893C) = F(target_020c1bf4, s32, 0x74);
+    F(self, s32, 0x8938) = F(gShelfHandlers, s32, 0x70);
+    F(self, s32, 0x893C) = F(gShelfHandlers, s32, 0x74);
     MoveControlToControl(self + 0x90E4, self + 0x89B4 + F(self, s32, 0x998C) * 0x170);
     F(self, s16, 0x999C) = GetSaveRecordTableEntry(F(self, s32, 0x99E0), F(self, u32, 0x9984), 0x5A);
     SetControlVisibility(self + 0x9534, F(self, u8, 0x999E));
@@ -194,8 +197,8 @@ extern "C" void main_0203f134_usa_Function(u8 *self, s32 mode, s32 sel, s32 page
     StartWidgetMotionDefault(self + 0x9558, 0, -1, 0, 0, 1);
     StartWidgetMotionDefault(self + 0x9558, 0x20, -1, 0, 0, 1);
     StartWidgetMotionDefault(self + 0x9558, 0x40, -1, 0x40, 0, 1);
-    F(self, s32, 0x95E8) = F(target_020c1bf4, s32, 0x18);
-    F(self, s32, 0x95EC) = F(target_020c1bf4, s32, 0x1C);
+    F(self, s32, 0x95E8) = F(gShelfHandlers, s32, 0x18);
+    F(self, s32, 0x95EC) = F(gShelfHandlers, s32, 0x1C);
     F(self, u8, 0x9560) &= ~2;
     SetControlPositionAndRefresh(self + 0x8804, (s16)(-F(self, s32, 0x998C) * 0xD8), -2);
 
@@ -213,8 +216,8 @@ extern "C" void main_0203f134_usa_Function(u8 *self, s32 mode, s32 sel, s32 page
         SetControlVisibility(o, 0);
         s32 q = (s32)_s32_div_f(n, 0x12);
         s32 r = (s32)(_s32_div_f(n, 0x12) >> 32);
-        s16 b = GetKeyboardKeyXPosition(self, r, q);
-        F(rec, s16, 0xFC) = GetMenuItemPositionY(self, r, q);
+        s16 b = GetShelfSlotY(self, r, q);
+        F(rec, s16, 0xFC) = GetShelfSlotX(self, r, q);
         F(rec, s16, 0xFE) = b;
         UpdateAnimationTimer(o + 0x24);
         SetWidgetPosition(o, 0, 0);
@@ -225,7 +228,7 @@ extern "C" void main_0203f134_usa_Function(u8 *self, s32 mode, s32 sel, s32 page
         F(o, u16, 0x164) &= ~0xC00;
         if (n >= F(self, s32, 0x9998) * 0x12) continue;
         if (F(self, s32, 0x9988) != 2) {
-            u8 *e = target_021a5d24;
+            u8 *e = gSaveWorkBuffer;
             if (LoadValidatedArchiveRecord(gSaveManager, e, F(self, u32, 0x9984), F(self, s32, 0x9988), n, F(self, s32, 0x99E0)) == 0) continue;
             if (F(self, s32, 0x9990) == n) SetControlVisibility(self + 0x8524, 1);
             SetControlVisibility(o, 1);
@@ -244,7 +247,7 @@ extern "C" void main_0203f134_usa_Function(u8 *self, s32 mode, s32 sel, s32 page
                 F(o, u8, 0x172) &= ~8;
                 SET_KIND(o, RESULT_KIND(F(self, s32, 0x99E0), e));
             }
-            ClampKeyboardValues(o, e, F(self, u32, 0x9984));
+            SetShelfMediaLook(o, e, F(self, u32, 0x9984));
             if (F(self, u8, 0x99A0) != 0) {
                 for (s32 k = 0; k < 0x5B; k++) {
                     if (FindRecordSlotIndex(e, target_021c5d28 + (k << 8)) != 0) F(o, u8, 0x172) |= 1;
@@ -257,7 +260,7 @@ extern "C" void main_0203f134_usa_Function(u8 *self, s32 mode, s32 sel, s32 page
             if (F(self, s32, 0x9990) == n) SetControlVisibility(self + 0x8524, 1);
             SetControlVisibility(o, 1);
             F(o, u8, 0x172) &= ~1;
-            ClampKeyboardValues(o, e, F(self, u32, 0x9984));
+            SetShelfMediaLook(o, e, F(self, u32, 0x9984));
             SET_KIND(o, RESULT_KIND(F(self, s32, 0x99E0), e));
             F(rec, u32, 0x144) = F(gNoCallback, u32, 0);
             F(rec, u32, 0x148) = F(gNoCallback, u32, 4);
@@ -273,8 +276,8 @@ extern "C" void main_0203f134_usa_Function(u8 *self, s32 mode, s32 sel, s32 page
     if (F(self, u8, 0x999E) != 0) {
         u8 *o = self + 0xE8 + F(self, s32, 0x9998) * 0x12 * 0x174;
         F(o, u8, 0x20) |= 0x80;
-        F(o, s32, 0x5C) = F(target_020c1bf4, s32, 0x60);
-        F(o, s32, 0x60) = F(target_020c1bf4, s32, 0x64);
+        F(o, s32, 0x5C) = F(gShelfHandlers, s32, 0x60);
+        F(o, s32, 0x60) = F(gShelfHandlers, s32, 0x64);
         F(o, u8, 0xBC) = (u8)(F(self, s32, 0x9998) * 0x12);
         SetControlVisibility(o, 0);
         F(o, s32, 8) = 0;
@@ -283,7 +286,7 @@ extern "C" void main_0203f134_usa_Function(u8 *self, s32 mode, s32 sel, s32 page
         if (e != 0) {
             SetControlVisibility(o, 1);
             F(o, u8, 0x20) &= ~0x80;
-            ClampKeyboardValues(o, e, F(self, u32, 0x9984));
+            SetShelfMediaLook(o, e, F(self, u32, 0x9984));
             SET_KIND(o, RESULT_KIND(F(self, s32, 0x99E0), e));
         }
         SetControlVisibility(self + 0x96A4, 0);
@@ -302,15 +305,15 @@ extern "C" void main_0203f134_usa_Function(u8 *self, s32 mode, s32 sel, s32 page
     }
     CopyTilemapRowAtPosition(self);
     UpdateKeyboardPageArrows(self);
-    UpdateUnlockRowSprites(self);
+    UpdateShelfPageTabs(self);
     SetEntryAnimation(self + 0x90E4, 0, F(self, s32, 0x99A4));
     SetControlVisibility(self + 0x8524, 0);
-    PositionKeyboardKeyControl(self, F(self, s32, 0x9990));
+    MoveShelfSlotCursor(self, F(self, s32, 0x9990));
     if (((F(self, u8, 0x8544) >> 3) & 1) == 0) {
         switch (F(self, u32, 0x9984)) {
-        case 0: ClearAndInitRecord_0202e7c0(target_021a5d24); break;
-        case 1: InitBlankRecord(target_021a5d24); break;
-        case 2: ClearBuffer3800_020320d0(target_021a5d24); break;
+        case 0: ClearAndInitRecord_0202e7c0(gSaveWorkBuffer); break;
+        case 1: InitBlankRecord(gSaveWorkBuffer); break;
+        case 2: ClearBuffer3800_020320d0(gSaveWorkBuffer); break;
         }
     }
 }

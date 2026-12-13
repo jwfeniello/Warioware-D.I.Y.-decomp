@@ -1,6 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define OpenMakerImportAnimationChooser ov012_021e4c38_usa_packed_v0
 #define SetControlVisibility target_0200ea20
+#define gSaveWriteRecord target_021cb850
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define ConstructImageBuffer target_01ff81c4
@@ -15,9 +17,11 @@
 #define DrawSpriteText_020376c4 target_020376c4
 #define DrawEditorPromptBackground target_02038ca0
 #define RenderObjectThumbnail target_021e75e4
-#define UpdateObjectCapacityAnimation target_021e94fc
-#define UpdateSlotCountDigits target_021e95a0
+#define LayoutMakerAnimationPreviews target_021e896c
+#define UpdateMakerImportAnimationsButton target_021e94fc
+#define DrawMakerImportAnimationRow target_021e95a0
 #define gBgLayers target_021a0ad0
+#define gMakerObject target_021a2c98
 #define GetSpriteTileNumber target_0200aa84
 #define GetObjectArtName target_02031018
 #define GetObjectArtFrameCount target_02031458
@@ -41,19 +45,19 @@ M2C_UNK SetModeIfChanged();
 M2C_UNK DrawSpriteText_020376c4();
 M2C_UNK DrawEditorPromptBackground();
 M2C_UNK RenderObjectThumbnail();
-M2C_UNK target_021e896c();
-M2C_UNK UpdateObjectCapacityAnimation();
-M2C_UNK UpdateSlotCountDigits();
-extern M2C_UNK *target_021cb850;
+M2C_UNK LayoutMakerAnimationPreviews();
+M2C_UNK UpdateMakerImportAnimationsButton();
+M2C_UNK DrawMakerImportAnimationRow();
+extern M2C_UNK *gSaveWriteRecord;
 extern M2C_UNK gBgLayers;
 extern M2C_UNK gMessageBank;
-extern s32 target_021a2c98;
+extern s32 gMakerObject;
 s32 GetSpriteTileNumber();
 s32 GetMessageString();
 s32 GetObjectArtName();
 s32 GetObjectArtFrameCount();
 
-void ov012_021e4c38_usa_packed_v0(void *arg0) {
+void OpenMakerImportAnimationChooser(void *arg0) {
     struct PackedBits7_1 { unsigned char : 7; unsigned char value : 1; };
     M2C_UNK sp4;
     s32 temp_r0;
@@ -73,15 +77,15 @@ void ov012_021e4c38_usa_packed_v0(void *arg0) {
     var_r7 = 0;
     temp_r5 = arg0 + 0x64A4;
     do {
-        temp_r0 = GetObjectArtFrameCount(target_021cb850, (s32) temp_r6, var_r7);
+        temp_r0 = GetObjectArtFrameCount(gSaveWriteRecord, (s32) temp_r6, var_r7);
         if (temp_r0 >= 1) {
             var_r9 = 1;
         } else {
             var_r9 = 0;
         }
         if (var_r9 != 0) {
-            DrawSpriteText_020376c4(((var_r7 + 8) * 0x170) + (s32) temp_r5, GetObjectArtName(target_021cb850, temp_r6, var_r7), 0xE);
-            RenderObjectThumbnail(arg0, target_021cb850, &sp4, temp_r6, var_r7);
+            DrawSpriteText_020376c4(((var_r7 + 8) * 0x170) + (s32) temp_r5, GetObjectArtName(gSaveWriteRecord, temp_r6, var_r7), 0xE);
+            RenderObjectThumbnail(arg0, gSaveWriteRecord, &sp4, temp_r6, var_r7);
             CopyCanvasToVram(&sp4, 0x18, GetSpriteTileNumber(((var_r7 + 4) * 0x170) + (s32) temp_r5 + 0xC8) << 7);
         }
         SetControlVisibility((void *) ((var_r7 * 0x170) + (s32) temp_r5), var_r9);
@@ -97,13 +101,13 @@ void ov012_021e4c38_usa_packed_v0(void *arg0) {
     } while (var_r7 < 4);
     var_r4 = 0;
     do {
-        UpdateSlotCountDigits(arg0, var_r4);
+        DrawMakerImportAnimationRow(arg0, var_r4);
         var_r4 += 1;
     } while (var_r4 < 4);
-    UpdateObjectCapacityAnimation(arg0);
+    UpdateMakerImportAnimationsButton(arg0);
     SetControlVisibility(arg0 + 0x47A4, 0);
     SetControlVisibility(arg0 + 0x63CC, 1);
-    target_021e896c(arg0, target_021a2c98, 1);
+    LayoutMakerAnimationPreviews(arg0, gMakerObject, 1);
     MoveWidgetToAbsolutePositionAlt(arg0 + 0xD6F4, 8, 0, 8, 4);
     FillTilemapRange(&gBgLayers, 0);
     SetModeIfChanged(arg0 + 0x22E4, GetMessageString(&gMessageBank, 0xB0002));

@@ -7,8 +7,8 @@
 #define DestructImageBuffer target_01ff81fc
 #define DestructWidgetList_02011b80 target_02011b80
 #define DestroySoundHandle target_02005b70
-#define ReleaseWidgetBuffers target_0203b2e8
-#define InitializeWidgetGroups target_020440cc
+#define ReleaseKeyboardSprites target_0203b2e8
+#define SetUpTutorialBalloon target_020440cc
 /* NAMES END */
 typedef unsigned int u32;
 
@@ -16,14 +16,14 @@ extern int ** DestructWidgetList_02011b80();
 extern int DestroySoundHandle();
 extern int DestructWidget_02012898();
 extern void * DestructImageBuffer();
-extern void ReleaseWidgetBuffers();
-extern void InitializeWidgetGroups();
+extern void ReleaseKeyboardSprites();
+extern void SetUpTutorialBalloon();
 extern void DestroyArray();
 
 int ** DestructMenuWidget(int **a1)
 {
   *a1 = (int *)0x20c1b7cu;
-  ReleaseWidgetBuffers(a1);
+  ReleaseKeyboardSprites(a1);
   DestructWidget_02012898((int)(a1 + 11480));
   DestructWidget_02012898((int)(a1 + 11388));
   DestructWidget_02012898((int)(a1 + 11296));
@@ -45,6 +45,6 @@ int ** DestructMenuWidget(int **a1)
 
 void  InitSceneScriptControls(void *a1)
 {
-  InitializeWidgetGroups((char *)a1 + 3804, *((u32 *)a1 + 70), *((u32 *)a1 + 71), 0);
+  SetUpTutorialBalloon((char *)a1 + 3804, *((u32 *)a1 + 70), *((u32 *)a1 + 71), 0);
 }
 

@@ -4,7 +4,7 @@
 #define ResolveScriptVariableOperandS16 target_0204c84c
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define SetControlPositionAndRefresh target_0200ef44
-#define MoveSceneObjectAndGuide target_02044cf8
+#define MoveBalloonPanel target_02044cf8
 #define IsAnimationFinished target_02047940
 #define ResolveScriptVariableOperandU8 target_0204c6d4
 /* NAMES END */
@@ -15,7 +15,7 @@ unsigned short ResolveScriptVariableOperandU16(u8 *, unsigned short *, const voi
 void MoveWidgetToAbsolutePositionAlt(u8 *, int, int, int, int), SetControlPositionAndRefresh(u8 *, int, int);
 }
 extern "C" {
-int MoveSceneObjectAndGuide(u8 *, int, int, int, int), IsAnimationFinished(u8 *);
+int MoveBalloonPanel(u8 *, int, int, int, int), IsAnimationFinished(u8 *);
 }
 static inline void setPair(u8 *window, unsigned short a, unsigned short b) {
   *(unsigned short *)(window + 0x1a) = a;

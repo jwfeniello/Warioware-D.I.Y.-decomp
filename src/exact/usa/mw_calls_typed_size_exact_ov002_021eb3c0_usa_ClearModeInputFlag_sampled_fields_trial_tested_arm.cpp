@@ -1,7 +1,22 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ClearModeInputFlag ov002_021eb3c0_usa_ClearModeInputFlag_v0
+#define HideLayerForZoom ov002_021eb3c0_usa_ClearModeInputFlag_v0
 #define gScreens target_020c94f4
 /* NAMES END */
-typedef unsigned char u8;extern "C" unsigned gScreens[];
+typedef unsigned char u8;
+#include "wwdiy/shop.h"
 
-extern "C" void ClearModeInputFlag(u8* scene){unsigned* p=gScreens;int mode=*(int*)(scene+0x2dc78);switch(mode){case 4096:p[4]&=~1u;return;}if(mode<4096)p[4]&=~8u;}
+/* Hides a main-screen layer for the zoom target: BG0 at 1.0, BG3 below
+ * 1.0, none above. gScreens is read as words (word 4 is
+ * ScreenSettings.layers): typed as ScreenSettings it compiles
+ * differently. */
+extern "C" void HideLayerForZoom(ShopScene *scene) {
+  unsigned *p = (unsigned *)gScreens;
+  int zoom = scene->zoomTarget;
+  switch (zoom) {
+  case SHOP_ZOOM_1X:
+    p[4] &= ~(unsigned)SCREEN_LAYER_BG0;
+    return;
+  }
+  if (zoom < SHOP_ZOOM_1X)
+    p[4] &= ~(unsigned)SCREEN_LAYER_BG3;
+}

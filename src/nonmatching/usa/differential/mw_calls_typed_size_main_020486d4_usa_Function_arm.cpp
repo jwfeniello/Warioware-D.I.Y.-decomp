@@ -6,6 +6,7 @@
 #define GetScriptInputEvent target_0204cf50
 #define JumpToScriptLabel target_02034f04
 #define SetControlVisibility target_0200ea20
+#define gTutorialScript target_021cc990
 #define ReadScriptBoolean target_0204c52c
 #define GetInputStateByte811 target_020059e0
 #define IsButtonJustPressed target_020059e8
@@ -40,7 +41,7 @@ extern "C" void JumpToScriptLabel(void *, int, int);
 extern "C" void SetControlVisibility(u8 *, int);
 extern "C" u8 target_021cc99c[];
 extern "C" u8 gTouchInput[];
-extern "C" u8 target_021cc990[];
+extern "C" u8 gTutorialScript[];
 
 extern "C" int main_020486d4_usa_Function(u8 *self) {
   self[0xd5] = 1;
@@ -112,7 +113,7 @@ extern "C" int main_020486d4_usa_Function(u8 *self) {
     if (*fl & 2)
       ConfigureWidgetPriority((u8 *)I32(self, 0x128 + i * 8), 0, 0);
     if (self[0x12c + i * 8] != 0xff)
-      JumpToScriptLabel(target_021cc990, self[0x12c + i * 8], 0);
+      JumpToScriptLabel(gTutorialScript, self[0x12c + i * 8], 0);
     result = 0;
     break;
   }
@@ -128,7 +129,7 @@ extern "C" int main_020486d4_usa_Function(u8 *self) {
     } else {
       I32(self, 0x148) = r;
       found = 4;
-      JumpToScriptLabel(target_021cc990, self[0xd6], 0);
+      JumpToScriptLabel(gTutorialScript, self[0xd6], 0);
     }
   }
   if (found == -1 && flag43 && U16(GetTouchPosition(gTouchInput), 4) != 0) {

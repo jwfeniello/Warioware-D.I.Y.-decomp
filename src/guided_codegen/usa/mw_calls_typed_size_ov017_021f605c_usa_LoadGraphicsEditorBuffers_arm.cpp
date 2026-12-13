@@ -39,23 +39,23 @@ extern "C" void LoadOwnPatternsAndStamps(GraphicsEditor *editor) {
   editor->patternData = AllocWithFlags(BLOCK_BYTES, 1);
   editor->stampData = AllocWithFlags(BLOCK_BYTES, 1);
   if (gEditLock == EDIT_LOCK_3) {
-    if (gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT)
+    if (gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL)
       LoadAndVerifyGraphicsBuffer(gSaveManager, 3, editor->patternData, PATTERN_SET_BYTES);
     else
       LoadAndVerifyGraphicsBuffer(gSaveManager, 2, editor->patternData, PATTERN_SET_BYTES);
   } else {
-    if (gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT)
+    if (gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL)
       LoadAndVerifyGraphicsBuffer(gSaveManager, 1, editor->patternData, PATTERN_SET_BYTES);
     else
       LoadAndVerifyGraphicsBuffer(gSaveManager, 0, editor->patternData, PATTERN_SET_BYTES);
   }
   if (gEditLock == EDIT_LOCK_3) {
-    if (gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT)
+    if (gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL)
       LoadAndVerifyGraphicsBuffer(gSaveManager, 7, editor->stampData, STAMP_SET_BYTES);
     else
       LoadAndVerifyGraphicsBuffer(gSaveManager, 6, editor->stampData, STAMP_SET_BYTES);
   } else {
-    if (gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT)
+    if (gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL)
       LoadAndVerifyGraphicsBuffer(gSaveManager, 5, editor->stampData, STAMP_SET_BYTES);
     else
       LoadAndVerifyGraphicsBuffer(gSaveManager, 4, editor->stampData, STAMP_SET_BYTES);

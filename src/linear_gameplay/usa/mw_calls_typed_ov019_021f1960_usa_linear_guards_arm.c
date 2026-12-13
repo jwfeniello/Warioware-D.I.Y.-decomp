@@ -1,6 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawObjectSlotPreview ov019_021f1960_usa_linear_guards
+#define gSaveWriteRecord target_021cb850
 #define CopyCanvasToVram target_01ff8724
 #define DrawObjectArtIcon target_0202cce8
 #define GetSpriteTileNumber target_0200aa84
@@ -13,7 +14,7 @@ typedef unsigned char u8;
 
 extern s32 GetSpriteTileNumber(void *);
 extern s32 IsObjectSlotUsed(s32 game, s32 object);
-extern u8 target_021cb850[];  /* CurrentGame: pointer to the game being edited */
+extern u8 gSaveWriteRecord[];  /* CurrentGame: pointer to the game being edited */
 extern void CopyCanvasToVram(CanvasSurface *, s32 vramTarget, s32 offset);
 extern void DrawObjectArtIcon(s32 game, CanvasSurface *, s32 object, s32 art);
 
@@ -27,8 +28,8 @@ extern void DrawObjectArtIcon(s32 game, CanvasSurface *, s32 object, s32 art);
  * GRAPHICS_MAIN_ENGINE, otherwise on the sub engine. */
 void DrawObjectSlotPreview(MicrogameEditor *editor, CanvasSurface *image, s32 object, s32 art, EditorControl *button) {
     /* The address is kept in a register and read before each call;
-     * reading target_021cb850 directly loads the address twice. */
-    s32 *game = (s32 *)target_021cb850;
+     * reading gSaveWriteRecord directly loads the address twice. */
+    s32 *game = (s32 *)gSaveWriteRecord;
     s32 tile;
     if ((u32)IsObjectSlotUsed(*game, object) == 0) {
         return;

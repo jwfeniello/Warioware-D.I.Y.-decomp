@@ -2,6 +2,7 @@
 #define ReadSlotCoordinates main_02048cbc_usa_ReadSlotCoordinates
 #define ResolveScriptVariableOperandU8 target_0204c6d4
 #define GetScriptVariableSlot target_02048db8
+#define gTutorialScript target_021cc990
 #define ResolveScriptVariableOperandS32 target_0204ce94
 /* NAMES END */
 #include "src/guided_codegen/usa/script_command.h"
@@ -18,14 +19,14 @@ extern "C" int ReadSlotCoordinates(u8 *script) {
     return 1;
   if (*(u8 **)(script + slot * 8 + 0x128)) {
     if (x < 8) {
-      ScriptValue *var = GetScriptVariableSlot(target_021cc990, x);
+      ScriptValue *var = GetScriptVariableSlot(gTutorialScript, x);
       if (var) {
         var->kind = 2;
         var->data.half = *(short *)(*(u8 **)(script + slot * 8 + 0x128) + 16);
       }
     }
     if (y < 8) {
-      ScriptValue *var = GetScriptVariableSlot(target_021cc990, y);
+      ScriptValue *var = GetScriptVariableSlot(gTutorialScript, y);
       if (var) {
         var->kind = 2;
         var->data.half = *(short *)(*(u8 **)(script + slot * 8 + 0x128) + 18);

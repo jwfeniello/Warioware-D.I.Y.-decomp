@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ResetTextCursorRow main_02043d08_usa_m2c
+#define MessageWindowNewLine main_02043d08_usa_m2c
 #define GetTextPanelOffset main_02045cd4_usa_m2c
 /* NAMES END */
 typedef unsigned int u32;
@@ -9,7 +9,7 @@ typedef short s16;
 typedef unsigned char u8;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-void ResetTextCursorRow(void *arg0) {
+void MessageWindowNewLine(void *arg0) {
     if ((s32) M2C_FIELD(arg0, s16 *, 0xC8) > 0) {
         M2C_FIELD(arg0, s16 *, 0xC8) = 0;
         M2C_FIELD(arg0, s16 *, 0xCA) = (s16) (M2C_FIELD(arg0, s16 *, 0xCA) + 0xD);

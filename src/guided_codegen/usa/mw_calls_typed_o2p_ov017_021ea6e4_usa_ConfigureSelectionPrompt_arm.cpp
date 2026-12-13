@@ -7,8 +7,8 @@
 #define GetMessageString target_0200c3cc
 #define ClosePromptAndRestoreState target_021eca38
 #define SetControlPositionAndRefresh target_0200ef44
-#define SetSelectionPromptLayout target_02038880
-#define ConfigurePromptWindow_0203812c target_0203812c
+#define SetPromptLayout target_02038880
+#define ShowPromptPair target_0203812c
 #define ApplyGraphicsSelection target_021f1dd4
 #define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
 #define ActivateButtonAndPlaySound target_02037bd4
@@ -26,9 +26,9 @@ int GetMessageString(u8 *, int);
 void ClosePromptAndRestoreState(GraphicsEditor *), SetControlVisibility(GraphicsWidget *, int),
     SetWidgetTextFromTable(GraphicsEditor *, GraphicsWidget *, int),
     SetControlPositionAndRefresh(GraphicsWidget *, short, short),
-    SetSelectionPromptLayout(GraphicsEditor *, int, int, int, int, int, int, int, int, GraphicsImageC *, int,
+    SetPromptLayout(GraphicsEditor *, int, int, int, int, int, int, int, int, GraphicsImageC *, int,
                     int, int, int, int, int, int),
-    ConfigurePromptWindow_0203812c(GraphicsEditor *, GraphicsWidgetList *, MemberCallbackRecord, MemberCallbackRecord,
+    ShowPromptPair(GraphicsEditor *, GraphicsWidgetList *, MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord, MemberCallbackRecord);
 }
 /* Entry index of the callback table at 02202600, with the this adjustment
@@ -56,10 +56,10 @@ extern "C" void OpenFontSetPrompt(GraphicsEditor *editor,
   SetWidgetTextFromTable(editor, &editor->fontWidgets[editor->fontSet],
                   0);
   editor->subPanelToggle = editor->fontSet;
-  SetSelectionPromptLayout(editor, 3, 3, 26, 18, 6, 4, 20, 2, &editor->tilemaps[9],
+  SetPromptLayout(editor, 3, 3, 26, 18, 6, 4, 20, 2, &editor->tilemaps[9],
                   GetMessageString(gMessageBank, 0xe0007), 512, 4, 1, 2, 98,
                   99);
-  ConfigurePromptWindow_0203812c(editor, &editor->fontList, panelCallback(57),
+  ShowPromptPair(editor, &editor->fontList, panelCallback(57),
                   panelCallback(120), panelCallback(60), gNoCallback);
   SetControlVisibility(&editor->fontWidgets[FONT_HINT_TEXT], 0);
   *(MemberCallbackRecord *)&editor->fontWidgets[FONT_HINT_TEXT].callbackA4 = gNoCallback;

@@ -1,11 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitializeWidgetGroups main_020440cc_usa_InitializeWidgetGroups
+#define SetUpTutorialBalloon main_020440cc_usa_InitializeWidgetGroups
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimParams target_020118bc
-#define InitWidgetGroupCanvas target_0204436c
+#define InitTutorialBalloonCanvases target_0204436c
 #define LinearInterpolate target_0200c4b8
 /* NAMES END */
+#include "wwdiy/menu_ui.h"
 typedef unsigned char u8;
+/* The sprite's virtual slot 14: takes its layout record and receiver
+ * (probably AttachSpriteWidgetToVector's per-sprite setup). */
 struct Widget {
   virtual void slot0();
   virtual void slot1();
@@ -21,59 +24,66 @@ struct Widget {
   virtual void slot11();
   virtual void slot12();
   virtual void slot13();
-  virtual void setup(u8 *, u8 *);
+  virtual void setup(const MenuLayout *, TutorialBalloon *);
 };
 extern "C" {
-extern u8 target_020b8118[], target_020b8158[], target_020b8198[],
+/* Layout records of the speakers, the body, nextIcon, sprite918, the
+ * pointer's sprites and spritesF18. */
+extern const MenuLayout target_020b8118[], target_020b8158[], target_020b8198[],
     target_020b81d8[], target_020b8218[], target_020b8258[], target_020b82d8[];
-void SetControlVisibility(u8 *, int), SetSpriteAnimParams(u8 *, int, int, int),
-    InitWidgetGroupCanvas(u8 *);
+void SetControlVisibility(void *, int), SetSpriteAnimParams(MenuSprite *, int, int, int),
+    InitTutorialBalloonCanvases(TutorialBalloon *);
 int LinearInterpolate(int, int, int, int, int);
 }
 
-extern "C" void InitializeWidgetGroups(u8 *s, int tiles,
-                                                         int palette,
-                                                         int bank) {
-  *(short *)(s + 0x1bc) = 0;
-  *(short *)(s + 0x1be) = 0;
-  SetControlVisibility(s + 0x1a8, 0);
-  *(u8 **)(s + 0x200) = s;
-  SetSpriteAnimParams(s + 640, tiles, palette, bank);
-  ((Widget *)(s + 640))->setup(target_020b8118, s);
-  SetControlVisibility(s + 640, 0);
-  s[0x33c] = 0;
-  SetSpriteAnimParams(s + 1008, tiles, palette, bank);
-  ((Widget *)(s + 1008))->setup(target_020b8158, s);
-  SetControlVisibility(s + 1008, 0);
-  s[0x4ac] = 1;
-  int y = LinearInterpolate(0, -80, 74, -3, 9);
-  *(short *)(s + 0x574) = 0;
-  *(short *)(s + 0x576) = y;
-  *(u8 **)(s + 0x5b8) = s;
-  SetSpriteAnimParams(s + 1592, tiles, palette, bank);
-  ((Widget *)(s + 1592))->setup(target_020b8198, s);
-  SetControlVisibility(s + 1592, 0);
-  SetSpriteAnimParams(s + 1960, tiles, palette, bank);
-  ((Widget *)(s + 1960))->setup(target_020b81d8, s);
-  SetControlVisibility(s + 1960, 0);
-  SetSpriteAnimParams(s + 2328, tiles, palette, bank);
-  ((Widget *)(s + 2328))->setup(target_020b8218, s);
-  SetControlVisibility(s + 2328, 0);
-  *(u8 **)(s + 0xae0) = s;
-  SetControlVisibility(s + 0xa88, 0);
+/* Sets up the tutorial balloon's sprites from the sprite files (palette,
+ * characters, first tile) and their layout records, all hidden: the panel
+ * at (0, 0) with the speakers (ids 0 and 1), the balloon at the y that goes
+ * with the panel's, the pointer, and group E40. Every list runs its
+ * callbacks on the balloon. Then the canvases (InitTutorialBalloonCanvases). */
+extern "C" void SetUpTutorialBalloon(TutorialBalloon *balloon, int palette,
+                                                         int characters,
+                                                         int firstTile) {
+  balloon->panel.x = 0;
+  balloon->panel.y = 0;
+  SetControlVisibility(&balloon->panel, 0);
+  balloon->panel.receiver = balloon;
+  SetSpriteAnimParams(&balloon->leftSpeaker, palette, characters, firstTile);
+  ((Widget *)&balloon->leftSpeaker)->setup(target_020b8118, balloon);
+  SetControlVisibility(&balloon->leftSpeaker, 0);
+  balloon->leftSpeaker.id = BALLOON_SPEAKER_LEFT;
+  SetSpriteAnimParams(&balloon->rightSpeaker, palette, characters, firstTile);
+  ((Widget *)&balloon->rightSpeaker)->setup(target_020b8158, balloon);
+  SetControlVisibility(&balloon->rightSpeaker, 0);
+  balloon->rightSpeaker.id = BALLOON_SPEAKER_RIGHT;
+  int y = LinearInterpolate(0, BALLOON_PANEL_Y_MIN, BALLOON_PANEL_Y_MAX, BALLOON_Y_MIN, BALLOON_Y_MAX);
+  balloon->balloon.x = 0;
+  balloon->balloon.y = y;
+  balloon->balloon.receiver = balloon;
+  SetSpriteAnimParams(&balloon->body, palette, characters, firstTile);
+  ((Widget *)&balloon->body)->setup(target_020b8198, balloon);
+  SetControlVisibility(&balloon->body, 0);
+  SetSpriteAnimParams(&balloon->nextIcon, palette, characters, firstTile);
+  ((Widget *)&balloon->nextIcon)->setup(target_020b81d8, balloon);
+  SetControlVisibility(&balloon->nextIcon, 0);
+  SetSpriteAnimParams(&balloon->sprite918, palette, characters, firstTile);
+  ((Widget *)&balloon->sprite918)->setup(target_020b8218, balloon);
+  SetControlVisibility(&balloon->sprite918, 0);
+  balloon->pointer.receiver = balloon;
+  SetControlVisibility(&balloon->pointer, 0);
   for (int i = 0; i < 2; ++i) {
-    u8 *widget = s + 2912 + i * 0x170;
-    SetSpriteAnimParams(widget, tiles, palette, bank);
-    ((Widget *)widget)->setup(target_020b8258 + i * 64, s);
+    MenuSprite *sprite = &balloon->pointerSprites[i];
+    SetSpriteAnimParams(sprite, palette, characters, firstTile);
+    ((Widget *)sprite)->setup(&target_020b8258[i], balloon);
   }
-  *(short *)(s + 0xe54) = 0;
-  *(short *)(s + 0xe56) = 0;
-  *(u8 **)(s + 0xe98) = s;
-  SetControlVisibility(s + 0xe40, 0);
+  balloon->groupE40.x = 0;
+  balloon->groupE40.y = 0;
+  balloon->groupE40.receiver = balloon;
+  SetControlVisibility(&balloon->groupE40, 0);
   for (int i = 0; i < 3; ++i) {
-    u8 *widget = s + 3864 + i * 0x170;
-    SetSpriteAnimParams(widget, tiles, palette, bank);
-    ((Widget *)widget)->setup(target_020b82d8 + i * 64, s);
+    MenuSprite *sprite = &balloon->spritesF18[i];
+    SetSpriteAnimParams(sprite, palette, characters, firstTile);
+    ((Widget *)sprite)->setup(&target_020b82d8[i], balloon);
   }
-  InitWidgetGroupCanvas(s);
+  InitTutorialBalloonCanvases(balloon);
 }

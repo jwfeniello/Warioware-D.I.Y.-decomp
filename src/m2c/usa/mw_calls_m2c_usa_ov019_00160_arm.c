@@ -39,7 +39,6 @@ typedef s32 M2C_UNK;
  * tilemaps, data_021a0b20/021a0b5c the sub-screen ones. data_0220f170 names
  * the editor's tile graphics. The arguments of FillTilemapSequence are
  * probably (map, x, y, first tile, width, height). */
-extern M2C_UNK target_021a0b0c;
 extern M2C_UNK target_021a0b5c;
 extern M2C_UNK target_0220f170;
 extern M2C_UNK target_0220f388;
@@ -75,8 +74,8 @@ void LoadEditorListTilemap_021f7bf8(void) {
 void LoadEditorModePanelTilemapC(void) {
     LoadTwoResources(&target_0220f170);
     LoadScreenTilemap(gBgLayers, &target_0220f414, 0, 0);
-    FillTilemapRange(&target_021a0b0c, 0);
-    FillTilemapSequence(&target_021a0b0c, 2, 4, 0xB001, 0x1C, 0x14);
+    FillTilemapRange(&gMainBg3, 0);
+    FillTilemapSequence(&gMainBg3, 2, 4, 0xB001, 0x1C, 0x14);
     gScreens[SCREEN_MAIN].unknown64 = 2;
     *(s32 *)((u8 *)&gScreens[SCREEN_MAIN] + 0x70) = 1;
 }
@@ -113,8 +112,8 @@ void LoadEditorTimelineTilemapA_021f82e4(void) {
     LoadTwoResources(&target_0220f170);
     FillTilemapRange(gBgLayers, 0);
     LoadScreenTilemap(gBgLayers, &target_0220f474, 0, 0);
-    FillTilemapRange(&target_021a0b0c, 0);
-    FillTilemapSequence(&target_021a0b0c, 2, 4, 0xA001, 0x1C, 0x11);
+    FillTilemapRange(&gMainBg3, 0);
+    FillTilemapSequence(&gMainBg3, 2, 4, 0xA001, 0x1C, 0x11);
     gScreens[SCREEN_MAIN].unknown64 = 1;
     *(s32 *)((u8 *)&gScreens[SCREEN_MAIN] + 0x70) = 2;
 }
@@ -124,8 +123,8 @@ void LoadEditorTimelineTilemapB_021f8378(void) {
     LoadTwoResources(&target_0220f170);
     FillTilemapRange(gBgLayers, 0);
     LoadScreenTilemap(gBgLayers, &target_0220f484, 0, 0);
-    FillTilemapRange(&target_021a0b0c, 0);
-    FillTilemapSequence(&target_021a0b0c, 2, 4, 0xA001, 0x1C, 0x11);
+    FillTilemapRange(&gMainBg3, 0);
+    FillTilemapSequence(&gMainBg3, 2, 4, 0xA001, 0x1C, 0x11);
     gScreens[SCREEN_MAIN].unknown64 = 1;
     *(s32 *)((u8 *)&gScreens[SCREEN_MAIN] + 0x70) = 2;
 }
@@ -133,7 +132,7 @@ void LoadEditorTimelineTilemapB_021f8378(void) {
 /* Loads tilemap buffer 4 onto the main screen and clears the second layer. */
 void LoadEditorFrameTilemap(MicrogameEditor *editor) {
     LoadTileResourceAt(gBgLayers, 0, &editor->tilemaps[4]);
-    FillTilemapRange(&target_021a0b0c, 0);
+    FillTilemapRange(&gMainBg3, 0);
     gScreens[SCREEN_MAIN].unknown64 = 3;
     *(s32 *)((u8 *)&gScreens[SCREEN_MAIN] + 0x70) = 2;
 }
@@ -143,8 +142,8 @@ void LoadEditorFrameTilemap(MicrogameEditor *editor) {
 void LoadEditorModePanelTilemapB(void) {
     LoadTwoResources(&target_0220f170);
     LoadScreenTilemap(gBgLayers, &target_0220f404, 0, 0);
-    FillTilemapRange(&target_021a0b0c, 0);
-    FillTilemapSequence(&target_021a0b0c, 2, 4, 0xB001, 0x1C, 0x14);
+    FillTilemapRange(&gMainBg3, 0);
+    FillTilemapSequence(&gMainBg3, 2, 4, 0xB001, 0x1C, 0x14);
     gScreens[SCREEN_MAIN].unknown64 = 2;
     *(s32 *)((u8 *)&gScreens[SCREEN_MAIN] + 0x70) = 1;
 }
@@ -158,8 +157,8 @@ void LoadEditorOptionTilemap_021f80f8(MicrogameEditor *editor) {
     } else {
         LoadScreenTilemap(gBgLayers, &target_0220f464, 0, 0);
     }
-    FillTilemapRange(&target_021a0b0c, 0);
-    FillTilemapSequence(&target_021a0b0c, 2, 4, 0xB001, 0x1C, 0x14);
+    FillTilemapRange(&gMainBg3, 0);
+    FillTilemapSequence(&gMainBg3, 2, 4, 0xB001, 0x1C, 0x14);
     gScreens[SCREEN_MAIN].unknown64 = 3;
     *(s32 *)((u8 *)&gScreens[SCREEN_MAIN] + 0x70) = 2;
 }
@@ -182,8 +181,8 @@ void LoadEditorCursorTilemap_021f7950(MicrogameEditor *editor, s32 graphic) {
 void LoadEditorModePanelTilemapA(void) {
     LoadTwoResources(&target_0220f170);
     LoadScreenTilemap(gBgLayers, &target_0220f3f8, 0, 0);
-    FillTilemapRange(&target_021a0b0c, 0);
-    FillTilemapSequence(&target_021a0b0c, 2, 4, 0xA001, 0x1C, 0x14);
+    FillTilemapRange(&gMainBg3, 0);
+    FillTilemapSequence(&gMainBg3, 2, 4, 0xA001, 0x1C, 0x14);
     gScreens[SCREEN_MAIN].unknown64 = 2;
     *(s32 *)((u8 *)&gScreens[SCREEN_MAIN] + 0x70) = 1;
 }
@@ -193,8 +192,8 @@ void LoadEditorModePanelTilemapA(void) {
 void LoadEditorPanelTilemap_021f7c94(void) {
     LoadTwoResources(&target_0220f170);
     LoadScreenTilemap(gBgLayers, &target_0220f3e8, 0, 0);
-    FillTilemapRange(&target_021a0b0c, 0);
-    FillTilemapSequence(&target_021a0b0c, 2, 0, 0xA001, 0x1C, 0x15);
+    FillTilemapRange(&gMainBg3, 0);
+    FillTilemapSequence(&gMainBg3, 2, 0, 0xA001, 0x1C, 0x15);
     gScreens[SCREEN_MAIN].unknown64 = 2;
     *(s32 *)((u8 *)&gScreens[SCREEN_MAIN] + 0x70) = 3;
     gScreens[SCREEN_MAIN].bgScroll[0][0] = 0x10;

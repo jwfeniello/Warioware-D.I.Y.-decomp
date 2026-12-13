@@ -1,61 +1,41 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SampleRuleBackgroundPreview ov015_021e16e8_usa_SampleRuleBackgroundPreview
+#define CopyBackgroundArea ov015_021e16e8_usa_SampleRuleBackgroundPreview
 #define GetTiledPixelAddress_0200811c target_0200811c
 #define GetOffset100 target_02031490
 #define SetCanvasPixel target_01ff89bc
-#define gSaveManagerHigh target_021cad24
-#define ConstructImageBuffer target_01ff81c4
-#define DestructImageBuffer target_01ff81fc
-#define InitCanvasSurface target_01ff82f0
-#define FillCanvas target_01ff8398
-#define DrawScaledObjectFrame target_0202ce24
-#define CopyCanvasToVram target_01ff8724
-#define GetSpriteTileNumber target_0200aa84
-#define GetRuleFrameEntry target_021e1a2c
-#define CopyObjectFrameTilesToCanvas target_0202cf38
 /* NAMES END */
+#include "wwdiy/job_editor.h"
 typedef unsigned char u8;
-struct Canvas {
-  int data[6], x, pad, y, last;
-};
-struct Frame {
-  int object, animation, frame;
-  short x, y, w, h;
-};
 extern "C" {
-extern u8 gSaveManagerHigh[];
-void ConstructImageBuffer(Canvas *), DestructImageBuffer(Canvas *),
-    InitCanvasSurface(Canvas *, int, int), FillCanvas(Canvas *, int),
-    DrawScaledObjectFrame(u8 *, Canvas *, int, int, int, int, int, int, int, int),
-    target_021e16e8(u8 *, u8 *, Canvas *, int, int, int, int, int),
-    CopyCanvasToVram(Canvas *, int, int);
-int GetSpriteTileNumber(u8 *);
+u8 *GetOffset100(u8 *game), *GetTiledPixelAddress_0200811c(u8 *pixels, int x, int y, int widthTiles);
+void SetCanvasPixel(CanvasSurface *, int, int, u8);
 }
-extern "C" {
-u8 *GetOffset100(u8 *), *GetTiledPixelAddress_0200811c(u8 *, int, int, int);
-void SetCanvasPixel(Canvas *, int, int, u8);
-Frame *GetRuleFrameEntry(u8 *, int);
-void CopyObjectFrameTilesToCanvas(u8 *, Canvas *, int, int, int, int, int);
-}
+/* The background is 192 x 128 pixels, 24 tiles wide, 4 bits a pixel. */
+#define BACKGROUND_WIDTH_TILES 24
 
-extern "C" void SampleRuleBackgroundPreview(
-    u8 *s, u8 *save, Canvas *c, int x, int y, int width, int height, int step) {
+/* Copies an area of the game's background into `canvas`, taking every
+ * `step`-th pixel (1 full size, 2 half size), from the canvas's clip
+ * origin (clipLeft, clipTop) on. Does nothing for step 0 or a game
+ * without background. */
+extern "C" void CopyBackgroundArea(
+    JobEditor *editor, u8 *game, CanvasSurface *canvas, int x, int y, int width, int height, int step) {
   if (!step)
     return;
-  u8 *data = GetOffset100(save);
-  if (!data)
+  u8 *pixels = GetOffset100(game);
+  if (!pixels)
     return;
-  int cx = c->x, cy = c->y;
-  int w = width / step, h = height / step;
-  for (int row = 0; row < h; row++) {
-    for (int col = 0; col < w; col++) {
-      int sx = col * step + x;
+  int left = canvas->clipLeft, top = canvas->clipTop;
+  int columns = width / step, rows = height / step;
+  for (int row = 0; row < rows; row++) {
+    for (int column = 0; column < columns; column++) {
+      int sourceX = column * step + x;
       u8 color;
-      if (sx & 1)
-        color = *GetTiledPixelAddress_0200811c(data, sx, y + row * step, 24) >> 4;
+      /* Two pixels a byte, the even one in the low nibble. */
+      if (sourceX & 1)
+        color = *GetTiledPixelAddress_0200811c(pixels, sourceX, y + row * step, BACKGROUND_WIDTH_TILES) >> 4;
       else
-        color = *GetTiledPixelAddress_0200811c(data, sx, y + row * step, 24) & 15;
-      SetCanvasPixel(c, cx + col, cy + row, color);
+        color = *GetTiledPixelAddress_0200811c(pixels, sourceX, y + row * step, BACKGROUND_WIDTH_TILES) & 15;
+      SetCanvasPixel(canvas, left + column, top + row, color);
     }
   }
 }

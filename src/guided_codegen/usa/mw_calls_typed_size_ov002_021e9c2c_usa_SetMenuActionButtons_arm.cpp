@@ -6,117 +6,101 @@
 #define SetControlOffsetYAndRefresh target_0200f67c
 #define SetWidgetPositionX target_0200f5e0
 #define SetAnimationActive target_0200ee2c
-#define ResetWidgetCallbacks target_021e9ab0
+#define SetWidgetListEnabled target_021e9ab0
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
+#include "wwdiy/shop.h"
+
 extern "C" {
-extern MemberCallbackRecord target_021ef7c0[];
-extern int target_021a2c60, target_021a2be0;
-extern u8 target_021a2b67, target_021efff0[], target_021ed51c[],
-    target_021ed55c[], target_021f0030[];
-void InitMenuButtonFromLayout(u8 *, u8 *, u8 *), SetControlOffsetYAndRefresh(u8 *, int),
-    SetWidgetPositionX(u8 *, int), SetWidgetPositionY(u8 *, int),
-    SetControlVisibility(u8 *, int), SetAnimationActive(u8 *, int),
-    ResetWidgetCallbacks(u8 *, u8 *, int, MemberCallbackRecord);
+extern MemberCallbackRecord gShopSteps[];
+extern int gShopEntryMode, gShopOption;
+/* data_021a2b67: set by the screen that requests the shop (entry mode 2). */
+extern u8 target_021a2b67;
+/* Layout records (MenuLayout) of the action buttons, ov002 data. */
+extern u8 target_021efff0[], target_021ed51c[], target_021ed55c[], target_021f0030[];
+void InitMenuButtonFromLayout(ShopScene *, MenuSprite *, u8 *), SetControlOffsetYAndRefresh(MenuSprite *, int),
+    SetWidgetPositionX(MenuSprite *, int), SetWidgetPositionY(MenuSprite *, int),
+    SetControlVisibility(MenuSprite *, int), SetAnimationActive(MenuSprite *, int),
+    SetWidgetListEnabled(ShopScene *, SceneList *, int, MemberCallbackRecord);
 }
 
-extern "C" void
-SetMenuActionButtons(u8 *scene, int active, int mode,
-                                        MemberCallbackRecord callback) {
+/* Sets the press callback of `sprite` to gShopSteps[step] with the stored
+ * adjustment. */
+#define SET_PRESS(sprite, step)                                     \
+  {                                                                 \
+    MemberCallbackRecord cb = gShopSteps[step];                     \
+    cb.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;              \
+    *(MemberCallbackRecord *)&(sprite).press = cb;                  \
+  }
+
+/* Sets up the two action buttons (actionButtons[0] and [1]) for button set
+ * `set` when `active`, then enables or disables the action list with
+ * `callback` and shows both buttons, animated while `active`. The sets and
+ * the steps their buttons run (gShopSteps index: name):
+ *   2 a booth: [0] 11 StartDefaultMenuCursorTransition (ExitShop) in entry
+ *     mode 2 without data_021a2b67, otherwise 127 SetUpMenuSelectionScreen
+ *     (58 pixels lower); [1] 20 FocusSelectedMenuSlot at x 58, unlocked.
+ *   3 booth 3: [0] 43 SetUpMenuSelectionScreen, [1] 113
+ *     HandleMenuSlotZoomButton, unlocked.
+ *   4 the shelf: in entry mode 2 [0] 10 SaveSelectedEntryAndRefresh and [1]
+ *     146 ChooseMenuEntryCursorCallback, otherwise [0] 105
+ *     UpdateSceneControls_021e4258 and [1] 102 ShowShopRecordResult; [1]
+ *     at y 32, locked.
+ *   5, 6 the ranking and view 6: [0] 42 func_ov002_021e381c, [1] 98
+ *     UpdateSelectedEntryStatus, shown only for gShopOption 0, locked. */
+extern "C" void SetMenuActionButtons(ShopScene *scene, int active, int set, MemberCallbackRecord callback) {
   if (active) {
-    switch (mode) {
+    switch (set) {
     case 2:
-      if (target_021a2c60 == 2 && !target_021a2b67) {
-        InitMenuButtonFromLayout(scene, scene + 67332, target_021efff0);
-        {
-          MemberCallbackRecord cb = target_021ef7c0[11];
-          cb.encodedThisAdjustment -= 112;
-          *(MemberCallbackRecord *)(scene + 67440) = cb;
-        }
+      if (gShopEntryMode == 2 && !target_021a2b67) {
+        InitMenuButtonFromLayout(scene, &scene->actionButtons[0], target_021efff0);
+        SET_PRESS(scene->actionButtons[0], 11)
       } else {
-        InitMenuButtonFromLayout(scene, scene + 67332, target_021ed51c);
-        {
-          MemberCallbackRecord cb = target_021ef7c0[127];
-          cb.encodedThisAdjustment -= 112;
-          *(MemberCallbackRecord *)(scene + 67440) = cb;
-        }
-        SetControlOffsetYAndRefresh(scene + 0x10704, 58);
+        InitMenuButtonFromLayout(scene, &scene->actionButtons[0], target_021ed51c);
+        SET_PRESS(scene->actionButtons[0], 127)
+        SetControlOffsetYAndRefresh(&scene->actionButtons[0], 58);
       }
-      InitMenuButtonFromLayout(scene, scene + 67700, target_021ed55c);
-      {
-        MemberCallbackRecord cb = target_021ef7c0[20];
-        cb.encodedThisAdjustment -= 112;
-        *(MemberCallbackRecord *)(scene + 67808) = cb;
-      }
-      SetWidgetPositionX(scene + 0x10874, 58);
-      scene[0x10894] &= ~128;
+      InitMenuButtonFromLayout(scene, &scene->actionButtons[1], target_021ed55c);
+      SET_PRESS(scene->actionButtons[1], 20)
+      SetWidgetPositionX(&scene->actionButtons[1], 58);
+      scene->actionButtons[1].flags &= ~SCENE_CONTROL_LOCKED;
       break;
-    case 3: {
-      MemberCallbackRecord cb = target_021ef7c0[43];
-      cb.encodedThisAdjustment -= 112;
-      *(MemberCallbackRecord *)(scene + 67440) = cb;
-    }
-      {
-        MemberCallbackRecord cb = target_021ef7c0[113];
-        cb.encodedThisAdjustment -= 112;
-        *(MemberCallbackRecord *)(scene + 67808) = cb;
-      }
-      scene[0x10894] &= ~128;
+    case 3:
+      SET_PRESS(scene->actionButtons[0], 43)
+      SET_PRESS(scene->actionButtons[1], 113)
+      scene->actionButtons[1].flags &= ~SCENE_CONTROL_LOCKED;
       break;
     case 4:
-      if (target_021a2c60 == 2) {
-        InitMenuButtonFromLayout(scene, scene + 67332, target_021ed51c);
-        {
-          MemberCallbackRecord cb = target_021ef7c0[10];
-          cb.encodedThisAdjustment -= 112;
-          *(MemberCallbackRecord *)(scene + 67440) = cb;
-        }
-        InitMenuButtonFromLayout(scene, scene + 67700, target_021f0030);
-        {
-          MemberCallbackRecord cb = target_021ef7c0[146];
-          cb.encodedThisAdjustment -= 112;
-          *(MemberCallbackRecord *)(scene + 67808) = cb;
-        }
-        SetWidgetPositionY(scene + 0x10874, 32);
-        scene[0x10894] |= 128;
+      if (gShopEntryMode == 2) {
+        InitMenuButtonFromLayout(scene, &scene->actionButtons[0], target_021ed51c);
+        SET_PRESS(scene->actionButtons[0], 10)
+        InitMenuButtonFromLayout(scene, &scene->actionButtons[1], target_021f0030);
+        SET_PRESS(scene->actionButtons[1], 146)
+        SetWidgetPositionY(&scene->actionButtons[1], 32);
+        scene->actionButtons[1].flags |= SCENE_CONTROL_LOCKED;
       } else {
-        InitMenuButtonFromLayout(scene, scene + 67332, target_021efff0);
-        {
-          MemberCallbackRecord cb = target_021ef7c0[105];
-          cb.encodedThisAdjustment -= 112;
-          *(MemberCallbackRecord *)(scene + 67440) = cb;
-        }
-        InitMenuButtonFromLayout(scene, scene + 67700, target_021f0030);
-        {
-          MemberCallbackRecord cb = target_021ef7c0[102];
-          cb.encodedThisAdjustment -= 112;
-          *(MemberCallbackRecord *)(scene + 67808) = cb;
-        }
-        SetWidgetPositionY(scene + 0x10874, 32);
-        scene[0x10894] |= 128;
+        InitMenuButtonFromLayout(scene, &scene->actionButtons[0], target_021efff0);
+        SET_PRESS(scene->actionButtons[0], 105)
+        InitMenuButtonFromLayout(scene, &scene->actionButtons[1], target_021f0030);
+        SET_PRESS(scene->actionButtons[1], 102)
+        SetWidgetPositionY(&scene->actionButtons[1], 32);
+        scene->actionButtons[1].flags |= SCENE_CONTROL_LOCKED;
       }
       break;
     case 5:
-    case 6: {
-      MemberCallbackRecord cb = target_021ef7c0[42];
-      cb.encodedThisAdjustment -= 112;
-      *(MemberCallbackRecord *)(scene + 67440) = cb;
-    }
-      {
-        MemberCallbackRecord cb = target_021ef7c0[98];
-        cb.encodedThisAdjustment -= 112;
-        *(MemberCallbackRecord *)(scene + 67808) = cb;
-      }
-      SetControlVisibility(scene + 0x10874, target_021a2be0 == 0);
-      scene[0x10894] |= 128;
+    case 6:
+      SET_PRESS(scene->actionButtons[0], 42)
+      SET_PRESS(scene->actionButtons[1], 98)
+      SetControlVisibility(&scene->actionButtons[1], gShopOption == 0);
+      scene->actionButtons[1].flags |= SCENE_CONTROL_LOCKED;
       break;
     }
   }
-  ResetWidgetCallbacks(scene, scene + 0x1062c, active, callback);
+  SetWidgetListEnabled(scene, &scene->actionList, active, callback);
   for (int i = 0; i < 2; i++) {
-    u8 *widget = scene + 0x10704 + i * 368;
-    SetControlVisibility(widget, 1);
-    SetAnimationActive(widget, active);
+    MenuSprite *button = &scene->actionButtons[i];
+    SetControlVisibility(button, 1);
+    SetAnimationActive(button, active);
   }
 }

@@ -1,14 +1,16 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DestroySceneComponentBuffers main_02040b74_usa_cppvirtual
+#define ReleaseCase main_02040b74_usa_cppvirtual
 #define ReleaseImageBuffer target_01ff8364
 #define ReleaseTileBuffer target_02008dec
 #define FreeDynamicBuffer target_020079c0
 /* NAMES END */
+#include "wwdiy/menu_ui.h"
 typedef unsigned int u32;
 
-typedef unsigned char undefined;
-struct DispatchSlot9 {
+/* The list's virtual methods up to slot 9, which releases the attached
+ * controls. */
+struct ListMethods {
     virtual void method_0();
     virtual void method_1();
     virtual void method_2();
@@ -18,24 +20,25 @@ struct DispatchSlot9 {
     virtual void method_6();
     virtual void method_7();
     virtual void method_8();
-    virtual int method_9(...);
+    virtual int releaseChildren(...);
 };
 extern "C" void ReleaseImageBuffer(...);
 extern "C" void FreeDynamicBuffer(...);
 extern "C" void ReleaseTileBuffer(...);
 
-extern "C" void DestroySceneComponentBuffers(undefined *arg0)
+/* Release (CCase virtual slot 20): clears `loaded`, frees the palette, the
+ * four images and the two tilemaps, then releases the attached controls. */
+extern "C" void ReleaseCase(CreationCase *box)
 
 {
-  arg0[0x1c4] = 0;
-  FreeDynamicBuffer(arg0 + 0xdc);
-  ReleaseImageBuffer(arg0 + 0xe8);
-  ReleaseImageBuffer(arg0 + 0x110);
-  ReleaseImageBuffer(arg0 + 0x138);
-  ReleaseImageBuffer(arg0 + 0x160);
-  ReleaseTileBuffer(arg0 + 0x188);
-  ReleaseTileBuffer(arg0 + 0x19c);
-  ((DispatchSlot9 *)(arg0))->method_9();
+  box->loaded = 0;
+  FreeDynamicBuffer(&box->palette);
+  ReleaseImageBuffer(&box->titleImage);
+  ReleaseImageBuffer(&box->image110);
+  ReleaseImageBuffer(&box->image138);
+  ReleaseImageBuffer(&box->image160);
+  ReleaseTileBuffer(&box->tilemap);
+  ReleaseTileBuffer(&box->tilemap19C);
+  ((ListMethods *)(box))->releaseChildren();
   return;
 }
-

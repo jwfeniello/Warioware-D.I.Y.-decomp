@@ -4,7 +4,7 @@
 #define ConstructWidgetList_02011758 target_02011758
 #define DestructWidget_02012898 target_02012898
 #define ConstructMenuControlBaseB target_0200feb4
-#define ConstructSceneControlBase target_02008c18
+#define ConstructTilemap target_02008c18
 #define ConstructImageBuffer target_01ff81c4
 #define ConstructDerivedObject target_02011b58
 #define InitCallbackWidget target_02011bc0
@@ -19,8 +19,8 @@
 #define ConstructResourceHandle target_0200138c
 #define ConstructWidget_0200dcd0 target_0200dcd0
 #define ConstructListControl target_02011f90
-#define ConstructSceneTextWidget target_02045d24
-#define InitPromptSprite target_02046ad8
+#define ConstructMask target_02045d24
+#define ConstructEventProc target_02046ad8
 #define LoadOwnPatternsAndStamps target_021f605c
 /* NAMES END */
 typedef unsigned char u8;
@@ -35,7 +35,7 @@ void ConstructImageBuffer(u8 *);
 void DestructImageBuffer(u8 *);
 void ConstructResourceHandle(u8 *);
 void InitSoundHandle(u8 *);
-void ConstructSceneControlBase(u8 *);
+void ConstructTilemap(u8 *);
 void ConstructWidget_0200dcd0(u8 *);
 void ConstructMenuControlBaseB(u8 *);
 void ConstructWidgetList_02011758(u8 *);
@@ -48,8 +48,8 @@ void DestructWidget_020129c0(u8 *);
 void ConstructMenuWidget(u8 *);
 void FreeImageBufferB(u8 *);
 void InitWidgetArray(u8 *);
-void ConstructSceneTextWidget(u8 *);
-void InitPromptSprite(u8 *);
+void ConstructMask(u8 *);
+void ConstructEventProc(u8 *);
 void LoadOwnPatternsAndStamps(u8 *);
 }
 
@@ -70,20 +70,20 @@ extern "C" u8 *ConstructSceneWidgetArrays(u8 *s) {
   ConstructImageBuffer(s + 0x263C);
   ConstructArrayElements((s + 0x2664), 0xE, 0x28, ConstructImageBuffer, DestructImageBuffer);
   ConstructArrayElements((s + 0x2894), 0xB, 0x28, ConstructImageBuffer, DestructImageBuffer);
-  ConstructSceneControlBase(s + 0x2A4C);
-  ConstructSceneControlBase(s + 0x2A60);
-  ConstructSceneControlBase(s + 0x2A74);
-  ConstructSceneControlBase(s + 0x2A88);
-  ConstructSceneControlBase(s + 0x2A9C);
-  ConstructSceneControlBase(s + 0x2AB0);
-  ConstructSceneControlBase(s + 0x2AC4);
-  ConstructSceneControlBase(s + 0x2AD8);
-  ConstructSceneControlBase(s + 0x2AEC);
-  ConstructSceneControlBase(s + 0x2B00);
-  ConstructSceneControlBase(s + 0x2B14);
-  ConstructSceneControlBase(s + 0x2B28);
-  ConstructSceneControlBase(s + 0x2B3C);
-  ConstructSceneControlBase(s + 0x2B50);
+  ConstructTilemap(s + 0x2A4C);
+  ConstructTilemap(s + 0x2A60);
+  ConstructTilemap(s + 0x2A74);
+  ConstructTilemap(s + 0x2A88);
+  ConstructTilemap(s + 0x2A9C);
+  ConstructTilemap(s + 0x2AB0);
+  ConstructTilemap(s + 0x2AC4);
+  ConstructTilemap(s + 0x2AD8);
+  ConstructTilemap(s + 0x2AEC);
+  ConstructTilemap(s + 0x2B00);
+  ConstructTilemap(s + 0x2B14);
+  ConstructTilemap(s + 0x2B28);
+  ConstructTilemap(s + 0x2B3C);
+  ConstructTilemap(s + 0x2B50);
   InitSoundHandle(s + 0x2B64);
   InitSoundHandle(s + 0x2B6C);
   InitSoundHandle(s + 0x2B74);
@@ -151,10 +151,10 @@ extern "C" u8 *ConstructSceneWidgetArrays(u8 *s) {
   ConstructArrayElements((s + 0x1B240), 4, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
   ConstructWidgetList_02011758(s + 0x1B800);
   ConstructWidget_0200dcd0(s + 0x1B970);
-  ConstructSceneTextWidget(s + 0x1BA38);
+  ConstructMask(s + 0x1BA38);
   ConstructListControl(s + 0x1BE28);
   ConstructWidgetList_02011758(s + 0x1BF04);
-  InitPromptSprite(s + 0x1C074);
+  ConstructEventProc(s + 0x1C074);
   ConstructWidgetList_02011758(s + 0x1C380);
   ConstructWidgetList_02011758(s + 0x1C4F0);
   ConstructWidgetList_02011758(s + 0x1C660);

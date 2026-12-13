@@ -6,7 +6,7 @@
 #define UpdateTransferPromptChoice target_022004ac
 #define Transfer_Call02021ae8 target_02026584
 #define IsTransferWidgetActive target_02202b54
-#define HideTransferPromptControls target_020387d4
+#define CancelPromptWindow target_020387d4
 #define PlaySoundEffectAlt target_02005bb0
 #define SetTransferPromptCallback target_021fc004
 /* NAMES END */
@@ -17,7 +17,7 @@ extern MemberCallbackRecord target_02204fa0[], gNoCallback;
 extern u8 *target_021a2b90;
 int MarkTransferPromptRequestAndCheckIdle(u8 *), GetTransferContext_020263b8(), UpdateTransferPromptChoice(u8 *, int, int),
     Transfer_Call02021ae8(int, int), IsTransferWidgetActive(u8 *);
-void HideTransferPromptControls(u8 *), PlaySoundEffectAlt(u8 *, int),
+void CancelPromptWindow(u8 *), PlaySoundEffectAlt(u8 *, int),
     SetTransferPromptCallback(u8 *, int, MemberCallbackRecord);
 }
 
@@ -35,7 +35,7 @@ extern "C" void AdvanceTimedTransferPrompt(u8 *s) {
     return;
   if (IsTransferWidgetActive(s)) {
     *(MemberCallbackRecord *)(s + 0x158) = gNoCallback;
-    HideTransferPromptControls(s);
+    CancelPromptWindow(s);
     PlaySoundEffectAlt(s + 0x4bb80, 15);
   }
   MemberCallbackRecord action = target_02204fa0[118];

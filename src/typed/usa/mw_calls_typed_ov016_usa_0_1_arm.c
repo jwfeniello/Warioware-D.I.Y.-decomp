@@ -1,38 +1,45 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SelectControlIfChanged ov016_021e10e0_usa_typed
-#define SelectEntryAndRefresh ov016_021e1140_usa_typed
+#define PressShipLogoStyle ov016_021e10e0_usa_typed
+#define PressShipLock ov016_021e1140_usa_typed
 #define ActivateButtonAndPlaySound target_02037bd4
-#define UpdateScenePaletteButton target_021e37c4
-#define DrawSelectedEntryMessage target_021e3aa0
+#define SelectShipLogoStyle target_021e37c4
+#define SelectShipLock target_021e3aa0
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/ship_screen.h"
 
 extern void ActivateButtonAndPlaySound();
-extern void UpdateScenePaletteButton();
-extern void DrawSelectedEntryMessage();
+extern void SelectShipLogoStyle();
+extern void SelectShipLock();
+/* gShipKind read through its absolute address, as the matched source does:
+ * the build has no relocation for it here, so the symbol can't be used. */
+#define SHIP_KIND_AT_ADDRESS (*(unsigned int *)0x21a2c90u)
 
-void  SelectControlIfChanged(void *a1, void *a2)
+/* Press handler of a logo style: selects style `button->id` unless it is
+ * already selected, and shows the button pressed (animation 1 when the
+ * logo has the package's colour). */
+void PressShipLogoStyle(ShipScreen *ship, ShipSprite *button)
 {
-  int v4; 
+  int choice;
 
-  v4 = *((unsigned char *)a2 + 188);
-  if ( *((u32 *)a1 + 12725) != v4 )
+  choice = button->id;
+  if ( ship->logoStyle != choice )
   {
-    UpdateScenePaletteButton(a1, v4);
-    ActivateButtonAndPlaySound((int)a1, a2, (*(u32 *)0x21a2c90u), *((u32 *)a1 + 12722) == *((u32 *)a1 + 12724), 0);
+    SelectShipLogoStyle(ship, choice);
+    ActivateButtonAndPlaySound((int)ship, button, SHIP_KIND_AT_ADDRESS, ship->color == ship->logoColor, 0);
   }
 }
 
-void  SelectEntryAndRefresh(void *a1, void *a2)
+/* Press handler of an import setting: selects setting `button->id` unless
+ * it is already selected. */
+void PressShipLock(ShipScreen *ship, ShipSprite *button)
 {
-  int v4; 
+  int choice;
 
-  v4 = *((unsigned char *)a2 + 188);
-  if ( *((u32 *)a1 + 12726) != v4 )
+  choice = button->id;
+  if ( ship->lock != choice )
   {
-    DrawSelectedEntryMessage(a1, v4);
-    ActivateButtonAndPlaySound((int)a1, a2, (*(u32 *)0x21a2c90u), 0, 0);
+    SelectShipLock(ship, choice);
+    ActivateButtonAndPlaySound((int)ship, button, SHIP_KIND_AT_ADDRESS, 0, 0);
   }
 }
-

@@ -1,67 +1,74 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define PlaySceneInstrumentVoice ov027_021e0c74_usa_PlaySceneInstrumentVoice
+#define PlayRecordDjNote ov027_021e0c74_usa_PlaySceneInstrumentVoice
 #define SetEntryAnimation target_02011960
+#define ShiftLeft6 target_020346b8
+#define GetTempoScaledValue target_02034698
 #define NNS_SndArcPlayerStartSeqArcEx target_0208e9f8
 #define NNS_SndPlayerSetVolume target_0208c368
 #define SndPlayerSetTrackPan target_0208c3d0
 #define NNS_SndPlayerSetTempoRatio target_0208c3f0
 #define NNS_SndPlayerSetTrackPitch target_0208c3b0
-#define ShiftLeft6 target_020346b8
-#define GetTempoScaledValue target_02034698
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/record_dj.h"
 extern "C" {
-extern u8 *target_021cb850, target_021e1454[], target_0219f010[];
-extern signed char target_021e145c[];
-void SetEntryAnimation(u8 *, int, int),
-    NNS_SndArcPlayerStartSeqArcEx(u8 *, int, int, int, int, int), NNS_SndPlayerSetVolume(u8 *, int),
-    SndPlayerSetTrackPan(u8 *, int, int), NNS_SndPlayerSetTempoRatio(u8 *, int),
-    NNS_SndPlayerSetTrackPitch(u8 *, int, int);
+extern u8 gRecordDjVolumeValues[], target_0219f010[];
+extern signed char gRecordDjPanValues[];
+void SetEntryAnimation(void *, int, int),
+    NNS_SndArcPlayerStartSeqArcEx(void *, int, int, int, int, int), NNS_SndPlayerSetVolume(void *, int),
+    SndPlayerSetTrackPan(void *, int, int), NNS_SndPlayerSetTempoRatio(void *, int),
+    NNS_SndPlayerSetTrackPitch(void *, int, int);
+/* ShiftLeft6(bpm, pitch) returns pitch << 6, the track pitch of `pitch`
+ * semitones; GetTempoScaledValue(bpm, pitch) the tempo ratio (256 for
+ * 120 BPM) of the BPM raised by `pitch` (ApplyPitchScale). */
 int ShiftLeft6(int, int), GetTempoScaledValue(int, int);
 }
-struct AudioState {
-  u8 padding[0xd12c];
-  u8 handles[4][8];
-};
 
-extern "C" void PlaySceneInstrumentVoice(u8 *s, int track,
-                                                            int sequence,
-                                                            int channel,
-                                                            int note) {
+/* Plays a note of melodic track `track` of pattern `pattern` of the record
+ * on sequence player `player` (11 + track), with the track's instrument
+ * (sequence archive instrument / 8, sequence note + 25 * (instrument % 8)),
+ * volume (scaled by the volume knob), pan, and the record's tempo and
+ * pitch raised by the pitch knob. It lights the speaker on the pan's side
+ * and raises the track's level meter. As ov007's PlayRecordInstrumentVoice
+ * with the pitch added. */
+extern "C" void PlayRecordDjNote(RecordDj *dj, int pattern,
+                                         int player, int track, int note) {
   u8 strength;
   u8 pan;
-  u8 **record = &target_021cb850;
-  u8 *voice = *record + 0x107 + track * 0x114;
-  strength = (voice + channel)[0x100];
-  u8 level = (target_021e1454[strength] * (*(int *)(s + 0xd1c0))) >> 12;
-  pan = (voice + channel)[0x105];
+  RecordFile **record = &gSaveWriteRecord;
+  MusicPattern *voice = &(*record)->song.patterns[pattern];
+  strength = voice->volume[track];
+  u8 level = (gRecordDjVolumeValues[strength] * dj->volume) >> 12;
+  pan = voice->pan[track];
   if (level) {
     if (pan <= 2)
-      SetEntryAnimation(s + 0xa4f0, 0, 1);
+      SetEntryAnimation(&dj->speakers[0], 0, 1);
     if (pan >= 2)
-      SetEntryAnimation(s + 0xa660, 0, 1);
+      SetEntryAnimation(&dj->speakers[1], 0, 1);
   }
   if (strength)
-    ((int *)(s + 0xd170))[channel] = strength << 12;
-  if (((int *)(s + 0xd170))[channel] > 16384)
-    ((int *)(s + 0xd170))[channel] = 16384;
-  if (target_0219f010[208]) {
-    int instrument = (voice + channel)[0x10a];
-    NNS_SndArcPlayerStartSeqArcEx(((AudioState *)s)->handles[channel], sequence, -1, -1,
-                    instrument / 8, note + (instrument % 8) * 25);
-    NNS_SndPlayerSetVolume(((AudioState *)s)->handles[channel], level);
-    SndPlayerSetTrackPan(((AudioState *)s)->handles[channel], 65535,
-                    target_021e145c[pan]);
+    dj->levels[track] = strength << 12;
+  if (dj->levels[track] > 16384)
+    dj->levels[track] = 16384;
+  if (target_0219f010[RECORD_DJ_SYSTEM_SOUND_ON]) {
+    int instrument = (u8)voice->instrument[track];
+    NNS_SndArcPlayerStartSeqArcEx(dj->voices[track], player, -1, -1,
+                    instrument / MUSIC_INSTRUMENT_GROUP,
+                    note + (instrument % MUSIC_INSTRUMENT_GROUP) * MUSIC_NOTE_SLOTS);
+    NNS_SndPlayerSetVolume(dj->voices[track], level);
+    SndPlayerSetTrackPan(dj->voices[track], 65535, gRecordDjPanValues[pan]);
     int tempo;
-    int speed;
-    int pitch;
+    int pitchShift;
+    int tempoRatio;
     u8 *output;
-    tempo = (*record)[257];
-    tempo = tempo == -1 ? 120 : tempo * 10 + 60;
-    speed = ShiftLeft6(tempo, *(int *)(s + 0xd1d0));
-    pitch = GetTempoScaledValue(tempo, *(int *)(s + 0xd1d0));
-    output = s + 0xd12c + channel * 8;
-    NNS_SndPlayerSetTempoRatio(output, pitch);
-    NNS_SndPlayerSetTrackPitch(output, 65535, speed);
+    tempo = RECORD_DJ_UBYTE((*record)->song.tempo);
+    /* Never true: the tempo is read unsigned. */
+    tempo = tempo == -1 ? RECORD_DEFAULT_BPM : MUSIC_TEMPO_BPM(tempo);
+    pitchShift = ShiftLeft6(tempo, dj->pitch);
+    tempoRatio = GetTempoScaledValue(tempo, dj->pitch);
+    /* &dj->voices[track], computed again from the scene's address; the
+     * member expression reuses the one above and compiles differently. */
+    output = (u8 *)dj + RECORD_DJ_VOICES_OFFSET + track * 8;
+    NNS_SndPlayerSetTempoRatio(output, tempoRatio);
+    NNS_SndPlayerSetTrackPitch(output, 65535, pitchShift);
   }
 }

@@ -1,23 +1,27 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ApplyLayerScrollAndInvokeCallback main_02040c88_usa_callback_event
+#define ScrollCaseAndNotify main_02040c88_usa_callback_event
 #define gNoCallback target_020bfc00
-#define ApplyLayerScrollAndClip target_02040d04
+#define ScrollCase target_02040d04
 /* NAMES END */
+#include "wwdiy/menu_ui.h"
 typedef unsigned char u8;
 struct Receiver {};
 typedef void (Receiver::*Callback)(void *);
 extern "C" Callback gNoCallback;
-extern "C" void ApplyLayerScrollAndClip(void *, void *);
+extern "C" void ScrollCase(CreationCase *box, MenuSprite *control);
 
-extern "C" void ApplyLayerScrollAndInvokeCallback(u8 *self, u8 *other)
+/* Scrolls and clips the case by the control (ScrollCase),
+ * clears the control's step and done callbacks, then runs the case's
+ * onScroll. */
+extern "C" void ScrollCaseAndNotify(CreationCase *box, MenuSprite *control)
 {
-    ApplyLayerScrollAndClip(self, other);
-    if (other) {
-        *(Callback *)(other + 0x5c) = gNoCallback;
-        *(Callback *)(other + 0xb4) = gNoCallback;
+    ScrollCase(box, control);
+    if (control) {
+        *(Callback *)&control->step = gNoCallback;
+        *(Callback *)&control->done = gNoCallback;
     }
-    Receiver *obj;
-    if (*(Callback *)(self + 0x2b4) && (obj = *(Receiver **)(self + 0x2b0)) != 0) {
-        (obj->*(*(Callback *)(self + 0x2b4)))(self);
+    Receiver *receiver;
+    if (*(Callback *)&box->onScroll && (receiver = (Receiver *)box->receiver) != 0) {
+        (receiver->*(*(Callback *)&box->onScroll))(box);
     }
 }

@@ -1,9 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CallMember38Virtual08_021dea5c ov010_021dea5c_usa_idavirtual
+#define DrawDiyData ov010_021dea5c_usa_idavirtual
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/diy_data.h"
 
+/* The scene's control (base.control) seen as a C++ object: only its
+ * virtual slot 8 is called here, DrawWidgetChildren in the control's
+ * vtable (data_ov010_021e2004). */
 struct VirtualInterface0 {
     virtual void method_0();
     virtual void method_1();
@@ -16,8 +19,10 @@ struct VirtualInterface0 {
     virtual void invoke();
 };
 
-extern "C" void  CallMember38Virtual08_021dea5c(void *a1)
+/* Slot 9 of the scene's vtable (data_ov010_021e1fa4): calls the control's
+ * DrawWidgetChildren, so it probably draws the screen (the same function
+ * as the cppvirtual source). */
+extern "C" void  DrawDiyData(DiyData *data)
 {
-  ((VirtualInterface0 *)((char *)a1 + 56))->invoke();
+  ((VirtualInterface0 *)&data->base.control)->invoke();
 }
-

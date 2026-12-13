@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ConstructSceneMenuControls main_0203a888_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define ConstructKeyboard main_0203a888_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define ConstructWidgetList_02011758 target_02011758
 #define ConstructArrayElements target_020b5f70
 #define DestructWidget_02012898 target_02012898
@@ -10,7 +10,7 @@
 #define InitSoundHandle target_02005b54
 #define ConstructMenuControlBase target_0200fe84
 #define SetControlVisibility target_0200ea20
-#define ClearGridFlags target_0203ca04
+#define ClearKeyboardText target_0203ca04
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -30,10 +30,10 @@ void * ConstructMenuControlBase(void);
 void * ConstructWidgetList_02011758(void *);
 void ConstructImageBuffer(void *);
 void SetControlVisibility(void *, s32);
-void ClearGridFlags(void *);
+void ClearKeyboardText(void *);
 void ConstructArrayElements(void *, s32, s32, void *, void *);
 
-void * ConstructSceneMenuControls(void *arg0) {
+void * ConstructKeyboard(void *arg0) {
     ConstructMenuControlBase();
     M2C_FIELD(arg0, s32 **, 0) = &target_020c1b7c;
     ConstructImageBuffer(arg0 + 0xE8);
@@ -66,7 +66,7 @@ void * ConstructSceneMenuControls(void *arg0) {
     M2C_FIELD(arg0, s16 *, 0xB628) = 0;
     M2C_FIELD(arg0, s16 *, 0xB62A) = 2;
     M2C_FIELD(arg0, s8 *, 0xB62C) = 0;
-    ClearGridFlags(arg0);
+    ClearKeyboardText(arg0);
     M2C_FIELD(arg0, Copy2 *, 0xb630) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
     M2C_FIELD(arg0, Copy2 *, 0xb638) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
     M2C_FIELD(arg0, Copy2 *, 0xb640) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);

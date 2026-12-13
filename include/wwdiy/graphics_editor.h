@@ -304,13 +304,17 @@ GRAPHICS_EDITOR_SIZE(GraphicsCanvasControl, 0x4B8);
 enum GraphicsEditTarget {
     GRAPHICS_EDIT_BACKGROUND = 0,      /* 192x128 background of the microgame */
     GRAPHICS_EDIT_OBJECT = 1,          /* a frame of an object animation, 16-64 px square */
-    GRAPHICS_EDIT_RECORD_SLOT = 2,     /* GetRecordSlotData(game, target_021a2c88); 192x128 */
+    /* a panel of a comic (ov014), 192x128 at 1 bpp: GetRecordSlotData(comic,
+     * gGraphicsEditFrame) returns the panel; gGraphicsEditFrame
+     * (data_021a2c88, the frame for objects) is the panel number 0-3 here.
+     * The main names GetRecordSlotData and "record slot" predate this. */
+    GRAPHICS_EDIT_COMIC_PANEL = 2,
     /* 3-5 edit the same kinds of data with a size taken from target_021a2c84
      * and target_021a2bc0 (in 8 px units); they also load message banks
      * 0x34 and 0x35 (IsGraphicsEditTargetPart). */
     GRAPHICS_EDIT_BACKGROUND_PART = 3,
     GRAPHICS_EDIT_OBJECT_PART = 4,
-    GRAPHICS_EDIT_RECORD_SLOT_PART = 5 /* named by analogy; SetupGraphicsCanvasView loads nothing for it */
+    GRAPHICS_EDIT_COMIC_PANEL_PART = 5 /* named by analogy; SetupGraphicsCanvasView loads nothing for it */
 };
 
 /* The app state global target_021cad24. */

@@ -1,38 +1,43 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SelectRecordTabItem ov014_021e1c78_usa_SelectRecordTabItem
 #define SetEntryAnimation target_02011960
 #define MoveSpriteToObjectPos target_0200f144
-#define DrawSelectedRecordPreview target_021e1e3c
-#define RefreshRecordTabSlots target_021e1b2c
-#define UpdateRecordTabSelection target_021e1ad0
+#define DrawComicPanelPreview target_021e1e3c
+#define RefreshComicPanelButtons target_021e1b2c
+#define UpdateComicGuidePose target_021e1ad0
 /* NAMES END */
+#include "wwdiy/comic_home.h"
 typedef unsigned char u8;
 extern "C" {
-extern u8 target_021a2b6e;
-extern int target_021a2c28;
-void SetEntryAnimation(u8 *, int, int), MoveSpriteToObjectPos(u8 *, u8 *, int, int),
-    DrawSelectedRecordPreview(u8 *), RefreshRecordTabSlots(u8 *), UpdateRecordTabSelection(u8 *);
+extern u8 gComicImporting;
+extern int gComicSelectedPanel;
+void SetEntryAnimation(MenuSprite *, int, int), MoveSpriteToObjectPos(MenuSprite *, MenuSprite *, int, int),
+    DrawComicPanelPreview(ComicHome *), RefreshComicPanelButtons(ComicHome *), UpdateComicGuidePose(ComicHome *);
 }
 
-extern "C" void SelectRecordTabItem(u8 *s, int selection) {
-  *(int *)(s + 0x12968) = selection;
-  if (!target_021a2b6e) {
-    for (int i = 0; i < 4; i++)
-      SetEntryAnimation((s + 0x3e04) + (i + 4) * 0x170, 0, 0);
-    target_021a2c28 = selection;
-    MoveSpriteToObjectPos(s + 0x4984, (s + 0x3e04) + selection * 0x170, 8, 4);
-    SetEntryAnimation((s + 0x3e04) + (selection + 4) * 0x170, 1, 0);
-    if (*(int *)(s + 0x12964) == -1) {
-      DrawSelectedRecordPreview(s);
-      RefreshRecordTabSlots(s);
-      UpdateRecordTabSelection(s);
+/* Chooses `panel` (proposed ChooseComicPanel): it is shown large; its mark
+ * lights up and the cursor moves to it. Outside an import it becomes
+ * gComicSelectedPanel and, unless a panel is being copied, the buttons
+ * and the guide follow. In the import picker it is the panel to import
+ * (the cursor's id). */
+extern "C" void ov014_021e1c78_usa_SelectRecordTabItem(ComicHome *home, int panel) {
+  home->shownPanel = panel;
+  if (!gComicImporting) {
+    for (int i = 0; i < COMIC_HOME_PANELS; i++)
+      SetEntryAnimation(&home->panelSprites[COMIC_MARK + i], 0, 0);
+    gComicSelectedPanel = panel;
+    MoveSpriteToObjectPos(&home->panelSprites[COMIC_CURSOR], &home->panelSprites[panel], 8, 4);
+    SetEntryAnimation(&home->panelSprites[COMIC_MARK + panel], 1, 0);
+    if (home->copySource == -1) {
+      DrawComicPanelPreview(home);
+      RefreshComicPanelButtons(home);
+      UpdateComicGuidePose(home);
     }
   } else {
-    for (int i = 0; i < 4; i++)
-      SetEntryAnimation((s + 0x4f84) + (i + 4) * 0x170, 0, 0);
-    s[0x5bc0] = selection;
-    MoveSpriteToObjectPos(s + 0x5b04, (s + 0x4f84) + selection * 0x170, 8, 4);
-    SetEntryAnimation((s + 0x4f84) + (selection + 4) * 0x170, 1, 0);
-    DrawSelectedRecordPreview(s);
+    for (int i = 0; i < COMIC_HOME_PANELS; i++)
+      SetEntryAnimation(&home->importSprites[COMIC_MARK + i], 0, 0);
+    home->importSprites[COMIC_CURSOR].id = panel;
+    MoveSpriteToObjectPos(&home->importSprites[COMIC_CURSOR], &home->importSprites[panel], 8, 4);
+    SetEntryAnimation(&home->importSprites[COMIC_MARK + panel], 1, 0);
+    DrawComicPanelPreview(home);
   }
 }

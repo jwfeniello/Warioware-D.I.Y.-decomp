@@ -1,24 +1,25 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define AreAllSoundPatternsActive ov013_021e2044_usa_typed_bounded
-#define IsSoundPatternInactive_021dff98 target_021dff98
+#define IsRecordSongBlank ov013_021e2044_usa_typed_bounded
+#define IsRecordPatternUsed target_021dff98
 #define gSaveManagerHigh target_021cad24
 /* NAMES END */
-typedef unsigned int u32;
-typedef unsigned char u8;
+#include "wwdiy/record_home.h"
 
-extern int IsSoundPatternInactive_021dff98();
-extern u8 gSaveManagerHigh[];
+extern int IsRecordPatternUsed();
+extern SaveManagerHigh gSaveManagerHigh;
 
-int  AreAllSoundPatternsActive()
+/* Whether the record's song is blank: 1 when none of its 24 patterns is
+ * in use (IsRecordPatternUsed returns 0 for each), else 0.
+ * The name says the opposite; see the renames file. */
+int  IsRecordSongBlank()
 {
   int i; 
 
-  for ( i = 0; i < 24; ++i )
+  for ( i = 0; i < MUSIC_PATTERNS; ++i )
   {
-    if ( IsSoundPatternInactive_021dff98((void *)((*(u32 *)(gSaveManagerHigh + 0xb2c)) + 256), i) != 0 )
+    if ( IsRecordPatternUsed(&((RecordFile *)gSaveManagerHigh.writeRecord)->song, i) != 0 )
       return 0;
   }
   return 1;
 }
-

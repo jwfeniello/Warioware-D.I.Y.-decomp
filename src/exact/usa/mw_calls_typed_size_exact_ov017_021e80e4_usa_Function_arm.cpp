@@ -21,7 +21,7 @@
 #define ResetGraphicsCanvasForAssetType target_021e4ff0
 #define PlaceColorMark target_021f35e0
 #define ApplyGraphicsEditorToolMode target_021e6d18
-#define SetWidgetValueAndAnimate target_02039324
+#define ShowMessageBarText target_02039324
 #define GetMessageString target_0200c3cc
 #define SetPromptTextImmediate target_02039814
 #define SaveWidgetPositionAndReset target_0200ee98
@@ -61,7 +61,7 @@ int GetGraphicsEditTargetData(GraphicsEditor *editor, s32 a, s32 b);
 void ResetGraphicsCanvasForAssetType(GraphicsEditor *editor, s32 a, int b);
 void PlaceColorMark(GraphicsEditor *editor);
 void ApplyGraphicsEditorToolMode(GraphicsEditor *editor);
-void SetWidgetValueAndAnimate(GraphicsEditor *editor, int b);
+void ShowMessageBarText(GraphicsEditor *editor, int b);
 int GetMessageString(void *a, int b);
 void SetPromptTextImmediate(GraphicsEditor *editor, int v);
 void SaveWidgetPositionAndReset(void *a);
@@ -155,7 +155,7 @@ extern "C" void ExitGraphicsZoomedEditMode(GraphicsEditor *editor, int button)
     else
         SelectNodeEntry(&editor->toolGroup, 6);
     ApplyGraphicsEditorToolMode(editor);
-    SetWidgetValueAndAnimate(editor, 0);
+    ShowMessageBarText(editor, 0);
     SetPromptTextImmediate(editor, GetMessageString(gMessageBank, editor->subEditLarge + 0xf006b));
     SaveWidgetPositionAndReset(&editor->toolCursors[4]);
     StartSlideInFromLeft(&editor->toolCursors[4], 0x20, 8, static_cast<Base38 *>((Obj38 *)editor), *(u64 *)gNoCallback);

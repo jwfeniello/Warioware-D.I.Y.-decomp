@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DestructCalendarScene ov003_021de5d8_usa_m2c_consensus_sweep_sp2p4_byte
-#define DestroyCalendarScene ov003_021de694_usa_m2c_consensus_sweep_sp2p4_byte
+#define DestructStudioScene ov003_021de5d8_usa_m2c_consensus_sweep_sp2p4_byte
+#define DeleteStudioScene ov003_021de694_usa_m2c_consensus_sweep_sp2p4_byte
 #define DestructWidgetList_02012908 target_02012908
 #define DestructWidget_02012898 target_02012898
 #define DestroyArray target_020b6020
@@ -9,59 +9,60 @@
 #define DestroySoundHandle target_02005b70
 #define DestroyMemberAt20 target_0200cd04
 #define DestructSceneBase target_0203553c
-#define ShutdownCalendarScene target_021def6c
+#define ShutdownStudioScene target_021def6c
 #define OperatorDelete_02002878 target_02002878
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/diy_studio.h"
 
-M2C_UNK ** DestructWidgetList_02012908(M2C_UNK **);
-M2C_UNK ** DestroySceneObject(M2C_UNK **);
-extern M2C_UNK target_021dfa6c;
-extern M2C_UNK target_021dfbbc;
-extern M2C_UNK target_021dfc1c;
-extern M2C_UNK target_021dfc8c;
-s32 DestroySoundHandle(void *);
-s32 DestroyMemberAt20(void *);
-s32 DestructWidget_02012898(void *);
-void * DestructSceneBase(void *, void *);
-void OperatorDelete_02002878(void *);
-void DestroyArray(void *, s32, s32, void *);
-void ShutdownCalendarScene(void *);
+void DestructWidgetList_02012908(SceneList *list);
+void DestroySceneObject(MenuMask *window);
+/* The vtables: data_ov003_021dfbbc (the scene), 021dfc1c (its control at
+ * 0x38), 021dfc8c (the resource handle at 0x4C68); 021dfa6c is the table
+ * the scene base takes. */
+extern int target_021dfa6c;
+extern int target_021dfbbc;
+extern int target_021dfc1c;
+extern int target_021dfc8c;
+void DestroySoundHandle(void *sound);
+void DestroyMemberAt20(void *motion);
+void DestructWidget_02012898(void *sprite);
+void *DestructSceneBase(void *scene, void *vtables);
+void OperatorDelete_02002878(void *block);
+void DestroyArray(void *array, int count, int size, void *destructor);
+void ShutdownStudioScene(DiyStudio *studio);
 
-void * DestructCalendarScene(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021dfbbc;
-    M2C_FIELD(arg0, M2C_UNK **, 0x4C68) = &target_021dfc8c;
-    M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021dfc1c;
-    ShutdownCalendarScene(arg0);
-    DestroySceneObject(((void *)arg0) + 0x4874);
-    DestroySoundHandle(((void *)arg0) + 0x4858);
-    DestroyMemberAt20(((void *)arg0) + 0x47BC);
-    DestroyArray(((void *)arg0) + 0x3378, 0xE, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x32A0);
-    DestroyArray(((void *)arg0) + 0x25B0, 9, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x24D8);
-    DestructSceneBase(arg0, &target_021dfa6c);
-    return arg0;
+/* The studio scene's destructor: frees what the scene loaded, then its
+ * members in reverse order of construction, then the scene base. */
+void *DestructStudioScene(DiyStudio *studio) {
+    *(int **)&studio->base.vtable = &target_021dfbbc;
+    *(int **)&studio->virtualBaseVtable = &target_021dfc8c;
+    *(int **)&studio->base.control.vtable = &target_021dfc1c;
+    ShutdownStudioScene(studio);
+    DestroySceneObject(&studio->speech);
+    DestroySoundHandle(studio->fade.sound);
+    DestroyMemberAt20(studio->fade.motion);
+    DestroyArray(studio->infoSprites, STUDIO_INFO_SPRITES, sizeof(SceneSprite), DestructWidget_02012898);
+    DestructWidgetList_02012908(&studio->infoList);
+    DestroyArray(studio->buttons, STUDIO_BUTTONS, sizeof(SceneSprite), DestructWidget_02012898);
+    DestructWidgetList_02012908(&studio->buttonList);
+    DestructSceneBase(studio, &target_021dfa6c);
+    return studio;
 }
 
-void * DestroyCalendarScene(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021dfbbc;
-    M2C_FIELD(arg0, M2C_UNK **, 0x4C68) = &target_021dfc8c;
-    M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021dfc1c;
-    ShutdownCalendarScene(arg0);
-    DestroySceneObject(((void *)arg0) + 0x4874);
-    DestroySoundHandle(((void *)arg0) + 0x4858);
-    DestroyMemberAt20(((void *)arg0) + 0x47BC);
-    DestroyArray(((void *)arg0) + 0x3378, 0xE, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x32A0);
-    DestroyArray(((void *)arg0) + 0x25B0, 9, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x24D8);
-    DestructSceneBase(arg0, &target_021dfa6c);
-    OperatorDelete_02002878(arg0);
-    return arg0;
+/* The deleting destructor: the same, then frees the scene. */
+void *DeleteStudioScene(DiyStudio *studio) {
+    *(int **)&studio->base.vtable = &target_021dfbbc;
+    *(int **)&studio->virtualBaseVtable = &target_021dfc8c;
+    *(int **)&studio->base.control.vtable = &target_021dfc1c;
+    ShutdownStudioScene(studio);
+    DestroySceneObject(&studio->speech);
+    DestroySoundHandle(studio->fade.sound);
+    DestroyMemberAt20(studio->fade.motion);
+    DestroyArray(studio->infoSprites, STUDIO_INFO_SPRITES, sizeof(SceneSprite), DestructWidget_02012898);
+    DestructWidgetList_02012908(&studio->infoList);
+    DestroyArray(studio->buttons, STUDIO_BUTTONS, sizeof(SceneSprite), DestructWidget_02012898);
+    DestructWidgetList_02012908(&studio->buttonList);
+    DestructSceneBase(studio, &target_021dfa6c);
+    OperatorDelete_02002878(studio);
+    return studio;
 }
-

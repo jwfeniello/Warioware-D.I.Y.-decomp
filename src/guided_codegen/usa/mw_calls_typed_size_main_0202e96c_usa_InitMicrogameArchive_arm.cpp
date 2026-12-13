@@ -50,7 +50,7 @@ extern "C" int InitMicrogameArchive(u8 *game, const u8 *authorMac, int authorDay
   MusicSong *song = SONG;  // a local only here; earlier it compiles differently
   for (i = 0; i < GAME_SONG_PATTERNS; i++)
     song->patterns[i].extra[1] = 1;  // blank pattern
-  for (int i = 0; i < 5; i++)
-    game[GAME_BYTES_F680 + i] = 1;
+  for (int i = 0; i < GAME_PARTS; i++)
+    game[GAME_PART_UNPAINTED + i] = 1;
   return 1;
 }

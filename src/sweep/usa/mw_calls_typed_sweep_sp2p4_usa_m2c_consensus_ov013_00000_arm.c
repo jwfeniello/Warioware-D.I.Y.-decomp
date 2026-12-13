@@ -6,7 +6,7 @@
 #define DestructWidget_02012898 target_02012898
 #define DestructWidgetList_02012908 target_02012908
 #define DestroySoundHandle target_02005b70
-#define DestructImageBufferC target_02008c44
+#define DestructTilemap target_02008c44
 #define DestructMenuWidget target_0203aa6c
 #define DestroySceneObject target_02045da8
 #define DestructTextPanel target_02046c20
@@ -16,122 +16,86 @@
 #define DestructWidget_0203a420 target_0203a420
 #define DestructImageBuffer target_01ff81fc
 #define DestructSceneBase target_0203553c
-#define ReleaseSceneResources_021dffd4 target_021dffd4
 #define OperatorDelete_02002878 target_02002878
+#define ReleaseSceneResources_021dffd4 target_021dffd4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/record_home.h"
 
-M2C_UNK ** DestructWidgetList_02012908(M2C_UNK **);
-M2C_UNK ** DestructMenuWidget(M2C_UNK **);
-M2C_UNK ** DestroySceneObject(M2C_UNK **);
-M2C_UNK ** DestructTextPanel(M2C_UNK **);
-extern M2C_UNK target_021e358c;
-extern M2C_UNK target_021e3878;
-extern M2C_UNK target_021e38d8;
-extern M2C_UNK target_021e3948;
-s32 DestroySoundHandle(void *);
-s32 DestroyMemberAt20(void *);
-s32 DestructWidget_02012898(void *);
-s32 DestructWidget_020129c0(void *);
-s32 DestructWidgetBase_02012a18(void *);
-s32 DestructWidget_0203a420(void *);
-void * DestructImageBuffer(void *);
-void * DestructImageBufferC(void *);
-void * DestructSceneBase(void *, void *);
+/* The vtables of the scene, its virtual base and its control, and the
+ * table of vtables (VTT) passed to the SceneBase destructor. */
+extern int target_021e3878;
+extern int target_021e3948;
+extern int target_021e38d8;
+extern int target_021e358c;
+void *DestructWidgetList_02012908(void *);
+void *DestructMenuWidget(void *);
+void *DestroySceneObject(void *);
+void *DestructTextPanel(void *);
+int DestroySoundHandle(void *);
+int DestroyMemberAt20(void *);
+int DestructWidget_02012898(void *);
+int DestructWidget_020129c0(void *);
+int DestructWidgetBase_02012a18(void *);
+int DestructWidget_0203a420(void *);
+void *DestructImageBuffer(void *);
+void *DestructTilemap(void *);
+void *DestructSceneBase(void *, void *);
 void OperatorDelete_02002878(void *);
-void DestroyArray(void *, s32, s32, void *);
+void DestroyArray(void *, int, int, void *);
 void ReleaseSceneResources_021dffd4(void *);
 
-void * DestructMusicArrangeScene(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021e3878;
-    M2C_FIELD(arg0, M2C_UNK **, 0x1864C) = &target_021e3948;
-    M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021e38d8;
-    ReleaseSceneResources_021dffd4(arg0);
-    DestructMenuWidget(((void *)arg0) + 0xCFD8);
-    DestructTextPanel(((void *)arg0) + 0xCCCC);
-    DestroySceneObject(((void *)arg0) + 0xC8DC);
-    DestructWidget_02012898(((void *)arg0) + 0xC76C);
-    DestroySoundHandle(((void *)arg0) + 0xC750);
-    DestroyMemberAt20(((void *)arg0) + 0xC6B4);
-    DestructWidget_0203a420(((void *)arg0) + 0xC500);
-    DestroyArray(((void *)arg0) + 0x7A40, 0x34, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x7968);
-    DestroyArray(((void *)arg0) + 0x70C8, 6, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x6FF0);
-    DestroyArray(((void *)arg0) + 0x6470, 8, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x6398);
-    DestroyArray(((void *)arg0) + 0x6228, 1, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x6150);
-    DestroyArray(((void *)arg0) + 0x5E70, 2, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x5D98);
-    DestroyArray(((void *)arg0) + 0x5C28, 1, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x5B50);
-    DestroyArray(((void *)arg0) + 0x5870, 2, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x5798);
-    DestroyArray(((void *)arg0) + 0x30C8, 0x1B, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x2FF0);
-    DestroyArray(((void *)arg0) + 0x2A30, 4, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x2958);
-    DestroyArray(((void *)arg0) + 0x2670, 2, 0x174, DestructWidget_020129c0);
-    DestructWidgetBase_02012a18(((void *)arg0) + 0x2588);
-    DestroySoundHandle(((void *)arg0) + 0x2580);
-    DestroySoundHandle(((void *)arg0) + 0x2578);
-    DestroySoundHandle(((void *)arg0) + 0x2570);
-    DestroyArray(((void *)arg0) + 0x2550, 4, 8, DestroySoundHandle);
-    DestroyArray(((void *)arg0) + 0x2528, 2, 0x14, DestructImageBufferC);
-    DestructImageBufferC(((void *)arg0) + 0x2514);
-    DestructImageBufferC(((void *)arg0) + 0x2500);
-    DestructImageBuffer(((void *)arg0) + 0x24D8);
-    DestructSceneBase(arg0, &target_021e358c);
-    return arg0;
+/* The members in reverse order of construction, then the scene base. */
+#define DESTROY_RECORD_HOME(home)                                                       \
+    (home)->base.vtable = &target_021e3878;                                             \
+    (home)->virtualBase = &target_021e3948;                                             \
+    (home)->base.control.vtable = &target_021e38d8;                                     \
+    ReleaseSceneResources_021dffd4(home);                                               \
+    DestructMenuWidget(&(home)->keyboard);                                              \
+    DestructTextPanel(&(home)->script);                                                 \
+    DestroySceneObject(&(home)->scriptText);                                            \
+    DestructWidget_02012898(&(home)->scriptSprite);                                     \
+    DestroySoundHandle((home)->fade.sound);                                             \
+    DestroyMemberAt20((home)->fade.motion);                                             \
+    DestructWidget_0203a420(&(home)->savingWindow);                                     \
+    DestroyArray((home)->patternSprites, RECORD_HOME_PATTERN_SPRITES, sizeof(RecordHomeSprite), DestructWidget_02012898); \
+    DestructWidgetList_02012908(&(home)->patternList);                                  \
+    DestroyArray((home)->timeDigits, RECORD_HOME_TIME_DIGITS, sizeof(RecordHomeSprite), DestructWidget_02012898); \
+    DestructWidgetList_02012908(&(home)->timeList);                                     \
+    DestroyArray((home)->topSprites, RECORD_HOME_TOP_SPRITES, sizeof(RecordHomeSprite), DestructWidget_02012898); \
+    DestructWidgetList_02012908(&(home)->topList);                                      \
+    DestroyArray(&(home)->nameButton, 1, sizeof(RecordHomeSprite), DestructWidget_02012898); \
+    DestructWidgetList_02012908(&(home)->nameList);                                     \
+    DestroyArray((home)->editButtons, 2, sizeof(RecordHomeSprite), DestructWidget_02012898); \
+    DestructWidgetList_02012908(&(home)->editList);                                     \
+    DestroyArray(&(home)->makeButton, 1, sizeof(RecordHomeSprite), DestructWidget_02012898); \
+    DestructWidgetList_02012908(&(home)->makeList);                                     \
+    DestroyArray((home)->titleSprites, 2, sizeof(RecordHomeSprite), DestructWidget_02012898); \
+    DestructWidgetList_02012908(&(home)->titleList);                                    \
+    DestroyArray((home)->bars, RECORD_HOME_BARS, sizeof(RecordHomeSprite), DestructWidget_02012898); \
+    DestructWidgetList_02012908(&(home)->barList);                                      \
+    DestroyArray((home)->menuButtons, RECORD_HOME_MENU_BUTTONS, sizeof(RecordHomeSprite), DestructWidget_02012898); \
+    DestructWidgetList_02012908(&(home)->menuList);                                     \
+    DestroyArray((home)->pageTabs, RECORD_HOME_PAGES, sizeof(RecordHomeTab), DestructWidget_020129c0); \
+    DestructWidgetBase_02012a18(&(home)->pageTabGroup);                                 \
+    DestroySoundHandle(&(home)->sound2580);                                             \
+    DestroySoundHandle(&(home)->effectSound);                                           \
+    DestroySoundHandle(&(home)->rhythmSound);                                           \
+    DestroyArray((home)->trackSounds, MUSIC_MELODIC_TRACKS, sizeof(MusicSound), DestroySoundHandle); \
+    DestroyArray((home)->pageBackgrounds, RECORD_HOME_PAGES, sizeof((home)->pageBackgrounds[0]), DestructTilemap); \
+    DestructTilemap((home)->windowFrameAlt);                                       \
+    DestructTilemap((home)->windowFrame);                                          \
+    DestructImageBuffer(&(home)->windowImage);                                          \
+    DestructSceneBase(home, &target_021e358c)
+
+/* The scene's destructor. */
+void *DestructMusicArrangeScene(RecordHome *home) {
+    DESTROY_RECORD_HOME(home);
+    return home;
 }
 
-void * DestructMusicArrangeSceneDeleting(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021e3878;
-    M2C_FIELD(arg0, M2C_UNK **, 0x1864C) = &target_021e3948;
-    M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021e38d8;
-    ReleaseSceneResources_021dffd4(arg0);
-    DestructMenuWidget(((void *)arg0) + 0xCFD8);
-    DestructTextPanel(((void *)arg0) + 0xCCCC);
-    DestroySceneObject(((void *)arg0) + 0xC8DC);
-    DestructWidget_02012898(((void *)arg0) + 0xC76C);
-    DestroySoundHandle(((void *)arg0) + 0xC750);
-    DestroyMemberAt20(((void *)arg0) + 0xC6B4);
-    DestructWidget_0203a420(((void *)arg0) + 0xC500);
-    DestroyArray(((void *)arg0) + 0x7A40, 0x34, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x7968);
-    DestroyArray(((void *)arg0) + 0x70C8, 6, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x6FF0);
-    DestroyArray(((void *)arg0) + 0x6470, 8, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x6398);
-    DestroyArray(((void *)arg0) + 0x6228, 1, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x6150);
-    DestroyArray(((void *)arg0) + 0x5E70, 2, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x5D98);
-    DestroyArray(((void *)arg0) + 0x5C28, 1, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x5B50);
-    DestroyArray(((void *)arg0) + 0x5870, 2, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x5798);
-    DestroyArray(((void *)arg0) + 0x30C8, 0x1B, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x2FF0);
-    DestroyArray(((void *)arg0) + 0x2A30, 4, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(((void *)arg0) + 0x2958);
-    DestroyArray(((void *)arg0) + 0x2670, 2, 0x174, DestructWidget_020129c0);
-    DestructWidgetBase_02012a18(((void *)arg0) + 0x2588);
-    DestroySoundHandle(((void *)arg0) + 0x2580);
-    DestroySoundHandle(((void *)arg0) + 0x2578);
-    DestroySoundHandle(((void *)arg0) + 0x2570);
-    DestroyArray(((void *)arg0) + 0x2550, 4, 8, DestroySoundHandle);
-    DestroyArray(((void *)arg0) + 0x2528, 2, 0x14, DestructImageBufferC);
-    DestructImageBufferC(((void *)arg0) + 0x2514);
-    DestructImageBufferC(((void *)arg0) + 0x2500);
-    DestructImageBuffer(((void *)arg0) + 0x24D8);
-    DestructSceneBase(arg0, &target_021e358c);
-    OperatorDelete_02002878(arg0);
-    return arg0;
+/* The scene's deleting destructor: the destructor, then frees the object. */
+void *DestructMusicArrangeSceneDeleting(RecordHome *home) {
+    DESTROY_RECORD_HOME(home);
+    OperatorDelete_02002878(home);
+    return home;
 }
-

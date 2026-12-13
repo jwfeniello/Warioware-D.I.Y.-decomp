@@ -1,5 +1,4 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateSceneControls_021e0694 ov014_021e0694_usa_UpdateSceneControls
 #define SetControlVisibility target_0200ea20
 #define RestartControlAnimation target_0200f274
 #define DrawEditorPromptBackground target_02038ca0
@@ -8,27 +7,37 @@
 #define gMessageBank target_021a2760
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
+#include "wwdiy/comic_home.h"
 extern "C" {
-extern u8 target_021a2c28[];
-extern u8 target_021e2c00[];
-void SetControlVisibility(u8 *, int);
-void RestartControlAnimation(u8 *, int);
-void DrawEditorPromptBackground(u8 *, u8 *, int);
+extern MemberCallbackRecord gComicHomeCallbacks[COMIC_HOME_CALLBACKS];
 }
-extern "C" void UpdateSceneControls_021e0694(u8 *editor,
-                                                       u8 *control) {
-  ActivateButtonAndPlaySound(editor, control, 0, 1, 0);
-  *(int *)(editor + 0x12964) = *(int *)(target_021a2c28);
-  RestartControlAnimation(editor + 0x38, 8);
+/* prompt_positions.h declares the scene and controls of these calls as
+ * u8 pointers. */
+#define SCENE(home) ((u8 *)(home))
+extern "C" {
+extern int gComicSelectedPanel;
+void SetControlVisibility(SceneWidget *, int);
+void RestartControlAnimation(SceneList *, int);
+void DrawEditorPromptBackground(u8 *, CanvasSurface *, int);
+}
+
+/* The Copy button (COMIC_CB_PRESS_COPY, proposed PressCopyPanel): the
+ * chosen panel becomes the one copied (copySource); locks the scene's
+ * control, shows "Copy to where?" on the prompt background and starts
+ * copying when the control's animation ends (COMIC_CB_START_COPY). */
+extern "C" void ov014_021e0694_usa_UpdateSceneControls(ComicHome *home,
+                                                       MenuSprite *button) {
+  ActivateButtonAndPlaySound(SCENE(home), SCENE(button), 0, 1, 0);
+  home->copySource = gComicSelectedPanel;
+  RestartControlAnimation(&home->base.control, COMIC_CONTROL_FRAMES);
   {
-    MemberCallbackRecord callback =
-        *(MemberCallbackRecord *)(target_021e2c00 + 0x40);
-    callback.encodedThisAdjustment -= 112;
-    *(MemberCallbackRecord *)(editor + 0xec) = callback;
+    MemberCallbackRecord callback = gComicHomeCallbacks[COMIC_CB_START_COPY];
+    callback.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
+    *(MemberCallbackRecord *)&home->base.control.done = callback;
   }
-  *(u8 *)(editor + 0x58) = (*(u8 *)(editor + 0x58) | 128);
-  SetControlVisibility(editor + 0xc84, 1);
-  *(u8 *)(editor + 0xcb0) = ((*(u8 *)(editor + 0xcb0) & ~1) | 1);
-  int result140 = GetMessageString(gMessageBank, 1703945);
-  DrawEditorPromptBackground(editor, editor + 0x24d8, result140);
+  home->base.control.flags = (home->base.control.flags | SCENE_CONTROL_LOCKED);
+  SetControlVisibility(&home->base.widgets[0], 1);
+  *COMIC_WIDGET_ACTIVE_FLAGS(home) = ((*COMIC_WIDGET_ACTIVE_FLAGS(home) & ~1) | 1);
+  int message = GetMessageString(gMessageBank, COMIC_MSG_COPY_WHERE);
+  DrawEditorPromptBackground(SCENE(home), &home->windowImage, message);
 }

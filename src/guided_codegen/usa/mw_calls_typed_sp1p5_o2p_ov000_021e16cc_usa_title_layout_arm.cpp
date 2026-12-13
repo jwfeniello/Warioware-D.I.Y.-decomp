@@ -3,18 +3,19 @@
 #define LayoutTitleScreen ov000_021e16cc_usa_title_layout
 #define gScreens target_020c94f4
 #define SetControlVisibility target_0200ea20
-#define gPalettes target_021a0a6c
-#define gSubBg1 target_021a0b34
 #define QueueCanvasToVram target_01ff87cc
 #define SetSceneLayerParams target_02008ddc
 #define FillTilemapRange target_02008e20
-#define LoadScreenGraphicsByIndex target_021e1d7c
+#define LoadTitlePalette target_021e1d7c
+#define gSubBg1 target_021a0b34
+#define gPalettes target_021a0a6c
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadPaletteFile_02007a6c target_02007a6c
 #define CopyTilemapRectangle target_0200906c
-#define SetFadeLevelNegative target_021e1208
+#define SetTitleBrightnessDark target_021e1208
 #define ScrollIntroBackgroundRows target_021e1948
 /* NAMES END */
+#include "wwdiy/title_screen.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -22,13 +23,9 @@ typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-extern M2C_UNK gScreens;
-extern M2C_UNK gPalettes;
-extern M2C_UNK target_021a0b20;
-extern M2C_UNK gSubBg1;
-extern M2C_UNK target_021e2f9c;
+/* data_ov000_021e2f9c: the palette files. */
+extern M2C_UNK *target_021e2f9c[];
 extern "C" s32 GetSpriteShapeSizeIndex(s32);
 extern "C" u32 LoadPaletteFile_02007a6c(void *, M2C_UNK *, s32, s32, u32);
 extern "C" void QueueCanvasToVram(void *, s32, s32);
@@ -36,65 +33,89 @@ extern "C" void SetSceneLayerParams(void *, s16, s32);
 extern "C" void FillTilemapRange(void *, u16);
 extern "C" void CopyTilemapRectangle(void *, s32, s32, u32, u32, void *, s32, s32);
 extern "C" void SetControlVisibility(void *, s32);
-extern "C" void SetFadeLevelNegative(void *, s32, s32);
+extern "C" void SetTitleBrightnessDark(void *, s32, s32);
 extern "C" void ScrollIntroBackgroundRows(void *);
-extern "C" void LoadScreenGraphicsByIndex(void *, s32, s32);
+extern "C" void LoadTitlePalette(void *, s32, s32);
 
+/* A sprite's virtual slot 4 (meaning unknown; LayoutTitleScreen passes
+ * 0x78000, 120 in 20.12). */
 struct TitleSprite { virtual void a(); virtual void b(); virtual void c(); virtual void d(); virtual void position(int); };
-struct TitleBlock { u8 pad[10176]; u8 item; };
+/* images[TITLE_IMAGE_MAIN_BG1] (0x28A8), reached as 0xE8 + 0x27C0 as the
+ * retail code adds it; &title->images[24] compiles to 0xA8 + 0x2800. */
+struct TitleBlock { u8 pad[0x27C0]; u8 item; };
+#define MAIN_BG1_IMAGE(title) (&((TitleBlock *)((u8 *)(title) + 0xE8))->item)
 
-extern "C" void LayoutTitleScreen(void *arg0) {
-    s32 var_r8;
+/* Words of ScreenSettings that wwdiy/scene.h pads, by byte offset. */
+#define SCREEN_WORD(screen, offset) (*(s32 *)((u8 *)&gScreens[screen] + (offset)))
 
-    M2C_FIELD(&gScreens, s32 *, 0xB8) = 0;
-    M2C_FIELD(&gScreens, s32 *, 0x1E0) = 0;
-    M2C_FIELD(&gScreens, s32 *, 0xC0) = 0;
-    M2C_FIELD(&gScreens, s32 *, 0x1E8) = 0;
-    M2C_FIELD(&gScreens, s32 *, 0xB4) = 0;
-    M2C_FIELD(&gScreens, s32 *, 0x1DC) = 0;
-    M2C_FIELD(&gScreens, s32 *, 0xBC) = 0;
-    M2C_FIELD(&gScreens, s32 *, 0x1E4) = 0;
-    M2C_FIELD(&gScreens, s32 *, 0x10) = 0x12;
-    M2C_FIELD(&gScreens, s32 *, 0x138) = 0x13;
-    M2C_FIELD(&gScreens, s32 *, 0x68) = 0;
-    M2C_FIELD(&gScreens, s32 *, 0x13C) = 1;
-    M2C_FIELD(&gScreens, s32 *, 0x14C) = 1;
-    SetSceneLayerParams(&target_021a0b20, 3, 0);
-    FillTilemapRange(&target_021a0b20, 0U);
+/* The title's palettes, images and tilemaps. */
+#define TITLE_PALETTE_MAIN 19
+#define TITLE_PALETTE_SUB 18
+#define TITLE_IMAGE_MAIN_BG1 24
+#define TITLE_IMAGE_SUB_BG1 23
+#define TITLE_TILEMAP_SUB_BG1 30
+#define WHITE 0x7FFF
+
+/* Sets up the title (sequence step TITLE_STEP_TITLE): resets the BG0 and
+ * BG1 scroll of both screens, shows BG1 and OBJ on the main screen and BG0,
+ * BG1 and OBJ on the sub screen, clears both BG1 layers, loads the title's
+ * palettes and images, fills sub BG1 from tilemap 30, makes both
+ * backdrops white, hides the actors but the title ones (27-32), places
+ * 30 and 31, clears the scroll values, raises the background to its start
+ * and sets the fade level to 0. */
+extern "C" void LayoutTitleScreen(TitleScreen *title) {
+    s32 i;
+
+    gScreens[SCREEN_MAIN].bgScroll[0][1] = 0;
+    gScreens[SCREEN_SUB].bgScroll[0][1] = 0;
+    gScreens[SCREEN_MAIN].bgScroll[1][1] = 0;
+    gScreens[SCREEN_SUB].bgScroll[1][1] = 0;
+    gScreens[SCREEN_MAIN].bgScroll[0][0] = 0;
+    gScreens[SCREEN_SUB].bgScroll[0][0] = 0;
+    gScreens[SCREEN_MAIN].bgScroll[1][0] = 0;
+    gScreens[SCREEN_SUB].bgScroll[1][0] = 0;
+    gScreens[SCREEN_MAIN].layers = 0x12;   /* BG1, OBJ */
+    gScreens[SCREEN_SUB].layers = 0x13;    /* BG0, BG1, OBJ */
+    SCREEN_WORD(SCREEN_MAIN, 0x68) = 0;
+    gScreens[SCREEN_SUB].unknown14 = 1;
+    SCREEN_WORD(SCREEN_SUB, 0x24) = 1;
+    SetSceneLayerParams(&gSubBg0, 3, 0);
+    FillTilemapRange(&gSubBg0, 0U);
     SetSceneLayerParams(&gSubBg1, 3, 0);
     FillTilemapRange(&gSubBg1, 0U);
-    LoadScreenGraphicsByIndex(arg0, 0x14, 19);
-    QueueCanvasToVram(&((TitleBlock *)((u8 *)((u8 *)arg0)+232))->item, 0x15, 0);
-    LoadScreenGraphicsByIndex(arg0, 0x24, 18);
-    LoadPaletteFile_02007a6c((void *) ((0xC * GetSpriteShapeSizeIndex(0x24)) + (s32) &gPalettes), M2C_FIELD(&target_021e2f9c, s32 **, 0x4C), 0, 0, 0x40U);
-    QueueCanvasToVram(((u8 *)arg0) + 0x2880, 0x25, 0);
-    CopyTilemapRectangle(&gSubBg1, 0, 0, 0x20U, 0x18U, ((u8 *)arg0) + 0x2B28, 0, 0x18);
-    var_r8 = 0;
-    *M2C_FIELD(&gPalettes, s16 **, 4) = 0x7FFF;
-    *M2C_FIELD(&gPalettes, s16 **, 0x1C) = 0x7FFF;
-    M2C_FIELD(&gScreens, s32 *, 0x1E8) = 6;
+    LoadTitlePalette(title, GRAPHICS_MAIN_ENGINE | GRAPHICS_BG, TITLE_PALETTE_MAIN);
+    QueueCanvasToVram(MAIN_BG1_IMAGE(title), GRAPHICS_MAIN_ENGINE | GRAPHICS_BG | 1, 0);
+    LoadTitlePalette(title, GRAPHICS_SUB_ENGINE | GRAPHICS_BG, TITLE_PALETTE_SUB);
+    LoadPaletteFile_02007a6c(&gPalettes[GetSpriteShapeSizeIndex(GRAPHICS_SUB_ENGINE | GRAPHICS_BG)],
+                             target_021e2f9c[TITLE_PALETTE_MAIN], 0, 0, 0x40U);
+    QueueCanvasToVram(&title->images[TITLE_IMAGE_SUB_BG1], GRAPHICS_SUB_ENGINE | GRAPHICS_BG | 1, 0);
+    CopyTilemapRectangle(&gSubBg1, 0, 0, 0x20U, 0x18U, &title->tilemaps[TITLE_TILEMAP_SUB_BG1], 0, 0x18);
+    i = 0;
+    gPalettes[PALETTE_MAIN_BG].colors[PALETTE_BACKDROP] = WHITE;
+    gPalettes[PALETTE_SUB_BG].colors[PALETTE_BACKDROP] = WHITE;
+    gScreens[SCREEN_SUB].bgScroll[1][1] = 6;
     do {
-        SetControlVisibility((void *) ((var_r8 * 0x170) + (s32) (((u8 *)arg0) + 0x2CC0)), 0);
-        var_r8 += 1;
-    } while (var_r8 < 0x24);
-    SetControlVisibility(((u8 *)arg0) + 0x5390, 1);
-    SetControlVisibility(((u8 *)arg0) + 0x5500, 1);
-    SetControlVisibility(((u8 *)arg0) + 0x5670, 1);
-    M2C_FIELD(arg0, s16 *, 0x57F6) = 0x64;
-    SetControlVisibility(((u8 *)arg0) + 0x57E0, 1);
-    M2C_FIELD(arg0, s16 *, 0x5966) = 0x84;
-    SetControlVisibility(((u8 *)arg0) + 0x5950, 1);
-    SetControlVisibility(((u8 *)arg0) + 0x5AC0, 1);
-    ((TitleSprite *)((u8 *)((u8 *)arg0) + 0x5500))->position(0x78000);
-    M2C_FIELD(arg0, u16 *, 0x57D4) = (u16) (M2C_FIELD(arg0, u16 *, 0x57D4) & ~0xC00);
-    M2C_FIELD(arg0, s32 *, 0x9820) = 0;
-    M2C_FIELD(arg0, s32 *, 0x9824) = 0;
-    M2C_FIELD(arg0, s32 *, 0x9828) = 0;
-    M2C_FIELD(arg0, s8 *, 0x982C) = 0;
-    M2C_FIELD(arg0, s8 *, 0x982D) = 0;
-    ScrollIntroBackgroundRows(arg0);
-    SetFadeLevelNegative(arg0, 0x13, 0);
-    M2C_FIELD(arg0, s8 *, 0x983A) = 0;
-    M2C_FIELD(arg0, s8 *, 0x983B) = 0;
-    M2C_FIELD(arg0, s32 *, 0x9800) = 0xE;
+        SetControlVisibility(&title->actors[i], 0);
+        i += 1;
+    } while (i < TITLE_ACTORS);
+    SetControlVisibility(&title->actors[27], 1);
+    SetControlVisibility(&title->actors[28], 1);
+    SetControlVisibility(&title->actors[29], 1);
+    title->actors[30].y = 0x64;
+    SetControlVisibility(&title->actors[30], 1);
+    title->actors[31].y = 0x84;
+    SetControlVisibility(&title->actors[31], 1);
+    SetControlVisibility(&title->actors[32], 1);
+    ((TitleSprite *)&title->actors[28])->position(0x78000);
+    title->actors[29].attributes = (u16) (title->actors[29].attributes & ~SCENE_SPRITE_PRIORITY_MASK);
+    title->rowScroll = 0;
+    title->unknown9824 = 0;
+    title->unknown9828 = 0;
+    title->unknown982C = 0;
+    title->unknown982D = 0;
+    ScrollIntroBackgroundRows(title);
+    SetTitleBrightnessDark(title, 0x13, 0);
+    title->unknown983A = 0;
+    title->unknown983B = 0;
+    title->sequence.next = TITLE_STEP_TITLE;
 }

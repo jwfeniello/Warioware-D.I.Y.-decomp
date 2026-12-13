@@ -1,45 +1,22 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define AdvanceTimedMenuSequence ov004_021e98b8_usa_AdvanceTimedMenuSequence
+#define UpdateResultRoom ov004_021e98b8_usa_AdvanceTimedMenuSequence
 #define ResetMenuSoundState target_02005f8c
 #define LoadTileResourceAt target_02008fac
 #define ShowControlWithParams target_02012198
 #define gNoCallback target_020bfc00
-#define gBgLayers target_021a0ad0
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
-#define SizePromptToText target_020388fc
-#define ConfigurePromptActions_02038290 target_02038290
 #define StartScreenFadeOnce target_02005f30
-#define gPalettes target_021a0a6c
-#define gSaveManager target_021a2d24
-#define gSaveManagerHigh target_021cad24
-#define LoadTwoResources target_0200136c
-#define ReleaseWidgetBuffers target_0203b2e8
-#define LoadSceneResourceDefault target_02007a58
-#define LoadCharacterGraphicsFile target_020088e0
-#define SetWidgetListVisibility target_020116a4
-#define SetControlVisibility target_0200ea20
-#define SetUpMenuTransitionPanels target_021e27e0
-#define CommitSaveWithWorkerSync target_0202c25c
-#define ShowMenuTransitionMessage target_021e4cbc
-#define GetSpriteShapeSizeIndex target_02007eb0
-#define GetSceneRecordProgress target_0202a4b4
-#define gTouchInput target_020c97d8
-#define gEditLock target_021a2c24
-#define RequestSceneMode target_02002298
-#define LoadSaveRecordToBuffer target_0202be60
-#define PlaySoundEffect target_02005ba4
-#define ActivateButtonAndPlaySound target_02037bd4
-#define MoveSpriteToObjectPos target_0200f144
-#define SetupMenuSlotSprite target_021e5a4c
-#define SetMenuSlotHalfword target_0202a434
-#define GetSceneSelectionIndex_021ea560 target_021ea560
-#define GetSceneSelectionIndex_021ea4b8 target_021ea4b8
-#define GetMenuSlotValue target_021e7c00
-#define IsStorageCategoryFull target_0202966c
-#define ConfigurePromptWindow_02038514 target_02038514
+#define SizePromptToText target_020388fc
+#define ShowPromptChoice2 target_02038290
+#define gBgLayers target_021a0ad0
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/company.h"
+/* The scene's member functions run on its control (SceneBase.control at
+ * 0x38). The callback table holds them as members of the scene; a
+ * static_cast to a member of the control base lowers the adjustment by
+ * SCENE_CALLBACK_ADJUST, as a stored copy needs. */
 struct Receiver {
   u8 base[56];
 };
@@ -49,90 +26,91 @@ struct Parent {
 struct Scene : Receiver, Parent {};
 typedef void (Scene::*Action)();
 typedef void (Parent::*Callback)();
+#define FADE_DONE(s) (*(Callback *)&(s)->fade.done)
+#define CALLBACK(index) static_cast<Callback>(gCompanyCallbacks[index])
 extern "C" {
-extern Action target_021eb480[];
-extern u8 target_021f0db8[], gPalettes[], target_021f0e5c[],
-    target_021f0e84[], gBgLayers[], target_021a2b73, target_021a2b5d,
-    gSaveManager[], gSaveManagerHigh[];
-void LoadTwoResources(u8 *), ReleaseWidgetBuffers(u8 *),
-    LoadSceneResourceDefault(u8 *, u8 *, int), LoadCharacterGraphicsFile(int, u8 *, int, int),
-    LoadTileResourceAt(u8 *, int, u8 *), SetWidgetListVisibility(u8 *, int),
-    SetControlVisibility(u8 *, int), SetUpMenuTransitionPanels(u8 *, int),
-    ShowControlWithParams(u8 *, int, int, int, int), CommitSaveWithWorkerSync(u8 *),
-    ShowMenuTransitionMessage(u8 *, int);
-int GetSpriteShapeSizeIndex(int), GetSceneRecordProgress(u8 *, int, int);
-}
-extern "C" {
-extern u8 gTouchInput[], target_021a5d24[], target_021a4d24[];
-extern short target_021a2b76;
-extern int gEditLock;
-void RequestSceneMode(u8 *, int), LoadSaveRecordToBuffer(u8 *, u8 *, int, int, int),
-    PlaySoundEffect(u8 *, int), ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int),
-    MoveSpriteToObjectPos(u8 *, u8 *, int, int), SetupMenuSlotSprite(u8 *, int, int),
-    SetMenuSlotHalfword(u8 *, int, int, int), target_021e4764(u8 *, int);
-short GetSceneSelectionIndex_021ea560(u8 *, int), GetSceneSelectionIndex_021ea4b8(u8 *, int),
-    GetMenuSlotValue(u8 *);
-}
-extern "C" {
-extern u8 gMessageBank[], target_020ca010[];
+extern Action gCompanyCallbacks[];
+extern u8 gCompanyDojoResult, gMessageBank[];
+extern u8 target_020ca010[];   /* probably the menu music player */
 extern Callback gNoCallback;
-int IsStorageCategoryFull(u8 *, int), GetMessageString(u8 *, int);
-void SizePromptToText(u8 *, u8 *, int, int, int, int, int, int),
-    ConfigurePromptWindow_02038514(u8 *, Callback, Callback), ResetMenuSoundState(u8 *, int);
+int GetMessageString(u8 *, int);
+void LoadTileResourceAt(BgLayer *, int, CompanyTilemap *), ShowControlWithParams(SceneFade *, int, int, int, int),
+    ResetMenuSoundState(u8 *, int), StartScreenFadeOnce(u8 *, int);
+void SizePromptToText(CompanyScene *, CompanyTilemap *frame, int message, int firstTile, int unknown,
+                      int openSound, int closeSound, int buttonRise);
+void ShowPromptChoice2(CompanyScene *, int, Callback, Callback, Callback, Callback,
+                                     Callback);
 }
-extern "C" {
-extern u8 target_021a2b62;
-void ConfigurePromptActions_02038290(u8 *, int, Callback, Callback, Callback, Callback,
-                     Callback),
-    StartScreenFadeOnce(u8 *, int);
-}
-#define ACTION(i) static_cast<Callback>(target_021eb480[i])
 
-extern "C" void AdvanceTimedMenuSequence(u8 *s) {
-  u8 *banks = gBgLayers;
+/* The scene's virtual base holds the scene time at +0x20 (offset in
+ * vtable[-3]). */
+#define SCENE_TIME(s) (*(int *)((u8 *)(s) + ((int *)*(u8 **)(s))[-3] + 32))
+#define SUB_BG0 4                  /* gBgLayers[4] */
+/* The background alternates between two frames, every ANIM_HALF frames. */
+#define ANIM_PERIOD 30
+#define ANIM_HALF 15
+#define TIMER_END 255
+/* Frames of the sequence. */
+#define JUDGE_1_TIME 23
+#define JUDGE_2_TIME 54
+#define VERDICT_TIME 100
+#define END_TIME 213
+#define JUDGE_FADE_FRAMES 8
+
+/* The result room's step: counts the frames since the room started
+ * (pageStartTime; after TIMER_END frames it stays at 1, resultTimerDone),
+ * animates the background (resultTilemaps[5]/[12] and [6]/[13]) and runs
+ * the sequence: two judge frames (fades into COMPANY_CALLBACK_RESULT_FRAME_1
+ * and _2), the verdict (COMPANY_CALLBACK_SHOW_RESULT) and at the end, for
+ * a passed technique, the fade to its explanation pages, else "Try again?"
+ * (yes: the problem again, no: the dojo). */
+extern "C" void UpdateResultRoom(CompanyScene *s) {
+  BgLayer *layers = gBgLayers;
   u8 frame = 1;
-  if (!s[0x2b4b])
-    frame = *(int *)(s + ((int *)*(u8 **)s)[-3] + 32) - *(int *)(s + 0x2b44);
-  if (frame == 255)
-    s[0x2b4b] = 1;
-  int tick = frame % 30;
+  if (!s->resultTimerDone)
+    frame = SCENE_TIME(s) - s->pageStartTime;
+  if (frame == TIMER_END)
+    s->resultTimerDone = 1;
+  int tick = frame % ANIM_PERIOD;
   if (tick == 0) {
-    LoadTileResourceAt(banks + 80, 0, s + 0x2fc0);
-    LoadTileResourceAt(banks, 0, s + 0x304c);
-  } else if (tick == 15) {
-    LoadTileResourceAt(banks + 80, 0, s + 0x2fd4);
-    LoadTileResourceAt(banks, 0, s + 0x3060);
+    LoadTileResourceAt(&layers[SUB_BG0], 0, &s->resultTilemaps[5]);
+    LoadTileResourceAt(layers, 0, &s->resultTilemaps[12]);
+  } else if (tick == ANIM_HALF) {
+    LoadTileResourceAt(&layers[SUB_BG0], 0, &s->resultTilemaps[6]);
+    LoadTileResourceAt(layers, 0, &s->resultTilemaps[13]);
   }
   switch (frame) {
-  case 23:
-    ShowControlWithParams(s + 0x239e0, 2, 8, 1, 1);
-    *(Callback *)(s + 0x23a94) = ACTION(17);
-    ResetMenuSoundState(target_020ca010, 16);
+  case JUDGE_1_TIME:
+    ShowControlWithParams(&s->fade, SCENE_FADE_OUT, JUDGE_FADE_FRAMES, 1, 1);
+    FADE_DONE(s) = CALLBACK(COMPANY_CALLBACK_RESULT_FRAME_1);
+    ResetMenuSoundState(target_020ca010, COMPANY_MUSIC_FADE_FRAMES);
     return;
-  case 54:
-    ShowControlWithParams(s + 0x239e0, 2, 8, 1, 1);
-    *(Callback *)(s + 0x23a94) = ACTION(26);
-    ResetMenuSoundState(target_020ca010, 16);
+  case JUDGE_2_TIME:
+    ShowControlWithParams(&s->fade, SCENE_FADE_OUT, JUDGE_FADE_FRAMES, 1, 1);
+    FADE_DONE(s) = CALLBACK(COMPANY_CALLBACK_RESULT_FRAME_2);
+    ResetMenuSoundState(target_020ca010, COMPANY_MUSIC_FADE_FRAMES);
     return;
-  case 100:
-    ShowControlWithParams(s + 0x239e0, 2, 8, 1, 1);
-    *(Callback *)(s + 0x23a94) = ACTION(7);
-    ResetMenuSoundState(target_020ca010, 16);
+  case VERDICT_TIME:
+    ShowControlWithParams(&s->fade, SCENE_FADE_OUT, JUDGE_FADE_FRAMES, 1, 1);
+    FADE_DONE(s) = CALLBACK(COMPANY_CALLBACK_SHOW_RESULT);
+    ResetMenuSoundState(target_020ca010, COMPANY_MUSIC_FADE_FRAMES);
     return;
-  case 213:
-    if (target_021a2b62 == 1) {
-      s[0x23a9c] = 9;
-      ShowControlWithParams(s + 0x239e0, 2, 16, 1, 1);
-      *(Callback *)(s + 0x23a94) = ACTION(134);
-      ResetMenuSoundState(target_020ca010, 16);
+  case END_TIME:
+    if (gCompanyDojoResult == COMPANY_DOJO_PASSED) {
+      s->nextRoom = COMPANY_ROOM_EXPLANATION;
+      ShowControlWithParams(&s->fade, SCENE_FADE_OUT, COMPANY_FADE_FRAMES, 1, 1);
+      FADE_DONE(s) = CALLBACK(COMPANY_CALLBACK_RESULT_TO_EXPLANATION);
+      ResetMenuSoundState(target_020ca010, COMPANY_MUSIC_FADE_FRAMES);
       return;
     }
-    SizePromptToText(s, s + 0x30c4, GetMessageString(gMessageBank, 0x800e2),
-                    0x240, 1, 11, 12, 20);
-    ConfigurePromptActions_02038290(s, 0, ACTION(130), ACTION(95), gNoCallback,
-                    gNoCallback, gNoCallback);
-    ResetMenuSoundState(target_020ca010, 16);
-    StartScreenFadeOnce(target_020ca010, 350);
+    SizePromptToText(s, &s->windowTilemap1,
+                     GetMessageString(gMessageBank, COMPANY_MESSAGE(COMPANY_MSG_TRY_AGAIN)),
+                     COMPANY_PROMPT_ARGS);
+    ShowPromptChoice2(s, 0, CALLBACK(COMPANY_CALLBACK_RETRY_YES),
+                                    CALLBACK(COMPANY_CALLBACK_RETRY_NO), gNoCallback,
+                                    gNoCallback, gNoCallback);
+    ResetMenuSoundState(target_020ca010, COMPANY_MUSIC_FADE_FRAMES);
+    StartScreenFadeOnce(target_020ca010, COMPANY_SEQ_TRY_AGAIN);
     return;
   }
 }

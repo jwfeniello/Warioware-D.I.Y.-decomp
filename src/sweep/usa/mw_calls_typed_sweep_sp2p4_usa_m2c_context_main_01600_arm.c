@@ -6,12 +6,12 @@
 #define DestroyMemberAt20 target_0200cd04
 #define DestructImageBuffer target_01ff81fc
 #define ConstructVirtualBaseWithVtt target_02002090
-#define DestructImageBufferC target_02008c44
+#define DestructTilemap target_02008c44
 #define DestructWidgetList_02011b80 target_02011b80
 #define DestructWidgetList_02012908 target_02012908
 #define DestroySceneWidgetResources target_02035ad4
 #define DestructTextLabel target_0204364c
-#define DestroyWidgetPanelMembers target_02043f0c
+#define DestructTutorialBalloon target_02043f0c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -25,14 +25,14 @@ extern M2C_UNK target_020c1a68;
 extern s32 DestructImageBuffer();
 extern s32 ConstructVirtualBaseWithVtt();
 extern s32 DestroySoundHandle();
-extern s32 DestructImageBufferC();
+extern s32 DestructTilemap();
 extern s32 DestroyMemberAt20();
 extern s32 DestructWidgetList_02011b80();
 extern s32 DestructWidget_02012898();
 extern s32 DestructWidgetList_02012908();
 extern s32 DestroySceneWidgetResources();
 extern s32 DestructTextLabel();
-extern s32 DestroyWidgetPanelMembers();
+extern s32 DestructTutorialBalloon();
 extern s32 target_020c1628;
 
 void * DestructSceneControlBase(void *arg0) {
@@ -41,10 +41,10 @@ void * DestructSceneControlBase(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_020c19f8;
     DestroySceneWidgetResources(arg0);
     DestructTextLabel(((void *)arg0) + 0x23E8);
-    DestructImageBufferC(((void *)arg0) + 0x238C);
+    DestructTilemap(((void *)arg0) + 0x238C);
     DestructImageBuffer(((void *)arg0) + 0x2364);
     DestructImageBuffer(((void *)arg0) + 0x233C);
-    DestroyWidgetPanelMembers(((void *)arg0) + 0xEDC);
+    DestructTutorialBalloon(((void *)arg0) + 0xEDC);
     DestroySoundHandle((s32) (((void *)arg0) + 0xED4));
     DestroyMemberAt20((s32) (((void *)arg0) + 0xE38));
     DestroySoundHandle((s32) (((void *)arg0) + 0xE0C));

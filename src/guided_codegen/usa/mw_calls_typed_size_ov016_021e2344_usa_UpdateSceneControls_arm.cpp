@@ -1,42 +1,44 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateSceneControls_021e2344 ov016_021e2344_usa_UpdateSceneControls
-#define gScreens target_020c94f4
-#define gPalettes target_021a0a6c
+#define PrepareShippedMessage ov016_021e2344_usa_UpdateSceneControls
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define SetControlVisibility target_0200ea20
-#define gBgLayers target_021a0ad0
+#define gPalettes target_021a0a6c
 #define ReloadBackgroundPalettes target_02009b8c
 #define ShowControlWithParams target_02012198
 #define SetSceneControlsVisibility_021e2e78 target_021e2e78
+#define gScreens target_020c94f4
+#define gBgLayers target_021a0ad0
 /* NAMES END */
-#include "src/guided_codegen/usa/prompt_positions.h"
+#include "wwdiy/ship_screen.h"
 extern "C" {
-extern u8 gScreens[];
-extern u8 gPalettes[];
-extern u8 gBgLayers[];
-extern u8 target_021e53f0[];
+extern SceneCallback gShipCallbacks[];
 int GetSpriteShapeSizeIndex(int);
-void ReloadBackgroundPalettes(u8 *);
-void SetControlVisibility(u8 *, int);
-void ShowControlWithParams(u8 *, int, int, int, int);
-void SetSceneControlsVisibility_021e2e78(u8 *);
+void ReloadBackgroundPalettes(BgLayer *);
+void SetControlVisibility(ShipList *, int);
+void ShowControlWithParams(SceneFade *, int, int, int, int);
+void SetSceneControlsVisibility_021e2e78(ShipScreen *);
 }
-extern "C" void UpdateSceneControls_021e2344(u8 *editor) {
-  int result16 = GetSpriteShapeSizeIndex(36);
-  *(short *)((*(int *)(((result16 * 12 + gPalettes) + 4)) + 0)) = 0;
-  int result48 = GetSpriteShapeSizeIndex(20);
-  *(short *)((*(int *)(((result48 * 12 + gPalettes) + 4)) + 0)) = 0;
+
+/* The colours of gPalettes[index], computed in bytes: indexing the array
+ * makes the build relocate gPalettes + 4 instead of loading `colors` from
+ * the element's address. */
+#define PALETTE_COLORS(index)   (*(unsigned short **)(((index) * (int)sizeof(PaletteBuffer) + (unsigned char *)gPalettes) + 4))
+
+/* SHIP_CB_FINALE_END, the fade's `done` after the truck left: blacks out
+ * the backdrop of both screens' BG palettes, shows only OBJ on the sub
+ * screen and OBJ and BG1 (the prompt) on the main one, hides the conveyor
+ * and the truck, and fades in to the shipped message (SHIP_CB_SHOW_MESSAGE). */
+extern "C" void PrepareShippedMessage(ShipScreen *ship) {
+  int subBg = GetSpriteShapeSizeIndex(GRAPHICS_SUB_ENGINE | GRAPHICS_BG);
+  PALETTE_COLORS(subBg)[PALETTE_BACKDROP] = 0;
+  int mainBg = GetSpriteShapeSizeIndex(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG);
+  PALETTE_COLORS(mainBg)[PALETTE_BACKDROP] = 0;
   ReloadBackgroundPalettes(gBgLayers);
-  *(int *)(gScreens + 0x138) = 16;
-  *(int *)(gScreens + 0x10) = 18;
-  SetSceneControlsVisibility_021e2e78(editor);
-  SetControlVisibility(editor + 0x7280, 0);
-  SetControlVisibility(editor + 0x8ca0, 0);
-  ShowControlWithParams(editor + 0xc2d4, 1, 16, 1, 1);
-  {
-    MemberCallbackRecord callback =
-        *(MemberCallbackRecord *)(target_021e53f0 + 0xf0);
-    callback.encodedThisAdjustment -= 112;
-    *(MemberCallbackRecord *)(editor + 0xc388) = callback;
-  }
+  gScreens[SCREEN_SUB].layers = SCREEN_LAYER_OBJ;
+  gScreens[SCREEN_MAIN].layers = SCREEN_LAYER_OBJ | 2;
+  SetSceneControlsVisibility_021e2e78(ship);
+  SetControlVisibility(&ship->conveyorList, 0);
+  SetControlVisibility(&ship->truckList, 0);
+  ShowControlWithParams(&ship->fade, SCENE_FADE_IN, SHIP_FADE_FRAMES, 1, 1);
+  SHIP_SET_CALLBACK(ship->fade.done, SHIP_CB_SHOW_MESSAGE);
 }

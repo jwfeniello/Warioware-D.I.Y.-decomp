@@ -1,34 +1,35 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitSceneWithArgs_021df354 ov028_021df354_usa_m2c
+#define PressComicBackButton ov028_021df354_usa_m2c
 #define CallReleaseSceneBuffers ov028_021de97c_usa_m2c
-#define MarkField10Dirty_021df500 ov028_021df500_usa_m2c
-#define SetSceneDirtyFlag target_020022b0
+#define EndComicPlayer ov028_021df500_usa_m2c
+#define ReturnToPreviousScene target_020022b0
 #define ActivateButtonAndPlaySound target_02037bd4
-#define ReleaseSceneBuffers target_021df180
-#define StartSceneFadeAndSetPos target_021df420
+#define ReleaseComicPlayerResources target_021df180
+#define LeaveComicPlayer target_021df420
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/comic_player.h"
 
- SetSceneDirtyFlag();
+/* Declared without prototypes, as the generated source had them. */
+ ReturnToPreviousScene();
  ActivateButtonAndPlaySound();
- ReleaseSceneBuffers();
- StartSceneFadeAndSetPos();
+ ReleaseComicPlayerResources();
+ LeaveComicPlayer();
 
-void InitSceneWithArgs_021df354(void *arg0, M2C_UNK arg1) {
-    ActivateButtonAndPlaySound(arg0, arg1, 0, 1, 0);
-    StartSceneFadeAndSetPos(arg0, arg1);
+/* COMIC_STEP_PRESS_BACK, the back button's press handler: leaves the
+ * player. */
+void PressComicBackButton(ComicPlayer *scene, MenuSprite *button) {
+    ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
+    LeaveComicPlayer(scene, button);
 }
 
+/* A scene virtual function: releases the scene's buffers. */
 void CallReleaseSceneBuffers(void) {
-    ReleaseSceneBuffers();
+    ReleaseComicPlayerResources();
 }
 
-void MarkField10Dirty_021df500(void *arg0) {
-    SetSceneDirtyFlag(M2C_FIELD(arg0, s32 *, 0x10));
+/* COMIC_STEP_END, after the leaving fade: ends the scene (ReturnToPreviousScene
+ * on the scene manager). */
+void EndComicPlayer(ComicPlayer *scene) {
+    ReturnToPreviousScene(scene->base.manager);
 }
-

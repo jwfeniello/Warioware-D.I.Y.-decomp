@@ -2,7 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateTransferPromptWidgetState ov005_021fc050_usa_native_null
 #define PlaySoundEffectAlt target_02005bb0
-#define HideTransferPromptControls target_020387d4
+#define CancelPromptWindow target_020387d4
 #define SetTransferPromptCallback target_021fc004
 #define IsTransferWidgetActive target_02202b54
 #define IsTransferWidgetInactive target_02202b90
@@ -15,7 +15,7 @@ typedef unsigned char u8;
 class CallbackOwner;
 typedef void (CallbackOwner::*Callback)();
 extern "C" s32 PlaySoundEffectAlt(...);
-extern "C" s32 HideTransferPromptControls(...);
+extern "C" s32 CancelPromptWindow(...);
 extern "C" s32 SetTransferPromptCallback(...);
 extern "C" s32 IsTransferWidgetActive(...);
 extern "C" s32 IsTransferWidgetInactive(...);
@@ -31,7 +31,7 @@ extern "C" void UpdateTransferPromptWidgetState(void *arg0) {
         if ((s32) M2C_FIELD(arg0, s32 *, 0x2534) < 0x3C) {
             var_r5 = 1;
         } else {
-            HideTransferPromptControls((s32) arg0);
+            CancelPromptWindow((s32) arg0);
             PlaySoundEffectAlt(((u8 *)arg0) + 0x4BB80, 0xF);
         }
     } else if (IsTransferWidgetInactive(arg0) == 0) {

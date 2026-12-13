@@ -4,62 +4,53 @@
 #define SetEntryAnimation target_02011960
 #define SeekTempoTiming target_02034728
 #define StartAnimationSimple target_0200d730
+#define IncrementCounter target_02039d4c
 #define UpdateSceneLayerScroll target_02038cf0
 #define PositionArrangementTimelineMarkers target_021e1d4c
-#define SetPreviewPlaybackTimedAnimation target_021e1e60
-#define PlayChannelPatternPreview_021e177c target_021e177c
-#define PlayPatternPreview target_021e1890
+#define ShowRecordPlaybackTime target_021e1e60
+#define PlayRecordMelodyNote target_021e177c
+#define PlayRecordDrumNote target_021e1890
 #define UpdateAnimationTimer target_0200d814
 #define InitTempoTiming target_020346e8
 #define UpdateScrollWithSpeedButton target_02038d04
 #define ScrollBackgroundStep target_02038d8c
-#define IncrementCounter target_02039d4c
 /* NAMES END */
 // NAME: mw_calls_typed_size_ov013_021ded40_usa_Function_arm
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned short u16;
-typedef signed char s8;
+#include "wwdiy/record_home.h"
+
 typedef unsigned char u8;
+typedef unsigned short u16;
+typedef short s16;
+typedef int s32;
 
-struct Row { s8 cell[8][32]; u8 pad[0x14]; };
-struct G { u8 pad0[0x100]; u8 f100; u8 pad101; u8 f102; u8 pad103[4]; Row rows[1]; };
-
-struct Obj {
-    virtual void f0();
-    virtual void f1();
-    virtual void f2();
-    virtual void f3(s32);
+/* The scene's control (SceneBase.control): virtual slot 3 is its frame
+ * update, given the frame time. */
+struct RecordHomeControl {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void update(int time);
 };
 
-struct Self {
-    u8 *vptr;
-    u8 pad4[0x34];
-    u8 obj38[0x30c8 - 0x38];
-    u8 ent[0x6d10 - 0x30c8];
-    u8 o6d10[0x24];
-    u8 o6d34[0xc670 - 0x6d34];
-    s32 oc670;
-    u8 padc674[0x18628 - 0xc674];
-    u8 o18628;
-    u8 pad18629[3];
-    u8 o1862c[0xc];
-    s32 o18638;
-    u8 pad1863c[8];
-    u8 o18644;
-};
+/* The frame time: field 0x1C of the virtual base, found through the offset
+ * in vtable[-3] (as PLAY_VIRTUAL_BASE_TIME in wwdiy/microgame_play.h). */
+#define FRAME_TIME(home) (*(int *)((u8 *)(home) + *(int *)(*(u8 **)(home) - 0xc) + 0x1c))
 
-#define P(o) ((u8 *)self + (o))
-#define VBASE_ARG() (*(s32 *)(P(*(s32 *)(*(u8 **)self - 0xc)) + 0x1c))
+/* SoundArc banks the preview notes play from: bank 11 + track for the
+ * melodic tracks, 15 for the drums. */
+#define PREVIEW_MELODY_BANK 0xb
+#define PREVIEW_DRUM_BANK 0xf
+/* The playhead's bounce when notes play (topSprites[HOME_TOP_PLAYHEAD]). */
+#define PLAYHEAD_BOUNCE_ENTRY 2
+#define PLAYHEAD_BOUNCE_ANIMATION 0x4d
 
 extern "C" {
 void UpdateSceneLayerScroll(...);
 void SeekTempoTiming(...);
 void PositionArrangementTimelineMarkers(...);
-void SetPreviewPlaybackTimedAnimation(...);
-void PlayChannelPatternPreview_021e177c(...);
-void PlayPatternPreview(...);
+void ShowRecordPlaybackTime(...);
+void PlayRecordMelodyNote(...);
+void PlayRecordDrumNote(...);
 void SetEntryAnimation(...);
 void UpdateAnimationTimer(...);
 void StartAnimationSimple(...);
@@ -69,97 +60,105 @@ void UpdateScrollWithSpeedButton(...);
 void ScrollBackgroundStep(...);
 void IncrementCounter(...);
 
-extern G *target_021cb850;
+extern RecordFile *gSaveWriteRecord;
 
-void UpdateMusicArrangementPlayback(Self *self)
+/* The screen's frame update. While the song plays it advances the timing,
+ * moves the playhead and shows the time played; on each new step it plays
+ * the step's notes (melodic tracks, then drums) and bounces the playhead,
+ * and it rewinds at the end of the song. Then it marks the playing
+ * pattern's label and bar, updates the control and the scrolling
+ * background, and counts frames (IncrementCounter) while savingWindow.state is 0. */
+void UpdateMusicArrangementPlayback(RecordHome *home)
 {
-    UpdateSceneLayerScroll(self);
-    if (self->o18628 != 0) {
-        SeekTempoTiming(self->o1862c, VBASE_ARG());
-        PositionArrangementTimelineMarkers(self);
-        SetPreviewPlaybackTimedAnimation(self);
+    UpdateSceneLayerScroll(home);
+    if (home->playing != 0) {
+        SeekTempoTiming(&home->timing, FRAME_TIME(home));
+        PositionArrangementTimelineMarkers(home);
+        ShowRecordPlaybackTime(home);
     }
-    if (self->o18644 != 0) {
+    if (home->timing.stepReached != 0) {
 
-        s32 row;
-        Row *rw;
-        s32 v;
-        s32 flag;
-        s32 n;
+        s32 patternIndex;
+        MusicPattern *pattern;
+        s32 position;
+        s32 played;
+        s32 patternCount;
         s32 i;
-        s32 col;
-        G *g;
-        G **gp;
-        v = self->o18638;
-        row = v / 32;
-        col = v % 32;
-        gp = &target_021cb850;
-        g = *gp;
-        n = g->f102;
-        rw = &g->rows[row];
-        flag = 0;
-        if (n == 0)
-            n = 1;
-        if (v < n * 32) {
-            for (i = 0; i < 4; i++) {
-                s32 c = rw->cell[i][col];
-                if (c != -1) {
-                    PlayChannelPatternPreview_021e177c(self, row, i + 0xb, i, c);
-                    flag = 1;
+        s32 step;
+        RecordFile *record;
+        RecordFile **recordPointer;
+        position = home->timing.step;
+        patternIndex = position / MUSIC_STEPS;
+        step = position % MUSIC_STEPS;
+        recordPointer = &gSaveWriteRecord;
+        record = *recordPointer;
+        patternCount = (u8)record->song.pattern_count;
+        pattern = &record->song.patterns[patternIndex];
+        played = 0;
+        if (patternCount == 0)
+            patternCount = 1;
+        if (position < patternCount * MUSIC_STEPS) {
+            for (i = 0; i < MUSIC_MELODIC_TRACKS; i++) {
+                s32 note = pattern->notes[i][step];
+                if (note != MUSIC_NO_NOTE) {
+                    PlayRecordMelodyNote(home, patternIndex, i + PREVIEW_MELODY_BANK, i, note);
+                    played = 1;
                 }
             }
-            for (i = 0; i < 4; i++) {
-                s32 c = rw->cell[i + 4][col];
-                if (c != -1) {
-                    PlayPatternPreview(self, row, 0xf, c);
-                    flag = 1;
+            for (i = 0; i < MUSIC_DRUM_ROWS; i++) {
+                s32 drum = pattern->drums[i][step];
+                if (drum != MUSIC_NO_NOTE) {
+                    PlayRecordDrumNote(home, patternIndex, PREVIEW_DRUM_BANK, drum);
+                    played = 1;
                 }
             }
         }
-        if (flag) {
-            s32 m = 0;
-            if ((*gp)->f100 != 0)
-                m = 3;
-            SetEntryAnimation(self->o6d10, 0, m + 2);
-            UpdateAnimationTimer(self->o6d34);
-            StartAnimationSimple(self->o6d34, 0, -1);
-            StartAnimationSimple(self->o6d34, 9, (s16)(m + 0x4d));
-            SeekTempoTiming(self->o1862c, 0);
+        if (played) {
+            s32 variant = 0;
+            if ((u8)(*recordPointer)->song.option != 0)
+                variant = 3;
+            SetEntryAnimation(&home->topSprites[HOME_TOP_PLAYHEAD], 0, variant + PLAYHEAD_BOUNCE_ENTRY);
+            UpdateAnimationTimer(home->topSprites[HOME_TOP_PLAYHEAD].motion);
+            StartAnimationSimple(home->topSprites[HOME_TOP_PLAYHEAD].motion, 0, -1);
+            StartAnimationSimple(home->topSprites[HOME_TOP_PLAYHEAD].motion, 9,
+                                 (s16)(variant + PLAYHEAD_BOUNCE_ANIMATION));
+            SeekTempoTiming(&home->timing, 0);
         }
-        if (self->o18638 >= n * 32)
-            InitTempoTiming(self->o1862c, 0);
+        if (home->timing.step >= patternCount * MUSIC_STEPS)
+            InitTempoTiming(&home->timing, 0);
     }
     {
     s32 k;
-    s32 r2 = self->o18638 / 32;
-    for (k = 0; k < 0x18; k++) {
-        int sel;
-        u8 *e = P(0x30c8) + k * 0x170;
-        sel = 0;
-        if ((u16)(s16)(*(s16 *)(e + 0x140) - 0x63) <= 1)
-            sel = 1;
-        if (k == r2) {
-            SetEntryAnimation(P(0x7a40) + k * 0x170, 0, 1);
-            if (sel)
-                SetSpriteAnimationIndex(e + 0xc8, 0x64);
+    s32 playingPattern = home->timing.step / MUSIC_STEPS;
+    for (k = 0; k < MUSIC_PATTERNS; k++) {
+        int blank;
+        RecordHomeSprite *bar = &home->bars[k];
+        blank = 0;
+        /* The bar shows HOME_BAR_BLANK or HOME_BAR_BLANK_PLAYING. */
+        if ((u16)(s16)(bar->animation - HOME_BAR_BLANK) <= 1)
+            blank = 1;
+        if (k == playingPattern) {
+            SetEntryAnimation(&home->patternSprites[HOME_PATTERN_LABELS + k], 0, 1);
+            if (blank)
+                SetSpriteAnimationIndex(bar->image, HOME_BAR_BLANK_PLAYING);
             else
-                SetSpriteAnimationIndex(e + 0xc8, 0x62);
+                SetSpriteAnimationIndex(bar->image, HOME_BAR_FILLED_PLAYING);
         } else {
-            SetEntryAnimation(P(0x7a40) + k * 0x170, 0, 0);
-            if (sel)
-                SetSpriteAnimationIndex(e + 0xc8, 0x63);
+            SetEntryAnimation(&home->patternSprites[HOME_PATTERN_LABELS + k], 0, 0);
+            if (blank)
+                SetSpriteAnimationIndex(bar->image, HOME_BAR_BLANK);
             else
-                SetSpriteAnimationIndex(e + 0xc8, 0x61);
+                SetSpriteAnimationIndex(bar->image, HOME_BAR_FILLED);
         }
     }
     }
     {
-        Obj *obj = (Obj *)P(0x38);
-        obj->f3(VBASE_ARG());
+        RecordHomeControl *control = (RecordHomeControl *)&home->base.control;
+        control->update(FRAME_TIME(home));
     }
-    UpdateScrollWithSpeedButton(self);
-    ScrollBackgroundStep(self);
-    if (self->oc670 == 0)
-        IncrementCounter(self, 1);
+    UpdateScrollWithSpeedButton(home);
+    ScrollBackgroundStep(home);
+    if (home->savingWindow.state == 0)
+        IncrementCounter(home, 1);
 }
 }

@@ -1,13 +1,14 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CallReleaseMenuSceneResources ov004_021e4190_usa_m2c
-#define ReleaseMenuSceneResources target_021e3f28
+#define ReleaseCompanySceneResources target_021e3f28
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/company.h"
 
- ReleaseMenuSceneResources();
+void ReleaseCompanySceneResources(CompanyScene *scene);
 
-void CallReleaseMenuSceneResources(void) {
-    ReleaseMenuSceneResources();
+/* Releases the scene's resources (ReleaseCompanySceneResources); probably a
+ * virtual method of the scene (its vtable entries are not mapped yet). */
+void CallReleaseMenuSceneResources(CompanyScene *scene) {
+    ReleaseCompanySceneResources(scene);
 }
-

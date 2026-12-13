@@ -1,78 +1,74 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define OpenProfileSettings ov006_021dfbfc_usa_OpenProfileSettings
+#define OpenSoundSettings ov006_021dfbfc_usa_OpenProfileSettings
 #define SetControlVisibility target_0200ea20
-#define gScreens target_020c94f4
 #define LoadScreenTilemap target_02009380
 #define SeekControlAnimationToEnd target_0200e360
+#define gScreens target_020c94f4
 #define LoadTwoResources target_0200136c
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlOffsetY target_0200f53c
 #define ShowControlWithParams target_02012198
 #define gNoCallback target_020bfc00
-#define gBgLayers target_021a0ad0
 #define SetProfileControlsVisibility target_021e0dd8
-#define ShowProfileSettingsEntry target_021e0f88
+#define SelectSoundMode target_021e0f88
+#define gBgLayers target_021a0ad0
 /* NAMES END */
-#include "src/guided_codegen/usa/member_callback.h"
+#include "wwdiy/factory_settings.h"
 typedef unsigned char u8;
-typedef int s32;
-#define FIELD_AT(p, t, k) (*(t)((u8 *)(p) + (k)))
 extern "C" {
 void LoadTwoResources(u8 *);
-void LoadScreenTilemap(u8 *, u8 *, int, int);
-void SetSpriteAnimationIndex(u8 *, short);
-void SeekControlAnimationToEnd(u8 *);
-int SetControlVisibility(u8 *, int);
-void SetControlOffsetY(u8 *, int);
-void ShowControlWithParams(u8 *, int, int, int, int);
-extern MemberCallbackRecord gNoCallback;
-extern u8 gScreens[];
-extern u8 gBgLayers[];
-extern u8 target_021a0b0c[];
-extern u8 target_021a0b20[];
-void SetProfileControlsVisibility(u8 *);
-void ShowProfileSettingsEntry(u8 *, int);
-extern MemberCallbackRecord target_021e17a0[];
+void LoadScreenTilemap(BgLayer *, u8 *, int, int);
+void SetSpriteAnimationIndex(void *, short);
+void SeekControlAnimationToEnd(void *);
+int SetControlVisibility(void *, int);
+void SetControlOffsetY(void *, int);
+void ShowControlWithParams(void *, int, int, int, int);
+extern SceneCallback gNoCallback;
+void SetProfileControlsVisibility(FactoryScene *);
+void SelectSoundMode(FactoryScene *, int);
+/* data_ov006_021e2064 "Menu/Factory", 021e212c "FactIn.NSCR",
+ * 021e2158 "FactSndBack.NSCR", 021e216c "FactSnd.NSCR". */
 extern u8 target_021e2064[];
 extern u8 target_021e212c[];
 extern u8 target_021e2158[];
 extern u8 target_021e216c[];
 }
 
-extern "C" void OpenProfileSettings(u8 *scene) {
+/* Opens the sound screen (FACTORY_STEP_OPEN_SOUND): shows its tilemaps and
+ * the two sound modes with the OK and cancel buttons, selects the current
+ * mode and fades in. */
+extern "C" void OpenSoundSettings(FactoryScene *scene) {
 
   LoadTwoResources(target_021e2064);
-  FIELD_AT(gScreens, volatile s32 *, 0x138) =
-      ((FIELD_AT(gScreens, volatile s32 *, 0x138) & ~2) | 5);
-  FIELD_AT(gScreens, volatile s32 *, 0x10) =
-      (FIELD_AT(gScreens, volatile s32 *, 0x10) | 9);
-  LoadScreenTilemap(target_021a0b20, target_021e212c, 0, 0);
-  LoadScreenTilemap(gBgLayers, target_021e2158, 0, 0);
-  LoadScreenTilemap(target_021a0b0c, target_021e216c, 0, 0);
+  gScreens[SCREEN_SUB].layers = (gScreens[SCREEN_SUB].layers & ~FACTORY_LAYER_BG1) | (SCREEN_LAYER_BG0 | SCREEN_LAYER_BG2);
+  gScreens[SCREEN_MAIN].layers |= SCREEN_LAYER_BG0 | SCREEN_LAYER_BG3;
+  LoadScreenTilemap(&gSubBg0, target_021e212c, 0, 0);
+  LoadScreenTilemap(&gBgLayers[0], target_021e2158, 0, 0);
+  LoadScreenTilemap(&gMainBg3, target_021e216c, 0, 0);
   SetProfileControlsVisibility(scene);
-  SetControlVisibility(scene + 0x4CB8, 1);
-  SetControlVisibility(scene + 0x5070, 1);
-  SetSpriteAnimationIndex(scene + 0x5138, 0x23);
-  SetControlVisibility(scene + 0x3988, 1);
-  SetControlVisibility(scene + 0x4620, 1);
-  SetControlVisibility(scene + 0x46F8, 0);
-  SetControlVisibility(scene + 0x4868, 1);
+  SetControlVisibility(&scene->titleList, 1);
+  SetControlVisibility(&scene->titleSprites[2], 1);
+  SetSpriteAnimationIndex(scene->titleSprites[2].image, FACTORY_TITLE_SOUND);
+  SetControlVisibility(&scene->soundList, 1);
+  SetControlVisibility(&scene->buttonList, 1);
+  SetControlVisibility(&scene->buttons[FACTORY_BUTTON_BACK], 0);
+  SetControlVisibility(&scene->buttons[FACTORY_BUTTON_CANCEL], 1);
   {
-    MemberCallbackRecord firstCallback = target_021e17a0[37];
-    firstCallback.encodedThisAdjustment -= 112;
-    *(MemberCallbackRecord *)(scene + 0x48D4) = firstCallback;
+    SceneCallback cancel = gFactorySteps[FACTORY_STEP_CANCEL_SOUND];
+    cancel.adjust -= SCENE_CALLBACK_ADJUST;
+    scene->buttons[FACTORY_BUTTON_CANCEL].press = cancel;
   }
-  SetControlVisibility(scene + 0x49D8, 0);
-  SetControlVisibility(scene + 0x4B48, 1);
+  SetControlVisibility(&scene->buttons[FACTORY_BUTTON_MIC_BACK], 0);
+  SetControlVisibility(&scene->buttons[FACTORY_BUTTON_OK], 1);
   {
-    MemberCallbackRecord secondCallback = target_021e17a0[36];
-    secondCallback.encodedThisAdjustment -= 112;
-    *(MemberCallbackRecord *)(scene + 0x4BB4) = secondCallback;
+    SceneCallback confirm = gFactorySteps[FACTORY_STEP_CONFIRM_SOUND];
+    confirm.adjust -= SCENE_CALLBACK_ADJUST;
+    scene->buttons[FACTORY_BUTTON_OK].press = confirm;
   }
-  SetControlOffsetY(scene + 0x4B48, 0x20);
-  ShowProfileSettingsEntry(scene, FIELD_AT(scene, s32 *, 0x11BE8));
-  SeekControlAnimationToEnd(scene + 0x3D40);
-  SeekControlAnimationToEnd(scene + 0x4B48);
-  ShowControlWithParams(scene + 0x5438, 1, 0x10, 1, 1U);
-  *(MemberCallbackRecord *)(scene + 0x54EC) = gNoCallback;
+  SetControlOffsetY(&scene->buttons[FACTORY_BUTTON_OK], FACTORY_BUTTON_OK_Y);
+  SelectSoundMode(scene, scene->soundMode);
+  SeekControlAnimationToEnd(&scene->soundOptions[2]);
+  SeekControlAnimationToEnd(&scene->buttons[FACTORY_BUTTON_OK]);
+  ShowControlWithParams(&scene->fade, FACTORY_FADE_IN, FACTORY_FADE_COLOR, 1, 1U);
+  scene->fade.done = gNoCallback;
 }

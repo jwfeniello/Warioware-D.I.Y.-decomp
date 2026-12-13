@@ -6,6 +6,7 @@
 #define IsWinConditionsLocked target_02206698
 #define IsNewRuleLocked target_022063dc
 #define SetEntryAnimation target_02011960
+#define gSaveWriteRecord target_021cb850
 #define MoveControlToControl target_0200ef78
 /* NAMES END */
 typedef int s32;
@@ -19,7 +20,7 @@ extern "C" s32 IsEditorRuleSet(s32 game, s32 group);
  * (IsWinConditionsLocked). */
 extern "C" s32 IsNewRuleLocked(MicrogameEditor *);
 extern "C" s32 IsWinConditionsLocked(MicrogameEditor *);
-extern "C" s32 target_021cb850;  /* CurrentGame: the game being edited */
+extern "C" s32 gSaveWriteRecord;  /* CurrentGame: the game being edited */
 extern "C" void SetAnimationActive(EditorControl *, s32);
 extern "C" void MoveControlToControl(EditorControl *, EditorControl *);
 extern "C" void SetEntryAnimation(EditorControl *, s32, s32);
@@ -65,7 +66,7 @@ extern "C" void RefreshWinGroupToolbar(MicrogameEditor *editor)
     s32 i;
 
     ((EnabledBit *)&editor->TOOLBAR(2).inputFlags)->enabled = 1;
-    s32 &g = target_021cb850;
+    s32 &g = gSaveWriteRecord;
     game = g;
     unused = IsEditorRuleSet(game, editor->rule) == 0;
     used = unused == 0;

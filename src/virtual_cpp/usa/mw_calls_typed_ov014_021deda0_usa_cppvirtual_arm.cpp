@@ -1,37 +1,42 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateSceneLayerAndCounters ov014_021deda0_usa_cppvirtual
+#define IncrementCounter target_02039d4c
 #define UpdateSceneLayerScroll target_02038cf0
 #define UpdateScrollWithSpeedButton target_02038d04
 #define ScrollBackgroundStep target_02038d8c
-#define IncrementCounter target_02039d4c
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/comic_home.h"
+typedef unsigned char u8;
 
-typedef unsigned char undefined;
-typedef unsigned int undefined4;
-struct DispatchSlot3 {
+/* The scene's control (SceneBase.control) seen through its vtable: slot 3
+ * updates it with the frame time. */
+struct ControlTable {
     virtual void method_0();
     virtual void method_1();
     virtual void method_2();
-    virtual int method_3(...);
+    virtual int update(...);
 };
-extern "C" void UpdateSceneLayerScroll(...);
-extern "C" void UpdateScrollWithSpeedButton(...);
-extern "C" void ScrollBackgroundStep(...);
-extern "C" void IncrementCounter(...);
+extern "C" void UpdateSceneLayerScroll(ComicHome *home);
+extern "C" void UpdateScrollWithSpeedButton(ComicHome *home);
+extern "C" void ScrollBackgroundStep(ComicHome *home);
+extern "C" void IncrementCounter(ComicHome *home, int kind);
 
-extern "C" void UpdateSceneLayerAndCounters(undefined *arg0)
-
+/* Virtual slot 5 of the scene, its frame update (proposed UpdateComicHome):
+ * scrolls the layers, updates the scene's control and, while the saving
+ * window's unknown170 is 0, counts a frame for comics (IncrementCounter;
+ * probably the editing time of PickRandomSceneVariant_021e268c). */
+extern "C" void ov014_021deda0_usa_cppvirtual(ComicHome *home)
 {
-  UpdateSceneLayerScroll();
-  ((DispatchSlot3 *)((arg0 + 0x38)))->method_3(*(undefined4 *)(arg0 + *(int *)(*(int *)arg0 + -0xc) + 0x1c));
-  UpdateScrollWithSpeedButton(arg0);
-  ScrollBackgroundStep(arg0);
-  if (*(int *)(arg0 + 0x69a4) == 0) {
-    IncrementCounter(arg0,2);
+  u8 *self = (u8 *)home;
+  UpdateSceneLayerScroll(home);
+  /* The argument is read through the virtual-base offset at vtable[-3]
+   * (+0x1C), as the retail code does; probably the frame time. */
+  ((ControlTable *)&home->base.control)->update(*(int *)(self + *(int *)(*(int *)self + -0xc) + 0x1c));
+  UpdateScrollWithSpeedButton(home);
+  ScrollBackgroundStep(home);
+  if (home->savingWindow.state == 0) {
+    IncrementCounter(home, 2 /* SAVE_KIND_COMIC */);
     return;
   }
   return;
 }
-

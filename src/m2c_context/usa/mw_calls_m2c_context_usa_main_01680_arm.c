@@ -4,7 +4,7 @@
 #define SetGraphicsEditorPalette main_02039534_usa_context
 #define StartWidgetMotionDefault target_0200d75c
 #define SetControlPositionAndRefresh target_0200ef44
-#define SetWidgetValueAndAnimate target_02039324
+#define ShowMessageBarText target_02039324
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -13,7 +13,7 @@ typedef unsigned char u8;
 
  StartWidgetMotionDefault();
  SetControlPositionAndRefresh();
- SetWidgetValueAndAnimate();
+ ShowMessageBarText();
 
 void InitSceneFadeAnimation(s32 arg0) {
     SetControlPositionAndRefresh((void *) arg0, 0x1E, 0xC0);
@@ -24,6 +24,6 @@ void InitSceneFadeAnimation(s32 arg0) {
 
 void SetGraphicsEditorPalette(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x23D0) = arg1;
-    SetWidgetValueAndAnimate(arg0, arg1);
+    ShowMessageBarText(arg0, arg1);
 }
 

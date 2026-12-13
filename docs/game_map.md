@@ -10,7 +10,8 @@ during matching from what each routine does (calls, strings, fields it
 touches), so they are provisional. The confidence column says how sure the
 mapping is:
 
-- **high**: confirmed by running the game, for example while building the MIDI import.
+- **high**: confirmed by running the game (for example while building the MIDI
+  import), or by the screen's C++ class name, its files and its message texts.
 - **medium**: consistent across many function names.
 - **low**: a guess from a few names.
 
@@ -79,7 +80,7 @@ each file with `same_code.py`.
 | main | `0x02000000`–`0x020B8000` | Always loaded: engine, game systems shared by every screen, and the SDK, NitroSystem, network and C runtime libraries. |
 | overlays, slot A | `0x021DE4E0` | One screen at a time (ov000–ov020, ov027, ov028). |
 | overlays, slot B | `0x021E8080` | Loaded on top of ov020 for microgame play and its presentation (ov021–ov026). |
-| ov029 | `0x021F26E0` | Loaded after ov002 (record rating). |
+| ov029 | `0x021F26E0` | Loaded after ov002 (game rating and sales). |
 | ov030 | `0x0220C300` | Network services (loaded after a slot B overlay). |
 
 ## Main binary
@@ -94,7 +95,7 @@ matched to a known library source (see [libraries.md](libraries.md)).
 | `02010000`–`02018000` | 0% | Widget tree (`UpdateWidgetChildren`), canvas drawing (brushes, lines, buffers). | |
 | `02018000`–`02028000` | 0% | Saved records and transfer state machines: channels, requests, events, workers. | |
 | `02028000`–`02038000` | 0% | Save data, record and object tables, microgame rules and the runtime, the music player (`PlayMicrogameMusicStep`, `02033c84`), prompt windows. | `DrawPromptWindowText` |
-| `02038000`–`02048000` | 0% | Text, prompt and keyboard editors, menus, panels, message drawing. | |
+| `02038000`–`02048000` | 0% | Shared menu code: prompt window helpers, the message bar and message window, the keyboard (`CKeyboard`), the shelf of creations (`CShelf`), the case view (`CCase`), the tutorial balloon, the mask and the tutorial script runner (`CEventProc`). See [menu_ui.md](menu_ui.md). | `ConstructKeyboard`, `ConstructShelf`, `StartMaskTransition` |
 | `02048000`–`02050000` | 9% | Script interpreter (commands, branches, variables) used by scenes. | |
 | `02050000`–`02088000` | 50–70% | Network libraries: GameSpy, NitroDWC, NitroWiFi, SSL. Low priority for this project. | |
 | `02088000`–`020A8000` | 55–60% | NitroSystem (sound archive player, 2D graphics) and NitroSDK (OS, GX, FS, touch panel, wireless). | `NNS_SndArcPlayerStartSeqArcEx` |
@@ -126,28 +127,47 @@ field's offset at compile time, so a wrong size fails to build.
 | Microgame editor (ov019) | [microgame_editor.h](../include/wwdiy/microgame_editor.h), [rule_editor.h](../include/wwdiy/rule_editor.h) | [microgame_editor.md](microgame_editor.md) |
 | Microgame engine (ITCM, main, ov020) | [microgame_engine.h](../include/wwdiy/microgame_engine.h), [microgame.h](../include/wwdiy/microgame.h), [microgame_play.h](../include/wwdiy/microgame_play.h), [canvas.h](../include/wwdiy/canvas.h), [save.h](../include/wwdiy/save.h) | [microgame_engine.md](microgame_engine.md) |
 | Scene base class of every screen (main) | [scene.h](../include/wwdiy/scene.h) | [microgame_engine.md](microgame_engine.md#the-scene-base) |
+| Shared menu code (main `02038000`-`02048000`) | [menu_ui.h](../include/wwdiy/menu_ui.h) | [menu_ui.md](menu_ui.md) |
+| Title screen (ov000) | [title_screen.h](../include/wwdiy/title_screen.h) | [game_menus.md](game_menus.md#title-screen-ov000) |
+| Main menu (ov001) | [main_menu.h](../include/wwdiy/main_menu.h) | [game_menus.md](game_menus.md#main-menu-ov001) |
+| Shop (ov002, ov029) | [shop.h](../include/wwdiy/shop.h) | [game_menus.md](game_menus.md#shop-ov002-ov029) |
+| D.I.Y. Studio (ov003) | [diy_studio.h](../include/wwdiy/diy_studio.h) | [game_menus.md](game_menus.md#diy-studio-ov003) |
+| Company (ov004) | [company.h](../include/wwdiy/company.h) | [game_menus.md](game_menus.md#company-warioware-inc-ov004) |
+| Factory (ov006) | [factory_settings.h](../include/wwdiy/factory_settings.h) | [game_menus.md](game_menus.md#factory-ov006) |
+| Record room (ov007) | [record_player.h](../include/wwdiy/record_player.h) | [game_menus.md](game_menus.md#record-room-ov007) |
+| Super MakerMatic 21 (ov008) | [makermatic.h](../include/wwdiy/makermatic.h) | [game_menus.md](game_menus.md#super-makermatic-21-ov008) |
+| Message board (ov009) | [message_board.h](../include/wwdiy/message_board.h) | [game_menus.md](game_menus.md#message-board-ov009) |
+| D.I.Y. Data (ov010) | [diy_data.h](../include/wwdiy/diy_data.h) | [game_menus.md](game_menus.md#diy-data-ov010) |
+| Staff roll (ov011) | [staff_roll.h](../include/wwdiy/staff_roll.h) | [game_menus.md](game_menus.md#staff-roll-ov011) |
+| Game maker home (ov012) | [microgame_maker.h](../include/wwdiy/microgame_maker.h) | [game_menus.md](game_menus.md#game-maker-home-ov012) |
+| Record maker home (ov013) | [record_home.h](../include/wwdiy/record_home.h) | [game_menus.md](game_menus.md#record-maker-home-ov013) |
+| Comic maker home (ov014) | [comic_home.h](../include/wwdiy/comic_home.h) | [game_menus.md](game_menus.md#comic-maker-home-ov014) |
+| Job editor (ov015) | [job_editor.h](../include/wwdiy/job_editor.h) | [game_menus.md](game_menus.md#job-editor-ov015) |
+| Ship screen (ov016) | [ship_screen.h](../include/wwdiy/ship_screen.h) | [game_menus.md](game_menus.md#ship-screen-ov016) |
+| Record DJ (ov027) | [record_dj.h](../include/wwdiy/record_dj.h) | [game_menus.md](game_menus.md#record-dj-ov027) |
+| Comic player (ov028) | [comic_player.h](../include/wwdiy/comic_player.h) | [game_menus.md](game_menus.md#comic-player-ov028) |
 
 ## Overlays
 
 | Overlay | Size | Functions | Screen | Confidence |
 | --- | ---: | ---: | --- | --- |
-| ov000 | 20 KB | 37 | Intro and title screen: fades, tile layouts, screen graphics by index. | low |
-| ov001 | 11 KB | 35 | A small menu screen that shows the date and time and a background message per option. | low |
-| ov002 | 82 KB | 223 | Grid menu of saved items: choose a slot, open a record tile menu, save and close. ov029 (rating) is loaded on top of it. | medium |
-| ov003 | 7 KB | 28 | Calendar screen. | medium |
-| ov004 | 77 KB | 163 | Paged storage list: slots, labels, record buttons, zoom transitions. | low |
+| ov000 | 20 KB | 37 | Opening and title screen (`CTitle`, scene mode 1): the Crygor Labs opening with its captions, the title panels; leaves for the main menu. See [game_menus.md](game_menus.md#title-screen-ov000). | high |
+| ov001 | 11 KB | 35 | Main menu (`CMainMenu`, mode 2): the town with five buildings (studio, shop, center, company, factory), picture scroll and zoom, the start-up date questions. See [game_menus.md](game_menus.md#main-menu-ov001). | high |
+| ov002 | 82 KB | 223 | Shop (`CShop`, mode 4): booths for games, records and comics with their shelves, the 22 stages, the sales charts; plays or edits an item, places a shipped one. ov029 is loaded on top of it. See [game_menus.md](game_menus.md#shop-ov002-ov029). | high |
+| ov003 | 7 KB | 28 | D.I.Y. Studio (`CHouse`, mode 5): opens the Super MakerMatic 21, D.I.Y. Data and the message board; a desk calendar. See [game_menus.md](game_menus.md#diy-studio-ov003). | high |
+| ov004 | 77 KB | 163 | Company, WarioWare, Inc. (`CCompany`, mode 6): lessons, freelance graphics jobs, the assembly dojo, the brand name. See [game_menus.md](game_menus.md#company-warioware-inc-ov004). | high |
 | ov005 | 172 KB | 837 | Transfer: sending and receiving games, records and comics. Channels, queues, prompts, date checks. | medium |
-| ov006 | 16 KB | 55 | Profile: selection, name entry, settings, microphone meter. | medium |
-| ov007 | 35 KB | 74 | Record player: play order, playback, list scrolling and dragging, tempo. | medium |
-| ov008 | 33 KB | 68 | Record slot picker and name entry after creating something. | medium |
-| ov009 | 23 KB | 39 | Scrolling list with a scroll bar, used for sound selection. | low |
-| ov010 | 39 KB | 29 | Grid of entries with a details view and slide transitions. | low |
-| ov011 | 33 KB | 52 | Record list with falling particle effects. | low |
-| ov012 | 69 KB | 157 | Creation mode hub (Make): choose what to create, capacity indicators, previews. | high |
-| ov013 | 24 KB | 66 | Record song screen: arrangement preview and playback, the Make button into the music editor. | high |
-| ov014 | 22 KB | 85 | Record tabs and slot picker, with transfer channel controls. | low |
-| ov015 | 22 KB | 62 | Rule editor: categories and rule frames. | medium |
-| ov016 | 32 KB | 89 | Record selection prompt with palettes and pulse animations. | low |
+| ov006 | 16 KB | 55 | Factory (`CFactory`, mode 9): name, brand, sound setting, microphone test, erase all data, the staff roll. See [game_menus.md](game_menus.md#factory-ov006). | high |
+| ov007 | 35 KB | 74 | Record room (`CRRoom`, mode 26): a jukebox of all records with banks, a playlist, shuffle and repeat. See [game_menus.md](game_menus.md#record-room-ov007). | high |
+| ov008 | 33 KB | 68 | Super MakerMatic 21 (`CStudio`, mode 3): two slots per kind for games, records and comics (new, edit, import, copy, delete), name entry, game length; opens the makers. See [game_menus.md](game_menus.md#super-makermatic-21-ov008). | high |
+| ov009 | 23 KB | 39 | Message board (`CBrowser`, mode 30): threads with posts, read states kept in the save. See [game_menus.md](game_menus.md#message-board-ov009). | high |
+| ov010 | 39 KB | 29 | D.I.Y. Data (`COData`, mode 31): 120 medals and play statistics. See [game_menus.md](game_menus.md#diy-data-ov010). | high |
+| ov011 | 33 KB | 52 | Staff roll (`CStaff`, mode 32): the credits played as a touch game. See [game_menus.md](game_menus.md#staff-roll-ov011). | high |
+| ov012 | 69 KB | 157 | Game maker home (mode 10): art, music, assembly and info tabs; opens the editors, test play, imports parts from other games, ships. See [game_menus.md](game_menus.md#game-maker-home-ov012). | high |
+| ov013 | 24 KB | 66 | Record maker home (`CRTHome`, mode 16): song and title pages, preview playback, the Make button into the music editor, ship. See [game_menus.md](game_menus.md#record-maker-home-ov013). | high |
+| ov014 | 22 KB | 85 | Comic maker home (`CMTHome`, mode 18): four panels and the title; paint, copy and import panels, view, ship. See [game_menus.md](game_menus.md#comic-maker-home-ov014). | high |
+| ov015 | 22 KB | 62 | Job editor (`CGTBeit`, mode 15): a freelance graphics job: parts to paint, the title, test play, ship. See [game_menus.md](game_menus.md#job-editor-ov015). | high |
+| ov016 | 32 KB | 89 | Ship screen (`CShip`, mode 28): package, logo, import lock and description pages, the trip to the shop, the shipping animation. See [game_menus.md](game_menus.md#ship-screen-ov016). | high |
 | ov017 | 166 KB | 394 | Graphics editor: the paint screen (canvas, tools, frames, zoom, undo) and the object screen (objects, animations, sizes, names). See [graphics_editor.md](graphics_editor.md). | high |
 | ov018 | 190 KB | 377 | Music editor: the note editor, the song arrangement screen, the instrument picker and the song generator. See [music_editor.md](music_editor.md). | high |
 | ov019 | 201 KB | 338 | Microgame editor: objects, rules and their set-up panels, win conditions, the preview window, lessons. See [microgame_editor.md](microgame_editor.md). | medium |
@@ -158,9 +178,9 @@ field's offset at compile time, so a wrong size fails to build.
 | ov024 | 230 KB | 67 | Microgame presentation: actors, tile gauges, results. Slot B. | low |
 | ov025 | 74 KB | 56 | Microgame presentation: scrolling and cued sprite tracks. Slot B. | low |
 | ov026 | 148 KB | 61 | Microgame presentation: timeline, stage player markers, score. Slot B. | low |
-| ov027 | 22 KB | 53 | Profile-style screen with a dial, item previews and an instrument voice. | low |
-| ov028 | 7 KB | 33 | Small profile or record list screen with transfer counts. | low |
-| ov029 | 2 KB | 8 | Record rating calculation (`CalculateRecordRating`). | medium |
+| ov027 | 22 KB | 53 | Record DJ (`CRPlay`, mode 25): plays one record on a turntable with scratching, pitch, effects and sample pads. See [game_menus.md](game_menus.md#record-dj-ov027). | high |
+| ov028 | 7 KB | 33 | Comic player (`CMPlay`, mode 27): the title page and four panels. See [game_menus.md](game_menus.md#comic-player-ov028). | high |
+| ov029 | 2 KB | 8 | A shipped game's rating and its daily sales for the shop's sales charts (`RateShippedGame`, `RollDailyGameSales`). See [game_menus.md](game_menus.md#sales-charts-views-5-and-6-ov029). | medium |
 | ov030 | 305 KB | 1780 | Network services: HTTP, downloads, access points, accounts (DWC and GameSpy based). Mostly unnamed. Low priority. | medium |
 
 The slot B overlays (ov021–ov026) are large because of their `.data` sections

@@ -9,6 +9,7 @@
 #define CountObjectAnimations target_02031408
 #define GetObjectArtFrameCount target_02031458
 #define HasObjectAnimationPlayedOnce target_02033198
+#define gSaveWriteRecord target_021cb850
 #define FillCanvasRect target_01ff842c
 #define MoveSpriteToObjectPos target_0200f144
 #define ClampInt_021e93b8 target_021e93b8
@@ -30,7 +31,7 @@ extern "C" s32 CountObjectAnimations(s32, u32);
 extern "C" s32 GetObjectArtFrameCount(s32, u32, s32);
 /* 1 once the sprite's animation has played through (EditorSprite). */
 extern "C" s32 HasObjectAnimationPlayedOnce(EditorSprite *);
-extern "C" s32 target_021cb850;  /* the game being edited (CurrentGame) */
+extern "C" s32 gSaveWriteRecord;  /* the game being edited (CurrentGame) */
 extern "C" void FillCanvas(void *, s32);
 extern "C" void FillCanvasRect(void *, s32, s32, s32, s32, s32);
 extern "C" void QueueCanvasToVram(void *, s32, s32);
@@ -89,7 +90,7 @@ extern "C" void UpdateObjectAnimationPreviewCycle(MicrogameEditor *editor)
     if (editor->objectInfoPanel.originX != 0)
         return;
     u32 object = editor->artPreview.object;
-    s32 *g = &target_021cb850;
+    s32 *g = &gSaveWriteRecord;
     if (CountObjectAnimations(*g, object) == 1) {
         if (GetObjectArtFrameCount(*g, object, FindObjectSlotIndex(*g, object)) == 1)
             return;

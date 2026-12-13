@@ -1,41 +1,48 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ArrangeSoundPreviewBank ov027_021e037c_usa_ArrangeSoundPreviewBank
+#define ArrangeRecordDjPadBank ov027_021e037c_usa_ArrangeSoundPreviewBank
 #define SetEntryAnimation target_02011960
 #define gNoCallback target_020bfc00
 #define SetControlVisibility target_0200ea20
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
-typedef unsigned char u8;
+#include "wwdiy/record_dj.h"
 extern "C" {
-extern u8 target_021e2968[];
-extern MemberCallbackRecord gNoCallback;
-void SetControlVisibility(u8 *, int), MoveWidgetToAbsolutePositionAlt(u8 *, int, int, int, int),
-    SetEntryAnimation(u8 *, int, int);
+extern u8 gRecordDjPadLayout[];
+extern SceneCallback gNoCallback;
+void SetControlVisibility(void *, int), MoveWidgetToAbsolutePositionAlt(void *, int, int, int, int),
+    SetEntryAnimation(void *, int, int);
 }
 
-extern "C" void ArrangeSoundPreviewBank(u8 *s) {
-  int bank = *(int *)(s + 0xd1d4);
+/* `done` of the first bank label (RECORD_DJ_CB_BANK_ARRANGED), when the
+ * labels have moved: shows the bank marker at the new bank's place, puts
+ * the labels in order from the chosen bank's one at the places of layout
+ * entries 10-14, unlocks the bank arrows and shows the pad faces of the
+ * new bank. The layout entries are addressed as bytes (entry 10 + i at
+ * i * 64 + 0x280, x at +2, y at +4), the first through the table's
+ * address again; indexing RecordLayout compiles differently. */
+extern "C" void ArrangeRecordDjPadBank(RecordDj *dj) {
+  int bank = dj->padBank;
   if (!bank)
-    *(short *)(s + 0xa2be) = 142;
+    dj->pads[RECORD_DJ_BANK_MARKER].y = RECORD_DJ_MARKER_Y0;
   else
-    *(short *)(s + 0xa2be) = 187 - 9 * bank;
-  SetControlVisibility(s + 0xa2a8, 1);
-  int current = *(int *)(s + 0xd1d4);
-  for (int i = 0; i < 5; i++) {
-    u8 *widget = s + 0x8d18 + (current + 10) * 0x170;
-    u8 *layout = target_021e2968 + i * 64;
+    dj->pads[RECORD_DJ_BANK_MARKER].y = RECORD_DJ_MARKER_Y - RECORD_DJ_MARKER_STEP * bank;
+  SetControlVisibility(&dj->pads[RECORD_DJ_BANK_MARKER], 1);
+  int label = dj->padBank;
+  for (int i = 0; i < RECORD_DJ_BANKS; i++) {
+    RecordDjSprite *widget = &dj->pads[label + RECORD_DJ_BANK_LABEL];
+    u8 *layout = gRecordDjPadLayout + i * 64;
     MoveWidgetToAbsolutePositionAlt(widget,
-                    *(short *)(((u8 *)target_021e2968 + i * 64) + 0x282),
+                    *(short *)(((u8 *)gRecordDjPadLayout + i * 64) + 0x282),
                     *(short *)(layout + 0x284), 0, 4);
-    if (++current >= 5)
-      current = 0;
+    if (++label >= RECORD_DJ_BANKS)
+      label = 0;
   }
-  *(MemberCallbackRecord *)(s + 0x9c2c) = gNoCallback;
-  s[0x98b8] &= ~128;
-  s[0x9a28] &= ~128;
-  SetEntryAnimation(s + 0x92d8, 0, *(int *)(s + 0xd1d4) * 8);
-  SetEntryAnimation(s + 0x9448, 0, *(int *)(s + 0xd1d4) * 8);
-  SetEntryAnimation(s + 0x95b8, 0, *(int *)(s + 0xd1d4) * 8);
-  SetEntryAnimation(s + 0x9728, 0, *(int *)(s + 0xd1d4) * 8);
+  dj->pads[RECORD_DJ_BANK_LABEL].done = gNoCallback;
+  dj->pads[RECORD_DJ_BANK_UP].flags &= ~SCENE_CONTROL_LOCKED;
+  dj->pads[RECORD_DJ_BANK_DOWN].flags &= ~SCENE_CONTROL_LOCKED;
+  SetEntryAnimation(&dj->pads[RECORD_DJ_PAD_FACE + RECORD_DJ_PAD_TOP], 0, dj->padBank * RECORD_DJ_BANK_ANIMATIONS);
+  SetEntryAnimation(&dj->pads[RECORD_DJ_PAD_FACE + RECORD_DJ_PAD_LEFT], 0, dj->padBank * RECORD_DJ_BANK_ANIMATIONS);
+  SetEntryAnimation(&dj->pads[RECORD_DJ_PAD_FACE + RECORD_DJ_PAD_RIGHT], 0, dj->padBank * RECORD_DJ_BANK_ANIMATIONS);
+  SetEntryAnimation(&dj->pads[RECORD_DJ_PAD_FACE + RECORD_DJ_PAD_BOTTOM], 0, dj->padBank * RECORD_DJ_BANK_ANIMATIONS);
 }

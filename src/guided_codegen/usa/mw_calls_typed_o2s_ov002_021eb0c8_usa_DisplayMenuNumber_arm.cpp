@@ -10,9 +10,15 @@ void SetControlVisibility(u8 *, int), SetEntryAnimation(u8 *, int, int);
 int _s32_div_f(int, int);
 }
 
-extern "C" void DisplayMenuNumber(void *, u8 *widgets,
-                                                     int digits, int number) {
-  int started, divisor, last, j;
+#define DIGIT_SPRITE_SIZE 368            /* sizeof(MenuSprite), wwdiy/menu_ui.h */
+
+/* Shows `number` on `digits` consecutive digit sprites (MenuSprite) from
+ * `sprites`, most significant first: leading zeros are hidden (the last
+ * digit always shows), each digit is a frame of animation 0. For -1 all
+ * but the last sprite are hidden and the last shows animation 1 (probably
+ * a dash). The scene is not used. */
+extern "C" void DisplayMenuNumber(void *scene, u8 *sprites, int digits, int number) {
+  int started, divisor, last;
   if (number != -1) {
     divisor = 1;
     started = 0;
@@ -22,18 +28,19 @@ extern "C" void DisplayMenuNumber(void *, u8 *widgets,
       int digit = _s32_div_f(number, divisor);
       if (digit || started || divisor == 1) {
         started = 1;
-        SetControlVisibility(widgets + i * 368, 1);
-        SetEntryAnimation(widgets + i * 368, 0, digit);
+        SetControlVisibility(sprites + i * DIGIT_SPRITE_SIZE, 1);
+        SetEntryAnimation(sprites + i * DIGIT_SPRITE_SIZE, 0, digit);
       } else
-        SetControlVisibility(widgets + i * 368, 0);
+        SetControlVisibility(sprites + i * DIGIT_SPRITE_SIZE, 0);
       number -= digit * divisor;
       divisor = _s32_div_f(divisor, 10);
     }
     return;
   }
+  /* `divisor` is reused here as the index of the last sprite. */
   divisor = digits - 1;
   for (last = 0; last < divisor; last++)
-    SetControlVisibility(widgets + last * 368, 0);
-  SetControlVisibility(widgets + divisor * 368, 1);
-  SetEntryAnimation(widgets + divisor * 368, 1, 0);
+    SetControlVisibility(sprites + last * DIGIT_SPRITE_SIZE, 0);
+  SetControlVisibility(sprites + divisor * DIGIT_SPRITE_SIZE, 1);
+  SetEntryAnimation(sprites + divisor * DIGIT_SPRITE_SIZE, 1, 0);
 }

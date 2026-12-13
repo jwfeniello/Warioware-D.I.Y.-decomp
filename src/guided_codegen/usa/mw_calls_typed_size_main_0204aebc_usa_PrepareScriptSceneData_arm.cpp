@@ -13,6 +13,7 @@
 #define AppendAnimationFrame target_0202eed8
 #define ClearMicrogameScriptData target_020302c0
 #define ClearAllObjectRules target_0203064c
+#define gSaveWriteRecord target_021cb850
 #define AllocAndLoadSceneBuffer target_0202b26c
 #define IsValidArchiveHeader target_0202da58
 #define ClearBackgroundBuffer target_0202ea58
@@ -21,13 +22,14 @@
 #define ResetAllMicrogameObjects target_02030688
 #define ClearAllGameObjects target_020302ec
 #define ResolveScriptVariableOperandU8 target_0204c6d4
+#define gTutorialScript target_021cc990
 /* NAMES END */
 #include "src/guided_codegen/usa/script_command.h"
 extern "C" {
 extern u8 target_021b5d24[], gSaveManager[], target_021c3d24[],
     target_021a2d5f[], target_021b5d6c[];
 extern int target_021cb860[];
-extern u8 *target_021cb850;
+extern u8 *gSaveWriteRecord;
 void LoadSaveRecordToBuffer(u8 *, u8 *, int, int, int), FreeSaveDataBuffer(u8 *),
     AllocAndLoadSceneBuffer(u8 *, u8 *, int);
 int IsValidArchiveHeader(u8 *);
@@ -63,7 +65,7 @@ extern "C" int PrepareScriptSceneData(u8 *script) {
     }
     FreeSaveDataBuffer(gSaveManager);
     AllocAndLoadSceneBuffer(gSaveManager, buffer, slot);
-    switch (*(int *)(target_021cc990 + 0xd0)) {
+    switch (*(int *)(gTutorialScript + 0xd0)) {
     case 0:
       break;
     case 1: {
@@ -201,7 +203,7 @@ extern "C" int PrepareScriptSceneData(u8 *script) {
     }
     }
   }
-  u8 **const out = &target_021cb850;
+  u8 **const out = &gSaveWriteRecord;
   u8 *buf = target_021b5d24;
   (*out = buf)[0xa5] = 2;
   script[0xd5] = 0;

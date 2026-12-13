@@ -62,7 +62,7 @@ void WriteCanvasToEditTarget(GraphicsEditor *editor) {
             frame += 1;
         } while (frame < GRAPHICS_CANVAS_FRAMES);
         return;
-    case GRAPHICS_EDIT_RECORD_SLOT:
+    case GRAPHICS_EDIT_COMIC_PANEL:
         ExtractSurfacePixelMask(CURRENT_CANVAS, (s8 *) GetGraphicsEditTargetData(editor, gGraphicsEditTarget, gGraphicsEditFrame), 1);
         return;
     case GRAPHICS_EDIT_BACKGROUND_PART:
@@ -83,7 +83,7 @@ void WriteCanvasToEditTarget(GraphicsEditor *editor) {
         DestructImageBuffer(&frameImage);
 
         return;
-    case GRAPHICS_EDIT_RECORD_SLOT_PART:
+    case GRAPHICS_EDIT_COMIC_PANEL_PART:
         break;
     }
 }

@@ -1,67 +1,59 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SelectMenuEntryButton ov004_021e5084_usa_m2c_records_sweep_sp2p4_byte
+#define SetUpLessonRoom ov004_021e5084_usa_m2c_records_sweep_sp2p4_byte
 #define SetControlVisibility target_0200ea20
 #define MoveControlToControl target_0200ef78
 #define ActivateButtonAndPlaySound target_02037bd4
-#define AnimateModeSelectionWidget target_021e4f64
+#define AnimateLessonButtons target_021e4f64
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/company.h"
 
-struct Data_SetControlVisibility_arg0 {
-    u8 padding_0[32];
-    u8 field_20;
-    u8 field_21;
-};
-struct Data_func_ov004_021e5084_arg0 {
-    u8 padding_0[11065];
-    u8 field_2b39;
-};
-void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
+void SetControlVisibility(void *, s32);
 void MoveControlToControl(void *, void *);
 void ActivateButtonAndPlaySound(void *, void *, u8, s32, s32);
-void AnimateModeSelectionWidget(void *, s32);
+void AnimateLessonButtons(void *, s32);
 
-void SelectMenuEntryButton(struct Data_func_ov004_021e5084_arg0 *arg0, u8 arg1) {
-    s32 outgoing_0;
-    u8 temp_r0;
-    u8 temp_r0_2;
-    u8 temp_r0_3;
+#define LESSON_SPRITE(scene, index) (&(scene)->lessonSprites[index])
 
-    if (arg0->field_2b39 == 0) {
-        SetControlVisibility(((void *)arg0) + 0x17F00, 0);
-        SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_0[0x70] + 0x18000), 0);
-        SetControlVisibility(((void *)arg0) + 0x17940, 0);
-        SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_0[0xAB0] + 0x17000), 0);
-        outgoing_0 = 0;
-        ActivateButtonAndPlaySound(arg0, &arg0->padding_0[0x660] + 0x17000, 0U, -1, outgoing_0);
-        outgoing_0 = 0;
-        ActivateButtonAndPlaySound(arg0, &arg0->padding_0[0x7D0] + 0x17000, 0U, -1, outgoing_0);
-    } else if (M2C_FIELD(arg0, u8 *, 0x2B3A) == 0) {
-        SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_0[0x70] + 0x18000), 0);
-        SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_0[0xAB0] + 0x17000), 0);
-        outgoing_0 = 0;
-        ActivateButtonAndPlaySound(arg0, &arg0->padding_0[0x7D0] + 0x17000, 0U, -1, outgoing_0);
+/* Sets up the game lesson room with `lesson` selected: lessons 1 and 2 are
+ * hidden and their buttons blanked (animation -1) while they have no
+ * progress; the cursor goes to the first lesson with steps left (progress
+ * 1-6, 1-8, 1-8) or is hidden; then the selected button is animated. */
+void SetUpLessonRoom(CompanyScene *scene, u8 lesson) {
+    u8 progress0;
+    u8 progress1;
+    u8 progress2;
+
+    if (scene->lessonProgress[1] == 0) {
+        SetControlVisibility(LESSON_SPRITE(scene, COMPANY_LESSON_SPOT + 1), 0);
+        SetControlVisibility(LESSON_SPRITE(scene, COMPANY_LESSON_SPOT + 2), 0);
+        SetControlVisibility(LESSON_SPRITE(scene, COMPANY_LESSON_SHOWN + 1), 0);
+        SetControlVisibility(LESSON_SPRITE(scene, COMPANY_LESSON_SHOWN + 2), 0);
+        ActivateButtonAndPlaySound(scene, LESSON_SPRITE(scene, COMPANY_LESSON_BUTTON + 1), 0U, -1, 0);
+        ActivateButtonAndPlaySound(scene, LESSON_SPRITE(scene, COMPANY_LESSON_BUTTON + 2), 0U, -1, 0);
+    } else if (scene->lessonProgress[2] == 0) {
+        SetControlVisibility(LESSON_SPRITE(scene, COMPANY_LESSON_SPOT + 2), 0);
+        SetControlVisibility(LESSON_SPRITE(scene, COMPANY_LESSON_SHOWN + 2), 0);
+        ActivateButtonAndPlaySound(scene, LESSON_SPRITE(scene, COMPANY_LESSON_BUTTON + 2), 0U, -1, 0);
     }
-    temp_r0 = arg0->padding_0[0x2B38];
-    if ((temp_r0 != 0) && ((u32) temp_r0 < 7U)) {
-        MoveControlToControl(&arg0->padding_0[0x1E0] + 0x18000, &arg0->padding_0[0xD90] + 0x17000);
+    progress0 = scene->lessonProgress[0];
+    if ((progress0 != 0) && ((u32) progress0 < COMPANY_LESSON_0_STEPS + 1)) {
+        MoveControlToControl(LESSON_SPRITE(scene, COMPANY_LESSON_CURSOR), LESSON_SPRITE(scene, COMPANY_LESSON_SPOT + 0));
     } else {
-        temp_r0_2 = arg0->field_2b39;
-        if ((temp_r0_2 != 0) && ((u32) temp_r0_2 < 9U)) {
-            MoveControlToControl(&arg0->padding_0[0x1E0] + 0x18000, ((void *)arg0) + 0x17F00);
+        progress1 = scene->lessonProgress[1];
+        if ((progress1 != 0) && ((u32) progress1 < COMPANY_LESSON_1_STEPS + 1)) {
+            MoveControlToControl(LESSON_SPRITE(scene, COMPANY_LESSON_CURSOR), LESSON_SPRITE(scene, COMPANY_LESSON_SPOT + 1));
         } else {
-            temp_r0_3 = M2C_FIELD(arg0, u8 *, 0x2B3A);
-            if ((temp_r0_3 != 0) && ((u32) temp_r0_3 < 9U)) {
-                MoveControlToControl(&arg0->padding_0[0x1E0] + 0x18000, &arg0->padding_0[0x70] + 0x18000);
+            progress2 = scene->lessonProgress[2];
+            if ((progress2 != 0) && ((u32) progress2 < COMPANY_LESSON_2_STEPS + 1)) {
+                MoveControlToControl(LESSON_SPRITE(scene, COMPANY_LESSON_CURSOR), LESSON_SPRITE(scene, COMPANY_LESSON_SPOT + 2));
             } else {
-                SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_0[0x1E0] + 0x18000), 0);
+                SetControlVisibility(LESSON_SPRITE(scene, COMPANY_LESSON_CURSOR), 0);
             }
         }
     }
-    AnimateModeSelectionWidget(arg0, (s32) arg1);
+    AnimateLessonButtons(scene, (s32) lesson);
 }
-

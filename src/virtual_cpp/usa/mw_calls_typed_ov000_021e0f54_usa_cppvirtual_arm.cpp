@@ -1,17 +1,18 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define FreeSceneResources_021e0f54 ov000_021e0f54_usa_cppvirtual
+#define FreeTitleSceneResources ov000_021e0f54_usa_cppvirtual
 #define FreeHeapLocked target_0200274c
+#define DestroySceneWidgetResources target_02035ad4
 #define gMessageBank target_021a2760
 #define FreeResourceSlot target_0200c390
-#define DestroySceneWidgetResources target_02035ad4
 /* NAMES END */
+#include "wwdiy/title_screen.h"
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-typedef unsigned char undefined;
-typedef unsigned int undefined4;
-struct DispatchSlot9 {
+/* The scene's control (SceneBase.control): slot 9 releases the controls
+ * attached to it. */
+struct TitleControl {
     virtual void method_0();
     virtual void method_1();
     virtual void method_2();
@@ -21,39 +22,45 @@ struct DispatchSlot9 {
     virtual void method_6();
     virtual void method_7();
     virtual void method_8();
-    virtual int method_9(...);
+    virtual int releaseChildren(...);
 };
 extern "C" u8 gMessageBank[];
+/* Declared without parameters and called without arguments: the compiled
+ * code leaves what they take in r0 (the scene for
+ * DestroySceneWidgetResources, the file block just tested for
+ * FreeHeapLocked). */
 extern "C" void FreeHeapLocked(...);
 extern "C" void FreeResourceSlot(...);
 extern "C" void DestroySceneWidgetResources(...);
 
-extern "C" void FreeSceneResources_021e0f54(undefined *arg0)
+/* Frees what the set-up loaded: the scene base's widget resources, the
+ * controls attached to the scene, both sprite file pairs, the font file and
+ * the title's message bank. */
+extern "C" void FreeTitleSceneResources(TitleScreen *title)
 
 {
   DestroySceneWidgetResources();
-  ((DispatchSlot9 *)((arg0 + 0x38)))->method_9();
-  if (*(int *)(arg0 + 0x24c8) != 0) {
+  ((TitleControl *)(&title->base.control))->releaseChildren();
+  if (title->sprites[0].files[0] != 0) {
     FreeHeapLocked();
-    *(undefined4 *)(arg0 + 0x24c8) = 0;
+    title->sprites[0].files[0] = 0;
   }
-  if (*(int *)(arg0 + 0x24cc) != 0) {
+  if (title->sprites[0].files[1] != 0) {
     FreeHeapLocked();
-    *(undefined4 *)(arg0 + 0x24cc) = 0;
+    title->sprites[0].files[1] = 0;
   }
-  if (*(int *)(arg0 + 0x24d8) != 0) {
+  if (title->sprites[1].files[0] != 0) {
     FreeHeapLocked();
-    *(undefined4 *)(arg0 + 0x24d8) = 0;
+    title->sprites[1].files[0] = 0;
   }
-  if (*(int *)(arg0 + 0x24dc) != 0) {
+  if (title->sprites[1].files[1] != 0) {
     FreeHeapLocked();
-    *(undefined4 *)(arg0 + 0x24dc) = 0;
+    title->sprites[1].files[1] = 0;
   }
-  if (*(int *)(arg0 + 0x2bdc) != 0) {
+  if (title->fontFile != 0) {
     FreeHeapLocked();
-    *(undefined4 *)(arg0 + 0x2bdc) = 0;
+    title->fontFile = 0;
   }
-  FreeResourceSlot((undefined *)((u32)gMessageBank),0x3c);
+  FreeResourceSlot((u8 *)((u32)gMessageBank),TITLE_MESSAGE_BANK);
   return;
 }
-

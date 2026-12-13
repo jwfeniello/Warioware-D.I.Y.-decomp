@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetUpComicHome ov014_021defd8_usa_Function
 #define AttachChildToVector_02010eb0 target_02010eb0
 #define LoadBgPaletteSlot target_020085c0
 #define AttachSpriteWidgetToVector target_020114b0
@@ -40,17 +41,22 @@
 #define InitSceneMessageWindow target_02038de4
 #define InitSceneScriptControls target_02039d9c
 #define IsSceneEnabled target_02039dbc
-#define InitializeNameKeyboardLayout target_0203ac8c
+#define LoadKeyboard target_0203ac8c
 #define HideControlAndRefresh target_02045e50
-#define InitSceneScriptSpriteControl target_02046ca8
+#define SetUpEventProcSprite target_02046ca8
 #define CheckScriptSceneReady target_02046d6c
-#define ReleaseSceneResources_021dfc24 target_021dfc24
-#define RefreshSelectedTab target_021e18a8
-#define SelectRecordTabItem target_021e1c78
-#define DrawSceneEditTextLabels_021e1dd8 target_021e1dd8
+#define ReleaseComicHomeResources target_021dfc24
+#define ShowComicHomeTab target_021e18a8
+#define ChooseComicPanel target_021e1c78
+#define DrawComicTitle target_021e1dd8
+#define DrawComicPanelThumbnails target_021e1f4c
 #define gScreens target_020c94f4
 #define gSubBg1 target_021a0b34
+#define gComicHomeTab target_021a2c10
+#define gComicGuidePose target_021a2c18
+#define gComicSelectedPanel target_021a2c28
 #define gSaveManagerHigh target_021cad24
+#define gComicHomeCallbacks target_021e2c00
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -95,15 +101,15 @@ s32 ResetGlobalMask1E8(...);
 s32 InitSceneMessageWindow(...);
 s32 InitSceneScriptControls(...);
 s32 IsSceneEnabled(...);
-s32 InitializeNameKeyboardLayout(...);
+s32 LoadKeyboard(...);
 s32 HideControlAndRefresh(...);
-s32 InitSceneScriptSpriteControl(...);
+s32 SetUpEventProcSprite(...);
 s32 CheckScriptSceneReady(...);
-s32 ReleaseSceneResources_021dfc24(...);
-s32 RefreshSelectedTab(...);
-s32 SelectRecordTabItem(...);
-s32 DrawSceneEditTextLabels_021e1dd8(...);
-s32 target_021e1f4c(...);
+s32 ReleaseComicHomeResources(...);
+s32 ShowComicHomeTab(...);
+s32 ChooseComicPanel(...);
+s32 DrawComicTitle(...);
+s32 DrawComicPanelThumbnails(...);
 
 extern u8 gNoCallback[];
 extern u8 gScreens[];
@@ -112,16 +118,16 @@ extern u8 gPalettes[];
 extern u8 gBgLayers[];
 extern u8 gSubBg1[];
 extern u8 gMessageBank[];
-extern s32 target_021a2c10;
-extern s32 target_021a2c18;
+extern s32 gComicHomeTab;
+extern s32 gComicGuidePose;
 extern s32 gEditLock;
-extern s32 target_021a2c28;
+extern s32 gComicSelectedPanel;
 extern u8 gSaveManagerHigh[];
 extern u8 target_021e273c[];
 extern u8 target_021e277c[];
 extern u8 target_021e27bc[];
 extern u8 target_021e283c[];
-extern u8 target_021e2c00[];
+extern u8 gComicHomeCallbacks[];
 extern u32 target_021e2c98[];
 extern u8 target_021e2e9c[];
 extern u8 target_021e2f1c[];
@@ -152,14 +158,14 @@ typedef void (*VFunc0)(void *);
 #define B(o) (*(u8 *)(p + (o)))
 #define BASE (p != 0 ? p + 0x38 : (u8 *)0)
 
-extern "C" void ov014_021defd8_usa_Function(u8 *p) {
+extern "C" void SetUpComicHome(u8 *p) {
     u8 *g;
     u8 *t;
     s32 i;
     s32 v;
     u8 *obj;
 
-    ReleaseSceneResources_021dfc24(p);
+    ReleaseComicHomeResources(p);
     InitializeScenePromptControls(p);
     LoadMessageBank(gMessageBank, 0x1a);
     LoadMessageBank(gMessageBank, 0x1b);
@@ -232,9 +238,9 @@ extern "C" void ov014_021defd8_usa_Function(u8 *p) {
     }
     AttachSpriteWidgetToVector(p + 0x65ec, p + 0x66c4, target_021e273c, 1, BASE, W(0x24d0), W(0x24d4), 0);
     W(0x6644) = (u32)BASE;
-    t = target_021e2c00;
+    t = gComicHomeCallbacks;
     StartSlideInFromLeft(p + 0x66c4, 0x48, 8, BASE, *(u32 *)(t + 0x188), *(s32 *)(t + 0x18c) - 0x70);
-    SetSpriteAnimationIndex(p + 0x678c, (s16)(target_021a2c18 + 0x4b));
+    SetSpriteAnimationIndex(p + 0x678c, (s16)(gComicGuidePose + 0x4b));
     AttachSpriteWidgetWithCallbacks(p + 0x262c, p + 0x2714, target_021e27bc, 2, BASE, W(0x24d0), W(0x24d4), 0);
     AttachSpriteWidgetToVector(p + 0x29fc, p + 0x2ad4, target_021e335c, 4, BASE, W(0x24d0), W(0x24d4), 0);
     W(0x2a54) = (u32)BASE;
@@ -280,7 +286,7 @@ extern "C" void ov014_021defd8_usa_Function(u8 *p) {
         ((VFunc2)(*(u32 *)(*(u32 *)obj + 0x38)))(obj, target_021e277c, BASE);
         SetControlVisibility(p + 0x6aa0, 0);
         B(0x6ab8) = 1;
-        InitSceneScriptSpriteControl(p + 0x7000, W(0x24d0), W(0x24d4), 0, 0x53);
+        SetUpEventProcSprite(p + 0x7000, W(0x24d0), W(0x24d4), 0, 0x53);
         W(0x7058) = (u32)BASE;
         W(0x7118) = (u32)(p + 0x69c4);
         W(0x711c) = (u32)(p + 0xedc);
@@ -293,7 +299,7 @@ extern "C" void ov014_021defd8_usa_Function(u8 *p) {
     InitSceneMessageWindow(p, GetMessageString(gMessageBank, 0x1b0001));
     B(0x2334) = 1;
     W(0x7370) = (u32)BASE;
-    InitializeNameKeyboardLayout(p + 0x7318, 0x370, 9, 0x68, 0x34);
+    LoadKeyboard(p + 0x7318, 0x370, 9, 0x68, 0x34);
     B(0x1293e) = 0;
     H(0x12942) = 2;
     SetSpriteAnimationIndex(p + 0x12180, 2);
@@ -307,11 +313,11 @@ extern "C" void ov014_021defd8_usa_Function(u8 *p) {
     W(0x6a1c) = (u32)BASE;
     B(0x69e5) = (B(0x69e5) & ~1) | 1;
     SetWidgetHandler(p + 0x262c, BASE, *(u32 *)(t + 0x180), *(s32 *)(t + 0x184) - 0x70);
-    SelectNodeEntry(p + 0x262c, (s16)target_021a2c10);
-    DrawSceneEditTextLabels_021e1dd8(p);
-    target_021e1f4c(p);
-    SelectRecordTabItem(p, target_021a2c28);
-    RefreshSelectedTab(p);
+    SelectNodeEntry(p + 0x262c, (s16)gComicHomeTab);
+    DrawComicTitle(p);
+    DrawComicPanelThumbnails(p);
+    ChooseComicPanel(p, gComicSelectedPanel);
+    ShowComicHomeTab(p);
     if (gEditLock == 3) {
         ((VFunc0)(*(u32 *)(*(u32 *)p + 0x40)))(p);
         ResetGlobalMask1E8(p);

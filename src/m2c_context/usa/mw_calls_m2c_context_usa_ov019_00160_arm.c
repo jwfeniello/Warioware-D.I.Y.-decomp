@@ -24,7 +24,6 @@ typedef s32 M2C_UNK;
  DrawTileGraphicToLayers();
 /* data_021a0ad0 (gBgLayers)/021a0b0c: main-screen tilemaps; data_021a0b20/021a0b5c:
  * sub-screen tilemaps. */
-extern M2C_UNK target_021a0b0c;
 extern M2C_UNK target_021a0b5c;
 extern M2C_UNK target_0220f298;
 extern M2C_UNK target_0220f398;
@@ -39,7 +38,7 @@ void LoadEditorBufferedTilemap(MicrogameEditor *editor, s32 drawGraphic) {
     if (drawGraphic != 0) {
         DrawTileGraphicToLayers(&editor->tileGraphics[0], 0, 0, 0, 1U, 0, 0);
     } else {
-        FillTilemapRange(&target_021a0b0c, 0U);
+        FillTilemapRange(&gMainBg3, 0U);
     }
     gScreens[SCREEN_MAIN].unknown64 = 3;
     *(s32 *)((u8 *)&gScreens[SCREEN_MAIN] + 0x70) = 2;
@@ -74,7 +73,7 @@ void LoadEditorRegionTilemap_021f81ac(MicrogameEditor *editor, s32 drawGraphic) 
     if (drawGraphic != 0) {
         DrawTileGraphicToLayers(&editor->tileGraphics[0], 0, 0, 0, 1U, 0, 0);
     } else {
-        FillTilemapRange(&target_021a0b0c, 0U);
+        FillTilemapRange(&gMainBg3, 0U);
     }
     gScreens[SCREEN_MAIN].unknown64 = 3;
     *(s32 *)((u8 *)&gScreens[SCREEN_MAIN] + 0x70) = 2;

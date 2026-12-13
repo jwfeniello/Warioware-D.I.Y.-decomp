@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SaveRecordWithPrompt ov008_021ded40_usa_Function
+#define ReenterMakerMatic ov008_021ded40_usa_Function
 #define gSaveManager target_021a2d24
 #define gSaveManagerHigh target_021cad24
 #define CheckFileExistsWhenIdle target_0200604c
@@ -9,110 +9,129 @@
 #define IsValidArchiveHeader target_0202da58
 #define LoadSaveRecordToBuffer target_0202be60
 #define SetRecordSlotHalfword target_0202a3dc
+#define AdoptMakerSlotCreations target_021e3578
+#define gSaveWorkBuffer target_021a5d24
 #define gMessageBank target_021a2760
-#define InitNameEntryScene target_021df038
+#define SetUpMakerMaticScreen target_021df038
 #define GetSaveRecordTableEntry target_0202a41c
 #define ClearBuffer100 target_0202d760
 #define PlaySoundEffect target_02005ba4
-#define LoadRecordSlotArchives target_021e3578
-#define OpenCategoryRecordWhenReady target_021e0e6c
+#define ShowMakerSlotScreen target_021e0e6c
 #define GetMessageString target_0200c3cc
 #define SizePromptToText target_020388fc
-#define ConfigurePromptWindow_02038514 target_02038514
+#define ShowPromptSingleA target_02038514
 #define CommitSaveWithWorkerSync target_0202c25c
 /* NAMES END */
-#include "src/guided_codegen/usa/member_callback.h"
-typedef unsigned char u8;
-typedef unsigned short u16;
+#include "wwdiy/makermatic.h"
+#include "wwdiy/save.h"
 typedef int s32;
-typedef MemberCallbackRecord CB;
-
-#define W(p, o) (*(s32 *)((u8 *)(p) + (o)))
 
 extern "C" {
-extern u8 target_021a5d24[];
-extern u8 gSaveManager[];
-extern s32 target_021a2c34;
-extern s32 target_021a2bec;
-extern u8 target_020ca010[];
-extern u8 gSaveManagerHigh[];
+/* gSaveManager.workBuffers[0]: a creation the shop hands back to be
+ * imported (CreationHeader first). */
+extern u8 gSaveWorkBuffer[];
+extern SaveManager gSaveManager;
+extern u8 target_020ca010[];   /* probably the menu music player */
+extern SaveManagerHigh gSaveManagerHigh;
 extern u8 gMessageBank[];
+/* data_021a2cd4: see EnterSceneMode10WithDefaultRecord. */
 extern u8 target_021a2cd4[];
-extern CB gNoCallback;
+extern SceneCallback gNoCallback;
 s32 IsValidArchiveHeader(u8 *);
-void LoadSaveRecordToBuffer(u8 *, u8 *, s32, s32, s32);
+void LoadSaveRecordToBuffer(SaveManager *, u8 *, s32, s32, s32);
 void CheckFileExistsWhenIdle(u8 *, s32);
 s32 IsStorageFlag2Clear(void);
 void StartScreenFadeOnce(u8 *, s32);
-void InitNameEntryScene(u8 *);
-s32 GetSaveRecordTableEntry(u8 *, s32, s32);
-void SetRecordSlotHalfword(u8 *, s32, s32, s32);
+void SetUpMakerMaticScreen(MakerMatic *);
+s32 GetSaveRecordTableEntry(SaveManager *, s32, s32);
+void SetRecordSlotHalfword(SaveManager *, s32, s32, s32);
 void ClearBuffer100(u8 *);
 void PlaySoundEffect(u8 *, s32);
-void LoadRecordSlotArchives(u8 *);
-void OpenCategoryRecordWhenReady(u8 *);
+void AdoptMakerSlotCreations(MakerMatic *);
+void ShowMakerSlotScreen(MakerMatic *);
 u8 *GetMessageString(u8 *, s32);
-void SizePromptToText(u8 *, u8 *, u8 *, s32, s32, s32, s32, s32);
-void ConfigurePromptWindow_02038514(u8 *, CB, CB);
-void CommitSaveWithWorkerSync(u8 *);
+void SizePromptToText(MakerMatic *, BgLayer *, u8 *, s32, s32, s32, s32, s32);
+void ShowPromptSingleA(MakerMatic *, SceneCallback, SceneCallback);
+void CommitSaveWithWorkerSync(SaveManager *);
 }
 
-extern "C" void SaveRecordWithPrompt(u8 *s)
+/* SaveManager.loadSource, read through gSaveManagerHigh as the retail code
+ * does (SaveManagerHigh of wwdiy/save.h does not name it yet). */
+#define HIGH_LOAD_SOURCE     (*(s32 *)((u8 *)&gSaveManagerHigh + OFFSET_OF(SaveManager, loadSource) - SAVE_MANAGER_HIGH))
+
+/* SaveManager.loadSource of the creation the shop handed back. */
+#define IMPORT_FROM_SAVE 0     /* a saved creation: its slot entry is copied */
+#define IMPORT_BUILTIN 1       /* a built-in one: SLOT_BUILTIN | id + 1 */
+#define MAKER_SESSION_OPEN 0x1C
+#define MAKER_BREAK_FRAMES 0x18
+
+/* The scene's entry when the screen comes back from a maker or the shop:
+ * loads the two slots of the kind, starts the slot screen's music and sets
+ * the screen up. If the shop handed back a creation in workBuffers[0], it is
+ * put in the chosen slot (the slot entry is set from the creation's
+ * source), the save is marked dirty, the slots are loaded again and
+ * "You imported a game!" is shown. Then the slots' creations are made this
+ * save's (AdoptMakerSlotCreations), the slot screen opens, and the maker
+ * session flags at data_021a2cd4 are cleared. */
+extern "C" void ReenterMakerMatic(MakerMatic *scene)
 {
     s32 i;
-    u8 *mgr = target_021a5d24;
-    if (IsValidArchiveHeader(mgr) == 0) {
-        for (i = 0; i < 2; i++)
-            LoadSaveRecordToBuffer(gSaveManager, s + 0x24c8 + (i << 16), target_021a2c34, 10, i);
+    u8 *imported = gSaveWorkBuffer;
+    if (IsValidArchiveHeader(imported) == 0) {
+        for (i = 0; i < MAKERMATIC_SLOTS; i++)
+            LoadSaveRecordToBuffer(&gSaveManager, scene->slotData[i],
+                                   gMakerMaticKind, MAKERMATIC_SAVE_GROUP, i);
     }
-    switch (target_021a2c34) {
-    case 0:
-        CheckFileExistsWhenIdle(target_020ca010, 0x16);
+    switch (gMakerMaticKind) {
+    case MAKERMATIC_KIND_GAME:
+        CheckFileExistsWhenIdle(target_020ca010, MAKERMATIC_MUSIC_SLOTS_FILE + MAKERMATIC_KIND_GAME);
         if (IsStorageFlag2Clear())
-            StartScreenFadeOnce(target_020ca010, 0x161);
+            StartScreenFadeOnce(target_020ca010, MAKERMATIC_MUSIC_SLOTS + MAKERMATIC_KIND_GAME);
         break;
-    case 1:
-        CheckFileExistsWhenIdle(target_020ca010, 0x17);
+    case MAKERMATIC_KIND_RECORD:
+        CheckFileExistsWhenIdle(target_020ca010, MAKERMATIC_MUSIC_SLOTS_FILE + MAKERMATIC_KIND_RECORD);
         if (IsStorageFlag2Clear())
-            StartScreenFadeOnce(target_020ca010, 0x162);
+            StartScreenFadeOnce(target_020ca010, MAKERMATIC_MUSIC_SLOTS + MAKERMATIC_KIND_RECORD);
         break;
-    case 2:
-        CheckFileExistsWhenIdle(target_020ca010, 0x18);
+    case MAKERMATIC_KIND_COMIC:
+        CheckFileExistsWhenIdle(target_020ca010, MAKERMATIC_MUSIC_SLOTS_FILE + MAKERMATIC_KIND_COMIC);
         if (IsStorageFlag2Clear())
-            StartScreenFadeOnce(target_020ca010, 0x163);
+            StartScreenFadeOnce(target_020ca010, MAKERMATIC_MUSIC_SLOTS + MAKERMATIC_KIND_COMIC);
         break;
     }
-    InitNameEntryScene(s);
-    s32 flag = 0;
-    if (IsValidArchiveHeader(mgr) != 0) {
-        u8 *d = gSaveManager;
-        switch (W(gSaveManagerHigh, 0xb10)) {
-        case 0: {
-            s32 r = GetSaveRecordTableEntry(d, target_021a2c34, W(d, 0x28b14));
-            SetRecordSlotHalfword(d, target_021a2c34, target_021a2bec, r);
+    SetUpMakerMaticScreen(scene);
+    s32 didImport = 0;
+    if (IsValidArchiveHeader(imported) != 0) {
+        SaveManager *manager = &gSaveManager;
+        switch (HIGH_LOAD_SOURCE) {
+        case IMPORT_FROM_SAVE: {
+            s32 entry = GetSaveRecordTableEntry(manager, gMakerMaticKind, manager->loadIndex);
+            SetRecordSlotHalfword(manager, gMakerMaticKind, gMakerMaticSlot, entry);
             break;
         }
-        case 1:
-            SetRecordSlotHalfword(d, target_021a2c34, target_021a2bec,
-                            (u16)((W(d, 0x28b14) + 1) | 0xc000));
+        case IMPORT_BUILTIN:
+            SetRecordSlotHalfword(manager, gMakerMaticKind, gMakerMaticSlot,
+                                  (u16)((manager->loadIndex + 1) | SLOT_BUILTIN));
             break;
         }
-        gSaveManagerHigh[0xb08] = 1;
-        ClearBuffer100(mgr);
-        for (i = 0; i < 2; i++)
-            LoadSaveRecordToBuffer(gSaveManager, s + 0x24c8 + (i << 16), target_021a2c34, 10, i);
-        PlaySoundEffect(s + 0x22654, 0x23);
-        flag = 1;
+        gSaveManagerHigh.dirty = 1;
+        ClearBuffer100(imported);
+        for (i = 0; i < MAKERMATIC_SLOTS; i++)
+            LoadSaveRecordToBuffer(&gSaveManager, scene->slotData[i],
+                                   gMakerMaticKind, MAKERMATIC_SAVE_GROUP, i);
+        PlaySoundEffect(scene->sounds[0], MAKERMATIC_SOUND_STORED);
+        didImport = 1;
     }
-    LoadRecordSlotArchives(s);
-    OpenCategoryRecordWhenReady(s);
-    if (flag) {
-        u8 *r = GetMessageString(gMessageBank, target_021a2c34 + 0x30002);
-        SizePromptToText(s, s + 0x22618, r, 0x280, 1, 0xb, 0xc, 0x14);
-        ConfigurePromptWindow_02038514(s, gNoCallback, gNoCallback);
-        if (gSaveManagerHigh[0xb08] != 0)
-            CommitSaveWithWorkerSync(gSaveManager);
+    AdoptMakerSlotCreations(scene);
+    ShowMakerSlotScreen(scene);
+    if (didImport) {
+        u8 *text = GetMessageString(gMessageBank, gMakerMaticKind + MAKERMATIC_MSG_IMPORTED);
+        SizePromptToText(scene, &scene->windowFrames[1], text, MAKERMATIC_PROMPT_WIDTH, 1,
+                         MENU_PROMPT_OPEN_SOUND, MENU_PROMPT_CLOSE_SOUND, MAKERMATIC_PROMPT_ROW);
+        ShowPromptSingleA(scene, gNoCallback, gNoCallback);
+        if (gSaveManagerHigh.dirty != 0)
+            CommitSaveWithWorkerSync(&gSaveManager);
     }
-    target_021a2cd4[0x1c] = 0;
-    W(target_021a2cd4, 0x18) = 0;
+    target_021a2cd4[MAKER_SESSION_OPEN] = 0;
+    *(s32 *)(target_021a2cd4 + MAKER_BREAK_FRAMES) = 0;
 }

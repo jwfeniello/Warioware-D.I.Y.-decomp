@@ -4,7 +4,9 @@
 /* NAMES END */
 typedef unsigned int u32;
 
-struct DispatchSlot8 {
+/* The scene's control (SceneBase.control at 0x38), as far as its vtable is
+ * used here. */
+struct TitleControl {
     virtual void method_0();
     virtual void method_1();
     virtual void method_2();
@@ -16,10 +18,10 @@ struct DispatchSlot8 {
     virtual int method_8(...);
 };
 
-extern "C" void CallMember38Virtual08_021e0840(void *arg0)
+/* Calls virtual slot 8 of the title scene's control (meaning unknown). */
+extern "C" void CallMember38Virtual08_021e0840(void *title)
 
 {
-  ((DispatchSlot8 *)(((int)arg0 + 0x38)))->method_8();
+  ((TitleControl *)(((int)title + 0x38)))->method_8();
   return;
 }
-

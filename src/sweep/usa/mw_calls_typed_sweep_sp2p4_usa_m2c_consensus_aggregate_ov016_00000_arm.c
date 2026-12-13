@@ -1,35 +1,33 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ResetPositionAndScroll ov016_021e1188_usa_m2c_consensus_sweep_sp2p4_aggregate
-#define ResetTouchStateAndScroll ov016_021e11b4_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define ZoomInToCase ov016_021e1188_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define ZoomOutFromCase ov016_021e11b4_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define gScreens target_020c94f4
 #define gNoCallback target_020bfc00
-#define SetScrollRange target_021e3fac
+#define StartShipZoom target_021e3fac
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/ship_screen.h"
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK gNoCallback;
-extern M2C_UNK gScreens;
-void SetControlVisibility(void *, s32);
-void SetScrollRange(void *, s32, s32);
+extern SceneCallback gNoCallback;
+void SetControlVisibility(void *, int);
+void StartShipZoom(ShipScreen *, int target, int start);
 
-void ResetPositionAndScroll(void *arg0, void *arg1) {
-    M2C_FIELD(arg1, Copy2 *, 0xb4) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
-    SetScrollRange(arg0, 0x2000, 0x1000);
+/* SHIP_CB_ZOOM_IN, the `done` of previewList after it slid away on the way
+ * to the description page: zooms from 1.0 to 2.0. */
+void ZoomInToCase(ShipScreen *ship, ShipList *list) {
+    list->done = gNoCallback;
+    StartShipZoom(ship, SHIP_ZOOM_CASE, SHIP_ZOOM_NORMAL);
 }
 
-void ResetTouchStateAndScroll(void *arg0) {
-    SetControlVisibility(arg0 + 0x94D8, 0);
-    M2C_FIELD(arg0, Copy2 *, 0x978c) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
-    M2C_FIELD(&gScreens, s32 *, 0x138) = (s32) ((M2C_FIELD(&gScreens, s32 *, 0x138) & ~5) | 8);
-    M2C_FIELD(&gScreens, s32 *, 0x1EC) = 0;
-    M2C_FIELD(&gScreens, s32 *, 0x1F0) = 0;
-    SetScrollRange(arg0, 0x1000, 0x2000);
+/* SHIP_CB_ZOOM_OUT, the `done` of the package case after it faded out
+ * (back from the description page): hides the case, shows sub BG3 instead
+ * of BG0/BG2 with BG2's scroll reset, and zooms from 2.0 back to 1.0. */
+void ZoomOutFromCase(ShipScreen *ship) {
+    SetControlVisibility(&ship->packageCase, 0);
+    ship->packageCase.done = gNoCallback;
+    gScreens[SCREEN_SUB].layers = (gScreens[SCREEN_SUB].layers & ~(SCREEN_LAYER_BG0 | SCREEN_LAYER_BG2)) | SCREEN_LAYER_BG3;
+    gScreens[SCREEN_SUB].bgScroll[2][0] = 0;
+    gScreens[SCREEN_SUB].bgScroll[2][1] = 0;
+    StartShipZoom(ship, SHIP_ZOOM_NORMAL, SHIP_ZOOM_CASE);
 }
-

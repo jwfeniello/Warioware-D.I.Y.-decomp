@@ -1,49 +1,49 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ResetObjectAndPlaySound_A ov027_021dfc3c_usa_m2c_consensus_sweep_sp2p4_aggregate
-#define ResetObjectAndPlaySound_B ov027_021dfee8_usa_m2c_consensus_sweep_sp2p4_aggregate
-#define ResetObjectAndPlaySound_C ov027_021e00e8_usa_m2c_consensus_sweep_sp2p4_aggregate
-#define ClearCallbacksAndSceneFlag ov027_021e08ec_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define ReleaseRecordDjVolumeKnob ov027_021dfc3c_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define ReleaseRecordDjPitchKnob ov027_021dfee8_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define ReleaseRecordDjEffectKnob ov027_021e00e8_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define ReleaseRecordDjDisc ov027_021e08ec_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define gNoCallback target_020bfc00
 #define PlaySoundEffect target_02005ba4
 #define ActivateButtonAndPlaySound target_02037bd4
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/record_dj.h"
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK gNoCallback;
+extern SceneCallback gNoCallback;
 void PlaySoundEffect(void *, s32);
 void ActivateButtonAndPlaySound(void *, void *, u8, s32, s32);
 
-void ResetObjectAndPlaySound_A(void *arg0, void *arg1) {
-    ActivateButtonAndPlaySound(arg0, arg1, 0U, 0, 0);
-    M2C_FIELD(arg1, Copy2 *, 0x74) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
-    M2C_FIELD(arg1, Copy2 *, 0x5c) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
-    PlaySoundEffect(arg0 + 0xD154, 0x39);
+/* Release handler of the volume knob (RECORD_DJ_CB_RELEASE_VOLUME): ends
+ * the drag. */
+void ReleaseRecordDjVolumeKnob(RecordDj *dj, RecordDjSprite *knob) {
+    ActivateButtonAndPlaySound(dj, knob, 0U, 0, 0);
+    knob->release = gNoCallback;
+    knob->step = gNoCallback;
+    PlaySoundEffect(dj->sound, RECORD_DJ_SOUND_KNOB_RELEASE);
 }
 
-void ResetObjectAndPlaySound_B(void *arg0, void *arg1) {
-    ActivateButtonAndPlaySound(arg0, arg1, 0U, 0, 0);
-    M2C_FIELD(arg1, Copy2 *, 0x74) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
-    M2C_FIELD(arg1, Copy2 *, 0x5c) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
-    PlaySoundEffect(arg0 + 0xD154, 0x39);
+/* Release handler of the pitch knob (RECORD_DJ_CB_RELEASE_PITCH). */
+void ReleaseRecordDjPitchKnob(RecordDj *dj, RecordDjSprite *knob) {
+    ActivateButtonAndPlaySound(dj, knob, 0U, 0, 0);
+    knob->release = gNoCallback;
+    knob->step = gNoCallback;
+    PlaySoundEffect(dj->sound, RECORD_DJ_SOUND_KNOB_RELEASE);
 }
 
-void ResetObjectAndPlaySound_C(void *arg0, void *arg1) {
-    ActivateButtonAndPlaySound(arg0, arg1, 0U, 0, 0);
-    M2C_FIELD(arg1, Copy2 *, 0x74) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
-    M2C_FIELD(arg1, Copy2 *, 0x5c) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
-    PlaySoundEffect(arg0 + 0xD154, 0x39);
+/* Release handler of the effect knob (RECORD_DJ_CB_RELEASE_EFFECT). */
+void ReleaseRecordDjEffectKnob(RecordDj *dj, RecordDjSprite *knob) {
+    ActivateButtonAndPlaySound(dj, knob, 0U, 0, 0);
+    knob->release = gNoCallback;
+    knob->step = gNoCallback;
+    PlaySoundEffect(dj->sound, RECORD_DJ_SOUND_KNOB_RELEASE);
 }
 
-void ClearCallbacksAndSceneFlag(void *arg0, void *arg1) {
-    M2C_FIELD(arg1, Copy2 *, 0x74) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
-    M2C_FIELD(arg1, Copy2 *, 0x5c) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
-    M2C_FIELD(arg0, s8 *, 0xD19C) = 0;
+/* Release handler of the disc (RECORD_DJ_CB_RELEASE_DISC): ends the
+ * scratch. */
+void ReleaseRecordDjDisc(RecordDj *dj, RecordDjSprite *disc) {
+    disc->release = gNoCallback;
+    disc->step = gNoCallback;
+    dj->scratching = 0;
 }
-

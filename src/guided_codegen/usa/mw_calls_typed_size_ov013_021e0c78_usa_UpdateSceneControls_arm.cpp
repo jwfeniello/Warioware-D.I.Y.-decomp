@@ -1,23 +1,27 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateSceneControls_021e0c78 ov013_021e0c78_usa_UpdateSceneControls
+#define OnRecordNameCancelled ov013_021e0c78_usa_UpdateSceneControls
 #define SetAnimationActive target_0200ee2c
 #define RestartControlAnimation target_0200f274
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
+#include "wwdiy/record_home.h"
 extern "C" {
-extern u8 target_021e3440[];
-void SetAnimationActive(u8 *, int);
-void RestartControlAnimation(u8 *, int);
+extern SceneCallback gRecordHomeHandlers[];
+void SetAnimationActive(MenuSprite *, int);
+void RestartControlAnimation(Keyboard *, int);
 }
-extern "C" void UpdateSceneControls_021e0c78(u8 *editor) {
-  RestartControlAnimation(editor + 0xcfd8, 8);
+
+/* The keyboard's cancel (HOME_HANDLER_NAME_CANCELLED): closes the keyboard
+ * (HOME_HANDLER_KEYBOARD_CLOSED when its animation ends) with its OK and
+ * random buttons turned off; the title is kept. */
+extern "C" void OnRecordNameCancelled(RecordHome *home) {
+  RestartControlAnimation(&home->keyboard, 8);
   {
-    MemberCallbackRecord callback =
-        *(MemberCallbackRecord *)(target_021e3440 + 0x78);
-    callback.encodedThisAdjustment -= 112;
-    *(MemberCallbackRecord *)(editor + 0xd08c) = callback;
+    SceneCallback onDone = gRecordHomeHandlers[HOME_HANDLER_KEYBOARD_CLOSED];
+    onDone.adjust -= SCENE_CALLBACK_ADJUST;
+    home->keyboard.list.done = onDone;
   }
-  SetAnimationActive(editor + 0x17c08, 0);
-  SetAnimationActive(editor + 0x17ee8, 0);
-  *(u8 *)(editor + 0xcb0) = (*(u8 *)(editor + 0xcb0) & ~1);
+  SetAnimationActive(&home->keyboard.okButton, 0);
+  SetAnimationActive(&home->keyboard.randomButton, 0);
+  HOME_WIDGET_ACTIVE_FLAGS(home) = (HOME_WIDGET_ACTIVE_FLAGS(home) & ~1);
 }

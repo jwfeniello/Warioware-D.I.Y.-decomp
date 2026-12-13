@@ -21,13 +21,13 @@ int IsCreationFromThisSave(SaveRecord *save, CreationHeader *header, int checkA5
   unsigned deviceId[4];
   int i;
 
-  if (checkA5 != 0 && header->unknownA5 != 0)
+  if (checkA5 != 0 && header->state != 0)
     return 0;
   if (save->createdDay != header->authorCreatedDay)
     return 0;
   if (save->saveId != header->authorSaveId)
     return 0;
-  if (header->unknownA6 == 8)
+  if (header->design == CREATION_DESIGN_SPECIAL)
     return 0;
   MemClear(deviceId, sizeof(deviceId));
   CallIfEnabled(gBackupDevice, deviceId);

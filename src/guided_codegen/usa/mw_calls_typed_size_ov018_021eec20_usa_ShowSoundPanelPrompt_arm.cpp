@@ -6,7 +6,7 @@
 #define gNoCallback target_020bfc00
 #define GetMessageString target_0200c3cc
 #define ActivateButtonAndPlaySound target_02037bd4
-#define ConfigurePromptPositions_02038a28 target_02038a28
+#define ShowSizedPromptChoice2 target_02038a28
 /* NAMES END */
 
 #include "src/guided_codegen/usa/ov018_sound_panel.h"
@@ -17,7 +17,7 @@ extern u8 gMessageBank[];
 extern MemberCallbackRecord gNoCallback; /* empty callback */
 int GetMessageString(u8 *, int);
 void ActivateButtonAndPlaySound(ArrangementScene *, MusicWidget *, int, int, int), SetupSoundPanel(ArrangementScene *),
-    ConfigurePromptPositions_02038a28(ArrangementScene *, MusicImage *, int, int, MemberCallbackRecord,
+    ShowSizedPromptChoice2(ArrangementScene *, MusicImage *, int, int, MemberCallbackRecord,
                     MemberCallbackRecord, MemberCallbackRecord);
 }
 
@@ -35,7 +35,7 @@ extern "C" void ShowSoundPanelPrompt(ArrangementScene *scene, MusicWidget *butto
          target_0220a244[78].encodedThisAdjustment - 112},
         {target_0220a244[79].functionAddress,
          target_0220a244[79].encodedThisAdjustment - 112}};
-    ConfigurePromptPositions_02038a28(scene, &scene->images[0],
+    ShowSizedPromptChoice2(scene, &scene->images[0],
                     GetMessageString(gMessageBank, 0x160004), 544, points[1],
                     points[0], gNoCallback);
     scene->listA834.flags |= 0x80;

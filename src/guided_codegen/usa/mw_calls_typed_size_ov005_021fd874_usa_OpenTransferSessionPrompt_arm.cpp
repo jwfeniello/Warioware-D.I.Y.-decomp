@@ -3,13 +3,13 @@
 #define ShowTransferMenuPrompt target_021fcb2c
 #define IsTransferReceiveModeActive target_021ea9f4
 #define ConfigureTransferPrompt target_021fff34
-#define ConfigurePromptWindow_020386ec target_020386ec
+#define ShowPromptPlain target_020386ec
 #define PlaySoundEffect target_02005ba4
 #define SetTransferPromptEnabled target_02201bec
 #define RequestChannelTransition target_0201def8
 #define SelectMatchingChannelPeer target_0201e050
 #define ResetTransferPromptFields target_021fff00
-#define ConfigurePromptWindow_02038600 target_02038600
+#define ShowPromptSingleB target_02038600
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 #define StartTransferPromptAction target_021fc26c
@@ -28,7 +28,7 @@ extern MemberCallbackRecord target_02204fa0[], target_02205fa0[],
 void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
     StartTransferPromptAction(u8 *, MemberCallbackRecord),
     ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *),
-    ConfigurePromptWindow_020386ec(u8 *, u8 *, MemberCallbackRecord),
+    ShowPromptPlain(u8 *, u8 *, MemberCallbackRecord),
     PlaySoundEffect(u8 *, int), RequestTransferChannelItem(u8 *, u8),
     QueueTransferChannelRequest(u8 *, int, u8 *, int);
 u8 *SelectTransferDialogSprites(u8 *, int);
@@ -45,7 +45,7 @@ extern "C" {
 extern u8 *target_021a2b34;
 void SetTransferPromptEnabled(u8 *, int, int), RequestChannelTransition(u8 *),
     SelectMatchingChannelPeer(u8 *), ResetTransferPromptFields(u8 *),
-    ConfigurePromptWindow_02038600(u8 *, MemberCallbackRecord, MemberCallbackRecord);
+    ShowPromptSingleB(u8 *, MemberCallbackRecord, MemberCallbackRecord);
 }
 
 extern "C" void OpenTransferSessionPrompt(u8 *s) {
@@ -61,7 +61,7 @@ extern "C" void OpenTransferSessionPrompt(u8 *s) {
                     s + 0x28b4c);
     MemberCallbackRecord cb = target_02204fa0[196];
     cb.encodedThisAdjustment -= 112;
-    ConfigurePromptWindow_02038600(s, cb, gNoCallback);
+    ShowPromptSingleB(s, cb, gNoCallback);
   } else {
     ResetTransferPromptFields(s);
     SelectMatchingChannelPeer(session);
@@ -74,6 +74,6 @@ extern "C" void OpenTransferSessionPrompt(u8 *s) {
     cb.encodedThisAdjustment -= 112;
     MemberCallbackRecord *const next = &cb;
     window = IsTransferReceiveModeActive(s) ? s + 0x263c8 : s + 0x26258;
-    ConfigurePromptWindow_020386ec(s, window, *next);
+    ShowPromptPlain(s, window, *next);
   }
 }

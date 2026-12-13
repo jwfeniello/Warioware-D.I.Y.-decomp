@@ -4,7 +4,7 @@
 #define DestructWidget_02012898 target_02012898
 #define DestroyArray target_020b6020
 #define DestructWidgetList_02012908 target_02012908
-#define DestructImageBufferC target_02008c44
+#define DestructTilemap target_02008c44
 #define DestructImageBuffer target_01ff81fc
 #define DestructWidgetParts_0203237c target_0203237c
 #define DestroySoundHandle target_02005b70
@@ -45,7 +45,7 @@ extern u8 target_0220c104[];
 extern u8 target_0220c164[];
 extern u8 target_0220c1d4[];
 extern void * DestructImageBuffer();
-extern void * DestructImageBufferC();
+extern void * DestructTilemap();
 extern void * FreeTextStringBuffer();
 extern void * DestructMicrogameDisplay();
 extern void * DestructSceneBase();
@@ -188,18 +188,18 @@ MicrogameEditor *DeletingDestructMicrogameEditorScene_021df938(MicrogameEditor *
   DestroySoundHandle(editor->sound29E8);
   DestroySoundHandle(editor->sound29E0);
   DestroySoundHandle(editor->soundEffects);
-  DestructImageBufferC(editor->tilemaps[11]);
-  DestructImageBufferC(editor->tilemaps[10]);
-  DestructImageBufferC(editor->tilemaps[9]);
-  DestructImageBufferC(editor->tilemaps[8]);
-  DestructImageBufferC(editor->tilemaps[7]);
-  DestructImageBufferC(editor->tilemaps[6]);
-  DestructImageBufferC(editor->tilemaps[5]);
-  DestructImageBufferC(editor->tilemaps[4]);
-  DestructImageBufferC(editor->tilemaps[3]);
-  DestructImageBufferC(editor->tilemaps[2]);
-  DestructImageBufferC(editor->tilemaps[1]);
-  DestructImageBufferC(editor->tilemaps[0]);
+  DestructTilemap(editor->tilemaps[11]);
+  DestructTilemap(editor->tilemaps[10]);
+  DestructTilemap(editor->tilemaps[9]);
+  DestructTilemap(editor->tilemaps[8]);
+  DestructTilemap(editor->tilemaps[7]);
+  DestructTilemap(editor->tilemaps[6]);
+  DestructTilemap(editor->tilemaps[5]);
+  DestructTilemap(editor->tilemaps[4]);
+  DestructTilemap(editor->tilemaps[3]);
+  DestructTilemap(editor->tilemaps[2]);
+  DestructTilemap(editor->tilemaps[1]);
+  DestructTilemap(editor->tilemaps[0]);
   DestructImageBuffer(editor->images2848[3]);
   DestructImageBuffer(editor->images2848[2]);
   DestructImageBuffer(editor->images2848[1]);

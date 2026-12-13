@@ -1,24 +1,40 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetupPrompt_021dff50 ov015_021dff50_usa_SetupPrompt
+#define AskShipJob ov015_021dff50_usa_SetupPrompt
 #define gNoCallback target_020bfc00
+#define gMessageBank target_021a2760
+#define GetMessageString target_0200c3cc
 #define ActivateButtonAndPlaySound target_02037bd4
 #define SizePromptToText target_020388fc
-#define GetMessageString target_0200c3cc
-#define gMessageBank target_021a2760
-#define ConfigurePromptActions_02038290 target_02038290
+#define ShowPromptChoice2 target_02038290
 /* NAMES END */
-#include "src/guided_codegen/usa/prompt_positions.h"
+#include "src/guided_codegen/usa/member_callback.h"
+#include "wwdiy/job_editor.h"
+typedef unsigned char u8;
 extern "C" {
-extern MemberCallbackRecord target_021e3040[];
+extern MemberCallbackRecord gNoCallback;
+extern MemberCallbackRecord gJobEditorCallbacks[];
+extern u8 gMessageBank[];
+int GetMessageString(u8 *bank, int message);
+void ActivateButtonAndPlaySound(JobEditor *, SceneSprite *button, int, int, int);
+/* Opens the prompt window with `message` in the frame tilemap `frame`
+ * (JOB_PROMPT_ARGS: the same layout for every prompt here). */
+void SizePromptToText(JobEditor *, u8 *frame, int message, int, int, int, int, int);
+/* Sets the prompt's callbacks: probably those of its first and second
+ * buttons, then three more that are always gNoCallback here. */
+void ShowPromptChoice2(JobEditor *, u8 *, MemberCallbackRecord first,
+    MemberCallbackRecord second, MemberCallbackRecord, MemberCallbackRecord,
+    MemberCallbackRecord);
 }
-extern "C" void SetupPrompt_021dff50(u8 *editor, u8 *control) {
-  ActivateButtonAndPlaySound(editor, control, 0, 1, 0);
-  SizePromptToText(editor, editor + 0x12548,
-                  GetMessageString(gMessageBank, 0x340004), 512, 1, 11, 12,
-                  20);
-  MemberCallbackRecord pos0;
-  pos0 = target_021e3040[4];
-  pos0.encodedThisAdjustment -= 112;
-  ConfigurePromptActions_02038290(editor, 0, pos0, gNoCallback, gNoCallback,
+
+/* The ship button (JOB_BUTTON_SHIP): asks "Ship it?"; yes ships the job
+ * (JOB_CB_SHIP). */
+extern "C" void AskShipJob(JobEditor *editor, SceneSprite *button) {
+  ActivateButtonAndPlaySound(editor, button, 0, 1, 0);
+  SizePromptToText(editor, editor->promptFrame,
+                  GetMessageString(gMessageBank, JOB_MSG_SHIP), JOB_PROMPT_ARGS);
+  MemberCallbackRecord onYes;
+  onYes = gJobEditorCallbacks[JOB_CB_SHIP];
+  onYes.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
+  ShowPromptChoice2(editor, 0, onYes, gNoCallback, gNoCallback,
                   gNoCallback, gNoCallback);
 }

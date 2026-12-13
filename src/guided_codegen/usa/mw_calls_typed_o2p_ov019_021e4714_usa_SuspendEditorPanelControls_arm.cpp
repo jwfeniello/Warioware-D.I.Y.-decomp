@@ -6,7 +6,7 @@
 #define StopSoundHandle_02005be0 target_02005be0
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define ActivateButtonAndPlaySound target_02037bd4
-#define HideEditorPanelWithMotion target_02039864
+#define ReturnMessageBar target_02039864
 #define FillTilemapRange target_02008e20
 #define SetAnimationCallback target_0200ee5c
 #define SetupSuspendPanelSlide target_02202e2c
@@ -42,7 +42,7 @@ int MoveWidgetToAbsolutePositionAlt(void *, int, int, int, int);
 int SetEntryAnimation(void *, int, int);
 int IsObjectRuleSlotUsed(void *, int, int);
 int ActivateButtonAndPlaySound(MicrogameEditor *, void *, int, int, int);
-int HideEditorPanelWithMotion(MicrogameEditor *);
+int ReturnMessageBar(MicrogameEditor *);
 int ResetEditorIdleTimer(MicrogameEditor *);
 extern int gBgLayers;   /* main-screen tile layers */
 extern int target_021a0b0c;
@@ -123,7 +123,7 @@ extern "C" void SuspendEditorPanelControls(MicrogameEditor *editor,
     SetAnimationActive(&editor->panel55E8, 0);
     SetAnimationActive(&editor->panel63B0, 0);
     SetEntryAnimation(&editor->controls2AC8[2], 0, 0);
-    HideEditorPanelWithMotion(editor);
+    ReturnMessageBar(editor);
     SetControlVisibility(&editor->firstTabPanel, 0);
     SetControlVisibility(&editor->objectPanel, 0);
     SetControlVisibility(&editor->controls2AC8[26], 0);
@@ -141,7 +141,7 @@ extern "C" void SuspendEditorPanelControls(MicrogameEditor *editor,
     MoveWidgetToAbsolutePositionAlt(&editor->objectInfoPanel, 0x100, GetEditorToolbarOffset(editor), 8, 4);
     SetAnimationCallback(&editor->objectInfoPanel, 0, gNoCallback);
     PositionEditorPanel_0220421c(editor, gNoCallback);
-    HideEditorPanelWithMotion(editor);
+    ReturnMessageBar(editor);
     SetAnimationActive(&editor->controls2AC8[19], 0);
     SetAnimationActive(&editor->controls2AC8[20], 0);
     SetAnimationActive(&editor->controls2AC8[21], 0);
@@ -163,7 +163,7 @@ extern "C" void SuspendEditorPanelControls(MicrogameEditor *editor,
     MoveWidgetToAbsolutePositionAlt(&editor->objectInfoPanel, 0x100, GetEditorToolbarOffset(editor), 8, 4);
     SetAnimationCallback(&editor->objectInfoPanel, 0, gNoCallback);
     SetAnimationActive(&editor->sceneControlC84, 0);
-    HideEditorPanelWithMotion(editor);
+    ReturnMessageBar(editor);
     SetAnimationActive(&editor->controls2AC8[19], 0);
     SetAnimationActive(&editor->controls2AC8[20], 0);
     SetAnimationActive(&editor->controls2AC8[21], 0);

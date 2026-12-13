@@ -4,6 +4,7 @@
 #define ResolveScriptVariableOperandS32 target_0204ce94
 #define ResolveScriptVariableOperandU8 target_0204c6d4
 #define GetScriptVariableSlot target_02048db8
+#define gTutorialScript target_021cc990
 /* NAMES END */
 #include "src/guided_codegen/usa/script_command.h"
 extern "C" {
@@ -22,7 +23,7 @@ extern "C" int EvaluateIntegerCommand(u8 *script) {
   ResolveScriptVariableOperandS32(script, &rhs, command + 28);
   if (dest >= 8)
     return 1;
-  ScriptValue *var = GetScriptVariableSlot(target_021cc990, dest);
+  ScriptValue *var = GetScriptVariableSlot(gTutorialScript, dest);
   if (!var)
     return 1;
   var->kind = 0;

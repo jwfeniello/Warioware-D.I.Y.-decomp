@@ -1,63 +1,42 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define OpenSelectedRecordCategory ov008_021e2a10_usa_OpenSelectedRecordCategory
+#define OpenShopForImport ov008_021e2a10_usa_OpenSelectedRecordCategory
+#define gShopEntryBooth target_021a2b94
+#define gShopEntryMode target_021a2c60
+#define gShopFreshEntry target_020c0b55
 #define RequestSceneMode target_02002298
-#define IsValidArchiveHeader target_0202da58
-#define InitPreviewDescriptor target_02016854
-#define DrawTileGraphicToLayers target_020169b0
-#define DrawTiledWindow target_0200910c
-#define FillTilemapRange target_02008e20
-#define MoveSpriteToObjectPos target_0200f144
-#define UpdateAnimationTimer target_0200d814
-#define SetWidgetPosition target_0200e560
-#define PushControlAnimationKeyframe target_0200d840
-#define SetAnimationActive target_0200ee2c
-#define gMessageBank target_021a2760
-#define DrawRecordSlotText target_021e2bc4
-#define SetEntryAnimation target_02011960
-#define SetControlVisibility target_0200ea20
-#define GetMessageString target_0200c3cc
 /* NAMES END */
+#include "wwdiy/makermatic.h"
 typedef unsigned char u8;
 extern "C" {
-extern int target_021a2bec, target_021a2c34, target_021a2bf0;
-extern u8 target_021a0b20[], target_021a0b5c[];
-int IsValidArchiveHeader(u8 *);
-void InitPreviewDescriptor(u8 *, u8 *, int, int),
-    DrawTileGraphicToLayers(u8 *, int, int, int, int, int, int),
-    DrawTiledWindow(u8 *, int, int, int, int, u8 *), FillTilemapRange(u8 *, int),
-    MoveSpriteToObjectPos(void *, void *, int, int), UpdateAnimationTimer(u8 *),
-    SetWidgetPosition(void *, int, int), PushControlAnimationKeyframe(u8 *, int),
-    SetAnimationActive(u8 *, int);
-}
-extern "C" {
-extern u8 gMessageBank[];
-void DrawRecordSlotText(u8 *, void *, u8 *), SetEntryAnimation(void *, int, int),
-    SetControlVisibility(u8 *, int);
-u8 *GetMessageString(u8 *, int);
-}
-extern "C" {
-extern int target_021a2b94, target_021a2c60, target_021a2b98;
-extern u8 target_020c0b55, target_021a2b67, target_020c0b56, target_021a2b68;
-void RequestSceneMode(u8 *, int);
+/* The shop's state (main binary bss, ov002), set up for an import: the
+ * kind, and values whose meaning is not known here. */
+extern int gShopEntryBooth, gShopEntryMode, target_021a2b98;
+extern u8 gShopFreshEntry, target_021a2b67, target_020c0b56, target_021a2b68;
+void RequestSceneMode(void *, int);
 }
 
-extern "C" void OpenSelectedRecordCategory(u8 *s) {
-  RequestSceneMode(*(u8 **)(s + 16), 4);
-  target_021a2b94 = target_021a2c34;
-  target_021a2c60 = 2;
-  target_020c0b55 = 1;
+/* Opens the shop to import a creation (MAKERMATIC_CB_OPEN_SHOP, after the
+ * import button's fade): requests scene mode 4 and sets the shop's state
+ * for the kind (data_021a2b94 = kind, data_021a2b98 = 0, 4 or 6 and
+ * data_021a2b68 = 0, 1 or 0 by kind, the others fixed). The creation the
+ * shop hands back is stored by SaveRecordWithPrompt. */
+extern "C" void OpenShopForImport(MakerMatic *scene) {
+  RequestSceneMode(scene->base.manager, MAKERMATIC_SCENE_SHOP);
+  gShopEntryBooth = gMakerMaticKind;
+  gShopEntryMode = 2;
+  gShopFreshEntry = 1;
   target_021a2b67 = 0;
   target_020c0b56 = 1;
-  switch (target_021a2c34) {
-  case 0:
+  switch (gMakerMaticKind) {
+  case MAKERMATIC_KIND_GAME:
     target_021a2b98 = 0;
     target_021a2b68 = 0;
     break;
-  case 1:
+  case MAKERMATIC_KIND_RECORD:
     target_021a2b98 = 4;
     target_021a2b68 = 1;
     break;
-  case 2:
+  case MAKERMATIC_KIND_COMIC:
     target_021a2b98 = 6;
     target_021a2b68 = 0;
     break;

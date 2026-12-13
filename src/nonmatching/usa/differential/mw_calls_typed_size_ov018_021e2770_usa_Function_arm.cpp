@@ -71,7 +71,7 @@
 #define CheckScriptSceneReady target_02046d6c
 #define InitSceneScriptControls target_02039d9c
 #define HideControlAndRefresh target_02045e50
-#define InitSceneScriptSpriteControl target_02046ca8
+#define SetUpEventProcSprite target_02046ca8
 #define ConfigureScoreWindow target_021ea214
 #define CopySoundTrackIcon target_021dee6c
 #define UploadDrumPreviewTiles target_021def24
@@ -217,7 +217,7 @@ s32 InitMicSampler(...);
 s32 CheckScriptSceneReady(...);
 s32 InitSceneScriptControls(...);
 s32 HideControlAndRefresh(...);
-s32 InitSceneScriptSpriteControl(...);
+s32 SetUpEventProcSprite(...);
 s32 LoadBgPaletteSlot(...);
 s32 ConfigureScoreWindow(...);
 s32 SelectNodeEntry(...);
@@ -691,7 +691,7 @@ extern "C" void ov018_021e2770_usa_Function(u8 *editor)
         VCALL(o, target_021fb158);
         SetControlVisibility(o, 0);
         B(0x23018) = 1;
-        InitSceneScriptSpriteControl(editor + 0x23170, W(0x24d0), W(0x24d4), 0, 0x3e);
+        SetUpEventProcSprite(editor + 0x23170, W(0x24d0), W(0x24d4), 0, 0x3e);
         WP(0x231c8) = CAST(editor);
         WP(0x23288) = editor + 0x22b34;
         WP(0x2328c) = editor + 0xedc;

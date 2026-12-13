@@ -1,21 +1,18 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define IsEntryType5Or6 ov010_021e0018_usa_ghidra_widths
+#define IsMedalRewarded ov010_021e0018_usa_ghidra_widths
 /* NAMES END */
-typedef unsigned int u32;
-typedef unsigned char u8;
+#include "wwdiy/diy_data.h"
 
-typedef unsigned int uint;
-typedef int bool;
-typedef unsigned char undefined;
-extern u8 target_021a5955[];
+extern unsigned char gMedalStates[];
 
-int IsEntryType5Or6(undefined *arg0,int arg1)
+/* Returns 1 when medal `medal` is MEDAL_REWARDED_NEW or MEDAL_REWARDED:
+ * the details then show its reward icon. */
+int IsMedalRewarded(DiyData *data,int medal)
 
 {
-  if (*(u8 *)(arg1 + ((u32)target_021a5955)) == '\x05') {
+  if (*(unsigned char *)(medal + ((unsigned int)gMedalStates)) == MEDAL_REWARDED_NEW) {
     return 1;
   }
-  return (uint)(*(u8 *)(arg1 + ((u32)target_021a5955)) == '\x06');
+  return (unsigned int)(*(unsigned char *)(medal + ((unsigned int)gMedalStates)) == MEDAL_REWARDED);
 }
-

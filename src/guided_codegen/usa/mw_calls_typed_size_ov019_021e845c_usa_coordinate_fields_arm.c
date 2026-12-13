@@ -4,7 +4,7 @@
 #define gTouchInput target_020c97d8
 #define GetTouchPosition target_020059b4
 #define PlaySoundEffect target_02005ba4
-#define HideEditorPanelWithMotion target_02039864
+#define ReturnMessageBar target_02039864
 #define ResetEditorIdleTimer target_02039d3c
 #define RefreshEditorObjectToolbar target_021fd5b0
 #define ShowObjectInfoPanel target_02203568
@@ -19,7 +19,7 @@ extern EditorCallback target_0220b5e0[];   /* the editor's member callbacks */
 extern u8 gTouchInput[];               /* touch input state */
 u16 *GetTouchPosition();
 void PlaySoundEffect();
-void HideEditorPanelWithMotion();
+void ReturnMessageBar();
 void ResetEditorIdleTimer();
 void RefreshEditorObjectToolbar();
 void ShowObjectInfoPanel();
@@ -55,7 +55,7 @@ void SelectEditorObjectOnTouch(MicrogameEditor *editor, EditorControl *control) 
             callback = target_0220b5e0[102];
             callback.words[1] -= 0x70;
             PositionEditorPanel_02204278(editor, callback);
-            HideEditorPanelWithMotion(editor);
+            ReturnMessageBar(editor);
             RefreshEditorObjectToolbar(editor, 0, 0, 0);
             PlaySoundEffect(editor->soundEffects, 0xE);
             ResetEditorIdleTimer(editor);

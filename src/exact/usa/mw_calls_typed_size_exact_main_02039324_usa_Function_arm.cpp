@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetWidgetValueAndAnimate main_02039324_usa_Function
+#define ShowMessageBarText main_02039324_usa_Function
 #define StartWidgetMotionDefault target_0200d75c
 #define UpdateAnimationTimer target_0200d814
 #define QueueCanvasToVram target_01ff87cc
@@ -7,82 +7,79 @@
 #define CopyTilemapRectangle target_0200906c
 #define FillTilemapSequence target_02009770
 /* NAMES END */
+#include "wwdiy/menu_ui.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef short s16;
 
 extern "C" {
-extern u8 target_021a0b48[];
 void QueueCanvasToVram(void *, int, int);
 void SaveWidgetPositionAndReset(void *);
 void UpdateAnimationTimer(void *);
+/* (motion, frame, x, ?, y, ?): adds a keyframe; -1 keeps x. */
 void StartWidgetMotionDefault(void *, int, int, int, int, int);
 void CopyTilemapRectangle(void *, int, int, int, int, void *, int, int);
 void FillTilemapSequence(void *, int, int, int, int, int);
 }
 
-typedef void (*Method)(void *, int);
+/* VRAM target of barImages[0]: sub engine, BG, BG2 (canvas.h). */
+#define BAR_TARGET (GRAPHICS_SUB_ENGINE | GRAPHICS_BG | 2)
+#define BAR_VRAM 0x200
+#define BAR_FIRST_TILE 0x10
 
-struct Obj {
-    u8 pad0[0xe14];
-    u8 anim[0x14];      /* 0xe14 */
-    s16 mode;           /* 0xe28 */
-    s16 cur;            /* 0xe2a */
-    u8 pad1[0xc];       /* 0xe2c */
-    u8 track[0x16];     /* 0xe38 */
-    s16 start;          /* 0xe4e */
-    u8 pad2[0x233c - 0xe50];
-    u8 sound[0x50];     /* 0x233c */
-    u8 slot[0x14];      /* 0x238c */
-    u8 timer[0x14];     /* 0x23a0 */
-    u8 *vtbl;           /* 0x23b4 */
-    u8 pad3[0x10];      /* 0x23b8 */
-    int c8, cc, d0, d4; /* 0x23c8 */
-    int d8, dc, e0;     /* 0x23d8 */
-    u8 e4, e5;          /* 0x23e4 */
-};
-
-extern "C" void SetWidgetValueAndAnimate(Obj *obj, int value) {
-    u16 a;
-    u16 b;
-    int cur;
-    int flag;
-    obj->e4 = 2;
-    (*(Method *)(obj->vtbl + 4))(obj->timer, 1);
-    QueueCanvasToVram(obj->sound, 0x26, 0x200);
-    if (value == 0) {
-        if (obj->d4 == 0)
-            obj->d4 = obj->c8;
-        obj->c8 = value;
-        obj->cc = value;
+/* Shows `text` in the message bar: clears the bar image (colour 1) and
+ * resets the pen to (2, 1) with colour 2. A null text keeps the shown one
+ * as barPendingMessage (unless one is pending) and clears the bar. If the
+ * bar widget rests at MENU_BAR_REST_Y, the text is set at once and the
+ * frame redrawn (the alternate frame when the text is barDefaultMessage
+ * and barAlternate is set); otherwise the text waits in barPendingMessage
+ * while the widget moves back to MENU_BAR_REST_Y over (32 - y) / 4 + 4
+ * frames, and the step at the end of the motion (UpdateMessageBar) shows
+ * it. The words at 0x23DC-0x23E4 are the pen of DrawNextMessageGlyph. */
+extern "C" void ShowMessageBarText(SceneBase *scene, const char *text) {
+    u16 frames;
+    u16 lastFrame;
+    int y;
+    int alternate;
+    scene->barColor = 2;
+    ((const MenuCharCanvasMethods *)scene->barCanvas.methods)->clear(&scene->barCanvas, 1);
+    QueueCanvasToVram(&scene->barImages[0], BAR_TARGET, BAR_VRAM);
+    if (text == 0) {
+        if (scene->barPendingMessage == 0)
+            scene->barPendingMessage = scene->barMessage;
+        scene->barMessage = text;
+        scene->barShownMessage = text;
         return;
     }
-    obj->dc = 2;
-    obj->e0 = 1;
-    SaveWidgetPositionAndReset(obj->anim);
-    cur = obj->cur;
-    if (cur == 0x20) {
-        obj->c8 = value;
-        obj->cc = value;
-        UpdateAnimationTimer(obj->track);
-            if (obj->e5 && obj->cc == obj->d0)
-            flag = 1;
+    scene->barPenX = 2;
+    scene->barPenY = 1;
+    SaveWidgetPositionAndReset(&scene->widgets[MENU_BAR_WIDGET]);
+    y = MENU_BAR_WIDGET_OF(scene)->y;
+    if (y == MENU_BAR_REST_Y) {
+        scene->barMessage = text;
+        scene->barShownMessage = text;
+        UpdateAnimationTimer(scene->widgets[MENU_BAR_WIDGET].motion);
+        if (scene->barAlternate && scene->barShownMessage == scene->barDefaultMessage)
+            alternate = 1;
         else
-            flag = 0;
-        CopyTilemapRectangle(target_021a0b48, 0, 0x14, 0x20, 4, obj->slot, 0, flag << 2);
-        FillTilemapSequence(target_021a0b48, 4, 0x15, 0xd010, 0x1b, 3);
+            alternate = 0;
+        CopyTilemapRectangle(&gSubBg2, 0, BAR_TOP_ROW, 32, 4, scene->barTilemap, 0,
+                             alternate << 2);
+        FillTilemapSequence(&gSubBg2, 4, BAR_TOP_ROW + 1, (BAR_PALETTE << 12) | BAR_FIRST_TILE,
+                            BAR_COLUMNS, BAR_ROWS);
         return;
     }
-    a = (u16)((0x20 - cur) / 4);
-    obj->d4 = value;
-    b = (u16)(a + 4);
-    if (a < 1)
-        a = 1;
-    obj->mode = 2;
-    obj->cur = 0;
-    obj->start = cur;
-    UpdateAnimationTimer(obj->track);
-    StartWidgetMotionDefault(obj->track, 0, -1, 0, cur, 1);
-    StartWidgetMotionDefault(obj->track, a, -1, 0, 0x1f, 0);
-    StartWidgetMotionDefault(obj->track, b, -1, 0, 0x20, 0);
+    frames = (u16)((MENU_BAR_REST_Y - y) / 4);
+    scene->barPendingMessage = text;
+    lastFrame = (u16)(frames + 4);
+    if (frames < 1)
+        frames = 1;
+    MENU_BAR_WIDGET_OF(scene)->x = 2;
+    MENU_BAR_WIDGET_OF(scene)->y = 0;
+    MENU_BAR_WIDGET_OF(scene)->motionY = y;
+    UpdateAnimationTimer(scene->widgets[MENU_BAR_WIDGET].motion);
+    StartWidgetMotionDefault(scene->widgets[MENU_BAR_WIDGET].motion, 0, -1, 0, y, 1);
+    StartWidgetMotionDefault(scene->widgets[MENU_BAR_WIDGET].motion, frames, -1, 0,
+                             MENU_BAR_REST_Y - 1, 0);
+    StartWidgetMotionDefault(scene->widgets[MENU_BAR_WIDGET].motion, lastFrame, -1, 0,
+                             MENU_BAR_REST_Y, 0);
 }

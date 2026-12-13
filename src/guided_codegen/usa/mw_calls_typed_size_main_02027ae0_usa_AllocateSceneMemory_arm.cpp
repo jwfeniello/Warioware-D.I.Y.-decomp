@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AllocateSceneMemory main_02027ae0_usa_AllocateSceneMemory
+#define gCompanyDoor target_021a2b5c
 #define DisableIrq target_02094b6c
 #define SetIrqDisableBit target_02094b80
 #define NNS_FndAllocFromExpHeapEx target_02087ec8
@@ -18,7 +19,7 @@ struct SceneRuntime {
   Heap *heap;
 };
 extern "C" {
-extern SceneRuntime target_021a2b5c;
+extern SceneRuntime gCompanyDoor;
 int DisableIrq();
 void SetIrqDisableBit(int), NNS_FndFreeToExpHeap(Heap *, u8 *), FreeHeapLocked(u8 *);
 u8 *NNS_FndAllocFromExpHeapEx(Heap *, unsigned, int);
@@ -30,10 +31,10 @@ extern "C" u8 *AllocateSceneMemory(unsigned size) {
     size = 64;
   unsigned reverse = 0;
   if (size >= 0x4800) {
-    reverse = target_021a2b5c.alternate;
-    target_021a2b5c.alternate = !reverse;
+    reverse = gCompanyDoor.alternate;
+    gCompanyDoor.alternate = !reverse;
   }
-  u8 *result = NNS_FndAllocFromExpHeapEx(target_021a2b5c.heap, size, reverse ? -32 : 32);
+  u8 *result = NNS_FndAllocFromExpHeapEx(gCompanyDoor.heap, size, reverse ? -32 : 32);
   SetIrqDisableBit(interrupts);
   return result;
 }

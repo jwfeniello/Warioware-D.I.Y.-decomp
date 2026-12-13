@@ -9,8 +9,8 @@
 #define DestroyArray target_020b6020
 #define DestroySoundHandle target_02005b70
 #define DestructImageBuffer target_01ff81fc
-#define DestructImageBufferC target_02008c44
-#define DestructWidget_0203d6e4 target_0203d6e4
+#define DestructTilemap target_02008c44
+#define DestructShelfMedia target_0203d6e4
 #define DestructMicrogameRuntime target_01ff9ca0
 #define ShutdownSceneThread target_021e08a8
 #define DestroyMemberAt20 target_0200cd04
@@ -41,9 +41,9 @@ int DestructMicrogameRuntime(MicrogameRuntime *);
 int DestroySoundHandle(void *);
 int DestroyMemberAt20(void *);
 int DestructWidget_02012898(void *);
-int DestructWidget_0203d6e4(void *);
+int DestructShelfMedia(void *);
 void * DestructImageBuffer(CanvasSurface *);
-void * DestructImageBufferC(void *);
+void * DestructTilemap(void *);
 void * DestructMicrogameDisplay(void *);
 void * DestructSceneBase(void *, void *);
 void OperatorDelete_02002878(void *);
@@ -83,8 +83,8 @@ MicrogamePlay * DestructMicrogameRuntimeScene(MicrogamePlay *play) {
     DestructControlWithVirtualCleanup(&play->labels[2]);
     DestructControlWithVirtualCleanup(&play->labels[1]);
     DestructControlWithVirtualCleanup(&play->labels[0]);
-    DestroyArray(play->roundButtons, 8, PLAY_BUTTON_SIZE, DestructWidget_0203d6e4);
-    DestroyArray(play->buttons7844, 48, PLAY_BUTTON_SIZE, DestructWidget_0203d6e4);
+    DestroyArray(play->roundButtons, 8, PLAY_BUTTON_SIZE, DestructShelfMedia);
+    DestroyArray(play->buttons7844, 48, PLAY_BUTTON_SIZE, DestructShelfMedia);
     DestructWidget_02012898(&play->widgets7114[4]);
     DestructWidget_02012898(&play->widgets7114[3]);
     DestructWidget_02012898(&play->widgets7114[2]);
@@ -103,9 +103,9 @@ MicrogamePlay * DestructMicrogameRuntimeScene(MicrogamePlay *play) {
     DestructWidget_02012898(&play->widget27DC);
     DestructWidgetList_02012908(&play->stepList);
     DestructWidgetList_02012908(&play->list262C);
-    DestructImageBufferC(play->bgResources[2]);
-    DestructImageBufferC(play->bgResources[1]);
-    DestructImageBufferC(play->bgResources[0]);
+    DestructTilemap(play->bgResources[2]);
+    DestructTilemap(play->bgResources[1]);
+    DestructTilemap(play->bgResources[0]);
     DestructPaletteResource(play->resources[5]);
     DestructPaletteResource(play->resources[4]);
     DestructPaletteResource(play->resources[3]);
@@ -147,8 +147,8 @@ MicrogamePlay * DestructMicrogameRuntimeSceneDeleting(MicrogamePlay *play) {
     DestructControlWithVirtualCleanup(&play->labels[2]);
     DestructControlWithVirtualCleanup(&play->labels[1]);
     DestructControlWithVirtualCleanup(&play->labels[0]);
-    DestroyArray(play->roundButtons, 8, PLAY_BUTTON_SIZE, DestructWidget_0203d6e4);
-    DestroyArray(play->buttons7844, 48, PLAY_BUTTON_SIZE, DestructWidget_0203d6e4);
+    DestroyArray(play->roundButtons, 8, PLAY_BUTTON_SIZE, DestructShelfMedia);
+    DestroyArray(play->buttons7844, 48, PLAY_BUTTON_SIZE, DestructShelfMedia);
     DestructWidget_02012898(&play->widgets7114[4]);
     DestructWidget_02012898(&play->widgets7114[3]);
     DestructWidget_02012898(&play->widgets7114[2]);
@@ -167,9 +167,9 @@ MicrogamePlay * DestructMicrogameRuntimeSceneDeleting(MicrogamePlay *play) {
     DestructWidget_02012898(&play->widget27DC);
     DestructWidgetList_02012908(&play->stepList);
     DestructWidgetList_02012908(&play->list262C);
-    DestructImageBufferC(play->bgResources[2]);
-    DestructImageBufferC(play->bgResources[1]);
-    DestructImageBufferC(play->bgResources[0]);
+    DestructTilemap(play->bgResources[2]);
+    DestructTilemap(play->bgResources[1]);
+    DestructTilemap(play->bgResources[0]);
     DestructPaletteResource(play->resources[5]);
     DestructPaletteResource(play->resources[4]);
     DestructPaletteResource(play->resources[3]);

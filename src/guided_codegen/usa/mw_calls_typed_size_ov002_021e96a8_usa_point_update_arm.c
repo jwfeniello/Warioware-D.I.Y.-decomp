@@ -1,51 +1,52 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShowMenuEntryDetailPanel ov002_021e96a8_usa_point_update
-#define SetEntryDetailPanelCallback target_021e5e4c
+#define ShowStageDetail ov002_021e96a8_usa_point_update
+#define StartStagePlateAnimation target_021e5e4c
+#define StartStageScoresDelay target_021e65b4
 #define SetControlVisibility target_0200ea20
 #define RestartControlAnimation target_0200f274
 #define ResetMenuPanelLayout target_0204263c
-#define SetControlCallback_021e65b4 target_021e65b4
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
+#include "wwdiy/shop.h"
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-
-extern M2C_UNK target_021ef7c0;
-extern s32 target_021a2cc4;
+extern u8 gShopSteps[];
+extern s32 gShopSlot;
 void SetControlVisibility(void *, s32);
 void RestartControlAnimation(void *, u16);
 void ResetMenuPanelLayout(void *);
-void SetEntryDetailPanelCallback(void *, s32);
-void SetControlCallback_021e65b4(void *);
+void StartStagePlateAnimation(ShopScene *, s32);
+void StartStageScoresDelay(ShopScene *);
 
-void ShowMenuEntryDetailPanel(void *arg0) {
-    M2C_UNK outgoing_4;
-    M2C_UNK outgoing_0;
-    s32 temp_r1;
-
-    if (((s32) target_021a2cc4 >= 0) && ((s32) target_021a2cc4 < 0x16)) {
-        if (((u32) (VOL_FIELD(arg0, u8 *, 0x2DC52) << 0x18) >> 0x1F) == 0) {
-            SetControlCallback_021e65b4(arg0);
+/* Shows the detail of stage gShopSlot. For a stage (0-21): when flags bit 7
+ * is clear (probably the panel is not open yet) StartStageScoresDelay
+ * starts it; otherwise StartStagePlateAnimation(1) and the stage list
+ * runs ShowEntryBadgeAndScore (gShopSteps[9]) after one frame. Then the
+ * stage plate is reset and the score digits hidden. With no stage it
+ * closes the panel (StartStagePlateAnimation(0)) when bit 7 is set. */
+void ShowStageDetail(ShopScene *scene) {
+    if ((gShopSlot >= 0) && (gShopSlot < SHOP_STAGES)) {
+        if (SHOP_FLAG_BITS(scene)->statsShown == 0) {
+            StartStageScoresDelay(scene);
         } else {
-            SetEntryDetailPanelCallback(arg0, 1);
-            RestartControlAnimation(arg0 + 0xAF6C, 1U);
+            StartStagePlateAnimation(scene, 1);
+            RestartControlAnimation(&scene->stageList, 1U);
             {
+                /* gShopSteps[SHOP_STEP_BADGE_AND_SCORE] with the stored
+                 * adjustment. */
                 struct Point { s32 x, y; } point;
-                point.x = VOL_FIELD(&target_021ef7c0, s32 *, 0x48);
-                point.y = VOL_FIELD(&target_021ef7c0, s32 *, 0x4C) - 0x70;
-                *(struct Point *)&(VOL_FIELD(arg0, s32 *, 0xB020)) = point;
+                point.x = *(s32 *)(gShopSteps + SHOP_STEP_BADGE_AND_SCORE * 8);
+                point.y = *(s32 *)(gShopSteps + SHOP_STEP_BADGE_AND_SCORE * 8 + 4) - SCENE_CALLBACK_ADJUST;
+                *(struct Point *)&scene->stageList.done = point;
             }
         }
-        ResetMenuPanelLayout(arg0 + 0x170E8);
-        SetControlVisibility(arg0 + 0x161B0, 0);
+        ResetMenuPanelLayout(&scene->stagePlate);
+        SetControlVisibility(&scene->scoreList, 0);
         return;
     }
-    if (((u32) (VOL_FIELD(arg0, u8 *, 0x2DC52) << 0x18) >> 0x1F) != 0) {
-        SetEntryDetailPanelCallback(arg0, 0);
+    if (SHOP_FLAG_BITS(scene)->statsShown != 0) {
+        StartStagePlateAnimation(scene, 0);
     }
 }

@@ -1,45 +1,46 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitializeSceneSelectionWidgets ov016_021e2abc_usa_InitializeSceneSelectionWidgets
+#define StartShippingAnimation ov016_021e2abc_usa_InitializeSceneSelectionWidgets
 #define SetControlVisibility target_0200ea20
-#define gScreens target_020c94f4
 #define LoadTileResourceAt target_02008fac
-#define gBgLayers target_021a0ad0
 #define RestartControlAnimation target_0200f274
-#define InitializeSelectedSceneRecord target_021e0694
+#define ShipCreation target_021e0694
+#define gScreens target_020c94f4
+#define gBgLayers target_021a0ad0
 /* NAMES END */
-#include "src/guided_codegen/usa/member_callback.h"
+#include "wwdiy/ship_screen.h"
 typedef unsigned char u8;
 extern "C" {
-extern int gScreens[];
-extern u8 target_021a0b20[], gBgLayers[];
-extern MemberCallbackRecord target_021e53f0[];
-void LoadTileResourceAt(u8 *, int, u8 *), SetControlVisibility(u8 *, int),
-    RestartControlAnimation(u8 *, int), InitializeSelectedSceneRecord(u8 *);
+extern SceneCallback gShipCallbacks[];
+void LoadTileResourceAt(BgLayer *, int, BgLayer *), SetControlVisibility(void *, int),
+    RestartControlAnimation(ShipWidget *, int), ShipCreation(ShipScreen *);
 }
 
-extern "C" void InitializeSceneSelectionWidgets(u8 *s) {
-  gScreens[99] = 1;
-  gScreens[69] = 0;
-  LoadTileResourceAt(target_021a0b20, 0, s + 0x2538);
-  LoadTileResourceAt(gBgLayers, 0, s + 0x25b0);
-  SetControlVisibility(s + 0x64b8, 1);
-  SetControlVisibility(s + 0x8a58, 1);
-  SetControlVisibility(s + 0x8ca0, 0);
-  for (int i = 0; i < 9; i++) {
-    u8 *widget = s + 0x6590 + i * 0x170;
-    SetControlVisibility(widget, 0);
-    *(int *)(widget + 0xf4) = 0;
+/* Starts the shipping animation (page SHIP_PAGE_SHIPPING): loads ShipTCT0
+ * on sub BG0 and ShipTCB0 on main BG0, shows finaleList and list8A58 with
+ * their sprites hidden, hides the truck, runs the timer 30 frames to
+ * SHIP_CB_FINALE_START, and ships the creation (saving starts; saveDone is
+ * set when it ends). */
+extern "C" void StartShippingAnimation(ShipScreen *ship) {
+  gScreens[SCREEN_SUB].unknown64 = 1;
+  *(int *)((u8 *)&gScreens[SCREEN_MAIN] + 0x114) = 0;
+  LoadTileResourceAt(&gSubBg0, 0, &ship->tilemaps[SHIP_TILEMAP_TCT0]);
+  LoadTileResourceAt(gBgLayers, 0, &ship->tilemaps[SHIP_TILEMAP_TCB0]);
+  SetControlVisibility(&ship->finaleList, 1);
+  SetControlVisibility(&ship->list8A58, 1);
+  SetControlVisibility(&ship->truckList, 0);
+  for (int i = 0; i < SHIP_FINALE_SPRITES; i++) {
+    ShipSprite *sprite = &ship->finale[i];
+    SetControlVisibility(sprite, 0);
+    sprite->imageF4 = 0;
   }
-  u8 *widget = s + 0x8b30;
-  SetControlVisibility(widget, 0);
-  *(int *)(widget + 0xf4) = 0;
-  for (int i = 0; i < 2; i++)
-    *(int *)(s + i * 0x170 + 0x8e6c) = 0;
-  SetControlVisibility(s + 0x9058, 1);
-  RestartControlAnimation(s + 0x9058, 30);
-  MemberCallbackRecord action = target_021e53f0[27];
-  action.encodedThisAdjustment -= 112;
-  *(MemberCallbackRecord *)(s + 0x910c) = action;
-  s[0xc6dc] = 0;
-  InitializeSelectedSceneRecord(s);
+  ShipSprite *sprite = &ship->sprite8B30[0];
+  SetControlVisibility(sprite, 0);
+  sprite->imageF4 = 0;
+  for (int i = 0; i < SHIP_TRUCK_SPRITES; i++)
+    ship->truck[i].imageF4 = 0;
+  SetControlVisibility(&ship->timer, 1);
+  RestartControlAnimation(&ship->timer, 30);
+  SHIP_SET_CALLBACK(ship->timer.done, SHIP_CB_FINALE_START);
+  ship->saveDone = 0;
+  ShipCreation(ship);
 }

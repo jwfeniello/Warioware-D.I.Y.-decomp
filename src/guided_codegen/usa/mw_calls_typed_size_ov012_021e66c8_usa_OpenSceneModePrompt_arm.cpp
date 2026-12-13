@@ -1,47 +1,60 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define OpenSceneModePrompt_021e66c8 ov012_021e66c8_usa_OpenSceneModePrompt
+#define SaveMakerGame ov012_021e66c8_usa_OpenSceneModePrompt
 #define GetScenePromptConfig target_0203a2dc
 #define gEditLock target_021a2c24
-#define PickRandomSceneVariant_021e9da8 target_021e9da8
-#define ConfigurePromptWindow_020386ec target_020386ec
+#define PickMakerSavingMessage target_021e9da8
+#define ShowPromptPlain target_020386ec
 #define SetSpriteAnimationIndex target_0200aa2c
 #define PlaySoundEffect target_02005ba4
+#define SizePromptToText target_020388fc
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
-#define SizePromptToText target_020388fc
 #define gNoCallback target_020bfc00
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
+#include "wwdiy/microgame_maker.h"
 extern "C" {
-extern MemberCallbackRecord target_021ecd00[];
+extern MemberCallbackRecord gMakerCallbacks[];
 extern int gEditLock;
 extern u8 target_0219f010[];
-int PickRandomSceneVariant_021e9da8(u8 *);
-void ConfigurePromptWindow_020386ec(u8 *, u8 *, MemberCallbackRecord),
-    SetSpriteAnimationIndex(u8 *, int), GetScenePromptConfig(u8 *, int),
-    PlaySoundEffect(u8 *, int);
+/* "Saving game!" (message 0 of bank 0, MesgCommonW.bmg), or after 30
+ * minutes of play one of the break reminders 5-7. */
+int PickMakerSavingMessage(MicrogameMaker *scene);
+void ShowPromptPlain(u8 *scene, u8 *sprite, MemberCallbackRecord callback),
+    SetSpriteAnimationIndex(u8 *image, int animation), GetScenePromptConfig(u8 *sprite, int style),
+    PlaySoundEffect(u8 *sound, int effect);
 }
+/* Prompt text: first BG1 character (SizePromptToText). */
+#define PROMPT_TEXT_TILE 0x260
 
-extern "C" void OpenSceneModePrompt_021e66c8(u8 *s) {
-  int msg = GetMessageString(gMessageBank, PickRandomSceneVariant_021e9da8(s));
-  SizePromptToText(s, s + 0x27e4, msg, 608, 1, 11, 12, 20);
-  ConfigurePromptWindow_020386ec(s, s + 0x1dd24, gNoCallback);
-  SetSpriteAnimationIndex(s + 0x1ddec, 41);
-  MemberCallbackRecord cb = target_021ecd00[52];
-  cb.encodedThisAdjustment -= 112;
-  *(MemberCallbackRecord *)(s + 0x1ddd8) = cb;
+/* Opens the saving window, the first button of the save button's "Save?": the saving message, the
+ * saving sprite with a style by edit lock, the save sound, and the
+ * system busy flag; when the sprite's animation ends, MAKER_CB_KEEP_EDITING
+ * runs: the hub then saves and stays (RestoreSaveDataBufferSlot0_021e6800). */
+extern "C" void SaveMakerGame(MicrogameMaker *scene) {
+  int text = GetMessageString(gMessageBank, PickMakerSavingMessage(scene));
+  SizePromptToText((u8 *)scene, (u8 *)&scene->promptTiles, text, PROMPT_TEXT_TILE, 1,
+                   MENU_PROMPT_OPEN_SOUND, MENU_PROMPT_CLOSE_SOUND, 20);
+  ShowPromptPlain((u8 *)scene, scene->promptSprite, gNoCallback);
+  /* The sprite's image, addressed as byte 0xC8 of promptSprite: through
+   * MAKER_PROMPT_SPRITE(scene)->image the address is added up in another
+   * order. */
+  SetSpriteAnimationIndex(&scene->promptSprite[0xC8], MAKER_SAVING_ANIMATION);
+  MemberCallbackRecord done = gMakerCallbacks[MAKER_CB_KEEP_EDITING];
+  done.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
+  *(MemberCallbackRecord *)&MAKER_PROMPT_SPRITE(scene)->done = done;
   switch (gEditLock) {
-  case 0:
-  case 4:
-    GetScenePromptConfig(s + 0x1dd24, 2);
+  case MAKER_EDIT_FREE:
+  case MAKER_EDIT_LESSON:
+    GetScenePromptConfig(scene->promptSprite, 2);
     break;
-  case 2:
-    GetScenePromptConfig(s + 0x1dd24, 4);
+  case MAKER_EDIT_2:
+    GetScenePromptConfig(scene->promptSprite, 4);
     break;
-  case 3:
-    GetScenePromptConfig(s + 0x1dd24, 3);
+  case MAKER_EDIT_3:
+    GetScenePromptConfig(scene->promptSprite, 3);
     break;
   }
-  PlaySoundEffect(s + 0x285c, 88);
-  target_0219f010[0xd3] = 1;
+  PlaySoundEffect(scene->sound, MAKER_SOUND_SAVE);
+  target_0219f010[MAKER_SYSTEM_BUSY] = 1;
 }

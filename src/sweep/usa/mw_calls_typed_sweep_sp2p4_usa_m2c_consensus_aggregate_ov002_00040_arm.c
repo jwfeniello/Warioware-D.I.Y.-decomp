@@ -6,79 +6,86 @@
 #define ShowEntryBadgeAndScore ov002_021e3e5c_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define gNoCallback target_020bfc00
 #define SeekControlAnimationToEnd target_0200e360
-#define gScreens target_020c94f4
 #define SetControlVisibility target_0200ea20
 #define SetAnimationActive target_0200ee2c
-#define RestoreDisplaySettings target_02046a2c
-#define SetUpMenuEntryBadge target_021e5fb0
-#define SetMenuDisplayStateAndZoom target_021e66e0
-#define LoadMenuScreenBackgrounds target_021e69a8
-#define SelectFourOptionMenuEntry target_021e7ba8
-#define SelectMenuCategory target_021e7d4c
-#define SelectSingleMenuOption target_021e7f88
-#define ShowEntryScoreDigits target_021eafa8
+#define RestoreMaskDisplay target_02046a2c
+#define ShowStagePlate target_021e5fb0
+#define SetViewDisplay target_021e66e0
+#define LoadViewBackgrounds target_021e69a8
+#define SelectHomeOption target_021e7ba8
+#define SelectBoothOption target_021e7d4c
+#define SelectRankingBoothOption target_021e7f88
+#define ShowStageScorePanel target_021eafa8
+#define gScreens target_020c94f4
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/shop.h"
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK gNoCallback;
-extern M2C_UNK gScreens;
-extern s32 target_021a2bdc;
-extern s32 target_021a2c04;
+extern SceneCallback gNoCallback;
+extern s32 gShopBooth;
+extern s32 gShopKind;
 u32 SeekControlAnimationToEnd(void *);
 void SetControlVisibility(void *, s32);
 void SetAnimationActive(void *, s32);
-void RestoreDisplaySettings(void *);
-void SetUpMenuEntryBadge(void *);
-void SetMenuDisplayStateAndZoom(void *, u32, s32, s32);
-void LoadMenuScreenBackgrounds(void *, u32, s32, s32);
-void SelectFourOptionMenuEntry(void *, s32, s32);
-void SelectMenuCategory(void *, s32, s32);
-void SelectSingleMenuOption(void *, s32, s32);
-void ShowEntryScoreDigits(void *, s32);
+void RestoreMaskDisplay(void *);
+void ShowStagePlate(ShopScene *);
+void SetViewDisplay(ShopScene *, u32, s32, s32);
+void LoadViewBackgrounds(ShopScene *, u32, s32, s32);
+void SelectHomeOption(ShopScene *, s32, s32);
+void SelectBoothOption(ShopScene *, s32, s32);
+void SelectRankingBoothOption(ShopScene *, s32, s32);
+void ShowStageScorePanel(ShopScene *, s32);
 
-void RestoreDisplayAndClearCallback(void *arg0, void *arg1) {
-    M2C_FIELD(arg1, Copy2 *, 0xb4) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
-    M2C_FIELD(&gScreens, s32 *, 0x114) = (s32) (M2C_FIELD(&gScreens, s32 *, 0x114) & ~1);
-    RestoreDisplaySettings(arg0 + 0x21C9C);
-    M2C_FIELD(arg0, u8 *, 0x58) = (u8) (M2C_FIELD(arg0, u8 *, 0x58) & ~0x80);
+/* Step run when `control` is done: clears bit 0 of gScreens word 0x114,
+ * restores the display of the text widget and unlocks the scene's
+ * control. */
+void RestoreDisplayAndClearCallback(ShopScene *scene, ShopControl *control) {
+    control->done = gNoCallback;
+    SHOP_SCREEN_WORD(0x114) = (s32) (SHOP_SCREEN_WORD(0x114) & ~1);
+    RestoreMaskDisplay(&scene->textWidget);
+    scene->base.control.flags = (u8) (scene->base.control.flags & ~SCENE_CONTROL_LOCKED);
 }
 
-void SelectMenuCategoryAndLoad(void *arg0, void *arg1) {
-    SetMenuDisplayStateAndZoom(arg0, 2U, 0, 1);
-    LoadMenuScreenBackgrounds(arg0, 2U, 0, 1);
-    if (target_021a2bdc != 3) {
-        target_021a2c04 = target_021a2bdc;
-        SelectMenuCategory(arg0, 0, 1);
+/* Step run when `control` is done: enters the booth view of gShopBooth,
+ * selecting its category (booths 0-2, which also sets gShopKind) or its
+ * first option (booth 3), and ends the pair buttons' animations. */
+void SelectMenuCategoryAndLoad(ShopScene *scene, ShopControl *control) {
+    SetViewDisplay(scene, 2U, 0, 1);
+    LoadViewBackgrounds(scene, 2U, 0, 1);
+    if (gShopBooth != 3) {
+        gShopKind = gShopBooth;
+        SelectBoothOption(scene, 0, 1);
     } else {
-        target_021a2c04 = 0;
-        SelectSingleMenuOption(arg0, 0, 1);
+        gShopKind = 0;
+        SelectRankingBoothOption(scene, 0, 1);
     }
-    SeekControlAnimationToEnd(arg0 + 0x1034C);
-    SetAnimationActive(arg0 + 0x104BC, 0);
-    SeekControlAnimationToEnd(arg0 + 0x104BC);
-    SetControlVisibility(arg0 + 0x104BC, 0);
-    M2C_FIELD(arg1, Copy2 *, 0xb4) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
+    SeekControlAnimationToEnd(&scene->pairSprites[0]);
+    SetAnimationActive(&scene->pairSprites[1], 0);
+    SeekControlAnimationToEnd(&scene->pairSprites[1]);
+    SetControlVisibility(&scene->pairSprites[1], 0);
+    control->done = gNoCallback;
 }
 
-void SelectFourOptionMenuEntryVisual(s32 arg0, void *arg1) {
-    SelectFourOptionMenuEntry((void *) arg0, target_021a2bdc, 1);
-    SetAnimationActive(arg0 + 0x10704, 0);
-    SeekControlAnimationToEnd(arg0 + 0x10704);
-    SetControlVisibility(arg0 + 0x10704, 0);
-    SeekControlAnimationToEnd(arg0 + 0x10874);
-    M2C_FIELD(arg1, Copy2 *, 0xac) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
-    M2C_FIELD(arg1, Copy2 *, 0xb4) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
+/* Step run when `control` is done: selects the home option of gShopBooth and
+ * hides the first action button. The scene comes in as an int, as the
+ * matched code was compiled. */
+void SelectFourOptionMenuEntryVisual(s32 scene, ShopControl *control) {
+    SelectHomeOption((ShopScene *) scene, gShopBooth, 1);
+    SetAnimationActive(&((ShopScene *) scene)->actionButtons[0], 0);
+    SeekControlAnimationToEnd(&((ShopScene *) scene)->actionButtons[0]);
+    SetControlVisibility(&((ShopScene *) scene)->actionButtons[0], 0);
+    SeekControlAnimationToEnd(&((ShopScene *) scene)->actionButtons[1]);
+    control->callbackAC = gNoCallback;
+    control->done = gNoCallback;
 }
 
-void ShowEntryBadgeAndScore(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, u8 *, 0x2DC52) = (u8) (M2C_FIELD(arg0, u8 *, 0x2DC52) | 0x40);
-    ShowEntryScoreDigits(arg0, 1);
-    SetUpMenuEntryBadge(arg0);
-    M2C_FIELD(arg1, Copy2 *, 0xb4) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
+/* Step run when `control` is done: shows the score digits and the stage
+ * plate's badge (SHOP_FLAG_BADGE_SHOWN). */
+void ShowEntryBadgeAndScore(ShopScene *scene, ShopControl *control) {
+    scene->flags = (u8) (scene->flags | SHOP_FLAG_BADGE_SHOWN);
+    ShowStageScorePanel(scene, 1);
+    ShowStagePlate(scene);
+    control->done = gNoCallback;
 }
-

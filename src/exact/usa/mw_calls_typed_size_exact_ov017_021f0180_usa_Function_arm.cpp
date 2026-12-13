@@ -39,7 +39,7 @@ struct StampSprite {
 };
 
 #define STAMPS_PER_PAGE 11
-#define IS_RECORD_SLOT() (gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT || gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT_PART)
+#define IS_RECORD_SLOT() (gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL || gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL_PART)
 /* The editable stamps (64x64 piece edits, subEditLarge) are the last
  * category: 4 for record slots, 3 otherwise (ExitGraphicsZoomedEditMode
  * selects the same). Each is 64x64 at 4 bpp, 0x800 bytes, from

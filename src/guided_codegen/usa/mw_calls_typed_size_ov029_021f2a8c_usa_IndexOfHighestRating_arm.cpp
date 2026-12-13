@@ -1,28 +1,23 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define IndexOfHighestRating ov029_021f2a8c_usa_IndexOfHighestRating
-#define SumObjectAnimationBytesForGroup target_02031c24
-#define SumRecordFieldAAcrossObjects target_02031ca4
-#define SumRecordFieldBAcrossObjects target_02031d24
-#define HwDivide64ThenConvert target_0208f6d8
+#define GetStrongestRatingAspect ov029_021f2a8c_usa_IndexOfHighestRating
 /* NAMES END */
 typedef unsigned char u8;
-extern "C" {
-int SumObjectAnimationBytesForGroup(u8 *, int), SumRecordFieldAAcrossObjects(u8 *), SumRecordFieldBAcrossObjects(u8 *),
-    HwDivide64ThenConvert(int, int);
-}
+#include "wwdiy/shop.h"
 
-extern "C" int IndexOfHighestRating(int a, int b, int c) {
+/* The aspect (enum ShopRatingAspect) with the highest of the three scores;
+ * on a tie the rules score wins over the others, and art over music. */
+extern "C" int GetStrongestRatingAspect(int art, int music, int rules) {
   int winner;
-  if (c >= a) {
-    if (c >= b)
-      winner = 2;
+  if (rules >= art) {
+    if (rules >= music)
+      winner = SHOP_RATING_RULES;
     else
-      winner = 1;
+      winner = SHOP_RATING_MUSIC;
   } else {
-    if (a >= b)
-      winner = 0;
+    if (art >= music)
+      winner = SHOP_RATING_ART;
     else
-      winner = 1;
+      winner = SHOP_RATING_MUSIC;
   }
   return winner;
 }

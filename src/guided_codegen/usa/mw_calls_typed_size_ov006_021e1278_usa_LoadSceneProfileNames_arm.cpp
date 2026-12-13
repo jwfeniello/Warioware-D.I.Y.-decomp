@@ -1,37 +1,31 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define LoadSceneProfileNames ov006_021e1278_usa_LoadSceneProfileNames
+#define LoadFactorySettings ov006_021e1278_usa_LoadSceneProfileNames
 #define gSaveManager target_021a2d24
-#define ShowControlWithParams target_02012198
-#define SetSoundModeBySetting target_020060b8
-#define StopSoundStreamIfActive target_020183dc
-#define CallResetPitchDetector target_02017b9c
 /* NAMES END */
-#include "src/guided_codegen/usa/prompt_positions.h"
-extern "C" {
-extern MemberCallbackRecord target_021e17a0[];
-extern u8 target_020ca010[], target_021a2d5f[], target_021a2d4c[],
-    target_021a4d24[];
-void ShowControlWithParams(u8 *, int, int, int, int), SetSoundModeBySetting(u8 *, int),
-    StopSoundStreamIfActive(u8 *), CallResetPitchDetector(u8 *);
-}
-extern "C" u8 gSaveManager[];
+#include "wwdiy/factory_settings.h"
+#include "wwdiy/save.h"
+typedef unsigned char u8;
+extern "C" SaveManager gSaveManager;
+extern "C" u8 gSaveRecord2000[];
 
-extern "C" void LoadSceneProfileNames(u8 *s) {
+/* Copies the name and the brand from the save record into the scene, and
+ * the saved sound mode (SAVE_FLAG_SOUND_MODE). */
+extern "C" void LoadFactorySettings(FactoryScene *scene) {
   {
-    u8 *input = gSaveManager + 59;
+    u8 *input = gSaveManager.record.playerName;    /* the name */
     if (input) {
-      for (int i = 0; i < 19; i++) {
-        s[0x10b60 + i] = *input++;
+      for (int i = 0; i < FACTORY_NAME_SIZE; i++) {
+        scene->name[i] = *input++;
       }
     }
   }
   {
-    u8 *input = gSaveManager + 40;
+    u8 *input = gSaveManager.record.brand;    /* the brand */
     if (input) {
-      for (int i = 0; i < 19; i++) {
-        s[0x10b73 + i] = *input++;
+      for (int i = 0; i < FACTORY_NAME_SIZE; i++) {
+        scene->brand[i] = *input++;
       }
     }
   }
-  s[0x11be0] = (*(int *)(target_021a4d24 + 0xb2c) & 1) ? 1 : 0;
+  scene->savedSoundMode = (*(int *)(gSaveRecord2000 + FACTORY_SAVE_FLAGS) & 1) ? 1 : 0;
 }

@@ -1,38 +1,34 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShowMenuControlWithSoundMode5 ov004_021e8014_usa_point_update
+#define PressProblemBack ov004_021e8014_usa_point_update
 #define ShowControlWithParams target_02012198
 #define ActivateButtonAndPlaySound target_02037bd4
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/company.h"
 typedef int s32;
-typedef unsigned char u8;
 typedef signed char s8;
-typedef s32 M2C_UNK;
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
+/* The accesses are volatile and the callback is copied as a two-word
+ * struct: the plain forms compile differently. */
+#define VOLATILE(field) (*(volatile __typeof__(field) *)&(field))
 
-extern M2C_UNK target_021eb480;
-extern s32 ShowControlWithParams();
-extern s32 ActivateButtonAndPlaySound();
+extern s32 gCompanyCallbacks[];
+void ShowControlWithParams(SceneFade *fade, s32 mode, s32 frames, s32 v, s8 w);
+void ActivateButtonAndPlaySound(CompanyScene *scene, CompanySprite *button, s32 state, s32 animation, s32 sound);
 
-void ShowMenuControlWithSoundMode5(void *arg0, void *arg1) {
-    M2C_UNK outgoing_8;
-    M2C_UNK outgoing_4;
-    s32 outgoing_0;
-    s32 temp_r1;
-
-    if (VOL_FIELD(arg0, s32 *, 0x2B44) == 0) {
-        VOL_FIELD(arg0, s8 *, 0x23A9C) = 5;
-        outgoing_0 = 0;
-        ActivateButtonAndPlaySound((s32) arg0, arg1, 0U, 1, outgoing_0);
-        outgoing_0 = 1;
-        ShowControlWithParams((s32) (arg0 + 0x239E0), 2, 0x10, 1, (s8) outgoing_0);
+/* The problem room's back button (problemSprites[5]): unless the start
+ * animation runs (pageStartTime), fades out to the dojo
+ * (COMPANY_CALLBACK_PROBLEM_TO_DOJO: SwitchMenuDisplayMode). */
+void PressProblemBack(CompanyScene *scene, CompanySprite *button) {
+    if (VOLATILE(scene->pageStartTime) == 0) {
+        VOLATILE(scene->nextRoom) = COMPANY_ROOM_DOJO;
+        ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
+        ShowControlWithParams(&scene->fade, SCENE_FADE_OUT, COMPANY_FADE_FRAMES, 1, 1);
         {
             struct Point { s32 x, y; } point;
-            point.x = VOL_FIELD(&target_021eb480, s32 *, 0x400);
-            point.y = VOL_FIELD(&target_021eb480, s32 *, 0x404) - 0x70;
-            *(struct Point *)&(VOL_FIELD(arg0, s32 *, 0x23A94)) = point;
+            point.x = VOLATILE(gCompanyCallbacks[COMPANY_CALLBACK_PROBLEM_TO_DOJO * 2]);
+            point.y = VOLATILE(gCompanyCallbacks[COMPANY_CALLBACK_PROBLEM_TO_DOJO * 2 + 1]) - SCENE_CALLBACK_ADJUST;
+            *(struct Point *)&VOLATILE(scene->fade.done) = point;
         }
     }
 }

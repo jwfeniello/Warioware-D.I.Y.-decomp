@@ -5,50 +5,39 @@
 #define PlaySoundEffectAlt target_02005bb0
 /* NAMES END */
 typedef unsigned char u8;
-typedef struct Callback { int fn, adjust; } Callback;
-typedef struct Obj { u8 pad0[0x5c]; Callback cbB; u8 pad1[0x10]; Callback cbA; u8 pad2[0x170 - 0x7c]; } Obj;
-extern Callback gNoCallback;
+#include "wwdiy/record_player.h"
+extern SceneCallback gNoCallback;
 void SetEntryAnimation(void *, int, int), PlaySoundEffectAlt(void *, int);
 
-typedef struct Scene {
-    u8 pad[0x51fc];
-    Obj objs[61];
-    u8 pad2[0x1192c - 0x51fc - 61 * 0x170];
-    int scrollTarget;   /* 0x1192c */
-    int scroll;         /* 0x11930 */
-    int scrollFrom;     /* 0x11934 */
-    int unk11938;
-    int scrollSpeed;    /* 0x1193c */
-    int first;          /* 0x11940 */
-} Scene;
-
-void ScrollSelectedRecordIntoView(Scene *sc)
+/* Scrolls the list so that the current record's row is one of the five
+ * visible rows, if it is not already. A thumb drag in progress is ended
+ * first (the thumb's callbacks cleared, its pieces shown released). */
+void ScrollSelectedRecordIntoView(RecordPlayer *player)
 {
-    u8 *s = (u8 *)sc;
-    int row = ((int *)(s + 0x11c44))[*(int *)(s + 0x11c40)];
-    int first = sc->first;
+    int row = player->order[player->current];
+    int first = player->firstRow;
     int i;
-    if (row >= first && row <= first + 4) return;
-    for (i = 0; i < 9; i++) {
-        sc->objs[i + 50].cbA = gNoCallback;
-        sc->objs[i + 50].cbB = gNoCallback;
-        SetEntryAnimation(&sc->objs[i + 50], 0, 0);
+    if (row >= first && row <= first + RECORD_VISIBLE_ROWS - 1) return;
+    for (i = 0; i < RECORD_THUMB_PIECES; i++) {
+        player->list[RECORD_LIST_THUMB + i].release = gNoCallback;
+        player->list[RECORD_LIST_THUMB + i].step = gNoCallback;
+        SetEntryAnimation(&player->list[RECORD_LIST_THUMB + i], 0, 0);
     }
-    *(int *)(s + 0x11964) = 0;
-    if (!s[0x19038]) {
-        PlaySoundEffectAlt(s + 0xf350, 1);
-        s[0x19038] = 1;
+    player->thumbHeld = 0;
+    if (!player->thumbStill) {
+        PlaySoundEffectAlt(player->sound, 1);
+        player->thumbStill = 1;
     }
-    sc->objs[59].cbA = gNoCallback;
-    sc->objs[59].cbB = gNoCallback;
-    SetEntryAnimation(&sc->objs[59], 0, 0);
-    sc->objs[60].cbA = gNoCallback;
-    sc->objs[60].cbB = gNoCallback;
-    SetEntryAnimation(&sc->objs[60], 0, 0);
-    if (row < sc->first)
-        sc->scroll = row * 16;
+    player->list[RECORD_LIST_THUMB_TOP].release = gNoCallback;
+    player->list[RECORD_LIST_THUMB_TOP].step = gNoCallback;
+    SetEntryAnimation(&player->list[RECORD_LIST_THUMB_TOP], 0, 0);
+    player->list[RECORD_LIST_THUMB_BOTTOM].release = gNoCallback;
+    player->list[RECORD_LIST_THUMB_BOTTOM].step = gNoCallback;
+    SetEntryAnimation(&player->list[RECORD_LIST_THUMB_BOTTOM], 0, 0);
+    if (row < player->firstRow)
+        player->scrollTarget = row * RECORD_ROW_HEIGHT;
     else
-        sc->scroll = (row - 4) * 16;
-    sc->scrollSpeed = 8;
-    sc->scrollFrom = sc->scrollTarget;
+        player->scrollTarget = (row - (RECORD_VISIBLE_ROWS - 1)) * RECORD_ROW_HEIGHT;
+    player->scrollFrames = RECORD_SCROLL_FRAMES;
+    player->scrollFrom = player->scroll;
 }

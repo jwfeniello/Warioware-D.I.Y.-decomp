@@ -1,32 +1,33 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define StartFadeAndSetCursor_021df664 ov010_021df664_usa_point_update
+#define PressDiyDataBack ov010_021df664_usa_point_update
 #define ShowControlWithParams target_02012198
 #define ActivateButtonAndPlaySound target_02037bd4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
+#include "wwdiy/diy_data.h"
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
+/* The accesses are volatile and the callback is copied as a two-word
+ * struct: the plain forms compile differently. */
+#define VOLATILE(field) (*(volatile __typeof__(field) *)&(field))
 
-extern M2C_UNK target_021e1920;
-extern s32 ShowControlWithParams();
-extern s32 ActivateButtonAndPlaySound();
+extern int gDiyDataHandlers[];
+extern int ShowControlWithParams();
+extern int ActivateButtonAndPlaySound();
 
-void StartFadeAndSetCursor_021df664(void *arg0, s32 arg1) {
-    s32 outgoing_0;
+/* The back button (DIY_DATA_HANDLER_BACK): presses it, fades the screen
+ * out and then leaves (DIY_DATA_HANDLER_LEAVE,
+ * ExitSceneAndCommitSave_021df6cc). */
+void PressDiyDataBack(DiyData *data, int button) {
+    int outgoing_0;
 
     outgoing_0 = 0;
-    ActivateButtonAndPlaySound((s32) arg0, (void *) arg1, 0U, 1, outgoing_0);
+    ActivateButtonAndPlaySound((int) data, (void *) button, 0U, 1, outgoing_0);
     outgoing_0 = 1;
-    ShowControlWithParams((s32) (arg0 + 0x27234), 2, 0x10, 1, (s8) outgoing_0);
+    ShowControlWithParams((int) &data->fade, SCENE_FADE_OUT, 0x10, 1, (signed char) outgoing_0);
     {
-        struct Point { s32 x, y; } point;
-        point.x = VOL_FIELD(&target_021e1920, s32 *, 0x98);
-        point.y = VOL_FIELD(&target_021e1920, s32 *, 0x9C) - 0x70;
-        *(struct Point *)&(VOL_FIELD(arg0, s32 *, 0x272E8)) = point;
+        struct Point { int x, y; } point;
+        point.x = VOLATILE(gDiyDataHandlers[DIY_DATA_HANDLER_LEAVE * 2]);
+        point.y = VOLATILE(gDiyDataHandlers[DIY_DATA_HANDLER_LEAVE * 2 + 1]) - SCENE_CALLBACK_ADJUST;
+        *(struct Point *)&VOLATILE(data->fade.done) = point;
     }
 }

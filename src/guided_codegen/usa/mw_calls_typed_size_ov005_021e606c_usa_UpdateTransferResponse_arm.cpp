@@ -6,7 +6,7 @@
 #define IsTransferWidgetActive target_02202b54
 #define ReadTransferSelectionAndReply target_021e5a34
 #define DispatchTransferResponse target_021e69ec
-#define HideTransferPromptControls target_020387d4
+#define CancelPromptWindow target_020387d4
 #define PressPromptChoiceSecond target_020360ac
 #define DrawTransferModeTilemap target_021fb9c4
 #define SetTransferPromptEnabled target_02201bec
@@ -36,7 +36,7 @@ struct Status {
 extern "C" {
 int IsTransferIdleFlagClear(u8 *), IsAnimationFinished(void *), IsTransferWidgetActive(u8 *);
 u8 ReadTransferSelectionAndReply(u8 *, int);
-void DispatchTransferResponse(u8 *), HideTransferPromptControls(u8 *), PressPromptChoiceSecond(u8 *),
+void DispatchTransferResponse(u8 *), CancelPromptWindow(u8 *), PressPromptChoiceSecond(u8 *),
     PlaySoundEffectAlt(u8 *, int);
 }
 
@@ -57,7 +57,7 @@ extern "C" void UpdateTransferResponse(u8 *s) {
           goto end;
         if (*(int *)(s + 0x2534) < 60)
           return;
-        HideTransferPromptControls(s);
+        CancelPromptWindow(s);
         s[0x25ae] = 1;
         *(int *)(s + 0x25b0) = result;
         PlaySoundEffectAlt(s + 0x4bb80, 15);

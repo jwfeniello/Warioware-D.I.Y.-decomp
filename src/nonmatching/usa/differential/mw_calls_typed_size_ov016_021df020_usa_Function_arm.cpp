@@ -1,11 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetUpShipScreen ov016_021df020_usa_Function
 #define AttachChildToVector_02010eb0 target_02010eb0
 #define ActivateButtonAndPlaySound target_02037bd4
 #define LoadCharacterGraphicsFile target_020088e0
+#define gShipFiles target_021e419c
+#define gShipPlaced target_021a2ca0
 #define SetControlVisibility target_0200ea20
 #define LoadScreenTilemap target_02009380
-#define GetPaletteWidgetState target_021e3890
-#define GetPaletteWidgetState_021e38b8 target_021e38b8
+#define GetShipLogoAnimation target_021e3890
+#define GetShipLogoPalette target_021e38b8
 #define SetSpriteAnimParams target_020118bc
 #define LoadMessageBank target_0200c2e0
 #define LoadTwoResources target_0200136c
@@ -16,9 +19,12 @@
 #define SetControlOffsetYAndRefresh target_0200f67c
 #define SetEntryAnimation target_02011960
 #define gMessageBank target_021a2760
+#define gSaveWriteRecord target_021cb850
 #define gPalettes target_021a0a6c
+#define gShipCallbacks target_021e53f0
 #define AttachSpriteWidgetToVector target_020114b0
-#define ReleaseSceneResources_ov016 target_021e0340
+#define gShipKind target_021a2c90
+#define ReleaseShipScreenResources target_021e0340
 #define InitializeScenePromptControls target_02035678
 #define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
@@ -28,7 +34,7 @@
 #define ReloadBackgroundPalettes target_02009b8c
 #define LoadTileResourceAt target_02008fac
 #define LoadCanvasCharFileWithFormat target_01ff8540
-#define ConfigureMenuWidget target_02040a8c
+#define SetUpCase target_02040a8c
 #define SetEntryPointFromTableB target_020423f4
 #define LoadMenuBackgroundResources target_02040bd0
 #define SetTextControl220 target_02042af0
@@ -42,16 +48,17 @@
 #define DispatchByModeType target_02041238
 #define CopyRecordPreviewTiles target_02042790
 #define SetWidgetPositionX target_0200f5e0
-#define InitializeNameKeyboardLayout target_0203ac8c
+#define LoadKeyboard target_0203ac8c
 #define SetSpriteAnimationIndex target_0200aa2c
 #define CheckScriptSceneReady target_02046d6c
 #define InitSceneScriptControls target_02039d9c
-#define InitSceneScriptSpriteControl target_02046ca8
-#define SetScrollRange target_021e3fac
+#define SetUpEventProcSprite target_02046ca8
+#define StartShipZoom target_021e3fac
 #define CheckFileExistsWhenIdle target_0200604c
 #define StartScreenFadeOnce target_02005f30
 #define gScreens target_020c94f4
 #define gEditLock target_021a2c24
+#define gShipShowIntro target_020c0b54
 #define gBgLayers target_021a0ad0
 /* NAMES END */
 typedef unsigned char u8;
@@ -71,11 +78,11 @@ typedef int s32;
 #define ATTACH(dst, field) \
   I32(self, field) = (s32)BASE; \
   SetControlVisibility(P(dst), 0)
-#define G90 (*(s32 *)&target_021a2c90)
+#define G90 (*(s32 *)&gShipKind)
 
 typedef unsigned int u32;
 
-extern "C" void ReleaseSceneResources_ov016(void *);
+extern "C" void ReleaseShipScreenResources(void *);
 extern "C" void InitializeScenePromptControls(void *);
 extern "C" void LoadMessageBank(void *, int);
 extern "C" void ResetScreenSettings(void *);
@@ -96,9 +103,9 @@ extern "C" void LoadCanvasCharFileWithFormat(void *, void *, int, int);
 extern "C" void AttachSpriteWidgetToVector(void *, void *, void *, int, void *, int, int, int);
 extern "C" void SetControlVisibility(void *, int);
 extern "C" void ActivateButtonAndPlaySound(void *, void *, int, int, int);
-extern "C" int GetPaletteWidgetState(void *);
-extern "C" int GetPaletteWidgetState_021e38b8(void *);
-extern "C" void ConfigureMenuWidget(void *, int, int, int);
+extern "C" int GetShipLogoAnimation(void *);
+extern "C" int GetShipLogoPalette(void *);
+extern "C" void SetUpCase(void *, int, int, int);
 extern "C" void SetEntryPointFromTableB(void *);
 extern "C" void LoadMenuBackgroundResources(void *);
 extern "C" void SetTextControl220(void *, void *);
@@ -115,28 +122,28 @@ extern "C" void SetControlOffsetYAndRefresh(void *, int);
 extern "C" void SetWidgetPositionX(void *, int);
 extern "C" void SetEntryAnimation(void *, int, int);
 extern "C" void AttachChildToVector_02010eb0(void *, void *);
-extern "C" void InitializeNameKeyboardLayout(void *, int, int, int, int);
+extern "C" void LoadKeyboard(void *, int, int, int, int);
 extern "C" void SetSpriteAnimationIndex(void *, int);
 extern "C" void SetSpriteAnimParams(void *, int, int, int);
 extern "C" int CheckScriptSceneReady(void *);
 extern "C" void InitSceneScriptControls(void *);
-extern "C" void InitSceneScriptSpriteControl(void *, int, int, int, int);
-extern "C" void SetScrollRange(void *, int, int);
+extern "C" void SetUpEventProcSprite(void *, int, int, int, int);
+extern "C" void StartShipZoom(void *, int, int);
 extern "C" void CheckFileExistsWhenIdle(void *, int);
 extern "C" void StartScreenFadeOnce(void *, int);
 
 extern "C" u8 gMessageBank[];
 extern "C" u8 gScreens[];
-extern "C" s32 target_021a2ca0;
-extern "C" s32 target_021a2c90;
+extern "C" s32 gShipPlaced;
+extern "C" s32 gShipKind;
 extern "C" s32 gEditLock;
-extern "C" s32 target_021cb850;
-extern "C" u8 target_020c0b54[];
+extern "C" s32 gSaveWriteRecord;
+extern "C" u8 gShipShowIntro[];
 extern "C" u8 target_021e6108[];
 extern "C" u8 gPalettes[];
 extern "C" u8 target_021e4224[];
 extern "C" u8 target_021e6114[];
-extern "C" u8 target_021e419c[];
+extern "C" u8 gShipFiles[];
 extern "C" u8 target_021e6120[];
 extern "C" u8 target_021e6130[];
 extern "C" u8 gBgLayers[];
@@ -162,14 +169,14 @@ extern "C" u8 target_021e42b0[];
 extern "C" u8 target_021e4230[];
 extern "C" u8 target_021e42f0[];
 extern "C" u8 target_021e4370[];
-extern "C" u8 target_021e53f0[];
+extern "C" u8 gShipCallbacks[];
 extern "C" u8 target_020ca010[];
 
 typedef void (*VFunc)(void *, void *, void *);
 #define VCALL(obj, arg) ((VFunc)(*(void ***)(obj))[0x38 / 4])(obj, arg, BASE)
 
-extern "C" void ov016_021df020_usa_Function(u8 *self) {
-  ReleaseSceneResources_ov016(self);
+extern "C" void SetUpShipScreen(u8 *self) {
+  ReleaseShipScreenResources(self);
   InitializeScenePromptControls(self);
   LoadMessageBank(gMessageBank, 9);
   LoadMessageBank(gMessageBank, 0x1c);
@@ -181,7 +188,7 @@ extern "C" void ov016_021df020_usa_Function(u8 *self) {
   I32(g, 0x194) = 1;
   I32(g, 0x198) = 2;
   I32(g, 0x18c) = 3;
-  switch (target_021a2ca0) {
+  switch (gShipPlaced) {
   case 0:
     I32(g, 0x13c) = 0;
     I32(g, 0x14c) = 0;
@@ -213,7 +220,7 @@ extern "C" void ov016_021df020_usa_Function(u8 *self) {
   I32(g, 0x6c) = 2;
   I32(g, 0x64) = 3;
   {
-    s32 m = target_021a2ca0;
+    s32 m = gShipPlaced;
     if (m == 0) {
       I32(g, 0x14) = 0;
       I32(g, 0x24) = 0;
@@ -236,7 +243,7 @@ extern "C" void ov016_021df020_usa_Function(u8 *self) {
   LoadBackgroundDefault(gPalettes, 0x34, target_021e4224, 0);
   LoadBackgroundDefault(gPalettes, 0x38, target_021e6114, 0);
   {
-    s32 v = I32(target_021e419c, 0x18);
+    s32 v = I32(gShipFiles, 0x18);
     LoadCharacterGraphicsFile(0x14, v, 0, 1);
     LoadCharacterGraphicsFile(0x16, v, 0, 1);
     LoadCharacterGraphicsFile(0x17, v, 0, 1);
@@ -246,23 +253,23 @@ extern "C" void ov016_021df020_usa_Function(u8 *self) {
   LoadSceneCharResource(0x10, target_021e6120, 0, 1);
   LoadSceneCharResource(0x20, target_021e6130, 0, 1);
   InitCanvasSurface(P(0x2510), 0x18, 3);
-  if (target_021a2ca0 == 0) {
-    s32 v = I32(target_021e419c, 0x1c);
+  if (gShipPlaced == 0) {
+    s32 v = I32(gShipFiles, 0x1c);
     LoadCharacterGraphicsFile(0x24, v, 0, 1);
-    LoadCharacterGraphicsFile(0x27, I32(target_021e419c, 0x20), 0, 1);
-    if (target_020c0b54[0] == 0)
+    LoadCharacterGraphicsFile(0x27, I32(gShipFiles, 0x20), 0, 1);
+    if (gShipShowIntro[0] == 0)
       LoadCharacterGraphicsFile(0x14, v, 0, 1);
   } else {
-    LoadCharacterGraphicsFile(0x17, I32(target_021e419c, 0x1c), 0, 1);
+    LoadCharacterGraphicsFile(0x17, I32(gShipFiles, 0x1c), 0, 1);
   }
   u8 *h = gBgLayers;
   ResetBackgroundLayers(h);
-  if (target_021a2ca0 == 1)
+  if (gShipPlaced == 1)
     AllocateTileBuffer(h + 0x50, 2);
   ReloadBackgroundPalettes(h);
-  LoadScreenTilemap(h + 0x50, I32(target_021e419c, 0x54), 0, 0);
-  LoadScreenTilemap(h + 0x8c, I32(target_021e419c, 0x50), 0, 0);
-  LoadScreenTilemap(h, I32(target_021e419c, 0x58), 0, 0);
+  LoadScreenTilemap(h + 0x50, I32(gShipFiles, 0x54), 0, 0);
+  LoadScreenTilemap(h + 0x8c, I32(gShipFiles, 0x50), 0, 0);
+  LoadScreenTilemap(h, I32(gShipFiles, 0x58), 0, 0);
   h[0x10] = 1;
   h[0x24] = 1;
   h[0x38] = 1;
@@ -270,7 +277,7 @@ extern "C" void ov016_021df020_usa_Function(u8 *self) {
   h[0x60] = 1;
   h[0x88] = 1;
   h[0x9c] = 1;
-  if (target_021a2ca0 == 1) {
+  if (gShipPlaced == 1) {
     for (int i = 0; i < 11; i++)
       LoadScreenTilemap(P(0x2538) + i * 0x14, target_021e41c0[i], 0, 0);
     LoadTileResourceAt(h + 0x3c, 0, P(0x2600));
@@ -283,7 +290,7 @@ extern "C" void ov016_021df020_usa_Function(u8 *self) {
   LoadCanvasCharFileWithFormat(P(0x24e8), target_021e617c, 0, 0);
   LoadScreenTilemap(P(0x2614), (s32)target_021e6190, 0, 0);
 
-  switch (target_021a2ca0) {
+  switch (gShipPlaced) {
   case 0: {
     SETUP(0x5b40, 0x5c18, target_021e43f0, 6, 0x24d0, 0x24d4);
     ATTACH(0x5b40, 0x5b98);
@@ -295,10 +302,10 @@ extern "C" void ov016_021df020_usa_Function(u8 *self) {
     ActivateButtonAndPlaySound(self, P(0x5ef8), G90, 0, 0);
     ActivateButtonAndPlaySound(self, P(0x6068), G90, I32(self, 0xc6cc) % 8, 0);
     {
-      int r = GetPaletteWidgetState(self);
+      int r = GetShipLogoAnimation(self);
       ActivateButtonAndPlaySound(self, P(0x61d8), G90, r, 0);
     }
-    ConfigureMenuWidget(P(0x94d8), 0x26, 1, G90);
+    SetUpCase(P(0x94d8), 0x26, 1, G90);
     SetEntryPointFromTableB(P(0x94d8));
     I32(self, 0x9788) = (s32)BASE;
     LoadMenuBackgroundResources(P(0x94d8));
@@ -314,9 +321,9 @@ extern "C" void ov016_021df020_usa_Function(u8 *self) {
       SetMenuSpriteSlotPointer(P(0x94d8), i - 0x17, P(0x9794) + i * 0x170);
     SetTextControlLayout(P(0x94d8), P(0x9ec4), P(0xa034), P(0xa1a4));
     U16(self, 0x9510) = 0x100;
-    DispatchByModeType(P(0x94d8), G90, target_021cb850, -1, 1);
+    DispatchByModeType(P(0x94d8), G90, gSaveWriteRecord, -1, 1);
     if (G90 == 0)
-      CopyRecordPreviewTiles(P(0x94d8), target_021cb850);
+      CopyRecordPreviewTiles(P(0x94d8), gSaveWriteRecord);
     SETUP(0x5618, 0x56f0, target_021e58d0, 3, 0x24e0, 0x24e4);
     ATTACH(0x5618, 0x5670);
     SetControlVisibility(P(0x56f0), gEditLock != 3);
@@ -353,7 +360,7 @@ extern "C" void ov016_021df020_usa_Function(u8 *self) {
     AttachChildToVector_02010eb0(P(0x38), P(0xc84));
     AttachChildToVector_02010eb0(P(0x38), P(0xc6f4));
     I32(self, 0xc74c) = (s32)BASE;
-    InitializeNameKeyboardLayout(P(0xc6f4), 0x370, 0x24, 0x27, 0x2d);
+    LoadKeyboard(P(0xc6f4), 0x370, 0x24, 0x27, 0x2d);
     U8(self, 0x17d1a) = 1;
     U16(self, 0x17d1e) = 4;
     SetSpriteAnimationIndex(P(0x1755c), 4);
@@ -366,21 +373,21 @@ extern "C" void ov016_021df020_usa_Function(u8 *self) {
     PAL(self, 0x6864, I32(self, 0xc6c8));
     PAL(self, 0x7104, I32(self, 0xc6c8));
     {
-      int r = GetPaletteWidgetState_021e38b8(self);
+      int r = GetShipLogoPalette(self);
       PAL(self, 0x69d4, r);
     }
     {
-      int r = GetPaletteWidgetState_021e38b8(self);
+      int r = GetShipLogoPalette(self);
       PAL(self, 0x7274, r);
     }
     ActivateButtonAndPlaySound(self, P(0x6700), G90, I32(self, 0xc6cc) % 8, 0);
     ActivateButtonAndPlaySound(self, P(0x6fa0), G90, I32(self, 0xc6cc) % 8, 0);
     {
-      int r = GetPaletteWidgetState(self);
+      int r = GetShipLogoAnimation(self);
       ActivateButtonAndPlaySound(self, P(0x6870), G90, r, 0);
     }
     {
-      int r = GetPaletteWidgetState(self);
+      int r = GetShipLogoAnimation(self);
       ActivateButtonAndPlaySound(self, P(0x7110), G90, r, 0);
     }
     ATTACH(0x7280, 0x72d8);
@@ -397,11 +404,11 @@ extern "C" void ov016_021df020_usa_Function(u8 *self) {
       VCALL(q, target_021e42b0);
       S16(q, 0x16) -= 0xc0;
       {
-        int r = GetPaletteWidgetState_021e38b8(self);
+        int r = GetShipLogoPalette(self);
         PAL(q, 0x164, r);
       }
       {
-        int r = GetPaletteWidgetState(self);
+        int r = GetShipLogoAnimation(self);
         ActivateButtonAndPlaySound(self, q, G90, r, 0);
       }
       AttachChildToVector_02010eb0(P(0x7280), q);
@@ -431,20 +438,20 @@ extern "C" void ov016_021df020_usa_Function(u8 *self) {
   U16(self, 0xc158) = 0x80;
   U16(self, 0xc15a) = 0x74;
   I32(self, 0xc19c) = (s32)BASE;
-  I32(self, 0xc1f8) = I32(target_021e53f0, 0x1d8);
-  I32(self, 0xc1fc) = I32(target_021e53f0, 0x1dc) - 0x70;
+  I32(self, 0xc1f8) = I32(gShipCallbacks, 0x1d8);
+  I32(self, 0xc1fc) = I32(gShipCallbacks, 0x1dc) - 0x70;
   SetControlVisibility(P(0xc144), 0);
   I32(self, 0xc32c) = (s32)BASE;
   U8(self, 0xc2f5) |= 1;
   if (CheckScriptSceneReady(P(0xc3b0))) {
     InitSceneScriptControls(self);
-    InitSceneScriptSpriteControl(P(0xc3b0), I32(self, 0x24e0), I32(self, 0x24e4), 0, 0);
+    SetUpEventProcSprite(P(0xc3b0), I32(self, 0x24e0), I32(self, 0x24e4), 0, 0);
     I32(self, 0xc408) = (s32)BASE;
     I32(self, 0xc4c8) = (s32)P(0xc2d4);
     I32(self, 0xc4cc) = (s32)P(0xedc);
     I32(self, 0xc4c4) = (s32)P(0x19c);
   }
-  SetScrollRange(self, 0x1000, 0x1000);
+  StartShipZoom(self, 0x1000, 0x1000);
   CheckFileExistsWhenIdle(target_020ca010, 0x14);
   StartScreenFadeOnce(target_020ca010, 0x170);
 }

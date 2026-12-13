@@ -1,48 +1,47 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define GetRuleFrameSizeCategory ov015_021e19c0_usa_m2c
-#define GetRuleFrameEntry target_021e1a2c
+#define GetJobPartShape ov015_021e19c0_usa_m2c
+#define GetJobPart target_021e1a2c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/job_editor.h"
 
-void * GetRuleFrameEntry();
+/* Declared without parameters: the editor and part arrive in r0 and r1
+ * untouched, so the call passes them on as they are. */
+JobPart *GetJobPart();
 
-u32 GetRuleFrameSizeCategory(void) {
-    s16 temp_r0_2;
-    s16 temp_r1;
-    u32 var_r0;
-    void *temp_r0;
+/* Returns the shape of a part's frame sprite (enum JobPartShape) from its
+ * width and height. */
+unsigned int GetJobPartShape(void) {
+    short height;
+    short width;
+    unsigned int shape;
+    JobPart *part;
 
-    temp_r0 = GetRuleFrameEntry();
-    temp_r1 = M2C_FIELD(temp_r0, s16 *, 0x10);
-    if ((s32) temp_r1 <= 0x20) {
-        if ((s32) M2C_FIELD(temp_r0, s16 *, 0x12) <= 0x20) {
-            var_r0 = 0;
+    part = GetJobPart();
+    width = part->width;
+    if ((int) width <= 32) {
+        if ((int) part->height <= 32) {
+            shape = JOB_SHAPE_32X32;
         } else {
-            var_r0 = 4;
+            shape = JOB_SHAPE_32X64;
         }
-        return var_r0;
+        return shape;
     }
-    if ((s32) temp_r1 <= 0x30) {
-        return 1U;
+    if ((int) width <= 48) {
+        return JOB_SHAPE_48;
     }
-    temp_r0_2 = M2C_FIELD(temp_r0, s16 *, 0x12);
-    if ((s32) temp_r0_2 <= 0x18) {
-        return 7U;
+    height = part->height;
+    if ((int) height <= 24) {
+        return JOB_SHAPE_WIDE_24;
     }
-    if ((s32) temp_r0_2 <= 0x20) {
-        return 5U;
+    if ((int) height <= 32) {
+        return JOB_SHAPE_WIDE_32;
     }
-    if ((s32) temp_r0_2 <= 0x28) {
-        return 6U;
+    if ((int) height <= 40) {
+        return JOB_SHAPE_WIDE_40;
     }
-    if ((s32) temp_r0_2 <= 0x30) {
-        return 8U;
+    if ((int) height <= 48) {
+        return JOB_SHAPE_WIDE_48;
     }
-    return 2U;
+    return JOB_SHAPE_WIDE_TALL;
 }
-

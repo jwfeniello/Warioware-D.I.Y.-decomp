@@ -4,8 +4,8 @@
 #define ConstructStaticArray8x20 main_02009ae8_usa_m2c
 #define FillBackgroundLayerDma target_02008e38
 #define ConstructArrayElements target_020b5f70
-#define DestructImageBufferC target_02008c44
-#define ConstructSceneControlBase target_02008c18
+#define DestructTilemap target_02008c44
+#define ConstructTilemap target_02008c18
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -15,15 +15,15 @@ typedef unsigned char u8;
 
  FillBackgroundLayerDma();
  ConstructArrayElements();
-void * DestructImageBufferC();
-void ConstructSceneControlBase();
+void * DestructTilemap();
+void ConstructTilemap();
 
 void FillTilemapRange(void *arg0, u16 arg1) {
     FillBackgroundLayerDma(arg0, 0, arg1, M2C_FIELD(arg0, u16 *, 8));
 }
 
 s32 ConstructStaticArray8x20(s32 arg0) {
-    ConstructArrayElements(arg0, 8, 0x14, ConstructSceneControlBase, DestructImageBufferC);
+    ConstructArrayElements(arg0, 8, 0x14, ConstructTilemap, DestructTilemap);
     return arg0;
 }
 

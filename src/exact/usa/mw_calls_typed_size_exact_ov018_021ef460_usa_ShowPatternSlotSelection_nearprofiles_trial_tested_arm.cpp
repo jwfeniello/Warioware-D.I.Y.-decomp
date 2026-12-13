@@ -2,7 +2,7 @@
 #define BeginPatternCopySelection ov018_021ef460_usa_ShowPatternSlotSelection_v0
 #define gMusicSong target_021a2c1c
 #define gArrangementSelectedSlot target_021a2bfc
-#define HideEditorPanelWithMotion target_02039864
+#define ReturnMessageBar target_02039864
 #define RestartControlAnimation target_0200f274
 #define DrawEditorPromptBackground target_02038ca0
 #define IsPatternInUse target_021ed3c8
@@ -16,7 +16,7 @@ extern "C" {
 extern MemberCallbackRecord target_0220a244[];
 extern MusicSong *gMusicSong;
 extern int gArrangementSelectedSlot; /* selected slot */
-void HideEditorPanelWithMotion(ArrangementScene *), RestartControlAnimation(void *, int),
+void ReturnMessageBar(ArrangementScene *), RestartControlAnimation(void *, int),
     DrawEditorPromptBackground(ArrangementScene *, u8 *, int);
 int IsPatternInUse(MusicSong *, int);
 }
@@ -40,7 +40,7 @@ int IsPatternInUse(MusicSong *, int);
  * functions take byte pointers (prompt_positions.h), hence the casts. */
 extern "C" void BeginPatternCopySelection(ArrangementScene *scene, MusicWidget *button) {
   ActivateButtonAndPlaySound((u8 *)scene, (u8 *)button, 0, 1, 0);
-  HideEditorPanelWithMotion(scene);
+  ReturnMessageBar(scene);
   scene->selectSlot = gArrangementSelectedSlot;
   RestartControlAnimation(&scene->vtable38, 8);
   MemberCallbackRecord cb = target_0220a244[31];

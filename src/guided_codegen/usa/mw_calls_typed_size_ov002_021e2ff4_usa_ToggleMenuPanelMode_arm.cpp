@@ -1,53 +1,41 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ToggleMenuPanelMode ov002_021e2ff4_usa_ToggleMenuPanelMode
 #define ActivateButtonAndPlaySound target_02037bd4
-#define RefreshMenuStatPanel target_021eae70
+#define ShowStatPanel target_021eae70
 #define RestartControlAnimation target_0200f274
 #define ResetMenuPanelLayout target_0204263c
-#define gSaveManager target_021a2d24
-#define gSaveManagerHigh target_021cad24
-#define IsValidArchiveHeader target_0202da58
-#define GetItemStatus target_0202a48c
-#define CanUseSelectedMenuEntry target_021ec65c
-#define StartCursorTransition target_021e63c8
-#define SetItemStatus target_0202a478
-#define SaveData target_020401b0
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
+#include "wwdiy/shop.h"
 
 extern "C" {
-extern u8 gSaveManager[], gSaveManagerHigh[];
-extern int target_021a2c04, target_021a2be0, target_021a2b94, target_021a2c7c,
-    target_021a2cc4;
-extern MemberCallbackRecord target_021ef7c0[];
-int IsValidArchiveHeader(u8 *), GetItemStatus(u8 *, int, int),
-    CanUseSelectedMenuEntry(u8 *);
-void ActivateButtonAndPlaySound(u8 *, int, int, int, int),
-    StartCursorTransition(u8 *, MemberCallbackRecord, int),
-    SetItemStatus(u8 *, int, int, int), SaveData(u8 *);
-}
-struct Flags {
-  u8 active : 1, flip : 1, other : 6;
-};
-extern "C" {
-void RefreshMenuStatPanel(u8 *, int), RestartControlAnimation(u8 *, int),
-    ResetMenuPanelLayout(u8 *);
+extern int gShopKind;
+extern MemberCallbackRecord gShopSteps[];
+void ActivateButtonAndPlaySound(ShopScene *, int, int, int, int);
+void ShowStatPanel(ShopScene *, int), RestartControlAnimation(SceneList *, int),
+    ResetMenuPanelLayout(ShopCase *);
 }
 
-extern "C" void ToggleMenuPanelMode(u8 *scene, int mode) {
-  ActivateButtonAndPlaySound(scene, mode, 0, ((Flags *)(scene + 0x2dc53))->flip ? 3 : 1,
+/* Press callback of the panel's page button: presses it (animation 3 when
+ * on the second page, else 1) and flips SHOP_FLAG2_PANEL_PAGE; in the game
+ * booth refreshes the stat panel, sets SHOP_FLAG_20 and clears
+ * SHOP_FLAG_BADGE_SHOWN. Marks the panel toggled, restarts the panel list
+ * with RefreshMenuPanelAndSetPos (gShopSteps[SHOP_STEP_PANEL_AND_SET_POS]) as its done callback,
+ * and resets the item panel. */
+extern "C" void ToggleMenuPanelMode(ShopScene *scene, int button) {
+  ActivateButtonAndPlaySound(scene, button, 0, ((ShopFlag2Bits *)&scene->flags2)->panelPage ? 3 : 1,
                   0);
-  ((Flags *)(scene + 0x2dc53))->flip = !((Flags *)(scene + 0x2dc53))->flip;
-  if (target_021a2c04 == 0) {
-    RefreshMenuStatPanel(scene, 0);
-    scene[0x2dc52] |= 32;
-    scene[0x2dc52] &= ~64;
+  ((ShopFlag2Bits *)&scene->flags2)->panelPage = !((ShopFlag2Bits *)&scene->flags2)->panelPage;
+  if (gShopKind == 0) {
+    ShowStatPanel(scene, 0);
+    scene->flags |= SHOP_FLAG_20;
+    scene->flags &= ~SHOP_FLAG_BADGE_SHOWN;
   }
-  ((Flags *)(scene + 0x2dc53))->active = 1;
-  RestartControlAnimation(scene + 0xfebc, 1);
-  MemberCallbackRecord p = target_021ef7c0[103];
-  p.encodedThisAdjustment -= 112;
-  *(MemberCallbackRecord *)(scene + 0xff70) = p;
-  ResetMenuPanelLayout(scene + 0x12854);
+  ((ShopFlag2Bits *)&scene->flags2)->panelToggled = 1;
+  RestartControlAnimation(&scene->panelList, 1);
+  MemberCallbackRecord p = gShopSteps[SHOP_STEP_PANEL_AND_SET_POS];
+  p.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
+  *(MemberCallbackRecord *)&scene->panelList.done = p;
+  ResetMenuPanelLayout(&scene->itemPanel);
 }

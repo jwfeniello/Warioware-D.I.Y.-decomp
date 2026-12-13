@@ -1,25 +1,45 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define FinishProfileMenu ov006_021e0ce4_usa_FinishProfileMenu_v0
+#define LeaveFactoryForMode32 ov006_021e0ce4_usa_FinishProfileMenu_v0
 #define gSaveManagerHigh target_021cad24
 #define gSaveManager target_021a2d24
 #define CommitSaveWithWorkerSync target_0202c25c
 #define RequestSceneMode target_02002298
 #define ResetMenuSoundState target_02005f8c
-#define ShowControlWithParams target_02012198
-#define SetSoundModeBySetting target_020060b8
-#define StopSoundStreamIfActive target_020183dc
-#define CallResetPitchDetector target_02017b9c
-#define OpenSceneActionPrompt_021e0b70 target_021e0b70
-#define SetEntryAnimation target_02011960
-#define SetMenuMessageTextExpanded target_02043ae4
-#define SetControlVisibility target_0200ea20
-#define MoveSpriteToObjectPos target_0200f144
 /* NAMES END */
-#include "src/guided_codegen/usa/prompt_positions.h"
-extern "C"{extern MemberCallbackRecord target_021e17a0[];extern u8 target_020ca010[],target_021a2d5f[],target_021a2d4c[];struct S4{u8 pad[0xb24];u8 state;};extern S4 target_021a4d24;void ShowControlWithParams(u8*,int,int,int,int),SetSoundModeBySetting(u8*,int),StopSoundStreamIfActive(u8*),CallResetPitchDetector(u8*);}
-extern "C"{extern u8 gSaveManager[],gSaveManagerHigh[];extern int target_021a5850;void CommitSaveWithWorkerSync(u8*),OpenSceneActionPrompt_021e0b70(u8*,u8*),SetEntryAnimation(u8*,int,int),SetMenuMessageTextExpanded(u8*,int),SetControlVisibility(u8*,int),MoveSpriteToObjectPos(u8*,u8*,int,int);}
-extern "C"{void RequestSceneMode(u8*,int),ResetMenuSoundState(u8*,int);}
-#pragma always_inline on
-static inline void markChanged(signed char flag){gSaveManagerHigh[0xb08]=flag;if(gSaveManagerHigh[0xb08])CommitSaveWithWorkerSync(gSaveManager);}
+#include "wwdiy/factory_settings.h"
+#include "wwdiy/save.h"
+typedef unsigned char u8;
+extern "C" {
+extern u8 target_020ca010[];   /* the sound manager */
+extern SaveManager gSaveManager;
+extern SaveManagerHigh gSaveManagerHigh;
+/* The record from SAVE_RECORD_2000 on, as this function reaches it. */
+struct SaveRecord2000 {
+  u8 pad[FACTORY_SAVE_PROGRESS_8];
+  u8 progress8;                  /* SaveRecord.progressFlags[8] */
+};
+extern SaveRecord2000 gSaveRecord2000;
+void CommitSaveWithWorkerSync(SaveManager *);
+void RequestSceneMode(void *manager, int mode), ResetMenuSoundState(u8 *, int);
+}
+#define SCENE_MODE_32 32
 
-extern "C" void FinishProfileMenu(u8* s){if(target_021a4d24.state==1){target_021a4d24.state=2;markChanged(1);}RequestSceneMode(*(u8**)(s+16),32);ResetMenuSoundState(target_020ca010,16);}
+/* Marks the save dirty and writes it. Inlined as in the retail code. */
+#pragma always_inline on
+static inline void markChanged(signed char flag) {
+  gSaveManagerHigh.dirty = flag;
+  if (gSaveManagerHigh.dirty)
+    CommitSaveWithWorkerSync(&gSaveManager);
+}
+
+/* FACTORY_STEP_LEAVE_MODE_32, after the fade of menu item 5: moves save
+ * byte progressFlags[8] from 1 to 2 (saving the change) and asks the scene
+ * manager for scene mode 32. Probably the item is new while the byte is 1. */
+extern "C" void LeaveFactoryForMode32(FactoryScene *scene) {
+  if (gSaveRecord2000.progress8 == 1) {
+    gSaveRecord2000.progress8 = 2;
+    markChanged(1);
+  }
+  RequestSceneMode(scene->base.manager, SCENE_MODE_32);
+  ResetMenuSoundState(target_020ca010, 16);
+}

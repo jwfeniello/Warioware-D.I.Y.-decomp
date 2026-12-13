@@ -1,38 +1,38 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define OpenSelectedRecordSlot ov007_021e2be8_usa_OpenSelectedRecordSlot
+#define LoadPlaylistRecord ov007_021e2be8_usa_OpenSelectedRecordSlot
 #define gSaveManager target_021a2d24
+#define gSaveWorkBuffer target_021a5d24
 #define OpenRecordEntry target_0202bff0
 #define CloseSceneFileAndWaitDevice target_0202c1a4
 /* NAMES END */
 typedef unsigned char u8;
-struct Entry {
-  int bank, slot;
-};
-struct Bank {
-  int type, page, extra;
-};
+#include "wwdiy/record_player.h"
 extern "C" {
-extern u8 gSaveManager[], target_021a5d24[];
+/* data_021a5d24 is gSaveManager + 0x3000, SaveManager.workBuffers[0]
+ * (wwdiy/save.h). */
+extern u8 gSaveManager[], gSaveWorkBuffer[];
 int OpenRecordEntry(void *, void *, int, int, int);
 void CloseSceneFileAndWaitDevice(void *, void *);
 }
-struct Scene {
-  u8 pad[0xf360];
-  Bank banks[10];
-  u8 pad2[0x11388 - 0xf360 - 120];
-  Entry entries[180];
-};
-extern "C" int OpenSelectedRecordSlot(u8 *s, int index) {
-  int page = ((Scene *)s)->entries[index].bank;
-  int slot = ((Scene *)s)->entries[index].slot;
-  long off = page * 12;
-  int type = *(int *)(s + off + 0xf360) == 1;
-  u8 *dst = target_021a5d24;
-  s[0x11fb5] = 1;
-  if (!OpenRecordEntry(gSaveManager, dst, 1, type,
-                       *(int *)(s + 0xf364 + off) * 18 + slot))
+
+/* Loads the record of playlist entry `index` into the save manager's first
+ * work buffer and makes it the loaded record: SAVE_KIND_RECORD (1), from
+ * source 1 for a RECORD_SOURCE_BUILTIN bank, number page * 18 + slot.
+ * Returns 0 if it cannot be loaded (the previous record stays).
+ * The bank's fields are read through a byte offset (bank * 12, the size of
+ * RecordBank); player->recordBanks[bank] compiles differently. */
+extern "C" int LoadPlaylistRecord(RecordPlayer *player, int index) {
+  int bank = player->playlist[index].bank;
+  int slot = player->playlist[index].slot;
+  long off = bank * 12;
+  int builtin = *(int *)((u8 *)player + off + RECORD_PLAYER_BANKS_OFFSET) == RECORD_SOURCE_BUILTIN;
+  u8 *dst = gSaveWorkBuffer;
+  player->recordLoaded = 1;
+  if (!OpenRecordEntry(gSaveManager, dst, 1, builtin,
+                       *(int *)((u8 *)player + RECORD_PLAYER_BANKS_OFFSET + 4 + off) *
+                           RECORD_BANK_SLOTS + slot))
     return 0;
-  *(u8 **)(s + 0x11fb0) = dst;
+  player->record = (RecordFile *)dst;
   CloseSceneFileAndWaitDevice(gSaveManager, dst);
   return 1;
 }

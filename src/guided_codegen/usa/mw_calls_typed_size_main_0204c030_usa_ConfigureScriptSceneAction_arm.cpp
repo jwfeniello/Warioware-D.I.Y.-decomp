@@ -12,28 +12,35 @@
 #define gMusicEditSong target_021a2c50
 #define gGraphicsEditAnimation target_021a2c8c
 #define gSaveManager target_021a2d24
+#define gSaveWriteRecord target_021cb850
 #define GetBuiltinGameBPath target_0202d284
 #define CopyObjectFrameTileRegion target_0202cfec
-#define ClearSceneFlagIfAllowed target_0202ed64
+#define MarkGamePartPainted target_0202ed64
 #define LoadSaveRecordToBuffer target_0202be60
 #define gGraphicsPartY target_021a2b8c
+#define gShopEntryBooth target_021a2b94
 #define gGraphicsMenuAnimation target_021a2ba0
 #define gGraphicsPartHeight target_021a2bc0
 #define gGraphicsPartX target_021a2bc4
+#define gShopEntryMode target_021a2c60
 #define gGraphicsMenuObject target_021a2c64
 #define gGraphicsObjectExisted target_021a2c68
 #define gGraphicsPartWidth target_021a2c84
+#define gShipKind target_021a2c90
 #define gGraphicsEditTarget target_021a2c94
+#define gShipPlaced target_021a2ca0
+#define gShipShowIntro target_020c0b54
+#define gShopFreshEntry target_020c0b55
 #define DynamicCast target_020b6384
 /* NAMES END */
 #include "src/guided_codegen/usa/script_command.h"
 extern "C" {
 extern u8 target_020c165c[], target_021b5d24[], target_021b5e24[],
     gSaveManager[];
-extern void *target_021cb850;
+extern void *gSaveWriteRecord;
 int GetBuiltinGameBPath(int, int);
 void CopyObjectFrameTileRegion(void *, int, int, int, int, int, int, int),
-    ClearSceneFlagIfAllowed(void *, int), ResetScriptSceneActionGlobals(),
+    MarkGamePartPainted(void *, int), ResetScriptSceneActionGlobals(),
     LoadSaveRecordToBuffer(u8 *, u8 *, int, int, int);
 extern u8 target_021a2b63;
 extern u8 target_021a2b67;
@@ -41,7 +48,7 @@ extern u8 target_021a2b68;
 extern u8 target_021a2b75;
 extern short gGraphicsEditColor;
 extern int gGraphicsPartY;
-extern int target_021a2b94;
+extern int gShopEntryBooth;
 extern int target_021a2b98;
 extern int gGraphicsMenuAnimation;
 extern int gMusicEditPatternIndex;
@@ -55,17 +62,17 @@ extern int gEditLock;
 extern int gPlayMode;
 extern int target_021a2c40;
 extern u8 *gMusicEditSong;
-extern int target_021a2c60;
+extern int gShopEntryMode;
 extern int gGraphicsMenuObject;
 extern int gGraphicsObjectExisted;
 extern int gGraphicsPartWidth;
 extern int gGraphicsEditFrame;
 extern int gGraphicsEditAnimation;
-extern int target_021a2c90;
+extern int gShipKind;
 extern int gGraphicsEditTarget;
-extern int target_021a2ca0;
-extern u8 target_020c0b54;
-extern u8 target_020c0b55;
+extern int gShipPlaced;
+extern u8 gShipShowIntro;
+extern u8 gShopFreshEntry;
 extern u8 target_020c0b56;
 extern short gGraphicsLastTool;
 extern int target_020c0b60;
@@ -108,9 +115,9 @@ ConfigureScriptSceneAction(u8 *script, int action, int option,
         target_021a2bbc = 0x340006;
         target_020c0b6c = GetBuiltinGameBPath(0, 0);
         {
-          void *volatile *manager = &target_021cb850;
+          void *volatile *manager = &gSaveWriteRecord;
           CopyObjectFrameTileRegion(*manager, 0, 0, 0, 0, 0, 64, 64);
-          ClearSceneFlagIfAllowed(*manager, 0);
+          MarkGamePartPainted(*manager, 0);
         }
         break;
       }
@@ -160,18 +167,18 @@ ConfigureScriptSceneAction(u8 *script, int action, int option,
       gGraphicsColorPage = 0;
       break;
     case 4:
-      target_021a2c60 = 0;
-      target_021a2b94 = 0;
+      gShopEntryMode = 0;
+      gShopEntryBooth = 0;
       target_021a2b98 = 0;
-      target_020c0b55 = 1;
+      gShopFreshEntry = 1;
       target_021a2b67 = 0;
       target_020c0b56 = 1;
       target_021a2b68 = 0;
       break;
     case 28:
-      target_021a2c90 = option;
-      target_021a2ca0 = 0;
-      target_020c0b54 = 1;
+      gShipKind = option;
+      gShipPlaced = 0;
+      gShipShowIntro = 1;
       break;
     case 19:
       switch (option) {

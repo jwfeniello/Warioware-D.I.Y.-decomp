@@ -1,26 +1,24 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SpriteWidgetConstructor ov004_021dec84_usa_m2c
+#define ConstructSwingSprite ov004_021dec84_usa_m2c
 #define ConstructWidgetList_02011718 target_02011718
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/company.h"
 
- ConstructWidgetList_02011718();
-extern M2C_UNK target_021ed1c4;
+/* Declared without parameters: the call below passes nothing, and the
+ * sprite is still in r0 from the caller, as in the retail code. */
+void ConstructWidgetList_02011718();
+extern int target_021ed1c4;        /* the vtable of CompanySwingSprite */
 
-void * SpriteWidgetConstructor(void *arg0) {
+/* Constructs a CompanySwingSprite: the sprite control base, then the swing
+ * stopped, scale 1.0 x 1.0, rotation 0 and bit 0 of byte 0xDF set. */
+void *ConstructSwingSprite(CompanySwingSprite *sprite) {
     ConstructWidgetList_02011718();
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021ed1c4;
-    M2C_FIELD(arg0, s32 *, 0x170) = 0;
-    M2C_FIELD(arg0, s32 *, 0xD4) = 0x1000;
-    M2C_FIELD(arg0, s32 *, 0xD8) = 0x1000;
-    M2C_FIELD(arg0, s16 *, 0xDC) = 0;
-    M2C_FIELD(arg0, u8 *, 0xDF) = (u8) ((M2C_FIELD(arg0, u8 *, 0xDF) & ~1) | 1);
-    return arg0;
+    sprite->sprite.vtable = &target_021ed1c4;
+    sprite->swingTime = 0;
+    *(int *)((unsigned char *)sprite + COMPANY_SWING_SCALE_X) = 0x1000;
+    *(int *)((unsigned char *)sprite + COMPANY_SWING_SCALE_Y) = 0x1000;
+    *(short *)((unsigned char *)sprite + COMPANY_SWING_ROTATION) = 0;
+    ((unsigned char *)sprite)[0xDF] = (unsigned char)((((unsigned char *)sprite)[0xDF] & ~1) | 1);
+    return sprite;
 }
-

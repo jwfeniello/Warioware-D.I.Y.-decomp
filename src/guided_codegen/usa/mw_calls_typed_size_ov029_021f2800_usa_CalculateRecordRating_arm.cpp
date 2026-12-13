@@ -1,66 +1,81 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CalculateRecordRating ov029_021f2800_usa_CalculateRecordRating
+#define RateShippedGame ov029_021f2800_usa_CalculateRecordRating
 #define RandomRangeInclusive_01ff80b4 target_01ff80b4
 #define CountUsedRecordSlots target_02028c68
 #define ClampS8_021f2a70 target_021f2a70
 #define gRandom target_01ffe200
 #define gSaveManager target_021a2d24
-#define ComputeWeightedRecordRating target_021f2ab0
-#define SetRatingMeterProgress target_021f2bf8
-#define ComputeCombinedRecordRating target_021f2b58
-#define IndexOfHighestRating target_021f2a8c
+#define ComputeArtScore target_021f2ab0
+#define ComputeMusicScore target_021f2bf8
+#define ComputeRulesScore target_021f2b58
+#define GetStrongestRatingAspect target_021f2a8c
 /* NAMES END */
 typedef unsigned char u8;
 typedef signed char s8;
+#include "wwdiy/shop.h"
 extern "C" {
 extern u8 gRandom[], gSaveManager[];
-int ComputeWeightedRecordRating(u8 *), SetRatingMeterProgress(u8 *), ComputeCombinedRecordRating(u8 *),
-    IndexOfHighestRating(int, int, int), RandomRangeInclusive_01ff80b4(u8 *, int, int),
-    CountUsedRecordSlots(u8 *);
+int ComputeArtScore(ShopRatedGame *), ComputeMusicScore(ShopRatedGame *),
+    ComputeRulesScore(ShopRatedGame *), GetStrongestRatingAspect(int, int, int),
+    RandomRangeInclusive_01ff80b4(u8 *, int, int), CountUsedRecordSlots(u8 *);
 void ClampS8_021f2a70(s8 *, int, int);
 }
+/* value * weight in 20.12, rounded. */
 static inline int weighted(int value, int weight) {
   return ((long long)value * weight + 2048) >> 12;
 }
 
-extern "C" void CalculateRecordRating(u8 *record) {
+/* The weights of the three scores in the rating: 8, 4 and 9 (20.12). */
+#define ART_WEIGHT 32768
+#define MUSIC_WEIGHT 16384
+#define RULES_WEIGHT 36864
+
+/* Rates `game` when it is shipped: works out the three scores (art, music,
+ * rules, 0-1.0 each), stores the strongest in `aspect`, and the rating
+ * 8 * art + 4 * music + 9 * rules (0-21) clamped to 0-19, then varied at
+ * random: 19 stays 19 only on a 1-in-5 roll when the save has at least 80
+ * used slots (CountUsedRecordSlots) and otherwise becomes 18, 16, 14, 12
+ * or 10; 18 becomes 18, 17 or 16; 11-17 move by +1, 0 or -3; 0-10 by -1
+ * to +1. A rating of 17 or less gains 1 when 60 or more slots are used.
+ * The result, clamped to 0-19, goes to `rating`. */
+extern "C" void RateShippedGame(ShopRatedGame *game) {
   u8 *rng = gRandom;
-  u8 *data = gSaveManager;
-  int first = ComputeWeightedRecordRating(record), second = SetRatingMeterProgress(record),
-      third = ComputeCombinedRecordRating(record);
-  *(unsigned short *)(record + 236) = IndexOfHighestRating(first, second, third);
-  s8 rank = (weighted(second, 16384) +
-             (weighted(first, 32768) + weighted(third, 36864))) >>
-            12;
-  ClampS8_021f2a70(&rank, 0, 19);
-  if (rank == 19) {
+  u8 *save = gSaveManager;
+  int art = ComputeArtScore(game), music = ComputeMusicScore(game),
+      rules = ComputeRulesScore(game);
+  game->aspect = GetStrongestRatingAspect(art, music, rules);
+  s8 rating = (weighted(music, MUSIC_WEIGHT) +
+               (weighted(art, ART_WEIGHT) + weighted(rules, RULES_WEIGHT))) >>
+              12;
+  ClampS8_021f2a70(&rating, 0, SHOP_RATING_TOP);
+  if (rating == 19) {
     s8 roll = RandomRangeInclusive_01ff80b4(rng, 0, 4);
-    if (roll == 0 && CountUsedRecordSlots(data) >= 80)
-      rank = 19;
+    if (roll == 0 && CountUsedRecordSlots(save) >= 80)
+      rating = 19;
     else if (roll == 1)
-      rank = 18;
+      rating = 18;
     else if (roll == 2)
-      rank = 16;
+      rating = 16;
     else if (roll == 3)
-      rank = 14;
+      rating = 14;
     else if (roll == 4)
-      rank = 12;
+      rating = 12;
     else
-      rank = 10;
-  } else if (rank == 18) {
+      rating = 10;
+  } else if (rating == 18) {
     s8 roll = RandomRangeInclusive_01ff80b4(rng, 0, 2);
     switch (roll) {
     case 0:
-      rank = 18;
+      rating = 18;
       break;
     case 1:
-      rank = 17;
+      rating = 17;
       break;
     case 2:
-      rank = 16;
+      rating = 16;
       break;
     }
-  } else if (rank >= 11 && rank <= 17) {
+  } else if (rating >= 11 && rating <= 17) {
     s8 roll = RandomRangeInclusive_01ff80b4(rng, 0, 2);
     switch (roll) {
     case 0:
@@ -73,11 +88,11 @@ extern "C" void CalculateRecordRating(u8 *record) {
       roll = -3;
       break;
     }
-    rank += roll;
-  } else if (rank >= 0 && rank <= 10)
-    rank += (s8)RandomRangeInclusive_01ff80b4(rng, -1, 1);
-  if (rank <= 17 && CountUsedRecordSlots(data) >= 60)
-    rank++;
-  ClampS8_021f2a70(&rank, 0, 19);
-  *(unsigned short *)(record + 234) = rank;
+    rating += roll;
+  } else if (rating >= 0 && rating <= 10)
+    rating += (s8)RandomRangeInclusive_01ff80b4(rng, -1, 1);
+  if (rating <= 17 && CountUsedRecordSlots(save) >= 60)
+    rating++;
+  ClampS8_021f2a70(&rating, 0, SHOP_RATING_TOP);
+  game->rating = rating;
 }

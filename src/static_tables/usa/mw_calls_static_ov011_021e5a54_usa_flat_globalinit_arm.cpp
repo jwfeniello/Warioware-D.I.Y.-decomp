@@ -1,3 +1,21 @@
+/* The staff roll's (ov011) member-function tables, filled at start-up
+ * by __sinit_ov011_021e5a54. Owner stands for StaffRoll
+ * (wwdiy/staff_roll.h) and Base for its control at 0x38; the method
+ * names are the link names of the functions.
+ *
+ * callback_021e5b20..5b60 are gStaffSteps[0..8] (enum StaffStep):
+ * ToggleSceneView, the hanging figure's poke (twice),
+ * ExitSceneAndCommitSave, ResetSceneSelectionState,
+ * ActivateEntryAndResetCursor, StartSceneFadeAndSetCursor,
+ * ExitSceneAndCommitSave, ActivateEntryOnceAndResetPos. Entry 9
+ * (ExitSceneAndCommitSave) is not set here.
+ *
+ * The three tables are sprite layouts (MenuLayout in wwdiy/menu_ui.h,
+ * 0x40 bytes each, the press handler at +0x18):
+ * data_ov011_021e5c84 the pause button (gStaffPauseButtonLayout),
+ * data_ov011_021e6084 the stage sprites (gStaffStageLayout; the hanging
+ * figure's main-screen parts get the poke) and data_ov011_021e5dcc the
+ * pause menu (gStaffPauseLayout: continue and quit). */
 struct FirstBase { char reserved[56]; };
 struct Base { int state;  };
 struct Owner : FirstBase, Base { int state; void method_021e03b4(); void method_021e0464(); void method_021e04c0(); void method_021e0538(); void method_021e0578(); void method_021e05f8(); void method_021e0668(); };

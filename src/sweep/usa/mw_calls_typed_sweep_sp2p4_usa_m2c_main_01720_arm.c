@@ -20,13 +20,13 @@
 #define DestructWidgetList_02011b80 target_02011b80
 #define SwitchSaveCopy target_0202c2e8
 #define FlushAndWriteSaveChecksum target_0202c364
-#define ReleaseWidgetBuffers target_0203b2e8
+#define ReleaseKeyboardSprites target_0203b2e8
 #define AdvanceSequenceCounter target_02001c50
 #define OperatorDelete_02002878 target_02002878
 #define AdvanceComponentTimeIfActive target_0200df2c
 #define ReadSaveBlock target_0202c4e0
-#define FireWidgetCallbackAndPlaySound target_0203a394
-#define InitializeWidgetGroups target_020440cc
+#define FinishPromptSprite target_0203a394
+#define SetUpTutorialBalloon target_020440cc
 #define gBackupDevice target_0219f920
 #define IsLidOrWorkerIdle target_02007558
 #define SetGroupAndFindUnused target_0202c4b0
@@ -54,9 +54,9 @@ typedef s32 M2C_UNK;
  WriteSaveRecord();
  WriteSaveRecordWithChecksum();
  WriteSaveRecordWithGroupSlots();
- FireWidgetCallbackAndPlaySound();
- ReleaseWidgetBuffers();
- InitializeWidgetGroups();
+ FinishPromptSprite();
+ ReleaseKeyboardSprites();
+ SetUpTutorialBalloon();
  DestroyArray();
 extern M2C_UNK target_020c1b7c;
 extern M2C_UNK gBackupDevice;
@@ -66,7 +66,7 @@ s32 IsLidOrWorkerIdle();
 s32 SetGroupAndFindUnused();
 
 void InitSceneScriptControls(void *arg0) {
-    InitializeWidgetGroups(((void *)arg0) + 0xEDC, M2C_FIELD(arg0, s32 *, 0x118), M2C_FIELD(arg0, s32 *, 0x11C), 0);
+    SetUpTutorialBalloon(((void *)arg0) + 0xEDC, M2C_FIELD(arg0, s32 *, 0x118), M2C_FIELD(arg0, s32 *, 0x11C), 0);
 }
 
 void UpdatePreviewPageWidget(void *arg0) {
@@ -83,7 +83,7 @@ void UpdatePreviewPageWidget(void *arg0) {
         if ((s32) M2C_FIELD(arg0, s32 *, 0xC) < 0x3C000) {
             return;
         }
-        FireWidgetCallbackAndPlaySound(arg0);
+        FinishPromptSprite(arg0);
         return;
     }
     if (IsLidOrWorkerIdle(&gBackupDevice) == 0) {
@@ -259,7 +259,7 @@ void UpdatePreviewPageWidget(void *arg0) {
 
 M2C_UNK ** DestructMenuWidget(M2C_UNK **arg0) {
     *arg0 = &target_020c1b7c;
-    ReleaseWidgetBuffers();
+    ReleaseKeyboardSprites();
     DestructWidget_02012898(((void *)arg0) + 0xB360);
     DestructWidget_02012898(((void *)arg0) + 0xB1F0);
     DestructWidget_02012898(((void *)arg0) + 0xB080);
@@ -281,7 +281,7 @@ M2C_UNK ** DestructMenuWidget(M2C_UNK **arg0) {
 
 M2C_UNK ** DestructMenuWidgetDeleting(M2C_UNK **arg0) {
     *arg0 = &target_020c1b7c;
-    ReleaseWidgetBuffers();
+    ReleaseKeyboardSprites();
     DestructWidget_02012898(((void *)arg0) + 0xB360);
     DestructWidget_02012898(((void *)arg0) + 0xB1F0);
     DestructWidget_02012898(((void *)arg0) + 0xB080);

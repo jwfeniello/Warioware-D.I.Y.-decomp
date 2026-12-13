@@ -3,9 +3,10 @@
 #define ResetSceneIfScriptReady main_0204e800_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define ResetAndConfigureSceneEntrySprites main_0204eacc_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define gNoCallback target_020bfc00
+#define gTutorialScript target_021cc990
 #define IsTutorialScriptDone target_02034e88
-#define SetSceneDirtyFlag target_020022b0
-#define ResetScriptSceneState target_02046dc0
+#define ReturnToPreviousScene target_020022b0
+#define EndTutorialScript target_02046dc0
 #define ConfigureSceneEntrySprites target_0204eee8
 /* NAMES END */
 typedef unsigned int u32;
@@ -16,18 +17,18 @@ typedef s32 M2C_UNK;
 
 typedef struct { u32 word[2]; } Copy2;
 extern M2C_UNK gNoCallback;
-extern M2C_UNK target_021cc990;
+extern M2C_UNK gTutorialScript;
 s32 IsTutorialScriptDone(void *);
-void SetSceneDirtyFlag(void *);
-void ResetScriptSceneState(void *);
+void ReturnToPreviousScene(void *);
+void EndTutorialScript(void *);
 void ConfigureSceneEntrySprites(void *, s32, u32, u32);
 
 void ResetSceneIfScriptReady(void *arg0) {
-    if (IsTutorialScriptDone(&target_021cc990) == 0) {
+    if (IsTutorialScriptDone(&gTutorialScript) == 0) {
         return;
     }
-    ResetScriptSceneState(arg0 + 0xBD50);
-    SetSceneDirtyFlag(M2C_FIELD(arg0, void **, 0x10));
+    EndTutorialScript(arg0 + 0xBD50);
+    ReturnToPreviousScene(M2C_FIELD(arg0, void **, 0x10));
     M2C_FIELD(arg0, Copy2 *, 0x94) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
 }
 

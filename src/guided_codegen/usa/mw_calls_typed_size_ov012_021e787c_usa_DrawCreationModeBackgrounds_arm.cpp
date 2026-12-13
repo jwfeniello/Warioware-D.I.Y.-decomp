@@ -6,67 +6,84 @@
 #define gSaveManagerHigh target_021cad24
 #define DrawTileGraphicToLayers target_020169b0
 #define DrawTiledWindow target_0200910c
-#define gMainBg1 target_021a0ae4
 #define HasBackgroundPixels target_02030914
 #define IsGameSongPatternUsed target_020309f4
 #define LoadTileResourceAt target_02008fac
 #define LoadTwoResources target_0200136c
-#define ConstructSceneControlBase target_02008c18
+#define ConstructTilemap target_02008c18
 #define CopyTilemap target_02008fe0
-#define DestructImageBufferC target_02008c44
+#define DestructTilemap target_02008c44
+#define gMainBg1 target_021a0ae4
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/microgame_maker.h"
 extern "C" {
-extern u8 gBgLayers[], gMainBg1[], target_021a0af8[],
-    target_021a0b0c[], target_021a0b20[], target_021a0b48[], target_021a0b5c[],
-    target_021ef1d0[], target_021ef35c[], target_021ef21c[], target_021ef22c[],
-    gSaveManagerHigh[];
-extern int target_021a2ca8, target_021a2ca4, target_021a2bd4;
-int HasBackgroundPixels(u8 *), IsGameSongPatternUsed(u8 *, int);
-void FillTilemapRange(u8 *, int), LoadTileResourceAt(u8 *, int, u8 *),
-    LoadTwoResources(u8 *), DrawTileGraphicToLayers(u8 *, int, int, int, int, int, int),
-    DrawTiledWindow(u8 *, int, int, int, int, u8 *),
-    LoadScreenTilemap(u8 *, u8 *, int, int), ConstructSceneControlBase(u8 *),
-    CopyTilemap(u8 *, int, int, u8 *), DestructImageBufferC(u8 *);
+/* Main BG3 and sub BG3 (gBgLayers[3] and [7]), linked as symbols of
+ * their own. */
+extern BgLayer target_021a0b0c, target_021a0b5c;
+extern u8 target_021ef1d0[];  /* "Menu/GTH", the hub's directory */
+extern u8 target_021ef35c[];  /* "GTHS1.NSCR": the song's frame */
+extern u8 target_021ef21c[];  /* "GTHCanvas1.NSCR": the length's frame */
+extern u8 target_021ef22c[];  /* "GTHBack0.NSCR" */
+extern u8 gSaveManagerHigh[];
+extern int gMakerArtItem, gMakerAssemblyItem, gMakerInfoItem;
+int HasBackgroundPixels(u8 *game), IsGameSongPatternUsed(u8 *game, int pattern);
+void FillTilemapRange(BgLayer *layer, int), LoadTileResourceAt(BgLayer *layer, int, MakerTilemap *tiles),
+    LoadTwoResources(u8 *directory),
+    DrawTileGraphicToLayers(MakerTileLayer *picture, int x, int y, int which, int, int, int),
+    DrawTiledWindow(BgLayer *layer, int x, int y, int width, int height, MakerTilemap *tiles),
+    LoadScreenTilemap(void *tiles, u8 *name, int, int), ConstructTilemap(MakerTilemap *tiles),
+    CopyTilemap(BgLayer *layer, int x, int y, MakerTilemap *tiles), DestructTilemap(MakerTilemap *tiles);
 }
 
-extern "C" void DrawCreationModeBackgrounds(u8 *scene) {
-  FillTilemapRange(target_021a0af8, 0);
-  FillTilemapRange(target_021a0b0c, 0);
-  u8 *layer = gBgLayers + 80;
-  FillTilemapRange(gMainBg1, 0);
-  FillTilemapRange(layer, 0);
-  FillTilemapRange(target_021a0b48, 0);
-  FillTilemapRange(target_021a0b5c, 0);
-  LoadTileResourceAt(gBgLayers, 0,
-                  scene + 0x2780 + *(short *)(scene + 0x296a) * 20);
+/* The picture frame on sub BG0: tiles (3, 3) to (29, 21). */
+#define FRAME_X 3
+#define FRAME_Y 3
+#define FRAME_WIDTH 26
+#define FRAME_HEIGHT 18
+
+/* Redraws the backgrounds of the tab shown: clears main BG1-BG3 and sub
+ * BG0, BG2 and BG3, loads the tab's main BG0 tilemap, then on sub BG0
+ * shows the background picture in its frame (art tab, background chosen
+ * and drawn), the song's frame (music tab, song with notes), the
+ * background or scene picture in its frame (assembly tab, by item) or the
+ * length frames on sub BG0 and BG2 (info tab, length item). */
+extern "C" void DrawCreationModeBackgrounds(MicrogameMaker *scene) {
+  FillTilemapRange(&gMainBg2, 0);
+  FillTilemapRange(&target_021a0b0c, 0);
+  BgLayer *subBg0 = &gBgLayers[4];
+  FillTilemapRange(&gMainBg1, 0);
+  FillTilemapRange(subBg0, 0);
+  FillTilemapRange(&gSubBg2, 0);
+  FillTilemapRange(&target_021a0b5c, 0);
+  LoadTileResourceAt(gBgLayers, 0, &scene->tabTilemaps[scene->tabGroup.selected]);
   LoadTwoResources(target_021ef1d0);
-  switch (*(short *)(scene + 0x296a)) {
-  case 0:
-    if (!target_021a2ca8 &&
-        HasBackgroundPixels(*(u8 **)(gSaveManagerHigh + 0xb2c))) {
-      DrawTileGraphicToLayers(scene + 0x1e82c, 4, 4, 0, 1, 0, 0);
-      DrawTiledWindow(layer, 3, 3, 26, 18, scene + 0x2730);
+  switch (scene->tabGroup.selected) {
+  case MAKER_TAB_ART:
+    if (!gMakerArtItem &&
+        HasBackgroundPixels(*(u8 **)(gSaveManagerHigh + MAKER_GAME_OFFSET))) {
+      DrawTileGraphicToLayers(&scene->previewLayer, 4, 4, 0, 1, 0, 0);
+      DrawTiledWindow(subBg0, FRAME_X, FRAME_Y, FRAME_WIDTH, FRAME_HEIGHT, &scene->frameTiles);
     }
     break;
-  case 1:
-    if (!IsGameSongPatternUsed(*(u8 **)(gSaveManagerHigh + 0xb2c), 0))
-      FillTilemapRange(layer, 0);
+  case MAKER_TAB_MUSIC:
+    if (!IsGameSongPatternUsed(*(u8 **)(gSaveManagerHigh + MAKER_GAME_OFFSET), 0))
+      FillTilemapRange(subBg0, 0);
     else
-      LoadScreenTilemap(layer, target_021ef35c, 0, 0);
+      LoadScreenTilemap(subBg0, target_021ef35c, 0, 0);
     break;
-  case 2:
-    DrawTileGraphicToLayers(scene + 0x1e82c, 4, 4, target_021a2ca4 != 0, 1, 0, 0);
-    DrawTiledWindow(layer, 3, 3, 26, 18, scene + 0x2730);
+  case MAKER_TAB_ASSEMBLY:
+    DrawTileGraphicToLayers(&scene->previewLayer, 4, 4, gMakerAssemblyItem != 0, 1, 0, 0);
+    DrawTiledWindow(subBg0, FRAME_X, FRAME_Y, FRAME_WIDTH, FRAME_HEIGHT, &scene->frameTiles);
     break;
-  case 3:
-    if (target_021a2bd4 == 1) {
-      LoadScreenTilemap(layer, target_021ef21c, 0, 0);
-      u8 map[20];
-      ConstructSceneControlBase(map);
-      LoadScreenTilemap(map, target_021ef22c, 0, 0);
-      CopyTilemap(target_021a0b48, 4, 4, map);
-      DestructImageBufferC(map);
+  case MAKER_TAB_INFO:
+    if (gMakerInfoItem == MAKER_INFO_LENGTH) {
+      LoadScreenTilemap(subBg0, target_021ef21c, 0, 0);
+      MakerTilemap tiles;
+      ConstructTilemap(&tiles);
+      LoadScreenTilemap(&tiles, target_021ef22c, 0, 0);
+      CopyTilemap(&gSubBg2, 4, 4, &tiles);
+      DestructTilemap(&tiles);
     }
     break;
   }

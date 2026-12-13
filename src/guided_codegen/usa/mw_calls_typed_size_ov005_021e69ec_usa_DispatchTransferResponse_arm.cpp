@@ -23,7 +23,7 @@
 #define SetControlVisibility target_0200ea20
 #define ResetTransferChoiceWidgets5To6 target_021e8744
 #define ShowTransferChoiceMessage target_021e8788
-#define ConfigurePromptWindow_02038514 target_02038514
+#define ShowPromptSingleA target_02038514
 #define gNoCallback target_020bfc00
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
@@ -77,7 +77,7 @@ extern "C" void DispatchTransferResponse(u8 *s) {
                       s + 0x28b4c);
     CB cb = target_02204fa0[511];
     cb.encodedThisAdjustment -= 112;
-    ConfigurePromptWindow_02038514(s, cb, gNoCallback);
+    ShowPromptSingleA(s, cb, gNoCallback);
     s[0x264c] |= 128;
     ConfigureTransferPrompt(s, 1, 1, target_02204fa0[510]);
     StartTransferPromptAction(s, target_02205f88);

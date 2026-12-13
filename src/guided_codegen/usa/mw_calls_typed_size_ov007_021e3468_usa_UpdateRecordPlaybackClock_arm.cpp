@@ -4,36 +4,43 @@
 #define SetControlVisibility target_0200ea20
 #define GetSongLengthSeconds target_02031e90
 /* NAMES END */
+#include "wwdiy/record_player.h"
 typedef unsigned char u8;
 extern "C" {
 void SetControlVisibility(void *, int), SetSpriteAnimationIndex(void *, short);
-int GetSongLengthSeconds(u8 *);
+int GetSongLengthSeconds(MusicSong *);
 }
 
-extern "C" void UpdateRecordPlaybackClock(u8 *s) {
-  u8 *record = (*(u8 **)(s + 0x11fb0));
+/* Shows the time played (minutes and seconds, at most the record's length)
+ * and moves the position knob to the place played. During the gap before a
+ * record the clock counts the gap's seconds down instead and the gap sprite
+ * shows. Without a record the clock shows 0:00. */
+extern "C" void UpdateRecordPlaybackClock(RecordPlayer *player) {
+  RecordFile *record = player->record;
   if (!record) {
-    SetControlVisibility(s + 0x3d9c, 0);
-    SetSpriteAnimationIndex(s + 13028, 80);
-    SetSpriteAnimationIndex(s + 13396, 80);
-    SetSpriteAnimationIndex(s + 13764, 80);
+    SetControlVisibility(&player->display[RECORD_DISPLAY_GAP], 0);
+    SetSpriteAnimationIndex(player->display[RECORD_DISPLAY_CLOCK].image, RECORD_DIGIT_ANIMATION);
+    SetSpriteAnimationIndex(player->display[RECORD_DISPLAY_CLOCK + 1].image, RECORD_DIGIT_ANIMATION);
+    SetSpriteAnimationIndex(player->display[RECORD_DISPLAY_CLOCK + 2].image, RECORD_DIGIT_ANIMATION);
     return;
   }
-  int seconds = (*(int *)(s + 0x11f28) / ((record[257] + 6) * 341)) / 60;
-  if (seconds > GetSongLengthSeconds(record + 256))
-    seconds = GetSongLengthSeconds((*(u8 **)(s + 0x11fb0)) + 256);
-  int overrideTime = *(int *)(s + 0x11f30);
-  if (overrideTime) {
-    seconds = (overrideTime / 4096) / 60 + 1;
-    SetControlVisibility(s + 0x3d9c, 1);
+  /* Probably position / ((tempo + 6) * 341) is the frame count. */
+  int seconds = (player->timing.position / (((u8)record->song.tempo + 6) * 341)) / 60;
+  if (seconds > GetSongLengthSeconds(&record->song))
+    seconds = GetSongLengthSeconds(&player->record->song);
+  int gap = player->gapTime;
+  if (gap) {
+    seconds = (gap / 4096) / 60 + 1;
+    SetControlVisibility(&player->display[RECORD_DISPLAY_GAP], 1);
   } else
-    SetControlVisibility(s + 0x3d9c, 0);
-  SetSpriteAnimationIndex(s + 0x32e4, (short)(seconds / 60) + 80);
+    SetControlVisibility(&player->display[RECORD_DISPLAY_GAP], 0);
+  SetSpriteAnimationIndex(player->display[RECORD_DISPLAY_CLOCK].image,
+                          (short)(seconds / 60) + RECORD_DIGIT_ANIMATION);
   short sec = seconds % 60;
-  SetSpriteAnimationIndex(s + 0x3454, sec / 10 + 80);
-  SetSpriteAnimationIndex(s + 0x35c4, sec % 10 + 80);
-  int t = *(int *)(s + 0x11f28);
-  int length = (*(u8 **)(s + 0x11fb0))[258] * 0xf0000;
-  *(short *)(s + 0x3c40) =
-      (((t / 256) * 256 / (length / 256)) * 104) / 256 + 15;
+  SetSpriteAnimationIndex(player->display[RECORD_DISPLAY_CLOCK + 1].image, sec / 10 + RECORD_DIGIT_ANIMATION);
+  SetSpriteAnimationIndex(player->display[RECORD_DISPLAY_CLOCK + 2].image, sec % 10 + RECORD_DIGIT_ANIMATION);
+  int t = player->timing.position;
+  int length = (u8)player->record->song.pattern_count * MUSIC_PATTERN_TIME;
+  player->display[RECORD_DISPLAY_KNOB].x =
+      (((t / 256) * 256 / (length / 256)) * RECORD_POSITION_WIDTH) / 256 + RECORD_POSITION_LEFT;
 }

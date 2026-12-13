@@ -1,70 +1,74 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetScenePanelState main_020456c8_usa_SetScenePanelState
+#define RunBalloonCommand main_020456c8_usa_SetScenePanelState
 #define SetControlVisibility target_0200ea20
 #define UpdateMessageScrollPosition target_02044bfc
 #define ComputeMessageScrollPosition target_02045c58
 #define ResetMessageScrollState target_02045c94
-#define FillScenePanelCanvasRows target_02045a5c
+#define DrawBalloonAtWidth target_02045a5c
 #define PushScenePanelKeyframes target_0200da28
 #define MeasureMessageWidth target_02042fa0
 /* NAMES END */
+#include "wwdiy/menu_ui.h"
 typedef unsigned char u8;
-struct PanelBits {
-  u8 a : 1, visible : 1, pad : 3, pending : 1, high : 2;
-};
 extern "C" {
-void SetControlVisibility(u8 *, int), UpdateMessageScrollPosition(u8 *), ComputeMessageScrollPosition(u8 *),
-    ResetMessageScrollState(u8 *), FillScenePanelCanvasRows(u8 *, int, int),
-    PushScenePanelKeyframes(u8 *, int, int);
-unsigned MeasureMessageWidth(u8 *, int);
+void SetControlVisibility(void *, int), UpdateMessageScrollPosition(TutorialBalloon *),
+    ComputeMessageScrollPosition(TutorialBalloon *), ResetMessageScrollState(TutorialBalloon *),
+    DrawBalloonAtWidth(TutorialBalloon *, int, int), PushScenePanelKeyframes(u8 *, int, int);
+unsigned MeasureMessageWidth(const char *, int);
 }
 
-extern "C" int SetScenePanelState(u8 *panel, int state) {
+/* Runs a BalloonCommand on the tutorial balloon. BALLOON_OPEN sizes the
+ * balloon to the text up to the next tag that changes it (8 pixels of
+ * frame plus the text, rounded up to tiles, at most BALLOON_MAX_WIDTH),
+ * puts nextIcon at its right end (always at x 203 for the right speaker,
+ * whose balloon is mirrored) and starts it growing; BALLOON_CLOSE closes
+ * it. Returns 1 for the commands that finish at once. */
+extern "C" int RunBalloonCommand(TutorialBalloon *balloon, int command) {
   int done = 0;
-  switch (state) {
-  case 0:
-    SetControlVisibility(panel + 0x638, 0);
-    UpdateMessageScrollPosition(panel);
+  switch (command) {
+  case BALLOON_HIDE:
+    SetControlVisibility(&balloon->body, 0);
+    UpdateMessageScrollPosition(balloon);
     done = 1;
     break;
-  case 1:
-    SetControlVisibility(panel + 0x638, 1);
+  case BALLOON_SHOW:
+    SetControlVisibility(&balloon->body, 1);
     done = 1;
-    ComputeMessageScrollPosition(panel);
-    ResetMessageScrollState(panel);
+    ComputeMessageScrollPosition(balloon);
+    ResetMessageScrollState(balloon);
     break;
-  case 2:
-    ((PanelBits *)(panel + 0x1400))->pending = 0;
-    ((PanelBits *)(panel + 0x1400))->visible = 1;
-    SetControlVisibility(panel + 0x638, 1);
-    panel[0x13f2] =
-        (MeasureMessageWidth(*(u8 **)(panel + 0x1394) + *(int *)(panel + 0x13e4),
+  case BALLOON_OPEN:
+    BALLOON_BITS(balloon)->skip = 0;
+    BALLOON_BITS(balloon)->open = 1;
+    SetControlVisibility(&balloon->body, 1);
+    balloon->fullWidth =
+        (MeasureMessageWidth(balloon->text.text + balloon->position,
                          0) +
          51) >>
         3;
-    if (panel[0x13f2] > 24)
-      panel[0x13f2] = 24;
-    if (panel[0x13f5]) {
-      *(short *)(panel + 0x7bc) = 203;
-      *(short *)(panel + 0x7be) = 104;
+    if (balloon->fullWidth > BALLOON_MAX_WIDTH)
+      balloon->fullWidth = BALLOON_MAX_WIDTH;
+    if (balloon->speaker) {
+      balloon->nextIcon.x = 203;
+      balloon->nextIcon.y = 104;
     } else {
-      *(short *)(panel + 0x7bc) = 203 - ((24 - panel[0x13f2]) << 3);
-      *(short *)(panel + 0x7be) = 104;
+      balloon->nextIcon.x = 203 - ((BALLOON_MAX_WIDTH - balloon->fullWidth) << 3);
+      balloon->nextIcon.y = 104;
     }
-    ComputeMessageScrollPosition(panel);
-    ResetMessageScrollState(panel);
-    FillScenePanelCanvasRows(panel, panel[0x13f5], panel[0x13f1]);
+    ComputeMessageScrollPosition(balloon);
+    ResetMessageScrollState(balloon);
+    DrawBalloonAtWidth(balloon, balloon->speaker, (u8)balloon->width);
     break;
-  case 3:
-    ((PanelBits *)(panel + 0x1400))->pending = 0;
-    ((PanelBits *)(panel + 0x1400))->visible = 0;
-    UpdateMessageScrollPosition(panel);
-    panel[0x13f1] = 0;
-    FillScenePanelCanvasRows(panel, panel[0x13f5], panel[0x13f1]);
+  case BALLOON_CLOSE:
+    BALLOON_BITS(balloon)->skip = 0;
+    BALLOON_BITS(balloon)->open = 0;
+    UpdateMessageScrollPosition(balloon);
+    balloon->width = 0;
+    DrawBalloonAtWidth(balloon, balloon->speaker, (u8)balloon->width);
     break;
-  case 4:
+  case BALLOON_KEYFRAMES:
     done = 1;
-    PushScenePanelKeyframes(panel + 0x584, 4, 16);
+    PushScenePanelKeyframes(balloon->balloon.motion, 4, 16);
     break;
   }
   return done;

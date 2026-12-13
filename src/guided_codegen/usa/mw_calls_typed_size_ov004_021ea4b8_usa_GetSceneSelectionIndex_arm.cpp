@@ -1,33 +1,39 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define GetSceneSelectionIndex_021ea4b8 ov004_021ea4b8_usa_GetSceneSelectionIndex
+#define GetCompanyListTop ov004_021ea4b8_usa_GetSceneSelectionIndex
 /* NAMES END */
+#include "wwdiy/company.h"
 extern "C" {
-extern unsigned char target_021a2b71;
-extern short target_021a2b7e, target_021a2b7c;
+extern unsigned char gCompanyLesson;
+extern short gCompanyJobTop, gCompanyStepTop;
 }
 
-extern "C" short GetSceneSelectionIndex_021ea4b8(void *, int mode) {
+/* The top row of the scrolling list in `room`: the job list's
+ * (gCompanyJobTop) or, for the steps, gCompanyStepTop made relative to
+ * lesson gCompanyLesson (top rows of all lessons are numbered together
+ * from COMPANY_TOP_BASE_*; a value outside the lesson's range reads as
+ * its first top row). 0 in other rooms. */
+extern "C" short GetCompanyListTop(CompanyScene *, int room) {
   short value = 0;
-  switch (mode) {
-  case 1:
-    value = target_021a2b7e;
+  switch (room) {
+  case COMPANY_ROOM_JOBS:
+    value = gCompanyJobTop;
     break;
-  case 4:
-    value = target_021a2b7c;
-    switch (target_021a2b71) {
+  case COMPANY_ROOM_STEPS:
+    value = gCompanyStepTop;
+    switch (gCompanyLesson) {
     case 0:
-      if (value >= 3)
+      if (value >= COMPANY_TOP_BASE_1)
         value = 0;
       break;
     case 1:
-      if (value < 3 || value >= 8)
-        value = 3;
-      value -= 3;
+      if (value < COMPANY_TOP_BASE_1 || value >= COMPANY_TOP_BASE_2)
+        value = COMPANY_TOP_BASE_1;
+      value -= COMPANY_TOP_BASE_1;
       break;
     case 2:
-      if (value < 8)
-        value = 8;
-      value -= 8;
+      if (value < COMPANY_TOP_BASE_2)
+        value = COMPANY_TOP_BASE_2;
+      value -= COMPANY_TOP_BASE_2;
       break;
     }
     break;

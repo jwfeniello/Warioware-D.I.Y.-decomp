@@ -2,6 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateTransferSlotAvailability ov005_021fcf48_usa_graphics_state
 #define SetTransferSlotEnabled target_0220185c
+#define gSaveWorkBuffer target_021a5d24
 #define IsValidArchiveHeader target_0202da58
 #define IsCreationFromThisSave target_0202878c
 #define IsEntryFlagSet target_020400d8
@@ -60,7 +61,7 @@ struct Data_func_ov005_021fcf48_arg0 {
     u8 padding_22b88[76];
     u32 field_22bd4;
 };
-extern struct Data_IsValidArchiveHeader_arg0 target_021a5d24;
+extern struct Data_IsValidArchiveHeader_arg0 gSaveWorkBuffer;
 s32 IsCreationFromThisSave(struct Data_ClearSaveRecordIfEnabled_arg0 *, struct Data_ClearSaveRecordIfEnabled_arg1 *, s32);
 s32 IsValidArchiveHeader(struct Data_IsValidArchiveHeader_arg0 *);
 s32 IsEntryFlagSet(s32, s32);
@@ -85,7 +86,7 @@ void UpdateTransferSlotAvailability(struct Data_func_ov005_021fcf48_arg0 *arg0, 
         var_r5 = 1;
     }
     var_r4 = 0;
-    if (((s32) arg0->field_22b84 >= 0) && (IsValidArchiveHeader(&target_021a5d24) == 0)) {
+    if (((s32) arg0->field_22b84 >= 0) && (IsValidArchiveHeader(&gSaveWorkBuffer) == 0)) {
         var_r4 = 1;
     }
     if ((u32) arg0->field_25e4 <= 1U) {
@@ -137,7 +138,7 @@ void UpdateTransferSlotAvailability(struct Data_func_ov005_021fcf48_arg0 *arg0, 
         return;
     }
     var_r4_2 = 0;
-    if ((s32)arg0->field_22b84 >= 0) { data=&target_021a5d24; if (IsValidArchiveHeader(data)!=0) {
+    if ((s32)arg0->field_22b84 >= 0) { data=&gSaveWorkBuffer; if (IsValidArchiveHeader(data)!=0) {
         var_r4_2 = IsCreationFromThisSave((struct Data_ClearSaveRecordIfEnabled_arg0 *) arg0->field_22bd4, (struct Data_ClearSaveRecordIfEnabled_arg1 *) data, 0);
     }
     }

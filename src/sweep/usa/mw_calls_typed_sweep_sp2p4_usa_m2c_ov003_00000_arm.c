@@ -1,8 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ConstructMenuListScene_021de4e0 ov003_021de4e0_usa_m2c_sweep_sp2p4_byte
-#define DrawCalendarMessages ov003_021df3c0_usa_m2c_sweep_sp2p4_byte
-#define SetMenuMessageTextExpanded target_02043ae4
+#define ConstructStudioScene ov003_021de4e0_usa_m2c_sweep_sp2p4_byte
+#define ShowStudioOptionMessage ov003_021df3c0_usa_m2c_sweep_sp2p4_byte
+#define SetMessageWindowText target_02043ae4
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define ConstructMenuControlBaseB target_0200feb4
@@ -12,77 +12,76 @@
 #define ConstructResourceHandle target_0200138c
 #define ConstructListControl target_02011f90
 #define ConstructSceneBase target_02035084
-#define ConstructSceneTextWidget target_02045d24
+#define ConstructMask target_02045d24
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/diy_studio.h"
 
- ConstructResourceHandle();
- ConstructMenuControlBaseB();
- ConstructListControl();
- ConstructSceneBase();
- SetMenuMessageTextExpanded();
- ConstructSceneTextWidget();
- ConstructArrayElements();
-extern M2C_UNK ConstructWidgetList_02011758;
-extern M2C_UNK DestructWidget_02012898;
-extern M2C_UNK gMessageBank;
-extern M2C_UNK target_021dfa6c;
-extern M2C_UNK target_021dfbbc;
-extern M2C_UNK target_021dfc1c;
-extern M2C_UNK target_021dfc8c;
-extern s32 target_021a2cbc;
-s32 GetMessageString();
+void ConstructResourceHandle(void *handle);
+void ConstructMenuControlBaseB(SceneList *list);
+void ConstructListControl(SceneFade *fade);
+void ConstructSceneBase(void *scene, void *vtables);
+void SetMessageWindowText(unsigned char *window, int text);
+void ConstructMask(MenuMask *window);
+void ConstructArrayElements(void *array, int count, int size, void *constructor, void *destructor);
+extern int ConstructWidgetList_02011758;
+extern int DestructWidget_02012898;
+extern int gMessageBank;
+/* The vtables: see DestructCalendarScene. */
+extern int target_021dfa6c;
+extern int target_021dfbbc;
+extern int target_021dfc1c;
+extern int target_021dfc8c;
+extern int gStudioSelection;
+int GetMessageString();
 
-void * ConstructMenuListScene_021de4e0(void *arg0) {
-    ConstructResourceHandle(((void *)arg0) + 0x4C68);
-    ConstructSceneBase(arg0, &target_021dfa6c);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021dfbbc;
-    M2C_FIELD(arg0, M2C_UNK **, 0x4C68) = &target_021dfc8c;
-    M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021dfc1c;
-    ConstructMenuControlBaseB(((void *)arg0) + 0x24D8);
-    ConstructArrayElements(((void *)arg0) + 0x25B0, 9, 0x170, &ConstructWidgetList_02011758, &DestructWidget_02012898);
-    ConstructMenuControlBaseB(((void *)arg0) + 0x32A0);
-    ConstructArrayElements(((void *)arg0) + 0x3378, 0xE, 0x170, &ConstructWidgetList_02011758, &DestructWidget_02012898);
-    ConstructListControl(((void *)arg0) + 0x4798);
-    ConstructSceneTextWidget(((void *)arg0) + 0x4874);
-    M2C_FIELD(arg0, s32 *, 0x24C8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24CC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24D0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24D4) = 0;
-    M2C_FIELD(arg0, s8 *, 0x4C64) = 1;
-    return arg0;
+/* The studio scene's constructor (scene mode 5): builds the scene base and
+ * the members, clears the sprite files and starts with making unlocked. */
+void *ConstructStudioScene(DiyStudio *studio) {
+    ConstructResourceHandle(&studio->virtualBaseVtable);
+    ConstructSceneBase(studio, &target_021dfa6c);
+    *(int **)&studio->base.vtable = &target_021dfbbc;
+    *(int **)&studio->virtualBaseVtable = &target_021dfc8c;
+    *(int **)&studio->base.control.vtable = &target_021dfc1c;
+    ConstructMenuControlBaseB(&studio->buttonList);
+    ConstructArrayElements(studio->buttons, STUDIO_BUTTONS, sizeof(SceneSprite), &ConstructWidgetList_02011758, &DestructWidget_02012898);
+    ConstructMenuControlBaseB(&studio->infoList);
+    ConstructArrayElements(studio->infoSprites, STUDIO_INFO_SPRITES, sizeof(SceneSprite), &ConstructWidgetList_02011758, &DestructWidget_02012898);
+    ConstructListControl(&studio->fade);
+    ConstructMask(&studio->speech);
+    studio->sprites.files[0] = 0;
+    studio->sprites.files[1] = 0;
+    studio->sprites.palette = 0;
+    studio->sprites.characters = 0;
+    studio->makingUnlocked = 1;
+    return studio;
 }
 
-void DrawCalendarMessages(void *arg0) {
-    if (M2C_FIELD(arg0, u8 *, 0x4C64) == 0) {
-        switch (target_021a2cbc) {
-        case 0:
-            SetMenuMessageTextExpanded(((void *)arg0) + 0x23E8, GetMessageString(&gMessageBank, 0x220003));
+/* Shows the selected option's message in the message window; while making
+ * is locked, the texts that explain the options instead. */
+void ShowStudioOptionMessage(DiyStudio *studio) {
+    if (studio->makingUnlocked == 0) {
+        switch (gStudioSelection) {
+        case STUDIO_OPTION_MAKERMATIC:
+            SetMessageWindowText(studio->base.messageWindow, GetMessageString(&gMessageBank, STUDIO_MESSAGE(STUDIO_MESSAGE_LOCKED_MAKERMATIC)));
             return;
-        case 1:
-            SetMenuMessageTextExpanded(((void *)arg0) + 0x23E8, GetMessageString(&gMessageBank, 0x220004));
+        case STUDIO_OPTION_DIY_DATA:
+            SetMessageWindowText(studio->base.messageWindow, GetMessageString(&gMessageBank, STUDIO_MESSAGE(STUDIO_MESSAGE_LOCKED_DIY_DATA)));
             return;
-        case 2:
-            SetMenuMessageTextExpanded(((void *)arg0) + 0x23E8, GetMessageString(&gMessageBank, 0x220005));
+        case STUDIO_OPTION_MESSAGE_BOARD:
+            SetMessageWindowText(studio->base.messageWindow, GetMessageString(&gMessageBank, STUDIO_MESSAGE(STUDIO_MESSAGE_LOCKED_BOARD)));
             return;
         }
     } else {
-        switch (target_021a2cbc) {
-        case 0:
-            SetMenuMessageTextExpanded(((void *)arg0) + 0x23E8, GetMessageString(&gMessageBank, 0x220001));
+        switch (gStudioSelection) {
+        case STUDIO_OPTION_MAKERMATIC:
+            SetMessageWindowText(studio->base.messageWindow, GetMessageString(&gMessageBank, STUDIO_MESSAGE(STUDIO_MESSAGE_MAKERMATIC)));
             return;
-        case 1:
-            SetMenuMessageTextExpanded(((void *)arg0) + 0x23E8, GetMessageString(&gMessageBank, 0x220002));
+        case STUDIO_OPTION_DIY_DATA:
+            SetMessageWindowText(studio->base.messageWindow, GetMessageString(&gMessageBank, STUDIO_MESSAGE(STUDIO_MESSAGE_DIY_DATA)));
             return;
-        case 2:
-            SetMenuMessageTextExpanded(((void *)arg0) + 0x23E8, GetMessageString(&gMessageBank, 0x220006));
+        case STUDIO_OPTION_MESSAGE_BOARD:
+            SetMessageWindowText(studio->base.messageWindow, GetMessageString(&gMessageBank, STUDIO_MESSAGE(STUDIO_MESSAGE_BOARD)));
             return;
         }
     }
 }
-

@@ -1,35 +1,39 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetBgScrollFromControlY ov028_021df478_usa_context
-#define HandleTouchIfEnabled ov028_021df240_usa_context
-#define gScreens target_020c94f4
-#define GetAbsoluteY target_0200eeec
-#define UpdateProfileSceneControls target_021df270
+#define ShowNextComicPageOnA ov028_021df240_usa_context
 #define gKeyInput target_020c975c
+#define GetAbsoluteY target_0200eeec
+#define ShowNextComicPage target_021df270
+#define gScreens target_020c94f4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/comic_player.h"
 
- UpdateProfileSceneControls();
-extern M2C_UNK gScreens;
-extern M2C_UNK gKeyInput;
-extern s32 GetAbsoluteY();
+/* Declared without a prototype, as the generated source had it. */
+ ShowNextComicPage();
+/* gKeyInput (data_020c975c): +4 holds the keys newly pressed this frame,
+ * probably; bit 0 is A. */
+extern unsigned char gKeyInput[];
+#define KEY_INPUT_PRESSED 4
+#define KEY_A 1
+extern int GetAbsoluteY();
 
-void SetBgScrollFromControlY(s32 arg0, s32 arg1) {
-    M2C_FIELD(&gScreens, s32 *, 0x1F0) = (s32) (0 - GetAbsoluteY((void *) arg1));
-    M2C_FIELD(&gScreens, s32 *, 0xC8) = (s32) (0 - (GetAbsoluteY((void *) arg1) - 0xC0));
+/* COMIC_STEP_SCROLL, a control's step: scrolls BG2 of both screens with the
+ * control's y, the sub screen to -y and the main screen 192 lines below
+ * it, so the picture moves across the two screens. */
+void SetBgScrollFromControlY(int scene, int control) {
+    gScreens[SCREEN_SUB].bgScroll[2][1] = (int) (0 - GetAbsoluteY((void *) control));
+    gScreens[SCREEN_MAIN].bgScroll[2][1] = (int) (0 - (GetAbsoluteY((void *) control) - 0xC0));
 }
 
-void HandleTouchIfEnabled(void *arg0, s32 arg1) {
-    if (((u32) (M2C_FIELD(arg1, u8 *, 0x20) << 0x1C) >> 0x1F) == 0) {
+/* COMIC_STEP_KEY_NEXT, a sprite's step: while the sprite is visible, the
+ * A button shows the next page as a touch would. */
+void ShowNextComicPageOnA(ComicPlayer *scene, MenuSprite *sprite) {
+    if (((unsigned) (sprite->flags << 0x1C) >> 0x1F) == 0) {
         return;
     }
-    if (!(M2C_FIELD(&gKeyInput, s32 *, 4) & 1)) {
+    if (!(*(int *)(gKeyInput + KEY_INPUT_PRESSED) & KEY_A)) {
         return;
     }
-    UpdateProfileSceneControls(arg0, (void *) arg1);
+    ShowNextComicPage(scene, (void *) sprite);
 }
-

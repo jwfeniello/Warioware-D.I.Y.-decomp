@@ -2,8 +2,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowSoundSelectionPrompt_021f8ac0 ov018_021f8ac0_usa_m2c_objects_sweep_sp2p4_args_s
 #define SetControlVisibility target_0200ea20
-#define ConfigurePromptWindow_0203812c target_0203812c
-#define SetSelectionPromptLayout target_02038880
+#define ShowPromptPair target_0203812c
+#define SetPromptLayout target_02038880
 #define gNoCallback target_020bfc00
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
@@ -17,8 +17,8 @@ typedef s32 M2C_UNK;
 #define NULL 0
 
 M2C_UNK SetControlVisibility();
-M2C_UNK ConfigurePromptWindow_0203812c();
-M2C_UNK SetSelectionPromptLayout();
+M2C_UNK ShowPromptPair();
+M2C_UNK SetPromptLayout();
 extern MusicCallback gNoCallback; /* empty callback */
 extern M2C_UNK target_020c0544;
 extern M2C_UNK target_020c165c;
@@ -42,8 +42,8 @@ void ShowSoundSelectionPrompt_021f8ac0(SongGeneratorPanel *panel) {
     }
     HideSoundOptionControls(panel);
     if (window != NULL) {
-        SetSelectionPromptLayout(window, 1, 0, 0x1E, 0x15, 4, 2, 0x18, 4, panel->promptE8, GetMessageString(&gMessageBank, panel->messageBase), (s32) panel->promptE2, 6, 1, 6, 0xB, 0xC);
-        ConfigurePromptWindow_0203812c(window, panel->prompt, target_0220c4b4, target_0220c3dc[0xB8 / 8], target_0220c3dc[0xE8 / 8], gNoCallback);
+        SetPromptLayout(window, 1, 0, 0x1E, 0x15, 4, 2, 0x18, 4, panel->promptE8, GetMessageString(&gMessageBank, panel->messageBase), (s32) panel->promptE2, 6, 1, 6, 0xB, 0xC);
+        ShowPromptPair(window, panel->prompt, target_0220c4b4, target_0220c3dc[0xB8 / 8], target_0220c3dc[0xE8 / 8], gNoCallback);
         SetControlVisibility(&panel->randomPrompt, 1);
     }
 }

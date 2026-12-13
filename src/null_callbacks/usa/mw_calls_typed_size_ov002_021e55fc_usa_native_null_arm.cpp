@@ -3,21 +3,22 @@
 #define SetBgScrollOffsetAndClearCallbacks ov002_021e55fc_usa_native_null
 #define gScreens target_020c94f4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/shop.h"
 
+/* A callback of the scene's control, as a C++ pointer to member; storing
+ * the null pointer clears both words. */
 class CallbackOwner;
 typedef void (CallbackOwner::*Callback)();
-extern "C" M2C_UNK gScreens;
 
-extern "C" void SetBgScrollOffsetAndClearCallbacks(void *arg0, s32 arg1) {
-    M2C_FIELD(&gScreens, s32 *, 0x1E4) = -0x44;
-    M2C_FIELD(&gScreens, s32 *, 0x23C) = 0;
-    M2C_FIELD(arg1, Callback *, 0x5C) = 0;
-    M2C_FIELD(arg1, Callback *, 0xAC) = 0;
-    M2C_FIELD(arg1, Callback *, 0xB4) = 0;
+/* Done callback of the stage plate's animation (step 62, set by
+ * SetUpMenuEntryBadge): scrolls sub BG1 to x -68, clears the sub screen's
+ * word 0x114 (gScreens + 0x23C) and the control's step, callbackAC and
+ * done callbacks. */
+extern "C" void SetBgScrollOffsetAndClearCallbacks(ShopScene *, ShopControl *control) {
+    gScreens[SCREEN_SUB].bgScroll[1][0] = -0x44;
+    SHOP_SCREEN_WORD(0x23C) = 0;
+    *(Callback *)&control->step = 0;
+    *(Callback *)&control->callbackAC = 0;
+    *(Callback *)&control->done = 0;
 }
-

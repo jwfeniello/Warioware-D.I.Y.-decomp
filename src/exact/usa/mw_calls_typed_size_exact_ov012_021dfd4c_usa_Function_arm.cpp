@@ -1,23 +1,27 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShowCreationModePrompt ov012_021dfd4c_usa_Function
-#define MemCopyAsm target_020956d8
+#define ResumeMicrogameMaker ov012_021dfd4c_usa_Function
 #define gSaveManagerHigh target_021cad24
+#define StartMakerObjectImport target_021e4774
+#define MemCopyAsm target_020956d8
 #define gNoCallback target_020bfc00
 #define IsValidArchiveHeader target_0202da58
-#define SelectFirstAvailableCreationSlot_021e4774 target_021e4774
+#define AskImportMakerBackground target_021e5844
 #define DrawSongOverviewNotes target_021e8c5c
 #define DrawCreationModeBackgrounds target_021e787c
-#define RefreshCreationModeStatusDisplay target_021e7c8c
+#define RefreshMakerPartButtons target_021e7c8c
 #define GetMessageString target_0200c3cc
 #define SizePromptToText target_020388fc
-#define ConfigurePromptWindow_02038514 target_02038514
+#define ShowPromptSingleA target_02038514
 #define PlaySoundEffect target_02005ba4
 #define ShowControlWithParams target_02012198
+#define gSaveWorkBuffer target_021a5d24
 #define gMessageBank target_021a2760
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef signed int s32;
+#include "wwdiy/microgame_maker.h"
+#include "wwdiy/music.h"
 
 union Pair {
   struct {
@@ -30,98 +34,114 @@ union Pair {
 extern "C" {
 int IsValidArchiveHeader(void *);
 void target_021e00d8(void *);
-void target_021e5844(void *);
-void SelectFirstAvailableCreationSlot_021e4774(void *);
+void AskImportMakerBackground(void *);
+void StartMakerObjectImport(void *);
 void MemCopyAsm(void *, void *, int);
 void DrawSongOverviewNotes(void *);
 void target_021e914c(void *);
 void DrawCreationModeBackgrounds(void *);
-void RefreshCreationModeStatusDisplay(void *);
+void RefreshMakerPartButtons(void *);
 int GetMessageString(void *, int);
 void SizePromptToText(void *, void *, int, int, int, int, int, int);
-void ConfigurePromptWindow_02038514(void *, Pair, Pair);
+void ShowPromptSingleA(void *, Pair, Pair);
 void PlaySoundEffect(void *, int);
 void ShowControlWithParams(void *, int, int, int, int);
 
-extern u8 target_021a2b66[];
-extern u8 target_021a5d24[];
-extern s32 target_021a2cb0;
-extern s32 target_021a2ca8;
-extern s32 target_021a2c98;
-extern s32 target_021a2c9c;
-struct Cad {
-  u8 pad[0xb0c];
-  s32 mode;
-  u8 pad2[0x1c];
-  u8 *cur;
-};
-extern Cad gSaveManagerHigh;
-extern u8 target_021a8d24[];
-extern u8 *target_021cb850;
-extern u8 target_021b5d24[];
-extern u8 target_021b1685[];
+extern u8 gMakerImporting[];
+/* gSaveManager.workBuffers[0] (wwdiy/save.h): the copy an editor hands
+ * back. Its byte 0x3101 (GAME_BYTE_3101) and the pattern of its song are
+ * also addressed directly. */
+extern u8 gSaveWorkBuffer[];
+extern u8 target_021a8d24[];   /* workBuffers[0] + 0x3000 */
+extern u8 target_021b1685[];   /* workBuffers[0] + MAKER_GAME_PATTERN */
+/* workBuffers[0] + 0x107: the patterns of a record's song (after its
+ * 0x100-byte header), indexed by data_021a2c9c. */
 extern u8 target_021a5e2b[];
+extern s32 gMakerTab;
+extern s32 gMakerArtItem;
+extern s32 gMakerObject;
+extern s32 target_021a2c9c;
+/* gSaveManagerHigh (wwdiy/save.h). */
+struct SaveHigh {
+  u8 pad[0xb0c];
+  s32 loadKind;   /* 0xB0C SaveManager.loadKind */
+  u8 pad2[0x1c];
+  u8 *game;       /* 0xB2C SaveManager.writeRecord */
+};
+extern SaveHigh gSaveManagerHigh;
+extern u8 *MAKER_GAME_SYMBOL;
+extern u8 target_021b5d24[];   /* gSaveManager.workBuffers[1] */
 extern u8 gMessageBank[];
 extern Pair gNoCallback;
 }
 
-#define CUR (gSaveManagerHigh.cur)
+#define GAME (gSaveManagerHigh.game)
 
-extern "C" void ShowCreationModePrompt(u8 *self) {
-  if (target_021a2b66[0] != 0) {
-    u8 *f = target_021a5d24;
+/* Starts the hub (the setup 021e00d8, then the fade in). Back from scene
+ * 4 during an import (gMakerImporting) with a game chosen in
+ * workBuffers[0]: on the art tab that game is shown (for the background
+ * with byte 0x3101 cleared) and "Import the background from <game>?"
+ * (021e5844) or the object picker (StartMakerObjectImport)
+ * comes next; on the music tab the game in workBuffers[1] stays and gets
+ * the chosen phrase (the game's pattern, or pattern data_021a2c9c of a
+ * record's song when loadKind is not 0), its notes are redrawn and "You
+ * imported a phrase!" opens. Without a valid game the game in
+ * workBuffers[1] is kept. */
+extern "C" void ResumeMicrogameMaker(MicrogameMaker *scene) {
+  if (gMakerImporting[0] != 0) {
+    u8 *f = gSaveWorkBuffer;
     if (IsValidArchiveHeader(f) != 0) {
-      switch (target_021a2cb0) {
-      case 0:
-        if (target_021a2ca8 == 0) {
-          CUR = f;
+      switch (gMakerTab) {
+      case MAKER_TAB_ART:
+        if (gMakerArtItem == MAKER_ART_BACKGROUND) {
+          GAME = f;
           target_021a8d24[0x101] = 0;
-          target_021e00d8(self);
-          target_021e5844(self);
+          target_021e00d8(scene);
+          AskImportMakerBackground(scene);
         } else {
-          CUR = f;
-          target_021e00d8(self);
-          SelectFirstAvailableCreationSlot_021e4774(self);
+          GAME = f;
+          target_021e00d8(scene);
+          StartMakerObjectImport(scene);
         }
         break;
-      case 1: {
-        if (gSaveManagerHigh.mode == 0) {
-          u8 **cb = &CUR;
+      case MAKER_TAB_MUSIC: {
+        if (gSaveManagerHigh.loadKind == 0) {
+          u8 **cb = &GAME;
           *cb = target_021b5d24;
-          target_021a2b66[0] = 0;
-          target_021a2c98 = target_021a2ca8 - 1;
-          target_021e00d8(self);
-          MemCopyAsm(target_021b1685, *cb + 0xb961, 0x114);
+          gMakerImporting[0] = 0;
+          gMakerObject = gMakerArtItem - 1;
+          target_021e00d8(scene);
+          MemCopyAsm(target_021b1685, *cb + MAKER_GAME_PATTERN, MUSIC_PATTERN_SIZE);
         } else {
-          u8 **cb = &CUR;
+          u8 **cb = &GAME;
           *cb = target_021b5d24;
 
-          target_021a2b66[0] = 0;
-          target_021a2c98 = target_021a2ca8 - 1;
-          target_021e00d8(self);
-          MemCopyAsm(target_021a5e2b + target_021a2c9c * 0x114, *cb + 0xb961, 0x114);
+          gMakerImporting[0] = 0;
+          gMakerObject = gMakerArtItem - 1;
+          target_021e00d8(scene);
+          MemCopyAsm(target_021a5e2b + target_021a2c9c * MUSIC_PATTERN_SIZE, *cb + MAKER_GAME_PATTERN, MUSIC_PATTERN_SIZE);
         }
-        DrawSongOverviewNotes(self);
-        target_021e914c(self);
-        DrawCreationModeBackgrounds(self);
-        RefreshCreationModeStatusDisplay(self);
-        int str = GetMessageString(gMessageBank, 0xa0005);
-        SizePromptToText(self, self + 0x27e4, str, 0x260, 1, 0xb, 0xc, 0x14);
+        DrawSongOverviewNotes(scene);
+        target_021e914c(scene);
+        DrawCreationModeBackgrounds(scene);
+        RefreshMakerPartButtons(scene);
+        int str = GetMessageString(gMessageBank, MAKER_MSG_IMPORTED_PHRASE);
+        SizePromptToText(scene, &scene->promptTiles, str, 0x260, 1, 0xb, 0xc, 0x14);
         Pair t = gNoCallback;
-        ConfigurePromptWindow_02038514(self, t, t);
-        PlaySoundEffect(self + 0x285c, 0x23);
+        ShowPromptSingleA(scene, t, t);
+        PlaySoundEffect(scene->sound, MAKER_SOUND_IMPORTED);
         break;
       }
       }
     } else {
-      CUR = target_021b5d24;
-      target_021a2b66[0] = 0;
-      target_021a2c98 = target_021a2ca8 - 1;
-      target_021e00d8(self);
+      GAME = target_021b5d24;
+      gMakerImporting[0] = 0;
+      gMakerObject = gMakerArtItem - 1;
+      target_021e00d8(scene);
     }
   } else {
-    target_021e00d8(self);
+    target_021e00d8(scene);
   }
-  ShowControlWithParams(self + 0x1e414, 1, 0x10, 1, 1);
-  *(Pair *)(self + 0x1e4c8) = gNoCallback;
+  ShowControlWithParams(&scene->fade, 1, 0x10, 1, 1);
+  *(Pair *)&scene->fade.done = gNoCallback;
 }

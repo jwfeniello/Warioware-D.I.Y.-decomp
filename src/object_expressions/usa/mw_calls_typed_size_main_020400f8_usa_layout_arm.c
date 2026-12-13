@@ -1,65 +1,59 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SaveRecordAndUpdateControls main_020400f8_usa_layout
+#define SaveShelf main_020400f8_usa_layout
+#define gSaveWorkBuffer target_021a5d24
+#define WriteShelfRecord target_020401b0
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
 #define ClearAndInitRecord_0203029c target_0203029c
 #define CallClearAndInitTrackData target_02031fa4
 #define ClearBuffer3800_02032160 target_02032160
-#define SaveData target_020401b0
 /* NAMES END */
+#include "wwdiy/menu_ui.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-extern s32 target_021a5d24;
-void SetSpriteAnimationIndex(void *, s16);
-void SetControlVisibility(void *, s32);
+/* gSaveManager + 0x3000: SaveManager.workBuffers[0], where the shelf loads
+ * creations. */
+extern s32 gSaveWorkBuffer;
+void SetSpriteAnimationIndex(void *image, s16 animation);
+void SetControlVisibility(void *control, s32 visible);
+/* Reset the work buffer for a game, a record and a comic. */
 void ClearAndInitRecord_0203029c(s32);
 void CallClearAndInitTrackData(M2C_UNK *);
 void ClearBuffer3800_02032160(void *);
-void SaveData(void *);
+void WriteShelfRecord(Shelf *shelf);
 
-void SaveRecordAndUpdateControls(void *arg0) {
-    struct ObjectFields {
-        u8 reserved_0[232];
-        u8 field_e8;
-        u8 reserved_e9[38331];
-        u8 field_96a4;
-        u8 reserved_96a5[735];
-        s32 field_9984;
-        u8 reserved_9988[16];
-        s32 field_9998;
-    };
+/* Writes the shelf's record copy to the save (WriteShelfRecord), hides the item in
+ * the extra slot and the extra slot's button, and resets the work buffer
+ * for the shelf's kind. The items are addressed as the shelf plus i * 0x174
+ * as in the retail code; media[i] compiles differently. */
+void SaveShelf(Shelf *shelf) {
+    s32 offset;
+    s32 i;
 
-    s32 temp_r0;
-    s32 temp_r3;
-    s32 var_r4;
-
-    SaveData(arg0);
-    var_r4 = 0;
+    WriteShelfRecord(shelf);
+    i = 0;
     do {
-        temp_r3 = var_r4 * 0x174;
-        if ((((struct ObjectFields *)arg0)->field_9998 * 0x12) == M2C_FIELD((arg0 + temp_r3), u8 *, 0x1A4)) {
-            SetSpriteAnimationIndex(((u8 *)&((struct ObjectFields *)arg0)->field_e8) + temp_r3 + 0xC8, -1);
+        offset = i * sizeof(ShelfMedia);
+        if ((shelf->pageCount * SHELF_PAGE_SLOTS) == ((ShelfMedia *)((u8 *)shelf + offset + 0xE8))->sprite.id) {
+            SetSpriteAnimationIndex(((u8 *)shelf->media) + offset + 0xC8, -1);
         }
-        var_r4 += 1;
-    } while (var_r4 < 0x5B);
-    SetControlVisibility(((u8 *)&((struct ObjectFields *)arg0)->field_96a4), 0);
-    temp_r0 = ((struct ObjectFields *)arg0)->field_9984;
-    switch (temp_r0) {
-    case 0:
-        ClearAndInitRecord_0203029c((s32) &target_021a5d24);
+        i += 1;
+    } while (i < SHELF_ITEMS);
+    SetControlVisibility(&shelf->extraSlotButton, 0);
+    switch (shelf->kind) {
+    case 0: /* SAVE_KIND_GAME */
+        ClearAndInitRecord_0203029c((s32) &gSaveWorkBuffer);
         return;
-    case 1:
-        CallClearAndInitTrackData(&target_021a5d24);
+    case 1: /* SAVE_KIND_RECORD */
+        CallClearAndInitTrackData(&gSaveWorkBuffer);
         return;
-    case 2:
-        ClearBuffer3800_02032160(&target_021a5d24);
+    case 2: /* SAVE_KIND_COMIC */
+        ClearBuffer3800_02032160(&gSaveWorkBuffer);
         return;
     }
 }
-

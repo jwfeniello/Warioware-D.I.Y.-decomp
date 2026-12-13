@@ -10,7 +10,7 @@
 #define GetTransferChannelStatus target_021ff998
 #define DrainChannelAndReset target_0201db08
 #define SetTransferPromptCallback target_021fc004
-#define HideTransferPromptControls target_020387d4
+#define CancelPromptWindow target_020387d4
 #define ShowTransferErrorDialog target_021ffddc
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
@@ -25,7 +25,7 @@ int IsChannelIdle(u8 *), HasTransferField0C(u8 *), IsTransferIdleFlagClear(u8 *)
     IsTransferWidgetActive(u8 *), IsTransferWidgetInactive(u8 *), GetTransferStateByte(u8 *),
     GetTransferChannelStatus(u8 *);
 void DrainChannelAndReset(u8 *), SetTransferPromptCallback(u8 *, int, Action),
-    HideTransferPromptControls(u8 *), ShowTransferErrorDialog(u8 *);
+    CancelPromptWindow(u8 *), ShowTransferErrorDialog(u8 *);
 }
 
 extern "C" void UpdateTransferConnectionActions(u8 *s) {
@@ -51,7 +51,7 @@ extern "C" void UpdateTransferConnectionActions(u8 *s) {
           MemberCallbackRecord cb = target_02204fa0[34];
           cb.encodedThisAdjustment -= 112;
           *(MemberCallbackRecord *)(s + 0x158) = cb;
-          HideTransferPromptControls(s);
+          CancelPromptWindow(s);
           s[0x28e8d] = 1;
         } else if (second)
           ShowTransferErrorDialog(s);

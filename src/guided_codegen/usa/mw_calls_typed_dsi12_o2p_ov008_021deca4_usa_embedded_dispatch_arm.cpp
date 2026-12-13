@@ -1,36 +1,44 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateTextEditorSceneFrame ov008_021deca4_usa_embedded_dispatch
+#define UpdateMakerMaticFrame ov008_021deca4_usa_embedded_dispatch
+#define IncrementCounter target_02039d4c
 #define UpdatePromptPaletteCycle target_020378f8
 #define UpdateSceneLayerScroll target_02038cf0
 #define UpdateScrollWithSpeedButton target_02038d04
-#define IncrementCounter target_02039d4c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/makermatic.h"
 
-extern s32 target_021a2c34;
-extern "C" void UpdatePromptPaletteCycle(void *, s32, s32);
+extern "C" void UpdatePromptPaletteCycle(MakerMatic *scene, int a, int frameTime);
 extern "C" void UpdateSceneLayerScroll(void);
-extern "C" void UpdateScrollWithSpeedButton(void *);
-extern "C" void IncrementCounter(void *, s32);
+extern "C" void UpdateScrollWithSpeedButton(MakerMatic *scene);
+extern "C" void IncrementCounter(MakerMatic *scene, int kind);
 
-struct MethodTable3 {
+/* The scene's control (SceneBase.control); slot 3 of its vtable is its
+ * update, called with the frame time. */
+struct MakerMaticControl {
     virtual void reserved_0();
     virtual void reserved_1();
     virtual void reserved_2();
-    virtual M2C_UNK invoke(...);
+    virtual int update(...);
 };
-extern "C" void UpdateTextEditorSceneFrame(void *arg0) {
+
+/* The frame time: the int at MAKERMATIC_FRAME_TIME_OFFSET in the virtual
+ * base, found through the offset at vtable[-3]. */
+#define FRAME_TIME(scene) \
+    (*(int *)((((unsigned char *)scene) + ((int *)*(void **)scene)[-3]) + MAKERMATIC_FRAME_TIME_OFFSET))
+
+/* The scene's per-frame update: scrolls the layers, updates the controls
+ * with the frame time, the message window and the prompt's palette cycle,
+ * and while the slot screen shows adds to the kind's editing time
+ * (IncrementCounter; probably SaveRecord.editTime). The visible bit is
+ * read with shifts as the retail code does. */
+extern "C" void UpdateMakerMaticFrame(MakerMatic *scene) {
     UpdateSceneLayerScroll();
-    ((MethodTable3 *)(((u8 *)(arg0) + 0x38)))->invoke(M2C_FIELD((((u8 *)arg0) + M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 *, -0xC)), s32 *, 0x1C));
-    UpdateScrollWithSpeedButton(arg0);
-    UpdatePromptPaletteCycle(arg0, 0x20, M2C_FIELD((((u8 *)arg0) + M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 *, -0xC)), s32 *, 0x1C));
-    if (((u32) (M2C_FIELD(arg0, u8 *, 0x24ABC) << 0x1C) >> 0x1F) == 0) {
+    ((MakerMaticControl *)&scene->base.control)->update(FRAME_TIME(scene));
+    UpdateScrollWithSpeedButton(scene);
+    UpdatePromptPaletteCycle(scene, 0x20, FRAME_TIME(scene));
+    if (((unsigned int)(scene->slotButtonList.flags << 0x1C) >> 0x1F) == 0) {
         return;
     }
-    IncrementCounter(arg0, target_021a2c34);
+    IncrementCounter(scene, gMakerMaticKind);
 }

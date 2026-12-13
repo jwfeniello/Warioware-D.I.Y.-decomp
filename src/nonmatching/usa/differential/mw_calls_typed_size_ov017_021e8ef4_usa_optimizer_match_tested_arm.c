@@ -21,7 +21,7 @@
 #define ActivateButtonAndPlaySound target_02037bd4
 #define AnimatePromptTextFromTable target_02037cf8
 #define StartWidgetMotionPath target_02037d88
-#define SetWidgetValueAndAnimate target_02039324
+#define ShowMessageBarText target_02039324
 #define ResetGraphicsCanvasForAssetType target_021e4ff0
 #define ApplyGraphicsEditorToolMode target_021e6d18
 #define ApplyGraphicsSelection target_021f1dd4
@@ -311,7 +311,7 @@ void SelectNodeEntry(struct Data_SelectNodeEntry_arg0 *, s16);
 void ActivateButtonAndPlaySound(void *, void *, u8, s32, s32);
 void AnimatePromptTextFromTable(void *, struct Data_AnimatePromptTextFromTable_arg1 *, s32, s32);
 void StartWidgetMotionPath(struct Data_UpdateWidgetMotionAnimation_arg0 *, s16, s16, s16, s16, s16);
-void SetWidgetValueAndAnimate(struct Data_SetWidgetValueAndAnimate_arg0 *, s32);
+void ShowMessageBarText(struct Data_SetWidgetValueAndAnimate_arg0 *, s32);
 void ResetGraphicsCanvasForAssetType(struct Data_func_ov017_021e4ff0_arg0 *, s32, s32);
 void ApplyGraphicsEditorToolMode(struct Data_func_ov017_021e6d18_arg0 *);
 void target_021efc38(struct Data_func_ov017_021efc38_arg0 *, s32);
@@ -418,7 +418,7 @@ void ov017_021e8ef4_usa_optimizer_match(struct Data_func_ov017_021e8ef4_arg0 *ar
     }
     outgoing_0 = 0;
     ActivateButtonAndPlaySound(arg0, arg1, 0U, var_r3_3, (s32) outgoing_0);
-    SetWidgetValueAndAnimate((struct Data_SetWidgetValueAndAnimate_arg0 *) arg0, 0);
+    ShowMessageBarText((struct Data_SetWidgetValueAndAnimate_arg0 *) arg0, 0);
     AnimatePromptTextFromTable(arg0, (struct Data_AnimatePromptTextFromTable_arg1 *) arg1, (s32) arg0->field_1cd9d, 0);
     ResetGraphicsFrameAnim((struct Data_func_ov017_021f34a4_arg0 *) arg0);
     arg0->field_b344 = (arg0->field_b344 & ~1) | 1;

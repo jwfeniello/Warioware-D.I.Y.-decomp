@@ -6,10 +6,14 @@
 #define FreeResourceSlot target_0200c390
 #define DestroySceneWidgetResources target_02035ad4
 #define ReleaseImageBuffer target_01ff8364
-#define ReleaseWidgetBuffers target_0203b2e8
+#define ReleaseKeyboardSprites target_0203b2e8
 /* NAMES END */
+#include "wwdiy/record_home.h"
 typedef unsigned char u8;
-struct SceneWidget {
+
+/* The scene's control (SceneBase.control): virtual slot 9 releases the
+ * controls attached to it (wwdiy/scene.h, SceneList). */
+struct RecordHomeControl {
   virtual void slot0();
   virtual void slot1();
   virtual void slot2();
@@ -23,27 +27,30 @@ struct SceneWidget {
 };
 extern "C" {
 extern u8 gMessageBank[];
-void DestroySceneWidgetResources(u8 *), ReleaseImageBuffer(u8 *), ReleaseTileBuffer(u8 *),
-    FreeHeapLocked(void *), ReleaseWidgetBuffers(u8 *), FreeResourceSlot(u8 *, int);
+void DestroySceneWidgetResources(RecordHome *), ReleaseImageBuffer(CanvasSurface *), ReleaseTileBuffer(u8 *),
+    FreeHeapLocked(void *), ReleaseKeyboardSprites(Keyboard *), FreeResourceSlot(u8 *, int);
 }
 
-extern "C" void ReleaseSceneResources_021dffd4(u8 *scene) {
-  DestroySceneWidgetResources(scene);
-  ReleaseImageBuffer(scene + 0x24d8);
-  ReleaseTileBuffer(scene + 0x2500);
-  ReleaseTileBuffer(scene + 0x2514);
-  for (int i = 0; i < 2; ++i)
-    ReleaseTileBuffer(scene + 0x2528 + i * 20);
-  ((SceneWidget *)(scene + 0x38))->release();
-  if (*(void **)(scene + 0x24c8)) {
-    FreeHeapLocked(*(void **)(scene + 0x24c8));
-    *(void **)(scene + 0x24c8) = 0;
+/* Frees what InitPreviewSceneDisplay loaded: the scene base's resources,
+ * the window image and tilemaps, the page backgrounds, the controls, the
+ * two sprite files, the keyboard's buffers and the two message banks. */
+extern "C" void ReleaseSceneResources_021dffd4(RecordHome *home) {
+  DestroySceneWidgetResources(home);
+  ReleaseImageBuffer(&home->windowImage);
+  ReleaseTileBuffer(home->windowFrame);
+  ReleaseTileBuffer(home->windowFrameAlt);
+  for (int page = 0; page < RECORD_HOME_PAGES; ++page)
+    ReleaseTileBuffer(home->pageBackgrounds[page]);
+  ((RecordHomeControl *)&home->base.control)->release();
+  if (home->sprites.files[0]) {
+    FreeHeapLocked(home->sprites.files[0]);
+    home->sprites.files[0] = 0;
   }
-  if (*(void **)(scene + 0x24cc)) {
-    FreeHeapLocked(*(void **)(scene + 0x24cc));
-    *(void **)(scene + 0x24cc) = 0;
+  if (home->sprites.files[1]) {
+    FreeHeapLocked(home->sprites.files[1]);
+    home->sprites.files[1] = 0;
   }
-  ReleaseWidgetBuffers(scene + 0xcfd8);
-  FreeResourceSlot(gMessageBank, 12);
-  FreeResourceSlot(gMessageBank, 13);
+  ReleaseKeyboardSprites(&home->keyboard);
+  FreeResourceSlot(gMessageBank, RECORD_HOME_PROMPT_BANK);
+  FreeResourceSlot(gMessageBank, RECORD_HOME_HELP_BANK);
 }

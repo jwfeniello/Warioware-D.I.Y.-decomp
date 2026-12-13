@@ -5,6 +5,7 @@
 #define StartAnimationSourceSelector target_021f944c
 #define GetObjectArtFrameCount target_02031458
 #define ActivateButtonAndPlaySound target_02037bd4
+#define gSaveWriteRecord target_021cb850
 #define gMessageBank target_021a2760
 #define CountObjectAnimations target_02031408
 #define GetObjectFrameTileCount target_0203127c
@@ -12,16 +13,16 @@
 #define GetMessageString target_0200c3cc
 #define PlaySoundEffect target_02005ba4
 #define ShowSelectionPromptMessage target_02038ab8
-#define ConfigurePromptWindow_02038514 target_02038514
+#define ShowPromptSingleA target_02038514
 #define SizePromptToText target_020388fc
-#define ConfigurePromptActions_02038290 target_02038290
+#define ShowPromptChoice2 target_02038290
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
 
 extern "C" {
-extern u8 *target_021cb850; /* the current game: GraphicsAppState.game of 021cad24 */
+extern u8 *gSaveWriteRecord; /* the current game: GraphicsAppState.game of 021cad24 */
 extern int gGraphicsMenuObject; /* object chosen on the object screen */
 extern u8 gMessageBank[];
 /* The object screen's callback table and the empty callback. */
@@ -34,9 +35,9 @@ void PlaySoundEffect(GraphicsSound *, int),
     ShowSelectionPromptMessage(GraphicsObjectMenu *, int, GraphicsImageC *, int),
     StartAnimationSourceSelector(GraphicsObjectMenu *),
     ActivateButtonAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int),
-    ConfigurePromptWindow_02038514(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord),
+    ShowPromptSingleA(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord),
     SizePromptToText(GraphicsObjectMenu *, GraphicsImageC *, int, int, int, int, int, int),
-    ConfigurePromptActions_02038290(GraphicsObjectMenu *, u8 *, MemberCallbackRecord,
+    ShowPromptChoice2(GraphicsObjectMenu *, u8 *, MemberCallbackRecord,
                                     MemberCallbackRecord, MemberCallbackRecord,
                                     MemberCallbackRecord, MemberCallbackRecord);
 }
@@ -63,14 +64,14 @@ static inline int hasCapacity(u8 *data, int object) {
  * 80). */
 extern "C" void PressCopyFromObjectButton(GraphicsObjectMenu *menu,
                                                               GraphicsWidget *button) {
-  u8 **const game = &target_021cb850;
+  u8 **const game = &gSaveWriteRecord;
   if (!GetObjectArtFrameCount(*game, gGraphicsMenuObject, menu->animation) &&
       !hasCapacity(*game, gGraphicsMenuObject)) {
     PlaySoundEffect(&menu->soundEffects, SOUND_REFUSE);
     ShowSelectionPromptMessage(menu, PROMPT_NO_ROOM, &menu->tilemaps[1], 512);
     MemberCallbackRecord cb = target_02205524[CALLBACK_REFRESH_VIEW];
     cb.encodedThisAdjustment -= 112;
-    ConfigurePromptWindow_02038514(menu, gNoCallback, cb);
+    ShowPromptSingleA(menu, gNoCallback, cb);
   } else if (CountObjectAnimations(*game, gGraphicsMenuObject) == 1 &&
              GetObjectArtFrameCount(*game, gGraphicsMenuObject, menu->animation)) {
     ActivateButtonAndPlaySound(menu, button, 0, 1, 0);
@@ -78,7 +79,7 @@ extern "C" void PressCopyFromObjectButton(GraphicsObjectMenu *menu,
     SizePromptToText(menu, &menu->tilemaps[1], msg, 512, 1, 11, 12, 20);
     MemberCallbackRecord cb = target_02205524[CALLBACK_START_SOURCE_SELECTOR];
     cb.encodedThisAdjustment -= 112;
-    ConfigurePromptActions_02038290(menu, 0, cb, gNoCallback, gNoCallback, gNoCallback,
+    ShowPromptChoice2(menu, 0, cb, gNoCallback, gNoCallback, gNoCallback,
                     gNoCallback);
   } else {
     ActivateButtonAndPlaySound(menu, button, 0, 1, 0);

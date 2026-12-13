@@ -1,17 +1,19 @@
-/* WarioWare D.I.Y. USA ov012 021e545c: scene setup (hand written). */
+/* WarioWare D.I.Y. USA ov012 021e545c: redraw after an import (hand written). */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define HandleCreationNameEntryPrompt ov012_021e545c_usa_Function
+#define ShowMakerImportedPart ov012_021e545c_usa_Function
 #define SetAnimationActive target_0200ee2c
 #define gNoCallback target_020bfc00
 #define SetControlVisibility target_0200ea20
-#define ShowCreationModePanel target_021e3f2c
+#define SizePromptToText target_020388fc
+#define RestoreMakerPanels target_021e3f2c
 #define ApplyTextFieldBuffer target_02037518
-#define CreateMicrogamePreviewRuntime target_021e7014
+#define DrawGameStartPictures target_021e7014
 #define GetFreeObjectTileCount target_0203135c
-#define SetCreationCapacitySprite target_021e87d4
-#define RefreshObjectSlotButtons target_021e8460
+#define ShowArtCapacityDigits target_021e87d4
+#define RefreshMakerArtButtons target_021e8460
+#define LayoutMakerAnimationPreviews target_021e896c
 #define DrawSongOverviewNotes target_021e8c5c
-#define PositionCreationModeTabControls target_021e9280
+#define PositionAssemblyCursor target_021e9280
 #define FreeHeapLocked target_0200274c
 #define LoadTwoResources target_0200136c
 #define LoadFile target_02001304
@@ -24,132 +26,108 @@
 #define ShowControlWithParams target_02012198
 #define PlaySoundEffect target_02005ba4
 #define GetMessageString target_0200c3cc
-#define SizePromptToText target_020388fc
-#define ConfigurePromptWindow_02038514 target_02038514
+#define ShowPromptSingleA target_02038514
 #define CheckFileExistsWhenIdle target_0200604c
 #define IsSceneEnabled target_02039dbc
 #define StartScreenFadeOnce target_02005f30
 #define gMessageBank target_021a2760
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-
-struct Pair { s32 a; s32 b; };
-union Vec { struct { s32 x, y; } p; };
-
-struct Scene {
-    u8 pad_27e4[0x27e4 - 0x0];
-    u8 f_27e4[4];
-    u8 pad_285c[0x285c - 0x27e8];
-    u8 f_285c[4];
-    u8 pad_920c[0x920c - 0x2860];
-    u8 f_920c[4];
-    u8 pad_937c[0x937c - 0x9210];
-    u8 f_937c[4];
-    u8 pad_94ec[0x94ec - 0x9380];
-    u8 f_94ec[4];
-    u8 pad_cca4[0xcca4 - 0x94f0];
-    u8 f_cca4[4];
-    u8 pad_cd58[0xcd58 - 0xcca8];
-    Vec f_cd58;
-    u8 pad_d05c[0xd05c - 0xcd60];
-    u8 f_d05c[4];
-    u8 pad_d110[0xd110 - 0xd060];
-    Vec f_d110;
-    u8 pad_d6f4[0xd6f4 - 0xd118];
-    u8 f_d6f4[4];
-    u8 pad_1dbb4[0x1dbb4 - 0xd6f8];
-    u8 f_1dbb4[4];
-    u8 pad_1e414[0x1e414 - 0x1dbb8];
-    u8 f_1e414[4];
-    u8 pad_29ea0[0x29ea0 - 0x1e418];
-    s32 f_29ea0;
-    u8 f_29ea4[4];
-};
+#include "wwdiy/microgame_maker.h"
 
 extern "C" {
-void ShowCreationModePanel(...);
-void ApplyTextFieldBuffer(...);
-void CreateMicrogamePreviewRuntime(...);
-void target_021e7318(...);
-s32 GetFreeObjectTileCount(...);
-void SetCreationCapacitySprite(...);
-void RefreshObjectSlotButtons(...);
-void target_021e896c(...);
-void DrawSongOverviewNotes(...);
-void target_021e914c(...);
-void PositionCreationModeTabControls(...);
+void RestoreMakerPanels(MicrogameMaker *scene);
+void ApplyTextFieldBuffer(void *label);
+void DrawGameStartPictures(MicrogameMaker *scene);
+void target_021e7318(MicrogameMaker *scene);
+s32 GetFreeObjectTileCount(void *game);
+void ShowArtCapacityDigits(MicrogameMaker *scene, s32 points);
+void RefreshMakerArtButtons(MicrogameMaker *scene);
+void LayoutMakerAnimationPreviews(MicrogameMaker *scene, s32 object, s32 onlyMarked);
+void DrawSongOverviewNotes(MicrogameMaker *scene);
+void target_021e914c(MicrogameMaker *scene);
+void PositionAssemblyCursor(MicrogameMaker *scene, s32 immediately);
 void FreeHeapLocked();
-void LoadTwoResources(void *);
-s32 LoadFile(void *, s32);
-void NNS_G2dFontInitAuto(void *, s32);
-s32 ClearTextFieldTerminator(...);
-void DrawRemappedSpriteText(void *, void *, s32, s32, s32, s32);
-void RefreshCreationModeScreen(...);
-void SetAnimationActive(void *, s32);
-void SetControlPositionAndRefresh(void *, s32, s32);
-void SetupScrollerNoOffset(void *, s32, s32, s32, Pair);
-void SetControlVisibility(void *, s32);
-void ShowControlWithParams(...);
-void PlaySoundEffect(...);
-s32 GetMessageString(...);
-void SizePromptToText(...);
-void ConfigurePromptWindow_02038514(void *, Pair, Pair);
-void CheckFileExistsWhenIdle(...);
-s32 IsSceneEnabled(...);
-void StartScreenFadeOnce(...);
+void LoadTwoResources(void *directory);
+s32 LoadFile(void *name, s32);
+void NNS_G2dFontInitAuto(void *font, s32 file);
+s32 ClearTextFieldTerminator(void *game);
+void DrawRemappedSpriteText(void *sprite, void *font, s32 text, s32, s32, s32);
+void RefreshCreationModeScreen(MicrogameMaker *scene);
+void SetAnimationActive(void *control, s32 active);
+void SetControlPositionAndRefresh(void *control, s32 x, s32 y);
+void SetupScrollerNoOffset(void *control, s32 x, s32 frames, s32, SceneCallback done);
+void SetControlVisibility(void *control, s32 visible);
+void ShowControlWithParams(void *control, s32 direction, s32 frames, s32, s32);
+void PlaySoundEffect(void *sound, s32 effect);
+s32 GetMessageString(void *bank, s32 message);
+void SizePromptToText(void *scene, void *tiles, s32 text, s32 firstTile, s32, s32 openSound, s32 closeSound, s32);
+void ShowPromptSingleA(void *scene, SceneCallback onClose, SceneCallback onFirst);
+void CheckFileExistsWhenIdle(void *sound, s32 id);
+s32 IsSceneEnabled();
+void StartScreenFadeOnce(void *sound, s32 id);
 
-extern void *target_021cb850;
-extern s32 target_021a2ca8;
-extern u8 target_021ef320[];
-extern u8 target_021ef328[];
-extern u8 target_021ecd00[];
-extern Pair gNoCallback;
-extern u8 target_021a2b66;
+extern void *MAKER_GAME_SYMBOL;
+extern s32 gMakerArtItem;
+extern u8 target_021ef320[];        /* "Common" */
+extern u8 target_021ef328[];        /* "OrderFont16.NFTR" */
+extern SceneCallback gMakerCallbacks[];
+extern SceneCallback gNoCallback;
+extern u8 gMakerImporting;
 extern u8 gMessageBank[];
-extern u8 target_020ca010[];
+extern u8 target_020ca010[];        /* the sound system, probably */
 
-void HandleCreationNameEntryPrompt(Scene *self)
+/* Prompt text: first BG1 character (SizePromptToText). */
+#define PROMPT_TEXT_TILE 0x260
+
+/* Run when the screen has faded out after an import (MAKER_CB_BACKGROUND_IMPORTED,
+ * MAKER_CB_OBJECT_IMPORTED): redraws the hub from the game being edited
+ * (title, start pictures, free capacity, art buttons, the animation
+ * previews of the art item, song, command text in the reloaded font),
+ * gives the object name and cost lists their redraw callbacks, slides the
+ * capacity display in, fades in and opens "You imported a background!" or
+ * "You imported an object!" with the import sound. */
+void ShowMakerImportedPart(MicrogameMaker *scene)
 {
-    void **gp;
-    ShowCreationModePanel(self);
-    ApplyTextFieldBuffer(self->f_920c);
-    CreateMicrogamePreviewRuntime(self);
-    target_021e7318(self);
-    gp = &target_021cb850;
-    SetCreationCapacitySprite(self, GetFreeObjectTileCount(*gp));
-    RefreshObjectSlotButtons(self);
-    target_021e896c(self, target_021a2ca8 - 1, 0);
-    DrawSongOverviewNotes(self);
-    target_021e914c(self);
-    PositionCreationModeTabControls(self, 0);
-    if (self->f_29ea0 != 0) {
+    void **game;
+    RestoreMakerPanels(scene);
+    ApplyTextFieldBuffer(&scene->fadeWidgets[1]);
+    DrawGameStartPictures(scene);
+    target_021e7318(scene);
+    game = &MAKER_GAME_SYMBOL;
+    ShowArtCapacityDigits(scene, GetFreeObjectTileCount(*game));
+    RefreshMakerArtButtons(scene);
+    LayoutMakerAnimationPreviews(scene, gMakerArtItem - 1, 0);
+    DrawSongOverviewNotes(scene);
+    target_021e914c(scene);
+    PositionAssemblyCursor(scene, 0);
+    if (scene->fontFile != 0) {
         FreeHeapLocked();
-        self->f_29ea0 = 0;
+        scene->fontFile = 0;
     }
     LoadTwoResources(target_021ef320);
-    self->f_29ea0 = LoadFile(target_021ef328, 0);
-    NNS_G2dFontInitAuto(self->f_29ea4, self->f_29ea0);
-    DrawRemappedSpriteText(self->f_1dbb4, self->f_29ea4, ClearTextFieldTerminator(*gp), 0, 1, 1);
-    RefreshCreationModeScreen(self);
+    scene->fontFile = (void *)LoadFile(target_021ef328, 0);
+    NNS_G2dFontInitAuto(scene->font, (s32)scene->fontFile);
+    DrawRemappedSpriteText(&scene->commandSprite, scene->font, ClearTextFieldTerminator(*game), 0, 1, 1);
+    RefreshCreationModeScreen(scene);
 
-    { Vec v; v.p.x = ((Vec *)(target_021ecd00 + 0x2c8))->p.x; v.p.y = ((Vec *)(target_021ecd00 + 0x2c8))->p.y - 0x70; self->f_cd58 = v; }
-    { Vec v; v.p.x = ((Vec *)(target_021ecd00 + 0xc8))->p.x; v.p.y = ((Vec *)(target_021ecd00 + 0xc8))->p.y - 0x70; self->f_d110 = v; }
-    SetAnimationActive(self->f_cca4, 0);
-    SetAnimationActive(self->f_d05c, 0);
-    SetControlPositionAndRefresh(self->f_d6f4, 0, 0);
-    SetupScrollerNoOffset(self->f_d6f4, 0x48, 8, 0, gNoCallback);
-    SetAnimationActive(self->f_d6f4, 1);
-    SetControlVisibility(self->f_94ec, target_021a2b66 == 0 ? 1 : 0);
-    SetControlVisibility(self->f_937c, target_021a2b66 == 0 ? 1 : 0);
-    ShowControlWithParams(self->f_1e414, 1, 0x10, 1, 1);
-    PlaySoundEffect(self->f_285c, 0x23);
+    { SceneCallback done = gMakerCallbacks[MAKER_CB_REDRAW_OBJECT_NAME]; done.adjust -= SCENE_CALLBACK_ADJUST; scene->objectNameList.done = done; }
+    { SceneCallback done = gMakerCallbacks[MAKER_CB_REDRAW_COST]; done.adjust -= SCENE_CALLBACK_ADJUST; scene->costList.done = done; }
+    SetAnimationActive(&scene->objectNameList, 0);
+    SetAnimationActive(&scene->costList, 0);
+    SetControlPositionAndRefresh(&scene->capacityList, 0, 0);
+    SetupScrollerNoOffset(&scene->capacityList, 0x48, 8, 0, gNoCallback);
+    SetAnimationActive(&scene->capacityList, 1);
+    SetControlVisibility(&scene->fadeWidgets[3], gMakerImporting == 0 ? 1 : 0);
+    SetControlVisibility(&scene->fadeWidgets[2], gMakerImporting == 0 ? 1 : 0);
+    ShowControlWithParams(&scene->fade, MAKER_FADE_IN, MAKER_FADE_FRAMES, 1, 1);
+    PlaySoundEffect(scene->sound, MAKER_SOUND_IMPORTED);
     {
-        s32 r = GetMessageString(gMessageBank, target_021a2ca8 != 0 ? 0xa0004 : 0xa0003);
-        SizePromptToText(self, self->f_27e4, r, 0x260, 1, 0xb, 0xc, 0x14);
+        s32 text = GetMessageString(gMessageBank, gMakerArtItem != MAKER_ART_BACKGROUND ? MAKER_MSG_IMPORTED_OBJECT : MAKER_MSG_IMPORTED_BACKGROUND);
+        SizePromptToText(scene, &scene->promptTiles, text, PROMPT_TEXT_TILE, 1, MENU_PROMPT_OPEN_SOUND, MENU_PROMPT_CLOSE_SOUND, 0x14);
     }
-    ConfigurePromptWindow_02038514(self, gNoCallback, gNoCallback);
+    ShowPromptSingleA(scene, gNoCallback, gNoCallback);
     CheckFileExistsWhenIdle(target_020ca010, 0x16);
     if (IsSceneEnabled() != 0)
         StartScreenFadeOnce(target_020ca010, 0x161);

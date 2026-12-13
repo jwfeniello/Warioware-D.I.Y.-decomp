@@ -5,6 +5,7 @@
 #define gArrangementHighlightedSlot target_021a2bf4
 #define ShowControlWithParams target_02012198
 #define SetBgLayersVisibility_021f4430 target_021f4430
+#define gSaveWorkBuffer target_021a5d24
 #define CopySoundRecord target_02031e70
 #define gArrangementSelectedSlot target_021a2bfc
 #define MemCopyAsm target_020956d8
@@ -32,7 +33,7 @@ extern u8 target_021a2b75; /* probably the track copy mode */
 extern u8 target_021a2b6b;
 extern MusicSong *gArrangementOwnSong; /* own song, saved by BeginSoundSelection */
 extern MusicSong *gMusicSong;
-extern u8 target_021a5d24[];
+extern u8 gSaveWorkBuffer[];
 extern int target_021a2be4; /* pattern to copy a track from, or -1 */
 extern int gArrangementHighlightedSlot; /* highlighted slot in ARRANGE_HIGHLIGHTING */
 extern int target_021a2c9c, gArrangementSelectedSlot /* selected slot */, target_021a2c20, target_021a2c08;
@@ -53,7 +54,7 @@ void ShowControlWithParams(u8 *, int, int, int, int),
  * selected slot) (probably copies the highlighted pattern into the
  * selected slot), makes the own song gMusicSong again, restores
  * target_021a2c20 from target_021a2c08, clears target_021a2b6b, clears the
- * record at target_021a5d24 and installs table handler 27 in callbackEC. */
+ * record at gSaveWorkBuffer and installs table handler 27 in callbackEC. */
 extern "C" void ConfirmSoundEditorSaveRoute(ArrangementScene *scene) {
   if (target_021a2b75) {
     ShowControlWithParams(scene->listControl, 2, 16, 1, 1);
@@ -80,7 +81,7 @@ extern "C" void ConfirmSoundEditorSaveRoute(ArrangementScene *scene) {
   target_021a2c20 = target_021a2c08;
   gMusicSong = gArrangementOwnSong;
   target_021a2b6b = 0;
-  InitBlankRecord(target_021a5d24);
+  InitBlankRecord(gSaveWorkBuffer);
   RestartControlAnimation(&scene->vtable38, 32);
   *(Binding *)&scene->callbackEC = static_cast<Binding>(target_0220a244[27]);
   ShowControlWithParams(scene->listControl, 2, 16, 1, 1);

@@ -1,19 +1,16 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define GetTextControlPos220 main_02042420_usa_related_routine
+#define PlaceCaseSprite220 main_02042420_usa_related_routine
 /* NAMES END */
-struct Point { short x; short y; };
-struct Entry {
-    unsigned char reserved[0x14];
-    struct Point point;
-    unsigned char padding[0x1c8 - 0x18];
-    int index;
-};
+#include "wwdiy/menu_ui.h"
+/* x and y per kind. */
 extern const short target_020b80a4[];
 extern const short target_020b80aa[];
 
-void GetTextControlPos220(struct Entry *entry, struct Entry *out) {
-    if (!out) return;
-    int i = entry->index;
-    out->point.x = target_020b80a4[i];
-    out->point.y = target_020b80aa[i];
+/* Moves a sprite (sprite220) to its place for the case's kind in the
+ * package layout; nothing for no sprite. */
+void PlaceCaseSprite220(CreationCase *box, MenuSprite *sprite) {
+    if (!sprite) return;
+    int kind = box->kind;
+    sprite->x = target_020b80a4[kind];
+    sprite->y = target_020b80aa[kind];
 }

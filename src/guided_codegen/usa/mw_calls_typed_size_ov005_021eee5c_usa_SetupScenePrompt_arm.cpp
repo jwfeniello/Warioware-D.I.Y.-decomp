@@ -7,7 +7,7 @@
 #define GetTransferMessageBuffer target_02202524
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
-#define ConfigurePromptActions_02038290 target_02038290
+#define ShowPromptChoice2 target_02038290
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
@@ -27,7 +27,7 @@ extern "C" void SetupScenePrompt_021eee5c(u8 *editor) {
     MemberCallbackRecord pos0;
     pos0 = target_02204fa0[100];
     pos0.encodedThisAdjustment -= 112;
-    ConfigurePromptActions_02038290(editor, editor + 0x28610, pos0, gNoCallback,
+    ShowPromptChoice2(editor, editor + 0x28610, pos0, gNoCallback,
                     gNoCallback, gNoCallback, gNoCallback);
     *(int *)(editor + 0x2534) = 0;
   }

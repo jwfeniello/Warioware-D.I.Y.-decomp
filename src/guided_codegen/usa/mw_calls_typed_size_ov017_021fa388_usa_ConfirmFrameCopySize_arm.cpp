@@ -13,7 +13,7 @@
 #define CountArtBlocks target_02031200
 #define PlaySoundEffect target_02005ba4
 #define ShowSelectionPromptMessage target_02038ab8
-#define ConfigurePromptWindow_02038514 target_02038514
+#define ShowPromptSingleA target_02038514
 #define ActivateButtonAndPlaySound target_02037bd4
 #define RestartControlAnimation target_0200f274
 #define SetAnimationActive target_0200ee2c
@@ -36,7 +36,7 @@ int CountObjectAnimations(u8 *, int), CountArtBlocks(u8 *, int, int),
     GetObjectSize(u8 *, int);
 void PlaySoundEffect(GraphicsSound *, int),
     ShowSelectionPromptMessage(GraphicsObjectMenu *, int, GraphicsImageC *, int),
-    ConfigurePromptWindow_02038514(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord),
+    ShowPromptSingleA(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord),
     ActivateButtonAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int),
     RestartControlAnimation(void *, int), SetAnimationActive(GraphicsWidget *, int),
     SetAnimationCallback(void *, int, MemberCallbackRecord),
@@ -74,7 +74,7 @@ extern "C" void PressFrameCopyGridOk(GraphicsObjectMenu *menu, GraphicsWidget *b
     ShowSelectionPromptMessage(menu, PROMPT_NO_ROOM, &menu->tilemaps[1], 512);
     MemberCallbackRecord cb = target_02205524[CALLBACK_DRAW_CAPACITY];
     cb.encodedThisAdjustment -= 112;
-    ConfigurePromptWindow_02038514(menu, gNoCallback, cb);
+    ShowPromptSingleA(menu, gNoCallback, cb);
     return;
   }
   menu->controlFlags |= GRAPHICS_SCENE_BUSY;

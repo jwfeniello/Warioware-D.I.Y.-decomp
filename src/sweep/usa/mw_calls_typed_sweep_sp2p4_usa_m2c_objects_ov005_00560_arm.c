@@ -9,7 +9,7 @@
 #define SetTransferSlotEnabled target_0220185c
 #define MemCopyAsm target_020956d8
 #define GetInnerField94 target_020265a4
-#define HideTransferPromptControls target_020387d4
+#define CancelPromptWindow target_020387d4
 #define SetTransferPromptCallback target_021fc004
 #define StartTransferPromptAction target_021fc26c
 #define QueueTransferChannelRequest target_021ff5e0
@@ -28,7 +28,7 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 typedef struct { u32 word[2]; } Copy2;
-M2C_UNK HideTransferPromptControls();
+M2C_UNK CancelPromptWindow();
 M2C_UNK MemCopyAsm();
 M2C_UNK HideTransferPromptAndRestart();
 M2C_UNK SetTransferPromptCallback();
@@ -82,7 +82,7 @@ void FinishTransferPromptWhenIdle(void *arg0) {
     if ((s32) M2C_FIELD(arg0, s32 *, 0x2534) < 0x3C) {
         return;
     }
-    HideTransferPromptControls(arg0);
+    CancelPromptWindow(arg0);
     SetTransferPromptCallback(arg0, 0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
 }
 

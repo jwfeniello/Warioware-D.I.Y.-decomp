@@ -1,78 +1,79 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ConstructOverlay01Scene ov001_021de4e0_usa_m2c_sweep_sp2p4_byte
+#define ConstructMainMenuScene ov001_021de4e0_usa_m2c_sweep_sp2p4_byte
 #define ConstructArrayElements target_020b5f70
 #define ConstructMenuControlBaseB target_0200feb4
 #define ConstructWidgetList_02011758 target_02011758
 #define DestructWidget_02012898 target_02012898
-#define ConstructSceneControlBase target_02008c18
+#define ConstructTilemap target_02008c18
 #define InitSoundHandle target_02005b54
 #define ConstructResourceHandle target_0200138c
-#define DestructImageBufferC target_02008c44
 #define ConstructListControl target_02011f90
 #define ConstructSceneBase target_02035084
-#define InitPromptSprite target_02046ad8
+#define ConstructEventProc target_02046ad8
 #define ConstructImageBuffer target_01ff81c4
 #define DestructImageBuffer target_01ff81fc
+#define DestructTilemap target_02008c44
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/main_menu.h"
 
- ConstructResourceHandle();
- InitSoundHandle();
- ConstructSceneControlBase();
- DestructImageBufferC();
- ConstructMenuControlBaseB();
- ConstructListControl();
- ConstructSceneBase();
- InitPromptSprite();
- ConstructArrayElements();
-M2C_UNK ConstructImageBuffer();
-M2C_UNK DestructImageBuffer();
-M2C_UNK ConstructWidgetList_02011758();
-M2C_UNK DestructWidget_02012898();
-extern M2C_UNK target_021e0690;
-extern M2C_UNK target_021e0aa8;
-extern M2C_UNK target_021e0b08;
-extern M2C_UNK target_021e0b78;
+/* All declared without prototypes, as in the matched code: with
+ * prototypes the arguments of the last ConstructArrayElements call are
+ * loaded in a different order. */
+int ConstructResourceHandle();
+int InitSoundHandle();
+int ConstructTilemap();
+int ConstructMenuControlBaseB();
+int ConstructListControl();
+int ConstructSceneBase();
+int ConstructEventProc();
+int ConstructArrayElements();
+int ConstructImageBuffer();
+int DestructImageBuffer();
+int DestructTilemap();
+int ConstructWidgetList_02011758();
+int DestructWidget_02012898();
+/* The vtables: see SceneDestructor_021de6d8. */
+extern int target_021e0690;
+extern int target_021e0aa8;
+extern int target_021e0b08;
+extern int target_021e0b78;
 
-void * ConstructOverlay01Scene(void *arg0) {
-    ConstructResourceHandle(((void *)arg0) + 0x44A4);
-    ConstructSceneBase(arg0, &target_021e0690);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021e0aa8;
-    M2C_FIELD(arg0, M2C_UNK **, 0x44A4) = &target_021e0b78;
-    M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021e0b08;
-    ConstructArrayElements(((void *)arg0) + 0x24D8, 5, 0x28, ConstructImageBuffer, DestructImageBuffer);
-    ConstructArrayElements(((void *)arg0) + 0x25A0, 5, 0x14, ConstructSceneControlBase, DestructImageBufferC);
-    ConstructSceneControlBase(((void *)arg0) + 0x2604);
-    ConstructSceneControlBase(((void *)arg0) + 0x2618);
-    InitSoundHandle(((void *)arg0) + 0x262C);
-    InitSoundHandle(((void *)arg0) + 0x2634);
-    ConstructMenuControlBaseB(((void *)arg0) + 0x263C);
-    ConstructArrayElements(((void *)arg0) + 0x2714, 0xB, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructMenuControlBaseB(((void *)arg0) + 0x36E4);
-    ConstructArrayElements(((void *)arg0) + 0x37BC, 2, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructMenuControlBaseB(((void *)arg0) + 0x3A9C);
-    ConstructArrayElements(((void *)arg0) + 0x3B74, 2, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructMenuControlBaseB(((void *)arg0) + 0x3E54);
-    ConstructArrayElements(((void *)arg0) + 0x3F2C, 1, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructListControl(((void *)arg0) + 0x409C);
-    InitPromptSprite(((void *)arg0) + 0x4178);
-    M2C_FIELD(arg0, s32 *, 0x24C8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24CC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24D0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24D4) = 0;
-    M2C_FIELD(arg0, s8 *, 0x4484) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4488) = 0;
-    M2C_FIELD(arg0, s32 *, 0x448C) = 0x13E0;
-    M2C_FIELD(arg0, s32 *, 0x4490) = 0x1000;
-    M2C_FIELD(arg0, s32 *, 0x4498) = -1;
-    M2C_FIELD(arg0, s32 *, 0x449C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x44A0) = 0x20;
-    return arg0;
+/* The main menu scene's constructor (scene mode 2): builds the scene base
+ * and the members, and sets the picture scroll and zoom to their starting
+ * values. */
+void *ConstructMainMenuScene(MainMenu *menu) {
+    ConstructResourceHandle(&menu->virtualBaseVtable);
+    ConstructSceneBase(menu, &target_021e0690);
+    *(int **)&menu->base.vtable = &target_021e0aa8;
+    *(int **)&menu->virtualBaseVtable = &target_021e0b78;
+    *(int **)&menu->base.control.vtable = &target_021e0b08;
+    ConstructArrayElements(menu->pictures, MAIN_MENU_OPTIONS, sizeof(CanvasSurface), ConstructImageBuffer, DestructImageBuffer);
+    ConstructArrayElements(menu->pictureTilemaps, MAIN_MENU_OPTIONS, sizeof(MainMenuTilemap), ConstructTilemap, DestructTilemap);
+    ConstructTilemap(&menu->signTilemap);
+    ConstructTilemap(&menu->windowTilemap);
+    InitSoundHandle(menu->sounds[0]);
+    InitSoundHandle(menu->sounds[1]);
+    ConstructMenuControlBaseB(&menu->buttonList);
+    ConstructArrayElements(menu->buttons, MAIN_MENU_BUTTONS, sizeof(SceneSprite), ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructMenuControlBaseB(&menu->list36E4);
+    ConstructArrayElements(menu->sprites37BC, 2, sizeof(SceneSprite), ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructMenuControlBaseB(&menu->list3A9C);
+    ConstructArrayElements(menu->sprites3B74, 2, sizeof(SceneSprite), ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructMenuControlBaseB(&menu->signList);
+    ConstructArrayElements(menu->sign, 1, sizeof(SceneSprite), ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructListControl(&menu->fade);
+    ConstructEventProc(&menu->scriptPanel);
+    menu->sprites.files[0] = 0;
+    menu->sprites.files[1] = 0;
+    menu->sprites.palette = 0;
+    menu->sprites.characters = 0;
+    menu->pictureLoaded = 0;
+    menu->pictureFrames = 0;
+    menu->zoomBg2 = 0x13E0;
+    menu->zoomBg3 = 0x1000;
+    menu->pendingSelection = MAIN_MENU_NO_SELECTION;
+    menu->previousSelection = 0;
+    menu->pictureSpeed = MAIN_MENU_PICTURE_SPEED;
+    return menu;
 }
-

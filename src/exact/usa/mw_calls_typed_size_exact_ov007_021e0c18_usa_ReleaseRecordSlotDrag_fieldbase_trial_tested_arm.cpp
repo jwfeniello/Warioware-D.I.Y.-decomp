@@ -1,25 +1,40 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define HandleSceneSoundInput ov007_021e0c18_usa_ReleaseRecordSlotDrag_v0
+#define DropRecordBankDisc ov007_021e0c18_usa_ReleaseRecordSlotDrag_v0
 #define gNoCallback target_020bfc00
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define PlaySoundEffectAlt target_02005bb0
 #define PlaySoundEffect target_02005ba4
 /* NAMES END */
-#include "src/guided_codegen/usa/member_callback.h"
-typedef unsigned char u8;typedef MemberCallbackRecord CB;extern "C"{extern CB gNoCallback;extern const short*const target_021e5478[];extern const short target_021e5c00[];void PlaySoundEffectAlt(u8*,int),PlaySoundEffect(u8*,int),MoveWidgetToAbsolutePositionAlt(u8*,short,short,int,int);}
-
-extern "C" void HandleSceneSoundInput(u8*s,u8*w){
-  int index=w[0xbc]-1;
-  int*record=(int*)(s+0xf368+index*12);
-  short y=target_021e5c00[34];
-  *(CB*)(w+0x74)=gNoCallback;
-  *(CB*)(w+0x5c)=gNoCallback;
-  u8* fieldBase=s+0xf3d8;
-  MoveWidgetToAbsolutePositionAlt(w,target_021e5478[*(int*)(fieldBase)-1][*record],y,8,4);
-  MoveWidgetToAbsolutePositionAlt(s+0x4fb4,target_021e5478[*(int*)(fieldBase)-1][*record],y,8,4);
-  for(int i=0;i<10;++i){int id=*(int*)(s+i*12+0xf368);if(id>=0)(s+(i+1)*368)[0x40c2]=id+1;}
-  (s+(index+1)*368)[0x40c2]=0;
-  PlaySoundEffectAlt(s+0xf358,8);
-  PlaySoundEffect(s+0xf350,240);
+typedef unsigned char u8;
+#include "wwdiy/record_player.h"
+extern "C" {
+extern SceneCallback gNoCallback;
+extern const short *const gRecordBankX[];
+extern const RecordLayout gRecordBankLayout[];
+void PlaySoundEffectAlt(void *, int), PlaySoundEffect(void *, int),
+    MoveWidgetToAbsolutePositionAlt(void *, short, short, int, int);
 }
 
+/* Release handler of a dragged bank disc: ends the drag, moves the disc and
+ * the cursor to the disc's place in the bank row, numbers the discs by
+ * position (the dropped one gets priority 0) and plays the drop sound.
+ * The priorities are written as bytes, as the retail code does;
+ * banks[i].priority compiles differently. */
+extern "C" void DropRecordBankDisc(RecordPlayer *player, RecordSprite *disc) {
+  int index = disc->id - RECORD_BANK_DISC;
+  int *position = &player->recordBanks[index].position;
+  short y = gRecordBankLayout[RECORD_BANK_DISC].y;
+  disc->release = gNoCallback;
+  disc->step = gNoCallback;
+  MoveWidgetToAbsolutePositionAlt(disc, gRecordBankX[player->shownBanks - 1][*position], y, 8, 4);
+  MoveWidgetToAbsolutePositionAlt(&player->banks[RECORD_BANK_CURSOR],
+                                  gRecordBankX[player->shownBanks - 1][*position], y, 8, 4);
+  for (int i = 0; i < RECORD_BANKS; ++i) {
+    int place = player->recordBanks[i].position;
+    if (place >= 0)
+      ((u8 *)player + (i + RECORD_BANK_DISC) * RECORD_SPRITE_SIZE)[RECORD_PLAYER_BANK_PRIORITY_OFFSET] = place + 1;
+  }
+  ((u8 *)player + (index + RECORD_BANK_DISC) * RECORD_SPRITE_SIZE)[RECORD_PLAYER_BANK_PRIORITY_OFFSET] = 0;
+  PlaySoundEffectAlt(player->soundB, 8);
+  PlaySoundEffect(player->sound, RECORD_SOUND_BANK_DROP);
+}

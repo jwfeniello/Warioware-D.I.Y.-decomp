@@ -3,7 +3,7 @@
 #define DeletingDestructGraphicsEditorScene_021df994 ov017_021df994_usa_deleting
 #define DestroyArray target_020b6020_a4
 #define DestructWidget_02012898 target_02012898
-#define DestructImageBufferC target_02008c44_a1
+#define DestructTilemap target_02008c44_a1
 #define DestructWidgetList_02012908 target_02012908_a1
 #define DestructImageBuffer target_01ff81fc_a1
 #define DestructWidgetBase_02012a18 target_02012a18_a1
@@ -37,7 +37,7 @@ extern "C" s32 target_02012898_a1(GraphicsWidget *); /* DestructWidget_02012898 
 extern "C" s32 DestructWidget_020129c0(...);
 extern "C" u32 *target_01ff81fc(...);          /* DestructImageBuffer */
 extern "C" u32 *DestructImageBuffer(GraphicsSurface *);
-extern "C" u32 *DestructImageBufferC(GraphicsImageC *);
+extern "C" u32 *DestructTilemap(GraphicsImageC *);
 extern "C" u32 *DestructWidgetBase_02012a18(GraphicsButtonGroup *);
 extern "C" u32 *FreeImageBufferB(...);
 extern "C" u32 *target_02012b0c_a1(GraphicsCanvas *); /* FreeImageBufferB */
@@ -55,7 +55,7 @@ extern "C" void DestroyArray(void *, s32, s32, void *);
  * and drops the alias declarations, so the calls need these. */
 /* DestroyArray, variadic: the destructors passed to it have different types. */
 extern "C" void target_020b6020(...);
-extern "C" u32 *target_02008c44(GraphicsImageC *); /* DestructImageBufferC */
+extern "C" u32 *target_02008c44(GraphicsImageC *); /* DestructTilemap */
 extern "C" u32 *target_02012a18(GraphicsButtonGroup *); /* DestructWidgetBase_02012a18 */
 extern "C" s32 target_02005b70(GraphicsSound *); /* DestroySoundHandle */
 extern "C" s32 target_0200274c(void *); /* FreeHeapLocked */
@@ -203,20 +203,20 @@ extern "C" void * DeletingDestructGraphicsEditorScene_021df994(GraphicsEditor *e
   DestroySoundHandle(&editor->strokeSound);
   DestroySoundHandle(&editor->toolSound);
   DestroySoundHandle(&editor->soundEffects);
-  DestructImageBufferC(&editor->tilemaps[13]);
-  DestructImageBufferC(&editor->tilemaps[12]);
-  DestructImageBufferC(&editor->tilemaps[11]);
-  DestructImageBufferC(&editor->tilemaps[10]);
-  DestructImageBufferC(&editor->tilemaps[9]);
-  DestructImageBufferC(&editor->tilemaps[8]);
-  DestructImageBufferC(&editor->tilemaps[7]);
-  DestructImageBufferC(&editor->tilemaps[6]);
-  DestructImageBufferC(&editor->tilemaps[5]);
-  DestructImageBufferC(&editor->tilemaps[4]);
-  DestructImageBufferC(&editor->tilemaps[3]);
-  DestructImageBufferC(&editor->tilemaps[2]);
-  DestructImageBufferC(&editor->tilemaps[1]);
-  DestructImageBufferC(&editor->tilemaps[0]);
+  DestructTilemap(&editor->tilemaps[13]);
+  DestructTilemap(&editor->tilemaps[12]);
+  DestructTilemap(&editor->tilemaps[11]);
+  DestructTilemap(&editor->tilemaps[10]);
+  DestructTilemap(&editor->tilemaps[9]);
+  DestructTilemap(&editor->tilemaps[8]);
+  DestructTilemap(&editor->tilemaps[7]);
+  DestructTilemap(&editor->tilemaps[6]);
+  DestructTilemap(&editor->tilemaps[5]);
+  DestructTilemap(&editor->tilemaps[4]);
+  DestructTilemap(&editor->tilemaps[3]);
+  DestructTilemap(&editor->tilemaps[2]);
+  DestructTilemap(&editor->tilemaps[1]);
+  DestructTilemap(&editor->tilemaps[0]);
   DestroyArray(editor->pageItemIcons, 0xb, 0x28, target_01ff81fc);
   DestroyArray(editor->colorIcons, 0xe, 0x28, target_01ff81fc);
   DestructImageBuffer(&editor->stampImage);

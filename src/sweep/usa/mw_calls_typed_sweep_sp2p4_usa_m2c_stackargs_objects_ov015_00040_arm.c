@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DrawRuleFrameDescription ov015_021e1304_usa_m2c_stackargs_objects_sweep_sp2p4_args
-#define StartAnimationAndSetFrame_021e136c ov015_021e136c_usa_m2c_stackargs_objects_sweep_sp2p4_args
+#define DrawJobPartLabel ov015_021e1304_usa_m2c_stackargs_objects_sweep_sp2p4_args
+#define ShowJobTabTitle ov015_021e136c_usa_m2c_stackargs_objects_sweep_sp2p4_args
 #define gNoCallback target_020bfc00
 #define SetAnimationCallback target_0200ee5c
 #define gMessageBank target_021a2760
@@ -12,28 +12,30 @@
 typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
-typedef unsigned char u8;
 typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/job_editor.h"
 
+/* A callback passed by value (two words). */
 typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK gNoCallback;
-extern s32 target_020c0b68;
+extern const Copy2 gNoCallback;
+extern s32 gJobSelectedPart;
 extern s32 gMessageBank;
-extern s32 target_021a2c30;
+extern s32 gJobEditorTab;
 s8 * GetMessageString();
 void SetSpriteAnimationIndex();
 void SetAnimationCallback();
 void DrawSpriteText_020375f0();
 
-void DrawRuleFrameDescription(void *arg0) {
-    SetAnimationCallback(arg0 + 0x13A6C, 1, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
-    DrawSpriteText_020375f0(arg0 + 0x13CB4, (s32 *) GetMessageString(&gMessageBank, target_020c0b68 + ((M2C_FIELD(arg0, s32 *, 0x21AA0) * 5) + 0x340006)));
+/* JOB_CB_DRAW_PART_LABEL, the label panel's callback once it has moved in:
+ * clears the callback and draws the chosen part's label (EYES, NOSE, ...). */
+void DrawJobPartLabel(JobEditor *editor) {
+    SetAnimationCallback(&editor->labelPanel, 1, gNoCallback);
+    DrawSpriteText_020375f0(&editor->labelWidgets[1], (s32 *) GetMessageString(&gMessageBank, gJobSelectedPart + ((editor->job * JOB_PARTS) + JOB_MSG_PART_LABELS)));
 }
 
-void StartAnimationAndSetFrame_021e136c(s32 arg0) {
-    SetAnimationCallback(arg0 + 0x133D4, 1, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
-    SetSpriteAnimationIndex(arg0 + 0x1349C, (s16) (target_021a2c30 + 0x5E));
+/* JOB_CB_SHOW_TAB_TITLE, the callback of the tab title sprite after a tab
+ * change: clears the callback and shows the title of the tab now shown. */
+void ShowJobTabTitle(JobEditor *editor) {
+    SetAnimationCallback(&editor->widgets130F4[JOB_WIDGET_TAB_TITLE], 1, gNoCallback);
+    SetSpriteAnimationIndex(editor->widgets130F4[JOB_WIDGET_TAB_TITLE].image, (s16) (gJobEditorTab + JOB_TAB_ANIMATION));
 }
-

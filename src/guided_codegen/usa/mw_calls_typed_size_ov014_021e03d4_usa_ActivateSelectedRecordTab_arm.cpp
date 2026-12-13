@@ -1,9 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ActivateSelectedRecordTab ov014_021e03d4_usa_ActivateSelectedRecordTab
 #define ActivateButtonAndPlaySound target_02037bd4
 #define gMessageBank target_021a2760
-#define IsRecordTabAvailable target_021e25fc
-#define IsSceneModeFlagSet_021e2648 target_021e2648
+#define IsComicPanelLocked target_021e25fc
+#define IsComicTitleLocked target_021e2648
 #define ShowControlWithParams target_02012198
 #define ResetMenuSoundState target_02005f8c
 #define RestartControlAnimation target_0200f274
@@ -12,48 +11,61 @@
 #define GetMessageString target_0200c3cc
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
+#include "wwdiy/comic_home.h"
 typedef unsigned char u8;
+/* SceneBase.widgets[0] byte COMIC_WIDGET_ACTIVE_BYTE as a bit field. */
 struct Flags {
   u8 enabled : 1, other : 7;
 };
 extern "C" {
-extern int target_021a2c10, target_021a2c28;
+extern int gComicHomeTab, gComicSelectedPanel;
 extern u8 target_020ca010[], gMessageBank[];
-extern MemberCallbackRecord target_021e2c00[];
-int IsRecordTabAvailable(u8 *, int), IsSceneModeFlagSet_021e2648(u8 *);
-void ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int),
-    ShowControlWithParams(u8 *, int, int, int, int), ResetMenuSoundState(u8 *, int),
-    RestartControlAnimation(u8 *, int), SetControlVisibility(u8 *, int),
-    DrawEditorPromptBackground(u8 *, u8 *, u8 *);
+extern MemberCallbackRecord gComicHomeCallbacks[COMIC_HOME_CALLBACKS];
+int IsComicPanelLocked(ComicHome *, int), IsComicTitleLocked(ComicHome *);
+void ActivateButtonAndPlaySound(ComicHome *, MenuSprite *, int, int, int),
+    ShowControlWithParams(SceneFade *, int, int, int, int), ResetMenuSoundState(u8 *, int),
+    RestartControlAnimation(SceneList *, int), SetControlVisibility(SceneWidget *, int),
+    DrawEditorPromptBackground(ComicHome *, CanvasSurface *, u8 *);
 u8 *GetMessageString(u8 *, int);
 }
 
-extern "C" void ActivateSelectedRecordTab(u8 *s,
-                                                             u8 *widget) {
-  switch (target_021a2c10) {
-  case 0:
-    ActivateButtonAndPlaySound(s, widget, 0, !IsRecordTabAvailable(s, target_021a2c28) ? 1 : 3,
+/* The press style ActivateButtonAndPlaySound gets: 3 when the panel or
+ * title is locked, 1 otherwise (probably a different sound). */
+#define PRESS_NORMAL 1
+#define PRESS_LOCKED 3
+
+/* The Draw and Edit buttons (COMIC_CB_PRESS_DRAW, COMIC_CB_PRESS_EDIT;
+ * proposed PressPaintComicButton). Panels tab: fades out with the menu
+ * music and opens the paint screen on the chosen panel
+ * (COMIC_CB_PAINT_PANEL). Title tab: locks the scene's control, shows
+ * "Name the comic." on the prompt background and opens the keyboard when
+ * the control's animation ends (COMIC_CB_EDIT_TITLE). */
+extern "C" void ov014_021e03d4_usa_ActivateSelectedRecordTab(ComicHome *home,
+                                                             MenuSprite *button) {
+  switch (gComicHomeTab) {
+  case COMIC_TAB_PANELS:
+    ActivateButtonAndPlaySound(home, button, 0, !IsComicPanelLocked(home, gComicSelectedPanel) ? PRESS_NORMAL : PRESS_LOCKED,
                     0);
-    ShowControlWithParams(s + 0x69c4, 2, 16, 1, 1);
+    ShowControlWithParams(&home->fade, COMIC_FADE_OUT, COMIC_FADE_FRAMES, 1, 1);
     {
-      MemberCallbackRecord action = target_021e2c00[35];
-      action.encodedThisAdjustment -= 112;
-      *(MemberCallbackRecord *)(s + 0x6a78) = action;
+      MemberCallbackRecord action = gComicHomeCallbacks[COMIC_CB_PAINT_PANEL];
+      action.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
+      *(MemberCallbackRecord *)&home->fade.done = action;
     }
-    ResetMenuSoundState(target_020ca010, 16);
+    ResetMenuSoundState(target_020ca010, COMIC_MUSIC_FADE_FRAMES);
     break;
-  case 1:
-    ActivateButtonAndPlaySound(s, widget, 0, !IsSceneModeFlagSet_021e2648(s) ? 1 : 3, 0);
-    RestartControlAnimation(s + 56, 8);
+  case COMIC_TAB_TITLE:
+    ActivateButtonAndPlaySound(home, button, 0, !IsComicTitleLocked(home) ? PRESS_NORMAL : PRESS_LOCKED, 0);
+    RestartControlAnimation(&home->base.control, COMIC_CONTROL_FRAMES);
     {
-      MemberCallbackRecord action = target_021e2c00[9];
-      action.encodedThisAdjustment -= 112;
-      *(MemberCallbackRecord *)(s + 0xec) = action;
+      MemberCallbackRecord action = gComicHomeCallbacks[COMIC_CB_EDIT_TITLE];
+      action.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
+      *(MemberCallbackRecord *)&home->base.control.done = action;
     }
-    s[88] |= 128;
-    SetControlVisibility(s + 0xc84, 1);
-    ((Flags *)(s + 0xcb0))->enabled = 1;
-    DrawEditorPromptBackground(s, s + 0x24d8, GetMessageString(gMessageBank, 0x1a000a));
+    home->base.control.flags |= SCENE_CONTROL_LOCKED;
+    SetControlVisibility(&home->base.widgets[0], 1);
+    ((Flags *)COMIC_WIDGET_ACTIVE_FLAGS(home))->enabled = 1;
+    DrawEditorPromptBackground(home, &home->windowImage, GetMessageString(gMessageBank, COMIC_MSG_NAME_COMIC));
     break;
   }
 }

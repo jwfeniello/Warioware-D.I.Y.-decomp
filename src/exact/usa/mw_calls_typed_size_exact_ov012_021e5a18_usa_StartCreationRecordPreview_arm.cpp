@@ -1,61 +1,46 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define StartCreationRecordPreview ov012_021e5a18_usa_StartCreationRecordPreview
+#define ImportMakerBackground ov012_021e5a18_usa_StartCreationRecordPreview
 #define gSaveManagerHigh target_021cad24
 #define gSaveManager target_021a2d24
 #define RestartControlAnimation target_0200f274
 #define ShowControlWithParams target_02012198
 #define ResetMenuSoundState target_02005f8c
-#define CopyMicrogameScriptData target_0202efe4
-#define gNoCallback target_020bfc00
-#define SetAnimationCallback target_0200ee5c
-#define ActivateButtonAndPlaySound target_02037bd4
-#define SetEntryAnimation target_02011960
-#define InitTempoTiming target_020346e8
-#define SetSpriteAnimationIndex target_0200aa2c
-#define PositionSongPreviewCursor target_021e904c
-#define SetBgLayersVisibility_021e9d74 target_021e9d74
-#define SetControlVisibility target_0200ea20
+#define CopyGameBackground target_0202efe4
 /* NAMES END */
-typedef unsigned char u8;
-struct Receiver {
-  u8 base[56];
-};
-struct Parent {
-  int entry;
-};
-struct Scene : Receiver, Parent {};
-typedef void (Scene::*Action)();
-typedef void (Parent::*Callback)();
-struct Cad { u8 pad[0xb2c]; u8 *rec; };
+#include "wwdiy/save.h"
+#include "wwdiy/microgame_maker.h"
 extern "C" {
-extern Cad gSaveManagerHigh;
-extern Action target_021ecd00[];
-extern Callback gNoCallback;
-extern u8 gSaveManager[], target_021b5d24[], target_021a5d24[],
-    target_021a2b66, target_020ca010[];
-extern int target_021a2ca8, target_021a2c98;
-void target_0202f1a8(u8 *, u8 *, int, int, u8 *),
-    SetAnimationCallback(u8 *, int, Callback), RestartControlAnimation(u8 *, int),
-    ShowControlWithParams(u8 *, int, int, int, int), ResetMenuSoundState(u8 *, int);
-}
-extern "C" {
-void CopyMicrogameScriptData(u8 *, u8 *, int, int),
-    ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int), SetEntryAnimation(u8 *, int, int),
-    InitTempoTiming(u8 *, int), SetSpriteAnimationIndex(u8 *, int),
-    PositionSongPreviewCursor(u8 *), SetBgLayersVisibility_021e9d74(u8 *, int),
-    SetControlVisibility(u8 *, int);
-extern u8 target_0219f010[];
+extern SaveManagerHigh gSaveManagerHigh;
+extern SceneCallback gMakerCallbacks[];
+extern u8 gSaveManager[], gMakerImportSource[], gMakerImporting, target_020ca010[];
+extern int gMakerArtItem, gMakerObject;
+void RestartControlAnimation(void *control, int animation),
+    ShowControlWithParams(void *control, int direction, int frames, int, int),
+    ResetMenuSoundState(u8 *sound, int frames);
+/* Copies the background (0x3000 bytes at + 0x100) from `source` into
+ * `game` and clears game byte 0x3101 (main 0x0202efe4). */
+void CopyGameBackground(u8 *game, u8 *source);
 }
 
-extern "C" void
-StartCreationRecordPreview(u8 *s, u8 *, int kind, int id) {
-  u8 *r = gSaveManager + 0x13000;
-  CopyMicrogameScriptData(r, target_021a5d24, kind, id);
-  gSaveManagerHigh.rec = r;
-  target_021a2b66 = 0;
-  target_021a2c98 = target_021a2ca8 - 1;
-  RestartControlAnimation(s + 56, 32);
-  *(Callback *)(s + 0xec) = static_cast<Callback>(target_021ecd00[80]);
-  ShowControlWithParams(s + 0x1e414, 2, 16, 1, 1);
-  ResetMenuSoundState(target_020ca010, 16);
+/* The animation the scene's control plays before an imported part is
+ * shown. */
+#define MAKER_ANIMATION_IMPORT 32
+
+/* First button of "Import the background from <game>?": copies the other
+ * game's background (workBuffers[0]) into the game being edited
+ * (workBuffers[1]), makes that game the one edited again and ends the
+ * import, then fades the screen and the music out;
+ * MAKER_CB_BACKGROUND_IMPORTED shows the result. */
+extern "C" void ImportMakerBackground(MicrogameMaker *scene) {
+  u8 *game = gSaveManager + 0x13000; /* workBuffers[1] */
+  CopyGameBackground(game, gMakerImportSource);
+  gSaveManagerHigh.writeRecord = (CreationHeader *)game;
+  gMakerImporting = 0;
+  gMakerObject = gMakerArtItem - 1;
+  RestartControlAnimation(&scene->base.control, MAKER_ANIMATION_IMPORT);
+  SceneCallback done = gMakerCallbacks[MAKER_CB_BACKGROUND_IMPORTED];
+  done.adjust -= SCENE_CALLBACK_ADJUST;
+  scene->base.control.done = done;
+  ShowControlWithParams(&scene->fade, MAKER_FADE_OUT, MAKER_FADE_FRAMES, 1, 1);
+  ResetMenuSoundState(target_020ca010, MAKER_MUSIC_FADE_FRAMES);
 }

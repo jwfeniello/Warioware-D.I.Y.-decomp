@@ -1,25 +1,43 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RefreshMenuRecordAvailability ov002_021e4874_usa_RefreshMenuRecordAvailability
+#define WaitForItemLoad ov002_021e4874_usa_RefreshMenuRecordAvailability
 #define gSaveManager target_021a2d24
-#define IsValidArchiveHeader target_0202da58
+#define UpdateSaveLoad target_0202c054
 #define SetAnimationActive target_0200ee2c
 #define gNoCallback target_020bfc00
-#define UpdateSaveLoad target_0202c054
-#define gSaveManagerHigh target_021cad24
-#define SetAnimationCallback target_0200ee5c
-#define RestartControlAnimation target_0200f274
-#define ShowControlWithParams target_02012198
-#define ResetMenuSoundState target_02005f8c
-#define gMessageBank target_021a2760
-#define GetMenuBadgeIndex target_021ec6dc
-#define GetMessageString target_0200c3cc
-#define ActivateButtonAndPlaySound target_02037bd4
-#define SetSelectionPromptLayout target_02038880
-#define ConfigurePromptWindow_0203812c target_0203812c
-#define MoveControlToControl target_0200ef78
+#define IsValidArchiveHeader target_0202da58
 /* NAMES END */
-typedef unsigned char u8;struct Receiver{u8 base[56];};struct Parent{int entry;};struct Scene:Receiver,Parent{};typedef void(Scene::*Action)();typedef void(Parent::*Callback)();extern "C"{extern Action target_021ecd00[];extern Callback gNoCallback;extern u8 gSaveManager[],target_021b5d24[],target_021a5d24[],gSaveManagerHigh[],target_021a2b66,target_020ca010[];extern int target_021a2ca8,target_021a2c98;void target_0202f1a8(u8*,u8*,int,int,u8*),SetAnimationCallback(u8*,int,Callback),RestartControlAnimation(u8*,int),ShowControlWithParams(u8*,int,int,int,int),ResetMenuSoundState(u8*,int);}
-extern "C"{extern Action target_021ef7c0[];extern int target_021a2cc4;extern u8 gMessageBank[],target_021a5a97[];int GetMenuBadgeIndex(u8*,int),GetMessageString(u8*,int),IsValidArchiveHeader(u8*);u8 UpdateSaveLoad(u8*,u8*);int IsValidArchiveHeader(u8*);void ActivateButtonAndPlaySound(u8*,u8*,int,int,int),SetSelectionPromptLayout(u8*,int,int,int,int,int,int,int,int,u8*,int,int,int,int,int,int,int),ConfigurePromptWindow_0203812c(u8*,u8*,Callback,Callback,Callback,Callback,Callback),MoveControlToControl(u8*,u8*),SetAnimationActive(u8*,int);}
-struct Flags{u8 a:3,loaded:1,refresh:1,b:3;};
+typedef unsigned char u8;
+#include "wwdiy/shop.h"
 
-extern "C" void RefreshMenuRecordAvailability(u8*s,u8*w){u8*record=gSaveManager+0x3000;((Flags*)(s+0x2dc52))->loaded=UpdateSaveLoad(gSaveManager,record);if(!((Flags*)(s+0x2dc52))->loaded)return;((Flags*)(s+0x2dc52))->refresh=1;*(Callback*)(w+92)=gNoCallback;if(!record||!IsValidArchiveHeader(record)){SetAnimationActive(s+0x10f0c,0);s[0x10f2c]|=128;}else{SetAnimationActive(s+0x10f0c,1);s[0x10f2c]&=~128;}}
+/* A callback of the scene's control, as a C++ pointer to member. */
+struct ShopSceneControl { int vtable; };
+typedef void (ShopSceneControl::*ControlCallback)();
+
+extern "C" {
+extern ControlCallback gNoCallback;
+extern u8 gSaveManager[];
+int IsValidArchiveHeader(u8 *);
+u8 UpdateSaveLoad(u8 *, u8 *);
+void SetAnimationActive(MenuSprite *, int);
+}
+
+/* Step run every frame while the chosen item loads into work buffer 0
+ * (steps 53, 77 and 181): SHOP_FLAG_ITEM_READY follows UpdateSaveLoad;
+ * once it reports the load done, sets SHOP_FLAG_10, stops the step, and
+ * enables secondaryActionButtons[3] when the buffer holds a valid creation
+ * (else stops its animation and locks it). */
+extern "C" void WaitForItemLoad(ShopScene *scene, ShopControl *control) {
+  u8 *data = gSaveManager + 0x3000; /* SaveManager.workBuffers[0] */
+  ((ShopFlagBits *)&scene->flags)->itemReady = UpdateSaveLoad(gSaveManager, data);
+  if (!((ShopFlagBits *)&scene->flags)->itemReady)
+    return;
+  ((ShopFlagBits *)&scene->flags)->bit4 = 1;
+  *(ControlCallback *)&control->step = gNoCallback;
+  if (!data || !IsValidArchiveHeader(data)) {
+    SetAnimationActive(&scene->secondaryActionButtons[3], 0);
+    scene->secondaryActionButtons[3].flags |= SCENE_CONTROL_LOCKED;
+  } else {
+    SetAnimationActive(&scene->secondaryActionButtons[3], 1);
+    scene->secondaryActionButtons[3].flags &= ~SCENE_CONTROL_LOCKED;
+  }
+}

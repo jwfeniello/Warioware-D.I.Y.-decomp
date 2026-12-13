@@ -1,32 +1,36 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define StartFadeAndSetCursor_021df264 ov003_021df264_usa_point_update
+#define PressStudioOpen ov003_021df264_usa_point_update
 #define ShowControlWithParams target_02012198
 #define ActivateButtonAndPlaySound target_02037bd4
 /* NAMES END */
+#include "wwdiy/diy_studio.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
-typedef s32 M2C_UNK;
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
+/* The accesses are volatile and the callback is copied as a two-word
+ * struct: the plain forms compile differently. */
+#define VOLATILE(field) (*(volatile __typeof__(field) *)&(field))
 
-extern M2C_UNK target_021dfa00;
+extern s32 gStudioCallbacks[];
 extern s32 ShowControlWithParams();
 extern s32 ActivateButtonAndPlaySound();
 
-void StartFadeAndSetCursor_021df264(void *arg0, s32 arg1) {
+/* The open button (STUDIO_CALLBACK_OPEN): presses it, fades the screen out
+ * and then opens the selected option (STUDIO_CALLBACK_ENTER_OPTION). */
+void PressStudioOpen(DiyStudio *studio, s32 button) {
     s32 outgoing_0;
 
     outgoing_0 = 0;
-    ActivateButtonAndPlaySound((s32) arg0, (void *) arg1, 0U, 1, outgoing_0);
+    ActivateButtonAndPlaySound((s32) studio, (void *) button, 0U, 1, outgoing_0);
     outgoing_0 = 1;
-    ShowControlWithParams((s32) (arg0 + 0x4798), 2, 0x10, 1, (s8) outgoing_0);
+    ShowControlWithParams((s32) &studio->fade, SCENE_FADE_OUT, 0x10, 1, (s8) outgoing_0);
     {
         struct Point { s32 x, y; } point;
-        point.x = VOL_FIELD(&target_021dfa00, s32 *, 8);
-        point.y = VOL_FIELD(&target_021dfa00, s32 *, 0xC) - 0x70;
-        *(struct Point *)&(VOL_FIELD(arg0, s32 *, 0x484C)) = point;
+        point.x = VOLATILE(gStudioCallbacks[STUDIO_CALLBACK_ENTER_OPTION * 2]);
+        point.y = VOLATILE(gStudioCallbacks[STUDIO_CALLBACK_ENTER_OPTION * 2 + 1]) - SCENE_CALLBACK_ADJUST;
+        *(struct Point *)&VOLATILE(studio->fade.done) = point;
     }
 }

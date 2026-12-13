@@ -3,6 +3,7 @@
 #define DrawAnimationNameLabel ov017_021fe188_usa_shared_context
 #define gGraphicsSelectorObject target_021a2ba4
 #define gMessageBank target_021a2760
+#define gSaveWriteRecord target_021cb850
 #define GetObjectArtName target_02031018
 #define GetObjectArtFrameCount target_02031458
 #define GetMessageString target_0200c3cc
@@ -14,7 +15,7 @@ typedef unsigned char u8;
 
 extern u8 gMessageBank[];
 extern s32 gGraphicsSelectorObject; /* object shown in the animation selector */
-extern u8 *target_021cb850; /* the current game: GraphicsAppState.game of 021cad24 */
+extern u8 *gSaveWriteRecord; /* the current game: GraphicsAppState.game of 021cad24 */
 /* The name and the frame count of animation (object, animation). */
 u8 *GetObjectArtName(u8 *, s32, s32);
 s32 GetObjectArtFrameCount(u8 *, s32, s32);
@@ -27,7 +28,7 @@ void DrawSpriteText_020376c4(GraphicsWidget *, u8 *, s32);
 /* Draws the name of the chosen animation of the selector object into
  * framePanelWidgets[1], or message 0x24 when the animation has no frames. */
 void DrawAnimationNameLabel(GraphicsObjectMenu *menu) {
-  u8 **game = &target_021cb850;
+  u8 **game = &gSaveWriteRecord;
   u8 *name;
 
   if (GetObjectArtFrameCount((*game), gGraphicsSelectorObject, menu->animation) != 0) {

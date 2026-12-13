@@ -1,73 +1,81 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SelectMenuCategoryAndRefresh ov002_021e7088_usa_typed_bounded
+#define SetUpViewControls ov002_021e7088_usa_typed_bounded
 #define SetMenuEntryAnimationState target_021eb1ec
-#define RefreshMenuEntryAndChildren target_021ea6d4
-#define RefreshMenuSlotVisibility target_021e72a0
-#define SelectFourOptionMenuEntry target_021e7ba8
-#define SelectMenuCategory target_021e7d4c
-#define SelectSingleMenuOption target_021e7f88
-#define RefreshMenuEntryDisplay target_021e812c
+#define FinishListAnimations target_021ea6d4
 #define SetSceneTransitionMode target_021e8fe4
-#define OpenRecordTileMenu target_021e907c
-#define ConfigureRecordMenuActions target_021e97e8
+#define SetUpShopShelf target_021e72a0
+#define SelectHomeOption target_021e7ba8
+#define SelectBoothOption target_021e7d4c
+#define SelectRankingBoothOption target_021e7f88
+#define OpenSalesRanking target_021e812c
+#define OpenStageMenu target_021e907c
+#define SetUpShelfView target_021e97e8
 /* NAMES END */
 typedef unsigned int u32;
 typedef unsigned char u8;
+#include "wwdiy/shop.h"
 
-extern u8 target_021a2bdc[];
-extern u8 target_021a2be0[];
-extern u8 target_021a2c7c[];
-extern u8 target_021a2cc0[];
-extern u8 target_021a2cc4[];
-extern void RefreshMenuSlotVisibility();
-extern void SelectFourOptionMenuEntry();
-extern void SelectMenuCategory();
-extern void SelectSingleMenuOption();
-extern void RefreshMenuEntryDisplay();
+extern u8 target_021a2bdc[];   /* gShopBooth */
+extern u8 target_021a2be0[];   /* gShopOption */
+extern u8 target_021a2c7c[];   /* gShopShelfPage */
+extern u8 target_021a2cc0[];   /* gShopEntryTab */
+extern u8 target_021a2cc4[];   /* gShopSlot */
+extern void SetUpShopShelf();
+extern void SelectHomeOption();
+extern void SelectBoothOption();
+extern void SelectRankingBoothOption();
+extern void OpenSalesRanking();
 extern void SetSceneTransitionMode();
-extern void OpenRecordTileMenu();
-extern void ConfigureRecordMenuActions();
-extern void RefreshMenuEntryAndChildren();
+extern void OpenStageMenu();
+extern void SetUpShelfView();
+extern void FinishListAnimations();
 extern void SetMenuEntryAnimationState();
 
-void  SelectMenuCategoryAndRefresh(void *a1, unsigned int a2)
+/* Sets up the controls of view `view` (enum ShopView) from the kept
+ * globals and ends their animations: 1 the home options (gShopBooth),
+ * 2 a booth's options (gShopOption), 3 booth 3's option, 4 the shelf, 5
+ * the sales ranking (gShopShelfPage, gShopEntryTab, gShopSlot), 6 view 6
+ * (SetSceneTransitionMode), 7 the stage menu (gShopSlot). Views 2, 3, 5,
+ * 6 and 7 first call SetMenuEntryAnimationState(1, 1). Other views do
+ * nothing. The globals are read through byte arrays as the matched code
+ * was written. */
+void  SetUpViewControls(ShopScene *scene, unsigned int view)
 {
-  switch ( a2 )
+  switch ( view )
   {
-    case 1u:
-      SelectFourOptionMenuEntry(a1, (*(u32 *)target_021a2bdc), 1);
-      RefreshMenuEntryAndChildren(a1, (char *)a1 + 66164);
+    case SHOP_VIEW_HOME_OPEN:
+      SelectHomeOption(scene, (*(u32 *)target_021a2bdc), 1);
+      FinishListAnimations(scene, &scene->pairList);
       break;
-    case 2u:
-      SetMenuEntryAnimationState(a1, 1, 1);
-      SelectMenuCategory(a1, (*(u32 *)target_021a2be0), 1);
-      RefreshMenuEntryAndChildren(a1, (char *)a1 + 67116);
+    case SHOP_VIEW_BOOTH:
+      SetMenuEntryAnimationState(scene, 1, 1);
+      SelectBoothOption(scene, (*(u32 *)target_021a2be0), 1);
+      FinishListAnimations(scene, &scene->actionList);
       break;
-    case 3u:
-      SetMenuEntryAnimationState(a1, 1, 1);
-      SelectSingleMenuOption(a1, (*(u32 *)target_021a2be0), 1);
-      RefreshMenuEntryAndChildren(a1, (char *)a1 + 67116);
+    case SHOP_VIEW_FOURTH_BOOTH:
+      SetMenuEntryAnimationState(scene, 1, 1);
+      SelectRankingBoothOption(scene, (*(u32 *)target_021a2be0), 1);
+      FinishListAnimations(scene, &scene->actionList);
       break;
-    case 4u:
-      RefreshMenuSlotVisibility(a1, 0, 0, 0);
-      ConfigureRecordMenuActions(a1, 1, 1);
-      RefreshMenuEntryAndChildren(a1, (char *)a1 + 68068);
+    case SHOP_VIEW_SHELF:
+      SetUpShopShelf(scene, 0, 0, 0);
+      SetUpShelfView(scene, 1, 1);
+      FinishListAnimations(scene, &scene->secondaryActionList);
       break;
-    case 5u:
-      SetMenuEntryAnimationState(a1, 1, 1);
-      RefreshMenuEntryDisplay(a1, (*(u32 *)target_021a2c7c), (*(u32 *)target_021a2cc0), (*(u32 *)target_021a2cc4));
+    case SHOP_VIEW_RANKING:
+      SetMenuEntryAnimationState(scene, 1, 1);
+      OpenSalesRanking(scene, (*(u32 *)target_021a2c7c), (*(u32 *)target_021a2cc0), (*(u32 *)target_021a2cc4));
       break;
-    case 6u:
-      SetMenuEntryAnimationState(a1, 1, 1);
-      SetSceneTransitionMode(a1, (*(u32 *)target_021a2c7c));
+    case SHOP_VIEW_6:
+      SetMenuEntryAnimationState(scene, 1, 1);
+      SetSceneTransitionMode(scene, (*(u32 *)target_021a2c7c));
       break;
-    case 7u:
-      SetMenuEntryAnimationState(a1, 1, 1);
-      OpenRecordTileMenu(a1, (*(u32 *)target_021a2cc4));
+    case SHOP_VIEW_STAGES:
+      SetMenuEntryAnimationState(scene, 1, 1);
+      OpenStageMenu(scene, (*(u32 *)target_021a2cc4));
       break;
     default:
       return;
   }
 }
-

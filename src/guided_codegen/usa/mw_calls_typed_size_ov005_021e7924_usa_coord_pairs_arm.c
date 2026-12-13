@@ -6,7 +6,7 @@
 #define SelectTransferDialogSprites target_021fc8ec
 #define ShowTransferMenuPrompt target_021fcb2c
 #define RequestTransferChannelItem target_021ff748
-#define ConfigurePromptWindow_020386ec target_020386ec_a296093163
+#define ShowPromptPlain target_020386ec_a296093163
 #define StartTransferPromptAction target_021fc26c_a3935904891
 /* NAMES END */
 typedef unsigned int u32;
@@ -26,7 +26,7 @@ void ShowTransferMenuPrompt(void *, s8 *, void *, void *);
 void RequestTransferChannelItem(void *, s8);
 
 void ShowTransferPromptMessage(void *arg0) {
-    extern void ConfigurePromptWindow_020386ec(void *, void *, Copy2);
+    extern void ShowPromptPlain(void *, void *, Copy2);
     extern void StartTransferPromptAction(void *, Copy2);
     Copy2 local_0_2;
 
@@ -38,7 +38,7 @@ void ShowTransferPromptMessage(void *arg0) {
     ShowTransferMenuPrompt(arg0, GetMessageString(&gMessageBank, 0x70048), temp_r5, arg0 + 0x28B4C);
     local_0_2 = M2C_FIELD(&target_02204fa0, const Copy2 *, 0xF28);
     local_0_2.word[1] = local_0_2.word[1] - 0x70;
-    ConfigurePromptWindow_020386ec(arg0, temp_r5, local_0_2);
+    ShowPromptPlain(arg0, temp_r5, local_0_2);
     M2C_FIELD(arg0, s8 *, 0x25B4) = 1;
     StartTransferPromptAction(arg0, M2C_FIELD(&target_02205ec0, const Copy2 *, 0x0));
 }

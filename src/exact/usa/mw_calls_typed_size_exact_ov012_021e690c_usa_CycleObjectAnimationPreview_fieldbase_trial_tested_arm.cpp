@@ -9,8 +9,62 @@
 #define WritePackedTileRegion target_01ff8bc4
 #define UploadSpriteTilesToVram target_020087c8
 /* NAMES END */
-typedef unsigned char u8;struct Canvas{int header;u8*pixels;int bytes;u8 rest[28];};struct Widget{u8 prefix[200],image[168];};extern "C"{extern u8 gSaveManagerHigh[],target_020c0544[],target_020c0588[];extern int target_021a2c98;u8*DynamicCast(u8*,u8*,u8*,int),*GetObjectFrameTiles_02031498(u8*,int,int,int);int GetObjectArtFrameCount(u8*,int,int),GetSpriteTileNumber(u8*);void WritePackedTileRegion(Canvas*,u8*),UploadSpriteTilesToVram(int,u8*,int,int,int),SetSpriteAnimationIndex(u8*,short);}
+typedef unsigned char u8;
+#include "wwdiy/microgame_maker.h"
+extern "C" {
+extern u8 gSaveManagerHigh[];
+/* RTTI descriptors: the control's class and the sprite class it is cast
+ * to. */
+extern u8 target_020c0544[], target_020c0588[];
+extern int gMakerObject;
+u8 *DynamicCast(u8 *object, u8 *fromType, u8 *toType, int);
+u8 *GetObjectFrameTiles_02031498(u8 *game, int object, int animation, int frame);
+int GetObjectArtFrameCount(u8 *game, int object, int animation), GetSpriteTileNumber(u8 *image);
+void WritePackedTileRegion(CanvasSurface *canvas, u8 *tiles),
+    UploadSpriteTilesToVram(int target, u8 *pixels, int offset, int size, int),
+    SetSpriteAnimationIndex(u8 *image, short animation);
+}
 
-extern "C" void CycleObjectAnimationPreview(u8*s,u8*b){u8* control=b;if(control)control=DynamicCast(control,target_020c0544,target_020c0588,-1);if(!control)return;u8**owner=(u8**)(gSaveManagerHigh+0xb2c);int count=GetObjectArtFrameCount(*owner,target_021a2c98,b[188]);if(!count)return;
-if(count==1)((int*)(s+0x1e804))[b[188]]=0;else{int*frames=(int*)(s+0x1e804);frames[b[188]]++;int idx=b[188];while(frames[idx]>count-1)frames[idx]-=count;while(frames[idx]<0)frames[idx]+=count;}
-int slot=b[188];int current=((int*)(s+0x1e804))[slot];WritePackedTileRegion(&((Canvas*)(s+0x24d8))[slot],GetObjectFrameTiles_02031498(*owner,target_021a2c98,slot,current));int shift=((unsigned short)GetSpriteTileNumber(((Widget*)(s+0xed44))[b[188]].image))<<7;Canvas*c=&((Canvas*)(s+0x24d8))[b[188]];UploadSpriteTilesToVram(40,c->pixels,shift,c->bytes,0);for(int i=0;i<4;i++){SetSpriteAnimationIndex(((Widget(*)[4])(s+0xf304))[b[188]][i].image,i<count?i+222:i+230);}SetSpriteAnimationIndex(((Widget(*)[4])(s+0xf304))[b[188]][current].image,current+226);}
+/* The image of a sprite, added after the sprite's address: `->image`
+ * folds 0xC8 into the array's base and the code differs. */
+#define IMAGE_OF(sprite) ((u8 *)(sprite) + 0xC8)
+
+/* Callback of an animation preview of the object shown (the preview's id
+ * is the animation): when the control is a sprite and the animation has
+ * frames, shows its next frame (wrapping around), uploads the frame's
+ * picture to the preview's sprite tiles on the sub screen and marks the
+ * frames: used, missing, and the one shown. */
+extern "C" void CycleObjectAnimationPreview(MicrogameMaker *scene, MakerWidget *preview) {
+  MakerWidget *control = preview;
+  if (control)
+    control = (MakerWidget *)DynamicCast((u8 *)control, target_020c0544, target_020c0588, -1);
+  if (!control)
+    return;
+  u8 **game = (u8 **)(gSaveManagerHigh + MAKER_GAME_OFFSET);
+  int count = GetObjectArtFrameCount(*game, gMakerObject, preview->id);
+  if (!count)
+    return;
+  if (count == 1)
+    scene->previewFrame[preview->id] = 0;
+  else {
+    int *frames = scene->previewFrame;
+    frames[preview->id]++;
+    int animation = preview->id;
+    while (frames[animation] > count - 1)
+      frames[animation] -= count;
+    while (frames[animation] < 0)
+      frames[animation] += count;
+  }
+  int animation = preview->id;
+  int frame = scene->previewFrame[animation];
+  WritePackedTileRegion(&scene->animationFrames[animation],
+                        GetObjectFrameTiles_02031498(*game, gMakerObject, animation, frame));
+  int offset = ((unsigned short)GetSpriteTileNumber(IMAGE_OF(&scene->animationPreviews[preview->id]))) << 7;
+  CanvasSurface *picture = &scene->animationFrames[preview->id];
+  UploadSpriteTilesToVram(GRAPHICS_SUB_ENGINE | GRAPHICS_OBJ, picture->pixels, offset, picture->size, 0);
+  for (int i = 0; i < MAKER_FRAMES; i++) {
+    SetSpriteAnimationIndex(IMAGE_OF(&scene->frameMarks[preview->id][i]),
+                            i < count ? i + FRAME_MARK_USED : i + FRAME_MARK_EMPTY);
+  }
+  SetSpriteAnimationIndex(IMAGE_OF(&scene->frameMarks[preview->id][frame]), frame + FRAME_MARK_SHOWN);
+}

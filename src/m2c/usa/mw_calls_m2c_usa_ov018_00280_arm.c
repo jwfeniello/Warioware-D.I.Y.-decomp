@@ -15,7 +15,10 @@
 #define gMusicSong target_021a2c1c
 #define gEditLock target_021a2c24
 #define RequestSceneMode target_02002298
-#define SetSpriteAnimation target_02002288
+#define gShopEntryBooth target_021a2b94
+#define gShopEntryMode target_021a2c60
+#define gShopFreshEntry target_020c0b55
+#define ReplaceSceneMode target_02002288
 #define gMusicEditPatternIndex target_021a2bac
 #define gArrangementSelectedSlot target_021a2bfc
 #define ClearSlotFlag target_02031f8c
@@ -29,21 +32,21 @@ typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/music_editor.h"
 
- SetSpriteAnimation();
+ ReplaceSceneMode();
  RequestSceneMode();
  ClearSlotFlag();
  SaveSongUndoSnapshot();
 extern u8 gSaveManagerHigh[];
 extern s32 target_020c0b60;
-extern s32 target_021a2b94;
+extern s32 gShopEntryBooth;
 extern s32 target_021a2b98;
 extern s32 target_021a2be8;
 extern s32 target_021a2c20;
 extern s32 gEditLock; /* edit lock, MUSIC_EDIT_* */
 extern s32 target_021a2c40;
 extern s32 target_021a2c4c;
-extern s32 target_021a2c60;
-extern s8 target_020c0b55;
+extern s32 gShopEntryMode;
+extern s8 gShopFreshEntry;
 extern s8 target_020c0b56;
 extern s8 target_021a2b67;
 extern s8 target_021a2b68;
@@ -66,14 +69,14 @@ s32 IsArrangementModeAtMost2(void) {
     return 0;
 }
 
-/* Calls SetSpriteAnimation(scene manager, 4) and sets several scene
+/* Calls ReplaceSceneMode(scene manager, 4) and sets several scene
  * globals. */
 void ExitMusicEditorToSceneMode4_Style3(ArrangementScene *scene) {
-    SetSpriteAnimation(scene->sceneManager, 4);
-    target_021a2b94 = 0;
+    ReplaceSceneMode(scene->sceneManager, 4);
+    gShopEntryBooth = 0;
     target_021a2b98 = 3;
-    target_021a2c60 = 2;
-    target_020c0b55 = 0;
+    gShopEntryMode = 2;
+    gShopFreshEntry = 0;
     target_021a2b67 = 1;
     target_020c0b56 = 1;
     target_021a2b68 = 1;
@@ -91,10 +94,10 @@ s32 GetShownSongOption(ArrangementScene *scene) {
 /* Requests scene mode 4 and sets several scene globals. */
 void ExitMusicEditorToSceneMode4_Style5_Flag1(ArrangementScene *scene) {
     RequestSceneMode(scene->sceneManager, 4);
-    target_021a2b94 = 1;
+    gShopEntryBooth = 1;
     target_021a2b98 = 5;
-    target_021a2c60 = 2;
-    target_020c0b55 = 1;
+    gShopEntryMode = 2;
+    gShopFreshEntry = 1;
     target_021a2b67 = 1;
     target_020c0b56 = 1;
     target_021a2b68 = 1;
@@ -136,10 +139,10 @@ s32 IsSoundOptionFlag3Clear(void) {
 /* Requests scene mode 4 and sets several scene globals. */
 void ExitMusicEditorToSceneMode4_Style5(ArrangementScene *scene) {
     RequestSceneMode(scene->sceneManager, 4);
-    target_021a2b94 = 1;
+    gShopEntryBooth = 1;
     target_021a2b98 = 5;
-    target_021a2c60 = 2;
-    target_020c0b55 = 0;
+    gShopEntryMode = 2;
+    gShopFreshEntry = 0;
     target_021a2b67 = 1;
     target_020c0b56 = 1;
     target_021a2b68 = 1;

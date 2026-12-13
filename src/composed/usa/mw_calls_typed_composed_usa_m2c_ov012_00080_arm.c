@@ -1,51 +1,53 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SelectCreationModeTab ov012_021e7b80_usa_m2c_composed
-#define SetSelectionAndStopAnim target_021e7c18
+#define ChooseMakerItemIcon ov012_021e7b80_usa_m2c_composed
+#define SetMakerItemIcon target_021e7c18
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_maker.h"
 
-extern s32 target_021a2bd4;
-extern s32 target_021a2ca4;
-extern s32 target_021a2ca8;
-void SetSelectionAndStopAnim();
+extern s32 gMakerInfoItem;
+extern s32 gMakerAssemblyItem;
+extern s32 gMakerArtItem;
+void SetMakerItemIcon();
 
-void SelectCreationModeTab(void *arg0) {
-    s16 temp_r1;
-    s32 var_r1;
-    s32 var_r1_2;
+/* Picks the item icon for the tab and item shown (gMakerItemIcon): the
+ * background or an object on the art tab, the music icon, the assembly
+ * item's or the info item's icon. */
+void ChooseMakerItemIcon(MicrogameMaker *scene) {
+    s16 tab;
+    s32 icon;
+    s32 infoIcon;
 
-    temp_r1 = M2C_FIELD(arg0, s16 *, 0x296A);
-    switch (temp_r1) {
-    case 0:
-        if (target_021a2ca8 == 0) {
-            var_r1 = 1;
+    tab = scene->tabGroup.selected;
+    switch (tab) {
+    case MAKER_TAB_ART:
+        if (gMakerArtItem == MAKER_ART_BACKGROUND) {
+            icon = MAKER_ICON_BACKGROUND;
         } else {
-            var_r1 = 2;
+            icon = MAKER_ICON_OBJECT;
         }
-        SetSelectionAndStopAnim(arg0, var_r1);
+        SetMakerItemIcon(scene, icon);
         return;
-    case 1:
-        SetSelectionAndStopAnim(arg0, 3);
+    case MAKER_TAB_MUSIC:
+        SetMakerItemIcon(scene, MAKER_ICON_MUSIC);
         return;
-    case 2:
-        SetSelectionAndStopAnim(arg0, target_021a2ca4 + 4);
+    case MAKER_TAB_ASSEMBLY:
+        SetMakerItemIcon(scene, gMakerAssemblyItem + MAKER_ICON_ASSEMBLY);
         return;
-    case 3:
-        if (target_021a2bd4 == 0) {
-            var_r1_2 = 7;
+    case MAKER_TAB_INFO:
+        if (gMakerInfoItem == 0) {
+            infoIcon = MAKER_ICON_INFO;
         } else {
-            var_r1_2 = 8;
+            infoIcon = MAKER_ICON_INFO + 1;
         }
-        SetSelectionAndStopAnim(arg0, var_r1_2);
+        SetMakerItemIcon(scene, infoIcon);
         return;
     default:
-        SetSelectionAndStopAnim(arg0, 0);
+        SetMakerItemIcon(scene, 0);
         return;
     }
 }
-

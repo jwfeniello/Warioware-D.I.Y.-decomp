@@ -8,6 +8,7 @@
 #define gScreens target_020c94f4
 #define SetSpriteAnimParams target_020118bc
 #define gEditLock target_021a2c24
+#define gSaveWriteRecord target_021cb850
 #define SetWidgetPositionX target_0200f5e0
 #define SetSceneLayerParams target_02008ddc
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -88,7 +89,7 @@
 #define InitSceneSubobjectD4C target_02039934
 #define InitSceneScriptControls target_02039d9c
 #define HideControlAndRefresh target_02045e50
-#define InitSceneScriptSpriteControl target_02046ca8
+#define SetUpEventProcSprite target_02046ca8
 #define SelectSecondEditorTab target_021e8338
 #define SetEditorPlaybackSpeedWidget target_021e9a38
 #define LoadEditorBackgrounds target_021f168c
@@ -163,7 +164,7 @@ extern "C" u8 gSubBg1[];
 extern "C" u8 target_021a0b5c[];
 extern "C" u8 gMessageBank[];
 extern "C" u8 gEditLock[];
-extern "C" u8 target_021cb850[];
+extern "C" u8 gSaveWriteRecord[];
 extern "C" u8 target_02208a3c[];
 extern "C" u8 target_02208a7c[];
 extern "C" u8 target_02208abc[];
@@ -282,7 +283,7 @@ extern "C" void HideElementAtD4C(...);
 extern "C" void InitSceneSubobjectD4C(...);
 extern "C" void InitSceneScriptControls(...);
 extern "C" void HideControlAndRefresh(...);
-extern "C" void InitSceneScriptSpriteControl(...);
+extern "C" void SetUpEventProcSprite(...);
 extern "C" void SelectSecondEditorTab(...);
 extern "C" void SetEditorPlaybackSpeedWidget(...);
 extern "C" void LoadEditorBackgrounds(...);
@@ -367,19 +368,19 @@ extern "C" void SceneInit_021e078c(undefined *arg0)
   LoadScreenTilemap(arg0 + 0x29b0,((u32)target_0220f2f4),0,0);
   LoadScreenTilemap(arg0 + 0x29c4,((u32)target_0220f308),0,0);
   LoadSceneExtendedPalettes();
-  RebuildObjectOrder((*(u32 * *)target_021cb850));
+  RebuildObjectOrder((*(u32 * *)gSaveWriteRecord));
   ((DispatchSlot2 *)((arg0 + 0x5db80)))->method_2();
-  SetMicrogameDisplayGame(arg0 + 0x5db80,(int)(*(u32 * *)target_021cb850),0x18);
+  SetMicrogameDisplayGame(arg0 + 0x5db80,(int)(*(u32 * *)gSaveWriteRecord),0x18);
   *(undefined **)(arg0 + 0x5ec60) = arg0 + 0x27390;
   *(undefined4 *)(arg0 + 0x5db90) = 1;
   *(undefined4 *)(arg0 + 0x5db94) = 1;
   *(undefined4 *)(arg0 + 0x5ecfc) = 2;
   RebuildObjectAnimationTiles(arg0 + 0x5db80);
   ((DispatchSlot2 *)((arg0 + 0x5ed08)))->method_2();
-  SetMicrogameDisplayGame(arg0 + 0x5ed08,(int)(*(u32 * *)target_021cb850),0x28);
+  SetMicrogameDisplayGame(arg0 + 0x5ed08,(int)(*(u32 * *)gSaveWriteRecord),0x28);
   iVar5 = NextMicrogameRandomValue(&(*(u32 *)gRandom));
   ResetMicrogameRuntime(arg0 + 0x2b99c,iVar5);
-  *(undefined **)(arg0 + 0x2b99c) = (unsigned char *)((*(u32 * *)target_021cb850));
+  *(undefined **)(arg0 + 0x2b99c) = (unsigned char *)((*(u32 * *)gSaveWriteRecord));
   arg0[0x2b9c1] = 1;
   puVar4 = arg0;
   if (arg0 != (undefined *)0x0) {
@@ -645,7 +646,7 @@ extern "C" void SceneInit_021e078c(undefined *arg0)
   arg0[0x63d0] = arg0[0x63d0] | 0x80;
   SetEntryAnimation(arg0 + 0x68d8,0,*(int *)(arg0 + 0x2b748) << 1);
   *(undefined4 *)(arg0 + 0x69cc) = 0;
-  SetEntryAnimation(arg0 + 0x65f8,0,(uint)(((u8 *)*(u32 * *)target_021cb850)[0xe605] == '\x01'));
+  SetEntryAnimation(arg0 + 0x65f8,0,(uint)(((u8 *)*(u32 * *)gSaveWriteRecord)[0xe605] == '\x01'));
   SetControlVisibility(arg0 + 0x6d28,0);
   iVar5 = 0;
   arg0[0x6eb8] = arg0[0x6eb8] & 0xdf;
@@ -1074,7 +1075,7 @@ extern "C" void SceneInit_021e078c(undefined *arg0)
     ((DispatchSlot14 *)((arg0 + 0x2b2b4)))->method_14(&(*(u8 *)target_02208a7c), puVar4);
     SetControlVisibility(arg0 + 0x2b2b4,0);
     arg0[0x2b2cc] = 1;
-    InitSceneScriptSpriteControl(arg0 + 0x2b424,*(int *)(arg0 + 0x24e0),*(int *)(arg0 + 0x24e4),0,0x7a);
+    SetUpEventProcSprite(arg0 + 0x2b424,*(int *)(arg0 + 0x24e0),*(int *)(arg0 + 0x24e4),0,0x7a);
     puVar4 = arg0;
     if (arg0 != (undefined *)0x0) {
       puVar4 = arg0 + 0x38;
@@ -1124,12 +1125,12 @@ extern "C" void SceneInit_021e078c(undefined *arg0)
   *(undefined4 *)(arg0 + 0x2b894) = 0xe0;
   *(undefined4 *)(arg0 + 0x2b898) = 0x20;
   *(undefined4 *)(arg0 + 0x2b89c) = 0xa0;
-  iVar5 = HasBackgroundPixels((*(u32 * *)target_021cb850));
+  iVar5 = HasBackgroundPixels((*(u32 * *)gSaveWriteRecord));
   if (iVar5 == 0) {
     FillCanvasRect(arg0 + 0x2b878,0x20,0x20,0xc0,0x80,0xe);
   }
   else {
-    WritePackedTileRegion(arg0 + 0x2b878,(u8 *)(*(u32 * *)target_021cb850) + 0x100);
+    WritePackedTileRegion(arg0 + 0x2b878,(u8 *)(*(u32 * *)gSaveWriteRecord) + 0x100);
   }
   InitPreviewDescriptor(arg0 + 0x2b978,(int)(arg0 + 0x2b878),0x17,1);
   InitPreviewDescriptor(arg0 + 0x2b984,(int)(arg0 + 0x2b878),0x27,1);
@@ -1143,7 +1144,7 @@ extern "C" void SceneInit_021e078c(undefined *arg0)
   }
   SeekControlAnimationToEnd(arg0 + 0x3088);
   SeekControlAnimationToEnd(arg0 + 0x31f8);
-  iVar5 = HasAnyMicrogameObject((int)(*(u32 * *)target_021cb850));
+  iVar5 = HasAnyMicrogameObject((int)(*(u32 * *)gSaveWriteRecord));
   if (iVar5 == 0) {
     SelectSecondEditorTab(arg0,(undefined *)0x0);
   }

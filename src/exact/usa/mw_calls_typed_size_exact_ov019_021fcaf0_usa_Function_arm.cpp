@@ -4,6 +4,7 @@
 #define SetControlVisibility target_0200ea20
 #define CountActiveMicrogameObjects target_020313b4
 #define GetMicrogameObjectSlotOrder target_02031618
+#define gSaveWriteRecord target_021cb850
 #define RestartMicrogameRuntime target_01ff9d5c
 #define UpdatePreviewTimeDisplay target_021e9c3c
 #define IsObjectRuleSlotUsed target_02030a34
@@ -33,7 +34,7 @@ struct PanelObject {
 #define CENTRE_MARKER_ANIMATION 0x51
 
 extern "C" {
-extern u8 *target_021cb850;  /* CurrentGame: the game being edited */
+extern u8 *gSaveWriteRecord;  /* CurrentGame: the game being edited */
 void RestartMicrogameRuntime(MicrogameRuntime *);
 void SetControlVisibility(void *control, s32 visible);
 void UpdatePreviewTimeDisplay(MicrogameEditor *);
@@ -73,7 +74,7 @@ extern "C" void RebuildEditorObjectDrawList(MicrogameEditor *editor)
     UpdatePreviewTimeDisplay(editor);
     ((PanelObject *)&editor->firstTabPanel)->slot18();
     AttachChildToVector_02010eb0(&editor->firstTabPanel, editor->widget7CA0);
-    game = &target_021cb850;
+    game = &gSaveWriteRecord;
     for (i = 0; i < EDITOR_OBJECTS; i++) {
         if (IsObjectRuleSlotUsed(*game, i, 0) == 0)
             AttachChildToVector_02010eb0(&editor->firstTabPanel, &editor->stageDisplay.sprites[i]);

@@ -9,6 +9,8 @@
 #define IsPatternInUse target_021ed3c8
 #define SetArrangementMode target_021f66a4
 #define MoveArrangementPlaybackToSlot target_021f6550
+#define gSaveWorkBuffer target_021a5d24
+#define gShopRecordSong target_021a5e24
 #define InitSongArrangementScene target_021ed9a0
 #define ResetArrangementPlaybackView target_021f5fec
 #define UpdateSongLengthTimeDigits target_021f38f0
@@ -75,8 +77,8 @@ extern "C" s32 target_021a2c0c;     /* track copied in the track copy mode */
 extern "C" s32 gArrangementHighlightedSlot;     /* highlighted slot in mode 5 */
 extern "C" u8 target_021a2b6a;      /* tempo shown for the other song (GetCurrentSoundSelectionByte) */
 extern "C" u8 target_021a2b60;      /* option shown for the other song (GetCurrentSoundSelectionValue) */
-extern "C" u8 target_021a5d24[];    /* another record; its song is at +0x100 */
-extern "C" u8 target_021a5e24[];
+extern "C" u8 gSaveWorkBuffer[];    /* another record; its song is at +0x100 */
+extern "C" u8 gShopRecordSong[];
 extern "C" u8 gMessageBank[];
 extern "C" WidgetLayoutFromX gArrangementLayoutX[];
 
@@ -86,8 +88,8 @@ extern "C" WidgetLayoutFromX gArrangementLayoutX[];
 /* Sets up the song arrangement screen. If gMusicSong is not set yet, it
  * becomes the song of the current record (address at
  * data_021cad24 + 0xB2C, song at +0x100). If the previous scene was 10,
- * the scene shows the song at target_021a5e24 instead (record
- * target_021a5d24) and sets otherSongShown. In that case, or if
+ * the scene shows the song at gShopRecordSong instead (record
+ * gSaveWorkBuffer) and sets otherSongShown. In that case, or if
  * target_021a2b75 is set, the scene goes to ARRANGE_HIGHLIGHTING with
  * prompt 0x16000C, and the first slot whose pattern is in use
  * (IsPatternInUse) is highlighted and selected.
@@ -130,8 +132,8 @@ extern "C" void EnterSongArrangementScene(ArrangementScene *scene)
         gArrangementHighlightedSlot = 0;
         target_021a2b6a = 6;
         target_021a2b60 = 0;
-        target_021a2c20 = target_021a5d24;
-        gMusicSong = (MusicSong *)target_021a5e24;
+        target_021a2c20 = gSaveWorkBuffer;
+        gMusicSong = (MusicSong *)gShopRecordSong;
     }
     InitSongArrangementScene(scene);
     ResetArrangementPlaybackView(scene);

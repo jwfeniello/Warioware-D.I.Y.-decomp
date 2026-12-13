@@ -12,6 +12,7 @@
 #define MemCopy32 target_020955c4
 /* NAMES END */
 #include "src/guided_codegen/usa/text_direction.h"
+#include "wwdiy/menu_ui.h"
 extern "C" {
 int GetSpriteTileNumber(u8 *);
 void NNS_G2dCharCanvasInitForOBJ1D(CharCanvas *, u8 *, int, int, int);
@@ -20,42 +21,49 @@ Direction NNSi_G2dGetTextDirection(void *);
 void NNSi_G2dTextCanvasDrawText(TextCanvas *, int, int, int, int, const char *, Direction);
 }
 
-struct SpriteBuffer {
-  int state;
-  u8 *pixels;
-  u8 reserved[32];
-};
-extern "C" void CountUtf8Characters(const char *), ConstructImageBuffer(SpriteBuffer *),
-    InitCanvasSurface(SpriteBuffer *, int, int), DestructImageBuffer(SpriteBuffer *),
+extern "C" void CountUtf8Characters(const char *), ConstructImageBuffer(CanvasSurface *),
+    InitCanvasSurface(CanvasSurface *, int, int), DestructImageBuffer(CanvasSurface *),
     MemCopy32(const u8 *, u8 *, int);
+/* A colour index map applied to every pixel when `remap` is set. */
 extern "C" u8 target_020b7f0c[];
 
+#define SPRITE_TEXT_COLUMNS 32         /* the text image, in characters */
+#define SPRITE_TEXT_ROWS 4
+/* 32 x 4 characters of 32 bytes (4 bits per pixel). */
+#define SPRITE_TEXT_BYTES 4096
+#define SPRITE_ENGINE_MASK (GRAPHICS_MAIN_ENGINE | GRAPHICS_SUB_ENGINE)
+
+/* Draws `text` centred at x 128, y 16 in `color` into a 32 x 4-character
+ * image, optionally maps every pixel through the table at 020b7f0c, and
+ * copies the image to the sprite's OBJ characters (main or sub VRAM by the
+ * sprite's target) or, if given, to `destination`'s pixels. */
 extern "C" void DrawRemappedSpriteText(
-    u8 *sprite, void *font, const char *text, SpriteBuffer *destinationBuffer,
+    MenuSprite *sprite, void *font, const char *text, CanvasSurface *destination,
     int color, u8 remap) {
-  CharCanvas chars;
+  CharCanvas characters;
   TextCanvas canvas;
-  SpriteBuffer buffer;
+  CanvasSurface image;
   CountUtf8Characters(text);
-  int tile = GetSpriteTileNumber(sprite + 0xc8);
-  unsigned base = ((*(short *)(sprite + 0x16c) & 0x30) == 0x10)
-                      ? 0x6400000 + tile * 128
-                      : 0x6600000 + tile * 128;
-  u8 *dest = (u8 *)base;
-  if (destinationBuffer)
-    dest = destinationBuffer->pixels;
-  ConstructImageBuffer(&buffer);
-  InitCanvasSurface(&buffer, 32, 4);
-  NNS_G2dCharCanvasInitForOBJ1D(&chars, buffer.pixels, 32, 4, 4);
-  chars.methods->clear(&chars, 0);
-  NNS_G2dTextCanvasInit(&canvas, &chars, font, 0, 1);
-  NNSi_G2dTextCanvasDrawText(&canvas, 128, 16, color, 0x212, text,
+  int tile = GetSpriteTileNumber(sprite->image);
+  unsigned base = ((sprite->target & SPRITE_ENGINE_MASK) == GRAPHICS_MAIN_ENGINE)
+                      ? SCENE_MAIN_OBJ_VRAM + tile * SCENE_OBJ_TILE_BYTES
+                      : SCENE_SUB_OBJ_VRAM + tile * SCENE_OBJ_TILE_BYTES;
+  u8 *out = (u8 *)base;
+  if (destination)
+    out = destination->pixels;
+  ConstructImageBuffer(&image);
+  InitCanvasSurface(&image, SPRITE_TEXT_COLUMNS, SPRITE_TEXT_ROWS);
+  NNS_G2dCharCanvasInitForOBJ1D(&characters, image.pixels, SPRITE_TEXT_COLUMNS,
+                                SPRITE_TEXT_ROWS, MENU_CHAR_COLORMODE_16);
+  characters.methods->clear(&characters, 0);
+  NNS_G2dTextCanvasInit(&canvas, &characters, font, 0, 1);
+  NNSi_G2dTextCanvasDrawText(&canvas, 128, 16, color, MENU_TEXT_CENTERED, text,
                   NNSi_G2dGetTextDirection(canvas.font));
   if (remap) {
-    u8 *p = buffer.pixels;
-    for (int i = 0; i < 4096; i++, p++)
+    u8 *p = image.pixels;
+    for (int i = 0; i < SPRITE_TEXT_BYTES; i++, p++)
       *p = target_020b7f0c[*p];
   }
-  MemCopy32(buffer.pixels, dest, 4096);
-  DestructImageBuffer(&buffer);
+  MemCopy32(image.pixels, out, SPRITE_TEXT_BYTES);
+  DestructImageBuffer(&image);
 }

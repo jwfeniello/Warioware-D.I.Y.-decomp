@@ -5,6 +5,7 @@
 #define GetMessageString target_0200c3cc
 #define DrawEditorPromptBackground target_02038ca0
 #define ClampUnsigned_021e389c target_021e389c
+#define gSaveWriteRecord target_021cb850
 #define IsObjectRuleSlotUsed target_02030a34
 #define CountActiveMicrogameObjects target_020313b4
 #define SetControlVisibility target_0200ea20
@@ -19,7 +20,7 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
 extern "C" {
-extern u8 *target_021cb850;  /* CurrentGame: the game being edited */
+extern u8 *gSaveWriteRecord;  /* CurrentGame: the game being edited */
 extern u8 gMessageBank[];
 int ReadRuleBits(const void *bits, int start, int width), ClampUnsigned_021e389c(int, int, int),
     IsObjectRuleSlotUsed(u8 *game, int object, int rule), CountActiveMicrogameObjects(u8 *game),
@@ -240,7 +241,7 @@ extern "C" void OpenEditorRowChoice(MicrogameEditor *editor, int refresh) {
   case 33:
   case 41: {
     int otherObjects;
-    u8 **const game = &target_021cb850;
+    u8 **const game = &gSaveWriteRecord;
     otherObjects = CountActiveMicrogameObjects(*game);
     if (IsObjectRuleSlotUsed(*game, editor->object, 0))
       otherObjects--;
@@ -253,7 +254,7 @@ extern "C" void OpenEditorRowChoice(MicrogameEditor *editor, int refresh) {
   case 19:
   case 20: {
     int otherObjects;
-    u8 **const game = &target_021cb850;
+    u8 **const game = &gSaveWriteRecord;
     otherObjects = CountActiveMicrogameObjects(*game);
     if (IsObjectRuleSlotUsed(*game, editor->object, 0))
       otherObjects--;

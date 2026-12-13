@@ -2,6 +2,7 @@
 #define LoadEditorRecordControls ov019_021fdb88_usa_LoadEditorRecordControls
 #define SetAnimationActive target_0200ee2c
 #define ClampUnsigned_021e389c target_021e389c
+#define gSaveWriteRecord target_021cb850
 #define ReadRuleBits target_0202d690
 #define ReadSignedRuleBits target_0202d6f8
 #define GetAbsoluteX target_0200eed4
@@ -25,7 +26,7 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
 extern "C" {
-extern u8 *target_021cb850;  /* CurrentGame: the game being edited */
+extern u8 *gSaveWriteRecord;  /* CurrentGame: the game being edited */
 int ReadRuleBits(const void *bits, int start, int width), ClampUnsigned_021e389c(int, int, int),
     ReadSignedRuleBits(const void *bits, int start, int width), GetAbsoluteX(EditorPanel *),
     IsObjectRuleSlotUsed(u8 *game, int object, int rule), IsSceneEnabled();
@@ -75,7 +76,7 @@ inline void storeClampedValue(Out &output, A0 value, A1 min, A2 max) {
  * enabled. */
 extern "C" void LoadEditorRecordControls(MicrogameEditor *editor, int refresh) {
   SavedRule *startRule;
-  u8 **const game = &target_021cb850;
+  u8 **const game = &gSaveWriteRecord;
   int *object = &editor->object;
   startRule = (SavedRule *)(*game + GAME_RULES + *object * GAME_RULES_PER_OBJECT);
   editor->previewArt = ClampUnsigned_021e389c(READ_FIELD(&startRule->actions[0], START_ART), 0, 3);

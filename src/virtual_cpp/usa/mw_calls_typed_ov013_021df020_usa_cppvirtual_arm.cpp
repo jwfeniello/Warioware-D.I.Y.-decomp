@@ -2,9 +2,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CallMember38Virtual08_021df020 ov013_021df020_usa_cppvirtual
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/record_home.h"
 
-struct DispatchSlot8 {
+/* The scene's control (SceneBase.control), as far as its virtual slot 8. */
+struct RecordHomeControl {
     virtual void method_0();
     virtual void method_1();
     virtual void method_2();
@@ -16,10 +17,10 @@ struct DispatchSlot8 {
     virtual int method_8(...);
 };
 
-extern "C" void CallMember38Virtual08_021df020(void *arg0)
+/* Calls virtual slot 8 of the scene's control (meaning unknown). */
+extern "C" void CallMember38Virtual08_021df020(RecordHome *home)
 
 {
-  ((DispatchSlot8 *)(((int)arg0 + 0x38)))->method_8();
+  ((RecordHomeControl *)&home->base.control)->method_8();
   return;
 }
-

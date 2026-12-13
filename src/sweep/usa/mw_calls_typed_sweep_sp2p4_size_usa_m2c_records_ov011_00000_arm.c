@@ -1,45 +1,37 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ProcessSceneDataTable ov011_021e1fd0_usa_m2c_records_sweep_sp2p4_natural_s
+#define GlideLoneTargetToCenter ov011_021e1fd0_usa_m2c_records_sweep_sp2p4_natural_s
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/staff_roll.h"
 
-struct Data_func_ov011_021e1fd0_arg0 {
-    u8 padding_0[84844];
-    u32 field_14b6c;
-    u32 field_14b70;
-    u32 field_14b74;
-    u32 field_14b78;
-};
+/* Moves the freed lone target i toward the centre (STAFF_CENTER_X,
+ * STAFF_CENTER_Y) by the velocity SetSceneCenteringVelocity set, stopping
+ * each axis once it gets there; the name's position and rest position
+ * follow. */
+void GlideLoneTargetToCenter(StaffRoll *scene, int i) {
+    StaffTarget *target;
 
-void ProcessSceneDataTable(struct Data_func_ov011_021e1fd0_arg0 *arg0, s32 arg1) {
-    s32 temp_r2;
-
-    arg0->field_14b6c += arg0->field_14b74;
-    temp_r2 = (arg1 * 0x54) + (s32) (&arg0->padding_0[0x16C] + 0x14800);
-    if (((s32) arg0->field_14b74 < 0) && ((s32) arg0->field_14b6c < 0x80000)) {
-        arg0->field_14b6c = 0x80000;
-        arg0->field_14b74 = 0;
+    scene->lone.x += scene->lone.vx;
+    target = &scene->targets[i];
+    if (scene->lone.vx < 0 && scene->lone.x < STAFF_FX(STAFF_CENTER_X)) {
+        scene->lone.x = STAFF_FX(STAFF_CENTER_X);
+        scene->lone.vx = 0;
     }
-    if (((s32) arg0->field_14b74 > 0) && ((s32) arg0->field_14b6c > 0x80000)) {
-        arg0->field_14b6c = 0x80000;
-        arg0->field_14b74 = 0;
+    if (scene->lone.vx > 0 && scene->lone.x > STAFF_FX(STAFF_CENTER_X)) {
+        scene->lone.x = STAFF_FX(STAFF_CENTER_X);
+        scene->lone.vx = 0;
     }
-    arg0->field_14b70 += arg0->field_14b78;
-    if (((s32) arg0->field_14b78 < 0) && ((s32) arg0->field_14b70 < 0x68000)) {
-        arg0->field_14b70 = 0x68000;
-        arg0->field_14b78 = 0;
+    scene->lone.y += scene->lone.vy;
+    if (scene->lone.vy < 0 && scene->lone.y < STAFF_FX(STAFF_CENTER_Y)) {
+        scene->lone.y = STAFF_FX(STAFF_CENTER_Y);
+        scene->lone.vy = 0;
     }
-    if (((s32) arg0->field_14b78 > 0) && ((s32) arg0->field_14b70 > 0x68000)) {
-        arg0->field_14b70 = 0x68000;
-        arg0->field_14b78 = 0;
+    if (scene->lone.vy > 0 && scene->lone.y > STAFF_FX(STAFF_CENTER_Y)) {
+        scene->lone.y = STAFF_FX(STAFF_CENTER_Y);
+        scene->lone.vy = 0;
     }
-    M2C_FIELD(temp_r2, s32 *, 8) = (s32) ((s32) arg0->field_14b6c >> 0xC);
-    M2C_FIELD(temp_r2, s32 *, 0xC) = (s32) ((s32) arg0->field_14b70 >> 0xC);
-    M2C_FIELD(temp_r2, s32 *, 0x24) = (s32) M2C_FIELD(temp_r2, s32 *, 8);
-    M2C_FIELD(temp_r2, s32 *, 0x28) = (s32) M2C_FIELD(temp_r2, s32 *, 0xC);
+    target->x = scene->lone.x >> 12;
+    target->y = scene->lone.y >> 12;
+    target->restX = target->x;
+    target->restY = target->y;
 }
-

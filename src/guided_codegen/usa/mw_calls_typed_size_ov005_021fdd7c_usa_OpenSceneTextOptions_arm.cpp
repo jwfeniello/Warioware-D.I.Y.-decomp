@@ -9,7 +9,7 @@
 #define SetMessageArg target_0200c250
 #define ExpandTextMarkers target_0200c084
 #define ShowTransferMenuPrompt target_021fcb2c
-#define ConfigurePromptActions_02038290 target_02038290
+#define ShowPromptChoice2 target_02038290
 #define RegisterTransferChannelItem target_021e9e20
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
@@ -22,7 +22,7 @@ int GetMessageString(u8 *, int);
 void StartTransferPromptAction(u8 *, CB), ConfigureTransferPrompt(u8 *, int, int, CB),
     SetTransferDialogText(u8 *, int, int), SetMessageArg(u8 *, int, int),
     ExpandTextMarkers(u8 *, int), ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *),
-    ConfigurePromptActions_02038290(u8 *, u8 *, CB, CB, CB, CB, CB), RegisterTransferChannelItem(int);
+    ShowPromptChoice2(u8 *, u8 *, CB, CB, CB, CB, CB), RegisterTransferChannelItem(int);
 }
 
 extern "C" void OpenSceneTextOptions_021fdd7c(u8 *s) {
@@ -38,7 +38,7 @@ extern "C" void OpenSceneTextOptions_021fdd7c(u8 *s) {
   second.encodedThisAdjustment -= 112;
   first = target_02204fa0[370];
   first.encodedThisAdjustment -= 112;
-  ConfigurePromptActions_02038290(s, s + 0x28610, first, second, gNoCallback,
+  ShowPromptChoice2(s, s + 0x28610, first, second, gNoCallback,
                   gNoCallback, gNoCallback);
   RegisterTransferChannelItem(*(int *)(s + 0x28e7c));
 }

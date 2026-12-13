@@ -42,7 +42,7 @@ extern "C" int IsGraphicsEditLocked(GraphicsEditor *editor) {
            gGraphicsEditAnimation)[GAME_ANIMATION_LOCKS])
         return 1;
       break;
-    case GRAPHICS_EDIT_RECORD_SLOT:
+    case GRAPHICS_EDIT_COMIC_PANEL:
       if ((gSaveManagerHigh.game + gGraphicsEditFrame)[GAME_RECORD_SLOT_LOCKS])
         return 1;
       break;

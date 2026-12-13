@@ -5,7 +5,7 @@
 #define SetControlVisibility target_0200ea20
 #define SelectNodeEntry target_02011cc8
 #define ActivateButtonAndPlaySound target_02037bd4
-#define HideEditorPanelWithMotion target_02039864
+#define ReturnMessageBar target_02039864
 #define StartPanelScrollTracks target_021e01e4
 #define RevertPendingScoreEdit target_021e9fbc
 #define HideScoreControlsWhileBusy target_021eb444
@@ -21,7 +21,7 @@ typedef s32 M2C_UNK;
 M2C_UNK SetControlVisibility();
 M2C_UNK SelectNodeEntry();
 M2C_UNK ActivateButtonAndPlaySound();
-M2C_UNK HideEditorPanelWithMotion();
+M2C_UNK ReturnMessageBar();
 M2C_UNK StartPanelScrollTracks();
 M2C_UNK RevertPendingScoreEdit();
 M2C_UNK HideScoreControlsWhileBusy();
@@ -48,7 +48,7 @@ void SelectSoundPanelEntry_021e50c4(NoteEditor *editor, MusicWidget *button) {
     SelectNodeEntry(&editor->toolGroup, editor->savedTool);
     target_021e48b0(editor);
     RevertPendingScoreEdit(editor);
-    HideEditorPanelWithMotion(editor);
+    ReturnMessageBar(editor);
     editor->selectState = 0;
     ActivateButtonAndPlaySound(editor, button, 0U, 1, 0);
     editor->toolGroup.motionFlags = (u8) ((editor->toolGroup.motionFlags & ~1) | 1);

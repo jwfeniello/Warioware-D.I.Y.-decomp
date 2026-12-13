@@ -24,9 +24,9 @@
 #define GetInnerFieldFAC target_02026568
 #define Transfer_Call02023c64 target_02026574
 #define GetMessageString target_0200c3cc
-#define ConfigurePromptWindow_02038514 target_02038514
-#define ConfigurePromptActions_02038290 target_02038290
-#define ConfigurePromptWindow_020386ec target_020386ec
+#define ShowPromptSingleA target_02038514
+#define ShowPromptChoice2 target_02038290
+#define ShowPromptPlain target_020386ec
 #define PlaySoundEffect target_02005ba4
 #define Transfer_Call02021ae8 target_02026584
 #define Transfer_GetWord31B0 target_02026504
@@ -67,10 +67,10 @@ int GetInnerFieldFAC(u8 *);
 int Transfer_Call02023c64(u8 *);
 u8 *GetMessageString(void *, int);
 void ShowTransferMenuPrompt(u8 *, u8 *, u8 *, u8 *);
-void ConfigurePromptWindow_02038514(u8 *, Pair, Pair);
-void ConfigurePromptActions_02038290(u8 *, int, Pair, Pair, Pair, Pair, Pair, Pair);
+void ShowPromptSingleA(u8 *, Pair, Pair);
+void ShowPromptChoice2(u8 *, int, Pair, Pair, Pair, Pair, Pair, Pair);
 int IsTransferReceiveModeActive(u8 *);
-void ConfigurePromptWindow_020386ec(u8 *, u8 *, Pair);
+void ShowPromptPlain(u8 *, u8 *, Pair);
 void SetTransferPromptCallback(u8 *, int, Pair);
 void PlaySoundEffect(void *, int);
 int FinishTransferAndSave(u8 *, int);
@@ -148,20 +148,20 @@ extern "C" void ov005_02200870_usa_Function(u8 *self) {
     case 0:
       ShowTransferMenuPrompt(self, TEXT(msg), self + 0x28610, self + 0x28b4c);
       POS(p, 0xe0);
-      ConfigurePromptWindow_02038514(self, p, gNoCallback);
+      ShowPromptSingleA(self, p, gNoCallback);
       break;
     case 1:
       ShowTransferMenuPrompt(self, TEXT(msg), self + 0x28610, self + 0x28b4c);
       POS(p, 0x418);
       POS(q, 0xd0);
-      ConfigurePromptActions_02038290(self, 0, p, q, gNoCallback, gNoCallback,
+      ShowPromptChoice2(self, 0, p, q, gNoCallback, gNoCallback,
                       gNoCallback, gNoCallback);
       break;
     case 2:
       if (GetInnerFieldF9C(net) == 1) {
         u8 *dst = IsTransferReceiveModeActive(self) != 0 ? self + 0x263c8 : self + 0x26258;
         ShowTransferMenuPrompt(self, TEXT(msg), dst, self + 0x28b4c);
-        ConfigurePromptWindow_020386ec(self,
+        ShowPromptPlain(self,
                         IsTransferReceiveModeActive(self) != 0 ? self + 0x263c8
                                                    : self + 0x26258,
                         gNoCallback);

@@ -1,12 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ResetWidgetSubObjects main_02044530_usa_cppvirtual
+#define ReleaseTutorialBalloon main_02044530_usa_cppvirtual
 #define ReleaseImageBuffer target_01ff8364
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/menu_ui.h"
 
-typedef unsigned char undefined;
-typedef unsigned int undefined4;
+/* The widget list's virtual slot 9: releases the attached controls. */
 struct DispatchSlot9 {
     virtual void method_0();
     virtual void method_1();
@@ -21,16 +20,17 @@ struct DispatchSlot9 {
 };
 extern "C" void ReleaseImageBuffer(...);
 
-extern "C" void ResetWidgetSubObjects(undefined *arg0)
+/* Releases the tutorial balloon's resources: its four canvases and its
+ * controls; forgets the body's VRAM addresses. */
+extern "C" void ReleaseTutorialBalloon(TutorialBalloon *balloon)
 
 {
-  ReleaseImageBuffer(arg0 + 0xd8);
-  ReleaseImageBuffer(arg0 + 0x100);
-  ReleaseImageBuffer(arg0 + 0x128);
-  ReleaseImageBuffer(arg0 + 0x150);
-  ((DispatchSlot9 *)(arg0))->method_9();
-  *(undefined4 *)(arg0 + 0x1a0) = 0;
-  *(undefined4 *)(arg0 + 0x1a4) = 0;
+  ReleaseImageBuffer(&balloon->blankImage);
+  ReleaseImageBuffer(&balloon->image);
+  ReleaseImageBuffer(&balloon->image128);
+  ReleaseImageBuffer(&balloon->image150);
+  ((DispatchSlot9 *)(balloon))->method_9();
+  balloon->subTiles = 0;
+  balloon->mainTiles = 0;
   return;
 }
-

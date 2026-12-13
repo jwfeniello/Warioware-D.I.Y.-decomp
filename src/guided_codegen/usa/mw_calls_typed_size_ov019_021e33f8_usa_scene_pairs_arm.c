@@ -4,8 +4,9 @@
 #define GetMessageString target_0200c3cc_a4
 #define gNoCallback target_020bfc00
 #define gMessageBank target_021a2760
+#define gCompanyDojoResult target_021a2b62
 #define SetEditorPanelInputDisabled target_021e31d0_a4
-#define ConfigurePromptPositions_02038a28 target_02038a28
+#define ShowSizedPromptChoice2 target_02038a28
 #define IsEditedGameComplete target_02206b60
 #define ActivateButtonAndPlaySound target_02037bd4
 /* NAMES END */
@@ -20,7 +21,7 @@ extern EditorCallback gNoCallback;   /* the empty callback */
 /* The editor's member callbacks (EditorCallbacks in rule_editor.h). */
 extern EditorCallback target_0220b5e0[];
 extern s32 gMessageBank;
-extern s8 target_021a2b62;
+extern s8 gCompanyDojoResult;
 /* func_ov019_02206b60: probably returns 1 when the game can be finished
  * (no rule part left disabled; see the renames file). */
 s32 IsEditedGameComplete();
@@ -29,7 +30,7 @@ s8 *  GetMessageString(M2C_UNK *, s32, s32, s32);
  * arguments and target_021e31d0 with two. */
 void  SetEditorPanelInputDisabled(void *, s32, s32, s32);
 void ActivateButtonAndPlaySound();
-void ConfigurePromptPositions_02038a28();
+void ShowSizedPromptChoice2();
 void target_021e31d0();
 
 /* Touch handler of the prompt button that also checks the game: animates
@@ -52,15 +53,15 @@ void HandleEditorPromptButtonWithSelection(MicrogameEditor *editor, void *button
     complete = IsEditedGameComplete(editor);
     ActivateButtonAndPlaySound(editor, button, complete, 1, 0);
     if (complete == 0) {
-        target_021a2b62 = 2;
-        SetEditorPanelInputDisabled(editor, 1, (s32) &target_021a2b62, 2);
+        gCompanyDojoResult = 2;
+        SetEditorPanelInputDisabled(editor, 1, (s32) &gCompanyDojoResult, 2);
         second2.words[0] = target_0220b5e0[138].words[0];
         second2.words[1] = target_0220b5e0[138].words[1] - 0x70;
         first2.words[0] = target_0220b5e0[156].words[0];
         adjust = target_0220b5e0[156].words[1] - 0x70;
         first2.words[1] = adjust;
         message = GetMessageString(&gMessageBank, 0x140056, adjust, target_0220b5e0[156].words[0]);
-        ConfigurePromptPositions_02038a28(editor, editor->tilemaps[9], (s32) message, 0x280, first2, second2, gNoCallback);
+        ShowSizedPromptChoice2(editor, editor->tilemaps[9], (s32) message, 0x280, first2, second2, gNoCallback);
         return;
     }
     target_021e31d0(editor, 1);
@@ -70,5 +71,5 @@ void HandleEditorPromptButtonWithSelection(MicrogameEditor *editor, void *button
     adjust = target_0220b5e0[137].words[1] - 0x70;
     first.words[1] = adjust;
     message = GetMessageString(&gMessageBank, 0x140057, adjust, target_0220b5e0[137].words[0]);
-    ConfigurePromptPositions_02038a28(editor, editor->tilemaps[9], (s32) message, 0x280, first, second, gNoCallback);
+    ShowSizedPromptChoice2(editor, editor->tilemaps[9], (s32) message, 0x280, first, second, gNoCallback);
 }

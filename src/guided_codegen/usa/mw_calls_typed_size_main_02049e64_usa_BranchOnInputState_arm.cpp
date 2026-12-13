@@ -6,6 +6,7 @@
 #define GetTouchPosition target_020059b4
 #define ReadScriptBoolean target_0204c52c
 #define JumpToScriptLabel target_02034f04
+#define gTutorialScript target_021cc990
 #define ResolveScriptVariableOperandU8 target_0204c6d4
 /* NAMES END */
 #include "src/guided_codegen/usa/script_command.h"
@@ -27,11 +28,11 @@ extern "C" int BranchOnInputState(u8 *script) {
     if (mode) {
       if ((expected && GetInputStateByte810(gTouchInput)) ||
           (!expected && GetInputStateByte811(gTouchInput))) {
-        JumpToScriptLabel(target_021cc990, label, 0);
+        JumpToScriptLabel(gTutorialScript, label, 0);
         return 0;
       }
     } else if (expected == (GetTouchPosition(gTouchInput)[2] != 0)) {
-      JumpToScriptLabel(target_021cc990, label, 0);
+      JumpToScriptLabel(gTutorialScript, label, 0);
       return 0;
     }
   }

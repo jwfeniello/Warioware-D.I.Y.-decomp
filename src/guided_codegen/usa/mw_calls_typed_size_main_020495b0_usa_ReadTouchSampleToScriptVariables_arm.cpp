@@ -4,6 +4,7 @@
 #define GetTouchPosition target_020059b4
 #define ResolveScriptVariableOperandU8 target_0204c6d4
 #define GetScriptVariableSlot target_02048db8
+#define gTutorialScript target_021cc990
 /* NAMES END */
 #include "src/guided_codegen/usa/script_command.h"
 extern "C" {
@@ -18,21 +19,21 @@ extern "C" int ReadTouchSampleToScriptVariables(u8 *script) {
   ResolveScriptVariableOperandU8(script, &y, command + 12);
   ResolveScriptVariableOperandU8(script, &pressed, command + 20);
   if (x < 8) {
-    ScriptValue *out = GetScriptVariableSlot(target_021cc990, x);
+    ScriptValue *out = GetScriptVariableSlot(gTutorialScript, x);
     if (out) {
       out->kind = 2;
       out->data.half = GetTouchPosition(gTouchInput)[0];
     }
   }
   if (y < 8) {
-    ScriptValue *out = GetScriptVariableSlot(target_021cc990, y);
+    ScriptValue *out = GetScriptVariableSlot(gTutorialScript, y);
     if (out) {
       out->kind = 2;
       out->data.half = GetTouchPosition(gTouchInput)[1];
     }
   }
   if (pressed < 8) {
-    ScriptValue *out = GetScriptVariableSlot(target_021cc990, pressed);
+    ScriptValue *out = GetScriptVariableSlot(gTutorialScript, pressed);
     if (out) {
       out->kind = 4;
       out->data.byte = GetTouchPosition(gTouchInput)[2] != 0;

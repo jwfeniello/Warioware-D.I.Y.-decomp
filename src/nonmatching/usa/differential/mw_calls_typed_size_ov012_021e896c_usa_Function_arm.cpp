@@ -1,9 +1,12 @@
 /* WarioWare D.I.Y. USA ov012 021e896c: lay out player entries (hand written). */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LayoutMakerAnimationPreviews ov012_021e896c_usa_Function
+#define gSaveWriteRecord target_021cb850
 #define SetControlVisibility target_0200ea20
 #define GetObjectArtFrameCount target_02031458
 #define SetSpriteAnimationIndex target_0200aa2c
 #define StartWidgetMotion target_0200d78c
+#define gMakerCallbacks target_021ecd00
 #define GetObjectSize target_02030fec
 #define UpdateAnimationTimer target_0200d814
 #define GetObjectArtRate target_020310a4
@@ -26,11 +29,11 @@ s32 _s32_div_f(...);
 void StartWidgetMotion(...);
 void SetSpriteAnimationIndex(...);
 
-extern void *target_021cb850;
+extern void *gSaveWriteRecord;
 extern u32 target_021ea1b4[];
-extern u8 target_021ecd00[];
+extern u8 gMakerCallbacks[];
 
-void ov012_021e896c_usa_Function(void *self, s32 a, s32 b)
+void LayoutMakerAnimationPreviews(void *self, s32 a, s32 b)
 {
     s32 count, i, k, base, j, n;
     if (a == -1) {
@@ -41,16 +44,16 @@ void ov012_021e896c_usa_Function(void *self, s32 a, s32 b)
     count = 0;
     for (i = 0; i < 4; i++) {
         SetControlVisibility(P(0xde64) + i * 0xd8, 0);
-        if (GetObjectArtFrameCount(target_021cb850, a, i) != 0)
+        if (GetObjectArtFrameCount(gSaveWriteRecord, a, i) != 0)
             count++;
     }
-    base = GetObjectSize(target_021cb850, a);
+    base = GetObjectSize(gSaveWriteRecord, a);
     k = 0;
     for (i = 0; i < 4; i++) {
         s32 x, y;
         u8 *e;
         u8 *f;
-        if (GetObjectArtFrameCount(target_021cb850, a, i) == 0)
+        if (GetObjectArtFrameCount(gSaveWriteRecord, a, i) == 0)
             continue;
         if (b != 0 && *P(0x1e828 + i) == 0)
             continue;
@@ -65,22 +68,22 @@ void ov012_021e896c_usa_Function(void *self, s32 a, s32 b)
         e[0x2c] |= 2;
         UpdateAnimationTimer(e + 0x24);
         *(s32 *)(e + 0x30) = _s32_div_f(0x1000000,
-            target_021ea1b4[GetObjectArtRate(target_021cb850, a, i)]);
+            target_021ea1b4[GetObjectArtRate(gSaveWriteRecord, a, i)]);
         StartWidgetMotion(e + 0x24, 0, -1, 0, 0, 0, 1);
         StartWidgetMotion(e + 0x24, 1, -1, 0, 0, 0, 9);
 
         e = P(0xe000) + i * 0x170;
         *(void **)(e + 0xd9c) = self ? P(0x38) : 0;
         {
-            s32 px = *(s32 *)(target_021ecd00 + 0x300);
-            s32 py = *(s32 *)(target_021ecd00 + 0x304) - 0x70;
+            s32 px = *(s32 *)(gMakerCallbacks + 0x300);
+            s32 py = *(s32 *)(gMakerCallbacks + 0x304) - 0x70;
             *(s32 *)(e + 0xde8) = px;
             *(s32 *)(e + 0xdec) = py;
         }
         e[0xe00] = (u8)i;
         SetSpriteAnimationIndex(P(0xe784) + i * 0x170 + 0xc8, (s16)(base + 0x8d));
 
-        n = GetObjectArtFrameCount(target_021cb850, a, i);
+        n = GetObjectArtFrameCount(gSaveWriteRecord, a, i);
         f = P(0xf304) + i * 0x5c0;
         SetSpriteAnimationIndex(f + 0xc8, 0xe2);
         for (j = 1; j < 4; j++)

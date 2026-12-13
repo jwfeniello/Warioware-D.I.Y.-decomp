@@ -10,106 +10,115 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/shop.h"
 
-extern s32 target_021a2bdc;
-extern s32 target_021a2c60;
+extern s32 gShopBooth;
+extern s32 gShopEntryMode;
 extern u8 target_021a2b67;
 void SetControlVisibility(void *, s32);
 void SetEntryAnimation(void *, s32, s32);
 
-void SetMenuCategoryControlVisibility(void *arg0) {
-    s32 var_r1;
-    s32 var_r1_2;
-    s32 var_r1_3;
-    s32 var_r1_4;
-    s32 var_r1_5;
-    s32 var_r1_6;
-    s32 var_r1_7;
-    s32 var_r1_8;
-    s32 var_r7;
+/* Shows the arrows of the booth view that lead to another booth: up from
+ * the bottom row, down from the top row, left from the right column and
+ * right from the left column (left and right also when entered in mode 1
+ * or 2 with data_021a2b67 set; up and down only in entry mode 0). Shows
+ * each arrow's mark with it (the shifts test MENU_CONTROL_VISIBLE, bit 3;
+ * a mask compiles differently), sets the marks' animations from the booth's
+ * column and row, and resets the arrows' animations. */
+void SetMenuCategoryControlVisibility(ShopScene *scene) {
+    s32 showUp;
+    s32 showDown;
+    s32 showLeft;
+    s32 showRight;
+    s32 showUpMark;
+    s32 showDownMark;
+    s32 showLeftMark;
+    s32 showRightMark;
+    s32 arrow;
 
-    if ((target_021a2c60 == 0) && ((s32) target_021a2bdc >= 2)) {
-        var_r1 = 1;
+    if ((gShopEntryMode == 0) && ((s32) gShopBooth >= 2)) {
+        showUp = 1;
     } else {
-        var_r1 = 0;
+        showUp = 0;
     }
-    SetControlVisibility(arg0 + 0x573C, var_r1);
-    if ((target_021a2c60 == 0) && ((s32) target_021a2bdc < 2)) {
-        var_r1_2 = 1;
+    SetControlVisibility(&scene->categorySprites[SHOP_ARROW_UP], showUp);
+    if ((gShopEntryMode == 0) && ((s32) gShopBooth < 2)) {
+        showDown = 1;
     } else {
-        var_r1_2 = 0;
+        showDown = 0;
     }
-    SetControlVisibility(arg0 + 0x58AC, var_r1_2);
-    if (((target_021a2c60 == 0) || (target_021a2b67 != 0)) && (target_021a2bdc & 1)) {
-        var_r1_3 = 1;
+    SetControlVisibility(&scene->categorySprites[SHOP_ARROW_DOWN], showDown);
+    if (((gShopEntryMode == 0) || (target_021a2b67 != 0)) && (gShopBooth & 1)) {
+        showLeft = 1;
     } else {
-        var_r1_3 = 0;
+        showLeft = 0;
     }
-    SetControlVisibility(arg0 + 0x5A1C, var_r1_3);
-    if (((target_021a2c60 == 0) || (target_021a2b67 != 0)) && !(target_021a2bdc & 1)) {
-        var_r1_4 = 1;
+    SetControlVisibility(&scene->categorySprites[SHOP_ARROW_LEFT], showLeft);
+    if (((gShopEntryMode == 0) || (target_021a2b67 != 0)) && !(gShopBooth & 1)) {
+        showRight = 1;
     } else {
-        var_r1_4 = 0;
+        showRight = 0;
     }
-    SetControlVisibility(arg0 + 0x5B8C, var_r1_4);
-    if (((u32) (M2C_FIELD(arg0, u8 *, 0x575C) << 0x1C) >> 0x1F) != 0) {
-        var_r1_5 = 1;
+    SetControlVisibility(&scene->categorySprites[SHOP_ARROW_RIGHT], showRight);
+    if (((u32) (scene->categorySprites[SHOP_ARROW_UP].flags << 0x1C) >> 0x1F) != 0) {
+        showUpMark = 1;
     } else {
-        var_r1_5 = 0;
+        showUpMark = 0;
     }
-    SetControlVisibility(arg0 + 0x5CFC, var_r1_5);
-    if (((u32) (M2C_FIELD(arg0, u8 *, 0x58CC) << 0x1C) >> 0x1F) != 0) {
-        var_r1_6 = 1;
+    SetControlVisibility(&scene->categorySprites[SHOP_ARROW_MARKS], showUpMark);
+    if (((u32) (scene->categorySprites[SHOP_ARROW_DOWN].flags << 0x1C) >> 0x1F) != 0) {
+        showDownMark = 1;
     } else {
-        var_r1_6 = 0;
+        showDownMark = 0;
     }
-    SetControlVisibility(arg0 + 0x5E6C, var_r1_6);
-    if (((u32) (M2C_FIELD(arg0, u8 *, 0x5A3C) << 0x1C) >> 0x1F) != 0) {
-        var_r1_7 = 1;
+    SetControlVisibility(&scene->categorySprites[SHOP_ARROW_MARKS + 1], showDownMark);
+    if (((u32) (scene->categorySprites[SHOP_ARROW_LEFT].flags << 0x1C) >> 0x1F) != 0) {
+        showLeftMark = 1;
     } else {
-        var_r1_7 = 0;
+        showLeftMark = 0;
     }
-    SetControlVisibility(arg0 + 0x5FDC, var_r1_7);
-    if (((u32) (M2C_FIELD(arg0, u8 *, 0x5BAC) << 0x1C) >> 0x1F) != 0) {
-        var_r1_8 = 1;
+    SetControlVisibility(&scene->categorySprites[SHOP_ARROW_MARKS + 2], showLeftMark);
+    if (((u32) (scene->categorySprites[SHOP_ARROW_RIGHT].flags << 0x1C) >> 0x1F) != 0) {
+        showRightMark = 1;
     } else {
-        var_r1_8 = 0;
+        showRightMark = 0;
     }
-    SetControlVisibility(arg0 + 0x614C, var_r1_8);
-    SetEntryAnimation(arg0 + 0x5CFC, target_021a2bdc & 1, 0);
-    SetEntryAnimation(arg0 + 0x5E6C, target_021a2bdc & 1, 0);
-    SetEntryAnimation(arg0 + 0x5FDC, ((s32) target_021a2bdc >> 1) & 1, 0);
-    SetEntryAnimation(arg0 + 0x614C, ((s32) target_021a2bdc >> 1) & 1, 0);
-    var_r7 = 7;
+    SetControlVisibility(&scene->categorySprites[SHOP_ARROW_MARKS + 3], showRightMark);
+    SetEntryAnimation(&scene->categorySprites[SHOP_ARROW_MARKS], gShopBooth & 1, 0);
+    SetEntryAnimation(&scene->categorySprites[SHOP_ARROW_MARKS + 1], gShopBooth & 1, 0);
+    SetEntryAnimation(&scene->categorySprites[SHOP_ARROW_MARKS + 2], ((s32) gShopBooth >> 1) & 1, 0);
+    SetEntryAnimation(&scene->categorySprites[SHOP_ARROW_MARKS + 3], ((s32) gShopBooth >> 1) & 1, 0);
+    arrow = SHOP_ARROW_UP;
     do {
-        SetEntryAnimation((void *) ((var_r7 * 0x170) + (s32) (arg0 + 0x4D2C)), 0, 0);
-        var_r7 += 1;
-    } while (var_r7 <= 0xA);
+        /* Integer arithmetic on the address, as the matched code was compiled. */
+        SetEntryAnimation((void *) ((arrow * 0x170) + (s32) scene->categorySprites), 0, 0);
+        arrow += 1;
+    } while (arrow <= SHOP_ARROW_RIGHT);
 }
 
-s32 CompareScoreRecords(void *arg0, void *arg1) {
-    s32 temp_ip;
-    s32 temp_r4;
-    u16 temp_r0;
-    u16 temp_r3;
+/* qsort comparison of two ranked entries: higher value first, then lower
+ * group * 100 + index first. */
+s32 CompareScoreRecords(ShopRankEntry *a, ShopRankEntry *b) {
+    s32 orderA;
+    s32 orderB;
+    u16 valueA;
+    u16 valueB;
 
-    temp_r4 = (M2C_FIELD(arg0, s8 *, 0) * 0x64) + M2C_FIELD(arg0, s8 *, 1);
-    temp_ip = (M2C_FIELD(arg1, s8 *, 0) * 0x64) + M2C_FIELD(arg1, s8 *, 1);
-    temp_r3 = M2C_FIELD(arg0, u16 *, 2);
-    temp_r0 = M2C_FIELD(arg1, u16 *, 2);
-    if ((u32) temp_r3 < (u32) temp_r0) {
+    orderA = (a->group * 0x64) + a->index;
+    orderB = (b->group * 0x64) + b->index;
+    valueA = a->value;
+    valueB = b->value;
+    if ((u32) valueA < (u32) valueB) {
         return 1;
     }
-    if ((u32) temp_r3 > (u32) temp_r0) {
+    if ((u32) valueA > (u32) valueB) {
         return -1;
     }
-    if (temp_r4 < temp_ip) {
+    if (orderA < orderB) {
         return -1;
     }
-    if (temp_r4 > temp_ip) {
+    if (orderA > orderB) {
         return 1;
     }
     return 0;
 }
-

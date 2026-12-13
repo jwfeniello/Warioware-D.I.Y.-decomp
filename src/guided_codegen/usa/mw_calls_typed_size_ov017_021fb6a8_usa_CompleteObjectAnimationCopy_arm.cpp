@@ -5,6 +5,7 @@
 #define gGraphicsSelectorObject target_021a2ba4
 #define PlaySoundEffect target_02005ba4
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define gSaveWriteRecord target_021cb850
 #define gGraphicsMenuObject target_021a2c64
 #define gGraphicsMenuAnimation target_021a2ba0
 #define GetFreeObjectTileCount target_0203135c
@@ -19,7 +20,7 @@ typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
 
 extern "C" {
-extern u8 *target_021cb850; /* the current game: GraphicsAppState.game of 021cad24 */
+extern u8 *gSaveWriteRecord; /* the current game: GraphicsAppState.game of 021cad24 */
 extern int gGraphicsMenuObject, gGraphicsMenuAnimation; /* object and animation chosen on the object screen */
 extern int gGraphicsSelectorObject;                  /* object of the animation selector */
 /* The object screen's callback table and the empty callback. */
@@ -50,7 +51,7 @@ void PlaySoundEffect(GraphicsSound *, int), SetFrameCopySprite_021ff414(Graphics
 extern "C" void CompleteObjectAnimationCopy(GraphicsObjectMenu *menu) {
   int counted;
   int cost;
-  u8 **const game = &target_021cb850;
+  u8 **const game = &gSaveWriteRecord;
   counted = menu->controlTimer >> 12;
   cost = CountArtBlocks(*game, gGraphicsMenuObject, menu->copySourceAnimation);
   if (counted <= cost && !(counted & 1))

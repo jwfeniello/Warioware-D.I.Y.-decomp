@@ -1,15 +1,15 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowTransferRecordMessage ov005_021f5544_usa_ShowTransferRecordMessage
 #define SetControlVisibility target_0200ea20
-#define SetSelectionPromptLayout target_02038880
-#define ConfigurePromptWindow_0203812c target_0203812c
+#define SetPromptLayout target_02038880
+#define ShowPromptPair target_0203812c
 #define gNoCallback target_020bfc00
 #define UpdateTransferChoiceWidgets target_02201a5c
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetTransferWidgetAnimations target_022025a8
 #define MoveTransferPromptCursor target_022026f8
 #define SetTransferRecordActionButtons target_021f5a68
-#define ConfigurePromptWindow_02038600 target_02038600
+#define ShowPromptSingleB target_02038600
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 /* NAMES END */
@@ -29,20 +29,20 @@ void UpdateTransferChoiceWidgets(u8 *, void *, int, int), SetSpriteAnimationInde
     SetTransferRecordActionButtons(u8 *, int);
 }
 extern "C" {
-void ConfigurePromptWindow_02038600(u8 *, CB, CB),
-    SetSelectionPromptLayout(u8 *, int, int, int, int, int, int, int, int, void *, int,
+void ShowPromptSingleB(u8 *, CB, CB),
+    SetPromptLayout(u8 *, int, int, int, int, int, int, int, int, void *, int,
                     int, int, int, int, int, int);
 }
 #include "src/guided_codegen/usa/prompt_positions.h"
-extern "C" void ConfigurePromptWindow_0203812c(u8 *, u8 *, CB, CB, CB, CB);
+extern "C" void ShowPromptPair(u8 *, u8 *, CB, CB, CB, CB);
 
 extern "C" void ShowTransferRecordMessage(u8 *s, int message,
                                                              CB next) {
-  SetSelectionPromptLayout(s, 4, 4, 24, 15, 5, 5, 22, 13, s + 0x28b4c,
+  SetPromptLayout(s, 4, 4, 24, 15, 5, 5, 22, 13, s + 0x28b4c,
                   GetMessageString(gMessageBank, message), 256, 4, 0, 2, 11,
                   12);
   CB cb = target_02204fa0[443];
   cb.encodedThisAdjustment -= 112;
-  ConfigurePromptWindow_0203812c(s, s + 0x18634, next, cb, gNoCallback, gNoCallback);
+  ShowPromptPair(s, s + 0x18634, next, cb, gNoCallback, gNoCallback);
   SetControlVisibility(s + 0x1870c, 0);
 }

@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define PositionCreationModeTabControls ov012_021e9280_usa_m2c_sweep_sp2p4_natural
-#define UpdateCreationModeTabText ov012_021e9b10_usa_m2c_sweep_sp2p4_byte
+#define PositionAssemblyCursor ov012_021e9280_usa_m2c_sweep_sp2p4_natural
+#define UpdateMakerHelpText ov012_021e9b10_usa_m2c_sweep_sp2p4_byte
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define SetControlVisibility target_0200ea20
@@ -16,7 +16,7 @@ typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_maker.h"
 
  SetControlVisibility();
  MoveControlToControl();
@@ -24,55 +24,60 @@ typedef s32 M2C_UNK;
  SetEntryAnimation();
  ResetScrollState();
 extern M2C_UNK gMessageBank;
-extern s32 target_021a2bd4;
-extern s32 target_021a2ca4;
-extern s32 target_021a2ca8;
+extern s32 gMakerInfoItem;
+extern s32 gMakerAssemblyItem;
+extern s32 gMakerArtItem;
 s32 GetMessageString();
 
-void PositionCreationModeTabControls(void *arg0, s32 arg1) {
-    s32 var_r1;
+/* Puts the assembly tab's cursor on the assembly item, at once or over 8
+ * frames, gives it the item's animation and shows the command sprite on
+ * the command item. */
+void PositionAssemblyCursor(MicrogameMaker *scene, s32 immediate) {
+    s32 onCommand;
 
-    if (arg1 != 0) {
-        MoveControlToControl(arg0 + 0x17C54, (target_021a2ca4 * 0x170) + (arg0 + 0x17974));
+    if (immediate != 0) {
+        MoveControlToControl(&scene->assemblyItems[ASSEMBLY_CURSOR], &scene->assemblyItems[gMakerAssemblyItem]);
     } else {
-        MoveSpriteToObjectPos(arg0 + 0x17C54, (target_021a2ca4 * 0x170) + (arg0 + 0x17974), 8, 4);
+        MoveSpriteToObjectPos(&scene->assemblyItems[ASSEMBLY_CURSOR], &scene->assemblyItems[gMakerAssemblyItem], 8, 4);
     }
-    SetEntryAnimation(arg0 + 0x17C54, target_021a2ca4, 0);
-    if (target_021a2ca4 == 1) {
-        var_r1 = 1;
+    SetEntryAnimation(&scene->assemblyItems[ASSEMBLY_CURSOR], gMakerAssemblyItem, 0);
+    if (gMakerAssemblyItem == ASSEMBLY_COMMAND) {
+        onCommand = 1;
     } else {
-        var_r1 = 0;
+        onCommand = 0;
     }
-    SetControlVisibility(arg0 + 0x1DBB4, var_r1);
+    SetControlVisibility(&scene->commandSprite, onCommand);
 }
 
-void UpdateCreationModeTabText(void *arg0) {
-    s16 temp_r0;
-    s32 var_r0;
+/* Sets the help bar's text for the tab and item shown (0xB0005 background,
+ * 0xB0006 object, 0xB0009 music, 0xB0000 + assembly item, 0xB0007 + info
+ * item) and restarts its scrolling. */
+void UpdateMakerHelpText(MicrogameMaker *scene) {
+    s16 tab;
+    s32 isObject;
 
-    temp_r0 = M2C_FIELD(arg0, s16 *, 0x296A);
-    switch (temp_r0) {
+    tab = scene->tabGroup.selected;
+    switch (tab) {
     default:
         break;
-    case 0:
-        if (target_021a2ca8 != 0) {
-            var_r0 = 1;
+    case MAKER_TAB_ART:
+        if (gMakerArtItem != MAKER_ART_BACKGROUND) {
+            isObject = 1;
         } else {
-            var_r0 = 0;
+            isObject = 0;
         }
-        M2C_FIELD(arg0, s32 *, 0x2324) = GetMessageString(&gMessageBank, var_r0 + 0xB0005);
+        MAKER_HELP_BAR(scene)->text = (const char *)GetMessageString(&gMessageBank, isObject + MAKER_MSG_HELP_TEXT + 5);
         break;
-    case 1:
-        M2C_FIELD(arg0, s32 *, 0x2324) = GetMessageString(&gMessageBank, 0xB0009);
+    case MAKER_TAB_MUSIC:
+        MAKER_HELP_BAR(scene)->text = (const char *)GetMessageString(&gMessageBank, MAKER_MSG_HELP_TEXT + 9);
         break;
-    case 2:
-        M2C_FIELD(arg0, s32 *, 0x2324) = GetMessageString(&gMessageBank, target_021a2ca4 + 0xB0000);
+    case MAKER_TAB_ASSEMBLY:
+        MAKER_HELP_BAR(scene)->text = (const char *)GetMessageString(&gMessageBank, gMakerAssemblyItem + MAKER_MSG_HELP_TEXT);
         break;
-    case 3:
-        M2C_FIELD(arg0, s32 *, 0x2324) = GetMessageString(&gMessageBank, target_021a2bd4 + 0xB0007);
+    case MAKER_TAB_INFO:
+        MAKER_HELP_BAR(scene)->text = (const char *)GetMessageString(&gMessageBank, gMakerInfoItem + MAKER_MSG_HELP_TEXT + 7);
         break;
     }
-    ResetScrollState(((void *)arg0) + 0x22E4);
-    M2C_FIELD(arg0, s8 *, 0x2334) = 1;
+    ResetScrollState(MAKER_HELP_BAR(scene));
+    MAKER_HELP_BAR(scene)->changed = 1;
 }
-

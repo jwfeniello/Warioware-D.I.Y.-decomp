@@ -1,66 +1,84 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define AdvanceMenuMusicSequence ov002_021ec888_usa_AdvanceMenuMusicSequence
+#define UpdatePreviewMusic ov002_021ec888_usa_AdvanceMenuMusicSequence
 #define SeekTempoTiming target_02034728
+#define PlayPreviewNote target_021eca48
+#define PlayPreviewDrum target_021ecb58
 #define gSaveManager target_021a2d24
 #define IsValidArchiveHeader target_0202da58
 #define InitTempoTiming target_020346e8
-#define ConfigureMenuMusicTrack target_021eca48
-#define UpdateMenuMusicTrackParams target_021ecb58
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/shop.h"
+#include "wwdiy/music.h"
+
 extern "C" {
-extern u8 target_021a5d24[], target_0219f010[], gSaveManager[],
-    target_021a5e24[], target_021b167e[];
-extern int target_021a2c04;
+/* data_0219f010: a main-binary global of unknown layout; byte 0xD0 gates
+ * the preview music (probably sound output enabled). */
+extern u8 target_0219f010[];
+extern u8 gSaveManager[], gShopRecordSong[], gShopGameSong[];
+extern int gShopKind;
 int IsValidArchiveHeader(u8 *);
-void InitTempoTiming(u8 *, int), SeekTempoTiming(u8 *, int),
-    ConfigureMenuMusicTrack(u8 *, u8 *, u8 *, int, int, int),
-    UpdateMenuMusicTrackParams(u8 *, u8 *, u8 *, int, int);
+void InitTempoTiming(ShopMusicTiming *, int), SeekTempoTiming(ShopMusicTiming *, int),
+    PlayPreviewNote(ShopScene *, u8 *, u8 *, int, int, int),
+    PlayPreviewDrum(ShopScene *, u8 *, u8 *, int, int);
 }
 
-extern "C" void AdvanceMenuMusicSequence(u8 *scene) {
-  if (target_0219f010[208]) {
+/* The frame time kept by the scene's virtual base: the vtable's word -3 is
+ * the offset of the virtual base, whose word at +28 is passed to
+ * SeekTempoTiming. */
+#define FRAME_TIME(scene) (*(int *)((u8 *)(scene) + (*(int **)(scene))[-3] + 28))
+
+/* Per-frame step of the preview music, while byte 0xD0 of data_0219f010 is
+ * set and work buffer 0 holds a valid creation: advances the timing; on a
+ * new step it plays the song of gShopKind (wrapping to the start after
+ * pattern_count patterns): each melodic note of the step on sound player
+ * 11 + track (PlayPreviewNote) and each drum on player 15
+ * (PlayPreviewDrum), and restarts the step timing when
+ * anything played. */
+extern "C" void UpdatePreviewMusic(ShopScene *scene) {
+  if (target_0219f010[0xD0]) {
     u8 *data = gSaveManager + 0x3000;
     if (data && IsValidArchiveHeader(data)) {
-      SeekTempoTiming(scene + 0x2ea20,
-                      *(int *)(scene + (*(int **)(scene))[-3] + 28));
-      if (!scene[0x2ea38])
+      SeekTempoTiming(SHOP_MUSIC_TIMING(scene), FRAME_TIME(scene));
+      if (!SHOP_MUSIC_TIMING(scene)->stepReached)
         return;
       u8 *song = 0;
-      switch (target_021a2c04) {
+      switch (gShopKind) {
       case 0:
-        song = target_021b167e;
+        song = gShopGameSong;
         break;
       case 1:
-        song = target_021a5e24;
+        song = gShopRecordSong;
         break;
       }
-      if (*(int *)(scene + 0x2ea2c) >= song[2] * 32) {
-        InitTempoTiming(scene + 0x2ea20, 0);
-        SeekTempoTiming(scene + 0x2ea20,
-                        *(int *)(scene + (*(int **)(scene))[-3] + 28));
+      /* song[2]: MusicSong.pattern_count, read unsigned. */
+      if (SHOP_MUSIC_TIMING(scene)->step >= song[2] * MUSIC_STEPS) {
+        InitTempoTiming(SHOP_MUSIC_TIMING(scene), 0);
+        SeekTempoTiming(SHOP_MUSIC_TIMING(scene), FRAME_TIME(scene));
       }
-      int tick = *(int *)(scene + 0x2ea2c);
-      int measure = tick / 32, beat = tick % 32;
+      int step = SHOP_MUSIC_TIMING(scene)->step;
+      int measure = step / MUSIC_STEPS, beat = step % MUSIC_STEPS;
       int played = 0;
+      /* song[6]: MusicSong.pattern_slots. */
       if (measure < song[6]) {
-        u8 *pattern = song + 7 + measure * 276;
-        for (int i = 0; i < 4; i++) {
-          int note = *(signed char *)(pattern + beat + i * 32);
-          if (note != -1) {
-            ConfigureMenuMusicTrack(scene, song, pattern, i + 11, i, note);
+        u8 *pattern = song + MUSIC_SONG_PATTERNS_OFFSET + measure * MUSIC_PATTERN_SIZE;
+        for (int i = 0; i < MUSIC_MELODIC_TRACKS; i++) {
+          int note = *(signed char *)(pattern + beat + i * MUSIC_STEPS); /* notes[i][beat] */
+          if (note != MUSIC_NO_NOTE) {
+            PlayPreviewNote(scene, song, pattern, i + SHOP_MUSIC_FIRST_PLAYER, i, note);
             played = 1;
           }
         }
-        for (int i = 0; i < 4; i++) {
-          int drum = *(signed char *)(pattern + beat + i * 32 + 128);
-          if (drum != -1) {
-            UpdateMenuMusicTrackParams(scene, song, pattern, 15, drum);
+        for (int i = 0; i < MUSIC_DRUM_ROWS; i++) {
+          /* drums[i][beat] */
+          int drum = *(signed char *)(pattern + beat + i * MUSIC_STEPS + MUSIC_PATTERN_DRUMS_OFFSET);
+          if (drum != MUSIC_NO_NOTE) {
+            PlayPreviewDrum(scene, song, pattern, SHOP_MUSIC_DRUM_PLAYER, drum);
             played = 1;
           }
         }
         if (played)
-          SeekTempoTiming(scene + 0x2ea20, 0);
+          SeekTempoTiming(SHOP_MUSIC_TIMING(scene), 0);
       }
     }
   }

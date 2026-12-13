@@ -7,7 +7,7 @@
 #define FreeResourceSlot target_0200c390
 #define FreeHeapLocked target_0200274c
 #define DestroySceneWidgetResources target_02035ad4
-#define ReleaseWidgetBuffers target_0203b2e8
+#define ReleaseKeyboardSprites target_0203b2e8
 /* NAMES END */
 typedef int s32;
 typedef unsigned char u8;
@@ -19,7 +19,7 @@ extern "C" void FreeHeapLocked(void *);
 extern "C" void ReleaseTileBuffer(GraphicsImageC *);
 extern "C" void FreeResourceSlot(u8 *, s32);
 extern "C" void DestroySceneWidgetResources(void);
-extern "C" void ReleaseWidgetBuffers(GraphicsTextEditor *);
+extern "C" void ReleaseKeyboardSprites(GraphicsTextEditor *);
 
 /* The vtable of the scene's control at 0x38; slot 9 is called here. */
 struct CallTable9 { virtual int method0(); virtual int method1(); virtual int method2(); virtual int method3(); virtual int method4(); virtual int method5(); virtual int method6(); virtual int method7(); virtual int method8(); virtual int method9(...); };
@@ -53,7 +53,7 @@ extern "C" void ReleaseObjectMenuResources(GraphicsObjectMenu *menu) {
     } while (i < 4);
     ReleaseImageBuffer(&menu->images25A0[0]);
     ReleaseImageBuffer(&menu->promptImage);
-    ReleaseWidgetBuffers(&menu->nameEditor);
+    ReleaseKeyboardSprites(&menu->nameEditor);
     FreeResourceSlot(gMessageBank, 0x10);
     FreeResourceSlot(gMessageBank, 0x11);
     FreeResourceSlot(gMessageBank, 0xE);

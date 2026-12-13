@@ -1,34 +1,28 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define StartSceneFadeAndSetCursor ov011_021e05f8_usa_point_update
+#define FadeOutStaffRollQuit ov011_021e05f8_usa_point_update
 #define ResetMenuSoundState target_02005f8c
 #define UpdateAnimationTimer target_0200d814
 #define ShowControlWithParams target_02012198
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
+#include "wwdiy/staff_roll.h"
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-
-extern M2C_UNK target_020ca010;
-extern M2C_UNK target_021e5b20;
-void ResetMenuSoundState(void *, s32);
+extern unsigned char target_020ca010[]; /* data_020ca010, the sound manager */
+void ResetMenuSoundState(void *, int);
 void UpdateAnimationTimer(void *);
-void ShowControlWithParams(void *, s32, s32, s32, u8);
+void ShowControlWithParams(void *, int, int, int, unsigned char);
 
-void StartSceneFadeAndSetCursor(void *arg0, s32 arg1) {
-    u8 outgoing_0;
-
-    UpdateAnimationTimer(arg1 + 0x24);
-    ResetMenuSoundState(&target_020ca010, 0x10);
-    outgoing_0 = 1;
-    ShowControlWithParams(arg0 + 0x146B4, 2, 0x10, 1, outgoing_0);
+/* STAFF_STEP_FADE_OUT_QUIT, when the quit button's animation ends: resets
+ * the button's animation, fades the music out (16) and the screens to
+ * black; STAFF_STEP_EXIT_AFTER_QUIT leaves when the fade ends. */
+void FadeOutStaffRollQuit(StaffRoll *scene, MenuSprite *button) {
+    UpdateAnimationTimer(button->motion);
+    ResetMenuSoundState(target_020ca010, 16);
+    ShowControlWithParams(&scene->fade, SCENE_FADE_OUT, STAFF_FADE_COLOR, 1, 1);
     {
-        struct Point { s32 x, y; } point;
-        point.x = VOL_FIELD(&target_021e5b20, s32 *, 0x48);
-        point.y = VOL_FIELD(&target_021e5b20, s32 *, 0x4C) - 0x70;
-        *(struct Point *)&(VOL_FIELD(arg0, s32 *, 0x14768)) = point;
+        SceneCallback step;
+        step.function = gStaffSteps[STAFF_STEP_EXIT_AFTER_QUIT].function;
+        step.adjust = gStaffSteps[STAFF_STEP_EXIT_AFTER_QUIT].adjust - SCENE_CALLBACK_ADJUST;
+        scene->fade.done = step;
     }
 }

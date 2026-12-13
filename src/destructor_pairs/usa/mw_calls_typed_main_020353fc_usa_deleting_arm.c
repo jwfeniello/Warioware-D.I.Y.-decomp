@@ -7,11 +7,11 @@
 #define DestructImageBuffer target_01ff81fc
 #define DestroySceneWidgetResources target_02035ad4
 #define ConstructVirtualBaseWithVtt target_02002090
-#define DestructImageBufferC target_02008c44
+#define DestructTilemap target_02008c44
 #define DestructWidgetList_02011b80 target_02011b80
 #define DestructWidgetList_02012908 target_02012908
 #define DestructTextLabel target_0204364c
-#define DestroyWidgetPanelMembers target_02043f0c
+#define DestructTutorialBalloon target_02043f0c
 #define OperatorDelete_02002878 target_02002878
 /* NAMES END */
 #include "wwdiy/scene.h"
@@ -24,14 +24,14 @@ extern void *target_020c1628;
 void DestructImageBuffer(CanvasSurface *);
 void ConstructVirtualBaseWithVtt(void *, void *);
 void DestroySoundHandle(void *);
-void DestructImageBufferC(void *);
+void DestructTilemap(void *);
 void DestroyMemberAt20(void *);
 void DestructWidgetList_02011b80(SceneList *);
 void DestructWidget_02012898(SceneSprite *);
 void DestructWidgetList_02012908(SceneList *);
 void DestroySceneWidgetResources(SceneBase *);
 void DestructTextLabel(void *);
-void DestroyWidgetPanelMembers(void *);
+void DestructTutorialBalloon(void *);
 void OperatorDelete_02002878(void *);
 
 /* The deleting destructor of a complete SceneBase: restores the three
@@ -44,10 +44,10 @@ void *DeleteSceneBase(SceneBase *scene) {
     scene->control.vtable = target_020c19f8;
     DestroySceneWidgetResources(scene);
     DestructTextLabel(scene->messageWindow);
-    DestructImageBufferC(scene->barTilemap);
+    DestructTilemap(scene->barTilemap);
     DestructImageBuffer(&scene->barImages[1]);
     DestructImageBuffer(&scene->barImages[0]);
-    DestroyWidgetPanelMembers(scene->panel);
+    DestructTutorialBalloon(scene->panel);
     DestroySoundHandle(scene->widgets[2].sound);
     DestroyMemberAt20(scene->widgets[2].motion);
     DestroySoundHandle(scene->widgets[1].sound);

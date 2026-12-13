@@ -6,14 +6,18 @@
 #define DrawSelectedObjectName_021e7484 ov012_021e7484_usa_m2c
 #define LoadScreenTilemap target_02009380
 #define gBgLayers target_021a0ad0
+#define ReplaceSceneMode target_02002288
+#define ReturnToPreviousScene target_020022b0
 #define LoadTwoResources target_0200136c
-#define SetSpriteAnimation target_02002288
-#define SetSceneDirtyFlag target_020022b0
 #define FillTilemapRange target_02008e20
 #define ClearAndInitRecord_0202e7c0 target_0202e7c0
 #define DrawSpriteText_020376c4 target_020376c4
 #define gMessageBank target_021a2760
+#define gSaveWorkBuffer target_021a5d24
 #define gSaveManagerHigh target_021cad24
+#define gShipKind target_021a2c90
+#define gShipPlaced target_021a2ca0
+#define gShipShowIntro target_020c0b54
 #define GetMessageString target_0200c3cc
 #define GetObjectName target_02030f94
 /* NAMES END */
@@ -24,75 +28,93 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_maker.h"
 
  LoadTwoResources();
- SetSpriteAnimation();
- SetSceneDirtyFlag();
+ ReplaceSceneMode();
+ ReturnToPreviousScene();
  FillTilemapRange();
  LoadScreenTilemap();
  ClearAndInitRecord_0202e7c0();
  DrawSpriteText_020376c4();
+/* data_0219f010: a main-binary state block; its byte 0xD3 is 1 while the
+ * song preview plays (SetupPanelState_021e2bc4) and cleared on leaving. */
 extern M2C_UNK target_0219f010;
-extern M2C_UNK gBgLayers;
-extern M2C_UNK target_021a0b0c;
+#define STATE_PREVIEW_PLAYING 0xD3
+/* gBgLayers[3], main BG3: the code links its address as a symbol of its own. */
+extern BgLayer target_021a0b0c;
 extern M2C_UNK gMessageBank;
-extern M2C_UNK target_021a5d24;
+extern M2C_UNK gSaveWorkBuffer; /* gSaveManager.workBuffers[0] (wwdiy/save.h) */
 extern M2C_UNK gSaveManagerHigh;
+/* The text field backgrounds of the object name, the command and the info
+ * text, loaded with the resources at target_021ef1d0. */
 extern M2C_UNK target_021ef1d0;
 extern M2C_UNK target_021ef368;
 extern M2C_UNK target_021ef378;
 extern M2C_UNK target_021ef388;
-extern s32 target_021a2c90;
-extern s32 target_021a2c98;
-extern s32 target_021a2ca0;
-extern s32 target_021a2ca8;
-extern s8 target_020c0b54;
+extern s32 gShipKind;
+extern s32 gMakerObject;
+extern s32 gShipPlaced;
+extern s32 gMakerArtItem;
+extern s8 gShipShowIntro;
 s32 GetMessageString();
 s32 GetObjectName();
 
-void ExitSceneWithAnimationMode0(void *arg0) {
-    SetSpriteAnimation(M2C_FIELD(arg0, s32 *, 0x10), 0x1C);
-    target_021a2c90 = 0;
-    target_021a2ca0 = 0;
-    target_020c0b54 = 1;
-    M2C_FIELD(&target_0219f010, s8 *, 0xD3) = 0;
+/* The name shown for an object without one. */
+#define MSG_UNNAMED_OBJECT 0x24
+#define OBJECT_NAME_LABEL 1        /* objectNameWidgets[1] */
+
+/* Asks the scene manager for scene 0x1C (ReplaceSceneMode on the
+ * manager; ShowCreationModeControl keeps the session when it comes back
+ * from there) and clears data_021a2c90 and data_021a2ca0. */
+void ExitSceneWithAnimationMode0(MicrogameMaker *scene) {
+    ReplaceSceneMode(scene->base.manager, 0x1C);
+    gShipKind = 0;
+    gShipPlaced = 0;
+    gShipShowIntro = 1;
+    M2C_FIELD(&target_0219f010, s8 *, STATE_PREVIEW_PLAYING) = 0;
 }
 
-void CloseSceneAndFlush(void *arg0) {
-    SetSceneDirtyFlag(M2C_FIELD(arg0, s32 *, 0x10));
-    M2C_FIELD(&target_0219f010, s8 *, 0xD3) = 0;
-    ClearAndInitRecord_0202e7c0(&target_021a5d24);
+/* Leaves the scene (ReturnToPreviousScene) and resets the work copy in
+ * workBuffers[0]. */
+void CloseSceneAndFlush(MicrogameMaker *scene) {
+    ReturnToPreviousScene(scene->base.manager);
+    M2C_FIELD(&target_0219f010, s8 *, STATE_PREVIEW_PLAYING) = 0;
+    ClearAndInitRecord_0202e7c0(&gSaveWorkBuffer);
 }
 
-void LoadEditorTextFieldTilemap(void *arg0) {
-    s16 temp_r0;
+/* Loads the background of the text field of the tab shown into main BG0
+ * and clears main BG3. */
+void LoadEditorTextFieldTilemap(MicrogameMaker *scene) {
+    s16 tab;
 
     LoadTwoResources(&target_021ef1d0);
-    temp_r0 = M2C_FIELD(arg0, s16 *, 0x296A);
-    switch (temp_r0) {
-    case 0:
+    tab = scene->tabGroup.selected;
+    switch (tab) {
+    case MAKER_TAB_ART:
         LoadScreenTilemap(&gBgLayers, &target_021ef368, 0, 0);
         break;
-    case 2:
+    case MAKER_TAB_ASSEMBLY:
         LoadScreenTilemap(&gBgLayers, &target_021ef378, 0, 0);
         break;
-    case 3:
+    case MAKER_TAB_INFO:
         LoadScreenTilemap(&gBgLayers, &target_021ef388, 0, 0);
         break;
     }
     FillTilemapRange(&target_021a0b0c, 0);
 }
 
-void DrawSelectedObjectName_021e7484(s32 arg0) {
-    s32 var_r1;
+/* For an object, draws its name (or the placeholder message) into the
+ * object name label. */
+void DrawSelectedObjectName_021e7484(MicrogameMaker *scene) {
+    s32 name;
 
-    if (target_021a2ca8 == 0) {
+    if (gMakerArtItem == MAKER_ART_BACKGROUND) {
         return;
     }
-    var_r1 = GetObjectName(M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB2C), target_021a2c98);
-    if (var_r1 == 0) {
-        var_r1 = GetMessageString(&gMessageBank, 0x24);
+    name = GetObjectName(M2C_FIELD(&gSaveManagerHigh, s32 *, MAKER_GAME_OFFSET), gMakerObject);
+    if (name == 0) {
+        name = GetMessageString(&gMessageBank, MSG_UNNAMED_OBJECT);
     }
-    DrawSpriteText_020376c4(arg0 + 0xCEEC, var_r1, 0xE);
+    DrawSpriteText_020376c4(&scene->objectNameWidgets[OBJECT_NAME_LABEL], name, 0xE);
 }
-

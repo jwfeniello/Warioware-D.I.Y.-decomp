@@ -3,6 +3,7 @@
 #define TickDelayedTransferSound ov005_02201d80_usa_m2c_records_members_sweep_sp2p4_natural
 #define UpdateTransferRecordPreview ov005_022022e4_usa_m2c_records_members_sweep_sp2p4_natural
 #define gSaveManager target_021a2d24
+#define gSaveWorkBuffer target_021a5d24
 #define UpdateSaveLoad target_0202c054
 #define IsSaveRecordMatch target_02040094
 #define IsTransferWidgetActive target_02202b54
@@ -102,7 +103,7 @@ struct Data_func_ov005_02202b54_arg0 {
     u32 field_1fc;
 };
 extern s32 gSaveManager;
-extern s32 target_021a5d24;
+extern s32 gSaveWorkBuffer;
 s32 UpdateSaveLoad(struct Data_UpdatePreviewWorker_arg0 *, M2C_UNK *);
 s32 IsSaveRecordMatch(struct Data_IsSaveRecordMatch_arg0 *, s32);
 s32 IsTransferWidgetActive(struct Data_func_ov005_02202b54_arg0 *);
@@ -143,11 +144,11 @@ void UpdateTransferRecordPreview(struct Data_func_ov005_022022e4_arg0 *arg0) {
         arg0->field_25f8 = temp_r1 - 1;
     }
     if ((arg0->field_28e10 == 0) && (arg0->field_2551 == 0)) {
-        if (UpdateSaveLoad((struct Data_UpdatePreviewWorker_arg0 *) &gSaveManager, &target_021a5d24) != 0) {
+        if (UpdateSaveLoad((struct Data_UpdatePreviewWorker_arg0 *) &gSaveManager, &gSaveWorkBuffer) != 0) {
             arg0->field_2551 = 1;
         }
     }
-    if ((arg0->field_28e10 != 0) && (UpdateSaveLoad((struct Data_UpdatePreviewWorker_arg0 *) &gSaveManager, &target_021a5d24) != 0)) {
+    if ((arg0->field_28e10 != 0) && (UpdateSaveLoad((struct Data_UpdatePreviewWorker_arg0 *) &gSaveManager, &gSaveWorkBuffer) != 0)) {
         arg0->field_28e10 = 0;
         arg0->field_2551 = 1;
         temp_r1_2 = arg0->field_28e20;

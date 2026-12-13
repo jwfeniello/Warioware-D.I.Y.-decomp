@@ -1,106 +1,113 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DrawTopFiveRankedMenuEntries ov002_021e78b4_usa_Function
+#define ShowTopFiveSales ov002_021e78b4_usa_Function
 #define SetControlVisibility target_0200ea20
 #define SetEntryAnimation target_02011960
-#define GetRankedMenuRecord target_021eb42c
+#define LoadRankingNames target_021eb9d4
+#define GetRankingEntry target_021eb42c
 #define IsMenuRecordValid target_021eb548
 #define SetAnimationActive target_0200ee2c
-#define RefreshMenuEntryTextTables target_021eb9d4
 #define SortMenuEntriesByScore target_021eb5e4
 #define BuildTopFiveMenuEntries target_021eba74
 #define NNS_G2dCharCanvasInitForBG target_0208b098
 #define NNS_G2dTextCanvasInit target_0203734c
+#define DrawRankingLine target_021e8dd8
 #define QueueCanvasToVram target_01ff87cc
 #define gFont target_021a0a38
 /* NAMES END */
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef unsigned int u32;
-struct Str { u8 d[0x14]; void **vt; };
-struct Res { u8 d[0x10]; };
+#include "wwdiy/shop.h"
 extern "C" {
 void SetControlVisibility(void *, int);
 void SetAnimationActive(void *, int);
-int RefreshMenuEntryTextTables(void *);
+int LoadRankingNames(void *);
 void SortMenuEntriesByScore(void *, int, int);
 void BuildTopFiveMenuEntries(void *, int, int);
-u8 *GetRankedMenuRecord(void *, int, int, int);
+u8 *GetRankingEntry(void *, int, int, int);
 int IsMenuRecordValid(void *, void *);
 void SetEntryAnimation(void *, int, int);
-void NNS_G2dCharCanvasInitForBG(Str *, u32, int, int, int);
-void NNS_G2dTextCanvasInit(Res *, Str *, void *, int, int);
-void target_021e8dd8(void *, Res *, void *, int);
+void NNS_G2dCharCanvasInitForBG(SceneCharCanvas *, u32, int, int, int);
+void NNS_G2dTextCanvasInit(SceneTextCanvas *, SceneCharCanvas *, void *, int, int);
+/* func_ov002_021e8dd8: draws ranked entry `rank` as a line of text. */
+void DrawRankingLine(void *, SceneTextCanvas *, void *, int);
 void QueueCanvasToVram(void *, int, int);
-extern u8 target_021ef7c0[];
-extern u8 gFont[];
+extern u8 gShopSteps[];
 }
+/* A callback copied as two words. */
 struct V { u32 v[2]; };
-struct Cell { u8 d[0x170]; };
-struct Rec { s8 a; s8 b; u16 h; u8 pad[0x2c]; };
-struct Self {
-    u8 pad0[0x2688];
-    u8 f2688[4];
-    u32 f268c;
-    u8 pad1[0x275c - 0x2690];
-    u8 f275c[0x5c];
-    V f27b8;
-    u8 pad2[0x2834 - 0x27c0];
-    Cell cells[15];
-    u8 pad3[0x2dc84 - 0x3dc4];
-    Rec recs[5];
-};
-#define T(o) (*(u32 *)(target_021ef7c0 + (o)))
+/* The sprites of list275C (ShopO_01): [0]-[4] the kind of the entry at
+ * each rank, [5]-[9] its move since the top five, [10]-[14] the rank. */
+#define TOP_FIVE_KIND 0
+#define TOP_FIVE_MOVE 5
+#define TOP_FIVE_RANK 10
+/* Animations of the move sprite. */
+#define MOVE_NEW_OR_UP 0
+#define MOVE_SAME 1
+#define MOVE_DOWN 2
+#define T(o) (*(u32 *)(gShopSteps + (o)))
 
-extern "C" void DrawTopFiveRankedMenuEntries(Self *self)
+/* Shows today's top five sales on the sub screen (ShowPendingMenuNotification,
+ * when the daily ranking changed): shows list275C with
+ * SetBgScrollFromObjectPos (SHOP_STEP_BG_SCROLL_FROM_OBJECT) as its step,
+ * sorts the scores until LoadRankingNames reports nothing more
+ * to do and builds topFive. For each of the first five ranked entries
+ * (hidden when empty) it shows the rank (equal values share the rank of
+ * the first), the entry's kind and its move against the entry's rank in
+ * topFive (2 when that rank was better, 1 when the same, else 0). Then it
+ * draws the five entries' texts into image2688 (23 x 17 tiles) and uploads
+ * it to sub BG3 (VRAM target 0x27). */
+extern "C" void ShowTopFiveSales(ShopScene *scene)
 {
-    SetControlVisibility(self->f275c, 1);
-    SetAnimationActive(self->f275c, 1);
+    SetControlVisibility(&scene->list275C, 1);
+    SetAnimationActive(&scene->list275C, 1);
     V v;
-    v.v[0] = T(0x1b8);
-    v.v[1] = T(0x1bc) - 0x70;
-    self->f27b8 = v;
+    v.v[0] = T(SHOP_STEP_BG_SCROLL_FROM_OBJECT * 8);
+    v.v[1] = T(SHOP_STEP_BG_SCROLL_FROM_OBJECT * 8 + 4) - SCENE_CALLBACK_ADJUST;
+    *(V *)&scene->list275C.step = v;
     for (;;) {
-        if (!RefreshMenuEntryTextTables(self)) break;
-        SortMenuEntriesByScore(self, 0, 0);
+        if (!LoadRankingNames(scene)) break;
+        SortMenuEntriesByScore(scene, 0, 0);
     }
-    BuildTopFiveMenuEntries(self, 0, 0);
-    u32 sel = 0;
-    u32 prev = 0;
-    for (int i = 0; i < 5; i++) {
-        u8 *e = GetRankedMenuRecord(self, 0, 0, i);
-        int i10 = i + 10;
-        int i5 = i + 5;
-        if (!IsMenuRecordValid(self, e)) {
-            SetControlVisibility(&self->cells[i10], 0);
-            SetControlVisibility(&self->cells[i], 0);
-            SetControlVisibility(&self->cells[i5], 0);
+    BuildTopFiveMenuEntries(scene, 0, 0);
+    u32 rank = 0;
+    u32 lastValue = 0;
+    for (int i = 0; i < SHOP_TOP_FIVE; i++) {
+        u8 *e = GetRankingEntry(scene, 0, 0, i);
+        int rankSprite = i + TOP_FIVE_RANK;
+        int moveSprite = i + TOP_FIVE_MOVE;
+        if (!IsMenuRecordValid(scene, e)) {
+            SetControlVisibility(&scene->sprites2834[rankSprite], 0);
+            SetControlVisibility(&scene->sprites2834[i], 0);
+            SetControlVisibility(&scene->sprites2834[moveSprite], 0);
             continue;
         }
-        u16 h = *(u16 *)(e + 2);
-        if (h != prev) { prev = h; sel = (u8)i; }
-        SetControlVisibility(&self->cells[i10], 1);
-        SetEntryAnimation(&self->cells[i10], 0, sel);
-        SetControlVisibility(&self->cells[i], 1);
-        SetEntryAnimation(&self->cells[i], (s8)e[0], 0);
-        u8 sel2 = 0;
-        u16 prev2 = 0;
-        int mark = sel2;
-        for (int j = 0; j < 5; j++) {
-            Rec *o = &self->recs[j];
-            if (!IsMenuRecordValid(self, o)) continue;
-            u16 h2 = o->h;
-            if (h2 != prev2) { prev2 = h2; sel2 = j & 0xff; }
-            if (o->a == (s8)e[0] && o->b == (s8)e[1]) {
-                if (sel > sel2) mark = 2;
-                else if (sel == sel2) mark = 1;
+        u16 value = *(u16 *)(e + 2); /* ShopRankEntry.value */
+        if (value != lastValue) { lastValue = value; rank = (u8)i; }
+        SetControlVisibility(&scene->sprites2834[rankSprite], 1);
+        SetEntryAnimation(&scene->sprites2834[rankSprite], 0, rank);
+        SetControlVisibility(&scene->sprites2834[i], 1);
+        SetEntryAnimation(&scene->sprites2834[i], (s8)e[0], 0);
+        u8 oldRank = 0;
+        u16 oldValue = 0;
+        int move = oldRank; /* MOVE_NEW_OR_UP */
+        for (int j = 0; j < SHOP_TOP_FIVE; j++) {
+            ShopRankEntry *o = &scene->topFive[j];
+            if (!IsMenuRecordValid(scene, o)) continue;
+            u16 v2 = o->value;
+            if (v2 != oldValue) { oldValue = v2; oldRank = j & 0xff; }
+            if (o->group == (s8)e[0] && o->index == (s8)e[1]) {
+                if (rank > oldRank) move = MOVE_DOWN;
+                else if (rank == oldRank) move = MOVE_SAME;
                 break;
             }
         }
-        SetEntryAnimation(&self->cells[i5], 0, mark);
+        SetEntryAnimation(&scene->sprites2834[moveSprite], 0, move);
     }
-    Str s;
-    Res r;
-    NNS_G2dCharCanvasInitForBG(&s, self->f268c, 0x17, 0x11, 4);
-    NNS_G2dTextCanvasInit(&r, &s, gFont, 0, 0);
-    ((void (*)(Str *, int))s.vt[1])(&s, 0);
-    for (int k = 0; k < 5; k++) target_021e8dd8(self, &r, GetRankedMenuRecord(self, 0, 0, k), k);
-    QueueCanvasToVram(self->f2688, 0x27, 0x20);
+    SceneCharCanvas canvas;
+    SceneTextCanvas text;
+    NNS_G2dCharCanvasInitForBG(&canvas, (u32)scene->image2688.pixels, 0x17, 0x11, 4);
+    NNS_G2dTextCanvasInit(&text, &canvas, gFont, 0, 0);
+    ((void (*)(SceneCharCanvas *, int))((void **)canvas.methods)[1])(&canvas, 0); /* clear */
+    for (int k = 0; k < SHOP_TOP_FIVE; k++)
+        DrawRankingLine(scene, &text, GetRankingEntry(scene, 0, 0, k), k);
+    QueueCanvasToVram(&scene->image2688, 0x27, 0x20);
 }

@@ -7,7 +7,7 @@
 #define RefreshGraphicsView ov017_021fca38_usa_m2c
 #define EnterGraphicsSceneMode ov017_021fd0e4_usa_m2c
 #define RefreshObjectFramePreview ov017_021fca50_usa_m2c
-#define SetSceneDirtyFlag target_020022b0
+#define ReturnToPreviousScene target_020022b0
 #define DrawObjectTileCostSummary target_021fc968
 #define gSaveManagerHigh target_021cad24
 #define gGraphicsMenuObject target_021a2c64
@@ -34,7 +34,7 @@ typedef s32 M2C_UNK;
 
 void WritePackedTileRegion();
 void RequestSceneMode();
-void SetSceneDirtyFlag();
+void ReturnToPreviousScene();
 void PlaySoundEffect();
 void UploadSpriteTilesToVram();
 void DrawObjectTileCostSummary();
@@ -56,9 +56,9 @@ void PlaySoundEffect24(GraphicsObjectMenu *menu) {
 }
 
 /* Fade end callback of the ways out of the object screen (table entries 38
- * and 59): SetSceneDirtyFlag on the scene manager, which leaves the scene. */
+ * and 59): ReturnToPreviousScene on the scene manager, which leaves the scene. */
 void LeaveGraphicsObjectMenuScene(GraphicsObjectMenu *menu) {
-    SetSceneDirtyFlag(menu->sceneManager);
+    ReturnToPreviousScene(menu->sceneManager);
 }
 
 /* Unpacks the tiles of one frame of an object animation into image and

@@ -4,6 +4,7 @@
 /* NAMES END */
 typedef unsigned int u32;
 
+/* The control's virtual slots (SceneBase.control at +0x38). */
 struct DispatchSlot8 {
     virtual void method_0();
     virtual void method_1();
@@ -16,10 +17,10 @@ struct DispatchSlot8 {
     virtual int method_8(...);
 };
 
-extern "C" void CallMember38Virtual08_021defc0(void *arg0)
+/* Calls virtual slot 8 of the scene's control. */
+extern "C" void CallMember38Virtual08_021defc0(void *scene)
 
 {
-  ((DispatchSlot8 *)(((int)arg0 + 0x38)))->method_8();
+  ((DispatchSlot8 *)(((int)scene + 0x38)))->method_8();
   return;
 }
-

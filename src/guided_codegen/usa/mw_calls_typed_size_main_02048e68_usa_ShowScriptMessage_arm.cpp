@@ -9,7 +9,7 @@
 #define ConfigureScoreWindow target_021ea214
 #define GetMessageString target_0200c3cc
 #define SizePromptToText target_020388fc
-#define ConfigurePromptWindow_02038514 target_02038514
+#define ShowPromptSingleA target_02038514
 #define ScriptCmdCastObject target_02049064
 #define ResolveScriptVariableOperandS32 target_0204ce94
 /* NAMES END */
@@ -22,7 +22,7 @@ void LoadUpperScoreBackground(u8 *), OpenScriptTextWindow(u8 *, int),
     SetSoundEditorPanelFlags_021e6f48(u8 *, int), ConfigureScoreWindow(u8 *);
 const char *GetMessageString(u8 *, int);
 void SizePromptToText(u8 *, u8 *, const char *, int, int, int, int, int);
-void ConfigurePromptWindow_02038514(u8 *, MemberCallbackRecord, MemberCallbackRecord);
+void ShowPromptSingleA(u8 *, MemberCallbackRecord, MemberCallbackRecord);
 extern MemberCallbackRecord gNoCallback;
 void ScriptCmdCastObject(u8 *);
 }
@@ -57,7 +57,7 @@ extern "C" int ShowScriptMessage(u8 *script) {
         const char *text = GetMessageString(gMessageBank, message);
         SizePromptToText(object, *(u8 **)(script + 0x110), text,
                         *(unsigned short *)(script + 0xd8), 1, 11, 12, 20);
-        ConfigurePromptWindow_02038514(object, gNoCallback, gNoCallback);
+        ShowPromptSingleA(object, gNoCallback, gNoCallback);
       }
     }
   }

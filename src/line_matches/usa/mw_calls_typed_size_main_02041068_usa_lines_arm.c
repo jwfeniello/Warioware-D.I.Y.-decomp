@@ -1,16 +1,17 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DrawSceneControlLabel main_02041068_usa_lines
+#define DrawCaseRecordHeader main_02041068_usa_lines
 #define _s32_div_f target_020b3f68_a2
 #define SetEntryAnimation target_02011960_a3
+#define SetLetterAndNumberSprites target_02041808_a4
 #define GetControlTextId target_02042cfc_a2
 #define SetControlVisibility target_0200ea20_a2
 #define DrawMenuSubPageEntry target_02040e78_a3
 #define DrawAlignedSpriteLabel target_02041598_a10
-#define SetLetterAndNumberSprites target_02041808_a4
 #define DrawDateTimeSprites target_020419f4_a5
-#define LayoutKeyboardTextControls target_020422a8_a2
+#define SetCaseKind target_020422a8_a2
 /* NAMES END */
+#include "wwdiy/menu_ui.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -19,70 +20,77 @@ typedef signed char s8;
 typedef unsigned long long u64;
 typedef s32 M2C_UNK;
 
-typedef unsigned int uint;
-typedef unsigned char byte;
-typedef unsigned short ushort;
-typedef int bool;
-typedef unsigned char undefined1;
-typedef unsigned long long ulonglong;
+/* CreationHeader fields (not yet named in wwdiy/save.h): the title at 0x48,
+ * cut at 0x5A, and a byte at 0xCE, the length in seconds, probably. */
+#define HEADER_TITLE 0x48
+#define HEADER_TITLE_END 0x5a
+#define HEADER_LENGTH 0xce
+
 extern u16 GetControlTextId(void *, void *);
+/* The runtime's signed division: the quotient in the low word, the
+ * remainder in the high word. */
 extern u64 _s32_div_f(s32, s32);
-extern u8 target_020b8038[];
+/* A value per kind passed to SetLetterAndNumberSprites. */
+extern s8 target_020b8038[];
 extern void SetControlVisibility(void *, s32);
 extern void SetEntryAnimation(void *, s32, s32);
 extern void DrawMenuSubPageEntry(void *, void *, s32);
 extern void DrawAlignedSpriteLabel(void *, M2C_UNK *, M2C_UNK *, s32, s32, u8, u8, u8, u8, u8);
 extern void SetLetterAndNumberSprites(void *, u32, s8, void *);
 extern void DrawDateTimeSprites(void *, void *, s32, u8, u8);
-extern void LayoutKeyboardTextControls(void *, s32);
+extern void SetCaseKind(void *, s32);
 
-void DrawSceneControlLabel(void *arg0,void *arg1,int arg2)
+/* Draws a record's header on the case: switches the case to the record
+ * layout if needed, draws the title on titleLabel, hides sprite228, draws
+ * the letter and number sprites, and shows the length (header byte 0xCE,
+ * probably seconds) as minutes and two digits of seconds on lengthDigits.
+ * The divisions keep the retail calls to the runtime (quotient and
+ * remainder in one result); plain / and % compile differently. */
+void DrawCaseRecordHeader(CreationCase *box, u8 *header, int arg2)
 
 {
-  byte bVar1;
-  ushort uVar2;
-  void *pvVar3;
-  ulonglong uVar4;
-  int arg0_00;
-  ulonglong uVar5;
-  
-  if (arg1 != (void *)0x0) {
-    *(undefined1 *)((int)arg0 + 0x1c5) = 0;
-    if (*(int *)((int)arg0 + 0x1c8) != 1) {
-      LayoutKeyboardTextControls(arg0,1);
+  u8 length;
+  u16 textId;
+  MenuSprite *digit;
+  u64 minutes;
+  int seconds;
+  u64 result;
+
+  if (header != (u8 *)0x0) {
+    box->unknown1C5 = 0;
+    if (box->kind != 1) {
+      SetCaseKind(box,1);
     }
-    DrawMenuSubPageEntry(arg0,arg1,arg2);
-    if (*(int *)((int)arg0 + 0x224) != 0) {
-      *(undefined1 *)((int)arg1 + 0x5a) = 0;
-      DrawAlignedSpriteLabel(arg0,*(int **)((int)arg0 + 0x224),(int *)((int)arg1 + 0x48),8,2,'\x0e','\x01',
-                    '\x01','\0','\0');
+    DrawMenuSubPageEntry(box,header,arg2);
+    if (box->titleLabel != 0) {
+      header[HEADER_TITLE_END] = 0;
+      DrawAlignedSpriteLabel(box,(int *)box->titleLabel,(int *)(header + HEADER_TITLE),8,2,14,1,1,0,0);
     }
-    if (*(void **)((int)arg0 + 0x228) != (void *)0x0) {
-      SetControlVisibility(*(void **)((int)arg0 + 0x228),0);
+    if (box->sprite228 != 0) {
+      SetControlVisibility(box->sprite228,0);
     }
-    SetLetterAndNumberSprites(arg0,6,(&(*(u8 *)target_020b8038))[*(int *)((int)arg0 + 0x1c8)],arg1);
-    uVar2 = GetControlTextId(arg0,arg1);
-    DrawDateTimeSprites(arg0,(void *)((int)arg0 + 0x270),(uint)uVar2,'\x01','\x01');
-    bVar1 = *(byte *)((int)arg1 + 0xce);
-    uVar4 = _s32_div_f((uint)bVar1,0x3c);
-    uVar5 = _s32_div_f((uint)bVar1,0x3c);
-    arg0_00 = (int)(uVar5 >> 0x20);
-    pvVar3 = *(void **)((int)arg0 + 0x288);
-    if (pvVar3 != (void *)0x0) {
-      uVar4 = _s32_div_f((int)uVar4,10);
-      SetEntryAnimation(pvVar3,0,(int)(uVar4 >> 0x20));
+    SetLetterAndNumberSprites(box,6,target_020b8038[box->kind],header);
+    textId = GetControlTextId(box,header);
+    DrawDateTimeSprites(box,box->letterSprites,(u32)textId,1,1);
+    length = header[HEADER_LENGTH];
+    minutes = _s32_div_f((u32)length,60);
+    result = _s32_div_f((u32)length,60);
+    seconds = (int)(result >> 0x20);
+    digit = box->lengthDigits[0];
+    if (digit != 0) {
+      minutes = _s32_div_f((int)minutes,10);
+      SetEntryAnimation(digit,0,(int)(minutes >> 0x20));
     }
-    pvVar3 = *(void **)((int)arg0 + 0x28c);
-    if (pvVar3 != (void *)0x0) {
-      uVar4 = _s32_div_f(arg0_00,10);
-      SetEntryAnimation(pvVar3,0,(int)uVar4);
+    digit = box->lengthDigits[1];
+    if (digit != 0) {
+      minutes = _s32_div_f(seconds,10);
+      SetEntryAnimation(digit,0,(int)minutes);
     }
-    pvVar3 = *(void **)((int)arg0 + 0x290);
-    if (pvVar3 != (void *)0x0) {
-      uVar4 = _s32_div_f(arg0_00,10);
-      SetEntryAnimation(pvVar3,0,(int)(uVar4 >> 0x20));
+    digit = box->lengthDigits[2];
+    if (digit != 0) {
+      minutes = _s32_div_f(seconds,10);
+      SetEntryAnimation(digit,0,(int)(minutes >> 0x20));
     }
   }
   return;
 }
-

@@ -1,50 +1,54 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define WriteEditedTextAndShowControl_Ov004 ov004_021e9efc_usa_point_update
+#define AcceptBrand ov004_021e9efc_usa_point_update
 #define ShowControlWithParams target_02012198
-#define WriteEditedText_0203b55c target_0203b55c
+#define GetKeyboardResult target_0203b55c
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/company.h"
 typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
-typedef s32 M2C_UNK;
-#define NULL 0
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
+/* The accesses are volatile and the callback is copied as a two-word
+ * struct: the plain forms compile differently. The copy loop tests its
+ * destination for null as the retail code does; without the (u8 *) cast
+ * the compiler drops that test. */
+#define VOLATILE(field) (*(volatile __typeof__(field) *)&(field))
 
-extern M2C_UNK target_021eb480;
-extern s32 ShowControlWithParams();
-extern s32 WriteEditedText_0203b55c();
-extern u8 target_021a2d4c;
+/* fade.engines before this fade (0x30 at construction). */
+#define BRAND_FADE_C8 0x10
+#define BRAND_FADE_FRAMES 8
 
-void WriteEditedTextAndShowControl_Ov004(void *arg0) {
-    M2C_UNK outgoing_8;
-    M2C_UNK outgoing_4;
-    s8 outgoing_0;
-    s32 temp_r1;
-    s32 var_r1;
-    u8 *var_r2;
-    u8 temp_r0;
+extern s32 gCompanyCallbacks[];
+extern u8 gSaveBrand;
+void ShowControlWithParams(SceneFade *fade, s32 mode, s32 frames, s32 v, s8 w);
+void GetKeyboardResult(Keyboard *keyboard, u8 *text, s32 v);
 
-    WriteEditedText_0203b55c(arg0 + 0x3FA8, arg0 + 0xF5F4, 0);
-    var_r2 = (u8*)&target_021a2d4c;
-    if (var_r2 != NULL) {
-        var_r1 = 0;
+/* The keyboard's onConfirm once the brand is typed
+ * (COMPANY_CALLBACK_BRAND_TYPED): copies the text into brand and the save's
+ * brand (gSaveBrand), then fades out and sets up the class room again
+ * (COMPANY_CALLBACK_BRAND_DONE: SetUpMenuTransitionDisplay). */
+void AcceptBrand(CompanyScene *scene) {
+    s32 i;
+    u8 *dest;
+
+    GetKeyboardResult(&scene->keyboard, scene->brand, 0);
+    dest = (u8 *)&gSaveBrand;
+    if (dest != 0) {
+        i = 0;
         do {
-            temp_r0 = VOL_FIELD((arg0 + var_r1), u8 *, 0xF5F4);
-            var_r1 += 1;
-            *var_r2 = temp_r0;
-            var_r2 += 1;
-        } while (var_r1 < 0x13);
+            u8 c = VOLATILE(scene->brand[i]);
+            i += 1;
+            *dest = c;
+            dest += 1;
+        } while (i < COMPANY_BRAND_SIZE);
     }
-    VOL_FIELD(arg0, s32 *, 0x23AA8) = 0x10;
-    outgoing_0 = 1;
-    ShowControlWithParams((s32) (arg0 + 0x239E0), 2, 0x10, 8, outgoing_0);
+    VOLATILE(scene->fade.engines) = BRAND_FADE_C8;
+    ShowControlWithParams(&scene->fade, SCENE_FADE_OUT, COMPANY_FADE_FRAMES, BRAND_FADE_FRAMES, 1);
     {
         struct Point { s32 x, y; } point;
-        point.x = VOL_FIELD(&target_021eb480, s32 *, 0xE0);
-        point.y = VOL_FIELD(&target_021eb480, s32 *, 0xE4) - 0x70;
-        *(struct Point *)&(VOL_FIELD(arg0, s32 *, 0x23A94)) = point;
+        point.x = VOLATILE(gCompanyCallbacks[COMPANY_CALLBACK_BRAND_DONE * 2]);
+        point.y = VOLATILE(gCompanyCallbacks[COMPANY_CALLBACK_BRAND_DONE * 2 + 1]) - SCENE_CALLBACK_ADJUST;
+        *(struct Point *)&VOLATILE(scene->fade.done) = point;
     }
 }

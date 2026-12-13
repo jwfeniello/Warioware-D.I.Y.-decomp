@@ -4,6 +4,7 @@
 /* NAMES END */
 typedef unsigned int u32;
 
+/* The control's virtual slots (SceneBase.control at +0x38). */
 struct VirtualInterface0 {
     virtual void method_0();
     virtual void method_1();
@@ -16,8 +17,9 @@ struct VirtualInterface0 {
     virtual void invoke();
 };
 
-extern "C" void  CallMember38Virtual08_021defc0(void *a1)
+/* Calls virtual slot 8 of the scene's control (a second match of the same
+ * routine as the _cppvirtual source). */
+extern "C" void  CallMember38Virtual08_021defc0(void *scene)
 {
-  ((VirtualInterface0 *)((char *)a1 + 56))->invoke();
+  ((VirtualInterface0 *)((char *)scene + 0x38))->invoke();
 }
-

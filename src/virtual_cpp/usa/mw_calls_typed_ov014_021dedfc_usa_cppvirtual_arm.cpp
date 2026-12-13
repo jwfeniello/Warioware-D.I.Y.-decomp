@@ -2,9 +2,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CallMember38Virtual08_021dedfc ov014_021dedfc_usa_cppvirtual
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/comic_home.h"
 
-struct DispatchSlot8 {
+/* The scene's control (SceneBase.control) seen through its vtable: slot 8
+ * is DrawWidgetChildren (0x02010de4) in its vtable data_ov014_021e31d0. */
+struct ControlTable {
     virtual void method_0();
     virtual void method_1();
     virtual void method_2();
@@ -13,13 +15,13 @@ struct DispatchSlot8 {
     virtual void method_5();
     virtual void method_6();
     virtual void method_7();
-    virtual int method_8(...);
+    virtual int draw(...);
 };
 
-extern "C" void CallMember38Virtual08_021dedfc(void *arg0)
-
+/* Virtual slot 9 of the scene: draws the scene's control and the controls
+ * attached to it. */
+extern "C" void CallMember38Virtual08_021dedfc(ComicHome *home)
 {
-  ((DispatchSlot8 *)(((int)arg0 + 0x38)))->method_8();
+  ((ControlTable *)&home->base.control)->draw();
   return;
 }
-

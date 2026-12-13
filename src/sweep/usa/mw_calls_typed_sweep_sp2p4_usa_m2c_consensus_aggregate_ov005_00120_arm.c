@@ -5,6 +5,7 @@
 #define BeginPreviewIfReady_021e7684 ov005_021e7684_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define gNoCallback target_020bfc00
 #define gSaveManager target_021a2d24
+#define gSaveWorkBuffer target_021a5d24
 #define UpdateSaveLoad target_0202c054
 #define ReadTransferSelectionAndReply target_021e5a34
 #define ConfigureSceneCallbacks_021e6860 target_021e6860
@@ -20,7 +21,7 @@ typedef struct { u32 word[2]; } Copy2;
 extern M2C_UNK gNoCallback;
 extern M2C_UNK target_02204fa0;
 extern s32 gSaveManager;
-extern s32 target_021a5d24;
+extern s32 gSaveWorkBuffer;
 s32 UpdateSaveLoad(void *, M2C_UNK *);
 u8 ReadTransferSelectionAndReply(void *, s32);
 void ConfigureSceneCallbacks_021e6860(void *);
@@ -45,7 +46,7 @@ void ClearCallbackOnTransferSelection(void *arg0) {
 }
 
 void BeginPreviewIfReady_021e7684(void *arg0) {
-    if (UpdateSaveLoad(&gSaveManager, &target_021a5d24) == 0) {
+    if (UpdateSaveLoad(&gSaveManager, &gSaveWorkBuffer) == 0) {
         return;
     }
     M2C_FIELD(arg0, s8 *, 0x2551) = 1;

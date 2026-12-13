@@ -2,6 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateChosenObjectMarker ov019_021f89e4_usa_ast
 #define GetObjectSize target_02030fec
+#define gSaveWriteRecord target_021cb850
 #define SetControlVisibility target_0200ea20
 #define IsObjectRuleSlotUsed target_02030a34
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -14,7 +15,7 @@ typedef unsigned char u8;
 
 extern u32 IsObjectRuleSlotUsed(u32 game, u32 object, u32 rule);
 extern u32 GetObjectSize(u32 game, u32 object);
-extern u8 target_021cb850[];  /* CurrentGame: pointer to the game being edited */
+extern u8 gSaveWriteRecord[];  /* CurrentGame: pointer to the game being edited */
 extern void SetSpriteAnimationIndex(void *image, u32 index);
 extern void SetControlVisibility(void *control, u32 visible);
 extern void MoveControlToControl(void *control, void *target);
@@ -32,8 +33,8 @@ void UpdateChosenObjectMarker(MicrogameEditor *editor)
   if (object != 0xffffffffu)
   {
     /* The address is kept in a register and read before each call;
-     * reading target_021cb850 directly loads the address twice. */
-    u32 *game = (u32 *)target_021cb850;
+     * reading gSaveWriteRecord directly loads the address twice. */
+    u32 *game = (u32 *)gSaveWriteRecord;
     if (IsObjectRuleSlotUsed(*game, object, 0) != 0)
     {
       MoveControlToControl(&editor->control7D68, &editor->stageDisplay.sprites[editor->chosenObject]);

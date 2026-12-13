@@ -1,17 +1,23 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetFlag800AndMarkDirty ov010_021df928_usa_typed_bounded
+#define MarkAllMedalsMessageShown ov010_021df928_usa_typed_bounded
 #define gSaveManagerHigh target_021cad24
 /* NAMES END */
-typedef unsigned int u32;
-typedef unsigned char u8;
+#include "wwdiy/diy_data.h"
 
-extern u8 target_021a5850[];
-extern u8 gSaveManagerHigh[];
+/* SaveRecord.flags, declared as bytes and written through a cast: an
+ * unsigned int variable compiles with other registers. */
+extern unsigned char gSaveFlags[];
+extern unsigned char gSaveManagerHigh[];
+/* SaveManagerHigh.dirty (wwdiy/save.h) as an offset. */
+#define DIY_DATA_SAVE_DIRTY 0xb08
 
-void  SetFlag800AndMarkDirty()
+/* Runs when the "You've earned all the medals!" window closes
+ * (DIY_DATA_HANDLER_ALL_MEDALS_SHOWN): sets DIY_DATA_SAVE_FLAG_ALL_MEDALS
+ * in SaveRecord.flags, so the message is shown once, and marks the save
+ * dirty. */
+void  MarkAllMedalsMessageShown()
 {
-  (*(u32 *)target_021a5850) |= 0x800u;
-  (*(u8 *)(gSaveManagerHigh + 0xb08)) = 1;
+  (*(unsigned int *)gSaveFlags) |= DIY_DATA_SAVE_FLAG_ALL_MEDALS;
+  gSaveManagerHigh[DIY_DATA_SAVE_DIRTY] = 1;
 }
-

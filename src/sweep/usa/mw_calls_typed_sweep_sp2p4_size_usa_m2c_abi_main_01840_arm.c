@@ -7,7 +7,7 @@
 #define QueueCanvasToVram target_01ff87cc
 #define DrawMenuSubPageEntry target_02040e78
 #define DrawAlignedSpriteLabel target_02041598
-#define LayoutKeyboardTextControls target_020422a8
+#define SetCaseKind target_020422a8
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -22,7 +22,7 @@ M2C_UNK QueueCanvasToVram();
 M2C_UNK SetControlVisibility();
 extern s32 DrawMenuSubPageEntry();
 void DrawAlignedSpriteLabel();
-void LayoutKeyboardTextControls();
+void SetCaseKind();
 
 void DrawModeTypeLabelPanel(void *arg0, void *arg1, s32 arg2, u8 arg3) {
     M2C_UNK *temp_r0;
@@ -30,7 +30,7 @@ void DrawModeTypeLabelPanel(void *arg0, void *arg1, s32 arg2, u8 arg3) {
     if (arg1 != NULL) {
         M2C_FIELD(arg0, u8 *, 0x1C5) = arg3;
         if (M2C_FIELD(arg0, s32 *, 0x1C8) != 0) {
-            LayoutKeyboardTextControls(arg0, 0);
+            SetCaseKind(arg0, 0);
         }
         DrawMenuSubPageEntry(arg0, arg1, arg2);
         if (M2C_FIELD(arg0, M2C_UNK **, 0x224) != NULL) {

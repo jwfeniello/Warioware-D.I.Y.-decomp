@@ -1,43 +1,37 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateRuleFrameEntry ov015_021e17d4_usa_local_context
+#define RestoreJobPartIfEmpty ov015_021e17d4_usa_local_context
 #define IsObjectFrameAreaEmpty target_0202d090
 #define CopyObjectFrameTiles target_0202fd88
-#define GetRuleFrameEntry target_021e1a2c
+#define GetJobPart target_021e1a2c
+#define gSaveWriteRecord target_021cb850
 /* NAMES END */
 typedef unsigned int u32;
+#include "wwdiy/job_editor.h"
 
-typedef _Bool bool;
-typedef struct st_21e17d4_0 {
-  int field_0;
-  int field_4;
-  int field_8;
-  short field_c;
-  short field_e;
-  short field_10;
-  short field_12;
-} st_21e17d4_0;
-
+/* The part flags of the game being worked on: gSaveManager.workBuffers[1]
+ * + GAME_PART_UNPAINTED (wwdiy/microgame.h), 1 while a part is unpainted. */
 extern char target_021c53a4;
 extern int IsObjectFrameAreaEmpty();
 extern int CopyObjectFrameTiles();
-extern int GetRuleFrameEntry();
-extern void *target_021cb850;
+extern int GetJobPart();
+/* GraphicsAppState.game: the game being worked on. */
+extern void *gSaveWriteRecord;
 
-void UpdateRuleFrameEntry(unsigned int a0, int a1, unsigned int a2,
-                                      unsigned int a3) {
-  st_21e17d4_0 *v2;
-  unsigned int v0;
+/* If part `index`'s area is empty in the game being worked on, marks the
+ * part unpainted and copies its frame back from the job as shipped. The
+ * last two parameters are not used. */
+void RestoreJobPartIfEmpty(JobEditor *editor, int index, unsigned int unused2,
+                          unsigned int unused3) {
+  JobPart *part;
 
-  v0 = a3;
-  v2 = GetRuleFrameEntry(a0, a1);
-  if (!v2)
+  part = (JobPart *)GetJobPart(editor, index);
+  if (!part)
     return;
-  void **context = &target_021cb850;
-  if (!IsObjectFrameAreaEmpty((*context), v2->field_0, v2->field_4, v2->field_8,
-                       v2->field_c, v2->field_e, v2->field_10, v2->field_12))
+  void **game = &gSaveWriteRecord;
+  if (!IsObjectFrameAreaEmpty((*game), part->object, part->animation, part->frame,
+                       part->x, part->y, part->width, part->height))
     return;
-  (&target_021c53a4)[a1] = 1;
-  CopyObjectFrameTiles((*context), a0 + 9416, v2->field_0, v2->field_4, v2->field_8);
-  return;
+  (&target_021c53a4)[index] = 1;
+  CopyObjectFrameTiles((*game), editor->originalGame, part->object, part->animation, part->frame);
 }

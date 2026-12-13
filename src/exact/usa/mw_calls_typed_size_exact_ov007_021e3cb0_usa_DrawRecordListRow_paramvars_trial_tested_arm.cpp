@@ -4,17 +4,62 @@
 #define CopyCanvasToVram target_01ff8724
 #define GetSpriteTileNumber target_0200aa84
 #define SetSpriteAnimationIndex target_0200aa2c
-#define gFont target_021a0a38
-#define DrawSpriteText_0203753c target_0203753c
-#define NNS_G2dCharCanvasInitForOBJ1D target_0208b0c4
-#define NNS_G2dTextCanvasInit target_0203734c
-#define DrawOrientedText target_020175e4
-#define SetEntryAnimation target_02011960
-#define ConstructImageBuffer target_01ff81c4
-#define InitCanvasSurface target_01ff82f0
-#define FormatRecordLabelText target_02042e48
-#define DestructImageBuffer target_01ff81fc
 /* NAMES END */
-typedef unsigned char u8;extern "C"{extern u8 gFont[],target_021a0a30[];void DrawSpriteText_0203753c(u8*,u8*),NNS_G2dCharCanvasInitForOBJ1D(u8*,u8*,int,int,int),NNS_G2dTextCanvasInit(u8*,u8*,u8*,int,int),DrawOrientedText(u8*,int,int,int,int,u8*),SetSpriteAnimationIndex(u8*,short),SetControlVisibility(u8*,int),SetEntryAnimation(u8*,int,int),ConstructImageBuffer(u8*),InitCanvasSurface(u8*,int,int),FormatRecordLabelText(u8*,u8*,int),CopyCanvasToVram(u8*,int,int),DestructImageBuffer(u8*);int GetSpriteTileNumber(u8*);}
+typedef unsigned char u8;
+#include "wwdiy/record_player.h"
+extern "C" {
+void SetSpriteAnimationIndex(u8 *, short), SetControlVisibility(void *, int),
+    CopyCanvasToVram(CanvasSurface *, int, int);
+int GetSpriteTileNumber(u8 *);
+}
 
-extern "C" void DrawRecordListRow(u8* s,int row){int item=*(int*)((s+row*4)+0x11944);if(item>=*(int*)(s+0x11384)||item<0){SetControlVisibility(s+0x51fc+(row)*0x170,0);SetControlVisibility(s+0x51fc+(2*row+6)*0x170,0);SetControlVisibility(s+0x51fc+(2*row+7)*0x170,0);SetControlVisibility(s+0x51fc+(row+18)*0x170,0);SetControlVisibility(s+0x51fc+(row+24)*0x170,0);SetControlVisibility(s+0x51fc+(row+30)*0x170,0);return;}u8* pair=s+item*8;int bank=*(int*)(pair+0x11388);int slot=*(int*)(pair+0x1138c);u8* type=s+bank*12;short frame;if(*(int*)(type+0xf360)==1)frame=*(int*)(type+0xf364)+113;else frame=*(int*)(type+0xf364)+108;u8* icon=s+0x51fc+(row)*0x170;SetSpriteAnimationIndex(icon+0xc8,frame);SetControlVisibility(icon,1);int number=slot+1;int dr=2*row;u8* digit=s+0x51fc+(dr+7)*0x170;SetControlVisibility(digit,1);if(number>9)SetControlVisibility(s+0x51fc+(dr+6)*0x170,1);else SetControlVisibility(s+0x51fc+(dr+6)*0x170,0);SetSpriteAnimationIndex(digit+0xc8,(short)(118+number%10));int rec=(bank*18+slot)*40;u8* cell0=s+0x51fc+(row+18)*0x170;int tile0=GetSpriteTileNumber(cell0+0xc8);CopyCanvasToVram(s+73656+rec,24,tile0*128);slot=(int)(s+0x51fc+(row+24)*0x170);int tile1=GetSpriteTileNumber((u8*)slot+0xc8);CopyCanvasToVram(s+80856+rec,24,tile1*128);u8* cell2=s+0x51fc+(row+30)*0x170;row=GetSpriteTileNumber(cell2+0xc8);CopyCanvasToVram(s+88056+rec,24,row*128);SetControlVisibility(cell0,1);SetControlVisibility((u8*)slot,1);SetControlVisibility(cell2,1);}
+/* Draws row widget `row` of the list: the bank icon (by source and page),
+ * the slot number (1-18, the tens digit only from 10 on) and the three
+ * pieces of the record's title from rowTitles. A row past the end of the
+ * playlist is hidden.
+ * `slot` and `row` are reused for a widget pointer and a tile number, as in
+ * the retail code; with separate variables it compiles differently. */
+extern "C" void DrawRecordListRow(RecordPlayer *player, int row) {
+  int item = player->rowItems[row];
+  if (item >= player->playlistCount || item < 0) {
+    SetControlVisibility(&player->list[RECORD_LIST_ICON + row], 0);
+    SetControlVisibility(&player->list[RECORD_LIST_TENS + 2 * row], 0);
+    SetControlVisibility(&player->list[RECORD_LIST_ONES + 2 * row], 0);
+    SetControlVisibility(&player->list[RECORD_LIST_TITLE_A + row], 0);
+    SetControlVisibility(&player->list[RECORD_LIST_TITLE_B + row], 0);
+    SetControlVisibility(&player->list[RECORD_LIST_TITLE_C + row], 0);
+    return;
+  }
+  int bank = player->playlist[item].bank;
+  int slot = player->playlist[item].slot;
+  short frame;
+  if (player->recordBanks[bank].source == RECORD_SOURCE_BUILTIN)
+    frame = player->recordBanks[bank].page + RECORD_ICON_BUILTIN;
+  else
+    frame = player->recordBanks[bank].page + RECORD_ICON_SAVED;
+  RecordSprite *icon = &player->list[RECORD_LIST_ICON + row];
+  SetSpriteAnimationIndex(icon->image, frame);
+  SetControlVisibility(icon, 1);
+  int number = slot + 1;
+  int dr = 2 * row;
+  RecordSprite *digit = &player->list[RECORD_LIST_ONES + dr];
+  SetControlVisibility(digit, 1);
+  if (number > 9)
+    SetControlVisibility(&player->list[RECORD_LIST_TENS + dr], 1);
+  else
+    SetControlVisibility(&player->list[RECORD_LIST_TENS + dr], 0);
+  SetSpriteAnimationIndex(digit->image, (short)(RECORD_SLOT_DIGIT_ANIMATION + number % 10));
+  int rec = bank * RECORD_BANK_SLOTS + slot;
+  RecordSprite *cell0 = &player->list[RECORD_LIST_TITLE_A + row];
+  int tile0 = GetSpriteTileNumber(cell0->image);
+  CopyCanvasToVram(&player->rowTitles[0][rec], GRAPHICS_MAIN_ENGINE | GRAPHICS_OBJ, tile0 * SCENE_OBJ_TILE_BYTES);
+  slot = (int)&player->list[RECORD_LIST_TITLE_B + row];
+  int tile1 = GetSpriteTileNumber(((RecordSprite *)slot)->image);
+  CopyCanvasToVram(&player->rowTitles[1][rec], GRAPHICS_MAIN_ENGINE | GRAPHICS_OBJ, tile1 * SCENE_OBJ_TILE_BYTES);
+  RecordSprite *cell2 = &player->list[RECORD_LIST_TITLE_C + row];
+  row = GetSpriteTileNumber(cell2->image);
+  CopyCanvasToVram(&player->rowTitles[2][rec], GRAPHICS_MAIN_ENGINE | GRAPHICS_OBJ, row * SCENE_OBJ_TILE_BYTES);
+  SetControlVisibility(cell0, 1);
+  SetControlVisibility((RecordSprite *)slot, 1);
+  SetControlVisibility(cell2, 1);
+}

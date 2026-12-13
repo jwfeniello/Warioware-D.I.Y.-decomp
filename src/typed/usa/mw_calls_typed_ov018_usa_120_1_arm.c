@@ -3,7 +3,7 @@
 #define OpenSoundControlSelectionPrompt_021f1c64 ov018_021f1c64_usa_typed
 #define GetMessageString target_0200c3cc
 #define ActivateButtonAndPlaySound target_02037bd4
-#define SetSelectionPromptLayout target_02038880
+#define SetPromptLayout target_02038880
 #define RestoreSoundControlGrid target_021f1d08
 /* NAMES END */
 typedef unsigned int u32;
@@ -11,7 +11,7 @@ typedef unsigned int u32;
 
 extern signed char * GetMessageString();
 extern void ActivateButtonAndPlaySound();
-extern void SetSelectionPromptLayout();
+extern void SetPromptLayout();
 extern void RestoreSoundControlGrid();
 
 /* gMessageBank (021a2760), read through its absolute address as in the
@@ -26,7 +26,7 @@ void  OpenSoundControlSelectionPrompt_021f1c64(ArrangementScene *scene, int butt
 
   ActivateButtonAndPlaySound((int)scene, (void *)button, 0, 1, 0);
   message = GetMessageString((int)MESSAGE_BANK, 0x160009);
-  SetSelectionPromptLayout(
+  SetPromptLayout(
     scene,
     1,
     0,

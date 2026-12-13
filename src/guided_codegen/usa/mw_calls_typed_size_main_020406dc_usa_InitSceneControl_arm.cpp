@@ -1,60 +1,65 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitSceneControl main_020406dc_usa_InitSceneControl
+#define ConstructCase main_020406dc_usa_InitSceneControl
 #define ConstructImageBuffer target_01ff81c4
-#define ConstructSceneControlBase target_02008c18
+#define ConstructTilemap target_02008c18
 #define gNoCallback target_020bfc00
 #define ConstructMenuControlBase target_0200fe84
 #define ConstructPaletteResource target_02007930
 /* NAMES END */
-#include "src/guided_codegen/usa/member_callback.h"
+#include "wwdiy/menu_ui.h"
 typedef unsigned char u8;
 extern "C" {
-extern u8 target_020c209c[];
-extern MemberCallbackRecord gNoCallback;
-void ConstructMenuControlBase(u8 *), ConstructPaletteResource(u8 *), ConstructImageBuffer(u8 *),
-    ConstructSceneControlBase(u8 *);
+extern u8 target_020c209c[];          /* the vtable of CCase */
+extern SceneCallback gNoCallback;
+void ConstructMenuControlBase(void *list), ConstructPaletteResource(PaletteBuffer *),
+    ConstructImageBuffer(CanvasSurface *), ConstructTilemap(BgLayer *);
 }
 
-extern "C" u8 *InitSceneControl(u8 *control) {
-  ConstructMenuControlBase(control);
-  *(u8 **)control = target_020c209c;
-  ConstructPaletteResource(control + 0xdc);
-  ConstructImageBuffer(control + 0xe8);
-  ConstructImageBuffer(control + 0x110);
-  ConstructImageBuffer(control + 0x138);
-  ConstructImageBuffer(control + 0x160);
-  ConstructSceneControlBase(control + 0x188);
-  ConstructSceneControlBase(control + 0x19c);
-  *(int *)(control + 0xd8) = 0;
-  *(int *)(control + 0x1b0) = 0;
-  *(int *)(control + 0x1b4) = 0;
-  *(int *)(control + 0x1b8) = 255;
-  *(int *)(control + 0x1bc) = 0;
-  *(int *)(control + 0x1c0) = 192;
-  control[0x1c4] = 0;
-  control[0x1c5] = 0;
-  control[0x1c6] = 0;
-  *(int *)(control + 0x1c8) = 0;
-  *(int *)(control + 0x1cc) = 2;
-  control[0x1d0] = 0;
-  control[0x1d1] = 0;
-  control[0x1d2] = 0;
-  control[0x1d3] = 0;
-  *(int *)(control + 0x220) = 0;
-  *(int *)(control + 0x224) = 0;
-  *(int *)(control + 0x228) = 0;
-  *(int *)(control + 0x22c) = 0;
-  *(int *)(control + 0x230) = 0;
+/* Constructor of a case (CCase); InitSceneControlBase (0x02040814) has the same
+ * code (probably the complete- and base-object constructors). Builds the
+ * base list, the palette, the four images and the two tilemaps, and
+ * clears the rest: no clip window, the clip rectangle the whole screen
+ * (0-255, 0-192), kind 0, no sprites, no callback. */
+extern "C" CreationCase *ConstructCase(CreationCase *box) {
+  ConstructMenuControlBase(box);
+  box->list.vtable = target_020c209c;
+  ConstructPaletteResource(&box->palette);
+  ConstructImageBuffer(&box->titleImage);
+  ConstructImageBuffer(&box->image110);
+  ConstructImageBuffer(&box->image138);
+  ConstructImageBuffer(&box->image160);
+  ConstructTilemap(&box->tilemap);
+  ConstructTilemap(&box->tilemap19C);
+  box->layer = 0;
+  box->clipWindow = CASE_CLIP_NONE;
+  box->clipLeft = 0;
+  box->clipRight = 255;
+  box->clipTop = 0;
+  box->clipBottom = 192;
+  box->loaded = 0;
+  box->unknown1C5 = 0;
+  box->view = 0;
+  box->kind = 0;
+  box->unknown1CC = 2;
+  box->color = 0;
+  box->accentColor = 0;
+  box->design = 0;
+  box->sticker = 0;
+  box->sprite220 = 0;
+  box->titleLabel = 0;
+  box->sprite228 = 0;
+  box->sprite22C = 0;
+  box->sprite230 = 0;
   for (int i = 0; i < 15; i++)
-    *(int *)(control + i * 4 + 0x234) = 0;
+    box->sprites234[i] = 0;
   for (int i = 0; i < 6; i++)
-    *(int *)(control + i * 4 + 0x270) = 0;
+    box->letterSprites[i] = 0;
   for (int i = 0; i < 3; i++)
-    *(int *)(control + i * 4 + 0x288) = 0;
-  for (int i = 0; i < 6; i++)
-    *(int *)(control + i * 4 + 0x294) = 0;
-  *(int *)(control + 0x2ac) = 0;
-  *(int *)(control + 0x2b0) = 0;
-  *(MemberCallbackRecord *)(control + 0x2b4) = gNoCallback;
-  return control;
+    box->lengthDigits[i] = 0;
+  for (int i = 0; i < CASE_BACK_SPRITES; i++)
+    box->backSprites[i] = 0;
+  box->backSprite2AC = 0;
+  box->receiver = 0;
+  box->onScroll = gNoCallback;
+  return box;
 }

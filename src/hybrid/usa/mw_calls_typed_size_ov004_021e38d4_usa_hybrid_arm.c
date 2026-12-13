@@ -1,37 +1,40 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RefreshMenuSceneLayoutEntries ov004_021e38d4_usa_hybrid
+#define UpdateCompanyRoomSprites ov004_021e38d4_usa_hybrid
 /* NAMES END */
 typedef unsigned int u32;
+#include "wwdiy/company.h"
 
 typedef _Bool bool;
 
-void target_021e396c(void *, void *, void *);
+void target_021e396c(CompanyScene *, CompanySprite *, CompanySprite *);
 
-void RefreshMenuSceneLayoutEntries(void *arg0, u32 arg1) {
-    switch (arg1) {
-    case 0:
-        target_021e396c(arg0, arg0 + 0x101D8, arg0 + 0x104B8);
+/* Per-frame update of the room's two animated sprites (func_021e396c with
+ * a pair of the room's sprites): the lobby, the job room, the class room
+ * and the dojo; nothing for the other rooms. */
+void UpdateCompanyRoomSprites(CompanyScene *scene, u32 room) {
+    switch (room) {
+    case COMPANY_ROOM_LOBBY:
+        target_021e396c(scene, &scene->lobbySprites[0], &scene->lobbySprites[2]);
         return;
-    case 2:
-        target_021e396c(arg0, arg0 + 0x156C0, arg0 + 0x15830);
+    case COMPANY_ROOM_CLASS:
+        target_021e396c(scene, &scene->classSprites[2], &scene->classSprites[3]);
         return;
-    case 1:
-        target_021e396c(arg0, arg0 + 0x114A0, arg0 + 0x11780);
+    case COMPANY_ROOM_JOBS:
+        target_021e396c(scene, &scene->jobSprites[1], &scene->jobSprites[3]);
         return;
-    case 5:
-        target_021e396c(arg0, arg0 + 0x21480, arg0 + 0x218D0);
+    case COMPANY_ROOM_DOJO:
+        target_021e396c(scene, &scene->dojoSprites[67], &scene->dojoSprites[70]);
         return;
-    case 6:
+    case COMPANY_ROOM_PROBLEM:
         return;
-    case 7:
+    case COMPANY_ROOM_HINT:
         return;
-    case 8:
+    case COMPANY_ROOM_RESULT:
         return;
-    case 9:
+    case COMPANY_ROOM_9:
         return;
     default:
         return;
     }
 }
-

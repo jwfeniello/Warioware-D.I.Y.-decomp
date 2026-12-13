@@ -1,56 +1,53 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RefreshMenuPanelLayout ov002_021e5ce4_usa_RefreshMenuPanelLayout
-#define gScreens target_020c94f4
+#define SlideCaseIn target_02042694
 #define gSaveManager target_021a2d24
 #define RefreshMenuPanelEntries target_021e73a0
 #define DrawMenuEntryBarChart target_02041490
 #define LayoutMenuPanelByMode target_02041bbc
-#define StartWidgetFadeOutAnimation target_02042694
-#define RefreshMenuStatPanel target_021eae70
-#define gNoCallback target_020bfc00
-#define ShowEntryScoreDigits target_021eafa8
-#define SetControlVisibility target_0200ea20
-#define StartWidgetFadeInAnimation target_02042710
+#define ShowStatPanel target_021eae70
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
+#include "wwdiy/shop.h"
 
-struct Flags {
-  u8 unused : 4, pending : 1, open : 1, transition : 1, locked : 1;
-};
-struct Mode {
-  u8 active : 1, flip : 1, unused : 6;
-};
 extern "C" {
-extern MemberCallbackRecord gNoCallback, target_021ef7c0[];
-extern int gScreens[], target_020c0b64;
+extern MemberCallbackRecord gShopSteps[];
+extern int gShopView;
 extern u8 gSaveManager[];
-void ShowEntryScoreDigits(u8 *, int), SetControlVisibility(u8 *, int),
-    StartWidgetFadeInAnimation(u8 *), RefreshMenuPanelEntries(u8 *),
-    DrawMenuEntryBarChart(u8 *, u8 *, void *, int), LayoutMenuPanelByMode(u8 *, int),
-    StartWidgetFadeOutAnimation(u8 *), RefreshMenuStatPanel(u8 *, int);
+void RefreshMenuPanelEntries(ShopScene *),
+    DrawMenuEntryBarChart(ShopCase *, u8 *, void *, int), LayoutMenuPanelByMode(ShopCase *, int),
+    SlideCaseIn(ShopCase *), ShowStatPanel(ShopScene *, int);
 }
 
-extern "C" void RefreshMenuPanelLayout(u8 *scene) {
-  gScreens[143] = 0;
-  if (!((Mode *)(scene + 0x2dc53))->active)
+/* Lays the item panel out for its page (RefreshMenuPanelAndSetPos): clears
+ * the sub screen's word 0x114, refreshes the panel's entries unless it was
+ * just toggled, draws the bar chart of the item (work buffer 0; on the
+ * shelf with the shelf's save) when SHOP_FLAG_10 is set and the second
+ * page is shown, then lays the panel out by page and starts its
+ * SlideCaseIn with ResetMenuSceneState
+ * (SHOP_STEP_RESET_SCENE_STATE) as its callback. itemSprites[36] and [37]
+ * move to y 0 or 192 by page; the stat rows are shown unless they are
+ * already; SHOP_FLAG_20 and SHOP_FLAG_BADGE_SHOWN are cleared. */
+extern "C" void RefreshMenuPanelLayout(ShopScene *scene) {
+  SHOP_SCREEN_WORD(0x23C) = 0;
+  if (!((ShopFlag2Bits *)&scene->flags2)->panelToggled)
     RefreshMenuPanelEntries(scene);
-  if (((Flags *)(scene + 0x2dc52))->pending &&
-      ((Mode *)(scene + 0x2dc53))->flip) {
-    DrawMenuEntryBarChart(scene + 0x12854, gSaveManager + 0x3000,
-                    target_020c0b64 == 4 ? *(void **)(scene + 0x21b08) : 0,
-                    *(int *)(scene + 0x2dc48));
-    ((Flags *)(scene + 0x2dc52))->pending = 0;
+  if (((ShopFlagBits *)&scene->flags)->bit4 && ((ShopFlag2Bits *)&scene->flags2)->panelPage) {
+    DrawMenuEntryBarChart(&scene->itemPanel, gSaveManager + 0x3000,
+                          gShopView == SHOP_VIEW_SHELF ? (void *)scene->shelf.record : 0,
+                          scene->shownEntry);
+    ((ShopFlagBits *)&scene->flags)->bit4 = 0;
   }
-  LayoutMenuPanelByMode(scene + 0x12854, ((Mode *)(scene + 0x2dc53))->flip);
-  StartWidgetFadeOutAnimation(scene + 0x12854);
-  MemberCallbackRecord p = target_021ef7c0[28];
-  p.encodedThisAdjustment -= 112;
-  *(MemberCallbackRecord *)(scene + 0x12b08) = p;
-  *(short *)(scene + 0x15f0a) = 192 * ((Mode *)(scene + 0x2dc53))->flip;
-  *(short *)(scene + 0x1607a) = 192 * ((Mode *)(scene + 0x2dc53))->flip;
-  if (!((Flags *)(scene + 0x2dc52))->locked)
-    RefreshMenuStatPanel(scene, 1);
-  ((Flags *)(scene + 0x2dc52))->open = 0;
-  ((Flags *)(scene + 0x2dc52))->transition = 0;
+  LayoutMenuPanelByMode(&scene->itemPanel, ((ShopFlag2Bits *)&scene->flags2)->panelPage);
+  SlideCaseIn(&scene->itemPanel);
+  MemberCallbackRecord p = gShopSteps[SHOP_STEP_RESET_SCENE_STATE];
+  p.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
+  *(MemberCallbackRecord *)&scene->itemPanel.callback = p;
+  scene->itemSprites[36].motionY = 192 * ((ShopFlag2Bits *)&scene->flags2)->panelPage;
+  scene->itemSprites[37].motionY = 192 * ((ShopFlag2Bits *)&scene->flags2)->panelPage;
+  if (!((ShopFlagBits *)&scene->flags)->statsShown)
+    ShowStatPanel(scene, 1);
+  ((ShopFlagBits *)&scene->flags)->bit5 = 0;
+  ((ShopFlagBits *)&scene->flags)->badgeShown = 0;
 }

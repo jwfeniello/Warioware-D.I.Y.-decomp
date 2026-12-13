@@ -10,7 +10,7 @@
 #define GetObjectArtFrameCount target_02031458
 #define PlaySoundEffect target_02005ba4
 #define ShowSelectionPromptMessage target_02038ab8
-#define ConfigurePromptWindow_02038514 target_02038514
+#define ShowPromptSingleA target_02038514
 #define ActivateButtonAndPlaySound target_02037bd4
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
@@ -26,7 +26,7 @@ unsigned short GetFreeObjectTileCount(u8 *), GetObjectFrameTileCount(u8 *, int);
 int GetObjectArtFrameCount(u8 *, int, int); /* frame count of an animation, 0 when empty */
 void PlaySoundEffect(GraphicsSound *, int),
     ShowSelectionPromptMessage(GraphicsObjectMenu *, int, GraphicsImageC *, int),
-    ConfigurePromptWindow_02038514(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord),
+    ShowPromptSingleA(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord),
     CreateObjectAnimation(u8 *, int, int),
     ActivateButtonAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int);
 }
@@ -57,7 +57,7 @@ extern "C" void BeginObjectFrameCreation(GraphicsObjectMenu *menu,
       ShowSelectionPromptMessage(menu, PROMPT_NO_ROOM_FOR_FRAME, &menu->tilemaps[1], 512);
       MemberCallbackRecord cb = target_02205524[CALLBACK_REFRESH_VIEW];
       cb.encodedThisAdjustment -= 112;
-      ConfigurePromptWindow_02038514(menu, gNoCallback, cb);
+      ShowPromptSingleA(menu, gNoCallback, cb);
       return;
     }
   }

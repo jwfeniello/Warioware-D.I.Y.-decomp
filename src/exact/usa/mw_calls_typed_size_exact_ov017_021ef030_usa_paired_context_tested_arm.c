@@ -118,8 +118,8 @@ void RefreshGraphicsCanvasControls(GraphicsEditor *editor) {
     editor->buttons[25].active = 1;
     if (editor->subEdit == 0 &&
         gGraphicsColorPage >= (editor->images2524[0].heightTiles >> 1) -
-                               ((gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT ||
-                                 gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT_PART) ? 1 : 2)) {
+                               ((gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL ||
+                                 gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL_PART) ? 1 : 2)) {
         SetControlVisibility(&editor->buttons[BUTTON_COLOR_PAGE], 1);
         SetSpriteAnimationIndex(editor->buttons[BUTTON_COLOR_PAGE].image, 0x5F);
         editor->buttons[BUTTON_COLOR_PAGE].touchDisabled = 0;

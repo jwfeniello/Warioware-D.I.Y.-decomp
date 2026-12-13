@@ -2,7 +2,7 @@
 #define UpdateTransferSceneConnection ov005_021e0e18_usa_global_method_raw
 #define UpdateTransferLocalClock target_02201128
 #define UpdateTransferDisplayBrightness target_021fb7d8
-#define UpdateMenuTextScroll target_020437b0
+#define UpdateMessageWindow target_020437b0
 #define TickDelayedTransferSound target_02201d80
 #define UpdateTransferConnectionActions target_021ffc6c
 #define UpdateTransferRemainingCounter target_02201b84
@@ -36,7 +36,7 @@ struct Object_020ca010 {
 extern "C" {
 void UpdateTransferLocalClock(u8 *);
 void UpdateTransferDisplayBrightness(u8 *);
-u8 UpdateMenuTextScroll(u8 *);
+u8 UpdateMessageWindow(u8 *);
 void TickDelayedTransferSound(u8 *);
 void UpdateTransferConnectionActions(u8 *);
 void UpdateTransferRemainingCounter(u8 *);
@@ -65,7 +65,7 @@ extern "C" void UpdateTransferSceneConnection(u8 *arg0) {
         }
     }
     UpdateTransferDisplayBrightness(arg0);
-    UpdateMenuTextScroll(arg0 + 0x23e8);
+    UpdateMessageWindow(arg0 + 0x23e8);
     TickDelayedTransferSound(arg0);
     UpdateTransferConnectionActions(arg0);
     if (arg0[0x2551] != 0)

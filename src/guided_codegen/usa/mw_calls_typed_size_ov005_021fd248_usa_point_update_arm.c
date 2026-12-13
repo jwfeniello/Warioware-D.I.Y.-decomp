@@ -1,9 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ToggleTransferPanelLayout ov005_021fd248_usa_point_update
+#define gSaveWorkBuffer target_021a5d24
 #define DrawMenuEntryBarChart target_02041490
 #define LayoutMenuPanelByMode target_02041bbc
-#define StartWidgetFadeOutAnimation target_02042694
+#define SlideCaseIn target_02042694
 #define SetField2AC target_02042c20
 #define SetTransferSelectionPreview target_02201e48
 /* NAMES END */
@@ -36,10 +37,10 @@ struct Data_func_ov005_021fd248_arg0 {
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 
 extern M2C_UNK target_02204fa0;
-extern struct Data_ClearSaveRecordIfEnabled_arg1 target_021a5d24;
+extern struct Data_ClearSaveRecordIfEnabled_arg1 gSaveWorkBuffer;
 void DrawMenuEntryBarChart(void *, M2C_UNK *, M2C_UNK *, s32);
 void LayoutMenuPanelByMode(void *, u32);
-void StartWidgetFadeOutAnimation(struct Data_StartWidgetFadeOutAnimation_arg0 *);
+void SlideCaseIn(struct Data_StartWidgetFadeOutAnimation_arg0 *);
 void SetField2AC(struct Data_SetField2AC_arg0 *, void *);
 void SetTransferSelectionPreview(void *, s32, s32, u32);
 
@@ -56,9 +57,9 @@ void ToggleTransferPanelLayout(struct Data_func_ov005_021fd248_arg0 *arg0) {
             var_r1 = NULL;
         }
         SetField2AC((struct Data_SetField2AC_arg0 *) (&arg0->padding_0[0x3DC] + 0x22800), var_r1);
-        DrawMenuEntryBarChart(&arg0->padding_0[0x3DC] + 0x22800, (s32 *) &target_021a5d24, VOL_FIELD(arg0, s32 **, 0x22BD4), VOL_FIELD(arg0, s32 *, 0x22B84));
+        DrawMenuEntryBarChart(&arg0->padding_0[0x3DC] + 0x22800, (s32 *) &gSaveWorkBuffer, VOL_FIELD(arg0, s32 **, 0x22BD4), VOL_FIELD(arg0, s32 *, 0x22B84));
         LayoutMenuPanelByMode(&arg0->padding_0[0x3DC] + 0x22800, (u32) arg0->field_25f7);
-        StartWidgetFadeOutAnimation((struct Data_StartWidgetFadeOutAnimation_arg0 *) (&arg0->padding_0[0x3DC] + 0x22800));
+        SlideCaseIn((struct Data_StartWidgetFadeOutAnimation_arg0 *) (&arg0->padding_0[0x3DC] + 0x22800));
         {
             struct Point { s32 x, y; } point;
             point.x = VOL_FIELD(&target_02204fa0, s32 *, 0x5E0);

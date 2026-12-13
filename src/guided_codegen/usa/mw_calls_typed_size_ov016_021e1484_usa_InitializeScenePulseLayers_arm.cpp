@@ -1,47 +1,42 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitializeScenePulseLayers ov016_021e1484_usa_InitializeScenePulseLayers
+#define StartShipFinaleTiles ov016_021e1484_usa_InitializeScenePulseLayers
 #define LoadTileResourceAt target_02008fac
-#define gScreens target_020c94f4
 #define StartWidgetMotion target_0200d78c
 #define gNoCallback target_020bfc00
+#define gScreens target_020c94f4
 #define UpdateAnimationTimer target_0200d814
 #define gBgLayers target_021a0ad0
-#define SetWidgetListVisibility target_020116a4
-#define SaveWidgetPositionAndReset target_0200ee98
-#define SetControlVisibility target_0200ea20
-#define RestartControlAnimation target_0200f274
-#define PlaySoundEffect target_02005ba4
 /* NAMES END */
-#include "src/guided_codegen/usa/member_callback.h"
+#include "wwdiy/ship_screen.h"
 typedef unsigned char u8;
 extern "C" {
-extern MemberCallbackRecord target_021e53f0[], gNoCallback;
-extern int gScreens[];
-extern u8 target_021a0b48[], target_0219f010[];
-void SetWidgetListVisibility(u8 *, int), SaveWidgetPositionAndReset(u8 *),
-    SetControlVisibility(u8 *, int), UpdateAnimationTimer(u8 *),
+extern SceneCallback gShipCallbacks[], gNoCallback;
+void UpdateAnimationTimer(u8 *),
     StartWidgetMotion(u8 *, unsigned short, int, int, int, int, int),
-    RestartControlAnimation(u8 *, int), LoadTileResourceAt(u8 *, int, u8 *),
-    PlaySoundEffect(u8 *, int);
-}
-extern "C" {
-extern u8 target_021a0b20[], gBgLayers[], target_021a0af8[];
+    LoadTileResourceAt(BgLayer *, int, BgLayer *);
 }
 
-extern "C" void InitializeScenePulseLayers(u8 *s,
-                                                              u8 *widget) {
+/* SHIP_CB_FINALE_START, the timer's `done` 30 frames into the shipping
+ * animation (InitializeSceneSelectionWidgets): turns on BG2 of both
+ * screens, loads ShipTCT2 / ShipTCT1 on sub BG0 / BG2 and ShipTCB2 /
+ * ShipTCB1 on main BG0 / BG2, and runs the timer through keyframes at
+ * frames 0, 15-45 (every 5, flag 8) and 50: each keyframe toggles the tile
+ * frame (SHIP_CB_TOGGLE_TILE_FRAME), the end shows the box
+ * (SHIP_CB_FINALE_BOX). */
+extern "C" void StartShipFinaleTiles(ShipScreen *ship,
+                                           ShipWidget *timer) {
   int i;
-  gScreens[101] = 0;
-  gScreens[78] |= 4;
-  gScreens[4] |= 4;
-  LoadTileResourceAt(target_021a0b20, 0, s + 0x2560);
-  LoadTileResourceAt(target_021a0b48, 0, s + 0x254c);
-  LoadTileResourceAt(gBgLayers, 0, s + 0x25d8);
-  LoadTileResourceAt(target_021a0af8, 0, s + 0x25c4);
-  *(MemberCallbackRecord *)(widget + 92) = gNoCallback;
-  *(MemberCallbackRecord *)(widget + 180) = gNoCallback;
-  *(int *)(s + 0xc6e0) = 0;
-  u8 *track = s + 0x907c;
+  gScreens[SCREEN_SUB].unknown6C = 0;
+  gScreens[SCREEN_SUB].layers |= SCREEN_LAYER_BG2;
+  gScreens[SCREEN_MAIN].layers |= SCREEN_LAYER_BG2;
+  LoadTileResourceAt(&gSubBg0, 0, &ship->tilemaps[SHIP_TILEMAP_TCT2]);
+  LoadTileResourceAt(&gSubBg2, 0, &ship->tilemaps[SHIP_TILEMAP_TCT1]);
+  LoadTileResourceAt(gBgLayers, 0, &ship->tilemaps[SHIP_TILEMAP_TCB2]);
+  LoadTileResourceAt(&gMainBg2, 0, &ship->tilemaps[SHIP_TILEMAP_TCB1]);
+  timer->step = gNoCallback;
+  timer->done = gNoCallback;
+  ship->animationStep = 0;
+  u8 *track = ship->timer.motion;
   if (track) {
     UpdateAnimationTimer(track);
     StartWidgetMotion(track, 0, -1, 0, 0, 0, 0);
@@ -49,14 +44,6 @@ extern "C" void InitializeScenePulseLayers(u8 *s,
       StartWidgetMotion(track, i, -1, 0, 0, 0, 8);
     StartWidgetMotion(track, 50, -1, 0, 0, 0, 0);
   }
-  {
-    MemberCallbackRecord action = target_021e53f0[51];
-    action.encodedThisAdjustment -= 112;
-    *(MemberCallbackRecord *)(s + 0x90fc) = action;
-  }
-  {
-    MemberCallbackRecord action = target_021e53f0[52];
-    action.encodedThisAdjustment -= 112;
-    *(MemberCallbackRecord *)(s + 0x910c) = action;
-  }
+  SHIP_SET_CALLBACK(ship->timer.keyframe, SHIP_CB_TOGGLE_TILE_FRAME);
+  SHIP_SET_CALLBACK(ship->timer.done, SHIP_CB_FINALE_BOX);
 }

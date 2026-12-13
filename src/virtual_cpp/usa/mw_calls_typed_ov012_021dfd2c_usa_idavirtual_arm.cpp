@@ -16,8 +16,10 @@ struct VirtualInterface0 {
     virtual void invoke();
 };
 
-extern "C" void  CallMember38Virtual08_021dfd2c(void *a1)
+/* Calls virtual function 8 of the scene's control (scene + 0x38,
+ * SceneBase.control). */
+extern "C" void CallMember38Virtual08_021dfd2c(void *scene)
 {
-  ((VirtualInterface0 *)((char *)a1 + 56))->invoke();
+  ((VirtualInterface0 *)((char *)scene + 0x38))->invoke();
 }
 

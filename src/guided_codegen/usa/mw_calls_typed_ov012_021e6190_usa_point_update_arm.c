@@ -1,29 +1,23 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ClearSceneFlagAndSetPos ov012_021e6190_usa_point_update
+#define CopyMakerObjectWithoutRules ov012_021e6190_usa_point_update
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
 typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
+#include "wwdiy/microgame_maker.h"
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
+extern SceneCallback gMakerCallbacks[];
 
-extern M2C_UNK target_021ecd00;
-
-void ClearSceneFlagAndSetPos(void *arg0) {
-    s32 sp4;
-    s32 sp0;
-    s32 temp_r2;
-
-    VOL_FIELD(arg0, s8 *, 0x1E818) = 0;
-    VOL_FIELD(arg0, s32 *, 0x44D0) = 0;
+/* Second button of "Do you also want to copy the AI for this object?":
+ * the copy takes the object without its AI (copyRules 0); the copy
+ * panel's OK button runs the copy step from its timer 0, with input
+ * locked. */
+void CopyMakerObjectWithoutRules(MicrogameMaker *scene) {
+    scene->copyRules = 0;
+    scene->copyPanelWidgets[COPY_BUTTON_OK].timer = 0;
     {
-        struct Point { s32 x, y; } point;
-        point.x = VOL_FIELD(&target_021ecd00, s32 *, 0xF8);
-        point.y = VOL_FIELD(&target_021ecd00, s32 *, 0xFC) - 0x70;
-        *(struct Point *)&(VOL_FIELD(arg0, s32 *, 0x4520)) = point;
+        SceneCallback step = gMakerCallbacks[MAKER_CB_COPY_STEP];
+        step.adjust -= SCENE_CALLBACK_ADJUST;
+        scene->copyPanelWidgets[COPY_BUTTON_OK].step = step;
     }
-    VOL_FIELD(arg0, u8 *, 0x58) = (u8) (VOL_FIELD(arg0, u8 *, 0x58) | 0x80);
+    scene->base.control.flags |= MAKER_LOCKED;
 }

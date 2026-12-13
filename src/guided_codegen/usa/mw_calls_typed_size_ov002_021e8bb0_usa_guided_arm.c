@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DrawMenuEntryNumberSprites ov002_021e8bb0_usa_guided
+#define DrawDateDigits ov002_021e8bb0_usa_guided
 #define _s32_div_f target_020b3f68_a2
 #define SetControlVisibility target_0200ea20_a2
 #define SetEntryAnimation target_02011960_a3
@@ -11,54 +11,62 @@ typedef int s32;
 typedef short s16;
 typedef unsigned long long u64;
 
-typedef unsigned int uint;
-typedef int bool;
-typedef unsigned long long ulonglong;
+/* The runtime's division helpers return the quotient in the low word and
+ * the remainder in the high word. */
 extern u64 _s32_div_f(s32, s32);
 extern u64 RuntimeU32Div(u32, u32);
 extern void SetControlVisibility(void *, s32);
 extern void SetEntryAnimation(void *, s32, s32);
 
-void DrawMenuEntryNumberSprites(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, int slot_5)
+#define DIGIT_SPRITE_SIZE 0x170  /* sizeof(MenuSprite), wwdiy/menu_ui.h */
+#define DIGIT(i) ((void *) (((int) digits) + (i) * DIGIT_SPRITE_SIZE))
+
+/* Shows a date on six digit sprites, digits[0]-[5]: the two digits of
+ * `year`, then `month` and `day`, whose tens digit is hidden when it is 0,
+ * each digit as the frame of animation 0. Then places digit i at x xs[i].
+ * Does nothing without sprites or positions. The scene is not used. The
+ * sprites are addressed as integers (DIGIT), as the matched code was
+ * written. */
+void DrawDateDigits(void *scene, void *year, void *month, void *day, void *digits, int xs)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  ulonglong uVar4;
-  if ((arg4 == ((void *) 0x0)) || (slot_5 == 0))
+  int next;
+  int offset;
+  int index;
+  u64 result;
+  if ((digits == ((void *) 0x0)) || (xs == 0))
   {
     return;
   }
-  SetControlVisibility(arg4, 1);
-  uVar4 = _s32_div_f((int) arg1, 10);
-  SetEntryAnimation(arg4, 0, (int) uVar4);
-  SetControlVisibility((void *) (((int) arg4) + 0x170), 1);
-  uVar4 = _s32_div_f((int) arg1, 10);
-  SetEntryAnimation((void *) (((int) arg4) + 0x170), 0, (int) (uVar4 >> 0x20));
-  uVar4 = RuntimeU32Div((uint) arg2, 10);
-  SetControlVisibility((void *) (((int) arg4) + 0x2e0), (uint) (((int) uVar4) != 0));
-  uVar4 = _s32_div_f((int) arg2, 10);
-  SetEntryAnimation((void *) (((int) arg4) + 0x2e0), 0, (int) uVar4);
-  SetControlVisibility((void *) (((int) arg4) + 0x450), 1);
-  uVar4 = _s32_div_f((int) arg2, 10);
-  SetEntryAnimation((void *) (((int) arg4) + 0x450), 0, (int) (uVar4 >> 0x20));
-  uVar4 = RuntimeU32Div((uint) arg3, 10);
-  SetControlVisibility((void *) (((int) arg4) + 0x5c0), (uint) (((int) uVar4) != 0));
-  uVar4 = _s32_div_f((int) arg3, 10);
-  SetEntryAnimation((void *) (((int) arg4) + 0x5c0), 0, (int) uVar4);
-  SetControlVisibility((void *) (((int) arg4) + 0x730), 1);
-  uVar4 = _s32_div_f((int) arg3, 10);
-  SetEntryAnimation((void *) (((int) arg4) + 0x730), 0, (int) (uVar4 >> 0x20));
-  iVar3 = 0;
+  SetControlVisibility(digits, 1);
+  result = _s32_div_f((int) year, 10);
+  SetEntryAnimation(digits, 0, (int) result);
+  SetControlVisibility(DIGIT(1), 1);
+  result = _s32_div_f((int) year, 10);
+  SetEntryAnimation(DIGIT(1), 0, (int) (result >> 0x20));
+  result = RuntimeU32Div((u32) month, 10);
+  SetControlVisibility(DIGIT(2), (u32) (((int) result) != 0));
+  result = _s32_div_f((int) month, 10);
+  SetEntryAnimation(DIGIT(2), 0, (int) result);
+  SetControlVisibility(DIGIT(3), 1);
+  result = _s32_div_f((int) month, 10);
+  SetEntryAnimation(DIGIT(3), 0, (int) (result >> 0x20));
+  result = RuntimeU32Div((u32) day, 10);
+  SetControlVisibility(DIGIT(4), (u32) (((int) result) != 0));
+  result = _s32_div_f((int) day, 10);
+  SetEntryAnimation(DIGIT(4), 0, (int) result);
+  SetControlVisibility(DIGIT(5), 1);
+  result = _s32_div_f((int) day, 10);
+  SetEntryAnimation(DIGIT(5), 0, (int) (result >> 0x20));
+  next = 0;
   do
   {
-    iVar2 = iVar3;
-    iVar2 = iVar2 * 0x170;
-    iVar1 = iVar3 * 2;
-    iVar3 = iVar3 + 1;
-    *((s16 *) ((((int) arg4) + iVar2) + 0x14)) = *((s16 *) (slot_5 + iVar1));
+    /* digits[i].x (MenuSprite offset 0x14) = xs[i] */
+    offset = next;
+    offset = offset * DIGIT_SPRITE_SIZE;
+    index = next * 2;
+    next = next + 1;
+    *((s16 *) ((((int) digits) + offset) + 0x14)) = *((s16 *) (xs + index));
   }
-  while (iVar3 < 6);
+  while (next < 6);
   return;
 }
-

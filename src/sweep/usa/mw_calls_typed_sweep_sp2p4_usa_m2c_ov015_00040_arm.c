@@ -1,39 +1,40 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateRuleFrameControlVisibility ov015_021e1954_usa_m2c_sweep_sp2p4_natural
+#define UpdateJobDeleteButton ov015_021e1954_usa_m2c_sweep_sp2p4_natural
 #define SetControlVisibility target_0200ea20
 #define gSaveManagerHigh target_021cad24
-#define IsSceneRecordSlotFree target_02030b08
+#define IsGamePartPainted target_02030b08
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/job_editor.h"
+#include "wwdiy/save.h"
 
- SetControlVisibility();
-extern M2C_UNK gSaveManagerHigh;
-extern s32 target_020c0b68;
-extern s32 target_021a2c30;
-s32 IsSceneRecordSlotFree();
+void SetControlVisibility(void *control, s32 visible);
+extern SaveManagerHigh gSaveManagerHigh;
+extern s32 gJobSelectedPart;
+extern s32 gJobEditorTab;
+/* 1 when the game's part has been painted (its byte at GAME_PART_UNPAINTED
+ * is 0). */
+s32 IsGamePartPainted();
 
-void UpdateRuleFrameControlVisibility(s32 arg0) {
-    s32 var_r1;
-    void *temp_r0;
+/* Shows the delete button only on the parts tab and only when the chosen
+ * part has been painted. */
+void UpdateJobDeleteButton(JobEditor *editor) {
+    s32 hide;
+    void *button;
 
-    if (IsSceneRecordSlotFree(M2C_FIELD(&gSaveManagerHigh, void **, 0xB2C), target_020c0b68) == 0) {
-        var_r1 = 1;
+    if (IsGamePartPainted(gSaveManagerHigh.writeRecord, gJobSelectedPart) == 0) {
+        hide = 1;
     } else {
-        var_r1 = 0;
+        hide = 0;
     }
-    if (target_021a2c30 == 1) {
-        var_r1 = 1;
+    if (gJobEditorTab == JOB_TAB_TITLE) {
+        hide = 1;
     }
-    temp_r0 = arg0 + 0x15D6C;
-    if (var_r1 != 0) {
-        SetControlVisibility(temp_r0, 0);
+    button = &editor->partButtons[JOB_BUTTON_DELETE];
+    if (hide != 0) {
+        SetControlVisibility(button, 0);
         return;
     }
-    SetControlVisibility(temp_r0, 1);
+    SetControlVisibility(button, 1);
 }
-

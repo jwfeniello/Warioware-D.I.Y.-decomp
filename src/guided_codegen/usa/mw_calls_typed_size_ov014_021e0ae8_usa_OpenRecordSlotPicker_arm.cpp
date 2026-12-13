@@ -1,60 +1,69 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define OpenRecordSlotPicker ov014_021e0ae8_usa_OpenRecordSlotPicker
 #define SetControlVisibility target_0200ea20
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
-#define gBgLayers target_021a0ad0
-#define SetRecordSlotPickerVisibility target_021e180c
+#define HideComicHomeControls target_021e180c
 #define MoveControlToControl target_0200ef78
 #define DrawEditorPromptBackground target_02038ca0
-#define SelectRecordTabItem target_021e1c78
+#define DrawComicPanelThumbnails target_021e1f4c
+#define ChooseComicPanel target_021e1c78
 #define SetEntryAnimation target_02011960
 #define LoadTwoResources target_0200136c
 #define LoadScreenTilemap target_02009380
 #define SetModeIfChanged target_020176c4
+#define gBgLayers target_021a0ad0
 /* NAMES END */
+#include "wwdiy/comic_home.h"
 typedef unsigned char u8;
-struct Flags {
-  u8 low : 3, visible : 1, other : 3, disabled : 1;
-};
 extern "C" {
-extern u8 gMessageBank[], target_021e395c[], gBgLayers[],
-    target_021e3a08[];
+/* The overlay's file names: "Menu/MTH" and "MTH2.NSCR", the import
+ * picker's background. */
+extern u8 gMessageBank[], target_021e395c[], target_021e3a08[];
 u8 *GetMessageString(u8 *, int);
-void SetRecordSlotPickerVisibility(u8 *, int), SetControlVisibility(u8 *, int),
-    MoveControlToControl(u8 *, u8 *), DrawEditorPromptBackground(u8 *, u8 *, u8 *),
-    target_021e1f4c(u8 *), SelectRecordTabItem(u8 *, int),
-    SetEntryAnimation(u8 *, int, int), LoadTwoResources(u8 *),
-    LoadScreenTilemap(u8 *, u8 *, int, int), SetModeIfChanged(u8 *, u8 *);
+void HideComicHomeControls(ComicHome *, int), SetControlVisibility(void *, int),
+    MoveControlToControl(MenuSprite *, MenuSprite *), DrawEditorPromptBackground(ComicHome *, CanvasSurface *, u8 *),
+    DrawComicPanelThumbnails(ComicHome *), ChooseComicPanel(ComicHome *, int),
+    SetEntryAnimation(MenuSprite *, int, int), LoadTwoResources(u8 *),
+    LoadScreenTilemap(void *, u8 *, int, int), SetModeIfChanged(void *, u8 *);
 }
 
-extern "C" void OpenRecordSlotPicker(u8 *s, int mode) {
-  SetRecordSlotPickerVisibility(s, mode);
-  SetControlVisibility(s + 0x4eac, 1);
-  SetControlVisibility(s + 0x630c, 0);
-  SetControlVisibility(s + 0x647c, 0);
-  SetControlVisibility(s + 0x5b04, 0);
-  for (int i = 0; i < 4; i++) {
-    u8 *widget = s + 0x4f84 + i * 0x170;
-    if (!((Flags *)(widget + 32))->disabled) {
-      SetControlVisibility(s + 0x5b04, 1);
-      s[0x5bc0] = i;
-      MoveControlToControl(s + 0x5b04, widget);
-      *(int *)(s + 0x12968) = i;
+/* Opens the import picker on the comic chosen in the shop
+ * (COMIC_CB_OPEN_IMPORT_PICKER, proposed OpenImportPanelPicker; also after
+ * "Import this panel?" is answered no). Hides the screen's other controls
+ * and two header sprites, puts the cursor on the first panel that can be
+ * imported (a thumbnail without SCENE_CONTROL_LOCKED; func_ov014_021e1f4c
+ * probably locks the empty ones) and shows it large, with the OK button;
+ * when there is none, the marks and OK are hidden. Shows "Import which
+ * panel?", the picker's background on main BG0 and its help text. The
+ * second argument is passed on but not used (HideComicHomeControls
+ * takes only the scene). */
+extern "C" void ov014_021e0ae8_usa_OpenRecordSlotPicker(ComicHome *home, int mode) {
+  HideComicHomeControls(home, mode);
+  SetControlVisibility(&home->importList, 1);
+  SetControlVisibility(&home->headerSprites[COMIC_HEADER_SLOT], 0);
+  SetControlVisibility(&home->headerSprites[COMIC_HEADER_LOCK], 0);
+  SetControlVisibility(&home->importSprites[COMIC_CURSOR], 0);
+  for (int i = 0; i < COMIC_HOME_PANELS; i++) {
+    MenuSprite *thumbnail = &home->importSprites[i];
+    if (!MENU_CONTROL_BITS(thumbnail)->locked) {
+      SetControlVisibility(&home->importSprites[COMIC_CURSOR], 1);
+      home->importSprites[COMIC_CURSOR].id = i;
+      MoveControlToControl(&home->importSprites[COMIC_CURSOR], thumbnail);
+      home->shownPanel = i;
       break;
     }
   }
-  DrawEditorPromptBackground(s, s + 0x24d8, GetMessageString(gMessageBank, 0x1a0008));
-  if (((Flags *)(s + 0x5b24))->visible) {
-    SetControlVisibility(s + 0x5de4, 1);
-    target_021e1f4c(s);
-    SelectRecordTabItem(s, *(int *)(s + 0x12968));
+  DrawEditorPromptBackground(home, &home->windowImage, GetMessageString(gMessageBank, COMIC_MSG_WHICH_PANEL));
+  if (MENU_CONTROL_BITS(&home->importSprites[COMIC_CURSOR])->visible) {
+    SetControlVisibility(&home->importSprites[COMIC_IMPORT_OK], 1);
+    DrawComicPanelThumbnails(home);
+    ChooseComicPanel(home, home->shownPanel);
   } else {
-    for (int i = 0; i < 4; i++)
-      SetEntryAnimation(s + 0x4f84 + (i + 4) * 0x170, 0, 0);
-    SetControlVisibility(s + 0x5de4, 0);
+    for (int i = 0; i < COMIC_HOME_PANELS; i++)
+      SetEntryAnimation(&home->importSprites[COMIC_MARK + i], 0, 0);
+    SetControlVisibility(&home->importSprites[COMIC_IMPORT_OK], 0);
   }
   LoadTwoResources(target_021e395c);
   LoadScreenTilemap(gBgLayers, target_021e3a08, 0, 0);
-  SetModeIfChanged(s + 0x22e4, GetMessageString(gMessageBank, 0x1b0000));
+  SetModeIfChanged(home->base.helpText, GetMessageString(gMessageBank, COMIC_MSG_HELP_IMPORT));
 }

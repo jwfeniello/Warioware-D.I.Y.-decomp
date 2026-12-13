@@ -21,7 +21,7 @@
 #define gMusicEditSong target_021a2c50
 #define SetControlVisibility target_0200ea20
 #define InitTempoTiming target_020346e8
-#define HideEditorPanelWithMotion target_02039864
+#define ReturnMessageBar target_02039864
 #define SetSoundEditorPanelFlags_021e6f48 target_021e6f48
 #define UpdateTrackSelectorSprite target_021eadfc
 /* NAMES END */
@@ -36,7 +36,7 @@ extern MusicSong *gMusicEditSong;
 void SetControlVisibility(void *, s32);
 void InitBlankMusicPattern(void *);
 void InitTempoTiming(void *, s32);
-void HideEditorPanelWithMotion(void *);
+void ReturnMessageBar(void *);
 void MemCopyAsm(void *, u32, u32);
 void CopySoundTrackIcon(void *, void *);
 void UploadDrumPreviewTiles(void *);
@@ -91,7 +91,7 @@ void RestoreTrackSettingsFromBackup(NoteEditor *editor) {
     SetMusicSettingSpriteFrame107(editor, 0);
     SetMusicSettingSpriteFrame10C(editor, 0);
     UpdateTrackIndicatorSprite(editor);
-    HideEditorPanelWithMotion(editor);
+    ReturnMessageBar(editor);
 }
 
 /* Copies the edited pattern to backups[0]. */

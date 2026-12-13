@@ -5,7 +5,7 @@
 #define ConstructArrayElements target_020b5f70
 #define ConstructMenuControlBaseB target_0200feb4
 #define DestructWidget_02012898 target_02012898
-#define ConstructSceneControlBase target_02008c18
+#define ConstructTilemap target_02008c18
 #define InitSoundHandle target_02005b54
 #define SetFields70And74 target_02004f40
 #define ConstructWidget_0200dcd0 target_0200dcd0
@@ -24,8 +24,8 @@
 #define ConstructWaveChannel target_020184f8
 #define ConstructTempoTiming target_020346c0
 #define ConstructSceneBase target_02035084
-#define ConstructSceneTextWidget target_02045d24
-#define InitPromptSprite target_02046ad8
+#define ConstructMask target_02045d24
+#define ConstructEventProc target_02046ad8
 #define InitializeSongGenerator target_021f7b48
 #define ConstructSoundMenuControl_021de6f0 target_021de6f0
 /* NAMES END */
@@ -41,7 +41,7 @@ M2C_UNK ConstructResourceHandle();
 M2C_UNK SetFields70And74();
 M2C_UNK InitSoundHandle();
 M2C_UNK DestroySoundHandle();
-M2C_UNK ConstructSceneControlBase();
+M2C_UNK ConstructTilemap();
 M2C_UNK ConstructWidget_0200dcd0();
 M2C_UNK ConstructMenuControlBaseB();
 M2C_UNK ConstructWidgetList_02011758();
@@ -58,8 +58,8 @@ M2C_UNK InitAudioStreamFields();
 M2C_UNK ConstructWaveChannel();
 M2C_UNK ConstructTempoTiming();
 M2C_UNK ConstructSceneBase();
-M2C_UNK ConstructSceneTextWidget();
-M2C_UNK InitPromptSprite();
+M2C_UNK ConstructMask();
+M2C_UNK ConstructEventProc();
 M2C_UNK InitializeSongGenerator();
 extern M2C_UNK gKeyInput;
 extern M2C_UNK target_02207d8c;
@@ -87,19 +87,19 @@ NoteEditor *ConstructSoundEditorScene_021e039c(NoteEditor *editor)
   *((M2C_UNK **) &editor->vtable) = &target_02207f6c;
   *((M2C_UNK **) &editor->vtable30548) = &target_0220803c;
   *((M2C_UNK **) &editor->vtable38) = &target_02207fcc;
-  ConstructSceneControlBase(&editor->images[0]);
-  ConstructSceneControlBase(&editor->images[1]);
-  ConstructSceneControlBase(&editor->images[2]);
-  ConstructSceneControlBase(&editor->images[3]);
-  ConstructSceneControlBase(&editor->images[4]);
-  ConstructSceneControlBase(&editor->images[5]);
-  ConstructSceneControlBase(&editor->images[6]);
-  ConstructSceneControlBase(&editor->images[7]);
-  ConstructSceneControlBase(&editor->images[8]);
-  ConstructSceneControlBase(&editor->images[9]);
-  ConstructSceneControlBase(&editor->images[10]);
-  ConstructSceneControlBase(&editor->images[11]);
-  ConstructSceneControlBase(&editor->images[12]);
+  ConstructTilemap(&editor->images[0]);
+  ConstructTilemap(&editor->images[1]);
+  ConstructTilemap(&editor->images[2]);
+  ConstructTilemap(&editor->images[3]);
+  ConstructTilemap(&editor->images[4]);
+  ConstructTilemap(&editor->images[5]);
+  ConstructTilemap(&editor->images[6]);
+  ConstructTilemap(&editor->images[7]);
+  ConstructTilemap(&editor->images[8]);
+  ConstructTilemap(&editor->images[9]);
+  ConstructTilemap(&editor->images[10]);
+  ConstructTilemap(&editor->images[11]);
+  ConstructTilemap(&editor->images[12]);
   InitCallbackWidget(&editor->toolGroup);
   ConstructArrayElements(editor->toolButtons, 4, BUTTON_SIZE, ConstructDerivedObject, DestructWidget_020129c0);
   InitCallbackWidget(&editor->group2CA4);
@@ -145,9 +145,9 @@ NoteEditor *ConstructSoundEditorScene_021e039c(NoteEditor *editor)
   ConstructWidgetList_02011758(&editor->widget2207C);
   ConstructArrayElements(editor->particles, 6, 0x18C, ConstructSpriteObject, DestructWidget_02012968);
   ConstructListControl(editor->listControl22B34);
-  ConstructSceneTextWidget(editor->sceneObject);
+  ConstructMask(editor->sceneObject);
   ConstructWidgetList_02011758(&editor->widget23000);
-  InitPromptSprite(editor->textPanel);
+  ConstructEventProc(editor->textPanel);
   InitSoundHandle(&editor->soundEffects);
   InitSoundHandle(&editor->sound23484);
   ConstructArrayElements(editor->trackSounds, MUSIC_MELODIC_TRACKS, 8, InitSoundHandle, DestroySoundHandle);

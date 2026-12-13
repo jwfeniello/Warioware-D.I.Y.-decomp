@@ -1,122 +1,84 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateMenuZoomTransition ov004_021e45d8_usa_UpdateMenuZoomTransition
+#define UpdateLobbyZoom ov004_021e45d8_usa_UpdateMenuZoomTransition
 #define SetControlVisibility target_0200ea20
+#define FX_Inv target_0208f6e8
+#define StartLobbyZoom target_021ea290
 #define gScreens target_020c94f4
-#define SetWidgetListVisibility target_020116a4
-#define MathOp208f764ThenConvert target_0208f6e8
-#define SetMenuZoomTransition target_021ea290
-#define gPalettes target_021a0a6c
-#define gBgLayers target_021a0ad0
 #define gSaveManager target_021a2d24
-#define gSaveManagerHigh target_021cad24
-#define LoadTwoResources target_0200136c
-#define ReleaseWidgetBuffers target_0203b2e8
-#define LoadSceneResourceDefault target_02007a58
-#define LoadCharacterGraphicsFile target_020088e0
-#define LoadTileResourceAt target_02008fac
-#define SetUpMenuTransitionPanels target_021e27e0
-#define ShowControlWithParams target_02012198
-#define CommitSaveWithWorkerSync target_0202c25c
-#define ShowMenuTransitionMessage target_021e4cbc
-#define GetSpriteShapeSizeIndex target_02007eb0
-#define GetSceneRecordProgress target_0202a4b4
-#define gTouchInput target_020c97d8
-#define gEditLock target_021a2c24
-#define RequestSceneMode target_02002298
-#define LoadSaveRecordToBuffer target_0202be60
-#define PlaySoundEffect target_02005ba4
-#define ActivateButtonAndPlaySound target_02037bd4
-#define MoveSpriteToObjectPos target_0200f144
-#define SetupMenuSlotSprite target_021e5a4c
-#define SetMenuSlotHalfword target_0202a434
-#define GetSceneSelectionIndex_021ea560 target_021ea560
-#define GetSceneSelectionIndex_021ea4b8 target_021ea4b8
-#define GetMenuSlotValue target_021e7c00
+#define SetWidgetListVisibility target_020116a4
 /* NAMES END */
 typedef unsigned char u8;
-struct Receiver {
-  u8 base[56];
-};
-struct Parent {
-  int entry;
-};
-struct Scene : Receiver, Parent {};
-typedef void (Scene::*Action)();
-typedef void (Parent::*Callback)();
+#include "wwdiy/company.h"
 extern "C" {
-extern Action target_021eb480[];
-extern u8 target_021f0db8[], gPalettes[], target_021f0e5c[],
-    target_021f0e84[], gBgLayers[], target_021a2b73, target_021a2b5d,
-    gSaveManager[], gSaveManagerHigh[];
-void LoadTwoResources(u8 *), ReleaseWidgetBuffers(u8 *),
-    LoadSceneResourceDefault(u8 *, u8 *, int), LoadCharacterGraphicsFile(int, u8 *, int, int),
-    LoadTileResourceAt(u8 *, int, u8 *), SetWidgetListVisibility(u8 *, int),
-    SetControlVisibility(u8 *, int), SetUpMenuTransitionPanels(u8 *, int),
-    ShowControlWithParams(u8 *, int, int, int, int), CommitSaveWithWorkerSync(u8 *),
-    ShowMenuTransitionMessage(u8 *, int);
-int GetSpriteShapeSizeIndex(int), GetSceneRecordProgress(u8 *, int, int);
+extern u8 target_021a4d24[];       /* gSaveManager + 0x2000 */
+void SetWidgetListVisibility(SceneList *, int), SetControlVisibility(void *, int);
+int FX_Inv(int);
+void StartLobbyZoom(CompanyScene *, int, short);
 }
-extern "C" {
-extern u8 gTouchInput[], target_021a5d24[], target_021a4d24[];
-extern short target_021a2b76;
-extern int gEditLock;
-void RequestSceneMode(u8 *, int), LoadSaveRecordToBuffer(u8 *, u8 *, int, int, int),
-    PlaySoundEffect(u8 *, int), ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int),
-    MoveSpriteToObjectPos(u8 *, u8 *, int, int), SetupMenuSlotSprite(u8 *, int, int),
-    SetMenuSlotHalfword(u8 *, int, int, int), target_021e4764(u8 *, int);
-short GetSceneSelectionIndex_021ea560(u8 *, int), GetSceneSelectionIndex_021ea4b8(u8 *, int),
-    GetMenuSlotValue(u8 *);
-}
-extern "C" {
-extern u8 target_021a2b5c;
-extern int gScreens[];
-int MathOp208f764ThenConvert(int);
-void SetMenuZoomTransition(u8 *, int, short);
-}
-#define I(off) (*(int *)(s + (off)))
-#define T (*(short *)(s + 0x2c3c))
 
-extern "C" void UpdateMenuZoomTransition(u8 *s) {
-  if (T > 0) {
-    int *display = gScreens;
-    switch (I(0x2c34)) {
+/* Words of the main screen's settings (gScreens[0] as words) that the
+ * zoom changes: 37 and 40 the scale on both axes (20.12, a 2 x 2 matrix
+ * with 38 and 39), 41 and 42 the centre (128, 96 at rest). */
+#define SCALE_A 37
+#define MATRIX_B 38
+#define MATRIX_C 39
+#define SCALE_D 40
+#define CENTER_X 41
+#define CENTER_Y 42
+#define SCREEN_CENTER_X 128
+#define SCREEN_CENTER_Y 96
+#define SCALE_ONE 0x1000
+/* SaveRecord.progressFlags[7] through gSaveManager + 0x2000. */
+#define SAVE_ENTRANCE_FLAG_2000 0xb23
+
+/* Per-frame zoom of the main screen. While zoomFrames is positive the
+ * scale and centre move by the zoom steps (in for direction 1, out for
+ * 2). When they run out, a zoom in ends at the scale
+ * FX_Inv(0x7000) gives, a zoom out at scale 1.0 and
+ * the screen centre, showing the zoom list and the lobby cursor (and the
+ * extra lobby sprite when the dojo is open); then the zoom is stopped
+ * (StartLobbyZoom(scene, 0, 0)). */
+extern "C" void UpdateLobbyZoom(CompanyScene *s) {
+  if (s->zoomFrames > 0) {
+    int *display = (int *)gScreens;
+    switch (s->zoomDirection) {
     case 1:
-      display[37] -= I(11112);
-      display[40] -= I(11112);
-      display[41] -= I(11104);
-      display[42] -= I(11108);
+      display[SCALE_A] -= s->zoomStepScale;
+      display[SCALE_D] -= s->zoomStepScale;
+      display[CENTER_X] -= s->zoomStepX;
+      display[CENTER_Y] -= s->zoomStepY;
       break;
     case 2:
-      display[37] += I(11112);
-      display[40] += I(11112);
-      display[41] += I(11104);
-      display[42] += I(11108);
+      display[SCALE_A] += s->zoomStepScale;
+      display[SCALE_D] += s->zoomStepScale;
+      display[CENTER_X] += s->zoomStepX;
+      display[CENTER_Y] += s->zoomStepY;
       break;
     }
-    --T;
+    --s->zoomFrames;
     return;
   }
-  if (!I(0x2c34))
+  if (!s->zoomDirection)
     return;
-  int *display = gScreens;
+  int *display = (int *)gScreens;
   int scale = 0;
-  switch (I(0x2c34)) {
+  switch (s->zoomDirection) {
   case 1:
-    scale = MathOp208f764ThenConvert(0x7000);
+    scale = FX_Inv(0x7000);
     break;
   case 2:
-    display[41] = 128;
-    display[42] = 96;
-    scale = 4096;
-    SetWidgetListVisibility(s + 0xf6e0, 1);
-    SetControlVisibility(s + 0x10d58, 1);
-    if (target_021a4d24[0xb23])
-      SetControlVisibility(s + 0x10ec8, 1);
+    display[CENTER_X] = SCREEN_CENTER_X;
+    display[CENTER_Y] = SCREEN_CENTER_Y;
+    scale = SCALE_ONE;
+    SetWidgetListVisibility(&s->lists[COMPANY_GROUP_ZOOM], 1);
+    SetControlVisibility(&s->lobbySprites[COMPANY_LOBBY_CURSOR], 1);
+    if (target_021a4d24[SAVE_ENTRANCE_FLAG_2000])
+      SetControlVisibility(&s->lobbySprites[COMPANY_LOBBY_EXTRA], 1);
     break;
   }
-  display[37] = scale;
-  display[38] = 0;
-  display[39] = 0;
-  display[40] = scale;
-  SetMenuZoomTransition(s, 0, 0);
+  display[SCALE_A] = scale;
+  display[MATRIX_B] = 0;
+  display[MATRIX_C] = 0;
+  display[SCALE_D] = scale;
+  StartLobbyZoom(s, 0, 0);
 }

@@ -7,7 +7,7 @@
 #define AdvanceSequenceCounter target_02001c50
 #define PlaySoundIfEnabled target_02005b84
 #define RebuildObjectAnimationTiles target_020343ac
-#define HideEditorPanelWithMotion target_02039864
+#define ReturnMessageBar target_02039864
 #define RefreshEditorObjectToolbar target_021fd5b0
 /* NAMES END */
 typedef unsigned int u32;
@@ -20,7 +20,7 @@ extern void AdvanceSequenceCounter();
 extern void PlaySoundIfEnabled();
 extern void SetAnimationActive();
 extern void RebuildObjectAnimationTiles();
-extern void HideEditorPanelWithMotion();
+extern void ReturnMessageBar();
 extern void RefreshEditorObjectToolbar();
 
 /* The sound system (data_020ca010). The retail code loads it as a constant
@@ -39,7 +39,7 @@ void ReturnToEditorMainState(MicrogameEditor *editor)
   editor->control.flags &= ~CONTROL_BUSY;
   RefreshEditorObjectToolbar(editor, 0, 0, 0);
   RebuildObjectAnimationTiles(&editor->stageDisplay);
-  HideEditorPanelWithMotion(editor);
+  ReturnMessageBar(editor);
   CheckFileExistsWhenIdle(SOUND_SYSTEM, 30);
   if ( IsSceneEnabled() != 0 )
     PlaySoundIfEnabled((int)editor->sound29E8, 360);

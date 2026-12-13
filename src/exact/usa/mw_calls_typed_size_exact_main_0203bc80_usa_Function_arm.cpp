@@ -1,121 +1,101 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define HandleTextEditorInput main_0203bc80_usa_Function
+#define PressKeyboardOk main_0203bc80_usa_Function
 #define PlaySoundEffect target_02005ba4
 #define IsBlankChar target_0203ce5c
 #define DynamicCast target_020b6384
 #define SetSpriteAnimationIndex target_0200aa2c
-#define ValidateTextEditorLines target_0203cd60
-#define ValidateTextEditorBackupLines target_0203cdd0
-#define RenderTextInputCanvas target_0203c5c4
+#define IsKeyboardTextBlank target_0203cd60
+#define IsKeyboardOriginalBlank target_0203cdd0
+#define DrawKeyboardText target_0203c5c4
 #define gFont target_021a0a38
 /* NAMES END */
+#include "wwdiy/menu_ui.h"
 typedef unsigned char u8;
 typedef short s16;
-typedef int s32;
 
-struct Self;
-struct Obj;
-typedef void (Obj::*MemberFn)(Self *);
-typedef void (*TextFn)(u8 *);
-
-struct Self {
-  u8 pad0[0x20];
-  u8 flags;                 /* 0x20 */
-  u8 pad1[0x58 - 0x21];
-  Obj *obj;                 /* 0x58 */
-  u8 pad2[0x6d8 - 0x5c];
-  u8 sound[0xaf30 - 0x6d8]; /* 0x6d8 */
-  u8 bit0 : 1;              /* 0xaf30 */
-  u8 bit1 : 1;
-  u8 bit2 : 1;
-  u8 bit3 : 1;
-  u8 pad3[0xb4d0 - 0xaf31];
-  s32 mode;                 /* 0xb4d0 */
-  s32 pad4;
-  s32 count;                /* 0xb4d8 */
-  s32 pad5;
-  u8 text[0x24][3];         /* 0xb4e0 */
-  u8 orig[0x24][3];         /* 0xb54c */
-  u8 saved[0x24][3];        /* 0xb5b8 */
-  u8 done;                  /* 0xb624 */
-  u8 pad6;
-  u8 busy;                  /* 0xb626 */
-  u8 pad7;
-  s16 id;                   /* 0xb628 */
-  u8 pad8[6];
-  MemberFn onDone;          /* 0xb630 */
-  u8 pad9[8];
-  MemberFn onCancel;        /* 0xb640 */
-  TextFn textFn;            /* 0xb648 */
-};
+class Receiver;
+typedef void (Receiver::*Callback)(Keyboard *);
+#define KEYBOARD_CALLBACK(field) (*(Callback *)&(field))
+#define KEYBOARD_RECEIVER(keyboard) ((Receiver *)(keyboard)->list.receiver)
 
 extern "C" u8 *DynamicCast(u8 *, void *, void *, int);
 extern "C" void SetSpriteAnimationIndex(u8 *, int);
-extern "C" int ValidateTextEditorLines(Self *);
-extern "C" int ValidateTextEditorBackupLines(Self *);
-extern "C" void RenderTextInputCanvas(Self *, u8 *);
+extern "C" int IsKeyboardTextBlank(Keyboard *);
+extern "C" int IsKeyboardOriginalBlank(Keyboard *);
+extern "C" void DrawKeyboardText(Keyboard *, u8 *);
 extern "C" void PlaySoundEffect(u8 *, int);
-extern "C" int IsBlankChar(Self *, u8 *);
+extern "C" int IsBlankChar(Keyboard *, u8 *);
+/* RTTI of CSprite and of the control class the handlers get. */
 extern "C" u8 target_020c0544[];
 extern "C" u8 target_020c0588[];
 extern "C" u8 gFont[];
 
-extern "C" void HandleTextEditorInput(Self *self, u8 *obj) {
-  if (obj != 0)
-    obj = DynamicCast(obj, target_020c0544, target_020c0588, -1);
-  SetSpriteAnimationIndex(obj + 0xc8, (s16)(self->id + 1));
+/* The OK button's press handler. Shows the button pressed, then fills the
+ * empty cells inside the length with spaces. A blank text is refused
+ * unless allowBlank: the text becomes a random one (when the starting text
+ * was blank too and the random button is shown) or the starting text
+ * again, is redrawn, and onChange is called. Otherwise the text is
+ * accepted: copied to `result`, `confirmed` set and the keyboard locked;
+ * in KEYBOARD_LAYOUT_FULL leading blank cells are removed (unless all are
+ * blank) and trailing ones cleared; then onConfirm is called. Plays
+ * KEYBOARD_SOUND_OK either way. */
+extern "C" void PressKeyboardOk(Keyboard *keyboard, u8 *source) {
+  if (source != 0)
+    source = DynamicCast(source, target_020c0544, target_020c0588, -1);
+  SetSpriteAnimationIndex(((MenuSprite *)source)->image, (s16)(keyboard->okAnimation + 1));
 
-  for (int i = 0; i < self->count; i++) {
-    if (self->text[i][0] == 0) {
-      self->text[i][0] = 0x20;
-      self->text[i][1] = 0;
-      self->text[i][2] = 0;
+  for (int i = 0; i < keyboard->length; i++) {
+    if (keyboard->text[i][0] == 0) {
+      keyboard->text[i][0] = ' ';
+      keyboard->text[i][1] = 0;
+      keyboard->text[i][2] = 0;
     }
   }
 
-  if (self->busy == 0 && ValidateTextEditorLines(self)) {
-    if (ValidateTextEditorBackupLines(self) && self->bit3 && self->textFn != 0) {
-      self->textFn(self->text[0]);
+  if (keyboard->allowBlank == 0 && IsKeyboardTextBlank(keyboard)) {
+    if (IsKeyboardOriginalBlank(keyboard) &&
+        MENU_CONTROL_BITS(&keyboard->randomButton)->visible && keyboard->randomText != 0) {
+      keyboard->randomText(keyboard->text[0]);
     } else {
-      for (int i = 0; i < 0x24; i++)
-        for (int j = 0; j < 3; j++)
-          self->text[i][j] = self->orig[i][j];
+      for (int i = 0; i < KEYBOARD_CELLS; i++)
+        for (int j = 0; j < KEYBOARD_CELL_BYTES; j++)
+          keyboard->text[i][j] = keyboard->original[i][j];
     }
-    RenderTextInputCanvas(self, gFont);
-    PlaySoundEffect(self->sound, 7);
-    if (self->obj != 0 && self->onCancel != 0)
-      (self->obj->*self->onCancel)(self);
+    DrawKeyboardText(keyboard, gFont);
+    PlaySoundEffect(keyboard->sound, KEYBOARD_SOUND_OK);
+    if (KEYBOARD_RECEIVER(keyboard) != 0 && KEYBOARD_CALLBACK(keyboard->onChange) != 0)
+      (KEYBOARD_RECEIVER(keyboard)->*KEYBOARD_CALLBACK(keyboard->onChange))(keyboard);
     return;
   }
 
-  for (int i = 0; i < 0x24; i++)
-    for (int j = 0; j < 3; j++)
-      self->saved[i][j] = self->text[i][j];
-  self->done = 1;
-  self->flags |= 0x80;
-  PlaySoundEffect(self->sound, 7);
+  for (int i = 0; i < KEYBOARD_CELLS; i++)
+    for (int j = 0; j < KEYBOARD_CELL_BYTES; j++)
+      keyboard->result[i][j] = keyboard->text[i][j];
+  keyboard->confirmed = 1;
+  keyboard->list.flags |= SCENE_CONTROL_LOCKED;
+  PlaySoundEffect(keyboard->sound, KEYBOARD_SOUND_OK);
 
-  int k;
-  for (k = 0; k < self->count; k++) {
-    if (!IsBlankChar(self, self->saved[k]))
+  int first;
+  for (first = 0; first < keyboard->length; first++) {
+    if (!IsBlankChar(keyboard, keyboard->result[first]))
       break;
   }
-  if (self->mode == 0 && k != self->count) {
-    if (k != 0) {
-      for (int i = 0; i < self->count - k; i++)
-        for (int j = 0; j < 3; j++)
-          self->saved[i][j] = self->saved[i + k][j];
-      for (int i = self->count - k; i < self->count; i++)
-        for (int j = 0; j < 3; j++)
-          self->saved[i][j] = 0;
+  if (keyboard->layout == KEYBOARD_LAYOUT_FULL && first != keyboard->length) {
+    if (first != 0) {
+      for (int i = 0; i < keyboard->length - first; i++)
+        for (int j = 0; j < KEYBOARD_CELL_BYTES; j++)
+          keyboard->result[i][j] = keyboard->result[i + first][j];
+      for (int i = keyboard->length - first; i < keyboard->length; i++)
+        for (int j = 0; j < KEYBOARD_CELL_BYTES; j++)
+          keyboard->result[i][j] = 0;
     }
-    for (int i = self->count - 1; i >= 0; i--) {
-      if (!IsBlankChar(self, self->saved[i]))
+    for (int i = keyboard->length - 1; i >= 0; i--) {
+      if (!IsBlankChar(keyboard, keyboard->result[i]))
         break;
-      for (int j = 0; j < 3; j++)
-        self->saved[i][j] = 0;
+      for (int j = 0; j < KEYBOARD_CELL_BYTES; j++)
+        keyboard->result[i][j] = 0;
     }
   }
-  if (self->obj != 0 && self->onDone != 0)
-    (self->obj->*self->onDone)(self);
+  if (KEYBOARD_RECEIVER(keyboard) != 0 && KEYBOARD_CALLBACK(keyboard->onConfirm) != 0)
+    (KEYBOARD_RECEIVER(keyboard)->*KEYBOARD_CALLBACK(keyboard->onConfirm))(keyboard);
 }

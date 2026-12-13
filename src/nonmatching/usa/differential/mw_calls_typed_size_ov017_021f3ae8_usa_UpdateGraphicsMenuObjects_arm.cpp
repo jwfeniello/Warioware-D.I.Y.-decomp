@@ -3,6 +3,7 @@
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimationIndex target_0200aa2c
 #define gGraphicsEditObject target_021a2bcc
+#define gSaveWriteRecord target_021cb850
 #define gGraphicsEditAnimation target_021a2c8c
 #define gGraphicsEditFrame target_021a2c88
 #define gNoCallback target_020bfc00
@@ -26,7 +27,7 @@ extern s32 gGraphicsEditTarget;
 extern s32 gGraphicsEditObject;
 extern s32 gGraphicsEditAnimation;
 extern s32 gGraphicsEditFrame;
-extern u8 *target_021cb850;
+extern u8 *gSaveWriteRecord;
 extern u32 target_02202600[];
 extern u32 gNoCallback[];
 void SetControlVisibility(void *obj, int visible);
@@ -45,7 +46,7 @@ void SetControlPositionAndRefresh(void *obj, s16 x, s16 y);
 #define D90 FLD(self, 0x1cd90, s32)
 #define SETMODE(p) (FLD(p, 0x164, u16) = (u16)((FLD(p, 0x164, u16) & ~0xc00) | 0x800))
 #define CLRMODE(p) (FLD(p, 0x164, u16) = (u16)(FLD(p, 0x164, u16) & ~0xc00))
-#define CURSOBJ() (target_021cb850 + 0xb104 + gGraphicsEditObject * 0x88)
+#define CURSOBJ() (gSaveWriteRecord + 0xb104 + gGraphicsEditObject * 0x88)
 
 extern "C" void UpdateGraphicsMenuObjects(u8 *self, int immediate)
 {
@@ -57,13 +58,13 @@ extern "C" void UpdateGraphicsMenuObjects(u8 *self, int immediate)
         return;
     }
     SetControlVisibility(self + 0xef20, 1);
-    n = GetObjectArtRate(target_021cb850, gGraphicsEditObject, gGraphicsEditAnimation);
+    n = GetObjectArtRate(gSaveWriteRecord, gGraphicsEditObject, gGraphicsEditAnimation);
     SetSpriteAnimationIndex(self + 0x110e0, (s16)(n + 0xc5));
     FLD(self, 0x1110c, s32) = 0;
     SetControlVisibility(self + 0x11018, A9 == 0);
     SetControlVisibility(self + 0x11188, A8 != 0 && A9 == 0);
 
-    n = GetObjectArtFrameCount(target_021cb850, gGraphicsEditObject, gGraphicsEditAnimation);
+    n = GetObjectArtFrameCount(gSaveWriteRecord, gGraphicsEditObject, gGraphicsEditAnimation);
     for (i = 0; i < 4; i++) {
         u8 *o = self + 0x10a58 + i * 0x170;
         SetControlVisibility(o, A8 != 0 && A9 == 0);

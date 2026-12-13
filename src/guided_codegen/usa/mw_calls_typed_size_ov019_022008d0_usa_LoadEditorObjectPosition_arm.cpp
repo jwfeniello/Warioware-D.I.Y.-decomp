@@ -4,6 +4,7 @@
 #define ReadRuleBits target_0202d690
 #define ClampUnsigned_021e389c target_021e389c
 #define SetControlVisibility target_0200ea20
+#define gSaveWriteRecord target_021cb850
 #define GetObjectSize target_02030fec
 #define SetEntryAnimation target_02011960
 #define SetEditorObjectPositionClamped target_021fb9cc
@@ -26,7 +27,7 @@ typedef unsigned char u8;
 #include "src/guided_codegen/usa/member_callback.h"
 #include "wwdiy/microgame_editor.h"
 extern "C" {
-extern u8 *target_021cb850;  /* CurrentGame: the game being edited */
+extern u8 *gSaveWriteRecord;  /* CurrentGame: the game being edited */
 extern u8 gMessageBank[];
 extern MemberCallbackRecord gNoCallback;  /* the empty callback */
 int ReadRuleBits(const void *bits, int start, int width), ClampUnsigned_021e389c(int, int, int),
@@ -114,8 +115,8 @@ extern "C" void LoadEditorObjectPosition(MicrogameEditor *editor, int refresh) {
       }
       break;
     case 8:
-      editor->areaLeft = AREA_CENTRE_X + OBJECT_START_X(target_021cb850, editor->object);
-      editor->areaTop = AREA_CENTRE_Y + OBJECT_START_Y(target_021cb850, editor->object);
+      editor->areaLeft = AREA_CENTRE_X + OBJECT_START_X(gSaveWriteRecord, editor->object);
+      editor->areaTop = AREA_CENTRE_Y + OBJECT_START_Y(gSaveWriteRecord, editor->object);
       break;
     default:
       editor->areaLeft = AREA_CENTRE_X;
@@ -155,7 +156,7 @@ extern "C" void LoadEditorObjectPosition(MicrogameEditor *editor, int refresh) {
   short x = editor->areaLeft + AREA_ORIGIN,
         y = editor->areaTop + AREA_ORIGIN;
   int other;
-  u8 **const game = &target_021cb850;
+  u8 **const game = &gSaveWriteRecord;
   *(MemberCallbackRecord *)&editor->positionSprite.callback74 = gNoCallback;
   SetObjectAnimationPreviewParams(sprite, (*game), editor->object, editor->previewArt, 0);
   editor->positionSprite.x = x;

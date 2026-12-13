@@ -6,7 +6,7 @@
 #define NextMicrogameRandomValue target_01ff8024
 #define SetWidgetSpritePriority target_0200a90c
 #define SetPlayMusicTempo target_021e41c4
-#define CopySceneWidgetState target_0203d4b8
+#define CopyShelfMediaLook target_0203d4b8
 /* NAMES END */
 
 #include "wwdiy/microgame_play.h"
@@ -20,7 +20,7 @@ struct PlayButtonClass {
 extern "C" {
 void SetControlVisibility(void *, int), SetWidgetSpritePriority(unsigned char *),
     PlaySoundIfEnabled(unsigned char *, int), SetPlayMusicTempo(MicrogamePlay *),
-    CopySceneWidgetState(PlayButton *, PlayButton *);
+    CopyShelfMediaLook(PlayButton *, PlayButton *);
 int ShowsRoundButtons(MicrogamePlay *);
 unsigned NextMicrogameRandomValue(RandomState *);
 }
@@ -106,7 +106,7 @@ extern "C" void StartPlayRound(MicrogamePlayScene *scene) {
     int x = (NextMicrogameRandomValue(&gRandom) & ROUND_BUTTON_X_RANGE) + ROUND_BUTTON_X;
     play->roundButtons[ROUND_BUTTONS - 1 - i].widget.x = x;
     play->roundButtons[ROUND_BUTTONS - 1 - i].widget.y = ROUND_BUTTON_Y;
-    CopySceneWidgetState(&play->roundButtons[ROUND_BUTTONS - 1 - i], &play->buttons7844[order[i]]);
+    CopyShelfMediaLook(&play->roundButtons[ROUND_BUTTONS - 1 - i], &play->buttons7844[order[i]]);
     ((PlayButtonClass *)&play->roundButtons[ROUND_BUTTONS - 1 - i])->slot3(0);
   }
 }

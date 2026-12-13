@@ -5,7 +5,7 @@
 #define MoveSpriteToObjectPos target_0200f144
 #define SetControlVisibility target_0200ea20
 #define MoveControlToControl target_0200ef78
-#define HideEditorPanelWithMotion target_02039864
+#define ReturnMessageBar target_02039864
 #define ShowObjectInfoPanel target_02203568
 #define PositionEditorPanel_02204278 target_02204278
 #define RefreshEditorObjectToolbar target_021fd5b0
@@ -36,7 +36,7 @@ extern Action target_0220b5e0[];   /* the editor's member callbacks */
 int IsWinConditionsLocked(MicrogameEditor *),
     IsRuleItemLocked(MicrogameEditor *, int object, int rule, int item);
 void MoveSpriteToObjectPos(EditorControl *, EditorControl *, int, int), SetControlVisibility(EditorControl *, int),
-    MoveControlToControl(EditorControl *, EditorControl *), HideEditorPanelWithMotion(MicrogameEditor *),
+    MoveControlToControl(EditorControl *, EditorControl *), ReturnMessageBar(MicrogameEditor *),
     ShowObjectInfoPanel(MicrogameEditor *), PositionEditorPanel_02204278(MicrogameEditor *, Callback),
     RefreshEditorObjectToolbar(MicrogameEditor *, int, int, int), PlaySoundEffect(void *, int),
     ResetEditorIdleTimer(MicrogameEditor *);
@@ -73,7 +73,7 @@ extern "C" void SelectEditorObjectListEntry(MicrogameEditor *editor,
     SetControlVisibility(&editor->OBJECT_CURSOR, 1);
     MoveControlToControl(&editor->OBJECT_CURSOR, button);
   }
-  HideEditorPanelWithMotion(editor);
+  ReturnMessageBar(editor);
   ShowObjectInfoPanel(editor);
   if (editor->state.current == EDITOR_TOP) {
     editor->object = editor->chosenObject;

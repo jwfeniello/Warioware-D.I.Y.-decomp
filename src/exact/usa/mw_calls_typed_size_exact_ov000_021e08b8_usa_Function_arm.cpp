@@ -1,22 +1,22 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitSceneDisplayResources ov000_021e08b8_usa_Function
+#define SetUpTitleScene ov000_021e08b8_usa_Function
 #define AttachChildToVector_02010eb0 target_02010eb0
 #define gBgLayers target_021a0ad0
 #define SetControlVisibility target_0200ea20
-#define gScreens target_020c94f4
 #define LoadTwoResources target_0200136c
+#define SetWidgetSpritePriority target_0200a90c
 #define LoadAndRegisterPaletteFile target_0200b288
 #define LoadAndRegisterTextureFile target_0200b360
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadSceneResourceDefault target_02007a58
-#define LoadScreenGraphicsByIndex target_021e1d7c
+#define LoadTitlePalette target_021e1d7c
 #define LoadSceneCharResource target_0200aff0
 #define SetSceneLayerParams target_02008ddc
 #define LoadTileResourceAt target_02008fac
 #define AttachSpriteWidgetToVector target_020114b0
-#define SetWidgetSpritePriority target_0200a90c
-#define gPalettes target_021a0a6c
-#define FreeSceneResources_021e0f54 target_021e0f54
+#define gTitleCallbacks target_021e2a20
+#define gScreens target_020c94f4
+#define FreeTitleSceneResources target_021e0f54
 #define InitializeScenePromptControls target_02035678
 #define LoadFile target_02001304
 #define NNS_G2dFontInitAuto target_02089fc4
@@ -32,11 +32,14 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define CheckFileExistsWhenIdle target_0200604c
 #define gMessageBank target_021a2760
+#define gPalettes target_021a0a6c
 /* NAMES END */
+#include "wwdiy/title_screen.h"
 typedef unsigned char u8; typedef unsigned short u16; typedef short s16; typedef unsigned int u32;
+/* A callback as two words, copied whole. */
 struct Pt { u32 v[2]; };
 extern "C" {
-void FreeSceneResources_021e0f54(void *);
+void FreeTitleSceneResources(void *);
 void InitializeScenePromptControls(void *);
 void LoadTwoResources(void *);
 u32 LoadFile(void *, int);
@@ -50,7 +53,7 @@ void ResetScreenSettings(void *);
 void ApplyDisplaySettings(void *);
 int GetSpriteShapeSizeIndex(int);
 void LoadSceneResourceDefault(void *, void *, int);
-void LoadScreenGraphicsByIndex(void *, int, int);
+void LoadTitlePalette(void *, int, int);
 void QueueCanvasToVram(void *, int, int);
 void LoadSceneCharResource(int, void *, int, int);
 void ResetBackgroundLayers(void *);
@@ -64,135 +67,126 @@ void SetWidgetSpritePriority(void *);
 void AttachChildToVector_02010eb0(void *, void *);
 void SetControlVisibility(void *, int);
 void CheckFileExistsWhenIdle(void *, int);
+/* The files: data_ov000_021e3408 "Common" and 021e3424 "Menu/Title" (the
+ * folders LoadTwoResources opens), 021e3410 OrderFont16.NFTR, 021e3430
+ * and 021e3438 Op.NCER/.NANR, 021e3440 and 021e344c Title.NCER/.NANR,
+ * 021e3458 OpO.NCLR, 021e3464 OpO.NCGR.P; 021e2fec the images' character
+ * files, 021e3158 the tilemaps. */
 extern u8 target_021e3408[], target_021e3410[], gMessageBank[], target_021e3424[];
 extern u32 target_021e2fec[], target_021e3158[];
 extern u8 target_021e3430[], target_021e3438[], target_021e3440[], target_021e344c[];
-extern u8 gScreens[], gPalettes[], target_021e3458[], target_021e3464[];
-extern u8 gBgLayers[], target_021a0b20[], target_021e2a20[], target_021e2110[], target_021e1ea8[], target_020ca010[];
+extern u8 target_021e3458[], target_021e3464[];
+/* data_ov000_021e2110 and 021e1ea8: the layout records of the actors and
+ * of the logo sprite. */
+extern u8 gTitleCallbacks[], target_021e2110[], target_021e1ea8[], target_020ca010[];
 }
-struct E28 { u8 b[0x28]; };
-struct E14 { u8 b[0x14]; };
-struct Obj { u8 pad0[0x14]; s16 x; s16 y; u8 pad18[0xc8 - 0x18]; u8 sub[0xdf - 0xc8]; u8 bits; u8 pade0[0x164 - 0xe0]; u16 mode; u8 pad166[0x16c - 0x166]; u16 h; u8 pad16e[2]; };
-struct Sm { u8 pad0[0x14]; s16 x; s16 y; u8 rest[0xdc - 0x18]; };
-struct W91a0 { u8 pad0[0x14]; u16 a; u16 b; u8 pad18[2]; u16 c; u16 d; u8 pad1e[0x58 - 0x1e]; u32 p; u8 pad5c[0x6c - 0x5c]; Pt pos; u8 pad74[0xc8 - 0x74]; };
-struct W9268 { u8 pad0[0x21]; u8 bits; u8 pad22[0x58 - 0x22]; u32 p; u8 pad5c[0xc8 - 0x5c]; };
-struct B0 { u8 b0[0x38]; };
-struct LB { u8 list[0x24c8 - 0x38]; };
-struct Big : B0, LB {
-  u32 r24c8;
-  u32 r24cc;
-  u32 r24d0;
-  u32 r24d4;
-  u32 r24d8;
-  u32 r24dc;
-  u32 r24e0;
-  u32 r24e4;
-  E28 e28[0x19];
-  E14 e14[0x27];
-  u32 r2bdc;
-  u8 o2be0[8];
-  u8 o2be8[0xd8];
-  Obj objs[0x24];
-  u8 o6080[0xd8];
-  Obj ents[0x20];
-  u8 o8f58[0xd8];
-  Obj o9030;
-  W91a0 w;
-  W9268 v;
-  u8 pad9330[0x9644 - 0x9330];
-  Sm o9644;
-  Sm o9720;
-  u8 pad97fc[0x9800 - 0x97fc];
-  u32 r9800;
-  u8 pad9804[0x9810 - 0x9804];
-  u32 r9810;
-};
-#define G(o) (*(u32 *)(gScreens + (o)))
-#define SETMODE(n, v) S->objs[n].mode = (u16)((S->objs[n].mode & ~0xc00) | (v))
+/* The scene as a C++ class: the control at 0x38 is its second base, so a
+ * static_cast to it gives the receiver (null stays null), as the retail
+ * code computes it. */
+struct TitleBytes { u8 bytes[0x38]; };
+struct TitleControlBase { u8 x; };
+struct TitleClass : TitleBytes, TitleControlBase {};
+#define RECEIVER(title) (static_cast<TitleControlBase *>((TitleClass *)(title)))
+/* Words of ScreenSettings by byte offset (wwdiy/scene.h names few). */
+#define G(screen, offset) (*(u32 *)((u8 *)&gScreens[screen] + (offset)))
+#define SET_PRIORITY(n, v) title->actors[n].attributes = (u16)((title->actors[n].attributes & ~SCENE_SPRITE_PRIORITY_MASK) | (v))
+/* Byte 0x17 of a sprite's image (0xDF of the sprite): bit 0 is set for
+ * the particles and the logo before SetWidgetSpritePriority (meaning
+ * unknown). */
+#define IMAGE_FLAGS 0x17
 
-extern "C" void InitSceneDisplayResources(Big *S)
+/* Sets up the whole scene: frees what was loaded, sets up the prompt
+ * controls, loads the font, the message bank, the 25 images, the 39
+ * tilemaps and both sprite file pairs; sets up both screens' display
+ * (both start with BG0 and OBJ), the OBJ palettes and characters and the
+ * BG0 layers of both screens from tilemaps 0 and 1; places the widget at
+ * the screen centre with TITLE_CALLBACK_SKIP; attaches the actors (all
+ * hidden), the 32 particles (animations 3-11, off screen), the logo, the
+ * widget, the captions and the fade; and gives some actors priority 3 or
+ * 2. */
+extern "C" void SetUpTitleScene(TitleScreen *title)
 {
-    FreeSceneResources_021e0f54(S);
-    InitializeScenePromptControls(S);
+    FreeTitleSceneResources(title);
+    InitializeScenePromptControls(title);
     LoadTwoResources(target_021e3408);
-    S->r2bdc = LoadFile(target_021e3410, 0);
-    NNS_G2dFontInitAuto(S->o2be0, S->r2bdc);
-    LoadMessageBank(gMessageBank, 0x3c);
+    title->fontFile = (void *)LoadFile(target_021e3410, 0);
+    NNS_G2dFontInitAuto(title->font, (u32)title->fontFile);
+    LoadMessageBank(gMessageBank, TITLE_MESSAGE_BANK);
     LoadTwoResources(target_021e3424);
-    for (int i = 0; i < 0x19; i++) LoadCanvasCharFileWithFormat(&S->e28[i], target_021e2fec[i], 0, 1);
-    for (int i = 0; i < 0x27; i++) LoadScreenTilemap(&S->e14[i], target_021e3158[i], 0, 0);
-    S->r24c8 = LoadAndRegisterPaletteFile(&S->r24d0, target_021e3430, 0);
-    S->r24cc = LoadAndRegisterTextureFile(&S->r24d4, target_021e3438, 0);
-    S->r24d8 = LoadAndRegisterPaletteFile(&S->r24e0, target_021e3440, 0);
-    S->r24dc = LoadAndRegisterTextureFile(&S->r24e4, target_021e344c, 0);
+    for (int i = 0; i < TITLE_IMAGES; i++) LoadCanvasCharFileWithFormat(&title->images[i], target_021e2fec[i], 0, 1);
+    for (int i = 0; i < TITLE_TILEMAPS; i++) LoadScreenTilemap(&title->tilemaps[i], target_021e3158[i], 0, 0);
+    title->sprites[0].files[0] = (void *)LoadAndRegisterPaletteFile(&title->sprites[0].palette, target_021e3430, 0);
+    title->sprites[0].files[1] = (void *)LoadAndRegisterTextureFile(&title->sprites[0].characters, target_021e3438, 0);
+    title->sprites[1].files[0] = (void *)LoadAndRegisterPaletteFile(&title->sprites[1].palette, target_021e3440, 0);
+    title->sprites[1].files[1] = (void *)LoadAndRegisterTextureFile(&title->sprites[1].characters, target_021e344c, 0);
     ResetScreenSettings(gScreens);
-    G(0x130) = 0; G(0x138) = 0x11; G(0x194) = 0; G(0x190) = 2; G(0x198) = 2; G(0x18c) = 3;
-    G(0x13c) = 2; G(0x14c) = 0; G(0x15c) = 0; G(0x178) = 1; G(0x148) = 1; G(0x158) = 5;
-    G(0x170) = 3; G(0x188) = 7; G(4) = 0; G(0x10) = 0x11; G(0x68) = 2; G(0x70) = 1;
-    G(0x6c) = 2; G(0x64) = 3; G(0x14) = 2; G(0x24) = 0; G(0x34) = 0; G(0x4c) = 0;
-    G(0x20) = 1; G(0x30) = 6; G(0x48) = 3; G(0x60) = 5;
+    G(1, 0x08) = 0; G(1, 0x10) = 0x11; G(1, 0x6c) = 0; G(1, 0x68) = 2; G(1, 0x70) = 2; G(1, 0x64) = 3;
+    G(1, 0x14) = 2; G(1, 0x24) = 0; G(1, 0x34) = 0; G(1, 0x50) = 1; G(1, 0x20) = 1; G(1, 0x30) = 5;
+    G(1, 0x48) = 3; G(1, 0x60) = 7; G(0, 0x04) = 0; G(0, 0x10) = 0x11; G(0, 0x68) = 2; G(0, 0x70) = 1;
+    G(0, 0x6c) = 2; G(0, 0x64) = 3; G(0, 0x14) = 2; G(0, 0x24) = 0; G(0, 0x34) = 0; G(0, 0x4c) = 0;
+    G(0, 0x20) = 1; G(0, 0x30) = 6; G(0, 0x48) = 3; G(0, 0x60) = 5;
     ApplyDisplaySettings(gScreens);
-    LoadSceneResourceDefault(gPalettes + GetSpriteShapeSizeIndex(0x18) * 0xc, target_021e3458, 0);
-    LoadSceneResourceDefault(gPalettes + GetSpriteShapeSizeIndex(0x28) * 0xc, target_021e3458, 0);
-    LoadScreenGraphicsByIndex(S, 0x14, 0);
-    LoadScreenGraphicsByIndex(S, 0x24, 0);
-    QueueCanvasToVram(S->e28, 0x34, 0);
-    LoadSceneCharResource(0x10, target_021e3464, 0, 1);
-    LoadSceneCharResource(0x20, target_021e3464, 0, 1);
+    LoadSceneResourceDefault(gPalettes + GetSpriteShapeSizeIndex(GRAPHICS_MAIN_ENGINE | GRAPHICS_OBJ), target_021e3458, 0);
+    LoadSceneResourceDefault(gPalettes + GetSpriteShapeSizeIndex(GRAPHICS_SUB_ENGINE | GRAPHICS_OBJ), target_021e3458, 0);
+    LoadTitlePalette(title, GRAPHICS_MAIN_ENGINE | GRAPHICS_BG, 0);
+    LoadTitlePalette(title, GRAPHICS_SUB_ENGINE | GRAPHICS_BG, 0);
+    QueueCanvasToVram(title->images, 0x34, 0);
+    LoadSceneCharResource(GRAPHICS_MAIN_ENGINE, target_021e3464, 0, 1);
+    LoadSceneCharResource(GRAPHICS_SUB_ENGINE, target_021e3464, 0, 1);
     ResetBackgroundLayers(gBgLayers);
     ReloadBackgroundPalettes(gBgLayers);
-    gBgLayers[0x60] = 1;
-    gBgLayers[0x10] = 1;
-    SetSceneLayerParams(target_021a0b20, 2, 0);
+    gBgLayers[4].visible = 1;
+    gBgLayers[0].visible = 1;
+    SetSceneLayerParams(&gSubBg0, 2, 0);
     SetSceneLayerParams(gBgLayers, 2, 0);
-    LoadTileResourceAt(target_021a0b20, 0, &S->e14[0]);
-    LoadTileResourceAt(gBgLayers, 0, &S->e14[1]);
-    gBgLayers[0x74] = 1;
-    gBgLayers[0x24] = 1;
-    S->w.p = (u32)(static_cast<LB *>(S));
-    S->w.a = 0x80; S->w.b = 0x60; S->w.c = 0x80; S->w.d = 0x60;
+    LoadTileResourceAt(&gSubBg0, 0, &title->tilemaps[0]);
+    LoadTileResourceAt(gBgLayers, 0, &title->tilemaps[1]);
+    gBgLayers[5].visible = 1;
+    gBgLayers[1].visible = 1;
+    title->widget.receiver = RECEIVER(title);
+    title->widget.centerX = 0x80; title->widget.centerY = 0x60; title->widget.center2X = 0x80; title->widget.center2Y = 0x60;
     Pt pt;
-    pt.v[0] = *(u32 *)(target_021e2a20 + 8);
-    pt.v[1] = *(u32 *)(target_021e2a20 + 0xc) - 0x70;
-    S->w.pos = pt;
-    AttachSpriteWidgetToVector(S->o2be8, S->objs, target_021e2110, 0x24, static_cast<LB *>(S), S->r24d0, S->r24d4, 0);
-    for (int i = 0; i < 0x20; i++) {
-        Obj *sb = &S->ents[i];
-        SetSpriteAnimParams(&S->ents[i], S->r24d0, S->r24d4, 0);
-        SetSpriteAnimationIndex(sb->sub, (s16)(i % 9 + 3));
-        S->ents[i].h = 0x18;
-        S->ents[i].x = -0x20;
-        S->ents[i].y = -0x20;
-        sb->bits = (sb->bits & ~1) | 1;
-        SetWidgetSpritePriority(sb->sub);
-        AttachChildToVector_02010eb0(S->o6080, sb);
+    pt.v[0] = *(u32 *)(gTitleCallbacks + TITLE_CALLBACK_SKIP * 8);
+    pt.v[1] = *(u32 *)(gTitleCallbacks + TITLE_CALLBACK_SKIP * 8 + 4) - SCENE_CALLBACK_ADJUST;
+    *(Pt *)&title->widget.onPress = pt;
+    AttachSpriteWidgetToVector(&title->actorList, title->actors, target_021e2110, TITLE_ACTORS, RECEIVER(title), title->sprites[0].palette, title->sprites[0].characters, 0);
+    for (int i = 0; i < TITLE_PARTICLES; i++) {
+        SceneSprite *sb = &title->particles[i];
+        SetSpriteAnimParams(&title->particles[i], title->sprites[0].palette, title->sprites[0].characters, 0);
+        SetSpriteAnimationIndex(sb->image, (s16)(i % 9 + 3));
+        title->particles[i].target = 0x18;  /* main engine OBJ */
+        title->particles[i].x = -0x20;
+        title->particles[i].y = -0x20;
+        sb->image[IMAGE_FLAGS] = (sb->image[IMAGE_FLAGS] & ~1) | 1;
+        SetWidgetSpritePriority(sb->image);
+        AttachChildToVector_02010eb0(&title->particleList, sb);
     }
-    AttachSpriteWidgetToVector(S->o8f58, &S->o9030, target_021e1ea8, 1, static_cast<LB *>(S), S->r24e0, S->r24e4, 0);
-    AttachChildToVector_02010eb0(S->list, S->o2be8);
-    AttachChildToVector_02010eb0(S->list, S->o6080);
-    AttachChildToVector_02010eb0(S->list, S->o8f58);
-    AttachChildToVector_02010eb0(S->list, &S->w);
-    AttachChildToVector_02010eb0(S->list, &S->o9644);
-    AttachChildToVector_02010eb0(S->list, &S->o9720);
-    AttachChildToVector_02010eb0(S->list, &S->v);
-    for (int i = 0; i < 0x24; i++) SetControlVisibility(&S->objs[i], 0);
-    SetControlVisibility(S->o6080, 0);
-    SetControlVisibility(S->o8f58, 0);
-    SETMODE(0, 0xc00);
-    SETMODE(29, 0x800);
-    SETMODE(27, 0x800);
-    SETMODE(30, 0x800);
-    SETMODE(31, 0x800);
-    SETMODE(32, 0x800);
-    S->o9030.bits = (S->o9030.bits & ~1) | 1;
-    SetWidgetSpritePriority(S->o9030.sub);
-    S->o9644.x = 0x80; S->o9644.y = 0xb4;
-    SetControlVisibility(&S->o9644, 0);
-    S->o9720.x = 0x80; S->o9720.y = 0xa0;
-    SetControlVisibility(&S->o9720, 0);
-    S->v.p = (u32)(static_cast<LB *>(S));
-    S->v.bits = (S->v.bits & ~1) | 1;
-    S->r9800 = 0;
-    S->r9810 = 0;
+    AttachSpriteWidgetToVector(&title->logoList, title->logo, target_021e1ea8, 1, RECEIVER(title), title->sprites[1].palette, title->sprites[1].characters, 0);
+    AttachChildToVector_02010eb0(&title->base.control, &title->actorList);
+    AttachChildToVector_02010eb0(&title->base.control, &title->particleList);
+    AttachChildToVector_02010eb0(&title->base.control, &title->logoList);
+    AttachChildToVector_02010eb0(&title->base.control, &title->widget);
+    AttachChildToVector_02010eb0(&title->base.control, &title->captions[0]);
+    AttachChildToVector_02010eb0(&title->base.control, &title->captions[1]);
+    AttachChildToVector_02010eb0(&title->base.control, &title->fade);
+    for (int i = 0; i < TITLE_ACTORS; i++) SetControlVisibility(&title->actors[i], 0);
+    SetControlVisibility(&title->particleList, 0);
+    SetControlVisibility(&title->logoList, 0);
+    SET_PRIORITY(0, 0xc00);
+    SET_PRIORITY(29, 0x800);
+    SET_PRIORITY(27, 0x800);
+    SET_PRIORITY(30, 0x800);
+    SET_PRIORITY(31, 0x800);
+    SET_PRIORITY(32, 0x800);
+    title->logo[0].image[IMAGE_FLAGS] = (title->logo[0].image[IMAGE_FLAGS] & ~1) | 1;
+    SetWidgetSpritePriority(title->logo[0].image);
+    title->captions[0].x = 0x80; title->captions[0].y = 0xb4;
+    SetControlVisibility(&title->captions[0], 0);
+    title->captions[1].x = 0x80; title->captions[1].y = 0xa0;
+    SetControlVisibility(&title->captions[1], 0);
+    title->fade.receiver = RECEIVER(title);
+    title->fade.flag21 = 1;
+    title->sequence.next = 0;
+    title->caption = 0;
     CheckFileExistsWhenIdle(target_020ca010, 0x3d);
 }

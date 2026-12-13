@@ -4,8 +4,8 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetAnimationIfChanged target_0200aa6c
 #define gMusicSong target_021a2c1c
-#define SetSelectionPromptLayout target_02038880
-#define ConfigurePromptPositions_0203822c target_0203822c
+#define SetPromptLayout target_02038880
+#define ShowPromptPairAlt target_0203822c
 #define AnimatePromptText target_0203956c
 #define SetSongTrackInstrument target_021f4d20
 #define SetSongTrackVolume target_021f4ca0
@@ -13,7 +13,7 @@
 #define SetControlVisibility target_0200ea20
 #define SetControlPositionAndRefresh target_0200ef44
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
-#define SetWidgetValueAndAnimate target_02039324
+#define ShowMessageBarText target_02039324
 #define ResetInstrumentPickerSprites target_021deb10
 #define UploadDrumPreviewTiles target_021def24
 #define MemCopyAsm target_020956d8
@@ -35,10 +35,10 @@ struct Pt {
 };
 
 extern "C" void *GetMessageString(void *, s32);
-extern "C" void SetSelectionPromptLayout(void *, s32, s32, s32, s32, s32, s32, s32, s32, void *, void *, s32, s32, s32,
+extern "C" void SetPromptLayout(void *, s32, s32, s32, s32, s32, s32, s32, s32, void *, void *, s32, s32, s32,
                                 s32, s32, s32);
-extern "C" void ConfigurePromptPositions_0203822c(void *, void *, Pt, Pt, Pt, Pt);
-extern "C" void SetWidgetValueAndAnimate(void *, void *);
+extern "C" void ShowPromptPairAlt(void *, void *, Pt, Pt, Pt, Pt);
+extern "C" void ShowMessageBarText(void *, void *);
 extern "C" void AnimatePromptText(void *, void *, s32);
 extern "C" void ResetInstrumentPickerSprites(void *);
 extern "C" void UploadDrumPreviewTiles(void *);
@@ -125,15 +125,15 @@ extern "C" void ov018_021f1fd4_usa_Function(u8 *scene)
         track = TRACK;
         message = GetMessageString(gMessageBank, track == 4 ? 0x160006 : 0x16000a);
         n = track == 4 ? 6 : 4;
-        SetSelectionPromptLayout(scene, 1, 0, 0x1e, 0x15, 7, 1, 0x12, 2, scene + 0x2500, message, 0x220, n, 1, 2, 0xb, 0xc);
+        SetPromptLayout(scene, 1, 0, 0x1e, 0x15, 7, 1, 0x12, 2, scene + 0x2500, message, 0x220, n, 1, 2, 0xb, 0xc);
         MKPT(p0, 0x150);
         MKPT(p1, 0x148);
         MKPT(p2, 0x2a8);
         MKPT(p3, 0x2a0);
-        ConfigurePromptPositions_0203822c(scene, scene + 0x25a8, p0, p1, p2, p3);
+        ShowPromptPairAlt(scene, scene + 0x25a8, p0, p1, p2, p3);
         track = TRACK;
         v = SETTING(pattern, track, MUSIC_PATTERN_INSTRUMENT_OFFSET);
-        SetWidgetValueAndAnimate(scene, GetMessageString(gMessageBank, 0x130008 + v + (track == 4 ? 0x30 : 0)));
+        ShowMessageBarText(scene, GetMessageString(gMessageBank, 0x130008 + v + (track == 4 ? 0x30 : 0)));
         F32(scene, 0xa814) = pattern;
         F32(scene, 0xa818) = TRACK;
         F8(scene, 0xa81c) = v;
@@ -148,12 +148,12 @@ extern "C" void ov018_021f1fd4_usa_Function(u8 *scene)
         break;
     case 1:
         message = GetMessageString(gMessageBank, 0x16000b);
-        SetSelectionPromptLayout(scene, 6, 4, 0x14, 0x10, 8, 6, 0x10, 2, scene + 0x2500, message, 0x220, 0, 1, 2, 0xb, 0xc);
+        SetPromptLayout(scene, 6, 4, 0x14, 0x10, 8, 6, 0x10, 2, scene + 0x2500, message, 0x220, 0, 1, 2, 0xb, 0xc);
         MKPT(p0, 0x130);
         MKPT(p1, 0x128);
         MKPT(p2, 0x88);
         MKPT(p3, 0x260);
-        ConfigurePromptPositions_0203822c(scene, scene + 0x1a3d4, p0, p1, p2, p3);
+        ShowPromptPairAlt(scene, scene + 0x1a3d4, p0, p1, p2, p3);
         F32(scene, 0x209f8) = SETTING(pattern, TRACK, MUSIC_PATTERN_VOLUME_OFFSET);
         AnimatePromptText(scene, GetMessageString(gMessageBank, F32(scene, 0x209f8) + 0x13004e), 0);
         v = F32(scene, 0x209f8);
@@ -172,12 +172,12 @@ extern "C" void ov018_021f1fd4_usa_Function(u8 *scene)
         break;
     case 2:
         message = GetMessageString(gMessageBank, 0x160005);
-        SetSelectionPromptLayout(scene, 6, 4, 0x14, 0x10, 8, 6, 0x10, 2, scene + 0x2500, message, 0x220, 0, 1, 2, 0xb, 0xc);
+        SetPromptLayout(scene, 6, 4, 0x14, 0x10, 8, 6, 0x10, 2, scene + 0x2500, message, 0x220, 0, 1, 2, 0xb, 0xc);
         MKPT(p0, 0x250);
         MKPT(p1, 0x240);
         MKPT(p2, 0x228);
         MKPT(p3, 0x218);
-        ConfigurePromptPositions_0203822c(scene, scene + 0x1b02c, p0, p1, p2, p3);
+        ShowPromptPairAlt(scene, scene + 0x1b02c, p0, p1, p2, p3);
         F32(scene, 0x209fc) = SETTING(pattern, TRACK, MUSIC_PATTERN_PAN_OFFSET);
         AnimatePromptText(scene, GetMessageString(gMessageBank, F32(scene, 0x209fc) + 0x130001), 0);
         v = F32(scene, 0x209fc);

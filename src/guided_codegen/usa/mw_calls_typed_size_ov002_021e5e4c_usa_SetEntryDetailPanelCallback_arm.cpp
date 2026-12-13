@@ -1,66 +1,62 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetEntryDetailPanelCallback ov002_021e5e4c_usa_SetEntryDetailPanelCallback
-#define ShowEntryScoreDigits target_021eafa8
+#define StartStagePlateAnimation ov002_021e5e4c_usa_SetEntryDetailPanelCallback
+#define ShowStageScorePanel target_021eafa8
+#define SlideCaseOut target_02042710
 #define gNoCallback target_020bfc00
 #define SetControlVisibility target_0200ea20
-#define StartWidgetFadeInAnimation target_02042710
-#define gScreens target_020c94f4
-#define gSaveManager target_021a2d24
-#define RefreshMenuPanelEntries target_021e73a0
-#define DrawMenuEntryBarChart target_02041490
-#define LayoutMenuPanelByMode target_02041bbc
-#define StartWidgetFadeOutAnimation target_02042694
-#define RefreshMenuStatPanel target_021eae70
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
+#include "wwdiy/shop.h"
 
-struct Flags {
-  u8 unused : 4, pending : 1, open : 1, transition : 1, locked : 1;
-};
 extern "C" {
-extern MemberCallbackRecord gNoCallback, target_021ef7c0[];
-extern int gScreens[], target_020c0b64;
-extern u8 gSaveManager[];
-void ShowEntryScoreDigits(u8 *, int), SetControlVisibility(u8 *, int),
-    StartWidgetFadeInAnimation(u8 *), RefreshMenuPanelEntries(u8 *),
-    DrawMenuEntryBarChart(u8 *, u8 *, void *, int), LayoutMenuPanelByMode(u8 *, int),
-    StartWidgetFadeOutAnimation(u8 *), RefreshMenuStatPanel(u8 *, int);
+extern MemberCallbackRecord gNoCallback, gShopSteps[];
+void ShowStageScorePanel(ShopScene *, int), SetControlVisibility(ShopStagePlate *, int),
+    SlideCaseOut(ShopStagePlate *);
 }
 
-extern "C" void SetEntryDetailPanelCallback(u8 *scene,
-                                                               int selected) {
-  MemberCallbackRecord a, b, a2, b2, callback, pos2;
-  if (((Flags *)(scene + 0x2dc52))->open) {
-    if (((Flags *)(scene + 0x2dc52))->locked)
-      ShowEntryScoreDigits(scene, 0);
+/* Starts or retargets the stage plate's SlideCaseOut
+ * (callers: 0x021e96a8 and InitEntryDetailPanel, step 32, in the stage
+ * view).
+ * While SHOP_FLAG_20 is set (the animation runs already) it only hides the
+ * score digits (or stops their delay step when they are not shown) and
+ * changes the plate's callback; otherwise it shows the plate, starts the
+ * animation, hides the score digits, sets SHOP_FLAG_20 and clears
+ * SHOP_FLAG_BADGE_SHOWN. The callback is InitControlAndSetCallback65B4
+ * (the scores follow after a delay) when `withScores` is set, else
+ * UpdateAndResetGlobal_021e556c. */
+extern "C" void StartStagePlateAnimation(ShopScene *scene, int withScores) {
+  MemberCallbackRecord a, b, a2, b2, callback, callback2;
+  if (((ShopFlagBits *)&scene->flags)->bit5) {
+    if (((ShopFlagBits *)&scene->flags)->statsShown)
+      ShowStageScorePanel(scene, 0);
     else
-      *(MemberCallbackRecord *)(scene + 0x1620c) = gNoCallback;
-    if (selected) {
-      a = target_021ef7c0[150];
-      a.encodedThisAdjustment -= 112;
+      *(MemberCallbackRecord *)&scene->scoreList.step = gNoCallback;
+    if (withScores) {
+      a = gShopSteps[SHOP_STEP_START_SCORE_DELAY_B];
+      a.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
       callback = a;
     } else {
-      b = target_021ef7c0[65];
-      b.encodedThisAdjustment -= 112;
+      b = gShopSteps[SHOP_STEP_RESET_GLOBAL_556C_B];
+      b.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
       callback = b;
     }
-    *(MemberCallbackRecord *)(scene + 0x1739c) = callback;
+    *(MemberCallbackRecord *)&scene->stagePlate.base.callback = callback;
   } else {
-    SetControlVisibility(scene + 0x170e8, 1);
-    StartWidgetFadeInAnimation(scene + 0x170e8);
-    if (selected) {
-      a2 = target_021ef7c0[64];
-      a2.encodedThisAdjustment -= 112;
-      pos2 = a2;
+    SetControlVisibility(&scene->stagePlate, 1);
+    SlideCaseOut(&scene->stagePlate);
+    if (withScores) {
+      a2 = gShopSteps[SHOP_STEP_START_SCORE_DELAY];
+      a2.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
+      callback2 = a2;
     } else {
-      b2 = target_021ef7c0[63];
-      b2.encodedThisAdjustment -= 112;
-      pos2 = b2;
+      b2 = gShopSteps[SHOP_STEP_RESET_GLOBAL_556C];
+      b2.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
+      callback2 = b2;
     }
-    *(MemberCallbackRecord *)(scene + 0x1739c) = pos2;
-    ShowEntryScoreDigits(scene, 0);
-    scene[0x2dc52] |= 32;
-    scene[0x2dc52] &= ~64;
+    *(MemberCallbackRecord *)&scene->stagePlate.base.callback = callback2;
+    ShowStageScorePanel(scene, 0);
+    scene->flags |= SHOP_FLAG_20;
+    scene->flags &= ~SHOP_FLAG_BADGE_SHOWN;
   }
 }

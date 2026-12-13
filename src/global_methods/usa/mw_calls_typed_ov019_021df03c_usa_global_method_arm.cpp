@@ -4,7 +4,7 @@
 #define DestroyArray target_020b6020_a4
 #define DestructWidget_02012898 target_02012898
 #define DestructWidgetList_02012908 target_02012908_a1
-#define DestructImageBufferC target_02008c44_a1
+#define DestructTilemap target_02008c44_a1
 #define DestructImageBuffer target_01ff81fc_a1
 #define DestructWidgetParts_0203237c target_0203237c_a1
 #define DestroySoundHandle target_02005b70_a1
@@ -53,7 +53,7 @@ extern "C" {
     void target_01ff81fc(void *);              /* DestructImageBuffer, passed as a pointer */
     void DestructImageBuffer(void *);
     void target_0200794c_a1(void *);          /* destroys a palette (proposed DestructPaletteResource) */
-    u32 * DestructImageBufferC(void *);
+    u32 * DestructTilemap(void *);
     u32 * FreeImageBufferB(void *);
     u32 * DestructTextPanel(void *);
     u8 * DestructMicrogameDisplay(void *);
@@ -205,18 +205,18 @@ extern "C" MicrogameEditor *DestructMicrogameEditorScene_021df03c(MicrogameEdito
   DestroySoundHandle(editor->sound29E8);
   DestroySoundHandle(editor->sound29E0);
   DestroySoundHandle(editor->soundEffects);
-  DestructImageBufferC(editor->tilemaps[11]);
-  DestructImageBufferC(editor->tilemaps[10]);
-  DestructImageBufferC(editor->tilemaps[9]);
-  DestructImageBufferC(editor->tilemaps[8]);
-  DestructImageBufferC(editor->tilemaps[7]);
-  DestructImageBufferC(editor->tilemaps[6]);
-  DestructImageBufferC(editor->tilemaps[5]);
-  DestructImageBufferC(editor->tilemaps[4]);
-  DestructImageBufferC(editor->tilemaps[3]);
-  DestructImageBufferC(editor->tilemaps[2]);
-  DestructImageBufferC(editor->tilemaps[1]);
-  DestructImageBufferC(editor->tilemaps[0]);
+  DestructTilemap(editor->tilemaps[11]);
+  DestructTilemap(editor->tilemaps[10]);
+  DestructTilemap(editor->tilemaps[9]);
+  DestructTilemap(editor->tilemaps[8]);
+  DestructTilemap(editor->tilemaps[7]);
+  DestructTilemap(editor->tilemaps[6]);
+  DestructTilemap(editor->tilemaps[5]);
+  DestructTilemap(editor->tilemaps[4]);
+  DestructTilemap(editor->tilemaps[3]);
+  DestructTilemap(editor->tilemaps[2]);
+  DestructTilemap(editor->tilemaps[1]);
+  DestructTilemap(editor->tilemaps[0]);
   DestructImageBuffer(editor->images2848[3]);
   DestructImageBuffer(editor->images2848[2]);
   DestructImageBuffer(editor->images2848[1]);

@@ -1,23 +1,32 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateSceneControls_021e064c ov015_021e064c_usa_UpdateSceneControls
+#define CancelJobTitle ov015_021e064c_usa_UpdateSceneControls
 #define SetAnimationActive target_0200ee2c
 #define RestartControlAnimation target_0200f274
 /* NAMES END */
-#include "src/guided_codegen/usa/prompt_positions.h"
+#include "src/guided_codegen/usa/member_callback.h"
+#include "wwdiy/job_editor.h"
+typedef unsigned char u8;
 extern "C" {
-extern u8 target_021e3040[];
-void SetAnimationActive(u8 *, int);
-void RestartControlAnimation(u8 *, int);
+extern u8 gJobEditorCallbacks[];
+void SetAnimationActive(SceneSprite *, int);
+void RestartControlAnimation(JobTitleEditor *, int);
 }
-extern "C" void UpdateSceneControls_021e064c(u8 *editor) {
-  RestartControlAnimation(editor + 0x16454, 8);
+
+/* JOB_CB_CANCEL_TITLE, the title editor's cancel: closes the editor
+ * (JOB_CB_TITLE_CANCELLED runs once it is closed) and stops two of its
+ * buttons. */
+extern "C" void CancelJobTitle(JobEditor *editor) {
+  RestartControlAnimation(&editor->titleEditor, 8);
   {
     MemberCallbackRecord callback =
-        *(MemberCallbackRecord *)(target_021e3040 + 0x30);
-    callback.encodedThisAdjustment -= 112;
-    *(MemberCallbackRecord *)(editor + 0x16508) = callback;
+        *(MemberCallbackRecord *)(gJobEditorCallbacks + JOB_CB_TITLE_CANCELLED * 8);
+    callback.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
+    *(MemberCallbackRecord *)&editor->titleEditor.done = callback;
   }
-  SetAnimationActive(editor + 0x21084, 0);
-  SetAnimationActive(editor + 0x21364, 0);
-  *(u8 *)(editor + 0xcb0) = (*(u8 *)(editor + 0xcb0) & ~1);
+  SetAnimationActive(&editor->titleEditor.buttons[0], 0);
+  SetAnimationActive(&editor->titleEditor.buttons[2], 0);
+  /* Bit 0 of byte 0x2C of the scene base's first widget (0xCB0, unnamed in
+   * scene.h); addressed from the scene, as widgets[0] compiles to other
+   * address arithmetic. */
+  ((u8 *)editor)[0xcb0] &= ~1;
 }

@@ -1,28 +1,30 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateSceneSelectionPalette ov016_021e3268_usa_UpdateSceneSelectionPalette
+#define SelectShipColor ov016_021e3268_usa_UpdateSceneSelectionPalette
 #define SetControlVisibility target_0200ea20
 #define MoveSpriteToObjectPos target_0200f144
 #define SeekControlAnimationToEnd target_0200e360
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define gPalettes target_021a0a6c
 /* NAMES END */
+#include "wwdiy/ship_screen.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
+/* PaletteBuffer (wwdiy/scene.h) with `colors` read as volatile, which
+ * keeps the retail load order. */
 struct Palette {
   int count;
   u16 *volatile colors;
   int flags;
 };
 extern "C" {
-void SetControlVisibility(u8 *, int), MoveSpriteToObjectPos(u8 *, u8 *, int, int),
-    SeekControlAnimationToEnd(u8 *);
+void SetControlVisibility(ShipSprite *, int), MoveSpriteToObjectPos(ShipSprite *, ShipSprite *, int, int),
+    SeekControlAnimationToEnd(ShipSprite *);
 int GetSpriteShapeSizeIndex(int);
-extern Palette gPalettes[];
+/* data_ov016_021e421c: per package colour, the palette entry the backdrop
+ * takes (0x3F + 16 * colour). */
 extern const u8 target_021e421c[];
 }
-struct Flags {
-  unsigned char low : 3, shown : 1, high : 4;
-};
+/* ShipSprite.attributes as bit fields. */
 struct Attribute {
   unsigned short low : 12, palette : 4;
 };
@@ -32,20 +34,21 @@ inline void assignField(Out &destination, const T &value) {
   destination = value;
 }
 
-extern "C" void UpdateSceneSelectionPalette(u8 *scene,
-                                                               int selection) {
-  (*(int *)(scene + 0xc6c8)) = selection;
-  if (selection >= 0 && selection < 8) {
-    bool shown = ((Flags *)(scene + 0x32a0))->shown != 0;
-    SetControlVisibility((scene + 0x3280), 1);
-    MoveSpriteToObjectPos((scene + 0x3280),
-                    scene + 0x2700 + (*(int *)(scene + 0xc6c8)) * 0x170, 8, 4);
+/* Selects package colour `selection` (out of range hides the cursor):
+ * moves the colour cursor to its button (jumping there when the cursor was
+ * hidden), gives the main BG backdrop the colour's shade and the shape
+ * preview (preview[3]) the colour's palette. */
+extern "C" void SelectShipColor(ShipScreen *ship, int selection) {
+  ship->color = selection;
+  if (selection >= 0 && selection < SHIP_COLORS) {
+    bool shown = MENU_CONTROL_BITS(&ship->colors[SHIP_COLOR_CURSOR])->visible != 0;
+    SetControlVisibility(&ship->colors[SHIP_COLOR_CURSOR], 1);
+    MoveSpriteToObjectPos(&ship->colors[SHIP_COLOR_CURSOR], &ship->colors[ship->color], 8, 4);
     if (!shown)
-      SeekControlAnimationToEnd((scene + 0x3280));
-    Palette *p = &gPalettes[GetSpriteShapeSizeIndex(22)];
-    assignField(p->colors[0],
-                p->colors[target_021e421c[(*(int *)(scene + 0xc6c8))]]);
-    ((Attribute *)(scene + 0x61cc))->palette = (u16)(*(int *)(scene + 0xc6c8));
+      SeekControlAnimationToEnd(&ship->colors[SHIP_COLOR_CURSOR]);
+    Palette *p = (Palette *)&gPalettes[GetSpriteShapeSizeIndex(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG | 2)];
+    assignField(p->colors[PALETTE_BACKDROP], p->colors[target_021e421c[ship->color]]);
+    ((Attribute *)&ship->preview[3].attributes)->palette = (u16)ship->color;
   } else
-    SetControlVisibility((scene + 0x3280), 0);
+    SetControlVisibility(&ship->colors[SHIP_COLOR_CURSOR], 0);
 }

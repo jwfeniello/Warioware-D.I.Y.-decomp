@@ -1,38 +1,37 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define FinishWidgetPairTransition ov016_021e2268_usa_FinishWidgetPairTransition
+#define FinishShipTruck ov016_021e2268_usa_FinishWidgetPairTransition
 #define gNoCallback target_020bfc00
+#define ResetMenuSoundState target_02005f8c
 #define gEditLock target_021a2c24
 #define ShowControlWithParams target_02012198
-#define ResetMenuSoundState target_02005f8c
 #define StartWidgetPulseAnimation target_021e2cb0
 #define RestartControlAnimation target_0200f274
 #define MoveWidgetToAbsolutePosition target_0200efac
 #define PlaySoundEffect target_02005ba4
 /* NAMES END */
-#include "src/guided_codegen/usa/member_callback.h"
-typedef unsigned char u8;
+#include "wwdiy/ship_screen.h"
 extern "C" {
-extern MemberCallbackRecord target_021e53f0[], gNoCallback;
+extern SceneCallback gShipCallbacks[], gNoCallback;
 extern int gEditLock;
-extern u8 target_0219f010[], target_020ca010[];
-void StartWidgetPulseAnimation(u8 *, u8 *), RestartControlAnimation(u8 *, int),
-    MoveWidgetToAbsolutePosition(u8 *, int, int, int, int), PlaySoundEffect(u8 *, int),
-    ShowControlWithParams(u8 *, int, int, int, int), ResetMenuSoundState(u8 *, int);
+extern unsigned char target_0219f010[];
+extern unsigned char target_020ca010[];  /* the menu music (ResetMenuSoundState) */
+void StartWidgetPulseAnimation(ShipScreen *, ShipSprite *), RestartControlAnimation(void *, int),
+    MoveWidgetToAbsolutePosition(ShipList *, int, int, int, int), PlaySoundEffect(unsigned char *, int),
+    ShowControlWithParams(SceneFade *, int, int, int, int), ResetMenuSoundState(unsigned char *, int);
 }
 
-extern "C" void FinishWidgetPairTransition(u8 *s,
-                                                              u8 *widget) {
-  *(MemberCallbackRecord *)(widget + 0x5c) = gNoCallback;
-  *(MemberCallbackRecord *)(widget + 0xb4) = gNoCallback;
-  ShowControlWithParams(s + 0xc2d4, 2, 16, 1, 1);
-  if (gEditLock != 3) {
-    MemberCallbackRecord action = target_021e53f0[32];
-    action.encodedThisAdjustment -= 112;
-    *(MemberCallbackRecord *)(s + 0xc388) = action;
+/* SHIP_CB_TRUCK_GONE, the control's `done`: fades out; then a lesson
+ * returns to the scene below (SHIP_CB_RETURN_LESSON), anything else shows
+ * the shipped message (SHIP_CB_FINALE_END). Clears data_0219f010's two
+ * fields and fades the menu music. */
+extern "C" void FinishShipTruck(ShipScreen *ship, ShipList *control) {
+  control->step = gNoCallback;
+  control->done = gNoCallback;
+  ShowControlWithParams(&ship->fade, SCENE_FADE_OUT, SHIP_FADE_FRAMES, 1, 1);
+  if (gEditLock != SHIP_EDIT_LESSON) {
+    SHIP_SET_CALLBACK(ship->fade.done, SHIP_CB_FINALE_END);
   } else {
-    MemberCallbackRecord action = target_021e53f0[31];
-    action.encodedThisAdjustment -= 112;
-    *(MemberCallbackRecord *)(s + 0xc388) = action;
+    SHIP_SET_CALLBACK(ship->fade.done, SHIP_CB_RETURN_LESSON);
   }
   *(int *)(target_0219f010 + 0xd8) = 0;
   target_0219f010[0xd3] = 0;

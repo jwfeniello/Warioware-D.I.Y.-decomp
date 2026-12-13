@@ -14,7 +14,7 @@
 #define SetTransferDialogText target_021fc71c
 #define MemCopyAsm target_020956d8
 #define MI_CpuFill8 target_0209561c
-#define InitTextEditor target_0203b250
+#define LayoutKeyboard target_0203b250
 #define ShowTextEditorControls target_02202bcc
 #define ClearThreeWords target_021e3bf0
 #define StringReserve target_020b18dc
@@ -48,7 +48,7 @@ void MemCopyAsm(void *, void *, int, int);
 void MI_CpuFill8(void *, int, int);
 u64 Transfer_Call02021ea0(int, int);
 void ShowTransferModePanelLayout(void *, int);
-void InitTextEditor(int, int, int, int, int);
+void LayoutKeyboard(int, int, int, int, int);
 void ShowTextEditorControls(void *, u8 *, Pos, Pos, int, int);
 void SetTransferMenuAction(void *, int);
 void SetControlVisibility(void *, int);
@@ -97,7 +97,7 @@ extern "C" void DrawTransferEntryText(u8 *self, int show, int quiet,
     if ((target_021a2b90 + off)[0x69a] != 0 && Transfer_Call02021ea0(h, off) != 0)
       has = 1;
     ShowTransferModePanelLayout(self, has ? 0x15 : 0x14);
-    InitTextEditor(I32(self, 0x22bd8), 0, 9, 0x76, 0x34);
+    LayoutKeyboard(I32(self, 0x22bd8), 0, 9, 0x76, 0x34);
     ShowTextEditorControls(self, target_021a2b90 + 0x730,
                     Pos(PT(0x460).x, PT(0x460).y - 0x70),
                     Pos(PT(0x458).x, PT(0x458).y - 0x70),

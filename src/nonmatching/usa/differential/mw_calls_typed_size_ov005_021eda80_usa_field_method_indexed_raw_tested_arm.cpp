@@ -11,7 +11,7 @@
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 #define QueueCanvasToVram target_01ff87cc
-#define ClampKeyboardValues target_0203d36c
+#define SetShelfMediaLook target_0203d36c
 #define RTC_ConvertSecondToDateTime target_0209d000
 /* NAMES END */
 typedef unsigned int u32;
@@ -38,7 +38,7 @@ extern "C" void QueueCanvasToVram(...);
 extern "C" void SetSpriteAnimationIndex(...);
 extern "C" void SetMessageArg(...);
 extern "C" void SetControlVisibility(...);
-extern "C" void ClampKeyboardValues(...);
+extern "C" void SetShelfMediaLook(...);
 extern "C" void RTC_ConvertSecondToDateTime(...);
 extern "C" void snprintf(...);
 extern "C" void DrawSceneText_02201974(...);
@@ -126,7 +126,7 @@ extern "C" void ov005_021eda80_usa_field_method_indexed_raw(u8 *arg0, int arg1, 
             e->flag = 0;
             if (arg1 != 0 && p->f8 != 0) {
                 u8 *q = target_021a2bb8 + i * 0x200 + j * 0x100;
-                ClampKeyboardValues(e, q, NormalizeTransferMode(i));
+                SetShelfMediaLook(e, q, NormalizeTransferMode(i));
                 if (target_021a2bd8 != 0) {
                     r = FindTransferRecordSlot(arg0, i, q, 0);
                     e->flag = r;

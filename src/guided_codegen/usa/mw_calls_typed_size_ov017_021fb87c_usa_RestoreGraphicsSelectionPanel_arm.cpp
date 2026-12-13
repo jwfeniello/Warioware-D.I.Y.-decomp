@@ -4,9 +4,9 @@
 #define SetAnimationActive target_0200ee2c
 #define gSaveManagerHigh target_021cad24
 #define gGraphicsSelectorObject target_021a2ba4
-#define SetTextEditorModeClamped target_0203b2b8
-#define ResetTextEditorState target_0203b330
-#define OpenTextInputEditor target_0203b350
+#define SetKeyboardPage target_0203b2b8
+#define ResetKeyboardResult target_0203b330
+#define SetKeyboardText target_0203b350
 #define SetScrollValueBottom_021fb984 target_021fb984
 #define ShowGraphicsFrameEditorPanel_021fd698 target_021fd698
 #define GetObjectArtName target_02031018
@@ -19,8 +19,8 @@ extern "C" {
 extern GraphicsAppState gSaveManagerHigh;
 extern int gGraphicsSelectorObject; /* object of the animation selector */
 extern MemberCallbackRecord target_02205524[]; /* the object screen's callback table */
-void SetTextEditorModeClamped(GraphicsTextEditor *, int), ResetTextEditorState(GraphicsTextEditor *),
-    OpenTextInputEditor(GraphicsTextEditor *, u8 *), CloseControlIfOpen(GraphicsWidget *),
+void SetKeyboardPage(GraphicsTextEditor *, int), ResetKeyboardResult(GraphicsTextEditor *),
+    SetKeyboardText(GraphicsTextEditor *, u8 *), CloseControlIfOpen(GraphicsWidget *),
     SetAnimationActive(GraphicsWidget *, int), SetScrollValueBottom_021fb984(GraphicsTextEditor *, int),
     ShowGraphicsFrameEditorPanel_021fd698(GraphicsObjectMenu *, int);
 u8 *GetObjectArtName(u8 *, int, int); /* the name of an animation */
@@ -37,14 +37,14 @@ u8 *GetObjectArtName(u8 *, int, int); /* the name of an animation */
  * PositionGraphicsPanel to cancel, and shows the frame editor panel. */
 extern "C" void OpenAnimationNameEditor(GraphicsObjectMenu *menu) {
   menu->controlFlags &= ~GRAPHICS_SCENE_BUSY;
-  SetTextEditorModeClamped(&menu->nameEditor, 0);
-  ResetTextEditorState(&menu->nameEditor);
+  SetKeyboardPage(&menu->nameEditor, 0);
+  ResetKeyboardResult(&menu->nameEditor);
   SetScrollValueBottom_021fb984(&menu->nameEditor, 2);
   CloseControlIfOpen(&menu->nameEditor.buttons[0]);
   CloseControlIfOpen(&menu->nameEditor.buttons[1]);
   SetAnimationActive(&menu->nameEditor.buttons[0], 1);
   SetAnimationActive(&menu->nameEditor.buttons[1], 1);
-  OpenTextInputEditor(&menu->nameEditor,
+  SetKeyboardText(&menu->nameEditor,
                   GetObjectArtName(gSaveManagerHigh.game, gGraphicsSelectorObject,
                                   menu->animation));
   {
