@@ -47,5 +47,6 @@ void HLE_FN(FS_EndOverlay)(u32 info) {
     u32 id = DS32(info + OV_ID);
     if (port_verbose) port_log("overlay %u end", id);
     if (id < 128) port_overlay_active[id] = 0;
+    mods_overlay_ended(id);
     port_unload_module(MOD_OVERLAY + (int)id);
 }

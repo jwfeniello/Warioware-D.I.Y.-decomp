@@ -32,12 +32,33 @@ editor redraws when you scroll or switch tracks; save in the game to keep it.
 that keep the exact D.I.Y. instruments on re-import. The format is in
 [docs/diy_music_format.md](../docs/diy_music_format.md).
 
+**.mio files.** Drop `.mio` files (games, records, comics: the files players
+share) on the window to add them to the D.I.Y. Shop shelves. Each goes into
+the first empty slot of its shelf and is saved at once; a shelf already open
+shows it the next time it is opened. An item already on its shelf is skipped.
+F7 exports every creation on the shelves to `mio_export\games`,
+`mio_export\records` and `mio_export\comics` next to the ROM. A .mio file is
+the creation's block of the save as it is (`runtime/mio.c`).
+
+**Pictures.** Drop a PNG, JPEG, BMP or GIF on the window while the graphics
+editor's paint screen is open. It replaces the picture being edited (a
+microgame background, an object's art, a comic panel), fitted to its size
+and reduced to the editor's 14 colours; transparent pixels stay empty on
+objects. Pictures with many colours are dithered, pixel art keeps its flat
+colours. Undo takes the import back (`runtime/image.c`).
+
+**Practice mode.** While playing a stage (Diamond Software, Game Blender),
+press P to keep practising the microgame on screen: every round is that
+game, lives refill and there are no boss or speed-up rounds. - and = change
+the speed by 10 BPM from the next round (a faster speed gets the game's own
+speed-up screen). P again goes back to the stage.
+
 **Mods.** `runtime/mods.c` holds port-only changes to the game. They replace
 game functions with native code (`port_hook`) when an overlay starts, and do
-their work by calling the game's own functions. For now there is one: the
-microgame pause menu gets a third button, Try Again, between Quit and
-Continue. It reuses the score screen's button and restarts the session.
-`WWDIY_NOMODS=1` turns the mods off. F9 writes a RAM and
+their work by calling the game's own functions: practice mode, the picture
+import's editor tracking, and a third pause menu button in microgame play,
+Try Again, between Quit and Continue (the score screen's button; it restarts
+the session). `WWDIY_NOMODS=1` turns the mods off. F9 writes a RAM and
 screen snapshot (`wwdiy-snapshot-*.bin/.txt`) next to the executable.
 
 ## How it works
@@ -111,4 +132,5 @@ Environment variables (addresses in hex):
 
 `--script file` plays `frame tap X Y N` / `frame shot` lines; `--shots
 prefix` names the screenshots, `--frames N` stops, `-v` logs overlays and
-per-frame state.
+per-frame state. Scripts can also `drop <path>` a file and press the port's
+own keys (`hostkey P`, `MINUS`, `PLUS`, `F7`).

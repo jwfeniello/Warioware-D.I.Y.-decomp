@@ -1,12 +1,17 @@
 // Port-only changes to the game: things the cartridge does not do. Each mod
 // replaces game functions (port_hook) when their overlay starts, and calls
 // the game's own functions for the work. WWDIY_NOMODS=1 turns them off.
+// Also here: practice mode (below); the .mio files are in mio.c, picture
+// import into the graphics editor in image.c.
 //
 // Offsets and functions below are the ones documented in
 // include/wwdiy/microgame_play.h and docs/microgame_engine.md.
 #include "ds.h"
+#include <windows.h>
 #include <stdlib.h>
 #include <string.h>
+
+extern int port_overlay_active[128];
 
 typedef void (*Fn1)(u32);
 typedef void (*Fn2)(u32, u32);
@@ -105,7 +110,10 @@ static void press_retry(u32 play, u32 button) {
     DS32(menu + WIDGET_DONE + 4) = DS32(PLAY_STEPS + 8 * PLAY_STEP_RESTART + 4) - PLAY_CALLBACK_ADJUST;
 }
 
+static u32 current_play;  // the live play scene (set at each session start)
+
 static void start_play_session_with_retry(u32 play) {
+    current_play = play;
     start_play_session(play);
     // The layout: Retry's look from the score screen, Continue's press
     // handler (so its adjustment is right), in the row between Quit and
@@ -141,15 +149,125 @@ static void start_play_session_with_retry(u32 play) {
         CALL2(SET_CONTROL_VISIBILITY, (u32)(uintptr_t)retry_button, 0);
 }
 
+// ---- Practice mode --------------------------------------------------------------
+// During stage play (gPlayMode 2 or 10), P keeps the microgame being
+// played: every following round is the same game, with no speed-up or
+// boss rounds, the lives refilled and the tempo held where the player puts
+// it with - and = (10 bpm a step; a faster tempo gets the game's own
+// speed-up screen). P again goes back to the stage's normal order.
+
+#define SELECT_NEXT_ROUND 0x021e4e28       // SelectNextRoundEntry(rounds)
+#define PLAY_TEMPO 0x020c0b70              // gPlayTempo, bpm (120 at the start)
+#define PLAY_MAX_LIVES 0x021a2c44          // gPlayMaxLives (0: lives not counted)
+#define PLAY_MODE_SETS 2
+#define PLAY_LIVES 0x411F4
+#define PLAY_ROUNDS 0x409AC                // PlayRoundList
+#define ROUNDS_SCENE 0x000
+#define ROUNDS_SPEED_UP 0x004
+#define ROUNDS_BOSS 0x005
+#define ROUNDS_FLAG6 0x006
+#define ROUNDS_SELECTED_KIND 0x80C
+#define ROUNDS_SELECTED_ID 0x810
+#define TEMPO_STEP 10
+#define TEMPO_MIN 60
+#define TEMPO_MAX 300
+
+void port_status(const char *fmt, ...);
+
+static void (*select_next_round)(u32 rounds);
+static int practice;
+static u32 practice_kind, practice_id;
+static int practice_tempo, round_tempo;
+
+static void select_next_round_practice(u32 rounds) {
+    select_next_round(rounds);
+    if (!practice) return;
+    DS32(rounds + ROUNDS_SELECTED_KIND) = practice_kind;
+    DS32(rounds + ROUNDS_SELECTED_ID) = practice_id;
+    DS8(rounds + ROUNDS_BOSS) = 0;
+    DS8(rounds + ROUNDS_FLAG6) = 0;
+    // StepPlayOutro shows the speed-up screen (and sets the music's tempo)
+    // when speedUp is set.
+    DS8(rounds + ROUNDS_SPEED_UP) = practice_tempo > round_tempo;
+    DS32(PLAY_TEMPO) = (u32)practice_tempo;
+    round_tempo = practice_tempo;
+}
+
+static int in_stage_play(void) {
+    u32 mode = DS32(PLAY_MODE);
+    return port_overlay_active[OV_PLAY] && current_play && (mode == PLAY_MODE_SETS || mode == PLAY_MODE_SETS_TO_BOSS);
+}
+
+void mods_host_key(int vk) {
+    if (vk == 'P') {
+        if (practice) {
+            practice = 0;
+            port_status("Practice off: the stage goes on as normal");
+            return;
+        }
+        if (!in_stage_play()) {
+            port_status("Practice mode (P) works while playing a stage (Diamond Software, Game Blender)");
+            return;
+        }
+        u32 rounds = current_play + PLAY_ROUNDS;
+        practice_kind = DS32(rounds + ROUNDS_SELECTED_KIND);
+        practice_id = DS32(rounds + ROUNDS_SELECTED_ID);
+        // The round being played may itself be a boss round: no level-up after it.
+        DS8(rounds + ROUNDS_BOSS) = 0;
+        DS8(rounds + ROUNDS_FLAG6) = 0;
+        practice_tempo = round_tempo = (int)DS32(PLAY_TEMPO);
+        practice = 1;
+        port_status("Practice on: this microgame repeats at %d BPM, lives refill. - / = change the speed, P stops", practice_tempo);
+        return;
+    }
+    if (vk == VK_OEM_MINUS || vk == VK_SUBTRACT || vk == VK_OEM_PLUS || vk == VK_ADD) {
+        if (!practice) return;
+        int up = vk == VK_OEM_PLUS || vk == VK_ADD;
+        practice_tempo += up ? TEMPO_STEP : -TEMPO_STEP;
+        if (practice_tempo < TEMPO_MIN) practice_tempo = TEMPO_MIN;
+        if (practice_tempo > TEMPO_MAX) practice_tempo = TEMPO_MAX;
+        port_status("Practice: %d BPM from the next round", practice_tempo);
+    }
+}
+
+// Between frames: keep the lives full while practising.
+void mods_frame(void) {
+    if (!practice) return;
+    if (!port_overlay_active[OV_PLAY] || !current_play) { practice = 0; return; }
+    int max = (int)DS32(PLAY_MAX_LIVES);
+    if (max > 0) DS32(current_play + PLAY_LIVES) = (u32)max;
+}
+
 // ---- Installing ---------------------------------------------------------------
 
-void mods_overlay_started(u32 id) {
+void image_overlay_started(u32 id);
+void image_overlay_ended(u32 id);
+
+static int mods_off(void) {
     static int off = -1;
     if (off < 0) off = getenv("WWDIY_NOMODS") != 0;
-    if (off) return;
+    return off;
+}
+
+void mods_overlay_started(u32 id) {
+    if (mods_off()) return;
+    image_overlay_started(id);
     if (id == OV_PLAY) {
+        current_play = 0;
+        practice = 0;
         void *orig = port_hook(MOD_OVERLAY + OV_PLAY, START_PLAY_SESSION, (void *)start_play_session_with_retry);
         if (orig) start_play_session = (void (*)(u32))orig;
         else port_log("mods: StartPlaySession is not native; no Retry in the pause menu");
+        orig = port_hook(MOD_OVERLAY + OV_PLAY, SELECT_NEXT_ROUND, (void *)select_next_round_practice);
+        if (orig) select_next_round = (void (*)(u32))orig;
+        else port_log("mods: SelectNextRoundEntry is not native; no practice mode");
+    }
+}
+
+void mods_overlay_ended(u32 id) {
+    image_overlay_ended(id);
+    if (id == OV_PLAY) {
+        current_play = 0;
+        practice = 0;
     }
 }

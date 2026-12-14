@@ -5,6 +5,7 @@
 //   wwdiy.exe [rom.nds]
 #include <windows.h>
 #include <shellapi.h>
+#include <ctype.h>
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -345,11 +346,41 @@ enum { SCALE = 2 };
 
 // Host requests handled between frames, while the game is halted.
 static char pending_midi[1024];
-static int pending_snapshot;
+static int pending_snapshot, pending_export;
+#define MAX_DROPS 32
+static char pending_drops[MAX_DROPS][MAX_PATH];
+static int pending_drop_count;
+static int pending_keys[16];
+static int pending_key_count;
 static char status_text[300];
 static double status_until;
 int midi_import(const char *path, char *msg, size_t msgn);
+int mio_import(const char *path, char *msg, size_t msgn);
+int mio_export(char *msg, size_t msgn);
+int image_import(const char *path, char *msg, size_t msgn);
 void snapshot_write(const char *dir, const u32 *top, const u32 *bottom);
+
+// Shows a message in the window title for 8 seconds.
+void port_status(const char *fmt, ...) {
+    va_list ap;
+    va_start(ap, fmt);
+    vsnprintf(status_text, sizeof status_text, fmt, ap);
+    va_end(ap);
+    port_log("status: %s", status_text);
+    LARGE_INTEGER t, f;
+    QueryPerformanceCounter(&t);
+    QueryPerformanceFrequency(&f);
+    status_until = (double)t.QuadPart / f.QuadPart + 8.0;
+}
+
+static int has_extension(const char *path, const char *list) {
+    const char *dot = strrchr(path, '.');
+    if (!dot || strchr(dot, '\\') || strchr(dot, '/')) return 0;
+    char ext[16];
+    snprintf(ext, sizeof ext, ",%s,", dot + 1);
+    for (char *c = ext; *c; ++c) *c = (char)tolower((unsigned char)*c);
+    return strstr(list, ext) != 0;
+}
 
 u16 host_keyinput(void) { return (u16)(~host_keys & 0x3ff); }
 
@@ -377,10 +408,23 @@ static LRESULT CALLBACK wndproc(HWND w, UINT m, WPARAM wp, LPARAM lp) {
             }
         if (wp == VK_ESCAPE) PostQuitMessage(0);
         if (wp == VK_F9 && m == WM_KEYDOWN) pending_snapshot = 1;
+        if (wp == VK_F7 && m == WM_KEYDOWN) pending_export = 1;
+        // Keys the port's own features use (mods.c): P, -, =.
+        if (m == WM_KEYDOWN && !(lp & (1 << 30)) && pending_key_count < 16 &&
+            (wp == 'P' || wp == VK_OEM_MINUS || wp == VK_OEM_PLUS || wp == VK_SUBTRACT || wp == VK_ADD))
+            pending_keys[pending_key_count++] = (int)wp;
         return 0;
     case WM_DROPFILES: {
+        // MIDI files go to the music editor, .mio files to the shelves,
+        // pictures to the graphics editor.
         HDROP drop = (HDROP)wp;
-        DragQueryFileA(drop, 0, pending_midi, sizeof pending_midi);
+        UINT n = DragQueryFileA(drop, 0xffffffff, 0, 0);
+        for (UINT i = 0; i < n; ++i) {
+            char path[MAX_PATH];
+            if (!DragQueryFileA(drop, i, path, sizeof path)) continue;
+            if (has_extension(path, ",mid,midi,")) snprintf(pending_midi, sizeof pending_midi, "%s", path);
+            else if (pending_drop_count < MAX_DROPS) snprintf(pending_drops[pending_drop_count++], MAX_PATH, "%s", path);
+        }
         DragFinish(drop);
         return 0;
     }
@@ -421,7 +465,9 @@ enum { CYCLES_PER_FRAME = 560190, VBLANK_START = 192 * 2130 };
 //   <frame> tap <x> <y> [frames]     touch the lower screen
 //   <frame> key <A|B|X|Y|L|R|START|SELECT|UP|DOWN|LEFT|RIGHT> [frames]
 //   <frame> shot                     save a screenshot (--shots prefix)
-typedef struct { u64 frame; int kind, x, y, len; u16 key; } Event;
+//   <frame> drop <path>              drop a file on the window
+//   <frame> hostkey <P|MINUS|PLUS|F7> press a key the port handles itself
+typedef struct { u64 frame; int kind, x, y, len; u16 key; char path[MAX_PATH]; } Event;
 static Event script[512];
 static int script_count;
 static const char *shot_prefix;
@@ -445,6 +491,17 @@ static void load_script(const char *path) {
             sscanf(line, "%*u %*s %31s %d", arg, &e.len);
             for (int i = 0; i < 12; ++i) if (!strcmp(arg, names[i])) e.key = (u16)(1u << i);
         } else if (!strcmp(what, "shot")) e.kind = 3;
+        else if (!strcmp(what, "drop")) {
+            e.kind = 4;
+            const char *s = strstr(line, "drop") + 4;
+            while (*s == ' ') ++s;
+            snprintf(e.path, sizeof e.path, "%s", s);
+            e.path[strcspn(e.path, "\r\n")] = 0;
+        } else if (!strcmp(what, "hostkey")) {
+            e.kind = 5;
+            sscanf(line, "%*u %*s %31s", arg);
+            e.key = !strcmp(arg, "MINUS") ? VK_OEM_MINUS : !strcmp(arg, "PLUS") ? VK_OEM_PLUS : !strcmp(arg, "F7") ? VK_F7 : (u16)arg[0];
+        }
         script[script_count++] = e;
     }
     fclose(f);
@@ -463,6 +520,12 @@ static void run_script(u64 n) {
             char path[512];
             snprintf(path, sizeof path, "%s%06llu.bmp", shot_prefix, (unsigned long long)n);
             dump_bmp(path);
+        } else if (e->kind == 4 && n == e->frame) {
+            if (has_extension(e->path, ",mid,midi,")) snprintf(pending_midi, sizeof pending_midi, "%s", e->path);
+            else if (pending_drop_count < MAX_DROPS) snprintf(pending_drops[pending_drop_count++], MAX_PATH, "%s", e->path);
+        } else if (e->kind == 5 && n == e->frame) {
+            if (e->key == VK_F7) pending_export = 1;
+            else if (pending_key_count < 16) pending_keys[pending_key_count++] = e->key;
         }
     }
 }
@@ -867,6 +930,39 @@ int main(int argc, char **argv) {
                 if (mspec == (const char *)1) mspec = getenv("WWDIY_MIDI");
                 unsigned mf;
                 if (mspec && sscanf(mspec, "%u:", &mf) == 1 && mf == n) snprintf(pending_midi, sizeof pending_midi, "%s", strchr(mspec, ':') + 1);
+            }
+            mods_frame();
+            for (int k = 0; k < pending_key_count; ++k) mods_host_key(pending_keys[k]);
+            pending_key_count = 0;
+            if (pending_export) {
+                char msg[600];
+                int ok = mio_export(msg, sizeof msg);
+                port_status("%s", msg);
+                if (!ok && window) MessageBoxA(window, msg, "Export .mio", MB_ICONWARNING);
+                pending_export = 0;
+            }
+            if (pending_drop_count) {
+                // .mio files: one summary line; a picture: its own result.
+                int imported = 0, refused = 0;
+                char msg[600], last[600] = "", errors[1200] = "";
+                for (int k = 0; k < pending_drop_count; ++k) {
+                    const char *path = pending_drops[k];
+                    int ok;
+                    if (has_extension(path, ",mio,")) ok = mio_import(path, msg, sizeof msg);
+                    else if (has_extension(path, ",png,jpg,jpeg,bmp,gif,")) ok = image_import(path, msg, sizeof msg);
+                    else { ok = 0; snprintf(msg, sizeof msg, "%s: drop .mio files, pictures or MIDI files", path); }
+                    port_log("drop: %s", msg);
+                    if (ok) { ++imported; snprintf(last, sizeof last, "%s", msg); }
+                    else {
+                        ++refused;
+                        if (strlen(errors) + strlen(msg) + 2 < sizeof errors) strcat(strcat(errors, msg), "\n");
+                    }
+                }
+                if (imported == 1) port_status("%s", last);
+                else if (imported) port_status("Imported %d files (re-open the shelf to see them)%s", imported, refused ? "; some were refused" : "");
+                else port_status("%s", refused == 1 ? errors : "Nothing imported");
+                if (refused && window) MessageBoxA(window, errors, "Import", MB_ICONWARNING);
+                pending_drop_count = 0;
             }
             if (pending_midi[0] || pending_snapshot) {
                 char dir[MAX_PATH];

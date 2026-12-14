@@ -91,6 +91,32 @@ void card_init_nand(void) {
     }
 }
 
+// The save area for host-side tools (mio.c): its bytes as the game reads
+// them, and a write-back of a changed range to the save file.
+u8 *card_save_area(u32 *size) {
+    if (!nand_base || nand_base >= rom_size) { *size = 0; return 0; }
+    *size = rom_size - nand_base;
+    return rom + nand_base;
+}
+
+int card_save_store(u32 offset, u32 len) {
+    if (!nand_base || offset + len > rom_size - nand_base) return 0;
+    if (!save_path[0]) return 1;  // WWDIY_SAVE=-: memory only
+    FILE *f = fopen(save_path, "r+b");
+    if (!f) f = fopen(save_path, "w+b");
+    if (!f) return 0;
+    fseek(f, 0, SEEK_END);
+    long have = ftell(f);
+    if (have < (long)offset) {
+        fseek(f, have, SEEK_SET);
+        fwrite(rom + nand_base + have, 1, (size_t)((long)offset - have), f);
+    }
+    fseek(f, (long)offset, SEEK_SET);
+    size_t n = fwrite(rom + nand_base + offset, 1, len, f);
+    fclose(f);
+    return n == len;
+}
+
 static void nand_commit(void) {
     if (!nand_page || !nand_written || nand_page < nand_base || nand_page + 0x800 > rom_size) return;
     memcpy(rom + nand_page, nand_buffer, 0x800);

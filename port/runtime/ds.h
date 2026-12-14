@@ -46,6 +46,10 @@ void *port_hook(int module, u32 addr, void *fn);  // replace a native game funct
 
 // Port-only changes to the game (mods.c)
 void mods_overlay_started(u32 id);
+void mods_overlay_ended(u32 id);
+void mods_host_key(int vk);                     // a key the port handles itself, between frames
+void mods_frame(void);                          // between frames
+void port_status(const char *fmt, ...);         // a message in the window title for a few seconds
 
 // ARM interpreter (arm.c)
 u64 arm_run(u32 addr, const u32 *args, int nargs);
