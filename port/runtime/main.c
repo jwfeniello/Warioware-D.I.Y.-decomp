@@ -119,8 +119,16 @@ int port_is_interp(const PortFunc *f) {
     return strstr(spec, key) != 0;
 }
 
+// Replacements of game functions by port-only code (mods.c), per module:
+// a hook applies while its module is loaded.
+#define MAX_HOOKS 32
+static struct { int module; u32 addr; void *fn; } hooks[MAX_HOOKS];
+static int hook_count;
+
 void *port_native(u32 addr) {
     if (addr < 0x01ff8000 || addr >= 0x02800000) return DSPTR(addr);  // a native pointer
+    for (int i = 0; i < hook_count; ++i)
+        if (hooks[i].addr == addr && loaded[hooks[i].module]) return hooks[i].fn;
     const PortFunc *f = port_find(addr);
     if (f && !port_is_interp(f)) return f->native;
     return DSPTR(addr);  // the trampoline (interpreter or native)
@@ -153,6 +161,27 @@ static void patch(u32 at, u8 op, void *to) {
 }
 
 static void install_entries(int module);
+
+// Sends every call of the native function at `addr` in `module` to `fn`:
+// calls from native code through its trampoline, calls from the
+// interpreter through port_native. Returns the original native code (for
+// `fn` to call), or 0 when the function is missing or not native. Call it
+// after the module's trampolines are installed (they would overwrite it).
+void *port_hook(int module, u32 addr, void *fn) {
+    const PortFunc *f = port_find(addr);
+    if (!f || f->module != module || f->thumb || f->size < 5 || port_is_interp(f)) return 0;
+    int i = 0;
+    while (i < hook_count && !(hooks[i].module == module && hooks[i].addr == addr)) ++i;
+    if (i == hook_count) {
+        if (hook_count == MAX_HOOKS) return 0;
+        ++hook_count;
+    }
+    hooks[i].module = module;
+    hooks[i].addr = addr;
+    hooks[i].fn = fn;
+    patch(addr, 0xe9, fn);
+    return f->native;
+}
 
 void port_install_module(int module) {
     loaded[module] = 1;

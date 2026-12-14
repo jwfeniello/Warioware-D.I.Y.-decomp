@@ -398,6 +398,46 @@ static void protect(int open) {
     VirtualProtect(DSPTR(FIFO_BASE), 0x1000, open ? PAGE_READWRITE : PAGE_NOACCESS, &old);
 }
 
+// Division by zero (and INT_MIN / -1) in native code. On the DS division is
+// a library routine (_s32_div_f, RuntimeU32Div) that never traps; natively
+// it is a 32-bit div or idiv, which does. Give the retail routine's result
+// (as hle.c's versions do) and step over the instruction.
+static LONG divide_fault(CONTEXT *c, int overflow) {
+    const u8 *p = (const u8 *)(uintptr_t)c->Eip;
+    if (p[0] != 0xf7) return EXCEPTION_CONTINUE_SEARCH;  // only 32-bit div/idiv
+    u8 modrm = p[1], mod = modrm >> 6, rm = modrm & 7, op = (modrm >> 3) & 7;
+    if (op != 6 && op != 7) return EXCEPTION_CONTINUE_SEARCH;
+    u32 len = 2;
+    if (mod != 3) {
+        if (rm == 4) {
+            ++len;
+            if (mod == 0 && (p[2] & 7) == 5) len += 4;
+        }
+        if (mod == 0 && rm == 5) len += 4;
+        if (mod == 1) len += 1;
+        if (mod == 2) len += 4;
+    }
+    u32 n = c->Eax;
+    if (overflow) {  // INT_MIN / -1
+        c->Eax = n;
+        c->Edx = 0;
+    } else if (op == 7) {  // idiv
+        c->Eax = (s32)n < 0 ? 1u : 0xffffffffu;
+        c->Edx = n;
+    } else {  // div
+        c->Eax = 0xffffffffu;
+        c->Edx = n;
+    }
+    if (port_verbose) {
+        int describe(u32 pc, char *out, size_t n);
+        char where[300] = "?";
+        describe(c->Eip, where, sizeof where);
+        port_log("division by %s at %s: retail result", overflow ? "-1 overflow" : "zero", where);
+    }
+    c->Eip += len;
+    return EXCEPTION_CONTINUE_EXECUTION;
+}
+
 unsigned io_fault_count, io_step_count;  // timing logs
 static LONG CALLBACK fault(EXCEPTION_POINTERS *e) {
     DWORD code = e->ExceptionRecord->ExceptionCode;
@@ -445,6 +485,8 @@ static LONG CALLBACK fault(EXCEPTION_POINTERS *e) {
         }
         return EXCEPTION_CONTINUE_EXECUTION;
     }
+    if (code == EXCEPTION_INT_DIVIDE_BY_ZERO || code == EXCEPTION_INT_OVERFLOW)
+        return divide_fault(e->ContextRecord, code == EXCEPTION_INT_OVERFLOW);
     return EXCEPTION_CONTINUE_SEARCH;
 }
 

@@ -42,6 +42,10 @@ void port_install_module(int module);          // write trampolines for a loaded
 void *port_native(u32 addr);                   // callable pointer for a DS (or native) address
 u32 port_pristine32(u32 addr);                 // retail code word (before trampolines)
 int port_is_code(u32 addr);
+void *port_hook(int module, u32 addr, void *fn);  // replace a native game function (mods.c)
+
+// Port-only changes to the game (mods.c)
+void mods_overlay_started(u32 id);
 
 // ARM interpreter (arm.c)
 u64 arm_run(u32 addr, const u32 *args, int nargs);

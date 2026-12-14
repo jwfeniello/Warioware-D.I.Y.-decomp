@@ -20,6 +20,7 @@ void HLE_FN(FS_StartOverlay)(u32 info) {
     if (id < 128) port_overlay_active[id] = 1;
     if (port_verbose) port_log("overlay %u start at %08x", id, DS32(info + OV_RAM));
     port_install_module(MOD_OVERLAY + (int)id);
+    mods_overlay_started(id);
     {
         extern int port_is_code(u32);
         extern u32 port_pristine32(u32);

@@ -30,7 +30,14 @@ programs choose the instruments and channel 10 becomes the rhythm track. The
 editor redraws when you scroll or switch tracks; save in the game to keep it.
 `scripts/diy_music.py tomid` exports the game's songs to MIDI, with text tags
 that keep the exact D.I.Y. instruments on re-import. The format is in
-[docs/diy_music_format.md](../docs/diy_music_format.md). F9 writes a RAM and
+[docs/diy_music_format.md](../docs/diy_music_format.md).
+
+**Mods.** `runtime/mods.c` holds port-only changes to the game. They replace
+game functions with native code (`port_hook`) when an overlay starts, and do
+their work by calling the game's own functions. For now there is one: the
+microgame pause menu gets a third button, Try Again, between Quit and
+Continue. It reuses the score screen's button and restarts the session.
+`WWDIY_NOMODS=1` turns the mods off. F9 writes a RAM and
 screen snapshot (`wwdiy-snapshot-*.bin/.txt`) next to the executable.
 
 ## How it works
@@ -63,7 +70,10 @@ not compile natively yet (mostly calls whose arguments the C gets wrong, and
 C++ pointers to members, whose layout differs between ARM and x86). Routines
 that are assembly on the DS and touch the CPU itself (thread contexts,
 interrupt bits, Halt, BIOS calls, memory copies, caches) are replaced by
-native code in `runtime/` (`HLE_FN`).
+native code in `runtime/` (`HLE_FN`). Division by zero in native code is
+caught (`runtime/io.c`) and gets the result the DS library routine gives
+(the DS never traps on it). The WarioWare, Inc. lobby's zoom divides by
+zero on entry.
 
 **Hardware.** `runtime/io.c` keeps the I/O page inaccessible and handles each
 access in a fault handler: timers, VCOUNT, the divider and square root, DMA,
