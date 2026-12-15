@@ -98,32 +98,42 @@ class Pattern:
         self.kit = b[0x10E]
 
 
-def parse(path):
-    """Return (bpm, [Pattern]) for a record (.RP) or microgame (.GP) file."""
-    data = load_file(path)
+def parse_data(data):
+    """Return (bpm, [Pattern]) for an unpacked record or microgame (header + body)."""
     kind = struct.unpack_from('<H', data, 0)[0]
     if len(data) == 0x2000:                     # record
         song = data[0x100:]
         tempo, count = song[1], song[2]
         pats = [Pattern(song[7 + i * PATTERN_SIZE:7 + (i + 1) * PATTERN_SIZE]) for i in range(count)]
         return 60 + 10 * tempo, pats
-    if len(data) == 0x10000:                    # microgame
-        # The microgame's tempo lives elsewhere in the game data; 120 BPM is the default.
-        return 120, [Pattern(data[0xB961:0xB961 + PATTERN_SIZE])]
+    if len(data) == 0x10000:                    # microgame: the song at 0xB95A
+        song = data[0xB95A:]
+        count = min(max(song[2], 1), 2)
+        return 60 + 10 * song[1], [Pattern(song[7 + i * PATTERN_SIZE:7 + (i + 1) * PATTERN_SIZE])
+                                   for i in range(count)]
     raise ValueError(f'unknown file (type {kind:#x}, {len(data):#x} bytes)')
 
 
-def dump(path):
-    bpm, pats = parse(path)
-    print(f'{path}: {bpm} BPM, {len(pats)} pattern(s)')
+def parse(path):
+    """Return (bpm, [Pattern]) for a record (.RP) or microgame (.GP) file."""
+    return parse_data(load_file(path))
+
+
+def describe(bpm, pats):
+    lines = [f'{bpm} BPM, {len(pats)} pattern(s)']
     for i, p in enumerate(pats):
         names = ', '.join(INSTRUMENT_NAMES[x] if x < 48 else str(x) for x in p.instrument)
-        print(f'pattern {i}: [{names}] kit={KIT_NAMES[p.kit] if p.kit < 8 else p.kit} '
-              f'vol={p.volume} pan={p.pan}')
+        lines.append(f'pattern {i}: [{names}] kit={KIT_NAMES[p.kit] if p.kit < 8 else p.kit} '
+                     f'vol={p.volume} pan={p.pan}')
         for t, row in enumerate(p.tracks):
-            print(f'  T{t + 1} ' + ''.join(' .' if v == EMPTY else f'{v:2d}' for v in row))
+            lines.append(f'  T{t + 1} ' + ''.join(' .' if v == EMPTY else f'{v:2d}' for v in row))
         for r, row in enumerate(p.drums):
-            print(f'  D{r + 1} ' + ''.join(' .' if v == EMPTY else f'{v:2d}' for v in row))
+            lines.append(f'  D{r + 1} ' + ''.join(' .' if v == EMPTY else f'{v:2d}' for v in row))
+    return '\n'.join(lines) + '\n'
+
+
+def dump(path):
+    print(f'{path}: ' + describe(*parse(path)), end='')
 
 
 def _varlen(n):
@@ -136,7 +146,10 @@ def _varlen(n):
 
 
 def to_midi(path, out_path):
-    bpm, pats = parse(path)
+    to_midi_data(*parse(path), out_path)
+
+
+def to_midi_data(bpm, pats, out_path):
     tpq, step_ticks = 96, 24
     events = []   # (tick, order, bytes)
     for ch in range(4):

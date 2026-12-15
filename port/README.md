@@ -39,6 +39,11 @@ shows it the next time it is opened. An item already on its shelf is skipped.
 F7 exports every creation on the shelves to `mio_export\games`,
 `mio_export\records` and `mio_export\comics` next to the ROM. A .mio file is
 the creation's block of the save as it is (`runtime/mio.c`).
+`python scripts/mio_dump.py FILE.mio [FOLDER ...] [-o OUTDIR]` unpacks .mio
+files into readable ones: a game's background, thumbnail and object art as
+PNGs, its rules and win conditions as text, and its music as MIDI; a record's
+song as MIDI and text; a comic's four panels as PNGs; and the package details
+for each.
 
 **Pictures.** Drop a PNG, JPEG, BMP or GIF on the window while the graphics
 editor's paint screen is open. It replaces the picture being edited (a
