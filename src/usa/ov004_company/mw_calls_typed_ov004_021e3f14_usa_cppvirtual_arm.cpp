@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CallMember38Virtual08_021e3f14 ov004_021e3f14_usa_cppvirtual
+#define DrawSceneControls_021e3f14 ov004_021e3f14_usa_cppvirtual
 /* NAMES END */
 typedef unsigned int u32;
 #include "wwdiy/company.h"
@@ -20,7 +20,7 @@ struct ControlMethods {
 
 /* Calls virtual slot 8 of the scene's control (scene + 0x38); probably a
  * scene method that forwards to it. */
-extern "C" void CallMember38Virtual08_021e3f14(CompanyScene *scene)
+extern "C" void DrawSceneControls_021e3f14(CompanyScene *scene)
 
 {
   ((ControlMethods *)(&scene->base.control))->method_8();

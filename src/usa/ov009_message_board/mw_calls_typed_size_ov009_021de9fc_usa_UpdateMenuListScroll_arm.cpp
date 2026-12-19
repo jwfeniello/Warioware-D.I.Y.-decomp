@@ -21,7 +21,7 @@ struct MenuView {
   virtual void update(int);
 };
 
-/* The board's per-frame update (Thunk_UpdateMenuListScroll): moves the
+/* The board's per-frame update (Thunk_UpdateMessageBoard): moves the
  * list scroll one frame towards scrollTarget, and once the start screen is
  * gone (step BOARD_STEP_IDLE or later) scrolls the thread window (sub BG0
  * and detailList), the row backgrounds (main BG1), the rows and the

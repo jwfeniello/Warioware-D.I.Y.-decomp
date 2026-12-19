@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CallMember38Virtual08B_021f75ac ov017_021f75ac_usa_cppvirtual
+#define DrawSceneControls_021f75ac ov017_021f75ac_usa_cppvirtual
 /* NAMES END */
 typedef unsigned int u32;
 typedef unsigned char u8;
@@ -19,7 +19,7 @@ struct DispatchSlot8 {
 };
 
 /* Calls virtual slot 8 of the object screen's own control (at 0x38). */
-extern "C" void CallMember38Virtual08B_021f75ac(GraphicsObjectMenu *menu)
+extern "C" void DrawSceneControls_021f75ac(GraphicsObjectMenu *menu)
 {
   ((DispatchSlot8 *)&menu->vtable38)->method_8();
 }

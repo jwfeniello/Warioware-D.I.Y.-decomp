@@ -19,11 +19,11 @@ ShowMedalDetails kind:function(arm,size=0x58c) addr:0x021dfa3c
 IsMedalLocked kind:function(arm,size=0x1c) addr:0x021dffc8
 IsMedalNew kind:function(arm,size=0x34) addr:0x021dffe4
 IsMedalRewarded kind:function(arm,size=0x28) addr:0x021e0018
-Thunk_DestructSceneDeleting_ov010_021e0040 kind:function(arm,size=0x10) addr:0x021e0040
-SceneThunk_CallMember38Virtual08_021e0050 kind:function(arm,size=0x10) addr:0x021e0050
-Thunk_ScrollSceneGrid kind:function(arm,size=0x10) addr:0x021e0060
-Thunk_StartSceneTransition kind:function(arm,size=0x10) addr:0x021e0070
-Thunk_DestructScene_ov010_021e0080 kind:function(arm,size=0x10) addr:0x021e0080
+Thunk_DeleteDiyData kind:function(arm,size=0x10) addr:0x021e0040
+Thunk_DrawDiyData kind:function(arm,size=0x10) addr:0x021e0050
+Thunk_UpdateDiyData kind:function(arm,size=0x10) addr:0x021e0060
+Thunk_StartDiyData kind:function(arm,size=0x10) addr:0x021e0070
+Thunk_DestructDiyData kind:function(arm,size=0x10) addr:0x021e0080
 Thunk_DestructSceneDeleting_ov010_021e0090 kind:function(arm,size=0x10) addr:0x021e0090
 Thunk_DestructScene_ov010_021e00a0 kind:function(arm,size=0x10) addr:0x021e00a0
 gMedalRewardIcons kind:data(any) addr:0x021e00b0

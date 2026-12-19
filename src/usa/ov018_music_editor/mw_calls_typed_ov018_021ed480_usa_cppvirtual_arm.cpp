@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CallMember38Virtual08B_021ed480 ov018_021ed480_usa_cppvirtual
+#define DrawSceneControls_021ed480 ov018_021ed480_usa_cppvirtual
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
@@ -18,7 +18,7 @@ struct DispatchSlot8 {
 };
 
 /* Calls virtual slot 8 of the arrangement scene's object at 0x38. */
-extern "C" void CallMember38Virtual08B_021ed480(ArrangementScene *scene)
+extern "C" void DrawSceneControls_021ed480(ArrangementScene *scene)
 {
   ((DispatchSlot8 *)&scene->vtable38)->method_8();
 }

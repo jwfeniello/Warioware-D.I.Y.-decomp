@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CallMember38Virtual08A_021e24c4 ov018_021e24c4_usa_cppvirtual
+#define DrawSceneControls_021e24c4 ov018_021e24c4_usa_cppvirtual
 /* NAMES END */
 typedef unsigned int u32;
 #include "wwdiy/music_editor.h"
@@ -18,7 +18,7 @@ struct SceneBase38 {
 };
 
 /* Calls virtual function 8 of the note editor's base object at 0x38. */
-extern "C" void CallMember38Virtual08A_021e24c4(NoteEditor *editor)
+extern "C" void DrawSceneControls_021e24c4(NoteEditor *editor)
 {
   ((SceneBase38 *)&editor->vtable38)->method_8();
 }

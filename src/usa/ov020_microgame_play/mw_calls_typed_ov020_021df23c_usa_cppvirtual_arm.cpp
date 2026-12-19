@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CallMember38Virtual08_021df23c ov020_021df23c_usa_cppvirtual
+#define DrawSceneControls_021df23c ov020_021df23c_usa_cppvirtual
 /* NAMES END */
 #include "wwdiy/microgame_play.h"
 
@@ -18,7 +18,7 @@ struct SceneControl {
 };
 
 /* Scene vtable slot 9: calls slot 8 of the control. */
-extern "C" void CallMember38Virtual08_021df23c(MicrogamePlay *play)
+extern "C" void DrawSceneControls_021df23c(MicrogamePlay *play)
 {
   ((SceneControl *)play->control)->slot8();
 }

@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CallMember38Virtual08_021def6c ov016_021def6c_usa_cppvirtual
+#define DrawSceneControls_021def6c ov016_021def6c_usa_cppvirtual
 /* NAMES END */
 #include "wwdiy/ship_screen.h"
 
@@ -17,9 +17,9 @@ struct DispatchSlot8 {
     virtual int method_8(...);
 };
 
-/* Virtual slot 9 of the ship screen: calls virtual slot 8 of its control
- * (meaning unknown). */
-extern "C" void CallMember38Virtual08_021def6c(ShipScreen *ship)
+/* Virtual slot 9 of the ship screen: calls virtual slot 8 of its control, which draws the
+ * scene's controls (DrawWidgetChildren). */
+extern "C" void DrawSceneControls_021def6c(ShipScreen *ship)
 
 {
   ((DispatchSlot8 *)&ship->base.control)->method_8();

@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CallMember38Virtual08_021de7b8 ov003_021de7b8_usa_cppvirtual
+#define DrawSceneControls_021de7b8 ov003_021de7b8_usa_cppvirtual
 /* NAMES END */
 typedef unsigned int u32;
 
@@ -18,7 +18,7 @@ struct StudioControl {
 };
 
 /* Calls virtual slot 8 of the studio scene's control (meaning unknown). */
-extern "C" void CallMember38Virtual08_021de7b8(void *studio)
+extern "C" void DrawSceneControls_021de7b8(void *studio)
 
 {
   ((StudioControl *)(((int)studio + 0x38)))->method_8();

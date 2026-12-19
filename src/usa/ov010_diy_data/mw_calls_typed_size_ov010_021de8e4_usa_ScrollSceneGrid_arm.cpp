@@ -19,7 +19,7 @@ void SetControlVisibility(void *, int);
 int InterpolateQuadraticOut(int, int, int, int, int);
 }
 
-/* The screen's per-frame update (Thunk_ScrollSceneGrid): while a page
+/* The screen's per-frame update (Thunk_UpdateDiyData): while a page
  * slides, moves the medals' background (main BG0) and the medal list one
  * frame, shows only the medal sprites on or near the screen (a "new" mark only
  * for a new medal) and hides buttons[1] until the slide ends; then updates

@@ -217,7 +217,7 @@ struct PlayDisplay {
 #define CARTRIDGES 24
 #define CARTRIDGE_FALL 24          /* ticks from its release to `landed` */
 
-/* The init of the play scene (vtable slot of Thunk_InitScene_021e4da0):
+/* The init of the play scene (vtable slot of Thunk_StartPlayScene_021e4da0):
  * frees what an earlier run left (ShutdownSceneThread), loads the graphics
  * of the frame, the stage picture of the mode (gPlayMode, gPlayRoundRule) and
  * the widgets, sets up the runtime and its display, attaches the widget

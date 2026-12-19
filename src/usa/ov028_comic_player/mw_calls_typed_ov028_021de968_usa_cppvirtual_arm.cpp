@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CallMember38Virtual08_021de968 ov028_021de968_usa_cppvirtual
+#define DrawSceneControls_021de968 ov028_021de968_usa_cppvirtual
 /* NAMES END */
 #include "wwdiy/comic_player.h"
 
@@ -16,8 +16,8 @@ struct SceneControlMethods {
     virtual int method_8(...);
 };
 
-/* A scene virtual function: calls slot 8 of the scene control. */
-extern "C" void CallMember38Virtual08_021de968(ComicPlayer *scene)
+/* Scene virtual function: draws the scene's controls. */
+extern "C" void DrawSceneControls_021de968(ComicPlayer *scene)
 
 {
   ((SceneControlMethods *)&scene->base.control)->method_8();

@@ -11,7 +11,7 @@ extern unsigned char target_0219f010[];
 void  StartSceneBase(int, int, int);
 void SetUpDiyData(void *);
 
-/* The scene's start (Thunk_StartSceneTransition): sets the two system
+/* The scene's start (Thunk_StartDiyData): sets the two system
  * values, initializes the scene base's prompt controls and sets the screen
  * up (func_ov010_021dea88). */
 void StartDiyData(DiyData *data) {

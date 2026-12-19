@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CallMember38Virtual08_021dedfc ov014_021dedfc_usa_cppvirtual
+#define DrawSceneControls_021dedfc ov014_021dedfc_usa_cppvirtual
 /* NAMES END */
 #include "wwdiy/comic_home.h"
 
@@ -19,7 +19,7 @@ struct ControlTable {
 
 /* Virtual slot 9 of the scene: draws the scene's control and the controls
  * attached to it. */
-extern "C" void CallMember38Virtual08_021dedfc(ComicHome *home)
+extern "C" void DrawSceneControls_021dedfc(ComicHome *home)
 {
   ((ControlTable *)&home->base.control)->draw();
   return;

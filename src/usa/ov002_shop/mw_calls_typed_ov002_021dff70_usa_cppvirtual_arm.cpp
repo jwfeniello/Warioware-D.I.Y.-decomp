@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CallMember38Virtual08_021dff70 ov002_021dff70_usa_cppvirtual
+#define DrawSceneControls_021dff70 ov002_021dff70_usa_cppvirtual
 /* NAMES END */
 typedef unsigned int u32;
 #include "wwdiy/shop.h"
@@ -19,7 +19,7 @@ struct ControlVirtuals {
 
 /* Vtable slot 9 of the scene: calls virtual slot 8 of its control
  * (SceneBase.control). */
-extern "C" void CallMember38Virtual08_021dff70(ShopScene *scene)
+extern "C" void DrawSceneControls_021dff70(ShopScene *scene)
 
 {
   ((ControlVirtuals *)&scene->base.control)->method_8();

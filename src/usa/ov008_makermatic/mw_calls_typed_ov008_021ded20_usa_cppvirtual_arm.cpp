@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CallMember38Virtual08_021ded20 ov008_021ded20_usa_cppvirtual
+#define DrawSceneControls_021ded20 ov008_021ded20_usa_cppvirtual
 /* NAMES END */
 #include "wwdiy/makermatic.h"
 
@@ -16,8 +16,9 @@ struct MakerMaticControl {
     virtual int method_8(...);
 };
 
-/* Calls virtual slot 8 of the scene's control (meaning unknown). */
-extern "C" void CallMember38Virtual08_021ded20(MakerMatic *scene)
+/* Calls virtual slot 8 of the scene's control, which draws the
+ * scene's controls (DrawWidgetChildren). */
+extern "C" void DrawSceneControls_021ded20(MakerMatic *scene)
 {
   ((MakerMaticControl *)&scene->base.control)->method_8();
   return;

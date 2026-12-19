@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CallMember38Virtual08_021df8a0 ov011_021df8a0_usa_cppvirtual
+#define DrawSceneControls_021df8a0 ov011_021df8a0_usa_cppvirtual
 /* NAMES END */
 #include "wwdiy/staff_roll.h"
 
@@ -17,9 +17,9 @@ struct DispatchSlot8 {
     virtual int method_8(...);
 };
 
-/* Slot 9 of the staff roll's vtable: calls virtual slot 8 of its control
- * (meaning unknown). */
-extern "C" void CallMember38Virtual08_021df8a0(StaffRoll *scene)
+/* Slot 9 of the staff roll's vtable: calls virtual slot 8 of its control, which draws the
+ * scene's controls (DrawWidgetChildren). */
+extern "C" void DrawSceneControls_021df8a0(StaffRoll *scene)
 
 {
   ((DispatchSlot8 *)&scene->base.control)->method_8();

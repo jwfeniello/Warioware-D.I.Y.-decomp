@@ -30,7 +30,7 @@ extern unsigned char target_0219f010[];
 extern int gSaveManager;
 extern SaveManagerHigh gSaveManagerHigh;
 
-/* The scene's start (Thunk_InitSceneAndStart): lets the save collect what
+/* The scene's start (Thunk_StartMessageBoard): lets the save collect what
  * it has unlocked (probably the day's new threads), sets the two system
  * values, initializes the scene base's prompt controls and sets the screen
  * up (func_ov009_021deb28). */

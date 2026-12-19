@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CallMember38Virtual08_021dedd0 ov015_021dedd0_usa_cppvirtual
+#define DrawSceneControls_021dedd0 ov015_021dedd0_usa_cppvirtual
 /* NAMES END */
 #include "wwdiy/job_editor.h"
 
@@ -18,7 +18,7 @@ struct DispatchSlot8 {
 
 /* A virtual of the job editor: calls virtual slot 8 of the scene's control
  * (probably its draw). */
-extern "C" void CallMember38Virtual08_021dedd0(JobEditor *editor)
+extern "C" void DrawSceneControls_021dedd0(JobEditor *editor)
 {
   ((DispatchSlot8 *)&editor->base.control)->method_8();
 }
