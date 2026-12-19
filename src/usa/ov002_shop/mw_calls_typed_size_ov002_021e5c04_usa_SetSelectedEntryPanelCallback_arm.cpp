@@ -19,9 +19,9 @@ void SetControlVisibility(ShopCase *, int), SlideCaseOut(ShopCase *),
 /* Starts the item panel's SlideCaseOut (called by
  * CloseSalesRanking, 0x021e832c, ConfigureRecordMenuActions and
  * ActivateSelectedMenuEntry): clears the panel list's step and done, shows the item panel and starts
- * the animation, whose callback is InitControlAndSetCallback6574
+ * the animation, whose callback is FinishItemPanelOpen
  * (SHOP_STEP_START_STAT_DELAY: the stat rows follow after a delay) when
- * `withStats` is set, else UpdateAndResetGlobal_021e54ac. Hides the stat
+ * `withStats` is set, else FinishItemPanelClose. Hides the stat
  * list for now (ShowStatPanel(scene, 0)), sets SHOP_FLAG_20 and
  * clears SHOP_FLAG_BADGE_SHOWN. */
 extern "C" void SetSelectedEntryPanelCallback(ShopScene *scene, int withStats) {

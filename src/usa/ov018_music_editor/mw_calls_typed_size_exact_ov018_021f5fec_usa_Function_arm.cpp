@@ -9,7 +9,7 @@
 #define UpdatePlaybackTimeDigits target_021f374c
 #define GetArrangementBarY target_021f44b0
 #define BuildSoundPatternBeatMasks target_021f6f18
-#define DoNothing_021f5ba0 target_021f5ba0
+#define NotifyArrangementPattern target_021f5ba0
 #define gScreens target_020c94f4
 #define gMusicSong target_021a2c1c
 /* NAMES END */
@@ -26,7 +26,7 @@ int GetArrangementBarY(ArrangementScene *, int);
 void BuildSoundPatternBeatMasks(ArrangementScene *);
 void SetSpriteAnimationIndex(void *, int);
 void SetControlVisibility(void *, int);
-void DoNothing_021f5ba0(ArrangementScene *, int);
+void NotifyArrangementPattern(ArrangementScene *, int);
 
 /* Background layer settings; +0x1F4 is the sub screen's x scroll
  * (docs/microgame_editor.md). */
@@ -119,5 +119,5 @@ extern "C" void ResetArrangementPlaybackView(ArrangementScene *scene)
     SetSpriteAnimationIndex(scene->beatMarks[58].image, 0xb4);
     scene->beatMarks[56].priority = 1;
     scene->beatMarks[58].priority = 1;
-    DoNothing_021f5ba0(scene, 0);
+    NotifyArrangementPattern(scene, 0);
 }

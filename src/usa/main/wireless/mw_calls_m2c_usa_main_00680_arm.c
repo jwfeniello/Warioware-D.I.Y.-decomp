@@ -1,268 +1,283 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AssertMpHandleBusy main_02018744_usa_m2c
-#define GetPendingByteCount main_02018be8_usa_m2c
-#define HasFreeCapacityEncoded main_02018d94_usa_m2c
+#define GetMpBytesLeft main_02018be8_usa_m2c
+#define HasRecordDataToSend main_02018d94_usa_m2c
 #define StartMpHandle main_020187e4_usa_m2c
-#define GetEncodeChunkSize main_02018dc0_usa_m2c
-#define SetChannelRequestParams main_0201896c_usa_m2c
-#define SetChannelItemParams main_02018c48_usa_m2c
-#define ChannelBaseDestructor_02018698 main_02018698_usa_m2c
-#define ClampBlockSizeA main_020189dc_usa_m2c
-#define HasFreeCapacityA main_020189b0_usa_m2c
-#define ClampBlockSizeB main_02018d64_usa_m2c
-#define DestroyChannelObject_0201864c main_0201864c_usa_m2c
+#define GetRecordSendOffset main_02018dc0_usa_m2c
+#define SetMpSendData main_0201896c_usa_m2c
+#define SetMpRecvBuffer main_02018c48_usa_m2c
+#define DestructMpSRHandleBase main_02018698_usa_m2c
+#define GetSimpleSendOffset main_020189dc_usa_m2c
+#define HasSimpleDataToSend main_020189b0_usa_m2c
+#define GetSimpleRecvOffset main_02018d64_usa_m2c
+#define DeleteMpSRHandle main_0201864c_usa_m2c
 #define RewindMpSendHandle main_02018934_usa_m2c
-#define ChannelBaseDestructor_02018608 main_02018608_usa_m2c
-#define GetDecodeChunkSize main_0201966c_usa_m2c
+#define DestructMpSRHandle main_02018608_usa_m2c
+#define GetRecordRecvOffset main_0201966c_usa_m2c
 #define MpAssertFailed main_0201856c_usa_m2c
-#define SetRecordBlockField30 main_02018c00_usa_m2c
-#define GetMpHandlePacketNumber target_02018a0c
+#define SetMpRecvTag main_02018c00_usa_m2c
 #define OperatorDelete_02002878 target_02002878
+#define GetMpHandlePacketNumber target_02018a0c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/multiplayer_calls.h"
 
- OperatorDelete_02002878();
- target_0201856c();
-extern M2C_UNK target_020c0a28;
-s32 GetMpHandlePacketNumber();
-u32 target_020189dc();
-u32 target_02018dc0();
+#define CheckFailed target_0201856c      /* MpAssertFailed, below */
+void OperatorDelete_02002878(void *memory);
+unsigned target_020189dc(MpSRHandle *handle, unsigned packet); /* GetSimpleSendOffset, below */
+unsigned target_02018dc0(MpSRHandle *handle, unsigned packet); /* GetRecordSendOffset, below */
+extern const MpHandleVtable target_020c0a28;
+#define gMpSRHandleVtable target_020c0a28
 
-void AssertMpHandleBusy(void *arg0, s32 arg1) {
-    s32 temp_r0;
-    s32 var_r2;
+/* Checks whether a handle is busy (registered or transferring), as
+ * `expected` says. */
+void AssertMpHandleBusy(MpSRHandle *handle, int expected)
+{
+    int state = handle->state;
+    int busy = 1;
 
-    temp_r0 = M2C_FIELD(arg0, s32 *, 4);
-    var_r2 = 1;
-    if ((temp_r0 != 1) && (temp_r0 != 2)) {
-        var_r2 = 0;
+    if (state != MP_HANDLE_REGISTERED && state != MP_HANDLE_ACTIVE) {
+        busy = 0;
     }
-    if (arg1 == var_r2) {
+    if (expected == busy) {
         return;
     }
-    target_0201856c(0x206);
+    CheckFailed(0x206);
 }
 
-s32 GetPendingByteCount(void *arg0) {
-    u32 temp_r0;
-    u32 temp_r1;
+/* The bytes still to transfer. */
+int GetMpBytesLeft(MpSRHandle *handle)
+{
+    unsigned progress = handle->progress;
+    unsigned size = handle->size;
 
-    temp_r1 = M2C_FIELD(arg0, u32 *, 0xC);
-    temp_r0 = M2C_FIELD(arg0, u32 *, 8);
-    if (temp_r0 > temp_r1) {
-        return temp_r0 - temp_r1;
+    if (size > progress) {
+        return size - progress;
     }
     return 0;
 }
 
-s32 HasFreeCapacityEncoded(void *arg0) {
-    u32 temp_r4;
+/* CSysSendHandle: whether a packet of the record is left to send. */
+int HasRecordDataToSend(MpSRHandle *handle)
+{
+    unsigned size = handle->size;
 
-    temp_r4 = M2C_FIELD(arg0, u32 *, 8);
-    if (target_02018dc0(arg0, GetMpHandlePacketNumber()) < temp_r4) {
+    if (target_02018dc0(handle, GetMpHandlePacketNumber(handle)) < size) {
         return 1;
     }
     return 0;
 }
 
-void StartMpHandle(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 4) != 1) {
-        target_0201856c(0x22C);
+/* A registered handle starts its transfer. */
+void StartMpHandle(MpSRHandle *handle)
+{
+    if (handle->state != MP_HANDLE_REGISTERED) {
+        CheckFailed(0x22C);
     }
-    M2C_FIELD(arg0, s32 *, 4) = 2;
+    handle->state = MP_HANDLE_ACTIVE;
 }
 
-u32 GetEncodeChunkSize(void *arg0, s32 arg1) {
-    u32 sp4;
-    u32 sp0;
-    u32 *var_r0;
-    u32 temp_r0;
-    u32 temp_r2;
+/* CSysSendHandle: where packet `packet` begins in the encoded record, at
+ * most its end. A packet carries 2 bytes less than its size, for the
+ * header. The smaller number is chosen by its address, like std::min; so
+ * in the three like it. */
+unsigned GetRecordSendOffset(MpSRHandle *handle, int packet)
+{
+    unsigned position;
+    unsigned size;
+    unsigned *smaller;
 
-    temp_r2 = M2C_FIELD(arg0, u32 *, 8);
-    sp0 = temp_r2;
-    temp_r0 = arg1 * (M2C_FIELD(arg0, s32 *, 0x10) - 2);
-    sp4 = temp_r0;
-    if (temp_r2 < temp_r0) {
-        var_r0 = &sp0;
+    size = handle->size;
+    position = packet * (handle->packetSize - MP_PACKET_HEADER_SIZE);
+    if (size < position) {
+        smaller = &size;
     } else {
-        var_r0 = &sp4;
+        smaller = &position;
     }
-    return *var_r0;
+    return *smaller;
 }
 
-void SetChannelRequestParams(void *arg0, s32 arg1, s32 arg2) {
-    s32 temp_r0;
-    s32 var_r1;
+/* Sets the data a simple sender is to send. It must not be busy. */
+void SetMpSendData(MpSimpleSendHandle *sender, const unsigned char *data, unsigned size)
+{
+    int state = sender->send.base.state;
+    int busy = 1;
 
-    temp_r0 = M2C_FIELD(arg0, s32 *, 4);
-    var_r1 = 1;
-    if ((temp_r0 != 1) && (temp_r0 != 2)) {
-        var_r1 = 0;
+    if (state != MP_HANDLE_REGISTERED && state != MP_HANDLE_ACTIVE) {
+        busy = 0;
     }
-    if (var_r1 != 0) {
-        target_0201856c(0x29C);
+    if (busy != 0) {
+        CheckFailed(0x29C);
     }
-    M2C_FIELD(arg0, s32 *, 0x44) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x48) = arg2;
-    M2C_FIELD(arg0, s32 *, 8) = arg2;
+    sender->data = data;
+    sender->dataSize = size;
+    sender->send.base.size = size;
 }
 
-void SetChannelItemParams(void *arg0, s32 arg1, s32 arg2) {
-    s32 temp_r0;
-    s32 var_r1;
+/* Sets the buffer a simple receiver is to fill. It must not be busy. */
+void SetMpRecvBuffer(MpSimpleRecvHandle *receiver, unsigned char *buffer, unsigned size)
+{
+    int state = receiver->recv.base.state;
+    int busy = 1;
 
-    temp_r0 = M2C_FIELD(arg0, s32 *, 4);
-    var_r1 = 1;
-    if ((temp_r0 != 1) && (temp_r0 != 2)) {
-        var_r1 = 0;
+    if (state != MP_HANDLE_REGISTERED && state != MP_HANDLE_ACTIVE) {
+        busy = 0;
     }
-    if (var_r1 != 0) {
-        target_0201856c(0x328);
+    if (busy != 0) {
+        CheckFailed(0x328);
     }
-    M2C_FIELD(arg0, s32 *, 0x38) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x3C) = arg2;
-    M2C_FIELD(arg0, s32 *, 8) = arg2;
+    receiver->buffer = buffer;
+    receiver->bufferSize = size;
+    receiver->recv.base.size = size;
 }
 
-void * ChannelBaseDestructor_02018698(void *arg0) {
-    s32 temp_r0;
-    s32 var_r1;
+/* The destructor of every handle, as its derived classes call it. A busy
+ * handle must not be destroyed. */
+MpSRHandle *DestructMpSRHandleBase(MpSRHandle *handle)
+{
+    int state;
+    int busy;
 
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &target_020c0a28;
-    temp_r0 = M2C_FIELD(arg0, s32 *, 4);
-    var_r1 = 1;
-    if ((temp_r0 != 1) && (temp_r0 != 2)) {
-        var_r1 = 0;
+    handle->vtable = &gMpSRHandleVtable;
+    state = handle->state;
+    busy = 1;
+    if (state != MP_HANDLE_REGISTERED && state != MP_HANDLE_ACTIVE) {
+        busy = 0;
     }
-    if (var_r1 != 0) {
-        target_0201856c(0x1E5);
+    if (busy != 0) {
+        CheckFailed(0x1E5);
     }
-    return arg0;
+    return handle;
 }
 
-u32 ClampBlockSizeA(void *arg0, s32 arg1) {
-    u32 sp4;
-    u32 sp0;
-    u32 *var_r0;
-    u32 temp_r0;
-    u32 temp_r2;
+/* Simple sender: where packet `packet` begins in the data, at most its
+ * end. */
+unsigned GetSimpleSendOffset(MpSRHandle *handle, int packet)
+{
+    unsigned position;
+    unsigned size;
+    unsigned *smaller;
 
-    temp_r2 = M2C_FIELD(arg0, u32 *, 8);
-    sp0 = temp_r2;
-    temp_r0 = arg1 * M2C_FIELD(arg0, s32 *, 0x10);
-    sp4 = temp_r0;
-    if (temp_r2 < temp_r0) {
-        var_r0 = &sp0;
+    size = handle->size;
+    position = packet * handle->packetSize;
+    if (size < position) {
+        smaller = &size;
     } else {
-        var_r0 = &sp4;
+        smaller = &position;
     }
-    return *var_r0;
+    return *smaller;
 }
 
-s32 HasFreeCapacityA(void *arg0) {
-    u32 temp_r4;
+/* Simple sender: whether a packet is left to send. */
+int HasSimpleDataToSend(MpSRHandle *handle)
+{
+    unsigned size = handle->size;
 
-    temp_r4 = M2C_FIELD(arg0, u32 *, 8);
-    if (target_020189dc(arg0, GetMpHandlePacketNumber()) < temp_r4) {
+    if (target_020189dc(handle, GetMpHandlePacketNumber(handle)) < size) {
         return 1;
     }
     return 0;
 }
 
-u32 ClampBlockSizeB(void *arg0, s32 arg1) {
-    u32 sp4;
-    u32 sp0;
-    u32 *var_r0;
-    u32 temp_r0;
-    u32 temp_r2;
+/* Simple receiver: where packet `packet` goes in the buffer, at most its
+ * end. */
+unsigned GetSimpleRecvOffset(MpSRHandle *handle, int packet)
+{
+    unsigned position;
+    unsigned size;
+    unsigned *smaller;
 
-    temp_r2 = M2C_FIELD(arg0, u32 *, 8);
-    sp0 = temp_r2;
-    temp_r0 = arg1 * M2C_FIELD(arg0, s32 *, 0x10);
-    sp4 = temp_r0;
-    if (temp_r2 < temp_r0) {
-        var_r0 = &sp0;
+    size = handle->size;
+    position = packet * handle->packetSize;
+    if (size < position) {
+        smaller = &size;
     } else {
-        var_r0 = &sp4;
+        smaller = &position;
     }
-    return *var_r0;
+    return *smaller;
 }
 
-void * DestroyChannelObject_0201864c(void *arg0) {
-    s32 temp_r0;
-    s32 var_r1;
+/* IMpSRHandle's deleting destructor (vtable). */
+MpSRHandle *DeleteMpSRHandle(MpSRHandle *handle)
+{
+    int state;
+    int busy;
 
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &target_020c0a28;
-    temp_r0 = M2C_FIELD(arg0, s32 *, 4);
-    var_r1 = 1;
-    if ((temp_r0 != 1) && (temp_r0 != 2)) {
-        var_r1 = 0;
+    handle->vtable = &gMpSRHandleVtable;
+    state = handle->state;
+    busy = 1;
+    if (state != MP_HANDLE_REGISTERED && state != MP_HANDLE_ACTIVE) {
+        busy = 0;
     }
-    if (var_r1 != 0) {
-        target_0201856c(0x1E5);
+    if (busy != 0) {
+        CheckFailed(0x1E5);
     }
-    OperatorDelete_02002878(arg0);
-    return arg0;
+    OperatorDelete_02002878(handle);
+    return handle;
 }
 
-void RewindMpSendHandle(void *arg0, u32 arg1) {
-    if (M2C_FIELD(arg0, u8 *, 0x20) != 0) {
-        target_0201856c(0x284);
+/* A receiver asks for packet `packet` of the current window again: the
+ * sender goes back to it (never forward) and its resend timer restarts. */
+void RewindMpSendHandle(MpSendHandle *sender, unsigned packet)
+{
+    if (sender->base.finished != 0) {
+        CheckFailed(0x284);
     }
-    if (arg1 < (u32) M2C_FIELD(arg0, u32 *, 0x14)) {
-        M2C_FIELD(arg0, u32 *, 0x14) = arg1;
+    if (packet < sender->base.packetIndex) {
+        sender->base.packetIndex = packet;
     }
-    M2C_FIELD(arg0, s32 *, 0x40) = 0;
+    sender->retryTimer = 0;
 }
 
-void * ChannelBaseDestructor_02018608(void *arg0) {
-    s32 temp_r0;
-    s32 var_r1;
+/* IMpSRHandle's destructor (vtable). */
+MpSRHandle *DestructMpSRHandle(MpSRHandle *handle)
+{
+    int state;
+    int busy;
 
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &target_020c0a28;
-    temp_r0 = M2C_FIELD(arg0, s32 *, 4);
-    var_r1 = 1;
-    if ((temp_r0 != 1) && (temp_r0 != 2)) {
-        var_r1 = 0;
+    handle->vtable = &gMpSRHandleVtable;
+    state = handle->state;
+    busy = 1;
+    if (state != MP_HANDLE_REGISTERED && state != MP_HANDLE_ACTIVE) {
+        busy = 0;
     }
-    if (var_r1 != 0) {
-        target_0201856c(0x1E5);
+    if (busy != 0) {
+        CheckFailed(0x1E5);
     }
-    return arg0;
+    return handle;
 }
 
-u32 GetDecodeChunkSize(void *arg0, s32 arg1) {
-    u32 sp4;
-    u32 sp0;
-    u32 *var_r0;
-    u32 temp_r0;
-    u32 temp_r2;
+/* CSysRecvHandle: where packet `packet` goes in the encoded record (see
+ * GetRecordSendOffset). */
+unsigned GetRecordRecvOffset(MpSRHandle *handle, int packet)
+{
+    unsigned position;
+    unsigned size;
+    unsigned *smaller;
 
-    temp_r2 = M2C_FIELD(arg0, u32 *, 8);
-    sp0 = temp_r2;
-    temp_r0 = arg1 * (M2C_FIELD(arg0, s32 *, 0x10) - 2);
-    sp4 = temp_r0;
-    if (temp_r2 < temp_r0) {
-        var_r0 = &sp0;
+    size = handle->size;
+    position = packet * (handle->packetSize - MP_PACKET_HEADER_SIZE);
+    if (size < position) {
+        smaller = &size;
     } else {
-        var_r0 = &sp4;
+        smaller = &position;
     }
-    return *var_r0;
+    return *smaller;
 }
 
-void MpAssertFailed(void) {
-    target_0201856c();
+/* A failed check in the local wireless code: calls itself for ever, so the
+ * game stops here. `line` is the line of the check in the original
+ * source. */
+void MpAssertFailed(int line)
+{
+    CheckFailed(line);
 }
 
-void SetRecordBlockField30(void *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, s32 *, 4) == 2) {
-        target_0201856c(0x2FD);
+/* Sets the tag that identifies this transfer to both sides. The receiver
+ * must not be transferring. */
+void SetMpRecvTag(MpRecvHandle *receiver, unsigned tag)
+{
+    if (receiver->base.state == MP_HANDLE_ACTIVE) {
+        CheckFailed(0x2FD);
     }
-    M2C_FIELD(arg0, s32 *, 0x30) = arg1;
+    receiver->tag = tag;
 }
-

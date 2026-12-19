@@ -4,7 +4,7 @@
 #define DynamicCast target_020b6384
 #define gTypeInfoCDisplayObject target_020c0544
 #define gTypeInfoCSprite target_020c0588
-#define StopSoundHandle_02005be0 target_02005be0
+#define StopSoundPlayer target_02005be0
 #define SetEntryAnimation target_02011960
 /* NAMES END */
 typedef unsigned int u32;
@@ -16,7 +16,7 @@ typedef unsigned char u8;
 extern s32 gTypeInfoCDisplayObject; /* RTTI descriptors for DynamicCast */
 extern s32 gTypeInfoCSprite;
 s32 DynamicCast();
-void StopSoundHandle_02005be0();
+void StopSoundPlayer();
 void SetEntryAnimation();
 
 /* Release callback of the scroll arrows: sets the button, cast to a sprite
@@ -34,5 +34,5 @@ void ResetButtonAndStopSound(GraphicsEditor *editor, void *button) {
     }
     editor->arrowDirY = 0;
     editor->arrowDirX = 0;
-    StopSoundHandle_02005be0(&editor->arrowScrollSound, 0);
+    StopSoundPlayer(&editor->arrowScrollSound, 0);
 }

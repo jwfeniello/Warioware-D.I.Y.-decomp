@@ -4,8 +4,8 @@
 #define G2_GetBG1ScrPtr target_02090f90
 #define G2_GetBG2ScrPtr target_02090fe4
 #define G2_GetBG3ScrPtr target_020910dc
-#define GetSubBg0ScreenBase target_02090f70
-#define GetSubBg1ScreenBase target_02090fc4
+#define G2S_GetBG0ScrPtr target_02090f70
+#define G2S_GetBG1ScrPtr target_02090fc4
 #define G2S_GetBG2ScrPtr target_02091068
 #define G2S_GetBG3ScrPtr target_02091160
 /* NAMES END */
@@ -15,8 +15,8 @@ void *G2_GetBG0ScrPtr();
 void *G2_GetBG1ScrPtr();
 void *G2_GetBG2ScrPtr();
 void *G2_GetBG3ScrPtr();
-void *GetSubBg0ScreenBase();
-void *GetSubBg1ScreenBase();
+void *G2S_GetBG0ScrPtr();
+void *G2S_GetBG1ScrPtr();
 void *G2S_GetBG2ScrPtr();
 void *G2S_GetBG3ScrPtr();
 }
@@ -44,9 +44,9 @@ extern "C" void *GetBackgroundMapAddress(unsigned target) {
     if ((target & GRAPHICS_KIND_MASK) == GRAPHICS_BG) {
       switch (target & GRAPHICS_BG_MASK) {
       case 0:
-        return GetSubBg0ScreenBase();
+        return G2S_GetBG0ScrPtr();
       case 1:
-        return GetSubBg1ScreenBase();
+        return G2S_GetBG1ScrPtr();
       case 2:
         return G2S_GetBG2ScrPtr();
       case 3:

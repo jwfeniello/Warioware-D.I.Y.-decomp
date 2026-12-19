@@ -37,6 +37,10 @@ int NextMicrogameRandomValue(int *);
 int RandomRangeInclusive_01ff80b4(int *, int, int);
 }
 
+/* Sets up the canvas clear in which the picture is scattered: a copy of the
+ * picture, an empty image and, for a quarter of the canvas, a random distance
+ * for each pixel. `mode` is the blank
+ * colour (CanvasBitmap.fillColor). */
 extern "C" void InitCanvasDisplacementField(Effect *s,
                                                               int mode) {
   if (s->imageA) {

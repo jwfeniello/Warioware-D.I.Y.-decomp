@@ -1,5 +1,17 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define qr2_parse_queryA main_020722ec_usa_Function
+#define str_02x target_020c69d4
+#define qr_add_packet_header target_020716c4
+#define qr2_process_ip_verify target_020720d4
+#define qr2_check_ip_verify target_02072248
+#define qr_process_query target_02071db4
+#define STD_TSScanf target_020a67b8
+#define handle_public_address target_02071794
+#define compute_challenge_response target_020716f4
 #define MemCopyBytes target_020a8c44
+#define qr_got_recent_message target_02072070
+#define qr_process_client_message target_02071f48
+#define nonport_sendto target_02050140
 /* NAMES END */
 typedef unsigned char u8;
 typedef signed char s8;
@@ -17,22 +29,22 @@ typedef void (*RawCb)(s8 *, int, int);
 typedef void (*KeyCb)(int, s8 *, int);
 
 extern "C" u8 *target_020c5bac;
-extern "C" char target_020c69d4[];
-extern "C" void target_020716c4(Packet *, int, s8 *);
-extern "C" int target_020720d4(u8 *, Packet *, int);
-extern "C" int target_02072248(u8 *, int, u32);
-extern "C" void target_02071db4(u8 *, Packet *, s8 *, int, int);
-extern "C" void target_020a67b8(s8 *, char *, int *);
-extern "C" void target_02071794(u8 *, s8 *);
-extern "C" void target_020716f4(u8 *, Packet *, s8 *, int);
+extern "C" char str_02x[];
+extern "C" void qr_add_packet_header(Packet *, int, s8 *);
+extern "C" int qr2_process_ip_verify(u8 *, Packet *, int);
+extern "C" int qr2_check_ip_verify(u8 *, int, u32);
+extern "C" void qr_process_query(u8 *, Packet *, s8 *, int, int);
+extern "C" void STD_TSScanf(s8 *, char *, int *);
+extern "C" void handle_public_address(u8 *, s8 *);
+extern "C" void compute_challenge_response(u8 *, Packet *, s8 *, int);
 extern "C" void MemCopyBytes(void *, const void *, int);
-extern "C" int target_02072070(u8 *, u32);
-extern "C" void target_02071f48(u8 *, s8 *, int);
-extern "C" void target_02050140(int, u8 *, int, int, int, int);
+extern "C" int qr_got_recent_message(u8 *, u32);
+extern "C" void qr_process_client_message(u8 *, s8 *, int);
+extern "C" void nonport_sendto(int, u8 *, int, int, int, int);
 
 #define CHECK_KEY() for (int i = 0; i < 4; i++) { if (key[i] != (s8)obj[0x84 + i]) return; }
 
-extern "C" void main_020722ec_usa_Function(u8 *obj, s8 *buf, int len, int arg) {
+extern "C" void qr2_parse_queryA(u8 *obj, s8 *buf, int len, int arg) {
   Packet pkt;
   pkt.len = 0;
   if (obj == 0)
@@ -54,10 +66,10 @@ extern "C" void main_020722ec_usa_Function(u8 *obj, s8 *buf, int len, int arg) {
   s8 *key = buf + 3;
   s8 *data = buf + 7;
   len -= 7;
-  target_020716c4(&pkt, type, key);
+  qr_add_packet_header(&pkt, type, key);
   switch (type) {
   case 9:
-    if (target_020720d4(obj, &pkt, arg) == 0)
+    if (qr2_process_ip_verify(obj, &pkt, arg) == 0)
       return;
     break;
   case 0:
@@ -69,10 +81,10 @@ extern "C" void main_020722ec_usa_Function(u8 *obj, s8 *buf, int len, int arg) {
       v = ((v >> 24) & 0xff) | ((v >> 8) & 0xff00) | ((v << 8) & 0xff0000) |
           ((v << 24) & 0xff000000);
       len -= 4;
-      if (target_02072248(obj, arg, v) == 0)
+      if (qr2_check_ip_verify(obj, arg, v) == 0)
         return;
     }
-    target_02071db4(obj, &pkt, data, len, arg);
+    qr_process_query(obj, &pkt, data, len, arg);
     return;
   case 1: {
     CHECK_KEY();
@@ -80,12 +92,12 @@ extern "C" void main_020722ec_usa_Function(u8 *obj, s8 *buf, int len, int arg) {
     if (len >= 15) {
       s8 *end = data + len;
       int tmp;
-      target_020a67b8(end - 15, target_020c69d4, &tmp);
+      STD_TSScanf(end - 15, str_02x, &tmp);
       obj[0x110] = tmp;
       if (I32(obj, 0xa8) != 0)
-        target_02071794(obj, end - 13);
+        handle_public_address(obj, end - 13);
     }
-    target_020716f4(obj, &pkt, data, len);
+    compute_challenge_response(obj, &pkt, data, len);
     break;
   }
   case 2:
@@ -125,12 +137,12 @@ extern "C" void main_020722ec_usa_Function(u8 *obj, s8 *buf, int len, int arg) {
     t.b[1] = data[1];
     t.b[2] = data[2];
     t.b[3] = data[3];
-    if (target_02072070(obj, t.w) == 0)
-      target_02071f48(obj, data + 4, len - 4);
+    if (qr_got_recent_message(obj, t.w) == 0)
+      qr_process_client_message(obj, data + 4, len - 4);
     break;
   }
   default:
     return;
   }
-  target_02050140(I32(obj, 0), pkt.buf, pkt.len, 0, arg, 8);
+  nonport_sendto(I32(obj, 0), pkt.buf, pkt.len, 0, arg, 8);
 }

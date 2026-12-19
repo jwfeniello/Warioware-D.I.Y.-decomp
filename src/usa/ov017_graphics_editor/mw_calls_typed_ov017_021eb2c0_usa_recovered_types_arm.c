@@ -2,7 +2,7 @@
 #define ToggleBackgroundLayerButton ov017_021eb2c0_usa_recovered_types
 #define DrawSelectionFrame target_021f2d0c
 #define ShowButtonStateAndPlaySound target_02037bd4
-#define AnimatePromptTextFromTable target_02037cf8
+#define ShowTimedButtonHint target_02037cf8
 #define ToggleFrameOverlayButton target_021eb38c
 #define ClampCanvasScrollAndUpdateArrows target_021f180c
 #define CopyBackgroundUnderObject target_021f2b74
@@ -15,7 +15,7 @@ typedef unsigned char u8;
 
 void DrawSelectionFrame(GraphicsEditor *);
 void ShowButtonStateAndPlaySound(GraphicsEditor *, GraphicsWidget *, s32, s32, s32);
-void AnimatePromptTextFromTable(GraphicsEditor *, GraphicsWidget *, s32, s32);
+void ShowTimedButtonHint(GraphicsEditor *, GraphicsWidget *, s32, s32);
 void ToggleFrameOverlayButton(GraphicsEditor *, GraphicsWidget *);
 void ClampCanvasScrollAndUpdateArrows(GraphicsEditor *);
 void CopyBackgroundUnderObject(GraphicsEditor *);
@@ -49,7 +49,7 @@ void ToggleBackgroundLayerButton(GraphicsEditor *editor, GraphicsWidget *button)
         off = 0;
     }
     ShowButtonStateAndPlaySound(editor, button, off, 1, 0);
-    AnimatePromptTextFromTable(editor, button, (s32) editor->backgroundShown, 0);
+    ShowTimedButtonHint(editor, button, (s32) editor->backgroundShown, 0);
     ClampCanvasScrollAndUpdateArrows(editor);
     DrawSelectionFrame(editor);
     target_021f311c(editor);

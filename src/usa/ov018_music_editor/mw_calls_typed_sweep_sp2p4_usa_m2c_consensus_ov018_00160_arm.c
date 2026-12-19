@@ -5,13 +5,16 @@
 #define DestroyArray target_020b6020
 #define DestructDisplayContainer target_02012908
 #define DestructTilemap target_02008c44
-#define DestroySoundHandle target_02005b70
+#define DestructSoundPlayer target_02005b70
 #define DestructMask target_02045da8
 #define DestructEventProc target_02046c20
-#define DestroyMemberAt20 target_0200cd04
+#define vtable_CRTEditor_0220aa30 target_0220aa30
+#define vtable_CRTEditor target_0220aa90
+#define vtable_CRTEditor_0220ab00 target_0220ab00
+#define DestructMotion target_0200cd04
 #define DestructImageBuffer target_01ff81fc
 #define DestructSceneBase target_0203553c
-#define DestructInstrumentPickerPanel target_021e0a34
+#define DestructInstrumentPicker target_021e0a34
 #define ReleaseSongArrangementResources target_021eeb3c
 #define OperatorDelete_02002878 target_02002878
 /* NAMES END */
@@ -24,16 +27,16 @@ void ** DestructDisplayContainer(void *);
 void ** DestructMask(void *);
 void ** DestructEventProc(void *);
 extern u8 target_0220a600[];
-extern u8 target_0220aa30[];
-extern u8 target_0220aa90[];
-extern u8 target_0220ab00[];
-s32 DestroySoundHandle(void *);
-s32 DestroyMemberAt20(void *);
+extern u8 vtable_CRTEditor_0220aa30[];
+extern u8 vtable_CRTEditor[];
+extern u8 vtable_CRTEditor_0220ab00[];
+s32 DestructSoundPlayer(void *);
+s32 DestructMotion(void *);
 s32 DestructSprite(void *);
 void * DestructImageBuffer(void *);
 void * DestructTilemap(void *);
 void * DestructSceneBase(void *, void *);
-void * DestructInstrumentPickerPanel(void *);
+void * DestructInstrumentPicker(void *);
 void OperatorDelete_02002878(void *);
 void DestroyArray(void *, s32, s32, void *);
 void ReleaseSongArrangementResources(void *);
@@ -42,15 +45,15 @@ void ReleaseSongArrangementResources(void *);
  * releases the scene's resources and destroys every member in reverse
  * order of construction (the source of the ArrangementScene layout). */
 ArrangementScene *DestructSongArrangementScene(ArrangementScene *scene) {
-    scene->vtable = target_0220aa30;
-    scene->vtable2245C = target_0220ab00;
-    scene->vtable38 = target_0220aa90;
+    scene->vtable = vtable_CRTEditor_0220aa30;
+    scene->vtable2245C = vtable_CRTEditor_0220ab00;
+    scene->vtable38 = vtable_CRTEditor;
     ReleaseSongArrangementResources(scene);
     DestructEventProc(scene->textPanel);
     DestructMask(scene->sceneObject);
     DestructSprite(&scene->widget1BD60);
-    DestroySoundHandle(&scene->sound1BD44);
-    DestroyMemberAt20(scene->listControl + 0x24);
+    DestructSoundPlayer(&scene->sound1BD44);
+    DestructMotion(scene->listControl + 0x24);
     DestroyArray(scene->panPicker, 8, 0x170, DestructSprite);
     DestructDisplayContainer(&scene->panPickerList);
     DestroyArray(scene->volumePicker, 8, 0x170, DestructSprite);
@@ -79,10 +82,10 @@ ArrangementScene *DestructSongArrangementScene(ArrangementScene *scene) {
     DestructDisplayContainer(&scene->songSettingsList);
     DestroyArray(scene->widgetsA90C, 4, 0x170, DestructSprite);
     DestructDisplayContainer(&scene->listA834);
-    DestructInstrumentPickerPanel(&scene->picker);
-    DestroySoundHandle(&scene->soundEffects);
-    DestroySoundHandle(&scene->trackSounds[MUSIC_RHYTHM_TRACK]);
-    DestroyArray(scene->trackSounds, MUSIC_MELODIC_TRACKS, 8, DestroySoundHandle);
+    DestructInstrumentPicker(&scene->picker);
+    DestructSoundPlayer(&scene->soundEffects);
+    DestructSoundPlayer(&scene->trackSounds[MUSIC_RHYTHM_TRACK]);
+    DestroyArray(scene->trackSounds, MUSIC_MELODIC_TRACKS, 8, DestructSoundPlayer);
     DestructTilemap(&scene->images[5]);
     DestructTilemap(&scene->images[4]);
     DestructTilemap(&scene->images[3]);
@@ -96,15 +99,15 @@ ArrangementScene *DestructSongArrangementScene(ArrangementScene *scene) {
 
 /* The same, followed by OperatorDelete: the deleting destructor. */
 ArrangementScene *DeleteSongArrangementScene(ArrangementScene *scene) {
-    scene->vtable = target_0220aa30;
-    scene->vtable2245C = target_0220ab00;
-    scene->vtable38 = target_0220aa90;
+    scene->vtable = vtable_CRTEditor_0220aa30;
+    scene->vtable2245C = vtable_CRTEditor_0220ab00;
+    scene->vtable38 = vtable_CRTEditor;
     ReleaseSongArrangementResources(scene);
     DestructEventProc(scene->textPanel);
     DestructMask(scene->sceneObject);
     DestructSprite(&scene->widget1BD60);
-    DestroySoundHandle(&scene->sound1BD44);
-    DestroyMemberAt20(scene->listControl + 0x24);
+    DestructSoundPlayer(&scene->sound1BD44);
+    DestructMotion(scene->listControl + 0x24);
     DestroyArray(scene->panPicker, 8, 0x170, DestructSprite);
     DestructDisplayContainer(&scene->panPickerList);
     DestroyArray(scene->volumePicker, 8, 0x170, DestructSprite);
@@ -133,10 +136,10 @@ ArrangementScene *DeleteSongArrangementScene(ArrangementScene *scene) {
     DestructDisplayContainer(&scene->songSettingsList);
     DestroyArray(scene->widgetsA90C, 4, 0x170, DestructSprite);
     DestructDisplayContainer(&scene->listA834);
-    DestructInstrumentPickerPanel(&scene->picker);
-    DestroySoundHandle(&scene->soundEffects);
-    DestroySoundHandle(&scene->trackSounds[MUSIC_RHYTHM_TRACK]);
-    DestroyArray(scene->trackSounds, MUSIC_MELODIC_TRACKS, 8, DestroySoundHandle);
+    DestructInstrumentPicker(&scene->picker);
+    DestructSoundPlayer(&scene->soundEffects);
+    DestructSoundPlayer(&scene->trackSounds[MUSIC_RHYTHM_TRACK]);
+    DestroyArray(scene->trackSounds, MUSIC_MELODIC_TRACKS, 8, DestructSoundPlayer);
     DestructTilemap(&scene->images[5]);
     DestructTilemap(&scene->images[4]);
     DestructTilemap(&scene->images[3]);

@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GetKeyframeVectorCapacity main_0200db7c_usa_GetKeyframeVectorCapacity
+#define str_vector_length_error_020c04f0 target_020c04f0
 #define Printf target_020aaedc
 #define AbortProgram target_020a78d0
 /* NAMES END */
@@ -12,7 +13,7 @@ struct Vector {
 };
 extern "C" {
 /* The message printed when the vector would grow too large. */
-extern char target_020c04f0[];
+extern char str_vector_length_error_020c04f0[];
 void Printf(const char *), AbortProgram();
 }
 
@@ -23,7 +24,7 @@ void Printf(const char *), AbortProgram();
 extern "C" int GetKeyframeVectorCapacity(Vector *v, unsigned extra) {
   unsigned capacity = v->capacity;
   if (extra > MOTION_MAX_KEYFRAMES - capacity) {
-    Printf(target_020c04f0);
+    Printf(str_vector_length_error_020c04f0);
     AbortProgram();
   }
   if (capacity < MOTION_MAX_KEYFRAMES / 3) {

@@ -6,11 +6,11 @@
 #define gSound target_020ca010
 #define GetFreeObjectTileCount target_0203135c
 #define PlaySoundEffect target_02005ba4
-#define ShowSelectionPromptMessage target_02038ab8
+#define SetLargePromptLayoutMessage target_02038ab8
 #define ShowPromptSingleA target_02038514
 #define ShowButtonStateAndPlaySound target_02037bd4
 #define StartDisplayFade target_02012198
-#define ResetMenuSoundState target_02005f8c
+#define StopMusic target_02005f8c
 /* NAMES END */
 #include "generated/member_callback.h"
 typedef unsigned char u8;
@@ -22,10 +22,10 @@ extern u8 gSaveManagerHigh[], gSound[], gMakerImporting;
 extern MemberCallbackRecord gMakerCallbacks[];
 unsigned GetFreeObjectTileCount(int);
 
-void PlaySoundEffect(u8 *, int), ShowSelectionPromptMessage(u8 *, int, u8 *, int),
+void PlaySoundEffect(u8 *, int), SetLargePromptLayoutMessage(u8 *, int, u8 *, int),
     ShowPromptSingleA(u8 *, MemberCallbackRecord, MemberCallbackRecord),
     ShowButtonStateAndPlaySound(u8 *, u8 *, int, int, int),
-    StartDisplayFade(u8 *, int, int, int, int), ResetMenuSoundState(u8 *, int),
+    StartDisplayFade(u8 *, int, int, int, int), StopMusic(u8 *, int),
     PlayMotionWithCallback(u8 *, int, MemberCallbackRecord);
 }
 /* Callback table entries: run when the error prompt closes, and when the
@@ -46,7 +46,7 @@ extern "C" void PressMakerImportButton(MicrogameMaker *scene,
   if (scene->tabGroup.selected == MAKER_TAB_ART && gMakerArtItem &&
       !GetFreeObjectTileCount(*(int *)(gSaveManagerHigh + MAKER_GAME_OFFSET))) {
     PlaySoundEffect(scene->sound, MAKER_SOUND_ERROR);
-    ShowSelectionPromptMessage((u8 *)scene, MAKER_MSG_NO_IMPORT_SPACE, (u8 *)&scene->promptTiles, PROMPT_TEXT_TILE);
+    SetLargePromptLayoutMessage((u8 *)scene, MAKER_MSG_NO_IMPORT_SPACE, (u8 *)&scene->promptTiles, PROMPT_TEXT_TILE);
     MemberCallbackRecord callback = gMakerCallbacks[CALLBACK_NO_SPACE_CLOSED];
     callback.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
     ShowPromptSingleA((u8 *)scene, gNoCallback, callback);
@@ -56,7 +56,7 @@ extern "C" void PressMakerImportButton(MicrogameMaker *scene,
     MemberCallbackRecord callback = gMakerCallbacks[CALLBACK_OPEN_EDITOR];
     callback.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
     *(MemberCallbackRecord *)&scene->fade.done = callback;
-    ResetMenuSoundState(gSound, 16);
+    StopMusic(gSound, 16);
     PlayMotionWithCallback((u8 *)&scene->objectNameList, 0, gNoCallback);
     PlayMotionWithCallback((u8 *)&scene->costList, 0, gNoCallback);
     gMakerImporting = 1;

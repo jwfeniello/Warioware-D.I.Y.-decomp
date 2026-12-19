@@ -5,7 +5,7 @@
 #define SetEntryAnimation target_02011960
 #define IsStageItemRowObtained target_021e9774
 #define GetItemStatus target_0202a48c
-#define SetMenuPanelControlsVisibility target_021e751c
+#define HideShopControls target_021e751c
 #define SetMenuSecondaryActionButtons target_021e9fe4
 #define FinishListAnimations target_021ea6d4
 #define GetShelfSlotEntry target_0202a41c
@@ -27,7 +27,7 @@ typedef int s32;
 #include "wwdiy/save.h"
 
 extern "C" {
-void SetMenuPanelControlsVisibility(ShopScene *);
+void HideShopControls(ShopScene *);
 void SetMenuSecondaryActionButtons(ShopScene *, int, int, MemberCallbackRecord);
 void FinishListAnimations(ShopScene *, SceneList *);
 void SetControlVisibility(void *, int);
@@ -86,7 +86,7 @@ extern "C" void OpenStageMenu(ShopScene *self, int stage)
 
     u8 any;
 
-    SetMenuPanelControlsVisibility(self);
+    HideShopControls(self);
     SetMenuSecondaryActionButtons(self, 1, 7, gNoCallback);
     FinishListAnimations(self, &self->actionList);
     SetControlVisibility(&self->stageList, 1);

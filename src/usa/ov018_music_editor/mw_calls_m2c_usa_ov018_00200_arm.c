@@ -5,7 +5,7 @@
 #define ShowSoundEditorControls ov018_021f02ac_usa_m2c
 #define CallWithFlagTrue_021f32dc ov018_021f32dc_usa_m2c
 #define RefreshSoundPatternPrompt ov018_021f2eb8_usa_m2c
-#define SetPromptTextImmediate target_02039814
+#define ShowBarTextThenDefault target_02039814
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define SetControlVisibility target_0200ea20
@@ -25,7 +25,7 @@ typedef unsigned char u8;
 
  SetControlVisibility();
  SetMotionReverse();
- SetPromptTextImmediate();
+ ShowBarTextThenDefault();
  SlideHelpTextOut();
  RestoreSoundControlGrid();
  RestoreSavedTrackVolumes();
@@ -47,14 +47,14 @@ void CallWithFlagTrue_021f3264(ArrangementScene *scene) {
 void ApplyFirstSoundPatternAndPrompt(ArrangementScene *scene) {
     RestoreSavedTrackVolumes(scene, (u8) scene->pickerTrack);
     RestoreSoundControlGrid(scene);
-    SetPromptTextImmediate(scene, GetMessageString(&gMessageBank, 0x130053));
+    ShowBarTextThenDefault(scene, GetMessageString(&gMessageBank, 0x130053));
 }
 
 /* The same with RestoreSavedTrackPans and message 0x130006. */
 void ApplySecondSoundPatternAndPrompt(ArrangementScene *scene) {
     RestoreSavedTrackPans(scene, (u8) scene->pickerTrack);
     RestoreSoundControlGrid(scene);
-    SetPromptTextImmediate(scene, GetMessageString(&gMessageBank, 0x130006));
+    ShowBarTextThenDefault(scene, GetMessageString(&gMessageBank, 0x130006));
 }
 
 /* Shows the main widget list and the two widgets at 0xC724, turns on the
@@ -87,8 +87,8 @@ void RefreshSoundPatternPrompt(ArrangementScene *scene) {
     RestoreSavedTrackInstruments(scene, (u8) scene->pickerTrack);
     RestoreSoundControlGrid(scene);
     if (scene->pickerTrack == MUSIC_RHYTHM_TRACK) {
-        SetPromptTextImmediate(scene, GetMessageString(&gMessageBank, 0x130041));
+        ShowBarTextThenDefault(scene, GetMessageString(&gMessageBank, 0x130041));
         return;
     }
-    SetPromptTextImmediate(scene, GetMessageString(&gMessageBank, 0x130040));
+    ShowBarTextThenDefault(scene, GetMessageString(&gMessageBank, 0x130040));
 }

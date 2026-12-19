@@ -4,13 +4,14 @@
 #define WM_Init main_0209dde0_usa_typed_bounded
 #define TryAcquireBusyFlag main_0209b568_usa_typed_bounded
 #define PMi_SetAmp target_0209bc38
+#define Ov105_WmInitCore target_0209de0c
 /* NAMES END */
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern int PMi_SetAmp();
-extern int target_0209de0c();
+extern int Ov105_WmInitCore();
 extern u8 target_021d66ac[];
 extern u8 target_021d66cc[];
 extern u8 target_021d7040[];
@@ -31,7 +32,7 @@ int  WM_Init(int a1, unsigned char a2)
 {
   int result; 
 
-  result = target_0209de0c(a1, a2, 3840);
+  result = Ov105_WmInitCore(a1, a2, 3840);
   if ( result == 0 )
     *(u16 *)((*(u32 *)(target_021d7040 + 0x4)) + 22) = 0;
   return result;

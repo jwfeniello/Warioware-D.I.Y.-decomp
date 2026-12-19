@@ -1,98 +1,103 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestructTutorialBalloon main_02043f0c_usa_typed
-#define CopyRecordPreviewTiles main_02042790_usa_typed
-#define UpdateMessageScrollPosition main_02044bfc_usa_typed
+#define ShowCasePreview main_02042790_usa_typed
+#define ResetBalloonText main_02044bfc_usa_typed
 #define DestructSprite target_02012898
 #define DestructDisplayContainer target_02012908
 #define DestructImageBuffer target_01ff81fc
 #define DestroyArray target_020b6020
+#define gTutorialBalloonVtable target_020c2164
 #define DestructDisplayContainerBase target_02011b80
+#define FreeTextStringBuffer target_0200c05c
+#define ReleaseTutorialBalloon target_02044530
 #define IsCreationHeaderValid target_0202da58
 #define GetGamePreview target_0203152c
-#define IsBalloonMoving target_02044aac
-#define GetBalloonLeft target_02045cd4
-#define FreeTextStringBuffer target_0200c05c
-#define CenterSingleBalloonLine target_02045c94
 #define CopyClampedBufferRange target_01ff8488
 #define QueueCanvasToVram target_01ff87cc
-#define ReleaseTutorialBalloon target_02044530
+#define IsBalloonMoving target_02044aac
+#define GetBalloonLeft target_02045cd4
 #define ResetBalloonPen target_02045c58
+#define CenterSingleBalloonLine target_02045c94
 /* NAMES END */
-typedef unsigned int u32;
-typedef unsigned char u8;
+#include "wwdiy/menu_ui.h"
 
-extern int ** DestructDisplayContainerBase();
-extern int ** DestructDisplayContainer();
-extern int DestructSprite();
-extern int IsCreationHeaderValid();
-extern int GetGamePreview();
-extern int IsBalloonMoving();
-extern int GetBalloonLeft();
-extern void * DestructImageBuffer();
-extern void * FreeTextStringBuffer();
-extern void * CenterSingleBalloonLine();
-extern void CopyClampedBufferRange();
-extern void QueueCanvasToVram();
-extern void ReleaseTutorialBalloon();
-extern void ResetBalloonPen();
-extern void DestroyArray();
+extern unsigned char gTutorialBalloonVtable[];
 
-int ** DestructTutorialBalloon(int **a1)
-{
-  *a1 = (int *)0x20c2164u;
-  ReleaseTutorialBalloon(a1);
-  FreeTextStringBuffer(a1 + 1252);
-  DestroyArray((int)(a1 + 966), 3, 368, 0x02012898u);
-  DestructDisplayContainer(a1 + 912);
-  DestroyArray((int)(a1 + 728), 2, 368, 0x02012898u);
-  DestructDisplayContainer(a1 + 674);
-  DestructSprite((int)(a1 + 582));
-  DestructSprite((int)(a1 + 490));
-  DestructSprite((int)(a1 + 398));
-  DestructDisplayContainer(a1 + 344);
-  DestructSprite((int)(a1 + 252));
-  DestructSprite((int)(a1 + 160));
-  DestructDisplayContainer(a1 + 106);
-  DestructImageBuffer(a1 + 84);
-  DestructImageBuffer(a1 + 74);
-  DestructImageBuffer(a1 + 64);
-  DestructImageBuffer(a1 + 54);
-  DestructDisplayContainerBase(a1);
-  return a1;
+void DestructDisplayContainerBase(MenuList *list);
+void DestructDisplayContainer(MenuList *list);
+void DestructSprite(MenuSprite *sprite);
+void DestructImageBuffer(CanvasSurface *surface);
+void FreeTextStringBuffer(MenuTextBuffer *text);
+void ReleaseTutorialBalloon(TutorialBalloon *balloon);
+void DestroyArray(void *array, int count, int size, void (*destruct)());
+int IsCreationHeaderValid(const void *header);
+int GetGamePreview(const void *game);
+void CopyClampedBufferRange(CanvasSurface *surface, int offset, int source, int sourceOffset, int size);
+void QueueCanvasToVram(CanvasSurface *surface, int target, int offset);
+int IsBalloonMoving(TutorialBalloon *balloon);
+int GetBalloonLeft(TutorialBalloon *balloon);
+void ResetBalloonPen(TutorialBalloon *balloon);
+void CenterSingleBalloonLine(TutorialBalloon *balloon);
+
+/* CTutorialBalloon's destructor: frees what the balloon loaded, then
+ * destroys the members, last to first. */
+TutorialBalloon *DestructTutorialBalloon(TutorialBalloon *balloon) {
+    balloon->list.vtable = gTutorialBalloonVtable;
+    ReleaseTutorialBalloon(balloon);
+    FreeTextStringBuffer(&balloon->text);
+    DestroyArray(balloon->spritesF18, 3, sizeof(MenuSprite), DestructSprite);
+    DestructDisplayContainer(&balloon->groupE40);
+    DestroyArray(balloon->pointerSprites, 2, sizeof(MenuSprite), DestructSprite);
+    DestructDisplayContainer(&balloon->pointer);
+    DestructSprite(&balloon->sprite918);
+    DestructSprite(&balloon->nextIcon);
+    DestructSprite(&balloon->body);
+    DestructDisplayContainer(&balloon->balloon);
+    DestructSprite(&balloon->rightSpeaker);
+    DestructSprite(&balloon->leftSpeaker);
+    DestructDisplayContainer(&balloon->panel);
+    DestructImageBuffer(&balloon->image150);
+    DestructImageBuffer(&balloon->image128);
+    DestructImageBuffer(&balloon->image);
+    DestructImageBuffer(&balloon->blankImage);
+    DestructDisplayContainerBase(&balloon->list);
+    return balloon;
 }
 
-void  CopyRecordPreviewTiles(void *a1, int a2)
-{
-  int v4; 
+#define CASE_PREVIEW_BYTES 0xC00           /* CreationCase.image110, 12 x 8 tiles */
+#define CASE_PREVIEW_VRAM 0x5400
 
-  if ( a2 != 0 && IsCreationHeaderValid((void *)a2) != 0 )
-  {
-    v4 = GetGamePreview(a2);
-    CopyClampedBufferRange((char *)a1 + 272, 0, v4, 0, 3072);
-    QueueCanvasToVram((char *)a1 + 272, *((u32 *)a1 + 54), 21504);
-  }
+/* Shows a game's preview picture on its case: copies it into image110 and
+ * queues that for the case's BG. Nothing for no game or an invalid one. */
+void ShowCasePreview(CreationCase *box, const void *game) {
+    if (game != 0 && IsCreationHeaderValid(game) != 0) {
+        int preview = GetGamePreview(game);
+        CopyClampedBufferRange(&box->image110, 0, preview, 0, CASE_PREVIEW_BYTES);
+        QueueCanvasToVram(&box->image110, box->layer, CASE_PREVIEW_VRAM);
+    }
 }
 
-void  UpdateMessageScrollPosition(void *a1)
-{
-  int v2; 
-  int v3; 
+/* NitroSystem's character canvas methods, as MenuCharCanvasMethods, with the
+ * arguments of clearArea. */
+typedef struct BalloonCanvasMethods {
+    void (*drawGlyph)(void);
+    void (*clear)(SceneCharCanvas *canvas, int color);
+    void (*clearArea)(SceneCharCanvas *canvas, int color, int x, int y, int width, int height);
+} BalloonCanvasMethods;
+#define BALLOON_BACKGROUND 14              /* canvas colour */
 
-  *((u8 *)a1 + 5120) &= ~8u;
-  *((u8 *)a1 + 5107) = 0;
-  if ( IsBalloonMoving(a1) == 0 && *((char *)a1 + 5105) > 0 )
-  {
-    v2 = 8 * *((unsigned char *)a1 + 5106) - 16;
-    v3 = GetBalloonLeft(a1);
-    (*(void ( **)(char *, int, int, int, int, int))(*((u32 *)a1 + 99) + 8))(
-      (char *)a1 + 376,
-      14,
-      v3,
-      4,
-      v2,
-      24);
-  }
-  ResetBalloonPen(a1);
-  CenterSingleBalloonLine(a1);
+/* Starts the balloon's text again (a clear tag, or a new message): stops
+ * the scrolling, clears the text area of the open balloon and puts the pen
+ * at the start. */
+void ResetBalloonText(TutorialBalloon *balloon) {
+    BALLOON_BITS(balloon)->scrolling = 0;
+    balloon->scrollFrames = 0;
+    if (IsBalloonMoving(balloon) == 0 && balloon->width > 0) {
+        int width = 8 * balloon->fullWidth - 16;
+        int left = GetBalloonLeft(balloon);
+        ((const BalloonCanvasMethods *)balloon->charCanvas.methods)
+            ->clearArea(&balloon->charCanvas, BALLOON_BACKGROUND, left, 4, width, 24);
+    }
+    ResetBalloonPen(balloon);
+    CenterSingleBalloonLine(balloon);
 }
-

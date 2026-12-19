@@ -1,287 +1,286 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DoNothing_02034654 main_02034654_usa_call
-#define DoNothing_02034658 main_02034658_usa_call
+#define SetDisplayTempoStub main_02034654_usa_call
+#define DestructDisplayBase main_02034658_usa_call
 #define GetTempoRatioForPitch main_02034698_usa_call
-#define GetTrackPitch main_020346b8_usa
+#define GetTrackPitchForPitch main_020346b8_usa
 #define ConstructTempoTiming main_020346c0_usa_call
 #define InitTempoTiming main_020346e8_usa_body
 #define DestructTutorialScript main_020349dc_usa_call
 #define DeleteTutorialScript main_02034a10_usa_call
-#define LoadScriptMessageBank main_02034acc_usa_call
+#define LoadTutorialMessageBanks main_02034acc_usa_call
 #define SetCanvasClipRect main_02035e20_usa_body
 #define NNS_G2dTextCanvasInit main_0203734c_usa_body
-#define LoadResourceAtOffset main_02037c4c_usa_call
-#define SetWidgetTextFromTable main_02037c78_usa_call
-#define SetPromptTextFromTable main_02037cb4_usa_call
-#define AnimatePromptTextFromTable main_02037cf8_usa_call
-#define ShowPromptTextFromRecord main_02037d3c_usa_call
+#define SetDefaultBarTextFromButton main_02037c4c_usa_call
+#define ShowButtonHint main_02037c78_usa_call
+#define ShowDefaultButtonHint main_02037cb4_usa_call
+#define ShowTimedButtonHint main_02037cf8_usa_call
+#define ShowPassingButtonHint main_02037d3c_usa_call
 #define GetMessageString target_0200c3cc
+#define ShowTimedBarText target_0203956c
+#define gTutorialScriptVtable target_020c1424
 #define FreeHeapLocked target_0200274c
 #define LoadMessageBank target_0200c2e0
-#define ShowMessageBarText target_02039324
-#define ShowTimedBarText target_0203956c
-#define OperatorDelete_02002878 target_02002878
 #define GetTempoForPitch target_0203465c
+#define ShowMessageBarText target_02039324
+#define OperatorDelete_02002878 target_02002878
 #define _s32_div_f target_020b3f68
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/microgame_engine.h"
+#include "wwdiy/music.h"
+#include "wwdiy/widget.h"
 
-extern int FreeHeapLocked();
-extern int OperatorDelete_02002878();
-extern int LoadMessageBank();
-extern int GetMessageString();
-extern int GetTempoForPitch();
-extern int target_020346e8();
-extern int ShowMessageBarText();
-extern int ShowTimedBarText();
-extern int _s32_div_f();
+#define gMessageBank target_021a2760
+extern MessageBank gMessageBank;
+extern void *const gTutorialScriptVtable[];      /* CEventManager's vtable (RTTI name) */
 
-void DoNothing_02034654(void)
+void FreeHeapLocked(void *block);
+void OperatorDelete_02002878(void *object);
+void LoadMessageBank(MessageBank *messages, unsigned int bank);
+const char *GetMessageString(MessageBank *messages, int message);
+int GetTempoForPitch(int bpm, int pitch);
+void target_020346e8(MicrogameTiming *timing, int step);   /* InitTempoTiming, below */
+void ShowMessageBarText(SceneBase *scene, const char *text);
+void ShowTimedBarText(SceneBase *scene, const char *text, int hold);
+int _s32_div_f(int numerator, int denominator);
+
+/* IPetitImp's vtable slots 7 (the tempo) and 0 (the destructor), gDisplayInterfaceVtable:
+ * nothing to do for a display that does not override them. */
+void SetDisplayTempoStub(void)
 {
 }
 
-void DoNothing_02034658(void)
+void DestructDisplayBase(void)
 {
 }
 
-int  GetTempoRatioForPitch(int a1, int a2)
+/* The tempo ratio a sequence is played at, 256 for 120 beats a minute: `bpm`
+ * as GetTempoForPitch changes it for a song raised or lowered by `pitch`
+ * semitones. */
+int GetTempoRatioForPitch(int bpm, int pitch)
 {
-  int v2;
-
-  v2 = GetTempoForPitch(a1, a2);
-  return (unsigned short)_s32_div_f(v2 << 8, 120);
+    return (u16)_s32_div_f(GetTempoForPitch(bpm, pitch) * DISPLAY_TEMPO_RATIO_ONE, MICROGAME_TEMPO_BASE);
 }
 
-u32 GetTrackPitch(u32 arg0, u32 arg1)
+/* The track pitch of `pitch` semitones, in the sound library's 64ths of a
+ * semitone. The tempo does not count. */
+int GetTrackPitchForPitch(int bpm, int pitch)
 {
-    return (arg1 << 6);
+    return pitch * DISPLAY_SEMITONE;
 }
 
-u32 * ConstructTempoTiming(u32 *a1)
+/* The constructor of a song clock: no swing, 120 beats a minute, at the
+ * start. */
+MicrogameTiming *ConstructTempoTiming(MicrogameTiming *timing)
 {
-  *a1 = 0;
-  a1[1] = 0;
-  a1[2] = 120;
-  target_020346e8(a1, 0);
-  return a1;
+    timing->swingActive = 0;
+    timing->swing = 0;
+    timing->bpm = MICROGAME_DEFAULT_TEMPO;
+    target_020346e8(timing, 0);
+    return timing;
 }
 
-int  InitTempoTiming(int result, int a2)
+/* Puts the clock just before step `step`: at the end of the step before it, so
+ * that the next SeekTempoTiming starts `step`. With swing the even steps are
+ * long and the odd ones short. */
+void InitTempoTiming(MicrogameTiming *timing, int step)
 {
-  int v2;
+    int stepTime = MICROGAME_STEP_TIME;
 
-  v2 = 30720;
-  *(u32 *)(result + 20) = 30720 * a2;
-  *(u32 *)(result + 12) = a2 - 1;
-  if ( *(u32 *)result != 0 )
-  {
-    if ( (*(u32 *)(result + 12) & 1) != 0 )
-      v2 = 20480;
-    else
-      v2 = 40960;
-  }
-  *(u32 *)(result + 16) = v2;
-  *(u8 *)(result + 24) = 0;
-  return result;
+    timing->position = step * MICROGAME_STEP_TIME;
+    timing->step = step - 1;
+    if (timing->swingActive != 0) {
+        if ((timing->step & 1) != 0) {
+            stepTime = TIMING_SWING_SHORT_STEP;
+        } else {
+            stepTime = TIMING_SWING_LONG_STEP;
+        }
+    }
+    timing->stepTime = stepTime;
+    timing->stepReached = 0;
 }
 
-u32 * DestructTutorialScript(u32 *a1)
-{
-  int v2;
+/* The tutorial script as a C++ object: its first word is the vtable. */
+#define SCRIPT_VTABLE(script) (*(void *const **)(script))
 
-  *a1 = 0x20c1424u;
-  v2 = a1[1];
-  if ( v2 != 0 )
-  {
-    FreeHeapLocked(v2);
-    a1[1] = 0;
-  }
-  return a1;
+/* CEventManager's destructor and deleting destructor: they free the tutorial
+ * file. */
+TutorialScript *DestructTutorialScript(TutorialScript *script)
+{
+    SCRIPT_VTABLE(script) = gTutorialScriptVtable;
+    if (script->commands != 0) {
+        FreeHeapLocked(script->commands);
+        script->commands = 0;
+    }
+    return script;
 }
 
-u32 * DeleteTutorialScript(u32 *a1)
+TutorialScript *DeleteTutorialScript(TutorialScript *script)
 {
-  int v2;
-
-  *a1 = 0x20c1424u;
-  v2 = a1[1];
-  if ( v2 != 0 )
-  {
-    FreeHeapLocked(v2);
-    a1[1] = 0;
-  }
-  OperatorDelete_02002878((int)a1);
-  return a1;
+    SCRIPT_VTABLE(script) = gTutorialScriptVtable;
+    if (script->commands != 0) {
+        FreeHeapLocked(script->commands);
+        script->commands = 0;
+    }
+    OperatorDelete_02002878(script);
+    return script;
 }
 
-int  LoadScriptMessageBank(int a1)
+#define TUTORIAL_COMMON_BANK 0x19          /* the message bank every tutorial uses */
+
+/* Loads what is said in the tutorial file that starts: the bank all tutorials
+ * use, and the one of its lesson (MesgEvent*.bmg). */
+void LoadTutorialMessageBanks(TutorialScript *script)
 {
-  *(u32 *)(a1 + 220) = 25;
-  switch ( *(u32 *)(a1 + 208) )
-  {
-    case 0:
-      *(u32 *)(a1 + 220) = 35;
-      break;
+    script->messageBank = TUTORIAL_COMMON_BANK;
+    switch (script->file) {
+    case 0:                                /* TutG1_1.E */
+        script->messageBank = 0x23;
+        break;
     case 1:
-      *(u32 *)(a1 + 220) = 36;
-      break;
+        script->messageBank = 0x24;
+        break;
     case 2:
-      *(u32 *)(a1 + 220) = 37;
-      break;
+        script->messageBank = 0x25;
+        break;
     case 3:
-      *(u32 *)(a1 + 220) = 39;
-      break;
+        script->messageBank = 0x27;
+        break;
     case 4:
     case 5:
-      *(u32 *)(a1 + 220) = 38;
-      break;
-    case 6:
-      *(u32 *)(a1 + 220) = 40;
-      break;
-    case 7:
-    case 8:
-      *(u32 *)(a1 + 220) = 42;
-      break;
-    case 9:
-      *(u32 *)(a1 + 220) = 44;
-      break;
-    case 0xA:
-    case 0xB:
-    case 0xC:
-    case 0xD:
-      *(u32 *)(a1 + 220) = 43;
-      break;
-    case 0xE:
-      *(u32 *)(a1 + 220) = 45;
-      break;
-    case 0xF:
-      *(u32 *)(a1 + 220) = 46;
-      break;
-    case 0x10:
-      *(u32 *)(a1 + 220) = 47;
-      break;
-    case 0x11:
-      *(u32 *)(a1 + 220) = 49;
-      break;
-    case 0x12:
-    case 0x13:
-    case 0x14:
-    case 0x15:
-      *(u32 *)(a1 + 220) = 48;
-      break;
-    case 0x16:
-      *(u32 *)(a1 + 220) = 50;
-      break;
-    case 0x17:
-      *(u32 *)(a1 + 220) = 51;
-      break;
-    case 0x18:
-    case 0x19:
-    case 0x1A:
-      *(u32 *)(a1 + 220) = 59;
-      break;
+        script->messageBank = 0x26;
+        break;
+    case TUTORIAL_FILE_SERIES_2 + 0:       /* TutG2_1.E */
+        script->messageBank = 0x28;
+        break;
+    case TUTORIAL_FILE_SERIES_2 + 1:
+    case TUTORIAL_FILE_SERIES_2 + 2:
+        script->messageBank = 0x2A;
+        break;
+    case TUTORIAL_FILE_SERIES_2 + 3:
+        script->messageBank = 0x2C;
+        break;
+    case TUTORIAL_FILE_SERIES_2 + 4:
+    case TUTORIAL_FILE_SERIES_2 + 5:
+    case TUTORIAL_FILE_SERIES_2 + 6:
+    case TUTORIAL_FILE_SERIES_2 + 7:
+        script->messageBank = 0x2B;
+        break;
+    case 14:                               /* TutG3_1.E */
+        script->messageBank = 0x2D;
+        break;
+    case 15:
+        script->messageBank = 0x2E;
+        break;
+    case 16:
+        script->messageBank = 0x2F;
+        break;
+    case 17:
+        script->messageBank = 0x31;
+        break;
+    case 18:
+    case 19:
+    case 20:
+    case 21:
+        script->messageBank = 0x30;
+        break;
+    case TUTORIAL_FILE_RECORD:
+        script->messageBank = 0x32;
+        break;
+    case TUTORIAL_FILE_COMIC:
+        script->messageBank = 0x33;
+        break;
+    case 24:                               /* TutSDemo1.E to 3: the shop's demos */
+    case 25:
+    case 26:
+        script->messageBank = 0x3B;
+        break;
     default:
-      break;
-  }
-  LoadMessageBank((int)0x21a2760u, 0x19u);
-  return LoadMessageBank((int)0x21a2760u, *(u32 *)(a1 + 220));
+        break;
+    }
+    LoadMessageBank(&gMessageBank, TUTORIAL_COMMON_BANK);
+    LoadMessageBank(&gMessageBank, script->messageBank);
 }
 
-u32 * SetCanvasClipRect(u32 *result, int a2, int a3, int a4, int a5)
+/* Limits drawing on a canvas to a rectangle, right and bottom exclusive. */
+void SetCanvasClipRect(CanvasSurface *canvas, int left, int right, int top, int bottom)
 {
-  result[6] = a2;
-  result[7] = a3;
-  result[8] = a4;
-  result[9] = a5;
-  return result;
+    canvas->clipLeft = left;
+    canvas->clipRight = right;
+    canvas->clipTop = top;
+    canvas->clipBottom = bottom;
 }
 
-u32 * NNS_G2dTextCanvasInit(u32 *result, int a2, int a3, int a4, int a5)
+/* NitroSystem: sets up a text canvas, a font on a character canvas. */
+void NNS_G2dTextCanvasInit(SceneTextCanvas *text, SceneCharCanvas *canvas, const void *font,
+                           int horizontalSpacing, int verticalSpacing)
 {
-  *result = a2;
-  result[1] = a3;
-  result[2] = a4;
-  result[3] = a5;
-  return result;
+    text->canvas = canvas;
+    text->font = font;
+    text->horizontalSpacing = horizontalSpacing;
+    text->verticalSpacing = verticalSpacing;
 }
 
-int  LoadResourceAtOffset(int a1, int a2, int a3)
-{
-  int result;
+/* The editors explain their tools and buttons on the message bar. The message
+ * of a button is in its layout record (EditorButtonLayout.hint in
+ * wwdiy/microgame_editor.h); `index` picks one of the messages that follow
+ * it. */
+typedef struct HintLayout {
+    unsigned char pad0[0x10];
+    int hint;                      /* 0x10 message, NO_HINT for none */
+} HintLayout;
+#define NO_HINT (-1)
+#define BUTTON_HINT(button) (((const HintLayout *)(button)->layout)->hint)
 
-  result = GetMessageString((int)0x21a2760u, *(u32 *)(*(u32 *)(a2 + 4) + 16) + a3);
-  *(u32 *)(a1 + 9168) = result;
-  return result;
+/* Makes a button's message the one the bar shows when nothing else does,
+ * without showing it yet. */
+void SetDefaultBarTextFromButton(SceneBase *scene, const MenuSprite *button, int index)
+{
+    scene->barDefaultMessage = GetMessageString(&gMessageBank, BUTTON_HINT(button) + index);
 }
 
-int  SetWidgetTextFromTable(int result, int a2, int a3)
+/* Shows a button's message on the bar. */
+void ShowButtonHint(SceneBase *scene, const MenuSprite *button, int index)
 {
-  int v3;
-  int v4;
-  int v5;
+    int hint = BUTTON_HINT(button);
 
-  v3 = *(u32 *)(*(u32 *)(a2 + 4) + 16);
-  v4 = result;
-  if ( v3 != -1 )
-  {
-    v5 = GetMessageString((int)0x21a2760u, v3 + a3);
-    return ShowMessageBarText(v4, v5);
-  }
-  return result;
+    if (hint != NO_HINT) {
+        ShowMessageBarText(scene, GetMessageString(&gMessageBank, hint + index));
+    }
 }
 
-int  SetPromptTextFromTable(int result, int a2, int a3)
+/* Shows a button's message and makes it the one the bar returns to. */
+void ShowDefaultButtonHint(SceneBase *scene, const MenuSprite *button, int index)
 {
-  int v3;
-  int v4;
-  int v5;
+    int hint = BUTTON_HINT(button);
 
-  v3 = *(u32 *)(*(u32 *)(a2 + 4) + 16);
-  v4 = result;
-  if ( v3 != -1 )
-  {
-    v5 = GetMessageString((int)0x21a2760u, v3 + a3);
-    *(u32 *)(v4 + 9168) = v5;
-    return ShowMessageBarText(v4, v5);
-  }
-  return result;
+    if (hint != NO_HINT) {
+        const char *text = GetMessageString(&gMessageBank, hint + index);
+
+        scene->barDefaultMessage = text;
+        ShowMessageBarText(scene, text);
+    }
 }
 
-int  AnimatePromptTextFromTable(int result, int a2, int a3, int a4)
+/* Shows a button's message for a while, then the usual one again: 6 frames a
+ * character and `hold` more (ShowTimedBarText; a negative `hold` leaves it
+ * up). */
+void ShowTimedButtonHint(SceneBase *scene, const MenuSprite *button, int index, int hold)
 {
-  int v4;
-  int v5;
-  int v7;
+    int hint = BUTTON_HINT(button);
 
-  v4 = *(u32 *)(*(u32 *)(a2 + 4) + 16);
-  v5 = result;
-  if ( v4 != -1 )
-  {
-    v7 = GetMessageString((int)0x21a2760u, v4 + a3);
-    return ShowTimedBarText(v5, v7, a4);
-  }
-  return result;
+    if (hint != NO_HINT) {
+        ShowTimedBarText(scene, GetMessageString(&gMessageBank, hint + index), hold);
+    }
 }
 
-int  ShowPromptTextFromRecord(int result, int a2, int a3)
+/* The same without the extra frames; the bar's usual message is set to follow
+ * it. */
+void ShowPassingButtonHint(SceneBase *scene, const MenuSprite *button, int index)
 {
-  int v3;
-  int v4;
-  int v5;
+    int hint = BUTTON_HINT(button);
 
-  v3 = *(u32 *)(*(u32 *)(a2 + 4) + 16);
-  v4 = result;
-  if ( v3 != -1 )
-  {
-    v5 = GetMessageString((int)0x21a2760u, v3 + a3);
-    ShowTimedBarText(v4, v5, 0);
-    *(u32 *)(v4 + 9172) = *(u32 *)(v4 + 9168);
-    return v4 + 0x2000;
-  }
-  return result;
+    if (hint != NO_HINT) {
+        ShowTimedBarText(scene, GetMessageString(&gMessageBank, hint + index), 0);
+        scene->barPendingMessage = scene->barDefaultMessage;
+    }
 }

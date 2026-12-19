@@ -1,4 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define str_ALLOC_DWCnetcheck target_0224f73c
+#define str_ALLOC_DWChttp target_0224f750
 #define ClearQuad_02093bcc target_02093bcc
 #define MI_CpuFill8 target_0209561c
 /* NAMES END */
@@ -13,8 +15,8 @@ struct Data_ClearQuad_02093bcc_arg0 {
     u32 field_8;
     u32 field_c;
 };
-extern M2C_UNK target_0224f73c;
-extern M2C_UNK target_0224f750;
+extern M2C_UNK str_ALLOC_DWCnetcheck;
+extern M2C_UNK str_ALLOC_DWChttp;
 extern M2C_UNK target_02252768;
 void ClearQuad_02093bcc(struct Data_ClearQuad_02093bcc_arg0 *);
 void MI_CpuFill8(u32, s32, u32);
@@ -37,7 +39,7 @@ s32 ov030_02212560_usa_narrow_args(Trip *arg0) {
     if (G.buf != 0) {
         return 4;
     }
-    p = alloc(&target_0224f73c, 0x11F4);
+    p = alloc(&str_ALLOC_DWCnetcheck, 0x11F4);
     G.buf = (u8 *)p;
     if (p == 0) {
         return 4;
@@ -48,7 +50,7 @@ s32 ov030_02212560_usa_narrow_args(Trip *arg0) {
     if (G.field_14 != 0) {
         return 4;
     }
-    p = alloc(&target_0224f750, 0x1C14);
+    p = alloc(&str_ALLOC_DWChttp, 0x1C14);
     G.field_14 = (s32)p;
     if (p == 0) {
         return 4;

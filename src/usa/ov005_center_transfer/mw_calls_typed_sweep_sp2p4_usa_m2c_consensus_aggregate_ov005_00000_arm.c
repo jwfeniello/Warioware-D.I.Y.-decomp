@@ -4,9 +4,9 @@
 #define DeletingDestructCenterScene ov005_021e026c_usa_m2c_consensus_sweep_sp2p4_this_all
 #define DestructDisplayContainerBase target_02011b80
 #define DestructTilemap target_02008c44
-#define DestroySoundHandle target_02005b70
+#define DestructSoundPlayer target_02005b70
 #define DestructSprite target_02012898
-#define DestroyMemberAt20 target_0200cd04
+#define DestructMotion target_0200cd04
 #define DestructImageBuffer target_01ff81fc
 #define DestroyArray target_020b6020
 #define DestructSavingWindow target_0203a420
@@ -39,8 +39,8 @@ extern int gCenterVtables;
 extern int gCenterVtable;
 extern int gCenterControlVtable;
 extern int gCenterTaskVtable;
-int DestroySoundHandle(void *sound);
-int DestroyMemberAt20(void *motion);
+int DestructSoundPlayer(void *sound);
+int DestructMotion(void *motion);
 int DestructSprite(void *sprite);
 int DestructSavingWindow(void *window);
 int DestructShelfMedia(void *item);
@@ -87,8 +87,8 @@ void *ConstructCenterLink(CenterLink *link) {
     *(int **)&scene->task = &gCenterTaskVtable;                                    \
     *(int **)&scene->base.control.vtable = &gCenterControlVtable;                     \
     ShutDownCenterScene(scene);                                                \
-    DestroySoundHandle(scene->soundB);                                           \
-    DestroySoundHandle(scene->soundA);                                           \
+    DestructSoundPlayer(scene->soundB);                                           \
+    DestructSoundPlayer(scene->soundA);                                           \
     link = scene->link;                                                          \
     if (link != 0) {                                                             \
         DestructCenterLink(link);                                     \
@@ -110,16 +110,16 @@ void *ConstructCenterLink(CenterLink *link) {
     DestructTilemap(&scene->frameMine);                                          \
     DESTROY_TILEMAPS(scene->screens);                                            \
     DESTROY_TILEMAPS(scene->roomScreens);                                        \
-    DestroySoundHandle(scene->fade.sound);                                       \
-    DestroyMemberAt20(scene->fade.motion);                                       \
-    DestroySoundHandle(scene->control286D8.sound);                               \
-    DestroyMemberAt20(scene->control286D8.motion);                               \
-    DestroySoundHandle(scene->control28610.sound);                               \
-    DestroyMemberAt20(scene->control28610.motion);                               \
-    DestroySoundHandle(scene->control28548.sound);                               \
-    DestroyMemberAt20(scene->control28548.motion);                               \
-    DestroySoundHandle(scene->control28480.sound);                               \
-    DestroyMemberAt20(scene->control28480.motion);                               \
+    DestructSoundPlayer(scene->fade.sound);                                       \
+    DestructMotion(scene->fade.motion);                                       \
+    DestructSoundPlayer(scene->control286D8.sound);                               \
+    DestructMotion(scene->control286D8.motion);                               \
+    DestructSoundPlayer(scene->control28610.sound);                               \
+    DestructMotion(scene->control28610.motion);                               \
+    DestructSoundPlayer(scene->control28548.sound);                               \
+    DestructMotion(scene->control28548.motion);                               \
+    DestructSoundPlayer(scene->control28480.sound);                               \
+    DestructMotion(scene->control28480.motion);                               \
     DESTROY_SPRITES(scene->selectionMarks);                                      \
     DESTROY_SPRITES(scene->wirelessMarks);                                       \
     DestructSavingWindow(&scene->savingWindowB);                                 \
@@ -191,6 +191,7 @@ void *ConstructCenterLink(CenterLink *link) {
     DestructDisplayContainerBase(&scene->root);                                  \
     DestructSceneBase(scene, &gCenterVtables);                                 
 
+/* The scene's destructor (vtable slot 0). */
 void *DestructCenterScene(CenterScene *scene) {
     void ***keyboard;
     CenterLink *link;
@@ -199,6 +200,7 @@ void *DestructCenterScene(CenterScene *scene) {
     return scene;
 }
 
+/* The deleting destructor (slot 1): the same, then frees the scene. */
 void *DeletingDestructCenterScene(CenterScene *scene) {
     void ***keyboard;
     CenterLink *link;

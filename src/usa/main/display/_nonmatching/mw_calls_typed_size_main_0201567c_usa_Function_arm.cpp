@@ -15,8 +15,14 @@ typedef long long s64;
 extern "C" u8 *Get8bppTiledPixelAddress(int, int, int, int);
 extern "C" s16 FX_SinCosTable_[];
 
+/* 20.12 fixed-point multiplication, rounded. */
 static inline s32 fxmul(s32 a, s32 b) { return (s32)(((s64)a * b + 0x800) >> 12); }
 
+/* The spinning canvas clear of the graphics editor: draws this frame's band of
+ * rows, and the rows opposite it, from the copy of the picture turned by an angle
+ * that falls with the distance from the centre. What comes from outside the
+ * picture is blank. Returns 1 when the band was the last, and moves on to the
+ * next. */
 extern "C" int DrawCanvasSpinEffectBand(u8 *self, int scale, int step) {
   int ctx = I32(self, 0xc);
   u8 fill = (u8)I32(self, 0x78);

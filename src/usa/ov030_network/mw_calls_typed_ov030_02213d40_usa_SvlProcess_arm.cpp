@@ -1,15 +1,17 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SvlProcess ov030_02213d40_usa_SvlProcess
+#define DWC_Http_Destroy target_02211974
 #define OS_IsThreadTerminated target_02093410
 #define SvlParseHttp target_02213e14
+#define DWCi_SetError target_02215b6c
 /* NAMES END */
 typedef unsigned char u8;
 extern "C" {
 extern u8 *target_022527f8;
 int OS_IsThreadTerminated(u8 *);
 int SvlParseHttp();
-void target_02211974(u8 *);
-void target_02215b6c(int, int);
+void DWC_Http_Destroy(u8 *);
+void DWCi_SetError(int, int);
 }
 extern "C" int SvlProcess() {
   if (!target_022527f8)
@@ -21,17 +23,17 @@ extern "C" int SvlProcess() {
     switch (status) {
     case 8:
       if (!SvlParseHttp()) {
-        target_02211974(target_022527f8 + 8);
+        DWC_Http_Destroy(target_022527f8 + 8);
         return 4;
       }
-      target_02211974(target_022527f8 + 8);
+      DWC_Http_Destroy(target_022527f8 + 8);
       return 3;
     case 7:
-      target_02211974(target_022527f8 + 8);
+      DWC_Http_Destroy(target_022527f8 + 8);
       return 5;
     default:
-      target_02211974(target_022527f8 + 8);
-      target_02215b6c(17, -24101);
+      DWC_Http_Destroy(target_022527f8 + 8);
+      DWCi_SetError(17, -24101);
       return 4;
     }
   }

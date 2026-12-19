@@ -50,7 +50,7 @@ void SlideBalloonSpeakers(TutorialBalloon *balloon, int enter, int left, int rig
     RunRightSpeakerCommand(balloon, BALLOON_SPEAKER_LEAVE);
 }
 
-/* Loads the message window (called by InitSceneMessageWindow). */
+/* Loads the message window (called by StartSceneHelpText). */
 void LoadMessageWindowThunk(void) {
     LoadMessageWindow();
 }

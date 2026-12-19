@@ -6,7 +6,7 @@
 #define ConstructDisplayContainerB target_0200feb4
 #define ConstructTilemap target_02008c18
 #define ConstructImageBuffer target_01ff81c4
-#define InitSoundHandle target_02005b54
+#define ConstructSoundPlayer target_02005b54
 #define DestructDisplayContainer target_02012908
 #define ConstructSceneBase target_02035084
 #define DestructImageBuffer target_01ff81fc
@@ -16,6 +16,9 @@
 #define ConstructKeyboard target_0203a888
 #define ConstructMask target_02045d24
 #define ConstructEventProc target_02046ad8
+#define vtable_CGTOEditor_022059f8 target_022059f8
+#define vtable_CGTOEditor target_02205a58
+#define vtable_CGTOEditor_02205ac8 target_02205ac8
 #define gGraphicsSelectorObject target_021a2ba4
 /* NAMES END */
 typedef unsigned int u32;
@@ -31,7 +34,7 @@ typedef signed char s8;
 int ConstructImageBuffer();
 int DestructImageBuffer();
 int ConstructTask();
-int InitSoundHandle();
+int ConstructSoundPlayer();
 int ConstructTilemap();
 int ConstructDisplayContainerB();
 int ConstructSpriteB();
@@ -45,9 +48,9 @@ int ConstructMask();
 int ConstructEventProc();
 int ConstructArrayElements();
 extern u8 target_02205888[]; /* passed to ConstructSceneBase */
-extern u8 target_022059f8[]; /* vtable at 0 */
-extern u8 target_02205a58[]; /* vtable of the scene's control at 0x38 */
-extern u8 target_02205ac8[]; /* vtable at 0x1B230 */
+extern u8 vtable_CGTOEditor_022059f8[]; /* vtable at 0 */
+extern u8 vtable_CGTOEditor[]; /* vtable of the scene's control at 0x38 */
+extern u8 vtable_CGTOEditor_02205ac8[]; /* vtable at 0x1B230 */
 extern s32 gGraphicsSelectorObject; /* object whose animations the object screen lists */
 
 /* Constructor of the object screen: builds the scene base, installs the
@@ -57,9 +60,9 @@ extern s32 gGraphicsSelectorObject; /* object whose animations the object screen
 GraphicsObjectMenu *ConstructGraphicsEditorScene_021f669c(GraphicsObjectMenu *menu) {
     ConstructTask(&menu->vtable1B230);
     ConstructSceneBase(menu, target_02205888);
-    menu->vtable = target_022059f8;
-    menu->vtable1B230 = target_02205ac8;
-    menu->vtable38 = target_02205a58;
+    menu->vtable = vtable_CGTOEditor_022059f8;
+    menu->vtable1B230 = vtable_CGTOEditor_02205ac8;
+    menu->vtable38 = vtable_CGTOEditor;
     ConstructImageBuffer(&menu->promptImage);
     ConstructArrayElements(menu->animationPreviews, 4, 0x28, ConstructImageBuffer, DestructImageBuffer);
     ConstructImageBuffer(&menu->images25A0[0]);
@@ -70,8 +73,8 @@ GraphicsObjectMenu *ConstructGraphicsEditorScene_021f669c(GraphicsObjectMenu *me
     ConstructTilemap(&menu->tilemaps[3]);
     ConstructTilemap(&menu->tilemaps[4]);
     ConstructTilemap(&menu->tilemaps[5]);
-    InitSoundHandle(&menu->soundEffects);
-    InitSoundHandle(&menu->dragSound);
+    ConstructSoundPlayer(&menu->soundEffects);
+    ConstructSoundPlayer(&menu->dragSound);
     ConstructDisplayContainerB(&menu->menuList);
     ConstructArrayElements(menu->menuButtons, 0xA, 0x170, ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&menu->animationList);

@@ -2,7 +2,7 @@
 #define UpdateEditorAreaSelection ov019_021eb874_usa_Function
 #define gKeyInput target_020c975c
 #define ResetEditorStageControls target_022011e0
-#define StopSoundHandle_02005be0 target_02005be0
+#define StopSoundPlayer target_02005be0
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define DrawPromptTextLayer target_02038ca0
@@ -28,7 +28,7 @@ void DrawPromptTextLayer(u8 *o, u8 *p, u32 v);
 void SnapEditorRegionToGrid(u8 *o);
 void PlaySoundOnce(u8 *p, int v);
 void PlaySoundEffect(u8 *p, int v);
-void StopSoundHandle_02005be0(u8 *p, int v);
+void StopSoundPlayer(u8 *p, int v);
 void SetMicrogameObjectPosAndUpdateOthers(u8 *p, s32 idx, s32 x, s32 y);
 void SubmitMicrogameObjectPosition(u8 *p, s32 a, s32 b, int c);
 void StartEditorObjectMotionPreview(u8 *o);
@@ -58,6 +58,11 @@ void UpdateRegionPopupButtons(u8 *o);
     }
 #define OBJ_AT(off) (*(s32 *)(o + W(0x2b768) * 0x2a14 + (off)))
 
+/* Every frame on an area question: moves the area with the D-pad or the A,
+ * B, X and Y buttons (8 pixels at a time, on the grid, while L or R is
+ * held), keeps it on the stage, moves the previewed object with it and
+ * restarts the preview when it stops. Without an area, after 8 seconds it
+ * shows "Drag to create a rectangular area!". */
 extern "C" void UpdateEditorAreaSelection(u8 *o, u8 *ev)
 {
     if (B(0x2b854) != 0)
@@ -155,10 +160,10 @@ extern "C" void UpdateEditorAreaSelection(u8 *o, u8 *ev)
             }
             if (B(0x29e4) != 0)
                 PlaySoundEffect(o + 0x29d8, 0x33);
-            StopSoundHandle_02005be0(o + 0x29e0, 0);
+            StopSoundPlayer(o + 0x29e0, 0);
         }
     } else {
-        StopSoundHandle_02005be0(o + 0x29e0, 0);
+        StopSoundPlayer(o + 0x29e0, 0);
     }
 
     if (PAD_HELD != 0)

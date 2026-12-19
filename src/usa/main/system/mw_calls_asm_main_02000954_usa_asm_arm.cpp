@@ -3,6 +3,7 @@
 extern "C" {
 }
 
+// Fills r2 bytes at r1 with the word r0.
 extern "C" asm void main_02000954_usa_asm(void) {
     add r12, r1, r2
 @02000958:

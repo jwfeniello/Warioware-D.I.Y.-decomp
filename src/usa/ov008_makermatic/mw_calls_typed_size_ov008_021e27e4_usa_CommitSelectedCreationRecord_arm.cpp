@@ -5,7 +5,7 @@
 #define ClearGameB target_0203029c
 #define ClearRecord target_02031fa4
 #define ClearComicB target_02032160
-#define SetPairSlotEntry target_0202a3dc
+#define SetMakerSlotEntry target_0202a3dc
 #define WriteSaveAndWait target_0202c25c
 #define ShowMakerGameThumbnail target_021e2d8c
 #define UpdateMakerSlotButtons target_021e2f18
@@ -18,7 +18,7 @@ typedef unsigned char u8;
 extern "C" {
 extern u8 gSaveManagerHigh[], gSaveManager[];
 void ClearGameB(u8 *), ClearRecord(u8 *), ClearComicB(u8 *),
-    SetPairSlotEntry(u8 *, int, int, int), WriteSaveAndWait(u8 *),
+    SetMakerSlotEntry(u8 *, int, int, int), WriteSaveAndWait(u8 *),
     ShowMakerGameThumbnail(MakerMatic *), UpdateMakerSlotButtons(MakerMatic *),
     FocusMakerSlot(MakerMatic *), DrawMakerSlotContents(MakerMatic *), PlaySoundEffect(u8 *, int);
 }
@@ -40,7 +40,7 @@ extern "C" void DeleteMakerSlot(MakerMatic *scene) {
     ClearComicB(scene->slotData[gMakerMaticSlot]);
     break;
   }
-  SetPairSlotEntry(gSaveManager, gMakerMaticKind, gMakerMaticSlot, SLOT_EMPTY);
+  SetMakerSlotEntry(gSaveManager, gMakerMaticKind, gMakerMaticSlot, SLOT_EMPTY);
   gSaveManagerHigh[HIGH_DIRTY] = 1;
   if (gSaveManagerHigh[HIGH_DIRTY])
     WriteSaveAndWait(gSaveManager);

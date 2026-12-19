@@ -4,7 +4,10 @@
 #define DestroyArray target_020b6020
 #define DestructTilemap target_02008c44
 #define DestructImageBuffer target_01ff81fc
-#define DestroySoundHandle target_02005b70
+#define vtable_CGPOb_021f149c target_021f149c
+#define vtable_CGPOb target_021f14fc
+#define vtable_CGPOb_021f15fc target_021f15fc
+#define DestructSoundPlayer target_02005b70
 #define DestructMicrogameRuntimeSceneBase target_021deef0
 #define DestructActiveMessage target_02012838
 #define FreeHeapLocked target_0200274c
@@ -12,11 +15,11 @@
 #include "wwdiy/orbulon_stage.h"
 
 /* The vtables: the stage's, its control's and its virtual base's. */
-extern unsigned char target_021f149c[], target_021f14fc[], target_021f15fc[];
+extern unsigned char vtable_CGPOb_021f149c[], vtable_CGPOb[], vtable_CGPOb_021f15fc[];
 extern unsigned char target_021f05ac[];  /* the table for the base class part (VTT) */
 
 int DestructSprite();
-int DestroySoundHandle();
+int DestructSoundPlayer();
 int DestructMicrogameRuntimeSceneBase();
 void *DestructActiveMessage();
 void *DestructImageBuffer();
@@ -34,9 +37,9 @@ void DestroyArray();
  * sets, then destroys the members in reverse order and the play scene. */
 OrbulonStage *DestructOrbulonStage(OrbulonStage *stage)
 {
-    stage->play.vtable = (void **)target_021f149c;
-    stage->virtualBase = target_021f15fc;
-    *(void **)stage->play.control = target_021f14fc;
+    stage->play.vtable = (void **)vtable_CGPOb_021f149c;
+    stage->virtualBase = vtable_CGPOb_021f15fc;
+    *(void **)stage->play.control = vtable_CGPOb;
     FREE_FILE(stage->demoSprites.files[0]);
     FREE_FILE(stage->demoSprites.files[1]);
     FREE_FILE(stage->mainSprites.files[0]);
@@ -45,7 +48,7 @@ OrbulonStage *DestructOrbulonStage(OrbulonStage *stage)
     FREE_FILE(stage->subSprites.files[1]);
     FREE_FILE(stage->newsSprites.files[0]);
     FREE_FILE(stage->newsSprites.files[1]);
-    DestroySoundHandle(stage->sound);
+    DestructSoundPlayer(stage->sound);
     DestructSprite(&stage->newsPicture);
     DestructSprite(&stage->professor);
     DestructSprite(&stage->newsBand);

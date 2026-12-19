@@ -78,7 +78,7 @@ extern "C" void LoadLatestSave(SaveManager *manager) {
     dest->version = latest->version;
     dest->unknown0004 = latest->unknown0004;
     CopySaveField(dest->magic, latest->magic);
-    dest->unknown0010 = latest->unknown0010;
+    dest->checksum = latest->checksum;
     dest->sequence = latest->sequence;
     CopySaveField(dest->blockBank, latest->blockBank);
     dest->unknown0020 = latest->unknown0020;

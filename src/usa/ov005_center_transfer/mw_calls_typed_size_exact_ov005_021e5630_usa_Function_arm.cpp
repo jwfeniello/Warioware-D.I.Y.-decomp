@@ -4,6 +4,7 @@
 #define SetSendingBox target_021e5cbc
 #define SetControlVisibility target_0200ea20
 #define gCenterStepWatchPartnerAtBoxChoice target_02206058
+#define gPlayerName target_021a2d5f
 #define DrawCatalogOwner target_021fc840
 #define QueueCanvasToVram target_01ff87cc
 #define ShowBoardLists target_021fb894
@@ -30,7 +31,7 @@ extern "C" SceneCallback gCenterStepWatchPartnerAtBoxChoice;
 #define kWatchPartnerAtBoxChoice gCenterStepWatchPartnerAtBoxChoice  /* 021e59a8 */
 #pragma always_inline on
 extern "C" {
-extern const char target_021a2d5f[];       /* in the save: the player's name */
+extern const char gPlayerName[];       /* in the save: the player's name */
 void DrawCatalogOwner(CenterScene *, const char *title);
 void QueueCanvasToVram(void *canvas, int target, int vram);
 void ShowBoardLists(CenterScene *, int shown);
@@ -77,7 +78,7 @@ extern "C" void ShowBoxChoice(CenterScene *scene, int show, int enter, int movin
         scene->keepShelf = 0;
         /* the names on the box and on the catalog */
         ((ClearMethod *)scene->text28BD8.charCanvas.methods)[1](&scene->text28BD8.charCanvas, 0);
-        DrawBoardText(scene, target_021a2d5f, scene->choiceSprites[0].x - 0x1e,
+        DrawBoardText(scene, gPlayerName, scene->choiceSprites[0].x - 0x1e,
                                scene->choiceSprites[0].y - 8, 8, 1);
         DrawBoardText(scene, (const char *)scene->partnerName, scene->choiceSprites[1].x - 0x1b,
                                scene->choiceSprites[1].y - 8, 8, 1);

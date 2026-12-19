@@ -6,6 +6,8 @@
 #define ConstructArrayElements target_020b5f70
 #define SetRomDirectory target_0200136c
 #define NNS_G2dFontInitAuto target_02089fc4
+#define str_Common_ov004 target_021f0d98
+#define str_PatternFont02_S_NFTR_ov004 target_021f0da0
 #define LoadFile target_02001304
 /* NAMES END */
 #include "wwdiy/company.h"
@@ -16,8 +18,8 @@ void DestructImageBuffer();
 void SetRomDirectory();
 void NNS_G2dFontInitAuto();
 void ConstructArrayElements();
-extern int target_021f0d98;        /* "Common" */
-extern int target_021f0da0;        /* "PatternFont02_S.NFTR" */
+extern int str_Common_ov004;        /* "Common" */
+extern int str_PatternFont02_S_NFTR_ov004;        /* "PatternFont02_S.NFTR" */
 int LoadFile();
 
 /* Constructs the label canvases (CompanyLabels): every surface, and no
@@ -33,7 +35,7 @@ void *ConstructCompanyLabels(CompanyLabels *labels) {
 
 /* Loads Common/PatternFont02_S.NFTR and sets up the labels' font from it. */
 void LoadCompanyLabelFont(CompanyLabels *labels) {
-    SetRomDirectory(&target_021f0d98);
-    labels->fontFile = (void *)LoadFile(&target_021f0da0, 0);
+    SetRomDirectory(&str_Common_ov004);
+    labels->fontFile = (void *)LoadFile(&str_PatternFont02_S_NFTR_ov004, 0);
     NNS_G2dFontInitAuto(labels->font, labels->fontFile);
 }

@@ -4,6 +4,9 @@
 #define LoadScreenTilemap target_02009380
 #define PlaySoundIfEnabled target_02005b84
 #define gSaveManager target_021a2d24
+#define str_Menu_Studio target_021e63a4
+#define OpenMakerSlotScreen_data_021e5700 target_021e5700
+#define OpenMakerSlotScreen_data_021e56dc target_021e56dc
 #define gNoCallback target_020bfc00
 #define LoadWholeCreation target_0202be60
 #define AdoptMakerSlotCreations target_021e3578
@@ -18,10 +21,10 @@
 typedef unsigned char u8;
 extern "C" {
 extern u8 gSaveManager[];
-extern char target_021e63a4[];  /* "Menu/Studio" */
+extern char str_Menu_Studio[];  /* "Menu/Studio" */
 /* Per kind, the slot screen's backgrounds: main BG0 (StudioG/R/M...) and
  * sub BG0. */
-extern char *target_021e5700[], *target_021e56dc[];
+extern char *OpenMakerSlotScreen_data_021e5700[], *OpenMakerSlotScreen_data_021e56dc[];
 extern SceneCallback gNoCallback;
 void LoadWholeCreation(u8 *, u8 *, int, int, int), AdoptMakerSlotCreations(MakerMatic *),
     SetRomDirectory(char *), LoadScreenTilemap(BgLayer *, char *, int, int),
@@ -36,16 +39,16 @@ int IsSaveFlag2Clear();
  * loads the kind's two slots, makes their creations this save's, sets the
  * kind's backgrounds, shows the slot screen's empty list and hides the
  * rest, fades in, and runs the scene's control for 60 frames with
- * CheckRecordSlotActivation as its step and ActivateRecordSlotSelection
+ * StepMakerSlotTitle as its step and ActivateRecordSlotSelection
  * at the end. */
 extern "C" void OpenMakerSlotScreen(MakerMatic *scene) {
   for (int i = 0; i < MAKERMATIC_SLOTS; i++)
     LoadWholeCreation(gSaveManager, scene->slotData[i],
                     gMakerMaticKind, MAKERMATIC_SAVE_GROUP, i);
   AdoptMakerSlotCreations(scene);
-  SetRomDirectory(target_021e63a4);
-  LoadScreenTilemap(gBgLayers, target_021e5700[gMakerMaticKind], 0, 0);
-  LoadScreenTilemap(&gSubBg0, target_021e56dc[gMakerMaticKind], 0, 0);
+  SetRomDirectory(str_Menu_Studio);
+  LoadScreenTilemap(gBgLayers, OpenMakerSlotScreen_data_021e5700[gMakerMaticKind], 0, 0);
+  LoadScreenTilemap(&gSubBg0, OpenMakerSlotScreen_data_021e56dc[gMakerMaticKind], 0, 0);
   gScreens[SCREEN_MAIN].layers = SCREEN_LAYER_BG0 | SCREEN_LAYER_OBJ;
   gScreens[SCREEN_SUB].layers = SCREEN_LAYER_BG0 | SCREEN_LAYER_OBJ;
   SetControlVisibility(&scene->categoryList, 0);

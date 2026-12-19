@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateCratePage ov005_021ed358_usa_DisplayTransferIdentifiers
 #define gKeyInput target_020c975c
+#define str_05d_05d_05d_05d target_02208460
 #define gNoCallback target_020bfc00
 #define CanRunStep target_021fc1d8
 #define IsWindowClosed target_02202b90
@@ -18,7 +19,7 @@
 extern "C" {
 extern int gCenterCrateKind, gCenterCrateSlot, gCenterCrateOwner;
 extern KeyInput gKeyInput;
-extern const char target_02208460[]; /* "%05d-%05d-%05d-%05d" */
+extern const char str_05d_05d_05d_05d[]; /* "%05d-%05d-%05d-%05d" */
 extern SceneCallback gNoCallback, gCenterStepLeaveCrateOffline_3;
 int CanRunStep(CenterScene *), IsWindowClosed(CenterScene *),
     ShowWifiErrorWhenClosed(CenterScene *, SceneCallback offline, SceneCallback retry);
@@ -49,7 +50,7 @@ extern "C" void UpdateCratePage(CenterScene *scene) {
             recordLow = recordId % 100000;
             fileHigh = fileId / 100000;
             fileLow = fileId % 100000;
-            snprintf(text, 24, target_02208460, recordHigh, recordLow, fileHigh, fileLow);
+            snprintf(text, 24, str_05d_05d_05d_05d, recordHigh, recordLow, fileHigh, fileLow);
             text[23] = 0;
             CENTER_CANVAS_METHODS(&scene->text28BD8.charCanvas)
                 ->clearArea(&scene->text28BD8.charCanvas, 0, 96, 0, 160, 16);

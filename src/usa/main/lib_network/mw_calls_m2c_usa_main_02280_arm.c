@@ -1,6 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gsUdpEngineNoMoreMsgHandlers main_02054d1c_usa_m2c
+#define gsiXmlUtilWriteChar target_02056340
+#define gsiXmlUtilWriteString target_0205638c
 #define ArrayFree target_0204f7b8
 #define ArrayLength target_0204f800
+#define gsiXmlUtilWriteUnicodeString target_0205640c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -16,9 +20,9 @@ extern s32 target_02054e28();
 extern s32 target_02055e04();
 extern s32 target_02055e84();
 s32 ArrayLength();
-s32 target_02056340();
-s32 target_0205638c();
-s32 target_0205640c();
+s32 gsiXmlUtilWriteChar();
+s32 gsiXmlUtilWriteString();
+s32 gsiXmlUtilWriteUnicodeString();
 void * target_02053db0();
 
 u16 main_02054b48_usa_m2c(void) {
@@ -56,7 +60,7 @@ s32 main_02054ae0_usa_m2c(void) {
     return 0;
 }
 
-s32 main_02054d1c_usa_m2c(void) {
+s32 gsUdpEngineNoMoreMsgHandlers(void) {
     void *temp_r0;
 
     temp_r0 = target_02053db0();
@@ -70,14 +74,14 @@ s32 main_02054d1c_usa_m2c(void) {
 }
 
 s32 main_02055e04_usa_m2c(u8 *arg0, M2C_UNK *arg1, M2C_UNK *arg2) {
-    if ((target_02056340(arg0, 0x3C) == 0) || (target_0205638c(arg0, arg1) == 0) || (target_02056340(arg0, 0x3A) == 0) || (target_0205638c(arg0, arg2) == 0) || (target_02056340(arg0, 0x3E) == 0)) {
+    if ((gsiXmlUtilWriteChar(arg0, 0x3C) == 0) || (gsiXmlUtilWriteString(arg0, arg1) == 0) || (gsiXmlUtilWriteChar(arg0, 0x3A) == 0) || (gsiXmlUtilWriteString(arg0, arg2) == 0) || (gsiXmlUtilWriteChar(arg0, 0x3E) == 0)) {
         return 0;
     }
     return 1;
 }
 
 s32 main_02055e84_usa_m2c(u8 *arg0, M2C_UNK *arg1, M2C_UNK *arg2) {
-    if ((target_02056340(arg0, 0x3C) == 0) || (target_02056340(arg0, 0x2F) == 0) || (target_0205638c(arg0, arg1) == 0) || (target_02056340(arg0, 0x3A) == 0) || (target_0205638c(arg0, arg2) == 0) || (target_02056340(arg0, 0x3E) == 0)) {
+    if ((gsiXmlUtilWriteChar(arg0, 0x3C) == 0) || (gsiXmlUtilWriteChar(arg0, 0x2F) == 0) || (gsiXmlUtilWriteString(arg0, arg1) == 0) || (gsiXmlUtilWriteChar(arg0, 0x3A) == 0) || (gsiXmlUtilWriteString(arg0, arg2) == 0) || (gsiXmlUtilWriteChar(arg0, 0x3E) == 0)) {
         return 0;
     }
     return 1;
@@ -113,7 +117,7 @@ block_14:
         goto loop_2;
     }
 block_15:
-    if ((target_02055e04(arg0, arg1, arg2) == 0) || (target_0205640c(arg0, arg3) == 0) || (target_02055e84(arg0, arg1, arg2) == 0)) {
+    if ((target_02055e04(arg0, arg1, arg2) == 0) || (gsiXmlUtilWriteUnicodeString(arg0, arg3) == 0) || (target_02055e84(arg0, arg1, arg2) == 0)) {
         return 0;
     }
     return 1;

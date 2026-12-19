@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define TailCallLocalFunc_021defe0 ov007_021defe0_usa_m2c
-#define CallShutdownSceneResources_021e009c ov007_021defd4_usa_m2c
+#define CallSetUpRecordPlayer ov007_021defe0_usa_m2c
+#define CallReleaseRecordRoom ov007_021defd4_usa_m2c
 #define ShutdownSceneResources_021e009c target_021e009c
 /* NAMES END */
 typedef unsigned int u32;
@@ -10,10 +10,11 @@ typedef unsigned int u32;
 
 /* Thunks of the scene's virtual slots: the scene's setup (SetUpRecordPlayer)
  * and ShutdownSceneResources_021e009c. */
-void TailCallLocalFunc_021defe0(void) {
+void CallSetUpRecordPlayer(void) {
     target_021defec();
 }
 
-void CallShutdownSceneResources_021e009c(void) {
+/* The other thunk: the scene has ended. */
+void CallReleaseRecordRoom(void) {
     ShutdownSceneResources_021e009c();
 }

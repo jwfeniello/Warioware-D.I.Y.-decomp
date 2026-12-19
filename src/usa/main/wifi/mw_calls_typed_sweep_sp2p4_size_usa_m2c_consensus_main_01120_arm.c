@@ -1,54 +1,65 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define StartNetworkRequestIfReady_02025b18 main_02025b18_usa_m2c_consensus_sweep_sp2p4_byte_s
-#define StartNetworkRequest7Args main_02025c24_usa_m2c_consensus_sweep_sp2p4_natural_s
-#define StartNetworkRequest6Args main_02025c9c_usa_m2c_consensus_sweep_sp2p4_natural_s
-#define CheckNetworkRequestReady target_02025d0c
-#define CheckAndResetState target_02025d84
-#define StartNetworkRequest_0224af44 target_0224af44
-#define StartNetworkRequest_0224b010 target_0224b010
-#define StoreTransferResult target_02026090
+#define StartDownloadOfRecord main_02025b18_usa_m2c_consensus_sweep_sp2p4_byte_s
+#define StartGetRecords main_02025c24_usa_m2c_consensus_sweep_sp2p4_natural_s
+#define StartSearchRecords main_02025c9c_usa_m2c_consensus_sweep_sp2p4_natural_s
+#define CanStartStorageRequest target_02025d0c
+#define FinishStorageStart target_02025d84
+#define StartDeleteRecord_0224af44 target_0224af44
+#define StartDeleteRecord_0224b010 target_0224b010
+#define OnDownloadFileId target_02026090
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/transfer_calls.h"
 
-s32 CheckNetworkRequestReady(void *);
-s32 CheckAndResetState(void *, s32);
-u32 StartNetworkRequest_0224af44(s32, s32, s32, s32, s32, s32, s32);
-u32 StartNetworkRequest_0224b010(s32, s32, s32, void *, s32, s32);
-void StoreTransferResult(s32, void **, void *);
+#define FindRecordsById StartDeleteRecord_0224af44      /* StartDeleteRecord_0224af44 */
+#define SearchRecords StartDeleteRecord_0224b010        /* StartDeleteRecord_0224b010 */
 
-s32 StartNetworkRequestIfReady_02025b18(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    if (CheckNetworkRequestReady(arg0) == 0) {
+/* Storage command 9: downloads the file whose id is in a field of a
+ * record. First it reads that field (OnDownloadFileId takes the
+ * answer); UpdateStorageOperation then starts the download. */
+int StartDownloadOfRecord(TransferWorker *worker, const char *table, int recordId,
+                                        int fieldName, int buffer, int size)
+{
+    if (CanStartStorageRequest(worker) == 0) {
         return 0;
     }
-    M2C_FIELD(arg0, s32 *, 0x1028) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x102C) = arg3;
-    M2C_FIELD(arg0, s8 *, 0x1034) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1038) = arg4;
-    M2C_FIELD(arg0, s32 *, 0x103C) = arg5;
-    M2C_FIELD(arg0, s32 *, 0xFF0) = 3;
-    M2C_FIELD(arg0, s32 *, 0xFF8) = (s32) M2C_FIELD(arg0, s32 *, 0xF74);
-    return CheckAndResetState(arg0, (s32) StartNetworkRequest_0224af44(arg1, (s32) (((void *)arg0) + 0x1028), 1, (s32) (((void *)arg0) + 0x102C), 1, (s32) StoreTransferResult, (s32) arg0));
+    worker->downloadRecordId = recordId;
+    worker->downloadFieldName = fieldName;
+    worker->downloadFound = 0;
+    worker->downloadBuffer = buffer;
+    worker->downloadSize = size;
+    worker->storageCall = TRANSFER_STORAGE_QUERY;
+    worker->storageStartTime = worker->updatesSeen;
+    return FinishStorageStart(worker,
+                              FindRecordsById(table, &worker->downloadRecordId, 1,
+                                              (const char **)&worker->downloadFieldName, 1,
+                                              OnDownloadFileId, worker));
 }
 
-s32 StartNetworkRequest7Args(void *arg0, s32 arg1, void *arg2, s32 arg3, void *arg4, s32 arg5, void *arg6, void **arg7, s32 arg8, void *arg9) {
-    if (CheckNetworkRequestReady(arg0) == 0) {
+/* Storage command 11: reads the named fields of the records with the given
+ * ids. */
+int StartGetRecords(TransferWorker *worker, const char *table, const int *recordIds,
+                             int recordCount, const char **fieldNames, int fieldCount,
+                             void *callback, void *argument)
+{
+    if (CanStartStorageRequest(worker) == 0) {
         return 0;
     }
-    M2C_FIELD(arg0, s32 *, 0xFF0) = 1;
-    M2C_FIELD(arg0, s32 *, 0xFF8) = (s32) M2C_FIELD(arg0, s32 *, 0xF74);
-    return CheckAndResetState(arg0, (s32) StartNetworkRequest_0224af44(arg1, (s32) arg2, arg3, (s32) arg4, arg5, (s32) arg6, (s32) arg7));
+    worker->storageCall = TRANSFER_STORAGE_SINGLE;
+    worker->storageStartTime = worker->updatesSeen;
+    return FinishStorageStart(worker, FindRecordsById(table, recordIds, recordCount, fieldNames,
+                                                      fieldCount, callback, argument));
 }
 
-s32 StartNetworkRequest6Args(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
-    if (CheckNetworkRequestReady(arg0) == 0) {
+/* Storage command 12: searches a table and reads the named fields of the
+ * records found. */
+int StartSearchRecords(TransferWorker *worker, const char *table, const char **fieldNames,
+                             int count, const void *search, void *callback, void *argument)
+{
+    if (CanStartStorageRequest(worker) == 0) {
         return 0;
     }
-    M2C_FIELD(arg0, s32 *, 0xFF0) = 1;
-    M2C_FIELD(arg0, s32 *, 0xFF8) = (s32) M2C_FIELD(arg0, s32 *, 0xF74);
-    return CheckAndResetState(arg0, (s32) StartNetworkRequest_0224b010(arg1, arg2, arg3, (void *) arg4, arg5, arg6));
+    worker->storageCall = TRANSFER_STORAGE_SINGLE;
+    worker->storageStartTime = worker->updatesSeen;
+    return FinishStorageStart(worker,
+                              SearchRecords(table, fieldNames, count, search, callback, argument));
 }
-

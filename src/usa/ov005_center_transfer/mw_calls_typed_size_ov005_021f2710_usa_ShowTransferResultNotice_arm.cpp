@@ -2,6 +2,7 @@
 #define FinishChallengeEntry ov005_021f2710_usa_ShowTransferResultNotice
 #define gSaveManager target_021a2d24
 #define gNoCallback target_020bfc00
+#define FinishChallengeEntry_bss_021a59ec target_021a59ec
 #define gSaveRecord2000 target_021a4d24
 #define gSaveManagerHigh target_021cad24
 #define gMessageBank target_021a2760
@@ -21,7 +22,7 @@
 extern "C" {
 extern SceneCallback gNoCallback, gCenterSteps[], gCenterStepLeaveShelfOffline;
 /* gSaveManager.record.challengesEntered (0x2CC8) */
-extern unsigned target_021a59ec;
+extern unsigned FinishChallengeEntry_bss_021a59ec;
 extern u8 gSaveRecord2000[], gSaveManagerHigh[], gSaveManager[], gMessageBank[];
 int GetMessageString(void *, int);
 int StopStepAndLock(CenterScene *),
@@ -46,7 +47,7 @@ extern "C" void FinishChallengeEntry(CenterScene *scene) {
     onClose.adjust -= SCENE_CALLBACK_ADJUST;
     ShowPromptSingleA(scene, onClose, gNoCallback);
     unsigned maximum = 9999;
-    unsigned *const entered = &target_021a59ec;
+    unsigned *const entered = &FinishChallengeEntry_bss_021a59ec;
     if (++*entered > maximum)
         *entered = maximum;
     gSaveRecord2000[SAVE_CHALLENGE_THEME] = GetChallengeThemeNumber(scene);

@@ -8,19 +8,24 @@
 #define IsCreationHeaderValid target_0202da58
 #define gSaveManagerHigh target_021cad24
 #define gMessageBank target_021a2760
+#define str_StudioB1_NCLR target_021e64c4
 #define PlaceDisplayObject target_0200ef44
 #define LoadScreenTilemap target_02009380
 #define GetMessageString target_0200c3cc
 #define ClearVramTile target_020085c0
 #define LoadPaletteFile target_02007a58
-#define JumpObjectMotionForward target_0200e4a4
+#define JumpObjectMotionToForwardEnd target_0200e4a4
 #define GetPaletteIndexForTarget target_02007eb0
+#define str_StudioB1_NCGR_P target_021e64d4
+#define SetUpMakerSlotScreen_data_021e56d0 target_021e56d0
+#define str_Menu_Studio target_021e63a4
 #define gSubBg3 target_021a0b5c
+#define gWorkCreation target_021b5d24
 #define gNoCallback target_020bfc00
 #define LoadCharacterGraphicsFile target_020088e0
 #define DrawMakerSlotContents target_021e3244
 #define SetRomDirectory target_0200136c
-#define InitSceneMessageWindow target_02038de4
+#define StartSceneHelpText target_02038de4
 #define DrawPromptTextLayer target_02038ca0
 #define SetMotionReverse target_0200ee2c
 #define StartDisplayFade target_02012198
@@ -44,19 +49,19 @@ typedef int s32;
 typedef short s16;
 extern "C" {
 extern u8 gSaveManagerHigh[];
-extern char target_021e64d4[];      /* "StudioB1.NCGR.P" */
+extern char str_StudioB1_NCGR_P[];      /* "StudioB1.NCGR.P" */
 /* Per kind, the slot screen's backgrounds: main BG0 and sub BG2. */
 extern char *target_021e56f4[];
-extern char *target_021e56d0[];
+extern char *SetUpMakerSlotScreen_data_021e56d0[];
 extern u8 target_0219f010[];        /* a main binary block (layout unknown) */
-extern char target_021e63a4[];      /* "Menu/Studio" */
+extern char str_Menu_Studio[];      /* "Menu/Studio" */
 extern char target_021e5da6[];      /* gMakerMaticCategoryX */
 extern char target_021e5da8[];      /* gMakerMaticCategoryY */
 extern BgLayer gSubBg3;     /* gBgLayers[7], sub BG3 */
 extern u8 gMessageBank[];
 /* gSaveManager.workBuffers[1]: the creation given to the makers. */
-extern u8 target_021b5d24[];
-extern char target_021e64c4[];      /* "StudioB1.NCLR" */
+extern u8 gWorkCreation[];
+extern char str_StudioB1_NCLR[];      /* "StudioB1.NCLR" */
 extern SceneCallback gNoCallback;
 void SetEntryAnimation(MakerMaticSprite *, int, int);
 void PlaceDisplayObject(MakerMaticSprite *, int, int);
@@ -66,7 +71,7 @@ void DrawMakerSlotContents(MakerMatic *);
 void SetRomDirectory(char *);
 void FillTilemapRange(BgLayer *, int);
 void SetControlVisibility(void *, int);
-void InitSceneMessageWindow(MakerMatic *, u8 *);
+void StartSceneHelpText(MakerMatic *, u8 *);
 void DrawPromptTextLayer(MakerMatic *, CanvasSurface *, u8 *);
 void LoadScreenTilemap(BgLayer *, char *, int, int);
 void SetMotionReverse(MakerMaticSprite *, int);
@@ -78,7 +83,7 @@ void SetMotionHop(u8 *, int);
 void ClearMotion(u8 *);
 void ClearVramTile(int, int);
 void LoadPaletteFile(u8 *, char *, int);
-void JumpObjectMotionForward(MakerMaticSprite *);
+void JumpObjectMotionToForwardEnd(MakerMaticSprite *);
 void SetSpriteAnimationIndex(u8 *, int);
 int GetPaletteIndexForTarget(int);
 void ApplyDisplaySettings(ScreenSettings *);
@@ -107,7 +112,7 @@ extern "C" void SetUpMakerSlotScreen(MakerMatic *scene) {
   s32 empty;
   s32 slot;
 
-  *(u8 **)(gSaveManagerHigh + HIGH_WRITE_RECORD) = target_021b5d24;
+  *(u8 **)(gSaveManagerHigh + HIGH_WRITE_RECORD) = gWorkCreation;
   ResetScreenSettings(gScreens);
   /* Byte offsets from gScreens: most of these fields are not named in
    * wwdiy/scene.h yet. */
@@ -121,15 +126,15 @@ extern "C" void SetUpMakerSlotScreen(MakerMatic *scene) {
   *(s32 *)((u8 *)gScreens + 0x194) = 3;
   *(s32 *)((u8 *)gScreens + 0x1E8) = 0;
   ApplyDisplaySettings(gScreens);
-  SetRomDirectory(target_021e63a4);
+  SetRomDirectory(str_Menu_Studio);
   LoadPaletteFile((0xC * GetPaletteIndexForTarget(0x14)) + (u8 *)gPalettes,
-                  target_021e64c4, 0);
+                  str_StudioB1_NCLR, 0);
   LoadPaletteFile((0xC * GetPaletteIndexForTarget(0x24)) + (u8 *)gPalettes,
-                  target_021e64c4, 0);
-  LoadCharacterGraphicsFile(0x34, target_021e64d4, 0, 1);
+                  str_StudioB1_NCLR, 0);
+  LoadCharacterGraphicsFile(0x34, str_StudioB1_NCGR_P, 0, 1);
   ClearVramTile(0x25, 0);
   ClearVramTile(0x27, 0);
-  LoadScreenTilemap(gBgLayers, target_021e56d0[gMakerMaticKind], 0, 0);
+  LoadScreenTilemap(gBgLayers, SetUpMakerSlotScreen_data_021e56d0[gMakerMaticKind], 0, 0);
   LoadScreenTilemap(&gSubBg2, target_021e56f4[gMakerMaticKind], 0, 0);
   FillTilemapRange(&gMainBg1, 0U);
   FillTilemapRange(&gMainBg2, 0U);
@@ -162,8 +167,8 @@ extern "C" void SetUpMakerSlotScreen(MakerMatic *scene) {
   SetControlVisibility(&scene->slotButtonList, 1);
   SetEntryAnimation(&scene->slotButtons[MAKERMATIC_SLOT_BACK], 0, gMakerMaticKind + 1);
   SetMotionReverse(&scene->slotButtons[MAKERMATIC_SLOT_BACK], 1);
-  JumpObjectMotionForward(&scene->slotButtons[MAKERMATIC_SLOT_OK]);
-  JumpObjectMotionForward(&scene->slotButtons[MAKERMATIC_SLOT_CANCEL]);
+  JumpObjectMotionToForwardEnd(&scene->slotButtons[MAKERMATIC_SLOT_OK]);
+  JumpObjectMotionToForwardEnd(&scene->slotButtons[MAKERMATIC_SLOT_CANCEL]);
   SetControlVisibility(&scene->slotButtons[MAKERMATIC_SLOT_EDIT], 1);
   SetControlVisibility(&scene->slotList, 1);
   SetControlVisibility(&scene->lengthList, 0);
@@ -211,7 +216,7 @@ extern "C" void SetUpMakerSlotScreen(MakerMatic *scene) {
   ShowMakerGameThumbnail(scene);
   UpdateMakerSlotButtons(scene);
   DrawMakerSlotContents(scene);
-  InitSceneMessageWindow(scene,
+  StartSceneHelpText(scene,
                   GetMessageString(gMessageBank, gMakerMaticKind + MAKERMATIC_HELP_SLOTS));
   DrawPromptTextLayer(scene, &scene->messageImage,
                   GetMessageString(gMessageBank, gMakerMaticKind + MAKERMATIC_MSG_WHICH));

@@ -5,7 +5,7 @@
 #define gArrangementHighlightedSlot target_021a2bf4
 #define gArrangementCallbacks target_0220a244
 #define StartDisplayFade target_02012198
-#define SetBgLayersVisibility_021f4430 target_021f4430
+#define FadeArrangementVoices target_021f4430
 #define gSaveWorkBuffer target_021a5d24
 #define gMusicImportPattern target_021a2c9c
 #define CopySongPattern target_02031e70
@@ -40,7 +40,7 @@ extern int target_021a2be4; /* pattern to copy a track from, or -1 */
 extern int gArrangementHighlightedSlot; /* highlighted slot in ARRANGE_HIGHLIGHTING */
 extern int gMusicImportPattern, gArrangementSelectedSlot /* selected slot */, target_021a2c20, target_021a2c08;
 void StartDisplayFade(u8 *, int, int, int, int),
-    SetBgLayersVisibility_021f4430(ArrangementScene *, int),
+    FadeArrangementVoices(ArrangementScene *, int),
     MemCopyAsm(MusicSong *, u8 *, int), CopySongPattern(MusicSong *, MusicSong *, int, int),
     InitBlankRecord(u8 *), StartMotionDelay(void *, int);
 }
@@ -50,7 +50,7 @@ void StartDisplayFade(u8 *, int, int, int, int),
  * target_021a2be4; while another record's song is shown (otherSongShown)
  * it goes to gMusicImportPattern. Both show the list control with table
  * handler 59 or 13, clear bit 7 of listA834's flags and call
- * SetBgLayersVisibility_021f4430(16). Otherwise, probably when a pattern
+ * FadeArrangementVoices(16). Otherwise, probably when a pattern
  * was picked from another record: saves the own song (gArrangementOwnSong) as
  * the undo song, CopySongPattern(own song, gMusicSong, highlighted slot,
  * selected slot) (probably copies the highlighted pattern into the
@@ -63,7 +63,7 @@ extern "C" void ConfirmSoundEditorSaveRoute(ArrangementScene *scene) {
     *(Binding *)&((MusicListControl *)scene->listControl)->callback =
         static_cast<Binding>(gArrangementCallbacks[59]);
     scene->listA834.flags &= ~128;
-    SetBgLayersVisibility_021f4430(scene, 16);
+    FadeArrangementVoices(scene, 16);
     target_021a2be4 = gArrangementHighlightedSlot;
     return;
   }
@@ -72,7 +72,7 @@ extern "C" void ConfirmSoundEditorSaveRoute(ArrangementScene *scene) {
     *(Binding *)&((MusicListControl *)scene->listControl)->callback =
         static_cast<Binding>(gArrangementCallbacks[13]);
     scene->listA834.flags &= ~128;
-    SetBgLayersVisibility_021f4430(scene, 16);
+    FadeArrangementVoices(scene, 16);
     gMusicImportPattern = gArrangementHighlightedSlot;
     return;
   }

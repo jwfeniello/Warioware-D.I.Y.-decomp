@@ -6,13 +6,14 @@
 #define DisableMainExtPalette main_02090c48_usa_m2c
 #define EncodeSignedBrightness main_0208fe4c_usa_m2c
 #define Call_02090bf0_021d45a8 main_02090c6c_usa_m2c
+#define GX_VRAMCNT_SetLCDC_ target_0208fed4
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
 typedef short s16;
 
- target_0208fed4();
+ GX_VRAMCNT_SetLCDC_();
  target_02090bf0();
 extern u16 target_020c7ca8;
 extern u16 target_021d459c;
@@ -47,7 +48,7 @@ u16 TakeAndProcessPendingFlags(u16 *arg0) {
     temp_r4 = *arg0;
     *arg0 = 0;
     target_021d45a0 |= temp_r4;
-    target_0208fed4(temp_r4);
+    GX_VRAMCNT_SetLCDC_(temp_r4);
     return temp_r4;
 }
 

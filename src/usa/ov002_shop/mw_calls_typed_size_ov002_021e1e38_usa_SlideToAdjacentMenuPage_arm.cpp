@@ -2,9 +2,9 @@
 #define SlideToAdjacentBooth ov002_021e1e38_usa_SlideToAdjacentMenuPage
 #define SetControlVisibility target_0200ea20
 #define PushShownMotionKeyframe target_0200d75c
-#define SetMenuEntryAnimationState target_021eb1ec
+#define ShowBoothSigns target_021eb1ec
 #define QueueCanvasToVramDmaCopy target_01ff87fc
-#define LoadTileResourceAt target_02008fac
+#define CopyWholeTilemap target_02008fac
 #define ClearMotion target_0200d814
 #define SetWidgetListVisibility target_020116a4
 #define ShowButtonStateAndPlaySound target_02037bd4
@@ -30,8 +30,8 @@ extern "C" {
 extern int gShopBooth, gShopKind, gShopView;
 extern Action gShopSteps[];
 void SetControlVisibility(void *, int),
-    SetMenuEntryAnimationState(ShopScene *, int, int), QueueCanvasToVramDmaCopy(CanvasSurface *, int, int, int, int),
-    LoadTileResourceAt(u8 *, int, BgLayer *), ClearMotion(u8 *),
+    ShowBoothSigns(ShopScene *, int, int), QueueCanvasToVramDmaCopy(CanvasSurface *, int, int, int, int),
+    CopyWholeTilemap(u8 *, int, BgLayer *), ClearMotion(u8 *),
     PushShownMotionKeyframe(u8 *, int, int, short, short, int),
     SetWidgetListVisibility(void *, int), ShowButtonStateAndPlaySound(ShopScene *, MenuSprite *, int, int, int),
     ChangeView(ShopScene *, int, int);
@@ -70,7 +70,7 @@ extern "C" void SlideToAdjacentBooth(ShopScene *s, MenuSprite *button) {
   }
   if (page < 0 || page >= SHOP_BOOTHS)
     return;
-  SetMenuEntryAnimationState(s, 0, 0);
+  ShowBoothSigns(s, 0, 0);
   gShopBooth = page;
   gShopView = page == 3 ? SHOP_VIEW_FOURTH_BOOTH : SHOP_VIEW_BOOTH;
   if (page < 3)
@@ -83,7 +83,7 @@ extern "C" void SlideToAdjacentBooth(ShopScene *s, MenuSprite *button) {
   *(int *)(display + 0xac) = -dx;
   *(int *)(display + 0xb0) = -dy;
   QueueCanvasToVramDmaCopy(&s->boothImages[gShopBooth], 23, 0, 0, 0x4000);
-  LoadTileResourceAt((u8 *)&gMainBg3, 0, &s->boothTilemaps[gShopBooth]);
+  CopyWholeTilemap((u8 *)&gMainBg3, 0, &s->boothTilemaps[gShopBooth]);
   s->pageWidget.x = 0;
   s->pageWidget.y = 0;
   ClearMotion(s->pageWidget.motion);

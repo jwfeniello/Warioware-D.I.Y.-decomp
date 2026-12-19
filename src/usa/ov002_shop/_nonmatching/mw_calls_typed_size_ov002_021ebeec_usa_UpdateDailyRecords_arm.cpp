@@ -11,10 +11,12 @@
 #define LoadCreationHeader target_0202bddc
 #define IsCreationFromThisSave target_0202878c
 #define ClampInt_021eaaec target_021eaaec
-#define SetRecordFlagBit target_021dfe10
+#define SetSaveFlag target_021dfe10
 #define SetItemObtainedDay target_0202a688
 #define gSaveManagerHigh target_021cad24
 #define gTutorialScript target_021cc990
+#define UpdateDailyRecords_data_021ed3bc target_021ed3bc
+#define UpdateDailyRecords_data_021ed3d4 target_021ed3d4
 /* NAMES END */
 #include "wwdiy/save.h"
 typedef unsigned int u32;
@@ -29,7 +31,7 @@ int LoadCreationHeader(SaveManager *save, CreationHeader *creation, int kind, in
 int IsCreationFromThisSave(SaveManager *save, CreationHeader *creation, int a);
 u32 RollDailyGameSales(CreationHeader *game, u16 unused, int age);
 void ClampInt_021eaaec(int *value, int min, int max);
-void SetRecordFlagBit(SaveManager *save, int bit, int value);
+void SetSaveFlag(SaveManager *save, int bit, int value);
 int GetItemStatus(SaveManager *save, int kind, int item);
 void SetItemStatus(SaveManager *save, int kind, int item, int status);
 void SetItemObtainedDay(SaveManager *save, int kind, int item, int day); /* sets obtainedDay */
@@ -39,15 +41,15 @@ extern CreationHeader gSaveWorkBuffer;   /* SaveManager.workBuffers[0] */
 extern u8 gSaveManagerHigh[];            /* SaveManagerHigh */
 extern u8 gTutorialScript[];
 extern int target_021ed24c[];            /* the pool of constants the two tables below are in */
-extern int target_021ed3bc[];            /* 50, 100, 200, 300, 400, 500 */
-extern u32 target_021ed3d4[];            /* 100, 300, 500, 1000, 2000, 3000, 4000 */
+extern int UpdateDailyRecords_data_021ed3bc[];            /* 50, 100, 200, 300, 400, 500 */
+extern u32 UpdateDailyRecords_data_021ed3d4[];            /* 100, 300, 500, 1000, 2000, 3000, 4000 */
 }
 
 #define gSave gSaveManager.record
 #define gSalesSources (target_021ed24c + 9)      /* {0, 1}: shelf slots, built-in games */
 #define gSalesCounts (target_021ed24c + 17)      /* {90, 90} */
-#define gGameSalesMedals target_021ed3bc         /* copies of one game for medals 30-35 */
-#define gBrandSalesMedals target_021ed3d4        /* copies of the brand for medals 23-29 */
+#define gGameSalesMedals UpdateDailyRecords_data_021ed3bc         /* copies of one game for medals 30-35 */
+#define gBrandSalesMedals UpdateDailyRecords_data_021ed3d4        /* copies of the brand for medals 23-29 */
 
 /* The sales tables of the save come in pairs, the player's games first and
  * the built-in ("Builtin") ones right after: table `group` of the pair. */
@@ -225,7 +227,7 @@ extern "C" int UpdateDailyRecords(void)
                 int stage = medal + 1;
                 int item;
                 int first = stage * SAVE_ITEM_ROW;
-                SetRecordFlagBit(&gSaveManager, stage + 2, 1);   /* "We just got in Jimmy T. games!" ... */
+                SetSaveFlag(&gSaveManager, stage + 2, 1);   /* "We just got in Jimmy T. games!" ... */
                 for (item = first; item < first + SAVE_ITEM_ROW; item++) {
                     if (GetItemStatus(&gSaveManager, SAVE_KIND_GAME, item) == ITEM_NONE)
                         SetItemStatus(&gSaveManager, SAVE_KIND_GAME, item, ITEM_ARRIVED);

@@ -1,283 +1,293 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitMicSampler main_02018318_usa_call
-#define OpenFileOrPanic main_02018384_usa_call
-#define DestructChannelContainer main_020184c0_usa_call
-#define ClearFields20And24 main_020184e8_usa
-#define ConstructWaveChannel main_020184f8_usa_call
+#define StartMicInput main_02018318_usa_call
+#define StopMicInput main_02018384_usa_call
+#define ConstructNoteTracker main_020184c0_usa_call
+#define ConstructByteRing main_020184e8_usa
+#define ConstructMicInput main_020184f8_usa_call
 #define DestructMicInput main_02018530_usa_call
 #define ConstructMpSRHandle main_020185d8_usa_body
-#define DoNothing_02018740 main_02018740_usa_call
+#define ResetMpSRHandleNothing main_02018740_usa_call
 #define ConstructMpSendHandle main_0201880c_usa_call
-#define ClearFields38To40 main_02018850_usa
+#define ResetMpSendHandle main_02018850_usa
 #define GetMpHandlePacketNumber main_02018a0c_usa_body
 #define ConstructMpRecvHandle main_02018b58_usa_call
-#define ClearField30Flags main_02018b8c_usa
+#define ResetMpRecvHandle main_02018b8c_usa
 #define ByteSwap16 main_02019234_usa_body
 #define ConstructMpSysSendHandle main_020196e4_usa_call
 #define ConstructMpSysRecvHandle main_02019710_usa_call
-#define DestructBlockBase_02019864 main_02019864_usa_call
-#define DestructBlockBase_02019878 main_02019878_usa_call
+#define DestructMpSysSendHandle main_02019864_usa_call
+#define DestructMpSysRecvHandle main_02019878_usa_call
 #define GetMpPeerValue main_0201a64c_usa_body
-#define StoreSwappedHalfword main_0201a73c_usa_call
-#define ClearFields0CTo14 main_0201a85c_usa
-#define FreeChannelPtrIfSet_0201a9a0 main_0201a9a0_usa_call
-#define FreeChannelPtrIfSet_0201a9c4 main_0201a9c4_usa_call
-#define GetPoolElement main_0201aa14_usa_body
+#define SetMpPacketDestMask main_0201a73c_usa_call
+#define ConstructMpPacketRing main_0201a85c_usa
+#define FreeMpBuffer main_0201a9a0_usa_call
+#define FreeMpPacketBuffer main_0201a9c4_usa_call
+#define GetMpPacketSlot main_0201aa14_usa_body
 #define ReturnZero_02093934 target_02093934
 #define PM_SetAmp target_0209bc20
-#define StopSoundStreamIfActive target_020183dc
-#define ChannelBaseDestructor_02018698 target_02018698
-#define CallChannelFreeCallback target_0201e2ac
-#define ConstructMic target_020176e8
+#define StopMicInputSampling target_020183dc
+#define MIC_Init target_0209b074
 #define InitMicSampling target_02017760
-#define FreeSampleBuffer target_02017828
+#define ConstructMic target_020176e8
+#define FreeMicSampling target_02017828
 #define InitPitchDetector target_02017ab4
 #define ResetNoteTracker target_02017e5c
-#define MIC_Init target_0209b074
+#define gMpSRHandleVtable target_020c0a28
+#define gMpSendHandleVtable target_020c0b0c
+#define gMpRecvHandleVtable target_020c0ab0
+#define gMpSysSendHandleVtable target_020c0aec
+#define gMpSysRecvHandleVtable target_020c0a40
+#define DestructMpSRHandleBase target_02018698
+#define ReleaseMpBuffer target_0201e2ac
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/mic_input.h"
+#include "wwdiy/multiplayer_calls.h"
 
-extern int ConstructMic();
-extern int InitMicSampling();
-extern int FreeSampleBuffer();
-extern int InitPitchDetector();
-extern int ResetNoteTracker();
-extern int StopSoundStreamIfActive();
-extern int target_020184c0();
-extern int target_020184e8();
-extern int target_020185d8();
-extern int ChannelBaseDestructor_02018698();
-extern int target_0201880c();
-extern int target_02018850();
-extern int target_02018b58();
-extern int target_02018b8c();
-extern int target_02019234();
-extern int CallChannelFreeCallback();
-extern int ReturnZero_02093934();
-extern int MIC_Init();
-extern int PM_SetAmp();
+/* ---- Microphone (CMic with pitch detection, MicInput) ---- */
 
-u32 * InitMicSampler(u32 *a1)
+void StopMicInputSampling(MicInput *mic);
+int ReturnZero_02093934(void);         /* always 0; probably "runs on a DSi" */
+void PM_SetAmp(int on);                /* power of the microphone's amplifier */
+void MIC_Init(void);
+void InitMicSampling(MicInput *mic, int rate, int bufferCount, int arg3, int arg4);
+MicInput *ConstructMic(MicInput *mic);
+void FreeMicSampling(MicInput *mic);
+void InitPitchDetector(void *detector);
+void ResetNoteTracker(NoteTracker *tracker);
+NoteTracker *target_020184c0(NoteTracker *tracker); /* ConstructNoteTracker, below */
+void target_020184e8(ByteRing *ring);               /* ConstructByteRing, below */
+extern void *target_020c0904[];
+#define gMicVtable target_020c0904
+
+/* Switches the microphone on and prepares sampling (4000 is the rate, the
+ * other numbers size the sample buffer). */
+void StartMicInput(MicInput *mic)
 {
-  int v2;
-  int v3;
-
-  v2 = StopSoundStreamIfActive();
-  v3 = ReturnZero_02093934(v2);
-  if ( v3 == 0 )
-    v3 = PM_SetAmp(0);
-  if ( ReturnZero_02093934(v3) == 0 )
-  {
+  StopMicInputSampling(mic);
+  if (ReturnZero_02093934() == 0)
+    PM_SetAmp(0);
+  if (ReturnZero_02093934() == 0) {
     MIC_Init();
     PM_SetAmp(1);
   }
-  InitMicSampling(a1, 4000, 64, 3, 2);
-  a1[1036] = 0;
-  return a1 + 1024;
+  InitMicSampling(mic, 4000, 64, 3, 2);
+  mic->frames = 0;
 }
 
-int OpenFileOrPanic()
+/* Switches the microphone off. */
+void StopMicInput(MicInput *mic)
 {
-  int v0;
-  int result;
-
-  v0 = StopSoundStreamIfActive();
-  result = ReturnZero_02093934(v0);
-  if ( result == 0 )
-    return PM_SetAmp(0);
-  return result;
-}
-
-int  DestructChannelContainer(int a1)
-{
-  target_020184e8(a1 + 12);
-  target_020184e8(a1 + 52);
-  ResetNoteTracker(a1);
-  return a1;
-}
-
-void ClearFields20And24(u32 arg0)
-{
-    *(volatile u32 *)(arg0 + 0x24u) = 0u;
-    *(volatile u32 *)(arg0 + 0x20u) = 0u;
-}
-
-int  ConstructWaveChannel(int a1)
-{
-  ConstructMic(a1);
-  InitPitchDetector((u32 *)(a1 + 48));
-  target_020184c0(a1 + 4052);
-  *(u8 *)(a1 + 4148) &= ~1u;
-  return a1;
-}
-
-u32 * DestructMicInput(u32 *a1)
-{
-  int v2;
-
-  v2 = StopSoundStreamIfActive((int)a1);
-  if ( ReturnZero_02093934(v2) == 0 )
+  StopMicInputSampling(mic);
+  if (ReturnZero_02093934() == 0)
     PM_SetAmp(0);
-  *a1 = 0x20c0904u;
-  FreeSampleBuffer((int)a1);
-  return a1;
 }
 
-void ConstructMpSRHandle(u32 arg0)
+/* The constructor of the note tracker: both rings empty, silent. */
+NoteTracker *ConstructNoteTracker(NoteTracker *tracker)
 {
-    *(volatile u32 *)arg0 = 0x20c0a28u;
-    *(volatile u32 *)(arg0 + 4u) = 0u;
-    *(volatile u32 *)(arg0 + 8u) = 0u;
-    *(volatile u32 *)(arg0 + 0xcu) = 0u;
-    *(volatile u8 *)(arg0 + 0x20u) = 0u;
-    *(volatile u8 *)(arg0 + 0x21u) = 0u;
-    *(volatile u32 *)(arg0 + 0x1cu) = 0u;
-    *(volatile u32 *)(arg0 + 0x24u) = 0u;
+  target_020184e8(&tracker->notes);
+  target_020184e8(&tracker->modes);
+  ResetNoteTracker(tracker);
+  return tracker;
 }
 
-void DoNothing_02018740(void)
+/* The constructor of a ring of bytes: empty. */
+void ConstructByteRing(ByteRing *ring)
+{
+  ring->next = 0;
+  ring->count = 0;
+}
+
+/* The constructor of the microphone input; sampling is off. */
+MicInput *ConstructMicInput(MicInput *mic)
+{
+  ConstructMic(mic);
+  InitPitchDetector(mic->pitchDetector);
+  target_020184c0(&mic->tracker);
+  mic->enabled = 0;
+  return mic;
+}
+
+/* The destructor: the microphone goes off, its sample buffer is freed. */
+MicInput *DestructMicInput(MicInput *mic)
+{
+  StopMicInputSampling(mic);
+  if (ReturnZero_02093934() == 0)
+    PM_SetAmp(0);
+  mic->vtable = gMicVtable;
+  FreeMicSampling(mic);
+  return mic;
+}
+
+/* ---- Local wireless: the transfer handles ---- */
+
+extern const MpHandleVtable gMpSRHandleVtable;        /* IMpSRHandle */
+extern const MpHandleVtable gMpSendHandleVtable;        /* IMpSendHandle */
+extern const MpHandleVtable gMpRecvHandleVtable;        /* IMpRecvHandle */
+extern const MpHandleVtable gMpSysSendHandleVtable;        /* CSysSendHandle */
+extern const MpHandleVtable gMpSysRecvHandleVtable;        /* CSysRecvHandle */
+int target_02019234(int value);                     /* ByteSwap16, below */
+
+/* IMpSRHandle's constructor: idle, nothing to transfer. */
+MpSRHandle *ConstructMpSRHandle(MpSRHandle *handle)
+{
+  handle->vtable = &gMpSRHandleVtable;
+  handle->state = MP_HANDLE_IDLE;
+  handle->size = 0;
+  handle->progress = 0;
+  handle->finished = 0;
+  handle->succeeded = 0;
+  handle->windowSize = 0;
+  handle->doneMask = 0;
+  return handle;
+}
+
+/* IMpSRHandle's reset (vtable): nothing more to clear. */
+void ResetMpSRHandleNothing(void)
 {
 }
 
-u32 * ConstructMpSendHandle(u32 *a1)
+/* IMpSendHandle's constructor: port 0, to every AID. */
+MpSendHandle *ConstructMpSendHandle(MpSendHandle *sender)
 {
-  target_020185d8((int)a1);
-  *a1 = 0x20c0b0cu;
-  a1[10] = 0;
-  a1[11] = 0;
-  a1[12] = 1;
-  a1[13] = 0xFFFF;
-  target_02018850(a1);
-  return a1;
+  target_020185d8(&sender->base);                   /* ConstructMpSRHandle, above */
+  sender->base.vtable = &gMpSendHandleVtable;
+  sender->port = 0;
+  sender->aid = 0;
+  sender->field30 = 1;
+  sender->destMask = 0xFFFF;
+  target_02018850(sender);                          /* ResetMpSendHandle, below */
+  return sender;
 }
 
-void ClearFields38To40(u32 arg0)
+/* A sender's reset: no window acknowledged, the resend timer at 0. */
+void ResetMpSendHandle(MpSendHandle *sender)
 {
-    *(volatile u32 *)(arg0 + 0x38u) = 0u;
-    *(volatile u32 *)(arg0 + 0x3cu) = 0u;
-    *(volatile u32 *)(arg0 + 0x40u) = 0u;
+  *(unsigned *)sender->pad38 = 0;
+  sender->windowAckMask = 0;
+  sender->retryTimer = 0;
 }
 
-int  GetMpHandlePacketNumber(u32 *a1)
+/* The number of the next packet, counted from the start of the transfer. */
+unsigned GetMpHandlePacketNumber(const MpSRHandle *handle)
 {
-  return a1[5] + a1[7] * a1[6];
+  return handle->packetIndex + handle->windowSize * handle->window;
 }
 
-u32 * ConstructMpRecvHandle(u32 *a1)
+/* IMpRecvHandle's constructor: port 0, from AID 0. */
+MpRecvHandle *ConstructMpRecvHandle(MpRecvHandle *receiver)
 {
-  target_020185d8((int)a1);
-  *a1 = 0x20c0ab0u;
-  a1[10] = 0;
-  a1[11] = 0;
-  target_02018b8c(a1);
-  return a1;
+  target_020185d8(&receiver->base);                 /* ConstructMpSRHandle, above */
+  receiver->base.vtable = &gMpRecvHandleVtable;
+  receiver->port = 0;
+  receiver->aid = 0;
+  target_02018b8c(receiver);                        /* ResetMpRecvHandle, below */
+  return receiver;
 }
 
-void ClearField30Flags(u32 arg0)
+/* A receiver's reset: no tag, no sender has claimed it, no gap. */
+void ResetMpRecvHandle(MpRecvHandle *receiver)
 {
-    *(volatile u32 *)(arg0 + 0x30u) = 0u;
-    *(volatile u8 *)(arg0 + 0x34u) = 0u;
-    *(volatile u8 *)(arg0 + 0x35u) = 0u;
+  receiver->tag = 0;
+  receiver->claimed = 0;
+  receiver->skipped = 0;
 }
 
-u32 ByteSwap16(u32 arg0)
+/* Swaps the two bytes of a 16-bit number. */
+unsigned short ByteSwap16(int value)
 {
-    return ((((((s32)arg0 >> 8) & 0xffu) | ((arg0 << 8) & 0xff00u)) << 16) >> 16);
+  return ((value >> 8) & 0xff) | ((value << 8) & 0xff00);
 }
 
-u32 * ConstructMpSysSendHandle(u32 *a1)
+/* CSysSendHandle's constructor; the manager sets itself afterwards. */
+MpSysSendHandle *ConstructMpSysSendHandle(MpSysSendHandle *sender)
 {
-  target_0201880c(a1);
-  *a1 = 0x20c0aecu;
-  a1[18] = 0;
-  a1[19] = 0;
-  return a1;
+  target_0201880c(&sender->send);                   /* ConstructMpSendHandle, above */
+  sender->send.base.vtable = &gMpSysSendHandleVtable;
+  sender->record = 0;
+  sender->sequence = 0;
+  return sender;
 }
 
-u32 * ConstructMpSysRecvHandle(u32 *a1)
+/* CSysRecvHandle's constructor: no record received yet. */
+MpSysRecvHandle *ConstructMpSysRecvHandle(MpSysRecvHandle *receiver)
 {
-  target_02018b58(a1);
-  *a1 = 0x20c0a40u;
-  a1[14] = 0;
-  a1[21] = 0;
-  a1[22] = -1;
-  return a1;
+  target_02018b58(&receiver->recv);                 /* ConstructMpRecvHandle, above */
+  receiver->recv.base.vtable = &gMpSysRecvHandleVtable;
+  receiver->manager = 0;
+  receiver->sequence = 0;
+  receiver->lastSequence = -1;
+  return receiver;
 }
 
-u32 * DestructBlockBase_02019864(u32 *a1)
+/* CSysSendHandle's destructor, then CSysRecvHandle's. */
+MpSRHandle *DestructMpSysSendHandle(MpSRHandle *handle)
 {
-  ChannelBaseDestructor_02018698(a1);
-  return a1;
+  DestructMpSRHandleBase(handle);
+  return handle;
 }
 
-u32 * DestructBlockBase_02019878(u32 *a1)
+MpSRHandle *DestructMpSysRecvHandle(MpSRHandle *handle)
 {
-  ChannelBaseDestructor_02018698(a1);
-  return a1;
+  DestructMpSRHandleBase(handle);
+  return handle;
 }
 
-int  GetMpPeerValue(int a1, unsigned int a2)
-{
-  int v2;
+/* ---- The send/receive manager ---- */
 
-  if ( a2 < 0x10 && *(u8 *)((v2 = a1 + 12 * a2) + 5408) != 0 )
-    return *(unsigned short *)(v2 + 5410);
+/* The number a connected peer announced (MpPeer.value), 0 if there is no
+ * such peer. */
+int GetMpPeerValue(MpSRMgr *manager, unsigned int aid)
+{
+  if (aid < MP_MAX_PEERS && manager->peers[aid].connected != 0)
+    return manager->peers[aid].value;
   else
     return 0;
 }
 
-int  StoreSwappedHalfword(unsigned short *a1, int a2, int a3)
+/* Writes the second header word of a parent's packet: the AIDs it is for.
+ * With `reverseBytes` it is stored byte-swapped. */
+void SetMpPacketDestMask(const unsigned short *destMask, MpPacket *packet, int reverseBytes)
 {
-  int result;
+  int value = *destMask;
 
-  result = *a1;
-  if ( a3 != 0 )
-    result = target_02019234(result);
-  *(u16 *)(a2 + 2) = result;
-  return result;
+  if (reverseBytes != 0)
+    value = target_02019234(value);                 /* ByteSwap16, above */
+  *(unsigned short *)packet->payload = value;
 }
 
-void ClearFields0CTo14(u32 arg0)
+/* Manager: no buffers for received packets (the constructor). */
+void ConstructMpPacketRing(MpSRMgr *manager)
 {
-    *(volatile u32 *)(arg0 + 0xcu) = 0u;
-    *(volatile u32 *)(arg0 + 0x10u) = 0u;
-    *(volatile u32 *)(arg0 + 0x14u) = 0u;
+  manager->packetData = 0;
+  manager->packetAids = 0;
+  manager->packetSizes = 0;
 }
 
-int  FreeChannelPtrIfSet_0201a9a0(int result, u32 *a2)
+/* Free a buffer of the session if there is one and clear the pointer. Two
+ * copies, probably one for each type of buffer of a template. */
+void FreeMpBuffer(MpMgr *session, void **buffer)
 {
-  if ( *a2 != 0 )
-  {
-    CallChannelFreeCallback(result);
-    *a2 = 0;
-    return 0;
+  if (*buffer != 0) {
+    ReleaseMpBuffer(session, *buffer);
+    *buffer = 0;
   }
-  return result;
 }
 
-int  FreeChannelPtrIfSet_0201a9c4(int result, u32 *a2)
+void FreeMpPacketBuffer(MpMgr *session, void **buffer)
 {
-  if ( *a2 != 0 )
-  {
-    CallChannelFreeCallback(result);
-    *a2 = 0;
-    return 0;
+  if (*buffer != 0) {
+    ReleaseMpBuffer(session, *buffer);
+    *buffer = 0;
   }
-  return result;
 }
 
-int  GetPoolElement(u32 *a1, unsigned int a2)
+/* The data of slot `slot` of the ring of received packets, 0 if there is
+ * no such slot. */
+unsigned char *GetMpPacketSlot(const MpSRMgr *manager, unsigned int slot)
 {
-  int v2;
-
-  v2 = a1[3];
-  if ( v2 != 0 && a2 < a1[6] )
-    return v2 + a1[7] * a2;
+  if (manager->packetData != 0 && slot < manager->packetSlots)
+    return manager->packetData + manager->packetSlotSize * slot;
   else
     return 0;
 }

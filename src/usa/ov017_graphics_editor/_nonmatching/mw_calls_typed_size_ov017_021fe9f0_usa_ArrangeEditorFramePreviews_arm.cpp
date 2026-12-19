@@ -7,7 +7,7 @@
 #define gNoCallback target_020bfc00
 #define PushMotionKeyframe target_0200d78c
 #define GetObjectSize target_02030fec
-#define CountObjectAnimations target_02031408
+#define CountObjectArts target_02031408
 #define GetObjectArtFrameCount target_02031458
 #define GetObjectArtRate target_020310a4
 #define _s32_div_f target_020b3f68
@@ -26,7 +26,7 @@ extern u32 gNoCallback[];
 extern u32 target_02205524[];
 extern s32 target_022010b8[];
 int GetObjectSize(u8 *ctx, int a);
-int CountObjectAnimations(u8 *ctx, int a);
+int CountObjectArts(u8 *ctx, int a);
 int GetObjectArtFrameCount(u8 *ctx, int a, int b);
 int GetObjectArtRate(u8 *ctx, int a, int b);
 int _s32_div_f(int a, int b);
@@ -38,6 +38,9 @@ void PushMotionKeyframe(u8 *obj, u16 frame, int a, int b, int c, int d, int e);
 
 #define FLD(p, off, T) (*(T *)((u8 *)(p) + (off)))
 
+/* Places a moving preview of each used animation of the object on the top
+ * screen, one to four of them centred, each with the marks of its cels and
+ * played at its own speed. */
 extern "C" void ArrangeEditorFramePreviews(u8 *self)
 {
     int size, count, shown, i, j, frames;
@@ -48,7 +51,7 @@ extern "C" void ArrangeEditorFramePreviews(u8 *self)
     }
     SetControlVisibility(self + 0xc3b8, 1);
     size = GetObjectSize(gSaveWriteRecord, gGraphicsSelectorObject);
-    count = CountObjectAnimations(gSaveWriteRecord, gGraphicsSelectorObject);
+    count = CountObjectArts(gSaveWriteRecord, gGraphicsSelectorObject);
     shown = 0;
     for (i = 0; i < 4; i++) {
         u8 *panel = self + 0xc490 + i * 0xd8;

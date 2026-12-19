@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShutdownSceneThread ov020_021e08a8_usa_cppvirtual
 #define WakeThreadIfNotDone target_020933e0
-#define WakeThreadLocked target_020934dc
+#define OS_WakeupThreadDirect target_020934dc
 #define FreeHeapLocked target_0200274c
 #define OS_IsThreadTerminated target_02093410
 /* NAMES END */
@@ -24,7 +24,7 @@ struct SceneControl {
 extern "C" int FreeHeapLocked(...);
 extern "C" int WakeThreadIfNotDone(...);
 extern "C" int OS_IsThreadTerminated(...);
-extern "C" int WakeThreadLocked(...);
+extern "C" int OS_WakeupThreadDirect(...);
 
 /* Frees `buffer` if it is set and clears it. */
 #define FREE_BUFFER(buffer) \
@@ -33,12 +33,12 @@ extern "C" int WakeThreadLocked(...);
     (buffer) = 0; \
   }
 
-/* If the scene's thread has not terminated, calls WakeThreadLocked and
+/* If the scene's thread has not terminated, calls OS_WakeupThreadDirect and
  * WakeThreadIfNotDone on it (probably to end it and wait). Then calls slot 9
  * of the control and frees the scene's ten heap blocks. */
 extern "C" void ShutdownSceneThread(MicrogamePlay *play) {
   if (OS_IsThreadTerminated(play->thread) == 0) {
-    WakeThreadLocked(play->thread);
+    OS_WakeupThreadDirect(play->thread);
     WakeThreadIfNotDone(play->thread);
   }
   ((SceneControl *)play->control)->method_9();

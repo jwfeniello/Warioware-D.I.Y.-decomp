@@ -4,7 +4,7 @@
 #define HandleTextColorModeTag target_0200b8a0
 #define gTouchInput target_020c97d8
 #define gKeyInput target_020c975c
-#define IsTouchDown target_020059d8
+#define WasTouchPressed target_020059d8
 #define PlaySoundEffect target_02005ba4
 #define ClampByteMax target_02043a90
 #define ReadMessageGlyph target_02042ebc
@@ -23,7 +23,7 @@ typedef unsigned int u32;
 extern "C" {
 extern u8 gTouchInput[];
 extern u8 gKeyInput[];
-int IsTouchDown(void *);
+int WasTouchPressed(void *);
 void PlaySoundEffect(void *, int);
 /* Redraws the window's frame `width` columns wide (-1: closed). */
 void DrawMessageWindowFrame(MessageWindow *, int width);
@@ -48,7 +48,7 @@ void UpdateMessageWindow(MessageWindow *window) {
     columns = MESSAGE_WINDOW_WIDE_COLUMNS;
   if (MESSAGE_WINDOW_BITS(window)->stopped)
     return;
-  if (IsTouchDown(gTouchInput) != 0 || (*(u32 *)(gKeyInput + 4) & 1)) {
+  if (WasTouchPressed(gTouchInput) != 0 || (*(u32 *)(gKeyInput + 4) & 1)) {
     if (!MESSAGE_WINDOW_BITS(window)->paused) {
       MESSAGE_WINDOW_BITS(window)->skip = 1;
     } else {

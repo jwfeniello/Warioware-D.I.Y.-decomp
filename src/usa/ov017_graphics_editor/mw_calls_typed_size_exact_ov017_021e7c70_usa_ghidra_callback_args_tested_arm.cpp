@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowGraphicsEditorConfirmPrompt ov017_021e7c70_usa_ghidra_callback_args
 #define gPaintScreenCallbacks target_02202600
-#define ClosePromptAndRestoreState target_021eca38
+#define PrepareEditorPrompt target_021eca38
 #define GetMessageString target_0200c3cc
 #define ShowSizedPromptChoice2 target_02038a28
 #define gMessageBank target_021a2760
@@ -73,7 +73,7 @@ s32 FinishGraphicsToolStep_021f4ea4(GraphicsEditor *);
 void ShowButtonStateAndPlaySound(GraphicsEditor *, u32 *, int, int, int);
 void ApplyGraphicsSelection(GraphicsEditor *);
 void EnableGraphicsEditorLayerFlags(GraphicsEditor *);
-void ClosePromptAndRestoreState(GraphicsEditor *);
+void PrepareEditorPrompt(GraphicsEditor *);
 u8 *GetMessageString(void *, int);
 void ShowSizedPromptChoice2(GraphicsEditor *, u8 *, u8 *, int, Key, Key, Callback);
 void InitTextStringBuffer(Text *);
@@ -117,14 +117,14 @@ extern "C" void ShowGraphicsEditorConfirmPrompt(GraphicsEditor *editor, u32 *but
     case GRAPHICS_EDIT_BACKGROUND:
         ShowSizedPromptChoice2(editor, (u8 *)&editor->tilemaps[9], GetMessageString(gMessageBank, 0xe0014), 0x200,
                         KeyAdj(gPaintScreenCallbacks.k268), KeyAdj(gPaintScreenCallbacks.k260), 0);
-        ClosePromptAndRestoreState(editor);
+        PrepareEditorPrompt(editor);
         break;
     case GRAPHICS_EDIT_BACKGROUND_PART:
     case GRAPHICS_EDIT_OBJECT_PART:
     case GRAPHICS_EDIT_COMIC_PANEL_PART:
         ShowSizedPromptChoice2(editor, (u8 *)&editor->tilemaps[9], GetMessageString(gMessageBank, 0xe0015), 0x200,
                         KeyAdj(gPaintScreenCallbacks.k258), KeyAdj(gPaintScreenCallbacks.k250), 0);
-        ClosePromptAndRestoreState(editor);
+        PrepareEditorPrompt(editor);
         break;
     case GRAPHICS_EDIT_OBJECT:
         InitTextStringBuffer(&text);
@@ -132,13 +132,13 @@ extern "C" void ShowGraphicsEditorConfirmPrompt(GraphicsEditor *editor, u32 *but
         ExpandTextMarkers(&text, GetMessageString(gMessageBank, 0xe001a));
         ShowSizedPromptChoice2(editor, (u8 *)&editor->tilemaps[9], text.str, 0x200,
                         KeyAdj(gPaintScreenCallbacks.k4c8), KeyAdj(gPaintScreenCallbacks.k4b8), 0);
-        ClosePromptAndRestoreState(editor);
+        PrepareEditorPrompt(editor);
         FreeTextStringBuffer(&text);
         break;
     case GRAPHICS_EDIT_COMIC_PANEL:
         ShowSizedPromptChoice2(editor, (u8 *)&editor->tilemaps[9], GetMessageString(gMessageBank, gGraphicsEditFrame + 0xe0016), 0x200,
                         KeyAdj(gPaintScreenCallbacks.k238), KeyAdj(gPaintScreenCallbacks.k4a0), 0);
-        ClosePromptAndRestoreState(editor);
+        PrepareEditorPrompt(editor);
         break;
     }
 }

@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define swap_byte main_02071460_usa_call
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -15,7 +18,7 @@ char * main_020531cc_usa_body(char *result, char *a2)
   return result;
 }
 
-char * main_02071460_usa_call(char *result, char *a2)
+char * swap_byte(char *result, char *a2)
 {
   char v2;
 

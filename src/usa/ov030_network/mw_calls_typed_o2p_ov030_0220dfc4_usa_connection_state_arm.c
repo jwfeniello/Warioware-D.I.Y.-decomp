@@ -1,7 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define WCM_GetPhase target_020856c0
 #define SearchAround target_0220e254
 #define SearchDifferentChannel target_0220e340
 #define SearchStealth target_0220e468
+#define DWCi_AC_GetMemPtr target_0220c9b8
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -12,14 +14,14 @@ typedef unsigned char byte;
 typedef int bool;
 typedef unsigned char undefined;
 
-extern s32 target_020856c0();
+extern s32 WCM_GetPhase();
 extern u32 target_0220ca70();
 extern u8 target_0220e204();
 extern u8 SearchAround();
 extern u8 SearchDifferentChannel();
 extern u8 SearchStealth();
 extern u8 target_0220e64c();
-extern void * target_0220c9b8();
+extern void * DWCi_AC_GetMemPtr();
 
 int ov030_0220dfc4_usa_connection_state(void)
 
@@ -29,9 +31,9 @@ int ov030_0220dfc4_usa_connection_state(void)
   int uVar2;
   int iVar3;
   
-  arg0 = target_0220c9b8(0x10);
+  arg0 = DWCi_AC_GetMemPtr(0x10);
   uVar2 = target_0220ca70();
-  iVar3 = target_020856c0();
+  iVar3 = WCM_GetPhase();
   if (uVar2 == 2 && iVar3 == 3) {
     bVar1 = target_0220e204(arg0);
     uVar2 = (uint)bVar1;

@@ -5,7 +5,7 @@
 #define ConstructDisplayContainerB target_0200feb4
 #define DestructSprite target_02012898
 #define ConstructTilemap target_02008c18
-#define InitSoundHandle target_02005b54
+#define ConstructSoundPlayer target_02005b54
 #define SetKeyRepeat target_02004f40
 #define ConstructDisplayObjectB target_0200dcd0
 #define ConstructDisplayButton target_02011b58
@@ -13,19 +13,22 @@
 #define DestructDisplayButton target_020129c0
 #define gKeyInput target_020c975c
 #define ConstructTask target_0200138c
-#define DestroySoundHandle target_02005b70
+#define DestructSoundPlayer target_02005b70
 #define ConstructSpriteEx2 target_020119c8
 #define ConstructDisplayFade target_02011f90
 #define DestructSpriteEx2 target_02012968
 #define ConstructBitmapData target_02012a90
 #define InitTileLayer target_0201683c
 #define InitHelpText target_02016fac
-#define ConstructWaveChannel target_020184f8
+#define ConstructMicInput target_020184f8
 #define ConstructTempoTiming target_020346c0
 #define ConstructSceneBase target_02035084
 #define ConstructMask target_02045d24
 #define ConstructEventProc target_02046ad8
 #define InitializeSongGenerator target_021f7b48
+#define gNoteEditorVtable target_02207f6c
+#define vtable_CGTSEditor target_02207fcc
+#define vtable_CGTSEditor_0220803c target_0220803c
 #define ConstructSoundMenuControl_021de6f0 target_021de6f0
 /* NAMES END */
 typedef unsigned int u32;
@@ -37,8 +40,8 @@ typedef signed char s8;
 
 s32 ConstructTask();
 s32 SetKeyRepeat();
-s32 InitSoundHandle();
-s32 DestroySoundHandle();
+s32 ConstructSoundPlayer();
+s32 DestructSoundPlayer();
 s32 ConstructTilemap();
 s32 ConstructDisplayObjectB();
 s32 ConstructDisplayContainerB();
@@ -53,7 +56,7 @@ s32 DestructDisplayButton();
 s32 ConstructBitmapData();
 s32 InitTileLayer();
 s32 InitHelpText();
-s32 ConstructWaveChannel();
+s32 ConstructMicInput();
 s32 ConstructTempoTiming();
 s32 ConstructSceneBase();
 s32 ConstructMask();
@@ -61,9 +64,9 @@ s32 ConstructEventProc();
 s32 InitializeSongGenerator();
 extern u8 gKeyInput[];
 extern u8 target_02207d8c[];
-extern u8 target_02207f6c[]; /* vtable at 0 */
-extern u8 target_02207fcc[]; /* vtable at 0x38 */
-extern u8 target_0220803c[]; /* vtable at 0x30548 */
+extern u8 gNoteEditorVtable[]; /* vtable at 0 */
+extern u8 vtable_CGTSEditor[]; /* vtable at 0x38 */
+extern u8 vtable_CGTSEditor_0220803c[]; /* vtable at 0x30548 */
 extern s32 ConstructSoundMenuControl_021de6f0();
 typedef s32 Function();
 void ConstructArrayElements(void *, unsigned, unsigned, Function *, Function *);
@@ -82,9 +85,9 @@ NoteEditor *ConstructSoundEditorScene_021e039c(NoteEditor *editor)
   s32 row;
   ConstructTask(&editor->vtable30548);
   ConstructSceneBase(editor, target_02207d8c);
-  *((void **) &editor->vtable) = target_02207f6c;
-  *((void **) &editor->vtable30548) = target_0220803c;
-  *((void **) &editor->vtable38) = target_02207fcc;
+  *((void **) &editor->vtable) = gNoteEditorVtable;
+  *((void **) &editor->vtable30548) = vtable_CGTSEditor_0220803c;
+  *((void **) &editor->vtable38) = vtable_CGTSEditor;
   ConstructTilemap(&editor->images[0]);
   ConstructTilemap(&editor->images[1]);
   ConstructTilemap(&editor->images[2]);
@@ -146,16 +149,16 @@ NoteEditor *ConstructSoundEditorScene_021e039c(NoteEditor *editor)
   ConstructMask(editor->sceneObject);
   ConstructSpriteB(&editor->widget23000);
   ConstructEventProc(editor->textPanel);
-  InitSoundHandle(&editor->soundEffects);
-  InitSoundHandle(&editor->sound23484);
-  ConstructArrayElements(editor->trackSounds, MUSIC_MELODIC_TRACKS, 8, InitSoundHandle, DestroySoundHandle);
-  InitSoundHandle(&editor->trackSounds[MUSIC_RHYTHM_TRACK]);
+  ConstructSoundPlayer(&editor->soundEffects);
+  ConstructSoundPlayer(&editor->sound23484);
+  ConstructArrayElements(editor->trackSounds, MUSIC_MELODIC_TRACKS, 8, ConstructSoundPlayer, DestructSoundPlayer);
+  ConstructSoundPlayer(&editor->trackSounds[MUSIC_RHYTHM_TRACK]);
   ConstructSoundMenuControl_021de6f0(&editor->picker);
   ConstructTempoTiming(&editor->timing);
   InitTileLayer(editor->object2BE6C);
   ConstructBitmapData(editor->imageBuffer);
   InitHelpText(editor->audioStream);
-  ConstructWaveChannel(editor->micInput);
+  ConstructMicInput(editor->micInput);
   InitializeSongGenerator(&editor->generator);
   step = 0;
   editor->paletteHandle = 0;

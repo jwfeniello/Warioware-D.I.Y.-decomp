@@ -35,6 +35,9 @@ extern "C" void UpdateJobSavedButton(void *p, s32 v);
 #define S(x) (*(s32 *)(x))
 #define OBJ(k) (base + (k) * 0x170)
 
+/* Draws the rows of the job list from job `n` on: the four shown and the
+ * one above and below them. A row has its number, its name, its picture and
+ * a mark for a new or finished job; a locked job shows only its number. */
 extern "C" void DrawJobListRows(u8 *p, s32 n)
 {
     u8 mode = B(gCompanyRoom);

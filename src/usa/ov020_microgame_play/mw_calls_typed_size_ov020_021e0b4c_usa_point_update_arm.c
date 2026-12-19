@@ -1,14 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define QuitPlaySession ov020_021e0b4c_usa_point_update
 #define StartDisplayFade target_02012198
-#define ReleaseHandle_0208c230 target_0208c230_a2
+#define NNS_SndPlayerStopSeq target_0208c230_a2
 #define ClearMotion target_0200d814
 /* NAMES END */
 #include "wwdiy/microgame_play.h"
 
 /* Widget field: its animation (GraphicsWidget.motion). */
 #define WIDGET_MOTION 0x24
-/* ReleaseHandle_0208c230 argument: probably the fade-out frames. */
+/* NNS_SndPlayerStopSeq argument: probably the fade-out frames. */
 #define MUSIC_FADE_FRAMES 30
 /* StartDisplayFade colour argument of the closing fade. */
 #define FADE_SINGLE 1
@@ -16,7 +16,7 @@
 
 void ClearMotion();
 void StartDisplayFade();
-extern void ReleaseHandle_0208c230(void *, int);
+extern void NNS_SndPlayerStopSeq(void *, int);
 
 /* Step table entry PLAY_STEP_QUIT, run when a quit button's pressed
  * animation ends: updates the button's animation, stops the steps, fades
@@ -25,7 +25,7 @@ extern void ReleaseHandle_0208c230(void *, int);
 void QuitPlaySession(MicrogamePlay *play, int button) {
     ClearMotion(button + WIDGET_MOTION);
     play->stepList.step = gNoCallback;
-    ReleaseHandle_0208c230(play->music, MUSIC_FADE_FRAMES);
+    NNS_SndPlayerStopSeq(play->music, MUSIC_FADE_FRAMES);
     if (gPlayMode == PLAY_MODE_SINGLE) {
         StartDisplayFade(&play->fade, 2, FADE_SINGLE, 1, 1);
     } else {

@@ -14,7 +14,7 @@ extern "C" {
 // data_021a0ba8: two OAM managers of 0x30 bytes, [0] the main screen's and
 // [1] the sub screen's (NNS_G2dEntryOamManExOam).
 extern u8 gOamManagers[];
-// data_021a1b70: `count` (+0xb98) counts the OAM entries added this frame.
+// BuildObjectSpriteAttributes_bss_021a1b70: `count` (+0xb98) counts the OAM entries added this frame.
 struct OamCount { u8 pad[0xb98]; u32 count; };
 extern OamCount target_021a1b70;
 u32 GetObjectFrameTile(u8 *game, u32 object, u32 art, u32 frame);

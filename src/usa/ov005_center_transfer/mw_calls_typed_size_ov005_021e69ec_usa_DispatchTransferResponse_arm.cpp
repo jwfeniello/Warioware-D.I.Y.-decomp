@@ -6,7 +6,7 @@
 #define gCenterStepSendProductKind_2 target_02205f80
 #define gCenterStepSendRequestedKind target_02205f78
 #define gMpMgr target_021a2b34
-#define GetTransferChannelChecked target_0201d91c
+#define GetMpSRMgr target_0201d91c
 #define BeginReceiving target_021e7ab0
 #define WithdrawSentCommand target_021e6cbc
 #define SendLinkCommand target_021ff748
@@ -35,7 +35,7 @@ extern "C" SceneCallback gCenterStepSendRequestedKind;
 #define kSendRequestedKind gCenterStepSendRequestedKind  /* 021e7354 */
 extern "C" {
 extern int gMpMgr;
-void GetTransferChannelChecked(int manager), BeginReceiving(CenterScene *), ResetMpHandle(void *handle);
+void GetMpSRMgr(int manager), BeginReceiving(CenterScene *), ResetMpHandle(void *handle);
 }
 
 /* Takes the partner's command, if one is there:
@@ -47,7 +47,7 @@ void GetTransferChannelChecked(int manager), BeginReceiving(CenterScene *), Rese
  * The host ignores SEND and REQUEST while its own command is open. Then
  * looks after the own command's sender. */
 extern "C" void HandlePartnerCommand(CenterScene *scene) {
-  GetTransferChannelChecked(gMpMgr);
+  GetMpSRMgr(gMpMgr);
   switch ((unsigned char)ReadPartnerCommand(scene->link, 1)) {
   case CENTER_LINK_NONE:
     break;

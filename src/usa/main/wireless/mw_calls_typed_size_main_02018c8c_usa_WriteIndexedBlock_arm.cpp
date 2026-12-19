@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReceiveSimplePacket main_02018c8c_usa_WriteIndexedBlock
 #define MpAssertFailed target_0201856c
-#define ClampBlockSizeB target_02018d64
+#define GetSimpleRecvOffset target_02018d64
 #define GetMpHandlePacketNumber target_02018a0c
 #define SetMpHandleProgress target_02018b30
 #define IsExpectedPacket target_02018ba0
@@ -14,11 +14,12 @@ extern "C" {
 void MpAssertFailed(int line);
 U GetMpHandlePacketNumber(MpSimpleRecvHandle *);
 /* byte offset of a packet: packet * packetSize, clamped to size */
-U ClampBlockSizeB(MpSimpleRecvHandle *, U packet);
+U GetSimpleRecvOffset(MpSimpleRecvHandle *, U packet);
 void SetMpHandleProgress(MpSimpleRecvHandle *, U progress);
 int IsExpectedPacket(MpSimpleRecvHandle *, U packet);
 void MemCopyAsm(const void *source, void *destination, U size);
 }
+/* std::min, as a reference like the matched code has it. */
 static inline const U &smaller(const U &a, const U &b) { return a < b ? a : b; }
 
 /* CMpSimpleRecvHandle's receive function (vtable slot 4): when `packet` is
@@ -29,7 +30,7 @@ extern "C" void ReceiveSimplePacket(MpSimpleRecvHandle *receiver, u8 *data, U si
                                   U packet) {
   MpSRHandle *base = &receiver->recv.base;
   if (IsExpectedPacket(receiver, packet)) {
-    U offset = ClampBlockSizeB(receiver, base->windowSize * base->window + packet);
+    U offset = GetSimpleRecvOffset(receiver, base->windowSize * base->window + packet);
     U count = smaller(receiver->bufferSize - offset, size);
     if (!count)
       MpAssertFailed(829);
@@ -37,6 +38,6 @@ extern "C" void ReceiveSimplePacket(MpSimpleRecvHandle *receiver, u8 *data, U si
     if (base->packetIndex >= base->windowSize)
       MpAssertFailed(834);
     ++base->packetIndex;
-    SetMpHandleProgress(receiver, ClampBlockSizeB(receiver, GetMpHandlePacketNumber(receiver)));
+    SetMpHandleProgress(receiver, GetSimpleRecvOffset(receiver, GetMpHandlePacketNumber(receiver)));
   }
 }

@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FreeMainMenuResources ov001_021df56c_usa_embedded_dispatch
-#define ReleaseTileBuffer target_02008dec
+#define ReleaseTilemapCells target_02008dec
 #define gMessageBank target_021a2760
 #define FreeHeapLocked target_0200274c
 #define FreeMessageBank target_0200c390
@@ -16,7 +16,7 @@ extern "C" void ReleaseImageBuffer(CanvasSurface *);
 /* Declared without parameters and called without arguments: the compiled
  * code leaves the file block just tested in r0, which it takes. */
 extern "C" void FreeHeapLocked(void);
-extern "C" void ReleaseTileBuffer(MainMenuTilemap *);
+extern "C" void ReleaseTilemapCells(MainMenuTilemap *);
 extern "C" void FreeMessageBank(s32 *, s32);
 
 /* The scene's control (SceneBase.control): slot 9 releases the controls
@@ -41,14 +41,14 @@ extern "C" void FreeMainMenuResources(MainMenu *menu) {
     s32 option;
 
     ((CallTable9 *)&menu->base.control)->releaseChildren();
-    ReleaseTileBuffer(&menu->signTilemap);
+    ReleaseTilemapCells(&menu->signTilemap);
     option = 0;
     do {
         ReleaseImageBuffer(&menu->pictures[option]);
-        ReleaseTileBuffer(&menu->pictureTilemaps[option]);
+        ReleaseTilemapCells(&menu->pictureTilemaps[option]);
         option += 1;
     } while (option < MAIN_MENU_OPTIONS);
-    ReleaseTileBuffer(&menu->windowTilemap);
+    ReleaseTilemapCells(&menu->windowTilemap);
     if (menu->sprites.files[0] != 0) {
         FreeHeapLocked();
         menu->sprites.files[0] = 0;

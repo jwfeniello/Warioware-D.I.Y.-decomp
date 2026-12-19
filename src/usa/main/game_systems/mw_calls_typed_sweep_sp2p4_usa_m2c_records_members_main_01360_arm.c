@@ -12,7 +12,7 @@ unsigned int ByteChecksum(u8 *, unsigned int);
 
 /* Where LoadLatestSave reads the checksum of a save record: the word at 0x10,
  * which is 0 while the checksum is computed. */
-#define RECORD_CHECKSUM(record) ((record)->unknown0010)
+#define RECORD_CHECKSUM(record) ((record)->checksum)
 
 /* Whether a save record read from the card is usable: the magic, the
  * checksum and a version of at least SAVE_VERSION. Also keeps the highest

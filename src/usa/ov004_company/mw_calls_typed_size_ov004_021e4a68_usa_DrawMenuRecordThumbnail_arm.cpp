@@ -6,6 +6,7 @@
 #define ShowNumberSprites target_021e4eb4
 #define CopySurfacePixelRegion target_01ff84c8
 #define QueueCanvasToVramDmaCopy target_01ff87fc
+#define ShowJobDetails_data_021ea6cc target_021ea6cc
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/company.h"
@@ -17,7 +18,7 @@ void DrawCenteredTextPanel(CompanyLabels *, int, int, const char *, int, int, in
 void ShowNumberSprites(CompanyScene *, CompanySprite *, int, int, int),
     CopySurfacePixelRegion(CanvasSurface *, int, int, int, int, CanvasSurface *, int, int),
     QueueCanvasToVramDmaCopy(CanvasSurface *, int, int, int, int);
-extern const u8 target_021ea6cc[];     /* per job: the mark's animation (0 or 1) */
+extern const u8 ShowJobDetails_data_021ea6cc[];     /* per job: the mark's animation (0 or 1) */
 }
 
 /* VRAM targets (GRAPHICS_* of wwdiy/canvas.h). */
@@ -47,7 +48,7 @@ extern "C" void ShowJobDetails(CompanyScene *s, int job) {
                              (i * THUMB_ROW_TILES + THUMB_FIRST_TILE) * 32, THUMB_ROW_BYTES);
   DrawCenteredTextPanel(&s->labels, TARGET_SUB_BG1, PANEL_FIRST_TILE, s->jobDescriptions[job], 14, 5, 16, 8,
                   0, 14, 0, 2, 0, 0);
-  if (target_021ea6cc[job])
+  if (ShowJobDetails_data_021ea6cc[job])
     ShowButtonStateAndPlaySound(s, &s->jobDetailSprites[COMPANY_JOB_MARK], 0, 1, 0);
   else
     ShowButtonStateAndPlaySound(s, &s->jobDetailSprites[COMPANY_JOB_MARK], 0, 0, 0);

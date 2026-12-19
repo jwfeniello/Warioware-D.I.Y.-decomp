@@ -1,174 +1,185 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define AdvanceSequenceCounter main_02001c50_usa_call
-#define WrapByteRange main_02005000_usa_call
-#define ShutdownSoundSystem_02005d5c main_02005d5c_usa_call
+#define AdvanceStepSequence main_02001c50_usa_call
+#define WrapTouchHistoryIndex main_02005000_usa_call
+#define ShutdownSound main_02005d5c_usa_call
 #define StartBackupRead main_02006ec8_usa_call
 #define StartBackupClear main_02007188_usa_call
 #define StartBackupWrite main_020074dc_usa_call
-#define InitPaletteBuffers main_02007de0_usa_call
-#define FreeDynamicBufferArray7 main_02007e24_usa_call
+#define InitPalettes main_02007de0_usa_call
+#define FreePalettes main_02007e24_usa_call
 #define BeginBackupRequest target_0200772c
 #define OS_CreateThread target_02093140
-#define WakeThreadLocked target_020934dc
-#define FreeSoundDataBuffers target_02005e68
-#define StopSoundAndFreeBuffer target_020061c8
-#define AllocDynamicBuffer target_02007994
-#define FreeDynamicBuffer target_020079c0
+#define OS_WakeupThreadDirect target_020934dc
+#define AllocPalette target_02007994
+#define FreePalette target_020079c0
 #define FillPaletteBuffer target_020079ec
+#define FreeSoundDataBuffers target_02005e68
+#define StopStreamEffect target_020061c8
 #define ShutdownSoundSystem_0208bf78 target_0208bf78
+#define SoundFrameUpdate target_0208f04c
 #define ReleaseHandle_0208dba4 target_0208dba4
 #define NNS_SndHeapClear target_0208dbbc
-#define SoundFrameUpdate target_0208f04c
+#define RunBackupWrite target_02006c18
+#define RunBackupRead target_02006c44
+#define RunBackupClear target_02006c70
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/scene.h"
+#include "wwdiy/system_small.h"
 
-extern int FreeSoundDataBuffers();
-extern int StopSoundAndFreeBuffer();
-extern int BeginBackupRequest();
-extern int AllocDynamicBuffer();
-extern int FreeDynamicBuffer();
-extern int FillPaletteBuffer();
-extern int ShutdownSoundSystem_0208bf78();
-extern int ReleaseHandle_0208dba4();
-extern int NNS_SndHeapClear();
-extern int SoundFrameUpdate();
-extern int OS_CreateThread();
-extern int WakeThreadLocked();
+void BeginBackupRequest(BackupDevice *device);
+void OS_CreateThread(void *thread, void (*entry)(), void *argument, void *stackTop, int stackSize,
+                     int priority);
+void OS_WakeupThreadDirect(void *thread);
+void AllocPalette(PaletteBuffer *palette, int colors);
+void FreePalette(PaletteBuffer *palette);
+void FillPaletteBuffer(PaletteBuffer *palette, int color);
+void FreeSoundDataBuffers(SoundSystem *sound);
+void StopStreamEffect(SoundSystem *sound);
+void ShutdownSoundSystem_0208bf78(void);
+void SoundFrameUpdate(void);
+void ReleaseHandle_0208dba4(void *heap);       /* probably NNS_SndHeapDestroy */
+void NNS_SndHeapClear(void *heap);
+extern void RunBackupWrite();
+extern void RunBackupRead();
+extern void RunBackupClear();
 
-u32 * AdvanceSequenceCounter(u32 *result, int a2)
+/* One frame of a screen's step sequence: starts the step that was asked for,
+ * or counts the frame and adds its time to the running one. */
+void AdvanceStepSequence(StepSequence *sequence, int frameTime)
 {
-  int v2;
-  int v3;
+  int next = sequence->next;
 
-  v2 = result[1];
-  if ( v2 == -1 )
-  {
-    ++result[2];
-    result[4] = result[3];
-    v3 = result[3] + a2;
+  if (next == STEP_NONE) {
+    ++sequence->frames;
+    sequence->previousTime = sequence->time;
+    sequence->time += frameTime;
+  } else {
+    sequence->step = next;
+    sequence->next = STEP_NONE;
+    sequence->frames = 0;
+    sequence->time = 0;
   }
-  else
-  {
-    *result = v2;
-    result[1] = -1;
-    v3 = 0;
-    result[2] = 0;
-  }
-  result[3] = v3;
-  return result;
 }
 
-int  WrapByteRange(int result)
+/* Brings an index into the 256-entry touch history back into range. */
+int WrapTouchHistoryIndex(int index)
 {
-  while ( result > 255 )
-    result -= 256;
-  while ( result < 0 )
-    result += 256;
-  return result;
+  while (index > TOUCH_HISTORY - 1)
+    index -= TOUCH_HISTORY;
+  while (index < 0)
+    index += TOUCH_HISTORY;
+  return index;
 }
 
-int  ShutdownSoundSystem_02005d5c(int a1)
+#define SOUND_HEAPS 3                  /* SoundSystem.heap and heaps[2], side by side */
+
+/* Stops all sound and destroys the three sound heaps. The Center does this
+ * before it goes online (InitSoundStreamHeapAndThread starts sound again). */
+void ShutdownSound(SoundSystem *sound)
 {
-  int v2;
   int i;
-  int v4;
-  int result;
-  u32 *v6;
 
   ShutdownSoundSystem_0208bf78();
-  v2 = StopSoundAndFreeBuffer(a1);
-  SoundFrameUpdate(v2);
-  FreeSoundDataBuffers(a1);
-  for ( i = 0; i < 3; ++i )
-  {
-    v4 = a1 + 4 * i;
-    result = *(u32 *)(v4 + 872496);
-    v6 = (u32 *)(v4 + 872496);
-    if ( result != 0 )
-    {
-      NNS_SndHeapClear();
-      result = ReleaseHandle_0208dba4(*v6);
-      *v6 = 0;
+  StopStreamEffect(sound);
+  SoundFrameUpdate();
+  FreeSoundDataBuffers(sound);
+  for (i = 0; i < SOUND_HEAPS; ++i) {
+    /* Heap i is reached by shifting the whole object by i words; indexing
+     * from &sound->heap compiles differently. */
+    SoundSystem *shifted = (SoundSystem *)((void **)sound + i);
+    void *heap = shifted->heap;
+    void **slot = &shifted->heap;
+
+    if (heap != 0) {
+      NNS_SndHeapClear(heap);
+      ReleaseHandle_0208dba4(*slot);
+      *slot = 0;
     }
   }
-  return result;
 }
 
-int  StartBackupRead(int result, int a2, int a3, int a4)
+/* The start of BackupDevice: the request its worker thread carries out, and
+ * the thread's stack. */
+typedef struct BackupWorker {
+  void *buffer;                        /* 0x00 */
+  int offset;                          /* 0x04 in the save area */
+  int size;                            /* 0x08 bytes */
+  unsigned char thread[0xCC - 0x0C];   /* 0x0C an OSThread */
+  unsigned char stack[0x1000];         /* 0xCC */
+  int lockId;                          /* 0x10CC BackupDevice.lockId; the stack's top */
+} BackupWorker;
+SYSTEM_FIELD(BackupWorker, thread, 0x0C);
+SYSTEM_FIELD(BackupWorker, lockId, 0x10CC);
+#define BACKUP_WORKER_PRIORITY 19
+
+/* Starts reading from the save chip on the worker thread, after waiting for
+ * the request before it. Like the next two it does nothing without a working
+ * chip. */
+void StartBackupRead(BackupDevice *device, int offset, void *buffer, int size)
 {
-  u32 *v4;
+  BackupWorker *worker = (BackupWorker *)device;
 
-  v4 = (u32 *)result;
-  if ( *(u8 *)(result + 4304) != 0 )
-  {
-    BeginBackupRequest();
-    *v4 = a3;
-    v4[1] = a2;
-    v4[2] = a4;
-    OS_CreateThread(v4 + 3, 0x2006c44u, v4, v4 + 1075, 4096, 19);
-    return WakeThreadLocked(v4 + 3);
+  if (device->ready != 0) {
+    BeginBackupRequest(device);
+    worker->buffer = buffer;
+    worker->offset = offset;
+    worker->size = size;
+    OS_CreateThread(worker->thread, RunBackupRead, worker, worker->stack + sizeof(worker->stack),
+                    sizeof(worker->stack), BACKUP_WORKER_PRIORITY);
+    OS_WakeupThreadDirect(worker->thread);
   }
-  return result;
 }
 
-int  StartBackupClear(int result, int a2, int a3)
+/* Starts filling a part of the save area with zeros. */
+void StartBackupClear(BackupDevice *device, int offset, int size)
 {
-  u32 *v3;
+  BackupWorker *worker = (BackupWorker *)device;
 
-  v3 = (u32 *)result;
-  if ( *(u8 *)(result + 4304) != 0 )
-  {
-    BeginBackupRequest();
-    *v3 = 0;
-    v3[1] = a2;
-    v3[2] = a3;
-    OS_CreateThread(v3 + 3, 0x2006c70u, v3, v3 + 1075, 4096, 19);
-    return WakeThreadLocked(v3 + 3);
+  if (device->ready != 0) {
+    BeginBackupRequest(device);
+    worker->buffer = 0;
+    worker->offset = offset;
+    worker->size = size;
+    OS_CreateThread(worker->thread, RunBackupClear, worker, worker->stack + sizeof(worker->stack),
+                    sizeof(worker->stack), BACKUP_WORKER_PRIORITY);
+    OS_WakeupThreadDirect(worker->thread);
   }
-  return result;
 }
 
-int  StartBackupWrite(int result, int a2, int a3, int a4)
+/* Starts writing to the save chip. */
+void StartBackupWrite(BackupDevice *device, int offset, void *buffer, int size)
 {
-  u32 *v4;
+  BackupWorker *worker = (BackupWorker *)device;
 
-  v4 = (u32 *)result;
-  if ( *(u8 *)(result + 4304) != 0 )
-  {
-    BeginBackupRequest();
-    *v4 = a3;
-    v4[1] = a2;
-    v4[2] = a4;
-    OS_CreateThread(v4 + 3, 0x2006c18u, v4, v4 + 1075, 4096, 19);
-    return WakeThreadLocked(v4 + 3);
+  if (device->ready != 0) {
+    BeginBackupRequest(device);
+    worker->buffer = buffer;
+    worker->offset = offset;
+    worker->size = size;
+    OS_CreateThread(worker->thread, RunBackupWrite, worker, worker->stack + sizeof(worker->stack),
+                    sizeof(worker->stack), BACKUP_WORKER_PRIORITY);
+    OS_WakeupThreadDirect(worker->thread);
   }
-  return result;
 }
 
-int  InitPaletteBuffers(int a1)
+#define PALETTE_COLORS (PALETTE_BYTES / 2)
+
+/* Gives each palette buffer of gPalettes room for 256 colours, all black. */
+void InitPalettes(PaletteBuffer *palettes)
 {
   int i;
-  int result;
 
-  for ( i = 0; i < 7; ++i )
-  {
-    AllocDynamicBuffer(a1 + 12 * i, 256);
-    result = FillPaletteBuffer(a1 + 12 * i, 0);
+  for (i = 0; i < PALETTE_COUNT; ++i) {
+    AllocPalette(&palettes[i], PALETTE_COLORS);
+    FillPaletteBuffer(&palettes[i], 0);
   }
-  return result;
 }
 
-int  FreeDynamicBufferArray7(int a1)
+/* Frees the colours of all of them. */
+void FreePalettes(PaletteBuffer *palettes)
 {
   int i;
-  int result;
 
-  for ( i = 0; i < 7; ++i )
-    result = FreeDynamicBuffer(a1 + 12 * i);
-  return result;
+  for (i = 0; i < PALETTE_COUNT; ++i)
+    FreePalette(&palettes[i]);
 }

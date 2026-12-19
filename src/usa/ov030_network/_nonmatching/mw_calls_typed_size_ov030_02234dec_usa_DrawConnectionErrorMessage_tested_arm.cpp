@@ -1,18 +1,29 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawConnectionErrorMessage ov030_02234dec_usa_DrawConnectionErrorMessage
+#define DrawConnectionErrorMessage_data_0224eb78 target_0224eb78
+#define DrawConnectionErrorMessage_data_0224eb8a target_0224eb8a
+#define DrawConnectionErrorMessage_data_0224eb88 target_0224eb88
+#define DrawConnectionErrorMessage_data_022513f0 target_022513f0
+#define DWCi_GetParam2_ target_0222de88
+#define DWCi_FNTlFormBgEx target_02242ec8
+#define DWCi_MSGlGet target_0222e01c
+#define OS_SNPrintf target_02092cfc
+#define DWCi_CMNlFontFlag target_0222a058
+#define DWCi_FNTlDrawStringEx target_0224323c
+#define DWCi_FNTlDrawRect target_022432e8
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 extern "C" {
 extern int target_02255748, target_022556f8;
-extern u8 target_0224eb78[];
-extern u16 target_0224eb8a[], target_0224eb88[];
-extern char target_022513f0[];
-void target_0222de88(int, int *);
-int target_0222deb0(), target_02242ec8(int, int), target_0222e01c(int, int),
-    target_02092cfc(char *, int, char *, ...), target_0222a058();
-void target_022446c8(u16 *, char *, int), target_0224323c(int, int, int, int, int, u16 *, int),
-    target_022432e8(int, int, int, int, int, int, int, int), target_02243454(int);
+extern u8 DrawConnectionErrorMessage_data_0224eb78[];
+extern u16 DrawConnectionErrorMessage_data_0224eb8a[], DrawConnectionErrorMessage_data_0224eb88[];
+extern char DrawConnectionErrorMessage_data_022513f0[];
+void DWCi_GetParam2_(int, int *);
+int target_0222deb0(), DWCi_FNTlFormBgEx(int, int), DWCi_MSGlGet(int, int),
+    OS_SNPrintf(char *, int, char *, ...), DWCi_CMNlFontFlag();
+void target_022446c8(u16 *, char *, int), DWCi_FNTlDrawStringEx(int, int, int, int, int, u16 *, int),
+    DWCi_FNTlDrawRect(int, int, int, int, int, int, int, int), target_02243454(int);
 }
 
 extern "C" void DrawConnectionErrorMessage() {
@@ -25,7 +36,7 @@ extern "C" void DrawConnectionErrorMessage() {
     u16 wide[8];
     int mode;
     char number[8];
-    target_0222de88(0, &mode);
+    DWCi_GetParam2_(0, &mode);
     code = target_02255748;
     if (code >= -20099)
         message = 0;
@@ -97,14 +108,14 @@ extern "C" void DrawConnectionErrorMessage() {
         message = 2;
     else
         message = 0;
-    screen = target_02242ec8(0, target_0224eb78[target_0222deb0()]);
-    text = target_0222e01c(target_022556f8, message);
-    target_02092cfc(number, 8, target_022513f0, -target_02255748);
+    screen = DWCi_FNTlFormBgEx(0, DrawConnectionErrorMessage_data_0224eb78[target_0222deb0()]);
+    text = DWCi_MSGlGet(target_022556f8, message);
+    OS_SNPrintf(number, 8, DrawConnectionErrorMessage_data_022513f0, -target_02255748);
     target_022446c8(wide, number, 8);
-    y = target_0224eb8a[target_0222deb0() * 2];
-    x = target_0224eb88[target_0222deb0() * 2];
-    target_0224323c(screen, x, y, 2, 10, wide, 0);
+    y = DrawConnectionErrorMessage_data_0224eb8a[target_0222deb0() * 2];
+    x = DrawConnectionErrorMessage_data_0224eb88[target_0222deb0() * 2];
+    DWCi_FNTlDrawStringEx(screen, x, y, 2, 10, wide, 0);
     if (message)
-        target_022432e8(screen, 13, 60, 230, 94, 2, target_0222a058(), text);
+        DWCi_FNTlDrawRect(screen, 13, 60, 230, 94, 2, DWCi_CMNlFontFlag(), text);
     target_02243454(screen);
 }

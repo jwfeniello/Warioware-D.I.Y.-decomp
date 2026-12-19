@@ -2,6 +2,7 @@
 #define LoadPlayRoundGame ov020_021e490c_usa_LoadRoundSceneData
 #define LoadWholeCreation target_0202be60
 #define BuildTextGlyphs target_020123a0
+#define LoadPlayRoundGame_data_021e8078 target_021e8078
 #define gSound target_020ca010
 #define SetRomDirectory target_0200136c
 #define LoadCreationFile target_0202bcd0
@@ -22,7 +23,7 @@
 extern "C" {
 extern SaveManagerHigh gSaveManagerHigh;
 extern SaveManager gSaveManager;
-extern u8 gSaveWorkBuffer[], target_021e8078[], gSound[];
+extern u8 gSaveWorkBuffer[], LoadPlayRoundGame_data_021e8078[], gSound[];
 extern int gPlayLengthTicks[];
 void LoadWholeCreation(SaveManager *, u8 *buffer, int kind, int group, int index),
     SetRomDirectory(u8 *), LoadCreationFile(SaveManager *, u8 *buffer, int kind, int id),
@@ -85,7 +86,7 @@ extern "C" void LoadPlayRoundGame(MicrogamePlay *play) {
                            gSaveManagerHigh.unknown28b54);
     break;
   case PLAY_MODE_PLAYLIST:
-    SetRomDirectory(target_021e8078);
+    SetRomDirectory(LoadPlayRoundGame_data_021e8078);
     LoadCreationFile(&gSaveManager, gSaveWorkBuffer, SAVE_KIND_GAME,
                            gPlayList[play->gamesPlayed % gPlayListLength]);
     break;

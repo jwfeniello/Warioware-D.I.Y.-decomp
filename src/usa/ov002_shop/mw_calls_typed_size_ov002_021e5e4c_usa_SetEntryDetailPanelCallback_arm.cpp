@@ -22,9 +22,9 @@ void ShowStageScorePanel(ShopScene *, int), SetControlVisibility(ShopStagePlate 
  * score digits (or stops their delay step when they are not shown) and
  * changes the plate's callback; otherwise it shows the plate, starts the
  * animation, hides the score digits, sets SHOP_FLAG_20 and clears
- * SHOP_FLAG_BADGE_SHOWN. The callback is InitControlAndSetCallback65B4
+ * SHOP_FLAG_BADGE_SHOWN. The callback is FinishStagePlateOpen
  * (the scores follow after a delay) when `withScores` is set, else
- * UpdateAndResetGlobal_021e556c. */
+ * FinishStagePlateClose. */
 extern "C" void StartStagePlateAnimation(ShopScene *scene, int withScores) {
   MemberCallbackRecord a, b, a2, b2, callback, callback2;
   if (((ShopFlagBits *)&scene->flags)->bit5) {

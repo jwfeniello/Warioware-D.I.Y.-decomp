@@ -4,9 +4,9 @@
 #define SetControlVisibility target_0200ea20
 #define ShowAshleySceneryStep target_021ed7c4
 #define ShowAshleyFigureStep target_021ed69c
-#define SetAnimationIfChanged target_0200aa6c
+#define SetSpriteAnimationIfChanged target_0200aa6c
 #define PlaySoundEffect target_02005ba4
-#define SetTrackTempoAndPitch target_021e42ec
+#define SetSoundPlayTempo target_021e42ec
 /* NAMES END */
 #include "wwdiy/ashley_stage.h"
 
@@ -60,10 +60,10 @@ void AshleyStage_UpdateLostOutro(AshleyStage *stage, int time)
         return;
     stage->red.x = ASHLEY_RED_PEEK_X;
     stage->red.y = ASHLEY_RED_PEEK_Y;
-    SetAnimationIfChanged(stage->red.image, ASHLEY_MAIN_RED_PEEK);
+    SetSpriteAnimationIfChanged(stage->red.image, ASHLEY_MAIN_RED_PEEK);
     if (stage->soundPlayed)
         return;
     PlaySoundEffect(stage->sound, ASHLEY_SOUND_LOST);
-    SetTrackTempoAndPitch(stage, stage->sound);
+    SetSoundPlayTempo(stage, stage->sound);
     stage->soundPlayed = 1;
 }

@@ -6,7 +6,7 @@
 #define LoadScreenTilemap target_02009380
 #define gBgLayers target_021a0ad0
 #define SetTilemapFormatAndSize target_02008ddc
-#define LoadTileResourceAt target_02008fac
+#define CopyWholeTilemap target_02008fac
 #define AddDisplayChild target_02010eb0
 #define gScreens target_020c94f4
 #define SetSpriteAnimParams target_020118bc
@@ -14,11 +14,28 @@
 #define gMainBg1 target_021a0ae4
 #define gSubBg1 target_021a0b34
 #define gNoCallback target_020bfc00
+#define str_StaffrollB_NCLR target_021e637c
+#define str_StaffrollO_NCLR target_021e63b4
+#define str_StaffrollB_NCGR_P target_021e63c4
+#define str_StaffrollO_NCGR_P target_021e6418
 #define SetRomDirectory target_0200136c
 #define LoadObjCharFile target_0200aff0
 #define gMessageBank target_021a2760
 #define gPalettes target_021a0a6c
 #define gSubBg3 target_021a0b5c
+#define SetupStaffRoll_data_021e5b7c target_021e5b7c
+#define SetupStaffRoll_data_021e5b88 target_021e5b88
+#define str_Common_ov011 target_021e638c
+#define str_OrderFont16_NFTR_ov011 target_021e6394
+#define str_Menu_Staff target_021e63a8
+#define str_StaffCopyRightsB_NCGR_P target_021e63d8
+#define str_StaffBoardB_NCGR target_021e63f0
+#define str_StaffEarthB_NCGR target_021e6404
+#define str_StaffTitle_NSCR target_021e642c
+#define str_StaffBoard_NSCR target_021e643c
+#define str_StaffEarth_NSCR target_021e644c
+#define str_Staffroll_NCER target_021e645c
+#define str_Staffroll_NANR target_021e646c
 #define gStaffPauseButtonLayout target_021e5c84
 #define gStaffTargetLayout target_021e4320
 #define gStaffDigitLayout target_021e3b38
@@ -40,7 +57,7 @@
 #define AttachSpriteWidgetToVector target_020114b0
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetupStaffSection target_021e06b8
-#define AdvanceSequenceCounter target_02001c50
+#define AdvanceStepSequence target_02001c50
 #define InitFallingSceneParticles target_021e23ec
 #define UpdateFallingSceneParticles target_021e24f4
 #define LoadScreenSoundGroup target_0200604c
@@ -74,23 +91,23 @@ extern u8 gSubBg1[];
 extern u8 target_021a0b48[];
 extern u8 gSubBg3[];
 extern u32 gNoCallback[];
-extern const char *target_021e5b7c[];
-extern const char *target_021e5b88[];
-extern char target_021e638c[];
-extern char target_021e6394[];
-extern char target_021e63a8[];
-extern char target_021e637c[];
-extern char target_021e63b4[];
-extern char target_021e63c4[];
-extern char target_021e63d8[];
-extern char target_021e63f0[];
-extern char target_021e6404[];
-extern char target_021e6418[];
-extern char target_021e642c[];
-extern char target_021e643c[];
-extern char target_021e644c[];
-extern char target_021e645c[];
-extern char target_021e646c[];
+extern const char *SetupStaffRoll_data_021e5b7c[];
+extern const char *SetupStaffRoll_data_021e5b88[];
+extern char str_Common_ov011[];
+extern char str_OrderFont16_NFTR_ov011[];
+extern char str_Menu_Staff[];
+extern char str_StaffrollB_NCLR[];
+extern char str_StaffrollO_NCLR[];
+extern char str_StaffrollB_NCGR_P[];
+extern char str_StaffCopyRightsB_NCGR_P[];
+extern char str_StaffBoardB_NCGR[];
+extern char str_StaffEarthB_NCGR[];
+extern char str_StaffrollO_NCGR_P[];
+extern char str_StaffTitle_NSCR[];
+extern char str_StaffBoard_NSCR[];
+extern char str_StaffEarth_NSCR[];
+extern char str_Staffroll_NCER[];
+extern char str_Staffroll_NANR[];
 extern u8 gStaffPauseButtonLayout[];
 extern u8 gStaffTargetLayout[];
 extern u8 gStaffDigitLayout[];
@@ -113,7 +130,7 @@ void LoadObjCharFile(int, const char *, int, int);
 void ResetBackgroundLayers(void *);
 void SetTilemapFormatAndSize(void *, int, int);
 void FillTilemapRange(void *, int);
-void LoadTileResourceAt(void *, int, void *);
+void CopyWholeTilemap(void *, int, void *);
 void LoadScreenTilemap(void *, const char *, int, int);
 u32 LoadCellBankFile(void *, const char *, int);
 u32 LoadAnimationBankFile(void *, const char *, int);
@@ -123,7 +140,7 @@ void SetSpriteAnimationIndex(void *, int);
 void AddDisplayChild(void *, void *);
 void SetControlVisibility(void *, int);
 void SetupStaffSection(u8 *);
-void AdvanceSequenceCounter(void *, u32);
+void AdvanceStepSequence(void *, u32);
 void InitFallingSceneParticles(u8 *);
 void UpdateFallingSceneParticles(u8 *);
 void LoadScreenSoundGroup(void *, int);
@@ -139,6 +156,9 @@ void StartDisplayFade(void *, int, int, int, int);
 #define ADD_CHILD(o) AddDisplayChild(self + 0x38, self + (o))
 #define HIDE(o) SetControlVisibility(self + (o), 0)
 
+/* Builds the staff roll: loads the pictures, fonts and messages, attaches
+ * the stage, creature, trail and caption sprites and hides those that come
+ * later. */
 void SetupStaffRoll(u8 *self)
 {
     int i;
@@ -148,8 +168,8 @@ void SetupStaffRoll(u8 *self)
 
     FreeStaffRollResources(self);
     InitializeScenePromptControls(self);
-    SetRomDirectory(target_021e638c);
-    h = LoadFile(target_021e6394, 0);
+    SetRomDirectory(str_Common_ov011);
+    h = LoadFile(str_OrderFont16_NFTR_ov011, 0);
     U32(0x24d8) = h;
     NNS_G2dFontInitAuto(self + 0x24dc, h);
     LoadMessageBank(gMessageBank, 0x3a);
@@ -175,24 +195,24 @@ void SetupStaffRoll(u8 *self)
     G32(0x10) = 0x11;
     G32(0x138) = 0x1b;
     ApplyDisplaySettings(gScreens);
-    SetRomDirectory(target_021e63a8);
+    SetRomDirectory(str_Menu_Staff);
 
-    LOAD_PAL(0x14, target_021e637c);
-    LOAD_PAL(0x24, target_021e637c);
-    LOAD_PAL(0x18, target_021e63b4);
-    LOAD_PAL(0x28, target_021e63b4);
+    LOAD_PAL(0x14, str_StaffrollB_NCLR);
+    LOAD_PAL(0x24, str_StaffrollB_NCLR);
+    LOAD_PAL(0x18, str_StaffrollO_NCLR);
+    LOAD_PAL(0x28, str_StaffrollO_NCLR);
 
-    LoadCharacterGraphicsFile(0x14, target_021e63c4, 0, 1);
-    LoadCharacterGraphicsFile(0x15, target_021e63d8, 0, 1);
-    LoadCharacterGraphicsFile(0x24, target_021e63c4, 0, 1);
-    LoadCharacterGraphicsFile(0x25, target_021e63f0, 0, 0);
-    LoadCharacterGraphicsFile(0x27, target_021e6404, 0, 0);
-    LoadObjCharFile(0x10, target_021e6418, 0, 1);
-    LoadObjCharFile(0x20, target_021e6418, 0, 1);
+    LoadCharacterGraphicsFile(0x14, str_StaffrollB_NCGR_P, 0, 1);
+    LoadCharacterGraphicsFile(0x15, str_StaffCopyRightsB_NCGR_P, 0, 1);
+    LoadCharacterGraphicsFile(0x24, str_StaffrollB_NCGR_P, 0, 1);
+    LoadCharacterGraphicsFile(0x25, str_StaffBoardB_NCGR, 0, 0);
+    LoadCharacterGraphicsFile(0x27, str_StaffEarthB_NCGR, 0, 0);
+    LoadObjCharFile(0x10, str_StaffrollO_NCGR_P, 0, 1);
+    LoadObjCharFile(0x20, str_StaffrollO_NCGR_P, 0, 1);
 
     for (i = 0; i < 3; i++) {
-        LoadScreenTilemap(self + 0x24e4 + i * 0x14, target_021e5b7c[i], 0, 0);
-        LoadScreenTilemap(self + 0x2520 + i * 0x14, target_021e5b88[i], 0, 0);
+        LoadScreenTilemap(self + 0x24e4 + i * 0x14, SetupStaffRoll_data_021e5b7c[i], 0, 0);
+        LoadScreenTilemap(self + 0x2520 + i * 0x14, SetupStaffRoll_data_021e5b88[i], 0, 0);
     }
 
     ResetBackgroundLayers(gBgLayers);
@@ -208,16 +228,16 @@ void SetupStaffRoll(u8 *self)
     SetTilemapFormatAndSize(target_021a0b20, 2, 0);
     SetTilemapFormatAndSize(target_021a0af8, 2, 0);
     SetTilemapFormatAndSize(target_021a0b48, 2, 0);
-    LoadTileResourceAt(gBgLayers, 0, self + 0x24e4);
-    LoadTileResourceAt(target_021a0b20, 0, self + 0x24e4);
-    LoadTileResourceAt(target_021a0af8, 0, self + 0x24f8);
-    LoadTileResourceAt(target_021a0b48, 0, self + 0x24f8);
-    LoadScreenTilemap(gMainBg1, target_021e642c, 0, 0);
-    LoadScreenTilemap(gSubBg1, target_021e643c, 0, 0);
-    LoadScreenTilemap(gSubBg3, target_021e644c, 0, 0);
+    CopyWholeTilemap(gBgLayers, 0, self + 0x24e4);
+    CopyWholeTilemap(target_021a0b20, 0, self + 0x24e4);
+    CopyWholeTilemap(target_021a0af8, 0, self + 0x24f8);
+    CopyWholeTilemap(target_021a0b48, 0, self + 0x24f8);
+    LoadScreenTilemap(gMainBg1, str_StaffTitle_NSCR, 0, 0);
+    LoadScreenTilemap(gSubBg1, str_StaffBoard_NSCR, 0, 0);
+    LoadScreenTilemap(gSubBg3, str_StaffEarth_NSCR, 0, 0);
 
-    U32(0x24c8) = LoadCellBankFile(self + 0x24d0, target_021e645c, 0);
-    U32(0x24cc) = LoadAnimationBankFile(self + 0x24d4, target_021e646c, 0);
+    U32(0x24c8) = LoadCellBankFile(self + 0x24d0, str_Staffroll_NCER, 0);
+    U32(0x24cc) = LoadAnimationBankFile(self + 0x24d4, str_Staffroll_NANR, 0);
 
     MAKE_LIST(0x255c, 0x2634, gStaffPauseButtonLayout, 1);
     MAKE_LIST(0x27a4, 0x287c, gStaffTargetLayout, 0x12);
@@ -293,7 +313,7 @@ void SetupStaffRoll(u8 *self)
     SetupStaffSection(self);
     U32(0x14950) = 0;
     off = (*(u32 **)self)[-3];
-    AdvanceSequenceCounter(self + 0x1494c, *(u32 *)(self + off + 0x1c));
+    AdvanceStepSequence(self + 0x1494c, *(u32 *)(self + off + 0x1c));
     InitFallingSceneParticles(self);
     UpdateFallingSceneParticles(self);
 

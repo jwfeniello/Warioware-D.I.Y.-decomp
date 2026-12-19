@@ -2,7 +2,7 @@
 #define StartMakerSlotCopy ov008_021e17f8_usa_m2c_records_members_sweep_sp2p4_natural
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
-#define JumpObjectMotionForward target_0200e4a4
+#define JumpObjectMotionToForwardEnd target_0200e4a4
 #define SetControlVisibility target_0200ea20
 #define SetEntryAnimation target_02011960
 #define DrawPromptTextLayer target_02038ca0
@@ -14,7 +14,7 @@
 
 extern unsigned char gMessageBank[];
 const char *GetMessageString(void *bank, int message);
-void JumpObjectMotionForward(void *control);
+void JumpObjectMotionToForwardEnd(void *control);
 void SetControlVisibility(void *control, int visible);
 void SetEntryAnimation(void *sprite, int a, int animation);
 void DrawPromptTextLayer(MakerMatic *scene, CanvasSurface *image, const char *text);
@@ -38,7 +38,7 @@ void StartMakerSlotCopy(MakerMatic *scene) {
     }
     gMakerMaticSlot = other;
     SetControlVisibility(&scene->slotButtons[MAKERMATIC_SLOT_COPY], 0);
-    JumpObjectMotionForward(&scene->slotButtons[MAKERMATIC_SLOT_COPY]);
+    JumpObjectMotionToForwardEnd(&scene->slotButtons[MAKERMATIC_SLOT_COPY]);
     /* The slot is addressed from the array as bytes, as the retail code
      * computes it. */
     SetEntryAnimation((void *)((scene->copySource * MAKERMATIC_SPRITE_SIZE) + (int)scene->slots), 0,

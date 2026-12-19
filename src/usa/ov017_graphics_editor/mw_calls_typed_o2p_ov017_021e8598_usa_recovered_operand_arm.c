@@ -3,11 +3,12 @@
 #define DynamicCast target_020b6384
 #define GetZoomLevelIndex target_021f5e64
 #define PlaySoundEffect target_02005ba4
-#define StartAnimationSimple target_0200d730
+#define PushAnimationChangeKeyframe target_0200d730
 #define ClearMotion target_0200d814
-#define AnimatePromptTextFromTable target_02037cf8
+#define ShowTimedButtonHint target_02037cf8
 #define gTypeInfoCDisplayObject target_020c0544
 #define gTypeInfoCSprite target_020c0588
+#define ZoomInGraphicsCanvas_data_021ff8e4 target_021ff8e4
 #define SetSpriteAnimationIndex target_0200aa2c
 #define ClampInt_021e4664 target_021e4664
 #define DrawGraphicsEditorBrushPanel_021f33b0 target_021f33b0
@@ -22,14 +23,14 @@ typedef unsigned char u8;
 
 extern s32 gTypeInfoCDisplayObject; /* RTTI descriptors for DynamicCast */
 extern s32 gTypeInfoCSprite;
-extern s16 target_021ff8e4[]; /* sound per zoom level index */
+extern s16 ZoomInGraphicsCanvas_data_021ff8e4[]; /* sound per zoom level index */
 void *DynamicCast(void *, s32 *, s32 *, s32);
 s32 GetZoomLevelIndex(GraphicsEditor *); /* 0-4 for zoom 1, 2, 4, 8, 16 */
 void PlaySoundEffect(GraphicsSound *, s32);
 void SetSpriteAnimationIndex(void *, s16);
-void StartAnimationSimple(void *, s32, s32);
+void PushAnimationChangeKeyframe(void *, s32, s32);
 void ClearMotion(void *);
-void AnimatePromptTextFromTable(GraphicsEditor *, void *, s32, s32);
+void ShowTimedButtonHint(GraphicsEditor *, void *, s32, s32);
 void ClampInt_021e4664(s32 *, s32, s32);
 void DrawGraphicsEditorBrushPanel_021f33b0(GraphicsEditor *);
 void SetZoomLevelIcon(GraphicsEditor *);
@@ -48,7 +49,7 @@ void ZoomInGraphicsCanvas(GraphicsEditor *editor, GraphicsWidget *button) {
         SetSpriteAnimationIndex(editor->buttons[27].image, 0xD1);
     }
     if (editor->zoom >= editor->zoomMax) {
-        AnimatePromptTextFromTable(editor, button, 0, 0);
+        ShowTimedButtonHint(editor, button, 0, 0);
         PlaySoundEffect(&editor->soundEffects, 3);
         return;
     }
@@ -67,13 +68,13 @@ void ZoomInGraphicsCanvas(GraphicsEditor *editor, GraphicsWidget *button) {
     editor->zoom *= 2;
     if (editor->zoomMax > editor->zoom) {
         ClearMotion(((GraphicsWidget *)entry)->motion);
-        StartAnimationSimple(((GraphicsWidget *)entry)->motion, 0, 0xCC);
+        PushAnimationChangeKeyframe(((GraphicsWidget *)entry)->motion, 0, 0xCC);
     } else {
         ClearMotion(((GraphicsWidget *)entry)->motion);
-        StartAnimationSimple(((GraphicsWidget *)entry)->motion, 0, 0xCE);
+        PushAnimationChangeKeyframe(((GraphicsWidget *)entry)->motion, 0, 0xCE);
     }
     ClampInt_021e4664(&editor->zoom, editor->zoomMin, editor->zoomMax);
     SetZoomLevelIcon(editor);
-    AnimatePromptTextFromTable(editor, button, GetZoomLevelIndex(editor), 0);
-    PlaySoundEffect(&editor->soundEffects, target_021ff8e4[GetZoomLevelIndex(editor)]);
+    ShowTimedButtonHint(editor, button, GetZoomLevelIndex(editor), 0);
+    PlaySoundEffect(&editor->soundEffects, ZoomInGraphicsCanvas_data_021ff8e4[GetZoomLevelIndex(editor)]);
 }

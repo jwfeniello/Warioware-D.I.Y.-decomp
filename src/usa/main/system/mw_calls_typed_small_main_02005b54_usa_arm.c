@@ -1,260 +1,283 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitSoundHandle main_02005b54_usa_call
-#define DestroySoundHandle main_02005b70_usa_call
-#define StopSoundHandle_02005be0 main_02005be0_usa_call
-#define AlignSoundBuffer main_02005ca0_usa_body
-#define ResetMenuSoundState main_02005f8c_usa_call
+#define ConstructSoundPlayer main_02005b54_usa_call
+#define DestructSoundPlayer main_02005b70_usa_call
+#define StopSoundPlayer main_02005be0_usa_call
+#define ConstructStreamBuffer main_02005ca0_usa_body
+#define StopMusic main_02005f8c_usa_call
 #define ClearSoundHeap main_02006014_usa_call
-#define StopSoundAndFreeBuffer main_020061c8_usa_call
-#define DestroySoundSubsystem main_02006bfc_usa_call
+#define StopStreamEffect main_020061c8_usa_call
+#define DestructSoundSystem main_02006bfc_usa_call
 #define ConstructBackupDevice main_02006c98_usa_body
-#define ZeroSixWords main_020077e8_usa
-#define DestroyAndReturn_02007808 main_02007808_usa_call
-#define FreeResourceHandle main_02007894_usa_call
-#define ConstructPaletteResource main_02007930_usa_body
-#define DestructPaletteResource main_0200794c_usa_call
-#define DestroyDynamicBuffer main_0200796c_usa_call
-#define AllocDynamicBuffer main_02007994_usa_call
-#define FreeDynamicBuffer main_020079c0_usa_call
+#define ConstructFontSet main_020077e8_usa
+#define DestructFontSet main_02007808_usa_call
+#define FreeFontSet main_02007894_usa_call
+#define ConstructPalette main_02007930_usa_body
+#define DestructPalette main_0200794c_usa_call
+#define DeletePalette main_0200796c_usa_call
+#define AllocPalette main_02007994_usa_call
+#define FreePalette main_020079c0_usa_call
 #define LoadPaletteData main_02007a08_usa_call
-#define LoadPaletteResourceAt main_02007a24_usa_call
-#define SetupSpriteWithResource main_02007a40_usa_call
+#define CopyPalette main_02007a24_usa_call
+#define CopyPaletteRange main_02007a40_usa_call
 #define FreeHeapLocked target_0200274c
 #define GetSoundHeap target_02006248
-#define ReleaseHandle_0208c230 target_0208c230
+#define gPaletteVtable target_020bffac
+#define NNS_SndHandleInit target_0208c33c
+#define NNS_SndPlayerStopSeq target_0208c230
 #define NNS_SndHandleReleaseSeq target_0208c348
+#define gBackupDevice target_0219f920
 #define AllocWithFlags target_02002730
 #define OperatorDelete_02002878 target_02002878
-#define RetryCardOperation target_020076b4
-#define ClearWord target_0208c33c
 #define NNS_SndHeapClear target_0208dbbc
 #define SetSoundParamsLocked target_0208f148
+#define RetryCardOperation target_020076b4
 #define CopyHalfwords target_020954f0
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/scene.h"
+#include "wwdiy/system.h"
 
-extern int AllocWithFlags();
-extern int FreeHeapLocked();
-extern int OperatorDelete_02002878();
-extern int GetSoundHeap();
-extern int RetryCardOperation();
-extern int target_02007894();
-extern int target_020079c0();
-extern int target_02007a08();
-extern int ReleaseHandle_0208c230();
-extern int ClearWord();
-extern int NNS_SndHandleReleaseSeq();
-extern int NNS_SndHeapClear();
-extern int SetSoundParamsLocked();
-extern int CopyHalfwords();
+void *AllocWithFlags(unsigned int size, int clear);
+void FreeHeapLocked(void *block);
+void OperatorDelete_02002878(void *block);
+void NNS_SndHandleInit(void *handle);                  /* probably NNS_SndHandleInit */
+void NNS_SndPlayerStopSeq(void *handle, int fadeFrames); /* stops what the handle plays */
+void NNS_SndHandleReleaseSeq(void *handle);
+void NNS_SndHeapClear(void *heap);
+void *GetSoundHeap(SoundSystem *sound, int heap);
+void SetSoundParamsLocked(void *callback, void *argument); /* the sound stream's effect */
+int RetryCardOperation(BackupDevice *device);
+void CopyHalfwords(const void *source, void *dest, int size);
+extern BackupDevice gBackupDevice;
 
-int  InitSoundHandle(int a1)
+/* ---- Sound players: the handle a screen plays its effects with ---- */
+
+typedef struct SoundPlayer {
+  int handle;                      /* an NNSSndHandle */
+  unsigned char playing;           /* 0x4 PlaySoundOnce has played its sound */
+} SoundPlayer;
+
+/* The constructor. */
+SoundPlayer *ConstructSoundPlayer(SoundPlayer *player)
 {
-  ClearWord();
-  *(u8 *)(a1 + 4) = 0;
-  return a1;
+  NNS_SndHandleInit(player);
+  player->playing = 0;
+  return player;
 }
 
-int  DestroySoundHandle(int a1)
+/* The destructor: lets go of the sound, which plays on. */
+SoundPlayer *DestructSoundPlayer(SoundPlayer *player)
 {
-  NNS_SndHandleReleaseSeq();
-  return a1;
+  NNS_SndHandleReleaseSeq(player);
+  return player;
 }
 
-int  StopSoundHandle_02005be0(int a1)
+/* Fades the player's sound out in `fadeFrames` frames (0 at once) and lets
+ * PlaySoundOnce play again. */
+void StopSoundPlayer(SoundPlayer *player, int fadeFrames)
 {
-  ReleaseHandle_0208c230();
-  *(u8 *)(a1 + 4) = 0;
-  return 0;
+  NNS_SndPlayerStopSeq(player, fadeFrames);
+  player->playing = 0;
 }
 
-int  AlignSoundBuffer(int result)
+/* ---- The sound system ---- */
+
+/* The memory of the sound stream: 4 KB on a 32-byte boundary somewhere in a
+ * slightly larger block (SoundSystem.unknownD4008; `aligned` is its
+ * streamBuffer field, which InitSoundStreamHeapAndThread passes to the
+ * stream with the size 0x1000). */
+#define STREAM_BUFFER_SIZE 0x1000
+#define STREAM_BUFFER_ALIGN 32
+typedef struct StreamBuffer {
+  unsigned char memory[STREAM_BUFFER_SIZE + STREAM_BUFFER_ALIGN];
+  unsigned int aligned;            /* 0x1020 */
+} StreamBuffer;
+
+/* Its constructor: finds the boundary. */
+StreamBuffer *ConstructStreamBuffer(StreamBuffer *buffer)
 {
-  *(u32 *)(result + 4128) = (result + 31) & 0xFFFFFFE0;
-  return result;
+  buffer->aligned = ((unsigned int)buffer->memory + STREAM_BUFFER_ALIGN - 1) & ~(STREAM_BUFFER_ALIGN - 1);
+  return buffer;
 }
 
-int  ResetMenuSoundState(int a1)
+/* Fades the music out in `fadeFrames` frames and allows the next
+ * PlayMusicOnce. */
+void StopMusic(SoundSystem *sound, int fadeFrames)
 {
-  ReleaseHandle_0208c230(a1 + 872672);
-  *(u8 *)(a1 + 872658) = 0;
-  return a1 + 872448;
+  NNS_SndPlayerStopSeq(sound->musicHandle, fadeFrames);
+  sound->musicStarted = 0;
 }
 
-int  ClearSoundHeap(int a1, int a2)
+/* Empties sound heap `heap` (GetSoundHeap). Looks at the save chip first, as
+ * everything does that uses the game card's bus. */
+void ClearSoundHeap(SoundSystem *sound, int heap)
 {
-  int result;
-  int v5;
-
-  result = GetSoundHeap(a1, a2);
-  if ( result != 0 )
-  {
-    RetryCardOperation(0x219f920u);
-    v5 = GetSoundHeap(a1, a2);
-    return NNS_SndHeapClear(v5);
+  if (GetSoundHeap(sound, heap) != 0) {
+    RetryCardOperation(&gBackupDevice);
+    NNS_SndHeapClear(GetSoundHeap(sound, heap));
   }
-  return result;
 }
 
-int  StopSoundAndFreeBuffer(u32 *a1)
+/* Turns the stream effect off (SetStreamEffect) and frees its work area. */
+void StopStreamEffect(SoundSystem *sound)
 {
-  int result;
-
   SetSoundParamsLocked(0, 0);
-  a1[218172] = 0;
-  a1[218173] = 0;
-  result = a1[218123];
-  if ( result != 0 )
-  {
-    FreeHeapLocked(result);
-    a1[218123] = 0;
-    return (int)(a1 + 218112);
+  sound->effect.samples = 0;
+  sound->effect.rate = 0;
+  if (sound->effectBuffer != 0) {
+    FreeHeapLocked(sound->effectBuffer);
+    sound->effectBuffer = 0;
   }
-  return result;
 }
 
-int  DestroySoundSubsystem(int a1)
+/* The destructor of gSound: lets go of the music. */
+SoundSystem *DestructSoundSystem(SoundSystem *sound)
 {
-  NNS_SndHandleReleaseSeq(a1 + 872672);
-  return a1;
+  NNS_SndHandleReleaseSeq(sound->musicHandle);
+  return sound;
 }
 
-int  ConstructBackupDevice(int result)
+/* ---- The save chip ---- */
+
+/* The constructor of gBackupDevice: not ready until its start-up has read the
+ * card's header. */
+BackupDevice *ConstructBackupDevice(BackupDevice *device)
 {
-  *(u32 *)(result + 4300) = 0;
-  *(u8 *)(result + 4304) = 0;
-  *(u8 *)(result + 4305) = 0;
-  return result;
+  device->lockId = 0;
+  device->ready = 0;
+  device->busy = 0;
+  return device;
 }
 
-void ZeroSixWords(u32 arg0)
+/* ---- The fonts ---- */
+
+#define FONT_FILES 6
+/* The object LoadFonts fills; only the loaded files are used here. */
+typedef struct FontSet {
+  void *files[FONT_FILES];
+} FontSet;
+void target_02007894(FontSet *set);            /* FreeFontSet, below */
+
+/* The constructor: no files loaded. */
+void ConstructFontSet(FontSet *set)
 {
-    *(volatile u32 *)arg0 = 0u;
-    *(volatile u32 *)(arg0 + 4u) = 0u;
-    *(volatile u32 *)(arg0 + 8u) = 0u;
-    *(volatile u32 *)(arg0 + 0xcu) = 0u;
-    *(volatile u32 *)(arg0 + 0x10u) = 0u;
-    *(volatile u32 *)(arg0 + 0x14u) = 0u;
+  set->files[0] = 0;
+  set->files[1] = 0;
+  set->files[2] = 0;
+  set->files[3] = 0;
+  set->files[4] = 0;
+  set->files[5] = 0;
 }
 
-int  DestroyAndReturn_02007808(int a1)
+/* The destructor. */
+FontSet *DestructFontSet(FontSet *set)
 {
-  target_02007894();
-  return a1;
+  target_02007894(set);
+  return set;
 }
 
-int  FreeResourceHandle(int *a1)
+/* Frees the font files. */
+void FreeFontSet(FontSet *set)
 {
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int result;
-
-  v2 = *a1;
-  if ( v2 != 0 )
-  {
-    FreeHeapLocked(v2);
-    *a1 = 0;
+  if (set->files[0] != 0) {
+    FreeHeapLocked(set->files[0]);
+    set->files[0] = 0;
   }
-  v3 = a1[1];
-  if ( v3 != 0 )
-  {
-    FreeHeapLocked(v3);
-    a1[1] = 0;
+  if (set->files[1] != 0) {
+    FreeHeapLocked(set->files[1]);
+    set->files[1] = 0;
   }
-  v4 = a1[2];
-  if ( v4 != 0 )
-  {
-    FreeHeapLocked(v4);
-    a1[2] = 0;
+  if (set->files[2] != 0) {
+    FreeHeapLocked(set->files[2]);
+    set->files[2] = 0;
   }
-  v5 = a1[3];
-  if ( v5 != 0 )
-  {
-    FreeHeapLocked(v5);
-    a1[3] = 0;
+  if (set->files[3] != 0) {
+    FreeHeapLocked(set->files[3]);
+    set->files[3] = 0;
   }
-  v6 = a1[4];
-  if ( v6 != 0 )
-  {
-    FreeHeapLocked(v6);
-    a1[4] = 0;
+  if (set->files[4] != 0) {
+    FreeHeapLocked(set->files[4]);
+    set->files[4] = 0;
   }
-  result = a1[5];
-  if ( result != 0 )
-  {
-    FreeHeapLocked(result);
-    a1[5] = 0;
-    return 0;
+  if (set->files[5] != 0) {
+    FreeHeapLocked(set->files[5]);
+    set->files[5] = 0;
   }
-  return result;
 }
 
-void ConstructPaletteResource(u32 arg0)
+/* ---- Palette buffers (C++ class CPlt by its type info) ---- */
+
+/* PaletteBuffer (wwdiy/scene.h) with its vtable and the size of `colors`. */
+typedef struct Palette {
+  void *vtable;
+  unsigned char *colors;           /* 0x4 on the heap, null for none */
+  unsigned short size;             /* 0x8 bytes */
+} Palette;
+extern void *gPaletteVtable[];    /* its vtable: the two destructors */
+void target_020079c0(Palette *palette);        /* FreePalette, below */
+void target_02007a08(Palette *palette, int destOffset, const unsigned char *colors, int sourceOffset,
+                     int size);                /* LoadPaletteData, below */
+
+/* The constructor: no colours. */
+void ConstructPalette(Palette *palette)
 {
-    *(volatile u32 *)arg0 = 0x20bffacu;
-    *(volatile u32 *)(arg0 + 4u) = 0u;
-    *(volatile u16 *)(arg0 + 8u) = 0u;
+  palette->vtable = gPaletteVtable;
+  palette->colors = 0;
+  palette->size = 0;
 }
 
-u32 * DestructPaletteResource(u32 *a1)
+/* The destructor. */
+Palette *DestructPalette(Palette *palette)
 {
-  *a1 = 0x20bffacu;
-  target_020079c0();
-  return a1;
+  palette->vtable = gPaletteVtable;
+  target_020079c0(palette);
+  return palette;
 }
 
-u32 * DestroyDynamicBuffer(u32 *a1)
+/* The deleting destructor. */
+Palette *DeletePalette(Palette *palette)
 {
-  *a1 = 0x20bffacu;
-  target_020079c0();
-  OperatorDelete_02002878((int)a1);
-  return a1;
+  palette->vtable = gPaletteVtable;
+  target_020079c0(palette);
+  OperatorDelete_02002878(palette);
+  return palette;
 }
 
-int  AllocDynamicBuffer(int a1, short a2)
+/* Gives the palette new memory for `count` colours; their values are not
+ * set. */
+void AllocPalette(Palette *palette, short count)
 {
-  int result;
-
-  target_020079c0();
-  *(u16 *)(a1 + 8) = 2 * a2;
-  result = AllocWithFlags(*(unsigned short *)(a1 + 8), 0);
-  *(u32 *)(a1 + 4) = result;
-  return result;
+  target_020079c0(palette);
+  palette->size = count * sizeof(unsigned short);
+  palette->colors = AllocWithFlags(palette->size, 0);
 }
 
-int  FreeDynamicBuffer(int a1)
+/* Frees its colours. */
+void FreePalette(Palette *palette)
 {
-  int v2;
-
-  v2 = *(u32 *)(a1 + 4);
-  if ( v2 != 0 )
-  {
-    FreeHeapLocked(v2);
-    *(u32 *)(a1 + 4) = 0;
+  if (palette->colors != 0) {
+    FreeHeapLocked(palette->colors);
+    palette->colors = 0;
   }
-  *(u16 *)(a1 + 8) = 0;
-  return 0;
+  palette->size = 0;
 }
 
-int  LoadPaletteData(int a1, int a2, int a3, int a4, int a5)
+/* Copies `size` bytes of colours, from byte `sourceOffset` of `colors` to
+ * byte `destOffset` of the palette. */
+void LoadPaletteData(Palette *palette, int destOffset, const unsigned char *colors, int sourceOffset,
+                     int size)
 {
-  return CopyHalfwords(a3 + a4, *(u32 *)(a1 + 4) + a2, a5);
+  CopyHalfwords(colors + sourceOffset, palette->colors + destOffset, size);
 }
 
-int  LoadPaletteResourceAt(int a1, int a2, int a3)
+/* The same from another palette: all of it... */
+void CopyPalette(Palette *palette, int destOffset, Palette *source)
 {
-  return target_02007a08(a1, a2, *(u32 *)(a3 + 4), 0, *(unsigned short *)(a3 + 8));
+  target_02007a08(palette, destOffset, source->colors, 0, source->size);
 }
 
-int  SetupSpriteWithResource(int a1, int a2, int a3, int a4, int a5)
+/* ... or a part. */
+void CopyPaletteRange(Palette *palette, int destOffset, Palette *source, int sourceOffset,
+                             int size)
 {
-  return target_02007a08(a1, a2, *(u32 *)(a3 + 4), a4, a5);
+  target_02007a08(palette, destOffset, source->colors, sourceOffset, size);
 }

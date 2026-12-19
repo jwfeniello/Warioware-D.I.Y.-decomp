@@ -36,6 +36,8 @@ extern "C" void SetSavedArtRate(u8 *, int, int);
 extern "C" void MemCopy32(const void *, void *, u32);
 extern "C" int AppendAnimationFrame(u8 *, int, int);
 
+/* Copies the arts chosen in `mask` from an object of one game to an object of
+ * another (the import in the game maker). */
 extern "C" int ImportObjectAnimations(u8 *dst, u8 *src, int srcIdx,
                                           int dstIdx, u8 *mask) {
   if (src == 0)

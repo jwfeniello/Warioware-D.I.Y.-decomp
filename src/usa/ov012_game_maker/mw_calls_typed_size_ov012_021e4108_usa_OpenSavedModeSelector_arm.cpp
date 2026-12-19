@@ -1,9 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenGameLengthPicker ov012_021e4108_usa_OpenSavedModeSelector
 #define SetControlVisibility target_0200ea20
-#define JumpObjectMotionForward target_0200e4a4
+#define str_Menu_GTH target_021ef1d0
+#define JumpObjectMotionToForwardEnd target_0200e4a4
 #define SetMotionReverse target_0200ee2c
 #define gSaveManagerHigh target_021cad24
+#define str_GTHTime_NSCR target_021ef33c
 #define PlaceDisplayObjectAt target_0200ef78
 #define SetRomDirectory target_0200136c
 #define LoadScreenTilemap target_02009380
@@ -13,9 +15,9 @@ typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
 extern "C" {
 /* The length picker's background, loaded with the resources at
- * target_021ef1d0 into main BG0. */
-extern u8 gSaveManagerHigh[], target_021ef1d0[], target_021ef33c[];
-void SetControlVisibility(u8 *, int), JumpObjectMotionForward(u8 *),
+ * str_Menu_GTH into main BG0. */
+extern u8 gSaveManagerHigh[], str_Menu_GTH[], str_GTHTime_NSCR[];
+void SetControlVisibility(u8 *, int), JumpObjectMotionToForwardEnd(u8 *),
     SetMotionReverse(u8 *, int), PlaceDisplayObjectAt(u8 *, u8 *),
     SetRomDirectory(u8 *), LoadScreenTilemap(u8 *, u8 *, int, int);
 }
@@ -37,14 +39,14 @@ extern "C" void OpenGameLengthPicker(MicrogameMaker *scene) {
   SetControlVisibility((u8 *)&scene->partPanel, 0);
   SetControlVisibility((u8 *)&scene->objectPanel, 0);
   scene->gameButtonList.flags |= MAKER_LOCKED;
-  JumpObjectMotionForward((u8 *)&scene->lengthWidgets[LENGTH_BUTTON_A]);
+  JumpObjectMotionToForwardEnd((u8 *)&scene->lengthWidgets[LENGTH_BUTTON_A]);
   SetMotionReverse((u8 *)&scene->lengthWidgets[LENGTH_BUTTON_A], 1);
-  JumpObjectMotionForward((u8 *)&scene->lengthWidgets[LENGTH_BUTTON_B]);
+  JumpObjectMotionToForwardEnd((u8 *)&scene->lengthWidgets[LENGTH_BUTTON_B]);
   SetMotionReverse((u8 *)&scene->lengthWidgets[LENGTH_BUTTON_B], 1);
   int mode = (*(u8 **)(gSaveManagerHigh + MAKER_GAME_OFFSET))[MAKER_GAME_LENGTH];
   scene->lengthChoice = mode;
   PlaceDisplayObjectAt((u8 *)&scene->lengthWidgets[LENGTH_CURSOR],
                   (u8 *)&scene->lengthWidgets[scene->lengthChoice]);
-  SetRomDirectory(target_021ef1d0);
-  LoadScreenTilemap((u8 *)gBgLayers, target_021ef33c, 0, 0);
+  SetRomDirectory(str_Menu_GTH);
+  LoadScreenTilemap((u8 *)gBgLayers, str_GTHTime_NSCR, 0, 0);
 }

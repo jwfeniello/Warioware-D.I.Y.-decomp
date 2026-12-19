@@ -3,9 +3,9 @@
 #define gTouchInput target_020c97d8
 #define GetTouchHistoryEntry target_02005950
 #define gKeyInput target_020c975c
-#define GetTouchYRelative_021f0b50 target_021f0b50
-#define GetTouchOffsetX target_0200e268
-#define GetTouchOffsetY target_0200e290
+#define GetTouchYInEditorControl target_021f0b50
+#define GetTouchXOnDisplayObject target_0200e268
+#define GetTouchYOnDisplayObject target_0200e290
 #define SnapEditorRegionToGrid target_021fd3ac
 #define SetMicrogameObjectPosAndUpdateOthers target_01ffd8f4
 #define SubmitMicrogameObjectPosition target_01ffdcbc
@@ -75,22 +75,25 @@ struct Self {
 extern "C" {
 extern u8 gKeyInput[];
 extern u8 gTouchInput[];
-s32 GetTouchOffsetX(Obj *obj);
-s32 GetTouchOffsetY(Obj *obj);
+s32 GetTouchXOnDisplayObject(Obj *obj);
+s32 GetTouchYOnDisplayObject(Obj *obj);
 u16 *GetTouchHistoryEntry(void *table, s32 index);
-s32 GetTouchYRelative_021f0b50(Obj *obj, s32 index);
+s32 GetTouchYInEditorControl(Obj *obj, s32 index);
 void SnapEditorRegionToGrid(Self *self);
 void SetMicrogameObjectPosAndUpdateOthers(Sub *p, s32 idx, s32 x, s32 y);
 void SubmitMicrogameObjectPosition(Sub *p, s32 idx, s32 v, s32 z);
 void ResetEditorIdleTimer(Self *self);
 
+/* Every frame while an area question's stage is touched: stretches the new
+ * area to the stylus or, when the touch began on the area, moves it and the
+ * previewed object along. With L or R held it keeps to the 8-pixel grid. */
 void DragEditorAreaSelection(Self *self, Obj *obj)
 {
     if (!obj->visible || self->enabled == 0)
         return;
     if (self->attached == 0) {
-        self->right = GetTouchOffsetX(obj) + 0x60;
-        self->bottom = GetTouchOffsetY(obj) + 0x40;
+        self->right = GetTouchXOnDisplayObject(obj) + 0x60;
+        self->bottom = GetTouchYOnDisplayObject(obj) + 0x40;
         if (G_FLAGS() & 0x300)
             SnapEditorRegionToGrid(self);
     } else {
@@ -103,9 +106,9 @@ void DragEditorAreaSelection(Self *self, Obj *obj)
         b = obj->baseY;
         self->right = self->baseRight + (s16)(*GetTouchHistoryEntry(gTouchInput, idx) - b) - a;
         a = obj->offsetY;
-        self->top = self->baseTop + GetTouchYRelative_021f0b50(obj, idx) - a;
+        self->top = self->baseTop + GetTouchYInEditorControl(obj, idx) - a;
         a = obj->offsetY;
-        self->bottom = self->baseBottom + GetTouchYRelative_021f0b50(obj, idx) - a;
+        self->bottom = self->baseBottom + GetTouchYInEditorControl(obj, idx) - a;
         if (G_FLAGS() & 0x300) {
             s32 x = self->left;
             s32 y = self->top;

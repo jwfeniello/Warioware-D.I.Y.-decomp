@@ -3,7 +3,7 @@
 #define DestructSprite target_02012898
 #define DestructTilemap target_02008c44
 #define DestroyArray target_020b6020
-#define DestroySoundHandle target_02005b70
+#define DestructSoundPlayer target_02005b70
 #define DestructMicrogameRuntimeSceneBase target_021deef0
 #define DestructImageBuffer target_01ff81fc
 #define FreeHeapLocked target_0200274c
@@ -11,7 +11,7 @@
 /* NAMES END */
 #include "wwdiy/tv_stage.h"
 
-extern int DestroySoundHandle();
+extern int DestructSoundPlayer();
 extern int DestructSprite();
 extern int DestructMicrogameRuntimeSceneBase();
 extern void *DestructImageBuffer();
@@ -46,7 +46,7 @@ TvStage *DeletingDestructTvStage(TvStage *stage)
     DestructSprite(&stage->emblem);
     DestroyArray(stage->dials, TV_DIALS, sizeof(StageSprite), DestructSprite);
     DestroyArray(stage->scoreDigits, TV_SCORE_DIGITS, sizeof(StageSprite), DestructSprite);
-    DestroySoundHandle(stage->sound);
+    DestructSoundPlayer(stage->sound);
     DestructTilemap(&stage->gameOverSub);
     DestructTilemap(&stage->gameOverMain);
     DestructTilemap(&stage->frameSub);

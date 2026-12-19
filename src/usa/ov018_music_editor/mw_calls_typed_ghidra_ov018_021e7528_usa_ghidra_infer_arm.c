@@ -2,7 +2,7 @@
 #define CommitTrackPanSelection ov018_021e7528_usa_ghidra_infer
 #define gMusicEditTrack target_021a2c48
 #define ConfigureScoreWindow target_021ea214
-#define SetPromptTextImmediate target_02039814
+#define ShowBarTextThenDefault target_02039814
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 #define gMusicEditPatternIndex target_021a2bac
@@ -15,7 +15,7 @@ typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
 
-extern s32 SetPromptTextImmediate();
+extern s32 ShowBarTextThenDefault();
 extern u8 *GetMessageString();
 extern u8 gMessageBank[];
 extern s32 gMusicEditPatternIndex;
@@ -44,6 +44,6 @@ void CommitTrackPanSelection(NoteEditor *editor)
    * the editor alone compiles differently. */
   ConfigureScoreWindow(editor, trackByte, track, patternBase);
   SetMusicSettingSpriteFrame10C(editor, 0);
-  SetPromptTextImmediate(editor, GetMessageString(gMessageBank, 0x130006));
+  ShowBarTextThenDefault(editor, GetMessageString(gMessageBank, 0x130006));
   SetSoundEditorPanelFlags_021e6f48(editor, 0);
 }

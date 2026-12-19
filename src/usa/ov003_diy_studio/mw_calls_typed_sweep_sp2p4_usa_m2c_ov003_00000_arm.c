@@ -12,6 +12,9 @@
 #define ConstructDisplayFade target_02011f90
 #define ConstructSceneBase target_02035084
 #define ConstructMask target_02045d24
+#define vtable_CHouse_021dfbbc target_021dfbbc
+#define vtable_CHouse target_021dfc1c
+#define vtable_CHouse_021dfc8c target_021dfc8c
 /* NAMES END */
 #include "wwdiy/diy_studio.h"
 
@@ -27,9 +30,9 @@ extern int DestructSprite;
 extern int gMessageBank;
 /* The vtables: see DestructCalendarScene. */
 extern int target_021dfa6c;
-extern int target_021dfbbc;
-extern int target_021dfc1c;
-extern int target_021dfc8c;
+extern int vtable_CHouse_021dfbbc;
+extern int vtable_CHouse;
+extern int vtable_CHouse_021dfc8c;
 extern int gStudioSelection;
 int GetMessageString();
 
@@ -38,9 +41,9 @@ int GetMessageString();
 void *ConstructStudioScene(DiyStudio *studio) {
     ConstructTask(&studio->virtualBaseVtable);
     ConstructSceneBase(studio, &target_021dfa6c);
-    *(int **)&studio->base.vtable = &target_021dfbbc;
-    *(int **)&studio->virtualBaseVtable = &target_021dfc8c;
-    *(int **)&studio->base.control.vtable = &target_021dfc1c;
+    *(int **)&studio->base.vtable = &vtable_CHouse_021dfbbc;
+    *(int **)&studio->virtualBaseVtable = &vtable_CHouse_021dfc8c;
+    *(int **)&studio->base.control.vtable = &vtable_CHouse;
     ConstructDisplayContainerB(&studio->buttonList);
     ConstructArrayElements(studio->buttons, STUDIO_BUTTONS, sizeof(SceneSprite), &ConstructSpriteB, &DestructSprite);
     ConstructDisplayContainerB(&studio->infoList);

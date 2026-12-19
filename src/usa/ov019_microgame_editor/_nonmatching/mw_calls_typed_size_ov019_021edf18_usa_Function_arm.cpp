@@ -8,14 +8,14 @@
 #define OpenEditorSetupConfirmation target_02202038
 #define LoadEditorRegionBounds target_02201284
 #define SetMotionReverse target_0200ee2c
-#define JumpObjectMotionForward target_0200e4a4
+#define JumpObjectMotionToForwardEnd target_0200e4a4
 #define LoadEditorRecordControls target_021fdb88
 #define OpenEditorListPanel target_021fde10
 #define OpenEditorSpeedChoice target_02201d1c
 #define gNoCallback target_020bfc00
 #define SetControlVisibility target_0200ea20
 #define RefreshEditorObjectToolbar target_021fd5b0
-#define ResetAnimationIfActive target_0200e460
+#define JumpObjectMotionToMiddle target_0200e460
 #define GetObjectArtFrameCount target_02031458
 #define OpenEditorArtPlaybackChoice target_02200694
 #define ReadRuleBits target_0202d690
@@ -26,17 +26,17 @@
 #define gSaveManagerHigh target_021cad24
 #define SetEditorPanelInputDisabled target_021e31d0
 #define PlaceDisplayObject target_0200ef44
-#define StopSoundHandle_02005be0 target_02005be0
+#define StopSoundPlayer target_02005be0
 #define NNS_SndPlayerSetVolume target_0208c368
 #define JumpObjectMotionToEnd target_0200e360
 #define LoadScreenSoundGroup target_0200604c
-#define AdvanceSequenceCounter target_02001c50
+#define AdvanceStepSequence target_02001c50
 #define IsSaveFlag2ClearOrEditLocked target_02039dbc
 #define PlaySoundIfEnabled target_02005b84
 #define SelectEditorStageTab target_021e8274
 #define ReturnMessageBar target_02039864
 #define LoadEditorPanelTiles3480 target_021f7684
-#define ClampUnsigned_021e389c target_021e389c
+#define ClampRuleValue target_021e389c
 #define CountRuleConditions target_0202dde8
 #define CountRuleActions target_0202de40
 #define CountWinConditions target_0202de9c
@@ -57,19 +57,19 @@ extern u8 gSaveManagerHigh[];
 void SetEditorPanelInputDisabled(u8 *, int);
 void SetControlVisibility(u8 *, int);
 void PlaceDisplayObject(u8 *, int, int);
-void StopSoundHandle_02005be0(u8 *, int);
+void StopSoundPlayer(u8 *, int);
 void NNS_SndPlayerSetVolume(u8 *, int);
 void SetMotionReverse(u8 *, int);
 void JumpObjectMotionToEnd(u8 *);
 void LoadScreenSoundGroup(u8 *, int);
-void AdvanceSequenceCounter(u8 *, int);
+void AdvanceStepSequence(u8 *, int);
 void RefreshEditorObjectToolbar(u8 *, int, int, int);
 int IsSaveFlag2ClearOrEditLocked(void);
 void PlaySoundIfEnabled(u8 *, int);
 void SelectEditorStageTab(u8 *, int);
 void ReturnMessageBar(u8 *);
-void JumpObjectMotionForward(u8 *);
-void ResetAnimationIfActive(u8 *);
+void JumpObjectMotionToForwardEnd(u8 *);
+void JumpObjectMotionToMiddle(u8 *);
 void LoadEditorRecordControls(u8 *, int);
 void OpenEditorArtChoice(u8 *, int);
 int GetObjectArtFrameCount(u32, int, int);
@@ -78,7 +78,7 @@ void LoadEditorPanelTiles3480(u8 *);
 void OpenEditorRowChoice(u8 *, int);
 void OpenEditorObjectChoice(u8 *, int);
 int ReadRuleBits(u8 *, int, int);
-int ClampUnsigned_021e389c(int, int, int);
+int ClampRuleValue(int, int, int);
 void LoadEditorObjectPosition(u8 *, int);
 void LoadEditorRegionBounds(u8 *, int);
 int CountRuleConditions(u8 *);
@@ -106,7 +106,7 @@ void OpenWinConditionGroupList(u8 *, int);
     ((u32 *)(dst))[0] = ((u32 *)gNoCallback)[0];                           \
     ((u32 *)(dst))[1] = ((u32 *)gNoCallback)[1];                           \
   } while (0)
-#define GO(st) (NEXT = (st), AdvanceSequenceCounter(self + 0x2b730, 0))
+#define GO(st) (NEXT = (st), AdvanceStepSequence(self + 0x2b730, 0))
 #define SET(st, fn)                                                            \
   do {                                                                         \
     GO(st);                                                                    \
@@ -114,7 +114,7 @@ void OpenWinConditionGroupList(u8 *, int);
   } while (0)
 #define SEL12(a, b) ReadRuleBits(self + 0x2b7a0 + W(0x2b7ec) * 12, a, b)
 #define SEL8(a, b) ReadRuleBits(self + 0x2b770 + W(0x2b7e8) * 8, a, b)
-#define PICK(r, n) ClampUnsigned_021e389c(r, 0, n)
+#define PICK(r, n) ClampRuleValue(r, 0, n)
 #define GLOBAL (*(u32 *)(gSaveManagerHigh + 0xb2c))
 #define SOUND(id)                                                              \
   do {                                                                         \
@@ -122,6 +122,11 @@ void OpenWinConditionGroupList(u8 *, int);
       PlaySoundIfEnabled(self + 0x29e8, id);                                      \
   } while (0)
 
+/* Goes back a question, once the panel of the current one has slid away:
+ * puts the timers and the music back to normal and opens the question
+ * before, which may depend on the answers so far (an art of one frame has no
+ * animation question, for instance). From the first one it returns to the
+ * object or the rule view. */
 extern "C" void StepBackEditorRuleWizard(u8 *self, u8 *obj) {
   if (STATE == 0x1d) {
     SetEditorPanelInputDisabled(self, 0);
@@ -136,7 +141,7 @@ extern "C" void StepBackEditorRuleWizard(u8 *self, u8 *obj) {
   COPY8(self + 0xf844);
   COPY8(self + 0x11044);
   SetControlVisibility(self + 0x11c80, 0);
-  StopSoundHandle_02005be0(self + 0x29e0, 0);
+  StopSoundPlayer(self + 0x29e0, 0);
   NNS_SndPlayerSetVolume(self + 0x29e8, 0x7f);
   {
     int s = STATE;
@@ -157,13 +162,13 @@ extern "C" void StepBackEditorRuleWizard(u8 *self, u8 *obj) {
     SOUND(0x168);
     SelectEditorStageTab(self, 0);
     ReturnMessageBar(self);
-    JumpObjectMotionForward(self + 0x3a98);
-    JumpObjectMotionForward(self + 0x2ac8);
+    JumpObjectMotionToForwardEnd(self + 0x3a98);
+    JumpObjectMotionToForwardEnd(self + 0x2ac8);
     SetMotionReverse(self + 0x2ac8, 1);
-    ResetAnimationIfActive(self + 0x2ac8);
-    JumpObjectMotionForward(self + 0x2c38);
+    JumpObjectMotionToMiddle(self + 0x2ac8);
+    JumpObjectMotionToForwardEnd(self + 0x2c38);
     SetMotionReverse(self + 0x2c38, 1);
-    ResetAnimationIfActive(self + 0x2c38);
+    JumpObjectMotionToMiddle(self + 0x2c38);
     return;
   case 3:
     if (B(0x2b7f0)) {

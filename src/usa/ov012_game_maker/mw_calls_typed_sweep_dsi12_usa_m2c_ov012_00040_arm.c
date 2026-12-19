@@ -8,7 +8,7 @@
 #define RefreshMakerArtButtons target_021e8460
 #define QueueCanvasToVram target_01ff87cc
 #define PlaySoundEffect target_02005ba4
-#define ResetAllMicrogameObjects target_02030688
+#define ClearAllObjectsRules target_02030688
 #define ClearAllWinConditions target_0203075c
 #define StopSongPreview target_021e2acc
 #define ShowMakerTabPreview target_021e7150
@@ -29,7 +29,7 @@ s32 QueueCanvasToVram();
 s32 PlaySoundEffect();
 s32 ClearGameBackground();
 s32 InitGameSongPatterns();
-s32 ResetAllMicrogameObjects();
+s32 ClearAllObjectsRules();
 s32 ClearAllWinConditions();
 s32 ClearGameCommand();
 s32 StopSongPreview();
@@ -75,7 +75,7 @@ void ResetMakerTabContent(MicrogameMaker *scene) {
         break;
     case MAKER_TAB_ASSEMBLY:
         if (gMakerAssemblyItem == 0) {
-            ResetAllMicrogameObjects(MAKER_GAME_SYMBOL);
+            ClearAllObjectsRules(MAKER_GAME_SYMBOL);
             ClearAllWinConditions(MAKER_GAME_SYMBOL);
             DrawGameStartPictures(scene);
             QueueCanvasToVram(&scene->smallScenePicture, GRAPHICS_MAIN_ENGINE | GRAPHICS_OBJ, GetSpriteTileNumber(scene->assemblyItems[0].image) << 7);

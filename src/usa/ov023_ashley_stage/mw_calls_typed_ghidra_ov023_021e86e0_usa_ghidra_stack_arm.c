@@ -4,7 +4,10 @@
 #define DestroyArray target_020b6020
 #define DestructTilemap target_02008c44
 #define DestructImageBuffer target_01ff81fc
-#define DestroySoundHandle target_02005b70
+#define vtable_CGPAs_021f00e8 target_021f00e8
+#define vtable_CGPAs target_021f0148
+#define vtable_CGPAs_021f0248 target_021f0248
+#define DestructSoundPlayer target_02005b70
 #define DestructMicrogameRuntimeSceneBase target_021deef0
 #define OperatorDelete_02002878 target_02002878
 #define FreeHeapLocked target_0200274c
@@ -12,11 +15,11 @@
 #include "wwdiy/ashley_stage.h"
 
 /* The vtables: the stage's, its control's and its virtual base's. */
-extern unsigned char target_021f00e8[], target_021f0148[], target_021f0248[];
+extern unsigned char vtable_CGPAs_021f00e8[], vtable_CGPAs[], vtable_CGPAs_021f0248[];
 extern unsigned char target_021eee60[];  /* the table for the base class part (VTT) */
 
 int DestructSprite();
-int DestroySoundHandle();
+int DestructSoundPlayer();
 int DestructMicrogameRuntimeSceneBase();
 void *DestructImageBuffer();
 void *DestructTilemap();
@@ -35,9 +38,9 @@ void FreeHeapLocked();
  * operator delete. */
 AshleyStage *DeletingDestructAshleyStage(AshleyStage *stage)
 {
-    stage->play.vtable = (void **)target_021f00e8;
-    stage->virtualBase = target_021f0248;
-    *(void **)stage->play.control = target_021f0148;
+    stage->play.vtable = (void **)vtable_CGPAs_021f00e8;
+    stage->virtualBase = vtable_CGPAs_021f0248;
+    *(void **)stage->play.control = vtable_CGPAs;
     FREE_FILE(stage->demoSprites.files[0]);
     FREE_FILE(stage->demoSprites.files[1]);
     FREE_FILE(stage->mainSprites.files[0]);
@@ -46,7 +49,7 @@ AshleyStage *DeletingDestructAshleyStage(AshleyStage *stage)
     FREE_FILE(stage->subSprites.files[1]);
     FREE_FILE(stage->boutiqueSprites.files[0]);
     FREE_FILE(stage->boutiqueSprites.files[1]);
-    DestroySoundHandle(stage->sound);
+    DestructSoundPlayer(stage->sound);
     DestructSprite(&stage->boutiqueRed);
     DestructSprite(&stage->oldMask);
     DestructSprite(&stage->mask);

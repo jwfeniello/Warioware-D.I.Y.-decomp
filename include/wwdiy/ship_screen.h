@@ -1,5 +1,5 @@
 /* The ship screen (ov016, scene mode 28; C++ class CShip, RTTI name
- * "5CShip" at data_ov016_021e53e8): where a finished creation is packaged
+ * "5CShip" at typename_CShip): where a finished creation is packaged
  * and shipped. The game, record and comic editors (ov012, ov013, ov014) and
  * the job editor (ov015) replace themselves with it after "Ship it?"
  * (0x02002288(manager, 28)), with gShipKind set to the kind shipped. The
@@ -294,8 +294,8 @@ SHIP_CHECK(sizeof(ShipScriptPanel) == 0x30C);
  * (PressShipBack). */
 enum ShipPage {
     SHIP_PAGE_START = 0,           /* before the first page (the intro) */
-    SHIP_PAGE_PACKAGE = 1,         /* colour and shape: OpenRecordSelectionScreen */
-    SHIP_PAGE_LOGO = 2,            /* logo colour and style: OpenScenePaletteScreen */
+    SHIP_PAGE_PACKAGE = 1,         /* colour and shape: OpenShipPackagePage */
+    SHIP_PAGE_LOGO = 2,            /* logo colour and style: OpenShipLogoPage */
     SHIP_PAGE_LOCK = 3,            /* import setting: ShowRecordScenePrompt_021e390c */
     SHIP_PAGE_DESCRIPTION = 4,     /* the keyboard: OpenTextPreviewEditor */
     SHIP_PAGE_SHIPPING = 5         /* the shipping animation (gShipPlaced) */
@@ -315,7 +315,7 @@ enum ShipPage {
  * animation), [2i + 1] the logo. */
 #define SHIP_CONVEYOR_PAIRS 8
 
-/* tilemaps[]: the shipping animation's screens (data_ov016_021e41c0),
+/* tilemaps[]: the shipping animation's screens (SetUpShipScreen_data_021e41c0),
  * loaded only when gShipPlaced is set. */
 enum ShipTilemap {
     SHIP_TILEMAP_TCT0 = 0,         /* ShipTCT0.NSCR */
@@ -372,7 +372,7 @@ typedef struct ShipScreen {
     CanvasSurface helpImage;
     BgLayer tilemaps[SHIP_TILEMAPS];         /* 0x02538 enum ShipTilemap */
     BgLayer windowTilemap;                   /* 0x02614 MBaseWindow2.NSCR, the prompt's frame */
-    /* 0x02628 the package colours (layout data_ov016_021e47b0); the logo
+    /* 0x02628 the package colours (layout SetUpShipScreen_data_021e47b0); the logo
      * colour uses the same row. */
     ShipList colorList;
     ShipSprite colors[SHIP_COLOR_SPRITES];   /* 0x02700 */
@@ -380,40 +380,40 @@ typedef struct ShipScreen {
     ShipSprite shapes[SHIP_SHAPE_SPRITES];   /* 0x034C8 */
     ShipList logoList;                       /* 0x04328 layout data_ov016_021e5c48 */
     /* 0x04400 the logo styles; their touch size comes from
-     * data_ov016_021e41a6 by kind. */
+     * SetUpShipScreen_data_021e41a6 by kind. */
     ShipSprite logos[SHIP_LOGO_SPRITES];
     ShipList lockList;                       /* 0x050F0 layout data_ov016_021e5990 */
     ShipSprite locks[SHIP_LOCK_SPRITES];     /* 0x051C8 */
     /* 0x05618 three buttons (layout data_ov016_021e58d0), enum ShipNavButton. */
     ShipList navList;
     ShipSprite navButtons[SHIP_NAV_BUTTONS]; /* 0x056F0 */
-    /* 0x05B40 the package as chosen (layout data_ov016_021e43f0): [0]-[2]
+    /* 0x05B40 the package as chosen (layout SetUpShipScreen_data_021e43f0): [0]-[2]
      * the intro's sprites, [3] the shape, [4] the logo, [5] shown on the
      * lock page; [1]-[3] take the colour as palette. */
     ShipList previewList;
     ShipSprite preview[SHIP_PREVIEW_SPRITES]; /* 0x05C18 */
-    /* 0x064B8 the shipping animation (layout data_ov016_021e4570): [1] the
+    /* 0x064B8 the shipping animation (layout SetUpShipScreen_data_021e4570): [1] the
      * shape and [2] the logo of the package; [3] and [4] move together
      * (LiftShipFinaleBox); [7] and [8] a second shape and logo. */
     ShipList finaleList;
     ShipSprite finale[SHIP_FINALE_SPRITES];  /* 0x06590 */
     ShipList conveyorList;                   /* 0x07280 */
     ShipSprite conveyor[SHIP_CONVEYOR_SPRITES]; /* 0x07358 SHIP_CONVEYOR_PAIRS pairs */
-    ShipList list8A58;                       /* 0x08A58 layout data_ov016_021e4230 */
+    ShipList list8A58;                       /* 0x08A58 layout SetUpShipScreen_data_021e4230 */
     ShipSprite sprite8B30[1];                /* 0x08B30 use unknown */
     /* 0x08CA0 probably the truck: it slides off to x -256 with sound 250
-     * (layout data_ov016_021e42f0). */
+     * (layout SetUpShipScreen_data_021e42f0). */
     ShipList truckList;
     ShipSprite truck[SHIP_TRUCK_SPRITES];    /* 0x08D78 */
     /* 0x09058 a timer: the tile animations run on its motion's keyframes,
      * and it keeps the shipped message up for 300 frames. */
     ShipWidget timer;
     /* 0x09120 shown while the creation is saved, hidden when the saving
-     * window ends (layout data_ov016_021e4370). */
+     * window ends (layout SetUpShipScreen_data_021e4370). */
     ShipList savedList;
     ShipSprite saved[SHIP_SAVED_SPRITES];    /* 0x091F8 */
     ShipCase packageCase;                    /* 0x094D8 */
-    ShipSprite caseSprites[SHIP_CASE_SPRITES]; /* 0x09794 layout data_ov016_021e49f0 */
+    ShipSprite caseSprites[SHIP_CASE_SPRITES]; /* 0x09794 layout SetUpShipScreen_data_021e49f0 */
     MenuPromptSprite savingWindow;           /* 0x0C144 */
     SceneFade fade;                          /* 0x0C2D4 */
     ShipScriptPanel scriptPanel;             /* 0x0C3B0 */
@@ -518,7 +518,7 @@ SHIP_CHECK(sizeof(ShipScreen) == 0x17D40);
  * entries point to the same routine. The ones matched code stores: */
 #define gShipCallbacks target_021e53f0
 enum ShipCallback {
-    SHIP_CB_MESSAGE_STEP = 2,      /* 021e25b4 UpdateControlIfInputActive */
+    SHIP_CB_MESSAGE_STEP = 2,      /* 021e25b4 StepShippedMessage */
     SHIP_CB_OPEN_FIRST_PAGE = 4,   /* 021e2688 HandleRecordScreenSelection */
     SHIP_CB_OPEN_PAGE_BACK = 9,    /* 021e2688 */
     SHIP_CB_FADE_IN_DONE = 11,     /* 021e27dc ResetWidgetMotion_021e27dc */
@@ -548,8 +548,8 @@ enum ShipCallback {
     SHIP_CB_INTRO_FIRST = 45,      /* 021e1258 ActivateSelectedSceneWidget_021e1258 */
     SHIP_CB_ZOOM_IN = 46,          /* 021e1188 ResetPositionAndScroll */
     SHIP_CB_FINALE_LIFT = 47,      /* 021e18f0 PlayTimedWidgetSequence */
-    SHIP_CB_TILE_FRAME = 48,       /* 021e1d2c AdvanceTileAnimationFrame */
-    SHIP_CB_TOGGLE_TILE_FRAME = 51, /* 021e162c ToggleAnimatedTileFrame */
+    SHIP_CB_TILE_FRAME = 48,       /* 021e1d2c StepShipFinaleBackground */
+    SHIP_CB_TOGGLE_TILE_FRAME = 51, /* 021e162c StepShipTruckBackground */
     SHIP_CB_FINALE_BOX = 52,       /* 021e1694 RestoreSceneWidgetPriorities */
     SHIP_CB_INTRO_SECOND = 53,     /* 021e1304 ActivateSelectedSceneWidget_021e1304 */
     SHIP_CB_INTRO_END = 54,        /* 021e13c4 UpdateControlCallbacks_021e13c4 */

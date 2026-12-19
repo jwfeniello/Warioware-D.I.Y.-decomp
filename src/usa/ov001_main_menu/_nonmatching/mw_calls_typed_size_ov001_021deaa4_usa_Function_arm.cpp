@@ -15,7 +15,11 @@
 #define SetEntryAnimation target_02011960
 #define gScreens target_020c94f4
 #define LoadPaletteFile target_02007a58
+#define str_MainMenuO_00_NCLR target_021e0f78
+#define str_MainMenuO_00_NCGR_P target_021e100c
 #define gSubBg1 target_021a0b34
+#define SetUpMainMenu_data_021e0628 target_021e0628
+#define SetUpMainMenu_data_021e063c target_021e063c
 #define LoadMessageBank target_0200c2e0
 #define SetRomDirectory target_0200136c
 #define LoadObjCharFile target_0200aff0
@@ -26,10 +30,27 @@
 #define GetMessageString target_0200c3cc
 #define SizePromptToText target_020388fc
 #define ShowPromptSingleA target_02038514
+#define str_Menu_MainMenu target_021e0f54
 #define gPalettes target_021a0a6c
+#define str_MainMenuB_00_NCLR target_021e0f64
+#define str_MainMenuB_01_NCLR target_021e0f8c
+#define str_MainMenuB_07_NCLR target_021e0fa0
+#define str_MainMenuB_08_NCLR target_021e0fb4
+#define str_MainMenuB_00_NCGR_P target_021e0fc8
+#define str_MainMenuB_07_NCGR_P target_021e0fdc
+#define str_MainMenuB_06Affin_NCGR_P target_021e0ff0
+#define str_MainMenuB_00_NSCR target_021e1020
 #define gSubBg3 target_021a0b5c
+#define str_MainMenuSkyAffin_NSCR target_021e1034
 #define gMainBg1 target_021a0ae4
+#define str_MainMenuSignBoard_NSCR target_021e104c
+#define str_MainMenuO_00_NCER target_021e1064
+#define str_MainMenuO_00_NANR target_021e1078
+#define SetUpMainMenu_data_021e03f0 target_021e03f0
+#define SetUpMainMenu_data_021e03b0 target_021e03b0
 #define gSaveManager target_021a2d24
+#define str_Menu_Misc_ov001 target_021e108c
+#define str_MBaseWindow2_NSCR_ov001 target_021e1098
 #define gSaveRecord2000 target_021a4d24
 #define FreeMainMenuResources target_021df56c
 #define ResetScreenSettings target_02003b50
@@ -55,33 +76,33 @@ typedef unsigned int u32;
 
 extern "C" u8 gMessageBank[];
 extern "C" u8 gScreens[];
-extern "C" u8 target_021e0f54[];
+extern "C" u8 str_Menu_MainMenu[];
 extern "C" u8 gPalettes[];
-extern "C" u8 target_021e0f64[];
-extern "C" u8 target_021e0f78[];
-extern "C" u8 target_021e0f8c[];
-extern "C" u8 target_021e0fa0[];
-extern "C" u8 target_021e0fb4[];
-extern "C" u8 target_021e0fc8[];
-extern "C" u8 target_021e0fdc[];
-extern "C" u8 target_021e0ff0[];
-extern "C" u8 target_021e100c[];
+extern "C" u8 str_MainMenuB_00_NCLR[];
+extern "C" u8 str_MainMenuO_00_NCLR[];
+extern "C" u8 str_MainMenuB_01_NCLR[];
+extern "C" u8 str_MainMenuB_07_NCLR[];
+extern "C" u8 str_MainMenuB_08_NCLR[];
+extern "C" u8 str_MainMenuB_00_NCGR_P[];
+extern "C" u8 str_MainMenuB_07_NCGR_P[];
+extern "C" u8 str_MainMenuB_06Affin_NCGR_P[];
+extern "C" u8 str_MainMenuO_00_NCGR_P[];
 extern "C" u8 gBgLayers[];
 extern "C" u8 target_021a0b20[];
 extern "C" u8 gSubBg1[];
-extern "C" u8 target_021e1020[];
+extern "C" u8 str_MainMenuB_00_NSCR[];
 extern "C" u8 gSubBg3[];
-extern "C" u8 target_021e1034[];
+extern "C" u8 str_MainMenuSkyAffin_NSCR[];
 extern "C" u8 gMainBg1[];
-extern "C" u32 target_021e0628[];
-extern "C" u32 target_021e063c[];
-extern "C" u8 target_021e104c[];
-extern "C" u8 target_021e1064[];
-extern "C" u8 target_021e1078[];
+extern "C" u32 SetUpMainMenu_data_021e0628[];
+extern "C" u32 SetUpMainMenu_data_021e063c[];
+extern "C" u8 str_MainMenuSignBoard_NSCR[];
+extern "C" u8 str_MainMenuO_00_NCER[];
+extern "C" u8 str_MainMenuO_00_NANR[];
 extern "C" u8 target_021e0c94[];
-extern "C" u8 target_021e03f0[];
+extern "C" u8 SetUpMainMenu_data_021e03f0[];
 extern "C" u8 target_021e0994[];
-extern "C" u8 target_021e03b0[];
+extern "C" u8 SetUpMainMenu_data_021e03b0[];
 extern "C" s32 gMainMenuCallbacks[];
 extern "C" u32 gMainMenuSelection;
 extern "C" u32 target_021e037c[];
@@ -91,8 +112,8 @@ extern "C" u32 target_021e0678[];
 extern "C" u32 target_021e0650[];
 extern "C" u32 target_021e0664[];
 extern "C" u8 target_021a0b48[];
-extern "C" u8 target_021e108c[];
-extern "C" u8 target_021e1098[];
+extern "C" u8 str_Menu_Misc_ov001[];
+extern "C" u8 str_MBaseWindow2_NSCR_ov001[];
 extern "C" u8 gSaveRecord2000[];
 extern "C" u8 gSaveManagerHigh[];
 
@@ -136,6 +157,10 @@ extern "C" s32 ShowPromptSingleA(...);
 #define SLOT(r) (gPalettes + (r) * 0xc)
 #define NODE(p) ((p) != 0 ? (p) + 0x38 : 0)
 
+/* Loads the main menu's graphics, places its sprites and shows the selected
+ * building, then asks what is due at the start: the date and time on a new
+ * save, a warning when the date went back or the cartridge was used in
+ * another system, or starts the tutorial script that waits. */
 extern "C" void SetUpMainMenu(u8 *p)
 {
     s32 i;
@@ -161,32 +186,32 @@ extern "C" void SetUpMainMenu(u8 *p)
     GW(0x170) = 3;
     GW(0x188) = 7;
     ApplyDisplaySettings(gScreens);
-    SetRomDirectory(target_021e0f54);
+    SetRomDirectory(str_Menu_MainMenu);
 
     r = GetPaletteIndexForTarget(0x14);
-    LoadPaletteFile(SLOT(r), target_021e0f64, 0);
+    LoadPaletteFile(SLOT(r), str_MainMenuB_00_NCLR, 0);
     r = GetPaletteIndexForTarget(0x18);
-    LoadPaletteFile(SLOT(r), target_021e0f78, 0);
+    LoadPaletteFile(SLOT(r), str_MainMenuO_00_NCLR, 0);
     r = GetPaletteIndexForTarget(0x28);
-    LoadPaletteFile(SLOT(r), target_021e0f78, 0);
+    LoadPaletteFile(SLOT(r), str_MainMenuO_00_NCLR, 0);
     r = GetPaletteIndexForTarget(0x24);
-    LoadPaletteFileToBuffer(SLOT(r), target_021e0f8c, 0x40, 0x40, 0xe0);
+    LoadPaletteFileToBuffer(SLOT(r), str_MainMenuB_01_NCLR, 0x40, 0x40, 0xe0);
     r = GetPaletteIndexForTarget(0x24);
-    LoadPaletteFileToBuffer(SLOT(r), target_021e0fa0, 0x100, 0x100, 0x20);
+    LoadPaletteFileToBuffer(SLOT(r), str_MainMenuB_07_NCLR, 0x100, 0x100, 0x20);
     r = GetPaletteIndexForTarget(0x24);
-    LoadPaletteFileToBuffer(SLOT(r), target_021e0fb4, 0x120, 0x120, 0x20);
+    LoadPaletteFileToBuffer(SLOT(r), str_MainMenuB_08_NCLR, 0x120, 0x120, 0x20);
 
-    LoadCharacterGraphicsFile(0x14, target_021e0fc8, 0, 1);
-    LoadCharacterGraphicsFile(0x24, target_021e0fdc, 0, 1);
-    LoadCharacterGraphicsFile(0x27, target_021e0ff0, 0, 1);
-    LoadObjCharFile(0x10, target_021e100c, 0, 1);
-    LoadObjCharFile(0x20, target_021e100c, 0, 1);
+    LoadCharacterGraphicsFile(0x14, str_MainMenuB_00_NCGR_P, 0, 1);
+    LoadCharacterGraphicsFile(0x24, str_MainMenuB_07_NCGR_P, 0, 1);
+    LoadCharacterGraphicsFile(0x27, str_MainMenuB_06Affin_NCGR_P, 0, 1);
+    LoadObjCharFile(0x10, str_MainMenuO_00_NCGR_P, 0, 1);
+    LoadObjCharFile(0x20, str_MainMenuO_00_NCGR_P, 0, 1);
     ResetBackgroundLayers(gBgLayers);
     ClearAllBgLayers(gBgLayers);
     SetTilemapFormatAndSize(target_021a0b20, 3, 0);
     SetTilemapFormatAndSize(gSubBg1, 3, 0);
-    LoadScreenTilemap(gBgLayers, target_021e1020, 0, 0);
-    LoadScreenTilemap(gSubBg3, target_021e1034, 0, 0);
+    LoadScreenTilemap(gBgLayers, str_MainMenuB_00_NSCR, 0, 0);
+    LoadScreenTilemap(gSubBg3, str_MainMenuSkyAffin_NSCR, 0, 0);
     gBgLayers[0x10] = 1;
     gBgLayers[0x24] = 1;
     gBgLayers[0x60] = 1;
@@ -196,19 +221,19 @@ extern "C" void SetUpMainMenu(u8 *p)
     FillTilemapRange(gMainBg1, 0);
 
     for (i = 0; i < 5; i++) {
-        LoadCanvasCharFileWithFormat(p + 0x24d8 + i * 0x28, target_021e0628[i], 0, 1);
-        LoadScreenTilemap(p + 0x25a0 + i * 0x14, target_021e063c[i], 0, 0);
+        LoadCanvasCharFileWithFormat(p + 0x24d8 + i * 0x28, SetUpMainMenu_data_021e0628[i], 0, 1);
+        LoadScreenTilemap(p + 0x25a0 + i * 0x14, SetUpMainMenu_data_021e063c[i], 0, 0);
     }
-    LoadScreenTilemap(p + 0x2604, target_021e104c, 0, 0);
-    PW(0x24c8) = LoadCellBankFile(p + 0x24d0, target_021e1064, 0);
-    PW(0x24cc) = LoadAnimationBankFile(p + 0x24d4, target_021e1078, 0);
+    LoadScreenTilemap(p + 0x2604, str_MainMenuSignBoard_NSCR, 0, 0);
+    PW(0x24c8) = LoadCellBankFile(p + 0x24d0, str_MainMenuO_00_NCER, 0);
+    PW(0x24cc) = LoadAnimationBankFile(p + 0x24d4, str_MainMenuO_00_NANR, 0);
     ClearVramTile(0x14, 0);
     ClearVramTile(0x15, 0);
 
     AttachSpriteWidgetToVector(p + 0x263c, p + 0x2714, target_021e0c94, 0xb, NODE(p), PW(0x24d0), PW(0x24d4), 0);
-    AttachSpriteWidgetToVector(p + 0x36e4, p + 0x37bc, target_021e03f0, 2, NODE(p), PW(0x24d0), PW(0x24d4), 0);
+    AttachSpriteWidgetToVector(p + 0x36e4, p + 0x37bc, SetUpMainMenu_data_021e03f0, 2, NODE(p), PW(0x24d0), PW(0x24d4), 0);
     AttachSpriteWidgetToVector(p + 0x3a9c, p + 0x3b74, target_021e0994, 2, NODE(p), PW(0x24d0), PW(0x24d4), 0);
-    AttachSpriteWidgetToVector(p + 0x3e54, p + 0x3f2c, target_021e03b0, 1, NODE(p), PW(0x24d0), PW(0x24d4), 0);
+    AttachSpriteWidgetToVector(p + 0x3e54, p + 0x3f2c, SetUpMainMenu_data_021e03b0, 1, NODE(p), PW(0x24d0), PW(0x24d4), 0);
     AddDisplayChild(p + 0x38, p + 0x263c);
     AddDisplayChild(p + 0x38, p + 0x36e4);
     AddDisplayChild(p + 0x38, p + 0x3a9c);
@@ -241,9 +266,9 @@ extern "C" void SetUpMainMenu(u8 *p)
 
     r = GetPaletteIndexForTarget(0x24);
     LoadPaletteFileToBuffer(SLOT(r), target_021e0678[gMainMenuSelection], 0, 0, 0x40);
-    LoadCharacterGraphicsFile(0x25, target_021e0628[gMainMenuSelection], 0, 1);
+    LoadCharacterGraphicsFile(0x25, SetUpMainMenu_data_021e0628[gMainMenuSelection], 0, 1);
     LoadCharacterGraphicsFile(0x26, target_021e0650[gMainMenuSelection], 0, 1);
-    LoadScreenTilemap(gSubBg1, target_021e063c[gMainMenuSelection], 0, 0);
+    LoadScreenTilemap(gSubBg1, SetUpMainMenu_data_021e063c[gMainMenuSelection], 0, 0);
     LoadScreenTilemap(target_021a0b48, target_021e0664[gMainMenuSelection], 0, 0);
     for (i = 5; i <= 9; i++)
         SetEntryAnimation(p + 0x2714 + i * 0x170, 0, 0);
@@ -281,8 +306,8 @@ extern "C" void SetUpMainMenu(u8 *p)
     StartDisplayFade(p + 0x409c, 1, 0x10, 1, 1);
     PW(0x4150) = gNoCallback[0];
     PW(0x4154) = gNoCallback[1];
-    SetRomDirectory(target_021e108c);
-    LoadScreenTilemap(p + 0x2618, target_021e1098, 0, 0);
+    SetRomDirectory(str_Menu_Misc_ov001);
+    LoadScreenTilemap(p + 0x2618, str_MBaseWindow2_NSCR_ov001, 0, 0);
 
     if ((*(u32 *)(gSaveRecord2000 + 0xb2c) & 0x1000) == 0) {
         ShowDateTimeQuestion(p);

@@ -11,11 +11,12 @@
 #define ShowWindowText target_021fcb2c
 #define ShowPromptChoice2 target_02038290
 #define ListenForCommand target_021e9e20
+#define JoinAskPartner_data_02206060 target_02206060
 /* NAMES END */
 #include "wwdiy/center_exchange.h"
 
 /* Entries of the callback table, by number. */
-#define gStep536WatchPartnerRefusal target_02206060
+#define gStep536WatchPartnerRefusal JoinAskPartner_data_02206060
 extern "C" {
 extern SceneCallback gCenterSteps2[], gStep536WatchPartnerRefusal, gNoCallback;
 extern unsigned char gMessageBank[];

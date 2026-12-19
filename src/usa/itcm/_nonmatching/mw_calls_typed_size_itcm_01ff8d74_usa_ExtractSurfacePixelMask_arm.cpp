@@ -12,6 +12,10 @@ struct Surface {
 };
 extern "C" u8 *GetTilePixelAddress(Surface *, int, int);
 
+/* Draft, not matching yet. Turns the clip rectangle of a canvas surface into a
+ * 1-bit mask, one byte for each 8 pixels of a tile row: a bit is set where the
+ * pixel has `color` (the 4-bit case tests it in an odd way, see below). The
+ * rectangle is taken in whole tiles. */
 extern "C" void ExtractSurfacePixelMask(Surface *s, u8 *out,
                                                           int color) {
   const int left = s->left / 8, right = s->right / 8;

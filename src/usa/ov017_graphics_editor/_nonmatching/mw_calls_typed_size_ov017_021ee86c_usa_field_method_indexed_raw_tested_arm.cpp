@@ -50,6 +50,9 @@ struct Scene {
     u8 da9;
 };
 
+/* Step of the animation player on the top screen: shows the cel that the
+ * play clock has reached at the animation's speed, and marks its number;
+ * while it does not play, the cel being edited. */
 extern "C" void StepAnimationPlayer(Scene *self)
 {
     u32 cur = self->counter;

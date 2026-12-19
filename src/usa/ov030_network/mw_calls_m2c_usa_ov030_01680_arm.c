@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define MI_CpuFill8 target_0209561c
 #define Strlen_020a6724 target_020a6724
+#define STD_CompareString target_020a674c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -10,7 +11,7 @@ typedef s32 M2C_UNK;
 
  MI_CpuFill8();
  Strlen_020a6724();
- target_020a674c();
+ STD_CompareString();
  target_022459f8();
  target_02248d80();
  target_0224a5c8();
@@ -23,7 +24,7 @@ void ov030_0224728c_usa_m2c(M2C_UNK arg0, M2C_UNK arg1) {
 }
 
 void ov030_0224720c_usa_m2c(void) {
-    target_020a674c();
+    STD_CompareString();
 }
 
 void ov030_02247280_usa_m2c(void) {

@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DownloadResponseList ov030_0224a32c_usa_DownloadResponseList
+#define str_Content_Length_022521b8 target_022521b8
 #define GetHeaderField target_02246ebc
 #define DownloadDecodeBase64 target_022490c4
 /* NAMES END */
@@ -18,7 +19,7 @@ struct Request {
   int count;
 };
 extern "C" {
-extern char target_022521b8[];
+extern char str_Content_Length_022521b8[];
 void target_0224a720(void *, int);
 int GetHeaderField(void *, char *, char **), target_02246fc0(void *, char **),
     target_0224a74c(char *, int);
@@ -31,7 +32,7 @@ extern "C" int DownloadResponseList(void *res,
   char *body, *header;
   int ok = 0;
   target_0224a720(req->entries, req->count * sizeof(Entry));
-  if (GetHeaderField(res, target_022521b8, &header) > 0 && header[0] == '0' &&
+  if (GetHeaderField(res, str_Content_Length_022521b8, &header) > 0 && header[0] == '0' &&
       !header[1])
     return 1;
   int length = target_02246fc0(res, &body);

@@ -4,7 +4,7 @@
 #define ChildVectorRBegin target_0200ffb8
 #define GetChildrenREnd target_02010028
 #define IteratorNotEqual_0200ffa0 target_0200ffa0
-#define GetVectorLastElementPtr target_0200fff4
+#define DereferenceChildReverseIterator target_0200fff4
 #define ChildReverseIteratorPostIncrement target_02010008
 /* NAMES END */
 #include "wwdiy/display.h"
@@ -14,7 +14,7 @@ void TickDisplayObject(DisplayContainer *container, int delta);
 void ChildVectorRBegin(DisplayReverseIterator *it, DisplayChildVector *children);
 void GetChildrenREnd(DisplayReverseIterator *it, DisplayChildVector *children);
 int IteratorNotEqual_0200ffa0(DisplayReverseIterator *a, DisplayReverseIterator *b);
-DisplayObject **GetVectorLastElementPtr(DisplayReverseIterator *it);
+DisplayObject **DereferenceChildReverseIterator(DisplayReverseIterator *it);
 void ChildReverseIteratorPostIncrement(DisplayReverseIterator *previous, DisplayReverseIterator *it, int postfix);
 }
 
@@ -28,7 +28,7 @@ extern "C" void TickDisplayContainer(DisplayContainer *container, int delta) {
   DisplayReverseIterator it, previous, end;
   ChildVectorRBegin(&it, &container->children);
   while ((GetChildrenREnd(&end, &container->children), IteratorNotEqual_0200ffa0(&it, &end))) {
-    DisplayObject *child = *GetVectorLastElementPtr(&it);
+    DisplayObject *child = *DereferenceChildReverseIterator(&it);
     DISPLAY_VIRTUAL(child)->Tick(delta);
     ChildReverseIteratorPostIncrement(&previous, &it, 0);
   }

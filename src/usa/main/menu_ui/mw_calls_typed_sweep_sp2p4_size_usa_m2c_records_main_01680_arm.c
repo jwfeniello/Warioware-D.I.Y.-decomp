@@ -7,9 +7,9 @@
 int CountDownIdleTimer(SceneBase *scene) {
     unsigned int frames;
 
-    frames = scene->unknown24C0;
+    frames = scene->editorIdleTimer;
     if ((int)frames > 0) {
-        scene->unknown24C0 = frames - 1;
+        scene->editorIdleTimer = frames - 1;
         return 1;
     }
     return 0;

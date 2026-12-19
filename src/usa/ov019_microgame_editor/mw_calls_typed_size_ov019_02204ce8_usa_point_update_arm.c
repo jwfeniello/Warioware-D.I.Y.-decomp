@@ -22,7 +22,7 @@ void SetEntryAnimation(EditorControl *, s32, s32 animation);
 
 /* Clears CONTROL_BUSY on the scene control; gives both scroll arrows
  * (listControlsB[9] and [15]) animation 0 while the list can scroll
- * (GetEditorRemainingSpace > 0), 2 when it cannot; resets listControlsA[6]
+ * (GetEditorMaxScroll > 0), 2 when it cannot; resets listControlsA[6]
  * to animation 0, sets imageF4 on control118C8 and control11B10 and makes
  * callback 25 listPanelA's onUpdate. */
 void FinishEditorListScroll(MicrogameEditor *editor) {

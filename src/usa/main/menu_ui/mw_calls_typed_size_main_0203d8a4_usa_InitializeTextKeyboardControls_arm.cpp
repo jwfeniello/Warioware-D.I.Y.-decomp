@@ -7,7 +7,7 @@
 #define SetControlVisibility target_0200ea20
 #define gShelfButtonLayouts target_020c1dbc
 #define ReleaseShelf target_0203dc58
-#define AllocateTileBuffer target_02008d08
+#define AllocateTilemapCells target_02008d08
 #define PlaceDisplayObject target_0200ef44
 #define AttachSpriteWidgetToVector target_020114b0
 #define UpdateShelfPageArrows target_0203fe00
@@ -18,7 +18,7 @@ typedef unsigned char u8;
 extern "C" {
 extern MenuLayout gShelfButtonLayouts[];      /* the layout table of Shelf.buttons */
 extern SceneCallback gShelfHandlers[];   /* the shelf's callback table, enum ShelfHandler */
-void ReleaseShelf(Shelf *), AllocateTileBuffer(BgLayer *, int),
+void ReleaseShelf(Shelf *), AllocateTilemapCells(BgLayer *, int),
     PlaceDisplayObject(void *, int, int), SetSpriteAnimParams(MenuSprite *, int, int, int),
     SetSpriteAnimationIndex(u8 *, int), SetControlVisibility(void *, int),
     AddDisplayChild(void *, void *),
@@ -42,7 +42,7 @@ extern "C" void LayoutShelf(Shelf *shelf) {
   ReleaseShelf(shelf);
   /* gScreens[0] + 0x34: not named in wwdiy/scene.h. */
   *(int *)((u8 *)gScreens + 0x34) = 1;
-  AllocateTileBuffer(&gMainBg2, 3);
+  AllocateTilemapCells(&gMainBg2, 3);
   PlaceDisplayObject(&shelf->strip, 0, -2);
   shelf->strip.receiver = shelf;
   shelf->strip.step = gShelfHandlers[SHELF_HANDLER_STRIP_STEP];

@@ -4,18 +4,22 @@
 #define GetMessageString target_0200c3cc
 #define ReadRuleBits target_0202d690
 #define DrawPromptTextLayer target_02038ca0
-#define ClampUnsigned_021e389c target_021e389c
+#define ClampRuleValue target_021e389c
 #define UpdateObjectSelectorButtons target_021f8a94
 #define LoadEditorBackgrounds target_021f168c
+#define gMicrogameEditorFolder target_0220f170
 #define gPalettes target_021a0a6c
 #define SetRomDirectory target_0200136c
 #define LoadPaletteFileForTarget target_02007f08
+#define str_GTCEB1_NCLR target_0220f31c
+#define str_GTCEO1_NCLR target_0220f328
+#define str_GTCEObject_NSCR target_0220f444
 #define gBgLayers target_021a0ad0
 #define FillTilemapRange target_02008e20
 #define LoadScreenTilemap target_02009380
 #define SetControlVisibility target_0200ea20
 #define HideInactiveEditorPanel target_021e9ca4
-#define ResetEditorPanelControlVisibility target_021fc9c0
+#define ShowEditorQuestionButtons target_021fc9c0
 #define ShowSlidingEditorControl_022032e4 target_022032e4
 #define ShowObjectInfoPanel target_02203568
 /* NAMES END */
@@ -29,17 +33,17 @@ typedef signed char s8;
 
 extern s32 gMessageBank;
 /* Menu/GTC background files (see LoadEditorTabBackground). */
-extern s32 target_0220f31c;
-extern s32 target_0220f328;
-extern s32 target_0220f444;
-extern u8 target_0220f170;
+extern s32 str_GTCEB1_NCLR;
+extern s32 str_GTCEO1_NCLR;
+extern s32 str_GTCEObject_NSCR;
+extern u8 gMicrogameEditorFolder;
 /* Tile layers, probably of the main screen. */
 extern u8 gPalettes[];
 extern u8 gBgLayers[];
 extern u8 target_021a0b0c[];
 u8 *GetMessageString(s32 *bank, s32 id);
 u32 ReadRuleBits(const void *bits, s32 start, s32 width);
-u32 ClampUnsigned_021e389c(u32, u32, u32);
+u32 ClampRuleValue(u32, u32, u32);
 void SetRomDirectory(u8 *);
 void LoadPaletteFileForTarget(u8 *layer, s32, s32 *file, s32);
 void FillTilemapRange(u8 *layer, u16 tile);
@@ -49,7 +53,7 @@ void DrawPromptTextLayer(MicrogameEditor *, u8 *image, s32 text);
 void HideInactiveEditorPanel(MicrogameEditor *);
 void LoadEditorBackgrounds(MicrogameEditor *, s32);
 void UpdateObjectSelectorButtons(MicrogameEditor *, s32, s32, s32, s32, s32, s32);
-void ResetEditorPanelControlVisibility(MicrogameEditor *);
+void ShowEditorQuestionButtons(MicrogameEditor *);
 void ShowSlidingEditorControl_022032e4(void *, EditorPanel *, s32 reverse, int horizontal);
 void ShowObjectInfoPanel(MicrogameEditor *);
 
@@ -75,25 +79,25 @@ void OpenEditorObjectChoice(MicrogameEditor *editor, s32 refresh) {
 read_from_item:
         switch (editor->state.current) {
         case EDITOR_START_ATTACH_OBJECT:
-            editor->chosenObject = ClampUnsigned_021e389c(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 13, 4), 0U, 0xEU);
+            editor->chosenObject = ClampRuleValue(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 13, 4), 0U, 0xEU);
             break;
         case EDITOR_CONTACT_OBJECT:
-            editor->chosenObject = ClampUnsigned_021e389c(ReadRuleBits(&editor->editingRule.conditions[editor->conditionIndex], 6, 4), 0U, 0xEU);
+            editor->chosenObject = ClampRuleValue(ReadRuleBits(&editor->editingRule.conditions[editor->conditionIndex], 6, 4), 0U, 0xEU);
             break;
         case EDITOR_SWITCH_OBJECT:
-            editor->chosenObject = ClampUnsigned_021e389c(ReadRuleBits(&editor->editingRule.conditions[editor->conditionIndex], 12, 4), 0U, 0xEU);
+            editor->chosenObject = ClampRuleValue(ReadRuleBits(&editor->editingRule.conditions[editor->conditionIndex], 12, 4), 0U, 0xEU);
             break;
         case EDITOR_GO_START_OBJECT:
-            editor->chosenObject = ClampUnsigned_021e389c(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 12, 4), 0U, 0xEU);
+            editor->chosenObject = ClampRuleValue(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 12, 4), 0U, 0xEU);
             break;
         case EDITOR_JUMP_OBJECT:
-            editor->chosenObject = ClampUnsigned_021e389c(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 18, 4), 0U, 0xEU);
+            editor->chosenObject = ClampRuleValue(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 18, 4), 0U, 0xEU);
             break;
         case EDITOR_SWAP_OBJECT:
-            editor->chosenObject = ClampUnsigned_021e389c(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 8, 4), 0U, 0xEU);
+            editor->chosenObject = ClampRuleValue(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 8, 4), 0U, 0xEU);
             break;
         case EDITOR_TARGET_OBJECT:
-            editor->chosenObject = ClampUnsigned_021e389c(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 8, 4), 0U, 0xEU);
+            editor->chosenObject = ClampRuleValue(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 8, 4), 0U, 0xEU);
             break;
         case EDITOR_PICK_WIN_CONDITION:
             editor->chosenObject = ReadRuleBits(&editor->editingWinGroup.conditions[editor->conditionIndex], 4, 4);
@@ -128,9 +132,9 @@ read_from_item:
         DrawPromptTextLayer(editor, editor->images[1], (s32) GetMessageString(&gMessageBank, 0x14009A));
         break;
     }
-    ResetEditorPanelControlVisibility(editor);
-    SetRomDirectory(&target_0220f170);
-    LoadScreenTilemap(gBgLayers, &target_0220f444, 0, 0);
+    ShowEditorQuestionButtons(editor);
+    SetRomDirectory(&gMicrogameEditorFolder);
+    LoadScreenTilemap(gBgLayers, &str_GTCEObject_NSCR, 0, 0);
     FillTilemapRange(target_021a0b0c, 0U);
     switch (editor->state.current) {
     case EDITOR_START_ATTACH_OBJECT:
@@ -147,9 +151,9 @@ read_from_item:
         break;
     case EDITOR_PICK_WIN_CONDITION:
         UpdateObjectSelectorButtons(editor, 0, 1, 1, 1, 0, 0);
-        SetRomDirectory(&target_0220f170);
-        LoadPaletteFileForTarget(gPalettes, 0x34, &target_0220f31c, 0);
-        LoadPaletteFileForTarget(gPalettes, 0x18, &target_0220f328, 0);
+        SetRomDirectory(&gMicrogameEditorFolder);
+        LoadPaletteFileForTarget(gPalettes, 0x34, &str_GTCEB1_NCLR, 0);
+        LoadPaletteFileForTarget(gPalettes, 0x18, &str_GTCEO1_NCLR, 0);
         break;
     default:
         UpdateObjectSelectorButtons(editor, 0, 1, 0, 1, 0, 0);

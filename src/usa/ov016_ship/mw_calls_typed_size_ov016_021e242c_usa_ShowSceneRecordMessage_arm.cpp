@@ -17,7 +17,7 @@
 #include "wwdiy/ship_screen.h"
 typedef unsigned char u8;
 /* data_021cb86c = gSaveManagerHigh + 0xB48: SaveManager.selection[kind];
- * for a job, its number - 1. data_ov016_021e61a4 is "%02d". */
+ * for a job, its number - 1. str_02d_ov016 is "%02d". */
 extern "C" {
 extern int gEditLock, gShipKind, target_021cb86c[];
 extern u8 gMessageBank[], target_021e61a4[];

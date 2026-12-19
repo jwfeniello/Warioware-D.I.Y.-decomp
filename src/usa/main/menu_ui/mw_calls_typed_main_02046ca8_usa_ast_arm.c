@@ -2,6 +2,8 @@
 #define SetUpEventProcSprite main_02046ca8_usa_ast
 #define LoadCanvasCharFile target_01ff863c
 #define SetRomDirectory target_0200136c
+#define str_Menu_Misc_020c28ac target_020c28ac
+#define str_Hand_NCGR target_020c28b8
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
 #define AddDisplayChild target_02010eb0
@@ -16,8 +18,8 @@ extern s32 LoadCanvasCharFile();
 extern s32 SetRomDirectory();
 /* The event processor's files: a resource pair and the characters of
  * its image. */
-extern u8 target_020c28ac[];
-extern u8 target_020c28b8[];
+extern u8 str_Menu_Misc_020c28ac[];
+extern u8 str_Hand_NCGR[];
 extern void SetSpriteAnimationIndex();
 extern void SetControlVisibility();
 extern void AddDisplayChild();
@@ -40,8 +42,8 @@ void SetUpEventProcSprite(EventProc *proc, int palette, int characters, int firs
     proc->sprite.sprite.receiver = proc;
     SetControlVisibility(&proc->sprite, 0);
   }
-  SetRomDirectory((u32) target_020c28ac);
-  LoadCanvasCharFile(&proc->image, (u32) target_020c28b8, 0, 0);
+  SetRomDirectory((u32) str_Menu_Misc_020c28ac);
+  LoadCanvasCharFile(&proc->image, (u32) str_Hand_NCGR, 0, 0);
   AddDisplayChild(proc, &proc->sprite);
   return;
 }

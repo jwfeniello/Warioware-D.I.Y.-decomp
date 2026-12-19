@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RequestCrateDelete ov005_021ee530_usa_m2c_sweep_sp2p4_aggregate
-#define GetTransferContext_020263b8 target_020263b8
+#define GetTransferHolder target_020263b8
 #define Transfer_QueueWorkerCommand2 target_0202682c
 #define gCenterFieldEnable target_02203b44
 #define gCenterCrateTable target_02203b5c
@@ -17,7 +17,7 @@ extern SceneCallback gCenterSteps2[];
 extern int gCenterCrateKind;
 extern int gCenterCrateSlot;
 extern CenterWork *gCenterWork;
-int GetTransferContext_020263b8();
+int GetTransferHolder();
 int Transfer_RequestOperationCEnabled();
 CenterCrateSlot * GetOpenCrateSlot();
 
@@ -28,7 +28,7 @@ void RequestCrateDelete(CenterScene *scene) {
     int unavailable;
     CenterCrateSlot *record;
 
-    if (Transfer_RequestOperationCEnabled(GetTransferContext_020263b8(), 1) == 0) {
+    if (Transfer_RequestOperationCEnabled(GetTransferHolder(), 1) == 0) {
         unavailable = 1;
     } else {
         unavailable = 0;
@@ -37,7 +37,7 @@ void RequestCrateDelete(CenterScene *scene) {
         return;
     }
     scene->requestStep = gCenterSteps2[CENTER_STEP_FINISH_CRATE_DELETE_REQUESTS - 512];
-    worker = GetTransferContext_020263b8();
+    worker = GetTransferHolder();
     record = GetOpenCrateSlot(scene, gCenterCrateKind, gCenterCrateSlot);
     gCenterWork->fields[0].name = gCenterFieldEnable;
     gCenterWork->fields[0].type = CENTER_FIELD_BOOLEAN;

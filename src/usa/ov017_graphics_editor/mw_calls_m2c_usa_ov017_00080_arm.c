@@ -3,7 +3,7 @@
 #define EnableGraphicsEditorLayerFlags ov017_021ecac0_usa_m2c
 #define CallResetButtonAndStopSoundB ov017_021eb934_usa_m2c
 #define ConfirmOrientation ov017_021ecb2c_usa_m2c
-#define SetPromptTextImmediate target_02039814
+#define ShowBarTextThenDefault target_02039814
 #define ResetButtonAndStopSound target_021eb6fc
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
@@ -17,7 +17,7 @@ typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
 
-void SetPromptTextImmediate();
+void ShowBarTextThenDefault();
 void ResetButtonAndStopSound();
 void RefreshGraphicsEditorState();
 void StartGraphicsEditorExit();
@@ -55,13 +55,13 @@ void CallResetButtonAndStopSoundB(void) {
 void ConfirmOrientation(GraphicsEditor *editor) {
     switch (editor->toolGroup.selected) {
     case GRAPHICS_TOOL_STAMP:
-        SetPromptTextImmediate(editor, GetMessageString(gMessageBank, 0xF0011));
+        ShowBarTextThenDefault(editor, GetMessageString(gMessageBank, 0xF0011));
         break;
     case GRAPHICS_TOOL_TEXT:
-        SetPromptTextImmediate(editor, GetMessageString(gMessageBank, 0xF0012));
+        ShowBarTextThenDefault(editor, GetMessageString(gMessageBank, 0xF0012));
         break;
     default:
-        SetPromptTextImmediate(editor, GetMessageString(gMessageBank, 0xF0010));
+        ShowBarTextThenDefault(editor, GetMessageString(gMessageBank, 0xF0010));
         break;
     }
     RefreshGraphicsEditorState(editor);

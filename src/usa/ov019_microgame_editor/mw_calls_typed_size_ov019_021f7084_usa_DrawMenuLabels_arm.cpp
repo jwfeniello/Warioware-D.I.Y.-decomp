@@ -10,7 +10,7 @@
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 #define DrawCenteredTaggedText target_0200bea0
-#define SkipTextControlCode target_0200ba60
+#define SkipTextTagCallback target_0200ba60
 #define CopyCanvasToVram target_01ff8724
 #define FreeTextStringBuffer target_0200c05c
 #define DestructImageBuffer target_01ff81fc
@@ -42,7 +42,7 @@ extern "C" void DrawSpeedButtonLabels() {
     int color = COLOR_DIM;
     const char *text = GetMessageString(gMessageBank, 0x1400cd + i);
     DrawCenteredTaggedText(&canvas, gSpeedButtonLayout[i].x - 16,
-                    gSpeedButtonLayout[i].y - 37, color, text, SkipTextControlCode, 0);
+                    gSpeedButtonLayout[i].y - 37, color, text, SkipTextTagCallback, 0);
   }
   CopyCanvasToVram(&surface, LABELS_VRAM, 32);
   FreeTextStringBuffer(&message);

@@ -4,14 +4,16 @@
 #define DestroyArray target_020b6020
 #define DestructSprite target_02012898
 #define DestructDisplayContainer target_02012908
-#define DestroySoundHandle target_02005b70
-#define DestroyMemberAt20 target_0200cd04
+#define DestructSoundPlayer target_02005b70
+#define DestructMotion target_0200cd04
 #define DestructImageBuffer target_01ff81fc
 #define DestructTilemap target_02008c44
 #define ReleaseShipScreenResources target_021e0340
 #define DestructKeyboard target_0203aa6c
 #define DestructCase target_0204094c
 #define DestructEventProc target_02046c20
+#define vtable_CShip target_021e5abc
+#define vtable_CShip_021e5b2c target_021e5b2c
 #define DestructSavingWindow target_0203a420
 #define DestructSceneBase target_0203553c
 #define OperatorDelete_02002878 target_02002878
@@ -23,15 +25,15 @@ s32 ** DestructDisplayContainer(void *);
 s32 ** DestructKeyboard(void *);
 s32 ** DestructCase(void *);
 s32 ** DestructEventProc(void *);
-/* The vtables: the scene's (data_ov016_021e5a5c), its virtual base's
+/* The vtables: the scene's (vtable_CShip_021e5a5c), its virtual base's
  * (021e5b2c) and its control's at +0x38 (021e5abc); 021e55fc is passed to
  * the scene base's constructor and destructor. */
 extern s32 target_021e55fc;
 extern s32 target_021e5a5c;
-extern s32 target_021e5abc;
-extern s32 target_021e5b2c;
-s32 DestroySoundHandle(void *);
-s32 DestroyMemberAt20(void *);
+extern s32 vtable_CShip;
+extern s32 vtable_CShip_021e5b2c;
+s32 DestructSoundPlayer(void *);
+s32 DestructMotion(void *);
 s32 DestructSprite(void *);
 s32 DestructSavingWindow(void *);
 void * DestructImageBuffer(void *);
@@ -46,20 +48,20 @@ void ReleaseShipScreenResources(void *);
  * the members in reverse order, then the scene base. */
 void * DestructShipScreen(ShipScreen *ship) {
     ship->base.vtable = &target_021e5a5c;
-    *(s32 **)((char *)ship + SHIP_VIRTUAL_BASE) = &target_021e5b2c;
-    ship->base.control.vtable = &target_021e5abc;
+    *(s32 **)((char *)ship + SHIP_VIRTUAL_BASE) = &vtable_CShip_021e5b2c;
+    ship->base.control.vtable = &vtable_CShip;
     ReleaseShipScreenResources(ship);
     DestructKeyboard(&ship->keyboard);
     DestructEventProc(&ship->scriptPanel);
-    DestroySoundHandle(&ship->fade.sound);
-    DestroyMemberAt20(&ship->fade.motion);
+    DestructSoundPlayer(&ship->fade.sound);
+    DestructMotion(&ship->fade.motion);
     DestructSavingWindow(&ship->savingWindow);
     DestroyArray(&ship->caseSprites, SHIP_CASE_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
     DestructCase(&ship->packageCase);
     DestroyArray(&ship->saved, SHIP_SAVED_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
     DestructDisplayContainer(&ship->savedList);
-    DestroySoundHandle(&ship->timer.sound);
-    DestroyMemberAt20(&ship->timer.motion);
+    DestructSoundPlayer(&ship->timer.sound);
+    DestructMotion(&ship->timer.motion);
     DestroyArray(&ship->truck, SHIP_TRUCK_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
     DestructDisplayContainer(&ship->truckList);
     DestroyArray(&ship->sprite8B30, 1, SHIP_SPRITE_SIZE, DestructSprite);
@@ -92,20 +94,20 @@ void * DestructShipScreen(ShipScreen *ship) {
  * object. */
 void * DeleteShipScreen(ShipScreen *ship) {
     ship->base.vtable = &target_021e5a5c;
-    *(s32 **)((char *)ship + SHIP_VIRTUAL_BASE) = &target_021e5b2c;
-    ship->base.control.vtable = &target_021e5abc;
+    *(s32 **)((char *)ship + SHIP_VIRTUAL_BASE) = &vtable_CShip_021e5b2c;
+    ship->base.control.vtable = &vtable_CShip;
     ReleaseShipScreenResources(ship);
     DestructKeyboard(&ship->keyboard);
     DestructEventProc(&ship->scriptPanel);
-    DestroySoundHandle(&ship->fade.sound);
-    DestroyMemberAt20(&ship->fade.motion);
+    DestructSoundPlayer(&ship->fade.sound);
+    DestructMotion(&ship->fade.motion);
     DestructSavingWindow(&ship->savingWindow);
     DestroyArray(&ship->caseSprites, SHIP_CASE_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
     DestructCase(&ship->packageCase);
     DestroyArray(&ship->saved, SHIP_SAVED_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
     DestructDisplayContainer(&ship->savedList);
-    DestroySoundHandle(&ship->timer.sound);
-    DestroyMemberAt20(&ship->timer.motion);
+    DestructSoundPlayer(&ship->timer.sound);
+    DestructMotion(&ship->timer.motion);
     DestroyArray(&ship->truck, SHIP_TRUCK_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
     DestructDisplayContainer(&ship->truckList);
     DestroyArray(&ship->sprite8B30, 1, SHIP_SPRITE_SIZE, DestructSprite);

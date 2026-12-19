@@ -4,6 +4,7 @@
 #define UpdateSavedCreationCopy target_0202b2ec
 #define gSaveManager target_021a2d24
 #define CancelPromptWindow target_020387d4
+#define gWorkCreation target_021b5d24
 /* NAMES END */
 #include "wwdiy/job_editor.h"
 
@@ -15,14 +16,14 @@ void target_021e0a70(void *editor);
 extern unsigned char target_0219f010[];
 extern unsigned char gSaveManager[];
 /* gSaveManager.workBuffers[1]: the game being worked on. */
-extern unsigned char target_021b5d24[];
+extern unsigned char gWorkCreation[];
 
 /* JOB_CB_SAVE_DONE, run when the saving animation of SaveJob ends: hides
  * the prompt and copies the work buffer back (UpdateSavedCreationCopy). */
 void FinishJobSave(JobEditor *editor) {
     CancelPromptWindow(editor);
     target_0219f010[0xD3] = 0;
-    UpdateSavedCreationCopy(gSaveManager, target_021b5d24, 0);
+    UpdateSavedCreationCopy(gSaveManager, gWorkCreation, 0);
 }
 
 /* JOB_CB_SAVE_DONE_LEAVE, the same after SaveJobAndLeave, which then also
@@ -31,5 +32,5 @@ void FinishJobSaveAndLeave(JobEditor *editor) {
     CancelPromptWindow(editor);
     target_021e0a70(editor);
     target_0219f010[0xD3] = 0;
-    UpdateSavedCreationCopy(gSaveManager, target_021b5d24, 0);
+    UpdateSavedCreationCopy(gSaveManager, gWorkCreation, 0);
 }

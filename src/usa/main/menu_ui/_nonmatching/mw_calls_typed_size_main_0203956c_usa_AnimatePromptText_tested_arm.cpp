@@ -48,9 +48,9 @@ void MoveMotionIntoPosition(MenuWidget *), ClearMotion(unsigned char *motion),
  * out (DrawMessageBarText, at the keyframe event) and it comes up again.
  * With `hold` >= 0 it stays 6 frames a character plus `hold`, drops again
  * and UpdateMessageBar then brings back the default text; a negative `hold`
- * keeps it up. Does nothing without a text or while unknown23E6 is clear. */
+ * keeps it up. Does nothing without a text or while barTextAllowed is clear. */
 extern "C" void ShowTimedBarText(SceneBase *scene, const char *text, int hold) {
-    if (!text || !scene->unknown23E6)
+    if (!text || !scene->barTextAllowed)
         return;
     MoveMotionIntoPosition(MENU_BAR_WIDGET_OF(scene));
     scene->barText = text;

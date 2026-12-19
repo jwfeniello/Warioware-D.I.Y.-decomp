@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ToggleFrameOverlayButton ov017_021eb38c_usa_cache_types
-#define AnimatePromptTextFromTable target_02037cf8
+#define ShowTimedButtonHint target_02037cf8
 #define gSaveManagerHigh target_021cad24
 #define gGraphicsEditObject target_021a2bcc
 #define gGraphicsEditAnimation target_021a2c8c
@@ -19,7 +19,7 @@ extern s32 gGraphicsEditAnimation; /* animation being edited */
 s32 GetObjectArtFrameCount(u8 *, s32, s32); /* frame count */
 void PlaySoundEffect(GraphicsSound *, s32);
 void ShowButtonStateAndPlaySound(GraphicsEditor *, GraphicsWidget *, int, s32, s32);
-void AnimatePromptTextFromTable(GraphicsEditor *, GraphicsWidget *, s32, s32);
+void ShowTimedButtonHint(GraphicsEditor *, GraphicsWidget *, s32, s32);
 void ToggleBackgroundLayerButton(GraphicsEditor *, GraphicsWidget *);
 
 /* Press handler of the onion skin button (frameWidgets[11]): refuses
@@ -33,7 +33,7 @@ void ToggleFrameOverlayButton(GraphicsEditor *editor, GraphicsWidget *button) {
 
     if (GetObjectArtFrameCount(gSaveManagerHigh.game, gGraphicsEditObject, gGraphicsEditAnimation) == 1) {
         PlaySoundEffect(&editor->soundEffects, 3);
-        AnimatePromptTextFromTable(editor, button, 2, 0);
+        ShowTimedButtonHint(editor, button, 2, 0);
         return;
     }
     if ((editor->backgroundShown != 0) && (editor->onionSkinShown == 0)) {
@@ -51,5 +51,5 @@ void ToggleFrameOverlayButton(GraphicsEditor *editor, GraphicsWidget *button) {
         off = 0;
     }
     ShowButtonStateAndPlaySound(editor, button, off, 1, 0);
-    AnimatePromptTextFromTable(editor, button, (s32) editor->onionSkinShown, 0);
+    ShowTimedButtonHint(editor, button, (s32) editor->onionSkinShown, 0);
 }

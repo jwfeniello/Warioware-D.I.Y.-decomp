@@ -96,8 +96,8 @@ usa	main	func_020b6830	0x20b6830	arm	76	main_020b6830_usa_runtime__rethrow
 usa	main	func_02078778	0x2078778	arm	8	main_02078778_usa_asm
 usa	main	func_020b584c	0x20b584c	arm	8	main_020b584c_usa_asm
 usa	main	func_02000954	0x2000954	arm	28	main_02000954_usa_asm
-usa	main	func_02085cb8	0x2085cb8	arm	44	main_02085cb8_usa_asm
-usa	main	func_02085ce4	0x2085ce4	arm	8	main_02085ce4_usa_asm
+usa	main	WcmCountBits	0x2085cb8	arm	44	main_02085cb8_usa_asm
+usa	main	WcmCountLeadingZero	0x2085ce4	arm	8	main_02085ce4_usa_asm
 usa	main	func_02091798	0x2091798	arm	148	main_02091798_usa_asm
 usa	main	func_02092c74	0x2092c74	arm	72	main_02092c74_usa_asm
 usa	main	func_02093820	0x2093820	arm	132	main_02093820_usa_asm

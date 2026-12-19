@@ -5,7 +5,7 @@
 #define gPalettes target_021a0a6c
 #define ClearAllBgLayers target_02009b8c
 #define StartDisplayFade target_02012198
-#define SetSceneControlsVisibility_021e2e78 target_021e2e78
+#define HideShipLists target_021e2e78
 #define gScreens target_020c94f4
 #define gBgLayers target_021a0ad0
 /* NAMES END */
@@ -16,7 +16,7 @@ int GetPaletteIndexForTarget(int);
 void ClearAllBgLayers(BgLayer *);
 void SetControlVisibility(ShipList *, int);
 void StartDisplayFade(SceneFade *, int, int, int, int);
-void SetSceneControlsVisibility_021e2e78(ShipScreen *);
+void HideShipLists(ShipScreen *);
 }
 
 /* The colours of gPalettes[index], computed in bytes: indexing the array
@@ -36,7 +36,7 @@ extern "C" void PrepareShippedMessage(ShipScreen *ship) {
   ClearAllBgLayers(gBgLayers);
   gScreens[SCREEN_SUB].layers = SCREEN_LAYER_OBJ;
   gScreens[SCREEN_MAIN].layers = SCREEN_LAYER_OBJ | 2;
-  SetSceneControlsVisibility_021e2e78(ship);
+  HideShipLists(ship);
   SetControlVisibility(&ship->conveyorList, 0);
   SetControlVisibility(&ship->truckList, 0);
   StartDisplayFade(&ship->fade, SCENE_FADE_IN, SHIP_FADE_FRAMES, 1, 1);

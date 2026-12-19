@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define gSound target_020ca010
-#define ResetMenuSoundState target_02005f8c
+#define StopMusic target_02005f8c
 #define StartDisplayFade target_02012198
 #define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
@@ -12,7 +12,7 @@ typedef unsigned char u8;
 typedef struct Callback { s32 function, adjust; } Callback;
 extern int gSound;
 extern Callback gComicHomeCallbacks[COMIC_HOME_CALLBACKS];
-extern int ResetMenuSoundState(), StartDisplayFade(), ShowButtonStateAndPlaySound();
+extern int StopMusic(), StartDisplayFade(), ShowButtonStateAndPlaySound();
 
 /* "Ship it?" answered yes (COMIC_CB_START_SHIP, proposed StartShipComic):
  * fades out with the menu music, then goes to the ship screen
@@ -23,5 +23,5 @@ void ov014_021e001c_usa_point_sound(ComicHome *home) {
     onFaded.function = gComicHomeCallbacks[COMIC_CB_SHIP].function;
     onFaded.adjust = gComicHomeCallbacks[COMIC_CB_SHIP].adjust - SCENE_CALLBACK_ADJUST;
     *(Callback *)&home->fade.done = onFaded;
-    ResetMenuSoundState(&gSound, COMIC_MUSIC_FADE_FRAMES);
+    StopMusic(&gSound, COMIC_MUSIC_FADE_FRAMES);
 }

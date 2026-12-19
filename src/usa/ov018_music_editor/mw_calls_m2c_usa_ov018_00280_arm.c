@@ -22,9 +22,12 @@
 #define ReplaceSceneMode target_02002288
 #define gMusicEditPatternIndex target_021a2bac
 #define gArrangementSelectedSlot target_021a2bfc
-#define MarkRecordPatternUsed target_02031f8c
+#define MarkRecordPatternEdited target_02031f8c
 #define SaveSongUndoSnapshot target_021f4584
 #define gSaveManagerHigh target_021cad24
+#define gMusicEditTempo target_020c0b60
+#define gMusicEditGame target_021a2be8
+#define gMusicEditOption target_021a2c40
 #define gMusicEditSong target_021a2c50
 /* NAMES END */
 typedef unsigned int u32;
@@ -35,16 +38,16 @@ typedef signed char s8;
 
  ReplaceSceneMode();
  RequestSceneMode();
- MarkRecordPatternUsed();
+ MarkRecordPatternEdited();
  SaveSongUndoSnapshot();
 extern u8 gSaveManagerHigh[];
-extern s32 target_020c0b60;
+extern s32 gMusicEditTempo;
 extern s32 gShopEntryBooth;
 extern s32 gShopEntryMessage;
-extern s32 target_021a2be8;
+extern s32 gMusicEditGame;
 extern s32 target_021a2c20;
 extern s32 gEditLock; /* edit lock, MUSIC_EDIT_* */
-extern s32 target_021a2c40;
+extern s32 gMusicEditOption;
 extern s32 target_021a2c4c;
 extern s32 gShopEntryMode;
 extern s8 gShopFreshEntry;
@@ -169,12 +172,12 @@ s32 IsSoundOptionFlag5Clear(void) {
 void PrepareSongEditorExit(ArrangementScene *scene) {
     SaveSongUndoSnapshot();
     RequestSceneMode(scene->sceneManager, 0xC);
-    MarkRecordPatternUsed(*(s32 *)(gSaveManagerHigh + 0xB2C), gArrangementSelectedSlot);
-    target_021a2be8 = target_021a2c20;
+    MarkRecordPatternEdited(*(s32 *)(gSaveManagerHigh + 0xB2C), gArrangementSelectedSlot);
+    gMusicEditGame = target_021a2c20;
     gMusicEditSong = gMusicSong;
     target_021a2c4c = 0;
-    target_021a2c40 = (u8)gMusicSong->option;
-    target_020c0b60 = (u8)gMusicSong->tempo;
+    gMusicEditOption = (u8)gMusicSong->option;
+    gMusicEditTempo = (u8)gMusicSong->tempo;
     gMusicEditPatternIndex = gArrangementSelectedSlot;
 }
 

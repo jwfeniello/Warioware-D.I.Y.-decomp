@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ATERMi_ApConfigGetResult ov030_02229464_usa_m2c
 #define MemCopyBytes target_020a8c44
 #define DestructAndReturnSelf_020a8cb0 target_020a8cb0
 /* NAMES END */
@@ -25,7 +26,7 @@ s32 ov030_02229214_usa_m2c(s32 arg0, s32 arg1) {
     return temp_r0;
 }
 
-s32 ov030_02229464_usa_m2c(M2C_UNK arg0) {
+s32 ATERMi_ApConfigGetResult(M2C_UNK arg0) {
     MemCopyBytes(arg0, &target_0225429c, 0xE8);
     return 1;
 }

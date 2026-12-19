@@ -1,13 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowSoundEditorControl_021e77e4 ov018_021e77e4_usa_point_update
 #define NNS_SndPlayerStopSeqByPlayerNo target_0208c240
+#define gNoteEditorCallbacks target_02207820
 #define StartDisplayFade target_02012198
 /* NAMES END */
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
 
-extern MusicCallback target_02207820[]; /* the note editor's callback table */
+extern MusicCallback gNoteEditorCallbacks[]; /* the note editor's callback table */
 extern s32 StartDisplayFade();
 extern s32 NNS_SndPlayerStopSeqByPlayerNo();
 
@@ -22,7 +23,7 @@ void ShowSoundEditorControl_021e77e4(NoteEditor *editor) {
 
     StartDisplayFade(LIST_CONTROL(editor), 2, 0x10, 1, 1);
     {
-        MusicCallback callback = target_02207820[65];
+        MusicCallback callback = gNoteEditorCallbacks[65];
         callback.word[1] -= 0x70;
         LIST_CONTROL(editor)->callback = callback;
     }

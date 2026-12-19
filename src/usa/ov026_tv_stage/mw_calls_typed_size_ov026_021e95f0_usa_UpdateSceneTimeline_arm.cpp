@@ -3,7 +3,7 @@
 #define UpdateTvSignalIcon target_021ec804
 #define GetTvTimelinePicture target_021ebc74
 #define SetTvPicture target_021ec000
-#define SetAnimationIfChanged target_0200aa6c
+#define SetSpriteAnimationIfChanged target_0200aa6c
 /* NAMES END */
 #include "wwdiy/tv_stage.h"
 
@@ -11,7 +11,7 @@ extern "C" {
 void UpdateTvSignalIcon(TvStage *stage);
 int GetTvTimelinePicture(TvStage *stage, int tick, TvTimelineStep *steps, int count, int loopFrom);
 void SetTvPicture(TvStage *stage, int picture);
-void SetAnimationIfChanged(SpriteImage *image, short animation);
+void SetSpriteAnimationIfChanged(SpriteImage *image, short animation);
 }
 
 /* updateRoundStart (slot 48), every frame: the picture flickers (two frames
@@ -24,6 +24,6 @@ extern "C" void TvStage_UpdateRoundStart(TvStage *stage, int time) {
   SetTvPicture(stage, picture);
   if (tick > 30)
     for (int i = 0; i < stage->play.lives; ++i)
-      SetAnimationIfChanged(STAGE_SPRITES(stage->dials)[i].image,
+      SetSpriteAnimationIfChanged(STAGE_SPRITES(stage->dials)[i].image,
                             (short)(TV_DIAL_IDLE + gTvDialFirst[stage->style]));
 }

@@ -15,8 +15,8 @@
 #define SetArrangementMode target_021f66a4
 #define SelectArrangementSlot target_021f6df4
 #define IsArrangementHighlighting target_021f7928
-#define GetAbsoluteX target_0200eed4
-#define GetAbsoluteY target_0200eeec
+#define GetDisplayObjectX target_0200eed4
+#define GetDisplayObjectY target_0200eeec
 /* NAMES END */
 #include "generated/prompt_positions.h"
 #include "wwdiy/music.h"
@@ -37,8 +37,8 @@ void ReturnMessageBar(u8 *), StopSoundEffect(void *, int),
     SelectArrangementSlot(u8 *, int, int),
     MoveDisplayObjectTo(void *, short, short, unsigned short, int);
 int IsArrangementHighlighting(u8 *), IsArrangementBarEditable(u8 *, int);
-short GetArrangementBarY(u8 *, int), GetAbsoluteX(void *),
-    GetAbsoluteY(void *);
+short GetArrangementBarY(u8 *, int), GetDisplayObjectX(void *),
+    GetDisplayObjectY(void *);
 }
 
 #define FIELD(o) (*(int *)(scene + (o)))
@@ -125,8 +125,8 @@ extern "C" void DropArrangementPattern(u8 *scene, u8 *control) {
 
     short x = gArrangementLayoutX[(source + 25) * 32];
     short y = GetArrangementBarY(scene, source);
-    short a = GetAbsoluteX(WIDGET(source));
-    short b = GetAbsoluteY(WIDGET(source));
+    short a = GetDisplayObjectX(WIDGET(source));
+    short b = GetDisplayObjectY(WIDGET(source));
     int dx = x - a, dy = y - b;
     int distance = dy * dy + dx * dx;
     unsigned short time;

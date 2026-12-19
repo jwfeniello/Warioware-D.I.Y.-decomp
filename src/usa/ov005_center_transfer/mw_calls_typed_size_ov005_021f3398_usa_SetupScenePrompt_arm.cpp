@@ -5,7 +5,7 @@
 #define GetMessageString target_0200c3cc
 #define ExpandTextMarkers target_0200c084
 #define SetMessageArg target_0200c250
-#define GetSelectedTransferRecordName target_021f5d9c
+#define GetSelectedStoreGameTitle target_021f5d9c
 #define ShowWindowText target_021fcb2c
 #define ShowPromptChoice2 target_02038290
 /* NAMES END */
@@ -16,7 +16,7 @@ extern u8 gMessageBank[];
 int GetMessageString(void *, int);
 void ExpandTextMarkers(void *, int);
 void SetMessageArg(void *, int, int);
-char *GetSelectedTransferRecordName(CenterScene *);
+char *GetSelectedStoreGameTitle(CenterScene *);
 void ShowWindowText(CenterScene *, int text, void *window, void *frame),
     ShowPromptChoice2(CenterScene *, void *window, SceneCallback onFirst, SceneCallback onSecond,
                       SceneCallback, SceneCallback, SceneCallback);
@@ -24,7 +24,7 @@ void ShowWindowText(CenterScene *, int text, void *window, void *frame),
 
 /* "Receive" on the store's shelves: "Receive {11}?" (0x070080). */
 extern "C" void PressStoreReceive(CenterScene *scene) {
-    char *title = GetSelectedTransferRecordName(scene);
+    char *title = GetSelectedStoreGameTitle(scene);
     if (title != 0) {
         SetMessageArg(&scene->textBuffer, 11, (int)title);
         ExpandTextMarkers(&scene->textBuffer, GetMessageString(gMessageBank, CENTER_MESSAGE(0x80)));

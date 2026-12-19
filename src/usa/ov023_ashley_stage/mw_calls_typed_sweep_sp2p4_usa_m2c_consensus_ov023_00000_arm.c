@@ -6,20 +6,23 @@
 #define DestructTilemap target_02008c44
 #define ConstructTilemap target_02008c18
 #define ConstructImageBuffer target_01ff81c4
+#define vtable_CGPAs_021f00e8 target_021f00e8
+#define vtable_CGPAs target_021f0148
+#define vtable_CGPAs_021f0248 target_021f0248
 #define DestructImageBuffer target_01ff81fc
-#define InitSoundHandle target_02005b54
+#define ConstructSoundPlayer target_02005b54
 #define ConstructTask target_0200138c
 /* NAMES END */
 #include "wwdiy/ashley_stage.h"
 
 /* The vtables: the stage's, its control's and its virtual base's. */
-extern void *target_021f00e8, *target_021f0148, *target_021f0248;
+extern void *vtable_CGPAs_021f00e8, *vtable_CGPAs, *vtable_CGPAs_021f0248;
 extern void *target_021eee60;  /* the table for the base class part (VTT) */
 #define ConstructPlayScene target_021de4e0
 
 int DestructSprite(void *);
 void *DestructImageBuffer(void *);
-void *InitSoundHandle(void *);
+void *ConstructSoundPlayer(void *);
 void *DestructTilemap(void *);
 void *ConstructSpriteB(void *);
 void *ConstructPlayScene(void *, void *);
@@ -33,9 +36,9 @@ void ConstructArrayElements(void *, int count, int size, void *construct, void *
 void *ConstructAshleyStage(AshleyStage *stage) {
     ConstructTask(&stage->virtualBase);
     ConstructPlayScene(stage, &target_021eee60);
-    stage->play.vtable = &target_021f00e8;
-    stage->virtualBase = &target_021f0248;
-    *(void **)stage->play.control = &target_021f0148;
+    stage->play.vtable = &vtable_CGPAs_021f00e8;
+    stage->virtualBase = &vtable_CGPAs_021f0248;
+    *(void **)stage->play.control = &vtable_CGPAs;
     ConstructArrayElements(stage->demoImages, ASHLEY_DEMO_IMAGES, sizeof(CanvasSurface),
                            ConstructImageBuffer, DestructImageBuffer);
     ConstructImageBuffer(&stage->blankTile);
@@ -73,7 +76,7 @@ void *ConstructAshleyStage(AshleyStage *stage) {
     ConstructSpriteB(&stage->mask);
     ConstructSpriteB(&stage->oldMask);
     ConstructSpriteB(&stage->boutiqueRed);
-    InitSoundHandle(stage->sound);
+    ConstructSoundPlayer(stage->sound);
     stage->demoSprites.files[0] = 0;
     stage->demoSprites.files[1] = 0;
     stage->demoSprites.cells = 0;

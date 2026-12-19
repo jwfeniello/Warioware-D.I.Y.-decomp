@@ -54,7 +54,7 @@ usa	ov017	func_ov017_021e877c	0x21e877c	arm	436	ov017_021e877c_usa_recovered_ope
 usa	ov030	func_ov030_0224a0dc	0x224a0dc	arm	452	ov030_0224a0dc_usa_recovered_operand
 usa	main	func_02015528	0x2015528	arm	340	main_02015528_usa_recovered_operand
 usa	ov019	func_ov019_02204474	0x2204474	arm	984	ov019_02204474_usa_recovered_operand
-usa	main	func_0205db20	0x205db20	arm	400	main_0205db20_usa_recovered_operand
+usa	main	gpGetBuddyStatus	0x205db20	arm	400	main_0205db20_usa_recovered_operand
 usa	ov017	func_ov017_021e8598	0x21e8598	arm	428	ov017_021e8598_usa_recovered_operand
 usa	ov018	func_ov018_021f4af8	0x21f4af8	arm	424	ov018_021f4af8_usa_recovered_operand
 usa	ov019	func_ov019_021fab54	0x21fab54	arm	788	ov019_021fab54_usa_recovered_operand
@@ -65,7 +65,7 @@ usa	main	func_02047a08	0x2047a08	arm	420	main_02047a08_usa_recovered_operand
 usa	ov022	func_ov022_021eb36c	0x21eb36c	arm	352	ov022_021eb36c_usa_recovered_operand
 usa	main	func_0209b6b0	0x209b6b0	arm	152	main_0209b6b0_usa_recovered_operand
 usa	main	func_020b666c	0x20b666c	arm	92	main_020b666c_usa_recovered_operand
-usa	main	func_020519dc	0x20519dc	arm	136	main_020519dc_usa_recovered_operand
+usa	main	gsiCoreExecuteTask	0x20519dc	arm	136	main_020519dc_usa_recovered_operand
 usa	ov012	func_ov012_021e18f4	0x21e18f4	arm	388	ov012_021e18f4_usa_embedded_dispatch
 usa	ov020	func_ov020_021e4354	0x21e4354	arm	592	ov020_021e4354_usa_embedded_dispatch
 usa	ov019	func_ov019_021f0574	0x21f0574	arm	508	ov019_021f0574_usa_embedded_dispatch
@@ -83,7 +83,7 @@ usa	ov006	func_ov006_021deaa4	0x21deaa4	arm	116	ov006_021deaa4_usa_embedded_disp
 usa	ov024	func_ov024_021e8e14	0x21e8e14	arm	1324	ov024_021e8e14_usa_recovered_operand
 usa	ov023	func_ov023_021e8a2c	0x21e8a2c	arm	1028	ov023_021e8a2c_usa_recovered_operand
 usa	ov017	func_ov017_021e675c	0x21e675c	arm	624	ov017_021e675c_usa_variable_lifetimes
-usa	ov030	func_ov030_0223cbb8	0x223cbb8	arm	276	ov030_0223cbb8_usa_variable_lifetimes
+usa	ov030	DWCi_SETTINGlSetRaku	0x223cbb8	arm	276	ov030_0223cbb8_usa_variable_lifetimes
 usa	ov027	func_ov027_021dffec	0x21dffec	arm	252	ov027_021dffec_usa_variable_lifetimes
 usa	itcm	func_01ffc1a8	0x1ffc1a8	arm	248	itcm_01ffc1a8_usa_variable_lifetimes
 usa	ov027	func_ov027_021dfb58	0x21dfb58	arm	228	ov027_021dfb58_usa_variable_lifetimes
@@ -112,7 +112,7 @@ usa	ov005	func_ov005_021e8dcc	0x21e8dcc	arm	144	ov005_021e8dcc_usa_pair_copy
 usa	ov005	func_ov005_021ee960	0x21ee960	arm	140	ov005_021ee960_usa_pair_copy
 usa	ov005	func_ov005_021e7c58	0x21e7c58	arm	148	ov005_021e7c58_usa_struct_copy
 usa	ov005	func_ov005_021e6e64	0x21e6e64	arm	96	ov005_021e6e64_usa_struct_copy
-usa	ov030	func_ov030_0222d360	0x222d360	arm	140	ov030_0222d360_usa_operand_width
+usa	ov030	keyboard10_dispFocus	0x222d360	arm	140	ov030_0222d360_usa_operand_width
 usa	main	func_02008e38	0x2008e38	arm	136	main_02008e38_usa_operand_width
 usa	main	func_0200b9d8	0x200b9d8	arm	136	main_0200b9d8_usa_operand_width
 usa	ov030	func_ov030_0220cdc0	0x220cdc0	arm	148	ov030_0220cdc0_usa_operand_width
@@ -279,15 +279,15 @@ usa	ov030	func_ov030_02246fc0	0x2246fc0	arm	36	ov030_02246fc0_usa_NHTTP_GetBodyA
 usa	ov030	func_ov030_022471f0	0x22471f0	arm	28	ov030_022471f0_usa_NHTTPi_SocCancel
 usa	ov005	func_ov005_021f702c	0x21f702c	arm	152	ov005_021f702c_usa_point_update
 usa	ov005	func_ov005_021f71b0	0x21f71b0	arm	152	ov005_021f71b0_usa_point_update
-usa	ov030	func_ov030_0222d510	0x222d510	arm	112	ov030_0222d510_usa_taskEnd1
-usa	ov030	func_ov030_0222d580	0x222d580	arm	112	ov030_0222d580_usa_taskEnd2
-usa	ov030	func_ov030_0222d5f0	0x222d5f0	arm	112	ov030_0222d5f0_usa_taskEnd3
-usa	ov030	func_ov030_0222d660	0x222d660	arm	112	ov030_0222d660_usa_taskEnd4
-usa	ov030	func_ov030_0222c618	0x222c618	arm	132	ov030_0222c618_usa_taskStart0
-usa	ov030	func_ov030_0222c69c	0x222c69c	arm	132	ov030_0222c69c_usa_taskStart1
-usa	ov030	func_ov030_0222c720	0x222c720	arm	132	ov030_0222c720_usa_taskStart2
-usa	ov030	func_ov030_0222c7a4	0x222c7a4	arm	132	ov030_0222c7a4_usa_taskStart3
-usa	ov030	func_ov030_0222d498	0x222d498	arm	120	ov030_0222d498_usa_taskEnd0
+usa	ov030	keyboard10_taskEnd1	0x222d510	arm	112	ov030_0222d510_usa_taskEnd1
+usa	ov030	keyboard10_taskEnd2	0x222d580	arm	112	ov030_0222d580_usa_taskEnd2
+usa	ov030	keyboard10_taskEnd3	0x222d5f0	arm	112	ov030_0222d5f0_usa_taskEnd3
+usa	ov030	keyboard10_taskEnd4	0x222d660	arm	112	ov030_0222d660_usa_taskEnd4
+usa	ov030	keyboard10_taskStart0	0x222c618	arm	132	ov030_0222c618_usa_taskStart0
+usa	ov030	keyboard10_taskStart1	0x222c69c	arm	132	ov030_0222c69c_usa_taskStart1
+usa	ov030	keyboard10_taskStart2	0x222c720	arm	132	ov030_0222c720_usa_taskStart2
+usa	ov030	keyboard10_taskStart3	0x222c7a4	arm	132	ov030_0222c7a4_usa_taskStart3
+usa	ov030	keyboard10_taskEnd0	0x222d498	arm	120	ov030_0222d498_usa_taskEnd0
 usa	ov004	func_ov004_021e9efc	0x21e9efc	arm	172	ov004_021e9efc_usa_point_update
 usa	ov002	func_ov002_021eceac	0x21eceac	arm	172	ov002_021eceac_usa_point_update
 usa	ov007	func_ov007_021e2094	0x21e2094	arm	172	ov007_021e2094_usa_sprite_points
@@ -300,7 +300,7 @@ usa	ov002	func_ov002_021e1cac	0x21e1cac	arm	84	ov002_021e1cac_usa_object_setup
 usa	ov002	func_ov002_021e2e94	0x21e2e94	arm	84	ov002_021e2e94_usa_object_setup
 usa	main	func_0204f410	0x204f410	arm	100	main_0204f410_usa_object_setup
 usa	ov030	func_ov030_0224606c	0x224606c	arm	92	ov030_0224606c_usa_setupGetcharFromHdrRecvBuf
-usa	ov030	func_ov030_02233234	0x2233234	arm	76	ov030_02233234_usa_dispFocus
+usa	ov030	scenesetaplist_dispFocus	0x2233234	arm	76	ov030_02233234_usa_dispFocus
 usa	ov019	func_ov019_021fd3ac	0x21fd3ac	arm	316	ov019_021fd3ac_usa_grid_bounds
 usa	ov030	func_ov030_02246c4c	0x2246c4c	arm	84	ov030_02246c4c_usa_NHTTPi_cancelAllRequests
 usa	ov030	func_ov030_02245e14	0x2245e14	arm	88	ov030_02245e14_usa_NHTTPi_findReqQueue
@@ -367,7 +367,7 @@ usa	main	func_02019f64	0x2019f64	arm	132	main_02019f64_usa_operand_order
 usa	ov020	func_ov020_021e45ac	0x21e45ac	arm	120	ov020_021e45ac_usa_operand_order
 usa	main	func_02018b30	0x2018b30	arm	40	main_02018b30_usa_operand_order
 usa	main	func_02016fe4	0x2016fe4	arm	284	main_02016fe4_usa_operand_order
-usa	main	func_02051894	0x2051894	arm	168	main_02051894_usa_call_order
+usa	main	gsCoreThink	0x2051894	arm	168	main_02051894_usa_call_order
 usa	ov002	func_ov002_021eae08	0x21eae08	arm	104	ov002_021eae08_usa_call_order
 usa	main	func_02018ba0	0x2018ba0	arm	72	main_02018ba0_usa_call_order
 usa	main	func_0201bb20	0x201bb20	arm	164	main_0201bb20_usa_unsigned_bounds
@@ -401,7 +401,7 @@ usa	main	func_02051628	0x2051628	arm	280	main_02051628_usa_field_widths
 usa	main	func_0202b578	0x202b578	arm	248	main_0202b578_usa_field_widths
 usa	main	func_02026b84	0x2026b84	arm	232	main_02026b84_usa_field_widths
 usa	ov015	func_ov015_021e0024	0x21e0024	arm	200	ov015_021e0024_usa_field_widths
-usa	ov030	func_ov030_02211dfc	0x2211dfc	arm	168	ov030_02211dfc_usa_field_widths
+usa	ov030	DWCi_Http_ReallocBuffer	0x2211dfc	arm	168	ov030_02211dfc_usa_field_widths
 usa	ov005	func_ov005_021ff850	0x21ff850	arm	40	ov005_021ff850_usa_field_widths
 usa	ov005	func_ov005_021ff828	0x21ff828	arm	40	ov005_021ff828_usa_field_widths
 usa	ov005	func_ov005_021ee734	0x21ee734	arm	156	ov005_021ee734_usa_reverse_pairs
@@ -498,7 +498,7 @@ usa	main	func_020b64bc	0x20b64bc	arm	432	main_020b64bc_usa_ThrowCatchCompare
 usa	main	func_020a9dc0	0x20a9dc0	arm	292	main_020a9dc0_usa_RoundDecimal
 usa	main	func_020b4c1c	0x20b4c1c	arm	904	main_020b4c1c_usa_NextAction
 usa	ov030	func_ov030_0220e794	0x220e794	arm	136	ov030_0220e794_usa_DWCi_AC_Start
-usa	ov030	func_ov030_02211ff8	0x2211ff8	arm	340	ov030_02211ff8_usa_DWCi_Http_AddResult
+usa	ov030	DWCi_Http_AddResult	0x2211ff8	arm	340	ov030_02211ff8_usa_DWCi_Http_AddResult
 usa	ov030	func_ov030_022111c0	0x22111c0	arm	284	ov030_022111c0_usa_DWC_Http_Create
 usa	ov030	func_ov030_0220e97c	0x220e97c	arm	144	ov030_0220e97c_usa_GetIPAddress
 usa	ov030	func_ov030_0220fd88	0x220fd88	arm	292	ov030_0220fd88_usa_DWC_Auth_Create
@@ -929,7 +929,7 @@ usa	main	func_0204cf50	0x204cf50	arm	144	main_0204cf50_usa_GetScriptInputEvent
 usa	main	func_0204b3d4	0x204b3d4	arm	448	main_0204b3d4_usa_DispatchSceneSlotCommand
 usa	main	func_020496b4	0x20496b4	arm	436	main_020496b4_usa_ReadSceneValuesToScriptVariables
 usa	main	func_0204c030	0x204c030	arm	1076	main_0204c030_usa_ConfigureScriptSceneAction
-usa	main	func_02051770	0x2051770	arm	292	main_02051770_usa_gsCoreTaskThink
+usa	main	gsCoreTaskThink	0x2051770	arm	292	main_02051770_usa_gsCoreTaskThink
 usa	main	func_0204e84c	0x204e84c	arm	348	main_0204e84c_usa_ShowSceneProgressPrompt
 usa	main	func_0204ed34	0x204ed34	arm	436	main_0204ed34_usa_BindSceneScriptControls
 usa	main	func_0204eee8	0x204eee8	arm	972	main_0204eee8_usa_ConfigureSceneEntrySprites

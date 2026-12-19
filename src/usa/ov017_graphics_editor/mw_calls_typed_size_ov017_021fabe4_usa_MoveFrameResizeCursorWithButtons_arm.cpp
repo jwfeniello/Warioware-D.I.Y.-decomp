@@ -2,14 +2,14 @@
 #define MoveFrameResizeCursorWithButtons ov017_021fabe4_usa_MoveFrameResizeCursorWithButtons
 #define gKeyInput target_020c975c
 #define GetObjectSize target_02030fec
-#define ClampS16_021faa54 target_021faa54
+#define ClampShort_021faa54 target_021faa54
 #define gSaveManagerHigh target_021cad24
 #define gGraphicsMenuObject target_021a2c64
 #define gGraphicsSelectorObject target_021a2ba4
 #define RenderResizedFramePreview target_021fde64
 #define PlaySoundEffect target_02005ba4
 #define PlaySoundOnce target_02005bbc
-#define StopSoundHandle_02005be0 target_02005be0
+#define StopSoundPlayer target_02005be0
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
@@ -39,10 +39,10 @@ extern KeyInput gKeyInput;
 extern int gGraphicsMenuObject; /* object chosen on the object screen (the copy destination) */
 extern int gGraphicsSelectorObject; /* object of the animation selector (the copy source) */
 u8 GetObjectSize(u8 *, int); /* object size 0-3 */
-void ClampS16_021faa54(short *, short, short),
+void ClampShort_021faa54(short *, short, short),
     RenderResizedFramePreview(GraphicsObjectMenu *, int),
     PlaySoundEffect(GraphicsSound *, int), PlaySoundOnce(GraphicsSound *, int),
-    StopSoundHandle_02005be0(GraphicsSound *, int);
+    StopSoundPlayer(GraphicsSound *, int);
 }
 
 #define SOUND_DRAG 47
@@ -84,8 +84,8 @@ extern "C" void MoveFrameResizeCursorWithButtons(GraphicsObjectMenu *menu,
     }
     int range = dest + 2 + source;
     int hi = range * 8, lo = -range * 8;
-    ClampS16_021faa54(&x, lo, hi);
-    ClampS16_021faa54(&y, lo, hi);
+    ClampShort_021faa54(&x, lo, hi);
+    ClampShort_021faa54(&y, lo, hi);
     cursor->originX = x;
     cursor->originY = y;
     if (dest > source) {
@@ -99,6 +99,6 @@ extern "C" void MoveFrameResizeCursorWithButtons(GraphicsObjectMenu *menu,
       return;
     if (menu->dragSound.bytes[4])
       PlaySoundEffect(&menu->soundEffects, SOUND_DRAG_END);
-    StopSoundHandle_02005be0(&menu->dragSound, 0);
+    StopSoundPlayer(&menu->dragSound, 0);
   }
 }

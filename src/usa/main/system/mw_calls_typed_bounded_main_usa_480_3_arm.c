@@ -1,29 +1,32 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructGameApp main_02027bb8_usa_typed_bounded
-#define ConstructStreamBase target_02027398
+#define gGameAppConstructionVtables target_020c0b80
+#define gGameAppVtable target_020c0cbc
+#define gGameAppTaskVtable target_020c0d10
 #define ConstructTask target_0200138c
+#define ConstructCompositeInPlace target_02027398
 /* NAMES END */
-typedef unsigned int u32;
-typedef unsigned char u8;
+#include "wwdiy/scene_manager.h"
 
-extern int ConstructStreamBase();
-extern u8 target_020c0b80[];
-extern u8 target_020c0cbc[];
-extern u8 target_020c0d10[];
-extern void ConstructTask();
+extern unsigned char gGameAppConstructionVtables[];  /* the base class's vtables during construction */
+extern unsigned char gGameAppVtable[];  /* CGameApp's vtable */
+extern unsigned char gGameAppTaskVtable[];  /* ... for its Task */
+void ConstructTask(Task *task);
+void ConstructCompositeInPlace(GameApp *app, void *vtables);
 
-int  ConstructGameApp(int *a1)
+/* The constructor of gGameApp, the application object: no scene manager yet,
+ * frames not counted, and the soft reset (L + R + START + SELECT) allowed. */
+GameApp *ConstructGameApp(GameApp *app)
 {
-  ConstructTask(a1 + 8);
-  ConstructStreamBase((int)a1, (int)((void *)target_020c0b80));
-  *a1 = (int)((u32)target_020c0cbc);
-  a1[8] = (int)((u32)target_020c0d10);
-  a1[4] = 0;
-  a1[5] = 0;
-  a1[6] = 0;
-  *((u8 *)a1 + 28) = 0;
-  *((u8 *)a1 + 29) = 0;
-  *((u8 *)a1 + 30) = 1;
-  return (int)a1;
+  ConstructTask(&app->task);
+  ConstructCompositeInPlace(app, gGameAppConstructionVtables);
+  app->vtable = gGameAppVtable;
+  app->task.vtable = gGameAppTaskVtable;
+  app->manager = 0;
+  app->unknown14 = 0;
+  app->frames = 0;
+  app->countFrames = 0;
+  app->frameReady = 0;
+  app->resetEnabled = 1;
+  return app;
 }
-

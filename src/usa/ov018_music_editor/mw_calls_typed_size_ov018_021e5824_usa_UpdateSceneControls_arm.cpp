@@ -2,10 +2,11 @@
 #define HandleNoteEditorResumeButton ov018_021e5824_usa_UpdateSceneControls
 #define gLid target_021a2b3c
 #define gSound target_020ca010
+#define gNoteEditorCallbacks target_02207820
 #define SetMasterVolume target_0200620c
 #define SetControlVisibility target_0200ea20
-#define StartSoundStreamIfInactive target_020183a4
-#define AnimatePromptTextFromTable target_02037cf8
+#define StartMicInputSampling target_020183a4
+#define ShowTimedButtonHint target_02037cf8
 #define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
 #include "generated/prompt_positions.h"
@@ -13,11 +14,11 @@
 extern "C" {
 extern u8 gSound[];
 extern u8 gLid[];
-extern MemberCallbackRecord target_02207820[];
+extern MemberCallbackRecord gNoteEditorCallbacks[];
 void SetMasterVolume(u8 *, int, int);
 void SetControlVisibility(void *, int);
-void StartSoundStreamIfInactive(u8 *);
-void AnimatePromptTextFromTable(NoteEditor *, MusicWidget *, int, int);
+void StartMicInputSampling(u8 *);
+void ShowTimedButtonHint(NoteEditor *, MusicWidget *, int, int);
 }
 
 #define COUNT_IN_STEPS (-20)
@@ -34,9 +35,9 @@ void AnimatePromptTextFromTable(NoteEditor *, MusicWidget *, int, int);
 extern "C" void HandleNoteEditorResumeButton(NoteEditor *editor,
                                              MusicWidget *button) {
   ShowButtonStateAndPlaySound((u8 *)editor, (u8 *)button, 0, 1, 0);
-  AnimatePromptTextFromTable(editor, button, (editor->timing.step == COUNT_IN_STEPS ? 0 : 2), 0);
+  ShowTimedButtonHint(editor, button, (editor->timing.step == COUNT_IN_STEPS ? 0 : 2), 0);
   {
-    MemberCallbackRecord callback = target_02207820[102];
+    MemberCallbackRecord callback = gNoteEditorCallbacks[102];
     callback.encodedThisAdjustment -= 112;
     *(MemberCallbackRecord *)&button->callback6C = callback;
   }
@@ -47,7 +48,7 @@ extern "C" void HandleNoteEditorResumeButton(NoteEditor *editor,
   editor->overview[2].motionFlags = (editor->overview[2].motionFlags & ~4);
   editor->overview[2].imageF4 = 1;
   if (editor->toolGroup.selected == NOTE_TOOL_MICROPHONE) {
-    StartSoundStreamIfInactive(editor->micInput);
+    StartMicInputSampling(editor->micInput);
     SetMasterVolume(gSound, 50, 1);
     gLid[0x5] = (gLid[0x5] | 32);
   }

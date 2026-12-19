@@ -7,7 +7,7 @@
 #define gGraphicsMenuAnimation target_021a2ba0
 #define GetObjectSize target_02030fec
 #define GetFreeObjectTileCount target_0203135c
-#define CountObjectAnimations target_02031408
+#define CountObjectArts target_02031408
 #define CountArtBlocks target_02031200
 #define GetObjectArtFrameCount target_02031458
 #define GetMessageString target_0200c3cc
@@ -36,7 +36,7 @@ extern int gGraphicsMenuObject, gGraphicsMenuAnimation; /* object and animation 
 extern int gGraphicsSelectorObject;                  /* object of the animation selector */
 extern MemberCallbackRecord target_02205524[]; /* the object screen's callback table */
 int GetObjectSize(u8 *, int), GetFreeObjectTileCount(u8 *);
-int CountObjectAnimations(u8 *, int), CountArtBlocks(u8 *, int, int),
+int CountObjectArts(u8 *, int), CountArtBlocks(u8 *, int, int),
     GetObjectArtFrameCount(u8 *, int, int); /* frame count of an animation */
 u8 *GetMessageString(u8 *, int);
 void PopulateObjectAnimationSelector(GraphicsObjectMenu *, int, int),
@@ -80,7 +80,7 @@ extern "C" void OpenFrameCopyGrid(GraphicsObjectMenu *menu) {
   ShowFrameCopyPrompt(menu);
   ConfigureObjectFrameGrid(menu);
   UpdateFrameCopyOkButton(menu);
-  if (CountObjectAnimations(*game, gGraphicsMenuObject) == 1) {
+  if (CountObjectArts(*game, gGraphicsMenuObject) == 1) {
     int remaining = GetFreeObjectTileCount(*game);
     SetObjectCapacitySprite_021ff348(menu, remaining + CountArtBlocks(*game, gGraphicsMenuObject,
                                                        gGraphicsMenuAnimation));

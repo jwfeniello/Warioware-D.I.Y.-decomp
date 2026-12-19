@@ -3,7 +3,7 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetEntryAnimation target_02011960
 #define SeekTempoTiming target_02034728
-#define StartAnimationSimple target_0200d730
+#define PushAnimationChangeKeyframe target_0200d730
 #define IncrementCounter target_02039d4c
 #define UpdateHelpTextAhead target_02038cf0
 #define PositionArrangementTimelineMarkers target_021e1d4c
@@ -53,7 +53,7 @@ void PlayRecordMelodyNote(...);
 void PlayRecordDrumNote(...);
 void SetEntryAnimation(...);
 void ClearMotion(...);
-void StartAnimationSimple(...);
+void PushAnimationChangeKeyframe(...);
 void InitTempoTiming(...);
 void SetSpriteAnimationIndex(...);
 void ScrollHelpTextWithShoulderKeys(...);
@@ -119,8 +119,8 @@ void UpdateMusicArrangementPlayback(RecordHome *home)
                 variant = 3;
             SetEntryAnimation(&home->topSprites[HOME_TOP_PLAYHEAD], 0, variant + PLAYHEAD_BOUNCE_ENTRY);
             ClearMotion(home->topSprites[HOME_TOP_PLAYHEAD].motion);
-            StartAnimationSimple(home->topSprites[HOME_TOP_PLAYHEAD].motion, 0, -1);
-            StartAnimationSimple(home->topSprites[HOME_TOP_PLAYHEAD].motion, 9,
+            PushAnimationChangeKeyframe(home->topSprites[HOME_TOP_PLAYHEAD].motion, 0, -1);
+            PushAnimationChangeKeyframe(home->topSprites[HOME_TOP_PLAYHEAD].motion, 9,
                                  (s16)(variant + PLAYHEAD_BOUNCE_ANIMATION));
             SeekTempoTiming(&home->timing, 0);
         }

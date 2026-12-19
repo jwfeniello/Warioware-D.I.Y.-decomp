@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define scenesetaplist_drapApObj ov030_02232f3c_usa_m2c_sweep_sp2p4_natural
+/* NAMES END */
 
 typedef int s32;
 typedef unsigned short u16;
@@ -6,7 +9,7 @@ typedef unsigned char u8;
 
 extern u8 target_02255738;
 
-void ov030_02232f3c_usa_m2c_sweep_sp2p4_natural(s32 arg0, s32 arg1) {
+void scenesetaplist_drapApObj(s32 arg0, s32 arg1) {
     s32 temp_r2;
     void *temp_r3;
     void *temp_r4;

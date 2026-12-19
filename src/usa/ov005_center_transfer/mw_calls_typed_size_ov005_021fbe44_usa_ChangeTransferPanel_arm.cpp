@@ -32,13 +32,14 @@ int IsInWarehouse(CenterScene *), IsInStore(CenterScene *);
 #define TOP_SPRITES 0x27dc             /* CenterScene.topSprites */
 #define IMAGE_OFFSET 200               /* MenuSprite.image */
 
+#define scene ((CenterScene *)bytes)
+
 /* Changes from the page shown to nextPage: calls the old one to put its
  * controls away (show 0), clears the step, the signal, the marks and the
  * buttons' locks, and calls the new one to place its own (show 1). Buttons
  * switch without their animation meanwhile. Also sets the sign over the
  * Center's own ("Warehouse", "NinSoft Store" or none: topSprites[4]) and the
  * person on the top screen. */
-#define scene ((CenterScene *)bytes)
 extern "C" void ChangePage(unsigned char *bytes) {
   QUIET_BUTTONS = 1;
   scene->focused = 0;

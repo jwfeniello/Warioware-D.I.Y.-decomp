@@ -7,14 +7,14 @@
 #define gGraphicsEditFrame target_021a2c88
 #define gGraphicsColorPage target_021a2bb4
 #define gGraphicsEditColor target_021a2b78
-#define ResetMenuSoundState target_02005f8c
+#define StopMusic target_02005f8c
 #define PlayMusicOnce target_02005f30
 #define gGraphicsLastTool target_020c0b5c
 #define gPalettes target_021a0a6c
 #define ShowButtonStateAndPlaySound target_02037bd4
 #define ApplyGraphicsSelection target_021f1dd4
 #define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
-#define GetFrameTileDataPtr target_021f5f54
+#define GetOwnPiecePixels target_021f5f54
 #define ReadPackedTileRegion target_01ff8ab0
 #define RenderColorButtonIcons target_021f20c4
 #define LoadStampSheetAndRenderIcons target_021f2358
@@ -24,11 +24,11 @@
 #define ApplyGraphicsEditorToolMode target_021e6d18
 #define ShowMessageBarText target_02039324
 #define GetMessageString target_0200c3cc
-#define SetPromptTextImmediate target_02039814
+#define ShowBarTextThenDefault target_02039814
 #define MoveMotionIntoPosition target_0200ee98
 #define MoveLeftThen target_0200f3b4
 #define LoadBackgroundBehindObject target_021f2a18
-#define ResetGraphicsFrameAnim target_021f34a4
+#define ClearEditorUndo target_021f34a4
 #define SetCanvasFrameSprites target_021f43ec
 #define IsGraphicsEditTargetPart target_021e3080
 #define DrawGraphicsEditorBrushPanel_021f33b0 target_021f33b0
@@ -52,7 +52,7 @@ extern "C" {
 void ShowButtonStateAndPlaySound(GraphicsEditor *editor, int a, int b, int c, int d);
 void ApplyGraphicsSelection(GraphicsEditor *editor);
 void FinishGraphicsToolStep_021f4ea4(GraphicsEditor *editor);
-int GetFrameTileDataPtr(GraphicsEditor *editor, s32 v);
+int GetOwnPiecePixels(GraphicsEditor *editor, s32 v);
 void ReadPackedTileRegion(GraphicsCanvas *c, int v);
 int _s32_div_f(int num, int den);
 void SelectRadioButton(void *a, s16 b);
@@ -64,7 +64,7 @@ void PlaceColorMark(GraphicsEditor *editor);
 void ApplyGraphicsEditorToolMode(GraphicsEditor *editor);
 void ShowMessageBarText(GraphicsEditor *editor, int b);
 int GetMessageString(void *a, int b);
-void SetPromptTextImmediate(GraphicsEditor *editor, int v);
+void ShowBarTextThenDefault(GraphicsEditor *editor, int v);
 void MoveMotionIntoPosition(void *a);
 /* The scene as a class whose second base is its control at 0x38. */
 struct Pad38 { u8 pad[0x38]; };
@@ -72,13 +72,13 @@ struct Base38 { u8 x; };
 struct Obj38 : Pad38, Base38 {};
 void MoveLeftThen(void *a, int b, int c, Base38 *d, u64 e);
 void LoadBackgroundBehindObject(GraphicsEditor *editor);
-void ResetGraphicsFrameAnim(GraphicsEditor *editor);
+void ClearEditorUndo(GraphicsEditor *editor);
 void SetCanvasFrameSprites(GraphicsEditor *editor);
 int IsGraphicsEditTargetPart(GraphicsEditor *editor);
 void DrawGraphicsEditorBrushPanel_021f33b0(GraphicsEditor *editor);
 void FillTilemapRange(void *a, int b);
 int IsSaveFlag2ClearOrEditLocked(void);
-void ResetMenuSoundState(void *a, int b);
+void StopMusic(void *a, int b);
 void PlayMusicOnce(void *a, int b);
 void SetControlVisibility(void *a, int b);
 
@@ -123,7 +123,7 @@ extern "C" void ExitGraphicsZoomedEditMode(GraphicsEditor *editor, int button)
     FinishGraphicsToolStep_021f4ea4(editor);
     editor->toolStep = 0;
     {
-        int v = GetFrameTileDataPtr(editor, editor->subEditItem);
+        int v = GetOwnPiecePixels(editor, editor->subEditItem);
         ReadPackedTileRegion(CURRENT_CANVAS, v);
     }
 
@@ -157,12 +157,12 @@ extern "C" void ExitGraphicsZoomedEditMode(GraphicsEditor *editor, int button)
         SelectRadioButton(&editor->toolGroup, 6);
     ApplyGraphicsEditorToolMode(editor);
     ShowMessageBarText(editor, 0);
-    SetPromptTextImmediate(editor, GetMessageString(gMessageBank, editor->subEditLarge + 0xf006b));
+    ShowBarTextThenDefault(editor, GetMessageString(gMessageBank, editor->subEditLarge + 0xf006b));
     MoveMotionIntoPosition(&editor->toolCursors[4]);
     MoveLeftThen(&editor->toolCursors[4], 0x20, 8, static_cast<Base38 *>((Obj38 *)editor), *(u64 *)gNoCallback);
     editor->toolCursors[4].active = 0;
     LoadBackgroundBehindObject(editor);
-    ResetGraphicsFrameAnim(editor);
+    ClearEditorUndo(editor);
     GRAPHICS_SET_ACTIVE(&editor->buttons[25], 1);
     editor->toolPanel[1].active = 0;
     SetCanvasFrameSprites(editor);
@@ -174,10 +174,10 @@ extern "C" void ExitGraphicsZoomedEditMode(GraphicsEditor *editor, int button)
 
     if (editor->subEditLarge == 0 && IsSaveFlag2ClearOrEditLocked()) {
         if (editor->toolGroup.selected == 5) {
-            ResetMenuSoundState(gSound, 0x10);
+            StopMusic(gSound, 0x10);
             PlayMusicOnce(gSound, editor->isMarioPaint ? 0x14b : 0x165);
         } else {
-            ResetMenuSoundState(gSound, 0x10);
+            StopMusic(gSound, 0x10);
             PlayMusicOnce(gSound, editor->isMarioPaint ? 0x10f : 0x164);
         }
     }

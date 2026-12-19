@@ -5,8 +5,8 @@
 #define QueueCanvasToVram target_01ff87cc
 #define InterpolateQuadratic target_0200c4e8
 #define HasObjectAnimationFrames target_0203099c
-#define FindObjectSlotIndex target_02030f50
-#define CountObjectAnimations target_02031408
+#define FindFirstObjectArt target_02030f50
+#define CountObjectArts target_02031408
 #define GetObjectArtFrameCount target_02031458
 #define HasObjectAnimationPlayedOnce target_02033198
 #define gSaveWriteRecord target_021cb850
@@ -25,8 +25,8 @@ typedef unsigned char u8;
 extern "C" s32 GetSpriteTileNumber(void *);
 extern "C" s32 InterpolateQuadratic(s32, s32, s32, s32, s32);
 extern "C" s32 HasObjectAnimationFrames(s32, u32, s32);
-extern "C" s32 FindObjectSlotIndex(s32, u32);
-extern "C" s32 CountObjectAnimations(s32, u32);
+extern "C" s32 FindFirstObjectArt(s32, u32);
+extern "C" s32 CountObjectArts(s32, u32);
 /* Byte 0x16 of the art's entry: probably its number of frames. */
 extern "C" s32 GetObjectArtFrameCount(s32, u32, s32);
 /* 1 once the sprite's animation has played through (EditorSprite). */
@@ -91,8 +91,8 @@ extern "C" void UpdateObjectAnimationPreviewCycle(MicrogameEditor *editor)
         return;
     u32 object = editor->artPreview.object;
     s32 *g = &gSaveWriteRecord;
-    if (CountObjectAnimations(*g, object) == 1) {
-        if (GetObjectArtFrameCount(*g, object, FindObjectSlotIndex(*g, object)) == 1)
+    if (CountObjectArts(*g, object) == 1) {
+        if (GetObjectArtFrameCount(*g, object, FindFirstObjectArt(*g, object)) == 1)
             return;
     }
     if (FADE_BAR_FLAGS(editor).bit3) {

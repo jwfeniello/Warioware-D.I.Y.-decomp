@@ -7,12 +7,12 @@
 #define ShowButtonStateAndPlaySound target_02037bd4
 #define gSaveWriteRecord target_021cb850
 #define gMessageBank target_021a2760
-#define CountObjectAnimations target_02031408
+#define CountObjectArts target_02031408
 #define GetObjectFrameTileCount target_0203127c
 #define GetFreeObjectTileCount target_0203135c
 #define GetMessageString target_0200c3cc
 #define PlaySoundEffect target_02005ba4
-#define ShowSelectionPromptMessage target_02038ab8
+#define SetLargePromptLayoutMessage target_02038ab8
 #define ShowPromptSingleA target_02038514
 #define SizePromptToText target_020388fc
 #define ShowPromptChoice2 target_02038290
@@ -28,11 +28,11 @@ extern u8 gMessageBank[];
 /* The object screen's callback table and the empty callback. */
 extern MemberCallbackRecord target_02205524[], gNoCallback;
 int GetObjectArtFrameCount(u8 *, int, int); /* frame count of an animation, 0 when empty */
-int CountObjectAnimations(u8 *, int);
+int CountObjectArts(u8 *, int);
 unsigned GetObjectFrameTileCount(u8 *, int), GetFreeObjectTileCount(u8 *);
 int GetMessageString(u8 *, int);
 void PlaySoundEffect(GraphicsSound *, int),
-    ShowSelectionPromptMessage(GraphicsObjectMenu *, int, GraphicsImageC *, int),
+    SetLargePromptLayoutMessage(GraphicsObjectMenu *, int, GraphicsImageC *, int),
     StartAnimationSourceSelector(GraphicsObjectMenu *),
     ShowButtonStateAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int),
     ShowPromptSingleA(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord),
@@ -68,11 +68,11 @@ extern "C" void PressCopyFromObjectButton(GraphicsObjectMenu *menu,
   if (!GetObjectArtFrameCount(*game, gGraphicsMenuObject, menu->animation) &&
       !hasCapacity(*game, gGraphicsMenuObject)) {
     PlaySoundEffect(&menu->soundEffects, SOUND_REFUSE);
-    ShowSelectionPromptMessage(menu, PROMPT_NO_ROOM, &menu->tilemaps[1], 512);
+    SetLargePromptLayoutMessage(menu, PROMPT_NO_ROOM, &menu->tilemaps[1], 512);
     MemberCallbackRecord cb = target_02205524[CALLBACK_REFRESH_VIEW];
     cb.encodedThisAdjustment -= 112;
     ShowPromptSingleA(menu, gNoCallback, cb);
-  } else if (CountObjectAnimations(*game, gGraphicsMenuObject) == 1 &&
+  } else if (CountObjectArts(*game, gGraphicsMenuObject) == 1 &&
              GetObjectArtFrameCount(*game, gGraphicsMenuObject, menu->animation)) {
     ShowButtonStateAndPlaySound(menu, button, 0, 1, 0);
     int msg = GetMessageString(gMessageBank, PROMPT_CONFIRM_COPY);

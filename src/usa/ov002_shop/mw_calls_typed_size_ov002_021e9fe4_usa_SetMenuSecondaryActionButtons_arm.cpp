@@ -4,8 +4,10 @@
 #define InitMenuButtonFromLayout target_021e9a6c
 #define SetEntryAnimation target_02011960
 #define JumpObjectMotionToStart target_0200e47c
-#define JumpObjectMotionForward target_0200e4a4
+#define JumpObjectMotionToForwardEnd target_0200e4a4
 #define IsCurrentEntryFlagSet target_021ec6a8
+#define SetMenuSecondaryActionButtons_data_021f064c target_021f064c
+#define SetMenuSecondaryActionButtons_data_021f068c target_021f068c
 #define gSaveWorkBuffer target_021a5d24
 #define SetWidgetListEnabled target_021e9ab0
 #define IsCreationHeaderValid target_0202da58
@@ -19,14 +21,14 @@ extern "C" {
 extern MemberCallbackRecord gShopSteps[];
 extern int gShopEntryMode, gShopOption, gShopKind;
 /* Layout records (MenuLayout) of the secondary action buttons, ov002 data. */
-extern u8 target_021f064c[], target_021f068c[], target_021f0070[], target_021f00b0[];
+extern u8 SetMenuSecondaryActionButtons_data_021f064c[], SetMenuSecondaryActionButtons_data_021f068c[], target_021f0070[], target_021f00b0[];
 /* data_021a5d24: gSaveManager + 0x3000, work buffer 0 (wwdiy/save.h). */
 extern u8 gSaveWorkBuffer[];
 void InitMenuButtonFromLayout(ShopScene *, MenuSprite *, u8 *), SetControlVisibility(MenuSprite *, int),
     SetWidgetListEnabled(ShopScene *, SceneList *, int, MemberCallbackRecord);
 int IsCurrentEntryFlagSet(ShopScene *), IsCreationHeaderValid(u8 *);
 void SetEntryAnimation(MenuSprite *, int, int), JumpObjectMotionToStart(MenuSprite *),
-    JumpObjectMotionForward(MenuSprite *);
+    JumpObjectMotionToForwardEnd(MenuSprite *);
 }
 
 /* Sets the press callback of `sprite` to gShopSteps[step] with the stored
@@ -58,8 +60,8 @@ extern "C" void SetMenuSecondaryActionButtons(ShopScene *scene, int active, int 
   if (active) {
     switch (set) {
     case 4:
-      InitMenuButtonFromLayout(scene, &scene->secondaryActionButtons[1], target_021f064c);
-      InitMenuButtonFromLayout(scene, &scene->secondaryActionButtons[2], target_021f068c);
+      InitMenuButtonFromLayout(scene, &scene->secondaryActionButtons[1], SetMenuSecondaryActionButtons_data_021f064c);
+      InitMenuButtonFromLayout(scene, &scene->secondaryActionButtons[2], SetMenuSecondaryActionButtons_data_021f068c);
       SetControlVisibility(&scene->secondaryActionButtons[1], gShopEntryMode == 0 && gShopOption == 0);
       SetControlVisibility(&scene->secondaryActionButtons[2], IsCurrentEntryFlagSet(scene));
       SET_PRESS(scene->secondaryActionButtons[1], 40)
@@ -96,8 +98,8 @@ extern "C" void SetMenuSecondaryActionButtons(ShopScene *scene, int active, int 
     JumpObjectMotionToStart(&scene->secondaryActionButtons[2]);
     JumpObjectMotionToStart(&scene->secondaryActionButtons[3]);
   } else {
-    JumpObjectMotionForward(&scene->secondaryActionButtons[1]);
-    JumpObjectMotionForward(&scene->secondaryActionButtons[2]);
-    JumpObjectMotionForward(&scene->secondaryActionButtons[3]);
+    JumpObjectMotionToForwardEnd(&scene->secondaryActionButtons[1]);
+    JumpObjectMotionToForwardEnd(&scene->secondaryActionButtons[2]);
+    JumpObjectMotionToForwardEnd(&scene->secondaryActionButtons[3]);
   }
 }

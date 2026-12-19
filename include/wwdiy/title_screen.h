@@ -39,11 +39,11 @@
 #define TITLE_CAPTION_LABS 3
 #define TITLE_MESSAGE_CRYGOR 1
 
-/* The files: data_ov000_021e2fec lists the character files of the 25
- * images, data_ov000_021e3158 the 39 tilemaps, data_ov000_021e2f9c the
+/* The files: SetUpTitleScene_data_021e2fec lists the character files of the 25
+ * images, SetUpTitleScene_data_021e3158 the 39 tilemaps, data_ov000_021e2f9c the
  * palette files; LoadTitlePalette loads palette file `index` with
  * the start, offset and size (x 32) of record `index` of
- * data_ov000_021e2020 (12 bytes each). */
+ * LoadTitlePalette_data_021e2020 (12 bytes each). */
 #define TITLE_IMAGES 25
 #define TITLE_TILEMAPS 39
 /* The panels (LoadTitlePanelMainBg0 and its variants): panel k shows tilemap
@@ -69,7 +69,7 @@ enum TitleCallback {
 
 /* The screen fade control is SceneFade (wwdiy/menu_ui.h). */
 
-/* A step sequence (ClearSequenceCounter, AdvanceSequenceCounter): each frame the
+/* A step sequence (ClearStepSequence, AdvanceStepSequence): each frame the
  * requested step, if any, becomes the step with its frames and time reset;
  * otherwise frames counts up and time adds the frame time. */
 typedef struct TitleSequence {
@@ -88,7 +88,7 @@ typedef struct TitleTilemap {
 } TitleTilemap;
 
 /* A caption (ConstructTitleCaption, 0xDC bytes: ConstructDisplayContainer,
- * vtable data_020c07b4; DestructActiveMessage): a control
+ * vtable gActiveMessageVtable; DestructActiveMessage): a control
  * holding text glyphs (BuildTextGlyphs). */
 typedef struct TitleCaption {
     void *vtable;
@@ -113,7 +113,7 @@ typedef struct TitleWidget {
     unsigned short center2X;       /* 0x1A 128 */
     unsigned short center2Y;       /* 0x1C 96 */
     unsigned char pad1E[0x24 - 0x1E];
-    unsigned char motion[8];       /* 0x24 (DestroyMemberAt20) */
+    unsigned char motion[8];       /* 0x24 (DestructMotion) */
     unsigned char pad2C[0x58 - 0x2C];
     void *receiver;                /* 0x58 */
     unsigned char pad5C[0x6C - 0x5C];
@@ -121,7 +121,7 @@ typedef struct TitleWidget {
      * button press. */
     SceneCallback onPress;
     unsigned char pad74[0xC0 - 0x74];
-    unsigned char sound[8];        /* 0xC0 a sound handle (DestroySoundHandle) */
+    unsigned char sound[8];        /* 0xC0 a sound handle (DestructSoundPlayer) */
 } TitleWidget;
 TITLE_SCREEN_FIELD(TitleWidget, centerX, 0x14);
 TITLE_SCREEN_FIELD(TitleWidget, center2X, 0x1A);
@@ -151,7 +151,7 @@ typedef struct TitleScreen {
     SceneList particleList;        /* 0x6080 */
     /* 0x6158 animations 3-11 in turn, placed off screen at (-32, -32). */
     SceneSprite particles[TITLE_PARTICLES];
-    SceneList logoList;            /* 0x8F58 (layout data_ov000_021e1ea8) */
+    SceneList logoList;            /* 0x8F58 (layout SetUpTitleScene_data_021e1ea8) */
     SceneSprite logo[1];           /* 0x9030 */
     TitleWidget widget;            /* 0x91A0 */
     SceneFade fade;                /* 0x9268 */

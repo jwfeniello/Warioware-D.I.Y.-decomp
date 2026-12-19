@@ -4,6 +4,10 @@ extern unsigned char target_02000b9c[];
 void target_02000aac(void);
 }
 
+// Copies the program parts that run elsewhere (the ITCM and DTCM parts) from
+// behind the main program to their addresses, by the list in the module
+// parameters (BuildInfo), clears the uninitialised data after each, and
+// ends with AutoloadCallback.
 extern "C" asm void main_02000a1c_usa_asm(void) {
     ldr r0, =target_02000b9c
     ldr r1, [r0]

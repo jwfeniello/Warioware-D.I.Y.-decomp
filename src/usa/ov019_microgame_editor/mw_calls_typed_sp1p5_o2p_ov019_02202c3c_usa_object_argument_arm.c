@@ -6,16 +6,19 @@
 #define LoadPaletteFileForTarget target_02007f08
 #define RefreshWinGroupToolbar target_021fccf0
 #define gSaveManagerHigh target_021cad24
+#define gMicrogameEditorFolder target_0220f170
+#define str_GTCEB1_NCLR target_0220f31c
+#define str_GTCEO1_NCLR target_0220f328
 #define JumpObjectMotionToEnd target_0200e360
 #define SetRomDirectory target_0200136c
 #define SetControlVisibility target_0200ea20
 #define PlaceDisplayObject target_0200ef44
 #define DrawWinConditionGroupList target_021f7188
-#define LoadEditorToolbarTilesBottom target_021f7734
-#define LoadEditorRowTilesOffset30 target_021f77a8
+#define LoadWinConditionsCornerIcon target_021f7734
+#define LoadWinGroupCornerIcon target_021f77a8
 #define LoadEditorMenuRowsTilemap target_021f84ec
 #define ShowSlidingEditorControl_02203498 target_02203498
-#define SetEditorInputMode1 target_022043bc
+#define SetEditorBgMode1 target_022043bc
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -27,9 +30,9 @@ typedef unsigned char u8;
 extern u8 gSaveManagerHigh[];
 extern u8 gPalettes[];  /* a tile layer, probably main screen */
 /* Menu/GTC background files (see LoadEditorTabBackground). */
-extern s32 target_0220f170;
-extern s32 target_0220f31c;
-extern s32 target_0220f328;
+extern s32 gMicrogameEditorFolder;
+extern s32 str_GTCEB1_NCLR;
+extern s32 str_GTCEO1_NCLR;
 /* IsWinConditionGroupUsed(game, group): the win-condition group is used. */
 s32 IsWinConditionGroupUsed(s32 game, s32 group);
 u32 JumpObjectMotionToEnd(EditorControl *);
@@ -39,12 +42,12 @@ void SetControlVisibility(EditorControl *, s32);
 void SetMotionReverse(EditorControl *, s32);
 void PlaceDisplayObject(EditorControl *, s16 x, s16 y);
 void DrawWinConditionGroupList(MicrogameEditor *);
-void LoadEditorToolbarTilesBottom(MicrogameEditor *);
-void LoadEditorRowTilesOffset30(MicrogameEditor *);
+void LoadWinConditionsCornerIcon(MicrogameEditor *);
+void LoadWinGroupCornerIcon(MicrogameEditor *);
 void LoadEditorMenuRowsTilemap(MicrogameEditor *);
 void RefreshWinGroupToolbar(MicrogameEditor *);
 void ShowSlidingEditorControl_02203498(MicrogameEditor *, EditorPanel *, s32 reverse, s32 horizontal);
-void SetEditorInputMode1(MicrogameEditor *);
+void SetEditorBgMode1(MicrogameEditor *);
 
 #define EDITED_GAME (*(s32 *)(gSaveManagerHigh + 0xb2c))
 #define TOOLBAR(i) controls2AC8[i]
@@ -63,7 +66,7 @@ void OpenWinConditionGroupList(MicrogameEditor *editor, s32 reverse) {
     editor->item = 0;
     editor->savedListScroll = 0;
     editor->control.flags = (u8) (editor->control.flags | CONTROL_BUSY);
-    SetEditorInputMode1(editor);
+    SetEditorBgMode1(editor);
     SetControlVisibility(&editor->GROUP_CURSOR, 1);
     button = &editor->ruleButtons[editor->rule];
     PlaceDisplayObject(&editor->GROUP_CURSOR, button->x, button->y);
@@ -83,12 +86,12 @@ void OpenWinConditionGroupList(MicrogameEditor *editor, s32 reverse) {
     SetMotionReverse(&editor->TOOLBAR(23), 0);
     SetMotionReverse(&editor->TOOLBAR(24), 0);
     SetMotionReverse(&editor->TOOLBAR(25), 0);
-    SetRomDirectory(&target_0220f170);
-    LoadPaletteFileForTarget(gPalettes, 0x34, &target_0220f31c, 0);
-    LoadPaletteFileForTarget(gPalettes, 0x18, &target_0220f328, 0);
+    SetRomDirectory(&gMicrogameEditorFolder);
+    LoadPaletteFileForTarget(gPalettes, 0x34, &str_GTCEB1_NCLR, 0);
+    LoadPaletteFileForTarget(gPalettes, 0x18, &str_GTCEO1_NCLR, 0);
     DrawWinConditionGroupList(editor);
-    LoadEditorToolbarTilesBottom(editor);
-    LoadEditorRowTilesOffset30(editor);
+    LoadWinConditionsCornerIcon(editor);
+    LoadWinGroupCornerIcon(editor);
     LoadEditorMenuRowsTilemap(editor);
     RefreshWinGroupToolbar(editor);
 }

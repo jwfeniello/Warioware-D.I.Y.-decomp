@@ -5,7 +5,7 @@
 #define gMusicEditTrack target_021a2c48
 #define gTouchInput target_020c97d8
 #define gKeyboardKeyShapes target_021fb13c
-#define GetTouchYRelative_021e6d90 target_021e6d90
+#define GetTouchYInMusicWidget target_021e6d90
 #define PlayMelodicTrackNote target_021eb994
 #define PlayDrumTrackNote target_021ebb68
 /* NAMES END */
@@ -16,7 +16,7 @@ extern "C" {
 extern u8 gTouchInput[];  /* touch state passed to GetTouchHistoryEntry */
 extern u8 gKeyboardKeyShapes[];  /* enum KeyShape per note slot */
 unsigned short *GetTouchHistoryEntry(u8 *, int);
-short GetTouchYRelative_021e6d90(MusicWidget *, int);
+short GetTouchYInMusicWidget(MusicWidget *, int);
 void ClampInt_021de4e0(int *, int, int),
     PlayMelodicTrackNote(NoteEditor *, int, int, int, int, int),
     PlayDrumTrackNote(NoteEditor *, int, int, int, int);
@@ -35,7 +35,7 @@ extern "C" void PlayTouchedKeyboardNote(NoteEditor *editor, MusicWidget *keyboar
   int touch = keyboard->touchId;
   short origin = keyboard->touchLeft;
   short dx = *GetTouchHistoryEntry(gTouchInput, touch) - origin;
-  short y = GetTouchYRelative_021e6d90(keyboard, touch);
+  short y = GetTouchYInMusicWidget(keyboard, touch);
   if (gMusicEditTrack != MUSIC_RHYTHM_TRACK) {
     int height = KEYBOARD_BOTTOM - y;
     int note = height / KEY_SLOT_HEIGHT;

@@ -22,22 +22,22 @@
 #define gCompanyLesson target_021a2b71
 #define gTechniquePageCounts target_021ea6dc
 #define gNoCallback target_020bfc00
-#define SetSceneWidgetListVisibility target_021e0d4c
+#define ShowCompanyRoomSprites target_021e0d4c
 #define StartLobbyZoom target_021ea290
 #define SetMessageWindowText target_02043ae4
 #define GetMessageString target_0200c3cc
-#define HideMenuSlotControls target_021e612c
+#define ZoomLobby target_021e612c
 #define SetUpClassRoomKinds target_021e27e0
 #define SetUpLessonRoom target_021e5084
 #define SetSlideOutDown target_0200f53c
 #define SetSlideInFromRight target_0200f5e0
 #define SetSlideOutRight target_0200f520
 #define SetSlideInFromLeft target_0200f67c
-#define StartWidgetMotionAtPosition target_021e4c34
+#define PopUpJobSprite target_021e4c34
 #define DrawJobListRows target_021e4764
 #define ShowLessonDetails target_021e54b8
 #define DrawStepRows target_021e5214
-#define GetMenuSlotNotificationState target_021e37e4
+#define ReadTechniqueStates target_021e37e4
 #define UpdateTechniqueButtons target_021e57ac
 #define ShowTechniqueDetails target_021e5928
 #define ShowTechniqueProblem target_021e5c2c
@@ -55,7 +55,7 @@
 typedef unsigned char u8;
 typedef short s16;
 
-extern "C" void SetSceneWidgetListVisibility(void *, int);
+extern "C" void ShowCompanyRoomSprites(void *, int);
 extern "C" void StartLobbyZoom(void *, int, int);
 extern "C" void CheckCompanyNotice(void *, int);
 extern "C" void LoadShopkeeperPicture(void *, int);
@@ -69,7 +69,7 @@ extern "C" void OpenMessageWindow(void *, int);
 extern "C" void SetMessageWindowText(void *, int);
 extern "C" int GetMessageString(void *, int);
 extern "C" void ShowCompanyRoomMessage(void *, int);
-extern "C" void HideMenuSlotControls(void *, int);
+extern "C" void ZoomLobby(void *, int);
 extern "C" void SetUpClassRoomKinds(void *, int);
 extern "C" void RestoreCompanyListSelection(void *, int);
 extern "C" void PlaceDisplayObject(void *, int, int);
@@ -82,11 +82,11 @@ extern "C" void SetSlideOutRight(void *, int);
 extern "C" void SetSlideInFromLeft(void *, int);
 extern "C" int GetCompanyListSelection(void *, int);
 extern "C" int GetCompanyListTop(void *, int);
-extern "C" void StartWidgetMotionAtPosition(void *, void *);
+extern "C" void PopUpJobSprite(void *, void *);
 extern "C" void DrawJobListRows(void *, int);
 extern "C" void ShowLessonDetails(void *, int);
 extern "C" void DrawStepRows(void *, int);
-extern "C" void GetMenuSlotNotificationState(void *);
+extern "C" void ReadTechniqueStates(void *);
 extern "C" void SetTechniqueGroupColors(void *, int, int);
 extern "C" void UpdateTechniqueButtons(void *);
 extern "C" void ShowTechniqueDetails(void *, int, int);
@@ -134,11 +134,15 @@ extern "C" u8 gNoCallback[];
 #define LOW5(o, v) (B(o) = (B(o) & ~0x1f) | (v))
 #define G76 ((int)gCompanyEntry)
 
+/* Shows the sprites of room `mode` (enum CompanyRoom) and hides those of
+ * the others: places its cursor, lists and labels as they were left, opens
+ * the message window with the room's line or starts a notice, and sets the
+ * buttons that can be used. */
 extern "C" void EnterCompanyRoom(u8 *self, int mode) {
   int i;
   int k;
   int n;
-  SetSceneWidgetListVisibility(self, 0);
+  ShowCompanyRoomSprites(self, 0);
   StartLobbyZoom(self, 0, 0);
   B(0x3a18) = 0;
   B(0x3a19) = 0;
@@ -195,7 +199,7 @@ extern "C" void EnterCompanyRoom(u8 *self, int mode) {
       break;
     }
     if (B(0x2b48) == 0)
-      HideMenuSlotControls(self, 2);
+      ZoomLobby(self, 2);
     break;
   case 2:
     CheckCompanyNotice(self, mode);
@@ -279,7 +283,7 @@ extern "C" void EnterCompanyRoom(u8 *self, int mode) {
     LINK(0x18688, 0x18688 + 0x44, 0x490);
     LOW5(0x18652, 0x14);
     LOW5(0x18653, 0xf);
-    StartWidgetMotionAtPosition(self, self + 0x114a0);
+    PopUpJobSprite(self, self + 0x114a0);
     for (i = 1; i <= 12; i++)
       ShowButtonStateAndPlaySound(self, self + 0x18630 + i * 0x170, B(0x2b72), 0, 0);
     DrawJobListRows(self, GetCompanyListTop(self, mode));
@@ -344,7 +348,7 @@ extern "C" void EnterCompanyRoom(u8 *self, int mode) {
     break;
   }
   case 5:
-    GetMenuSlotNotificationState(self);
+    ReadTechniqueStates(self);
     CheckCompanyNotice(self, mode);
     LoadShopkeeperPicture(self + 0x21480, 2);
     SetWidgetListVisibility(self + 0xfe78, 1);

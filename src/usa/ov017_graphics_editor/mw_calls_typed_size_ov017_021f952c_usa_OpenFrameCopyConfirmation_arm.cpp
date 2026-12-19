@@ -10,7 +10,7 @@
 #define gGraphicsSelectorObject target_021a2ba4
 #define GetFreeObjectTileCount target_0203135c
 #define PlaySoundEffect target_02005ba4
-#define ShowSelectionPromptMessage target_02038ab8
+#define SetLargePromptLayoutMessage target_02038ab8
 #define ShowPromptSingleA target_02038514
 #define ShowButtonStateAndPlaySound target_02037bd4
 #define StartMotionDelay target_0200f274
@@ -28,7 +28,7 @@ extern MemberCallbackRecord target_02205524[], gNoCallback;
 unsigned short GetFreeObjectTileCount(u8 *);
 unsigned short CountArtBlocks(u8 *, int, int); /* tiles used by an animation */
 void PlaySoundEffect(GraphicsSound *, int),
-    ShowSelectionPromptMessage(GraphicsObjectMenu *, int, GraphicsImageC *, int),
+    SetLargePromptLayoutMessage(GraphicsObjectMenu *, int, GraphicsImageC *, int),
     ShowPromptSingleA(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord),
     ShowButtonStateAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int),
     StartMotionDelay(void *, int), SetControlVisibility(GraphicsWidget *, int),
@@ -66,7 +66,7 @@ extern "C" void PressCopyAnimationButton(GraphicsObjectMenu *menu,
   bool enough = (needed <= GetFreeObjectTileCount(save)) ? 1 : 0;
   if (!enough) {
     PlaySoundEffect(&menu->soundEffects, SOUND_REFUSE);
-    ShowSelectionPromptMessage(menu, PROMPT_NO_ROOM_FOR_COPY, &menu->tilemaps[2], 512);
+    SetLargePromptLayoutMessage(menu, PROMPT_NO_ROOM_FOR_COPY, &menu->tilemaps[2], 512);
     MemberCallbackRecord cb = target_02205524[CALLBACK_REFRESH_VIEW];
     cb.encodedThisAdjustment -= 112;
     ShowPromptSingleA(menu, gNoCallback, cb);

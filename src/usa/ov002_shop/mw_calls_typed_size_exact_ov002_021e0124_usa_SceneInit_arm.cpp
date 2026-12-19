@@ -11,7 +11,7 @@
 #define ApplyDisplaySettings target_02003e9c
 #define LoadPaletteFileForTarget target_02007f08
 #define LoadObjCharFile target_0200aff0
-#define AllocateTileBuffer target_02008d08
+#define AllocateTilemapCells target_02008d08
 #define LoadCellBankFile target_0200b288
 #define LoadAnimationBankFile target_0200b360
 #define SetSpriteAnimParams target_020118bc
@@ -20,19 +20,20 @@
 #define LoadMessageBank target_0200c2e0
 #define SetRomDirectory target_0200136c
 #define SetUpCase target_02040a8c
-#define SetTextControl220 target_02042af0
-#define SetTextControl224 target_02042b08
+#define SetCaseTitleSprite target_02042af0
+#define SetCaseAuthorSprite target_02042b08
 #define AddDisplayChild target_02010eb0
 #define SetSlideInFromRight target_0200f5e0
 #define LoadScreenSoundGroup target_0200604c
 #define PlayMusicOnce target_02005f30
 #define gMessageBank target_021a2760
+#define str_ShopBHome_NCGR_P target_021f2460
 #define gSaveRecord2000 target_021a4d24
 #define gPalettes target_021a0a6c
 #define ReleaseSceneResources_021e1964 target_021e1964
 #define InitializeScenePromptControls target_02035678
 #define ResetScreenSettings target_02003b50
-#define AllocDynamicBuffer target_02007994
+#define AllocPalette target_02007994
 #define LoadPaletteFile target_02007a58
 #define LoadCharacterGraphicsFile target_020088e0
 #define InitCanvasSurface target_01ff82f0
@@ -44,32 +45,63 @@
 #define AttachSpriteWidgetToVector target_020114b0
 #define MoveDisplayObjectBy target_0200efac
 #define JumpObjectMotionToEnd target_0200e360
-#define SetTextOffsetAndApply target_02042b20
-#define SetTextControl22C target_02042b3c
-#define SetTextControl230 target_02042b54
-#define SetTextControlLayout target_02042bc4
+#define SetCaseTitleMark target_02042b20
+#define SetCaseBrandSprite target_02042b3c
+#define SetCaseOriginSprite target_02042b54
+#define SetCaseLengthDigits target_02042bc4
 #define SetCaseSprite234 target_02042b6c
 #define SetCaseDateSprite target_02042b98
 #define SetCaseBackDigit target_02042bf4
-#define SetField2AC target_02042c20
+#define SetCaseChartMark target_02042c20
 #define StartWidgetHop target_02039948
 #define SetSlideInFromTop target_0200f5a4
 #define SetSpriteAnimationIndex target_0200aa2c
-#define SetSpritePosition_021e194c target_021e194c
+#define MoveShopSprite target_021e194c
 #define LoadShelf target_0203d88c
 #define SetSlideOutUp target_0200f4f8
-#define SetMenuPanelControlsVisibility target_021e751c
+#define HideShopControls target_021e751c
 #define LoadMessageWindowThunk target_02043688
 #define OpenMessageWindow target_02043aa0
 #define FillTilemapRange target_02008e20
 #define SetupHelpTextLayer target_02016fe4
 #define SetHelpTextAndRestart target_020176ac
-#define HideControlAndRefresh target_02045e50
+#define HideMask target_02045e50
 #define ResumeTutorialScript target_02046d6c
 #define SetUpSceneBalloon target_02039d9c
 #define SetUpEventProcSprite target_02046ca8
 #define StartMenuZoom target_021eb2c8
+#define str_Menu_Shop_ov002 target_021f2414
+#define str_ShopBHome_NCLR target_021f2420
+#define str_ShopO_00_NCLR target_021f2430
+#define str_ShopO_01_NCLR target_021f2440
+#define str_ShopBLogo_NCLR target_021f2450
+#define str_ShopO_00_NCGR_P target_021f2474
+#define str_ShopO_Shelf_NCGR_P_ov002 target_021f2484
+#define str_ShopO_01_NCGR_P target_021f2498
+#define SetUpShopScene_data_021ed31c target_021ed31c
+#define SetUpShopScene_data_021ed33c target_021ed33c
+#define str_ShopBLogo_NCGR_P target_021f24a8
 #define gSubBg3 target_021a0b5c
+#define SetUpShopScene_data_021ed3f0 target_021ed3f0
+#define str_ShopLogo_NSCR target_021f24bc
+#define str_ShopO_00_NCER target_021f24cc
+#define str_ShopO_00_NANR target_021f24dc
+#define str_ShopO_01_NCER target_021f24ec
+#define str_ShopO_01_NANR target_021f24fc
+#define str_ShopO_Shelf_NCER_ov002 target_021f250c
+#define str_ShopO_Shelf_NANR_ov002 target_021f2520
+#define str_Menu_Misc_ov002 target_021f2534
+#define str_MBaseWindow1_NSCR_ov002 target_021f2540
+#define str_MBaseWindow2_NSCR_ov002 target_021f2554
+#define SetUpShopScene_data_021edcdc target_021edcdc
+#define SetUpShopScene_data_021ee09c target_021ee09c
+#define SetUpShopScene_data_021ee49c target_021ee49c
+#define SetUpShopScene_data_021ed75c target_021ed75c
+#define SetUpShopScene_data_021ed69c target_021ed69c
+#define SetUpShopScene_data_021ed59c target_021ed59c
+#define SetUpShopScene_data_021ed61c target_021ed61c
+#define SetUpShopScene_data_021ed444 target_021ed444
+#define SetUpShopScene_data_021ed484 target_021ed484
 #define gSubBg1 target_021a0b34
 #define gFont target_021a0a38
 /* NAMES END */
@@ -89,14 +121,14 @@ void ResetScreenSettings(void *);
 void ApplyDisplaySettings(void *);
 void SetRomDirectory(void *);
 void LoadPaletteFileForTarget(void *, s32, void *, s32);
-void AllocDynamicBuffer(void *, s32);
+void AllocPalette(void *, s32);
 void LoadPaletteFile(void *, void *, s32);
 void LoadCharacterGraphicsFile(s32, void *, s32, s32);
 void LoadObjCharFile(s32, void *, s32, s32);
 void LoadCanvasCharFileWithFormat(void *, void *, s32, s32);
 void InitCanvasSurface(void *, s32, s32);
 void ResetBackgroundLayers(void *);
-void AllocateTileBuffer(void *, s32);
+void AllocateTilemapCells(void *, s32);
 void SetTilemapFormatAndSize(void *, s32, s32);
 void ClearAllBgLayers(void *);
 void LoadScreenTilemap(void *, void *, s32, s32);
@@ -109,34 +141,34 @@ void MoveDisplayObjectBy(void *, s32, s32, s32, s32);
 void JumpObjectMotionToEnd(void *);
 void SetSlideInFromLeft(void *, s32);
 void SetUpCase(void *, s32, s32, s32);
-void SetTextControl220(void *, void *);
-void SetTextControl224(void *, void *);
-void SetTextOffsetAndApply(void *, void *);
-void SetTextControl22C(void *, void *);
-void SetTextControl230(void *, void *);
-void SetTextControlLayout(void *, void *, void *, void *);
+void SetCaseTitleSprite(void *, void *);
+void SetCaseAuthorSprite(void *, void *);
+void SetCaseTitleMark(void *, void *);
+void SetCaseBrandSprite(void *, void *);
+void SetCaseOriginSprite(void *, void *);
+void SetCaseLengthDigits(void *, void *, void *, void *);
 void SetCaseSprite234(void *, s32, void *);
 void SetCaseDateSprite(void *, s32, void *);
 void SetCaseBackDigit(void *, s32, void *);
-void SetField2AC(void *, void *);
+void SetCaseChartMark(void *, void *);
 void SetControlVisibility(void *, s32);
 void StartWidgetHop(void *);
 void SetSlideInFromTop(void *, s32);
 void SetSpriteAnimParams(void *, u32, u32, s32);
 void SetSpriteAnimationIndex(void *, s32);
-void SetSpritePosition_021e194c(void *, s32, s32);
+void MoveShopSprite(void *, s32, s32);
 int AddDisplayChild(void *, void *);
 void LoadShelf(void *, u32, u32, s32);
 void SetSlideOutUp(void *, s32);
 void SetSlideInFromRight(void *, s32);
 void SetSlideInFromBottom(void *, s32);
-void SetMenuPanelControlsVisibility(ShopScene *);
+void HideShopControls(ShopScene *);
 void LoadMessageWindowThunk(void *);
 void OpenMessageWindow(void *, s32);
 void FillTilemapRange(void *, s32);
 void SetupHelpTextLayer(void *, s32, s32, void *, s32, s32);
 void SetHelpTextAndRestart(void *, s32);
-void HideControlAndRefresh(void *);
+void HideMask(void *);
 s32 ResumeTutorialScript(void *);
 void SetUpSceneBalloon(ShopScene *);
 void SetUpEventProcSprite(void *, u32, u32, s32, s32);
@@ -147,45 +179,45 @@ void PlayMusicOnce(void *, s32);
 extern u8 gMessageBank[];
 /* File names: Menu/Shop and the shop's palettes (NCLR), characters (NCGR),
  * cells (NCER) and animations (NANR); see the strings at 021f2414-021f2554. */
-extern u8 target_021f2414[];    /* "Menu/Shop" */
-extern u8 target_021f2420[];    /* "ShopBHome.NCLR" */
-extern u8 target_021f2430[];    /* "ShopO_00.NCLR" */
-extern u8 target_021f2440[];    /* "ShopO_01.NCLR" */
-extern u8 target_021f2450[];    /* "ShopBLogo.NCLR" */
-extern u8 target_021f2460[];    /* "ShopBHome.NCGR.P" */
-extern u8 target_021f2474[];    /* "ShopO_00.NCGR.P" */
-extern u8 target_021f2484[];    /* "ShopO_Shelf.NCGR.P" */
-extern u8 target_021f2498[];    /* "ShopO_01.NCGR.P" */
-extern void *target_021ed31c[]; /* ShopBBackT{G,R,M,I}.NCGR.P */
-extern void *target_021ed33c[]; /* ShopBBooth{G,R,M,I}.NCGR.P */
-extern u8 target_021f24a8[];    /* "ShopBLogo.NCGR.P" */
+extern u8 str_Menu_Shop_ov002[];    /* "Menu/Shop" */
+extern u8 str_ShopBHome_NCLR[];    /* "ShopBHome.NCLR" */
+extern u8 str_ShopO_00_NCLR[];    /* "ShopO_00.NCLR" */
+extern u8 str_ShopO_01_NCLR[];    /* "ShopO_01.NCLR" */
+extern u8 str_ShopBLogo_NCLR[];    /* "ShopBLogo.NCLR" */
+extern u8 str_ShopBHome_NCGR_P[];    /* "ShopBHome.NCGR.P" */
+extern u8 str_ShopO_00_NCGR_P[];    /* "ShopO_00.NCGR.P" */
+extern u8 str_ShopO_Shelf_NCGR_P_ov002[];    /* "ShopO_Shelf.NCGR.P" */
+extern u8 str_ShopO_01_NCGR_P[];    /* "ShopO_01.NCGR.P" */
+extern void *SetUpShopScene_data_021ed31c[]; /* ShopBBackT{G,R,M,I}.NCGR.P */
+extern void *SetUpShopScene_data_021ed33c[]; /* ShopBBooth{G,R,M,I}.NCGR.P */
+extern u8 str_ShopBLogo_NCGR_P[];    /* "ShopBLogo.NCGR.P" */
 extern u8 gSubBg3[];            /* gBgLayers[7] */
-extern void *target_021ed3f0[]; /* ShopBooth{G,R,M,I}0.NSCR, then ...1 */
+extern void *SetUpShopScene_data_021ed3f0[]; /* ShopBooth{G,R,M,I}0.NSCR, then ...1 */
 extern s32 gShopEntryMode;
-extern u8 target_021f24bc[]; /* "ShopLogo.NSCR" */
+extern u8 str_ShopLogo_NSCR[]; /* "ShopLogo.NSCR" */
 extern u32 gShopOption;
-extern u8 target_021f24cc[]; /* "ShopO_00.NCER" */
-extern u8 target_021f24dc[]; /* "ShopO_00.NANR" */
-extern u8 target_021f24ec[]; /* "ShopO_01.NCER" */
-extern u8 target_021f24fc[]; /* "ShopO_01.NANR" */
-extern u8 target_021f250c[]; /* "ShopO_Shelf.NCER" */
-extern u8 target_021f2520[]; /* "ShopO_Shelf.NANR" */
-extern u8 target_021f2534[]; /* "Menu/Misc" */
-extern u8 target_021f2540[]; /* "MBaseWindow1.NSCR" */
-extern u8 target_021f2554[]; /* "MBaseWindow2.NSCR" */
+extern u8 str_ShopO_00_NCER[]; /* "ShopO_00.NCER" */
+extern u8 str_ShopO_00_NANR[]; /* "ShopO_00.NANR" */
+extern u8 str_ShopO_01_NCER[]; /* "ShopO_01.NCER" */
+extern u8 str_ShopO_01_NANR[]; /* "ShopO_01.NANR" */
+extern u8 str_ShopO_Shelf_NCER_ov002[]; /* "ShopO_Shelf.NCER" */
+extern u8 str_ShopO_Shelf_NANR_ov002[]; /* "ShopO_Shelf.NANR" */
+extern u8 str_Menu_Misc_ov002[]; /* "Menu/Misc" */
+extern u8 str_MBaseWindow1_NSCR_ov002[]; /* "MBaseWindow1.NSCR" */
+extern u8 str_MBaseWindow2_NSCR_ov002[]; /* "MBaseWindow2.NSCR" */
 /* Layout tables of the sprite lists (0x40-byte records: x at +2, y at +4). */
-extern u8 target_021edcdc[];
-extern u8 target_021ee09c[];
-extern u8 target_021ee49c[];
-extern u8 target_021ed75c[];
-extern u8 target_021ed69c[];
-extern u8 target_021ed59c[];
-extern u8 target_021ed61c[];
+extern u8 SetUpShopScene_data_021edcdc[];
+extern u8 SetUpShopScene_data_021ee09c[];
+extern u8 SetUpShopScene_data_021ee49c[];
+extern u8 SetUpShopScene_data_021ed75c[];
+extern u8 SetUpShopScene_data_021ed69c[];
+extern u8 SetUpShopScene_data_021ed59c[];
+extern u8 SetUpShopScene_data_021ed61c[];
 extern u8 gShopSteps[];
 extern u8 target_021f088c[];
 extern u8 target_021f0dcc[];
 extern u8 target_021f0354[];
-extern u8 target_021ed444[];
+extern u8 SetUpShopScene_data_021ed444[];
 extern u8 target_021f170c[];
 extern u8 target_021f11cc[];
 extern u8 gShopStageTileLayout[];
@@ -196,7 +228,7 @@ extern u8 target_021f014c[];
 extern u8 target_021f01cc[];
 extern u8 target_021ed51c[];
 extern u8 target_021f060c[];
-extern u8 target_021ed484[];
+extern u8 SetUpShopScene_data_021ed484[];
 extern s32 gShopView;
 extern u8 target_0219f010[];
 extern u8 gSound[];
@@ -222,7 +254,7 @@ struct SceneControlPart {
 
 struct SceneAsClasses : SceneHead, SceneControlPart {};
 
-/* The scene's own virtual functions; slot 16 is ShowEditorPanel. */
+/* The scene's own virtual functions; slot 16 is HideShopMessage. */
 struct SceneVirtuals {
     virtual void v0();
     virtual void v1();
@@ -322,28 +354,28 @@ extern "C" void SetUpShopScene(ShopScene *scene) {
     SHOP_SCREEN_WORD(0xe0) = 0xc0;
     ApplyDisplaySettings(gScreens);
 
-    SetRomDirectory(target_021f2414);
-    LoadPaletteFileForTarget(gPalettes, 0x34, target_021f2420, 0);
-    LoadPaletteFileForTarget(gPalettes, 0x18, target_021f2430, 0);
-    LoadPaletteFileForTarget(gPalettes, 0x28, target_021f2440, 0);
-    AllocDynamicBuffer(&scene->logoPalette, 0x100);
-    LoadPaletteFile(&scene->logoPalette, target_021f2450, 0);
-    LoadCharacterGraphicsFile(0x34, target_021f2460, 0, 1);
-    LoadObjCharFile(0x10, target_021f2474, 0, 1);
-    LoadObjCharFile(0x10, target_021f2484, 0x18000, 1);
-    LoadObjCharFile(0x20, target_021f2498, 0, 1);
+    SetRomDirectory(str_Menu_Shop_ov002);
+    LoadPaletteFileForTarget(gPalettes, 0x34, str_ShopBHome_NCLR, 0);
+    LoadPaletteFileForTarget(gPalettes, 0x18, str_ShopO_00_NCLR, 0);
+    LoadPaletteFileForTarget(gPalettes, 0x28, str_ShopO_01_NCLR, 0);
+    AllocPalette(&scene->logoPalette, 0x100);
+    LoadPaletteFile(&scene->logoPalette, str_ShopBLogo_NCLR, 0);
+    LoadCharacterGraphicsFile(0x34, str_ShopBHome_NCGR_P, 0, 1);
+    LoadObjCharFile(0x10, str_ShopO_00_NCGR_P, 0, 1);
+    LoadObjCharFile(0x10, str_ShopO_Shelf_NCGR_P_ov002, 0x18000, 1);
+    LoadObjCharFile(0x20, str_ShopO_01_NCGR_P, 0, 1);
     for (s32 i = 0; i < SHOP_BOOTHS; i++) {
-        LoadCanvasCharFileWithFormat(&scene->boothTopImages[i], target_021ed31c[i], 0, 1);
-        LoadCanvasCharFileWithFormat(&scene->boothImages[i], target_021ed33c[i], 0, 1);
+        LoadCanvasCharFileWithFormat(&scene->boothTopImages[i], SetUpShopScene_data_021ed31c[i], 0, 1);
+        LoadCanvasCharFileWithFormat(&scene->boothImages[i], SetUpShopScene_data_021ed33c[i], 0, 1);
     }
-    LoadCanvasCharFileWithFormat(&scene->homeImage, target_021f2460, 0, 1);
-    LoadCanvasCharFileWithFormat(&scene->logoImage, target_021f24a8, 0, 1);
+    LoadCanvasCharFileWithFormat(&scene->homeImage, str_ShopBHome_NCGR_P, 0, 1);
+    LoadCanvasCharFileWithFormat(&scene->logoImage, str_ShopBLogo_NCGR_P, 0, 1);
     InitCanvasSurface(&scene->image2688, 0x17, 0x11);
 
     ResetBackgroundLayers(gBgLayers);
-    AllocateTileBuffer(&gSubBg1, 3);
-    AllocateTileBuffer(gSubBg3, 3);
-    AllocateTileBuffer(&gMainBg2, 2);
+    AllocateTilemapCells(&gSubBg1, 3);
+    AllocateTilemapCells(gSubBg3, 3);
+    AllocateTilemapCells(&gMainBg2, 2);
     SetTilemapFormatAndSize(&gMainBg3, 3, 0);
     ClearAllBgLayers(gBgLayers);
     gBgLayers[0].visible = 1;
@@ -356,30 +388,30 @@ extern "C" void SetUpShopScene(ShopScene *scene) {
     gBgLayers[6].visible = 1;
     for (s32 i = 0; i < SHOP_BOOTHS; i++) {
         LoadScreenTilemap(&scene->boothTilemaps[i],
-                          target_021ed3f0[i + (gShopEntryMode == 2 ? 4 : 0)], 0, 0);
+                          SetUpShopScene_data_021ed3f0[i + (gShopEntryMode == 2 ? 4 : 0)], 0, 0);
     }
-    LoadScreenTilemap(&scene->logoTilemap, target_021f24bc, 0, 0);
+    LoadScreenTilemap(&scene->logoTilemap, str_ShopLogo_NSCR, 0, 0);
     LoadRackTilemap(scene, gShopOption);
 
     scene->spriteSets[0].files[0] =
-        (void *)LoadCellBankFile(&scene->spriteSets[0].cells, target_021f24cc, 0);
+        (void *)LoadCellBankFile(&scene->spriteSets[0].cells, str_ShopO_00_NCER, 0);
     scene->spriteSets[0].files[1] =
-        (void *)LoadAnimationBankFile(&scene->spriteSets[0].animations, target_021f24dc, 0);
+        (void *)LoadAnimationBankFile(&scene->spriteSets[0].animations, str_ShopO_00_NANR, 0);
     scene->spriteSets[1].files[0] =
-        (void *)LoadCellBankFile(&scene->spriteSets[1].cells, target_021f24ec, 0);
+        (void *)LoadCellBankFile(&scene->spriteSets[1].cells, str_ShopO_01_NCER, 0);
     scene->spriteSets[1].files[1] =
-        (void *)LoadAnimationBankFile(&scene->spriteSets[1].animations, target_021f24fc, 0);
+        (void *)LoadAnimationBankFile(&scene->spriteSets[1].animations, str_ShopO_01_NANR, 0);
     scene->spriteSets[2].files[0] =
-        (void *)LoadCellBankFile(&scene->spriteSets[2].cells, target_021f250c, 0);
+        (void *)LoadCellBankFile(&scene->spriteSets[2].cells, str_ShopO_Shelf_NCER_ov002, 0);
     scene->spriteSets[2].files[1] =
-        (void *)LoadAnimationBankFile(&scene->spriteSets[2].animations, target_021f2520, 0);
+        (void *)LoadAnimationBankFile(&scene->spriteSets[2].animations, str_ShopO_Shelf_NANR_ov002, 0);
     ClearVramTile(0x27, 0);
-    SetRomDirectory(target_021f2534);
-    LoadScreenTilemap(&scene->windowTilemap, target_021f2540, 0, 0);
-    LoadScreenTilemap(&scene->windowTilemap2, target_021f2554, 0, 0);
+    SetRomDirectory(str_Menu_Misc_ov002);
+    LoadScreenTilemap(&scene->windowTilemap, str_MBaseWindow1_NSCR_ov002, 0, 0);
+    LoadScreenTilemap(&scene->windowTilemap2, str_MBaseWindow2_NSCR_ov002, 0, 0);
 
     /* Sprite set 1 (ShopO_01): */
-    ATTACH(scene->list275C, scene->sprites2834, target_021edcdc, 0xf, scene->spriteSets[1]);
+    ATTACH(scene->list275C, scene->sprites2834, SetUpShopScene_data_021edcdc, 0xf, scene->spriteSets[1]);
     scene->list275C.receiver = RECEIVER;
     MoveDisplayObjectBy(&scene->list275C, 0, -0xc0, 0x10, 2);
     JumpObjectMotionToEnd(&scene->list275C);
@@ -394,19 +426,19 @@ extern "C" void SetUpShopScene(ShopScene *scene) {
         ((Attr2 *)(sprite + 0x164))->priority = 1;
     }
 
-    ATTACH(scene->statList, scene->statSprites, target_021ee09c, 0x10, scene->spriteSets[1]);
+    ATTACH(scene->statList, scene->statSprites, SetUpShopScene_data_021ee09c, 0x10, scene->spriteSets[1]);
     scene->statList.receiver = RECEIVER;
     SetSlideInFromLeft(&scene->statList, 0x40);
 
     SetUpCase(&scene->itemPanel, 0x25, 0, 0);
     scene->itemPanel.callbackReceiver = RECEIVER;
-    ATTACH(scene->itemPanel, scene->itemSprites, target_021ee49c, 0x26, scene->spriteSets[1]);
-    SetTextControl220(&scene->itemPanel, &scene->itemSprites[0]);
-    SetTextControl224(&scene->itemPanel, &scene->itemSprites[1]);
-    SetTextOffsetAndApply(&scene->itemPanel, &scene->itemSprites[2]);
-    SetTextControl22C(&scene->itemPanel, &scene->itemSprites[4]);
-    SetTextControl230(&scene->itemPanel, &scene->itemSprites[3]);
-    SetTextControlLayout(&scene->itemPanel, &scene->itemSprites[5], &scene->itemSprites[6],
+    ATTACH(scene->itemPanel, scene->itemSprites, SetUpShopScene_data_021ee49c, 0x26, scene->spriteSets[1]);
+    SetCaseTitleSprite(&scene->itemPanel, &scene->itemSprites[0]);
+    SetCaseAuthorSprite(&scene->itemPanel, &scene->itemSprites[1]);
+    SetCaseTitleMark(&scene->itemPanel, &scene->itemSprites[2]);
+    SetCaseBrandSprite(&scene->itemPanel, &scene->itemSprites[4]);
+    SetCaseOriginSprite(&scene->itemPanel, &scene->itemSprites[3]);
+    SetCaseLengthDigits(&scene->itemPanel, &scene->itemSprites[5], &scene->itemSprites[6],
                          &scene->itemSprites[7]);
     for (s32 i = 0; i < 0xf; i++)
         SetCaseSprite234(&scene->itemPanel, i, &scene->itemSprites[i + 8]);
@@ -414,28 +446,28 @@ extern "C" void SetUpShopScene(ShopScene *scene) {
         SetCaseDateSprite(&scene->itemPanel, i, &scene->itemSprites[i + 0x17]);
     for (s32 i = 0; i < 6; i++)
         SetCaseBackDigit(&scene->itemPanel, i, &scene->itemSprites[i + 0x1d]);
-    SetField2AC(&scene->itemPanel, &scene->itemSprites[35]);
+    SetCaseChartMark(&scene->itemPanel, &scene->itemSprites[35]);
     scene->itemPanel.unknown38 = 0x100;
 
-    ATTACH(scene->scoreList, scene->scoreDigits, target_021ed75c, 0xa, scene->spriteSets[1]);
+    ATTACH(scene->scoreList, scene->scoreDigits, SetUpShopScene_data_021ed75c, 0xa, scene->spriteSets[1]);
     scene->scoreList.receiver = RECEIVER;
     SetSlideInFromLeft(&scene->scoreList, 0x40);
 
     SetUpCase(&scene->stagePlate, 0x25, 2, 0);
-    SetTextControl220(&scene->stagePlate, &scene->plateSprites[0]);
-    SetTextControl224(&scene->stagePlate, &scene->plateSprites[1]);
+    SetCaseTitleSprite(&scene->stagePlate, &scene->plateSprites[0]);
+    SetCaseAuthorSprite(&scene->stagePlate, &scene->plateSprites[1]);
     scene->stagePlate.base.callbackReceiver = RECEIVER;
-    ATTACH(scene->stagePlate, scene->plateSprites, target_021ed69c, 3, scene->spriteSets[1]);
+    ATTACH(scene->stagePlate, scene->plateSprites, SetUpShopScene_data_021ed69c, 3, scene->spriteSets[1]);
     scene->stagePlate.base.x = 0x44;
     scene->stagePlate.base.y = 0x20;
     scene->stagePlate.base.unknown38 = 0x100;
 
-    ATTACH(scene->list17828, scene->sprites17900, target_021ed59c, 2, scene->spriteSets[1]);
+    ATTACH(scene->list17828, scene->sprites17900, SetUpShopScene_data_021ed59c, 2, scene->spriteSets[1]);
     scene->list17828.receiver = RECEIVER;
     SetControlVisibility(&scene->sprites17900[1], 0);
     StartWidgetHop(&scene->sprites17900[0]);
 
-    ATTACH(scene->slideList, scene->slideSprites, target_021ed61c, 2, scene->spriteSets[1]);
+    ATTACH(scene->slideList, scene->slideSprites, SetUpShopScene_data_021ed61c, 2, scene->spriteSets[1]);
     scene->slideList.receiver = RECEIVER;
     SetControlVisibility(&scene->slideSprites[0], 0);
 
@@ -463,7 +495,7 @@ extern "C" void SetUpShopScene(ShopScene *scene) {
     scene->optionSprites[2].id = 0;
     scene->optionList.receiver = RECEIVER;
 
-    ATTACH(scene->list6954, scene->sprites6A2C, target_021ed444, 1, scene->spriteSets[0]);
+    ATTACH(scene->list6954, scene->sprites6A2C, SetUpShopScene_data_021ed444, 1, scene->spriteSets[0]);
     scene->list6954.receiver = RECEIVER;
 
     ATTACH(scene->tabList, scene->tabSprites, target_021f170c, 0x19, scene->spriteSets[0]);
@@ -486,7 +518,7 @@ extern "C" void SetUpShopScene(ShopScene *scene) {
         SetSpriteAnimationIndex((u8 *)scene->stageMarks + off + 0xc8, 0x70);
         SetControlVisibility((u8 *)scene->stageMarks + off, 0);
         *((u8 *)scene + off + 0xd5bc) = 1; /* stageMarks[i] + 0x18 */
-        SetSpritePosition_021e194c((u8 *)scene->stageMarks + off,
+        MoveShopSprite((u8 *)scene->stageMarks + off,
                                    ((Rec40 *)gShopStageTileLayout)[i].x,
                                    ((Rec40 *)gShopStageTileLayout)[i].y);
         AddDisplayChild(&scene->stageList, (u8 *)scene->stageMarks + off);
@@ -604,7 +636,7 @@ extern "C" void SetUpShopScene(ShopScene *scene) {
     ADDOBJ(scene->fade);
     ADDOBJ(scene->script);
 
-    SetMenuPanelControlsVisibility(scene);
+    HideShopControls(scene);
     scene->fade.receiver = RECEIVER;
     scene->fade.flag21 = 1;
     LoadMessageWindowThunk(scene->base.messageWindow);
@@ -629,7 +661,7 @@ extern "C" void SetUpShopScene(ShopScene *scene) {
     scene->panelDelay = 0;
     scene->scoreDelay = 0;
     scene->flags = (u8)(scene->flags | SHOP_FLAG_04);
-    HideControlAndRefresh(&scene->textWidget);
+    HideMask(&scene->textWidget);
     *(u8 **)&scene->textWidget.receiver = RECEIVER;
 
     /* With a tutorial script ready: the tutorial's sprite and control,
@@ -640,7 +672,7 @@ extern "C" void SetUpShopScene(ShopScene *scene) {
         SetSpriteAnimParams(&scene->sprite22168, scene->spriteSets[0].cells,
                             scene->spriteSets[0].animations, 0);
         obj = (u8 *)&scene->sprite22168;
-        (*(VFn2 *)(*(u8 **)obj + 0x38))(obj, target_021ed484, RECEIVER);
+        (*(VFn2 *)(*(u8 **)obj + 0x38))(obj, SetUpShopScene_data_021ed484, RECEIVER);
         SetControlVisibility(&scene->sprite22168, 0);
         *((u8 *)&scene->sprite22168 + 0x18) = 1;
         SetUpEventProcSprite(scene->script, scene->spriteSets[0].cells,
@@ -653,8 +685,8 @@ extern "C" void SetUpShopScene(ShopScene *scene) {
         *(void **)(scene->script + 0x114) = &scene->base.promptList;
         *(void **)(scene->script + 0x110) = &scene->windowTilemap;
         *(u16 *)(scene->script + 0xd8) = 0x300;
-        STEP(*(SceneCallback *)(scene->script + 0x2e8), 60); /* ApplySceneSettingByte_021ed038 */
-        STEP(*(SceneCallback *)(scene->script + 0x2f0), 8);  /* ApplySceneSettingByteAlt */
+        STEP(*(SceneCallback *)(scene->script + 0x2e8), 60); /* RequestModeAfterScript */
+        STEP(*(SceneCallback *)(scene->script + 0x2f0), 8);  /* ReplaceModeAfterScript */
         ((SceneVirtuals *)scene)->showEditorPanel();
     }
 

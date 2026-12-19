@@ -13,6 +13,8 @@
 #define SetCanvasPixel target_01ff89bc
 #define QueueCanvasToVram target_01ff87cc
 #define GetSpriteTileNumber target_0200aa84
+#define str_Menu_GTG_ov017 target_022052c4
+#define LoadStampSheetAndRenderIcons_data_02202c44 target_02202c44
 /* NAMES END */
 typedef unsigned char u8;
 typedef signed short s16;
@@ -35,8 +37,8 @@ void SetControlVisibility(void *control, int visible);
 int GetSpriteTileNumber(u8 *sprite);
 
 extern int gGraphicsEditTarget; /* enum GraphicsEditTarget */
-extern u8 target_022052c4[];
-extern u8 target_02202c44[]; /* stamp icon sheet files: [record slot][category] */
+extern u8 str_Menu_GTG_ov017[];
+extern u8 LoadStampSheetAndRenderIcons_data_02202c44[]; /* stamp icon sheet files: [record slot][category] */
 }
 
 #define STAMPS_PER_PAGE 11
@@ -47,6 +49,8 @@ extern u8 target_02202c44[]; /* stamp icon sheet files: [record slot][category] 
 #define BUTTON_PAGE_NEXT 20
 
 #pragma always_inline on
+/* Whether a panel of a comic is edited (the name is from before that was
+ * known). */
 static inline int IsRecordSlot() { return gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL || gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL_PART; }
 #define RECORD_SLOT IsRecordSlot()
 /* The own stamps (64x64 piece edits) are the last category: 4 for record
@@ -86,11 +90,11 @@ extern "C" void LoadStampSheetAndRenderIcons(GraphicsEditor *editor)
     int x, y, i;
     GraphicsButton *button;
 
-    SetRomDirectory(target_022052c4);
+    SetRomDirectory(str_Menu_GTG_ov017);
     ReleaseImageBuffer(&editor->images2524[1]);
     {
         int category = CATEGORY;
-        LoadCanvasCharFileWithFormat(&editor->images2524[1], ((u32 (*)[5])target_02202c44)[RECORD_SLOT][category], 0, 0);
+        LoadCanvasCharFileWithFormat(&editor->images2524[1], ((u32 (*)[5])LoadStampSheetAndRenderIcons_data_02202c44)[RECORD_SLOT][category], 0, 0);
     }
     if (CATEGORY == OWN_STAMP_CATEGORY) {
         GraphicsSurface ownStamps;

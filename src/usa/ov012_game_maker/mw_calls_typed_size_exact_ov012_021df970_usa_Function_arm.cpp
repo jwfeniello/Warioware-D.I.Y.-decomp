@@ -4,7 +4,7 @@
 #define SetControlVisibility target_0200ea20
 #define PlayMakerPreviewNote target_021e9bf4
 #define PlayMakerPreviewDrum target_021e9cc0
-#define StartAnimationSimple target_0200d730
+#define PushAnimationChangeKeyframe target_0200d730
 #define QueueCanvasToVramDmaCopy target_01ff87fc
 #define UpdateHelpTextAhead target_02038cf0
 #define SeekTempoTiming target_02034728
@@ -41,7 +41,7 @@ void PlayMakerPreviewNote(void *, int, int, int);
 void PlayMakerPreviewDrum(void *, int, int);
 void SetSpriteAnimationIndex(void *, int);
 void ClearMotion(void *);
-void StartAnimationSimple(void *, int, int);
+void PushAnimationChangeKeyframe(void *, int, int);
 void ScrollHelpTextWithShoulderKeys(void *);
 void SlideBarTextLayer(void *);
 void UpdatePromptPaletteCycle(void *, int, s32);
@@ -137,8 +137,8 @@ extern "C" void UpdateMicrogameMaker(MicrogameMaker *scene) {
       if (found) {
         SetSpriteAnimationIndex(scene->songWidgets[SONG_PLAYHEAD].image, SONG_PLAYHEAD_HIT);
         ClearMotion(scene->songWidgets[SONG_PLAYHEAD].motion);
-        StartAnimationSimple(scene->songWidgets[SONG_PLAYHEAD].motion, 0, -1);
-        StartAnimationSimple(scene->songWidgets[SONG_PLAYHEAD].motion, 9, SONG_PLAYHEAD_PLAYING);
+        PushAnimationChangeKeyframe(scene->songWidgets[SONG_PLAYHEAD].motion, 0, -1);
+        PushAnimationChangeKeyframe(scene->songWidgets[SONG_PLAYHEAD].motion, 9, SONG_PLAYHEAD_PLAYING);
       }
     }
   }

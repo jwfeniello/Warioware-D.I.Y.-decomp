@@ -12,7 +12,7 @@ typedef unsigned char u8;
 extern SceneCallback gShopSteps[];
 extern s32 StartDisplayFade();
 extern s32 GetKeyboardResult();
-/* data_021a2d5f: gSaveManager.record.playerName. */
+/* gPlayerName: gSaveManager.record.playerName. */
 extern u8 target_021a2d5f;
 
 /* gShopSteps[61]: closes the keyboard once the screen is dark. */

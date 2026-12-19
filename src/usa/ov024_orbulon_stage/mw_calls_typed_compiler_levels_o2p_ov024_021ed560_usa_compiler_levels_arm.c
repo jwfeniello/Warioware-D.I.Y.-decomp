@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OrbulonStage_UpdateSpeedUp ov024_021ed560_usa_compiler_levels
 #define SetSpriteAnimationIndex target_0200aa2c
-#define SetAnimationIfChanged target_0200aa6c
+#define SetSpriteAnimationIfChanged target_0200aa6c
 #define SetControlVisibility target_0200ea20
 #define GetOrbulonRocketAnimation target_021ef6ec
 #define SetOrbulonSubBg1 target_021ef180
@@ -11,13 +11,13 @@
 #define SetOrbulonMainBg1 target_021ef100
 #define LinearInterpolate target_0200c4b8
 #define InterpolateQuadratic target_0200c4e8
-#define StartInterpolationReversed target_0200c558
+#define InterpolateQuadraticOut target_0200c558
 /* NAMES END */
 #define STAGE_OWN_PROTOTYPES
 #include "wwdiy/orbulon_stage.h"
 
 int SetSpriteAnimationIndex();
-int SetAnimationIfChanged();
+int SetSpriteAnimationIfChanged();
 int SetControlVisibility();
 int SetOrbulonSubBg1();
 int SetOrbulonMainBg2();
@@ -27,7 +27,7 @@ void SetOrbulonMainBg1();
 short GetOrbulonRocketAnimation();
 int LinearInterpolate();
 int InterpolateQuadratic();
-int StartInterpolationReversed();
+int InterpolateQuadraticOut();
 
 /* The other columns of gOrbulonSmokeSinks: the original has the
  * address of each one, which the build links as symbols of their
@@ -80,19 +80,19 @@ void OrbulonStage_UpdateSpeedUp(OrbulonStage *stage, int time) {
     if (ticks >= 226) {
         stage->caption.x = (short)InterpolateQuadratic(ticks, 226, 240, 128, -128);
     } else if ((ticks < 39) && (ticks >= 31)) {
-        stage->caption.x = (short)StartInterpolationReversed(ticks, 31, 38, 384, 128);
+        stage->caption.x = (short)InterpolateQuadraticOut(ticks, 31, 38, 384, 128);
         SetControlVisibility(&stage->caption, 1);
     }
     if (ticks >= 226) {
-        SetAnimationIfChanged(stage->rocket.image,
+        SetSpriteAnimationIfChanged(stage->rocket.image,
                               GetOrbulonRocketAnimation(stage, stage->play.lives,
                                                          ORBULON_POSE_STANDS));
     } else if (ticks >= 31) {
-        SetAnimationIfChanged(stage->rocket.image,
+        SetSpriteAnimationIfChanged(stage->rocket.image,
                               GetOrbulonRocketAnimation(stage, stage->play.lives,
                                                          ORBULON_POSE_RISES));
     } else if (ticks >= 26) {
-        SetAnimationIfChanged(stage->rocket.image,
+        SetSpriteAnimationIfChanged(stage->rocket.image,
                               GetOrbulonRocketAnimation(stage, stage->play.lives,
                                                          ORBULON_POSE_STRETCHES));
     }

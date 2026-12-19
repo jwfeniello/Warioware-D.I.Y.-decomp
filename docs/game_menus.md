@@ -281,8 +281,8 @@ TV!" ...).
 
 The opening is a 16-step sequence (`UpdateTitleSequence`,
 `0x021DE96C`, not matched) kept in `sequence` (`TitleSequence`:
-step, next, frames, time, previous time; `ClearSequenceCounter` /
-`AdvanceSequenceCounter`). `LayoutTitleScreen` requests step 14; `ShowTitle`
+step, next, frames, time, previous time; `ClearStepSequence` /
+`AdvanceStepSequence`). `LayoutTitleScreen` requests step 14; `ShowTitle`
 starts step 15 (the title with its three panels and music 0x14E,
 *probably*). The widget's press callback `SkipOpening` jumps to step 15
 from any step but 0 and 15, so a touch skips the opening. Captions: caption
@@ -292,8 +292,8 @@ Leaving (`LeaveTitleForMainMenu`) requests mode 2.
 | Offset | Field | Evidence |
 | --- | --- | --- |
 | `0x24C8` | `sprites[2]` | `Op.NCER/NANR`, `Title.NCER/NANR` (`SetUpTitleScene`) |
-| `0x24E8` | `images[25]` | canvas surfaces; character files `data_ov000_021e2fec` |
-| `0x28D0` | `tilemaps[39]` | files `data_ov000_021e3158` |
+| `0x24E8` | `images[25]` | canvas surfaces; character files `SetUpTitleScene_data_021e2fec` |
+| `0x28D0` | `tilemaps[39]` | files `SetUpTitleScene_data_021e3158` |
 | `0x2BE8` / `0x2CC0` | `actorList`, `actors[36]` | layout `data_ov000_021e2110`; 27-32 shown at the title |
 | `0x6080` / `0x6158` | `particleList`, `particles[32]` | animations 3-11 |
 | `0x91A0` | `widget` | press callback `SkipOpening` |
@@ -558,7 +558,7 @@ item ready, bit 4 *probably* "chart needs drawing", bit 5 *probably* "panel
 animating", bit 6 badge shown, bit 7 `statsShown`. `flags2`: bit 0 panel
 toggled, bit 1 panel page, bit 2 `nameKeyboard`, bit 3 last stages exist.
 
-Life cycle (vtable `data_ov002_021f0420`): slot 2 `StartShopScene`
+Life cycle (vtable `vtable_CShop_021f0420`): slot 2 `StartShopScene`
 (fresh-entry reset, tutorials 0x18-0x1A, `SetUpShopScene`, fade in, view by
 entry mode, ranking), slot 5 `UpdateShopFrame`, slot 12
 `SaveSceneStateAndRelease` (keeps the shelf's page and slot in
@@ -759,7 +759,7 @@ plays them with the sound archive player, and has transport buttons, a
 playlist, a row of banks and a card of the record playing. The shop's
 record booth opens it (option 2). The exit button's fade ends in
 `ShutdownSceneAndExit` (not matched: stops the voices,
-`StopSoundAndFreeBuffer`, `ReturnToPreviousScene`).
+`StopStreamEffect`, `ReturnToPreviousScene`).
 
 - **Buttons** (`buttons[8]`): exit, play/pause, stop, next, previous,
   repeat, shuffle, volume knob. **Display** (`display[9]`): the time played,
@@ -928,7 +928,7 @@ shrinks the start screen, 2 scrolls to the first new thread and opens it
 
 Handlers: `gBoardHandlers` (`0x021E1B80`, 45). Retail oddity:
 `SizeMenuScrollBar`'s second loop writes `scrollBar[i].y` where the first
-writes `scrollBar[i + 1].y`; `PositionMenuScrollBar` rewrites them every
+writes `scrollBar[i + 1].y`; `PositionBoardScrollBar` rewrites them every
 frame. Open question: `detail[18..26]`.
 
 ## D.I.Y. Data (ov010)
@@ -1399,7 +1399,7 @@ Scene mode 27, class `CMPlay`, type `ComicPlayer`. Files `Menu/MPlay`, fonts
 `OrderFont24.NFTR` and `OrderFont16.NFTR`. Opened by the shop for a comic and
 by the comic home's View button. The comic is `SaveManager.writeRecord`.
 
-`InitComicPlayerDisplay` (not matched) loads both fonts and picks a jingle
+`SetUpComicPlayer` (not matched) loads both fonts and picks a jingle
 at random. The title page (`DrawComicTitlePage`) shows the title
 (`CreationHeader + 0x1C`) and the author (`+0x48`) with the 16-pixel font
 and loads the comic's colours from header bytes `0xA8` and `0xA9`. Each

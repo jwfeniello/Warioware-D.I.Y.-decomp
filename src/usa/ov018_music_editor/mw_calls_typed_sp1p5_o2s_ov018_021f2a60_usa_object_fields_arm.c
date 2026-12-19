@@ -5,7 +5,7 @@
 #define SetSongTrackVolume target_021f4ca0
 #define PlaySoundEffect target_02005ba4
 #define MoveDisplayObjectTo target_0200f084
-#define AnimatePromptTextFromTable target_02037cf8
+#define ShowTimedButtonHint target_02037cf8
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -18,7 +18,7 @@ void PlaySoundEffect(MusicSound *, s32);
 void SetSpriteAnimationIndex(u8 *, s16);
 void SetControlVisibility(MusicWidget *, s32);
 void MoveDisplayObjectTo(MusicWidget *, s16, s32, u16, u8);
-void AnimatePromptTextFromTable(ArrangementScene *, MusicWidget *, s32, s32);
+void ShowTimedButtonHint(ArrangementScene *, MusicWidget *, s32, s32);
 void SetSongTrackVolume(ArrangementScene *, u8, u8);
 
 #define ANIM_VOLUME 0x6A     /* volumePicker[6]: + volume index */
@@ -37,7 +37,7 @@ void SelectArrangementVolumeOption(ArrangementScene *scene, MusicWidget *option)
 
     value = option->value;
     if (scene->pickerVolume != value) {
-        AnimatePromptTextFromTable(scene, option, 0, 0);
+        ShowTimedButtonHint(scene, option, 0, 0);
         scene->pickerVolume = (s32) value;
         MoveDisplayObjectTo(&scene->volumePicker[5], option->x, (s32) option->y, 8U, 4U);
         SetSpriteAnimationIndex(scene->volumePicker[6].image, (s16) (scene->pickerVolume + ANIM_VOLUME));

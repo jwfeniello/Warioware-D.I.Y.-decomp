@@ -3,7 +3,7 @@
 #define gArrangementSelectedSlot target_021a2bfc
 #define SetArrangementMode target_021f66a4
 #define MoveSongPattern target_021f7238
-#define DoNothing_021f5ba0 target_021f5ba0
+#define NotifyArrangementPattern target_021f5ba0
 #define gMusicSong target_021a2c1c
 #define gArrangementLayout target_0220b5dc
 #define SaveSongUndoSnapshot target_021f4584
@@ -13,7 +13,7 @@
 #define RefreshArrangementBarImages target_021f3560
 #define UpdateSongLengthTimeDigits target_021f38f0
 #define UpdatePlaybackTimeDigits target_021f374c
-#define SetArrangementStripSpritePosition target_021f4464
+#define PlaceArrangementBar target_021f4464
 #define SelectArrangementSlot target_021f6df4
 #define GetArrangementBarY target_021f44b0
 #define gNoCallback target_020bfc00
@@ -27,9 +27,9 @@ extern const ArrangementLayout gArrangementLayout[];
 void SetArrangementMode(ArrangementScene *, int), SaveSongUndoSnapshot(ArrangementScene *),
     MoveSongPattern(ArrangementScene *, int, int), MoveArrangementPlaybackToSlot(ArrangementScene *, int),
     PositionSoundPatternCursor(ArrangementScene *, int), BuildSoundPatternBeatMasks(ArrangementScene *),
-    RefreshArrangementBarImages(ArrangementScene *), DoNothing_021f5ba0(ArrangementScene *, int),
+    RefreshArrangementBarImages(ArrangementScene *), NotifyArrangementPattern(ArrangementScene *, int),
     UpdateSongLengthTimeDigits(ArrangementScene *), UpdatePlaybackTimeDigits(ArrangementScene *),
-    SetArrangementStripSpritePosition(ArrangementScene *, int, short, short),
+    PlaceArrangementBar(ArrangementScene *, int, short, short),
     SelectArrangementSlot(ArrangementScene *, int, int);
 short GetArrangementBarY(ArrangementScene *, int);
 }
@@ -61,15 +61,15 @@ extern "C" void MoveArrangementPattern(ArrangementScene *scene, MusicWidget *bar
   PositionSoundPatternCursor(scene, 1);
   BuildSoundPatternBeatMasks(scene);
   RefreshArrangementBarImages(scene);
-  DoNothing_021f5ba0(scene, gArrangementSelectedSlot);
+  NotifyArrangementPattern(scene, gArrangementSelectedSlot);
   UpdateSongLengthTimeDigits(scene);
   UpdatePlaybackTimeDigits(scene);
   SetArrangementMode(scene, ARRANGE_NORMAL);
   for (int slot = 0; slot < (u8)gMusicSong->pattern_slots; ++slot) {
     short y = GetArrangementBarY(scene, slot); /* the bar's y */
     short x = gArrangementLayout[ARRANGE_SLOT_WIDGETS + slot].x;
-    SetArrangementStripSpritePosition(scene, slot, x, y);
+    PlaceArrangementBar(scene, slot, x, y);
   }
   SelectArrangementSlot(scene, gArrangementSelectedSlot, 0);
-  DoNothing_021f5ba0(scene, gArrangementSelectedSlot);
+  NotifyArrangementPattern(scene, gArrangementSelectedSlot);
 }

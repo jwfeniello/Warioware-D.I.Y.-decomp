@@ -6,6 +6,7 @@ typedef signed char s8;
 /* The preset, re-read through the panel at each use; a local pointer to
  * it compiles differently. */
 #define PRESET (panel->bassPresets[panel->accompaniment])
+/* The higher of two notes. */
 inline s8 maxNote(s8 a, s8 b) { return a >= b ? a : b; }
 
 /* Style 5: copies preset accompaniment of bassPresets (volume, instrument

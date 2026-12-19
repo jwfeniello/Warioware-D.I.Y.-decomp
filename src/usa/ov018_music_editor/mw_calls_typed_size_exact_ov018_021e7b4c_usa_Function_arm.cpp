@@ -13,13 +13,13 @@
 #define PlaySoundEffect target_02005ba4
 #define gMusicEditPatternIndex target_021a2bac
 #define IsEditedPatternLocked target_021ec084
-#define GetTouchYRelative_021e6d90 target_021e6d90
+#define GetTouchYInMusicWidget target_021e6d90
 #define ClearMotion target_0200d814
 #define ShowDrawnNoteLabel target_021eb22c
 #define PlayMelodicTrackNote target_021eb994
-#define StopSoundHandle_02005be0 target_02005be0
+#define StopSoundPlayer target_02005be0
 #define FindAvailableSoundNoteRow target_021ec028
-#define SwapBytes target_021e81bc
+#define SwapNotes target_021e81bc
 #define PlayDrumTrackNote target_021ebb68
 #define RemoveDuplicateDrumNotes target_021eb550
 #define RevertPendingScoreEdit target_021e9fbc
@@ -40,7 +40,7 @@ typedef int s32;
 extern "C" int IsEditedPatternLocked(NoteEditor *);
 extern "C" void SaveUndoPattern(NoteEditor *);
 extern "C" u16 *GetTouchHistoryEntry(void *, int);
-extern "C" int GetTouchYRelative_021e6d90(MusicWidget *, int);
+extern "C" int GetTouchYInMusicWidget(MusicWidget *, int);
 extern "C" int _s32_div_f(int, int);
 extern "C" void ClampInt_021de4e0(int *, int, int);
 extern "C" void DrawScoreGridTiles(NoteEditor *);
@@ -51,9 +51,9 @@ extern "C" void ShowDrawnNoteLabel(NoteEditor *, int);
 extern "C" void PlayMelodicTrackNote(NoteEditor *, int, int, int, int, int);
 extern "C" void PlaySoundEffect(MusicSound *, int);
 extern "C" void PlaySoundOnce(MusicSound *, int);
-extern "C" void StopSoundHandle_02005be0(MusicSound *, int);
+extern "C" void StopSoundPlayer(MusicSound *, int);
 extern "C" int FindAvailableSoundNoteRow(NoteEditor *, int, int);
-extern "C" void SwapBytes(u8 *, u8 *);
+extern "C" void SwapNotes(u8 *, u8 *);
 extern "C" void PlayDrumTrackNote(NoteEditor *, int, int, int, int);
 extern "C" void RemoveDuplicateDrumNotes(NoteEditor *, int);
 extern "C" void RevertPendingScoreEdit(NoteEditor *);
@@ -114,7 +114,7 @@ extern "C" void HandleScoreGridNoteTouch_021e7b4c(NoteEditor *editor, MusicWidge
   int gridX = grid->touchLeft;
   u16 *history = GetTouchHistoryEntry(gTouchInput, touchId);
   int touchX = (s16)(*history - gridX);
-  int touchY = GetTouchYRelative_021e6d90(grid, touchId);
+  int touchY = GetTouchYInMusicWidget(grid, touchId);
   int clampedColumn;
   int column;
   int slot;
@@ -174,7 +174,7 @@ extern "C" void HandleScoreGridNoteTouch_021e7b4c(NoteEditor *editor, MusicWidge
       }
       /* Move the hit in row 0 to the free row, then draw into row 0. */
       MusicPattern *pattern = &((MusicPattern *)gMusicEditSong->notes)[gMusicEditPatternIndex];
-      SwapBytes((u8 *)&pattern->drums[row][step], (u8 *)&pattern->drums[0][step]);
+      SwapNotes((u8 *)&pattern->drums[row][step], (u8 *)&pattern->drums[0][step]);
       editor->drawStep = step;
       DrawScoreGridTiles(editor);
       UpdateScoreBlendStep(editor);
@@ -250,7 +250,7 @@ extern "C" void HandleScoreGridNoteTouch_021e7b4c(NoteEditor *editor, MusicWidge
       DrawScoreGridTiles(editor);
       UpdateScoreBlendStep(editor);
       UpdateNoteSelectionHighlight_021eaf3c(editor);
-      StopSoundHandle_02005be0(&editor->sound23484, 0);
+      StopSoundPlayer(&editor->sound23484, 0);
       PlaySoundOnce(&editor->sound23484, 0x2f);
       break;
     }

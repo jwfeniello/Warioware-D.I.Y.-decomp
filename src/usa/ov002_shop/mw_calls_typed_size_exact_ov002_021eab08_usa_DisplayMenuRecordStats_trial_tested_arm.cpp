@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawStatPanelSales ov002_021eab08_usa_DisplayMenuRecordStats_v0
 #define ClampInt_021eaaec target_021eaaec
-#define SetSpritePosition_021e194c target_021e194c
+#define MoveShopSprite target_021e194c
 #define DisplayMenuNumber target_021eb0c8
 #define gSaveManager target_021a2d24
 #define PositionNumberDisplayByDigits target_021eae08
@@ -23,7 +23,7 @@ extern SaveManagerLoadSource gSaveManagerHigh;
 extern int gShopKind;
 int GetSlotSalesToday(u8 *, int, int), GetSlotTotalSales(u8 *, int, int),
     GetBuiltinSalesToday(u8 *, int, int), GetBuiltinTotalSales(u8 *, int, int);
-void ClampInt_021eaaec(int *, int, int), SetSpritePosition_021e194c(u8 *, short, short),
+void ClampInt_021eaaec(int *, int, int), MoveShopSprite(u8 *, short, short),
     DisplayMenuNumber(u8 *, u8 *, int, int), SetEntryAnimation(u8 *, int, int),
     PositionNumberDisplayByDigits(u8 *, u8 *, int);
 }
@@ -71,13 +71,13 @@ extern "C" void DrawStatPanelSales(u8 *self, u8 *save) {
     break;
   }
   for (int i = 0; i < 3; i++)
-    SetSpritePosition_021e194c(STAT_SPRITE(i + 1), 40 - (3 - (i + 1)) * 8, 48);
+    MoveShopSprite(STAT_SPRITE(i + 1), 40 - (3 - (i + 1)) * 8, 48);
   for (int i = 0; i < 4; i++)
-    SetSpritePosition_021e194c(STAT_SPRITE(i + 7), 40 - (4 - (i + 1)) * 8, 82);
+    MoveShopSprite(STAT_SPRITE(i + 7), 40 - (4 - (i + 1)) * 8, 82);
   for (int i = 0; i < 3; i++) {
     short x = 40 - (2 - (i + 1)) * 8;
-    SetSpritePosition_021e194c(STAT_SPRITE(i + 4), x, 59);
-    SetSpritePosition_021e194c(STAT_SPRITE(i + 11), x, 93);
+    MoveShopSprite(STAT_SPRITE(i + 4), x, 59);
+    MoveShopSprite(STAT_SPRITE(i + 11), x, 93);
   }
   ClampInt_021eaaec(&daySales, 0, 999);
   ClampInt_021eaaec(&dayRank, -1, 999);

@@ -1,179 +1,209 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RefreshGraphicsSelectionView ov017_021ef75c_usa_call
-#define GetFrameData ov017_021f1290_usa_body
-#define ResetGraphicsFrameAnim ov017_021f34a4_usa_call
-#define HideRestrictedGraphicsControls ov017_021f44c8_usa_call
+#define RefreshEditorControls ov017_021ef75c_usa_call
+#define GetGlyphImage ov017_021f1290_usa_body
+#define ClearEditorUndo ov017_021f34a4_usa_call
+#define HideLockedEditorControls ov017_021f44c8_usa_call
 #define GetZoomLevelIndex ov017_021f5e64_usa_body
-#define GetFrameTileDataPtr ov017_021f5f54_usa_body
-#define RefreshAnimationControls ov017_021f75cc_usa_call
-#define ShowControlAndClearFlag ov017_021f76b4_usa_call
-#define ResetAndPlayAnimation_021f8c04 ov017_021f8c04_usa_call
-#define ResetCounterDisplay ov017_021f8e78_usa_call
-#define UpdateControlsAndShow ov017_021f9df0_usa_call
-#define ShowCounterDisplayAt20 ov017_021fa66c_usa_call
-#define ClampS16_021faa54 ov017_021faa54_usa_call
+#define GetOwnPiecePixels ov017_021f5f54_usa_body
+#define ResumeObjectMenu ov017_021f75cc_usa_call
+#define ShowModeIcon ov017_021f76b4_usa_call
+#define FinishArtCopy ov017_021f8c04_usa_call
+#define ShowAnimationCost ov017_021f8e78_usa_call
+#define ShowImportSourceName ov017_021f9df0_usa_call
+#define ShowAnimationCopyCost ov017_021fa66c_usa_call
+#define ClampShort_021faa54 ov017_021faa54_usa_call
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimationIndex target_0200aa2c
 #define JumpObjectMotionToEnd target_0200e360
 #define SetMotionReverse target_0200ee2c
 #define UpdateAnimationCostDisplay target_021ff0c4
+#define gGraphicsObjectExisted target_021a2c68
 #define PlaySoundEffect target_02005ba4
 #define RefreshGraphicsCanvasControls target_021ef030
 #define ShowGraphicsMainModeControls target_021ef5c4
 #define ClampCanvasScrollAndUpdateArrows target_021f180c
 #define IsGraphicsEditLocked target_021f5f7c
-#define InitGraphicsObjectMenuScene target_021f76dc
+#define SetUpObjectMenuScene target_021f76dc
 #define ResetObjectFrameEditor target_021f8b90
 #define ShowSourceObjectNameLabel target_021fe008
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/graphics_editor.h"
 
-extern int PlaySoundEffect();
-extern int SetSpriteAnimationIndex();
-extern int JumpObjectMotionToEnd();
-extern int SetControlVisibility();
-extern int SetMotionReverse();
-extern int RefreshGraphicsCanvasControls();
-extern int ShowGraphicsMainModeControls();
-extern int ClampCanvasScrollAndUpdateArrows();
-extern int IsGraphicsEditLocked();
-extern int InitGraphicsObjectMenuScene();
-extern int ResetObjectFrameEditor();
-extern int ShowSourceObjectNameLabel();
-extern int UpdateAnimationCostDisplay();
+/* Own patterns are 16 x 16 pixels at 4 bpp, own stamps 64 x 64; both files
+ * start with a word before the first picture. */
+#define PATTERN_BYTES 0x80
+#define STAMP_BYTES 0x800
+#define PIECE_FILE_HEADER 4
 
-int  RefreshGraphicsSelectionView(u8 *a1)
+extern int gGraphicsObjectExisted;
+void PlaySoundEffect(GraphicsSound *player, int sound);
+void SetSpriteAnimationIndex(unsigned char *image, int animation);
+void JumpObjectMotionToEnd(GraphicsWidget *widget);
+void SetControlVisibility(void *control, int visible);
+void SetMotionReverse(void *control, int reverse);
+void RefreshGraphicsCanvasControls(GraphicsEditor *editor);
+void ShowGraphicsMainModeControls(GraphicsEditor *editor);
+void ClampCanvasScrollAndUpdateArrows(GraphicsEditor *editor);
+int IsGraphicsEditLocked(GraphicsEditor *editor);
+void SetUpObjectMenuScene(GraphicsObjectMenu *menu);
+void ResetObjectFrameEditor(GraphicsObjectMenu *menu);
+void ShowSourceObjectNameLabel(GraphicsObjectMenu *menu);
+void UpdateAnimationCostDisplay(GraphicsObjectMenu *menu, int y, int place, int slot, int copy);
+
+/* ---- The paint screen --------------------------------------------------------- */
+
+/* Shows the controls for what is edited, the picture or a piece of its own
+ * (a pattern or stamp), and the scroll arrows it needs. */
+void RefreshEditorControls(GraphicsEditor *editor)
 {
-  if ( a1[118172] != 0 )
-    ShowGraphicsMainModeControls(a1);
-  else
-    RefreshGraphicsCanvasControls((int)a1);
-  return ClampCanvasScrollAndUpdateArrows(a1);
+    if (editor->subEdit)
+        ShowGraphicsMainModeControls(editor);
+    else
+        RefreshGraphicsCanvasControls(editor);
+    ClampCanvasScrollAndUpdateArrows(editor);
 }
 
-int  GetFrameData(int a1, int a2)
+/* The parts of an NNSG2dFont the next function reads. */
+typedef struct FontGlyphs {
+    unsigned char cellWidth;
+    unsigned char cellHeight;
+    unsigned short cellSize;       /* bytes of a glyph */
+    unsigned char pad4[4];
+    unsigned char images[1];       /* 0x8 */
+} FontGlyphs;
+typedef struct FontInformation {
+    unsigned char pad0[8];
+    FontGlyphs *glyphs;            /* 0x8 */
+} FontInformation;
+typedef struct Font {
+    FontInformation *information;
+} Font;
+
+/* The bitmap of glyph `glyph` of a font. */
+unsigned char *GetGlyphImage(Font *font, int glyph)
 {
-  return *(u32 *)(*(u32 *)a1 + 8) + 8 + a2 * *(unsigned short *)(*(u32 *)(*(u32 *)a1 + 8) + 2);
+    return font->information->glyphs->images + glyph * font->information->glyphs->cellSize;
 }
 
-int  ResetGraphicsFrameAnim(int a1)
+/* Animation of the undo button while it has nothing to undo or redo. */
+#define UNDO_ICON_NOTHING 211
+
+/* The canvas has another picture, after a cel was added, imported or
+ * deleted, for instance: there is nothing to undo or redo. */
+void ClearEditorUndo(GraphicsEditor *editor)
 {
-  SetSpriteAnimationIndex(a1 + 46048, 211);
-  *(u8 *)(a1 + 118175) = 0;
-  *(u8 *)(a1 + 118180) = 0;
-  return a1 + 114688;
+    SetSpriteAnimationIndex(editor->buttons[BUTTON_UNDO].image, UNDO_ICON_NOTHING);
+    editor->undoAvailable = 0;
+    editor->undoDone = 0;
 }
 
-int  HideRestrictedGraphicsControls(int a1)
+/* Hides everything that would change the picture while it is locked: the
+ * tools, the colours, undo, the buttons for cels and the tool panel. */
+void HideLockedEditorControls(GraphicsEditor *editor)
 {
-  int result;
-
-  result = IsGraphicsEditLocked(a1);
-  if ( result != 0 )
-  {
-    SetControlVisibility(a1 + 11148, 0);
-    SetControlVisibility(a1 + 25932, 0);
-    SetControlVisibility(a1 + 45848, 0);
-    SetControlVisibility(a1 + 43640, 0);
-    SetControlVisibility(a1 + 44008, 0);
-    SetControlVisibility(a1 + 44376, 0);
-    SetControlVisibility(a1 + 38488, 0);
-    SetControlVisibility(a1 + 50480, 0);
-    SetControlVisibility(a1 + 50848, 0);
-    SetControlVisibility(a1 + 51216, 0);
-    SetControlVisibility(a1 + 51952, 0);
-    SetControlVisibility(a1 + 31372, 0);
-    SetSpriteAnimationIndex(a1 + 55680, -1);
-    SetControlVisibility(a1 + 57320, 0);
-    SetControlVisibility(a1 + 56584, 0);
-    SetControlVisibility(a1 + 56952, 0);
-    return SetControlVisibility(a1 + 57688, 0);
-  }
-  return result;
+    if (IsGraphicsEditLocked(editor)) {
+        SetControlVisibility(&editor->toolGroup, 0);
+        SetControlVisibility(&editor->colorGroup, 0);
+        SetControlVisibility(&editor->buttons[BUTTON_UNDO], 0);
+        SetControlVisibility(&editor->buttons[19], 0);
+        SetControlVisibility(&editor->buttons[20], 0);
+        SetControlVisibility(&editor->buttons[21], 0);
+        SetControlVisibility(&editor->buttons[5], 0);
+        SetControlVisibility(&editor->frameWidgets[FRAME_ADD_BUTTON], 0);
+        SetControlVisibility(&editor->frameWidgets[FRAME_DELETE_BUTTON], 0);
+        SetControlVisibility(&editor->frameWidgets[7], 0);
+        SetControlVisibility(&editor->frameWidgets[FRAME_PLAY_BUTTON], 0);
+        SetControlVisibility(&editor->colorMark, 0);
+        SetSpriteAnimationIndex(editor->toolPanel[0].image, -1);
+        SetControlVisibility(&editor->toolPanel[5], 0);
+        SetControlVisibility(&editor->toolPanel[3], 0);
+        SetControlVisibility(&editor->toolPanel[4], 0);
+        SetControlVisibility(&editor->toolPanel[6], 0);
+    }
 }
 
-int  GetZoomLevelIndex(int a1)
+/* The zoom as an index, 0-4 for 1, 2, 4, 8 and 16 times. */
+int GetZoomLevelIndex(GraphicsEditor *editor)
 {
-  int v1;
-
-  v1 = *(u32 *)(a1 + 122244);
-  switch ( v1 )
-  {
+    switch (editor->zoom) {
     case 2:
-      return 1;
+        return 1;
     case 4:
-      return 2;
+        return 2;
     case 8:
-      return 3;
+        return 3;
     case 16:
-      return 4;
+        return 4;
     default:
-      return 0;
-  }
+        return 0;
+    }
 }
 
-int  GetFrameTileDataPtr(int a1, int a2)
+/* The pixels of the player's own pattern or stamp `item`, the one of the
+ * two a piece edit is for. */
+int GetOwnPiecePixels(GraphicsEditor *editor, int item)
 {
-  int v2;
-  int v3;
-  int v4;
+    int pieces;
 
-  v2 = *(unsigned char *)(a1 + 118173);
-  v3 = a1 + 0x2000;
-  if ( v2 != 0 )
-    v4 = *(u32 *)(v3 + 1312) + (a2 << 11);
-  else
-    v4 = *(u32 *)(v3 + 1308) + (a2 << 7);
-  return v4 + 4;
+    if (editor->subEditLarge)
+        pieces = (int)editor->stampData + item * STAMP_BYTES;
+    else
+        pieces = (int)editor->patternData + item * PATTERN_BYTES;
+    return pieces + PIECE_FILE_HEADER;
 }
 
-int  RefreshAnimationControls(int a1)
+/* ---- The object screen ---------------------------------------------------------- */
+
+/* Vtable slot 13, back from the paint screen: sets the screen up again; the
+ * object exists now. The object's name is in place at once. */
+void ResumeObjectMenu(GraphicsObjectMenu *menu)
 {
-  *(u32 *)0x21a2c68u = 1;
-  InitGraphicsObjectMenuScene(a1);
-  JumpObjectMotionToEnd(a1 + 37272);
-  return JumpObjectMotionToEnd(a1 + 37640);
+    gGraphicsObjectExisted = 1;
+    SetUpObjectMenuScene(menu);
+    JumpObjectMotionToEnd(&menu->slideWidgets[OBJECT_NAME_LABEL - 1]);
+    JumpObjectMotionToEnd(&menu->slideWidgets[OBJECT_NAME_LABEL]);
 }
 
-int  ShowControlAndClearFlag(int a1)
+/* Vtable slot 17: modeIcon comes back to its place (slot 16 moves it 72
+ * pixels to the left). */
+void ShowModeIcon(GraphicsObjectMenu *menu)
 {
-  SetMotionReverse(a1 + 39328, 1);
-  *(u8 *)(a1 + 9413) = 0;
-  return a1 + 0x2000;
+    SetMotionReverse(&menu->modeIcon, 1);
+    menu->overlayShown = 0;
 }
 
-int  ResetAndPlayAnimation_021f8c04(int a1)
+/* An art was copied or imported: back to the object's screen, with a
+ * sound. */
+void FinishArtCopy(GraphicsObjectMenu *menu)
 {
-  ResetObjectFrameEditor(a1);
-  return PlaySoundEffect(a1 + 9832, 35);
+    ResetObjectFrameEditor(menu);
+    PlaySoundEffect(&menu->soundEffects, 35);
 }
 
-int  ResetCounterDisplay(int a1)
+/* Shows the cost of the chosen animation: its cels and object points. */
+void ShowAnimationCost(GraphicsObjectMenu *menu)
 {
-  return UpdateAnimationCostDisplay(a1, 0, 0, 1, 0);
+    UpdateAnimationCostDisplay(menu, 0, 0, 1, 0);
 }
 
-int  UpdateControlsAndShow(int a1)
+/* Shows the name of the object to import from; its label slides in. */
+void ShowImportSourceName(GraphicsObjectMenu *menu)
 {
-  ShowSourceObjectNameLabel(a1);
-  return SetMotionReverse(a1 + 39696, 1);
+    ShowSourceObjectNameLabel(menu);
+    SetMotionReverse(&menu->sourceNameList, 1);
 }
 
-int  ShowCounterDisplayAt20(int a1)
+/* Shows what the copy being made will cost, 20 pixels lower. */
+void ShowAnimationCopyCost(GraphicsObjectMenu *menu)
 {
-  return UpdateAnimationCostDisplay(a1, 20, 0, 1, 1);
+    UpdateAnimationCostDisplay(menu, 20, 0, 1, 1);
 }
 
-short * ClampS16_021faa54(short *result, int a2, int a3)
+/* Clamps *value to [min, max]. */
+void ClampShort_021faa54(short *value, int min, int max)
 {
-  if ( *result < a2 )
-    *result = a2;
-  if ( *result > a3 )
-    *result = a3;
-  return result;
+    if (*value < min)
+        *value = min;
+    if (*value > max)
+        *value = max;
 }

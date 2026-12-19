@@ -3,34 +3,39 @@
 #define DestructSprite target_02012898
 #define DestructDisplayContainer target_02012908
 #define DestroyArray target_020b6020
+#define gShelfVtable target_020c1d70
 #define DestructDisplayContainerBase target_02011b80
-#define DestroySoundHandle target_02005b70
+#define DestructSoundPlayer target_02005b70
+#define DestructShelfMedia target_0203d6e4
 #define ReleaseShelf target_0203dc58
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/menu_ui.h"
 
-extern int ** DestructDisplayContainerBase();
-extern int ** DestructDisplayContainer();
-extern int DestroySoundHandle();
-extern int DestructSprite();
-extern void ReleaseShelf();
-extern void DestroyArray();
+extern int gShelfVtable;                /* vtable of Shelf */
 
-int ** DestructShelf(int **a1)
-{
-  *a1 = (int *)0x20c1d70u;
-  ReleaseShelf(a1);
-  DestroySoundHandle((int)(a1 + 9838));
-  DestructSprite((int)(a1 + 9733));
-  DestructSprite((int)(a1 + 9641));
-  DestructSprite((int)(a1 + 9549));
-  DestroyArray((int)(a1 + 8813), 8, 368, 0x02012898u);
-  DestructDisplayContainer(a1 + 8759);
-  DestructDisplayContainer(a1 + 8705);
-  DestructSprite((int)(a1 + 8613));
-  DestructSprite((int)(a1 + 8521));
-  DestroyArray((int)(a1 + 58), 91, 372, 0x0203d6e4u);
-  DestructDisplayContainerBase(a1);
-  return a1;
+void DestructDisplayContainerBase(MenuList *list);
+void DestructDisplayContainer(MenuList *list);
+void DestructSoundPlayer(void *sound);
+void DestructSprite(MenuSprite *sprite);
+void DestructShelfMedia(ShelfMedia *media);
+void ReleaseShelf(Shelf *shelf);
+void DestroyArray(void *array, int count, int size, void (*destruct)());
+
+/* CShelf's destructor: frees what the shelf loaded, then destroys the
+ * members, last to first. */
+Shelf *DestructShelf(Shelf *shelf) {
+    shelf->list.vtable = &gShelfVtable;
+    ReleaseShelf(shelf);
+    DestructSoundPlayer(shelf->sound);
+    DestructSprite(&shelf->slotMark);
+    DestructSprite(&shelf->extraSlotButton);
+    DestructSprite(&shelf->sprite9534);
+    DestroyArray(shelf->buttons, SHELF_BUTTONS, sizeof(MenuSprite), DestructSprite);
+    DestructDisplayContainer(&shelf->buttonList);
+    DestructDisplayContainer(&shelf->strip);
+    DestructSprite(&shelf->originMark);
+    DestructSprite(&shelf->slotCursor);
+    DestroyArray(shelf->media, SHELF_ITEMS, sizeof(ShelfMedia), DestructShelfMedia);
+    DestructDisplayContainerBase(&shelf->list);
+    return shelf;
 }
-

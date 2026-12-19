@@ -1,7 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StringReplaceRange main_020b1ab8_usa_StringReplaceRange
 #define MemMove target_020a8c64
+#define StringReplaceRange_data_020c85ac target_020c85ac
 #define MemCopyBytes target_020a8c44
+#define str_basic_string_out_of_range target_020c86a8
+#define str_basic_string_length_error target_020c86fc
+#define StringReplaceRange_data_020c8618 target_020c8618
+#define str_std_exception_std_logic_error_std_out_of_range target_020c86c4
+#define str_std_exception_std_logic_error_std_length_error target_020c8670
 #define DestroyMemberAt4_020b1f40 target_020b1f40
 #define DestroyMemberAt4_020b1f08 target_020b1f08
 #define Strlen_020ab40c target_020ab40c
@@ -18,14 +24,14 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 
 extern "C" {
-extern char target_020c86a8[];
-extern char target_020c86fc[];
+extern char str_basic_string_out_of_range[];
+extern char str_basic_string_length_error[];
 extern u8 target_020c8640[];
-extern u8 target_020c8618[];
+extern u8 StringReplaceRange_data_020c8618[];
 extern u8 target_020c862c[];
-extern u8 target_020c86c4[];
-extern u8 target_020c8670[];
-extern u8 target_020c85ac[];
+extern u8 str_std_exception_std_logic_error_std_out_of_range[];
+extern u8 str_std_exception_std_logic_error_std_length_error[];
+extern u8 StringReplaceRange_data_020c85ac[];
 void DestroyMemberAt4_020b1f40(void);
 void DestroyMemberAt4_020b1f08(void);
 u32 Strlen_020ab40c(const char *);
@@ -73,13 +79,13 @@ extern "C" u32 *StringReplaceRange(u32 *self, u32 pos, u32 n1, const char *first
         data = (char *)self[2];
     }
     if (pos > size)
-        THROW_MSG(target_020c86a8, target_020c8618, target_020c86c4, DestroyMemberAt4_020b1f40);
+        THROW_MSG(str_basic_string_out_of_range, StringReplaceRange_data_020c8618, str_std_exception_std_logic_error_std_out_of_range, DestroyMemberAt4_020b1f40);
     u32 cut = size - pos;
     if (!(cut < n1))
         cut = n1;
     u32 len = last - first;
     if (len > 0x7ffffffe || size - cut > 0x7ffffffe - len)
-        THROW_MSG(target_020c86fc, target_020c862c, target_020c8670, DestroyMemberAt4_020b1f08);
+        THROW_MSG(str_basic_string_length_error, target_020c862c, str_std_exception_std_logic_error_std_length_error, DestroyMemberAt4_020b1f08);
     u32 newSize = len + (size - cut);
     u32 tail = size - (pos + cut);
     if (newSize >= cap) {
@@ -93,7 +99,7 @@ extern "C" u32 *StringReplaceRange(u32 *self, u32 pos, u32 n1, const char *first
         MemMove(buf + pos, first, last - first);
         if (tail != 0)
             MemCopyBytes(buf + pos + len, data + pos + cut, tail);
-        buf[newSize] = target_020c85ac[1];
+        buf[newSize] = StringReplaceRange_data_020c85ac[1];
         if (isLong)
             OperatorDelete_02002878(data);
         else
@@ -115,7 +121,7 @@ extern "C" u32 *StringReplaceRange(u32 *self, u32 pos, u32 n1, const char *first
         if (tail != 0)
             MemMove(data + pos + len, data + pos + cut, tail);
         MemMove(data + pos, first, len);
-        data[newSize] = target_020c85ac[0];
+        data[newSize] = StringReplaceRange_data_020c85ac[0];
         if (isLong) {
             self[1] = newSize;
         } else {

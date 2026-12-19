@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadShipTruck ov016_021e2140_usa_StartWidgetPairTimer
-#define StartWidgetPulseAnimation target_021e2cb0
+#define ShakeShipTruckPart target_021e2cb0
 #define gNoCallback target_020bfc00
-#define ResetMenuSoundState target_02005f8c
+#define StopMusic target_02005f8c
 #define StartMotionDelay target_0200f274
 #define gEditLock target_021a2c24
 #define gSound target_020ca010
@@ -15,20 +15,20 @@ extern "C" {
 extern SceneCallback gShipCallbacks[], gNoCallback;
 extern int gEditLock;
 extern unsigned char target_0219f010[];
-extern unsigned char gSound[];  /* the menu music (ResetMenuSoundState) */
-void StartWidgetPulseAnimation(ShipScreen *, ShipSprite *), StartMotionDelay(void *, int),
+extern unsigned char gSound[];  /* the menu music (StopMusic) */
+void ShakeShipTruckPart(ShipScreen *, ShipSprite *), StartMotionDelay(void *, int),
     MoveDisplayObjectBy(ShipList *, int, int, int, int), PlaySoundEffect(unsigned char *, int),
-    StartDisplayFade(SceneFade *, int, int, int, int), ResetMenuSoundState(unsigned char *, int);
+    StartDisplayFade(SceneFade *, int, int, int, int), StopMusic(unsigned char *, int);
 }
 
 /* SHIP_CB_TRUCK_LOAD, truck[0]'s `done`: starts the pulse animation of
- * both truck sprites (StartWidgetPulseAnimation) and after 30 frames of
+ * both truck sprites (ShakeShipTruckPart) and after 30 frames of
  * truckList SHIP_CB_TRUCK_DRIVE. */
 extern "C" void LoadShipTruck(ShipScreen *ship, ShipSprite *truck) {
   truck->step = gNoCallback;
   truck->done = gNoCallback;
-  StartWidgetPulseAnimation(ship, &ship->truck[1]);
-  StartWidgetPulseAnimation(ship, &ship->truck[0]);
+  ShakeShipTruckPart(ship, &ship->truck[1]);
+  ShakeShipTruckPart(ship, &ship->truck[0]);
   StartMotionDelay(&ship->truckList, 30);
   SHIP_SET_CALLBACK(ship->truckList.done, SHIP_CB_TRUCK_DRIVE);
 }

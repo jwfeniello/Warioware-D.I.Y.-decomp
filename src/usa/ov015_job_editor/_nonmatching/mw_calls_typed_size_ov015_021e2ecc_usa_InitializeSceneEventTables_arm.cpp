@@ -10,6 +10,10 @@ extern MemberCallbackRecord target_021e3584[];
 extern MemberCallbackRecord target_021e3684[];
 }
 
+/* Static initializer of the overlay: stores the press and other handlers of
+ * the job editor's buttons in their layout records. They are members of the
+ * scene (entries of its handler table), so the compiler fills them in at
+ * start-up, with the adjustment of the control inside the scene. */
 extern "C" void __sinit_ov015_021e2ecc() {
   MemberCallbackRecord cb0;
   MemberCallbackRecord cb1;

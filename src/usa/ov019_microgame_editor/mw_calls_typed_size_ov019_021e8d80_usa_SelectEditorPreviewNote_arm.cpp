@@ -3,7 +3,7 @@
 #define IsRuleItemLocked target_02206510
 #define PlaySoundEffect target_02005ba4
 #define ReadRuleBits target_0202d690
-#define ClampUnsigned_021e389c target_021e389c
+#define ClampRuleValue target_021e389c
 #define MoveDisplayObjectToObject target_0200f144
 #define DrawEditorOptionCaption target_021fe924
 #define StopEditorExample target_022061a0
@@ -17,7 +17,7 @@ struct Flags {
 };
 extern "C" {
 int IsRuleItemLocked(MicrogameEditor *, int object, int rule, int item),
-    ReadRuleBits(void *bits, int first, int count), ClampUnsigned_021e389c(int, int, int);
+    ReadRuleBits(void *bits, int first, int count), ClampRuleValue(int, int, int);
 void MoveDisplayObjectToObject(EditorControl *, EditorControl *, int, int),
     DrawEditorOptionCaption(MicrogameEditor *, int), StopEditorExample(MicrogameEditor *),
     PlaySoundEffect(void *, int), ResetEditorIdleTimer(MicrogameEditor *);
@@ -57,7 +57,7 @@ extern "C" void SelectEditorOption(MicrogameEditor *editor, EditorControl *butto
     PlaySoundEffect(editor->soundEffects, 14);
     break;
   case EDITOR_SOUND: {
-    int group = ClampUnsigned_021e389c(
+    int group = ClampRuleValue(
         ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 4, 8), 0, 7);
     ((Display *)&editor->stageDisplay)->playSound(editor->pickedOption + 8 * group, 96);
     break;

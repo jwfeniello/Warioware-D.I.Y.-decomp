@@ -5,6 +5,8 @@
 #define gCenterWeeklyPrefix target_02203ae8
 #define gCenterBigNamePrefix target_02203af4
 #define gCenterThemePrefix target_02203ae4
+#define str_03d_022084c8 target_022084c8
+#define str_03d_022084d0 target_022084d0
 #define GetWeeklyFileSize target_021f09b0
 #define GetWeeklyFileNumber target_021f09f4
 #define GetBigNameFileNumber target_021f0b54
@@ -18,9 +20,9 @@
 #define MarkStoreGameOutOfStock target_021effe0
 #define MI_CpuFill8 target_0209561c
 #define strcpy target_020ab428
-#define GetTransferContext_020263b8 target_020263b8
-#define Transfer_SetPendingRequest target_02026738
-#define SetTransferRequest16C target_020267b0
+#define GetTransferHolder target_020263b8
+#define Transfer_SetNdAttributes target_02026738
+#define Transfer_RequestFile target_020267b0
 /* NAMES END */
 #include "wwdiy/center.h"
 extern "C" CenterWork *gCenterWork;
@@ -28,8 +30,8 @@ extern "C" char target_022082b0[]; /* "" */
 extern "C" char gCenterWeeklyPrefix[]; /* "WB" */
 extern "C" char gCenterBigNamePrefix[]; /* "FB" */
 extern "C" char gCenterThemePrefix[]; /* "TB" */
-extern "C" char target_022084c8[]; /* "%03d" */
-extern "C" char target_022084d0[]; /* "_%03d" */
+extern "C" char str_03d_022084c8[]; /* "%03d" */
+extern "C" char str_03d_022084d0[]; /* "_%03d" */
 
 extern "C" unsigned int *GetWeeklyFileSize(CenterScene *, int item);
 extern "C" u8 *GetWeeklyFileNumber(CenterScene *, int item);
@@ -47,9 +49,9 @@ extern "C" void MI_CpuFill8(void *, int, unsigned int);
 extern "C" void strcpy(char *, const char *);
 extern "C" void sprintf(char *, const char *, unsigned int);
 extern "C" void strcat(char *, const char *);
-extern "C" void *GetTransferContext_020263b8(void);
-extern "C" void Transfer_SetPendingRequest(void *, void *, void *, void *);
-extern "C" void SetTransferRequest16C(void *, void *file, void *buffer, unsigned int);
+extern "C" void *GetTransferHolder(void);
+extern "C" void Transfer_SetNdAttributes(void *, void *, void *, void *);
+extern "C" void Transfer_RequestFile(void *, void *file, void *buffer, unsigned int);
 
 /* A theme's file, with the second date of its name. */
 struct ThemeFile { char head[CENTER_FILE_END_DATE]; char endDate[sizeof(CenterNdFile) - CENTER_FILE_END_DATE]; };
@@ -115,17 +117,17 @@ extern "C" int RequestStoreGame(CenterScene *scene)
     strcpy(file, prefix);
     if (number > 999)
         number = 999;
-    sprintf(digits, target_022084c8, number);
+    sprintf(digits, str_03d_022084c8, number);
     strcat(file, digits);
     if (themeGame != 0) {
-        sprintf(digits, target_022084d0, themeGame);
+        sprintf(digits, str_03d_022084d0, themeGame);
         strcat(file, digits);
     }
     ((CenterNdFile *)file)->size = size;
-    worker = GetTransferContext_020263b8();
-    Transfer_SetPendingRequest(worker, ((CenterNdFile *)file)->attributes[0],
+    worker = GetTransferHolder();
+    Transfer_SetNdAttributes(worker, ((CenterNdFile *)file)->attributes[0],
                                ((CenterNdFile *)file)->attributes[1], ((CenterNdFile *)file)->attributes[2]);
-    SetTransferRequest16C(worker, file, scene->transferBuffer, sizeof(scene->transferBuffer));
+    Transfer_RequestFile(worker, file, scene->transferBuffer, sizeof(scene->transferBuffer));
     return 1;
 fail:
     return 0;

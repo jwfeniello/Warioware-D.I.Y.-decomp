@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ToggleBrushPanelButton ov017_021ea090_usa_ast
 #define ShowButtonStateAndPlaySound target_02037bd4
-#define AnimatePromptTextFromTable target_02037cf8
+#define ShowTimedButtonHint target_02037cf8
 #define DrawGraphicsEditorBrushPanel_021f33b0 target_021f33b0
 /* NAMES END */
 typedef int s32;
@@ -9,7 +9,7 @@ typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
 
 void ShowButtonStateAndPlaySound(GraphicsEditor *, GraphicsWidget *, u8, s32, s32);
-void AnimatePromptTextFromTable(GraphicsEditor *, GraphicsWidget *, s32, s32);
+void ShowTimedButtonHint(GraphicsEditor *, GraphicsWidget *, s32, s32);
 void DrawGraphicsEditorBrushPanel_021f33b0(GraphicsEditor *);
 
 /* Press handler of the brush panel button: flips brushPanelSetting and
@@ -31,5 +31,5 @@ void ToggleBrushPanelButton(GraphicsEditor *editor, GraphicsWidget *button)
     ShowButtonStateAndPlaySound(editor, button, 1, 1, 0);
   }
   DrawGraphicsEditorBrushPanel_021f33b0(editor);
-  AnimatePromptTextFromTable(editor, button, (s32) editor->brushPanelShown, 0);
+  ShowTimedButtonHint(editor, button, (s32) editor->brushPanelShown, 0);
 }

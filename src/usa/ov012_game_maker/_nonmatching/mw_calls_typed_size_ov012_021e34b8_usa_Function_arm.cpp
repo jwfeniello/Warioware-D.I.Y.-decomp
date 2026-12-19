@@ -59,6 +59,10 @@ extern Pair gNoCallback;
 #define E(o) W(gMakerCallbacks, o)
 #define SLOT W(self, 0x1e800)
 
+/* Step of an object copy: counts the free capacity down by the blocks the
+ * copied object needs, with a tick for every other one, and half a second
+ * after the count copies the art and, if chosen, the AI to the target and
+ * brings the normal buttons back. */
 extern "C" void StepMakerObjectCopy(u8 *self, u8 *obj) {
   s32 t = W(obj, 0xc);
   s32 k = t >> 12;

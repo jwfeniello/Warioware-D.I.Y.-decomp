@@ -15,7 +15,11 @@
 #define RegisterHandlerNoFlag_02092a78 main_02092a78_usa_m2c
 #define SelectMode0 main_020925b4_usa_m2c
 #define UnlockCartridge main_02092b9c_usa_m2c
+#define OSi_IrqCallback target_0209252c
+#define OSi_DoUnlockByWord target_02092a04
+#define OSi_DoTryLockByWord target_02092a88
 #define ClearExmemcntBit11 target_02092bd4
+#define OSi_DoLockByWord target_020929a8
 #define ClearExmemcntBit7 target_02092b50
 #define SetExmemcntBit7 target_02092b68
 #define SetExmemcntBit11 target_02092bec
@@ -24,12 +28,12 @@ typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
 
- target_0209252c();
- target_020929a8();
+ OSi_IrqCallback();
+ OSi_DoLockByWord();
  target_020929f4();
- target_02092a04();
+ OSi_DoUnlockByWord();
  target_02092a78();
- target_02092a88();
+ OSi_DoTryLockByWord();
  target_02092af4();
 void ClearExmemcntBit7();
 void SetExmemcntBit7();
@@ -41,19 +45,19 @@ void TryLockCartridge(s16 arg0) {
 }
 
 void RegisterHandlerNoFlag_02092af4(s16 arg0, void *arg1, void (*arg2)()) {
-    target_02092a88(arg0, arg1, arg2, 0);
+    OSi_DoTryLockByWord(arg0, arg1, arg2, 0);
 }
 
 void LockCardBusWithCallback(s32 arg0) {
-    target_02092a04(arg0, (void *)0x027FFFE8, SetExmemcntBit7, 1);
+    OSi_DoUnlockByWord(arg0, (void *)0x027FFFE8, SetExmemcntBit7, 1);
 }
 
 void SelectMode3(void) {
-    target_0209252c(3);
+    OSi_IrqCallback(3);
 }
 
 void RegisterHandlerNoFlag(s16 arg0, void *arg1, void (*arg2)()) {
-    target_020929a8(arg0, arg1, arg2, 0);
+    OSi_DoLockByWord(arg0, arg1, arg2, 0);
 }
 
 void LockCartridge(s16 arg0) {
@@ -61,39 +65,39 @@ void LockCartridge(s16 arg0) {
 }
 
 void SelectMode5(void) {
-    target_0209252c(5);
+    OSi_IrqCallback(5);
 }
 
 void SelectMode7(void) {
-    target_0209252c(7);
+    OSi_IrqCallback(7);
 }
 
 void SelectMode4(void) {
-    target_0209252c(4);
+    OSi_IrqCallback(4);
 }
 
 void SelectMode1(void) {
-    target_0209252c(1);
+    OSi_IrqCallback(1);
 }
 
 void TryLockCardBus(s16 arg0) {
-    target_02092a88(arg0, (void *)0x027FFFE8, ClearExmemcntBit7, 1);
+    OSi_DoTryLockByWord(arg0, (void *)0x027FFFE8, ClearExmemcntBit7, 1);
 }
 
 void SelectMode2(void) {
-    target_0209252c(2);
+    OSi_IrqCallback(2);
 }
 
 void SelectMode6(void) {
-    target_0209252c(6);
+    OSi_IrqCallback(6);
 }
 
 void RegisterHandlerNoFlag_02092a78(s32 arg0, void *arg1, void (*arg2)()) {
-    target_02092a04(arg0, arg1, arg2, 0);
+    OSi_DoUnlockByWord(arg0, arg1, arg2, 0);
 }
 
 void SelectMode0(void) {
-    target_0209252c(0);
+    OSi_IrqCallback(0);
 }
 
 void UnlockCartridge(s32 arg0) {

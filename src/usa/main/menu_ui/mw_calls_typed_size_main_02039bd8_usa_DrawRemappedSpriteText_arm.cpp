@@ -10,6 +10,7 @@
 #define InitCanvasSurface target_01ff82f0
 #define DestructImageBuffer target_01ff81fc
 #define MemCopy32 target_020955c4
+#define DrawRemappedSpriteText_data_020b7f0c target_020b7f0c
 /* NAMES END */
 #include "generated/text_direction.h"
 #include "wwdiy/menu_ui.h"
@@ -25,7 +26,7 @@ extern "C" void CountUtf8Characters(const char *), ConstructImageBuffer(CanvasSu
     InitCanvasSurface(CanvasSurface *, int, int), DestructImageBuffer(CanvasSurface *),
     MemCopy32(const u8 *, u8 *, int);
 /* A colour index map applied to every pixel when `remap` is set. */
-extern "C" u8 target_020b7f0c[];
+extern "C" u8 DrawRemappedSpriteText_data_020b7f0c[];
 
 #define SPRITE_TEXT_COLUMNS 32         /* the text image, in characters */
 #define SPRITE_TEXT_ROWS 4
@@ -62,7 +63,7 @@ extern "C" void DrawRemappedSpriteText(
   if (remap) {
     u8 *p = image.pixels;
     for (int i = 0; i < SPRITE_TEXT_BYTES; i++, p++)
-      *p = target_020b7f0c[*p];
+      *p = DrawRemappedSpriteText_data_020b7f0c[*p];
   }
   MemCopy32(image.pixels, out, SPRITE_TEXT_BYTES);
   DestructImageBuffer(&image);

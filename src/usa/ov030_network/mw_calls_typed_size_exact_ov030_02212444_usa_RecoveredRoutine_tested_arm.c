@@ -2,6 +2,7 @@
 #define RecoveredRoutine_02212444 ov030_02212444_usa_RecoveredRoutine
 #define Strlen_020ab40c target_020ab40c
 #define DecodeBase64 target_022141e4
+#define DWC_Http_GetResult target_022123ec
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -14,7 +15,7 @@ typedef unsigned char undefined1;
 
 extern s32 Strlen_020ab40c();
 extern s32 DecodeBase64();
-extern s8 * target_022123ec();
+extern s8 * DWC_Http_GetResult();
 
 int RecoveredRoutine_02212444(undefined *arg0,uint arg1,int arg2,int arg3)
 
@@ -23,7 +24,7 @@ int RecoveredRoutine_02212444(undefined *arg0,uint arg1,int arg2,int arg3)
   int arg1_00;
   uint uVar1;
   
-  arg0_00 = target_022123ec(arg0,(undefined *)arg1);
+  arg0_00 = DWC_Http_GetResult(arg0,(undefined *)arg1);
   if (arg0_00 == (undefined *)0x0) {
     return 0;
   }

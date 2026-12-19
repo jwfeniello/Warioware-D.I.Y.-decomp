@@ -19,7 +19,7 @@
 #define HasNewBigNameGames target_021efb78
 #define HasNewThemeGames target_021efbbc
 #define GetWeeklyGamesDate target_021efc30
-#define ProcessLastTransferEntry target_021efc68
+#define GetNewestThemeNumber target_021efc68
 #define GetChallengeThemeNumber target_021f08d0
 #define UpdateStoreMenuOk target_021f1550
 #define ResetStoreMenuChoice target_021f15b0
@@ -61,7 +61,7 @@ int HasNewWeeklyGames(CenterScene *);
 int HasNewBigNameGames(CenterScene *);
 int HasNewThemeGames(CenterScene *);
 void GetWeeklyGamesDate(CenterScene *, int *, int *);
-int ProcessLastTransferEntry(CenterScene *);
+int GetNewestThemeNumber(CenterScene *);
 int HasEnteredChallenge(CenterScene *);
 int GetChallengeThemeNumber(CenterScene *);
 void UpdateStoreMenuOk(CenterScene *, int);
@@ -82,6 +82,8 @@ void LoadCatalog(CenterScene *, int, int);
 
 struct Btn { u8 raw[sizeof(MenuSprite)]; };
 #pragma always_inline on
+/* The store sprite `i`, through a byte address as the matched code has it.
+ * */
 static inline u8 *ButtonAt(CenterScene *scene, int i) { return (u8 *)scene->storeSprites + i * sizeof(MenuSprite); }
 
 /* Page function: the NinSoft Store's menu, "Games" and "Design Challenge"
@@ -160,7 +162,7 @@ extern "C" void ShowStoreMenu(CenterScene *scene, int show, int first, int prepa
             news = CENTER_MESSAGE(0xAA);
         } else if (HasNewThemeGames(scene) != 0) {
             news = CENTER_MESSAGE(0xAC);
-            FormatNumberText(text, 0x40, ProcessLastTransferEntry(scene), 2, 0, 0);
+            FormatNumberText(text, 0x40, GetNewestThemeNumber(scene), 2, 0, 0);
             SetMessageArg(&scene->textBuffer, 0, text);
         } else if (HasNewWeeklyGames(scene) != 0) {
             int month = 0;

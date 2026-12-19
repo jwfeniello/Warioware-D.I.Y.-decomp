@@ -1,10 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define StoreTransferResult main_02026090_usa_m2c_stackargs_sweep_sp2p4_natural
-#define CopyBufferChecked main_020260d4_usa_m2c_stackargs_sweep_sp2p4_natural
-#define AllocWorkerBufferAligned main_020261ac_usa_m2c_stackargs_sweep_sp2p4_natural
-#define CallWorkerFreeCallback main_0202621c_usa_m2c_stackargs_sweep_sp2p4_natural
-#define DestroyWorkerSingleton main_02026358_usa_m2c_stackargs_sweep_sp2p4_natural
+#define OnDownloadFileId main_02026090_usa_m2c_stackargs_sweep_sp2p4_natural
+#define OnFileDownloaded main_020260d4_usa_m2c_stackargs_sweep_sp2p4_natural
+#define AllocWorkerBuffer main_020261ac_usa_m2c_stackargs_sweep_sp2p4_natural
+#define FreeWorkerBuffer main_0202621c_usa_m2c_stackargs_sweep_sp2p4_natural
+#define DeleteTransferWorker main_02026358_usa_m2c_stackargs_sweep_sp2p4_natural
 #define TransferAssertFailed target_02020b8c
 #define gTransferWorkerHolder target_021a2b38
 #define OperatorDelete_02002878 target_02002878
@@ -25,7 +25,7 @@ void TransferAssertFailed(s32);
 void ReleaseWorkerResources(s32 *);
 void MemCopyAsm(void *, u32, u32);
 
-void StoreTransferResult(s32 arg0, void **arg1, void *arg2) {
+void OnDownloadFileId(s32 arg0, void **arg1, void *arg2) {
     if (arg2 == NULL) {
         TransferAssertFailed(0x1E4E);
     }
@@ -36,7 +36,7 @@ void StoreTransferResult(s32 arg0, void **arg1, void *arg2) {
     M2C_FIELD(arg2, s8 *, 0x1034) = 1;
 }
 
-void CopyBufferChecked(s32 arg0, s32 arg1, void *arg2) {
+void OnFileDownloaded(s32 arg0, s32 arg1, void *arg2) {
     if (arg2 == NULL) {
         TransferAssertFailed(0x1E64);
     }
@@ -49,7 +49,7 @@ void CopyBufferChecked(s32 arg0, s32 arg1, void *arg2) {
     MemCopyAsm((void *) arg0, M2C_FIELD(arg2, u32 *, 0x1038), (u32) arg1);
 }
 
-s32 AllocWorkerBufferAligned(s32 *arg0, s32 arg1) {
+s32 AllocWorkerBuffer(s32 *arg0, s32 arg1) {
     s32 (*temp_r1)(s32);
     s32 var_r4;
 
@@ -70,7 +70,7 @@ s32 AllocWorkerBufferAligned(s32 *arg0, s32 arg1) {
     return var_r4;
 }
 
-void CallWorkerFreeCallback(s32 *arg0, s32 arg1) {
+void FreeWorkerBuffer(s32 *arg0, s32 arg1) {
     M2C_UNK (*temp_r1)(s32);
 
     if (M2C_FIELD(arg0, M2C_UNK (**)(s32), 0xC) == NULL) {
@@ -85,7 +85,7 @@ void CallWorkerFreeCallback(s32 *arg0, s32 arg1) {
     }
 }
 
-void DestroyWorkerSingleton(void) {
+void DeleteTransferWorker(void) {
     s32 **temp_r5;
     s32 *temp_r4;
 

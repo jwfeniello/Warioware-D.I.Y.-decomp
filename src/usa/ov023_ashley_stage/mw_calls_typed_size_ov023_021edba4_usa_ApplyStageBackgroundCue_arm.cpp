@@ -4,7 +4,7 @@
 #define QueueCanvasToVram target_01ff87cc
 #define CopyTilemapRectangle target_0200906c
 #define LoadPaletteFile target_02007a58
-#define LoadTileResourceAt target_02008fac
+#define CopyWholeTilemap target_02008fac
 #define SetRomDirectory target_0200136c
 /* NAMES END */
 #include "wwdiy/ashley_stage.h"
@@ -40,7 +40,7 @@ extern "C" void ShowAshleyDemoStep(AshleyStage *stage, int ticks, AshleyStep *st
       if (main == ASHLEY_MAIN_DEMO_MANSION)  // 64 tiles wide
         CopyTilemapRectangle(&gMainBg2, 0, 0, 64, 24, &stage->mainDemoScreens[main], 0, 0);
       else
-        LoadTileResourceAt(&gMainBg2, 0, &stage->mainDemoScreens[main]);
+        CopyWholeTilemap(&gMainBg2, 0, &stage->mainDemoScreens[main]);
       gScreens[SCREEN_MAIN].layers |= SCREEN_LAYER_BG2;
       stage->shownMainBg2 = main;
     }
@@ -52,7 +52,7 @@ extern "C" void ShowAshleyDemoStep(AshleyStage *stage, int ticks, AshleyStep *st
       LoadPaletteFile(STAGE_PALETTE(TARGET_SUB_BG),
                                gAshleyDemoPaletteFiles[gAshleySubDemoPictures[sub].palette], 0);
       QueueCanvasToVram(&stage->demoImages[gAshleySubDemoCharacters[sub][0]], TARGET_SUB_BG2, 0);
-      LoadTileResourceAt(&gSubBg2, 0, &stage->subDemoScreens[sub]);
+      CopyWholeTilemap(&gSubBg2, 0, &stage->subDemoScreens[sub]);
       gScreens[SCREEN_SUB].layers |= SCREEN_LAYER_BG2;
       stage->shownSubBg2 = sub;
     }

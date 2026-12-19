@@ -9,7 +9,7 @@
 #define GetObjectFrameTileCount target_0203127c
 #define GetObjectArtFrameCount target_02031458
 #define PlaySoundEffect target_02005ba4
-#define ShowSelectionPromptMessage target_02038ab8
+#define SetLargePromptLayoutMessage target_02038ab8
 #define ShowPromptSingleA target_02038514
 #define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
@@ -25,7 +25,7 @@ extern MemberCallbackRecord target_02205524[], gNoCallback;
 unsigned short GetFreeObjectTileCount(u8 *), GetObjectFrameTileCount(u8 *, int);
 int GetObjectArtFrameCount(u8 *, int, int); /* frame count of an animation, 0 when empty */
 void PlaySoundEffect(GraphicsSound *, int),
-    ShowSelectionPromptMessage(GraphicsObjectMenu *, int, GraphicsImageC *, int),
+    SetLargePromptLayoutMessage(GraphicsObjectMenu *, int, GraphicsImageC *, int),
     ShowPromptSingleA(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord),
     CreateObjectAnimation(u8 *, int, int),
     ShowButtonStateAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int);
@@ -54,7 +54,7 @@ extern "C" void BeginObjectFrameCreation(GraphicsObjectMenu *menu,
     bool enough = (needed <= GetFreeObjectTileCount(save)) ? 1 : 0;
     if (!enough) {
       PlaySoundEffect(&menu->soundEffects, SOUND_REFUSE);
-      ShowSelectionPromptMessage(menu, PROMPT_NO_ROOM_FOR_FRAME, &menu->tilemaps[1], 512);
+      SetLargePromptLayoutMessage(menu, PROMPT_NO_ROOM_FOR_FRAME, &menu->tilemaps[1], 512);
       MemberCallbackRecord cb = target_02205524[CALLBACK_REFRESH_VIEW];
       cb.encodedThisAdjustment -= 112;
       ShowPromptSingleA(menu, gNoCallback, cb);

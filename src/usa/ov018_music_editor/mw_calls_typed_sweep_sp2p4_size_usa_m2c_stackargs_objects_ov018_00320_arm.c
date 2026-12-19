@@ -10,9 +10,12 @@
 #define DynamicCast target_020b6384
 #define GetMessageString target_0200c3cc
 #define SetPromptLayout target_02038880
-#define HideSoundOptionControls target_021f99f8
+#define HideSongGeneratorPages target_021f99f8
 #define gNoCallback target_020bfc00
 #define ShowPromptPairAlt target_0203822c
+#define ShowSongGeneratorWorkPage_data_0220c45c target_0220c45c
+#define ShowSongGeneratorStyleQuestion_data_0220c474 target_0220c474
+#define ShowSongGeneratorMoodQuestion_data_0220c4cc target_0220c4cc
 #define JumpObjectMotionToStart target_0200e47c
 #define StartMotionDelay target_0200f274
 #define SetWidgetListVisibility target_020116a4
@@ -29,9 +32,9 @@ typedef signed char s8;
 
 extern MusicCallback gNoCallback; /* empty callback */
 extern MusicCallback target_0220c3dc[]; /* callback table of the panel */
-extern MusicCallback target_0220c45c;
-extern MusicCallback target_0220c474;
-extern MusicCallback target_0220c4cc;
+extern MusicCallback ShowSongGeneratorWorkPage_data_0220c45c;
+extern MusicCallback ShowSongGeneratorStyleQuestion_data_0220c474;
+extern MusicCallback ShowSongGeneratorMoodQuestion_data_0220c4cc;
 extern s32 gTypeInfoCDisplayObject;
 extern s32 gTypeInfoIMenuBase;
 extern s32 gMessageBank;
@@ -46,7 +49,7 @@ void SetEntryAnimation();
 void ShowPromptPairAlt();
 void ShowPromptPlain();
 void SetPromptLayout();
-void HideSoundOptionControls();
+void HideSongGeneratorPages();
 
 /* Shows the generator's first question, "What kind of mood are you going
  * for?" (message messageBase + 1 = 0x120003):
@@ -62,11 +65,11 @@ void ShowSongGeneratorMoodQuestion(SongGeneratorPanel *panel) {
     if (window != NULL) {
         window = (s32 *) DynamicCast(window, &gTypeInfoCDisplayObject, &gTypeInfoIMenuBase, -1);
     }
-    HideSoundOptionControls(panel);
+    HideSongGeneratorPages(panel);
     if (window != NULL) {
         message = GetMessageString(&gMessageBank, panel->messageBase + 1);
         SetPromptLayout(window, 1, 0, 0x1EU, 0x15, 4, 2, 0x18, 4, panel->promptE8, message, (s32) panel->promptE2, 6, 1, 6, 0xB, 0xC);
-        ShowPromptPairAlt(window, (s32) panel->prompt, target_0220c4cc, target_0220c3dc[0x60 / 8], target_0220c3dc[0xA0 / 8], gNoCallback);
+        ShowPromptPairAlt(window, (s32) panel->prompt, ShowSongGeneratorMoodQuestion_data_0220c4cc, target_0220c3dc[0x60 / 8], target_0220c3dc[0xA0 / 8], gNoCallback);
         SetControlVisibility(&panel->levelPrompt, 1);
         SetControlVisibility(&panel->summaryList, 1);
         SetControlVisibility(&panel->summary[0], 1);
@@ -94,11 +97,11 @@ void ShowSongGeneratorStyleQuestion(SongGeneratorPanel *panel) {
     if (window != NULL) {
         window = (s32 *) DynamicCast(window, &gTypeInfoCDisplayObject, &gTypeInfoIMenuBase, -1);
     }
-    HideSoundOptionControls(panel);
+    HideSongGeneratorPages(panel);
     if (window != NULL) {
         message = GetMessageString(&gMessageBank, panel->messageBase + 2);
         SetPromptLayout(window, 1, 0, 0x1EU, 0x15, 4, 2, 0x18, 4, panel->promptE8, message, (s32) panel->promptE2, 6, 1, 6, 0xB, 0xC);
-        ShowPromptPairAlt(window, (s32) panel->prompt, target_0220c474, target_0220c3dc[0x90 / 8], target_0220c3dc[0x88 / 8], gNoCallback);
+        ShowPromptPairAlt(window, (s32) panel->prompt, ShowSongGeneratorStyleQuestion_data_0220c474, target_0220c3dc[0x90 / 8], target_0220c3dc[0x88 / 8], gNoCallback);
         SetControlVisibility(&panel->stylePrompt, 1);
         SetControlVisibility(&panel->summaryList, 1);
         SetControlVisibility(&panel->summary[0], 1);
@@ -129,11 +132,11 @@ void ShowSongGeneratorWorkPage(SongGeneratorPanel *panel) {
     if (window != NULL) {
         window = (s32 *) DynamicCast(window, &gTypeInfoCDisplayObject, &gTypeInfoIMenuBase, -1);
     }
-    HideSoundOptionControls(panel);
+    HideSongGeneratorPages(panel);
     if (window != NULL) {
         message = GetMessageString(&gMessageBank, panel->messageBase + 3);
         SetPromptLayout(window, 8, 6, 0x10U, 0xC, 0xA, 8, 0xC, 6, panel->promptE8, message, (s32) panel->promptE2, 0, 1, 2, 0xB, 0xC);
-        ShowPromptPlain(window, panel->prompt, target_0220c45c);
+        ShowPromptPlain(window, panel->prompt, ShowSongGeneratorWorkPage_data_0220c45c);
         SetControlVisibility(&panel->list2124, 1);
         SetWidgetListVisibility(&panel->list2124, 0);
         if (panel->randomOptions[2].value == 0) {

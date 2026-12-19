@@ -1,7 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressMakerSlotEditOrNew ov008_021e10b8_usa_Function
 #define gSaveManager target_021a2d24
+#define gWorkCreation target_021b5d24
 #define gBackupDevice target_0219f920
+#define PressMakerSlotEditOrNew_bss_021b5e14 target_021b5e14
 #define ShowButtonStateAndPlaySound target_02037bd4
 #define FreeSavedCreationCopy target_0202b2c0
 #define ReadBackupChipId target_020075e0
@@ -10,8 +12,10 @@
 #define StartDisplayFade target_02012198
 #define MemCopyAsm target_020956d8
 #define KeepSavedCreationCopy target_0202b26c
+#define PressMakerSlotEditOrNew_bss_021cb854 target_021cb854
 #define gSaveWriteRecord target_021cb850
 #define gSaveBrand target_021a2d4c
+#define gPlayerName target_021a2d5f
 #define gEditLock target_021a2c24
 #define gMessageBank target_021a2760
 #define IsCreationHeaderValid target_0202da58
@@ -23,7 +27,7 @@
 #define InitComicArchive target_020320e8
 #define StartMotionDelay target_0200f274
 #define SetControlVisibility target_0200ea20
-#define JumpObjectMotionForward target_0200e4a4
+#define JumpObjectMotionToForwardEnd target_0200e4a4
 #define GetMessageString target_0200c3cc
 #define SetHelpText target_020176c4
 /* NAMES END */
@@ -37,21 +41,21 @@ typedef int s32;
 extern "C" {
 /* SaveManager.pairSlot (wwdiy/save.h, gSaveManager + 0x28B30): per kind,
  * the slot being made. */
-extern s32 target_021cb854[];
+extern s32 PressMakerSlotEditOrNew_bss_021cb854[];
 extern u8 gSaveManager[];
 /* gSaveManager.workBuffers[1]: the creation given to the makers. */
 struct MakerMaticWorkBuffer { u8 x[0x100]; };
-extern MakerMaticWorkBuffer target_021b5d24;
+extern MakerMaticWorkBuffer gWorkCreation;
 /* SaveManagerHigh.writeRecord (gSaveManager + 0x28B2C). */
 extern u8 *gSaveWriteRecord;
 /* SaveRecord.brand and playerName (gSaveManager + 0x28 and + 0x3B):
  * copied into a new creation's text35 and text48 (RecordFile of
  * wwdiy/record_player.h: probably the brand and the creator's name). */
 extern u8 gSaveBrand[];
-extern u8 target_021a2d5f[];
+extern u8 gPlayerName[];
 extern s32 gEditLock;
 extern u8 gBackupDevice[];
-extern u8 target_021b5e14[];        /* workBuffers[1] + 0xF0: CreationHeader.deviceId */
+extern u8 PressMakerSlotEditOrNew_bss_021b5e14[];        /* workBuffers[1] + 0xF0: CreationHeader.deviceId */
 extern u8 gMessageBank[];
 extern u8 target_021c3d24[];        /* gMakerMaticGameE000 */
 void CopyCreationToWorkBuffer(u8 *, u8 *, s32);
@@ -71,7 +75,7 @@ void ReadBackupChipId(u8 *, u8 *);
 void StartMotionDelay(SceneList *, s32);
 void SetMotionReverse(MakerMaticSprite *, s32);
 void SetControlVisibility(MakerMaticSprite *, s32);
-void JumpObjectMotionForward(MakerMaticSprite *);
+void JumpObjectMotionToForwardEnd(MakerMaticSprite *);
 u8 *GetMessageString(u8 *, s32);
 void SetHelpText(u8 *, u8 *);
 }
@@ -120,12 +124,12 @@ static inline void NewComic(u8 *buffer, u8 *save)
 extern "C" void PressMakerSlotEditOrNew(MakerMatic *scene, MakerMaticSprite *button)
 {
     if (!MENU_CONTROL_BITS(&scene->lengthList)->visible) {
-        target_021cb854[gMakerMaticKind] = gMakerMaticSlot;
+        PressMakerSlotEditOrNew_bss_021cb854[gMakerMaticKind] = gMakerMaticSlot;
         CopyCreationToWorkBuffer(gSaveManager, scene->slotData[gMakerMaticSlot], gMakerMaticKind);
         if (IsCreationHeaderValid(scene->slotData[gMakerMaticSlot]) != 0) {
             ShowButtonStateAndPlaySound(scene, button, 0, 1, 0);
             StartDisplayFade(&scene->fade, SCENE_FADE_OUT, 0x10, 1, 1);
-            u8 *work = (u8 *)&target_021b5d24;
+            u8 *work = (u8 *)&gWorkCreation;
             work[HEADER_A5] = 0;
             *(s16 *)(work + HEADER_D8) = 0;
             switch (gMakerMaticKind) {
@@ -141,7 +145,7 @@ extern "C" void PressMakerSlotEditOrNew(MakerMatic *scene, MakerMaticSprite *but
             MemCopyAsm(gSaveBrand, creation + HEADER_TEXT35, HEADER_TEXT_LENGTH);
             creation = *writeRecord;
             creation[HEADER_TEXT48 + HEADER_TEXT_LENGTH - 1] = 0;
-            MemCopyAsm(target_021a2d5f, creation + HEADER_TEXT48, HEADER_TEXT_LENGTH);
+            MemCopyAsm(gPlayerName, creation + HEADER_TEXT48, HEADER_TEXT_LENGTH);
             FreeSavedCreationCopy(gSaveManager);
             KeepSavedCreationCopy(gSaveManager, work, gMakerMaticKind);
             gEditLock = 0;
@@ -153,19 +157,19 @@ extern "C" void PressMakerSlotEditOrNew(MakerMatic *scene, MakerMaticSprite *but
         u8 *work;
         switch (gMakerMaticKind) {
         case MAKERMATIC_KIND_GAME:
-            work = (u8 *)&target_021b5d24;
+            work = (u8 *)&gWorkCreation;
             NewGame(work, save);
-            ReadBackupChipId(gBackupDevice, target_021b5e14);
+            ReadBackupChipId(gBackupDevice, PressMakerSlotEditOrNew_bss_021b5e14);
             break;
         case MAKERMATIC_KIND_RECORD:
-            work = (u8 *)&target_021b5d24;
+            work = (u8 *)&gWorkCreation;
             NewRecord(work, save);
-            ReadBackupChipId(gBackupDevice, target_021b5e14);
+            ReadBackupChipId(gBackupDevice, PressMakerSlotEditOrNew_bss_021b5e14);
             break;
         case MAKERMATIC_KIND_COMIC:
-            work = (u8 *)&target_021b5d24;
+            work = (u8 *)&gWorkCreation;
             NewComic(work, save);
-            ReadBackupChipId(gBackupDevice, target_021b5e14);
+            ReadBackupChipId(gBackupDevice, PressMakerSlotEditOrNew_bss_021b5e14);
             break;
         }
         scene->base.control.flags |= SCENE_CONTROL_LOCKED;
@@ -175,14 +179,14 @@ extern "C" void PressMakerSlotEditOrNew(MakerMatic *scene, MakerMaticSprite *but
         gMakerMaticLabel = MAKERMATIC_LABEL_NEW;
         SetMotionReverse(&scene->slotButtons[MAKERMATIC_SLOT_BACK], 0);
         SetControlVisibility(&scene->slotButtons[MAKERMATIC_SLOT_CANCEL], 1);
-        JumpObjectMotionForward(&scene->slotButtons[MAKERMATIC_SLOT_CANCEL]);
+        JumpObjectMotionToForwardEnd(&scene->slotButtons[MAKERMATIC_SLOT_CANCEL]);
         SetMotionReverse(&scene->slotButtons[MAKERMATIC_SLOT_CANCEL], 1);
         SetMotionReverse(&scene->slotButtons[MAKERMATIC_SLOT_LABEL], 0);
         scene->slotButtons[MAKERMATIC_SLOT_IMPORT].active = 0;
         u8 *help = GetMessageString(gMessageBank, gMakerMaticKind + MAKERMATIC_HELP_NAME);
         SetHelpText(scene->base.helpText, help);
         FreeSavedCreationCopy(gSaveManager);
-        KeepSavedCreationCopy(gSaveManager, (u8 *)&target_021b5d24, gMakerMaticKind);
+        KeepSavedCreationCopy(gSaveManager, (u8 *)&gWorkCreation, gMakerMaticKind);
     } else {
         scene->base.control.flags |= SCENE_CONTROL_LOCKED;
         target_021c3d24[MAKERMATIC_GAME_LENGTH_BYTE] = (u8)scene->length;

@@ -7,6 +7,8 @@
 #define gMusicSong target_021a2c1c
 #define SetControlVisibility target_0200ea20
 #define _s32_div_f target_020b3f68
+#define UpdatePagedArrangementScore_data_021fef88 target_021fef88
+#define UpdatePagedArrangementScore_data_021fefcc target_021fefcc
 #define UpdateTrackNoteIndicator target_021f706c
 /* NAMES END */
 typedef unsigned int u32;
@@ -24,9 +26,9 @@ extern "C" int _s32_div_f(int, int);
 extern "C" Scroll gScreens;
 extern "C" s32 gArrangementHighlightedSlot; /* pattern shown */
 extern "C" MusicSong *gMusicSong;
-extern "C" const Marks target_021fef88;   /* initial marker x per lane */
+extern "C" const Marks UpdatePagedArrangementScore_data_021fef88;   /* initial marker x per lane */
 extern "C" const s16 target_021fef9c[];   /* first animation per lane */
-extern "C" const s32 target_021fefcc[];   /* x offset per step of a beat */
+extern "C" const s32 UpdatePagedArrangementScore_data_021fefcc[];   /* x offset per step of a beat */
 extern "C" void SetSpriteAnimationIndex(void *, s16);
 extern "C" void SetControlVisibility(void *, int);
 extern "C" void UpdateTrackNoteIndicator(void *, int, int, int);
@@ -91,7 +93,7 @@ extern "C" void UpdatePagedArrangementScore(u8 *scene)
 
     first = gArrangementHighlightedSlot * 8;
     x0 = 0xf - gScreens.x;
-    marks = target_021fef88;
+    marks = UpdatePagedArrangementScore_data_021fef88;
     st = scene + 0x1c000;
     for (i = 0; i < 11; i++) {
         int x = i * 0x18 + x0;
@@ -122,7 +124,7 @@ extern "C" void UpdatePagedArrangementScore(u8 *scene)
             for (k = 0; k < 4; k++) {
                 if (bits & (1 << k)) {
                     if (k + beat * 4 == *(s32 *)(st + 0x5f0) && marks.lane[j] == -1)
-                        marks.lane[j] = target_021fefcc[k] + x;
+                        marks.lane[j] = UpdatePagedArrangementScore_data_021fefcc[k] + x;
                 } else if (st[0x5d0] != 0) {
                     if (k + beat * 4 == *(s32 *)(st + 0x5f0) && *(s32 *)(st + 0x5cc) == 1)
                         st[0x5d3] = 1;

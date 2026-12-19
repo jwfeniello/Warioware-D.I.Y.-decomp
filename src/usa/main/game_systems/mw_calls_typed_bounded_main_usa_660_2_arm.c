@@ -3,18 +3,18 @@
 #define gSaveManagerHigh target_021cad24
 #define DrawSpriteText_0203753c target_0203753c
 /* NAMES END */
-typedef unsigned int u32;
-typedef unsigned char u8;
+#include "wwdiy/menu_ui.h"
+#include "wwdiy/save.h"
 
-extern u8 gSaveManagerHigh[];
-extern void DrawSpriteText_0203753c();
+extern SaveManagerHigh gSaveManagerHigh;
+void DrawSpriteText_0203753c(MenuSprite *label, const u8 *text);
 
-void  DrawWorkCreationTitle(void *a1)
+/* Writes the title of the creation being edited on a sprite. Its end is made
+ * sure of first. */
+void DrawWorkCreationTitle(MenuSprite *label)
 {
-  int *v1; 
+    u8 *title = gSaveManagerHigh.writeRecord->title;
 
-  v1 = (int *)((*(u32 *)(gSaveManagerHigh + 0xb2c)) + 28);
-  *(u8 *)((*(u32 *)(gSaveManagerHigh + 0xb2c)) + 52) = 0;
-  DrawSpriteText_0203753c((int)a1, v1);
+    gSaveManagerHigh.writeRecord->title[SAVE_GAME_NAME_BYTES - 1] = 0;
+    DrawSpriteText_0203753c(label, title);
 }
-

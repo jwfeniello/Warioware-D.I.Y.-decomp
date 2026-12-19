@@ -10,11 +10,11 @@
 #define AnimateEditorControl target_02204bf0
 #define gNoCallback target_020bfc00
 #define PlaySoundEffect target_02005ba4
-#define StopSoundHandle_02005be0 target_02005be0
+#define StopSoundPlayer target_02005be0
 #define PlayMotionWithCallback target_0200ee5c
 #define MoveDisplayObjectTo target_0200f084
-#define SlideEditorListPanels target_021fbc8c
-#define SetEditorInputMode2 target_02204418
+#define PlaceEditorListPanels target_021fbc8c
+#define SetEditorBgMode2 target_02204418
 /* NAMES END */
 typedef int s32;
 typedef unsigned short u16;
@@ -25,14 +25,14 @@ typedef unsigned char u8;
 extern EditorCallback gNoCallback;  /* the empty callback */
 s16 GetEditorToolbarOffset(MicrogameEditor *);
 void PlaySoundEffect(unsigned char *player, s32 sound);
-void StopSoundHandle_02005be0(unsigned char *handle, s32);
+void StopSoundPlayer(unsigned char *handle, s32);
 void SetControlVisibility(void *control, s32 visible);
 void SetMotionReverse(void *control, s32 active);
 void PlayMotionWithCallback(EditorPanel *, s32 slot, EditorCallback callback);
 void MoveDisplayObjectTo(EditorPanel *, s16 x, s32 y, u16, u8);
 void ReturnMessageBar(MicrogameEditor *);
-void SlideEditorListPanels(MicrogameEditor *, s32, s32 closingSetup);
-void SetEditorInputMode2(MicrogameEditor *);
+void PlaceEditorListPanels(MicrogameEditor *, s32, s32 closingSetup);
+void SetEditorBgMode2(MicrogameEditor *);
 void AnimateEditorPanel(MicrogameEditor *);
 void RedrawSetupTextAndLowerPreview(MicrogameEditor *);
 void AnimateEditorControl(MicrogameEditor *);
@@ -64,7 +64,7 @@ void BeginEditorPanelCloseTransition(MicrogameEditor *editor) {
         closingSetup = 0;
     }
     editor->control.flags |= CONTROL_BUSY;
-    SetEditorInputMode2(editor);
+    SetEditorBgMode2(editor);
     switch (editor->state.current) {
     case EDITOR_START_ATTACH_OBJECT:
     case EDITOR_CONTACT_OBJECT:
@@ -85,7 +85,7 @@ void BeginEditorPanelCloseTransition(MicrogameEditor *editor) {
         AnimateEditorPanel(editor);
     }
     AnimateEditorControl(editor);
-    SlideEditorListPanels(editor, 1, closingSetup);
+    PlaceEditorListPanels(editor, 1, closingSetup);
     ReturnMessageBar(editor);
     SetMotionReverse(&editor->sceneControlC84, 0);
     SetMotionReverse(&editor->controls2AC8[0], 0);
@@ -129,5 +129,5 @@ void BeginEditorPanelCloseTransition(MicrogameEditor *editor) {
     SetControlVisibility(&editor->directionPanel, 0);
     SetControlVisibility(&editor->speedPanel, 0);
     PlaySoundEffect(editor->soundEffects, SOUND_PANEL_CLOSE);
-    StopSoundHandle_02005be0(editor->sound29E0, 0);
+    StopSoundPlayer(editor->sound29E0, 0);
 }

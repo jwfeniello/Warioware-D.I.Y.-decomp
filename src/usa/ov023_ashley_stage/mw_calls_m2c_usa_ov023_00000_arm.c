@@ -52,6 +52,7 @@ void AshleyStage_OnResult(AshleyStage *stage) {
     ShowAshleySceneryStep(stage, 0, gAshleyCloseScenery, ASHLEY_CLOSE_STEPS);
 }
 
+/* The frames after it: the silhouette goes on shrinking. */
 void AshleyStage_UpdateResult(AshleyStage *stage, int time) {
     ShowAshleySceneryStep(stage, STAGE_TICKS(time), gAshleyCloseScenery, ASHLEY_CLOSE_STEPS);
 }

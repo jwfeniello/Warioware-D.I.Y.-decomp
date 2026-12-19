@@ -8,11 +8,20 @@
 #define AddDisplayChild target_02010eb0
 #define LoadScreenTilemap target_02009380
 #define gEventStageFiles target_020b86a8
+#define str_EventB_NCGR_P_020c2d08 target_020c2d08
 #define SetRomDirectory target_0200136c
 #define LoadPaletteFileForTarget target_02007f08
 #define LoadCharacterGraphicsFile target_020088e0
 #define StartEventScript target_0204ed34
 #define gEventSpriteLayouts target_020b8718
+#define str_Menu_EP target_020c2ce8
+#define str_EventB_NCLR target_020c2cf0
+#define str_EventO_NCLR target_020c2cfc
+#define str_EventO_NCGR_P target_020c2d18
+#define str_Event_NCER target_020c2d28
+#define str_Event_NANR target_020c2d34
+#define str_Menu_Misc_020c2d40 target_020c2d40
+#define str_MBaseWindow1_NSCR target_020c2d4c
 #define LoadCellBankFile target_0200b288
 #define LoadAnimationBankFile target_0200b360
 #define ResetScreenSettings target_02003b50
@@ -42,8 +51,8 @@ extern SceneCallback gEventSceneCallbacks[];
 extern const MenuLayout gEventSpriteLayouts[]; /* the layouts of the 100 pictures */
 /* Folder and file names: Menu/EP, EventB.NCLR, EventO.NCLR, EventB.NCGR.P,
  * EventO.NCGR.P, Event.NCER, Event.NANR, Menu/Misc, MBaseWindow1.NSCR. */
-extern int target_020c2ce8, target_020c2cf0, target_020c2cfc, target_020c2d08, target_020c2d18;
-extern int target_020c2d28, target_020c2d34, target_020c2d40, target_020c2d4c;
+extern int str_Menu_EP, str_EventB_NCLR, str_EventO_NCLR, str_EventB_NCGR_P_020c2d08, str_EventO_NCGR_P;
+extern int str_Event_NCER, str_Event_NANR, str_Menu_Misc_020c2d40, str_MBaseWindow1_NSCR;
 
 int LoadCellBankFile(void *, void *, int);
 int LoadAnimationBankFile(void *, void *, int);
@@ -96,12 +105,12 @@ void LoadEventScene(EventScene *scene) {
     gScreens[SCREEN_MAIN].layers = MAIN_LAYERS;
     gScreens[SCREEN_MAIN].bg1CharBase = 3;
     ApplyDisplaySettings(gScreens);
-    SetRomDirectory(&target_020c2ce8);
-    LoadPaletteFileForTarget(gPalettes, GRAPHICS_MAIN_ENGINE | GRAPHICS_SUB_ENGINE | GRAPHICS_BG, &target_020c2cf0, 0);
-    LoadPaletteFileForTarget(gPalettes, GRAPHICS_MAIN_ENGINE | GRAPHICS_SUB_ENGINE | GRAPHICS_OBJ, &target_020c2cfc, 0);
-    LoadCharacterGraphicsFile(GRAPHICS_MAIN_ENGINE | GRAPHICS_SUB_ENGINE | GRAPHICS_BG, &target_020c2d08, 0, 1);
-    LoadCharacterGraphicsFile(GRAPHICS_MAIN_ENGINE | GRAPHICS_SUB_ENGINE | GRAPHICS_BG | 1, &target_020c2d08, 0, 1);
-    LoadObjCharFile(GRAPHICS_MAIN_ENGINE | GRAPHICS_SUB_ENGINE, &target_020c2d18, 0, 1);
+    SetRomDirectory(&str_Menu_EP);
+    LoadPaletteFileForTarget(gPalettes, GRAPHICS_MAIN_ENGINE | GRAPHICS_SUB_ENGINE | GRAPHICS_BG, &str_EventB_NCLR, 0);
+    LoadPaletteFileForTarget(gPalettes, GRAPHICS_MAIN_ENGINE | GRAPHICS_SUB_ENGINE | GRAPHICS_OBJ, &str_EventO_NCLR, 0);
+    LoadCharacterGraphicsFile(GRAPHICS_MAIN_ENGINE | GRAPHICS_SUB_ENGINE | GRAPHICS_BG, &str_EventB_NCGR_P_020c2d08, 0, 1);
+    LoadCharacterGraphicsFile(GRAPHICS_MAIN_ENGINE | GRAPHICS_SUB_ENGINE | GRAPHICS_BG | 1, &str_EventB_NCGR_P_020c2d08, 0, 1);
+    LoadObjCharFile(GRAPHICS_MAIN_ENGINE | GRAPHICS_SUB_ENGINE, &str_EventO_NCGR_P, 0, 1);
     ResetBackgroundLayers(gBgLayers);
     gBgLayers[0].visible = 1;
     gBgLayers[1].visible = 1;
@@ -117,10 +126,10 @@ void LoadEventScene(EventScene *scene) {
     FillTilemapRange(&gSubBg1, 0);
     LoadScreenTilemap(gBgLayers, gEventStageFiles[0], 0, 0);
     LoadScreenTilemap(&gSubBg0, gEventStageFiles[2], 0, 0);
-    scene->spriteSet.files[0] = (void *)LoadCellBankFile(&scene->spriteSet.cells, &target_020c2d28, 0);
-    scene->spriteSet.files[1] = (void *)LoadAnimationBankFile(&scene->spriteSet.animations, &target_020c2d34, 0);
-    SetRomDirectory(&target_020c2d40);
-    LoadScreenTilemap(&scene->promptFrame, (int)&target_020c2d4c, 0, 0);
+    scene->spriteSet.files[0] = (void *)LoadCellBankFile(&scene->spriteSet.cells, &str_Event_NCER, 0);
+    scene->spriteSet.files[1] = (void *)LoadAnimationBankFile(&scene->spriteSet.animations, &str_Event_NANR, 0);
+    SetRomDirectory(&str_Menu_Misc_020c2d40);
+    LoadScreenTilemap(&scene->promptFrame, (int)&str_MBaseWindow1_NSCR, 0, 0);
     ClearVramTile(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG, 0);
     ClearVramTile(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG | 1, 0);
     ClearVramTile(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG | 2, 0);

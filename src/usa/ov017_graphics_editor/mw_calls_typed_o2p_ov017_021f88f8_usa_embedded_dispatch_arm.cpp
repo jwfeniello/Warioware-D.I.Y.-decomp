@@ -2,7 +2,7 @@
 #define ReleaseObjectMenuResources ov017_021f88f8_usa_embedded_dispatch
 #define gMessageBank target_021a2760
 #define ReleaseImageBuffer target_01ff8364
-#define ReleaseTileBuffer target_02008dec
+#define ReleaseTilemapCells target_02008dec
 #define FreeMessageBank target_0200c390
 #define FreeHeapLocked target_0200274c
 #define DestroySceneWidgetResources target_02035ad4
@@ -15,7 +15,7 @@ typedef unsigned char u8;
 extern u8 gMessageBank[];
 extern "C" void ReleaseImageBuffer(GraphicsSurface *);
 extern "C" void FreeHeapLocked(void *);
-extern "C" void ReleaseTileBuffer(GraphicsImageC *);
+extern "C" void ReleaseTilemapCells(GraphicsImageC *);
 extern "C" void FreeMessageBank(u8 *, s32);
 extern "C" void DestroySceneWidgetResources(void);
 extern "C" void ReleaseKeyboardSprites(GraphicsTextEditor *);
@@ -43,10 +43,10 @@ extern "C" void ReleaseObjectMenuResources(GraphicsObjectMenu *menu) {
     s32 i;
 
     DestroySceneWidgetResources();
-    ReleaseTileBuffer(&menu->tilemaps[0]);
-    ReleaseTileBuffer(&menu->tilemaps[1]);
-    ReleaseTileBuffer(&menu->tilemaps[2]);
-    ReleaseTileBuffer(&menu->tilemaps[5]);
+    ReleaseTilemapCells(&menu->tilemaps[0]);
+    ReleaseTilemapCells(&menu->tilemaps[1]);
+    ReleaseTilemapCells(&menu->tilemaps[2]);
+    ReleaseTilemapCells(&menu->tilemaps[5]);
     ((CallTable9 *)&menu->vtable38)->releaseChildren();
     if (menu->heap24C8 != 0) {
         FreeHeapLocked(menu->heap24C8);

@@ -7,8 +7,8 @@
 #define SetControlVisibility target_0200ea20
 #define StartStatRowsDelay target_021e6574
 #define IsCreationHeaderValid target_0202da58
-#define SetMenuEntryAnimationState target_021eb1ec
-#define SetMenuPanelControlsVisibility target_021e751c
+#define ShowBoothSigns target_021eb1ec
+#define HideShopControls target_021e751c
 #define SetWidgetListVisibility target_020116a4
 #define SetCaseKind target_020422a8
 #define ShowButtonStateAndPlaySound target_02037bd4
@@ -30,7 +30,7 @@ extern MemberCallbackRecord gNoCallback;
 extern u8 gSaveWorkBuffer[];
 extern int gShopKind, gShopOption, gShopEntryMode;
 int IsCreationHeaderValid(u8 *);
-void SetMenuEntryAnimationState(ShopScene *, int, int), SetMenuPanelControlsVisibility(ShopScene *),
+void ShowBoothSigns(ShopScene *, int, int), HideShopControls(ShopScene *),
     SetControlVisibility(void *, int), SetWidgetListVisibility(SceneList *, int),
     SetCaseKind(ShopCase *, int), ShowButtonStateAndPlaySound(ShopScene *, MenuSprite *, int, int, int),
     ShowSelectedMenuMessage(ShopScene *, int),
@@ -54,8 +54,8 @@ void SetMenuEntryAnimationState(ShopScene *, int, int), SetMenuPanelControlsVisi
  * list of the entry mode is refreshed last. */
 extern "C" void SetUpShelfView(ShopScene *scene, int reset, int setup) {
   if (reset) {
-    SetMenuEntryAnimationState(scene, 1, 1);
-    SetMenuPanelControlsVisibility(scene);
+    ShowBoothSigns(scene, 1, 1);
+    HideShopControls(scene);
     SetControlVisibility(&scene->panelList, 1);
     SetWidgetListVisibility(&scene->panelList, 1);
     SetControlVisibility(&scene->shelf, 1);

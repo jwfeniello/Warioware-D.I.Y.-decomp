@@ -6,8 +6,11 @@
 #define DestructDisplayContainer target_02012908
 #define DestructMask target_02045da8
 #define DestructEventProc target_02046c20
-#define DestroySoundHandle target_02005b70
-#define DestroyMemberAt20 target_0200cd04
+#define vtable_CEvent_020c2afc target_020c2afc
+#define vtable_CEvent target_020c2b5c
+#define vtable_CEvent_020c2bcc target_020c2bcc
+#define DestructSoundPlayer target_02005b70
+#define DestructMotion target_0200cd04
 #define DestructSavingWindow target_0203a420
 #define DestructTilemap target_02008c44
 #define DestructSceneBase target_0203553c
@@ -22,11 +25,11 @@ int *DestructDisplayContainer(void *);
 int *DestructMask(void *);
 int *DestructEventProc(void *);
 extern int target_020c295c;        /* the vtables of CEvent's base classes */
-extern int target_020c2afc;        /* CEvent's vtables: the scene, */
-extern int target_020c2b5c;        /* its control (base class at 0x38) */
-extern int target_020c2bcc;        /* and its virtual base Task */
-int DestroySoundHandle(void *);
-int DestroyMemberAt20(void *);
+extern int vtable_CEvent_020c2afc;        /* CEvent's vtables: the scene, */
+extern int vtable_CEvent;        /* its control (base class at 0x38) */
+extern int vtable_CEvent_020c2bcc;        /* and its virtual base Task */
+int DestructSoundPlayer(void *);
+int DestructMotion(void *);
 int DestructSprite(void *);
 int DestructSavingWindow(void *);
 void *DestructTilemap(void *);
@@ -39,14 +42,14 @@ void DestroyArray(void *, int count, int size, void *destructor);
 /* Destroys the tutorial stage (CEvent): frees what it loaded, then its
  * members in reverse order of construction and the scene base. */
 void *DestructEventScene(EventScene *scene) {
-    scene->base.vtable = &target_020c2afc;
-    *(void **)scene->task = &target_020c2bcc;
-    scene->base.control.vtable = &target_020c2b5c;
+    scene->base.vtable = &vtable_CEvent_020c2afc;
+    *(void **)scene->task = &vtable_CEvent_020c2bcc;
+    scene->base.control.vtable = &vtable_CEvent;
     UnloadEventScene(scene);
     DestroyArray(scene->objects, EVENT_OBJECTS, sizeof(EventObject), DestructEventObject);
     DestructEventProc(&scene->script);
-    DestroySoundHandle(scene->fade.sound);
-    DestroyMemberAt20(scene->fade.motion);
+    DestructSoundPlayer(scene->fade.sound);
+    DestructMotion(scene->fade.motion);
     DestructMask(&scene->mask);
     DestructSprite(&scene->hand);
     DestructSavingWindow(&scene->savingSprite);
@@ -59,14 +62,14 @@ void *DestructEventScene(EventScene *scene) {
 
 /* The same, and frees the scene (the deleting destructor). */
 void *DeleteEventScene(EventScene *scene) {
-    scene->base.vtable = &target_020c2afc;
-    *(void **)scene->task = &target_020c2bcc;
-    scene->base.control.vtable = &target_020c2b5c;
+    scene->base.vtable = &vtable_CEvent_020c2afc;
+    *(void **)scene->task = &vtable_CEvent_020c2bcc;
+    scene->base.control.vtable = &vtable_CEvent;
     UnloadEventScene(scene);
     DestroyArray(scene->objects, EVENT_OBJECTS, sizeof(EventObject), DestructEventObject);
     DestructEventProc(&scene->script);
-    DestroySoundHandle(scene->fade.sound);
-    DestroyMemberAt20(scene->fade.motion);
+    DestructSoundPlayer(scene->fade.sound);
+    DestructMotion(scene->fade.motion);
     DestructMask(&scene->mask);
     DestructSprite(&scene->hand);
     DestructSavingWindow(&scene->savingSprite);

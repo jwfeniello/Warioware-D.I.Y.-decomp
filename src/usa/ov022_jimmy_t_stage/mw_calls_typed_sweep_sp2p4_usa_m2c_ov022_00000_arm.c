@@ -8,7 +8,7 @@
 #define DestructTilemap target_02008c44
 #define DestructImageBuffer target_01ff81fc
 #define ConstructTask target_0200138c
-#define InitSoundHandle target_02005b54
+#define ConstructSoundPlayer target_02005b54
 /* NAMES END */
 #include "wwdiy/jimmy_t_stage.h"
 
@@ -17,7 +17,7 @@
 void ConstructImageBuffer();
 void DestructImageBuffer();
 void ConstructTask();
-void InitSoundHandle();
+void ConstructSoundPlayer();
 void ConstructSpriteB();
 void DestructSprite();
 void ConstructArrayElements();
@@ -44,7 +44,7 @@ void *ConstructJimmyTStage(JimmyTStage *stage) {
     ConstructArrayElements(stage->sparkles, JIMMY_SPARKLES, sizeof(StageSprite), ConstructSpriteB, DestructSprite);
     ConstructSpriteB(&stage->hair);
     ConstructSpriteB(&stage->banner);
-    InitSoundHandle(stage->sound);
+    ConstructSoundPlayer(stage->sound);
     ConstructSpriteB(&stage->introHand);
     ConstructSpriteB(&stage->introWords);
     ConstructSpriteB(&stage->logo);

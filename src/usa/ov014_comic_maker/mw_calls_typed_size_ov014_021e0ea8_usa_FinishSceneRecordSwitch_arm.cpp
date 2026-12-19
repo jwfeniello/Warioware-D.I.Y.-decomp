@@ -4,7 +4,7 @@
 #define CopyComicPanelFrom target_021e2498
 #define StartMotionDelay target_0200f274
 #define StartDisplayFade target_02012198
-#define ResetMenuSoundState target_02005f8c
+#define StopMusic target_02005f8c
 /* NAMES END */
 #include "generated/member_callback.h"
 #include "wwdiy/comic_home.h"
@@ -16,7 +16,7 @@ extern u8 gComicImporting, gComicImportSource[], gComicWork[],
     gSaveManagerHigh[], gSound[];
 extern MemberCallbackRecord gComicHomeCallbacks[COMIC_HOME_CALLBACKS];
 void CopyComicPanelFrom(ComicHome *, u8 *, int, int), StartMotionDelay(SceneList *, int),
-    StartDisplayFade(SceneFade *, int, int, int, int), ResetMenuSoundState(u8 *, int);
+    StartDisplayFade(SceneFade *, int, int, int, int), StopMusic(u8 *, int);
 }
 
 /* "Import this panel?" answered yes (COMIC_CB_IMPORT, proposed
@@ -34,5 +34,5 @@ extern "C" void ov014_021e0ea8_usa_FinishSceneRecordSwitch(ComicHome *home) {
   action.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
   *(MemberCallbackRecord *)&home->base.control.done = action;
   StartDisplayFade(&home->fade, COMIC_FADE_OUT, COMIC_FADE_FRAMES, 1, 1);
-  ResetMenuSoundState(gSound, COMIC_MUSIC_FADE_FRAMES);
+  StopMusic(gSound, COMIC_MUSIC_FADE_FRAMES);
 }

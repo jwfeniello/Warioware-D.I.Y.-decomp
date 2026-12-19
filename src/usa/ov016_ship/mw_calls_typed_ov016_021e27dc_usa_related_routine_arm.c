@@ -2,6 +2,7 @@
 #define FinishShipFadeIn ov016_021e27dc_usa_related_routine
 #define gNoCallback target_020bfc00
 #define gTypeInfoCDisplayObject target_020c0544
+#define typeinfo_CDisplayObjectFade target_020c0570
 #define DynamicCast target_020b6384
 /* NAMES END */
 #include "wwdiy/ship_screen.h"
@@ -9,7 +10,7 @@
 
 extern SceneCallback gNoCallback;
 extern int gTypeInfoCDisplayObject;
-extern int target_020c0570;
+extern int typeinfo_CDisplayObjectFade;
 SceneFade *DynamicCast(SceneFade *, int *, int *, int);
 
 /* SHIP_CB_FADE_IN_DONE, the fade's `done` after a page faded in: puts the
@@ -18,7 +19,7 @@ SceneFade *DynamicCast(SceneFade *, int *, int *, int);
 void FinishShipFadeIn(ShipScreen *ship, SceneFade *fade) {
     SceneFade *item = fade;
     if (item != NULL) {
-        item = DynamicCast(item, &gTypeInfoCDisplayObject, &target_020c0570, -1);
+        item = DynamicCast(item, &gTypeInfoCDisplayObject, &typeinfo_CDisplayObjectFade, -1);
     }
     if (item == NULL) {
         return;

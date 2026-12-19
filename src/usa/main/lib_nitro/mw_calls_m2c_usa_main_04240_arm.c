@@ -1,11 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CallWithZeroFlag3 main_0209ef90_usa_m2c
-#define CallWithZeroFlag main_0209ee5c_usa_m2c
-#define CallWithOneFlag main_0209f218_usa_m2c
-#define ValidateWirelessParams main_0209f16c_usa_m2c
+#define WM_Enable main_0209ee5c_usa_m2c
+#define WM_StartParent main_0209f218_usa_m2c
+#define WmCheckParentParameter main_0209f16c_usa_m2c
 #define StartWirelessScanRequest target_0209ee6c
-#define SendWirelessCommand04 target_0209efb8
-#define SendWirelessCommand08 target_0209f1bc
+#define WMi_InitializeEx target_0209efb8
+#define WMi_StartParentEx target_0209f1bc
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -15,22 +15,22 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
  StartWirelessScanRequest();
- SendWirelessCommand04();
- SendWirelessCommand08();
+ WMi_InitializeEx();
+ WMi_StartParentEx();
 
 void CallWithZeroFlag3(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    SendWirelessCommand04(arg0, arg1, arg2, 0U);
+    WMi_InitializeEx(arg0, arg1, arg2, 0U);
 }
 
-void CallWithZeroFlag(M2C_UNK arg0) {
+void WM_Enable(M2C_UNK arg0) {
     StartWirelessScanRequest(arg0, 0U);
 }
 
-void CallWithOneFlag(M2C_UNK arg0) {
-    SendWirelessCommand08(arg0, (u16 *)1);
+void WM_StartParent(M2C_UNK arg0) {
+    WMi_StartParentEx(arg0, (u16 *)1);
 }
 
-s32 ValidateWirelessParams(u16 *arg0) {
+s32 WmCheckParentParameter(u16 *arg0) {
     u16 temp_r0;
     u16 temp_r1;
 

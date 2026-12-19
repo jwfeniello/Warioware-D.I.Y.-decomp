@@ -15,6 +15,7 @@
 #define IsCreationHeaderChecksumValid target_0202d95c
 #define IsCreationHeaderValid target_0202da58
 #define ClearCreationHeader target_0202d760
+#define LoadCreation_data_020c0e00 target_020c0e00
 /* NAMES END */
 // Loads a creation into `buffer`. Where it comes from depends on `source`:
 // a built-in file of the ROM, a header kept by the save manager, the work
@@ -27,7 +28,7 @@ typedef unsigned int u32;
 typedef int s32;
 
 #define gBackupDevice target_0219f920  // cartridge backup (save) device
-#define gLoadResources target_020c0e00 // passed to SetRomDirectory first
+#define gLoadResources LoadCreation_data_020c0e00 // passed to SetRomDirectory first
 extern "C" {
 extern u8 gLoadResources[];
 extern u8 gBackupDevice[];
@@ -93,6 +94,7 @@ struct HeaderCopy {
 };
 
 #pragma always_inline on
+// Notes that a card read is going on (UpdateSaveLoad waits for it).
 static inline void SetBusy(SaveManager *manager) { manager->loadState = SAVE_LOAD_CARD; }
 
 // Reads creation `id` of `kind` from its cartridge block: in a card thread

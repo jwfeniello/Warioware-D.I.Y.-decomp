@@ -7,7 +7,7 @@ typedef unsigned short u16;
 
 /* Starts playing back `count` recorded touch samples in place of the
  * touch input, after moving each by (dx, dy). `loop` is stored in
- * playbackLoop (probably whether it repeats). */
+ * samplesPerFrame (probably whether it repeats). */
 void StartTouchPlayback(TouchInput *touch, TouchSample *samples, int count, int loop, int dx, int dy)
 {
   int i;
@@ -20,6 +20,6 @@ void StartTouchPlayback(TouchInput *touch, TouchSample *samples, int count, int 
   touch->playback = samples;
   touch->playbackPosition = 0;
   touch->playbackLength = count;
-  touch->playbackLoop = loop;
+  touch->samplesPerFrame = loop;
   touch->playing = 1;
 }

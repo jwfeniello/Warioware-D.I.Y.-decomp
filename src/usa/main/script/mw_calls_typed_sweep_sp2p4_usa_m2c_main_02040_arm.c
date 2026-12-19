@@ -11,6 +11,9 @@
 #define ConstructMask target_02045d24
 #define ConstructEventProc target_02046ad8
 #define ConstructEventObject target_0204f474
+#define vtable_CEvent_020c2afc target_020c2afc
+#define vtable_CEvent target_020c2b5c
+#define vtable_CEvent_020c2bcc target_020c2bcc
 #define DestructSprite target_02012898
 #define DestructEventObject target_0204d470
 /* NAMES END */
@@ -30,9 +33,9 @@ void ConstructEventProc();
 void ConstructArrayElements();
 int ConstructEventObject();       /* CEventObj's constructor */
 extern int target_020c295c;        /* the vtables of CEvent's base classes */
-extern int target_020c2afc;        /* CEvent's vtables: the scene, */
-extern int target_020c2b5c;        /* its control (base class at 0x38) */
-extern int target_020c2bcc;        /* and its virtual base Task */
+extern int vtable_CEvent_020c2afc;        /* CEvent's vtables: the scene, */
+extern int vtable_CEvent;        /* its control (base class at 0x38) */
+extern int vtable_CEvent_020c2bcc;        /* and its virtual base Task */
 void DestructSprite();
 void DestructEventObject();
 
@@ -40,9 +43,9 @@ void DestructEventObject();
 EventScene *ConstructEventScene(EventScene *scene) {
     ConstructTask(scene->task);
     ConstructSceneBase(scene, &target_020c295c);
-    scene->base.vtable = &target_020c2afc;
-    *(void **)scene->task = &target_020c2bcc;
-    scene->base.control.vtable = &target_020c2b5c;
+    scene->base.vtable = &vtable_CEvent_020c2afc;
+    *(void **)scene->task = &vtable_CEvent_020c2bcc;
+    scene->base.control.vtable = &vtable_CEvent;
     ConstructTilemap(&scene->promptFrame);
     ConstructDisplayContainerB(&scene->spriteList);
     ConstructArrayElements(scene->sprites, EVENT_SPRITES, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);

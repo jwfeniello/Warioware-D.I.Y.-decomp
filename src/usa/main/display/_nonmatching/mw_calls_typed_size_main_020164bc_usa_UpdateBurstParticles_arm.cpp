@@ -41,6 +41,9 @@ extern "C" u8 gRandom[];
 extern "C" int FX_Sqrt(int);
 extern "C" void DrawCanvasLine(Burst *, int, int, int, int, int);
 
+/* One frame of the canvas clear with lines that shoot out from the middle in all
+ * directions, drawn in the blank colour; wave after wave, each with more speed.
+ * Returns 1 after the last. */
 extern "C" int UpdateBurstParticles(Burst *b) {
   int i = 0;
   if (b->speed == 0) {

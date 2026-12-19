@@ -3,6 +3,8 @@
 #define gMusicSong target_021a2c1c
 #define IsArrangementPlaying target_021f7940
 #define SetControlVisibility target_0200ea20
+#define UpdateScrollingArrangementScore_data_021fefb0 target_021fefb0
+#define UpdateScrollingArrangementScore_data_021fefbc target_021fefbc
 #define gScreens target_020c94f4
 #define IsArrangementHighlighting target_021f7928
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -19,9 +21,9 @@ struct Marks {
   short lane[5];
 };
 extern "C" {
-extern const Marks target_021fefb0;    /* initial marker x per lane */
+extern const Marks UpdateScrollingArrangementScore_data_021fefb0;    /* initial marker x per lane */
 extern const short target_021fef9c[];  /* first animation per lane */
-extern const int target_021fefbc[];    /* x offset per step of a beat */
+extern const int UpdateScrollingArrangementScore_data_021fefbc[];    /* x offset per step of a beat */
 extern MusicSong *gMusicSong;
 extern u8 gScreens[];
 int IsArrangementPlaying(u8 *);
@@ -101,7 +103,7 @@ extern "C" void UpdateScrollingArrangementScore(u8 *scene) {
     left += BEAT_WIDTH;
   }
 
-  Marks marks = target_021fefb0;
+  Marks marks = UpdateScrollingArrangementScore_data_021fefb0;
   for (int col = 0; col < COLUMNS; ++col) {
     short cx = col * BEAT_WIDTH + left;
     for (int lane = 0; lane < LANES; ++lane) {
@@ -127,7 +129,7 @@ extern "C" void UpdateScrollingArrangementScore(u8 *scene) {
       for (int bit = 0; bit < 4; ++bit) {
         if (notes & (1 << bit)) {
           if (bit + beat * 4 == INT_AT(0x1c5f0) && marks.lane[lane] == -1)
-            marks.lane[lane] = target_021fefbc[bit] + cx;
+            marks.lane[lane] = UpdateScrollingArrangementScore_data_021fefbc[bit] + cx;
         } else if (scene[0x1c5d0] && bit + beat * 4 == INT_AT(0x1c5f0) && INT_AT(0x1c5cc) == 1)
           scene[0x1c5d3] = 1;
       }

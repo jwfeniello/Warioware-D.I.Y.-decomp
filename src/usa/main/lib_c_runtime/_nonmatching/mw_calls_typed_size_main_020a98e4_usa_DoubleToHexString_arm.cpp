@@ -1,5 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DoubleToHexString main_020a98e4_usa_DoubleToHexString
+#define double2hex main_020a98e4_usa_DoubleToHexString
+#define __num2dec target_020b0ed0
+#define fabs target_020afb18
+#define long2str target_020a939c
+#define str_0x0p0 target_020c8330
+#define str_INF target_020c8338
+#define str_inf target_020c8340
+#define str_NAN_020c8350 target_020c8350
+#define str_nan target_020c8358
 /* NAMES END */
 typedef unsigned char u8;
 
@@ -29,21 +37,21 @@ struct Decimal {
 };
 
 extern "C" {
-void target_020b0ed0(DecForm *, double, Decimal *);
-double target_020afb18(double);
-char *target_020a939c(long, char *, PrintFormat);
-extern const char target_020c8330[]; // "0x0p0"
-extern const char target_020c8338[]; // "-INF"
-extern const char target_020c8340[]; // "-inf"
+void __num2dec(DecForm *, double, Decimal *);
+double fabs(double);
+char *long2str(long, char *, PrintFormat);
+extern const char str_0x0p0[]; // "0x0p0"
+extern const char str_INF[]; // "-INF"
+extern const char str_inf[]; // "-inf"
 extern const char target_020c8348[]; // "INF"
 extern const char target_020c834c[]; // "inf"
-extern const char target_020c8350[]; // "-NAN"
-extern const char target_020c8358[]; // "-nan"
+extern const char str_NAN_020c8350[]; // "-NAN"
+extern const char str_nan[]; // "-nan"
 extern const char target_020c8360[]; // "NAN"
 extern const char target_020c8364[]; // "nan"
 }
 
-extern "C" char *DoubleToHexString(double num, char *buff,
+extern "C" char *double2hex(double num, char *buff,
                                                      PrintFormat format) {
   if (format.precision > 0x1fd)
     return 0;
@@ -53,14 +61,14 @@ extern "C" char *DoubleToHexString(double num, char *buff,
   int n;
   form.style = 0;
   form.digits = 0x20;
-  target_020b0ed0(&form, num, &dec);
-  if (target_020afb18(num) == 0.0)
-    { text = target_020c8330; n = 6; goto copy; }
+  __num2dec(&form, num, &dec);
+  if (fabs(num) == 0.0)
+    { text = str_0x0p0; n = 6; goto copy; }
   if (dec.text[0] == 'I') {
     if (dec.sgn) {
       if (format.conversion == 'A')
-        { text = target_020c8338; n = 5; goto copy; }
-      { text = target_020c8340; n = 5; goto copy; }
+        { text = str_INF; n = 5; goto copy; }
+      { text = str_inf; n = 5; goto copy; }
     }
     if (format.conversion == 'A')
       { text = target_020c8348; n = 4; goto copy; }
@@ -69,8 +77,8 @@ extern "C" char *DoubleToHexString(double num, char *buff,
   if (dec.text[0] == 'N') {
     if (dec.sgn) {
       if (format.conversion == 'A')
-        { text = target_020c8350; n = 5; goto copy; }
-      { text = target_020c8358; n = 5; goto copy; }
+        { text = str_NAN_020c8350; n = 5; goto copy; }
+      { text = str_nan; n = 5; goto copy; }
     }
     if (format.conversion == 'A')
       { text = target_020c8360; n = 4; goto copy; }
@@ -93,7 +101,7 @@ extern "C" char *DoubleToHexString(double num, char *buff,
     b[7 - i] = t;
   }
   long exp = (((b[1] << 17) | (b[0] << 25)) >> 21) & 0x7ff;
-  char *p = target_020a939c(exp - 0x3ff, buff, expfmt);
+  char *p = long2str(exp - 0x3ff, buff, expfmt);
   *--p = format.conversion == 'a' ? 'p' : 'P';
   int bit = format.precision * 4 + 11;
   for (int n = format.precision; n >= 1; n--) {

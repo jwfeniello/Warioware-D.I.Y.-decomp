@@ -6,13 +6,16 @@
 #define DestructSprite target_02012898
 #define ConstructImageBuffer target_01ff81c4
 #define ConstructTilemap target_02008c18
-#define InitSoundHandle target_02005b54
+#define ConstructSoundPlayer target_02005b54
 #define DestructTilemap target_02008c44
 #define DestructImageBuffer target_01ff81fc
-#define DestroySoundHandle target_02005b70
+#define DestructSoundPlayer target_02005b70
 #define ConstructDisplayButton target_02011b58
 #define DestructDisplayContainer target_02012908
 #define DestructDisplayButton target_020129c0
+#define vtable_CGTHome_021ed6e0 target_021ed6e0
+#define vtable_CGTHome target_021ed740
+#define vtable_CGTHome_021ed7b0 target_021ed7b0
 #define ConstructRadioButtonContainer target_02011bc0
 #define ConstructDisplayFade target_02011f90
 #define ConstructTempoTiming target_020346c0
@@ -31,8 +34,8 @@ typedef unsigned char u8;
 typedef s32 ArrayElement();
 extern ArrayElement ConstructImageBuffer;
 extern ArrayElement DestructImageBuffer;
-extern ArrayElement InitSoundHandle;
-extern ArrayElement DestroySoundHandle;
+extern ArrayElement ConstructSoundPlayer;
+extern ArrayElement DestructSoundPlayer;
 extern ArrayElement ConstructTilemap;
 extern ArrayElement DestructTilemap;
 extern ArrayElement ConstructDisplayContainerB;
@@ -44,9 +47,9 @@ extern ArrayElement DestructDisplayButton;
 /* The vtables: the scene base's construction table, the scene, its
  * control (0x38) and its virtual base (0x29EAC). */
 extern u8 target_021ed184[];
-extern u8 target_021ed6e0[];
-extern u8 target_021ed740[];
-extern u8 target_021ed7b0[];
+extern u8 vtable_CGTHome_021ed6e0[];
+extern u8 vtable_CGTHome[];
+extern u8 vtable_CGTHome_021ed7b0[];
 extern void * ConstructRadioButtonContainer();
 extern void * ConstructDisplayFade();
 extern void * ConstructTempoTiming();
@@ -70,9 +73,9 @@ MicrogameMaker * ConstructMicrogameMaker(MicrogameMaker *scene)
 
   ConstructTask(&scene->vtable29EAC);
   ConstructSceneBase(scene, target_021ed184);
-  scene->base.vtable = target_021ed6e0;
-  scene->vtable29EAC = target_021ed7b0;
-  scene->base.control.vtable = target_021ed740;
+  scene->base.vtable = vtable_CGTHome_021ed6e0;
+  scene->vtable29EAC = vtable_CGTHome_021ed7b0;
+  scene->base.control.vtable = vtable_CGTHome;
   ConstructArrayElements(scene->animationFrames, 4, sizeof(CanvasSurface), ConstructImageBuffer, DestructImageBuffer);
   ConstructImageBuffer(&scene->promptImage);
   ConstructImageBuffer(&scene->backgroundPicture);
@@ -96,10 +99,10 @@ MicrogameMaker * ConstructMicrogameMaker(MicrogameMaker *scene)
   ConstructTilemap(&scene->spendTiles);
   ConstructTilemap(&scene->refundTiles);
   ConstructArrayElements(scene->blinkTilemaps, 2, sizeof(MakerTilemap), ConstructTilemap, DestructTilemap);
-  InitSoundHandle(scene->sound);
-  InitSoundHandle(scene->sound2864);
-  ConstructArrayElements(scene->trackSounds, 4, 8, InitSoundHandle, DestroySoundHandle);
-  InitSoundHandle(scene->drumSound);
+  ConstructSoundPlayer(scene->sound);
+  ConstructSoundPlayer(scene->sound2864);
+  ConstructArrayElements(scene->trackSounds, 4, 8, ConstructSoundPlayer, DestructSoundPlayer);
+  ConstructSoundPlayer(scene->drumSound);
   ConstructRadioButtonContainer(&scene->tabGroup);
   ConstructArrayElements(scene->tabButtons, MAKER_TABS, sizeof(MakerButton), ConstructDisplayButton, DestructDisplayButton);
   ConstructDisplayContainerB(&scene->gameButtonList);

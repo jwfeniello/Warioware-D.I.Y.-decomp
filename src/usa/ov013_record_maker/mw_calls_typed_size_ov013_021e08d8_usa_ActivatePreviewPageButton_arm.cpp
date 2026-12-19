@@ -3,9 +3,9 @@
 #define ShowButtonStateAndPlaySound target_02037bd4
 #define gSound target_020ca010
 #define gEditLock target_021a2c24
-#define HideBgLayers_021e1984 target_021e1984
+#define StopRecordPreviewVoices target_021e1984
 #define StartMotionDelay target_0200f274
-#define ResetMenuSoundState target_02005f8c
+#define StopMusic target_02005f8c
 #define StartDisplayFade target_02012198
 /* NAMES END */
 #include "generated/prompt_positions.h"
@@ -14,8 +14,8 @@ extern "C" {
 extern u8 target_0219f010[], gSound[];
 extern int gEditLock;
 extern SceneCallback gRecordHomeHandlers[];
-void HideBgLayers_021e1984(RecordHome *),
-    StartMotionDelay(SceneList *, int), ResetMenuSoundState(u8 *, int),
+void StopRecordPreviewVoices(RecordHome *),
+    StartMotionDelay(SceneList *, int), StopMusic(u8 *, int),
     StartDisplayFade(void *, int, int, int, int);
 }
 
@@ -34,11 +34,11 @@ extern "C" void OnRecordMakeButton(RecordHome *home, RecordHomeSprite *button) {
     home->base.control.flags |= SCENE_CONTROL_LOCKED;
     return;
   }
-  ResetMenuSoundState(gSound, HOME_MUSIC_FADE_FRAMES);
+  StopMusic(gSound, HOME_MUSIC_FADE_FRAMES);
   if (home->playing) {
     home->playing = 0;
     target_0219f010[HOME_SYSTEM_BUSY] = 0;
-    HideBgLayers_021e1984(home);
+    StopRecordPreviewVoices(home);
   }
   if (gEditLock == RECORD_HOME_EDIT_READ_ONLY)
     ShowButtonStateAndPlaySound((u8 *)home, (u8 *)button, 0, 3, 0);

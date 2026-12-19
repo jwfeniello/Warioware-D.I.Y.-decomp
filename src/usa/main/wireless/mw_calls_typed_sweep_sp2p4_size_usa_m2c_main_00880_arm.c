@@ -1,33 +1,28 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define StartChannelReceiveRequest main_0201f680_usa_m2c_sweep_sp2p4_byte_s
-#define MpAssertFailed target_0201856c
-#define ResetChannelState target_0201eb10
-#define RaiseMpError target_0201ef74
-#define Wireless_HandleConnectEvent target_02020334
+#define MpStepConnect main_0201f680_usa_m2c_sweep_sp2p4_byte_s
 #define WM_StartConnectEx target_0209f4e4
+#define ResetMpConnections target_0201eb10
+#define MpAssertFailed target_0201856c
+#define Wireless_OnConnect target_02020334
+#define RaiseMpError target_0201ef74
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/multiplayer_calls.h"
 
- MpAssertFailed();
- ResetChannelState();
- RaiseMpError();
-extern M2C_UNK Wireless_HandleConnectEvent;
-s32 WM_StartConnectEx();
+int WM_StartConnectEx(MpWmCallback callback, const MpFoundParent *parent, const void *ssid,
+                      int powerSave, int authMode);
 
-s32 StartChannelReceiveRequest(void *arg0) {
-    ResetChannelState();
-    if (M2C_FIELD(arg0, u16 *, 0x2374) == 0) {
+/* Step from IDLE to CHILD_CONNECTED: connects to the chosen parent. */
+int MpStepConnect(MpMgr *session)
+{
+    ResetMpConnections(session);
+    if (session->chosenParent.timer == 0) {
         MpAssertFailed(0x1E82);
     }
-    if (WM_StartConnectEx(&Wireless_HandleConnectEvent, ((void *)arg0) + 0x22B4, ((void *)arg0) + 0x1C78, 1, 0) == 2) {
-        return 1;
+    if (WM_StartConnectEx(Wireless_OnConnect, &session->chosenParent, session->pad1C78, 1,
+                          0)
+        == MP_WM_OPERATING) {
+        return MP_STEP_WAITING;
     }
-    RaiseMpError(arg0, 5);
-    return 2;
+    RaiseMpError(session, MP_ERROR_WM_FAILED);
+    return MP_STEP_FAILED;
 }
-

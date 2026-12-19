@@ -6,7 +6,7 @@
 #define ConstructDisplayObjectB target_0200dcd0
 #define ConstructImageBuffer target_01ff81c4
 #define ConstructArrayElements target_020b5f70
-#define InitSoundHandle target_02005b54
+#define ConstructSoundPlayer target_02005b54
 #define ConstructSavingWindow target_02039e10
 #define AllocWithFlags target_02002730
 #define DestructSprite target_02012898
@@ -28,7 +28,7 @@
 #define OperatorNew target_02002840
 #define InitTextStringBuffer target_0200c034
 #define MI_CpuFill8 target_0209561c
-#define ClearQuad_021deefc target_021deefc
+#define ClearCenterSpriteSet target_021deefc
 #define ReplaceCenterLink target_021dfba8
 /* NAMES END */
 #include "wwdiy/center.h"
@@ -48,7 +48,7 @@ extern unsigned char gCenterVtable[];
 extern unsigned char gCenterControlVtable[];
 extern unsigned char gCenterTaskVtable[];
 extern unsigned char target_022082b0[];    /* "" */
-void *InitSoundHandle(...);
+void *ConstructSoundPlayer(...);
 void *DestructTilemap(...);
 void *ConstructSpriteB(...);
 void *ConstructDisplayFade(...);
@@ -66,7 +66,7 @@ void ConstructTilemap(...);
 void InitTextStringBuffer(...);
 void MI_CpuFill8(...);
 void ConstructArrayElements(...);
-void ClearQuad_021deefc(...);
+void ClearCenterSpriteSet(...);
 void ReplaceCenterLink(...);
 }
 
@@ -102,7 +102,7 @@ extern "C" CenterScene *ConstructCenterScene(CenterScene *scene)
   scene->base.control.vtable = gCenterControlVtable;
   set = scene->spriteSets;
   do {
-    ClearQuad_021deefc(set);
+    ClearCenterSpriteSet(set);
     set = set + 1;
   } while ((unsigned char *)set < (unsigned char *)&scene->sortTable);
   scene->sortTable = 0;
@@ -329,8 +329,8 @@ extern "C" CenterScene *ConstructCenterScene(CenterScene *scene)
   scene->packTarget = 0;
   scene->transferSize = 0;
   scene->packThreadStarted = 0;
-  InitSoundHandle(scene->soundA);
-  InitSoundHandle(scene->soundB);
+  ConstructSoundPlayer(scene->soundA);
+  ConstructSoundPlayer(scene->soundB);
   scene->soundDelay = 0;
   scene->delayedSound = 0;
   scene->delayedSoundNeedsWindow = 0;

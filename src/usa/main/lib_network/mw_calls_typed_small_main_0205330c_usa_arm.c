@@ -1,6 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gsiSoapTaskThink main_02053980_usa_call
+#define gsUdpEngineIsInitialized main_02054564_usa_call
 #define gsifree target_0205122c
 #define ArrayFree target_0204f7b8
+#define UTF8ToUCS2StringLen target_02053d30
+#define gsiXmlUtilWriteString target_0205638c
 #define Strlen_020ab40c target_020ab40c
 /* NAMES END */
 typedef unsigned int u32;
@@ -12,10 +16,10 @@ typedef signed char s8;
 
 extern int ArrayFree();
 extern int gsifree();
-extern int target_02053d30();
+extern int UTF8ToUCS2StringLen();
 extern int target_02053db0();
 extern int target_020551a4();
-extern int target_0205638c();
+extern int gsiXmlUtilWriteString();
 extern int target_0205a3dc();
 extern int target_0205a3fc();
 extern int target_0205a474();
@@ -49,7 +53,7 @@ int  main_0205330c_usa_call(int a1)
   return 0;
 }
 
-int  main_02053980_usa_call(int a1)
+int  gsiSoapTaskThink(int a1)
 {
   if ( *(u32 *)(a1 + 48) != 0 )
     return 4;
@@ -102,7 +106,7 @@ int  main_02053c58_usa_call(int a1, int a2)
   int v4;
 
   v4 = Strlen_020ab40c(a1);
-  return target_02053d30(a1, a2, v4);
+  return UTF8ToUCS2StringLen(a1, a2, v4);
 }
 
 u32 main_02053db0_usa(void)
@@ -110,7 +114,7 @@ u32 main_02053db0_usa(void)
     return 0x21ccd28u;
 }
 
-int main_02054564_usa_call()
+int gsUdpEngineIsInitialized()
 {
   return *((u32 *)target_02053db0() + 3);
 }
@@ -142,7 +146,7 @@ int  main_020551a4_usa_call(u32 **a1)
 
 int  main_020551c8_usa_call(int a1)
 {
-  if ( target_0205638c(a1, 0x20c432cu) == 0 )
+  if ( gsiXmlUtilWriteString(a1, 0x20c432cu) == 0 )
     return 0;
   *(u32 *)(a1 + 12) = 1;
   return 1;

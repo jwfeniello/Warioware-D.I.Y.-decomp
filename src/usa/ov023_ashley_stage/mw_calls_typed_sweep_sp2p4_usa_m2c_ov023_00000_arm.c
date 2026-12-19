@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AshleyStage_UpdateGameOver ov023_021ecafc_usa_m2c_sweep_sp2p4_byte
-#define SetAnimationIfChanged target_0200aa6c
+#define SetSpriteAnimationIfChanged target_0200aa6c
 #define ShowAshleySceneryStep target_021ed7c4
 #define ShowAshleyFigureStep target_021ed69c
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -26,12 +26,12 @@ void AshleyStage_UpdateGameOver(AshleyStage *stage, int time) {
     if (ticks > 93) {
         stage->red.x = ASHLEY_RED_X;
         stage->red.y = ASHLEY_RED_Y;
-        SetAnimationIfChanged(stage->red.image, ASHLEY_MAIN_RED_SMIRK);
+        SetSpriteAnimationIfChanged(stage->red.image, ASHLEY_MAIN_RED_SMIRK);
         return;
     }
     if (ticks <= 56)
         return;
     stage->red.x = ASHLEY_RED_X;
     stage->red.y = ASHLEY_RED_Y;
-    SetAnimationIfChanged(stage->red.image, ASHLEY_MAIN_RED);
+    SetSpriteAnimationIfChanged(stage->red.image, ASHLEY_MAIN_RED);
 }

@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PlayMelodicTrackNote ov018_021eb994_usa_PlayMelodicTrackNote
+#define gMusicEditTempo target_020c0b60
 #define NNS_SndPlayerSetVolume target_0208c368
 #define SndPlayerSetTrackPan target_0208c3d0
 #define gMusicEditSong target_021a2c50
@@ -17,7 +18,7 @@ extern MusicSong *gMusicEditSong;
 extern int gMusicEditPatternIndex;
 }
 extern "C" {
-extern int target_020c0b60; /* tempo index, or -1 for 120 BPM */
+extern int gMusicEditTempo; /* tempo index, or -1 for 120 BPM */
 /* Volume levels (0, 32, 64, 96, 127), pan offsets (-64 .. +64) and the
  * enum KeyShape of each note slot. */
 extern const u8 target_021fb128[], gKeyboardKeyShapes[];
@@ -37,7 +38,7 @@ extern "C" int _s32_div_f(int, int);
  * (instrument % 8) * 25 + note. With `solo` it plays at full volume and
  * centre pan, otherwise with the pattern's volume (halved with the
  * microphone tool) and pan. The tempo ratio is BPM / 120 in 8.8 fixed
- * point (tempo index 6 = 120 BPM when target_020c0b60 is -1). With
+ * point (tempo index 6 = 120 BPM when gMusicEditTempo is -1). With
  * `animate` the key for the note shows its pressed animation
  * (KEY_ANIMATION + 2 * shape + 1). */
 extern "C" void PlayMelodicTrackNote(NoteEditor *editor, int seq,
@@ -57,7 +58,7 @@ extern "C" void PlayMelodicTrackNote(NoteEditor *editor, int seq,
     SndPlayerSetTrackPan(TRACK_HANDLE(track), 65535,
                     target_021fb120[(u8)EDIT_PATTERN.pan[track]]);
   }
-  int tempo = target_020c0b60;
+  int tempo = gMusicEditTempo;
   if (tempo == -1)
     tempo = MUSIC_TEMPO_DEFAULT;
   NNS_SndPlayerSetTempoRatio(TRACK_HANDLE(track),

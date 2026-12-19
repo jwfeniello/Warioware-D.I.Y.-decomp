@@ -26,6 +26,11 @@ int GetTilemapCell(void *, int, int);
 void SetTilemapCell(void *, int, int, int);
 void FillTileRect_02008ec0(void *, int, int, int, int, int);
 
+/* Draws the message window on sub BG2 open to `pos` columns (it grows and
+ * shrinks by this, UpdateMessageWindow); a negative `pos` clears the text
+ * and shows nothing. Copies the whole frame, maps the text into it, then
+ * moves the frame's right edge to the column where the window ends and
+ * empties what is right of that. */
 void DrawMessageWindowFrame(u8 *obj, int pos) {
   u8 *bg = target_021a0b48;
   bg[0x10] = 1;

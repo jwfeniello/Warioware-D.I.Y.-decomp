@@ -20,7 +20,7 @@ extern "C" {
 void SetControlVisibility(ShipSprite *, int), MoveDisplayObjectToObject(ShipSprite *, ShipSprite *, int, int),
     JumpObjectMotionToEnd(ShipSprite *);
 int GetPaletteIndexForTarget(int);
-/* data_ov016_021e421c: per package colour, the palette entry the backdrop
+/* SelectShipColor_data_021e421c: per package colour, the palette entry the backdrop
  * takes (0x3F + 16 * colour). */
 extern const u8 target_021e421c[];
 }
@@ -29,6 +29,8 @@ struct Attribute {
   unsigned short low : 12, palette : 4;
 };
 
+/* Assignment through references: keeps the order of loads and stores of the
+ * retail code. */
 template <class Out, class T>
 inline void assignField(Out &destination, const T &value) {
   destination = value;

@@ -1,23 +1,23 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ReleaseGlobalTransferObject main_0201d798_usa_m2c_consensus_sweep_sp2p4_this_all
+#define DeleteGlobalMpMgr main_0201d798_usa_m2c_consensus_sweep_sp2p4_this_all
 #define gMpMgr target_021a2b34
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
+#include "wwdiy/multiplayer_calls.h"
 
-extern s32 **gMpMgr;
+/* The session's vtable: its destructor, plain and deleting. */
+typedef struct MpMgrVtable {
+    void *destruct;
+    void (*destructAndFree)(MpMgr *session);
+} MpMgrVtable;
 
-void ReleaseGlobalTransferObject(void) {
-    if (gMpMgr == NULL) {
+/* Deletes the one wireless session, if there is one. */
+void DeleteGlobalMpMgr(void)
+{
+    if (gMpMgr == 0) {
         return;
     }
-    if (gMpMgr != NULL) {
-        M2C_FIELD(*gMpMgr, M2C_UNK (**)(), 4)(gMpMgr);
+    if (gMpMgr != 0) {
+        (*(MpMgrVtable **)gMpMgr)->destructAndFree(gMpMgr);
     }
-    gMpMgr = NULL;
+    gMpMgr = 0;
 }
-

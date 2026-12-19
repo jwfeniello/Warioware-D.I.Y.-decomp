@@ -12,7 +12,7 @@
 #define PlaySoundEffect target_02005ba4
 #define CopyTilemap target_02008fe0
 #define DrawNumberAlt target_02037ad4
-#define ClearObjectAnimationEntry target_0203039c
+#define DeleteObjectAnimation target_0203039c
 #define PopulateObjectAnimationSelector target_021fd148
 #define RenderResizedAnimationFrames target_021fdd2c
 #define SetUpAnimationPlayer target_021ff4e0
@@ -32,7 +32,7 @@ int GetFreeObjectTileCount(u8 *), CountArtBlocks(u8 *, int, int),
     GetObjectSize(u8 *, int);
 void PlaySoundEffect(GraphicsSound *, int), CopyTilemap(u8 *, int, int, GraphicsImageC *),
     DrawNumberAlt(u8 *, int, int, int, int, int), DrawNumber(u8 *, int, int, int, int, int),
-    ClearObjectAnimationEntry(u8 *, int, int),
+    DeleteObjectAnimation(u8 *, int, int),
     PopulateObjectAnimationSelector(GraphicsObjectMenu *, int, int),
     RenderResizedAnimationFrames(GraphicsObjectMenu *, int, int, int),
     SetUpAnimationPlayer(GraphicsObjectMenu *, int),
@@ -41,7 +41,7 @@ void PlaySoundEffect(GraphicsSound *, int), CopyTilemap(u8 *, int, int, Graphics
 }
 
 /* Entries of the callback table. */
-#define CALLBACK_RESET_COST_DISPLAY 25 /* ResetCounterDisplay */
+#define CALLBACK_RESET_COST_DISPLAY 25 /* ShowAnimationCost */
 #define CALLBACK_RESET_FRAME_PANEL 26  /* ResetGraphicsAnimCallback */
 #define SOUND_COUNT 39
 #define COST_END_DELAY 30              /* frames shown after the count */
@@ -74,7 +74,7 @@ extern "C" int AnimateAnimationDeletion(GraphicsObjectMenu *menu, GraphicsWidget
   DrawNumber(layer, 25, 7, available + cost, 3, 15);
   if (clock->timer < (cost + COST_END_DELAY) * 4096)
     return 0;
-  ClearObjectAnimationEntry(*game, gGraphicsMenuObject, menu->animation);
+  DeleteObjectAnimation(*game, gGraphicsMenuObject, menu->animation);
   PopulateObjectAnimationSelector(menu, gGraphicsSelectorObject, menu->animation);
   int size = GetObjectSize(*game, gGraphicsMenuObject);
   menu->selectorObject = gGraphicsMenuObject;

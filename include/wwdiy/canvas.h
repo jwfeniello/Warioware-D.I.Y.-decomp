@@ -180,7 +180,7 @@ typedef struct CanvasBitmap {
      * image that each frame is drawn into and copied to the pixels.
      * InitCanvasBurstEffect: [0] and [1], rowBytes words each, zeroed. */
     void *buffers[4];
-    unsigned char pad74[0x78 - 0x74];
+    int replacedColor;             /* 0x74 the colour a flood fill replaces (FloodFillStep) */
     int fillColor;                 /* 0x78 the canvas effects' blank colour (GetCanvasClearColor) */
     unsigned char unknown7C;       /* 0x7C cleared by the constructor */
     unsigned char pad7D[0x80 - 0x7D];

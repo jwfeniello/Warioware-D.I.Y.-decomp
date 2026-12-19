@@ -1,5 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWCi_AC_GetMemPtr target_0220c9b8
 #define MI_CpuFill8 target_0209561c
 #define MemCopyAsm target_020956d8
 /* NAMES END */
@@ -12,7 +13,7 @@ typedef s32 M2C_UNK;
 #define NULL 0
 
 extern M2C_UNK target_02252720;
-void * target_0220c9b8(s32);
+void * DWCi_AC_GetMemPtr(s32);
 void MI_CpuFill8(u32, s32, u32);
 void MemCopyAsm(void *, u32, u32);
 void target_0220c70c(s32, void *, u8);
@@ -20,7 +21,7 @@ void target_0220c70c(s32, void *, u8);
 void ov030_0220c6a8_usa_m2c_stackargs_sweep_sp2p4_byte(s32 arg0, void *arg1, u8 arg2, void *arg3, s32 arg4) {
     void *temp_r4;
 
-    temp_r4 = target_0220c9b8(1);
+    temp_r4 = DWCi_AC_GetMemPtr(1);
     if (arg3 != NULL) {
         MemCopyAsm(arg3, (u32) (((void *)temp_r4) + 0x18), 0xAU);
     } else {
@@ -34,7 +35,7 @@ void ov030_0220c830_usa_m2c_stackargs_sweep_sp2p4_natural(s32 arg0, s32 arg1, s3
     u8 temp_r2;
     void *temp_r0;
 
-    temp_r0 = target_0220c9b8(1);
+    temp_r0 = DWCi_AC_GetMemPtr(1);
     if (temp_r0 == NULL) {
         return;
     }
@@ -57,27 +58,27 @@ void ov030_0220c894_usa_m2c_stackargs_sweep_sp2p4_natural(void) {
     void *temp_r1_3;
     void *temp_r1_4;
 
-    temp_r0 = target_0220c9b8(1);
+    temp_r0 = DWCi_AC_GetMemPtr(1);
     if (temp_r0 == NULL) {
         return;
     }
     if (M2C_FIELD(temp_r0, u8 *, 8) & 0x10) {
-        temp_r1 = target_0220c9b8(0x10);
+        temp_r1 = DWCi_AC_GetMemPtr(0x10);
         M2C_FIELD(temp_r0, u8 *, 8) = (u8) (M2C_FIELD(temp_r0, u8 *, 8) & ~0x10);
         M2C_FIELD(temp_r0, M2C_UNK (**)(M2C_UNK, void *, s32), 4)(0x10, temp_r1, 0xD18);
     }
     if (M2C_FIELD(temp_r0, u8 *, 8) & 8) {
-        temp_r1_2 = target_0220c9b8(8);
+        temp_r1_2 = DWCi_AC_GetMemPtr(8);
         M2C_FIELD(temp_r0, u8 *, 8) = (u8) (M2C_FIELD(temp_r0, u8 *, 8) & ~8);
         M2C_FIELD(temp_r0, M2C_UNK (**)(M2C_UNK, void *, s32), 4)(8, temp_r1_2, 0xC);
     }
     if (M2C_FIELD(temp_r0, u8 *, 8) & 4) {
-        temp_r1_3 = target_0220c9b8(4);
+        temp_r1_3 = DWCi_AC_GetMemPtr(4);
         M2C_FIELD(temp_r0, u8 *, 8) = (u8) (M2C_FIELD(temp_r0, u8 *, 8) & ~4);
         M2C_FIELD(temp_r0, M2C_UNK (**)(M2C_UNK, void *, s32), 4)(4, temp_r1_3, 0x58);
     }
     if (M2C_FIELD(temp_r0, u8 *, 8) & 2) {
-        temp_r1_4 = target_0220c9b8(2);
+        temp_r1_4 = DWCi_AC_GetMemPtr(2);
         M2C_FIELD(temp_r0, u8 *, 8) = (u8) (M2C_FIELD(temp_r0, u8 *, 8) & ~2);
         M2C_FIELD(temp_r0, M2C_UNK (**)(M2C_UNK, void *, s32), 4)(2, temp_r1_4, 0x2300);
     }

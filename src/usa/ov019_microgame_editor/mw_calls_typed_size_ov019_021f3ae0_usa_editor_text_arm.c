@@ -2,7 +2,7 @@
 #define GetRuleDescriptionMessage ov019_021f3ae0_usa_editor_text
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
-#define ClampUnsigned_021e389c target_021e389c
+#define ClampRuleValue target_021e389c
 #define gEditorSpaceText target_0220f360
 #define ReadRuleBits target_0202d690
 #define ReadSignedRuleBits target_0202d6f8
@@ -18,7 +18,7 @@ extern u8 gMessageBank[];
 extern const char gEditorSpaceText[];
 s32 ReadRuleBits(const SavedCondition *, s32 start, s32 width);
 s32 ReadSignedRuleBits(const SavedCondition *, s32 start, s32 width);
-u32 ClampUnsigned_021e389c(u32 value, u32 low, u32 high);
+u32 ClampRuleValue(u32 value, u32 low, u32 high);
 
 /* Condition fields read here (bit start, width), by kind. */
 #define CONDITION_KIND 0, 4
@@ -46,9 +46,9 @@ u32 ClampUnsigned_021e389c(u32 value, u32 low, u32 high);
 const char *GetRuleDescriptionMessage(void *menu, const SavedCondition *condition, s32 variant) {
     s32 object;
 
-    switch (ClampUnsigned_021e389c(READ_FIELD(condition, CONDITION_KIND), 0, 7)) {
+    switch (ClampRuleValue(READ_FIELD(condition, CONDITION_KIND), 0, 7)) {
     case CONDITION_TOUCH:
-        switch (ClampUnsigned_021e389c(READ_FIELD(condition, CONDITION_MODE), 0, 2)) {
+        switch (ClampRuleValue(READ_FIELD(condition, CONDITION_MODE), 0, 2)) {
         case 0:
             return GetMessageString(gMessageBank, variant + 0x14019B);  /* "When {2} is tapped" */
         case 1:
@@ -58,7 +58,7 @@ const char *GetRuleDescriptionMessage(void *menu, const SavedCondition *conditio
         }
         break;
     case CONDITION_TIME:
-        switch (ClampUnsigned_021e389c(READ_FIELD(condition, CONDITION_MODE8), 0, 2)) {
+        switch (ClampRuleValue(READ_FIELD(condition, CONDITION_MODE8), 0, 2)) {
         case 0:
             if (READ_SIGNED_FIELD(condition, TIME_STEP) != TIME_STEP_UNSET) {
                 return GetMessageString(gMessageBank, variant + 0x140192);  /* "When time {6} is hit" */
@@ -74,9 +74,9 @@ const char *GetRuleDescriptionMessage(void *menu, const SavedCondition *conditio
         }
         break;
     case CONDITION_CONTACT:
-        switch (ClampUnsigned_021e389c(READ_FIELD(condition, CONDITION_MODE), 0, 2)) {
+        switch (ClampRuleValue(READ_FIELD(condition, CONDITION_MODE), 0, 2)) {
         case 0:
-            switch (ClampUnsigned_021e389c(READ_FIELD(condition, CONTACT_TARGET), 0, 2)) {
+            switch (ClampRuleValue(READ_FIELD(condition, CONTACT_TARGET), 0, 2)) {
             case 0:
                 return GetMessageString(gMessageBank, variant + 0x140158);  /* "When {1} touches {2}" */
             case 1:
@@ -86,7 +86,7 @@ const char *GetRuleDescriptionMessage(void *menu, const SavedCondition *conditio
             }
             break;
         case 1:
-            switch (ClampUnsigned_021e389c(READ_FIELD(condition, CONTACT_TARGET), 0, 2)) {
+            switch (ClampRuleValue(READ_FIELD(condition, CONTACT_TARGET), 0, 2)) {
             case 0:
                 return GetMessageString(gMessageBank, variant + 0x14015C);  /* "While {1} overlaps {2}" */
             case 1:
@@ -100,9 +100,9 @@ const char *GetRuleDescriptionMessage(void *menu, const SavedCondition *conditio
         }
         break;
     case CONDITION_SWITCH:
-        object = (s32) ClampUnsigned_021e389c(READ_FIELD(condition, SWITCH_OBJECT), 0, 0xF);
+        object = (s32) ClampRuleValue(READ_FIELD(condition, SWITCH_OBJECT), 0, 0xF);
         if ((object >= 0) && (object < 0xF)) {
-            switch (ClampUnsigned_021e389c(READ_FIELD(condition, SWITCH_TEST), 0, 4)) {
+            switch (ClampRuleValue(READ_FIELD(condition, SWITCH_TEST), 0, 4)) {
             case 0:
                 return GetMessageString(gMessageBank, variant + 0x140182);  /* "When {2} switch turns ON" */
             case 1:
@@ -119,7 +119,7 @@ const char *GetRuleDescriptionMessage(void *menu, const SavedCondition *conditio
         }
         break;
     case CONDITION_ANIMATION:
-        switch (ClampUnsigned_021e389c(READ_FIELD(condition, CONDITION_MODE8), 0, 2)) {
+        switch (ClampRuleValue(READ_FIELD(condition, CONDITION_MODE8), 0, 2)) {
         case 0:
             return GetMessageString(gMessageBank, variant + 0x140151);  /* "While art is set to {3}" */
         case 1:
@@ -129,7 +129,7 @@ const char *GetRuleDescriptionMessage(void *menu, const SavedCondition *conditio
         }
         break;
     case CONDITION_OUTCOME:
-        switch (ClampUnsigned_021e389c(READ_FIELD(condition, CONDITION_MODE8), 0, 6)) {
+        switch (ClampRuleValue(READ_FIELD(condition, CONDITION_MODE8), 0, 6)) {
         case 0:
             return GetMessageString(gMessageBank, variant + 0x140167);  /* "When game is won" */
         case 1:

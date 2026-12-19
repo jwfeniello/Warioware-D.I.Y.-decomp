@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateGraphicsObjectMenu ov017_021f74ac_usa_virtual_update
-#define ScrollHelpTextAtNormalSpeed target_02038d58
+#define UpdateSceneHelpText target_02038d58
 #define ScrollHelpTextWithShoulderKeys target_02038d04
 #define QueueCanvasToVramDmaCopy target_01ff87fc
 #define UpdateHelpTextAhead target_02038cf0
@@ -15,7 +15,7 @@ typedef unsigned int u32;
 
 extern "C" {
 void UpdateHelpTextAhead(void);
-void ScrollHelpTextAtNormalSpeed(GraphicsObjectMenu *);
+void UpdateSceneHelpText(GraphicsObjectMenu *);
 void ScrollHelpTextWithShoulderKeys(GraphicsObjectMenu *);
 void SlideBarTextLayer(GraphicsObjectMenu *);
 void UpdatePromptPaletteCycle(GraphicsObjectMenu *, int, int);
@@ -36,7 +36,7 @@ struct Component { virtual int entry0(); virtual int entry1(); virtual int entry
 #define ICON_FRAME_BYTES 1024
 
 /* Per-frame update of the object screen: advances the scene's control,
- * scrolls (ScrollHelpTextAtNormalSpeed while the resize screen is shown, else
+ * scrolls (UpdateSceneHelpText while the resize screen is shown, else
  * ScrollHelpTextWithShoulderKeys), steps the background and the palette
  * animation, then copies frame (counter / 4) % 16 of images25A0[0] into
  * the two 1 KB halves of widgetBB18's sprite tiles. The virtual base is
@@ -48,7 +48,7 @@ extern "C" void UpdateGraphicsObjectMenu(GraphicsObjectMenu *menu) {
  ((Component *)&menu->vtable38)->update(*(int *)(self + offset + BASE_TIME_STEP));
  /* bit 3 of flags20: the resize panel is visible ((flags20 >> 3) & 1
   * compiles differently) */
- if (((u32)(menu->resizePanel.flags20 << 28) >> 31) != 0) ScrollHelpTextAtNormalSpeed(menu);
+ if (((u32)(menu->resizePanel.flags20 << 28) >> 31) != 0) UpdateSceneHelpText(menu);
  else ScrollHelpTextWithShoulderKeys(menu);
  SlideBarTextLayer(menu);
  offset = (*(int **)self)[-3];

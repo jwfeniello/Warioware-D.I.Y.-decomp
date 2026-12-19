@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectMpPacketDataSize main_0201d820_usa_SelectChannelTransferSize
 #define GetMpConfig target_0201eb90
-#define FitsChannelPacketSize target_0201f358
+#define DoMpPacketsFit target_0201f358
 #define GetMpParentPacketSize target_0201d3ec
 #define GetMpChildPacketSize target_0201d454
 /* NAMES END */
@@ -12,13 +12,13 @@ extern "C" {
  * retail shape. */
 int *GetMpConfig(MpMgr *);
 unsigned GetMpParentPacketSize(void *), GetMpChildPacketSize(void *);
-int FitsChannelPacketSize(unsigned, unsigned, unsigned);
+int DoMpPacketsFit(unsigned, unsigned, unsigned);
 }
 /* Word indices in the configuration block. */
 enum { CONFIG_PARENT_DATA_SIZE = 3, CONFIG_CHILD_DATA_SIZE = 4 }; /* MpMgr.parentDataSize, childDataSize */
 
 /* Picks the largest even packet data size (2 to 512) for which both MP
- * packet sizes fit FitsChannelPacketSize for field24 AIDs, the parent
+ * packet sizes fit DoMpPacketsFit for field24 AIDs, the parent
  * packet stays within 508 bytes and the child packet within 510, and
  * stores it as both parentDataSize and childDataSize. */
 extern "C" void SelectMpPacketDataSize(MpMgr *session) {
@@ -34,7 +34,7 @@ extern "C" void SelectMpPacketDataSize(MpMgr *session) {
     GetMpConfig(session)[CONFIG_CHILD_DATA_SIZE] = n;
     parentSize = (unsigned short)GetMpParentPacketSize(session->srMgr);
     childSize = (unsigned short)GetMpChildPacketSize(session->srMgr);
-    if (!FitsChannelPacketSize(parentSize, childSize, children) || parentSize > 508 || childSize > 510)
+    if (!DoMpPacketsFit(parentSize, childSize, children) || parentSize > 508 || childSize > 510)
       break;
     best = n;
   }

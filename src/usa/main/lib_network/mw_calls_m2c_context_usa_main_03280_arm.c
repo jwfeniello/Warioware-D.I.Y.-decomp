@@ -1,10 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetIrqDisableBit target_02094b80
 #define DisableIrq target_02094b6c
+#define WcmInitOption target_02085a54
+#define WCMi_InitCpsif target_020870dc
 #define OS_InitTick target_02094564
 #define OS_InitAlarm target_02094790
 #define ClearWords0And8 target_020947e0
-#define GetGlobalU16_021d49b4 target_020945dc
+#define OS_IsTickAvailable target_020945dc
 #define GetGlobalU16_021d49c4 target_020947d0
 /* NAMES END */
 typedef unsigned int u32;
@@ -14,13 +16,13 @@ typedef unsigned char u8;
 typedef signed char s8;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
- target_02085a54();
- target_020870dc();
+ WcmInitOption();
+ WCMi_InitCpsif();
  OS_InitTick();
  OS_InitAlarm();
  ClearWords0And8();
  SetIrqDisableBit();
-extern s32 GetGlobalU16_021d49b4();
+extern s32 OS_IsTickAvailable();
 extern s32 GetGlobalU16_021d49c4();
 extern s32 DisableIrq();
 extern s32 target_021cf50c;
@@ -70,9 +72,9 @@ s32 main_02084af0_usa_context(s32 arg0, u32 arg1) {
     M2C_FIELD(target_021cf50c, s8 *, 0x226B) = 0;
     M2C_FIELD(target_021cf50c, s16 *, 0x2282) = 0;
     M2C_FIELD(target_021cf50c, s16 *, 0x22F8) = 0;
-    target_02085a54();
-    target_020870dc();
-    if (GetGlobalU16_021d49b4() == 0) {
+    WcmInitOption();
+    WCMi_InitCpsif();
+    if (OS_IsTickAvailable() == 0) {
         OS_InitTick();
     }
     if (GetGlobalU16_021d49c4() == 0) {

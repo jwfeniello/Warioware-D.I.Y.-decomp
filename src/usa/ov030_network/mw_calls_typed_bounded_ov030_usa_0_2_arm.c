@@ -1,6 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWC_Auth_GetResult ov030_022100c0_usa_typed_bounded
+#define DWC_Auth_GetError ov030_02210074_usa_typed_bounded
+#define DWC_Auth_Join ov030_02210044_usa_typed_bounded
+#define DWC_Alloc target_02215bc8
 #define MI_CpuFill8 target_0209561c
 #define WakeThreadIfNotDone target_020933e0
+#define WDS_GetWorkAreaSize target_0220f58c
 #define OS_LockMutex target_02093be4
 #define OS_UnlockMutex target_02093c68
 #define MemCopyAsm target_020956d8
@@ -9,10 +14,10 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 
 extern int WakeThreadIfNotDone();
-extern int target_0220f58c();
+extern int WDS_GetWorkAreaSize();
 extern u8 target_02252738[];
 extern u8 target_02252744[];
-extern void * target_02215bc8();
+extern void * DWC_Alloc();
 extern void OS_LockMutex();
 extern void OS_UnlockMutex();
 extern void MI_CpuFill8();
@@ -22,9 +27,9 @@ int  ov030_0220f8b0_usa_typed_bounded(int a1, int a2)
 {
   unsigned int v4; 
 
-  v4 = target_0220f58c();
-  (*(u32 *)(target_02252738 + 0x4)) = (int)target_02215bc8(1, v4);
-  (*(u32 *)target_02252738) = (int)target_02215bc8(1, 0x794u);
+  v4 = WDS_GetWorkAreaSize();
+  (*(u32 *)(target_02252738 + 0x4)) = (int)DWC_Alloc(1, v4);
+  (*(u32 *)target_02252738) = (int)DWC_Alloc(1, 0x794u);
   MI_CpuFill8((*(u32 *)target_02252738), 0, 0x794u);
   *(u32 *)(*(u32 *)target_02252738) = a1;
   *(u32 *)((*(u32 *)target_02252738) + 1936) = a2;
@@ -32,7 +37,7 @@ int  ov030_0220f8b0_usa_typed_bounded(int a1, int a2)
   return 1;
 }
 
-int  ov030_022100c0_usa_typed_bounded(int *a1)
+int  DWC_Auth_GetResult(int *a1)
 {
   int v2; 
   int result; 
@@ -52,7 +57,7 @@ int  ov030_022100c0_usa_typed_bounded(int *a1)
   return result;
 }
 
-int  ov030_02210074_usa_typed_bounded()
+int  DWC_Auth_GetError()
 {
   int v1; 
 
@@ -64,7 +69,7 @@ int  ov030_02210074_usa_typed_bounded()
   return v1;
 }
 
-int  ov030_02210044_usa_typed_bounded()
+int  DWC_Auth_Join()
 {
   int result; 
 

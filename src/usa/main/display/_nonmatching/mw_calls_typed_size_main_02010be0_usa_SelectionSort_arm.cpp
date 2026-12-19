@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectionSort main_02010be0_usa_SelectionSort
-#define SwapWords_02010af4 target_02010af4
+#define SwapObjectPointers target_02010af4
 /* NAMES END */
 typedef unsigned int u32;
 
@@ -11,9 +11,11 @@ struct Compare {
 };
 
 extern "C" {
-void SwapWords_02010af4(u32 *a, u32 *b);
+void SwapObjectPointers(u32 *a, u32 *b);
 }
 
+/* Sorts a short range, of up to 20 elements, for QuickSort: the least of the
+ * elements left goes to the front each time. */
 extern "C" void SelectionSort(u32 *first, u32 *last, Compare *comp)
 {
     u32 *end;
@@ -35,6 +37,6 @@ extern "C" void SelectionSort(u32 *first, u32 *last, Compare *comp)
             }
         }
         if (best != p)
-            SwapWords_02010af4(best, p);
+            SwapObjectPointers(best, p);
     }
 }

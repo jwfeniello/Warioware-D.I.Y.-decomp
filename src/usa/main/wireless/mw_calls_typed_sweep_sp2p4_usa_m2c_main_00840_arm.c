@@ -1,27 +1,27 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define GetChannelPeerInfo main_0201dfa8_usa_m2c_sweep_sp2p4_byte
+#define GetMpParentGameData main_0201dfa8_usa_m2c_sweep_sp2p4_byte
 #define MpAssertFailed target_0201856c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/multiplayer_calls.h"
 
- MpAssertFailed();
+/* Where the game's own data begins in the beacon of a found parent, after
+ * the session key (MpMgr.sessionValue). */
+#define MP_PARENT_GAME_DATA 0x54
 
-s32 GetChannelPeerInfo(void *arg0, u32 arg1) {
-    s32 temp_r1;
+/* Child: the game data in the beacon of found parent `index` (in the Center
+ * the player's name), 0 if there is no such parent. */
+unsigned char *GetMpParentGameData(MpMgr *session, unsigned index)
+{
+    MpFoundParent *parent;
 
-    if (arg1 >= 4U) {
+    if (index >= MP_MAX_FOUND_PARENTS) {
         MpAssertFailed(0x16BA);
     }
-    if (arg1 < (u32) M2C_FIELD(arg0, u8 *, 0x25)) {
-        temp_r1 = (arg1 * 0xC4) + (s32) (((void *)arg0) + 0x1C94);
-        if ((u32) M2C_FIELD(temp_r1, u16 *, 0xC0) > 0x3CU) {
-            return temp_r1 + 0x54;
+    if (index < session->foundParentSlots) {
+        parent = &session->foundParents[index];
+        if (parent->timer > MP_PARENT_FADING_FRAMES) {
+            return (unsigned char *)parent + MP_PARENT_GAME_DATA;
         }
     }
     return 0;
 }
-

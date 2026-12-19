@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RequestChallengeMarkWrite ov005_021f25d8_usa_pair_copy
-#define GetTransferContext_020263b8 target_020263b8
+#define GetTransferHolder target_020263b8
 #define gCenterContestTable target_02203b80
 #define GetChallengeThemeNumber target_021f08d0
 #define gCenterFieldTheme target_02203b08
@@ -8,7 +8,7 @@
 #define Transfer_QueueWorkerCommand2 target_0202682c
 /* NAMES END */
 #include "wwdiy/center.h"
-int * GetTransferContext_020263b8(void);
+int * GetTransferHolder(void);
 extern const char gCenterFieldTheme[]; /* "m_no" */
 extern SceneCallback gCenterSteps[];
 extern const char gCenterContestTable[]; /* "contest_us" */
@@ -32,9 +32,9 @@ void RequestChallengeMarkWrite(CenterScene *scene) {
     Mark *mark;
     CenterWork *fieldWork;
 
-    GetTransferContext_020263b8();
+    GetTransferHolder();
     gCenterWork->store.contestEntry.exists = 1;
-    worker = GetTransferContext_020263b8();
+    worker = GetTransferHolder();
     work = gCenterWork;
     mark = (Mark *)(((void *)work) + OFFSET_OF(CenterWork, store.markExists));
     mark->theme = GetChallengeThemeNumber(scene);

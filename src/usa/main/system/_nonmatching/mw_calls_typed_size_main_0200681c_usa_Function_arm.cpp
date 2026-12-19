@@ -18,6 +18,11 @@ struct EchoState {
 extern "C" int _s32_div_f(int, int);
 extern "C" int HwDivide64ThenConvert(int, int);
 
+/* SOUND_EFFECT_5 of the sound stream: raises the pitch. Each block is squeezed
+ * to a shorter time (level 127 makes it half as long), faded in and out, and
+ * laid over the end of the block before, so that the sound stays continuous;
+ * the result is scaled and clipped. `left` and `right` are `len` bytes of
+ * 16-bit samples, changed in place. */
 extern "C" void StreamEffectPitchUp(s16 *left, s16 *right, u32 len,
                                            int flag, EchoState *st) {
   if (flag != 0 || st == 0 || st->bufA == 0 || st->bufB == 0)

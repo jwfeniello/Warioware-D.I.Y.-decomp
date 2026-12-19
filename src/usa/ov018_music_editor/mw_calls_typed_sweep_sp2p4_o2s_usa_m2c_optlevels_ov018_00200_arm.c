@@ -3,7 +3,7 @@
 #define SetSongTrackPan target_021f4ce0
 #define PlaySoundEffect target_02005ba4
 #define MoveDisplayObjectTo target_0200f084
-#define AnimatePromptTextFromTable target_02037cf8
+#define ShowTimedButtonHint target_02037cf8
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -13,7 +13,7 @@ typedef unsigned char u8;
 
 void PlaySoundEffect();
 void MoveDisplayObjectTo();
-void AnimatePromptTextFromTable();
+void ShowTimedButtonHint();
 void SetSongTrackPan();
 
 /* Pan picker option handler: when `option` holds a pan other than the one
@@ -25,7 +25,7 @@ void SelectPanPickerOption(ArrangementScene *scene, MusicWidget *option) {
 
     value = option->value;
     if (scene->pickerPan != value) {
-        AnimatePromptTextFromTable(scene, option, 0, 0);
+        ShowTimedButtonHint(scene, option, 0, 0);
         scene->pickerPan = (s32) value;
         MoveDisplayObjectTo(&scene->panPicker[5], option->x, option->y, 8, 4);
         SetSongTrackPan(scene, (u8) scene->pickerTrack, (u8) scene->pickerPan);

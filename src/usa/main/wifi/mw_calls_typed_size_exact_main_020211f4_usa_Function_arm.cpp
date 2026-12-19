@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RunWfcSetupUtility main_020211f4_usa_Function
 #define TransferAssertFailed target_02020b8c
-#define AllocWorkerBufferAligned target_020261ac
-#define CallWorkerFreeCallback target_0202621c
+#define AllocWorkerBuffer target_020261ac
+#define FreeWorkerBuffer target_0202621c
 #define gWfcUtilityLanguages target_020b79d0
 #define gWfcUtilityParams target_020b79ec
 #define CopyTransferConfig target_02022510
@@ -24,8 +24,8 @@ extern "C" const UtilityLanguages gWfcUtilityLanguages;
 extern "C" const UtilityParams gWfcUtilityParams;
 extern "C" void TransferAssertFailed(int);
 extern "C" void CopyTransferConfig(TransferConfig *, const TransferConfig *);
-extern "C" void *AllocWorkerBufferAligned(TransferWorker *, u32);
-extern "C" void CallWorkerFreeCallback(TransferWorker *, void *);
+extern "C" void *AllocWorkerBuffer(TransferWorker *, u32);
+extern "C" void FreeWorkerBuffer(TransferWorker *, void *);
 extern "C" void target_02244cb0(void *);
 extern "C" void target_02215d88(int);
 extern "C" void target_0222d96c(void *, int, int);
@@ -44,10 +44,10 @@ extern "C" void RunWfcSetupUtility(TransferWorker *worker, const TransferConfig 
 {
     if (worker->initialized != 0) TransferAssertFailed(0x412);
     CopyTransferConfig(&worker->config, config);
-    void *work = AllocWorkerBufferAligned(worker, TRANSFER_DWC_INIT_WORK_SIZE);
+    void *work = AllocWorkerBuffer(worker, TRANSFER_DWC_INIT_WORK_SIZE);
     target_02244cb0(work);
-    if (work != 0) CallWorkerFreeCallback(worker, work);
-    work = AllocWorkerBufferAligned(worker, TRANSFER_DWC_UTILITY_WORK_SIZE);
+    if (work != 0) FreeWorkerBuffer(worker, work);
+    work = AllocWorkerBuffer(worker, TRANSFER_DWC_UTILITY_WORK_SIZE);
     target_02215d88(DWC_AUTH_RELEASE);
     UtilityLanguages languages = gWfcUtilityLanguages;
     if (language < 0 || language >= DWC_LANGUAGE_COUNT) TransferAssertFailed(0x435);
@@ -56,5 +56,5 @@ extern "C" void RunWfcSetupUtility(TransferWorker *worker, const TransferConfig 
     if (atSettings < 0 || atSettings >= 2) TransferAssertFailed(0x450);
     if (region < 0 || region >= UTILITY_REGION_COUNT) TransferAssertFailed(0x451);
     target_0222d96c(work, dwcLanguage, params.v[region][atSettings]);
-    if (work != 0) CallWorkerFreeCallback(worker, work);
+    if (work != 0) FreeWorkerBuffer(worker, work);
 }

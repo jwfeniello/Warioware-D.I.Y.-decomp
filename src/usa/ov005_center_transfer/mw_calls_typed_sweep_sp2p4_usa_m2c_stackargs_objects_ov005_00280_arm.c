@@ -32,6 +32,7 @@ void SelectOwnCratesCard(CenterScene *scene, MenuSprite *card) {
     ShowHint(scene, GetMessageString(gMessageBank, message), 0);
 }
 
+/* The card "Friends' Crates" was touched. */
 void SelectFriendCratesCard(CenterScene *scene, MenuSprite *card) {
     int message;
 

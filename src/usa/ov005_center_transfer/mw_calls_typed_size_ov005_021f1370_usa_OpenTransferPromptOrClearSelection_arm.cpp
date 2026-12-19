@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateStoreMenu ov005_021f1370_usa_OpenTransferPromptOrClearSelection
-#define GetTransferContext_020263b8 target_020263b8
+#define GetTransferHolder target_020263b8
 #define gNoCallback target_020bfc00
 #define CanRunStep target_021fc1d8
 #define ShowWifiErrorWhenClosed target_022005a0
@@ -14,7 +14,7 @@ extern "C" {
 extern Callback gNoCallback, gCenterStepLeaveStoreMenuOffline;
 int CanRunStep(CenterScene *),
     ShowWifiErrorWhenClosed(CenterScene *, Callback offline, Callback retry),
-    GetTransferContext_020263b8();
+    GetTransferHolder();
 void Transfer_RequestOperationCEnabled(int, int), Transfer_RequestOperationBEnabled(int, int);
 }
 
@@ -23,7 +23,7 @@ void Transfer_RequestOperationCEnabled(int, int), Transfer_RequestOperationBEnab
 extern "C" void UpdateStoreMenu(CenterScene *scene) {
     if (CanRunStep(scene) &&
         !ShowWifiErrorWhenClosed(scene, gCenterStepLeaveStoreMenuOffline, gNoCallback)) {
-        Transfer_RequestOperationCEnabled(GetTransferContext_020263b8(), 0);
-        Transfer_RequestOperationBEnabled(GetTransferContext_020263b8(), 0);
+        Transfer_RequestOperationCEnabled(GetTransferHolder(), 0);
+        Transfer_RequestOperationBEnabled(GetTransferHolder(), 0);
     }
 }

@@ -2,144 +2,165 @@
 #define ScriptCmdWaitControl main_020486d4_usa_Function
 #define gTouchInput target_020c97d8
 #define GetTouchPosition target_020059b4
-#define IsTouchDown target_020059d8
-#define GetTouchHistoryEntry target_02005950
 #define DetectSlotUse target_0204cf50
-#define JumpToScriptLabel target_02034f04
-#define SetControlVisibility target_0200ea20
-#define gTutorialScript target_021cc990
-#define ReadScriptBoolean target_0204c52c
-#define GetInputStateByte811 target_020059e0
-#define IsButtonJustPressed target_020059e8
-#define IsButtonJustReleased target_02005a2c
+#define GetTouchHistoryEntry target_02005950
+#define WasTouchPressed target_020059d8
+#define WasTouchReleased target_020059e0
+#define WasTouchPressedAt target_020059e8
+#define WasTouchReleasedAt target_02005a2c
 #define SetSpritePulse target_0200fab4
+#define ReadScriptBoolean target_0204c52c
+#define JumpToScriptLabel target_02034f04
+#define gTutorialScript target_021cc990
+#define SetControlVisibility target_0200ea20
 #define gScriptOperands target_021cc99c
 /* NAMES END */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef short s16;
-typedef int s32;
-typedef unsigned int u32;
+#include "wwdiy/script_commands.h"
 
-#define I32(p, o) (*(s32 *)((u8 *)(p) + (o)))
-#define U16(p, o) (*(u16 *)((u8 *)(p) + (o)))
-#define S16(p, o) (*(s16 *)((u8 *)(p) + (o)))
-#define VT(o, off) (*(void ***)(o))[(off) / 4]
+extern "C" {
+TouchPoint *GetTouchPosition(TouchInput *);
+TouchPoint *GetTouchHistoryEntry(TouchInput *, int age);
+int WasTouchPressed(TouchInput *);             /* the pen went down this frame */
+int WasTouchReleased(TouchInput *);    /* it was lifted this frame */
+int WasTouchPressedAt(TouchInput *, int age);
+int WasTouchReleasedAt(TouchInput *, int age);
+int DetectSlotUse(EventProc *, int held, int active, int repeat, int release, u8 *seen, u8 *prior,
+                  u8 *repeated, int onRepeat, int onPress, int onRelease);
+void SetSpritePulse(MenuSprite *, int on, int value);
+}
 
-typedef int (*Fn1)(u8 *);
-typedef int (*Fn2)(u8 *, int);
-typedef int (*Fn3)(u8 *, int, int);
+/* ReadScriptBoolean with the fourth argument the retail call passes, which is not
+ * read. */
+typedef u8 (*ReadBooleanWith4)(EventProc *, u8 *value, const EventScriptOperand *, int);
+/* EVENT_SLOT_CONTROL and EVENT_SLOT_LABEL in the shape of this draft's code: the
+ * slot's offset is worked out before it is added to the processor. */
+#define SLOT_FIELD(field, i) ((int)EVENT_SLOT_OFFSET(field) + (i) * (int)sizeof(EventProcSlot))
+#define HELD(i) \
+  (*(MenuSprite **)((u8 *)proc + SLOT_FIELD(control, i)))
+#define LABEL(i) (((u8 *)proc)[SLOT_FIELD(unknown4, i)])
+/* EventSlotBits and HeldControlBits as masks and bit numbers. */
+#define SLOT_LOCKED 1
+#define SLOT_STOP_PULSE 2
+#define SLOT_WITH_PARENT 8
+#define SLOT_SLIDE_ONTO_BIT 4
+#define SLOT_ON_RELEASE_BIT 5
+#define HELD_EVERY_SAMPLE 8
+#define HELD_WAS_INSIDE 0x10
+#define HELD_WAS_DOWN 0x20
+#define MISS_SLOT 4                        /* gets the control a touch elsewhere hit */
+#define MAX_SAMPLES 120                    /* samples looked at in one frame */
+/* `found`: the slot used, or one of these. */
+#define NOTHING (-1)
+#define ANY_TOUCH 5
+/* The controls' virtual slots 11 and 12: whether the pen is on it now, and
+ * whether it was `age` samples ago. */
+typedef int (*TouchedMethod)(MenuSprite *);
+typedef int (*TouchedAtMethod)(MenuSprite *, int age);
+#define IS_TOUCHED(control) (((TouchedMethod)(*(void ***)(control))[11])(control))
+#define WAS_TOUCHED(control, age) (((TouchedAtMethod)(*(void ***)(control))[12])(control, age))
 
-extern "C" void ReadScriptBoolean(u8 *, u8 *, void *, int);
-extern "C" u8 *GetTouchPosition(void *);
-extern "C" int IsTouchDown(void *);
-extern "C" int GetInputStateByte811(void *);
-extern "C" u8 *GetTouchHistoryEntry(void *, int);
-extern "C" int IsButtonJustPressed(void *, int);
-extern "C" int IsButtonJustReleased(void *, int);
-extern "C" int DetectSlotUse(u8 *, int, int, int, int, u8 *, u8 *, u8 *, int, int, int);
-extern "C" void SetSpritePulse(u8 *, int, int);
-extern "C" void JumpToScriptLabel(void *, int, int);
-extern "C" void SetControlVisibility(u8 *, int);
-extern "C" u8 gScriptOperands[];
-extern "C" u8 gTouchInput[];
-extern "C" u8 gTutorialScript[];
-
-extern "C" int ScriptCmdWaitControl(u8 *self) {
-  self[0xd5] = 1;
-  if (*(u8 *)(I32(self, 8) + 0x20) & 0x80)
+/* Draft, not matching yet. SCRIPT_OP_WAIT_CONTROL: waits until the player uses one of
+ * the controls in the slots and jumps to its label (DetectSlotUse says what counts
+ * as use; for a control with bit 3 of its second flag byte every touch sample since
+ * the last frame is looked at). A touch elsewhere jumps to the label of ScriptCmdMissLabel, if
+ * one is set, with the control that was hit in slot 4. Operand: [any touch ends
+ * it]. */
+extern "C" int ScriptCmdWaitControl(EventProc *proc) {
+  proc->waiting = 1;
+  if (((MenuList *)proc->list.parent)->flags & SCENE_CONTROL_LOCKED)
     return 0;
-  u8 flag43 = 0;
-  u8 b42, b41, b40;
-  ReadScriptBoolean(self, &flag43, gScriptOperands, 0);
+  u8 anyTouchEnds = 0;
+  u8 wasDown, wasInside, pressed;
+  ((ReadBooleanWith4)ReadScriptBoolean)(proc, &anyTouchEnds, gScriptOperands, 0);
   int count = 0;
   int result = 0;
-  int found = -1;
-  for (int i = 0; i < 4; i++) {
-    u8 *obj = (u8 *)I32(self, 0x128 + i * 8);
-    if (obj == 0)
+  int found = NOTHING;
+  for (int i = 0; i < EVENT_HOLD_SLOTS; i++) {
+    MenuSprite *control = HELD(i);
+    if (control == 0)
       continue;
-    u8 *fl = self + 0x12d + i * 8;
-    obj[0x20] = (obj[0x20] & ~0x80) | ((*fl & 1) << 7);
-    obj = (u8 *)I32(self, 0x128 + i * 8);
-    obj[0x21] = (obj[0x21] & ~2) | ((!(*fl & 1)) << 1);
+    u8 *flags = (u8 *)&EVENT_SLOT_BITS(proc, i);
+    control->flags = (control->flags & ~SCENE_CONTROL_LOCKED) | ((*flags & SLOT_LOCKED) << 7);
+    control = HELD(i);
+    control->flags21 = (control->flags21 & ~CONTROL_ALLOWED) | ((!(*flags & SLOT_LOCKED)) << 1);
     count++;
-    b42 = (((u8 *)I32(self, 0x128 + i * 8))[0x21] & 0x20) != 0;
-    b41 = (((u8 *)I32(self, 0x128 + i * 8))[0x21] & 0x10) != 0;
-    b40 = (((u8 *)I32(self, 0x128 + i * 8))[0x21] & 0x40) != 0;
-    int r = 0;
-    if (!(((u8 *)I32(self, 0x128 + i * 8))[0x21] & 8)) {
-      int s2c = 0;
-      if (U16(GetTouchPosition(gTouchInput), 4) != 0) {
-        u8 *o = (u8 *)I32(self, 0x128 + i * 8);
-        if (((Fn1)VT(o, 0x2c))(o))
-          s2c = 1;
+    wasDown = (HELD(i)->flags21 & HELD_WAS_DOWN) != 0;
+    wasInside = (HELD(i)->flags21 & HELD_WAS_INSIDE) != 0;
+    pressed = (HELD(i)->flags21 & MENU_CONTROL_HELD) != 0;
+    int used = 0;
+    if (!(HELD(i)->flags21 & HELD_EVERY_SAMPLE)) {
+      int inside = 0;
+      if (GetTouchPosition(&gTouchInput)->down != 0) {
+        MenuSprite *held = HELD(i);
+        if (IS_TOUCHED(held))
+          inside = 1;
       }
-      int fpv = U16(GetTouchPosition(gTouchInput), 4) != 0;
-      int sb = (*fl >> 5) & 1;
-      int a24 = IsTouchDown(gTouchInput);
-      int a0 = GetInputStateByte811(gTouchInput);
-      r = DetectSlotUse(self, fpv, s2c, a24, a0, &b42, &b41, &b40, sb == 0, (*fl >> 4) & 1, sb);
+      int down = GetTouchPosition(&gTouchInput)->down != 0;
+      int onRelease = (*flags >> SLOT_ON_RELEASE_BIT) & 1;
+      int wentDown = WasTouchPressed(&gTouchInput);
+      int wentUp = WasTouchReleased(&gTouchInput);
+      used = DetectSlotUse(proc, down, inside, wentDown, wentUp, &wasDown, &wasInside, &pressed, onRelease == 0, (*flags >> SLOT_SLIDE_ONTO_BIT) & 1, onRelease);
     } else {
-      u32 n = I32(gTouchInput, 4) + 1;
-      if (n > 0x78)
-        n = 0x78;
-      for (int k = n - 2; k >= 0; k--) {
-        int s28 = 0;
-        if (U16(GetTouchHistoryEntry(gTouchInput, k), 4) != 0) {
-          u8 *o = (u8 *)I32(self, 0x128 + i * 8);
-          if (((Fn2)VT(o, 0x30))(o, k))
-            s28 = 1;
+      unsigned samples = gTouchInput.newSamples + 1;
+      if (samples > MAX_SAMPLES)
+        samples = MAX_SAMPLES;
+      for (int age = samples - 2; age >= 0; age--) {
+        int inside = 0;
+        if (GetTouchHistoryEntry(&gTouchInput, age)->down != 0) {
+          MenuSprite *held = HELD(i);
+          if (WAS_TOUCHED(held, age))
+            inside = 1;
         }
-        int s20 = U16(GetTouchHistoryEntry(gTouchInput, k), 4) != 0;
-        int fb = (*fl >> 5) & 1;
-        int s1c = IsButtonJustPressed(gTouchInput, k);
-        int a = IsButtonJustReleased(gTouchInput, k);
-        r = DetectSlotUse(self, s20, s28, s1c, a, &b42, &b41, &b40, fb == 0, (*fl >> 4) & 1, fb);
-        if (r)
+        int down = GetTouchHistoryEntry(&gTouchInput, age)->down != 0;
+        int onRelease = (*flags >> SLOT_ON_RELEASE_BIT) & 1;
+        int wentDown = WasTouchPressedAt(&gTouchInput, age);
+        int wentUp = WasTouchReleasedAt(&gTouchInput, age);
+        used = DetectSlotUse(proc, down, inside, wentDown, wentUp, &wasDown, &wasInside, &pressed, onRelease == 0, (*flags >> SLOT_SLIDE_ONTO_BIT) & 1, onRelease);
+        if (used)
           break;
       }
     }
-    if (r == 0)
+    if (used == 0)
       continue;
-    if (*fl & 8) {
-      u8 *o = (u8 *)I32(self, 0x128 + i * 8);
-      u8 *o2 = (u8 *)I32(o, 8);
-      if (o2) {
-        o2[0x20] = (o2[0x20] & ~0x80) | (((o[0x20] & 0x80) != 0) << 7);
-        o = (u8 *)I32(self, 0x128 + i * 8);
-        o2[0x21] = (o2[0x21] & ~2) | (((o[0x21] & 2) != 0) << 1);
+    if (*flags & SLOT_WITH_PARENT) {
+      MenuSprite *held = HELD(i);
+      MenuList *parent = (MenuList *)held->parent;
+      if (parent) {
+        parent->flags = (parent->flags & ~SCENE_CONTROL_LOCKED) | (((held->flags & SCENE_CONTROL_LOCKED) != 0) << 7);
+        held = HELD(i);
+        parent->flags21 = (parent->flags21 & ~CONTROL_ALLOWED) | (((held->flags21 & CONTROL_ALLOWED) != 0) << 1);
       }
     }
     found = i;
-    if (*fl & 2)
-      SetSpritePulse((u8 *)I32(self, 0x128 + i * 8), 0, 0);
-    if (self[0x12c + i * 8] != 0xff)
-      JumpToScriptLabel(gTutorialScript, self[0x12c + i * 8], 0);
+    if (*flags & SLOT_STOP_PULSE)
+      SetSpritePulse(HELD(i), 0, 0);
+    if (LABEL(i) != EVENT_SCRIPT_NO_LABEL)
+      JumpToScriptLabel(&gTutorialScript, LABEL(i), 0);
     result = 0;
     break;
   }
-  if (found == -1 && self[0xd6] != 0xff && IsTouchDown(gTouchInput)) {
-    SetControlVisibility(self, 0);
-    int y = S16(GetTouchPosition(gTouchInput), 2);
-    int x = S16(GetTouchPosition(gTouchInput), 0);
-    u8 *o = (u8 *)I32(self, 8);
-    int r = ((Fn3)VT(o, 0x3c))(o, x, y);
-    SetControlVisibility(self, 1);
-    if (r == 0) {
-      I32(self, 0x148) = 0;
+  if (found == NOTHING && SCRIPT_MISS_LABEL(proc) != EVENT_SCRIPT_NO_LABEL &&
+      WasTouchPressed(&gTouchInput)) {
+    SetControlVisibility(proc, 0);
+    int y = (short)GetTouchPosition(&gTouchInput)->y;
+    int x = (short)GetTouchPosition(&gTouchInput)->x;
+    void *scene = proc->list.parent;
+    MenuSprite *hit = FIND_SCENE_CONTROL(scene, x, y);
+    SetControlVisibility(proc, 1);
+    if (hit == 0) {
+      EVENT_SLOT_CONTROL(proc, MISS_SLOT) = 0;
     } else {
-      I32(self, 0x148) = r;
-      found = 4;
-      JumpToScriptLabel(gTutorialScript, self[0xd6], 0);
+      EVENT_SLOT_CONTROL(proc, MISS_SLOT) = hit;
+      found = MISS_SLOT;
+      JumpToScriptLabel(&gTutorialScript, SCRIPT_MISS_LABEL(proc), 0);
     }
   }
-  if (found == -1 && flag43 && U16(GetTouchPosition(gTouchInput), 4) != 0) {
-    found = 5;
+  if (found == NOTHING && anyTouchEnds && GetTouchPosition(&gTouchInput)->down != 0) {
+    found = ANY_TOUCH;
     result = 1;
   }
-  if (count != 0 && found == -1)
+  if (count != 0 && found == NOTHING)
     return 0;
-  self[0xd5] = 0;
+  proc->waiting = 0;
   return result;
 }

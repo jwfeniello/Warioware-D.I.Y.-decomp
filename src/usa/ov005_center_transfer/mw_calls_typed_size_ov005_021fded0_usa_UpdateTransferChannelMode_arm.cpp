@@ -2,8 +2,8 @@
 #define JoinHost ov005_021fded0_usa_UpdateTransferChannelMode
 #define gMpMgr target_021a2b34
 #define gNoCallback target_020bfc00
-#define GetTransferChannelMode target_0201dc78
-#define GetChannelCurrentState target_0201e16c
+#define GetMpError target_0201dc78
+#define IsMpConnected target_0201e16c
 #define WatchLink target_021fff34
 #define StopSoundEffect target_02005bb0
 #define ExchangeNames target_021ff878
@@ -12,8 +12,8 @@
 extern "C" {
 extern unsigned char *gMpMgr;
 extern SceneCallback gCenterSteps[], gNoCallback;
-int GetTransferChannelMode(unsigned char *session),   /* MpMgr.error */
-    GetChannelCurrentState(unsigned char *session);   /* connected to the host */
+int GetMpError(unsigned char *session),   /* MpMgr.error */
+    IsMpConnected(unsigned char *session);   /* connected to the host */
 void WatchLink(CenterScene *, int watch, int needPartner, SceneCallback onLost),
     StopSoundEffect(unsigned char *, int), ExchangeNames(CenterScene *);
 }
@@ -24,7 +24,7 @@ void WatchLink(CenterScene *, int watch, int needPartner, SceneCallback onLost),
 extern "C" void JoinHost(CenterScene *scene) {
   unsigned char *session = gMpMgr;
   int failed = 0;
-  switch (GetTransferChannelMode(session)) {
+  switch (GetMpError(session)) {
   case 0:
     break;
   case 2:
@@ -44,7 +44,7 @@ extern "C" void JoinHost(CenterScene *scene) {
       scene->base.onClose = onClose;
       scene->requestStep = gNoCallback;
     }
-  } else if (GetChannelCurrentState(session)) {
+  } else if (IsMpConnected(session)) {
     ExchangeNames(scene);
     scene->requestStep = gCenterSteps[439] /* JoinExchangeNames */;
   }

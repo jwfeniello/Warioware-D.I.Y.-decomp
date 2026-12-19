@@ -1,197 +1,223 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define StartConnectionStage main_020248b0_usa_m2c
-#define UpdateLocalEntryState main_02024728_usa_m2c
-#define IsWorkerEntryFlagSet main_02024ba8_usa_m2c
-#define ResetWorkerEntry main_02024eac_usa_m2c
-#define IsConnectionReady main_020250c4_usa_m2c
-#define ClearTransferFlagsBoth main_02025094_usa_m2c
-#define SetFlagFC1Guarded main_02025108_usa_m2c
-#define IsWorkerResultReady main_02025184_usa_m2c
-#define CheckConnectionOrSetError main_020251ac_usa_m2c
-#define BeginPendingOperation main_02025620_usa_m2c
-#define ClearFlagFc1AndCheckFc5 main_0202511c_usa_m2c
-#define SetOperationBusyFlag main_020256ac_usa_m2c
-#define SetFlagFEAGuarded main_02025838_usa_m2c
-#define ClearPendingOperationFlag main_020256e0_usa_m2c
-#define ClearPendingOperationFlag_02025678 main_02025678_usa_m2c
-#define ClearFlagFeaAndCheckFee main_0202584c_usa_m2c
+#define MarkUserDataDirty main_020248b0_usa_m2c
+#define PrepareUserData main_02024728_usa_m2c
+#define IsWorkerFriendRegistered main_02024ba8_usa_m2c
+#define DeleteFriendAt main_02024eac_usa_m2c
+#define AreNdAndStorageStopped main_020250c4_usa_m2c
+#define StopNdAndStorage main_02025094_usa_m2c
+#define EnableNd main_02025108_usa_m2c
+#define CancelNdCall main_02025184_usa_m2c
+#define SetNdAttributes main_020251ac_usa_m2c
+#define BeginNdCall main_02025620_usa_m2c
+#define StopNd main_0202511c_usa_m2c
+#define BeginNdCleanup main_020256ac_usa_m2c
+#define EnableStorage main_02025838_usa_m2c
+#define EndNdCleanup main_020256e0_usa_m2c
+#define FailNdCall main_02025678_usa_m2c
+#define StopStorage main_0202584c_usa_m2c
 #define TransferAssertFailed target_02020b8c
+#define GetUserDataFlags target_02024770
 #define StartLocalConnectionStage target_02024800
 #define RefreshOwnFriendData target_02024900
-#define GetNetworkStatusFlags target_020249b4
+#define GetFriendRecordFlags target_020249b4
 #define CanStartNdRequest target_02025148
-#define ResetConnectionEntryState target_02024770
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/transfer_calls.h"
 
- TransferAssertFailed();
- StartLocalConnectionStage();
- target_020248b0();
- RefreshOwnFriendData();
- target_02218fcc();
- target_022455bc();
-extern s32 GetNetworkStatusFlags();
-extern s32 CanStartNdRequest();
-s32 ResetConnectionEntryState();
-s32 target_0202511c();
-s32 target_0202584c();
-s32 target_02216b88();
-s32 target_02216c60();
+#define ClearUserDataChanged target_022455bc   /* probably DWC_ClearDirtyFlag */
+#define DeleteFriendRecord target_02218fcc     /* probably DWC_DeleteBuddyFriendData */
+#define CancelDwcNdCall target_02216c60           /* probably DWC_NdCancelAsync */
+#define SetDwcNdAttributes target_02216b88        /* probably DWC_NdSetAttr */
 
-void StartConnectionStage(void *arg0) {
-    if (M2C_FIELD(arg0, u8 *, 0) == 0) {
+/* ---- User data and friends ---- */
+
+/* Takes over changed user data: clears DWC's "changed" mark in it and asks
+ * the game to save it. */
+void MarkUserDataDirty(TransferWorker *worker)
+{
+    if (worker->initialized == 0) {
         TransferAssertFailed(0x176A);
     }
-    if (M2C_FIELD(arg0, s32 *, 0x78) == 0) {
+    if (worker->userData == 0) {
         TransferAssertFailed(0x176B);
     }
-    target_022455bc(M2C_FIELD(arg0, s32 *, 0x78));
-    M2C_FIELD(arg0, s8 *, 2) = 1;
-    M2C_FIELD(arg0, s8 *, 3) = 1;
+    ClearUserDataChanged(worker->userData);
+    worker->userDataDirty = 1;
+    worker->userDataDirtyChanged = 1;
 }
 
-void UpdateLocalEntryState(void *arg0) {
-    s32 temp_r0;
+/* Brings the user data up to date when the worker starts: makes new user
+ * data if it is not valid, has it saved if it changed, and rebuilds the
+ * player's own friend record. */
+void PrepareUserData(TransferWorker *worker)
+{
+    int flags = GetUserDataFlags(worker);
 
-    temp_r0 = ResetConnectionEntryState();
-    if (!(temp_r0 & 1)) {
-        StartLocalConnectionStage(arg0);
-    } else if ((M2C_FIELD(arg0, u8 *, 2) != 0) || !(temp_r0 & 0x8000)) {
-        target_020248b0(arg0);
+    if (!(flags & TRANSFER_USER_VALID)) {
+        StartLocalConnectionStage(worker);
+    } else if (worker->userDataDirty != 0 || !(flags & TRANSFER_USER_UNCHANGED)) {
+        target_020248b0(worker);             /* MarkUserDataDirty, above */
     }
-    RefreshOwnFriendData(arg0);
+    RefreshOwnFriendData(worker);
 }
 
-s32 IsWorkerEntryFlagSet(void *arg0, u32 arg1) {
-    if ((M2C_FIELD(arg0, s32 *, 0x7C) == 0) || (arg1 >= (u32) M2C_FIELD(arg0, u32 *, 0x8C))) {
+/* Whether a friend is registered in entry `index` of the worker's list. */
+int IsWorkerFriendRegistered(TransferWorker *worker, unsigned index)
+{
+    if (worker->friends == 0 || index >= worker->friendCount) {
         TransferAssertFailed(0x186D);
     }
-    if (GetNetworkStatusFlags((arg1 * 0xC) + M2C_FIELD(arg0, s32 *, 0x7C)) & 1) {
+    if (GetFriendRecordFlags(&worker->friends[index]) & TRANSFER_FRIEND_USED) {
         return 1;
     }
     return 0;
 }
 
-void ResetWorkerEntry(u8 *arg0, u32 arg1) {
-    if ((M2C_FIELD(arg0, s32 *, 0x7C) == 0) || (arg1 >= (u32) M2C_FIELD(arg0, u32 *, 0x8C))) {
+/* Deletes friend `index` from the worker's list, to be saved. */
+void DeleteFriendAt(TransferWorker *worker, unsigned index)
+{
+    if (worker->friends == 0 || index >= worker->friendCount) {
         TransferAssertFailed(0x1917);
     }
-    target_02218fcc((arg1 * 0xC) + M2C_FIELD(arg0, s32 *, 0x7C));
-    M2C_FIELD(arg0, s8 *, 2) = 1;
-    M2C_FIELD(arg0, s8 *, 3) = 1;
+    DeleteFriendRecord(&worker->friends[index]);
+    worker->userDataDirty = 1;
+    worker->userDataDirtyChanged = 1;
 }
 
-s32 IsConnectionReady(void *arg0) {
-    if ((M2C_FIELD(arg0, u8 *, 0xFC5) == 0) || (M2C_FIELD(arg0, u8 *, 0xFC1) != 0)) {
+/* ---- Operations B (the download library) and C (the storage) ---- */
+
+/* Whether both operations are off and idle, so that the worker may log
+ * out. */
+int AreNdAndStorageStopped(TransferWorker *worker)
+{
+    if (worker->operationB.idle == 0 || worker->operationB.enabled != 0) {
         return 0;
     }
-    if ((M2C_FIELD(arg0, u8 *, 0xFEE) != 0) && (M2C_FIELD(arg0, u8 *, 0xFEA) == 0)) {
+    if (worker->operationC.idle != 0 && worker->operationC.enabled == 0) {
         return 1;
     }
     return 0;
 }
 
-s32 ClearTransferFlagsBoth(void *arg0) {
-    s32 var_r4;
+/* Switches both operations off. Returns whether both have stopped. */
+int StopNdAndStorage(TransferWorker *worker)
+{
+    int stopped = 1;
 
-    var_r4 = 1;
-    if (target_0202511c() == 0) {
-        var_r4 = 0;
+    if (target_0202511c(worker) == 0) {      /* StopNd, below */
+        stopped = 0;
     }
-    if (target_0202584c(arg0) == 0) {
-        var_r4 = 0;
+    if (target_0202584c(worker) == 0) {      /* StopStorage, below */
+        stopped = 0;
     }
-    return var_r4;
+    return stopped;
 }
 
-void SetFlagFC1Guarded(void *arg0, s8 arg1) {
-    if ((M2C_FIELD(arg0, s32 *, 0xF84) != 0) && (arg1 != 0)) {
+/* Switches the download library on or off; not on during an error. */
+void EnableNd(TransferWorker *worker, signed char enabled)
+{
+    if (worker->errorState != TRANSFER_ERROR_NONE && enabled != 0) {
         return;
     }
-    M2C_FIELD(arg0, s8 *, 0xFC1) = arg1;
+    worker->operationB.enabled = enabled;
 }
 
-s32 IsWorkerResultReady(void *arg0) {
-    if (M2C_FIELD(arg0, u8 *, 0xFDD) == 0) {
+/* Cancels the download library's call. Returns whether there was one and
+ * the library took the request. */
+int CancelNdCall(TransferWorker *worker)
+{
+    if (worker->ndBusy == 0) {
         return 0;
     }
-    if (target_02216c60() != 0) {
+    if (CancelDwcNdCall() != 0) {
         return 1;
     }
     return 0;
 }
 
-void CheckConnectionOrSetError(void *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    if (CanStartNdRequest() == 0) {
-        M2C_FIELD(arg0, s8 *, 0xFC7) = 1;
+/* Sets the three attributes by which the download library selects files. A
+ * failure is kept for the game. */
+void SetNdAttributes(TransferWorker *worker, int attribute1, int attribute2,
+                               int attribute3)
+{
+    if (CanStartNdRequest(worker) == 0) {
+        worker->ndFailed = 1;
         return;
     }
-    if (target_02216b88(arg1, arg2, arg3) == 0) {
-        M2C_FIELD(arg0, s8 *, 0xFC7) = 1;
+    if (SetDwcNdAttributes(attribute1, attribute2, attribute3) == 0) {
+        worker->ndFailed = 1;
     }
 }
 
-void BeginPendingOperation(void *arg0) {
-    if (M2C_FIELD(arg0, u8 *, 0xFDD) != 0) {
+/* A call of the download library begins: its callback will end it. */
+void BeginNdCall(TransferWorker *worker)
+{
+    if (worker->ndBusy != 0) {
         TransferAssertFailed(0x1B97);
     }
-    if (M2C_FIELD(arg0, u8 *, 0xFC7) != 0) {
+    if (worker->ndFailed != 0) {
         TransferAssertFailed(0x1B98);
     }
-    M2C_FIELD(arg0, u8 *, 0xFDD) = 1U;
-    M2C_FIELD(arg0, s8 *, 0xFDE) = 0;
-    M2C_FIELD(arg0, s32 *, 0xFE0) = 4;
-    M2C_FIELD(arg0, s32 *, 0xFE4) = 0;
+    worker->ndBusy = 1;
+    worker->ndDone = 0;
+    worker->ndCall = TRANSFER_ND_CALL_NONE;
+    worker->ndResult = 0;
 }
 
-s32 ClearFlagFc1AndCheckFc5(void *arg0) {
-    M2C_FIELD(arg0, u8 *, 0xFC1) = 0U;
-    if ((M2C_FIELD(arg0, u8 *, 0xFC5) != 0) && (M2C_FIELD(arg0, u8 *, 0xFC1) == 0)) {
+/* Switches the download library off. Returns whether it has stopped. */
+int StopNd(TransferWorker *worker)
+{
+    worker->operationB.enabled = 0;
+    if (worker->operationB.idle != 0 && worker->operationB.enabled == 0) {
         return 1;
     }
     return 0;
 }
 
-void SetOperationBusyFlag(void *arg0) {
-    if (M2C_FIELD(arg0, u8 *, 0xFE8) != 0) {
+/* The cleanup of the download library begins. */
+void BeginNdCleanup(TransferWorker *worker)
+{
+    if (worker->ndCleanupBusy != 0) {
         TransferAssertFailed(0x1BB0);
     }
-    M2C_FIELD(arg0, u8 *, 0xFE8) = 1U;
-    M2C_FIELD(arg0, s8 *, 0xFE9) = 0;
+    worker->ndCleanupBusy = 1;
+    worker->ndCleanupDone = 0;
 }
 
-void SetFlagFEAGuarded(void *arg0, s8 arg1) {
-    if ((M2C_FIELD(arg0, s32 *, 0xF84) != 0) && (arg1 != 0)) {
+/* Switches the storage on or off; not on during an error. */
+void EnableStorage(TransferWorker *worker, signed char enabled)
+{
+    if (worker->errorState != TRANSFER_ERROR_NONE && enabled != 0) {
         return;
     }
-    M2C_FIELD(arg0, s8 *, 0xFEA) = arg1;
+    worker->operationC.enabled = enabled;
 }
 
-void ClearPendingOperationFlag(void *arg0) {
-    if (M2C_FIELD(arg0, u8 *, 0xFE8) == 0) {
+/* The cleanup of the download library is over, or could not start. */
+void EndNdCleanup(TransferWorker *worker)
+{
+    if (worker->ndCleanupBusy == 0) {
         TransferAssertFailed(0x1BBB);
     }
-    M2C_FIELD(arg0, u8 *, 0xFE8) = 0U;
+    worker->ndCleanupBusy = 0;
 }
 
-void ClearPendingOperationFlag_02025678(void *arg0) {
-    if (M2C_FIELD(arg0, u8 *, 0xFDD) == 0) {
+/* A call of the download library could not start: it failed. */
+void FailNdCall(TransferWorker *worker)
+{
+    if (worker->ndBusy == 0) {
         TransferAssertFailed(0x1BA5);
     }
-    M2C_FIELD(arg0, u8 *, 0xFDD) = 0U;
-    M2C_FIELD(arg0, s8 *, 0xFC7) = 1;
+    worker->ndBusy = 0;
+    worker->ndFailed = 1;
 }
 
-s32 ClearFlagFeaAndCheckFee(void *arg0) {
-    M2C_FIELD(arg0, u8 *, 0xFEA) = 0U;
-    if ((M2C_FIELD(arg0, u8 *, 0xFEE) != 0) && (M2C_FIELD(arg0, u8 *, 0xFEA) == 0)) {
+/* Switches the storage off. Returns whether it has stopped. */
+int StopStorage(TransferWorker *worker)
+{
+    worker->operationC.enabled = 0;
+    if (worker->operationC.idle != 0 && worker->operationC.enabled == 0) {
         return 1;
     }
     return 0;
 }
-

@@ -15,12 +15,12 @@
 #define PlaySoundOnce target_02005bbc
 #define gTouchInput target_020c97d8
 #define GetTouchHistoryEntry target_02005950
-#define GetTouchYRelative_021e6d90 target_021e6d90
+#define GetTouchYInMusicWidget target_021e6d90
 #define PlayMelodicTrackNote target_021eb994
 #define PlayDrumTrackNote target_021ebb68
 #define ShowDrawnNoteLabel target_021eb22c
 #define FindAvailableSoundNoteRow target_021ec028
-#define SwapBytes target_021e81bc
+#define SwapNotes target_021e81bc
 #define UpdateNoteSelectionHighlight_021eaf3c target_021eaf3c
 #define ShowTrackSelectionControls target_021ea1b8
 #define PasteSelectedNotes target_021e9dac
@@ -36,7 +36,7 @@ extern int gMusicEditTrack;
 extern MusicSong *gMusicEditSong;
 extern int gMusicEditPatternIndex;
 unsigned short *GetTouchHistoryEntry(void *, int);
-int GetTouchYRelative_021e6d90(u8 *, int);
+int GetTouchYInMusicWidget(u8 *, int);
 int _s32_div_f(int, int);
 void ClampInt_021de4e0(int *, int, int);
 void ClearMotion(u8 *);
@@ -46,7 +46,7 @@ void PlayDrumTrackNote(Self *, int, int, int, int);
 void RefreshScoreNoteSprites(Self *);
 void ShowDrawnNoteLabel(Self *, int);
 int FindAvailableSoundNoteRow(Self *, int);
-void SwapBytes(u8 *, u8 *);
+void SwapNotes(u8 *, u8 *);
 void RefreshDrumColumnNotes(Self *, int);
 void RefreshPatternOverview(Self *);
 void DrawScoreGridTiles(Self *);
@@ -129,7 +129,7 @@ extern "C" void DragScoreNoteOrSelection(Self *s, u8 *control) {
     int touch = control[0x1e];
     short left = *(short *)(control + 0x10);
     x = (short)(*GetTouchHistoryEntry(gTouchInput, touch) - left);
-    y = GetTouchYRelative_021e6d90(control, touch);
+    y = GetTouchYInMusicWidget(control, touch);
     short choice = s->choice;
     switch (choice) {
     case 0: {
@@ -188,7 +188,7 @@ extern "C" void DragScoreNoteOrSelection(Self *s, u8 *control) {
                     row[old] = MUSIC_NO_NOTE;
                     int k = FindAvailableSoundNoteRow(s, CUR);
                     s8 *b = GRID + MUSIC_PATTERN_DRUMS_OFFSET;
-                    SwapBytes((u8 *)(b + k * MUSIC_STEPS + CUR), (u8 *)(b + CUR));
+                    SwapNotes((u8 *)(b + k * MUSIC_STEPS + CUR), (u8 *)(b + CUR));
                 }
                 PATTERN.drums[0][CUR] = r;
                 short dx = (short)((old - CUR) * STEP_WIDTH);

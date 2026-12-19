@@ -5,8 +5,10 @@
 #define DestructSprite target_02012898
 #define DestroyArray target_020b6020
 #define DestructMask target_02045da8
-#define DestroySoundHandle target_02005b70
-#define DestroyMemberAt20 target_0200cd04
+#define vtable_CHouse target_021dfc1c
+#define vtable_CHouse_021dfc8c target_021dfc8c
+#define DestructSoundPlayer target_02005b70
+#define DestructMotion target_0200cd04
 #define DestructSceneBase target_0203553c
 #define ShutdownStudioScene target_021def6c
 #define OperatorDelete_02002878 target_02002878
@@ -15,15 +17,15 @@
 
 void DestructDisplayContainer(SceneList *list);
 void DestructMask(MenuMask *window);
-/* The vtables: data_ov003_021dfbbc (the scene), 021dfc1c (its control at
+/* The vtables: vtable_CHouse_021dfbbc (the scene), 021dfc1c (its control at
  * 0x38), 021dfc8c (the resource handle at 0x4C68); 021dfa6c is the table
  * the scene base takes. */
 extern int target_021dfa6c;
 extern int target_021dfbbc;
-extern int target_021dfc1c;
-extern int target_021dfc8c;
-void DestroySoundHandle(void *sound);
-void DestroyMemberAt20(void *motion);
+extern int vtable_CHouse;
+extern int vtable_CHouse_021dfc8c;
+void DestructSoundPlayer(void *sound);
+void DestructMotion(void *motion);
 void DestructSprite(void *sprite);
 void *DestructSceneBase(void *scene, void *vtables);
 void OperatorDelete_02002878(void *block);
@@ -34,12 +36,12 @@ void ShutdownStudioScene(DiyStudio *studio);
  * members in reverse order of construction, then the scene base. */
 void *DestructStudioScene(DiyStudio *studio) {
     *(int **)&studio->base.vtable = &target_021dfbbc;
-    *(int **)&studio->virtualBaseVtable = &target_021dfc8c;
-    *(int **)&studio->base.control.vtable = &target_021dfc1c;
+    *(int **)&studio->virtualBaseVtable = &vtable_CHouse_021dfc8c;
+    *(int **)&studio->base.control.vtable = &vtable_CHouse;
     ShutdownStudioScene(studio);
     DestructMask(&studio->speech);
-    DestroySoundHandle(studio->fade.sound);
-    DestroyMemberAt20(studio->fade.motion);
+    DestructSoundPlayer(studio->fade.sound);
+    DestructMotion(studio->fade.motion);
     DestroyArray(studio->infoSprites, STUDIO_INFO_SPRITES, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer(&studio->infoList);
     DestroyArray(studio->buttons, STUDIO_BUTTONS, sizeof(SceneSprite), DestructSprite);
@@ -51,12 +53,12 @@ void *DestructStudioScene(DiyStudio *studio) {
 /* The deleting destructor: the same, then frees the scene. */
 void *DeleteStudioScene(DiyStudio *studio) {
     *(int **)&studio->base.vtable = &target_021dfbbc;
-    *(int **)&studio->virtualBaseVtable = &target_021dfc8c;
-    *(int **)&studio->base.control.vtable = &target_021dfc1c;
+    *(int **)&studio->virtualBaseVtable = &vtable_CHouse_021dfc8c;
+    *(int **)&studio->base.control.vtable = &vtable_CHouse;
     ShutdownStudioScene(studio);
     DestructMask(&studio->speech);
-    DestroySoundHandle(studio->fade.sound);
-    DestroyMemberAt20(studio->fade.motion);
+    DestructSoundPlayer(studio->fade.sound);
+    DestructMotion(studio->fade.motion);
     DestroyArray(studio->infoSprites, STUDIO_INFO_SPRITES, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer(&studio->infoList);
     DestroyArray(studio->buttons, STUDIO_BUTTONS, sizeof(SceneSprite), DestructSprite);

@@ -33,10 +33,12 @@ void TryCrateItem(CenterScene *scene) {
     TryProduct(scene, gCenterCrateKind);
 }
 
+/* A door of the comic crates (see PressGameCrate). */
 void PressComicCrate(CenterScene *scene, MenuSprite *door) {
     SelectCrateSlot(scene, door, SAVE_KIND_COMIC);
 }
 
+/* A door of the record crates. */
 void PressRecordCrate(CenterScene *scene, MenuSprite *door) {
     SelectCrateSlot(scene, door, SAVE_KIND_RECORD);
 }

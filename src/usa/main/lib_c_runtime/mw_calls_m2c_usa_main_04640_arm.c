@@ -19,103 +19,113 @@
 #define __sinit_020b7100 main_020b7100_usa_m2c
 #define RegisterGlobalDestructor target_020b649c
 #define gSound target_020ca010
+#define gFontSet target_021a0a18
 #define gPalettes target_021a0a6c
 #define gBgLayers target_021a0ad0
 #define gMessageBank target_021a2760
 #define gGameApp target_021a2cd4
 #define gSaveManager target_021a2d24
 #define gTutorialScript target_021cc990
-#define DoNothing_02002780 target_02002780
+#define ConstructMainHeap target_02002780
 #define ClearDmaQueue target_02002890
-#define ConstructRandomStateB target_02002bf0
-#define DestroyAndReturn_02003b3c target_02003b3c
-#define DestroyAndReturn_02004de0 target_02004de0
+#define ConstructGlobalRandom target_02002bf0
+#define ConstructDisplaySettings target_02003b3c
+#define ConstructGlobalKeyInput target_02004de0
 #define ConstructTouchInput target_02004f60
 #define InitSoundManager target_02005bf8
 #define ConstructBackupDevice target_02006c98
-#define ZeroSixWords target_020077e8
+#define ConstructFontSet target_020077e8
 #define ConstructPaletteBuffers target_02007da8
-#define DoNothing_0200814c target_0200814c
+#define ConstructEmptyObject_021a0ac0 target_0200814c
 #define ConstructBgLayers target_02009ae8
-#define DoNothing_0200ac5c target_0200ac5c
+#define ConstructOamSystem target_0200ac5c
 #define ClearMessageBanks target_0200c25c
-#define DestructLidStateHolder target_020268fc
+#define ConstructLid target_020268fc
 #define ConstructGameApp target_02027bb8
-#define InitSaveManagerState target_0202a788
+#define ConstructSaveManager target_0202a788
 #define ConstructTutorialScript target_02034964
 #define gRandom target_01ffe200
-#define DestroySoundSubsystem target_02006bfc
-#define DestroyAndReturn_02007808 target_02007808
-#define ConstructArray7 target_02008034
-#define ConstructArray8 target_02009e10
-#define DestructAndReturnSelf_0200c288 target_0200c288
+#define DestructSoundSystem target_02006bfc
+#define DestructFontSet target_02007808
+#define DestructPaletteBuffers target_02008034
+#define DestructBgLayers target_02009e10
+#define DestructMessageBanks target_0200c288
 #define DestructGameApp target_020283d8
-#define DestructAndReturnSelf_0202a7f8 target_0202a7f8
+#define DestructSaveManager target_0202a7f8
 #define DestructTutorialScript target_020349dc
+#define gMainHeap target_020c88a0
 #define gDmaQueue target_020c88a4
 #define gScreens target_020c94f4
 #define gKeyInput target_020c975c
 #define gTouchInput target_020c97d8
+#define __sinit_020b7014_bss_020ca004 target_020ca004
 #define gBackupDevice target_0219f920
+#define __sinit_020b7054_bss_021a0a0c target_021a0a0c
+#define __sinit_020b7080_bss_021a0a60 target_021a0a60
+#define __sinit_020b70c0_bss_021a0ac4 target_021a0ac4
 #define gOamSystem target_021a0b70
+#define __sinit_020b7100_bss_021a2754 target_021a2754
 #define gLid target_021a2b3c
+#define __sinit_020b7140_bss_021a2cc8 target_021a2cc8
+#define __sinit_020b716c_bss_021a2d18 target_021a2d18
+#define __sinit_020b7198_bss_021cc984 target_021cc984
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef s32 M2C_UNK;
 
- DoNothing_02002780();
+ ConstructMainHeap();
  ClearDmaQueue();
- ConstructRandomStateB();
- DestroyAndReturn_02003b3c();
- DestroyAndReturn_02004de0();
+ ConstructGlobalRandom();
+ ConstructDisplaySettings();
+ ConstructGlobalKeyInput();
  ConstructTouchInput();
  InitSoundManager();
  ConstructBackupDevice();
- ZeroSixWords();
+ ConstructFontSet();
  ConstructPaletteBuffers();
- DoNothing_0200814c();
+ ConstructEmptyObject_021a0ac0();
  ConstructBgLayers();
- DoNothing_0200ac5c();
+ ConstructOamSystem();
  ClearMessageBanks();
- DestructLidStateHolder();
+ ConstructLid();
  ConstructGameApp();
- InitSaveManagerState();
+ ConstructSaveManager();
  ConstructTutorialScript();
  RegisterGlobalDestructor();
 extern M2C_UNK gRandom;
-extern M2C_UNK DestroySoundSubsystem;
-extern M2C_UNK DestroyAndReturn_02007808;
-extern M2C_UNK ConstructArray7;
-extern M2C_UNK ConstructArray8;
-extern M2C_UNK DestructAndReturnSelf_0200c288;
+extern M2C_UNK DestructSoundSystem;
+extern M2C_UNK DestructFontSet;
+extern M2C_UNK DestructPaletteBuffers;
+extern M2C_UNK DestructBgLayers;
+extern M2C_UNK DestructMessageBanks;
 extern M2C_UNK DestructGameApp;
-extern M2C_UNK DestructAndReturnSelf_0202a7f8;
+extern M2C_UNK DestructSaveManager;
 extern M2C_UNK DestructTutorialScript;
-extern M2C_UNK target_020c88a0;
+extern M2C_UNK gMainHeap;
 extern M2C_UNK gDmaQueue;
 extern M2C_UNK gScreens;
 extern M2C_UNK gKeyInput;
 extern M2C_UNK gTouchInput;
-extern M2C_UNK target_020ca004;
+extern M2C_UNK __sinit_020b7014_bss_020ca004;
 extern M2C_UNK gSound;
 extern M2C_UNK gBackupDevice;
-extern M2C_UNK target_021a0a0c;
-extern M2C_UNK target_021a0a18;
-extern M2C_UNK target_021a0a60;
+extern M2C_UNK __sinit_020b7054_bss_021a0a0c;
+extern M2C_UNK gFontSet;
+extern M2C_UNK __sinit_020b7080_bss_021a0a60;
 extern M2C_UNK gPalettes;
 extern M2C_UNK target_021a0ac0;
-extern M2C_UNK target_021a0ac4;
+extern M2C_UNK __sinit_020b70c0_bss_021a0ac4;
 extern M2C_UNK gBgLayers;
 extern M2C_UNK gOamSystem;
-extern M2C_UNK target_021a2754;
+extern M2C_UNK __sinit_020b7100_bss_021a2754;
 extern M2C_UNK gMessageBank;
 extern M2C_UNK gLid;
-extern M2C_UNK target_021a2cc8;
+extern M2C_UNK __sinit_020b7140_bss_021a2cc8;
 extern M2C_UNK gGameApp;
-extern M2C_UNK target_021a2d18;
+extern M2C_UNK __sinit_020b716c_bss_021a2d18;
 extern M2C_UNK gSaveManager;
-extern M2C_UNK target_021cc984;
+extern M2C_UNK __sinit_020b7198_bss_021cc984;
 extern M2C_UNK gTutorialScript;
 
 void __sinit_020b7040(void) {
@@ -127,45 +137,45 @@ void __sinit_020b7000(void) {
 }
 
 void __sinit_020b716c(void) {
-    InitSaveManagerState(&gSaveManager);
-    RegisterGlobalDestructor(&gSaveManager, &DestructAndReturnSelf_0202a7f8, (s32) &target_021a2d18);
+    ConstructSaveManager(&gSaveManager);
+    RegisterGlobalDestructor(&gSaveManager, &DestructSaveManager, (s32) &__sinit_020b716c_bss_021a2d18);
 }
 
 void __sinit_020b70ac(void) {
-    DoNothing_0200814c(&target_021a0ac0);
+    ConstructEmptyObject_021a0ac0(&target_021a0ac0);
 }
 
 void __sinit_020b7014(void) {
     InitSoundManager(&gSound);
-    RegisterGlobalDestructor(&gSound, &DestroySoundSubsystem, (s32) &target_020ca004);
+    RegisterGlobalDestructor(&gSound, &DestructSoundSystem, (s32) &__sinit_020b7014_bss_020ca004);
 }
 
 void __sinit_020b70c0(void) {
     ConstructBgLayers(&gBgLayers);
-    RegisterGlobalDestructor(&gBgLayers, &ConstructArray8, (s32) &target_021a0ac4);
+    RegisterGlobalDestructor(&gBgLayers, &DestructBgLayers, (s32) &__sinit_020b70c0_bss_021a0ac4);
 }
 
 void __sinit_020b7140(void) {
     ConstructGameApp(&gGameApp);
-    RegisterGlobalDestructor(&gGameApp, &DestructGameApp, (s32) &target_021a2cc8);
+    RegisterGlobalDestructor(&gGameApp, &DestructGameApp, (s32) &__sinit_020b7140_bss_021a2cc8);
 }
 
 void __sinit_020b70ec(void) {
-    DoNothing_0200ac5c(&gOamSystem);
+    ConstructOamSystem(&gOamSystem);
 }
 
 void __sinit_020b6fd8(void) {
-    DestroyAndReturn_02003b3c(&gScreens);
+    ConstructDisplaySettings(&gScreens);
 }
 
 void __sinit_020b7054(void) {
-    ZeroSixWords(&target_021a0a18);
-    RegisterGlobalDestructor(&target_021a0a18, &DestroyAndReturn_02007808, (s32) &target_021a0a0c);
+    ConstructFontSet(&gFontSet);
+    RegisterGlobalDestructor(&gFontSet, &DestructFontSet, (s32) &__sinit_020b7054_bss_021a0a0c);
 }
 
 void __sinit_020b7080(void) {
     ConstructPaletteBuffers(&gPalettes);
-    RegisterGlobalDestructor(&gPalettes, &ConstructArray7, (s32) &target_021a0a60);
+    RegisterGlobalDestructor(&gPalettes, &DestructPaletteBuffers, (s32) &__sinit_020b7080_bss_021a0a60);
 }
 
 void __sinit_020b6fac(void) {
@@ -173,28 +183,28 @@ void __sinit_020b6fac(void) {
 }
 
 void __sinit_020b6fc0(void) {
-    ConstructRandomStateB(&gRandom, 0);
+    ConstructGlobalRandom(&gRandom, 0);
 }
 
 void __sinit_020b712c(void) {
-    DestructLidStateHolder(&gLid);
+    ConstructLid(&gLid);
 }
 
 void __sinit_020b7198(void) {
     ConstructTutorialScript(&gTutorialScript);
-    RegisterGlobalDestructor(&gTutorialScript, &DestructTutorialScript, (s32) &target_021cc984);
+    RegisterGlobalDestructor(&gTutorialScript, &DestructTutorialScript, (s32) &__sinit_020b7198_bss_021cc984);
 }
 
 void __sinit_020b6f98(void) {
-    DoNothing_02002780(&target_020c88a0);
+    ConstructMainHeap(&gMainHeap);
 }
 
 void __sinit_020b6fec(void) {
-    DestroyAndReturn_02004de0(&gKeyInput);
+    ConstructGlobalKeyInput(&gKeyInput);
 }
 
 void __sinit_020b7100(void) {
     ClearMessageBanks(&gMessageBank);
-    RegisterGlobalDestructor(&gMessageBank, &DestructAndReturnSelf_0200c288, (s32) &target_021a2754);
+    RegisterGlobalDestructor(&gMessageBank, &DestructMessageBanks, (s32) &__sinit_020b7100_bss_021a2754);
 }
 

@@ -5,7 +5,7 @@
 #define InterpolateCosineEnvelope target_0200c574
 #define InterpolateSquaredPhaseEnvelope target_0200c614
 #define EvaluateCubicCurve target_0200c6c0
-#define EvaluateFloatCurveSegment target_0200c734
+#define InterpolateElasticOut target_0200c734
 #define InterpolateBounceOut target_0200c8a8
 #define InterpolateQuadraticInOut target_0200ca50
 #define InterpolateCubicInOut target_0200cab0
@@ -17,7 +17,7 @@ int CubicInterpolate(int, int, int, int, int);
 int InterpolateCosineEnvelope(int, int, int, int, int);
 int InterpolateSquaredPhaseEnvelope(int, int, int, int, int);
 int EvaluateCubicCurve(int, int, int, int, int);
-int EvaluateFloatCurveSegment(int, int, int, int, int);
+int InterpolateElasticOut(int, int, int, int, int);
 int InterpolateBounceOut(int, int, int, int, int);
 int InterpolateQuadraticInOut(int, int, int, int, int);
 int InterpolateCubicInOut(int, int, int, int, int);
@@ -47,8 +47,8 @@ extern "C" int EvaluateAnimationCurve(int curve, int x, int start,
     return InterpolateSquaredPhaseEnvelope(x, start, end, first, last);
   case MOTION_CURVE_OVERSHOOT:
     return EvaluateCubicCurve(x, start, end, first, last);
-  case MOTION_CURVE_9:
-    return EvaluateFloatCurveSegment(x, start, end, first, last);
+  case MOTION_CURVE_ELASTIC:
+    return InterpolateElasticOut(x, start, end, first, last);
   case MOTION_CURVE_BOUNCE:
     return InterpolateBounceOut(x, start, end, first, last);
   case MOTION_CURVE_EASE_IN_OUT:

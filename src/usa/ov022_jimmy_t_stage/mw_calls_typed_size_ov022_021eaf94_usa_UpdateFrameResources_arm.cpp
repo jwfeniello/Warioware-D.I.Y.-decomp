@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define JimmyTStage_IsSessionIntroDone ov022_021eaf94_usa_UpdateFrameResources
-#define SetAnimationIfChanged target_0200aa6c
+#define SetSpriteAnimationIfChanged target_0200aa6c
 #define SetControlVisibility target_0200ea20
 #define JimmyTStage_ShowTopFrame target_021eb1f8
 #define JimmyTStage_ShowBottomFrame target_021eb180
@@ -9,7 +9,7 @@
 
 extern "C" {
 extern JimmyTStep gJimmyTSessionIntroSteps[];
-void SetAnimationIfChanged(SpriteImage *, int), SetControlVisibility(StageSprite *, int);
+void SetSpriteAnimationIfChanged(SpriteImage *, int), SetControlVisibility(StageSprite *, int);
 }
 
 /* Hook sessionIntroDone: the intro of a session without the opening film
@@ -30,19 +30,19 @@ extern "C" int JimmyTStage_IsSessionIntroDone(JimmyTStage *stage, int time) {
   if (tick <= 120) {
     JimmyTStage_ShowTopFrame(stage, top, 0, 1);
     if (tick > 0) {
-      SetAnimationIfChanged(&stage->lifeNotes[3].image, JIMMY_SEQUENCE_NOTE_APPEARS);
+      SetSpriteAnimationIfChanged(&stage->lifeNotes[3].image, JIMMY_SEQUENCE_NOTE_APPEARS);
       SetControlVisibility(&stage->lifeNotes[3], 1);
     }
     if (tick > 30) {
-      SetAnimationIfChanged(&stage->lifeNotes[2].image, JIMMY_SEQUENCE_NOTE_APPEARS);
+      SetSpriteAnimationIfChanged(&stage->lifeNotes[2].image, JIMMY_SEQUENCE_NOTE_APPEARS);
       SetControlVisibility(&stage->lifeNotes[2], 1);
     }
     if (tick > 60) {
-      SetAnimationIfChanged(&stage->lifeNotes[1].image, JIMMY_SEQUENCE_NOTE_APPEARS);
+      SetSpriteAnimationIfChanged(&stage->lifeNotes[1].image, JIMMY_SEQUENCE_NOTE_APPEARS);
       SetControlVisibility(&stage->lifeNotes[1], 1);
     }
     if (tick > 90) {
-      SetAnimationIfChanged(&stage->lifeNotes[0].image, JIMMY_SEQUENCE_NOTE_APPEARS);
+      SetSpriteAnimationIfChanged(&stage->lifeNotes[0].image, JIMMY_SEQUENCE_NOTE_APPEARS);
       SetControlVisibility(&stage->lifeNotes[0], 1);
     }
   } else

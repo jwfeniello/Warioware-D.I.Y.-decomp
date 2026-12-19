@@ -2,10 +2,10 @@
 #define OpenFontSetPrompt ov017_021ea6e4_usa_ConfigureSelectionPrompt
 #define gNoCallback target_020bfc00
 #define SetControlVisibility target_0200ea20
-#define SetWidgetTextFromTable target_02037c78
+#define ShowButtonHint target_02037c78
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
-#define ClosePromptAndRestoreState target_021eca38
+#define PrepareEditorPrompt target_021eca38
 #define PlaceDisplayObject target_0200ef44
 #define SetPromptLayout target_02038880
 #define ShowPromptPair target_0203812c
@@ -24,8 +24,8 @@ extern "C" {
 extern MemberCallbackRecord gNoCallback; /* the empty callback */
 extern u8 gMessageBank[];
 int GetMessageString(u8 *, int);
-void ClosePromptAndRestoreState(GraphicsEditor *), SetControlVisibility(GraphicsWidget *, int),
-    SetWidgetTextFromTable(GraphicsEditor *, GraphicsWidget *, int),
+void PrepareEditorPrompt(GraphicsEditor *), SetControlVisibility(GraphicsWidget *, int),
+    ShowButtonHint(GraphicsEditor *, GraphicsWidget *, int),
     PlaceDisplayObject(GraphicsWidget *, short, short),
     SetPromptLayout(GraphicsEditor *, int, int, int, int, int, int, int, int, GraphicsImageC *, int,
                     int, int, int, int, int, int),
@@ -42,10 +42,10 @@ static inline MemberCallbackRecord panelCallback(int index) {
 
 /* Press handler of the font set button: finishes the running tool step,
  * animates the button (sound fontSet * 2 + 1), passes the current font
- * set's button to SetWidgetTextFromTable, keeps fontSet in subPanelToggle
+ * set's button to ShowButtonHint, keeps fontSet in subPanelToggle
  * and opens the font set prompt (message 0xE0007, fontList) with the
- * callbacks RefreshGraphicsEditorPrompt (entry 57),
- * RefreshGraphicsEditorResources (120) and RestoreGraphicsHintTilemap (60).
+ * callbacks FinishFontStylePrompt (entry 57),
+ * CancelFontStylePrompt (120) and StartFontStylePrompt (60).
  * The hint text and hint icon are hidden and their callbacks cleared; the
  * cursor is placed on the current font set's button. */
 extern "C" void OpenFontSetPrompt(GraphicsEditor *editor,
@@ -54,7 +54,7 @@ extern "C" void OpenFontSetPrompt(GraphicsEditor *editor,
   FinishGraphicsToolStep_021f4ea4((u8 *)editor);
   editor->toolStep = 0;
   ShowButtonStateAndPlaySound((u8 *)editor, (u8 *)control, 0, editor->fontSet * 2 + 1, 0);
-  SetWidgetTextFromTable(editor, &editor->fontWidgets[editor->fontSet],
+  ShowButtonHint(editor, &editor->fontWidgets[editor->fontSet],
                   0);
   editor->subPanelToggle = editor->fontSet;
   SetPromptLayout(editor, 3, 3, 26, 18, 6, 4, 20, 2, &editor->tilemaps[9],
@@ -66,7 +66,7 @@ extern "C" void OpenFontSetPrompt(GraphicsEditor *editor,
   *(MemberCallbackRecord *)&editor->fontWidgets[FONT_HINT_TEXT].callbackA4 = gNoCallback;
   SetControlVisibility(&editor->fontWidgets[FONT_HINT_ICON], 0);
   *(MemberCallbackRecord *)&editor->fontWidgets[FONT_HINT_ICON].updateCallback = gNoCallback;
-  ClosePromptAndRestoreState(editor);
+  PrepareEditorPrompt(editor);
   GraphicsWidget *button = &editor->fontWidgets[editor->fontSet];
   PlaceDisplayObject(&editor->fontWidgets[FONT_CURSOR], button->x,
                   button->y);

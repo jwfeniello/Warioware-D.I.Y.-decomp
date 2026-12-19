@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadCompanyRoomGraphics ov004_021dff88_usa_LoadMenuBackgroundAssets
 #define LoadCharacterGraphicsFile target_020088e0
-#define LoadTileResourceAt target_02008fac
+#define CopyWholeTilemap target_02008fac
 #define LoadPaletteFile target_02007a58
 #define gSound target_020ca010
 #define GetPaletteIndexForTarget target_02007eb0
@@ -10,14 +10,40 @@
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define SetMessageWindowText target_02043ae4
-#define AllocateTileBuffer target_02008d08
+#define str_CompanyBTutB_NCGR_P target_021f0e84
+#define str_CompanyBDojoB_NCLR target_021f0f1c
+#define str_CompanyBTutT_NCGR_P target_021f0e70
+#define str_CompanyBDojoT_NCLR target_021f0f08
+#define str_CompanyBDojoB_NCGR_P target_021f0f64
+#define AllocateTilemapCells target_02008d08
 #define ClearAllBgLayers target_02009b8c
+#define str_CompanyBTutT_NCLR target_021f0e48
+#define str_CompanyBTutB_NCLR target_021f0e5c
+#define str_CompanyBBeitB_NCGR_P target_021f0ed8
+#define str_CompanyBDojoT_NCGR_P target_021f0f4c
+#define str_CompanyBDojoBResult0_NCGR_P target_021f0fb4
+#define str_CompanyBBeitT_NCGR_P target_021f0ec0
+#define str_CompanyBDojoTBack_NCGR_P target_021f0f30
+#define str_CompanyBDojoBStart_NCGR_P target_021f0f7c
+#define str_CompanyBDojoBJudge_NCGR_P target_021f0fd0
 #define ClearGraphicsVram target_02008154
 #define CopyTilemapRectangle target_0200906c
 #define LoadMessageWindowThunk target_02043688
 #define OpenMessageWindow target_02043aa0
 #define DrawLobbyDoors target_021e42a4
 #define gSaveManager target_021a2d24
+#define str_Menu_Company target_021f0db8
+#define str_CompanyBHomeT_NCLR target_021f0dc8
+#define str_CompanyBHomeB_NCLR target_021f0ddc
+#define str_CompanyBHomeT_NCGR_P target_021f0df0
+#define str_CompanyBHomeBEntrance1_NCGR_P target_021f0e08
+#define str_CompanyBHomeBEntrance0_NCGR_P target_021f0e28
+#define str_CompanyBBeitT_NCLR target_021f0e98
+#define str_CompanyBBeitB_NCLR target_021f0eac
+#define str_CompanyBBeitTImg_NCGR_P target_021f0ef0
+#define str_CompanyBDojoTHint_NCGR_P target_021f0f98
+#define LoadCompanyRoomGraphics_data_021ed2d8 target_021ed2d8
+#define LoadCompanyRoomGraphics_data_021ed358 target_021ed358
 #define LoadCanvasCharFileWithFormat target_01ff8540
 #define SetRomDirectory target_0200136c
 #define SetTilemapFormatAndSize target_02008ddc
@@ -36,32 +62,32 @@ extern "C" {
 extern u8 gSound[];
 extern u8 gMessageBank[];
 extern u8 gSaveManager[];
-extern u8 target_021f0db8[]; /* Menu/Company: the folder of the files below */
-extern u8 target_021f0dc8[]; /* CompanyBHomeT.NCLR */
-extern u8 target_021f0ddc[]; /* CompanyBHomeB.NCLR */
-extern u8 target_021f0df0[]; /* CompanyBHomeT.NCGR.P */
-extern u8 target_021f0e08[]; /* CompanyBHomeBEntrance1.NCGR.P */
-extern u8 target_021f0e28[]; /* CompanyBHomeBEntrance0.NCGR.P */
-extern u8 target_021f0e48[]; /* CompanyBTutT.NCLR */
-extern u8 target_021f0e5c[]; /* CompanyBTutB.NCLR */
-extern u8 target_021f0e70[]; /* CompanyBTutT.NCGR.P */
-extern u8 target_021f0e84[]; /* CompanyBTutB.NCGR.P */
-extern u8 target_021f0e98[]; /* CompanyBBeitT.NCLR */
-extern u8 target_021f0eac[]; /* CompanyBBeitB.NCLR */
-extern u8 target_021f0ec0[]; /* CompanyBBeitT.NCGR.P */
-extern u8 target_021f0ed8[]; /* CompanyBBeitB.NCGR.P */
-extern u8 target_021f0ef0[]; /* CompanyBBeitTImg.NCGR.P */
-extern u8 target_021f0f08[]; /* CompanyBDojoT.NCLR */
-extern u8 target_021f0f1c[]; /* CompanyBDojoB.NCLR */
-extern u8 target_021f0f30[]; /* CompanyBDojoTBack.NCGR.P */
-extern u8 target_021f0f4c[]; /* CompanyBDojoT.NCGR.P */
-extern u8 target_021f0f64[]; /* CompanyBDojoB.NCGR.P */
-extern u8 target_021f0f7c[]; /* CompanyBDojoBStart.NCGR.P */
-extern u8 target_021f0f98[]; /* CompanyBDojoTHint.NCGR.P */
-extern u8 target_021f0fb4[]; /* CompanyBDojoBResult0.NCGR.P */
-extern u8 target_021f0fd0[]; /* CompanyBDojoBJudge.NCGR.P */
-extern u8 *target_021ed2d8[];  /* room 9 characters, per technique */
-extern u8 *target_021ed358[];  /* room 9 palette, per technique */
+extern u8 str_Menu_Company[]; /* Menu/Company: the folder of the files below */
+extern u8 str_CompanyBHomeT_NCLR[]; /* CompanyBHomeT.NCLR */
+extern u8 str_CompanyBHomeB_NCLR[]; /* CompanyBHomeB.NCLR */
+extern u8 str_CompanyBHomeT_NCGR_P[]; /* CompanyBHomeT.NCGR.P */
+extern u8 str_CompanyBHomeBEntrance1_NCGR_P[]; /* CompanyBHomeBEntrance1.NCGR.P */
+extern u8 str_CompanyBHomeBEntrance0_NCGR_P[]; /* CompanyBHomeBEntrance0.NCGR.P */
+extern u8 str_CompanyBTutT_NCLR[]; /* CompanyBTutT.NCLR */
+extern u8 str_CompanyBTutB_NCLR[]; /* CompanyBTutB.NCLR */
+extern u8 str_CompanyBTutT_NCGR_P[]; /* CompanyBTutT.NCGR.P */
+extern u8 str_CompanyBTutB_NCGR_P[]; /* CompanyBTutB.NCGR.P */
+extern u8 str_CompanyBBeitT_NCLR[]; /* CompanyBBeitT.NCLR */
+extern u8 str_CompanyBBeitB_NCLR[]; /* CompanyBBeitB.NCLR */
+extern u8 str_CompanyBBeitT_NCGR_P[]; /* CompanyBBeitT.NCGR.P */
+extern u8 str_CompanyBBeitB_NCGR_P[]; /* CompanyBBeitB.NCGR.P */
+extern u8 str_CompanyBBeitTImg_NCGR_P[]; /* CompanyBBeitTImg.NCGR.P */
+extern u8 str_CompanyBDojoT_NCLR[]; /* CompanyBDojoT.NCLR */
+extern u8 str_CompanyBDojoB_NCLR[]; /* CompanyBDojoB.NCLR */
+extern u8 str_CompanyBDojoTBack_NCGR_P[]; /* CompanyBDojoTBack.NCGR.P */
+extern u8 str_CompanyBDojoT_NCGR_P[]; /* CompanyBDojoT.NCGR.P */
+extern u8 str_CompanyBDojoB_NCGR_P[]; /* CompanyBDojoB.NCGR.P */
+extern u8 str_CompanyBDojoBStart_NCGR_P[]; /* CompanyBDojoBStart.NCGR.P */
+extern u8 str_CompanyBDojoTHint_NCGR_P[]; /* CompanyBDojoTHint.NCGR.P */
+extern u8 str_CompanyBDojoBResult0_NCGR_P[]; /* CompanyBDojoBResult0.NCGR.P */
+extern u8 str_CompanyBDojoBJudge_NCGR_P[]; /* CompanyBDojoBJudge.NCGR.P */
+extern u8 *LoadCompanyRoomGraphics_data_021ed2d8[];  /* room 9 characters, per technique */
+extern u8 *LoadCompanyRoomGraphics_data_021ed358[];  /* room 9 palette, per technique */
 extern u8 gCompanyDoor, gCompanyLesson;
 extern short gCompanyEntry;
 int GetPaletteIndexForTarget(int);
@@ -73,9 +99,9 @@ void LoadScreenSoundGroup(u8 *, int);
 void LoadPaletteFile(void *, u8 *, int);
 void ClearGraphicsVram(int);
 void LoadCharacterGraphicsFile(int, u8 *, int, int);
-void AllocateTileBuffer(BgLayer *, int);
+void AllocateTilemapCells(BgLayer *, int);
 void SetTilemapFormatAndSize(BgLayer *, int, int);
-void LoadTileResourceAt(BgLayer *, int, CompanyTilemap *);
+void CopyWholeTilemap(BgLayer *, int, CompanyTilemap *);
 void CopyTilemap(BgLayer *, int, int, CompanyTilemap *);
 void CopyTilemapRectangle(BgLayer *, int, int, int, int, CompanyTilemap *, int, int);
 void ResetBackgroundLayers(BgLayer *);
@@ -115,64 +141,64 @@ extern "C" void LoadCompanyRoomGraphics(CompanyScene *s, int room) {
   ClearGraphicsVram(0x24);
   ResetBackgroundLayers(&layers[0]);
   ClearAllBgLayers(&layers[0]);
-  SetRomDirectory(target_021f0db8);
+  SetRomDirectory(str_Menu_Company);
   switch (room) {
   case COMPANY_ROOM_LOBBY:
-    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x24)], target_021f0dc8,
+    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x24)], str_CompanyBHomeT_NCLR,
                     0);
-    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x14)], target_021f0ddc,
+    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x14)], str_CompanyBHomeB_NCLR,
                     0);
-    LoadCharacterGraphicsFile(0x24, target_021f0df0, 0, 1);
+    LoadCharacterGraphicsFile(0x24, str_CompanyBHomeT_NCGR_P, 0, 1);
     if (state[SAVE_ENTRANCE_FLAG] != 0) {
-      LoadCharacterGraphicsFile(0x17, target_021f0e08, 0, 1);
+      LoadCharacterGraphicsFile(0x17, str_CompanyBHomeBEntrance1_NCGR_P, 0, 1);
     } else {
-      LoadCharacterGraphicsFile(0x17, target_021f0e28, 0, 1);
+      LoadCharacterGraphicsFile(0x17, str_CompanyBHomeBEntrance0_NCGR_P, 0, 1);
     }
     SetTilemapFormatAndSize(&layers[3], 1, 1);
     ClearAllBgLayers(&layers[0]);
     layers[6].visible = 1;
     layers[4].visible = 1;
     layers[3].visible = 1;
-    LoadTileResourceAt(&layers[4], 0, &s->lobbyTilemaps[0]);
+    CopyWholeTilemap(&layers[4], 0, &s->lobbyTilemaps[0]);
     if (state[SAVE_ENTRANCE_FLAG] != 0) {
-      LoadTileResourceAt(&layers[3], 0, &s->lobbyTilemaps[2]);
+      CopyWholeTilemap(&layers[3], 0, &s->lobbyTilemaps[2]);
     } else {
-      LoadTileResourceAt(&layers[3], 0, &s->lobbyTilemaps[1]);
+      CopyWholeTilemap(&layers[3], 0, &s->lobbyTilemaps[1]);
     }
     DrawLobbyDoors(s, gCompanyDoor);
     LoadScreenSoundGroup(gSound, 0xD);
     PlayMusicOnce(gSound, 0x152);
     return;
   case COMPANY_ROOM_CLASS:
-    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x24)], target_021f0e48,
+    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x24)], str_CompanyBTutT_NCLR,
                     0);
-    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x14)], target_021f0e5c,
+    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x14)], str_CompanyBTutB_NCLR,
                     0);
-    LoadCharacterGraphicsFile(0x24, target_021f0e70, 0, 1);
-    LoadCharacterGraphicsFile(0x14, target_021f0e84, 0, 1);
-    LoadCharacterGraphicsFile(0x15, target_021f0e84, 0, 1);
+    LoadCharacterGraphicsFile(0x24, str_CompanyBTutT_NCGR_P, 0, 1);
+    LoadCharacterGraphicsFile(0x14, str_CompanyBTutB_NCGR_P, 0, 1);
+    LoadCharacterGraphicsFile(0x15, str_CompanyBTutB_NCGR_P, 0, 1);
     layers[6].visible = 1;
     layers[4].visible = 1;
     layers[0].visible = 1;
     layers[1].visible = 1;
-    LoadTileResourceAt(&layers[4], 0, &s->classTilemaps[0]);
-    LoadTileResourceAt(&layers[0], 0, &s->classTilemaps[1]);
+    CopyWholeTilemap(&layers[4], 0, &s->classTilemaps[0]);
+    CopyWholeTilemap(&layers[0], 0, &s->classTilemaps[1]);
     LoadScreenSoundGroup(gSound, 0xE);
     PlayMusicOnce(gSound, 0x153);
     return;
   case COMPANY_ROOM_LESSONS:
-    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x24)], target_021f0e48,
+    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x24)], str_CompanyBTutT_NCLR,
                     0);
-    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x14)], target_021f0e5c,
+    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x14)], str_CompanyBTutB_NCLR,
                     0);
-    LoadCharacterGraphicsFile(0x24, target_021f0e70, 0, 1);
-    LoadCharacterGraphicsFile(0x25, target_021f0e70, 0, 1);
-    LoadCharacterGraphicsFile(0x14, target_021f0e84, 0, 1);
+    LoadCharacterGraphicsFile(0x24, str_CompanyBTutT_NCGR_P, 0, 1);
+    LoadCharacterGraphicsFile(0x25, str_CompanyBTutT_NCGR_P, 0, 1);
+    LoadCharacterGraphicsFile(0x14, str_CompanyBTutB_NCGR_P, 0, 1);
     layers[6].visible = 1;
     layers[5].visible = 1;
     layers[4].visible = 1;
     layers[0].visible = 1;
-    LoadTileResourceAt(&layers[4], 0, &s->lessonTilemaps[0]);
+    CopyWholeTilemap(&layers[4], 0, &s->lessonTilemaps[0]);
     if ((s->lessonProgress[1] == 0) && (s->lessonProgress[2] == 0)) {
       pageIndex = 2;
     } else if (s->lessonProgress[2] == 0) {
@@ -180,7 +206,7 @@ extern "C" void LoadCompanyRoomGraphics(CompanyScene *s, int room) {
     } else {
       pageIndex = 4;
     }
-    LoadTileResourceAt(&layers[0], 0, &s->lessonTilemaps[pageIndex]);
+    CopyWholeTilemap(&layers[0], 0, &s->lessonTilemaps[pageIndex]);
     LoadMessageWindowThunk(s->base.messageWindow);
     OpenMessageWindow(s->base.messageWindow, 0x18);
     if ((u32)s->lessonProgress[2] <= COMPANY_LESSON_2_STEPS) {
@@ -192,16 +218,16 @@ extern "C" void LoadCompanyRoomGraphics(CompanyScene *s, int room) {
     PlayMusicOnce(gSound, 0x153);
     return;
   case COMPANY_ROOM_JOBS:
-    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x24)], target_021f0e98,
+    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x24)], str_CompanyBBeitT_NCLR,
                     0);
-    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x14)], target_021f0eac,
+    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x14)], str_CompanyBBeitB_NCLR,
                     0);
-    LoadCharacterGraphicsFile(0x24, target_021f0ec0, 0, 1);
-    LoadCharacterGraphicsFile(0x25, target_021f0ec0, 0, 1);
-    LoadCharacterGraphicsFile(0x14, target_021f0ed8, 0, 1);
-    LoadCharacterGraphicsFile(0x16, target_021f0ed8, 0, 1);
-    LoadCharacterGraphicsFile(0x15, target_021f0ed8, 0, 1);
-    LoadCanvasCharFileWithFormat(&s->jobThumbnails, target_021f0ef0, 0, 1);
+    LoadCharacterGraphicsFile(0x24, str_CompanyBBeitT_NCGR_P, 0, 1);
+    LoadCharacterGraphicsFile(0x25, str_CompanyBBeitT_NCGR_P, 0, 1);
+    LoadCharacterGraphicsFile(0x14, str_CompanyBBeitB_NCGR_P, 0, 1);
+    LoadCharacterGraphicsFile(0x16, str_CompanyBBeitB_NCGR_P, 0, 1);
+    LoadCharacterGraphicsFile(0x15, str_CompanyBBeitB_NCGR_P, 0, 1);
+    LoadCanvasCharFileWithFormat(&s->jobThumbnails, str_CompanyBBeitTImg_NCGR_P, 0, 1);
     layers[6].visible = 1;
     layers[5].visible = 1;
     layers[4].visible = 1;
@@ -209,23 +235,23 @@ extern "C" void LoadCompanyRoomGraphics(CompanyScene *s, int room) {
     layers[0].visible = 1;
     layers[1].visible = 1;
     CopyTilemap(&layers[5], 0, 0, &s->jobTilemaps[1]);
-    LoadTileResourceAt(&layers[4], 0, &s->jobTilemaps[0]);
-    LoadTileResourceAt(&layers[2], 0, &s->jobTilemaps[3]);
+    CopyWholeTilemap(&layers[4], 0, &s->jobTilemaps[0]);
+    CopyWholeTilemap(&layers[2], 0, &s->jobTilemaps[3]);
     LoadScreenSoundGroup(gSound, 0x10);
     PlayMusicOnce(gSound, 0x155);
     s->jobDetailSprites[0].attributes = (u16)((s->jobDetailSprites[0].attributes & ~SCENE_SPRITE_PRIORITY_MASK) | COMPANY_SPRITE_PRIORITY_2);
     s->jobDetailSprites[1].attributes = (u16)((s->jobDetailSprites[1].attributes & ~SCENE_SPRITE_PRIORITY_MASK) | COMPANY_SPRITE_PRIORITY_2);
     return;
   case COMPANY_ROOM_STEPS:
-    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x24)], target_021f0e48,
+    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x24)], str_CompanyBTutT_NCLR,
                     0);
-    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x14)], target_021f0e5c,
+    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x14)], str_CompanyBTutB_NCLR,
                     0);
-    LoadCharacterGraphicsFile(0x24, target_021f0e70, 0, 1);
-    LoadCharacterGraphicsFile(0x25, target_021f0e70, 0, 1);
-    LoadCharacterGraphicsFile(0x14, target_021f0e84, 0, 1);
-    LoadCharacterGraphicsFile(0x16, target_021f0e84, 0, 1);
-    LoadCharacterGraphicsFile(0x15, target_021f0e84, 0, 1);
+    LoadCharacterGraphicsFile(0x24, str_CompanyBTutT_NCGR_P, 0, 1);
+    LoadCharacterGraphicsFile(0x25, str_CompanyBTutT_NCGR_P, 0, 1);
+    LoadCharacterGraphicsFile(0x14, str_CompanyBTutB_NCGR_P, 0, 1);
+    LoadCharacterGraphicsFile(0x16, str_CompanyBTutB_NCGR_P, 0, 1);
+    LoadCharacterGraphicsFile(0x15, str_CompanyBTutB_NCGR_P, 0, 1);
     layers[6].visible = 1;
     layers[5].visible = 1;
     layers[4].visible = 1;
@@ -234,8 +260,8 @@ extern "C" void LoadCompanyRoomGraphics(CompanyScene *s, int room) {
     layers[1].visible = 1;
     CopyTilemapRectangle(&layers[5], 0, 0, 0x1FU, 0xDU, &s->stepTilemaps[1], 0,
                     gCompanyLesson * 0xD);
-    LoadTileResourceAt(&layers[4], 0, &s->stepTilemaps[0]);
-    LoadTileResourceAt(&layers[2], 0, &s->stepTilemaps[3]);
+    CopyWholeTilemap(&layers[4], 0, &s->stepTilemaps[0]);
+    CopyWholeTilemap(&layers[2], 0, &s->stepTilemaps[3]);
     row = 0;
     do {
       rowHeight = (u32)s->stepTilemaps[2].height >> 1;
@@ -272,44 +298,44 @@ extern "C" void LoadCompanyRoomGraphics(CompanyScene *s, int room) {
     PlayMusicOnce(gSound, 0x153);
     return;
   case COMPANY_ROOM_DOJO:
-    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x24)], target_021f0f08,
+    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x24)], str_CompanyBDojoT_NCLR,
                     0);
-    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x14)], target_021f0f1c,
+    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x14)], str_CompanyBDojoB_NCLR,
                     0);
-    LoadCharacterGraphicsFile(0x24, target_021f0f30, 0, 1);
-    LoadCharacterGraphicsFile(0x25, target_021f0f4c, 0, 1);
-    LoadCharacterGraphicsFile(0x14, target_021f0f64, 0, 1);
+    LoadCharacterGraphicsFile(0x24, str_CompanyBDojoTBack_NCGR_P, 0, 1);
+    LoadCharacterGraphicsFile(0x25, str_CompanyBDojoT_NCGR_P, 0, 1);
+    LoadCharacterGraphicsFile(0x14, str_CompanyBDojoB_NCGR_P, 0, 1);
     layers[4].visible = 1;
     layers[5].visible = 1;
     layers[0].visible = 1;
-    LoadTileResourceAt(&layers[4], 0, &s->dojoTilemaps[0]);
-    LoadTileResourceAt(&layers[0], 0, &s->dojoTilemaps[1]);
+    CopyWholeTilemap(&layers[4], 0, &s->dojoTilemaps[0]);
+    CopyWholeTilemap(&layers[0], 0, &s->dojoTilemaps[1]);
     LoadScreenSoundGroup(gSound, 0x11);
     PlayMusicOnce(gSound, 0x156);
     return;
   case COMPANY_ROOM_PROBLEM:
-    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x24)], target_021f0f08,
+    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x24)], str_CompanyBDojoT_NCLR,
                     0);
-    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x14)], target_021f0f1c,
+    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x14)], str_CompanyBDojoB_NCLR,
                     0);
-    LoadCharacterGraphicsFile(0x24, target_021f0f30, 0, 1);
-    LoadCharacterGraphicsFile(0x25, target_021f0f4c, 0, 1);
-    LoadCharacterGraphicsFile(0x14, target_021f0f64, 0, 1);
-    LoadCharacterGraphicsFile(0x16, target_021f0f7c, 0, 1);
-    LoadCharacterGraphicsFile(0x17, target_021f0f7c, 0, 1);
-    AllocateTileBuffer(&layers[2], 3U);
-    AllocateTileBuffer(&layers[3], 3U);
+    LoadCharacterGraphicsFile(0x24, str_CompanyBDojoTBack_NCGR_P, 0, 1);
+    LoadCharacterGraphicsFile(0x25, str_CompanyBDojoT_NCGR_P, 0, 1);
+    LoadCharacterGraphicsFile(0x14, str_CompanyBDojoB_NCGR_P, 0, 1);
+    LoadCharacterGraphicsFile(0x16, str_CompanyBDojoBStart_NCGR_P, 0, 1);
+    LoadCharacterGraphicsFile(0x17, str_CompanyBDojoBStart_NCGR_P, 0, 1);
+    AllocateTilemapCells(&layers[2], 3U);
+    AllocateTilemapCells(&layers[3], 3U);
     ClearAllBgLayers(&layers[0]);
     layers[4].visible = 1;
     layers[5].visible = 1;
     layers[0].visible = 1;
     layers[2].visible = 1;
     layers[3].visible = 1;
-    LoadTileResourceAt(&layers[4], 0, &s->problemTilemaps[0]);
-    LoadTileResourceAt(&layers[5], 0, &s->tilemaps2E58[9]);
-    LoadTileResourceAt(&layers[0], 0, &s->problemTilemaps[1]);
-    LoadTileResourceAt(&layers[3], 0, &s->problemTilemaps[2]);
-    LoadTileResourceAt(&layers[2], 0, &s->problemTilemaps[3]);
+    CopyWholeTilemap(&layers[4], 0, &s->problemTilemaps[0]);
+    CopyWholeTilemap(&layers[5], 0, &s->tilemaps2E58[9]);
+    CopyWholeTilemap(&layers[0], 0, &s->problemTilemaps[1]);
+    CopyWholeTilemap(&layers[3], 0, &s->problemTilemaps[2]);
+    CopyWholeTilemap(&layers[2], 0, &s->problemTilemaps[3]);
     LoadScreenSoundGroup(gSound, 0x11);
     PlayMusicOnce(gSound, 0x156);
     s->problemSprites[2].attributes = (u16)((s->problemSprites[2].attributes & ~SCENE_SPRITE_PRIORITY_MASK) | COMPANY_SPRITE_PRIORITY_2);
@@ -319,56 +345,56 @@ extern "C" void LoadCompanyRoomGraphics(CompanyScene *s, int room) {
     s->problemSprites[7].attributes = (u16)((s->problemSprites[7].attributes & ~SCENE_SPRITE_PRIORITY_MASK) | COMPANY_SPRITE_PRIORITY_2);
     return;
   case COMPANY_ROOM_HINT:
-    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x24)], target_021f0f08,
+    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x24)], str_CompanyBDojoT_NCLR,
                     0);
-    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x14)], target_021f0f1c,
+    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x14)], str_CompanyBDojoB_NCLR,
                     0);
-    LoadCharacterGraphicsFile(0x24, target_021f0f98, 0, 1);
-    LoadCharacterGraphicsFile(0x14, target_021f0f64, 0, 1);
+    LoadCharacterGraphicsFile(0x24, str_CompanyBDojoTHint_NCGR_P, 0, 1);
+    LoadCharacterGraphicsFile(0x14, str_CompanyBDojoB_NCGR_P, 0, 1);
     layers[4].visible = 1;
     layers[0].visible = 1;
-    LoadTileResourceAt(&layers[4], 0, &s->hintTilemaps[0]);
-    LoadTileResourceAt(&layers[0], 0, &s->hintTilemaps[1]);
+    CopyWholeTilemap(&layers[4], 0, &s->hintTilemaps[0]);
+    CopyWholeTilemap(&layers[0], 0, &s->hintTilemaps[1]);
     LoadScreenSoundGroup(gSound, 0x11);
     PlayMusicOnce(gSound, 0x156);
     return;
   case COMPANY_ROOM_RESULT:
-    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x24)], target_021f0f1c,
+    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x24)], str_CompanyBDojoB_NCLR,
                     0);
-    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x14)], target_021f0f1c,
+    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x14)], str_CompanyBDojoB_NCLR,
                     0);
-    LoadCharacterGraphicsFile(0x24, target_021f0fb4, 0, 1);
-    LoadCharacterGraphicsFile(0x25, target_021f0fd0, 0, 1);
-    LoadCharacterGraphicsFile(0x14, target_021f0fb4, 0, 1);
-    LoadCharacterGraphicsFile(0x16, target_021f0fd0, 0, 1);
-    LoadCharacterGraphicsFile(0x15, target_021f0fb4, 0, 1);
+    LoadCharacterGraphicsFile(0x24, str_CompanyBDojoBResult0_NCGR_P, 0, 1);
+    LoadCharacterGraphicsFile(0x25, str_CompanyBDojoBJudge_NCGR_P, 0, 1);
+    LoadCharacterGraphicsFile(0x14, str_CompanyBDojoBResult0_NCGR_P, 0, 1);
+    LoadCharacterGraphicsFile(0x16, str_CompanyBDojoBJudge_NCGR_P, 0, 1);
+    LoadCharacterGraphicsFile(0x15, str_CompanyBDojoBResult0_NCGR_P, 0, 1);
     layers[4].visible = 1;
     layers[5].visible = 1;
     layers[0].visible = 1;
     layers[2].visible = 1;
     layers[1].visible = 1;
-    LoadTileResourceAt(&layers[5], 0, &s->resultTilemaps[0]);
-    LoadTileResourceAt(&layers[2], 0, &s->resultTilemaps[7]);
+    CopyWholeTilemap(&layers[5], 0, &s->resultTilemaps[0]);
+    CopyWholeTilemap(&layers[2], 0, &s->resultTilemaps[7]);
     LoadScreenSoundGroup(gSound, 0x11);
     PlayMusicOnce(gSound, 0x158);
     return;
   case COMPANY_ROOM_9:
-    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x24)], target_021f0f08,
+    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x24)], str_CompanyBDojoT_NCLR,
                     0);
-    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x14)], target_021f0f1c,
+    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x14)], str_CompanyBDojoB_NCLR,
                     0);
-    LoadPaletteFile(s->palettes[2], target_021ed358[gCompanyEntry], 0);
-    LoadCharacterGraphicsFile(0x24, target_021f0f4c, 0, 1);
-    LoadCharacterGraphicsFile(0x25, target_021ed2d8[gCompanyEntry], 0, 1);
-    LoadCharacterGraphicsFile(0x14, target_021f0f64, 0, 1);
-    AllocateTileBuffer(&layers[0], 3U);
-    AllocateTileBuffer(&layers[2], 3U);
+    LoadPaletteFile(s->palettes[2], LoadCompanyRoomGraphics_data_021ed358[gCompanyEntry], 0);
+    LoadCharacterGraphicsFile(0x24, str_CompanyBDojoT_NCGR_P, 0, 1);
+    LoadCharacterGraphicsFile(0x25, LoadCompanyRoomGraphics_data_021ed2d8[gCompanyEntry], 0, 1);
+    LoadCharacterGraphicsFile(0x14, str_CompanyBDojoB_NCGR_P, 0, 1);
+    AllocateTilemapCells(&layers[0], 3U);
+    AllocateTilemapCells(&layers[2], 3U);
     ClearAllBgLayers(&layers[0]);
     layers[4].visible = 1;
     layers[5].visible = 1;
     layers[0].visible = 1;
     layers[2].visible = 1;
-    LoadTileResourceAt(&layers[4], 0, &s->tilemaps3074[0]);
+    CopyWholeTilemap(&layers[4], 0, &s->tilemaps3074[0]);
     LoadScreenSoundGroup(gSound, 0x11);
     PlayMusicOnce(gSound, 0x15D);
     return;

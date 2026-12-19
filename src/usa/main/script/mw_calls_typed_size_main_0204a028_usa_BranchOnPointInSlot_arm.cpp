@@ -7,50 +7,54 @@
 #define JumpToScriptLabel target_02034f04
 #define gTutorialScript target_021cc990
 /* NAMES END */
-#include "generated/script_command.h"
+#include "wwdiy/script_commands.h"
 
-class HitRegion {
+/* A control with its virtual slot 10: whether a point, from its position, is in
+ * its touch area. */
+class TouchControl {
 public:
-  virtual void unknown0();
-  virtual void unknown1();
-  virtual void unknown2();
-  virtual void unknown3();
-  virtual void unknown4();
-  virtual void unknown5();
-  virtual void unknown6();
-  virtual void unknown7();
-  virtual void unknown8();
-  virtual void unknown9();
-  virtual int contains(short, short);
-  u8 pad[12];
-  short x, y;
+  virtual void slot0();
+  virtual void slot1();
+  virtual void slot2();
+  virtual void slot3();
+  virtual void slot4();
+  virtual void slot5();
+  virtual void slot6();
+  virtual void slot7();
+  virtual void slot8();
+  virtual void slot9();
+  virtual int contains(short x, short y);
+  u8 pad4[0x10 - 0x4];
+  short screenX, screenY;          /* 0x10 as MenuSprite */
 };
 
-extern "C" int ScriptCmdIfInSlot(u8 *script) {
+/* SCRIPT_OP_IF_IN_SLOT: jumps to a label when the point (x, y) is on the control in
+ * a slot, or when it is not. Operands: slot, x, y, [inside], label. */
+extern "C" int ScriptCmdIfInSlot(EventProc *proc) {
   u8 *command = (u8 *)&gScriptCommand;
   int slot = 0;
   int x = 0;
   int y = 0;
-  u8 expected = 0;
+  u8 inside = 0;
   u8 label = 0;
-  ReadScriptS32(script, &slot, command + 4);
-  ReadScriptS32(script, &x, command + 12);
-  ReadScriptS32(script, &y, command + 20);
-  ReadScriptBoolean(script, &expected, command + 28);
-  ReadScriptU8(script, &label, command + 36);
-  // The cartridge checks both bounds with a conjunction here.
-  if (slot < 0 && slot >= 5)
+  ReadScriptS32(proc, &slot, SCRIPT_OPERAND(command, 0));
+  ReadScriptS32(proc, &x, SCRIPT_OPERAND(command, 1));
+  ReadScriptS32(proc, &y, SCRIPT_OPERAND(command, 2));
+  ReadScriptBoolean(proc, &inside, SCRIPT_OPERAND(command, 3));
+  ReadScriptU8(proc, &label, SCRIPT_OPERAND(command, 4));
+  // Never true: the retail code joins the two bounds with "and".
+  if (slot < 0 && slot >= EVENT_PROC_SLOTS)
     return 0;
-  if (label != 255) {
-    u8 *object = *(u8 **)(script + slot * 8 + 0x128);
+  if (label != EVENT_SCRIPT_NO_LABEL) {
+    MenuSprite *control = EVENT_SLOT_CONTROL(proc, slot);
     bool hit = false;
-    if (object) {
-      HitRegion *region = (HitRegion *)object;
-      if (region->contains((short)(x - region->x), (short)(y - region->y)))
+    if (control) {
+      TouchControl *region = (TouchControl *)control;
+      if (region->contains((short)(x - region->screenX), (short)(y - region->screenY)))
         hit = true;
     }
-    if (expected == hit) {
-      JumpToScriptLabel(gTutorialScript, label, 0);
+    if (inside == hit) {
+      JumpToScriptLabel(&gTutorialScript, label, 0);
       return 0;
     }
   }

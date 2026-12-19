@@ -1,74 +1,68 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GetMpConfig main_0201eb90_usa_m2c_sweep_sp2p4_byte
-#define ResetChannelBuffers main_0201f6f8_usa_m2c_sweep_sp2p4_natural
-#define MpAssertFailed target_0201856c
-#define ResetChannelPacketState target_0201e9c0
-#define ResetChannelState target_0201eb10
-#define RaiseMpError target_0201ef74
-#define MemCopyAsm target_020956d8
-#define MeasureNextChannel target_0201f3d4
+#define MpStepMeasureChannels main_0201f6f8_usa_m2c_sweep_sp2p4_natural
 #define GetMpParentPacketSize target_0201d3ec
 #define GetMpChildPacketSize target_0201d454
 #define WM_GetDispersionBeaconPeriod target_0209eb6c
 #define WM_GetNextTgid target_0209ede8
+#define MpAssertFailed target_0201856c
+#define ResetMpParentParam target_0201e9c0
+#define ResetMpConnections target_0201eb10
+#define MemCopyAsm target_020956d8
+#define MeasureNextChannel target_0201f3d4
+#define RaiseMpError target_0201ef74
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/multiplayer_calls.h"
 
- MpAssertFailed();
- ResetChannelPacketState();
- ResetChannelState();
- RaiseMpError();
- MemCopyAsm();
-extern s32 MeasureNextChannel();
-s16 GetMpParentPacketSize();
-s16 GetMpChildPacketSize();
-s16 WM_GetDispersionBeaconPeriod();
-s16 WM_GetNextTgid();
+short GetMpParentPacketSize(MpSRMgr *manager);
+short GetMpChildPacketSize(MpSRMgr *manager);
+short WM_GetDispersionBeaconPeriod(void);
+short WM_GetNextTgid(void);
 
-void * GetMpConfig(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0xC) != 0) {
+/* The configuration of the session; it can only be changed before the
+ * buffers are allocated. */
+void *GetMpConfig(MpMgr *session)
+{
+    if (session->wmBuffer != 0) {
         MpAssertFailed(0x1A8F);
     }
-    return ((void *)arg0) + 0x20;
+    return &session->ggid;
 }
 
-s32 ResetChannelBuffers(void *arg0) {
-    u16 sp0;
-    void *temp_r4;
+/* Step from IDLE to CHANNEL_CHOSEN, the first one of a parent: fills in
+ * WM's parent parameters (the beacon's game info, the packet sizes) and
+ * starts measuring how busy the channels are, from channel 1 on.
+ * HandleMeasureChannelResult chooses the best one. */
+int MpStepMeasureChannels(MpMgr *session)
+{
+    unsigned short channel = 1;
+    MpParentParam *param;
 
-    sp0 = 1;
-    ResetChannelPacketState();
-    ResetChannelState(arg0);
-    temp_r4 = M2C_FIELD(arg0, void **, 0x1A5C);
-    MemCopyAsm(arg0 + 0x1758, arg0 + 0x1A64, 0x70);
-    M2C_FIELD(temp_r4, void **, 0) = (void *) (arg0 + 0x1A64);
-    M2C_FIELD(temp_r4, s16 *, 4) = 0x70;
-    M2C_FIELD(temp_r4, s32 *, 8) = (s32) M2C_FIELD(arg0, s32 *, 0x20);
-    M2C_FIELD(temp_r4, s16 *, 0xC) = WM_GetNextTgid();
-    M2C_FIELD(temp_r4, s16 *, 0xE) = (s16) M2C_FIELD(arg0, u8 *, 0x1A60);
-    M2C_FIELD(temp_r4, s16 *, 0x10) = (s16) M2C_FIELD(arg0, u8 *, 0x24);
-    M2C_FIELD(temp_r4, s16 *, 0x12) = 0;
-    M2C_FIELD(temp_r4, s16 *, 0x14) = 0;
-    M2C_FIELD(temp_r4, s16 *, 0x18) = WM_GetDispersionBeaconPeriod();
-    M2C_FIELD(temp_r4, s16 *, 0x32) = 0;
-    M2C_FIELD(temp_r4, s16 *, 0x34) = GetMpParentPacketSize(M2C_FIELD(arg0, s32 *, 0x1750));
-    M2C_FIELD(temp_r4, s16 *, 0x36) = GetMpChildPacketSize(M2C_FIELD(arg0, s32 *, 0x1750));
-    M2C_FIELD(arg0, s8 *, 0x17C9) = 0;
-    M2C_FIELD(arg0, s16 *, 0x1B48) = 0x65;
-    M2C_FIELD(arg0, s16 *, 0x1B4A) = 0;
-    if (MeasureNextChannel(arg0, &sp0) == 0) {
-        if ((u32) sp0 > 0x10U) {
+    ResetMpParentParam(session);
+    ResetMpConnections(session);
+    param = (MpParentParam *)session->parentParam;
+    MemCopyAsm(session->gameInfo, session->wmGameInfo, MP_GAME_INFO_SIZE);
+    param->userGameInfo = session->wmGameInfo;
+    param->userGameInfoLength = MP_GAME_INFO_SIZE;
+    param->ggid = session->ggid;
+    param->tgid = WM_GetNextTgid();
+    param->entryFlag = session->field1A60;
+    param->maxEntry = session->field24;
+    param->multiBootFlag = 0;
+    param->keySharing = 0;
+    param->beaconPeriod = WM_GetDispersionBeaconPeriod();
+    param->channel = 0;
+    param->parentMaxSize = GetMpParentPacketSize(session->srMgr);
+    param->childMaxSize = GetMpChildPacketSize(session->srMgr);
+    session->field17C9 = MP_PARENT_AID;
+    session->bestBusyRatio = 101;            /* worse than any (percent) */
+    session->bestChannels = 0;
+    if (MeasureNextChannel(session, &channel) == 0) {
+        if (channel > 16) {
             MpAssertFailed(0x1ECC);
         }
-        RaiseMpError(arg0, 5);
-        return 2;
+        RaiseMpError(session, MP_ERROR_WM_FAILED);
+        return MP_STEP_FAILED;
     }
-    return 1;
+    return MP_STEP_WAITING;
 }
-

@@ -6,7 +6,7 @@
 #define gRandom target_01ffe200
 #define StopMicrogameDisplayEffects target_0203378c
 #define SetControlVisibility target_0200ea20
-#define UpdateSpriteIfActive target_02009ecc
+#define TickSpriteImage target_02009ecc
 #define ClearMotion target_0200d814
 #define CountMicrogameObjectOams target_020345d4
 #define NextMicrogameRandomValue target_01ff8024
@@ -22,7 +22,7 @@ extern "C" {
 extern u8 gTypeInfoCDisplayObject[], gTypeInfoCSprite[];
 extern RandomState gRandom;
 void StopMicrogameDisplayEffects(MicrogameDisplay *), SetControlVisibility(void *, int visible),
-    UpdateSpriteIfActive(u8 *image, int ticks), ClearMotion(u8 *motion),
+    TickSpriteImage(u8 *image, int ticks), ClearMotion(u8 *motion),
     PushMotionKeyframe(u8 *motion, int time, int animation, int x, int y, int curve, int flags);
 int CountMicrogameObjectOams(MicrogameDisplay *);
 unsigned NextMicrogameRandomValue(RandomState *);
@@ -70,7 +70,7 @@ extern "C" void PrepareConfettiFall(MicrogameDisplay *display) {
             SetControlVisibility(particle, 1);
             particle->object.x = random & 255;
             particle->object.y = 0;
-            UpdateSpriteIfActive(particle->image, ((random >> 16) & 31) << MICROGAME_FIXED_SHIFT);
+            TickSpriteImage(particle->image, ((random >> 16) & 31) << MICROGAME_FIXED_SHIFT);
             ClearMotion(particle->object.motion);
             PushMotionKeyframe(particle->object.motion, 0, -1, 0, startY, MOTION_CURVE_LINEAR, 0);
             PushMotionKeyframe(particle->object.motion, startTime, -1, 0, startY,

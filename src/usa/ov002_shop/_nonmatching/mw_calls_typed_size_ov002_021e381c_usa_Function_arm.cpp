@@ -25,6 +25,9 @@ extern u8 gSaveManager[];
 #define T(o) (*(u32 *)(gShopSteps + (o)))
 #define DIFFERS(x, y, tx, ty) ((x) != (tx) || ((y) != (ty) && (x) != 0))
 
+/* The back button of the sales ranking: closes the item panel, goes back to
+ * the fourth booth's view and stops the loading of the item under the
+ * cursor. */
 extern "C" void CloseSalesRanking(void *self, int arg)
 {
     gShopSlot = 0;

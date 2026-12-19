@@ -4,7 +4,7 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetEntryAnimation target_02011960
 #define SetControlVisibility target_0200ea20
-#define ResetAnimationIfActive target_0200e460
+#define JumpObjectMotionToMiddle target_0200e460
 #define gSaveManagerHigh target_021cad24
 #define gNoCallback target_020bfc00
 #define GetObjectSize target_02030fec
@@ -23,7 +23,7 @@ extern MemberCallbackRecord target_02205524[], gNoCallback;
 u8 GetObjectSize(u8 *, int);
 int GetObjectArtFrameCount(u8 *, int, int);
 void SetSpriteAnimationIndex(u8 *, short), SetEntryAnimation(GraphicsWidget *, int, int),
-    SetControlVisibility(GraphicsWidget *, int), ResetAnimationIfActive(GraphicsWidget *);
+    SetControlVisibility(GraphicsWidget *, int), JumpObjectMotionToMiddle(GraphicsWidget *);
 }
 
 #define CALLBACK_SELECT_COPY_SOURCE 100 /* SelectFrameCopySource */
@@ -75,6 +75,6 @@ extern "C" void ConfigureObjectFrameGrid(GraphicsObjectMenu *menu) {
   menu->menuButtons[MENU_BUTTON_OK].active = 1;
   menu->menuButtons[MENU_BUTTON_CANCEL].active = 0;
   menu->menuButtons[MENU_BUTTON_BACK].active = 1;
-  ResetAnimationIfActive(&menu->menuButtons[MENU_BUTTON_OK]);
-  ResetAnimationIfActive(&menu->menuButtons[MENU_BUTTON_BACK]);
+  JumpObjectMotionToMiddle(&menu->menuButtons[MENU_BUTTON_OK]);
+  JumpObjectMotionToMiddle(&menu->menuButtons[MENU_BUTTON_BACK]);
 }

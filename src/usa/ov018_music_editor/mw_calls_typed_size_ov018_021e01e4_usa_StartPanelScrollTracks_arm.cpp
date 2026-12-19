@@ -4,13 +4,14 @@
 #define ClearMotion target_0200d814
 #define gMusicEditTrack target_021a2c48
 #define ToggleSoundSubPanel target_021e68f0
+#define gNoteEditorCallbacks target_02207820
 #define UpdateTrackSelectorSprite target_021eadfc
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
 extern "C" {
 extern int gMusicEditTrack;
-extern MusicCallback target_02207820[]; /* member-function table */
+extern MusicCallback gNoteEditorCallbacks[]; /* member-function table */
 void ToggleSoundSubPanel(NoteEditor *, MusicWidget *), UpdateTrackSelectorSprite(NoteEditor *),
     ClearMotion(void *),
     PushShownMotionKeyframe(void *, unsigned short, int, int, int, int);
@@ -36,7 +37,7 @@ extern "C" void StartPanelScrollTracks(NoteEditor *editor) {
   if (((Flags *)&editor->panelWidgets[0].motionFlags)->active == 0) {
     ToggleSoundSubPanel(editor, 0);
     if (gMusicEditTrack != MUSIC_RHYTHM_TRACK) {
-      MusicCallback callback = target_02207820[80];
+      MusicCallback callback = gNoteEditorCallbacks[80];
       callback.word[1] -= 112;
       editor->panelWidgets[0].callback5C = callback;
     }

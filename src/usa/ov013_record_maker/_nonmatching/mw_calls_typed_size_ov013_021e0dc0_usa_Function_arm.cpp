@@ -42,6 +42,9 @@ extern u8 *gSaveWriteRecord;
 extern u8 gRecordHomeHandlers[];
 extern u8 target_0219f010[];
 
+/* Yes to "Delete this music?": empties all 24 patterns, sets the song
+ * option, tempo and length back to their defaults, stops the preview and
+ * redraws the song page with the delete sound. */
 void ClearEditedSong(void *self)
 {
     s32 i;

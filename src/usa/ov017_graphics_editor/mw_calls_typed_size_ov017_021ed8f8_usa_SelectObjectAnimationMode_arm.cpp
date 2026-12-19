@@ -6,9 +6,9 @@
 #define SetObjectArtRate target_02031070
 #define gSaveWriteRecord target_021cb850
 #define PlaySoundEffect target_02005ba4
-#define StopSoundHandle_02005be0 target_02005be0
+#define StopSoundPlayer target_02005be0
 #define PlaySoundOnce target_02005bbc
-#define SetWidgetTextFromTable target_02037c78
+#define ShowButtonHint target_02037c78
 #define MoveDisplayObjectTo target_0200f084
 #define UpdateGraphicsMenuObjects target_021f3ae8
 #define ResetAnimationTimer target_021f4238
@@ -22,8 +22,8 @@ extern void *gSaveWriteRecord; /* the microgame being edited */
 extern int gGraphicsEditObject, gGraphicsEditAnimation; /* object and animation being edited */
 int GetObjectArtRate(void *, int, int); /* animation speed */
 void SetObjectArtRate(void *, int, int, int), PlaySoundEffect(GraphicsSound *, int),
-    StopSoundHandle_02005be0(GraphicsSound *, int), PlaySoundOnce(GraphicsSound *, int),
-    SetWidgetTextFromTable(GraphicsEditor *, GraphicsWidget *, int),
+    StopSoundPlayer(GraphicsSound *, int), PlaySoundOnce(GraphicsSound *, int),
+    ShowButtonHint(GraphicsEditor *, GraphicsWidget *, int),
     MoveDisplayObjectTo(GraphicsWidget *, int, int, int, int), UpdateGraphicsMenuObjects(GraphicsEditor *, int),
     ResetAnimationTimer(GraphicsEditor *), SetAnimationSpeedIcon(GraphicsEditor *);
 }
@@ -43,9 +43,9 @@ extern "C" void SelectAnimationSpeed(GraphicsEditor *editor,
     return;
   const GraphicsWidgetInfo *info = choice->info;
   PlaySoundEffect(&editor->soundEffects, 5);
-  StopSoundHandle_02005be0(&editor->toolSound, 0);
+  StopSoundPlayer(&editor->toolSound, 0);
   PlaySoundOnce(&editor->toolSound, info->pressSound);
-  SetWidgetTextFromTable(editor, choice, 0);
+  ShowButtonHint(editor, choice, 0);
   SetObjectArtRate(*gameSlot, gGraphicsEditObject, gGraphicsEditAnimation, choice->id);
   GraphicsWidget *selected = &editor->speedWidgets[choice->id];
   MoveDisplayObjectTo(&editor->speedWidgets[SPEED_CURSOR], selected->x,

@@ -3,6 +3,8 @@
 #define SetRomDirectory target_0200136c
 #define GetPaletteIndexForTarget target_02007eb0
 #define LoadPaletteFileToBuffer target_02007a6c
+#define LoadTitlePalette_data_021e2024 target_021e2024
+#define LoadTitlePalette_data_021e2028 target_021e2028
 #define gPalettes target_021a0a6c
 /* NAMES END */
 #include "wwdiy/title_screen.h"
@@ -12,16 +14,16 @@ typedef unsigned char u8;
 
 extern s32 GetPaletteIndexForTarget();
 extern u32 LoadPaletteFileToBuffer();
-/* data_ov000_021e2020: per palette file three words, in 16-colour
+/* LoadTitlePalette_data_021e2020: per palette file three words, in 16-colour
  * palettes (32 bytes): probably the destination, the source and the
  * count, which the code scales to bytes. Read through three symbols
  * (021e2020, 021e2024, 021e2028) as in the matched code. */
 extern u8 target_021e2020[];
-extern u8 target_021e2024[];
-extern u8 target_021e2028[];
+extern u8 LoadTitlePalette_data_021e2024[];
+extern u8 LoadTitlePalette_data_021e2028[];
 /* data_ov000_021e2f9c: the palette files. */
 extern u8 target_021e2f9c[];
-/* data_ov000_021e3424: "Menu/Title", the folder SetRomDirectory opens. */
+/* str_Menu_Title: "Menu/Title", the folder SetRomDirectory opens. */
 extern u8 target_021e3424[];
 extern void SetRomDirectory();
 
@@ -40,7 +42,7 @@ void LoadTitlePalette(TitleScreen *title,int target,int index)
   palette = GetPaletteIndexForTarget(target);
   record = index * PALETTE_RECORD_BYTES;
   LoadPaletteFileToBuffer((u8 *)(palette * sizeof(PaletteBuffer) + ((u32)gPalettes)),*(u8 **)(index * 4 + ((u32)target_021e2f9c)),
-                *(int *)(&(*(u8 *)target_021e2020) + record) << PALETTE_BYTES_SHIFT,*(int *)(&(*(u8 *)target_021e2024) + record) << PALETTE_BYTES_SHIFT,
-                *(int *)(&(*(u8 *)target_021e2028) + record) << PALETTE_BYTES_SHIFT);
+                *(int *)(&(*(u8 *)target_021e2020) + record) << PALETTE_BYTES_SHIFT,*(int *)(&(*(u8 *)LoadTitlePalette_data_021e2024) + record) << PALETTE_BYTES_SHIFT,
+                *(int *)(&(*(u8 *)LoadTitlePalette_data_021e2028) + record) << PALETTE_BYTES_SHIFT);
   return;
 }

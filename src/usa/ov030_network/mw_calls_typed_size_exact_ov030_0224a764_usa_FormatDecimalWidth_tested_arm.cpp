@@ -1,11 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FormatDecimalWidth ov030_0224a764_usa_FormatDecimalWidth
+#define FormatDecimalWidth_data_0224f13c target_0224f13c
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned long long u64;
 
 extern "C" {
-extern u64 target_0224f13c[];
+extern u64 FormatDecimalWidth_data_0224f13c[];
 }
 
 extern "C" int FormatDecimalWidth(char *out, u64 n, int width)
@@ -18,7 +19,7 @@ extern "C" int FormatDecimalWidth(char *out, u64 n, int width)
     i = 0;
     started = 0;
     for (; i < 16; i++) {
-        u64 place = target_0224f13c[i];
+        u64 place = FormatDecimalWidth_data_0224f13c[i];
         if (n >= place) {
             unsigned digit = n / place;
             n -= digit * place;

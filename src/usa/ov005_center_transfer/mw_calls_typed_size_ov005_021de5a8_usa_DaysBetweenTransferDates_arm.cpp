@@ -1,12 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CountDaysBetween ov005_021de5a8_usa_DaysBetweenTransferDates
 #define GetDaysInMonth target_021de52c
-#define SwapWords_021de774 target_021de774
+#define SwapDateParts target_021de774
 #define IsLeapYear target_021de4e0
 /* NAMES END */
 extern "C" {
 int IsLeapYear(int year), GetDaysInMonth(int year, int month);
-void SwapWords_021de774(int *a, int *b);
+void SwapDateParts(int *a, int *b);
 }
 
 /* The days from the first date to the second, negative when the second is
@@ -17,9 +17,9 @@ extern "C" int CountDaysBetween(int year1, int month1, int day1, int year2, int 
   int days = 0, reverse = 0;
   if (year1 > year2 || (year1 == year2 && month1 > month2) ||
       (year1 == year2 && month1 == month2 && day1 > day2)) {
-    SwapWords_021de774(&year1, &year2);
-    SwapWords_021de774(&month1, &month2);
-    SwapWords_021de774(&day1, &day2);
+    SwapDateParts(&year1, &year2);
+    SwapDateParts(&month1, &month2);
+    SwapDateParts(&day1, &day2);
     reverse = 1;
   }
   if (year1 == year2) {

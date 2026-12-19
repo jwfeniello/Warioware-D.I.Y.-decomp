@@ -2,7 +2,7 @@
 #define RefreshEditorObjectToolbar ov019_021fd5b0_usa_RefreshEditorObjectToolbar
 #define SetMotionReverse target_0200ee2c
 #define SetControlVisibility target_0200ea20
-#define JumpObjectMotionForward target_0200e4a4
+#define JumpObjectMotionToForwardEnd target_0200e4a4
 #define IsEditedGameComplete target_02206b60
 #define gNoCallback target_020bfc00
 #define RebuildEditorObjectDrawList target_021fcaf0
@@ -16,7 +16,7 @@
 #define gMicrogameEditorCallbacks target_0220b5e0
 #define gSaveManagerHigh target_021cad24
 #define gEditLock target_021a2c24
-#define SetEditorInputMode1 target_022043bc
+#define SetEditorBgMode1 target_022043bc
 #define MoveDisplayObjectTo target_0200f084
 #define PlayMotionWithCallback target_0200ee5c
 #define QueueTileLayerUpload target_020168f8
@@ -47,12 +47,12 @@ extern "C" {
 /* data_021cad24 + 0xB2C is the game being edited (CurrentGame). */
 extern u8 gSaveManagerHigh[];
 extern int gEditLock;  /* edit permission (EDIT_SESSION_LESSON in a lesson) */
-void SetEditorInputMode1(MicrogameEditor *), RebuildEditorObjectDrawList(MicrogameEditor *),
+void SetEditorBgMode1(MicrogameEditor *), RebuildEditorObjectDrawList(MicrogameEditor *),
     ShowObjectInfoPanel(MicrogameEditor *),
     MoveDisplayObjectTo(EditorPanel *, int x, int y, int, int),
     PlayMotionWithCallback(EditorPanel *, int, MemberCallbackRecord),
     PositionEditorPanel_02204278(MicrogameEditor *, MemberCallbackRecord onFinish),
-    JumpObjectMotionForward(void *), SetControlVisibility(void *, int),
+    JumpObjectMotionToForwardEnd(void *), SetControlVisibility(void *, int),
     SetMotionReverse(void *, int), SetEntryAnimation(EditorControl *, int, int),
     QueueTileLayerUpload(u8 *tileGraphic),
     LoadEditorTabBackground(MicrogameEditor *, int), InitStageDisplaySprites(MicrogameEditor *),
@@ -95,7 +95,7 @@ int GetEditorToolbarOffset(MicrogameEditor *), IsEditedGameComplete(MicrogameEdi
 extern "C" void RefreshEditorObjectToolbar(MicrogameEditor *editor, int reset,
                                            int refresh, int mode) {
   editor->control.flags &= ~CONTROL_BUSY;
-  SetEditorInputMode1(editor);
+  SetEditorBgMode1(editor);
   int selected = editor->chosenObject != -1;
   int empty = 0;
   if (selected && !IsObjectRuleSlotUsed(EDITED_GAME, editor->chosenObject, 0))
@@ -116,14 +116,14 @@ extern "C" void RefreshEditorObjectToolbar(MicrogameEditor *editor, int reset,
   }
   if (refresh) {
     PositionEditorPanel_02204278(editor, cursorCallback(CLOSE_SETUP_CALLBACK));
-    JumpObjectMotionForward(&editor->previewPanel);
+    JumpObjectMotionToForwardEnd(&editor->previewPanel);
   }
   if (!selected)
     PositionEditorPanel_02204278(editor, gNoCallback);
   SetMotionReverse(&editor->TOOLBAR(0), !selected);
   SetMotionReverse(&editor->TOOLBAR(1), !selected);
   SetEntryAnimation(&editor->TOOLBAR(1), IsEditedGameComplete(editor), 0);
-  JumpObjectMotionForward(&editor->TOOLBAR(2));
+  JumpObjectMotionToForwardEnd(&editor->TOOLBAR(2));
   SetMotionReverse(&editor->TOOLBAR(3), selected && !empty);
   SetMotionReverse(&editor->TOOLBAR(4), !selected && CountActiveMicrogameObjects(EDITED_GAME) >= 1);
   SetMotionReverse(&editor->TOOLBAR(5), !selected && CountActiveMicrogameObjects(EDITED_GAME) >= 2);
@@ -156,15 +156,15 @@ extern "C" void RefreshEditorObjectToolbar(MicrogameEditor *editor, int reset,
     SetMotionReverse(&editor->TOOLBAR(8), selected && empty && !IsNewRuleLocked(editor));
     SetMotionReverse(&editor->TOOLBAR(19), selected && !empty && !IsNewRuleLocked(editor));
   }
-  JumpObjectMotionForward(&editor->TOOLBAR(28));
-  JumpObjectMotionForward(&editor->TOOLBAR(29));
+  JumpObjectMotionToForwardEnd(&editor->TOOLBAR(28));
+  JumpObjectMotionToForwardEnd(&editor->TOOLBAR(29));
   SetMotionReverse(&editor->panel55E8, !selected);
   SetMotionReverse(&editor->panel63B0, !selected);
   if (selected && !empty)
     SetEntryAnimation(&editor->TOOLBAR(19), 0,
                       IsMicrogameObjectInUse(EDITED_GAME, editor->chosenObject) ? 2 : 0);
   if (selected)
-    JumpObjectMotionForward(&editor->TOOLBAR(9));
+    JumpObjectMotionToForwardEnd(&editor->TOOLBAR(9));
   QueueTileLayerUpload(editor->tileGraphics[0]);
   LoadEditorTabBackground(editor, !selected);
   InitStageDisplaySprites(editor);

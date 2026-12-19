@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ToggleAnimationPlayback ov017_021eb18c_usa_ToggleEditorAnimationMode
-#define AnimatePromptTextFromTable target_02037cf8
+#define ShowTimedButtonHint target_02037cf8
 #define UpdatePlayButtonIcon target_021f388c
 #define gSaveManagerHigh target_021cad24
 #define gGraphicsEditObject target_021a2bcc
@@ -22,7 +22,7 @@ extern "C" {
 extern GraphicsAppState gSaveManagerHigh;
 extern int gGraphicsEditObject, gGraphicsEditAnimation; /* object and animation being edited */
 int GetObjectArtFrameCount(u8 *, int, int); /* frame count */
-void AnimatePromptTextFromTable(GraphicsEditor *, GraphicsWidget *, int, int), PlaySoundEffect(GraphicsSound *, int),
+void ShowTimedButtonHint(GraphicsEditor *, GraphicsWidget *, int, int), PlaySoundEffect(GraphicsSound *, int),
     ShowButtonStateAndPlaySound(GraphicsEditor *, GraphicsWidget *, int, int, int),
     ClampCanvasScrollAndUpdateArrows(GraphicsEditor *),
     DrawSelectionFrame(GraphicsEditor *), ShowEditedImageOnSubScreen(GraphicsEditor *), UpdatePlayButtonIcon(GraphicsEditor *, int),
@@ -40,13 +40,13 @@ extern "C" void ToggleAnimationPlayback(GraphicsEditor *editor,
                                                              GraphicsWidget *button) {
   if (GetObjectArtFrameCount(gSaveManagerHigh.game, gGraphicsEditObject,
                       gGraphicsEditAnimation) <= 1) {
-    AnimatePromptTextFromTable(editor, button, 2, 0);
+    ShowTimedButtonHint(editor, button, 2, 0);
     PlaySoundEffect(&editor->soundEffects, 3);
     return;
   }
   editor->animationPlaying = !editor->animationPlaying;
   ShowButtonStateAndPlaySound(editor, button, !editor->animationPlaying, 1, 0);
-  AnimatePromptTextFromTable(editor, button, editor->animationPlaying, 0);
+  ShowTimedButtonHint(editor, button, editor->animationPlaying, 0);
   editor->playerList.timer = -32768;
   ClampCanvasScrollAndUpdateArrows(editor);
   DrawSelectionFrame(editor);

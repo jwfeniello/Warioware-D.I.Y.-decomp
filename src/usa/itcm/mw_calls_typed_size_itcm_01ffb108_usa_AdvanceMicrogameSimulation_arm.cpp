@@ -8,7 +8,7 @@
 #define _s32_div_f target_020b3f68
 #define RunMicrogameObjectRules target_01ffb374
 #define UpdateMicrogameObjectAnimations target_01ffc1a8
-#define UpdateAllMicrogameObjects target_01ffc2a0
+#define MoveAllMicrogameObjects target_01ffc2a0
 #define DrawMicrogameObjectFrame target_01ffdbdc
 #define UpdateAttachedObjectPositions target_01ffd420
 #define StepMicrogameSimulation AdvanceTempoTiming
@@ -16,7 +16,7 @@ extern "C" {
 int IsMicrogameTimeUp(MicrogameRuntime *), _s32_div_f(int, int);
 void RunMicrogameObjectRules(MicrogameRuntime *, int first),
     UpdateMicrogameObjectAnimations(MicrogameRuntime *, int elapsed),
-    UpdateAllMicrogameObjects(MicrogameRuntime *),
+    MoveAllMicrogameObjects(MicrogameRuntime *),
     DrawMicrogameObjectFrame(MicrogameRuntime *, int object),
     UpdateAttachedObjectPositions(MicrogameRuntime *, int object, u8 *),
     StepMicrogameSimulation(int *clock, int elapsed);  // advances the tempo timing
@@ -54,7 +54,7 @@ extern "C" void AdvanceMicrogameSimulation(MicrogameRuntime *s, int elapsed) {
       s->display->update(s->displaySetting, s->tempo, s->flipX);
     if (!s->wasFrozen) {
       UpdateMicrogameObjectAnimations(s, TICK);
-      UpdateAllMicrogameObjects(s);
+      MoveAllMicrogameObjects(s);
     }
     for (int i = 0; i < MICROGAME_OBJECTS; ++i)
       DrawMicrogameObjectFrame(s, i);

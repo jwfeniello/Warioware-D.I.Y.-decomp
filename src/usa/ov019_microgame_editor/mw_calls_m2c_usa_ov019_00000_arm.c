@@ -181,7 +181,7 @@ void RefreshEditorModePanelB(MicrogameEditor *editor) {
     editor->control.flags = (u8) (editor->control.flags & ~CONTROL_BUSY);
 }
 
-/* Calls CopyGameWinConditions(&data_021b5d24, data_021c5d24) on the loaded
+/* Calls CopyGameWinConditions(&gWorkCreation, data_021c5d24) on the loaded
  * game data (0xE5B9 is GAME_WIN_CONDITIONS). */
 void RestoreEditedWinConditions(void) {
     CopyGameWinConditions(target_021b5d24, target_021c5d24);
@@ -194,7 +194,7 @@ void SetEditorPreviewRandomSequence(MicrogameEditor *editor, unsigned *sequence,
     SetRandomSequence(&editor->runtime.random, sequence, count);
 }
 
-/* CopyGameObjectOrder(&data_021b5d24, data_021c5d24). */
+/* CopyGameObjectOrder(&gWorkCreation, data_021c5d24). */
 void RestoreEditedObjectOrder(void) {
     CopyGameObjectOrder(target_021b5d24, target_021c5d24);
 }

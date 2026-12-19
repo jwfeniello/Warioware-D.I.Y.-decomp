@@ -13,8 +13,8 @@
 #define NotifyMotionAtStart target_0200e960
 #define NotifyMotionAtEnd target_0200e9b4
 #define PlaceDisplayObject target_0200ef44
-#define GetAbsoluteX target_0200eed4
-#define GetAbsoluteY target_0200eeec
+#define GetDisplayObjectX target_0200eed4
+#define GetDisplayObjectY target_0200eeec
 /* NAMES END */
 #include "wwdiy/display.h"
 #include "wwdiy/widget.h"
@@ -26,8 +26,8 @@ void NotifyMotionAtEnd();
 void PlaceDisplayObject();
 void MoveDisplayObjectByThen();
 void SetSlideOutMotion();                  /* (object, x0, y0, x1, y1) */
-short GetAbsoluteX();                      /* x + motionX */
-short GetAbsoluteY();
+short GetDisplayObjectX();                      /* x + motionX */
+short GetDisplayObjectY();
 TouchSample *GetTouchHistoryEntry();       /* (input, samples back from the newest) */
 
 #define MOTION_CONTROL_BYTE(object) (*(unsigned char *)&WIDGET_MOTION(object)->control)
@@ -83,8 +83,8 @@ void SetMotionReverse(DisplayObject *object, int reverse) {
 void PlaceDisplayObjectAt(DisplayObject *object, DisplayObject *other) {
     short x;
 
-    x = GetAbsoluteX(other);
-    PlaceDisplayObject(object, x, GetAbsoluteY(other));
+    x = GetDisplayObjectX(other);
+    PlaceDisplayObject(object, x, GetDisplayObjectY(other));
 }
 
 /* Moves an object up by `distance` in `frames` frames and then runs a

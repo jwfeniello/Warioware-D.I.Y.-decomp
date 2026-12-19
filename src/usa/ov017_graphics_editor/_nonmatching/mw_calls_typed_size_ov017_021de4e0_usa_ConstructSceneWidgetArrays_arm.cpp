@@ -11,10 +11,13 @@
 #define DestructDisplayButton target_020129c0
 #define ConstructBitmapData target_02012a90
 #define DestructBitmapData target_02012b0c
-#define InitSoundHandle target_02005b54
+#define ConstructSoundPlayer target_02005b54
 #define DestructDisplayContainer target_02012908
 #define InitTileLayer target_0201683c
 #define DestructImageBuffer target_01ff81fc
+#define vtable_CGTGEditor_02203358 target_02203358
+#define vtable_CGTGEditor target_022033b8
+#define vtable_CGTGEditor_02203428 target_02203428
 #define ConstructSceneBase target_02035084
 #define ConstructTask target_0200138c
 #define ConstructDisplayObjectB target_0200dcd0
@@ -27,15 +30,15 @@
 typedef unsigned char u8;
 extern "C" {
 extern u8 target_02202c28[];
-extern u8 target_02203358[];  /* the scene's vtable */
-extern u8 target_022033b8[];  /* its control's, at 0x38 */
-extern u8 target_02203428[];  /* its task's, at 0x23E5C */
+extern u8 vtable_CGTGEditor_02203358[];  /* the scene's vtable */
+extern u8 vtable_CGTGEditor[];  /* its control's, at 0x38 */
+extern u8 vtable_CGTGEditor_02203428[];  /* its task's, at 0x23E5C */
 void ConstructSceneBase(void *, void *);
 void ConstructArrayElements(void *, int, int, void (*)(void *), void (*)(void *));
 void ConstructImageBuffer(void *);
 void DestructImageBuffer(void *);
 void ConstructTask(void *);
-void InitSoundHandle(void *);
+void ConstructSoundPlayer(void *);
 void ConstructTilemap(void *);
 void ConstructDisplayObjectB(void *);
 void ConstructDisplayContainerB(void *);
@@ -64,9 +67,9 @@ extern "C" GraphicsEditor *ConstructGraphicsEditorPaintScene(GraphicsEditor *edi
 
   ConstructTask(&editor->vtable23E5C);
   ConstructSceneBase(editor, target_02202c28);
-  editor->vtable = target_02203358;
-  editor->vtable23E5C = target_02203428;
-  editor->vtable38 = target_022033b8;
+  editor->vtable = vtable_CGTGEditor_02203358;
+  editor->vtable23E5C = vtable_CGTGEditor_02203428;
+  editor->vtable38 = vtable_CGTGEditor;
 
   /* pictures and tilemaps */
   ConstructImageBuffer(editor->images2524);
@@ -94,11 +97,11 @@ extern "C" GraphicsEditor *ConstructGraphicsEditorPaintScene(GraphicsEditor *edi
   ConstructTilemap(&editor->tilemaps[12]);
   ConstructTilemap(&editor->tilemaps[13]);
 
-  InitSoundHandle(&editor->soundEffects);
-  InitSoundHandle(&editor->toolSound);
-  InitSoundHandle(&editor->strokeSound);
-  InitSoundHandle(&editor->canvasScrollSound);
-  InitSoundHandle(&editor->arrowScrollSound);
+  ConstructSoundPlayer(&editor->soundEffects);
+  ConstructSoundPlayer(&editor->toolSound);
+  ConstructSoundPlayer(&editor->strokeSound);
+  ConstructSoundPlayer(&editor->canvasScrollSound);
+  ConstructSoundPlayer(&editor->arrowScrollSound);
 
   /* the button groups and the widgets */
   ConstructRadioButtonContainer(&editor->toolGroup);

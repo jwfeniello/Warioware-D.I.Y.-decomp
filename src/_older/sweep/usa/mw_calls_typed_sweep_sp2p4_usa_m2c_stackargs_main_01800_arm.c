@@ -4,7 +4,7 @@
 #define GetShelfSlotX main_020402fc_usa_m2c_stackargs_sweep_sp2p4_natural
 #define GetTilemapCellAddress target_020099ec
 #define MemCopy32 target_020955c4
-#define GetAbsoluteX target_0200eed4
+#define GetDisplayObjectX target_0200eed4
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -19,7 +19,7 @@ typedef s32 M2C_UNK;
 
 extern M2C_UNK target_021a0af8;
 extern u64 target_020b3f68_pair();
-s16 GetAbsoluteX(void *);
+s16 GetDisplayObjectX(void *);
 u16 * GetTilemapCellAddress(void *, u32, s32);
 void MemCopy32(u32 *, s32, u32);
 
@@ -35,7 +35,7 @@ void ScrollShelfBackground(void *arg0) {
     }
     temp_r5 = GetTilemapCellAddress(&target_021a0af8, 0U, 3);
     temp_r4 = GetTilemapCellAddress(&target_021a0af8, 0x20U, 3);
-    temp_r1 = 0 - GetAbsoluteX(((void *)arg0) + 0x8804);
+    temp_r1 = 0 - GetDisplayObjectX(((void *)arg0) + 0x8804);
     temp_r1_2 = ((s32) (temp_r1 + ((u32) (temp_r1 >> 2) >> 0x1D)) >> 3) - 4;
     temp_r6 = (s32) (temp_r1_2 + ((u32) (temp_r1_2 >> 4) >> 0x1B)) >> 5;
     if (temp_r6 & 1) {

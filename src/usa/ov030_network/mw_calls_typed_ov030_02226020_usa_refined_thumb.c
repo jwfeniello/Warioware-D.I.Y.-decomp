@@ -1,23 +1,26 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UtilAcWcm_GetApList ov030_02226020_usa_refined
+#define WCM_LockApList target_02086d08
 #define Copy32 target_02095540
+#define WCM_CountApList target_02086cb0
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
 typedef s32 M2C_UNK;
 
-M2C_UNK target_02086d08();
+M2C_UNK WCM_LockApList();
 M2C_UNK Copy32();
 s32 * target_02086d84();
-s32 target_02086cb0();
+s32 WCM_CountApList();
 
-s32 ov030_02226020_usa_refined(s32 *arg0, s32 arg1) {
+s32 UtilAcWcm_GetApList(s32 *arg0, s32 arg1) {
     s32 var_r5 = arg0;
     s32 temp_r0;
     s32 var_r4;
 
-    target_02086d08(1);
-    temp_r0 = target_02086cb0();
+    WCM_LockApList(1);
+    temp_r0 = WCM_CountApList();
     if (temp_r0 > 0) {
         var_r4 = 0;
         if (temp_r0 > 0) {
@@ -32,7 +35,7 @@ loop_2:
             }
         }
     }
-    target_02086d08(0);
+    WCM_LockApList(0);
     return temp_r0;
 }
 

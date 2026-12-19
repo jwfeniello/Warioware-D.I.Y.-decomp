@@ -84,7 +84,7 @@ enum StudioButton {
     STUDIO_BUTTONS = 9
 };
 
-/* The other sprites (layout records at data_ov003_021df570): the calendar
+/* The other sprites (layout records at SetUpStudioScene_data_021df570): the calendar
  * digits use sprite animation STUDIO_DIGIT_ANIMATION + digit, the weekday
  * STUDIO_WEEKDAY_ANIMATION + day of the week. */
 enum StudioInfoSprite {

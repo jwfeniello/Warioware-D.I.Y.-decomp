@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawCaseText main_020416b0_usa_Function
+#define DrawCaseText_data_020b802c target_020b802c
 #define FormatTwoLineText target_0202d44c
 #define strcpy target_020ab428
 #define DrawCaseTitleImage target_02041740
@@ -11,7 +12,7 @@ typedef signed int s32;
 
 extern "C" {
 /* Per kind: the fill colour, and the text's x and y on the case. */
-extern const u8 target_020b802c[];
+extern const u8 DrawCaseText_data_020b802c[];
 extern const s16 target_020b805c[];
 extern const s16 target_020b8086[];
 /* Formats `src` as two lines into `dst`. */
@@ -29,6 +30,6 @@ void DrawCaseText(CreationCase *box, void *src, int twoLines) {
     strcpy(box->text, src);
   s32 kind = box->kind;
   DrawCaseTitleImage(box, box->text, target_020b805c[kind], target_020b8086[kind], 0x10, 3,
-                  target_020b802c[kind], 0x3b, 0x24c - 0x3b);
+                  DrawCaseText_data_020b802c[kind], 0x3b, 0x24c - 0x3b);
 }
 }

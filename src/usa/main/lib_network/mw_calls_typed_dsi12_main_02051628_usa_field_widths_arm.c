@@ -1,4 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gsPlatformUtil_msleep target_020506bc
+#define ghttpStartup target_02059fc8
 #define InitStaticObjectsWithAtExit target_020a78f4
 #define DestructAndReturnSelf_020a8cb0 target_020a8cb0
 /* NAMES END */
@@ -11,8 +13,8 @@ typedef s32 M2C_UNK;
  target_02050520();
  target_0205052c();
  target_02050538();
- target_020506bc();
- target_02059fc8();
+ gsPlatformUtil_msleep();
+ ghttpStartup();
  InitStaticObjectsWithAtExit();
  DestructAndReturnSelf_020a8cb0();
 extern s32 target_02051608();
@@ -25,7 +27,7 @@ void main_02051628_usa_field_widths(void) {
     temp_r0 = target_02051608();
     if (VOL_FIELD(temp_r0, s32 *, 0xC) != 0) {
         do {
-            target_020506bc(0x64);
+            gsPlatformUtil_msleep(0x64);
         } while (VOL_FIELD(temp_r0, s32 *, 0xC) != 0);
     }
     if (target_020504d8(temp_r0) == 1) {
@@ -38,17 +40,17 @@ void main_02051628_usa_field_widths(void) {
         target_02050538((u8 *)temp_r0 + 0x10);
         if (VOL_FIELD(temp_r0, s32 *, 0xC) != 0) {
             do {
-                target_020506bc(0x64);
+                gsPlatformUtil_msleep(0x64);
             } while (VOL_FIELD(temp_r0, s32 *, 0xC) != 0);
         }
         DestructAndReturnSelf_020a8cb0((u8 *)temp_r0 + 0x28, 0, 0xA0);
-        target_02059fc8();
+        ghttpStartup();
         VOL_FIELD(temp_r0, s32 *, 8) = 1;
         return;
     }
     if (VOL_FIELD(temp_r0, s32 *, 4) == 0) {
         do {
-            target_020506bc(0x64);
+            gsPlatformUtil_msleep(0x64);
         } while (VOL_FIELD(temp_r0, s32 *, 4) == 0);
     }
     target_0205052c((u8 *)temp_r0 + 0x10);
@@ -57,6 +59,6 @@ void main_02051628_usa_field_widths(void) {
         return;
     }
     do {
-        target_020506bc(0x64);
+        gsPlatformUtil_msleep(0x64);
     } while (VOL_FIELD(temp_r0, s32 *, 8) == 0);
 }

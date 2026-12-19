@@ -5,10 +5,10 @@
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define ExpandTextMarkers target_0200c084
-#define GetTransferContext_020263b8 target_020263b8
-#define Transfer_GetWord31B4 target_02026514
-#define Transfer_GetWord31B0 target_02026504
-#define Transfer_GetWord31BC target_02026524
+#define GetTransferHolder target_020263b8
+#define Transfer_GetErrorCode target_02026514
+#define Transfer_GetErrorState target_02026504
+#define Transfer_GetErrorClass target_02026524
 #define IsFatalWifiError target_02200328
 #define SetCenterStep target_021fc004
 #define InitTextStringBuffer target_0200c034
@@ -28,9 +28,9 @@ extern SceneCallback gNoCallback;
 extern u8 gMessageBank[];
 extern u8 target_02208450[], target_022082b0[];     /* a number format and "" */
 int GetMessageString(u8 *, int);
-int GetTransferContext_020263b8(), Transfer_GetWord31B4(int worker), /* statusErrorCode */
-    Transfer_GetWord31B0(int worker),                                /* statusErrorState */
-    Transfer_GetWord31BC(int worker), IsFatalWifiError(int);     /* statusErrorClass */
+int GetTransferHolder(), Transfer_GetErrorCode(int worker), /* statusErrorCode */
+    Transfer_GetErrorState(int worker),                                /* statusErrorState */
+    Transfer_GetErrorClass(int worker), IsFatalWifiError(int);     /* statusErrorClass */
 void SetCenterStep(CenterScene *, int, SceneCallback), InitTextStringBuffer(MenuTextBuffer *),
     FreeTextStringBuffer(MenuTextBuffer *), SetMessageArg(MenuTextBuffer *, int, const u8 *),
     ExpandTextMarkers(MenuTextBuffer *, int), snprintf(u8 *, int, u8 *, ...),
@@ -45,12 +45,12 @@ void SetCenterStep(CenterScene *, int, SceneCallback), InitTextStringBuffer(Menu
  * errors and runs `onOk`; after a fatal error the window has no button, since
  * the system has to be turned off. */
 extern "C" void ShowWifiError(CenterScene *scene, SceneCallback onOk) {
-  int worker = GetTransferContext_020263b8();
+  int worker = GetTransferHolder();
   SetCenterStep(scene, 0, gNoCallback);
-  int code = Transfer_GetWord31B4(worker);
+  int code = Transfer_GetErrorCode(worker);
   MenuTextBuffer codeText;
   InitTextStringBuffer(&codeText);
-  int fatal = IsFatalWifiError(Transfer_GetWord31B0(worker));
+  int fatal = IsFatalWifiError(Transfer_GetErrorState(worker));
   if (code) {
     u8 digits[16];
     snprintf(digits, 16, target_02208450, code);
@@ -62,7 +62,7 @@ extern "C" void ShowWifiError(CenterScene *scene, SceneCallback onOk) {
     SetMessageArg(&scene->textBuffer, 0, target_022082b0);
   ExpandTextMarkers(
       &scene->textBuffer,
-      GetMessageString(gMessageBank, TRANSFER_ERROR_MESSAGE + Transfer_GetWord31BC(worker)));
+      GetMessageString(gMessageBank, TRANSFER_ERROR_MESSAGE + Transfer_GetErrorClass(worker)));
   int text = (int)scene->textBuffer.text;
   MenuWidget *window = fatal ? 0 : &scene->control28610;
   BgLayer *frame = &scene->baseWindow2;

@@ -3,14 +3,14 @@
 #define MpAssertFailed target_0201856c
 #define SetMpHandleRegistered target_02018774
 #define StartMpHandle target_020187e4
-#define GetActiveChannelMask_0201996c target_0201996c
+#define GetMpPeerMask target_0201996c
 #define QueueOpenChannelRecord target_0201bbc4
 /* NAMES END */
 #include "wwdiy/multiplayer.h"
 extern "C" {
 void MpAssertFailed(int line);
 /* AIDs of the connected peers; without includeSelf, not the local AID */
-unsigned GetActiveChannelMask_0201996c(MpSRMgr *, int includeSelf);
+unsigned GetMpPeerMask(MpSRMgr *, int includeSelf);
 void SetMpHandleRegistered(MpRecvHandle *, int registered);
 void StartMpHandle(MpRecvHandle *);
 void QueueOpenChannelRecord(MpSRMgr *, MpRecvHandle *);
@@ -52,7 +52,7 @@ extern "C" int RegisterPendingChannelItem(MpSRMgr *manager, MpRecvHandle *receiv
         break;
     }
   }
-  receiver->base.doneMask |= ~GetActiveChannelMask_0201996c(manager, 0);
+  receiver->base.doneMask |= ~GetMpPeerMask(manager, 0);
   for (int i = 0; i < MP_MAX_HANDLES; ++i)
     if (!manager->receivers[i]) {
       if (receiver->base.doneMask & (1u << receiver->aid)) {

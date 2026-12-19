@@ -1,3 +1,13 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWCi_CheckResvCommand ov030_0221e518_usa_Function
+#define gpIsBuddy target_0205dd50
+#define DWCi_GetFriendListIndex target_02219704
+#define DWCi_GetAIDFromProfileID target_022209f4
+#define DWCi_IsFriendByIdxList target_02220984
+#define qr2_send_statechanged target_02071188
+#define DWCi_CancelReservation target_0221eff0
+#define DWCi_HandleMatchCommandError target_0221ea68
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 
@@ -5,30 +15,30 @@ typedef unsigned short u16;
 #define U16(p, o) (*(u16 *)((u8 *)(p) + (o)))
 
 extern "C" {
-int target_022209f4(int, int);
+int DWCi_GetAIDFromProfileID(int, int);
 u8 *target_02221b20(void);
-int target_0205dd50(int, int);
-int target_02219704(int);
-int target_02220984(int);
-void target_02071188(int);
-void target_0221eff0(int);
-int target_0221ea68(void);
+int gpIsBuddy(int, int);
+int DWCi_GetFriendListIndex(int);
+int DWCi_IsFriendByIdxList(int);
+void qr2_send_statechanged(int);
+void DWCi_CancelReservation(int);
+int DWCi_HandleMatchCommandError(void);
 extern u8 target_02252a1c[];
 }
 
-extern "C" int ov030_0221e518_usa_Function(int id, int a, int b, int mode, int force) {
-    if (target_022209f4(id, 0) != 0xff)
+extern "C" int DWCi_CheckResvCommand(int id, int a, int b, int mode, int force) {
+    if (DWCi_GetAIDFromProfileID(id, 0) != 0xff)
         return 0xff;
     int result;
     u8 *g;
     u8 *h;
     switch (target_02221b20()[0x15]) {
     case 1:
-        if (target_0205dd50(*(int *)target_02221b20(), id) == 0 || target_02219704(id) == -1) {
+        if (gpIsBuddy(*(int *)target_02221b20(), id) == 0 || DWCi_GetFriendListIndex(id) == -1) {
             result = 0xff;
             break;
         }
-        if (target_02220984(id) == 0) {
+        if (DWCi_IsFriendByIdxList(id) == 0) {
             result = 3;
             break;
         }
@@ -53,7 +63,7 @@ extern "C" int ov030_0221e518_usa_Function(int id, int a, int b, int mode, int f
             g = target_02221b20();
             h = target_02221b20();
             if (I32(g, 0x20) == I32(h, 0x200))
-                target_02071188(I32(target_02221b20(), 0x10));
+                qr2_send_statechanged(I32(target_02221b20(), 0x10));
         }
         break;
     proceed:
@@ -80,14 +90,14 @@ extern "C" int ov030_0221e518_usa_Function(int id, int a, int b, int mode, int f
             result = 3;
             break;
         }
-        target_0221eff0(I32(target_02221b20(), 0x204));
-        if (target_0221ea68() != 0)
+        DWCi_CancelReservation(I32(target_02221b20(), 0x204));
+        if (DWCi_HandleMatchCommandError() != 0)
             return 0xff;
         result = 2;
         break;
     }
     case 2:
-        if (target_0205dd50(*(int *)target_02221b20(), id) == 0 || target_02219704(id) == -1) {
+        if (gpIsBuddy(*(int *)target_02221b20(), id) == 0 || DWCi_GetFriendListIndex(id) == -1) {
             result = 0xff;
             break;
         }

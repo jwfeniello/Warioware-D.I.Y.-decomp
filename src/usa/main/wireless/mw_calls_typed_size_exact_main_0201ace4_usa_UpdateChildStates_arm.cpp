@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateChildStates main_0201ace4_usa_UpdateChildStates
 #define QueuePeerStateRecords target_0201bb20
-#define CountActiveChannelSlots target_020199c0
+#define CountMpPeers target_020199c0
 /* NAMES END */
 #include "wwdiy/multiplayer.h"
 typedef unsigned int u32;
@@ -9,7 +9,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 /* number of connected peers */
-extern "C" u32 CountActiveChannelSlots(u8 *manager);
+extern "C" u32 CountMpPeers(u8 *manager);
 /* queues peer-state records about `aid` */
 extern "C" void QueuePeerStateRecords(u8 *manager, int aid, int state);
 
@@ -59,7 +59,7 @@ extern "C" void UpdateChildStates(u8 *manager) {
     int isParent = ((MpSRMgr *)manager)->myAid == MP_PARENT_AID ? 1 : 0;
     if (!isParent)
         return;
-    if (CountActiveChannelSlots(manager) < 2)
+    if (CountMpPeers(manager) < 2)
         return;
     u8 aid;
     if (anyConnected) {

@@ -1,10 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RestoreFrameEditorPanel_021fd548 ov017_021fd548_usa_typed
+#define ShowObjectNameScreen ov017_021fd548_usa_typed
 #define SetControlVisibility target_0200ea20
 #define GetMessageString target_0200c3cc
 #define SetHelpText target_020176c4
 #define ShowFramePromptText_021fdbf4 target_021fdbf4
-#define LoadGraphicsHelpScreen_Restore target_021fe24c
+#define LoadObjectNameScreen target_021fe24c
 #define SetFrameEditorAnimation target_021fefd0
 #define SetFrameEditorPanelCallback target_021ff044
 #define UpdateAnimationCostDisplay target_021ff0c4
@@ -16,7 +16,7 @@ extern signed char * GetMessageString();
 extern void SetControlVisibility();
 extern void SetHelpText();
 extern void ShowFramePromptText_021fdbf4();
-extern void LoadGraphicsHelpScreen_Restore();
+extern void LoadObjectNameScreen();
 extern void SetFrameEditorAnimation();
 extern void SetFrameEditorPanelCallback();
 extern void UpdateAnimationCostDisplay();
@@ -30,12 +30,12 @@ extern void UpdateAnimationCostDisplay();
  * refreshes the tile counter, shows nameEditor, sourceNameList, the frame
  * panel and costList, hides the other panels and sets help message
  * 0x110006. */
-void RestoreFrameEditorPanel_021fd548(GraphicsObjectMenu *menu)
+void ShowObjectNameScreen(GraphicsObjectMenu *menu)
 {
   char *message;
 
   ShowFramePromptText_021fdbf4(menu);
-  LoadGraphicsHelpScreen_Restore(menu);
+  LoadObjectNameScreen(menu);
   SetFrameEditorAnimation(menu, 1, 0);
   SetFrameEditorPanelCallback(menu, 0, 1, 0);
   UpdateAnimationCostDisplay(menu, 0, 1, 0, 0);

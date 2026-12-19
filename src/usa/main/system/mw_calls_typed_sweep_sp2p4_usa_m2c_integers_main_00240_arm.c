@@ -4,7 +4,7 @@
 #define FindBlockPLTTAndInit target_02088554
 #define CopyHalfwords target_020954f0
 #define MemCopy32 target_020955c4
-#define AllocDynamicBuffer target_02007994
+#define AllocPalette target_02007994
 #define AllocWithFlags target_02002730
 /* NAMES END */
 #include "wwdiy/scene.h"
@@ -13,7 +13,7 @@ void FreeHeapLocked();
 int FindBlockPLTTAndInit();
 void CopyHalfwords();
 void MemCopy32();
-int AllocDynamicBuffer();
+int AllocPalette();
 int AllocWithFlags();
 
 /* The start of an NCLR file: its size in bytes at 0x8. */
@@ -46,7 +46,7 @@ unsigned int LoadPaletteFromBuffer(PaletteBuffer *palette, PaletteFile *file, in
     FindBlockPLTTAndInit(copy, &data);
     size = data->size;
     if (palette->colors == 0) {
-        AllocDynamicBuffer(palette, size >> 1);
+        AllocPalette(palette, size >> 1);
     }
     CopyHalfwords(data->colors, (int)palette->colors + offset, size);
     if (copy != 0) {

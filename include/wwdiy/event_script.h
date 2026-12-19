@@ -182,7 +182,7 @@ enum EventScriptOp {
     SCRIPT_OP_STAGE_PICTURE = 0x3E,    /* CEvent: [sub screen], picture, palette (ShowEventPicture) */
     SCRIPT_OP_PULSE_CONTROL = 0x3F,    /* x, y, [on], a value for SetSpritePulse: makes the control at (x, y) flash */
     SCRIPT_OP_EDITOR_PANEL = 0x40,     /* enum ScriptPanelCommand */
-    SCRIPT_OP_REFRESH_INSTRUMENTS = 0x41, /* music editor: RefreshInstrumentEditorTabs */
+    SCRIPT_OP_REFRESH_INSTRUMENTS = 0x41, /* music editor: StopSongForTutorial */
     SCRIPT_OP_PREVIEW_RANDOM = 0x42,   /* sequence 0-1, else none: fixes the preview's random values */
     SCRIPT_OP_LOCK_BARS = 0x43,        /* record music: [locked] */
     SCRIPT_OP_EDITOR_FLAG = 0x44,      /* microgame editor: [off] SetEditorFlagAndResetCursor */
@@ -332,6 +332,7 @@ enum EventSceneCallback {
     EVENT_CB_MESSAGE_TAG = 3,          /* 0204e9a8 HandleEventMessageTag: the balloon's callbackA4 */
     EVENT_CB_REQUEST_SCENE = 4,        /* 0204ed0c */
     EVENT_CB_SAVED = 5,                /* 0204eafc closes the saving window */
+    EVENT_CB_STEP_SCRIPT_6 = 6,
     EVENT_CB_LEAVE = 7,                /* 0204ecfc FreeField10 (also 13) */
     EVENT_CB_REPLACE_SCENE = 8,        /* 0204ed20 */
     EVENT_CB_START_NEXT_LESSON = 9,    /* 0204ec60 StartNextLesson */

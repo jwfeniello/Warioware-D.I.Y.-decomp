@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HandleScanResult main_02020120_usa_HandleScanResult
-#define IsMatchingScanResult target_0201f390
+#define IsMpBeaconOfGame target_0201f390
 #define memcmp target_020a8d1c
 #define MpAssertFailed target_0201856c
 #define RaiseMpError target_0201ef74
@@ -34,14 +34,14 @@ extern "C" void FailMpStep(u8 *, int);
 extern "C" void CompleteMpStep(u8 *, int);
 extern "C" void DC_InvalidateRange(void *, u32);
 extern "C" void DC_WaitWriteBufferEmpty(void);
-extern "C" int IsMatchingScanResult(u8 *, u8 *, u32);
+extern "C" int IsMpBeaconOfGame(u8 *, u8 *, u32);
 extern "C" int memcmp(const void *, const void *, u32);
 extern "C" void MemCopyAsm(const void *, void *, u32);
 extern "C" void MpAssertFailed(int);
 
 /* WM_StartScan callback of the wireless channel. On an error the channel
  * goes to its error state. When a parent of this game is found (the game
- * info passes IsMatchingScanResult) it is added to the parent list, or its
+ * info passes IsMpBeaconOfGame) it is added to the parent list, or its
  * entry refreshed; a parent that no longer accepts children, is a download
  * play parent, or has another game key is removed from the list. Any state
  * other than PARENT_FOUND / PARENT_NOT_FOUND stops (MpAssertFailed never
@@ -63,7 +63,7 @@ extern "C" void HandleScanResult(u8 *channel, TransferWmScanResult *result)
     case TRANSFER_WM_STATE_PARENT_FOUND:
         DC_InvalidateRange(CHANNEL_SCAN_BSS(channel), BSS_DESC_SIZE);
         DC_WaitWriteBufferEmpty();
-        if (IsMatchingScanResult(channel, (u8 *)&result->magicNumber, result->gameInfoLength)) {
+        if (IsMpBeaconOfGame(channel, (u8 *)&result->magicNumber, result->gameInfoLength)) {
             if (result->userGameInfo0 != CHANNEL_GAME_KEY(channel)) otherGame = 1;
             if ((result->attribute & (TRANSFER_WM_ATTR_ENTRY | TRANSFER_WM_ATTR_MB)) != TRANSFER_WM_ATTR_ENTRY
                 || otherGame) {

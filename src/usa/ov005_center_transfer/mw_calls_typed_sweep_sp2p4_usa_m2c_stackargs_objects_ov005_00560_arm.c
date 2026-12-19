@@ -4,11 +4,12 @@
 #define CanRunStep target_021fc1d8
 #define SetCenterStep target_021fc004
 #define SaveShelfThen target_021fc4c8
+#define StockProduct_data_02205888 target_02205888
 /* NAMES END */
 #include "wwdiy/center_exchange.h"
 
 /* Entries of the callback table, by number. */
-#define gStep285FinishStockProduct target_02205888
+#define gStep285FinishStockProduct StockProduct_data_02205888
 extern SceneCallback gNoCallback;
 extern SceneCallback gStep285FinishStockProduct;
 extern int gCenterCrateKind;

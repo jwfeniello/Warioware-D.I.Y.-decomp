@@ -18,7 +18,7 @@ void NNS_G2dCharCanvasInitForBG(CharCanvas *, u8 *, int, int, int),
 void NNSi_G2dTextCanvasDrawText(TextCanvas *, int, int, int, int, const char *, Direction);
 extern u8 gFont[], gMessageBank[];
 /* gMainMenuSelection (data_021a2b88) and gMainMenuDescriptions
- * (data_ov001_021e0368, the description message of each building); see
+ * (DrawMainMenuDescription_data_021e0368, the description message of each building); see
  * wwdiy/main_menu.h. */
 extern int target_021a2b88, target_021e0368[];
 const char *GetMessageString(u8 *, int);

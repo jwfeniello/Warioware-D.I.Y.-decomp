@@ -36,7 +36,7 @@ enum ComicStep {
     COMIC_STEP_NEXT_PANEL = 2,      /* 021df270 UpdateProfileSceneControls */
     COMIC_STEP_SCROLL = 3,          /* 021df478 SetBgScrollFromControlY */
     COMIC_STEP_END = 4,             /* 021df500 MarkField10Dirty_021df500: SetSceneDirtyFlag */
-    COMIC_STEP_SHOW_BUTTONS = 5,    /* 021df4b4 ShowControlsAndCloseDialogs (also 7) */
+    COMIC_STEP_SHOW_BUTTONS = 5,    /* 021df4b4 ShowComicTitleControls (also 7) */
     COMIC_STEP_KEY_NEXT = 6         /* 021df240 HandleTouchIfEnabled */
 };
 #define COMIC_STEPS 8
@@ -98,10 +98,10 @@ typedef struct ComicPlayer {
     /* 0x24D8 the panel image: DrawComicPanel clears it and draws
      * the panel into it scaled (DrawScaledTileMask). */
     CanvasSurface canvas;
-    /* 0x2500 the canvas frame (ConstructTilemap, ReleaseTileBuffer),
+    /* 0x2500 the canvas frame (ConstructTilemap, ReleaseTilemapCells),
      * drawn on main BG0 by DrawTiledWindow. */
     unsigned char frameTilemap[0x14];
-    /* 0x2514 a palette file (ConstructPaletteResource, FreeDynamicBuffer);
+    /* 0x2514 a palette file (ConstructPalette, FreePalette);
      * `colors` holds the rows the comic's colours come from. */
     struct {
         int unknown0;

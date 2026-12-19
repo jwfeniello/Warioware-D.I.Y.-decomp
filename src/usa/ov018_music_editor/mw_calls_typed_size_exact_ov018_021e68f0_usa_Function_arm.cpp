@@ -6,6 +6,7 @@
 #define gMusicEditTrack target_021a2c48
 #define SetSpriteAnimationIndex target_0200aa2c
 #define gMessageBank target_021a2760
+#define gNoteEditorCallbacks target_02207820
 #define GetMessageString target_0200c3cc
 #define ShowTimedBarText target_0203956c
 #define ShowButtonStateAndPlaySound target_02037bd4
@@ -22,7 +23,7 @@ typedef short s16;
 extern "C" {
 extern u8 gMessageBank[];
 extern s32 gMusicEditTrack;
-extern MusicCallback target_02207820[]; /* member-function table */
+extern MusicCallback gNoteEditorCallbacks[]; /* member-function table */
 s32 GetMessageString(void *p, int id);
 void ShowTimedBarText(void *self, int v, int z);
 void PlaySoundEffect(void *p, int v);
@@ -111,7 +112,7 @@ extern "C" void ToggleSoundSubPanel(NoteEditor *editor, int button)
     SETBIT0(b, m);
     SETBIT0(c, m);
     {
-        MusicCallback callback = target_02207820[31];
+        MusicCallback callback = gNoteEditorCallbacks[31];
         callback.word[1] -= 0x70;
         a->callback5C.word[0] = callback.word[0];
         a->callback5C.word[1] = callback.word[1];

@@ -9,6 +9,11 @@
 #define GetGraphicsTileBase target_02008ac0
 #define InitCanvasSurface target_01ff82f0
 #define FlushAndDmaCopy target_02002b00
+#define LayoutKeyboard target_0203b250
+#define str_Menu_Misc_020c1bc8 target_020c1bc8
+#define str_KBO_NCGR target_020c1bd4
+#define str_KB_NCER target_020c1be0
+#define str_KB_NANR target_020c1be8
 #define LoadCellBankFile target_0200b288
 #define LoadAnimationBankFile target_0200b360
 #define ReleaseKeyboardSprites target_0203b2e8
@@ -19,13 +24,12 @@
 #define SetSlideOutDownAndPark target_0200f7ac
 #define SetControlVisibility target_0200ea20
 #define DrawKeyboardKeys target_0203c1b8
-#define LayoutKeyboard target_0203b250
 /* NAMES END */
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 extern "C" {
-extern u8 target_020c1bc8[], target_020c1bd4[], target_020c1be0[],
-    target_020c1be8[], gDmaQueue[];
+extern u8 str_Menu_Misc_020c1bc8[], str_KBO_NCGR[], str_KB_NCER[],
+    str_KB_NANR[], gDmaQueue[];
 extern MemberCallbackRecord gKeyboardHandlers[];
 int LoadCellBankFile(u8 *, u8 *, int), LoadAnimationBankFile(u8 *, u8 *, int),
     GetSpriteTileNumber(u8 *);
@@ -43,6 +47,12 @@ struct Key {
   u8 body[0x170];
 };
 
+/* Loads the keyboard's files (character file to main OBJ VRAM at tile
+ * `bank`, cells and animations) and sets up all its sprites: place, touch
+ * area, id and press handler of the 65 keys, the three page tabs, backspace,
+ * OK, cancel and random (hidden), the 36 text cells and the cursor. Copies
+ * the two key backgrounds out of VRAM for drawing on them, draws the keys
+ * and lays out the text of `length` cells at (x, y) (LayoutKeyboard). */
 extern "C" void LoadKeyboard(u8 *s, int bank,
                                                                int length,
                                                                int x, int y) {
@@ -50,10 +60,10 @@ extern "C" void LoadKeyboard(u8 *s, int bank,
   *(int *)(s + 0xb4d4) = 0;
   s[0xb624] = 0;
   s[0xb625] = 0;
-  SetRomDirectory(target_020c1bc8);
-  LoadObjCharFile(16, target_020c1bd4, bank * 128, 0);
-  *(int *)(s + 0xd8) = LoadCellBankFile(s + 0xe0, target_020c1be0, 0);
-  *(int *)(s + 0xdc) = LoadAnimationBankFile(s + 0xe4, target_020c1be8, 0);
+  SetRomDirectory(str_Menu_Misc_020c1bc8);
+  LoadObjCharFile(16, str_KBO_NCGR, bank * 128, 0);
+  *(int *)(s + 0xd8) = LoadCellBankFile(s + 0xe0, str_KB_NCER, 0);
+  *(int *)(s + 0xdc) = LoadAnimationBankFile(s + 0xe4, str_KB_NANR, 0);
   for (int i = 0; i < 65; i++) {
     u8 *row = s + 0x170 * i;
     SetSpriteAnimParams(((u8 *)((Key *)(s + 1760) + i)), *(int *)(s + 0xe0),

@@ -2,7 +2,7 @@
 #define UpdateCrateOwnerPage ov005_021eb9e0_usa_OpenTransferPromptOrResetSlot
 #define gCenterStepLeaveCrateOwnerOffline_2 target_02205a98
 #define ShowWifiErrorWhenClosed target_022005a0
-#define GetTransferContext_020263b8 target_020263b8
+#define GetTransferHolder target_020263b8
 #define Transfer_RequestOperationCEnabled target_020267d0
 #define CanRunStep target_021fc1d8
 #define gNoCallback target_020bfc00
@@ -15,7 +15,7 @@ extern "C" SceneCallback gCenterStepLeaveCrateOwnerOffline_2;
 extern "C" {
 /* 1 when a lost connection or an error opened its message. */
 int ShowWifiErrorWhenClosed(CenterScene *, SceneCallback onDisconnected, SceneCallback onFailed);
-int GetTransferContext_020263b8();                 /* the Wi-Fi worker */
+int GetTransferHolder();                 /* the Wi-Fi worker */
 void Transfer_RequestOperationCEnabled(int worker, int enabled);
 }
 
@@ -24,6 +24,6 @@ void Transfer_RequestOperationCEnabled(int worker, int enabled);
 extern "C" void UpdateCrateOwnerPage(CenterScene *scene) {
   if (CanRunStep(scene) && 
       !ShowWifiErrorWhenClosed(scene, kLeaveCrateOwnerOffline, gNoCallback)) {
-    Transfer_RequestOperationCEnabled(GetTransferContext_020263b8(), 0);
+    Transfer_RequestOperationCEnabled(GetTransferHolder(), 0);
   }
 }

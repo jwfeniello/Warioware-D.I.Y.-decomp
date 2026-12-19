@@ -31,6 +31,8 @@ void StartMotionDelay(SceneList *, int), SetSelectedEntryPanelCallback(ShopScene
     SetMotionReverse(MenuSprite *, int), SetControlVisibility(MenuSprite *, int);
 }
 
+/* The save group a ranked item is loaded from: the player's shelves for
+ * group 0, else the built-in items. */
 static inline int getEntryGroup(int group) {
   return (int)(group == 0 ? ENTRY_GROUP_OWN : ENTRY_GROUP_BUILTIN);
 }

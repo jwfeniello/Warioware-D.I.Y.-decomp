@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateStaffRoll ov011_021deca4_usa_Function
 #define SetControlVisibility target_0200ea20
-#define SetAnimationIfChanged target_0200aa6c
+#define SetSpriteAnimationIfChanged target_0200aa6c
 #define SetSpriteAnimationIndex target_0200aa2c
 #define GetTouchPosition target_020059b4
 #define LowerHangingFigure target_021e26e8
@@ -11,7 +11,7 @@
 #define SpawnStaffPenTrail target_021e19d8
 #define SetupStaffSection target_021e06b8
 #define LoadScreenTilemap target_02009380
-#define AdvanceSequenceCounter target_02001c50
+#define AdvanceStepSequence target_02001c50
 #define PlaySoundEffect target_02005ba4
 #define StopSoundEffect target_02005bb0
 #define SndPlayerSetTrackPan target_0208c3d0
@@ -21,15 +21,17 @@
 #define UpdateStaffBoard target_021e2b54
 #define SendStaffTargetsAway target_021e14b8
 #define UpdateStaffTarget target_021e0b74
-#define StartInterpolationReversed target_0200c558
+#define InterpolateQuadraticOut target_0200c558
 #define LinearInterpolate target_0200c4b8
 #define GetPaletteIndexForTarget target_02007eb0
 #define LoadPaletteFileToBuffer target_02007a6c
-#define ResetMenuSoundState target_02005f8c
+#define StopMusic target_02005f8c
 #define StartDisplayFade target_02012198
 #define UpdateStaffBurstParticles target_021e22f8
 #define UpdateStaffExplosions target_021e18fc
 #define gSaveManagerHigh target_021cad24
+#define str_StaffCopyRights_Nintendo_NSCR target_021e635c
+#define str_StaffrollB_NCLR target_021e637c
 #define gSound target_020ca010
 #define gMainBg1 target_021a0ae4
 #define gScreens target_020c94f4
@@ -47,7 +49,7 @@ struct TouchPosition {
 };
 
 extern "C" {
-void AdvanceSequenceCounter(StaffSequence *, int);
+void AdvanceStepSequence(StaffSequence *, int);
 TouchPosition *GetTouchPosition(u8 *);
 void SpawnStaffPenTrail(StaffRoll *, int, int);
 void PlaySoundEffect(u8 *, int);
@@ -59,7 +61,7 @@ void UpdateHangingFigure(StaffRoll *);
 void UpdateStaffBoard(StaffRoll *);
 void LowerHangingFigure(StaffRoll *);
 void SetControlVisibility(void *, int);
-void SetAnimationIfChanged(u8 *, int);
+void SetSpriteAnimationIfChanged(u8 *, int);
 void SetSpriteAnimationIndex(u8 *, int);
 void DisplayTwoLineSceneMessage(StaffRoll *, int);
 void RaiseHangingFigure(StaffRoll *);
@@ -70,11 +72,11 @@ void SetupStaffSection(StaffRoll *, int section);
 void SendStaffTargetsAway(StaffRoll *);
 void UpdateStaffTarget(StaffRoll *, int);
 void LoadScreenTilemap(BgLayer *, u8 *, int, int);
-int StartInterpolationReversed(int, int, int, int, int);
+int InterpolateQuadraticOut(int, int, int, int, int);
 int LinearInterpolate(int, int, int, int, int);
 int GetPaletteIndexForTarget(int);
 void LoadPaletteFileToBuffer(PaletteBuffer *, u8 *, int, int, int);
-void ResetMenuSoundState(u8 *, int);
+void StopMusic(u8 *, int);
 void StartDisplayFade(void *, int, int, int, int);
 void UpdateStaffBurstParticles(StaffRoll *);
 void UpdateStaffExplosions(StaffRoll *);
@@ -82,11 +84,11 @@ void UpdateStaffExplosions(StaffRoll *);
 extern u8 gTouchInput[];
 extern u8 gSaveRecord2000[];
 extern u8 gSaveManagerHigh[];
-/* data_ov011_021e6344 "StaffCopyRights_IS.NSCR",
+/* str_StaffCopyRights_IS_NSCR "StaffCopyRights_IS.NSCR",
  * 021e635c "StaffCopyRights_Nintendo.NSCR", 021e637c "StaffrollB.NCLR". */
 extern u8 target_021e6344[];
-extern u8 target_021e635c[];
-extern u8 target_021e637c[];
+extern u8 str_StaffCopyRights_Nintendo_NSCR[];
+extern u8 str_StaffrollB_NCLR[];
 extern u8 gSound[];   /* data_020ca010, the sound manager */
 }
 
@@ -98,7 +100,7 @@ struct UpdatableControl {
     virtual void Update(int frameTime);
 };
 #define UPDATE(control) ((UpdatableControl *)(control))->Update(STAFF_FRAME_TIME(scene))
-#define NEXT_STEP() AdvanceSequenceCounter(&scene->sequence, STAFF_FRAME_TIME(scene))
+#define NEXT_STEP() AdvanceStepSequence(&scene->sequence, STAFF_FRAME_TIME(scene))
 #define TIME scene->sequence.time
 #define BOARD scene->stageSprites[STAFF_STAGE_BOARD]
 #define BOARD_LEFT scene->stageSprites[STAFF_STAGE_BOARD_LEFT]
@@ -197,7 +199,7 @@ extern "C" void UpdateStaffRoll(StaffRoll *scene)
         Decay(scene, STAFF_SPEED_EASE, STAFF_SPEED_NORMAL);
         if (TIME >= STAFF_BOARD_TIME) {
             SetControlVisibility(&BOARD, 1);
-            SetAnimationIfChanged(BOARD.image, STAFF_ANIM_BOARD_OPEN);
+            SetSpriteAnimationIfChanged(BOARD.image, STAFF_ANIM_BOARD_OPEN);
             SetControlVisibility(&BOARD_LEFT, 1);
             SetSpriteAnimationIndex(BOARD_LEFT.image, STAFF_ANIM_BOARD_SIDE);
             SetControlVisibility(&BOARD_RIGHT, 1);
@@ -287,11 +289,11 @@ extern "C" void UpdateStaffRoll(StaffRoll *scene)
         Decay(scene, STAFF_SPEED_EASE_ENDING, STAFF_SPEED_ENDING);
         if (scene->endingStep == STAFF_ENDING_WAIT && TIME > STAFF_BOARD_TIME) {
             SetControlVisibility(&BOARD, 1);
-            SetAnimationIfChanged(BOARD.image, STAFF_ANIM_BOARD_OPEN);
+            SetSpriteAnimationIfChanged(BOARD.image, STAFF_ANIM_BOARD_OPEN);
             SetControlVisibility(&BOARD_LEFT, 1);
-            SetAnimationIfChanged(BOARD_LEFT.image, STAFF_ANIM_BOARD_SIDE);
+            SetSpriteAnimationIfChanged(BOARD_LEFT.image, STAFF_ANIM_BOARD_SIDE);
             SetControlVisibility(&BOARD_RIGHT, 1);
-            SetAnimationIfChanged(BOARD_RIGHT.image, STAFF_ANIM_BOARD_SIDE);
+            SetSpriteAnimationIfChanged(BOARD_RIGHT.image, STAFF_ANIM_BOARD_SIDE);
             scene->endingStep = STAFF_ENDING_BOARD_OPEN;
         }
         if (scene->endingStep == STAFF_ENDING_BOARD_OPEN && TIME > STAFF_MESSAGE_TIME) {
@@ -320,13 +322,13 @@ extern "C" void UpdateStaffRoll(StaffRoll *scene)
         break;
     case STAFF_ROLL_EARTH: {
         Decay(scene, STAFF_SPEED_EASE_ENDING, STAFF_SPEED_ENDING);
-        int scroll = StartInterpolationReversed(TIME >> 12, 1, 240, STAFF_FX(48), 0);
+        int scroll = InterpolateQuadraticOut(TIME >> 12, 1, 240, STAFF_FX(48), 0);
         scene->earthScroll = scroll;
         gScreens[SCREEN_SUB].bgScroll[3][1] = scroll >> 12;
         if (TIME > STAFF_ENDING_SKY_TIME) {
             LowerHangingFigure(scene);
             scene->endingStep = STAFF_ENDING_WAIT;
-            LoadScreenTilemap(&gMainBg1, target_021e635c, 0, 0);
+            LoadScreenTilemap(&gMainBg1, str_StaffCopyRights_Nintendo_NSCR, 0, 0);
             scene->sequence.next = STAFF_ROLL_KEEP_PLAYING;
             NEXT_STEP();
         }
@@ -342,15 +344,15 @@ extern "C" void UpdateStaffRoll(StaffRoll *scene)
         else if (y >= STAFF_FX(32))
             palette = 12;
         int buffer = GetPaletteIndexForTarget(GRAPHICS_SUB_ENGINE | GRAPHICS_BG);
-        LoadPaletteFileToBuffer(&gPalettes[buffer], target_021e637c,
+        LoadPaletteFileToBuffer(&gPalettes[buffer], str_StaffrollB_NCLR,
                                  ENDING_PALETTE_SLOT * ENDING_PALETTE_BYTES, palette << 5, ENDING_PALETTE_BYTES);
         if (scene->endingStep == STAFF_ENDING_WAIT && TIME > STAFF_BOARD_TIME) {
             SetControlVisibility(&BOARD, 1);
-            SetAnimationIfChanged(BOARD.image, STAFF_ANIM_BOARD_OPEN);
+            SetSpriteAnimationIfChanged(BOARD.image, STAFF_ANIM_BOARD_OPEN);
             SetControlVisibility(&BOARD_LEFT, 1);
-            SetAnimationIfChanged(BOARD_LEFT.image, STAFF_ANIM_BOARD_SIDE);
+            SetSpriteAnimationIfChanged(BOARD_LEFT.image, STAFF_ANIM_BOARD_SIDE);
             SetControlVisibility(&BOARD_RIGHT, 1);
-            SetAnimationIfChanged(BOARD_RIGHT.image, STAFF_ANIM_BOARD_SIDE);
+            SetSpriteAnimationIfChanged(BOARD_RIGHT.image, STAFF_ANIM_BOARD_SIDE);
             scene->endingStep = STAFF_ENDING_BOARD_OPEN;
         }
         if (scene->endingStep == STAFF_ENDING_BOARD_OPEN && TIME > STAFF_MESSAGE_TIME) {
@@ -374,7 +376,7 @@ extern "C" void UpdateStaffRoll(StaffRoll *scene)
         break;
     case STAFF_ROLL_FADE_OUT:
         if (TIME > STAFF_FADE_OUT_TIME) {
-            ResetMenuSoundState(gSound, 16);
+            StopMusic(gSound, 16);
             StartDisplayFade(&scene->fade, SCENE_FADE_OUT, STAFF_FADE_COLOR, 1, 1);
             SceneCallback step;
             step.function = gStaffSteps[STAFF_STEP_EXIT].function;

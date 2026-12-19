@@ -4,7 +4,7 @@
 #define SelectSingleMenuOptionIfChanged ov002_021e20d4_usa_m2c
 #define ScrollPanelReset ov002_021e00a4_usa_m2c
 #define MoveDisplayObjectTo target_0200f084
-#define PlayEntrySoundEffect_021e66b0 target_021e66b0
+#define PlayShopButtonSound target_021e66b0
 #define SelectRankingBoothOption target_021e7f88
 /* NAMES END */
 typedef int s32;
@@ -13,7 +13,7 @@ typedef unsigned char u8;
 
 /* Declared without prototypes, as the matched code was compiled. */
 MoveDisplayObjectTo();
-PlayEntrySoundEffect_021e66b0();
+PlayShopButtonSound();
 SelectRankingBoothOption();
 extern s32 gShopOption;
 
@@ -41,7 +41,7 @@ void SelectSingleMenuOptionIfChanged(ShopScene *scene, MenuSprite *sprite) {
         return;
     }
     SelectRankingBoothOption(scene, option, 0);
-    PlayEntrySoundEffect_021e66b0(scene, sprite, 0);
+    PlayShopButtonSound(scene, sprite, 0);
 }
 
 /* Moves the slide list back to y 0 over 8 frames (vtable slot 15). */

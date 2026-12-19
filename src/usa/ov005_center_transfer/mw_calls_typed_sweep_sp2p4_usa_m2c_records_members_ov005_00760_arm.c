@@ -1,13 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateDelayedSound ov005_02201d80_usa_m2c_records_members_sweep_sp2p4_natural
 #define UpdateCasePreview ov005_022022e4_usa_m2c_records_members_sweep_sp2p4_natural
-#define gSaveWorkBuffer target_021a5d24
 #define gSaveManager target_021a2d24
+#define gSaveWorkBuffer target_021a5d24
 #define UpdateSaveLoad target_0202c054
 #define IsShelfEntryInSlot target_02040094
 #define IsWindowOpen target_02202b54
 #define PlaySoundEffect target_02005ba4
-#define CopyRecordPreviewTiles target_02042790
+#define ShowCasePreview target_02042790
 #define ShowCaseTurnButton target_02201cac
 #define DrawCase target_02202018
 #define PreviewCreation target_022021d4
@@ -19,7 +19,7 @@ int UpdateSaveLoad(int *, int *);              /* 1 once the creation is loaded 
 int IsShelfEntryInSlot(Shelf *, int slot);
 int IsWindowOpen(CenterScene *);     /* the window is open */
 void PlaySoundEffect(void *, int);
-void CopyRecordPreviewTiles(CreationCase *, int *); /* draws the game's title screen on the case */
+void ShowCasePreview(CreationCase *, int *); /* draws the game's title screen on the case */
 void ShowCaseTurnButton(CenterScene *, int shown, int atOnce);
 void DrawCase(CenterScene *);
 void PreviewCreation(CenterScene *, int kind, int slot, unsigned int source);
@@ -89,7 +89,7 @@ void UpdateCasePreview(CenterScene *scene) {
             if (scene->thumbnailDelay != 0) {
                 return;
             }
-            CopyRecordPreviewTiles(&scene->packageCase, (int *) source);
+            ShowCasePreview(&scene->packageCase, (int *) source);
             if (((unsigned int) (scene->shelf.list.flags << 0x1C) >> 0x1F) != 0) {
                 slot = scene->shelf.selected;
                 if ((slot >= 0) && (scene->shelfActive != 0) && ((scene->stocking == 0) || (IsShelfEntryInSlot(&scene->shelf, slot) == 0))) {

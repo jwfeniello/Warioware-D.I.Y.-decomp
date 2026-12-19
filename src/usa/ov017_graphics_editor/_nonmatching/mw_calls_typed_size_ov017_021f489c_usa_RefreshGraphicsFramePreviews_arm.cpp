@@ -9,7 +9,7 @@
 #define gGraphicsEditAnimation target_021a2c8c
 #define WritePackedTileRegion target_01ff8bc4
 #define CopyToVram target_020086d8
-#define SetSpritePosition_021e30a0 target_021e30a0
+#define MoveGraphicsWidget target_021e30a0
 #define GetObjectSize target_02030fec
 #define GetObjectArtFrameCount target_02031458
 #define GetObjectFrameTiles_02031498 target_02031498
@@ -58,7 +58,7 @@ int GetSpriteTileNumber(u8 *obj);
 void SetControlVisibility(u8 *obj, int visible);
 void SetMotionOffset(u8 *obj, s16 x, s16 y);
 void PlaceDisplayObjectAt(u8 *obj, u8 *target);
-void SetSpritePosition_021e30a0(u8 *obj, s16 x, s16 y);
+void MoveGraphicsWidget(u8 *obj, s16 x, s16 y);
 }
 
 #define FLD(p, off, T) (*(T *)((u8 *)(p) + (off)))
@@ -67,6 +67,9 @@ void SetSpritePosition_021e30a0(u8 *obj, s16 x, s16 y);
 #define SEL (((s32 *)(self + 0x1c000))[0xdbc / 4])
 #define D90 (((s32 *)(self + 0x1c000))[0xd90 / 4])
 
+/* Fills the second stage of the frame picker: the cels of the picked
+ * animation in a 2 x 2 grid with their numbers; the cel being edited is
+ * marked. */
 extern "C" void RefreshGraphicsFramePreviews(u8 *self, int upload)
 {
     int type = GetObjectSize(gSaveWriteRecord, gGraphicsEditObject);
@@ -77,10 +80,10 @@ extern "C" void RefreshGraphicsFramePreviews(u8 *self, int upload)
     for (int i = 0; i < 4; i++) {
         u8 *o = OBJ(0x19598, i);
         SetSpriteAnimationIndex(o + 0xc8, (s16)(i + 0x90));
-        SetSpritePosition_021e30a0(o, (s16)(-12 - (D90 + 1) * 8), -12);
+        MoveGraphicsWidget(o, (s16)(-12 - (D90 + 1) * 8), -12);
         o = OBJ(0x1b240, i);
         SetSpriteAnimationIndex(o + 0xc8, (s16)(i + 0x90));
-        SetSpritePosition_021e30a0(o, (s16)(-12 - (D90 + 1) * 8), -12);
+        MoveGraphicsWidget(o, (s16)(-12 - (D90 + 1) * 8), -12);
         SetControlVisibility(OBJ(0x1a100, i), 0);
         SetControlVisibility(OBJ(0x1a6c0, i), 0);
         o = OBJ(0x1ac80, i);

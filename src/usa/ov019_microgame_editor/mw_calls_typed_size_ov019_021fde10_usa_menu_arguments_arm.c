@@ -18,11 +18,11 @@
 #define LoadEditorPanelTiles_Surface25A0 target_021f697c
 #define LoadEditorTimelineTilemapA_021f82e4 target_021f82e4
 #define RefreshEditorRecordButtons target_021fae68
-#define SlideEditorListPanels target_021fbc8c
+#define PlaceEditorListPanels target_021fbc8c
 #define RefreshEditorListEntryButtons target_021fd060
 #define PositionEditorPanel_0220421c target_0220421c
-#define SetEditorInputMode1 target_022043bc
-#define SetEditorInputMode2 target_02204418
+#define SetEditorBgMode1 target_022043bc
+#define SetEditorBgMode2 target_02204418
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -50,12 +50,12 @@ void DrawWinGroupText(MicrogameEditor *, s32, s32, s32);
 void LoadEditorPanelTiles_Surface25A0(MicrogameEditor *, s32, s32, s32 row, s32 rows);
 void LoadEditorTimelineTilemapA_021f82e4(void *);
 void RefreshEditorRecordButtons(MicrogameEditor *);
-void SlideEditorListPanels(MicrogameEditor *, s32, s32);
+void PlaceEditorListPanels(MicrogameEditor *, s32, s32);
 void RefreshEditorListEntryButtons(MicrogameEditor *);
 void ShowSlidingEditorControl_022033b4(MicrogameEditor *, EditorPanel *, s32 reverse, s32 horizontal);
 void PositionEditorPanel_0220421c(MicrogameEditor *, EditorCallback onFinish);
-void SetEditorInputMode1(void *);
-void SetEditorInputMode2(void *);
+void SetEditorBgMode1(void *);
+void SetEditorBgMode2(void *);
 
 #define TOOLBAR(i) controls2AC8[i]
 #define ITEM_CURSOR ruleItemButtons[12]
@@ -113,13 +113,13 @@ void OpenEditorListPanel(MicrogameEditor *editor, s32 reverse) {
     editor->listScrollTarget = editor->savedListScroll;
     LoadEditorPanelTiles_Surface25A0(editor, 0x17, 1, (s32) editor->listScroll, LIST_ROWS);
     if (reverse != 0) {
-        SetEditorInputMode1(editor);
+        SetEditorBgMode1(editor);
         ShowSlidingEditorControl_022033b4(editor, &editor->ruleItemPanel, reverse, 1);
     } else {
-        SetEditorInputMode2(editor);
+        SetEditorBgMode2(editor);
         ShowSlidingEditorControl_022033b4(editor, &editor->ruleItemPanel, reverse, 0);
     }
-    SlideEditorListPanels(editor, 0, 0);
+    PlaceEditorListPanels(editor, 0, 0);
     switch (editor->state.current) {
     case EDITOR_RULE_ITEM:
         RefreshEditorRecordButtons(editor);

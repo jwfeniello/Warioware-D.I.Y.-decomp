@@ -3,14 +3,14 @@
 #define SetControlVisibility target_0200ea20
 #define SetEntryAnimation target_02011960
 #define gNoCallback target_020bfc00
-#define SetMenuPanelControlsVisibility target_021e751c
+#define HideShopControls target_021e751c
 #define SetMenuActionButtons target_021e9c2c
 #define LayOutBoothOptions target_021ea520
 #define SetMenuCategoryControlVisibility target_021ea710
-#define ResetMenuOptionState target_021e6690
-#define SetMenuMessageTextIfReady target_021eb284
+#define ResetShopSpriteMotion target_021e6690
+#define ShowShopMessageText target_021eb284
 #define PlaceDisplayObjectAt target_0200ef78
-#define InitializeMenuSlotDisplay target_021e5b10
+#define SlideInBoothOptionDisplay target_021e5b10
 #define MoveDisplayObjectToObject target_0200f144
 #define StartSlotWidgetSlide target_021e59cc
 #define SetMotionHop target_0200d840
@@ -22,11 +22,11 @@ typedef unsigned char u8;
 extern "C" {
 extern MemberCallbackRecord gNoCallback;
 extern int gShopOption;
-void SetMenuPanelControlsVisibility(ShopScene *), SetMenuActionButtons(ShopScene *, int, int, MemberCallbackRecord),
+void HideShopControls(ShopScene *), SetMenuActionButtons(ShopScene *, int, int, MemberCallbackRecord),
     LayOutBoothOptions(ShopScene *, int), SetMenuCategoryControlVisibility(ShopScene *),
-    SetEntryAnimation(MenuSprite *, int, int), ResetMenuOptionState(ShopScene *, MenuSprite *),
-    SetMenuMessageTextIfReady(ShopScene *, int), SetControlVisibility(void *, int),
-    PlaceDisplayObjectAt(MenuSprite *, MenuSprite *), InitializeMenuSlotDisplay(ShopScene *),
+    SetEntryAnimation(MenuSprite *, int, int), ResetShopSpriteMotion(ShopScene *, MenuSprite *),
+    ShowShopMessageText(ShopScene *, int), SetControlVisibility(void *, int),
+    PlaceDisplayObjectAt(MenuSprite *, MenuSprite *), SlideInBoothOptionDisplay(ShopScene *),
     MoveDisplayObjectToObject(MenuSprite *, MenuSprite *, int, int), StartSlotWidgetSlide(ShopScene *, int),
     SetMotionHop(u8 *, int);
 }
@@ -37,7 +37,7 @@ void SetMenuPanelControlsVisibility(ShopScene *), SetMenuActionButtons(ShopScene
  * (set 3), the layout of booth 3 and shows the option list. */
 extern "C" void SelectRankingBoothOption(ShopScene *scene, int choice, int immediate) {
   if (immediate) {
-    SetMenuPanelControlsVisibility(scene);
+    HideShopControls(scene);
     SetMenuActionButtons(scene, 1, 3, gNoCallback);
     LayOutBoothOptions(scene, 3);
     SetControlVisibility(&scene->optionList, 1);
@@ -45,14 +45,14 @@ extern "C" void SelectRankingBoothOption(ShopScene *scene, int choice, int immed
   }
   MenuSprite *sprites = scene->optionSprites;
   SetEntryAnimation(&sprites[SHOP_OPTION_FIRST], 0, 0);
-  ResetMenuOptionState(scene, &sprites[SHOP_OPTION_FIRST]);
+  ResetShopSpriteMotion(scene, &sprites[SHOP_OPTION_FIRST]);
   gShopOption = choice;
   if (choice >= 0 && choice < 1) {
-    SetMenuMessageTextIfReady(scene, choice + SHOP_MSG_RANKING_OPTION);
+    ShowShopMessageText(scene, choice + SHOP_MSG_RANKING_OPTION);
     SetControlVisibility(&scene->optionSprites[SHOP_OPTION_MARKER], 1);
     if (immediate) {
       PlaceDisplayObjectAt(&scene->optionSprites[SHOP_OPTION_MARKER], &scene->optionSprites[gShopOption]);
-      InitializeMenuSlotDisplay(scene);
+      SlideInBoothOptionDisplay(scene);
     } else {
       MoveDisplayObjectToObject(&scene->optionSprites[SHOP_OPTION_MARKER], &scene->optionSprites[gShopOption], 8, 4);
       StartSlotWidgetSlide(scene, 1);

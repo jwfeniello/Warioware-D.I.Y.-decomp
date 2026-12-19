@@ -3,11 +3,14 @@
 #define DeleteComicPlayer ov028_021de7a8_usa_m2c_consensus_sweep_sp2p4_byte
 #define DestructSprite target_02012898
 #define DestructDisplayContainer target_02012908
-#define DestroySoundHandle target_02005b70
+#define DestructSoundPlayer target_02005b70
 #define DestructActiveMessage target_02012838
-#define DestroyMemberAt20 target_0200cd04
+#define DestructMotion target_0200cd04
 #define DestroyArray target_020b6020
-#define DestructPaletteResource target_0200794c
+#define DestructPalette target_0200794c
+#define vtable_CMPlay_021dfcb4 target_021dfcb4
+#define vtable_CMPlay target_021dfd14
+#define vtable_CMPlay_021dfd84 target_021dfd84
 #define DestructImageBuffer target_01ff81fc
 #define DestructTilemap target_02008c44
 #define DestructSceneBase target_0203553c
@@ -16,16 +19,16 @@
 /* NAMES END */
 #include "wwdiy/comic_player.h"
 
-void *DestructPaletteResource(void *);
+void *DestructPalette(void *);
 void *DestructActiveMessage(ComicText *);
 void *DestructDisplayContainer(SceneList *);
 /* The vtables, as in SceneConstructor_021de508. */
 extern int target_021dfaac;
-extern int target_021dfcb4;
-extern int target_021dfd14;
-extern int target_021dfd84;
-int DestroySoundHandle(void *);
-int DestroyMemberAt20(void *);
+extern int vtable_CMPlay_021dfcb4;
+extern int vtable_CMPlay;
+extern int vtable_CMPlay_021dfd84;
+int DestructSoundPlayer(void *);
+int DestructMotion(void *);
 int DestructSprite(void *);
 void *DestructImageBuffer(void *);
 void *DestructTilemap(void *);
@@ -37,25 +40,25 @@ void ReleaseComicPlayerResources(ComicPlayer *);
 /* The scene destructor: releases the buffers, then destroys the members
  * in the reverse order of SceneConstructor_021de508 and the scene base. */
 ComicPlayer *DestructComicPlayer(ComicPlayer *scene) {
-    scene->base.vtable = &target_021dfcb4;
-    scene->resourceVtable = &target_021dfd84;
-    *(int **)&scene->base.control = &target_021dfd14;
+    scene->base.vtable = &vtable_CMPlay_021dfcb4;
+    scene->resourceVtable = &vtable_CMPlay_021dfd84;
+    *(int **)&scene->base.control = &vtable_CMPlay;
     ReleaseComicPlayerResources(scene);
-    DestroySoundHandle(scene->sound);
-    DestroySoundHandle(scene->fade.sound);
-    DestroyMemberAt20(scene->fade.motion);
+    DestructSoundPlayer(scene->sound);
+    DestructSoundPlayer(scene->fade.sound);
+    DestructMotion(scene->fade.motion);
     DestructActiveMessage(&scene->subtitleText);
     DestructActiveMessage(&scene->titleText);
     DestructDisplayContainer(&scene->list2EC8);
     DestructSprite(&scene->transferCount);
     DestructSprite(&scene->pageNumber);
-    DestroySoundHandle(scene->widget2B20.sound);
-    DestroyMemberAt20(scene->widget2B20.motion);
+    DestructSoundPlayer(scene->widget2B20.sound);
+    DestructMotion(scene->widget2B20.motion);
     DestroyArray(scene->buttons, 2, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->buttonList);
     DestroyArray(&scene->titleSprite, 1, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->titleList);
-    DestructPaletteResource(&scene->palette);
+    DestructPalette(&scene->palette);
     DestructTilemap(scene->frameTilemap);
     DestructImageBuffer(&scene->canvas);
     DestructSceneBase(scene, &target_021dfaac);
@@ -64,25 +67,25 @@ ComicPlayer *DestructComicPlayer(ComicPlayer *scene) {
 
 /* The deleting destructor: as DestructComicPlayer, then frees the scene. */
 ComicPlayer *DeleteComicPlayer(ComicPlayer *scene) {
-    scene->base.vtable = &target_021dfcb4;
-    scene->resourceVtable = &target_021dfd84;
-    *(int **)&scene->base.control = &target_021dfd14;
+    scene->base.vtable = &vtable_CMPlay_021dfcb4;
+    scene->resourceVtable = &vtable_CMPlay_021dfd84;
+    *(int **)&scene->base.control = &vtable_CMPlay;
     ReleaseComicPlayerResources(scene);
-    DestroySoundHandle(scene->sound);
-    DestroySoundHandle(scene->fade.sound);
-    DestroyMemberAt20(scene->fade.motion);
+    DestructSoundPlayer(scene->sound);
+    DestructSoundPlayer(scene->fade.sound);
+    DestructMotion(scene->fade.motion);
     DestructActiveMessage(&scene->subtitleText);
     DestructActiveMessage(&scene->titleText);
     DestructDisplayContainer(&scene->list2EC8);
     DestructSprite(&scene->transferCount);
     DestructSprite(&scene->pageNumber);
-    DestroySoundHandle(scene->widget2B20.sound);
-    DestroyMemberAt20(scene->widget2B20.motion);
+    DestructSoundPlayer(scene->widget2B20.sound);
+    DestructMotion(scene->widget2B20.motion);
     DestroyArray(scene->buttons, 2, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->buttonList);
     DestroyArray(&scene->titleSprite, 1, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->titleList);
-    DestructPaletteResource(&scene->palette);
+    DestructPalette(&scene->palette);
     DestructTilemap(scene->frameTilemap);
     DestructImageBuffer(&scene->canvas);
     DestructSceneBase(scene, &target_021dfaac);

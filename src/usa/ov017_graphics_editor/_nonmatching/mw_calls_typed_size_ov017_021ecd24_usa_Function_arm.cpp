@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressOrientationFlip ov017_021ecd24_usa_Function
-#define AnimatePromptTextFromTable target_02037cf8
+#define ShowTimedButtonHint target_02037cf8
 #define PushMotionKeyframe target_0200d78c
 #define gPaintScreenCallbacks target_02202600
 #define ShowButtonStateAndPlaySound target_02037bd4
@@ -19,7 +19,7 @@ typedef int s32;
 #define I32(p, o) (*(s32 *)((u8 *)(p) + (o)))
 
 extern "C" void ShowButtonStateAndPlaySound(void *, int, int, int, int);
-extern "C" void AnimatePromptTextFromTable(void *, int, int, int);
+extern "C" void ShowTimedButtonHint(void *, int, int, int);
 extern "C" void ApplyGraphicsSelection(void *);
 extern "C" void FinishGraphicsToolStep_021f4ea4(void *);
 extern "C" int GetArrayElement16(int, u16);
@@ -29,15 +29,18 @@ extern "C" void PushMotionKeyframe(void *, int, int, int, int, int, int);
 extern "C" void OpenEditorSubPanelForMode(void *, u8 *);
 extern "C" u8 gPaintScreenCallbacks[];
 
+/* The flip button of the orientation prompt: mirrors the stamp (tool 6),
+ * the character (7) or the palette's pattern. The dancing man on the prompt
+ * and on the tool panel turns round. */
 extern "C" void PressOrientationFlip(u8 *self, int arg) {
   ShowButtonStateAndPlaySound(self, arg, 0, 1, 0);
   s16 mode = *(s16 *)(self + 0x2c62);
   if (mode == 6)
-    AnimatePromptTextFromTable(self, arg, 1, 0);
+    ShowTimedButtonHint(self, arg, 1, 0);
   else if (mode == 7)
-    AnimatePromptTextFromTable(self, arg, 2, 0);
+    ShowTimedButtonHint(self, arg, 2, 0);
   else
-    AnimatePromptTextFromTable(self, arg, 0, 0);
+    ShowTimedButtonHint(self, arg, 0, 0);
   ApplyGraphicsSelection(self);
   FinishGraphicsToolStep_021f4ea4(self);
   I32(self, 0x1cd94) = 0;

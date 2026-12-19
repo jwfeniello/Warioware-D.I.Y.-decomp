@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectEditorStageTab ov019_021e8274_usa_SelectFirstEditorTab
 #define SetEntryAnimation target_02011960
-#define SetAnimationTotalDuration target_0200ac00
-#define AnimatePromptTextFromTable target_02037cf8
+#define FinishSpriteImageAnimation target_0200ac00
+#define ShowTimedButtonHint target_02037cf8
 #define RefreshEditorObjectToolbar target_021fd5b0
 #define PlaySoundEffect target_02005ba4
 #define ResetEditorIdleTimer target_02039d3c
@@ -10,8 +10,8 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
 extern "C" {
-void AnimatePromptTextFromTable(MicrogameEditor *, void *, int, int), SetEntryAnimation(EditorControl *, int, int),
-    SetAnimationTotalDuration(void *), RefreshEditorObjectToolbar(MicrogameEditor *, int, int, int),
+void ShowTimedButtonHint(MicrogameEditor *, void *, int, int), SetEntryAnimation(EditorControl *, int, int),
+    FinishSpriteImageAnimation(void *), RefreshEditorObjectToolbar(MicrogameEditor *, int, int, int),
     PlaySoundEffect(void *, int), ResetEditorIdleTimer(MicrogameEditor *);
 }
 
@@ -24,13 +24,13 @@ extern "C" void SelectEditorStageTab(MicrogameEditor *editor, void *button) {
   if (editor->tab == 0)
     return;
   if (button)
-    AnimatePromptTextFromTable(editor, button, 0, 0);
+    ShowTimedButtonHint(editor, button, 0, 0);
   editor->tab = 0;
   SetEntryAnimation(&editor->controls2AC8[26], 0, editor->tab == 0);
   SetEntryAnimation(&editor->controls2AC8[27], 0, editor->tab == 1);
   if (!button) {
-    SetAnimationTotalDuration(editor->controls2AC8[26].image);
-    SetAnimationTotalDuration(editor->controls2AC8[27].image);
+    FinishSpriteImageAnimation(editor->controls2AC8[26].image);
+    FinishSpriteImageAnimation(editor->controls2AC8[27].image);
   }
   RefreshEditorObjectToolbar(editor, 0, 0, 0);
   PlaySoundEffect(editor->soundEffects, 13);

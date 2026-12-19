@@ -49,6 +49,10 @@ extern s16 gGraphicsEditColor;
         }                                                                     \
     }
 
+/* Makes the pattern of the chosen colour button the brush: copies its 16 x
+ * 16 pixels, an own pattern on the last pages or one of the sheet, turned
+ * and mirrored as the orientation says, and draws it as the tool icon on
+ * the sprites of `arg`. */
 extern "C" void DrawPatternToolIcon(u8 *self, s32 arg)
 {
     int x, y;

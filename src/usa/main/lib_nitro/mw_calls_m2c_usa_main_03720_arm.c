@@ -2,7 +2,7 @@
 #define LoadSubBg0CharData main_02091d24_usa_m2c
 #define LoadBgScreenDataE main_02091c64_usa_m2c
 #define LoadBgCharDataA main_02091cc4_usa_m2c
-#define InitMainExtPaletteAddress main_0209205c_usa_m2c
+#define GX_BeginLoadOBJExtPltt main_0209205c_usa_m2c
 #define LoadBgCharDataC main_02091d84_usa_m2c
 #define LoadBgScreenDataD main_02091c04_usa_m2c
 #define LoadBgScreenDataB main_02091b44_usa_m2c
@@ -21,16 +21,17 @@
 #define DisableMainExtPalette target_02090c48
 #define DisableSubObjExtPalette target_02090c80
 #define DisableSubBgExtPalette target_02090ca8
-#define GetSubBg0ScreenBase target_02090f70
+#define G2S_GetBG0ScrPtr target_02090f70
 #define G2_GetBG1ScrPtr target_02090f90
-#define GetSubBg1ScreenBase target_02090fc4
+#define G2S_GetBG1ScrPtr target_02090fc4
 #define G2_GetBG2ScrPtr target_02090fe4
 #define G2_GetBG3ScrPtr target_020910dc
 #define G2_GetBG0CharPtr target_020911d4
-#define GetSubBg0CharBase target_02091208
+#define G2S_GetBG0CharPtr target_02091208
 #define G2_GetBG1CharPtr target_02091228
-#define GetSubBg1CharBase target_0209125c
+#define G2S_GetBG1CharPtr target_0209125c
 #define G2_GetBG2CharPtr target_0209127c
+#define G2_GetBG3CharPtr target_020912cc
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -48,22 +49,22 @@ extern s32 target_021d45bc;
 s32 DisableMainExtPalette();
 s32 DisableSubObjExtPalette();
 s32 DisableSubBgExtPalette();
-s32 GetSubBg0ScreenBase();
+s32 G2S_GetBG0ScrPtr();
 s32 G2_GetBG1ScrPtr();
-s32 GetSubBg1ScreenBase();
+s32 G2S_GetBG1ScrPtr();
 s32 G2_GetBG2ScrPtr();
 s32 G2_GetBG3ScrPtr();
 s32 G2_GetBG0CharPtr();
-s32 GetSubBg0CharBase();
+s32 G2S_GetBG0CharPtr();
 s32 G2_GetBG1CharPtr();
-s32 GetSubBg1CharBase();
+s32 G2S_GetBG1CharPtr();
 s32 G2_GetBG2CharPtr();
-s32 target_020912cc();
+s32 G2_GetBG3CharPtr();
 
 void LoadSubBg0CharData(s32 arg0, s32 arg1, u32 arg2) {
     s32 temp_ip;
 
-    temp_ip = GetSubBg0CharBase();
+    temp_ip = G2S_GetBG0CharPtr();
     if ((target_020c7cac != -1) && (arg2 > 0x30U)) {
         MI_DmaCopy32(target_020c7cac, arg0, temp_ip + arg1, arg2);
         return;
@@ -93,7 +94,7 @@ void LoadBgCharDataA(s32 arg0, s32 arg1, u32 arg2) {
     Copy32(arg0, temp_ip + arg1, arg2);
 }
 
-void InitMainExtPaletteAddress(void) {
+void GX_BeginLoadOBJExtPltt(void) {
     s32 temp_r0;
 
     temp_r0 = DisableMainExtPalette();
@@ -146,7 +147,7 @@ void LoadBgScreenDataB(M2C_UNK arg0, s32 arg1, u32 arg2) {
 void LoadSubBg0ScreenData(M2C_UNK arg0, s32 arg1, u32 arg2) {
     s32 temp_ip;
 
-    temp_ip = GetSubBg0ScreenBase();
+    temp_ip = G2S_GetBG0ScrPtr();
     if ((target_020c7cac != -1) && (arg2 > 0x1CU)) {
         MI_DmaCopy16(target_020c7cac, arg0, temp_ip + arg1, arg2);
         return;
@@ -157,7 +158,7 @@ void LoadSubBg0ScreenData(M2C_UNK arg0, s32 arg1, u32 arg2) {
 void LoadSubBg1CharData(s32 arg0, s32 arg1, u32 arg2) {
     s32 temp_ip;
 
-    temp_ip = GetSubBg1CharBase();
+    temp_ip = G2S_GetBG1CharPtr();
     if ((target_020c7cac != -1) && (arg2 > 0x30U)) {
         MI_DmaCopy32(target_020c7cac, arg0, temp_ip + arg1, arg2);
         return;
@@ -168,7 +169,7 @@ void LoadSubBg1CharData(s32 arg0, s32 arg1, u32 arg2) {
 void LoadBgCharDataF(s32 arg0, s32 arg1, u32 arg2) {
     s32 temp_ip;
 
-    temp_ip = target_020912cc();
+    temp_ip = G2_GetBG3CharPtr();
     if ((target_020c7cac != -1) && (arg2 > 0x30U)) {
         MI_DmaCopy32(target_020c7cac, arg0, temp_ip + arg1, arg2);
         return;
@@ -205,7 +206,7 @@ void GXS_BeginLoadBGExtPltt(void) {
 void LoadSubBg1ScreenData(M2C_UNK arg0, s32 arg1, u32 arg2) {
     s32 temp_ip;
 
-    temp_ip = GetSubBg1ScreenBase();
+    temp_ip = G2S_GetBG1ScrPtr();
     if ((target_020c7cac != -1) && (arg2 > 0x1CU)) {
         MI_DmaCopy16(target_020c7cac, arg0, temp_ip + arg1, arg2);
         return;

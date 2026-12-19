@@ -1,15 +1,15 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define IsTouchOnDisplayObject main_0200e208_usa_m2cvirtual
-#define GetTouchOffsetX target_0200e268
-#define GetTouchOffsetY target_0200e290
+#define GetTouchXOnDisplayObject target_0200e268
+#define GetTouchYOnDisplayObject target_0200e290
 #define GetTouchPosition target_020059b4
 #define gTouchInput target_020c97d8
 /* NAMES END */
 #include "wwdiy/display.h"
 #include "wwdiy/system.h"
 
-extern "C" int GetTouchOffsetX(...);
-extern "C" int GetTouchOffsetY(...);
+extern "C" int GetTouchXOnDisplayObject(...);
+extern "C" int GetTouchYOnDisplayObject(...);
 extern "C" TouchSample * GetTouchPosition(...);
 
 /* Byte 4 of a touch sample: nonzero while the pen is down. */
@@ -17,7 +17,7 @@ extern "C" TouchSample * GetTouchPosition(...);
 
 /* CDisplayObject's TOUCHED (vtable slot 11): whether the pen is down on
  * the object, by CONTAINS with the newest touch position relative to the
- * screen position (GetTouchOffsetX/Y). */
+ * screen position (GetTouchXOnDisplayObject/Y). */
 extern "C" int IsTouchOnDisplayObject(DisplayObject *object) {
     int x;
     int down;
@@ -30,6 +30,6 @@ extern "C" int IsTouchOnDisplayObject(DisplayObject *object) {
     if (down == 0) {
         return 0;
     }
-    x = GetTouchOffsetX(object);
-    return DISPLAY_VIRTUAL(object)->Contains(x, GetTouchOffsetY(object));
+    x = GetTouchXOnDisplayObject(object);
+    return DISPLAY_VIRTUAL(object)->Contains(x, GetTouchYOnDisplayObject(object));
 }

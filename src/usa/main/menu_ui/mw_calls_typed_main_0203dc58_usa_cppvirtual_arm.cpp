@@ -3,7 +3,7 @@
 #define gSaveManager target_021a2d24
 #define gSaveWorkBuffer target_021a5d24
 #define FreeHeapLocked target_0200274c
-#define CloseSceneFileAndWaitDevice target_0202c1a4
+#define FinishCreationLoad target_0202c1a4
 /* NAMES END */
 #include "wwdiy/menu_ui.h"
 typedef unsigned int u32;
@@ -28,14 +28,14 @@ extern "C" u8 gSaveManager[];
  * the selected creation. */
 extern "C" u8 gSaveWorkBuffer[];
 extern "C" void FreeHeapLocked(...);
-extern "C" void CloseSceneFileAndWaitDevice(...);
+extern "C" void FinishCreationLoad(...);
 
 /* Releases a shelf: waits for the save manager's load into the work buffer
  * to end, releases the attached controls, and frees the shelf's copy of
  * the save record. */
 extern "C" void ReleaseShelf(Shelf *shelf)
 {
-  CloseSceneFileAndWaitDevice((u8 *)((u32)gSaveManager),(u8 *)((u32)gSaveWorkBuffer));
+  FinishCreationLoad((u8 *)((u32)gSaveManager),(u8 *)((u32)gSaveWorkBuffer));
   ((ShelfMethods *)(shelf))->releaseChildren();
   if (shelf->record == 0) {
     return;

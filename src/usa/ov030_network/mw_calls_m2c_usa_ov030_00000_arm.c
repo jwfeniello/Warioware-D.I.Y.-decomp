@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetIrqDisableBit target_02094b80
+#define DWCi_AC_GetMemPtr target_0220c9b8
 #define DisableIrq target_02094b6c
 #define ConnectStart target_0220d2a0
 #define ConnectAP target_0220d398
@@ -12,7 +13,7 @@ typedef s32 M2C_UNK;
 
  SetIrqDisableBit();
  target_0220c830();
- target_0220c9b8();
+ DWCi_AC_GetMemPtr();
  target_0220ca10();
  target_0220cb7c();
 extern M2C_UNK target_02252720;
@@ -67,7 +68,7 @@ u32 ov030_0220d25c_usa_m2c(void) {
     u32 var_r4;
 
     var_r4 = target_0220ca70();
-    target_0220c9b8(0x10);
+    DWCi_AC_GetMemPtr(0x10);
     switch (var_r4) {
     case 7:
         var_r4 = ConnectStart();

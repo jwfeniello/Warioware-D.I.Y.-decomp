@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitializeMenuSlotDisplay ov002_021e5b10_usa_InitializeMenuSlotDisplay
+#define SlideInBoothOptionDisplay ov002_021e5b10_usa_InitializeMenuSlotDisplay
 #define gScreens target_020c94f4
 #define gShopSteps target_021ef7c0
 #define gShopView target_020c0b64
@@ -21,7 +21,10 @@ void PlaceDisplayObject(u8 *, int), MoveDisplayObjectTo(u8 *, int, int, int, int
     LoadViewBackgrounds(u8 *, int, int, int), ShowBoothOptionLogo(u8 *, int, int);
 }
 
-extern "C" void InitializeMenuSlotDisplay(u8 *scene) {
+/* Slides the booth's picture and the logo of the selected option in on the
+ * top screen: slotWidget runs from x 255 to 1 in 8 frames, and the BG and a
+ * display window follow it. */
+extern "C" void SlideInBoothOptionDisplay(u8 *scene) {
   gScreens[131] = 255;
   gScreens[133] = 256;
   gScreens[122] = 0;

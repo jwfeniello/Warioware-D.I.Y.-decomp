@@ -13,303 +13,315 @@
 #define PackCreation ov005_0220348c_usa_call
 #define UnpackCreation ov005_022034c8_usa_call
 #define CopyPackedCreation ov005_02203508_usa_call
-#define DestructWifiUtility ov005_022036f0_usa_call
-#define DeletingDestructWifiUtility ov005_0220370c_usa_call
-#define DeletingDestructCenterContainer ov005_02203730_usa_call
+#define DestructWfcSettingsScene ov005_022036f0_usa_call
+#define DeletingDestructWfcSettingsScene ov005_0220370c_usa_call
+#define DeletingDestructCenterList ov005_02203730_usa_call
+#define gMpMgr target_021a2b34
 #define SetSpriteAnimationIndex target_0200aa2c
 #define StartPackThread target_02203284
-#define DestructCompositeBase target_02002090
+#define gWifiUtilityBaseVtables target_02206450
+#define DestructCompositeInPlace target_02002090
 #define OperatorDelete_02002878 target_02002878
 #define ClearMpError target_0201dc84
-#define GetTransferContext_020263b8 target_020263b8
+#define GetTransferHolder target_020263b8
+#define gCenterWork target_021a2b90
 #define SeekKeyframeToEnd target_0200d3d8
-#define SetControlVisibility target_0200ea20
 #define DestructDisplayContainerBase target_02011b80
 #define ReleaseChannelSlotByPointer target_02019b7c
 #define CloseChannelSlotsForOwner target_02019e10
-#define GetTransferChannelChecked target_0201d91c
-#define RequestChannelDrain target_0201dbf8
-#define GetTransferChannelMode target_0201dc78
-#define Transfer_Call02021ac4 target_02026534
-#define Transfer_HasPendingNetworkFlags target_02026704
-#define Transfer_GetByte31E7 target_02026714
-#define SetTransferFlag314B target_02026724
-#define Transfer_HasPendingConnectionWork target_020267e0
-#define Transfer_GetByte31F7 target_020267f0
-#define SetTransferFlag317E target_02026800
+#define GetMpSRMgr target_0201d91c
+#define StopMpSession target_0201dbf8
+#define GetMpError target_0201dc78
+#define Transfer_DismissError target_02026534
+#define Transfer_IsNdRequestPending target_02026704
+#define Transfer_HasDownloadFailed target_02026714
+#define Transfer_ClearDownloadFailed target_02026724
+#define Transfer_IsStorageRequestPending target_020267e0
+#define Transfer_HasStorageFailed target_020267f0
+#define Transfer_ClearStorageFailed target_02026800
 #define WakeThreadIfNotDone target_020933e0
 #define OS_IsThreadTerminated target_02093410
-#define WakeThreadLocked target_020934dc
-#define CanRunStep target_021fc1d8
+#define OS_WakeupThreadDirect target_020934dc
 #define ResetLinkHandles target_021fd420
+#define gNoCallback target_020bfc00
+#define CanRunStep target_021fc1d8
 #define SetFooterButton target_0220185c
+#define SetControlVisibility target_0200ea20
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/center_calls.h"
 
-extern int DestructCompositeBase();
-extern int OperatorDelete_02002878();
-extern int SetSpriteAnimationIndex();
-extern int SeekKeyframeToEnd();
-extern int SetControlVisibility();
-extern int DestructDisplayContainerBase();
-extern int ReleaseChannelSlotByPointer();
-extern int CloseChannelSlotsForOwner();
-extern int GetTransferChannelChecked();
-extern int RequestChannelDrain();
-extern int GetTransferChannelMode();
-extern int ClearMpError();
-extern int GetTransferContext_020263b8();
-extern int Transfer_Call02021ac4();
-extern int Transfer_HasPendingNetworkFlags();
-extern int Transfer_GetByte31E7();
-extern int SetTransferFlag314B();
-extern int Transfer_HasPendingConnectionWork();
-extern int Transfer_GetByte31F7();
-extern int SetTransferFlag317E();
-extern int WakeThreadIfNotDone();
-extern int OS_IsThreadTerminated();
-extern int WakeThreadLocked();
-extern int CanRunStep();
-extern int ResetLinkHandles();
-extern int target_021ff934();
-extern int target_021fff00();
-extern int SetFooterButton();
-extern int StartPackThread();
-extern int target_02203438();
+extern MpMgr *gMpMgr;
+extern CenterWork *gCenterWork;
+extern int gWifiUtilityBaseVtables;       /* CWifiUtility's vtables for its base */
 
-int  CloseLink(int a1, int a2)
+void DestructCompositeInPlace(void *object, void *baseVtables);
+void OperatorDelete_02002878(void *object);
+void SetSpriteAnimationIndex(unsigned char *image, int animation);
+void SeekKeyframeToEnd(unsigned char *motion);
+void DestructDisplayContainerBase(MenuList *list);
+void ReleaseChannelSlotByPointer(MpSRMgr *channel, void *handle);
+void CloseChannelSlotsForOwner(MpSRMgr *channel, void *handle);
+MpSRMgr *GetMpSRMgr(MpMgr *manager);
+void StopMpSession(MpMgr *manager);
+int GetMpError(MpMgr *manager);
+void ClearMpError(MpMgr *manager, int error);
+void *GetTransferHolder(void);
+void Transfer_DismissError(void *transfer);
+int Transfer_IsNdRequestPending(void *transfer);
+int Transfer_HasDownloadFailed(void *transfer);
+void Transfer_ClearDownloadFailed(void *transfer);
+int Transfer_IsStorageRequestPending(void *transfer);
+int Transfer_HasStorageFailed(void *transfer);
+void Transfer_ClearStorageFailed(void *transfer);
+void WakeThreadIfNotDone(void *thread);
+int OS_IsThreadTerminated(void *thread);
+void OS_WakeupThreadDirect(void *thread);
+void ResetLinkHandles(CenterLink *link);
+void target_021ff934(CenterScene *scene);
+void StartPackThread(CenterScene *scene);
+void target_02203438(CenterScene *scene);
+
+/* ---- The link ------------------------------------------------------------- */
+
+/* Ends the connection to the partner: takes the handles off the channel,
+ * winds the session down and forgets an error. The link's guard
+ * (GuardLink) goes, too, unless `keepGuard` is set. */
+void CloseLink(CenterScene *scene, int keepGuard)
 {
-  int result;
-
-  ResetLinkHandles(*(u32 *)(a1 + 167548));
-  RequestChannelDrain(*(u32 *)0x21a2b34u);
-  **(u8 **)(a1 + 167548) = 0;
-  result = target_021ff934(a1);
-  if ( a2 == 0 )
-    return target_021fff00(a1);
-  return result;
+    ResetLinkHandles(scene->link);
+    StopMpSession(gMpMgr);
+    scene->link->connected = 0;
+    target_021ff934(scene);
+    if (!keepGuard)
+        target_021fff00(scene);
 }
 
-int  StopLinkTransfers(int a1)
+/* Stops sending and receiving data; commands still go through. */
+void StopLinkTransfers(CenterScene *scene)
 {
-  int v2;
+    MpSRMgr *channel = GetMpSRMgr(gMpMgr);
 
-  v2 = GetTransferChannelChecked(*(u32 *)0x21a2b34u);
-  ReleaseChannelSlotByPointer(v2, *(u32 *)(a1 + 167548) + 12);
-  return CloseChannelSlotsForOwner(v2, *(u32 *)(a1 + 167548) + 88);
+    ReleaseChannelSlotByPointer(channel, &scene->link->dataOut);
+    CloseChannelSlotsForOwner(channel, &scene->link->dataIn);
 }
 
-int  ClearLinkError(int a1)
+/* Forgets that something went wrong with the link. */
+void ClearLinkError(CenterScene *scene)
 {
-  int result;
-
-  ClearMpError(*(u32 *)0x21a2b34u, 0);
-  *(u8 *)(a1 + 167564) = 0;
-  result = *(u32 *)(a1 + 167548);
-  *(u8 *)(result + 1) = 0;
-  return result;
+    ClearMpError(gMpMgr, MP_ERROR_NONE);
+    scene->linkFailed = 0;
+    scene->link->badCommand = 0;
 }
 
-int ClearPartnerGoneError()
+/* Forgets the error only when it is that the partner ended the session, as
+ * it does after a finished exchange. */
+void ClearPartnerGoneError(void)
 {
-  int v0;
-  int result;
+    MpMgr *manager = gMpMgr;
 
-  v0 = *(u32 *)0x21a2b34u;
-  result = GetTransferChannelMode(*(u32 *)0x21a2b34u);
-  if ( result == 4 )
-    return ClearMpError(v0, 0);
-  return result;
+    if (GetMpError(gMpMgr) == MP_ERROR_ENDED_BY_PARENT)
+        ClearMpError(manager, MP_ERROR_NONE);
 }
 
-u32 StopWatchingLink(u32 arg0)
+/* Takes the guard of the link away: a lost partner ends nothing more. */
+void StopWatchingLink(CenterScene *scene)
 {
-    *(volatile u8 *)((arg0 + 0x28000u) + 0xe81u) = 0u;
-    *(volatile u8 *)((arg0 + 0x28000u) + 0xe82u) = 0u;
-    u32 v2 = *(volatile u32 *)0x20bfc00u;
-    u32 v3 = *(volatile u32 *)(0x20bfc00u + 4u);
-    *(volatile u32 *)((arg0 + 0x28000u) + 0xe84u) = v2;
-    *(volatile u32 *)((arg0 + 0x28000u) + 0xe88u) = v3;
-    *(volatile u8 *)((arg0 + 0x28000u) + 0xe8cu) = 0u;
-    *(volatile u8 *)((arg0 + 0x28000u) + 0xe8du) = 0u;
-    return (arg0 + 0x28000u);
+    scene->watchesLink = 0;
+    scene->watchesLinkInput = 0;
+    scene->onLinkLost = gNoCallback;
+    scene->linkFailed = 0;
+    scene->linkErrorShown = 0;
 }
 
-int ClearWifiErrors()
-{
-  int v0;
-  int result;
+/* ---- Nintendo Wi-Fi Connection --------------------------------------------- */
 
-  v0 = GetTransferContext_020263b8();
-  Transfer_Call02021ac4();
-  if ( Transfer_GetByte31F7(v0) != 0 )
-    SetTransferFlag317E(v0);
-  if ( Transfer_GetByte31E7(v0) != 0 )
-    SetTransferFlag314B(v0);
-  result = *(u32 *)0x21a2b90u;
-  **(u8 **)0x21a2b90u = 0;
-  return result;
+/* Forgets the errors of the transfer worker: its last request's, the
+ * storage service's, the download server's, and the Center's own note of a
+ * bad file. */
+void ClearWifiErrors(void)
+{
+    void *transfer = GetTransferHolder();
+
+    Transfer_DismissError(transfer);
+    if (Transfer_HasStorageFailed(transfer))
+        Transfer_ClearStorageFailed(transfer);
+    if (Transfer_HasDownloadFailed(transfer))
+        Transfer_ClearDownloadFailed(transfer);
+    gCenterWork->failed = 0;
 }
 
-int  IsWifiBusy(int a1)
+/* 1 while a page change or a network request is under way. */
+int IsWifiBusy(CenterScene *scene)
 {
-  int v2;
+    void *transfer;
 
-  if ( !CanRunStep(a1) )
-    return 1;
-  v2 = GetTransferContext_020263b8();
-  if ( Transfer_HasPendingConnectionWork() != 0 )
-    return 1;
-  else
-    return Transfer_HasPendingNetworkFlags(v2);
+    if (!CanRunStep(scene))
+        return 1;
+    transfer = GetTransferHolder();
+    if (Transfer_IsStorageRequestPending(transfer))
+        return 1;
+    return Transfer_IsNdRequestPending(transfer);
 }
 
-int  HideFooterButtons(int a1)
-{
-  int i;
-  int result;
+/* ---- Buttons and marks ------------------------------------------------------ */
 
-  for ( i = 0; i < 23; ++i )
-    result = SetFooterButton(a1, i, 0, 1);
-  return result;
+/* Hides the buttons at the bottom of the touch screen, without sliding. */
+void HideFooterButtons(CenterScene *scene)
+{
+    int i;
+
+    for (i = 0; i < CENTER_BUTTONS; i++)
+        SetFooterButton(scene, i, 0, 1);
 }
 
-int  SetSelectionMarkShape(int a1, int a2)
+/* Gives the red frames the shape that fits what they go around: shapes 0-7
+ * for the cards, lists and crates, 8-10 for the store, 11 and 12 for its
+ * sort order window. The animations are those of CenterOB0 and CenterOB1. */
+void SetSelectionMarkShape(CenterScene *scene, int shape)
 {
-  int v3;
+    int animation = 0;
 
-  v3 = 0;
-  switch ( a2 )
-  {
+    switch (shape) {
     case 0:
-      v3 = 79;
-      break;
+        animation = 79;
+        break;
     case 1:
-      v3 = 111;
-      break;
+        animation = 111;
+        break;
     case 2:
-      v3 = 81;
-      break;
+        animation = 81;
+        break;
     case 3:
-      v3 = 80;
-      break;
+        animation = 80;
+        break;
     case 4:
-      v3 = 136;
-      break;
+        animation = 136;
+        break;
     case 5:
-      v3 = 167;
-      break;
+        animation = 167;
+        break;
     case 6:
-      v3 = 83;
-      break;
+        animation = 83;
+        break;
     case 7:
-      v3 = 84;
-      break;
+        animation = 84;
+        break;
     case 8:
-      v3 = 91;
-      break;
+        animation = 91;
+        break;
     case 9:
-      v3 = 76;
-      break;
+        animation = 76;
+        break;
     case 10:
-      v3 = 77;
-      break;
+        animation = 77;
+        break;
     case 11:
-      v3 = 92;
-      break;
+        animation = 92;
+        break;
     case 12:
-      v3 = 90;
-      break;
-    default:
-      break;
-  }
-  if ( a2 >= 11 && a2 < 13 )
-    return SetSpriteAnimationIndex(a1 + 164824, v3);
-  if ( a2 >= 8 && a2 < 11 )
-    return SetSpriteAnimationIndex(a1 + 164456, v3);
-  SetSpriteAnimationIndex(a1 + 163720, v3);
-  return SetSpriteAnimationIndex(a1 + 164088, v3);
-}
-
-int  HideNote(int a1)
-{
-  *(u8 *)(a1 + 14144) &= ~1u;
-  SeekKeyframeToEnd(a1 + 14136);
-  return SetControlVisibility(a1 + 14100, 0);
-}
-
-int  StopPackThread(int a1)
-{
-  int result;
-
-  result = *(unsigned char *)(a1 + 309884);
-  if ( result != 0 )
-  {
-    if ( OS_IsThreadTerminated(a1 + 307644) == 0 )
-    {
-      WakeThreadLocked(a1 + 307644);
-      WakeThreadIfNotDone(a1 + 307644);
+        animation = 90;
+        break;
     }
-    *(u8 *)(a1 + 309884) = 0;
-    return a1 + 307200;
-  }
-  return result;
+    if (shape >= 11 && shape < 13) {
+        SetSpriteAnimationIndex(scene->selectionMarks[3].image, animation);
+        return;
+    }
+    if (shape >= 8 && shape < 11) {
+        SetSpriteAnimationIndex(scene->selectionMarks[2].image, animation);
+        return;
+    }
+    SetSpriteAnimationIndex(scene->selectionMarks[0].image, animation);
+    SetSpriteAnimationIndex(scene->selectionMarks[1].image, animation);
 }
 
-int  PackCreation(u32 *a1, int a2, int a3)
+/* Takes the note beside the case ("Available until", "#Shipped") off the
+ * top screen at once. */
+void HideNote(CenterScene *scene)
 {
-  target_02203438((int)a1);
-  a1[76906] = a2;
-  a1[76907] = a3;
-  a1[76908] = 0;
-  a1[76909] = 0;
-  a1[76910] = 0;
-  return StartPackThread((int)a1);
+    /* Not through WidgetMotion: its bit field compiles differently. */
+    scene->shelfInfoList.motion[8] &= ~MOTION_REVERSE;
+    SeekKeyframeToEnd(scene->shelfInfoList.motion);
+    SetControlVisibility(&scene->shelfInfoList, 0);
 }
 
-int  UnpackCreation(u32 *a1, int a2, int a3, int a4)
+/* ---- The pack thread ----------------------------------------------------------
+ * A creation is packed, unpacked or copied on a thread of its own
+ * (PackThreadMain), which tells the three jobs apart by the sizes:
+ * packSize only packs, transferSize only unpacks, both copy. */
+
+/* The thread (an OSThread); wwdiy/center.h does not name it yet. */
+#define PACK_THREAD(scene) ((scene)->pad4B1BC)
+
+/* Ends the pack thread, if one was started, and waits for its end. */
+void StopPackThread(CenterScene *scene)
 {
-  target_02203438((int)a1);
-  a1[76906] = 0;
-  a1[76907] = 0;
-  a1[76908] = a4;
-  a1[76909] = a2;
-  a1[76910] = a3;
-  return StartPackThread((int)a1);
+    if (scene->packThreadStarted) {
+        if (!OS_IsThreadTerminated(PACK_THREAD(scene))) {
+            OS_WakeupThreadDirect(PACK_THREAD(scene));
+            WakeThreadIfNotDone(PACK_THREAD(scene));
+        }
+        scene->packThreadStarted = 0;
+    }
 }
 
-int  CopyPackedCreation(u32 *a1, int a2, int a3, int a4)
+/* Packs `size` bytes of a creation into transferBuffer. */
+void PackCreation(CenterScene *scene, int creation, int size)
 {
-  target_02203438((int)a1);
-  a1[76906] = 0;
-  a1[76907] = a3;
-  a1[76908] = a4;
-  a1[76909] = a2;
-  a1[76910] = a3;
-  return StartPackThread((int)a1);
+    target_02203438(scene);
+    scene->packSource = creation;
+    scene->packSize = size;
+    scene->packOffset = 0;
+    scene->packTarget = 0;
+    scene->transferSize = 0;
+    StartPackThread(scene);
 }
 
-int  DestructWifiUtility(int a1)
+/* Unpacks the creation of `size` packed bytes at `offset` in transferBuffer
+ * to `target`. */
+void UnpackCreation(CenterScene *scene, int target, int size, int offset)
 {
-  DestructCompositeBase(a1, (int *)0x2206450u);
-  return a1;
+    target_02203438(scene);
+    scene->packSource = 0;
+    scene->packSize = 0;
+    scene->packOffset = offset;
+    scene->packTarget = target;
+    scene->transferSize = size;
+    StartPackThread(scene);
 }
 
-int  DeletingDestructWifiUtility(int a1)
+/* Copies a creation that came unpacked. */
+void CopyPackedCreation(CenterScene *scene, int target, int size, int offset)
 {
-  DestructCompositeBase(a1, (int *)0x2206450u);
-  OperatorDelete_02002878(a1);
-  return a1;
+    target_02203438(scene);
+    scene->packSource = 0;
+    scene->packSize = size;
+    scene->packOffset = offset;
+    scene->packTarget = target;
+    scene->transferSize = size;
+    StartPackThread(scene);
 }
 
-int  DeletingDestructCenterContainer(int a1)
+/* ---- Destructors --------------------------------------------------------------- */
+
+/* Destructor and deleting destructor of scene mode 8, the Nintendo WFC
+ * settings (class CWifiUtility, RunWfcSettings): only its base to destroy. */
+void *DestructWfcSettingsScene(void *utility)
 {
-  DestructDisplayContainerBase();
-  OperatorDelete_02002878(a1);
-  return a1;
+    DestructCompositeInPlace(utility, &gWifiUtilityBaseVtables);
+    return utility;
+}
+
+void *DeletingDestructWfcSettingsScene(void *utility)
+{
+    DestructCompositeInPlace(utility, &gWifiUtilityBaseVtables);
+    OperatorDelete_02002878(utility);
+    return utility;
+}
+
+/* Deleting destructor of the Center's widget list. */
+MenuList *DeletingDestructCenterList(MenuList *list)
+{
+    DestructDisplayContainerBase(list);
+    OperatorDelete_02002878(list);
+    return list;
 }

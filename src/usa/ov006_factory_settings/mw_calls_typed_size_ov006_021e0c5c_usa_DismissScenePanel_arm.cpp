@@ -5,7 +5,7 @@
 #define CancelPromptWindow target_020387d4
 #define UpdateSaveDayAndMacCheck target_0202b1b0
 #define StartDisplayFade target_02012198
-#define ResetMenuSoundState target_02005f8c
+#define StopMusic target_02005f8c
 /* NAMES END */
 #include "wwdiy/factory_settings.h"
 #include "wwdiy/save.h"
@@ -14,7 +14,7 @@ extern "C" {
 extern u8 target_0219f010[], gSound[];   /* see OpenSceneActionPrompt_021e0b70; the sound manager */
 extern SaveManager gSaveManager;
 void CancelPromptWindow(FactoryScene *), UpdateSaveDayAndMacCheck(SaveManager *),
-    StartDisplayFade(void *, int, int, int, int), ResetMenuSoundState(u8 *, int);
+    StartDisplayFade(void *, int, int, int, int), StopMusic(u8 *, int);
 }
 #define UNKNOWN_0219F010_D3 0xD3
 
@@ -29,5 +29,5 @@ extern "C" void FinishEraseAllData(FactoryScene *scene) {
   SceneCallback next = gFactorySteps[FACTORY_STEP_RESTART];
   next.adjust -= SCENE_CALLBACK_ADJUST;
   scene->fade.done = next;
-  ResetMenuSoundState(gSound, 16);
+  StopMusic(gSound, 16);
 }

@@ -10,7 +10,7 @@
 #define StopSoundEffect target_02005bb0
 #define PlaySoundIfEnabled target_02005b84
 #define PlaySoundEffect target_02005ba4
-#define SetTrackTempoAndPitch target_021e42ec
+#define SetSoundPlayTempo target_021e42ec
 /* NAMES END */
 #include "wwdiy/orbulon_stage.h"
 
@@ -81,5 +81,5 @@ extern "C" void OrbulonStage_StartSessionIntro(OrbulonStage *stage) {
   stage->skyScrollFrom = 0;
   stage->skyScrollTo = 0;
   PlaySoundEffect(stage->sound, ORBULON_SOUND_SESSION);
-  SetTrackTempoAndPitch(stage, stage->sound);
+  SetSoundPlayTempo(stage, stage->sound);
 }

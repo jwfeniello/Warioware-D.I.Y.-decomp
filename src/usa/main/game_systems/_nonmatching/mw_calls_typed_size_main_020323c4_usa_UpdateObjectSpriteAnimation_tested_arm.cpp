@@ -3,7 +3,7 @@
 #define gDisplayFrameTimes target_020b7d60
 #define GetObjectArtFrameCount target_02031458
 #define GetObjectArtRate target_020310a4
-#define UpdateObjectAnimationRecord target_02033140
+#define UpdateDisplaySpriteFrame target_02033140
 #define SetSpriteAnimationIndex target_0200aa2c
 /* NAMES END */
 #include "wwdiy/microgame_engine.h"
@@ -13,7 +13,7 @@ extern "C" {
 extern int gDisplayFrameTimes[]; /* 20.12 ticks a frame lasts, by rate */
 u8 GetObjectArtFrameCount(u8 *game, int object, int art);
 int GetObjectArtRate(u8 *game, int object, int art);
-void UpdateObjectAnimationRecord(DisplaySprite *), SetSpriteAnimationIndex(u8 *image, short);
+void UpdateDisplaySpriteFrame(DisplaySprite *), SetSpriteAnimationIndex(u8 *image, short);
 }
 
 /* Bits of DisplaySprite.flags and flags40, read as bit fields. */
@@ -111,5 +111,5 @@ extern "C" void TickDisplaySprite(DisplaySprite *const sprite, int delta) {
         break;
     }
     }
-    UpdateObjectAnimationRecord(sprite);
+    UpdateDisplaySpriteFrame(sprite);
 }

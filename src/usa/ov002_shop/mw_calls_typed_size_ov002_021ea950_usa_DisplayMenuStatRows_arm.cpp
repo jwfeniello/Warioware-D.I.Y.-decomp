@@ -6,7 +6,7 @@
 #define ClampInt_021eaaec target_021eaaec
 #define gSaveManagerHigh target_021cad24
 #define gShopStatRowY target_021ed268
-#define SetSpritePosition_021e194c target_021e194c
+#define MoveShopSprite target_021e194c
 #define DisplayMenuNumber target_021eb0c8
 #define SetEntryAnimation target_02011960
 /* NAMES END */
@@ -21,7 +21,7 @@ extern u8 gSaveManagerHigh[];
 /* data_ov002_021ed268: the y of the three rows, {55, 71, 87}. */
 extern short gShopStatRowY[];
 int GetSlotBestScore(u8 *, int, int, int), GetBuiltinBestScore(u8 *, int, int, int);
-void ClampInt_021eaaec(int *, int, int), SetSpritePosition_021e194c(MenuSprite *, short, short),
+void ClampInt_021eaaec(int *, int, int), MoveShopSprite(MenuSprite *, short, short),
     DisplayMenuNumber(ShopScene *, MenuSprite *, int, int), SetEntryAnimation(MenuSprite *, int, int);
 }
 
@@ -65,7 +65,7 @@ extern "C" void DrawStatPanelScores(ShopScene *scene, u8 *save) {
     y = gShopStatRowY[row];
     first = row * STAT_DIGITS + 1;
     for (i = 0; i < STAT_DIGITS; i++) {
-      SetSpritePosition_021e194c(&scene->statSprites[first + i], (short)(40 - (3 - (i + 1)) * 8), y);
+      MoveShopSprite(&scene->statSprites[first + i], (short)(40 - (3 - (i + 1)) * 8), y);
     }
     DisplayMenuNumber(scene, &scene->statSprites[first], 3, values[row]);
   }

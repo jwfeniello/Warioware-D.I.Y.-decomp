@@ -28,7 +28,7 @@ extern void MpAssertFailed();
 extern void CompleteMpSendRequest();
 
 /* WM_SetMPDataToPortEx callback (through
- * Wireless_CompleteChannelRequestWithCopy): completes the send request
+ * Wireless_OnPortSend): completes the send request
  * whose id was passed as the callback argument, as failed when WM
  * reports an error (only a full send queue or a failed send are
  * expected). On success every destination must have been reached. */

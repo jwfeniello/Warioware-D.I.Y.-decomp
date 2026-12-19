@@ -1,9 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructEventObject main_0204f474_usa_ast
+#define gEventObjectVtable target_020c29cc
 /* NAMES END */
 #include "wwdiy/event_script.h"
 
-extern int target_020c29cc;        /* CEvent::CEventObj's vtable */
+extern int gEventObjectVtable;        /* CEvent::CEventObj's vtable */
 
 /* Builds an object of the tutorial stage (C++ class CEvent::CEventObj):
  * first animation and frame, no sprites yet. */
@@ -13,7 +14,7 @@ void ConstructEventObject(EventObject *object)
     EventObject *slot;
 
     i = 0;
-    object->vtable = &target_020c29cc;
+    object->vtable = &gEventObjectVtable;
     object->marked = 0;
     object->animation = 0;
     object->frame = 0;

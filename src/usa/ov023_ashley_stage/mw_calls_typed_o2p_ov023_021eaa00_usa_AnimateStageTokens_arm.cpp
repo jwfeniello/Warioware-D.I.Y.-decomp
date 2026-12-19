@@ -3,8 +3,8 @@
 #define ShowAshleySceneryStep target_021ed7c4
 #define ShowAshleyFigureStep target_021ed69c
 #define PlaySoundEffect target_02005ba4
-#define SetTrackTempoAndPitch target_021e42ec
-#define SetAnimationIfChanged target_0200aa6c
+#define SetSoundPlayTempo target_021e42ec
+#define SetSpriteAnimationIfChanged target_0200aa6c
 /* NAMES END */
 #include "wwdiy/ashley_stage.h"
 
@@ -13,6 +13,7 @@
 #define STAR_ROW(stage, i) \
   ((AshleyStage *)((unsigned char *)(stage) + (i) * sizeof(AshleyStarMotion)))
 
+/* Moves a sprite. */
 static inline void PlaceSprite(SceneSprite *sprite, short x, short y) {
   sprite->x = x;
   sprite->y = y;
@@ -35,13 +36,13 @@ extern "C" void AshleyStage_UpdateWonOutro(AshleyStage *stage, int time) {
     } while (i < ASHLEY_STARS);
     if (!stage->soundPlayed) {
       PlaySoundEffect(stage->sound, ASHLEY_SOUND_STARS);
-      SetTrackTempoAndPitch(stage, stage->sound);
+      SetSoundPlayTempo(stage, stage->sound);
       stage->soundPlayed = 1;
     }
   }
   if (ticks > 34) {
     stage->red.x = ASHLEY_RED_X;
     stage->red.y = ASHLEY_RED_Y;
-    SetAnimationIfChanged(stage->red.image, ASHLEY_MAIN_RED_DANCE);
+    SetSpriteAnimationIfChanged(stage->red.image, ASHLEY_MAIN_RED_DANCE);
   }
 }

@@ -1,10 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RequestFriendCratePage ov005_021ebf54_usa_RequestTransferRecordPage
 #define ReadFriendCrateRecords target_021ec540
-#define GetTransferContext_020263b8 target_020263b8
+#define GetTransferHolder target_020263b8
 #define gCenterCrateTable target_02203b5c
 #define gCenterCrateFields target_022039f4
 #define gCenterOwnersPerRequest target_02203924
+#define str_ownerid target_02208458
 #define Transfer_RequestOperationCEnabled target_020267d0
 #define Transfer_SetConnectionCommandParams target_020268cc
 /* NAMES END */
@@ -18,27 +19,27 @@ extern const char gCenterCrateTable[];         /* "box_us_eu" */
 extern const char *gCenterCrateFields[CRATE_RECORD_FIELDS]; /* all the fields of a crate record */
 extern const int gCenterOwnersPerRequest;            /* OWNERS_PER_REQUEST */
 extern const char target_022082b0[];         /* "" */
-extern const char target_02208458[];         /* "ownerid" */
+extern const char str_ownerid[];         /* "ownerid" */
 extern u8 ReadFriendCrateRecords[];
-int GetTransferContext_020263b8(), Transfer_RequestOperationCEnabled(int, int);
+int GetTransferHolder(), Transfer_RequestOperationCEnabled(int, int);
 void Transfer_SetConnectionCommandParams(int, const char *table, const char **fields,
                                          int fieldCount, CenterSearch *, void *callback,
                                          CenterScene *);
 }
 /* Not called here, but the object file has it. */
-static int unavailable() { return Transfer_RequestOperationCEnabled(GetTransferContext_020263b8(), 1) == 0; }
+static int unavailable() { return Transfer_RequestOperationCEnabled(GetTransferHolder(), 1) == 0; }
 
 /* Request step: asks for the crate records of the next five friends
  * (ReadFriendCrateRecords gets them); after the last ones it goes on with
  * the headers of the player's shelves. */
 extern "C" void RequestFriendCratePage(CenterScene *scene) {
-    int worker = GetTransferContext_020263b8();
+    int worker = GetTransferHolder();
     int first = gCenterWork->crates.requestPage * OWNERS_PER_REQUEST;
     int remaining = gCenterWork->crates.count - first;
     int count = *(remaining < OWNERS_PER_REQUEST ? &remaining : &gCenterOwnersPerRequest);
     if (count > 0) {
         gCenterWork->search.filter = target_022082b0;
-        gCenterWork->search.sort = target_02208458;
+        gCenterWork->search.sort = str_ownerid;
         gCenterWork->search.unknown8 = 0;
         gCenterWork->search.unknownC = 1;
         gCenterWork->search.unknown10 = 0;

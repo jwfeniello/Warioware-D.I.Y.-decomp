@@ -1,9 +1,24 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SOCLi_CloseCallBack main_02079dec_usa_m2c
+#define SOCLi_SocketUnregisterTrash main_0207a584_usa_m2c
+#define SOCLi_SocketUnregisterList target_0207a53c
+#define CPS_TcpShutdown target_0207e1bc
 #define DisableIrq target_02094b6c
 #define SetIrqDisableBit target_02094b80
 #define MemCopyAsm target_020956d8
+#define SOCLi_SendCommandPacket target_020785c4
+#define SOCL_Bind target_02078ad8
+#define SOCL_Connect target_02078b48
+#define SOCL_Close target_02079d1c
+#define SOCLi_TrashSocket target_0207a024
+#define CPS_SocRelease target_0207e024
+#define CPS_TcpClose target_0207e1f8
+#define WCM_SetRecvDCFCallback target_02087264
 #define WakeThreadIfNotDone target_020933e0
 #define OS_Sleep target_020936b0
+#define SOCL_CloseAll target_0207a104
+#define SOCL_SocketIsInvalid target_0207a59c
+#define CPS_Resolve target_0207fa58
 #define OS_GetProcMode target_02094bd0
 /* NAMES END */
 typedef unsigned int u32;
@@ -15,20 +30,20 @@ typedef signed char s8;
 typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
- target_020785c4();
- target_02078ad8();
- target_02078b48();
- target_02079d1c();
- target_0207a024();
+ SOCLi_SendCommandPacket();
+ SOCL_Bind();
+ SOCL_Connect();
+ SOCL_Close();
+ SOCLi_TrashSocket();
  target_0207a4fc();
  target_0207a50c();
  target_0207a524();
- target_0207a53c();
+ SOCLi_SocketUnregisterList();
  target_0207df4c();
- target_0207e024();
- target_0207e1bc();
- target_0207e1f8();
- target_02087264();
+ CPS_SocRelease();
+ CPS_TcpShutdown();
+ CPS_TcpClose();
+ WCM_SetRecvDCFCallback();
  WakeThreadIfNotDone();
  OS_Sleep();
  DisableIrq();
@@ -36,7 +51,7 @@ typedef s32 M2C_UNK;
  MemCopyAsm();
 extern M2C_UNK target_021cdba4;
 extern s32 target_02079ce8();
-extern s32 target_0207a104();
+extern s32 SOCL_CloseAll();
 extern s32 target_021cd948;
 extern s32 target_021cd94c;
 extern s32 target_021cd950;
@@ -44,10 +59,10 @@ extern s32 target_021cdb94;
 extern void *target_021cd9b0;
 extern void *target_021cd9b4;
 s32 target_0207a358();
-s32 target_0207a59c();
+s32 SOCL_SocketIsInvalid();
 s32 target_0207a5d0();
 s32 target_0207b2a8();
-s32 target_0207fa58();
+s32 CPS_Resolve();
 s32 OS_GetProcMode();
 
 s32 main_02079cb8_usa_m2c(void *arg0) {
@@ -60,7 +75,7 @@ s32 main_02079cb8_usa_m2c(void *arg0) {
         var_r1 = 0;
     }
     if (var_r1 != 0) {
-        target_0207e1bc();
+        CPS_TcpShutdown();
     }
     return 0;
 }
@@ -70,7 +85,7 @@ void main_0207a4e4_usa_m2c(void *arg0) {
 }
 
 void main_0207a524_usa_m2c(void *arg0) {
-    target_0207a53c(&target_021cd9b0, arg0);
+    SOCLi_SocketUnregisterList(&target_021cd9b0, arg0);
 }
 
 void main_0207a50c_usa_m2c(void *arg0) {
@@ -83,7 +98,7 @@ void main_0207a64c_usa_m2c(M2C_UNK arg0, void *arg1) {
 
     temp_r2 = M2C_FIELD(arg1, u16 *, 2);
     temp_lr = M2C_FIELD(arg1, u32 *, 4);
-    target_02078b48(arg0, (u16) ((u8) ((s32) temp_r2 >> 8) | ((temp_r2 << 8) & 0xFF00)), ((temp_lr << 0x18) & 0xFF000000) | (((temp_lr << 8) & 0xFF0000) | ((u8) (temp_lr >> 0x18) | ((temp_lr >> 8) & 0xFF00))));
+    SOCL_Connect(arg0, (u16) ((u8) ((s32) temp_r2 >> 8) | ((temp_r2 << 8) & 0xFF00)), ((temp_lr << 0x18) & 0xFF000000) | (((temp_lr << 8) & 0xFF0000) | ((u8) (temp_lr >> 0x18) | ((temp_lr >> 8) & 0xFF00))));
 }
 
 s32 main_0207a324_usa_m2c(s32 arg0, s32 arg1) {
@@ -106,7 +121,7 @@ s32 main_0207a2d8_usa_m2c(s32 arg0) {
     temp_r7 = M2C_FIELD(&target_021cdba4, s32 *, 4);
     M2C_FIELD(&target_021cdba4, s32 *, 0) = 0;
     M2C_FIELD(&target_021cdba4, s32 *, 4) = 0;
-    temp_r4 = target_0207fa58(arg0);
+    temp_r4 = CPS_Resolve(arg0);
     M2C_FIELD(&target_021cdba4, s32 *, 0) = temp_r6;
     M2C_FIELD(&target_021cdba4, s32 *, 4) = temp_r7;
     SetIrqDisableBit(temp_r5);
@@ -114,7 +129,7 @@ s32 main_0207a2d8_usa_m2c(s32 arg0) {
 }
 
 s32 main_02079ce8_usa_m2c(s32 arg0) {
-    if ((arg0 >= 0) && (target_0207a59c() != 0) && (target_0207a5d0(arg0) == 0)) {
+    if ((arg0 >= 0) && (SOCL_SocketIsInvalid() != 0) && (target_0207a5d0(arg0) == 0)) {
         return 1;
     }
     return 0;
@@ -135,10 +150,10 @@ void main_0207a620_usa_m2c(M2C_UNK arg0, void *arg1) {
     u16 temp_r1;
 
     temp_r1 = M2C_FIELD(arg1, u16 *, 2);
-    target_02078ad8(arg0, (u16) ((u8) ((s32) temp_r1 >> 8) | ((temp_r1 << 8) & 0xFF00)));
+    SOCL_Bind(arg0, (u16) ((u8) ((s32) temp_r1 >> 8) | ((temp_r1 << 8) & 0xFF00)));
 }
 
-s32 main_02079dec_usa_m2c(void *arg0) {
+s32 SOCLi_CloseCallBack(void *arg0) {
     s32 temp_r5;
     s32 var_r0;
     s32 var_r1;
@@ -153,9 +168,9 @@ s32 main_02079dec_usa_m2c(void *arg0) {
     }
     if (var_r1 != 0) {
         WakeThreadIfNotDone(M2C_FIELD(temp_r4, s32 *, 0x68) + 0x20);
-        target_0207e1bc();
-        target_0207e1f8();
-        target_0207e024();
+        CPS_TcpShutdown();
+        CPS_TcpClose();
+        CPS_SocRelease();
     }
     target_0207df4c();
     M2C_FIELD(temp_r4, s16 *, 0x70) = (s16) (M2C_FIELD(temp_r4, s16 *, 0x70) & ~6);
@@ -164,7 +179,7 @@ s32 main_02079dec_usa_m2c(void *arg0) {
     } else {
         var_r0 = M2C_FIELD(temp_r4, s32 *, 0x64);
     }
-    target_020785c4(var_r0, 0);
+    SOCLi_SendCommandPacket(var_r0, 0);
     temp_r5 = DisableIrq();
     target_0207a524(temp_r4);
     target_0207a50c(temp_r4);
@@ -177,26 +192,26 @@ s32 main_0207a1ac_usa_m2c(void) {
     s32 var_r4;
 
     if (target_021cd950 != 0) {
-        var_r4 = target_0207a104();
+        var_r4 = SOCL_CloseAll();
         if (var_r4 == 0) {
-            target_02079d1c(target_021cd950);
+            SOCL_Close(target_021cd950);
             if (target_02079ce8(target_021cd950) != 0) {
                 target_021cd950 = 0;
             }
             var_r4 = -0x1A;
         }
-        target_0207a024();
+        SOCLi_TrashSocket();
     } else if (target_0207b2a8() == 0) {
         var_r4 = -0x1A;
     } else {
-        target_02087264(0);
+        WCM_SetRecvDCFCallback(0);
         var_r4 = 0;
     }
     return var_r4;
 }
 
-void main_0207a584_usa_m2c(void *arg0) {
-    target_0207a53c(&target_021cd9b4, arg0);
+void SOCLi_SocketUnregisterTrash(void *arg0) {
+    SOCLi_SocketUnregisterList(&target_021cd9b4, arg0);
 }
 
 s32 main_02079b74_usa_m2c(s32 arg0, s32 arg1, void *arg2) {

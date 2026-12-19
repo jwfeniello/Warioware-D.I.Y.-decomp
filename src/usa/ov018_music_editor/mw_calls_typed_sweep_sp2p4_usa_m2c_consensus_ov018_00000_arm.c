@@ -5,18 +5,21 @@
 #define DestroyArray target_020b6020
 #define DestructDisplayContainer target_02012908
 #define DestructTilemap target_02008c44
-#define DestroySoundHandle target_02005b70
-#define DestroyMemberAt20 target_0200cd04
+#define DestructSoundPlayer target_02005b70
+#define DestructMotion target_0200cd04
 #define DestructDisplayContainerBase target_02011b80
 #define DestructDisplayButton target_020129c0
 #define DestructBitmapData target_02012b0c
 #define DestructMicInput target_02018530
 #define DestructMask target_02045da8
 #define DestructEventProc target_02046c20
-#define DestructSoundTransferPanel target_021f7da0
+#define DestructSongGenerator target_021f7da0
+#define gNoteEditorVtable target_02207f6c
+#define vtable_CGTSEditor target_02207fcc
+#define vtable_CGTSEditor_0220803c target_0220803c
 #define DestructSpriteEx2 target_02012968
 #define DestructSceneBase target_0203553c
-#define DestructInstrumentPickerPanel target_021e0a34
+#define DestructInstrumentPicker target_021e0a34
 #define ReleaseSoundEditorResources_021e47a4 target_021e47a4
 #define OperatorDelete_02002878 target_02002878
 /* NAMES END */
@@ -31,19 +34,19 @@ void ** DestructBitmapData(void *);
 void ** DestructMicInput(void *);
 void ** DestructMask(void *);
 void ** DestructEventProc(void *);
-void ** DestructSoundTransferPanel(void *);
+void ** DestructSongGenerator(void *);
 extern u8 target_02207d8c[];
-extern u8 target_02207f6c[];
-extern u8 target_02207fcc[];
-extern u8 target_0220803c[];
-s32 DestroySoundHandle(void *);
-s32 DestroyMemberAt20(void *);
+extern u8 gNoteEditorVtable[];
+extern u8 vtable_CGTSEditor[];
+extern u8 vtable_CGTSEditor_0220803c[];
+s32 DestructSoundPlayer(void *);
+s32 DestructMotion(void *);
 s32 DestructSprite(void *);
 s32 DestructSpriteEx2(void *);
 s32 DestructDisplayButton(void *);
 void * DestructTilemap(void *);
 void * DestructSceneBase(void *, void *);
-void * DestructInstrumentPickerPanel(void *);
+void * DestructInstrumentPicker(void *);
 void OperatorDelete_02002878(void *);
 void DestroyArray(void *, s32, s32, void *);
 void ReleaseSoundEditorResources_021e47a4(void *);
@@ -54,31 +57,31 @@ void ReleaseSoundEditorResources_021e47a4(void *);
  * wwdiy/music_editor.h. The +0x24 offsets name the member at +0x24 of the
  * list controls, which the destructor frees on its own. */
 NoteEditor *DestructSoundEditorScene(NoteEditor *editor) {
-    editor->vtable = target_02207f6c;
-    editor->vtable30548 = target_0220803c;
-    editor->vtable38 = target_02207fcc;
+    editor->vtable = gNoteEditorVtable;
+    editor->vtable30548 = vtable_CGTSEditor_0220803c;
+    editor->vtable38 = vtable_CGTSEditor;
     ReleaseSoundEditorResources_021e47a4(editor);
-    DestructSoundTransferPanel(&editor->generator);
+    DestructSongGenerator(&editor->generator);
     DestructMicInput(editor->micInput);
     DestructBitmapData(editor->imageBuffer);
-    DestructInstrumentPickerPanel(&editor->picker);
-    DestroySoundHandle(&editor->trackSounds[MUSIC_RHYTHM_TRACK]);
-    DestroyArray(editor->trackSounds, MUSIC_MELODIC_TRACKS, 8, DestroySoundHandle);
-    DestroySoundHandle(&editor->sound23484);
-    DestroySoundHandle(&editor->soundEffects);
+    DestructInstrumentPicker(&editor->picker);
+    DestructSoundPlayer(&editor->trackSounds[MUSIC_RHYTHM_TRACK]);
+    DestroyArray(editor->trackSounds, MUSIC_MELODIC_TRACKS, 8, DestructSoundPlayer);
+    DestructSoundPlayer(&editor->sound23484);
+    DestructSoundPlayer(&editor->soundEffects);
     DestructEventProc(editor->textPanel);
     DestructSprite(&editor->widget23000);
     DestructMask(editor->sceneObject);
-    DestroySoundHandle(&editor->sound22BF4);
-    DestroyMemberAt20(editor->listControl22B34 + 0x24);
+    DestructSoundPlayer(&editor->sound22BF4);
+    DestructMotion(editor->listControl22B34 + 0x24);
     DestroyArray(editor->particles, 6, 0x18C, DestructSpriteEx2);
     DestructSprite(&editor->widget2207C);
     DestructSprite(&editor->widget21F0C);
     DestructSprite(&editor->noteLabel);
-    DestroySoundHandle(&editor->sound21D94);
-    DestroyMemberAt20(editor->listControl21CD4 + 0x24);
-    DestroySoundHandle(&editor->sound21CCC);
-    DestroyMemberAt20(editor->listControl21C0C + 0x24);
+    DestructSoundPlayer(&editor->sound21D94);
+    DestructMotion(editor->listControl21CD4 + 0x24);
+    DestructSoundPlayer(&editor->sound21CCC);
+    DestructMotion(editor->listControl21C0C + 0x24);
     DestroyArray(editor->panPicker, 8, 0x170, DestructSprite);
     DestructDisplayContainer(&editor->panPickerList);
     DestroyArray(editor->volumePicker, 8, 0x170, DestructSprite);
@@ -136,31 +139,31 @@ NoteEditor *DestructSoundEditorScene(NoteEditor *editor) {
 
 /* The same, followed by OperatorDelete: the deleting destructor. */
 NoteEditor *DeletingDestructSoundEditorScene_021e0fa0(NoteEditor *editor) {
-    editor->vtable = target_02207f6c;
-    editor->vtable30548 = target_0220803c;
-    editor->vtable38 = target_02207fcc;
+    editor->vtable = gNoteEditorVtable;
+    editor->vtable30548 = vtable_CGTSEditor_0220803c;
+    editor->vtable38 = vtable_CGTSEditor;
     ReleaseSoundEditorResources_021e47a4(editor);
-    DestructSoundTransferPanel(&editor->generator);
+    DestructSongGenerator(&editor->generator);
     DestructMicInput(editor->micInput);
     DestructBitmapData(editor->imageBuffer);
-    DestructInstrumentPickerPanel(&editor->picker);
-    DestroySoundHandle(&editor->trackSounds[MUSIC_RHYTHM_TRACK]);
-    DestroyArray(editor->trackSounds, MUSIC_MELODIC_TRACKS, 8, DestroySoundHandle);
-    DestroySoundHandle(&editor->sound23484);
-    DestroySoundHandle(&editor->soundEffects);
+    DestructInstrumentPicker(&editor->picker);
+    DestructSoundPlayer(&editor->trackSounds[MUSIC_RHYTHM_TRACK]);
+    DestroyArray(editor->trackSounds, MUSIC_MELODIC_TRACKS, 8, DestructSoundPlayer);
+    DestructSoundPlayer(&editor->sound23484);
+    DestructSoundPlayer(&editor->soundEffects);
     DestructEventProc(editor->textPanel);
     DestructSprite(&editor->widget23000);
     DestructMask(editor->sceneObject);
-    DestroySoundHandle(&editor->sound22BF4);
-    DestroyMemberAt20(editor->listControl22B34 + 0x24);
+    DestructSoundPlayer(&editor->sound22BF4);
+    DestructMotion(editor->listControl22B34 + 0x24);
     DestroyArray(editor->particles, 6, 0x18C, DestructSpriteEx2);
     DestructSprite(&editor->widget2207C);
     DestructSprite(&editor->widget21F0C);
     DestructSprite(&editor->noteLabel);
-    DestroySoundHandle(&editor->sound21D94);
-    DestroyMemberAt20(editor->listControl21CD4 + 0x24);
-    DestroySoundHandle(&editor->sound21CCC);
-    DestroyMemberAt20(editor->listControl21C0C + 0x24);
+    DestructSoundPlayer(&editor->sound21D94);
+    DestructMotion(editor->listControl21CD4 + 0x24);
+    DestructSoundPlayer(&editor->sound21CCC);
+    DestructMotion(editor->listControl21C0C + 0x24);
     DestroyArray(editor->panPicker, 8, 0x170, DestructSprite);
     DestructDisplayContainer(&editor->panPickerList);
     DestroyArray(editor->volumePicker, 8, 0x170, DestructSprite);

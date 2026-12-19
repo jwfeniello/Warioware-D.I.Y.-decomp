@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitTransferWorker main_0202133c_usa_InitializeWorkerStorage
-#define AllocWorkerBufferAligned target_020261ac
+#define AllocWorkerBuffer target_020261ac
 #define MI_CpuFill8 target_0209561c
 #define TransferAssertFailed target_02020b8c
 #define MemCopyAsm target_020956d8
@@ -11,10 +11,10 @@
 #define ResetTransferConnectionState target_02022f34
 #define ClearTransferEvents target_02023c3c
 #define PushTransferEvent target_02023d6c
-#define UpdateLocalEntryState target_02024728
-#define CallWorkerFreeCallback target_0202621c
+#define PrepareUserData target_02024728
+#define FreeWorkerBuffer target_0202621c
 #define AllocFromTransferWorker target_02026270
-#define Worker_CallFreeCallback target_020262b0
+#define FreeFromTransferWorker target_020262b0
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -28,7 +28,7 @@ typedef s32 M2C_UNK;
 
 extern "C" {
 struct Data_OS_CreateThread_arg0;
-s32 AllocWorkerBufferAligned(TransferWorker *, s32);
+s32 AllocWorkerBuffer(TransferWorker *, s32);
 s32 OS_CreateThread(struct Data_OS_CreateThread_arg0 *, M2C_UNK *, s32, void *,
                     s32, s32);
 s32 target_02215bb4(M2C_UNK *, M2C_UNK *);
@@ -39,11 +39,11 @@ void ExchangeTransferRequests(TransferWorker *);
 void ResetTransferConnectionState(TransferWorker *);
 void ClearTransferEvents(TransferWorker *);
 void PushTransferEvent(TransferWorker *, s32, s32);
-void UpdateLocalEntryState(TransferWorker *);
+void PrepareUserData(TransferWorker *);
 void RunBackgroundWorker(TransferWorker *);
-void CallWorkerFreeCallback(TransferWorker *, s32);
+void FreeWorkerBuffer(TransferWorker *, s32);
 void AllocFromTransferWorker(s32, s32);
-void Worker_CallFreeCallback(void);
+void FreeFromTransferWorker(void);
 void MI_CpuFill8(u32, s32, u32);
 void MemCopyAsm(const void *, u32, u32);
 }
@@ -90,7 +90,7 @@ extern "C" void InitTransferWorker(
     worker->notice = 0;
     worker->noticeChanged = 0;
     worker->statusNotice = 0;
-    workspace = AllocWorkerBufferAligned(worker, TRANSFER_DWC_INIT_WORK_SIZE);
+    workspace = AllocWorkerBuffer(worker, TRANSFER_DWC_INIT_WORK_SIZE);
     do {
       result = target_02244cb0((void *)workspace);
       if ((result != 2) && (result == DWC_INIT_RESULT_DESTROY_OTHER_SETTING)) {
@@ -98,13 +98,13 @@ extern "C" void InitTransferWorker(
       }
     } while (result != DWC_INIT_RESULT_NOERROR);
     if (workspace != 0) {
-      CallWorkerFreeCallback(worker, workspace);
+      FreeWorkerBuffer(worker, workspace);
     }
-    target_02215bb4((s32 *)AllocFromTransferWorker, (s32 *)Worker_CallFreeCallback);
+    target_02215bb4((s32 *)AllocFromTransferWorker, (s32 *)FreeFromTransferWorker);
     if (worker->userData != 0) {
       TransferAssertFailed(0x4E1);
     }
-    header = (u32)AllocWorkerBufferAligned(worker, sizeof(TransferUserData));
+    header = (u32)AllocWorkerBuffer(worker, sizeof(TransferUserData));
     worker->userData = (TransferUserData *)header;
     MI_CpuFill8(header, 0, sizeof(TransferUserData));
     if (userData != 0) {
@@ -114,7 +114,7 @@ extern "C" void InitTransferWorker(
       TransferAssertFailed(0x4EC);
     }
     worker->statusUserData =
-        (TransferUserData *)AllocWorkerBufferAligned(worker, sizeof(TransferUserData));
+        (TransferUserData *)AllocWorkerBuffer(worker, sizeof(TransferUserData));
     MemCopyAsm(worker->userData, (u32)worker->statusUserData, sizeof(TransferUserData));
     if (worker->friends != 0) {
       TransferAssertFailed(0x4F3);
@@ -130,17 +130,17 @@ extern "C" void InitTransferWorker(
     }
     entryCount = worker->config.friendCapacity;
     worker->friendCount = (u32)entryCount;
-    worker->friends = (TransferFriend *)AllocWorkerBufferAligned(worker, entryCount * sizeof(TransferFriend));
+    worker->friends = (TransferFriend *)AllocWorkerBuffer(worker, entryCount * sizeof(TransferFriend));
     worker->statusFriends =
-        (TransferFriend *)AllocWorkerBufferAligned(worker, worker->friendCount * sizeof(TransferFriend));
+        (TransferFriend *)AllocWorkerBuffer(worker, worker->friendCount * sizeof(TransferFriend));
     MI_CpuFill8((u32)worker->friends, 0, worker->friendCount * sizeof(TransferFriend));
     MI_CpuFill8((u32)worker->statusFriends, 0, worker->friendCount * sizeof(TransferFriend));
-    scratchRecord = (u32)AllocWorkerBufferAligned(worker, sizeof(TransferFriend));
+    scratchRecord = (u32)AllocWorkerBuffer(worker, sizeof(TransferFriend));
     worker->scratchFriend = (TransferFriend *)scratchRecord;
     MI_CpuFill8(scratchRecord, 0, sizeof(TransferFriend));
     worker->unknownA4 = 0;
-    worker->friendOrder = (u32 *)AllocWorkerBufferAligned(worker, worker->friendCount * 4);
-    worker->statusFriendOrder = (u32 *)AllocWorkerBufferAligned(worker, worker->friendCount * 4);
+    worker->friendOrder = (u32 *)AllocWorkerBuffer(worker, worker->friendCount * 4);
+    worker->statusFriendOrder = (u32 *)AllocWorkerBuffer(worker, worker->friendCount * 4);
     for (index = 0; index < worker->friendCount; ++index) {
       worker->friendOrder[index] = index;
       worker->statusFriendOrder[index] = index;
@@ -166,26 +166,26 @@ extern "C" void InitTransferWorker(
         MemCopyAsm(friends, (u32)worker->statusFriends, copyBytes);
       }
     }
-    worker->friendFlags = (u8 *)AllocWorkerBufferAligned(worker, (s32)worker->friendCount);
-    worker->statusFriendFlags = (u8 *)AllocWorkerBufferAligned(worker, (s32)worker->friendCount);
+    worker->friendFlags = (u8 *)AllocWorkerBuffer(worker, (s32)worker->friendCount);
+    worker->statusFriendFlags = (u8 *)AllocWorkerBuffer(worker, (s32)worker->friendCount);
     MI_CpuFill8((u32)worker->friendFlags, 0, worker->friendCount);
     MI_CpuFill8((u32)worker->statusFriendFlags, 0, worker->friendCount);
     bytesPerFriend = worker->config.friendDataSize;
     if (bytesPerFriend != 0) {
       bufferSize = worker->friendCount * bytesPerFriend;
-      worker->friendData = (u8 *)AllocWorkerBufferAligned(worker, bufferSize);
-      worker->statusFriendData = (u8 *)AllocWorkerBufferAligned(worker, bufferSize);
+      worker->friendData = (u8 *)AllocWorkerBuffer(worker, bufferSize);
+      worker->statusFriendData = (u8 *)AllocWorkerBuffer(worker, bufferSize);
       MI_CpuFill8((u32)worker->friendData, 0, (u32)bufferSize);
       MI_CpuFill8((u32)worker->statusFriendData, 0, (u32)bufferSize);
     }
-    selfRecord = (u32)AllocWorkerBufferAligned(worker, sizeof(TransferFriend));
+    selfRecord = (u32)AllocWorkerBuffer(worker, sizeof(TransferFriend));
     worker->selfFriend = (TransferFriend *)selfRecord;
     MI_CpuFill8(selfRecord, 0, sizeof(TransferFriend));
     worker->unknown9C = 0;
     worker->unknownA0 = 0;
-    worker->pendingFriend = (TransferFriend *)AllocWorkerBufferAligned(worker, sizeof(TransferFriend));
+    worker->pendingFriend = (TransferFriend *)AllocWorkerBuffer(worker, sizeof(TransferFriend));
     MI_CpuFill8((u32)worker->pendingFriend, 0, sizeof(TransferFriend));
-    UpdateLocalEntryState(worker);
+    PrepareUserData(worker);
     ExchangeTransferRequests(worker);
     if (worker->manualUpdates == 0) {
       stackSize = TRANSFER_THREAD_STACK_SIZE;

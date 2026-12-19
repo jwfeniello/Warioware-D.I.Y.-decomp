@@ -156,7 +156,7 @@ enum JobTab {
  * of the scene, stored with adjustment 0; a stored copy has the adjustment
  * lowered by SCENE_CALLBACK_ADJUST (wwdiy/scene.h). Entry 31 is not a
  * callback: it holds the names of the two tab backgrounds
- * (data_ov015_021e3138). */
+ * (SetUpJobEditorScreens_data_021e3138). */
 enum JobEditorCallback {
     JOB_CB_SELECT_PART_0 = 0,      /* SelectJobPart: part buttons (also 1, 24, 34, 35) */
     JOB_CB_SELECT_PART_1 = 1,
@@ -164,7 +164,7 @@ enum JobEditorCallback {
     JOB_CB_CANCEL_TITLE = 3,       /* CancelJobTitle */
     JOB_CB_SHIP = 4,               /* ShipJob */
     JOB_CB_SWITCH_TAB = 5,         /* SwitchJobEditorTab: sound 0xD, then ShowJobEditorTab */
-    JOB_CB_TITLE_CANCELLED = 6,    /* LoadScreenTilemapAndShowControlsAlt (not read) */
+    JOB_CB_TITLE_CANCELLED = 6,    /* CancelJobTitleEntry (not read) */
     JOB_CB_EXIT_OR_ASK_SAVE = 7,   /* ExitOrAskSaveJob (also 30) */
     JOB_CB_LEAVE = 8,              /* LeaveJobEditor (also 27) */
     JOB_CB_OPEN_WIDGET_SCENE = 9,  /* RequestSceneOfWidget */
@@ -179,7 +179,7 @@ enum JobEditorCallback {
     JOB_CB_CLOSE = 18,             /* CloseJobEditor */
     JOB_CB_SHIPPED = 19,           /* LeaveShippedJob */
     JOB_CB_EDIT_TITLE = 20,        /* OpenJobTitleEditor */
-    JOB_CB_TITLE_CLOSED = 21,      /* LoadScreenTilemapAndShowControls (not read) */
+    JOB_CB_TITLE_CLOSED = 21,      /* FinishJobTitleEntry (not read) */
     JOB_CB_ASK_PLAY = 22,          /* PressPlayJobButton */
     JOB_CB_COMMIT_TITLE = 23,      /* CommitJobTitle */
     JOB_CB_SELECT_PART_2 = 24,

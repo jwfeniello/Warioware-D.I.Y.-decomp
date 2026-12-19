@@ -2,8 +2,8 @@
 #define ReleaseComicPlayerResources ov028_021df180_usa_cppvirtual
 #define FreeHeapLocked target_0200274c
 #define ReleaseImageBuffer target_01ff8364
-#define FreeDynamicBuffer target_020079c0
-#define ReleaseTileBuffer target_02008dec
+#define FreePalette target_020079c0
+#define ReleaseTilemapCells target_02008dec
 #define DestroySceneWidgetResources target_02035ad4
 /* NAMES END */
 #include "wwdiy/comic_player.h"
@@ -23,8 +23,8 @@ struct SceneControlMethods {
 };
 extern "C" void ReleaseImageBuffer(...);
 extern "C" void FreeHeapLocked(...);
-extern "C" void FreeDynamicBuffer(...);
-extern "C" void ReleaseTileBuffer(...);
+extern "C" void FreePalette(...);
+extern "C" void ReleaseTilemapCells(...);
 extern "C" void DestroySceneWidgetResources(...);
 
 /* Frees what the display setup loads: the scene base's sprites, the
@@ -35,8 +35,8 @@ extern "C" void ReleaseComicPlayerResources(ComicPlayer *scene)
 {
   DestroySceneWidgetResources(scene);
   ReleaseImageBuffer(&scene->canvas);
-  ReleaseTileBuffer(scene->frameTilemap);
-  FreeDynamicBuffer(&scene->palette);
+  ReleaseTilemapCells(scene->frameTilemap);
+  FreePalette(&scene->palette);
   ((SceneControlMethods *)&scene->base.control)->method_9();
   if (scene->sprites.files[0] != 0) {
     FreeHeapLocked(scene->sprites.files[0]);

@@ -39,6 +39,14 @@ struct Track {
 
 extern "C" s16 EvaluateAnimationCurve(int, int, int, int, int, int);
 
+/* Advances a motion (WidgetMotion) by `dt` ticks times its speed, backwards
+ * when it is reversed; nothing while it is paused. Walks over the keyframes
+ * on the way and counts those with the event flag, wraps around at the end
+ * if it loops, or else stops on the last (first) keyframe and sets the
+ * at-end (at-start) state bit. The offset is interpolated between the two
+ * keyframes around the new time with the earlier one's curve; the cell
+ * animation, the shown, locked and play-once bits come from the earlier one,
+ * and its sound when a keyframe was passed. */
 extern "C" void AdvanceKeyframes(Track *t, int dt) {
   if (t->mode & 4)
     return;

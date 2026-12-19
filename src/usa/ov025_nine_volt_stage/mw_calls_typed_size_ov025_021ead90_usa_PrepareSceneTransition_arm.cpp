@@ -1,11 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define NineVoltStage_OnCommand ov025_021ead90_usa_PrepareSceneTransition
 #define SetControlVisibility target_0200ea20
-#define LoadTileResourceAt target_02008fac
+#define CopyWholeTilemap target_02008fac
 #define gScreens target_020c94f4
 #define GetPaletteIndexForTarget target_02007eb0
 #define LoadPaletteFromBuffer target_02007b0c
-#define LoadSceneBackgroundCharData target_02008a28
+#define LoadCharacterGraphicsMemory target_02008a28
 #define gPalettes target_021a0a6c
 /* NAMES END */
 #include "wwdiy/nine_volt_stage.h"
@@ -14,8 +14,8 @@ extern "C" {
 int GetPaletteIndexForTarget(int target);
 void LoadPaletteFromBuffer(PaletteBuffer *palette, unsigned char *data, int),
     SetControlVisibility(StageSprite *sprite, int visible),
-    LoadSceneBackgroundCharData(int target, const void *chars, int, int),
-    LoadTileResourceAt(BgLayer *layer, int, BgLayer *tilemap);
+    LoadCharacterGraphicsMemory(int target, const void *chars, int, int),
+    CopyWholeTilemap(BgLayer *layer, int, BgLayer *tilemap);
 }
 
 /* The first character sets of the zoom. The original code addresses them
@@ -33,16 +33,16 @@ extern "C" void NineVoltStage_OnCommand(NineVoltStage *stage) {
   gScreens[SCREEN_SUB].bgScroll[1][0] = 0;
   LoadPaletteFromBuffer(gPalettes + GetPaletteIndexForTarget(STAGE_MAIN_BG), gNineVoltOpenMainPalette, 0);
   LoadPaletteFromBuffer(gPalettes + GetPaletteIndexForTarget(STAGE_SUB_BG), gNineVoltOpenSubPalette, 0);
-  LoadSceneBackgroundCharData(STAGE_MAIN_BG2, OPEN_CHARS[40], 0, 1);
+  LoadCharacterGraphicsMemory(STAGE_MAIN_BG2, OPEN_CHARS[40], 0, 1);
   if (stage->bossSky)
-    LoadTileResourceAt(&gMainBg2, 0, stage->bossOpenMain);
+    CopyWholeTilemap(&gMainBg2, 0, stage->bossOpenMain);
   else
-    LoadTileResourceAt(&gMainBg2, 0, stage->openMain);
-  LoadSceneBackgroundCharData(STAGE_SUB_BG2, OPEN_CHARS[60], 0, 1);
+    CopyWholeTilemap(&gMainBg2, 0, stage->openMain);
+  LoadCharacterGraphicsMemory(STAGE_SUB_BG2, OPEN_CHARS[60], 0, 1);
   if (stage->bossSky)
-    LoadTileResourceAt(&gSubBg2, 0, stage->bossOpenSub);
+    CopyWholeTilemap(&gSubBg2, 0, stage->bossOpenSub);
   else
-    LoadTileResourceAt(&gSubBg2, 0, stage->openSub);
+    CopyWholeTilemap(&gSubBg2, 0, stage->openSub);
   for (int i = 0; i < NINE_VOLT_DIGITS; i++)
     SetControlVisibility(&stage->scoreDigits[i], 0);
   SetControlVisibility(&stage->livesLabel, 0);

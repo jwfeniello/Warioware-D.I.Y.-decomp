@@ -5,7 +5,7 @@
 #define gKeyInput target_020c975c
 #define gTouchInput target_020c97d8
 #define gGraphicsEditFrame target_021a2c88
-#define GetTouchYRelative_021e5dbc target_021e5dbc
+#define GetCanvasTouchY target_021e5dbc
 #define GetClampedCanvasX target_021f5cd8
 #define GetClampedCanvasY target_021f5d20
 #define ClampToImageX target_021f5d68
@@ -31,7 +31,7 @@ int UpdateCanvasEdgeScroll(); /* drag edge scrolling and the rectangle steps */
 extern u8 gKeyInput[]; /* pad state: u32 keys at 0, valid flag at 0x78 */
 extern u8 gTouchInput[]; /* touch history */
 extern s32 gGraphicsEditFrame;  /* frame being edited */
-s16 GetTouchYRelative_021e5dbc();
+s16 GetCanvasTouchY();
 s32 GetClampedCanvasX();
 s32 GetClampedCanvasY();
 s32 ClampToImageX();
@@ -65,10 +65,10 @@ void OnGraphicsCanvasTouchDrag(GraphicsEditor *editor, GraphicsCanvasControl *co
         index = control->touchIndex;
         left = control->touchLeft;
         x0 = GetClampedCanvasX(editor, (s16) (*GetTouchHistoryEntry(gTouchInput, index + 1) - left));
-        y0 = GetClampedCanvasY(editor, GetTouchYRelative_021e5dbc(control, index + 1));
+        y0 = GetClampedCanvasY(editor, GetCanvasTouchY(control, index + 1));
         left = control->touchLeft;
         x1 = GetClampedCanvasX(editor, (s16) (*GetTouchHistoryEntry(gTouchInput, index) - left));
-        y1 = GetClampedCanvasY(editor, GetTouchYRelative_021e5dbc(control, index));
+        y1 = GetClampedCanvasY(editor, GetCanvasTouchY(control, index));
         if (*(u8 *)(gKeyInput + 0x78) != 0) {
             keys = *(s32 *)gKeyInput;
         } else {

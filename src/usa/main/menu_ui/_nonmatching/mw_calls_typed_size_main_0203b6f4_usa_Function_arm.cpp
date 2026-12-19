@@ -48,6 +48,11 @@ extern "C" void PlaySoundEffect(u8 *, int);
 extern "C" u8 gKeyboardHandlers[];
 extern "C" u8 gFont[];
 
+/* The press handler of a character key: shows the key pressed for 8 frames
+ * and puts its character into the text. A dakuten or handakuten key changes
+ * the last character typed instead, if that can take the mark. Empty cells
+ * before the cursor become spaces, the cell is drawn, the cursor moves on
+ * (except at the last cell), then onChange, the OK button and the key sound. */
 extern "C" void PressKeyboardKey(u8 *self, u8 *item) {
   DrawKeyboardKey(self, item[0xbc], 1);
   ClearMotion(item + 0x24);

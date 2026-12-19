@@ -6,17 +6,17 @@
 #define gSaveManager target_021a2d24
 #define _s32_div_f target_020b3f68
 #define GetPaletteIndexForTarget target_02007eb0
-#define SetupSpriteWithResource target_02007a40
+#define CopyPaletteRange target_02007a40
 #define SetControlVisibility target_0200ea20
 #define gPlayMode target_021a2c38
 #define gSubBg3 target_021a0b5c
 #define gSaveManagerHigh target_021cad24
-#define WakeThreadLocked target_020934dc
+#define OS_WakeupThreadDirect target_020934dc
 #define QueueCanvasToVram target_01ff87cc
 #define PlaySoundIfEnabled target_02005b84
 #define SetTilemapFormatAndSize target_02008ddc
 #define FillTilemapRange target_02008e20
-#define LoadTileResourceAt target_02008fac
+#define CopyWholeTilemap target_02008fac
 #define AddDisplayChild target_02010eb0
 #define LoadPlayRoundGame target_021e490c
 #define gBgLayers target_021a0ad0
@@ -30,7 +30,7 @@
 #define GetItemStatus target_0202a48c
 #define SetItemStatus target_0202a478
 #define SetItemObtainedDay target_0202a688
-#define CallChildVirtual24 target_01ffae74
+#define DrawMicrogameBackground target_01ffae74
 #define StopSoundEffect target_02005bb0
 #define ClearSoundHeap target_02006014
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -68,21 +68,21 @@ s32 GetPaletteIndexForTarget(s32 target);
 s32 OS_CreateThread(u8 *thread, void (*entry)(MicrogamePlay *), void *arg, u8 *stackTop, s32 stackSize, s32 priority);
 s32 OS_IsThreadTerminated(u8 *thread);
 s32 WakeThreadIfNotDone(u8 *thread);
-s32 WakeThreadLocked(u8 *thread);
+s32 OS_WakeupThreadDirect(u8 *thread);
 s32 IsTouchPanelTouched(u8 *touch);
 s32 ShowsRoundButtons();
 u8 GetItemStatus(SaveManager *, s32 kind, s32 item);
 void SetItemStatus(SaveManager *, s32 kind, s32 item, s32 status);
 void SetItemObtainedDay(SaveManager *, s32 kind, s32 item, s32 day);   /* sets obtainedDay */
 void QueueCanvasToVram(u8 *canvas, s32 target, s32 offset);
-void CallChildVirtual24(u8 *runtime);
+void DrawMicrogameBackground(u8 *runtime);
 void PlaySoundIfEnabled(u8 *sound, s32 number);
 void StopSoundEffect(u8 *sound, s32 frames);
 void ClearSoundHeap(u8 *sound, s32 slot);
-void SetupSpriteWithResource(void *palette, s32 offset, u8 *source, s32 sourceOffset, s32 bytes);
+void CopyPaletteRange(void *palette, s32 offset, u8 *source, s32 sourceOffset, s32 bytes);
 void SetTilemapFormatAndSize(BgLayer *, s32, s32);
 void FillTilemapRange(BgLayer *, u32);
-void LoadTileResourceAt(BgLayer *, s32, u8 *tilemap);
+void CopyWholeTilemap(BgLayer *, s32, u8 *tilemap);
 void SetSpriteAnimationIndex(u8 *image, s32 animation);
 void SetControlVisibility(...);
 void AddDisplayChild(u8 *list, u8 *child);
@@ -250,11 +250,11 @@ extern "C" void StepPlayRoundIntro(MicrogamePlay *play) {
             ClearSoundHeap(gSound, (SECOND_REG(target_020b3f68_pair(play->gamesInLevel, MUSIC_CUE_GAMES)) & 1) + 1);
         }
         OS_CreateThread(AT(thread), LoadPlayRoundGame, play, (u8 *)play + sizeof(MicrogamePlay), 0x1000, 0x12);
-        WakeThreadLocked(AT(thread));
+        OS_WakeupThreadDirect(AT(thread));
     } else if ((before >= INTRO_LOAD_TICKS * PLAY_TICK || PLAY_TIME < INTRO_LOAD_TICKS * PLAY_TICK)
                && before < PLAY_COMMAND_ZOOM_TICKS * PLAY_TICK && PLAY_TIME >= PLAY_COMMAND_ZOOM_TICKS * PLAY_TICK) {
         if (OS_IsThreadTerminated(AT(thread)) == 0) {
-            WakeThreadLocked(AT(thread));
+            OS_WakeupThreadDirect(AT(thread));
             WakeThreadIfNotDone(AT(thread));
         }
         AddDisplayChild(AT(stepList), AT(labels[PLAY_LABEL_TITLE]));
@@ -299,24 +299,24 @@ extern "C" void StepPlayRoundIntro(MicrogamePlay *play) {
         gScreens[1].layers = subLayers | SCREEN_LAYER_BG0;
         QueueCanvasToVram(AT(surfaces[0]), 0x14, 0);
         QueueCanvasToVram(AT(surfaces[1]), 0x24, 0);
-        LoadTileResourceAt(gBgLayers, 0, AT(bgResources[0]));
-        LoadTileResourceAt(&gSubBg0, 0, AT(bgResources[1]));
+        CopyWholeTilemap(gBgLayers, 0, AT(bgResources[0]));
+        CopyWholeTilemap(&gSubBg0, 0, AT(bgResources[1]));
         SetTilemapFormatAndSize(&gMainBg3, 1, 0);
         SetTilemapFormatAndSize(&gSubBg3, 1, 0);
         FillTilemapRange(&gMainBg3, 0U);
         FillTilemapRange(&gSubBg3, 0U);
-        CallChildVirtual24(AT(runtime));
+        DrawMicrogameBackground(AT(runtime));
         color = ((CreationHeader *)gPlayGame)->color;
         logoColor = ((CreationHeader *)gPlayGame)->logoColor;
         mainPalette = GetPaletteIndexForTarget(0x14);
-        SetupSpriteWithResource(PALETTE(mainPalette), 0x180, AT(resources[2]), logoColor << 5, 0x12);
+        CopyPaletteRange(PALETTE(mainPalette), 0x180, AT(resources[2]), logoColor << 5, 0x12);
         mainPalette2 = GetPaletteIndexForTarget(0x14);
         colorIndex = color * 0x10;
-        SetupSpriteWithResource(PALETTE(mainPalette2), 0x192, AT(resources[2]), (colorIndex + 9) * 2, 0xE);
+        CopyPaletteRange(PALETTE(mainPalette2), 0x192, AT(resources[2]), (colorIndex + 9) * 2, 0xE);
         subPalette = GetPaletteIndexForTarget(0x24);
-        SetupSpriteWithResource(PALETTE(subPalette), 0x180, AT(resources[3]), color << 5, 0x20);
+        CopyPaletteRange(PALETTE(subPalette), 0x180, AT(resources[3]), color << 5, 0x20);
         objPalette = GetPaletteIndexForTarget(0x28);
-        SetupSpriteWithResource(PALETTE(objPalette), 0x1E2, AT(resources[4]), (colorIndex + 1) * 2, 8);
+        CopyPaletteRange(PALETTE(objPalette), 0x1E2, AT(resources[4]), (colorIndex + 1) * 2, 8);
         DISPLAY_1184 = 1;
         if ((gPlayMode == PLAY_MODE_SETS) && (gPlaySet == PLAY_SET_MUSIC_CUES)) {
             cue = SECOND_REG(target_020b3f68_pair(play->gamesInLevel - 1, MUSIC_CUE_GAMES)) * 4;

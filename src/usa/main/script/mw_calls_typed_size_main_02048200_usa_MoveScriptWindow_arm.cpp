@@ -3,22 +3,26 @@
 #define ScriptMoveControl target_0204c618
 #define IsAnimationFinished target_02047940
 /* NAMES END */
-#include "generated/script_command.h"
+#include "wwdiy/script_commands.h"
+
 extern "C" {
-int ScriptMoveControl(u8 *, u8 *), IsAnimationFinished(u8 *);
+int ScriptMoveControl(EventProc *proc, void *control); /* 1 when it has to be waited for */
+int IsAnimationFinished(u8 *motion);
 }
 
-extern "C" int ScriptCmdMoveMask(u8 *script) {
-  if (!(*(u8 **)(script + 0x124)))
+/* SCRIPT_OP_MOVE_MASK: moves the spotlight to (x, y) in some frames and waits
+ * until it is there. */
+extern "C" int ScriptCmdMoveMask(EventProc *proc) {
+  if (!proc->mask)
     return 1;
-  if (!script[0xd5]) {
-    if (ScriptMoveControl(script, (*(u8 **)(script + 0x124)))) {
-      script[0xd5] = 1;
+  if (!proc->waiting) {
+    if (ScriptMoveControl(proc, proc->mask)) {
+      proc->waiting = 1;
     } else
       return 1;
   }
-  if (!IsAnimationFinished((*(u8 **)(script + 0x124)) + 0x24))
+  if (!IsAnimationFinished(proc->mask->motion))
     return 0;
-  script[0xd5] = 0;
+  proc->waiting = 0;
   return 0;
 }

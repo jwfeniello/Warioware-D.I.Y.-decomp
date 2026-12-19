@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FreeCenterScreen ov005_021e3c58_usa_InspectRelease
-#define ReleaseTileBuffer target_02008dec
+#define ReleaseTilemapCells target_02008dec
 #define ReleaseImageBuffer target_01ff8364
 #define gMessageBank target_021a2760
 #define gCenterSteps2 target_02205fa0
@@ -41,7 +41,7 @@ struct ReleasableControl {
 extern "C" {
 extern unsigned char gMessageBank[];
 extern unsigned char gCenterSteps2[];
-void DestroySceneWidgetResources(CenterScene *), ReleaseImageBuffer(void *), ReleaseTileBuffer(void *),
+void DestroySceneWidgetResources(CenterScene *), ReleaseImageBuffer(void *), ReleaseTilemapCells(void *),
     FreeHeapLocked(void *), FreeMessageBank(unsigned char *bank, int index);
 void ReleaseShelf(Shelf *), ReplaceCenterKeyboard(Keyboard **holder, int keyboard),
     FreeCenterSprites(CenterScene *), StopPackThread(CenterScene *);
@@ -50,7 +50,7 @@ struct Tilemap20 {
     unsigned char data[20];
 };
 typedef void (Tilemap20::*Method)();
-/* The member ReleaseTileBuffer, which the compiler put into the pool of
+/* The member ReleaseTilemapCells, which the compiler put into the pool of
  * constants the step table lies in. */
 #define RELEASE_TILE_BUFFER (*(Method *)(gCenterSteps2 + 0x220))
 
@@ -60,7 +60,7 @@ typedef void (Tilemap20::*Method)();
 extern "C" void FreeCenterScreen(CenterScene *scene) {
     DestroySceneWidgetResources(scene);
     for (int i = 0; i < 4; i++)
-        ReleaseTileBuffer((unsigned char *)scene->roomScreens + 20 * i);
+        ReleaseTilemapCells((unsigned char *)scene->roomScreens + 20 * i);
     Tilemap20 *screen = (Tilemap20 *)scene->screens;
     /* only the first four of the 26 */
     Tilemap20 *last = (Tilemap20 *)((unsigned char *)scene + 0x2891c);
@@ -70,15 +70,15 @@ extern "C" void FreeCenterScreen(CenterScene *scene) {
         (screen->*method)();
         ++screen;
     }
-    ReleaseTileBuffer(&scene->frameMine);
-    ReleaseTileBuffer(&scene->frameOther);
-    ReleaseTileBuffer(&scene->catalogMine0);
-    ReleaseTileBuffer(&scene->catalogOther);
-    ReleaseTileBuffer(&scene->catalogMine1);
-    ReleaseTileBuffer(&scene->titleScreen);
-    ReleaseTileBuffer(&scene->baseWindow1);
-    ReleaseTileBuffer(&scene->baseWindow2);
-    ReleaseTileBuffer(&scene->buffer28B74);
+    ReleaseTilemapCells(&scene->frameMine);
+    ReleaseTilemapCells(&scene->frameOther);
+    ReleaseTilemapCells(&scene->catalogMine0);
+    ReleaseTilemapCells(&scene->catalogOther);
+    ReleaseTilemapCells(&scene->catalogMine1);
+    ReleaseTilemapCells(&scene->titleScreen);
+    ReleaseTilemapCells(&scene->baseWindow1);
+    ReleaseTilemapCells(&scene->baseWindow2);
+    ReleaseTilemapCells(&scene->buffer28B74);
     ReleaseShelf(&scene->shelf);
     ReplaceCenterKeyboard(&scene->keyboard, 0);
     ReleaseImageBuffer(&scene->text28B88);

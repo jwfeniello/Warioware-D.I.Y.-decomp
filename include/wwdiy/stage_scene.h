@@ -112,7 +112,7 @@ void target_0200ea20(void *control, int visible);               /* SetControlVis
 /* Starts cell animation `animation` of a sprite's image; the second does
  * nothing when it already plays. */
 void target_0200aa2c(void *image, short animation);             /* SetSpriteAnimationIndex */
-void target_0200aa6c(void *image, short animation);             /* SetAnimationIfChanged */
+void target_0200aa6c(void *image, short animation);             /* SetSpriteAnimationIfChanged */
 /* Gives a sprite its cell bank and animation bank. */
 void target_020118bc(void *sprite, int cells, int animations, int unknown); /* SetSpriteAnimParams */
 void target_02010eb0(void *list, void *sprite);                 /* AddDisplayChild */
@@ -129,21 +129,21 @@ void target_0200d78c(void *motion, unsigned short frame, int animation, int x, i
 int target_0200c4b8(int time, int start, int end, int first, int last); /* LinearInterpolate */
 int target_0200c4e8(int time, int start, int end, int first, int last); /* InterpolateQuadratic */
 int target_0200c51c(int time, int start, int end, int first, int last); /* CubicInterpolate */
-int target_0200c558(int time, int start, int end, int first, int last); /* StartInterpolationReversed */
+int target_0200c558(int time, int start, int end, int first, int last); /* InterpolateQuadraticOut */
 /* Music (MicrogamePlay.music) and effects. */
 void target_02005b84(void *music, int id);                      /* PlaySoundIfEnabled */
 void target_02005ba4(void *sound, int id);                      /* PlaySoundEffect */
 void target_02005bb0(void *sound, int fadeFrames);              /* StopSoundEffect: stops it */
 /* Make the music, or one sound, follow gPlayTempo. */
 void target_021e41c4(void *scene);                              /* SetPlayMusicTempo */
-void target_021e42ec(void *scene, void *sound);                 /* SetTrackTempoAndPitch */
+void target_021e42ec(void *scene, void *sound);                 /* SetSoundPlayTempo */
 int target_020b3f68(int value, int divisor);                    /* _s32_div_f */
 /* VRAM and palettes. */
 int target_02007eb0(int target);                                /* GetPaletteIndexForTarget: index into gPalettes */
 void target_02007b0c(PaletteBuffer *, const void *file, int byteOffset); /* LoadPaletteFromBuffer */
 void target_02007a58(PaletteBuffer *, const void *name, int byteOffset); /* LoadPaletteFile */
-void target_02008a28(int target, const void *file, int, int packed); /* LoadSceneBackgroundCharData */
-void target_02008fac(BgLayer *layer, int, const BgLayer *screen); /* LoadTileResourceAt */
+void target_02008a28(int target, const void *file, int, int packed); /* LoadCharacterGraphicsMemory */
+void target_02008fac(BgLayer *layer, int, const BgLayer *screen); /* CopyWholeTilemap */
 void target_0200b1c0(OamSystem *, int engine, const void *file, int, int packed); /* QueueObjCharData */
 void target_0200b0d8(OamSystem *, int engine, const void *name, int, int packed); /* QueueObjCharFile */
 void target_0200136c(const void *folder);                       /* SetRomDirectory: the folder of file names */

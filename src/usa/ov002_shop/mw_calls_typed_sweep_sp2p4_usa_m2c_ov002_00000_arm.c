@@ -2,7 +2,7 @@
 #define MoveMenuEntryCursor ov002_021e2250_usa_m2c_sweep_sp2p4_byte
 #define PlaceDisplayObjectAt target_0200ef78
 #define MoveDisplayObjectToObject target_0200f144
-#define PlayEntrySoundEffect_021e66b0 target_021e66b0
+#define PlayShopButtonSound target_021e66b0
 #define RefreshRankingTabs target_021e832c
 #define DrawSalesRanking target_021e8550
 /* NAMES END */
@@ -12,7 +12,7 @@ typedef int s32;
 /* Declared without prototypes, as the matched code was compiled. */
  PlaceDisplayObjectAt();
  MoveDisplayObjectToObject();
- PlayEntrySoundEffect_021e66b0();
+ PlayShopButtonSound();
  RefreshRankingTabs();
  DrawSalesRanking();
 extern s32 gShopEntryTab;
@@ -25,7 +25,7 @@ void MoveMenuEntryCursor(ShopScene *scene, MenuSprite *tab) {
     if (gShopEntryTab == tab->id) {
         return;
     }
-    PlayEntrySoundEffect_021e66b0(scene, tab, 0);
+    PlayShopButtonSound(scene, tab, 0);
     gShopEntryTab = (s32) tab->id;
     gShopSlot = 0;
     MoveDisplayObjectToObject(&scene->tabSprites[7], tab, 8, 4);

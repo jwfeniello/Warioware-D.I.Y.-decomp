@@ -2,14 +2,14 @@
 #define RegisterPartner ov005_021f9888_usa_ConfirmTransferRecordSlot
 #define gMessageBank target_021a2760
 #define Transfer_FindFriendIndex target_02026664
-#define Transfer_SetUniqueEntryAndFinalize target_020266c4
+#define Transfer_SetFriendAt target_020266c4
 #define SetMessageArg target_0200c250
 #define GetMessageString target_0200c3cc
 #define gNoCallback target_020bfc00
-#define GetTransferContext_020263b8 target_020263b8
-#define LookUpSaveRecordSlot target_0202669c
-#define Transfer_IsNetworkEntryFlag2Set target_02026634
-#define Transfer_ProcessStateUpdate target_020266d4
+#define GetTransferHolder target_020263b8
+#define Transfer_AddFriendRecord target_0202669c
+#define Transfer_IsFriendMutual target_02026634
+#define Transfer_DeleteFriend target_020266d4
 #define MemCopyAsm target_020956d8
 #define CountRegisteredFriend target_021f8634
 #define SaveFriendRoster target_021f8284
@@ -36,12 +36,12 @@ extern Action gCenterSteps[];
 extern unsigned char gMessageBank[], gCenterFriendsChanged;
 extern CenterWork *gCenterWork;
 extern int gCenterFriendRow, gCenterFriendPage;
-unsigned char *GetTransferContext_020263b8();
+unsigned char *GetTransferHolder();
 int Transfer_FindFriendIndex(unsigned char *worker, TransferFriend *),
-    LookUpSaveRecordSlot(unsigned char *worker, TransferFriend *, int *outIndex, int friendIndex, int probe),
-    Transfer_IsNetworkEntryFlag2Set(unsigned char *worker, int friendIndex);
-void Transfer_SetUniqueEntryAndFinalize(unsigned char *worker, TransferFriend *, int friendIndex),
-    Transfer_ProcessStateUpdate(unsigned char *worker, int friendIndex), /* deletes the friend */
+    Transfer_AddFriendRecord(unsigned char *worker, TransferFriend *, int *outIndex, int friendIndex, int probe),
+    Transfer_IsFriendMutual(unsigned char *worker, int friendIndex);
+void Transfer_SetFriendAt(unsigned char *worker, TransferFriend *, int friendIndex),
+    Transfer_DeleteFriend(unsigned char *worker, int friendIndex), /* deletes the friend */
     MemCopyAsm(unsigned char *, unsigned char *, int), CountRegisteredFriend(CenterScene *),
     SaveFriendRoster(CenterScene *), MemClear(unsigned char *, int),
     SetMessageArg(MenuTextBuffer *, int, unsigned char *), ExpandTextMarkers(MenuTextBuffer *, unsigned char *),
@@ -59,14 +59,14 @@ unsigned char *GetMessageString(unsigned char *, int);
  * closes the link. */
 extern "C" void RegisterPartner(CenterScene *scene) {
   int index = 0;
-  unsigned char *worker = GetTransferContext_020263b8();
+  unsigned char *worker = GetTransferHolder();
   int friendIndex = gCenterFriendRow + gCenterFriendPage * CENTER_FRIEND_PAGE;
   int old = Transfer_FindFriendIndex(worker, &CENTER_WIFI->partnerFriend),
       current = Transfer_FindFriendIndex(worker, &CENTER_WIFI->partnerToken);
   if (old == current)
     old = -1;
   if (old < 0 && current < 0) {
-    if (!LookUpSaveRecordSlot(worker, &CENTER_WIFI->partnerToken, &index, friendIndex, 0)) {
+    if (!Transfer_AddFriendRecord(worker, &CENTER_WIFI->partnerToken, &index, friendIndex, 0)) {
       MemCopyAsm((unsigned char *)scene->partnerName,
                       (unsigned char *)gCenterWork + CENTER_FRIEND_NAMES_OFFSET + friendIndex * SAVE_NAME_BYTES,
                       SAVE_NAME_BYTES);
@@ -74,17 +74,17 @@ extern "C" void RegisterPartner(CenterScene *scene) {
     }
   } else if (old >= 0 && current < 0) {
     index = old;
-    Transfer_SetUniqueEntryAndFinalize(worker, &CENTER_WIFI->partnerToken, old);
+    Transfer_SetFriendAt(worker, &CENTER_WIFI->partnerToken, old);
     gCenterFriendsChanged = 1;
   } else if (old < 0 && current >= 0) {
     index = current;
-    if (!Transfer_IsNetworkEntryFlag2Set(worker, current)) {
-      Transfer_SetUniqueEntryAndFinalize(worker, &CENTER_WIFI->partnerToken, current);
+    if (!Transfer_IsFriendMutual(worker, current)) {
+      Transfer_SetFriendAt(worker, &CENTER_WIFI->partnerToken, current);
       gCenterFriendsChanged = 1;
     }
   } else if (old != current) {
     index = current;
-    Transfer_ProcessStateUpdate(worker, old);
+    Transfer_DeleteFriend(worker, old);
     gCenterFriendsChanged = 1;
   }
   SaveFriendRoster(scene);

@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReleaseSceneResources_021dfc30 ov008_021dfc30_usa_ReleaseSceneResources
-#define ReleaseTileBuffer target_02008dec
+#define ReleaseTilemapCells target_02008dec
 #define ReleaseImageBuffer target_01ff8364
 #define gMessageBank target_021a2760
 #define FreeHeapLocked target_0200274c
@@ -28,7 +28,7 @@ struct MakerMaticControl {
 extern "C" {
 extern u8 gMessageBank[];
 void DestroySceneWidgetResources(MakerMatic *), ReleaseImageBuffer(CanvasSurface *),
-    ReleaseTileBuffer(BgLayer *), FreeHeapLocked(void *), ReleaseKeyboardSprites(Keyboard *),
+    ReleaseTilemapCells(BgLayer *), FreeHeapLocked(void *), ReleaseKeyboardSprites(Keyboard *),
     FreeMessageBank(u8 *, int);
 }
 
@@ -43,11 +43,11 @@ extern "C" void ReleaseSceneResources_021dfc30(MakerMatic *scene) {
     ReleaseImageBuffer(&scene->thumbnails[i]);
   for (int i = 0; i < MAKERMATIC_COMIC_PANELS; i++)
     ReleaseImageBuffer(&scene->comicPanels[i]);
-  ReleaseTileBuffer(&scene->canvasFrame);
-  ReleaseTileBuffer(&scene->windowFrames[0]);
-  ReleaseTileBuffer(&scene->windowFrames[1]);
-  ReleaseTileBuffer(&scene->windowFrames[2]);
-  ReleaseTileBuffer(&scene->backTilemap);
+  ReleaseTilemapCells(&scene->canvasFrame);
+  ReleaseTilemapCells(&scene->windowFrames[0]);
+  ReleaseTilemapCells(&scene->windowFrames[1]);
+  ReleaseTilemapCells(&scene->windowFrames[2]);
+  ReleaseTilemapCells(&scene->backTilemap);
   ((MakerMaticControl *)&scene->base.control)->release();
   if (scene->spriteFiles.files[0]) {
     FreeHeapLocked(scene->spriteFiles.files[0]);

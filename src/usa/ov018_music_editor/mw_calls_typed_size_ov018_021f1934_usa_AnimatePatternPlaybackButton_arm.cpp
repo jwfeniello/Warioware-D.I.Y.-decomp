@@ -2,7 +2,7 @@
 #define AnimateArrangementUndoButton ov018_021f1934_usa_AnimatePatternPlaybackButton
 #define PushMotionKeyframe target_0200d78c
 #define ClearMotion target_0200d814
-#define AnimatePromptTextFromTable target_02037cf8
+#define ShowTimedButtonHint target_02037cf8
 #define PlaySoundEffect target_02005ba4
 #define DynamicCast target_020b6384
 #define gTypeInfoCDisplayObject target_020c0544
@@ -21,7 +21,7 @@ u8 *GetArrayElement16(void *, int);
 int GetAnimationFrameCount(u8 *);
 void ClearMotion(u8 *),
     PushMotionKeyframe(u8 *, unsigned short, short, short, short, int, int),
-    AnimatePromptTextFromTable(ArrangementScene *, MusicWidget *, int, int),
+    ShowTimedButtonHint(ArrangementScene *, MusicWidget *, int, int),
     PlaySoundEffect(MusicSound *, int);
 }
 
@@ -72,7 +72,7 @@ extern "C" void AnimateArrangementUndoButton(ArrangementScene *scene, MusicWidge
     PushMotionKeyframe(button->motion, t, ANIM_AFTER_UNDO, 0, 0, 0, 9);
     PushMotionKeyframe(button->motion, end, -1, 0, 0, 0, 9);
     SET_CALLBACK(button, callbackA4, 49);
-    AnimatePromptTextFromTable(scene, widget, 1, 0);
+    ShowTimedButtonHint(scene, widget, 1, 0);
     PlaySoundEffect(&scene->soundEffects, SOUND_UNDO);
   } else if (scene->redoAvailable) {
     int t = DURATION(scene, ANIM_REDO_PRESS);
@@ -83,7 +83,7 @@ extern "C" void AnimateArrangementUndoButton(ArrangementScene *scene, MusicWidge
     PushMotionKeyframe(button->motion, t, ANIM_AFTER_REDO, 0, 0, 0, 9);
     PushMotionKeyframe(button->motion, end, -1, 0, 0, 0, 9);
     SET_CALLBACK(button, callbackA4, 48);
-    AnimatePromptTextFromTable(scene, widget, 2, 0);
+    ShowTimedButtonHint(scene, widget, 2, 0);
     PlaySoundEffect(&scene->soundEffects, SOUND_REDO);
   } else {
     unsigned short t = DURATION(scene, ANIM_NONE_PRESS);
@@ -92,7 +92,7 @@ extern "C" void AnimateArrangementUndoButton(ArrangementScene *scene, MusicWidge
     PushMotionKeyframe(button->motion, 0, ANIM_NONE_PRESS, 0, 0, 0, 1);
     PushMotionKeyframe(button->motion, t, ANIM_NONE, 0, 0, 0, 9);
     SET_CALLBACK(button, callbackA4, 47);
-    AnimatePromptTextFromTable(scene, widget, 0, 0);
+    ShowTimedButtonHint(scene, widget, 0, 0);
     PlaySoundEffect(&scene->soundEffects, SOUND_NONE);
   }
   scene->flags58 |= 128;

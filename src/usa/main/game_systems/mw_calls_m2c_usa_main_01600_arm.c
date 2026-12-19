@@ -61,6 +61,8 @@ void AdvanceTempoTiming(MicrogameTiming *timing, int elapsed) {
     timing->stepTime = timing->stepTime + elapsed;
 }
 
+/* Keeps `*value` between `min` and `max`; SelectScriptForSceneLevel limits the
+ * lesson number with it. */
 void ClampInt_02034dec(int *value, int min, int max) {
     if (*value < min) {
         *value = min;
@@ -70,7 +72,7 @@ void ClampInt_02034dec(int *value, int min, int max) {
     }
 }
 
-#define TUTORIAL_COMMON_BANK 0x19          /* the message bank every tutorial uses (LoadScriptMessageBank) */
+#define TUTORIAL_COMMON_BANK 0x19          /* the message bank every tutorial uses (LoadTutorialMessageBanks) */
 
 /* Ends the running tutorial script: frees its message banks and its file,
  * forgets the position and the calls, and lets the player use the buttons

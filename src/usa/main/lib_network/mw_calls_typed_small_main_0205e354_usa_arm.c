@@ -1,7 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gpiSendOrBufferString main_02060de8_usa_call
+#define gpiPeerPingReplyCallback main_02066b60_usa_call
+#define gpiProfilesTableCompare main_02066c54_usa_body
+#define gpiProfileMapCallback main_02067220_usa_call
 #define gsifree target_0205122c
 #define Strlen_020ab40c target_020ab40c
 #define ArrayFree target_0204f7b8
+#define gpiAppendStringToBufferLen target_02060af8
+#define gpiSendOrBufferStringLen target_02060ce8
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -12,9 +18,9 @@ typedef signed char s8;
 
 extern int ArrayFree();
 extern int gsifree();
-extern int target_02060af8();
+extern int gpiAppendStringToBufferLen();
 extern int target_02060b9c();
-extern int target_02060ce8();
+extern int gpiSendOrBufferStringLen();
 extern int Strlen_020ab40c();
 
 u32 main_0205e354_usa(u32 arg0, u32 arg1)
@@ -32,7 +38,7 @@ int  main_02060b9c_usa_call(int a1, int *a2, int a3)
   int v6;
 
   v6 = Strlen_020ab40c(a3);
-  return target_02060af8(a1, a2, a3, v6);
+  return gpiAppendStringToBufferLen(a1, a2, a3, v6);
 }
 
 u32 main_02060ce0_usa_call(void)
@@ -40,12 +46,12 @@ u32 main_02060ce0_usa_call(void)
     return 0u;
 }
 
-int  main_02060de8_usa_call(int *a1, int a2, int a3)
+int  gpiSendOrBufferString(int *a1, int a2, int a3)
 {
   int v6;
 
   v6 = Strlen_020ab40c(a3);
-  return target_02060ce8(a1, a2, a3, v6);
+  return gpiSendOrBufferStringLen(a1, a2, a3, v6);
 }
 
 int  main_02063b68_usa_call(int a1, int a2, int a3)
@@ -96,16 +102,16 @@ int  main_0206656c_usa_call(int *a1)
   return 0;
 }
 
-void main_02066b60_usa_call(void)
+void gpiPeerPingReplyCallback(void)
 {
 }
 
-int  main_02066c54_usa_body(u32 *a1, u32 *a2)
+int  gpiProfilesTableCompare(u32 *a1, u32 *a2)
 {
   return *a1 - *a2;
 }
 
-int  main_02067220_usa_call(int a1, int a2)
+int  gpiProfileMapCallback(int a1, int a2)
 {
   return (*(int ( **)(u32, int, u32))(a2 + 4))(*(u32 *)a2, a1, *(u32 *)(a2 + 8));
 }

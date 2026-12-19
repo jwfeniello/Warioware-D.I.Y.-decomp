@@ -1,39 +1,32 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CopyLinkPoolElement main_0201aa3c_usa_typed_bounded
-#define GetPoolElement target_0201aa14
+#define PushMpPacket main_0201aa3c_usa_typed_bounded
+#define GetMpPacketSlot target_0201aa14
 #define MpAssertFailed target_0201856c
 #define MemCopyAsm target_020956d8
 /* NAMES END */
-typedef unsigned int u32;
-typedef unsigned char u8;
+#include "wwdiy/multiplayer_calls.h"
 
-extern int GetPoolElement();
-extern void MpAssertFailed();
-extern void MemCopyAsm();
-
-int  CopyLinkPoolElement(void *a1, char a2, int a3, unsigned int a4)
+/* Puts a packet from `aid` into the ring of received packets. Returns 0 if
+ * there is no ring or it is full. */
+int PushMpPacket(MpSRMgr *manager, unsigned char aid, const void *packet, unsigned int size)
 {
-  int v9; 
-  unsigned int v10; 
-  int v11; 
+  unsigned slot;
+  unsigned char *data;
 
-  if ( *((u32 *)a1 + 3) == 0 )
+  if (manager->packetData == 0)
     return 0;
-  v9 = *((u32 *)a1 + 8);
-  if ( v9 == *((u32 *)a1 + 9) )
+  slot = manager->packetHead;
+  if (slot == manager->packetTail)
     return 0;
-  v10 = GetPoolElement(a1, *((u32 *)a1 + 8));
-  if ( a4 > *((u32 *)a1 + 7) )
+  data = GetMpPacketSlot(manager, manager->packetHead);
+  if (size > manager->packetSlotSize)
     MpAssertFailed(2228);
-  MemCopyAsm((void *)a3, v10, a4);
-  *(u8 *)(*((u32 *)a1 + 4) + v9) = a2;
-  *(u32 *)(*((u32 *)a1 + 5) + 4 * v9) = a4;
-  if ( *((u32 *)a1 + 9) >= *((u32 *)a1 + 6) )
-    *((u32 *)a1 + 9) = v9;
-  v11 = *((u32 *)a1 + 8) + 1;
-  *((u32 *)a1 + 8) = v11;
-  if ( v11 == *((u32 *)a1 + 6) )
-    *((u32 *)a1 + 8) = 0;
+  MemCopyAsm(packet, data, size);
+  manager->packetAids[slot] = aid;
+  manager->packetSizes[slot] = size;
+  if (manager->packetTail >= manager->packetSlots)   /* the ring was empty */
+    manager->packetTail = slot;
+  if (++manager->packetHead == manager->packetSlots)
+    manager->packetHead = 0;
   return 1;
 }
-

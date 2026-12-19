@@ -1,11 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetStreamEffect main_020060e8_usa_pointees
 #define LoadFile target_02001304
-#define StopSoundAndFreeBuffer target_020061c8
+#define StopStreamEffect target_020061c8
 #define AllocWithFlags target_02002730
 #define SetSoundParamsLocked target_0208f148
 #define MemFill32 target_02095568
 #define gStreamEffects target_020b7508
+#define str_Sound_NoiseData1_32k_bin target_020bff18
+#define str_Sound_NoiseData2_Grange_32k_bin target_020bff34
 /* NAMES END */
 #include "wwdiy/system.h"
 
@@ -13,15 +15,15 @@ int *LoadFile();
 int *AllocWithFlags();
 void SetSoundParamsLocked();
 void MemFill32();
-void StopSoundAndFreeBuffer();
+void StopStreamEffect();
 extern unsigned int gStreamEffects[SOUND_EFFECT_COUNT];  /* the effect callbacks, enum SoundEffect */
-extern char target_020bff18[];     /* "/Sound/NoiseData1_32k.bin" */
-extern char target_020bff34[];     /* "/Sound/NoiseData2_Grange_32k.bin" */
+extern char str_Sound_NoiseData1_32k_bin[];     /* "/Sound/NoiseData1_32k.bin" */
+extern char str_Sound_NoiseData2_Grange_32k_bin[];     /* "/Sound/NoiseData2_Grange_32k.bin" */
 
 #define EFFECT_WORK_SIZE 0x8000
 
 /* Selects the effect of the sound stream: stops the stream and frees the old
- * effect data (StopSoundAndFreeBuffer), installs the effect's callback with
+ * effect data (StopStreamEffect), installs the effect's callback with
  * sound->effect as its argument and resets its counter, then gives effects 0
  * and 5 a cleared 32 KB work area (its second half as `rate`) and effects 3
  * and 4 their noise file. Returns 0 for an effect out of range, else 1. */
@@ -30,7 +32,7 @@ int SetStreamEffect(SoundSystem *sound, int effect) {
     int *noise1;
     int *noise2;
 
-    StopSoundAndFreeBuffer();
+    StopStreamEffect();
     if ((effect < 0) || (effect >= SOUND_EFFECT_COUNT)) {
         return 0;
     }
@@ -48,12 +50,12 @@ int SetStreamEffect(SoundSystem *sound, int effect) {
         MemFill32(0, sound->effectBuffer, EFFECT_WORK_SIZE);
         break;
     case SOUND_EFFECT_NOISE:
-        noise1 = LoadFile(target_020bff18);
+        noise1 = LoadFile(str_Sound_NoiseData1_32k_bin);
         sound->effectBuffer = noise1;
         sound->effect.samples = (short *)noise1;
         break;
     case SOUND_EFFECT_DISTORT:
-        noise2 = LoadFile(target_020bff34);
+        noise2 = LoadFile(str_Sound_NoiseData2_Grange_32k_bin);
         sound->effectBuffer = noise2;
         sound->effect.samples = (short *)noise2;
         break;

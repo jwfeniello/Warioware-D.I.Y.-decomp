@@ -19,6 +19,8 @@
 #define LoadObjCharFile target_0200aff0
 #define SetSpriteAnimParams target_020118bc
 #define DrawPatternThumbnail target_02039a64
+#define str_RTHB_NCGR_P target_021e4248
+#define str_RTHO_NCGR_P target_021e4254
 #define gSaveManagerHigh target_021cad24
 #define gNoCallback target_020bfc00
 #define gSound target_020ca010
@@ -36,10 +38,10 @@
 #define SetRadioChangeHandler target_02011dbc
 #define ResumeTutorialScript target_02046d6c
 #define SetUpSceneBalloon target_02039d9c
-#define HideControlAndRefresh target_02045e50
+#define HideMask target_02045e50
 #define SetUpEventProcSprite target_02046ca8
 #define GetMessageString target_0200c3cc
-#define InitSceneMessageWindow target_02038de4
+#define StartSceneHelpText target_02038de4
 #define SelectRadioButton target_02011cc8
 #define IsRecordSongBlank target_021e2044
 #define IsRecordPatternUsed target_021dff98
@@ -53,6 +55,23 @@
 #define IsSaveFlag2ClearOrEditLocked target_02039dbc
 #define PlayMusicOnce target_02005f30
 #define StartDisplayFade target_02012198
+#define gRecordHomeFolder target_021e4224
+#define str_RTHB_NCLR target_021e4230
+#define str_RTHO_NCLR target_021e423c
+#define gRecordHomeScreenFile target_021e4260
+#define str_RTHB2_NSCR target_021e426c
+#define str_RTHO_NCER target_021e4278
+#define str_RTHO_NANR target_021e4284
+#define str_Menu_Misc_ov013 target_021e4290
+#define str_MBaseBWindow0_NCGR_ov013 target_021e429c
+#define str_MBaseWindow1_NSCR_ov013 target_021e42b0
+#define str_MBaseWindow2_NSCR_ov013 target_021e42c4
+#define InitPreviewSceneDisplay_data_021e3460 target_021e3460
+#define InitPreviewSceneDisplay_data_021e21ac target_021e21ac
+#define InitPreviewSceneDisplay_data_021e23ac target_021e23ac
+#define InitPreviewSceneDisplay_data_021e25ac target_021e25ac
+#define InitPreviewSceneDisplay_data_021e222c target_021e222c
+#define InitPreviewSceneDisplay_data_021e216c target_021e216c
 #define gPalettes target_021a0a6c
 #define gSubBg1 target_021a0b34
 #define gMainBg1 target_021a0ae4
@@ -96,12 +115,12 @@ void SetRadioChangeHandler(void *a, void *b, Vec2 v);
 int AddDisplayChild(void *a, void *b);
 int ResumeTutorialScript(void *a);
 void SetUpSceneBalloon(RecordHome *home);
-void HideControlAndRefresh(void *a);
+void HideMask(void *a);
 void SetSpriteAnimParams(void *a, int b, int c, int d);
 void SetControlVisibility(void *a, int b);
 void SetUpEventProcSprite(void *a, int b, int c, int d, int e);
 int GetMessageString(void *a, int b);
-void InitSceneMessageWindow(RecordHome *home, int b);
+void StartSceneHelpText(RecordHome *home, int b);
 void SelectRadioButton(void *a, int b);
 int IsRecordSongBlank(RecordHome *home);
 void SetSpriteAnimationIndex(void *a, int b);
@@ -122,36 +141,36 @@ void StartDisplayFade(void *a, int b, int c, int d, int e);
 extern u8 gMessageBank[];
 extern s32 gEditLock;
 /* File names (Menu/RTH and Menu/Misc). */
-extern u8 target_021e4224[];   /* "Menu/RTH" */
-extern u8 target_021e4230[];   /* "RTHB.NCLR" */
-extern u8 target_021e423c[];   /* "RTHO.NCLR" */
-extern u8 target_021e4248[];   /* "RTHB.NCGR.P" */
-extern u8 target_021e4254[];   /* "RTHO.NCGR.P" */
-extern u8 target_021e4260[];   /* "RTHB0.NSCR" */
-extern u8 target_021e426c[];   /* "RTHB2.NSCR" */
-extern u8 target_021e4278[];   /* "RTHO.NCER" */
-extern u8 target_021e4284[];   /* "RTHO.NANR" */
-extern u8 target_021e4290[];   /* "Menu/Misc" */
-extern u8 target_021e429c[];   /* "MBaseBWindow0.NCGR" */
-extern u8 target_021e42b0[];   /* "MBaseWindow1.NSCR" */
-extern u8 target_021e42c4[];   /* "MBaseWindow2.NSCR" */
+extern u8 gRecordHomeFolder[];   /* "Menu/RTH" */
+extern u8 str_RTHB_NCLR[];   /* "RTHB.NCLR" */
+extern u8 str_RTHO_NCLR[];   /* "RTHO.NCLR" */
+extern u8 str_RTHB_NCGR_P[];   /* "RTHB.NCGR.P" */
+extern u8 str_RTHO_NCGR_P[];   /* "RTHO.NCGR.P" */
+extern u8 gRecordHomeScreenFile[];   /* "RTHB0.NSCR" */
+extern u8 str_RTHB2_NSCR[];   /* "RTHB2.NSCR" */
+extern u8 str_RTHO_NCER[];   /* "RTHO.NCER" */
+extern u8 str_RTHO_NANR[];   /* "RTHO.NANR" */
+extern u8 str_Menu_Misc_ov013[];   /* "Menu/Misc" */
+extern u8 str_MBaseBWindow0_NCGR_ov013[];   /* "MBaseBWindow0.NCGR" */
+extern u8 str_MBaseWindow1_NSCR_ov013[];   /* "MBaseWindow1.NSCR" */
+extern u8 str_MBaseWindow2_NSCR_ov013[];   /* "MBaseWindow2.NSCR" */
 /* The page background files: gRecordHomeHandlers[HOME_PAGE_BACKGROUND_FILES]. */
-extern void *target_021e3460[];
+extern void *InitPreviewSceneDisplay_data_021e3460[];
 extern BgLayer target_021a0b0c;  /* gBgLayers[3], main BG3 */
 /* Layout tables of the sprite arrays (ArrangementLayout records of
  * wwdiy/music_editor.h, 0x40 bytes each). */
-extern u8 target_021e21ac[];   /* pageTabs */
+extern u8 InitPreviewSceneDisplay_data_021e21ac[];   /* pageTabs */
 extern u8 target_021e3a64[];   /* menuButtons */
 extern u8 target_021e3b64[];   /* bars */
 extern u8 target_021e3664[];   /* titleSprites */
 extern u8 target_021e35e4[];   /* makeButton */
 extern u8 target_021e36e4[];   /* editButtons */
 extern u8 target_021e3624[];   /* nameButton */
-extern u8 target_021e23ac[];   /* topSprites */
-extern u8 target_021e25ac[];   /* patternSprites */
-extern u8 target_021e222c[];   /* timeDigits */
+extern u8 InitPreviewSceneDisplay_data_021e23ac[];   /* topSprites */
+extern u8 InitPreviewSceneDisplay_data_021e25ac[];   /* patternSprites */
+extern u8 InitPreviewSceneDisplay_data_021e222c[];   /* timeDigits */
 extern SceneCallback gRecordHomeHandlers[];
-extern u8 target_021e216c[];   /* scriptSprite's layout */
+extern u8 InitPreviewSceneDisplay_data_021e216c[];   /* scriptSprite's layout */
 extern RecordFile *gSaveWriteRecord;
 extern SaveManagerHigh gSaveManagerHigh;
 extern Vec2 gNoCallback;
@@ -178,9 +197,9 @@ struct SceneClass : SceneHead, SceneControlBase {};
 #define SAVE_MANAGER_WORD(offset) (*(s32 *)((u8 *)&gSaveManagerHigh + (offset) - SAVE_MANAGER_HIGH))
 
 #define LOAD_BG_PALETTE(target) LoadPaletteFile(&gPalettes[GetPaletteIndexForTarget(target)], \
-    target_021e4230, 0)
+    str_RTHB_NCLR, 0)
 #define LOAD_OBJ_PALETTE(target) LoadPaletteFile(&gPalettes[GetPaletteIndexForTarget(target)], \
-    target_021e423c, 0)
+    str_RTHO_NCLR, 0)
 
 /* Attaches a sprite array to its list with its layout table. */
 #define ATTACH_SPRITES(list, array, layouts, count) \
@@ -213,16 +232,16 @@ extern "C" void InitPreviewSceneDisplay(RecordHome *home)
     if (gEditLock == RECORD_HOME_EDIT_READ_ONLY)
         gScreens[SCREEN_SUB].layers &= ~SCREEN_LAYER_BG1;
     ApplyDisplaySettings(gScreens);
-    SetRomDirectory(target_021e4224);
+    SetRomDirectory(gRecordHomeFolder);
 
     LOAD_BG_PALETTE(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG);
     LOAD_BG_PALETTE(GRAPHICS_SUB_ENGINE | GRAPHICS_BG);
     LOAD_OBJ_PALETTE(GRAPHICS_MAIN_ENGINE | GRAPHICS_OBJ);
     LOAD_OBJ_PALETTE(GRAPHICS_SUB_ENGINE | GRAPHICS_OBJ);
-    LoadCharacterGraphicsFile(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG, target_021e4248, 0, 1);
-    LoadCharacterGraphicsFile(GRAPHICS_SUB_ENGINE | GRAPHICS_BG, target_021e4248, 0, 1);
-    LoadObjCharFile(GRAPHICS_MAIN_ENGINE, target_021e4254, 0, 1);
-    LoadObjCharFile(GRAPHICS_SUB_ENGINE, target_021e4254, 0, 1);
+    LoadCharacterGraphicsFile(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG, str_RTHB_NCGR_P, 0, 1);
+    LoadCharacterGraphicsFile(GRAPHICS_SUB_ENGINE | GRAPHICS_BG, str_RTHB_NCGR_P, 0, 1);
+    LoadObjCharFile(GRAPHICS_MAIN_ENGINE, str_RTHO_NCGR_P, 0, 1);
+    LoadObjCharFile(GRAPHICS_SUB_ENGINE, str_RTHO_NCGR_P, 0, 1);
 
     ResetBackgroundLayers(gBgLayers);
     SetTilemapFormatAndSize(&gSubBg1, 3, 0);
@@ -240,20 +259,20 @@ extern "C" void InitPreviewSceneDisplay(RecordHome *home)
     FillTilemapRange(&gSubBg0, 0);
     FillTilemapRange(&gSubBg1, 0);
     FillTilemapRange(&gSubBg2, 0);
-    LoadScreenTilemap(gBgLayers, target_021e4260, 0, 0);
-    LoadScreenTilemap(&gSubBg0, target_021e426c, 0, 0);
+    LoadScreenTilemap(gBgLayers, gRecordHomeScreenFile, 0, 0);
+    LoadScreenTilemap(&gSubBg0, str_RTHB2_NSCR, 0, 0);
     gBgLayers[0].visible = 1;
     gBgLayers[4].visible = 1;
 
     for (int page = 0; page < RECORD_HOME_PAGES; page++)
-        LoadScreenTilemap(home->pageBackgrounds[page], target_021e3460[page], 0, 0);
+        LoadScreenTilemap(home->pageBackgrounds[page], InitPreviewSceneDisplay_data_021e3460[page], 0, 0);
 
-    home->sprites.files[0] = (void *)LoadCellBankFile(&home->sprites.cells, target_021e4278, 0);
-    home->sprites.files[1] = (void *)LoadAnimationBankFile(&home->sprites.animations, target_021e4284, 0);
-    SetRomDirectory(target_021e4290);
-    LoadCanvasCharFileWithFormat(&home->windowImage, target_021e429c, 0, 0);
-    LoadScreenTilemap(home->windowFrame, target_021e42b0, 0, 0);
-    LoadScreenTilemap(home->windowFrameAlt, target_021e42c4, 0, 0);
+    home->sprites.files[0] = (void *)LoadCellBankFile(&home->sprites.cells, str_RTHO_NCER, 0);
+    home->sprites.files[1] = (void *)LoadAnimationBankFile(&home->sprites.animations, str_RTHO_NANR, 0);
+    SetRomDirectory(str_Menu_Misc_ov013);
+    LoadCanvasCharFileWithFormat(&home->windowImage, str_MBaseBWindow0_NCGR_ov013, 0, 0);
+    LoadScreenTilemap(home->windowFrame, str_MBaseWindow1_NSCR_ov013, 0, 0);
+    LoadScreenTilemap(home->windowFrameAlt, str_MBaseWindow2_NSCR_ov013, 0, 0);
 
     ClearVramTile(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG | 0, 0);
     ClearVramTile(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG | 1, 0);
@@ -265,7 +284,7 @@ extern "C" void InitPreviewSceneDisplay(RecordHome *home)
     ClearVramTile(GRAPHICS_SUB_ENGINE | GRAPHICS_BG | 3, 0);
     ClearVramTile(GRAPHICS_SUB_ENGINE | GRAPHICS_BG | 3, 1);
 
-    AddRadioButtonArray(&home->pageTabGroup, home->pageTabs, target_021e21ac, RECORD_HOME_PAGES,
+    AddRadioButtonArray(&home->pageTabGroup, home->pageTabs, InitPreviewSceneDisplay_data_021e21ac, RECORD_HOME_PAGES,
                                     RECEIVER(home), home->sprites.cells, home->sprites.animations, 0);
     ATTACH_SPRITES(menuList, home->menuButtons, target_021e3a64, RECORD_HOME_MENU_BUTTONS);
     ATTACH_SPRITES(barList, home->bars, target_021e3b64, RECORD_HOME_BARS);
@@ -273,9 +292,9 @@ extern "C" void InitPreviewSceneDisplay(RecordHome *home)
     ATTACH_SPRITES(makeList, &home->makeButton, target_021e35e4, 1);
     ATTACH_SPRITES(editList, home->editButtons, target_021e36e4, 2);
     ATTACH_SPRITES(nameList, &home->nameButton, target_021e3624, 1);
-    ATTACH_SPRITES(topList, home->topSprites, target_021e23ac, RECORD_HOME_TOP_SPRITES);
-    ATTACH_SPRITES(patternList, home->patternSprites, target_021e25ac, RECORD_HOME_PATTERN_SPRITES);
-    ATTACH_SPRITES(timeList, home->timeDigits, target_021e222c, RECORD_HOME_TIME_DIGITS);
+    ATTACH_SPRITES(topList, home->topSprites, InitPreviewSceneDisplay_data_021e23ac, RECORD_HOME_TOP_SPRITES);
+    ATTACH_SPRITES(patternList, home->patternSprites, InitPreviewSceneDisplay_data_021e25ac, RECORD_HOME_PATTERN_SPRITES);
+    ATTACH_SPRITES(timeList, home->timeDigits, InitPreviewSceneDisplay_data_021e222c, RECORD_HOME_TIME_DIGITS);
 
     {
         Vec2 handler;
@@ -308,13 +327,13 @@ extern "C" void InitPreviewSceneDisplay(RecordHome *home)
     if (ResumeTutorialScript(&home->script)) {
         RecordHomeSprite *sprite;
         SetUpSceneBalloon(home);
-        HideControlAndRefresh(&home->scriptText);
+        HideMask(&home->scriptText);
         home->scriptText.receiver = RECEIVER(home);
         SetSpriteAnimParams(&home->scriptSprite, home->sprites.cells, home->sprites.animations, 0);
         sprite = &home->scriptSprite;
         /* Virtual slot 14 (vtable + 0x38), given a layout table and the
          * receiver; probably attaches the sprite to its layout. */
-        (*(void (**)(void *, void *, void *))(*(u8 **)sprite + 0x38))(sprite, target_021e216c, RECEIVER(home));
+        (*(void (**)(void *, void *, void *))(*(u8 **)sprite + 0x38))(sprite, InitPreviewSceneDisplay_data_021e216c, RECEIVER(home));
         SetControlVisibility(&home->scriptSprite, 0);
         home->scriptSprite.unknown18 = 1;
         SetUpEventProcSprite(&home->script, home->sprites.cells, home->sprites.animations, 0, 0xc4);
@@ -328,7 +347,7 @@ extern "C" void InitPreviewSceneDisplay(RecordHome *home)
         home->script.unknownD8 = 0x200;
     }
 
-    InitSceneMessageWindow(home, GetMessageString(gMessageBank, RECORD_HOME_MSG_SONG_HELP));
+    StartSceneHelpText(home, GetMessageString(gMessageBank, RECORD_HOME_MSG_SONG_HELP));
     RECORD_HOME_HELP(home)->changed = 1;
     SetControlVisibility(&home->barList, 1);
     SetControlVisibility(&home->titleList, 0);

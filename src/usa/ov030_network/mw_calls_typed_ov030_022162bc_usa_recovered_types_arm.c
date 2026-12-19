@@ -1,15 +1,18 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWC_AC_Destroy target_0220c66c
 #define ProcessWdsInfo target_0220f920
+#define DWCi_WdsScan_Stop target_0220fc58
+#define DWC_AC_CleanupGetWDSInfo target_0220fc74
 /* NAMES END */
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern int target_0220c66c();
+extern int DWC_AC_Destroy();
 extern int ProcessWdsInfo();
 extern u8 target_02252850[];
-extern void target_0220fc58();
-extern void target_0220fc74();
+extern void DWCi_WdsScan_Stop();
+extern void DWC_AC_CleanupGetWDSInfo();
 
 int  ov030_022162bc_usa_recovered_types()
 {
@@ -29,7 +32,7 @@ int  ov030_022162bc_usa_recovered_types()
     v4 = *(u32 *)((*(u32 *)(target_02252850 + 0x4)) + 16);
     if ( v4 == 1 )
     {
-      target_0220fc58();
+      DWCi_WdsScan_Stop();
       *(u32 *)((*(u32 *)(target_02252850 + 0x4)) + 16) = 5;
       return 0;
     }
@@ -39,7 +42,7 @@ int  ov030_022162bc_usa_recovered_types()
       if ( v5 == 1 )
         return 0;
       if ( (unsigned int)(v5 - 2) <= 2 )
-        target_0220fc74();
+        DWC_AC_CleanupGetWDSInfo();
     }
     (*(u32 *)(target_02252850 + 0x4)) = 0;
     return 1;
@@ -47,7 +50,7 @@ int  ov030_022162bc_usa_recovered_types()
   else
   {
     *(u16 *)((*(u32 *)(target_02252850 + 0x4)) + 4) = 5;
-    if ( target_0220c66c() != 0 )
+    if ( DWC_AC_Destroy() != 0 )
     {
       (*(u32 *)(target_02252850 + 0x4)) = 0;
       return 1;

@@ -20,7 +20,6 @@ void *AllocWithFlags();
  * points, the ones FloodFillStep works on and the ones for its next call;
  * buffers[2] has a byte per pixel, 0 until the fill has looked at it; the
  * word at 0x74 is the colour under the first point, which is replaced. */
-#define REPLACED_COLOR(c) (*(int *)(c)->pad74)
 
 /* Sets up a flood fill from (x, y) for FloodFillStep, with
  * the brush's pattern or, without one, `color`: frees the old buffers, and
@@ -63,7 +62,7 @@ void InitCanvasFloodFill(CanvasBitmap *canvas, int x, int y, int color, unsigned
     canvas->buffers[0] = AllocWithFlags(FILL_LIST_SIZE, 0);
     canvas->buffers[1] = AllocWithFlags(FILL_LIST_SIZE, 0);
     canvas->buffers[2] = AllocWithFlags(CANVAS_BYTES(canvas), 0);
-    REPLACED_COLOR(canvas) = GetCanvasPixel(canvas, x, y);
+    canvas->replacedColor = GetCanvasPixel(canvas, x, y);
     canvas->fillColor = color;
     MemFill32(0, canvas->buffers[2], CANVAS_BYTES(canvas));
     ((short *)canvas->buffers[1])[0] = x;

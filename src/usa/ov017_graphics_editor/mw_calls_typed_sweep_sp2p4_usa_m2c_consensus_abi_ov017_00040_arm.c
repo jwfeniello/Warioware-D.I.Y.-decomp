@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CycleGraphicsSubModeButton ov017_021ea8ec_usa_m2c_consensus_abi_sweep_sp2p4_byte
 #define ShowButtonStateAndPlaySound target_02037bd4
-#define AnimatePromptTextFromTable target_02037cf8
+#define ShowTimedButtonHint target_02037cf8
 #define WrapValueToRange target_021e98b0
 #define BuildTextToolImage target_021f0d50
 /* NAMES END */
@@ -15,7 +15,7 @@ typedef unsigned long long u64;
 
 extern u64 target_020b3f68_pair();
 void ShowButtonStateAndPlaySound(void *, void *, u8, s32, s32);
-void AnimatePromptTextFromTable(void *, void *, s32, s32);
+void ShowTimedButtonHint(void *, void *, s32, s32);
 void WrapValueToRange(s32 *, s32, s32);
 void BuildTextToolImage(void *, s32);
 
@@ -32,5 +32,5 @@ void CycleGraphicsSubModeButton(GraphicsEditor *editor, s32 button) {
     BuildTextToolImage(editor, 0x38);
     charSet = editor->textCharSet;
     ShowButtonStateAndPlaySound(editor, (void *) button, 0U, (REMAINDER(charSet + 2, 3) * 2) + 1, charSet);
-    AnimatePromptTextFromTable(editor, (void *) button, editor->textCharSet, 0);
+    ShowTimedButtonHint(editor, (void *) button, editor->textCharSet, 0);
 }

@@ -8,7 +8,7 @@
 #define gShipShowIntro target_020c0b54
 #define gShipKind target_021a2c90
 #define gShipPlaced target_021a2ca0
-#define CloseSceneFileAndWaitDevice target_0202c1a4
+#define FinishCreationLoad target_0202c1a4
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
@@ -20,7 +20,7 @@ extern "C" {
  * byte data_020c0b54). */
 extern u8 gSaveManager[], gSaveWorkBuffer[], gKeyInput[], gShipShowIntro;
 extern int gEditLock, gShopKind, gShipKind, gShipPlaced;
-void CloseSceneFileAndWaitDevice(u8 *, u8 *), ReturnToPreviousScene(void *);
+void FinishCreationLoad(u8 *, u8 *), ReturnToPreviousScene(void *);
 }
 
 /* Done callback of the fade after the item was placed (step 85, from
@@ -29,7 +29,7 @@ void CloseSceneFileAndWaitDevice(u8 *, u8 *), ReturnToPreviousScene(void *);
  * to the screen that opened the shop. When gEditLock is 3, gKeyInput's
  * byte 0x78 is set. */
 extern "C" void EndShopPlaced(ShopScene *scene) {
-  CloseSceneFileAndWaitDevice(gSaveManager, gSaveWorkBuffer);
+  FinishCreationLoad(gSaveManager, gSaveWorkBuffer);
   ReturnToPreviousScene(scene->base.manager);
   int lock = gEditLock;
   int kind = gShopKind;

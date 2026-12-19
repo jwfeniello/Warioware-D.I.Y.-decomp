@@ -11,7 +11,7 @@
 #define RestoreSongNoteBackup target_021e9918
 #define RefreshScoreNoteSprites target_021ea7ec
 #define RefreshPatternOverview target_021eac94
-#define AnimatePromptTextFromTable target_02037cf8
+#define ShowTimedButtonHint target_02037cf8
 #define MarkNoteEditorEdited target_021e9834
 #define ClearMovedNotes target_021e99a8
 #define PasteSelectedNotes target_021e9dac
@@ -29,7 +29,7 @@ typedef unsigned char u8;
 SetSpriteAnimationIndex();
 StartWidgetMotionAnimated();
 ShowButtonStateAndPlaySound();
-AnimatePromptTextFromTable();
+ShowTimedButtonHint();
 StartPanelScrollTracks();
 SaveUndoPattern();
 MarkNoteEditorEdited();
@@ -51,7 +51,7 @@ extern s32 gMusicEditTrack;
  * icon (panelWidgets[4]). */
 void HandleSoundEditorPasteNotes_021e6724(NoteEditor *editor, MusicWidget *button) {
     ShowButtonStateAndPlaySound(editor, button, 0U, 1, 0);
-    AnimatePromptTextFromTable(editor, button, 0, 0);
+    ShowTimedButtonHint(editor, button, 0, 0);
     SaveUndoPattern(editor);
     MarkNoteEditorEdited(editor);
     PasteSelectedNotes(editor);

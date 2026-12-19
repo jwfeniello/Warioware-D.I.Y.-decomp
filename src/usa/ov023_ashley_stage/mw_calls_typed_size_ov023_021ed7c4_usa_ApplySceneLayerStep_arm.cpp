@@ -2,8 +2,8 @@
 #define ShowAshleySceneryStep ov023_021ed7c4_usa_ApplySceneLayerStep
 #define gScreens target_020c94f4
 #define LoadPaletteFromBuffer target_02007b0c
-#define LoadSceneBackgroundCharData target_02008a28
-#define LoadTileResourceAt target_02008fac
+#define LoadCharacterGraphicsMemory target_02008a28
+#define CopyWholeTilemap target_02008fac
 /* NAMES END */
 #include "wwdiy/ashley_stage.h"
 
@@ -23,10 +23,10 @@ extern "C" void ShowAshleySceneryStep(AshleyStage *stage, int ticks, AshleyStep 
         } else if (stage->shownMainBg2 != picture) {
           LoadPaletteFromBuffer(STAGE_PALETTE(TARGET_MAIN_BG),
                                 gAshleyPalettes[gAshleyMainPictures[picture].palette], 0);
-          LoadSceneBackgroundCharData(TARGET_MAIN_BG2,
+          LoadCharacterGraphicsMemory(TARGET_MAIN_BG2,
                                       gAshleyCharacters[gAshleyMainPictures[picture].characters],
                                       0, 1);
-          LoadTileResourceAt(&gMainBg2, 0, &stage->mainScreens[picture]);
+          CopyWholeTilemap(&gMainBg2, 0, &stage->mainScreens[picture]);
           gScreens[SCREEN_MAIN].layers |= SCREEN_LAYER_BG2;
           stage->shownMainBg2 = picture;
         }
@@ -39,10 +39,10 @@ extern "C" void ShowAshleySceneryStep(AshleyStage *stage, int ticks, AshleyStep 
         } else if (stage->shownSubBg2 != picture) {
           LoadPaletteFromBuffer(STAGE_PALETTE(TARGET_SUB_BG),
                                 gAshleyPalettes[gAshleySubPictures[picture].palette], 0);
-          LoadSceneBackgroundCharData(TARGET_SUB_BG2,
+          LoadCharacterGraphicsMemory(TARGET_SUB_BG2,
                                       gAshleyCharacters[gAshleySubPictures[picture].characters],
                                       0, 1);
-          LoadTileResourceAt(&gSubBg2, 0, &stage->subScreens[picture]);
+          CopyWholeTilemap(&gSubBg2, 0, &stage->subScreens[picture]);
           gScreens[SCREEN_SUB].layers |= SCREEN_LAYER_BG2;
           stage->shownSubBg2 = picture;
         }

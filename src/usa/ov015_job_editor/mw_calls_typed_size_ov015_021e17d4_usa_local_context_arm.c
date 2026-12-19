@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RestoreJobPartIfEmpty ov015_021e17d4_usa_local_context
+#define RestoreJobPartIfEmpty_bss_021c53a4 target_021c53a4
 #define IsObjectFrameAreaEmpty target_0202d090
 #define CopyObjectFrameTiles target_0202fd88
 #define GetJobPart target_021e1a2c
@@ -10,7 +11,7 @@ typedef unsigned int u32;
 
 /* The part flags of the game being worked on: gSaveManager.workBuffers[1]
  * + GAME_PART_UNPAINTED (wwdiy/microgame.h), 1 while a part is unpainted. */
-extern char target_021c53a4;
+extern char RestoreJobPartIfEmpty_bss_021c53a4;
 extern int IsObjectFrameAreaEmpty();
 extern int CopyObjectFrameTiles();
 extern int GetJobPart();
@@ -31,6 +32,6 @@ void RestoreJobPartIfEmpty(JobEditor *editor, int index, unsigned int unused2,
   if (!IsObjectFrameAreaEmpty((*game), part->object, part->animation, part->frame,
                        part->x, part->y, part->width, part->height))
     return;
-  (&target_021c53a4)[index] = 1;
+  (&RestoreJobPartIfEmpty_bss_021c53a4)[index] = 1;
   CopyObjectFrameTiles((*game), editor->originalGame, part->object, part->animation, part->frame);
 }

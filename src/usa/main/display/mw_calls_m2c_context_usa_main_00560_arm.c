@@ -2,12 +2,13 @@
 #define ConstructDisplayFade main_02011f90_usa_context
 #define ConstructDisplayObject target_0200dc94
 #define SetControlVisibility target_0200ea20
+#define gDisplayFadeVtable target_020c064c
 /* NAMES END */
 #include "wwdiy/display.h"
 
 void ConstructDisplayObject();
 void SetControlVisibility();
-extern int target_020c064c;                /* CDisplayObjectFade's vtable */
+extern int gDisplayFadeVtable;                /* CDisplayObjectFade's vtable */
 
 #define DEFAULT_FADE_FRAMES 16
 
@@ -16,7 +17,7 @@ extern int target_020c064c;                /* CDisplayObjectFade's vtable */
  * takes every touch. */
 DisplayFade *ConstructDisplayFade(DisplayFade *fade) {
     ConstructDisplayObject(fade);
-    *(int **)fade = &target_020c064c;
+    *(int **)fade = &gDisplayFadeVtable;
     fade->screens = DISPLAY_FADE_BOTH;
     fade->mode = DISPLAY_FADE_NONE;
     fade->duration = DEFAULT_FADE_FRAMES;

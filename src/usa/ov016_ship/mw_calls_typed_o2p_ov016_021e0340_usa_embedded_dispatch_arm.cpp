@@ -3,7 +3,7 @@
 #define FreeHeapLocked target_0200274c
 #define gMessageBank target_021a2760
 #define ReleaseImageBuffer target_01ff8364
-#define ReleaseTileBuffer target_02008dec
+#define ReleaseTilemapCells target_02008dec
 #define FreeMessageBank target_0200c390
 #define DestroySceneWidgetResources target_02035ad4
 #define ReleaseKeyboardSprites target_0203b2e8
@@ -13,7 +13,7 @@
 extern "C" unsigned char gMessageBank[];
 extern "C" void ReleaseImageBuffer(CanvasSurface *);
 extern "C" void FreeHeapLocked(void *);
-extern "C" void ReleaseTileBuffer(BgLayer *);
+extern "C" void ReleaseTilemapCells(BgLayer *);
 extern "C" void FreeMessageBank(unsigned char *, int);
 extern "C" void DestroySceneWidgetResources(ShipScreen *);
 extern "C" void ReleaseKeyboardSprites(Keyboard *);
@@ -69,10 +69,10 @@ extern "C" void ReleaseShipScreenResources(ShipScreen *ship) {
     ReleaseImageBuffer(&ship->helpImage);
     i = 0;
     do {
-        ReleaseTileBuffer(&ship->tilemaps[i]);
+        ReleaseTilemapCells(&ship->tilemaps[i]);
         i += 1;
     } while (i < SHIP_TILEMAPS);
-    ReleaseTileBuffer(&ship->windowTilemap);
+    ReleaseTilemapCells(&ship->windowTilemap);
     ((CallTable20 *)&ship->packageCase)->releaseResources();
     ((CallTable9 *)&ship->base.control)->releaseChildren();
     if (ship->sprites[0].files[0] != 0) {

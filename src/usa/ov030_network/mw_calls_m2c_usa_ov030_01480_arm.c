@@ -2,6 +2,7 @@
 #define NNS_FndDestroyExpHeap target_02087ebc
 #define EnableIrqMask target_0209281c
 #define HaltForever target_02094ec0
+#define DWCi_TSKlDelete target_02244c28
 #define NNS_FndAllocFromExpHeapEx target_02087ec8
 #define DisableIrqMask target_0209284c
 /* NAMES END */
@@ -18,7 +19,7 @@ typedef s32 M2C_UNK;
  EnableIrqMask();
  HaltForever();
  target_022438d8();
- target_02244c28();
+ DWCi_TSKlDelete();
 extern s32 target_022557e8;
 extern void *target_022557e0;
 s32 NNS_FndAllocFromExpHeapEx();
@@ -40,7 +41,7 @@ void ov030_02242c38_usa_m2c(u8 *arg0, void *arg1) {
         return;
     }
     M2C_FIELD(arg1, s8 *, 9) = 0;
-    target_02244c28(1, arg0);
+    DWCi_TSKlDelete(1, arg0);
 }
 
 void ov030_022429a8_usa_m2c(void) {

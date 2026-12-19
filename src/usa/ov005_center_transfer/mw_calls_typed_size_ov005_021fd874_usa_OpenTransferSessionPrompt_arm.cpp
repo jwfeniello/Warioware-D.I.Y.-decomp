@@ -8,7 +8,7 @@
 #define gMpMgr target_021a2b34
 #define PlaySoundEffect target_02005ba4
 #define SetSignalShown target_02201bec
-#define RequestChannelTransition target_0201def8
+#define EndMpChildSession target_0201def8
 #define ConnectToChosenParent target_0201e050
 #define StopWatchingLink target_021fff00
 #define WatchLink target_021fff34
@@ -23,7 +23,7 @@ extern MpMgr *gMpMgr;
 int GetMessageString(unsigned char *, int);
 int IsInStore(CenterScene *);
 void PlaySoundEffect(unsigned char *, int), SetSignalShown(CenterScene *, int, int),
-    RequestChannelTransition(MpMgr *),                 /* stops searching */
+    EndMpChildSession(MpMgr *),                 /* stops searching */
     ConnectToChosenParent(MpMgr *), StopWatchingLink(CenterScene *),
     WatchLink(CenterScene *, int watch, int needPartner, SceneCallback onLost),
     ShowWindowText(CenterScene *, int text, void *, BgLayer *),
@@ -40,7 +40,7 @@ extern "C" void PressPartnerOk(CenterScene *scene) {
   PlaySoundEffect(scene->soundA, SOUND_WAITING);
   SetSignalShown(scene, 1, 0);
   if (scene->isHost) {
-    RequestChannelTransition(session);
+    EndMpChildSession(session);
     WatchLink(scene, 1, 0, gCenterSteps[193] /* StartPartnerSearch */);
     scene->requestStep = gCenterSteps[195] /* HostWaitForPartner */;
     scene->timer = 0;

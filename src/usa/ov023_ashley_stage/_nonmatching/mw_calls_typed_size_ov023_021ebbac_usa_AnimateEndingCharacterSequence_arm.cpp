@@ -2,18 +2,18 @@
 #define AshleyStage_UpdateLevelUp ov023_021ebbac_usa_AnimateEndingCharacterSequence
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimationIndex target_0200aa2c
-#define SetAnimationIfChanged target_0200aa6c
+#define SetSpriteAnimationIfChanged target_0200aa6c
 #define LoadPaletteFromBuffer target_02007b0c
-#define LoadSceneBackgroundCharData target_02008a28
-#define LoadTileResourceAt target_02008fac
+#define LoadCharacterGraphicsMemory target_02008a28
+#define CopyWholeTilemap target_02008fac
 #define PlaySoundIfEnabled target_02005b84
 #define QueueObjCharData target_0200b1c0
 #define ShowAshleySceneryStep target_021ed7c4
 #define ShowAshleyFigureStep target_021ed69c
 #define LinearInterpolate target_0200c4b8
 #define PlaySoundEffect target_02005ba4
-#define SetSpritePosition_021e920c target_021e920c
-#define IsTouchDown target_020059d8
+#define SetStageSpritePosition_ov023 target_021e920c
+#define WasTouchPressed target_020059d8
 #define gScreens target_020c94f4
 #define gOamSystem target_021a0b70
 #define gPlayMaxLives target_021a2c44
@@ -27,14 +27,14 @@
 
 extern "C" {
 void PlaySoundIfEnabled(void *, int), PlaySoundEffect(void *, int),
-    SetAnimationIfChanged(void *, int), SetSpriteAnimationIndex(void *, int),
+    SetSpriteAnimationIfChanged(void *, int), SetSpriteAnimationIndex(void *, int),
     SetControlVisibility(void *, int), LoadPaletteFromBuffer(PaletteBuffer *, void *, int),
     QueueObjCharData(OamSystem *, int, void *, int, int),
     ShowAshleySceneryStep(AshleyStage *, int, AshleyStep *, int),
     ShowAshleyFigureStep(AshleyStage *, int, AshleyStep *, int),
-    LoadSceneBackgroundCharData(int, void *, int, int), LoadTileResourceAt(BgLayer *, int, BgLayer *),
-    SetSpritePosition_021e920c(SceneSprite *, short, short);
-int IsTouchDown(void *touchInput),  // nonzero: the screen is touched, probably
+    LoadCharacterGraphicsMemory(int, void *, int, int), CopyWholeTilemap(BgLayer *, int, BgLayer *),
+    SetStageSpritePosition_ov023(SceneSprite *, short, short);
+int WasTouchPressed(void *touchInput),  // nonzero: the screen is touched, probably
     GetPaletteIndexForTarget(int), LinearInterpolate(int, int, int, int, int);
 }
 
@@ -76,11 +76,11 @@ extern "C" void AshleyStage_UpdateLevelUp(AshleyStage *stage, int time) {
     ShowAshleySceneryStep(stage, ticks, gAshleyIdleScenery, ASHLEY_IDLE_SCENERY_STEPS);
     ShowAshleyFigureStep(stage, ticks, gAshleyIdleFigure, ASHLEY_IDLE_FIGURE_STEPS);
     if (ticks >= 24) {
-      SetAnimationIfChanged(stage->name.image, ASHLEY_MAIN_NAME_IN);
+      SetSpriteAnimationIfChanged(stage->name.image, ASHLEY_MAIN_NAME_IN);
       SetControlVisibility(&stage->name, 1);
     }
     if (ticks >= 108) {
-      SetAnimationIfChanged(stage->name.image, ASHLEY_MAIN_NAME_OUT);
+      SetSpriteAnimationIfChanged(stage->name.image, ASHLEY_MAIN_NAME_OUT);
       brightness = LinearInterpolate(ticks, 108, 119, 0, STAGE_BLACK);
     }
     break;
@@ -102,21 +102,21 @@ extern "C" void AshleyStage_UpdateLevelUp(AshleyStage *stage, int time) {
           SetControlVisibility(&stage->mask, 0);
           break;
         case 1:
-          SetAnimationIfChanged(stage->mask.image, ASHLEY_BOUTIQUE_FACE_1);
+          SetSpriteAnimationIfChanged(stage->mask.image, ASHLEY_BOUTIQUE_FACE_1);
           stage->mask.x = 135;
           stage->mask.y = 103;
           break;
         default:
-          SetAnimationIfChanged(stage->mask.image, ASHLEY_BOUTIQUE_FACE_2);
+          SetSpriteAnimationIfChanged(stage->mask.image, ASHLEY_BOUTIQUE_FACE_2);
           stage->mask.x = 134;
           stage->mask.y = 116;
           break;
         }
         lastMask = stage->masks[stage->maskCount - 1];
         if (ASHLEY_MASK_IS_SCARY(lastMask)) {
-          SetAnimationIfChanged(stage->boutiqueRed.image, ASHLEY_BOUTIQUE_RED_CRIES);
+          SetSpriteAnimationIfChanged(stage->boutiqueRed.image, ASHLEY_BOUTIQUE_RED_CRIES);
         } else {
-          SetAnimationIfChanged(stage->boutiqueRed.image, ASHLEY_BOUTIQUE_RED_LAUGHS);
+          SetSpriteAnimationIfChanged(stage->boutiqueRed.image, ASHLEY_BOUTIQUE_RED_LAUGHS);
         }
       } else {
         SetSpriteAnimationIndex(stage->mask.image,
@@ -126,7 +126,7 @@ extern "C" void AshleyStage_UpdateLevelUp(AshleyStage *stage, int time) {
         stage->mask.y = gAshleyMaskPlaces[newPlace].y;
         newMask = stage->masks[stage->masksShown];
         if (ASHLEY_MASK_IS_SCARY(newMask)) {
-          SetAnimationIfChanged(stage->boutiqueRed.image, ASHLEY_BOUTIQUE_RED_COWERS);
+          SetSpriteAnimationIfChanged(stage->boutiqueRed.image, ASHLEY_BOUTIQUE_RED_COWERS);
         }
       }
       SetSpriteAnimationIndex(
@@ -139,7 +139,7 @@ extern "C" void AshleyStage_UpdateLevelUp(AshleyStage *stage, int time) {
     } else {
       SetControlVisibility(&stage->oldMask, 0);
     }
-    if ((IsTouchDown(&gTouchInput) != 0) &&
+    if ((WasTouchPressed(&gTouchInput) != 0) &&
         (stage->maskTimer == 0) &&
         (stage->masksShown < stage->maskCount)) {
       SetSpriteAnimationIndex(stage->boutiqueArms.image, ASHLEY_BOUTIQUE_ARMS_MOVE);
@@ -158,7 +158,7 @@ extern "C" void AshleyStage_UpdateLevelUp(AshleyStage *stage, int time) {
     ShowAshleySceneryStep(stage, backTicks, gAshleyIdleScenery, ASHLEY_IDLE_SCENERY_STEPS);
     ShowAshleyFigureStep(stage, backTicks, gAshleyIdleFigure, ASHLEY_IDLE_FIGURE_STEPS);
     if (ticks >= 361) {
-      SetAnimationIfChanged(stage->name.image, ASHLEY_MAIN_NAME_OUT);
+      SetSpriteAnimationIfChanged(stage->name.image, ASHLEY_MAIN_NAME_OUT);
       SetControlVisibility(&stage->name, 1);
     }
     if (backTicks <= 11) {
@@ -190,14 +190,14 @@ extern "C" void AshleyStage_UpdateLevelUp(AshleyStage *stage, int time) {
       }
       LoadPaletteFromBuffer(STAGE_PALETTE(TARGET_MAIN_BG), gAshleyBoutiquePalette, 0);
       LoadPaletteFromBuffer(STAGE_PALETTE(TARGET_SUB_BG), gAshleyBoutiqueSubPalette, 0);
-      LoadSceneBackgroundCharData(TARGET_MAIN_BG1, gAshleyBoutiqueAshleyTiles, 0, 1);
-      LoadSceneBackgroundCharData(TARGET_MAIN_BG2, gAshleyBoutiqueShelvesTiles, 0, 1);
-      LoadSceneBackgroundCharData(TARGET_SUB_BG1, gAshleyBoutiqueSignTiles, 0, 1);
-      LoadSceneBackgroundCharData(TARGET_SUB_BG2, gAshleyBoutiqueCurtainTiles, 0, 1);
-      LoadTileResourceAt(&gMainBg1, 0, &stage->boutiqueScreens[ASHLEY_BOUTIQUE_ASHLEY]);
-      LoadTileResourceAt(&gMainBg2, 0, &stage->boutiqueScreens[ASHLEY_BOUTIQUE_SHELVES]);
-      LoadTileResourceAt(&gSubBg1, 0, &stage->boutiqueScreens[ASHLEY_BOUTIQUE_SIGN]);
-      LoadTileResourceAt(&gSubBg2, 0, &stage->boutiqueScreens[ASHLEY_BOUTIQUE_CURTAIN]);
+      LoadCharacterGraphicsMemory(TARGET_MAIN_BG1, gAshleyBoutiqueAshleyTiles, 0, 1);
+      LoadCharacterGraphicsMemory(TARGET_MAIN_BG2, gAshleyBoutiqueShelvesTiles, 0, 1);
+      LoadCharacterGraphicsMemory(TARGET_SUB_BG1, gAshleyBoutiqueSignTiles, 0, 1);
+      LoadCharacterGraphicsMemory(TARGET_SUB_BG2, gAshleyBoutiqueCurtainTiles, 0, 1);
+      CopyWholeTilemap(&gMainBg1, 0, &stage->boutiqueScreens[ASHLEY_BOUTIQUE_ASHLEY]);
+      CopyWholeTilemap(&gMainBg2, 0, &stage->boutiqueScreens[ASHLEY_BOUTIQUE_SHELVES]);
+      CopyWholeTilemap(&gSubBg1, 0, &stage->boutiqueScreens[ASHLEY_BOUTIQUE_SIGN]);
+      CopyWholeTilemap(&gSubBg2, 0, &stage->boutiqueScreens[ASHLEY_BOUTIQUE_CURTAIN]);
       stage->shownMainBg2 = ASHLEY_NO_PICTURE;
       stage->shownSubBg2 = ASHLEY_NO_PICTURE;
       stage->shownMainBg1 = ASHLEY_NO_PICTURE;
@@ -245,7 +245,7 @@ extern "C" void AshleyStage_UpdateLevelUp(AshleyStage *stage, int time) {
         if (life < stage->play.lives) {
           SetSpriteAnimationIndex(book->image, ASHLEY_SUB_BOOK);
         }
-        SetSpritePosition_021e920c(book, (short)ASHLEY_BOOK_X(life, gPlayMaxLives), ASHLEY_BOOK_Y);
+        SetStageSpritePosition_ov023(book, (short)ASHLEY_BOOK_X(life, gPlayMaxLives), ASHLEY_BOOK_Y);
       }
       SetControlVisibility(&stage->red, 1);
       LoadPaletteFromBuffer(STAGE_PALETTE(TARGET_MAIN_OBJ), gAshleySpritePalette, 0);

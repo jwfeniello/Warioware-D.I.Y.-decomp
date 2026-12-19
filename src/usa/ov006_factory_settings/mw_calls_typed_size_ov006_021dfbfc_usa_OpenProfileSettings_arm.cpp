@@ -9,8 +9,11 @@
 #define SetSlideOutDown target_0200f53c
 #define StartDisplayFade target_02012198
 #define gNoCallback target_020bfc00
-#define SetProfileControlsVisibility target_021e0dd8
+#define HideFactoryLists target_021e0dd8
 #define SelectSoundMode target_021e0f88
+#define str_FactIn_NSCR target_021e212c
+#define str_FactSndBack_NSCR target_021e2158
+#define str_FactSnd_NSCR target_021e216c
 #define gBgLayers target_021a0ad0
 /* NAMES END */
 #include "wwdiy/factory_settings.h"
@@ -24,14 +27,14 @@ int SetControlVisibility(void *, int);
 void SetSlideOutDown(void *, int);
 void StartDisplayFade(void *, int, int, int, int);
 extern SceneCallback gNoCallback;
-void SetProfileControlsVisibility(FactoryScene *);
+void HideFactoryLists(FactoryScene *);
 void SelectSoundMode(FactoryScene *, int);
-/* data_ov006_021e2064 "Menu/Factory", 021e212c "FactIn.NSCR",
+/* str_Menu_Factory_ov006 "Menu/Factory", 021e212c "FactIn.NSCR",
  * 021e2158 "FactSndBack.NSCR", 021e216c "FactSnd.NSCR". */
 extern u8 target_021e2064[];
-extern u8 target_021e212c[];
-extern u8 target_021e2158[];
-extern u8 target_021e216c[];
+extern u8 str_FactIn_NSCR[];
+extern u8 str_FactSndBack_NSCR[];
+extern u8 str_FactSnd_NSCR[];
 }
 
 /* Opens the sound screen (FACTORY_STEP_OPEN_SOUND): shows its tilemaps and
@@ -42,10 +45,10 @@ extern "C" void OpenSoundSettings(FactoryScene *scene) {
   SetRomDirectory(target_021e2064);
   gScreens[SCREEN_SUB].layers = (gScreens[SCREEN_SUB].layers & ~FACTORY_LAYER_BG1) | (SCREEN_LAYER_BG0 | SCREEN_LAYER_BG2);
   gScreens[SCREEN_MAIN].layers |= SCREEN_LAYER_BG0 | SCREEN_LAYER_BG3;
-  LoadScreenTilemap(&gSubBg0, target_021e212c, 0, 0);
-  LoadScreenTilemap(&gBgLayers[0], target_021e2158, 0, 0);
-  LoadScreenTilemap(&gMainBg3, target_021e216c, 0, 0);
-  SetProfileControlsVisibility(scene);
+  LoadScreenTilemap(&gSubBg0, str_FactIn_NSCR, 0, 0);
+  LoadScreenTilemap(&gBgLayers[0], str_FactSndBack_NSCR, 0, 0);
+  LoadScreenTilemap(&gMainBg3, str_FactSnd_NSCR, 0, 0);
+  HideFactoryLists(scene);
   SetControlVisibility(&scene->titleList, 1);
   SetControlVisibility(&scene->titleSprites[2], 1);
   SetSpriteAnimationIndex(scene->titleSprites[2].image, FACTORY_TITLE_SOUND);

@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AddFriend main_02024bf8_usa_FindOrInsertEntry
-#define GetNetworkStatusFlags target_020249b4
+#define GetFriendRecordFlags target_020249b4
 #define IsSameFriend target_02024aec
 #define TransferAssertFailed target_02020b8c
 #define MemCopyAsm target_020956d8
@@ -21,13 +21,13 @@ enum FriendEditResult {
 extern "C" {
 void TransferAssertFailed(int);
 int target_02218f98();             /* probably DWC_CanChangeFriendList */
-int GetNetworkStatusFlags(TransferFriend *);
+int GetFriendRecordFlags(TransferFriend *);
 int IsSameFriend(TransferUserData *, TransferFriend *, TransferFriend *);
 void MemCopyAsm(void *, void *, unsigned);
 }
 
 /* Adds a friend record to the friend list: refused while the list cannot
- * change, for an empty record (GetNetworkStatusFlags 0) or for the
+ * change, for an empty record (GetFriendRecordFlags 0) or for the
  * player's own record; a player already in the list returns its index.
  * Otherwise it takes entry `index` when that one is empty (index >= 0)
  * or the first empty entry, raises the notice and returns its index in
@@ -38,7 +38,7 @@ extern "C" int AddFriend(TransferWorker *worker, TransferFriend *entry,
                                  int *outIndex, int index, unsigned char probe) {
   if (!target_02218f98())
     return FRIEND_EDIT_LOCKED;
-  if (!GetNetworkStatusFlags(entry))
+  if (!GetFriendRecordFlags(entry))
     return FRIEND_EDIT_INVALID;
   if (IsSameFriend(worker->userData, worker->selfFriend, entry))
     return FRIEND_EDIT_SELF;
@@ -51,11 +51,11 @@ extern "C" int AddFriend(TransferWorker *worker, TransferFriend *entry,
   if (index >= 0) {
     if (index >= (int)worker->friendCount)
       TransferAssertFailed(6306);
-    if (index >= (int)worker->friendCount || GetNetworkStatusFlags(&worker->friends[index]))
+    if (index >= (int)worker->friendCount || GetFriendRecordFlags(&worker->friends[index]))
       index = -1;
   } else {
     for (int i = 0; i < (int)worker->friendCount; ++i)
-      if (!GetNetworkStatusFlags(&worker->friends[i])) {
+      if (!GetFriendRecordFlags(&worker->friends[i])) {
         index = i;
         break;
       }

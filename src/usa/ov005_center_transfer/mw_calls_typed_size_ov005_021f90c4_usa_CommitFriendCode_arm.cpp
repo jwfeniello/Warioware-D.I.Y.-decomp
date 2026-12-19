@@ -3,10 +3,10 @@
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define gNoCallback target_020bfc00
-#define GetTransferContext_020263b8 target_020263b8
-#define Transfer_ReleaseWorkerEntry target_02026614
-#define Transfer_LookupAndFinalize target_020266b4
-#define TransferCommitFriendCode target_02026674
+#define GetTransferHolder target_020263b8
+#define Transfer_GetFriendCode target_02026614
+#define Transfer_SetFriendByCode target_020266b4
+#define Transfer_AddFriendCode target_02026674
 #define strcmp target_020ab570
 #define GetKeyboardResult target_0203b55c
 #define MemCopyAsm target_020956d8
@@ -17,11 +17,12 @@
 #define HighlightControl target_02201a5c
 #define SetOkFollowsKeyboard target_021f8598
 #define SlideToPage target_021fbd50
+#define AcceptFriendCode_data_02205048 target_02205048
 /* NAMES END */
 #include "wwdiy/center_exchange.h"
 
 /* Entries of the callback table, by number. */
-#define gStep21RunFriendListPage target_02205048
+#define gStep21RunFriendListPage AcceptFriendCode_data_02205048
 typedef unsigned long long U64;
 /* A text cell is three UTF-8 bytes; the digits differ in the last one. */
 #define DIGIT_BYTE(text, cell) (text)[KEYBOARD_CELL_BYTES * (cell) + 2]
@@ -31,10 +32,10 @@ extern int gCenterFriendPage, gCenterFriendRow;
 extern SceneCallback gCenterSteps[], gStep21RunFriendListPage, gNoCallback;
 extern unsigned char gMessageBank[];
 int GetMessageString(unsigned char *, int);
-unsigned char *GetTransferContext_020263b8();
-U64 Transfer_ReleaseWorkerEntry(unsigned char *worker, int friendIndex);
-int Transfer_LookupAndFinalize(unsigned char *worker, U64 code, int friendIndex),
-    TransferCommitFriendCode(unsigned char *worker, U64 code, int, int friendIndex, int);
+unsigned char *GetTransferHolder();
+U64 Transfer_GetFriendCode(unsigned char *worker, int friendIndex);
+int Transfer_SetFriendByCode(unsigned char *worker, U64 code, int friendIndex),
+    Transfer_AddFriendCode(unsigned char *worker, U64 code, int, int friendIndex, int);
 int strcmp(unsigned char *, unsigned char *);
 void GetKeyboardResult(Keyboard *, signed char *, int),
     MemCopyAsm(unsigned char *, unsigned char *, int), CountRegisteredFriend(CenterScene *),
@@ -56,7 +57,7 @@ extern "C" void AcceptFriendCode(CenterScene *scene) {
   CenterWifiWork *work;
   int error;
   int friendIndex;
-  unsigned char *worker = GetTransferContext_020263b8();
+  unsigned char *worker = GetTransferHolder();
   signed char *digits = (signed char *)GetMessageString(gMessageBank, 31); /* the number keys, 0 first */
   CENTER_WIFI->typedCode = 0;
   signed char text[12 * KEYBOARD_CELL_BYTES + 1];
@@ -79,15 +80,15 @@ extern "C" void AcceptFriendCode(CenterScene *scene) {
   error = -1;
   if (((CenterWifiWork *)((unsigned char *)work + friendIndex))->friendUsed[0]) {
     U64 code = work->typedCode;
-    if (code == Transfer_ReleaseWorkerEntry(worker, friendIndex)) {
+    if (code == Transfer_GetFriendCode(worker, friendIndex)) {
       status = TRANSFER_FRIEND_DONE;
       work = CENTER_WIFI;
       if (!strcmp(work->typedName, (unsigned char *)work + CENTER_FRIEND_NAMES_OFFSET + friendIndex * SAVE_NAME_BYTES))
         unchanged = 1;
     } else
-      status = Transfer_LookupAndFinalize(worker, code, friendIndex);
+      status = Transfer_SetFriendByCode(worker, code, friendIndex);
   } else
-    status = TransferCommitFriendCode(worker, work->typedCode, 0, friendIndex, 0);
+    status = Transfer_AddFriendCode(worker, work->typedCode, 0, friendIndex, 0);
   switch (status) {
   case TRANSFER_FRIEND_DONE:
     if (!unchanged) {

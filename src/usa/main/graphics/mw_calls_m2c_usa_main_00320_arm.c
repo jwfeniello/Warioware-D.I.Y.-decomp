@@ -8,10 +8,11 @@
 #define GetRangeCountAt4 target_0208911c
 #define GetRangeCountAtA target_02089160
 #define gSubOamManager target_021a0b8c
+#define NNS_G2dEntryOamManagerOam target_02088c5c
 /* NAMES END */
 #include "wwdiy/widget.h"
 
-int target_02088c5c();                     /* NitroSystem: enters OAM entries in a manager */
+int NNS_G2dEntryOamManagerOam();                     /* NitroSystem: enters OAM entries in a manager */
 int GetRangeCountAt4();                    /* the OAM entries a manager has left */
 int GetRangeCountAtA();                    /* the affine parameters it has left */
 extern OamManager gSubOamManager;          /* gOamSystem.managers[SCREEN_SUB] */
@@ -19,6 +20,8 @@ extern OamManager gSubOamManager;          /* gOamSystem.managers[SCREEN_SUB] */
 /* Functions the extended OAM managers call back (OamCallbacks, set by
  * InitOamSystem): they pass on to the OAM manager of their screen. The result
  * of the call is the result of the function. */
+
+/* How many affine parameter sets each screen's manager has left. */
 void GetSubAffineCapacity(void) {
     GetRangeCountAtA(&gSubOamManager);
 }
@@ -27,10 +30,12 @@ void GetMainAffineCapacity(void) {
     GetRangeCountAtA(&gOamSystem);
 }
 
+/* Enters an OAM entry for the main screen. */
 void AddMainOamEntry(int entry) {
-    target_02088c5c(&gOamSystem, entry, 1);
+    NNS_G2dEntryOamManagerOam(&gOamSystem, entry, 1);
 }
 
+/* How many OAM entries each screen's manager has left. */
 void GetMainOamCapacity(void) {
     GetRangeCountAt4(&gOamSystem);
 }

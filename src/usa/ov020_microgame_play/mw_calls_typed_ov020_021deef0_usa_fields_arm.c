@@ -3,14 +3,14 @@
 #define DestructActiveMessage target_02012838_a1
 #define DestructSprite target_02012898_a1
 #define DestructDisplayContainer target_02012908_a1
-#define DestructPaletteResource target_0200794c_a1
+#define DestructPalette target_0200794c_a1
 #define DestroyArray target_020b6020_a4
-#define DestroySoundHandle target_02005b70_a1
+#define DestructSoundPlayer target_02005b70_a1
 #define DestructImageBuffer target_01ff81fc_a1
 #define DestructTilemap target_02008c44_a1
 #define DestructShelfMedia target_0203d6e4
 #define DestructMicrogameRuntime target_01ff9ca0_a1
-#define DestroyMemberAt20 target_0200cd04_a1
+#define DestructMotion target_0200cd04_a1
 #define DestructMicrogameDisplay target_02033344_a1
 #define gSound target_020ca010
 #define DestructSceneBase target_0203553c_a2
@@ -25,8 +25,8 @@
 extern int ** DestructActiveMessage(void *);
 extern int ** DestructDisplayContainer(void *);
 extern int DestructMicrogameRuntime(MicrogameRuntime *);
-extern int DestroySoundHandle(void *);
-extern int DestroyMemberAt20(void *);
+extern int DestructSoundPlayer(void *);
+extern int DestructMotion(void *);
 /* DestructSprite again under the plain link name: the array calls
  * pass target_02012898 while the direct calls use DestructSprite, and
  * same_code tells the two relocations apart. */
@@ -34,7 +34,7 @@ extern int target_02012898();
 extern int DestructSprite(void *);
 extern int DestructShelfMedia();
 extern unsigned int * DestructImageBuffer(CanvasSurface *);
-extern unsigned int * DestructPaletteResource(void *);
+extern unsigned int * DestructPalette(void *);
 extern unsigned int * DestructTilemap(void *);
 extern unsigned char * DestructMicrogameDisplay(void *);
 extern unsigned char gSound[];
@@ -56,13 +56,13 @@ void * DestructMicrogameRuntimeSceneBase(MicrogamePlay *play, void **vtables)
   *(void **)play->control = gPlayControlVtable;
   ShutdownSceneThread(play);
   FreeSoundDataBuffers(gSound);
-  DestroySoundHandle(play->music2);
-  DestroySoundHandle(play->music);
-  DestroySoundHandle(play->effectSounds);
+  DestructSoundPlayer(play->music2);
+  DestructSoundPlayer(play->music);
+  DestructSoundPlayer(play->effectSounds);
   DestructMicrogameDisplay(play->display);
   DestructMicrogameRuntime(&play->runtime);
-  DestroySoundHandle(play->fade.sound);
-  DestroyMemberAt20(play->fade.motion);
+  DestructSoundPlayer(play->fade.sound);
+  DestructMotion(play->fade.motion);
   DestructSprite(&play->pauseButton);
   DestructActiveMessage(&play->labels[11]);
   DestructActiveMessage(&play->labels[10]);
@@ -99,12 +99,12 @@ void * DestructMicrogameRuntimeSceneBase(MicrogamePlay *play, void **vtables)
   DestructTilemap(play->bgResources[2]);
   DestructTilemap(play->bgResources[1]);
   DestructTilemap(play->bgResources[0]);
-  DestructPaletteResource(play->resources[5]);
-  DestructPaletteResource(play->resources[4]);
-  DestructPaletteResource(play->resources[3]);
-  DestructPaletteResource(play->resources[2]);
-  DestructPaletteResource(play->resources[1]);
-  DestructPaletteResource(play->resources[0]);
+  DestructPalette(play->resources[5]);
+  DestructPalette(play->resources[4]);
+  DestructPalette(play->resources[3]);
+  DestructPalette(play->resources[2]);
+  DestructPalette(play->resources[1]);
+  DestructPalette(play->resources[0]);
   DestructImageBuffer(&play->surfaces[3]);
   DestructImageBuffer(&play->surfaces[2]);
   DestructImageBuffer(&play->surfaces[1]);

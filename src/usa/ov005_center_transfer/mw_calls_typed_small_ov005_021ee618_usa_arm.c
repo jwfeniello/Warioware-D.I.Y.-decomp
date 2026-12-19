@@ -1,27 +1,29 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetDefaultStateHandler_021ee618 ov005_021ee618_usa_call
-#define SetDefaultStateHandler_021ef41c ov005_021ef41c_usa_call
-#define ProcessLastTransferEntry ov005_021efc68_usa_call
+#define FinishCrateDeleteRequests ov005_021ee618_usa_call
+#define FinishCrateShipRequests ov005_021ef41c_usa_call
+#define GetNewestThemeNumber ov005_021efc68_usa_call
 #define GetChallengeText ov005_021f0910_usa_call
-#define LoadTransferColumnTiles ov005_021f0bf0_usa_call
-#define GetSelectedTransferRecordName ov005_021f5d9c_usa_call
-#define SetDefaultStateHandler_021f686c ov005_021f686c_usa_call
-#define SelectTransferSlotAndRefresh ov005_021f7ea8_usa_call
-#define ClampS16_021fb690 ov005_021fb690_usa_body
+#define UploadBigNameTiles ov005_021f0bf0_usa_call
+#define GetSelectedStoreGameTitle ov005_021f5d9c_usa_call
+#define FinishBioRequests ov005_021f686c_usa_call
+#define PressRosterTab ov005_021f7ea8_usa_call
+#define ClampShort ov005_021fb690_usa_body
 #define ShowBoardLists ov005_021fb894_usa_call
 #define DoNothing_021fc8e8 ov005_021fc8e8_usa_call
-#define SetWindowBoxPosition ov005_021fcbcc_usa_body
+#define PlaceWindowFigure ov005_021fcbcc_usa_body
 #define RememberShelfSelection ov005_021fce5c_usa_body
 #define OnShelfLoaded ov005_021fd1a0_usa_call
 #define DoNothing_021fd1dc ov005_021fd1dc_usa_call
 #define ResetLinkHandles ov005_021fd420_usa_call
-#define SetControlVisibility target_0200ea20
+#define gCenterWork target_021a2b90
 #define ResetMpHandle target_020186dc
+#define gNoCallback target_020bfc00
+#define SetControlVisibility target_0200ea20
+#define gMpMgr target_021a2b34
 #define CopyToVram target_020086d8
 #define ReleaseChannelSlotByPointer target_02019b7c
 #define CloseChannelSlotsForOwner target_02019e10
-#define GetTransferChannelChecked target_0201d91c
-#define WithdrawSentCommand target_021e6cbc
+#define GetMpSRMgr target_0201d91c
 #define StopListeningForCommand target_021e9df4
 #define GetBigNameTiles target_021f0a90
 #define GetStoreThemeNumber target_021f0d7c
@@ -31,178 +33,162 @@
 #define UpdateShelfButtons target_021fcf48
 #define SelectFriendPage target_021ff318
 #define IsTouchScreenDark target_022028e4
+#define WithdrawSentCommand target_021e6cbc
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/center_calls.h"
 
-extern int CopyToVram();
-extern int SetControlVisibility();
-extern int ResetMpHandle();
-extern int ReleaseChannelSlotByPointer();
-extern int CloseChannelSlotsForOwner();
-extern int GetTransferChannelChecked();
-extern int WithdrawSentCommand();
-extern int StopListeningForCommand();
-extern int GetBigNameTiles();
-extern int GetStoreThemeNumber();
-extern int GetStoreCellGame();
-extern int GetStoreGameHeader();
-extern int ShowFriendButtons();
-extern int UpdateShelfButtons();
-extern int SelectFriendPage();
-extern int IsTouchScreenDark();
+/* Where the Big Names' picture texts go in OBJ VRAM, and the bytes of one
+ * (20 tiles). */
+#define BIG_NAME_VRAM 0xE500
+#define BIG_NAME_TILE_BYTES 0x280
 
-u32 SetDefaultStateHandler_021ee618(u32 arg0)
+extern CenterWork *gCenterWork;
+extern MpMgr *gMpMgr;
+void CopyToVram(int target, void *pixels, int offset, int size);
+void ResetMpHandle(void *handle);
+void ReleaseChannelSlotByPointer(MpSRMgr *channel, void *handle);
+void CloseChannelSlotsForOwner(MpSRMgr *channel, void *handle);
+MpSRMgr *GetMpSRMgr(MpMgr *manager);
+void StopListeningForCommand(CenterLink *link);
+void *GetBigNameTiles(CenterScene *scene, int index);
+int GetStoreThemeNumber(CenterScene *scene, int index);
+int GetStoreCellGame(CenterScene *scene, int cell);
+CreationHeader *GetStoreGameHeader(CenterScene *scene, int game);
+void ShowFriendButtons(CenterScene *scene);
+void UpdateShelfButtons(CenterScene *scene, int slide, int enabled);
+int SelectFriendPage(CenterScene *scene, MenuSprite *tab, int sound);
+int IsTouchScreenDark(CenterScene *scene);
+
+/* The crate's network requests are done: ends the step of the request. */
+void FinishCrateDeleteRequests(CenterScene *scene)
 {
-    u32 v0 = *(volatile u32 *)0x20bfc00u;
-    u32 v1 = *(volatile u32 *)(0x20bfc00u + 4u);
-    *(volatile u32 *)((arg0 + 0x2000u) + 0x588u) = v0;
-    *(volatile u32 *)((arg0 + 0x2000u) + 0x58cu) = v1;
-    return (arg0 + 0x2000u);
+    scene->requestStep = gNoCallback;
 }
 
-u32 SetDefaultStateHandler_021ef41c(u32 arg0)
+/* The same after shipping to a crate. */
+void FinishCrateShipRequests(CenterScene *scene)
 {
-    u32 v0 = *(volatile u32 *)0x20bfc00u;
-    u32 v1 = *(volatile u32 *)(0x20bfc00u + 4u);
-    *(volatile u32 *)((arg0 + 0x2000u) + 0x588u) = v0;
-    *(volatile u32 *)((arg0 + 0x2000u) + 0x58cu) = v1;
-    return (arg0 + 0x2000u);
+    scene->requestStep = gNoCallback;
 }
 
-int  ProcessLastTransferEntry(int a1)
+/* The number of the newest theme in the store, 0 without one. */
+int GetNewestThemeNumber(CenterScene *scene)
 {
-  int v1;
+    int count = gCenterWork->store.themeCount;
 
-  v1 = *(u32 *)(*(u32 *)0x21a2b90u + 5944);
-  if ( v1 > 0 )
-    return GetStoreThemeNumber(a1, v1 - 1);
-  else
+    if (count > 0)
+        return GetStoreThemeNumber(scene, count - 1);
     return 0;
 }
 
-int GetChallengeText()
+/* The text of the open design challenge, 0 when none is open. */
+char *GetChallengeText(void)
 {
-  if ( *(u32 *)(*(u32 *)0x21a2b90u + 7108) != 0 )
-    return *(u32 *)0x21a2b90u + 7288;
-  else
+    if (gCenterWork->store.contestCount != 0)
+        return gCenterWork->store.contestText;
     return 0;
 }
 
-int  LoadTransferColumnTiles(int result)
+/* Copies the pictures with the makers' names of the Big Name Games to the
+ * touch screen's sprite characters. */
+void UploadBigNameTiles(CenterScene *scene)
 {
-  int v1;
+    void *pictures;
 
-  if ( *(u32 *)(*(u32 *)0x21a2b90u + 5760) != 0 )
-  {
-    v1 = GetBigNameTiles(result, 0);
-    return CopyToVram(24, v1, 58624, 640 * *(u32 *)(*(u32 *)0x21a2b90u + 5760));
-  }
-  return result;
+    if (gCenterWork->store.bigNameCount != 0) {
+        pictures = GetBigNameTiles(scene, 0);
+        CopyToVram(GRAPHICS_MAIN_ENGINE | GRAPHICS_OBJ, pictures, BIG_NAME_VRAM,
+                   gCenterWork->store.bigNameCount * BIG_NAME_TILE_BYTES);
+    }
 }
 
-int  GetSelectedTransferRecordName(int a1)
+/* The title of the game selected on the store's shelf, 0 without one. */
+unsigned char *GetSelectedStoreGameTitle(CenterScene *scene)
 {
-  int v2;
-  int v4;
-  int v5;
+    int cell = gCenterWork->store.cell;
+    CreationHeader *header;
 
-  v2 = *(u32 *)(*(u32 *)0x21a2b90u + 3972);
-  if ( v2 < 0 )
-    return 0;
-  v4 = GetStoreCellGame(a1, v2);
-  v5 = GetStoreGameHeader(a1, v4);
-  *(u8 *)(v5 + 52) = 0;
-  return v5 + 28;
+    if (cell < 0)
+        return 0;
+    header = GetStoreGameHeader(scene, GetStoreCellGame(scene, cell));
+    header->title[SAVE_GAME_NAME_BYTES - 1] = 0;
+    return header->title;
 }
 
-u32 SetDefaultStateHandler_021f686c(u32 arg0)
+/* The Big Name Bio's requests are done. */
+void FinishBioRequests(CenterScene *scene)
 {
-    u32 v0 = *(volatile u32 *)0x20bfc00u;
-    u32 v1 = *(volatile u32 *)(0x20bfc00u + 4u);
-    *(volatile u32 *)((arg0 + 0x2000u) + 0x588u) = v0;
-    *(volatile u32 *)((arg0 + 0x2000u) + 0x58cu) = v1;
-    return (arg0 + 0x2000u);
+    scene->requestStep = gNoCallback;
 }
 
-int  SelectTransferSlotAndRefresh(int a1, int a2)
+/* A page tab of the friend roster was pressed. */
+void PressRosterTab(CenterScene *scene, MenuSprite *tab)
 {
-  int result;
-
-  result = SelectFriendPage(a1, a2, 1);
-  if ( result != 0 )
-    return ShowFriendButtons(a1);
-  return result;
+    if (SelectFriendPage(scene, tab, 1))
+        ShowFriendButtons(scene);
 }
 
-short * ClampS16_021fb690(short *result, int a2, int a3)
+/* Clamps *value to [min, max]. */
+void ClampShort(short *value, int min, int max)
 {
-  if ( *result < a2 )
-    *result = a2;
-  if ( *result > a3 )
-    *result = a3;
-  return result;
+    if (*value < min)
+        *value = min;
+    if (*value > max)
+        *value = max;
 }
 
-int  ShowBoardLists(int a1, int a2)
+/* Shows or hides the board with what can lie on it: the paper and the
+ * Storage Crate. */
+void ShowBoardLists(CenterScene *scene, int shown)
 {
-  SetControlVisibility(a1 + 27628);
-  SetControlVisibility(a1 + 27844, a2);
-  return SetControlVisibility(a1 + 28060, a2);
+    SetControlVisibility(&scene->boardList, shown);
+    SetControlVisibility(&scene->paperList, shown);
+    SetControlVisibility(&scene->crateList, shown);
 }
 
+/* An empty step. */
 void DoNothing_021fc8e8(void)
 {
 }
 
-u32 SetWindowBoxPosition(u32 arg0, u32 arg1)
+/* Puts a figure into the prompt window: in the middle, half the window's
+ * height below the line at y 74. */
+void PlaceWindowFigure(CenterScene *scene, MenuSprite *figure)
 {
-    *(volatile u16 *)(arg1 + 0x14u) = 0x80u;
-    u32 v1 = *(volatile u16 *)((arg0 + 0x100u) + 0x36u);
-    *(volatile u16 *)(arg1 + 0x16u) = (((s32)((v1 << 3) + ((v1 << 3) >> 31)) >> 1) + 0x4au);
-    return (((s32)((v1 << 3) + ((v1 << 3) >> 31)) >> 1) + 0x4au);
+    figure->x = 128;
+    figure->y = scene->base.promptHeight * 8 / 2 + 74;
 }
 
-int  RememberShelfSelection(u32 *a1)
+/* Keeps the shelf and the cell chosen, for the way back after a prompt. */
+void RememberShelfSelection(CenterScene *scene)
 {
-  u32 *v1;
-  int result;
-
-  v1 = a1 + 2048;
-  a1[2420] = a1[2419];
-  result = a1[35553];
-  v1[373] = result;
-  return result;
+    scene->shelfKind = scene->previewKind;
+    scene->shelfSlot = scene->shelf.selected;
 }
 
-int  OnShelfLoaded(int a1)
+/* The shelf has loaded its items: lets the case be shown and turns the
+ * buttons on. */
+void OnShelfLoaded(CenterScene *scene)
 {
-  int v2;
-
-  *(u8 *)(a1 + 9553) = 1;
-  v2 = IsTouchScreenDark(a1);
-  UpdateShelfButtons(a1, v2, 1);
-  *(u8 *)(a1 + 18980) &= ~0x80u;
-  return a1 + 0x4000;
+    scene->saveIdle = 1;
+    UpdateShelfButtons(scene, IsTouchScreenDark(scene), 1);
+    scene->footerList.flags &= ~SCENE_CONTROL_LOCKED;
 }
 
+/* An empty step. */
 void DoNothing_021fd1dc(void)
 {
 }
 
-int  ResetLinkHandles(int a1)
+/* Takes all four handles of the link off the channel. */
+void ResetLinkHandles(CenterLink *link)
 {
-  int v2;
+    MpSRMgr *channel = GetMpSRMgr(gMpMgr);
 
-  v2 = GetTransferChannelChecked(*(u32 *)0x21a2b34u);
-  WithdrawSentCommand(a1);
-  StopListeningForCommand(a1);
-  ReleaseChannelSlotByPointer(v2, a1 + 12);
-  ResetMpHandle(a1 + 12);
-  CloseChannelSlotsForOwner(v2, a1 + 88);
-  return ResetMpHandle(a1 + 88);
+    WithdrawSentCommand(link);
+    StopListeningForCommand(link);
+    ReleaseChannelSlotByPointer(channel, &link->dataOut);
+    ResetMpHandle(&link->dataOut);
+    CloseChannelSlotsForOwner(channel, &link->dataIn);
+    ResetMpHandle(&link->dataIn);
 }

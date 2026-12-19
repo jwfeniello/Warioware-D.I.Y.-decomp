@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AnimateTrackSliderTowardValue ov018_021e92bc_usa_switch_mode
-#define SetAnimationIfChanged target_0200aa6c
+#define SetSpriteAnimationIfChanged target_0200aa6c
 #define gMusicEditTrack target_021a2c48
 #define ResetTrackPan target_021ebd6c_a3
 #define DynamicCast target_020b6384
@@ -25,7 +25,7 @@ extern s32 gMusicEditSong; /* MusicSong *, used as an integer here */
 s32 _s32_div_f(s32, s32);
 MusicWidget *DynamicCast(MusicWidget *, s32 *, s32 *, s32);
 void  ResetTrackPan(NoteEditor *, s32, s32);
-void SetAnimationIfChanged(void *, s32);
+void SetSpriteAnimationIfChanged(void *, s32);
 
 /* Pan index (unsigned byte) of the edited track in the edited pattern, with
  * the song address as an integer, as the retail code computes it. */
@@ -72,12 +72,12 @@ void AnimateTrackSliderTowardValue(NoteEditor *editor, MusicWidget *slider) {
             case ANIM_IDLE - ANIM_IDLE:
             case ANIM_WALK - ANIM_IDLE:
             case ANIM_WALK_PLAYING - ANIM_IDLE:
-                SetAnimationIfChanged(object->image, ANIM_IDLE_PLAYING);
+                SetSpriteAnimationIfChanged(object->image, ANIM_IDLE_PLAYING);
                 return;
             case ANIM_IDLE + 1 - ANIM_IDLE:
             case ANIM_WALK + 1 - ANIM_IDLE:
             case ANIM_WALK_PLAYING + 1 - ANIM_IDLE:
-                SetAnimationIfChanged(object->image, ANIM_IDLE_PLAYING + 1);
+                SetSpriteAnimationIfChanged(object->image, ANIM_IDLE_PLAYING + 1);
                 return;
             }
         } else {
@@ -89,12 +89,12 @@ void AnimateTrackSliderTowardValue(NoteEditor *editor, MusicWidget *slider) {
             case ANIM_IDLE_PLAYING - ANIM_IDLE_PLAYING:
             case ANIM_WALK - ANIM_IDLE_PLAYING:
             case ANIM_WALK_PLAYING - ANIM_IDLE_PLAYING:
-                SetAnimationIfChanged(object->image, ANIM_IDLE);
+                SetSpriteAnimationIfChanged(object->image, ANIM_IDLE);
                 return;
             case ANIM_IDLE_PLAYING + 1 - ANIM_IDLE_PLAYING:
             case ANIM_WALK + 1 - ANIM_IDLE_PLAYING:
             case ANIM_WALK_PLAYING + 1 - ANIM_IDLE_PLAYING:
-                SetAnimationIfChanged(object->image, ANIM_IDLE + 1);
+                SetSpriteAnimationIfChanged(object->image, ANIM_IDLE + 1);
                 return;
             }
         }
@@ -103,9 +103,9 @@ void AnimateTrackSliderTowardValue(NoteEditor *editor, MusicWidget *slider) {
             slider->x = (s16) (x + 2);
             sprite = object->image;
             if (editor->playState == 1) {
-                SetAnimationIfChanged(sprite, ANIM_WALK_PLAYING + 1);
+                SetSpriteAnimationIfChanged(sprite, ANIM_WALK_PLAYING + 1);
             } else {
-                SetAnimationIfChanged(sprite, ANIM_WALK + 1);
+                SetSpriteAnimationIfChanged(sprite, ANIM_WALK + 1);
             }
             ResetTrackPan(editor, gMusicEditTrack, _s32_div_f((slider->x - PAN_CENTRE_X) << 6, 0x30));
             return;
@@ -116,9 +116,9 @@ void AnimateTrackSliderTowardValue(NoteEditor *editor, MusicWidget *slider) {
         slider->x = (s16) (x - 2);
         sprite_2 = object->image;
         if (editor->playState == 1) {
-            SetAnimationIfChanged(sprite_2, ANIM_WALK_PLAYING);
+            SetSpriteAnimationIfChanged(sprite_2, ANIM_WALK_PLAYING);
         } else {
-            SetAnimationIfChanged(sprite_2, ANIM_WALK);
+            SetSpriteAnimationIfChanged(sprite_2, ANIM_WALK);
         }
         ResetTrackPan(editor, gMusicEditTrack, _s32_div_f((slider->x - PAN_CENTRE_X) << 6, 0x30));
     }

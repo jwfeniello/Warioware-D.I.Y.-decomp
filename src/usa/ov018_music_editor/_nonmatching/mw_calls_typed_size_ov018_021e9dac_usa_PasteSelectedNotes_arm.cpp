@@ -9,7 +9,7 @@
 #define ConfigureScoreWindow target_021ea214
 #define SetMusicSettingSpriteFrame107 target_021eae58
 #define SetMusicSettingSpriteFrame10C target_021eaeac
-#define SetPromptTextImmediate target_02039814
+#define ShowBarTextThenDefault target_02039814
 #define SetSoundEditorPanelFlags_021e6f48 target_021e6f48
 #define SaveUndoPattern target_021e973c
 #define MarkNoteEditorEdited target_021e9834
@@ -24,7 +24,7 @@ extern MusicSong *gMusicEditSong;
 extern int gMusicEditPatternIndex, gMusicEditTrack;
 extern u8 gMessageBank[];
 void ConfigureScoreWindow(u8 *), SetMusicSettingSpriteFrame107(u8 *, int),
-    SetMusicSettingSpriteFrame10C(u8 *, int), SetPromptTextImmediate(u8 *, int),
+    SetMusicSettingSpriteFrame10C(u8 *, int), ShowBarTextThenDefault(u8 *, int),
     SetSoundEditorPanelFlags_021e6f48(u8 *, int), SaveUndoPattern(u8 *), MarkNoteEditorEdited(u8 *);
 int GetMessageString(u8 *, int);
 }

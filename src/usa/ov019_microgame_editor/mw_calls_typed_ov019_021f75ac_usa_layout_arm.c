@@ -2,7 +2,7 @@
 #define DrawMoveModeIconSprite ov019_021f75ac_usa_layout
 #define QueueCanvasToVramDmaCopy target_01ff87fc
 #define ReadRuleBits target_0202d690
-#define ClampUnsigned_021e389c target_021e389c
+#define ClampRuleValue target_021e389c
 #define JumpMotionToEnd target_0200d49c
 #define AnimateEditorSlotControlMove target_021fd270
 #define GetSpriteTileNumber target_0200aa84
@@ -17,7 +17,7 @@ void JumpMotionToEnd(void *animation);
 void AnimateEditorSlotControlMove(MicrogameEditor *, s32, s32);
 s32 GetSpriteTileNumber(void *image);
 s32 ReadRuleBits(void *bits, s32 start, s32 width);
-u32 ClampUnsigned_021e389c(u32 value, u32 low, u32 high);
+u32 ClampRuleValue(u32 value, u32 low, u32 high);
 
 /* Target of QueueCanvasToVramDmaCopy: sub-screen OBJ tiles. */
 #define SUB_OBJ (GRAPHICS_SUB_ENGINE | GRAPHICS_OBJ)
@@ -33,10 +33,10 @@ u32 ClampUnsigned_021e389c(u32 value, u32 low, u32 high);
 void DrawMoveModeIconSprite(MicrogameEditor *editor) {
     u32 mode;
 
-    if (ClampUnsigned_021e389c(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 0, 4), 0, 7) != ACTION_KIND_MOVE) {
+    if (ClampRuleValue(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 0, 4), 0, 7) != ACTION_KIND_MOVE) {
         return;
     }
-    mode = ClampUnsigned_021e389c(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 4, 4), 0, 5);
+    mode = ClampRuleValue(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 4, 4), 0, 5);
     QueueCanvasToVramDmaCopy(EDITOR_IMAGE(editor, 2), SUB_OBJ, (mode + MOVE_MODE_ICONS) * EDITOR_ICON_BYTES, GetSpriteTileNumber(editor->controlsEDB0[0].image) << 7, EDITOR_ICON_BYTES);
     AnimateEditorSlotControlMove(editor, 0, 1);
     JumpMotionToEnd(editor->controlsEDB0[0].animation);

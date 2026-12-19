@@ -1,6 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StepBlendFade ov030_02242ab8_usa_StepBlendFade
 #define SetBlendFadeBrightness target_02091460
+#define FX_DivS32 target_0208f7e8
+#define DWCi_TSKlDelete target_02244c28
 /* NAMES END */
 typedef unsigned char u8;
 typedef signed char s8;
@@ -24,9 +26,9 @@ struct FadeTable {
 extern "C" {
 extern FadeTable target_0224efec;
 extern Fade *target_022557e0;
-int target_0208f7e8(int, int);
+int FX_DivS32(int, int);
 void SetBlendFadeBrightness(volatile void *, int);
-void target_02244c28(int, int);
+void DWCi_TSKlDelete(int, int);
 }
 
 #pragma optimize_for_size off
@@ -41,7 +43,7 @@ extern "C" void StepBlendFade(int owner, Fade *fade) {
     table.finalLevel[2] = ((u8 *)target_0224efec.finalLevel)[2];
     table.finalLevel[3] = ((u8 *)target_0224efec.finalLevel)[3];
     fade->frame++;
-    int level = target_0208f7e8(fade->frame << 4, fade->duration);
+    int level = FX_DivS32(fade->frame << 4, fade->duration);
     u8 flags = table.flags[fade->mode];
     if (flags & 1)
         level = 0x10 - level;
@@ -58,5 +60,5 @@ extern "C" void StepBlendFade(int owner, Fade *fade) {
     else
         SetBlendFadeBrightness((volatile void *)0x4000050, table.finalLevel[fade->mode]);
     fade->active = 0;
-    target_02244c28(1, owner);
+    DWCi_TSKlDelete(1, owner);
 }

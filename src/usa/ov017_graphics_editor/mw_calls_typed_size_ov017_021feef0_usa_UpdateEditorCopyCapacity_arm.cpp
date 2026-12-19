@@ -6,7 +6,7 @@
 #define gGraphicsSelectorObject target_021a2ba4
 #define gGraphicsMenuAnimation target_021a2ba0
 #define GetObjectArtFrameCount target_02031458
-#define CountObjectAnimations target_02031408
+#define CountObjectArts target_02031408
 #define CountArtBlocks target_02031200
 #define GetFreeObjectTileCount target_0203135c
 /* NAMES END */
@@ -19,7 +19,7 @@ extern int gGraphicsSelectorObject;                  /* object copied from */
 extern int gGraphicsMenuObject, gGraphicsMenuAnimation; /* destination object and animation */
 /* The frame count of animation (object, animation). */
 int GetObjectArtFrameCount(u8 *, int, int);
-int CountObjectAnimations(u8 *, int), CountArtBlocks(u8 *, int, int);
+int CountObjectArts(u8 *, int), CountArtBlocks(u8 *, int, int);
 unsigned short GetFreeObjectTileCount(u8 *);
 void SetEntryAnimation(GraphicsWidget *, int, int);
 }
@@ -35,7 +35,7 @@ extern "C" void UpdateFrameCopyOkButton(GraphicsObjectMenu *menu) {
   owner = &gSaveManagerHigh.game;
   frames = GetObjectArtFrameCount(*owner, gGraphicsSelectorObject, menu->animation);
   space = GetFreeObjectTileCount(*owner);
-  if (CountObjectAnimations(*owner, gGraphicsMenuObject) == 1)
+  if (CountObjectArts(*owner, gGraphicsMenuObject) == 1)
     space += CountArtBlocks(*owner, gGraphicsMenuObject, gGraphicsMenuAnimation);
   if (space < menu->frameCost * frames)
     SetEntryAnimation(&menu->menuButtons[MENU_BUTTON_OK], 0, 2);

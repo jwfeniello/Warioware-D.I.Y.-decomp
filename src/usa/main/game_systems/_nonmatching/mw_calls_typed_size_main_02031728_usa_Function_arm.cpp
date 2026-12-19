@@ -15,6 +15,9 @@ void FreeHeapLocked(void *p);
 void MemCopy32(void *src, void *dst, u32 size, u32 x);
 }
 
+/* Closes the gaps in a game's art blocks after a picture was deleted: the frames
+ * of all arts of all objects are packed from block 0 on and their numbers
+ * updated. */
 extern "C" void CompactObjectArtBlocks(u8 *self, u32 a1, u32 a2, u32 a3) {
     u8 *buf = AllocWithFlags(0x8000, 0);
     u8 pos = 0;

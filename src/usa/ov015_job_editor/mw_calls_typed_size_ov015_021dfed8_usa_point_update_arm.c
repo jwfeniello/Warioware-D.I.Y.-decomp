@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressPlayJobButton ov015_021dfed8_usa_point_update
-#define ResetMenuSoundState target_02005f8c
+#define StopMusic target_02005f8c
 #define gSound target_020ca010
 #define StartDisplayFade target_02012198
 #define ShowButtonStateAndPlaySound target_02037bd4
@@ -11,10 +11,10 @@ typedef unsigned char u8;
 
 /* A callback as two words (function, adjustment). */
 typedef struct CallbackWords { s32 function, adjust; } CallbackWords;
-/* Probably the sound system (ResetMenuSoundState). */
+/* Probably the sound system (StopMusic). */
 extern s32 gSound;
 extern CallbackWords gJobEditorCallbacks[];
-void ResetMenuSoundState(void *, s32);
+void StopMusic(void *, s32);
 void StartDisplayFade(void *, s32, s32, s32, u8);
 void ShowButtonStateAndPlaySound(void *, void *, u8, s32, s32);
 
@@ -22,7 +22,7 @@ void ShowButtonStateAndPlaySound(void *, void *, u8, s32, s32);
  * the job's game (JOB_CB_PLAY). */
 void PressPlayJobButton(JobEditor *editor, SceneSprite *button) {
     ShowButtonStateAndPlaySound(editor, button, 0U, 1, 0);
-    ResetMenuSoundState(&gSound, 0x10);
+    StopMusic(&gSound, 0x10);
     StartDisplayFade(&editor->fade, 2, 0x10, 1, 1);
     {
         CallbackWords done;

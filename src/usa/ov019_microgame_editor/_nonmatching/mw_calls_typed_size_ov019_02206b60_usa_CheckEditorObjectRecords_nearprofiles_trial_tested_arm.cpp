@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define IsEditedGameComplete ov019_02206b60_usa_CheckEditorObjectRecords_v0
 #define ReadRuleBits target_0202d690
-#define ClampUnsigned_021e389c target_021e389c
+#define ClampRuleValue target_021e389c
 #define gSaveManagerHigh target_021cad24
 /* NAMES END */
 #include "wwdiy/microgame_engine.h"
@@ -9,7 +9,7 @@
 extern "C" {
 extern u8 gSaveManagerHigh[];
 int ReadRuleBits(u8 *bits, int first, int count),
-    ClampUnsigned_021e389c(int value, int minimum, int maximum);
+    ClampRuleValue(int value, int minimum, int maximum);
 }
 
 /* The game being edited (SaveManagerHigh.writeRecord), and offsets from its
@@ -42,12 +42,12 @@ extern "C" int IsEditedGameComplete() {
         for (int i = 0; i < MICROGAME_RULES; i++) {
             u8 *rule = rules + object * GAME_RULES_PER_OBJECT + i * GAME_RULE_SIZE;
             for (int k = 0; k < MICROGAME_RULE_ITEMS; k++)
-                if (ClampUnsigned_021e389c(ReadRuleBits(rule + k * GAME_CONDITION_SIZE,
+                if (ClampRuleValue(ReadRuleBits(rule + k * GAME_CONDITION_SIZE,
                                                         RULE_CONDITION_LOCK_BIT, RULE_LOCK_WIDTH),
                                            RULE_LOCK_NONE, RULE_LOCK_OPEN) == RULE_LOCK_DISABLED)
                     return 0;
             for (int k = 0; k < MICROGAME_RULE_ITEMS; k++)
-                if (ClampUnsigned_021e389c(ReadRuleBits(rule + RULE_ACTIONS + k * GAME_ACTION_SIZE,
+                if (ClampRuleValue(ReadRuleBits(rule + RULE_ACTIONS + k * GAME_ACTION_SIZE,
                                                         RULE_ACTION_LOCK_BIT, RULE_LOCK_WIDTH),
                                            RULE_LOCK_NONE, RULE_LOCK_OPEN) == RULE_LOCK_DISABLED)
                     return 0;

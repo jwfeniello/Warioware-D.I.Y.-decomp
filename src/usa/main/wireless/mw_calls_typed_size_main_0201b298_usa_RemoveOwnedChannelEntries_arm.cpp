@@ -1,12 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RemoveOwnedChannelEntries main_0201b298_usa_RemoveOwnedChannelEntries
-#define QueueRejectRecord target_0201bd40
+#define QueueMpRejectRecord target_0201bd40
 #define RemoveChannelEntryAt target_0201b0d4
 /* NAMES END */
 #include "wwdiy/multiplayer.h"
 extern "C" {
 /* queues an MP_RECORD_REJECT record for `tag` to `aid` */
-void QueueRejectRecord(MpSRMgr *, unsigned aid, unsigned tag);
+void QueueMpRejectRecord(MpSRMgr *, unsigned aid, unsigned tag);
 void RemoveChannelEntryAt(MpSRMgr *, unsigned index);
 }
 
@@ -25,7 +25,7 @@ extern "C" void RemoveOwnedChannelEntries(MpSRMgr *manager, MpSendHandle *sender
       MpRemotePort *entry = &manager->remotePorts[i];
       if (entry->owner == sender) {
         if (notify)
-          QueueRejectRecord(manager, entry->aid, entry->tag);
+          QueueMpRejectRecord(manager, entry->aid, entry->tag);
         RemoveChannelEntryAt(manager, i);
         found = 1;
         break;

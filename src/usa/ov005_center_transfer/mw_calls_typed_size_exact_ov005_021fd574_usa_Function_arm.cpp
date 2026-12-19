@@ -2,7 +2,7 @@
 #define UpdatePartnerList ov005_021fd574_usa_Function
 #define DrawBoardText target_02201974
 #define gMessageBank target_021a2760
-#define GetTransferChannelMode target_0201dc78
+#define GetMpError target_0201dc78
 #define ClearLinkError target_021ff934
 #define GetMessageString target_0200c3cc
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -11,8 +11,8 @@
 #define WatchLink target_021fff34
 #define GetLinkKey target_021ff568
 #define StartMpChildSearch target_0201de8c
-#define GetChannelPeerInfo target_0201dfa8
-#define GetTransferStateByte target_0201dc54
+#define GetMpParentGameData target_0201dfa8
+#define IsMpSessionBusy target_0201dc54
 #define MemClear target_020b68d0
 #define QueueCanvasToVram target_01ff87cc
 #define SetSignalShown target_02201bec
@@ -38,13 +38,13 @@ extern SceneCallback gCenterSteps[];
 extern u8 gMessageBank[];
 extern SceneCallback gStep203UnselectPartners;
 void OpenLink(CenterScene *);
-int GetTransferChannelMode(MpMgr *);       /* MpMgr.error */
+int GetMpError(MpMgr *);       /* MpMgr.error */
 void WatchLink(CenterScene *, int watch, int needPartner, SceneCallback onLost);
 void ClearLinkError(CenterScene *);
 int GetLinkKey(CenterScene *);
 void StartMpChildSearch(MpMgr *, int key);
-u8 *GetChannelPeerInfo(MpMgr *, int);      /* the beacon data of a host found, 0 none */
-int GetTransferStateByte(MpMgr *);
+u8 *GetMpParentGameData(MpMgr *, int);      /* the beacon data of a host found, 0 none */
+int IsMpSessionBusy(MpMgr *);
 void MemClear(void *, int);
 u8 *GetMessageString(void *, int);
 void SetSpriteAnimationIndex(void *, int);
@@ -78,7 +78,7 @@ extern "C" void UpdatePartnerList(CenterScene *scene) {
   session = gMpMgr;
   broken = 0;
   if (open != 0) {
-    if (GetTransferChannelMode(session) == MP_ERROR_FATAL) {
+    if (GetMpError(session) == MP_ERROR_FATAL) {
       WatchLink(scene, 1, 0, gCenterSteps[192] /* CancelPartnerSearch */);
       broken = 1;
     } else {
@@ -88,7 +88,7 @@ extern "C" void UpdatePartnerList(CenterScene *scene) {
   lost = 0;
   ((const MenuCharCanvasMethods *)scene->text28BD8.charCanvas.methods)->clear(&scene->text28BD8.charCanvas, 0);
   if (open != 0 && broken == 0) {
-    if (GetTransferChannelMode(session) != 0)
+    if (GetMpError(session) != 0)
       ClearLinkError(scene);
     else if (session->childMode == 0)
       StartMpChildSearch(session, GetLinkKey(scene));
@@ -97,7 +97,7 @@ extern "C" void UpdatePartnerList(CenterScene *scene) {
   usable = broken == 0;
   for (; i < 3; i++) {
     if (open != 0 && usable != 0)
-      beacon = GetChannelPeerInfo(session, i);
+      beacon = GetMpParentGameData(session, i);
     else
       beacon = 0;
     found = 0;
@@ -109,7 +109,7 @@ extern "C" void UpdatePartnerList(CenterScene *scene) {
       name[NAME_BYTES - 1] = 0;
     }
     row = &((Sprite *)scene->friendChoices)[i];
-    if (beacon != 0 && open != 0 && broken == 0 && GetTransferStateByte(session) == 0) {
+    if (beacon != 0 && open != 0 && broken == 0 && IsMpSessionBusy(session) == 0) {
       for (k = 0; k < NAME_BYTES; k++)
         name[k] = beacon[k];
       name[NAME_BYTES - 1] = 0;

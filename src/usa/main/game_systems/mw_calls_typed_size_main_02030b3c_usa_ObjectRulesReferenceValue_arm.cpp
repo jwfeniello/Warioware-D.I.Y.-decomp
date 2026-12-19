@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ObjectRulesUseArt main_02030b3c_usa_ObjectRulesReferenceValue
 #define ReadRuleBits target_0202d690
-#define ClampUnsigned_0202dcec target_0202dcec
+#define ClampRuleField target_0202dcec
 #define IsObjectSlotUsed target_02030964
 #define CountRuleActions target_0202de40
 #define ReadSignedRuleBits target_0202d6f8
@@ -10,7 +10,7 @@
 
 extern "C" {
 int IsObjectSlotUsed(u8 *, int), CountRuleActions(u8 *),
-    ReadRuleBits(u8 *, int, int), ClampUnsigned_0202dcec(int, int, int),
+    ReadRuleBits(u8 *, int, int), ClampRuleField(int, int, int),
     ReadSignedRuleBits(u8 *, int, int);
 }
 // Bits 4-11 and 12-19 of an animation condition or action: the mode
@@ -30,27 +30,27 @@ extern "C" int ObjectRulesUseArt(u8 *game, int obj, int art) {
       continue;
     for (int i = 0; i < MICROGAME_RULE_ITEMS; i++) {
       u8 *record = block + 0 + i * GAME_CONDITION_SIZE;
-      if (!ClampUnsigned_0202dcec(ReadRuleBits(record, RULE_KIND_BIT, RULE_KIND_WIDTH), 0,
+      if (!ClampRuleField(ReadRuleBits(record, RULE_KIND_BIT, RULE_KIND_WIDTH), 0,
                                   CONDITION_OUTCOME))
         break;
-      if (ClampUnsigned_0202dcec(ReadRuleBits(record, RULE_KIND_BIT, RULE_KIND_WIDTH), 0,
+      if (ClampRuleField(ReadRuleBits(record, RULE_KIND_BIT, RULE_KIND_WIDTH), 0,
                                  CONDITION_OUTCOME) == CONDITION_ANIMATION &&
-          ClampUnsigned_0202dcec(ReadRuleBits(record, ANIMATION_MODE_BIT, ANIMATION_FIELD_WIDTH),
+          ClampRuleField(ReadRuleBits(record, ANIMATION_MODE_BIT, ANIMATION_FIELD_WIDTH),
                                  0, 1) == ANIMATION_IS_ART &&
-          art == ClampUnsigned_0202dcec(ReadRuleBits(record, ANIMATION_ART_BIT, ANIMATION_FIELD_WIDTH),
+          art == ClampRuleField(ReadRuleBits(record, ANIMATION_ART_BIT, ANIMATION_FIELD_WIDTH),
                                         0, 3))
         return 1;
     }
     for (int i = 0; i < MICROGAME_RULE_ITEMS; i++) {
       u8 *record = block + OFFSET_OF(SavedRule, actions) + i * GAME_ACTION_SIZE;
-      if (!ClampUnsigned_0202dcec(ReadRuleBits(record, RULE_KIND_BIT, RULE_KIND_WIDTH), 0,
+      if (!ClampRuleField(ReadRuleBits(record, RULE_KIND_BIT, RULE_KIND_WIDTH), 0,
                                   ACTION_START_POSITION))
         break;
-      if (ClampUnsigned_0202dcec(ReadRuleBits(record, RULE_KIND_BIT, RULE_KIND_WIDTH), 0,
+      if (ClampRuleField(ReadRuleBits(record, RULE_KIND_BIT, RULE_KIND_WIDTH), 0,
                                  ACTION_START_POSITION) == ACTION_ANIMATION &&
-          ClampUnsigned_0202dcec(ReadRuleBits(record, ANIMATION_MODE_BIT, ANIMATION_FIELD_WIDTH),
+          ClampRuleField(ReadRuleBits(record, ANIMATION_MODE_BIT, ANIMATION_FIELD_WIDTH),
                                  0, 1) == 0 &&  // 0 = play
-          art == ClampUnsigned_0202dcec(ReadRuleBits(record, ANIMATION_ART_BIT, ANIMATION_FIELD_WIDTH),
+          art == ClampRuleField(ReadRuleBits(record, ANIMATION_ART_BIT, ANIMATION_FIELD_WIDTH),
                                         0, 3))
         return 1;
     }

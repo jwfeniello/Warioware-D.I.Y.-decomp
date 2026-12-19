@@ -1,14 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenEditorArtChoice ov019_0220044c_usa_LoadEditorFramePicker
 #define gMessageBank target_021a2760
-#define ClampUnsigned_021e389c target_021e389c
+#define ClampRuleValue target_021e389c
 #define GetMessageString target_0200c3cc
 #define DrawPromptTextLayer target_02038ca0
 #define ShowFramePreviewPage target_02203dd0
 #define gSaveManagerHigh target_021cad24
 #define ReadRuleBits target_0202d690
 #define ShowSlidingEditorControl_022032e4 target_022032e4
-#define ResetEditorPanelControlVisibility target_021fc9c0
+#define ShowEditorQuestionButtons target_021fc9c0
 #define LoadEditorFrameTilemap target_021f80b0
 #define GetObjectArtRate target_020310a4
 #define DrawObjectAnimationName target_021f1790
@@ -22,11 +22,11 @@ typedef unsigned char u8;
 extern "C" {
 /* data_021cad24 + 0xB2C is the game being edited (CurrentGame). */
 extern u8 gSaveManagerHigh[], gMessageBank[];
-int ReadRuleBits(const void *bits, int start, int width), ClampUnsigned_021e389c(int, int, int),
+int ReadRuleBits(const void *bits, int start, int width), ClampRuleValue(int, int, int),
     GetMessageString(u8 *, int);
 void ShowSlidingEditorControl_022032e4(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
     DrawPromptTextLayer(MicrogameEditor *, u8 *image, int text),
-    ResetEditorPanelControlVisibility(MicrogameEditor *), LoadEditorFrameTilemap(MicrogameEditor *);
+    ShowEditorQuestionButtons(MicrogameEditor *), LoadEditorFrameTilemap(MicrogameEditor *);
 /* Byte 0x15 of the art's entry: its speed. */
 int GetObjectArtRate(u8 *game, int object, int art);
 void ShowFramePreviewPage(MicrogameEditor *), DrawObjectAnimationName(MicrogameEditor *, int object, int art),
@@ -76,13 +76,13 @@ extern "C" void OpenEditorArtChoice(MicrogameEditor *editor, int refresh) {
     switch (editor->state.current) {
     case EDITOR_START_ART:
     case EDITOR_ART_ACTION_ART:
-      editor->chosenArt = ClampUnsigned_021e389c(
+      editor->chosenArt = ClampRuleValue(
           READ_FIELD(&editor->editingRule.actions[editor->actionIndex], ART), 0,
           3);
       editor->option = 2;
       break;
     case EDITOR_ART_TEST_ART:
-      editor->chosenArt = ClampUnsigned_021e389c(
+      editor->chosenArt = ClampRuleValue(
           READ_FIELD(&editor->editingRule.conditions[editor->conditionIndex], ART), 0,
           3);
       editor->option = 2;
@@ -109,7 +109,7 @@ extern "C" void OpenEditorArtChoice(MicrogameEditor *editor, int refresh) {
     DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, 0x14007A));
     break;
   }
-  ResetEditorPanelControlVisibility(editor);
+  ShowEditorQuestionButtons(editor);
   DrawObjectAnimationName(editor, editor->chosenObject, editor->chosenArt);
   RefreshEditorArtNames(editor);
   LoadEditorFrameTilemap(editor);

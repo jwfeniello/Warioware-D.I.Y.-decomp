@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ghiRequestToConnection target_02057d10
+/* NAMES END */
 
 typedef int s32;
 typedef unsigned char u8;
@@ -5,13 +8,13 @@ typedef unsigned char u8;
 
  target_02057bc0();
  target_02059e60();
-extern s32 target_02057d10();
+extern s32 ghiRequestToConnection();
 
 s32 main_0205a414_usa_m2c_register(void) {
     s32 temp_r2;
     s32 temp_r0;
 
-    temp_r0 = target_02057d10();
+    temp_r0 = ghiRequestToConnection();
     if (temp_r0 == 0) {
         return 0;
     }
@@ -26,14 +29,14 @@ s32 main_0205a414_usa_m2c_register(void) {
 }
 
 void main_0205a3fc_usa_m2c_register(void) {
-    if (target_02057d10() == 0) {
+    if (ghiRequestToConnection() == 0) {
         return;
     }
     target_02057bc0();
 }
 
 s32 main_0205a3dc_usa_m2c_register(void) {
-    if (target_02057d10() == 0) {
+    if (ghiRequestToConnection() == 0) {
         return 0;
     }
     target_02059e60();

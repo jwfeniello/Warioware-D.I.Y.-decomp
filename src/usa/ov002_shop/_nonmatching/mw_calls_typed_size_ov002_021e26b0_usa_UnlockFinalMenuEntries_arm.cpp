@@ -11,7 +11,7 @@
 #define gShopEntryMode target_021a2c60
 #define gShopSteps target_021ef7c0
 #define SetUpShelfView target_021e97e8
-#define SetBgLayersVisibility_021ecc44 target_021ecc44
+#define StopPreviewMusic target_021ecc44
 #define StartMotionDelay target_0200f274
 #define HideCase target_0204263c
 #define IsShelfEntryInSlot target_02040094
@@ -26,7 +26,7 @@ extern int gShopEntryMode;
 extern u8 gSaveManager[];
 extern Pair gShopSteps[];
 void SetUpShelfView(u8 *, int, int), SetEntryAnimation(u8 *, int, int),
-    SetBgLayersVisibility_021ecc44(u8 *, int), StartMotionDelay(u8 *, int),
+    StopPreviewMusic(u8 *, int), StartMotionDelay(u8 *, int),
     HideCase(u8 *), SetControlVisibility(u8 *, int);
 int IsShelfEntryInSlot(u8 *, int), IsCreationHeaderValid(u8 *);
 }
@@ -38,6 +38,10 @@ int IsStageItemRowObtained(u8 *, int);
 void LayOutFinalStageTiles(u8 *);
 }
 
+/* Announcement step for stage 18: unlocks the last stages (18-20, games of
+ * all sections) in the save, sets save flag 0x20000, which makes them
+ * exist, and shows their tiles; a played stage is greyed while a game of
+ * its sections is missing. */
 extern "C" void UnlockFinalMenuEntries(u8 *scene,
                                                           u8 *widget) {
   gSaveManagerHigh[0xb08] = 1;

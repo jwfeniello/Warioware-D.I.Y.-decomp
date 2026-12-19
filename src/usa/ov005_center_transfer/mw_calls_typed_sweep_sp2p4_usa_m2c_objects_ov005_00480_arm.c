@@ -8,7 +8,7 @@
 #define StartCenterFadeIn target_02202800
 #define SetCenterStep target_021fc004
 #define StopSoundEffect target_02005bb0
-#define ResetMenuSoundState target_02005f8c
+#define StopMusic target_02005f8c
 #define CancelPromptWindow target_020387d4
 #define HideFooterButtons target_0220193c
 #define StartCenterFadeOut target_0220276c
@@ -17,7 +17,7 @@
 /* NAMES END */
 #include "wwdiy/center.h"
 void StopSoundEffect();
-void ResetMenuSoundState();
+void StopMusic();
 void CancelPromptWindow();
 void SetPage();
 void SetCenterStep();
@@ -67,5 +67,5 @@ void ShowWfcMenuAfterStoreShelf(CenterScene *scene) {
 void PressTryStoreGame(CenterScene *scene) {
     StartCenterFadeOut(scene, gCenterStepTryStoreGame, 0, 1, 1);
     SetCenterStep(scene, 0, gNoCallback);
-    ResetMenuSoundState(gSound, 0x10);
+    StopMusic(gSound, 0x10);
 }

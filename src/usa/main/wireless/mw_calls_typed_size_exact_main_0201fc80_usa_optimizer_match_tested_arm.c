@@ -34,7 +34,7 @@ void CompleteMpStep(MpMgr *, s32 state);
 void FailMpStep(MpMgr *, s32 state);
 void RaiseMpError(MpMgr *, s32);
 
-/* WM_MeasureChannel callback (through Wireless_HandleChannelEvent) of the
+/* WM_MeasureChannel callback (through Wireless_OnMeasureChannel) of the
  * step to MP_STATE_CHANNEL_CHOSEN. Keeps the lowest busy ratio and the
  * channels that had it, then measures the next allowed channel. After the
  * last channel, picks one of the least busy channels, starting the round

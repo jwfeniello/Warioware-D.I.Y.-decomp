@@ -6,9 +6,9 @@
 #define DrawPromptTextLayer target_02038ca0
 #define ShowSetupStagePreview target_02203a44
 #define ReadRuleBits target_0202d690
-#define ClampUnsigned_021e389c target_021e389c
+#define ClampRuleValue target_021e389c
 #define ShowSlidingEditorControl_022032e4 target_022032e4
-#define ResetEditorPanelControlVisibility target_021fc9c0
+#define ShowEditorQuestionButtons target_021fc9c0
 #define RestartMicrogameRuntime target_01ff9d5c
 #define StartEditorObjectMotionPreview target_021f908c
 #define UpdateRegionPopupButtons target_021fc8a0
@@ -20,13 +20,13 @@ typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
 extern "C" {
 extern u8 gMessageBank[];
-int ReadRuleBits(const void *bits, int start, int width), ClampUnsigned_021e389c(int, int, int),
+int ReadRuleBits(const void *bits, int start, int width), ClampRuleValue(int, int, int),
     ReadSignedRuleBits(const void *bits, int start, int width), GetMessageString(u8 *, int),
     /* Probably IsRuleItemLocked (renames file): 1 when the item may not be edited. */
     target_02206510(MicrogameEditor *, int object, int rule, int item);
 void ShowSlidingEditorControl_022032e4(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
     DrawPromptTextLayer(MicrogameEditor *, u8 *image, int text),
-    ResetEditorPanelControlVisibility(MicrogameEditor *);
+    ShowEditorQuestionButtons(MicrogameEditor *);
 void RestartMicrogameRuntime(MicrogameRuntime *), StartEditorObjectMotionPreview(MicrogameEditor *),
     ShowSetupStagePreview(MicrogameEditor *), UpdateRegionPopupButtons(MicrogameEditor *),
     QueueTileLayerUpload(u8 *tileGraphic), LoadEditorRegionTilemap_021f81ac(MicrogameEditor *, int),
@@ -117,7 +117,7 @@ extern "C" void LoadEditorRegionBounds(MicrogameEditor *editor, int refresh) {
   editor->areaControl.halfHeight = 96;
   if (editor->state.current == EDITOR_ROAM_AREA) {
     editor->runtime.objects[editor->object].motion = 3;
-    editor->runtime.objects[editor->object].movementArgs[0] = ClampUnsigned_021e389c(
+    editor->runtime.objects[editor->object].movementArgs[0] = ClampRuleValue(
         ReadRuleBits(ACTION(editor), 8, 4), 0, 3);
     editor->runtime.objects[editor->object].movementArgs[1] = 0;
     editor->runtime.objects[editor->object].speed = 2;
@@ -142,7 +142,7 @@ extern "C" void LoadEditorRegionBounds(MicrogameEditor *editor, int refresh) {
     DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, 0x140072));
     break;
   }
-  ResetEditorPanelControlVisibility(editor);
+  ShowEditorQuestionButtons(editor);
   UpdateRegionPopupButtons(editor);
   QueueTileLayerUpload(editor->tileGraphics[0]);
   LoadEditorRegionTilemap_021f81ac(editor, 1);

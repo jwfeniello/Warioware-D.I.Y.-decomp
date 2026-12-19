@@ -7,7 +7,7 @@
 #define LoadPaletteFromBuffer target_02007b0c
 #define GetPaletteIndexForTarget target_02007eb0
 #define ShowNineVoltStreet target_021ef5d0
-#define SetAnimationIfChanged target_0200aa6c
+#define SetSpriteAnimationIfChanged target_0200aa6c
 #define gPalettes target_021a0a6c
 #define _s32_div_f target_020b3f68
 /* NAMES END */
@@ -22,7 +22,7 @@ void PushShownMotionKeyframe(WidgetMotion *motion, unsigned short time, int anim
 void LoadPaletteFromBuffer(PaletteBuffer *palette, unsigned char *data, int);
 int GetPaletteIndexForTarget(int target);
 void ShowNineVoltStreet(NineVoltStage *stage);
-void SetAnimationIfChanged(SpriteImage *image, int animation);
+void SetSpriteAnimationIfChanged(SpriteImage *image, int animation);
 }
 
 /* onWonLife (slot 60): a boss game won that gives a life back. A peach
@@ -96,6 +96,6 @@ extern "C" void NineVoltStage_OnWonLife(NineVoltStage *stage) {
   PushShownMotionKeyframe(&stage->message.motion, NINE_VOLT_TICKS_CALL(104), NINE_VOLT_ANIM_ONE_UP,
                           -80, 46, MOTION_CURVE_LINEAR);
   stage->message.motion.control.loop = 0;
-  SetAnimationIfChanged(stage->block.image, NINE_VOLT_ANIM_BLOCK_USED);
+  SetSpriteAnimationIfChanged(stage->block.image, NINE_VOLT_ANIM_BLOCK_USED);
   stage->itemSoundPlayed = 0;
 }

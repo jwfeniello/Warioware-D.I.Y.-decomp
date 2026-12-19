@@ -5,11 +5,14 @@
 #define DestructDisplayContainer target_02012908
 #define DestructSprite target_02012898
 #define DestructTilemap target_02008c44
-#define DestroySoundHandle target_02005b70
+#define DestructSoundPlayer target_02005b70
 #define DestructImageBuffer target_01ff81fc
 #define DestructKeyboard target_0203aa6c
 #define DestructEventProc target_02046c20
-#define DestroyMemberAt20 target_0200cd04
+#define vtable_CGTBeit_021e3398 target_021e3398
+#define vtable_CGTBeit target_021e33f8
+#define vtable_CGTBeit_021e3468 target_021e3468
+#define DestructMotion target_0200cd04
 #define DestructDisplayButton target_020129c0
 #define DestructRadioButtonContainer target_02012a18
 #define DestructSavingWindow target_0203a420
@@ -28,11 +31,11 @@ s32 ** DestructEventProc(void *);
  * and the scene's own tables for offset 0, its control (0x38) and its
  * second base class (0x21AA8). */
 extern s32 target_021e316c;
-extern s32 target_021e3398;
-extern s32 target_021e33f8;
-extern s32 target_021e3468;
-s32 DestroySoundHandle(void *);
-s32 DestroyMemberAt20(void *);
+extern s32 vtable_CGTBeit_021e3398;
+extern s32 vtable_CGTBeit;
+extern s32 vtable_CGTBeit_021e3468;
+s32 DestructSoundPlayer(void *);
+s32 DestructMotion(void *);
 s32 DestructSprite(void *);
 s32 DestructDisplayButton(void *);
 s32 DestructRadioButtonContainer(void *);
@@ -48,14 +51,14 @@ void ReleaseJobEditorResources(void *);
  * destroys the members in the reverse order of ConstructJobEditor and
  * the scene base last. */
 void * DestructJobEditor(JobEditor *editor) {
-    editor->base.vtable = &target_021e3398;
-    editor->vtable21AA8 = &target_021e3468;
-    editor->base.control.vtable = &target_021e33f8;
+    editor->base.vtable = &vtable_CGTBeit_021e3398;
+    editor->vtable21AA8 = &vtable_CGTBeit_021e3468;
+    editor->base.control.vtable = &vtable_CGTBeit;
     ReleaseJobEditorResources(editor);
     DestructKeyboard(&editor->titleEditor);
     DestructEventProc(&editor->scriptPanel);
-    DestroySoundHandle(editor->fade.sound);
-    DestroyMemberAt20(editor->fade.motion);
+    DestructSoundPlayer(editor->fade.sound);
+    DestructMotion(editor->fade.motion);
     DestructSavingWindow(&editor->savingSprite);
     DestroyArray(editor->partButtons, 2, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer(&editor->partButtonList);
@@ -73,7 +76,7 @@ void * DestructJobEditor(JobEditor *editor) {
     DestructDisplayContainer(&editor->menuList);
     DestroyArray(editor->tabs, JOB_TABS, sizeof(JobTabButton), DestructDisplayButton);
     DestructRadioButtonContainer(&editor->tabGroup);
-    DestroySoundHandle(editor->sound);
+    DestructSoundPlayer(editor->sound);
     DestructTilemap(editor->partFrame);
     DestroyArray(editor->tabBackgrounds, JOB_TABS, 0x14, DestructTilemap);
     DestructTilemap(editor->deletePromptFrame);
@@ -87,14 +90,14 @@ void * DestructJobEditor(JobEditor *editor) {
 
 /* The deleting destructor: the same, then frees the scene. */
 void * DestructJobEditorDeleting(JobEditor *editor) {
-    editor->base.vtable = &target_021e3398;
-    editor->vtable21AA8 = &target_021e3468;
-    editor->base.control.vtable = &target_021e33f8;
+    editor->base.vtable = &vtable_CGTBeit_021e3398;
+    editor->vtable21AA8 = &vtable_CGTBeit_021e3468;
+    editor->base.control.vtable = &vtable_CGTBeit;
     ReleaseJobEditorResources(editor);
     DestructKeyboard(&editor->titleEditor);
     DestructEventProc(&editor->scriptPanel);
-    DestroySoundHandle(editor->fade.sound);
-    DestroyMemberAt20(editor->fade.motion);
+    DestructSoundPlayer(editor->fade.sound);
+    DestructMotion(editor->fade.motion);
     DestructSavingWindow(&editor->savingSprite);
     DestroyArray(editor->partButtons, 2, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer(&editor->partButtonList);
@@ -112,7 +115,7 @@ void * DestructJobEditorDeleting(JobEditor *editor) {
     DestructDisplayContainer(&editor->menuList);
     DestroyArray(editor->tabs, JOB_TABS, sizeof(JobTabButton), DestructDisplayButton);
     DestructRadioButtonContainer(&editor->tabGroup);
-    DestroySoundHandle(editor->sound);
+    DestructSoundPlayer(editor->sound);
     DestructTilemap(editor->partFrame);
     DestroyArray(editor->tabBackgrounds, JOB_TABS, 0x14, DestructTilemap);
     DestructTilemap(editor->deletePromptFrame);

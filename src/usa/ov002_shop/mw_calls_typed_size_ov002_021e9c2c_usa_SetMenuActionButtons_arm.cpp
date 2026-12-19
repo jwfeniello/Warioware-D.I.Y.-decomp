@@ -3,6 +3,7 @@
 #define InitMenuButtonFromLayout target_021e9a6c
 #define SetSlideInFromBottom target_0200f610
 #define SetControlVisibility target_0200ea20
+#define SetMenuActionButtons_data_021ed55c target_021ed55c
 #define SetSlideInFromLeft target_0200f67c
 #define SetSlideInFromRight target_0200f5e0
 #define SetMotionReverse target_0200ee2c
@@ -18,7 +19,7 @@ extern int gShopEntryMode, gShopOption;
 /* gShopEntryHome: set by the screen that requests the shop (entry mode 2). */
 extern u8 target_021a2b67;
 /* Layout records (MenuLayout) of the action buttons, ov002 data. */
-extern u8 target_021efff0[], target_021ed51c[], target_021ed55c[], target_021f0030[];
+extern u8 target_021efff0[], target_021ed51c[], SetMenuActionButtons_data_021ed55c[], target_021f0030[];
 void InitMenuButtonFromLayout(ShopScene *, MenuSprite *, u8 *), SetSlideInFromLeft(MenuSprite *, int),
     SetSlideInFromRight(MenuSprite *, int), SetSlideInFromBottom(MenuSprite *, int),
     SetControlVisibility(MenuSprite *, int), SetMotionReverse(MenuSprite *, int),
@@ -61,7 +62,7 @@ extern "C" void SetMenuActionButtons(ShopScene *scene, int active, int set, Memb
         SET_PRESS(scene->actionButtons[0], 127)
         SetSlideInFromLeft(&scene->actionButtons[0], 58);
       }
-      InitMenuButtonFromLayout(scene, &scene->actionButtons[1], target_021ed55c);
+      InitMenuButtonFromLayout(scene, &scene->actionButtons[1], SetMenuActionButtons_data_021ed55c);
       SET_PRESS(scene->actionButtons[1], 20)
       SetSlideInFromRight(&scene->actionButtons[1], 58);
       scene->actionButtons[1].flags &= ~SCENE_CONTROL_LOCKED;

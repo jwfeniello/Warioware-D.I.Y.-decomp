@@ -7,7 +7,7 @@
 #define ReleaseMessageBoardResources target_021df5ac
 #define gSaveManager target_021a2d24
 #define ReturnToPreviousScene target_020022b0
-#define StopSoundAndFreeBuffer target_020061c8
+#define StopStreamEffect target_020061c8
 #define CollectUnlockedItems target_020297b0
 #define WriteSaveAndWait target_0202c25c
 #define StartSceneBase target_0203566c
@@ -18,7 +18,7 @@
 #include "wwdiy/save.h"
 
 void ReturnToPreviousScene(void *manager);
-void StopSoundAndFreeBuffer(void *player);
+void StopStreamEffect(void *player);
 void CollectUnlockedItems(void *save);
 void WriteSaveAndWait(void *save);
 void StartSceneBase(MessageBoard *board);
@@ -49,7 +49,7 @@ void StartMessageBoard(MessageBoard *board) {
 void LeaveMessageBoard(MessageBoard *board) {
     *(int *)(target_0219f010 + BOARD_SYSTEM_D8) = 0;
     *(signed char *)(target_0219f010 + BOARD_SYSTEM_BUSY) = 0;
-    StopSoundAndFreeBuffer(&gSound);
+    StopStreamEffect(&gSound);
     if (gSaveManagerHigh.dirty != 0) {
         WriteSaveAndWait(&gSaveManager);
     }

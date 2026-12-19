@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define purge_session main_0207fdb0_usa_ast
 #define SetIrqDisableBit target_02094b80
 #define DisableIrq target_02094b6c
 #define memcmp target_020a8d1c
@@ -13,7 +14,7 @@ extern u8 target_021cf388;
 s32 DisableIrq();
 s32 memcmp();
 
-void main_0207fdb0_usa_ast(void *arg0)
+void purge_session(void *arg0)
 {
   s32 var_r5;
   s32 temp_r6;

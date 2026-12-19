@@ -19,6 +19,7 @@ extern CenterWork *gCenterWork;
 int ParseNumberText(char *), GetAnimationFrameIndex(void *);
 void SetSpriteAnimationIndex(void *, short), SetControlVisibility(void *, int);
 }
+/* Moves a sprite to (x, y). */
 static inline void place(MenuSprite *sprite, short x, short y) {
     sprite->x = x;
     sprite->y = y;

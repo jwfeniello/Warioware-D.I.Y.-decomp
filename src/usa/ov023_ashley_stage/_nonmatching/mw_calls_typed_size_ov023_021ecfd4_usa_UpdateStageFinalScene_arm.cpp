@@ -3,7 +3,7 @@
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimationIndex target_0200aa2c
 #define gOamSystem target_021a0b70
-#define SetAnimationIfChanged target_0200aa6c
+#define SetSpriteAnimationIfChanged target_0200aa6c
 #define LoadPaletteFile target_02007a58
 #define QueueObjCharFile target_0200b0d8
 #define ShowAshleyDemoStep target_021edba4
@@ -110,10 +110,10 @@ extern "C" int AshleyStage_IsSessionIntroDone(AshleyStage *stage, int time) {
                               ASHLEY_NOISE_STEPS);
     }
     if (ticks > 274) {
-      SetAnimationIfChanged(stage->demoRed.image, ASHLEY_DEMO_RED_TALKS);
+      SetSpriteAnimationIfChanged(stage->demoRed.image, ASHLEY_DEMO_RED_TALKS);
     } else if (ticks > 209) {
-      SetAnimationIfChanged(stage->demoAshley.image, ASHLEY_DEMO_DRESS_STEP);
-      SetAnimationIfChanged(stage->demoAshleyHead.image, ASHLEY_DEMO_HEAD_BOWED);
+      SetSpriteAnimationIfChanged(stage->demoAshley.image, ASHLEY_DEMO_DRESS_STEP);
+      SetSpriteAnimationIfChanged(stage->demoAshleyHead.image, ASHLEY_DEMO_HEAD_BOWED);
     } else if (ticks > 129) {
       SetSpriteAnimationIndex(stage->demoAshley.image, ASHLEY_DEMO_DRESS);
       SetSpriteAnimationIndex(stage->demoAshleyHead.image, ASHLEY_DEMO_HEAD);

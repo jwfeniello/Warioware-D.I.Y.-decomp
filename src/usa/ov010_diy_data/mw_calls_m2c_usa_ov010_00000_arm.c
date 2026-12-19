@@ -4,7 +4,7 @@
 #define LeaveDiyData ov010_021df6cc_usa_m2c
 #define ReleaseDiyDataResources target_021df424
 #define ReturnToPreviousScene target_020022b0
-#define StopSoundAndFreeBuffer target_020061c8
+#define StopStreamEffect target_020061c8
 #define WriteSaveAndWait target_0202c25c
 #define SetUpDiyData target_021dea88
 #define gSound target_020ca010
@@ -15,7 +15,7 @@
 #include "wwdiy/save.h"
 
 void ReturnToPreviousScene(void *manager);
-void StopSoundAndFreeBuffer(void *player);
+void StopStreamEffect(void *player);
 void WriteSaveAndWait(void *save);
 void SetUpDiyData(DiyData *data);
 void ReleaseDiyDataResources(DiyData *data);
@@ -43,7 +43,7 @@ void CallReleaseDiyDataResources(DiyData *data) {
 void LeaveDiyData(DiyData *data) {
     *(int *)(target_0219f010 + DIY_DATA_SYSTEM_D8) = 0;
     *(signed char *)(target_0219f010 + DIY_DATA_SYSTEM_BUSY) = 0;
-    StopSoundAndFreeBuffer(&gSound);
+    StopStreamEffect(&gSound);
     if (gSaveManagerHigh.dirty != 0) {
         WriteSaveAndWait(&gSaveManager);
     }

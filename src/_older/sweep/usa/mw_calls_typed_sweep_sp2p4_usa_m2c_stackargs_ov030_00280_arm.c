@@ -1,6 +1,14 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWCi_GetUserData target_02218530
+#define gpIsBuddy target_0205dd50
+#define gpDeleteBuddy target_0205ddc8
+#define DWCi_SetError target_02215b6c
+#define DWC_Free target_02215c0c
+#define DWCi_CheckLogin target_02218df8
+#define DWC_GetGsProfileId target_02245634
 #define MI_CpuFill8 target_0209561c
+#define DWCi_CloseFriendProcess target_0221997c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -10,15 +18,15 @@ typedef s32 M2C_UNK;
 #define NULL 0
 
 extern M2C_UNK target_02252a08;
-s32 target_0205dd50(s32 **, s32);
-s32 target_0205ddc8(s32 **, s32);
-s32 target_02215b6c(s32, s32);
-s32 target_02215c0c(s32, s32, s32);
-s32 target_02218530(void);
-s32 target_02218df8(void);
-s32 target_02245634(void *, void *);
+s32 gpIsBuddy(s32 **, s32);
+s32 gpDeleteBuddy(s32 **, s32);
+s32 DWCi_SetError(s32, s32);
+s32 DWC_Free(s32, s32, s32);
+s32 DWCi_GetUserData(void);
+s32 DWCi_CheckLogin(void);
+s32 DWC_GetGsProfileId(void *, void *);
 void MI_CpuFill8(u32, s32, u32);
-void target_0221997c(void);
+void DWCi_CloseFriendProcess(void);
 
 s32 ov030_02218f98_usa_m2c_stackargs_sweep_sp2p4_natural(void) {
     if ((M2C_FIELD(&target_02252a08, void **, 0xC) != NULL) && ((u32) (u8) (M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), u8 *, 0x1E) + 0xFF) <= 1U)) {
@@ -30,11 +38,11 @@ s32 ov030_02218f98_usa_m2c_stackargs_sweep_sp2p4_natural(void) {
 void ov030_02218fcc_usa_m2c_stackargs_sweep_sp2p4_natural(s32 *arg0) {
     s32 temp_r0;
 
-    if ((M2C_FIELD(&target_02252a08, void **, 0xC) != NULL) && (target_02218df8() != 0) && (target_02218530() != 0)) {
-        temp_r0 = target_02245634((void *) target_02218530(), arg0);
+    if ((M2C_FIELD(&target_02252a08, void **, 0xC) != NULL) && (DWCi_CheckLogin() != 0) && (DWCi_GetUserData() != 0)) {
+        temp_r0 = DWC_GetGsProfileId((void *) DWCi_GetUserData(), arg0);
         if ((temp_r0 != 0) && (temp_r0 != -1)) {
-            if (target_0205dd50(M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s32 ***, 4), temp_r0) != 0) {
-                target_0205ddc8(M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s32 ***, 4), temp_r0);
+            if (gpIsBuddy(M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s32 ***, 4), temp_r0) != 0) {
+                gpDeleteBuddy(M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s32 ***, 4), temp_r0);
             }
         }
     }
@@ -55,17 +63,17 @@ void ov030_02219534_usa_m2c_stackargs_sweep_sp2p4_natural(u32 arg0, s32 arg1) {
     s32 temp_r1;
 
     if ((M2C_FIELD(&target_02252a08, void **, 0xC) != NULL) && (arg0 != 0)) {
-        target_02215b6c((s32) arg0, arg1);
+        DWCi_SetError((s32) arg0, arg1);
         temp_r0 = M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s32 *, 0);
         if ((temp_r0 != 0) && (temp_r0 != 2)) {
             temp_r1 = M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s32 *, 0x5C);
             if (temp_r1 != 0) {
-                target_02215c0c(4, temp_r1, 0);
+                DWC_Free(4, temp_r1, 0);
                 M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s32 *, 0x5C) = 0;
             }
             M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), M2C_UNK (**)(u32, u8, s32), 0x2C)(arg0, M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), u8 *, 0x1D), M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s32 *, 0x30));
         }
-        target_0221997c();
+        DWCi_CloseFriendProcess();
     }
 }
 

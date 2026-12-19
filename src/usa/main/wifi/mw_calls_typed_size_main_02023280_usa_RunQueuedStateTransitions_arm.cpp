@@ -5,7 +5,7 @@
 #define LookupLevelMoveStart target_02023050
 #define MarkLevelCommit target_020234d8
 #define CommitQueuedStateTransitions target_02023464
-#define UpdateStateBusyFlag target_020262cc
+#define UpdateLevelBusy target_020262cc
 /* NAMES END */
 #include "wwdiy/transfer_worker.h"
 
@@ -25,7 +25,7 @@ extern "C" {
 extern LevelIdleActions gTransferLevelIdleActions;
 TransferStep LookupLevelMoveStart(TransferWorker *, int, int);
 void TransferAssertFailed(int), MarkLevelCommit(TransferWorker *, int, int),
-    CommitQueuedStateTransitions(TransferWorker *), UpdateStateBusyFlag(TransferWorker *);
+    CommitQueuedStateTransitions(TransferWorker *), UpdateLevelBusy(TransferWorker *);
 }
 
 /* The head of the level queue, read as volatile: a plain read compiles
@@ -71,5 +71,5 @@ extern "C" void RunQueuedStateTransitions(TransferWorker *worker) {
       }
     }
   }
-  UpdateStateBusyFlag(worker);
+  UpdateLevelBusy(worker);
 }

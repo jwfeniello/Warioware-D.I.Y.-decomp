@@ -3,25 +3,25 @@
 #define NineVoltStage_UpdateWonOutro ov025_021ece7c_usa_m2c_sweep_sp2p4_byte
 #define NineVoltStage_UpdateLostOutro ov025_021ecf90_usa_m2c_sweep_sp2p4_byte
 #define ConstructTilemap target_02008c18
-#define LoadTileResourceAt target_02008fac
+#define CopyWholeTilemap target_02008fac
 #define ConstructSpriteB target_02011758
 #define ConstructArrayElements target_020b5f70
 #define DestructTilemap target_02008c44
 #define gMainBg1 target_021a0ae4
 #define DestructSprite target_02012898
-#define SetAnimationIfChanged target_0200aa6c
+#define SetSpriteAnimationIfChanged target_0200aa6c
 #define SetControlVisibility target_0200ea20
 #define PushNineVoltBlock target_021efc74
 #define ConstructImageBuffer target_01ff81c4
 #define ConstructTask target_0200138c
-#define InitSoundHandle target_02005b54
+#define ConstructSoundPlayer target_02005b54
 /* NAMES END */
 #include "wwdiy/nine_volt_stage.h"
 
 /* Declared without arguments, with a result, as the generated source did: the
  * code depends on it. target_021de4e0 is the play scene's constructor (ov020). */
-extern int ConstructImageBuffer(), ConstructTask(), InitSoundHandle(), ConstructTilemap(),
-    DestructTilemap(), LoadTileResourceAt(), SetAnimationIfChanged(), SetControlVisibility(),
+extern int ConstructImageBuffer(), ConstructTask(), ConstructSoundPlayer(), ConstructTilemap(),
+    DestructTilemap(), CopyWholeTilemap(), SetSpriteAnimationIfChanged(), SetControlVisibility(),
     ConstructSpriteB(), DestructSprite(), ConstructArrayElements(), target_021de4e0(),
     PushNineVoltBlock();
 
@@ -75,7 +75,7 @@ NineVoltStage *ConstructNineVoltStage(NineVoltStage *stage) {
     ConstructSpriteB(&stage->goSign);
     ConstructArrayElements(stage->topScoreDigits, NINE_VOLT_DIGITS, sizeof(StageSprite), ConstructSpriteB, DestructSprite);
     ConstructArrayElements(stage->castleSprites, NINE_VOLT_CASTLE_SPRITES, sizeof(StageSprite), ConstructSpriteB, DestructSprite);
-    InitSoundHandle(stage->sound);
+    ConstructSoundPlayer(stage->sound);
     stage->mainSprites.files[0] = 0;
     stage->mainSprites.files[1] = 0;
     stage->mainSprites.cells = 0;
@@ -105,20 +105,20 @@ void NineVoltStage_UpdateWonOutro(NineVoltStage *stage, int time) {
         SetControlVisibility(&stage->coinSub, 1);
     }
     if ((tick >= 6) && (tick <= 90)) {
-        LoadTileResourceAt(&gMainBg2, 0, &stage->wonSkyMain);
-        LoadTileResourceAt(&gSubBg2, 0, &stage->wonSkySub);
+        CopyWholeTilemap(&gMainBg2, 0, &stage->wonSkyMain);
+        CopyWholeTilemap(&gSubBg2, 0, &stage->wonSkySub);
         stage->bossSky = 0U;
     } else if (stage->bossSky != 0) {
-        LoadTileResourceAt(&gMainBg2, 0, &stage->bossSkyMain);
-        LoadTileResourceAt(&gSubBg2, 0, &stage->bossSkySub);
+        CopyWholeTilemap(&gMainBg2, 0, &stage->bossSkyMain);
+        CopyWholeTilemap(&gSubBg2, 0, &stage->bossSkySub);
     } else {
-        LoadTileResourceAt(&gMainBg2, 0, &stage->skyMain);
-        LoadTileResourceAt(&gSubBg2, 0, &stage->skySub);
+        CopyWholeTilemap(&gMainBg2, 0, &stage->skyMain);
+        CopyWholeTilemap(&gSubBg2, 0, &stage->skySub);
     }
     if (tick < 81) {
         return;
     }
-    SetAnimationIfChanged(stage->block.image, NINE_VOLT_ANIM_BLOCK_USED);
+    SetSpriteAnimationIfChanged(stage->block.image, NINE_VOLT_ANIM_BLOCK_USED);
 }
 
 /* updateLostOutro (slot 62): the sky is purple from tick 6 to 90; a pit opens
@@ -130,33 +130,33 @@ void NineVoltStage_UpdateLostOutro(NineVoltStage *stage, int time) {
     tick = time >> 12;
     PushNineVoltBlock();
     if ((tick >= 6) && (tick <= 90)) {
-        LoadTileResourceAt(&gMainBg2, 0, &stage->lostSkyMain);
-        LoadTileResourceAt(&gSubBg2, 0, &stage->lostSkySub);
+        CopyWholeTilemap(&gMainBg2, 0, &stage->lostSkyMain);
+        CopyWholeTilemap(&gSubBg2, 0, &stage->lostSkySub);
         stage->bossSky = 0U;
     } else if (stage->bossSky != 0) {
-        LoadTileResourceAt(&gMainBg2, 0, &stage->bossSkyMain);
-        LoadTileResourceAt(&gSubBg2, 0, &stage->bossSkySub);
+        CopyWholeTilemap(&gMainBg2, 0, &stage->bossSkyMain);
+        CopyWholeTilemap(&gSubBg2, 0, &stage->bossSkySub);
     } else {
-        LoadTileResourceAt(&gMainBg2, 0, &stage->skyMain);
-        LoadTileResourceAt(&gSubBg2, 0, &stage->skySub);
+        CopyWholeTilemap(&gMainBg2, 0, &stage->skyMain);
+        CopyWholeTilemap(&gSubBg2, 0, &stage->skySub);
     }
     if (tick <= 16) {
-        LoadTileResourceAt(&gMainBg1, 0, &stage->pit[0]);
+        CopyWholeTilemap(&gMainBg1, 0, &stage->pit[0]);
     } else if (tick <= 17) {
-        LoadTileResourceAt(&gMainBg1, 0, &stage->pit[1]);
+        CopyWholeTilemap(&gMainBg1, 0, &stage->pit[1]);
     } else if (tick <= 18) {
-        LoadTileResourceAt(&gMainBg1, 0, &stage->pit[2]);
+        CopyWholeTilemap(&gMainBg1, 0, &stage->pit[2]);
     } else if (tick <= 81) {
-        LoadTileResourceAt(&gMainBg1, 0, &stage->pit[3]);
+        CopyWholeTilemap(&gMainBg1, 0, &stage->pit[3]);
     } else if (tick <= 82) {
-        LoadTileResourceAt(&gMainBg1, 0, &stage->pit[4]);
+        CopyWholeTilemap(&gMainBg1, 0, &stage->pit[4]);
     } else if (tick <= 83) {
-        LoadTileResourceAt(&gMainBg1, 0, &stage->pit[5]);
+        CopyWholeTilemap(&gMainBg1, 0, &stage->pit[5]);
     } else {
-        LoadTileResourceAt(&gMainBg1, 0, &stage->pit[0]);
+        CopyWholeTilemap(&gMainBg1, 0, &stage->pit[0]);
     }
     if (tick < 76) {
         return;
     }
-    SetAnimationIfChanged(stage->livesLabel.image, (short)(stage->play.lives + NINE_VOLT_SUB_LIFE_LOST));
+    SetSpriteAnimationIfChanged(stage->livesLabel.image, (short)(stage->play.lives + NINE_VOLT_SUB_LIFE_LOST));
 }

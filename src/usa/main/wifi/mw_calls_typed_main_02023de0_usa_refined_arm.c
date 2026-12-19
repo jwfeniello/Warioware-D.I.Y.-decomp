@@ -2,6 +2,7 @@
 #define ConnectInternetStep main_02023de0_usa_refined
 #define EndLevelStep target_02023524
 #define PollErrorFlags target_0202359c
+#define DWC_CheckInet target_02215ee8
 #define ClearTransferError target_02023970
 /* NAMES END */
 typedef unsigned int u32;
@@ -20,7 +21,7 @@ M2C_UNK target_02215dd8();
 M2C_UNK target_02216230();
 extern s32 EndLevelStep();
 extern s32 PollErrorFlags();
-s32 target_02215ee8();
+s32 DWC_CheckInet();
 s32 target_0221605c();
 s32 target_022162bc();
 void ClearTransferError();
@@ -49,7 +50,7 @@ void ConnectInternetStep(TransferWorker *worker) {
     } else {
         notStarted = 0;
     }
-    if ((started != 0) && (target_02215ee8() != 0) && (aborting == 0)) {
+    if ((started != 0) && (DWC_CheckInet() != 0) && (aborting == 0)) {
         worker->inetConnected = 1;
         EndLevelStep(worker, 0);
         return;

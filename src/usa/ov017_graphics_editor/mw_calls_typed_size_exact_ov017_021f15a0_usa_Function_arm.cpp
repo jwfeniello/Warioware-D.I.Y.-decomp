@@ -34,6 +34,7 @@ extern u8 gScreens[]; /* screen settings (ScreenSettings in wwdiy/microgame_play
 #define SCREEN_OFFSET_Y 0xB0
 
 #pragma always_inline on
+/* Product of two 20.12 numbers, rounded. */
 static inline s32 FX_Mul(s32 a, s32 b) { return (s32)(((s64)a * b + 0x800) >> 12); }
 #define FX_MUL(a, b) FX_Mul(a, b)
 

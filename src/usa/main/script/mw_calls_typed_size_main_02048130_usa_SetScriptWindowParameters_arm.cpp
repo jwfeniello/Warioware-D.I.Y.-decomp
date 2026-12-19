@@ -1,45 +1,37 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ScriptCmdMaskShape main_02048130_usa_SetScriptWindowParameters
 #define ReadScriptU16 target_0204c790
-#define ReadScriptS16 target_0204c84c
-#define MoveDisplayObjectTo target_0200f084
-#define PlaceDisplayObject target_0200ef44
-#define MoveBalloonPanel target_02044cf8
-#define IsAnimationFinished target_02047940
 #define gScriptCommand target_021cc998
 #define ReadScriptU8 target_0204c6d4
 /* NAMES END */
-#include "generated/script_command.h"
-extern "C" {
-short ReadScriptS16(u8 *, short *, const void *);
-unsigned short ReadScriptU16(u8 *, unsigned short *, const void *);
-void MoveDisplayObjectTo(u8 *, int, int, int, int), PlaceDisplayObject(u8 *, int, int);
-}
-extern "C" {
-int MoveBalloonPanel(u8 *, int, int, int, int), IsAnimationFinished(u8 *);
-}
-static inline void setPair(u8 *window, unsigned short a, unsigned short b) {
-  *(unsigned short *)(window + 0x1a) = a;
-  *(unsigned short *)(window + 0x1c) = b;
+#include "wwdiy/script_commands.h"
+
+/* Sets the half width and half height of the mask. */
+static inline void setHalfSize(MenuMask *mask, unsigned short halfWidth, unsigned short halfHeight) {
+  mask->halfWidth = halfWidth;
+  mask->halfHeight = halfHeight;
 }
 
-extern "C" int ScriptCmdMaskShape(u8 *script) {
-  if (!(*(u8 **)(script + 0x124)))
+/* SCRIPT_OP_MASK_SHAPE: sets the form of the spotlight. Operands: half width,
+ * half height, corner radius, enum MaskShape; with a shape above 4 the radius
+ * decides: a rectangle without one, else a circle. */
+extern "C" int ScriptCmdMaskShape(EventProc *proc) {
+  if (!proc->mask)
     return 1;
   u8 *command = (u8 *)&gScriptCommand;
-  unsigned short first = 0, second = 0, ticks = 0;
-  u8 mode = 0;
-  ReadScriptU16(script, &first, command + 4);
-  ReadScriptU16(script, &second, command + 12);
-  ReadScriptU16(script, &ticks, command + 20);
-  ReadScriptU8(script, &mode, command + 28);
-  if (mode < 5)
-    (*(u8 **)(script + 0x124))[0xca] = mode;
-  else if (!ticks)
-    (*(u8 **)(script + 0x124))[0xca] = 3;
+  unsigned short halfWidth = 0, halfHeight = 0, radius = 0;
+  u8 shape = MASK_SHAPE_ROUNDED_RECT;
+  ReadScriptU16(proc, &halfWidth, SCRIPT_OPERAND(command, 0));
+  ReadScriptU16(proc, &halfHeight, SCRIPT_OPERAND(command, 1));
+  ReadScriptU16(proc, &radius, SCRIPT_OPERAND(command, 2));
+  ReadScriptU8(proc, &shape, SCRIPT_OPERAND(command, 3));
+  if (shape < MASK_SHAPE_NONE + 1)
+    proc->mask->shape = shape;
+  else if (!radius)
+    proc->mask->shape = MASK_SHAPE_RECT;
   else
-    (*(u8 **)(script + 0x124))[0xca] = 1;
-  setPair((*(u8 **)(script + 0x124)), first, second);
-  *(unsigned short *)((*(u8 **)(script + 0x124)) + 0xcc) = ticks;
+    proc->mask->shape = MASK_SHAPE_CIRCLE;
+  setHalfSize(proc->mask, halfWidth, halfHeight);
+  proc->mask->radius = radius;
   return 1;
 }

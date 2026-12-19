@@ -4,10 +4,10 @@
 #define gNoCallback target_020bfc00
 #define gMpMgr target_021a2b34
 #define StartMpParentSession target_0201dce8
-#define CountActiveChannelsFrom1 target_0201ddec
+#define CountMpChildren target_0201ddec
 #define GetLinkKey target_021ff568
 #define IsWindowOpen target_02202b54
-#define ResetTransferFlags target_0201de74
+#define CloseMpEntry target_0201de74
 #define ExchangeNames target_021ff878
 #define gScreens target_020c94f4
 /* NAMES END */
@@ -16,10 +16,10 @@ extern SceneCallback gNoCallback;
 extern SceneCallback gCenterSteps[];
 extern void *gMpMgr;
 int StartMpParentSession(void *, int key, signed char);
-int CountActiveChannelsFrom1(void *);                  /* children connected */
+int CountMpChildren(void *);                  /* children connected */
 int GetLinkKey(CenterScene *);
 int IsWindowOpen(CenterScene *);
-void ResetTransferFlags(void *);                       /* stops accepting children, probably */
+void CloseMpEntry(void *);                       /* stops accepting children, probably */
 void ExchangeNames(CenterScene *);
 
 /* The case has slid in after it was turned: turns the sub screen's display
@@ -43,10 +43,10 @@ void HostWaitForPartner(CenterScene *scene) {
         StartMpParentSession(session, GetLinkKey(scene), 1);
         return;
     }
-    if (CountActiveChannelsFrom1(session) == 0) {
+    if (CountMpChildren(session) == 0) {
         return;
     }
-    ResetTransferFlags(session);
+    CloseMpEntry(session);
     ExchangeNames(scene);
     scene->requestStep = gCenterSteps[204] /* HostExchangeNames */;
 }

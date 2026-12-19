@@ -2,7 +2,7 @@
 #define RunFriendNamePage ov005_021f8690_usa_Function
 #define SetFooterButton target_0220185c
 #define GetMessageString target_0200c3cc
-#define Transfer_ReleaseWorkerEntry target_02026614
+#define Transfer_GetFriendCode target_02026614
 #define SetBoardScreen target_021fa784
 #define SetOkFollowsKeyboard target_021f8598
 #define SetControlVisibility target_0200ea20
@@ -10,7 +10,7 @@
 #define StringReplaceRange target_020b1ab8
 #define DrawBoardText target_02201974
 #define gMessageBank target_021a2760
-#define GetTransferContext_020263b8 target_020263b8
+#define GetTransferHolder target_020263b8
 #define ShowHint target_021fc71c
 #define MemCopyAsm target_020956d8
 #define MI_CpuFill8 target_0209561c
@@ -23,6 +23,7 @@
 #define GetStringText target_021e3c0c
 #define StringDestruct target_020b18b4
 #define QueueCanvasToVram target_01ff87cc
+#define RunFriendNamePage_data_022084d8 target_022084d8
 /* NAMES END */
 #include "wwdiy/center_exchange.h"
 typedef unsigned char u8;
@@ -34,14 +35,14 @@ struct Tag {};
 struct Pos { int x, y; Pos(int x_, int y_) : x(x_), y(y_) {} };
 
 extern "C" {
-int GetTransferContext_020263b8(void);
+int GetTransferHolder(void);
 int GetMessageString(void *, int);
 void ShowHint(void *, int, int);
 void SetFooterButton(void *, int button, int shown, int atOnce);
 // Copies a SAVE_NAME_BYTES record; the size and index are still in r2/r3.
 void MemCopyAsm(void *, void *, int, int);
 void MI_CpuFill8(void *, int, int);
-u64 Transfer_ReleaseWorkerEntry(int worker, int friendIndex); /* the friend code, 0 none yet */
+u64 Transfer_GetFriendCode(int worker, int friendIndex); /* the friend code, 0 none yet */
 void SetBoardScreen(void *, int);
 void LayoutKeyboard(Keyboard *, int layout, int cells, int x, int y);
 void OpenCenterKeyboard(void *, u8 *text, Pos onOk, Pos onCancel, int okShown, int okHidden);
@@ -59,7 +60,7 @@ void StringDestruct(void *);
 void QueueCanvasToVram(void *, int, int);
 extern u8 gMessageBank[];
 extern SceneCallback gCenterSteps[];
-extern char target_022084d8[];   /* the separator between groups of four digits */
+extern char RunFriendNamePage_data_022084d8[];   /* the separator between groups of four digits */
 extern int gCenterFriendPage;
 extern int gCenterFriendRow;
 extern CenterWork *gCenterWork;
@@ -76,7 +77,7 @@ extern "C" void RunFriendNamePage(CenterScene *scene, int show, int first,
                                              int prepare) {
   if (prepare != 0)
     return;
-  int worker = GetTransferContext_020263b8();
+  int worker = GetTransferHolder();
   if (show) {
     ShowHint(scene, GetMessageString(gMessageBank, CENTER_MESSAGE(0x14)), 0);
     scene->footerCallbacks[CENTER_BUTTON_BACK] = gCenterSteps[33] /* CancelFriendName */;
@@ -97,7 +98,7 @@ extern "C" void RunFriendNamePage(CenterScene *scene, int show, int first,
     }
     int friendIndex = gCenterFriendRow + gCenterFriendPage * CENTER_FRIEND_PAGE;
     int hasCode = 0;
-    if (CENTER_WIFI->friendUsed[friendIndex] != 0 && Transfer_ReleaseWorkerEntry(worker, friendIndex) != 0)
+    if (CENTER_WIFI->friendUsed[friendIndex] != 0 && Transfer_GetFriendCode(worker, friendIndex) != 0)
       hasCode = 1;
     SetBoardScreen(scene, hasCode ? CENTER_LAYOUT_NAME_AND_CODE : CENTER_LAYOUT_NAME);
     LayoutKeyboard(scene->keyboard, KEYBOARD_LAYOUT_FULL, 9, 0x76, 0x34);
@@ -111,7 +112,7 @@ extern "C" void RunFriendNamePage(CenterScene *scene, int show, int first,
     if (hasCode) {
       // r2/r3 are leftovers: the comparator counts them as read through the
       // tail branch to 0x02021ea0.
-      u64 code = Transfer_ReleaseWorkerEntry(worker, friendIndex);
+      u64 code = Transfer_GetFriendCode(worker, friendIndex);
       SceneCharCanvas *canvas = &scene->text28BD8.charCanvas;
       const MenuCharCanvasMethods *methods = (const MenuCharCanvasMethods *)scene->text28BD8.charCanvas.methods;
       methods->clear(canvas, 0);
@@ -121,7 +122,7 @@ extern "C" void RunFriendNamePage(CenterScene *scene, int show, int first,
       StringReserve(text, 0xf);
       CallAndReturnNonZero(digits, (u32)code, (u32)(code >> 32)); /* code to 12 digits */
       int i;
-      const char *separator = target_022084d8;
+      const char *separator = RunFriendNamePage_data_022084d8;
       for (i = 0; i < 12; i++) {
         if (i % 4 == 0 && i != 0) {
           Tag t1;

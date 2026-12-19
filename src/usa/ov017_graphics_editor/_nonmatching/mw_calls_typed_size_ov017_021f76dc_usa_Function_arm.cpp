@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Scene init routine (ov017). */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitGraphicsObjectMenuScene ov017_021f76dc_usa_Function
+#define SetUpObjectMenuScene ov017_021f76dc_usa_Function
 #define AddDisplayChild target_02010eb0
 #define SetSpriteAnimParams target_020118bc
 #define JumpObjectMotionToEnd target_0200e360
@@ -42,25 +42,25 @@
 #define SetEntryAnimation target_02011960
 #define ResumeTutorialScript target_02046d6c
 #define SetUpSceneBalloon target_02039d9c
-#define HideControlAndRefresh target_02045e50
+#define HideMask target_02045e50
 #define SetUpEventProcSprite target_02046ca8
 #define LoadKeyboard target_0203ac8c
-#define InitSceneMessageWindow target_02038de4
+#define StartSceneHelpText target_02038de4
 #define InitCanvasSurface target_01ff82f0
 #define GetGameBackground target_02031490
 #define WritePackedTileRegion target_01ff8bc4
 #define SetTileLayer target_02016854
 #define DrawWorkCreationTitle target_02037518
 #define ShowObjectNameLabel target_021fdc98
-#define SetObjectAnimationControlsVisibility_021ff690 target_021ff690
+#define HideLockedArtButtons target_021ff690
 #define ResetKeyboardResult target_0203b330
 #define GetObjectName target_02030f94
-#define SetKeyboardTypedText target_0203b390
+#define SetKeyboardOriginalText target_0203b390
 #define SetUpObjectNameEditor target_021fbd7c
 #define JumpObjectMotionToStart target_0200e47c
 #define OpenObjectFrameEditor target_021f8a0c
 #define UpdateObjectMenuButtons target_021fe5a8
-#define ResetGlobalMask1E8 target_02038dd0
+#define HideHelpTextLayer target_02038dd0
 #define PlayMotionWithCallback target_0200ee5c
 #define StartDisplayFade target_02012198
 #define strcmp target_020ab570
@@ -68,10 +68,35 @@
 #define IsSaveFlag2ClearOrEditLocked target_02039dbc
 #define PlayMusicOnce target_02005f30
 #define gGraphicsMenuObject target_021a2c64
+#define gObjectMenuDirectory target_02206ca4
+#define str_GTOECanvas_NSCR target_02206cb0
+#define str_GTOEB_NCLR target_02206cc0
+#define str_GTOEO_NCLR target_02206ccc
+#define str_GTOEB_NCGR_P target_02206cd8
+#define str_GTOEO_NCGR_P target_02206ce8
 #define gBgLayers target_021a0ad0
 #define gMainBg1 target_021a0ae4
 #define gSubBg1 target_021a0b34
 #define gSubBg3 target_021a0b5c
+#define str_GTOE_NCER_P target_02206cf8
+#define str_GTOE_NANR_P target_02206d04
+#define str_Menu_Misc_02206d10 target_02206d10
+#define str_MBaseBWindow0_NCGR_02206d1c target_02206d1c
+#define str_MBaseOCanvasBg_NCGR_P_02206d30 target_02206d30
+#define str_MBaseWindow0_NSCR_02206d48 target_02206d48
+#define str_MBaseWindow1_NSCR_02206d5c target_02206d5c
+#define str_MBaseWindow2_NSCR_02206d70 target_02206d70
+#define str_MBasePoint0_NSCR_02206d84 target_02206d84
+#define str_MBasePoint1_NSCR_02206d98 target_02206d98
+#define SetUpObjectMenuScene_data_0220128c target_0220128c
+#define SetUpObjectMenuScene_data_0220154c target_0220154c
+#define SetUpObjectMenuScene_data_022010cc target_022010cc
+#define SetUpObjectMenuScene_data_0220118c target_0220118c
+#define SetUpObjectMenuScene_data_0220120c target_0220120c
+#define SetUpObjectMenuScene_data_0220134c target_0220134c
+#define SetUpObjectMenuScene_data_0220144c target_0220144c
+#define SetUpObjectMenuScene_data_0220110c target_0220110c
+#define SetUpObjectMenuScene_data_0220114c target_0220114c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -113,26 +138,26 @@ extern "C" void PushShownMotionKeyframe(...);
 extern "C" void SetEntryAnimation(...);
 extern "C" s32 ResumeTutorialScript(...);
 extern "C" void SetUpSceneBalloon(...);
-extern "C" void HideControlAndRefresh(...);
+extern "C" void HideMask(...);
 extern "C" void SetUpEventProcSprite(...);
 extern "C" void LoadKeyboard(...);
-extern "C" void InitSceneMessageWindow(...);
+extern "C" void StartSceneHelpText(...);
 extern "C" void InitCanvasSurface(...);
 extern "C" s32 GetGameBackground(...);
 extern "C" void WritePackedTileRegion(...);
 extern "C" void SetTileLayer(...);
 extern "C" void DrawWorkCreationTitle(...);
 extern "C" void ShowObjectNameLabel(...);
-extern "C" void SetObjectAnimationControlsVisibility_021ff690(...);
+extern "C" void HideLockedArtButtons(...);
 extern "C" void ResetKeyboardResult(...);
 extern "C" s32 GetObjectName(...);
-extern "C" void SetKeyboardTypedText(...);
+extern "C" void SetKeyboardOriginalText(...);
 extern "C" void SetUpObjectNameEditor(...);
 extern "C" void JumpObjectMotionToStart(...);
 extern "C" void OpenObjectFrameEditor(...);
 extern "C" void UpdateObjectMenuButtons(...);
 extern "C" void JumpObjectMotionToEnd(...);
-extern "C" void ResetGlobalMask1E8(...);
+extern "C" void HideHelpTextLayer(...);
 extern "C" void PlayMotionWithCallback(...);
 extern "C" void StartDisplayFade(...);
 extern "C" s32 strcmp(...);
@@ -146,14 +171,14 @@ extern "C" s32 gEditLock;
 extern "C" s32 gGraphicsMenuObject;
 extern "C" s32 gGraphicsObjectExisted;
 extern "C" u8 *gSaveWriteRecord;
-extern "C" u8 target_02206ca4[];
+extern "C" u8 gObjectMenuDirectory[];
 extern "C" u8 target_021a0af8[];
-extern "C" u8 target_02206cb0[];
+extern "C" u8 str_GTOECanvas_NSCR[];
 extern "C" u8 gPalettes[];
-extern "C" u8 target_02206cc0[];
-extern "C" u8 target_02206ccc[];
-extern "C" u8 target_02206cd8[];
-extern "C" u8 target_02206ce8[];
+extern "C" u8 str_GTOEB_NCLR[];
+extern "C" u8 str_GTOEO_NCLR[];
+extern "C" u8 str_GTOEB_NCGR_P[];
+extern "C" u8 str_GTOEO_NCGR_P[];
 extern "C" u8 gBgLayers[];
 extern "C" u8 gMainBg1[];
 extern "C" u8 target_021a0b0c[];
@@ -161,30 +186,30 @@ extern "C" u8 target_021a0b20[];
 extern "C" u8 gSubBg1[];
 extern "C" u8 target_021a0b48[];
 extern "C" u8 gSubBg3[];
-extern "C" u8 target_02206cf8[];
-extern "C" u8 target_02206d04[];
-extern "C" u8 target_02206d10[];
-extern "C" u8 target_02206d1c[];
-extern "C" u8 target_02206d30[];
-extern "C" u8 target_02206d48[];
-extern "C" u8 target_02206d5c[];
-extern "C" u8 target_02206d70[];
-extern "C" u8 target_02206d84[];
-extern "C" u8 target_02206d98[];
+extern "C" u8 str_GTOE_NCER_P[];
+extern "C" u8 str_GTOE_NANR_P[];
+extern "C" u8 str_Menu_Misc_02206d10[];
+extern "C" u8 str_MBaseBWindow0_NCGR_02206d1c[];
+extern "C" u8 str_MBaseOCanvasBg_NCGR_P_02206d30[];
+extern "C" u8 str_MBaseWindow0_NSCR_02206d48[];
+extern "C" u8 str_MBaseWindow1_NSCR_02206d5c[];
+extern "C" u8 str_MBaseWindow2_NSCR_02206d70[];
+extern "C" u8 str_MBasePoint0_NSCR_02206d84[];
+extern "C" u8 str_MBasePoint1_NSCR_02206d98[];
 extern "C" u8 target_02205da4[];
 extern "C" u8 target_02206424[];
 extern "C" u8 target_02206024[];
 extern "C" u8 target_02205be4[];
-extern "C" u8 target_0220128c[];
-extern "C" u8 target_0220154c[];
-extern "C" u8 target_022010cc[];
-extern "C" u8 target_0220118c[];
-extern "C" u8 target_0220120c[];
-extern "C" u8 target_0220134c[];
-extern "C" u8 target_0220144c[];
-extern "C" u8 target_0220110c[];
+extern "C" u8 SetUpObjectMenuScene_data_0220128c[];
+extern "C" u8 SetUpObjectMenuScene_data_0220154c[];
+extern "C" u8 SetUpObjectMenuScene_data_022010cc[];
+extern "C" u8 SetUpObjectMenuScene_data_0220118c[];
+extern "C" u8 SetUpObjectMenuScene_data_0220120c[];
+extern "C" u8 SetUpObjectMenuScene_data_0220134c[];
+extern "C" u8 SetUpObjectMenuScene_data_0220144c[];
+extern "C" u8 SetUpObjectMenuScene_data_0220110c[];
 extern "C" u8 target_02205524[];
-extern "C" u8 target_0220114c[];
+extern "C" u8 SetUpObjectMenuScene_data_0220114c[];
 extern "C" u8 gNoCallback[];
 extern "C" u8 gSound[];
 
@@ -199,7 +224,10 @@ extern "C" u8 gSound[];
 #define LOAD_ANIM(a, b, c, d) AttachSpriteWidgetToVector(P(a), P(b), c, d, SUB38, RES0, RES1, 0)
 #define VCALL(obj, off) (*(VFn *)(*(u8 **)(obj) + (off)))
 
-extern "C" void InitGraphicsObjectMenuScene(u8 *s)
+/* Sets up the object screen: loads its messages, graphics and backgrounds,
+ * builds the sprites of its panels and shows the object with the animation
+ * chosen last, or the name screen for a new object. */
+extern "C" void SetUpObjectMenuScene(u8 *s)
 {
     u8 *g;
     s32 i;
@@ -225,13 +253,13 @@ extern "C" void InitGraphicsObjectMenuScene(u8 *s)
         GW(g, 0x138) = 0x1b & ~2;
     }
     ApplyDisplaySettings(gScreens);
-    SetRomDirectory(target_02206ca4);
+    SetRomDirectory(gObjectMenuDirectory);
     SetTilemapFormatAndSize(target_021a0af8, 1, 0);
-    LoadScreenTilemap(P(0x2654), target_02206cb0, 0, 0);
-    LoadPaletteFileForTarget(gPalettes, 0x34, target_02206cc0, 0);
-    LoadPaletteFileForTarget(gPalettes, 0x38, target_02206ccc, 0);
-    LoadCharacterGraphicsFile(0x34, target_02206cd8, 0, 1);
-    LoadObjCharFile(0x30, target_02206ce8, 0, 1);
+    LoadScreenTilemap(P(0x2654), str_GTOECanvas_NSCR, 0, 0);
+    LoadPaletteFileForTarget(gPalettes, 0x34, str_GTOEB_NCLR, 0);
+    LoadPaletteFileForTarget(gPalettes, 0x38, str_GTOEO_NCLR, 0);
+    LoadCharacterGraphicsFile(0x34, str_GTOEB_NCGR_P, 0, 1);
+    LoadObjCharFile(0x30, str_GTOEO_NCGR_P, 0, 1);
     for (i = 0; i < 8; i++) {
         gBgLayers[0x10 + i * 0x14] = 1;
     }
@@ -250,30 +278,30 @@ extern "C" void InitGraphicsObjectMenuScene(u8 *s)
         FreeHeapLocked(W(0x24cc));
         W(0x24cc) = 0;
     }
-    W(0x24c8) = LoadCellBankFile(P(0x24d0), target_02206cf8, 1);
-    W(0x24cc) = LoadAnimationBankFile(P(0x24d4), target_02206d04, 1);
-    SetRomDirectory(target_02206d10);
-    LoadCanvasCharFileWithFormat(P(0x24d8), target_02206d1c, 0, 0);
-    LoadCanvasCharFileWithFormat(P(0x25a0), target_02206d30, 0, 1);
-    LoadScreenTilemap(P(0x25f0), target_02206d48, 0, 0);
-    LoadScreenTilemap(P(0x2604), target_02206d5c, 0, 0);
-    LoadScreenTilemap(P(0x2618), target_02206d70, 0, 0);
-    LoadScreenTilemap(P(0x262c), target_02206d84, 0, 0);
-    LoadScreenTilemap(P(0x2640), target_02206d98, 0, 0);
+    W(0x24c8) = LoadCellBankFile(P(0x24d0), str_GTOE_NCER_P, 1);
+    W(0x24cc) = LoadAnimationBankFile(P(0x24d4), str_GTOE_NANR_P, 1);
+    SetRomDirectory(str_Menu_Misc_02206d10);
+    LoadCanvasCharFileWithFormat(P(0x24d8), str_MBaseBWindow0_NCGR_02206d1c, 0, 0);
+    LoadCanvasCharFileWithFormat(P(0x25a0), str_MBaseOCanvasBg_NCGR_P_02206d30, 0, 1);
+    LoadScreenTilemap(P(0x25f0), str_MBaseWindow0_NSCR_02206d48, 0, 0);
+    LoadScreenTilemap(P(0x2604), str_MBaseWindow1_NSCR_02206d5c, 0, 0);
+    LoadScreenTilemap(P(0x2618), str_MBaseWindow2_NSCR_02206d70, 0, 0);
+    LoadScreenTilemap(P(0x262c), str_MBasePoint0_NSCR_02206d84, 0, 0);
+    LoadScreenTilemap(P(0x2640), str_MBasePoint1_NSCR_02206d98, 0, 0);
     ClearVramTile(0x25, 0);
 
     LOAD_ANIM(0x2678, 0x2750, target_02205da4, 0xa);
     LOAD_ANIM(0x35b0, 0x3688, target_02206424, 0x22);
     LOAD_ANIM(0x6768, 0x6840, target_02206024, 0x10);
     LOAD_ANIM(0x7f40, 0x8018, target_02205be4, 7);
-    LOAD_ANIM(0x8a28, 0x8b00, target_0220128c, 3);
-    LOAD_ANIM(0x8f50, 0x9028, target_0220154c, 6);
-    LOAD_ANIM(0x98c8, 0x99a0, target_022010cc, 1);
-    LOAD_ANIM(0x9b10, 0x9be8, target_0220118c, 2);
-    LOAD_ANIM(0x9ec8, 0x9fa0, target_0220120c, 2);
-    LOAD_ANIM(0xa280, 0xa358, target_0220134c, 4);
-    LOAD_ANIM(0xa918, 0xa9f0, target_0220144c, 4);
-    LOAD_ANIM(0xf030, 0xf108, target_0220110c, 1);
+    LOAD_ANIM(0x8a28, 0x8b00, SetUpObjectMenuScene_data_0220128c, 3);
+    LOAD_ANIM(0x8f50, 0x9028, SetUpObjectMenuScene_data_0220154c, 6);
+    LOAD_ANIM(0x98c8, 0x99a0, SetUpObjectMenuScene_data_022010cc, 1);
+    LOAD_ANIM(0x9b10, 0x9be8, SetUpObjectMenuScene_data_0220118c, 2);
+    LOAD_ANIM(0x9ec8, 0x9fa0, SetUpObjectMenuScene_data_0220120c, 2);
+    LOAD_ANIM(0xa280, 0xa358, SetUpObjectMenuScene_data_0220134c, 4);
+    LOAD_ANIM(0xa918, 0xa9f0, SetUpObjectMenuScene_data_0220144c, 4);
+    LOAD_ANIM(0xf030, 0xf108, SetUpObjectMenuScene_data_0220110c, 1);
 
     SetDiagonalSlideOutMotion(P(0x2750), 0x20);
     SetSlideInFromRight(P(0x28c0), 0x30);
@@ -410,10 +438,10 @@ extern "C" void InitGraphicsObjectMenuScene(u8 *s)
 
     if (ResumeTutorialScript(P(0xf8b4)) != 0) {
         SetUpSceneBalloon(s);
-        HideControlAndRefresh(P(0xf3e8));
+        HideMask(P(0xf3e8));
         *(u8 **)P(0xf440) = SUB38;
         SetSpriteAnimParams(P(0xf278), RES0, RES1, 0);
-        VCALL(P(0xf278), 0x38)(P(0xf278), target_0220114c, SUB38);
+        VCALL(P(0xf278), 0x38)(P(0xf278), SetUpObjectMenuScene_data_0220114c, SUB38);
         SetControlVisibility(P(0xf278), 0);
         B(0xf290) = 1;
         SetUpEventProcSprite(P(0xf8b4), RES0, RES1, 0, 0x29);
@@ -432,7 +460,7 @@ extern "C" void InitGraphicsObjectMenuScene(u8 *s)
     *(u8 **)P(0xfc30) = SUB38;
     B(0x1b204) = 1;
     LoadKeyboard(P(0xfbd8), 0x370, 9, 0x68, 0x34);
-    InitSceneMessageWindow(s, 0);
+    StartSceneHelpText(s, 0);
     InitCanvasSurface(P(0x25c8), 0x18, 0x10);
     r = GetGameBackground(gSaveWriteRecord);
     WritePackedTileRegion(P(0x25c8), r);
@@ -440,11 +468,11 @@ extern "C" void InitGraphicsObjectMenuScene(u8 *s)
     DrawWorkCreationTitle(P(0x95e8));
     ShowObjectNameLabel(s);
     SetSpriteAnimationIndex(P(0x9a68), gGraphicsObjectExisted == 0 ? 0x9e : 0x9f);
-    SetObjectAnimationControlsVisibility_021ff690(s);
+    HideLockedArtButtons(s);
     if (gGraphicsObjectExisted == 0) {
         ResetKeyboardResult(P(0xfbd8));
         r = GetObjectName(gSaveWriteRecord, gGraphicsMenuObject);
-        SetKeyboardTypedText(P(0xfbd8), r);
+        SetKeyboardOriginalText(P(0xfbd8), r);
         SetUpObjectNameEditor(s);
         JumpObjectMotionToStart(P(0xc84));
     } else if (gGraphicsObjectExisted == 1) {
@@ -462,7 +490,7 @@ extern "C" void InitGraphicsObjectMenuScene(u8 *s)
     }
     if (gEditLock == 3) {
         VCALL(s, 0x40)(s);
-        ResetGlobalMask1E8(s);
+        HideHelpTextLayer(s);
         PlayMotionWithCallback(P(0x99a0), 0, *(s32 *)gNoCallback, *(s32 *)(gNoCallback + 4));
         JumpObjectMotionToEnd(P(0x99a0));
     }

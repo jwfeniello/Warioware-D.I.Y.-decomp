@@ -4,7 +4,7 @@
 #define gShopScoreDigitSlots target_021ed2ac
 #define gSaveManager target_021a2d24
 #define SetControlVisibility target_0200ea20
-#define AnimateEntryScoreWidget target_021e65f4
+#define SlideNumberRows target_021e65f4
 #define ClampInt_021eaaec target_021eaaec
 #define DisplayMenuNumber target_021eb0c8
 /* NAMES END */
@@ -24,7 +24,7 @@ extern MemberCallbackRecord gNoCallback;
 extern Slots gShopScoreDigitSlots;
 extern int gShopEntryMode, gShopSlot;
 extern SaveRecord gSaveManager;
-void SetControlVisibility(SceneList *, int), AnimateEntryScoreWidget(ShopScene *, SceneList *, int),
+void SetControlVisibility(SceneList *, int), SlideNumberRows(ShopScene *, SceneList *, int),
     ClampInt_021eaaec(int *, int, int), DisplayMenuNumber(ShopScene *, MenuSprite *, int, int);
 }
 
@@ -38,7 +38,7 @@ extern "C" void ShowStageScorePanel(ShopScene *scene, int show) {
   *(MemberCallbackRecord *)&scene->scoreList.step = gNoCallback;
   if (!gShopEntryMode) {
     SetControlVisibility(&scene->scoreList, 1);
-    AnimateEntryScoreWidget(scene, &scene->scoreList, show);
+    SlideNumberRows(scene, &scene->scoreList, show);
   }
   if (show) {
     SaveRecord *save = &gSaveManager;

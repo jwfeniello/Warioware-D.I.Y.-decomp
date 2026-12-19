@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RunBalloonCommand main_020456c8_usa_SetScenePanelState
 #define SetControlVisibility target_0200ea20
-#define UpdateMessageScrollPosition target_02044bfc
+#define ResetBalloonText target_02044bfc
 #define ResetBalloonPen target_02045c58
 #define CenterSingleBalloonLine target_02045c94
 #define DrawBalloonAtWidth target_02045a5c
@@ -11,7 +11,7 @@
 #include "wwdiy/menu_ui.h"
 typedef unsigned char u8;
 extern "C" {
-void SetControlVisibility(void *, int), UpdateMessageScrollPosition(TutorialBalloon *),
+void SetControlVisibility(void *, int), ResetBalloonText(TutorialBalloon *),
     ResetBalloonPen(TutorialBalloon *), CenterSingleBalloonLine(TutorialBalloon *),
     DrawBalloonAtWidth(TutorialBalloon *, int, int), SetMotionShake(u8 *, int, int);
 unsigned MeasureMessageWidth(const char *, int);
@@ -28,7 +28,7 @@ extern "C" int RunBalloonCommand(TutorialBalloon *balloon, int command) {
   switch (command) {
   case BALLOON_HIDE:
     SetControlVisibility(&balloon->body, 0);
-    UpdateMessageScrollPosition(balloon);
+    ResetBalloonText(balloon);
     done = 1;
     break;
   case BALLOON_SHOW:
@@ -62,7 +62,7 @@ extern "C" int RunBalloonCommand(TutorialBalloon *balloon, int command) {
   case BALLOON_CLOSE:
     BALLOON_BITS(balloon)->skip = 0;
     BALLOON_BITS(balloon)->open = 0;
-    UpdateMessageScrollPosition(balloon);
+    ResetBalloonText(balloon);
     balloon->width = 0;
     DrawBalloonAtWidth(balloon, balloon->speaker, (u8)balloon->width);
     break;

@@ -5,7 +5,7 @@
 #define SetFooterButton target_0220185c
 #define ResetKeyboardResult target_0203b330
 #define SetKeyboardPage target_0203b2b8
-#define JumpObjectMotionForward target_0200e4a4
+#define JumpObjectMotionToForwardEnd target_0200e4a4
 #define SetMotionReverse target_0200ee2c
 #define SetKeyboardCancelAnimation target_021e3bd0
 #define SetKeyboardOkAnimation target_021e3bb0
@@ -14,7 +14,7 @@
 #include "wwdiy/center_exchange.h"
 extern "C" {
 void ResetKeyboardResult(Keyboard *), SetKeyboardPage(Keyboard *, int),
-    SetControlVisibility(void *, int), JumpObjectMotionToStart(MenuSprite *), JumpObjectMotionForward(MenuSprite *),
+    SetControlVisibility(void *, int), JumpObjectMotionToStart(MenuSprite *), JumpObjectMotionToForwardEnd(MenuSprite *),
     SetFooterButton(CenterScene *, int button, int shown, int atOnce), SetMotionReverse(MenuSprite *, int),
     SetKeyboardCancelAnimation(Keyboard *, int),   /* cancelAnimation */
     SetKeyboardOkAnimation(Keyboard *, int),               /* okAnimation */
@@ -38,7 +38,7 @@ extern "C" void OpenCenterKeyboard(
     SetFooterButton(scene, CENTER_BUTTON_OK, 1, 1);
   }
   if (okHidden) {
-    JumpObjectMotionForward(&scene->keyboard->okButton);
+    JumpObjectMotionToForwardEnd(&scene->keyboard->okButton);
     SetFooterButton(scene, CENTER_BUTTON_OK, 0, 1);
   }
   JumpObjectMotionToStart(&scene->keyboard->cancelButton);

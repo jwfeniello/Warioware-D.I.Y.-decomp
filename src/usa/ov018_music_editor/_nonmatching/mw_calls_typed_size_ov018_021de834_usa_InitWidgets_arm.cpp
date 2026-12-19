@@ -1,9 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitWidgets ov018_021de834_usa_InitWidgets
+#define SetUpInstrumentPicker ov018_021de834_usa_InitWidgets
 #define AddDisplayChild target_02010eb0
+#define gNoteEditorCallbacks target_02207820
 #define InitCanvasSurface target_01ff82f0
 #define LoadCanvasCharFileWithFormat target_01ff8540
 #define SetSpriteAnimParams target_020118bc
+#define gMusicEditorFolder target_0220a098
+#define str_GTSEOTone0_NCGR_P target_0220a0a4
+#define str_GTSEOTone1_NCGR_P target_0220a0b8
+#define SetUpInstrumentPicker_data_021fb130 target_021fb130
 #define SetRomDirectory target_0200136c
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
@@ -15,13 +20,13 @@ typedef short s16;
 typedef void (*VFn)(void *obj, void *data, void *owner);
 
 extern "C" {
-extern u8 target_0220a098[];
-extern u8 target_0220a0a4[];
-extern u8 target_0220a0b8[];
+extern u8 gMusicEditorFolder[];
+extern u8 str_GTSEOTone0_NCGR_P[];
+extern u8 str_GTSEOTone1_NCGR_P[];
 extern u8 target_02208ad8[];
 extern u8 target_022094d8[];
-extern u8 target_021fb130[];
-extern u8 target_02207820[];
+extern u8 SetUpInstrumentPicker_data_021fb130[];
+extern u8 gNoteEditorCallbacks[];
 void SetRomDirectory(void *p);
 void InitCanvasSurface(void *p, int a, int b);
 void LoadCanvasCharFileWithFormat(void *p, void *s, int a, int b);
@@ -32,19 +37,23 @@ void SetControlVisibility(void *p, int on);
 
 #define FLD(p, off, T) (*(T *)((u8 *)(p) + (off)))
 
-extern "C" void InitWidgets(u8 *self, int a1, int a2, int a3, u16 a5)
+/* Sets up the instrument picker (MusicInstrumentPicker) with the scene's
+ * sprite files: loads the two icon sheets, attaches the 40 widgets of the
+ * melodic page and the 47 of the rhythm page to their layout tables and
+ * numbers the group tabs, instrument, kit and drum buttons. */
+extern "C" void SetUpInstrumentPicker(u8 *self, int a1, int a2, int a3, u16 a5)
 {
     int i;
     s16 v;
     u8 *base;
     u8 *obj;
 
-    SetRomDirectory(target_0220a098);
+    SetRomDirectory(gMusicEditorFolder);
     InitCanvasSurface(self + 0xd8, 2, 2);
     for (i = 0; i < 14; i++)
         InitCanvasSurface(self + 0x150 + i * 0x28, 2, 2);
-    LoadCanvasCharFileWithFormat(self + 0x100, target_0220a0a4, 0, 1);
-    LoadCanvasCharFileWithFormat(self + 0x128, target_0220a0b8, 0, 1);
+    LoadCanvasCharFileWithFormat(self + 0x100, str_GTSEOTone0_NCGR_P, 0, 1);
+    LoadCanvasCharFileWithFormat(self + 0x128, str_GTSEOTone1_NCGR_P, 0, 1);
 
     v = (s16)(a5 - 0x41);
     base = self + 0x458;
@@ -57,11 +66,11 @@ extern "C" void InitWidgets(u8 *self, int a1, int a2, int a3, u16 a5)
     }
     for (i = 1; i <= 6; i++) FLD(self + i * 0x170, 0x514, u8) = 6 - i;
     for (i = 10; i <= 17; i++) FLD(self + i * 0x170, 0x514, u8) = i - 10;
-    for (i = 23; i <= 34; i++) FLD(self + i * 0x170, 0x514, u8) = target_021fb130[i - 23];
+    for (i = 23; i <= 34; i++) FLD(self + i * 0x170, 0x514, u8) = SetUpInstrumentPicker_data_021fb130[i - 23];
 
     FLD(self, 0x3d8, u8 *) = self;
-    FLD(self, 0x3dc, u32) = FLD(target_02207820, 0x2b0, u32);
-    FLD(self, 0x3e0, u32) = FLD(target_02207820, 0x2b4, u32);
+    FLD(self, 0x3dc, u32) = FLD(gNoteEditorCallbacks, 0x2b0, u32);
+    FLD(self, 0x3e0, u32) = FLD(gNoteEditorCallbacks, 0x2b4, u32);
     FLD(self, 0xea8, u8) &= ~1;
     FLD(self, 0x3b38, u8) &= ~1;
 

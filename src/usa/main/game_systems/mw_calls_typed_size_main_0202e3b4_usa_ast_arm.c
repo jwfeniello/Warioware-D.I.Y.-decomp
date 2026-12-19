@@ -1,12 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RuleHasLessonEntries main_0202e3b4_usa_ast
 #define ReadRuleBits target_0202d690
-#define ClampUnsigned_0202dcec target_0202dcec
+#define ClampRuleField target_0202dcec
 /* NAMES END */
 #include "wwdiy/microgame_engine.h"
 
 extern unsigned int ReadRuleBits();
-extern unsigned int ClampUnsigned_0202dcec();
+extern unsigned int ClampRuleField();
 
 /* Returns 1 when a condition or action of rule `ruleIndex` of `object` has a
  * lesson state (RULE_LOCK_DISABLED or RULE_LOCK_OPEN), looking at the
@@ -26,12 +26,12 @@ int RuleHasLessonEntries(u8 *rules, int object, int ruleIndex)
   for (i = 0; i < 6; ++i)
   {
     kind = ReadRuleBits(rule + (GAME_CONDITION_SIZE * i), RULE_KIND_BIT, RULE_KIND_WIDTH);
-    if (ClampUnsigned_0202dcec(kind, 0, 6u) == 0)
+    if (ClampRuleField(kind, 0, 6u) == 0)
     {
       break;
     }
     lock = ReadRuleBits(rule + (GAME_CONDITION_SIZE * i), RULE_CONDITION_LOCK_BIT, RULE_LOCK_WIDTH);
-    if (ClampUnsigned_0202dcec(lock, 0, 2u) != RULE_LOCK_NONE)
+    if (ClampRuleField(lock, 0, 2u) != RULE_LOCK_NONE)
     {
       return 1;
     }
@@ -43,12 +43,12 @@ int RuleHasLessonEntries(u8 *rules, int object, int ruleIndex)
   while (j < 6)
   {
     actionKind = ReadRuleBits(actions + (GAME_ACTION_SIZE * j), RULE_KIND_BIT, RULE_KIND_WIDTH);
-    if (ClampUnsigned_0202dcec(actionKind, 0, 7u) == 0)
+    if (ClampRuleField(actionKind, 0, 7u) == 0)
     {
       break;
     }
     actionLock = ReadRuleBits(actions + (GAME_ACTION_SIZE * j), RULE_ACTION_LOCK_BIT, RULE_LOCK_WIDTH);
-    if (ClampUnsigned_0202dcec(actionLock, 0, 2u) != RULE_LOCK_NONE)
+    if (ClampRuleField(actionLock, 0, 2u) != RULE_LOCK_NONE)
     {
       return 1;
     }

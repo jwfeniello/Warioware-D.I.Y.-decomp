@@ -28,6 +28,7 @@ void ReturnAfterWiiLoss(CenterScene *scene) {
     CloseWiiShipShelf(scene, 1);
 }
 
+/* The same after "Back". */
 void ReturnToWiiMenuStep(CenterScene *scene) {
     CloseWiiShipShelf(scene, 0);
 }

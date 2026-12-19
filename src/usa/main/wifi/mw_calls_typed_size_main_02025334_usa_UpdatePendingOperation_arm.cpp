@@ -1,18 +1,18 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateNdOperation main_02025334_usa_UpdatePendingOperation
 #define TransferAssertFailed target_02020b8c
-#define SetPendingFlagFC6 target_02025320
+#define RequestNdStop target_02025320
 #define GetLastConnectionState target_0202324c
 #define EndTransferOperation target_02020d9c
-#define SetOperationBusyFlag target_020256ac
-#define FinishPendingOperation target_02020ce8
-#define ClearPendingOperationFlag target_020256e0
-#define FinishPendingOperationChecked target_02020d3c
-#define BeginPendingOperation target_02025620
+#define BeginNdCleanup target_020256ac
+#define BeginOperationFinish target_02020ce8
+#define EndNdCleanup target_020256e0
+#define SetOperationRunning target_02020d3c
+#define BeginNdCall target_02025620
 #define BeginTransferOperation target_02020c98
-#define ClearPendingOperationFlag_02025678 target_02025678
-#define SetWorkerBusyFlagChecked target_020257b8
-#define ClearTransferState target_0202570c
+#define FailNdCall target_02025678
+#define OnNdCleanupDone target_020257b8
+#define OnNdCallDone target_0202570c
 /* NAMES END */
 #include "wwdiy/transfer_worker.h"
 
@@ -32,11 +32,11 @@ enum NdCall {
  * DWC_NdCleanupAsync(callback). */
 extern "C" {
 void TransferAssertFailed(int), EndTransferOperation(TransferOperation *),
-    SetOperationBusyFlag(TransferWorker *), FinishPendingOperation(TransferOperation *),
-    ClearPendingOperationFlag(TransferWorker *), FinishPendingOperationChecked(TransferOperation *),
-    SetPendingFlagFC6(TransferWorker *), BeginPendingOperation(TransferWorker *),
-    BeginTransferOperation(TransferOperation *), ClearPendingOperationFlag_02025678(TransferWorker *),
-    SetWorkerBusyFlagChecked(), ClearTransferState();
+    BeginNdCleanup(TransferWorker *), BeginOperationFinish(TransferOperation *),
+    EndNdCleanup(TransferWorker *), SetOperationRunning(TransferOperation *),
+    RequestNdStop(TransferWorker *), BeginNdCall(TransferWorker *),
+    BeginTransferOperation(TransferOperation *), FailNdCall(TransferWorker *),
+    OnNdCleanupDone(), OnNdCallDone();
 int target_02216b3c(Callback), GetLastConnectionState(TransferWorker *),
     target_02216a24(Callback, char *, char *);
 }
@@ -68,11 +68,11 @@ extern "C" void UpdateNdOperation(TransferWorker *worker) {
     if (op->running) {
       if (worker->ndCleanupBusy)
         TransferAssertFailed(6890);
-      SetOperationBusyFlag(worker);
-      if (target_02216b3c(SetWorkerBusyFlagChecked))
-        FinishPendingOperation(op);
+      BeginNdCleanup(worker);
+      if (target_02216b3c(OnNdCleanupDone))
+        BeginOperationFinish(op);
       else
-        ClearPendingOperationFlag(worker);
+        EndNdCleanup(worker);
     }
     if (op->idle)
       worker->operationBPending = 0;
@@ -94,9 +94,9 @@ extern "C" void UpdateNdOperation(TransferWorker *worker) {
       if (!op->started)
         TransferAssertFailed(6954);
       if (op->started) {
-        FinishPendingOperationChecked(op);
+        SetOperationRunning(op);
         if (stopped)
-          SetPendingFlagFC6(worker);
+          RequestNdStop(worker);
       }
       break;
     case ND_CALL_COUNT:
@@ -116,7 +116,7 @@ extern "C" void UpdateNdOperation(TransferWorker *worker) {
       break;
     }
     if (bad) {
-      SetPendingFlagFC6(worker);
+      RequestNdStop(worker);
       worker->ndFailed = 1;
     }
   }
@@ -126,11 +126,11 @@ extern "C" void UpdateNdOperation(TransferWorker *worker) {
       TransferAssertFailed(7036);
     if (!worker->config.ndPassword)
       TransferAssertFailed(7037);
-    BeginPendingOperation(worker);
-    if (target_02216a24(ClearTransferState, worker->config.ndGameCode, worker->config.ndPassword)) {
+    BeginNdCall(worker);
+    if (target_02216a24(OnNdCallDone, worker->config.ndGameCode, worker->config.ndPassword)) {
       worker->ndStarted = 1;
       BeginTransferOperation(op);
     } else
-      ClearPendingOperationFlag_02025678(worker);
+      FailNdCall(worker);
   }
 }

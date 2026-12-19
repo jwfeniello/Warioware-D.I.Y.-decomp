@@ -10,7 +10,7 @@
 #define IsGraphicsEditLocked target_021f5f7c
 #define ApplyGraphicsSelection target_021f1dd4
 #define SaveCanvasUndoSnapshot target_021f1a80
-#define AnimatePromptTextFromTable target_02037cf8
+#define ShowTimedButtonHint target_02037cf8
 /* NAMES END */
 #include "generated/ov017_graphics_tool.h"
 #include "wwdiy/graphics_editor.h"
@@ -45,7 +45,7 @@ extern "C" void StartCanvasSweepClear(GraphicsEditor *editor,
   FinishGraphicsToolStep_021f4ea4((u8 *)editor);
   editor->toolStep = 0;
   SaveCanvasUndoSnapshot((u8 *)editor);
-  AnimatePromptTextFromTable((u8 *)editor, (u8 *)control, 0, 1000);
+  ShowTimedButtonHint((u8 *)editor, (u8 *)control, 0, 1000);
   editor->effectRunning = 1;
   {
     MemberCallbackRecord p = {gPaintScreenCallbacks[CALLBACK_SWEEP_ROW].functionAddress,

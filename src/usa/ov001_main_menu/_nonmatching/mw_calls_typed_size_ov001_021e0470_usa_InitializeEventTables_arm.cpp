@@ -10,6 +10,9 @@ extern Callback target_021e0994[];
 extern Callback target_021e0c94[];
 }
 
+/* Static initialiser: puts callbacks of the menu (gMainMenuCallbacks) into
+ * the layout records of its buttons, as their press callbacks, with the
+ * adjustment from the scene's control to the scene. */
 extern "C" void __sinit_ov001_021e0470() {
   Callback action0 = gMainMenuCallbacks[5];
   action0.encodedThisAdjustment += -112;

@@ -1,9 +1,14 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWCi_HandleSBError ov030_02220ff4_usa_context
+#define dwc_match_DWCi_HandleGPError ov030_02220f80_usa_context
+#define DWCi_StopMatching target_0221bebc
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 
- target_0221bebc();
+ DWCi_StopMatching();
 
-u32 ov030_02220ff4_usa_context(u32 arg0, s32 arg1, s32 arg2) {
+u32 DWCi_HandleSBError(u32 arg0, s32 arg1, s32 arg2) {
     s32 var_r2;
     u32 temp_r4;
     u32 var_r0;
@@ -42,11 +47,11 @@ u32 ov030_02220ff4_usa_context(u32 arg0, s32 arg1, s32 arg2) {
         var_r2 = -2;
         break;
     }
-    target_0221bebc((s32) var_r0, var_r2 + 0xFFFEB3F8);
+    DWCi_StopMatching((s32) var_r0, var_r2 + 0xFFFEB3F8);
     return temp_r4;
 }
 
-u32 ov030_02220f80_usa_context(u32 arg0, s32 arg1, s32 arg2) {
+u32 dwc_match_DWCi_HandleGPError(u32 arg0, s32 arg1, s32 arg2) {
     s32 var_r2;
     u32 temp_r4;
     u32 var_r0;
@@ -77,7 +82,7 @@ u32 ov030_02220f80_usa_context(u32 arg0, s32 arg1, s32 arg2) {
         var_r2 = -0x14;
         break;
     }
-    target_0221bebc((s32) var_r0, var_r2 + 0xFFFEC398);
+    DWCi_StopMatching((s32) var_r0, var_r2 + 0xFFFEC398);
     return temp_r4;
 }
 

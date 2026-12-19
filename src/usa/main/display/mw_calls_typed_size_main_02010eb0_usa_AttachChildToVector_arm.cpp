@@ -2,14 +2,15 @@
 #define AddDisplayChild main_02010eb0_usa_AttachChildToVector
 #define MemClear target_020b68d0
 #define GetPointerVectorCapacity target_02001d1c
-#define SwapWords_02001c0c target_02001c0c
+#define SwapVectorSizes target_02001c0c
 #define AllocPointerArrayOrPanic target_02001e74
 #define InitVectorNode_02001e58 target_02001e58
-#define SwapWords_02001c20 target_02001c20
+#define SwapVectorData target_02001c20
 #define Printf target_020aaedc
 #define AbortProgram target_020a78d0
 #define DestructAndReturnSelf_020a8cb0 target_020a8cb0
 #define MemCopyBytes target_020a8c44
+#define str_vector_length_error_020c08a8 target_020c08a8
 /* NAMES END */
 #include "wwdiy/display.h"
 typedef unsigned U;
@@ -27,12 +28,12 @@ extern "C" {
 void MemClear(char *, int);
 U GetPointerVectorCapacity(DisplayChildVector *, U);
 DisplayObject **AllocPointerArrayOrPanic(U *, U, int);
-void InitVectorNode_02001e58(GrowBuffer *), SwapWords_02001c0c(U *, U *),
-    SwapWords_02001c20(DisplayObject ***, DisplayObject ***), Printf(char *),
+void InitVectorNode_02001e58(GrowBuffer *), SwapVectorSizes(U *, U *),
+    SwapVectorData(DisplayObject ***, DisplayObject ***), Printf(char *),
     AbortProgram(), DestructAndReturnSelf_020a8cb0(void *, int, U),
     MemCopyBytes(void *, void *, U);
 /* "vector length error" */
-extern char target_020c08a8[];
+extern char str_vector_length_error_020c08a8[];
 }
 #define VECTOR_MAX_POINTERS 0x3fffffff
 
@@ -64,7 +65,7 @@ AddDisplayChild(DisplayContainer *container, DisplayObject *volatile child, ...)
     U cap = GetPointerVectorCapacity(&v, v.size + 1 - v.capacity);
     MemClear(&tag[2], 1);
     if (cap > VECTOR_MAX_POINTERS) {
-      Printf(target_020c08a8);
+      Printf(str_vector_length_error_020c08a8);
       AbortProgram();
     }
     grow.data = AllocPointerArrayOrPanic(grow.allocator, cap, 0);
@@ -83,9 +84,9 @@ AddDisplayChild(DisplayContainer *container, DisplayObject *volatile child, ...)
     grow.size += count;
     MemClear(&tag[5], 1);
     v.size = 0;
-    SwapWords_02001c0c(&v.capacity, &grow.cap);
-    SwapWords_02001c20(&v.data, &grow.data);
-    SwapWords_02001c0c(&v.size, &grow.size);
+    SwapVectorSizes(&v.capacity, &grow.cap);
+    SwapVectorData(&v.data, &grow.data);
+    SwapVectorSizes(&v.size, &grow.size);
     InitVectorNode_02001e58(&grow);
   }
   child->parent = container;

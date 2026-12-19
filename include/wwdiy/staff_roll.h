@@ -1,5 +1,5 @@
 /* The staff roll (ov011, scene mode 32), class CStaff (RTTI name "6CStaff"
- * at data_ov011_021e5bf0). Its graphics are Menu/Staff (Staffroll*,
+ * at typename_CStaff). Its graphics are Menu/Staff (Staffroll*,
  * StaffBoard*, StaffEarth*, Staff{Black,Blue,Red}{On,Off}.NSCR,
  * StaffCopyRights_*.NSCR) and its texts message bank 0x3A, MesgStaff.bmg
  * (roles, staff names and three closing lines). The Factory settings
@@ -82,7 +82,7 @@ extern SceneCallback gStaffSteps[];
 #endif
 
 /* ---- The sequence --------------------------------------------------------
- * StaffRoll.sequence (ClearSequenceCounter, AdvanceSequenceCounter; the layout
+ * StaffRoll.sequence (ClearStepSequence, AdvanceStepSequence; the layout
  * of TitleSequence in wwdiy/title_screen.h): each frame the requested step,
  * if any, becomes the step with its frames and time reset; otherwise
  * frames counts up and time adds the frame time. The steps of
@@ -223,7 +223,7 @@ STAFF_FIELD(StaffTarget, hitsLeft, 0x50);
 STAFF_CHECK(sizeof(StaffTarget) == 0x54);
 
 /* Formations (0x28-byte records): SetupStaffSection picks one of three
- * per name count at random (tables data_ov011_021e5ba0, 5b94, 5bb8, 5bac,
+ * per name count at random (tables SetupStaffSection_data_021e5ba0, 5b94, 5bb8, 5bac,
  * 5b70, 5bc4 for 1-6 names). Start and end are relative to the rest
  * position. */
 typedef struct StaffFormation {
@@ -473,7 +473,7 @@ enum StaffPauseSprite {
 #define STAFF_SCREEN_BG0_PRIORITY 0x6C /* probably */
 
 /* A caption (0xDC bytes; ConstructStaffCaption: ConstructDisplayContainer,
- * vtable data_020c07b4, +0xD8 = 0; DestructActiveMessage):
+ * vtable gActiveMessageVtable, +0xD8 = 0; DestructActiveMessage):
  * a control holding text glyphs (BuildTextGlyphs). The layout of
  * TitleCaption in wwdiy/title_screen.h and ComicText in comic_player.h. */
 typedef struct StaffCaption {
@@ -500,7 +500,7 @@ typedef struct StaffRoll {
     void *fontFile;                          /* 0x024D8 OrderFont16.NFTR */
     unsigned char font[8];                   /* 0x024DC the font made from it (BuildTextGlyphs) */
     /* 0x024E4 Staff{Black,Blue,Red}Off.NSCR and 0x02520 ...On.NSCR
-     * (data_ov011_021e5b7c, 5b88), by enum StaffColor. */
+     * (SetupStaffRoll_data_021e5b7c, 5b88), by enum StaffColor. */
     unsigned char boardOff[STAFF_COLORS][0x14];
     unsigned char boardOn[STAFF_COLORS][0x14];
     MenuList pauseButtonList;                /* 0x0255C */

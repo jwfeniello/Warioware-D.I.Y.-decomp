@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define MonaStage_ShowCorridor ov021_021ece94_usa_ConfigureSceneBackgroundBanks
 #define LoadPaletteFromMemory target_02007bac
-#define LoadTileResourceAt target_02008fac
-#define LoadSceneBackgroundCharData target_02008a28
+#define CopyWholeTilemap target_02008fac
+#define LoadCharacterGraphicsMemory target_02008a28
 #define gScreens target_020c94f4
 #define gBgLayers target_021a0ad0
 #define GetPaletteIndexForTarget target_02007eb0
@@ -16,8 +16,8 @@ extern MonaStageTables gMonaTables;
 extern u8 gMonaLightPalette[], gMonaLightChars[];
 int GetPaletteIndexForTarget(int);
 void LoadPaletteFromMemory(PaletteBuffer *, void *, int, int, int),
-    LoadSceneBackgroundCharData(int, void *, int, int),
-    LoadTileResourceAt(BgLayer *, int, Tilemap *);
+    LoadCharacterGraphicsMemory(int, void *, int, int),
+    CopyWholeTilemap(BgLayer *, int, Tilemap *);
 }
 
 /* Changes the view into the temple: the first picture of the corridor on
@@ -42,15 +42,15 @@ extern "C" void MonaStage_ShowCorridor(MonaStage *stage) {
   gScreens[SCREEN_SUB].layers |= STAGE_LAYER_BG1;
   LoadPaletteFromMemory(STAGE_PALETTE(STAGE_BOTTOM_BG), gMonaLightPalette, MONA_LIGHT_PALETTE_OFFSET, 0, MONA_LIGHT_PALETTE_BYTES);
   LoadPaletteFromMemory(STAGE_PALETTE(STAGE_TOP_BG), gMonaLightPalette, MONA_LIGHT_PALETTE_OFFSET, 0, MONA_LIGHT_PALETTE_BYTES);
-  LoadSceneBackgroundCharData(STAGE_BOTH_BG | 1, gMonaLightChars, 0, 1);
-  LoadTileResourceAt(&gMainBg1, 0, &stage->lightBottom[5]);
+  LoadCharacterGraphicsMemory(STAGE_BOTH_BG | 1, gMonaLightChars, 0, 1);
+  CopyWholeTilemap(&gMainBg1, 0, &stage->lightBottom[5]);
   gBgLayers[1].visible = 1;
-  LoadTileResourceAt(&gSubBg1, 0, &stage->lightTop[2]);
+  CopyWholeTilemap(&gSubBg1, 0, &stage->lightTop[2]);
   gBgLayers[5].visible = 1;
   LoadPaletteFromMemory(STAGE_PALETTE(STAGE_BOTTOM_BG), (void *)gMonaTables.walkBottomPalettes[0], 0, 0, STAGE_PALETTE_BYTES);
   LoadPaletteFromMemory(STAGE_PALETTE(STAGE_TOP_BG), (void *)gMonaTables.walkTopPalettes[0], 0, 0, STAGE_PALETTE_BYTES);
-  LoadSceneBackgroundCharData(STAGE_BOTTOM_BG | 2, (void *)gMonaTables.walkBottomChars[0], 0, 1);
-  LoadTileResourceAt(&gMainBg2, 0, &stage->walkBottom[0]);
-  LoadSceneBackgroundCharData(STAGE_TOP_BG | 2, (void *)gMonaTables.walkTopChars[0], 0, 1);
-  LoadTileResourceAt(&gSubBg2, 0, &stage->walkTop[0]);
+  LoadCharacterGraphicsMemory(STAGE_BOTTOM_BG | 2, (void *)gMonaTables.walkBottomChars[0], 0, 1);
+  CopyWholeTilemap(&gMainBg2, 0, &stage->walkBottom[0]);
+  LoadCharacterGraphicsMemory(STAGE_TOP_BG | 2, (void *)gMonaTables.walkTopChars[0], 0, 1);
+  CopyWholeTilemap(&gSubBg2, 0, &stage->walkTop[0]);
 }

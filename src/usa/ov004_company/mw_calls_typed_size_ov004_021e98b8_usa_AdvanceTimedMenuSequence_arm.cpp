@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateResultRoom ov004_021e98b8_usa_AdvanceTimedMenuSequence
 #define gSound target_020ca010
-#define ResetMenuSoundState target_02005f8c
-#define LoadTileResourceAt target_02008fac
+#define StopMusic target_02005f8c
+#define CopyWholeTilemap target_02008fac
 #define StartDisplayFade target_02012198
 #define gNoCallback target_020bfc00
 #define gMessageBank target_021a2760
@@ -35,8 +35,8 @@ extern u8 gCompanyDojoResult, gMessageBank[];
 extern u8 gSound[];   /* probably the menu music player */
 extern Callback gNoCallback;
 int GetMessageString(u8 *, int);
-void LoadTileResourceAt(BgLayer *, int, CompanyTilemap *), StartDisplayFade(SceneFade *, int, int, int, int),
-    ResetMenuSoundState(u8 *, int), PlayMusicOnce(u8 *, int);
+void CopyWholeTilemap(BgLayer *, int, CompanyTilemap *), StartDisplayFade(SceneFade *, int, int, int, int),
+    StopMusic(u8 *, int), PlayMusicOnce(u8 *, int);
 void SizePromptToText(CompanyScene *, CompanyTilemap *frame, int message, int firstTile, int unknown,
                       int openSound, int closeSound, int buttonRise);
 void ShowPromptChoice2(CompanyScene *, int, Callback, Callback, Callback, Callback,
@@ -74,34 +74,34 @@ extern "C" void UpdateResultRoom(CompanyScene *s) {
     s->resultTimerDone = 1;
   int tick = frame % ANIM_PERIOD;
   if (tick == 0) {
-    LoadTileResourceAt(&layers[SUB_BG0], 0, &s->resultTilemaps[5]);
-    LoadTileResourceAt(layers, 0, &s->resultTilemaps[12]);
+    CopyWholeTilemap(&layers[SUB_BG0], 0, &s->resultTilemaps[5]);
+    CopyWholeTilemap(layers, 0, &s->resultTilemaps[12]);
   } else if (tick == ANIM_HALF) {
-    LoadTileResourceAt(&layers[SUB_BG0], 0, &s->resultTilemaps[6]);
-    LoadTileResourceAt(layers, 0, &s->resultTilemaps[13]);
+    CopyWholeTilemap(&layers[SUB_BG0], 0, &s->resultTilemaps[6]);
+    CopyWholeTilemap(layers, 0, &s->resultTilemaps[13]);
   }
   switch (frame) {
   case JUDGE_1_TIME:
     StartDisplayFade(&s->fade, SCENE_FADE_OUT, JUDGE_FADE_FRAMES, 1, 1);
     FADE_DONE(s) = CALLBACK(COMPANY_CALLBACK_RESULT_FRAME_1);
-    ResetMenuSoundState(gSound, COMPANY_MUSIC_FADE_FRAMES);
+    StopMusic(gSound, COMPANY_MUSIC_FADE_FRAMES);
     return;
   case JUDGE_2_TIME:
     StartDisplayFade(&s->fade, SCENE_FADE_OUT, JUDGE_FADE_FRAMES, 1, 1);
     FADE_DONE(s) = CALLBACK(COMPANY_CALLBACK_RESULT_FRAME_2);
-    ResetMenuSoundState(gSound, COMPANY_MUSIC_FADE_FRAMES);
+    StopMusic(gSound, COMPANY_MUSIC_FADE_FRAMES);
     return;
   case VERDICT_TIME:
     StartDisplayFade(&s->fade, SCENE_FADE_OUT, JUDGE_FADE_FRAMES, 1, 1);
     FADE_DONE(s) = CALLBACK(COMPANY_CALLBACK_SHOW_RESULT);
-    ResetMenuSoundState(gSound, COMPANY_MUSIC_FADE_FRAMES);
+    StopMusic(gSound, COMPANY_MUSIC_FADE_FRAMES);
     return;
   case END_TIME:
     if (gCompanyDojoResult == COMPANY_DOJO_PASSED) {
       s->nextRoom = COMPANY_ROOM_EXPLANATION;
       StartDisplayFade(&s->fade, SCENE_FADE_OUT, COMPANY_FADE_FRAMES, 1, 1);
       FADE_DONE(s) = CALLBACK(COMPANY_CALLBACK_RESULT_TO_EXPLANATION);
-      ResetMenuSoundState(gSound, COMPANY_MUSIC_FADE_FRAMES);
+      StopMusic(gSound, COMPANY_MUSIC_FADE_FRAMES);
       return;
     }
     SizePromptToText(s, &s->windowTilemap1,
@@ -110,7 +110,7 @@ extern "C" void UpdateResultRoom(CompanyScene *s) {
     ShowPromptChoice2(s, 0, CALLBACK(COMPANY_CALLBACK_RETRY_YES),
                                     CALLBACK(COMPANY_CALLBACK_RETRY_NO), gNoCallback,
                                     gNoCallback, gNoCallback);
-    ResetMenuSoundState(gSound, COMPANY_MUSIC_FADE_FRAMES);
+    StopMusic(gSound, COMPANY_MUSIC_FADE_FRAMES);
     PlayMusicOnce(gSound, COMPANY_SEQ_TRY_AGAIN);
     return;
   }

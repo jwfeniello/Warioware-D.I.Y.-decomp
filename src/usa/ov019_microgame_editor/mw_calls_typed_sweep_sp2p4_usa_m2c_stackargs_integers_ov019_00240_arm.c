@@ -2,7 +2,7 @@
 #define DrawEditorOptionCaption ov019_021fe924_usa_m2c_stackargs_integers_sweep_sp2p4_boolean
 #define DrawSceneMessage_021f884c target_021f884c
 #define ReadRuleBits target_0202d690
-#define ClampUnsigned_021e389c target_021e389c
+#define ClampRuleValue target_021e389c
 #define FillTilemapSequence target_02009770
 /* NAMES END */
 typedef unsigned int u32;
@@ -13,7 +13,7 @@ typedef unsigned char u8;
 
 extern u8 target_021a0b0c[];   /* second main-screen tile layer */
 u32 ReadRuleBits(void *, s32, s32);
-u32 ClampUnsigned_021e389c(u32, u32, u32);
+u32 ClampRuleValue(u32, u32, u32);
 void FillTilemapSequence(void *, u32, s32, u16, u32, u32);
 void DrawSceneMessage_021f884c(MicrogameEditor *, s32, s32);
 
@@ -54,7 +54,7 @@ void DrawEditorOptionCaption(MicrogameEditor *editor, s32 shownOptions) {
         DrawSceneMessage_021f884c(editor, editor->pickedOption + MESSAGE_CAPTIONS + 0x62, eightOptions);
         break;
     case EDITOR_SOUND:
-        DrawSceneMessage_021f884c(editor, editor->pickedOption + ((ClampUnsigned_021e389c(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 4, 8), 0, 7) * 8) + MESSAGE_CAPTIONS + 0x6A), eightOptions);
+        DrawSceneMessage_021f884c(editor, editor->pickedOption + ((ClampRuleValue(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 4, 8), 0, 7) * 8) + MESSAGE_CAPTIONS + 0x6A), eightOptions);
         break;
     case EDITOR_STAGE_EFFECT:
         DrawSceneMessage_021f884c(editor, editor->pickedOption + MESSAGE_CAPTIONS + 0x41, eightOptions);

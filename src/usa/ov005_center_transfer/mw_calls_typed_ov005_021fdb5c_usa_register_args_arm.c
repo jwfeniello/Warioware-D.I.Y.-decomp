@@ -3,8 +3,8 @@
 #define ClearLinkError target_021ff934
 #define gMpMgr target_021a2b34
 #define StopSoundEffect target_02005bb0
-#define RequestChannelClose_0201dd94 target_0201dd94
-#define RequestChannelTransition target_0201def8
+#define EndMpParentSession target_0201dd94
+#define EndMpChildSession target_0201def8
 #define StartPartnerSearch target_021fd478
 /* NAMES END */
 #include "wwdiy/center_exchange.h"
@@ -12,8 +12,8 @@ typedef unsigned int u32;
 extern u32 ClearLinkError(CenterScene *);
 extern unsigned char gMpMgr[];
 extern void StopSoundEffect();
-extern void RequestChannelClose_0201dd94(u32 session);  /* stops being a host */
-extern void RequestChannelTransition(u32 session);      /* stops being a child */
+extern void EndMpParentSession(u32 session);  /* stops being a host */
+extern void EndMpChildSession(u32 session);      /* stops being a child */
 extern void StartPartnerSearch(CenterScene *);
 
 /* Cancelled, refused or failed: leaves the session and starts the partner
@@ -24,9 +24,9 @@ void RestartPartnerSearch(CenterScene *scene) {
     host = scene->isHost;
     session = *(u32 *)(((u32)gMpMgr));
     if ((host != 0)) {
-        RequestChannelClose_0201dd94(session);
+        EndMpParentSession(session);
     } else {
-        RequestChannelTransition(session);
+        EndMpChildSession(session);
     }
     ClearLinkError(scene);
     StopSoundEffect(scene->soundA, 15);

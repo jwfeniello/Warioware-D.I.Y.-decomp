@@ -24,6 +24,11 @@ struct Pt {
 extern "C" u8 *GetCanvasPixelAddress(u8 *, int, int);
 extern "C" void FreeHeapLocked(void *);
 
+/* One frame of the graphics editor's fill tool: the fill spreads from the points
+ * of the last frame to the neighbours that have the colour clicked on (0x74),
+ * painting the pen colour or the brush's pattern. Returns 1 when nothing is
+ * left, after freeing its buffers: the points (0x64, 0x68) and the map of pixels
+ * visited (0x6C). */
 extern "C" int FloodFillStep(u8 *self) {
   if (VIS(self) == 0)
     return 1;

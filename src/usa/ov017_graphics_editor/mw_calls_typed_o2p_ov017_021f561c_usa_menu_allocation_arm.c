@@ -18,8 +18,9 @@
 #define CopySurfacePixelRegion target_01ff84c8_a8
 #define WritePackedTileRegion target_01ff8bc4_a2
 #define AllocWithFlags target_02002730_a2
-#define DoNothing_0200283c target_0200283c_a1
+#define CheckMainHeap target_0200283c_a1
 #define ValidateLoadedCreation target_0202d79c_a3
+#define gMainHeap target_020c88a0
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -44,10 +45,10 @@ extern void ReleaseImageBuffer(GraphicsCanvas *);
 extern void CopySurfacePixelRegion(GraphicsCanvas *, s32, s32, u32, u32, GraphicsSurface *, s32, s32);
 extern void WritePackedTileRegion(GraphicsSurface *, u8 *);
 extern void *AllocWithFlags(u32, s32);
-extern void DoNothing_0200283c(void *);
+extern void CheckMainHeap(void *);
 extern void ValidateLoadedCreation(u8 *, s32, s32);
 
-extern unsigned char target_020c88a0[];
+extern unsigned char gMainHeap[];
 
 /* Reads the record file `source` into loadedRecord and puts the part
  * region (part x/y/width/height) of frame `frame` of animation `animation`
@@ -61,7 +62,7 @@ void LoadRecordFramePart(GraphicsEditor *editor, int source, int object, int ani
   GraphicsSurface image;
 
   SetRomDirectory(((u32)target_02205520));
-  DoNothing_0200283c(target_020c88a0);
+  CheckMainHeap(gMainHeap);
   if (editor->loadedRecord != 0) {
     FreeHeapLocked((int)editor->loadedRecord);
     editor->loadedRecord = 0;

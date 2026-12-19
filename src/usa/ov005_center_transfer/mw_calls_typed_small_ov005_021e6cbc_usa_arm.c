@@ -12,147 +12,143 @@
 #define UnlockWfcMenu ov005_021ea7c8_usa_call
 #define ClearStoreStep ov005_021eb4d4_usa_body
 #define UnlockWfcMenuB ov005_021eb73c_usa_call
+#define gMpMgr target_021a2b34
+#define GetMpSRMgr target_0201d91c
 #define ResetMpHandle target_020186dc
-#define GetTransferChannelChecked target_0201d91c
 #define AssertMpHandleBusy target_02018744
-#define SetSignalShown target_02201bec
-#define GetMessageString target_0200c3cc
-#define SetChannelItemParams target_02018c48
+#define SetMpRecvBuffer target_02018c48
 #define ReleaseChannelSlotByPointer target_02019b7c
 #define RegisterPendingChannelItem target_02019c64
 #define CloseChannelSlotsForOwner target_02019e10
 #define FadeBackToShelf target_021e7a48
 #define FinishWiiShipping target_021ea128
+#define SetSignalShown target_02201bec
 #define ShowHint target_021fc71c
+#define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define AreHandlesDoneB target_021ffa80
+#define gNoCallback target_020bfc00
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/center_calls.h"
 
-extern int GetMessageString();
-extern int ResetMpHandle();
-extern int AssertMpHandleBusy();
-extern int SetChannelItemParams();
-extern int ReleaseChannelSlotByPointer();
-extern int RegisterPendingChannelItem();
-extern int CloseChannelSlotsForOwner();
-extern int GetTransferChannelChecked();
-extern int FadeBackToShelf();
-extern int FinishWiiShipping();
-extern int ShowHint();
-extern int AreHandlesDoneB();
-extern int SetSignalShown();
+/* The worker's line while a received product waits to be put on the shelf. */
+#define MSG_KEEP_STOCKING 0x1F
+/* CenterLink.commandIn and commandOut use this channel port. */
+#define CENTER_PORT_REPLY 12
+#define REG_IME (*(volatile unsigned short *)0x04000208)
 
-int  WithdrawSentCommand(int a1)
+extern MpMgr *gMpMgr;
+MpSRMgr *GetMpSRMgr(MpMgr *manager);
+void ResetMpHandle(void *handle);
+void AssertMpHandleBusy(void *handle, int busy);
+void SetMpRecvBuffer(MpSimpleRecvHandle *handle, void *buffer, int size);
+void ReleaseChannelSlotByPointer(MpSRMgr *channel, void *handle);
+void RegisterPendingChannelItem(MpSRMgr *channel, void *handle);
+void CloseChannelSlotsForOwner(MpSRMgr *channel, void *handle);
+void FadeBackToShelf(CenterScene *scene);
+void FinishWiiShipping(CenterScene *scene);
+
+/* Forgets the command this player sent: takes it off the channel and
+ * resets its handle. */
+void WithdrawSentCommand(CenterLink *link)
 {
-  int v2;
-
-  v2 = GetTransferChannelChecked(*(u32 *)0x21a2b34u);
-  ReleaseChannelSlotByPointer(v2, a1 + 152);
-  return ResetMpHandle(a1 + 152);
+    ReleaseChannelSlotByPointer(GetMpSRMgr(gMpMgr), &link->commandOut);
+    ResetMpHandle(&link->commandOut);
 }
 
-int  FinishDeliveryProgress(int a1)
+/* The transfer is complete: the carrier on the top screen goes the rest of
+ * its way. */
+void FinishDeliveryProgress(CenterScene *scene)
 {
-  int result;
-
-  result = a1 + 0x2000;
-  *(u32 *)(result + 1560) = *(u32 *)(result + 1556);
-  *(u8 *)(result + 1567) = 1;
-  return result;
+    scene->deliveryDone = scene->deliveryTotal;
+    scene->deliveryArrived = 1;
 }
 
+/* An empty step. */
 void DoNothing_021e770c(void)
 {
 }
 
-int  WaitForRefusalSent(int result)
+/* Step after this player refused the partner's request: once the "No" has
+ * been sent, back to the shelf. */
+void WaitForRefusalSent(CenterScene *scene)
 {
-  if ( *(u32 *)(*(u32 *)(result + 167548) + 156) == 3 )
-    return FadeBackToShelf();
-  return result;
+    if (scene->link->commandOut.send.base.state == CENTER_LINK_DONE)
+        FadeBackToShelf(scene);
 }
 
+/* An empty step. */
 void DoNothing_021e7e9c(void)
 {
 }
 
-int  KeepStocking(int a1)
+/* "No" to giving a received product back: the worker asks again to find a
+ * place for it. */
+void KeepStocking(CenterScene *scene)
 {
-  int v2;
-
-  v2 = GetMessageString(0x21a2760u, 0x7001fu);
-  return ShowHint(a1, v2, 0);
+    ShowHint(scene, GetMessageString(gMessageBank, CENTER_MESSAGE(MSG_KEEP_STOCKING)), 0);
 }
 
-int  StopListeningForCommand(int a1)
+/* Stops waiting for the partner's next command. */
+void StopListeningForCommand(CenterLink *link)
 {
-  int v2;
-
-  v2 = GetTransferChannelChecked(*(u32 *)0x21a2b34u);
-  CloseChannelSlotsForOwner(v2, a1 + 228);
-  return ResetMpHandle(a1 + 228);
+    CloseChannelSlotsForOwner(GetMpSRMgr(gMpMgr), &link->commandIn);
+    ResetMpHandle(&link->commandIn);
 }
 
-int  ListenForCommand(int a1)
+/* Waits for a command (one byte) of the partner: player 1 when this DS is
+ * the parent, else the parent, player 0. */
+void ListenForCommand(CenterLink *link)
 {
-  int v2;
-  int v3;
-  int v4;
+    MpMgr *manager = gMpMgr;
+    MpSRMgr *channel = GetMpSRMgr(gMpMgr);
+    int partner;
 
-  v2 = *(u32 *)0x21a2b34u;
-  v3 = GetTransferChannelChecked(*(u32 *)0x21a2b34u);
-  ResetMpHandle(a1 + 228);
-  AssertMpHandleBusy(a1 + 228, 0);
-  *(u32 *)(a1 + 268) = 12;
-  v4 = *(unsigned char *)(v2 + 9155);
-  AssertMpHandleBusy(a1 + 228, 0);
-  *(u32 *)(a1 + 272) = v4;
-  SetChannelItemParams(a1 + 228, a1 + 293, 1);
-  return RegisterPendingChannelItem(v3, a1 + 228);
+    ResetMpHandle(&link->commandIn);
+    AssertMpHandleBusy(&link->commandIn, 0);
+    link->commandIn.recv.port = CENTER_PORT_REPLY;
+    partner = manager->parentMode;
+    AssertMpHandleBusy(&link->commandIn, 0);
+    link->commandIn.recv.aid = partner;
+    SetMpRecvBuffer(&link->commandIn, &link->receivedCommand, 1);
+    RegisterPendingChannelItem(channel, &link->commandIn);
 }
 
-int  WaitForWiiCatalog(int a1)
+/* Step: the Wii's new catalog is on its way; shows the progress on the top
+ * screen and finishes the shipping when it has come. */
+void WaitForWiiCatalog(CenterScene *scene)
 {
-  int result;
-
-  *(u32 *)(a1 + 9752) = *(u32 *)(*(u32 *)(a1 + 167548) + 100);
-  result = AreHandlesDoneB(a1, 0, 1, 0);
-  if ( result != 0 )
-    return FinishWiiShipping(a1);
-  return result;
+    scene->deliveryDone = scene->link->dataIn.recv.base.progress;
+    if (AreHandlesDoneB(scene, 0, 1, 0))
+        FinishWiiShipping(scene);
 }
 
-u32 EnableInterrupts_021ea1ec(void)
+/* Enables interrupts and returns whether they were on. */
+int EnableInterrupts_021ea1ec(void)
 {
-    u32 v0 = *(volatile u16 *)0x4000208u;
-    *(volatile u16 *)0x4000208u = 1u;
-    return v0;
+    int old = REG_IME;
+
+    REG_IME = 1;
+    return old;
 }
 
-int  UnlockWfcMenu(int a1)
+/* Back on the Nintendo WFC menu from the connection: hides the signal
+ * strength and lets the buttons be pressed again. */
+void UnlockWfcMenu(CenterScene *scene)
 {
-  SetSignalShown(a1, 0, 0);
-  *(u8 *)(a1 + 9804) &= ~0x80u;
-  return a1 + 0x2000;
+    SetSignalShown(scene, 0, 0);
+    scene->root.flags &= ~SCENE_CONTROL_LOCKED;
 }
 
-u32 ClearStoreStep(u32 arg0)
+/* Ends the step of the request that runs. */
+void ClearStoreStep(CenterScene *scene)
 {
-    u32 v0 = *(volatile u32 *)0x20bfc00u;
-    u32 v1 = *(volatile u32 *)(0x20bfc00u + 4u);
-    *(volatile u32 *)((arg0 + 0x2000u) + 0x588u) = v0;
-    *(volatile u32 *)((arg0 + 0x2000u) + 0x58cu) = v1;
-    return (arg0 + 0x2000u);
+    scene->requestStep = gNoCallback;
 }
 
-int  UnlockWfcMenuB(int a1)
+/* The same as 021ea7c8 for another way back to the menu. */
+void UnlockWfcMenuB(CenterScene *scene)
 {
-  SetSignalShown(a1, 0, 0);
-  *(u8 *)(a1 + 9804) &= ~0x80u;
-  return a1 + 0x2000;
+    SetSignalShown(scene, 0, 0);
+    scene->root.flags &= ~SCENE_CONTROL_LOCKED;
 }

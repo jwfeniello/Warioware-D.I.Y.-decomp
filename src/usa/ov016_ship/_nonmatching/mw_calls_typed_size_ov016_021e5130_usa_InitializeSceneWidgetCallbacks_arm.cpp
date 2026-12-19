@@ -12,6 +12,10 @@ extern MemberCallbackRecord target_021e5c48[];
 extern MemberCallbackRecord target_021e5e88[];
 }
 
+/* Static initializer of the overlay: stores the press and other handlers of
+ * the ship screen's buttons in their layout records. They are members of the
+ * scene (entries of its handler table), so the compiler fills them in at
+ * start-up, with the adjustment of the control inside the scene. */
 extern "C" void __sinit_ov016_021e5130() {
   {
     MemberCallbackRecord action0 = gShipCallbacks[19];

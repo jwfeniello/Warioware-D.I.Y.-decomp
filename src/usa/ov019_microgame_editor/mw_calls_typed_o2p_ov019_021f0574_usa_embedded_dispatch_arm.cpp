@@ -1,11 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define BeginOrMoveEditorRectSelection ov019_021f0574_usa_embedded_dispatch
-#define GetTouchOffsetX target_0200e268
-#define GetTouchOffsetY target_0200e290
+#define GetTouchXOnDisplayObject target_0200e268
+#define GetTouchYOnDisplayObject target_0200e290
 #define ResetEditorStageControls target_022011e0
 #define gKeyInput target_020c975c
 #define PlaySoundOnce target_02005bbc
-#define CloseEditorPopupWithSound target_02201864
+#define RemoveEditorDrawnArea target_02201864
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
 typedef unsigned char u8;
@@ -13,12 +13,12 @@ typedef unsigned char u8;
 
 /* key input: +0 keys held, +0x78 nonzero while keys are read */
 extern "C" u8 gKeyInput[];
-extern "C" short GetTouchOffsetX(EditorControl *);
-extern "C" short GetTouchOffsetY(EditorControl *);
+extern "C" short GetTouchXOnDisplayObject(EditorControl *);
+extern "C" short GetTouchYOnDisplayObject(EditorControl *);
 extern "C" void PlaySoundOnce(void *, int);
 extern "C" void SetControlVisibility(EditorSprite *, int);
 extern "C" void ResetEditorStageControls(MicrogameEditor *, int drawGraphic);
-extern "C" void CloseEditorPopupWithSound(MicrogameEditor *);
+extern "C" void RemoveEditorDrawnArea(MicrogameEditor *);
 
 /* An EditorControl seen through its vtable; only slot 11 is called here. */
 struct ControlObject {
@@ -45,7 +45,7 @@ struct ControlObject {
  * inside the area starts moving it: sets areaMoving, keeps the area in
  * areaMoveStart and plays sound 50. Both run ResetEditorStageControls with
  * drawGraphic 1. A touch outside the area closes the popup
- * (CloseEditorPopupWithSound). */
+ * (RemoveEditorDrawnArea). */
 extern "C" void BeginOrMoveEditorRectSelection(MicrogameEditor *editor, EditorControl *stage) {
     int keys;
 
@@ -54,8 +54,8 @@ extern "C" void BeginOrMoveEditorRectSelection(MicrogameEditor *editor, EditorCo
         return;
     }
     if (editor->motionPreview == 0) {
-        editor->areaLeft = GetTouchOffsetX(stage) + STAGE_ORIGIN_X;
-        editor->areaTop = GetTouchOffsetY(stage) + STAGE_ORIGIN_Y;
+        editor->areaLeft = GetTouchXOnDisplayObject(stage) + STAGE_ORIGIN_X;
+        editor->areaTop = GetTouchYOnDisplayObject(stage) + STAGE_ORIGIN_Y;
         editor->areaRight = editor->areaLeft;
         editor->areaBottom = editor->areaTop;
         editor->areaMoving = 0;
@@ -76,10 +76,10 @@ extern "C" void BeginOrMoveEditorRectSelection(MicrogameEditor *editor, EditorCo
         ResetEditorStageControls(editor, 1);
         return;
     }
-    if (GetTouchOffsetX(stage) + STAGE_ORIGIN_X >= editor->areaLeft &&
-        GetTouchOffsetX(stage) + STAGE_ORIGIN_X <= editor->areaRight &&
-        GetTouchOffsetY(stage) + STAGE_ORIGIN_Y >= editor->areaTop &&
-        GetTouchOffsetY(stage) + STAGE_ORIGIN_Y <= editor->areaBottom) {
+    if (GetTouchXOnDisplayObject(stage) + STAGE_ORIGIN_X >= editor->areaLeft &&
+        GetTouchXOnDisplayObject(stage) + STAGE_ORIGIN_X <= editor->areaRight &&
+        GetTouchYOnDisplayObject(stage) + STAGE_ORIGIN_Y >= editor->areaTop &&
+        GetTouchYOnDisplayObject(stage) + STAGE_ORIGIN_Y <= editor->areaBottom) {
         editor->areaMoving = 1;
         editor->areaMoveStart[0] = editor->areaLeft;
         editor->areaMoveStart[2] = editor->areaRight;
@@ -89,5 +89,5 @@ extern "C" void BeginOrMoveEditorRectSelection(MicrogameEditor *editor, EditorCo
         ResetEditorStageControls(editor, 1);
         return;
     }
-    CloseEditorPopupWithSound(editor);
+    RemoveEditorDrawnArea(editor);
 }

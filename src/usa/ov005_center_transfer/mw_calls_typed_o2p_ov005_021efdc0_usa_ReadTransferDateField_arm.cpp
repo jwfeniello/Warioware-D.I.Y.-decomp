@@ -10,6 +10,7 @@ const char *FindTextLine(const char *text, int length, int line);
 int GetUtf8SequenceLength(const char *);
 void ParseDateText(int *year, int *month, int *day, const char *text);
 }
+/* The first comma in a challenge's text, 0 without one. */
 static inline const char *findComma(const char *p) {
     if (!p)
         return 0;

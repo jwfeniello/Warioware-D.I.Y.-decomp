@@ -10,7 +10,7 @@
 #define PlaySoundEffect target_02005ba4
 #define DragScoreNoteOrSelection target_021e8754
 #define IsEditedPatternLocked target_021ec084
-#define GetTouchYRelative_021e6d90 target_021e6d90
+#define GetTouchYInMusicWidget target_021e6d90
 #define PlaySoundOnce target_02005bbc
 #define RemoveDuplicateDrumNotes target_021eb550
 #define RefreshScoreNoteSprites target_021ea7ec
@@ -27,7 +27,7 @@ typedef signed char s8;
 
 extern "C" s32 IsEditedPatternLocked(NoteEditor *);
 extern "C" u16 *GetTouchHistoryEntry(void *, s32);
-extern "C" s32 GetTouchYRelative_021e6d90(MusicWidget *, s32);
+extern "C" s32 GetTouchYInMusicWidget(MusicWidget *, s32);
 extern "C" void PlaySoundOnce(MusicSound *, s32);
 extern "C" void PlaySoundEffect(MusicSound *, s32);
 extern "C" s32 _s32_div_f(s32, s32);
@@ -84,7 +84,7 @@ extern "C" void EraseScoreNoteAtTouch(NoteEditor *editor, MusicWidget *grid)
     touchId = grid->touchId;
     touchX = grid->touchLeft;
     touchX = (s16)(*GetTouchHistoryEntry(gTouchInput, touchId) - touchX);
-    touchY = GetTouchYRelative_021e6d90(grid, touchId);
+    touchY = GetTouchYInMusicWidget(grid, touchId);
     if (editor->toolGroup.selected == NOTE_TOOL_ERASE) {
         PlaySoundOnce(&editor->sound23484, 0x56);
         column = _s32_div_f(touchX + GRID_HALF_WIDTH, NOTE_EDITOR_STEP_WIDTH);

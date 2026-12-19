@@ -5,7 +5,7 @@
 #define ReleaseScreenTilemaps target_021deb3c
 #define OperatorNew target_02002840
 #define OperatorDelete_02002878 target_02002878
-#define GetOrCreateChannelManager target_0201d754
+#define GetOrCreateMpMgr target_0201d754
 #define GetOrCreateTransferWorker target_02026318
 #define NNS_FndSetAllocModeForExpHeap target_02087f34
 #define ConstructCenterWork target_021ded54
@@ -17,7 +17,7 @@
 #define NETWORK_HEAP_BYTES 0x4B000
 #define CENTER_WORK_BYTES 0x15DCC
 extern int OperatorDelete_02002878();
-extern int GetOrCreateChannelManager();
+extern int GetOrCreateMpMgr();
 extern int GetOrCreateTransferWorker();
 extern int NNS_FndSetAllocModeForExpHeap();
 extern int target_021a2b9c;                /* the network heap's handle (AllocateSceneMemory) */
@@ -56,7 +56,7 @@ void CreateCenterNetwork(void) {
     void *work;
 
     ReleaseScreenTilemaps();
-    GetOrCreateChannelManager();
+    GetOrCreateMpMgr();
     GetOrCreateTransferWorker();
     if (gCenterWork == 0) {
         work = OperatorNew(CENTER_WORK_BYTES);

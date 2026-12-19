@@ -4,9 +4,10 @@
 #define ConstructDisplayContainerB target_0200feb4
 #define ConstructArrayElements target_020b5f70
 #define gNoCallback target_020bfc00
+#define gShelfVtable target_020c1d70
 #define DestructSprite target_02012898
 #define DestructShelfMedia target_0203d6e4
-#define InitSoundHandle target_02005b54
+#define ConstructSoundPlayer target_02005b54
 #define ConstructDisplayContainer target_0200fe84
 #define ConstructShelfMedia target_0203d4f4
 /* NAMES END */
@@ -16,10 +17,10 @@
 typedef struct { unsigned int word[2]; } CallbackWords;
 #define CLEAR_CALLBACK(callback) (*(CallbackWords *)&(callback) = *(const CallbackWords *)&gNoCallback)
 extern int gNoCallback;
-extern int target_020c1d70;        /* CShelf's vtable */
+extern int gShelfVtable;        /* CShelf's vtable */
 int DestructSprite(void *);
 int DestructShelfMedia(void *);
-void *InitSoundHandle(void *);
+void *ConstructSoundPlayer(void *);
 void *ConstructDisplayContainer(void);
 void *ConstructDisplayContainerB(void *);
 void *ConstructSpriteB(void *);
@@ -30,7 +31,7 @@ void ConstructArrayElements(void *, int count, int size, void *constructor, void
  * the extra slot off. LoadShelf and SetUpShelf do the rest. */
 Shelf *ConstructShelf(Shelf *shelf) {
     ConstructDisplayContainer();
-    shelf->list.vtable = &target_020c1d70;
+    shelf->list.vtable = &gShelfVtable;
     ConstructArrayElements(shelf->media, SHELF_ITEMS, sizeof(ShelfMedia), ConstructShelfMedia, DestructShelfMedia);
     ConstructSpriteB(&shelf->slotCursor);
     ConstructSpriteB(&shelf->originMark);
@@ -40,7 +41,7 @@ Shelf *ConstructShelf(Shelf *shelf) {
     ConstructSpriteB(&shelf->sprite9534);
     ConstructSpriteB(&shelf->extraSlotButton);
     ConstructSpriteB(&shelf->slotMark);
-    InitSoundHandle(shelf->sound);
+    ConstructSoundPlayer(shelf->sound);
     shelf->cells = 0;
     shelf->animations = 0;
     shelf->firstTile = 0;

@@ -1,54 +1,68 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CompleteMpStep main_0201eef0_usa_m2c
-#define FitsChannelPacketSize main_0201f358_usa_m2c
-#define IsMatchingScanResult main_0201f390_usa_m2c
-#define GetChannelSlotState main_0201f214_usa_m2c
+#define DoMpPacketsFit main_0201f358_usa_m2c
+#define IsMpBeaconOfGame main_0201f390_usa_m2c
+#define IsMpAidConnected main_0201f214_usa_m2c
 #define MpAssertFailed target_0201856c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/multiplayer_calls.h"
 
- MpAssertFailed();
-
-void CompleteMpStep(void *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, u8 *, 0x23BC) == 0) {
+/* A WM callback reports that the step to `state` was made (MP_ANY_STEP: the
+ * step under way); UpdateMpSession then takes the new state. */
+void CompleteMpStep(MpMgr *session, int state)
+{
+    if (session->stepBusy == 0) {
         return;
     }
-    if ((arg1 != 0xB) && (arg1 != M2C_FIELD(arg0, s32 *, 0x237C))) {
+    if (state != MP_ANY_STEP && state != session->stateQueue[0]) {
         return;
     }
-    M2C_FIELD(arg0, s8 *, 0x23BD) = 1;
+    session->stepDone = 1;
 }
 
-s32 FitsChannelPacketSize(s32 arg0, s32 arg1, s32 arg2) {
-    if ((s32) ((arg2 * (((arg1 + 0x20) * 4) + 0x70)) + (((arg0 + 0x26) * 4) + 0x14A)) <= 0x15E0) {
+/* Whether one exchange of data fits the time WM allows for it: a packet of
+ * `parentSize` bytes from the parent and one of `childSize` bytes from each
+ * of `children`. The numbers are times in microseconds (4 for a byte), the
+ * limit is 5600. */
+int DoMpPacketsFit(int parentSize, int childSize, int children)
+{
+    if (children * ((childSize + 0x20) * 4 + 0x70) + ((parentSize + 0x26) * 4 + 0x14A) <= 5600) {
         return 1;
     }
     return 0;
 }
 
-s32 IsMatchingScanResult(void *arg0, void *arg1, u32 arg2) {
-    s32 var_r2;
+/* The start of the game info in a beacon (WMGameInfo). */
+typedef struct MpBeaconInfo {
+    unsigned short magicNumber;              /* 1 for a DS game */
+    unsigned char version;
+    unsigned char platform;
+    unsigned ggid;                           /* 0x04 which game it is */
+} MpBeaconInfo;
+#define MP_BEACON_HEADER_SIZE 0x10
 
-    if ((arg2 >= 0x10U) && (M2C_FIELD(arg1, u16 *, 0) == 1)) {
-        var_r2 = 1;
+/* Child: whether a beacon is from a DS that runs the same game. */
+int IsMpBeaconOfGame(MpMgr *session, const MpBeaconInfo *info, unsigned length)
+{
+    int valid;
+
+    if (length >= MP_BEACON_HEADER_SIZE && info->magicNumber == 1) {
+        valid = 1;
     } else {
-        var_r2 = 0;
+        valid = 0;
     }
-    if ((var_r2 == 0) || (M2C_FIELD(arg1, s32 *, 4) != M2C_FIELD(arg0, s32 *, 0x20))) {
+    if (valid == 0 || info->ggid != session->ggid) {
         return 0;
     }
     return 1;
 }
 
-u8 GetChannelSlotState(s32 arg0, u32 arg1) {
-    if (arg1 >= 0x10U) {
+/* Whether system `aid` is connected, as of this frame (the events of the
+ * wireless callbacks are taken over once a frame). */
+unsigned char IsMpAidConnected(MpMgr *session, unsigned aid)
+{
+    if (aid >= MP_MAX_PEERS) {
         MpAssertFailed(0x1C6C);
     }
-    return M2C_FIELD(((arg1 * 0x23) + arg0), u8 *, 0x17CA);
+    return session->connections[aid].field0;
 }
-

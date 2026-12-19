@@ -1,33 +1,24 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CloseConnectionSlot main_0201f2f0_usa_m2c_records_members_sweep_sp2p4_natural
+#define SetMpOwnConnection main_0201f2f0_usa_m2c_records_members_sweep_sp2p4_natural
 #define OS_GetMacAddress target_02094c8c
-#define MpAssertFailed target_0201856c
 #define SetMpConnection target_0201f248
+#define MpAssertFailed target_0201856c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-#define NULL 0
+#include "wwdiy/multiplayer_calls.h"
 
-struct Data_CloseConnectionSlot_arg0 {
-    u8 padding_0[6089];
-    u8 field_17c9;
-};
-s32 OS_GetMacAddress(u8 *);
-void MpAssertFailed(s32);
-void SetMpConnection(void *, s8, u32, u8 *, void *);
+int OS_GetMacAddress(unsigned char *macAddress);
+void SetMpConnection(MpMgr *session, signed char connected, unsigned aid,
+                     const unsigned char *ssid, const unsigned char *macAddress);
 
-void CloseConnectionSlot(struct Data_CloseConnectionSlot_arg0 *arg0, s8 arg1) {
-    void *outgoing_0;
-
-    if (arg1 != 0) {
-        if (arg0->field_17c9 == 0xFF) {
+/* This DS itself is now connected or disconnected, under its AID
+ * (MpMgr.field17C9); when connected it notes its own MAC address. */
+void SetMpOwnConnection(MpMgr *session, signed char connected)
+{
+    if (connected != 0) {
+        if (session->field17C9 == MP_AID_UNKNOWN) {
             MpAssertFailed(0x1CAA);
         }
-        OS_GetMacAddress((u8 *) ((arg0->field_17c9 * 0x23) + (s32) (&arg0->padding_0[0x3E4] + 0x1400)));
+        OS_GetMacAddress(session->connections[session->field17C9].macAddress);
     }
-    outgoing_0 = 0;
-    SetMpConnection(arg0, arg1, (u32) arg0->field_17c9, NULL, outgoing_0);
+    SetMpConnection(session, connected, session->field17C9, 0, 0);
 }
-

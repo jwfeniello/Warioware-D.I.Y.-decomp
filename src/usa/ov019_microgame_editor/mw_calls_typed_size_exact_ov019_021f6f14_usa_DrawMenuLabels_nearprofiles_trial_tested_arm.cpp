@@ -4,7 +4,7 @@
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 #define DrawCenteredTaggedText target_0200bea0
-#define SkipTextControlCode target_0200ba60
+#define SkipTextTagCallback target_0200ba60
 #define ConstructImageBuffer target_01ff81c4
 #define InitTextStringBuffer target_0200c034
 #define InitCanvasSurface target_01ff82f0
@@ -43,21 +43,21 @@ extern "C" void DrawArtPlaybackLabels() {
         int color = COLOR_DIM;
         const char *text = GetMessageString(gMessageBank, MSG_PLAYBACK_STYLES + 0);
         DrawCenteredTaggedText(&canvas, gArtPlaybackButtonLayout[0].x - 16,
-                               gArtPlaybackButtonLayout[0].y - 37, color, text, SkipTextControlCode,
+                               gArtPlaybackButtonLayout[0].y - 37, color, text, SkipTextTagCallback,
                                0);
     }
     {
         int color = COLOR_DIM;
         const char *text = GetMessageString(gMessageBank, MSG_PLAYBACK_STYLES + 1);
         DrawCenteredTaggedText(&canvas, gArtPlaybackButtonLayout[1].x - 16,
-                               gArtPlaybackButtonLayout[1].y - 37, color, text, SkipTextControlCode,
+                               gArtPlaybackButtonLayout[1].y - 37, color, text, SkipTextTagCallback,
                                0);
     }
     {
         int color = COLOR_DIM;
         const char *text = GetMessageString(gMessageBank, MSG_PLAYBACK_STYLES + 2);
         DrawCenteredTaggedText(&canvas, gArtPlaybackButtonLayout[2].x - 16,
-                               gArtPlaybackButtonLayout[2].y - 37, color, text, SkipTextControlCode,
+                               gArtPlaybackButtonLayout[2].y - 37, color, text, SkipTextTagCallback,
                                0);
     }
     CopyCanvasToVram(&surface, LABELS_VRAM, 32);

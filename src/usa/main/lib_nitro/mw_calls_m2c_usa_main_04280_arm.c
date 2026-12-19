@@ -1,14 +1,17 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define TailCall_0209fee0 main_020a0828_usa_m2c
-#define SetChannelValueAndUpdate main_020a0ce4_usa_m2c
+#define MBi_CommChangeParentState main_020a0ce4_usa_m2c
 #define SendWirelessCommand19 main_020a09dc_usa_m2c
-#define CopyOrClearMemoryRange main_020a23d8_usa_m2c
+#define MBi_ReadSegmentHeader main_020a23d8_usa_m2c
 #define SendParam0D main_020a1ec8_usa_m2c
 #define IsValidChannel main_020a1eac_usa_m2c
+#define MBi_CommChangeParentStateCallbackOnly target_020a0d30
 #define MI_CpuFill8 target_0209561c
 #define MemCopyAsm target_020956d8
 #define WMi_SetCallbackTable target_0209e060
+#define WM_EndDataSharing target_0209fee0
 #define WMi_SendCommand target_0209e0d0
+#define WMi_CheckIdle target_0209e218
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -20,29 +23,29 @@ typedef s32 M2C_UNK;
  MI_CpuFill8();
  MemCopyAsm();
  WMi_SetCallbackTable();
- target_0209fee0();
- target_020a0d30();
+ WM_EndDataSharing();
+ MBi_CommChangeParentStateCallbackOnly();
 extern s32 *target_021dd62c;
 s32 WMi_SendCommand();
-s32 target_0209e218();
+s32 WMi_CheckIdle();
 s32 target_020a1eac();
 
 void TailCall_0209fee0(void) {
-    target_0209fee0();
+    WM_EndDataSharing();
 }
 
-void SetChannelValueAndUpdate(u16 arg0, s32 arg1, u16 *arg2) {
+void MBi_CommChangeParentState(u16 arg0, s32 arg1, u16 *arg2) {
     if (target_020a1eac() != 0) {
         M2C_FIELD(&target_021dd62c[arg0 - 1], s32 *, 0x14E8) = arg1;
     }
-    target_020a0d30(arg0, arg1, arg2);
+    MBi_CommChangeParentStateCallbackOnly(arg0, arg1, arg2);
 }
 
 s32 SendWirelessCommand19(M2C_UNK arg0, u32 arg1) {
     s32 temp_r0;
     s32 var_r0;
 
-    temp_r0 = target_0209e218();
+    temp_r0 = WMi_CheckIdle();
     if (temp_r0 != 0) {
         return temp_r0;
     }
@@ -57,7 +60,7 @@ s32 SendWirelessCommand19(M2C_UNK arg0, u32 arg1) {
     return var_r0;
 }
 
-void CopyOrClearMemoryRange(u32 *arg0, u32 arg1, u32 arg2, s32 arg3) {
+void MBi_ReadSegmentHeader(u32 *arg0, u32 arg1, u32 arg2, s32 arg3) {
     u32 temp_ip;
     u32 temp_r1;
     u32 var_lr;
@@ -93,7 +96,7 @@ void SendParam0D(u16 arg0, u16 arg1) {
     u16 sp0;
 
     sp0 = arg1;
-    target_020a0d30(arg0, 0xD, &sp0);
+    MBi_CommChangeParentStateCallbackOnly(arg0, 0xD, &sp0);
 }
 
 s32 IsValidChannel(u32 arg0) {

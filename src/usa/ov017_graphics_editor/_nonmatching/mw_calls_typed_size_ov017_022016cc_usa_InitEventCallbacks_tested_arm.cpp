@@ -12,7 +12,11 @@ extern "C" Callback target_02203944[];
 extern "C" Callback target_02203d04[];
 extern "C" Callback target_02204184[];
 extern "C" Callback target_02204984[];
+/* A copy of a callback for a control: `adjustment` is added to its `this`.
+ * */
 static inline Callback adjustCallback(Callback cb,int adjustment){cb.encodedThisAdjustment+=adjustment;return cb;}
+/* Static initialiser: puts the press callbacks of the paint screen and the
+ * object screen into the layout records of their buttons. */
 extern "C" void __sinit_ov017_022016cc(){
 target_02204184[3]=adjustCallback(gPaintScreenCallbacks[6],-112);
 target_02204184[11]=adjustCallback(gPaintScreenCallbacks[130],-112);

@@ -18,7 +18,7 @@
 #define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
 #define SaveCanvasUndoSnapshot target_021f1a80
 #define GetTouchHistoryEntry target_02005950
-#define GetTouchYRelative_021e5dbc target_021e5dbc
+#define GetCanvasTouchY target_021e5dbc
 #define ClampToImageX target_021f5d68
 #define ClampToImageY target_021f5da8
 #define GetCanvasPixel target_01ff8a38
@@ -49,7 +49,7 @@ void SaveCanvasUndoSnapshot(GraphicsEditor *editor);
 u16 *GetTouchHistoryEntry(void *p, s32 idx);
 s32 GetClampedCanvasX(GraphicsEditor *editor, s32 v);
 s32 GetClampedCanvasY(GraphicsEditor *editor, s32 v);
-s32 GetTouchYRelative_021e5dbc(GraphicsCanvasControl *control, s32 idx);
+s32 GetCanvasTouchY(GraphicsCanvasControl *control, s32 idx);
 s32 ClampToImageX(GraphicsEditor *editor, s32 v);
 s32 ClampToImageY(GraphicsEditor *editor, s32 v);
 void DrawCanvasBrushLine(void *p, s32 a, s32 b, s32 c, s32 d, s32 e);
@@ -171,7 +171,7 @@ void OnGraphicsCanvasTouchDown(GraphicsEditor *editor, GraphicsCanvasControl *co
         s32 py = control->touchLeft;
         x = GetClampedCanvasX(editor, (s16)(*GetTouchHistoryEntry(gTouchInput, idx) - py));
     }
-    y = GetClampedCanvasY(editor, GetTouchYRelative_021e5dbc(control, idx));
+    y = GetClampedCanvasY(editor, GetCanvasTouchY(control, idx));
 
     switch (editor->toolGroup.selected) {
     case 9:

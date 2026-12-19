@@ -3,6 +3,8 @@
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define HideComicHomeControls target_021e180c
+#define str_Menu_MTH target_021e395c
+#define str_MTH2_NSCR target_021e3a08
 #define PlaceDisplayObjectAt target_0200ef78
 #define DrawPromptTextLayer target_02038ca0
 #define DrawComicPanelThumbnails target_021e1f4c
@@ -18,7 +20,7 @@ typedef unsigned char u8;
 extern "C" {
 /* The overlay's file names: "Menu/MTH" and "MTH2.NSCR", the import
  * picker's background. */
-extern u8 gMessageBank[], target_021e395c[], target_021e3a08[];
+extern u8 gMessageBank[], str_Menu_MTH[], str_MTH2_NSCR[];
 u8 *GetMessageString(u8 *, int);
 void HideComicHomeControls(ComicHome *, int), SetControlVisibility(void *, int),
     PlaceDisplayObjectAt(MenuSprite *, MenuSprite *), DrawPromptTextLayer(ComicHome *, CanvasSurface *, u8 *),
@@ -63,7 +65,7 @@ extern "C" void ov014_021e0ae8_usa_OpenRecordSlotPicker(ComicHome *home, int mod
       SetEntryAnimation(&home->importSprites[COMIC_MARK + i], 0, 0);
     SetControlVisibility(&home->importSprites[COMIC_IMPORT_OK], 0);
   }
-  SetRomDirectory(target_021e395c);
-  LoadScreenTilemap(gBgLayers, target_021e3a08, 0, 0);
+  SetRomDirectory(str_Menu_MTH);
+  LoadScreenTilemap(gBgLayers, str_MTH2_NSCR, 0, 0);
   SetHelpText(home->base.helpText, GetMessageString(gMessageBank, COMIC_MSG_HELP_IMPORT));
 }

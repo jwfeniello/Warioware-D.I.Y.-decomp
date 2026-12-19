@@ -25,7 +25,7 @@
 #define UpdateFrameOverlayButton target_021f39f8
 #define UpdateGraphicsMenuObjects target_021f3ae8
 #define RenderPreviousFrameOnionSkin target_021f2aa4
-#define ResetGraphicsFrameAnim target_021f34a4
+#define ClearEditorUndo target_021f34a4
 #define ResetAnimationTimer target_021f4238
 #define gBgLayers target_021a0ad0
 /* NAMES END */
@@ -43,10 +43,14 @@ void PlaySoundEffect(u8 *, int), CopyTilemap(u8 *, int, int, u8 *),
     AppendAnimationFrame(u8 *, int, int), ResetGraphicsCanvasForAssetType(u8 *, int, u8 *),
     UpdateFrameIndicator(u8 *), UpdateFrameAddDeleteButtons(u8 *), UpdateFrameAnimationControls(u8 *),
     UpdateFrameOverlayButton(u8 *), UpdateGraphicsMenuObjects(u8 *, int), RenderPreviousFrameOnionSkin(u8 *),
-    ResetGraphicsFrameAnim(u8 *), ResetAnimationTimer(u8 *);
+    ClearEditorUndo(u8 *), ResetAnimationTimer(u8 *);
 }
 extern "C" u8 gBgLayers[];
 
+/* Step while a cel is added: counts its object points down from the free
+ * ones, one a frame with a click, and 30 frames after the end adds a copy
+ * of the current cel to the animation and selects it. Returns 1 when done.
+ * */
 extern "C" int AnimateGraphicsFrameCreation(u8 *s, u8 *b) {
   u8 **owner = (u8 **)(gSaveManagerHigh + 0xb2c);
   int timer = *(int *)(b + 12);
@@ -85,7 +89,7 @@ extern "C" int AnimateGraphicsFrameCreation(u8 *s, u8 *b) {
     UpdateFrameOverlayButton(s);
     UpdateGraphicsMenuObjects(s, 0);
     RenderPreviousFrameOnionSkin(s);
-    ResetGraphicsFrameAnim(s);
+    ClearEditorUndo(s);
     ResetAnimationTimer(s);
     return 1;
   }

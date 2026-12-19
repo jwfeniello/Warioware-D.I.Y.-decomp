@@ -1,4 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWCi_FNTlDelete ov030_02242e9c_usa_call
+#define DWCUtilText_UploadTask ov030_02243040_usa_call
+#define DWCi_FNTlDeleteBg ov030_022430c8_usa_call
+#define DWCi_FNTlDrawCharEx ov030_02243200_usa_call
+#define DWCi_IPTlEnd ov030_022439d4_usa_call
+#define DWCi_IPTlRead ov030_02243a0c_usa_call
+#define DWCi_TSKlChangeFunc ov030_02244c20_usa
 #define MemFill32 target_02095568
 #define EnableIrqMask target_0209281c
 #define DisableIrqMask target_0209284c
@@ -8,17 +15,23 @@
 #define Fill16 target_020954c8
 #define MI_CpuFill8 target_0209561c
 #define NNS_FndCreateExpHeapEx target_02087e84
+#define NNS_G2dCharCanvasDrawChar target_0208af74
+#define NNS_G2dArrangeOBJ1D target_0208b2b4
 #define GX_SetBankForLCDC target_020909b8
 #define GX_DisableBankForLCDC target_02090e70
-#define CopyToOam target_02091988
-#define LoadSubOamData target_020919dc
+#define GX_LoadOAM target_02091988
+#define GXS_LoadOAM target_020919dc
 #define LoadBgCharDataA target_02091cc4
 #define LoadSubBg0CharData target_02091d24
 #define HaltForever target_02094ec0
 #define TP_RequestAutoSamplingStopAsync target_0209ac90
 #define TP_WaitBusy target_0209b048
 #define TP_CheckError target_0209b060
+#define DWCi_CELLlGetObj target_02242408
+#define DWCi_CELLlSetEffect target_0224241c
+#define DWCi_CELLlSetPalette target_022424c0
 #define ReadMenuKeys target_02243a1c
+#define input_readTouch target_02243b20
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -29,13 +42,13 @@ typedef signed char s8;
 
 extern int NNS_FndCreateExpHeapEx();
 extern int NNS_FndFreeToExpHeap();
-extern int target_0208af74();
-extern int target_0208b2b4();
+extern int NNS_G2dCharCanvasDrawChar();
+extern int NNS_G2dArrangeOBJ1D();
 extern int GX_SetBankForLCDC();
 extern int GX_DisableBankForLCDC();
 extern int G2_GetBG0CharPtr();
-extern int CopyToOam();
-extern int LoadSubOamData();
+extern int GX_LoadOAM();
+extern int GXS_LoadOAM();
 extern int LoadBgCharDataA();
 extern int LoadSubBg0CharData();
 extern int EnableIrqMask();
@@ -48,26 +61,26 @@ extern int MI_CpuFill8();
 extern int TP_RequestAutoSamplingStopAsync();
 extern int TP_WaitBusy();
 extern int TP_CheckError();
-extern int target_02242408();
-extern int target_0224241c();
-extern int target_022424c0();
+extern int DWCi_CELLlGetObj();
+extern int DWCi_CELLlSetEffect();
+extern int DWCi_CELLlSetPalette();
 extern int target_02242630();
 extern int target_022428b0();
 extern int target_02243868();
 extern int target_022438d8();
 extern int ReadMenuKeys();
-extern int target_02243b20();
+extern int input_readTouch();
 extern int target_02244208();
 extern int target_0224465c();
 extern int target_02244c48();
 
-int  ov030_02242e9c_usa_call(int a1)
+int  DWCi_FNTlDelete(int a1)
 {
   target_0224465c(*(u32 *)(a1 + 40));
   return target_022428b0(*(unsigned short **)(*(u32 *)0x22557e4u + 1648), a1);
 }
 
-int  ov030_02243040_usa_call(int a1, u8 *a2)
+int  DWCUtilText_UploadTask(int a1, u8 *a2)
 {
   int result;
   int v4;
@@ -92,7 +105,7 @@ int  ov030_02243040_usa_call(int a1, u8 *a2)
   return result;
 }
 
-int  ov030_022430c8_usa_call(int a1)
+int  DWCi_FNTlDeleteBg(int a1)
 {
   int v2;
   int v3;
@@ -111,20 +124,20 @@ int  ov030_022430c8_usa_call(int a1)
   return target_022438d8(a1 + 40);
 }
 
-int  ov030_02243200_usa_call(int a1, int a2, int a3, int a4, unsigned short a5, int a6)
+int  DWCi_FNTlDrawCharEx(int a1, int a2, int a3, int a4, unsigned short a5, int a6)
 {
-  return target_0208af74(a1, *(u32 *)0x22557e4u + 8 * a6, a2, a3, a4, a5);
+  return NNS_G2dCharCanvasDrawChar(a1, *(u32 *)0x22557e4u + 8 * a6, a2, a3, a4, a5);
 }
 
 int  ov030_022433bc_usa_call(int a1, int a2, int a3, int a4, int a5)
 {
   int v9;
 
-  v9 = target_02242408(a4, 0);
-  target_0224241c(a4, -1, 0, 0);
-  target_022424c0(a4, -1, 0, 15);
+  v9 = DWCi_CELLlGetObj(a4, 0);
+  DWCi_CELLlSetEffect(a4, -1, 0, 0);
+  DWCi_CELLlSetPalette(a4, -1, 0, 15);
   target_02242630(a4, -1, a5);
-  return target_0208b2b4(
+  return NNS_G2dArrangeOBJ1D(
            v9,
            *(unsigned char *)(a1 + 46),
            *(unsigned char *)(a1 + 47),
@@ -219,7 +232,7 @@ int  ov030_0224391c_usa_call(int a1)
   return result;
 }
 
-int ov030_022439d4_usa_call()
+int DWCi_IPTlEnd()
 {
   do
   {
@@ -230,12 +243,12 @@ int ov030_022439d4_usa_call()
   return target_022438d8(0x22557f0u);
 }
 
-int ov030_02243a0c_usa_call()
+int DWCi_IPTlRead()
 {
   int v0;
 
   v0 = ReadMenuKeys();
-  return target_02243b20(v0);
+  return input_readTouch(v0);
 }
 
 int  ov030_02244208_usa_call(u32 *a1)
@@ -253,8 +266,8 @@ int  ov030_02244208_usa_call(u32 *a1)
 int ov030_0224432c_usa_call()
 {
   DC_FlushRange(*(u32 *)0x225580cu, 2048);
-  CopyToOam(*(u32 *)0x225580cu, 0, 1024);
-  return LoadSubOamData(*(u32 *)0x225580cu + 1024, 0, 1024);
+  GX_LoadOAM(*(u32 *)0x225580cu, 0, 1024);
+  return GXS_LoadOAM(*(u32 *)0x225580cu + 1024, 0, 1024);
 }
 
 u32 ov030_0224440c_usa_body(u32 arg0, u32 arg1)
@@ -308,7 +321,7 @@ int ov030_022448b4_usa_call()
   return MemFill32(0, 0x5000400u, 1024);
 }
 
-void ov030_02244c20_usa(u32 arg0, u32 arg1)
+void DWCi_TSKlChangeFunc(u32 arg0, u32 arg1)
 {
     *(volatile u32 *)(arg0 + 8u) = arg1;
 }

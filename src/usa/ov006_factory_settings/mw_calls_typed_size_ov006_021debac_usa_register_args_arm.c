@@ -7,11 +7,27 @@
 #define LoadCharacterGraphicsFile target_020088e0
 #define LoadScreenTilemap target_02009380
 #define gScreens target_020c94f4
+#define str_FactBB_NCGR_P_ov006 target_021e208c
 #define gSound target_020ca010
+#define str_FactBT_NCGR_P target_021e209c
+#define str_FactMenuB_NSCR target_021e20bc
 #define SetRomDirectory target_0200136c
 #define LoadPaletteFileForTarget target_02007f08
 #define gSaveManager target_021a2d24
 #define gMessageBank target_021a2760
+#define str_Menu_Factory_ov006 target_021e2064
+#define str_FactB_NCLR_ov006 target_021e2074
+#define str_FactO_NCLR target_021e2080
+#define str_FactO_NCGR_P target_021e20ac
+#define str_FactO_NCER target_021e20cc
+#define str_FactO_NANR target_021e20d8
+#define str_Menu_Misc_ov006 target_021e20e4
+#define str_MBaseBWindow0_NCGR_ov006 target_021e20f0
+#define str_MBaseWindow1_NSCR_ov006 target_021e2104
+#define str_MBaseWindow2_NSCR_ov006 target_021e2118
+#define InitFactoryDisplay_data_021e136c target_021e136c
+#define InitFactoryDisplay_data_021e13ac target_021e13ac
+#define InitFactoryDisplay_data_021e146c target_021e146c
 #define LoadCanvasCharFileWithFormat target_01ff8540
 #define LoadScreenSoundGroup target_0200604c
 #define LoadCellBankFile target_0200b288
@@ -19,7 +35,7 @@
 #define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
 #define PlayMusicOnce target_02005f30
-#define AllocateTileBuffer target_02008d08
+#define AllocateTilemapCells target_02008d08
 #define FillTilemapRange target_02008e20
 #define ResetBackgroundLayers target_02009b20
 #define ClearAllBgLayers target_02009b8c
@@ -27,7 +43,7 @@
 #define LoadObjCharFile target_0200aff0
 #define LoadMessageBank target_0200c2e0
 #define SetSpriteAnimParams target_020118bc
-#define InitMicSampler target_02018318
+#define StartMicInput target_02018318
 #define InitializeScenePromptControls target_02035678
 #define StartWidgetHop target_02039948
 #define LoadKeyboard target_0203ac8c
@@ -80,23 +96,23 @@ extern SaveManager gSaveManager;
 extern u8 gSaveRecord2000[];
 extern u8 gMessageBank[];
 /* File names (data_ov006_021e20..): */
-extern u8 target_021e2064[];       /* "Menu/Factory" */
-extern u8 target_021e2074[];       /* "FactB.NCLR" */
-extern u8 target_021e2080[];       /* "FactO.NCLR" */
-extern u8 target_021e208c[];       /* "FactBB.NCGR.P" */
-extern u8 target_021e209c[];       /* "FactBT.NCGR.P" */
-extern u8 target_021e20ac[];       /* "FactO.NCGR.P" */
-extern u8 target_021e20bc[];       /* "FactMenuB.NSCR" */
-extern u8 target_021e20cc[];       /* "FactO.NCER" */
-extern u8 target_021e20d8[];       /* "FactO.NANR" */
-extern u8 target_021e20e4[];       /* "Menu/Misc" */
-extern u8 target_021e20f0[];       /* "MBaseBWindow0.NCGR" */
-extern u8 target_021e2104[];       /* "MBaseWindow1.NSCR" */
-extern u8 target_021e2118[];       /* "MBaseWindow2.NSCR" */
+extern u8 str_Menu_Factory_ov006[];       /* "Menu/Factory" */
+extern u8 str_FactB_NCLR_ov006[];       /* "FactB.NCLR" */
+extern u8 str_FactO_NCLR[];       /* "FactO.NCLR" */
+extern u8 str_FactBB_NCGR_P_ov006[];       /* "FactBB.NCGR.P" */
+extern u8 str_FactBT_NCGR_P[];       /* "FactBT.NCGR.P" */
+extern u8 str_FactO_NCGR_P[];       /* "FactO.NCGR.P" */
+extern u8 str_FactMenuB_NSCR[];       /* "FactMenuB.NSCR" */
+extern u8 str_FactO_NCER[];       /* "FactO.NCER" */
+extern u8 str_FactO_NANR[];       /* "FactO.NANR" */
+extern u8 str_Menu_Misc_ov006[];       /* "Menu/Misc" */
+extern u8 str_MBaseBWindow0_NCGR_ov006[];       /* "MBaseBWindow0.NCGR" */
+extern u8 str_MBaseWindow1_NSCR_ov006[];       /* "MBaseWindow1.NSCR" */
+extern u8 str_MBaseWindow2_NSCR_ov006[];       /* "MBaseWindow2.NSCR" */
 /* Layout tables (FactoryLayout records) of the sprite arrays: */
-extern FactoryLayout target_021e136c[];    /* micMeter */
-extern FactoryLayout target_021e13ac[];    /* titleSprites */
-extern FactoryLayout target_021e146c[];    /* brandSprites */
+extern FactoryLayout InitFactoryDisplay_data_021e136c[];    /* micMeter */
+extern FactoryLayout InitFactoryDisplay_data_021e13ac[];    /* titleSprites */
+extern FactoryLayout InitFactoryDisplay_data_021e146c[];    /* brandSprites */
 extern FactoryLayout target_021e1a2c[];    /* soundOptions */
 extern FactoryLayout target_021e1aec[];    /* eraseSprites */
 extern FactoryLayout target_021e1da4[];    /* buttons */
@@ -111,7 +127,7 @@ void ApplyDisplaySettings(ScreenSettings *);
 void PlayMusicOnce(u8 *, int);
 void LoadPaletteFileForTarget(PaletteBuffer *, int, u8 *, int);
 void LoadCharacterGraphicsFile(int, u8 *, int, int);
-void AllocateTileBuffer(BgLayer *, unsigned);
+void AllocateTilemapCells(BgLayer *, unsigned);
 void FillTilemapRange(BgLayer *, unsigned short);
 void LoadScreenTilemap(void *, u8 *, int, int);
 void ResetBackgroundLayers(BgLayer *);
@@ -124,7 +140,7 @@ void AddDisplayChild(SceneList *, void *);
 void AttachSpriteWidgetToVector(SceneList *, FactorySprite *, FactoryLayout *, int, void *receiver,
                                 int palette, int characters, int);
 void SetSpriteAnimParams(MenuPromptSprite *, int, int, int);
-void InitMicSampler(FactoryMicInput *);
+void StartMicInput(FactoryMicInput *);
 void InitializeScenePromptControls(FactoryScene *);
 void StartWidgetHop(FactorySprite *);
 void LoadKeyboard(Keyboard *, int, int, int, int);
@@ -181,17 +197,17 @@ void InitFactoryDisplay(FactoryScene *scene) {
     gScreenSetup[SCREEN_MAIN].unknown48 = 3;
     gScreenSetup[SCREEN_MAIN].unknown60 = 1;
     ApplyDisplaySettings(gScreens);
-    SetRomDirectory(target_021e2064);
-    LoadPaletteFileForTarget(gPalettes, 0x34, target_021e2074, 0);
-    LoadPaletteFileForTarget(gPalettes, 0x38, target_021e2080, 0);
-    LoadCharacterGraphicsFile(0x14, target_021e208c, 0, 1);
-    LoadCharacterGraphicsFile(0x15, target_021e208c, 0, 1);
-    LoadCharacterGraphicsFile(0x16, target_021e208c, 0, 1);
-    LoadCharacterGraphicsFile(0x24, target_021e209c, 0, 1);
-    LoadCharacterGraphicsFile(0x25, target_021e209c, 0, 1);
-    LoadObjCharFile(0x30, target_021e20ac, 0, 1);
+    SetRomDirectory(str_Menu_Factory_ov006);
+    LoadPaletteFileForTarget(gPalettes, 0x34, str_FactB_NCLR_ov006, 0);
+    LoadPaletteFileForTarget(gPalettes, 0x38, str_FactO_NCLR, 0);
+    LoadCharacterGraphicsFile(0x14, str_FactBB_NCGR_P_ov006, 0, 1);
+    LoadCharacterGraphicsFile(0x15, str_FactBB_NCGR_P_ov006, 0, 1);
+    LoadCharacterGraphicsFile(0x16, str_FactBB_NCGR_P_ov006, 0, 1);
+    LoadCharacterGraphicsFile(0x24, str_FactBT_NCGR_P, 0, 1);
+    LoadCharacterGraphicsFile(0x25, str_FactBT_NCGR_P, 0, 1);
+    LoadObjCharFile(0x30, str_FactO_NCGR_P, 0, 1);
     ResetBackgroundLayers(gBgLayers);
-    AllocateTileBuffer(&gSubBg1, 3U);
+    AllocateTilemapCells(&gSubBg1, 3U);
     ClearAllBgLayers(gBgLayers);
     gBgLayers[4].visible = 1;
     gBgLayers[5].visible = 1;
@@ -200,23 +216,23 @@ void InitFactoryDisplay(FactoryScene *scene) {
     gBgLayers[1].visible = 1;
     gBgLayers[2].visible = 1;
     gBgLayers[3].visible = 1;
-    LoadScreenTilemap(&gSubBg0, target_021e20bc, 0, 0);
-    LoadScreenTilemap(gBgLayers, target_021e20bc, 0, 0);
-    scene->sprites.files[0] = LoadCellBankFile(&scene->sprites.cells, target_021e20cc, 0);
-    scene->sprites.files[1] = LoadAnimationBankFile(&scene->sprites.animations, target_021e20d8, 0);
-    SetRomDirectory(target_021e20e4);
-    LoadCanvasCharFileWithFormat(&scene->windowImage, target_021e20f0, 0, 0);
-    LoadScreenTilemap(scene->windowFrames[0], target_021e2104, 0, 0);
-    LoadScreenTilemap(scene->windowFrames[1], target_021e2118, 0, 0);
+    LoadScreenTilemap(&gSubBg0, str_FactMenuB_NSCR, 0, 0);
+    LoadScreenTilemap(gBgLayers, str_FactMenuB_NSCR, 0, 0);
+    scene->sprites.files[0] = LoadCellBankFile(&scene->sprites.cells, str_FactO_NCER, 0);
+    scene->sprites.files[1] = LoadAnimationBankFile(&scene->sprites.animations, str_FactO_NANR, 0);
+    SetRomDirectory(str_Menu_Misc_ov006);
+    LoadCanvasCharFileWithFormat(&scene->windowImage, str_MBaseBWindow0_NCGR_ov006, 0, 0);
+    LoadScreenTilemap(scene->windowFrames[0], str_MBaseWindow1_NSCR_ov006, 0, 0);
+    LoadScreenTilemap(scene->windowFrames[1], str_MBaseWindow2_NSCR_ov006, 0, 0);
 
-    AttachSpriteWidgetToVector(&scene->titleList, scene->titleSprites, target_021e13ac, 3,
+    AttachSpriteWidgetToVector(&scene->titleList, scene->titleSprites, InitFactoryDisplay_data_021e13ac, 3,
                                CONTROL_OF(scene), scene->sprites.cells, scene->sprites.animations, 0);
     scene->titleList.receiver = CONTROL_OF(scene);
     StartWidgetHop(scene->titleSprites);
-    AttachSpriteWidgetToVector(&scene->brandList, scene->brandSprites, target_021e146c, 6,
+    AttachSpriteWidgetToVector(&scene->brandList, scene->brandSprites, InitFactoryDisplay_data_021e146c, 6,
                                CONTROL_OF(scene), scene->sprites.cells, scene->sprites.animations, 0);
     scene->brandList.receiver = CONTROL_OF(scene);
-    AttachSpriteWidgetToVector(&scene->micList, &scene->micMeter, target_021e136c, 1,
+    AttachSpriteWidgetToVector(&scene->micList, &scene->micMeter, InitFactoryDisplay_data_021e136c, 1,
                                CONTROL_OF(scene), scene->sprites.cells, scene->sprites.animations, 0);
     scene->micList.receiver = CONTROL_OF(scene);
     AttachSpriteWidgetToVector(&scene->menuList, scene->menuItems, target_021e1ea4, 7,
@@ -276,7 +292,7 @@ void InitFactoryDisplay(FactoryScene *scene) {
     SetControlVisibility(&scene->promptSprite, 0);
     scene->fade.receiver = CONTROL_OF(scene);
     scene->fade.flag21 = 1;
-    InitMicSampler(&scene->micInput);
+    StartMicInput(&scene->micInput);
     LoadMessageWindowThunk(scene->base.messageWindow);
     OpenMessageWindow(scene->base.messageWindow, FACTORY_MESSAGE_BANK);
     FillTilemapRange(&gSubBg2, 0U);

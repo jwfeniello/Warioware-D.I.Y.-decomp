@@ -4,31 +4,33 @@
 #define DrawCenteredTaggedText main_0200bea0_usa_call
 #define FreeTextStringBuffer main_0200c05c_usa_call
 #define SetMessageArg main_0200c250_usa
-#define DestructAndReturnSelf_0200c288 main_0200c288_usa_call
-#define ReloadMessageBank main_0200c29c_usa_call
+#define DestructMessageBanks main_0200c288_usa_call
+#define ReloadCommonMessageBank main_0200c29c_usa_call
 #define FreeAllMessageBanks main_0200c2b8_usa_call
-#define StartInterpolationReversed main_0200c558_usa_call
-#define ConstructAnimation main_0200ccd0_usa_call
-#define ClearWordTriple_0200ccf0 main_0200ccf0_usa
-#define DestroyMemberAt20 main_0200cd04_usa_call
-#define CopyWidgetVectorEntry main_0200d6f4_usa_body
-#define DoNothing_0200e060 main_0200e060_usa_call
-#define CallVirtual08B main_0200e064_usa_call
-#define GetTouchOffsetX main_0200e268_usa_call
-#define GetTouchOffsetY main_0200e290_usa_call
-#define AdvanceAnimationIfActive main_0200e344_usa_call
-#define ResetAnimationIfActive main_0200e460_usa_call
-#define JumpObjectMotionForward main_0200e4a4_usa_call
+#define InterpolateQuadraticOut main_0200c558_usa_call
+#define ConstructMotion main_0200ccd0_usa_call
+#define ConstructKeyframeVector main_0200ccf0_usa
+#define DestructMotion main_0200cd04_usa_call
+#define CopyMotionKeyframe main_0200d6f4_usa_body
+#define DrawDisplayObject main_0200e060_usa_call
+#define ReleaseDisplayObject main_0200e064_usa_call
+#define GetTouchXOnDisplayObject main_0200e268_usa_call
+#define GetTouchYOnDisplayObject main_0200e290_usa_call
+#define AnimateDisplayObject main_0200e344_usa_call
+#define JumpObjectMotionToMiddle main_0200e460_usa_call
+#define JumpObjectMotionToForwardEnd main_0200e4a4_usa_call
 #define SetMotionOffset main_0200e560_usa
-#define GetAbsoluteX main_0200eed4_usa_body
-#define GetAbsoluteY main_0200eeec_usa_body
+#define GetDisplayObjectX main_0200eed4_usa_body
+#define GetDisplayObjectY main_0200eeec_usa_body
 #define PlaceDisplayObject main_0200ef44_usa_call
 #define AllocWithFlags target_02002730
+#define gTouchInput target_020c97d8
 #define FreeHeapLocked target_0200274c
-#define GetTouchPosition target_020059b4
-#define CallFindBlockABNKAndInit target_02088218
 #define MI_UncompressLZ8 target_02095860
+#define CallFindBlockABNKAndInit target_02088218
+#define GetTouchPosition target_020059b4
 #define LoadFile target_02001304
+#define MemCopy32 target_020955c4
 #define GetTextMaxLineWidth target_0200b738
 #define DrawOrientedTaggedText target_0200bf04
 #define LoadMessageBank target_0200c2e0
@@ -38,250 +40,239 @@
 #define AdvanceKeyframes target_0200cdc4
 #define AdvanceTrackToMidpoint target_0200d420
 #define ClearMotion target_0200d814
-#define DestroyVectorStorage_0200db3c target_0200db3c
+#define DestructKeyframeVector target_0200db3c
 #define JumpObjectMotionToEnd target_0200e360
-#define MemCopy32 target_020955c4
 /* NAMES END */
+#include "wwdiy/widget.h"
+#include "wwdiy/display.h"
 typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
 
-extern int LoadFile();
-extern int AllocWithFlags();
-extern int FreeHeapLocked();
-extern int GetTouchPosition();
-extern int GetTextMaxLineWidth();
-extern int DrawOrientedTaggedText();
-extern int target_0200c2b8();
-extern int LoadMessageBank();
-extern int FreeMessageBank();
-extern int InterpolateQuadratic();
-extern int target_0200ccf0();
-extern int InitAnimationTrack();
-extern int AdvanceKeyframes();
-extern int AdvanceTrackToMidpoint();
-extern int ClearMotion();
-extern int DestroyVectorStorage_0200db3c();
-extern int JumpObjectMotionToEnd();
-extern int target_0200e560();
-extern int CallFindBlockABNKAndInit();
-extern int MemCopy32();
-extern int MI_UncompressLZ8();
+/* Tag callback of the text drawing: gets the tag's first byte and its info. */
+typedef void (*TagCallback)(unsigned short tag, TextTagInfo *info);
 
-int  LoadAnimationBankFile(int a1, int a2, int a3)
-{
-  u32 *v5;
-  int v6;
-  int v7;
+extern unsigned char gTouchInput[];
 
-  v5 = (u32 *)LoadFile(a2, 0);
-  v6 = (int)v5;
-  if ( a3 != 0 )
-  {
-    v7 = AllocWithFlags(*v5 >> 8, 0);
-    MI_UncompressLZ8(v6, v7);
-    if ( v6 != 0 )
-      FreeHeapLocked(v6);
-    v6 = v7;
-  }
-  CallFindBlockABNKAndInit(v6, a1);
-  return v6;
+u32 *LoadFile(const char *path, int flags);
+u32 *AllocWithFlags(unsigned int size, int flags);
+void FreeHeapLocked(void *block);
+void MemCopy32(const void *source, void *destination, unsigned int size);
+void MI_UncompressLZ8(const void *source, void *destination);
+void CallFindBlockABNKAndInit(void *file, const void **animations);
+unsigned short *GetTouchPosition(void *input); /* x, y */
+int GetTextMaxLineWidth(const void *font, int horizontalSpacing, const char *text);
+void DrawOrientedTaggedText(SceneTextCanvas *canvas, int x, int y, int color, const char *text,
+                            TagCallback callback, void *param);
+void LoadMessageBank(MessageBank *banks, int bank);
+void FreeMessageBank(MessageBank *banks, int bank);
+int InterpolateQuadratic(int x, int start, int end, int first, int last);
+void InitAnimationTrack(WidgetMotion *motion);
+void AdvanceKeyframes(WidgetMotion *motion, int delta);
+void AdvanceTrackToMidpoint(WidgetMotion *motion);
+void ClearMotion(WidgetMotion *motion);
+void DestructKeyframeVector(void *vector);
+void JumpObjectMotionToEnd(DisplayObject *object);
+/* FreeAllMessageBanks, ConstructKeyframeVector and SetMotionOffset below:
+ * the build resolves calls by address, so they keep their link names. */
+void target_0200c2b8(MessageBank *banks);
+void target_0200ccf0(void *keyframes);
+void target_0200e560(DisplayObject *object, short x, short y);
+
+/* An LZ file starts with a word whose upper 24 bits are the unpacked size;
+ * the third word of an unpacked Nitro file is its own size. */
+#define UNPACKED_SIZE(file) (*(u32 *)(file) >> 8)
+#define NITRO_FILE_SIZE(file) (((u32 *)(file))[2])
+
+/* Loads an NANR file (LZ-compressed when `compressed` is set), stores its
+ * animation bank in *animations and returns the file's heap block, which
+ * the caller frees when the sprites are gone. */
+void *LoadAnimationBankFile(const void **animations, const char *path, int compressed) {
+    u32 *file = LoadFile(path, 0);
+
+    if (compressed != 0) {
+        u32 *unpacked = AllocWithFlags(UNPACKED_SIZE(file), 0);
+        MI_UncompressLZ8(file, unpacked);
+        if (file != 0) {
+            FreeHeapLocked(file);
+        }
+        file = unpacked;
+    }
+    CallFindBlockABNKAndInit(file, animations);
+    return file;
 }
 
-int  LoadAnimationBankFromMemory(int a1, u32 *a2, int a3)
-{
-  int v5;
-  unsigned int v6;
+/* The same for an NANR file that is already in memory: works on a copy of
+ * it, which it returns. */
+void *LoadAnimationBankFromMemory(const void **animations, void *file, int compressed) {
+    u32 *loaded;
 
-  if ( a3 != 0 )
-  {
-    v5 = AllocWithFlags(*a2 >> 8, 0);
-    MI_UncompressLZ8(a2, v5);
-  }
-  else
-  {
-    v6 = a2[2];
-    v5 = AllocWithFlags(v6, 0);
-    MemCopy32(a2, v5, v6);
-  }
-  CallFindBlockABNKAndInit(v5, a1);
-  return v5;
+    if (compressed != 0) {
+        loaded = AllocWithFlags(UNPACKED_SIZE(file), 0);
+        MI_UncompressLZ8(file, loaded);
+    } else {
+        u32 size = NITRO_FILE_SIZE(file);
+        loaded = AllocWithFlags(size, 0);
+        MemCopy32(file, loaded, size);
+    }
+    CallFindBlockABNKAndInit(loaded, animations);
+    return loaded;
 }
 
-int  DrawCenteredTaggedText(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
-{
-  int v10;
+/* Draws tagged text centred on x, by the width of its longest line. Returns
+ * the x the text starts at. */
+int DrawCenteredTaggedText(SceneTextCanvas *canvas, int x, int y, int color, const char *text,
+                           TagCallback callback, void *param) {
+    int left = x - GetTextMaxLineWidth(canvas->font, canvas->horizontalSpacing, text) / 2;
 
-  v10 = a2 - GetTextMaxLineWidth(*(u32 *)(a1 + 4), *(u32 *)(a1 + 8), a5) / 2;
-  DrawOrientedTaggedText(a1, v10, a3, a4, a5, a6, a7);
-  return v10;
+    DrawOrientedTaggedText(canvas, left, y, color, text, callback, param);
+    return left;
 }
 
-int  FreeTextStringBuffer(int a1)
-{
-  int v2;
-
-  v2 = *(u32 *)(a1 + 4);
-  if ( v2 != 0 )
-  {
-    FreeHeapLocked(v2);
-    *(u32 *)(a1 + 4) = 0;
-  }
-  return a1;
+/* Frees the expanded copy of a message text (the text's destructor). */
+MessageText *FreeTextStringBuffer(MessageText *message) {
+    if (message->text != 0) {
+        FreeHeapLocked(message->text);
+        message->text = 0;
+    }
+    return message;
 }
 
-u32 SetMessageArg(u32 arg0, u32 arg1, u32 arg2)
-{
-    *(volatile u32 *)((arg0 + (arg1 << 2)) + 8u) = arg2;
-    return (arg0 + (arg1 << 2));
+/* Sets the string that ExpandTextMarkers puts in place of marker `index`. */
+void SetMessageArg(MessageText *message, int index, const unsigned char *text) {
+    message->args[index] = text;
 }
 
-int  DestructAndReturnSelf_0200c288(int a1)
-{
-  target_0200c2b8();
-  return a1;
+/* Frees the message banks at exit (registered with gMessageBank). */
+MessageBank *DestructMessageBanks(MessageBank *banks) {
+    target_0200c2b8(banks);
+    return banks;
 }
 
-int  ReloadMessageBank(int a1)
-{
-  target_0200c2b8();
-  return LoadMessageBank(a1, 0);
+/* Frees every message bank and loads bank 0 (MesgCommonW.bmg) again. */
+void ReloadCommonMessageBank(MessageBank *banks) {
+    target_0200c2b8(banks);
+    LoadMessageBank(banks, 0);
 }
 
-int  FreeAllMessageBanks(int a1)
-{
-  int i;
-  int result;
+/* Frees every message file that is loaded. */
+void FreeAllMessageBanks(MessageBank *banks) {
+    int i;
 
-  for ( i = 0; i < 61; ++i )
-    result = FreeMessageBank(a1, i);
-  return result;
+    for (i = 0; i < MESSAGE_BANKS; ++i) {
+        FreeMessageBank(banks, i);
+    }
 }
 
-int  StartInterpolationReversed(int a1, int a2, int a3, int a4, int a5)
-{
-  return InterpolateQuadratic(a3 - (a1 - a2), a2, a3, a5, a4);
+/* Eases out: maps `x` in [start, end] onto [first, last], fast at first and
+ * slow at the end (MOTION_CURVE_EASE_OUT). It is the ease-in curve with time
+ * and value turned around. */
+int InterpolateQuadraticOut(int x, int start, int end, int first, int last) {
+    return InterpolateQuadratic(end - (x - start), start, end, last, first);
 }
 
-int  ConstructAnimation(int a1)
-{
-  target_0200ccf0(a1 + 32);
-  InitAnimationTrack(a1);
-  return a1;
+/* A motion's constructor: an empty keyframe vector and the defaults. */
+WidgetMotion *ConstructMotion(WidgetMotion *motion) {
+    target_0200ccf0(&motion->keyframes);
+    InitAnimationTrack(motion);
+    return motion;
 }
 
-void ClearWordTriple_0200ccf0(u32 arg0)
-{
-    *(volatile u32 *)arg0 = 0u;
-    *(volatile u32 *)(arg0 + 4u) = 0u;
-    *(volatile u32 *)(arg0 + 8u) = 0u;
+/* The keyframe vector, a std::vector<MotionKeyframe>. */
+typedef struct KeyframeVector {
+    MotionKeyframe *data;
+    unsigned int size;
+    unsigned int capacity;
+} KeyframeVector;
+
+/* The keyframe vector's constructor: empty. */
+void ConstructKeyframeVector(KeyframeVector *keyframes) {
+    keyframes->data = 0;
+    keyframes->size = 0;
+    keyframes->capacity = 0;
 }
 
-int  DestroyMemberAt20(int a1)
-{
-  DestroyVectorStorage_0200db3c(a1 + 32);
-  return a1;
+/* A motion's destructor: frees its keyframes. */
+WidgetMotion *DestructMotion(WidgetMotion *motion) {
+    DestructKeyframeVector(&motion->keyframes);
+    return motion;
 }
 
-void CopyWidgetVectorEntry(u32 arg0, u32 arg1)
-{
-    u32 v0 = *(volatile u16 *)arg1;
-    *(volatile u16 *)arg0 = v0;
-    u32 v2 = *(volatile s16 *)(arg1 + 2u);
-    *(volatile u16 *)(arg0 + 2u) = v2;
-    u32 v4 = *(volatile s16 *)(arg1 + 4u);
-    *(volatile u16 *)(arg0 + 4u) = v4;
-    u32 v6 = *(volatile s16 *)(arg1 + 6u);
-    *(volatile u16 *)(arg0 + 6u) = v6;
-    u32 v8 = *(volatile s16 *)(arg1 + 8u);
-    *(volatile u16 *)(arg0 + 8u) = v8;
-    u32 v10 = *(volatile u8 *)(arg1 + 0xau);
-    *(volatile u8 *)(arg0 + 0xau) = v10;
-    u32 v12 = *(volatile u8 *)(arg1 + 0xbu);
-    *(volatile u8 *)(arg0 + 0xbu) = v12;
+/* Copies a keyframe, for the keyframe vector. */
+void CopyMotionKeyframe(MotionKeyframe *to, const MotionKeyframe *from) {
+    to->time = from->time;
+    to->animation = from->animation;
+    to->x = from->x;
+    to->y = from->y;
+    to->sound = from->sound;
+    to->curve = from->curve;
+    to->flags = from->flags;
 }
 
-void DoNothing_0200e060(void)
-{
+/* CDisplayObject's DRAW: a plain object has nothing to draw. */
+void DrawDisplayObject(void) {
 }
 
-int  CallVirtual08B(int a1)
-{
-  return (*(int ( **)(int))(*(u32 *)a1 + 8))(a1);
+/* CDisplayObject's RELEASE: resets the object. */
+void ReleaseDisplayObject(DisplayObject *object) {
+    object->methods->reset(object);
 }
 
-int  GetTouchOffsetX(int a1)
-{
-  short v1;
-
-  v1 = *(u16 *)(a1 + 16);
-  return (short)(*(u16 *)GetTouchPosition(0x20c97d8u) - v1);
+/* The touch position relative to the object on the screen: x, then y. */
+short GetTouchXOnDisplayObject(DisplayObject *object) {
+    short screenX = object->screenX;
+    return GetTouchPosition(gTouchInput)[0] - screenX;
 }
 
-int  GetTouchOffsetY(int a1)
-{
-  short v1;
-
-  v1 = *(u16 *)(a1 + 18);
-  return (short)(*((u16 *)GetTouchPosition(0x20c97d8u) + 1) - v1);
+short GetTouchYOnDisplayObject(DisplayObject *object) {
+    short screenY = object->screenY;
+    return GetTouchPosition(gTouchInput)[1] - screenY;
 }
 
-unsigned int  AdvanceAnimationIfActive(unsigned int result, int a2)
-{
-  if ( *(u32 *)(result + 72) != 0 )
-    return AdvanceKeyframes(result + 36, a2);
-  return result;
+/* CDisplayObject's ANIMATE: advances the motion by `delta` ticks (20.12
+ * frames); nothing without keyframes. */
+void AnimateDisplayObject(DisplayObject *object, int delta) {
+    if (object->keyframeCount != 0) {
+        AdvanceKeyframes(WIDGET_MOTION(object), delta);
+    }
 }
 
-int  ResetAnimationIfActive(int result)
-{
-  if ( *(u32 *)(result + 72) != 0 )
-    return AdvanceTrackToMidpoint(result + 36);
-  return result;
+/* Skips the first half of the motion, if it has not got that far yet. The
+ * D.I.Y. Center uses it to swap its footer buttons sooner. */
+void JumpObjectMotionToMiddle(DisplayObject *object) {
+    if (object->keyframeCount != 0) {
+        AdvanceTrackToMidpoint(WIDGET_MOTION(object));
+    }
 }
 
-unsigned int  JumpObjectMotionForward(unsigned int result)
-{
-  if ( *(u32 *)(result + 72) != 0 )
-  {
-    *(u8 *)(result + 44) &= ~1u;
-    return JumpObjectMotionToEnd(result);
-  }
-  return result;
+/* Puts the object at the end of its motion at once and runs the callbacks
+ * it passes on the way. For the menus' buttons, whose motions are slides off
+ * the screen, this means gone without the slide (JumpObjectMotionToStart
+ * brings them back). */
+void JumpObjectMotionToForwardEnd(DisplayObject *object) {
+    if (object->keyframeCount != 0) {
+        WIDGET_MOTION(object)->control.reverse = 0;
+        JumpObjectMotionToEnd(object);
+    }
 }
 
-void SetMotionOffset(u32 arg0, u32 arg1, u32 arg2)
-{
-    *(volatile u16 *)(arg0 + 0x38u) = arg1;
-    *(volatile u16 *)(arg0 + 0x3au) = arg2;
+/* Sets the motion's offset, which is added to the object's own position. */
+void SetMotionOffset(DisplayObject *object, short x, short y) {
+    object->motionX = x;
+    object->motionY = y;
 }
 
-u32 GetAbsoluteX(u32 arg0)
-{
-    u32 v0 = *(volatile s16 *)(arg0 + 0x14u);
-    u32 v1 = *(volatile s16 *)(arg0 + 0x38u);
-    return ((s32)((v0 + v1) << 16) >> 16);
+/* The object's x and y in its parent, with the motion's offset. */
+short GetDisplayObjectX(DisplayObject *object) {
+    return object->x + object->motionX;
 }
 
-u32 GetAbsoluteY(u32 arg0)
-{
-    u32 v0 = *(volatile s16 *)(arg0 + 0x16u);
-    u32 v1 = *(volatile s16 *)(arg0 + 0x3au);
-    return ((s32)((v0 + v1) << 16) >> 16);
+short GetDisplayObjectY(DisplayObject *object) {
+    return object->y + object->motionY;
 }
 
-int  PlaceDisplayObject(int a1, int a2, int a3, int a4)
-{
-  short v5;
-  short v6;
-
-  v5 = a2;
-  v6 = a3;
-  ClearMotion(a1 + 36, a2, a3, a4);
-  *(u16 *)(a1 + 20) = v5;
-  *(u16 *)(a1 + 22) = v6;
-  return target_0200e560(a1, 0, 0);
+/* Puts the object at (x, y) and removes its motion. */
+void PlaceDisplayObject(DisplayObject *object, short x, short y) {
+    ClearMotion(WIDGET_MOTION(object));
+    object->x = x;
+    object->y = y;
+    target_0200e560(object, 0, 0);
 }

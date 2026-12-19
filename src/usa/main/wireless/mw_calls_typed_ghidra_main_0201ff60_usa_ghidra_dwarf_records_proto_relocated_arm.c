@@ -10,7 +10,7 @@ struct WmCallbackHeader {
     u16 errcode;      /* 0x02 */
 };
 
-/* The WM_SetGameInfo callback (through Wireless_HandleChannelReplyFlags):
+/* The WM_SetGameInfo callback (through Wireless_OnSetGameInfo):
  * records that the call is done and, when it reported an error, that the
  * game info must be sent again. */
 void HandleSetGameInfoResult(MpMgr *session,struct WmCallbackHeader *result)

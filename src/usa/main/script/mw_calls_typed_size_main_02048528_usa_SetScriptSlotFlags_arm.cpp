@@ -4,29 +4,29 @@
 #define gScriptCommand target_021cc998
 #define ReadScriptS32 target_0204ce94
 /* NAMES END */
-#include "generated/script_command.h"
-struct SlotFlags {
-  u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, reserved : 2;
-};
+#include "wwdiy/script_commands.h"
 
-extern "C" int ScriptCmdSlotFlags(u8 *script) {
+/* SCRIPT_OP_SLOT_FLAGS: changes how the control in a slot is treated. Operands:
+ * slot, then the bits of EventSlotBits: keep, stopPulse, withParent, slideOnto,
+ * onRelease. */
+extern "C" int ScriptCmdSlotFlags(EventProc *proc) {
   u8 *command = (u8 *)&gScriptCommand;
   int slot = 0;
-  u8 c = 0, b = 0, d = 0, e = 0, f = 0;
-  ReadScriptS32(script, &slot, command + 4);
-  ReadScriptBoolean(script, &c, command + 12);
-  ReadScriptBoolean(script, &b, command + 20);
-  ReadScriptBoolean(script, &d, command + 28);
-  ReadScriptBoolean(script, &e, command + 36);
-  ReadScriptBoolean(script, &f, command + 44);
-  if (slot < 0 || slot >= 4)
+  u8 keep = 0, stopPulse = 0, withParent = 0, slideOnto = 0, onRelease = 0;
+  ReadScriptS32(proc, &slot, SCRIPT_OPERAND(command, 0));
+  ReadScriptBoolean(proc, &keep, SCRIPT_OPERAND(command, 1));
+  ReadScriptBoolean(proc, &stopPulse, SCRIPT_OPERAND(command, 2));
+  ReadScriptBoolean(proc, &withParent, SCRIPT_OPERAND(command, 3));
+  ReadScriptBoolean(proc, &slideOnto, SCRIPT_OPERAND(command, 4));
+  ReadScriptBoolean(proc, &onRelease, SCRIPT_OPERAND(command, 5));
+  if (slot < 0 || slot >= EVENT_HOLD_SLOTS)
     return 1;
-  if (*(u8 **)(script + slot * 8 + 0x128)) {
-    (*(SlotFlags *)((script + 0x12d) + slot * 8)).c = c;
-    (*(SlotFlags *)((script + 0x12d) + slot * 8)).b = b;
-    (*(SlotFlags *)((script + 0x12d) + slot * 8)).d = d;
-    (*(SlotFlags *)((script + 0x12d) + slot * 8)).e = e;
-    (*(SlotFlags *)((script + 0x12d) + slot * 8)).f = f;
+  if (EVENT_SLOT_CONTROL(proc, slot)) {
+    EVENT_SLOT_BITS(proc, slot).keep = keep;
+    EVENT_SLOT_BITS(proc, slot).stopPulse = stopPulse;
+    EVENT_SLOT_BITS(proc, slot).withParent = withParent;
+    EVENT_SLOT_BITS(proc, slot).slideOnto = slideOnto;
+    EVENT_SLOT_BITS(proc, slot).onRelease = onRelease;
   }
   return 1;
 }

@@ -5,14 +5,17 @@
 #define RunRightSpeakerCommand target_020454a4
 #define RunBalloonMoveTag target_0204585c
 #define RunBalloonCommand target_020456c8
+#define str_Teacher_NCLR target_020c2218
 #define ResetBalloonPen target_02045c58
 #define UploadSpriteFrame target_02045a08
 #define LoadPaletteFileToBuffer target_02007a6c
+#define str_Menu_Misc_020c21b0 target_020c21b0
+#define RunBalloonTag_data_020b8104 target_020b8104
 #define SetRomDirectory target_0200136c
 #define StartBalloonTextScroll target_02044db0
 #define CenterSingleBalloonLine target_02045c94
 #define MeasureMessageWidth target_02042fa0
-#define GetAbsoluteY target_0200eeec
+#define GetDisplayObjectY target_0200eeec
 #define LinearInterpolate target_0200c4b8
 #define PlaySoundEffect target_02005ba4
 /* NAMES END */
@@ -36,10 +39,10 @@ struct Owner {
 };
 
 extern "C" {
-extern u8 target_020c21b0[];
+extern u8 str_Menu_Misc_020c21b0[];
 /* The speakers' palettes (16 colours each from colour 0x10). */
-extern u8 target_020c2218[];
-extern s16 target_020b8104[];
+extern u8 str_Teacher_NCLR[];
+extern s16 RunBalloonTag_data_020b8104[];
 extern u8 target_0219f010[];
 void SetRomDirectory(void *);
 void StartBalloonTextScroll(TutorialBalloon *);
@@ -53,7 +56,7 @@ int RunBalloonCommand(TutorialBalloon *, int);
 void RunBalloonMoveTag(TutorialBalloon *, void *, MenuMessageCommand *, int, int);
 void UploadSpriteFrame(TutorialBalloon *, int, int);
 void LoadPaletteFileToBuffer(void *, void *, int, int, int);
-int GetAbsoluteY(void *);
+int GetDisplayObjectY(void *);
 int LinearInterpolate(int, int, int, int, int);
 void PlaySoundEffect(void *, int);
 
@@ -61,7 +64,7 @@ void PlaySoundEffect(void *, int);
  * speaker commands that finish at once set command->more so that reading
  * goes on in the same frame. */
 void RunBalloonTag(TutorialBalloon *balloon, MenuMessageCommand *command) {
-  SetRomDirectory(target_020c21b0);
+  SetRomDirectory(str_Menu_Misc_020c21b0);
   switch (command->kind) {
   case BALLOON_TAG_CLEAR:
     StartBalloonTextScroll(balloon);
@@ -115,8 +118,8 @@ void RunBalloonTag(TutorialBalloon *balloon, MenuMessageCommand *command) {
       UploadSpriteFrame(balloon, speaker & 0xff, balloon->speakerFrames[speaker & 0xff]);
     }
     ResetBalloonPen(balloon);
-    LoadPaletteFileToBuffer(&gSubObjPalette, target_020c2218, 0x190, (balloon->speaker << 5) + 0x10, 0xe);
-    LoadPaletteFileToBuffer(&gMainObjPalette, target_020c2218, 0x190, (balloon->speaker << 5) + 0x10, 0xe);
+    LoadPaletteFileToBuffer(&gSubObjPalette, str_Teacher_NCLR, 0x190, (balloon->speaker << 5) + 0x10, 0xe);
+    LoadPaletteFileToBuffer(&gMainObjPalette, str_Teacher_NCLR, 0x190, (balloon->speaker << 5) + 0x10, 0xe);
     break;
   }
   case BALLOON_TAG_BOTH_SPEAKERS:
@@ -144,7 +147,7 @@ void RunBalloonTag(TutorialBalloon *balloon, MenuMessageCommand *command) {
       command->more = 1;
     break;
   case BALLOON_TAG_MOVE_BALLOON: {
-    int y = LinearInterpolate(GetAbsoluteY(&balloon->panel), BALLOON_PANEL_Y_MIN, BALLOON_PANEL_Y_MAX,
+    int y = LinearInterpolate(GetDisplayObjectY(&balloon->panel), BALLOON_PANEL_Y_MIN, BALLOON_PANEL_Y_MAX,
                               BALLOON_Y_MIN, BALLOON_Y_MAX);
     RunBalloonMoveTag(balloon, &balloon->balloon, command, 0, (s16)y);
     break;
@@ -170,7 +173,7 @@ void RunBalloonTag(TutorialBalloon *balloon, MenuMessageCommand *command) {
   }
   case BALLOON_TAG_SOUND:
     if ((u32)command->value < BALLOON_SOUNDS)
-      PlaySoundEffect(balloon->list.sound, target_020b8104[command->value]);
+      PlaySoundEffect(balloon->list.sound, RunBalloonTag_data_020b8104[command->value]);
     break;
   case BALLOON_TAG_FLAG:
     target_0219f010[0xd3] = command->value != 0;

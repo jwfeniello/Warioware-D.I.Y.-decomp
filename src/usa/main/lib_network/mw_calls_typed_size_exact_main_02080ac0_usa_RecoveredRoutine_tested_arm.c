@@ -1,7 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RecoveredRoutine_02080ac0 main_02080ac0_usa_RecoveredRoutine
+#define rcv_server_hello main_02080ac0_usa_RecoveredRoutine
 #define MemCopyAsm target_020956d8
 #define memcmp target_020a8d1c
+#define purge_session target_0207fdb0
 /* NAMES END */
 
 typedef unsigned int u32;
@@ -25,9 +26,9 @@ inline static u32 MULTU_HI(u32 a, u32 b)
   return (u32) ((((u64) a) * b) >> 32);
 }
 extern int memcmp();
-extern void target_0207fdb0();
+extern void purge_session();
 extern void MemCopyAsm();
-void RecoveredRoutine_02080ac0(void *a1, void *a2)
+void rcv_server_hello(void *a1, void *a2)
 {
   int v4;
   char v7;
@@ -45,7 +46,7 @@ void RecoveredRoutine_02080ac0(void *a1, void *a2)
   {
     if (v4 != 0)
     {
-      target_0207fdb0(a1);
+      purge_session(a1);
     }
     if (v5 != 0)
     {

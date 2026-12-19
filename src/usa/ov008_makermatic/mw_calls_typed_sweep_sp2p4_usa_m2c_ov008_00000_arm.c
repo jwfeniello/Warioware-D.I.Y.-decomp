@@ -13,7 +13,7 @@
 #define ConstructTilemap target_02008c18
 #define SetControlVisibility target_0200ea20
 #define ConstructImageBuffer target_01ff81c4
-#define InitSoundHandle target_02005b54
+#define ConstructSoundPlayer target_02005b54
 #define PlayMusicOnce target_02005f30
 #define LoadScreenSoundGroup target_0200604c
 #define LoadScreenTilemap target_02009380
@@ -22,7 +22,7 @@
 #define gBgLayers target_021a0ad0
 #define gMessageBank target_021a2760
 #define DestructImageBuffer target_01ff81fc
-#define ResetAnimationIfActive target_0200e460
+#define JumpObjectMotionToMiddle target_0200e460
 #define DrawPromptTextLayer target_02038ca0
 #define ShowMakerGameThumbnail target_021e2d8c
 #define UpdateMakerSlotButtons target_021e2f18
@@ -30,7 +30,7 @@
 #define DrawMakerSlotContents target_021e3244
 #define SetRomDirectory target_0200136c
 #define ConstructTask target_0200138c
-#define JumpObjectMotionForward target_0200e4a4
+#define JumpObjectMotionToForwardEnd target_0200e4a4
 #define SetMotionReverse target_0200ee2c
 #define SetEntryAnimation target_02011960
 #define ConstructDisplayFade target_02011f90
@@ -47,6 +47,13 @@
 #define DrawMakerGameThumbnails target_021e2c6c
 #define gSaveManager target_021a2d24
 #define gSaveManagerHigh target_021cad24
+#define vtable_CStudio_021e5978 target_021e5978
+#define vtable_CStudio target_021e59d8
+#define vtable_CStudio_021e5a48 target_021e5a48
+#define str_Menu_Studio target_021e63a4
+#define str_StudioG0_NSCR_021e64e4 target_021e64e4
+#define str_StudioR0_NSCR_021e64f4 target_021e64f4
+#define str_StudioM_NSCR_021e6504 target_021e6504
 /* NAMES END */
 #include "wwdiy/makermatic.h"
 #include "wwdiy/save.h"
@@ -57,14 +64,14 @@ int ConstructImageBuffer();
 int DestructImageBuffer();
 void SetRomDirectory(const char *folder);
 int ConstructTask();
-int InitSoundHandle();
+int ConstructSoundPlayer();
 void PlayMusicOnce(void *player, int sequence);
 void LoadScreenSoundGroup(void *player, int file);
 int ConstructTilemap();
 void LoadScreenTilemap(void *layer, const char *name, int x, int y);
 void JumpObjectMotionToEnd(void *control);
-void ResetAnimationIfActive(void *control);
-void JumpObjectMotionForward(void *control);
+void JumpObjectMotionToMiddle(void *control);
+void JumpObjectMotionToForwardEnd(void *control);
 void SetControlVisibility(void *control, int visible);
 void SetMotionReverse(void *control, int active);
 int ConstructDisplayContainerB();
@@ -99,13 +106,13 @@ extern SaveManager gSaveManager;
 extern SaveManagerHigh gSaveManagerHigh;
 /* The vtables (see DestructRecordScene). */
 extern unsigned char target_021e5710[];
-extern unsigned char target_021e5978[];
-extern unsigned char target_021e59d8[];
-extern unsigned char target_021e5a48[];
-extern char target_021e63a4[];  /* "Menu/Studio" */
-extern char target_021e64e4[];  /* "StudioG0.NSCR" */
-extern char target_021e64f4[];  /* "StudioR0.NSCR" */
-extern char target_021e6504[];  /* "StudioM.NSCR" */
+extern unsigned char vtable_CStudio_021e5978[];
+extern unsigned char vtable_CStudio[];
+extern unsigned char vtable_CStudio_021e5a48[];
+extern char str_Menu_Studio[];  /* "Menu/Studio" */
+extern char str_StudioG0_NSCR_021e64e4[];  /* "StudioG0.NSCR" */
+extern char str_StudioR0_NSCR_021e64f4[];  /* "StudioR0.NSCR" */
+extern char str_StudioM_NSCR_021e6504[];  /* "StudioM.NSCR" */
 
 #define MAKERMATIC_VIRTUAL_VTABLE(scene) \
     (*(void **)((unsigned char *)(scene) + MAKERMATIC_VIRTUAL_BASE))
@@ -115,9 +122,9 @@ extern char target_021e6504[];  /* "StudioM.NSCR" */
 void *ConstructMakerMaticScene(MakerMatic *scene) {
     ConstructTask((unsigned char *)scene + MAKERMATIC_VIRTUAL_BASE);
     ConstructSceneBase(scene, target_021e5710);
-    scene->base.vtable = target_021e5978;
-    MAKERMATIC_VIRTUAL_VTABLE(scene) = target_021e5a48;
-    scene->base.control.vtable = target_021e59d8;
+    scene->base.vtable = vtable_CStudio_021e5978;
+    MAKERMATIC_VIRTUAL_VTABLE(scene) = vtable_CStudio_021e5a48;
+    scene->base.control.vtable = vtable_CStudio;
     ConstructArrayElements(scene->thumbnails, MAKERMATIC_SLOTS, sizeof(CanvasSurface), ConstructImageBuffer, DestructImageBuffer);
     ConstructImageBuffer(&scene->messageImage);
     ConstructArrayElements(scene->comicPanels, MAKERMATIC_COMIC_PANELS, sizeof(CanvasSurface), ConstructImageBuffer, DestructImageBuffer);
@@ -126,9 +133,9 @@ void *ConstructMakerMaticScene(MakerMatic *scene) {
     ConstructTilemap(&scene->windowFrames[1]);
     ConstructTilemap(&scene->windowFrames[2]);
     ConstructTilemap(&scene->backTilemap);
-    InitSoundHandle(scene->sounds[0]);
-    InitSoundHandle(scene->sounds[1]);
-    InitSoundHandle(scene->sounds[2]);
+    ConstructSoundPlayer(scene->sounds[0]);
+    ConstructSoundPlayer(scene->sounds[1]);
+    ConstructSoundPlayer(scene->sounds[2]);
     ConstructDisplayContainerB(&scene->categoryList);
     ConstructArrayElements(scene->categories, MAKERMATIC_CATEGORY_SPRITES, sizeof(MakerMaticSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&scene->list23714);
@@ -237,26 +244,26 @@ void SelectMakerSlot(MakerMatic *scene, MakerMaticSprite *slot) {
  * screen again with the kind's background and texts. */
 void ReturnFromMakerNameEntry(MakerMatic *scene) {
     SetControlVisibility(&scene->keyboard, 0);
-    SetRomDirectory(target_021e63a4);
+    SetRomDirectory(str_Menu_Studio);
     switch (gMakerMaticKind) {
     case MAKERMATIC_KIND_GAME:
-        LoadScreenTilemap(gBgLayers, target_021e64e4, 0, 0);
+        LoadScreenTilemap(gBgLayers, str_StudioG0_NSCR_021e64e4, 0, 0);
         break;
     case MAKERMATIC_KIND_RECORD:
-        LoadScreenTilemap(gBgLayers, target_021e64f4, 0, 0);
+        LoadScreenTilemap(gBgLayers, str_StudioR0_NSCR_021e64f4, 0, 0);
         break;
     case MAKERMATIC_KIND_COMIC:
-        LoadScreenTilemap(gBgLayers, target_021e6504, 0, 0);
+        LoadScreenTilemap(gBgLayers, str_StudioM_NSCR_021e6504, 0, 0);
         break;
     }
     SetControlVisibility(&scene->slotList, 1);
     SetMotionReverse(&scene->slotButtons[MAKERMATIC_SLOT_BACK], 1);
-    ResetAnimationIfActive(&scene->slotButtons[MAKERMATIC_SLOT_BACK]);
+    JumpObjectMotionToMiddle(&scene->slotButtons[MAKERMATIC_SLOT_BACK]);
     SetControlVisibility(&scene->slotButtons[MAKERMATIC_SLOT_NEW], 1);
     SetControlVisibility(&scene->slotButtons[MAKERMATIC_SLOT_EDIT], 1);
-    JumpObjectMotionForward(&scene->slotButtons[MAKERMATIC_SLOT_NEW]);
+    JumpObjectMotionToForwardEnd(&scene->slotButtons[MAKERMATIC_SLOT_NEW]);
     scene->slotButtons[MAKERMATIC_SLOT_NEW].active = 1;
-    ResetAnimationIfActive(&scene->slotButtons[MAKERMATIC_SLOT_NEW]);
+    JumpObjectMotionToMiddle(&scene->slotButtons[MAKERMATIC_SLOT_NEW]);
     DrawPromptTextLayer(scene, &scene->messageImage, GetMessageString(gMessageBank, gMakerMaticKind + MAKERMATIC_MSG_WHICH));
     SetHelpText(scene->base.helpText, GetMessageString(gMessageBank, gMakerMaticKind + MAKERMATIC_HELP_SLOTS));
 }

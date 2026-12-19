@@ -3,14 +3,14 @@
 #define DestructTilemap target_02008c44
 #define DestructSprite target_02012898
 #define DestroyArray target_020b6020
-#define DestroySoundHandle target_02005b70
+#define DestructSoundPlayer target_02005b70
 #define DestructMicrogameRuntimeSceneBase target_021deef0
 #define DestructImageBuffer target_01ff81fc
 #define FreeHeapLocked target_0200274c
 /* NAMES END */
 #include "wwdiy/nine_volt_stage.h"
 
-extern int DestroySoundHandle();
+extern int DestructSoundPlayer();
 extern int DestructSprite();
 extern int DestructMicrogameRuntimeSceneBase();
 extern void *DestructImageBuffer();
@@ -37,7 +37,7 @@ NineVoltStage *DestructNineVoltStage(NineVoltStage *stage)
     FREE_FILE(stage->subSprites.files[1]);
     FREE_FILE(stage->castle.files[0]);
     FREE_FILE(stage->castle.files[1]);
-    DestroySoundHandle(stage->sound);
+    DestructSoundPlayer(stage->sound);
     DestroyArray(stage->castleSprites, NINE_VOLT_CASTLE_SPRITES, sizeof(StageSprite), DestructSprite);
     DestroyArray(stage->topScoreDigits, NINE_VOLT_DIGITS, sizeof(StageSprite), DestructSprite);
     DestructSprite(&stage->goSign);

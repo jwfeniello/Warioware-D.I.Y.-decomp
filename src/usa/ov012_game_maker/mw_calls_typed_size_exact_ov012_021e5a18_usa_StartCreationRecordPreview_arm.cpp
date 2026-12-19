@@ -5,7 +5,7 @@
 #define gSound target_020ca010
 #define StartMotionDelay target_0200f274
 #define StartDisplayFade target_02012198
-#define ResetMenuSoundState target_02005f8c
+#define StopMusic target_02005f8c
 #define CopyGameBackground target_0202efe4
 /* NAMES END */
 #include "wwdiy/save.h"
@@ -17,7 +17,7 @@ extern u8 gSaveManager[], gMakerImportSource[], gMakerImporting, gSound[];
 extern int gMakerArtItem, gMakerObject;
 void StartMotionDelay(void *control, int animation),
     StartDisplayFade(void *control, int direction, int frames, int, int),
-    ResetMenuSoundState(u8 *sound, int frames);
+    StopMusic(u8 *sound, int frames);
 /* Copies the background (0x3000 bytes at + 0x100) from `source` into
  * `game` and clears game byte 0x3101 (main 0x0202efe4). */
 void CopyGameBackground(u8 *game, u8 *source);
@@ -43,5 +43,5 @@ extern "C" void ImportMakerBackground(MicrogameMaker *scene) {
   done.adjust -= SCENE_CALLBACK_ADJUST;
   scene->base.control.done = done;
   StartDisplayFade(&scene->fade, MAKER_FADE_OUT, MAKER_FADE_FRAMES, 1, 1);
-  ResetMenuSoundState(gSound, MAKER_MUSIC_FADE_FRAMES);
+  StopMusic(gSound, MAKER_MUSIC_FADE_FRAMES);
 }

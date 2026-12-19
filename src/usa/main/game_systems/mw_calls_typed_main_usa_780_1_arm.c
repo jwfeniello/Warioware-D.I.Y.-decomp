@@ -5,35 +5,34 @@
 #define WritePackedTileRegion target_01ff8bc4
 #define LoadTutorialFile target_02034a4c
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/microgame_engine.h"
 
-extern int * CopyTutorialCommand();
-extern void WritePackedTileRegion();
-extern void LoadTutorialFile();
+int *CopyTutorialCommand(int *to, const int *from);
+void WritePackedTileRegion(CanvasSurface *canvas, const u8 *pixels);
+void LoadTutorialFile(TutorialScript *script);
 
-void  LoadMicrogameDisplayBackground(void *a1)
+/* Copies the background of the display's game into its canvas. */
+void LoadMicrogameDisplayBackground(MicrogameDisplay *display)
 {
-  int v1; 
+    u8 *game = display->game;
 
-  v1 = *((u32 *)a1 + 1);
-  if ( v1 != 0 )
-    WritePackedTileRegion((char *)a1 + 4332, (unsigned char *)(v1 + 256));
+    if (game != 0) {
+        WritePackedTileRegion(&display->background, game + GAME_BACKGROUND);
+    }
 }
 
-void  ReturnFromTutorialFile(void *a1)
+/* Returns from a tutorial file called by another (CallTutorialFile): loads the
+ * calling file again and goes on where it was. */
+void ReturnFromTutorialFile(TutorialScript *script)
 {
-  int v2; 
-  int v3; 
+    int depth = script->depth;
 
-  v2 = *((u32 *)a1 + 51);
-  if ( v2 > 0 )
-  {
-    v3 = v2 - 1;
-    *((u32 *)a1 + 51) = v3;
-    *((u32 *)a1 + 52) = *((u32 *)a1 + 2 * v3 + 35);
-    *((u32 *)a1 + 53) = *((u32 *)a1 + 2 * *((u32 *)a1 + 51) + 36);
-    LoadTutorialFile(a1);
-    CopyTutorialCommand((int *)a1 + 2, (int *)(*((u32 *)a1 + 1) + 68 * *((u32 *)a1 + 53)));
-  }
+    if (depth > 0) {
+        --depth;
+        script->depth = depth;
+        script->file = script->callStack[depth][0];
+        script->index = script->callStack[script->depth][1];
+        LoadTutorialFile(script);
+        CopyTutorialCommand((int *)&script->current, (const int *)&script->commands[script->index]);
+    }
 }
-

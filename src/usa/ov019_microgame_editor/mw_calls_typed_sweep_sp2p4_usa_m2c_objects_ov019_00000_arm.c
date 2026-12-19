@@ -5,8 +5,8 @@
 #define PlaySoundEffect target_02005ba4
 #define ShowButtonStateAndPlaySound target_02037bd4
 #define PositionEditorPanel_02204278 target_02204278
-#define SetEditorInputMode1 target_022043bc
-#define SetEditorInputMode2 target_02204418
+#define SetEditorBgMode1 target_022043bc
+#define SetEditorBgMode2 target_02204418
 #define gNoCallback target_020bfc00
 #define gSaveManagerHigh target_021cad24
 #define CountActiveMicrogameObjects target_020313b4
@@ -20,8 +20,8 @@ void SetMotionReverse();
 void ShowButtonStateAndPlaySound();
 void SlideEditorControl_022030bc();
 void PositionEditorPanel_02204278();
-void SetEditorInputMode1();
-void SetEditorInputMode2();
+void SetEditorBgMode1();
+void SetEditorBgMode2();
 extern EditorCallback gNoCallback;   /* the empty callback */
 extern u8 gSaveManagerHigh[];
 s32 CountActiveMicrogameObjects();
@@ -48,11 +48,11 @@ void PressEditorListBackButton(MicrogameEditor *editor, EditorControl *button) {
     state = editor->state.current;
     switch (state) {
     case EDITOR_OBJECT_RULE:
-        SetEditorInputMode2(editor);
+        SetEditorBgMode2(editor);
         SlideEditorControl_022030bc(editor, &editor->rulePanel, 0);
         break;
     case EDITOR_WIN_GROUP:
-        SetEditorInputMode1(editor);
+        SetEditorBgMode1(editor);
         SlideEditorControl_022030bc(editor, &editor->rulePanel, 1);
         break;
     }

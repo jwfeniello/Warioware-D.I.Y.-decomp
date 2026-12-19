@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ScrollCase main_02040d04_usa_ApplyLayerScrollAndClip
-#define GetAbsoluteX target_0200eed4
-#define GetAbsoluteY target_0200eeec
+#define GetDisplayObjectX target_0200eed4
+#define GetDisplayObjectY target_0200eeec
 #define gScreens target_020c94f4
 /* NAMES END */
 #include "wwdiy/menu_ui.h"
@@ -16,7 +16,7 @@ struct ScreenWindows {
 };
 #define SUB_WINDOWS ((ScreenWindows *)((u8 *)&screens[SCREEN_SUB] + 0xD4))
 extern "C" {
-int GetAbsoluteX(void *), GetAbsoluteY(void *);
+int GetDisplayObjectX(void *), GetDisplayObjectY(void *);
 }
 
 /* For a case on the sub engine, makes its BG (layer bits 0-1) visible and
@@ -32,23 +32,23 @@ extern "C" void ScrollCase(CreationCase *box, MenuSprite *control) {
   switch (layer & CASE_LAYER_BG_MASK) {
   case 0:
     screens[SCREEN_SUB].layers |= 1;
-    screens[SCREEN_SUB].bgScroll[0][0] = -GetAbsoluteX(control);
-    screens[SCREEN_SUB].bgScroll[0][1] = -GetAbsoluteY(control);
+    screens[SCREEN_SUB].bgScroll[0][0] = -GetDisplayObjectX(control);
+    screens[SCREEN_SUB].bgScroll[0][1] = -GetDisplayObjectY(control);
     break;
   case 1:
     screens[SCREEN_SUB].layers |= 2;
-    screens[SCREEN_SUB].bgScroll[1][0] = -GetAbsoluteX(control);
-    screens[SCREEN_SUB].bgScroll[1][1] = -GetAbsoluteY(control);
+    screens[SCREEN_SUB].bgScroll[1][0] = -GetDisplayObjectX(control);
+    screens[SCREEN_SUB].bgScroll[1][1] = -GetDisplayObjectY(control);
     break;
   case 2:
     screens[SCREEN_SUB].layers |= 4;
-    screens[SCREEN_SUB].bgScroll[2][0] = -GetAbsoluteX(control);
-    screens[SCREEN_SUB].bgScroll[2][1] = -GetAbsoluteY(control);
+    screens[SCREEN_SUB].bgScroll[2][0] = -GetDisplayObjectX(control);
+    screens[SCREEN_SUB].bgScroll[2][1] = -GetDisplayObjectY(control);
     break;
   case 3:
     screens[SCREEN_SUB].layers |= 8;
-    screens[SCREEN_SUB].bgScroll[3][0] = -GetAbsoluteX(control);
-    screens[SCREEN_SUB].bgScroll[3][1] = -GetAbsoluteY(control);
+    screens[SCREEN_SUB].bgScroll[3][0] = -GetDisplayObjectX(control);
+    screens[SCREEN_SUB].bgScroll[3][1] = -GetDisplayObjectY(control);
     break;
   }
   int x = control->motionX;

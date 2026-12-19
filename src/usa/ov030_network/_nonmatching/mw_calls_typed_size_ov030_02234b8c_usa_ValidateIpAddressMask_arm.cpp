@@ -1,14 +1,17 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ValidateIpAddressMask ov030_02234b8c_usa_ValidateIpAddressMask
+#define DWCi_SETTINGlConvAddress target_0223d040
+#define DWCi_GetParam2_ target_0222de88
+#define DWC_BACKUPlCheckAddress target_022147d0
 /* NAMES END */
 typedef unsigned char u8;
 
 extern "C" {
 extern u8 target_0224eb2c[];
 extern u8 *target_02255744;
-void target_0223d040(u8 *, u8 *, u8 *, int);
-void target_0222de88(int *, int);
-int target_022147d0(u8 *);
+void DWCi_SETTINGlConvAddress(u8 *, u8 *, u8 *, int);
+void DWCi_GetParam2_(int *, int);
+int DWC_BACKUPlCheckAddress(u8 *);
 }
 
 // Checks the four 3-digit address octets (blank = space) against "255",
@@ -44,8 +47,8 @@ extern "C" int ValidateIpAddressMask(void) {
         i++;
         off += 3;
     } while (i < 4);
-    target_0223d040(state + 8, mask, state, last);
-    target_0222de88(&mode, 0);
+    DWCi_SETTINGlConvAddress(state + 8, mask, state, last);
+    DWCi_GetParam2_(&mode, 0);
     if (mode == 1) {
         int ended = 0;
         int n = 0;
@@ -67,5 +70,5 @@ extern "C" int ValidateIpAddressMask(void) {
         } while (n < 4);
         return 1;
     }
-    return target_022147d0(mask) != 0;
+    return DWC_BACKUPlCheckAddress(mask) != 0;
 }

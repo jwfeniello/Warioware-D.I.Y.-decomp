@@ -2,6 +2,7 @@
 #define SelectGraphicsColor ov017_021e78b4_usa_SelectGraphicsEditorTool
 #define gGraphicsEditColor target_021a2b78
 #define gGraphicsEditTarget target_021a2c94
+#define SelectGraphicsColor_data_02200d3c target_02200d3c
 #define gGraphicsColorPage target_021a2bb4
 #define ApplyGraphicsSelection target_021f1dd4
 #define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
@@ -17,7 +18,7 @@ typedef unsigned char u8;
 
 extern "C" {
 extern short gGraphicsEditColor;     /* the drawing colour */
-extern short target_02200d3c[];   /* press sound per colour, every 32nd entry */
+extern short SelectGraphicsColor_data_02200d3c[];   /* press sound per colour, every 32nd entry */
 extern unsigned gGraphicsColorPage;  /* optionPage when the colour was chosen */
 extern int gGraphicsEditTarget;       /* enum GraphicsEditTarget */
 void ApplyGraphicsSelection(GraphicsEditor *), FinishGraphicsToolStep_021f4ea4(GraphicsEditor *),
@@ -50,6 +51,6 @@ extern "C" void SelectGraphicsColor(GraphicsEditor *editor) {
     editor->buttons[5].active = !editor->subEdit;
   }
   PlaceColorMark(editor);
-  PlaySoundEffect(&editor->soundEffects, target_02200d3c[gGraphicsEditColor * 32]);
+  PlaySoundEffect(&editor->soundEffects, SelectGraphicsColor_data_02200d3c[gGraphicsEditColor * 32]);
   MoveGraphicsToolHighlight(editor, &editor->colorButtons[editor->colorGroup.selected]);
 }

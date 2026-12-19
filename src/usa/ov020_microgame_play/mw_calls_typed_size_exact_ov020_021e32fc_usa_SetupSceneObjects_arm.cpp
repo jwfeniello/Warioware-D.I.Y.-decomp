@@ -3,12 +3,12 @@
 #define AddDisplayChild target_02010eb0
 #define SetSpriteAnimParams target_020118bc
 #define SetControlVisibility target_0200ea20
-#define LoadPaletteResourceAt target_02007a24
+#define CopyPalette target_02007a24
 #define SetTilemapFormatAndSize target_02008ddc
 #define QueueClearVramTile target_020086c4
 #define SetSpriteAnimationIndex target_0200aa2c
 #define FillTilemapRange target_02008e20
-#define SetupBgWithResource target_02008fc8
+#define CopyTilemapCellRange target_02008fc8
 #define AttachSpriteWidgetToVector target_020114b0
 #define StartPlayRound target_021e3cc0
 #define QueueCanvasToVram target_01ff87cc
@@ -16,7 +16,7 @@
 #define UpdateSpriteImageMatrix target_0200a90c
 #define SetWidgetListVisibility target_020116a4
 #define SelectNextRoundEntry target_021e4e28
-#define SetSceneTimerFields target_021e089c
+#define SetRuntimeTempo target_021e089c
 /* NAMES END */
 #include "wwdiy/microgame_play.h"
 
@@ -41,12 +41,12 @@ struct PlaySceneObject : PlaySceneData, PlayControlBase {};
 
 extern "C" {
 extern unsigned char gPauseMenuInfos[], gScoreButtonInfos[];
-void LoadPaletteResourceAt(PaletteBuffer *, int, unsigned char *resource);
+void CopyPalette(PaletteBuffer *, int, unsigned char *resource);
 void QueueCanvasToVram(CanvasSurface *, int, int);
 void CopyBufferRange(CanvasSurface *, int, int, int);
 void SetTilemapFormatAndSize(BgLayer *, int, int);
 void FillTilemapRange(BgLayer *, int);
-void SetupBgWithResource(BgLayer *, int, unsigned char *, int, int);
+void CopyTilemapCellRange(BgLayer *, int, unsigned char *, int, int);
 void QueueClearVramTile(int, int);
 int AddDisplayChild(PlayList *list, void *child);
 void SetSpriteAnimParams(void *widget, int palette, int characters, int);
@@ -57,7 +57,7 @@ void SetWidgetListVisibility(PlayList *, int);
 void AttachSpriteWidgetToVector(PlayList *list, PlayWidget *widgets, unsigned char *infos, int count,
                                 unsigned char *receiver, int palette, int characters, int);
 void SelectNextRoundEntry(PlayRoundList *);
-void SetSceneTimerFields(MicrogameRuntime *, int tempo);
+void SetRuntimeTempo(MicrogameRuntime *, int tempo);
 void StartPlayRound(MicrogamePlay *);
 }
 
@@ -116,10 +116,10 @@ extern "C" void StartPlaySession(MicrogamePlay *play) {
     screens[SCREEN_MAIN].bgScroll[2][1] = 0;
     screens[SCREEN_SUB].bgScroll[2][0] = 0;
     screens[SCREEN_SUB].bgScroll[2][1] = 0;
-    LoadPaletteResourceAt(gPalettes, 0x120, play->resources[0]);
-    LoadPaletteResourceAt(&gSubBgPalette, 0x120, play->resources[0]);
-    LoadPaletteResourceAt(&gMainObjPalette, 0x120, play->resources[1]);
-    LoadPaletteResourceAt(&gSubObjPalette, 0x120, play->resources[1]);
+    CopyPalette(gPalettes, 0x120, play->resources[0]);
+    CopyPalette(&gSubBgPalette, 0x120, play->resources[0]);
+    CopyPalette(&gMainObjPalette, 0x120, play->resources[1]);
+    CopyPalette(&gSubObjPalette, 0x120, play->resources[1]);
     if (gPlayMode == PLAY_MODE_SETS || gPlayMode == PLAY_MODE_SETS_TO_BOSS) {
         switch (gPlayRoundRule) {
         case 0: case 1: case 2: case 3: case 4:
@@ -132,8 +132,8 @@ extern "C" void StartPlaySession(MicrogamePlay *play) {
     SetTilemapFormatAndSize(&gMainBg2, 1, 0);
     SetTilemapFormatAndSize(&gSubBg0, 1, 0);
     SetTilemapFormatAndSize(&gSubBg2, 1, 0);
-    SetupBgWithResource(gBgLayers, 0, play->bgResources[2], 0x780, 0x600);
-    SetupBgWithResource(&gSubBg0, 0, play->bgResources[2], 0x180, 0x600);
+    CopyTilemapCellRange(gBgLayers, 0, play->bgResources[2], 0x780, 0x600);
+    CopyTilemapCellRange(&gSubBg0, 0, play->bgResources[2], 0x180, 0x600);
     FillTilemapRange(&gMainBg2, 0);
     FillTilemapRange(&gSubBg2, 0);
     gBgLayers[0].visible = 1;
@@ -280,7 +280,7 @@ extern "C" void StartPlaySession(MicrogamePlay *play) {
     play->fade.receiver = PLAY_CONTROL(play);
     play->fade.flag21 = 1;
     SelectNextRoundEntry(&play->rounds);
-    SetSceneTimerFields(&play->runtime, gPlayTempo);
+    SetRuntimeTempo(&play->runtime, gPlayTempo);
     ((PlaySceneObject *)play)->prepareSession();
     StartPlayRound(play);
 }

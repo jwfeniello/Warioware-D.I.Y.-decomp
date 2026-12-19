@@ -4,28 +4,28 @@
 #define gNoCallback target_020bfc00
 #define StartDisplayFade target_02012198
 #define StartSceneBase target_0203566c
-#define InitComicPlayerDisplay target_021de9d8
+#define SetUpComicPlayer target_021de9d8
 /* NAMES END */
 #include "wwdiy/comic_player.h"
 
 extern SceneCallback gNoCallback;
 void StartDisplayFade(void *, int, int, int, unsigned char);
 void StartSceneBase(void);
-void InitComicPlayerDisplay(ComicPlayer *);   /* func_ov028_021de9d8, the display setup */
+void SetUpComicPlayer(ComicPlayer *);   /* func_ov028_021de9d8, the display setup */
 
 /* A scene virtual function: sets up the prompt controls and the display,
  * then fades in. StartSceneBase gets the scene in r0
  * from the entry, as the retail code does. */
 void InitSceneFadeAndResetPos_021de8dc(ComicPlayer *scene) {
     StartSceneBase();
-    InitComicPlayerDisplay(scene);
+    SetUpComicPlayer(scene);
     StartDisplayFade(&scene->fade, COMIC_FADE_IN, COMIC_FADE_COLOR, 1, 1U);
     scene->fade.done = gNoCallback;
 }
 
 /* A scene virtual function: sets up the display and fades in. */
 void InitSceneFadeAndResetPos_021de988(ComicPlayer *scene) {
-    InitComicPlayerDisplay(scene);
+    SetUpComicPlayer(scene);
     StartDisplayFade(&scene->fade, COMIC_FADE_IN, COMIC_FADE_COLOR, 1, 1U);
     scene->fade.done = gNoCallback;
 }

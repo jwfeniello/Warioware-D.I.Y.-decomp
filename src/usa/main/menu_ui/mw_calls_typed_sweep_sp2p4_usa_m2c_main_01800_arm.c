@@ -4,30 +4,31 @@
 #define DestructSprite target_02012898
 #define DestructDisplayContainer target_02012908
 #define DestroyArray target_020b6020
-#define DestroySoundHandle target_02005b70
+#define DestructSoundPlayer target_02005b70
 #define DestructDisplayContainerBase target_02011b80
 #define ReleaseShelf target_0203dc58
 #define DestructShelfMedia target_0203d6e4
+#define gShelfVtable target_020c1d70
 #define OperatorDelete_02002878 target_02002878
 /* NAMES END */
 #include "wwdiy/menu_ui.h"
 
 void OperatorDelete_02002878();
-void DestroySoundHandle();
+void DestructSoundPlayer();
 void DestructDisplayContainerBase();
 void DestructSprite();
 void DestructDisplayContainer();
 void ReleaseShelf();
 void DestroyArray();
 int DestructShelfMedia();
-extern int target_020c1d70;        /* CShelf's vtable */
+extern int gShelfVtable;        /* CShelf's vtable */
 
 /* Destroys a shelf (CShelf): releases what it loaded, then its members in
  * reverse order of construction. */
 Shelf *DestructShelf(Shelf *shelf) {
-    shelf->list.vtable = &target_020c1d70;
+    shelf->list.vtable = &gShelfVtable;
     ReleaseShelf();
-    DestroySoundHandle(shelf->sound);
+    DestructSoundPlayer(shelf->sound);
     DestructSprite(&shelf->slotMark);
     DestructSprite(&shelf->extraSlotButton);
     DestructSprite(&shelf->sprite9534);
@@ -43,9 +44,9 @@ Shelf *DestructShelf(Shelf *shelf) {
 
 /* The same, and frees the shelf (the deleting destructor). */
 Shelf *DestructShelfDeleting(Shelf *shelf) {
-    shelf->list.vtable = &target_020c1d70;
+    shelf->list.vtable = &gShelfVtable;
     ReleaseShelf();
-    DestroySoundHandle(shelf->sound);
+    DestructSoundPlayer(shelf->sound);
     DestructSprite(&shelf->slotMark);
     DestructSprite(&shelf->extraSlotButton);
     DestructSprite(&shelf->sprite9534);

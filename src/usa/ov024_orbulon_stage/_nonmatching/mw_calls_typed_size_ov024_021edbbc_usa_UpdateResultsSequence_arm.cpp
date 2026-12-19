@@ -7,15 +7,15 @@
 #define gScreens target_020c94f4
 #define PlaySoundIfEnabled target_02005b84
 #define QueueObjCharData target_0200b1c0
-#define LoadSceneBackgroundCharData target_02008a28
-#define LoadTileResourceAt target_02008fac
+#define LoadCharacterGraphicsMemory target_02008a28
+#define CopyWholeTilemap target_02008fac
 #define SetOrbulonMainBg1 target_021ef100
 #define SetOrbulonMainBg2 target_021ef200
 #define SetOrbulonSubBg1 target_021ef180
 #define SetOrbulonSubBg2 target_021ef2e0
 #define ScrollOrbulonSky target_021ef5f8
 #define SetOrbulonHeight target_021eef68
-#define IsTouchDown target_020059d8
+#define WasTouchPressed target_020059d8
 #define PlaySoundEffect target_02005ba4
 #define StopSoundEffect target_02005bb0
 #define ClearMotion target_0200d814
@@ -33,7 +33,7 @@ void SetOrbulonSubBg1(OrbulonStage *, int picture);
 void SetOrbulonSubBg2(OrbulonStage *, int picture);
 void ScrollOrbulonSky(OrbulonStage *, int scroll);
 void SetOrbulonHeight(OrbulonStage *, int score);
-int IsTouchDown(void *touchInput);  // nonzero: the screen is touched, probably
+int WasTouchPressed(void *touchInput);  // nonzero: the screen is touched, probably
 void PlaySoundEffect(void *, int);
 void StopSoundEffect(void *, int);
 void PlaySoundIfEnabled(void *, int);
@@ -42,8 +42,8 @@ void SetControlVisibility(void *, int);
 int GetPaletteIndexForTarget(int target);
 void LoadPaletteFromBuffer(PaletteBuffer *, const void *, int);
 void QueueObjCharData(void *, int engine, void *, int, int);
-void LoadSceneBackgroundCharData(int target, void *, int, int);
-void LoadTileResourceAt(BgLayer *, int, BgLayer *);
+void LoadCharacterGraphicsMemory(int target, void *, int, int);
+void CopyWholeTilemap(BgLayer *, int, BgLayer *);
 void ClearMotion(void *);
 void PushShownMotionKeyframe(void *, int frame, int animation, int x, int y, int curve);
 }
@@ -88,7 +88,7 @@ extern "C" void OrbulonStage_UpdateLevelUp(OrbulonStage *stage, int time)
         break;
     case ORBULON_LEVEL_UP_NEWS: {
         phaseTicks = ticks - NEWS_START;
-        if (stage->newsTouched == 0 && IsTouchDown(&gTouchInput) != 0) {
+        if (stage->newsTouched == 0 && WasTouchPressed(&gTouchInput) != 0) {
             stage->newsTouched = 1;
             PlaySoundEffect(stage->sound, ORBULON_SOUND_NEWS);
             SetSpriteAnimationIndex(stage->professor.image, ORBULON_NEWS_PROFESSOR_POINTS);
@@ -131,10 +131,10 @@ extern "C" void OrbulonStage_UpdateLevelUp(OrbulonStage *stage, int time)
             QueueObjCharData(&gOamSystem, GRAPHICS_MAIN_ENGINE, gOrbulonNewsSpriteTiles, 0, 1);
             LoadPaletteFromBuffer(STAGE_PALETTE(TARGET_MAIN_BG), gOrbulonNewsPalette, 0);
             LoadPaletteFromBuffer(STAGE_PALETTE(TARGET_SUB_BG), gOrbulonNewsPalette, 0);
-            LoadSceneBackgroundCharData(TARGET_MAIN_BG2, gOrbulonNewsMainTiles, 0, 1);
-            LoadTileResourceAt(&gMainBg2, 0, &stage->newsMainScreen);
-            LoadSceneBackgroundCharData(TARGET_SUB_BG2, gOrbulonNewsSubTiles, 0, 1);
-            LoadTileResourceAt(&gSubBg2, 0, &stage->newsSubScreen);
+            LoadCharacterGraphicsMemory(TARGET_MAIN_BG2, gOrbulonNewsMainTiles, 0, 1);
+            CopyWholeTilemap(&gMainBg2, 0, &stage->newsMainScreen);
+            LoadCharacterGraphicsMemory(TARGET_SUB_BG2, gOrbulonNewsSubTiles, 0, 1);
+            CopyWholeTilemap(&gSubBg2, 0, &stage->newsSubScreen);
             stage->shownMainBg2 = ORBULON_NO_PICTURE;
             stage->shownSubBg2 = ORBULON_NO_PICTURE;
             stage->levelUpPhase = ORBULON_LEVEL_UP_NEWS;

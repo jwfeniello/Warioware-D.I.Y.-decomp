@@ -1,17 +1,17 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GetLinkErrorMessage ov005_021ff998_usa_ast
 #define gMpMgr target_021a2b34
-#define HasTransferField0C target_0201daf4
-#define GetTransferStateByte target_0201dc54
-#define GetTransferChannelMode target_0201dc78
-#define CountActiveChannels target_0201e204
+#define AreMpBuffersAllocated target_0201daf4
+#define IsMpSessionBusy target_0201dc54
+#define GetMpError target_0201dc78
+#define CountMpConnections target_0201e204
 /* NAMES END */
 #include "wwdiy/center_exchange.h"
 extern void *gMpMgr;
-int HasTransferField0C();              /* MpMgr.wmBuffer: the session is set up */
-int GetTransferStateByte();            /* resetting after an error */
-int GetTransferChannelMode();          /* MpMgr.error */
-unsigned int CountActiveChannels();
+int AreMpBuffersAllocated();              /* MpMgr.wmBuffer: the session is set up */
+int IsMpSessionBusy();            /* resetting after an error */
+int GetMpError();          /* MpMgr.error */
+unsigned int CountMpConnections();
 
 /* What is wrong with the wireless link, as a message id, or -1: "Cannot
  * perform DS Wireless Communications." after a fatal error, "Connection was
@@ -31,15 +31,15 @@ int GetLinkErrorMessage(CenterScene *scene)
   partnerNeeded = scene->watchesLinkInput;
   partnerGone = 0;
   failed = 0;
-  if (GetTransferStateByte(session) != 0)
+  if (IsMpSessionBusy(session) != 0)
   {
     return -1;
   }
-  if (HasTransferField0C(session) == 0)
+  if (AreMpBuffersAllocated(session) == 0)
   {
     return CENTER_MESSAGE(0x7B);
   }
-  error = GetTransferChannelMode(session);
+  error = GetMpError(session);
   switch (error)
   {
     case 5:
@@ -52,7 +52,7 @@ int GetLinkErrorMessage(CenterScene *scene)
       fatal = 1;
       break;
   }
-  if (CountActiveChannels(session) < 2U)
+  if (CountMpConnections(session) < 2U)
   {
     partnerGone = 1;
   }

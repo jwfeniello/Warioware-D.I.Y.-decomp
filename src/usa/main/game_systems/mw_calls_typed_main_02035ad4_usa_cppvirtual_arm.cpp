@@ -2,8 +2,8 @@
 #define DestroySceneWidgetResources main_02035ad4_usa_cppvirtual
 #define ReleaseImageBuffer target_01ff8364
 #define FreeHeapLocked target_0200274c
-#define ReleaseTileBuffer target_02008dec
-#define DestroyTextControl target_02043798
+#define ReleaseTilemapCells target_02008dec
+#define ReleaseMessageWindow target_02043798
 #define ReleaseTutorialBalloon target_02044530
 /* NAMES END */
 #include "wwdiy/scene.h"
@@ -22,8 +22,8 @@ struct ListMethods {
 };
 extern "C" void ReleaseImageBuffer(...);
 extern "C" void FreeHeapLocked(void *);
-extern "C" void ReleaseTileBuffer(...);
-extern "C" void DestroyTextControl(...);
+extern "C" void ReleaseTilemapCells(...);
+extern "C" void ReleaseMessageWindow(...);
 extern "C" void ReleaseTutorialBalloon(...);
 
 // Frees what the scene base loaded: the message bar's canvases and
@@ -33,9 +33,9 @@ extern "C" void DestroySceneWidgetResources(SceneBase *scene)
 {
   ReleaseImageBuffer(&scene->barImages[0]);
   ReleaseImageBuffer(&scene->barImages[1]);
-  ReleaseTileBuffer(scene->barTilemap);
+  ReleaseTilemapCells(scene->barTilemap);
   ((ListMethods *)&scene->promptList)->release();
-  DestroyTextControl(scene->messageWindow);
+  ReleaseMessageWindow(scene->messageWindow);
   ReleaseTutorialBalloon(scene->panel);
   if (scene->sprites.files[0] != 0) {
     FreeHeapLocked(scene->sprites.files[0]);

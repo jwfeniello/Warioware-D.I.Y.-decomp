@@ -5,7 +5,7 @@
 #define CopyOptionButtonTiles target_021f8630
 #define gBgLayers target_021a0ad0
 #define FillTilemapRange target_02008e20
-#define LoadTileResourceAt target_02008fac
+#define CopyWholeTilemap target_02008fac
 #define FillTilemapSequence target_02009770
 /* NAMES END */
 typedef unsigned int u32;
@@ -16,7 +16,7 @@ extern u8 gScreens[];   /* background layer settings */
 extern u8 gBgLayers[];   /* main-screen tile layer */
 extern u8 target_021a0b0c[];   /* second main-screen tile layer */
 extern void FillTilemapRange();
-extern void LoadTileResourceAt();
+extern void CopyWholeTilemap();
 extern void FillTilemapSequence();
 extern void ClearOptionButtonTiles();
 extern void CopyOptionButtonTiles();
@@ -31,7 +31,7 @@ void DrawRuleIconSlotsTilemap(MicrogameEditor *editor, int count, u8 *used)
 {
   int slot;
 
-  LoadTileResourceAt(((void *)gBgLayers), 0, editor->tilemaps[5]);
+  CopyWholeTilemap(((void *)gBgLayers), 0, editor->tilemaps[5]);
   FillTilemapRange(((void *)target_021a0b0c), 0);
   FillTilemapSequence(((void *)target_021a0b0c), 2u, 4, 0xB001u, 28u, 20u);
   (*(u32 *)(gScreens + 0x64)) = 2;

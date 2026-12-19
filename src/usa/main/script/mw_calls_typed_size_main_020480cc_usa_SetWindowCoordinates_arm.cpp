@@ -4,19 +4,19 @@
 #define ReadScriptS32 target_0204ce94
 #define gScriptCommand target_021cc998
 /* NAMES END */
-#include "generated/script_command.h"
+#include "wwdiy/script_commands.h"
 
-extern "C" {
-void SelectMaskWindow(u8 *, int, int);
-}
+extern "C" void SelectMaskWindow(MenuMask *mask, int screen, int window);
 
-extern "C" int ScriptCmdMaskWindow(u8 *script) {
-  if (*(u8 **)(script + 0x124)) {
+/* SCRIPT_OP_MASK_WINDOW: says which hardware window the spotlight mask uses.
+ * Operands: the screen (16 main, 32 sub) and the window. */
+extern "C" int ScriptCmdMaskWindow(EventProc *proc) {
+  if (proc->mask) {
     u8 *command = (u8 *)&gScriptCommand;
-    int x = 0, y = 0;
-    ReadScriptS32(script, &x, command + 4);
-    ReadScriptS32(script, &y, command + 12);
-    SelectMaskWindow(*(u8 **)(script + 0x124), x, y);
+    int screen = 0, window = 0;
+    ReadScriptS32(proc, &screen, SCRIPT_OPERAND(command, 0));
+    ReadScriptS32(proc, &window, SCRIPT_OPERAND(command, 1));
+    SelectMaskWindow(proc->mask, screen, window);
   }
   return 1;
 }

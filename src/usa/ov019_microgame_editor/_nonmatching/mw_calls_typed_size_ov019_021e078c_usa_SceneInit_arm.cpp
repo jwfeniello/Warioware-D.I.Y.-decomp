@@ -18,8 +18,8 @@
 #define SetSlideOutLeft target_0200f580
 #define StartWidgetMotionSequence target_0200f8c0
 #define SetTileLayer target_02016854
-#define GetAbsoluteX target_0200eed4
-#define GetAbsoluteY target_0200eeec
+#define GetDisplayObjectX target_0200eed4
+#define GetDisplayObjectY target_0200eeec
 #define IsSaveFlag2ClearOrEditLocked target_02039dbc
 #define LoadCellBankFile target_0200b288
 #define LoadAnimationBankFile target_0200b360
@@ -32,7 +32,7 @@
 #define LoadObjCharFile target_0200aff0
 #define LoadMessageBank target_0200c2e0
 #define JumpMotionToEnd target_0200d49c
-#define StartAnimationSimple target_0200d730
+#define PushAnimationChangeKeyframe target_0200d730
 #define StartWidgetMotionToPosition target_0200f190
 #define MoveLeftThen target_0200f3b4
 #define SetSlideOutDown target_0200f53c
@@ -55,6 +55,23 @@
 #define gSound target_020ca010
 #define gSubBg3 target_021a0b5c
 #define gEditLock target_021a2c24
+#define InitMicrogameEditorScene_data_02208a3c target_02208a3c
+#define InitMicrogameEditorScene_data_02208a7c target_02208a7c
+#define InitMicrogameEditorScene_data_02208abc target_02208abc
+#define InitMicrogameEditorScene_data_02208afc target_02208afc
+#define InitMicrogameEditorScene_data_02208b3c target_02208b3c
+#define InitMicrogameEditorScene_data_02208b7c target_02208b7c
+#define InitMicrogameEditorScene_data_02208bfc target_02208bfc
+#define InitMicrogameEditorScene_data_02208c7c target_02208c7c
+#define InitMicrogameEditorScene_data_02208d3c target_02208d3c
+#define InitMicrogameEditorScene_data_02208e3c target_02208e3c
+#define InitMicrogameEditorScene_data_02208f7c target_02208f7c
+#define InitMicrogameEditorScene_data_022090bc target_022090bc
+#define InitMicrogameEditorScene_data_022091fc target_022091fc
+#define InitMicrogameEditorScene_data_0220933c target_0220933c
+#define InitMicrogameEditorScene_data_022094bc target_022094bc
+#define InitMicrogameEditorScene_data_0220967c target_0220967c
+#define InitMicrogameEditorScene_data_0220993c target_0220993c
 #define gAreaControlLayout target_0220be70
 #define gPositionControlLayout target_0220c038
 #define gRowButtonLayout target_0220c2f0
@@ -70,6 +87,33 @@
 #define gEditorToolbarLayout target_0220d9b0
 #define gEditorObjectButtonLayout target_0220e130
 #define gArtButtonLayout target_0220e930
+#define gMicrogameEditorFolder target_0220f170
+#define str_GTCEB_NCGR_P target_0220f17c
+#define str_GTCEO0_NCLR target_0220f18c
+#define str_GTCE0_NSCR target_0220f198
+#define str_GTCEOB_NCGR_P target_0220f1a4
+#define str_GTCEOT_NCGR_P target_0220f1b4
+#define str_GTCET_NCER target_0220f1c4
+#define str_GTCET_NANR target_0220f1d0
+#define str_GTCEB_NCER target_0220f1dc
+#define str_GTCEB_NANR target_0220f1e8
+#define str_GTCEBParts_NCGR_P target_0220f1f4
+#define str_GTCEOTab_NCGR_P target_0220f208
+#define str_GTCEBack0_NSCR target_0220f218
+#define str_GTCEBack1_NSCR target_0220f228
+#define str_GTCEBack2_NSCR target_0220f238
+#define str_GTCEBack3_NSCR target_0220f248
+#define str_GTCESel0_NSCR target_0220f258
+#define str_GTCESel1_NSCR target_0220f268
+#define str_GTCESel6_NSCR target_0220f278
+#define str_GTCESel7_NSCR target_0220f288
+#define str_GTCEPlace1_NSCR target_0220f298
+#define str_Menu_Misc_ov019 target_0220f2a8
+#define str_MBaseBWindow1_NCGR target_0220f2b4
+#define str_MBaseOCanvasBg_NCGR_P_ov019 target_0220f2c8
+#define str_MBaseWindow1_NSCR_ov019 target_0220f2e0
+#define str_MBaseWindow2_NSCR_ov019 target_0220f2f4
+#define str_MBaseWindow3_NSCR target_0220f308
 #define FillCanvas target_01ff8398
 #define FillCanvasRect target_01ff842c
 #define WritePackedTileRegion target_01ff8bc4
@@ -80,25 +124,25 @@
 #define LoadCharacterGraphicsFile target_020088e0
 #define ResetBackgroundLayers target_02009b20
 #define ResetAllBackgroundLayers target_02009bc8
-#define SetAnimationTotalDuration target_0200ac00
+#define FinishSpriteImageAnimation target_0200ac00
 #define ClearMotion target_0200d814
 #define MoveDisplayObjectTo target_0200f084
-#define MoveDownThen target_0200f388
+#define MoveDisplayObjectSidewaysThen target_0200f388
 #define SetDiagonalSlideOutMotion target_0200f558
 #define SetSlideInFromTop target_0200f5a4
 #define AttachSpriteWidgetToVector target_020114b0
 #define SetChildrenReceiver target_020116e0
 #define StartDisplayFade target_02012198
-#define RebuildObjectAnimationTiles target_020343ac
+#define ReloadMicrogameDisplayArt target_020343ac
 #define InitializeScenePromptControls target_02035678
 #define LoadSceneExtendedPalettes target_02035b5c
 #define DrawWorkCreationTitle target_02037518
 #define InitializePromptTextLayers target_02038e58
-#define SetPromptTextImmediate target_02039814
+#define ShowBarTextThenDefault target_02039814
 #define SlideHelpTextOut target_0203984c
 #define FinishHelpTextSlide target_02039934
 #define SetUpSceneBalloon target_02039d9c
-#define HideControlAndRefresh target_02045e50
+#define HideMask target_02045e50
 #define SetUpEventProcSprite target_02046ca8
 #define SelectEditorObjectsTab target_021e8338
 #define SetEditorPlaybackSpeedWidget target_021e9a38
@@ -141,8 +185,8 @@ struct DispatchSlot14 {
     virtual void method_13();
     virtual int method_14(...);
 };
-extern "C" s16 GetAbsoluteX(...);
-extern "C" s16 GetAbsoluteY(...);
+extern "C" s16 GetDisplayObjectX(...);
+extern "C" s16 GetDisplayObjectY(...);
 extern "C" s32 NextMicrogameRandomValue(...);
 extern "C" s32 LoadCanvasCharFileWithFormat(...);
 extern "C" s32 LoadCanvasCharFile(...);
@@ -166,23 +210,23 @@ extern "C" u8 gSubBg3[];
 extern "C" u8 gMessageBank[];
 extern "C" u8 gEditLock[];
 extern "C" u8 gSaveWriteRecord[];
-extern "C" u8 target_02208a3c[];
-extern "C" u8 target_02208a7c[];
-extern "C" u8 target_02208abc[];
-extern "C" u8 target_02208afc[];
-extern "C" u8 target_02208b3c[];
-extern "C" u8 target_02208b7c[];
-extern "C" u8 target_02208bfc[];
-extern "C" u8 target_02208c7c[];
-extern "C" u8 target_02208d3c[];
-extern "C" u8 target_02208e3c[];
-extern "C" u8 target_02208f7c[];
-extern "C" u8 target_022090bc[];
-extern "C" u8 target_022091fc[];
-extern "C" u8 target_0220933c[];
-extern "C" u8 target_022094bc[];
-extern "C" u8 target_0220967c[];
-extern "C" u8 target_0220993c[];
+extern "C" u8 InitMicrogameEditorScene_data_02208a3c[];
+extern "C" u8 InitMicrogameEditorScene_data_02208a7c[];
+extern "C" u8 InitMicrogameEditorScene_data_02208abc[];
+extern "C" u8 InitMicrogameEditorScene_data_02208afc[];
+extern "C" u8 InitMicrogameEditorScene_data_02208b3c[];
+extern "C" u8 InitMicrogameEditorScene_data_02208b7c[];
+extern "C" u8 InitMicrogameEditorScene_data_02208bfc[];
+extern "C" u8 InitMicrogameEditorScene_data_02208c7c[];
+extern "C" u8 InitMicrogameEditorScene_data_02208d3c[];
+extern "C" u8 InitMicrogameEditorScene_data_02208e3c[];
+extern "C" u8 InitMicrogameEditorScene_data_02208f7c[];
+extern "C" u8 InitMicrogameEditorScene_data_022090bc[];
+extern "C" u8 InitMicrogameEditorScene_data_022091fc[];
+extern "C" u8 InitMicrogameEditorScene_data_0220933c[];
+extern "C" u8 InitMicrogameEditorScene_data_022094bc[];
+extern "C" u8 InitMicrogameEditorScene_data_0220967c[];
+extern "C" u8 InitMicrogameEditorScene_data_0220993c[];
 extern "C" u8 target_02209c3c[];
 extern "C" u8 gMicrogameEditorCallbacks[];
 extern "C" u8 gAreaControlLayout[];
@@ -201,33 +245,33 @@ extern "C" u8 gRuleItemButtonLayout[];
 extern "C" u8 gEditorToolbarLayout[];
 extern "C" u8 gEditorObjectButtonLayout[];
 extern "C" u8 gArtButtonLayout[];
-extern "C" u8 target_0220f170[];  /* Menu/GTC */
-extern "C" u8 target_0220f17c[];  /* GTCEB.NCGR.P */
-extern "C" u8 target_0220f18c[];  /* GTCEO0.NCLR */
-extern "C" u8 target_0220f198[];  /* GTCE0.NSCR */
-extern "C" u8 target_0220f1a4[];  /* GTCEOB.NCGR.P */
-extern "C" u8 target_0220f1b4[];  /* GTCEOT.NCGR.P */
-extern "C" u8 target_0220f1c4[];  /* GTCET.NCER */
-extern "C" u8 target_0220f1d0[];  /* GTCET.NANR */
-extern "C" u8 target_0220f1dc[];  /* GTCEB.NCER */
-extern "C" u8 target_0220f1e8[];  /* GTCEB.NANR */
-extern "C" u8 target_0220f1f4[];  /* GTCEBParts.NCGR.P */
-extern "C" u8 target_0220f208[];  /* GTCEOTab.NCGR.P */
-extern "C" u8 target_0220f218[];  /* GTCEBack0.NSCR */
-extern "C" u8 target_0220f228[];  /* GTCEBack1.NSCR */
-extern "C" u8 target_0220f238[];  /* GTCEBack2.NSCR */
-extern "C" u8 target_0220f248[];  /* GTCEBack3.NSCR */
-extern "C" u8 target_0220f258[];  /* GTCESel0.NSCR */
-extern "C" u8 target_0220f268[];  /* GTCESel1.NSCR */
-extern "C" u8 target_0220f278[];  /* GTCESel6.NSCR */
-extern "C" u8 target_0220f288[];  /* GTCESel7.NSCR */
-extern "C" u8 target_0220f298[];  /* GTCEPlace1.NSCR */
-extern "C" u8 target_0220f2a8[];  /* Menu/Misc */
-extern "C" u8 target_0220f2b4[];  /* MBaseBWindow1.NCGR */
-extern "C" u8 target_0220f2c8[];  /* MBaseOCanvasBg.NCGR.P */
-extern "C" u8 target_0220f2e0[];  /* MBaseWindow1.NSCR */
-extern "C" u8 target_0220f2f4[];  /* MBaseWindow2.NSCR */
-extern "C" u8 target_0220f308[];  /* MBaseWindow3.NSCR */
+extern "C" u8 gMicrogameEditorFolder[];  /* Menu/GTC */
+extern "C" u8 str_GTCEB_NCGR_P[];  /* GTCEB.NCGR.P */
+extern "C" u8 str_GTCEO0_NCLR[];  /* GTCEO0.NCLR */
+extern "C" u8 str_GTCE0_NSCR[];  /* GTCE0.NSCR */
+extern "C" u8 str_GTCEOB_NCGR_P[];  /* GTCEOB.NCGR.P */
+extern "C" u8 str_GTCEOT_NCGR_P[];  /* GTCEOT.NCGR.P */
+extern "C" u8 str_GTCET_NCER[];  /* GTCET.NCER */
+extern "C" u8 str_GTCET_NANR[];  /* GTCET.NANR */
+extern "C" u8 str_GTCEB_NCER[];  /* GTCEB.NCER */
+extern "C" u8 str_GTCEB_NANR[];  /* GTCEB.NANR */
+extern "C" u8 str_GTCEBParts_NCGR_P[];  /* GTCEBParts.NCGR.P */
+extern "C" u8 str_GTCEOTab_NCGR_P[];  /* GTCEOTab.NCGR.P */
+extern "C" u8 str_GTCEBack0_NSCR[];  /* GTCEBack0.NSCR */
+extern "C" u8 str_GTCEBack1_NSCR[];  /* GTCEBack1.NSCR */
+extern "C" u8 str_GTCEBack2_NSCR[];  /* GTCEBack2.NSCR */
+extern "C" u8 str_GTCEBack3_NSCR[];  /* GTCEBack3.NSCR */
+extern "C" u8 str_GTCESel0_NSCR[];  /* GTCESel0.NSCR */
+extern "C" u8 str_GTCESel1_NSCR[];  /* GTCESel1.NSCR */
+extern "C" u8 str_GTCESel6_NSCR[];  /* GTCESel6.NSCR */
+extern "C" u8 str_GTCESel7_NSCR[];  /* GTCESel7.NSCR */
+extern "C" u8 str_GTCEPlace1_NSCR[];  /* GTCEPlace1.NSCR */
+extern "C" u8 str_Menu_Misc_ov019[];  /* Menu/Misc */
+extern "C" u8 str_MBaseBWindow1_NCGR[];  /* MBaseBWindow1.NCGR */
+extern "C" u8 str_MBaseOCanvasBg_NCGR_P_ov019[];  /* MBaseOCanvasBg.NCGR.P */
+extern "C" u8 str_MBaseWindow1_NSCR_ov019[];  /* MBaseWindow1.NSCR */
+extern "C" u8 str_MBaseWindow2_NSCR_ov019[];  /* MBaseWindow2.NSCR */
+extern "C" u8 str_MBaseWindow3_NSCR[];  /* MBaseWindow3.NSCR */
 extern "C" void InitCanvasSurface(...);
 extern "C" void FillCanvas(...);
 extern "C" void FillCanvasRect(...);
@@ -245,16 +289,16 @@ extern "C" void LoadScreenTilemap(...);
 extern "C" void ResetBackgroundLayers(...);
 extern "C" void ResetAllBackgroundLayers(...);
 extern "C" void SetSpriteAnimationIndex(...);
-extern "C" void SetAnimationTotalDuration(...);
+extern "C" void FinishSpriteImageAnimation(...);
 extern "C" void LoadObjCharFile(...);
 extern "C" void LoadMessageBank(...);
 extern "C" void JumpMotionToEnd(...);
-extern "C" void StartAnimationSimple(...);
+extern "C" void PushAnimationChangeKeyframe(...);
 extern "C" void ClearMotion(...);
 extern "C" void SetControlVisibility(...);
 extern "C" void MoveDisplayObjectTo(...);
 extern "C" void StartWidgetMotionToPosition(...);
-extern "C" void MoveDownThen(...);
+extern "C" void MoveDisplayObjectSidewaysThen(...);
 extern "C" void MoveLeftThen(...);
 extern "C" void SetSlideOutDown(...);
 extern "C" void SetDiagonalSlideOutMotion(...);
@@ -274,16 +318,16 @@ extern "C" void SetEntryAnimation(...);
 extern "C" void StartDisplayFade(...);
 extern "C" void SetTileLayer(...);
 extern "C" void SetMicrogameDisplayGame(...);
-extern "C" void RebuildObjectAnimationTiles(...);
+extern "C" void ReloadMicrogameDisplayArt(...);
 extern "C" void InitializeScenePromptControls(...);
 extern "C" void LoadSceneExtendedPalettes(...);
 extern "C" void DrawWorkCreationTitle(...);
 extern "C" void InitializePromptTextLayers(...);
-extern "C" void SetPromptTextImmediate(...);
+extern "C" void ShowBarTextThenDefault(...);
 extern "C" void SlideHelpTextOut(...);
 extern "C" void FinishHelpTextSlide(...);
 extern "C" void SetUpSceneBalloon(...);
-extern "C" void HideControlAndRefresh(...);
+extern "C" void HideMask(...);
 extern "C" void SetUpEventProcSprite(...);
 extern "C" void SelectEditorObjectsTab(...);
 extern "C" void SetEditorPlaybackSpeedWidget(...);
@@ -386,43 +430,43 @@ extern "C" void InitMicrogameEditorScene(u8 *scene)
   SetTilemapFormatAndSize((u32)&gSubBg1, 1, 0);
   SetTilemapFormatAndSize((u32)gSubBg3, 2, 0);
   ResetAllBackgroundLayers();
-  SetRomDirectory((u32)target_0220f170);
-  LoadCharacterGraphicsFile(0x34, (u32)target_0220f17c, 0, 1);
-  LoadPaletteFileForTarget((u32)gPalettes, 0x38, (u32)target_0220f18c, 0);
+  SetRomDirectory((u32)gMicrogameEditorFolder);
+  LoadCharacterGraphicsFile(0x34, (u32)str_GTCEB_NCGR_P, 0, 1);
+  LoadPaletteFileForTarget((u32)gPalettes, 0x38, (u32)str_GTCEO0_NCLR, 0);
   LoadEditorBackgrounds(scene, 1);
-  LoadScreenTilemap((u32)gBgLayers, (u32)target_0220f198, 0, 0);
-  LoadObjCharFile(0x10, (u32)target_0220f1a4, 0, 1);
-  LoadObjCharFile(0x20, (u32)target_0220f1b4, 0, 1);
-  ptr = (u8 *)(LoadCellBankFile((int)AT(words24C8[4]), (u32)target_0220f1c4, 0));
+  LoadScreenTilemap((u32)gBgLayers, (u32)str_GTCE0_NSCR, 0, 0);
+  LoadObjCharFile(0x10, (u32)str_GTCEOB_NCGR_P, 0, 1);
+  LoadObjCharFile(0x20, (u32)str_GTCEOT_NCGR_P, 0, 1);
+  ptr = (u8 *)(LoadCellBankFile((int)AT(words24C8[4]), (u32)str_GTCET_NCER, 0));
   *(u8 **)AT(words24C8) = ptr;
-  ptr = (u8 *)(LoadAnimationBankFile((int)AT(words24C8[5]), (u32)target_0220f1d0, 0));
+  ptr = (u8 *)(LoadAnimationBankFile((int)AT(words24C8[5]), (u32)str_GTCET_NANR, 0));
   *(u8 **)AT(words24C8[1]) = ptr;
-  ptr = (u8 *)(LoadCellBankFile((int)AT(words24C8[6]), (u32)target_0220f1dc, 0));
+  ptr = (u8 *)(LoadCellBankFile((int)AT(words24C8[6]), (u32)str_GTCEB_NCER, 0));
   *(u8 **)AT(words24C8[2]) = ptr;
-  ptr = (u8 *)(LoadAnimationBankFile((int)AT(words24C8[7]), (u32)target_0220f1e8, 0));
+  ptr = (u8 *)(LoadAnimationBankFile((int)AT(words24C8[7]), (u32)str_GTCEB_NANR, 0));
   *(u8 **)AT(words24C8[3]) = ptr;
   ClearVramTile(0x14, 0);
   ClearVramTile(0x17, 0);
   ClearVramTile(0x27, 0);
   ClearVramTile(0x27, 1);
-  LoadCanvasCharFileWithFormat(AT(images), (u32)target_0220f1f4, 0, 1);
-  LoadCanvasCharFile(AT(images[2]), (u32)target_0220f208, 0, 1);
+  LoadCanvasCharFileWithFormat(AT(images), (u32)str_GTCEBParts_NCGR_P, 0, 1);
+  LoadCanvasCharFile(AT(images[2]), (u32)str_GTCEOTab_NCGR_P, 0, 1);
   InitCanvasSurface(AT(images2848[2]), 4, 4);
-  LoadScreenTilemap(AT(tilemaps), (u32)target_0220f218, 0, 0);
-  LoadScreenTilemap(AT(tilemaps[1]), (u32)target_0220f228, 0, 0);
-  LoadScreenTilemap(AT(tilemaps[2]), (u32)target_0220f238, 0, 0);
-  LoadScreenTilemap(AT(tilemaps[3]), (u32)target_0220f248, 0, 0);
-  LoadScreenTilemap(AT(tilemaps[4]), (u32)target_0220f258, 0, 0);
-  LoadScreenTilemap(AT(tilemaps[5]), (u32)target_0220f268, 0, 0);
-  LoadScreenTilemap(AT(tilemaps[6]), (u32)target_0220f278, 0, 0);
-  LoadScreenTilemap(AT(tilemaps[7]), (u32)target_0220f288, 0, 0);
-  LoadScreenTilemap(AT(tilemaps[8]), (u32)target_0220f298, 0, 0);
-  SetRomDirectory((u32)target_0220f2a8);
-  LoadCanvasCharFileWithFormat(AT(images[1]), (u32)target_0220f2b4, 0, 0);
-  LoadCanvasCharFileWithFormat(AT(images2848[3]), (u32)target_0220f2c8, 0, 1);
-  LoadScreenTilemap(AT(tilemaps[9]), (u32)target_0220f2e0, 0, 0);
-  LoadScreenTilemap(AT(tilemaps[10]), (u32)target_0220f2f4, 0, 0);
-  LoadScreenTilemap(AT(tilemaps[11]), (u32)target_0220f308, 0, 0);
+  LoadScreenTilemap(AT(tilemaps), (u32)str_GTCEBack0_NSCR, 0, 0);
+  LoadScreenTilemap(AT(tilemaps[1]), (u32)str_GTCEBack1_NSCR, 0, 0);
+  LoadScreenTilemap(AT(tilemaps[2]), (u32)str_GTCEBack2_NSCR, 0, 0);
+  LoadScreenTilemap(AT(tilemaps[3]), (u32)str_GTCEBack3_NSCR, 0, 0);
+  LoadScreenTilemap(AT(tilemaps[4]), (u32)str_GTCESel0_NSCR, 0, 0);
+  LoadScreenTilemap(AT(tilemaps[5]), (u32)str_GTCESel1_NSCR, 0, 0);
+  LoadScreenTilemap(AT(tilemaps[6]), (u32)str_GTCESel6_NSCR, 0, 0);
+  LoadScreenTilemap(AT(tilemaps[7]), (u32)str_GTCESel7_NSCR, 0, 0);
+  LoadScreenTilemap(AT(tilemaps[8]), (u32)str_GTCEPlace1_NSCR, 0, 0);
+  SetRomDirectory((u32)str_Menu_Misc_ov019);
+  LoadCanvasCharFileWithFormat(AT(images[1]), (u32)str_MBaseBWindow1_NCGR, 0, 0);
+  LoadCanvasCharFileWithFormat(AT(images2848[3]), (u32)str_MBaseOCanvasBg_NCGR_P_ov019, 0, 1);
+  LoadScreenTilemap(AT(tilemaps[9]), (u32)str_MBaseWindow1_NSCR_ov019, 0, 0);
+  LoadScreenTilemap(AT(tilemaps[10]), (u32)str_MBaseWindow2_NSCR_ov019, 0, 0);
+  LoadScreenTilemap(AT(tilemaps[11]), (u32)str_MBaseWindow3_NSCR, 0, 0);
   LoadSceneExtendedPalettes();
   RebuildObjectOrder(EDITED_GAME);
   ((DispatchSlot2 *)(AT(stageDisplay)))->method_2();
@@ -431,7 +475,7 @@ extern "C" void InitMicrogameEditorScene(u8 *scene)
   *(u32 *)AT(stageDisplay.bgPalette) = 1;
   *(u32 *)AT(stageDisplay.objPalette) = 1;
   *(u32 *)AT(stageDisplay.extraOams) = 2;
-  RebuildObjectAnimationTiles(AT(stageDisplay));
+  ReloadMicrogameDisplayArt(AT(stageDisplay));
   ((DispatchSlot2 *)(AT(ruleDisplay)))->method_2();
   SetMicrogameDisplayGame(AT(ruleDisplay), (int)EDITED_GAME, 0x28);
   i = NextMicrogameRandomValue(&(*(u32 *)gRandom));
@@ -441,17 +485,17 @@ extern "C" void InitMicrogameEditorScene(u8 *scene)
   /* The panels and their controls. */
   ATTACH_BOTTOM(panel29F0, controls2AC8, gEditorToolbarLayout, 30);
   ATTACH_BOTTOM(panel55E8, controls56C0, gTrialPlayButtonLayout, 9);
-  ATTACH_TOP(panel63B0, controls6488, target_022094bc, 7);
-  ATTACH_TOP(topBar, topBarButtons, target_0220933c, 6);
+  ATTACH_TOP(panel63B0, controls6488, InitMicrogameEditorScene_data_022094bc, 7);
+  ATTACH_TOP(topBar, topBarButtons, InitMicrogameEditorScene_data_0220933c, 6);
   ATTACH_BOTTOM(objectPanel, objectButtons, gEditorObjectButtonLayout, 32);
-  ATTACH_TOP(objectInfoPanel, objectInfoControls, target_0220993c, 12);
-  ATTACH_TOP(previewPanel, controlsEDB0, target_02208d3c, 4);
-  ATTACH_TOP(panelF370, controlF448, target_02208abc, 1);
-  ATTACH_TOP(panelF7E8, controlsF8C0, target_02208c7c, 3);
-  ATTACH_TOP(panelFE28, controlsFF00, target_0220967c, 11);
-  ATTACH_TOP(examplePanel, exampleControls, target_022091fc, 5);
-  ATTACH_TOP(panel117F0, control118C8, target_02208afc, 1);
-  ATTACH_TOP(panel11A38, control11B10, target_02208b3c, 1);
+  ATTACH_TOP(objectInfoPanel, objectInfoControls, InitMicrogameEditorScene_data_0220993c, 12);
+  ATTACH_TOP(previewPanel, controlsEDB0, InitMicrogameEditorScene_data_02208d3c, 4);
+  ATTACH_TOP(panelF370, controlF448, InitMicrogameEditorScene_data_02208abc, 1);
+  ATTACH_TOP(panelF7E8, controlsF8C0, InitMicrogameEditorScene_data_02208c7c, 3);
+  ATTACH_TOP(panelFE28, controlsFF00, InitMicrogameEditorScene_data_0220967c, 11);
+  ATTACH_TOP(examplePanel, exampleControls, InitMicrogameEditorScene_data_022091fc, 5);
+  ATTACH_TOP(panel117F0, control118C8, InitMicrogameEditorScene_data_02208afc, 1);
+  ATTACH_TOP(panel11A38, control11B10, InitMicrogameEditorScene_data_02208b3c, 1);
   ATTACH_TOP(listPanelA, listControlsA, target_0220c870, 7);
   ATTACH_TOP(listPanelB, listControlsB, target_02209c3c, 22);
   ATTACH_BOTTOM(rulePanel, ruleButtons, gRuleButtonLayout, 8);
@@ -461,17 +505,17 @@ extern "C" void InitMicrogameEditorScene(u8 *scene)
   ATTACH_BOTTOM(artPanel, artButtons, gArtButtonLayout, 33);
   ATTACH_BOTTOM(artPlaybackPanel, artPlaybackButtons, gArtPlaybackButtonLayout, 10);
   ATTACH_BOTTOM(timePanel, timeControls, gTimeControlLayout, 5);
-  ATTACH_BOTTOM(timeCounter, timeCounterControls, target_02208e3c, 5);
+  ATTACH_BOTTOM(timeCounter, timeCounterControls, InitMicrogameEditorScene_data_02208e3c, 5);
   ATTACH_BOTTOM(timeRangePanel, timeRangeControls, gTimeRangeControlLayout, 6);
-  ATTACH_BOTTOM(rangeStartCounter, rangeStartCounterControls, target_02208f7c, 5);
-  ATTACH_BOTTOM(rangeEndCounter, rangeEndCounterControls, target_022090bc, 5);
+  ATTACH_BOTTOM(rangeStartCounter, rangeStartCounterControls, InitMicrogameEditorScene_data_02208f7c, 5);
+  ATTACH_BOTTOM(rangeEndCounter, rangeEndCounterControls, InitMicrogameEditorScene_data_022090bc, 5);
   ATTACH_BOTTOM(positionPanel, positionControls, gPositionControlLayout, 3);
   ATTACH_BOTTOM(areaPanel, areaControl, gAreaControlLayout, 1);
   ATTACH_BOTTOM(speedPanel, speedButtons, gSpeedButtonLayout, 6);
   ATTACH_BOTTOM(directionPanel, directionButtons, gDirectionButtonLayout, 11);
-  ATTACH_BOTTOM(confirmPanel, confirmRowMarkers, target_02208b7c, 2);
-  ATTACH_BOTTOM(panel21678, control22DB8, target_02208a3c, 1);
-  ATTACH_BOTTOM(panel22F28, controls23000, target_02208bfc, 2);
+  ATTACH_BOTTOM(confirmPanel, confirmRowMarkers, InitMicrogameEditorScene_data_02208b7c, 2);
+  ATTACH_BOTTOM(panel21678, control22DB8, InitMicrogameEditorScene_data_02208a3c, 1);
+  ATTACH_BOTTOM(panel22F28, controls23000, InitMicrogameEditorScene_data_02208bfc, 2);
 
   /* The toolbar: how each button slides in, and what a lesson changes. */
   SetSlideOutDown(AT(controls2AC8), 0x20);
@@ -516,7 +560,7 @@ extern "C" void InitMicrogameEditorScene(u8 *scene)
   SetControlVisibility(AT(controls2AC8[24]), (u32)(EDIT_LOCK == EDIT_SESSION_LESSON));
   SetControlVisibility(AT(controls2AC8[25]), (u32)(EDIT_LOCK == EDIT_SESSION_LESSON));
   SetEntryAnimation(AT(controls2AC8[26]), 0, 1);
-  SetAnimationTotalDuration(AT(controls2AC8[26].image));
+  FinishSpriteImageAnimation(AT(controls2AC8[26].image));
   i = IsNewRuleLocked();
   SetControlVisibility(AT(controls2AC8[28]), (u32)(i == 0));
   SET_PRIORITY(AT(controls2AC8[4].attr164), 1);
@@ -546,7 +590,7 @@ extern "C" void InitMicrogameEditorScene(u8 *scene)
   *AT(topBar.flags) = *AT(topBar.flags) & 0xdf;
   do {
     SET_SCENE_CONTROL(ptr);
-    MoveDownThen(scene + i * CONTROL_SIZE + OFFSET(topBarButtons), 0x48, 8, (int)ptr, 0, 0);
+    MoveDisplayObjectSidewaysThen(scene + i * CONTROL_SIZE + OFFSET(topBarButtons), 0x48, 8, (int)ptr, 0, 0);
     JumpMotionToEnd(scene + i * CONTROL_SIZE + OFFSET(topBarButtons[0].animation));
     i = i + 1;
   } while (i < 2);
@@ -590,8 +634,8 @@ extern "C" void InitMicrogameEditorScene(u8 *scene)
   SetControlVisibility(AT(objectInfoControls[11]), 0);
   SetControlVisibility(AT(objectInfoControls[10]), 0);
   ClearMotion(AT(objectInfoControls[10].animation));
-  StartAnimationSimple((int)AT(objectInfoControls[10].animation), 0, -1);
-  StartAnimationSimple((int)AT(objectInfoControls[10].animation), 0x1e, -1);
+  PushAnimationChangeKeyframe((int)AT(objectInfoControls[10].animation), 0, -1);
+  PushAnimationChangeKeyframe((int)AT(objectInfoControls[10].animation), 0x1e, -1);
   *AT(objectInfoControls[10].inputFlags) = *AT(objectInfoControls[10].inputFlags) & 0xfe | 1;
   *(u16 *)AT(artPreview.x) = 0x88;
   *(u16 *)AT(artPreview.y) = 0x3c;
@@ -609,11 +653,11 @@ extern "C" void InitMicrogameEditorScene(u8 *scene)
   *AT(objectInfoPanel.flags) = *AT(objectInfoPanel.flags) | 0x80;
   SET_CALLBACK(i, AT(objectInfoControls[1].onFinish), 166);
   SET_CALLBACK(i, AT(objectInfoControls[2].onFinish), 165);
-  x = GetAbsoluteX(AT(objectInfoControls[1]));
-  y = GetAbsoluteY(AT(objectInfoControls[1]));
+  x = GetDisplayObjectX(AT(objectInfoControls[1]));
+  y = GetDisplayObjectY(AT(objectInfoControls[1]));
   StartWidgetMotionToPosition(AT(objectInfoControls[1]), (s16)(x + -0x58), (int)y, 0xf, 0x1d, 2);
-  x = GetAbsoluteX(AT(objectInfoControls[2]));
-  y = GetAbsoluteY(AT(objectInfoControls[2]));
+  x = GetDisplayObjectX(AT(objectInfoControls[2]));
+  y = GetDisplayObjectY(AT(objectInfoControls[2]));
   StartWidgetMotionToPosition(AT(objectInfoControls[2]), (s16)(x + -0x58), (int)y, 0xf, 0x1d, 2);
   i = 0;
   *AT(objectInfoControls[1].inputFlags) = *AT(objectInfoControls[1].inputFlags) & 0xfe | 1;
@@ -870,12 +914,12 @@ extern "C" void InitMicrogameEditorScene(u8 *scene)
   i = ResumeTutorialScript(AT(promptSprite));
   if (i != 0) {
     SetUpSceneBalloon(scene);
-    HideControlAndRefresh(AT(textWidget));
+    HideMask(AT(textWidget));
     SET_SCENE_CONTROL(ptr);
     *(u8 **)(AT(textWidget) + CONTROL(receiver)) = ptr;
     SetSpriteAnimParams(AT(control2B2B4), *(int *)AT(words24C8[6]), *(int *)AT(words24C8[7]), 0);
     SET_SCENE_CONTROL(ptr);
-    ((DispatchSlot14 *)(AT(control2B2B4)))->method_14(&(*(u8 *)target_02208a7c), ptr);
+    ((DispatchSlot14 *)(AT(control2B2B4)))->method_14(&(*(u8 *)InitMicrogameEditorScene_data_02208a7c), ptr);
     SetControlVisibility(AT(control2B2B4), 0);
     *AT(control2B2B4.pad18) = 1;
     SetUpEventProcSprite(AT(promptSprite), *(int *)AT(words24C8[6]), *(int *)AT(words24C8[7]), 0, 0x7a);
@@ -905,7 +949,7 @@ extern "C" void InitMicrogameEditorScene(u8 *scene)
   InitializePromptTextLayers(scene, 0, 0, 1);
   if (EDIT_LOCK != 3) {
     ptr = (unsigned char *)(GetMessageString((u32)gMessageBank, 0x15001c));
-    SetPromptTextImmediate(scene, (int)ptr);
+    ShowBarTextThenDefault(scene, (int)ptr);
   }
   SlideHelpTextOut((int)scene);
   FinishHelpTextSlide((int)scene);

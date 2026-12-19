@@ -9,10 +9,10 @@
 #define gGraphicsMenuAnimation target_021a2ba0
 #define GetFreeObjectTileCount target_0203135c
 #define GetObjectArtFrameCount target_02031458
-#define CountObjectAnimations target_02031408
+#define CountObjectArts target_02031408
 #define CountArtBlocks target_02031200
 #define PlaySoundEffect target_02005ba4
-#define ShowSelectionPromptMessage target_02038ab8
+#define SetLargePromptLayoutMessage target_02038ab8
 #define ShowPromptSingleA target_02038514
 #define ShowButtonStateAndPlaySound target_02037bd4
 #define StartMotionDelay target_0200f274
@@ -32,10 +32,10 @@ extern int gGraphicsSelectorObject;                  /* object of the animation 
 extern MemberCallbackRecord target_02205524[], gNoCallback;
 unsigned short GetFreeObjectTileCount(u8 *);
 int GetObjectArtFrameCount(u8 *, int, int); /* frame count of an animation */
-int CountObjectAnimations(u8 *, int), CountArtBlocks(u8 *, int, int),
+int CountObjectArts(u8 *, int), CountArtBlocks(u8 *, int, int),
     GetObjectSize(u8 *, int);
 void PlaySoundEffect(GraphicsSound *, int),
-    ShowSelectionPromptMessage(GraphicsObjectMenu *, int, GraphicsImageC *, int),
+    SetLargePromptLayoutMessage(GraphicsObjectMenu *, int, GraphicsImageC *, int),
     ShowPromptSingleA(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord),
     ShowButtonStateAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int),
     StartMotionDelay(void *, int), SetMotionReverse(GraphicsWidget *, int),
@@ -67,11 +67,11 @@ extern "C" void PressFrameCopyGridOk(GraphicsObjectMenu *menu, GraphicsWidget *b
   game = &gSaveManagerHigh.game;
   frames = GetObjectArtFrameCount(*game, gGraphicsSelectorObject, menu->animation);
   space = GetFreeObjectTileCount(*game);
-  if (CountObjectAnimations(*game, gGraphicsMenuObject) == 1)
+  if (CountObjectArts(*game, gGraphicsMenuObject) == 1)
     space += CountArtBlocks(*game, gGraphicsMenuObject, gGraphicsMenuAnimation);
   if (space < menu->frameCost * frames) {
     PlaySoundEffect(&menu->soundEffects, SOUND_REFUSE);
-    ShowSelectionPromptMessage(menu, PROMPT_NO_ROOM, &menu->tilemaps[1], 512);
+    SetLargePromptLayoutMessage(menu, PROMPT_NO_ROOM, &menu->tilemaps[1], 512);
     MemberCallbackRecord cb = target_02205524[CALLBACK_DRAW_CAPACITY];
     cb.encodedThisAdjustment -= 112;
     ShowPromptSingleA(menu, gNoCallback, cb);

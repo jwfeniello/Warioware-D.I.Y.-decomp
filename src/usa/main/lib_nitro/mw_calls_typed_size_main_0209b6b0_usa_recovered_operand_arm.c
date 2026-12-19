@@ -1,6 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitOsTimerSubsystem main_0209b6b0_usa_recovered_operand
+#define PXI_IsCallbackReady target_020971b0
 #define TailCall_02097064 target_02097058
+#define PXI_SetFifoRecvCallback target_02097164
 #define HandleReply target_0209b748
 #define WaitByLoop target_0200066d
 /* NAMES END */
@@ -11,9 +13,9 @@ typedef unsigned char u8;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 extern u16 target_021d66cc;
-s32 target_020971b0(s32, s32);
+s32 PXI_IsCallbackReady(s32, s32);
 void TailCall_02097064(void);
-void target_02097164(s32, void *);
+void PXI_SetFifoRecvCallback(s32, void *);
 void HandleReply();
 
 s32 InitOsTimerSubsystem(void) {
@@ -26,12 +28,12 @@ s32 InitOsTimerSubsystem(void) {
     M2C_FIELD(&target_021d66cc, s32 *, 0x1C) = 0;
     M2C_FIELD(&target_021d66cc, s32 *, 0x20) = 0;
     TailCall_02097064();
-    if (target_020971b0(8, 1) == 0) {
+    if (PXI_IsCallbackReady(8, 1) == 0) {
         do {
             WaitByLoop(0x64);
-        } while (target_020971b0(8, 1) == 0);
+        } while (PXI_IsCallbackReady(8, 1) == 0);
     }
-    target_02097164(8, HandleReply);
+    PXI_SetFifoRecvCallback(8, HandleReply);
     temp_r1 = *(s32 *)0x027FFC3C;
     M2C_FIELD(&target_021d66cc, s32 *, 8) = temp_r1;
     M2C_FIELD(&target_021d66cc, s32 *, 4) = temp_r1;

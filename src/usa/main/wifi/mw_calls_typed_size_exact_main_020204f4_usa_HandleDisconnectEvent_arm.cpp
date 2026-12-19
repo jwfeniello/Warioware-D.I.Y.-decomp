@@ -3,7 +3,7 @@
 #define RaiseMpError target_0201ef74
 #define FailMpStep target_0201ef1c
 #define CompleteMpStep target_0201eef0
-#define CloseConnectionSlot target_0201f2f0
+#define SetMpOwnConnection target_0201f2f0
 /* NAMES END */
 typedef unsigned char u8; typedef unsigned short u16;
 #include "wwdiy/transfer_worker.h"
@@ -14,7 +14,7 @@ typedef unsigned char u8; typedef unsigned short u16;
 extern "C" void RaiseMpError(u8 *, int);
 extern "C" void FailMpStep(u8 *, int);
 extern "C" void CompleteMpStep(u8 *, int);
-extern "C" void CloseConnectionSlot(u8 *, int);
+extern "C" void SetMpOwnConnection(u8 *, int);
 
 /* WM_StartMP callback of the wireless channel on the child side (the
  * states are the child's MP_IND / MPACK_IND; the name "disconnect" is
@@ -37,7 +37,7 @@ extern "C" void HandleChildStartMPEvent(u8 *channel, TransferWmMPResult *result)
     switch (result->state) {
     case TRANSFER_WM_STATE_MP_START:
         CompleteMpStep(channel, CHANNEL_EVENT_MP);
-        CloseConnectionSlot(channel, 1);
+        SetMpOwnConnection(channel, 1);
         return;
     case TRANSFER_WM_STATE_MP_IND:
         return;

@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define QuitMaker ov012_021e662c_usa_point_sound
 #define gSound target_020ca010
-#define ResetMenuSoundState target_02005f8c
+#define StopMusic target_02005f8c
 #define StartDisplayFade target_02012198
 #define GetStackEntryFromTop target_021e66a8
 /* NAMES END */
@@ -11,7 +11,7 @@ typedef unsigned char u8;
 
 extern u8 gSound[];       /* the sound system, probably */
 extern SceneCallback gMakerCallbacks[];
-extern void ResetMenuSoundState(void *sound, s32 frames);
+extern void StopMusic(void *sound, s32 frames);
 extern void StartDisplayFade(void *control, s32 direction, s32 frames, s32, s32);
 /* The scene a hub was opened from, probably: entry `depth` of the scene
  * stack, counted from the top. */
@@ -27,5 +27,5 @@ void QuitMaker(MicrogameMaker *scene) {
     done.adjust -= SCENE_CALLBACK_ADJUST;
     scene->fade.done = done;
     if (GetStackEntryFromTop(scene, 0) == 3) return;
-    ResetMenuSoundState(gSound, MAKER_MUSIC_FADE_FRAMES);
+    StopMusic(gSound, MAKER_MUSIC_FADE_FRAMES);
 }

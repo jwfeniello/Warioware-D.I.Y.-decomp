@@ -3,7 +3,7 @@
 #define gSaveManager target_021a2d24
 #define gSaveWorkBuffer target_021a5d24
 #define StartCreationLoad target_0202bff0
-#define CloseSceneFileAndWaitDevice target_0202c1a4
+#define FinishCreationLoad target_0202c1a4
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/record_player.h"
@@ -12,7 +12,7 @@ extern "C" {
  * (wwdiy/save.h). */
 extern u8 gSaveManager[], gSaveWorkBuffer[];
 int StartCreationLoad(void *, void *, int, int, int);
-void CloseSceneFileAndWaitDevice(void *, void *);
+void FinishCreationLoad(void *, void *);
 }
 
 /* Loads the record of playlist entry `index` into the save manager's first
@@ -33,6 +33,6 @@ extern "C" int LoadPlaylistRecord(RecordPlayer *player, int index) {
                            RECORD_BANK_SLOTS + slot))
     return 0;
   player->record = (RecordFile *)dst;
-  CloseSceneFileAndWaitDevice(gSaveManager, dst);
+  FinishCreationLoad(gSaveManager, dst);
   return 1;
 }

@@ -77,7 +77,7 @@ enum DisplaySlot {
     /* 8 draws (nothing for a plain object; SyncSpriteAffinePosition for a
      * sprite; DrawWidgetChildren for a container). */
     DISPLAY_SLOT_DRAW = 8,
-    /* 9 RESET on the object (CallVirtual08B); the container resets its
+    /* 9 RESET on the object (ReleaseDisplayObject); the container resets its
      * children with RELEASE and then removes them all
      * (ReleaseContainer). */
     DISPLAY_SLOT_RELEASE = 9,
@@ -86,7 +86,7 @@ enum DisplaySlot {
     DISPLAY_SLOT_CONTAINS = 10,
     DISPLAY_SLOT_TOUCHED = 11,      /* InvokeTouchCallbackIfTouching: touch down and CONTAINS */
     DISPLAY_SLOT_12 = 12,           /* HitTestTouchPoint */
-    DISPLAY_SLOT_ANIMATE = 13,      /* AdvanceAnimationIfActive; UpdateSpriteAnimationNode */
+    DISPLAY_SLOT_ANIMATE = 13,      /* AnimateDisplayObject; UpdateSpriteAnimationNode */
     /* 14 (object, layout record, receiver): sets up the object from its
      * record of a layout table (DisplayLayout): position, touch area and
      * callbacks, with `receiver` as the object they run on
@@ -259,8 +259,8 @@ struct DisplayObject {
     unsigned char repeatInterval : 5;
     unsigned char bits23 : 3;
     union {
-        /* 0x24 the keyframe animation (ConstructAnimation, freed by
-         * DestroyMemberAt20); its keyframes are a vector at motion + 0x20. */
+        /* 0x24 the keyframe animation (ConstructMotion, freed by
+         * DestructMotion); its keyframes are a vector at motion + 0x20. */
         unsigned char motion[0x2C];
         struct {
             unsigned char motionPad24[0x34 - 0x24];
@@ -302,7 +302,7 @@ struct DisplayObject {
     SceneCallback done;            /* 0xB4 when its animation (or fade) ends */
     unsigned char id;              /* 0xBC free for the owner (the keyboard keeps key numbers) */
     unsigned char padBD[0xC0 - 0xBD];
-    unsigned char sound[8];        /* 0xC0 a sound handle (DestroySoundHandle) */
+    unsigned char sound[8];        /* 0xC0 a sound handle (DestructSoundPlayer) */
 };
 DISPLAY_FIELD(DisplayObject, layout, 0x04);
 DISPLAY_FIELD(DisplayObject, parent, 0x08);
@@ -542,7 +542,7 @@ typedef struct DisplayLayout {
     unsigned char touchWidth;      /* 0x06 */
     unsigned char touchHeight;     /* 0x07 */
     short animations[4];           /* 0x08 by button state; [0] is the first animation */
-    unsigned char pad10[0x14 - 0x10];
+    int hint;                      /* 0x10 MenuLayout.hint */
     short pressSound;              /* 0x14 MenuLayout.pressSound */
     unsigned char pad16[0x18 - 0x16];
     SceneCallback press;           /* 0x18 copied to DisplayObject.press */

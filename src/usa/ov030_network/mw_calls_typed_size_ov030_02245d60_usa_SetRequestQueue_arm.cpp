@@ -1,8 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetRequestQueue ov030_02245d60_usa_SetRequestQueue
+#define SetRequestQueue_bss_02255868 target_02255868
+#define str_HTTPSTATUSCODE_02251ee8 target_02251ee8
 #define GetHeaderValue target_02246db0
+#define NHTTPi_loadFromHdrRecvBuf target_02246354
 #define FindNextHeaderLine target_02246144
 #define CompareHeaderToken target_02246284
+#define NHTTPi_skipSpaceHdrRecvBuf target_02246214
 /* NAMES END */
 typedef unsigned char u8;
 struct Response {
@@ -21,14 +25,14 @@ extern "C" {
 extern Deallocator target_02255858;
 extern Allocator target_02255854;
 extern Node *target_0225586c;
-extern int target_02255868;
-extern char target_02251ee8[];
+extern int SetRequestQueue_bss_02255868;
+extern char str_HTTPSTATUSCODE_02251ee8[];
 int GetHeaderValue(Response *, char *, int *);
-void target_02246354(Response *, char *, int, int);
+void NHTTPi_loadFromHdrRecvBuf(Response *, char *, int, int);
 int target_0224720c(char *, char *);
 int FindNextHeaderLine(Response *, int, int, int *);
 int CompareHeaderToken(Response *, int, int, char *, int);
-int target_02246214(Response *, int, int);
+int NHTTPi_skipSpaceHdrRecvBuf(Response *, int, int);
 }
 extern "C" int SetRequestQueue(void *req) {
   int result = -1;
@@ -45,15 +49,15 @@ extern "C" int SetRequestQueue(void *req) {
       (*(Node *volatile *)&target_0225586c)->prev->next = node;
       (*(Node *volatile *)&target_0225586c)->prev = node;
     }
-    int id = (*(volatile int *)&target_02255868);
-    (*(volatile int *)&target_02255868) =
-        (*(volatile int *)&target_02255868) + 1;
+    int id = (*(volatile int *)&SetRequestQueue_bss_02255868);
+    (*(volatile int *)&SetRequestQueue_bss_02255868) =
+        (*(volatile int *)&SetRequestQueue_bss_02255868) + 1;
     node->id = id;
     node->req = req;
     node->state = -1;
     result = node->id;
-    if ((*(volatile int *)&target_02255868) < 0)
-      (*(volatile int *)&target_02255868) = 0;
+    if ((*(volatile int *)&SetRequestQueue_bss_02255868) < 0)
+      (*(volatile int *)&SetRequestQueue_bss_02255868) = 0;
   }
   return result;
 }

@@ -4,61 +4,60 @@
 #define ShowWindowText ov005_021fcb2c_usa_call
 #define SetControlVisibility target_0200ea20
 #define SizePromptToText target_020388fc
-#define ReleaseTileBuffer target_02008dec
+#define ReleaseTilemapCells target_02008dec
 #define ResetBackgroundLayers target_02009b20
-#define SetWindowBoxPosition target_021fcbcc
+#define PlaceWindowFigure target_021fcbcc
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/center.h"
 
-extern int ReleaseTileBuffer();
-extern int ResetBackgroundLayers();
-extern int SetControlVisibility();
-extern int SizePromptToText();
-extern int SetWindowBoxPosition();
+void ReleaseTilemapCells(BgLayer *layer);
+void ResetBackgroundLayers(BgLayer *layers);
+void SetControlVisibility(void *control, int visible);
+void SizePromptToText(CenterScene *scene, BgLayer *frame, const char *text, int firstTile, int unknown,
+                     int openSound, int closeSound, int buttonRise);
+void PlaceWindowFigure(CenterScene *scene, MenuSprite *sprite);
 
-int ReleaseScreenTilemaps()
+/* Frees the tilemaps of all eight BG layers and gives them their start
+ * values. */
+void ReleaseScreenTilemaps(void)
 {
-  int v0;
-  int i;
+    int i;
 
-  v0 = 0x21a0ad0u;
-  for ( i = 0; i < 8; ++i )
-    ReleaseTileBuffer(v0 + 20 * i);
-  return ResetBackgroundLayers(0x21a0ad0u);
+    for (i = 0; i < 8; i++)
+        ReleaseTilemapCells(&gBgLayers[i]);
+    ResetBackgroundLayers(gBgLayers);
 }
 
-int  HideStoreSprites(int a1)
+/* Hides every sprite of the NinSoft Store. */
+void HideStoreSprites(CenterScene *scene)
 {
-  int i;
-  int result;
+    int i;
 
-  SetControlVisibility(a1 + 72436, 0);
-  SetControlVisibility(a1 + 81484, 0);
-  SetControlVisibility(a1 + 98572, 0);
-  SetControlVisibility(a1 + 83172, 0);
-  SetControlVisibility(a1 + 95412, 0);
-  SetControlVisibility(a1 + 98940, 0);
-  for ( i = 0; i < 24; ++i )
-    result = SetControlVisibility(a1 + 72652 + 368 * i, 0);
-  return result;
+    SetControlVisibility(&scene->storeList, 0);
+    SetControlVisibility(&scene->storeDigitList, 0);
+    SetControlVisibility(&scene->enteredStamp, 0);
+    SetControlVisibility(&scene->storeRowList, 0);
+    SetControlVisibility(&scene->storeCountList, 0);
+    SetControlVisibility(&scene->bioList, 0);
+    for (i = 0; i < CENTER_STORE_SPRITES; i++)
+        SetControlVisibility(&scene->storeSprites[i], 0);
 }
 
-int  ShowWindowText(int a1, int a2, int a3, int a4)
-{
-  int result;
+/* First tile of a prompt's text on its BG. */
+#define PROMPT_FIRST_TILE 0x100
 
-  if ( a3 != 0 )
-    SizePromptToText(a1, a4, a2, 256, 1, 11, 12, 20);
-  else
-    SizePromptToText(a1, a4, a2, 256, 1, 11, 12, 0);
-  *(u8 *)(a1 + 167212) = 0;
-  result = SetControlVisibility(a1 + 165192, 1);
-  if ( a3 != 0 )
-    return SetWindowBoxPosition(a1, a3);
-  return result;
+/* Sizes a prompt window to `text`, with `frame` as its border. With a
+ * `figure` (the carriers shown in the window) there is room below the text
+ * and the figure is placed there. */
+void ShowWindowText(CenterScene *scene, const char *text, MenuSprite *figure, BgLayer *frame)
+{
+    if (figure != 0)
+        SizePromptToText(scene, frame, text, PROMPT_FIRST_TILE, 1, MENU_PROMPT_OPEN_SOUND, MENU_PROMPT_CLOSE_SOUND,
+                        PROMPT_BUTTON_RISE);
+    else
+        SizePromptToText(scene, frame, text, PROMPT_FIRST_TILE, 1, MENU_PROMPT_OPEN_SOUND, MENU_PROMPT_CLOSE_SOUND, 0);
+    scene->dimmed = 0;
+    SetControlVisibility(&scene->control28548, 1);
+    if (figure != 0)
+        PlaceWindowFigure(scene, figure);
 }

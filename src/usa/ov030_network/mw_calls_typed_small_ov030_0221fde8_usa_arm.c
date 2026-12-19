@@ -1,5 +1,19 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWCi_RestartFromTimeout ov030_0221fde8_usa_call
+#define DWCi_CloseAllConnectionsByTimeout ov030_0221ff4c_usa_call
+#define DWCi_HandleQR2Error ov030_02221088_usa_call
+#define DWCi_QR2PlayerKeyCallback ov030_02221418_usa_call
+#define DWCi_QR2TeamKeyCallback ov030_0222141c_usa_call
+#define DWCi_QR2CountCallback ov030_022214c4_usa_call
+#define DWCi_QR2PublicAddrCallback ov030_022214d8_usa_call
+#define DWCi_NNProgressCallback ov030_022216b8_usa_call
 #define strncpy target_020ab4f0
+#define DWCi_IsError target_02215b50
+#define DWCi_SetError target_02215b6c
+#define DWCi_GetGT2Connection target_0221797c
+#define DWCi_StopLogin target_0221854c
+#define DWCi_StopMatching target_0221bebc
+#define DWCi_RestartFromCancel target_0221fce8
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -12,18 +26,18 @@ extern int target_0205a3c8();
 extern int target_0206c938();
 extern int target_0206c9cc();
 extern int strncpy();
-extern int target_02215b50();
-extern int target_02215b6c();
+extern int DWCi_IsError();
+extern int DWCi_SetError();
 extern int target_02217898();
-extern int target_0221797c();
-extern int target_0221854c();
+extern int DWCi_GetGT2Connection();
+extern int DWCi_StopLogin();
 extern int target_02219534();
-extern int target_0221bebc();
-extern int target_0221fce8();
+extern int DWCi_StopMatching();
+extern int DWCi_RestartFromCancel();
 extern int target_0221ff4c();
 extern int target_02221b20();
 
-int  ov030_0221fde8_usa_call(int a1)
+int  DWCi_RestartFromTimeout(int a1)
 {
   int result;
 
@@ -34,13 +48,13 @@ int  ov030_0221fde8_usa_call(int a1)
     if ( result != 3 )
     {
       target_0221ff4c();
-      return target_0221fce8(1);
+      return DWCi_RestartFromCancel(1);
     }
   }
   return result;
 }
 
-int  ov030_0221ff4c_usa_call(int a1)
+int  DWCi_CloseAllConnectionsByTimeout(int a1)
 {
   int v1;
   int v2;
@@ -56,7 +70,7 @@ int  ov030_0221ff4c_usa_call(int a1)
   return result;
 }
 
-int  ov030_02221088_usa_call(int a1)
+int  DWCi_HandleQR2Error(int a1)
 {
   int v1;
   int v2;
@@ -93,35 +107,35 @@ int  ov030_02221088_usa_call(int a1)
   switch ( v5 )
   {
     case 2:
-      target_0221854c(v2, v1 - 64000);
+      DWCi_StopLogin(v2, v1 - 64000);
       break;
     case 4:
       target_02219534(v2, v1 + 0xfffedef0u);
       break;
     case 5:
-      target_0221bebc(v2, v1 + 0xfffeb7e0u);
+      DWCi_StopMatching(v2, v1 + 0xfffeb7e0u);
       break;
     default:
-      target_02215b6c(v2, v1 + 0xfffe90d0u);
+      DWCi_SetError(v2, v1 + 0xfffe90d0u);
       break;
   }
   return a1;
 }
 
-void ov030_02221418_usa_call(void)
+void DWCi_QR2PlayerKeyCallback(void)
 {
 }
 
-void ov030_0222141c_usa_call(void)
+void DWCi_QR2TeamKeyCallback(void)
 {
 }
 
-u32 ov030_022214c4_usa_call(void)
+u32 DWCi_QR2CountCallback(void)
 {
     return 0u;
 }
 
-int  ov030_022214d8_usa_call(int a1, short a2)
+int  DWCi_QR2PublicAddrCallback(int a1, short a2)
 {
   int v4;
   int result;
@@ -133,7 +147,7 @@ int  ov030_022214d8_usa_call(int a1, short a2)
   return result;
 }
 
-void ov030_022216b8_usa_call(void)
+void DWCi_NNProgressCallback(void)
 {
 }
 
@@ -174,7 +188,7 @@ int  ov030_0222272c_usa_call(int a1)
   int v1;
   int result;
 
-  v1 = target_0221797c(a1);
+  v1 = DWCi_GetGT2Connection(a1);
   result = target_0206c9cc(v1) + 0xfffffdf9u;
   if ( result <= 0 )
     return 0;
@@ -183,7 +197,7 @@ int  ov030_0222272c_usa_call(int a1)
 
 int ov030_022227b4_usa_call()
 {
-  if ( target_02215b50() )
+  if ( DWCi_IsError() )
     return 0;
   target_0205a3c8();
   return 1;

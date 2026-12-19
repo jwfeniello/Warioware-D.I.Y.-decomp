@@ -35,6 +35,7 @@ void CallShowCreationModePanelA(MicrogameMaker *scene) {
     RestoreMakerPanels(scene);
 }
 
+/* A callback wrapper: opens the animation chooser of an object import. */
 void CallOpenMakerImportAnimationChooser(MicrogameMaker *scene) {
     OpenMakerImportAnimationChooser(scene);
 }

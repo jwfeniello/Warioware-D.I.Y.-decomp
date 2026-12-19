@@ -7,10 +7,12 @@
 #define gMusicEditTrack target_021a2c48
 #define gMusicEditPatternIndex target_021a2bac
 #define gBgLayers target_021a0ad0
+#define gMusicEditTempo target_020c0b60
 #define gMusicEditSong target_021a2c50
 #define SetEntryAnimation target_02011960
 #define PushShownMotionKeyframe target_0200d75c
 #define ClearVramTile target_020085c0
+#define gMusicEditOption target_021a2c40
 #define SetSlideOutDown target_0200f53c
 #define SetSlideOutRight target_0200f520
 #define gNoCallback target_020bfc00
@@ -18,6 +20,7 @@
 #define SetSlideInFromBottom target_0200f610
 #define AttachSpriteWidgetToVector target_020114b0
 #define SetSpriteAnimationIndex target_0200aa2c
+#define gMusicEditGame target_021a2be8
 #define gEditLock target_021a2c24
 #define gScreens target_020c94f4
 #define gPalettes target_021a0a6c
@@ -36,11 +39,48 @@
 #define SlideHelpTextOut target_0203984c
 #define FinishHelpTextSlide target_02039934
 #define SelectRadioButton target_02011cc8
+#define gMusicEditorMode target_020c0b57
 #define gSaveManagerHigh target_021cad24
+#define gNoteEditorCallbacks target_02207820
 #define gMainBg1 target_021a0ae4
 #define gSubBg1 target_021a0b34
 #define gSound target_020ca010
+#define gMusicEditorFolder target_0220a098
+#define str_GTSEB_NCGR_P target_0220a0cc
+#define str_GTSEB0_NCLR target_0220a0dc
+#define str_GTSEO0_NCLR target_0220a0e8
+#define str_GTSE2_NSCR target_0220a0f4
+#define str_GTSEOB_NCGR_P target_0220a100
+#define str_GTSEOT_NCGR_P target_0220a110
+#define str_GTSEB_NCER_P target_0220a120
+#define str_GTSEB_NANR_P target_0220a130
+#define str_GTSET_NCER_P target_0220a140
+#define str_GTSET_NANR_P target_0220a150
+#define str_GTSE0_NSCR target_0220a160
+#define str_GTSE1_NSCR target_0220a16c
+#define str_GTSE3_NSCR target_0220a178
+#define str_GTSETrack0_NSCR target_0220a184
+#define str_GTSETrack1_NSCR target_0220a194
+#define str_GTSEMask_NSCR target_0220a1a4
+#define str_GTSETone0_NSCR target_0220a1b4
+#define str_GTSETone1_NSCR target_0220a1c4
+#define str_GTSEHumming0_NSCR target_0220a1d4
+#define str_GTSEHumming1_NSCR target_0220a1e8
+#define str_Menu_Misc_0220a1fc target_0220a1fc
+#define str_MBaseWindow0_NSCR_ov018 target_0220a208
+#define str_MBaseWindow1_NSCR_0220a21c target_0220a21c
+#define str_MBaseWindow2_NSCR_0220a230 target_0220a230
+#define InitNoteEditorScene_data_021fb318 target_021fb318
+#define InitNoteEditorScene_data_021fb498 target_021fb498
+#define InitNoteEditorScene_data_021fb198 target_021fb198
+#define InitNoteEditorScene_data_021fc1f8 target_021fc1f8
+#define InitNoteEditorScene_data_021fcf78 target_021fcf78
+#define InitNoteEditorScene_data_021fb658 target_021fb658
+#define InitNoteEditorScene_data_021fb218 target_021fb218
+#define InitNoteEditorScene_data_021fb298 target_021fb298
+#define InitNoteEditorScene_data_021fba78 target_021fba78
 #define gKeyboardKeyShapes target_021fb13c
+#define InitNoteEditorScene_data_021fb158 target_021fb158
 #define ReleaseSoundEditorResources_021e47a4 target_021e47a4
 #define InitializeScenePromptControls target_02035678
 #define SaveUndoPattern target_021e973c
@@ -56,23 +96,23 @@
 #define SetDiagonalSlideOutMotion target_0200f558
 #define MoveLeftThen target_0200f3b4
 #define SetSlideOutUp target_0200f4f8
-#define SetSpritePosition_021dee60 target_021dee60
-#define InitWidgets target_021de834
+#define SetMusicWidgetPosition target_021dee60
+#define SetUpInstrumentPicker target_021de834
 #define InitCanvasSurface target_01ff82f0
 #define FillCanvas target_01ff8398
 #define SetTileLayer target_02016854
 #define MapTileLayerToBg target_020169b0
 #define UploadTileLayer target_02016860
 #define InitializePromptTextLayers target_02038e58
-#define SetPromptTextImmediate target_02039814
-#define ResetPromptText target_02039548
+#define ShowBarTextThenDefault target_02039814
+#define ShowDefaultBarText target_02039548
 #define IsEditedPatternLocked target_021ec084
 #define SetSongGeneratorParams target_021f7fc0
 #define InitTempoTiming target_020346e8
-#define InitMicSampler target_02018318
+#define StartMicInput target_02018318
 #define ResumeTutorialScript target_02046d6c
 #define SetUpSceneBalloon target_02039d9c
-#define HideControlAndRefresh target_02045e50
+#define HideMask target_02045e50
 #define SetUpEventProcSprite target_02046ca8
 #define ConfigureScoreWindow target_021ea214
 #define CopySoundTrackIcon target_021dee6c
@@ -85,7 +125,7 @@
 #define UpdateTrackSelectorSprite target_021eadfc
 #define SetMusicSettingSpriteFrame107 target_021eae58
 #define SetMusicSettingSpriteFrame10C target_021eaeac
-#define SetMusicCursorPosition target_021eaf00
+#define PositionOverviewFrame target_021eaf00
 #define UpdateNoteSelectionHighlight_021eaf3c target_021eaf3c
 #define HideScoreControlsWhileBusy target_021eb444
 #define UpdateTrackIndicatorSprite target_021eb0cc
@@ -102,17 +142,17 @@ typedef signed char s8;
 
 extern "C" {
 extern MusicSong *gMusicEditSong;
-extern u8 *target_021a2be8; /* file buffer the default song lives in */
+extern u8 *gMusicEditGame; /* file buffer the default song lives in */
 extern s32 target_021a2be4; /* pattern to copy the track from, or -1 */
 extern s32 gMusicEditTrack;
 extern s32 gMusicEditPatternIndex;
-extern s32 target_021a2c40;
+extern s32 gMusicEditOption;
 extern s32 gEditLock;
-extern s32 target_020c0b60;
-extern u8 target_020c0b57;
+extern s32 gMusicEditTempo;
+extern u8 gMusicEditorMode;
 extern s32 gNoCallback[2];
 extern u8 gSaveManagerHigh[];
-extern u8 target_02207820[];
+extern u8 gNoteEditorCallbacks[];
 extern u8 gScreens[];
 extern u8 gMessageBank[];
 extern u8 gBgLayers[];
@@ -122,48 +162,48 @@ extern u8 gSubBg1[];
 extern u8 target_021a0b20[];
 extern u8 gPalettes[];
 extern u8 gSound[];
-extern u8 target_0220a098[];
-extern u8 target_0220a0cc[];
-extern u8 target_0220a0dc[];
-extern u8 target_0220a0e8[];
-extern u8 target_0220a0f4[];
-extern u8 target_0220a100[];
-extern u8 target_0220a110[];
-extern u8 target_0220a120[];
-extern u8 target_0220a130[];
-extern u8 target_0220a140[];
-extern u8 target_0220a150[];
-extern u8 target_0220a160[];
-extern u8 target_0220a16c[];
-extern u8 target_0220a178[];
-extern u8 target_0220a184[];
-extern u8 target_0220a194[];
-extern u8 target_0220a1a4[];
-extern u8 target_0220a1b4[];
-extern u8 target_0220a1c4[];
-extern u8 target_0220a1d4[];
-extern u8 target_0220a1e8[];
-extern u8 target_0220a1fc[];
-extern u8 target_0220a208[];
-extern u8 target_0220a21c[];
-extern u8 target_0220a230[];
+extern u8 gMusicEditorFolder[];
+extern u8 str_GTSEB_NCGR_P[];
+extern u8 str_GTSEB0_NCLR[];
+extern u8 str_GTSEO0_NCLR[];
+extern u8 str_GTSE2_NSCR[];
+extern u8 str_GTSEOB_NCGR_P[];
+extern u8 str_GTSEOT_NCGR_P[];
+extern u8 str_GTSEB_NCER_P[];
+extern u8 str_GTSEB_NANR_P[];
+extern u8 str_GTSET_NCER_P[];
+extern u8 str_GTSET_NANR_P[];
+extern u8 str_GTSE0_NSCR[];
+extern u8 str_GTSE1_NSCR[];
+extern u8 str_GTSE3_NSCR[];
+extern u8 str_GTSETrack0_NSCR[];
+extern u8 str_GTSETrack1_NSCR[];
+extern u8 str_GTSEMask_NSCR[];
+extern u8 str_GTSETone0_NSCR[];
+extern u8 str_GTSETone1_NSCR[];
+extern u8 str_GTSEHumming0_NSCR[];
+extern u8 str_GTSEHumming1_NSCR[];
+extern u8 str_Menu_Misc_0220a1fc[];
+extern u8 str_MBaseWindow0_NSCR_ov018[];
+extern u8 str_MBaseWindow1_NSCR_0220a21c[];
+extern u8 str_MBaseWindow2_NSCR_0220a230[];
 extern u8 target_021fb398[];
-extern u8 target_021fb318[];
+extern u8 InitNoteEditorScene_data_021fb318[];
 extern u8 target_02208798[];
 extern u8 target_02208158[];
 extern u8 target_02208258[];
-extern u8 target_021fb498[];
-extern u8 target_021fb198[];
-extern u8 target_021fc1f8[];
-extern u8 target_021fcf78[];
-extern u8 target_021fb658[];
-extern u8 target_021fb218[];
-extern u8 target_021fb298[];
-extern u8 target_021fba78[];
+extern u8 InitNoteEditorScene_data_021fb498[];
+extern u8 InitNoteEditorScene_data_021fb198[];
+extern u8 InitNoteEditorScene_data_021fc1f8[];
+extern u8 InitNoteEditorScene_data_021fcf78[];
+extern u8 InitNoteEditorScene_data_021fb658[];
+extern u8 InitNoteEditorScene_data_021fb218[];
+extern u8 InitNoteEditorScene_data_021fb298[];
+extern u8 InitNoteEditorScene_data_021fba78[];
 extern u8 gKeyboardKeyShapes[];
 extern u8 target_02208398[];
 extern u8 target_02208598[];
-extern u8 target_021fb158[];
+extern u8 InitNoteEditorScene_data_021fb158[];
 
 s32 ReleaseSoundEditorResources_021e47a4(...);
 s32 InitializeScenePromptControls(...);
@@ -200,9 +240,9 @@ s32 PushShownMotionKeyframe(...);
 s32 AttachSpriteWidgetToVector(...);
 s32 MoveLeftThen(...);
 s32 SetSlideOutUp(...);
-s32 SetSpritePosition_021dee60(...);
+s32 SetMusicWidgetPosition(...);
 s32 SetSpriteAnimationIndex(...);
-s32 InitWidgets(...);
+s32 SetUpInstrumentPicker(...);
 s32 InitCanvasSurface(...);
 s32 FillCanvas(...);
 s32 SetTileLayer(...);
@@ -210,17 +250,17 @@ s32 MapTileLayerToBg(...);
 s32 UploadTileLayer(...);
 s32 GetMessageString(...);
 s32 InitializePromptTextLayers(...);
-s32 SetPromptTextImmediate(...);
-s32 ResetPromptText(...);
+s32 ShowBarTextThenDefault(...);
+s32 ShowDefaultBarText(...);
 s32 SlideHelpTextOut(...);
 s32 FinishHelpTextSlide(...);
 s32 IsEditedPatternLocked(...);
 s32 SetSongGeneratorParams(...);
 s32 InitTempoTiming(...);
-s32 InitMicSampler(...);
+s32 StartMicInput(...);
 s32 ResumeTutorialScript(...);
 s32 SetUpSceneBalloon(...);
-s32 HideControlAndRefresh(...);
+s32 HideMask(...);
 s32 SetUpEventProcSprite(...);
 s32 ClearVramTile(...);
 s32 ConfigureScoreWindow(...);
@@ -235,7 +275,7 @@ s32 RefreshPatternOverview(...);
 s32 UpdateTrackSelectorSprite(...);
 s32 SetMusicSettingSpriteFrame107(...);
 s32 SetMusicSettingSpriteFrame10C(...);
-s32 SetMusicCursorPosition(...);
+s32 PositionOverviewFrame(...);
 s32 UpdateNoteSelectionHighlight_021eaf3c(...);
 s32 HideScoreControlsWhileBusy(...);
 s32 UpdateTrackIndicatorSprite(...);
@@ -249,7 +289,7 @@ typedef void (*VFunc)(u8 *, u8 *, u8 *);
 #define WP(o) (*(u8 **)(editor + (o)))
 #define H(o) (*(s16 *)(editor + (o)))
 #define B(o) (*(u8 *)(editor + (o)))
-#define GW(o) (*(s32 *)(target_02207820 + (o)))
+#define GW(o) (*(s32 *)(gNoteEditorCallbacks + (o)))
 #define CAST(x) ((x) != 0 ? (x) + 0x38 : (u8 *)0)
 #define INIT(o) SetSpriteAnimParams((o), W(0x24d0), W(0x24d4), 0)
 #define VCALL(o, t) ((VFunc)(*(u8 ***)(o))[0x38 / 4])((o), (t), CAST(editor))
@@ -310,7 +350,7 @@ extern "C" void InitNoteEditorScene(u8 *editor)
         /* Default: song + 7 is +0xB961 of the buffer, where a microgame
          * file keeps its one pattern (docs/diy_music_format.md). */
         u8 *v = *(u8 **)(gSaveManagerHigh + 0xb2c);
-        target_021a2be8 = v;
+        gMusicEditGame = v;
         gMusicEditSong = (MusicSong *)(v + 0xb95a);
     }
     if (target_021a2be4 >= 0) {
@@ -360,17 +400,17 @@ extern "C" void InitNoteEditorScene(u8 *editor)
     SetTilemapFormatAndSize(target_021a0af8, 3, 0);
     SetTilemapFormatAndSize(gSubBg1, 1, 0);
     ResetAllBackgroundLayers(gBgLayers);
-    SetRomDirectory(target_0220a098);
-    LoadCharacterGraphicsFile(0x34, target_0220a0cc, 0, 1);
-    LoadPaletteFileForTarget(gPalettes, 0x34, target_0220a0dc, 0);
-    LoadPaletteFileForTarget(gPalettes, 0x38, target_0220a0e8, 0);
-    LoadScreenTilemap(target_021a0b20, target_0220a0f4, 0, 0);
-    LoadObjCharFile(0x10, target_0220a100, 0, 1);
-    LoadObjCharFile(0x20, target_0220a110, 0, 1);
-    W(0x24c8) = LoadCellBankFile(editor + 0x24d0, target_0220a120, 1);
-    W(0x24cc) = LoadAnimationBankFile(editor + 0x24d4, target_0220a130, 1);
-    W(0x24d8) = LoadCellBankFile(editor + 0x24e0, target_0220a140, 1);
-    W(0x24dc) = LoadAnimationBankFile(editor + 0x24e4, target_0220a150, 1);
+    SetRomDirectory(gMusicEditorFolder);
+    LoadCharacterGraphicsFile(0x34, str_GTSEB_NCGR_P, 0, 1);
+    LoadPaletteFileForTarget(gPalettes, 0x34, str_GTSEB0_NCLR, 0);
+    LoadPaletteFileForTarget(gPalettes, 0x38, str_GTSEO0_NCLR, 0);
+    LoadScreenTilemap(target_021a0b20, str_GTSE2_NSCR, 0, 0);
+    LoadObjCharFile(0x10, str_GTSEOB_NCGR_P, 0, 1);
+    LoadObjCharFile(0x20, str_GTSEOT_NCGR_P, 0, 1);
+    W(0x24c8) = LoadCellBankFile(editor + 0x24d0, str_GTSEB_NCER_P, 1);
+    W(0x24cc) = LoadAnimationBankFile(editor + 0x24d4, str_GTSEB_NANR_P, 1);
+    W(0x24d8) = LoadCellBankFile(editor + 0x24e0, str_GTSET_NCER_P, 1);
+    W(0x24dc) = LoadAnimationBankFile(editor + 0x24e4, str_GTSET_NANR_P, 1);
     gBgLayers[0x10] = 1;
     gBgLayers[0x24] = 1;
     gBgLayers[0x38] = 1;
@@ -378,20 +418,20 @@ extern "C" void InitNoteEditorScene(u8 *editor)
     gBgLayers[0x74] = 1;
     gBgLayers[0x88] = 1;
     FillTilemapRange(gMainBg1, 0);
-    LoadScreenTilemap(editor + 0x2524, target_0220a160, 0, 0);
-    LoadScreenTilemap(editor + 0x2538, target_0220a16c, 0, 0);
-    LoadScreenTilemap(editor + 0x254c, target_0220a178, 0, 0);
-    LoadScreenTilemap(editor + 0x2560, target_0220a184, 0, 0);
-    LoadScreenTilemap(editor + 0x2574, target_0220a194, 0, 0);
-    LoadScreenTilemap(editor + 0x2588, target_0220a1a4, 0, 0);
-    LoadScreenTilemap(editor + 0x259c, target_0220a1b4, 0, 0);
-    LoadScreenTilemap(editor + 0x25b0, target_0220a1c4, 0, 0);
-    LoadScreenTilemap(editor + 0x25c4, target_0220a1d4, 0, 0);
-    LoadScreenTilemap(editor + 0x25d8, target_0220a1e8, 0, 0);
-    SetRomDirectory(target_0220a1fc);
-    LoadScreenTilemap(editor + 0x24e8, target_0220a208, 0, 0);
-    LoadScreenTilemap(editor + 0x24fc, target_0220a21c, 0, 0);
-    LoadScreenTilemap(editor + 0x2510, target_0220a230, 0, 0);
+    LoadScreenTilemap(editor + 0x2524, str_GTSE0_NSCR, 0, 0);
+    LoadScreenTilemap(editor + 0x2538, str_GTSE1_NSCR, 0, 0);
+    LoadScreenTilemap(editor + 0x254c, str_GTSE3_NSCR, 0, 0);
+    LoadScreenTilemap(editor + 0x2560, str_GTSETrack0_NSCR, 0, 0);
+    LoadScreenTilemap(editor + 0x2574, str_GTSETrack1_NSCR, 0, 0);
+    LoadScreenTilemap(editor + 0x2588, str_GTSEMask_NSCR, 0, 0);
+    LoadScreenTilemap(editor + 0x259c, str_GTSETone0_NSCR, 0, 0);
+    LoadScreenTilemap(editor + 0x25b0, str_GTSETone1_NSCR, 0, 0);
+    LoadScreenTilemap(editor + 0x25c4, str_GTSEHumming0_NSCR, 0, 0);
+    LoadScreenTilemap(editor + 0x25d8, str_GTSEHumming1_NSCR, 0, 0);
+    SetRomDirectory(str_Menu_Misc_0220a1fc);
+    LoadScreenTilemap(editor + 0x24e8, str_MBaseWindow0_NSCR_ov018, 0, 0);
+    LoadScreenTilemap(editor + 0x24fc, str_MBaseWindow1_NSCR_0220a21c, 0, 0);
+    LoadScreenTilemap(editor + 0x2510, str_MBaseWindow2_NSCR_0220a230, 0, 0);
     LoadSceneExtendedPalettes();
 
     LOOP_C68(0x26d4, 4, target_021fb398, 0x25ec, SetSlideOutDown(o, 0x20));
@@ -400,7 +440,7 @@ extern "C" void InitNoteEditorScene(u8 *editor)
     SetMotionReverse(editor + 0x2b30, gMusicEditTrack != 4);
     JumpObjectMotionToEnd(editor + 0x2b30);
 
-    LOOP_C68(0x2d8c, 2, target_021fb318, 0x2ca4, (void)0);
+    LOOP_C68(0x2d8c, 2, InitNoteEditorScene_data_021fb318, 0x2ca4, (void)0);
     SetRadioChangeHandler(editor + 0x2ca4, CAST(editor), GW(0x260), GW(0x264) - 0x70);
     SetSlideInFromBottom(editor + 0x2ca4, 0x20);
     SetSlideOutDown(editor + 0x2d8c, 0x20);
@@ -419,11 +459,11 @@ extern "C" void InitNoteEditorScene(u8 *editor)
     SetSlideInFromBottom(editor + 0x411c, 0x20);
     SetSlideInFromBottom(editor + 0x428c, 0x20);
     SetSlideOutDown(editor + 0x3b5c, 0x20);
-    SetControlVisibility(editor + 0x39ec, target_020c0b60 == -1);
-    SetControlVisibility(editor + 0x3b5c, target_020c0b60 != -1);
+    SetControlVisibility(editor + 0x39ec, gMusicEditTempo == -1);
+    SetControlVisibility(editor + 0x3b5c, gMusicEditTempo != -1);
 
     LOOP_ADD(0x44d4, 0x170, 4, target_02208158, 0x43fc);
-    SetEntryAnimation(editor + 0x47b4, target_020c0b57 == 0, 0);
+    SetEntryAnimation(editor + 0x47b4, gMusicEditorMode == 0, 0);
 
     LOOP_ADD(0x4b6c, 0x170, 5, target_02208258, 0x4a94);
     W(0x4bf8) = GW(0x258);
@@ -448,34 +488,34 @@ extern "C" void InitNoteEditorScene(u8 *editor)
         PushShownMotionKeyframe(o6 + 0x24, 8, -1, 0, (s32)y, 0);
     }
 
-    AttachSpriteWidgetToVector(editor + 0x529c, editor + 0x5374, target_021fb498, 7, CAST(editor), W(0x24e0), W(0x24e4), 0);
+    AttachSpriteWidgetToVector(editor + 0x529c, editor + 0x5374, InitNoteEditorScene_data_021fb498, 7, CAST(editor), W(0x24e0), W(0x24e4), 0);
     B(0x52bc) &= ~0x20;
     SetEntryAnimation(editor + 0x57c4, 0, gEditLock);
-    SetControlVisibility(editor + 0x5934, target_020c0b60 != -1);
-    SetControlVisibility(editor + 0x5aa4, target_021a2c40 == 1);
-    SetControlVisibility(editor + 0x5c14, target_020c0b60 != -1);
+    SetControlVisibility(editor + 0x5934, gMusicEditTempo != -1);
+    SetControlVisibility(editor + 0x5aa4, gMusicEditOption == 1);
+    SetControlVisibility(editor + 0x5c14, gMusicEditTempo != -1);
     if (gMusicEditPatternIndex != -1)
         SetEntryAnimation(editor + 0x5934, 0, gMusicEditPatternIndex);
-    if (target_021a2c40 != -1)
-        SetEntryAnimation(editor + 0x5aa4, 0, target_021a2c40);
-    if (target_020c0b60 != -1)
-        SetEntryAnimation(editor + 0x5c14, 0, target_020c0b60);
+    if (gMusicEditOption != -1)
+        SetEntryAnimation(editor + 0x5aa4, 0, gMusicEditOption);
+    if (gMusicEditTempo != -1)
+        SetEntryAnimation(editor + 0x5c14, 0, gMusicEditTempo);
 
-    AttachSpriteWidgetToVector(editor + 0x5d84, editor + 0x5e5c, target_021fb198, 2, CAST(editor), W(0x24d0), W(0x24d4), 0);
+    AttachSpriteWidgetToVector(editor + 0x5d84, editor + 0x5e5c, InitNoteEditorScene_data_021fb198, 2, CAST(editor), W(0x24d0), W(0x24d4), 0);
     B(0x5da4) |= 0x80;
     SetControlVisibility(editor + 0x5e5c, 0);
-    AttachSpriteWidgetToVector(editor + 0x613c, editor + 0x6214, target_021fc1f8, 0x36, CAST(editor), W(0x24e0), W(0x24e4), 0);
+    AttachSpriteWidgetToVector(editor + 0x613c, editor + 0x6214, InitNoteEditorScene_data_021fc1f8, 0x36, CAST(editor), W(0x24e0), W(0x24e4), 0);
     B(0x615c) |= 0x80;
     SetControlVisibility(editor + 0x6664, 0);
     SetControlVisibility(editor + 0xa884, 1);
     H(0x63be) = (s16)(gMusicEditTrack * 0x18);
-    SetEntryAnimation(editor + 0x64f4, 0, target_021a2c40 == 1 ? 3 : 0);
+    SetEntryAnimation(editor + 0x64f4, 0, gMusicEditOption == 1 ? 3 : 0);
     B(0x615c) &= ~0x20;
     B(0x5da4) &= ~0x20;
     MoveLeftThen(editor + 0xae44, 0x20, 8, CAST(editor), gNoCallback[0], gNoCallback[1]);
 
-    LOOP_ADD_CLR(0xb08c, 0x170, 0x80, target_021fcf78, 0xafb4);
-    LOOP_ADD_CLR(0x16964, 0x170, 8, target_021fb658, 0x1688c);
+    LOOP_ADD_CLR(0xb08c, 0x170, 0x80, InitNoteEditorScene_data_021fcf78, 0xafb4);
+    LOOP_ADD_CLR(0x16964, 0x170, 8, InitNoteEditorScene_data_021fb658, 0x1688c);
     SetSlideOutUp(editor + 0x1688c, 0x20);
     AddDisplayChild(editor + 0xafb4, editor + 0x1688c);
     B(0xafd4) |= 0x80;
@@ -495,11 +535,11 @@ extern "C" void InitNoteEditorScene(u8 *editor)
     H(0x174f8) = (s16)(0x78 - W(0x2b74c) * 12);
     H(0x174fa) = 0x54;
 
-    LOOP_ADD(0x1a494, 0x170, 2, target_021fb218, 0x1a3bc);
+    LOOP_ADD(0x1a494, 0x170, 2, InitNoteEditorScene_data_021fb218, 0x1a3bc);
     SetControlVisibility(editor + 0x1a3bc, 0);
-    LOOP_ADD(0x1a84c, 0x170, 2, target_021fb298, 0x1a774);
+    LOOP_ADD(0x1a84c, 0x170, 2, InitNoteEditorScene_data_021fb298, 0x1a774);
     SetControlVisibility(editor + 0x1a774, 0);
-    LOOP_ADD(0x1ac04, 0x170, 10, target_021fba78, 0x1ab2c);
+    LOOP_ADD(0x1ac04, 0x170, 10, InitNoteEditorScene_data_021fba78, 0x1ab2c);
     SetControlVisibility(editor + 0x1ab2c, 0);
 
     H(0x21c20) = 0x78;
@@ -540,7 +580,7 @@ extern "C" void InitNoteEditorScene(u8 *editor)
         u8 k;
         INIT(o);
         k = gKeyboardKeyShapes[i];
-        SetSpritePosition_021dee60(o, (s32)(s16)(k >= 3 ? -4 : 0), (s32)(s16)(0x48 - i * 6));
+        SetMusicWidgetPosition(o, (s32)(s16)(k >= 3 ? -4 : 0), (s32)(s16)(0x48 - i * 6));
         SetSpriteAnimationIndex(o + 0xc8, (s32)(s16)(k * 2 + 0xf8));
         AddDisplayChild(editor + 0x1cf5c, o);
     }
@@ -605,7 +645,7 @@ extern "C" void InitNoteEditorScene(u8 *editor)
 
     WP(0x22b8c) = CAST(editor);
     B(0x22b55) |= 1;
-    InitWidgets(editor + 0x234b4, W(0x24d0), W(0x24d4), 0, 0x41);
+    SetUpInstrumentPicker(editor + 0x234b4, W(0x24d0), W(0x24d4), 0, 0x41);
     WP(0x2350c) = CAST(editor);
     W(0x2b730) = GW(0x1f0);
     W(0x2b734) = GW(0x1f4) - 0x70;
@@ -622,9 +662,9 @@ extern "C" void InitNoteEditorScene(u8 *editor)
     UploadTileLayer(editor + 0x2be6c);
     InitializePromptTextLayers(editor, GetMessageString(gMessageBank, 0x13006e), 1, 1);
     if (gEditLock != 3) {
-        SetPromptTextImmediate(editor, GetMessageString(gMessageBank, 0x13006b));
+        ShowBarTextThenDefault(editor, GetMessageString(gMessageBank, 0x13006b));
     } else {
-        ResetPromptText(editor);
+        ShowDefaultBarText(editor);
         SlideHelpTextOut(editor);
         FinishHelpTextSlide(editor);
         SetControlVisibility(editor + 0xacd4, 0);
@@ -646,14 +686,14 @@ extern "C" void InitNoteEditorScene(u8 *editor)
     W(0x304bc) = GW(0x1cc) - 0x70;
     InitTempoTiming(editor + 0x2be4c, 0);
     {
-        s32 v = target_021a2c40;
+        s32 v = gMusicEditOption;
         if (v == -1)
             v = 0;
         W(0x2be50) = v;
-        v = target_020c0b60;
+        v = gMusicEditTempo;
         W(0x2be54) = (v != -1) ? v * 10 + 0x3c : 0x78;
     }
-    InitMicSampler(editor + 0x2bf78);
+    StartMicInput(editor + 0x2bf78);
 
     AddDisplayChild(editor + 0x38, editor + 0x529c);
     AddDisplayChild(editor + 0x38, editor + 0x5d84);
@@ -689,10 +729,10 @@ extern "C" void InitNoteEditorScene(u8 *editor)
     if (ResumeTutorialScript(editor + 0x23170) != 0) {
         u8 *o = editor + 0x23000;
         SetUpSceneBalloon(editor);
-        HideControlAndRefresh(editor + 0x22c10);
+        HideMask(editor + 0x22c10);
         WP(0x22c68) = CAST(editor);
         INIT(o);
-        VCALL(o, target_021fb158);
+        VCALL(o, InitNoteEditorScene_data_021fb158);
         SetControlVisibility(o, 0);
         B(0x23018) = 1;
         SetUpEventProcSprite(editor + 0x23170, W(0x24d0), W(0x24d4), 0, 0x3e);
@@ -741,7 +781,7 @@ extern "C" void InitNoteEditorScene(u8 *editor)
     CopySoundTrackIcon(editor + 0x234b4, editor + 0x359c);
     UploadDrumPreviewTiles(editor + 0x234b4);
     {
-        u8 *b = target_021a2be8;
+        u8 *b = gMusicEditGame;
         b[0x34] = 0;
         DrawSpriteText_0203753c(editor + 0x5654, b + 0x1c);
     }
@@ -752,7 +792,7 @@ extern "C" void InitNoteEditorScene(u8 *editor)
     UpdateTrackSelectorSprite(editor);
     SetMusicSettingSpriteFrame107(editor, 0);
     SetMusicSettingSpriteFrame10C(editor, 0);
-    SetMusicCursorPosition(editor);
+    PositionOverviewFrame(editor);
     UpdateNoteSelectionHighlight_021eaf3c(editor);
     HideScoreControlsWhileBusy(editor);
     UpdateTrackIndicatorSprite(editor);

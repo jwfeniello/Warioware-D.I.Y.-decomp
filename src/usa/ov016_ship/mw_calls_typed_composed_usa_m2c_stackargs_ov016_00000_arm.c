@@ -4,6 +4,8 @@
 #define ConstructTilemap target_02008c18
 #define ConstructArrayElements target_020b5f70
 #define ConstructDisplayObjectB target_0200dcd0
+#define vtable_CShip target_021e5abc
+#define vtable_CShip_021e5b2c target_021e5b2c
 #define DestructSprite target_02012898
 #define DestructTilemap target_02008c44
 #define ConstructDisplayContainerB target_0200feb4
@@ -20,13 +22,13 @@
 typedef int s32;
 
 s32 ** ConstructDisplayObjectB();
-/* The vtables: the scene's (data_ov016_021e5a5c), its virtual base's
+/* The vtables: the scene's (vtable_CShip_021e5a5c), its virtual base's
  * (021e5b2c) and its control's at +0x38 (021e5abc); 021e55fc is passed to
  * the scene base's constructor and destructor. */
 extern s32 target_021e55fc;
 extern s32 target_021e5a5c;
-extern s32 target_021e5abc;
-extern s32 target_021e5b2c;
+extern s32 vtable_CShip;
+extern s32 vtable_CShip_021e5b2c;
 s32 DestructSprite();
 void * DestructTilemap();
 void * ConstructDisplayContainerB();
@@ -65,8 +67,8 @@ void * ConstructShipScreen(void *ship) {
     ConstructTask(ship + SHIP_VIRTUAL_BASE);
     ConstructSceneBase(ship, &target_021e55fc);
     SHIP->base.vtable = &target_021e5a5c;
-    *(s32 **)(ship + SHIP_VIRTUAL_BASE) = &target_021e5b2c;
-    SHIP->base.control.vtable = &target_021e5abc;
+    *(s32 **)(ship + SHIP_VIRTUAL_BASE) = &vtable_CShip_021e5b2c;
+    SHIP->base.control.vtable = &vtable_CShip;
     ConstructImageBuffer(PART(windowImage));
     ConstructImageBuffer(PART(helpImage));
     destruct = DestructTilemap;

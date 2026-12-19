@@ -1,5 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define TableFree target_0204fc98
+#define sb_server_StringHash_02073ec0 target_02073ec0
+#define SBServerListDisconnect target_02074e18
+#define SBSendMessageToServer target_02076188
+#define SBSendNatNegotiateCookieToServer target_020762b0
 #define TableNew2 target_0204fc1c
 #define TableCount target_0204fce4
 /* NAMES END */
@@ -13,10 +17,10 @@ typedef s32 M2C_UNK;
 
  TableFree();
  target_02073094();
- target_02073ec0();
- target_02074e18();
- target_02076188();
- target_020762b0();
+ sb_server_StringHash_02073ec0();
+ SBServerListDisconnect();
+ SBSendMessageToServer();
+ SBSendNatNegotiateCookieToServer();
 extern s8 *target_021cd8b0;
 s32 TableNew2();
 s32 TableCount();
@@ -51,11 +55,11 @@ s32 main_02073658_usa_m2c(void) {
 }
 
 void main_02073f3c_usa_m2c(s8 **arg0) {
-    target_02073ec0(*arg0);
+    sb_server_StringHash_02073ec0(*arg0);
 }
 
 void main_020742ac_usa_m2c(s32 arg0) {
-    target_02074e18(arg0 + 0x4C);
+    SBServerListDisconnect(arg0 + 0x4C);
     target_02073094(arg0);
 }
 
@@ -67,10 +71,10 @@ s32 main_02074050_usa_m2c(s32 arg0) {
 }
 
 void main_0207424c_usa_m2c(s32 arg0, M2C_UNK arg1, s32 arg2, M2C_UNK arg3) {
-    target_020762b0(arg0 + 0x4C, target_020501d8(arg1), (u16) ((u8) (arg2 >> 8) | ((arg2 << 8) & 0xFF00)), arg3);
+    SBSendNatNegotiateCookieToServer(arg0 + 0x4C, target_020501d8(arg1), (u16) ((u8) (arg2 >> 8) | ((arg2 << 8) & 0xFF00)), arg3);
 }
 
 void main_020741f4_usa_m2c(s32 arg0, M2C_UNK arg1, s32 arg2, M2C_UNK arg3, s32 arg4) {
-    target_02076188(arg0 + 0x4C, target_020501d8(arg1), (u16) ((u8) (arg2 >> 8) | ((arg2 << 8) & 0xFF00)), arg3, arg4);
+    SBSendMessageToServer(arg0 + 0x4C, target_020501d8(arg1), (u16) ((u8) (arg2 >> 8) | ((arg2 << 8) & 0xFF00)), arg3, arg4);
 }
 

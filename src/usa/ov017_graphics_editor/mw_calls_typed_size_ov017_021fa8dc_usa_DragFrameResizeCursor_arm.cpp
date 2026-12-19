@@ -4,7 +4,7 @@
 #define gTouchInput target_020c97d8
 #define GetObjectSize target_02030fec
 #define GetTouchHistoryEntry target_02005950
-#define ClampS16_021faa54 target_021faa54
+#define ClampShort_021faa54 target_021faa54
 #define gSaveManagerHigh target_021cad24
 #define gGraphicsMenuObject target_021a2c64
 #define gGraphicsSelectorObject target_021a2ba4
@@ -45,7 +45,7 @@ extern int gGraphicsMenuObject; /* object chosen on the object screen (the copy 
 extern int gGraphicsSelectorObject; /* object of the animation selector (the copy source) */
 u8 GetObjectSize(u8 *, int); /* object size 0-3 */
 volatile Point *GetTouchHistoryEntry(u8 *, int);
-void ClampS16_021faa54(short *, short, short);
+void ClampShort_021faa54(short *, short, short);
 void RenderResizedFramePreview(GraphicsObjectMenu *, int), PlaySoundOnce(GraphicsSound *, int);
 }
 
@@ -78,8 +78,8 @@ extern "C" void DragFrameResizeCursor(GraphicsObjectMenu *menu,
       y = (y + 4) & ~7;
     }
     int max = (dest + 2 + source) * 8, min = -(dest + 2 + source) * 8;
-    ClampS16_021faa54(&x, min, max);
-    ClampS16_021faa54(&y, min, max);
+    ClampShort_021faa54(&x, min, max);
+    ClampShort_021faa54(&y, min, max);
     cursor->originX = x;
     cursor->originY = y;
     if (dest > source) {

@@ -2,8 +2,9 @@
 #define DestructCaseDeleting main_020409b4_usa_cppvirtual
 #define DestructImageBuffer target_01ff81fc
 #define DestructTilemap target_02008c44
-#define DestructPaletteResource target_0200794c
+#define DestructPalette target_0200794c
 #define DestructDisplayContainerBase target_02011b80
+#define vtable_CCase target_020c209c
 #define OperatorDelete_02002878 target_02002878
 /* NAMES END */
 #include "wwdiy/menu_ui.h"
@@ -37,9 +38,9 @@ struct CaseMethods {
     virtual void load();
     virtual int release(...);
 };
-extern "C" void DestructPaletteResource(...);
+extern "C" void DestructPalette(...);
 extern "C" void DestructDisplayContainerBase(...);
-extern "C" u8 target_020c209c[];      /* the vtable of CCase */
+extern "C" u8 vtable_CCase[];      /* the vtable of CCase */
 extern "C" void DestructImageBuffer(...);
 extern "C" void DestructTilemap(...);
 extern "C" void OperatorDelete_02002878(...);
@@ -48,7 +49,7 @@ extern "C" void OperatorDelete_02002878(...);
  * reverse order and the base list, and frees it. */
 extern "C" CreationCase *DestructCaseDeleting(CreationCase *box)
 {
-  *(u32 *)box = ((u32)target_020c209c);
+  *(u32 *)box = ((u32)vtable_CCase);
   ((CaseMethods *)(box))->release();
   DestructTilemap(&box->tilemap19C);
   DestructTilemap(&box->tilemap);
@@ -56,7 +57,7 @@ extern "C" CreationCase *DestructCaseDeleting(CreationCase *box)
   DestructImageBuffer(&box->image138);
   DestructImageBuffer(&box->image110);
   DestructImageBuffer(&box->titleImage);
-  DestructPaletteResource(&box->palette);
+  DestructPalette(&box->palette);
   DestructDisplayContainerBase(box);
   OperatorDelete_02002878(box);
   return box;

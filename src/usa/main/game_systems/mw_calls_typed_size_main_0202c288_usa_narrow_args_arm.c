@@ -3,7 +3,7 @@
 #define WaitForDeviceWorker target_02007580
 #define FindFreeCreationBlock target_0202c4b0
 #define WriteCreationToShelf target_0202c600_a2662840387
-#define ReadSaveBlock target_0202c4e0_a3197533978
+#define StartClearFreeCreationBlock target_0202c4e0_a3197533978
 /* NAMES END */
 #include "wwdiy/save.h"
 
@@ -19,10 +19,10 @@ void SaveCreationToSlotAndWait(SaveManager *manager, int kind, int slot) {
     /* Declared here with five arguments; the routine uses three. */
     extern void WriteCreationToShelf(SaveManager *, int, int, int, int);
     /* Starts the device thread on the free block (probably clearing it). */
-    extern void ReadSaveBlock(SaveManager *, int);
+    extern void StartClearFreeCreationBlock(SaveManager *, int);
 
     if (FindFreeCreationBlock(manager, kind) != 0) {
-        ReadSaveBlock(manager, kind);
+        StartClearFreeCreationBlock(manager, kind);
         WaitForDeviceWorker(&gBackupDevice);
         WriteCreationToShelf(manager, kind, slot, 0, 0);
         WaitForDeviceWorker(&gBackupDevice);

@@ -14,7 +14,7 @@
 #define LoadCaseCharacters target_02040bd0
 #define SetCaseKind target_020422a8
 #define SetMessageWindowText target_02043ae4
-#define SetMenuPanelControlsVisibility target_021e751c
+#define HideShopControls target_021e751c
 #define RefreshRankingTabs target_021e832c
 #define DrawSalesRanking target_021e8550
 #define FinishListAnimations target_021ea6d4
@@ -41,7 +41,7 @@ void SetEntryAnimation(void *, s32, s32);
 void LoadCaseCharacters(void *);
 void SetCaseKind(void *, s32);
 void SetMessageWindowText(void *, s32);
-void SetMenuPanelControlsVisibility(ShopScene *);
+void HideShopControls(ShopScene *);
 void RefreshRankingTabs(ShopScene *, s32);
 void DrawSalesRanking(ShopScene *);
 void FinishListAnimations(ShopScene *, void *);
@@ -65,7 +65,7 @@ void OpenSalesRanking(void *self, s32 list, s32 period, s32 rank)
   gShopShelfPage = list;
   gShopEntryTab = period;
   gShopSlot = rank;
-  SetMenuPanelControlsVisibility(scene);
+  HideShopControls(scene);
   SetControlVisibility(&scene->list6954, 1);
   SetControlVisibility(&scene->tabList, 1);
   SetControlVisibility(&scene->entryList, 1);

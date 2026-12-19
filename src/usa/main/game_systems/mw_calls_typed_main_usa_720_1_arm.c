@@ -5,60 +5,73 @@
 #define IsObjectSlotUsed target_02030964
 #define IsSpritePixelOpaque target_02032e90
 /* NAMES END */
-typedef unsigned int u32;
-typedef unsigned char u8;
+#include "wwdiy/microgame_engine.h"
 
-extern int IsObjectSlotUsed();
-extern int IsSpritePixelOpaque();
+int IsObjectSlotUsed(u8 *game, int object);
+int IsSpritePixelOpaque(DisplaySprite *sprite, int x, int y);
 
-int  CopyGameObjectOrder(int a1, int a2)
+/* Copies the object order (who is in front of whom) of another game. */
+int CopyGameObjectOrder(u8 *game, const u8 *source)
 {
-  int i; 
-  char v4; 
-  int v5; 
+    int i;
 
-  if ( a2 == 0 )
-    return 0;
-  for ( i = 0; i < 15; ++i )
-  {
-    v4 = *(u8 *)(a2 + i + 58870);
-    v5 = a1 + i + 57344;
-    *(u8 *)(v5 + 1526) = v4;
-  }
-  return 1;
-}
+    if (source == 0) {
+        return 0;
+    }
+    for (i = 0; i < MICROGAME_OBJECTS; ++i) {
+        signed char object = ((const signed char *)(source + i))[GAME_OBJECT_ORDER];
 
-int  GetObjectArtName(int a1, int a2, int a3)
-{
-  if ( IsObjectSlotUsed(a1, a2) == 0 )
-    return 0;
-  *(u8 *)(a1 + 136 * a2 + 28 * a3 + 45361) = 0;
-  return a1 + 45343 + 136 * a2 + 28 * a3;
-}
-
-int  IsSpritePixelHit(void *a1, int a2, int a3)
-{
-  int v4; 
-  int v5; 
-  int v6; 
-
-  if ( *((u32 *)a1 + 50) == 0 )
-    return 0;
-  if ( *((u8 *)a1 + 204) == 0 )
-    return 0;
-  v4 = 16 * (*((u32 *)a1 + 69) + 1);
-  v5 = (short)(a2 + v4 / 2);
-  v6 = (short)(a3 + v4 / 2);
-  if ( v5 < 0 )
-    return 0;
-  if ( v5 >= v4 )
-    return 0;
-  if ( v6 < 0 )
-    return 0;
-  if ( v6 >= v4 )
-    return 0;
-  if ( *((u32 *)a1 + 55) == 1 )
+        (game + i)[GAME_OBJECT_ORDER] = object;
+    }
     return 1;
-  return IsSpritePixelOpaque(a1, v5, v6);
 }
 
+#define ART_NAME_OFFSET (GAME_OBJECT_RECORDS + OFFSET_OF(SavedObject, arts[0].name))
+#define ART_NAME_BYTES 19                  /* 18 and the NUL, SavedArt.reserved18[0] */
+
+/* The name of an object's art, with its end made sure of; null when the object
+ * does not exist. */
+u8 *GetObjectArtName(u8 *game, int object, int art)
+{
+    if (IsObjectSlotUsed(game, object) == 0) {
+        return 0;
+    }
+    (game + object * GAME_OBJECT_RECORD_SIZE + art * (int)sizeof(SavedArt))[ART_NAME_OFFSET + ART_NAME_BYTES - 1] = 0;
+    return game + ART_NAME_OFFSET + object * GAME_OBJECT_RECORD_SIZE + art * (int)sizeof(SavedArt);
+}
+
+/* CPetitObject's vtable slot 10: whether a point, relative to the sprite's
+ * centre, is on the object's picture. While unknownDC is 1, as it is at
+ * construction, its whole square counts, else only the drawn pixels. */
+int IsSpritePixelHit(DisplaySprite *sprite, int x, int y)
+{
+    int width;
+    int left;
+    int top;
+
+    if (sprite->game == 0) {
+        return 0;
+    }
+    if (sprite->shown == 0) {
+        return 0;
+    }
+    width = 16 * (sprite->size + 1);
+    left = (short)(x + width / 2);
+    top = (short)(y + width / 2);
+    if (left < 0) {
+        return 0;
+    }
+    if (left >= width) {
+        return 0;
+    }
+    if (top < 0) {
+        return 0;
+    }
+    if (top >= width) {
+        return 0;
+    }
+    if (sprite->unknownDC == 1) {
+        return 1;
+    }
+    return IsSpritePixelOpaque(sprite, left, top);
+}

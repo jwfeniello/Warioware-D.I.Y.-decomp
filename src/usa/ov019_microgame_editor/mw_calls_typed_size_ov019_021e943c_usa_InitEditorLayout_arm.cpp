@@ -2,7 +2,7 @@
 #define InitEditorLayout ov019_021e943c_usa_InitEditorLayout
 #define gMicrogameEditorCallbacks target_0220b5e0
 #define StartDisplayFade target_02012198
-#define StopSoundHandle_02005be0 target_02005be0
+#define StopSoundPlayer target_02005be0
 #define PlaySoundEffect target_02005ba4
 #define StopSoundEffect target_02005bb0
 /* NAMES END */
@@ -11,7 +11,7 @@ typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
 extern "C" {
 extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
-void StopSoundHandle_02005be0(void *, int), PlaySoundEffect(void *, int),
+void StopSoundPlayer(void *, int), PlaySoundEffect(void *, int),
     StopSoundEffect(void *, int), StartDisplayFade(void *, int, int, int, int);
 }
 /* listControl's callback slot, at the offset of an EditorControl's onFinish. */
@@ -23,7 +23,7 @@ void StopSoundHandle_02005be0(void *, int), PlaySoundEffect(void *, int),
  * control) to run when it finishes. Like LeaveLessonEditor. */
 extern "C" void InitEditorLayout(MicrogameEditor *editor) {
   StopSoundEffect(editor->sound29E8, 16);
-  StopSoundHandle_02005be0(editor->sound29E0, 0);
+  StopSoundPlayer(editor->sound29E0, 0);
   PlaySoundEffect(editor->soundEffects, 174);
   StartDisplayFade(editor->listControl, 2, 16, 16, 1);
   MemberCallbackRecord p = {gMicrogameEditorCallbacks[205].functionAddress,

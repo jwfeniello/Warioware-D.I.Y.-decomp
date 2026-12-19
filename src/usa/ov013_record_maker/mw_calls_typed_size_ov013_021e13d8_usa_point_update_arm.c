@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FadeOutRecordHome ov013_021e13d8_usa_point_update
 #define gSound target_020ca010
-#define ResetMenuSoundState target_02005f8c
+#define StopMusic target_02005f8c
 #define StartDisplayFade target_02012198
 /* NAMES END */
 #include "wwdiy/record_home.h"
@@ -11,7 +11,7 @@ typedef int s32;
 extern unsigned char gSound[];  /* probably the menu music player */
 extern unsigned char target_0219f010[];
 extern SceneCallback gRecordHomeHandlers[];
-void ResetMenuSoundState(void *, s32);
+void StopMusic(void *, s32);
 void StartDisplayFade(void *, s32, s32, s32, unsigned char);
 
 /* The scene mode below this screen that keeps the menu music playing. */
@@ -42,7 +42,7 @@ void FadeOutRecordHome(RecordHome *home) {
         below = -1;
     }
     if (below != MUSIC_KEEPING_MODE) {
-        ResetMenuSoundState(gSound, HOME_MUSIC_FADE_FRAMES);
+        StopMusic(gSound, HOME_MUSIC_FADE_FRAMES);
     }
     ((volatile unsigned char *)target_0219f010)[HOME_SYSTEM_BUSY] = 0;
 }

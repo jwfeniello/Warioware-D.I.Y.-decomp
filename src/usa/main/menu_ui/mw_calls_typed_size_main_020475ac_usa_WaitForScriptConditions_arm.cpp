@@ -3,8 +3,8 @@
 #define ReadScriptBoolean target_0204c52c
 #define gTouchInput target_020c97d8
 #define gKeyInput target_020c975c
-#define IsTouchDown target_020059d8
-#define GetInputStateByte811 target_020059e0
+#define WasTouchPressed target_020059d8
+#define WasTouchReleased target_020059e0
 #define gScriptCommand target_021cc998
 #define ReadScriptS32 target_0204ce94
 /* NAMES END */
@@ -13,7 +13,7 @@
 extern "C" {
 extern u8 gTouchInput[];
 extern int gKeyInput[];
-int IsTouchDown(u8 *), GetInputStateByte811(u8 *);
+int WasTouchPressed(u8 *), WasTouchReleased(u8 *);
 }
 /* Operand i of the current command (ScriptCommand.operands[i]), from the
  * command's address held in a register. */
@@ -38,9 +38,9 @@ extern "C" int ScriptCmdWait(EventProc *proc) {
   ReadScriptBoolean((u8 *)proc, &release, OPERAND(command, 2));
   ReadScriptBoolean((u8 *)proc, &animation, OPERAND(command, 3));
   ReadScriptS32((u8 *)proc, &frames, OPERAND(command, 4));
-  if (press && !IsTouchDown(gTouchInput) && !(gKeyInput[1] & 1))
+  if (press && !WasTouchPressed(gTouchInput) && !(gKeyInput[1] & 1))
     return 0;
-  if (release && !GetInputStateByte811(gTouchInput))
+  if (release && !WasTouchReleased(gTouchInput))
     return 0;
   if (animation && proc->animation &&
       SPRITE_PLAYING(proc->animation))

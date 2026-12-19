@@ -6,7 +6,7 @@
 #define IsPartnerGone target_021ff5a0
 #define StopSoundEffect target_02005bb0
 #define TerminatePartnerName target_0220137c
-#define SetTransferChoiceFlags target_0201de60
+#define OpenMpEntry target_0201de60
 #define StopLinkTransfers target_021ff8f0
 /* NAMES END */
 #include "wwdiy/center_exchange.h"
@@ -16,7 +16,7 @@ extern SceneCallback gCenterSteps[], gNoCallback;
 int AreHandlesDone(CenterScene *, int commands, int send, int receive),
     IsPartnerGone(CenterScene *);             /* the partner has gone */
 void StopSoundEffect(unsigned char *, int), TerminatePartnerName(CenterScene *),
-    SetTransferChoiceFlags(unsigned char *session),   /* accepts children again, probably */
+    OpenMpEntry(unsigned char *session),   /* accepts children again, probably */
     StopLinkTransfers(CenterScene *);
 }
 
@@ -37,7 +37,7 @@ extern "C" void HostExchangeNames(CenterScene *scene) {
       scene->requestStep = gNoCallback;
     }
   } else if (waiting && IsPartnerGone(scene)) {
-    SetTransferChoiceFlags(gMpMgr);
+    OpenMpEntry(gMpMgr);
     StopLinkTransfers(scene);
     scene->requestStep = gCenterSteps[208] /* HostWaitForPartner */;
   }

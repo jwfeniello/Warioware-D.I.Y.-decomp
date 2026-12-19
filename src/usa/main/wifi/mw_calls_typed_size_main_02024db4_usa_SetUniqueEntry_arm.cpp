@@ -1,9 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetFriendAt main_02024db4_usa_SetUniqueEntry
 #define IsSameFriend target_02024aec
-#define ResetWorkerEntry target_02024eac
+#define DeleteFriendAt target_02024eac
 #define TransferAssertFailed target_02020b8c
-#define GetNetworkStatusFlags target_020249b4
+#define GetFriendRecordFlags target_020249b4
 #define MemCopyAsm target_020956d8
 /* NAMES END */
 #include "wwdiy/transfer_worker.h"
@@ -13,13 +13,13 @@
 extern "C" {
 void TransferAssertFailed(int);
 int target_02218f98();             /* probably DWC_CanChangeFriendList */
-int GetNetworkStatusFlags(TransferFriend *);
+int GetFriendRecordFlags(TransferFriend *);
 int IsSameFriend(TransferUserData *, TransferFriend *, TransferFriend *);
-void ResetWorkerEntry(TransferWorker *, unsigned), MemCopyAsm(void *, void *, unsigned);
+void DeleteFriendAt(TransferWorker *, unsigned), MemCopyAsm(void *, void *, unsigned);
 }
 
 /* Writes a friend record into entry `index` of the friend list, clearing
- * every other entry for the same player first (ResetWorkerEntry), and
+ * every other entry for the same player first (DeleteFriendAt), and
  * raises the notice. Refused like FindOrInsertEntry. */
 /* friendCount is compared as a signed int; unsigned compares compile
  * differently. */
@@ -28,14 +28,14 @@ extern "C" int SetFriendAt(TransferWorker *worker, TransferFriend *entry, int in
     TransferAssertFailed(6368);
   if (!target_02218f98())
     return 1;
-  if (!GetNetworkStatusFlags(entry))
+  if (!GetFriendRecordFlags(entry))
     return 2;
   if (IsSameFriend(worker->userData, worker->selfFriend, entry))
     return 5;
   for (unsigned i = 0; i < (unsigned)worker->friendCount; ++i)
     if (i != (unsigned)index &&
         IsSameFriend(worker->userData, &worker->friends[i], entry))
-      ResetWorkerEntry(worker, i);
+      DeleteFriendAt(worker, i);
   if (index >= 0 && index < (int)worker->friendCount) {
     MemCopyAsm(entry, &worker->friends[index], sizeof(TransferFriend));
     worker->notice = 1;

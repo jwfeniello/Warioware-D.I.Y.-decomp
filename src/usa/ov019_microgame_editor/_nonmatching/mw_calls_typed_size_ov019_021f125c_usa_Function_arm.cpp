@@ -40,6 +40,9 @@ extern "C" u8 gSaveManagerHigh[];
 #define ORDER(self) ((s8 *)((self) + 0x2b74d))
 #define ENTRY(self, id) ((self) + 0x21828 + (id) * 0x170)
 
+/* Every frame while a card of the layer order view is held: slides it along
+ * the diagonal after the stylus, sorts the order by the cards' places and,
+ * when the held object's place changed, moves the other cards and labels. */
 extern "C" void DragEditorOrderObject(u8 *self, u8 *p) {
   if (IsNewRuleLocked() != 0)
     return;

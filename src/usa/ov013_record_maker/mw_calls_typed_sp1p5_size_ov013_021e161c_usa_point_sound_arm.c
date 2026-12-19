@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FadeOutToShip ov013_021e161c_usa_point_sound
 #define gSound target_020ca010
-#define ResetMenuSoundState target_02005f8c
+#define StopMusic target_02005f8c
 #define StartDisplayFade target_02012198
 /* NAMES END */
 #include "wwdiy/record_home.h"
@@ -10,7 +10,7 @@ typedef int s32;
 
 extern int gSound;  /* probably the menu music player */
 extern SceneCallback gRecordHomeHandlers[];
-extern int ResetMenuSoundState(), StartDisplayFade();
+extern int StopMusic(), StartDisplayFade();
 
 /* "Ship it?", yes (HOME_HANDLER_SHIP_CONFIRMED): fades the screen out,
  * then goes to the ship scene (HOME_HANDLER_GO_SHIP), and fades the menu
@@ -21,5 +21,5 @@ void FadeOutToShip(RecordHome *home, void *unused) {
     point.x = gRecordHomeHandlers[HOME_HANDLER_GO_SHIP].function;
     point.y = gRecordHomeHandlers[HOME_HANDLER_GO_SHIP].adjust - SCENE_CALLBACK_ADJUST;
     *(struct Point *)&home->fade.done = point;
-    ResetMenuSoundState(&gSound, HOME_MUSIC_FADE_FRAMES);
+    StopMusic(&gSound, HOME_MUSIC_FADE_FRAMES);
 }

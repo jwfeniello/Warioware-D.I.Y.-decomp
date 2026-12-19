@@ -3,12 +3,12 @@
 #define ConstructImageBuffer target_01ff81c4
 #define ConstructTilemap target_02008c18
 #define InitTextStringBuffer target_0200c034
-#define InitSoundHandle target_02005b54
+#define ConstructSoundPlayer target_02005b54
 /* NAMES END */
 #include "wwdiy/menu_ui.h"
 typedef unsigned char u8;
 extern "C" void ConstructImageBuffer(CanvasSurface *), ConstructTilemap(BgLayer *),
-    InitTextStringBuffer(MenuTextBuffer *), InitSoundHandle(u8 *);
+    InitTextStringBuffer(MenuTextBuffer *), ConstructSoundPlayer(u8 *);
 
 /* Constructs the scene base's message window: its canvas, frame tilemap,
  * text buffer and sound; no text, the pen at (0, 0), open and not
@@ -17,7 +17,7 @@ extern "C" MessageWindow *InitMessageWindow(MessageWindow *window) {
   ConstructImageBuffer(&window->image);
   ConstructTilemap(&window->tilemap);
   InitTextStringBuffer(&window->text);
-  InitSoundHandle(window->sound);
+  ConstructSoundPlayer(window->sound);
   window->delay = 0;
   window->wait = 0;
   window->speed = 0;

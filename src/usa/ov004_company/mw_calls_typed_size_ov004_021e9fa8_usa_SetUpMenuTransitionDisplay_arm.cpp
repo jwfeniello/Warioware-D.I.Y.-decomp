@@ -1,10 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CloseBrandKeyboard ov004_021e9fa8_usa_SetUpMenuTransitionDisplay
+#define str_Menu_Company target_021f0db8
+#define str_CompanyBTutB_NCLR target_021f0e5c
+#define str_CompanyBTutB_NCGR_P target_021f0e84
 #define SetRomDirectory target_0200136c
 #define ReleaseKeyboardSprites target_0203b2e8
 #define LoadPaletteFile target_02007a58
 #define LoadCharacterGraphicsFile target_020088e0
-#define LoadTileResourceAt target_02008fac
+#define CopyWholeTilemap target_02008fac
 #define SetWidgetListVisibility target_020116a4
 #define SetControlVisibility target_0200ea20
 #define SetUpClassRoomKinds target_021e27e0
@@ -33,12 +36,12 @@ typedef void (Parent::*Callback)();
 extern "C" {
 extern Action gCompanyCallbacks[];
 extern u8 gCompanyLessonKind;
-extern u8 target_021f0db8[];   /* "Menu/Company" */
-extern u8 target_021f0e5c[];   /* "CompanyBTutB.NCLR" */
-extern u8 target_021f0e84[];   /* "CompanyBTutB.NCGR.P" */
+extern u8 str_Menu_Company[];   /* "Menu/Company" */
+extern u8 str_CompanyBTutB_NCLR[];   /* "CompanyBTutB.NCLR" */
+extern u8 str_CompanyBTutB_NCGR_P[];   /* "CompanyBTutB.NCGR.P" */
 void SetRomDirectory(u8 *), ReleaseKeyboardSprites(Keyboard *),
     LoadPaletteFile(PaletteBuffer *, u8 *, int), LoadCharacterGraphicsFile(int, u8 *, int, int),
-    LoadTileResourceAt(BgLayer *, int, CompanyTilemap *), SetWidgetListVisibility(SceneList *, int),
+    CopyWholeTilemap(BgLayer *, int, CompanyTilemap *), SetWidgetListVisibility(SceneList *, int),
     SetControlVisibility(CompanySprite *, int), SetUpClassRoomKinds(CompanyScene *, int),
     StartDisplayFade(SceneFade *, int, int, int, int);
 int GetPaletteIndexForTarget(int);
@@ -51,12 +54,12 @@ int GetPaletteIndexForTarget(int);
  * (with classSprites[3] hidden), sets up the lesson kinds and fades in;
  * then COMPANY_CALLBACK_BRAND_MESSAGE (ResetMenuStorageMessage) runs. */
 extern "C" void CloseBrandKeyboard(CompanyScene *s) {
-  SetRomDirectory(target_021f0db8);
+  SetRomDirectory(str_Menu_Company);
   ReleaseKeyboardSprites(&s->keyboard);
-  LoadPaletteFile(&gPalettes[GetPaletteIndexForTarget(TARGET_MAIN_BG)], target_021f0e5c,
+  LoadPaletteFile(&gPalettes[GetPaletteIndexForTarget(TARGET_MAIN_BG)], str_CompanyBTutB_NCLR,
                   0);
-  LoadCharacterGraphicsFile(TARGET_MAIN_BG, target_021f0e84, 0, 1);
-  LoadTileResourceAt(gBgLayers, 0, &s->classTilemaps[1]);
+  LoadCharacterGraphicsFile(TARGET_MAIN_BG, str_CompanyBTutB_NCGR_P, 0, 1);
+  CopyWholeTilemap(gBgLayers, 0, &s->classTilemaps[1]);
   SetWidgetListVisibility(&s->lists[COMPANY_GROUP_CLASS], 1);
   SetControlVisibility(&s->classSprites[3], 0);
   SetUpClassRoomKinds(s, gCompanyLessonKind);

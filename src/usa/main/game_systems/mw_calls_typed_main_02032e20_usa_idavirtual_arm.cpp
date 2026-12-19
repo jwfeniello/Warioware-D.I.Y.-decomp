@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define IsTouchOnDisplaySprite main_02032e20_usa_idavirtual
 #define GetTouchPosition target_020059b4
-#define IsTouchDown target_020059d8
+#define WasTouchPressed target_020059d8
 /* NAMES END */
 typedef unsigned int u32;
 typedef unsigned short u16;
@@ -25,7 +25,7 @@ struct TouchHandler {
 // data_020c97d8: the touch input (proposed gTouchInput).
 extern "C" u8 target_020c97d8[];
 // Nonzero while the stylus is down (byte 0x810 of the touch input).
-extern "C" unsigned int IsTouchDown(...);
+extern "C" unsigned int WasTouchPressed(...);
 // The current touch point: x, then y.
 extern "C" unsigned short * GetTouchPosition(...);
 
@@ -40,7 +40,7 @@ extern "C" int  IsTouchOnDisplaySprite(void *control)
   int x;
   unsigned short *point2;
 
-  if ( IsTouchDown((unsigned int)((void *)target_020c97d8)) == 0 )
+  if ( WasTouchPressed((unsigned int)((void *)target_020c97d8)) == 0 )
     return 0;
   left = *((u16 *)control + 10);   // 0x14
   point = GetTouchPosition(((void *)target_020c97d8));

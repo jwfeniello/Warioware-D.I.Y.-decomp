@@ -2,12 +2,12 @@
 #define ReleaseSceneResources_021e1964 ov002_021e1964_usa_ReleaseSceneResources
 #define FreeHeapLocked target_0200274c
 #define ReleaseImageBuffer target_01ff8364
-#define ReleaseTileBuffer target_02008dec
+#define ReleaseTilemapCells target_02008dec
 #define gMessageBank target_021a2760
 #define FreeMessageBank target_0200c390
 #define DestroySceneWidgetResources target_02035ad4
 #define ReleaseKeyboardSprites target_0203b2e8
-#define FreeDynamicBuffer target_020079c0
+#define FreePalette target_020079c0
 #define ReleaseShelf target_0203dc58
 /* NAMES END */
 typedef unsigned char u8;
@@ -40,12 +40,12 @@ struct MemberVirtuals {
 };
 extern "C" {
 extern u8 gMessageBank[];
-void DestroySceneWidgetResources(ShopScene *), ReleaseImageBuffer(CanvasSurface *), ReleaseTileBuffer(BgLayer *),
+void DestroySceneWidgetResources(ShopScene *), ReleaseImageBuffer(CanvasSurface *), ReleaseTilemapCells(BgLayer *),
     FreeHeapLocked(void *), ReleaseKeyboardSprites(Keyboard *), FreeMessageBank(u8 *, int);
 }
 
 extern "C" {
-void FreeDynamicBuffer(PaletteBuffer *), ReleaseShelf(Shelf *);
+void FreePalette(PaletteBuffer *), ReleaseShelf(Shelf *);
 }
 
 /* Frees what the scene loaded (SceneInit loads it again; the destructor
@@ -62,12 +62,12 @@ extern "C" void ReleaseSceneResources_021e1964(ShopScene *scene) {
   ReleaseImageBuffer(&scene->logoImage);
   ReleaseImageBuffer(&scene->image2688);
   for (int i = 0; i < SHOP_BOOTHS; i++)
-    ReleaseTileBuffer(&scene->boothTilemaps[i]);
-  ReleaseTileBuffer(&scene->logoTilemap);
-  ReleaseTileBuffer(&scene->rackTilemap);
-  ReleaseTileBuffer(&scene->windowTilemap);
-  ReleaseTileBuffer(&scene->windowTilemap2);
-  FreeDynamicBuffer(&scene->logoPalette);
+    ReleaseTilemapCells(&scene->boothTilemaps[i]);
+  ReleaseTilemapCells(&scene->logoTilemap);
+  ReleaseTilemapCells(&scene->rackTilemap);
+  ReleaseTilemapCells(&scene->windowTilemap);
+  ReleaseTilemapCells(&scene->windowTilemap2);
+  FreePalette(&scene->logoPalette);
   ((MemberVirtuals *)&scene->itemPanel)->clear();
   ((MemberVirtuals *)&scene->stagePlate)->clear();
   ReleaseShelf(&scene->shelf);

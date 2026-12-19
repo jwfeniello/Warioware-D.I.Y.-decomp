@@ -14,6 +14,11 @@ void target_020b48b4(void);
 void target_020b5ea4(void);
 }
 
+// The program's entry point. Sets up the MPU, the stacks and the memory,
+// unpacks the rest of the program (main_02000970) and moves its ITCM and DTCM
+// parts to their places (main_02000a1c), clears the uninitialised data, installs
+// the interrupt handler, makes the main heap (InitSystemAndHeap), runs the
+// static constructors and jumps to main, which returns to the reset vector.
 extern "C" asm void main_02000800_usa_asm(void) {
     mov r12, #0x4000000
     str r12, [r12, #0x208]

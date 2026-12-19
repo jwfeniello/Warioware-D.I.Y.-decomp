@@ -25,6 +25,10 @@ s32 GetObjectSize(void *obj, s32 id);
 void *GetObjectFrameTiles_020314c0(void *obj, s32 id, u32 a, s32 b);
 }
 
+/* Draws the start of a game (`self`, a MicrogameRuntime with its rules decoded)
+ * into the middle of a canvas, shrunk by `scale`: the background, with empty
+ * pixels in colour 0xe, then, with `drawParts`, the objects from back to front
+ * and, with `drawBorder`, a line around it. */
 extern "C" void DrawMicrogameThumbnail(u8 *self, u8 *bmp, s32 drawParts, s32 drawBorder, s32 scale) {
     u8 *obj = *(u8 **)self;
     s32 w, h, x0, y0, x, y, i;

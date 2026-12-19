@@ -1,14 +1,17 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define MakeSOCConfig ov030_0220eae8_usa_typed
+#define ConvAddress target_0220eba8
+#define ConvNetMask target_0220ebfc
 #define MemCopyAsm target_020956d8
 /* NAMES END */
 typedef unsigned int u32;
 
-extern int target_0220eba8();
-extern int target_0220ebfc();
+extern int ConvAddress();
+extern int ConvNetMask();
 extern unsigned char target_0220cb6c();
 extern void MemCopyAsm();
 
-void  ov030_0220eae8_usa_typed(void *a1, void *a2, void *a3, int a4)
+void  MakeSOCConfig(void *a1, void *a2, void *a3, int a4)
 {
   unsigned int v7; 
   unsigned char *v8; 
@@ -23,11 +26,11 @@ void  ov030_0220eae8_usa_typed(void *a1, void *a2, void *a3, int a4)
     if ( v8[192] != 0 )
     {
       *((u32 *)a3 + 3) = 0;
-      *((u32 *)a3 + 4) = target_0220eba8(v8 + 192);
-      *((u32 *)a3 + 5) = target_0220ebfc(v8[208]);
-      *((u32 *)a3 + 6) = target_0220eba8(v8 + 196);
-      *((u32 *)a3 + 7) = target_0220eba8(v8 + 200);
-      *((u32 *)a3 + 8) = target_0220eba8(v8 + 204);
+      *((u32 *)a3 + 4) = ConvAddress(v8 + 192);
+      *((u32 *)a3 + 5) = ConvNetMask(v8[208]);
+      *((u32 *)a3 + 6) = ConvAddress(v8 + 196);
+      *((u32 *)a3 + 7) = ConvAddress(v8 + 200);
+      *((u32 *)a3 + 8) = ConvAddress(v8 + 204);
     }
     else
     {

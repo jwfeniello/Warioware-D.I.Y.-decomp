@@ -2,12 +2,13 @@
 #define HandleNoteEditorPauseButton ov018_021e5714_usa_UpdateSceneControls
 #define gLid target_021a2b3c
 #define gSound target_020ca010
+#define gNoteEditorCallbacks target_02207820
 #define SetMasterVolume target_0200620c
 #define SetControlVisibility target_0200ea20
-#define StopSoundStreamIfActive target_020183dc
-#define AnimatePromptTextFromTable target_02037cf8
+#define StopMicInputSampling target_020183dc
+#define ShowTimedButtonHint target_02037cf8
 #define UpdatePlayheadSprites target_021eb160
-#define MuteSoundChannels target_021ebda8
+#define StopNoteEditorVoices target_021ebda8
 #define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
 #include "generated/prompt_positions.h"
@@ -15,13 +16,13 @@
 extern "C" {
 extern u8 gSound[];
 extern u8 gLid[];
-extern MemberCallbackRecord target_02207820[];
+extern MemberCallbackRecord gNoteEditorCallbacks[];
 void SetMasterVolume(u8 *, int, int);
 void SetControlVisibility(void *, int);
-void StopSoundStreamIfActive(u8 *);
-void AnimatePromptTextFromTable(NoteEditor *, MusicWidget *, int, int);
+void StopMicInputSampling(u8 *);
+void ShowTimedButtonHint(NoteEditor *, MusicWidget *, int, int);
 void UpdatePlayheadSprites(NoteEditor *);
-void MuteSoundChannels(NoteEditor *);
+void StopNoteEditorVoices(NoteEditor *);
 }
 
 /* Probably the pause button of the note editor: sets playState to 2,
@@ -33,9 +34,9 @@ void MuteSoundChannels(NoteEditor *);
 extern "C" void HandleNoteEditorPauseButton(NoteEditor *editor,
                                              MusicWidget *button) {
   ShowButtonStateAndPlaySound((u8 *)editor, (u8 *)button, 1, 1, 2);
-  AnimatePromptTextFromTable(editor, button, 1, 0);
+  ShowTimedButtonHint(editor, button, 1, 0);
   {
-    MemberCallbackRecord callback = target_02207820[42];
+    MemberCallbackRecord callback = gNoteEditorCallbacks[42];
     callback.encodedThisAdjustment -= 112;
     *(MemberCallbackRecord *)&button->callback6C = callback;
   }
@@ -45,9 +46,9 @@ extern "C" void HandleNoteEditorPauseButton(NoteEditor *editor,
   editor->overview[2].motionFlags = (editor->overview[2].motionFlags | 4);
   editor->overview[2].imageF4 = 0;
   UpdatePlayheadSprites(editor);
-  MuteSoundChannels(editor);
+  StopNoteEditorVoices(editor);
   if (editor->toolGroup.selected == NOTE_TOOL_MICROPHONE) {
-    StopSoundStreamIfActive(editor->micInput);
+    StopMicInputSampling(editor->micInput);
     SetMasterVolume(gSound, 127, 1);
     gLid[0x5] = (gLid[0x5] & ~32);
   }

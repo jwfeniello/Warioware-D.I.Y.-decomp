@@ -15,6 +15,8 @@ int GetObjectAnimationByte(u8 *game, int object),  // size: (n + 1) * 16 px
     RandomRange(RandomState *, int low, int high),  // inclusive
     TestMicrogameObjectOverlap(MicrogameObject *, u8 *game, MicrogameObject *, int);
 }
+
+// Whole pixels of a 20.12 position.
 static inline int pixel(int pos) { return MICROGAME_WHOLE_PIXELS(pos); }
 
 // Places an object at a random spot of the area (x1, y1)-(x2, y2), keeping

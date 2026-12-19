@@ -21,6 +21,8 @@
 #define FillCanvas target_01ff8398
 #define QueueCanvasToVram target_01ff87cc
 #define SetControlVisibility target_0200ea20
+#define str_Menu_GTG_ov017 target_022052c4
+#define BuildRotatedStampImage_data_02202c94 target_02202c94
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -69,9 +71,9 @@ extern "C" void SetEntryAnimation(GraphicsWidget *, s32, s32);
 extern "C" void QueueCanvasToVram(GraphicsSurface *, s32, s32);
 extern "C" void SetControlVisibility(GraphicsWidget *, s32);
 
-extern "C" u8 target_022052c4[];
+extern "C" u8 str_Menu_GTG_ov017[];
 extern "C" s32 gGraphicsEditTarget; /* enum GraphicsEditTarget */
-extern "C" u32 target_02202c94[][5]; /* stamp sheet files: [record slot][category] */
+extern "C" u32 BuildRotatedStampImage_data_02202c94[][5]; /* stamp sheet files: [record slot][category] */
 
 /* Builds the image of the chosen stamp (stampItemPage * 11 + stampItem of
  * stampCategoryGroup.selected) as the stamp tool draws it. Reads the
@@ -95,10 +97,10 @@ extern "C" void BuildRotatedStampImage(GraphicsEditor *editor, s32 vramTarget) {
     void *file;
     s32 n; s32 tile; u32 tiles; u16 size;
 
-    SetRomDirectory(target_022052c4);
+    SetRomDirectory(str_Menu_GTG_ov017);
     sheet = 0;
     s32 category = editor->stampCategoryGroup.selected;
-    file = LoadCellBankFile(&sheet, target_02202c94[IS_RECORD_SLOT() ? 1 : 0][category], 0);
+    file = LoadCellBankFile(&sheet, BuildRotatedStampImage_data_02202c94[IS_RECORD_SLOT() ? 1 : 0][category], 0);
     InitSpriteImage(&sprite);
     sprite.resource = sheet;
     sprite.frame = editor->stampItemPage * STAMPS_PER_PAGE + editor->stampItem;

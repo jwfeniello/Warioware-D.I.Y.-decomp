@@ -1,110 +1,100 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define HasPendingConnectionWork main_020223b4_usa_m2c
-#define CopyToWorkerBuffer main_02021dd0_usa_m2c
-#define LookupAndFinalize main_020221b8_usa_m2c
-#define ProcessTransferStateUpdate main_02022258_usa_m2c
-#define AdvanceNetworkStateMachine main_02022d3c_usa_m2c
-#define SetUniqueEntryAndFinalize main_0202220c_usa_m2c
-#define FindOrInsertSaveRecordEntry main_02022154_usa_m2c
-#define CopyTransferHeader main_02021df4_usa_m2c
-#define RequestSessionStart main_02022db8_usa_m2c
-#define CheckWorkerReleased main_02022cec_usa_m2c
-#define IsStatusBit0Set main_02021e24_usa_m2c
-#define HasPendingNetworkFlags main_020222e8_usa_m2c
+#define IsStorageRequestPending main_020223b4_usa_m2c
+#define CopyWifiUserData main_02021dd0_usa_m2c
+#define SetFriendByCodeNow main_020221b8_usa_m2c
+#define DeleteFriendNow main_02022258_usa_m2c
+#define GoOnline main_02022d3c_usa_m2c
+#define SetFriendAtNow main_0202220c_usa_m2c
+#define AddFriendNow main_02022154_usa_m2c
+#define CopyOwnExchangeToken main_02021df4_usa_m2c
+#define RequestDisconnect main_02022db8_usa_m2c
+#define ShutDownTransferWorker main_02022cec_usa_m2c
+#define IsFriendRecordUsed main_02021e24_usa_m2c
+#define IsNdRequestPending main_020222e8_usa_m2c
 #define TransferAssertFailed target_02020b8c
-#define CompareSaveRecordEntries target_02024fd8
-#define QueueStateTransitionIfIdle target_02022ec4
+#define PublishFriendList target_02024fd8
 #define MemCopyAsm target_020956d8
+#define QueueOfflineLevel target_02022ec4
 #define IsTransferIdleState target_02022f04
-#define ValidateAndQueueStateTransition target_02022e68
-#define QueueStateTransition target_02023130
-#define ResetWorkerEntry target_02024eac
-#define GetNetworkStatusFlags target_020249b4
-#define AddFriend target_02024bf8
 #define SetFriendFromKey target_02024d68
+#define DeleteFriendAt target_02024eac
+#define QueueInternetLevel target_02022e68
+#define QueueStateTransition target_02023130
 #define SetFriendAt target_02024db4
-#define ClearTransferFlagsBoth target_02025094
+#define AddFriend target_02024bf8
 #define IsAtTargetLevel target_02022e04
+#define StopNdAndStorage target_02025094
+#define GetFriendRecordFlags target_020249b4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/transfer_calls.h"
 
- TransferAssertFailed();
- ValidateAndQueueStateTransition();
- QueueStateTransitionIfIdle();
- QueueStateTransition();
- ResetWorkerEntry();
- CompareSaveRecordEntries();
- MemCopyAsm();
-s32 GetNetworkStatusFlags();
-s32 AddFriend();
-s32 SetFriendFromKey();
-s32 SetFriendAt();
-s32 ClearTransferFlagsBoth();
-s8 IsTransferIdleState();
-u8 IsAtTargetLevel();
-
-u8 HasPendingConnectionWork(void *arg0) {
-    if (M2C_FIELD(arg0, u8 *, 0x317C) != 0) {
-        return 1U;
+/* Whether a request to the online storage waits or is under way. */
+unsigned char IsStorageRequestPending(TransferWorker *worker)
+{
+    if (worker->reqEnableOperationC != 0) {
+        return 1;
     }
-    if (M2C_FIELD(arg0, u8 *, 0x317E) != 0) {
-        return 1U;
+    if (worker->reqClearStorageFailed != 0) {
+        return 1;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x3180) != 0) {
-        return 1U;
+    if (worker->reqCommand != TRANSFER_COMMAND_NONE) {
+        return 1;
     }
-    return M2C_FIELD(arg0, u8 *, 0x31F6);
+    return worker->statusStorageBusy;
 }
 
-void CopyToWorkerBuffer(void *arg0, s32 arg1) {
-    s32 temp_r0;
-
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0x31C0);
-    if ((temp_r0 != 0) && (arg1 != 0)) {
-        MemCopyAsm(temp_r0, arg1, 0x40);
+/* Copies the player's Wi-Fi user data, to be saved. */
+void CopyWifiUserData(TransferWorker *worker, TransferUserData *userData)
+{
+    if (worker->statusUserData != 0 && userData != 0) {
+        MemCopyAsm(worker->statusUserData, userData, sizeof(TransferUserData));
     }
 }
 
-s32 LookupAndFinalize(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    s32 temp_r4;
+/* ---- Changing the friend list ----
+ * Called by the game, so only while no thread does the updates. Each
+ * changes the worker's list and then copies it to the status block. */
 
-    if (M2C_FIELD(arg0, u8 *, 1) == 0) {
+/* Replaces friend `index` by the one with this friend code: an enum
+ * TransferFriendResult. */
+int SetFriendByCodeNow(TransferWorker *worker, unsigned keyLow, unsigned keyHigh, int index)
+{
+    int result;
+
+    if (worker->manualUpdates == 0) {
         TransferAssertFailed(0x8A7);
     }
-    temp_r4 = SetFriendFromKey(arg0, arg1, arg2, arg3);
-    CompareSaveRecordEntries(arg0);
-    return temp_r4;
+    result = SetFriendFromKey(worker, keyLow, keyHigh, index);
+    PublishFriendList(worker);
+    return result;
 }
 
-void ProcessTransferStateUpdate(s32 *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, u8 *, 1) == 0) {
+/* Deletes friend `index`. */
+void DeleteFriendNow(TransferWorker *worker, unsigned index)
+{
+    if (worker->manualUpdates == 0) {
         TransferAssertFailed(0x8C5);
     }
-    ResetWorkerEntry(arg0, arg1);
-    CompareSaveRecordEntries(arg0);
+    DeleteFriendAt(worker, index);
+    PublishFriendList(worker);
 }
 
-void AdvanceNetworkStateMachine(s32 *arg0) {
-    s32 temp_r0;
-
-    if (M2C_FIELD(arg0, u8 *, 1) != 0) {
+/* Goes online: queues the move to the level the worker's mode aims for, the
+ * internet or the login. */
+void GoOnline(TransferWorker *worker)
+{
+    if (worker->manualUpdates != 0) {
         TransferAssertFailed(0xC1C);
     }
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0x14);
-    switch (temp_r0) {
-    case 0:
-        ValidateAndQueueStateTransition(arg0);
+    switch (worker->config.mode) {
+    case TRANSFER_MODE_INTERNET:
+        QueueInternetLevel(worker);
         return;
-    case 1:
-        if (M2C_FIELD(arg0, u8 *, 0) == 0) {
+    case TRANSFER_MODE_LOGIN:
+        if (worker->initialized == 0) {
             TransferAssertFailed(0xC89);
         }
-        QueueStateTransition(arg0, 2);
+        QueueStateTransition(worker, TRANSFER_LEVEL_LOGGED_IN);
         return;
     default:
         TransferAssertFailed(0xC24);
@@ -112,99 +102,119 @@ void AdvanceNetworkStateMachine(s32 *arg0) {
     }
 }
 
-s32 SetUniqueEntryAndFinalize(s32 *arg0, s32 *arg1, s32 arg2) {
-    s32 temp_r4;
+/* Puts a friend record into entry `index` (see SetFriendByCodeNow). */
+int SetFriendAtNow(TransferWorker *worker, const TransferFriend *record, int index)
+{
+    int result;
 
-    if (M2C_FIELD(arg0, u8 *, 1) == 0) {
+    if (worker->manualUpdates == 0) {
         TransferAssertFailed(0x8AF);
     }
-    temp_r4 = SetFriendAt(arg0, arg1, arg2);
-    CompareSaveRecordEntries(arg0);
-    return temp_r4;
+    result = SetFriendAt(worker, record, index);
+    PublishFriendList(worker);
+    return result;
 }
 
-s32 FindOrInsertSaveRecordEntry(s32 *arg0, s32 *arg1, s32 arg2, s32 arg3, u8 arg4) {
-    s32 temp_r4;
+/* Adds a friend record to the list (see SetFriendByCodeNow): in entry
+ * `index`, or the first free one if negative; `outIndex` gets the entry.
+ * With `probe` set it only checks whether that is possible. */
+int AddFriendNow(TransferWorker *worker, const TransferFriend *record,
+                                int *outIndex, int index, unsigned char probe)
+{
+    int result;
 
-    if (M2C_FIELD(arg0, u8 *, 1) == 0) {
+    if (worker->manualUpdates == 0) {
         TransferAssertFailed(0x87F);
     }
-    temp_r4 = AddFriend(arg0, arg1, arg2, arg3, (s32) arg4);
-    CompareSaveRecordEntries(arg0);
-    return temp_r4;
+    result = AddFriend(worker, record, outIndex, index, probe);
+    PublishFriendList(worker);
+    return result;
 }
 
-s32 CopyTransferHeader(void *arg0, s32 arg1) {
-    s32 temp_r0;
+/* ---- */
 
-    if (M2C_FIELD(arg0, u8 *, 0xA4) != 0) {
-        temp_r0 = M2C_FIELD(arg0, s32 *, 0x98);
-        if ((temp_r0 != 0) && (arg1 != 0)) {
-            MemCopyAsm(temp_r0, arg1, 0xC);
+/* Copies the player's own friend record while it is still an exchange
+ * token (before the first connection gives a friend code). Returns whether
+ * there was one. */
+int CopyOwnExchangeToken(TransferWorker *worker, TransferFriend *record)
+{
+    if (worker->selfIsToken != 0) {
+        if (worker->scratchFriend != 0 && record != 0) {
+            MemCopyAsm(worker->scratchFriend, record, sizeof(TransferFriend));
             return 1;
         }
     }
     return 0;
 }
 
-void RequestSessionStart(s32 *arg0, u8 arg1) {
-    if (M2C_FIELD(arg0, u8 *, 1) != 0) {
+/* Goes offline from the target level when the player disconnects; `arg` is
+ * kept with the request (its use is not known). */
+void RequestDisconnect(TransferWorker *worker, unsigned char arg)
+{
+    if (worker->manualUpdates != 0) {
         TransferAssertFailed(0xC2C);
     }
-    if (IsAtTargetLevel(arg0) == 0) {
+    if (IsAtTargetLevel(worker) == 0) {
         return;
     }
-    M2C_FIELD(arg0, s8 *, 0xF6C) = 1;
-    M2C_FIELD(arg0, u8 *, 0xF6D) = arg1;
-    QueueStateTransitionIfIdle(arg0);
+    worker->sessionRequested = 1;
+    worker->sessionArg = arg;
+    QueueOfflineLevel(worker);
 }
 
-s32 CheckWorkerReleased(s32 *arg0) {
-    s32 var_r4;
+/* Takes the worker offline before it is released. Returns whether it is
+ * offline and both the download library and the storage are stopped; until
+ * then the caller asks again. */
+int ShutDownTransferWorker(TransferWorker *worker)
+{
+    int released;
 
-    if (IsTransferIdleState() == 0) {
-        M2C_FIELD(arg0, s8 *, 0xF64) = 1;
-        QueueStateTransitionIfIdle(arg0);
+    if (IsTransferIdleState(worker) == 0) {
+        worker->shutdownRequested = 1;
+        QueueOfflineLevel(worker);
     }
-    var_r4 = 1;
-    if (IsTransferIdleState(arg0) == 0) {
-        var_r4 = 0;
+    released = 1;
+    if (IsTransferIdleState(worker) == 0) {
+        released = 0;
     }
-    if (ClearTransferFlagsBoth(arg0) == 0) {
-        var_r4 = 0;
+    if (StopNdAndStorage(worker) == 0) {
+        released = 0;
     }
-    return var_r4;
+    return released;
 }
 
-s32 IsStatusBit0Set(void) {
-    if (GetNetworkStatusFlags() & 1) {
+/* Whether a friend record is in use (holds a token, a key or a friend). */
+int IsFriendRecordUsed(const TransferFriend *record)
+{
+    if (GetFriendRecordFlags(record) & TRANSFER_FRIEND_USED) {
         return 1;
     }
     return 0;
 }
 
-u8 HasPendingNetworkFlags(void *arg0) {
-    if (M2C_FIELD(arg0, u8 *, 0x3149) != 0) {
-        return 1U;
+/* Whether a request to the download library waits or is under way. */
+unsigned char IsNdRequestPending(TransferWorker *worker)
+{
+    if (worker->reqEnableOperationB != 0) {
+        return 1;
     }
-    if (M2C_FIELD(arg0, u8 *, 0x314B) != 0) {
-        return 1U;
+    if (worker->reqClearNdFailed != 0) {
+        return 1;
     }
-    if (M2C_FIELD(arg0, u8 *, 0x314C) != 0) {
-        return 1U;
+    if (worker->reqNdCancel != 0) {
+        return 1;
     }
-    if (M2C_FIELD(arg0, u8 *, 0x314D) != 0) {
-        return 1U;
+    if (worker->reqNdSetAttributes != 0) {
+        return 1;
     }
-    if (M2C_FIELD(arg0, u8 *, 0x315C) != 0) {
-        return 1U;
+    if (worker->reqNdCount != 0) {
+        return 1;
     }
-    if (M2C_FIELD(arg0, u8 *, 0x315D) != 0) {
-        return 1U;
+    if (worker->reqNdList != 0) {
+        return 1;
     }
-    if (M2C_FIELD(arg0, u8 *, 0x316C) != 0) {
-        return 1U;
+    if (worker->reqNdFile != 0) {
+        return 1;
     }
-    return M2C_FIELD(arg0, u8 *, 0x31E6);
+    return worker->statusOperationBBusy;
 }
-

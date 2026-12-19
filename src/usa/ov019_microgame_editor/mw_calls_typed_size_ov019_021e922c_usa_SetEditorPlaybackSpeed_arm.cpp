@@ -4,10 +4,10 @@
 #define gTouchInput target_020c97d8
 #define GetTouchHistoryEntry target_02005950
 #define ClampInt_021e93b8 target_021e93b8
-#define AnimatePromptTextFromTable target_02037cf8
+#define ShowTimedButtonHint target_02037cf8
 #define PlaySoundEffect target_02005ba4
 #define SetEditorPlaybackSpeedWidget target_021e9a38
-#define SetPlaybackSpeedFields target_021e45fc
+#define SetTrialPlayTempo target_021e45fc
 #define ResetEditorIdleTimer target_02039d3c
 /* NAMES END */
 typedef unsigned char u8;
@@ -34,9 +34,9 @@ extern u8 gTouchInput[];   /* touch input state */
 extern u8 target_0220cd30[];   /* probably the editor's control layout; +0xC2 is the x of the speed slider */
 extern int target_022089c4[];  /* preview speed per playbackSpeed */
 unsigned short *GetTouchHistoryEntry(u8 *, int);
-void ClampInt_021e93b8(int *, int, int), AnimatePromptTextFromTable(MicrogameEditor *, EditorControl *, int, int),
+void ClampInt_021e93b8(int *, int, int), ShowTimedButtonHint(MicrogameEditor *, EditorControl *, int, int),
     PlaySoundEffect(void *, int), SetEditorPlaybackSpeedWidget(MicrogameEditor *, int),
-    SetEntryAnimation(EditorControl *, int, int), SetPlaybackSpeedFields(MicrogameRuntime *, int),
+    SetEntryAnimation(EditorControl *, int, int), SetTrialPlayTempo(MicrogameRuntime *, int),
     ResetEditorIdleTimer(MicrogameEditor *);
 }
 
@@ -62,7 +62,7 @@ extern "C" void SetEditorPlaybackSpeed(MicrogameEditor *editor,
   editor->playbackSpeed = (*touch - SPEED_SLIDER_X) / SPEED_STEP_PIXELS + 1;
   ClampInt_021e93b8(&editor->playbackSpeed, 0, PLAYBACK_SPEEDS - 1);
   if (editor->playbackSpeed != previous) {
-    AnimatePromptTextFromTable(editor, slider, editor->playbackSpeed, 0);
+    ShowTimedButtonHint(editor, slider, editor->playbackSpeed, 0);
     PlaySoundEffect(editor->soundEffects,
                     editor->playbackSpeed > previous ? 216 : 215);
   }
@@ -70,7 +70,7 @@ extern "C" void SetEditorPlaybackSpeed(MicrogameEditor *editor,
   for (int i = FIRST_SPEED_MARK; i <= FIRST_SPEED_MARK + 2; i++)
     SetEntryAnimation(&editor->controls56C0[i], 0,
                       i - FIRST_SPEED_MARK == editor->playbackSpeed);
-  SetPlaybackSpeedFields(&editor->runtime, target_022089c4[editor->playbackSpeed]);
+  SetTrialPlayTempo(&editor->runtime, target_022089c4[editor->playbackSpeed]);
   ((PreviewDisplay *)&editor->stageDisplay)
       ->setSpeed(target_022089c4[editor->playbackSpeed]);
   SetEntryAnimation(&editor->controls6488[3], 0, editor->playbackSpeed * 2);

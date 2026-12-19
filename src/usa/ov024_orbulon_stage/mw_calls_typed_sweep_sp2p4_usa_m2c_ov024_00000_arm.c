@@ -3,7 +3,7 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define PushShownMotionKeyframe target_0200d75c
 #define PlaySoundIfEnabled target_02005b84
-#define SetAnimationIfChanged target_0200aa6c
+#define SetSpriteAnimationIfChanged target_0200aa6c
 #define ClearMotion target_0200d814
 #define SetControlVisibility target_0200ea20
 #define GetOrbulonRocketAnimation target_021ef6ec
@@ -13,7 +13,7 @@
 
 PlaySoundIfEnabled();
 SetSpriteAnimationIndex();
-SetAnimationIfChanged();
+SetSpriteAnimationIfChanged();
 PushShownMotionKeyframe();
 ClearMotion();
 SetControlVisibility();
@@ -24,7 +24,7 @@ short GetOrbulonRocketAnimation();
 void OrbulonStage_OnLevelUp(OrbulonStage *stage) {
     stage->levelUpPhase = ORBULON_LEVEL_UP_TICKER;
     stage->newsTouched = 0;
-    SetAnimationIfChanged(stage->rocket.image,
+    SetSpriteAnimationIfChanged(stage->rocket.image,
                           GetOrbulonRocketAnimation(stage, stage->play.lives,
                                                      ORBULON_POSE_SETTLES));
     stage->ticker.x = 0;

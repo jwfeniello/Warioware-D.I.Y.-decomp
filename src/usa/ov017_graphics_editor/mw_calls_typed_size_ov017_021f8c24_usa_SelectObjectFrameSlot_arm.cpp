@@ -6,7 +6,7 @@
 #define GetObjectSize target_02030fec
 #define PlaySoundEffect target_02005ba4
 #define PlayMotionWithCallback target_0200ee5c
-#define RefreshObjectAnimationSelector_021fe400 target_021fe400
+#define ShowObjectArtScreen target_021fe400
 #define RenderResizedAnimationFrames target_021fdd2c
 #define SetUpAnimationPlayer target_021ff4e0
 #define GetObjectFrameTileCount target_0203127c
@@ -29,7 +29,7 @@ int GetObjectArtFrameCount(u8 *, int, int); /* frame count of an animation, 0 wh
 int GetObjectSize(u8 *, int);         /* object size 0-3 */
 void PlaySoundEffect(GraphicsSound *, int), SetMotionReverse(GraphicsWidgetList *, int),
     PlayMotionWithCallback(GraphicsWidgetList *, int, MemberCallbackRecord),
-    RefreshObjectAnimationSelector_021fe400(GraphicsObjectMenu *),
+    ShowObjectArtScreen(GraphicsObjectMenu *),
     UpdateObjectMenuButtons(GraphicsObjectMenu *),
     RenderResizedAnimationFrames(GraphicsObjectMenu *, int, int, int),
     SetUpAnimationPlayer(GraphicsObjectMenu *, int),
@@ -37,7 +37,7 @@ void PlaySoundEffect(GraphicsSound *, int), SetMotionReverse(GraphicsWidgetList 
 }
 
 /* Entries of the callback table. */
-#define CALLBACK_RESET_COUNTER_DISPLAY 87 /* ResetCounterDisplay */
+#define CALLBACK_RESET_COUNTER_DISPLAY 87 /* ShowAnimationCost */
 #define CALLBACK_RESET_ANIM_CALLBACK 88   /* ResetGraphicsAnimCallback */
 
 /* Press handler of the animation buttons (id 0x14 + animation).
@@ -60,7 +60,7 @@ extern "C" void SelectObjectAnimation(GraphicsObjectMenu *menu,
     u8 **game = &gSaveManagerHigh.game;
     menu->frameCost = GetObjectFrameTileCount(*game, gGraphicsMenuObject);
     if (menu->animation == animation) {
-      RefreshObjectAnimationSelector_021fe400(menu);
+      ShowObjectArtScreen(menu);
       UpdateObjectMenuButtons(menu);
       return;
     }
@@ -69,7 +69,7 @@ extern "C" void SelectObjectAnimation(GraphicsObjectMenu *menu,
     menu->selectorObject = gGraphicsMenuObject;
     RenderResizedAnimationFrames(menu, size, 0, 0);
     SetUpAnimationPlayer(menu, size);
-    RefreshObjectAnimationSelector_021fe400(menu);
+    ShowObjectArtScreen(menu);
     MoveDisplayObjectToObject(&menu->animationWidgets[ANIMATION_MARK], button, 8, 4);
     MoveDisplayObjectToObject(&menu->animationWidgets[ANIMATION_CURSOR], button, 8, 4);
     {

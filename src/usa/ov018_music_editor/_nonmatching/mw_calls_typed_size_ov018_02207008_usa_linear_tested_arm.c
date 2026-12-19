@@ -111,9 +111,9 @@ void __sinit_ov018_02207008(void) {
     SET_PRESS(gTrackPickerLayout, 2, 103); /* SelectArrangementPickerTrack */
     SET_PRESS(gTrackPickerLayout, 3, 102); /* SelectArrangementPickerTrack */
     SET_PRESS(gTrackPickerLayout, 4, 101); /* SelectArrangementPickerTrack */
-    SET_PRESS(gTrackPickerLayout, 6, 100); /* SelectEditorTabAndMoveCursor */
-    SET_PRESS(gTrackPickerLayout, 7, 99); /* SelectEditorTabAndMoveCursor */
-    SET_PRESS(gTrackPickerLayout, 8, 98); /* SelectEditorTabAndMoveCursor */
+    SET_PRESS(gTrackPickerLayout, 6, 100); /* SelectArrangementPickerKind */
+    SET_PRESS(gTrackPickerLayout, 7, 99); /* SelectArrangementPickerKind */
+    SET_PRESS(gTrackPickerLayout, 8, 98); /* SelectArrangementPickerKind */
     SET_PRESS(gVolumePickerLayout, 0, 96); /* SelectArrangementVolumeOption */
     SET_PRESS(gVolumePickerLayout, 1, 95); /* SelectArrangementVolumeOption */
     SET_PRESS(gVolumePickerLayout, 2, 94); /* SelectArrangementVolumeOption */

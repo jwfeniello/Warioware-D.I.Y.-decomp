@@ -2,7 +2,7 @@
 #define SetSceneTransitionMode ov002_021e8fe4_usa_SetSceneTransitionMode
 #define gNoCallback target_020bfc00
 #define gMessageBank target_021a2760
-#define SetMenuPanelControlsVisibility target_021e751c
+#define HideShopControls target_021e751c
 #define SetMenuActionButtons target_021e9c2c
 #define FinishListAnimations target_021ea6d4
 #define SetMessageWindowText target_02043ae4
@@ -17,7 +17,7 @@ extern "C" {
 extern MemberCallbackRecord gNoCallback;
 extern u8 gTutorialScript[], gMessageBank[];
 extern int gShopShelfPage;
-void SetMenuPanelControlsVisibility(ShopScene *),
+void HideShopControls(ShopScene *),
     SetMenuActionButtons(ShopScene *, int, int, MemberCallbackRecord),
     FinishListAnimations(ShopScene *, SceneList *), SetMessageWindowText(u8 *, int);
 int IsTutorialScriptDone(u8 *), GetMessageString(u8 *, int);
@@ -30,7 +30,7 @@ int IsTutorialScriptDone(u8 *), GetMessageString(u8 *, int);
  * done, and gShopShelfPage set to `next` (the callers pass gShopShelfPage
  * or 0). What the board shows is not known yet. */
 extern "C" void SetSceneTransitionMode(ShopScene *scene, int next) {
-  SetMenuPanelControlsVisibility(scene);
+  HideShopControls(scene);
   SetMenuActionButtons(scene, 1, 6, gNoCallback);
   FinishListAnimations(scene, &scene->actionList);
   if (IsTutorialScriptDone(gTutorialScript))

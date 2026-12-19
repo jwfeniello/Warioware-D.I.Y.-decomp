@@ -14,6 +14,12 @@
 #define gStaffSections target_021e47a0
 #define gFont target_021a0a38
 #define gMessageBank target_021a2760
+#define SetupStaffSection_data_021e5ba0 target_021e5ba0
+#define SetupStaffSection_data_021e5b94 target_021e5b94
+#define SetupStaffSection_data_021e5bb8 target_021e5bb8
+#define SetupStaffSection_data_021e5bac target_021e5bac
+#define SetupStaffSection_data_021e5b70 target_021e5b70
+#define SetupStaffSection_data_021e5bc4 target_021e5bc4
 /* NAMES END */
 typedef unsigned char u8;
 typedef signed char s8;
@@ -53,12 +59,12 @@ extern u8 gStaffSections[];
 extern u8 gFont[];
 extern u8 gMessageBank[];
 extern u8 gRandom[];
-extern u8 target_021e5ba0[];
-extern u8 target_021e5b94[];
-extern u8 target_021e5bb8[];
-extern u8 target_021e5bac[];
-extern u8 target_021e5b70[];
-extern u8 target_021e5bc4[];
+extern u8 SetupStaffSection_data_021e5ba0[];
+extern u8 SetupStaffSection_data_021e5b94[];
+extern u8 SetupStaffSection_data_021e5bb8[];
+extern u8 SetupStaffSection_data_021e5bac[];
+extern u8 SetupStaffSection_data_021e5b70[];
+extern u8 SetupStaffSection_data_021e5bc4[];
 }
 
 #define W(p, o) (*(s32 *)((u8 *)(p) + (o)))
@@ -68,6 +74,11 @@ extern u8 target_021e5bc4[];
 #define TBL(i) W(info, 4 + (i) * 4)
 #define PICK(t) ((u8 **)(t))[idx]
 
+/* Starts section `which` of the credits: draws the name of each of its up to
+ * six people into a sprite, picks one of three formations for that many at
+ * random and gives each name its creature, its path and the touches it
+ * takes. Half of the time, at random, every name stays 155 frames instead of
+ * the formation's own times. */
 extern "C" void SetupStaffSection(u8 *self, int which) {
   u8 *info = gStaffSections + which * 0x4c;
   COUNT = 0;
@@ -113,12 +124,12 @@ extern "C" void SetupStaffSection(u8 *self, int which) {
   int idx = RandomRangeInclusive_01ff80b4(gRandom, 0, 2);
   u8 *t = 0;
   switch (COUNT) {
-  case 1: t = PICK(target_021e5ba0); break;
-  case 2: t = PICK(target_021e5b94); break;
-  case 3: t = PICK(target_021e5bb8); break;
-  case 4: t = PICK(target_021e5bac); break;
-  case 5: t = PICK(target_021e5b70); break;
-  case 6: t = PICK(target_021e5bc4); break;
+  case 1: t = PICK(SetupStaffSection_data_021e5ba0); break;
+  case 2: t = PICK(SetupStaffSection_data_021e5b94); break;
+  case 3: t = PICK(SetupStaffSection_data_021e5bb8); break;
+  case 4: t = PICK(SetupStaffSection_data_021e5bac); break;
+  case 5: t = PICK(SetupStaffSection_data_021e5b70); break;
+  case 6: t = PICK(SetupStaffSection_data_021e5bc4); break;
   }
   int flag = 0;
   if (RandomRangeInclusive_01ff80b4(gRandom, 0, 1) != 0) {

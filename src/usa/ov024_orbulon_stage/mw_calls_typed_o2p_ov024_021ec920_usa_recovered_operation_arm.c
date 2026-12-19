@@ -4,7 +4,7 @@
 #define PlaySoundEffect target_02005ba4
 #define SetSpriteAnimationIndex target_0200aa2c
 #define _s32_div_f target_020b3f68
-#define SetTrackTempoAndPitch target_021e42ec
+#define SetSoundPlayTempo target_021e42ec
 #define ShowOrbulonOverlay target_021ef674
 #define GetOrbulonRocketAnimation target_021ef6ec
 #define SetOrbulonBoosterY target_021ef77c
@@ -18,7 +18,7 @@ int PlaySoundEffect();
 int SetSpriteAnimationIndex();
 int SetControlVisibility();
 int _s32_div_f();
-int SetTrackTempoAndPitch();
+int SetSoundPlayTempo();
 int ShowOrbulonOverlay();
 int GetOrbulonRocketAnimation();
 int SetOrbulonBoosterY();
@@ -51,5 +51,5 @@ void OrbulonStage_OnWon(OrbulonStage *stage) {
     } while (i < 4);
     STAGE_SET_BG_PRIORITIES();
     PlaySoundEffect(stage->sound, ORBULON_SOUND_WON);
-    SetTrackTempoAndPitch(stage, stage->sound);
+    SetSoundPlayTempo(stage, stage->sound);
 }

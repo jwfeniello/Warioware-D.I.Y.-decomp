@@ -1,3 +1,8 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ghiPostXmlStateDoPosting main_0205afa8_usa_narrow_args
+#define ghiAppendDataToBuffer target_02056f1c
+#define ghiEncryptDataToBuffer target_0205701c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
@@ -26,21 +31,21 @@ struct Data_func_02057848_arg0 {
     u8 padding_0[404];
     u32 field_194;
 };
-struct Data_func_0205afa8_arg1 {
+struct Data_ghiPostXmlStateDoPosting_arg1 {
     u8 padding_0[352];
     u32 field_160;
 };
 s32 target_020551f8(u32 *);
 s32 target_02055200(struct Data_func_02055200_arg0 *);
-s32 target_02056f1c(void *, M2C_UNK *, s32);
-s32 target_0205701c(void *, M2C_UNK *, u32);
+s32 ghiAppendDataToBuffer(void *, M2C_UNK *, s32);
+s32 ghiEncryptDataToBuffer(void *, M2C_UNK *, u32);
 s32 target_02057324(struct Data_func_02057324_arg0 *);
 s32 target_02057848(struct Data_func_02057848_arg0 *, s8 *, u32);
 void target_02057304(struct Data_func_02057304_arg0 *);
 
 #pragma always_inline on
 
-s32 main_0205afa8_usa_narrow_args(u32 *arg0, struct Data_func_0205afa8_arg1 *arg1) {
+s32 ghiPostXmlStateDoPosting(u32 *arg0, struct Data_ghiPostXmlStateDoPosting_arg1 *arg1) {
     s8 sp0[3];
     s8 *buf;
     s32 temp_r7;
@@ -71,7 +76,7 @@ s32 main_0205afa8_usa_narrow_args(u32 *arg0, struct Data_func_0205afa8_arg1 *arg
         return !!target_02057848((struct Data_func_02057848_arg0 *) arg1, sp0, var_r5);
     }
     temp_r7_2 = target_020551f8((u32 *) temp_r4);
-    if ((target_02056f1c(&arg1->padding_0[0x78], (s32 *) temp_r7_2, target_02055200(temp_r4)) == 0) || (target_02056f1c(&arg1->padding_0[0x78], (s32 *) sp0, (s32) var_r5) == 0) || (target_0205701c(&arg1->padding_0[0x54], M2C_FIELD(arg1, s32 **, 0x7C), M2C_FIELD(arg1, u32 *, 0x84)) == 0)) {
+    if ((ghiAppendDataToBuffer(&arg1->padding_0[0x78], (s32 *) temp_r7_2, target_02055200(temp_r4)) == 0) || (ghiAppendDataToBuffer(&arg1->padding_0[0x78], (s32 *) sp0, (s32) var_r5) == 0) || (ghiEncryptDataToBuffer(&arg1->padding_0[0x54], M2C_FIELD(arg1, s32 **, 0x7C), M2C_FIELD(arg1, u32 *, 0x84)) == 0)) {
         return 0;
     }
     target_02057304((struct Data_func_02057304_arg0 *) &arg1->padding_0[0x78]);

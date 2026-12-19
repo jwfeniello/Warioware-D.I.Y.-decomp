@@ -1,5 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AdvanceInstrumentDemoPlayback_021dfc94 ov018_021dfc94_usa_AdvanceInstrumentDemoPlayback_v0
+#define AdvanceInstrumentDemoPlayback_021dfc94_data_021fbcf8 target_021fbcf8
+#define AdvanceInstrumentDemoPlayback_021dfc94_data_021fb858 target_021fb858
 #define NNS_SndArcPlayerStartSeqArcEx target_0208e9f8
 #define NNS_SndPlayerSetVolume target_0208c368
 #define SetEntryAnimation target_02011960
@@ -18,8 +20,8 @@ struct DrumDemo {
 };
 
 extern "C" {
-extern InstrumentDemo target_021fbcf8[]; /* per instrument */
-extern DrumDemo target_021fb858[];       /* per drum kit */
+extern InstrumentDemo AdvanceInstrumentDemoPlayback_021dfc94_data_021fbcf8[]; /* per instrument */
+extern DrumDemo AdvanceInstrumentDemoPlayback_021dfc94_data_021fb858[];       /* per drum kit */
 extern u8 target_0219f010[], target_021fb128[]; /* target_021fb128: volume index -> volume */
 void NNS_SndArcPlayerStartSeqArcEx(MusicSound *, int, int, int, int, int), NNS_SndPlayerSetVolume(MusicSound *, int),
     SetEntryAnimation(MusicWidget *, int, int);
@@ -48,10 +50,10 @@ extern "C" void AdvanceInstrumentDemoPlayback_021dfc94(MusicInstrumentPicker *pi
       MusicSong *song = picker->song;
       int pattern = picker->pattern;
       int inst = (u8)song->patterns[pattern].instrument[track];
-      /* target_021fbcf8[inst].notes[demoStep]; the byte-offset form is
+      /* AdvanceInstrumentDemoPlayback_021dfc94_data_021fbcf8[inst].notes[demoStep]; the byte-offset form is
        * needed to match. */
-      int note = ((s8 *)target_021fbcf8 + inst * sizeof(InstrumentDemo))[picker->demoStep + 4];
-      int volume = target_021fbcf8[inst].volume;
+      int note = ((s8 *)AdvanceInstrumentDemoPlayback_021dfc94_data_021fbcf8 + inst * sizeof(InstrumentDemo))[picker->demoStep + 4];
+      int volume = AdvanceInstrumentDemoPlayback_021dfc94_data_021fbcf8[inst].volume;
       if (note != MUSIC_NO_NOTE) {
         NNS_SndArcPlayerStartSeqArcEx(&picker->sounds[track], DEMO_PLAYER, -1, -1, inst / MUSIC_INSTRUMENT_GROUP,
                                       inst % MUSIC_INSTRUMENT_GROUP * MUSIC_NOTE_SLOTS + note);
@@ -62,11 +64,11 @@ extern "C" void AdvanceInstrumentDemoPlayback_021dfc94(MusicInstrumentPicker *pi
       MusicSong *song = picker->song;
       int pattern = picker->pattern;
       int kit = (u8)song->patterns[pattern].drum_kit;
-      /* target_021fb858[kit].volume and .notes[demoStep][i] below; the
+      /* AdvanceInstrumentDemoPlayback_021dfc94_data_021fb858[kit].volume and .notes[demoStep][i] below; the
        * byte-offset forms are needed to match. */
-      int volume = *((s8 *)target_021fb858 + kit * sizeof(DrumDemo));
+      int volume = *((s8 *)AdvanceInstrumentDemoPlayback_021dfc94_data_021fb858 + kit * sizeof(DrumDemo));
       for (int i = 0; i < MUSIC_DRUM_ROWS; ++i) {
-        int drum = ((s8 *)target_021fb858 + kit * sizeof(DrumDemo) + i)[picker->demoStep * 4 + 4];
+        int drum = ((s8 *)AdvanceInstrumentDemoPlayback_021dfc94_data_021fb858 + kit * sizeof(DrumDemo) + i)[picker->demoStep * 4 + 4];
         if (drum != MUSIC_NO_NOTE) {
           NNS_SndArcPlayerStartSeqArcEx(&picker->sounds[MUSIC_RHYTHM_TRACK], DEMO_DRUM_PLAYER, -1, -1,
                                         DRUM_SEQ_ARC, kit * MUSIC_DRUM_IDS + drum);

@@ -13,7 +13,7 @@
 #define QueueObjCharData target_0200b1c0
 #define FreeHeapLocked target_0200274c
 #define StopSoundEffect target_02005bb0
-#define LoadSceneBackgroundCharData target_02008a28
+#define LoadCharacterGraphicsMemory target_02008a28
 #define gPalettes target_021a0a6c
 #define gOamSystem target_021a0b70
 /* NAMES END */
@@ -27,7 +27,7 @@ unsigned int LoadPaletteFromBuffer(...);
 unsigned int LoadPaletteFromMemory(...);
 void FreeHeapLocked(...);
 void StopSoundEffect(...);
-void LoadSceneBackgroundCharData(...);
+void LoadCharacterGraphicsMemory(...);
 void UpdateSpriteImageMatrix(...);
 void SetSpriteAnimationIndex(...);
 void QueueObjCharData(...);
@@ -107,7 +107,7 @@ extern "C" void MonaStage_SetUpSession(MonaStage *stage)
   LoadPaletteFromMemory(PALETTE_AT(i), (int)gMonaLightPalette, MONA_LIGHT_PALETTE_OFFSET, 0, MONA_LIGHT_PALETTE_BYTES);
   QueueObjCharData(OAM_SYSTEM, GRAPHICS_MAIN_ENGINE, gMonaBottomSpriteChars, 0, 1);
   QueueObjCharData(OAM_SYSTEM, GRAPHICS_SUB_ENGINE, gMonaTopSpriteChars, 0, 1);
-  LoadSceneBackgroundCharData(STAGE_BOTH_BG | 1, (int)gMonaLightChars, 0, 1);
+  LoadCharacterGraphicsMemory(STAGE_BOTH_BG | 1, (int)gMonaLightChars, 0, 1);
   FREE_BANK_FILE(stage->bottomBank.cellsFile)
   FREE_BANK_FILE(stage->bottomBank.animationsFile)
   stage->bottomBank.cellsFile = LoadCellBankFromMemory(&stage->bottomBank.cells, gMonaBottomCells, 0);

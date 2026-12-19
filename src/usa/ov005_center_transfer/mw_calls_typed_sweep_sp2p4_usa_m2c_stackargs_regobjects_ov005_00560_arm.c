@@ -5,12 +5,14 @@
 #define StartCenterFadeOut target_0220276c_a1051944562
 #define gNoCallback target_020bfc00
 #define ShowCase target_02201e48
+#define PressShelfBack_data_022051e8 target_022051e8
+#define FadeOutThenRunThen2570_data_02205878 target_02205878
 /* NAMES END */
 #include "wwdiy/center_exchange.h"
 
 /* Entries of the callback table, by number. */
-#define gStep73StartLeaveShelf target_022051e8
-#define gStep283RunShelfThen2570 target_02205878
+#define gStep73StartLeaveShelf PressShelfBack_data_022051e8
+#define gStep283RunShelfThen2570 FadeOutThenRunThen2570_data_02205878
 extern SceneCallback gNoCallback;
 extern SceneCallback gStep73StartLeaveShelf;
 extern SceneCallback gStep283RunShelfThen2570;

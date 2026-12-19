@@ -1,5 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RecvIntoBuffer main_02060e18_usa_RecvIntoBuffer
+#define gpiRecvToBuffer main_02060e18_usa_RecvIntoBuffer
+#define str_Out_of_memory_020c4bd4 target_020c4bd4
+#define str_There_was_an_error_reading_from_a_socket target_020c4c10
 #define gsirealloc target_02051214
 /* NAMES END */
 typedef int s32;
@@ -11,13 +13,13 @@ struct Buffer {
     s32 len;
 };
 
-extern "C" u8 target_020c4bd4[], target_020c4c10[];
+extern "C" u8 str_Out_of_memory_020c4bd4[], str_There_was_an_error_reading_from_a_socket[];
 extern "C" u8 *gsirealloc(u8 *, s32);
 extern "C" void target_0206a260(void *, void *);
 extern "C" s32 target_020500e8(void *, u8 *, s32, int);
 extern "C" s32 target_020501f4(void *);
 
-extern "C" int RecvIntoBuffer(void *ctx, void *sock, Buffer *buf, s32 *outTotal, s32 *outDone)
+extern "C" int gpiRecvToBuffer(void *ctx, void *sock, Buffer *buf, s32 *outTotal, s32 *outDone)
 {
     u8 *data = buf->data;
     s32 cap = buf->cap;
@@ -31,7 +33,7 @@ extern "C" int RecvIntoBuffer(void *ctx, void *sock, Buffer *buf, s32 *outTotal,
             cap = len + 0x800;
             data = gsirealloc(data, cap + 1);
             if (data == 0) {
-                target_0206a260(ctx, target_020c4bd4);
+                target_0206a260(ctx, str_Out_of_memory_020c4bd4);
                 return 1;
             }
             buf->data = data;
@@ -41,7 +43,7 @@ extern "C" int RecvIntoBuffer(void *ctx, void *sock, Buffer *buf, s32 *outTotal,
         if (n == -1) {
             s32 e = target_020501f4(sock);
             if (e != -6 && e != -26 && e != -76) {
-                target_0206a260(ctx, target_020c4c10);
+                target_0206a260(ctx, str_There_was_an_error_reading_from_a_socket);
                 return 3;
             }
         } else if (n == 0) {

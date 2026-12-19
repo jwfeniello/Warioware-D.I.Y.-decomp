@@ -2,11 +2,11 @@
 #define SetChannelActive main_0201a75c_usa_SetChannelActive
 #define SetMpPeer target_0201ae58
 #define ResetMpHandle target_020186dc
-#define ClearChannelRecordsForBoth target_0201ba70
+#define QueueMpGreetingRecords target_0201ba70
 #define QueuePeerStateRecords target_0201bb20
 #define MarkChannelEntries target_0201b098
 #define DropQueuedRecordsForAid target_0201c168
-#define MarkChannelActiveBits target_0201cfc8
+#define MarkMpReceiversDone target_0201cfc8
 #define DisableIrq target_02094b6c
 #define SetIrqDisableBit target_02094b80
 /* NAMES END */
@@ -14,12 +14,12 @@
 extern "C" {
 /* sets peer `aid`: connected, value, data */
 void SetMpPeer(MpSRMgr *, int aid, int connected, int value, int data),
-    ClearChannelRecordsForBoth(MpSRMgr *, unsigned char aid),
+    QueueMpGreetingRecords(MpSRMgr *, unsigned char aid),
     /* queues peer-state records about `aid` */
     QueuePeerStateRecords(MpSRMgr *, int aid, int state),
     MarkChannelEntries(MpSRMgr *, int aid),
     DropQueuedRecordsForAid(MpSRMgr *, int aid), ResetMpHandle(MpSysRecvHandle *),
-    MarkChannelActiveBits(MpSRMgr *, int aid);
+    MarkMpReceiversDone(MpSRMgr *, int aid);
 unsigned DisableIrq();
 void SetIrqDisableBit(unsigned);
 }
@@ -36,7 +36,7 @@ extern "C" void SetChannelActive(MpSRMgr *manager, int aid, int connected) {
   if (isParent && aid) {
     if (connected) {
       SetMpPeer(manager, aid, 1, 0, 0);
-      ClearChannelRecordsForBoth(manager, aid);
+      QueueMpGreetingRecords(manager, aid);
       QueuePeerStateRecords(manager, MP_PARENT_AID, 1);
     } else {
       MarkChannelEntries(manager, aid);
@@ -46,7 +46,7 @@ extern "C" void SetChannelActive(MpSRMgr *manager, int aid, int connected) {
       ResetMpHandle(&manager->recordReceivers14[aid]);
       manager->peerBits &= ~(1 << aid);
       SetIrqDisableBit(irq);
-      MarkChannelActiveBits(manager, aid);
+      MarkMpReceiversDone(manager, aid);
       SetMpPeer(manager, aid, 0, 0, 0);
     }
   }

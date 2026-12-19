@@ -1,8 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CompareWildcardPattern main_02080830_usa_CompareWildcardPattern
+#define compare_fqdn main_02080830_usa_CompareWildcardPattern
+#define chars_till_end target_0208080c
 /* NAMES END */
-extern "C" int target_0208080c(const char *);
-extern "C" int CompareWildcardPattern(const char *text,
+extern "C" int chars_till_end(const char *);
+extern "C" int compare_fqdn(const char *text,
                                                         const char *pattern) {
   for (;;) {
     char c, p;
@@ -13,8 +14,8 @@ extern "C" int CompareWildcardPattern(const char *text,
     if (p != '*')
       return 1;
     --text;
-    int length = target_0208080c(text);
-    int suffix = target_0208080c(pattern);
+    int length = chars_till_end(text);
+    int suffix = chars_till_end(pattern);
     if (suffix > length)
       return 1;
     text += length - suffix;

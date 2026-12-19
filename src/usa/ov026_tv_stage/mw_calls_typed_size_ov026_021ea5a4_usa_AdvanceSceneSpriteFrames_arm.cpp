@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define TvStage_UpdateWonOutro ov026_021ea5a4_usa_AdvanceSceneSpriteFrames
-#define SetAnimationIfChanged target_0200aa6c
+#define SetSpriteAnimationIfChanged target_0200aa6c
 #define SetTvPicture target_021ec000
 #define IsSceneVariantSoundEnabled target_021e428c
 #define UpdateTvSignalIcon target_021ec804
@@ -9,7 +9,7 @@
 #include "wwdiy/tv_stage.h"
 
 extern "C" {
-void SetAnimationIfChanged(SpriteImage *image, short animation);
+void SetSpriteAnimationIfChanged(SpriteImage *image, short animation);
 int IsSceneVariantSoundEnabled();
 void SetTvPicture(TvStage *stage, int picture);
 void UpdateTvSignalIcon(TvStage *stage);
@@ -24,7 +24,7 @@ extern "C" void TvStage_UpdateWonOutro(TvStage *stage, int time) {
     SetTvPicture(stage, TV_PICTURE_FACE);
     if ((time >> 12) > 30) {
       for (int i = 0; i < stage->play.lives; i++)
-        SetAnimationIfChanged(STAGE_SPRITES(stage->dials)[i].image,
+        SetSpriteAnimationIfChanged(STAGE_SPRITES(stage->dials)[i].image,
                               (short)(gTvDialFirst[stage->style] + TV_DIAL_IDLE));
     }
     return;
@@ -35,12 +35,12 @@ extern "C" void TvStage_UpdateWonOutro(TvStage *stage, int time) {
   if (tick <= 15)
     return;
   for (int i = 0; i < stage->play.lives; i++)
-    SetAnimationIfChanged(STAGE_SPRITES(stage->dials)[i].image,
+    SetSpriteAnimationIfChanged(STAGE_SPRITES(stage->dials)[i].image,
                           (short)(gTvDialFirst[stage->style] + TV_DIAL_IDLE));
-  SetAnimationIfChanged(stage->emblem.image, gTvEmblemBounce[stage->style]);
-  SetAnimationIfChanged(stage->mustache[0].image, gTvMustacheLeftCheer[stage->style]);
-  SetAnimationIfChanged(stage->mustache[1].image, gTvMustacheRightCheer[stage->style]);
+  SetSpriteAnimationIfChanged(stage->emblem.image, gTvEmblemBounce[stage->style]);
+  SetSpriteAnimationIfChanged(stage->mustache[0].image, gTvMustacheLeftCheer[stage->style]);
+  SetSpriteAnimationIfChanged(stage->mustache[1].image, gTvMustacheRightCheer[stage->style]);
   for (int i = 0; i < 2; ++i)
-    SetAnimationIfChanged(STAGE_SPRITES(stage->speakers)[i].image,
+    SetSpriteAnimationIfChanged(STAGE_SPRITES(stage->speakers)[i].image,
                           (short)(gTvSpeakerFirst[stage->style] + TV_SPEAKER_CHEER));
 }

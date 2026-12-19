@@ -4,28 +4,28 @@
 #define GetDisplayChild target_0201168c
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/display.h"
 
-extern void * GetDisplayChild();
-extern void SetControlVisibility();
+DisplayObject *GetDisplayChild(DisplayContainer *container, unsigned int index);
+void SetControlVisibility(DisplayObject *object, int visible);
 
-void  SetChildrenReceiver(void *a1, int a2)
+/* Sets the object that the callbacks of all of a container's children run
+ * on. */
+void SetChildrenReceiver(DisplayContainer *container, void *receiver)
 {
-  unsigned int i; 
+    unsigned int i;
 
-  for ( i = 0; i < *((u32 *)a1 + 51); ++i )
-    *((u32 *)GetDisplayChild(a1, i) + 22) = a2;
+    for (i = 0; i < container->children.size; ++i) {
+        GetDisplayChild(container, i)->receiver = receiver;
+    }
 }
 
-void  SetWidgetListVisibility(void *a1, int a2)
+/* Shows or hides all children of a container. */
+void SetWidgetListVisibility(DisplayContainer *container, int visible)
 {
-  unsigned int i; 
-  void *v5; 
+    unsigned int i;
 
-  for ( i = 0; i < *((u32 *)a1 + 51); ++i )
-  {
-    v5 = GetDisplayChild(a1, i);
-    SetControlVisibility(v5, a2);
-  }
+    for (i = 0; i < container->children.size; ++i) {
+        SetControlVisibility(GetDisplayChild(container, i), visible);
+    }
 }
-

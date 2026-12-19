@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define QuitShipping ov016_021e0a10_usa_point_update
-#define ResetMenuSoundState target_02005f8c_a2
+#define StopMusic target_02005f8c_a2
 #define gSound target_020ca010
 #define gSaveWorkBuffer target_021a5d24
 #define StartDisplayFade target_02012198_a5
@@ -9,11 +9,11 @@
 /* NAMES END */
 #include "wwdiy/ship_screen.h"
 
-extern unsigned char gSound[];  /* the menu music (ResetMenuSoundState) */
+extern unsigned char gSound[];  /* the menu music (StopMusic) */
 /* data_021a5d24: gSaveManager + 0x3000, the first work buffer. */
 extern unsigned char gSaveWorkBuffer[];
 extern SceneCallback gShipCallbacks[];
-extern void ResetMenuSoundState(unsigned char *, int);
+extern void StopMusic(unsigned char *, int);
 extern void StartDisplayFade(SceneFade *, int, int, int, unsigned char);
 extern void ClearCreationHeader(void *);
 extern void ShowButtonStateAndPlaySound(ShipScreen *, ShipSprite *, unsigned char, int, int);
@@ -28,6 +28,6 @@ void QuitShipping(ShipScreen *ship, ShipSprite *button)
   ClearCreationHeader(gSaveWorkBuffer);
   StartDisplayFade(&ship->fade, SCENE_FADE_OUT, SHIP_FADE_FRAMES, 1, 1);
   SHIP_SET_CALLBACK(ship->fade.done, SHIP_CB_RETURN_TO_EDITOR);
-  ResetMenuSoundState(gSound, 16);
+  StopMusic(gSound, 16);
   return;
 }

@@ -1,239 +1,232 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RequestWorkerStop main_02021ac4_usa_call
-#define QueueWorkerCommand1 main_020223ec_usa_body
-#define QueueWorkerCommand2 main_02022410_usa_body
-#define SetWorkerCommand5 main_02022434_usa_body
-#define QueueWorkerCommand8 main_02022460_usa_body
-#define SetPendingCommand10 main_02022484_usa_body
-#define SetTransferCommandParams main_020224a0_usa_body
-#define SetConnectionCommandParams main_020224dc_usa_body
+#define DismissTransferError main_02021ac4_usa_call
+#define QueueCreateRecord main_020223ec_usa_body
+#define QueueUpdateRecord main_02022410_usa_body
+#define QueueMyRecords main_02022434_usa_body
+#define QueueUpload main_02022460_usa_body
+#define QueueDownload main_02022484_usa_body
+#define QueueGetRecords main_020224a0_usa_body
+#define QueueSearchRecords main_020224dc_usa_body
 #define OnFriendStatusChanged main_02024660_usa_call
-#define SetPendingFlagFC6 main_02025320_usa
+#define RequestNdStop main_02025320_usa
 #define CreateTransferWorker main_020262ec_usa_call
-#define GetTransferContext_020263a8 main_020263a8_usa
-#define GetTransferContext_020263b8 main_020263b8_usa_call
-#define Call_InitSaveWorkerSession main_020263d8_usa_call
-#define Transfer_GetByte31F8 main_02026428_usa_body
-#define ClearTransferFlag31F8 main_02026438_usa_body
-#define Transfer_GetByte31A8 main_0202644c_usa_body
-#define Transfer_GetWord31A4 main_0202645c_usa_body
-#define Transfer_GetByte31A9 main_0202648c_usa_body
-#define Transfer_GetByte31AA main_0202649c_usa_body
-#define Transfer_GetWord31B0 main_02026504_usa_body
-#define Transfer_GetWord31B4 main_02026514_usa_body
-#define Transfer_GetWord31BC main_02026524_usa_body
-#define GetInnerFieldF9C main_0202655c_usa
+#define GetTransferWorkerHolder main_020263a8_usa
+#define GetTransferHolder main_020263b8_usa_call
+#define Transfer_RunWfcSetup main_020263d8_usa_call
+#define Transfer_IsUserDataDirty main_02026428_usa_body
+#define Transfer_ClearUserDataDirty main_02026438_usa_body
+#define Transfer_IsLevelBusy main_0202644c_usa_body
+#define Transfer_GetLinkLevel main_0202645c_usa_body
+#define Transfer_IsOnline main_0202648c_usa_body
+#define Transfer_IsOffline main_0202649c_usa_body
+#define Transfer_GetErrorState main_02026504_usa_body
+#define Transfer_GetErrorCode main_02026514_usa_body
+#define Transfer_GetErrorClass main_02026524_usa_body
+#define Transfer_GetEvent main_0202655c_usa
+#define gTransferWorkerHolder target_021a2b38
+#define ClearTransferEvents target_02023c3c
 #define OperatorNew target_02002840
 #define ConstructTransferWorker target_02020e00
 #define RunWfcSetupUtility target_020211f4
-#define ClearTransferEvents target_02023c3c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/transfer_calls.h"
 
-extern int OperatorNew();
-extern int ConstructTransferWorker();
-extern int RunWfcSetupUtility();
-extern int ClearTransferEvents();
-
-int  RequestWorkerStop(int result)
+/* The game has shown the reported error: asks the worker to forget it, and
+ * when it is offline drops the open questions of the dialogue too. */
+void DismissTransferError(TransferWorker *worker)
 {
-  *(u8 *)(result + 12566) = 1;
-  if ( *(u8 *)(result + 12714) != 0 )
-    return ClearTransferEvents(result);
-  return result;
+  worker->reqCancelError = 1;
+  if (worker->statusIdle != 0)
+    ClearTransferEvents(worker);
 }
 
-u32 * QueueWorkerCommand1(int a1, int a2, int a3, int a4, int a5)
-{
-  u32 *result;
+/* ---- Requests to the online storage ----
+ * Each stores one command for the worker (enum TransferCommand) with its
+ * arguments; the worker's next update carries it out
+ * (ExchangeTransferRequests). */
 
-  result = (u32 *)(a1 + 12288);
-  result[96] = 1;
-  result[97] = a2;
-  result[98] = a3;
-  result[99] = a4;
-  result[100] = a5;
-  return result;
+/* Create a record in `table`; its id goes to `recordId`. */
+void QueueCreateRecord(TransferWorker *worker, int table, int fields, int count,
+                         int recordId)
+{
+  worker->reqCommand = TRANSFER_COMMAND_CREATE_RECORD;
+  worker->reqCommandArgs[0] = table;
+  worker->reqCommandArgs[1] = fields;
+  worker->reqCommandArgs[2] = count;
+  worker->reqCommandArgs[3] = recordId;
 }
 
-u32 * QueueWorkerCommand2(int a1, int a2, int a3, int a4, int a5)
+/* Change fields of a record. */
+void QueueUpdateRecord(TransferWorker *worker, int table, int recordId, int fields,
+                         int count)
 {
-  u32 *result;
-
-  result = (u32 *)(a1 + 12288);
-  result[96] = 2;
-  result[97] = a2;
-  result[98] = a3;
-  result[99] = a4;
-  result[100] = a5;
-  return result;
+  worker->reqCommand = TRANSFER_COMMAND_UPDATE_RECORD;
+  worker->reqCommandArgs[0] = table;
+  worker->reqCommandArgs[1] = recordId;
+  worker->reqCommandArgs[2] = fields;
+  worker->reqCommandArgs[3] = count;
 }
 
-u32 * SetWorkerCommand5(int a1, int a2, int a3, int a4, int a5, int a6)
+/* Read the named fields of the player's own records. */
+void QueueMyRecords(TransferWorker *worker, int table, int fieldNames, int count,
+                       int callback, int argument)
 {
-  u32 *result;
-
-  result = (u32 *)(a1 + 12288);
-  result[96] = 5;
-  result[97] = a2;
-  result[98] = a3;
-  result[99] = a4;
-  result[100] = a5;
-  result[101] = a6;
-  return result;
+  worker->reqCommand = TRANSFER_COMMAND_MY_RECORDS;
+  worker->reqCommandArgs[0] = table;
+  worker->reqCommandArgs[1] = fieldNames;
+  worker->reqCommandArgs[2] = count;
+  worker->reqCommandArgs[3] = callback;
+  worker->reqCommandArgs[4] = argument;
 }
 
-u32 * QueueWorkerCommand8(int a1, int a2, int a3, int a4, int a5)
+/* Upload a file; its id goes to `fileId`. */
+void QueueUpload(TransferWorker *worker, int fileName, int data, int size,
+                         int fileId)
 {
-  u32 *result;
-
-  result = (u32 *)(a1 + 12288);
-  result[96] = 8;
-  result[97] = a2;
-  result[98] = a3;
-  result[99] = a4;
-  result[100] = a5;
-  return result;
+  worker->reqCommand = TRANSFER_COMMAND_UPLOAD;
+  worker->reqCommandArgs[0] = fileName;
+  worker->reqCommandArgs[1] = data;
+  worker->reqCommandArgs[2] = size;
+  worker->reqCommandArgs[3] = fileId;
 }
 
-u32 * SetPendingCommand10(int a1, int a2, int a3, int a4)
+/* Download a file of exactly `size` bytes into `buffer`. */
+void QueueDownload(TransferWorker *worker, int fileId, int buffer, int size)
 {
-  u32 *result;
-
-  result = (u32 *)(a1 + 12288);
-  result[96] = 10;
-  result[97] = a2;
-  result[98] = a3;
-  result[99] = a4;
-  return result;
+  worker->reqCommand = TRANSFER_COMMAND_DOWNLOAD;
+  worker->reqCommandArgs[0] = fileId;
+  worker->reqCommandArgs[1] = buffer;
+  worker->reqCommandArgs[2] = size;
 }
 
-u32 * SetTransferCommandParams(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8)
+/* Read the named fields of the records with the given ids. */
+void QueueGetRecords(TransferWorker *worker, int table, int recordIds,
+                              int recordCount, int fieldNames, int fieldCount,
+                              int callback, int argument)
 {
-  u32 *result;
-
-  result = (u32 *)(a1 + 12288);
-  result[96] = 11;
-  result[97] = a2;
-  result[98] = a3;
-  result[99] = a4;
-  result[100] = a5;
-  result[101] = a6;
-  result[102] = a7;
-  result[103] = a8;
-  return result;
+  worker->reqCommand = TRANSFER_COMMAND_GET_RECORDS;
+  worker->reqCommandArgs[0] = table;
+  worker->reqCommandArgs[1] = recordIds;
+  worker->reqCommandArgs[2] = recordCount;
+  worker->reqCommandArgs[3] = fieldNames;
+  worker->reqCommandArgs[4] = fieldCount;
+  worker->reqCommandArgs[5] = callback;
+  worker->reqCommandArgs[6] = argument;
 }
 
-u32 * SetConnectionCommandParams(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
+/* Search `table` and read the named fields of the records found. */
+void QueueSearchRecords(TransferWorker *worker, int table, int fieldNames,
+                                int count, int search, int callback, int argument)
 {
-  u32 *result;
-
-  result = (u32 *)(a1 + 12288);
-  result[96] = 12;
-  result[97] = a2;
-  result[98] = a3;
-  result[99] = a4;
-  result[100] = a5;
-  result[101] = a6;
-  result[102] = a7;
-  return result;
+  worker->reqCommand = TRANSFER_COMMAND_SEARCH_RECORDS;
+  worker->reqCommandArgs[0] = table;
+  worker->reqCommandArgs[1] = fieldNames;
+  worker->reqCommandArgs[2] = count;
+  worker->reqCommandArgs[3] = search;
+  worker->reqCommandArgs[4] = callback;
+  worker->reqCommandArgs[5] = argument;
 }
 
+/* The login's friend status callback: the worker does not use it. */
 void OnFriendStatusChanged(void)
 {
 }
 
-void SetPendingFlagFC6(u32 arg0)
+/* Switches the download library (NinSoft Store) off and marks the change
+ * as pending, so that the game sees it as busy. */
+void RequestNdStop(TransferWorker *worker)
 {
-    *(volatile u8 *)(arg0 + 0xfc6u) = 1u;
-    *(volatile u8 *)(arg0 + 0xfc1u) = 0u;
+  worker->operationBPending = 1;
+  worker->operationB.enabled = 0;
 }
 
-int * CreateTransferWorker(int *a1)
-{
-  int v2;
+/* ---- The holder the game uses for the worker ---- */
 
-  v2 = OperatorNew(0x31fcu);
-  if ( v2 != 0 )
-    v2 = ConstructTransferWorker(v2);
-  *a1 = v2;
-  return a1;
+/* Allocates and constructs the worker and puts it in the holder. */
+TransferWorker **CreateTransferWorker(TransferWorker **holder)
+{
+  TransferWorker *worker = OperatorNew(sizeof(TransferWorker));
+
+  if (worker != 0)
+    worker = ConstructTransferWorker(worker);
+  *holder = worker;
+  return holder;
 }
 
-u32 GetTransferContext_020263a8(void)
+/* Both return the holder of the worker, 0 before it is created. */
+TransferWorker **GetTransferWorkerHolder(void)
 {
-    u32 v0 = *(volatile u32 *)0x21a2b38u;
-    return v0;
+  return gTransferWorkerHolder;
 }
 
-u32 GetTransferContext_020263b8(void)
+TransferWorker **GetTransferHolder(void)
 {
-    u32 v0 = *(volatile u32 *)0x21a2b38u;
-    return v0;
+  return gTransferWorkerHolder;
 }
 
-int  Call_InitSaveWorkerSession(u8 **a1, int a2, unsigned int a3, unsigned int a4, unsigned int a5)
+/* Runs the DS's own Nintendo WFC setup screens. */
+void Transfer_RunWfcSetup(TransferWorker **holder, const TransferConfig *config,
+                                int language, int region, int atSettings)
 {
-  return RunWfcSetupUtility(*a1, a2, a3, a4, a5);
+  RunWfcSetupUtility(*holder, config, language, region, atSettings);
 }
 
-int  Transfer_GetByte31F8(int a1)
+/* Whether the Wi-Fi user data changed and has to be saved. */
+int Transfer_IsUserDataDirty(TransferWorker **holder)
 {
-  return *(unsigned char *)(*(u32 *)a1 + 12792);
+  return (*holder)->statusUserDataDirty;
 }
 
-int  ClearTransferFlag31F8(u32 *a1)
+/* The game has saved the user data. */
+void Transfer_ClearUserDataDirty(TransferWorker **holder)
 {
-  int result;
-
-  result = *a1 + 12288;
-  *(u8 *)(result + 504) = 0;
-  return result;
+  (*holder)->statusUserDataDirty = 0;
 }
 
-int  Transfer_GetByte31A8(int a1)
+/* Whether the worker is connecting or disconnecting. */
+int Transfer_IsLevelBusy(TransferWorker **holder)
 {
-  return *(unsigned char *)(*(u32 *)a1 + 12712);
+  return (*holder)->statusLevelBusy;
 }
 
-int  Transfer_GetWord31A4(int a1)
+/* The signal strength, 0-3. */
+int Transfer_GetLinkLevel(TransferWorker **holder)
 {
-  return *(u32 *)(*(u32 *)a1 + 12708);
+  return (*holder)->statusLinkLevel;
 }
 
-int  Transfer_GetByte31A9(int a1)
+/* Whether the player is online. */
+int Transfer_IsOnline(TransferWorker **holder)
 {
-  return *(unsigned char *)(*(u32 *)a1 + 12713);
+  return (*holder)->statusSessionReady;
 }
 
-int  Transfer_GetByte31AA(int a1)
+/* Whether the worker is offline with nothing to do. */
+int Transfer_IsOffline(TransferWorker **holder)
 {
-  return *(unsigned char *)(*(u32 *)a1 + 12714);
+  return (*holder)->statusIdle;
 }
 
-int  Transfer_GetWord31B0(int a1)
+/* The reported error: its state (enum TransferErrorState, 0 none), its
+ * number for "(Error Code: ...)" and its class, which selects the message
+ * the Center shows. */
+int Transfer_GetErrorState(TransferWorker **holder)
 {
-  return *(u32 *)(*(u32 *)a1 + 12720);
+  return (*holder)->statusErrorState;
 }
 
-int  Transfer_GetWord31B4(int a1)
+int Transfer_GetErrorCode(TransferWorker **holder)
 {
-  return *(u32 *)(*(u32 *)a1 + 12724);
+  return (*holder)->statusErrorCode;
 }
 
-int  Transfer_GetWord31BC(int a1)
+int Transfer_GetErrorClass(TransferWorker **holder)
 {
-  return *(u32 *)(*(u32 *)a1 + 12732);
+  return (*holder)->statusErrorClass;
 }
 
-u32 GetInnerFieldF9C(u32 arg0)
+/* The dialogue event to show next (enum TransferEvent, 0 none). */
+int Transfer_GetEvent(TransferWorker **holder)
 {
-    u32 v0 = *(volatile u32 *)arg0;
-    u32 v1 = *(volatile u32 *)(v0 + 0xf9cu);
-    return v1;
+  return (*holder)->eventKind[0];
 }

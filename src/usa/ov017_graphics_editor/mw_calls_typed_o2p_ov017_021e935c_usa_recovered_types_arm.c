@@ -2,7 +2,7 @@
 #define TogglePatternTilingButton ov017_021e935c_usa_recovered_types
 #define DrawSelectionFrame target_021f2d0c
 #define ShowButtonStateAndPlaySound target_02037bd4
-#define AnimatePromptTextFromTable target_02037cf8
+#define ShowTimedButtonHint target_02037cf8
 #define ClampCanvasScrollAndUpdateArrows target_021f180c
 /* NAMES END */
 typedef int s32;
@@ -11,7 +11,7 @@ typedef unsigned char u8;
 
 void DrawSelectionFrame(GraphicsEditor *);
 void ShowButtonStateAndPlaySound(GraphicsEditor *, GraphicsWidget *, s32, s32, s32);
-void AnimatePromptTextFromTable(GraphicsEditor *, GraphicsWidget *, s32, s32);
+void ShowTimedButtonHint(GraphicsEditor *, GraphicsWidget *, s32, s32);
 void ClampCanvasScrollAndUpdateArrows(GraphicsEditor *);
 void target_021f311c(GraphicsEditor *); /* ShowEditedImageOnSubScreen: repeats a 16x16 piece while patternTiled */
 
@@ -47,5 +47,5 @@ void TogglePatternTilingButton(GraphicsEditor *editor, GraphicsWidget *button) {
         off = 0;
     }
     ShowButtonStateAndPlaySound(editor, button, off, 1, offLast);
-    AnimatePromptTextFromTable(editor, button, (s32) editor->patternTiled, 0);
+    ShowTimedButtonHint(editor, button, (s32) editor->patternTiled, 0);
 }

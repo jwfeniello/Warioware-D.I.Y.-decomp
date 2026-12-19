@@ -163,7 +163,7 @@ typedef struct SoundQueue {
 
 #ifdef __cplusplus
 // The screen that shows a running microgame: it reports touches and plays
-// sounds and effects. The main display (vtable data_020c0ea0, the
+// sounds and effects. The main display (vtable gMicrogameDisplayVtable, the
 // MicrogameDisplay layout in microgame_engine.h) fills the slots with:
 // 0 and 1 the destructors (DestructMicrogameDisplay, DeleteMicrogameDisplay),
 // 2 InitMicrogameDisplay (loads its palettes and buffers), 3

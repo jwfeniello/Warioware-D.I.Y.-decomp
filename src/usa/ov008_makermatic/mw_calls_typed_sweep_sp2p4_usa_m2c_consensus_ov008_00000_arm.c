@@ -5,21 +5,23 @@
 #define DestructDisplayContainer target_02012908
 #define DestructSprite target_02012898
 #define DestructTilemap target_02008c44
-#define DestroySoundHandle target_02005b70
+#define DestructSoundPlayer target_02005b70
 #define DestructImageBuffer target_01ff81fc
 #define DestructKeyboard target_0203aa6c
-#define DestroyMemberAt20 target_0200cd04
+#define DestructMotion target_0200cd04
 #define DestructSavingWindow target_0203a420
 #define DestructSceneBase target_0203553c
 #define ReleaseSceneResources_021dfc30 target_021dfc30
+#define vtable_CStudio target_021e59d8
+#define vtable_CStudio_021e5a48 target_021e5a48
 #define OperatorDelete_02002878 target_02002878
 /* NAMES END */
 #include "wwdiy/makermatic.h"
 
 void *DestructDisplayContainer(void *list);
 void *DestructKeyboard(void *keyboard);
-int DestroySoundHandle(void *sound);
-int DestroyMemberAt20(void *control);
+int DestructSoundPlayer(void *sound);
+int DestructMotion(void *control);
 int DestructSprite(void *sprite);
 int DestructSavingWindow(void *sprite);
 void *DestructImageBuffer(void *image);
@@ -29,14 +31,14 @@ void OperatorDelete_02002878(void *block);
 void DestroyArray(void *array, int count, int size, void *destructor);
 void ReleaseSceneResources_021dfc30(MakerMatic *scene);
 
-/* The vtables of the scene class: data_ov008_021e5978 for the scene,
+/* The vtables of the scene class: vtable_CStudio_021e5978 for the scene,
  * _021e59d8 for its control (SceneBase.control, the second base class),
  * _021e5a48 for the virtual base, and _021e5710 the table the base class
  * constructor and destructor take. */
 extern unsigned char target_021e5710[];
 extern unsigned char target_021e5978[];
-extern unsigned char target_021e59d8[];
-extern unsigned char target_021e5a48[];
+extern unsigned char vtable_CStudio[];
+extern unsigned char vtable_CStudio_021e5a48[];
 
 /* The vtable of the virtual base, at the end of the object. */
 #define MAKERMATIC_VIRTUAL_VTABLE(scene)     (*(void **)((unsigned char *)(scene) + MAKERMATIC_VIRTUAL_BASE))
@@ -46,12 +48,12 @@ extern unsigned char target_021e5a48[];
  * screen loaded, then the base class. */
 void *DestructMakerMaticScene(MakerMatic *scene) {
     scene->base.vtable = target_021e5978;
-    MAKERMATIC_VIRTUAL_VTABLE(scene) = target_021e5a48;
-    scene->base.control.vtable = target_021e59d8;
+    MAKERMATIC_VIRTUAL_VTABLE(scene) = vtable_CStudio_021e5a48;
+    scene->base.control.vtable = vtable_CStudio;
     ReleaseSceneResources_021dfc30(scene);
     DestructKeyboard(&scene->keyboard);
-    DestroySoundHandle(scene->fade.sound);
-    DestroyMemberAt20(scene->fade.motion);
+    DestructSoundPlayer(scene->fade.sound);
+    DestructMotion(scene->fade.motion);
     DestructSavingWindow(&scene->promptSprite);
     DestructDisplayContainer(&scene->comicList);
     DestroyArray(scene->comicSprites, MAKERMATIC_COMIC_SPRITES, sizeof(MakerMaticSprite), DestructSprite);
@@ -70,9 +72,9 @@ void *DestructMakerMaticScene(MakerMatic *scene) {
     DestructDisplayContainer(&scene->list23714);
     DestroyArray(scene->categories, MAKERMATIC_CATEGORY_SPRITES, sizeof(MakerMaticSprite), DestructSprite);
     DestructDisplayContainer(&scene->categoryList);
-    DestroySoundHandle(scene->sounds[2]);
-    DestroySoundHandle(scene->sounds[1]);
-    DestroySoundHandle(scene->sounds[0]);
+    DestructSoundPlayer(scene->sounds[2]);
+    DestructSoundPlayer(scene->sounds[1]);
+    DestructSoundPlayer(scene->sounds[0]);
     DestructTilemap(&scene->backTilemap);
     DestructTilemap(&scene->windowFrames[2]);
     DestructTilemap(&scene->windowFrames[1]);
@@ -88,12 +90,12 @@ void *DestructMakerMaticScene(MakerMatic *scene) {
 /* DestructMakerMaticScene, then frees the object (the deleting destructor). */
 void *DestructMakerMaticSceneDeleting(MakerMatic *scene) {
     scene->base.vtable = target_021e5978;
-    MAKERMATIC_VIRTUAL_VTABLE(scene) = target_021e5a48;
-    scene->base.control.vtable = target_021e59d8;
+    MAKERMATIC_VIRTUAL_VTABLE(scene) = vtable_CStudio_021e5a48;
+    scene->base.control.vtable = vtable_CStudio;
     ReleaseSceneResources_021dfc30(scene);
     DestructKeyboard(&scene->keyboard);
-    DestroySoundHandle(scene->fade.sound);
-    DestroyMemberAt20(scene->fade.motion);
+    DestructSoundPlayer(scene->fade.sound);
+    DestructMotion(scene->fade.motion);
     DestructSavingWindow(&scene->promptSprite);
     DestructDisplayContainer(&scene->comicList);
     DestroyArray(scene->comicSprites, MAKERMATIC_COMIC_SPRITES, sizeof(MakerMaticSprite), DestructSprite);
@@ -112,9 +114,9 @@ void *DestructMakerMaticSceneDeleting(MakerMatic *scene) {
     DestructDisplayContainer(&scene->list23714);
     DestroyArray(scene->categories, MAKERMATIC_CATEGORY_SPRITES, sizeof(MakerMaticSprite), DestructSprite);
     DestructDisplayContainer(&scene->categoryList);
-    DestroySoundHandle(scene->sounds[2]);
-    DestroySoundHandle(scene->sounds[1]);
-    DestroySoundHandle(scene->sounds[0]);
+    DestructSoundPlayer(scene->sounds[2]);
+    DestructSoundPlayer(scene->sounds[1]);
+    DestructSoundPlayer(scene->sounds[0]);
     DestructTilemap(&scene->backTilemap);
     DestructTilemap(&scene->windowFrames[2]);
     DestructTilemap(&scene->windowFrames[1]);

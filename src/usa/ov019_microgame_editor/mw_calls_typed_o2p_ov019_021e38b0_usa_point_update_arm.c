@@ -9,7 +9,7 @@
 #define MoveDisplayObjectTo target_0200f084_a5
 #define SetEntryAnimation target_02011960_a3
 #define ShowButtonStateAndPlaySound target_02037bd4_a5
-#define ShowPromptTextFromRecord target_02037d3c_a3
+#define ShowPassingButtonHint target_02037d3c_a3
 #define ResetEditorIdleTimer target_02039d3c_a1
 /* NAMES END */
 typedef unsigned int u32;
@@ -29,7 +29,7 @@ extern void SetMotionReverse(void *, s32);
 extern void MoveDisplayObjectTo(void *, s16, s32, u16, u8);
 extern void SetEntryAnimation(void *, s32, s32);
 extern void ShowButtonStateAndPlaySound(s32, void *, u8, s32, s32);
-extern void ShowPromptTextFromRecord(MicrogameEditor *, void *, s32);
+extern void ShowPassingButtonHint(MicrogameEditor *, void *, s32);
 extern void ResetEditorIdleTimer(MicrogameEditor *);
 
 /* Touch handler of a toolbar button: animates
@@ -46,7 +46,7 @@ void PressWinConditionsButton(MicrogameEditor *editor, void *button)
 
 {
   ShowButtonStateAndPlaySound((int)editor,button,0,1,0);
-  ShowPromptTextFromRecord(editor,button,0);
+  ShowPassingButtonHint(editor,button,0);
   editor->rule = 0;
   editor->control.flags = editor->control.flags | CONTROL_BUSY;
   SetControlVisibility(&editor->rulePanel,0);

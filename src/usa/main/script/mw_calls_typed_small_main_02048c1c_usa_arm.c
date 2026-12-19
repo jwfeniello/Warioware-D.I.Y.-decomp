@@ -16,9 +16,13 @@
 #define TableRemove main_0204fdb0_usa_call
 #define TableLookup main_0204fe2c_usa_call
 #define MD5Digest main_0204ff9c_usa_call
+#define gTutorialScript target_021cc990
 #define ArrayNth target_0204f808
-#define ArraySearch target_0204f9c8
+#define gScriptVariables target_021cc9dc
+#define ArrayFreeElement target_0204f6e8
 #define gsimalloc target_020511fc
+#define ArraySearch target_0204f9c8
+#define gScriptOperands target_021cc99c
 #define OperatorDelete_02002878 target_02002878
 #define UploadSpriteTilesToVram target_020087c8
 #define GetSpriteTileNumber target_0200aa84
@@ -26,223 +30,261 @@
 #define ResumeTutorialScript target_02046d6c
 #define ReadScriptU8 target_0204c6d4
 #define RestartEventScript target_0204eca4
-#define ArrayFreeElement target_0204f6e8
+#define MemCopyBytes target_020a8c44
+#define MemMove target_020a8c64
 #define ArrayInsertAt target_0204f84c
 #define mybsearch target_0204fb90
 #define TableNew2 target_0204fc1c
-#define MD5Print target_0204ff40
 #define MD5Init target_0208766c
 #define MD5Update target_02087678
 #define MD5Final target_02087684
-#define MemCopyBytes target_020a8c44
-#define MemMove target_020a8c64
-#define _s32_div_f target_020b3f68
+#define MD5Print target_0204ff40
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/canvas.h"
+#include "wwdiy/event_script.h"
 
-extern int OperatorDelete_02002878();
-extern int UploadSpriteTilesToVram();
-extern int GetSpriteTileNumber();
-extern int StartTutorial();
-extern int ResumeTutorialScript();
-extern int ReadScriptU8();
-extern int RestartEventScript();
-extern int ArrayFreeElement();
-extern int target_0204f800();
-extern int ArrayNth();
-extern int ArrayInsertAt();
-extern int target_0204f924();
-extern int target_0204f97c();
-extern int ArraySearch();
-extern int mybsearch();
-extern int TableNew2();
-extern int MD5Print();
-extern int gsimalloc();
-extern int MD5Init();
-extern int MD5Update();
-extern int MD5Final();
-extern int MemCopyBytes();
-extern int MemMove();
-extern int _s32_div_f();
+/* ---- Tutorial scripts ---- */
 
-int  ScriptCmdMissLabel(int a1, int a2, int a3, int a4)
+extern EventScriptState gTutorialScript;
+extern EventScriptOperand gScriptOperands[EVENT_SCRIPT_OPERANDS];
+extern EventScriptOperand gScriptVariables[EVENT_SCRIPT_VARIABLES];
+void OperatorDelete_02002878(void *block);
+void UploadSpriteTilesToVram(int target, const void *source, int offset, int size, void *owned);
+int GetSpriteTileNumber(void *image);
+void StartTutorial(EventScriptState *script, int kind, int series, int level);
+int ResumeTutorialScript(EventProc *proc);
+unsigned char ReadScriptU8(EventProc *proc, unsigned char *value, const EventScriptOperand *operand);
+void RestartEventScript(EventScene *scene, MenuSprite *control);
+
+/* SCRIPT_OP_MISS_LABEL: sets the label the script jumps to when the player
+ * touches something other than the controls it waits for (ScriptCmdWaitControl). */
+int ScriptCmdMissLabel(EventProc *proc)
 {
-  u8 v6[4];
-  int v7;
+  unsigned char label = 0;
 
-  v7 = a4;
-  v6[0] = 0;
-  ReadScriptU8(a1, v6, 0x21cc99cu);
-  *(u8 *)(a1 + 214) = v6[0];
+  ReadScriptU8(proc, &label, gScriptOperands);
+  proc->unknownD6 = label;
   return 1;
 }
 
-u32 ChooseScriptButton0(void)
+/* The player chose the first button of a script's question (ScriptCmdChoice):
+ * puts 0 into variable 0, which the command then looks at. */
+int ChooseScriptButton0(void)
 {
-    *(volatile u32 *)0x21cc9dcu = 0u;
-    *(volatile u32 *)(0x21cc9dcu + 4u) = 0u;
-    return 0u;
+  gScriptVariables[0].kind = EVENT_OPERAND_INT;
+  gScriptVariables[0].data.word = 0;
+  return 0;
 }
 
-int  LoadScriptHandTiles(int a1, int a2, int a3, int a4)
-{
-  int v6;
+#define HAND_TILE_BYTES 0x400          /* one hand: 32 x 64 or 64 x 32 pixels, 4 bits each */
+#define OBJ_TILE_SHIFT 7               /* 128 bytes a tile number */
 
-  v6 = GetSpriteTileNumber((unsigned short *)(*(u32 *)(a1 + 288) + 200), a2, a3, a4);
-  return UploadSpriteTilesToVram(56, *(u32 *)(a1 + 236) + (a2 << 10), v6 << 7, 1024, 0);
+/* Changes whose hand points at things on the touch screen and the top screen:
+ * copies picture `hand` of Hand.NCGR (0 Penny, 1 Wario, 2 the player's, as
+ * enum ScriptHandCommand orders them) over the hand sprite's tiles. */
+void LoadScriptHandTiles(EventProc *proc, int hand)
+{
+  int tile = GetSpriteTileNumber(proc->control120->image);
+
+  UploadSpriteTilesToVram(GRAPHICS_MAIN_ENGINE | GRAPHICS_SUB_ENGINE | GRAPHICS_OBJ,
+                          proc->image.pixels + hand * HAND_TILE_BYTES, tile << OBJ_TILE_SHIFT,
+                          HAND_TILE_BYTES, 0);
 }
 
+/* ---- The tutorial stage (CEvent) ---- */
+
+/* Destructor of a stage object: nothing to do. */
 void DestructEventObject(void)
 {
 }
 
-int  StartNextLesson(int a1, int a2)
+/* EVENT_CB_START_NEXT_LESSON: the fade after a finished lesson is over; starts
+ * the next lesson of the series on the same stage. */
+void StartNextLesson(EventScene *scene, MenuSprite *control)
 {
-  StartTutorial(
-    (int *)0x21cc990u,
-    *((u32 *)0x21cc990u + 56),
-    *((u32 *)0x21cc990u + 57),
-    *((u32 *)0x21cc990u + 58) + 1);
-  ResumeTutorialScript(a1 + 48464);
-  return RestartEventScript(a1, a2);
+  StartTutorial(&gTutorialScript, gTutorialScript.kind, gTutorialScript.series,
+                gTutorialScript.level + 1);
+  ResumeTutorialScript(&scene->script);
+  RestartEventScript(scene, control);
 }
 
-int  DeleteEventObject(int a1)
+/* Deleting destructor of a stage object. */
+EventObject *DeleteEventObject(EventObject *object)
 {
-  OperatorDelete_02002878(a1);
-  return a1;
+  OperatorDelete_02002878(object);
+  return object;
 }
 
-int  ArraySetElement(int a1, int a2, int a3)
-{
-  int v5;
+/* ---- GameSpy's containers --------------------------------------------------
+ * From here on the code is the common part of the GameSpy libraries that the
+ * Wi-Fi code uses: a growing array of equal elements, a hash table made of
+ * such arrays, and MD5. The member names are descriptive, not the library's. */
 
-  v5 = ArrayNth(a1, a3);
-  return MemCopyBytes(v5, a2, *(u32 *)(a1 + 8));
+typedef struct DynamicArray {
+  int count;                       /* 0x00 elements in use */
+  int capacity;                    /* 0x04 */
+  int elementSize;                 /* 0x08 */
+  int growBy;                      /* 0x0C */
+  void (*freeElement)(void *);     /* 0x10 called by ArrayFreeElement */
+  unsigned char *elements;         /* 0x14 */
+} DynamicArray;
+typedef int (*CompareFunction)(const void *a, const void *b);
+typedef int (*HashFunction)(const void *element, int buckets);
+
+void *gsimalloc(int size);
+void *MemCopyBytes(void *dest, const void *source, int size);
+void *MemMove(void *dest, const void *source, int size);
+void *ArrayNth(DynamicArray *array, int index);
+void ArrayFreeElement(DynamicArray *array, int index);
+void ArrayInsertAt(DynamicArray *array, const void *element, int index);
+int ArraySearch(DynamicArray *array, const void *element, CompareFunction compare, int from, int sorted);
+void *mybsearch(const void *key, void *base, int count, int size, CompareFunction compare, int *found);
+/* Functions of this file under the link names the calls use. */
+int target_0204f800(DynamicArray *array);              /* ArrayLength */
+void target_0204f924(DynamicArray *array, int index);  /* ArrayRemoveAt */
+void target_0204f97c(DynamicArray *array, int index);  /* ArrayDeleteAt */
+
+/* Copies a value over element `index`. */
+void ArraySetElement(DynamicArray *array, const void *element, int index)
+{
+  MemCopyBytes(ArrayNth(array, index), element, array->elementSize);
 }
 
-u32 * ArrayNew(int a1, int a2, int a3)
-{
-  u32 *v6;
-  int v7;
-  int v8;
+#define ARRAY_DEFAULT_GROWTH 8
 
-  v6 = (u32 *)gsimalloc(24);
-  if ( a2 == 0 )
-    a2 = 8;
-  v7 = 0;
-  *v6 = 0;
-  v6[1] = a2;
-  v6[2] = a1;
-  v6[3] = a2;
-  v6[4] = a3;
-  v8 = v6[1];
-  if ( v8 != 0 )
-    v7 = gsimalloc(v8 * v6[2]);
-  v6[5] = v7;
-  return v6;
+/* Makes an empty array with room for `capacity` elements, which is also how
+ * many it grows by (8 when it is 0). `freeElement` may be null. */
+DynamicArray *ArrayNew(int elementSize, int capacity, void (*freeElement)(void *))
+{
+  DynamicArray *array = gsimalloc(sizeof(DynamicArray));
+
+  if (capacity == 0)
+    capacity = ARRAY_DEFAULT_GROWTH;
+  array->count = 0;
+  array->capacity = capacity;
+  array->elementSize = elementSize;
+  array->growBy = capacity;
+  array->freeElement = freeElement;
+  if (array->capacity != 0)
+    array->elements = gsimalloc(array->capacity * array->elementSize);
+  else
+    array->elements = 0;
+  return array;
 }
 
-u32 ArrayLength(u32 arg0)
+/* The number of elements. */
+int ArrayLength(DynamicArray *array)
 {
-    u32 v0 = *(volatile u32 *)arg0;
-    return v0;
+  return array->count;
 }
 
-int  ArrayInsertSorted(int *a1, int a2, int a3)
+/* Inserts an element into a sorted array at its place by `compare`. */
+void ArrayInsertSorted(DynamicArray *array, const void *element, CompareFunction compare)
 {
-  int v5;
-  int v6;
-  u8 v8[4];
+  int found;
+  unsigned char *place = mybsearch(element, array->elements, array->count, array->elementSize,
+                                   compare, &found);
 
-  v5 = mybsearch(a2, a1[5], *a1, a1[2], a3, v8);
-  v6 = _s32_div_f(v5 - a1[5], a1[2]);
-  return ArrayInsertAt(a1, a2, v6);
+  ArrayInsertAt(array, element, (place - array->elements) / array->elementSize);
 }
 
-int  ArrayRemoveAt(int *a1, int a2)
+/* Takes an element out without freeing what it holds; the later ones move
+ * down. */
+void ArrayRemoveAt(DynamicArray *array, int index)
 {
-  int v4;
-  int v5;
-  int v6;
-  int result;
+  int last = array->count - 1;
 
-  v4 = *a1 - 1;
-  if ( a2 < v4 )
-  {
-    v5 = ArrayNth(a1, a2);
-    v6 = ArrayNth(a1, a2 + 1);
-    MemMove(v5, v6, a1[2] * (v4 - a2));
+  if (index < last) {
+    void *hole = ArrayNth(array, index);
+    void *next = ArrayNth(array, index + 1);
+
+    MemMove(hole, next, array->elementSize * (last - index));
   }
-  result = *a1 - 1;
-  *a1 = result;
-  return result;
+  --array->count;
 }
 
-int  ArrayDeleteAt(int *a1, int a2)
+/* Frees an element and takes it out. */
+void ArrayDeleteAt(DynamicArray *array, int index)
 {
-  ArrayFreeElement((int)a1);
-  return target_0204f924(a1, a2);
+  ArrayFreeElement(array, index);
+  target_0204f924(array, index);
 }
 
-int  ArrayClear(int *a1)
+/* Deletes every element, the last first. */
+void ArrayClear(DynamicArray *array)
 {
-  int result;
   int i;
 
-  result = target_0204f800((int)a1);
-  for ( i = result - 1; i >= 0; --i )
-    result = target_0204f97c(a1, i);
-  return result;
+  for (i = target_0204f800(array) - 1; i >= 0; --i)
+    target_0204f97c(array, i);
 }
 
-int  TableNew(int a1, int a2, int a3, int a4, int a5)
+/* A hash table: each bucket is an array of the elements with its hash. */
+typedef struct HashTable {
+  DynamicArray **buckets;          /* 0x00 */
+  int bucketCount;                 /* 0x04 */
+  void (*freeElement)(void *);     /* 0x08 */
+  HashFunction hash;               /* 0x0C gives the bucket of an element */
+  CompareFunction compare;         /* 0x10 0 for equal elements */
+} HashTable;
+#define TABLE_BUCKET_ROOM 4            /* elements a bucket has room for at first */
+#define NOT_FOUND (-1)
+HashTable *TableNew2(int elementSize, int bucketCount, int bucketRoom, HashFunction hash,
+                     CompareFunction compare, void (*freeElement)(void *));
+
+/* Makes an empty table. */
+HashTable *TableNew(int elementSize, int bucketCount, HashFunction hash, CompareFunction compare,
+                    void (*freeElement)(void *))
 {
-  return TableNew2(a1, a2, 4, a3, a4, a5);
+  return TableNew2(elementSize, bucketCount, TABLE_BUCKET_ROOM, hash, compare, freeElement);
 }
 
-int  TableRemove(int a1, int a2)
+/* Deletes the element equal to `element`. Returns whether there was one. */
+int TableRemove(HashTable *table, const void *element)
 {
-  int v5;
-  int v6;
+  int bucket;
+  int index;
 
-  if ( a1 == 0 )
+  if (table == 0)
     return 0;
-  v5 = (*(int ( **)(int, u32))(a1 + 12))(a2, *(u32 *)(a1 + 4));
-  v6 = ArraySearch(*(int **)(*(u32 *)a1 + 4 * v5), a2, *(u32 *)(a1 + 16), 0, 0);
-  if ( v6 == -1 )
+  bucket = table->hash(element, table->bucketCount);
+  index = ArraySearch(table->buckets[bucket], element, table->compare, 0, 0);
+  if (index == NOT_FOUND)
     return 0;
-  target_0204f97c(*(int **)(*(u32 *)a1 + 4 * v5), v6);
+  target_0204f97c(table->buckets[bucket], index);
   return 1;
 }
 
-int  TableLookup(int a1, int a2)
+/* The table's element equal to `element`, null for none. */
+void *TableLookup(HashTable *table, const void *element)
 {
-  int v5;
-  int v6;
+  int bucket;
+  int index;
 
-  if ( a1 == 0 )
+  if (table == 0)
     return 0;
-  v5 = (*(int ( **)(int, u32))(a1 + 12))(a2, *(u32 *)(a1 + 4));
-  v6 = ArraySearch(*(int **)(*(u32 *)a1 + 4 * v5), a2, *(u32 *)(a1 + 16), 0, 0);
-  if ( v6 == -1 )
+  bucket = table->hash(element, table->bucketCount);
+  index = ArraySearch(table->buckets[bucket], element, table->compare, 0, 0);
+  if (index == NOT_FOUND)
     return 0;
-  else
-    return ArrayNth(*(int **)(*(u32 *)a1 + 4 * v5), v6);
+  return ArrayNth(table->buckets[bucket], index);
 }
 
-int  MD5Digest(int a1, int a2, int a3)
-{
-  u8 v7[16];
-  u8 v8[88];
+#define MD5_CONTEXT_SIZE 88
+#define MD5_DIGEST_SIZE 16
+void MD5Init(unsigned char *context);
+void MD5Update(unsigned char *context, const void *data, int size);
+void MD5Final(unsigned char *digest, unsigned char *context);
+void MD5Print(const unsigned char *digest, char *text);
 
-  MD5Init(v8);
-  MD5Update(v8, a1, a2);
-  MD5Final(v7, v8);
-  return MD5Print((int)v7, a3);
+/* Writes the MD5 digest of `size` bytes to `text` as 32 hexadecimal digits. */
+void MD5Digest(const void *data, int size, char *text)
+{
+  unsigned char digest[MD5_DIGEST_SIZE];
+  unsigned char context[MD5_CONTEXT_SIZE];
+
+  MD5Init(context);
+  MD5Update(context, data, size);
+  MD5Final(digest, context);
+  MD5Print(digest, text);
 }

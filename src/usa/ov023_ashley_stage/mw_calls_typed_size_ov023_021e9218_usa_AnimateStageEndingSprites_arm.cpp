@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AshleyStage_IsIntroDone ov023_021e9218_usa_AnimateStageEndingSprites
 #define SetControlVisibility target_0200ea20
-#define SetAnimationIfChanged target_0200aa6c
+#define SetSpriteAnimationIfChanged target_0200aa6c
 #define SetSpriteAnimationIndex target_0200aa2c
 #define LinearInterpolate target_0200c4b8
 #define PlaySoundIfEnabled target_02005b84
@@ -12,7 +12,7 @@
 #define ShowAshleySceneryStep target_021ed7c4
 #define ShowAshleyFigureStep target_021ed69c
 #define InterpolateQuadratic target_0200c4e8
-#define StartInterpolationReversed target_0200c558
+#define InterpolateQuadraticOut target_0200c558
 #define GetPaletteIndexForTarget target_02007eb0
 #define gOamSystem target_021a0b70
 /* NAMES END */
@@ -20,7 +20,7 @@
 #include "wwdiy/ashley_stage.h"
 
 extern "C" {
-void PlaySoundIfEnabled(void *, int), SetAnimationIfChanged(void *, int),
+void PlaySoundIfEnabled(void *, int), SetSpriteAnimationIfChanged(void *, int),
     SetSpriteAnimationIndex(void *, int), SetControlVisibility(void *, int),
     LoadPaletteFromBuffer(PaletteBuffer *, void *, int),
     QueueObjCharData(OamSystem *, int, void *, int, int),
@@ -30,7 +30,7 @@ void PlaySoundIfEnabled(void *, int), SetAnimationIfChanged(void *, int),
     ShowAshleyFigureStep(AshleyStage *, int, AshleyStep *, int);
 int GetPaletteIndexForTarget(int), LinearInterpolate(int, int, int, int, int),
     InterpolateQuadratic(int, int, int, int, int),
-    StartInterpolationReversed(int, int, int, int, int);
+    InterpolateQuadraticOut(int, int, int, int, int);
 }
 
 // Ticks at which the phases of the intro end.
@@ -66,9 +66,9 @@ extern "C" int AshleyStage_IsIntroDone(AshleyStage *stage, int time) {
     break;
   case ASHLEY_INTRO_LEADER:
     if (ticks > 80) {
-      SetAnimationIfChanged(stage->countdownDigit.image, ASHLEY_DEMO_ONE);
+      SetSpriteAnimationIfChanged(stage->countdownDigit.image, ASHLEY_DEMO_ONE);
     } else if (ticks > 40) {
-      SetAnimationIfChanged(stage->countdownDigit.image, ASHLEY_DEMO_TWO);
+      SetSpriteAnimationIfChanged(stage->countdownDigit.image, ASHLEY_DEMO_TWO);
     }
     break;
   case ASHLEY_INTRO_TITLE:
@@ -86,12 +86,12 @@ extern "C" int AshleyStage_IsIntroDone(AshleyStage *stage, int time) {
     }
     if ((ticks >= TITLE_PAN_MIDDLE + 1) && (ticks <= TITLE_PAN_END)) {
       STAGE_BOTTOM.scroll[2][SCROLL_X] =
-          StartInterpolationReversed(ticks, TITLE_PAN_MIDDLE + 1, TITLE_PAN_END, 128, 256);
+          InterpolateQuadraticOut(ticks, TITLE_PAN_MIDDLE + 1, TITLE_PAN_END, 128, 256);
     }
     stage->demoAshley.x = (short)(427 - STAGE_BOTTOM.scroll[2][SCROLL_X]);
     stage->demoAshleyEyes.x = (short)(424 - STAGE_BOTTOM.scroll[2][SCROLL_X]);
     if (ticks >= 470) {
-      SetAnimationIfChanged(stage->demoAshleyEyes.image, ASHLEY_DEMO_BLINK);
+      SetSpriteAnimationIfChanged(stage->demoAshleyEyes.image, ASHLEY_DEMO_BLINK);
       SetControlVisibility(&stage->demoAshleyEyes, 1);
     }
     break;
@@ -103,11 +103,11 @@ extern "C" int AshleyStage_IsIntroDone(AshleyStage *stage, int time) {
     break;
   case ASHLEY_INTRO_CLOSE:
     if (ticks >= 914) {
-      SetAnimationIfChanged(stage->demoAshley.image, ASHLEY_DEMO_DRESS_STEP);
-      SetAnimationIfChanged(stage->demoAshleyHead.image, ASHLEY_DEMO_HEAD_BOWED);
+      SetSpriteAnimationIfChanged(stage->demoAshley.image, ASHLEY_DEMO_DRESS_STEP);
+      SetSpriteAnimationIfChanged(stage->demoAshleyHead.image, ASHLEY_DEMO_HEAD_BOWED);
     }
     if (ticks >= 979) {
-      SetAnimationIfChanged(stage->demoRed.image, ASHLEY_DEMO_RED_TALKS);
+      SetSpriteAnimationIfChanged(stage->demoRed.image, ASHLEY_DEMO_RED_TALKS);
     }
     if (ticks >= 1046) {
       brightness = LinearInterpolate(ticks, 1046, 1058, 0, STAGE_BLACK);

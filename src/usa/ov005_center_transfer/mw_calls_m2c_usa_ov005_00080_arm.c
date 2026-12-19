@@ -28,6 +28,7 @@ void SelectGamesTab(CenterScene *scene, MenuSprite *tab) {
     ChangeShelfTab(scene, tab, SAVE_KIND_GAME);
 }
 
+/* The tab "Records". */
 void SelectRecordsTab(CenterScene *scene, MenuSprite *tab) {
     ChangeShelfTab(scene, tab, SAVE_KIND_RECORD);
 }
@@ -39,6 +40,7 @@ void ReturnToBoxChoiceStep(CenterScene *scene) {
     ReturnToBoxChoice(scene, 0);
 }
 
+/* The same after a lost connection. */
 void ReturnAfterLossStep(CenterScene *scene) {
     ReturnToBoxChoice(scene, 1);
 }
@@ -75,6 +77,7 @@ void ChooseSendBox(CenterScene *scene, MenuSprite *box) {
     SetSendingBox(scene, box, 1U);
 }
 
+/* The catalog "View": to ask for one of the partner's products. */
 void ChooseCatalogBox(CenterScene *scene, MenuSprite *catalog) {
     SetSendingBox(scene, catalog, 0U);
 }

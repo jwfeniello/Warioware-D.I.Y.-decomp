@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OrbulonStage_UpdateLostOutro ov024_021ecf38_usa_AdvanceSceneSelectionEntrance
-#define SetAnimationIfChanged target_0200aa6c
+#define SetSpriteAnimationIfChanged target_0200aa6c
 #define GetOrbulonRocketAnimation target_021ef6ec
 #define SetControlVisibility target_0200ea20
 #define SetOrbulonLoosePartY target_021ef748
@@ -11,7 +11,7 @@
 #define SetOrbulonSubBg2 target_021ef2e0
 #define ScrollOrbulonSky target_021ef5f8
 #define CubicInterpolate target_0200c51c
-#define StartInterpolationReversed target_0200c558
+#define InterpolateQuadraticOut target_0200c558
 /* NAMES END */
 #define STAGE_OWN_PROTOTYPES
 #include "wwdiy/orbulon_stage.h"
@@ -19,12 +19,12 @@
 extern "C" {
 int GetOrbulonRocketAnimation(OrbulonStage *, int lives, int pose);
 void SetControlVisibility(void *, int), SetOrbulonLoosePartY(OrbulonStage *, int),
-    SetAnimationIfChanged(void *, int), PlaySoundEffect(void *, int),
+    SetSpriteAnimationIfChanged(void *, int), PlaySoundEffect(void *, int),
     SetOrbulonMainBg1(OrbulonStage *, int), SetOrbulonMainBg2(OrbulonStage *, int),
     SetOrbulonSubBg1(OrbulonStage *, int),
     SetOrbulonSubBg2(OrbulonStage *, int),
     ScrollOrbulonSky(OrbulonStage *, int);
-int CubicInterpolate(int, int, int, int, int), StartInterpolationReversed(int, int, int, int, int);
+int CubicInterpolate(int, int, int, int, int), InterpolateQuadraticOut(int, int, int, int, int);
 }
 // The other columns of gOrbulonSmokeSinks: the original has the address of
 // each one, which the build links as symbols of their own.
@@ -47,15 +47,15 @@ extern "C" void OrbulonStage_UpdateLostOutro(OrbulonStage *stage, int time) {
 
   ticks = STAGE_TICKS(time);
   if (ticks >= 46) {
-    SetAnimationIfChanged(stage->rocket.image,
+    SetSpriteAnimationIfChanged(stage->rocket.image,
                           GetOrbulonRocketAnimation(stage, stage->play.lives + 1,
                                                      ORBULON_POSE_CRIES));
   } else if (ticks >= 21) {
-    SetAnimationIfChanged(stage->rocket.image,
+    SetSpriteAnimationIfChanged(stage->rocket.image,
                           GetOrbulonRocketAnimation(stage, stage->play.lives + 1,
                                                      ORBULON_POSE_LOSES_STAGE));
   } else if (ticks >= 16) {
-    SetAnimationIfChanged(stage->rocket.image,
+    SetSpriteAnimationIfChanged(stage->rocket.image,
                           GetOrbulonRocketAnimation(stage, stage->play.lives + 1,
                                                      ORBULON_POSE_SQUASHED));
   }
@@ -82,12 +82,12 @@ extern "C" void OrbulonStage_UpdateLostOutro(OrbulonStage *stage, int time) {
     }
   }
   if (ticks >= 21) {
-    SetAnimationIfChanged(stage->smokePuff.image, ORBULON_SUB_SMOKE_PUFF);
+    SetSpriteAnimationIfChanged(stage->smokePuff.image, ORBULON_SUB_SMOKE_PUFF);
     SetControlVisibility(&stage->smokePuff, 1);
   }
   if (ticks <= 40) {
     stage->skyScroll =
-        StartInterpolationReversed(ticks, 0, 40, stage->skyScrollFrom, stage->skyScrollTo);
+        InterpolateQuadraticOut(ticks, 0, 40, stage->skyScrollFrom, stage->skyScrollTo);
   }
   for (int i = 0; i < ORBULON_SINK_STEPS; ++i) {
     if (ticks <= gOrbulonSmokeSinks[i].end) {

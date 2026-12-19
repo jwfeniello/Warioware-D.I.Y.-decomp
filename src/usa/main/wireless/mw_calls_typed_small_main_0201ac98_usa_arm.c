@@ -1,318 +1,315 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ClearChannelRequest main_0201ac98_usa
-#define ClearChannelEntryStruct main_0201aed4_usa
-#define GetChannelEntryForType main_0201b4fc_usa_body
-#define ClearChannelRecord main_0201b554_usa
-#define SetRecordAndSize main_0201b79c_usa_call
-#define FindChannelSlotById main_0201bf60_usa_call
-#define NextSequenceNumber main_0201c338_usa_body
-#define ClearChannelEntry main_0201c3ac_usa
-#define GetPacketNibble main_0201d380_usa_call
+#define ClearMpPeer main_0201ac98_usa
+#define ClearMpRemotePort main_0201aed4_usa
+#define GetMpRecordSender main_0201b4fc_usa_body
+#define ClearMpRecord main_0201b554_usa
+#define SetMpRecordToSend main_0201b79c_usa_call
+#define FindMpSenderOfRecord main_0201bf60_usa_call
+#define NextMpSequence main_0201c338_usa_body
+#define ClearMpSendRequest main_0201c3ac_usa
+#define GetMpPacketPort main_0201d380_usa_call
 #define ConstructMpMgr main_0201d5a0_usa_call
-#define AlignBufferPointer32 main_0201d67c_usa
-#define DoNothing_0201d68c main_0201d68c_usa_call
-#define DoNothing_0201d6b0 main_0201d6b0_usa_call
-#define GetOrCreateChannelManager main_0201d754_usa_call
-#define InitDefaultChannelConfig main_0201d7d0_usa_call
-#define StoreWordPairAt4 main_0201d94c_usa_body
-#define GetTransferStateByte main_0201dc54_usa_body
-#define GetTransferChannelMode main_0201dc78_usa_body
-#define CountActiveChannelsFrom1 main_0201ddec_usa_call
-#define SetTransferChoiceFlags main_0201de60_usa_body
-#define ResetTransferFlags main_0201de74_usa_body
-#define GetChannelCurrentState main_0201e16c_usa_call
-#define GetChannelCurrentIndex main_0201e18c_usa_call
-#define GetActiveChannelMask_0201e1ac main_0201e1ac_usa_call
-#define GetChannelSlotState target_0201f214
-#define IsChannelRegistered target_02019c30
+#define ConstructMpParentParam main_0201d67c_usa
+#define DestructMpParentParam main_0201d68c_usa_call
+#define DestructMpScanParam main_0201d6b0_usa_call
+#define GetOrCreateMpMgr main_0201d754_usa_call
+#define InitMpConfig main_0201d7d0_usa_call
+#define SetMpMemoryFunctions main_0201d94c_usa_body
+#define IsMpSessionBusy main_0201dc54_usa_body
+#define GetMpError main_0201dc78_usa_body
+#define CountMpChildren main_0201ddec_usa_call
+#define OpenMpEntry main_0201de60_usa_body
+#define CloseMpEntry main_0201de74_usa_body
+#define IsMpConnected main_0201e16c_usa_call
+#define GetMpOwnAid main_0201e18c_usa_call
+#define GetMpConnectionMask main_0201e1ac_usa_call
+#define IsMpAidConnected target_0201f214
+#define gMpMgr target_021a2b34
 #define OperatorNew target_02002840
 #define ByteSwap16 target_02019234
-#define ConstructMpSRMgr target_02019744
+#define GetMpConfig target_0201eb90
+#define IsMpSenderListed target_02019c30
 #define GetEncodedRecordSize target_0201bebc
+#define ConstructMpSRMgr target_02019744
 #define ConstructMpScanBuffers target_0201d690
 #define SetMpSRMgr target_0201d8cc
 #define ResetMpStateMachine target_0201e908
 #define ClearMpConnections target_0201e980
-#define ResetChannelPacketState target_0201e9c0
-#define ResetChannelFlags target_0201ea30
-#define GetMpConfig target_0201eb90
+#define ResetMpParentParam target_0201e9c0
+#define ResetMpChildState target_0201ea30
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/multiplayer_calls.h"
 
-extern int OperatorNew();
-extern int ByteSwap16();
-extern int ConstructMpSRMgr();
-extern int IsChannelRegistered();
-extern int GetEncodedRecordSize();
-extern int target_0201d5a0();
-extern int target_0201d67c();
-extern int ConstructMpScanBuffers();
-extern int target_0201d7d0();
-extern int SetMpSRMgr();
-extern int target_0201e16c();
-extern int target_0201e18c();
-extern int ResetMpStateMachine();
-extern int ClearMpConnections();
-extern int ResetChannelPacketState();
-extern int ResetChannelFlags();
-extern int GetMpConfig();
-extern int GetChannelSlotState();
+void *OperatorNew(unsigned size);
+unsigned short ByteSwap16(int value);
+int IsMpAidConnected(MpMgr *session, unsigned aid);
+MpConfig *GetMpConfig(MpMgr *session);
+extern void *target_020c09d8[];
+#define gMpMgrVtable target_020c09d8
 
-u32 ClearChannelRequest(u32 arg0, u32 arg1)
+/* ---- The send/receive manager (MpSRMgr) ----
+ * Several of these take the manager without using it. */
+
+/* A peer that is not connected; its data buffer stays. */
+void ClearMpPeer(MpSRMgr *manager, MpPeer *peer)
 {
-    *(volatile u8 *)arg1 = 0u;
-    *(volatile u16 *)(arg1 + 2u) = 0u;
-    *(volatile u8 *)(arg1 + 8u) = 0u;
-    *(volatile u8 *)(arg1 + 9u) = 0u;
-    return 0u;
+  peer->connected = 0;
+  peer->value = 0;
+  peer->updated = 0;
+  peer->changed = 0;
 }
 
-u32 ClearChannelEntryStruct(u32 arg0, u32 arg1)
+/* A free entry of the list of receivers the peers have opened. */
+void ClearMpRemotePort(MpSRMgr *manager, MpRemotePort *port)
 {
-    *(volatile u32 *)arg1 = 0u;
-    *(volatile u8 *)(arg1 + 4u) = 0u;
-    *(volatile u8 *)(arg1 + 5u) = 0u;
-    *(volatile u8 *)(arg1 + 6u) = 0u;
-    *(volatile u8 *)(arg1 + 7u) = 0u;
-    *(volatile u32 *)(arg1 + 8u) = 0u;
-    return 0u;
+  port->tag = 0;
+  port->aid = 0;
+  port->port = 0;
+  port->ready = 0;
+  port->removed = 0;
+  port->owner = 0;
 }
 
-int  GetChannelEntryForType(int a1, int a2)
+/* The manager's own sender for one of its two record ports, 0 for any
+ * other port. */
+MpSysSendHandle *GetMpRecordSender(MpSRMgr *manager, int port)
 {
-  if ( a2 == 13 )
-    return a1 + 2292;
-  if ( a2 == 14 )
-    return a1 + 2372;
+  if (port == MP_PORT_RECORDS)
+    return &manager->recordSender;
+  if (port == MP_PORT_RECORDS_8_TO_10)
+    return &manager->recordSender14;
   return 0;
 }
 
-u32 ClearChannelRecord(u32 arg0, u32 arg1)
+/* An empty record: no kind, sent at once and only once. The payload is not
+ * cleared. */
+void ClearMpRecord(MpSRMgr *manager, MpRecord *record)
 {
-    *(volatile u8 *)arg1 = 0u;
-    *(volatile u8 *)(arg1 + 0x10u) = 0u;
-    *(volatile u16 *)(arg1 + 0x12u) = 0u;
-    *(volatile u16 *)(arg1 + 0x14u) = 0u;
-    return 0u;
+  record->kind = MP_RECORD_NONE;
+  record->aid = 0;
+  record->delay = 0;
+  record->interval = 0;
 }
 
-int  SetRecordAndSize(u32 *a1, int a2)
+/* Gives a record sender the record to send next, or none. */
+void SetMpRecordToSend(MpSysSendHandle *sender, MpRecord *record)
 {
-  int result;
-
-  a1[18] = a2;
-  if ( a2 != 0 )
-    result = GetEncodedRecordSize(a1[17], a2);
-  else
-    result = 0;
-  a1[2] = result;
-  return result;
+  sender->record = record;
+  sender->send.base.size = record != 0 ? GetEncodedRecordSize(sender->manager, record) : 0;
 }
 
-int  FindChannelSlotById(int a1, int a2)
+/* The record sender that is busy with `record`, 0 for none. */
+MpSysSendHandle *FindMpSenderOfRecord(MpSRMgr *manager, MpRecord *record)
 {
-  if ( IsChannelRegistered(a1, a1 + 2292) != 0 && *(u32 *)(a1 + 2364) == a2 )
-    return a1 + 2292;
-  if ( IsChannelRegistered(a1, a1 + 2372) != 0 && *(u32 *)(a1 + 2444) == a2 )
-    return a1 + 2372;
+  if (IsMpSenderListed(manager, &manager->recordSender) != 0
+      && manager->recordSender.record == record)
+    return &manager->recordSender;
+  if (IsMpSenderListed(manager, &manager->recordSender14) != 0
+      && manager->recordSender14.record == record)
+    return &manager->recordSender14;
   return 0;
 }
 
-int  NextSequenceNumber(int a1, int *a2)
+/* Moves a record sequence number on: 1-255, then 1 again. */
+void NextMpSequence(MpSRMgr *manager, int *sequence)
 {
-  int result;
+  int next;
 
-  if ( *a2 == 255 )
-    result = 1;
+  if (*sequence == 255)
+    next = 1;
   else
-    result = *a2 + 1;
-  *a2 = result;
-  return result;
+    next = *sequence + 1;
+  *sequence = next;
 }
 
-u32 ClearChannelEntry(u32 arg0, u32 arg1)
+/* A free entry of the list of packets handed to WM. */
+void ClearMpSendRequest(MpSRMgr *manager, MpSendRequest *request)
 {
-    *(volatile u32 *)arg1 = 0u;
-    *(volatile u32 *)(arg1 + 4u) = 0u;
-    *(volatile u32 *)(arg1 + 8u) = 0u;
-    *(volatile u8 *)(arg1 + 0xcu) = 0u;
-    *(volatile u8 *)(arg1 + 0xdu) = 0u;
-    return 0u;
+  request->sender = 0;
+  request->packet = 0;
+  request->id = 0;
+  request->done = 0;
+  request->failed = 0;
 }
 
-int  GetPacketNibble(unsigned short *a1, int a2)
+/* The port of a packet (bits 4-7 of its header), which says which handle it
+ * belongs to. */
+int GetMpPacketPort(const unsigned short *header, int reverseBytes)
 {
-  int v2;
+  int value = *header;
 
-  v2 = *a1;
-  if ( a2 != 0 )
-    v2 = ByteSwap16(v2);
-  return (v2 >> 4) & 0xF;
+  if (reverseBytes != 0)
+    value = ByteSwap16(value);
+  return (value >> 4) & 0xF;
 }
 
-int  ConstructMpMgr(int a1)
+/* ---- The session (MpMgr) ---- */
+
+/* CMpMgr's constructor: no buffers, the default configuration, its own
+ * send/receive manager, not started, no error. */
+MpMgr *ConstructMpMgr(MpMgr *session)
 {
-  *(u32 *)a1 = 0x20c09d8u;
-  *(u32 *)(a1 + 4) = 0;
-  *(u32 *)(a1 + 8) = 0;
-  ConstructMpSRMgr(a1 + 56);
-  target_0201d67c(a1 + 6652);
-  ConstructMpScanBuffers(a1 + 6992);
-  *(u32 *)(a1 + 12) = 0;
-  *(u32 *)(a1 + 16) = 0;
-  *(u32 *)(a1 + 20) = 0;
-  *(u32 *)(a1 + 24) = 0;
-  *(u32 *)(a1 + 28) = 0;
-  target_0201d7d0(a1);
-  SetMpSRMgr(a1, a1 + 56);
-  *(u32 *)(a1 + 5972) = 0;
-  ResetMpStateMachine(a1);
-  *(u32 *)(a1 + 9160) = 0;
-  *(u32 *)(a1 + 9164) = 0;
-  *(u8 *)(a1 + 9168) = 0;
-  *(u8 *)(a1 + 9169) = 0;
-  *(u8 *)(a1 + 9170) = 0;
-  *(u8 *)(a1 + 9171) = 0;
-  *(u8 *)(a1 + 6088) = -1;
-  *(u8 *)(a1 + 6089) = -1;
-  ClearMpConnections(a1);
-  ResetChannelPacketState(a1);
-  *(u8 *)(a1 + 6752) = 0;
-  ResetChannelFlags(a1);
-  return a1;
+  session->vtable = gMpMgrVtable;
+  MP_MEMORY(session)->allocate = 0;
+  MP_MEMORY(session)->release = 0;
+  ConstructMpSRMgr(&session->sr);
+  target_0201d67c(session->parentParamBuffer);      /* ConstructMpParentParam, below */
+  ConstructMpScanBuffers(session->scanBufferSpace);
+  session->wmBuffer = 0;
+  session->mpRecvBuffer = 0;
+  session->mpRecvBufferSize = 0;
+  session->mpSendBuffer = 0;
+  session->mpSendBufferSize = 0;
+  target_0201d7d0(session);                         /* InitMpConfig, below */
+  SetMpSRMgr(session, &session->sr);
+  session->sessionValue = 0;
+  ResetMpStateMachine(session);
+  session->pendingError = MP_ERROR_NONE;
+  session->error = MP_ERROR_NONE;
+  session->errorRaised = 0;
+  session->resetting = 0;
+  session->resetDone = 0;
+  session->resetFailed = 0;
+  session->field17C8 = MP_AID_UNKNOWN;
+  session->field17C9 = MP_AID_UNKNOWN;
+  ClearMpConnections(session);
+  ResetMpParentParam(session);
+  session->field1A60 = 0;
+  ResetMpChildState(session);
+  return session;
 }
 
-void AlignBufferPointer32(u32 arg0)
+/* MpMgr.parentParamBuffer and parentParam. */
+typedef struct MpParentParamSpace {
+  unsigned char space[0x60];
+  void *aligned;
+} MpParentParamSpace;
+
+/* The constructor of the room for WM's parent parameters: finds the first
+ * 32-byte aligned address in it. */
+void ConstructMpParentParam(MpParentParamSpace *buffer)
 {
-    *(volatile u32 *)(arg0 + 0x60u) = ((arg0 + 0x1fu) & ~0x1fu);
+  buffer->aligned = (void *)(((unsigned)buffer + 0x1f) & ~0x1f);
 }
 
-void DoNothing_0201d68c(void)
+/* The empty destructors of that room and of the one for a scan's
+ * parameters. */
+void DestructMpParentParam(void)
 {
 }
 
-void DoNothing_0201d6b0(void)
+void DestructMpScanParam(void)
 {
 }
 
-int GetOrCreateChannelManager()
+/* The one wireless session, created on first use. */
+MpMgr *GetOrCreateMpMgr(void)
 {
-  int v0;
+  MpMgr *session;
 
-  if ( *(u32 *)0x21a2b34u == 0 )
-  {
-    v0 = OperatorNew(0x23d4u);
-    if ( v0 != 0 )
-      v0 = target_0201d5a0(v0);
-    *(u32 *)0x21a2b34u = v0;
+  if (gMpMgr == 0) {
+    session = OperatorNew(sizeof(MpMgr));
+    if (session != 0)
+      session = target_0201d5a0(session);           /* ConstructMpMgr, above */
+    gMpMgr = session;
   }
-  return *(u32 *)0x21a2b34u;
+  return gMpMgr;
 }
 
-int InitDefaultChannelConfig()
+/* The default configuration, for a game without players; the caller sets
+ * what it needs before the session starts. */
+void InitMpConfig(MpMgr *session)
 {
-  int result;
+  MpConfig *config = GetMpConfig(session);
 
-  result = GetMpConfig();
-  *(u32 *)result = 0x3fff23u;
-  *(u8 *)(result + 4) = 15;
-  *(u8 *)(result + 5) = 4;
-  *(u16 *)(result + 6) = 900;
-  *(u32 *)(result + 8) = 0;
-  *(u32 *)(result + 12) = 4;
-  *(u32 *)(result + 16) = 4;
-  *(u8 *)(result + 20) = 1;
-  *(u8 *)(result + 21) = 3;
-  return result;
+  config->ggid = 0x3FFF23;
+  config->maxEntry = 15;
+  config->foundParentSlots = MP_MAX_FOUND_PARENTS;
+  config->parentLifetime = 900;
+  config->perPeerSize = 0;
+  config->parentDataSize = 4;
+  config->childDataSize = 4;
+  config->maxPlayers = 1;
+  config->dmaChannel = 3;
 }
 
-int  StoreWordPairAt4(int result, int a2, int a3)
+/* Gives the session the functions it allocates and frees buffers with. */
+void SetMpMemoryFunctions(MpMgr *session, void *(*allocate)(unsigned size),
+                      void (*release)(void *buffer))
 {
-  *(u32 *)(result + 4) = a2;
-  *(u32 *)(result + 8) = a3;
-  return result;
+  MP_MEMORY(session)->allocate = allocate;
+  MP_MEMORY(session)->release = release;
 }
 
-int  GetTransferStateByte(int a1)
+/* Whether the session is changing state or has an error to report. */
+int IsMpSessionBusy(MpMgr *session)
 {
-  return *(unsigned char *)(a1 + 9151);
+  return session->busy;
 }
 
-int  GetTransferChannelMode(int a1)
+/* The error that stopped the session, enum MpError. */
+int GetMpError(MpMgr *session)
 {
-  return *(u32 *)(a1 + 9164);
+  return session->error;
 }
 
-int  CountActiveChannelsFrom1(int a1)
+/* The number of children connected to this parent. */
+int CountMpChildren(MpMgr *session)
 {
-  int v2;
-  unsigned int i;
-  int v4;
+  int count = 0;
+  unsigned int aid;
 
-  v2 = 0;
-  for ( i = 1; i < 0x10; ++i )
-  {
-    v4 = GetChannelSlotState(a1, i);
-    if ( v4 != 0 )
-      ++v2;
+  for (aid = MP_PARENT_AID + 1; aid < MP_MAX_PEERS; ++aid) {
+    if (IsMpAidConnected(session, aid) != 0)
+      ++count;
   }
-  return v2;
+  return count;
 }
 
-int  SetTransferChoiceFlags(int a1)
+/* Parent: accepts new children, or stops accepting them. The next beacon
+ * says so (UpdateChannelGameInfo). */
+void OpenMpEntry(MpMgr *session)
 {
-  int result;
-
-  result = a1 + 4096;
-  *(u8 *)(result + 2657) = 1;
-  *(u8 *)(result + 2658) = 1;
-  return result;
+  session->acceptingChildren = 1;
+  session->entryChanged = 1;
 }
 
-int  ResetTransferFlags(int a1)
+void CloseMpEntry(MpMgr *session)
 {
-  int result;
-
-  result = a1 + 4096;
-  *(u8 *)(result + 2657) = 0;
-  *(u8 *)(result + 2658) = 1;
-  return result;
+  session->acceptingChildren = 0;
+  session->entryChanged = 1;
 }
 
-int  GetChannelCurrentState(int a1)
+/* Whether this DS itself is connected, as a parent or a child. */
+int IsMpConnected(MpMgr *session)
 {
-  int v1;
+  int aid = session->field17C8;
 
-  v1 = *(unsigned char *)(a1 + 6088);
-  if ( v1 == 255 )
+  if (aid == MP_AID_UNKNOWN)
     return 0;
   else
-    return GetChannelSlotState(a1, v1);
+    return IsMpAidConnected(session, aid);
 }
 
-int  GetChannelCurrentIndex(int a1)
+/* This DS's AID, MP_AID_UNKNOWN while it is not connected. */
+int GetMpOwnAid(MpMgr *session)
 {
-  if ( target_0201e16c(a1) != 0 )
-    return *(unsigned char *)(a1 + 6088);
+  if (target_0201e16c(session) != 0)                /* IsMpConnected, above */
+    return session->field17C8;
   else
-    return 255;
+    return MP_AID_UNKNOWN;
 }
 
-int  GetActiveChannelMask_0201e1ac(int a1, int a2)
+/* One bit for each connected AID, this DS's own only with `includeSelf`. */
+int GetMpConnectionMask(MpMgr *session, int includeSelf)
 {
-  int v2;
-  unsigned int i;
+  int mask = 0;
+  unsigned int aid;
 
-  v2 = 0;
-  for ( i = 0; i < 0x10; ++i )
-  {
-    if ( (a2 != 0 || i != target_0201e18c(a1)) && GetChannelSlotState(a1, i) != 0 )
-      v2 |= 1 << i;
+  for (aid = 0; aid < MP_MAX_PEERS; ++aid) {
+    if ((includeSelf != 0 || aid != target_0201e18c(session)) /* GetMpOwnAid, above */
+        && IsMpAidConnected(session, aid) != 0)
+      mask |= 1 << aid;
   }
-  return v2;
+  return mask;
 }

@@ -13,8 +13,8 @@
 #define DestructKeyboard target_0203aa6c
 #define DestructMask target_02045da8
 #define DestructEventProc target_02046c20
-#define DestroySoundHandle target_02005b70
-#define DestroyMemberAt20 target_0200cd04
+#define DestructSoundPlayer target_02005b70
+#define DestructMotion target_0200cd04
 #define DestructDisplayButton target_020129c0
 #define DestructRadioButtonContainer target_02012a18
 #define DestructSavingWindow target_0203a420
@@ -35,8 +35,8 @@ void *DestructDisplayContainer(void *list);
 void *DestructKeyboard(Keyboard *keyboard);
 void *DestructMask(void *text);
 void *DestructEventProc(ComicScript *script);
-s32 DestroySoundHandle(void *sound);
-s32 DestroyMemberAt20(void *motion);
+s32 DestructSoundPlayer(void *sound);
+s32 DestructMotion(void *motion);
 s32 DestructSprite(void *sprite);
 s32 DestructDisplayButton(void *tab);
 s32 DestructRadioButtonContainer(void *group);
@@ -59,8 +59,8 @@ void *DestructComicHome(ComicHome *home) {
     DestructEventProc(&home->script);
     DestructMask(&home->scriptText);
     DestructSprite(&home->scriptSprite);
-    DestroySoundHandle(home->fade.sound);
-    DestroyMemberAt20(home->fade.motion);
+    DestructSoundPlayer(home->fade.sound);
+    DestructMotion(home->fade.motion);
     DestructSavingWindow(&home->savingWindow);
     DestroyArray(&home->guide, 1, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&home->guideList);
@@ -103,8 +103,8 @@ void *DestructComicHomeDeleting(ComicHome *home) {
     DestructEventProc(&home->script);
     DestructMask(&home->scriptText);
     DestructSprite(&home->scriptSprite);
-    DestroySoundHandle(home->fade.sound);
-    DestroyMemberAt20(home->fade.motion);
+    DestructSoundPlayer(home->fade.sound);
+    DestructMotion(home->fade.motion);
     DestructSavingWindow(&home->savingWindow);
     DestroyArray(&home->guide, 1, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&home->guideList);

@@ -8,6 +8,9 @@
 #define ConstructImageBuffer target_01ff81c4
 #define ConstructTilemap target_02008c18
 #define ConstructDisplayObjectB target_0200dcd0
+#define vtable_CShip_021e5a5c target_021e5a5c
+#define vtable_CShip target_021e5abc
+#define vtable_CShip_021e5b2c target_021e5b2c
 #define DestructTilemap target_02008c44
 #define ConstructDisplayFade target_02011f90
 #define ConstructSceneBase target_02035084
@@ -30,9 +33,9 @@ M2C_UNK ** ConstructDisplayObjectB(M2C_UNK **);
  * (021e5b2c) and its control's at +0x38 (021e5abc); 021e55fc is passed to
  * the scene base's constructor and destructor. */
 extern M2C_UNK target_021e55fc;
-extern M2C_UNK target_021e5a5c;
-extern M2C_UNK target_021e5abc;
-extern M2C_UNK target_021e5b2c;
+extern M2C_UNK vtable_CShip_021e5a5c;
+extern M2C_UNK vtable_CShip;
+extern M2C_UNK vtable_CShip_021e5b2c;
 s32 DestructSprite(void *);
 void * DestructTilemap(void *);
 void * ConstructDisplayContainerB(void *);
@@ -60,9 +63,9 @@ void * ConstructShipScreen(void *ship) {
 
     ConstructTask(ship + SHIP_VIRTUAL_BASE);
     ConstructSceneBase(ship, &target_021e55fc);
-    M2C_FIELD(ship, M2C_UNK **, 0) = &target_021e5a5c;
-    M2C_FIELD(ship, M2C_UNK **, SHIP_VIRTUAL_BASE) = &target_021e5b2c;
-    M2C_FIELD(ship, M2C_UNK **, 0x38) = &target_021e5abc;
+    M2C_FIELD(ship, M2C_UNK **, 0) = &vtable_CShip_021e5a5c;
+    M2C_FIELD(ship, M2C_UNK **, SHIP_VIRTUAL_BASE) = &vtable_CShip_021e5b2c;
+    M2C_FIELD(ship, M2C_UNK **, 0x38) = &vtable_CShip;
     ConstructImageBuffer(ship + SHIP_OFFSET(windowImage));
     ConstructImageBuffer(ship + SHIP_OFFSET(helpImage));
     destruct = DestructTilemap;

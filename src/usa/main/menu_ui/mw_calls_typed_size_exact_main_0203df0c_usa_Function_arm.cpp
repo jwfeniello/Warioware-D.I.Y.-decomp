@@ -12,7 +12,7 @@
 #define FindShelfSlotAt target_0204037c
 #define MoveShelfSlotCursor target_0203ff2c
 #define GetShelfSlotEntry target_0202a41c
-#define StopSoundHandle_02005be0 target_02005be0
+#define StopSoundPlayer target_02005be0
 #define PlaySoundEffect target_02005ba4
 /* NAMES END */
 #pragma always_inline on
@@ -42,7 +42,7 @@ void SwapGroupSlots(struct SaveRecord *record, u32 kind, s32 from, s32 to);
 void MoveShelfSlotCursor(Shelf *shelf, s32 slot);
 void SetControlVisibility(void *control, s32 visible);
 s32 GetShelfSlotEntry(struct SaveRecord *record, u32 kind, s32 slot);
-void StopSoundHandle_02005be0(u8 *sound, s32 frames);
+void StopSoundPlayer(u8 *sound, s32 frames);
 void PlaySoundEffect(u8 *sound, s32 id);
 }
 
@@ -132,7 +132,7 @@ extern "C" void DropShelfItem(Shelf *shelf, MenuSprite *item)
         visible = 1;
     }
     SetControlVisibility(&shelf->extraSlotButton, visible);
-    StopSoundHandle_02005be0(shelf->sound, 0);
+    StopSoundPlayer(shelf->sound, 0);
     PlaySoundEffect(shelf->list.sound, SHELF_SOUND_DROP);
     shelf->dragFrames = 0;
     if (*(ShelfCallback *)&shelf->onDrop && shelf->list.receiver) {

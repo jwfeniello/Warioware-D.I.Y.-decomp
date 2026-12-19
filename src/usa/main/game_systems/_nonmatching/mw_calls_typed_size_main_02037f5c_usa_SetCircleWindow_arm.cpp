@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetCircleWindow main_02037f5c_usa_SetCircleWindow
 #define ClampInt_02038110 target_02038110
-#define FillTilemapRange target_02008e20
 #define gScreens target_020c94f4
+#define FillTilemapRange target_02008e20
 #define DrawTiledWindow target_0200910c
 /* NAMES END */
 typedef unsigned char u8;
@@ -34,6 +34,10 @@ void ClampInt_02038110(int *, int, int);
 void DrawTiledWindow(void *, int, int, int, int, int);
 }
 
+/* One frame of a prompt window that grows or shrinks around its centre: clears
+ * the tilemap and draws the window at half size `r` tiles, at most w x h at
+ * (cx, cy). When the scene's byte 0x198 is set it also sets up the
+ * hardware window and, probably, the darkening outside it (gScreens). Returns 1 once the window has its full size. */
 extern "C" int SetCircleWindow(u8 *obj, int r, int cx, int cy, int w, int h, void *bg, int extra) {
     int max = w >= h ? w : h;
     if (r < 0) {

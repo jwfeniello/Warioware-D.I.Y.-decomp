@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define keyboard_touch ov030_0222b1a4_usa_Function
+#define keyboard_exchangeBack target_0222b3a8
+/* NAMES END */
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned int u32;
@@ -14,11 +18,11 @@ extern u32 target_0224e610[];
 extern u8 *target_022556bc;
 s32 target_02243d7c(void *p);
 void target_0224349c(void *a, void *b, void *out);
-void target_0222b3a8(s32 v);
+void keyboard_exchangeBack(s32 v);
 void target_0223d1e0(s32 v);
 }
 
-extern "C" void ov030_0222b1a4_usa_Function(void)
+extern "C" void keyboard_touch(void)
 {
     u32 buf[2];
     s32 i;
@@ -32,7 +36,7 @@ extern "C" void ov030_0222b1a4_usa_Function(void)
             if ((s8)target_022556bc[0x11e] != i) {
                 goto fail;
             }
-            target_0222b3a8(i);
+            keyboard_exchangeBack(i);
             goto done;
         }
     }
@@ -42,7 +46,7 @@ extern "C" void ov030_0222b1a4_usa_Function(void)
             if ((s8)target_022556bc[0x11e] != i + 0x2f) {
                 goto fail;
             }
-            target_0222b3a8(i + 0x2f);
+            keyboard_exchangeBack(i + 0x2f);
             if (i != 3) {
                 return;
             }
@@ -66,12 +70,12 @@ extern "C" void ov030_0222b1a4_usa_Function(void)
             if ((s8)target_022556bc[0x11e] != i + 0x33) {
                 goto fail;
             }
-            target_0222b3a8(i + 0x33);
+            keyboard_exchangeBack(i + 0x33);
             goto done;
         }
     }
 fail:
-    target_0222b3a8(-1);
+    keyboard_exchangeBack(-1);
 done:
     target_022556bc[0x122] = 0;
 }

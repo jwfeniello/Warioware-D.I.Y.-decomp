@@ -5,8 +5,8 @@
 #define gSaveManager target_021a2d24
 #define gMessageBank target_021a2760
 #define gSound target_020ca010
-#define ResetMenuSoundState target_02005f8c
-#define IsStorageCategoryFull target_0202966c
+#define StopMusic target_02005f8c
+#define IsShelfFull target_0202966c
 #define GetMessageString target_0200c3cc
 #define SizePromptToText target_020388fc
 #define ShowPromptSingleA target_02038514
@@ -36,9 +36,9 @@ extern u8 gSound[];   /* probably the menu music player */
 extern Callback gNoCallback;
 void ShowButtonStateAndPlaySound(CompanyScene *, CompanySprite *, int, int, int);
 void StartDisplayFade(SceneFade *, int, int, int, int);
-void ResetMenuSoundState(u8 *, int);
+void StopMusic(u8 *, int);
 /* Non-zero when the shelf of creations of a kind (SaveKind) is full. */
-int IsStorageCategoryFull(u8 *, int);
+int IsShelfFull(u8 *, int);
 int GetMessageString(u8 *, int);
 void SizePromptToText(CompanyScene *, CompanyTilemap *frame, int message, int firstTile, int unknown,
                       int openSound, int closeSound, int buttonRise);
@@ -59,7 +59,7 @@ extern "C" void PressClassOk(CompanyScene *s, CompanySprite *button) {
     FADE_DONE(s) = CALLBACK(COMPANY_CALLBACK_CLASS_TO_LESSONS);
     break;
   case COMPANY_LESSON_RECORDS:
-    if (IsStorageCategoryFull(gSaveManager, COMPANY_LESSON_RECORDS)) {
+    if (IsShelfFull(gSaveManager, COMPANY_LESSON_RECORDS)) {
       SizePromptToText(s, &s->windowTilemap2,
                        GetMessageString(gMessageBank, COMPANY_MESSAGE(COMPANY_MSG_RECORDS_FULL)),
                        COMPANY_PROMPT_ARGS);
@@ -67,11 +67,11 @@ extern "C" void PressClassOk(CompanyScene *s, CompanySprite *button) {
       return;
     }
     StartDisplayFade(&s->fade, SCENE_FADE_OUT, COMPANY_FADE_FRAMES, 1, 1);
-    ResetMenuSoundState(gSound, COMPANY_MUSIC_FADE_FRAMES);
+    StopMusic(gSound, COMPANY_MUSIC_FADE_FRAMES);
     FADE_DONE(s) = CALLBACK(COMPANY_CALLBACK_START_RECORD_LESSON);
     break;
   case COMPANY_LESSON_COMICS:
-    if (IsStorageCategoryFull(gSaveManager, COMPANY_LESSON_COMICS)) {
+    if (IsShelfFull(gSaveManager, COMPANY_LESSON_COMICS)) {
       SizePromptToText(s, &s->windowTilemap2,
                        GetMessageString(gMessageBank, COMPANY_MESSAGE(COMPANY_MSG_COMICS_FULL)),
                        COMPANY_PROMPT_ARGS);
@@ -79,7 +79,7 @@ extern "C" void PressClassOk(CompanyScene *s, CompanySprite *button) {
       return;
     }
     StartDisplayFade(&s->fade, SCENE_FADE_OUT, COMPANY_FADE_FRAMES, 1, 1);
-    ResetMenuSoundState(gSound, COMPANY_MUSIC_FADE_FRAMES);
+    StopMusic(gSound, COMPANY_MUSIC_FADE_FRAMES);
     FADE_DONE(s) = CALLBACK(COMPANY_CALLBACK_START_COMIC_LESSON);
     break;
   }

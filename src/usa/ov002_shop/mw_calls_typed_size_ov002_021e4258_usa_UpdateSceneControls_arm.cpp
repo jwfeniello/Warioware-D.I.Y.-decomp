@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LeaveWithoutPlacingItem ov002_021e4258_usa_UpdateSceneControls
-#define ResetMenuSoundState target_02005f8c
+#define StopMusic target_02005f8c
 #define gEditLock target_021a2c24
 #define gSound target_020ca010
 #define StartDisplayFade target_02012198
@@ -11,11 +11,11 @@ typedef unsigned char u8;
 #include "wwdiy/shop.h"
 
 extern "C" {
-/* data_020ca010: the sound system ResetMenuSoundState works on. */
+/* data_020ca010: the sound system StopMusic works on. */
 extern u8 gSound[];
 extern u8 gEditLock[];
 extern u8 gShopSteps[];
-void ResetMenuSoundState(u8 *, int);
+void StopMusic(u8 *, int);
 void StartDisplayFade(SceneFade *, int, int, int, int);
 void ShowButtonStateAndPlaySound(ShopScene *, int, int, int, int);
 }
@@ -40,5 +40,5 @@ extern "C" void LeaveWithoutPlacingItem(ShopScene *scene, int button) {
   }
   if (*(int *)(gEditLock) != 2)
     return;
-  ResetMenuSoundState(gSound, 16);
+  StopMusic(gSound, 16);
 }

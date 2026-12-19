@@ -3,7 +3,7 @@
 #define gBgLayers target_021a0ad0
 #define gGraphicsEditTarget target_021a2c94
 #define CopyTilemap target_02008fe0
-#define LoadTileResourceAt target_02008fac
+#define CopyWholeTilemap target_02008fac
 #define DrawTiledWindow target_0200910c
 #define GetTilemapCell target_0200967c
 #define SetTilemapCell target_020094f0
@@ -16,7 +16,7 @@ extern "C" {
 extern u8 gBgLayers[];
 extern s32 gGraphicsEditTarget;
 void CopyTilemap(void *bg, int a, int b, void *src);
-void LoadTileResourceAt(void *bg, int a, void *src);
+void CopyWholeTilemap(void *bg, int a, void *src);
 void DrawTiledWindow(void *bg, u32 x, u32 y, u32 w, u32 h, void *src);
 u32 GetTilemapCell(void *tiles, int tx, int ty);
 void SetTilemapCell(void *bg, u32 x, u32 y, u32 tile);
@@ -26,6 +26,8 @@ void SetTilemapCell(void *bg, u32 x, u32 y, u32 tile);
 #define FLAG(p, off) ((FLD(p, off, u8) >> 3) & 1)
 #define PUT(x, y, tx, ty) SetTilemapCell(gBgLayers, (x), (y), GetTilemapCell(tiles, (tx), (ty)))
 
+/* Draws the frame around the canvas view at its present size, with the
+ * edges for the sides on which a scroll arrow is shown. */
 extern "C" void DrawSelectionFrame(u8 *self)
 {
     u32 w, h, lim, x0, y0, i;
@@ -34,7 +36,7 @@ extern "C" void DrawSelectionFrame(u8 *self)
 
     CopyTilemap(gBgLayers, 0, 0, self + 0x2a4c);
     if (FLD(self, 0x1cd9c, u8) == 0 && gGraphicsEditTarget == 1) {
-        LoadTileResourceAt(gBgLayers, 0, self + 0x2a74);
+        CopyWholeTilemap(gBgLayers, 0, self + 0x2a74);
     }
 
     t = FLD(self, 0x1dd5c, s32) * FLD(self, 0x1dd98, s32) / 4096;

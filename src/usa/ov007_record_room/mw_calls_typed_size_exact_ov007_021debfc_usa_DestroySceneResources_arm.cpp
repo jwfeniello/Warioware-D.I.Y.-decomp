@@ -3,14 +3,17 @@
 #define DestroyArray target_020b6020
 #define DestructSprite target_02012898
 #define DestructDisplayContainer target_02012908
-#define DestroySoundHandle target_02005b70
+#define DestructSoundPlayer target_02005b70
 #define DestructImageBuffer target_01ff81fc
 #define gLid target_021a2b3c
+#define vtable_CRRoom_021e55d4 target_021e55d4
+#define vtable_CRRoom_021e56a4 target_021e56a4
+#define vtable_CRRoom target_021e5634
 #define ShutdownSceneResources_021e009c target_021e009c
 #define DestructSceneBase target_0203553c
 #define OperatorDelete_02002878 target_02002878
 #define DestructTilemap target_02008c44
-#define DestroyMemberAt20 target_0200cd04
+#define DestructMotion target_0200cd04
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/record_player.h"
@@ -19,15 +22,15 @@ extern "C" {
  * its control's at +0x38 (021e5634); 021e545c is passed to the scene base's
  * destructor. data_021a2b3c[5] holds flags; the constructor clears bits 6-7
  * and sets bit 3, the destructor does the opposite. */
-extern u8 target_021e55d4[], target_021e56a4[], target_021e5634[],
+extern u8 vtable_CRRoom_021e55d4[], vtable_CRRoom_021e56a4[], vtable_CRRoom[],
     gLid[], target_021e545c[];
 RecordPlayer *ShutdownSceneResources_021e009c(RecordPlayer *);
 u8 *DestroyArray(void *, int, int, void (*)(u8 *));
 void DestructImageBuffer(u8 *);
 void DestructSceneBase(RecordPlayer *, u8 *), OperatorDelete_02002878(u8 *);
-void DestroySoundHandle(u8 *);
+void DestructSoundPlayer(u8 *);
 void DestructTilemap(u8 *);
-void DestroyMemberAt20(u8 *);
+void DestructMotion(u8 *);
 void DestructSprite(u8 *);
 void DestructDisplayContainer(void *);
 }
@@ -35,9 +38,9 @@ void DestructDisplayContainer(void *);
 /* The record player's deleting destructor: DestroySceneResources_021de960,
  * then the memory is freed. */
 extern "C" RecordPlayer *DeleteRecordPlayer(RecordPlayer *player) {
-  player->base.vtable = target_021e55d4;
-  *(u8 **)((u8 *)player + RECORD_PLAYER_VIRTUAL_BASE) = target_021e56a4;
-  player->base.control.vtable = target_021e5634;
+  player->base.vtable = vtable_CRRoom_021e55d4;
+  *(u8 **)((u8 *)player + RECORD_PLAYER_VIRTUAL_BASE) = vtable_CRRoom_021e56a4;
+  player->base.control.vtable = vtable_CRRoom;
   ShutdownSceneResources_021e009c(player);
   gLid[5] &= ~8;
   gLid[5] |= 192;
@@ -45,12 +48,12 @@ extern "C" RecordPlayer *DeleteRecordPlayer(RecordPlayer *player) {
   DestroyArray(player->rowTitles[2], RECORD_PLAYLIST_MAX, sizeof(CanvasSurface), DestructImageBuffer);
   DestroyArray(player->rowTitles[1], RECORD_PLAYLIST_MAX, sizeof(CanvasSurface), DestructImageBuffer);
   DestroyArray(player->rowTitles[0], RECORD_PLAYLIST_MAX, sizeof(CanvasSurface), DestructImageBuffer);
-  DestroySoundHandle(player->soundB);
-  DestroySoundHandle(player->sound);
-  DestroySoundHandle(player->drumVoice);
-  DestroyArray(player->voices, MUSIC_MELODIC_TRACKS, 8, DestroySoundHandle);
-  DestroySoundHandle(player->fade.sound);
-  DestroyMemberAt20(player->fade.motion);
+  DestructSoundPlayer(player->soundB);
+  DestructSoundPlayer(player->sound);
+  DestructSoundPlayer(player->drumVoice);
+  DestroyArray(player->voices, MUSIC_MELODIC_TRACKS, 8, DestructSoundPlayer);
+  DestructSoundPlayer(player->fade.sound);
+  DestructMotion(player->fade.motion);
   DestroyArray(player->card, RECORD_CARDS, sizeof(RecordSprite), DestructSprite);
   DestructDisplayContainer(&player->cardList);
   DestroyArray(player->meters, MUSIC_TRACKS * RECORD_LEVEL_BARS, sizeof(RecordSprite), DestructSprite);

@@ -6,12 +6,13 @@
 #define GetBackgroundLayerIndex target_02009c9c
 #define ClearMotion target_0200d814
 #define PushMotionKeyframe target_0200d78c
+#define LayoutCaseFront_data_020b8030 target_020b8030
 #define PlaceCaseTitle target_02042420
 #define GetPaletteIndexForTarget target_02007eb0
 #define FillTilemapRange target_02008e20
 #define SetTilemapRectPalette target_02009578
 #define FillTilemapSequence target_02009770
-#define SetBackgroundTileRegion target_02042a60
+#define MapCaseImage target_02042a60
 #define PlaceCase target_020423c8
 #define gBgLayers target_021a0ad0
 #define gPalettes target_021a0a6c
@@ -37,7 +38,7 @@ typedef signed int s32;
 
 extern "C" {
 /* Per kind: the fill colour of the text and its x and y. */
-extern const u8 target_020b8030[];
+extern const u8 LayoutCaseFront_data_020b8030[];
 extern const s16 target_020b805c[];
 extern const s16 target_020b8086[];
 void PlaceCaseTitle(CreationCase *, MenuSprite *);
@@ -51,7 +52,7 @@ void FillTilemapRange(void *, int);
 void CopyTilemapRectangle(void *, int, int, int, int, void *, int, int);
 void SetTilemapRectPalette(void *, int, int, int, int, int);
 void FillTilemapSequence(void *, int, int, int, int, int);
-void SetBackgroundTileRegion(void *, int, int, int, int, int, int);
+void MapCaseImage(void *, int, int, int, int, int, int);
 void PlaceCase(void *);
 
 /* Draws the case's package layout (view 0): places caseTitle, resets
@@ -106,7 +107,7 @@ void LayoutCaseFront(CreationCase *box) {
   if (box->unknown1C5 != 0)
     FillTilemapSequence((u8 *)gBgLayers + GetBackgroundLayerIndex(box->layer) * sizeof(BgLayer), 10, 4, 0x2a0, 0xc, 8);
   s32 kind = box->kind;
-  SetBackgroundTileRegion(box, target_020b805c[kind], target_020b8086[kind], 0x10, 3, target_020b8030[kind], 0x3c0);
+  MapCaseImage(box, target_020b805c[kind], target_020b8086[kind], 0x10, 3, LayoutCaseFront_data_020b8030[kind], 0x3c0);
   PlaceCase(box);
 }
 }

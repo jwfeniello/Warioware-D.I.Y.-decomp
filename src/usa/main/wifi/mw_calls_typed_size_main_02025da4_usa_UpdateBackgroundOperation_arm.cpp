@@ -1,17 +1,17 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateStorageOperation main_02025da4_usa_UpdateBackgroundOperation
-#define StartNetworkRequestIfReadyC target_020258d0
-#define StartNetworkTransfer target_02025bb8
+#define StartUpdateRecord target_020258d0
+#define StartDownload target_02025bb8
 #define SetLocalTransferError target_020239dc
 #define TransferAssertFailed target_02020b8c
-#define FinishPendingOperation target_02020ce8
+#define BeginOperationFinish target_02020ce8
 #define EndTransferOperation target_02020d9c
 #define BeginTransferOperation target_02020c98
-#define FinishPendingOperationChecked target_02020d3c
+#define SetOperationRunning target_02020d3c
 /* NAMES END */
 #include "wwdiy/transfer_worker.h"
 
-/* The 12-byte record StartNetworkRequestIfReadyC takes (rankNextRecord). */
+/* The 12-byte record StartUpdateRecord takes (rankNextRecord). */
 struct RankRecord {
   int id, type, value;
 };
@@ -25,8 +25,8 @@ struct RankRecord {
 #define NEXT_RECORD ((RankRecord *)worker->rankNextRecord)
 /* TransferWorker.rankCall */
 #define RANK_CALL_PLAIN 1
-#define RANK_CALL_TWO_STEP 2    /* then StartNetworkRequestIfReadyC */
-#define RANK_CALL_THEN_TRANSFER 3 /* then StartNetworkTransfer */
+#define RANK_CALL_TWO_STEP 2    /* then StartUpdateRecord */
+#define RANK_CALL_THEN_TRANSFER 3 /* then StartDownload */
 
 /* ov030, probably NitroDWC's ranking: 0x0224a9f4 DWC_RnkProcess,
  * 0x0224aa14 DWC_RnkGetState, 0x0224aa34 the call's result (1 success),
@@ -36,10 +36,10 @@ extern "C" {
 void target_0224a9f4(), TransferAssertFailed(int);
 int target_0224aa14(), target_0224aa34(), target_0224a99c(),
     target_0224a894(const char *, TransferUserData *);
-void StartNetworkRequestIfReadyC(TransferWorker *, int, int, RankRecord *, int),
-    StartNetworkTransfer(TransferWorker *, int, int, int), SetLocalTransferError(TransferWorker *, int, int);
-void FinishPendingOperation(TransferOperation *), EndTransferOperation(TransferOperation *),
-    BeginTransferOperation(TransferOperation *), FinishPendingOperationChecked(TransferOperation *);
+void StartUpdateRecord(TransferWorker *, int, int, RankRecord *, int),
+    StartDownload(TransferWorker *, int, int, int), SetLocalTransferError(TransferWorker *, int, int);
+void BeginOperationFinish(TransferOperation *), EndTransferOperation(TransferOperation *),
+    BeginTransferOperation(TransferOperation *), SetOperationRunning(TransferOperation *);
 }
 
 /* Runs operation C once an update, probably the DWC ranking library: it
@@ -94,7 +94,7 @@ extern "C" void UpdateStorageOperation(TransferWorker *worker) {
         NEXT_RECORD->id = worker->rankNextId;
         NEXT_RECORD->type = 2;
         NEXT_RECORD->value = worker->rankNextValue;
-        StartNetworkRequestIfReadyC(worker, worker->rankNextA, worker->rankNextB, NEXT_RECORD, 1);
+        StartUpdateRecord(worker, worker->rankNextA, worker->rankNextB, NEXT_RECORD, 1);
         if (worker->rankCall)
           return;
       }
@@ -103,7 +103,7 @@ extern "C" void UpdateStorageOperation(TransferWorker *worker) {
       if (!worker->rankNextAllowed)
         worker->rankFailed = 1;
       if (!worker->rankFailed)
-        StartNetworkTransfer(worker, worker->rankNextArg, worker->rankNextX, worker->rankNextY);
+        StartDownload(worker, worker->rankNextArg, worker->rankNextX, worker->rankNextY);
       break;
     default:
       TransferAssertFailed(7670);
@@ -113,14 +113,14 @@ extern "C" void UpdateStorageOperation(TransferWorker *worker) {
   if (!op->enabled && op->running) {
     if (target_0224a99c())
       SetLocalTransferError(worker, 4, 7692);
-    FinishPendingOperation(op);
+    BeginOperationFinish(op);
     EndTransferOperation(op);
   }
   if (op->enabled && op->idle && worker->loggedIn && !worker->levelStepWaiting &&
       worker->levelQueue[0] == TRANSFER_LEVEL_NONE) {
     if (!target_0224a894(worker->config.rankInitData, worker->userData)) {
       BeginTransferOperation(op);
-      FinishPendingOperationChecked(op);
+      SetOperationRunning(op);
     } else
       SetLocalTransferError(worker, 4, 7717);
   }

@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AccessPointCreate ov030_0220c300_usa_AccessPointCreate
 #define FillWords_02095524 target_02095524
+#define DWCi_BM_GetApInfo target_0221434c
 /* NAMES END */
 typedef unsigned char u8;
 typedef u8 *(*Alloc)(int, int);
@@ -13,7 +14,7 @@ struct Flags {
   unsigned char mode : 4, kind : 2, high : 2;
 };
 extern "C" u8 *target_02252720[5];
-extern "C" void FillWords_02095524(int, void *, int), target_0221434c(),
+extern "C" void FillWords_02095524(int, void *, int), DWCi_BM_GetApInfo(),
     target_0220c894();
 extern "C" u8 *target_0220c7f0(int, int);
 extern "C" int target_02084af0(void *, int);
@@ -43,7 +44,7 @@ extern "C" int AccessPointCreate(Params *p) {
   *(int *)(config + 8) = 0;
   ((Flags *)(state + 0xd0c))->mode = p->mode;
   ((Flags *)(state + 0xd0c))->kind = p->kind;
-  target_0221434c();
+  DWCi_BM_GetApInfo();
   int res = target_02084af0(target_02252720[0], 0x2300);
   if (res == 1 || res > 4) {
     target_0220c894();

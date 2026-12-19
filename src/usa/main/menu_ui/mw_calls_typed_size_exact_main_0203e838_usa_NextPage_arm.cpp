@@ -2,11 +2,11 @@
 #define ShowNextShelfPage main_0203e838_usa_Function
 #define gKeyInput target_020c975c
 #define DynamicCast target_020b6384
-#define StartAnimationSimple target_0200d730
+#define PushAnimationChangeKeyframe target_0200d730
 #define gTypeInfoCDisplayObject target_020c0544
 #define gTypeInfoCSprite target_020c0588
 #define ClearMotion target_0200d814
-#define GetAbsoluteX target_0200eed4
+#define GetDisplayObjectX target_0200eed4
 #define ClampInt_0203e654 target_0203e654
 #define PlaySoundEffect target_02005ba4
 #define MoveDisplayObjectTo target_0200f084
@@ -26,8 +26,8 @@ extern u8 gTypeInfoCSprite[];
 MenuSprite *DynamicCast(MenuSprite *object, void *from, void *to, s32 offset);
 void ClearMotion(u8 *motion);
 /* Adds a keyframe at `time` showing animation `animation`. */
-void StartAnimationSimple(u8 *motion, s32 time, s32 animation);
-s32 GetAbsoluteX(void *control);
+void PushAnimationChangeKeyframe(u8 *motion, s32 time, s32 animation);
+s32 GetDisplayObjectX(void *control);
 void ClampInt_0203e654(s32 *value, s32 low, s32 high);
 void PlaySoundEffect(u8 *sound, s32 id);
 void MoveDisplayObjectTo(void *control, s32 x, s32 y, s32 frames, s32 curve);
@@ -59,9 +59,9 @@ extern "C" void ShowNextShelfPage(Shelf *shelf, MenuSprite *arrow)
     }
     const MenuLayout *layout = sprite->layout;
     ClearMotion(sprite->motion);
-    StartAnimationSimple(sprite->motion, 0, SHELF_ANIM_NEXT + 1);
-    StartAnimationSimple(sprite->motion, 8, SHELF_ANIM_NEXT);
-    s32 page = -GetAbsoluteX(&shelf->strip) / SHELF_PAGE_WIDTH + 1;
+    PushAnimationChangeKeyframe(sprite->motion, 0, SHELF_ANIM_NEXT + 1);
+    PushAnimationChangeKeyframe(sprite->motion, 8, SHELF_ANIM_NEXT);
+    s32 page = -GetDisplayObjectX(&shelf->strip) / SHELF_PAGE_WIDTH + 1;
     ClampInt_0203e654(&page, 0, shelf->pageCount - 1);
     if (page != shelf->page && layout->pressSound != MENU_NO_SOUND) {
         PlaySoundEffect(shelf->list.sound, layout->pressSound);

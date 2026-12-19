@@ -1,96 +1,66 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ClearChannelRecordsForBoth main_0201ba70_usa_m2c_sweep_sp2p4_frame_18
-#define EnqueueChannelRecordsForMask main_0201bac4_usa_m2c_sweep_sp2p4_frame_18
-#define EnqueueClaimRecord main_0201bcfc_usa_m2c_sweep_sp2p4_frame_18
-#define QueueRejectRecord main_0201bd40_usa_m2c_sweep_sp2p4_frame_18
+#define QueueMpGreetingRecords main_0201ba70_usa_m2c_sweep_sp2p4_frame_18
+#define QueueMpSessionOverRecords main_0201bac4_usa_m2c_sweep_sp2p4_frame_18
+#define QueueMpClaimRecord main_0201bcfc_usa_m2c_sweep_sp2p4_frame_18
+#define QueueMpRejectRecord main_0201bd40_usa_m2c_sweep_sp2p4_frame_18
+#define ClearMpRecord target_0201b554
 #define EnqueueChannelRecord target_0201b9c4
-#define ClearChannelRecord target_0201b554
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/multiplayer_calls.h"
 
-extern s32 EnqueueChannelRecord();
-void ClearChannelRecord();
+/* Parent to a child that has just connected: two MP_RECORD_1 records, 0
+ * and 1. The child counts them (MpSRMgr.field1514) and takes part only once
+ * it has both. */
+void QueueMpGreetingRecords(MpSRMgr *manager, unsigned char aid)
+{
+    MpRecord record;
+    unsigned char number;
 
-void ClearChannelRecordsForBoth(s32 *arg0, s8 arg1) {
-    struct {
-        u8 sp0;
-        u8 pad_1[3];
-        u8 sp4;
-        u8 pad_5[11];
-        s8 sp10;
-        u8 pad_11[7];
-    } frame;
-
-    u8 var_r5;
-
-    ClearChannelRecord(arg0, (s32) &frame.sp0);
-    frame.sp10 = arg1;
-    frame.sp0 = 1;
-    var_r5 = 0;
-    do {
-        frame.sp4 = var_r5;
-        EnqueueChannelRecord((s32) arg0, &frame.sp0);
-        var_r5 += 1;
-    } while ((u32) var_r5 < 2U);
+    ClearMpRecord(manager, &record);
+    record.aid = aid;
+    record.kind = MP_RECORD_1;
+    for (number = 0; number < 2; number++) {
+        record.u.bytes[0] = number;
+        EnqueueChannelRecord(manager, &record);
+    }
 }
 
-void EnqueueChannelRecordsForMask(s32 *arg0, s32 arg1) {
-    struct {
-        u8 sp0;
-        u8 pad_1[15];
-        u8 sp10;
-        u8 pad_11[7];
-    } frame;
+/* Parent to the children of a mask: the session is over (probably). */
+void QueueMpSessionOverRecords(MpSRMgr *manager, int aidMask)
+{
+    MpRecord record;
+    unsigned char aid;
 
-    u8 var_r6;
-
-    ClearChannelRecord(arg0, (s32) &frame.sp0);
-    frame.sp0 = 2;
-    var_r6 = 0;
-    do {
-        if (arg1 & (1 << var_r6)) {
-            frame.sp10 = var_r6;
-            EnqueueChannelRecord((s32) arg0, &frame.sp0);
+    ClearMpRecord(manager, &record);
+    record.kind = MP_RECORD_2;
+    for (aid = 0; aid < MP_MAX_PEERS; aid++) {
+        if (aidMask & (1 << aid)) {
+            record.aid = aid;
+            EnqueueChannelRecord(manager, &record);
         }
-        var_r6 += 1;
-    } while ((u32) var_r6 < 0x10U);
+    }
 }
 
-void EnqueueClaimRecord(s32 *arg0, void *arg1) {
-    struct {
-        u8 sp0;
-        u8 pad_1[3];
-        s32 sp4;
-        u8 pad_8[8];
-        u8 sp10;
-        u8 pad_11[7];
-    } frame;
+/* Sender to receiver: this sender takes the receiver the peer has opened. */
+void QueueMpClaimRecord(MpSRMgr *manager, const MpRemotePort *port)
+{
+    MpRecord record;
 
-    ClearChannelRecord(arg0, (s32) &frame.sp0);
-    frame.sp0 = 6;
-    frame.sp10 = M2C_FIELD(arg1, u8 *, 4);
-    frame.sp4 = M2C_FIELD(arg1, s32 *, 0);
-    EnqueueChannelRecord((s32) arg0, &frame.sp0);
+    ClearMpRecord(manager, &record);
+    record.kind = MP_RECORD_CLAIM;
+    record.aid = port->aid;
+    MP_RECORD_TAG(&record) = port->tag;
+    EnqueueChannelRecord(manager, &record);
 }
 
-void QueueRejectRecord(s32 *arg0, u8 arg1, s32 arg2) {
-    struct {
-        u8 sp0;
-        u8 pad_1[3];
-        s32 sp4;
-        u8 pad_8[8];
-        u8 sp10;
-        u8 pad_11[7];
-    } frame;
+/* Sender to receiver: the transfer with this tag will not go on. */
+void QueueMpRejectRecord(MpSRMgr *manager, unsigned char aid, unsigned tag)
+{
+    MpRecord record;
 
-    ClearChannelRecord(arg0, (s32) &frame.sp0);
-    frame.sp0 = 7;
-    frame.sp10 = arg1;
-    frame.sp4 = arg2;
-    EnqueueChannelRecord((s32) arg0, &frame.sp0);
+    ClearMpRecord(manager, &record);
+    record.kind = MP_RECORD_REJECT;
+    record.aid = aid;
+    MP_RECORD_TAG(&record) = tag;
+    EnqueueChannelRecord(manager, &record);
 }
-

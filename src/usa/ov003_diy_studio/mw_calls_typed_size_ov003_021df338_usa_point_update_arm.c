@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressStudioBack ov003_021df338_usa_point_update
 #define gSound target_020ca010
-#define ResetMenuSoundState target_02005f8c
+#define StopMusic target_02005f8c
 #define StartDisplayFade target_02012198
 #define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
@@ -16,7 +16,7 @@ typedef unsigned char u8;
 
 extern s32 gSound;
 extern s32 gStudioCallbacks[];
-void ResetMenuSoundState(void *, s32);
+void StopMusic(void *, s32);
 void StartDisplayFade(void *, s32, s32, s32, u8);
 void ShowButtonStateAndPlaySound(void *, void *, u8, s32, s32);
 
@@ -28,7 +28,7 @@ void PressStudioBack(DiyStudio *studio, s32 button) {
 
     outgoing_0 = 0;
     ShowButtonStateAndPlaySound(studio, (void *) button, 0U, 1, outgoing_0);
-    ResetMenuSoundState(&gSound, 0x10);
+    StopMusic(&gSound, 0x10);
     outgoing_0 = 1;
     StartDisplayFade(&studio->fade, SCENE_FADE_OUT, 0x10, 1, (u8) outgoing_0);
     {

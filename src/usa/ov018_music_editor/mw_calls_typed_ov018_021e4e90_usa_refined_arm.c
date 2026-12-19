@@ -3,7 +3,7 @@
 #define gScreens target_020c94f4
 #define GetDisplayChild target_0201168c
 #define PlaySoundEffect target_02005ba4
-#define SetPromptTextFromTable target_02037cb4
+#define ShowDefaultButtonHint target_02037cb4
 #define ResetEditorIdleTimer target_02039d3c
 #define PasteSelectedNotes target_021e9dac
 #define DrawScoreGridTiles target_021ea40c
@@ -19,7 +19,7 @@ typedef unsigned char u8;
 extern u8 gScreens[];
 void * GetDisplayChild(MusicButtonGroup *, u32);
 void PlaySoundEffect(void *, s32);
-void SetPromptTextFromTable(NoteEditor *, void *, s32);
+void ShowDefaultButtonHint(NoteEditor *, void *, s32);
 void ResetEditorIdleTimer(NoteEditor *);
 void PasteSelectedNotes(NoteEditor *);
 void DrawScoreGridTiles(NoteEditor *);
@@ -38,7 +38,7 @@ void HandleSoundEditorPasteAction_021e4e90(NoteEditor *editor) {
     s32 hasSelection;
     u32 state;
 
-    SetPromptTextFromTable(editor, GetDisplayChild(&editor->group2CA4, (u32) editor->group2CA4.selected), 0);
+    ShowDefaultButtonHint(editor, GetDisplayChild(&editor->group2CA4, (u32) editor->group2CA4.selected), 0);
     PlaySoundEffect(&editor->soundEffects, 5);
     PasteSelectedNotes(editor);
     RefreshScoreNoteSprites(editor);

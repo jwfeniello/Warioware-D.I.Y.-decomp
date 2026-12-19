@@ -2,7 +2,7 @@
 #define NineVoltStage_IsIntroDone ov025_021e9838_usa_UpdateIntroSequence
 #define PushShownMotionKeyframe target_0200d75c
 #define SetControlVisibility target_0200ea20
-#define LoadTileResourceAt target_02008fac
+#define CopyWholeTilemap target_02008fac
 #define gScreens target_020c94f4
 #define ClearMotion target_0200d814
 #define CopyTilemapRectangle target_0200906c
@@ -10,11 +10,11 @@
 #define LoadPaletteFromBuffer target_02007b0c
 #define SetSpriteAnimationIndex target_0200aa2c
 #define PushAnimationKeyframe target_0200d7bc
-#define LoadSceneBackgroundCharData target_02008a28
+#define LoadCharacterGraphicsMemory target_02008a28
 #define UpdateSpriteImageMatrix target_0200a90c
 #define PlaySoundIfEnabled target_02005b84
 #define PlaySoundEffect target_02005ba4
-#define StartInterpolationReversed target_0200c558
+#define InterpolateQuadraticOut target_0200c558
 #define gPalettes target_021a0a6c
 #define gMainBg1 target_021a0ae4
 #define gSubBg1 target_021a0b34
@@ -32,15 +32,15 @@ void PushAnimationKeyframe(WidgetMotion *motion, unsigned short time, int animat
                            int curve, int flags, int sound);
 int GetPaletteIndexForTarget(int target);
 void LoadPaletteFromBuffer(PaletteBuffer *palette, unsigned char *data, int);
-void LoadTileResourceAt(BgLayer *layer, int, BgLayer *tilemap);
-void LoadSceneBackgroundCharData(int target, const void *chars, int, int);
+void CopyWholeTilemap(BgLayer *layer, int, BgLayer *tilemap);
+void LoadCharacterGraphicsMemory(int target, const void *chars, int, int);
 void CopyTilemapRectangle(BgLayer *target, int x, int y, int width, int height, BgLayer *source,
                           int sourceX, int sourceY);
 void SetSpriteAnimationIndex(SpriteImage *image, int animation);
 void UpdateSpriteImageMatrix(SpriteImage *image);
 void PlaySoundIfEnabled(unsigned char *player, int sound);
 void PlaySoundEffect(unsigned char *handle, int sound);
-int StartInterpolationReversed(int time, int start, int end, int from, int to);
+int InterpolateQuadraticOut(int time, int start, int end, int from, int to);
 }
 
 /* Not byte-matched yet. */
@@ -60,9 +60,9 @@ extern "C" int NineVoltStage_IsIntroDone(NineVoltStage *stage, int time)
         stage->introStep = 1;
         LoadPaletteFromBuffer(&gPalettes[GetPaletteIndexForTarget(STAGE_MAIN_BG)], gNineVoltStreetPalette, 0);
         LoadPaletteFromBuffer(&gPalettes[GetPaletteIndexForTarget(STAGE_SUB_BG)], gNineVoltStreetPalette, 0);
-        LoadTileResourceAt(&gMainBg2, 0, &stage->skyMain);
-        LoadTileResourceAt(&gSubBg2, 0, &stage->skySub);
-        LoadSceneBackgroundCharData(STAGE_BOTH_BG2, gNineVoltStreetChars, 0, 1);
+        CopyWholeTilemap(&gMainBg2, 0, &stage->skyMain);
+        CopyWholeTilemap(&gSubBg2, 0, &stage->skySub);
+        LoadCharacterGraphicsMemory(STAGE_BOTH_BG2, gNineVoltStreetChars, 0, 1);
 
         motion = &stage->nineVolt.motion;
         stage->nineVolt.x = 0;
@@ -134,11 +134,11 @@ extern "C" int NineVoltStage_IsIntroDone(NineVoltStage *stage, int time)
             *(int *)&gScreens[SCREEN_SUB].layers |= STAGE_LAYER_BG1;
             CopyTilemapRectangle(&gMainBg1, 0, 0, 64, 24, &stage->introMain[NINE_VOLT_INTRO_TITLE], 0, 0);
             CopyTilemapRectangle(&gSubBg1, 0, 0, 64, 24, &stage->introSub[NINE_VOLT_INTRO_TITLE], 0, 0);
-            LoadTileResourceAt(&gMainBg2, 0, &stage->introMain[NINE_VOLT_INTRO_GARBLED_SKY]);
-            LoadTileResourceAt(&gSubBg2, 0, &stage->introSub[NINE_VOLT_INTRO_GARBLED_SKY]);
+            CopyWholeTilemap(&gMainBg2, 0, &stage->introMain[NINE_VOLT_INTRO_GARBLED_SKY]);
+            CopyWholeTilemap(&gSubBg2, 0, &stage->introSub[NINE_VOLT_INTRO_GARBLED_SKY]);
         } else if (tick > 9) {
-            LoadTileResourceAt(&gMainBg2, 0, &stage->introMain[NINE_VOLT_INTRO_WHITE]);
-            LoadTileResourceAt(&gSubBg2, 0, &stage->introSub[NINE_VOLT_INTRO_WHITE]);
+            CopyWholeTilemap(&gMainBg2, 0, &stage->introMain[NINE_VOLT_INTRO_WHITE]);
+            CopyWholeTilemap(&gSubBg2, 0, &stage->introSub[NINE_VOLT_INTRO_WHITE]);
         }
         break;
     case 1: {
@@ -151,7 +151,7 @@ extern "C" int NineVoltStage_IsIntroDone(NineVoltStage *stage, int time)
             }
         }
         if (tick >= 331 && tick <= NINE_VOLT_INTRO_TICKS) {
-            stage->scroll = StartInterpolationReversed(tick, 331, NINE_VOLT_INTRO_TICKS, 0,
+            stage->scroll = InterpolateQuadraticOut(tick, 331, NINE_VOLT_INTRO_TICKS, 0,
                                                        NINE_VOLT_SCROLL_LENGTH << 12);
             if (stage->skateSoundPlayed == 0) {
                 PlaySoundEffect(stage->sound, NINE_VOLT_SOUND_SKATEBOARD);

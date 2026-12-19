@@ -9,7 +9,7 @@
 #define ShowButtonStateAndPlaySound target_02037bd4
 #define StartMotionDelay target_0200f274
 #define PlayMotionWithCallback target_0200ee5c
-#define SetObjectNameLabelsActive target_021fefa4
+#define SlideObjectNameLabel target_021fefa4
 #define GetObjectName target_02030f94
 /* NAMES END */
 #include "generated/member_callback.h"
@@ -25,7 +25,7 @@ void ResetKeyboardResult(GraphicsTextEditor *), SetKeyboardText(GraphicsTextEdit
     SetMotionReverse(GraphicsWidget *, int),
     ShowButtonStateAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int),
     StartMotionDelay(void *, int), PlayMotionWithCallback(void *, int, MemberCallbackRecord),
-    SetObjectNameLabelsActive(GraphicsObjectMenu *, int);
+    SlideObjectNameLabel(GraphicsObjectMenu *, int);
 /* Returns the object's name (and terminates it). */
 u8 *GetObjectName(u8 *, int);
 }
@@ -52,5 +52,5 @@ extern "C" void PressObjectSizeBack(GraphicsObjectMenu *menu, GraphicsWidget *bu
   menu->controlFlags |= GRAPHICS_SCENE_BUSY;
   SetMotionReverse(&menu->sizePickerWidgets[SIZE_PICKER_BACK], 0);
   PlayMotionWithCallback(menu->controlC84, 0, gNoCallback);
-  SetObjectNameLabelsActive(menu, 1);
+  SlideObjectNameLabel(menu, 1);
 }

@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectGraphicsPageItem ov017_021e79fc_usa_SelectGraphicsEditorPalette
+#define SelectGraphicsPageItem_data_02200a7c target_02200a7c
 #define gGraphicsEditTarget target_021a2c94
 #define PlaySoundEffect target_02005ba4
 #define MoveGraphicsToolHighlight target_021e7b9c
@@ -14,7 +15,7 @@ typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
 
 extern "C" {
-extern short target_02200a7c[];   /* press sound per page item, every 32nd entry */
+extern short SelectGraphicsPageItem_data_02200a7c[];   /* press sound per page item, every 32nd entry */
 extern int gGraphicsEditTarget;       /* enum GraphicsEditTarget */
 void BuildRotatedStampImage(GraphicsEditor *, int),
     SetSpriteAnimationIndex(u8 *, int), PlaySoundEffect(GraphicsSound *, int),
@@ -48,7 +49,7 @@ extern "C" void SelectGraphicsPageItem(GraphicsEditor *editor) {
     GRAPHICS_SET_ACTIVE(&editor->buttons[5], lastCategory);
     PlaceStampMark(editor);
     PlaySoundEffect(&editor->soundEffects,
-                    target_02200a7c[editor->stampItem * 32]);
+                    SelectGraphicsPageItem_data_02200a7c[editor->stampItem * 32]);
     MoveGraphicsToolHighlight(editor, &editor->pageItemButtons[editor->pageItemGroup.selected]);
     SetControlVisibility(&editor->toolPanel[6], 0);
     break;
@@ -59,7 +60,7 @@ extern "C" void SelectGraphicsPageItem(GraphicsEditor *editor) {
     BuildTextToolImage(editor, 24);
     PlaceGlyphMark(editor);
     PlaySoundEffect(&editor->soundEffects,
-                    target_02200a7c[editor->textItem * 32]);
+                    SelectGraphicsPageItem_data_02200a7c[editor->textItem * 32]);
     MoveGraphicsToolHighlight(editor, &editor->pageItemButtons[editor->pageItemGroup.selected]);
     break;
   }

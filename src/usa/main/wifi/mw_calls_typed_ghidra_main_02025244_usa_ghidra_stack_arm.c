@@ -1,15 +1,15 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartNdFileListRequest main_02025244_usa_ghidra_stack
 #define CanStartNdRequest target_02025148
-#define BeginPendingOperation target_02025620
-#define ClearPendingOperationFlag_02025678 target_02025678
+#define BeginNdCall target_02025620
+#define FailNdCall target_02025678
 /* NAMES END */
 #include "wwdiy/transfer_worker.h"
 
 extern int CanStartNdRequest();
 extern int target_02216be0();      /* probably DWC_NdGetFileListAsync(list, offset, num) */
-extern void BeginPendingOperation();
-extern void ClearPendingOperationFlag_02025678();
+extern void BeginNdCall();
+extern void FailNdCall();
 
 /* Operation B request 3: fetches part of the download file list
  * (DWC_NdGetFileListAsync, probably) into `list`. A refused request (not
@@ -25,9 +25,9 @@ void StartNdFileListRequest(TransferWorker *worker, int list, int offset, int co
   worker->ndListOffset = offset;
   worker->ndListCount = count;
   worker->ndListReady = 0;
-  BeginPendingOperation(worker);
+  BeginNdCall(worker);
   if (target_02216be0(list, worker->ndListOffset, worker->ndListCount) == 0) {
-    ClearPendingOperationFlag_02025678(worker);
+    FailNdCall(worker);
     return;
   }
   return;

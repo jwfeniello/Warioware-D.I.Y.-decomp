@@ -1,5 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define EndGameLengthDemo ov008_021e268c_usa_OpenBlinkingRecordPanel
+#define str_Menu_Studio target_021e63a4
+#define str_StudioBack3_NSCR target_021e6538
 #define SetRomDirectory target_0200136c
 #define ConstructTilemap target_02008c18
 #define DestructTilemap target_02008c44
@@ -10,8 +12,8 @@
 #include "wwdiy/makermatic.h"
 typedef unsigned char u8;
 extern "C" {
-extern char target_021e63a4[];   /* "Menu/Studio" */
-extern char target_021e6538[];   /* "StudioBack3.NSCR" */
+extern char str_Menu_Studio[];   /* "Menu/Studio" */
+extern char str_StudioBack3_NSCR[];   /* "StudioBack3.NSCR" */
 void SetRomDirectory(char *), ConstructTilemap(BgLayer *), DestructTilemap(BgLayer *),
     LoadScreenTilemap(BgLayer *, char *, int, int),
     CopyTilemap(BgLayer *, int, int, BgLayer *), StartMotionDelay(SceneList *, int);
@@ -22,10 +24,10 @@ void SetRomDirectory(char *), ConstructTilemap(BgLayer *), DestructTilemap(BgLay
  * copies StudioBack3's frame onto sub BG0 and waits 30 frames, then starts
  * the demonstration again (MAKERMATIC_CB_LENGTH_DEMO). */
 extern "C" void EndGameLengthDemo(MakerMatic *scene) {
-  SetRomDirectory(target_021e63a4);
+  SetRomDirectory(str_Menu_Studio);
   BgLayer tilemap;
   ConstructTilemap(&tilemap);
-  LoadScreenTilemap(&tilemap, target_021e6538, 0, 0);
+  LoadScreenTilemap(&tilemap, str_StudioBack3_NSCR, 0, 0);
   CopyTilemap(&gSubBg0, 4, 4, &tilemap);
   StartMotionDelay(&scene->lengthList, DEMO_END_FRAMES);
   MAKERMATIC_SET_CALLBACK(scene->lengthList.done, MAKERMATIC_CB_LENGTH_DEMO);

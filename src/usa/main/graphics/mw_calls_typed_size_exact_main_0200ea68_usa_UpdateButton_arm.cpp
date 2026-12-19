@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateButton main_0200ea68_usa_UpdateButton
-#define GetTouchOffsetX target_0200e268
-#define GetTouchOffsetY target_0200e290
+#define GetTouchXOnDisplayObject target_0200e268
+#define GetTouchYOnDisplayObject target_0200e290
 /* NAMES END */
 #include "wwdiy/display.h"
 typedef unsigned char u8;
@@ -15,8 +15,8 @@ public:
 typedef void (Listener::*Handler)(DisplayObject *);
 
 extern "C" {
-s16 GetTouchOffsetX(DisplayObject *object);
-s16 GetTouchOffsetY(DisplayObject *object);
+s16 GetTouchXOnDisplayObject(DisplayObject *object);
+s16 GetTouchYOnDisplayObject(DisplayObject *object);
 }
 
 /* Calls callback `slot` on the receiver, with the object. */
@@ -66,8 +66,8 @@ extern "C" int UpdateButton(DisplayObject *o, int down, u8 inside, int pressed,
         } else {
             o->pressScreenX = o->screenX;
             o->pressScreenY = o->screenY;
-            o->pressTouchX = GetTouchOffsetX(o);
-            o->pressTouchY = GetTouchOffsetY(o);
+            o->pressTouchX = GetTouchXOnDisplayObject(o);
+            o->pressTouchY = GetTouchYOnDisplayObject(o);
         }
 
         if (inside != 0) {

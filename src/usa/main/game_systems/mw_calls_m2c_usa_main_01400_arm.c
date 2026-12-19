@@ -6,23 +6,23 @@
 #define IsLessonAction main_0202e504_usa_m2c
 #define IsLessonCondition main_0202e4c4_usa_m2c
 #define ReadRuleBits target_0202d690
-#define ClampUnsigned_0202dcec target_0202dcec
+#define ClampRuleField target_0202dcec
 #define MemFill32 target_02095568
 /* NAMES END */
 #include "wwdiy/microgame_engine.h"
 
 void MemFill32();
 unsigned int ReadRuleBits();
-unsigned int ClampUnsigned_0202dcec();
+unsigned int ClampRuleField();
 
 /* The rules of a game as stored: rules[object].rules[rule]. The lesson state
  * of a condition or action is described at RULE_CONDITION_LOCK_BIT in
  * wwdiy/microgame.h. */
 #define CONDITION_STATE(objects, object, rule, item) \
-    ClampUnsigned_0202dcec(ReadRuleBits(&(objects)[object].rules[rule].conditions[item], \
+    ClampRuleField(ReadRuleBits(&(objects)[object].rules[rule].conditions[item], \
                                         RULE_CONDITION_LOCK_BIT, RULE_LOCK_WIDTH), 0, RULE_LOCK_OPEN)
 #define ACTION_STATE(objects, object, rule, item) \
-    ClampUnsigned_0202dcec(ReadRuleBits(&(objects)[object].rules[rule].actions[item], \
+    ClampRuleField(ReadRuleBits(&(objects)[object].rules[rule].actions[item], \
                                         RULE_ACTION_LOCK_BIT, RULE_LOCK_WIDTH), 0, RULE_LOCK_OPEN)
 #define GAME_RULES_BLOCK_SIZE 0x2EE0       /* the rules up to the editing statistics */
 

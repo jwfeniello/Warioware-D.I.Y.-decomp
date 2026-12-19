@@ -2,8 +2,8 @@
 #define MonaStage_UpdateCommand ov021_021e9708_usa_m2c_consensus_tables_sweep_sp2p4_array5_s
 #define MonaStage_UpdateResult ov021_021e98c8_usa_m2c_consensus_tables_sweep_sp2p4_array5_s
 #define LoadPaletteFromMemory target_02007bac
-#define LoadSceneBackgroundCharData target_02008a28
-#define LoadTileResourceAt target_02008fac
+#define LoadCharacterGraphicsMemory target_02008a28
+#define CopyWholeTilemap target_02008fac
 #define gScreens target_020c94f4
 #define GetPaletteIndexForTarget target_02007eb0
 /* NAMES END */
@@ -14,8 +14,8 @@ extern int gMonaZoomTopChars[], gMonaZoomBottomChars[];
 extern u8 gMonaZoomPalette[];
 int GetPaletteIndexForTarget(int);
 unsigned int LoadPaletteFromMemory(PaletteBuffer *, void *, int, int, unsigned int);
-void LoadSceneBackgroundCharData(int, int, int, int);
-void LoadTileResourceAt(BgLayer *, int, Tilemap *);
+void LoadCharacterGraphicsMemory(int, int, int, int);
+void CopyWholeTilemap(BgLayer *, int, Tilemap *);
 
 /* Hook updateCommand: the zoom into the microgame. From tick 1 a hole
  * grows out of the dark end of the corridor, one picture a tick, until the
@@ -40,13 +40,13 @@ void MonaStage_UpdateCommand(MonaStage *stage, int time) {
             gScreens[SCREEN_MAIN].layers &= ~STAGE_LAYER_BG2;
         } else {
             LoadPaletteFromMemory(STAGE_PALETTE(STAGE_BOTTOM_BG), gMonaZoomPalette, 0, 0, STAGE_PALETTE_BYTES);
-            LoadSceneBackgroundCharData(STAGE_BOTTOM_BG | 2, gMonaZoomBottomChars[bottom], 0, 1);
-            LoadTileResourceAt(&gMainBg2, 0, &stage->zoomBottom[bottom]);
+            LoadCharacterGraphicsMemory(STAGE_BOTTOM_BG | 2, gMonaZoomBottomChars[bottom], 0, 1);
+            CopyWholeTilemap(&gMainBg2, 0, &stage->zoomBottom[bottom]);
         }
         if (top >= 0) {
             LoadPaletteFromMemory(STAGE_PALETTE(STAGE_TOP_BG), gMonaZoomPalette, 0, 0, STAGE_PALETTE_BYTES);
-            LoadSceneBackgroundCharData(STAGE_TOP_BG | 2, gMonaZoomTopChars[top], 0, 1);
-            LoadTileResourceAt(&gSubBg2, 0, &stage->zoomTop[top]);
+            LoadCharacterGraphicsMemory(STAGE_TOP_BG | 2, gMonaZoomTopChars[top], 0, 1);
+            CopyWholeTilemap(&gSubBg2, 0, &stage->zoomTop[top]);
         }
     }
 }
@@ -72,16 +72,16 @@ void MonaStage_UpdateResult(MonaStage *stage, int time) {
     } else {
         gScreens[SCREEN_MAIN].layers |= STAGE_LAYER_BG2;
         LoadPaletteFromMemory(STAGE_PALETTE(STAGE_BOTTOM_BG), gMonaZoomPalette, 0, 0, STAGE_PALETTE_BYTES);
-        LoadSceneBackgroundCharData(STAGE_BOTTOM_BG | 2, gMonaZoomBottomChars[bottom], 0, 1);
-        LoadTileResourceAt(&gMainBg2, 0, &stage->zoomBottom[bottom]);
+        LoadCharacterGraphicsMemory(STAGE_BOTTOM_BG | 2, gMonaZoomBottomChars[bottom], 0, 1);
+        CopyWholeTilemap(&gMainBg2, 0, &stage->zoomBottom[bottom]);
     }
     if (top >= 0) {
         LoadPaletteFromMemory(STAGE_PALETTE(STAGE_TOP_BG), gMonaZoomPalette, 0, 0, STAGE_PALETTE_BYTES);
-        LoadSceneBackgroundCharData(STAGE_TOP_BG | 2, gMonaZoomTopChars[top], 0, 1);
-        LoadTileResourceAt(&gSubBg2, 0, &stage->zoomTop[top]);
+        LoadCharacterGraphicsMemory(STAGE_TOP_BG | 2, gMonaZoomTopChars[top], 0, 1);
+        CopyWholeTilemap(&gSubBg2, 0, &stage->zoomTop[top]);
         return;
     }
     LoadPaletteFromMemory(STAGE_PALETTE(STAGE_TOP_BG), (void *)gMonaTables.walkTopPalettes[5], 0, 0, STAGE_PALETTE_BYTES);
-    LoadSceneBackgroundCharData(STAGE_TOP_BG | 2, gMonaTables.walkTopChars[5], 0, 1);
-    LoadTileResourceAt(&gSubBg2, 0, &stage->walkTop[5]);
+    LoadCharacterGraphicsMemory(STAGE_TOP_BG | 2, gMonaTables.walkTopChars[5], 0, 1);
+    CopyWholeTilemap(&gSubBg2, 0, &stage->walkTop[5]);
 }

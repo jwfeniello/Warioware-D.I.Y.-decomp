@@ -1,3 +1,8 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWCi_SetError target_02215b6c
+#define CPS_GetSslHandshakePriority target_0207fe50
+#define DWC_InitInetEx target_02215d24
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -23,11 +28,11 @@ struct Ctx {
 extern "C" {
 extern Ctx target_02252850;
 void target_02215f40(void);
-void target_02215b6c(s32 a, s32 b);
+void DWCi_SetError(s32 a, s32 b);
 s32 target_0220c578(void);
-s32 target_0207fe50(void);
+s32 CPS_GetSslHandshakePriority(void);
 void target_02216230(void);
-void target_02215d24(Conn *c, u32 a, s32 b, u32 d);
+void DWC_InitInetEx(Conn *c, u32 a, s32 b, u32 d);
 void target_0220f8b0(void *p, s32 v);
 }
 
@@ -46,7 +51,7 @@ extern "C" s32 ov030_0221605c_usa_Function(void)
         return 2;
     case 3:
         target_02215f40();
-        target_02215b6c(5, target_02252850.err);
+        DWCi_SetError(5, target_02252850.err);
         target_02252850.conn->state = 7;
         target_02252850.conn->phase = 4;
         return 7;
@@ -70,17 +75,17 @@ extern "C" s32 ov030_0221605c_usa_Function(void)
     }
     if (r >= -10) {
         target_02252850.conn->flagC = 1;
-        target_02215b6c(9, (s32)0xffff3be9);
+        DWCi_SetError(9, (s32)0xffff3be9);
         target_02252850.conn->state = 8;
         return 8;
     }
     c = target_02252850.conn;
     if (c->flagC == 0) {
         u32 f8 = c->field8;
-        s32 t = target_0207fe50();
+        s32 t = CPS_GetSslHandshakePriority();
         target_02252850.err = r;
         target_02216230();
-        target_02215d24(c, f8, 1, (u16)t);
+        DWC_InitInetEx(c, f8, 1, (u16)t);
         target_0220f8b0(target_02252850.conn->sub14, 1);
         target_02252850.conn->phase = 1;
         target_02252850.conn->field0 = 0;
@@ -89,7 +94,7 @@ extern "C" s32 ov030_0221605c_usa_Function(void)
     if (target_02252850.err < r) {
         r = target_02252850.err;
     }
-    target_02215b6c(5, r);
+    DWCi_SetError(5, r);
     target_02252850.conn->state = 7;
     return 7;
 }

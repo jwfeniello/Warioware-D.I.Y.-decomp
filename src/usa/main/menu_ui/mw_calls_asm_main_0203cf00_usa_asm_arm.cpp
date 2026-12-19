@@ -6,6 +6,20 @@ void target_0200a5b4(void);
 void target_0203d358(void);
 }
 
+// ShelfMedia's DRAW (vtable 020c1d28, slot 8): draws an item of the shelf.
+// r5 is the ShelfMedia. Nothing when it is hidden or off the screen. Takes
+// the OAM entries of the item's cell (target_0200a5b4, which builds them
+// from the sprite image), and:
+// - with one of the marks in byte 0x172 (bit 3, bit 0, or a number in bits
+//   1-2) puts one more entry before them, a copy of the first with other
+//   tiles and position; the one of bit 3 bobs up and down with the timer
+//   (table target_020b800c);
+// - gives the two entries of the package the palettes of `color` (0x170)
+//   and `accentColor` (0x171), another shade when both are the same; bit 6
+//   darkens both (probably);
+// - for a special design or a locked item (bits 4 and 5) only adds byte
+//   0x173 to the palette.
+// Then enters them in the OAM manager (target_0200a514).
 extern "C" asm void main_0203cf00_usa_asm(void) {
     stmfd sp!, {r4, r5, r6, lr}
     sub sp, sp, #0x18

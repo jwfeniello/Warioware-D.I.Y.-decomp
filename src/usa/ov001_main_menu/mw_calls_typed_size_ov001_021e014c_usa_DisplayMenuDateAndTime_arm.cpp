@@ -6,6 +6,7 @@
 #define InitTextStringBuffer target_0200c034
 #define GetLatestDate target_0202d3c4
 #define gMessageBank target_021a2760
+#define str_02d_ov001 target_021e10b0
 #define GetDateTimeFields target_0200131c
 #define ExpandTextMarkers target_0200c084
 #define SizePromptToText target_020388fc
@@ -16,8 +17,8 @@
 #include "wwdiy/main_menu.h"
 typedef unsigned char u8;
 extern "C" {
-/* data_ov001_021e10ac "%d" and 021e10b0 "%02d" (sprintf formats). */
-extern u8 gMessageBank[], target_021e10ac[], target_021e10b0[];
+/* ShowDateTimeQuestion_data_021e10ac "%d" and 021e10b0 "%02d" (sprintf formats). */
+extern u8 gMessageBank[], target_021e10ac[], str_02d_ov001[];
 void MemClear(u8 *, int),
     GetDateTimeFields(int, int *, int *, int *, int *), InitTextStringBuffer(u8 *),
     SetMessageArg(u8 *, int, u8 *), ExpandTextMarkers(u8 *, u8 *),
@@ -55,7 +56,7 @@ extern "C" void ShowDateTimeQuestion(MainMenu *menu) {
   sprintf(mo, target_021e10ac, month);
   sprintf(dy, target_021e10ac, day);
   sprintf(hr, target_021e10ac, hour);
-  sprintf(mn, target_021e10b0, minute);
+  sprintf(mn, str_02d_ov001, minute);
   SetMessageArg(message, MAIN_MENU_ARG_YEAR, yr);
   SetMessageArg(message, MAIN_MENU_ARG_MONTH, mo);
   SetMessageArg(message, MAIN_MENU_ARG_DAY, dy);

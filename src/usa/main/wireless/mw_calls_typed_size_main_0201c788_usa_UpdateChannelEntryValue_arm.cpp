@@ -2,13 +2,13 @@
 #define HandleResendRecord main_0201c788_usa_UpdateChannelEntryValue
 #define MpAssertFailed target_0201856c
 #define RewindMpSendHandle target_02018934
-#define GetChannelEntryForType target_0201b4fc
-#define IsChannelRegistered target_02019c30
+#define GetMpRecordSender target_0201b4fc
+#define IsMpSenderListed target_02019c30
 /* NAMES END */
 #include "wwdiy/multiplayer.h"
 extern "C" {
-MpSysSendHandle *GetChannelEntryForType(MpSRMgr *, unsigned);
-int IsChannelRegistered(MpSRMgr *, MpSysSendHandle *);
+MpSysSendHandle *GetMpRecordSender(MpSRMgr *, unsigned);
+int IsMpSenderListed(MpSRMgr *, MpSysSendHandle *);
 void MpAssertFailed(int);
 void RewindMpSendHandle(MpSendHandle *, unsigned);
 }
@@ -28,10 +28,10 @@ extern "C" void HandleResendRecord(MpSRMgr *manager, unsigned aid,
     goto user_port;
 record_port:
   {
-    MpSysSendHandle *sender = GetChannelEntryForType(manager, port);
+    MpSysSendHandle *sender = GetMpRecordSender(manager, port);
     if (sender == &manager->recordSender14)
       MpAssertFailed(3964);
-    if (!IsChannelRegistered(manager, sender) || tag != sender->sequence)
+    if (!IsMpSenderListed(manager, sender) || tag != sender->sequence)
       return;
     RewindMpSendHandle(&sender->send, packet);
     return;

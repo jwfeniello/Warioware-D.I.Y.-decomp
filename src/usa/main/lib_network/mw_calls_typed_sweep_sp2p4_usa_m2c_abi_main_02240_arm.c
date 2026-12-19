@@ -1,6 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define gsimalloc target_020511fc
 #define gsifree target_0205122c
+#define gsiCoreExecuteTask target_020519dc
+#define gsiSoapTaskThink target_02053980
+#define gsiCoreCreateTask target_02051abc
+#define gsiSoapTaskExecute target_020539a4
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -12,14 +16,14 @@ typedef s32 M2C_UNK;
 #define NULL 0
 
 M2C_UNK gsifree();
-M2C_UNK target_020519dc();
+M2C_UNK gsiCoreExecuteTask();
 extern s32 target_02053c58();
 extern s32 target_02053c7c();
 s16 * gsimalloc();
-s32 target_02053980();
+s32 gsiSoapTaskThink();
 s32 target_02053a9c();
-void * target_02051abc();
-void target_020539a4();
+void * gsiCoreCreateTask();
+void gsiSoapTaskExecute();
 void target_02053a40();
 void target_02053a78();
 
@@ -42,19 +46,19 @@ s16 * main_02053858_usa_m2c_abi_sweep_sp2p4_natural(s32 arg0, s32 arg1, s32 arg2
     M2C_FIELD(temp_r0, s32 *, 0x20) = arg4;
     M2C_FIELD(temp_r0, s32 *, 0x2C) = 0;
     M2C_FIELD(temp_r0, s32 *, 0x30) = 0;
-    temp_r0_2 = target_02051abc();
+    temp_r0_2 = gsiCoreCreateTask();
     if (temp_r0_2 == NULL) {
         gsifree(temp_r0);
         return NULL;
     }
     M2C_FIELD(temp_r0_2, void (**)(void *), 0x28) = target_02053a78;
-    M2C_FIELD(temp_r0_2, void (**)(void *), 0x24) = target_020539a4;
-    M2C_FIELD(temp_r0_2, s32 (**)(void *), 0x34) = target_02053980;
+    M2C_FIELD(temp_r0_2, void (**)(void *), 0x24) = gsiSoapTaskExecute;
+    M2C_FIELD(temp_r0_2, s32 (**)(void *), 0x34) = gsiSoapTaskThink;
     M2C_FIELD(temp_r0_2, s32 (**)(s16 *), 0x30) = target_02053a9c;
     M2C_FIELD(temp_r0_2, void (**)(void *), 0x2C) = target_02053a40;
     M2C_FIELD(temp_r0_2, s16 **, 0x20) = temp_r0;
     M2C_FIELD(temp_r0, void **, 0x24) = temp_r0_2;
-    target_020519dc(temp_r0_2, 0);
+    gsiCoreExecuteTask(temp_r0_2, 0);
     return temp_r0;
 }
 

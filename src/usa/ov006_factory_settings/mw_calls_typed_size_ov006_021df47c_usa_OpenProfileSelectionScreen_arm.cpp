@@ -7,7 +7,7 @@
 #define gNoCallback target_020bfc00
 #define SetRomDirectory target_0200136c
 #define SetMasterVolume target_0200620c
-#define SetProfileControlsVisibility target_021e0dd8
+#define HideFactoryLists target_021e0dd8
 #define SelectFactoryMenuItem target_021e0e64
 #define SetSlideOutDown target_0200f53c
 #define SaveFactorySettings target_021e044c
@@ -18,12 +18,12 @@
 #include "wwdiy/factory_settings.h"
 typedef unsigned char u8;
 extern "C" {
-/* data_ov006_021e2064 "Menu/Factory"; data_020ca010 the sound manager;
- * data_ov006_021e212c "FactIn.NSCR", data_ov006_021e20bc "FactMenuB.NSCR". */
+/* str_Menu_Factory_ov006 "Menu/Factory"; data_020ca010 the sound manager;
+ * str_FactIn_NSCR "FactIn.NSCR", str_FactMenuB_NSCR "FactMenuB.NSCR". */
 extern u8 target_021e2064[], gSound[], target_021e212c[], target_021e20bc[];
 extern SceneCallback gNoCallback;
 void SetRomDirectory(u8 *), SetMasterVolume(u8 *, int, int),
-    LoadScreenTilemap(BgLayer *, u8 *, int, int), SetProfileControlsVisibility(FactoryScene *),
+    LoadScreenTilemap(BgLayer *, u8 *, int, int), HideFactoryLists(FactoryScene *),
     SetControlVisibility(void *, int), SelectFactoryMenuItem(FactoryScene *, int),
     JumpObjectMotionToEnd(void *), SetSlideOutDown(void *, int),
     SaveFactorySettings(FactoryScene *, u8 *), StartDisplayFade(void *, int, int, int, int);
@@ -48,7 +48,7 @@ extern "C" void ShowFactoryMenu(FactoryScene *scene,
   screens2[SCREEN_MAIN].layers = mainLayers & ~(SCREEN_LAYER_BG2 | SCREEN_LAYER_BG3);
   LoadScreenTilemap(&gSubBg0, target_021e212c, 0, 0);
   LoadScreenTilemap(&gBgLayers[0], target_021e20bc, 0, 0);
-  SetProfileControlsVisibility(scene);
+  HideFactoryLists(scene);
   SetControlVisibility(&scene->titleList, 1);
   SetControlVisibility(&scene->titleSprites[2], 0);
   SetControlVisibility(&scene->menuList, 1);

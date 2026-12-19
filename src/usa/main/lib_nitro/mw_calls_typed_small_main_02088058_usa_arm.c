@@ -2,8 +2,8 @@
 #define ResetStreamPosition_02088058 main_02088058_usa_body
 #define PropagateFieldToList main_0208806c_usa_body
 #define FindBlockABNKAndInit main_020881dc_usa_call
-#define FindBlockCEBKAndInit main_020883bc_usa_call
-#define GetSpriteFrameEntry main_020883f8_usa_body
+#define NNS_G2dGetUnpackedCellBank main_020883bc_usa_call
+#define NNS_G2dGetCellDataByIdx main_020883f8_usa_body
 #define FindBlockCHARAndInit main_020884bc_usa_call
 #define AddSelfToField14_020884f8 main_020884f8_usa
 #define FindBlockCHARAndInitAlt main_02088508_usa_call
@@ -24,6 +24,9 @@
 #define SetNodeRotation main_02089960_usa_body
 #define SetNodeTranslation main_02089980_usa_body
 #define Fill16 target_020954c8
+#define NNS_G2dFindBinaryBlock target_020885d4
+#define NNS_G2dUnpackNAN target_02088224
+#define NNS_G2dUnpackNCE target_02088420
 #define FillWords_02095524 target_02095524
 /* NAMES END */
 typedef unsigned int u32;
@@ -33,12 +36,12 @@ typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
 
-extern int target_02088224();
-extern int target_02088420();
+extern int NNS_G2dUnpackNAN();
+extern int NNS_G2dUnpackNCE();
 extern int target_020884f8();
 extern int target_02088544();
 extern int target_02088590();
-extern int target_020885d4();
+extern int NNS_G2dFindBinaryBlock();
 extern int target_02088994();
 extern int target_020891a4();
 extern int Fill16();
@@ -66,11 +69,11 @@ int  FindBlockABNKAndInit(int a1, u32 *a2)
   int v3;
   int v4;
 
-  v3 = target_020885d4(a1, 0x41424e4bu);
+  v3 = NNS_G2dFindBinaryBlock(a1, 0x41424e4bu);
   v4 = v3;
   if ( v3 != 0 )
   {
-    target_02088224(v3 + 8);
+    NNS_G2dUnpackNAN(v3 + 8);
     *a2 = v4 + 8;
     return 1;
   }
@@ -81,16 +84,16 @@ int  FindBlockABNKAndInit(int a1, u32 *a2)
   }
 }
 
-int  FindBlockCEBKAndInit(int a1, u32 *a2)
+int  NNS_G2dGetUnpackedCellBank(int a1, u32 *a2)
 {
   int v3;
   int v4;
 
-  v3 = target_020885d4(a1, 0x4345424bu);
+  v3 = NNS_G2dFindBinaryBlock(a1, 0x4345424bu);
   v4 = v3;
   if ( v3 != 0 )
   {
-    target_02088420(v3 + 8);
+    NNS_G2dUnpackNCE(v3 + 8);
     *a2 = v4 + 8;
     return 1;
   }
@@ -101,7 +104,7 @@ int  FindBlockCEBKAndInit(int a1, u32 *a2)
   }
 }
 
-int  GetSpriteFrameEntry(unsigned short *a1, unsigned int a2)
+int  NNS_G2dGetCellDataByIdx(unsigned short *a1, unsigned int a2)
 {
   unsigned short v3;
   int v4;
@@ -121,7 +124,7 @@ int  FindBlockCHARAndInit(int a1, u32 *a2)
   int v3;
   int v4;
 
-  v3 = target_020885d4(a1, 0x43484152u);
+  v3 = NNS_G2dFindBinaryBlock(a1, 0x43484152u);
   v4 = v3;
   if ( v3 != 0 )
   {
@@ -147,7 +150,7 @@ int  FindBlockCHARAndInitAlt(int a1, u32 *a2)
   int v3;
   int v4;
 
-  v3 = target_020885d4(a1, 0x43484152u);
+  v3 = NNS_G2dFindBinaryBlock(a1, 0x43484152u);
   v4 = v3;
   if ( v3 != 0 )
   {
@@ -173,7 +176,7 @@ int  FindBlockPLTTAndInit(int a1, u32 *a2)
   int v3;
   int v4;
 
-  v3 = target_020885d4(a1, 0x504c5454u);
+  v3 = NNS_G2dFindBinaryBlock(a1, 0x504c5454u);
   v4 = v3;
   if ( v3 != 0 )
   {
@@ -198,7 +201,7 @@ int  GetNscrScreenData(int a1, u32 *a2)
 {
   int v3;
 
-  v3 = target_020885d4(a1, 0x5343524eu);
+  v3 = NNS_G2dFindBinaryBlock(a1, 0x5343524eu);
   if ( v3 != 0 )
   {
     *a2 = v3 + 8;

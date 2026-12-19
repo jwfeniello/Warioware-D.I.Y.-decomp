@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowTvSet ov026_021ebcac_usa_ShowSceneActorsAndBackgrounds
 #define SetControlVisibility target_0200ea20
-#define LoadSceneBackgroundCharData target_02008a28
-#define LoadTileResourceAt target_02008fac
+#define LoadCharacterGraphicsMemory target_02008a28
+#define CopyWholeTilemap target_02008fac
 #define SetSpriteAnimationIndex target_0200aa2c
 #define PlaceTvScoreDigits target_021eb9d0
 /* NAMES END */
@@ -11,8 +11,8 @@
 extern "C" {
 void SetControlVisibility(StageSprite *sprite, int visible),
     SetSpriteAnimationIndex(SpriteImage *image, int animation), PlaceTvScoreDigits(TvStage *stage),
-    LoadSceneBackgroundCharData(int target, const void *chars, int, int),
-    LoadTileResourceAt(BgLayer *layer, int, BgLayer *tilemap);
+    LoadCharacterGraphicsMemory(int target, const void *chars, int, int),
+    CopyWholeTilemap(BgLayer *layer, int, BgLayer *tilemap);
 }
 
 /* Shows the whole set on both screens: every sprite but the dials, the score
@@ -43,8 +43,8 @@ extern "C" void ShowTvSet(TvStage *stage) {
   } else {
     PlaceTvScoreDigits(stage);
   }
-  LoadSceneBackgroundCharData(STAGE_MAIN_BG2, gTvFrameMainChars[stage->style], 0, 1);
-  LoadTileResourceAt(&gMainBg2, 0, &stage->frameMain);
-  LoadSceneBackgroundCharData(STAGE_SUB_BG2, gTvFrameSubChars[stage->style], 0, 1);
-  LoadTileResourceAt(&gSubBg2, 0, &stage->frameSub);
+  LoadCharacterGraphicsMemory(STAGE_MAIN_BG2, gTvFrameMainChars[stage->style], 0, 1);
+  CopyWholeTilemap(&gMainBg2, 0, &stage->frameMain);
+  LoadCharacterGraphicsMemory(STAGE_SUB_BG2, gTvFrameSubChars[stage->style], 0, 1);
+  CopyWholeTilemap(&gSubBg2, 0, &stage->frameSub);
 }

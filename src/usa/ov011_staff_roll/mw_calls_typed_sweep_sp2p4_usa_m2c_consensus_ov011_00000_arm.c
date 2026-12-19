@@ -4,10 +4,13 @@
 #define DestroyArray target_020b6020
 #define DestructDisplayContainer target_02012908
 #define DestructSprite target_02012898
-#define DestroySoundHandle target_02005b70
+#define DestructSoundPlayer target_02005b70
 #define DestructActiveMessage target_02012838
 #define DestructTilemap target_02008c44
-#define DestroyMemberAt20 target_0200cd04
+#define vtable_CStaff_021e5e98 target_021e5e98
+#define vtable_CStaff target_021e5ef8
+#define vtable_CStaff_021e5f68 target_021e5f68
+#define DestructMotion target_0200cd04
 #define DestructSceneBase target_0203553c
 #define FreeStaffRollResources target_021e0324
 #define OperatorDelete_02002878 target_02002878
@@ -18,11 +21,11 @@ void *DestructActiveMessage(void *);
 void *DestructDisplayContainer(void *);
 /* The vtables (see the constructor, ConstructRecordListScene). */
 extern int target_021e5bd4;
-extern int target_021e5e98;
-extern int target_021e5ef8;
-extern int target_021e5f68;
-int DestroySoundHandle(void *);
-int DestroyMemberAt20(void *);
+extern int vtable_CStaff_021e5e98;
+extern int vtable_CStaff;
+extern int vtable_CStaff_021e5f68;
+int DestructSoundPlayer(void *);
+int DestructMotion(void *);
 int DestructSprite(void *);
 void *DestructTilemap(void *);
 void *DestructSceneBase(void *, void *);
@@ -35,16 +38,16 @@ void FreeStaffRollResources(StaffRoll *);
 /* The destructor of CStaff: frees the loaded files, then destroys the
  * members in the reverse order of the constructor and the scene base. */
 StaffRoll *DestructStaffRoll(StaffRoll *scene) {
-    scene->base.vtable = &target_021e5e98;
-    scene->virtualBaseVtable = &target_021e5f68;
-    scene->base.control.vtable = &target_021e5ef8;
+    scene->base.vtable = &vtable_CStaff_021e5e98;
+    scene->virtualBaseVtable = &vtable_CStaff_021e5f68;
+    scene->base.control.vtable = &vtable_CStaff;
     FreeStaffRollResources(scene);
-    DestroySoundHandle(scene->sounds[1]);
-    DestroySoundHandle(scene->sounds[0]);
+    DestructSoundPlayer(scene->sounds[1]);
+    DestructSoundPlayer(scene->sounds[0]);
     DestructActiveMessage(&scene->captions[1]);
     DestructActiveMessage(&scene->captions[0]);
-    DestroySoundHandle(scene->fade.sound);
-    DestroyMemberAt20(scene->fade.motion);
+    DestructSoundPlayer(scene->fade.sound);
+    DestructMotion(scene->fade.motion);
     DestroyArray(scene->pauseSprites, STAFF_PAUSE_SPRITES, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->pauseList);
     DestroyArray(scene->boardObjects, 8, sizeof(MenuSprite), DestructSprite);
@@ -71,16 +74,16 @@ StaffRoll *DestructStaffRoll(StaffRoll *scene) {
 
 /* The deleting destructor: the same, then frees the scene. */
 StaffRoll *DestructStaffRollDeleting(StaffRoll *scene) {
-    scene->base.vtable = &target_021e5e98;
-    scene->virtualBaseVtable = &target_021e5f68;
-    scene->base.control.vtable = &target_021e5ef8;
+    scene->base.vtable = &vtable_CStaff_021e5e98;
+    scene->virtualBaseVtable = &vtable_CStaff_021e5f68;
+    scene->base.control.vtable = &vtable_CStaff;
     FreeStaffRollResources(scene);
-    DestroySoundHandle(scene->sounds[1]);
-    DestroySoundHandle(scene->sounds[0]);
+    DestructSoundPlayer(scene->sounds[1]);
+    DestructSoundPlayer(scene->sounds[0]);
     DestructActiveMessage(&scene->captions[1]);
     DestructActiveMessage(&scene->captions[0]);
-    DestroySoundHandle(scene->fade.sound);
-    DestroyMemberAt20(scene->fade.motion);
+    DestructSoundPlayer(scene->fade.sound);
+    DestructMotion(scene->fade.motion);
     DestroyArray(scene->pauseSprites, STAFF_PAUSE_SPRITES, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->pauseList);
     DestroyArray(scene->boardObjects, 8, sizeof(MenuSprite), DestructSprite);

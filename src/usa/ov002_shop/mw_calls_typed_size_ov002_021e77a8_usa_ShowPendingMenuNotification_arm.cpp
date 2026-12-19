@@ -8,7 +8,7 @@
 #define IsTutorialScriptDone target_02034e88
 #define GetMessageString target_0200c3cc
 #define ShowTopFiveSales target_021e78b4
-#define SetRecordFlagBit target_021dfe10
+#define SetSaveFlag target_021dfe10
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
@@ -19,7 +19,7 @@ extern "C" {
 extern u8 gTutorialScript[], gMessageBank[], target_021a4d24[],
     gSaveManager[], gSaveMenuEntryState[];
 void ShowTopFiveSales(ShopScene *), SetMessageWindowText(u8 *, u8 *),
-    SetRecordFlagBit(u8 *, int, int);
+    SetSaveFlag(u8 *, int, int);
 int IsTutorialScriptDone(u8 *);
 u8 *GetMessageString(u8 *, int);
 }
@@ -50,7 +50,7 @@ extern "C" void ShowPendingNotice(ShopScene *scene) {
     for (; bit <= 8; bit++) {
       if (flags & (one << bit)) {
         int arrival = bit - 2;
-        SetRecordFlagBit(gSaveManager, bit, 0);
+        SetSaveFlag(gSaveManager, bit, 0);
         if (bit <= 6 && !gSaveMenuEntryState[arrival])
           gSaveMenuEntryState[arrival] = 1;
         if (IsTutorialScriptDone(gTutorialScript))

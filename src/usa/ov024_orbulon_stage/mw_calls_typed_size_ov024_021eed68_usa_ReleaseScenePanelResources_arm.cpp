@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReleaseOrbulonBroadcast ov024_021eed68_usa_ReleaseScenePanelResources
-#define ReleaseTileBuffer target_02008dec
+#define ReleaseTilemapCells target_02008dec
 #define FreeMessageBank target_0200c390
 #define ReleaseImageBuffer target_01ff8364
 #define gMessageBank target_021a2760
@@ -9,7 +9,7 @@
 #include "wwdiy/display.h"
 
 extern "C" void FreeMessageBank(MessageBank *, int bank), ReleaseImageBuffer(CanvasSurface *),
-    ReleaseTileBuffer(BgLayer *);
+    ReleaseTilemapCells(BgLayer *);
 extern "C" MessageBank gMessageBank;
 
 #define REMOVE_SPRITE(sprite) \
@@ -34,7 +34,7 @@ extern "C" void ReleaseOrbulonBroadcast(OrbulonStage *stage) {
   FreeMessageBank(&gMessageBank, ORBULON_MESSAGES);
   for (int i = 0; i < ORBULON_DEMO_IMAGES; i++)
     ReleaseImageBuffer(&stage->demoImages[i]);
-  ReleaseTileBuffer(&stage->logoScreen);
+  ReleaseTilemapCells(&stage->logoScreen);
   for (int i = 0; i < ORBULON_DEMO_SCREENS; i++)
-    ReleaseTileBuffer(&stage->demoScreens[i]);
+    ReleaseTilemapCells(&stage->demoScreens[i]);
 }

@@ -2,12 +2,15 @@
 #define RequestContestEntries ov005_021eaa24_usa_m2c_sweep_sp2p4_aggregate_s
 #define ReadWeeklyEnd ov005_021eacf0_usa_m2c_sweep_sp2p4_aggregate_s
 #define ReadContestText ov005_021eaec8_usa_m2c_sweep_sp2p4_aggregate_s
-#define GetTransferContext_020263b8 target_020263b8
-#define RequestWithFlag target_02026764
+#define GetTransferHolder target_020263b8
+#define Transfer_RequestFileCount target_02026764
 #define ReadContestEntries target_021eab08
 #define Transfer_SetWorkerCommand5 target_02026844
+#define RequestContestEntries_data_022039c0 target_022039c0
+#define ReadWeeklyEnd_data_02203adc target_02203adc
+#define str_head target_02203b00
 #define gCenterContestTable target_02203b80
-#define Transfer_GetWord31E8 target_02026780
+#define Transfer_GetFileCount target_02026780
 #define Transfer_RequestOperationCEnabled target_020267d0
 #define IsChallengeOver target_021f0800
 #define HasDatePairFormat target_022014c8
@@ -18,15 +21,15 @@
 #define kStopStorageService gCenterSteps[380]  /* 021eaaa0 */
 #define kRequestContestFile gCenterSteps[375]  /* 021ead5c */
 #define kRequestListFiles gCenterSteps[372]  /* 021eaf6c */
-int RequestWithFlag();                     /* asks how many files fit three search keys */
+int Transfer_RequestFileCount();                     /* asks how many files fit three search keys */
 int Transfer_SetWorkerCommand5();
-extern int target_022039c0;                /* the fields "recordid", "m_no", "m_file_id" */
-extern int target_02203adc;                /* "c" */
-extern int target_02203b00;                /* "head" */
+extern int RequestContestEntries_data_022039c0;                /* the fields "recordid", "m_no", "m_file_id" */
+extern int ReadWeeklyEnd_data_02203adc;                /* "c" */
+extern int str_head;                /* "head" */
 extern int gCenterContestTable;                /* the table "contest_us" */
 extern CenterWork *gCenterWork;
-int GetTransferContext_020263b8();         /* the Wi-Fi worker */
-int Transfer_GetWord31E8();                /* files that fit the last question */
+int GetTransferHolder();         /* the Wi-Fi worker */
+int Transfer_GetFileCount();                /* files that fit the last question */
 int Transfer_RequestOperationCEnabled();
 int IsChallengeOver();
 int HasDatePairFormat();
@@ -39,13 +42,13 @@ void ReadContestEntries();
 void RequestContestEntries(CenterScene *scene) {
     int refused;
 
-    if (Transfer_RequestOperationCEnabled(GetTransferContext_020263b8(), 1) == 0) {
+    if (Transfer_RequestOperationCEnabled(GetTransferHolder(), 1) == 0) {
         refused = 1;
     } else {
         refused = 0;
     }
     if (refused == 0) {
-        Transfer_SetWorkerCommand5(GetTransferContext_020263b8(), &gCenterContestTable, &target_022039c0, 3,
+        Transfer_SetWorkerCommand5(GetTransferHolder(), &gCenterContestTable, &RequestContestEntries_data_022039c0, 3,
                                    ReadContestEntries, scene);
         scene->requestStep = kStopStorageService;
     }
@@ -56,11 +59,11 @@ void RequestContestEntries(CenterScene *scene) {
 void ReadWeeklyEnd(CenterScene *scene) {
     int worker;
 
-    worker = GetTransferContext_020263b8();
-    if (Transfer_GetWord31E8() != 0) {
+    worker = GetTransferHolder();
+    if (Transfer_GetFileCount() != 0) {
         gCenterWork->store.weeklyEnded = 1;
     }
-    RequestWithFlag(worker, &target_02203adc, target_022082b0, target_022082b0);
+    Transfer_RequestFileCount(worker, &ReadWeeklyEnd_data_02203adc, target_022082b0, target_022082b0);
     scene->requestStep = kRequestContestFile;
 }
 
@@ -80,6 +83,6 @@ void ReadContestText(CenterScene *scene) {
             gCenterWork->store.contestCount = 0;
         }
     }
-    RequestWithFlag(GetTransferContext_020263b8(), &target_02203b00, target_022082b0, target_022082b0);
+    Transfer_RequestFileCount(GetTransferHolder(), &str_head, target_022082b0, target_022082b0);
     scene->requestStep = kRequestListFiles;
 }

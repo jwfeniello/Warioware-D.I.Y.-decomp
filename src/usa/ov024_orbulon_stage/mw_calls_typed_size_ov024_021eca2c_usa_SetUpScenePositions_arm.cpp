@@ -4,7 +4,7 @@
 #define SetControlVisibility target_0200ea20
 #define GetOrbulonRocketAnimation target_021ef6ec
 #define SetOrbulonLoosePartY target_021ef748
-#define SetAnimationIfChanged target_0200aa6c
+#define SetSpriteAnimationIfChanged target_0200aa6c
 #define ShowOrbulonOverlay target_021ef674
 #define gPlayTempo target_020c0b70
 /* NAMES END */
@@ -14,7 +14,7 @@
 extern "C" {
 int GetOrbulonRocketAnimation(OrbulonStage *, int lives, int pose);
 void SetSpriteAnimationIndex(void *, int), SetControlVisibility(void *, int),
-    SetOrbulonLoosePartY(OrbulonStage *, int), SetAnimationIfChanged(void *, int),
+    SetOrbulonLoosePartY(OrbulonStage *, int), SetSpriteAnimationIfChanged(void *, int),
     ShowOrbulonOverlay(OrbulonStage *, int);
 }
 
@@ -38,7 +38,7 @@ extern "C" void OrbulonStage_OnLost(OrbulonStage *stage) {
   }
   SetControlVisibility(&stage->loosePart[0], 0);
   SetControlVisibility(&stage->loosePart[1], 0);
-  SetAnimationIfChanged(stage->smokePuff.image, ORBULON_SUB_NONE);
+  SetSpriteAnimationIfChanged(stage->smokePuff.image, ORBULON_SUB_NONE);
   ShowOrbulonOverlay(stage, 1);
   STAGE_SET_BG_PRIORITIES();
   stage->fallSoundPlayed = 0;

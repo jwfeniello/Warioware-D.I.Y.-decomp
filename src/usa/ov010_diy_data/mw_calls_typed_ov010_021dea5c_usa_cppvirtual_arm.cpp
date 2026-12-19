@@ -5,7 +5,7 @@
 
 /* The scene's control (base.control) seen as a C++ object: only its
  * virtual slot 8 is called here, DrawWidgetChildren in the control's
- * vtable (data_ov010_021e2004). */
+ * vtable (vtable_COData). */
 struct DispatchSlot8 {
     virtual void method_0();
     virtual void method_1();
@@ -18,7 +18,7 @@ struct DispatchSlot8 {
     virtual int method_8(...);
 };
 
-/* Slot 9 of the scene's vtable (data_ov010_021e1fa4): calls the control's
+/* Slot 9 of the scene's vtable (vtable_COData_021e1fa4): calls the control's
  * DrawWidgetChildren, so it probably draws the screen. */
 extern "C" void DrawDiyData(DiyData *data)
 

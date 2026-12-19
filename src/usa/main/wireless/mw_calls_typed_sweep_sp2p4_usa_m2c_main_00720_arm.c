@@ -1,42 +1,46 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestructMpSRMgr main_0201988c_usa_m2c_sweep_sp2p4_byte
-#define DestroyChannelManager main_020198f8_usa_m2c_sweep_sp2p4_byte
-#define ChannelBaseDestructor_02018698 target_02018698
+#define DeleteMpSRMgr main_020198f8_usa_m2c_sweep_sp2p4_byte
 #define DestroyArray target_020b6020
-#define DestructBlockBase_02019878 target_02019878
-#define ResetChannelManagerSlots target_02019f64
+#define DestructMpSysRecvHandle target_02019878
+#define DestructMpSRHandleBase target_02018698
 #define OperatorDelete_02002878 target_02002878
+#define ResetChannelManagerSlots target_02019f64
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef s32 M2C_UNK;
+#include "wwdiy/multiplayer_calls.h"
 
- OperatorDelete_02002878();
- ChannelBaseDestructor_02018698();
- ResetChannelManagerSlots();
- DestroyArray();
-extern M2C_UNK target_020c09b8;
-s32 DestructBlockBase_02019878();
+void OperatorDelete_02002878(void *memory);
+void DestroyArray(void *array, int count, int size, void *destruct);
+MpSRHandle *DestructMpSysRecvHandle(MpSRHandle *handle); /* CSysRecvHandle's destructor */
+extern void *target_020c09b8[];
+#define gMpSRMgrVtable target_020c09b8
 
-/* Older version, not used by the build: the current source of this function is src/typed/usa/mw_calls_typed_main_usa_300_1_arm.c. */
-M2C_UNK ** DestructMpSRMgr(M2C_UNK **arg0) {
-    *arg0 = &target_020c09b8;
-    ResetChannelManagerSlots();
-    DestroyArray(((void *)arg0) + 0xF54, 0x10, 0x5C, DestructBlockBase_02019878);
-    DestroyArray(((void *)arg0) + 0x994, 0x10, 0x5C, DestructBlockBase_02019878);
-    ChannelBaseDestructor_02018698(((void *)arg0) + 0x944);
-    ChannelBaseDestructor_02018698(((void *)arg0) + 0x8F4);
-    return arg0;
+/* CMpSRMgr's destructor. Older version, not used by the build: the current
+ * source is mw_calls_typed_main_usa_300_1_arm.c. */
+MpSRMgr *DestructMpSRMgr(MpSRMgr *manager)
+{
+    manager->vtable = gMpSRMgrVtable;
+    ResetChannelManagerSlots(manager);
+    DestroyArray(manager->recordReceivers14, MP_MAX_PEERS, sizeof(MpSysRecvHandle),
+                 DestructMpSysRecvHandle);
+    DestroyArray(manager->recordReceivers, MP_MAX_PEERS, sizeof(MpSysRecvHandle),
+                 DestructMpSysRecvHandle);
+    DestructMpSRHandleBase(&manager->recordSender14.send.base);
+    DestructMpSRHandleBase(&manager->recordSender.send.base);
+    return manager;
 }
 
-M2C_UNK ** DestroyChannelManager(M2C_UNK **arg0) {
-    *arg0 = &target_020c09b8;
-    ResetChannelManagerSlots();
-    DestroyArray(((void *)arg0) + 0xF54, 0x10, 0x5C, DestructBlockBase_02019878);
-    DestroyArray(((void *)arg0) + 0x994, 0x10, 0x5C, DestructBlockBase_02019878);
-    ChannelBaseDestructor_02018698(((void *)arg0) + 0x944);
-    ChannelBaseDestructor_02018698(((void *)arg0) + 0x8F4);
-    OperatorDelete_02002878(arg0);
-    return arg0;
+/* CMpSRMgr's deleting destructor. */
+MpSRMgr *DeleteMpSRMgr(MpSRMgr *manager)
+{
+    manager->vtable = gMpSRMgrVtable;
+    ResetChannelManagerSlots(manager);
+    DestroyArray(manager->recordReceivers14, MP_MAX_PEERS, sizeof(MpSysRecvHandle),
+                 DestructMpSysRecvHandle);
+    DestroyArray(manager->recordReceivers, MP_MAX_PEERS, sizeof(MpSysRecvHandle),
+                 DestructMpSysRecvHandle);
+    DestructMpSRHandleBase(&manager->recordSender14.send.base);
+    DestructMpSRHandleBase(&manager->recordSender.send.base);
+    OperatorDelete_02002878(manager);
+    return manager;
 }
-

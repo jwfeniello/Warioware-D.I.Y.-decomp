@@ -12,7 +12,7 @@ extern "C" void SetControlVisibility(void *, int);
  * pieces get the y of the last one, its ends sit 8 pixels outside it, and
  * thumbTravel is what is left down to BOARD_THUMB_TRAVEL_END. The second
  * loop reads and writes the sprites one index lower than the first, as
- * the retail code does; PositionMenuScrollBar sets them again from thumbY
+ * the retail code does; PositionBoardScrollBar sets them again from thumbY
  * every frame. */
 extern "C" void SizeMenuScrollBar(MessageBoard *board) {
   if (board->threadCount < BOARD_PAGE_ROWS + 1) {

@@ -11,9 +11,11 @@
 #define LoadEditorTimelineTilemapA_021f82e4 target_021f82e4
 #define SetEntryAnimation target_02011960
 #define LoadEditorTimelineTilemapB_021f8378 target_021f8378
+#define OpenEditorSetupConfirmation_data_0220ddb0 target_0220ddb0
 #define DrawWinGroupText target_021f33e4
+#define OpenEditorSetupConfirmation_data_0220dcb0 target_0220dcb0
 #define QueueTileLayerUpload target_020168f8
-#define SlideEditorListPanels target_021fbc8c
+#define PlaceEditorListPanels target_021fbc8c
 #define ShowSlidingEditorControl_022033b4 target_022033b4
 /* NAMES END */
 typedef unsigned char u8;
@@ -28,8 +30,8 @@ extern "C" {
 extern u8 gMessageBank;
 /* Two layout tables (EditorButtonLayout, 0x40 bytes an entry); the
  * relocations name these two symbols. */
-extern u8 target_0220dcb0;
-extern u8 target_0220ddb0;
+extern u8 OpenEditorSetupConfirmation_data_0220dcb0;
+extern u8 OpenEditorSetupConfirmation_data_0220ddb0;
 extern int gEditLock;  /* edit permission: 1 nothing may be edited */
 int GetMessageString(u8 *, int);
 int SetControlVisibility(EditorControl *, int);
@@ -45,7 +47,7 @@ int DrawWinGroupText(MicrogameEditor *, int, int rows, int);
 int LoadEditorPanelTiles_Surface25A0(MicrogameEditor *, int, int, int row, int rows);
 int LoadEditorTimelineTilemapA_021f82e4(MicrogameEditor *);
 int LoadEditorTimelineTilemapB_021f8378(MicrogameEditor *);
-int SlideEditorListPanels(MicrogameEditor *, int, int);
+int PlaceEditorListPanels(MicrogameEditor *, int, int);
 int ShowSlidingEditorControl_022033b4(MicrogameEditor *, EditorPanel *, int reverse, int horizontal);
 /* Probably IsRuleItemLocked / IsWinConditionsLocked (renames file). */
 int target_02206510(MicrogameEditor *, int object, int rule, int item);
@@ -58,9 +60,9 @@ int target_02206698(MicrogameEditor *);
 #define ROW_MARKER_A confirmRowMarkers[0]
 #define ROW_MARKER_B confirmRowMarkers[1]
 /* The layout y of toolbar [15], [16] and [17]. */
-#define TOOLBAR15_LAYOUT_Y (*(s16 *)((u8 *)&target_0220dcb0 + 0xC4))
-#define TOOLBAR16_LAYOUT_Y (*(s16 *)((u8 *)&target_0220ddb0 + 4))
-#define TOOLBAR17_LAYOUT_Y (*(s16 *)((u8 *)&target_0220ddb0 + 0x44))
+#define TOOLBAR15_LAYOUT_Y (*(s16 *)((u8 *)&OpenEditorSetupConfirmation_data_0220dcb0 + 0xC4))
+#define TOOLBAR16_LAYOUT_Y (*(s16 *)((u8 *)&OpenEditorSetupConfirmation_data_0220ddb0 + 4))
+#define TOOLBAR17_LAYOUT_Y (*(s16 *)((u8 *)&OpenEditorSetupConfirmation_data_0220ddb0 + 0x44))
 /* List rows: 3 tile rows per item; 17 rows shown, 14 when the toolbar
  * moves up. */
 #define LIST_ROWS 0x11
@@ -368,5 +370,5 @@ extern "C" void OpenEditorSetupConfirmation(MicrogameEditor *editor, s32 refresh
   }
   ShowSlidingEditorControl_022033b4(editor, &editor->confirmPanel, refresh, 1);
   QueueTileLayerUpload(editor->tileGraphics[1]);
-  SlideEditorListPanels(editor, 0, 0);
+  PlaceEditorListPanels(editor, 0, 0);
 }

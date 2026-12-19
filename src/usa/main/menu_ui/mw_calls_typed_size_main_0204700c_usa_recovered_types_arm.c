@@ -71,7 +71,7 @@
 #define ScriptCmdShopSpeaker target_0204be90
 #define ScriptCmdEnterName target_0204bf48
 #define ScriptCmdBlockKeys target_0204bff0
-#define ScriptCmdShowControl target_0204c4ec
+#define ScriptCmdShowMask target_0204c4ec
 /* NAMES END */
 #include "wwdiy/event_script.h"
 
@@ -146,7 +146,7 @@ u8 ScriptCmdWindowMessage();
 u8 ScriptCmdShopSpeaker();
 u8 ScriptCmdEnterName();
 u8 ScriptCmdBlockKeys();
-u8 ScriptCmdShowControl();
+u8 ScriptCmdShowMask();
 u8 ScriptCmdChangeScene();
 u8 ScriptCmdChoice();
 void EndTutorialScript();
@@ -191,7 +191,7 @@ u8 ExecuteScriptCommand(EventProc *proc, unsigned int operation) {
         result = ScriptCmdMask(proc);
         break;
     case SCRIPT_OP_SHOW_MASK:
-        result = ScriptCmdShowControl(proc, proc->mask);
+        result = ScriptCmdShowMask(proc, proc->mask);
         break;
     case SCRIPT_OP_MASK_WINDOW:
         result = ScriptCmdMaskWindow(proc);

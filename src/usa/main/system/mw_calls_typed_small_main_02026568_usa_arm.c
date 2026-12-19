@@ -1,196 +1,232 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define GetInnerFieldFAC main_02026568_usa
-#define GetInnerField94 main_020265a4_usa
-#define Transfer_GetField9C main_020265c0_usa
-#define TransferCommitFriendCode main_02026674_usa_call
-#define LookUpSaveRecordSlot main_0202669c_usa_call
-#define Transfer_GetByte31E4 main_020266f4_usa_body
-#define Transfer_GetByte31E7 main_02026714_usa_body
-#define SetTransferFlag314B main_02026724_usa_body
-#define SetPendingRequest main_02026748_usa_body
-#define RequestWithFlag main_02026764_usa_call
-#define Transfer_GetWord31E8 main_02026780_usa_body
-#define SetTransferRequest15D main_02026790_usa_body
-#define SetTransferRequest16C main_020267b0_usa_body
-#define Transfer_GetByte31F7 main_020267f0_usa_body
-#define SetTransferFlag317E main_02026800_usa_body
-#define DestructLidStateHolder main_020268fc_usa_call
-#define SetByteFlagTrue main_02026df8_usa
-#define SetByteFlagFalse main_02026e04_usa
-#define ConstructStreamBase main_02027398_usa_body
+#define Transfer_GetEventNotice main_02026568_usa
+#define Transfer_GetPendingFriend main_020265a4_usa
+#define Transfer_GetOwnFriendCode main_020265c0_usa
+#define Transfer_AddFriendCode main_02026674_usa_call
+#define Transfer_AddFriendRecord main_0202669c_usa_call
+#define Transfer_IsDownloadRunning main_020266f4_usa_body
+#define Transfer_HasDownloadFailed main_02026714_usa_body
+#define Transfer_ClearDownloadFailed main_02026724_usa_body
+#define RequestDownloadAttributes main_02026748_usa_body
+#define Transfer_RequestFileCount main_02026764_usa_call
+#define Transfer_GetFileCount main_02026780_usa_body
+#define Transfer_RequestFileList main_02026790_usa_body
+#define Transfer_RequestFile main_020267b0_usa_body
+#define Transfer_HasStorageFailed main_020267f0_usa_body
+#define Transfer_ClearStorageFailed main_02026800_usa_body
+#define ConstructLid main_020268fc_usa_call
+#define OnBeforeLidSleep main_02026df8_usa
+#define OnAfterLidSleep main_02026e04_usa
+#define ConstructCompositeInPlace main_02027398_usa_body
 #define DoNothing_02027bb4 main_02027bb4_usa_call
 #define DrawGameApp main_02027d14_usa_body
 #define ClearGameAppFrameReady main_02027d28_usa
-#define CommitFriendCodeEntry target_020220cc
-#define FindOrInsertSaveRecordEntry target_02022154
+#define AddFriendByCodeNow target_020220cc
+#define AddFriendNow target_02022154
 #define InitLidState target_0202695c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/scene_manager.h"
+#include "wwdiy/transfer_worker.h"
 
-extern int CommitFriendCodeEntry();
-extern int FindOrInsertSaveRecordEntry();
-extern int target_02026748();
-extern int InitLidState();
+int AddFriendByCodeNow(TransferWorker *worker, unsigned long long friendCode, int *outIndex,
+                          int index, unsigned char probe);
+int AddFriendNow(TransferWorker *worker, const TransferFriend *record, int *outIndex,
+                                int index, unsigned char probe);
+/* RequestDownloadAttributes, below. */
+void target_02026748(TransferWorker *worker, int attribute1, int attribute2, int attribute3);
+void InitLidState(LidState *lid);
 
-u32 GetInnerFieldFAC(u32 arg0)
+/* ---- The Wi-Fi Connection worker, as the Center uses it -----------------
+ * The Center has a holder of the worker (GetTransferContext) and passes it to
+ * these. The "status" fields are the copy the worker publishes at each
+ * update, the "req" fields the requests it picks up at the next one. */
+
+/* The notice of the first waiting event (enum TransferNotice): the question or
+ * message of the connection dialogue to show. */
+int Transfer_GetEventNotice(TransferWorker **holder)
 {
-    u32 v0 = *(volatile u32 *)arg0;
-    u32 v1 = *(volatile u32 *)(v0 + 0xfacu);
-    return v1;
+  return (*holder)->eventValue[0];
 }
 
-u32 GetInnerField94(u32 arg0)
+/* The friend being registered (TransferWorker.pendingFriend). */
+TransferFriend *Transfer_GetPendingFriend(TransferWorker **holder)
 {
-    u32 v0 = *(volatile u32 *)arg0;
-    u32 v1 = *(volatile u32 *)(v0 + 0x94u);
-    return v1;
+  return (*holder)->pendingFriend;
 }
 
-u32 Transfer_GetField9C(u32 arg0)
+/* The player's own friend code, 0 until there is one. */
+unsigned long long Transfer_GetOwnFriendCode(TransferWorker **holder)
 {
-    u32 v0 = *(volatile u32 *)arg0;
-    u32 v1 = *(volatile u32 *)(v0 + 0x9cu);
-    u32 v2 = *(volatile u32 *)(v0 + 0xa0u);
-    return v1;
+  return (*holder)->ownFriendKey;
 }
 
-int  TransferCommitFriendCode(int *a1, int a2, int a3, int a4, int a5, unsigned char a6)
+/* Registers the friend code the player typed. `index` is the place in the
+ * friend list; `outIndex`, if given, gets the one used; with `probe` set it
+ * only checks and writes nothing. Returns enum TransferFriendResult. */
+int Transfer_AddFriendCode(TransferWorker **holder, unsigned long long friendCode, int *outIndex,
+                             int index, unsigned char probe)
 {
-  return CommitFriendCodeEntry(*a1, a2, a3, a4, a5, a6);
+  return AddFriendByCodeNow(*holder, friendCode, outIndex, index, probe);
 }
 
-int  LookUpSaveRecordSlot(int *a1, int a2, int a3, int a4, unsigned char a5)
+/* The same for the friend record of a system met over local wireless. */
+int Transfer_AddFriendRecord(TransferWorker **holder, const TransferFriend *record, int *outIndex,
+                         int index, unsigned char probe)
 {
-  return FindOrInsertSaveRecordEntry(*a1, a2, a3, a4, a5);
+  return AddFriendNow(*holder, record, outIndex, index, probe);
 }
 
-int  Transfer_GetByte31E4(int a1)
+/* -- the download library (the NinSoft Store's games and the design
+ *    challenges) -- */
+
+/* Whether it is running. */
+int Transfer_IsDownloadRunning(TransferWorker **holder)
 {
-  return *(unsigned char *)(*(u32 *)a1 + 12772);
+  return (*holder)->statusOperationBRunning;
 }
 
-int  Transfer_GetByte31E7(int a1)
+/* Whether a request failed; it stays set until the game clears it with
+ * Transfer_ClearDownloadFailed. */
+int Transfer_HasDownloadFailed(TransferWorker **holder)
 {
-  return *(unsigned char *)(*(u32 *)a1 + 12775);
+  return (*holder)->statusNdFailed;
 }
 
-int  SetTransferFlag314B(u32 *a1)
+/* Clears that note. */
+void Transfer_ClearDownloadFailed(TransferWorker **holder)
 {
-  int result;
-
-  result = *a1 + 12288;
-  *(u8 *)(result + 331) = 1;
-  return result;
+  (*holder)->reqClearNdFailed = 1;
 }
 
-int  SetPendingRequest(int a1, int a2, int a3, int a4)
+/* Choose the files the next requests are about, by the three attributes the
+ * server keeps of each file. */
+void RequestDownloadAttributes(TransferWorker *worker, int attribute1, int attribute2, int attribute3)
 {
-  int result;
-
-  result = a1 + 12288;
-  *(u8 *)(result + 333) = 1;
-  *(u32 *)(result + 336) = a2;
-  *(u32 *)(result + 340) = a3;
-  *(u32 *)(result + 344) = a4;
-  return result;
+  worker->reqNdSetAttributes = 1;
+  worker->reqOperationB1Args[0] = attribute1;
+  worker->reqOperationB1Args[1] = attribute2;
+  worker->reqOperationB1Args[2] = attribute3;
 }
 
-int  RequestWithFlag(int *a1, int a2, int a3, int a4)
+/* Ask how many files have the three attributes. */
+void Transfer_RequestFileCount(TransferWorker **holder, int attribute1, int attribute2, int attribute3)
 {
-  int v4;
+  TransferWorker *worker = *holder;
 
-  v4 = *a1;
-  *(u8 *)(v4 + 12636) = 1;
-  return target_02026748(v4, a2, a3, a4);
+  worker->reqNdCount = 1;
+  target_02026748(worker, attribute1, attribute2, attribute3);
 }
 
-int  Transfer_GetWord31E8(int a1)
+/* The answer: the number of files. */
+int Transfer_GetFileCount(TransferWorker **holder)
 {
-  return *(u32 *)(*(u32 *)a1 + 12776);
+  return (*holder)->statusNdCount;
 }
 
-int  SetTransferRequest15D(u32 *a1, int a2, int a3, int a4)
+/* Ask for the list entries of `count` files, from the `first`, into `files`. */
+void Transfer_RequestFileList(TransferWorker **holder, int files, int first, int count)
 {
-  int result;
+  TransferWorker *worker = *holder;
 
-  result = *a1 + 12288;
-  *(u8 *)(result + 349) = 1;
-  *(u32 *)(result + 352) = a2;
-  *(u32 *)(result + 356) = a3;
-  *(u32 *)(result + 360) = a4;
-  return result;
+  worker->reqNdList = 1;
+  worker->reqOperationB3Args[0] = files;
+  worker->reqOperationB3Args[1] = first;
+  worker->reqOperationB3Args[2] = count;
 }
 
-int  SetTransferRequest16C(u32 *a1, int a2, int a3, int a4)
+/* Download the file of a list entry into `buffer`. */
+void Transfer_RequestFile(TransferWorker **holder, int file, int buffer, int size)
 {
-  int result;
+  TransferWorker *worker = *holder;
 
-  result = *a1 + 12288;
-  *(u8 *)(result + 364) = 1;
-  *(u32 *)(result + 368) = a2;
-  *(u32 *)(result + 372) = a3;
-  *(u32 *)(result + 376) = a4;
-  return result;
+  worker->reqNdFile = 1;
+  worker->reqOperationB4Args[0] = file;
+  worker->reqOperationB4Args[1] = buffer;
+  worker->reqOperationB4Args[2] = size;
 }
 
-int  Transfer_GetByte31F7(int a1)
+/* -- the online storage (the Warehouse) -- */
+
+/* Whether a storage request failed, until the game clears it with the
+ * next. */
+int Transfer_HasStorageFailed(TransferWorker **holder)
 {
-  return *(unsigned char *)(*(u32 *)a1 + 12791);
+  return (*holder)->statusStorageFailed;
 }
 
-int  SetTransferFlag317E(u32 *a1)
+/* Clears that note. */
+void Transfer_ClearStorageFailed(TransferWorker **holder)
 {
-  int result;
-
-  result = *a1 + 12288;
-  *(u8 *)(result + 382) = 1;
-  return result;
+  (*holder)->reqClearStorageFailed = 1;
 }
 
-int  DestructLidStateHolder(int a1)
+/* ---- The lid ---- */
+
+/* The static constructor of gLid. */
+LidHolder *ConstructLid(LidHolder *holder)
 {
-  InitLidState();
-  return a1;
+  InitLidState(&holder->lid);
+  return holder;
 }
 
-void SetByteFlagTrue(u32 arg0)
+/* The sleep callbacks of gLid: LidState.screensOff is set before the system
+ * sleeps and cleared after it wakes up. */
+void OnBeforeLidSleep(unsigned char *screensOff)
 {
-    *(volatile u8 *)arg0 = 1u;
+  *screensOff = 1;
 }
 
-void SetByteFlagFalse(u32 arg0)
+/* After waking up. */
+void OnAfterLidSleep(unsigned char *screensOff)
 {
-    *(volatile u8 *)arg0 = 0u;
+  *screensOff = 0;
 }
 
-int * ConstructStreamBase(int *result, int *a2)
-{
-  int v2;
+/* ---- The application ---- */
 
-  v2 = *a2;
-  *result = *a2;
-  *(int *)((char *)result + *(u32 *)(v2 - 12)) = a2[1];
-  result[1] = 0;
-  result[2] = 0;
-  result[3] = 0;
-  return result;
+/* IComposite, the base class of the application object and the scenes: a task
+ * with a list of children. */
+typedef struct Composite {
+  int *vtable;
+  PointerVector children;          /* 0x04 */
+} Composite;
+/* The vtables it has while a derived class is being built. */
+typedef struct BaseVtables {
+  int *own;
+  int *task;                       /* for the virtual base */
+} BaseVtables;
+
+/* Its constructor when it runs as part of a derived class's: no children. The
+ * derived class builds the Task itself. */
+Composite *ConstructCompositeInPlace(Composite *object, BaseVtables *vtables)
+{
+  object->vtable = vtables->own;
+  TASK_OF(object)->vtable = vtables->task;
+  object->children.data = 0;
+  object->children.size = 0;
+  object->children.capacity = 0;
+  return object;
 }
 
+/* Empty; the Center calls it when it starts a transfer mode and when it opens
+ * a received item, for a purpose that is not left in the game. */
 void DoNothing_02027bb4(void)
 {
 }
 
-int  DrawGameApp(int a1)
+typedef void (*AppMethod)(GameApp *);
+#define APP_DRAW_CHILDREN 10       /* virtual slot: DispatchCollectionItems */
+
+/* The application's drawing (slot 11): draws its children, that is, the scene
+ * manager with the scene on it. */
+void DrawGameApp(GameApp *app)
 {
-  return (*(int ( **)(int))(*(u32 *)a1 + 40))(a1);
+  (*(AppMethod **)app)[APP_DRAW_CHILDREN](app);
 }
 
-void ClearGameAppFrameReady(u32 arg0)
+/* Called by the VBlank interrupt: the frame the main loop finished has been
+ * taken. */
+void ClearGameAppFrameReady(GameApp *app)
 {
-    *(volatile u8 *)(arg0 + 0x1du) = 0u;
+  app->frameReady = 0;
 }

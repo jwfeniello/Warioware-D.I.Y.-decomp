@@ -11,8 +11,8 @@
 #define gArrangementLayout target_0220b5dc
 #define SetEntryAnimation target_02011960
 #define PlaceDisplayObject target_0200ef44
-#define GetAbsoluteX target_0200eed4
-#define GetAbsoluteY target_0200eeec
+#define GetDisplayObjectX target_0200eed4
+#define GetDisplayObjectY target_0200eeec
 /* NAMES END */
 #include "generated/prompt_positions.h"
 #include "wwdiy/music_editor.h"
@@ -25,8 +25,8 @@ extern int gArrangementSelectedSlot; /* selected slot */
 void MoveDisplayObjectTo(MusicWidget *, short, short, unsigned short, int),
     SetEntryAnimation(MusicWidget *, int, int), SetControlVisibility(MusicWidget *, int),
     PlaceDisplayObject(MusicWidget *, short, short);
-short GetArrangementBarY(ArrangementScene *, int), GetAbsoluteX(MusicWidget *),
-    GetAbsoluteY(MusicWidget *);
+short GetArrangementBarY(ArrangementScene *, int), GetDisplayObjectX(MusicWidget *),
+    GetDisplayObjectY(MusicWidget *);
 unsigned short *GetTouchPosition(u8 *);
 }
 
@@ -58,8 +58,8 @@ extern "C" void DragArrangementPattern_021f0e64(ArrangementScene *scene) {
   int x = GetTouchPosition(gTouchInput)[0] - scene->grabX, y = GetTouchPosition(gTouchInput)[1] - scene->grabY;
   MoveDisplayObjectTo(BAR(gArrangementSelectedSlot), x, y, 0, 4);
   int found = 0, move = 1;
-  int cx = GetAbsoluteX(DROP_MARKER);
-  int cy = GetAbsoluteY(DROP_MARKER);
+  int cx = GetDisplayObjectX(DROP_MARKER);
+  int cy = GetDisplayObjectY(DROP_MARKER);
   int xx;
   for (int i = 0; i < (u8)gMusicSong->pattern_slots; ++i) {
     xx = gArrangementLayout[ARRANGE_SLOT_WIDGETS + i].x - 10;

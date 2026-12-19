@@ -1,5 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define _DWCi_MOVPrepare ov030_02241000_usa_m2c_sweep_sp2p4_natural
+#define dwc_moveid_JudgeConnectableChild ov030_022419a8_usa_m2c_sweep_sp2p4_natural
 #define MemCopyAsm target_020956d8
+#define DWCi_MOV_MBP_GetChildInfo target_0223fbb8
+#define DWCi_MOV_MBP_GetPlayerNo target_0223fbec
 #define WM_GetNextTgid target_0209ede8
 /* NAMES END */
 typedef unsigned int u32;
@@ -12,11 +16,11 @@ typedef signed char s8;
  MemCopyAsm();
  target_02240528();
 extern void *target_022557cc;
-s32 target_0223fbb8();
-s32 target_0223fbec();
+s32 DWCi_MOV_MBP_GetChildInfo();
+s32 DWCi_MOV_MBP_GetPlayerNo();
 u16 WM_GetNextTgid();
 
-void ov030_02241000_usa_m2c_sweep_sp2p4_natural(void) {
+void _DWCi_MOVPrepare(void) {
     target_02240528(M2C_FIELD(target_022557cc, s32 *, 0xAC8));
     M2C_FIELD(target_022557cc, s8 *, 0xA90) = 1;
     M2C_FIELD(target_022557cc, u16 *, 0x648) = WM_GetNextTgid();
@@ -26,14 +30,14 @@ void ov030_02241000_usa_m2c_sweep_sp2p4_natural(void) {
     M2C_FIELD(target_022557cc, u16 *, 0x648) = (u16) (M2C_FIELD(target_022557cc, u16 *, 0x648) + 1);
 }
 
-s32 ov030_022419a8_usa_m2c_sweep_sp2p4_natural(s32 arg0) {
+s32 dwc_moveid_JudgeConnectableChild(s32 arg0) {
     s32 temp_r0;
 
-    temp_r0 = target_0223fbec(arg0 + 0xA);
+    temp_r0 = DWCi_MOV_MBP_GetPlayerNo(arg0 + 0xA);
     if (temp_r0 == 0) {
         return 0;
     }
-    M2C_FIELD((target_022557cc + ((temp_r0 - 1) * 4)), s32 *, 0xAA0) = target_0223fbb8();
+    M2C_FIELD((target_022557cc + ((temp_r0 - 1) * 4)), s32 *, 0xAA0) = DWCi_MOV_MBP_GetChildInfo();
     return 1;
 }
 

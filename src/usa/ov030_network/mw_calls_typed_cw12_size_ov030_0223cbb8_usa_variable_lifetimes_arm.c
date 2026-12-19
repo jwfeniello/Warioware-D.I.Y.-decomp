@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWCi_SETTINGlSetRaku ov030_0223cbb8_usa_variable_lifetimes
 #define MI_CpuFill8 target_0209561c
 #define MemCopyAsm target_020956d8
 #define SaveNetworkProfile target_0223cadc
@@ -16,7 +17,7 @@ typedef s32 M2C_UNK;
  SaveNetworkProfile();
 extern void *target_022557a8;
 
-void ov030_0223cbb8_usa_variable_lifetimes(void *arg0) {
+void DWCi_SETTINGlSetRaku(void *arg0) {
     M2C_UNK var_r5;
     s32 temp_r0;
     void *var_r8;

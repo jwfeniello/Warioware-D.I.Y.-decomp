@@ -15,7 +15,7 @@
 #define CurrentGame target_021cb850               // loaded microgame data
 #define EditorCallbacks target_0220b5e0           // member callback table
 #define RestartControlAnimation target_0200f274
-#define SetPromptTextImmediate target_02039814
+#define ShowBarTextThenDefault target_02039814
 #define MoveDisplayObjectToObject target_0200f144
 #define SetEntryAnimation target_02011960
 #define PositionEditorPanel target_02204278
@@ -29,7 +29,7 @@
 extern "C" {
 extern u8 *CurrentGame;
 extern u8 EditorCallbacks[];
-void RestartControlAnimation(u8 *, int), SetPromptTextImmediate(u8 *, int),
+void RestartControlAnimation(u8 *, int), ShowBarTextThenDefault(u8 *, int),
     MoveDisplayObjectToObject(u8 *, u8 *, int, int), SetEntryAnimation(u8 *, int, int),
     PositionEditorPanel(u8 *, MemberCallbackRecord);
 int IsObjectRuleSlotUsed(u8 *game, int object, int rule),

@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateCanvasEdgeScroll ov017_021e69cc_usa_Function
-#define GetTouchYRelative_021e5dbc target_021e5dbc
+#define GetCanvasTouchY target_021e5dbc
 #define _s32_div_f target_020b3f68
 #define ClampInt_021e4664 target_021e4664
 #define gKeyInput target_020c975c
@@ -23,7 +23,7 @@ s32 GetClampedCanvasX(u8 *o, int v);
 s32 GetClampedCanvasY(u8 *o, int v);
 s32 ViewToCanvasX(u8 *o, int v);
 s32 ViewToCanvasY(u8 *o, int v);
-int GetTouchYRelative_021e5dbc(u8 *p, int k);
+int GetCanvasTouchY(u8 *p, int k);
 int _s32_div_f(int num, int den);
 void ClampInt_021e4664(s32 *v, s32 lo, s32 hi);
 
@@ -36,6 +36,10 @@ extern u8 gKeyInput[];
 #define STATE O32(0x1cd94)
 #define XARG(p, k) ((s16)(*GetTouchHistoryEntry(gTouchInput, (k)) - *(s16 *)((p) + 0x10)))
 
+/* While the stylus drags on the canvas: sets the scroll direction when it
+ * passes the edge of the shown part, and moves the second corner of the
+ * shape, the stamp or the lifted selection to it. With L or R held a
+ * selection moves in steps of 8 pixels. */
 extern "C" void UpdateCanvasEdgeScroll(u8 *o, u8 *p)
 {
     int k;
@@ -45,7 +49,7 @@ extern "C" void UpdateCanvasEdgeScroll(u8 *o, u8 *p)
         return;
     k = p[0x1e];
     x = GetClampedCanvasX(o, XARG(p, k));
-    y = GetClampedCanvasY(o, GetTouchYRelative_021e5dbc(p, k));
+    y = GetClampedCanvasY(o, GetCanvasTouchY(p, k));
     sc = O32(0x1dd84);
     w = sc * O32(0x1dd5c);
     if (w > O32(0x1dddc))
@@ -82,7 +86,7 @@ extern "C" void UpdateCanvasEdgeScroll(u8 *o, u8 *p)
     case 2:
     case 17:
         O32(0x1dda8) = ViewToCanvasX(o, XARG(p, k));
-        O32(0x1ddac) = ViewToCanvasY(o, GetTouchYRelative_021e5dbc(p, k));
+        O32(0x1ddac) = ViewToCanvasY(o, GetCanvasTouchY(p, k));
         return;
     case 4:
     case 8: case 9: case 10: case 11: case 12: case 13: case 14: case 15: case 16:

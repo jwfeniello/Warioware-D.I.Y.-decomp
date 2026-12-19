@@ -3,6 +3,7 @@
 #define DrawBoardText target_02201974
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
+#define DrawNoticePage_data_02208454 target_02208454
 #define FreeTextStringBuffer target_0200c05c
 #define InitTextStringBuffer target_0200c034
 #define QueueCanvasToVram target_01ff87cc
@@ -11,7 +12,7 @@
 #define ExpandTextMarkers target_0200c084
 /* NAMES END */
 #include "wwdiy/center_calls.h"
-extern const char target_02208454[];       /* "2" */
+extern const char DrawNoticePage_data_02208454[];       /* "2" */
 extern const char target_02208450[];       /* "%d" */
 void *FreeTextStringBuffer(MenuTextBuffer *buffer);
 void InitTextStringBuffer(MenuTextBuffer *buffer);
@@ -38,7 +39,7 @@ void DrawNoticePage(CenterScene *scene, int title, int text) {
   InitTextStringBuffer(&pageText);
   snprintf(number, 0x10U, target_02208450, scene->noticePage + 1);
   SetMessageArg(&pageText, 6, number);
-  SetMessageArg(&pageText, 7, target_02208454);
+  SetMessageArg(&pageText, 7, DrawNoticePage_data_02208454);
   ExpandTextMarkers(&pageText, GetMessageString(gMessageBank, CENTER_MESSAGE(0x99)));  /* "{6} / {7}" */
   DrawBoardText(scene, pageText.text, 0x80, 0x96, TEXT_PAGE, 2);
   FreeTextStringBuffer(&pageText);

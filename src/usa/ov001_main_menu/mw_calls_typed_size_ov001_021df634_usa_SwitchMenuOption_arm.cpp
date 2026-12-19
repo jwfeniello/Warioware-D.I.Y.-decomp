@@ -16,7 +16,7 @@
 typedef unsigned char u8;
 extern "C" {
 extern int gMainMenuSelection;
-/* data_ov001_021e0f54: the files SetRomDirectory loads (Menu/MainMenu);
+/* str_Menu_MainMenu: the files SetRomDirectory loads (Menu/MainMenu);
  * 021e0650, 021e0664 and 021e0678: per option, the zoomed picture's
  * characters, tilemap and palette for the sub screen's affine BGs. */
 extern u8 target_021e0f54[], *target_021e0650[], *target_021e0664[], *target_021e0678[];

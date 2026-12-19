@@ -2,7 +2,7 @@
 #define UpdateChannelGameInfo main_020208ec_usa_relations_v0
 #define WM_SetGameInfo target_020a0924
 #define RaiseMpError target_0201ef74
-#define Wireless_HandleChannelReplyFlags target_0201ff44
+#define Wireless_OnSetGameInfo target_0201ff44
 #define MemCopyAsm target_020956d8
 /* NAMES END */
 typedef unsigned int u32;
@@ -34,7 +34,7 @@ struct WirelessChannel {
 };
 s32 WM_SetGameInfo(s32, s32 *, u32, s32, u16, u8);
 void RaiseMpError(struct WirelessChannel *, s32);
-void Wireless_HandleChannelReplyFlags(void *);
+void Wireless_OnSetGameInfo(void *);
 void MemCopyAsm(void *, u32, u32);
 
 /* Sends the channel's beacon game info with WM_SetGameInfo when it has
@@ -71,7 +71,7 @@ void UpdateChannelGameInfo(struct WirelessChannel *channel) {
         channel->setAgain = 0;
         tgid = *(u16 *)(channel->gameInfoSource + 0xC);
         attribute = flags;
-        if (WM_SetGameInfo((s32) Wireless_HandleChannelReplyFlags, (s32 *) channel->gameInfo, GAME_INFO_SIZE, channel->ggid, tgid, attribute) == WM_ERRCODE_OPERATING) {
+        if (WM_SetGameInfo((s32) Wireless_OnSetGameInfo, (s32 *) channel->gameInfo, GAME_INFO_SIZE, channel->ggid, tgid, attribute) == WM_ERRCODE_OPERATING) {
             channel->stagedChanged = 0;
             channel->entryChanged = 0;
             return;

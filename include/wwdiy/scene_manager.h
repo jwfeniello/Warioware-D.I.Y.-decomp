@@ -6,7 +6,7 @@
  * The scene manager itself (SceneManager, the stack of scene modes) is in
  * wwdiy/system.h. It asks its factory for the scene of a mode: the factory
  * is CGameSceneFactory (RTTI string at 0x020c0bec; base ISceneFactory), a
- * 4-byte object holding only its vtable (data_020c0c20):
+ * 4-byte object holding only its vtable (vtable_CGameSceneFactory):
  *   slot 0 CreateScene (0x02026e10)          load the overlays, build the scene
  *   slot 1 LeaveSceneMode (0x020273c0) a scene left: mode 7 runs
  *          ov005's 0x021e0aa8 first, then slot 2
@@ -15,7 +15,7 @@
  * CreateSceneManager (0x02027ff8) builds the factory and the manager.
  *
  * The application object is CGameApp (RTTI string at 0x020c0ba4,
- * ConstructGameApp 0x02027bb8, vtable data_020c0cbc). RunSceneLoop
+ * ConstructGameApp 0x02027bb8, vtable gGameAppVtable). RunSceneLoop
  * (0x02027d34) runs it forever: the soft reset, its update and draw, then
  * after the VBlank the display, DMA, palette, BG, OAM, key, wireless, lid,
  * touch and sound services.
@@ -129,7 +129,7 @@ SCENE_MANAGER_CHECK(sizeof(SceneObjectBase) == SCENE_SIZE_CENTER_8);
 /* CGameSceneFactory: only a vtable (see the top of this file). system.h
  * declares the tag. */
 struct SceneFactory {
-    const void *vtable;            /* data_020c0c20 */
+    const void *vtable;            /* vtable_CGameSceneFactory */
 };
 SCENE_MANAGER_CHECK(sizeof(struct SceneFactory) == 4);
 #define SCENE_MANAGER_SIZE 0xA8    /* sizeof(SceneManager), AttachSceneResource's allocation */
@@ -197,11 +197,11 @@ extern char SDK_OVERLAY_ov000_ID, SDK_OVERLAY_ov001_ID, SDK_OVERLAY_ov002_ID,
 
 /* ---- The application ---------------------------------------------------
  * CGameApp, 0x24 bytes and its Task as a virtual base at 0x20 (the Task
- * vtable data_020c0d10). Vtable slots seen: 2 InitGameStartup (start),
+ * vtable gGameAppTaskVtable). Vtable slots seen: 2 InitGameStartup (start),
  * 7 0x02001604 (the base update), 8 UpdateGameApp (update), 10
  * 0x02001750, 11 DrawGameApp (draw: calls slot 10). */
 typedef struct GameApp {
-    void *vtable;                  /* 0x00 data_020c0cbc */
+    void *vtable;                  /* 0x00 gGameAppVtable */
     unsigned char pad4[0x10 - 0x4];
     /* 0x10 the scene manager, a child of the app (CreateSceneManager). */
     SceneManager *manager;
@@ -269,8 +269,8 @@ typedef struct LidSleepCallback {
 } LidSleepCallback;
 typedef struct LidHolder {
     LidState lid;                  /* 0x00 */
-    LidSleepCallback beforeSleep;  /* 0x08 SetByteFlagTrue(&lid.screensOff) */
-    LidSleepCallback afterSleep;   /* 0x14 SetByteFlagFalse(&lid.screensOff) */
+    LidSleepCallback beforeSleep;  /* 0x08 OnBeforeLidSleep(&lid.screensOff) */
+    LidSleepCallback afterSleep;   /* 0x14 OnAfterLidSleep(&lid.screensOff) */
 } LidHolder;
 SCENE_MANAGER_FIELD(LidHolder, beforeSleep, 0x08);
 SCENE_MANAGER_FIELD(LidHolder, afterSleep, 0x14);

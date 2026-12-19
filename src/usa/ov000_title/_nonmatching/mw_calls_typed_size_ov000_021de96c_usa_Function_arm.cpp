@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateTitleSequence ov000_021de96c_usa_Function
-#define LoadTileResourceAt target_02008fac
+#define CopyWholeTilemap target_02008fac
 #define gBgLayers target_021a0ad0
 #define SetSpriteAnimationIndex target_0200aa2c
 #define ShowOpeningCaption target_021e126c
@@ -9,7 +9,7 @@
 #define SetTitleBrightnessDark target_021e1208
 #define LoadTitlePanelMainBg0 target_021e1058
 #define SetControlVisibility target_0200ea20
-#define SetAnimationIfChanged target_0200aa6c
+#define SetSpriteAnimationIfChanged target_0200aa6c
 #define LoadTitlePalette target_021e1d7c
 #define LoadTitlePanelMainBg1 target_021e1130
 #define gTouchInput target_020c97d8
@@ -19,7 +19,7 @@
 #define gPalettes target_021a0a6c
 #define LoadTitlePanelSubBg0 target_021e10c4
 #define QueueCanvasToVram target_01ff87cc
-#define StartInterpolationReversed target_0200c558
+#define InterpolateQuadraticOut target_0200c558
 #define gSubBg1 target_021a0b34
 #define gMainBg1 target_021a0ae4
 #define RandomRangeInclusive_01ff80b4 target_01ff80b4
@@ -31,20 +31,23 @@
 #define gTitleCallbacks target_021e2a20
 #define SetTitleBrightnessLight target_021e1228
 #define ScrollIntroScreenLayers target_021e1408
-#define SetSpritePosition_021e0834 target_021e0834
-#define ResetMenuSoundState target_02005f8c
+#define MoveTitleSprite target_021e0834
+#define StopMusic target_02005f8c
 #define InterpolateQuadratic target_0200c4e8
 #define FillTilemapRange target_02008e20
 #define gScreens target_020c94f4
+#define str_TitleO_NCLR target_021e33ec
+#define str_TitleO_NCGR_P target_021e33f8
+#define UpdateTitleSequence_data_021e1e68 target_021e1e68
 #define NextMicrogameRandomValue target_01ff8024
-#define AdvanceSequenceCounter target_02001c50
+#define AdvanceStepSequence target_02001c50
 #define LayoutTitleScreen target_021e16cc
 #define ScrollIntroBackgroundRows target_021e1948
 #define ShowTitle target_021e1a88
 #define LayoutIntroScreen target_021e1b7c
 #define PlayMusicOnce target_02005f30
-#define GetInputStateByte811 target_020059e0
-#define IsTouchDown target_020059d8
+#define WasTouchReleased target_020059e0
+#define WasTouchPressed target_020059d8
 #define GetPaletteIndexForTarget target_02007eb0
 #define LoadPaletteFile target_02007a58
 #define LoadObjCharFile target_0200aff0
@@ -58,10 +61,10 @@ typedef int s32;
 extern "C" {
 extern u8 gRandom[], gScreens[], target_021a0b20[],
     gBgLayers[], gSubBg1[], gMainBg1[], gSound[],
-    gPalettes[], gTouchInput[], target_021e33ec[], target_021e33f8[];
-extern s32 target_021e1e68[], gTitleCallbacks[];
+    gPalettes[], gTouchInput[], str_TitleO_NCLR[], str_TitleO_NCGR_P[];
+extern s32 UpdateTitleSequence_data_021e1e68[], gTitleCallbacks[];
 void NextMicrogameRandomValue(void *);
-void AdvanceSequenceCounter(void *, s32);
+void AdvanceStepSequence(void *, s32);
 int RandomRangeInclusive_01ff80b4(void *, int, int);
 void SetTitleBrightnessDark(u8 *, int, int);
 void SetTitleBrightnessLight(u8 *, int, int);
@@ -77,25 +80,25 @@ void LayoutTitleScreen(u8 *);
 void ScrollIntroBackgroundRows(u8 *);
 void ShowTitle(u8 *);
 void LayoutIntroScreen(u8 *);
-void SetSpritePosition_021e0834(void *, int, int);
+void MoveTitleSprite(void *, int, int);
 void QueueCanvasToVram(void *, int, int);
 void CopyTilemapRectangle(void *, int, int, int, int, void *, int, int);
-void ResetMenuSoundState(void *, int);
+void StopMusic(void *, int);
 void PlayMusicOnce(void *, int);
 int InterpolateQuadratic(int, int, int, int, int);
-int StartInterpolationReversed(int, int, int, int, int);
+int InterpolateQuadraticOut(int, int, int, int, int);
 int LinearInterpolate(int, int, int, int, int);
 void SetControlVisibility(void *, int);
 void UpdateSpriteImageMatrix(void *);
-void SetAnimationIfChanged(void *, int);
+void SetSpriteAnimationIfChanged(void *, int);
 void SetSpriteAnimationIndex(void *, int);
 void SetTilemapFormatAndSize(void *, int, int);
 void FillTilemapRange(void *, int);
-void LoadTileResourceAt(void *, int, void *);
+void CopyWholeTilemap(void *, int, void *);
 void PlaySoundEffect(void *, int);
 u16 *GetTouchPosition(void *);
-int GetInputStateByte811(void *);
-int IsTouchDown(void *);
+int WasTouchReleased(void *);
+int WasTouchPressed(void *);
 int GetPaletteIndexForTarget(int);
 void LoadPaletteFile(void *, void *, int);
 void LoadObjCharFile(int, void *, int, int);
@@ -110,18 +113,23 @@ typedef void (*VFunc)(void *, s32);
 #define G(o) (*(s32 *)(gScreens + (o)))
 #define P(o) (self + (o))
 #define STATE W(0x97fc)
-#define LIMIT target_021e1e68[STATE]
+#define LIMIT UpdateTitleSequence_data_021e1e68[STATE]
 #define SHOW(o, v) SetControlVisibility(self + (o), (v))
 #define SPR(i) (self + 0x2cc0 + (i) * 0x170)
 #define SPRH(i) (*(s16 *)(self + 0x2cd4 + (i) * 0x170))
 #define VBASE (*(s32 *)(*(u8 **)self - 0xc))
 #define STAR(i, o) (*(s32 *)(self + (i) * 0x18 + (o)))
 
+/* Vtable slot 5, every frame: the opening as a sequence of 16 steps
+ * (TitleScreen.sequence), each with its time limit. A step moves its layers
+ * and sprites and shows its captions by the time since it began, and at the
+ * limit sets up the pictures of the next one. Step 15 is the title itself.
+ * */
 extern "C" void UpdateTitleSequence(u8 *self) {
   s32 t;
   int i;
   NextMicrogameRandomValue(gRandom);
-  AdvanceSequenceCounter(self + 0x97fc, *(s32 *)(self + VBASE + 0x1c));
+  AdvanceStepSequence(self + 0x97fc, *(s32 *)(self + VBASE + 0x1c));
   t = W(0x9808) >> 12;
   switch ((unsigned)STATE) {
   case 0:
@@ -136,7 +144,7 @@ extern "C" void UpdateTitleSequence(u8 *self) {
     LoadTitlePalette(self, 0x24, 1);
     CopyTilemapRectangle(target_021a0b20, 0, 0, 0x20, 0x33, P(0x28f8), 0, 0);
     CopyTilemapRectangle(gBgLayers, 0, 0, 0x20, 0x33, P(0x28f8), 0, 0x18);
-    ResetMenuSoundState(gSound, 0);
+    StopMusic(gSound, 0);
     PlayMusicOnce(gSound, 0x14d);
     W(0x9800) = 1;
     break;
@@ -149,7 +157,7 @@ extern "C" void UpdateTitleSequence(u8 *self) {
     if (t < 0x10e && t > 0xb3)
       G(0xb8) = InterpolateQuadratic(t, 0xb3, 0x10e, 0, 0x67);
     if (t >= 0x10e && t < 0x18a)
-      G(0xb8) = StartInterpolationReversed(t, 0x10e, 0x18a, 0x67, 0xce);
+      G(0xb8) = InterpolateQuadraticOut(t, 0x10e, 0x18a, 0x67, 0xce);
     if (G(0xb8) > 0xce)
       G(0xb8) = 0xce;
     G(0x1e0) = G(0xb8);
@@ -191,7 +199,7 @@ extern "C" void UpdateTitleSequence(u8 *self) {
       STAR(i, 0x9354) = 0x200;
       STAR(i, 0x9358) = i * 4;
       s = self + 0x6158 + i * 0x170;
-      SetSpritePosition_021e0834(s, (STAR(i, 0x9344) << 4) >> 16,
+      MoveTitleSprite(s, (STAR(i, 0x9344) << 4) >> 16,
                       (STAR(i, 0x9348) << 4) >> 16);
       *(s32 *)(s + 0xd4) = STAR(i, 0x9354);
       *(s32 *)(s + 0xd8) = STAR(i, 0x9354);
@@ -202,7 +210,7 @@ extern "C" void UpdateTitleSequence(u8 *self) {
     break;
   case 4:
     if (t >= 0x50) {
-      SetAnimationIfChanged(P(0x2d88), 2);
+      SetSpriteAnimationIfChanged(P(0x2d88), 2);
       SHOW(0x6080, 1);
       for (i = 0; i < 0x20; i++) {
         u8 *s;
@@ -216,7 +224,7 @@ extern "C" void UpdateTitleSequence(u8 *self) {
           s = self + 0x6158 + i * 0x170;
           STAR(i, 0x9354) = STAR(i, 0x9354) + 0x80;
           SetControlVisibility(s, 1);
-          SetSpritePosition_021e0834(s, (STAR(i, 0x9344) << 4) >> 16,
+          MoveTitleSprite(s, (STAR(i, 0x9344) << 4) >> 16,
                           (STAR(i, 0x9348) << 4) >> 16);
           *(s32 *)(s + 0xd4) = STAR(i, 0x9354);
           *(s32 *)(s + 0xd8) = STAR(i, 0x9354);
@@ -354,12 +362,12 @@ extern "C" void UpdateTitleSequence(u8 *self) {
     ShowOpeningCaption(self, 8, 0x233);
     HideOpeningCaptions(self, 8, 0x283);
     if (t >= 0x17c) {
-      SetAnimationIfChanged(P(0x4488), 0x19);
+      SetSpriteAnimationIfChanged(P(0x4488), 0x19);
       SHOW(0x43c0, 1);
     } else if (t >= 0x12c) {
       SHOW(0x43c0, 0);
     } else if (t >= 0xcd && t < 0x12c) {
-      SetAnimationIfChanged(P(0x4488), 0x18);
+      SetSpriteAnimationIfChanged(P(0x4488), 0x18);
       SHOW(0x43c0, 1);
     } else if (t >= 0x73) {
       SHOW(0x43c0, 0);
@@ -367,11 +375,11 @@ extern "C" void UpdateTitleSequence(u8 *self) {
     if (t >= 0x283) {
       SHOW(0x46a0, 0);
     } else if (t >= 0x233) {
-      SetAnimationIfChanged(P(0x45f8), 0xd);
-      SetAnimationIfChanged(P(0x4768), 0xe);
+      SetSpriteAnimationIfChanged(P(0x45f8), 0xd);
+      SetSpriteAnimationIfChanged(P(0x4768), 0xe);
       SHOW(0x46a0, 1);
     } else if (t >= 0x1fd) {
-      SetAnimationIfChanged(P(0x45f8), 0xf);
+      SetSpriteAnimationIfChanged(P(0x45f8), 0xf);
     }
     if (t >= 0x2f1)
       SHOW(0x4810, 1);
@@ -379,7 +387,7 @@ extern "C" void UpdateTitleSequence(u8 *self) {
     for (i = 0xb; i <= 0xe; i++) {
       s32 lim = LIMIT;
       if (t >= lim - 0x12c) {
-        SPRH(i) = StartInterpolationReversed(t, lim - 0x12c, lim, 0, 0x58) + 0x28 +
+        SPRH(i) = InterpolateQuadraticOut(t, lim - 0x12c, lim, 0, 0x58) + 0x28 +
                   (i - 0xb) * 0x64;
       } else if (odd) {
         SPRH(i) = SPRH(i) + 1;
@@ -430,9 +438,9 @@ extern "C" void UpdateTitleSequence(u8 *self) {
     else
       SHOW(0x46a0, 0);
     if (t >= 0x1f7) {
-      SetAnimationIfChanged(P(0x4488), 0x1a);
+      SetSpriteAnimationIfChanged(P(0x4488), 0x1a);
       SHOW(0x43c0, 1);
-      SetAnimationIfChanged(P(0x48d8), 0x22);
+      SetSpriteAnimationIfChanged(P(0x48d8), 0x22);
       SHOW(0x4810, 1);
       SHOW(0x4f40, 1);
       SHOW(0x4250, 0);
@@ -483,10 +491,10 @@ extern "C" void UpdateTitleSequence(u8 *self) {
     HideOpeningCaptions(self, 0xa, 0xcb);
     if (t <= 0x73) {
       W(0x9814) = LinearInterpolate(t, 0, 0x73, 0x38000, 0);
-      W(0x9818) = StartInterpolationReversed(t, 0, 0x73, 0xb8000, 0x8000);
+      W(0x9818) = InterpolateQuadraticOut(t, 0, 0x73, 0xb8000, 0x8000);
     }
     if (t >= 0xe2 && t <= 0x107) {
-      W(0x981c) = StartInterpolationReversed(t, 0xe2, 0x107, 0x100000, -0x48000);
+      W(0x981c) = InterpolateQuadraticOut(t, 0xe2, 0x107, 0x100000, -0x48000);
       CopyTilemapRectangle(target_021a0b20, 0, 0, 0x20, 0x18, P(0x2970), 0, 0);
       CopyTilemapRectangle(gBgLayers, 0, 0, 0x20, 0x18, P(0x2970), 0, 0x18);
     }
@@ -551,23 +559,23 @@ extern "C" void UpdateTitleSequence(u8 *self) {
       G(0x10) = 0x13;
       G(0x138) = 0x13;
       if (t % 10 < 5) {
-        LoadTileResourceAt(gBgLayers, 0, P(0x2b00));
-        LoadTileResourceAt(gBgLayers + 0x14, 0, P(0x2ad8));
-        LoadTileResourceAt(gBgLayers + 0x50, 0, P(0x2b50));
-        LoadTileResourceAt(gBgLayers + 0x64, 0, P(0x2b28));
+        CopyWholeTilemap(gBgLayers, 0, P(0x2b00));
+        CopyWholeTilemap(gBgLayers + 0x14, 0, P(0x2ad8));
+        CopyWholeTilemap(gBgLayers + 0x50, 0, P(0x2b50));
+        CopyWholeTilemap(gBgLayers + 0x64, 0, P(0x2b28));
       } else {
-        LoadTileResourceAt(gBgLayers, 0, P(0x2b14));
-        LoadTileResourceAt(gBgLayers + 0x14, 0, P(0x2aec));
-        LoadTileResourceAt(gBgLayers + 0x50, 0, P(0x2b64));
-        LoadTileResourceAt(gBgLayers + 0x64, 0, P(0x2b3c));
+        CopyWholeTilemap(gBgLayers, 0, P(0x2b14));
+        CopyWholeTilemap(gBgLayers + 0x14, 0, P(0x2aec));
+        CopyWholeTilemap(gBgLayers + 0x50, 0, P(0x2b64));
+        CopyWholeTilemap(gBgLayers + 0x64, 0, P(0x2b3c));
       }
     } else if (t <= 0x6e) {
       G(0x10) = 0x12;
       G(0x138) = 0x12;
-      LoadTileResourceAt(gBgLayers, 0, P(0x2b00));
-      LoadTileResourceAt(gMainBg1, 0, P(0x2ad8));
-      LoadTileResourceAt(target_021a0b20, 0, P(0x2b50));
-      LoadTileResourceAt(gSubBg1, 0, P(0x2b28));
+      CopyWholeTilemap(gBgLayers, 0, P(0x2b00));
+      CopyWholeTilemap(gMainBg1, 0, P(0x2ad8));
+      CopyWholeTilemap(target_021a0b20, 0, P(0x2b50));
+      CopyWholeTilemap(gSubBg1, 0, P(0x2b28));
     } else if (t <= 0x8c) {
       int r = LinearInterpolate(t, 0x6e, 0x8c, 0, 0xc6);
       s16 v;
@@ -611,7 +619,7 @@ extern "C" void UpdateTitleSequence(u8 *self) {
       break;
     G(0x10) = 0x10;
     G(0x138) = 0x11;
-    LoadTileResourceAt(target_021a0b20, 0, P(0x2b78));
+    CopyWholeTilemap(target_021a0b20, 0, P(0x2b78));
     for (i = 0x1b; i <= 0x20; i++)
       SetControlVisibility(SPR(i), 0);
     SHOW(0x5c30, 1);
@@ -619,9 +627,9 @@ extern "C" void UpdateTitleSequence(u8 *self) {
     break;
   case 13:
     if (t % 0x1e < 0xf)
-      LoadTileResourceAt(target_021a0b20, 0, P(0x2b78));
+      CopyWholeTilemap(target_021a0b20, 0, P(0x2b78));
     else
-      LoadTileResourceAt(target_021a0b20, 0, P(0x2b8c));
+      CopyWholeTilemap(target_021a0b20, 0, P(0x2b8c));
     if (t < LIMIT)
       break;
     LayoutTitleScreen(self);
@@ -644,7 +652,7 @@ extern "C" void UpdateTitleSequence(u8 *self) {
       }
     }
     if (t >= 0x34 && t <= 0x55) {
-      int r = StartInterpolationReversed(t, 0x34, 0x55, 0, 0x100);
+      int r = InterpolateQuadraticOut(t, 0x34, 0x55, 0, 0x100);
       H(0x2bfc) = -r;
       G(0x1dc) = r;
       G(0x1e4) = r;
@@ -675,7 +683,7 @@ extern "C" void UpdateTitleSequence(u8 *self) {
           SetSpriteAnimationIndex(P(0x90f8), 0);
           *(u16 *)(self + 0x9044) = a;
           *(u16 *)(self + 0x9046) = b;
-          if (GetInputStateByte811(gTouchInput) == 0)
+          if (WasTouchReleased(gTouchInput) == 0)
             break;
           SHOW(0x9030, 0);
           PlaySoundEffect(P(0x120), 0x131);
@@ -684,12 +692,12 @@ extern "C" void UpdateTitleSequence(u8 *self) {
           B(0x9834) = 0;
           B(0x9839) = 0;
         } else {
-          if (IsTouchDown(gTouchInput) == 0)
+          if (WasTouchPressed(gTouchInput) == 0)
             break;
           B(0x982c) = 1;
           LoadPaletteFile(gPalettes + GetPaletteIndexForTarget(0x18) * 0xc,
-                          target_021e33ec, 0);
-          LoadObjCharFile(0x10, target_021e33f8, 0, 1);
+                          str_TitleO_NCLR, 0);
+          LoadObjCharFile(0x10, str_TitleO_NCGR_P, 0, 1);
           a = GetTouchPosition(gTouchInput)[0];
           b = GetTouchPosition(gTouchInput)[1];
           SetSpriteAnimationIndex(P(0x90f8), 0);
@@ -718,7 +726,7 @@ extern "C" void UpdateTitleSequence(u8 *self) {
           y = gTitleCallbacks[1] - 0x70;
           W(0x931c) = x;
           W(0x9320) = y;
-          ResetMenuSoundState(gSound, 0x10);
+          StopMusic(gSound, 0x10);
           B(0x9834) = 1;
         }
       }

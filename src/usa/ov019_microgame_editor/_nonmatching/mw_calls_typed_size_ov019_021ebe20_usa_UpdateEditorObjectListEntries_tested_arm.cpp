@@ -2,7 +2,7 @@
 #define UpdateEditorObjectCards ov019_021ebe20_usa_UpdateEditorObjectListEntries
 #define SetControlVisibility target_0200ea20
 #define gSaveWriteRecord target_021cb850
-#define GetAbsoluteY target_0200eeec
+#define GetDisplayObjectY target_0200eeec
 #define SetSpriteAnimationIndex target_0200aa2c
 #define DrawObjectLabelText target_021f17e0
 #define GetObjectName target_02030f94
@@ -14,7 +14,7 @@ typedef unsigned char u8;
 extern "C" {
 extern u8 *gSaveWriteRecord; /* the game being edited */
 int CountActiveMicrogameObjects(u8 *game);
-short GetAbsoluteY(EditorControl *);
+short GetDisplayObjectY(EditorControl *);
 void SetControlVisibility(EditorControl *, int visible), SetSpriteAnimationIndex(u8 *image, short),
     DrawObjectLabelText(MicrogameEditor *, int object, EditorControl *label, void *text, int color);
 void *GetObjectName(u8 *game, int object);
@@ -90,8 +90,8 @@ extern "C" void UpdateEditorObjectCards(MicrogameEditor *editor) {
                     DrawObjectLabelText(editor, object, name,
                                         GetObjectName(gSaveWriteRecord, object), NAME_COLOR_ABOVE);
             }
-            if (GetAbsoluteY(CARD(editor, object)) < CARDS_TOP ||
-                GetAbsoluteY(CARD(editor, object)) > CARDS_BOTTOM) {
+            if (GetDisplayObjectY(CARD(editor, object)) < CARDS_TOP ||
+                GetDisplayObjectY(CARD(editor, object)) > CARDS_BOTTOM) {
                 SetControlVisibility(picture, 0);
                 SetControlVisibility(CARD(editor, object), 0);
                 SetControlVisibility(name, 0);

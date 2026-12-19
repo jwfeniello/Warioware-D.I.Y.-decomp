@@ -1,5 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetLayoutScroll ov030_0223eb30_usa_SetLayoutScroll
+#define SetLayoutScroll_data_0224ef80 target_0224ef80
+#define DWCi_CELLlSetPosition target_02242540
+#define window_dispCell target_0223ecd8
+#define SetLayoutScroll_data_0224ef98 target_0224ef98
+#define DWCi_GXlSetWndPosition target_02243580
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -23,27 +28,27 @@ struct Rect {
 
 extern "C" {
 extern LayoutState *target_022557bc;
-extern Point16 target_0224ef80[];
-extern Point16 target_0224ef98[];
+extern Point16 SetLayoutScroll_data_0224ef80[];
+extern Point16 SetLayoutScroll_data_0224ef98[];
 extern u8 target_0224efe0[];
 extern u8 target_0224ef36[];
 extern Point16 target_0224efb0[];
-void target_02242540(void *, int, int, int);
-void target_0223ecd8(void *, int);
+void DWCi_CELLlSetPosition(void *, int, int, int);
+void window_dispCell(void *, int);
 void target_02243484(int, int, int, int, Rect *);
-void target_02243580(int, int, Rect *);
+void DWCi_GXlSetWndPosition(int, int, Rect *);
 }
 
 extern "C" void SetLayoutScroll(int y) {
-    target_02242540(target_022557bc->top, -1, target_0224ef80[target_022557bc->layout].x, y);
-    target_02242540(target_022557bc->bottom, -1, target_0224ef80[target_022557bc->layout].x + 8, y + 8);
-    target_0223ecd8(target_022557bc->top, y);
-    target_0223ecd8(target_022557bc->bottom, y);
+    DWCi_CELLlSetPosition(target_022557bc->top, -1, SetLayoutScroll_data_0224ef80[target_022557bc->layout].x, y);
+    DWCi_CELLlSetPosition(target_022557bc->bottom, -1, SetLayoutScroll_data_0224ef80[target_022557bc->layout].x + 8, y + 8);
+    window_dispCell(target_022557bc->top, y);
+    window_dispCell(target_022557bc->bottom, y);
     for (int i = 0; i < target_0224efe0[target_022557bc->layout]; i++) {
         int layout = target_022557bc->layout;
         Point16 *pos = &target_0224efb0[layout * 2 + target_0224ef36[layout * 2 + i]];
-        target_02242540(target_022557bc->items[i], -1, pos->x, y + pos->y - target_0224ef80[layout].y);
-        target_0223ecd8(target_022557bc->items[i], y);
+        DWCi_CELLlSetPosition(target_022557bc->items[i], -1, pos->x, y + pos->y - SetLayoutScroll_data_0224ef80[layout].y);
+        window_dispCell(target_022557bc->items[i], y);
     }
     int layout = target_022557bc->layout;
     int top = y & 0xff;
@@ -52,12 +57,12 @@ extern "C" void SetLayoutScroll(int y) {
         bottom = 0;
         top = 0;
     } else {
-        bottom = top + target_0224ef98[layout].y;
+        bottom = top + SetLayoutScroll_data_0224ef98[layout].y;
     }
     if (bottom > 0xc0)
         bottom = 0xc0;
     Rect rect;
-    target_02243484(target_0224ef80[layout].x, top,
-                    target_0224ef80[layout].x + target_0224ef98[layout].x, bottom, &rect);
-    target_02243580(0, 0, &rect);
+    target_02243484(SetLayoutScroll_data_0224ef80[layout].x, top,
+                    SetLayoutScroll_data_0224ef80[layout].x + SetLayoutScroll_data_0224ef98[layout].x, bottom, &rect);
+    DWCi_GXlSetWndPosition(0, 0, &rect);
 }

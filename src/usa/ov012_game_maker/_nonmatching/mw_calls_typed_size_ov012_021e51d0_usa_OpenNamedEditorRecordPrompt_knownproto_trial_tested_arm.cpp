@@ -10,7 +10,7 @@
 #define ExpandTextMarkers target_0200c084
 #define FreeTextStringBuffer target_0200c05c
 #define GetObjectName target_02030f94
-#define OpenObjectFrameCopyPrompt_02038b48 target_02038b48
+#define SetLargePromptLayoutText target_02038b48
 #define gBgLayers target_021a0ad0
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
@@ -37,7 +37,7 @@ void FillTilemapRange(BgLayer *, unsigned short tile), SetControlVisibility(void
 u8 *GetObjectName(u8 *game, int object);
 /* Sets up a prompt of a fixed size, leaving room for the count window
  * above it. */
-void OpenObjectFrameCopyPrompt_02038b48(u8 *scene, int text, u8 *tiles, int textTile);
+void SetLargePromptLayoutText(u8 *scene, int text, u8 *tiles, int textTile);
 }
 
 #define PROMPT_TEXT_TILE 608
@@ -63,7 +63,7 @@ extern "C" void AskImportMakerObject(MicrogameMaker *scene) {
     SetMessageArg(&text, MARKER_GAME, gSaveWorkBufferTitle);
     SetMessageArg(&text, MARKER_OBJECT, GetObjectName(gSaveWorkBuffer, object));
     ExpandTextMarkers(&text, GetMessageString(gMessageBank, MAKER_MSG_IMPORT_OBJECT));
-    OpenObjectFrameCopyPrompt_02038b48((u8 *)scene, text.text, (u8 *)&scene->promptTiles,
+    SetLargePromptLayoutText((u8 *)scene, text.text, (u8 *)&scene->promptTiles,
                                        PROMPT_TEXT_TILE);
     MemberCallbackRecord confirmFirst, onFirst, onSecond, onOpen;
     onOpen = gMakerCallbacks[MAKER_CB_DRAW_IMPORT_COUNT];

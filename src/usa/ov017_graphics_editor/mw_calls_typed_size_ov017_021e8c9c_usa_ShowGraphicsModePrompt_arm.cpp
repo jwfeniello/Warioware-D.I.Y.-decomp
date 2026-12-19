@@ -3,7 +3,7 @@
 #define ShowButtonStateAndPlaySound target_02037bd4
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
-#define SetWidgetTextFromTable target_02037c78
+#define ShowButtonHint target_02037c78
 #define gNoCallback target_020bfc00
 #define ClearMotion target_0200d814
 #define ApplyGraphicsSelection target_021f1dd4
@@ -11,7 +11,7 @@
 #define SetPromptLayout target_02038880
 #define ShowPromptPair target_0203812c
 #define SetSpriteAnimationIndex target_0200aa2c
-#define ClosePromptAndRestoreState target_021eca38
+#define PrepareEditorPrompt target_021eca38
 #define gPaintScreenCallbacks target_02202600
 /* NAMES END */
 
@@ -25,13 +25,13 @@ extern "C" {
 extern MemberCallbackRecord gNoCallback; /* the empty callback */
 extern u8 gMessageBank[];
 int GetMessageString(u8 *, int);
-void SetWidgetTextFromTable(GraphicsEditor *, GraphicsWidget *, int),
+void ShowButtonHint(GraphicsEditor *, GraphicsWidget *, int),
     SetPromptLayout(GraphicsEditor *, int, int, int, int, int, int, int, int, GraphicsImageC *, int,
                     int, int, int, int, int, int),
     ShowPromptPair(GraphicsEditor *, GraphicsWidgetList *, MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord, MemberCallbackRecord),
     ClearMotion(unsigned char *), SetSpriteAnimationIndex(unsigned char *, short),
-    ClosePromptAndRestoreState(GraphicsEditor *);
+    PrepareEditorPrompt(GraphicsEditor *);
 }
 
 /* Press handler of the sub-panel button: finishes the running tool step,
@@ -50,21 +50,21 @@ extern "C" void ShowGraphicsModePrompt(GraphicsEditor *editor,
   switch (editor->toolGroup.selected) {
   case GRAPHICS_TOOL_STAMP:
     ShowButtonStateAndPlaySound((u8 *)editor, (u8 *)control, 0, 3, 0);
-    SetWidgetTextFromTable(editor, control, 1);
+    ShowButtonHint(editor, control, 1);
     editor->subPanelToggle = editor->stampFlip;
     editor->subPanelValue = editor->stampRotation;
     message = GetMessageString(gMessageBank, 0xE0006);
     break;
   case GRAPHICS_TOOL_TEXT:
     ShowButtonStateAndPlaySound((u8 *)editor, (u8 *)control, 0, 5, 0);
-    SetWidgetTextFromTable(editor, control, 2);
+    ShowButtonHint(editor, control, 2);
     editor->subPanelToggle = editor->textToggle;
     editor->subPanelValue = editor->textValue;
     message = GetMessageString(gMessageBank, 0xE0004);
     break;
   default:
     ShowButtonStateAndPlaySound((u8 *)editor, (u8 *)control, 0, 1, 0);
-    SetWidgetTextFromTable(editor, control, 0);
+    ShowButtonHint(editor, control, 0);
     editor->subPanelToggle = editor->optionToggle;
     editor->subPanelValue = editor->optionValue;
     message = GetMessageString(gMessageBank, 0xE0005);
@@ -79,7 +79,7 @@ extern "C" void ShowGraphicsModePrompt(GraphicsEditor *editor,
   showPrompt.encodedThisAdjustment -= 112;
   ShowPromptPair(editor, &editor->subPanelList, showPrompt, openSubPanel, gNoCallback,
                   gNoCallback);
-  ClosePromptAndRestoreState(editor);
+  PrepareEditorPrompt(editor);
   ClearMotion(editor->toolPanel[3].motion);
   ClearMotion(editor->subPanelWidgets[2].motion);
   SetSpriteAnimationIndex(editor->subPanelWidgets[2].image, editor->toolPanel[3].imageAnimation);

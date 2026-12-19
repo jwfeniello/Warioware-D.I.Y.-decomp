@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestructSceneManager main_02001f60_usa_related_routine
+#define gSceneManagerVtable target_020bfdd0
 #define OperatorDelete_02002878 target_02002878
 /* NAMES END */
 #include "wwdiy/system.h"
@@ -20,7 +21,7 @@ struct SceneFactory {
 #define SCENE_DELETE 1
 #define FACTORY_LEFT 1
 #define FACTORY_RESUMED 3
-extern u8 target_020bfdd0[];       /* the scene manager's vtable */
+extern u8 gSceneManagerVtable[];       /* the scene manager's vtable */
 extern void OperatorDelete_02002878();
 
 /* The scene manager's destructor: deletes the active scene and tells the
@@ -32,7 +33,7 @@ SceneManager *DestructSceneManager(SceneManager *manager)
 {
   struct SceneObject *active;
   int mode;
-  manager->task.vtable = target_020bfdd0;
+  manager->task.vtable = gSceneManagerVtable;
   active = manager->active;
   if (active != 0)
   {

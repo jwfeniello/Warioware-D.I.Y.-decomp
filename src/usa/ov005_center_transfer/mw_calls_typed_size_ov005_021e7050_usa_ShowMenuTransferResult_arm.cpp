@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowSendResult ov005_021e7050_usa_ShowMenuTransferResult
+#define ShowSendResult_bss_021a59f0 target_021a59f0
 #define gSaveManagerHigh target_021cad24
 #define gSaveManager target_021a2d24
 #define WriteSaveAndWait target_0202c25c
@@ -14,7 +15,7 @@
 /* The entries of gCenterSteps used here, with the routine's address. */
 #define kContinueAfterSend gCenterSteps[499]  /* 021e7140 */
 extern "C" {
-extern unsigned target_021a59f0;           /* SaveRecord.productsSentToFriends of the current save */
+extern unsigned ShowSendResult_bss_021a59f0;           /* SaveRecord.productsSentToFriends of the current save */
 extern unsigned char gSaveManagerHigh[], gSaveManager[];
 }
 
@@ -26,7 +27,7 @@ extern "C" void ShowSendResult(CenterScene *scene) {
     message = CENTER_MESSAGE(0x91);
     {
       unsigned maximum = 9999;
-      unsigned *const counter = &target_021a59f0;
+      unsigned *const counter = &ShowSendResult_bss_021a59f0;
       unsigned next;
       next = ++*counter;
       if (next > maximum)

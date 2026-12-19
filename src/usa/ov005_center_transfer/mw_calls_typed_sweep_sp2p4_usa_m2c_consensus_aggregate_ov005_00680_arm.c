@@ -3,7 +3,7 @@
 #define CloseLinkNow ov005_021ffbb4_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define gNoCallback target_020bfc00
 #define gMpMgr target_021a2b34
-#define IsChannelIdle target_0201dc28
+#define IsMpSessionOff target_0201dc28
 #define AreHandlesDone target_021fe940
 #define CloseLink target_021ff514
 #define StopLinkTransfers target_021ff8f0
@@ -13,7 +13,7 @@
 extern SceneCallback gNoCallback;
 extern SceneCallback gCenterSteps[];
 extern void *gMpMgr;
-int IsChannelIdle(void *);
+int IsMpSessionOff(void *);
 int AreHandlesDone(CenterScene *, int commands, int send, int receive);
 void CloseLink(CenterScene *, int);
 void StopLinkTransfers(CenterScene *);
@@ -33,7 +33,7 @@ void CloseLinkNow(CenterScene *scene) {
     ClearLinkError(scene);
     StopLinkTransfers(scene);
     CloseLink(scene, 0);
-    if (IsChannelIdle(gMpMgr) == 0) {
+    if (IsMpSessionOff(gMpMgr) == 0) {
         return;
     }
     scene->requestStep = gNoCallback;

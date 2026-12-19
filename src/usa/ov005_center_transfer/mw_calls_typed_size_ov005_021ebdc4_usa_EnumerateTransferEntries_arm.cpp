@@ -1,13 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RequestCrateRecords ov005_021ebdc4_usa_EnumerateTransferEntries
 #define ReadOwnCrateRecords target_021ec2e0
-#define GetTransferContext_020263b8 target_020263b8
+#define GetTransferHolder target_020263b8
 #define MI_CpuFill8 target_0209561c
 #define gCenterCrateTable target_02203b5c
 #define gCenterCrateFields target_022039f4
 #define Transfer_RequestOperationCEnabled target_020267d0
-#define Transfer_IsNetworkEntryFlag1Set target_02026624
-#define Transfer_ProcessWorkerEntry target_02026654
+#define Transfer_IsFriendRegistered target_02026624
+#define Transfer_GetFriendProfileId target_02026654
 #define Transfer_SetWorkerCommand5 target_02026844
 /* NAMES END */
 #include "wwdiy/center.h"
@@ -19,13 +19,14 @@ extern CenterWork *gCenterWork;
 extern const char gCenterCrateTable[];         /* "box_us_eu" */
 extern const char *gCenterCrateFields[CRATE_RECORD_FIELDS]; /* all the fields of a crate record */
 extern u8 ReadOwnCrateRecords[];
-int GetTransferContext_020263b8(), Transfer_RequestOperationCEnabled(int, int),
-    Transfer_IsNetworkEntryFlag1Set(int, unsigned), Transfer_ProcessWorkerEntry(int, unsigned);
+int GetTransferHolder(), Transfer_RequestOperationCEnabled(int, int),
+    Transfer_IsFriendRegistered(int, unsigned), Transfer_GetFriendProfileId(int, unsigned);
 void MI_CpuFill8(void *, int, int),
     Transfer_SetWorkerCommand5(int, const char *table, const char **fields, int fieldCount,
                                void *callback, CenterScene *);
 }
-static int unavailable() { return Transfer_RequestOperationCEnabled(GetTransferContext_020263b8(), 1) == 0; }
+/* Whether the storage service cannot take a request yet. */
+static int unavailable() { return Transfer_RequestOperationCEnabled(GetTransferHolder(), 1) == 0; }
 
 /* Request step of "Checking contents of the Storage Crates...", once the
  * storage service runs: asks for the player's own crate records
@@ -34,7 +35,7 @@ static int unavailable() { return Transfer_RequestOperationCEnabled(GetTransferC
 extern "C" void RequestCrateRecords(CenterScene *scene) {
     if (unavailable())
         return;
-    int worker = GetTransferContext_020263b8();
+    int worker = GetTransferHolder();
     if (!gCenterCrateOwner) {
         MI_CpuFill8(gCenterWork->ownSlots, 0, sizeof(gCenterWork->ownSlots));
         Transfer_SetWorkerCommand5(worker, gCenterCrateTable, gCenterCrateFields, CRATE_RECORD_FIELDS,
@@ -44,7 +45,7 @@ extern "C" void RequestCrateRecords(CenterScene *scene) {
         gCenterWork->crates.requestPage = 0;
         gCenterWork->crates.count = 0;
         for (unsigned i = 0; i < CENTER_FRIENDS; i++) {
-            int id = Transfer_IsNetworkEntryFlag1Set(worker, i) ? Transfer_ProcessWorkerEntry(worker, i) : 0;
+            int id = Transfer_IsFriendRegistered(worker, i) ? Transfer_GetFriendProfileId(worker, i) : 0;
             if (id > 0) {
                 gCenterWork->crates.ownerIds[gCenterWork->crates.count] = id;
                 gCenterWork->crates.friends[gCenterWork->crates.count] = i;

@@ -58,7 +58,7 @@ before them, so their area is a best guess.
 | routine | `NNS_G2dMakeCellToOams` | 5 | 1 |
 | routine | `FindBlockPLTTAndInit` | 4 | 1 |
 | routine | `GX_DispOn` | 4 | 2 |
-| routine | `GetSpriteFrameEntry` | 4 | 1 |
+| routine | `NNS_G2dGetCellDataByIdx` | 4 | 1 |
 | routine | `NNSi_G2dTextCanvasDrawString` | 4 | 2 |
 | routine | `G2x_SetBGyAffine_` | 3 | 1 |
 | routine | `InitThreeSlotsInvalid` | 3 | 1 |
@@ -85,7 +85,7 @@ before them, so their area is a best guess.
 | routine | `MIC_StopAutoSampling` | 1 | 1 |
 | routine | `PM_GetBackLight` | 1 | 1 |
 | routine | `PM_GoSleepMode` | 1 | 1 |
-| routine | `SetTouchCallbackLocked` | 1 | 1 |
+| routine | `WM_SetIndCallback` | 1 | 1 |
 | routine | `TP_GetCalibratedPoint` | 1 | 1 |
 | routine | `TP_GetUserInfo` | 1 | 1 |
 | routine | `TP_RequestAutoSamplingStartAsync` | 1 | 1 |
@@ -104,11 +104,11 @@ before them, so their area is a best guess.
 | routine | `IsIdle` | 9 | 3 |
 | routine | `NNS_SndPlayerSetTrackPitch` | 9 | 5 |
 | routine | `NNS_SndHeapLoadState` | 7 | 3 |
-| routine | `ReleaseHandle_0208c230` | 5 | 3 |
+| routine | `NNS_SndPlayerStopSeq` | 5 | 3 |
 | routine | `PlaySoundById` | 4 | 2 |
 | routine | `NNS_SndHeapClear` | 3 | 1 |
 | routine | `NNS_SndSetMasterVolume` | 2 | 1 |
-| routine | `ClearWord` | 2 | 1 |
+| routine | `NNS_SndHandleInit` | 2 | 1 |
 | routine | `NNS_SndHandleReleaseSeq` | 2 | 1 |
 | routine | `ReleaseHandleAlt` | 2 | 2 |
 | routine | `ReleaseHandle_0208dba4` | 2 | 1 |
@@ -197,7 +197,7 @@ before them, so their area is a best guess.
 | routine | `RTC_ConvertDateToDay` | 1 | 1 |
 | routine | `RTC_ConvertDayToDate` | 1 | 1 |
 | routine | `RTC_ConvertSecondToDateTime` | 1 | 1 |
-| routine | `WaitRtcCommand_c518` | 1 | 1 |
+| routine | `RTC_GetDate` | 1 | 1 |
 
 ## math
 
@@ -250,7 +250,7 @@ before them, so their area is a best guess.
 | routine | `SetIrqDisableBit` | 31 | 2 |
 | routine | `GetArrayElement16` | 16 | 6 |
 | routine | `DC_FlushRange` | 15 | 2 |
-| routine | `WakeThreadLocked` | 11 | 3 |
+| routine | `OS_WakeupThreadDirect` | 11 | 3 |
 | routine | `strcmp` | 10 | 3 |
 | routine | `OS_IsThreadTerminated` | 9 | 3 |
 | routine | `Abs_020a7c54` | 8 | 1 |
@@ -288,19 +288,19 @@ before them, so their area is a best guess.
 | routine | `WM_EndMP` | 2 | 1 |
 | routine | `WM_StartMP` | 2 | 1 |
 | routine | `ArrayInsertAt` | 1 | 1 |
-| routine | `CallWithOneFlag` | 1 | 1 |
-| routine | `CallWithZeroFlag` | 1 | 1 |
+| routine | `WM_StartParent` | 1 | 1 |
+| routine | `WM_Enable` | 1 | 1 |
 | routine | `MD5Final` | 1 | 1 |
 | routine | `MD5Init` | 1 | 1 |
 | routine | `MD5Print` | 1 | 1 |
 | routine | `MD5Update` | 1 | 1 |
 | routine | `SendWirelessCommand30` | 1 | 1 |
 | routine | `SendWmCommand11` | 1 | 1 |
-| routine | `SendWmCommand11_0209f4a4` | 1 | 1 |
-| routine | `SendWmCommand4` | 1 | 1 |
-| routine | `SendWmCommand5` | 1 | 1 |
-| routine | `SendWmCommand6` | 1 | 1 |
-| routine | `SendWmCommand9` | 1 | 1 |
+| routine | `WM_EndScan` | 1 | 1 |
+| routine | `WM_Disable` | 1 | 1 |
+| routine | `WM_PowerOn` | 1 | 1 |
+| routine | `WM_PowerOff` | 1 | 1 |
+| routine | `WM_EndParent` | 1 | 1 |
 | routine | `TableNew2` | 1 | 1 |
 | routine | `WM_Disconnect` | 1 | 1 |
 | routine | `WM_Finish` | 1 | 1 |
@@ -317,7 +317,7 @@ before them, so their area is a best guess.
 | routine | `WM_SetPortCallback` | 1 | 1 |
 | routine | `WM_StartConnectEx` | 1 | 1 |
 | routine | `WM_StartScan` | 1 | 1 |
-| routine | `WirelessStartWithCallback` | 1 | 1 |
+| routine | `WM_Reset` | 1 | 1 |
 | routine | `gsifree` | 1 | 1 |
 | routine | `gsimalloc` | 1 | 1 |
 | routine | `mybsearch` | 1 | 1 |

@@ -4,13 +4,13 @@
 #define ConstructTilemap target_02008c18_a1
 #define ConstructImageBuffer target_01ff81c4_a1
 #define ConstructDisplayObjectB target_0200dcd0_a1
-#define InitSoundHandle target_02005b54_a1
+#define ConstructSoundPlayer target_02005b54_a1
 #define ConstructSpriteB target_02011758_a1
 #define DestructImageBuffer target_01ff81fc
 #define DestructTilemap target_02008c44
-#define DestroySoundHandle target_02005b70
+#define DestructSoundPlayer target_02005b70
 #define DestructSprite target_02012898
-#define ConstructPaletteResource target_02007930_a1
+#define ConstructPalette target_02007930_a1
 #define ConstructTask target_0200138c_a1
 #define ConstructSceneBase target_02035084_a2
 #define ConstructDisplayContainerB target_0200feb4_a1
@@ -23,31 +23,34 @@
 #define ConstructEventProc target_02046ad8_a1
 #define ConstructKeyboard target_0203a888_a1
 #define ConstructTempoTiming target_020346c0_a1
+#define vtable_CShop_021f0420 target_021f0420
+#define vtable_CShop target_021f0480
+#define vtable_CShop_021f04f0 target_021f04f0
 /* NAMES END */
 #include "wwdiy/shop.h"
 typedef unsigned char u8;
 
 /* Constructors and destructors ConstructArrayElements runs on each element.
- * target_01ff81c4, target_02008c18, InitSoundHandle and ConstructSpriteB
+ * target_01ff81c4, target_02008c18, ConstructSoundPlayer and ConstructSpriteB
  * are ConstructImageBuffer, ConstructTilemap, target_02005b54 and
  * target_02011758 again, under the link names of their other prototypes. */
 typedef void ElementFunction(void *);
 extern ElementFunction target_01ff81c4, DestructImageBuffer;
 extern ElementFunction target_02008c18, DestructTilemap;
-extern ElementFunction target_02005b54, DestroySoundHandle;
+extern ElementFunction target_02005b54, DestructSoundPlayer;
 extern ElementFunction target_02011758, DestructSprite;
 extern void ConstructArrayElements(void *array, unsigned count, unsigned size,
                                    ElementFunction *construct, ElementFunction *destruct);
 
 extern void ConstructImageBuffer(CanvasSurface *);
 extern void ConstructTilemap(BgLayer *);
-extern void ConstructPaletteResource(PaletteBuffer *);
+extern void ConstructPalette(PaletteBuffer *);
 extern void ConstructTask(void **virtualBase);
 extern void *ConstructSceneBase(ShopScene *, u8 *vtables);
 extern void *ConstructDisplayContainerB(SceneList *);
 extern void *ConstructDisplayObjectB(void *widget);
 extern void *ConstructSpriteB(MenuSprite *);
-extern void *InitSoundHandle(u8 *sound);
+extern void *ConstructSoundPlayer(u8 *sound);
 extern void *ConstructCaseBase(ShopCase *);
 extern void *ConstructStagePlate(ShopStagePlate *);
 extern void *ConstructShelf(Shelf *);
@@ -60,7 +63,7 @@ extern void *ConstructTempoTiming(u8 *timing);
 
 /* CShop's vtables: the base class construction table, the scene's own, the
  * one of its control (SceneBase.control) and the virtual base's. */
-extern u8 target_021efd8c[], target_021f0420[], target_021f0480[], target_021f04f0[];
+extern u8 target_021efd8c[], vtable_CShop_021f0420[], vtable_CShop[], vtable_CShop_021f04f0[];
 
 #define CONSTRUCT_SPRITES(sprites) \
     ConstructArrayElements(sprites, SHOP_COUNT(sprites), sizeof(MenuSprite), \
@@ -83,9 +86,9 @@ void *ConstructShopScene(ShopScene *scene)
 
   ConstructTask(&scene->virtualBaseVtable);
   ConstructSceneBase(scene, target_021efd8c);
-  scene->base.vtable = target_021f0420;
-  scene->virtualBaseVtable = target_021f04f0;
-  scene->base.control.vtable = target_021f0480;
+  scene->base.vtable = vtable_CShop_021f0420;
+  scene->virtualBaseVtable = vtable_CShop_021f04f0;
+  scene->base.control.vtable = vtable_CShop;
   ConstructArrayElements(scene->boothTopImages, SHOP_BOOTHS, sizeof(CanvasSurface), target_01ff81c4, DestructImageBuffer);
   ConstructArrayElements(scene->boothImages, SHOP_BOOTHS, sizeof(CanvasSurface), target_01ff81c4, DestructImageBuffer);
   ConstructImageBuffer(&scene->homeImage);
@@ -96,7 +99,7 @@ void *ConstructShopScene(ShopScene *scene)
   ConstructTilemap(&scene->rackTilemap);
   ConstructTilemap(&scene->windowTilemap);
   ConstructTilemap(&scene->windowTilemap2);
-  ConstructPaletteResource(&scene->logoPalette);
+  ConstructPalette(&scene->logoPalette);
   CONSTRUCT_LIST(scene->list275C, scene->sprites2834);
   ConstructDisplayObjectB(&scene->widget3DC4);
   CONSTRUCT_LIST(scene->homeList, scene->homeSprites);
@@ -131,8 +134,8 @@ void *ConstructShopScene(ShopScene *scene)
   ConstructKeyboard(&scene->keyboard);
   ConstructTempoTiming(scene->musicTiming);
   ConstructArrayElements(scene->musicSounds, SHOP_COUNT(scene->musicSounds), sizeof(scene->musicSounds[0]),
-                         target_02005b54, DestroySoundHandle);
-  InitSoundHandle(scene->sound2EA5C);
+                         target_02005b54, DestructSoundPlayer);
+  ConstructSoundPlayer(scene->sound2EA5C);
   scene->spriteSets[0].files[0] = 0;
   scene->spriteSets[0].files[1] = 0;
   scene->spriteSets[1].files[0] = 0;

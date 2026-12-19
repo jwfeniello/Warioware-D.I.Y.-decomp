@@ -1,147 +1,162 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateErrorReported main_02023a14_usa_m2c
 #define MarkLevelCommit main_020234d8_usa_m2c
-#define ResetStateFlags main_02024468_usa_m2c
+#define LogOut main_02024468_usa_m2c
 #define GetReportedErrorState main_0202364c_usa_m2c
 #define SetTransferErrorState main_020239a8_usa_m2c
 #define GetReportedErrorCode main_02023664_usa_m2c
-#define ValidateAndQueueStateTransition main_02022e68_usa_m2c
-#define QueueStateTransitionIfIdle main_02022ec4_usa_m2c
+#define QueueInternetLevel main_02022e68_usa_m2c
+#define QueueOfflineLevel main_02022ec4_usa_m2c
 #define SetLocalTransferError main_020239dc_usa_m2c
 #define TransferAssertFailed target_02020b8c
 #define IsTransferIdleState target_02022f04
 #define QueueStateTransition target_02023130
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/transfer_calls.h"
 
- TransferAssertFailed();
- QueueStateTransition();
- target_022171ec();
-s32 IsTransferIdleState();
-s32 target_02215a14();
+#define CheckLastDwcError target_02215a14   /* probably DWC_GetLastError */
+#define ShutDownFriendsMatch target_022171ec /* probably DWC_ShutdownFriendsMatch */
 
-void UpdateErrorReported(u8 *arg0) {
-    s32 var_r2;
-    u32 temp_r1;
+/* Reports the worker's error to the game once it is time: most at once, but
+ * an error that costs the connection only when the worker is offline. */
+void UpdateErrorReported(TransferWorker *worker)
+{
+    int report;
 
-    if (M2C_FIELD(arg0, s32 *, 0xF84) == 0) {
+    if (worker->errorState == TRANSFER_ERROR_NONE) {
         return;
     }
-    if (M2C_FIELD(arg0, u8 *, 0xF8E) != 0) {
+    if (worker->errorReported != 0) {
         return;
     }
-    temp_r1 = M2C_FIELD(arg0, u32 *, 0xF98);
-    var_r2 = 0;
-    switch (temp_r1) {
+    report = 0;
+    switch ((unsigned)worker->errorType) {
     default:
         break;
-    case 2:
-        var_r2 = 1;
+    case TRANSFER_DWC_ETYPE_SHOW_ERROR:
+        report = 1;
         break;
-    case 4:
-        var_r2 = 1;
+    case TRANSFER_DWC_ETYPE_SHUTDOWN_GHTTP:
+        report = 1;
         break;
-    case 5:
-        var_r2 = 1;
+    case TRANSFER_DWC_ETYPE_SHUTDOWN_ND:
+        report = 1;
         break;
-    case 3:
-    case 6:
-        if ((M2C_FIELD(arg0, u8 *, 0xF60) == 0) && (M2C_FIELD(arg0, s32 *, 0xF20) == 3) && (M2C_FIELD(arg0, s32 *, 0xF1C) == 0)) {
-            var_r2 = 1;
+    case TRANSFER_DWC_ETYPE_SHUTDOWN_FM:
+    case TRANSFER_DWC_ETYPE_DISCONNECT:
+        if (worker->levelStepWaiting == 0 && worker->levelQueue[0] == TRANSFER_LEVEL_NONE
+            && worker->level == TRANSFER_LEVEL_OFFLINE) {
+            report = 1;
         } else {
-            var_r2 = 0;
+            report = 0;
         }
         break;
-    case 7:
-        var_r2 = 1;
+    case TRANSFER_DWC_ETYPE_FATAL:
+        report = 1;
         break;
     }
-    if (var_r2 != 0) {
-        M2C_FIELD(arg0, u8 *, 0xF8E) = 1U;
+    if (report != 0) {
+        worker->errorReported = 1;
     }
 }
 
-void MarkLevelCommit(u8 *arg0, s32 arg1, s32 arg2) {
-    if (M2C_FIELD(arg0, s32 *, 0xF78) != 0) {
+/* Marks the move to the next level as done, to be carried out by
+ * CommitQueuedStateTransitions, or as failed, which empties the queue. A
+ * `level` other than TRANSFER_LEVEL_NONE must be the one being moved to. */
+void MarkLevelCommit(TransferWorker *worker, int failed, int level)
+{
+    if (worker->levelStep.word[0] != 0) {
         TransferAssertFailed(0xEE4);
     }
-    if ((arg2 != 3) && (arg2 != M2C_FIELD(arg0, s32 *, 0xF20))) {
+    if (level != TRANSFER_LEVEL_NONE && level != worker->levelQueue[0]) {
         return;
     }
-    M2C_FIELD(arg0, s8 *, 0xF61) = 1;
-    if (arg1 != 0) {
-        M2C_FIELD(arg0, s8 *, 0xF62) = 1;
+    worker->levelCommit = 1;
+    if (failed != 0) {
+        worker->levelCommitClears = 1;
     }
 }
 
-void ResetStateFlags(void *arg0) {
-    target_022171ec();
-    M2C_FIELD(arg0, s8 *, 0xF69) = 0;
-    M2C_FIELD(arg0, s8 *, 0xF68) = 0;
-    M2C_FIELD(arg0, s8 *, 0xF6A) = 0;
+/* The move from the login back to the internet level: ends the
+ * friends-match part of DWC. It takes no time, so there is no step. */
+void LogOut(TransferWorker *worker)
+{
+    ShutDownFriendsMatch();
+    worker->loggedIn = 0;
+    worker->friendsMatchRunning = 0;
+    worker->serversUpdated = 0;
 }
 
-s32 GetReportedErrorState(void *arg0) {
-    s32 temp_r0;
+/* The error state for the game: 0 until the error is reported. */
+int GetReportedErrorState(TransferWorker *worker)
+{
+    int state;
 
-    if (M2C_FIELD(arg0, u8 *, 0xF8E) != 0) {
-        temp_r0 = M2C_FIELD(arg0, s32 *, 0xF84);
-        if (temp_r0 != 0) {
-            return temp_r0;
+    if (worker->errorReported != 0) {
+        state = worker->errorState;
+        if (state != TRANSFER_ERROR_NONE) {
+            return state;
         }
     }
-    return 0;
+    return TRANSFER_ERROR_NONE;
 }
 
-void SetTransferErrorState(u8 *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, s32 *, 0xF84) != 0) {
+/* Puts the worker into an error state; there must be no error yet. */
+void SetTransferErrorState(TransferWorker *worker, int state)
+{
+    if (worker->errorState != TRANSFER_ERROR_NONE) {
         TransferAssertFailed(0x1110);
     }
-    if (M2C_FIELD(arg0, s32 *, 0xF84) == 0) {
-        M2C_FIELD(arg0, s32 *, 0xF84) = arg1;
+    if (worker->errorState == TRANSFER_ERROR_NONE) {
+        worker->errorState = state;
     }
 }
 
-s32 GetReportedErrorCode(void *arg0) {
-    if ((M2C_FIELD(arg0, u8 *, 0xF8E) != 0) && (M2C_FIELD(arg0, s32 *, 0xF84) != 0)) {
-        return 0 - M2C_FIELD(arg0, s32 *, 0xF94);
+/* The error number the player sees, positive; 0 until it is reported. */
+int GetReportedErrorCode(TransferWorker *worker)
+{
+    if (worker->errorReported != 0 && worker->errorState != TRANSFER_ERROR_NONE) {
+        return 0 - worker->errorCode;
     }
     return 0;
 }
 
-void ValidateAndQueueStateTransition(u8 *arg0) {
-    if (*arg0 == 0) {
+/* Queues the move to the internet level; the worker must be offline. */
+void QueueInternetLevel(TransferWorker *worker)
+{
+    if (worker->initialized == 0) {
         TransferAssertFailed(0xC61);
     }
-    if (IsTransferIdleState(arg0) == 0) {
+    if (IsTransferIdleState(worker) == 0) {
         TransferAssertFailed(0xC63);
     }
-    if (IsTransferIdleState(arg0) == 0) {
+    if (IsTransferIdleState(worker) == 0) {
         return;
     }
-    QueueStateTransition(arg0, 1);
+    QueueStateTransition(worker, TRANSFER_LEVEL_INTERNET);
 }
 
-void QueueStateTransitionIfIdle(u8 *arg0) {
-    if (*arg0 == 0) {
+/* Queues the way back offline, unless the worker is offline already. */
+void QueueOfflineLevel(TransferWorker *worker)
+{
+    if (worker->initialized == 0) {
         TransferAssertFailed(0xC6D);
     }
-    if (IsTransferIdleState(arg0) != 0) {
+    if (IsTransferIdleState(worker) != 0) {
         return;
     }
-    QueueStateTransition(arg0, 0);
+    QueueStateTransition(worker, TRANSFER_LEVEL_OFFLINE);
 }
 
-void SetLocalTransferError(u8 *arg0, s32 arg1) {
-    if ((arg1 != 4) && (arg1 != 5)) {
+/* Records an error of the worker's own, TRANSFER_ERROR_LOCAL_DISCONNECT or
+ * _FATAL, unless DWC already has one. The callers also pass their source
+ * line, which is not used. */
+void SetLocalTransferError(TransferWorker *worker, int error)
+{
+    if (error != TRANSFER_ERROR_LOCAL_DISCONNECT && error != TRANSFER_ERROR_LOCAL_FATAL) {
         TransferAssertFailed(0x1122);
     }
-    if (target_02215a14(0) == 0) {
-        M2C_FIELD(arg0, s32 *, 0xF88) = arg1;
+    if (CheckLastDwcError(0) == 0) {
+        worker->localError = error;
     }
 }
-

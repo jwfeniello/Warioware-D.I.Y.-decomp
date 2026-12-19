@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RefreshJobPartIcons ov015_021e13f8_usa_RefreshRuleFrameIcons_v0
 #define SetControlVisibility target_0200ea20
-#define SetSpritePosition_021dedc4 target_021dedc4
+#define SetJobSpritePosition target_021dedc4
 #define GetJobPart target_021e1a2c
 #define GetJobPartShape target_021e19c0
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -16,7 +16,7 @@ extern int gJobSelectedPart;
 JobPart *GetJobPart(JobEditor *, int);
 int GetJobPartShape(JobEditor *, int), IsGamePartPainted(u8 *, int);
 void SetControlVisibility(SceneSprite *, int), SetSpriteAnimationIndex(u8 *, short),
-    SetSpritePosition_021dedc4(SceneSprite *, short, short),
+    SetJobSpritePosition(SceneSprite *, short, short),
     target_021e15c8(JobEditor *, u8 *, JobPart *);
 }
 
@@ -57,9 +57,9 @@ extern "C" void RefreshJobPartIcons(JobEditor *editor) {
       SetSpriteAnimationIndex(mark->image, style + JOB_MARK_ANIMATION);
       JobPart *part = GetJobPart(editor, i);
       icon = &editor->partWidgets[JOB_PART_ICON(i)];
-      SetSpritePosition_021dedc4(frame, part->iconX, part->iconY);
-      SetSpritePosition_021dedc4(icon, part->iconX, part->iconY);
-      SetSpritePosition_021dedc4(mark, part->iconX, part->iconY);
+      SetJobSpritePosition(frame, part->iconX, part->iconY);
+      SetJobSpritePosition(icon, part->iconX, part->iconY);
+      SetJobSpritePosition(mark, part->iconX, part->iconY);
       ((JobSpriteAttributes *)&icon->attributes)->priority = 1;
       target_021e15c8(editor, icon->image, part);
     }

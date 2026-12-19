@@ -2,7 +2,7 @@
 #define LoadPaletteFileToBuffer main_02007a6c_usa_refined
 #define FreeHeapLocked target_0200274c
 #define FindBlockPLTTAndInit target_02088554
-#define AllocDynamicBuffer target_02007994
+#define AllocPalette target_02007994
 #define LoadPaletteData target_02007a08
 #define LoadFile target_02001304
 /* NAMES END */
@@ -14,7 +14,7 @@ typedef unsigned char u8;
 
 s32 FreeHeapLocked();
 s32 FindBlockPLTTAndInit();
-extern s32 AllocDynamicBuffer();
+extern s32 AllocPalette();
 extern s32 LoadPaletteData();
 s32 LoadFile();
 
@@ -49,7 +49,7 @@ u32 LoadPaletteFileToBuffer(PaletteBuffer *palette, s32 *path, s32 dstOffset, s3
         copied = paletteSize;
     }
     if (palette->colors == 0) {
-        AllocDynamicBuffer(palette, copied >> 1);
+        AllocPalette(palette, copied >> 1);
     }
     LoadPaletteData(palette, dstOffset, pltt->colors, srcOffset, copied);
     if (file != 0) {

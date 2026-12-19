@@ -4,7 +4,7 @@
 #define SetControlVisibility target_0200ea20
 #define PlaySoundIfEnabled target_02005b84
 #define PlaySoundEffect target_02005ba4
-#define SetAnimationIfChanged target_0200aa6c
+#define SetSpriteAnimationIfChanged target_0200aa6c
 #define GetOrbulonRocketAnimation target_021ef6ec
 /* NAMES END */
 #define STAGE_OWN_PROTOTYPES
@@ -13,7 +13,7 @@
 int PlaySoundIfEnabled();
 int PlaySoundEffect();
 int SetSpriteAnimationIndex();
-int SetAnimationIfChanged();
+int SetSpriteAnimationIfChanged();
 int SetControlVisibility();
 short GetOrbulonRocketAnimation();
 
@@ -25,7 +25,7 @@ void OrbulonStage_OnSpeedUp(OrbulonStage *stage)
     int scroll;
     int i;
     PlaySoundIfEnabled(stage->play.music, ORBULON_MUSIC_SPEED_UP);
-    SetAnimationIfChanged(stage->rocket.image,
+    SetSpriteAnimationIfChanged(stage->rocket.image,
                           GetOrbulonRocketAnimation(stage, stage->play.lives,
                                                      ORBULON_POSE_STANDS));
     SetSpriteAnimationIndex(stage->flames[0].image, ORBULON_FLAME);

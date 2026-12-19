@@ -1,64 +1,64 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define MoveDownThen main_0200f388_usa_call
+#define MoveDisplayObjectSidewaysThen main_0200f388_usa_call
 #define ConstructDisplayContainer main_0200fe84_usa_call
 #define ConstructDisplayContainerB main_0200feb4_usa_call
-#define ClearWordTriple_0200fee4 main_0200fee4_usa_call
-#define GetVectorElementPtr main_0200ffe0_usa_call
-#define GetVectorLastElementPtr main_0200fff4_usa_call
+#define ConstructChildVector main_0200fee4_usa_call
+#define GetChildVectorEnd main_0200ffe0_usa_call
+#define DereferenceChildReverseIterator main_0200fff4_usa_call
+#define gDisplayContainerVtable target_020c085c
 #define ConstructDisplayObject target_0200dc94
 #define MoveDisplayObjectByThen target_0200f2cc
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/display.h"
 
-extern int ConstructDisplayObject();
-extern int MoveDisplayObjectByThen();
-extern int target_0200fee4();
+extern unsigned char gDisplayContainerVtable[];
 
-int  MoveDownThen(int a1, short a2, int a3, int a4, int a5, int a6)
-{
-  return MoveDisplayObjectByThen(a1, a2, 0, a3, a4, a5, a6);
+void ConstructDisplayObject(DisplayObject *object);
+void MoveDisplayObjectByThen(DisplayObject *object, short dx, short dy, unsigned short frames,
+                             void *receiver, SceneCallback done);
+/* ConstructChildVector below, by its link name (calls are resolved by address). */
+void target_0200fee4(DisplayChildVector *children);
+
+/* Moves an object sideways by `dx` pixels in `frames` frames, then calls
+ * `done` on `receiver`. */
+void MoveDisplayObjectSidewaysThen(DisplayObject *object, short dx, unsigned short frames, void *receiver,
+                  SceneCallback done) {
+    MoveDisplayObjectByThen(object, dx, 0, frames, receiver, done);
 }
 
-int  ConstructDisplayContainer(int a1)
-{
-  ConstructDisplayObject(a1);
-  *(u32 *)a1 = 0x20c085cu;
-  target_0200fee4(a1 + 200);
-  *(u8 *)(a1 + 212) = 0;
-  return a1;
+/* CDisplayObjectContainer's constructor, for a class built on it and (the
+ * same code again) for a container of its own: no children, kept in the
+ * order they are added. */
+DisplayContainer *ConstructDisplayContainer(DisplayContainer *container) {
+    ConstructDisplayObject(&container->object);
+    container->object.methods = (const DisplayMethods *)gDisplayContainerVtable;
+    target_0200fee4(&container->children);
+    container->sortChildren = 0;
+    return container;
 }
 
-int  ConstructDisplayContainerB(int a1)
-{
-  ConstructDisplayObject(a1);
-  *(u32 *)a1 = 0x20c085cu;
-  target_0200fee4(a1 + 200);
-  *(u8 *)(a1 + 212) = 0;
-  return a1;
+DisplayContainer *ConstructDisplayContainerB(DisplayContainer *container) {
+    ConstructDisplayObject(&container->object);
+    container->object.methods = (const DisplayMethods *)gDisplayContainerVtable;
+    target_0200fee4(&container->children);
+    container->sortChildren = 0;
+    return container;
 }
 
-void ClearWordTriple_0200fee4(u32 arg0)
-{
-    *(volatile u32 *)arg0 = 0u;
-    *(volatile u32 *)(arg0 + 4u) = 0u;
-    *(volatile u32 *)(arg0 + 8u) = 0u;
+/* The child vector's constructor: empty. */
+void ConstructChildVector(DisplayChildVector *children) {
+    children->data = 0;
+    children->size = 0;
+    children->capacity = 0;
 }
 
-void GetVectorElementPtr(u32 arg0, u32 arg1)
-{
-    u32 v0 = *(volatile u32 *)arg1;
-    u32 v1 = *(volatile u32 *)(arg1 + 4u);
-    *(volatile u32 *)arg0 = (v0 + (v1 << 2));
+/* The child vector's end(): the iterator after the last child. */
+void GetChildVectorEnd(DisplayIterator *end, DisplayChildVector *children) {
+    end->position = children->data + children->size;
 }
 
-u32 GetVectorLastElementPtr(u32 arg0)
-{
-    u32 v0 = *(volatile u32 *)(arg0 + 4u);
-    *(volatile u32 *)arg0 = (v0 - 4u);
-    return (v0 - 4u);
+/* The reverse iterator's operator*: where the child it stands on is kept. */
+DisplayObject **DereferenceChildReverseIterator(DisplayReverseIterator *iterator) {
+    iterator->deref = iterator->current - 1;
+    return iterator->deref;
 }

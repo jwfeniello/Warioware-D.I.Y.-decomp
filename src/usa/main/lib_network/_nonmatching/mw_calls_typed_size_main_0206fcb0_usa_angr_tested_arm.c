@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define natneg_SendPacket target_0206fbc4
 #define MemCopyBytes target_020a8c44
 #define Strlen_020ab40c target_020ab40c
 /* NAMES END */
@@ -29,7 +30,7 @@ extern char target_021cd45c;
 extern char target_021cd45d;
 extern char target_021cd45e;
 extern char target_021cd45f;
-extern int target_0206fbc4();
+extern int natneg_SendPacket();
 extern int MemCopyBytes();
 extern int Strlen_020ab40c();
 extern unsigned int target_021cd47c;
@@ -96,7 +97,7 @@ LABEL_206fd6a:
     v18 = target_021cd45f;
     if (Strlen_020ab40c(&target_021ccaf8))
         MemCopyBytes(v19, &target_021ccaf8, 50);
-    target_0206fbc4(a0->field_0, target_021cd47c, 27901, &v0, 73);
+    natneg_SendPacket(a0->field_0, target_021cd47c, 27901, &v0, 73);
     return;
 }
 

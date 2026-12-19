@@ -18,6 +18,8 @@ extern u8 gSaveManager[];
 #define O(o) (*(u32 *)((u8 *)obj + (o)))
 #define DIFFERS(x, y, tx, ty) ((x) != (tx) || ((y) != (ty) && (x) != 0))
 
+/* Step of the ranking: loads the item under the cursor, or when a load
+ * runs, cancels it first and starts again once it has stopped. */
 extern "C" void LoadItemUnderRankingCursor(void *self, void *obj)
 {
     if (gShopSlot == -1) return;

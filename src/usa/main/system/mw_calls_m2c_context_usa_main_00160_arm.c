@@ -19,7 +19,7 @@ typedef struct SoundPlayer {
 } SoundPlayer;
 
 /* Plays a sound effect unless the handle has already played one; the caller
- * clears `playing` to allow the next (StopSoundHandle_02005be0). */
+ * clears `playing` to allow the next (StopSoundPlayer). */
 void PlaySoundOnce(SoundPlayer *player, int sound) {
     if (player->playing != 0) {
         return;

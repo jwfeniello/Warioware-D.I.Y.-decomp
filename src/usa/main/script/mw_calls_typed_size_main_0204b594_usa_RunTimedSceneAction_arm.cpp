@@ -1,67 +1,65 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ScriptCmdMusic main_0204b594_usa_RunTimedSceneAction
-#define gTypeInfoIMenuBase target_020c165c
 #define ReadScriptBoolean target_0204c52c
-#define DynamicCast target_020b6384
-#define gTypeInfoCDisplayObject target_020c0544
+#define gTypeInfoIMenuBase target_020c165c
 #define gScriptCommand target_021cc998
 /* NAMES END */
-#include "generated/script_command.h"
-extern "C" {
-extern u8 gTypeInfoIMenuBase[];
-}
+#include "wwdiy/script_commands.h"
 
-class SceneActions {
+#define MUSIC_WAIT_FRAMES 8
+
+/* The scene's virtual slots up to the four for its music. */
+class SceneMusic {
 public:
-  virtual void action0();
-  virtual void action1();
-  virtual void action2();
-  virtual void action3();
-  virtual void action4();
-  virtual void action5();
-  virtual void action6();
-  virtual void action7();
-  virtual void action8();
-  virtual void action9();
-  virtual void action10();
-  virtual void action11();
-  virtual void action12();
-  virtual void action13();
-  virtual void action14();
-  virtual void action15();
-  virtual void action16();
-  virtual void action17();
+  virtual void slot0();
+  virtual void slot1();
+  virtual void slot2();
+  virtual void slot3();
+  virtual void slot4();
+  virtual void slot5();
+  virtual void slot6();
+  virtual void slot7();
+  virtual void slot8();
+  virtual void slot9();
+  virtual void slot10();
+  virtual void slot11();
+  virtual void slot12();
+  virtual void slot13();
+  virtual void stopMenuMusic();
+  virtual void startMenuMusic();
+  virtual void stopMusic();
+  virtual void startMusic();
 };
 
-extern "C" int ScriptCmdMusic(u8 *script) {
+/* SCRIPT_OP_MUSIC: starts or stops the music of the scene or of its menu, through
+ * the scene's virtual slots 14-17, and waits eight frames. Operands: [start],
+ * [menu]. */
+extern "C" int ScriptCmdMusic(EventProc *proc) {
   u8 *command;
-  if (!script[0xd5]) {
-    script[0xd5] = 1;
-    u8 *object = *(u8 **)(script + 8);
-    if (object)
-      object = DynamicCast(object, gTypeInfoCDisplayObject, gTypeInfoIMenuBase, -1);
-    if (object) {
+  if (!proc->waiting) {
+    proc->waiting = 1;
+    SCENE_AS(SceneMusic, scene, proc, gTypeInfoIMenuBase);
+    if (scene) {
       command = (u8 *)&gScriptCommand;
-      u8 first = 0, second = 0;
-      ReadScriptBoolean(script, &first, command + 4);
-      ReadScriptBoolean(script, &second, command + 12);
-      typedef void (*Action)(u8 *);
-      if (first) {
-        if (second)
-          ((SceneActions *)object)->action15();
+      u8 start = 0, menu = 0;
+      ReadScriptBoolean(proc, &start, SCRIPT_OPERAND(command, 0));
+      ReadScriptBoolean(proc, &menu, SCRIPT_OPERAND(command, 1));
+      if (start) {
+        if (menu)
+          scene->startMenuMusic();
         else
-          ((SceneActions *)object)->action17();
+          scene->startMusic();
       } else {
-        if (second)
-          ((SceneActions *)object)->action14();
+        if (menu)
+          scene->stopMenuMusic();
         else
-          ((SceneActions *)object)->action16();
+          scene->stopMusic();
       }
     }
-    *(int *)(script + 12) = 0;
+    proc->list.timer = 0;
   }
-  if (*(int *)(script + 12) < 0x8000)
+  if (proc->list.timer < SCRIPT_FRAMES(MUSIC_WAIT_FRAMES))
     return 0;
-  script[0xd5] = 0;
+  proc->waiting = 0;
   return 0;
 }

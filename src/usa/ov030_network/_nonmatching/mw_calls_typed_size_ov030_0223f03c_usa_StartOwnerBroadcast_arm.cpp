@@ -1,9 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartOwnerBroadcast ov030_0223f03c_usa_StartOwnerBroadcast
+#define OS_GetOwnerInfo target_02094ca8
 #define MemCopyAsm target_020956d8
+#define MB_Init target_020a4744
 #define HaltForever target_02094ec0
 #define StartIrqBroadcastBuffer target_020a4998
 #define SetWirelessCallbackLocked target_020a0b04
+#define DWCi_MOV_MBP_ChangeState target_0223fa70
+#define dwc_mov_mbp_ParentStateCallback target_0223f74c
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -33,21 +37,21 @@ struct Settings {
 
 extern "C" {
 extern u8 *target_022557c0;
-void target_02094ca8(OwnerInfo *);
+void OS_GetOwnerInfo(OwnerInfo *);
 void MemCopyAsm(const void *, void *, unsigned);
-int target_020a4744(void *, BroadcastProfile *, int, int, int);
+int MB_Init(void *, BroadcastProfile *, int, int, int);
 void HaltForever(void);
 void StartIrqBroadcastBuffer(int, int);
 void SetWirelessCallbackLocked(void *);
-void target_0223fa70(int);
-void target_0223f74c(void);
+void DWCi_MOV_MBP_ChangeState(int);
+void dwc_mov_mbp_ParentStateCallback(void);
 }
 
 extern "C" void StartOwnerBroadcast(int a, int b) {
     Settings settings;
     BroadcastProfile profile;
     OwnerInfo owner;
-    target_02094ca8(&owner);
+    OS_GetOwnerInfo(&owner);
     profile.color = (profile.color & ~0xf) | (owner.favoriteColor & 0xf);
     profile.nameLength = owner.nicknameLength;
     MemCopyAsm(owner.nickname, profile.name, owner.nicknameLength * 2);
@@ -57,9 +61,9 @@ extern "C" void StartOwnerBroadcast(int a, int b) {
         settings.values[i] = 0;
     *(Settings *)state = settings;
     *(u8 **)(state + 0x1b140) = state + 0x10040;
-    if (target_020a4744(*(u8 **)(target_022557c0 + 0x1b140), &profile, a, b, 2))
+    if (MB_Init(*(u8 **)(target_022557c0 + 0x1b140), &profile, a, b, 2))
         HaltForever();
     StartIrqBroadcastBuffer(0x100, 1);
-    SetWirelessCallbackLocked((void *)target_0223f74c);
-    target_0223fa70(1);
+    SetWirelessCallbackLocked((void *)dwc_mov_mbp_ParentStateCallback);
+    DWCi_MOV_MBP_ChangeState(1);
 }

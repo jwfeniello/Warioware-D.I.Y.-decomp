@@ -11,10 +11,10 @@
 #define PushAnimationKeyframe target_0200d7bc
 #define PlaySoundIfEnabled target_02005b84
 #define gOamSystem target_021a0b70
-#define IsTouchDown target_020059d8
+#define WasTouchPressed target_020059d8
 #define PlaySoundEffect target_02005ba4
 #define RandomRangeInclusive_01ff80b4 target_01ff80b4
-#define SetSpritePosition_021e982c target_021e982c
+#define SetStageSpritePosition_ov025 target_021e982c
 #define ShowNineVoltCastle target_021ef858
 #define ShowNineVoltStreet target_021ef5d0
 #define gTouchInput target_020c97d8
@@ -33,11 +33,11 @@ void PushShownMotionKeyframe(WidgetMotion *motion, unsigned short time, int anim
 void PushAnimationKeyframe(WidgetMotion *motion, unsigned short time, int animation, int x, int y,
                            int curve, int flags, int sound);
 void QueueObjCharData(OamSystem *system, int target, unsigned char *chars, int offset, int compressed);
-int IsTouchDown(unsigned char *touch);
+int WasTouchPressed(unsigned char *touch);
 void PlaySoundEffect(unsigned char *handle, int sound);
 void PlaySoundIfEnabled(unsigned char *player, int sound);
 int RandomRangeInclusive_01ff80b4(RandomState *random, int low, int high);
-void SetSpritePosition_021e982c(StageSprite *sprite, int x, int y);
+void SetStageSpritePosition_ov025(StageSprite *sprite, int x, int y);
 int GetPaletteIndexForTarget(int target);
 void LoadPaletteFromBuffer(PaletteBuffer *palette, unsigned char *data, int);
 void SetSpriteAnimationIndex(SpriteImage *image, short animation);
@@ -70,7 +70,7 @@ void NineVoltStage_UpdateLevelUp(NineVoltStage *stage, int time) {
             brightness = -((tick - (CASTLE_ENTER - 8)) * 8);
     } else if (step == NINE_VOLT_CASTLE_SHOWN) {
         int castleTick = tick - CASTLE_ENTER;
-        if (stage->flagRaised == 0 && IsTouchDown(gTouchInput) != 0) {
+        if (stage->flagRaised == 0 && WasTouchPressed(gTouchInput) != 0) {
             int order[NINE_VOLT_FIREWORKS];
             int i;
             stage->castleSprites[NINE_VOLT_CASTLE_FLAG].x = 0;
@@ -99,7 +99,7 @@ void NineVoltStage_UpdateLevelUp(NineVoltStage *stage, int time) {
                 StageSprite *firework = &stage->castleSprites[i + NINE_VOLT_CASTLE_FIREWORK];
                 int start;
                 int burst;
-                SetSpritePosition_021e982c(firework, 0, 0);
+                SetStageSpritePosition_ov025(firework, 0, 0);
                 ClearMotion(&firework->motion);
                 PushShownMotionKeyframe(&firework->motion, NINE_VOLT_TICKS_CALL(0), NINE_VOLT_ANIM_KEEP,
                                         -64, -64, MOTION_CURVE_HOLD);

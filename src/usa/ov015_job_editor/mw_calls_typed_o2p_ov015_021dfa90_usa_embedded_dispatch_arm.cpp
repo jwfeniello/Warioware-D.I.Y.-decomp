@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReleaseJobEditorResources ov015_021dfa90_usa_embedded_dispatch
-#define ReleaseTileBuffer target_02008dec
+#define ReleaseTilemapCells target_02008dec
 #define gMessageBank target_021a2760
 #define FreeHeapLocked target_0200274c
 #define FreeMessageBank target_0200c390
@@ -16,7 +16,7 @@ typedef unsigned char u8;
 extern u32 gMessageBank;
 extern "C" void ReleaseImageBuffer(CanvasSurface *);
 extern "C" void FreeHeapLocked(void);
-extern "C" void ReleaseTileBuffer(u8 *);
+extern "C" void ReleaseTilemapCells(u8 *);
 extern "C" void FreeMessageBank(s32 *, s32);
 extern "C" void DestroySceneWidgetResources(void);
 extern "C" void ReleaseKeyboardSprites(JobTitleEditor *);
@@ -45,15 +45,15 @@ extern "C" void ReleaseJobEditorResources(JobEditor *editor) {
 
     DestroySceneWidgetResources();
     ReleaseImageBuffer(&editor->messageBackground);
-    ReleaseTileBuffer(editor->tilemap12534);
-    ReleaseTileBuffer(editor->promptFrame);
-    ReleaseTileBuffer(editor->deletePromptFrame);
+    ReleaseTilemapCells(editor->tilemap12534);
+    ReleaseTilemapCells(editor->promptFrame);
+    ReleaseTilemapCells(editor->deletePromptFrame);
     i = 0;
     do {
-        ReleaseTileBuffer(editor->tabBackgrounds[i]);
+        ReleaseTilemapCells(editor->tabBackgrounds[i]);
         i += 1;
     } while (i < JOB_TABS);
-    ReleaseTileBuffer(editor->partFrame);
+    ReleaseTilemapCells(editor->partFrame);
     ((ControlTable *)&editor->base.control)->releaseChildren();
     if (editor->sprites.files[0] != 0) {
         FreeHeapLocked();

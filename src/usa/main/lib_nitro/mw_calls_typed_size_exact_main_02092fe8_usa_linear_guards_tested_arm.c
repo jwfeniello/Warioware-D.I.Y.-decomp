@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitOsThreadSystem main_02092fe8_usa_linear_guards
+#define OS_InitThread main_02092fe8_usa_linear_guards
 #define OS_CreateThread target_02093140
+#define OS_SetSwitchThreadCallback target_02093778
 #define InitThenHaltLoop target_020937a0
 /* NAMES END */
 #pragma optimize_for_size off
@@ -45,7 +46,7 @@ typedef struct ThreadData {
 } ThreadData;
 
 extern u32 OS_CreateThread(Thread *, void (*)(void *), void *, void *, u32, u32);
-extern u32 target_02093778(void *);
+extern u32 OS_SetSwitchThreadCallback(void *);
 extern void InitThenHaltLoop(void *);
 extern ThreadData target_021d465c;
 extern u8 target_021d48d8[];
@@ -59,7 +60,7 @@ extern u8 target_027e0080[]; /* arena DTCM start */
 #define STACK_HI_MAX ((u32)target_027e0000 + 0x3f80 - IRQ_STACKSIZE)
 #define STACK_TOP ((SYS_STACKSIZE <= 0) ? ((void *)((u32)target_027e0080 - SYS_STACKSIZE)) : ((void *)(STACK_HI_MAX - SYS_STACKSIZE)))
 
-void InitOsThreadSystem(void) {
+void OS_InitThread(void) {
     void *stackTop;
     if (target_021d465c.initialized) {
         return;
@@ -86,7 +87,7 @@ void InitOsThreadSystem(void) {
     target_021d465c.info.isNeedRescheduling = 0;
     target_021d465c.info.irqDepth = 0;
     *(ThreadInfo **)0x27fffa0u = &target_021d465c.info;
-    target_02093778(0);
+    OS_SetSwitchThreadCallback(0);
     OS_CreateThread(&target_021d465c.idle, InitThenHaltLoop, 0, target_021d48d8, 0xc8u, 0x1fu);
     target_021d465c.idle.priority = 0x20u;
     target_021d465c.idle.state = 1;

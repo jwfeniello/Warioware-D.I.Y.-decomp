@@ -5,6 +5,7 @@
 #define LoadCanvasCharFileWithFormat target_01ff8540
 #define SetRomDirectory target_0200136c
 #define LoadScreenTilemap target_02009380
+#define str_Menu_Shop_020c20f0 target_020c20f0
 #define LoadCasePalette target_02040c04
 #define LoadCaseTilemap target_02040c48
 /* NAMES END */
@@ -42,7 +43,7 @@ extern "C" int LoadScreenTilemap(...);
  * characters of chartBackground (ShopBGraph.NCGR), which the chart is drawn on. */
 extern "C" int gCaseFiles[];
 /* The folder of these files, Menu/Shop. */
-extern "C" int target_020c20f0;
+extern "C" int str_Menu_Shop_020c20f0;
 extern "C" void LoadCasePalette(...);
 extern "C" void LoadCaseTilemap(...);
 
@@ -53,7 +54,7 @@ extern "C" void LoadCaseTilemap(...);
 extern "C" void LoadCase(CreationCase *box) {
     ((CaseMethods *)(box))->release();
     box->list.receiver = box;
-    SetRomDirectory(&target_020c20f0);
+    SetRomDirectory(&str_Menu_Shop_020c20f0);
     InitCanvasSurface(&box->titleImage, 0x10, 3);
     InitCanvasSurface(&box->image110, 0xC, 8);
     InitCanvasSurface(&box->image138, 0x12, 0xA);

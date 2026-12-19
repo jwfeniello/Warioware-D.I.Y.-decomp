@@ -3,7 +3,7 @@
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 #define SetSpriteAnimationIndex target_0200aa2c
-#define SetAnimationIfChanged target_0200aa6c
+#define SetSpriteAnimationIfChanged target_0200aa6c
 #define gMusicSong target_021a2c1c
 #define SetPromptLayout target_02038880
 #define ShowPromptPairAlt target_0203822c
@@ -50,7 +50,7 @@ extern "C" void SetSongTrackInstrument(void *, s32, s32);
 extern "C" void SetSongTrackVolume(void *, s32, s32);
 extern "C" void SetSongTrackPan(void *, s32, s32);
 extern "C" void SetSpriteAnimationIndex(void *, s32);
-extern "C" void SetAnimationIfChanged(void *, s32);
+extern "C" void SetSpriteAnimationIfChanged(void *, s32);
 extern "C" void SetControlVisibility(void *, s32);
 extern "C" void PlaceDisplayObject(void *, s32, s32);
 extern "C" void MoveDisplayObjectTo(void *, s32, s32, s32, s32);
@@ -192,12 +192,12 @@ extern "C" void OpenTrackSettingPicker(u8 *scene)
             case 0x62:
             case 0x66:
             case 0x68:
-                SetAnimationIfChanged(scene + 0x1bbdc, 0x64);
+                SetSpriteAnimationIfChanged(scene + 0x1bbdc, 0x64);
                 break;
             case 0x63:
             case 0x67:
             case 0x69:
-                SetAnimationIfChanged(scene + 0x1bbdc, 0x65);
+                SetSpriteAnimationIfChanged(scene + 0x1bbdc, 0x65);
                 break;
             }
         } else {
@@ -205,12 +205,12 @@ extern "C" void OpenTrackSettingPicker(u8 *scene)
             case 0x64:
             case 0x66:
             case 0x68:
-                SetAnimationIfChanged(scene + 0x1bbdc, 0x62);
+                SetSpriteAnimationIfChanged(scene + 0x1bbdc, 0x62);
                 break;
             case 0x65:
             case 0x67:
             case 0x69:
-                SetAnimationIfChanged(scene + 0x1bbdc, 0x63);
+                SetSpriteAnimationIfChanged(scene + 0x1bbdc, 0x63);
                 break;
             }
         }

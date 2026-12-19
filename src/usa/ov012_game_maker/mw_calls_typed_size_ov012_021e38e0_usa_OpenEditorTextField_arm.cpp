@@ -6,7 +6,7 @@
 #define ShowKeyboardRandomButton target_0203cd4c
 #define SetKeyboardText target_0203b350
 #define DrawPromptTextLayer target_02038ca0
-#define JumpObjectMotionForward target_0200e4a4
+#define JumpObjectMotionToForwardEnd target_0200e4a4
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 #define gSaveManagerHigh target_021cad24
@@ -39,7 +39,7 @@ void GetKeyboardResult(u8 *, u8 *, int), DrawCommandText(u8 *),
 extern "C" {
 void LoadKeyboard(u8 *, int, int, int, int), ShowKeyboardRandomButton(u8 *, int),
     SetKeyboardText(u8 *, u8 *), DrawPromptTextLayer(u8 *, u8 *, int),
-    SetControlVisibility(u8 *, int), PickRandomMessageFromBank29(), JumpObjectMotionForward(u8 *),
+    SetControlVisibility(u8 *, int), PickRandomMessageFromBank29(), JumpObjectMotionToForwardEnd(u8 *),
     LoadEditorTextFieldTilemap(u8 *);
 }
 
@@ -111,9 +111,9 @@ extern "C" void OpenEditorTextField(MicrogameMaker *scene) {
   cb2.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
   *(MemberCallbackRecord *)&scene->textEditor.onChange = cb2;
   *(void (**)())&scene->textEditor.randomText = PickRandomMessageFromBank29;
-  JumpObjectMotionForward((u8 *)&scene->textEditor.okButton);
-  JumpObjectMotionForward((u8 *)&scene->textEditor.cancelButton);
-  JumpObjectMotionForward((u8 *)&scene->textEditor.randomButton);
+  JumpObjectMotionToForwardEnd((u8 *)&scene->textEditor.okButton);
+  JumpObjectMotionToForwardEnd((u8 *)&scene->textEditor.cancelButton);
+  JumpObjectMotionToForwardEnd((u8 *)&scene->textEditor.randomButton);
   SetMotionReverse((u8 *)&scene->textEditor.okButton, 1);
   SetMotionReverse((u8 *)&scene->textEditor.cancelButton, 1);
   SetMotionReverse((u8 *)&scene->textEditor.randomButton, 1);

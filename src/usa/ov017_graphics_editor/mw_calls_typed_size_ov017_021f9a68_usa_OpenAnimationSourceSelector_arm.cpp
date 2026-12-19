@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenAnimationSourceSelector ov017_021f9a68_usa_OpenAnimationSourceSelector
 #define SetControlVisibility target_0200ea20
-#define JumpObjectMotionForward target_0200e4a4
+#define JumpObjectMotionToForwardEnd target_0200e4a4
 #define gGraphicsSelectorObject target_021a2ba4
 #define JumpObjectMotionToEnd target_0200e360
 #define gGraphicsMenuObject target_021a2c64
@@ -14,9 +14,9 @@
 #define RefreshObjectSlotIcons target_021fdf0c
 #define ShowSourceObjectNameLabel target_021fe008
 #define RefreshObjectAnimationPreviews target_021fe09c
-#define LoadAnimationSourceScreen target_021fe200
+#define LoadImportObjectScreen target_021fe200
 #define RefreshSourceObjectButtons target_021fe8a8
-#define OpenAnimationSourcePanel target_021fe98c
+#define SlideInImportSourceName target_021fe98c
 #define ArrangeEditorFramePreviews target_021fe9f0
 #define JumpObjectMotionToStart target_0200e47c
 #define SetMotionReverse target_0200ee2c
@@ -39,9 +39,9 @@ extern MemberCallbackRecord target_02205524[]; /* the object screen's callback t
 int IsObjectSlotUsed(u8 *, int), GetMessageString(u8 *, int);
 void ShowAnimationSourcePrompt(GraphicsObjectMenu *), RefreshObjectSlotIcons(GraphicsObjectMenu *),
     ShowSourceObjectNameLabel(GraphicsObjectMenu *), RefreshObjectAnimationPreviews(GraphicsObjectMenu *),
-    LoadAnimationSourceScreen(GraphicsObjectMenu *), RefreshSourceObjectButtons(GraphicsObjectMenu *),
-    OpenAnimationSourcePanel(GraphicsObjectMenu *), ArrangeEditorFramePreviews(GraphicsObjectMenu *),
-    JumpObjectMotionToEnd(void *), SetControlVisibility(void *, int), JumpObjectMotionForward(void *),
+    LoadImportObjectScreen(GraphicsObjectMenu *), RefreshSourceObjectButtons(GraphicsObjectMenu *),
+    SlideInImportSourceName(GraphicsObjectMenu *), ArrangeEditorFramePreviews(GraphicsObjectMenu *),
+    JumpObjectMotionToEnd(void *), SetControlVisibility(void *, int), JumpObjectMotionToForwardEnd(void *),
     JumpObjectMotionToStart(GraphicsWidget *), SetMotionReverse(GraphicsWidget *, int),
     MoveDisplayObjectTo(GraphicsWidgetList *, int, int, int, int),
     SetHelpText(void *, int), SetEntryAnimation(GraphicsWidget *, int, int),
@@ -78,23 +78,23 @@ extern "C" void OpenAnimationSourceSelector(GraphicsObjectMenu *menu) {
   RefreshObjectSlotIcons(menu);
   ShowSourceObjectNameLabel(menu);
   RefreshObjectAnimationPreviews(menu);
-  LoadAnimationSourceScreen(menu);
+  LoadImportObjectScreen(menu);
   RefreshSourceObjectButtons(menu);
   if (find)
-    OpenAnimationSourcePanel(menu);
+    SlideInImportSourceName(menu);
   ArrangeEditorFramePreviews(menu);
   JumpObjectMotionToEnd(menu->controlC84);
   SetControlVisibility(&menu->menuButtons[MENU_BUTTON_OK], gGraphicsSelectorObject != -1);
   SetControlVisibility(&menu->menuButtons[MENU_BUTTON_CANCEL], 1);
-  JumpObjectMotionForward(&menu->menuButtons[0]);
-  JumpObjectMotionForward(&menu->menuButtons[1]);
-  JumpObjectMotionForward(&menu->menuButtons[2]);
-  JumpObjectMotionForward(&menu->menuButtons[3]);
-  JumpObjectMotionForward(&menu->menuButtons[5]);
-  JumpObjectMotionForward(&menu->menuButtons[6]);
+  JumpObjectMotionToForwardEnd(&menu->menuButtons[0]);
+  JumpObjectMotionToForwardEnd(&menu->menuButtons[1]);
+  JumpObjectMotionToForwardEnd(&menu->menuButtons[2]);
+  JumpObjectMotionToForwardEnd(&menu->menuButtons[3]);
+  JumpObjectMotionToForwardEnd(&menu->menuButtons[5]);
+  JumpObjectMotionToForwardEnd(&menu->menuButtons[6]);
   JumpObjectMotionToStart(&menu->menuButtons[MENU_BUTTON_OK]);
   SetMotionReverse(&menu->menuButtons[MENU_BUTTON_CANCEL], 1);
-  JumpObjectMotionForward(&menu->menuButtons[MENU_BUTTON_BACK]);
+  JumpObjectMotionToForwardEnd(&menu->menuButtons[MENU_BUTTON_BACK]);
   MoveDisplayObjectTo(&menu->digitList, 72, 0, 8, 4);
   JumpObjectMotionToEnd(&menu->digitList);
   SetControlVisibility(&menu->menuList, 1);

@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define JimmyTStage_ShowTopFrame ov022_021eb1f8_usa_SetSecondarySceneFrame
 #define SetSpriteAnimationIndex target_0200aa2c
-#define LoadSceneBackgroundCharData target_02008a28
-#define LoadTileResourceAt target_02008fac
+#define LoadCharacterGraphicsMemory target_02008a28
+#define CopyWholeTilemap target_02008fac
 #define gScreens target_020c94f4
 #define SetStageSpritePosition_ov022 target_021e8ae4
 /* NAMES END */
@@ -12,7 +12,7 @@
 extern "C" {
 extern int gJimmyTFrameChars[];
 extern JimmyTNotePosition gJimmyTNotePositions[][JIMMY_NOTES];
-void LoadSceneBackgroundCharData(int, int, int, int), LoadTileResourceAt(BgLayer *, int, Tilemap *),
+void LoadCharacterGraphicsMemory(int, int, int, int), CopyWholeTilemap(BgLayer *, int, Tilemap *),
     SetSpriteAnimationIndex(SpriteImage *, int), SetSpritePosition(StageSprite *, short, short);
 }
 
@@ -27,8 +27,8 @@ extern "C" void JimmyTStage_ShowTopFrame(JimmyTStage *stage, int frame, int rese
     return;
   }
   gScreens[SCREEN_SUB].layers |= STAGE_LAYER_BG2;
-  LoadSceneBackgroundCharData(STAGE_TOP_BG | 2, gJimmyTFrameChars[frame], 0, 1);
-  LoadTileResourceAt(&gSubBg2, 0, &stage->frameTilemaps[frame]);
+  LoadCharacterGraphicsMemory(STAGE_TOP_BG | 2, gJimmyTFrameChars[frame], 0, 1);
+  CopyWholeTilemap(&gSubBg2, 0, &stage->frameTilemaps[frame]);
   int count = stage->play.lives;
   if (allNotes)
     count = JIMMY_NOTES;

@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetUseLoadedGraphicsRecord ov017_021f5bf0_usa_ast
 #define gSaveManagerHigh target_021cad24
+#define gWorkCreation target_021b5d24
 #define UpdateGraphicsMenuObjects target_021f3ae8
 #define CopyCanvasLayerBuffer target_02012c1c
 #define QueueTileLayerUpload target_020168f8
@@ -11,7 +12,7 @@ typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
 
 void CopyCanvasLayerBuffer(GraphicsCanvas *destination, GraphicsCanvas *source);
-extern u8 target_021b5d24[]; /* the game normally edited */
+extern u8 gWorkCreation[]; /* the game normally edited */
 extern GraphicsAppState gSaveManagerHigh;
 void QueueTileLayerUpload(GraphicsTileLayer *);
 void UpdateGraphicsMenuObjects(GraphicsEditor *, s32);
@@ -19,7 +20,7 @@ void UpdateGraphicsMenuObjects(GraphicsEditor *, s32);
 /* Sets animationPlaying and animationPlayingCopy to `use`. When set, shows
  * loadedFrames on the sub engine (subCanvas and their layers) and makes
  * loadedRecord the current game (gSaveManagerHigh.game); when clear, makes
- * target_021b5d24 the current game again. Then refreshes the menu
+ * gWorkCreation the current game again. Then refreshes the menu
  * objects. */
 void SetUseLoadedGraphicsRecord(GraphicsEditor *editor, u8 use)
 {
@@ -39,6 +40,6 @@ void SetUseLoadedGraphicsRecord(GraphicsEditor *editor, u8 use)
     UpdateGraphicsMenuObjects(editor, 0);
     return;
   }
-  gSaveManagerHigh.game = target_021b5d24;
+  gSaveManagerHigh.game = gWorkCreation;
   UpdateGraphicsMenuObjects(editor, 0);
 }

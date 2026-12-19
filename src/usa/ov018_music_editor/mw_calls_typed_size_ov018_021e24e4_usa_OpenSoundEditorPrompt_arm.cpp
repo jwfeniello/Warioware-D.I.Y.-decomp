@@ -2,6 +2,7 @@
 #define OpenSoundEditorPrompt ov018_021e24e4_usa_OpenSoundEditorPrompt
 #define InitNoteEditorScene target_021e2770
 #define gMessageBank target_021a2760
+#define gNoteEditorCallbacks target_02207820
 #define gNoCallback target_020bfc00
 #define SizePromptToText target_020388fc
 #define ShowPromptSingleA target_02038514
@@ -17,7 +18,7 @@ typedef unsigned char u8;
 extern "C" {
 extern u8 gMessageBank[];
 extern int target_021a2be4; /* pattern to copy a track from, or -1 */
-extern MemberCallbackRecord target_02207820[], gNoCallback;
+extern MemberCallbackRecord gNoteEditorCallbacks[], gNoCallback;
 void InitNoteEditorScene(NoteEditor *),
     SizePromptToText(NoteEditor *, MusicImage *, int, int, int, int, int, int),
     ShowPromptSingleA(NoteEditor *, MemberCallbackRecord, MemberCallbackRecord),
@@ -35,7 +36,7 @@ extern "C" void OpenSoundEditorPrompt(NoteEditor *editor) {
   if (target_021a2be4 >= 0) {
     SizePromptToText(editor, &editor->images[1], GetMessageString(gMessageBank, 0x120001),
                     0x300, 1, 11, 12, 20);
-    MemberCallbackRecord cb = target_02207820[78];
+    MemberCallbackRecord cb = gNoteEditorCallbacks[78];
     cb.encodedThisAdjustment -= 112;
     ShowPromptSingleA(editor, cb, gNoCallback);
     SetSoundEditorPanelFlags_021e6f48(editor, 1);

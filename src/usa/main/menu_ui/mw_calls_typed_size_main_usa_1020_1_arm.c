@@ -1,58 +1,50 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DrawCircleTextRowWindows main_0204647c_usa_typed
-#define GetAbsoluteX target_0200eed4
-#define GetAbsoluteY target_0200eeec
+#define DrawMaskShape main_0204647c_usa_typed
+#define GetDisplayObjectX target_0200eed4
+#define GetDisplayObjectY target_0200eeec
 #define DrawMaskRoundedRect target_0204656c
-#define DrawCircleScanlineWindow target_02046620
-#define DrawTextRowGradient target_0204668c
-#define SetTextRowWindows target_02046700
+#define DrawMaskCircle target_02046620
+#define DrawMaskDiamond target_0204668c
+#define DrawMaskRect target_02046700
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/menu_ui.h"
 typedef unsigned short u16;
-typedef unsigned char u8;
 
-extern short GetAbsoluteX();
-extern short GetAbsoluteY();
-extern void DrawMaskRoundedRect();
-extern void DrawCircleScanlineWindow();
-extern void DrawTextRowGradient();
-extern void SetTextRowWindows();
+short GetDisplayObjectX(MenuMask *mask);
+short GetDisplayObjectY(MenuMask *mask);
+void DrawMaskRoundedRect(MenuMask *mask, int x, int y, u16 halfWidth, u16 halfHeight, u16 radius);
+void DrawMaskCircle(MenuMask *mask, int x, int y, int radius);
+void DrawMaskDiamond(MenuMask *mask, int x, int y, int halfWidth, u16 halfHeight);
+void DrawMaskRect(MenuMask *mask, int x, int y, int halfWidth, u16 halfHeight);
 
-void  DrawCircleTextRowWindows(void *a1)
-{
-  int v2; 
-  int v3; 
-  int v4; 
-  int v5; 
-  int v6; 
-  int v7; 
-  int v8; 
-  int v9; 
+/* Draws the mask's shape at its full size around its position into the rows
+ * of this frame. */
+void DrawMaskShape(MenuMask *mask) {
+    int x;
+    int y;
 
-  switch ( *((u8 *)a1 + 202) )
-  {
-    case 0:
-      v2 = GetAbsoluteX(a1);
-      v3 = GetAbsoluteY(a1);
-      DrawMaskRoundedRect(a1, v2, v3, *((u16 *)a1 + 13), *((u16 *)a1 + 14), *((u16 *)a1 + 102));
-      break;
-    case 1:
-      v4 = GetAbsoluteX(a1);
-      v5 = GetAbsoluteY(a1);
-      DrawCircleScanlineWindow(a1, v4, v5, *((unsigned short *)a1 + 102));
-      break;
-    case 2:
-      v6 = GetAbsoluteX(a1);
-      v7 = GetAbsoluteY(a1);
-      DrawTextRowGradient(a1, v6, v7, *((unsigned short *)a1 + 13), *((u16 *)a1 + 14));
-      break;
-    case 3:
-      v8 = GetAbsoluteX(a1);
-      v9 = GetAbsoluteY(a1);
-      SetTextRowWindows(a1, v8, v9, *((unsigned short *)a1 + 13), *((u16 *)a1 + 14));
-      break;
+    switch (mask->shape) {
+    case MASK_SHAPE_ROUNDED_RECT:
+        x = GetDisplayObjectX(mask);
+        y = GetDisplayObjectY(mask);
+        DrawMaskRoundedRect(mask, x, y, mask->halfWidth, mask->halfHeight, mask->radius);
+        break;
+    case MASK_SHAPE_CIRCLE:
+        x = GetDisplayObjectX(mask);
+        y = GetDisplayObjectY(mask);
+        DrawMaskCircle(mask, x, y, mask->radius);
+        break;
+    case MASK_SHAPE_DIAMOND:
+        x = GetDisplayObjectX(mask);
+        y = GetDisplayObjectY(mask);
+        DrawMaskDiamond(mask, x, y, mask->halfWidth, mask->halfHeight);
+        break;
+    case MASK_SHAPE_RECT:
+        x = GetDisplayObjectX(mask);
+        y = GetDisplayObjectY(mask);
+        DrawMaskRect(mask, x, y, mask->halfWidth, mask->halfHeight);
+        break;
     default:
-      return;
-  }
+        return;
+    }
 }
-

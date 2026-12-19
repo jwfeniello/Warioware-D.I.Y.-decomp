@@ -1,17 +1,17 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define GetSampledValueByte main_02018490_usa_m2c_sweep_sp2p4_byte
+#define GetSungNote main_02018490_usa_m2c_sweep_sp2p4_byte
 #define ReadTrackedNote target_02017f24
 /* NAMES END */
-typedef unsigned int u32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/mic_input.h"
 
- ReadTrackedNote();
+void ReadTrackedNote(NoteTracker *tracker, unsigned count);
 
-u8 GetSampledValueByte(void *arg0) {
-    if (((u32) (M2C_FIELD(arg0, u8 *, 0x1034) << 0x1F) >> 0x1F) != 0) {
-        ReadTrackedNote(((void *)arg0) + 0xFD4);
+/* The note sung into the microphone, 0 for none: the steady note over the
+ * last `count` frames. While the microphone is off, the last one read. */
+unsigned char GetSungNote(MicInput *mic, unsigned count)
+{
+    if (mic->enabled != 0) {
+        ReadTrackedNote(&mic->tracker, count);
     }
-    return M2C_FIELD(arg0, u8 *, 0xFD4);
+    return mic->tracker.note;
 }
-

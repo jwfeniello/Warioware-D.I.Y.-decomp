@@ -85,7 +85,7 @@
 #define DMA_FLUSH 1
 
 /* ---- Tilemaps --------------------------------------------------------------
- * The tilemap class (ConstructTilemap 0x02008c18, vtable data_020bffec,
+ * The tilemap class (ConstructTilemap 0x02008c18, vtable gTilemapVtable,
  * 0x14 bytes) is BgLayer in wwdiy/scene.h; gBgLayers holds eight of them,
  * one per BG of both engines (GetBackgroundLayerIndex). Its cells are BG
  * screen entries: 16-bit for text BGs, 8-bit for affine BGs (`format`).
@@ -97,7 +97,7 @@ typedef BgLayer Tilemap;
 /* Bytes per cell, written as the code tests it. */
 #define TILEMAP_CELL_BYTES(map) ((map)->format == TILEMAP_AFFINE ? 1 : 2)
 #define TILEMAP_BLOCK_WIDTH 32     /* cells per row of a screen block */
-/* Screen sizes of AllocateTileBuffer, in cells. */
+/* Screen sizes of AllocateTilemapCells, in cells. */
 enum TilemapSize {
     TILEMAP_SIZE_16x16 = 0,
     TILEMAP_SIZE_32x32 = 1,
@@ -186,7 +186,7 @@ typedef struct SpriteImage {
     const void *cells;             /* 0x18 the cell bank (NNSG2dCellDataBank) */
     const void *animations;        /* 0x1C the cell animation bank; 0 shows `cell` */
     /* 0x20 the NitroSystem cell animation (NNSG2dCellAnimation):
-     * SetSpriteAnimationIndex starts a sequence in it, UpdateSpriteIfActive
+     * SetSpriteAnimationIndex starts a sequence in it, TickSpriteImage
      * ticks it. */
     unsigned char animation[0x2C - 0x20];
     int animationActive;           /* 0x2C animation + 0xC; SetSpriteAnimationIndex sets 1 */
@@ -209,7 +209,7 @@ typedef struct SpriteImage {
     unsigned short attributes0;
     /* 0xA0 the gap in pixels between the two screens, probably: an image
      * on both screens is drawn on the second one 192 (or 208) plus this
-     * many pixels higher (ComputeSpriteAffinePosition). */
+     * many pixels higher (DrawSpriteImage). */
     unsigned char screenGap;
     unsigned char padA1[0xA4 - 0xA1];
 } SpriteImage;
@@ -446,8 +446,8 @@ typedef struct BmgBlock {
 
 /* ---- Motion ----------------------------------------------------------------
  * The keyframe animation every display object has at 0x24
- * (DisplayObject.motion, 0x2C bytes; ConstructAnimation 0x0200ccd0,
- * InitAnimationTrack, freed by DestroyMemberAt20). It moves the object by
+ * (DisplayObject.motion, 0x2C bytes; ConstructMotion 0x0200ccd0,
+ * InitAnimationTrack, freed by DestructMotion). It moves the object by
  * an offset (x, y), shows or hides it, and can switch a sprite's cell
  * animation or play a sound at each keyframe. AdvanceKeyframes (0x0200cdc4)
  * moves `time` by delta * speed and interpolates x and y between the
@@ -468,7 +468,7 @@ enum MotionCurve {
     /* 8: 3u^3 + 2u^2 + 1 for u from -1 to 0 (EvaluateCubicCurve); passes
      * `last` and comes back, probably an overshoot. */
     MOTION_CURVE_OVERSHOOT = 8,
-    MOTION_CURVE_9 = 9,                /* EvaluateFloatCurveSegment, not read */
+    MOTION_CURVE_ELASTIC = 9,                /* InterpolateElasticOut, not read */
     MOTION_CURVE_BOUNCE = 10,          /* InterpolateBounceOut */
     MOTION_CURVE_EASE_IN_OUT = 11,     /* curve 2 to the middle, then mirrored */
     MOTION_CURVE_EASE_IN_OUT_CUBIC = 12

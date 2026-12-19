@@ -4,28 +4,26 @@
 #define DrawRecordCase target_02041068
 #define DrawComicCase target_020411f4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/menu_ui.h"
+#include "wwdiy/save.h"
 
-extern int DrawGameCase();
-extern int DrawRecordCase();
-extern int DrawComicCase();
+void DrawGameCase(CreationCase *box, void *header, int dateSource, char otherTiles);
+void DrawRecordCase(CreationCase *box, void *header, int dateSource);
+void DrawComicCase(CreationCase *box, void *header, int dateSource);
 
-int  DrawCreationCase(int result, int a2, u8 *a3, int a4, char a5)
-{
-  switch ( a2 )
-  {
-    case 0:
-      return DrawGameCase(result, a3, a4, a5);
-    case 1:
-      return DrawRecordCase(result, a3, a4);
-    case 2:
-      return DrawComicCase(result, a3, a4);
-    default:
-      return result;
-  }
+/* Draws the package of a creation of `kind` from its header: a game's case,
+ * a record's sleeve or a comic's cover. `otherTiles` is
+ * CreationCase.unknown1C5, for games only. */
+void DrawCreationCase(CreationCase *box, int kind, void *header, int dateSource, char otherTiles) {
+    switch (kind) {
+    case SAVE_KIND_GAME:
+        DrawGameCase(box, header, dateSource, otherTiles);
+        break;
+    case SAVE_KIND_RECORD:
+        DrawRecordCase(box, header, dateSource);
+        break;
+    case SAVE_KIND_COMIC:
+        DrawComicCase(box, header, dateSource);
+        break;
+    }
 }

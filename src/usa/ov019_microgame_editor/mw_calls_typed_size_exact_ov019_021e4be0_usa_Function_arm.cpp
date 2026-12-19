@@ -9,7 +9,7 @@
 #define ExpandTextMarkers target_0200c084
 #define IsObjectUsedInRules target_02030d4c
 #define IsObjectInWinConditions target_02030d60
-#define StopSoundHandle_02005be0 target_02005be0
+#define StopSoundPlayer target_02005be0
 #define FreeTextStringBuffer target_0200c05c
 #define SetMessageArg target_0200c250
 #define GetObjectName target_02030f94
@@ -44,7 +44,7 @@ extern "C" int GetObjectName(int, int);
 extern "C" int IsObjectUsedInRules(int, int);
 extern "C" int IsObjectInWinConditions(int, int);
 extern "C" void SetEditorPanelInputDisabled(void *, int);
-extern "C" void StopSoundHandle_02005be0(void *, int);
+extern "C" void StopSoundPlayer(void *, int);
 extern "C" void PlaySoundEffect(void *, int);
 extern "C" void SizePromptToText(void *, void *, int, int, int, int, int, int);
 extern "C" void ShowPromptSingleA(void *, Callback, Callback);
@@ -84,7 +84,7 @@ extern "C" void PressEditorDeleteButton(MicrogameEditor *editor, int button) {
   int *cb = &gSaveWriteRecord;
   SetMessageArg(str, 2, GetObjectName(*cb, editor->object));
   SetEditorPanelInputDisabled(editor, 1);
-  StopSoundHandle_02005be0(editor->sound29E0, 0);
+  StopSoundPlayer(editor->sound29E0, 0);
   switch (editor->state.current) {
   case EDITOR_TOP: {
     int a = IsObjectUsedInRules(*cb, editor->chosenObject);
@@ -136,6 +136,6 @@ extern "C" void PressEditorDeleteButton(MicrogameEditor *editor, int button) {
   }
   }
   ReturnMessageBar(editor);
-  StopSoundHandle_02005be0(editor->sound29E0, 0);
+  StopSoundPlayer(editor->sound29E0, 0);
   FreeTextStringBuffer(str);
 }

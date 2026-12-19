@@ -5,11 +5,14 @@
 #define ConstructDisplayContainerB target_0200feb4
 #define ConstructSpriteB target_02011758
 #define ConstructSceneBase target_02035084
+#define vtable_CBrowser_021e1e80 target_021e1e80
+#define vtable_CBrowser target_021e1ee0
+#define vtable_CBrowser_021e1f50 target_021e1f50
 #define DestructImageBuffer target_01ff81fc
 #define ConstructDisplayFade target_02011f90
 #define ConstructImageBuffer target_01ff81c4
 #define ConstructTask target_0200138c
-#define ClearSequenceCounter target_02001c34
+#define ClearStepSequence target_02001c34
 /* NAMES END */
 #include "wwdiy/message_board.h"
 
@@ -17,9 +20,9 @@
  * then the scene's own three: at the start, at the virtual base and at the
  * control (base.control, scene + 0x38). */
 extern int target_021e1cec;
-extern int target_021e1e80;
-extern int target_021e1ee0;
-extern int target_021e1f50;
+extern int vtable_CBrowser_021e1e80;
+extern int vtable_CBrowser;
+extern int vtable_CBrowser_021e1f50;
 int DestructSprite(void *);
 void * DestructImageBuffer(void *);
 void * ConstructDisplayContainerB(void *);
@@ -28,7 +31,7 @@ void * ConstructDisplayFade(void *);
 void * ConstructSceneBase(void *, void *);
 void ConstructImageBuffer(void *);
 void ConstructTask(void *);
-void ClearSequenceCounter(void *);
+void ClearStepSequence(void *);
 void ConstructArrayElements(void *, int, int, void *, void *);
 
 /* The message board's constructor (scene mode 30): builds the scene base,
@@ -40,9 +43,9 @@ MessageBoard * ConstructMessageBoard(MessageBoard *board) {
 
     ConstructTask(&board->virtualBaseVtable);
     ConstructSceneBase(board, &target_021e1cec);
-    board->base.vtable = &target_021e1e80;
-    board->virtualBaseVtable = &target_021e1f50;
-    board->base.control.vtable = &target_021e1ee0;
+    board->base.vtable = &vtable_CBrowser_021e1e80;
+    board->virtualBaseVtable = &vtable_CBrowser_021e1f50;
+    board->base.control.vtable = &vtable_CBrowser;
     ConstructArrayElements(board->titleImages, BOARD_THREADS, sizeof(CanvasSurface), ConstructImageBuffer, DestructImageBuffer);
     ConstructDisplayContainerB(&board->backList);
     ConstructArrayElements(&board->backButton, 1, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
@@ -57,7 +60,7 @@ MessageBoard * ConstructMessageBoard(MessageBoard *board) {
     ConstructDisplayContainerB(&board->startList);
     ConstructArrayElements(board->startSprites, 2, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayFade(&board->fade);
-    ClearSequenceCounter(&board->sequence);
+    ClearStepSequence(&board->sequence);
     thread = 0;
     board->sprites.files[0] = 0;
     board->sprites.files[1] = 0;

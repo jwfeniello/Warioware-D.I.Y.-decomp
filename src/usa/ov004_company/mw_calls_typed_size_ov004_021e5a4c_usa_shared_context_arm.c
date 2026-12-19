@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetTechniqueGroupColors ov004_021e5a4c_usa_shared_context
 #define GetPaletteIndexForTarget target_02007eb0
-#define SetupSpriteWithResource target_02007a40
+#define CopyPaletteRange target_02007a40
 #define gPalettes target_021a0a6c
 /* NAMES END */
 typedef unsigned int u32;
@@ -10,7 +10,7 @@ typedef short s16;
 #include "wwdiy/company.h"
 
 s32 GetPaletteIndexForTarget(s32);
-void SetupSpriteWithResource(void *, s32, void *, s32, s32);
+void CopyPaletteRange(void *, s32, void *, s32, s32);
 
 /* Palette buffer indexes by VRAM target (GetPaletteIndexForTarget): sub
  * BG and main BG. */
@@ -38,22 +38,22 @@ void SetTechniqueGroupColors(CompanyScene *scene, s32 room, s16 technique) {
   default:
     break;
   case 0:
-    SetupSpriteWithResource(
+    CopyPaletteRange(
         &context[GetPaletteIndexForTarget(TARGET_SUB_BG)], SUB_DEST,
         scene->palettes[0], group << 5, PALETTE_BYTES);
     break;
   case 1:
-    SetupSpriteWithResource(
+    CopyPaletteRange(
         &context[GetPaletteIndexForTarget(TARGET_SUB_BG)], SUB_DEST,
         scene->palettes[0], group << 5, PALETTE_BYTES);
     break;
   case 2:
-    SetupSpriteWithResource(
+    CopyPaletteRange(
         &context[GetPaletteIndexForTarget(TARGET_SUB_BG)], SUB_DEST,
         scene->palettes[0], group << 5, PALETTE_BYTES);
     break;
   case 3:
-    SetupSpriteWithResource(
+    CopyPaletteRange(
         &context[GetPaletteIndexForTarget(TARGET_SUB_BG)], SUB_DEST,
         scene->palettes[0], group << 5, PALETTE_BYTES);
     break;
@@ -63,22 +63,22 @@ void SetTechniqueGroupColors(CompanyScene *scene, s32 room, s16 technique) {
   }
   switch (group) {
   case 0:
-    SetupSpriteWithResource(
+    CopyPaletteRange(
         &context[GetPaletteIndexForTarget(TARGET_MAIN_BG)], MAIN_DEST,
         scene->palettes[1], group << 5, PALETTE_BYTES);
     return;
   case 1:
-    SetupSpriteWithResource(
+    CopyPaletteRange(
         &context[GetPaletteIndexForTarget(TARGET_MAIN_BG)], MAIN_DEST,
         scene->palettes[1], group << 5, PALETTE_BYTES);
     return;
   case 2:
-    SetupSpriteWithResource(
+    CopyPaletteRange(
         &context[GetPaletteIndexForTarget(TARGET_MAIN_BG)], MAIN_DEST,
         scene->palettes[1], group << 5, PALETTE_BYTES);
     return;
   case 3:
-    SetupSpriteWithResource(
+    CopyPaletteRange(
         &context[GetPaletteIndexForTarget(TARGET_MAIN_BG)], MAIN_DEST,
         scene->palettes[1], group << 5, PALETTE_BYTES);
     return;

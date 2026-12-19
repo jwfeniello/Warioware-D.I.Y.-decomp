@@ -6,6 +6,9 @@
 #define ClearRowButtonTiles target_021f86e0
 #define CopyRowButtonTiles target_021f879c
 #define SetRomDirectory target_0200136c
+#define gMicrogameEditorFolder target_0220f170
+#define str_GTCESel5_NSCR target_0220f424
+#define str_GTCESel4_NSCR target_0220f434
 #define FillTilemapRange target_02008e20
 #define FillTilemapSequence target_02009770
 /* NAMES END */
@@ -17,9 +20,9 @@ extern int SetRomDirectory();
 extern u8 gScreens[];   /* background layer settings */
 extern u8 gBgLayers[];   /* probably a main-screen tile layer */
 extern u8 target_021a0b0c[];   /* the layer the label canvas is shown on */
-extern u8 target_0220f170[];   /* "Menu/GTC" */
-extern u8 target_0220f424[];   /* "GTCESel5.NSCR" */
-extern u8 target_0220f434[];   /* "GTCESel4.NSCR" */
+extern u8 gMicrogameEditorFolder[];   /* "Menu/GTC" */
+extern u8 str_GTCESel5_NSCR[];   /* "GTCESel5.NSCR" */
+extern u8 str_GTCESel4_NSCR[];   /* "GTCESel4.NSCR" */
 extern void FillTilemapRange();
 extern void LoadScreenTilemap();
 extern void FillTilemapSequence();
@@ -42,11 +45,11 @@ void LoadRowButtonBackground(MicrogameEditor *editor, int rows, const u8 *flags)
   int i;
   int j;
 
-  SetRomDirectory(target_0220f170);
+  SetRomDirectory(gMicrogameEditorFolder);
   if (rows == 4)
-    LoadScreenTilemap(gBgLayers, target_0220f424, 0, 0);
+    LoadScreenTilemap(gBgLayers, str_GTCESel5_NSCR, 0, 0);
   else
-    LoadScreenTilemap(gBgLayers, target_0220f434, 0, 0);
+    LoadScreenTilemap(gBgLayers, str_GTCESel4_NSCR, 0, 0);
   FillTilemapRange(target_021a0b0c, 0);
   FillTilemapSequence(target_021a0b0c, 2u, 4, LABEL_TILES, 28u, 20u);
   LAYER_SETTING_64 = 2;

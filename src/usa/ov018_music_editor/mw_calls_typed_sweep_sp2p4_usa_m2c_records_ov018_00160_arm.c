@@ -3,7 +3,7 @@
 #define ShowButtonStateAndPlaySound target_02037bd4
 #define PlaySoundEffect target_02005ba4
 #define SetSpriteAnimationIndex target_0200aa2c
-#define AnimatePromptTextFromTable target_02037cf8
+#define ShowTimedButtonHint target_02037cf8
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -14,7 +14,7 @@ typedef unsigned char u8;
 void PlaySoundEffect(void *, s32);
 void SetSpriteAnimationIndex(void *, s16);
 void ShowButtonStateAndPlaySound(void *, void *, u8, s32, s32);
-void AnimatePromptTextFromTable(void *, MusicWidget *, s32, s32);
+void ShowTimedButtonHint(void *, MusicWidget *, s32, s32);
 
 /* Toggles gridFlags[2] from `button`. Turning it off shows sprite 0xAE on
  * widgetsCE94[10], moves that widget to y = 110 and plays sound 0x4B;
@@ -46,5 +46,5 @@ void TogglePlayButton(ArrangementScene *scene, MusicWidget *button) {
     } else {
         entry = 0;
     }
-    AnimatePromptTextFromTable(scene, button, entry, 0);
+    ShowTimedButtonHint(scene, button, entry, 0);
 }

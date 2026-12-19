@@ -2,7 +2,7 @@
 #define RedrawEditorOptionButtons ov019_021fe774_usa_RefreshEditorItemFocus_v0
 #define DrawOptionButtonLabels target_021f6c60
 #define ReadRuleBits target_0202d690
-#define ClampUnsigned_021e389c target_021e389c
+#define ClampRuleValue target_021e389c
 #define LoadEditorModePanelTilemapC target_021f7f14
 #define LoadEditorModePanelTilemapB target_021f7e8c
 #define DrawRuleIconSlotsTilemap target_021f7dc0
@@ -13,7 +13,7 @@ typedef unsigned char u8;
 
 extern "C" {
 int ReadRuleBits(void *bits, int first, int count),
-    ClampUnsigned_021e389c(int value, int minimum, int maximum);
+    ClampRuleValue(int value, int minimum, int maximum);
 void DrawOptionButtonLabels(MicrogameEditor *, int count, int firstMessage, u8 *flags),
     LoadEditorModePanelTilemapC(MicrogameEditor *), LoadEditorModePanelTilemapB(MicrogameEditor *),
     DrawRuleIconSlotsTilemap(MicrogameEditor *, int count, u8 *flags),
@@ -82,7 +82,7 @@ extern "C" void RedrawEditorOptionButtons(MicrogameEditor *editor) {
     case EDITOR_SOUND:
         firstMessage =
             MSG_SOUNDS + SOUNDS_PER_CATEGORY *
-                             ClampUnsigned_021e389c(
+                             ClampRuleValue(
                                  ReadRuleBits(&editor->editingRule.actions[editor->actionIndex],
                                               SOUND_CATEGORY_BIT, SOUND_CATEGORY_WIDTH),
                                  0, LAST_SOUND_CATEGORY);

@@ -1,21 +1,22 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AllocMpWmBuffers main_0201d954_usa_AllocChannelBuffers
 #define MpAssertFailed target_0201856c
-#define AllocChannelBufferAligned target_0201e23c
+#define AllocMpBuffer target_0201e23c
 #define GetMpParentPacketSize target_0201d3ec
 #define GetMpChildPacketSize target_0201d454
 #define InitChannelBuffers target_02019e60
-#define ClearChannelFlags target_0201ea50
+#define ClearMpChildSsid target_0201ea50
 /* NAMES END */
 #include "wwdiy/multiplayer.h"
 typedef unsigned char u8; typedef unsigned int u32;
 extern "C" void MpAssertFailed(int);
-extern "C" void *AllocChannelBufferAligned(MpMgr *, u32);
+extern "C" void *AllocMpBuffer(MpMgr *, u32);
 extern "C" u32 GetMpParentPacketSize(MpSRMgr *);
 extern "C" u32 GetMpChildPacketSize(MpSRMgr *);
 extern "C" void InitChannelBuffers(MpSRMgr *);
-extern "C" void ClearChannelFlags(MpMgr *);
+extern "C" void ClearMpChildSsid(MpMgr *);
 
+/* std::max, as the matched code has it. */
 template <class T> inline const T &Max(const T &a, const T &b) { return a < b ? b : a; }
 
 /* Allocates the WM buffers once: the system buffer and the MP receive and
@@ -31,7 +32,7 @@ extern "C" void AllocMpWmBuffers(MpMgr *session)
     if (session->wmBuffer != 0) MpAssertFailed(0x14be);
     if (session->mpRecvBuffer != 0) MpAssertFailed(0x14bf);
     if (session->mpSendBuffer != 0) MpAssertFailed(0x14c0);
-    session->wmBuffer = AllocChannelBufferAligned(session, MP_WM_SYSTEM_BUFFER_SIZE);
+    session->wmBuffer = AllocMpBuffer(session, MP_WM_SYSTEM_BUFFER_SIZE);
     if ((u32)session->wmBuffer & 0x1f) MpAssertFailed(0x14c6);
     u32 parentPacket = GetMpParentPacketSize(session->srMgr);
     u32 childPacket = GetMpChildPacketSize(session->srMgr);
@@ -44,11 +45,11 @@ extern "C" void AllocMpWmBuffers(MpMgr *session)
     y = (childPacket + 0x21) & ~0x1fu;
     session->mpSendBufferSize = Max(x, y);
     session->mpSendBufferSize = (session->mpSendBufferSize + 0x1f) & ~0x1fu;
-    session->mpRecvBuffer = AllocChannelBufferAligned(session, session->mpRecvBufferSize);
-    session->mpSendBuffer = AllocChannelBufferAligned(session, session->mpSendBufferSize);
+    session->mpRecvBuffer = AllocMpBuffer(session, session->mpRecvBufferSize);
+    session->mpSendBuffer = AllocMpBuffer(session, session->mpSendBufferSize);
     if ((u32)session->mpRecvBuffer & 0x1f) MpAssertFailed(0x14e8);
     if ((u32)session->mpSendBuffer & 0x1f) MpAssertFailed(0x14e9);
     if (session->srMgr == 0) MpAssertFailed(0x14f2);
     InitChannelBuffers(session->srMgr);
-    ClearChannelFlags(session);
+    ClearMpChildSsid(session);
 }

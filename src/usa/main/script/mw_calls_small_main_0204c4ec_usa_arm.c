@@ -1,49 +1,43 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ScriptCmdShowControl main_0204c4ec_usa_call
+#define ScriptCmdShowMask main_0204c4ec_usa_call
 #define SetEventObjectSprites main_0204f4ac_usa_body
 #define SetControlVisibility target_0200ea20
 #define ReadScriptBoolean target_0204c52c
+#define gScriptOperands target_021cc99c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/event_script.h"
 
-extern int SetControlVisibility();
-extern int ReadScriptBoolean();
+void SetControlVisibility(MenuSprite *control, int visible);
+unsigned char ReadScriptBoolean(EventProc *proc, unsigned char *value, const EventScriptOperand *operand);
+extern EventScriptOperand gScriptOperands[EVENT_SCRIPT_OPERANDS];
 
-int  ScriptCmdShowControl(int a1, int a2, int a3, int a4)
+/* SCRIPT_OP_SHOW_MASK: shows or hides `control`, for which the interpreter
+ * passes the spotlight mask (EventProc.mask); nothing without one. Operand:
+ * [visible], on by default. No script in the game uses it. */
+int ScriptCmdShowMask(EventProc *proc, MenuSprite *control)
 {
-  char v6[4];
-  int v7;
+  unsigned char show;
 
-  v7 = a4;
-  if ( a2 != 0 )
-  {
-    v6[0] = 1;
-    ReadScriptBoolean(a1, v6, 0x21cc99cu);
-    SetControlVisibility(a2, v6[0]);
+  if (control != 0) {
+    show = 1;
+    ReadScriptBoolean(proc, &show, gScriptOperands);
+    SetControlVisibility(control, show);
   }
   return 1;
 }
 
-u32 * SetEventObjectSprites(u32 *result, char a2, int a3, int a4, int a5)
+/* Gives an object of the tutorial stage its sprites (null for those it does
+ * not have) and gives them its number. */
+void SetEventObjectSprites(EventObject *object, char number, MenuSprite *shade, MenuSprite *picture,
+                           MenuSprite *effect)
 {
-  int v5;
-  int v6;
+  int i;
 
-  result[4] = a3;
-  result[5] = a4;
-  v5 = 0;
-  result[6] = a5;
-  do
-  {
-    v6 = result[v5++ + 4];
-    if ( v6 != 0 )
-      *(u8 *)(v6 + 188) = a2;
+  object->sprites[EVENT_SPRITE_SHADE] = shade;
+  object->sprites[EVENT_SPRITE_PICTURE] = picture;
+  object->sprites[EVENT_SPRITE_EFFECT] = effect;
+  for (i = 0; i < EVENT_OBJECT_SPRITES; ++i) {
+    if (object->sprites[i] != 0)
+      object->sprites[i]->id = number;
   }
-  while ( v5 < 3 );
-  return result;
 }

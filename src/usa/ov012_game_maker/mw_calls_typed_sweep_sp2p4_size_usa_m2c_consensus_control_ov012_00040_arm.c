@@ -4,6 +4,9 @@
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define SetMotionReverse target_0200ee2c
+#define gWorkCreation target_021b5d24
+#define str_Menu_GTH target_021ef1d0
+#define str_GTHObject_NSCR target_021ef34c
 #define GetFreeObjectTileCount target_0203135c
 #define SetRomDirectory target_0200136c
 #define LoadScreenTilemap target_02009380
@@ -25,11 +28,11 @@ typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/microgame_maker.h"
 
-extern s32 target_021b5d24; /* gSaveManager.workBuffers[1] (wwdiy/save.h) */
+extern s32 gWorkCreation; /* gSaveManager.workBuffers[1] (wwdiy/save.h) */
 extern s32 gMessageBank;
 extern s32 gMakerObject;
-extern s32 target_021ef1d0;
-extern s32 target_021ef34c;
+extern s32 str_Menu_GTH;
+extern s32 str_GTHObject_NSCR;
 s8 * GetMessageString(s32 *, s32);
 u16 GetFreeObjectTileCount(s32);
 void SetRomDirectory(s32 *);
@@ -57,9 +60,9 @@ void OpenMakerImportObjectPicker(void *self) {
 
     DrawPromptTextLayer(scene, &scene->promptImage, GetMessageString((s32 *) &gMessageBank, MAKER_MSG_PICK_IMPORT));
     DrawMakerObjectIcons(scene);
-    SetRomDirectory((s32 *) &target_021ef1d0);
-    LoadScreenTilemap(&gBgLayers, (s32 *) &target_021ef34c, 0, 0);
-    ShowArtCapacityDigits(scene, (u32) GetFreeObjectTileCount(&target_021b5d24));
+    SetRomDirectory((s32 *) &str_Menu_GTH);
+    LoadScreenTilemap(&gBgLayers, (s32 *) &str_GTHObject_NSCR, 0, 0);
+    ShowArtCapacityDigits(scene, (u32) GetFreeObjectTileCount(&gWorkCreation));
     SetControlVisibility(&scene->tabGroup, 0);
     SetControlVisibility(&scene->artList, 0);
     SetControlVisibility(&scene->infoList, 0);

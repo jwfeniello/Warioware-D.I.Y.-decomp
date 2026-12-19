@@ -3,9 +3,9 @@
 #define SetControlVisibility target_0200ea20
 #define gShopBoothOptionLayouts target_021f0acc
 #define gShopBoothOptionMarkLayouts target_021ed9dc
-#define SetSpritePosition_021e194c target_021e194c
+#define MoveShopSprite target_021e194c
 #define SetWidgetListVisibility target_020116a4
-#define SetMenuItemPosition1A target_021e1958
+#define SetShopSpriteTouchArea target_021e1958
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
@@ -28,7 +28,7 @@ extern "C" {
 extern OptionLayout gShopBoothOptionLayouts[][3], gShopBoothOptionMarkLayouts[][3];
 extern int gShopEntryMode;
 void SetControlVisibility(void *, int), SetWidgetListVisibility(SceneList *, int),
-    SetSpritePosition_021e194c(MenuSprite *, int, int), SetMenuItemPosition1A(MenuSprite *, int, int);
+    MoveShopSprite(MenuSprite *, int, int), SetShopSpriteTouchArea(MenuSprite *, int, int);
 }
 
 /* Lays out the option sprites of booth `booth`: shows the category list,
@@ -50,10 +50,10 @@ extern "C" void LayOutBoothOptions(u8 *self, int booth) {
      * from the scene taken as bytes (`self`): the member forms, or
      * offsets from a ShopScene pointer, compile differently. */
     MenuSprite *option = (MenuSprite *)(self + 0x4d2c + i * 368);
-    SetSpritePosition_021e194c(option, gShopBoothOptionLayouts[booth][i].x, gShopBoothOptionLayouts[booth][i].y);
-    SetMenuItemPosition1A(option, gShopBoothOptionLayouts[booth][i].width, gShopBoothOptionLayouts[booth][i].height);
+    MoveShopSprite(option, gShopBoothOptionLayouts[booth][i].x, gShopBoothOptionLayouts[booth][i].y);
+    SetShopSpriteTouchArea(option, gShopBoothOptionLayouts[booth][i].width, gShopBoothOptionLayouts[booth][i].height);
     *(Pair *)(self + i * 368 + 0x4d98) = *(Pair *)gShopBoothOptionLayouts[booth][i].press;
-    SetSpritePosition_021e194c((MenuSprite *)(self + 0x4d2c + (i + SHOP_CATEGORY_OPTIONS) * 368),
+    MoveShopSprite((MenuSprite *)(self + 0x4d2c + (i + SHOP_CATEGORY_OPTIONS) * 368),
                                (&gShopBoothOptionMarkLayouts[booth][i])->x, (&gShopBoothOptionMarkLayouts[booth][i])->y);
   }
   switch (booth) {

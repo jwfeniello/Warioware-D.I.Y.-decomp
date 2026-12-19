@@ -9,10 +9,13 @@
 #define ConstructTask target_0200138c
 #define ConstructDisplayObjectB target_0200dcd0
 #define ConstructDisplayFade target_02011f90
-#define ConstructWaveChannel target_020184f8
+#define ConstructMicInput target_020184f8
 #define ConstructSceneBase target_02035084
 #define ConstructSavingWindow target_02039e10
 #define ConstructKeyboard target_0203a888
+#define vtable_CFactory_021e1bb8 target_021e1bb8
+#define vtable_CFactory target_021e1c18
+#define vtable_CFactory_021e1c88 target_021e1c88
 /* NAMES END */
 #include "wwdiy/factory_settings.h"
 
@@ -23,7 +26,7 @@
  ConstructDisplayObjectB();
  ConstructDisplayContainerB();
  ConstructDisplayFade();
- ConstructWaveChannel();
+ ConstructMicInput();
  ConstructSceneBase();
  ConstructSavingWindow();
  ConstructKeyboard();
@@ -34,9 +37,9 @@ extern int DestructSprite;
  * destructor get (a table of seven); 021e1bb8 the scene's vtable,
  * 021e1c18 the control's (at 0x38), 021e1c88 the resource handle's. */
 extern int target_021e18e4;
-extern int target_021e1bb8;
-extern int target_021e1c18;
-extern int target_021e1c88;
+extern int vtable_CFactory_021e1bb8;
+extern int vtable_CFactory;
+extern int vtable_CFactory_021e1c88;
 
 /* The scene constructor: builds the scene base, sets the three vtables,
  * builds every member (sprite lists with their sprite arrays, the
@@ -45,9 +48,9 @@ extern int target_021e1c88;
 FactoryScene *ConstructFactoryScene(FactoryScene *scene) {
     ConstructTask(&scene->resourceVtable);
     ConstructSceneBase(scene, &target_021e18e4);
-    scene->base.vtable = &target_021e1bb8;
-    scene->resourceVtable = &target_021e1c88;
-    *(int **)&scene->base.control = &target_021e1c18;
+    scene->base.vtable = &vtable_CFactory_021e1bb8;
+    scene->resourceVtable = &vtable_CFactory_021e1c88;
+    *(int **)&scene->base.control = &vtable_CFactory;
     ConstructImageBuffer(&scene->windowImage);
     ConstructTilemap(scene->windowFrames[0]);
     ConstructTilemap(scene->windowFrames[1]);
@@ -69,7 +72,7 @@ FactoryScene *ConstructFactoryScene(FactoryScene *scene) {
     ConstructSavingWindow(&scene->promptSprite);
     ConstructDisplayFade(&scene->fade);
     ConstructKeyboard(&scene->keyboard);
-    ConstructWaveChannel(&scene->micInput);
+    ConstructMicInput(&scene->micInput);
     scene->sprites.files[0] = 0;
     scene->sprites.files[1] = 0;
     scene->sprites.cells = 0;

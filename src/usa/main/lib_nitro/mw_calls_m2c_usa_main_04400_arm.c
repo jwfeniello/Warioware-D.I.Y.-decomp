@@ -9,7 +9,9 @@
 #define OS_LockMutex target_02093be4
 #define OS_UnlockMutex target_02093c68
 #define Crc8UpdateTable target_020a6200
+#define MATHi_CRC16UpdateRev target_020a627c
 #define RuntimeFloatToDouble target_020b37dc
+#define OS_TryLockMutex target_02093d00
 #define RegisterAtExit target_020b6888
 /* NAMES END */
 typedef unsigned int u32;
@@ -23,14 +25,14 @@ typedef s32 M2C_UNK;
  OS_LockMutex();
  OS_UnlockMutex();
  Crc8UpdateTable();
- target_020a627c();
+ MATHi_CRC16UpdateRev();
  RuntimeFloatToDouble();
 extern M2C_UNK OSi_ThreadInfo;
 extern M2C_UNK target_021dddc8;
 extern s32 target_020c8108;
 extern s32 target_021ddd80;
 extern s32 target_021ddda4;
-s32 target_02093d00();
+s32 OS_TryLockMutex();
 s32 RegisterAtExit();
 
 u8 ReadByteValue(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
@@ -57,7 +59,7 @@ s32 InitStaticObjectsWithAtExit(M2C_UNK arg0) {
     s32 temp_r0;
     s32 temp_r4;
 
-    if (target_02093d00(&target_021dddc8) == 0) {
+    if (OS_TryLockMutex(&target_021dddc8) == 0) {
         target_021ddd80 = M2C_FIELD(M2C_FIELD(&OSi_ThreadInfo, void **, 4), s32 *, 0x6C);
         target_021ddda4 = 1;
     } else if (target_021ddd80 == M2C_FIELD(M2C_FIELD(&OSi_ThreadInfo, void **, 4), s32 *, 0x6C)) {
@@ -80,7 +82,7 @@ u16 ReadU16Value(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
     u16 sp0;
 
     sp0 = 0;
-    target_020a627c(arg0, &sp0, arg1, arg2);
+    MATHi_CRC16UpdateRev(arg0, &sp0, arg1, arg2);
     return sp0;
 }
 

@@ -32,7 +32,7 @@ void PlaySoundEffect(GraphicsSound *, int), SetFrameCopySprite_021ff414(Graphics
 }
 
 /* Entries of the callback table. */
-#define CALLBACK_RESET_COUNTER_DISPLAY 83 /* ResetCounterDisplay */
+#define CALLBACK_RESET_COUNTER_DISPLAY 83 /* ShowAnimationCost */
 #define CALLBACK_OPEN_NAME_EDITOR 84      /* OpenObjectNameEditor */
 #define SOUND_COUNT 39
 #define FRAMES_AFTER_COUNT 30
@@ -43,7 +43,7 @@ void PlaySoundEffect(GraphicsSound *, int), SetFrameCopySprite_021ff414(Graphics
  * makes the chosen animation the current one, starts the scene's control
  * animation with OpenObjectNameEditor at its end, shows the new free tile
  * count, turns off menu buttons 0 and 6, clears the frame panel callback,
- * gives costList ResetCounterDisplay and slides the tile counter to
+ * gives costList ShowAnimationCost and slides the tile counter to
  * x 72. */
 extern "C" void AnimateFrameCreationCost(GraphicsObjectMenu *menu) {
   int timer = menu->controlTimer;

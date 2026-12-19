@@ -2,6 +2,10 @@
 #define OpenBrandKeyboard ov004_021e8b80_usa_InitializeSceneNameEditor
 #define SetControlVisibility target_0200ea20
 #define LoadKeyboard target_0203ac8c
+#define str_Menu_Factory_ov004 target_021f10b0
+#define str_FactB_NCLR_ov004 target_021f10c0
+#define str_FactBB_NCGR_P_ov004 target_021f10cc
+#define str_FactBrd_NSCR_ov004 target_021f10dc
 #define gNoCallback target_020bfc00
 #define PickRandomMessageFromBank55 target_0203a7c8
 #define SetRomDirectory target_0200136c
@@ -22,10 +26,10 @@
 typedef unsigned char u8;
 #include "wwdiy/company.h"
 extern "C" {
-extern u8 target_021f10b0[];   /* "Menu/Factory" */
-extern u8 target_021f10c0[];   /* "FactB.NCLR" */
-extern u8 target_021f10cc[];   /* "FactBB.NCGR.P" */
-extern u8 target_021f10dc[];   /* "FactBrd.NSCR", the brand screen's background */
+extern u8 str_Menu_Factory_ov004[];   /* "Menu/Factory" */
+extern u8 str_FactB_NCLR_ov004[];   /* "FactB.NCLR" */
+extern u8 str_FactBB_NCGR_P_ov004[];   /* "FactBB.NCGR.P" */
+extern u8 str_FactBrd_NSCR_ov004[];   /* "FactBrd.NSCR", the brand screen's background */
 extern SceneCallback gCompanyCallbacks[];
 extern SceneCallback gNoCallback;
 void PickRandomMessageFromBank55(), SetRomDirectory(u8 *),
@@ -62,10 +66,10 @@ struct Scene : Primary, Secondary {};
  * COMPANY_CALLBACK_BRAND_TYPED and whose random button picks from message
  * bank 55; then a fade in. */
 extern "C" void OpenBrandKeyboard(CompanyScene *s) {
-  SetRomDirectory(target_021f10b0);
-  LoadPaletteFileForTarget(gPalettes, TARGET_MAIN_BG, target_021f10c0, 0);
-  LoadCharacterGraphicsFile(TARGET_MAIN_BG, target_021f10cc, 0, 1);
-  LoadScreenTilemap(gBgLayers, target_021f10dc, 0, 0);
+  SetRomDirectory(str_Menu_Factory_ov004);
+  LoadPaletteFileForTarget(gPalettes, TARGET_MAIN_BG, str_FactB_NCLR_ov004, 0);
+  LoadCharacterGraphicsFile(TARGET_MAIN_BG, str_FactBB_NCGR_P_ov004, 0, 1);
+  LoadScreenTilemap(gBgLayers, str_FactBrd_NSCR_ov004, 0, 0);
   SetWidgetListVisibility(&s->lists[COMPANY_GROUP_CLASS], 0);
   SetControlVisibility(&s->classSprites[0], 1);
   SetControlVisibility(&s->classSprites[1], 1);

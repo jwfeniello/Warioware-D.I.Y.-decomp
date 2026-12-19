@@ -8,7 +8,7 @@
 #define HideFooterButtons target_0220193c
 #define SetBoardScreen target_021fa784
 #define DC_FlushRange target_02093e28
-#define InitMainExtPaletteAddress target_0209205c
+#define GX_BeginLoadOBJExtPltt target_0209205c
 #define GX_LoadOBJExtPltt target_020920a4
 #define GX_EndLoadOBJExtPltt target_02092110
 #define CopyToVram target_020086d8
@@ -36,7 +36,7 @@ extern "C" void HideFooterButtons(CenterScene *);
 extern "C" void SetFooterButton(CenterScene *, int button, int enabled, int atOnce);
 extern "C" void SetBoardScreen(CenterScene *, int);
 extern "C" void DC_FlushRange(void *, unsigned int);
-extern "C" void InitMainExtPaletteAddress(void);
+extern "C" void GX_BeginLoadOBJExtPltt(void);
 extern "C" void GX_LoadOBJExtPltt(void *, unsigned int, unsigned int);
 extern "C" void GX_EndLoadOBJExtPltt(void);
 extern "C" void CopyToVram(int target, void *from, unsigned int to, unsigned int size);
@@ -79,7 +79,7 @@ extern "C" void ShowBioPage(CenterScene *scene, int show, int first, int prepare
         for (i = 0; i < 6; i++)
             text[0x1f3 - i] = 0;
         DC_FlushRange(portrait, 0x11f4);
-        InitMainExtPaletteAddress();
+        GX_BeginLoadOBJExtPltt();
         GX_LoadOBJExtPltt(portrait + 0xe00, 0, 0x200);
         GX_EndLoadOBJExtPltt();
         for (i = 0; i < 8; i++) {

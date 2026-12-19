@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define PositionMenuScrollBar ov009_021e01c4_usa_PositionMenuScrollBar
+#define PositionBoardScrollBar ov009_021e01c4_usa_PositionMenuScrollBar
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
 typedef unsigned char u8;
@@ -15,7 +15,10 @@ struct ViewRow {
   int y;
 };
 
-extern "C" void PositionMenuScrollBar(u8 *s) {
+/* Every frame: draws the scroll bar's thumb from seven pieces and two end
+ * pieces, hiding pieces that fall on the same place, and moves them down by
+ * the part of the list scrolled so far. */
+extern "C" void PositionBoardScrollBar(u8 *s) {
   for (int i = 0; i < 7; i++) {
     *(short *)(s + i * 368 + 0xd64e) = ((ViewRow *)(s + i * 4))->y;
     if (i > 0 &&

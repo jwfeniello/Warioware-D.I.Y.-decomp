@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWCi_AC_GetMemPtr target_0220c9b8_a1
+/* NAMES END */
 typedef unsigned int u32;
 
 typedef unsigned int uint;
@@ -5,7 +8,7 @@ typedef unsigned char uchar;
 typedef unsigned short ushort;
 typedef signed char schar;
 typedef int bool;
-extern void * target_0220c9b8_a1(u32);
+extern void * DWCi_AC_GetMemPtr(u32);
 
 schar ov030_0220e0bc_usa_ghidra_dwarf_proto_syntax(uchar arg0)
 
@@ -14,7 +17,7 @@ schar ov030_0220e0bc_usa_ghidra_dwarf_proto_syntax(uchar arg0)
   uint uVar2;
   uchar uVar3;
   
-  pvVar1 = target_0220c9b8_a1(0x10);
+  pvVar1 = DWCi_AC_GetMemPtr(0x10);
   if (*(ushort *)((int)pvVar1 + 0xd16) == 0) {
     return -1;
   }

@@ -2,7 +2,7 @@
 #define LeaveCenter ov005_021e3e84_usa_m2c_objects_sweep_sp2p4_both
 #define gCenterStepFinishLeavingCenter target_022061b8
 #define gSound target_020ca010
-#define ResetMenuSoundState target_02005f8c
+#define StopMusic target_02005f8c
 #define CancelShelfLoad target_0204020c
 #define gNoCallback target_020bfc00
 #define HighlightControl target_02201a5c
@@ -15,7 +15,7 @@
 extern SceneCallback gCenterStepFinishLeavingCenter;
 #define kFinishLeavingCenter gCenterStepFinishLeavingCenter  /* 021e3f34 */
 extern int gSound;
-void ResetMenuSoundState(void *sound, int frames);
+void StopMusic(void *sound, int frames);
 void CancelShelfLoad(Shelf *shelf);
 
 /* The globe button of the first menu (CENTER_BUTTON_LEAVE): leaves the
@@ -29,5 +29,5 @@ void LeaveCenter(CenterScene *scene, int button) {
     SetCenterStep(scene, 0, gNoCallback);
     scene->requestStep = gNoCallback;
     scene->base.control.flags |= SCENE_CONTROL_LOCKED;
-    ResetMenuSoundState(&gSound, 0x10);
+    StopMusic(&gSound, 0x10);
 }

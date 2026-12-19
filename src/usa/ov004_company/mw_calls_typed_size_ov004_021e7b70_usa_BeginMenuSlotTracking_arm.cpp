@@ -3,7 +3,7 @@
 #define gTouchInput target_020c97d8
 #define PlaySoundEffect target_02005ba4
 #define ShowButtonStateAndPlaySound target_02037bd4
-#define GetTouchY target_021e7c00
+#define GetCurrentTouchY target_021e7c00
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/company.h"
@@ -11,7 +11,7 @@ extern "C" {
 extern u8 gTouchInput[];
 void PlaySoundEffect(u8 *, int), ShowButtonStateAndPlaySound(CompanyScene *, CompanySprite *, int, int, int);
 /* The touch's y (from gTouchInput). */
-short GetTouchY(u8 *);
+short GetCurrentTouchY(u8 *);
 }
 
 /* listSprites[1]-[10]: the scroll handle and its pieces. */
@@ -24,7 +24,7 @@ short GetTouchY(u8 *);
 extern "C" void GrabListHandle(CompanyScene *s) {
   PlaySoundEffect(s->base.sounds[0], COMPANY_SOUND_GRAB);
   s->dragging = 1;
-  s->dragTouchY = GetTouchY(gTouchInput);
+  s->dragTouchY = GetCurrentTouchY(gTouchInput);
   s->dragHandleY = s->listSprites[HANDLE].screenY;
   for (int i = HANDLE; i <= HANDLE_LAST; ++i)
     ShowButtonStateAndPlaySound(s, &s->listSprites[i], s->barAnimation, 1, 0);

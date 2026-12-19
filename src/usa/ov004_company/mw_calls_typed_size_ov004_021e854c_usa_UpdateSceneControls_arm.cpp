@@ -2,7 +2,7 @@
 #define PressExplanationDone ov004_021e854c_usa_UpdateSceneControls
 #define gSound target_020ca010
 #define ShowButtonStateAndPlaySound target_02037bd4
-#define ResetMenuSoundState target_02005f8c
+#define StopMusic target_02005f8c
 #define StartDisplayFade target_02012198
 /* NAMES END */
 typedef unsigned char u8;
@@ -11,7 +11,7 @@ extern "C" {
 extern u8 gSound[];   /* probably the menu music player */
 extern SceneCallback gCompanyCallbacks[];
 void ShowButtonStateAndPlaySound(CompanyScene *, CompanySprite *, int, int, int);
-void ResetMenuSoundState(u8 *, int);
+void StopMusic(u8 *, int);
 void StartDisplayFade(SceneFade *, int, int, int, int);
 }
 
@@ -31,5 +31,5 @@ extern "C" void PressExplanationDone(CompanyScene *s, CompanySprite *button) {
     s->fade.done = callback;
   }
   s->fade.engines = FADE_C8_DEFAULT;
-  ResetMenuSoundState(gSound, COMPANY_MUSIC_FADE_FRAMES);
+  StopMusic(gSound, COMPANY_MUSIC_FADE_FRAMES);
 }

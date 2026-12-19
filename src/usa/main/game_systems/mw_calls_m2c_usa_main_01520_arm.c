@@ -32,6 +32,7 @@ void ClearComic(void *comic) {
     MemFill32(0, comic, COMIC_SIZE);
 }
 
+/* The second copy. */
 void ClearComicB(void *comic) {
     MemFill32(0, comic, COMIC_SIZE);
 }

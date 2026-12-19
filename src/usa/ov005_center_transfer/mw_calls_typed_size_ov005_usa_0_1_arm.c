@@ -1,9 +1,10 @@
-/* Writes the lowest `count` decimal digits of a number, the ones first. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SplitNumberIntoDigits ov005_021de7d4_usa_typed
 #define _s32_div_f target_020b3f68
 /* NAMES END */
 extern int _s32_div_f();
+/* Writes the lowest `count` decimal digits of `number` to `digits`, the
+ * ones first. */
 void SplitNumberIntoDigits(void *digits, unsigned int count, unsigned int number)
 {
   unsigned int i;

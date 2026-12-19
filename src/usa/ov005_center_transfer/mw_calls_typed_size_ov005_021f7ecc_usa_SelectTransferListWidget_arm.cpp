@@ -3,11 +3,12 @@
 #define SelectControl target_02201b00
 #define ShowFriendButtons target_021f8304
 #define ShowFriendHint target_021f84b0
+#define SelectFriendRow_data_02205468 target_02205468
 /* NAMES END */
 #include "wwdiy/center_exchange.h"
 
 /* Entries of the callback table, by number. */
-#define gStep153UnselectFriendRows target_02205468
+#define gStep153UnselectFriendRows SelectFriendRow_data_02205468
 struct Screen;
 typedef void (Screen::*Callback)();
 extern "C" {

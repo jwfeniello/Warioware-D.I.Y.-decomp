@@ -3,12 +3,13 @@
 #define ResetWorkGame target_020308a0
 #define ResetWorkRecord target_02032028
 #define ResetWorkComic target_020321e4
+#define CountShippedCreation_bss_021a33e0 target_021a33e0
 /* NAMES END */
 #include "wwdiy/save.h"
 
 /* The code reaches the save manager (data_021a2d24) through two addresses
  * inside it, which the build links as symbols of their own. */
-#define gSaveLifetimeCounters target_021a33e0  /* gSaveManager.record.creationsShipped (0x6bc) */
+#define gSaveLifetimeCounters CountShippedCreation_bss_021a33e0  /* gSaveManager.record.creationsShipped (0x6bc) */
 #define gSaveManagerHigh target_021cad24  /* gSaveManager + 0x28000 */
 #define SAVE_MANAGER_HIGH 0x28000
 extern unsigned gSaveLifetimeCounters[SAVE_KINDS];

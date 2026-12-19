@@ -1,21 +1,21 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define AllocateTileBuffer main_02008d08_usa_value_layout
-#define ReleaseTileBuffer target_02008dec
+#define AllocateTilemapCells main_02008d08_usa_value_layout
+#define ReleaseTilemapCells target_02008dec
 #define AllocWithFlags target_02002730
 /* NAMES END */
 #include "wwdiy/widget.h"
 typedef unsigned short u16;
 
 void *AllocWithFlags(unsigned int size, int flags);
-void ReleaseTileBuffer(Tilemap *map);
+void ReleaseTilemapCells(Tilemap *map);
 
 /* Frees the map's cells and allocates new ones for one of the BG screen
  * sizes (enum TilemapSize) in the map's format. Size 6 and unknown sizes
- * keep the width and height ReleaseTileBuffer left (0). */
-void AllocateTileBuffer(Tilemap *map, unsigned int screenSize) {
+ * keep the width and height ReleaseTilemapCells left (0). */
+void AllocateTilemapCells(Tilemap *map, unsigned int screenSize) {
     int cellBytes;
 
-    ReleaseTileBuffer(map);
+    ReleaseTilemapCells(map);
     switch (screenSize) {
     case 6:
     default:

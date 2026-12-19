@@ -6,25 +6,28 @@
 #define DestructTilemap target_02008c44
 #define DestructSprite target_02012898
 #define ConstructImageBuffer target_01ff81c4
+#define vtable_CGPOb_021f149c target_021f149c
+#define vtable_CGPOb target_021f14fc
+#define vtable_CGPOb_021f15fc target_021f15fc
 #define DestructImageBuffer target_01ff81fc
-#define InitSoundHandle target_02005b54
-#define ConstructActiveMessage target_021e8080
+#define ConstructSoundPlayer target_02005b54
+#define ConstructOrbulonLabel target_021e8080
 #define ConstructTask target_0200138c
 /* NAMES END */
 #include "wwdiy/orbulon_stage.h"
 
 /* The vtables: the stage's, its control's and its virtual base's. */
-extern void *target_021f149c, *target_021f14fc, *target_021f15fc;
+extern void *vtable_CGPOb_021f149c, *vtable_CGPOb, *vtable_CGPOb_021f15fc;
 extern void *target_021f05ac;  /* the table for the base class part (VTT) */
 #define ConstructPlayScene target_021de4e0
 
 int DestructSprite(void *);
 void *DestructImageBuffer(void *);
-void *InitSoundHandle(void *);
+void *ConstructSoundPlayer(void *);
 void *DestructTilemap(void *);
 void *ConstructSpriteB(void *);
 void *ConstructPlayScene(void *, void *);
-void *ConstructActiveMessage(void *);  /* in fact a CActiveMessage, a text label */
+void *ConstructOrbulonLabel(void *);  /* in fact a CActiveMessage, a text label */
 void ConstructImageBuffer(void *);
 void ConstructTask(void *);
 void ConstructTilemap(void *);
@@ -35,9 +38,9 @@ void ConstructArrayElements(void *, int count, int size, void *construct, void *
 void *ConstructOrbulonStage(OrbulonStage *stage) {
     ConstructTask(&stage->virtualBase);
     ConstructPlayScene(stage, &target_021f05ac);
-    stage->play.vtable = &target_021f149c;
-    stage->virtualBase = &target_021f15fc;
-    *(void **)stage->play.control = &target_021f14fc;
+    stage->play.vtable = &vtable_CGPOb_021f149c;
+    stage->virtualBase = &vtable_CGPOb_021f15fc;
+    *(void **)stage->play.control = &vtable_CGPOb;
     ConstructImageBuffer(&stage->blankTile);
     ConstructArrayElements(stage->mainScreens, ORBULON_MAIN_SCREENS, sizeof(BgLayer),
                            ConstructTilemap, DestructTilemap);
@@ -89,13 +92,13 @@ void *ConstructOrbulonStage(OrbulonStage *stage) {
                            DestructSprite);
     ConstructSpriteB(&stage->liftoff);
     ConstructSpriteB(&stage->demoPuff);
-    ConstructActiveMessage(&stage->subtitle);
+    ConstructOrbulonLabel(&stage->subtitle);
     ConstructSpriteB(&stage->newsTitle);
     ConstructSpriteB(&stage->newsLine);
     ConstructSpriteB(&stage->newsBand);
     ConstructSpriteB(&stage->professor);
     ConstructSpriteB(&stage->newsPicture);
-    InitSoundHandle(stage->sound);
+    ConstructSoundPlayer(stage->sound);
     stage->demoSprites.files[0] = 0;
     stage->demoSprites.files[1] = 0;
     stage->demoSprites.cells = 0;

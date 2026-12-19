@@ -1,17 +1,17 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define GetObjectTotalCapacity main_02031188_usa_ast
-#define GetObjectAnimationByte16 target_02031458
+#define CountObjectArtBlocks main_02031188_usa_ast
+#define GetObjectArtFrameCount target_02031458
 /* NAMES END */
 #include "wwdiy/microgame_engine.h"
 
 typedef int s32;
 
-s32 GetObjectAnimationByte16();  /* (game, object, art): the art's frame count */
+s32 GetObjectArtFrameCount();  /* (game, object, art): the art's frame count */
 
 /* Returns the number of art blocks all the frames of an object's four arts
  * take: the frame counts times (size + 1)^2 blocks a frame. 0 for an object
  * number out of range. */
-u16 GetObjectTotalCapacity(s32 game, s32 object)
+u16 CountObjectArtBlocks(s32 game, s32 object)
 {
   s32 size;
   s32 frameCount;
@@ -29,7 +29,7 @@ u16 GetObjectTotalCapacity(s32 game, s32 object)
   blocksPerFrame = size * size;
   do
   {
-    frameCount = GetObjectAnimationByte16(game, object, art);
+    frameCount = GetObjectArtFrameCount(game, object, art);
     art += 1;
     frames += frameCount;
   }

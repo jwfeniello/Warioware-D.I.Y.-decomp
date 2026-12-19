@@ -7,7 +7,7 @@
 #define SetEntryAnimation target_02011960
 #define gSaveManagerHigh target_021cad24
 #define gEditLock target_021a2c24
-#define JumpObjectMotionForward target_0200e4a4
+#define JumpObjectMotionToForwardEnd target_0200e4a4
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -20,7 +20,7 @@ s32 IsObjectRuleSlotUsed(void *game, s32 object, s32 rule);
 /* The lock tests return 1 when the part may NOT be edited. */
 s32 IsNewRuleLocked(MicrogameEditor *);
 s32 IsRuleLocked(MicrogameEditor *, s32 object, s32 rule);
-void JumpObjectMotionForward(EditorControl *);
+void JumpObjectMotionToForwardEnd(EditorControl *);
 void SetMotionReverse(EditorControl *, s32);
 void SetEntryAnimation(EditorControl *, s32, s32);
 
@@ -129,6 +129,6 @@ void RefreshObjectSlotEditButtons(MicrogameEditor *editor) {
         active = 0;
     }
     SetMotionReverse(&editor->TOOLBAR(22), active);
-    JumpObjectMotionForward(&editor->TOOLBAR(9));
+    JumpObjectMotionToForwardEnd(&editor->TOOLBAR(9));
     SetEntryAnimation(&editor->RULE_CURSOR, 0, 0);
 }

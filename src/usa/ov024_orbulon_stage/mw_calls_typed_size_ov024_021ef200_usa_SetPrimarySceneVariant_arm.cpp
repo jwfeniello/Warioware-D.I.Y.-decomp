@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetOrbulonMainBg2 ov024_021ef200_usa_SetPrimarySceneVariant
 #define gScreens target_020c94f4
-#define LoadSceneBackgroundCharData target_02008a28
-#define LoadTileResourceAt target_02008fac
+#define LoadCharacterGraphicsMemory target_02008a28
+#define CopyWholeTilemap target_02008fac
 /* NAMES END */
 #include "wwdiy/orbulon_stage.h"
 
@@ -22,8 +22,8 @@ extern "C" void SetOrbulonMainBg2(OrbulonStage *stage, int picture) {
     return;
   }
   gScreens[SCREEN_MAIN].layers |= SCREEN_LAYER_BG2;
-  LoadSceneBackgroundCharData(TARGET_MAIN_BG2, gOrbulonCharacters[gOrbulonMainCharacters[picture]],
+  LoadCharacterGraphicsMemory(TARGET_MAIN_BG2, gOrbulonCharacters[gOrbulonMainCharacters[picture]],
                               0, 1);
-  LoadTileResourceAt(&gMainBg2, 0, &stage->mainScreens[picture]);
+  CopyWholeTilemap(&gMainBg2, 0, &stage->mainScreens[picture]);
   stage->shownMainBg2 = picture;
 }

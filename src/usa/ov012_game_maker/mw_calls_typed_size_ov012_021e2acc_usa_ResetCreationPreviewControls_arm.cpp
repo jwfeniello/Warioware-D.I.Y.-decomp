@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StopSongPreview ov012_021e2acc_usa_ResetCreationPreviewControls
-#define SetBgLayersVisibility_021e9d74 target_021e9d74
+#define StopMakerSongPreview target_021e9d74
 #define ShowButtonStateAndPlaySound target_02037bd4
 #define SetEntryAnimation target_02011960
 #define InitTempoTiming target_020346e8
@@ -9,6 +9,7 @@
 #define SetControlVisibility target_0200ea20
 #define gNoCallback target_020bfc00
 #define gSaveManager target_021a2d24
+#define gWorkCreation target_021b5d24
 #define gSaveWorkBuffer target_021a5d24
 #define gSaveManagerHigh target_021cad24
 #define gSound target_020ca010
@@ -16,7 +17,7 @@
 #define PlayMotionWithCallback target_0200ee5c
 #define StartMotionDelay target_0200f274
 #define StartDisplayFade target_02012198
-#define ResetMenuSoundState target_02005f8c
+#define StopMusic target_02005f8c
 #define CopyGameBackground target_0202efe4
 /* NAMES END */
 typedef unsigned char u8;
@@ -37,18 +38,18 @@ typedef void (SceneControl::*Callback)();
 extern "C" {
 extern Action gMakerCallbacks[];
 extern Callback gNoCallback;
-extern u8 gSaveManager[], target_021b5d24[], gSaveWorkBuffer[],
+extern u8 gSaveManager[], gWorkCreation[], gSaveWorkBuffer[],
     gSaveManagerHigh[], gMakerImporting, gSound[];
 extern int gMakerArtItem, gMakerObject;
 void ImportObjectAnimations(u8 *, u8 *, int, int, u8 *),
     PlayMotionWithCallback(u8 *, int, Callback), StartMotionDelay(u8 *, int),
-    StartDisplayFade(u8 *, int, int, int, int), ResetMenuSoundState(u8 *, int);
+    StartDisplayFade(u8 *, int, int, int, int), StopMusic(u8 *, int);
 }
 extern "C" {
 void CopyGameBackground(u8 *, u8 *, int, int),
     ShowButtonStateAndPlaySound(u8 *, u8 *, int, int, int), SetEntryAnimation(u8 *, int, int),
     InitTempoTiming(u8 *, int), SetSpriteAnimationIndex(u8 *, int),
-    PositionSongPreviewCursor(u8 *), SetBgLayersVisibility_021e9d74(u8 *, int),
+    PositionSongPreviewCursor(u8 *), StopMakerSongPreview(u8 *, int),
     SetControlVisibility(u8 *, int);
 /* data_0219f010: byte 0xD3 is set while the song preview plays. */
 extern u8 target_0219f010[];
@@ -60,7 +61,7 @@ extern u8 target_0219f010[];
  * then `button` is the pressed button, else 0): the play button shows its
  * first animation and gets the play handler back, the timing and pass go
  * back to the start, the playhead shows its stopped sprite at the start,
- * SetBgLayersVisibility_021e9d74(scene, 0) runs and the note flashes are
+ * StopMakerSongPreview(scene, 0) runs and the note flashes are
  * hidden. */
 extern "C" void StopSongPreview(MicrogameMaker *scene, MakerWidget *button) {
   if (button)
@@ -74,7 +75,7 @@ extern "C" void StopSongPreview(MicrogameMaker *scene, MakerWidget *button) {
   scene->songWidgets[SONG_PLAYHEAD].flags2C |= MAKER_BIT2C_4;
   SetSpriteAnimationIndex(scene->songWidgets[SONG_PLAYHEAD].image, SONG_PLAYHEAD_STOPPED);
   PositionSongPreviewCursor((u8 *)scene);
-  SetBgLayersVisibility_021e9d74((u8 *)scene, 0);
+  StopMakerSongPreview((u8 *)scene, 0);
   for (int i = SONG_TRACK_FLASH; i <= SONG_DRUM_FLASH; ++i)
     SetControlVisibility((u8 *)&scene->songWidgets[i], 0);
 }

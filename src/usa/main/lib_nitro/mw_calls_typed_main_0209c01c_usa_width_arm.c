@@ -2,6 +2,7 @@
 #define PMi_SetLCDPower main_0209c01c_usa_width
 #define SVC_WaitByLoop target_02094bdc
 #define FsSyncCall_b9f0 target_0209ba54
+#define PMi_SetLEDAsync target_0209b9f0
 #define PMi_SetAmp target_0209bc38
 #define OS_WaitVBlankIntr target_02094be8
 /* NAMES END */
@@ -12,7 +13,7 @@ typedef unsigned char u8;
 extern int SVC_WaitByLoop();
 extern int FsSyncCall_b9f0();
 extern u8 target_021d66cc[];
-extern unsigned int target_0209b9f0();
+extern unsigned int PMi_SetLEDAsync();
 extern unsigned int PMi_SetAmp();
 extern void OS_WaitVBlankIntr();
 
@@ -33,7 +34,7 @@ int  PMi_SetLCDPower(int a1, int a2, int a3, int a4)
         }
         else
         {
-          while ( target_0209b9f0(a2, 0, 0) != 0 )
+          while ( PMi_SetLEDAsync(a2, 0, 0) != 0 )
             SVC_WaitByLoop(670279);
         }
       }
@@ -62,7 +63,7 @@ int  PMi_SetLCDPower(int a1, int a2, int a3, int a4)
       }
       else
       {
-        while ( target_0209b9f0(a2, 0, 0) != 0 )
+        while ( PMi_SetLEDAsync(a2, 0, 0) != 0 )
           SVC_WaitByLoop(670279);
       }
     }

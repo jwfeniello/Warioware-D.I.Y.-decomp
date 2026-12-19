@@ -1,12 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReceiveRecordPacket main_02019254_usa_DecodeRecordBlock
 #define MpAssertFailed target_0201856c
-#define GetDecodeChunkSize target_0201966c
+#define GetRecordRecvOffset target_0201966c
 #define CopyBoundedBytes target_02018578
 #define SetMpHandleProgress target_02018b30
 #define GetMpHandlePacketNumber target_02018a0c
 #define ResetMpHandle target_020186dc
-#define SetRecordBlockField30 target_02018c00
+#define SetMpRecvTag target_02018c00
 #define IsExpectedPacket target_02018ba0
 #define GetEncodedRecordSize target_0201bebc
 #define CopyChannelRecord target_020196a0
@@ -16,14 +16,15 @@
 typedef unsigned char u8;
 typedef unsigned U;
 extern "C" {
-void ResetMpHandle(MpSysRecvHandle *), SetRecordBlockField30(MpSysRecvHandle *, U tag),
+void ResetMpHandle(MpSysRecvHandle *), SetMpRecvTag(MpSysRecvHandle *, U tag),
     MpAssertFailed(int line), SetMpHandleProgress(MpSysRecvHandle *, U progress);
 /* byte offset of a packet: packet * (packetSize - 2), clamped to size */
-U IsExpectedPacket(MpSysRecvHandle *, U packet), GetDecodeChunkSize(MpSysRecvHandle *, U packet),
+U IsExpectedPacket(MpSysRecvHandle *, U packet), GetRecordRecvOffset(MpSysRecvHandle *, U packet),
     GetMpHandlePacketNumber(MpSysRecvHandle *), CopyBoundedBytes(u8 *, U, U, u8 *, U),
     GetEncodedRecordSize(MpSRMgr *, u8 *);
 void CopyChannelRecord(u8 *, u8 *), MemCopyAsm(const void *source, void *destination, U size);
 }
+/* std::min, as a reference like the matched code has it. */
 static inline const U &smaller(const U &a, const U &b) { return a < b ? a : b; }
 
 /* CSysRecvHandle's receive function (vtable slot 4). A packet with a new
@@ -40,12 +41,12 @@ extern "C" void ReceiveRecordPacket(MpSysRecvHandle *receiver, MpPacket *packet,
     ResetMpHandle(receiver);
   }
   receiver->sequence = sequence;
-  SetRecordBlockField30(receiver, sequence);
+  SetMpRecvTag(receiver, sequence);
   if (!IsExpectedPacket(receiver, id))
     return;
   if (!base->size)
     base->size = MP_RECORD_SIZE;
-  U offset = GetDecodeChunkSize(receiver, base->windowSize * base->window + id);
+  U offset = GetRecordRecvOffset(receiver, base->windowSize * base->window + id);
   U amount = smaller(length, U(base->packetSize)) - MP_PACKET_HEADER_SIZE;
   amount = smaller(base->size - offset, amount);
   if (!amount)
@@ -54,13 +55,13 @@ extern "C" void ReceiveRecordPacket(MpSysRecvHandle *receiver, MpPacket *packet,
   if (base->packetIndex >= base->windowSize)
     MpAssertFailed(1068);
   ++base->packetIndex;
-  SetMpHandleProgress(receiver, GetDecodeChunkSize(receiver, GetMpHandlePacketNumber(receiver)));
+  SetMpHandleProgress(receiver, GetRecordRecvOffset(receiver, GetMpHandlePacketNumber(receiver)));
   if (offset < 1 && base->progress >= 1) {
     /* the first packet: the kind byte gives the encoded size */
     u8 head[MP_RECORD_SIZE];
     CopyBoundedBytes(receiver->data, MP_RECORD_SIZE, 0, head, 1);
     base->size = GetEncodedRecordSize(receiver->manager, head);
-    SetMpHandleProgress(receiver, GetDecodeChunkSize(receiver, GetMpHandlePacketNumber(receiver)));
+    SetMpHandleProgress(receiver, GetRecordRecvOffset(receiver, GetMpHandlePacketNumber(receiver)));
   }
   if (base->progress == base->size) {
     receiver->lastSequence = receiver->sequence;

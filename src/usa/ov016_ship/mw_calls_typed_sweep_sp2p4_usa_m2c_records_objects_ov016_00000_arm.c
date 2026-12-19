@@ -4,9 +4,9 @@
 #define JumpObjectMotionToEnd target_0200e360
 #define SetControlVisibility target_0200ea20
 #define gNoCallback target_020bfc00
-#define OpenScenePaletteScreen target_021e3470
+#define OpenShipLogoPage target_021e3470
 #define SetMotionReverse target_0200ee2c
-#define OpenRecordSelectionScreen target_021e2ffc
+#define OpenShipPackagePage target_021e2ffc
 #define OpenShipLockPage target_021e390c
 /* NAMES END */
 #include "wwdiy/ship_screen.h"
@@ -15,8 +15,8 @@ extern SceneCallback gNoCallback;
 unsigned int JumpObjectMotionToEnd(ShipSprite *);
 void SetControlVisibility(ShipSprite *, int);
 void SetMotionReverse(ShipSprite *, int);
-void OpenRecordSelectionScreen(ShipScreen *);
-void OpenScenePaletteScreen(ShipScreen *);
+void OpenShipPackagePage(ShipScreen *);
+void OpenShipLogoPage(ShipScreen *);
 void OpenShipLockPage(ShipScreen *);
 
 /* SHIP_CB_BACK_TO_PACKAGE and SHIP_CB_BACK_TO_LOGO, the control's `done`
@@ -29,12 +29,12 @@ void EnterPreviousShipPage(ShipScreen *ship, ShipList *control) {
     page = ship->nextPage;
     switch (page) {
     case SHIP_PAGE_PACKAGE:
-        OpenRecordSelectionScreen(ship);
+        OpenShipPackagePage(ship);
         JumpObjectMotionToEnd(&ship->navButtons[SHIP_NAV_BACK]);
         SetControlVisibility(&ship->navButtons[SHIP_NAV_BACK], 0);
         break;
     case SHIP_PAGE_LOGO:
-        OpenScenePaletteScreen(ship);
+        OpenShipLogoPage(ship);
         JumpObjectMotionToEnd(&ship->navButtons[SHIP_NAV_BACK]);
         SetControlVisibility(&ship->navButtons[SHIP_NAV_BACK], 1);
         break;
@@ -53,7 +53,7 @@ void EnterNextShipPage(ShipScreen *ship, ShipList *control) {
     page = ship->nextPage;
     switch (page) {
     case SHIP_PAGE_LOGO:
-        OpenScenePaletteScreen(ship);
+        OpenShipLogoPage(ship);
         JumpObjectMotionToEnd(&ship->navButtons[SHIP_NAV_QUIT]);
         SetMotionReverse(&ship->navButtons[SHIP_NAV_BACK], 1);
         SetControlVisibility(&ship->navButtons[SHIP_NAV_BACK], 1);

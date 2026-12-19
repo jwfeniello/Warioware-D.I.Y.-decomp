@@ -3,7 +3,7 @@
 #define CubicInterpolate target_0200c51c
 #define SetControlVisibility target_0200ea20
 #define SetOrbulonLoosePartY target_021ef748
-#define StartInterpolationReversed target_0200c558
+#define InterpolateQuadraticOut target_0200c558
 #define SetOrbulonMainBg1 target_021ef100
 #define SetOrbulonMainBg2 target_021ef200
 #define SetOrbulonSubBg1 target_021ef180
@@ -19,7 +19,7 @@ extern "C" void OrbulonStage_UpdateGameOver(OrbulonStage *stage, int time) {
   if (ticks > 200)
     stage->caption.y = CubicInterpolate(ticks, 200, 230, 96, 288);
   else if (ticks >= 90 && ticks <= 120) {
-    stage->caption.y = StartInterpolationReversed(ticks, 90, 120, 288, 96);
+    stage->caption.y = InterpolateQuadraticOut(ticks, 90, 120, 288, 96);
     SetControlVisibility(&stage->caption, 1);
   }
   if (ticks > 35) {

@@ -340,7 +340,7 @@ MICROGAME_ENGINE_CHECK(sizeof(MicrogameObject) == MICROGAME_OBJECT_SIZE);
 #define DISPLAY_SLOT_RESTART 4     /* RestartMicrogameRuntime, after copying flipX/flipY */
 #define DISPLAY_SLOT_PAUSE 5       /* PauseMicrogame, which sets paused */
 #define DISPLAY_SLOT_RESUME 6      /* ResumeMicrogame, which clears paused */
-#define DISPLAY_SLOT_9 9           /* CallChildVirtual24 */
+#define DISPLAY_SLOT_9 9           /* DrawMicrogameBackground */
 /* RenderAllMicrogameObjects: (object, layer). Layer 0 for every object, then
  * 1, 2, ... in the game's object order (GetObjectInOrder). */
 #define DISPLAY_SLOT_SET_LAYER 11
@@ -356,7 +356,7 @@ typedef struct DisplayFields {
 MICROGAME_ENGINE_FIELD(DisplayFields, flipX, 0x08);
 
 /* ---- The main display ---------------------------------------------------
- * The Display of the main binary (vtable data_020c0ea0; the slot list is in
+ * The Display of the main binary (vtable gMicrogameDisplayVtable; the slot list is in
  * wwdiy/microgame.h). ov020 keeps one at scene + 0x3F824 for the runtime,
  * the ov019 editor two (SetMicrogameDisplayGame with DISPLAY_TARGET_MAIN and
  * DISPLAY_TARGET_SUB). It draws each object as a sprite of its own and the
@@ -413,7 +413,7 @@ typedef struct DisplaySprite {
      * animation + switchOn (PositionObjectSpriteOverlays). */
     unsigned char *cornerWidget;
     unsigned char *centreWidget; /* 0x108 a widget kept at the object's position */
-    int block;                   /* 0x10C first art block of the frame (UpdateObjectAnimationRecord) */
+    int block;                   /* 0x10C first art block of the frame (UpdateDisplaySpriteFrame) */
     unsigned char *pixels;       /* 0x110 that block in the game (GetArtBlockPixels) */
     int size;                    /* 0x114 art size n: (n + 1) * 16 pixels square */
 } DisplaySprite;
@@ -442,7 +442,7 @@ MICROGAME_ENGINE_CHECK(sizeof(DisplaySprite) == DISPLAY_SPRITE_SIZE);
 
 /* The display object. */
 typedef struct MicrogameDisplay {
-    void **vtable;               /* 0x0000 data_020c0ea0 */
+    void **vtable;               /* 0x0000 gMicrogameDisplayVtable */
     unsigned char *game;         /* 0x0004 the game shown (SetMicrogameDisplayGame); null for none */
     unsigned char flipX;         /* 0x0008 as DisplayFields */
     unsigned char flipY;         /* 0x0009 */

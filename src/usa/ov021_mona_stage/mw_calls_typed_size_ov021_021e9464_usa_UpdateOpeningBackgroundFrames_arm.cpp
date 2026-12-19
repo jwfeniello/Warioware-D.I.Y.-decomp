@@ -1,9 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define MonaStage_UpdateRoundStart ov021_021e9464_usa_UpdateOpeningBackgroundFrames
-#define LoadTileResourceAt target_02008fac
+#define CopyWholeTilemap target_02008fac
 #define _s32_div_f target_020b3f68
 #define LoadPaletteFromMemory target_02007bac
-#define LoadSceneBackgroundCharData target_02008a28
+#define LoadCharacterGraphicsMemory target_02008a28
 #define SetControlVisibility target_0200ea20
 #define gBgLayers target_021a0ad0
 #define GetPaletteIndexForTarget target_02007eb0
@@ -17,8 +17,8 @@ extern "C" {
 extern int gMonaWalkBottomPalettes[], gMonaWalkBottomChars[], gMonaWalkTopChars[], gMonaWalkTopPalettes[];
 int GetPaletteIndexForTarget(int), _s32_div_f(int, int);
 void LoadPaletteFromMemory(PaletteBuffer *, int, int, int, int),
-    LoadSceneBackgroundCharData(int, int, int, int),
-    LoadTileResourceAt(BgLayer *, int, Tilemap *), SetControlVisibility(StageSprite *, int);
+    LoadCharacterGraphicsMemory(int, int, int, int),
+    CopyWholeTilemap(BgLayer *, int, Tilemap *), SetControlVisibility(StageSprite *, int);
 }
 
 /* Hook updateRoundStart: in the first 30 ticks the explorers walk a piece
@@ -46,10 +46,10 @@ extern "C" void MonaStage_UpdateRoundStart(MonaStage *stage, int time) {
   }
   LoadPaletteFromMemory(STAGE_PALETTE(STAGE_BOTTOM_BG), gMonaWalkBottomPalettes[picture], 0, 0, STAGE_PALETTE_BYTES);
   LoadPaletteFromMemory(STAGE_PALETTE(STAGE_TOP_BG), gMonaWalkTopPalettes[picture], 0, 0, STAGE_PALETTE_BYTES);
-  LoadSceneBackgroundCharData(STAGE_BOTTOM_BG | 2, gMonaWalkBottomChars[picture], 0, 1);
-  LoadTileResourceAt(&gMainBg2, 0, &stage->walkBottom[picture]);
-  LoadSceneBackgroundCharData(STAGE_TOP_BG | 2, gMonaWalkTopChars[picture], 0, 1);
-  LoadTileResourceAt(&gSubBg2, 0, &stage->walkTop[picture]);
+  LoadCharacterGraphicsMemory(STAGE_BOTTOM_BG | 2, gMonaWalkBottomChars[picture], 0, 1);
+  CopyWholeTilemap(&gMainBg2, 0, &stage->walkBottom[picture]);
+  LoadCharacterGraphicsMemory(STAGE_TOP_BG | 2, gMonaWalkTopChars[picture], 0, 1);
+  CopyWholeTilemap(&gSubBg2, 0, &stage->walkTop[picture]);
   if (tick < 30) {
     picture = _s32_div_f(tick, 5);
   } else if (tick >= 113) {
@@ -57,7 +57,7 @@ extern "C" void MonaStage_UpdateRoundStart(MonaStage *stage, int time) {
   } else {
     picture = 0;
   }
-  LoadTileResourceAt(&gMainBg1, 0, &stage->swayLight[picture]);
+  CopyWholeTilemap(&gMainBg1, 0, &stage->swayLight[picture]);
   lightTop = 1;
   gBgLayers[1].visible = 1;
   if (tick < 113) {
@@ -65,6 +65,6 @@ extern "C" void MonaStage_UpdateRoundStart(MonaStage *stage, int time) {
   } else if (tick >= 116) {
     lightTop = 0;
   }
-  LoadTileResourceAt(&gSubBg1, 0, &stage->lightTop[lightTop]);
+  CopyWholeTilemap(&gSubBg1, 0, &stage->lightTop[lightTop]);
   gBgLayers[5].visible = 1;
 }

@@ -7,7 +7,7 @@
 #define ImportObjectAnimations target_0202f1a8
 #define StartMotionDelay target_0200f274
 #define StartDisplayFade target_02012198
-#define ResetMenuSoundState target_02005f8c
+#define StopMusic target_02005f8c
 /* NAMES END */
 #include "wwdiy/save.h"
 #include "wwdiy/microgame_maker.h"
@@ -21,7 +21,7 @@ void ImportObjectAnimations(u8 *game, u8 *source, int sourceObject, int object, 
     PlayMotionWithCallback(void *control, int, SceneCallback callback),
     StartMotionDelay(void *control, int animation),
     StartDisplayFade(void *control, int direction, int frames, int, int),
-    ResetMenuSoundState(u8 *sound, int frames);
+    StopMusic(u8 *sound, int frames);
 }
 
 /* The animation the scene's control plays before an imported part is
@@ -49,5 +49,5 @@ extern "C" void ImportMakerObject(MicrogameMaker *scene) {
   done.adjust -= SCENE_CALLBACK_ADJUST;
   scene->base.control.done = done;
   StartDisplayFade(&scene->fade, MAKER_FADE_OUT, MAKER_FADE_FRAMES, 1, 1);
-  ResetMenuSoundState(gSound, MAKER_MUSIC_FADE_FRAMES);
+  StopMusic(gSound, MAKER_MUSIC_FADE_FRAMES);
 }

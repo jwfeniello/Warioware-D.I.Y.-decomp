@@ -14,6 +14,11 @@ struct Canvas {
 extern "C" {
 void MemCopy32(void *, void *, int);
 
+/* Scrolls the text of the tutorial balloon up by 2 pixels, in pixel columns
+ * x to x + w, and fills in at the bottom with colour 14, the balloon's
+ * background. The canvas is four rows of OBJ tiles, laid out as 8 x 4-tile
+ * sprites and a 4 x 4 one, so the tile below is `stride` tiles on; columns
+ * that do not fill a tile go through a pixel mask. */
 void ScrollBalloonTextRows(Canvas *cv, int x, int w) {
   if (cv == 0)
     return;

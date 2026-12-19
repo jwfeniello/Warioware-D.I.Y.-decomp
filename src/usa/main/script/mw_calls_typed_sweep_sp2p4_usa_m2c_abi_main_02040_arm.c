@@ -11,7 +11,7 @@
 typedef unsigned char u8;
 
 int SetEditorFlagAndResetCursor();
-int target_021ebdfc();             /* ov018 RefreshInstrumentEditorTabs */
+int target_021ebdfc();             /* ov018 StopSongForTutorial */
 extern int gTypeInfoCDisplayObject;
 extern int gTypeInfoCGTCEditor;
 extern int gTypeInfoCGTSEditor;

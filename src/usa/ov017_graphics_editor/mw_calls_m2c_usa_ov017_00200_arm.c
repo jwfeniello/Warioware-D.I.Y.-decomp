@@ -11,7 +11,7 @@
 #define _s32_div_f target_020b3f68
 #define ClampInt_021e4664 target_021e4664
 #define gGraphicsEditFrame target_021a2c88
-#define StopSoundHandle_02005be0 target_02005be0
+#define StopSoundPlayer target_02005be0
 #define MoveDisplayObjectTo target_0200f084
 #define GetObjectArtFrameCount target_02031458
 #define HandleGraphicsToolOptionButton target_021e8968
@@ -25,7 +25,7 @@ typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
 
-void StopSoundHandle_02005be0();
+void StopSoundPlayer();
 void SetControlVisibility();
 void MoveDisplayObjectTo();
 void SetEntryAnimation();
@@ -47,7 +47,7 @@ void ProcessFieldB318(GraphicsEditor *editor) {
 
 /* Stops the tool sound. */
 void StopGraphicsToolSound(GraphicsEditor *editor) {
-    StopSoundHandle_02005be0(&editor->toolSound, 0);
+    StopSoundPlayer(&editor->toolSound, 0);
 }
 
 /* Converts a y offset from the view centre to a canvas row

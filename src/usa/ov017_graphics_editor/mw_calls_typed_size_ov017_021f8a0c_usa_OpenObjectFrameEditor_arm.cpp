@@ -17,8 +17,8 @@
 #define SetFrameEditorPanelCallback target_021ff044
 #define UpdateAnimationCostDisplay target_021ff0c4
 #define SetObjectCapacitySprite_021ff348 target_021ff348
-#define SetObjectNameLabelsActive target_021fefa4
-#define JumpObjectMotionForward target_0200e4a4
+#define SlideObjectNameLabel target_021fefa4
+#define JumpObjectMotionToForwardEnd target_0200e4a4
 #define MoveDisplayObjectTo target_0200f084
 #define SetHelpText target_020176c4
 #define StartDisplayFade target_02012198
@@ -41,7 +41,7 @@ void PopulateObjectAnimationSelector(GraphicsObjectMenu *, int, int),
     SetFrameEditorPanelCallback(GraphicsObjectMenu *, int, int, int),
     UpdateAnimationCostDisplay(GraphicsObjectMenu *, int, int, int, int),
     SetObjectCapacitySprite_021ff348(GraphicsObjectMenu *, int),
-    SetObjectNameLabelsActive(GraphicsObjectMenu *, int), JumpObjectMotionForward(void *),
+    SlideObjectNameLabel(GraphicsObjectMenu *, int), JumpObjectMotionToForwardEnd(void *),
     MoveDisplayObjectTo(GraphicsWidgetList *, int, int, int, int),
     SetHelpText(void *, u8 *), StartDisplayFade(void *, int, int, int, int);
 }
@@ -71,8 +71,8 @@ extern "C" void OpenObjectFrameEditor(GraphicsObjectMenu *menu) {
   SetFrameEditorPanelCallback(menu, 0, 1, 1);
   UpdateAnimationCostDisplay(menu, 0, 1, 1, 0);
   SetObjectCapacitySprite_021ff348(menu, GetFreeObjectTileCount(*game));
-  SetObjectNameLabelsActive(menu, 0);
-  JumpObjectMotionForward(menu->controlC84);
+  SlideObjectNameLabel(menu, 0);
+  JumpObjectMotionToForwardEnd(menu->controlC84);
   MoveDisplayObjectTo(&menu->digitList, 0, 0, 8, 4);
   SetHelpText(menu->helpText, GetMessageString(gMessageBank, HELP_OBJECT_SCREEN));
   if (gScreens[SCREEN_BUSY])

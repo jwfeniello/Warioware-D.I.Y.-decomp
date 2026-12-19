@@ -2,19 +2,19 @@
 #define HasLinkError ov005_021fff88_usa_context
 #define HasWifiRequestFailed ov005_02200448_usa_context
 #define IsDateReached ov005_02201504_usa_context
-#define GetTransferContext_020263b8 target_020263b8
-#define IsTransferStateAReady target_020264ac
-#define Transfer_GetByte31E7 target_02026714
-#define Transfer_GetByte31F7 target_020267f0
+#define GetTransferHolder target_020263b8
+#define Transfer_HasError target_020264ac
+#define Transfer_HasDownloadFailed target_02026714
+#define Transfer_HasStorageFailed target_020267f0
 #define CompareDates target_021de788
 #define GetLinkErrorMessage target_021ff998
 /* NAMES END */
 #include "wwdiy/center_exchange.h"
 
- GetTransferContext_020263b8();
-extern int IsTransferStateAReady();    /* the worker reports an error */
-extern int Transfer_GetByte31E7();     /* statusNdFailed */
-extern int Transfer_GetByte31F7();     /* statusStorageFailed */
+ GetTransferHolder();
+extern int Transfer_HasError();    /* the worker reports an error */
+extern int Transfer_HasDownloadFailed();     /* statusNdFailed */
+extern int Transfer_HasStorageFailed();     /* statusStorageFailed */
 extern int CompareDates();             /* year, month, day, year, month, day: 1 if the first is earlier, 0, -1 */
 extern int GetLinkErrorMessage();
 extern unsigned char *gCenterWork;
@@ -35,14 +35,14 @@ int HasLinkError(CenterScene *scene) {
 int HasWifiRequestFailed(CenterScene *scene, int storage, int download) {
     void **worker;
 
-    worker = (void **) GetTransferContext_020263b8();
-    if (IsTransferStateAReady(worker) != 0) {
+    worker = (void **) GetTransferHolder();
+    if (Transfer_HasError(worker) != 0) {
         return 1;
     }
-    if ((storage != 0) && (Transfer_GetByte31F7((int) worker) != 0)) {
+    if ((storage != 0) && (Transfer_HasStorageFailed((int) worker) != 0)) {
         return 1;
     }
-    if ((download != 0) && (Transfer_GetByte31E7(worker) != 0)) {
+    if ((download != 0) && (Transfer_HasDownloadFailed(worker) != 0)) {
         return 1;
     }
     return 0;

@@ -3,7 +3,7 @@
 #define CopyCanvasLayerBuffer target_02012c1c
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
-#define SetPromptTextImmediate target_02039814
+#define ShowBarTextThenDefault target_02039814
 #define PlaySoundEffect target_02005ba4
 #define QueueTileLayerUpload target_020168f8
 #define UpdateFrameIndicator target_021f3720
@@ -15,7 +15,7 @@ typedef unsigned char u8;
 extern "C" {
 extern u8 gMessageBank[];
 u8 *GetMessageString(u8 *, int);
-void SetPromptTextImmediate(GraphicsEditor *, u8 *), PlaySoundEffect(GraphicsSound *, int),
+void ShowBarTextThenDefault(GraphicsEditor *, u8 *), PlaySoundEffect(GraphicsSound *, int),
     CopyCanvasLayerBuffer(GraphicsCanvas *destination, GraphicsCanvas *source),
     QueueTileLayerUpload(GraphicsTileLayer *), UpdateFrameIndicator(GraphicsEditor *),
     UpdateGraphicsMenuObjects(GraphicsEditor *, int);
@@ -31,7 +31,7 @@ extern "C" void RestoreGraphicsSelectionLayers(GraphicsEditor *editor) {
     return;
   editor->canvasChanged = 1;
   editor->selectionLifted = 0;
-  SetPromptTextImmediate(editor, GetMessageString(gMessageBank, 0xf0066));
+  ShowBarTextThenDefault(editor, GetMessageString(gMessageBank, 0xf0066));
   for (int i = 0; i < GRAPHICS_CANVAS_FRAMES; i++) {
     GraphicsCanvas *frame = editor->canvas[i];
     CopyCanvasLayerBuffer(&frame[editor->canvasBuffer], &editor->framesWithoutSelection[i]);

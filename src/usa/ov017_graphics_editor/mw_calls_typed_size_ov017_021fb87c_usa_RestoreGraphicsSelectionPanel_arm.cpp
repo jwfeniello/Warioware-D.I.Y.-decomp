@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenAnimationNameEditor ov017_021fb87c_usa_RestoreGraphicsSelectionPanel
-#define JumpObjectMotionForward target_0200e4a4
+#define JumpObjectMotionToForwardEnd target_0200e4a4
 #define SetMotionReverse target_0200ee2c
 #define gSaveManagerHigh target_021cad24
 #define gGraphicsSelectorObject target_021a2ba4
@@ -8,7 +8,7 @@
 #define ResetKeyboardResult target_0203b330
 #define SetKeyboardText target_0203b350
 #define SetScrollValueBottom_021fb984 target_021fb984
-#define ShowGraphicsFrameEditorPanel_021fd698 target_021fd698
+#define ShowArtNameScreen target_021fd698
 #define GetObjectArtName target_02031018
 /* NAMES END */
 #include "generated/member_callback.h"
@@ -20,9 +20,9 @@ extern GraphicsAppState gSaveManagerHigh;
 extern int gGraphicsSelectorObject; /* object of the animation selector */
 extern MemberCallbackRecord target_02205524[]; /* the object screen's callback table */
 void SetKeyboardPage(GraphicsTextEditor *, int), ResetKeyboardResult(GraphicsTextEditor *),
-    SetKeyboardText(GraphicsTextEditor *, u8 *), JumpObjectMotionForward(GraphicsWidget *),
+    SetKeyboardText(GraphicsTextEditor *, u8 *), JumpObjectMotionToForwardEnd(GraphicsWidget *),
     SetMotionReverse(GraphicsWidget *, int), SetScrollValueBottom_021fb984(GraphicsTextEditor *, int),
-    ShowGraphicsFrameEditorPanel_021fd698(GraphicsObjectMenu *, int);
+    ShowArtNameScreen(GraphicsObjectMenu *, int);
 u8 *GetObjectArtName(u8 *, int, int); /* the name of an animation */
 }
 
@@ -40,8 +40,8 @@ extern "C" void OpenAnimationNameEditor(GraphicsObjectMenu *menu) {
   SetKeyboardPage(&menu->nameEditor, 0);
   ResetKeyboardResult(&menu->nameEditor);
   SetScrollValueBottom_021fb984(&menu->nameEditor, 2);
-  JumpObjectMotionForward(&menu->nameEditor.buttons[0]);
-  JumpObjectMotionForward(&menu->nameEditor.buttons[1]);
+  JumpObjectMotionToForwardEnd(&menu->nameEditor.buttons[0]);
+  JumpObjectMotionToForwardEnd(&menu->nameEditor.buttons[1]);
   SetMotionReverse(&menu->nameEditor.buttons[0], 1);
   SetMotionReverse(&menu->nameEditor.buttons[1], 1);
   SetKeyboardText(&menu->nameEditor,
@@ -57,5 +57,5 @@ extern "C" void OpenAnimationNameEditor(GraphicsObjectMenu *menu) {
                               target_02205524[CALLBACK_CANCEL_NAME].encodedThisAdjustment - 112};
     *(MemberCallbackRecord *)&menu->nameEditor.cancelCallback = p;
   }
-  ShowGraphicsFrameEditorPanel_021fd698(menu, 0);
+  ShowArtNameScreen(menu, 0);
 }

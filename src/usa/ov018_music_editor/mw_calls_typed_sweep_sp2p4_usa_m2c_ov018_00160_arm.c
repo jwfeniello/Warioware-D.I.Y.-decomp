@@ -4,7 +4,7 @@
 #define GetShownSongOption target_021f78e4
 #define MoveDisplayObjectTo target_0200f084
 #define ShowButtonStateAndPlaySound target_02037bd4
-#define AnimatePromptTextFromTable target_02037cf8
+#define ShowTimedButtonHint target_02037cf8
 #define gMusicSong target_021a2c1c
 #define IsSoundOptionFlag3Clear target_021f7a04
 #define SaveSongUndoSnapshot target_021f4584
@@ -16,7 +16,7 @@ typedef unsigned char u8;
 SetControlVisibility();
 MoveDisplayObjectTo();
 ShowButtonStateAndPlaySound();
-AnimatePromptTextFromTable();
+ShowTimedButtonHint();
 SaveSongUndoSnapshot();
 extern MusicSong *gMusicSong;
 s32 GetShownSongOption();
@@ -34,14 +34,14 @@ void ToggleSongOptionButton(ArrangementScene *scene, MusicWidget *button) {
     SaveSongUndoSnapshot(scene);
     if (GetShownSongOption(scene) != 0) {
         ShowButtonStateAndPlaySound(scene, button, 0, 3, 0);
-        AnimatePromptTextFromTable(scene, button, 1, 0);
+        ShowTimedButtonHint(scene, button, 1, 0);
         gMusicSong->option = 0;
         SetControlVisibility(&scene->widgetsCE94[8], 1);
         SetControlVisibility(&scene->widgetsCE94[9], 0);
         MoveDisplayObjectTo(&scene->widgetsCE94[5], 0xA2, -0x15, 8, 4);
     } else {
         ShowButtonStateAndPlaySound(scene, button, 0, 1, 0);
-        AnimatePromptTextFromTable(scene, button, 0, 0);
+        ShowTimedButtonHint(scene, button, 0, 0);
         gMusicSong->option = 1;
         SetControlVisibility(&scene->widgetsCE94[8], 0);
         SetControlVisibility(&scene->widgetsCE94[9], 1);

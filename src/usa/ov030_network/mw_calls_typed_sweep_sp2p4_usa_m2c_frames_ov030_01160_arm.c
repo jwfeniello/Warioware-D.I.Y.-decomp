@@ -1,5 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define Copy32 target_02095540
+#define DWCi_GetParam2_ target_0222de88
+#define DWCi_TSKlForm target_02244b80
 #define AccessPointCreate target_0220c300
 /* NAMES END */
 typedef unsigned int u32;
@@ -11,8 +13,8 @@ typedef s32 M2C_UNK;
 
 M2C_UNK Copy32();
 M2C_UNK target_0220c7c4();
-M2C_UNK target_0222de88();
-M2C_UNK target_02244b80();
+M2C_UNK DWCi_GetParam2_();
+M2C_UNK DWCi_TSKlForm();
 extern M2C_UNK target_0223a6ec;
 extern M2C_UNK target_0224ee24;
 extern s8 target_0225577c;
@@ -33,7 +35,7 @@ void ov030_0223a49c_usa_m2c_sweep_sp2p4_frame_10(void) {
 
     temp_r4 = target_0223c5d8();
     Copy32(&target_0224ee24, &frame.sp4, 0xC);
-    target_0222de88(0, &frame.sp0);
+    DWCi_GetParam2_(0, &frame.sp0);
     if (frame.sp0 == 2) {
         frame.spE = 4;
     } else {
@@ -44,6 +46,6 @@ void ov030_0223a49c_usa_m2c_sweep_sp2p4_frame_10(void) {
     if ((temp_r0 != 0) && (frame.sp0 == 0)) {
         target_0220c7c4(M2C_FIELD(temp_r4, u8 *, 0xF4), temp_r4);
     }
-    target_02244b80(0, &target_0223a6ec, 0, 0x78);
+    DWCi_TSKlForm(0, &target_0223a6ec, 0, 0x78);
 }
 

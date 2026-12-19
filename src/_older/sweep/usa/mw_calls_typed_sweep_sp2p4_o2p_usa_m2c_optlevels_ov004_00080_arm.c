@@ -4,7 +4,7 @@
 #define SnapListScroll target_021e6478
 #define ShowButtonStateAndPlaySound target_02037bd4
 #define PlaySoundEffect target_02005ba4
-#define StopSoundHandle_02005be0 target_02005be0
+#define StopSoundPlayer target_02005be0
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -16,7 +16,7 @@ typedef signed char s8;
 s32 ShowButtonStateAndPlaySound();
 s32 SnapListScroll();
 u32 PlaySoundEffect();
-u32 StopSoundHandle_02005be0();
+u32 StopSoundPlayer();
 
 /* Sound played on base.sounds[0] when the scroll handle is let go. */
 #define SOUND_RELEASE 0x2D
@@ -44,5 +44,5 @@ u32 ReleaseListScrollHandle(CompanyScene *scene, MenuSprite *handle) {
     } while (i <= LIST_BAR_LAST);
     SnapListScroll(scene);
     PlaySoundEffect(scene->base.sounds[0], SOUND_RELEASE);
-    return StopSoundHandle_02005be0(scene->base.sounds[1], 0);
+    return StopSoundPlayer(scene->base.sounds[1], 0);
 }

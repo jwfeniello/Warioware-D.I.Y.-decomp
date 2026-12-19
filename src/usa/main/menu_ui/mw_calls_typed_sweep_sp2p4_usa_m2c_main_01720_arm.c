@@ -12,19 +12,20 @@
 #define WriteCreationToJobSlot target_0202c854
 #define DestructImageBuffer target_01ff81fc
 #define WriteCreationToReservedSlots target_0202c7a0
-#define SetPairSlotEntry target_0202a3dc
+#define SetMakerSlotEntry target_0202a3dc
 #define SetJobSlotEntry target_0202a434
 #define SetSmallSlotEntry target_0202a460
-#define DestroySoundHandle target_02005b70
+#define DestructSoundPlayer target_02005b70
 #define DestructDisplayContainerBase target_02011b80
 #define SwitchSaveCopy target_0202c2e8
-#define FlushAndWriteSaveChecksum target_0202c364
+#define StartSaveRecordWrite target_0202c364
 #define FinishSavingWindow target_0203a394
 #define ReleaseKeyboardSprites target_0203b2e8
-#define AdvanceSequenceCounter target_02001c50
+#define gKeyboardVtable target_020c1b7c
+#define AdvanceStepSequence target_02001c50
 #define OperatorDelete_02002878 target_02002878
 #define TickDisplayObject target_0200df2c
-#define ReadSaveBlock target_0202c4e0
+#define StartClearFreeCreationBlock target_0202c4e0
 #define SetUpTutorialBalloon target_020440cc
 #define gBackupDevice target_0219f920
 #define IsLidOrWorkerIdle target_02007558
@@ -34,18 +35,18 @@
 #include "wwdiy/save.h"
 
 void DestructImageBuffer();
-void AdvanceSequenceCounter();
+void AdvanceStepSequence();
 void OperatorDelete_02002878();
-void DestroySoundHandle();
+void DestructSoundPlayer();
 void TickDisplayObject();
 void DestructDisplayContainerBase();
 void DestructSprite();
-void SetPairSlotEntry();
+void SetMakerSlotEntry();
 void SetJobSlotEntry();
 void SetSmallSlotEntry();
 void SwitchSaveCopy();
-void FlushAndWriteSaveChecksum();
-void ReadSaveBlock();
+void StartSaveRecordWrite();
+void StartClearFreeCreationBlock();
 void WriteCreationToPairSlot();
 void WriteCreationToSmallSlot();
 void WriteCreationToReservedSlots();
@@ -54,7 +55,7 @@ void FinishSavingWindow();
 void ReleaseKeyboardSprites();
 void SetUpTutorialBalloon();
 void DestroyArray();
-extern int target_020c1b7c;        /* CKeyboard's vtable */
+extern int gKeyboardVtable;        /* CKeyboard's vtable */
 extern int gBackupDevice;
 extern SaveManager gSaveManager;
 extern SaveManagerHigh gSaveManagerHigh;
@@ -119,7 +120,7 @@ void UpdateSavingWindow(MenuPromptSprite *prompt) {
     if (IsLidOrWorkerIdle(&gBackupDevice) == 0) {
         return;
     }
-    AdvanceSequenceCounter(prompt->sequence, 0);
+    AdvanceStepSequence(prompt->sequence, 0);
     job = prompt->state;
     switch (job) {
     default:
@@ -134,7 +135,7 @@ void UpdateSavingWindow(MenuPromptSprite *prompt) {
             SwitchSaveCopy(&gSaveManager);
             break;
         case 1:
-            FlushAndWriteSaveChecksum(&gSaveManager);
+            StartSaveRecordWrite(&gSaveManager);
             break;
         }
         break;
@@ -169,7 +170,7 @@ void UpdateSavingWindow(MenuPromptSprite *prompt) {
             }
             break;
         case 1:
-            ReadSaveBlock(&gSaveManager, prompt->unknown18C);
+            StartClearFreeCreationBlock(&gSaveManager, prompt->unknown18C);
             break;
         case 2:
             switch (job) {
@@ -250,7 +251,7 @@ void UpdateSavingWindow(MenuPromptSprite *prompt) {
             default:
                 break;
             case DONE_JOB(SAVE_JOB_OWN_DONE, 0):
-                SetPairSlotEntry(&gSaveManager, 0, gSaveManagerHigh.pairSlot[0], 0);
+                SetMakerSlotEntry(&gSaveManager, 0, gSaveManagerHigh.pairSlot[0], 0);
                 break;
             case DONE_JOB(SAVE_JOB_LESSON_DONE, 0):
                 SetSmallSlotEntry(&gSaveManager, 0, SAVE_SELECTION_28B3C(0), 0);
@@ -259,7 +260,7 @@ void UpdateSavingWindow(MenuPromptSprite *prompt) {
                 SetJobSlotEntry(&gSaveManager, 0, gSaveManagerHigh.selection[0], 0);
                 break;
             case DONE_JOB(SAVE_JOB_OWN_DONE, 1):
-                SetPairSlotEntry(&gSaveManager, 1, gSaveManagerHigh.pairSlot[1], 0);
+                SetMakerSlotEntry(&gSaveManager, 1, gSaveManagerHigh.pairSlot[1], 0);
                 break;
             case DONE_JOB(SAVE_JOB_LESSON_DONE, 1):
                 SetSmallSlotEntry(&gSaveManager, 1, SAVE_SELECTION_28B3C(1), 0);
@@ -268,7 +269,7 @@ void UpdateSavingWindow(MenuPromptSprite *prompt) {
                 SetJobSlotEntry(&gSaveManager, 1, gSaveManagerHigh.selection[1], 0);
                 break;
             case DONE_JOB(SAVE_JOB_OWN_DONE, 2):
-                SetPairSlotEntry(&gSaveManager, 2, gSaveManagerHigh.pairSlot[2], 0);
+                SetMakerSlotEntry(&gSaveManager, 2, gSaveManagerHigh.pairSlot[2], 0);
                 break;
             case DONE_JOB(SAVE_JOB_LESSON_DONE, 2):
                 SetSmallSlotEntry(&gSaveManager, 2, SAVE_SELECTION_28B3C(2), 0);
@@ -277,7 +278,7 @@ void UpdateSavingWindow(MenuPromptSprite *prompt) {
                 SetJobSlotEntry(&gSaveManager, 2, gSaveManagerHigh.selection[2], 0);
                 break;
             }
-            FlushAndWriteSaveChecksum(&gSaveManager);
+            StartSaveRecordWrite(&gSaveManager);
             break;
         case 5:
             prompt->finished = 1;
@@ -291,7 +292,7 @@ void UpdateSavingWindow(MenuPromptSprite *prompt) {
 /* Destroys the keyboard (CKeyboard): releases what it loaded, then its
  * members in reverse order of construction and the list base. */
 Keyboard *DestructKeyboard(Keyboard *keyboard) {
-    keyboard->list.vtable = &target_020c1b7c;
+    keyboard->list.vtable = &gKeyboardVtable;
     ReleaseKeyboardSprites();
     DestructSprite(&keyboard->keyFacePressedSprite);
     DestructSprite(&keyboard->keyFaceSprite);
@@ -304,7 +305,7 @@ Keyboard *DestructKeyboard(Keyboard *keyboard) {
     DestroyArray(keyboard->sprites68A0, 10, sizeof(MenuSprite), DestructSprite);
     DestroyArray(keyboard->pageTabs, KEYBOARD_PAGES, sizeof(MenuSprite), DestructSprite);
     DestroyArray(keyboard->keys, KEYBOARD_KEYS, sizeof(MenuSprite), DestructSprite);
-    DestroySoundHandle(keyboard->sound);
+    DestructSoundPlayer(keyboard->sound);
     DestroyArray(keyboard->cellImages, KEYBOARD_CELLS, sizeof(CanvasSurface), DestructImageBuffer);
     DestructImageBuffer(&keyboard->keyFacePressed);
     DestructImageBuffer(&keyboard->keyFace);
@@ -314,7 +315,7 @@ Keyboard *DestructKeyboard(Keyboard *keyboard) {
 
 /* The same, and frees the keyboard (the deleting destructor). */
 Keyboard *DeleteKeyboard(Keyboard *keyboard) {
-    keyboard->list.vtable = &target_020c1b7c;
+    keyboard->list.vtable = &gKeyboardVtable;
     ReleaseKeyboardSprites();
     DestructSprite(&keyboard->keyFacePressedSprite);
     DestructSprite(&keyboard->keyFaceSprite);
@@ -327,7 +328,7 @@ Keyboard *DeleteKeyboard(Keyboard *keyboard) {
     DestroyArray(keyboard->sprites68A0, 10, sizeof(MenuSprite), DestructSprite);
     DestroyArray(keyboard->pageTabs, KEYBOARD_PAGES, sizeof(MenuSprite), DestructSprite);
     DestroyArray(keyboard->keys, KEYBOARD_KEYS, sizeof(MenuSprite), DestructSprite);
-    DestroySoundHandle(keyboard->sound);
+    DestructSoundPlayer(keyboard->sound);
     DestroyArray(keyboard->cellImages, KEYBOARD_CELLS, sizeof(CanvasSurface), DestructImageBuffer);
     DestructImageBuffer(&keyboard->keyFacePressed);
     DestructImageBuffer(&keyboard->keyFace);

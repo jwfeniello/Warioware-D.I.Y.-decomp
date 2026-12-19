@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RestartPlaySession ov020_021e0c7c_usa_idavirtual
 #define StartPlaySessionIntro target_021e4034
-#define SetSceneTimerFields target_021e089c
-#define ResetRecordBuffer_021e4e04 target_021e4e04
+#define SetRuntimeTempo target_021e089c
+#define ResetPlayRoundList target_021e4e04
 /* NAMES END */
 #include "wwdiy/microgame_play.h"
 
@@ -19,9 +19,9 @@ struct WidgetList {
   virtual void slot8();
   virtual void slot9();
 };
-extern "C" void SetSceneTimerFields(...);
+extern "C" void SetRuntimeTempo(...);
 extern "C" void StartPlaySessionIntro(...);
-extern "C" void ResetRecordBuffer_021e4e04(...);
+extern "C" void ResetPlayRoundList(...);
 
 /* Step table entry PLAY_STEP_RESTART: starts a new session. Unlocks input,
  * calls slot 9 of six widget lists, points the step list at the scene's
@@ -46,8 +46,8 @@ extern "C" void RestartPlaySession(MicrogamePlay *play) {
   play->gamesPlayed = 0;
   play->level = 0;
   gPlayTempo = PLAY_TEMPO_BASE;
-  ResetRecordBuffer_021e4e04(&play->rounds);
+  ResetPlayRoundList(&play->rounds);
   play->rounds.scene = play;
-  SetSceneTimerFields(&play->runtime, gPlayTempo);
+  SetRuntimeTempo(&play->runtime, gPlayTempo);
   StartPlaySessionIntro(play);
 }

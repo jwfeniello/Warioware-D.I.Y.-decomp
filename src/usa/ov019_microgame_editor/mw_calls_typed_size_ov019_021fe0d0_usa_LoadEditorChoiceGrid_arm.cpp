@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadEditorChoiceGrid ov019_021fe0d0_usa_LoadEditorChoiceGrid
 #define gMessageBank target_021a2760
-#define ClampUnsigned_021e389c target_021e389c
+#define ClampRuleValue target_021e389c
 #define GetMessageString target_0200c3cc
 #define DrawPromptTextLayer target_02038ca0
 #define ShowRuleTextPage target_02203818
@@ -14,7 +14,7 @@
 #define PlaceDisplayObjectAt target_0200ef78
 #define ShowSlidingEditorControl_022032e4 target_022032e4
 #define ShowExamplePage target_02203ea0
-#define ResetEditorPanelControlVisibility target_021fc9c0
+#define ShowEditorQuestionButtons target_021fc9c0
 #define MoveDisplayObjectTo target_0200f084
 #define PlayMotionWithCallback target_0200ee5c
 #define RedrawEditorOptionButtons target_021fe774
@@ -27,14 +27,14 @@ extern "C" {
 /* data_021cad24 + 0xB2C is the game being edited (CurrentGame). */
 extern u8 gSaveManagerHigh[], gMessageBank[];
 extern MemberCallbackRecord gNoCallback;  /* the empty callback */
-int ReadRuleBits(const void *bits, int start, int width), ClampUnsigned_021e389c(int, int, int),
+int ReadRuleBits(const void *bits, int start, int width), ClampRuleValue(int, int, int),
     CountActiveMicrogameObjects(u8 *game), GetMessageString(u8 *, int),
     GetEditorToolbarOffset(MicrogameEditor *);
 void SetControlVisibility(EditorControl *, int), PlaceDisplayObjectAt(EditorControl *, EditorControl *),
     ShowSlidingEditorControl_022032e4(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
     ShowRuleTextPage(MicrogameEditor *), ShowExamplePage(MicrogameEditor *),
     DrawPromptTextLayer(MicrogameEditor *, u8 *image, int text),
-    ResetEditorPanelControlVisibility(MicrogameEditor *),
+    ShowEditorQuestionButtons(MicrogameEditor *),
     MoveDisplayObjectTo(EditorPanel *, int x, int y, int, int),
     PlayMotionWithCallback(EditorPanel *, int, MemberCallbackRecord), RedrawEditorOptionButtons(MicrogameEditor *),
     NNS_SndPlayerSetVolume(u8 *sound, int volume);
@@ -84,38 +84,38 @@ extern "C" void LoadEditorChoiceGrid(MicrogameEditor *editor, int refresh) {
     switch (editor->state.current) {
     case EDITOR_PICK_CONDITION:
       editor->pickedOption =
-          ClampUnsigned_021e389c(
+          ClampRuleValue(
               READ_FIELD(&editor->editingRule.conditions[editor->conditionIndex], CONDITION_KIND), 0, 6) -
           1;
       break;
     case EDITOR_OUTCOME_TEST:
-      editor->pickedOption = ClampUnsigned_021e389c(
+      editor->pickedOption = ClampRuleValue(
           READ_FIELD(&editor->editingRule.conditions[editor->conditionIndex], CONDITION_ARG_4), 0, 5);
       break;
     case EDITOR_PICK_ACTION:
       editor->pickedOption =
-          ClampUnsigned_021e389c(
+          ClampRuleValue(
               READ_FIELD(&editor->editingRule.actions[editor->actionIndex], ACTION_KIND), 0, 7) -
           1;
       break;
     case EDITOR_TRAVEL_TYPE:
-      editor->pickedOption = ClampUnsigned_021e389c(
+      editor->pickedOption = ClampRuleValue(
           READ_FIELD(&editor->editingRule.actions[editor->actionIndex], ACTION_ARG_4), 0, 5);
       break;
     case EDITOR_ROAM_STYLE:
-      editor->pickedOption = ClampUnsigned_021e389c(
+      editor->pickedOption = ClampRuleValue(
           READ_FIELD(&editor->editingRule.actions[editor->actionIndex], ACTION_ARG_8), 0, 3);
       break;
     case EDITOR_SOUND_CATEGORY:
-      editor->pickedOption = ClampUnsigned_021e389c(
+      editor->pickedOption = ClampRuleValue(
           READ_FIELD(&editor->editingRule.actions[editor->actionIndex], ACTION_ARG_4_WIDE), 0, 7);
       break;
     case EDITOR_SOUND:
-      editor->pickedOption = ClampUnsigned_021e389c(
+      editor->pickedOption = ClampRuleValue(
           READ_FIELD(&editor->editingRule.actions[editor->actionIndex], ACTION_ARG_12), 0, 7);
       break;
     case EDITOR_STAGE_EFFECT:
-      editor->pickedOption = ClampUnsigned_021e389c(
+      editor->pickedOption = ClampRuleValue(
           READ_FIELD(&editor->editingRule.actions[editor->actionIndex], ACTION_ARG_4_WIDE), 0, 3);
       break;
     }
@@ -206,7 +206,7 @@ extern "C" void LoadEditorChoiceGrid(MicrogameEditor *editor, int refresh) {
     DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, 0x14005C));
     break;
   }
-  ResetEditorPanelControlVisibility(editor);
+  ShowEditorQuestionButtons(editor);
   RedrawEditorOptionButtons(editor);
   if (editor->state.current == EDITOR_SOUND)
     NNS_SndPlayerSetVolume(editor->sound29E8, STATE_61_VOLUME);

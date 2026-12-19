@@ -5,7 +5,7 @@
 #define ChildVectorRBegin target_0200ffb8
 #define GetChildrenREnd target_02010028
 #define IteratorNotEqual_0200ffa0 target_0200ffa0
-#define GetVectorLastElementPtr target_0200fff4
+#define DereferenceChildReverseIterator target_0200fff4
 #define ChildReverseIteratorPostIncrement target_02010008
 /* NAMES END */
 #include "wwdiy/display.h"
@@ -15,7 +15,7 @@ void SetMotionOffset(DisplayObject *object, int x, int y);
 void ChildVectorRBegin(DisplayReverseIterator *it, DisplayChildVector *children);
 void GetChildrenREnd(DisplayReverseIterator *it, DisplayChildVector *children);
 int IteratorNotEqual_0200ffa0(DisplayReverseIterator *a, DisplayReverseIterator *b);
-DisplayObject **GetVectorLastElementPtr(DisplayReverseIterator *it);
+DisplayObject **DereferenceChildReverseIterator(DisplayReverseIterator *it);
 void ChildReverseIteratorPostIncrement(DisplayReverseIterator *previous, DisplayReverseIterator *it, int postfix);
 }
 /* The wave: DISPLAY_WAVE_STEPS (x, y) offsets (data_020b755c). */
@@ -34,7 +34,7 @@ extern "C" void ApplyWidgetWaveOffsets(DisplayMessage *message, int delta) {
     DisplayReverseIterator it, previous, end;
     ChildVectorRBegin(&it, &message->container.children);
     while ((GetChildrenREnd(&end, &message->container.children), IteratorNotEqual_0200ffa0(&it, &end))) {
-      DisplayObject *child = *GetVectorLastElementPtr(&it);
+      DisplayObject *child = *DereferenceChildReverseIterator(&it);
       SetMotionOffset(child, gMessageWaveOffsets[step][0], gMessageWaveOffsets[step][1]);
       step = (step + 2) & (DISPLAY_WAVE_STEPS - 1);
       ChildReverseIteratorPostIncrement(&previous, &it, 0);

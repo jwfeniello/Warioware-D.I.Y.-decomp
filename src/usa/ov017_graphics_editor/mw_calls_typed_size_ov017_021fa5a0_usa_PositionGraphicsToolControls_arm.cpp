@@ -17,7 +17,7 @@ void ShowButtonStateAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, in
     PlayMotionWithCallback(void *, int, MemberCallbackRecord),
     MoveDisplayObjectTo(GraphicsWidgetList *, int, int, int, int),
     StartMotionDelay(void *, int), SetAnimationActive(GraphicsWidget *, int),
-    StopSoundHandle_02005be0(GraphicsSound *, int);
+    StopSoundPlayer(GraphicsSound *, int);
 }
 
 #define CALLBACK_OPEN_SOURCE_SELECTOR 1 /* OpenAnimationSourceSelector */

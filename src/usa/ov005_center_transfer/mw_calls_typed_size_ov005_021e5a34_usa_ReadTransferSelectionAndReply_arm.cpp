@@ -2,17 +2,17 @@
 #define ReadPartnerCommand ov005_021e5a34_usa_ReadTransferSelectionAndReply
 #define AssertMpHandleBusy target_02018744
 #define gMpMgr target_021a2b34
-#define GetTransferChannelChecked target_0201d91c
+#define GetMpSRMgr target_0201d91c
 #define ResetMpHandle target_020186dc
-#define SetChannelItemParams target_02018c48
+#define SetMpRecvBuffer target_02018c48
 #define RegisterPendingChannelItem target_02019c64
 /* NAMES END */
 #include "wwdiy/center.h"
 extern "C" {
 extern unsigned char *gMpMgr;
-unsigned char *GetTransferChannelChecked(unsigned char *manager);
+unsigned char *GetMpSRMgr(unsigned char *manager);
 void ResetMpHandle(void *handle), AssertMpHandleBusy(void *handle, int busy),
-    SetChannelItemParams(void *handle, unsigned char *data, int size),
+    SetMpRecvBuffer(void *handle, unsigned char *data, int size),
     RegisterPendingChannelItem(unsigned char *receiver, void *handle);
 }
 #define COMMAND_PORT 12
@@ -24,7 +24,7 @@ void ResetMpHandle(void *handle), AssertMpHandleBusy(void *handle, int busy),
  * is read again. */
 extern "C" int ReadPartnerCommand(CenterLink *link, int take) {
   unsigned char *manager = gMpMgr;
-  unsigned char *channel = GetTransferChannelChecked(manager);
+  unsigned char *channel = GetMpSRMgr(manager);
   unsigned char command = CENTER_LINK_NONE;
   int ended = 0;
   switch ((unsigned)link->commandIn.recv.base.state) {
@@ -53,7 +53,7 @@ extern "C" int ReadPartnerCommand(CenterLink *link, int take) {
     int partner = manager[0x23c3];
     AssertMpHandleBusy(&link->commandIn, 0);
     *(int *)&link->commandIn.recv.aid = partner;
-    SetChannelItemParams(&link->commandIn, &link->receivedCommand, 1);
+    SetMpRecvBuffer(&link->commandIn, &link->receivedCommand, 1);
     RegisterPendingChannelItem(channel, &link->commandIn);
   }
   return command;

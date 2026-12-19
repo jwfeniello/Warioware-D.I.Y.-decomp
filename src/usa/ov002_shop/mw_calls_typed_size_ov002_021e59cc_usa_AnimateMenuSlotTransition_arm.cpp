@@ -22,7 +22,7 @@ void ClearMotion(u8 *), PushShownMotionKeyframe(u8 *, int, int, int, int, int),
  * and 0x114 and BG1's y scroll and sets word 0xEC to 255, restarts the
  * widget's motion from its x over 8 frames to -255, and sets its step to
  * SetBgScrollFromControlX (SHOP_STEP_BG_SCROLL_FROM_X). The done callback
- * is InitMenuSlotDisplay when `show` is set, else CallClearBgFlagAndCallbacks;
+ * is ShowBoothOptionDisplay when `show` is set, else CallClearBgFlagAndCallbacks;
  * when it is clear the logo image is also uploaded to sub BG1 (VRAM target
  * 0x25) and the booth option's panel tiles are loaded. */
 extern "C" void StartSlotWidgetSlide(ShopScene *scene, int show) {

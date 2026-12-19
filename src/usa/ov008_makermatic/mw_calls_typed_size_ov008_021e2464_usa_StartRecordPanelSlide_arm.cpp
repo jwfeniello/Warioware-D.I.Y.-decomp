@@ -2,6 +2,8 @@
 #define StartGameLengthDemo ov008_021e2464_usa_StartRecordPanelSlide
 #define PlaceDisplayObject target_0200ef44
 #define MoveDisplayObjectTo target_0200f084
+#define str_Menu_Studio target_021e63a4
+#define str_StudioCanvas1_NSCR target_021e6524
 #define SetRomDirectory target_0200136c
 #define LoadScreenTilemap target_02009380
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -17,8 +19,8 @@ struct MakerMaticSpriteObject {
   virtual void set(int);
 };
 extern "C" {
-extern char target_021e63a4[];   /* "Menu/Studio" */
-extern char target_021e6524[];   /* "StudioCanvas1.NSCR" */
+extern char str_Menu_Studio[];   /* "Menu/Studio" */
+extern char str_StudioCanvas1_NSCR[];   /* "StudioCanvas1.NSCR" */
 extern int target_021e37bc[];    /* gMakerMaticLengthFrames */
 void SetRomDirectory(char *), LoadScreenTilemap(BgLayer *, char *, int, int),
     PlaceDisplayObject(void *, int, int), SetSpriteAnimationIndex(u8 *, int),
@@ -45,8 +47,8 @@ struct Scene : First, Parent {};
  * long one 960 in 480), and runs the length list for the chosen length's
  * frames minus 15; then MAKERMATIC_CB_LENGTH_DEMO_WAIT. */
 extern "C" void StartGameLengthDemo(MakerMatic *scene) {
-  SetRomDirectory(target_021e63a4);
-  LoadScreenTilemap(&gSubBg0, target_021e6524, 0, 0);
+  SetRomDirectory(str_Menu_Studio);
+  LoadScreenTilemap(&gSubBg0, str_StudioCanvas1_NSCR, 0, 0);
   PlaceDisplayObject(&scene->lengthSprites[MAKERMATIC_LENGTH_RUNNER], RUNNER_START_X, RUNNER_Y);
   SetSpriteAnimationIndex(scene->lengthSprites[MAKERMATIC_LENGTH_RUNNER].image, RUNNER_ANIM_START);
   ((MakerMaticSpriteObject *)&scene->lengthSprites[MAKERMATIC_LENGTH_RUNNER])->set(0x4000);

@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PasteCopiedSoundPattern ov018_021ef8f4_usa_ast
 #define SetControlVisibility target_0200ea20
-#define DoNothing_021f5ba0 target_021f5ba0
+#define NotifyArrangementPattern target_021f5ba0
 #define HasActiveSoundPattern target_021f7958
 #define PlaySoundEffect target_02005ba4
 #define InitTempoTiming target_020346e8
@@ -28,7 +28,7 @@ void UpdatePlaybackTimeDigits(ArrangementScene *);
 void UpdateSongLengthTimeDigits(ArrangementScene *);
 void UpdateSoundPatternHighlights(ArrangementScene *);
 void SaveSongUndoSnapshot(ArrangementScene *);
-void DoNothing_021f5ba0(ArrangementScene *, s32);
+void NotifyArrangementPattern(ArrangementScene *, s32);
 void SetSoundEditorMode(ArrangementScene *, s32);
 void SelectArrangementSlot(ArrangementScene *, s32, s32);
 void BuildSoundPatternBeatMasks(ArrangementScene *);
@@ -59,7 +59,7 @@ void PasteCopiedSoundPattern(ArrangementScene *scene)
   CopySoundPattern(scene, &patterns[scene->selectSlot], &patterns[target_021a2bfc]);
   BuildSoundPatternBeatMasks(scene);
   RefreshArrangementBarImages(scene);
-  DoNothing_021f5ba0(scene, target_021a2bfc);
+  NotifyArrangementPattern(scene, target_021a2bfc);
   UpdateSongLengthTimeDigits(scene);
   UpdatePlaybackTimeDigits(scene);
   SetControlVisibility(&scene->usedSlotMenu, 1);
@@ -76,7 +76,7 @@ void PasteCopiedSoundPattern(ArrangementScene *scene)
   scene->flags58 &= ~0x80;
   UpdateSoundPatternHighlights(scene);
   SelectArrangementSlot(scene, target_021a2bfc, 0);
-  DoNothing_021f5ba0(scene, target_021a2bfc);
+  NotifyArrangementPattern(scene, target_021a2bfc);
   InitTempoTiming(&scene->timing, target_021a2bfc * MUSIC_STEPS);
   PlaySoundEffect(&scene->soundEffects, SOUND_PASTE);
 }

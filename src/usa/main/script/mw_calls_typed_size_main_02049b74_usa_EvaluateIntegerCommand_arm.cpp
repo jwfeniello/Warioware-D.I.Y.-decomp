@@ -1,57 +1,56 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ScriptCmdCalculate main_02049b74_usa_EvaluateIntegerCommand
-#define ReadScriptOperator target_0204d3b4
 #define ReadScriptS32 target_0204ce94
 #define gScriptCommand target_021cc998
 #define ReadScriptU8 target_0204c6d4
+#define ReadScriptOperator target_0204d3b4
 #define GetScriptVariableSlot target_02048db8
 #define gTutorialScript target_021cc990
 /* NAMES END */
-#include "generated/script_command.h"
-extern "C" {
-void ReadScriptOperator(u8 *, signed char *, const u8 *);
-}
+#include "wwdiy/script_commands.h"
 
-extern "C" int ScriptCmdCalculate(u8 *script) {
+/* SCRIPT_OP_CALCULATE: variable = a operator b, on integers. Operands: variable, a,
+ * the operator's character (+ - * / % & ^ |), b. */
+extern "C" int ScriptCmdCalculate(EventProc *proc) {
   u8 *command = (u8 *)&gScriptCommand;
-  u8 dest = 0;
-  int lhs = 0;
-  int rhs = 0;
-  signed char op = 0;
-  ReadScriptU8(script, &dest, command + 4);
-  ReadScriptS32(script, &lhs, command + 12);
-  ReadScriptOperator(script, &op, command + 20);
-  ReadScriptS32(script, &rhs, command + 28);
-  if (dest >= 8)
+  u8 index = 0;
+  int a = 0;
+  int b = 0;
+  signed char operation = 0;
+  ReadScriptU8(proc, &index, SCRIPT_OPERAND(command, 0));
+  ReadScriptS32(proc, &a, SCRIPT_OPERAND(command, 1));
+  ReadScriptOperator(proc, &operation, SCRIPT_OPERAND(command, 2));
+  ReadScriptS32(proc, &b, SCRIPT_OPERAND(command, 3));
+  if (index >= EVENT_SCRIPT_VARIABLES)
     return 1;
-  ScriptValue *var = GetScriptVariableSlot(gTutorialScript, dest);
-  if (!var)
+  EventScriptOperand *variable = GetScriptVariableSlot(&gTutorialScript, index);
+  if (!variable)
     return 1;
-  var->kind = 0;
-  switch (op) {
+  variable->kind = EVENT_OPERAND_INT;
+  switch (operation) {
   case '+':
-    var->data.integer = lhs + rhs;
+    variable->data.word = a + b;
     break;
   case '-':
-    var->data.integer = lhs - rhs;
+    variable->data.word = a - b;
     break;
   case '*':
-    var->data.integer = lhs * rhs;
+    variable->data.word = a * b;
     break;
   case '/':
-    var->data.integer = lhs / rhs;
+    variable->data.word = a / b;
     break;
   case '%':
-    var->data.integer = lhs % rhs;
+    variable->data.word = a % b;
     break;
   case '&':
-    var->data.integer = lhs & rhs;
+    variable->data.word = a & b;
     break;
   case '^':
-    var->data.integer = lhs ^ rhs;
+    variable->data.word = a ^ b;
     break;
   case '|':
-    var->data.integer = lhs | rhs;
+    variable->data.word = a | b;
     break;
   }
   return 1;

@@ -4,7 +4,7 @@
 #define MoveDisplayObjectTo target_0200f084
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
-#define SetPromptTextImmediate target_02039814
+#define ShowBarTextThenDefault target_02039814
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
 #define gMusicSong target_021a2c1c
@@ -24,7 +24,7 @@ extern "C" {
 extern MusicSong *gMusicSong;
 extern u8 gMessageBank[];
 int GetMessageString(u8 *, int);
-void SetPromptTextImmediate(ArrangementScene *, int),
+void ShowBarTextThenDefault(ArrangementScene *, int),
     SaveSongUndoSnapshotFromSource(ArrangementScene *);
 }
 
@@ -44,9 +44,9 @@ extern "C" void CloseArrangementInstrumentPicker(ArrangementScene *scene) {
   int count;
   SlideHelpTextOut(scene);
   if (scene->pickerTrack != MUSIC_RHYTHM_TRACK)
-    SetPromptTextImmediate(scene, GetMessageString(gMessageBank, 0x130042));
+    ShowBarTextThenDefault(scene, GetMessageString(gMessageBank, 0x130042));
   else
-    SetPromptTextImmediate(scene, GetMessageString(gMessageBank, 0x130043));
+    ShowBarTextThenDefault(scene, GetMessageString(gMessageBank, 0x130043));
   scene->gridFlags[0] = 0;
   scene->gridFlags[3] = 0;
   SetSpriteAnimationIndex(scene->widgetsCE94[10].image, ANIM_MARKER_OFF);

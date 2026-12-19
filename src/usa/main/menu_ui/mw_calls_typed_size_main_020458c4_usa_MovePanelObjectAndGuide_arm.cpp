@@ -3,7 +3,7 @@
 #define MoveDisplayObjectTo target_0200f084
 #define gBalloonCallbacks target_020c210c
 #define PlaceDisplayObject target_0200ef44
-#define GetAbsoluteY target_0200eeec
+#define GetDisplayObjectY target_0200eeec
 #define LinearInterpolate target_0200c4b8
 /* NAMES END */
 #include "wwdiy/menu_ui.h"
@@ -12,7 +12,7 @@ extern "C" {
 /* The balloon's callback table: [1] the balloon list's end of movement,
  * [5] a moved object's. */
 extern SceneCallback gBalloonCallbacks[];
-int GetAbsoluteY(void *), LinearInterpolate(int, int, int, int, int);
+int GetDisplayObjectY(void *), LinearInterpolate(int, int, int, int, int);
 void MoveDisplayObjectTo(void *, int, int, int, int), PlaceDisplayObject(void *, int, int);
 }
 
@@ -36,7 +36,7 @@ extern "C" int MoveBalloonControl(
   if (!object)
     return 0;
   if (x != (short)(object->x + object->motionX) ||
-      y != GetAbsoluteY(object)) {
+      y != GetDisplayObjectY(object)) {
     short guide = (void *)object == &balloon->panel
                       ? (short)LinearInterpolate(y, BALLOON_PANEL_Y_MIN, BALLOON_PANEL_Y_MAX,
                                                  BALLOON_Y_MIN, BALLOON_Y_MAX)

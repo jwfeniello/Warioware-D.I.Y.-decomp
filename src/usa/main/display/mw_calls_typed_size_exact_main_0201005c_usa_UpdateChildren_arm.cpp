@@ -5,8 +5,8 @@
 #define GetChildrenREnd target_02010028
 #define IteratorNotEqual_0200ffa0 target_0200ffa0
 #define ChildReverseIteratorPostIncrement target_02010008
-#define GetVectorLastElementPtr target_0200fff4
-#define GetVectorElementPtr target_0200ffe0
+#define DereferenceChildReverseIterator target_0200fff4
+#define GetChildVectorEnd target_0200ffe0
 #define QuickSort target_0201034c
 #define ComparePriorityGreater target_02010044
 /* NAMES END */
@@ -27,9 +27,9 @@ int IsChildWidgetTouchable(DisplayContainer *container, int handled, int blocked
 void ChildVectorRBegin(DisplayReverseIterator *it, DisplayChildVector *children);
 void GetChildrenREnd(DisplayReverseIterator *it, DisplayChildVector *children);
 int IteratorNotEqual_0200ffa0(DisplayReverseIterator *a, DisplayReverseIterator *b);
-DisplayObject **GetVectorLastElementPtr(DisplayReverseIterator *it);
+DisplayObject **DereferenceChildReverseIterator(DisplayReverseIterator *it);
 void ChildReverseIteratorPostIncrement(DisplayReverseIterator *previous, DisplayReverseIterator *it, int postfix);
-void GetVectorElementPtr(DisplayIterator *end, DisplayChildVector *children);
+void GetChildVectorEnd(DisplayIterator *end, DisplayChildVector *children);
 void QuickSort(DisplayIterator first, DisplayIterator last, void *compare);
 int ComparePriorityGreater(DisplayObject *a, DisplayObject *b);
 }
@@ -40,7 +40,7 @@ typedef void (DisplayReceiver::*DisplayHandler)();
 #define PRESS_HANDLER(object) (*(DisplayHandler *)&(object)->press)
 
 #define TOUCHED(object) (DISPLAY_VIRTUAL(object)->Touched())
-#define CURRENT(it) (*GetVectorLastElementPtr(it))
+#define CURRENT(it) (*DereferenceChildReverseIterator(it))
 
 /* CDisplayObjectContainer's touch pass (vtable slot 5). `handled` says an
  * object in front already took the touch, `blocked` that a touched parent
@@ -78,7 +78,7 @@ extern "C" int ProcessContainerTouch(DisplayContainer *container, int handled, i
 
     if (container->sortChildren != 0) {
         frame.first.position = container->children.data;
-        GetVectorElementPtr(&frame.last, &container->children);
+        GetChildVectorEnd(&frame.last, &container->children);
         QuickSort(frame.first, frame.last, (void *)ComparePriorityGreater);
     }
 

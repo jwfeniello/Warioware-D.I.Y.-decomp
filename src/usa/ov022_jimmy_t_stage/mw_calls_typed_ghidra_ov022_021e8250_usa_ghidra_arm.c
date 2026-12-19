@@ -4,13 +4,13 @@
 #define DestroyArray target_020b6020
 #define DestructImageBuffer target_01ff81fc
 #define DestructTilemap target_02008c44
-#define DestroySoundHandle target_02005b70
+#define DestructSoundPlayer target_02005b70
 #define DestructMicrogameRuntimeSceneBase target_021deef0
 #define FreeHeapLocked target_0200274c
 /* NAMES END */
 #include "wwdiy/jimmy_t_stage.h"
 
-extern void DestroySoundHandle();
+extern void DestructSoundPlayer();
 extern int DestructSprite();
 extern void DestructMicrogameRuntimeSceneBase();
 extern void *DestructImageBuffer();
@@ -40,7 +40,7 @@ JimmyTStage *DestructJimmyTStage(JimmyTStage *stage)
     DestructSprite(&stage->logo);
     DestructSprite(&stage->introWords);
     DestructSprite(&stage->introHand);
-    DestroySoundHandle(stage->sound);
+    DestructSoundPlayer(stage->sound);
     DestructSprite(&stage->banner);
     DestructSprite(&stage->hair);
     DestroyArray(stage->sparkles, JIMMY_SPARKLES, sizeof(StageSprite), DestructSprite);

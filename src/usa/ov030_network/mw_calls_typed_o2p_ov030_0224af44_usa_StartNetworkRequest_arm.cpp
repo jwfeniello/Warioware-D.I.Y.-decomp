@@ -1,17 +1,20 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define StartNetworkRequest_0224af44 ov030_0224af44_usa_StartNetworkRequest
+#define StartDeleteRecord_0224af44 ov030_0224af44_usa_StartNetworkRequest
+#define str_sakeGetSpecificRecords_failed_d target_0225246c
+#define sakeGetStartRequestResult target_020765b8
+#define Gdb_Printf target_0224b108
 /* NAMES END */
 extern "C" {
 extern void *target_022568b0;
 extern int target_022568c0[];
-extern char target_0225246c[];
+extern char str_sakeGetSpecificRecords_failed_d[];
 void target_0224b248();
 int target_0224b160(int *), target_020766dc(void *, int *, void (*)(), int),
-    target_020765b8(void *), target_0224b920(int, int);
-void target_0224b108(int, char *, int), target_0224bc04(int);
+    sakeGetStartRequestResult(void *), target_0224b920(int, int);
+void Gdb_Printf(int, char *, int), target_0224bc04(int);
 }
 
-extern "C" int StartNetworkRequest_0224af44(int x, int y, int z,
+extern "C" int StartDeleteRecord_0224af44(int x, int y, int z,
                                                       int w, int u, int v,
                                                       int option) {
   int result;
@@ -25,8 +28,8 @@ extern "C" int StartNetworkRequest_0224af44(int x, int y, int z,
   args[4] = u;
   args[5] = v;
   if (!target_020766dc(target_022568b0, args, target_0224b248, option)) {
-    int err = target_020765b8(target_022568b0);
-    target_0224b108(703, target_0225246c, err);
+    int err = sakeGetStartRequestResult(target_022568b0);
+    Gdb_Printf(703, str_sakeGetSpecificRecords_failed_d, err);
     return target_0224b920(9, err);
   }
   target_0224bc04(9);

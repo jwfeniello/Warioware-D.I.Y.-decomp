@@ -1,6 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AnimateEditorSlotControlMove ov019_021fd270_usa_layout_values
 #define PushMotionKeyframe target_0200d78c_a7
+#define AnimateEditorSlotControlMove_data_02208d3e target_02208d3e
+#define AnimateEditorSlotControlMove_data_02208d40 target_02208d40
 #define ClearMotion target_0200d814_a1
 #define PlaceDisplayObject target_0200ef44_a3
 /* NAMES END */
@@ -14,10 +16,10 @@ typedef signed char s8;
 /* x (+2) and y (+4) of a layout table of 0x40-byte EditorButtonLayout
  * entries at data_02208d3c, probably the one of controlsEDB0. Declared one
  * symbol per field, as the retail relocations name them. */
-extern u8 target_02208d3e[];
-extern u8 target_02208d40[];
-#define LAYOUT_X(i) (*(short *)(target_02208d3e + (i) * sizeof(EditorButtonLayout)))
-#define LAYOUT_Y(i) (*(short *)(target_02208d40 + (i) * sizeof(EditorButtonLayout)))
+extern u8 AnimateEditorSlotControlMove_data_02208d3e[];
+extern u8 AnimateEditorSlotControlMove_data_02208d40[];
+#define LAYOUT_X(i) (*(short *)(AnimateEditorSlotControlMove_data_02208d3e + (i) * sizeof(EditorButtonLayout)))
+#define LAYOUT_Y(i) (*(short *)(AnimateEditorSlotControlMove_data_02208d40 + (i) * sizeof(EditorButtonLayout)))
 extern void PushMotionKeyframe(void *animation, u16 track, s16, s16 distance, s16, u8, u8);
 extern void ClearMotion(void *animation);
 extern void PlaceDisplayObject(EditorControl *, s16 x, s16 y);

@@ -2,6 +2,7 @@
 #define memcmp target_020a8d1c
 #define MemCopyAsm target_020956d8
 #define DC_InvalidateRange target_02093df0
+#define WM_GetOtherElements target_0209ec90
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -28,7 +29,7 @@ extern u8 target_0224ee44[];
 void DC_InvalidateRange(void *p, u32 size);
 s32 memcmp(const void *a, const void *b, u32 n);
 void MemCopyAsm(const void *src, void *dst, u32 n);
-void target_0209ec90(IeList *out, u8 *bss);
+void WM_GetOtherElements(IeList *out, u8 *bss);
 }
 
 #define SLOT(base, i) ((base) + (i) * 0x2a)
@@ -74,7 +75,7 @@ extern "C" void ov030_0223c3ac_usa_Function(u8 *param)
             s32 n;
             s32 j;
             slot[0x28] = 1;
-            target_0209ec90(&fr.list, bss);
+            WM_GetOtherElements(&fr.list, bss);
             n = fr.list.count;
             for (j = 0; j < n; j++) {
                 IeEntry *e = &fr.list.entries[j];

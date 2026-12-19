@@ -13,12 +13,12 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define DropSetCartridge target_021e4624
 #define SetRomDirectory target_0200136c
-#define LoadPaletteResourceAt target_02007a24
+#define CopyPalette target_02007a24
 #define LoadCellBankFile target_0200b288
 #define LoadAnimationBankFile target_0200b360
 #define LoadCreationHeader target_0202bddc
 #define gSaveManager target_021a2d24
-#define FillTileGrid_02009718 target_02009718
+#define AddTilemapPalette target_02009718
 #define LoadObjCharFile target_0200aff0
 #define NextMicrogameRandomValue target_01ff8024
 #define LoadFile target_02001304
@@ -28,18 +28,55 @@
 #define StartPlayOpening target_021e3108
 #define gSound target_020ca010
 #define LoadCanvasCharFile target_01ff863c
-#define SetupSpriteWithResource target_02007a40
+#define CopyPaletteRange target_02007a40
 #define LoadPaletteFileForTarget target_02007f08
 #define ResetBackgroundLayers target_02009b20
 #define ResetAllBackgroundLayers target_02009bc8
 #define ResetMicrogameRuntime target_01ff9ccc
-#define SetSceneTimerFields target_021e089c
+#define SetRuntimeTempo target_021e089c
 #define GetPaletteIndexForTarget target_02007eb0
 #define SetControlVisibility target_0200ea20
 #define AllocSoundHeaps target_02005dc0
 #define LoadSoundGroupIntoHeap target_02005fb0
-#define ResetRecordBuffer_021e4e04 target_021e4e04
+#define ResetPlayRoundList target_021e4e04
 #define gSaveManagerHigh target_021cad24
+#define str_GPBaseOTVF_NCGR_P target_021e7de8
+#define str_GPBaseFB0_NCGR_P target_021e7dfc
+#define str_GPBaseFT0_NCGR_P target_021e7e10
+#define str_GPBaseBTVF0_NCGR_P target_021e7e24
+#define str_GPBaseBWTVF2_NCGR_P target_021e7e38
+#define str_GPBaseBWTVF1_NCGR_P target_021e7e4c
+#define str_GPBaseBWTVF0_NCGR_P target_021e7e60
+#define str_GPBaseOB_NCGR_P target_021e7e74
+#define str_GPBaseB_NCLR target_021e7e84
+#define str_GPBaseO_NCLR target_021e7e94
+#define str_GPBaseFB_NCLR target_021e7ea4
+#define str_GPBaseFT_NCLR target_021e7eb4
+#define str_GPBaseFont_NCLR target_021e7ec4
+#define str_GPBaseBTVF_NCLR target_021e7ed4
+#define str_GPBaseBWTVF2_NCLR target_021e7ee4
+#define str_GPBaseBWTVF1_NCLR target_021e7ef8
+#define str_GPBaseBWTVF0_NCLR target_021e7f0c
+#define str_GPBaseFB0_NSCR target_021e7f20
+#define str_GPBaseFT0_NSCR target_021e7f30
+#define str_GPBaseTVF0_NSCR target_021e7f40
+#define str_GPBaseWTVF2_NSCR target_021e7f50
+#define str_GPBaseWTVF1_NSCR target_021e7f64
+#define str_GPBaseWTVF0_NSCR target_021e7f78
+#define str_GPBaseB_NCER target_021e7f8c
+#define str_GPBaseB_NANR target_021e7f9c
+#define str_GPBaseT_NCER target_021e7fac
+#define str_GPBaseT_NANR target_021e7fbc
+#define str_GPBaseTVF_NCER target_021e7fcc
+#define str_GPBaseTVF_NANR target_021e7fdc
+#define str_GPBaseOTVF_NCLR target_021e7fec
+#define str_Menu_Shop_ov020 target_021e7ffc
+#define str_ShopO_Shelf_NCGR_P_ov020 target_021e8008
+#define str_ShopO_Shelf_NCER_ov020 target_021e801c
+#define str_ShopO_Shelf_NANR_ov020 target_021e8030
+#define str_Common_ov020 target_021e8044
+#define str_OrderFont24_NFTR_ov020 target_021e804c
+#define str_OrderFont16_NFTR_ov020 target_021e8060
 #define gPalettes target_021a0a6c
 #define gRandom target_01ffe200
 #define gBgLayers target_021a0ad0
@@ -61,15 +98,15 @@ int LoadCanvasCharFileWithFormat(void *, const char *file, int, int);
 int LoadCanvasCharFile(void *, const char *file, int, int);
 int LoadPaletteFile(u8 *palette, const char *file, int);
 int LoadPaletteFileToBuffer(u8 *palette, const char *file, int, int first, int bytes);
-int SetupSpriteWithResource(u8 *palette, int offset, u8 *source, int sourceOffset, int bytes);
-int LoadPaletteResourceAt(void *palette, int offset, u8 *source);
+int CopyPaletteRange(u8 *palette, int offset, u8 *source, int sourceOffset, int bytes);
+int CopyPalette(void *palette, int offset, u8 *source);
 int LoadPaletteFileForTarget(void *palettes, int target, const char *file, int);
 int LoadScreenTilemap(u8 *tilemap, const char *file, int, int);
-int FillTileGrid_02009718(u8 *tilemap, int palette);
+int AddTilemapPalette(u8 *tilemap, int palette);
 int ResetBackgroundLayers(BgLayer *);
 int ResetAllBackgroundLayers(BgLayer *);
 int ResetMicrogameRuntime(void *, int seed);
-void SetSceneTimerFields(void *, int tempo);
+void SetRuntimeTempo(void *, int tempo);
 int NextMicrogameRandomValue(...);
 void *LoadFile(...);
 void *LoadCellBankFile(...);
@@ -86,7 +123,7 @@ int AllocSoundHeaps(u8 *sound);
 int LoadSoundGroupIntoHeap(u8 *sound, int, int);
 int LoadCreationHeader(SaveManager *, u32 *header, int kind, int source, int slot);
 int DropSetCartridge(MicrogamePlay *, void *leaving, void *entering, u32 *header, int hold, int end);
-int ResetRecordBuffer_021e4e04(void *);
+int ResetPlayRoundList(void *);
 void ShutdownSceneThread(MicrogamePlay *);
 void StartPlayOpening(MicrogamePlay *);
 extern u8 gSound[];
@@ -94,53 +131,53 @@ extern SaveManager gSaveManager;
 extern SaveManagerHigh gSaveManagerHigh;
 extern int target_021e763c;            /* u8[]: per save index of PLAY_MODE_SLOT_8, whether the
                                         * display keeps its frame; read as an int array here */
-extern const char target_021e7ddc, target_021e7de8, target_021e7dfc, target_021e7e10, target_021e7e24,
-    target_021e7e38, target_021e7e4c, target_021e7e60, target_021e7e74, target_021e7e84, target_021e7e94,
-    target_021e7ea4, target_021e7eb4, target_021e7ec4, target_021e7ed4, target_021e7ee4, target_021e7ef8,
-    target_021e7f0c, target_021e7f20, target_021e7f30, target_021e7f40, target_021e7f50, target_021e7f64,
-    target_021e7f78, target_021e7f8c, target_021e7f9c, target_021e7fac, target_021e7fbc, target_021e7fcc,
-    target_021e7fdc, target_021e7fec, target_021e7ffc, target_021e8008, target_021e801c, target_021e8030,
-    target_021e8044, target_021e804c, target_021e8060;
+extern const char target_021e7ddc, str_GPBaseOTVF_NCGR_P, str_GPBaseFB0_NCGR_P, str_GPBaseFT0_NCGR_P, str_GPBaseBTVF0_NCGR_P,
+    str_GPBaseBWTVF2_NCGR_P, str_GPBaseBWTVF1_NCGR_P, str_GPBaseBWTVF0_NCGR_P, str_GPBaseOB_NCGR_P, str_GPBaseB_NCLR, str_GPBaseO_NCLR,
+    str_GPBaseFB_NCLR, str_GPBaseFT_NCLR, str_GPBaseFont_NCLR, str_GPBaseBTVF_NCLR, str_GPBaseBWTVF2_NCLR, str_GPBaseBWTVF1_NCLR,
+    str_GPBaseBWTVF0_NCLR, str_GPBaseFB0_NSCR, str_GPBaseFT0_NSCR, str_GPBaseTVF0_NSCR, str_GPBaseWTVF2_NSCR, str_GPBaseWTVF1_NSCR,
+    str_GPBaseWTVF0_NSCR, str_GPBaseB_NCER, str_GPBaseB_NANR, str_GPBaseT_NCER, str_GPBaseT_NANR, str_GPBaseTVF_NCER,
+    str_GPBaseTVF_NANR, str_GPBaseOTVF_NCLR, str_Menu_Shop_ov020, str_ShopO_Shelf_NCGR_P_ov020, str_ShopO_Shelf_NCER_ov020, str_ShopO_Shelf_NANR_ov020,
+    str_Common_ov020, str_OrderFont24_NFTR_ov020, str_OrderFont16_NFTR_ov020;
 }
-/* The files (data_ov020_021e7ddc-021e8060). */
+/* The files (str_Menu_GPB-021e8060). */
 #define DIR_PLAY (&target_021e7ddc)               /* "Menu/GPB" */
-#define FILE_SPRITE_TILES (&target_021e7de8)      /* "GPBaseOTVF.NCGR.P" */
-#define FILE_FRAME_MAIN_TILES (&target_021e7dfc)  /* "GPBaseFB0.NCGR.P" */
-#define FILE_FRAME_SUB_TILES (&target_021e7e10)   /* "GPBaseFT0.NCGR.P" */
-#define FILE_STAGE_TILES (&target_021e7e24)       /* "GPBaseBTVF0.NCGR.P": stages 0-4 */
-#define FILE_SET_TILES (&target_021e7e38)         /* "GPBaseBWTVF2.NCGR.P": the other sets */
-#define FILE_THREE_TILES (&target_021e7e4c)       /* "GPBaseBWTVF1.NCGR.P": PLAY_MODE_THREE */
-#define FILE_OTHER_TILES (&target_021e7e60)       /* "GPBaseBWTVF0.NCGR.P": the other modes */
-#define FILE_OBJECT_TILES (&target_021e7e74)      /* "GPBaseOB.NCGR.P" */
-#define FILE_BG_COLORS (&target_021e7e84)         /* "GPBaseB.NCLR" */
-#define FILE_OBJ_COLORS (&target_021e7e94)        /* "GPBaseO.NCLR" */
-#define FILE_FRAME_MAIN_COLORS (&target_021e7ea4) /* "GPBaseFB.NCLR" */
-#define FILE_FRAME_SUB_COLORS (&target_021e7eb4)  /* "GPBaseFT.NCLR" */
-#define FILE_FONT_COLORS (&target_021e7ec4)       /* "GPBaseFont.NCLR" */
-#define FILE_STAGE_COLORS (&target_021e7ed4)      /* "GPBaseBTVF.NCLR" */
-#define FILE_SET_COLORS (&target_021e7ee4)        /* "GPBaseBWTVF2.NCLR" */
-#define FILE_THREE_COLORS (&target_021e7ef8)      /* "GPBaseBWTVF1.NCLR" */
-#define FILE_OTHER_COLORS (&target_021e7f0c)      /* "GPBaseBWTVF0.NCLR" */
-#define FILE_FRAME_MAIN_MAP (&target_021e7f20)    /* "GPBaseFB0.NSCR" */
-#define FILE_FRAME_SUB_MAP (&target_021e7f30)     /* "GPBaseFT0.NSCR" */
-#define FILE_STAGE_MAP (&target_021e7f40)         /* "GPBaseTVF0.NSCR" */
-#define FILE_SET_MAP (&target_021e7f50)           /* "GPBaseWTVF2.NSCR" */
-#define FILE_THREE_MAP (&target_021e7f64)         /* "GPBaseWTVF1.NSCR" */
-#define FILE_OTHER_MAP (&target_021e7f78)         /* "GPBaseWTVF0.NSCR" */
-#define FILE_SCENE_CELLS (&target_021e7f8c)       /* "GPBaseB.NCER" */
-#define FILE_SCENE_ANIMATIONS (&target_021e7f9c)  /* "GPBaseB.NANR" */
-#define FILE_TEXT_CELLS (&target_021e7fac)        /* "GPBaseT.NCER" */
-#define FILE_TEXT_ANIMATIONS (&target_021e7fbc)   /* "GPBaseT.NANR" */
-#define FILE_SETS_CELLS (&target_021e7fcc)        /* "GPBaseTVF.NCER" */
-#define FILE_SETS_ANIMATIONS (&target_021e7fdc)   /* "GPBaseTVF.NANR" */
-#define FILE_SPRITE_COLORS (&target_021e7fec)     /* "GPBaseOTVF.NCLR" */
-#define DIR_SHOP (&target_021e7ffc)               /* "Menu/Shop" */
-#define FILE_SHELF_TILES (&target_021e8008)       /* "ShopO_Shelf.NCGR.P": the cartridges */
-#define FILE_SHELF_CELLS (&target_021e801c)       /* "ShopO_Shelf.NCER" */
-#define FILE_SHELF_ANIMATIONS (&target_021e8030)  /* "ShopO_Shelf.NANR" */
-#define DIR_COMMON (&target_021e8044)             /* "Common" */
-#define FILE_FONT_24 (&target_021e804c)           /* "OrderFont24.NFTR" */
-#define FILE_FONT_16 (&target_021e8060)           /* "OrderFont16.NFTR" */
+#define FILE_SPRITE_TILES (&str_GPBaseOTVF_NCGR_P)      /* "GPBaseOTVF.NCGR.P" */
+#define FILE_FRAME_MAIN_TILES (&str_GPBaseFB0_NCGR_P)  /* "GPBaseFB0.NCGR.P" */
+#define FILE_FRAME_SUB_TILES (&str_GPBaseFT0_NCGR_P)   /* "GPBaseFT0.NCGR.P" */
+#define FILE_STAGE_TILES (&str_GPBaseBTVF0_NCGR_P)       /* "GPBaseBTVF0.NCGR.P": stages 0-4 */
+#define FILE_SET_TILES (&str_GPBaseBWTVF2_NCGR_P)         /* "GPBaseBWTVF2.NCGR.P": the other sets */
+#define FILE_THREE_TILES (&str_GPBaseBWTVF1_NCGR_P)       /* "GPBaseBWTVF1.NCGR.P": PLAY_MODE_THREE */
+#define FILE_OTHER_TILES (&str_GPBaseBWTVF0_NCGR_P)       /* "GPBaseBWTVF0.NCGR.P": the other modes */
+#define FILE_OBJECT_TILES (&str_GPBaseOB_NCGR_P)      /* "GPBaseOB.NCGR.P" */
+#define FILE_BG_COLORS (&str_GPBaseB_NCLR)         /* "GPBaseB.NCLR" */
+#define FILE_OBJ_COLORS (&str_GPBaseO_NCLR)        /* "GPBaseO.NCLR" */
+#define FILE_FRAME_MAIN_COLORS (&str_GPBaseFB_NCLR) /* "GPBaseFB.NCLR" */
+#define FILE_FRAME_SUB_COLORS (&str_GPBaseFT_NCLR)  /* "GPBaseFT.NCLR" */
+#define FILE_FONT_COLORS (&str_GPBaseFont_NCLR)       /* "GPBaseFont.NCLR" */
+#define FILE_STAGE_COLORS (&str_GPBaseBTVF_NCLR)      /* "GPBaseBTVF.NCLR" */
+#define FILE_SET_COLORS (&str_GPBaseBWTVF2_NCLR)        /* "GPBaseBWTVF2.NCLR" */
+#define FILE_THREE_COLORS (&str_GPBaseBWTVF1_NCLR)      /* "GPBaseBWTVF1.NCLR" */
+#define FILE_OTHER_COLORS (&str_GPBaseBWTVF0_NCLR)      /* "GPBaseBWTVF0.NCLR" */
+#define FILE_FRAME_MAIN_MAP (&str_GPBaseFB0_NSCR)    /* "GPBaseFB0.NSCR" */
+#define FILE_FRAME_SUB_MAP (&str_GPBaseFT0_NSCR)     /* "GPBaseFT0.NSCR" */
+#define FILE_STAGE_MAP (&str_GPBaseTVF0_NSCR)         /* "GPBaseTVF0.NSCR" */
+#define FILE_SET_MAP (&str_GPBaseWTVF2_NSCR)           /* "GPBaseWTVF2.NSCR" */
+#define FILE_THREE_MAP (&str_GPBaseWTVF1_NSCR)         /* "GPBaseWTVF1.NSCR" */
+#define FILE_OTHER_MAP (&str_GPBaseWTVF0_NSCR)         /* "GPBaseWTVF0.NSCR" */
+#define FILE_SCENE_CELLS (&str_GPBaseB_NCER)       /* "GPBaseB.NCER" */
+#define FILE_SCENE_ANIMATIONS (&str_GPBaseB_NANR)  /* "GPBaseB.NANR" */
+#define FILE_TEXT_CELLS (&str_GPBaseT_NCER)        /* "GPBaseT.NCER" */
+#define FILE_TEXT_ANIMATIONS (&str_GPBaseT_NANR)   /* "GPBaseT.NANR" */
+#define FILE_SETS_CELLS (&str_GPBaseTVF_NCER)        /* "GPBaseTVF.NCER" */
+#define FILE_SETS_ANIMATIONS (&str_GPBaseTVF_NANR)   /* "GPBaseTVF.NANR" */
+#define FILE_SPRITE_COLORS (&str_GPBaseOTVF_NCLR)     /* "GPBaseOTVF.NCLR" */
+#define DIR_SHOP (&str_Menu_Shop_ov020)               /* "Menu/Shop" */
+#define FILE_SHELF_TILES (&str_ShopO_Shelf_NCGR_P_ov020)       /* "ShopO_Shelf.NCGR.P": the cartridges */
+#define FILE_SHELF_CELLS (&str_ShopO_Shelf_NCER_ov020)       /* "ShopO_Shelf.NCER" */
+#define FILE_SHELF_ANIMATIONS (&str_ShopO_Shelf_NANR_ov020)  /* "ShopO_Shelf.NANR" */
+#define DIR_COMMON (&str_Common_ov020)             /* "Common" */
+#define FILE_FONT_24 (&str_OrderFont24_NFTR_ov020)           /* "OrderFont24.NFTR" */
+#define FILE_FONT_16 (&str_OrderFont16_NFTR_ov020)           /* "OrderFont16.NFTR" */
 
 /* The runtime's display object (MicrogamePlay.display): its virtual set-up
  * and the fields this function writes, at offsets from its start:
@@ -281,7 +318,7 @@ extern "C" void InitPlayScene(MicrogamePlay *play) {
         case 2:
         case 3:
         case 4:
-            SetupSpriteWithResource(AT(resources[0]), 0x94, AT(resources[5]), (((u32) gPlayRoundRule * 0x10) + 1) * 2, 0xA);
+            CopyPaletteRange(AT(resources[0]), 0x94, AT(resources[5]), (((u32) gPlayRoundRule * 0x10) + 1) * 2, 0xA);
             break;
         case 5:                    /* shuffle */
         case 14:
@@ -314,8 +351,8 @@ extern "C" void InitPlayScene(MicrogamePlay *play) {
     }
     LoadScreenTilemap(AT(bgResources[0]), FILE_FRAME_MAIN_MAP, 0, 0);
     LoadScreenTilemap(AT(bgResources[1]), FILE_FRAME_SUB_MAP, 0, 0);
-    FillTileGrid_02009718(AT(bgResources[0]), 0xC);
-    FillTileGrid_02009718(AT(bgResources[1]), 0xC);
+    AddTilemapPalette(AT(bgResources[0]), 0xC);
+    AddTilemapPalette(AT(bgResources[1]), 0xC);
     switch (gPlayMode) {
     case PLAY_MODE_7:
     case PLAY_MODE_SLOT_8:
@@ -344,23 +381,23 @@ extern "C" void InitPlayScene(MicrogamePlay *play) {
         LoadScreenTilemap(AT(bgResources[2]), FILE_THREE_MAP, 0, 0);
         break;
     }
-    FillTileGrid_02009718(AT(bgResources[2]), 9);
+    AddTilemapPalette(AT(bgResources[2]), 9);
     play->sprites[PLAY_SPRITES_SCENE].files[0] = LoadCellBankFile(AT(sprites[PLAY_SPRITES_SCENE].cells), FILE_SCENE_CELLS, 0);
     play->sprites[PLAY_SPRITES_SCENE].files[1] = LoadAnimationBankFile(AT(sprites[PLAY_SPRITES_SCENE].animations), FILE_SCENE_ANIMATIONS, 0);
     play->sprites[PLAY_SPRITES_TEXT].files[0] = LoadCellBankFile(AT(sprites[PLAY_SPRITES_TEXT].cells), FILE_TEXT_CELLS, 0);
     play->sprites[PLAY_SPRITES_TEXT].files[1] = LoadAnimationBankFile(AT(sprites[PLAY_SPRITES_TEXT].animations), FILE_TEXT_ANIMATIONS, 0);
     play->sprites[PLAY_SPRITES_SETS].files[0] = LoadCellBankFile(AT(sprites[PLAY_SPRITES_SETS].cells), FILE_SETS_CELLS, 0);
     play->sprites[PLAY_SPRITES_SETS].files[1] = LoadAnimationBankFile(AT(sprites[PLAY_SPRITES_SETS].animations), FILE_SETS_ANIMATIONS, 0);
-    LoadPaletteResourceAt(PALETTE_OF(0x14), 0x120, AT(resources[0]));
-    LoadPaletteResourceAt(PALETTE_OF(0x24), 0x120, AT(resources[0]));
-    LoadPaletteResourceAt(PALETTE_OF(0x18), 0x120, AT(resources[1]));
-    LoadPaletteResourceAt(PALETTE_OF(0x28), 0x120, AT(resources[1]));
+    CopyPalette(PALETTE_OF(0x14), 0x120, AT(resources[0]));
+    CopyPalette(PALETTE_OF(0x24), 0x120, AT(resources[0]));
+    CopyPalette(PALETTE_OF(0x18), 0x120, AT(resources[1]));
+    CopyPalette(PALETTE_OF(0x28), 0x120, AT(resources[1]));
     ((PlayDisplay *)AT(display))->setUp();
     DISPLAY_FIELD(s32, 0x10) = 9;
     DISPLAY_FIELD(s32, 0x14) = 9;
     DISPLAY_FIELD(u8 *, 0x10E0) = AT(list2C2C);
     ResetMicrogameRuntime(AT(runtime), NextMicrogameRandomValue(&gRandom));
-    SetSceneTimerFields(AT(runtime), gPlayTempo);
+    SetRuntimeTempo(AT(runtime), gPlayTempo);
     switch (gPlayMode) {
     case PLAY_MODE_SETS:
     case PLAY_MODE_SETS_TO_BOSS:
@@ -722,7 +759,7 @@ loop_270:
     } else {
         StartDisplayFade(AT(fade), 1, 0x10, 1, 1);
     }
-    ResetRecordBuffer_021e4e04(AT(rounds));
+    ResetPlayRoundList(AT(rounds));
     play->rounds.scene = play;
     SetRomDirectory(DIR_COMMON);
     play->buffer41214 = LoadFile(FILE_FONT_24, 0);

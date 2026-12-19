@@ -1,104 +1,100 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ResetConnectionEntryState main_02024770_usa_m2c_sweep_sp2p4_flags_var_r4_2
-#define GetNetworkStatusFlags main_020249b4_usa_m2c_sweep_sp2p4_flags_var_r4
-#define BeginWorkerUpdate main_020251f4_usa_m2c_sweep_sp2p4_byte
+#define GetUserDataFlags main_02024770_usa_m2c_sweep_sp2p4_flags_var_r4_2
+#define GetFriendRecordFlags main_020249b4_usa_m2c_sweep_sp2p4_flags_var_r4
+#define StartNdCountRequest main_020251f4_usa_m2c_sweep_sp2p4_byte
 #define TransferAssertFailed target_02020b8c
-#define BeginPendingOperation target_02025620
-#define ClearPendingOperationFlag_02025678 target_02025678
 #define CanStartNdRequest target_02025148
+#define BeginNdCall target_02025620
+#define FailNdCall target_02025678
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/transfer_calls.h"
 
- TransferAssertFailed();
- BeginPendingOperation();
- ClearPendingOperationFlag_02025678();
-extern s32 CanStartNdRequest();
-s32 target_02216bbc();
-s32 target_02244e10();
-s32 target_02245434();
-s32 target_02245464();
-s32 target_022454a8();
-s32 target_022454d8();
-s32 target_02245598();
-u32 target_02244edc();
+/* The ov030 routines; the DWC names are probable. */
+#define IsUserDataValid target_02245464      /* DWC_CheckUserData */
+#define HasUserProfile target_022454a8       /* DWC_CheckHasProfile */
+#define IsUserDataOfThisSystem target_022454d8 /* DWC_CheckValidConsole */
+#define IsUserDataChanged target_02245598    /* DWC_CheckDirtyFlag */
+#define IsFriendRecordUsed target_02245434   /* DWC_IsValidFriendData */
+#define IsFriendMutual target_02244e10       /* DWC_IsBuddyFriendData */
+#define GetFriendRecordType target_02244edc  /* DWC_GetFriendDataType */
+#define CountNdFiles target_02216bbc         /* DWC_NdGetFileListNumAsync */
 
-s32 ResetConnectionEntryState(void *arg0) {
-    s32 var_r4;
-    s32 var_r4_2;
+/* The state of the player's Wi-Fi user data, as TRANSFER_USER_ bits. Data
+ * without a profile counts as belonging to this DS system. */
+int GetUserDataFlags(TransferWorker *worker)
+{
+    int flags;
+    int valid;
 
-    if (M2C_FIELD(arg0, u8 *, 0) == 0) {
+    if (worker->initialized == 0) {
         TransferAssertFailed(0x1720);
     }
-    if (M2C_FIELD(arg0, s32 *, 0x78) == 0) {
+    if (worker->userData == 0) {
         TransferAssertFailed(0x1721);
     }
-    var_r4_2 = 0;
-    if (target_02245464(M2C_FIELD(arg0, s32 *, 0x78)) != 0) {
-        var_r4_2 |= 1;
+    valid = 0;
+    if (IsUserDataValid(worker->userData) != 0) {
+        valid |= TRANSFER_USER_VALID;
     }
-    if (target_022454a8(M2C_FIELD(arg0, s32 *, 0x78)) != 0) {
-        var_r4 = var_r4_2 | 4;
-        if (target_022454d8(M2C_FIELD(arg0, s32 *, 0x78)) != 0) {
-            var_r4 |= 2;
+    if (HasUserProfile(worker->userData) != 0) {
+        flags = valid | TRANSFER_USER_HAS_PROFILE;
+        if (IsUserDataOfThisSystem(worker->userData) != 0) {
+            flags |= TRANSFER_USER_OWN_SYSTEM;
         }
     } else {
-        var_r4 = var_r4_2 | 2;
+        flags = valid | TRANSFER_USER_OWN_SYSTEM;
     }
-    if (target_02245598(M2C_FIELD(arg0, s32 *, 0x78)) == 0) {
-        var_r4 |= 0x8000;
+    if (IsUserDataChanged(worker->userData) == 0) {
+        flags |= TRANSFER_USER_UNCHANGED;
     }
-    return var_r4;
+    return flags;
 }
 
-s32 GetNetworkStatusFlags(s32 arg0) {
-    s32 var_r4;
-    u32 temp_r0;
+/* The state of a friend record, as TRANSFER_FRIEND_ bits; 0 for none. */
+int GetFriendRecordFlags(const TransferFriend *record)
+{
+    int flags = 0;
 
-    var_r4 = 0;
-    if (arg0 == 0) {
+    if (record == 0) {
         return 0;
     }
-    if (target_02245434() != 0) {
-        var_r4 |= 1;
+    if (IsFriendRecordUsed(record) != 0) {
+        flags |= TRANSFER_FRIEND_USED;
     }
-    if (target_02244e10(arg0) != 0) {
-        var_r4 |= 2;
+    if (IsFriendMutual(record) != 0) {
+        flags |= TRANSFER_FRIEND_MUTUAL;
     }
-    temp_r0 = target_02244edc(arg0);
-    switch (temp_r0) {
+    switch (GetFriendRecordType(record)) {
     case 0:
         break;
     default:
         break;
+    /* each type has the bits of the ones below it as well */
     case 3:
-        var_r4 |= 0x4000;
-        
+        flags |= TRANSFER_FRIEND_IS_PROFILE;
     case 2:
-        var_r4 |= 0x2000;
-        
+        flags |= TRANSFER_FRIEND_IS_KEY;
     case 1:
-        var_r4 |= 0x1000;
+        flags |= TRANSFER_FRIEND_IS_TOKEN;
         break;
     }
-    return var_r4;
+    return flags;
 }
 
-void BeginWorkerUpdate(void *arg0) {
-    if (CanStartNdRequest() == 0) {
-        M2C_FIELD(arg0, s8 *, 0xFC7) = 1;
+/* Operation B request 2: asks the download library how many files there
+ * are; the number arrives in ndValue and becomes ndCount. */
+void StartNdCountRequest(TransferWorker *worker)
+{
+    if (CanStartNdRequest(worker) == 0) {
+        worker->ndFailed = 1;
         return;
     }
-    M2C_FIELD(arg0, s32 *, 0xFD0) = 0;
-    M2C_FIELD(arg0, s32 *, 0xFCC) = 0;
-    M2C_FIELD(arg0, s8 *, 0xFDC) = 0;
-    BeginPendingOperation(arg0);
-    if (target_02216bbc(((void *)arg0) + 0xFD0) != 0) {
+    worker->ndValue = 0;
+    worker->ndCount = 0;
+    worker->ndListReady = 0;
+    BeginNdCall(worker);
+    if (CountNdFiles(&worker->ndValue) != 0) {
         return;
     }
-    ClearPendingOperationFlag_02025678(arg0);
+    FailNdCall(worker);
 }
-

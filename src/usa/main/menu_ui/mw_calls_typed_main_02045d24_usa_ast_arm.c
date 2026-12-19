@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructMask main_02045d24_usa_ast
 #define ConstructDisplayObject target_0200dc94
+#define vtable_CMask target_020c2244
 #define SetControlVisibility target_0200ea20
 #define ClearMaskRows target_0204645c
 /* NAMES END */
@@ -10,7 +11,7 @@ typedef signed char s8;
 
 void ConstructDisplayObject(MenuMask *);
 /* CMask's vtable. */
-extern int target_020c2244;
+extern int vtable_CMask;
 void SetControlVisibility(MenuMask *, int);
 void ClearMaskRows(MenuMask *);
 
@@ -21,7 +22,7 @@ void *ConstructMask(MenuMask *mask)
 {
   u16 bits;
   ConstructDisplayObject(mask);
-  mask->vtable = &target_020c2244;
+  mask->vtable = &vtable_CMask;
   mask->mode = MASK_IDLE;
   mask->shape = MASK_SHAPE_NONE;
   mask->buffer = 0;

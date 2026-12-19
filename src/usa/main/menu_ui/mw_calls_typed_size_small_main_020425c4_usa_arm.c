@@ -1,10 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetKeyboardButtonPositions main_020425c4_usa_call
-#define ShowEditorCursorAt main_02044cb0_usa_call
-#define ClampTextCursorRow main_02044d8c_usa_call
-#define DrawCircleScanlineWindow main_02046620_usa_call
-#define DrawTextRowGradient main_0204668c_usa_call
-#define SetTextRowWindows main_02046700_usa_call
+#define PlaceCaseLengthDigits main_020425c4_usa_call
+#define ShowBalloonPointerAt main_02044cb0_usa_call
+#define EndBalloonTextLine main_02044d8c_usa_call
+#define DrawMaskCircle main_02046620_usa_call
+#define DrawMaskDiamond main_0204668c_usa_call
+#define DrawMaskRect main_02046700_usa_call
 #define ClearMaskRows target_0204645c
 #define SetMaskRowPair target_0204674c
 #define LinearInterpolate target_0200c4b8
@@ -12,110 +12,90 @@
 #define RestartSpriteImageAnimation target_02011910
 #define FX_Sqrt target_0208f6f8
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
+#include "wwdiy/menu_ui.h"
 typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
 
-extern int LinearInterpolate();
-extern int SetControlVisibility();
-extern int RestartSpriteImageAnimation();
-extern int ClearMaskRows();
-extern int SetMaskRowPair();
-extern int FX_Sqrt();
+int LinearInterpolate(int x, int start, int end, int first, int last);
+void SetControlVisibility(void *control, int visible);
+void RestartSpriteImageAnimation(MenuSprite *sprite);
+void ClearMaskRows(MenuMask *mask);
+void SetMaskRowPair(MenuMask *mask, int distance, int x, int y, int halfWidth);
+int FX_Sqrt(int value);                    /* 20.12 */
 
-int  SetKeyboardButtonPositions(int a1, int a2, int a3, int a4)
-{
-  int result;
-
-  if ( a2 != 0 )
-  {
-    *(u16 *)(a2 + 20) = 128;
-    result = 84;
-    *(u16 *)(a2 + 22) = 84;
-  }
-  if ( a3 != 0 )
-  {
-    *(u16 *)(a3 + 20) = 144;
-    result = 84;
-    *(u16 *)(a3 + 22) = 84;
-  }
-  if ( a4 != 0 )
-  {
-    *(u16 *)(a4 + 20) = 153;
-    *(u16 *)(a4 + 22) = 84;
-    return 84;
-  }
-  return result;
+/* Places the three digits of a record's length on its sleeve: the minutes,
+ * then, after a gap, the tens and ones of the seconds. */
+void PlaceCaseLengthDigits(CreationCase *box, MenuSprite *minutes, MenuSprite *tens,
+                                MenuSprite *ones) {
+    if (minutes != 0) {
+        minutes->x = 128;
+        minutes->y = 84;
+    }
+    if (tens != 0) {
+        tens->x = 144;
+        tens->y = 84;
+    }
+    if (ones != 0) {
+        ones->x = 153;
+        ones->y = 84;
+    }
 }
 
-int  ShowEditorCursorAt(int a1, short a2, short a3)
-{
-  int i;
-  int result;
+#define BALLOON_SPRITES_F18 3              /* TutorialBalloon.spritesF18 */
 
-  *(u16 *)(a1 + 3668) = a2;
-  *(u16 *)(a1 + 3670) = a3;
-  SetControlVisibility(a1 + 3648, 1);
-  for ( i = 0; i < 3; ++i )
-    result = RestartSpriteImageAnimation(a1 + 3864 + 368 * i);
-  return result;
+/* Shows the tutorial's three-sprite group (groupE40) at (x, y) and starts
+ * its animations again. A script uses it to point at a control: the caller
+ * passes the control's position, 16 pixels to the right and up. */
+void ShowBalloonPointerAt(TutorialBalloon *balloon, short x, short y) {
+    int i;
+
+    balloon->groupE40.x = x;
+    balloon->groupE40.y = y;
+    SetControlVisibility(&balloon->groupE40, 1);
+    for (i = 0; i < BALLOON_SPRITES_F18; ++i) {
+        RestartSpriteImageAnimation(&balloon->spritesF18[i]);
+    }
 }
 
-short * ClampTextCursorRow(int a1)
-{
-  short *result;
-  int v2;
-
-  result = (short *)(a1 + 4864);
-  v2 = result[125];
-  if ( result[126] > v2 )
-  {
-    result[126] = v2;
-    result[127] += 13;
-  }
-  return result;
+/* Ends the balloon's text line: unless the pen is at the start of a line
+ * already, moves it to the start of the next one, 13 pixels down. */
+void EndBalloonTextLine(TutorialBalloon *balloon) {
+    if (balloon->penX > balloon->penStartX) {
+        balloon->penX = balloon->penStartX;
+        balloon->penY += 13;
+    }
 }
 
-int  DrawCircleScanlineWindow(int a1, int a2, int a3, int a4)
-{
-  int result;
-  int i;
-  int v10;
+/* Draws a circle around (x, y) into the mask's rows (MASK_SHAPE_CIRCLE):
+ * the rows i above and below the centre are sqrt(radius^2 - i^2) wide to
+ * each side. */
+void DrawMaskCircle(MenuMask *mask, int x, int y, int radius) {
+    int i;
 
-  result = ClearMaskRows(a1);
-  for ( i = 0; i < a4; ++i )
-  {
-    v10 = FX_Sqrt((a4 * a4 - i * i) << 12);
-    result = SetMaskRowPair(a1, i, a2, a3, (16 * (v10 + ((unsigned int)(v10 >> 11) >> 20))) >> 16);
-  }
-  return result;
+    ClearMaskRows(mask);
+    for (i = 0; i < radius; ++i) {
+        int halfWidth = FX_Sqrt((radius * radius - i * i) << 12);
+        SetMaskRowPair(mask, i, x, y, (u16)(halfWidth / 4096));
+    }
 }
 
-int  DrawTextRowGradient(int a1, int a2, int a3, int a4, unsigned short a5)
-{
-  int result;
-  int i;
-  unsigned short v11;
+/* Draws a diamond around (x, y) into the mask's rows (MASK_SHAPE_DIAMOND): full
+ * width at the centre, down to a point `halfHeight` rows above and below. */
+void DrawMaskDiamond(MenuMask *mask, int x, int y, int halfWidth, u16 halfHeight) {
+    int i;
 
-  result = ClearMaskRows(a1);
-  for ( i = 0; i < a5; ++i )
-  {
-    v11 = LinearInterpolate(i, 0, a5, a4, 1);
-    result = SetMaskRowPair(a1, i, a2, a3, v11);
-  }
-  return result;
+    ClearMaskRows(mask);
+    for (i = 0; i < halfHeight; ++i) {
+        u16 rowHalfWidth = LinearInterpolate(i, 0, halfHeight, halfWidth, 1);
+        SetMaskRowPair(mask, i, x, y, rowHalfWidth);
+    }
 }
 
-int  SetTextRowWindows(int a1, int a2, int a3, int a4, unsigned short a5)
-{
-  int result;
-  int i;
+/* Draws a rectangle around (x, y) into the mask's rows (MASK_SHAPE_RECT). */
+void DrawMaskRect(MenuMask *mask, int x, int y, int halfWidth, u16 halfHeight) {
+    int i;
 
-  result = ClearMaskRows(a1);
-  for ( i = 0; i < a5; ++i )
-    result = SetMaskRowPair(a1, i, a2, a3, a4);
-  return result;
+    ClearMaskRows(mask);
+    for (i = 0; i < halfHeight; ++i) {
+        SetMaskRowPair(mask, i, x, y, halfWidth);
+    }
 }

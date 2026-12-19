@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartMakerShipping ov012_021e6830_usa_point_sound
 #define gSound target_020ca010
-#define ResetMenuSoundState target_02005f8c
+#define StopMusic target_02005f8c
 #define StartDisplayFade target_02012198
 #define StopSongPreview target_021e2acc
 /* NAMES END */
@@ -11,7 +11,7 @@ typedef unsigned char u8;
 
 extern u8 gSound[];       /* the sound system, probably */
 extern SceneCallback gMakerCallbacks[];
-extern void ResetMenuSoundState(void *sound, s32 frames);
+extern void StopMusic(void *sound, s32 frames);
 extern void StartDisplayFade(void *control, s32 direction, s32 frames, s32, s32);
 extern void StopSongPreview(MicrogameMaker *scene, MakerWidget *button);
 
@@ -25,5 +25,5 @@ void StartMakerShipping(MicrogameMaker *scene) {
     done.adjust -= SCENE_CALLBACK_ADJUST;
     scene->fade.done = done;
     StopSongPreview(scene, 0);
-    ResetMenuSoundState(gSound, MAKER_MUSIC_FADE_FRAMES);
+    StopMusic(gSound, MAKER_MUSIC_FADE_FRAMES);
 }

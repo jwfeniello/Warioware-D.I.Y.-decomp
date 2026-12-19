@@ -1,160 +1,175 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SwapWords_021de774 ov005_021de774_usa_call
+#define SwapDateParts ov005_021de774_usa_call
 #define CompareDates ov005_021de788_usa_body
-#define ClearQuad_021deefc ov005_021deefc_usa
+#define ClearCenterSpriteSet ov005_021deefc_usa
 #define ConstructCenterList ov005_021def14_usa_call
-#define DestructWidgetBase_021def34 ov005_021def34_usa_call
+#define DestructCenterList ov005_021def34_usa_call
 #define ConstructCenterSender ov005_021defa8_usa_call
 #define ConstructCenterReceiver ov005_021defd8_usa_call
 #define DestructCenterLink ov005_021dfb78_usa_call
-#define DoNothing_021e0bb8 ov005_021e0bb8_usa_call
-#define SetSpritePosition_021e3ba4 ov005_021e3ba4_usa_call
+#define OnCenterOverlayLoaded ov005_021e0bb8_usa_call
+#define MoveCenterSprite ov005_021e3ba4_usa_call
 #define ReplaceCenterKeyboard ov005_021e3c24_usa_call
 #define CancelWiiSearch ov005_021e5038_usa_call
 #define DoNothing_021e51ec ov005_021e51ec_usa_call
 #define DoNothing_021e552c ov005_021e552c_usa_call
-#define ChannelBaseDestructor_02018698 target_02018698
-#define StopSoundEffect target_02005bb0
+#define DestructMpSRHandleBase target_02018698
+#define gCenterListVtable target_022068dc
+#define gMpSimpleSendHandleVtable target_020c0acc
+#define gMpSimpleRecvHandleVtable target_020c0a94
 #define ConstructDisplayContainer target_0200fe84
 #define DestructDisplayContainerBase target_02011b80
 #define ConstructMpSendHandle target_0201880c
 #define ConstructMpRecvHandle target_02018b58
 #define ResumeConnectMenu target_021e506c
-#define CloseLink target_021ff514
 #define ClearLinkError target_021ff934
+#define CloseLink target_021ff514
+#define StopSoundEffect target_02005bb0
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/center_calls.h"
 
-extern int StopSoundEffect();
-extern int ConstructDisplayContainer();
-extern int DestructDisplayContainerBase();
-extern int ChannelBaseDestructor_02018698();
-extern int ConstructMpSendHandle();
-extern int ConstructMpRecvHandle();
-extern int ResumeConnectMenu();
-extern int CloseLink();
-extern int ClearLinkError();
+extern int gCenterListVtable;       /* vtable of CCenter::MyDisplayObjectContainer */
+extern const MpHandleVtable gMpSimpleSendHandleVtable;   /* vtable of CMpSimpleSendHandle */
+extern const MpHandleVtable gMpSimpleRecvHandleVtable;   /* vtable of CMpSimpleRecvHandle */
+void ConstructDisplayContainer(MenuList *list);
+void DestructDisplayContainerBase(MenuList *list);
+void ConstructMpSendHandle(MpSimpleSendHandle *handle);
+void ConstructMpRecvHandle(MpSimpleRecvHandle *handle);
+void DestructMpSRHandleBase(void *handle);
+void ResumeConnectMenu(CenterScene *scene);
+void ClearLinkError(CenterScene *scene);
 
-int * SwapWords_021de774(int *result, int *a2)
+/* Swaps two numbers (the years, months or days of two dates). */
+void SwapDateParts(int *a, int *b)
 {
-  int v2;
+    int old = *a;
 
-  v2 = *result;
-  *result = *a2;
-  *a2 = v2;
-  return result;
+    *a = *b;
+    *b = old;
 }
 
-int  CompareDates(int a1, int a2, int a3, int a4, int a5, int a6)
+/* Compares two dates: 0 the same day, 1 the first is the earlier, -1 the
+ * second is. */
+int CompareDates(int year1, int month1, int day1, int year2, int month2, int day2)
 {
-  if ( a1 == a4 )
-  {
-    if ( a2 == a5 )
-    {
-      if ( a3 == a6 )
-        return 0;
-      if ( a3 < a6 )
+    if (year1 == year2) {
+        if (month1 == month2) {
+            if (day1 == day2)
+                return 0;
+            if (day1 < day2)
+                return 1;
+        } else if (month1 < month2) {
+            return 1;
+        }
+    } else if (year1 < year2) {
         return 1;
     }
-    else if ( a2 < a5 )
-    {
-      return 1;
+    return -1;
+}
+
+/* Constructor of a set of sprite files: nothing loaded. */
+void ClearCenterSpriteSet(CenterSpriteSet *set)
+{
+    set->cellFile = 0;
+    set->animationFile = 0;
+    set->cells = 0;
+    set->animations = 0;
+}
+
+/* Constructor and destructor of the Center's widget list (class
+ * CCenter::MyDisplayObjectContainer, a list with its own touch pass). */
+MenuList *ConstructCenterList(MenuList *list)
+{
+    ConstructDisplayContainer(list);
+    list->vtable = &gCenterListVtable;
+    return list;
+}
+
+MenuList *DestructCenterList(MenuList *list)
+{
+    DestructDisplayContainerBase(list);
+    return list;
+}
+
+/* ---- The link's handles (CenterLink) ------------------------------------- */
+
+/* Constructor of a sending handle: nothing to send. */
+MpSimpleSendHandle *ConstructCenterSender(MpSimpleSendHandle *handle)
+{
+    ConstructMpSendHandle(handle);
+    handle->send.base.vtable = &gMpSimpleSendHandleVtable;
+    handle->data = 0;
+    handle->dataSize = 0;
+    handle->send.base.size = 0;
+    return handle;
+}
+
+/* Constructor of a receiving handle: no buffer. */
+MpSimpleRecvHandle *ConstructCenterReceiver(MpSimpleRecvHandle *handle)
+{
+    ConstructMpRecvHandle(handle);
+    handle->recv.base.vtable = &gMpSimpleRecvHandleVtable;
+    handle->buffer = 0;
+    handle->bufferSize = 0;
+    handle->recv.base.size = 0;
+    return handle;
+}
+
+/* Destructor of the link: destroys its four handles. */
+CenterLink *DestructCenterLink(CenterLink *link)
+{
+    DestructMpSRHandleBase(&link->commandIn);
+    DestructMpSRHandleBase(&link->commandOut);
+    DestructMpSRHandleBase(&link->dataIn);
+    DestructMpSRHandleBase(&link->dataOut);
+    return link;
+}
+
+/* ---- The scene ------------------------------------------------------------ */
+
+/* Runs when the overlay for scene mode 7, the Center, has been loaded: empty
+ * in this version. */
+void OnCenterOverlayLoaded(void)
+{
+}
+
+/* Moves a sprite to (x, y). */
+void MoveCenterSprite(MenuSprite *sprite, int x, int y)
+{
+    sprite->x = x;
+    sprite->y = y;
+}
+
+/* The second entry of a vtable: the deleting destructor. */
+typedef struct DeletableVtable {
+    void (*destruct)(void *self);
+    void (*destructAndFree)(void *self);
+} DeletableVtable;
+
+/* Puts `keyboard` (or 0) into the scene's keyboard pointer and deletes the
+ * one that was there. */
+void ReplaceCenterKeyboard(Keyboard **slot, Keyboard *keyboard)
+{
+    Keyboard *old = *slot;
+
+    if (old != keyboard) {
+        if (old != 0)
+            (*(const DeletableVtable **)old)->destructAndFree(old);
+        *slot = keyboard;
     }
-  }
-  else if ( a1 < a4 )
-  {
-    return 1;
-  }
-  return -1;
 }
 
-void ClearQuad_021deefc(u32 arg0)
+/* The search for a Wii was cancelled: closes the link, stops the waiting
+ * sound and goes back to the connection menu. */
+void CancelWiiSearch(CenterScene *scene)
 {
-    *(volatile u32 *)arg0 = 0u;
-    *(volatile u32 *)(arg0 + 4u) = 0u;
-    *(volatile u32 *)(arg0 + 8u) = 0u;
-    *(volatile u32 *)(arg0 + 0xcu) = 0u;
+    CloseLink(scene, 0);
+    ClearLinkError(scene);
+    StopSoundEffect(scene->soundA, CENTER_SOUND_STOP_FRAMES);
+    ResumeConnectMenu(scene);
 }
 
-u32 * ConstructCenterList(u32 *a1)
-{
-  ConstructDisplayContainer();
-  *a1 = 0x22068dcu;
-  return a1;
-}
-
-int  DestructWidgetBase_021def34(int a1)
-{
-  DestructDisplayContainerBase();
-  return a1;
-}
-
-u32 * ConstructCenterSender(u32 *a1)
-{
-  ConstructMpSendHandle();
-  *a1 = 0x20c0accu;
-  a1[17] = 0;
-  a1[18] = 0;
-  a1[2] = 0;
-  return a1;
-}
-
-u32 * ConstructCenterReceiver(u32 *a1)
-{
-  ConstructMpRecvHandle();
-  *a1 = 0x20c0a94u;
-  a1[14] = 0;
-  a1[15] = 0;
-  a1[2] = 0;
-  return a1;
-}
-
-int  DestructCenterLink(int a1)
-{
-  ChannelBaseDestructor_02018698(a1 + 228);
-  ChannelBaseDestructor_02018698(a1 + 152);
-  ChannelBaseDestructor_02018698(a1 + 88);
-  ChannelBaseDestructor_02018698(a1 + 12);
-  return a1;
-}
-
-void DoNothing_021e0bb8(void)
-{
-}
-
-void SetSpritePosition_021e3ba4(u32 arg0, u32 arg1, u32 arg2)
-{
-    *(volatile u16 *)(arg0 + 0x14u) = arg1;
-    *(volatile u16 *)(arg0 + 0x16u) = arg2;
-}
-
-int  ReplaceCenterKeyboard(int *a1, int a2)
-{
-  int result;
-
-  result = *a1;
-  if ( result != a2 )
-  {
-    if ( result != 0 )
-      result = (*(int ( **)(int))(*(u32 *)result + 4))(result);
-    *a1 = a2;
-  }
-  return result;
-}
-
-int  CancelWiiSearch(int a1)
-{
-  CloseLink(a1, 0);
-  ClearLinkError(a1);
-  StopSoundEffect(a1 + 310144, 15);
-  return ResumeConnectMenu(a1);
-}
-
+/* Steps with nothing to do: the page waits for a button. */
 void DoNothing_021e51ec(void)
 {
 }

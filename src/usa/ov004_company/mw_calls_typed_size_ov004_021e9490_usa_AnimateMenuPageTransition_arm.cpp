@@ -1,11 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateDojoBoard ov004_021e9490_usa_AnimateMenuPageTransition
-#define LoadTileResourceAt target_02008fac
+#define CopyWholeTilemap target_02008fac
 #define SetControlVisibility target_0200ea20
 #define gSound target_020ca010
 #define MoveDisplayObjectTo target_0200f084
 #define StartDisplayFade target_02012198
-#define ResetMenuSoundState target_02005f8c
+#define StopMusic target_02005f8c
 #define PlayMusicOnce target_02005f30
 #define ShowTechniqueDetails target_021e5928
 #define gBgLayers target_021a0ad0
@@ -32,8 +32,8 @@ extern Action gCompanyCallbacks[];
 extern u8 gCompanyRoom;
 extern short gCompanyEntry;
 extern u8 gSound[];   /* probably the menu music player */
-void LoadTileResourceAt(BgLayer *, int, CompanyTilemap *), SetControlVisibility(CompanySprite *, int),
-    StartDisplayFade(SceneFade *, int, int, int, int), ResetMenuSoundState(u8 *, int),
+void CopyWholeTilemap(BgLayer *, int, CompanyTilemap *), SetControlVisibility(CompanySprite *, int),
+    StartDisplayFade(SceneFade *, int, int, int, int), StopMusic(u8 *, int),
     PlayMusicOnce(u8 *, int), MoveDisplayObjectTo(MenuWidget *, short, short, int, int),
     ShowTechniqueDetails(CompanyScene *, int, int);
 }
@@ -72,7 +72,7 @@ extern "C" void UpdateDojoBoard(CompanyScene *s) {
       } else if (time == START_GAME_TIME) {
         StartDisplayFade(&s->fade, SCENE_FADE_OUT, COMPANY_FADE_FRAMES, 1, 1);
         FADE_DONE(s) = CALLBACK(COMPANY_CALLBACK_OPEN_TECHNIQUE);
-        ResetMenuSoundState(gSound, COMPANY_MUSIC_FADE_FRAMES);
+        StopMusic(gSound, COMPANY_MUSIC_FADE_FRAMES);
       }
     }
   }
@@ -82,35 +82,35 @@ extern "C" void UpdateDojoBoard(CompanyScene *s) {
       phase = -phase;
     switch (phase) {
     case 1:
-      LoadTileResourceAt(&layers[SUB_BG1], 0, &s->tilemaps2E58[0]);
+      CopyWholeTilemap(&layers[SUB_BG1], 0, &s->tilemaps2E58[0]);
       SetControlVisibility(&s->dojoSprites[COMPANY_DOJO_NUMBER], 0);
       SetControlVisibility(&s->dojoSprites[COMPANY_DOJO_NUMBER + 1], 0);
       SetControlVisibility(&s->problemSprites[COMPANY_PROBLEM_NUMBER], 0);
       SetControlVisibility(&s->problemSprites[COMPANY_PROBLEM_NUMBER + 1], 0);
       break;
     case 3:
-      LoadTileResourceAt(&layers[SUB_BG1], 0, &s->tilemaps2E58[1]);
+      CopyWholeTilemap(&layers[SUB_BG1], 0, &s->tilemaps2E58[1]);
       break;
     case 5:
-      LoadTileResourceAt(&layers[SUB_BG1], 0, &s->tilemaps2E58[2]);
+      CopyWholeTilemap(&layers[SUB_BG1], 0, &s->tilemaps2E58[2]);
       break;
     case 7:
-      LoadTileResourceAt(&layers[SUB_BG1], 0, &s->tilemaps2E58[3]);
+      CopyWholeTilemap(&layers[SUB_BG1], 0, &s->tilemaps2E58[3]);
       break;
     case 9:
-      LoadTileResourceAt(&layers[SUB_BG1], 0, &s->tilemaps2E58[4]);
+      CopyWholeTilemap(&layers[SUB_BG1], 0, &s->tilemaps2E58[4]);
       break;
     case 11:
-      LoadTileResourceAt(&layers[SUB_BG1], 0, &s->tilemaps2E58[5]);
+      CopyWholeTilemap(&layers[SUB_BG1], 0, &s->tilemaps2E58[5]);
       break;
     case 13:
-      LoadTileResourceAt(&layers[SUB_BG1], 0, &s->tilemaps2E58[6]);
+      CopyWholeTilemap(&layers[SUB_BG1], 0, &s->tilemaps2E58[6]);
       break;
     case 15:
-      LoadTileResourceAt(&layers[SUB_BG1], 0, &s->tilemaps2E58[7]);
+      CopyWholeTilemap(&layers[SUB_BG1], 0, &s->tilemaps2E58[7]);
       break;
     case 17:
-      LoadTileResourceAt(&layers[SUB_BG1], 0, &s->tilemaps2E58[8]);
+      CopyWholeTilemap(&layers[SUB_BG1], 0, &s->tilemaps2E58[8]);
       SetControlVisibility(&s->dojoSprites[COMPANY_DOJO_NUMBER], 0);
       SetControlVisibility(&s->dojoSprites[COMPANY_DOJO_NUMBER + 1], 0);
       SetControlVisibility(&s->problemSprites[COMPANY_PROBLEM_NUMBER], 0);
@@ -119,11 +119,11 @@ extern "C" void UpdateDojoBoard(CompanyScene *s) {
     case 19:
       switch (gCompanyRoom) {
       case COMPANY_ROOM_DOJO:
-        LoadTileResourceAt(&layers[SUB_BG1], 0, &s->tilemaps2E58[9]);
+        CopyWholeTilemap(&layers[SUB_BG1], 0, &s->tilemaps2E58[9]);
         ShowTechniqueDetails(s, COMPANY_ROOM_DOJO, gCompanyEntry);
         break;
       case COMPANY_ROOM_PROBLEM:
-        LoadTileResourceAt(&layers[SUB_BG1], 0, &s->tilemaps2E58[10]);
+        CopyWholeTilemap(&layers[SUB_BG1], 0, &s->tilemaps2E58[10]);
         break;
       }
       break;

@@ -9,11 +9,12 @@
 #define GetMessageString target_0200c3cc
 #define StartLinkStep target_021fc26c
 #define SendLinkCommand target_021ff748
+#define AcceptPartner_data_02205130 target_02205130
 /* NAMES END */
 #include "wwdiy/center_exchange.h"
 
 /* Entries of the callback table, by number. */
-#define gStep50RunOnPartnerWhenAccepted target_02205130
+#define gStep50RunOnPartnerWhenAccepted AcceptPartner_data_02205130
 /* Member pointers of the scene converted to its control, the receiver. */
 struct Header {
   char prefix[0x38];

@@ -5,7 +5,7 @@
 #define CopyRuleEntries target_0202f5a8
 #define WriteRuleBits target_0202d610
 #define ReadRuleBits target_0202d690
-#define ClampUnsigned_0202dcec target_0202dcec
+#define ClampRuleField target_0202dcec
 /* NAMES END */
 #include "wwdiy/microgame_engine.h"
 
@@ -14,12 +14,12 @@ int IsObjectRuleSlotUsed(u8 *, int, int), CountActiveMicrogameObjects(u8 *);
 void CopyRuleEntries(u8 *, const u8 *),
     WriteRuleBits(u8 *, unsigned, unsigned, unsigned);
 unsigned ReadRuleBits(const u8 *, int, int),
-    ClampUnsigned_0202dcec(unsigned, unsigned, unsigned);
+    ClampRuleField(unsigned, unsigned, unsigned);
 }
 // A packed bit field clamped to 0..maximum, as the decoder reads it.
 static inline unsigned ReadPackedField(const u8 *entry, int offset, int width,
                                        unsigned maximum) {
-  return ClampUnsigned_0202dcec(ReadRuleBits(entry, offset, width), 0, maximum);
+  return ClampRuleField(ReadRuleBits(entry, offset, width), 0, maximum);
 }
 
 // Copies all six rules of object `src` to object `dst` (which must differ;

@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadTitlePanelSubBg0 ov000_021e10c4_usa_linear_blocks
-#define LoadTileResourceAt target_02008fac
+#define CopyWholeTilemap target_02008fac
 #define QueueCanvasToVram target_01ff87cc
 #define LoadTitlePalette target_021e1d7c
 /* NAMES END */
@@ -9,7 +9,7 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 
-extern s32 LoadTileResourceAt(s32, s32, s32);
+extern s32 CopyWholeTilemap(s32, s32, s32);
 /* Per panel: the image (data_ov000_021e1ee8) and the palette file
  * (data_ov000_021e1f84) it uses; the tilemap is the panel's own. */
 extern u8 target_021e1ee8[];
@@ -26,5 +26,5 @@ void LoadTitlePanelSubBg0(TitleScreen * title, s32 panel) {
     LoadTitlePalette((void *)(((u32)title)), 0x24u, palette);
     u32 image = *(u32 *)((((u32)target_021e1ee8) + (panel << 2)));
     QueueCanvasToVram(&title->images[image], 0x24u, 0);
-    LoadTileResourceAt(((u32)&gSubBg0), 0, (u32)&title->tilemaps[panel]);
+    CopyWholeTilemap(((u32)&gSubBg0), 0, (u32)&title->tilemaps[panel]);
 }

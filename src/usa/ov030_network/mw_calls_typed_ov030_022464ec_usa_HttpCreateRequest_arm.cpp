@@ -1,6 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HttpCreateRequest ov030_022464ec_usa_HttpCreateRequest
 #define StringToHex target_022489cc
+#define HttpCreateRequest_data_02251ed4 target_02251ed4
+#define str_https_02251edc target_02251edc
+#define str_t9Sf4yfjf1RtvDu3AA target_0224f010
+#define NHTTPi_strtonum target_02248c8c
 /* NAMES END */
 typedef unsigned char u8;
 typedef void *(*Alloc)(int, int);
@@ -25,10 +29,10 @@ extern "C" {
 extern int target_02255850;
 extern Alloc target_02255854;
 extern Free target_02255858;
-extern char target_02251ed4[], target_02251edc[], target_0224f010[];
+extern char HttpCreateRequest_data_02251ed4[], str_https_02251edc[], str_t9Sf4yfjf1RtvDu3AA[];
 void target_0224728c(void *, int);
 int target_02247280(char *), target_02247218(char *, char *, int),
-    StringToHex(char *, int), target_02248c8c(char *, int);
+    StringToHex(char *, int), NHTTPi_strtonum(char *, int);
 void target_022472a0(void *, const void *, int);
 }
 extern "C" Request *HttpCreateRequest(char *url, int method,
@@ -75,8 +79,8 @@ extern "C" Request *HttpCreateRequest(char *url, int method,
     }
     prefix = 7;
     req->port = 80;
-    if (target_02247218(url, target_02251ed4, 7)) {
-      if (target_02247218(url, target_02251edc, 8)) {
+    if (target_02247218(url, HttpCreateRequest_data_02251ed4, 7)) {
+      if (target_02247218(url, str_https_02251edc, 8)) {
         target_02255850 = 4;
         goto fail;
       }
@@ -168,7 +172,7 @@ extern "C" Request *HttpCreateRequest(char *url, int method,
         req->pathStart = i + prefix;
       else {
         int start = req->hostEnd + 1;
-        int port = target_02248c8c(req->url + start, req->pathStart - start);
+        int port = NHTTPi_strtonum(req->url + start, req->pathStart - start);
         if (port < 0)
           port = req->port;
         else if (port > 65535) {
@@ -194,7 +198,7 @@ extern "C" Request *HttpCreateRequest(char *url, int method,
       target_022472a0(req->ssl->host, req->url + prefix, size);
       req->ssl->host[size] = 0;
     }
-    target_022472a0(req->options, target_0224f010, 20);
+    target_022472a0(req->options, str_t9Sf4yfjf1RtvDu3AA, 20);
     req->user = user;
     req->method = method;
     req->callback = callback;

@@ -8,22 +8,25 @@
 #define DestructSprite target_02012898
 #define ConstructComicText target_021de4e0
 #define SetControlVisibility target_0200ea20
-#define GetTransferContext_020263b8 target_020263b8
-#define Transfer_GetWord31A4 target_0202645c
+#define GetTransferHolder target_020263b8
+#define Transfer_GetLinkLevel target_0202645c
 #define ConstructImageBuffer target_01ff81c4
 #define ConstructTask target_0200138c
 #define ConstructTilemap target_02008c18
 #define ConstructDisplayObjectB target_0200dcd0
 #define ConstructDisplayFade target_02011f90
 #define ConstructSceneBase target_02035084
-#define ConstructPaletteResource target_02007930
+#define ConstructPalette target_02007930
 #define InitTileLayer target_0201683c
-#define InitSoundHandle target_02005b54
+#define ConstructSoundPlayer target_02005b54
 #define ShowButtonStateAndPlaySound target_02037bd4
 #define RestartComic target_021df3c4
 #define SetMotionReverse target_0200ee2c
 #define SetSpriteAnimationIndex target_0200aa2c
-#define GetTransferContext_020263a8 target_020263a8
+#define vtable_CMPlay_021dfcb4 target_021dfcb4
+#define vtable_CMPlay target_021dfd14
+#define vtable_CMPlay_021dfd84 target_021dfd84
+#define GetTransferWorkerHolder target_020263a8
 /* NAMES END */
 #include "wwdiy/comic_player.h"
 
@@ -39,24 +42,24 @@
  ConstructSpriteB();
  DestructSprite();
  ConstructComicText();
- ConstructPaletteResource();
+ ConstructPalette();
  InitTileLayer();
- InitSoundHandle();
+ ConstructSoundPlayer();
  ShowButtonStateAndPlaySound();
  RestartComic();
  SetMotionReverse();
  SetSpriteAnimationIndex();
  SetControlVisibility();
- GetTransferContext_020263b8();
+ GetTransferHolder();
 /* data_ov028_021dfaac: the vtables the base class constructor gets;
  * 021dfcb4 the scene's vtable, 021dfd14 the control's (at 0x38), 021dfd84
  * the resource handle's. */
 extern int target_021dfaac;
-extern int target_021dfcb4;
-extern int target_021dfd14;
-extern int target_021dfd84;
-int GetTransferContext_020263a8();
-int Transfer_GetWord31A4();
+extern int vtable_CMPlay_021dfcb4;
+extern int vtable_CMPlay;
+extern int vtable_CMPlay_021dfd84;
+int GetTransferWorkerHolder();
+int Transfer_GetLinkLevel();
 
 /* The scene constructor: builds the scene base, sets the three vtables,
  * builds every member and clears the sprite files, the page, the comic
@@ -64,12 +67,12 @@ int Transfer_GetWord31A4();
 ComicPlayer *ConstructComicPlayer(ComicPlayer *scene) {
     ConstructTask(&scene->resourceVtable);
     ConstructSceneBase(scene, &target_021dfaac);
-    scene->base.vtable = &target_021dfcb4;
-    scene->resourceVtable = &target_021dfd84;
-    *(int **)&scene->base.control = &target_021dfd14;
+    scene->base.vtable = &vtable_CMPlay_021dfcb4;
+    scene->resourceVtable = &vtable_CMPlay_021dfd84;
+    *(int **)&scene->base.control = &vtable_CMPlay;
     ConstructImageBuffer(&scene->canvas);
     ConstructTilemap(scene->frameTilemap);
-    ConstructPaletteResource(&scene->palette);
+    ConstructPalette(&scene->palette);
     ConstructDisplayContainerB(&scene->titleList);
     ConstructArrayElements(&scene->titleSprite, 1, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&scene->buttonList);
@@ -82,7 +85,7 @@ ComicPlayer *ConstructComicPlayer(ComicPlayer *scene) {
     ConstructComicText(&scene->subtitleText);
     ConstructDisplayFade(&scene->fade);
     InitTileLayer(&scene->preview);
-    InitSoundHandle(scene->sound);
+    ConstructSoundPlayer(scene->sound);
     scene->sprites.files[0] = 0;
     scene->sprites.files[1] = 0;
     scene->sprites.cells = 0;
@@ -106,12 +109,12 @@ void PressComicReplayButton(ComicPlayer *scene, MenuSprite *button) {
 }
 
 /* Shows transferCount while a transfer runs, with animation 17 minus a
- * count read from the transfer (Transfer_GetWord31A4, probably on the
- * context GetTransferContext_020263b8 returns), and hides it otherwise. */
+ * count read from the transfer (Transfer_GetLinkLevel, probably on the
+ * context GetTransferHolder returns), and hides it otherwise. */
 void UpdateTransferCountDisplay(ComicPlayer *scene) {
-    if (GetTransferContext_020263a8() != 0) {
-        GetTransferContext_020263b8();
-        SetSpriteAnimationIndex(scene->transferCount.image, (short) (0x11 - Transfer_GetWord31A4()));
+    if (GetTransferWorkerHolder() != 0) {
+        GetTransferHolder();
+        SetSpriteAnimationIndex(scene->transferCount.image, (short) (0x11 - Transfer_GetLinkLevel()));
         SetControlVisibility(&scene->transferCount, 1);
         return;
     }

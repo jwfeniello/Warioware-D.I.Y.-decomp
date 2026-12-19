@@ -1,19 +1,20 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DoNothing_020283ac main_020283ac_usa_call
-#define DoNothing_020283b0 main_020283b0_usa_call
+#define StepGameApp main_020283ac_usa_call
+#define DrawGameAppSelf main_020283b0_usa_call
 #define DeleteGameApp main_020283b4_usa_call
 #define DestructGameApp main_020283d8_usa_call
 #define DestructBootScene main_02028500_usa_call
 #define DeleteBootScene main_0202851c_usa_call
-#define DoNothing_02028560 main_02028560_usa_call
+#define DrawBootScene main_02028560_usa_call
 #define GetSaveBlockOffset main_020285b4_usa_body
 #define InitSaveDataAndClear main_0202874c_usa_call
-#define SwapHalfwords_02028b58 main_02028b58_usa_body
-#define CountUsedRecordSlots main_02028c68_usa_body
-#define SetPairSlotEntry main_0202a3dc_usa_body
-#define GetPairSlotEntry main_0202a3f0_usa_body
+#define SwapGameFigures main_02028b58_usa_body
+#define CountEarnedMedals main_02028c68_usa_body
+#define SetMakerSlotEntry main_0202a3dc_usa_body
+#define GetMakerSlotEntry main_0202a3f0_usa_body
 #define SetShelfSlotEntry main_0202a404_usa_body
 #define GetShelfSlotEntry main_0202a41c_usa_body
+#define SetJobSlotEntry main_0202a434_usa_body
 #define GetJobSlotEntry main_0202a448_usa_body
 #define SetSmallSlotEntry main_0202a460_usa_body
 #define SetJobStatus main_0202a4c8_usa_body
@@ -23,208 +24,229 @@
 #define GetSlotTotalSales main_0202a510_usa_body
 #define GetBuiltinTotalSales main_0202a528_usa_body
 #define GetSlotSalesToday main_0202a540_usa_body
-#define DestructCompositeBase target_02002090
+#define DestructCompositeInPlace target_02002090
+#define gGameAppConstructionVtables target_020c0b80
+#define gBootSceneBaseVtables target_020c0d58
 #define OperatorDelete_02002878 target_02002878
 #define InitializeSaveData target_0202862c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/save.h"
+#include "wwdiy/scene_manager.h"
 
-extern int DestructCompositeBase();
-extern int OperatorDelete_02002878();
-extern int InitializeSaveData();
+extern void *const gGameAppConstructionVtables[];      /* the vtables CGameApp's base class is destroyed with */
+extern void *const gBootSceneBaseVtables[];      /* the same for CBoot */
 
-void DoNothing_020283ac(void)
+void DestructCompositeInPlace(void *object, void *const *baseVtables);
+void OperatorDelete_02002878(void *object);
+void InitializeSaveData(SaveRecord *save);
+
+/* CGameApp's vtable slots 5 (the frame's work) and 9 (the draw): the app does
+ * nothing of its own there; the scene manager in its update list does. */
+void StepGameApp(void)
 {
 }
 
-void DoNothing_020283b0(void)
+void DrawGameAppSelf(void)
 {
 }
 
-int * DeleteGameApp(int *a1)
+/* CGameApp's deleting destructor and destructor. */
+GameApp *DeleteGameApp(GameApp *app)
 {
-  DestructCompositeBase(a1, (int *)0x20c0b80u);
-  OperatorDelete_02002878((int)a1);
-  return a1;
+    DestructCompositeInPlace(app, gGameAppConstructionVtables);
+    OperatorDelete_02002878(app);
+    return app;
 }
 
-int * DestructGameApp(int *a1)
+GameApp *DestructGameApp(GameApp *app)
 {
-  DestructCompositeBase(a1, (int *)0x20c0b80u);
-  return a1;
+    DestructCompositeInPlace(app, gGameAppConstructionVtables);
+    return app;
 }
 
-int * DestructBootScene(int *a1)
+/* The destructor and deleting destructor of CBoot, the scene the game starts
+ * in (ConstructBootScene). */
+SceneObjectBase *DestructBootScene(SceneObjectBase *scene)
 {
-  DestructCompositeBase(a1, (int *)0x20c0d58u);
-  return a1;
+    DestructCompositeInPlace(scene, gBootSceneBaseVtables);
+    return scene;
 }
 
-int * DeleteBootScene(int *a1)
+SceneObjectBase *DeleteBootScene(SceneObjectBase *scene)
 {
-  DestructCompositeBase(a1, (int *)0x20c0d58u);
-  OperatorDelete_02002878((int)a1);
-  return a1;
+    DestructCompositeInPlace(scene, gBootSceneBaseVtables);
+    OperatorDelete_02002878(scene);
+    return scene;
 }
 
-void DoNothing_02028560(void)
+/* CBoot's draw (vtable slot 9): the boot scene shows nothing. */
+void DrawBootScene(void)
 {
 }
 
-int  GetSaveBlockOffset(int a1, int a2)
+/* Where the cartridge's save memory keeps the creations: one area per kind,
+ * with a block per id. */
+#define SAVE_GAME_BLOCKS 0x120000
+#define SAVE_GAME_BLOCK_SIZE 0x10000
+#define SAVE_RECORD_BLOCKS 0x920000
+#define SAVE_RECORD_BLOCK_SIZE 0x2000
+#define SAVE_COMIC_BLOCKS 0xA20000
+#define SAVE_COMIC_BLOCK_SIZE 0x3800
+
+/* The offset in the save memory of creation `id` of a kind (enum SaveKind). */
+int GetSaveBlockOffset(int kind, int id)
 {
-  switch ( a1 )
-  {
-    case 0:
-      return (a2 << 16) + 1179648;
-    case 1:
-      return (a2 << 13) + 9568256;
-    case 2:
-      return 14336 * a2 + 10616832;
+    switch (kind) {
+    case SAVE_KIND_GAME:
+        return id * SAVE_GAME_BLOCK_SIZE + SAVE_GAME_BLOCKS;
+    case SAVE_KIND_RECORD:
+        return id * SAVE_RECORD_BLOCK_SIZE + SAVE_RECORD_BLOCKS;
+    case SAVE_KIND_COMIC:
+        return id * SAVE_COMIC_BLOCK_SIZE + SAVE_COMIC_BLOCKS;
     default:
-      return 0;
-  }
+        return 0;
+    }
 }
 
-int  InitSaveDataAndClear(u32 *a1)
+/* Makes a new save record (InitializeSaveData) in which nothing has been
+ * shipped yet. */
+void InitSaveDataAndClear(SaveRecord *save)
 {
-  InitializeSaveData((int)a1);
-  a1[431] = 0;
-  a1[432] = 0;
-  a1[433] = 0;
-  return 0;
+    InitializeSaveData(save);
+    save->creationsShipped.words[SAVE_KIND_GAME] = 0;
+    save->creationsShipped.words[SAVE_KIND_RECORD] = 0;
+    save->creationsShipped.words[SAVE_KIND_COMIC] = 0;
 }
 
-void SwapHalfwords_02028b58(u32 arg0, u32 arg1)
+/* Swaps two scores or sales figures (SwapGroupSlots, when two games change
+ * places on the shelf). */
+void SwapGameFigures(u16 *a, u16 *b)
 {
-    u32 v0 = *(volatile u16 *)arg0;
-    u32 v1 = *(volatile u16 *)arg1;
-    *(volatile u16 *)arg0 = v1;
-    *(volatile u16 *)arg1 = v0;
+    u16 old = *a;
+
+    *a = *b;
+    *b = old;
 }
 
-int  CountUsedRecordSlots(int a1)
+/* Counts the medals earned, rewarded or not. RateShippedGame rates games
+ * better from 60 and 80 of them on. */
+int CountEarnedMedals(const SaveRecord *save)
 {
-  int v1;
-  int i;
-  int v3;
+    int count = 0;
+    int i;
 
-  v1 = 0;
-  for ( i = 0; i < 120; ++i )
-  {
-    v3 = *(unsigned char *)(a1 + i + 11313);
-    if ( v3 != 0 )
-      ++v1;
-  }
-  return v1;
+    for (i = 0; i < SAVE_MEDALS; ++i) {
+        if (save->medalState[i] != 0) {
+            ++count;
+        }
+    }
+    return count;
 }
 
-int  SetPairSlotEntry(int a1, int a2, int a3, short a4)
+/* The slots of the save record, each a u16 entry (save.h: id + 1 and SLOT_*
+ * flags, 0 empty), by kind of creation. First the two slots a kind has in its
+ * MakerMatic (groupPairSlots): write and read. */
+void SetMakerSlotEntry(SaveRecord *save, int kind, int slot, u16 entry)
 {
-  int result;
-
-  result = a1 + 4 * a2 + 2 * a3 + 1536;
-  *(u16 *)(result + 212) = a4;
-  return result;
+    save->groupPairSlots[kind][slot] = entry;
 }
 
-int  GetPairSlotEntry(int a1, int a2, int a3)
+int GetMakerSlotEntry(const SaveRecord *save, int kind, int slot)
 {
-  return *(unsigned short *)(a1 + 4 * a2 + 2 * a3 + 1748);
+    return save->groupPairSlots[kind][slot];
 }
 
-int  SetShelfSlotEntry(int a1, int a2, int a3, short a4)
+/* The player's shelves, 90 slots and an extra one (groupSlots). */
+void SetShelfSlotEntry(SaveRecord *save, int kind, int slot, u16 entry)
 {
-  int result;
-
-  result = a1 + 182 * a2 + 2 * a3 + 1536;
-  *(u16 *)(result + 224) = a4;
-  return result;
+    save->groupSlots[kind][slot] = entry;
 }
 
-int  GetShelfSlotEntry(int a1, int a2, int a3)
+int GetShelfSlotEntry(const SaveRecord *save, int kind, int slot)
 {
-  return *(unsigned short *)(a1 + 182 * a2 + 2 * a3 + 1760);
+    return save->groupSlots[kind][slot];
 }
 
-int  GetJobSlotEntry(int a1, int a2, int a3)
+/* The slot of a job's game (extraSlots; only games have them): write and read.
+ * The company's job list shows the jobs with an entry as saved. */
+void SetJobSlotEntry(SaveRecord *save, int kind, int job, u16 entry)
 {
-  if ( a2 != 0 )
-    return 0;
-  else
-    return *(unsigned short *)(a1 + 2 * a3 + 2306);
+    if (kind == SAVE_KIND_GAME) {
+        save->extraSlots[job] = entry;
+    }
 }
 
-int  SetSmallSlotEntry(int a1, int a2, int a3, short a4)
+int GetJobSlotEntry(const SaveRecord *save, int kind, int job)
 {
-  int result;
-
-  result = a1 + 6 * a2 + 2 * a3 + 2304;
-  *(u16 *)(result + 62) = a4;
-  return result;
+    if (kind != SAVE_KIND_GAME) {
+        return 0;
+    }
+    return save->extraSlots[job];
 }
 
-int  SetJobStatus(int result, int a2, int a3, char a4)
+/* Writes one of the three small slots of a kind (their use is not known). */
+void SetSmallSlotEntry(SaveRecord *save, int kind, int slot, u16 entry)
 {
-  if ( a2 == 0 )
-  {
-    result += a3;
-    *(u8 *)(result + 2669) = a4;
-  }
-  return result;
+    save->smallSlots[kind][slot] = entry;
 }
 
-int  GetJobStatus(int a1, int a2, int a3)
+/* How far the player is with a job (ENTRY_LOCKED to ENTRY_COMPLETE). All jobs
+ * are games; for another kind there is nothing to set and the answer is 0. */
+void SetJobStatus(SaveRecord *save, int kind, int job, u8 status)
 {
-  if ( a2 != 0 )
-    return 0;
-  else
-    return *(unsigned char *)(a1 + a3 + 2669);
+    if (kind == SAVE_KIND_GAME) {
+        save->jobStatus[job] = status;
+    }
 }
 
-int  SetTechniqueStatus(int result, int a2, int a3, char a4)
+int GetJobStatus(const SaveRecord *save, int kind, int job)
 {
-  if ( a2 == 0 )
-  {
-    result += a3;
-    *(u8 *)(result + 2708) = a4;
-  }
-  return result;
+    if (kind != SAVE_KIND_GAME) {
+        return 0;
+    }
+    return save->jobStatus[job];
 }
 
-int  GetTechniqueStatus(int a1, int a2, int a3)
+/* The same for the techniques of the Assembly Dojo. */
+void SetTechniqueStatus(SaveRecord *save, int kind, int technique, u8 status)
 {
-  if ( a2 != 0 )
-    return 0;
-  else
-    return *(unsigned char *)(a1 + a3 + 2708);
+    if (kind == SAVE_KIND_GAME) {
+        save->techniqueStatus[technique] = status;
+    }
 }
 
-int  GetSlotTotalSales(int a1, int a2, int a3)
+int GetTechniqueStatus(const SaveRecord *save, int kind, int technique)
 {
-  if ( a2 != 0 )
-    return 0;
-  else
-    return *(unsigned short *)(a1 + 2 * a3 + 3102);
+    if (kind != SAVE_KIND_GAME) {
+        return 0;
+    }
+    return save->techniqueStatus[technique];
 }
 
-int  GetBuiltinTotalSales(int a1, int a2, int a3)
+/* The copies a game has sold in all: the game in a slot of the player's
+ * shelves, or a built-in game. Only games are sold; 0 for another kind. */
+int GetSlotTotalSales(const SaveRecord *save, int kind, int slot)
 {
-  if ( a2 != 0 )
-    return 0;
-  else
-    return *(unsigned short *)(a1 + 2 * a3 + 3284);
+    if (kind != SAVE_KIND_GAME) {
+        return 0;
+    }
+    return save->totalSales[slot];
 }
 
-int  GetSlotSalesToday(int a1, int a2, int a3)
+int GetBuiltinTotalSales(const SaveRecord *save, int kind, int game)
 {
-  if ( a2 != 0 )
-    return 0;
-  else
-    return *(unsigned short *)(a1 + 2 * a3 + 3464);
+    if (kind != SAVE_KIND_GAME) {
+        return 0;
+    }
+    return save->totalSalesBuiltin[game];
+}
+
+/* The copies a game on the player's shelves sold today (the last day whose
+ * sales were rolled). */
+int GetSlotSalesToday(const SaveRecord *save, int kind, int slot)
+{
+    if (kind != SAVE_KIND_GAME) {
+        return 0;
+    }
+    return save->salesToday[slot];
 }

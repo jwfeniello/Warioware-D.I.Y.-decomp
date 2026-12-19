@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartEditorObjectMotionPreview ov019_021f908c_usa_m2c_sweep_sp2p4_natural_s
 #define ReadRuleBits target_0202d690
-#define ClampUnsigned_021e389c target_021e389c
+#define ClampRuleValue target_021e389c
 #define PlaceMicrogameObjectAndUpdate target_01ffd884
 #define StartMicrogameBoundedMotion target_01ffd948
 #define SubmitMicrogameObjectPosition target_01ffdcbc
@@ -15,7 +15,7 @@ typedef int s32;
  SubmitMicrogameObjectPosition();
  SetControlVisibility();
 s32 ReadRuleBits();
-s32 ClampUnsigned_021e389c();
+s32 ClampRuleValue();
 
 /* Starts the motion preview of the selected object on the rule display. In
  * states 9, 45 and 51 a 3-bit field of the action being edited (at bit 10,
@@ -28,17 +28,17 @@ void StartEditorObjectMotionPreview(MicrogameEditor *editor) {
     placeFlag = 0;
     switch (editor->state.current) {
     case EDITOR_START_AREA:
-        if (ClampUnsigned_021e389c(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 10, 3), 0, 1) == 0) {
+        if (ClampRuleValue(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 10, 3), 0, 1) == 0) {
             placeFlag = 1;
         }
         break;
     case EDITOR_JUMP_AREA:
-        if (ClampUnsigned_021e389c(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 15, 3), 0, 1) == 0) {
+        if (ClampRuleValue(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 15, 3), 0, 1) == 0) {
             placeFlag = 1;
         }
         break;
     case EDITOR_ROAM_AREA:
-        if (ClampUnsigned_021e389c(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 12, 3), 0, 1) == 0) {
+        if (ClampRuleValue(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 12, 3), 0, 1) == 0) {
             placeFlag = 1;
         }
         break;

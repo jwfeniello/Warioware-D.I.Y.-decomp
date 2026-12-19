@@ -1,11 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define StrChr main_020ab6b8_usa_m2c_records_sweep_sp2p4_byte
+#define strchr main_020ab6b8_usa_m2c_records_sweep_sp2p4_byte
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef signed char s8;
 
-s32 StrChr(s8 *arg0, s32 arg1) {
+s32 strchr(s8 *arg0, s32 arg1) {
     s8 *var_r0;
     s8 temp_r1;
     s8 var_r2;

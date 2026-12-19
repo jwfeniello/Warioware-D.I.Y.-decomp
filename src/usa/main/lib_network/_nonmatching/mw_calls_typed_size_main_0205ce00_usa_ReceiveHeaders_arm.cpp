@@ -3,9 +3,22 @@
 #define strncmp target_020ab684
 #define Strlen_020ab40c target_020ab40c
 #define gsimalloc target_020511fc
+#define ghiAppendDataToBuffer target_02056f1c
+#define ReceiveHeaders_data_020c47d8 target_020c47d8
 #define gsifree target_0205122c
+#define ghiDoReceive target_020576ac
+#define ghiDecryptReceivedData target_0205756c
 #define MemMove target_020a8c64
+#define OS_SPrintf target_02092cbc
+#define nonport_goastrdup target_020505e4
 #define StrToLongBase10 target_020ad0a4
+#define ghiProcessIncomingFileData target_0205cc78
+#define ReceiveHeaders_data_020c47dc target_020c47dc
+#define str_Location target_020c47e4
+#define ReceiveHeaders_data_020c47f0 target_020c47f0
+#define str_Content_Length_020c4800 target_020c4800
+#define str_Transfer_Encoding_chunked target_020c4810
+#define str_2147483647 target_020ba5fc
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -20,9 +33,9 @@ typedef unsigned short u16;
 extern "C" {
 char *gsimalloc(int);
 void gsifree(void *);
-int target_020576ac(u8 *, char *, int *);
-int target_02056f1c(u8 *, char *, int);
-int target_0205756c(u8 *);
+int ghiDoReceive(u8 *, char *, int *);
+int ghiAppendDataToBuffer(u8 *, char *, int);
+int ghiDecryptReceivedData(u8 *);
 int strncmp(const char *, const char *, int);
 // strstr. The comparator counts r2 as read (a conditional load), so the
 // value retail leaves in r2 is passed as a third argument.
@@ -31,19 +44,19 @@ void MemMove(void *, const void *, int);
 void target_02057304(u8 *);
 void target_020574bc(u8 *, int, int);
 int Strlen_020ab40c(const char *);
-void target_02092cbc(char *, const char *, int, int, char *);
-char *target_020505e4(const char *);
+void OS_SPrintf(char *, const char *, int, int, char *);
+char *nonport_goastrdup(const char *);
 int StrToLongBase10(const char *);
 int target_020501f4(int);
-void target_0205cc78(u8 *, char *, int);
+void ghiProcessIncomingFileData(u8 *, char *, int);
 extern const char target_020c4760[];
-extern const char target_020c47d8[];
-extern const char target_020c47dc[];
-extern const char target_020c47e4[];
-extern const char target_020c47f0[];
-extern const char target_020c4800[];
-extern const char target_020c4810[];
-extern const char target_020ba5fc[];
+extern const char ReceiveHeaders_data_020c47d8[];
+extern const char ReceiveHeaders_data_020c47dc[];
+extern const char str_Location[];
+extern const char ReceiveHeaders_data_020c47f0[];
+extern const char str_Content_Length_020c4800[];
+extern const char str_Transfer_Encoding_chunked[];
+extern const char str_2147483647[];
 extern const u16 target_020bf8e8[];
 }
 
@@ -63,20 +76,20 @@ extern "C" void ReceiveHeaders(u8 *s) {
     return;
   }
   len = 0x1000;
-  int state = target_020576ac(s, buf, &len);
+  int state = ghiDoReceive(s, buf, &len);
   if (state == 3 || state == 1)
     goto done;
   if (state == 0) {
     if (I32(s, 0x194)) {
-      if (!target_02056f1c(s + 0xc0, buf, len))
+      if (!ghiAppendDataToBuffer(s + 0xc0, buf, len))
         goto done;
-      if (!target_0205756c(s)) {
+      if (!ghiDecryptReceivedData(s)) {
         I32(s, 0x120) = 1;
         I32(s, 0x3c) = 0x11;
         goto done;
       }
     } else {
-      if (!target_02056f1c(s + 0x9c, buf, len))
+      if (!ghiAppendDataToBuffer(s + 0x9c, buf, len))
         goto done;
     }
   }
@@ -89,14 +102,14 @@ extern "C" void ReceiveHeaders(u8 *s) {
     int low;
     if (DIV100(I32(s, 0x114), low) == 1 && (r2 = 2, 1) &&
         (strncmp(hdr, target_020c4760, 2) == 0 ||
-         strncmp(hdr, target_020c47d8, 2) == 0)) {
+         strncmp(hdr, ReceiveHeaders_data_020c47d8, 2) == 0)) {
       end = hdr;
       crlf = 0;
     } else {
-      end = target_020ab7b4(hdr, target_020c47dc, r2);
+      end = target_020ab7b4(hdr, ReceiveHeaders_data_020c47dc, r2);
     }
     if (!end)
-      end = target_020ab7b4(hdr, target_020c47d8, r2);
+      end = target_020ab7b4(hdr, ReceiveHeaders_data_020c47d8, r2);
     if (!end) {
       if (state == 2) {
         I32(s, 0x120) = 1;
@@ -138,7 +151,7 @@ extern "C" void ReceiveHeaders(u8 *s) {
         I32(s, 0x3c) = 0xb;
         goto done;
       }
-      char *loc = target_020ab7b4(hdr, target_020c47e4, low);
+      char *loc = target_020ab7b4(hdr, str_Location, low);
       if (loc) {
         char *p = loc + 9;
         while (IS_SPACE(*(signed char *)p))
@@ -155,10 +168,10 @@ extern "C" void ReceiveHeaders(u8 *s) {
             I32(s, 0x120) = 1;
             I32(s, 0x3c) = 1;
           }
-          target_02092cbc((char *)I32(s, 0x12c), target_020c47f0, I32(s, 0x18),
+          OS_SPrintf((char *)I32(s, 0x12c), ReceiveHeaders_data_020c47f0, I32(s, 0x18),
                           U16(s, 0x20), p);
         } else {
-          I32(s, 0x12c) = (int)target_020505e4(p);
+          I32(s, 0x12c) = (int)nonport_goastrdup(p);
           if (I32(s, 0x12c) == 0) {
             I32(s, 0x120) = 1;
             I32(s, 0x3c) = 1;
@@ -167,11 +180,11 @@ extern "C" void ReceiveHeaders(u8 *s) {
         goto done;
       }
     }
-    char *length = target_020ab7b4(hdr, target_020c4800, low);
+    char *length = target_020ab7b4(hdr, str_Content_Length_020c4800, low);
     if (length) {
       char limit[11];
       for (int i = 0; i < 11; i++)
-        limit[i] = target_020ba5fc[i];
+        limit[i] = str_2147483647[i];
       char *num = length + 0x10;
       char *e = num;
       int n = Strlen_020ab40c(limit);
@@ -192,7 +205,7 @@ extern "C" void ReceiveHeaders(u8 *s) {
       I32(s, 0x128) = StrToLongBase10(num);
       low = digits;
     }
-    int chunked = target_020ab7b4(hdr, target_020c4810, low) != 0;
+    int chunked = target_020ab7b4(hdr, str_Transfer_Encoding_chunked, low) != 0;
     I32(s, 0x134) = chunked;
     if (chunked) {
       s[0x138] = 0;
@@ -210,7 +223,7 @@ extern "C" void ReceiveHeaders(u8 *s) {
       goto done;
     }
     if (rest > 0)
-      target_0205cc78(s, body, rest);
+      ghiProcessIncomingFileData(s, body, rest);
   }
 done:
   gsifree(buf);

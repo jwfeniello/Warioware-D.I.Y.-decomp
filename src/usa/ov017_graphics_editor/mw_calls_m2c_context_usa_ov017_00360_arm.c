@@ -3,8 +3,9 @@
 #define CopyMicrogameObjectData ov017_021ff720_usa_context
 #define gEditLock target_021a2c24
 #define gGraphicsMenuObject target_021a2c64
+#define gWorkCreation target_021b5d24
 #define ImportObjectArt target_0202faa0
-#define ClearObjectAnimationEntry target_0203039c
+#define DeleteObjectAnimation target_0203039c
 #define gSaveManagerHigh target_021cad24
 /* NAMES END */
 typedef unsigned int u32;
@@ -13,8 +14,8 @@ typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
 
 void ImportObjectArt();
-void ClearObjectAnimationEntry();
-extern u8 target_021b5d24[];
+void DeleteObjectAnimation();
+extern u8 gWorkCreation[];
 extern GraphicsAppState gSaveManagerHigh;
 extern s32 gEditLock; /* edit lock: 0 none, 1 everything, else per object */
 extern s32 gGraphicsMenuObject; /* object chosen on the object screen */
@@ -42,6 +43,6 @@ s32 IsObjectEditLocked(GraphicsObjectMenu *menu, s32 object) {
  * then copies the same animation of the same object into it from the game
  * data that target_021c5d24 holds. */
 void CopyMicrogameObjectData(GraphicsObjectMenu *menu, s32 animation) {
-    ClearObjectAnimationEntry((s32) target_021b5d24, gGraphicsMenuObject, animation);
-    ImportObjectArt((s32) target_021b5d24, target_021c5d24, gGraphicsMenuObject, gGraphicsMenuObject, animation, animation);
+    DeleteObjectAnimation((s32) gWorkCreation, gGraphicsMenuObject, animation);
+    ImportObjectArt((s32) gWorkCreation, target_021c5d24, gGraphicsMenuObject, gGraphicsMenuObject, animation, animation);
 }

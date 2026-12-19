@@ -1,12 +1,15 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructRecordPlayer ov007_021de4e0_usa_field_method_members
 #define gLid target_021a2b3c
-#define InitSoundHandle target_02005b54
-#define DestroySoundHandle target_02005b70
+#define ConstructSoundPlayer target_02005b54
+#define DestructSoundPlayer target_02005b70
 #define ConstructSpriteB target_02011758
 #define DestructSprite target_02012898
 #define DestructImageBuffer target_01ff81fc
 #define ConstructImageBuffer target_01ff81c4
+#define vtable_CRRoom_021e55d4 target_021e55d4
+#define vtable_CRRoom target_021e5634
+#define vtable_CRRoom_021e56a4 target_021e56a4
 /* NAMES END */
 #include "wwdiy/record_player.h"
 typedef int s32;
@@ -14,8 +17,8 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 
 extern "C" {
-s32 InitSoundHandle(...);
-s32 DestroySoundHandle(...);
+s32 ConstructSoundPlayer(...);
+s32 DestructSoundPlayer(...);
 s32 ConstructSpriteB(...);
 s32 DestructSprite(...);
 u32 *DestructImageBuffer(...);
@@ -23,7 +26,7 @@ void ConstructImageBuffer(...);
 extern u8 gLid[];
 /* The class's vtables: the base class construction table, the scene's own,
  * the one of its control (SceneBase.control) and the virtual base's. */
-extern u8 target_021e545c[], target_021e55d4[], target_021e5634[], target_021e56a4[];
+extern u8 target_021e545c[], vtable_CRRoom_021e55d4[], vtable_CRRoom[], vtable_CRRoom_021e56a4[];
 }
 
 /* The constructors of the base class and the members, called as member
@@ -34,7 +37,7 @@ struct Object_02035084 { void method_02035084(s32); };    /* ConstructSceneBase 
 struct Object_02008c18 { void method_02008c18(); };       /* ConstructTilemap */
 struct Object_0200feb4 { void method_0200feb4(); };       /* ConstructDisplayContainerB */
 struct Object_02011f90 { void method_02011f90(); };       /* ConstructDisplayFade */
-struct Object_02005b54 { void method_02005b54(); };       /* InitSoundHandle */
+struct Object_02005b54 { void method_02005b54(); };       /* ConstructSoundPlayer */
 struct Object_020346c0 { void method_020346c0(); };       /* ConstructTempoTiming */
 struct Object_020b5f70 {                                  /* ConstructArrayElements */
     void method_020b5f70(s32 count, s32 size, s32 construct, s32 destruct);
@@ -73,9 +76,9 @@ extern "C" void *ConstructRecordPlayer(void *object)
 
   CONSTRUCT_TASK((u8 *)player + RECORD_PLAYER_VIRTUAL_BASE);
   CONSTRUCT_SCENE_BASE(player, target_021e545c);
-  *(u8 **)object = target_021e55d4;
-  *(u8 **)((int)object + RECORD_PLAYER_VIRTUAL_BASE) = target_021e56a4;
-  player->base.control.vtable = target_021e5634;
+  *(u8 **)object = vtable_CRRoom_021e55d4;
+  *(u8 **)((int)object + RECORD_PLAYER_VIRTUAL_BASE) = vtable_CRRoom_021e56a4;
+  player->base.control.vtable = vtable_CRRoom;
   CONSTRUCT_TILEMAP(player->tiles);
   CONSTRUCT_LIST(player->buttonList, player->buttons, RECORD_BUTTONS);
   CONSTRUCT_LIST(player->displayList, player->display, RECORD_DISPLAYS);
@@ -88,7 +91,7 @@ extern "C" void *ConstructRecordPlayer(void *object)
   CONSTRUCT_LIST(player->meterList, player->meters, MUSIC_TRACKS * RECORD_LEVEL_BARS);
   CONSTRUCT_LIST(player->cardList, player->card, RECORD_CARDS);
   CONSTRUCT_FADE(&player->fade);
-  CONSTRUCT_ARRAY(player->voices, MUSIC_MELODIC_TRACKS, sizeof(player->voices[0]), InitSoundHandle, DestroySoundHandle);
+  CONSTRUCT_ARRAY(player->voices, MUSIC_MELODIC_TRACKS, sizeof(player->voices[0]), ConstructSoundPlayer, DestructSoundPlayer);
   CONSTRUCT_SOUND(player->drumVoice);
   CONSTRUCT_SOUND(player->sound);
   CONSTRUCT_SOUND(player->soundB);

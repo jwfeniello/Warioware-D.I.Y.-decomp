@@ -5,15 +5,15 @@
 #define IsSaveFlag2ClearOrEditLocked main_02039dbc_usa_m2c
 #define gLid target_021a2b3c
 #define gEditLock target_021a2c24
-#define DestroySoundHandle target_02005b70
+#define DestructSoundPlayer target_02005b70
 #define DestructSpriteImage target_02009ec8
-#define DestroyMemberAt20 target_0200cd04
+#define DestructMotion target_0200cd04
 /* NAMES END */
 #include "wwdiy/menu_ui.h"
 
-void DestroySoundHandle();
+void DestructSoundPlayer();
 void DestructSpriteImage();
-void DestroyMemberAt20();
+void DestructMotion();
 extern unsigned char gLid[];
 #define LID_FLAGS 5                /* byte 5 of gLid; bit 2 has an unknown meaning */
 /* gSaveManager.record + 0x2000; word 0xB2C there is SaveRecord.flags. */
@@ -33,8 +33,8 @@ int IsSaveFlag2Clear(void) {
 /* Destroys a saving window sprite. */
 int DestructSavingWindow(MenuPromptSprite *prompt) {
     DestructSpriteImage(prompt->sprite.image);
-    DestroySoundHandle(prompt->sprite.sound);
-    DestroyMemberAt20(prompt->sprite.motion);
+    DestructSoundPlayer(prompt->sprite.sound);
+    DestructMotion(prompt->sprite.motion);
     return (int)prompt;
 }
 

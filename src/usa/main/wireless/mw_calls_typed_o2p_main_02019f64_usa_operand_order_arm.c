@@ -5,8 +5,8 @@
 #define ReleaseAllChannelSlots target_02019bd4
 #define ResetChannelSlots target_0201a040
 #define FreeChannelBuffers_0201a950 target_0201a950
-#define FreeChannelBuffers_0201ac50 target_0201ac50
-#define CallChannelFreeCallback target_0201e2ac
+#define FreeMpPeers target_0201ac50
+#define ReleaseMpBuffer target_0201e2ac
 /* NAMES END */
 #include "wwdiy/multiplayer.h"
 typedef unsigned int u32;
@@ -17,8 +17,8 @@ extern void ReleaseChannelSlotByPointer();
 extern void ReleaseAllChannelSlots();
 extern void ResetChannelSlots();
 extern void FreeChannelBuffers_0201a950();
-extern void FreeChannelBuffers_0201ac50();
-extern void CallChannelFreeCallback();
+extern void FreeMpPeers();
+extern void ReleaseMpBuffer();
 
 /* Shuts the manager down: resets the session state, removes every sender
  * (its own record senders too), frees the work buffer, the peers' data and
@@ -33,12 +33,12 @@ void ResetChannelManagerSlots(MpSRMgr *manager)
   ReleaseChannelSlotByPointer(manager,&manager->recordSender14);
   u32 *session = (*(u32 * *)gMpMgr);
   if (manager->workBuffer != 0) {
-    CallChannelFreeCallback(session,manager->workBuffer);
+    ReleaseMpBuffer(session,manager->workBuffer);
     manager->workBuffer = 0;
   }
   manager->workBufferSize = 0;
   manager->workBufferStride = 0;
-  FreeChannelBuffers_0201ac50(manager);
+  FreeMpPeers(manager);
   FreeChannelBuffers_0201a950(manager);
   return;
 }

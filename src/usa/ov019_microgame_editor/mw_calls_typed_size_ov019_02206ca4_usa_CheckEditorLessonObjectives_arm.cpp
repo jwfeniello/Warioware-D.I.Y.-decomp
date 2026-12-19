@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CheckEditorLessonObjectives ov019_02206ca4_usa_CheckEditorLessonObjectives
 #define ReadRuleBits target_0202d690
-#define ClampUnsigned_021e389c target_021e389c
+#define ClampRuleValue target_021e389c
 #define ReadSignedRuleBits target_0202d6f8
 #define gSaveManagerHigh target_021cad24
 #define IsMicrogameTimeUp target_01ffd2b8
@@ -30,7 +30,7 @@ s32 CheckLessonWinOneEachOn(MicrogameEditor *);
 s32 CheckLessonWinFirstOffSecondOn(MicrogameEditor *);
 s32 CheckLessonWinTwoPatterns(MicrogameEditor *);
 u32 ReadRuleBits(s32, s32, s32);
-u32 ClampUnsigned_021e389c(u32, u32, u32);
+u32 ClampRuleValue(u32, u32, u32);
 void PauseMicrogame(void *);
 void ResumeMicrogame(void *);
 void UpdateMicrogameInputAndSimulation(void *);
@@ -55,19 +55,19 @@ static inline int checkLesson14Placement(int records);
  * mode 2 and no target object, and its position (or the centre of its
  * area) must be off the stage: x or y up to -16, x from 208, y from 144. */
 static inline int checkLesson14Placement(int records) {
-  if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(0, 1, 0), 0x44, 2), 0U, 2U) == 1) {
+  if (ClampRuleValue(ReadRuleBits(ACTION(0, 1, 0), 0x44, 2), 0U, 2U) == 1) {
     return 0;
   }
-  if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(0, 1, 0), 0, 4), 0U, 7U) != 1) {
+  if (ClampRuleValue(ReadRuleBits(ACTION(0, 1, 0), 0, 4), 0U, 7U) != 1) {
     return 0;
   }
-  if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(0, 1, 0), 4, 4), 0U, 5U) != 2) {
+  if (ClampRuleValue(ReadRuleBits(ACTION(0, 1, 0), 4, 4), 0U, 5U) != 2) {
     return 0;
   }
-  if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(0, 1, 0), 8, 4), 0U, 1U) != 0) {
+  if (ClampRuleValue(ReadRuleBits(ACTION(0, 1, 0), 8, 4), 0U, 1U) != 0) {
     return 0;
   }
-  if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(0, 1, 0), 12, 3), 0, 1) == 0) {
+  if (ClampRuleValue(ReadRuleBits(ACTION(0, 1, 0), 12, 3), 0, 1) == 0) {
     short x = (s16)ReadSignedRuleBits(ACTION(0, 1, 0), 22, 10);
     short y = (s16)ReadSignedRuleBits(ACTION(0, 1, 0), 32, 10);
     if (x <= -16)
@@ -78,7 +78,7 @@ static inline int checkLesson14Placement(int records) {
       return 1;
     if (y >= 144)
       return 1;
-  } else if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(0, 1, 0), 12, 3), 0, 1) ==
+  } else if (ClampRuleValue(ReadRuleBits(ACTION(0, 1, 0), 12, 3), 0, 1) ==
              1) {
     short x1 = (s16)ReadSignedRuleBits(ACTION(0, 1, 0), 22, 10);
     short y1 = (s16)ReadSignedRuleBits(ACTION(0, 1, 0), 32, 10);
@@ -127,52 +127,52 @@ extern "C" int CheckEditorLessonObjectives(MicrogameEditor *editor) {
   case 0:
     break;
   case 1:
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 2, 0), 0x34, 2), 0U, 2U) ==
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 2, 0), 0x34, 2), 0U, 2U) ==
         1) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 2, 0), 0, 4), 0U, 6U) != 3) {
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 2, 0), 0, 4), 0U, 6U) != 3) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 2, 0), 4, 2), 0U, 1U) != 0) {
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 2, 0), 4, 2), 0U, 1U) != 0) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 2, 0), 0x32, 2), 0U, 1U) !=
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 2, 0), 0x32, 2), 0U, 1U) !=
         0) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 2, 0), 6, 4), 0U, 0xEU) == 1) {
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 2, 0), 6, 4), 0U, 0xEU) == 1) {
       met = 1;
     } else {
       met = 0;
     }
     return met;
   case 2:
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 2, 0), 0x34, 2), 0U, 2U) ==
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 2, 0), 0x34, 2), 0U, 2U) ==
         1) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 2, 0), 0, 4), 0U, 6U) != 5) {
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 2, 0), 0, 4), 0U, 6U) != 5) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 2, 0), 4, 8), 0U, 1U) != 0) {
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 2, 0), 4, 8), 0U, 1U) != 0) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 2, 0), 0xC, 8), 0U, 3U) == 1) {
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 2, 0), 0xC, 8), 0U, 3U) == 1) {
       met = 1;
     } else {
       met = 0;
     }
     return met;
   case 3:
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 1, 0), 0x34, 2), 0U, 2U) ==
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 1, 0), 0x34, 2), 0U, 2U) ==
         1) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 1, 0), 0, 4), 0U, 6U) != 2) {
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 1, 0), 0, 4), 0U, 6U) != 2) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 1, 0), 4, 8), 0U, 1U) != 0) {
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 1, 0), 4, 8), 0U, 1U) != 0) {
       return 0;
     }
     if (ReadSignedRuleBits(CONDITION(0, 1, 0), 0xC, 8) == 0x18) {
@@ -182,59 +182,59 @@ extern "C" int CheckEditorLessonObjectives(MicrogameEditor *editor) {
     }
     return met;
   case 4:
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 1, 0), 0x34, 2), 0U, 2U) ==
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 1, 0), 0x34, 2), 0U, 2U) ==
         1) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 1, 0), 0, 4), 0U, 6U) != 1) {
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 1, 0), 0, 4), 0U, 6U) != 1) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 1, 0), 4, 2), 0U, 1U) == 1) {
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 1, 0), 4, 2), 0U, 1U) == 1) {
       met = 1;
     } else {
       met = 0;
     }
     return met;
   case 5:
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(1, 2, 0), 0x34, 2), 0U, 2U) ==
+    if (ClampRuleValue(ReadRuleBits(CONDITION(1, 2, 0), 0x34, 2), 0U, 2U) ==
         1) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(1, 2, 0), 0, 4), 0U, 6U) != 6) {
+    if (ClampRuleValue(ReadRuleBits(CONDITION(1, 2, 0), 0, 4), 0U, 6U) != 6) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(1, 2, 0), 4, 8), 0U, 5U) == 0) {
+    if (ClampRuleValue(ReadRuleBits(CONDITION(1, 2, 0), 4, 8), 0U, 5U) == 0) {
       met = 1;
     } else {
       met = 0;
     }
     return met;
   case 6:
-    if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(0, 2, 2), 0x44, 2), 0U, 2U) ==
+    if (ClampRuleValue(ReadRuleBits(ACTION(0, 2, 2), 0x44, 2), 0U, 2U) ==
         1) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(0, 2, 2), 0, 4), 0U, 7U) != 6) {
+    if (ClampRuleValue(ReadRuleBits(ACTION(0, 2, 2), 0, 4), 0U, 7U) != 6) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(0, 2, 2), 4, 8), 0U, 3U) == 1) {
+    if (ClampRuleValue(ReadRuleBits(ACTION(0, 2, 2), 4, 8), 0U, 3U) == 1) {
       met = 1;
     } else {
       met = 0;
     }
     return met;
   case 7:
-    if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(0, 1, 0), 0x44, 2), 0U, 2U) ==
+    if (ClampRuleValue(ReadRuleBits(ACTION(0, 1, 0), 0x44, 2), 0U, 2U) ==
         1) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(0, 1, 0), 0, 4), 0U, 7U) != 1) {
+    if (ClampRuleValue(ReadRuleBits(ACTION(0, 1, 0), 0, 4), 0U, 7U) != 1) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(0, 1, 0), 4, 4), 0U, 5U) != 3) {
+    if (ClampRuleValue(ReadRuleBits(ACTION(0, 1, 0), 4, 4), 0U, 5U) != 3) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(0, 1, 0), 8, 4), 0U, 0xEU) == 1) {
+    if (ClampRuleValue(ReadRuleBits(ACTION(0, 1, 0), 8, 4), 0U, 0xEU) == 1) {
       met = 1;
     } else {
       met = 0;
@@ -243,17 +243,17 @@ extern "C" int CheckEditorLessonObjectives(MicrogameEditor *editor) {
   case 8:
     return CheckLessonWinAllThreeOn(editor);
   case 9:
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 2, 0), 0x34, 2), 0U, 2U) ==
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 2, 0), 0x34, 2), 0U, 2U) ==
         1) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 2, 0), 0, 4), 0U, 6U) != 3) {
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 2, 0), 0, 4), 0U, 6U) != 3) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 2, 0), 4, 2), 0U, 1U) != 0) {
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 2, 0), 4, 2), 0U, 1U) != 0) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 2, 0), 0x32, 2), 0U, 1U) !=
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 2, 0), 0x32, 2), 0U, 1U) !=
         1) {
       return 0;
     }
@@ -267,32 +267,32 @@ extern "C" int CheckEditorLessonObjectives(MicrogameEditor *editor) {
       return y <= 118;
     }
   case 10:
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 2, 0), 0x34, 2), 0U, 2U) ==
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 2, 0), 0x34, 2), 0U, 2U) ==
         1) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 2, 0), 0, 4), 0U, 6U) != 5) {
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 2, 0), 0, 4), 0U, 6U) != 5) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 2, 0), 4, 8), 0U, 1U) == 1) {
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 2, 0), 4, 8), 0U, 1U) == 1) {
       met = 1;
     } else {
       met = 0;
     }
     return met;
   case 11:
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(1, 1, 0), 0x34, 2), 0U, 2U) ==
+    if (ClampRuleValue(ReadRuleBits(CONDITION(1, 1, 0), 0x34, 2), 0U, 2U) ==
         1) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(1, 1, 0), 0, 4), 0U, 6U) != 4) {
+    if (ClampRuleValue(ReadRuleBits(CONDITION(1, 1, 0), 0, 4), 0U, 6U) != 4) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(1, 1, 0), 0xC, 4), 0U, 0xEU) !=
+    if (ClampRuleValue(ReadRuleBits(CONDITION(1, 1, 0), 0xC, 4), 0U, 0xEU) !=
         0) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(1, 1, 0), 0x10, 8), 0U, 3U) ==
+    if (ClampRuleValue(ReadRuleBits(CONDITION(1, 1, 0), 0x10, 8), 0U, 3U) ==
         0) {
       met = 1;
     } else {
@@ -300,18 +300,18 @@ extern "C" int CheckEditorLessonObjectives(MicrogameEditor *editor) {
     }
     return met;
   case 12:
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(1, 1, 1), 0x34, 2), 0U, 2U) ==
+    if (ClampRuleValue(ReadRuleBits(CONDITION(1, 1, 1), 0x34, 2), 0U, 2U) ==
         1) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(1, 1, 1), 0, 4), 0U, 6U) != 4) {
+    if (ClampRuleValue(ReadRuleBits(CONDITION(1, 1, 1), 0, 4), 0U, 6U) != 4) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(1, 1, 1), 0xC, 4), 0U, 0xEU) !=
+    if (ClampRuleValue(ReadRuleBits(CONDITION(1, 1, 1), 0xC, 4), 0U, 0xEU) !=
         0) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(1, 1, 1), 0x10, 8), 0U, 3U) ==
+    if (ClampRuleValue(ReadRuleBits(CONDITION(1, 1, 1), 0x10, 8), 0U, 3U) ==
         1) {
       met = 1;
     } else {
@@ -319,14 +319,14 @@ extern "C" int CheckEditorLessonObjectives(MicrogameEditor *editor) {
     }
     return met;
   case 13:
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 2, 1), 0x34, 2), 0U, 2U) ==
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 2, 1), 0x34, 2), 0U, 2U) ==
         1) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 2, 1), 0, 4), 0U, 6U) != 6) {
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 2, 1), 0, 4), 0U, 6U) != 6) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 2, 1), 4, 8), 0U, 5U) == 5) {
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 2, 1), 4, 8), 0U, 5U) == 5) {
       met = 1;
     } else {
       met = 0;
@@ -335,20 +335,20 @@ extern "C" int CheckEditorLessonObjectives(MicrogameEditor *editor) {
   case 14:
     return checkLesson14Placement(records);
   case 15:
-    if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(1, 1, 0), 0x44, 2), 0U, 2U) ==
+    if (ClampRuleValue(ReadRuleBits(ACTION(1, 1, 0), 0x44, 2), 0U, 2U) ==
         1) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(1, 1, 0), 0, 4), 0U, 7U) != 1) {
+    if (ClampRuleValue(ReadRuleBits(ACTION(1, 1, 0), 0, 4), 0U, 7U) != 1) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(1, 1, 0), 4, 4), 0U, 5U) != 2) {
+    if (ClampRuleValue(ReadRuleBits(ACTION(1, 1, 0), 4, 4), 0U, 5U) != 2) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(1, 1, 0), 8, 4), 0U, 1U) != 1) {
+    if (ClampRuleValue(ReadRuleBits(ACTION(1, 1, 0), 8, 4), 0U, 1U) != 1) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(1, 1, 0), 0x12, 4), 0U, 0xEU) !=
+    if (ClampRuleValue(ReadRuleBits(ACTION(1, 1, 0), 0x12, 4), 0U, 0xEU) !=
         0) {
       return 0;
     }
@@ -364,17 +364,17 @@ extern "C" int CheckEditorLessonObjectives(MicrogameEditor *editor) {
   case 16:
     return CheckLessonWinOneEachOn(editor);
   case 17:
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 4, 1), 0x34, 2), 0U, 2U) ==
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 4, 1), 0x34, 2), 0U, 2U) ==
         1) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 4, 1), 0, 4), 0U, 6U) != 5) {
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 4, 1), 0, 4), 0U, 6U) != 5) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 4, 1), 4, 8), 0U, 1U) != 0) {
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 4, 1), 4, 8), 0U, 1U) != 0) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 4, 1), 0xC, 8), 0U, 3U) ==
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 4, 1), 0xC, 8), 0U, 3U) ==
         3) {
       met = 1;
     } else {
@@ -382,14 +382,14 @@ extern "C" int CheckEditorLessonObjectives(MicrogameEditor *editor) {
     }
     return met;
   case 18:
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 2, 0), 0x34, 2), 0U, 2U) ==
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 2, 0), 0x34, 2), 0U, 2U) ==
         1) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 2, 0), 0, 4), 0U, 6U) != 2) {
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 2, 0), 0, 4), 0U, 6U) != 2) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 2, 0), 4, 8), 0U, 1U) != 0) {
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 2, 0), 4, 8), 0U, 1U) != 0) {
       return 0;
     }
     if (ReadSignedRuleBits(CONDITION(0, 2, 0), 0xC, 8) == 0x20) {
@@ -399,18 +399,18 @@ extern "C" int CheckEditorLessonObjectives(MicrogameEditor *editor) {
     }
     return met;
   case 19:
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 1, 1), 0x34, 2), 0U, 2U) ==
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 1, 1), 0x34, 2), 0U, 2U) ==
         1) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 1, 1), 0, 4), 0U, 6U) != 4) {
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 1, 1), 0, 4), 0U, 6U) != 4) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 1, 1), 0xC, 4), 0U, 0xEU) !=
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 1, 1), 0xC, 4), 0U, 0xEU) !=
         0) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 1, 1), 0x10, 8), 0U, 3U) ==
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 1, 1), 0x10, 8), 0U, 3U) ==
         3) {
       met = 1;
     } else {
@@ -418,20 +418,20 @@ extern "C" int CheckEditorLessonObjectives(MicrogameEditor *editor) {
     }
     return met;
   case 20:
-    if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(0, 1, 0), 0x44, 2), 0U, 2U) ==
+    if (ClampRuleValue(ReadRuleBits(ACTION(0, 1, 0), 0x44, 2), 0U, 2U) ==
         1) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(0, 1, 0), 0, 4), 0U, 7U) != 4) {
+    if (ClampRuleValue(ReadRuleBits(ACTION(0, 1, 0), 0, 4), 0U, 7U) != 4) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(0, 1, 0), 4, 8), 0U, 1U) != 0) {
+    if (ClampRuleValue(ReadRuleBits(ACTION(0, 1, 0), 4, 8), 0U, 1U) != 0) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(0, 1, 0), 0xC, 8), 0U, 3U) != 1) {
+    if (ClampRuleValue(ReadRuleBits(ACTION(0, 1, 0), 0xC, 8), 0U, 3U) != 1) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(0, 1, 0), 0x14, 8), 0U, 2U) ==
+    if (ClampRuleValue(ReadRuleBits(ACTION(0, 1, 0), 0x14, 8), 0U, 2U) ==
         1) {
       met = 1;
     } else {
@@ -439,14 +439,14 @@ extern "C" int CheckEditorLessonObjectives(MicrogameEditor *editor) {
     }
     return met;
   case 21:
-    if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(0, 0, 1), 0x44, 2), 0U, 2U) ==
+    if (ClampRuleValue(ReadRuleBits(ACTION(0, 0, 1), 0x44, 2), 0U, 2U) ==
         1) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(0, 0, 0), 0xC, 8), 0U, 3U) != 0) {
+    if (ClampRuleValue(ReadRuleBits(ACTION(0, 0, 0), 0xC, 8), 0U, 3U) != 0) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(0, 0, 1), 0, 4), 0U, 7U) != 7) {
+    if (ClampRuleValue(ReadRuleBits(ACTION(0, 0, 1), 0, 4), 0U, 7U) != 7) {
       return 0;
     }
     if ((s32)(s16)ReadSignedRuleBits(ACTION(0, 0, 1), 0x11, 0xA) <= -0x18) {
@@ -462,17 +462,17 @@ extern "C" int CheckEditorLessonObjectives(MicrogameEditor *editor) {
     }
     return met;
   case 22:
-    if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(0, 1, 0), 0x44, 2), 0U, 2U) ==
+    if (ClampRuleValue(ReadRuleBits(ACTION(0, 1, 0), 0x44, 2), 0U, 2U) ==
         1) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(0, 1, 0), 0, 4), 0U, 7U) != 1) {
+    if (ClampRuleValue(ReadRuleBits(ACTION(0, 1, 0), 0, 4), 0U, 7U) != 1) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(0, 1, 0), 4, 4), 0U, 5U) != 4) {
+    if (ClampRuleValue(ReadRuleBits(ACTION(0, 1, 0), 4, 4), 0U, 5U) != 4) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(0, 1, 0), 8, 4), 0U, 3U) != 2) {
+    if (ClampRuleValue(ReadRuleBits(ACTION(0, 1, 0), 8, 4), 0U, 3U) != 2) {
       return 0;
     }
     {
@@ -496,21 +496,21 @@ extern "C" int CheckEditorLessonObjectives(MicrogameEditor *editor) {
       return center < 85;
     }
   case 23:
-    if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(0, 1, 0), 0x44, 2), 0U, 2U) ==
+    if (ClampRuleValue(ReadRuleBits(ACTION(0, 1, 0), 0x44, 2), 0U, 2U) ==
         1) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(0, 1, 0), 0, 4), 0U, 7U) != 1) {
+    if (ClampRuleValue(ReadRuleBits(ACTION(0, 1, 0), 0, 4), 0U, 7U) != 1) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(0, 1, 0), 4, 4), 0U, 5U) != 5) {
+    if (ClampRuleValue(ReadRuleBits(ACTION(0, 1, 0), 4, 4), 0U, 5U) != 5) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(0, 1, 0), 0x20, 0xA), 0U, 4U) <=
+    if (ClampRuleValue(ReadRuleBits(ACTION(0, 1, 0), 0x20, 0xA), 0U, 4U) <=
         1U) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(0, 1, 0), 8, 4), 0U, 0xEU) != 1) {
+    if (ClampRuleValue(ReadRuleBits(ACTION(0, 1, 0), 8, 4), 0U, 0xEU) != 1) {
       return 0;
     }
     if ((s32)(s16)ReadSignedRuleBits(ACTION(0, 1, 0), 0xC, 0xA) <= 0x5C) {
@@ -531,18 +531,18 @@ extern "C" int CheckEditorLessonObjectives(MicrogameEditor *editor) {
   case 24:
     return CheckLessonWinFirstOffSecondOn(editor);
   case 25:
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 5, 0), 0x34, 2), 0U, 2U) ==
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 5, 0), 0x34, 2), 0U, 2U) ==
         1) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 5, 0), 0, 4), 0U, 6U) != 4) {
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 5, 0), 0, 4), 0U, 6U) != 4) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 5, 0), 0xC, 4), 0U, 0xEU) !=
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 5, 0), 0xC, 4), 0U, 0xEU) !=
         0) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 5, 0), 0x10, 8), 0U, 3U) ==
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 5, 0), 0x10, 8), 0U, 3U) ==
         1) {
       met = 1;
     } else {
@@ -550,28 +550,28 @@ extern "C" int CheckEditorLessonObjectives(MicrogameEditor *editor) {
     }
     return met;
   case 26:
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 5, 1), 0x34, 2), 0U, 2U) ==
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 5, 1), 0x34, 2), 0U, 2U) ==
         1) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 5, 1), 0, 4), 0U, 6U) != 5) {
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 5, 1), 0, 4), 0U, 6U) != 5) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 5, 1), 4, 8), 0U, 1U) == 1) {
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 5, 1), 4, 8), 0U, 1U) == 1) {
       met = 1;
     } else {
       met = 0;
     }
     return met;
   case 27:
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 1, 1), 0x34, 2), 0U, 2U) ==
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 1, 1), 0x34, 2), 0U, 2U) ==
         1) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 1, 1), 0, 4), 0U, 6U) != 2) {
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 1, 1), 0, 4), 0U, 6U) != 2) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(0, 1, 1), 4, 8), 0U, 1U) != 1) {
+    if (ClampRuleValue(ReadRuleBits(CONDITION(0, 1, 1), 4, 8), 0U, 1U) != 1) {
       return 0;
     }
     if (ReadSignedRuleBits(CONDITION(0, 1, 1), 0xC, 8) != 0) {
@@ -584,18 +584,18 @@ extern "C" int CheckEditorLessonObjectives(MicrogameEditor *editor) {
     }
     return met;
   case 28:
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(2, 3, 1), 0x34, 2), 0U, 2U) ==
+    if (ClampRuleValue(ReadRuleBits(CONDITION(2, 3, 1), 0x34, 2), 0U, 2U) ==
         1) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(2, 3, 1), 0, 4), 0U, 6U) != 4) {
+    if (ClampRuleValue(ReadRuleBits(CONDITION(2, 3, 1), 0, 4), 0U, 6U) != 4) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(2, 3, 1), 0xC, 4), 0U, 0xEU) !=
+    if (ClampRuleValue(ReadRuleBits(CONDITION(2, 3, 1), 0xC, 4), 0U, 0xEU) !=
         1) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION(2, 3, 1), 0x10, 8), 0U, 3U) ==
+    if (ClampRuleValue(ReadRuleBits(CONDITION(2, 3, 1), 0x10, 8), 0U, 3U) ==
         1) {
       met = 1;
     } else {
@@ -604,21 +604,21 @@ extern "C" int CheckEditorLessonObjectives(MicrogameEditor *editor) {
     return met;
   case 29: // Check the portion of the target rectangle inside the lesson
            // bounds.
-    if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(1, 0, 0), 0x44, 2), 0U, 2U) ==
+    if (ClampRuleValue(ReadRuleBits(ACTION(1, 0, 0), 0x44, 2), 0U, 2U) ==
         1) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(1, 0, 1), 0x44, 2), 0U, 2U) ==
+    if (ClampRuleValue(ReadRuleBits(ACTION(1, 0, 1), 0x44, 2), 0U, 2U) ==
         1) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(1, 0, 1), 0, 4), 0U, 7U) != 7) {
+    if (ClampRuleValue(ReadRuleBits(ACTION(1, 0, 1), 0, 4), 0U, 7U) != 7) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(1, 0, 1), 4, 3), 0U, 1U) != 0) {
+    if (ClampRuleValue(ReadRuleBits(ACTION(1, 0, 1), 4, 3), 0U, 1U) != 0) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(1, 0, 1), 7, 3), 0U, 1U) != 1) {
+    if (ClampRuleValue(ReadRuleBits(ACTION(1, 0, 1), 7, 3), 0U, 1U) != 1) {
       return 0;
     }
     originalLeft = (s16)ReadSignedRuleBits(ACTION(1, 0, 1), 0x11, 0xA);
@@ -649,25 +649,25 @@ extern "C" int CheckEditorLessonObjectives(MicrogameEditor *editor) {
       return area < half * 18 / 16;
     }
   case 30:
-    if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(1, 2, 0), 0x44, 2), 0U, 2U) ==
+    if (ClampRuleValue(ReadRuleBits(ACTION(1, 2, 0), 0x44, 2), 0U, 2U) ==
         1) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(1, 2, 0), 0, 4), 0U, 7U) != 2) {
+    if (ClampRuleValue(ReadRuleBits(ACTION(1, 2, 0), 0, 4), 0U, 7U) != 2) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(1, 2, 0), 4, 8), 0U, 1U) == 1) {
+    if (ClampRuleValue(ReadRuleBits(ACTION(1, 2, 0), 4, 8), 0U, 1U) == 1) {
       met = 1;
     } else {
       met = 0;
     }
     return met;
   case 31:
-    if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(0, 1, 0), 0x44, 2), 0U, 2U) ==
+    if (ClampRuleValue(ReadRuleBits(ACTION(0, 1, 0), 0x44, 2), 0U, 2U) ==
         1) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(0, 1, 0), 0, 4), 0U, 7U) != 1) {
+    if (ClampRuleValue(ReadRuleBits(ACTION(0, 1, 0), 0, 4), 0U, 7U) != 1) {
       return 0;
     }
     if (editor->runtime.objects[1].art == 0) {
@@ -679,10 +679,10 @@ extern "C" int CheckEditorLessonObjectives(MicrogameEditor *editor) {
     if (editor->runtime.objects[3].art == 0) {
       return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(0, 1, 0), 4, 4), 0U, 5U) == 0) {
+    if (ClampRuleValue(ReadRuleBits(ACTION(0, 1, 0), 4, 4), 0U, 5U) == 0) {
       return 1;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits(ACTION(0, 1, 0), 4, 4), 0U, 5U) == 5) {
+    if (ClampRuleValue(ReadRuleBits(ACTION(0, 1, 0), 4, 4), 0U, 5U) == 5) {
       met = 1;
     } else {
       met = 0;

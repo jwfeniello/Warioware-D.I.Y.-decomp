@@ -7,7 +7,7 @@
 #define gMessageBank target_021a2760
 #define PlaySoundEffect target_02005ba4
 #define GetMessageString target_0200c3cc
-#define ShowSelectionPromptMessage target_02038ab8
+#define SetLargePromptLayoutMessage target_02038ab8
 #define ShowButtonStateAndPlaySound target_02037bd4
 #define ShowPromptSingleA target_02038514
 #define SizePromptToText target_020388fc
@@ -26,7 +26,7 @@ extern MemberCallbackRecord target_02205524[], gNoCallback;
 void PlaySoundEffect(GraphicsSound *, int);
 int ObjectRulesUseArt(u8 *, int, int);
 int GetMessageString(u8 *, int);
-void ShowSelectionPromptMessage(GraphicsObjectMenu *, int, GraphicsImageC *, int),
+void SetLargePromptLayoutMessage(GraphicsObjectMenu *, int, GraphicsImageC *, int),
     ShowButtonStateAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int),
     ShowPromptSingleA(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord),
     SizePromptToText(GraphicsObjectMenu *, GraphicsImageC *, int, int, int, int, int, int),
@@ -49,7 +49,7 @@ void ShowSelectionPromptMessage(GraphicsObjectMenu *, int, GraphicsImageC *, int
  * prompt 0x100005. Otherwise presses the button and asks with prompt
  * 0x100004; its actions run PlaySoundEffect24, RefreshObjectFramePreview
  * and AnimateObjectCapacityRefund, which counts the tiles back and clears
- * the animation (ClearObjectAnimationEntry). */
+ * the animation (DeleteObjectAnimation). */
 extern "C" void PressDeleteAnimationButton(GraphicsObjectMenu *menu,
                                                            GraphicsWidget *button) {
   int inUse =
@@ -62,7 +62,7 @@ extern "C" void PressDeleteAnimationButton(GraphicsObjectMenu *menu,
     ShowPromptSingleA(menu, gNoCallback, gNoCallback);
   } else {
     ShowButtonStateAndPlaySound(menu, button, 0, 1, 0);
-    ShowSelectionPromptMessage(menu, PROMPT_CONFIRM_DELETE, &menu->tilemaps[2], 512);
+    SetLargePromptLayoutMessage(menu, PROMPT_CONFIRM_DELETE, &menu->tilemaps[2], 512);
     MemberCallbackRecord callback0, callback1, callback2;
     callback2 = target_02205524[CALLBACK_DELETE_ANIMATION];
     callback2.encodedThisAdjustment -= 112;

@@ -1,6 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define BuildCompanyWidgetTree ov004_021e2938_usa_ConfigureMenuWidgetGroups
 #define AddDisplayChild target_02010eb0
+#define BuildCompanyWidgetTree_data_021ea7fc target_021ea7fc
+#define BuildCompanyWidgetTree_data_021ea87c target_021ea87c
 #define AttachSpriteWidgetToVector target_020114b0
 #define AttachSwingSpritesToList target_021dedb0
 /* NAMES END */
@@ -18,8 +20,8 @@ struct Parent {
 struct Scene : Receiver, Parent {};
 /* Layout record tables (64 bytes a sprite), one per group. */
 extern "C" {
-extern u8 target_021ea7fc[];
-extern u8 target_021ea87c[];
+extern u8 BuildCompanyWidgetTree_data_021ea7fc[];
+extern u8 BuildCompanyWidgetTree_data_021ea87c[];
 extern u8 target_021ed658[];
 extern u8 target_021ed758[];
 extern u8 target_021ed918[];
@@ -56,11 +58,11 @@ int AddDisplayChild(void *, void *);
  * fade to the scene's control. */
 extern "C" void BuildCompanyWidgetTree(CompanyScene *s) {
   GROUP(s, COMPANY_GROUP_LOBBY, lobbySprites, target_021ede98, 0xA);
-  AttachSwingSpritesToList(&s->lists[COMPANY_GROUP_ZOOM], s->zoomSprites, target_021ea7fc, 2,
+  AttachSwingSpritesToList(&s->lists[COMPANY_GROUP_ZOOM], s->zoomSprites, BuildCompanyWidgetTree_data_021ea7fc, 2,
                   RECEIVER(s), s->spriteFiles.cells, s->spriteFiles.animations, 0);
   GROUP(s, COMPANY_GROUP_JOBS, jobSprites, target_021ed758, 7);
   GROUP(s, COMPANY_GROUP_JOB_LIST, jobListSprites, target_021ef298, 0x22);
-  GROUP(s, COMPANY_GROUP_JOB_DETAIL, jobDetailSprites, target_021ea87c, 4);
+  GROUP(s, COMPANY_GROUP_JOB_DETAIL, jobDetailSprites, BuildCompanyWidgetTree_data_021ea87c, 4);
   GROUP(s, COMPANY_GROUP_CLASS, classSprites, target_021eedd8, 0x13);
   GROUP(s, COMPANY_GROUP_LESSONS, lessonSprites, target_021ee9d8, 0x10);
   GROUP(s, COMPANY_GROUP_LIST, listSprites, target_021ee618, 0xF);

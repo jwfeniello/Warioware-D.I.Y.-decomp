@@ -30,7 +30,7 @@ void PlaySoundEffect(GraphicsSound *, int),
 }
 
 /* Entries of the callback table. */
-#define CALLBACK_SHOW_COUNTER 22         /* ShowCounterDisplayAt20 */
+#define CALLBACK_SHOW_COUNTER 22         /* ShowAnimationCopyCost */
 #define CALLBACK_RESET_ANIM_CALLBACK 63  /* ResetGraphicsAnimCallback */
 #define SOUND_SELECT 14
 

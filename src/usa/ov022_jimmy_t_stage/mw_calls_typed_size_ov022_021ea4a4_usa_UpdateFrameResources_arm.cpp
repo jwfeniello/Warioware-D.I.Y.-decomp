@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define JimmyTStage_UpdateWonLifeOutro ov022_021ea4a4_usa_UpdateFrameResources
-#define SetAnimationIfChanged target_0200aa6c
+#define SetSpriteAnimationIfChanged target_0200aa6c
 #define JimmyTStage_ShowTopFrame target_021eb1f8
 #define JimmyTStage_ShowBottomFrame target_021eb180
 /* NAMES END */
@@ -8,7 +8,7 @@
 
 extern "C" {
 extern JimmyTStep gJimmyTWonLifeSteps[];
-void SetAnimationIfChanged(SpriteImage *, int);
+void SetSpriteAnimationIfChanged(SpriteImage *, int);
 }
 
 /* Hook updateWonLifeOutro: Jimmy is bald for a moment while the afro comes
@@ -27,11 +27,11 @@ extern "C" void JimmyTStage_UpdateWonLifeOutro(JimmyTStage *stage, int time) {
   JimmyTStage_ShowBottomFrame(stage, bottom);
   if (tick > 45) {
     StageSprite *note = &stage->lifeNotes[stage->play.lives];
-    SetAnimationIfChanged(&note->image, JIMMY_SEQUENCE_NOTE);
+    SetSpriteAnimationIfChanged(&note->image, JIMMY_SEQUENCE_NOTE);
     JimmyTStage_ShowTopFrame(stage, top, 0, 1);
   } else if (tick > 15) {
     StageSprite *note = &stage->lifeNotes[stage->play.lives];
-    SetAnimationIfChanged(&note->image, JIMMY_SEQUENCE_NOTE_APPEARS);
+    SetSpriteAnimationIfChanged(&note->image, JIMMY_SEQUENCE_NOTE_APPEARS);
     JimmyTStage_ShowTopFrame(stage, top, 0, 0);
   } else
     JimmyTStage_ShowTopFrame(stage, top, 0, 0);

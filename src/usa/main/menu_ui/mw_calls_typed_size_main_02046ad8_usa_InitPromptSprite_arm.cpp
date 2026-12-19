@@ -2,7 +2,7 @@
 #define ConstructEventProc main_02046ad8_usa_InitPromptSprite
 #define gNoCallback target_020bfc00
 #define ConstructImageBuffer target_01ff81c4
-#define InitSoundHandle target_02005b54
+#define ConstructSoundPlayer target_02005b54
 #define gEventProcVtable target_020c2860
 #define ConstructDisplayContainer target_0200fe84
 #define ConstructSavingWindow target_02039e10
@@ -13,7 +13,7 @@ typedef unsigned char u8;
 struct TextFlags {
   u8 a : 1, b : 1, c : 1, d : 1, e : 1, reserved : 3;
 };
-extern "C" void ConstructImageBuffer(CanvasSurface *), InitSoundHandle(u8 *);
+extern "C" void ConstructImageBuffer(CanvasSurface *), ConstructSoundPlayer(u8 *);
 extern "C" {
 /* CEventProc's vtable. */
 extern u8 gEventProcVtable[];
@@ -29,7 +29,7 @@ extern "C" EventProc *ConstructEventProc(EventProc *proc) {
   proc->list.vtable = gEventProcVtable;
   ConstructImageBuffer(&proc->image);
   ConstructSavingWindow(&proc->sprite);
-  InitSoundHandle(proc->sound);
+  ConstructSoundPlayer(proc->sound);
   proc->waiting = 1;
   proc->delayFrames = 0;
   proc->promptTiles = 0;

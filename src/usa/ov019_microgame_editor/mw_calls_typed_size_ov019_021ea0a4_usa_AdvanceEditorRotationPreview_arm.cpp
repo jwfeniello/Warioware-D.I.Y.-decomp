@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AdvanceEditorRotationPreview ov019_021ea0a4_usa_AdvanceEditorRotationPreview
-#define ClampUnsigned_021e389c target_021e389c
+#define ClampRuleValue target_021e389c
 #define ReadRuleBits target_0202d690
 #define gMicrogameEditorCallbacks target_0220b5e0
 #define gRandom target_01ffe200
@@ -36,7 +36,7 @@ struct PanelObject {
 extern "C" {
 extern Action gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
 extern u8 gRandom[];      /* probably a random generator (RandomState) */
-int ClampUnsigned_021e389c(int, int, int), ReadRuleBits(u8 *, int, int),
+int ClampRuleValue(int, int, int), ReadRuleBits(u8 *, int, int),
     RandomRangeInclusive_01ff80b4(u8 *, int, int);
 }
 
@@ -68,7 +68,7 @@ extern "C" void AdvanceEditorRotationPreview(MicrogameEditor *editor) {
       editor->spriteF6D0.elapsed = 0;
       break;
     case EDITOR_GO_SPEED:
-      mode = ClampUnsigned_021e389c(
+      mode = ClampRuleValue(
           ReadRuleBits(editor->editingRule.actions[editor->actionIndex].bits,
                        DIRECTION_MODE_BIT, 2),
           0U, 2U);
@@ -77,7 +77,7 @@ extern "C" void AdvanceEditorRotationPreview(MicrogameEditor *editor) {
         editor->angle = 0;
         break;
       case DIRECTION_FIXED:
-        editor->angle = DIRECTION_ANGLE(ClampUnsigned_021e389c(
+        editor->angle = DIRECTION_ANGLE(ClampRuleValue(
             ReadRuleBits(editor->editingRule.actions[editor->actionIndex].bits,
                          DIRECTION_BIT, 4),
             0U, 7U));

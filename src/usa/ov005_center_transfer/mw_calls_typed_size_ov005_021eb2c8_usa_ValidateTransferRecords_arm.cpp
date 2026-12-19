@@ -1,10 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RequestThemeText ov005_021eb2c8_usa_ValidateTransferRecords
 #define ParseNumberText target_021dea28
-#define GetTransferContext_020263b8 target_020263b8
+#define GetTransferHolder target_020263b8
 #define MatchesFilePattern target_021deaa8
+#define str_CT000_txt target_02203b74
 #define ClearThemeShelves target_021f0c44
-#define SetTransferRequest16C target_020267b0
+#define Transfer_RequestFile target_020267b0
 /* NAMES END */
 #include "wwdiy/center_calls.h"
 
@@ -12,11 +13,11 @@
 #define kReadThemeText gCenterSteps[366]  /* 021eb3ec */
 extern "C" {
 extern unsigned char *gCenterWork;
-int GetTransferContext_020263b8(), MatchesFilePattern(CenterNdFile *, unsigned char *pattern),
+int GetTransferHolder(), MatchesFilePattern(CenterNdFile *, unsigned char *pattern),
     ParseNumberText(unsigned char *text);
-extern unsigned char target_02203b74[];            /* "CT000.txt" */
+extern unsigned char str_CT000_txt[];            /* "CT000.txt" */
 void ClearThemeShelves(CenterScene *);
-void SetTransferRequest16C(int worker, CenterNdFile *file, unsigned char *text, int size); /* downloads a file */
+void Transfer_RequestFile(int worker, CenterNdFile *file, unsigned char *text, int size); /* downloads a file */
 }
 /* Fields of CenterStore as offsets of CenterWork. */
 #define THEME (*(int *)(gCenterWork + 0xf94))
@@ -29,7 +30,7 @@ void SetTransferRequest16C(int worker, CenterNdFile *file, unsigned char *text, 
  * name, size and number, the theme's list of games; else the themes are
  * dropped. Downloads the text of the next theme. */
 extern "C" void RequestThemeText(CenterScene *scene) {
-  int worker = GetTransferContext_020263b8();
+  int worker = GetTransferHolder();
   int bad = 0;
   for (int i = 0; i < THEME_COUNT; i++) {
     CenterNdFile *textFile = THEME_TEXT_FILES + i;
@@ -38,7 +39,7 @@ extern "C" void RequestThemeText(CenterScene *scene) {
       bad = 1;
       break;
     }
-    if (!MatchesFilePattern(textFile, target_02203b74)) {
+    if (!MatchesFilePattern(textFile, str_CT000_txt)) {
       bad = 1;
       break;
     }
@@ -53,7 +54,7 @@ extern "C" void RequestThemeText(CenterScene *scene) {
     ClearThemeShelves(scene);
   int theme = THEME;
   if (theme < THEME_COUNT) {
-    SetTransferRequest16C(worker, THEME_TEXT_FILES + theme, THEME_TEXTS + theme * CENTER_THEME_TEXT,
+    Transfer_RequestFile(worker, THEME_TEXT_FILES + theme, THEME_TEXTS + theme * CENTER_THEME_TEXT,
                           CENTER_THEME_TEXT - 4);
   }
   scene->requestStep = kReadThemeText;

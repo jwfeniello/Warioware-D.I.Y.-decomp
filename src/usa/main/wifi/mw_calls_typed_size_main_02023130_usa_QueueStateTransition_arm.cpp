@@ -4,7 +4,7 @@
 #define gTransferLevelPaths target_020b7a7c
 #define GetLastConnectionState target_0202324c
 #define LookupLevelMoveStart target_02023050
-#define UpdateStateBusyFlag target_020262cc
+#define UpdateLevelBusy target_020262cc
 /* NAMES END */
 #include "wwdiy/transfer_worker.h"
 
@@ -25,7 +25,7 @@ extern "C" {
 extern LevelPaths gTransferLevelPaths;
 int GetLastConnectionState(TransferWorker *);
 TransferStep LookupLevelMoveStart(TransferWorker *, int, int);
-void AppendQueuedLevel(TransferWorker *, int), UpdateStateBusyFlag(TransferWorker *);
+void AppendQueuedLevel(TransferWorker *, int), UpdateLevelBusy(TransferWorker *);
 }
 
 /* Queues a move from the last queued level to `target`: through the
@@ -56,6 +56,6 @@ extern "C" int QueueStateTransition(TransferWorker *worker, int target) {
   }
   if (!found)
     return 0;
-  UpdateStateBusyFlag(worker);
+  UpdateLevelBusy(worker);
   return 1;
 }

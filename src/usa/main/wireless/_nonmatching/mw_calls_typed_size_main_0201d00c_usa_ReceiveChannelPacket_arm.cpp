@@ -1,105 +1,121 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ReceiveChannelPacket main_0201d00c_usa_ReceiveChannelPacket
+#define ReceiveMpPacket main_0201d00c_usa_ReceiveChannelPacket
+#define QueueMpWindowDoneRecord target_0201bde8
 #define MpAssertFailed target_0201856c
-#define EnqueueChannelPacketRecord target_0201bde8
 #define GetPacketType target_0201d344
-#define GetPacketHighByte target_0201d360
-#define GetPacketNibble target_0201d380
-#define GetPendingByteCount target_02018be8
+#define GetMpPacketNumber target_0201d360
+#define GetMpPacketPort target_0201d380
+#define GetMpBytesLeft target_02018be8
 #define AdvanceMpRecvWindow target_0201ce00
-#define gMpMgr target_021a2b34
 #define GetMpParentPacketSize target_0201d3ec
 #define GetMpChildPacketSize target_0201d454
 #define HandleMpRecord target_0201c1dc
 #define ResetMpHandle target_020186dc
 #define CloseChannelSlotsForOwner target_02019e10
+#define gMpMgr target_021a2b34
 /* NAMES END */
-typedef unsigned char u8; typedef unsigned short u16; typedef unsigned int u32;
-struct Chan;
-struct ChanVtbl { void *p0, *p4, *p8, *pc; void (*receive)(Chan *, u8 *, int, int); };
-struct Chan {
-    ChanVtbl *vtbl; u8 pad04[8]; int xc; int x10; u32 x14; int x18; u32 x1c; u8 x20; u8 x21;
-    u8 pad22[6]; int x28; int x2c; int x30; u8 x34;
-};
-struct Global { u8 pad[0x24]; u8 x24; u8 pad25[3]; int x28; };
-#define SLOT(s, i) (((Chan **)((s) + 0x16d4))[i])
-extern "C" Global *gMpMgr;
-extern "C" int GetMpParentPacketSize(u8 *);
-extern "C" int GetMpChildPacketSize(u8 *);
-extern "C" void MpAssertFailed(int, ...);
-extern "C" void GetPacketType(u8 *, int);
-extern "C" int GetPacketHighByte(u8 *, int);
-extern "C" int GetPacketNibble(u8 *, int);
-extern "C" int GetPendingByteCount(Chan *);
-extern "C" void HandleMpRecord(u8 *, u8 *, int);
-extern "C" void EnqueueChannelPacketRecord(u8 *, Chan *);
-extern "C" void AdvanceMpRecvWindow(u8 *, Chan *, int);
-extern "C" void ResetMpHandle(Chan *);
-extern "C" void CloseChannelSlotsForOwner(u8 *, Chan *);
+#include "wwdiy/multiplayer_calls.h"
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
 
-extern "C" void ReceiveChannelPacket(u8 *s, int idx, u8 *pkt, int len)
+extern "C" int GetMpParentPacketSize(MpSRMgr *);
+extern "C" int GetMpChildPacketSize(MpSRMgr *);
+extern "C" void GetPacketType(const u8 *packet, int reverseBytes);
+extern "C" int GetMpPacketNumber(const u8 *packet, int reverseBytes);
+extern "C" int GetMpPacketPort(const u8 *packet, int reverseBytes);
+extern "C" int GetMpBytesLeft(MpRecvHandle *);
+extern "C" void HandleMpRecord(MpSRMgr *, u8 *record, int aid);
+extern "C" void QueueMpWindowDoneRecord(MpSRMgr *, MpRecvHandle *);
+extern "C" void AdvanceMpRecvWindow(MpSRMgr *, MpRecvHandle *, int window);
+extern "C" void ResetMpHandle(MpRecvHandle *);
+extern "C" void CloseChannelSlotsForOwner(MpSRMgr *, MpRecvHandle *);
+
+/* MpAssertFailed with more arguments than it takes: what the registers hold
+ * at that place. */
+#define CheckFailedWith ((void (*)(int, ...))MpAssertFailed)
+#define MP_WINDOW_PACKETS 0x100
+/* The receivers' slot 4: take one packet (data, size, number in the
+ * window). */
+typedef void (*ReceivePacket)(MpRecvHandle *receiver, u8 *data, int size, int packet);
+#define RECEIVE(receiver) ((ReceivePacket)(receiver)->base.vtable->hasDataToSend)
+
+/* Takes one packet that arrived from system `aid`. The header says which
+ * port it is for, its number in the window and (from a parent) which AIDs
+ * it is for. On a record port it goes to the manager's receiver for that
+ * system; a complete record is carried out and the receiver made ready for
+ * the next. On a user port it goes to the claimed receiver for that system
+ * and port, which leaves the list when its transfer is complete. A full
+ * window is confirmed with an MP_RECORD_9. */
+extern "C" void ReceiveMpPacket(MpSRMgr *manager, int aid, u8 *packet, int length)
 {
-    Global *g = gMpMgr;
-    int isZero = idx == 0;
-    int total = isZero ? GetMpParentPacketSize(s) : GetMpChildPacketSize(s);
-    int hdr = isZero ? 4 : 2;
-    int mult = isZero ? g->x24 + 1 : 1;
-    int skip = g->x28 * mult;
-    int size = total - (skip + hdr);
-    u8 *body = pkt + hdr;
-    if (total != len) MpAssertFailed(0x1162, body, 0, skip + hdr);
-    u32 mask;
-    int arg, type;
-    if (isZero) {
-        GetPacketType(pkt, 0);
-        arg = GetPacketHighByte(pkt, 0);
-        mask = *(u16 *)(pkt + 2);
-        type = GetPacketNibble(pkt, 0);
+    MpMgr *session = gMpMgr;
+    int fromParent = aid == MP_PARENT_AID;
+    int total = fromParent ? GetMpParentPacketSize(manager) : GetMpChildPacketSize(manager);
+    int headerSize = fromParent ? 4 : 2;
+    int peerBlocks = fromParent ? session->field24 + 1 : 1;
+    int extraSize = session->perPeerSize * peerBlocks;
+    int size = total - (extraSize + headerSize);
+    u8 *body = packet + headerSize;
+    if (total != length) CheckFailedWith(0x1162, body, 0, extraSize + headerSize);
+    u32 destMask;
+    int number, port;
+    if (fromParent) {
+        GetPacketType(packet, 0);
+        number = GetMpPacketNumber(packet, 0);
+        destMask = *(u16 *)(packet + 2);
+        port = GetMpPacketPort(packet, 0);
     } else {
-        GetPacketType(pkt, 0);
-        arg = GetPacketHighByte(pkt, 0);
-        mask = 1;
-        type = GetPacketNibble(pkt, 0);
+        GetPacketType(packet, 0);
+        number = GetMpPacketNumber(packet, 0);
+        destMask = 1 << MP_PARENT_AID;
+        port = GetMpPacketPort(packet, 0);
     }
-    if (!(mask & (1 << s[4]))) return;
-    if (type == 0xd || type == 0xe) {
-        int isE = type == 0xe;
-        Chan *ch = (Chan *)((isE ? s + 0xf54 : s + 0x994) + idx * 0x5c);
-        ch->x10 = size;
-        ch->x1c = 0x100;
-        ch->vtbl->receive(ch, body + skip, size, arg);
-        if (ch->xc != 0 && !GetPendingByteCount(ch)) {
-            HandleMpRecord(s, (u8 *)ch + 0x3c, idx);
-            if (!isE) EnqueueChannelPacketRecord(s, ch);
-            AdvanceMpRecvWindow(s, ch, ch->x18);
-            if (ch->x20 == 0) MpAssertFailed(0x11c2);
-            ch->x21 = 1;
-            ResetMpHandle(ch);
+    if (!(destMask & (1 << manager->myAid))) return;
+    if (port == MP_PORT_RECORDS || port == MP_PORT_RECORDS_8_TO_10) {
+        int onPort14 = port == MP_PORT_RECORDS_8_TO_10;
+        MpSysRecvHandle *records =
+            (onPort14 ? manager->recordReceivers14 : manager->recordReceivers) + aid;
+        MpRecvHandle *receiver = &records->recv;
+        receiver->base.packetSize = size;
+        receiver->base.windowSize = MP_WINDOW_PACKETS;
+        RECEIVE(receiver)(receiver, body + extraSize, size, number);
+        if (receiver->base.progress != 0 && !GetMpBytesLeft(receiver)) {
+            HandleMpRecord(manager, records->data, aid);
+            if (!onPort14) QueueMpWindowDoneRecord(manager, receiver);
+            AdvanceMpRecvWindow(manager, receiver, receiver->base.window);
+            if (receiver->base.finished == 0) MpAssertFailed(0x11c2);
+            receiver->base.succeeded = 1;
+            ResetMpHandle(receiver);
             return;
         }
-        if (ch->x14 < ch->x1c) return;
-        if (isE) MpAssertFailed(0x11d1);
-        EnqueueChannelPacketRecord(s, ch);
+        if (receiver->base.packetIndex < receiver->base.windowSize) return;
+        if (onPort14) MpAssertFailed(0x11d1);
+        QueueMpWindowDoneRecord(manager, receiver);
         return;
     }
-    if ((u32)type > 0xc) return;
-    if (s[0x1515] == 0) return;
-    Chan *it = 0;
-    for (u32 i = 0; i < 16; i++) {
-        Chan *c = SLOT(s, i);
-        if (c != 0 && idx == c->x2c && type == c->x28) { it = c; break; }
+    if ((u32)port > MP_MAX_USER_PORT) return;
+    if (manager->field1515 == 0) return;
+    MpRecvHandle *receiver = 0;
+    for (u32 i = 0; i < MP_MAX_HANDLES; i++) {
+        MpRecvHandle *candidate = manager->receivers[i];
+        if (candidate != 0 && aid == candidate->aid && port == candidate->port) {
+            receiver = candidate;
+            break;
+        }
     }
-    if (it == 0 || it->x34 == 0) return;
-    it->x10 = size;
-    it->x1c = 0x100;
-    it->vtbl->receive(it, body + skip, size, arg);
-    if (it->xc != 0 && !GetPendingByteCount(it)) {
-        EnqueueChannelPacketRecord(s, it);
-        AdvanceMpRecvWindow(s, it, it->x18);
-        if (it->x20 == 0) MpAssertFailed(0x1206);
-        it->x21 = 1;
-        CloseChannelSlotsForOwner(s, it);
+    if (receiver == 0 || receiver->claimed == 0) return;
+    receiver->base.packetSize = size;
+    receiver->base.windowSize = MP_WINDOW_PACKETS;
+    RECEIVE(receiver)(receiver, body + extraSize, size, number);
+    if (receiver->base.progress != 0 && !GetMpBytesLeft(receiver)) {
+        QueueMpWindowDoneRecord(manager, receiver);
+        AdvanceMpRecvWindow(manager, receiver, receiver->base.window);
+        if (receiver->base.finished == 0) MpAssertFailed(0x1206);
+        receiver->base.succeeded = 1;
+        CloseChannelSlotsForOwner(manager, receiver);
         return;
     }
-    if (it->x14 >= it->x1c) EnqueueChannelPacketRecord(s, it);
+    if (receiver->base.packetIndex >= receiver->base.windowSize)
+        QueueMpWindowDoneRecord(manager, receiver);
 }

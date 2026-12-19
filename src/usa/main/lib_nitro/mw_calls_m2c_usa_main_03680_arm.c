@@ -19,7 +19,15 @@
 #define ClearIrqFlag_021d45aa main_02090e34_usa_m2c
 #define GX_DisableBankForLCDC main_02090e70_usa_m2c
 #define GetHeaderU16_04 main_02090f0c_usa_m2c
+#define disableBankForX_ target_02090cd0
 #define TakeAndProcessPendingFlags target_02090bf0
+#define ClearIrqFlag_021d45a2_bss_021d45a2 target_021d45a2
+#define ClearIrqFlag_021d45a4_bss_021d45a4 target_021d45a4
+#define ClearIrqFlag_021d45a6_bss_021d45a6 target_021d45a6
+#define ClearIrqFlag_021d45aa_bss_021d45aa target_021d45aa
+#define ClearIrqFlag_021d45ac_bss_021d45ac target_021d45ac
+#define ClearIrqFlag_021d45b2_bss_021d45b2 target_021d45b2
+#define ClearIrqFlag_021d45b4_bss_021d45b4 target_021d45b4
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -29,24 +37,24 @@ typedef unsigned char u8;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
  TakeAndProcessPendingFlags();
- target_02090cd0();
+ disableBankForX_();
 extern u16 target_021d45a0;
-extern u16 target_021d45a2;
-extern u16 target_021d45a4;
-extern u16 target_021d45a6;
+extern u16 ClearIrqFlag_021d45a2_bss_021d45a2;
+extern u16 ClearIrqFlag_021d45a4_bss_021d45a4;
+extern u16 ClearIrqFlag_021d45a6_bss_021d45a6;
 extern u16 target_021d45a8;
-extern u16 target_021d45aa;
-extern u16 target_021d45ac;
+extern u16 ClearIrqFlag_021d45aa_bss_021d45aa;
+extern u16 ClearIrqFlag_021d45ac_bss_021d45ac;
 extern u16 target_021d45ae;
 extern u16 target_021d45b0;
-extern u16 target_021d45b2;
-extern u16 target_021d45b4;
+extern u16 ClearIrqFlag_021d45b2_bss_021d45b2;
+extern u16 ClearIrqFlag_021d45b4_bss_021d45b4;
 extern u16 target_021d45b6;
 extern u16 target_021d45b8;
 
 void DisableMainExtPaletteAlt(void) {
     *(s32 *)0x04000000 &= ~0x80000000;
-    target_02090cd0(&target_021d45b0);
+    disableBankForX_(&target_021d45b0);
 }
 
 void DisableSubBgExtPalette(void) {
@@ -56,20 +64,20 @@ void DisableSubBgExtPalette(void) {
 
 void DisableMainDisplayCaptureAlt(void) {
     *(s32 *)0x04000000 &= ~0x40000000;
-    target_02090cd0(&target_021d45ae);
+    disableBankForX_(&target_021d45ae);
 }
 
 void ClearIrqFlag_021d45b4(void) {
-    target_02090cd0(&target_021d45b4);
+    disableBankForX_(&ClearIrqFlag_021d45b4_bss_021d45b4);
 }
 
 void ClearIrqFlag_021d45b2(void) {
-    target_02090cd0(&target_021d45b2);
+    disableBankForX_(&ClearIrqFlag_021d45b2_bss_021d45b2);
 }
 
 void DisableSubBgExtPaletteAlt(void) {
     *(s32 *)0x04001000 &= ~0x80000000;
-    target_02090cd0(&target_021d45b8);
+    disableBankForX_(&target_021d45b8);
 }
 
 u16 GetHeaderU16_14(void) {
@@ -77,19 +85,19 @@ u16 GetHeaderU16_14(void) {
 }
 
 void ClearIrqFlag_021d45a8(void) {
-    target_02090cd0(&target_021d45a8);
+    disableBankForX_(&target_021d45a8);
 }
 
 void ClearIrqFlag_021d45a6(void) {
-    target_02090cd0(&target_021d45a6);
+    disableBankForX_(&ClearIrqFlag_021d45a6_bss_021d45a6);
 }
 
 void ClearIrqFlag_021d45a4(void) {
-    target_02090cd0(&target_021d45a4);
+    disableBankForX_(&ClearIrqFlag_021d45a4_bss_021d45a4);
 }
 
 void ClearIrqFlag_021d45a2(void) {
-    target_02090cd0(&target_021d45a2);
+    disableBankForX_(&ClearIrqFlag_021d45a2_bss_021d45a2);
 }
 
 u16 GetHeaderU16_12(void) {
@@ -121,11 +129,11 @@ u16 GetHeaderU16_02(void) {
 
 void DisableSubObjExtPaletteAlt(void) {
     *(s32 *)0x04001000 &= ~0x40000000;
-    target_02090cd0(&target_021d45b6);
+    disableBankForX_(&target_021d45b6);
 }
 
 void ClearIrqFlag_021d45ac(void) {
-    target_02090cd0(&target_021d45ac);
+    disableBankForX_(&ClearIrqFlag_021d45ac_bss_021d45ac);
 }
 
 void SetDisplayBlendParams(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
@@ -140,11 +148,11 @@ void SetDisplayBlendParams(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
 }
 
 void ClearIrqFlag_021d45aa(void) {
-    target_02090cd0(&target_021d45aa);
+    disableBankForX_(&ClearIrqFlag_021d45aa_bss_021d45aa);
 }
 
 void GX_DisableBankForLCDC(void) {
-    target_02090cd0(&target_021d45a0);
+    disableBankForX_(&target_021d45a0);
 }
 
 u16 GetHeaderU16_04(void) {

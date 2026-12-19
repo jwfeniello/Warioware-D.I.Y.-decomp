@@ -2,21 +2,21 @@
 #define NineVoltStage_UpdateWonLifeOutro ov025_021ed17c_usa_m2c_records_members_sweep_sp2p4_natural
 #define NineVoltStage_UpdateSpeedUp ov025_021ed61c_usa_m2c_records_members_sweep_sp2p4_natural
 #define PlaySoundEffect target_02005ba4
-#define LoadTileResourceAt target_02008fac
+#define CopyWholeTilemap target_02008fac
 #define UpdateSpriteImageMatrix target_0200a90c
 #define SetControlVisibility target_0200ea20
-#define SetTrackTempoAndPitch target_021e42ec
-#define SetAnimationIfChanged target_0200aa6c
+#define SetSoundPlayTempo target_021e42ec
+#define SetSpriteAnimationIfChanged target_0200aa6c
 #define PushNineVoltBlock target_021efc74
 /* NAMES END */
 #include "wwdiy/nine_volt_stage.h"
 
 void PlaySoundEffect(unsigned char *handle, int sound);
-void LoadTileResourceAt(BgLayer *layer, int, BgLayer *tilemap);
+void CopyWholeTilemap(BgLayer *layer, int, BgLayer *tilemap);
 void UpdateSpriteImageMatrix(SpriteImage *image);
-void SetAnimationIfChanged(SpriteImage *image, int animation);
+void SetSpriteAnimationIfChanged(SpriteImage *image, int animation);
 void SetControlVisibility(StageSprite *sprite, int visible);
-void SetTrackTempoAndPitch(NineVoltStage *stage, unsigned char *handle);
+void SetSoundPlayTempo(NineVoltStage *stage, unsigned char *handle);
 void PushNineVoltBlock(NineVoltStage *stage);
 
 /* updateWonLifeOutro (slot 63): "1UP" is shown from tick 6, when the red sky
@@ -32,19 +32,19 @@ void NineVoltStage_UpdateWonLifeOutro(NineVoltStage *stage, int time) {
         UpdateSpriteImageMatrix(stage->message.image);
     }
     if ((stage->bossSky != 0) && (tick >= 6)) {
-        LoadTileResourceAt(&gMainBg2, 0, &stage->skyMain);
-        LoadTileResourceAt(&gSubBg2, 0, &stage->skySub);
+        CopyWholeTilemap(&gMainBg2, 0, &stage->skyMain);
+        CopyWholeTilemap(&gSubBg2, 0, &stage->skySub);
         stage->bossSky = 0;
     }
     if (tick < 76) {
         return;
     }
-    SetAnimationIfChanged(stage->livesLabel.image, (int)(short)(stage->play.lives + NINE_VOLT_SUB_LIFE_WON));
+    SetSpriteAnimationIfChanged(stage->livesLabel.image, (int)(short)(stage->play.lives + NINE_VOLT_SUB_LIFE_WON));
     if (stage->itemSoundPlayed != 0) {
         return;
     }
     PlaySoundEffect(stage->sound, NINE_VOLT_SOUND_ONE_UP);
-    SetTrackTempoAndPitch(stage, stage->sound);
+    SetSoundPlayTempo(stage, stage->sound);
     stage->itemSoundPlayed = 1;
 }
 
@@ -56,7 +56,7 @@ void NineVoltStage_UpdateSpeedUp(NineVoltStage *stage, int time) {
     tick = time >> 12;
     if ((stage->itemSoundPlayed == 0) && (tick >= 110)) {
         PlaySoundEffect(stage->sound, NINE_VOLT_SOUND_POWER_UP);
-        SetTrackTempoAndPitch(stage, stage->sound);
+        SetSoundPlayTempo(stage, stage->sound);
         stage->itemSoundPlayed = 1;
     }
     if (tick < 21) {

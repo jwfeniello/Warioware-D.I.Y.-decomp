@@ -3,7 +3,7 @@
 #define gCenterStepOpenWfcService target_02205bc8
 #define StartWifiDialogue target_022007c8
 #define gSound target_020ca010
-#define ResetMenuSoundState target_02005f8c
+#define StopMusic target_02005f8c
 #define SetSignalShown target_02201bec
 #define StartDisplayFade target_02012198
 #define SlideToPage target_021fbd50
@@ -21,7 +21,7 @@ extern "C" {
  * (1, 2) with Nintendo WFC, then runs `done`, or `failed`. */
 void StartWifiDialogue(CenterScene *, SceneCallback done, SceneCallback failed, int mode);
 extern unsigned char gSound[];
-void ResetMenuSoundState(unsigned char *sound, int frames);
+void StopMusic(unsigned char *sound, int frames);
 }
 
 /* "OK" in the Wi-Fi menu: the Warehouse and the NinSoft Store connect
@@ -41,7 +41,7 @@ extern "C" void ConfirmWfcMenu(CenterScene *scene) {
     SceneCallback done = kOpenWfcSettings;
     done.adjust -= SCENE_CALLBACK_ADJUST;
     scene->fade.done = done;
-    ResetMenuSoundState(gSound, 16);
+    StopMusic(gSound, 16);
     return;
   }
   case CENTER_WFC_FRIENDS:

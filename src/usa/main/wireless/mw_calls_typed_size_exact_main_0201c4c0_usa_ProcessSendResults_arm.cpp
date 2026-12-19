@@ -6,11 +6,11 @@
 #define DisableIrq target_02094b6c
 #define SetIrqDisableBit target_02094b80
 #define MpAssertFailed target_0201856c
-#define GetChannelEntryForType target_0201b4fc
+#define GetMpRecordSender target_0201b4fc
 #define AckMpSendWindow target_0201c868
-#define ClearChannelEntry target_0201c3ac
-#define ClearAllChannelEntries target_0201c3c8
-#define ComputeChannelMask target_0201c684
+#define ClearMpSendRequest target_0201c3ac
+#define ClearMpSendRequests target_0201c3c8
+#define GetMpDestMask target_0201c684
 /* NAMES END */
 #include "wwdiy/multiplayer.h"
 typedef unsigned int u32;
@@ -20,13 +20,13 @@ extern "C" u32 DisableIrq(void);
 extern "C" void SetIrqDisableBit(u32 state);
 extern "C" void MpAssertFailed(int line);
 extern "C" int IsSendSlotComplete(MpSendHandle *sender, u32 packet, u32 failed);
-extern "C" MpSysSendHandle *GetChannelEntryForType(MpSRMgr *manager, u32 port);
+extern "C" MpSysSendHandle *GetMpRecordSender(MpSRMgr *manager, u32 port);
 extern "C" void AckMpSendWindow(MpSRMgr *manager, MpSendHandle *sender, int aidMask, u32 window);
-extern "C" void ClearChannelEntry(MpSRMgr *manager, MpSendRequest *request);
-extern "C" void ClearAllChannelEntries(MpSRMgr *manager);
+extern "C" void ClearMpSendRequest(MpSRMgr *manager, MpSendRequest *request);
+extern "C" void ClearMpSendRequests(MpSRMgr *manager);
 extern "C" void RemoveOwnedChannelEntries(MpSRMgr *manager, MpSendHandle *sender, int notify);
 extern "C" void ReleaseChannelSlotByPointer(MpSRMgr *manager, MpSendHandle *sender);
-extern "C" u32 ComputeChannelMask(MpSRMgr *manager, u32 destMask, u32 doneMask);
+extern "C" u32 GetMpDestMask(MpSRMgr *manager, u32 destMask, u32 doneMask);
 
 /* Holds the interrupt state; the empty constructor and destructor keep
  * the frame layout of the retail code. */
@@ -69,7 +69,7 @@ extern "C" void ProcessSendResults(MpSRMgr *manager) {
         if (sender != 0 && IsSendSlotComplete(sender, request->packet, request->failed) != 0) {
             u32 port = sender->port;
             if (!(port != MP_PORT_RECORDS && port != MP_PORT_RECORDS_8_TO_10)) {
-                MpRecord *record = GetChannelEntryForType(manager, port)->record;
+                MpRecord *record = GetMpRecordSender(manager, port)->record;
                 if (record != 0) {
                     u8 kind = record->kind;
                     int ok;
@@ -88,9 +88,9 @@ extern "C" void ProcessSendResults(MpSRMgr *manager) {
                 }
             }
         }
-        ClearChannelEntry(manager, request);
+        ClearMpSendRequest(manager, request);
     }
-    ClearAllChannelEntries(manager);
+    ClearMpSendRequests(manager);
     for (int j = 0; j < MP_MAX_HANDLES; j++) {
         MpSendHandle *o = manager->senders[j];
         if (o == 0)
@@ -100,7 +100,7 @@ extern "C" void ProcessSendResults(MpSRMgr *manager) {
             o->base.succeeded = 1;
             RemoveOwnedChannelEntries(manager, o, 0);
             ReleaseChannelSlotByPointer(manager, o);
-        } else if (ComputeChannelMask(manager, o->destMask, o->base.doneMask) == 0) {
+        } else if (GetMpDestMask(manager, o->destMask, o->base.doneMask) == 0) {
             RemoveOwnedChannelEntries(manager, o, 0);
             ReleaseChannelSlotByPointer(manager, o);
         }

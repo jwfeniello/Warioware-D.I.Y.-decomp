@@ -1,35 +1,36 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define FindObjectSlotIndex main_02030f50_usa_call
+#define FindFirstObjectArt main_02030f50_usa_call
 #define GetObjectSize main_02030fec_usa_call
 #define IsObjectSlotUsed target_02030964
 #define GetObjectArtFrameCount target_02031458
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/microgame_engine.h"
 
-extern int IsObjectSlotUsed();
-extern int GetObjectArtFrameCount();
+int IsObjectSlotUsed(u8 *game, int object);
+int GetObjectArtFrameCount(u8 *game, int object, int art);
 
-int  FindObjectSlotIndex(int a1, int a2)
+#define GAME_OBJECT(game, object) (&((SavedObject *)((game) + GAME_OBJECT_RECORDS))[object])
+
+/* An object's first art that has a picture, or -1 when there is none: the art
+ * the editors show the object with. */
+int FindFirstObjectArt(u8 *game, int object)
 {
-  int i;
+    int art;
 
-  for ( i = 0; i < 4; ++i )
-  {
-    if ( GetObjectArtFrameCount(a1, a2, i) != 0 )
-      return i;
-  }
-  return -1;
+    for (art = 0; art < MICROGAME_ARTS; ++art) {
+        if (GetObjectArtFrameCount(game, object, art) != 0) {
+            return art;
+        }
+    }
+    return -1;
 }
 
-int  GetObjectSize(int a1, unsigned int a2)
+/* The size of an object's art: (size + 1) * 16 pixels square. 0 as well when
+ * the object does not exist. */
+int GetObjectSize(u8 *game, int object)
 {
-  if ( IsObjectSlotUsed(a1, a2) )
-    return *(unsigned char *)(a1 + 136 * a2 + 45316);
-  else
+    if (IsObjectSlotUsed(game, object)) {
+        return GAME_OBJECT(game, object)->size;
+    }
     return 0;
 }

@@ -1,12 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FormatFriendCodeText ov005_021decc0_usa_glyph_copy
 #define CallAndReturnNonZero target_020265e0
-#define GetTransferContext_020263b8 target_020263b8
+#define GetTransferHolder target_020263b8
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 /* NAMES END */
 #define FRIEND_CODE_DIGITS 12
-extern int *GetTransferContext_020263b8();
+extern int *GetTransferHolder();
 extern int CallAndReturnNonZero();
 extern signed char *GetMessageString();
 extern unsigned char gMessageBank[];
@@ -23,7 +23,7 @@ void FormatFriendCodeText(signed char *text, int keyLow, int keyHigh)
   char code[16];
 
   wideDigits = (signed char *)GetMessageString(((unsigned int)gMessageBank), 0x1f);
-  GetTransferContext_020263b8();
+  GetTransferHolder();
   CallAndReturnNonZero((int)code, keyLow, keyHigh);
   i = 0;
   do {

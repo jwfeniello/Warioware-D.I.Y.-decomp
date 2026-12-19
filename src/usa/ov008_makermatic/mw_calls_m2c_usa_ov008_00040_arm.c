@@ -5,6 +5,7 @@
 #define OpenRecordMaker ov008_021e2974_usa_m2c
 #define gSaveManagerHigh target_021cad24
 #define RequestSceneMode target_02002298
+#define gWorkCreation target_021b5d24
 #define gSaveManager target_021a2d24
 #define gGraphicsLastTool target_020c0b5c
 #define gGraphicsEditColor target_021a2b78
@@ -28,7 +29,7 @@ extern unsigned char target_021a2cd4[];
 extern SaveManager gSaveManager;
 /* gSaveManager.workBuffers[1]: the creation being made, given to the
  * maker as SaveManagerHigh.writeRecord. */
-extern CreationHeader target_021b5d24;
+extern CreationHeader gWorkCreation;
 extern SaveManagerHigh gSaveManagerHigh;
 /* The graphics editor's tool and colour state, reset before a game or
  * comic maker opens. */
@@ -51,7 +52,7 @@ void OpenComicMaker(MakerMatic *scene) {
     gGraphicsLastTool = 1;
     gGraphicsEditColor = 0;
     gGraphicsColorPage = 0;
-    gSaveManagerHigh.writeRecord = &target_021b5d24;
+    gSaveManagerHigh.writeRecord = &gWorkCreation;
     RequestSceneMode(scene->base.manager, MAKERMATIC_SCENE_COMIC);
     target_021a2cd4[MAKER_SESSION_OPEN] = 1;
 }
@@ -61,7 +62,7 @@ void OpenGameMaker(MakerMatic *scene) {
     gGraphicsLastTool = 1;
     gGraphicsEditColor = 0;
     gGraphicsColorPage = 0;
-    gSaveManagerHigh.writeRecord = &target_021b5d24;
+    gSaveManagerHigh.writeRecord = &gWorkCreation;
     RequestSceneMode(scene->base.manager, MAKERMATIC_SCENE_GAME);
     target_021a2cd4[MAKER_SESSION_OPEN] = 1;
 }
@@ -69,7 +70,7 @@ void OpenGameMaker(MakerMatic *scene) {
 /* Opens the record maker (MAKERMATIC_CB_OPEN_RECORD_MAKER) likewise,
  * without the graphics reset. */
 void OpenRecordMaker(MakerMatic *scene) {
-    gSaveManagerHigh.writeRecord = &target_021b5d24;
+    gSaveManagerHigh.writeRecord = &gWorkCreation;
     RequestSceneMode(scene->base.manager, MAKERMATIC_SCENE_RECORD);
     target_021a2cd4[MAKER_SESSION_OPEN] = 1;
 }

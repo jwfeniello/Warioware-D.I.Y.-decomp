@@ -2,6 +2,7 @@
 #define PressRandomInstrumentButton ov018_021df614_usa_Function
 #define PushShownMotionKeyframe target_0200d75c
 #define PushMotionKeyframe target_0200d78c
+#define gNoteEditorCallbacks target_02207820
 #define ClearMotion target_0200d814
 #define gRandom target_01ffe200
 #define RandomRangeInclusive_01ff8090 target_01ff8090
@@ -22,7 +23,7 @@ extern "C" {
 extern u8 gTypeInfoCDisplayObject[];
 extern u8 gTypeInfoCSprite[];
 extern u8 gRandom[];
-extern u8 target_02207820[];
+extern u8 gNoteEditorCallbacks[];
 void *DynamicCast(void *p, void *from, void *to, int a);
 void SetEntryAnimation(void *p, int a, int b);
 u32 RandomRangeInclusive_01ff8090(void *rng, int lo, int hi);
@@ -110,8 +111,8 @@ extern "C" void PressRandomInstrumentButton(Scene *self, void *obj)
         PushMotionKeyframe(w + 0x24, 0x3c, (s16)(base + 0x77), x, y, 0, 9);
         PushShownMotionKeyframe(w + 0x24, 0x50, (s16)(base + 0x78), x, y, 3);
         PushMotionKeyframe(w + 0x24, 0x6e, -1, (s16)(x + 0x30), 0xd0, 0, 8);
-        FLD(w, 0xa4, u32) = FLD(target_02207820, 0x418, u32);
-        FLD(w, 0xa8, u32) = FLD(target_02207820, 0x41c, u32);
+        FLD(w, 0xa4, u32) = FLD(gNoteEditorCallbacks, 0x418, u32);
+        FLD(w, 0xa8, u32) = FLD(gNoteEditorCallbacks, 0x41c, u32);
         SetControlVisibility((u8 *)self + 0x3988, 0);
     } else {
         s32 r;
@@ -132,8 +133,8 @@ extern "C" void PressRandomInstrumentButton(Scene *self, void *obj)
         PushAnimationKeyframe(w + 0x24, 0x3c, (s16)(base + 0x77), x, y, 0, 9, 0x4f);
         PushShownMotionKeyframe(w + 0x24, 0x50, (s16)(base + 0x78), x, y, 3);
         PushMotionKeyframe(w + 0x24, 0x6e, -1, (s16)(x + 0x30), 0xd0, 0, 8);
-        FLD(w, 0xa4, u32) = FLD(target_02207820, 0x2a0, u32);
-        FLD(w, 0xa8, u32) = FLD(target_02207820, 0x2a4, u32);
+        FLD(w, 0xa4, u32) = FLD(gNoteEditorCallbacks, 0x2a0, u32);
+        FLD(w, 0xa8, u32) = FLD(gNoteEditorCallbacks, 0x2a4, u32);
         SetControlVisibility((u8 *)self + 0x7df0, 0);
     }
 }

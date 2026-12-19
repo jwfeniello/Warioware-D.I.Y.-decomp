@@ -5,12 +5,12 @@
 #define OperatorNewArray main_0200285c_usa_m2c
 #define AllocWithFlags main_02002730_usa_m2c
 #define OperatorDelete_02002878 main_02002878_usa_m2c
-#define CallWithInterruptsDisabled_020026b8 target_020026b8
+#define AllocLocked target_020026b8
 #define FreeHeapLocked target_0200274c
 #define MI_CpuFill8 target_0209561c
 #define NNS_FndAllocFromExpHeapEx target_02087ec8
 /* NAMES END */
-int CallWithInterruptsDisabled_020026b8();
+int AllocLocked();
 void FreeHeapLocked();
 void MI_CpuFill8();
 int NNS_FndAllocFromExpHeapEx();
@@ -48,7 +48,7 @@ void OperatorNew(unsigned int size) {
     } else {
         fromTop = 0;
     }
-    CallWithInterruptsDisabled_020026b8(size, fromTop, 0);
+    AllocLocked(size, fromTop, 0);
 }
 
 /* operator delete[]; the block passes through in its register. */
@@ -65,7 +65,7 @@ void OperatorNewArray(unsigned int size) {
     } else {
         fromTop = 0;
     }
-    CallWithInterruptsDisabled_020026b8(size, fromTop, 0);
+    AllocLocked(size, fromTop, 0);
 }
 
 /* Allocates from the main heap and zeroes the block when `clear` is set. */
@@ -77,7 +77,7 @@ void AllocWithFlags(unsigned int size, int clear) {
     } else {
         fromTop = 0;
     }
-    CallWithInterruptsDisabled_020026b8(size, fromTop, clear);
+    AllocLocked(size, fromTop, clear);
 }
 
 /* operator delete. */

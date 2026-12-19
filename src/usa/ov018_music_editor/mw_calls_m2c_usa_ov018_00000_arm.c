@@ -8,6 +8,7 @@
 #define MoveDisplayObjectTo target_0200f084
 #define InitNoteEditorScene target_021e2770
 #define ReleaseSoundEditorResources_021e47a4 target_021e47a4
+#define gMusicEditorMode target_020c0b57
 #define SetEntryAnimation target_02011960
 #define StartSceneBase target_0203566c
 #define gMusicEditTrack target_021a2c48
@@ -24,7 +25,7 @@ typedef unsigned char u8;
  ReleaseSoundEditorResources_021e47a4();
 extern s32 target_021a2be4; /* pattern to copy a track from, or -1 */
 extern s32 gMusicEditTrack;
-extern u8 target_020c0b57;
+extern u8 gMusicEditorMode;
 
 /* Clamps *value to the range min..max. */
 void ClampInt_021de4e0(s32 *value, s32 min, s32 max) {
@@ -42,12 +43,12 @@ void SlideInList529C(NoteEditor *editor) {
 }
 
 /* Initializes the prompt controls, resets some editor globals (track 0,
- * target_021a2be4 = -1, target_020c0b57 = 1) and calls InitNoteEditorScene. */
+ * target_021a2be4 = -1, gMusicEditorMode = 1) and calls InitNoteEditorScene. */
 void ResetMusicSceneGlobalsAndInit(NoteEditor *editor) {
     StartSceneBase();
     gMusicEditTrack = 0;
     target_021a2be4 = -1;
-    target_020c0b57 = 1;
+    gMusicEditorMode = 1;
     InitNoteEditorScene(editor);
 }
 

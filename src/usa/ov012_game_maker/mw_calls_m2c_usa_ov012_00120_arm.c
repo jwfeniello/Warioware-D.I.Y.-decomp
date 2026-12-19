@@ -3,6 +3,7 @@
 #define CopyWorkGameWinConditions ov012_021ea0ec_usa_m2c
 #define CopyWorkGameRules ov012_021ea0a0_usa_m2c
 #define CopyWorkGameSong ov012_021ea080_usa_m2c
+#define gWorkCreation target_021b5d24
 #define gEditLock target_021a2c24
 #define CopyGameSong target_0202fe9c
 #define CopyGameRules target_0202fec0
@@ -16,7 +17,7 @@ typedef int s32;
 s32 CopyGameSong();
 s32 CopyGameRules();
 s32 CopyGameWinConditions();
-extern s32 target_021b5d24; /* gSaveManager.workBuffers[1] (wwdiy/save.h) */
+extern s32 gWorkCreation; /* gSaveManager.workBuffers[1] (wwdiy/save.h) */
 extern SaveManagerHigh gSaveManagerHigh;
 extern s32 gEditLock;
 /* data_021c5d24, gSaveManager + 0x23000 (SaveManager.savedCopy in
@@ -48,13 +49,13 @@ s32 IsMakerTitleLocked(void) {
 /* Copy one block of the game (the win conditions at 0xE5B9, the rules at
  * 0xBB89, the song at 0xB95A) between workBuffers[1] and data_021c5d24. */
 void CopyWorkGameWinConditions(void) {
-    CopyGameWinConditions(&target_021b5d24, target_021c5d24);
+    CopyGameWinConditions(&gWorkCreation, target_021c5d24);
 }
 
 void CopyWorkGameRules(void) {
-    CopyGameRules(&target_021b5d24, target_021c5d24);
+    CopyGameRules(&gWorkCreation, target_021c5d24);
 }
 
 void CopyWorkGameSong(void) {
-    CopyGameSong(&target_021b5d24, target_021c5d24);
+    CopyGameSong(&gWorkCreation, target_021c5d24);
 }

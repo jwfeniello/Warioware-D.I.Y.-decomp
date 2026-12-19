@@ -1,50 +1,50 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ScriptCmdIfCompare main_02049d00_usa_BranchOnIntegerComparison
-#define ReadScriptOperator target_0204d3b4
 #define ReadScriptS32 target_0204ce94
 #define gScriptCommand target_021cc998
+#define ReadScriptOperator target_0204d3b4
 #define ReadScriptBoolean target_0204c52c
 #define ReadScriptU8 target_0204c6d4
 #define JumpToScriptLabel target_02034f04
 #define gTutorialScript target_021cc990
 /* NAMES END */
-#include "generated/script_command.h"
-extern "C" {
-void ReadScriptOperator(u8 *, signed char *, const u8 *);
-}
+#include "wwdiy/script_commands.h"
 
-extern "C" int ScriptCmdIfCompare(u8 *script) {
+/* SCRIPT_OP_IF_COMPARE: jumps to a label when the comparison of two integers comes
+ * out as expected. Operands: a, the operator's character (= ! < >), b, [expected],
+ * label. */
+extern "C" int ScriptCmdIfCompare(EventProc *proc) {
   u8 *command = (u8 *)&gScriptCommand;
-  int lhs = 0;
-  int rhs = 0;
-  signed char op = 0;
+  int a = 0;
+  int b = 0;
+  signed char operation = 0;
   u8 label = 0;
   u8 expected = 1;
-  ReadScriptS32(script, &lhs, command + 4);
-  ReadScriptOperator(script, &op, command + 12);
-  ReadScriptS32(script, &rhs, command + 20);
-  ReadScriptBoolean(script, &expected, command + 28);
-  ReadScriptU8(script, &label, command + 36);
+  ReadScriptS32(proc, &a, SCRIPT_OPERAND(command, 0));
+  ReadScriptOperator(proc, &operation, SCRIPT_OPERAND(command, 1));
+  ReadScriptS32(proc, &b, SCRIPT_OPERAND(command, 2));
+  ReadScriptBoolean(proc, &expected, SCRIPT_OPERAND(command, 3));
+  ReadScriptU8(proc, &label, SCRIPT_OPERAND(command, 4));
   bool result;
-  switch (op) {
+  switch (operation) {
   case '=':
-    result = lhs == rhs;
+    result = a == b;
     break;
   case '!':
-    result = lhs != rhs;
+    result = a != b;
     break;
   case '<':
-    result = lhs < rhs;
+    result = a < b;
     break;
   case '>':
-    result = lhs > rhs;
+    result = a > b;
     break;
   default:
     result = !expected;
     break;
   }
-  if (result == expected && label != 255) {
-    JumpToScriptLabel(gTutorialScript, label, 0);
+  if (result == expected && label != EVENT_SCRIPT_NO_LABEL) {
+    JumpToScriptLabel(&gTutorialScript, label, 0);
     return 0;
   }
   return 1;

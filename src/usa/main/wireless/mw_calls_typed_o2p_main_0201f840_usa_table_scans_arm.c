@@ -3,7 +3,7 @@
 #define RaiseMpError target_0201ef74
 #define WM_StartScan target_0209f268
 #define MpAssertFailed target_0201856c
-#define Wireless_HandleScanResult target_02020104
+#define Wireless_OnScan target_02020104
 #define WM_GetDispersionScanPeriod target_0209ebfc
 #define IsMpScanning target_0201ef4c
 /* NAMES END */
@@ -21,7 +21,7 @@ u16 WM_GetDispersionScanPeriod(void);
 u8 IsMpScanning(MpMgr *);
 void MpAssertFailed(s32);
 void RaiseMpError(MpMgr *, s32);
-void Wireless_HandleScanResult(void *);
+void Wireless_OnScan(void *);
 
 #define WM_GET_ALLOWED_CHANNEL_BEFORE_INIT 0x8000
 #define WM_ERRCODE_OPERATING 2
@@ -29,7 +29,7 @@ void Wireless_HandleScanResult(void *);
 /* Step handler for SCANNING -> SCANNING (also called on entering
  * SCANNING): scans the next allowed channel after the last one (1-16,
  * wrapping) with WM_StartScan, results going to
- * Wireless_HandleScanResult. Returns 1 while the scan runs (scanning is
+ * Wireless_OnScan. Returns 1 while the scan runs (scanning is
  * set), 2 after raising MP_ERROR_FATAL (no channel allowed) or
  * MP_ERROR_WM_FAILED. A scan must not be running already (assertion). */
 s32 MpStepStartScan(MpMgr *session) {
@@ -60,7 +60,7 @@ s32 MpStepStartScan(MpMgr *session) {
     param->maxChannelTime = WM_GetDispersionScanPeriod();
     session->scanParam->scanBuffer = session->scanBuffer;
     session->scanning = 1;
-    if (WM_StartScan(Wireless_HandleScanResult, session->scanParam) == WM_ERRCODE_OPERATING) {
+    if (WM_StartScan(Wireless_OnScan, session->scanParam) == WM_ERRCODE_OPERATING) {
       return 1;
     }
     session->scanning = 0;

@@ -1,9 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SaveLessonProgress main_0204e84c_usa_ShowSceneProgressPrompt
+#define StartSaveJob target_0203a2dc
 #define gSaveManager target_021a2d24
 #define gEventSceneCallbacks target_020c28d0
 #define gLessonSaveJobs target_020b86b4
-#define gTutorialScript target_021cc990
 #define gMessageBank target_021a2760
 #define gNoCallback target_020bfc00
 #define GetMessageString target_0200c3cc
@@ -12,49 +12,55 @@
 #define GetLessonProgress target_0202a4b4
 #define SetLessonProgress target_0202a4a0
 #define SetSpriteAnimationIndex target_0200aa2c
-#define StartSaveJob target_0203a2dc
 #define PlaySoundEffect target_02005ba4
+#define gTutorialScript target_021cc990
 /* NAMES END */
-#include "generated/member_callback.h"
-typedef unsigned char u8;
-struct EntryList {
-  int entries[3];
-};
-struct ScriptProgress {
-  u8 pad[0xe0];
-  int group, item, level;
+#include "wwdiy/canvas.h"
+#include "wwdiy/script_commands.h"
+
+#define MESSAGE_SAVING 3           /* "Saving!" */
+#define SAVING_FIRST_TILE 0x300
+#define SAVING_PICTURE 41          /* of the window's sprite */
+#define SOUND_SAVING 88
+struct SaveJobs {
+  int jobs[3];                     /* StartSaveJob's job, by enum SaveKind */
 };
 extern "C" {
-extern EntryList gLessonSaveJobs;
-extern ScriptProgress gTutorialScript;
+extern SaveJobs gLessonSaveJobs;
 extern u8 gMessageBank[], gSaveManager[];
-extern MemberCallbackRecord gEventSceneCallbacks[], gNoCallback;
-const char *GetMessageString(u8 *, int);
-void SizePromptToText(u8 *, u8 *, const char *, int, int, int, int, int),
-    ShowPromptPlain(u8 *, u8 *, MemberCallbackRecord);
-int GetLessonProgress(u8 *, int, int);
-void SetLessonProgress(u8 *, int, int, int), SetSpriteAnimationIndex(u8 *, int),
-    StartSaveJob(u8 *, int), PlaySoundEffect(u8 *, int);
+extern SceneCallback gEventSceneCallbacks[], gNoCallback;
+const char *GetMessageString(u8 *banks, int message);
+/* (scene, tilemap, text, first character, margins and the area in tiles) */
+void SizePromptToText(EventScene *, void *tiles, const char *text, int firstTile, int, int, int, int);
+void ShowPromptPlain(EventScene *, MenuPromptSprite *control, SceneCallback onClose);
+int GetLessonProgress(u8 *save, int kind, int series);
+void SetLessonProgress(u8 *save, int kind, int series, int progress);
+void SetSpriteAnimationIndex(u8 *image, int animation);
+void StartSaveJob(MenuPromptSprite *sprite, int job);
+void PlaySoundEffect(u8 *player, int sound);
 }
 
-extern "C" void SaveLessonProgress(u8 *scene) {
-  EntryList list = gLessonSaveJobs;
-  const char *text = GetMessageString(gMessageBank, 3);
-  SizePromptToText(scene, scene + 0x24d8, text, 0x300, 1, 11, 12, 20);
-  MemberCallbackRecord close = gEventSceneCallbacks[10];
-  close.encodedThisAdjustment -= 112;
-  ShowPromptPlain(scene, scene + 0xb584, close);
-  ScriptProgress *progress = &gTutorialScript;
-  int level = progress->level;
-  if (level + 2 >
-      GetLessonProgress(gSaveManager, progress->group, progress->item))
-    SetLessonProgress(gSaveManager, progress->group, progress->item,
-                    (u8)(progress->level + 2));
-  SetSpriteAnimationIndex(scene + 0xb64c, 41);
-  MemberCallbackRecord next = gEventSceneCallbacks[5];
-  next.encodedThisAdjustment -= 112;
-  *(MemberCallbackRecord *)(scene + 0xb638) = next;
-  StartSaveJob(scene + 0xb584, list.entries[progress->group]);
-  PlaySoundEffect(scene + 0x120, 88);
-  *(MemberCallbackRecord *)(scene + 0x94) = gNoCallback;
+/* EVENT_CB_SAVE_PROGRESS: the lesson ended and another follows. Opens the window
+ * "Saving!" (message 3), raises the lesson progress of the series in the save to
+ * the lesson's number + 2, unless it was that far already (probably: the next
+ * lesson may be played now), and starts saving. EVENT_CB_SAVED closes the window,
+ * and then the stage fades out (EVENT_CB_FADE_AND_LEAVE). */
+extern "C" void SaveLessonProgress(EventScene *scene) {
+  SaveJobs saves = gLessonSaveJobs;
+  const char *text = GetMessageString(gMessageBank, MESSAGE_SAVING);
+  SizePromptToText(scene, &scene->promptFrame, text, SAVING_FIRST_TILE, 1, 11, 12, 20);
+  SceneCallback close = gEventSceneCallbacks[EVENT_CB_FADE_AND_LEAVE];
+  close.adjust -= SCENE_CALLBACK_ADJUST;
+  ShowPromptPlain(scene, &scene->savingSprite, close);
+  EventScriptState *script = &gTutorialScript;
+  int level = script->level;
+  if (level + 2 > GetLessonProgress(gSaveManager, script->kind, script->series))
+    SetLessonProgress(gSaveManager, script->kind, script->series, (u8)(script->level + 2));
+  SetSpriteAnimationIndex(scene->savingSprite.sprite.image, SAVING_PICTURE);
+  SceneCallback saved = gEventSceneCallbacks[EVENT_CB_SAVED];
+  saved.adjust -= SCENE_CALLBACK_ADJUST;
+  scene->savingSprite.sprite.done = saved;
+  StartSaveJob(&scene->savingSprite, saves.jobs[script->kind]);
+  PlaySoundEffect(scene->base.sounds[0], SOUND_SAVING);
+  scene->base.control.step = gNoCallback;
 }

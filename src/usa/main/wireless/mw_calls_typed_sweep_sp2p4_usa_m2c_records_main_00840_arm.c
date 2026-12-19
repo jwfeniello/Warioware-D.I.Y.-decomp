@@ -1,50 +1,33 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RequestChannelTransitionIfIdle main_0201dba4_usa_m2c_records_sweep_sp2p4_natural
-#define RequestChannelDrain main_0201dbf8_usa_m2c_records_sweep_sp2p4_natural
-#define QueueMpStates target_0201e300
+#define StartMpSession main_0201dba4_usa_m2c_records_sweep_sp2p4_natural
+#define StopMpSession main_0201dbf8_usa_m2c_records_sweep_sp2p4_natural
 #define MpAssertFailed target_0201856c
+#define QueueMpStates target_0201e300
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
+#include "wwdiy/multiplayer_calls.h"
 
-struct Data_RequestChannelTransitionIfIdle_arg0 {
-    u8 padding_0[9080];
-    u32 field_2378;
-    u8 padding_237c[67];
-    u8 field_23bf;
-};
-struct Data_RequestChannelDrain_arg0 {
-    u8 padding_0[9080];
-    u32 field_2378;
-    u8 padding_237c[67];
-    u8 field_23bf;
-    u8 field_23c0;
-};
-struct Data_QueueChannelTransition_arg0 {
-    u8 padding_0[9164];
-    u32 field_23cc;
-};
-s32 QueueMpStates(struct Data_QueueChannelTransition_arg0 *, s32);
-void MpAssertFailed(s32);
-
-void RequestChannelTransitionIfIdle(struct Data_RequestChannelTransitionIfIdle_arg0 *arg0) {
-    if ((arg0->field_23bf == 0) && (arg0->field_2378 == 0)) {
-
+/* Starts the session, which must be off: WM starts and goes to
+ * MP_STATE_IDLE, ready to be a parent or a child. */
+void StartMpSession(MpMgr *session)
+{
+    if (session->busy == 0 && session->state == MP_STATE_NONE) {
+        /* it is off */
     } else {
         MpAssertFailed(0x1556);
     }
-    if ((arg0->field_23bf == 0) && (arg0->field_2378 == 0)) {
-        QueueMpStates((struct Data_QueueChannelTransition_arg0 *) arg0, 3);
+    if (session->busy == 0 && session->state == MP_STATE_NONE) {
+        QueueMpStates(session, MP_STATE_IDLE);
     }
 }
 
-void RequestChannelDrain(struct Data_RequestChannelDrain_arg0 *arg0) {
-    if ((arg0->field_23bf == 0) && (arg0->field_2378 == 0)) {
+/* Asks the session to end; UpdateMpSession then takes it back to
+ * MP_STATE_NONE. Does nothing if it is off. */
+void StopMpSession(MpMgr *session)
+{
+    if (session->busy == 0 && session->state == MP_STATE_NONE) {
         return;
     }
-    if (arg0->field_23c0 == 0) {
-        arg0->field_23c0 = 1;
+    if (session->shuttingDown == 0) {
+        session->shuttingDown = 1;
     }
 }
-

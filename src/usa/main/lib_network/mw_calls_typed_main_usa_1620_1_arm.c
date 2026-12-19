@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define sakeSetGame main_02076540_usa_typed
 #define strcpy target_020ab428
 /* NAMES END */
 typedef unsigned int u32;
@@ -39,7 +40,7 @@ void  main_02077f54_usa_typed(void *a1)
     target_02077b48(*(u32 *)(v2 + 16), *(u32 *)v1, *(int **)(v1 + 4));
 }
 
-void  main_02076540_usa_typed(void *a1, int a2, int a3, int a4)
+void  sakeSetGame(void *a1, int a2, int a3, int a4)
 {
   strcpy((int)a1 + 4, a2);
   strcpy((int)a1 + 24, a4);

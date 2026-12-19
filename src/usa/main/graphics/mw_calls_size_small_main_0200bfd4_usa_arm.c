@@ -3,20 +3,23 @@
 #define DrawCenteredTaggedText target_0200bea0
 #define DrawOrientedTaggedText target_0200bf04
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/widget.h"
 
-extern int DrawCenteredTaggedText();
-extern int DrawOrientedTaggedText();
+/* Tag callback of the text drawing: gets the tag's first byte and its info. */
+typedef void (*TagCallback)(unsigned short tag, TextTagInfo *info);
+int DrawCenteredTaggedText(SceneTextCanvas *canvas, int x, int y, int color, const char *text,
+                           TagCallback callback, void *param);
+void DrawOrientedTaggedText(SceneTextCanvas *canvas, int x, int y, int color, const char *text,
+                            TagCallback callback, void *param);
 
-int  DrawTaggedTextOptionallyCentered(int a1, int a2, int a3, int a4, int a5, int a6, int a7, char a8)
-{
-  if ( a8 != 0 )
-    return DrawCenteredTaggedText(a1, a2, a3, a4, a5, a6, a7);
-  DrawOrientedTaggedText(a1, a2, a3, a4, a5, a6, a7);
-  return a2;
+/* Draws tagged text from x, or centred on x when `centered` is set (the
+ * microgame editor's command descriptions). Returns the x the text starts at. */
+int DrawTaggedTextOptionallyCentered(SceneTextCanvas *canvas, int x, int y, int color,
+                                     const char *text, TagCallback callback, void *param,
+                                     char centered) {
+    if (centered != 0) {
+        return DrawCenteredTaggedText(canvas, x, y, color, text, callback, param);
+    }
+    DrawOrientedTaggedText(canvas, x, y, color, text, callback, param);
+    return x;
 }

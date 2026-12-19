@@ -2,6 +2,7 @@
 #define ArrayLength target_0204f800
 #define MemCopyBytes target_020a8c44
 #define ArrayNth target_0204f808
+#define gsiXmlUtilTagMatches target_02056c44
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -12,7 +13,7 @@ typedef signed char s8;
  MemCopyBytes();
 extern s32 ArrayLength();
 extern s32 ArrayNth();
-extern s32 target_02056c44();
+extern s32 gsiXmlUtilTagMatches();
 
 s32 main_02056cd8_usa_context(void *arg0, s32 arg1) {
     s32 temp_r0_2;
@@ -29,7 +30,7 @@ loop_1:
         temp_r2 = M2C_FIELD(arg0, s32 *, 8);
         temp_r0_2 = M2C_FIELD(temp_r0, s32 *, 0x14);
         if (temp_r0_2 == temp_r2) {
-            if ((arg1 == 0) || (target_02056c44(arg1, temp_r0) != 0)) {
+            if ((arg1 == 0) || (gsiXmlUtilTagMatches(arg1, temp_r0) != 0)) {
                 var_r5 += 1;
             }
             goto block_6;

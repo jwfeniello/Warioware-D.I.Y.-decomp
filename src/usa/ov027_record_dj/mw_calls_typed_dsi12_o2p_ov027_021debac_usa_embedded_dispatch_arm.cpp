@@ -2,9 +2,9 @@
 #define UpdateRecordDj ov027_021debac_usa_embedded_dispatch
 #define PlayRecordDjPad target_021e04c4
 #define gKeyInput target_020c975c
-#define GetTransferContext_020263a8 target_020263a8
-#define GetTransferContext_020263b8 target_020263b8
-#define Transfer_GetWord31A4 target_0202645c
+#define GetTransferWorkerHolder target_020263a8
+#define GetTransferHolder target_020263b8
+#define Transfer_GetLinkLevel target_0202645c
 #define SetSpriteAnimationIndex target_0200aa2c
 #define UpdateRecordDjPlayback target_021e0990
 #define UpdateRecordDjLevelMeters target_021e1280
@@ -13,11 +13,11 @@
 typedef int s32;
 typedef short s16;
 
-extern "C" void *GetTransferContext_020263a8(void);
-extern "C" void *GetTransferContext_020263b8(void);
+extern "C" void *GetTransferWorkerHolder(void);
+extern "C" void *GetTransferHolder(void);
 /* The key input: the pressed keys at +4, read while byte +0x78 is set. */
 extern "C" u8 gKeyInput[];
-extern "C" s32 Transfer_GetWord31A4(void *transfer);
+extern "C" s32 Transfer_GetLinkLevel(void *transfer);
 extern "C" void SetSpriteAnimationIndex(void *, s16);
 extern "C" void PlayRecordDjPad(RecordDj *, RecordDjSprite *);
 extern "C" void UpdateRecordDjPlayback(RecordDj *);
@@ -59,10 +59,10 @@ extern "C" void UpdateRecordDj(RecordDj *dj) {
     }
     UpdateRecordDjPlayback(dj);
     UpdateRecordDjLevelMeters(dj);
-    if (GetTransferContext_020263a8() != 0) {
-        void *transfer = GetTransferContext_020263b8();
+    if (GetTransferWorkerHolder() != 0) {
+        void *transfer = GetTransferHolder();
         SetSpriteAnimationIndex(dj->card[RECORD_DJ_CARD_TRANSFER].image,
-                                (s16) (RECORD_DJ_TRANSFER_ANIMATION - Transfer_GetWord31A4(transfer)));
+                                (s16) (RECORD_DJ_TRANSFER_ANIMATION - Transfer_GetLinkLevel(transfer)));
     }
     ((MethodTable3 *)&dj->base.control)->invoke(RECORD_DJ_FRAME_TIME(dj));
 }

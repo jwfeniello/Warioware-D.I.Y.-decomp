@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DisconnectInternetStep main_02023f94_usa_recovered_types
-#define ClearTransferFlagsBoth target_02025094
+#define StopNdAndStorage target_02025094
 #define EndLevelStep target_02023524
 #define PollErrorFlags target_0202359c
 #define ClearTransferError target_02023970
@@ -17,12 +17,12 @@ typedef signed char s8;
  PollErrorFlags();
  ClearTransferError();
  UpdateErrorReported();
-s32 ClearTransferFlagsBoth();
+s32 StopNdAndStorage();
 s32 target_022162bc();
 
 /* The step routine of the move from level 1 to level 0 (going offline),
  * run every update. Polls the error flags; while an error is being
- * cancelled it waits. Once ClearTransferFlagsBoth reports both operations
+ * cancelled it waits. Once StopNdAndStorage reports both operations
  * stopped, it cleans the internet connection up (ov030 0x022162bc,
  * probably the asynchronous DWC cleanup, returning 1 when finished) and
  * clears a reported error if a session had been requested; when the
@@ -38,7 +38,7 @@ void DisconnectInternetStep(TransferWorker *worker) {
         return;
     default: case 3:
     case 1:
-        if (ClearTransferFlagsBoth(worker) == 0) {
+        if (StopNdAndStorage(worker) == 0) {
             return;
         }
         if (worker->inetStarted != 0) {

@@ -2,19 +2,19 @@
 #define IsMicrogameObjectReferenced main_0202df5c_usa_IsMicrogameObjectReferenced
 #define CountRuleActions target_0202de40
 #define ReadRuleBits target_0202d690
-#define ClampUnsigned_0202dcec target_0202dcec
+#define ClampRuleField target_0202dcec
 /* NAMES END */
 #include "wwdiy/microgame_engine.h"
 
 extern "C" {
 int CountRuleActions(const u8 *);  // actions of a packed rule
 unsigned ReadRuleBits(const u8 *, int, int),
-    ClampUnsigned_0202dcec(unsigned, unsigned, unsigned);
+    ClampRuleField(unsigned, unsigned, unsigned);
 }
 // A packed bit field clamped to 0..maximum, as the decoder reads it.
 static inline unsigned ReadPackedField(const u8 *entry, int offset, int width,
                                        unsigned maximum) {
-  return ClampUnsigned_0202dcec(ReadRuleBits(entry, offset, width), 0, maximum);
+  return ClampRuleField(ReadRuleBits(entry, offset, width), 0, maximum);
 }
 
 // Returns 1 when a rule of any other object names `objectId`: a contact

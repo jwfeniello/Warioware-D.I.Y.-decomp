@@ -15,7 +15,7 @@
 #define AnimateEditorSlotControlMove target_021fd270
 #define GetCanvasPixelAddress target_02012d44
 #define ReadRuleBits target_0202d690
-#define ClampUnsigned_021e389c target_021e389c
+#define ClampRuleValue target_021e389c
 #define GetSpriteTileNumber target_0200aa84
 /* NAMES END */
 typedef unsigned int u32;
@@ -32,7 +32,7 @@ s32 AnimateEditorSlotControlMove();
 s32 GetSpriteTileNumber();
 s32 GetCanvasPixelAddress();
 s32 ReadRuleBits();
-u32 ClampUnsigned_021e389c();
+u32 ClampRuleValue();
 
 /* Target of QueueCanvasToVramDmaCopy: sub-screen OBJ tiles. */
 #define SUB_OBJ (GRAPHICS_SUB_ENGINE | GRAPHICS_OBJ)
@@ -85,7 +85,7 @@ void LoadEditorPanelTiles1400(MicrogameEditor *editor) {
 void ShowConditionKindIcon(MicrogameEditor *editor) {
     u32 kind;
 
-    kind = ClampUnsigned_021e389c(ReadRuleBits((s32) &editor->editingRule.conditions[editor->conditionIndex], 0, 4), 0, CONDITION_OUTCOME);
+    kind = ClampRuleValue(ReadRuleBits((s32) &editor->editingRule.conditions[editor->conditionIndex], 0, 4), 0, CONDITION_OUTCOME);
     COPY_ICON(editor, kind + 8, &editor->controlsEDB0[1]);
     AnimateEditorSlotControlMove(editor, 1, 2);
     JumpMotionToEnd(editor->controlsEDB0[1].animation);
@@ -97,7 +97,7 @@ void ShowConditionKindIcon(MicrogameEditor *editor) {
 void ShowActionKindIcon(MicrogameEditor *editor) {
     u32 kind;
 
-    kind = ClampUnsigned_021e389c(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 0, 4), 0, 7);
+    kind = ClampRuleValue(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 0, 4), 0, 7);
     COPY_ICON(editor, kind + 0xE, &editor->controlsEDB0[1]);
     AnimateEditorSlotControlMove(editor, 1, 2);
     JumpMotionToEnd(editor->controlsEDB0[1].animation);

@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenInstrumentPickerPrompt ov018_021e59b0_usa_ShowSoundSelectionPrompt
+#define gNoteEditorCallbacks target_02207820
 #define gMusicEditTrack target_021a2c48
 #define IsEditedPatternLocked target_021ec084
 #define gNoCallback target_020bfc00
@@ -8,7 +9,7 @@
 #define gMusicEditPatternIndex target_021a2bac
 #define GetMessageString target_0200c3cc
 #define ShowButtonStateAndPlaySound target_02037bd4
-#define SetWidgetTextFromTable target_02037c78
+#define ShowButtonHint target_02037c78
 #define SetPromptLayout target_02038880
 #define ShowPromptPair target_0203812c
 #define LoadUpperScoreBackground target_021ea640
@@ -19,13 +20,13 @@
 #include "generated/ov018_sound_panel.h"
 #include "wwdiy/music_editor.h"
 extern "C" {
-extern MemberCallbackRecord gNoCallback, target_02207820[];
+extern MemberCallbackRecord gNoCallback, gNoteEditorCallbacks[];
 extern u8 gMessageBank[];
 extern MusicSong *gMusicEditSong;
 extern int gMusicEditPatternIndex, gMusicEditTrack;
 int IsEditedPatternLocked(NoteEditor *), GetMessageString(u8 *, int);
 void ShowButtonStateAndPlaySound(NoteEditor *, MusicWidget *, int, int, int),
-    SetWidgetTextFromTable(NoteEditor *, MusicWidget *, int),
+    ShowButtonHint(NoteEditor *, MusicWidget *, int),
     SetPromptLayout(NoteEditor *, int, int, int, int, int, int, int, int, MusicImage *, int,
                     int, int, int, int, int, int),
     ShowPromptPair(NoteEditor *, MusicInstrumentPicker *, MemberCallbackRecord, MemberCallbackRecord,
@@ -57,17 +58,17 @@ extern "C" void OpenInstrumentPickerPrompt(NoteEditor *editor,
                                   gMusicEditTrack != MUSIC_RHYTHM_TRACK ? 0x12000a : 0x120009),
                   768, 4, 1, 2, 11, 12);
   MemberCallbackRecord p48, p47, p96, p45;
-  p45 = target_02207820[45];
+  p45 = gNoteEditorCallbacks[45];
   p45.encodedThisAdjustment -= 112;
-  p96 = target_02207820[96];
+  p96 = gNoteEditorCallbacks[96];
   p96.encodedThisAdjustment -= 112;
-  p47 = target_02207820[47];
+  p47 = gNoteEditorCallbacks[47];
   p47.encodedThisAdjustment -= 112;
-  p48 = target_02207820[48];
+  p48 = gNoteEditorCallbacks[48];
   p48.encodedThisAdjustment -= 112;
   ShowPromptPair(editor, &editor->picker, p48, p47, p96, p45);
   int instrument = (u8)EDIT_PATTERN.instrument[gMusicEditTrack];
-  SetWidgetTextFromTable(editor, button, instrument + (gMusicEditTrack == MUSIC_RHYTHM_TRACK ? PICKER_RHYTHM_ICONS : 0));
+  ShowButtonHint(editor, button, instrument + (gMusicEditTrack == MUSIC_RHYTHM_TRACK ? PICKER_RHYTHM_ICONS : 0));
   LoadUpperScoreBackground(editor);
   SetSoundEditorPanelFlags_021e6f48(editor, 1);
   editor->list43FC.flags &= ~128;

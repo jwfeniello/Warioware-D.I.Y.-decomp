@@ -20,10 +20,11 @@ struct Sprite {
 #define ANIM_NOTICE_WIRELESS 207
 #define ANIM_NOTICE_CHALLENGE 208
 
+#define scene ((CenterScene *)bytes)
+
 /* Slides the clipboard with a notice's title on the top screen in or out, with
  * the notice's page on the touch screen: the "Wireless Communication Notice"
  * (`wireless`) or the "Challenge Entry Notice". */
-#define scene ((CenterScene *)bytes)
 extern "C" void ShowTopNotice(unsigned char *bytes, int shown, int wireless) {
   if (shown) {
     SetBoardScreen(scene, wireless ? CENTER_LAYOUT_NOTICE0 : CENTER_LAYOUT_NOTICE1);

@@ -4,7 +4,7 @@
 #define ClampInt_021ea514 target_021ea514
 #define SetMotionOffset target_0200e560
 #define ReadRuleBits target_0202d690
-#define ClampUnsigned_021e389c target_021e389c
+#define ClampRuleValue target_021e389c
 #define ApplyMicrogameObjectVelocity target_01ffd0e0
 #define SubmitMicrogameObjectPosition target_01ffdcbc
 /* NAMES END */
@@ -23,7 +23,7 @@ extern s32 gPreviewMoveSteps[];  /* preview step per chosenSpeed, 20.12 */
 void ClampInt_021ea514(s32 *p, s32 lo, s32 hi);
 void SetMotionOffset(EditorSprite *p, s16 x, s16 y);
 u32 ReadRuleBits(u8 *p, int a, int b);
-int ClampUnsigned_021e389c(u32 v, int a, int b);
+int ClampRuleValue(u32 v, int a, int b);
 /* probably UpdateMicrogameObjectMotion (steers the object by its motion) */
 void target_01ffc2e4(MicrogameRuntime *p, s32 v);
 void ApplyMicrogameObjectVelocity(MicrogameRuntime *p, s32 v);
@@ -64,7 +64,7 @@ extern "C" void AdvanceEditorMotionPathPreview(MicrogameEditor *editor)
     case EDITOR_GO_SPEED: {
         u8 *action = (u8 *)&editor->editingRule.actions[editor->actionIndex];
         s32 speed = gPreviewMoveSteps[editor->chosenSpeed];
-        if (ClampUnsigned_021e389c(ReadRuleBits(action, DIRECTION_MODE_BIT, 2), 0, 2) == DIRECTION_NONE) {
+        if (ClampRuleValue(ReadRuleBits(action, DIRECTION_MODE_BIT, 2), 0, 2) == DIRECTION_NONE) {
             if (editor->spriteF5B8.originX >= (0x60 - editor->spriteF5B8.x) * 2)
                 return;
         }

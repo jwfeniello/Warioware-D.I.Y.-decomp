@@ -73,8 +73,8 @@ typedef struct MpHandleVtable {
     void (*destructAndFree)(void *self);   /* 0x04 */
     void (*onReset)(void *self);           /* 0x08 called by ResetChannelRequest; empty in IMpSRHandle */
     void (*update)(void *self);            /* 0x0C senders: UpdateChannelRetryTimer */
-    /* 0x10 senders: whether bytes are left to send (HasFreeCapacityA,
-     * HasFreeCapacityEncoded); receivers: take one packet
+    /* 0x10 senders: whether bytes are left to send (HasSimpleDataToSend,
+     * HasRecordDataToSend); receivers: take one packet
      * (ReceiveSimplePacket, ReceiveRecordPacket) */
     int (*hasDataToSend)(void *self);
     /* 0x14 senders only: fill the next packet (BuildSimpleSendPacket,
@@ -99,9 +99,9 @@ struct MpHandleVirtuals {
 
 /* IMpSRHandle, 0x28 bytes: the base of every handle. Its constructor
  * (0x020185d8) clears 0x04-0x0C and 0x1C-0x24. The byte position of
- * packet n is n * packetSize, clamped to size (ClampBlockSizeA); the
+ * packet n is n * packetSize, clamped to size (GetSimpleSendOffset); the
  * record handles carry packetSize - 2 bytes per packet after the 2-byte
- * header (GetEncodeChunkSize, GetDecodeChunkSize). */
+ * header (GetRecordSendOffset, GetRecordRecvOffset). */
 typedef struct MpSRHandle {
     const MpHandleVtable *vtable;
     int state;                    /* 0x04 enum MpHandleState */
@@ -162,7 +162,7 @@ MP_CHECK(sizeof(MpSendHandle) == 0x44);
 
 #define MP_SEND_RETRY_FRAMES 30   /* UpdateChannelRetryTimer */
 
-/* CMpSimpleSendHandle: sends the caller's buffer (SetChannelRequestParams,
+/* CMpSimpleSendHandle: sends the caller's buffer (SetMpSendData,
  * 0x0201896c, sets data and size). */
 typedef struct MpSimpleSendHandle {
     MpSendHandle send;
@@ -177,14 +177,14 @@ typedef struct MpRecvHandle {
     MpSRHandle base;
     unsigned port;                 /* 0x28 */
     unsigned aid;                  /* 0x2C */
-    /* 0x30 tag of the transfer, set by SetRecordBlockField30 (not while
+    /* 0x30 tag of the transfer, set by SetMpRecvTag (not while
      * ACTIVE); QueueOpenChannelRecord announces it to the peer */
     unsigned tag;
     /* 0x34 set when a sender claims the receiver (an MP_RECORD_CLAIM
      * arrives; HandleClaimRecord, 0x0201cf28) */
     unsigned char claimed;
     /* 0x35 set by IsExpectedPacket when a packet arrives ahead of the
-     * expected one; ConsumePendingFlag (0x02018c2c) reads and clears it */
+     * expected one; TakeMpPacketSkipped (0x02018c2c) reads and clears it */
     unsigned char skipped;
     unsigned char pad36[2];
 } MpRecvHandle;
@@ -194,7 +194,7 @@ MP_FIELD(MpRecvHandle, skipped, 0x35);
 MP_CHECK(sizeof(MpRecvHandle) == 0x38);
 
 /* CMpSimpleRecvHandle: receives into the caller's buffer
- * (SetChannelItemParams, 0x02018c48, sets buffer and size). */
+ * (SetMpRecvBuffer, 0x02018c48, sets buffer and size). */
 typedef struct MpSimpleRecvHandle {
     MpRecvHandle recv;
     unsigned char *buffer;        /* 0x38 */
@@ -208,28 +208,28 @@ MP_FIELD(MpSimpleRecvHandle, buffer, 0x38);
  * MessagesEqual and the functions that build them. */
 enum MpRecordKind {
     MP_RECORD_NONE = 0,           /* free storage slot */
-    /* bytes[0]: ClearChannelRecordsForBoth (0x0201ba70) sends one with 0
+    /* bytes[0]: QueueMpGreetingRecords (0x0201ba70) sends one with 0
      * and one with 1 to a child that connects (unknown) */
     MP_RECORD_1 = 1,
-    /* no payload: EnqueueChannelRecordsForMask (0x0201bac4) sends one to
+    /* no payload: QueueMpSessionOverRecords (0x0201bac4) sends one to
      * each AID of a mask (unknown) */
     MP_RECORD_2 = 2,
     MP_RECORD_PEER_STATE = 3,     /* peer: aid, state, value (UpdateChannelRecordQueue_0201bb20) */
     MP_RECORD_OPEN = 4,           /* tag, port: a receiver was opened (QueueOpenChannelRecord) */
     MP_RECORD_CLOSE = 5,          /* tag: a receiver was closed (QueueCloseChannelRecord) */
-    MP_RECORD_CLAIM = 6,          /* tag: a sender took an open receiver (EnqueueClaimRecord) */
+    MP_RECORD_CLAIM = 6,          /* tag: a sender took an open receiver (QueueMpClaimRecord) */
     MP_RECORD_REJECT = 7,         /* tag: an open receiver was dropped (EnqueueChannelRecordType7) */
     /* tag, port, packet: a receiver skipped a packet and asks for a resend
-     * from `packet` (QueueChannelEventRecord); the sender rewinds
+     * from `packet` (QueueMpResendRecord); the sender rewinds
      * (HandleResendRecord, 0x0201c788) */
     MP_RECORD_8 = 8,
     /* tag, window, port: a receiver has the whole window
-     * (EnqueueChannelPacketRecord), resent every 30 frames until answered;
+     * (QueueMpWindowDoneRecord), resent every 30 frames until answered;
      * the sender marks the AID (HandleWindowDoneRecord, 0x0201c8e8) and
      * answers with MP_RECORD_10 */
     MP_RECORD_9 = 9,
     /* tag, window, port: the sender's answer to MP_RECORD_9
-     * (QueueChannelCommandRecord); the receiver stops resending
+     * (QueueMpWindowReplyRecord); the receiver stops resending
      * (CancelWindowRecords) and moves to the next window
      * (HandleWindowReplyRecord, 0x0201ce94) */
     MP_RECORD_10 = 10,
@@ -267,7 +267,7 @@ typedef struct MpRecord {
     unsigned char aid;            /* 0x10 peer the record goes to or came from */
     unsigned char pad11;
     /* 0x12 frames before the record may be sent; ServiceSendQueue only
-     * sends records at 0 and DecrementChannelTimers counts it down */
+     * sends records at 0 and CountDownMpRecordDelays counts it down */
     unsigned short delay;
     /* 0x14 resend interval: a sent record with a nonzero interval is
      * queued again (RemoveQueuedRecord) with delay set to
@@ -285,7 +285,7 @@ MP_CHECK(sizeof(MpRecord) == 0x18);
 
 /* A packet: a 16-bit header followed by the payload. The system handles
  * keep their sequence tag in the low byte (BuildRecordPacket,
- * ReceiveRecordPacket); PackNibbleIntoHalfword and PackByteIntoHalfword
+ * ReceiveRecordPacket); SetMpPacketPort and SetMpPacketNumber
  * fill the other bits. */
 typedef struct MpPacket {
     unsigned short header;
@@ -300,7 +300,7 @@ struct MpSRMgr;
 typedef struct MpSysSendHandle {
     MpSendHandle send;
     struct MpSRMgr *manager;      /* 0x44 */
-    MpRecord *record;             /* 0x48 the record being sent; SetRecordAndSize sets it and size */
+    MpRecord *record;             /* 0x48 the record being sent; SetMpRecordToSend sets it and size */
     /* 0x4C sequence number of the record (MpSRMgr.sequence when it was
      * picked); BuildRecordPacket asserts it fits the header's low byte */
     unsigned sequence;
@@ -343,7 +343,7 @@ typedef struct MpRemotePort {
 MP_CHECK(sizeof(MpRemotePort) == 0x0C);
 #define MP_MAX_REMOTE_PORTS 32
 
-/* One packet of the received-packet ring as GetPoolEntryInfo (0x0201aaec)
+/* One packet of the received-packet ring as PeekMpPacket (0x0201aaec)
  * returns it for DrainReceivedPackets (0x0201d3a0). */
 typedef struct MpPacketInfo {
     unsigned char aid;            /* 0x00 sender */
@@ -359,7 +359,7 @@ typedef struct MpPeer {
     unsigned char pad1;
     unsigned short value;         /* 0x02 sent in MP_RECORD_PEER_STATE records */
     /* 0x04 peer data, MpSRMgr.peerDataSize bytes (allocated by
-     * AllocChannelBuffer, 0x0201abd4) */
+     * AllocMpPeerData, 0x0201abd4) */
     void *data;
     unsigned char updated;        /* 0x08 set by every SetChannelSlotEntry */
     unsigned char changed;        /* 0x09 set when connected or value changed */
@@ -396,7 +396,7 @@ typedef struct MpSRMgr {
     unsigned char pad5[3];
     unsigned peerDataSize;        /* 0x08 bytes of MpPeer.data */
     /* 0x0C-0x24: a ring of received packets, packetSlots slots of
-     * packetSlotSize bytes (AllocateAlignedBuffers, 0x0201a870) */
+     * packetSlotSize bytes (AllocMpPacketRing, 0x0201a870) */
     unsigned char *packetData;    /* 0x0C */
     /* (The ring is filled by HandlePortRecvEvent, 0x0201febc, from WM port
      * receive callbacks, and emptied by DrainReceivedPackets, 0x0201d3a0.) */
@@ -411,7 +411,7 @@ typedef struct MpSRMgr {
     MpRecord records[MP_MAX_RECORDS]; /* 0x1AC storage; kind 0 = free */
     MpRecord *queue[MP_MAX_RECORDS];  /* 0x7AC records waiting to be sent, in order */
     unsigned queueCount;          /* 0x8AC */
-    unsigned sequence;            /* 0x8B0 next record sequence, 1-255 (NextSequenceNumber) */
+    unsigned sequence;            /* 0x8B0 next record sequence, 1-255 (NextMpSequence) */
     unsigned char pad8B4[0x8F4 - 0x8B4];
     MpSysSendHandle recordSender;     /* 0x8F4 port 13 */
     MpSysSendHandle recordSender14;   /* 0x944 port 14 */
@@ -588,11 +588,11 @@ typedef struct MpConnection {
 MP_CHECK(sizeof(MpConnection) == 0x23);
 
 /* CMpMgr, 0x23D4 bytes (vtable 020c09d8, constructor ConstructMpMgr
- * 0x0201d5a0). One exists at a time: GetOrCreateChannelManager
+ * 0x0201d5a0). One exists at a time: GetOrCreateMpMgr
  * (0x0201d754) allocates it into gMpMgr (021a2b34) on first use and
- * ReleaseGlobalTransferObject (0x0201d798) deletes it. 0x20-0x35 is a
+ * DeleteGlobalMpMgr (0x0201d798) deletes it. 0x20-0x35 is a
  * configuration block: GetMpConfig (0x0201eb90) returns its address
- * (asserting wmBuffer is not allocated yet) and InitDefaultChannelConfig
+ * (asserting wmBuffer is not allocated yet) and InitMpConfig
  * (0x0201d7d0) writes the defaults given below. */
 typedef struct MpMgr {
     void *vtable;
@@ -608,7 +608,7 @@ typedef struct MpMgr {
     /* 0x24 default 15. The MP buffer sizes count it as the number of
      * children (the parent's receive buffer holds field24 child packets,
      * GetMpParentPacketSize adds perPeerSize * (field24 + 1)), so it is
-     * probably WM's maxEntry; AllocateAlignedBuffers sizes the packet
+     * probably WM's maxEntry; AllocMpPacketRing sizes the packet
      * ring as field24 * maxPlayers * 4 slots */
     unsigned char field24;
     /* 0x25 default 4: how many MpMgr.foundParents slots are searched
@@ -712,10 +712,10 @@ typedef struct MpMgr {
     unsigned char busy;
     unsigned char shuttingDown;   /* 0x23C0 UpdateChannelState winds the session down to NONE */
     unsigned char scanning;       /* 0x23C1 a WM_StartScan is running */
-    unsigned char field23C2;      /* 0x23C2 on reaching IDLE, ResetChannelEntry runs */
+    unsigned char field23C2;      /* 0x23C2 on reaching IDLE, ResetMpToIdle runs */
     unsigned char parentMode;     /* 0x23C3 set by StartChannelSession (parent session) */
     unsigned char childMode;      /* 0x23C4 set by RequestChannelClose_0201de8c (child search) */
-    unsigned char field23C5;      /* 0x23C5 set by RequestChannelClose_0201dd94 */
+    unsigned char field23C5;      /* 0x23C5 set by EndMpParentSession */
     unsigned char field23C6;
     unsigned char pad23C7;
     int pendingError;             /* 0x23C8 enum MpError, raised this frame */

@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gsUdpUnrecognizedMsgCB main_020543c4_usa_m2c_consensus_abi_sweep_sp2p4_natural
+/* NAMES END */
 
 typedef int s32;
 typedef unsigned char u8;
@@ -7,7 +10,7 @@ typedef s32 M2C_UNK;
 
 M2C_UNK * target_02053db0(void);
 
-s32 main_020543c4_usa_m2c_consensus_abi_sweep_sp2p4_natural(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+s32 gsUdpUnrecognizedMsgCB(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 (*temp_lr)(s32, s32, s32, s32, s32);
     s32 *temp_r0;
     s32 var_r0;

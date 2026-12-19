@@ -6,12 +6,12 @@
 #define HasLevelUps target_021e4d1c
 #define SetPlayMusicTempo target_021e41c4
 #define PlaySoundIfEnabled target_02005b84
-#define ReleaseHandle_0208c230 target_0208c230
+#define NNS_SndPlayerStopSeq target_0208c230
 #define InsertPlayHighScore target_021e4794
 #define gTouchInput target_020c97d8
 #define IsTouchPanelTouched target_021e1980
 #define SelectNextRoundEntry target_021e4e28
-#define SetSceneTimerFields target_021e089c
+#define SetRuntimeTempo target_021e089c
 #define StartPlayLevelUp target_021e3fbc
 #define StartPlayRound target_021e3cc0
 #define PlaySoundEffect target_02005ba4
@@ -21,10 +21,10 @@ extern "C" {
 extern unsigned char gTouchInput[]; /* the touch panel state */
 int IsTouchPanelTouched(unsigned char *), IsPlaySessionOver(PlayRoundList *),
     HasLevelUps(MicrogamePlay *);
-void SelectNextRoundEntry(PlayRoundList *), SetSceneTimerFields(MicrogameRuntime *, int),
+void SelectNextRoundEntry(PlayRoundList *), SetRuntimeTempo(MicrogameRuntime *, int),
     StartPlayLevelUp(MicrogamePlay *), SetPlayMusicTempo(MicrogamePlay *),
     StartPlayRound(MicrogamePlay *), PlaySoundIfEnabled(void *, int),
-    ReleaseHandle_0208c230(void *, int), StartDisplayFade(void *, int, int, int, int),
+    NNS_SndPlayerStopSeq(void *, int), StartDisplayFade(void *, int, int, int, int),
     InsertPlayHighScore(MicrogamePlay *), SetControlVisibility(void *, int),
     PlaySoundEffect(void *, int);
 }
@@ -34,7 +34,7 @@ void SelectNextRoundEntry(PlayRoundList *), SetSceneTimerFields(MicrogameRuntime
 #define MUSIC_CUE_BOSS 0x1b5
 #define MUSIC_CUE_BOSS2 0x241
 #define GAME_OVER_SOUND 0x17b
-/* ReleaseHandle_0208c230 argument: probably the fade-out frames. */
+/* NNS_SndPlayerStopSeq argument: probably the fade-out frames. */
 #define MUSIC_FADE_FRAMES 30
 /* StartDisplayFade colour argument of the closing fade. */
 #define FADE_SINGLE 1
@@ -84,7 +84,7 @@ extern "C" void StepPlayOutro(MicrogamePlayScene *scene) {
     if (play->runtime.won && (boss || flag6) && play->lives < gPlayMaxLives)
       ++play->lives;
     SelectNextRoundEntry(&play->rounds);
-    SetSceneTimerFields(&play->runtime, gPlayTempo);
+    SetRuntimeTempo(&play->runtime, gPlayTempo);
     if ((boss || flag6) && HasLevelUps(play)) {
       StartPlayLevelUp(play);
       return;
@@ -112,7 +112,7 @@ extern "C" void StepPlayOutro(MicrogamePlayScene *scene) {
   if (gPlayMode == PLAY_MODE_SINGLE || gPlayMode == PLAY_MODE_THREE ||
       (unsigned)(gPlayMode - PLAY_MODE_UNTIL_WON) <= PLAY_MODE_11 - PLAY_MODE_UNTIL_WON) {
     play->stepList.step = gNoCallback;
-    ReleaseHandle_0208c230(play->music, MUSIC_FADE_FRAMES);
+    NNS_SndPlayerStopSeq(play->music, MUSIC_FADE_FRAMES);
     if (gPlayMode == PLAY_MODE_SINGLE)
       StartDisplayFade(&play->fade, 2, FADE_SINGLE, 1, 1);
     else

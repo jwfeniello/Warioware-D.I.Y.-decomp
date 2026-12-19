@@ -1,13 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StepPlayResult ov020_021e1e24_usa_UpdateSceneTransitionState
-#define SetupBgWithResource target_02008fc8
+#define CopyTilemapCellRange target_02008fc8
 #define QueueCanvasToVram target_01ff87cc
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
 #include "wwdiy/microgame_play.h"
 extern "C" {
 void QueueCanvasToVram(CanvasSurface *, int, int), SetControlVisibility(void *, int),
-    SetupBgWithResource(BgLayer *, int, void *, int, int);
+    CopyTilemapCellRange(BgLayer *, int, void *, int, int);
 }
 
 /* Step PLAY_STEP_RESULT: waits until PLAY_RESULT_START_TICKS after the
@@ -34,8 +34,8 @@ extern "C" void StepPlayResult(MicrogamePlayScene *scene) {
   gScreens[SCREEN_MAIN].unknown64 = 0;
   gScreens[SCREEN_SUB].unknown64 = 0;
   QueueCanvasToVram(&play->surfaces[2], GRAPHICS_MAIN_ENGINE | GRAPHICS_SUB_ENGINE | GRAPHICS_BG, 0);
-  SetupBgWithResource(gBgLayers, 0, play->bgResources[2], 0x780, 0x600);
-  SetupBgWithResource(&gSubBg0, 0, play->bgResources[2], 0x180, 0x600);
+  CopyTilemapCellRange(gBgLayers, 0, play->bgResources[2], 0x780, 0x600);
+  CopyTilemapCellRange(&gSubBg0, 0, play->bgResources[2], 0x180, 0x600);
   play->commandText.step = gNoCallback;
   SetControlVisibility(&play->widget27DC, 0);
   PLAY_SET_CALLBACK(play->stepList.step, PLAY_STEP_OUTRO);

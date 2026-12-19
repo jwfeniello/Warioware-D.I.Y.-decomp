@@ -1,19 +1,20 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructSwingSprite ov004_021dec84_usa_m2c
 #define ConstructSprite target_02011718
+#define gSwingSpriteVtable target_021ed1c4
 /* NAMES END */
 #include "wwdiy/company.h"
 
 /* Declared without parameters: the call below passes nothing, and the
  * sprite is still in r0 from the caller, as in the retail code. */
 void ConstructSprite();
-extern int target_021ed1c4;        /* the vtable of CompanySwingSprite */
+extern int gSwingSpriteVtable;        /* the vtable of CompanySwingSprite */
 
 /* Constructs a CompanySwingSprite: the sprite control base, then the swing
  * stopped, scale 1.0 x 1.0, rotation 0 and bit 0 of byte 0xDF set. */
 void *ConstructSwingSprite(CompanySwingSprite *sprite) {
     ConstructSprite();
-    sprite->sprite.vtable = &target_021ed1c4;
+    sprite->sprite.vtable = &gSwingSpriteVtable;
     sprite->swingTime = 0;
     *(int *)((unsigned char *)sprite + COMPANY_SWING_SCALE_X) = 0x1000;
     *(int *)((unsigned char *)sprite + COMPANY_SWING_SCALE_Y) = 0x1000;

@@ -9,6 +9,7 @@
 #define OS_SetIrqFunction target_0209264c
 #define RunSceneLoop target_02027d34
 #define FS_LoadTable target_02099220
+#define gMainHeap target_020c88a0
 #define OS_InitTick target_02094564
 #define OS_InitAlarm target_02094790
 #define DoNothing_0208fbc0 target_0208fbc0
@@ -38,7 +39,7 @@
 #define G3X_SetClearColor target_02091670
 #define ShutdownGameSystems target_02027ed0
 #define FreeHeapLocked target_0200274c
-#define DoNothing_0200283c target_0200283c
+#define CheckMainHeap target_0200283c
 #define AllocWithFlags target_02002730
 /* NAMES END */
 #include "wwdiy/widget.h"
@@ -55,7 +56,7 @@ struct AppMethods {
 
 extern "C" {
 extern AppMethods gGameApp;
-extern u8 target_020c88a0[];
+extern u8 gMainHeap[];
 void OS_InitTick(), OS_InitAlarm(), DoNothing_0208fbc0(), GX_Init(), GX_DispOff(), G3X_Init(),
     G3X_InitTable(), TP_Init(), RTC_Init(), HandleVBlankIrq(), HandleIrq2000(),
     GX_VBlankIntr(), GX_DisableBankForLCDC(), G3X_InitMtxStack(), InitializeBackgrounds(),
@@ -68,7 +69,7 @@ void EnableIrqMask(int), FS_Init(int dma), GX_SetBankForLCDC(int),
 void OS_SetIrqFunction(int irqs, void (*)()), MemFill32(int value, u32 address, int bytes),
     /* (colour, alpha, depth, polygon ID, fog) of the 3D clear plane */
     G3X_SetClearColor(int, int, int, int, int), RunSceneLoop(AppMethods *),
-    ShutdownGameSystems(AppMethods *), FreeHeapLocked(int), DoNothing_0200283c(u8 *);
+    ShutdownGameSystems(AppMethods *), FreeHeapLocked(int), CheckMainHeap(u8 *);
 /* Loads the cartridge's file tables into memory: returns the bytes needed. */
 int FS_LoadTable(int memory, int bytes);
 int AllocWithFlags(int bytes, int flags);
@@ -177,5 +178,5 @@ extern "C" void main_02000c50_usa_NitroMain() {
     ShutdownGameSystems(&gGameApp);
     if (fileTables)
         FreeHeapLocked(fileTables);
-    DoNothing_0200283c(target_020c88a0);
+    CheckMainHeap(gMainHeap);
 }

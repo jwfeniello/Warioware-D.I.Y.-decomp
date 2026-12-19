@@ -11,111 +11,129 @@
 #define PlaySoundEffect target_02005ba4
 #define DrawEventObjectFrame target_0204f580
 /* NAMES END */
-#include "generated/member_callback.h"
-typedef unsigned char u8;
-struct SceneEntry {
-  u8 data[4], flag, pad[23];
+#include "wwdiy/script_commands.h"
+
+/* How an object looks: its animation, frame and shade. */
+enum EventObjectLook {
+  LOOK_KEEP = 0,
+  LOOK_STILL = 1,
+  LOOK_STILL_FRAME_1 = 2,
+  LOOK_STILL_MARKED = 3,
+  LOOK_1 = 4,
+  LOOK_1_MARKED = 5,
+  LOOK_2 = 6
 };
+enum EventObjectChange {
+  CHANGE_HIDE = 0,
+  CHANGE_SHOW = 1,
+  CHANGE_APPEAR = 2,
+  CHANGE_DISAPPEAR = 3
+};
+#define OBJECT(scene, index) (&(scene)->objects[index])
+
 extern "C" {
-extern MemberCallbackRecord gEventSceneCallbacks[];
-void SetEventObjectAnimation(SceneEntry *, int), SetEventObjectFrame(SceneEntry *, int),
-    ShowEventObjectSprite(SceneEntry *, int, int), DrawEventObjectFrame(SceneEntry *);
-u8 *GetEventObjectSprite(SceneEntry *, int);
-int GetArrayElement16(void *, int), GetAnimationFrameCount(int);
-void StartMotionDelay(u8 *, int), PlaySoundEffect(u8 *, int);
+extern SceneCallback gEventSceneCallbacks[];
+void SetEventObjectAnimation(EventObject *, int animation), SetEventObjectFrame(EventObject *, int frame),
+    ShowEventObjectSprite(EventObject *, int sprite, int shown), DrawEventObjectFrame(EventObject *);
+MenuSprite *GetEventObjectSprite(EventObject *, int sprite);
+int GetArrayElement16(int animations, int index);      /* the animation's data */
+int GetAnimationFrameCount(int animation);
+void StartMotionDelay(MenuSprite *, int frames);       /* runs `done` after them */
+void PlaySoundEffect(u8 *player, int sound);
 }
 
-extern "C" void ChangeEventObject(u8 *scene,
-                                                             int index,
-                                                             int mode,
-                                                             int layout) {
-  if (index < 0 || index >= 91)
+/* Changes a picture on the stage while Penny and Wario talk (message tag 19 of
+ * their text). `look` chooses how it looks: 0 as before, else animation 0-2, frame
+ * 0 or 1 and whether its shade is marked. `change`: 0 hide it, 1 show it, 2 let it
+ * appear with its effect and sound, 3 let it disappear with them. */
+extern "C" void ChangeEventObject(EventScene *scene, int index, int look, int change) {
+  if (index < 0 || index >= EVENT_OBJECTS)
     return;
-  switch (mode) {
-  case 0:
+  switch (look) {
+  case LOOK_KEEP:
     break;
-  case 1:
-    SetEventObjectAnimation((((SceneEntry *)(scene + 0xc060)) + index), 0);
-    SetEventObjectFrame((((SceneEntry *)(scene + 0xc060)) + index), 0);
-    (((SceneEntry *)(scene + 0xc060)) + index)->flag = 0;
+  case LOOK_STILL:
+    SetEventObjectAnimation(OBJECT(scene, index), 0);
+    SetEventObjectFrame(OBJECT(scene, index), 0);
+    OBJECT(scene, index)->marked = 0;
     break;
-  case 2:
-    SetEventObjectAnimation((((SceneEntry *)(scene + 0xc060)) + index), 0);
-    SetEventObjectFrame((((SceneEntry *)(scene + 0xc060)) + index), 1);
-    (((SceneEntry *)(scene + 0xc060)) + index)->flag = 0;
+  case LOOK_STILL_FRAME_1:
+    SetEventObjectAnimation(OBJECT(scene, index), 0);
+    SetEventObjectFrame(OBJECT(scene, index), 1);
+    OBJECT(scene, index)->marked = 0;
     break;
-  case 3:
-    SetEventObjectAnimation((((SceneEntry *)(scene + 0xc060)) + index), 0);
-    SetEventObjectFrame((((SceneEntry *)(scene + 0xc060)) + index), 0);
-    (((SceneEntry *)(scene + 0xc060)) + index)->flag = 1;
+  case LOOK_STILL_MARKED:
+    SetEventObjectAnimation(OBJECT(scene, index), 0);
+    SetEventObjectFrame(OBJECT(scene, index), 0);
+    OBJECT(scene, index)->marked = 1;
     break;
-  case 4:
-    SetEventObjectAnimation((((SceneEntry *)(scene + 0xc060)) + index), 1);
-    SetEventObjectFrame((((SceneEntry *)(scene + 0xc060)) + index), 0);
-    (((SceneEntry *)(scene + 0xc060)) + index)->flag = 0;
+  case LOOK_1:
+    SetEventObjectAnimation(OBJECT(scene, index), 1);
+    SetEventObjectFrame(OBJECT(scene, index), 0);
+    OBJECT(scene, index)->marked = 0;
     break;
-  case 5:
-    SetEventObjectAnimation((((SceneEntry *)(scene + 0xc060)) + index), 1);
-    SetEventObjectFrame((((SceneEntry *)(scene + 0xc060)) + index), 0);
-    (((SceneEntry *)(scene + 0xc060)) + index)->flag = 1;
+  case LOOK_1_MARKED:
+    SetEventObjectAnimation(OBJECT(scene, index), 1);
+    SetEventObjectFrame(OBJECT(scene, index), 0);
+    OBJECT(scene, index)->marked = 1;
     break;
-  case 6:
-    SetEventObjectAnimation((((SceneEntry *)(scene + 0xc060)) + index), 2);
-    SetEventObjectFrame((((SceneEntry *)(scene + 0xc060)) + index), 0);
-    (((SceneEntry *)(scene + 0xc060)) + index)->flag = 0;
+  case LOOK_2:
+    SetEventObjectAnimation(OBJECT(scene, index), 2);
+    SetEventObjectFrame(OBJECT(scene, index), 0);
+    OBJECT(scene, index)->marked = 0;
     break;
   }
-  switch (layout) {
-  case 0:
+  switch (change) {
+  case CHANGE_HIDE:
   default:
-    for (int i = 0; i < 3; i++)
-      ShowEventObjectSprite((((SceneEntry *)(scene + 0xc060)) + index), i, 0);
+    for (int i = 0; i < EVENT_OBJECT_SPRITES; i++)
+      ShowEventObjectSprite(OBJECT(scene, index), i, 0);
     break;
-  case 1: {
-    ShowEventObjectSprite((((SceneEntry *)(scene + 0xc060)) + index), 0, 1);
-    ShowEventObjectSprite((((SceneEntry *)(scene + 0xc060)) + index), 1, 1);
-    ShowEventObjectSprite((((SceneEntry *)(scene + 0xc060)) + index), 2, 0);
+  case CHANGE_SHOW: {
+    ShowEventObjectSprite(OBJECT(scene, index), EVENT_SPRITE_SHADE, 1);
+    ShowEventObjectSprite(OBJECT(scene, index), EVENT_SPRITE_PICTURE, 1);
+    ShowEventObjectSprite(OBJECT(scene, index), EVENT_SPRITE_EFFECT, 0);
     break;
   }
-  case 2: {
-    ShowEventObjectSprite((((SceneEntry *)(scene + 0xc060)) + index), 0, 1);
-    ShowEventObjectSprite((((SceneEntry *)(scene + 0xc060)) + index), 1, 1);
-    ShowEventObjectSprite((((SceneEntry *)(scene + 0xc060)) + index), 2, 1);
-    DrawEventObjectFrame((((SceneEntry *)(scene + 0xc060)) + index));
-    u8 *sprite = GetEventObjectSprite((((SceneEntry *)(scene + 0xc060)) + index), 2);
-    if (sprite) {
-      u8 *data = *(u8 **)(sprite + 4);
-      if (data) {
-        int resource = GetArrayElement16(*(void **)(scene + 0x24d4),
-                                       *(unsigned short *)(data + 8));
-        StartMotionDelay(sprite, (unsigned short)GetAnimationFrameCount(resource));
-        MemberCallbackRecord callback = gEventSceneCallbacks[1];
-        callback.encodedThisAdjustment -= 112;
-        *(MemberCallbackRecord *)(sprite + 0xb4) = callback;
-        int sound = *(short *)(data + 0x14);
-        if (sound != -1)
-          PlaySoundEffect(scene + 0x120, sound);
+  case CHANGE_APPEAR: {
+    ShowEventObjectSprite(OBJECT(scene, index), EVENT_SPRITE_SHADE, 1);
+    ShowEventObjectSprite(OBJECT(scene, index), EVENT_SPRITE_PICTURE, 1);
+    ShowEventObjectSprite(OBJECT(scene, index), EVENT_SPRITE_EFFECT, 1);
+    DrawEventObjectFrame(OBJECT(scene, index));
+    MenuSprite *effect = GetEventObjectSprite(OBJECT(scene, index), EVENT_SPRITE_EFFECT);
+    if (effect) {
+      const MenuLayout *layout = effect->layout;
+      if (layout) {
+        int animation = GetArrayElement16(scene->spriteSet.animations,
+                                          (unsigned short)layout->animations[0]);
+        StartMotionDelay(effect, (unsigned short)GetAnimationFrameCount(animation));
+        SceneCallback callback = gEventSceneCallbacks[EVENT_CB_EFFECT_SHOWN];
+        callback.adjust -= SCENE_CALLBACK_ADJUST;
+        effect->done = callback;
+        int sound = layout->pressSound;
+        if (sound != MENU_NO_SOUND)
+          PlaySoundEffect(scene->base.sounds[0], sound);
       }
     }
     break;
   }
-  case 3: {
-    ShowEventObjectSprite((((SceneEntry *)(scene + 0xc060)) + index), 0, 0);
-    ShowEventObjectSprite((((SceneEntry *)(scene + 0xc060)) + index), 1, 0);
-    ShowEventObjectSprite((((SceneEntry *)(scene + 0xc060)) + index), 2, 1);
-    u8 *sprite = GetEventObjectSprite((((SceneEntry *)(scene + 0xc060)) + index), 2);
-    if (sprite) {
-      u8 *data = *(u8 **)(sprite + 4);
-      if (data) {
-        int resource = GetArrayElement16(*(void **)(scene + 0x24d4),
-                                       *(unsigned short *)(data + 8));
-        StartMotionDelay(sprite, (unsigned short)GetAnimationFrameCount(resource));
-        MemberCallbackRecord callback = gEventSceneCallbacks[2];
-        callback.encodedThisAdjustment -= 112;
-        *(MemberCallbackRecord *)(sprite + 0xb4) = callback;
-        int sound = *(short *)(data + 0x14);
-        if (sound != -1)
-          PlaySoundEffect(scene + 0x120, sound);
+  case CHANGE_DISAPPEAR: {
+    ShowEventObjectSprite(OBJECT(scene, index), EVENT_SPRITE_SHADE, 0);
+    ShowEventObjectSprite(OBJECT(scene, index), EVENT_SPRITE_PICTURE, 0);
+    ShowEventObjectSprite(OBJECT(scene, index), EVENT_SPRITE_EFFECT, 1);
+    MenuSprite *effect = GetEventObjectSprite(OBJECT(scene, index), EVENT_SPRITE_EFFECT);
+    if (effect) {
+      const MenuLayout *layout = effect->layout;
+      if (layout) {
+        int animation = GetArrayElement16(scene->spriteSet.animations,
+                                          (unsigned short)layout->animations[0]);
+        StartMotionDelay(effect, (unsigned short)GetAnimationFrameCount(animation));
+        SceneCallback callback = gEventSceneCallbacks[EVENT_CB_EFFECT_SHOWN + 1];
+        callback.adjust -= SCENE_CALLBACK_ADJUST;
+        effect->done = callback;
+        int sound = layout->pressSound;
+        if (sound != MENU_NO_SOUND)
+          PlaySoundEffect(scene->base.sounds[0], sound);
       }
     }
     break;

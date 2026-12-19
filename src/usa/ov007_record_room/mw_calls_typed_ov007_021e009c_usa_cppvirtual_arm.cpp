@@ -2,7 +2,7 @@
 #define ShutdownSceneResources_021e009c ov007_021e009c_usa_cppvirtual
 #define FreeHeapLocked target_0200274c
 #define DestroySceneWidgetResources target_02035ad4
-#define ReleaseTileBuffer target_02008dec
+#define ReleaseTilemapCells target_02008dec
 /* NAMES END */
 typedef unsigned int u32;
 #include "wwdiy/record_player.h"
@@ -22,7 +22,7 @@ struct DispatchSlot9 {
     virtual int method_9(...);
 };
 extern "C" void FreeHeapLocked(...);
-extern "C" void ReleaseTileBuffer(...);
+extern "C" void ReleaseTilemapCells(...);
 extern "C" void DestroySceneWidgetResources(...);
 
 /* Releases the scene's resources: the scene base's widget resources, the
@@ -34,7 +34,7 @@ extern "C" void ShutdownSceneResources_021e009c(RecordPlayer *player)
 
 {
   DestroySceneWidgetResources();
-  ReleaseTileBuffer(player->tiles);
+  ReleaseTilemapCells(player->tiles);
   ((DispatchSlot9 *)&player->base.control)->method_9();
   if (player->spriteFiles.files[0] != 0) {
     FreeHeapLocked();

@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructSceneManager main_020021d4_usa_embedded_dispatch
+#define gSceneManagerVtable target_020bfdd0
 #define ConstructTask target_0200138c
 #define CreateSceneForMode target_02002620
 /* NAMES END */
@@ -7,7 +8,7 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-extern u8 target_020bfdd0[];       /* the scene manager's vtable */
+extern u8 gSceneManagerVtable[];       /* the scene manager's vtable */
 extern "C" void ConstructTask(...);
 extern "C" void CreateSceneForMode(...);
 
@@ -32,7 +33,7 @@ extern "C" SceneManager *ConstructSceneManager(SceneManager *manager,
   int next;
 
   ConstructTask((unsigned int)manager);
-  manager->task.vtable = (void *)target_020bfdd0;
+  manager->task.vtable = (void *)gSceneManagerVtable;
   manager->active = 0;
   manager->factory = factory;
   i = 0;

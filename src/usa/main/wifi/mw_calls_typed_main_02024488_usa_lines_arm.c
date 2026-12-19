@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InternetLevelIdle main_02024488_usa_lines
-#define IsConnectionReady target_020250c4
+#define AreNdAndStorageStopped target_020250c4
 #define PollErrorFlags target_0202359c
 #define QueueStateTransition target_02023130
 /* NAMES END */
@@ -8,10 +8,10 @@
 
 extern int PollErrorFlags();
 int QueueStateTransition();
-int IsConnectionReady();
+int AreNdAndStorageStopped();
 
 /* Idle action of level 1 (internet; table 0x020b79b8): after a
- * disconnecting error (errorState 2 or 4), once IsConnectionReady allows
+ * disconnecting error (errorState 2 or 4), once AreNdAndStorageStopped allows
  * it, takes the error flags and queues the move down to level 0. */
 void InternetLevelIdle(TransferWorker *worker) {
     int state;
@@ -26,7 +26,7 @@ void InternetLevelIdle(TransferWorker *worker) {
     if (disconnect != TRANSFER_ERROR_LOCAL_DISCONNECT) {
         return;
     }
-    if (IsConnectionReady(worker) == 0) {
+    if (AreNdAndStorageStopped(worker) == 0) {
         return;
     }
     PollErrorFlags(worker, 1, 0);

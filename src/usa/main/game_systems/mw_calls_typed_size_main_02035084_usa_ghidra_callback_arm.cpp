@@ -3,9 +3,10 @@
 #define ConstructSpriteB target_02011758_a1
 #define ConstructDisplayObjectB target_0200dcd0_a1
 #define ConstructSceneObjectBase target_02028464_a2
-#define InitSoundHandle target_02005b54_a1
+#define ConstructSoundPlayer target_02005b54_a1
 #define ConstructImageBuffer target_01ff81c4_a1
 #define ConstructDisplayContainer target_0200fe84_a1
+#define vtable_IMenuBase_020c19f8 target_020c19f8
 #define ConstructDisplayContainerB target_0200feb4_a1
 #define InitMessageWindow target_020435b8_a1
 #define ConstructTutorialBalloon target_02043d54_a1
@@ -33,8 +34,8 @@ struct SceneVtables {
 
 extern "C" void *ConstructDisplayObjectB(void *);
 extern "C" int ConstructDisplayContainer(int);
-extern "C" u8 target_020c19f8[];   // the scene control's vtable
-extern "C" void *InitSoundHandle(void *);
+extern "C" u8 vtable_IMenuBase_020c19f8[];   // the scene control's vtable
+extern "C" void *ConstructSoundPlayer(void *);
 extern "C" void *ConstructDisplayContainerB(void *);
 extern "C" void *ConstructSpriteB(void *);
 extern "C" void *InitMessageWindow(void *);
@@ -59,9 +60,9 @@ extern "C" void * ConstructSceneBase(SceneBase *scene, SceneVtables *vtables)
   scene->vtable = (void *)vtable;
   // the virtual base's vtable pointer, at the offset in vtable[-3]
   *(u32 *)((u8 *)scene + *(int *)(vtable - 0xc)) = vtables->virtualBase;
-  scene->control.vtable = target_020c19f8;
-  InitSoundHandle(scene->sounds[0]);
-  InitSoundHandle(scene->sounds[1]);
+  scene->control.vtable = vtable_IMenuBase_020c19f8;
+  ConstructSoundPlayer(scene->sounds[0]);
+  ConstructSoundPlayer(scene->sounds[1]);
   ConstructDisplayContainerB(&scene->promptList);
   ConstructSpriteB(&scene->promptButtons[0]);
   ConstructSpriteB(&scene->promptButtons[1]);
@@ -122,8 +123,8 @@ extern "C" void * ConstructSceneBase(SceneBase *scene, SceneVtables *vtables)
   scene->barPenY = 2;
   scene->barColor = 14;
   scene->barAlternate = 1;
-  scene->unknown23E6 = 1;
-  scene->unknown24C0 = 0;
+  scene->barTextAllowed = 1;
+  scene->editorIdleTimer = 0;
   scene->unknown24C4 = 0;
   scene->unknown24C5 = 0;
   return scene;

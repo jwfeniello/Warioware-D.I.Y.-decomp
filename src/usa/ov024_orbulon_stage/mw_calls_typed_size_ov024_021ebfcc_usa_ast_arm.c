@@ -7,7 +7,7 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define ClearMotion target_0200d814
 #define SetPlayMusicTempo target_021e41c4
-#define SetTrackTempoAndPitch target_021e42ec
+#define SetSoundPlayTempo target_021e42ec
 #define GetOrbulonRocketAnimation target_021ef6ec
 #define _s32_div_f target_020b3f68
 #define gPlayTempo target_020c0b70
@@ -22,7 +22,7 @@ int SetSpriteAnimationIndex();
 int ClearMotion();
 int SetControlVisibility();
 int SetPlayMusicTempo();
-int SetTrackTempoAndPitch();
+int SetSoundPlayTempo();
 short GetOrbulonRocketAnimation();
 int _s32_div_f();
 
@@ -60,5 +60,5 @@ void OrbulonStage_OnRoundStart(OrbulonStage *stage)
     stage->skyScrollFrom = scroll;
     stage->skyScrollTo = scroll + ORBULON_PIXELS(170);
     PlaySoundEffect(stage->sound, ORBULON_SOUND_ROUND);
-    SetTrackTempoAndPitch(stage, stage->sound);
+    SetSoundPlayTempo(stage, stage->sound);
 }

@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define archive_userProc ov030_02241ec8_usa_context
 #define LockAndSetup target_0209d464
 #define UnlockAndTeardown target_0209d480
 /* NAMES END */
@@ -12,7 +13,7 @@ typedef unsigned char u8;
  UnlockAndTeardown();
 extern void **target_022557d0;
 
-s32 ov030_02241ec8_usa_context(s32 arg0, s32 arg1) {
+s32 archive_userProc(s32 arg0, s32 arg1) {
     switch (arg1) {
     case 9:
         LockAndSetup((s32) M2C_FIELD(target_022557d0, u16 *, 0xE4));

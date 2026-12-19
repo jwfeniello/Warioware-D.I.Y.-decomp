@@ -7,23 +7,25 @@
 #define JumpToScriptLabel target_02034f04
 #define gTutorialScript target_021cc990
 /* NAMES END */
-#include "generated/script_command.h"
+#include "wwdiy/script_commands.h"
 
-extern "C" int ScriptCmdIfSlot(u8 *script) {
+/* SCRIPT_OP_IF_SLOT: jumps to a label when a slot holds a control, or when it does
+ * not. Operands: slot, [filled], label. */
+extern "C" int ScriptCmdIfSlot(EventProc *proc) {
   u8 *command = (u8 *)&gScriptCommand;
   int slot = 0;
-  u8 active = 0;
+  u8 filled = 0;
   u8 label = 0;
-  ReadScriptS32(script, &slot, command + 4);
-  ReadScriptBoolean(script, &active, command + 12);
-  ReadScriptU8(script, &label, command + 20);
-  // The cartridge checks both bounds with a conjunction here.
-  if (slot < 0 && slot >= 5)
+  ReadScriptS32(proc, &slot, SCRIPT_OPERAND(command, 0));
+  ReadScriptBoolean(proc, &filled, SCRIPT_OPERAND(command, 1));
+  ReadScriptU8(proc, &label, SCRIPT_OPERAND(command, 2));
+  // Never true: the retail code joins the two bounds with "and".
+  if (slot < 0 && slot >= EVENT_PROC_SLOTS)
     return 0;
-  if (label != 255) {
-    if ((active && *(u8 **)(script + slot * 8 + 0x128)) ||
-        (!active && !*(u8 **)(script + slot * 8 + 0x128))) {
-      JumpToScriptLabel(gTutorialScript, label, 0);
+  if (label != EVENT_SCRIPT_NO_LABEL) {
+    if ((filled && EVENT_SLOT_CONTROL(proc, slot)) ||
+        (!filled && !EVENT_SLOT_CONTROL(proc, slot))) {
+      JumpToScriptLabel(&gTutorialScript, label, 0);
       return 0;
     }
   }

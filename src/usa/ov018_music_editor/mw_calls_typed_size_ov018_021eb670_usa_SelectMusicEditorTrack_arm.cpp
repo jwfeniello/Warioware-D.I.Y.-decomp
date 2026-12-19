@@ -2,6 +2,7 @@
 #define SelectMusicEditorTrack ov018_021eb670_usa_SelectMusicEditorTrack
 #define gMusicEditTrack target_021a2c48
 #define SetSpriteAnimationIndex target_0200aa2c
+#define gMusicEditorMode target_020c0b57
 #define PushShownMotionKeyframe target_0200d75c
 #define gMessageBank target_021a2760
 #define SetMusicSettingSpriteFrame107 target_021eae58
@@ -16,7 +17,7 @@
 #define RefreshScoreNoteSprites target_021ea7ec
 #define RefreshReferenceNoteSprites target_021eaa44
 #define RefreshPatternOverview target_021eac94
-#define SetMusicCursorPosition target_021eaf00
+#define PositionOverviewFrame target_021eaf00
 #define UpdateNoteSelectionHighlight_021eaf3c target_021eaf3c
 #define UpdateTrackIndicatorSprite target_021eb0cc
 #define HideScoreControlsWhileBusy target_021eb444
@@ -41,12 +42,12 @@ struct F {
   u8 low : 1, middle : 6, high : 1;
 };
 extern "C" {
-extern u8 target_020c0b57;          /* editor mode flag (ToggleSoundEditorMode) */
+extern u8 gMusicEditorMode;          /* editor mode flag (ToggleSoundEditorMode) */
 extern const u8 gKeyboardKeyShapes[];  /* enum KeyShape per note slot */
 void UpdateTrackSelectorSprite(NoteEditor *), ShowTrackSelectionControls(NoteEditor *),
     LoadScoreBackgroundForTrack(NoteEditor *), DrawScoreGridTiles(NoteEditor *), PasteSelectedNotes(NoteEditor *),
     RefreshScoreNoteSprites(NoteEditor *), RefreshReferenceNoteSprites(NoteEditor *), RefreshPatternOverview(NoteEditor *),
-    SetMusicCursorPosition(NoteEditor *), UpdateNoteSelectionHighlight_021eaf3c(NoteEditor *),
+    PositionOverviewFrame(NoteEditor *), UpdateNoteSelectionHighlight_021eaf3c(NoteEditor *),
     UpdateTrackIndicatorSprite(NoteEditor *), HideScoreControlsWhileBusy(NoteEditor *),
     NNS_SndPlayerStopSeqByPlayerNo(int, int), SetControlVisibility(void *, int),
     ShowTimedBarText(NoteEditor *, int, int), SetSpriteAnimationIndex(u8 *, short),
@@ -61,7 +62,7 @@ void UpdateTrackSelectorSprite(NoteEditor *), ShowTrackSelectionControls(NoteEdi
 #define SOUND_TRACK 85
 
 /* Switches the note editor to `track` (0-3 melodic, 4 rhythm). If
- * target_020c0b57 is set, stops the old track's player (11 + track) and
+ * gMusicEditorMode is set, stops the old track's player (11 + track) and
  * hides overview[44]-[48]. Shows message 0x130070 + track, enables the
  * microphone tool button only for a melodic track (and hides it for the
  * rhythm track), swaps the keyboard between the 14 drum icons (animation
@@ -75,7 +76,7 @@ void UpdateTrackSelectorSprite(NoteEditor *), ShowTrackSelectionControls(NoteEdi
 extern "C" void SelectMusicEditorTrack(NoteEditor *editor, int track) {
   if (track == gMusicEditTrack)
     return;
-  if (target_020c0b57) {
+  if (gMusicEditorMode) {
     NNS_SndPlayerStopSeqByPlayerNo(gMusicEditTrack + FIRST_TRACK_PLAYER, 0);
     for (int i = 0; i < 5; ++i)
       SetControlVisibility(&editor->overview[44 + i], 0);
@@ -118,7 +119,7 @@ extern "C" void SelectMusicEditorTrack(NoteEditor *editor, int track) {
   RefreshPatternOverview(editor);
   SetMusicSettingSpriteFrame107(editor, 0);
   SetMusicSettingSpriteFrame10C(editor, 0);
-  SetMusicCursorPosition(editor);
+  PositionOverviewFrame(editor);
   UpdateNoteSelectionHighlight_021eaf3c(editor);
   UpdateTrackIndicatorSprite(editor);
   HideScoreControlsWhileBusy(editor);

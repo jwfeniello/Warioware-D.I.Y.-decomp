@@ -1,6 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AllocBlock ov030_022444e4_usa_AllocBlock
+#define DWCi_LSTlInsert target_02244240
 #define HaltForever target_02094ec0
+#define DWCi_QUElPopBack target_02242908
 #define DisableIrqMask target_0209284c
 #define EnableIrqMask target_0209281c
 /* NAMES END */
@@ -18,10 +20,10 @@ struct Block {
 
 extern "C" {
 extern u8 *target_02255810;
-Block *target_02242908(void *pool);
+Block *DWCi_QUElPopBack(void *pool);
 s32 DisableIrqMask(s32 v);
 void EnableIrqMask(s32 v);
-void target_02244240(Block *at, Block *node);
+void DWCi_LSTlInsert(Block *at, Block *node);
 void HaltForever(void);
 }
 
@@ -36,7 +38,7 @@ extern "C" Block *AllocBlock(s32 idx, s32 size, s32 fromFront, u32 *outOffset)
     s32 units;
     s32 saved;
 
-    node = target_02242908(*(void **)(MGR(idx) + 0x19c));
+    node = DWCi_QUElPopBack(*(void **)(MGR(idx) + 0x19c));
     units = (s32)((size + 3) & ~3) >> 2;
     node->size = units;
     saved = DisableIrqMask(1);
@@ -49,7 +51,7 @@ extern "C" Block *AllocBlock(s32 idx, s32 size, s32 fromFront, u32 *outOffset)
                 s32 start = cur->offset + cur->size;
                 if (start + units <= nxt->offset) {
                     node->offset = start;
-                    target_02244240(nxt, node);
+                    DWCi_LSTlInsert(nxt, node);
                     break;
                 }
                 cur = nxt;
@@ -67,7 +69,7 @@ extern "C" Block *AllocBlock(s32 idx, s32 size, s32 fromFront, u32 *outOffset)
                 s32 start = cur->offset - units;
                 if (start >= prv->offset + prv->size) {
                     node->offset = start;
-                    target_02244240(cur, node);
+                    DWCi_LSTlInsert(cur, node);
                     break;
                 }
                 cur = prv;

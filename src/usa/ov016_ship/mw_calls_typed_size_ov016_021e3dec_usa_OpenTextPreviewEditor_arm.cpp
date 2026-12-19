@@ -8,10 +8,10 @@
 #define GetMessageString target_0200c3cc
 #define SetRomDirectory target_0200136c
 #define LoadScreenTilemap target_02009380
-#define SetSceneControlsVisibility_021e2e78 target_021e2e78
+#define HideShipLists target_021e2e78
 #define DrawPromptText target_02038bbc
-#define JumpObjectMotionForward target_0200e4a4
-#define ClearTopScreenTilemap target_02038c68
+#define JumpObjectMotionToForwardEnd target_0200e4a4
+#define MapTitleTextToMainBg2 target_02038c68
 #define ResetKeyboardResult target_0203b330
 #define SetKeyboardText target_0203b350
 #define DrawCaseText target_020416b0
@@ -31,14 +31,14 @@ struct Flags {
 };
 extern "C" {
 /* data_ov016_021e419c, the file name table; byte 0x7C holds the name
- * ShipHelp.NSCR (page tilemap 11). data_ov016_021e6108 is "Menu/Ship". */
+ * ShipHelp.NSCR (page tilemap 11). str_Menu_Ship is "Menu/Ship". */
 extern u8 target_021e6108[], gShipFiles[];
 extern unsigned char gMessageBank[];
 extern SceneCallback gShipCallbacks[];
 int GetMessageString(unsigned char *, int);
 void SetRomDirectory(u8 *), LoadScreenTilemap(BgLayer *, u8 *, int, int),
-    SetSceneControlsVisibility_021e2e78(ShipScreen *), DrawPromptText(ShipScreen *, CanvasSurface *, int),
-    JumpObjectMotionForward(SceneWidget *), ClearTopScreenTilemap(ShipScreen *), SetControlVisibility(void *, int),
+    HideShipLists(ShipScreen *), DrawPromptText(ShipScreen *, CanvasSurface *, int),
+    JumpObjectMotionToForwardEnd(SceneWidget *), MapTitleTextToMainBg2(ShipScreen *), SetControlVisibility(void *, int),
     ResetKeyboardResult(Keyboard *), SetKeyboardText(Keyboard *, char *),
     DrawCaseText(ShipCase *, char *, int), DrawCaseHeader(ShipCase *, ShipHeader *),
     SetEntryPointFromTableB(ShipCase *), SlideCaseIn(ShipCase *);
@@ -59,11 +59,11 @@ extern "C" void OpenShipDescriptionPage(ShipScreen *ship) {
   ((volatile ScreenSettings *)gScreens)[SCREEN_MAIN].layers =
       (((volatile ScreenSettings *)gScreens)[SCREEN_MAIN].layers & ~SCREEN_LAYER_BG3) | SCREEN_LAYER_BG2;
   LoadScreenTilemap(gBgLayers, *asset, 0, 0);
-  SetSceneControlsVisibility_021e2e78(ship);
+  HideShipLists(ship);
   DrawPromptText(ship, &ship->windowImage, GetMessageString(gMessageBank, SHIP_MSG_DESCRIPTION));
-  JumpObjectMotionForward(&ship->base.widgets[0]);
+  JumpObjectMotionToForwardEnd(&ship->base.widgets[0]);
   ((Flags *)((u8 *)ship + WIDGET0_MOTION_FLAGS))->active = 1;
-  ClearTopScreenTilemap(ship);
+  MapTitleTextToMainBg2(ship);
   SHIP_SET_CALLBACK(ship->keyboard.onConfirm, SHIP_CB_KEYBOARD_OK);
   SHIP_SET_CALLBACK(ship->keyboard.onCancel, SHIP_CB_KEYBOARD_CANCEL);
   SHIP_SET_CALLBACK(ship->keyboard.onChange, SHIP_CB_KEYBOARD_CHANGE);

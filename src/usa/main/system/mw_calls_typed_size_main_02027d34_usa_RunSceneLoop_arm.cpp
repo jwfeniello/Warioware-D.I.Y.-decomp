@@ -3,7 +3,7 @@
 #define gScreens target_020c94f4
 #define gKeyInput target_020c975c
 #define gOamSystem target_021a0b70
-#define GetTransferContext_020263a8 target_020263a8
+#define GetTransferWorkerHolder target_020263a8
 #define gMpMgr target_021a2b34
 #define OS_WaitVBlankIntr target_02094be8
 #define MI_StopDma target_0209528c
@@ -15,7 +15,7 @@
 #define IsLidOrWorkerIdle target_02007558
 #define ShutdownGameSystems target_02027ed0
 #define InitGameSystems target_02027f3c
-#define Transfer_Call02020fe4_020263c8 target_020263c8
+#define Transfer_Update target_020263c8
 #define RunPendingDmaFill target_02004d94
 #define ProcessDmaQueue target_020029a0
 #define CopyPalettesToVram target_02007e4c
@@ -24,7 +24,7 @@
 #define FlushSpriteImageUploads target_0200aeac
 #define ResetOamManagers target_0200afa8
 #define UpdateKeyInput target_02004e3c
-#define CallUpdateChannelState target_0201dc48
+#define RunMpSession target_0201dc48
 #define UpdateLidState target_020269c0
 #define UpdateTouchSamples target_02005070
 #define UpdateSoundVolumeFade target_02005ec8
@@ -59,11 +59,11 @@ extern void *gMpMgr;      /* the wireless session object CMpMgr (wwdiy/multiplay
 void OS_WaitVBlankIntr(), MI_StopDma(int), ApplyDisplaySettings(void *),
     IsLidOrWorkerIdle(void *), ShutdownGameSystems(App *),
     InitGameSystems(App *, int);
-void *GetTransferContext_020263a8();
-void Transfer_Call02020fe4_020263c8(void *), RunPendingDmaFill(void *), ProcessDmaQueue(void *),
+void *GetTransferWorkerHolder();
+void Transfer_Update(void *), RunPendingDmaFill(void *), ProcessDmaQueue(void *),
     CopyPalettesToVram(void *), UploadBgLayers(void *), ApplyOamAndFlushImageUploads(void *),
     FlushSpriteImageUploads(void *), ResetOamManagers(void *), UpdateKeyInput(void *),
-    CallUpdateChannelState(void *), UpdateLidState(void *), UpdateTouchSamples(void *),
+    RunMpSession(void *), UpdateLidState(void *), UpdateTouchSamples(void *),
     UpdateSoundVolumeFade(void *);
 }
 
@@ -74,7 +74,7 @@ void Transfer_Call02020fe4_020263c8(void *), RunPendingDmaFill(void *), ProcessD
  *   VBlank, the card work finishes and the game systems restart;
  * - the app's update (skipped while the screens are off and
  *   pauseWhenOff is set) and draw, and one request to the Wi-Fi worker
- *   when it exists (GetTransferContext_020263a8, RequestWorkerUpdate);
+ *   when it exists (GetTransferWorkerHolder, RequestWorkerUpdate);
  * - after the VBlank: display registers, DMA queue, palettes, BG buffers,
  *   OAM and sprite image uploads, keys, the wireless session, the lid,
  *   touch samples and the sound volume fade. */
@@ -98,8 +98,8 @@ extern "C" void RunSceneLoop(App *app) {
     if (!target_021a2b3c.lid.screensOff || !target_021a2b3c.lid.pauseWhenOff)
       app->update(SCENE_FRAME_TIME);
     app->draw();
-    if (GetTransferContext_020263a8()) {
-      Transfer_Call02020fe4_020263c8(GetTransferContext_020263a8());
+    if (GetTransferWorkerHolder()) {
+      Transfer_Update(GetTransferWorkerHolder());
     }
     app->frameReady = 1;
     OS_WaitVBlankIntr();
@@ -113,7 +113,7 @@ extern "C" void RunSceneLoop(App *app) {
     ResetOamManagers(gOamSystem);
     UpdateKeyInput(gKeyInput);
     if (gMpMgr)
-      CallUpdateChannelState(gMpMgr);
+      RunMpSession(gMpMgr);
     UpdateLidState(&target_021a2b3c);
     UpdateTouchSamples(&gTouchInput);
     UpdateSoundVolumeFade(&gSound);

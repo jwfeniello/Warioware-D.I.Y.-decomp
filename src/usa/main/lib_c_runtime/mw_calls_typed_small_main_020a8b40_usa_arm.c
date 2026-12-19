@@ -23,7 +23,9 @@
 #define OperatorDelete_02002878 target_02002878
 #define OperatorDeleteArray target_02002884
 #define fwrite target_020a8200
+#define fseek target_020a8a14
 #define MemCopyBytes target_020a8c44
+#define __fill_mem target_020a8d5c
 #define IsTypeInfoEqual target_020b6080
 /* NAMES END */
 typedef unsigned int u32;
@@ -36,23 +38,23 @@ typedef signed char s8;
 extern int OperatorDelete_02002878();
 extern int OperatorDeleteArray();
 extern int fwrite();
-extern int target_020a8a14();
+extern int fseek();
 extern int MemCopyBytes();
-extern int target_020a8d5c();
+extern int __fill_mem();
 extern int DestroyExceptionHolder();
 extern int IsTypeInfoEqual();
 
 int  ResetStreamPosition_020a8b40(int a1)
 {
   *(u8 *)(a1 + 13) = 0;
-  target_020a8a14((int *)a1, 0, 0);
+  fseek((int *)a1, 0, 0);
   *(u8 *)(a1 + 13) = 0;
   return 0;
 }
 
 int  DestructAndReturnSelf_020a8cb0(int a1)
 {
-  target_020a8d5c();
+  __fill_mem();
   return a1;
 }
 

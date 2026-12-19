@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartMicrogameSceneEffect main_02033f84_usa_StartMicrogameSceneEffect
 #define GetPaletteIndexForTarget target_02007eb0
-#define LoadPaletteResourceAt target_02007a24
+#define CopyPalette target_02007a24
 #define gTypeInfoCDisplayObject target_020c0544
 #define gTypeInfoCSprite target_020c0588
 #define GetDisplayChild target_0201168c
@@ -14,7 +14,7 @@ extern "C" {
 // GetPaletteIndexForTarget turns VRAM target flags into a gPalettes index.
 int GetPaletteIndexForTarget(int);
 // (palette, byte offset, palette resource)
-void LoadPaletteResourceAt(PaletteBuffer *, int, u8 *);
+void CopyPalette(PaletteBuffer *, int, u8 *);
 }
 extern "C" {
 // RTTI of the list entry type and of the particle widget type.
@@ -75,9 +75,9 @@ StartMicrogameSceneEffect(MicrogameDisplay *display, int effect, int tempo) {
         particle[PARTICLE_FLAGS] &= ~PARTICLE_MOVING;
       }
     }
-    LoadPaletteResourceAt(&gPalettes[GetPaletteIndexForTarget(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG)],
+    CopyPalette(&gPalettes[GetPaletteIndexForTarget(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG)],
                           display->bgPalette * PALETTE_ROW_BYTES, display->negativePalette);
-    LoadPaletteResourceAt(&gPalettes[GetPaletteIndexForTarget(GRAPHICS_MAIN_ENGINE | GRAPHICS_OBJ)],
+    CopyPalette(&gPalettes[GetPaletteIndexForTarget(GRAPHICS_MAIN_ENGINE | GRAPHICS_OBJ)],
                           display->objPalette * PALETTE_ROW_BYTES, display->negativePalette);
     break;
   }

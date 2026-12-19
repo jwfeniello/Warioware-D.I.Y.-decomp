@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define AllocChannelBufferAligned main_0201e23c_usa_m2c_stackargs_sweep_sp2p4_natural
-#define CallChannelFreeCallback main_0201e2ac_usa_m2c_stackargs_sweep_sp2p4_natural
+#define AllocMpBuffer main_0201e23c_usa_m2c_stackargs_sweep_sp2p4_natural
+#define ReleaseMpBuffer main_0201e2ac_usa_m2c_stackargs_sweep_sp2p4_natural
 #define MpAssertFailed target_0201856c
 /* NAMES END */
 typedef unsigned int u32;
@@ -13,7 +13,7 @@ typedef s32 M2C_UNK;
 
 void MpAssertFailed(s32);
 
-s32 AllocChannelBufferAligned(void *arg0, s32 arg1) {
+s32 AllocMpBuffer(void *arg0, s32 arg1) {
     s32 (*temp_r1)(s32);
     s32 var_r4;
 
@@ -34,7 +34,7 @@ s32 AllocChannelBufferAligned(void *arg0, s32 arg1) {
     return var_r4;
 }
 
-void CallChannelFreeCallback(void *arg0, s32 arg1) {
+void ReleaseMpBuffer(void *arg0, s32 arg1) {
     M2C_UNK (*temp_r1)(s32);
 
     if (M2C_FIELD(arg0, M2C_UNK (**)(s32), 8) == NULL) {

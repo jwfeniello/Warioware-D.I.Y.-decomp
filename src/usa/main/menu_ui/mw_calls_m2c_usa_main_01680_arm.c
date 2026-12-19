@@ -12,6 +12,7 @@
 #define FillHelpTextAhead target_020172b0
 #define ClampInt_02038110 target_02038110
 #define gScreens target_020c94f4
+#define SlideBarTextLayer_bss_020c96dc target_020c96dc
 /* NAMES END */
 #include "wwdiy/menu_ui.h"
 
@@ -23,7 +24,7 @@ void ClampInt_02038110();
 void DrawPromptText();
 /* gScreens[SCREEN_SUB].bgScroll[1][1] as a symbol of its own: the y scroll
  * of sub BG1, where the message bar's text is. */
-extern int target_020c96dc;
+extern int SlideBarTextLayer_bss_020c96dc;
 #define SUB_BG1_SCROLL_Y gScreens[SCREEN_SUB].bgScroll[1][1]
 #define BAR_HIDDEN_SCROLL (-32)
 /* SceneBase.widgets[1], the help text's widget; 0xD4C in the scene. */
@@ -65,7 +66,7 @@ void SlideBarTextLayer(SceneBase *scene) {
         step = 2;
     }
     SUB_BG1_SCROLL_Y = SUB_BG1_SCROLL_Y + step;
-    ClampInt_02038110(&target_020c96dc, BAR_HIDDEN_SCROLL, 0);
+    ClampInt_02038110(&SlideBarTextLayer_bss_020c96dc, BAR_HIDDEN_SCROLL, 0);
 }
 
 /* Draws the next characters of the scrolling help text. */

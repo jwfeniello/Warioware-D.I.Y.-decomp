@@ -166,7 +166,7 @@ enum BoardHandler {
 /* The arrows and the bar track set MenuSprite.leave (wwdiy/menu_ui.h)
  * together with `release`. */
 
-/* A step sequence (ClearSequenceCounter, AdvanceSequenceCounter), as
+/* A step sequence (ClearStepSequence, AdvanceStepSequence), as
  * TitleSequence in wwdiy/title_screen.h: each frame the requested step,
  * if any, becomes the step with its frames and time reset; otherwise
  * frames counts up and time adds the frame time. */
@@ -200,7 +200,7 @@ enum BoardScrollBarSprite {
 #define BOARD_THUMB_TRAVEL_END 137
 
 /* The sprites of the thread window (Browser1 sprites, layout
- * data_ov009_021e10d8), on the top screen: MessageBoard.detail[], also
+ * SetUpMessageBoard_data_021e10d8), on the top screen: MessageBoard.detail[], also
  * named one by one in MessageBoard. Code that indexes them per post uses
  * detail[BOARD_DETAIL_... + post]: indexing the named arrays compiles
  * differently. */
@@ -242,7 +242,7 @@ typedef struct MessageBoard {
     /* 0x3E30 the thread rows; their y is -(scrollY % BOARD_ROW_GROUP_PIXELS). */
     MenuList rowList;
     /* 0x3F08 five columns of BOARD_ROW_SPRITES sprites (layout
-     * data_ov009_021e236c, rows 19 pixels apart from y 24). */
+     * SetUpMessageBoard_data_021e236c, rows 19 pixels apart from y 24). */
     union {
         MenuSprite rowSprites[5 * BOARD_ROW_SPRITES];
         struct {

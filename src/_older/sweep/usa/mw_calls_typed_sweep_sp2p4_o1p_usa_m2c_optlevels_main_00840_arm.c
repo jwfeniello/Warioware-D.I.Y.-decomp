@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define GetTransferChannelChecked main_0201d91c_usa_m2c_sweep_sp2p4_natural_o1p
+#define GetMpSRMgr main_0201d91c_usa_m2c_sweep_sp2p4_natural_o1p
 #define MpAssertFailed target_0201856c
 /* NAMES END */
 typedef unsigned int u32;
@@ -11,7 +11,7 @@ typedef s32 M2C_UNK;
 
 M2C_UNK MpAssertFailed();
 
-s32 GetTransferChannelChecked(void *arg0) {
+s32 GetMpSRMgr(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x1750) == 0) {
         MpAssertFailed(0x14AA);
     }

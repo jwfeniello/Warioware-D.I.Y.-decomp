@@ -3,6 +3,7 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
 #define gSaveManagerHigh target_021cad24
+#define SetUpAnimationPlayer_data_022010ac target_022010ac
 #define GetObjectArtFrameCount target_02031458
 #define GetObjectArtRate target_020310a4
 #define SetMotionOffset target_0200e560
@@ -12,7 +13,7 @@ typedef unsigned char u8;
 
 extern "C" {
 extern GraphicsAppState gSaveManagerHigh;
-extern short target_022010ac[]; /* previewSpeedIcon animation for each animation speed */
+extern short SetUpAnimationPlayer_data_022010ac[]; /* previewSpeedIcon animation for each animation speed */
 /* The frame count and the speed of animation (object, animation). */
 int GetObjectArtFrameCount(u8 *, int, int), GetObjectArtRate(u8 *, int, int);
 void SetControlVisibility(void *, int), SetSpriteAnimationIndex(u8 *, short),
@@ -39,7 +40,7 @@ extern "C" void SetUpAnimationPlayer(GraphicsObjectMenu *menu, int size) {
   menu->previewList.timer = PREVIEW_START_DELAY;
   SetMotionOffset(&menu->previewList, 104, 94);
   {
-    short speedIcon = ((short *)target_022010ac)[(GetObjectArtRate(
+    short speedIcon = ((short *)SetUpAnimationPlayer_data_022010ac)[(GetObjectArtRate(
         *owner, menu->selectorObject, menu->animation))];
     SetSpriteAnimationIndex(menu->previewSpeedIcon.image, speedIcon);
   }

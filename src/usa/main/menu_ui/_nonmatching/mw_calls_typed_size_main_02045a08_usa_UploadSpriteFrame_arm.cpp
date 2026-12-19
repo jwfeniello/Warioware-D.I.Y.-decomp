@@ -9,6 +9,9 @@ int GetSpriteTileNumber(u8 *);
 void UploadSpriteTilesToVram(int, u8 *, int, int, int);
 }
 
+/* Shows picture `frame` (mouth open or closed, two faces) of a speaker of
+ * the tutorial balloon, 0 left or 1 right: queues its 20 tiles from image128
+ * or image150 to the characters of the speaker's sprite in sub OBJ VRAM. */
 extern "C" void UploadSpriteFrame(u8 *scene, int side,
                                                     int frame) {
   int tile;

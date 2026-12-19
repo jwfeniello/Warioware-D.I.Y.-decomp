@@ -3,7 +3,7 @@
 #define gSaveManager target_021a2d24
 #define SetUpShelfView target_021e97e8
 #define SetEntryAnimation target_02011960
-#define SetBgLayersVisibility_021ecc44 target_021ecc44
+#define StopPreviewMusic target_021ecc44
 #define StartMotionDelay target_0200f274
 #define HideCase target_0204263c
 #define SetControlVisibility target_0200ea20
@@ -19,7 +19,7 @@ extern int gShopEntryMode;
 extern u8 gSaveManager[];
 extern MemberCallbackRecord gShopSteps[];
 void SetUpShelfView(ShopScene *, int, int), SetEntryAnimation(MenuSprite *, int, int),
-    SetBgLayersVisibility_021ecc44(ShopScene *, int), StartMotionDelay(SceneList *, int),
+    StopPreviewMusic(ShopScene *, int), StartMotionDelay(SceneList *, int),
     HideCase(ShopCase *), SetControlVisibility(SceneList *, int);
 int IsShelfEntryInSlot(Shelf *, int), IsCreationHeaderValid(u8 *);
 }
@@ -54,7 +54,7 @@ extern "C" void PrepareSelectedEntryPanel(ShopScene *scene) {
     SetEntryAnimation(&scene->panelSprites[1], 0, 0);
   }
   scene->musicPlaying = 0;
-  SetBgLayersVisibility_021ecc44(scene, 0);
+  StopPreviewMusic(scene, 0);
   u8 *data = gSaveManager + 0x3000; /* SaveManager.workBuffers[0] */
   if (data && IsCreationHeaderValid(data)) {
     StartMotionDelay(&scene->panelList, 1);

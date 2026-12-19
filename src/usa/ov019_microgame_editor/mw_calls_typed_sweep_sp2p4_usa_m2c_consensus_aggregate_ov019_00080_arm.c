@@ -2,12 +2,12 @@
 #define CancelEditorChoiceStep ov019_021ef828_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define BackOutOfEditorRuleStep ov019_021ef94c_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define ResetEditorControlCallbacks ov019_021efb04_usa_m2c_consensus_sweep_sp2p4_aggregate
-#define AdvanceSequenceCounter target_02001c50
+#define AdvanceStepSequence target_02001c50
 #define gNoCallback target_020bfc00
 #define SetControlVisibility target_0200ea20
 #define LoadEditorRecordControls target_021fdb88
 #define PlaySoundIfEnabled target_02005b84
-#define StopSoundHandle_02005be0 target_02005be0
+#define StopSoundPlayer target_02005be0
 #define PlaceDisplayObject target_0200ef44
 #define LoadEditorChoiceGrid target_021fe0d0
 #define gSaveManagerHigh target_021cad24
@@ -32,9 +32,9 @@ extern u8 gSaveManagerHigh[];
 s32 IsObjectRuleSlotUsed(void *, s32, s32);
 s32 IsSaveFlag2ClearOrEditLocked(void);
 u32 JumpObjectMotionToEnd(void *);
-void AdvanceSequenceCounter(EditorStateMachine *, s32);
+void AdvanceStepSequence(EditorStateMachine *, s32);
 void PlaySoundIfEnabled(void *, s32);
-void StopSoundHandle_02005be0(void *, s32);
+void StopSoundPlayer(void *, s32);
 void ClearMotion(void *);
 void SetControlVisibility(void *, s32);
 void PlaceDisplayObject(void *, s16, s16);
@@ -49,7 +49,7 @@ void OpenWinConditionGroupList(MicrogameEditor *, s32);
  * The relocation names data_021cad24, so it is addressed from there. */
 #define EDITED_GAME (*(void **)((u8 *)gSaveManagerHigh + 0xB2C))
 
-/* Each state change below sets state.next and runs AdvanceSequenceCounter
+/* Each state change below sets state.next and runs AdvanceStepSequence
  * at once, which switches to it. */
 
 /* Closes the set-up panel `panel` of a condition, action or win condition
@@ -62,24 +62,24 @@ void CancelEditorChoiceStep(MicrogameEditor *editor, EditorControl *panel) {
     SetControlVisibility(panel, 0);
     PlaceDisplayObject(panel, 0, 0);
     SetControlVisibility(&editor->listPanelA, 0);
-    StopSoundHandle_02005be0(editor->sound29E0, 0);
+    StopSoundPlayer(editor->sound29E0, 0);
     editor->controls2AC8[TOOLBAR_CONFIRM_WIDE].inputFlags = (u8) (editor->controls2AC8[TOOLBAR_CONFIRM_WIDE].inputFlags & ~CONTROL_ENABLED);
     JumpObjectMotionToEnd(&editor->controls2AC8[TOOLBAR_CONFIRM_WIDE]);
     state = editor->state.current;
     switch (state) {
     case EDITOR_EDIT_CONDITION:
         editor->state.next = EDITOR_PICK_CONDITION;
-        AdvanceSequenceCounter(&editor->state, 0);
+        AdvanceStepSequence(&editor->state, 0);
         LoadEditorChoiceGrid(editor, 0);
         return;
     case EDITOR_EDIT_ACTION:
         editor->state.next = EDITOR_PICK_ACTION;
-        AdvanceSequenceCounter(&editor->state, 0);
+        AdvanceStepSequence(&editor->state, 0);
         LoadEditorChoiceGrid(editor, 0);
         return;
     case EDITOR_EDIT_WIN_CONDITION:
         editor->state.next = EDITOR_PICK_WIN_CONDITION;
-        AdvanceSequenceCounter(&editor->state, 0);
+        AdvanceStepSequence(&editor->state, 0);
         OpenEditorObjectChoice(editor, 0);
         return;
     }
@@ -98,18 +98,18 @@ void BackOutOfEditorRuleStep(MicrogameEditor *editor, EditorControl *panel) {
     SetControlVisibility(panel, 0);
     PlaceDisplayObject(panel, 0, 0);
     SetControlVisibility(&editor->listPanelA, 0);
-    StopSoundHandle_02005be0(editor->sound29E0, 0);
+    StopSoundPlayer(editor->sound29E0, 0);
     state = editor->state.current;
     switch (state) {
     case EDITOR_START_CONFIRM:
         if (IsObjectRuleSlotUsed(EDITED_GAME, editor->object, editor->rule) != 0) {
             editor->state.next = EDITOR_OBJECT_RULE;
-            AdvanceSequenceCounter(&editor->state, 0);
+            AdvanceStepSequence(&editor->state, 0);
             LoadEditorRecordControls(editor, 0);
             return;
         }
         editor->state.next = EDITOR_TOP;
-        AdvanceSequenceCounter(&editor->state, 0);
+        AdvanceStepSequence(&editor->state, 0);
         RefreshEditorObjectToolbar(editor, 1, 1, 0);
         if (IsSaveFlag2ClearOrEditLocked() != 0) {
             PlaySoundIfEnabled(editor->sound29E8, 0x168);
@@ -118,17 +118,17 @@ void BackOutOfEditorRuleStep(MicrogameEditor *editor, EditorControl *panel) {
         return;
     case EDITOR_EDIT_CONDITION:
         editor->state.next = EDITOR_OBJECT_RULE;
-        AdvanceSequenceCounter(&editor->state, 0);
+        AdvanceStepSequence(&editor->state, 0);
         LoadEditorRecordControls(editor, 0);
         return;
     case EDITOR_EDIT_ACTION:
         editor->state.next = EDITOR_OBJECT_RULE;
-        AdvanceSequenceCounter(&editor->state, 0);
+        AdvanceStepSequence(&editor->state, 0);
         LoadEditorRecordControls(editor, 0);
         return;
     case EDITOR_EDIT_WIN_CONDITION:
         editor->state.next = EDITOR_WIN_GROUP;
-        AdvanceSequenceCounter(&editor->state, 0);
+        AdvanceStepSequence(&editor->state, 0);
         OpenWinConditionGroupList(editor, 0);
         return;
     }

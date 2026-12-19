@@ -17,6 +17,11 @@
 #define LoadObjCharFile target_0200aff0
 #define SetSpriteAnimationIndex target_0200aa2c
 #define MemCopyAsm target_020956d8
+#define str_RRoomB_NCLR target_021e6e4c
+#define str_RRoomO_NCLR target_021e6e58
+#define str_RRoomB_NCGR_P target_021e6e64
+#define str_RRoomO_NCGR_P target_021e6e74
+#define str_RRoomScroll_NSCR target_021e6e90
 #define gSaveManager target_021a2d24
 #define ShutdownSceneResources_021e009c target_021e009c
 #define InitializeScenePromptControls target_02035678
@@ -32,7 +37,7 @@
 #define AttachSpriteWidgetToVector target_020114b0
 #define AddDisplayChild target_02010eb0
 #define LoadCreationHeader target_0202bddc
-#define CloseSceneFileAndWaitDevice target_0202c1a4
+#define FinishCreationLoad target_0202c1a4
 #define IsCreationHeaderValid target_0202da58
 #define NNS_G2dCharCanvasInitForBG target_0208b098
 #define GetBackgroundMapAddress target_02009d54
@@ -47,14 +52,26 @@
 #define UpdateRecordList target_021e2c84
 #define sprintf target_020ab084
 #define StartDisplayFade target_02012198
+#define str_Menu_RRoom target_021e6e40
 #define gPalettes target_021a0a6c
 #define gBgLayers target_021a0ad0
+#define str_RRoom1_NSCR target_021e6e84
+#define str_RRoom0_NSCR target_021e6ea4
+#define str_RRoom_NCER target_021e6eb0
+#define str_RRoom_NANR target_021e6ebc
 #define gRecordButtonLayout target_021e57c0
 #define gRecordClockLayout target_021e59c0
 #define gRecordBankLayout target_021e5c00
 #define gRecordListLayout target_021e5f00
+#define SetUpRecordPlayer_data_021e4240 target_021e4240
+#define SetUpRecordPlayer_data_021e42c0 target_021e42c0
+#define SetUpRecordPlayer_data_021e4200 target_021e4200
+#define SetUpRecordPlayer_data_021e44c0 target_021e44c0
+#define SetUpRecordPlayer_data_021e48c0 target_021e48c0
+#define SetUpRecordPlayer_data_021e4340 target_021e4340
 #define gSaveWorkBuffer target_021a5d24
 #define gRecordBankX target_021e5478
+#define SetUpRecordPlayer_data_021e6ec8 target_021e6ec8
 /* NAMES END */
 typedef unsigned char u8;
 typedef signed char s8;
@@ -99,7 +116,7 @@ void AttachSpriteWidgetToVector(void *, void *, void *, int, void *, int, int, i
 void AddDisplayChild(void *, void *);
 void SetSpriteAnimationIndex(void *, int);
 int LoadCreationHeader(void *, void *, int, int, int);
-void CloseSceneFileAndWaitDevice(void *, void *);
+void FinishCreationLoad(void *, void *);
 int IsCreationHeaderValid(void *);
 void MemCopyAsm(void *, void *, int);
 void InitCanvasSurface(void *, int, int);
@@ -124,34 +141,34 @@ void sprintf(char *, void *, int, int, int);
 void StartDisplayFade(void *, int, int, int, int);
 
 extern u8 gScreens[];
-extern u8 target_021e6e40[];
+extern u8 str_Menu_RRoom[];
 extern u8 gPalettes[];
-extern u8 target_021e6e4c[];
-extern u8 target_021e6e58[];
-extern u8 target_021e6e64[];
-extern u8 target_021e6e74[];
+extern u8 str_RRoomB_NCLR[];
+extern u8 str_RRoomO_NCLR[];
+extern u8 str_RRoomB_NCGR_P[];
+extern u8 str_RRoomO_NCGR_P[];
 extern u8 gBgLayers[];
-extern u8 target_021e6e84[];
-extern u8 target_021e6e90[];
-extern u8 target_021e6ea4[];
-extern u8 target_021e6eb0[];
-extern u8 target_021e6ebc[];
+extern u8 str_RRoom1_NSCR[];
+extern u8 str_RRoomScroll_NSCR[];
+extern u8 str_RRoom0_NSCR[];
+extern u8 str_RRoom_NCER[];
+extern u8 str_RRoom_NANR[];
 extern u8 gRecordButtonLayout[];
 extern u8 gRecordClockLayout[];
 extern u8 gRecordBankLayout[];
 extern u8 gRecordListLayout[];
-extern u8 target_021e4240[];
-extern u8 target_021e42c0[];
-extern u8 target_021e4200[];
-extern u8 target_021e44c0[];
-extern u8 target_021e48c0[];
-extern u8 target_021e4340[];
+extern u8 SetUpRecordPlayer_data_021e4240[];
+extern u8 SetUpRecordPlayer_data_021e42c0[];
+extern u8 SetUpRecordPlayer_data_021e4200[];
+extern u8 SetUpRecordPlayer_data_021e44c0[];
+extern u8 SetUpRecordPlayer_data_021e48c0[];
+extern u8 SetUpRecordPlayer_data_021e4340[];
 extern u8 gSaveWorkBuffer[];
 extern u8 gSaveManager[];
 extern u8 gFont[];
 extern Pair gNoCallback;
 extern s16 *gRecordBankX[];
-extern u8 target_021e6ec8[];
+extern u8 SetUpRecordPlayer_data_021e6ec8[];
 }
 
 #define W(o) (*(s32 *)(self + (o)))
@@ -166,6 +183,9 @@ extern u8 target_021e6ec8[];
 #define LAYER(o) (gBgLayers + (o))
 #define ROW(i) (self + (i) * 12)
 
+/* Builds the record room: loads the fonts, palettes, pictures and messages
+ * of both screens, attaches every list and button to its layout table, fills
+ * the record list and starts with the state the player left. */
 extern "C" void SetUpRecordPlayer(u8 *self) {
   ShutdownSceneResources_021e009c(self);
   InitializeScenePromptControls(self);
@@ -182,15 +202,15 @@ extern "C" void SetUpRecordPlayer(u8 *self) {
   G(0x10) = 0x19;
   G(0x138) = 0x11;
   ApplyDisplaySettings(gScreens);
-  SetRomDirectory(target_021e6e40);
-  LOADRES(0x14, target_021e6e4c);
-  LOADRES(0x24, target_021e6e4c);
-  LOADRES(0x18, target_021e6e58);
-  LOADRES(0x28, target_021e6e58);
-  LoadCharacterGraphicsFile(0x14, target_021e6e64, 0, 1);
-  LoadCharacterGraphicsFile(0x24, target_021e6e64, 0, 1);
-  LoadObjCharFile(0x10, target_021e6e74, 0, 1);
-  LoadObjCharFile(0x20, target_021e6e74, 0, 1);
+  SetRomDirectory(str_Menu_RRoom);
+  LOADRES(0x14, str_RRoomB_NCLR);
+  LOADRES(0x24, str_RRoomB_NCLR);
+  LOADRES(0x18, str_RRoomO_NCLR);
+  LOADRES(0x28, str_RRoomO_NCLR);
+  LoadCharacterGraphicsFile(0x14, str_RRoomB_NCGR_P, 0, 1);
+  LoadCharacterGraphicsFile(0x24, str_RRoomB_NCGR_P, 0, 1);
+  LoadObjCharFile(0x10, str_RRoomO_NCGR_P, 0, 1);
+  LoadObjCharFile(0x20, str_RRoomO_NCGR_P, 0, 1);
   ResetBackgroundLayers(LAYER(0));
   SetTilemapFormatAndSize(LAYER(0x64), 1, 0);
   for (int k = 0; k < 8; k++) {
@@ -202,15 +222,15 @@ extern "C" void SetUpRecordPlayer(u8 *self) {
   FillTilemapRange(LAYER(0x50), 0);
   FillTilemapRange(LAYER(0x64), 0);
   FillTilemapRange(LAYER(0x78), 0);
-  LoadScreenTilemap(LAYER(0), target_021e6e84, 0, 0);
-  LoadScreenTilemap(LAYER(0x3c), target_021e6e90, 0, 0);
-  LoadScreenTilemap(LAYER(0x50), target_021e6ea4, 0, 0);
+  LoadScreenTilemap(LAYER(0), str_RRoom1_NSCR, 0, 0);
+  LoadScreenTilemap(LAYER(0x3c), str_RRoomScroll_NSCR, 0, 0);
+  LoadScreenTilemap(LAYER(0x50), str_RRoom0_NSCR, 0, 0);
   LAYER(0x10)[0] = 1;
   LAYER(0x4c)[0] = 1;
   LAYER(0x60)[0] = 1;
-  LoadScreenTilemap(self + 0x24d8, target_021e6e90, 0, 0);
-  W(0x24c8) = LoadCellBankFile(self + 0x24d0, target_021e6eb0, 0);
-  W(0x24cc) = LoadAnimationBankFile(self + 0x24d4, target_021e6ebc, 0);
+  LoadScreenTilemap(self + 0x24d8, str_RRoomScroll_NSCR, 0, 0);
+  W(0x24c8) = LoadCellBankFile(self + 0x24d0, str_RRoom_NCER, 0);
+  W(0x24cc) = LoadAnimationBankFile(self + 0x24d4, str_RRoom_NANR, 0);
   ClearVramTile(0x14, 0);
   ClearVramTile(0x15, 0);
   ClearVramTile(0x16, 0);
@@ -220,12 +240,12 @@ extern "C" void SetUpRecordPlayer(u8 *self) {
   REG(0x3144, gRecordClockLayout, 9);
   REG(0x3f0c, gRecordBankLayout, 0xc);
   REG(0x5124, gRecordListLayout, 0x3d);
-  REG(0xa9ac, target_021e4240, 2);
-  REG(0xad64, target_021e42c0, 2);
-  REG(0xb11c, target_021e4200, 1);
-  REG(0xb364, target_021e44c0, 0x10);
-  REG(0xcb3c, target_021e48c0, 0x14);
-  REG(0xe8d4, target_021e4340, 6);
+  REG(0xa9ac, SetUpRecordPlayer_data_021e4240, 2);
+  REG(0xad64, SetUpRecordPlayer_data_021e42c0, 2);
+  REG(0xb11c, SetUpRecordPlayer_data_021e4200, 1);
+  REG(0xb364, SetUpRecordPlayer_data_021e44c0, 0x10);
+  REG(0xcb3c, SetUpRecordPlayer_data_021e48c0, 0x14);
+  REG(0xe8d4, SetUpRecordPlayer_data_021e4340, 6);
   SLOT(0x24ec);
   SLOT(0x3144);
   SLOT(0x3f0c);
@@ -271,7 +291,7 @@ extern "C" void SetUpRecordPlayer(u8 *self) {
                           *(s32 *)(row + 0xf364) * 0x12 + j) == 0) {
         continue;
       }
-      CloseSceneFileAndWaitDevice(gSaveManager, f);
+      FinishCreationLoad(gSaveManager, f);
       if (IsCreationHeaderValid(f) == 0) {
         continue;
       }
@@ -377,7 +397,7 @@ extern "C" void SetUpRecordPlayer(u8 *self) {
       int mins = (int)_s32_div_f(secs, 0x3c);
       int tens = (int)_s32_div_f(rem, 10);
       int ones = (int)(_s32_div_f(rem, 10) >> 32);
-      sprintf(buf, target_021e6ec8, mins, tens, ones);
+      sprintf(buf, SetUpRecordPlayer_data_021e6ec8, mins, tens, ones);
       NNS_G2dCharCanvasInitForOBJ1D(&obj, *(s32 *)(cell + 0x13bdc), 4, 2, 4);
       obj.vt[1](&obj, 0);
       NNS_G2dTextCanvasInit(&text, &obj, gFont, 0, 1);

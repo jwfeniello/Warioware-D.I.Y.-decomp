@@ -4,7 +4,7 @@
 #define MemCopyAsm target_020956d8
 #define SetControlVisibility target_0200ea20
 #define MI_CpuFill8 target_0209561c
-#define ReserveExtraShelfSlot target_0202b428
+#define PrepareExtraShelfSlot target_0202b428
 #define SetBoardScreen target_021fa784
 #define SetCaseKind target_020422a8
 #define SetUpShelf target_0203f134
@@ -23,7 +23,7 @@ extern SceneCallback gCenterSteps[];
 void MI_CpuFill8(void *, int, int);
 void MemCopyAsm(void *, void *, int);
 int GetKindIndex(int kind);
-void ReserveExtraShelfSlot(void *, int kind);
+void PrepareExtraShelfSlot(void *, int kind);
 void SetBoardScreen(CenterScene *, int);
 void SetCaseKind(CreationCase *, int kind);
 void SetControlVisibility(void *, int);
@@ -66,7 +66,7 @@ extern "C" void ov005_021fcbf4_usa_Function(CenterScene *scene, int stocking, in
                     CENTER_CATALOG_SIZE);
   }
   if (stocking != 0)
-    ReserveExtraShelfSlot(gSaveManager, GetKindIndex(kind));
+    PrepareExtraShelfSlot(gSaveManager, GetKindIndex(kind));
   SetBoardScreen(scene, CENTER_LAYOUT_SHELF);
   SetCaseKind(&scene->packageCase, GetKindIndex(kind));
   scene->shelf.kind = GetKindIndex(kind);

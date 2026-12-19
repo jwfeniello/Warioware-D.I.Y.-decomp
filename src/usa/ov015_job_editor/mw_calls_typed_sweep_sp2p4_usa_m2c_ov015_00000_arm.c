@@ -7,7 +7,7 @@
 #define ConstructTilemap target_02008c18
 #define ConstructImageBuffer target_01ff81c4
 #define ConstructTask target_0200138c
-#define InitSoundHandle target_02005b54
+#define ConstructSoundPlayer target_02005b54
 #define DestructTilemap target_02008c44
 #define ConstructRadioButtonContainer target_02011bc0
 #define ConstructDisplayFade target_02011f90
@@ -18,6 +18,9 @@
 #define ConstructEventProc target_02046ad8
 #define ConstructDisplayButton target_02011b58
 #define DestructDisplayButton target_020129c0
+#define vtable_CGTBeit_021e3398 target_021e3398
+#define vtable_CGTBeit target_021e33f8
+#define vtable_CGTBeit_021e3468 target_021e3468
 /* NAMES END */
 #include "wwdiy/job_editor.h"
 
@@ -26,7 +29,7 @@
  * them. */
 int ConstructImageBuffer();
 int ConstructTask();
-int InitSoundHandle();
+int ConstructSoundPlayer();
 int ConstructTilemap();
 int DestructTilemap();
 int ConstructDisplayContainerB();
@@ -44,9 +47,9 @@ int DestructSprite();
 int DestructDisplayButton();
 /* The vtables, as in DestructJobEditor. */
 extern int target_021e316c;
-extern int target_021e3398;
-extern int target_021e33f8;
-extern int target_021e3468;
+extern int vtable_CGTBeit_021e3398;
+extern int vtable_CGTBeit;
+extern int vtable_CGTBeit_021e3468;
 
 /* The constructor of the job editor (JobEditor): builds the scene base and
  * every member in layout order and clears the sprite files, the job and
@@ -54,9 +57,9 @@ extern int target_021e3468;
 void * ConstructJobEditor(JobEditor *editor) {
     ConstructTask(&editor->vtable21AA8);
     ConstructSceneBase(editor, &target_021e316c);
-    editor->base.vtable = &target_021e3398;
-    editor->vtable21AA8 = &target_021e3468;
-    editor->base.control.vtable = &target_021e33f8;
+    editor->base.vtable = &vtable_CGTBeit_021e3398;
+    editor->vtable21AA8 = &vtable_CGTBeit_021e3468;
+    editor->base.control.vtable = &vtable_CGTBeit;
     ConstructImageBuffer(&editor->messageBackground);
     ConstructImageBuffer(&editor->partCanvas);
     InitTileLayer(&editor->partCanvasView);
@@ -65,7 +68,7 @@ void * ConstructJobEditor(JobEditor *editor) {
     ConstructTilemap(editor->deletePromptFrame);
     ConstructArrayElements(editor->tabBackgrounds, JOB_TABS, 0x14, ConstructTilemap, DestructTilemap);
     ConstructTilemap(editor->partFrame);
-    InitSoundHandle(editor->sound);
+    ConstructSoundPlayer(editor->sound);
     ConstructRadioButtonContainer(&editor->tabGroup);
     ConstructArrayElements(editor->tabs, JOB_TABS, sizeof(JobTabButton), ConstructDisplayButton, DestructDisplayButton);
     ConstructDisplayContainerB(&editor->menuList);

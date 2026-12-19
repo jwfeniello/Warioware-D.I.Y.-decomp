@@ -156,7 +156,7 @@ enum DiyDataHandler {
 
 /* The screen fade control is SceneFade (wwdiy/menu_ui.h). */
 
-/* The details sprites (detail[], layout data_ov010_021e0128). Code that
+/* The details sprites (detail[], layout SetUpDiyData_data_021e0128). Code that
  * indexes them uses detail[DIY_DATA_DETAIL_...]. */
 enum DiyDataDetailSprite {
     DIY_DATA_DETAIL_PANEL = 0,     /* (128, 160) */
@@ -174,7 +174,7 @@ enum DiyDataDetailSprite {
 typedef struct DiyData {
     SceneBase base;                /* 0x0000 */
     SceneSpriteSet sprites;        /* 0x24C8 OData.NCER and OData.NANR */
-    /* 0x24D8 MBaseWindow1.NSCR (ConstructTilemap, ReleaseTileBuffer):
+    /* 0x24D8 MBaseWindow1.NSCR (ConstructTilemap, ReleaseTilemapCells):
      * the frame of the "all medals" prompt. */
     unsigned char windowTilemap[0x14];
     MenuList buttonList;           /* 0x24EC */

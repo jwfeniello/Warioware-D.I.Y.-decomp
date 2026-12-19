@@ -6,7 +6,7 @@
 #define gGraphicsEditFrame target_021a2c88
 #define FillTilemapRange target_02008e20
 #define gSubBg3 target_021a0b5c
-#define LoadTileResourceAt target_02008fac
+#define CopyWholeTilemap target_02008fac
 #define FillTileRect_02008ec0 target_02008ec0
 /* NAMES END */
 typedef unsigned char u8;
@@ -19,7 +19,7 @@ extern int gGraphicsEditTarget, gGraphicsEditFrame;
 void FillTilemapRange(BgLayer *, unsigned short tile),
     /* (layer, x, y, palette, clear the tilemap first, flip x, flip y) */
     MapTileLayerToBg(GraphicsTileLayer *, int, int, int, int, int, int),
-    LoadTileResourceAt(BgLayer *, int, GraphicsImageC *),
+    CopyWholeTilemap(BgLayer *, int, GraphicsImageC *),
     DrawTiledWindow(BgLayer *, int x, int y, int width, int height, GraphicsImageC *frame),
     FillTileRect_02008ec0(BgLayer *, int x, int y, int width, int height, int tile);
 }
@@ -70,7 +70,7 @@ extern "C" void ShowEditedImageOnSubScreen(GraphicsEditor *editor) {
             FillTilemapRange(&gSubBg3, 0);
         else {
             MapTileLayerToBg(&editor->backgroundLayer, STAGE_X, STAGE_Y, 0, 1, 0, 0);
-            LoadTileResourceAt(&gSubBg0, 0, &editor->tilemaps[TILEMAP_OBJECT_SCREEN]);
+            CopyWholeTilemap(&gSubBg0, 0, &editor->tilemaps[TILEMAP_OBJECT_SCREEN]);
             DrawTiledWindow(&gSubBg0, STAGE_X - 1, STAGE_Y - 1, STAGE_FRAME_WIDTH,
                             STAGE_FRAME_HEIGHT, &editor->tilemaps[TILEMAP_BACKGROUND_FRAME]);
         }

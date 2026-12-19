@@ -5,7 +5,7 @@
 #define GetMessageString target_0200c3cc
 #define SizePromptToText target_020388fc
 #define ShowPromptChoice2 target_02038290
-#define ClosePromptAndRestoreState target_021eca38
+#define PrepareEditorPrompt target_021eca38
 #define SetControlVisibility target_0200ea20
 #define gPaintScreenCallbacks target_02202600
 #define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
@@ -25,7 +25,7 @@ void SizePromptToText(GraphicsEditor *, GraphicsImageC *, int, int, int, int, in
     ShowPromptChoice2(GraphicsEditor *, int, MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord);
-void ClosePromptAndRestoreState(GraphicsEditor *), SetControlVisibility(GraphicsWidget *, int);
+void PrepareEditorPrompt(GraphicsEditor *), SetControlVisibility(GraphicsWidget *, int);
 }
 
 /* Press handler that asks with message 0xE0002 (a prompt sized to its
@@ -48,7 +48,7 @@ extern "C" void ConfigureSelectionPrompt_021eae30(GraphicsEditor *editor,
   initGrid.encodedThisAdjustment -= 112;
   ShowPromptChoice2(editor, 0, initGrid, refresh, gNoCallback, gNoCallback,
                   gNoCallback);
-  ClosePromptAndRestoreState(editor);
+  PrepareEditorPrompt(editor);
   for (int i = 0; i < 2; i++)
     SetControlVisibility(&editor->sweepWidgets[i], 0);
 }

@@ -5,8 +5,9 @@
 #define DestructSprite target_02012898
 #define ConstructImageBuffer target_01ff81c4
 #define gNoCallback target_020bfc00
+#define gKeyboardVtable target_020c1b7c
 #define DestructImageBuffer target_01ff81fc
-#define InitSoundHandle target_02005b54
+#define ConstructSoundPlayer target_02005b54
 #define ConstructDisplayContainer target_0200fe84
 #define SetControlVisibility target_0200ea20
 #define ClearKeyboardText target_0203ca04
@@ -17,10 +18,10 @@
 typedef struct { unsigned int word[2]; } CallbackWords;
 #define CLEAR_CALLBACK(callback) (*(CallbackWords *)&(callback) = *(const CallbackWords *)&gNoCallback)
 extern int gNoCallback;
-extern int target_020c1b7c;        /* CKeyboard's vtable */
+extern int gKeyboardVtable;        /* CKeyboard's vtable */
 int DestructSprite(void *);
 void *DestructImageBuffer(void *);
-void *InitSoundHandle(void *);
+void *ConstructSoundPlayer(void *);
 void *ConstructDisplayContainer(void);
 void *ConstructSpriteB(void *);
 void ConstructImageBuffer(void *);
@@ -32,11 +33,11 @@ void ConstructArrayElements(void *, int count, int size, void *constructor, void
  * random button hidden, no callbacks. */
 Keyboard *ConstructKeyboard(Keyboard *keyboard) {
     ConstructDisplayContainer();
-    keyboard->list.vtable = &target_020c1b7c;
+    keyboard->list.vtable = &gKeyboardVtable;
     ConstructImageBuffer(&keyboard->keyFace);
     ConstructImageBuffer(&keyboard->keyFacePressed);
     ConstructArrayElements(keyboard->cellImages, KEYBOARD_CELLS, sizeof(CanvasSurface), ConstructImageBuffer, DestructImageBuffer);
-    InitSoundHandle(keyboard->sound);
+    ConstructSoundPlayer(keyboard->sound);
     ConstructArrayElements(keyboard->keys, KEYBOARD_KEYS, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
     ConstructArrayElements(keyboard->pageTabs, KEYBOARD_PAGES, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
     ConstructArrayElements(keyboard->sprites68A0, 10, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);

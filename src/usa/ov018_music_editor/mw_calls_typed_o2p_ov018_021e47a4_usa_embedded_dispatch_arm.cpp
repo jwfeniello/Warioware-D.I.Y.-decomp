@@ -1,13 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReleaseSoundEditorResources_021e47a4 ov018_021e47a4_usa_embedded_dispatch
 #define FreeHeapLocked target_0200274c
-#define ReleaseTileBuffer target_02008dec
+#define ReleaseTilemapCells target_02008dec
 #define gLid target_021a2b3c
 #define gMessageBank target_021a2760
 #define FreeMessageBank target_0200c390
 #define gKeyInput target_020c975c
 #define SetDefaultKeyRepeat target_02004f4c
-#define OpenFileOrPanic target_02018384
+#define StopMicInput target_02018384
 #define DestroySceneWidgetResources target_02035ad4
 /* NAMES END */
 typedef unsigned int u32;
@@ -20,9 +20,9 @@ extern s32 gMessageBank;
 extern u8 gKeyInput[];
 extern "C" void FreeHeapLocked(int);
 extern "C" void SetDefaultKeyRepeat(u8 *);
-extern "C" void ReleaseTileBuffer(MusicImage *);
+extern "C" void ReleaseTilemapCells(MusicImage *);
 extern "C" void FreeMessageBank(s32 *, s32);
-extern "C" void OpenFileOrPanic(u8 *);
+extern "C" void StopMicInput(u8 *);
 extern "C" void DestroySceneWidgetResources(void);
 
 /* LidState (wwdiy/scene_manager.h): its flags byte and blankOnClose. */
@@ -51,9 +51,9 @@ struct SceneBase38 {
  * screens off). */
 extern "C" void ReleaseSoundEditorResources_021e47a4(NoteEditor *editor) {
     DestroySceneWidgetResources();
-    ReleaseTileBuffer(&editor->images[0]);
-    ReleaseTileBuffer(&editor->images[1]);
-    ReleaseTileBuffer(&editor->images[2]);
+    ReleaseTilemapCells(&editor->images[0]);
+    ReleaseTilemapCells(&editor->images[1]);
+    ReleaseTilemapCells(&editor->images[2]);
     ((SceneBase38 *)&editor->vtable38)->releaseChildren();
     if (editor->paletteHandle != 0) {
         FreeHeapLocked(editor->paletteHandle);
@@ -72,7 +72,7 @@ extern "C" void ReleaseSoundEditorResources_021e47a4(NoteEditor *editor) {
         editor->handles24D8[1] = 0;
     }
     SetDefaultKeyRepeat(gKeyInput);
-    OpenFileOrPanic(editor->micInput);
+    StopMicInput(editor->micInput);
     FreeMessageBank(&gMessageBank, 0x12);
     FreeMessageBank(&gMessageBank, 0x13);
     gLid[LID_FLAGS] = (u8)(gLid[LID_FLAGS] & ~LID_BLANK_ON_CLOSE);

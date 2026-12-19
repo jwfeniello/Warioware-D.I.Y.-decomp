@@ -1,14 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressStepsOk ov004_021e77b0_usa_CheckMenuRecordLimit
 #define gSaveManager target_021a2d24
-#define IsStorageCategoryFull target_0202966c
+#define IsShelfFull target_0202966c
 #define GetCompanyListSelection target_021ea560
 #define gNoCallback target_020bfc00
 #define gMessageBank target_021a2760
 #define gSound target_020ca010
 #define ShowButtonStateAndPlaySound target_02037bd4
 #define StartDisplayFade target_02012198
-#define ResetMenuSoundState target_02005f8c
+#define StopMusic target_02005f8c
 #define GetMessageString target_0200c3cc
 #define SizePromptToText target_020388fc
 #define ShowPromptSingleA target_02038514
@@ -37,8 +37,8 @@ extern u8 gSound[];   /* probably the menu music player */
 extern Callback gNoCallback;
 void ShowButtonStateAndPlaySound(CompanyScene *, CompanySprite *, int, int, int);
 void StartDisplayFade(SceneFade *, int, int, int, int);
-void ResetMenuSoundState(u8 *, int);
-int IsStorageCategoryFull(u8 *, int), GetMessageString(u8 *, int);
+void StopMusic(u8 *, int);
+int IsShelfFull(u8 *, int), GetMessageString(u8 *, int);
 short GetCompanyListSelection(CompanyScene *, int);
 void SizePromptToText(CompanyScene *, CompanyTilemap *frame, int message, int firstTile, int unknown,
                       int openSound, int closeSound, int buttonRise);
@@ -57,17 +57,17 @@ extern "C" void PressStepsOk(CompanyScene *s, CompanySprite *button) {
   full = 0;
   switch (gCompanyLesson) {
   case 0:
-    if (IsStorageCategoryFull(gSaveManager, COMPANY_LESSON_GAMES) &&
+    if (IsShelfFull(gSaveManager, COMPANY_LESSON_GAMES) &&
         GetCompanyListSelection(s, room) == COMPANY_LESSON_0_STEPS - 1)
       full = 1;
     break;
   case 1:
-    if (IsStorageCategoryFull(gSaveManager, COMPANY_LESSON_GAMES) &&
+    if (IsShelfFull(gSaveManager, COMPANY_LESSON_GAMES) &&
         GetCompanyListSelection(s, room) == COMPANY_LESSON_1_STEPS - 1)
       full = 1;
     break;
   case 2:
-    if (IsStorageCategoryFull(gSaveManager, COMPANY_LESSON_GAMES) &&
+    if (IsShelfFull(gSaveManager, COMPANY_LESSON_GAMES) &&
         GetCompanyListSelection(s, room) == COMPANY_LESSON_2_STEPS - 1)
       full = 1;
     break;
@@ -81,5 +81,5 @@ extern "C" void PressStepsOk(CompanyScene *s, CompanySprite *button) {
   }
   StartDisplayFade(&s->fade, SCENE_FADE_OUT, COMPANY_FADE_FRAMES, 1, 1);
   FADE_DONE(s) = CALLBACK(COMPANY_CALLBACK_START_STEP);
-  ResetMenuSoundState(gSound, COMPANY_MUSIC_FADE_FRAMES);
+  StopMusic(gSound, COMPANY_MUSIC_FADE_FRAMES);
 }

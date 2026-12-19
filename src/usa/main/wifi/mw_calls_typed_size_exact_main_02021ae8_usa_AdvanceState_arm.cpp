@@ -4,7 +4,7 @@
 #define TransferAssertFailed target_02020b8c
 #define PopTransferEvent target_02023d04
 #define MI_CpuFill8 target_0209561c
-#define UpdateLocalEntryState target_02024728
+#define PrepareUserData target_02024728
 /* NAMES END */
 typedef unsigned char u8; typedef unsigned int u32;
 #include "wwdiy/transfer_worker.h"
@@ -12,7 +12,7 @@ extern "C" void TransferAssertFailed(int);
 extern "C" void PushTransferEvent(TransferWorker *, int, int);
 extern "C" void PopTransferEvent(TransferWorker *, int);
 extern "C" void MI_CpuFill8(void *, int, u32);
-extern "C" void UpdateLocalEntryState(TransferWorker *);
+extern "C" void PrepareUserData(TransferWorker *);
 
 /* Steps the worker's link state machine (TransferWorker.linkState, 0-10)
  * with the answer `answer` (0-3) to the event at the head of the event
@@ -92,7 +92,7 @@ extern "C" int AnswerTransferEvent(TransferWorker *worker, int answer)
             PushTransferEvent(worker, 1, 4);
             if (clear) {
                 MI_CpuFill8(worker->userData, 0, sizeof(TransferUserData));
-                UpdateLocalEntryState(worker);
+                PrepareUserData(worker);
             }
             worker->unknownF6E = 1;
         }

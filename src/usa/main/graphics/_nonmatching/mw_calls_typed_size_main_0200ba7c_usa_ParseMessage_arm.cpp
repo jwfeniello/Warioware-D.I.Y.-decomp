@@ -25,6 +25,12 @@ struct MsgCtx {
 
 #define U16AT(p, i) ((u16)((p)[i] | ((p)[(i) + 1] << 8)))
 
+/* The tag callback of the message window and the tutorial balloon: moves the
+ * text past the tag and decodes it. Group 1 is a command: its kind (the
+ * BalloonTag numbers) and up to four arguments go to the MenuMessageCommand
+ * the caller gave, with `flag` (its `more`) set for the kinds that take no
+ * time, so that reading goes on in the same frame. Group 0xFF sets the text
+ * colour: 8 to 12 for colour codes 0 to 4. */
 extern "C" void ParseMessage(int kind, MsgCtx *ctx) {
   if (kind != 0x1a)
     return;

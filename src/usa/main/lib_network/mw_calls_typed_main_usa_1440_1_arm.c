@@ -1,11 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gpiProfileMap main_0206723c_usa_typed
 #define TableMapSafe2 target_0204feec
 /* NAMES END */
 typedef unsigned int u32;
 
 extern int TableMapSafe2();
 
-int  main_0206723c_usa_typed(void **a1, void *a2, int a3, int *a4)
+int  gpiProfileMap(void **a1, void *a2, int a3, int *a4)
 {
   void **v4; 
   u32 v6[3]; 

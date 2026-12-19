@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructDisplaySprite main_020322c4_usa_InitSceneSprite
+#define gDisplaySpriteVtable target_020c0e58
 #define ConstructDisplayObject target_0200dc94
 /* NAMES END */
 #include "wwdiy/microgame_engine.h"
@@ -12,7 +13,7 @@ struct SpriteFlags {
   u8 reserved : 4, flag4 : 1, flag5 : 1, flag6 : 1, flag7 : 1;
 };
 extern "C" {
-extern u8 target_020c0e58[];  // the sprite's vtable
+extern u8 gDisplaySpriteVtable[];  // the sprite's vtable
 void ConstructDisplayObject(DisplaySprite *);
 }
 
@@ -22,7 +23,7 @@ void ConstructDisplayObject(DisplaySprite *);
 // frame rate, and flag bit 7 set with bits 4 and 5 cleared.
 extern "C" DisplaySprite *ConstructDisplaySprite(DisplaySprite *sprite) {
   ConstructDisplayObject(sprite);
-  sprite->vtable = target_020c0e58;
+  sprite->vtable = gDisplaySpriteVtable;
   sprite->game = 0;
   sprite->shown = 0;
   sprite->target = DISPLAY_TARGET_MAIN;

@@ -4,17 +4,20 @@
 #define CallWithZeroArg_0208de00 main_0208de00_usa_m2c
 #define CreateHeapInRegion main_0208db34_usa_m2c
 #define NNS_FndInitList target_02087690
-#define TailCall_02087974 target_020880d0
+#define NNS_FndDestroyFrmHeap target_020880d0
+#define NNS_FndCreateFrmHeapEx target_02088098
+#define InitHeap target_0208de10
+#define NNSi_SndArcLoadGroup target_0208deb8
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 
  NNS_FndInitList();
- TailCall_02087974();
+ NNS_FndDestroyFrmHeap();
 extern void *target_021d38f0;
-s32 target_02088098();
-s32 target_0208de10();
-s32 target_0208deb8();
+s32 NNS_FndCreateFrmHeapEx();
+s32 InitHeap();
+s32 NNSi_SndArcLoadGroup();
 
 void * SwapGlobalCallback(void *arg0) {
     void *temp_r2;
@@ -25,7 +28,7 @@ void * SwapGlobalCallback(void *arg0) {
 }
 
 s32 NNS_SndArcLoadGroup(void) {
-    if (target_0208deb8() == 0) {
+    if (NNSi_SndArcLoadGroup() == 0) {
         return 1;
     }
     return 0;
@@ -50,14 +53,14 @@ u32 CreateHeapInRegion(s32 arg0, s32 arg1) {
     if (temp_r1 < 0x10U) {
         return 0U;
     }
-    temp_r0_2 = target_02088098(temp_r5 + 0x10, temp_r1 - 0x10, 0);
+    temp_r0_2 = NNS_FndCreateFrmHeapEx(temp_r5 + 0x10, temp_r1 - 0x10, 0);
     if (temp_r0_2 == 0) {
         return 0U;
     }
-    if (target_0208de10(temp_r5, temp_r0_2) != 0) {
+    if (InitHeap(temp_r5, temp_r0_2) != 0) {
         return temp_r5;
     }
-    TailCall_02087974(temp_r0_2);
+    NNS_FndDestroyFrmHeap(temp_r0_2);
     return 0U;
 }
 

@@ -12,8 +12,8 @@
 #define QueueClearVramBytes target_020085d4
 #define Fill16 target_020954c8
 #define ConstructArrayElements target_020b5f70
-#define DestructPaletteResource target_0200794c
-#define ConstructPaletteResource target_02007930
+#define DestructPalette target_0200794c
+#define ConstructPalette target_02007930
 /* NAMES END */
 #include "wwdiy/scene.h"
 #include "wwdiy/canvas.h"
@@ -24,8 +24,8 @@ void ClearVramBytes();
 void QueueClearVramBytes();
 void Fill16();
 void ConstructArrayElements();
-void *DestructPaletteResource();
-void ConstructPaletteResource();
+void *DestructPalette();
+void ConstructPalette();
 int GetGraphicsTileBase();
 extern int gDmaQueue;
 
@@ -34,8 +34,8 @@ extern int gDmaQueue;
 
 /* Constructs the array of palette buffers (gPalettes). */
 PaletteBuffer *ConstructPaletteBuffers(PaletteBuffer *palettes) {
-    ConstructArrayElements(palettes, PALETTE_BUFFERS, sizeof(PaletteBuffer), ConstructPaletteResource,
-                           DestructPaletteResource);
+    ConstructArrayElements(palettes, PALETTE_BUFFERS, sizeof(PaletteBuffer), ConstructPalette,
+                           DestructPalette);
     return palettes;
 }
 

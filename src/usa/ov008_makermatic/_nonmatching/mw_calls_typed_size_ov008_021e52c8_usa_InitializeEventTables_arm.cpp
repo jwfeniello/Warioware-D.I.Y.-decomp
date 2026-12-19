@@ -12,6 +12,10 @@ extern Callback target_021e5da4[];
 extern Callback target_021e6064[];
 }
 
+/* Static initializer of the overlay: stores the press and other handlers of
+ * the MakerMatic's buttons in their layout records. They are members of the
+ * scene (entries of its handler table), so the compiler fills them in at
+ * start-up, with the adjustment of the control inside the scene. */
 extern "C" void __sinit_ov008_021e52c8() {
   Callback action0 = gMakerMaticCallbacks[41];
   action0.encodedThisAdjustment += -112;

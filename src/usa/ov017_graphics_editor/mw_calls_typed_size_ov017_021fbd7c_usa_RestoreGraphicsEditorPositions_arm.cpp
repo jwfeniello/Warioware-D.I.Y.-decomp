@@ -2,8 +2,8 @@
 #define SetUpObjectNameEditor ov017_021fbd7c_usa_RestoreGraphicsEditorPositions
 #define JumpObjectMotionToStart target_0200e47c
 #define SetScrollValueBottom_021fb984 target_021fb984
-#define RestoreFrameEditorPanel_021fd548 target_021fd548
-#define SetObjectNameLabelsActive target_021fefa4
+#define ShowObjectNameScreen target_021fd548
+#define SlideObjectNameLabel target_021fefa4
 /* NAMES END */
 #include "generated/member_callback.h"
 typedef unsigned char u8;
@@ -12,8 +12,8 @@ typedef unsigned char u8;
 extern "C" {
 extern MemberCallbackRecord target_02205524[]; /* the object screen's callback table */
 void SetScrollValueBottom_021fb984(GraphicsTextEditor *, int), JumpObjectMotionToStart(GraphicsWidget *),
-    RestoreFrameEditorPanel_021fd548(GraphicsObjectMenu *),
-    SetObjectNameLabelsActive(GraphicsObjectMenu *, int);
+    ShowObjectNameScreen(GraphicsObjectMenu *),
+    SlideObjectNameLabel(GraphicsObjectMenu *, int);
 }
 
 /* Entries of the callback table. */
@@ -39,6 +39,6 @@ extern "C" void SetUpObjectNameEditor(GraphicsObjectMenu *menu) {
                               target_02205524[CALLBACK_CANCEL_NAME].encodedThisAdjustment - 112};
     *(MemberCallbackRecord *)&menu->nameEditor.cancelCallback = p;
   }
-  RestoreFrameEditorPanel_021fd548(menu);
-  SetObjectNameLabelsActive(menu, 1);
+  ShowObjectNameScreen(menu);
+  SlideObjectNameLabel(menu, 1);
 }

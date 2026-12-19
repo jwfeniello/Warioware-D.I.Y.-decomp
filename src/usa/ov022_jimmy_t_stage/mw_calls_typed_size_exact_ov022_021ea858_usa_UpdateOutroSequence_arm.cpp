@@ -5,7 +5,7 @@
 #define PushShownMotionKeyframe target_0200d75c
 #define PlaySoundIfEnabled target_02005b84
 #define _s32_div_f target_020b3f68
-#define IsTouchDown target_020059d8
+#define WasTouchPressed target_020059d8
 #define PlaySoundEffect target_02005ba4
 #define StopSoundEffect target_02005bb0
 #define ClearMotion target_0200d814
@@ -22,7 +22,7 @@ extern JimmyTStep gJimmyTLevelUpSteps[];
 /* By JimmyTStage.phone; `end` is not used here. */
 extern struct { int bottom, top, end; } gJimmyTAdSteps[];
 long long _s32_div_f(int, int);
-int IsTouchDown(void *);
+int WasTouchPressed(void *);
 void PlaySoundEffect(u8 *, int);
 void StopSoundEffect(u8 *, int);
 void PlaySoundIfEnabled(u8 *, int);
@@ -68,7 +68,7 @@ extern "C" void JimmyTStage_UpdateLevelUp(JimmyTStage *stage, int time)
         break;
     case JIMMY_LEVEL_UP_AD: {
         int elapsed = tick - JIMMY_LEVEL_UP_AD_START;
-        if (IsTouchDown(&gTouchInput) != 0) {
+        if (WasTouchPressed(&gTouchInput) != 0) {
             PlaySoundEffect(stage->sound, JIMMY_SOUND_PHONE);
             switch (stage->phone) {
             case 0:

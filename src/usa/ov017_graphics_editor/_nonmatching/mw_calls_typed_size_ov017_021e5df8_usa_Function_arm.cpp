@@ -2,11 +2,11 @@
 #define OnGraphicsCanvasTouchUp ov017_021e5df8_usa_Function
 #define PlaySoundOnce target_02005bbc
 #define PlaySoundEffect target_02005ba4
-#define StopSoundHandle_02005be0 target_02005be0
+#define StopSoundPlayer target_02005be0
 #define SetSlideInFromTop target_0200f5a4
 #define gGraphicsEditFrame target_021a2c88
 #define BlitCanvasBrush target_0201308c
-#define SwapWords_021e5de4 target_021e5de4
+#define SwapCoordinates target_021e5de4
 #define Abs_020a7c48 target_020a7c48
 #define IsGraphicsEditLocked target_021f5f7c
 #define SnapSelectionRect target_021f6358
@@ -15,7 +15,7 @@
 #define GetCanvasClearColor target_021f5de8
 #define SampleCanvasBrush target_0201318c
 #define InitCanvasBrushLine target_02013630
-#define InitCanvasBrushOutline target_020138d0
+#define InitCanvasBrushRectangle target_020138d0
 #define InitCanvasPatternRectangle target_02013ae8
 #define FillCanvasRectangle target_02013a84
 #define InitCanvasEllipse target_02014218
@@ -27,6 +27,7 @@
 #define ClearFieldAndResetCastSprite_021ea418 target_021ea418
 #define ClearFieldAndResetCastSprite_021ea4f8 target_021ea4f8
 #define gPaintScreenCallbacks target_02202600
+#define OnGraphicsCanvasTouchUp_data_021ff8c8 target_021ff8c8
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -43,18 +44,18 @@ int GetCanvasClearColor(u8 *o);
 void BlitCanvasBrush(u8 *c, s32 x, s32 y);
 void SampleCanvasBrush(u8 *c, s32 x, s32 y, u8 *p);
 void InitCanvasBrushLine(u8 *c, s32 a, s32 b, s32 d, s32 e, int f);
-void InitCanvasBrushOutline(u8 *c, s32 a, s32 b, s32 d, s32 e);
+void InitCanvasBrushRectangle(u8 *c, s32 a, s32 b, s32 d, s32 e);
 void InitCanvasPatternRectangle(u8 *c, s32 a, s32 b, s32 d, s32 e);
 void FillCanvasRectangle(u8 *c, s32 a, s32 b, s32 d, s32 e, int f);
 void InitCanvasEllipse(u8 *c, s32 a, s32 b, s32 d, s32 e);
 void InitCanvasPatternEllipse(u8 *c, s32 a, s32 b, s32 d, s32 e);
 void CopyCanvasLayerBuffer(u8 *a, u8 *b);
 void PlaySoundEffect(u8 *a, int b);
-void StopSoundHandle_02005be0(u8 *a, int b);
+void StopSoundPlayer(u8 *a, int b);
 void PlaySoundOnce(u8 *a, int b);
 void SetControlVisibility(u8 *a, int b);
 void SetSlideInFromTop(u8 *a, int b);
-void SwapWords_021e5de4(s32 *a, s32 *b);
+void SwapCoordinates(s32 *a, s32 *b);
 int Abs_020a7c48(int v);
 void ClearFieldAndResetCastSprite_021ea254(u8 *o, u8 *p);
 void ClearFieldAndResetCastSprite_021ea334(u8 *o, u8 *p);
@@ -63,7 +64,7 @@ void ClearFieldAndResetCastSprite_021ea4f8(u8 *o, u8 *p);
 
 extern s32 gGraphicsEditFrame;
 extern u8 gPaintScreenCallbacks[];
-extern u8 target_021ff8c8[];
+extern u8 OnGraphicsCanvasTouchUp_data_021ff8c8[];
 }
 
 #define O8(off) (*(u8 *)(o + (off)))
@@ -80,8 +81,13 @@ extern u8 target_021ff8c8[];
     O32(0x94) = T32(off);                                                     \
     O32(0x98) = T32((off) + 4) - 0x70;                                        \
     PlaySoundEffect(o + 0x2b64, 0x30);                                        \
-    StopSoundHandle_02005be0(o + 0x2b6c, 0)
+    StopSoundPlayer(o + 0x2b6c, 0)
 
+/* The stylus left the canvas: finishes the tool step that the touch began.
+ * A stamp or character is put down at the last point; a line, rectangle or
+ * ellipse between the two corners starts to be drawn, a part a frame; a
+ * dragged selection keeps its pixels; a moved selection stays where it is.
+ * Then the undo button is updated and the drawing sounds stop. */
 extern "C" void OnGraphicsCanvasTouchUp(u8 *o)
 {
     s32 st;
@@ -122,7 +128,7 @@ extern "C" void OnGraphicsCanvasTouchUp(u8 *o)
         u32 v;
         s32 a, b, ax, bx, ay;
         O8(0x1cda1) = 1;
-        v = target_021ff8c8[STATE - 11];
+        v = OnGraphicsCanvasTouchUp_data_021ff8c8[STATE - 11];
         b = -(s32)(v - 1) / 2;
         a = v >> 1;
         ax = a;
@@ -136,7 +142,7 @@ extern "C" void OnGraphicsCanvasTouchUp(u8 *o)
             ay = b;
             b = a;
         }
-        InitCanvasBrushOutline(CUR, X0 + ax, Y0 + ay, X1 + bx, Y1 + b);
+        InitCanvasBrushRectangle(CUR, X0 + ax, Y0 + ay, X1 + bx, Y1 + b);
         POS(0x290);
         PlaySoundOnce(o + 0x2b6c, STATE + 0xa8);
         break;
@@ -174,9 +180,9 @@ extern "C" void OnGraphicsCanvasTouchUp(u8 *o)
     case 4: {
         int i;
         if (X0 > X1)
-            SwapWords_021e5de4(&X0, &X1);
+            SwapCoordinates(&X0, &X1);
         if (Y0 > Y1)
-            SwapWords_021e5de4(&Y0, &Y1);
+            SwapCoordinates(&Y0, &Y1);
         O16(0x1de50) = (u16)(Abs_020a7c48(X1 - X0) + 1);
         O16(0x1de52) = (u16)(Abs_020a7c48(Y1 - Y0) + 1);
         O32(0x1de48) = 0;
@@ -228,9 +234,9 @@ extern "C" void OnGraphicsCanvasTouchUp(u8 *o)
     }
 
     if (O8(0x1cda1) == 0)
-        StopSoundHandle_02005be0(o + 0x2b6c, 0);
-    StopSoundHandle_02005be0(o + 0x2b74, 0);
-    StopSoundHandle_02005be0(o + 0x2b7c, 0);
+        StopSoundPlayer(o + 0x2b6c, 0);
+    StopSoundPlayer(o + 0x2b74, 0);
+    StopSoundPlayer(o + 0x2b7c, 0);
     ClearFieldAndResetCastSprite_021ea254(o, o + 0xb768);
     ClearFieldAndResetCastSprite_021ea334(o, o + 0xb8d8);
     ClearFieldAndResetCastSprite_021ea418(o, o + 0xba48);

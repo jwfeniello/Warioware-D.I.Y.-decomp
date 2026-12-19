@@ -9,7 +9,7 @@
 #define ApplyGraphicsSelection target_021f1dd4
 #define GetArrayElement16 target_02088374
 #define GetAnimationFrameCount target_0204f2b4
-#define AnimatePromptTextFromTable target_02037cf8
+#define ShowTimedButtonHint target_02037cf8
 #define gTypeInfoCDisplayObject target_020c0544
 #define gTypeInfoCSprite target_020c0588
 /* NAMES END */
@@ -26,7 +26,7 @@ void *GetArrayElement16(void *res, int id);
 int GetAnimationFrameCount(void *s);
 void ClearMotion(u8 *w);
 void PushMotionKeyframe(u8 *w, u16 x, int id, int a3, int s0, int s1, int s2);
-void AnimatePromptTextFromTable(GraphicsEditor *editor, u8 *obj, int a, int b);
+void ShowTimedButtonHint(GraphicsEditor *editor, u8 *obj, int a, int b);
 void PlaySoundEffect(GraphicsSound *p, int v);
 
 extern u8 gTypeInfoCDisplayObject[]; /* RTTI descriptors for DynamicCast */
@@ -85,7 +85,7 @@ extern "C" void HandleGraphicsToolOptionButton(GraphicsEditor *editor, u8 *obj)
         PushMotionKeyframe(button->motion, 0, 0xd9, 0, 0, 0, 1);
         PushMotionKeyframe(button->motion, length, 0xd3, 0, 0, 0, 9);
         POS(0x240)
-        AnimatePromptTextFromTable(editor, obj, 0, 0);
+        ShowTimedButtonHint(editor, obj, 0, 0);
         PlaySoundEffect(&editor->soundEffects, 3);
     } else if (editor->undoDone == 0) {
         editor->undoDone = 1;

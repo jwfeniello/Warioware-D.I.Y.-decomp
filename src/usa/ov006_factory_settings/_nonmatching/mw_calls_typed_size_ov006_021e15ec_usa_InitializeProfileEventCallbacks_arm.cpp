@@ -9,11 +9,16 @@ extern "C" Callback target_021e1a2c[];
 extern "C" Callback target_021e1aec[];
 extern "C" Callback target_021e1da4[];
 extern "C" Callback target_021e1ea4[];
+/* A handler with `adjustment` added to its `this` offset. */
 static inline Callback adjustCallback(Callback cb, int adjustment) {
   cb.encodedThisAdjustment += adjustment;
   return cb;
 }
 
+/* Static initializer of the overlay: stores the press and other handlers of
+ * the profile menu's buttons in their layout records. They are members of
+ * the scene (entries of its handler table), so the compiler fills them in at
+ * start-up, with the adjustment of the control inside the scene. */
 extern "C" void __sinit_ov006_021e15ec() {
   target_021e1a2c[3] = adjustCallback(gFactorySteps[24], -112);
   target_021e1a2c[11] = adjustCallback(gFactorySteps[14], -112);

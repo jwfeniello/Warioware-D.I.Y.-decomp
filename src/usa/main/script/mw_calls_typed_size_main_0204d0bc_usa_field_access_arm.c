@@ -1,36 +1,41 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define MoveHandToNextTouch main_0204d0bc_usa_field_access
-#define gTouchInput target_020c97d8
 #define GetTouchPosition target_020059b4
 #define MoveDisplayObjectTo target_0200f084
+#define gTouchInput target_020c97d8
 /* NAMES END */
-typedef unsigned int u32;
-typedef unsigned char u8;
+#include "wwdiy/event_script.h"
+#include "wwdiy/system.h"
 
-extern u8 gTouchInput[];
-extern unsigned short * GetTouchPosition();
-extern void MoveDisplayObjectTo();
+TouchSample *GetTouchPosition(TouchInput *touch);
+void MoveDisplayObjectTo(MenuSprite *object, short x, short y, unsigned short frames, unsigned char curve);
 
-void  MoveHandToNextTouch(void *a1)
+#define SUB_SCREEN_Y 192               /* the touch screen starts at y 192 for the hand */
+#define PEN_DOWN(sample) (*(unsigned short *)(sample)->rest)
+/* Word 0xF4 of the hand, cleared while it moves (EventProc.control120). */
+#define HAND_WORD_F4(hand) (*(int *)((unsigned char *)(hand) + 0xF4))
+
+/* Sends the pointing hand to where the pen touches next in the recording that
+ * plays, so that it gets there just in time. Nothing when the pen does not
+ * touch again. The recording is proc->heap308, unknownE0 samples long, of
+ * which unknownDC are played a frame. */
+void MoveHandToNextTouch(EventProc *proc)
 {
-  unsigned short *v2; 
-  unsigned short v3; 
+  TouchSample *sample;
+  unsigned short frames;
 
-  if ( *((u32 *)a1 + 72) != 0 )
-  {
-    v2 = (unsigned short *)GetTouchPosition(((void *)gTouchInput));
-    v3 = 1;
-    while ( v2 != 0 )
-    {
-      if ( v2[2] != 0 )
-      {
-        *(u32 *)(*((u32 *)a1 + 72) + 244) = 0;
-        MoveDisplayObjectTo(*((void **)a1 + 72), (short)*v2, (short)(v2[1] + 192), v3, 1u);
+  if (proc->control120 != 0) {
+    sample = GetTouchPosition(&gTouchInput);
+    frames = 1;
+    while (sample != 0) {
+      if (PEN_DOWN(sample) != 0) {
+        HAND_WORD_F4(proc->control120) = 0;
+        MoveDisplayObjectTo(proc->control120, sample->x, sample->y + SUB_SCREEN_Y, frames, 1);
         return;
       }
-      v2 += 4 * *((unsigned char *)a1 + 220);
-      ++v3;
-      if ( (unsigned int)v2 >= *((u32 *)a1 + 194) + 8 * *((u32 *)a1 + 56) )
+      sample += proc->unknownDC;
+      ++frames;
+      if (sample >= (TouchSample *)proc->heap308 + proc->unknownE0)
         return;
     }
   }

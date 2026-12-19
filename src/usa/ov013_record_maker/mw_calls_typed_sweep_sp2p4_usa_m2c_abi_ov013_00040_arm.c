@@ -3,7 +3,7 @@
 #define PickSavingMessage ov013_021e20ac_usa_m2c_abi_sweep_sp2p4_natural
 #define SetSpriteAnimationIndex target_0200aa2c
 #define _s32_div_f target_020b3f68
-#define ComputeTimedDuration target_021e1f3c
+#define GetRecordPreviewSeconds target_021e1f3c
 #define gRandom target_01ffe200
 #define gGameApp target_021a2cd4
 #define gSaveManagerHigh target_021cad24
@@ -27,10 +27,10 @@ extern SaveManagerHigh gSaveManagerHigh;
 extern u64 target_020b3f68_pair();
 extern u64 target_020b4174_pair();
 int NextMicrogameRandomValue();
-int ComputeTimedDuration();
+int GetRecordPreviewSeconds();
 unsigned short _s32_div_f();
 
-/* Shows the time played (ComputeTimedDuration, in seconds) as minutes,
+/* Shows the time played (GetRecordPreviewSeconds, in seconds) as minutes,
  * tens and seconds on timeDigits[0-2]; an empty song (pattern_count 0)
  * shows blanks. */
 void ShowRecordPlaybackTime(RecordHome *home) {
@@ -38,7 +38,7 @@ void ShowRecordPlaybackTime(RecordHome *home) {
     int time;
     int duration;
 
-    time = ComputeTimedDuration();
+    time = GetRecordPreviewSeconds();
     duration = time;
     if ((unsigned char)((RecordFile *)gSaveManagerHigh.writeRecord)->song.pattern_count == 0) {
         SetSpriteAnimationIndex(home->timeDigits[HOME_TIME_ELAPSED].image, HOME_DIGIT_BLANK);

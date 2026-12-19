@@ -1,22 +1,30 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ReopenObjectNameEditor ov017_021fbe1c_usa_call
-#define ShowGraphicsFrameEditorPanel_021fd698 ov017_021fd698_usa_call
-#define LoadAnimationSourceScreen ov017_021fe200_usa_call
-#define LoadGraphicsHelpScreen_Restore ov017_021fe24c_usa_call
-#define LoadGraphicsHelpScreen_Show ov017_021fe2b8_usa_call
-#define RefreshObjectAnimationSelector_021fe400 ov017_021fe400_usa_call
-#define OpenAnimationSourcePanel ov017_021fe98c_usa_call
-#define SetObjectNameLabelsActive ov017_021fefa4_usa_body
-#define SetObjectAnimationControlsVisibility_021ff690 ov017_021ff690_usa_call
+#define ReturnToObjectNameEditor ov017_021fbe1c_usa_call
+#define ShowArtNameScreen ov017_021fd698_usa_call
+#define LoadImportObjectScreen ov017_021fe200_usa_call
+#define LoadObjectNameScreen ov017_021fe24c_usa_call
+#define LoadArtNameScreen ov017_021fe2b8_usa_call
+#define ShowObjectArtScreen ov017_021fe400_usa_call
+#define SlideInImportSourceName ov017_021fe98c_usa_call
+#define SlideObjectNameLabel ov017_021fefa4_usa_body
+#define HideLockedArtButtons ov017_021ff690_usa_call
 #define SetControlVisibility target_0200ea20
 #define FillTilemapRange target_02008e20
+#define gGraphicsMenuObject target_021a2c64
+#define gGraphicsObjectExisted target_021a2c68
+#define gObjectMenuDirectory target_02206ca4
 #define SetRomDirectory target_0200136c
 #define LoadScreenTilemap target_02009380
-#define ClearTopScreenTilemap target_02038c68
-#define JumpObjectMotionForward target_0200e4a4
+#define MapTitleTextToMainBg2 target_02038c68
+#define gSubBg3 target_021a0b5c
+#define JumpObjectMotionToForwardEnd target_0200e4a4
 #define SetMotionReverse target_0200ee2c
 #define MoveDisplayObjectTo target_0200f084
 #define IsObjectAnimationEditLocked target_021ff7f0
+#define gMessageBank target_021a2760
+#define gImportObjectScreenFile target_02206db8
+#define gObjectNameScreenFile target_02206dc4
+#define gArtNameScreenFile target_02206dd4
 #define SetSpriteAnimationIndex target_0200aa2c
 #define GetMessageString target_0200c3cc
 #define PlaceDisplayObject target_0200ef44
@@ -28,155 +36,175 @@
 #define SetFrameEditorAnimation target_021fefd0
 #define IsObjectEditLocked target_021ff7a4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/graphics_editor.h"
+#include "wwdiy/scene.h"
 
-extern int SetRomDirectory();
-extern int FillTilemapRange();
-extern int LoadScreenTilemap();
-extern int SetSpriteAnimationIndex();
-extern int GetMessageString();
-extern int JumpObjectMotionForward();
-extern int SetControlVisibility();
-extern int SetMotionReverse();
-extern int PlaceDisplayObject();
-extern int MoveDisplayObjectTo();
-extern int SetEntryAnimation();
-extern int SetHelpText();
-extern int ClearTopScreenTilemap();
-extern int SetUpObjectNameEditor();
-extern int ShowFramePromptText_021fdc40();
-extern int target_021fe2b8();
-extern int UpdateObjectMenuButtons();
-extern int SetFrameEditorAnimation();
-extern int target_021ff690();
-extern int IsObjectEditLocked();
-extern int IsObjectAnimationEditLocked();
+/* Help texts of the object screen, message bank 0x11. */
+#define HELP_NAME_ART 0x110005  /* "All art needs to be named as well. ..." */
 
-int  ReopenObjectNameEditor(int a1)
+extern unsigned char gMessageBank[];
+extern int gGraphicsMenuObject, gGraphicsObjectExisted;
+extern const char gObjectMenuDirectory[];   /* "Menu/GTO" */
+extern const char gImportObjectScreenFile[];   /* "GTOE2.NSCR" */
+extern const char gObjectNameScreenFile[];   /* "GTOEName0.NSCR" */
+extern const char gArtNameScreenFile[];   /* "GTOEName1.NSCR" */
+extern BgLayer gSubBg3;        /* sub BG3 */
+
+void SetRomDirectory(const char *directory);
+void FillTilemapRange(BgLayer *layer, int cell);
+void LoadScreenTilemap(BgLayer *layer, const char *file, int offset, int compressed);
+void SetSpriteAnimationIndex(unsigned char *image, int animation);
+const char *GetMessageString(void *bank, int message);
+void JumpObjectMotionToForwardEnd(void *control);
+void SetControlVisibility(void *control, int visible);
+void SetMotionReverse(void *control, int reverse);
+void PlaceDisplayObject(void *control, int x, int y);
+void MoveDisplayObjectTo(void *control, int x, int y, int frames, int curve);
+void SetEntryAnimation(GraphicsWidget *widget, int state, int animation);
+void SetHelpText(void *helpText, const char *text);
+void MapTitleTextToMainBg2(GraphicsObjectMenu *menu);
+void SetUpObjectNameEditor(GraphicsObjectMenu *menu);
+void ShowFramePromptText_021fdc40(GraphicsObjectMenu *menu);
+void target_021fe2b8(GraphicsObjectMenu *menu);
+void UpdateObjectMenuButtons(GraphicsObjectMenu *menu);
+void SetFrameEditorAnimation(GraphicsObjectMenu *menu, int place, int slot);
+void target_021ff690(GraphicsObjectMenu *menu);
+int IsObjectEditLocked(GraphicsObjectMenu *menu, int object);
+int IsObjectAnimationEditLocked(GraphicsObjectMenu *menu, int object, int animation);
+
+/* Slides of 8 frames that slow down at the end (MOTION_CURVE_EASE_OUT). */
+#define SLIDE_FRAMES 8
+#define SLIDE_CURVE 4
+
+/* Animation of the speed icon on the name screens: probably empty. */
+#define SPEED_ICON_NONE 162
+
+/* Back from the choice of a size to the object's name; the keyboard's OK
+ * button slides in again. */
+void ReturnToObjectNameEditor(GraphicsObjectMenu *menu)
 {
-  SetUpObjectNameEditor(a1);
-  JumpObjectMotionForward(a1 + 108920);
-  return SetMotionReverse(a1 + 108920, 1);
+    SetUpObjectNameEditor(menu);
+    JumpObjectMotionToForwardEnd(&menu->nameEditor.buttons[1]);
+    SetMotionReverse(&menu->nameEditor.buttons[1], 1);
 }
 
-int  ShowGraphicsFrameEditorPanel_021fd698(int a1)
+/* Shows the screen that names an art (an animation of the object): the
+ * keyboard instead of the object screen's buttons and lists. A new object has
+ * no art yet, so the tile counter and the animation player stay hidden and
+ * its size icon is shown. ShowObjectNameScreen is the same for
+ * the object's name. */
+void ShowArtNameScreen(GraphicsObjectMenu *menu)
 {
-  int v2;
-
-  ShowFramePromptText_021fdc40();
-  target_021fe2b8(a1);
-  SetFrameEditorAnimation(a1, 1, 0);
-  SetSpriteAnimationIndex(a1 + 49936, 162);
-  SetControlVisibility(a1 + 64472, 1);
-  SetControlVisibility(a1 + 9848, 0);
-  SetControlVisibility(a1 + 13744, 0);
-  SetControlVisibility(a1 + 26472, 0);
-  SetControlVisibility(a1 + 35368, 0);
-  SetControlVisibility(a1 + 32576, 0);
-  SetControlVisibility(a1 + 39696, 0);
-  SetControlVisibility(a1 + 40648, 1);
-  SetControlVisibility(a1 + 41600, 1);
-  SetControlVisibility(a1 + 43288, *(u32 *)0x21a2c68u != 0);
-  SetControlVisibility(a1 + 44976, *(u32 *)0x21a2c68u != 0);
-  SetControlVisibility(a1 + 50104, 0);
-  SetControlVisibility(a1 + 61488, *(u32 *)0x21a2c68u == 0);
-  v2 = GetMessageString(0x21a2760u, 0x110005u);
-  return SetHelpText(a1 + 8932, v2);
+    ShowFramePromptText_021fdc40(menu);
+    target_021fe2b8(menu);
+    SetFrameEditorAnimation(menu, 1, 0);
+    SetSpriteAnimationIndex(menu->previewSpeedIcon.image, SPEED_ICON_NONE);
+    SetControlVisibility(&menu->nameEditor, 1);
+    SetControlVisibility(&menu->menuList, 0);
+    SetControlVisibility(&menu->animationList, 0);
+    SetControlVisibility(&menu->objectList, 0);
+    SetControlVisibility(&menu->resizePanel, 0);
+    SetControlVisibility(&menu->sizePickerList, 0);
+    SetControlVisibility(&menu->sourceNameList, 0);
+    SetControlVisibility(&menu->framePanel, 1);
+    SetControlVisibility(&menu->costList, 1);
+    SetControlVisibility(&menu->digitList, gGraphicsObjectExisted != 0);
+    SetControlVisibility(&menu->previewList, gGraphicsObjectExisted != 0);
+    SetControlVisibility(&menu->listC3B8, 0);
+    SetControlVisibility(&menu->sizeIconList, gGraphicsObjectExisted == 0);
+    SetHelpText(menu->helpText, GetMessageString(gMessageBank, HELP_NAME_ART));
 }
 
-int  LoadAnimationSourceScreen(int a1)
+/* Touch screen background for choosing the object to import from. */
+void LoadImportObjectScreen(GraphicsObjectMenu *menu)
 {
-  SetRomDirectory(0x2206ca4u);
-  LoadScreenTilemap(0x21a0ad0u, 0x2206db8u, 0, 0);
-  FillTilemapRange(0x21a0b0cu, 0);
-  return ClearTopScreenTilemap(a1);
+    SetRomDirectory(gObjectMenuDirectory);
+    LoadScreenTilemap(gBgLayers, gImportObjectScreenFile, 0, 0);
+    FillTilemapRange(&gMainBg3, 0);
+    MapTitleTextToMainBg2(menu);
 }
 
-int  LoadGraphicsHelpScreen_Restore(int a1)
+/* Backgrounds of the object's name screen; the top screen is cleared. */
+void LoadObjectNameScreen(GraphicsObjectMenu *menu)
 {
-  SetRomDirectory(0x2206ca4u);
-  LoadScreenTilemap(0x21a0ad0u, 0x2206dc4u, 0, 0);
-  FillTilemapRange(0x21a0b0cu, 0);
-  FillTilemapRange(0x21a0b20u, 0);
-  FillTilemapRange(0x21a0b5cu, 0);
-  return ClearTopScreenTilemap(a1);
+    SetRomDirectory(gObjectMenuDirectory);
+    LoadScreenTilemap(gBgLayers, gObjectNameScreenFile, 0, 0);
+    FillTilemapRange(&gMainBg3, 0);
+    FillTilemapRange(&gSubBg0, 0);
+    FillTilemapRange(&gSubBg3, 0);
+    MapTitleTextToMainBg2(menu);
 }
 
-int  LoadGraphicsHelpScreen_Show(int a1)
+/* The same for the art's name screen. */
+void LoadArtNameScreen(GraphicsObjectMenu *menu)
 {
-  SetRomDirectory(0x2206ca4u);
-  LoadScreenTilemap(0x21a0ad0u, 0x2206dd4u, 0, 0);
-  FillTilemapRange(0x21a0b0cu, 0);
-  FillTilemapRange(0x21a0b20u, 0);
-  FillTilemapRange(0x21a0b5cu, 0);
-  return ClearTopScreenTilemap(a1);
+    SetRomDirectory(gObjectMenuDirectory);
+    LoadScreenTilemap(gBgLayers, gArtNameScreenFile, 0, 0);
+    FillTilemapRange(&gMainBg3, 0);
+    FillTilemapRange(&gSubBg0, 0);
+    FillTilemapRange(&gSubBg3, 0);
+    MapTitleTextToMainBg2(menu);
 }
 
-int  RefreshObjectAnimationSelector_021fe400(int a1)
+/* Shows the object screen itself: the object's four animations slide in,
+ * the buttons are set for the chosen one, and the edit button is greyed
+ * when it is locked. */
+void ShowObjectArtScreen(GraphicsObjectMenu *menu)
 {
-  int v2;
-
-  SetControlVisibility(a1 + 64472, 0);
-  SetControlVisibility(a1 + 9848, 1);
-  SetControlVisibility(a1 + 13744, 1);
-  MoveDisplayObjectTo(a1 + 13744, 0, 0, 8, 4);
-  SetControlVisibility(a1 + 26472, 0);
-  SetControlVisibility(a1 + 35368, 0);
-  SetControlVisibility(a1 + 32576, 0);
-  SetControlVisibility(a1 + 36688, 1);
-  SetControlVisibility(a1 + 39112, 1);
-  SetControlVisibility(a1 + 39696, 1);
-  SetControlVisibility(a1 + 43288, 1);
-  SetControlVisibility(a1 + 50104, 0);
-  SetControlVisibility(a1 + 61488, 0);
-  v2 = IsObjectAnimationEditLocked(a1, *(u32 *)0x21a2c64u, *(u32 *)(a1 + 64464));
-  SetEntryAnimation(a1 + 10432, v2, 0);
-  SetControlVisibility(a1 + 10800, 1);
-  SetControlVisibility(a1 + 11168, 1);
-  SetControlVisibility(a1 + 11536, 1);
-  SetControlVisibility(a1 + 11904, 1);
-  SetControlVisibility(a1 + 12272, 1);
-  SetControlVisibility(a1 + 12640, 0);
-  SetControlVisibility(a1 + 13008, 0);
-  SetControlVisibility(a1 + 13376, 0);
-  UpdateObjectMenuButtons(a1);
-  return target_021ff690(a1);
+    SetControlVisibility(&menu->nameEditor, 0);
+    SetControlVisibility(&menu->menuList, 1);
+    SetControlVisibility(&menu->animationList, 1);
+    MoveDisplayObjectTo(&menu->animationList, 0, 0, SLIDE_FRAMES, SLIDE_CURVE);
+    SetControlVisibility(&menu->objectList, 0);
+    SetControlVisibility(&menu->resizePanel, 0);
+    SetControlVisibility(&menu->sizePickerList, 0);
+    SetControlVisibility(&menu->slidePanel, 1);
+    SetControlVisibility(&menu->modeIconList, 1);
+    SetControlVisibility(&menu->sourceNameList, 1);
+    SetControlVisibility(&menu->digitList, 1);
+    SetControlVisibility(&menu->listC3B8, 0);
+    SetControlVisibility(&menu->sizeIconList, 0);
+    SetEntryAnimation(&menu->menuButtons[MENU_BUTTON_EDIT],
+                    IsObjectAnimationEditLocked(menu, gGraphicsMenuObject, menu->animation), 0);
+    SetControlVisibility(&menu->menuButtons[MENU_BUTTON_CREATE], 1);
+    SetControlVisibility(&menu->menuButtons[MENU_BUTTON_COPY], 1);
+    SetControlVisibility(&menu->menuButtons[MENU_BUTTON_DELETE], 1);
+    SetControlVisibility(&menu->menuButtons[MENU_BUTTON_RENAME], 1);
+    SetControlVisibility(&menu->menuButtons[MENU_BUTTON_COPY_FROM_OBJECT], 1);
+    SetControlVisibility(&menu->menuButtons[MENU_BUTTON_OK], 0);
+    SetControlVisibility(&menu->menuButtons[MENU_BUTTON_CANCEL], 0);
+    SetControlVisibility(&menu->menuButtons[MENU_BUTTON_BACK], 0);
+    UpdateObjectMenuButtons(menu);
+    target_021ff690(menu);
 }
 
-int  OpenAnimationSourcePanel(int a1)
+/* Slides the name of the object to import from in, from 72 pixels to the
+ * right. */
+void SlideInImportSourceName(GraphicsObjectMenu *menu)
 {
-  PlaceDisplayObject(a1 + 39696, 0, 0);
-  MoveDisplayObjectTo(a1 + 39696, 72, 0, 8, 4);
-  JumpObjectMotionForward(a1 + 39696);
-  return SetMotionReverse(a1 + 39696, 1);
+    PlaceDisplayObject(&menu->sourceNameList, 0, 0);
+    MoveDisplayObjectTo(&menu->sourceNameList, 72, 0, SLIDE_FRAMES, SLIDE_CURVE);
+    JumpObjectMotionToForwardEnd(&menu->sourceNameList);
+    SetMotionReverse(&menu->sourceNameList, 1);
 }
 
-u32 SetObjectNameLabelsActive(u32 arg0, u32 arg1)
+/* Slides the label with the object's name (slideWidgets[1] and [2]) in or
+ * out. */
+void SlideObjectNameLabel(GraphicsObjectMenu *menu, unsigned char shown)
 {
-    u32 v0 = *(volatile u8 *)((arg0 + 0x9000u) + 0x1c4u);
-    *(volatile u8 *)((arg0 + 0x9000u) + 0x1c4u) = ((v0 & ~1u) | (arg1 & 1u));
-    u32 v2 = *(volatile u8 *)((arg0 + 0x9000u) + 0x334u);
-    *(volatile u8 *)((arg0 + 0x9000u) + 0x334u) = ((v2 & ~1u) | (arg1 & 1u));
-    return (arg0 + 0x9000u);
+    menu->slideWidgets[OBJECT_NAME_LABEL - 1].active = shown;
+    menu->slideWidgets[OBJECT_NAME_LABEL].active = shown;
 }
 
-int  SetObjectAnimationControlsVisibility_021ff690(int a1)
+/* Hides the buttons that change the art (create, copy, delete, rename,
+ * import) while the object or the animation is locked. */
+void HideLockedArtButtons(GraphicsObjectMenu *menu)
 {
-  int result;
-
-  if ( IsObjectEditLocked(a1, *(u32 *)0x21a2c64u) != 0
-    || (result = IsObjectAnimationEditLocked(a1, *(u32 *)0x21a2c64u, *(u32 *)(a1 + 64464))) != 0 )
-  {
-    SetControlVisibility(a1 + 10800, 0);
-    SetControlVisibility(a1 + 11168, 0);
-    SetControlVisibility(a1 + 11536, 0);
-    SetControlVisibility(a1 + 11904, 0);
-    return SetControlVisibility(a1 + 12272, 0);
-  }
-  return result;
+    if (IsObjectEditLocked(menu, gGraphicsMenuObject) || IsObjectAnimationEditLocked(menu, gGraphicsMenuObject, menu->animation)) {
+        SetControlVisibility(&menu->menuButtons[MENU_BUTTON_CREATE], 0);
+        SetControlVisibility(&menu->menuButtons[MENU_BUTTON_COPY], 0);
+        SetControlVisibility(&menu->menuButtons[MENU_BUTTON_DELETE], 0);
+        SetControlVisibility(&menu->menuButtons[MENU_BUTTON_RENAME], 0);
+        SetControlVisibility(&menu->menuButtons[MENU_BUTTON_COPY_FROM_OBJECT], 0);
+    }
 }

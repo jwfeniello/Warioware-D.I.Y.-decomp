@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define dwc_login_DWCi_HandleGPError ov030_02218620_usa_context
+#define DWCi_StopLogin target_0221854c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
@@ -5,10 +9,10 @@ typedef signed char s8;
 typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
- target_0221854c();
+ DWCi_StopLogin();
 extern M2C_UNK target_02252a08;
 
-u32 ov030_02218620_usa_context(u32 arg0, s32 arg1, s32 arg2) {
+u32 dwc_login_DWCi_HandleGPError(u32 arg0, s32 arg1, s32 arg2) {
     s32 var_r2;
     u32 temp_r4;
     u32 var_r0;
@@ -39,7 +43,7 @@ u32 ov030_02218620_usa_context(u32 arg0, s32 arg1, s32 arg2) {
         var_r2 = -0x14;
         break;
     }
-    target_0221854c(var_r0, var_r2 + 0xFFFF11B8);
+    DWCi_StopLogin(var_r0, var_r2 + 0xFFFF11B8);
     return temp_r4;
 }
 

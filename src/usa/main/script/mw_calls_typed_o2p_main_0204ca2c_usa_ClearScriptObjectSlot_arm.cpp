@@ -1,25 +1,24 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReleaseScriptSlot main_0204ca2c_usa_ClearScriptObjectSlot
 /* NAMES END */
-typedef unsigned char u8;
-struct SlotFlags {
-  u8 a : 1, b : 1, locked : 1, child : 1, rest : 4;
-};
+#include "wwdiy/script_commands.h"
 
-extern "C" void ReleaseScriptSlot(u8 *script, int slot) {
-  if (slot < 0 || slot >= 5)
+/* Lets go of the control in a slot of the script (EventProc.slots): unlocks it,
+ * and its parent if that was locked with it, and empties the slot. Does nothing
+ * for a slot marked to be kept (EventSlotBits.keep). */
+extern "C" void ReleaseScriptSlot(EventProc *proc, int slot) {
+  if (slot < 0 || slot >= EVENT_PROC_SLOTS)
     return;
-  if (!(*(u8 **)(script + slot * 8 + 0x128)) ||
-      (*(SlotFlags *)(script + 0x12d + slot * 8)).locked)
+  if (!EVENT_SLOT_CONTROL(proc, slot) || EVENT_SLOT_BITS(proc, slot).keep)
     return;
-  if ((*(SlotFlags *)(script + 0x12d + slot * 8)).child) {
-    u8 *child = *(u8 **)((*(u8 **)(script + slot * 8 + 0x128)) + 8);
-    if (child) {
-      child[0x20] &= ~0x80;
-      child[0x21] &= ~2;
+  if (EVENT_SLOT_BITS(proc, slot).withParent) {
+    MenuList *parent = (MenuList *)EVENT_SLOT_CONTROL(proc, slot)->parent;
+    if (parent) {
+      parent->flags &= ~SCENE_CONTROL_LOCKED;
+      parent->flags21 &= ~CONTROL_ALLOWED;
     }
   }
-  (*(u8 **)(script + slot * 8 + 0x128))[0x20] &= ~0x80;
-  (*(u8 **)(script + slot * 8 + 0x128))[0x21] &= ~2;
-  (*(u8 **)(script + slot * 8 + 0x128)) = 0;
+  EVENT_SLOT_CONTROL(proc, slot)->flags &= ~SCENE_CONTROL_LOCKED;
+  EVENT_SLOT_CONTROL(proc, slot)->flags21 &= ~CONTROL_ALLOWED;
+  EVENT_SLOT_CONTROL(proc, slot) = 0;
 }

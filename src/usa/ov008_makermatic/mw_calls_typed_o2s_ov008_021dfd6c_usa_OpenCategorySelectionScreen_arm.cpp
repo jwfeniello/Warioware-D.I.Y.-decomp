@@ -8,22 +8,28 @@
 #define LoadScreenTilemap target_02009380
 #define SetEntryAnimation target_02011960
 #define gSaveManager target_021a2d24
+#define str_StudioB0_NCLR target_021e63b0
 #define PlaceDisplayObject target_0200ef44
 #define GetPaletteIndexForTarget target_02007eb0
 #define LoadPaletteFile target_02007a58
+#define str_StudioB0_NCGR_P target_021e63d0
 #define gMessageBank target_021a2760
 #define gSaveManagerHigh target_021cad24
+#define str_Studio0_NSCR target_021e63f0
+#define str_Studio2_NSCR target_021e6400
 #define gNoCallback target_020bfc00
+#define str_Menu_Studio target_021e63a4
+#define str_Studio1_NSCR target_021e6410
 #define ResetScreenSettings target_02003b50
 #define LoadScreenSoundGroup target_0200604c
 #define PlayMusicOnce target_02005f30
 #define WriteSaveAndWait target_0202c25c
 #define StartDisplayFade target_02012198
 #define SetRomDirectory target_0200136c
-#define ResetMenuSoundState target_02005f8c
+#define StopMusic target_02005f8c
 #define PlaySoundEffect target_02005ba4
 #define IsSaveFlag2Clear target_02039df4
-#define InitSceneMessageWindow target_02038de4
+#define StartSceneHelpText target_02038de4
 #define LoadCharacterGraphicsFile target_020088e0
 #define ApplyDisplaySettings target_02003e9c
 #define GetMessageString target_0200c3cc
@@ -40,17 +46,17 @@ typedef int s32;
 extern "C" {
 extern char target_021e5da8[];   /* gMakerMaticCategoryY */
 extern u8 gSound[];     /* probably the menu music player */
-extern char target_021e63d0[];   /* "StudioB0.NCGR.P" */
+extern char str_StudioB0_NCGR_P[];   /* "StudioB0.NCGR.P" */
 extern u8 gMessageBank[];
 extern char target_021e5da6[];   /* gMakerMaticCategoryX */
 extern u8 gSaveManagerHigh[];
 extern u8 gSaveManager[];
-extern char target_021e63f0[];   /* "Studio0.NSCR" */
-extern char target_021e6400[];   /* "Studio2.NSCR" */
+extern char str_Studio0_NSCR[];   /* "Studio0.NSCR" */
+extern char str_Studio2_NSCR[];   /* "Studio2.NSCR" */
 extern SceneCallback gNoCallback;
-extern char target_021e63a4[];   /* "Menu/Studio" */
-extern char target_021e6410[];   /* "Studio1.NSCR" */
-extern char target_021e63b0[];   /* "StudioB0.NCLR" */
+extern char str_Menu_Studio[];   /* "Menu/Studio" */
+extern char str_Studio1_NSCR[];   /* "Studio1.NSCR" */
+extern char str_StudioB0_NCLR[];   /* "StudioB0.NCLR" */
 /* data_0219f010: a main binary block (layout unknown; HOME_SYSTEM_BUSY of
  * wwdiy/record_home.h is its byte 0xD3). */
 extern u8 target_0219f010[];
@@ -66,10 +72,10 @@ void SetEntryAnimation(MakerMaticSprite *, int, int);
 void WriteSaveAndWait(u8 *);
 void StartDisplayFade(SceneFade *, int, int, int, int);
 void SetRomDirectory(char *);
-void ResetMenuSoundState(u8 *, int);
+void StopMusic(u8 *, int);
 void PlaySoundEffect(u8 *, int);
 int IsSaveFlag2Clear();
-void InitSceneMessageWindow(MakerMatic *, u8 *);
+void StartSceneHelpText(MakerMatic *, u8 *);
 void LoadPaletteFile(u8 *, char *, int);
 void LoadCharacterGraphicsFile(int, char *, int, int);
 void ApplyDisplaySettings(ScreenSettings *);
@@ -115,15 +121,15 @@ extern "C" void OpenCategorySelectionScreen(MakerMatic *scene) {
   *(s32 *)((u8 *)gScreens + 0x194) = 0;
   *(s32 *)((u8 *)gScreens + 0x1E8) = 8;
   ApplyDisplaySettings(gScreens);
-  SetRomDirectory(target_021e63a4);
+  SetRomDirectory(str_Menu_Studio);
   LoadPaletteFile((0xC * GetPaletteIndexForTarget(0x14)) + (u8 *)gPalettes,
-                  target_021e63b0, 0);
+                  str_StudioB0_NCLR, 0);
   LoadPaletteFile((0xC * GetPaletteIndexForTarget(0x24)) + (u8 *)gPalettes,
-                  target_021e63b0, 0);
-  LoadCharacterGraphicsFile(0x34, target_021e63d0, 0, 1);
-  LoadScreenTilemap(gBgLayers, target_021e63f0, 0, 0);
-  LoadScreenTilemap(&gSubBg0, target_021e6400, 0, 0);
-  LoadScreenTilemap(&gSubBg2, target_021e6410, 0, 0);
+                  str_StudioB0_NCLR, 0);
+  LoadCharacterGraphicsFile(0x34, str_StudioB0_NCGR_P, 0, 1);
+  LoadScreenTilemap(gBgLayers, str_Studio0_NSCR, 0, 0);
+  LoadScreenTilemap(&gSubBg0, str_Studio2_NSCR, 0, 0);
+  LoadScreenTilemap(&gSubBg2, str_Studio1_NSCR, 0, 0);
   FillTilemapRange(&gSubBg1, 0U);
   ClearVramTile(0x25, 0);
   u8 *save = gSaveManager;
@@ -169,9 +175,9 @@ extern "C" void OpenCategorySelectionScreen(MakerMatic *scene) {
     PlayMusicOnce(gSound, MAKERMATIC_MUSIC_CATEGORY);
     PlaySoundEffect(scene->sounds[1], MAKERMATIC_SOUND_CATEGORY_MUSIC);
   } else {
-    ResetMenuSoundState(gSound, MAKERMATIC_MUSIC_FADE_FRAMES);
+    StopMusic(gSound, MAKERMATIC_MUSIC_FADE_FRAMES);
   }
-  InitSceneMessageWindow(scene,
+  StartSceneHelpText(scene,
                   GetMessageString(gMessageBank, gMakerMaticKind + MAKERMATIC_HELP_CATEGORY));
   *(s32 *)(target_0219f010 + 0xD8) = SYSTEM_D8_CATEGORY;
   *(s8 *)(target_0219f010 + 0xD3) = 1;

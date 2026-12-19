@@ -276,7 +276,7 @@ RECORD_PLAYER_CHECK(sizeof(RecordSprite) == 0x170);
 
 /* Layout records of the widget arrays (as ArrangementLayout in
  * wwdiy/music_editor.h): 0x40 bytes, x at +2 and y at +4. The code reads
- * the tables through symbols inside them as well (data_ov007_021e5f02,
+ * the tables through symbols inside them as well (StartRecordRowDrag_data_021e5f02,
  * _021e5f04, _021e6000 ...), so a source declares the symbol the retail
  * code loads. */
 typedef struct RecordLayout {
@@ -367,7 +367,7 @@ typedef struct RecordPlayer {
     SceneBase base;
     /* 0x24C8 freed by ShutdownSceneResources_021e009c. */
     SceneSpriteSet spriteFiles;
-    unsigned char tiles[0x14];     /* 0x24D8 ReleaseTileBuffer, DestructImageBufferC */
+    unsigned char tiles[0x14];     /* 0x24D8 ReleaseTilemapCells, DestructImageBufferC */
     SceneList buttonList;          /* 0x24EC */
     RecordSprite buttons[RECORD_BUTTONS]; /* 0x25C4 enum RecordButton */
     SceneList displayList;         /* 0x3144 */

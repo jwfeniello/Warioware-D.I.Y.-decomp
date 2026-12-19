@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWCi_DeleteFriendFromList ov030_02219cb4_usa_m2c_consensus_abi_sweep_sp2p4_natural
 #define MI_CpuFill8 target_0209561c
 /* NAMES END */
 typedef unsigned int u32;
@@ -11,7 +12,7 @@ typedef s32 M2C_UNK;
 extern M2C_UNK target_02252a08;
 void MI_CpuFill8(u32, s32, u32);
 
-void ov030_02219cb4_usa_m2c_consensus_abi_sweep_sp2p4_natural(s32 arg0, u8 arg1, s32 arg2) {
+void DWCi_DeleteFriendFromList(s32 arg0, u8 arg1, s32 arg2) {
     M2C_UNK (*temp_r3)(u8, s32, s32);
 
     if (M2C_FIELD(&target_02252a08, void **, 0xC) == NULL) {

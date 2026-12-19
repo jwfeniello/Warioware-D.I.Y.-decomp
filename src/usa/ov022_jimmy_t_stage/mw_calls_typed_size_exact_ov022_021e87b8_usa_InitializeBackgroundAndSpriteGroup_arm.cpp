@@ -8,7 +8,7 @@
 #define LoadPaletteFile target_02007a58
 #define LoadPaletteFromBuffer target_02007b0c
 #define QueueCanvasToVram target_01ff87cc
-#define LoadTileResourceAt target_02008fac
+#define CopyWholeTilemap target_02008fac
 #define SetRomDirectory target_0200136c
 #define PlaySoundIfEnabled target_02005b84
 #define gOamSystem target_021a0b70
@@ -22,7 +22,7 @@ extern u8 gJimmyTSpritePalette[], gJimmyTBottomSpriteChars[], gJimmyTTopSpriteCh
 int GetPaletteIndexForTarget(int);
 int SetRomDirectory(char *), QueueObjCharData(OamSystem *, int, u8 *, int, int),
     LoadPaletteFile(PaletteBuffer *, char *, int), LoadPaletteFromBuffer(PaletteBuffer *, u8 *, int),
-    QueueCanvasToVram(CanvasSurface *, int, int), LoadTileResourceAt(BgLayer *, int, Tilemap *),
+    QueueCanvasToVram(CanvasSurface *, int, int), CopyWholeTilemap(BgLayer *, int, Tilemap *),
     SetSpriteAnimParams(StageSprite *, int, int, int), SetSpriteAnimationIndex(SpriteImage *, int),
     SetControlVisibility(StageSprite *, int), AddDisplayChild(PlayList *, StageSprite *),
     PlaySoundIfEnabled(u8 *, int);
@@ -55,9 +55,9 @@ extern "C" void JimmyTStage_StartIntro(JimmyTStage *stage) {
   LoadPaletteFromBuffer(STAGE_PALETTE(STAGE_BOTTOM_OBJ), gJimmyTSpritePalette, 0);
   LoadPaletteFromBuffer(STAGE_PALETTE(STAGE_TOP_OBJ), gJimmyTSpritePalette, 0);
   QueueCanvasToVram(&stage->introImages[JIMMY_INTRO_FIST], STAGE_BOTTOM_BG | 2, 0);
-  LoadTileResourceAt(&gMainBg2, 0, &stage->introTilemaps[JIMMY_INTRO_FIST]);
+  CopyWholeTilemap(&gMainBg2, 0, &stage->introTilemaps[JIMMY_INTRO_FIST]);
   QueueCanvasToVram(&stage->introImages[JIMMY_INTRO_FACE], STAGE_TOP_BG | 2, 0);
-  LoadTileResourceAt(&gSubBg2, 0, &stage->introTilemaps[JIMMY_INTRO_FACE]);
+  CopyWholeTilemap(&gSubBg2, 0, &stage->introTilemaps[JIMMY_INTRO_FACE]);
   SetSpriteAnimParams(&stage->introHand, stage->topSprites.cells, stage->topSprites.animations, 0);
   stage->introHand.target = STAGE_TOP_OBJ;
   stage->introHand.x = 128;

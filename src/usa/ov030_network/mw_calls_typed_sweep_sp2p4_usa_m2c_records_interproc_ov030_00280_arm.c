@@ -1,4 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define strtoul target_020acf44
+#define DWC_GetCommonValueString target_02216d20
+#define DWCi_GetFriendBuddyStatus target_02219f50
 #define strcpy target_020ab428
 /* NAMES END */
 typedef unsigned int u32;
@@ -26,29 +29,29 @@ struct Data_func_ov030_02219f50_arg0 {
 };
 extern s32 target_02250834;
 extern s32 target_02250838;
-s32 target_020acf44(M2C_UNK *, u32 *, s32);
-s32 target_02219f50(struct Data_func_ov030_02219f50_arg0 *, struct Data_func_ov030_02219f50_arg1 *);
-u32 target_02216d20(M2C_UNK *, u8 *, s8 *, s32);
+s32 strtoul(M2C_UNK *, u32 *, s32);
+s32 DWCi_GetFriendBuddyStatus(struct Data_func_ov030_02219f50_arg0 *, struct Data_func_ov030_02219f50_arg1 *);
+u32 DWC_GetCommonValueString(M2C_UNK *, u8 *, s8 *, s32);
 void strcpy(u8 *, u8 *);
 
 u8 ov030_02218e7c_usa_m2c_records_interproc_sweep_sp2p4_natural(s32 arg0, u8 *arg1, u8 *arg2, u8 *arg3) {
     struct Data_func_ov030_02219f50_arg1 sp4;
     u8 sp0;
 
-    if (target_02219f50((struct Data_func_ov030_02219f50_arg0 *) arg0, &sp4) != 0) {
+    if (DWCi_GetFriendBuddyStatus((struct Data_func_ov030_02219f50_arg0 *) arg0, &sp4) != 0) {
         if (sp4.field_4 == 6) {
             if (arg1 != NULL) {
-                if ((s32) target_02216d20(&target_02250834, &sp0, (s8 *) &sp4.field_8, 0x2F) <= 0) {
+                if ((s32) DWC_GetCommonValueString(&target_02250834, &sp0, (s8 *) &sp4.field_8, 0x2F) <= 0) {
                     *arg1 = 0;
                 } else {
-                    *arg1 = (u8) target_020acf44((s32 *) &sp0, NULL, 0xA);
+                    *arg1 = (u8) strtoul((s32 *) &sp0, NULL, 0xA);
                 }
             }
             if (arg2 != NULL) {
-                if ((s32) target_02216d20(&target_02250838, &sp0, (s8 *) &sp4.field_8, 0x2F) <= 0) {
+                if ((s32) DWC_GetCommonValueString(&target_02250838, &sp0, (s8 *) &sp4.field_8, 0x2F) <= 0) {
                     *arg2 = 0;
                 } else {
-                    *arg2 = (u8) target_020acf44((s32 *) &sp0, NULL, 0xA);
+                    *arg2 = (u8) strtoul((s32 *) &sp0, NULL, 0xA);
                 }
             }
         } else {

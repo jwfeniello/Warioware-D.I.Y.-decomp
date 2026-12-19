@@ -1,25 +1,19 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ResetChannelPeers main_0201f644_usa_typed
+#define MpStepStartSearch main_0201f644_usa_typed
+#define ResetMpChildState target_0201ea30
 #define MpStepStartScan target_0201f840
-#define ResetChannelFlags target_0201ea30
 /* NAMES END */
-typedef unsigned int u32;
-typedef unsigned char u8;
+#include "wwdiy/multiplayer_calls.h"
 
-extern int MpStepStartScan();
-extern void ResetChannelFlags();
-
-void  ResetChannelPeers(void *a1)
+/* Step from IDLE to SCANNING: forgets the parents found before and scans
+ * for new ones, whatever their address (bssid all 0xFF; the plain index
+ * compiles differently). */
+int MpStepStartSearch(MpMgr *session)
 {
-  unsigned int i; 
-  unsigned int v3; 
+  unsigned int i;
 
-  ResetChannelFlags(a1);
-  for ( i = 0; i < 6; ++i )
-  {
-    v3 = i + *((u32 *)a1 + 1821);
-    *(u8 *)(v3 + 8) = -1;
-  }
-  MpStepStartScan(a1);
+  ResetMpChildState(session);
+  for (i = 0; i < sizeof(session->scanParam->bssid); ++i)
+    ((MpScanParam *)(i + (unsigned)session->scanParam))->bssid[0] = 0xFF;
+  return MpStepStartScan(session);
 }
-

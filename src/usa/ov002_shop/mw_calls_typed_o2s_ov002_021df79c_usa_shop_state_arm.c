@@ -13,8 +13,8 @@
 #define HasPendingNotice target_021e7700
 #define JumpObjectMotionToEnd target_0200e360
 #define SelectHomeOption target_021e7ba8
-#define SetMenuEntryAnimationState target_021eb1ec
-#define SetMenuMessageTextIfReady target_021eb284
+#define ShowBoothSigns target_021eb1ec
+#define ShowShopMessageText target_021eb284
 #define RankShopSales target_021eb5e4
 #define gNoCallback target_020bfc00
 #define gKeyInput target_020c975c
@@ -28,7 +28,7 @@
 #define UpdateDailyRecords target_021ebeec
 #define GetRankingEntry target_021eb42c
 #define StartDisplayFade target_02012198
-#define ReserveExtraShelfSlot target_0202b428
+#define PrepareExtraShelfSlot target_0202b428
 #define WriteSaveAndWait target_0202c25c
 #define StartSceneBase target_0203566c
 #define SetUpShopScene target_021e0124
@@ -75,7 +75,7 @@ s32 UpdateDailyRecords(void *);
 ShopRankEntry *GetRankingEntry(void *, s32, s32, s32);
 u32 JumpObjectMotionToEnd(void *);
 void StartDisplayFade(void *, s32, s32, s32, u8);
-void ReserveExtraShelfSlot(void *, s32);
+void PrepareExtraShelfSlot(void *, s32);
 void WriteSaveAndWait(void *);
 void StartTutorialFile(void *, s32);
 void StartSceneBase(void *);
@@ -89,8 +89,8 @@ void SelectHomeOption(ShopScene *, s32, s32);
 void SelectBoothOption(ShopScene *, s32, s32);
 void SetUpShelfView(ShopScene *, s32, s32);
 void FinishListAnimations(void *, void *);
-void SetMenuEntryAnimationState(ShopScene *, s32, s32);
-void SetMenuMessageTextIfReady(ShopScene *, s32);
+void ShowBoothSigns(ShopScene *, s32, s32);
+void ShowShopMessageText(ShopScene *, s32);
 void RankShopSales(void *, void *, s32);
 
 /* Tutorials of the shop (StartTutorialFile), started on a fresh entry
@@ -141,7 +141,7 @@ void StartShopScene(ShopScene *scene) {
     ranked = 0;
     switch (gShopEntryMode) {
     case 1:
-        ReserveExtraShelfSlot(&gSaveManager, gShopEntryBooth);
+        PrepareExtraShelfSlot(&gSaveManager, gShopEntryBooth);
         gShopKind = gShopEntryBooth;
         gShopOption = 0;
         gShopBooth = gShopEntryBooth;
@@ -152,7 +152,7 @@ void StartShopScene(ShopScene *scene) {
         SetUpShopShelf(scene, 1, 1U, 0);
         SetUpShelfView(scene, 1, 1);
         FinishListAnimations(scene, &scene->secondaryActionList);
-        SetMenuMessageTextIfReady(scene, gShopKind + 0x50031);
+        ShowShopMessageText(scene, gShopKind + 0x50031);
         if (gEditLock == 3) {
             ((s8 *)&gKeyInput)[0x78] = 0;
         }
@@ -167,7 +167,7 @@ void StartShopScene(ShopScene *scene) {
                 scene->view = SHOP_VIEW_BOOTH;
                 SetViewDisplay(scene, gShopView, 1, 1);
                 LoadViewBackgrounds(scene, gShopView, 1, 1);
-                SetMenuEntryAnimationState(scene, 1, 0);
+                ShowBoothSigns(scene, 1, 0);
                 SelectBoothOption(scene, gShopOption, 1);
                 FinishListAnimations(scene, &scene->actionList);
                 JumpObjectMotionToEnd(&scene->slideSprites[0]);
@@ -183,13 +183,13 @@ void StartShopScene(ShopScene *scene) {
             LoadRackTilemap(scene, gShopOption);
             SetViewDisplay(scene, gShopView, 1, 1);
             LoadViewBackgrounds(scene, gShopView, 1, 1);
-            SetMenuEntryAnimationState(scene, 1, 0);
+            ShowBoothSigns(scene, 1, 0);
             SetUpShopShelf(scene, 0, 0U, 0);
             SetUpShelfView(scene, 1, 1);
             FinishListAnimations(scene, &scene->secondaryActionList);
             JumpObjectMotionToEnd(&scene->slideSprites[0]);
         }
-        SetMenuMessageTextIfReady(scene, gShopEntryMessage + 0x50008);
+        ShowShopMessageText(scene, gShopEntryMessage + 0x50008);
         break;
     default:
     case 0:

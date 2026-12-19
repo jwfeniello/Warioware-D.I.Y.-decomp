@@ -1,7 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ScanWait ov030_0223e24c_usa_ScanWait
 #define memcmp target_020a8d1c
+#define str_NWCUSBAP_0224eed4 target_0224eed4
 #define DC_InvalidateRange target_02093df0
+#define InitTaskPools_data_0224f00c target_0224f00c
+#define ReadMenuKeys_bss_022557f4 target_022557f4
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -22,7 +25,7 @@ struct Keys {
 
 extern "C" {
 extern TaskPool *target_02255848;
-extern u8 target_0224f00c[], target_022557f4[], *target_022557b8, target_0224eed4[];
+extern u8 InitTaskPools_data_0224f00c[], ReadMenuKeys_bss_022557f4[], *target_022557b8, str_NWCUSBAP_0224eed4[];
 extern Keys *target_022557ec[];
 void *target_022438b4(int, int), *target_02242854(int, void *, int), *target_02242820(int),
     *target_022441c0();
@@ -47,7 +50,7 @@ extern "C" void ScanWait(u8 *scan) {
     int i = 0;
     do {
         u8 *r = *(u8 **)(scan + 16 + i * 4);
-        if (!memcmp(r + 12, target_0224eed4, 8) && (r[0x15] & 1)) {
+        if (!memcmp(r + 12, str_NWCUSBAP_0224eed4, 8) && (r[0x15] & 1)) {
             u8 *entry = s + 0x1300;
             int j = 0;
             do {

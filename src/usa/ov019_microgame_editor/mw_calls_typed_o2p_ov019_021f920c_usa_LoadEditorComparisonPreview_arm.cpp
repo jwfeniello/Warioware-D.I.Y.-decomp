@@ -3,7 +3,7 @@
 #define SetControlVisibility target_0200ea20
 #define SetDisplaySpriteStartArt target_02032fd8
 #define IsObjectInFrontOf target_02031b7c
-#define ClampUnsigned_021e389c target_021e389c
+#define ClampRuleValue target_021e389c
 #define ReadRuleBits target_0202d690
 #define gSaveWriteRecord target_021cb850
 #define gMicrogameEditorCallbacks target_0220b5e0
@@ -21,7 +21,7 @@ extern u8 *gSaveWriteRecord;  /* CurrentGame: the game being edited */
 extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
 void RestartSpriteImageAnimation(EditorControl *), SetDisplaySpriteStartArt(EditorSprite *, u8 *game, int object),
     SetMotionOffset(EditorSprite *, short, short), SetControlVisibility(EditorSprite *, int);
-int IsObjectInFrontOf(u8 *game, int object, int other), ClampUnsigned_021e389c(int, int, int),
+int IsObjectInFrontOf(u8 *game, int object, int other), ClampRuleValue(int, int, int),
     ReadRuleBits(SavedAction *, int, int);
 }
 /* Editor callback `n` with its this adjustment reduced by 112, for a
@@ -68,7 +68,7 @@ extern "C" void LoadEditorComparisonPreview(MicrogameEditor *editor) {
     SetControlVisibility(&editor->spriteF6D0, 0U);
     break;
   case EDITOR_GO_SPEED:
-    if (ClampUnsigned_021e389c(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 36, 2), 0, 2) == 2) {
+    if (ClampRuleValue(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 36, 2), 0, 2) == 2) {
       editor->spriteF5B8.x = 46;
       editor->spriteF5B8.y = 64;
       SetControlVisibility(&editor->spriteF6D0, 0U);
@@ -79,7 +79,7 @@ extern "C" void LoadEditorComparisonPreview(MicrogameEditor *editor) {
     }
     break;
   case EDITOR_TARGET_SPEED:
-    otherObject = ClampUnsigned_021e389c(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 8, 4), 0, 14);
+    otherObject = ClampRuleValue(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 8, 4), 0, 14);
     editor->spriteF5B8.x = 40;
     editor->spriteF5B8.y = 64;
     SetDisplaySpriteStartArt(&editor->spriteF6D0, (*model), otherObject);

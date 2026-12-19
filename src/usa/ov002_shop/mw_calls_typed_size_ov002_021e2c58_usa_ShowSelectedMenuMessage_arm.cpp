@@ -13,7 +13,7 @@ typedef unsigned char u8;
 struct ShelfFlags {
   u8 rest : 7, saving : 1;
 };
-/* data_ov002_021ed410: the message of each kind and option, to which the
+/* ShowSelectedMenuMessage_data_021ed410: the message of each kind and option, to which the
  * shelf page is added. */
 struct Messages {
   int ids[3][3];

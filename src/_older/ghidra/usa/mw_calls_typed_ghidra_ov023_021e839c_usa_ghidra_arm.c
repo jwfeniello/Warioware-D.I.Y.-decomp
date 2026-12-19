@@ -6,8 +6,11 @@
 #define FreeHeapLocked target_0200274c
 #define DestructTilemap target_02008c44
 #define DestructImageBuffer target_01ff81fc
-#define DestroySoundHandle target_02005b70
+#define DestructSoundPlayer target_02005b70
 #define DestructMicrogameRuntimeSceneBase target_021deef0
+#define vtable_CGPAs_021f00e8 target_021f00e8
+#define vtable_CGPAs target_021f0148
+#define vtable_CGPAs_021f0248 target_021f0248
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -16,13 +19,13 @@ typedef unsigned char u8;
 typedef int bool;
 typedef unsigned char undefined;
 typedef unsigned int undefined4;
-extern s32 DestroySoundHandle();
+extern s32 DestructSoundPlayer();
 extern s32 DestructSprite();
 extern s32 DestructMicrogameRuntimeSceneBase();
 extern u8 target_021eee60[];
-extern u8 target_021f00e8[];
-extern u8 target_021f0148[];
-extern u8 target_021f0248[];
+extern u8 vtable_CGPAs_021f00e8[];
+extern u8 vtable_CGPAs[];
+extern u8 vtable_CGPAs_021f0248[];
 extern void * DestructImageBuffer();
 extern void * DestructTilemap();
 extern void FreeHeapLocked();
@@ -31,9 +34,9 @@ extern void DestroyArray();
 undefined * DestructAshleyStage(undefined *arg0)
 
 {
-  *(undefined4 *)arg0 = ((u32)target_021f00e8);
-  *(undefined4 *)(arg0 + 0x4606c) = ((u32)target_021f0248);
-  *(undefined4 *)(arg0 + 0x38) = ((u32)target_021f0148);
+  *(undefined4 *)arg0 = ((u32)vtable_CGPAs_021f00e8);
+  *(undefined4 *)(arg0 + 0x4606c) = ((u32)vtable_CGPAs_021f0248);
+  *(undefined4 *)(arg0 + 0x38) = ((u32)vtable_CGPAs);
   if (*(int *)(arg0 + 0x422ec) != 0) {
     FreeHeapLocked(*(int *)(arg0 + 0x422ec));
     *(undefined4 *)(arg0 + 0x422ec) = 0;
@@ -66,7 +69,7 @@ undefined * DestructAshleyStage(undefined *arg0)
     FreeHeapLocked(*(int *)(arg0 + 0x42320));
     *(undefined4 *)(arg0 + 0x42320) = 0;
   }
-  DestroySoundHandle((int)(arg0 + 0x46060));
+  DestructSoundPlayer((int)(arg0 + 0x46060));
   DestructSprite((int)(arg0 + 0x45ec0));
   DestructSprite((int)(arg0 + 0x45d50));
   DestructSprite((int)(arg0 + 0x45be0));

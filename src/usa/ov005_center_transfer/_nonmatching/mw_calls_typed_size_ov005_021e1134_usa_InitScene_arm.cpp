@@ -1,48 +1,61 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadCenterScreen ov005_021e1134_usa_InitScene
-#define gBgLayers target_021a0ad0
-#define InitCanvasSurface target_01ff82f0
-#define ReadFileIntoBuffer target_02001248
+#define SetControlVisibility target_0200ea20
+#define AddDisplayChild target_02010eb0
+#define LoadCenterSprite target_022017e8
+#define SetSpriteAnimationIndex target_0200aa2c
+#define LoadScreenTilemap target_02009380
+#define SetTilemapFormatAndSize target_02008ddc
+#define SetParkedSlideInFromRight target_0200f828
+#define PushMotionKeyframe target_0200d78c
+#define SetSlideInFromBottom target_0200f610
 #define SetRomDirectory target_0200136c
+#define LoadCharacterGraphicsFile target_020088e0
+#define SetParkedSlideInFromLeft target_0200f888
+#define InitCanvasSurface target_01ff82f0
+#define LoadPaletteFileForTarget target_02007f08
+#define SetParkedSlideInFromBottom target_0200f858
+#define SetSpriteAnimParams target_020118bc
+#define NNS_G2dTextCanvasInit target_0203734c
+#define NNS_G2dCharCanvasInitForBG target_0208b098
+#define Strlen_020ab40c target_020ab40c
+#define StringReplaceRange target_020b1ab8
+#define GetStringLength target_02203820
+#define LoadObjCharFile target_0200aff0
+#define AttachSpriteWidgetToVector target_020114b0
+#define str_Menu_Center target_022082b4
+#define gPalettes target_021a0a6c
+#define gFont target_021a0a38
 #define FreeHeapLocked target_0200274c
+#define FillTilemapSequence target_02009770
+#define JumpMotionToEnd target_0200d49c
+#define ClearMotion target_0200d814
+#define SetSlideInFromTop target_0200f5a4
+#define SetSlideOutDownAndPark target_0200f7ac
+#define MoveCenterSprite target_021e3ba4
+#define GetStringText target_021e3c0c
+#define LockControl target_02201844
+#define gSound target_020ca010
+#define str_NCER target_0220837c
+#define str_NANR target_02208384
+#define ReadFileIntoBuffer target_02001248
 #define OperatorNew target_02002840
 #define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
 #define PlayMusicOnce target_02005f30
 #define LoadScreenSoundGroup target_0200604c
-#define LoadPaletteFileForTarget target_02007f08
 #define ClearVramTile target_020085c0
-#define LoadCharacterGraphicsFile target_020088e0
-#define SetTilemapFormatAndSize target_02008ddc
 #define FillTilemapRange target_02008e20
-#define LoadScreenTilemap target_02009380
-#define FillTilemapSequence target_02009770
-#define SetSpriteAnimationIndex target_0200aa2c
-#define LoadObjCharFile target_0200aff0
 #define LoadCellBankFile target_0200b288
 #define LoadAnimationBankFile target_0200b360
 #define LoadMessageBank target_0200c2e0
-#define JumpMotionToEnd target_0200d49c
-#define PushMotionKeyframe target_0200d78c
-#define ClearMotion target_0200d814
-#define SetControlVisibility target_0200ea20
 #define PlaceDisplayObject target_0200ef44
 #define MoveDisplayObjectTo target_0200f084
-#define SetSlideInFromTop target_0200f5a4
-#define SetSlideInFromBottom target_0200f610
 #define SetSlideInFromLeft target_0200f67c
 #define SetSlideOutRightAndPark target_0200f790
-#define SetSlideOutDownAndPark target_0200f7ac
 #define SetParkedSlideInFromTop target_0200f7ec
-#define SetParkedSlideInFromRight target_0200f828
-#define SetParkedSlideInFromBottom target_0200f858
-#define SetParkedSlideInFromLeft target_0200f888
-#define AddDisplayChild target_02010eb0
-#define AttachSpriteWidgetToVector target_020114b0
-#define SetSpriteAnimParams target_020118bc
 #define SetEntryAnimation target_02011960
 #define InitializeScenePromptControls target_02035678
-#define NNS_G2dTextCanvasInit target_0203734c
 #define StartWidgetHop target_02039948
 #define ConstructKeyboard target_0203a888
 #define LoadKeyboard target_0203ac8c
@@ -51,53 +64,76 @@
 #define SetUpCase target_02040a8c
 #define LoadCaseCharacters target_02040bd0
 #define LoadCasePalette target_02040c04
-#define SetTextControl220 target_02042af0
-#define SetTextControl224 target_02042b08
-#define SetTextOffsetAndApply target_02042b20
-#define SetTextControl22C target_02042b3c
-#define SetTextControl230 target_02042b54
+#define SetCaseTitleSprite target_02042af0
+#define SetCaseAuthorSprite target_02042b08
+#define SetCaseTitleMark target_02042b20
+#define SetCaseBrandSprite target_02042b3c
+#define SetCaseOriginSprite target_02042b54
 #define SetCaseSprite234 target_02042b6c
 #define SetCaseDateSprite target_02042b98
-#define SetTextControlLayout target_02042bc4
+#define SetCaseLengthDigits target_02042bc4
 #define SetCaseBackDigit target_02042bf4
-#define SetField2AC target_02042c20
+#define SetCaseChartMark target_02042c20
 #define LoadMessageWindowThunk target_02043688
 #define OpenMessageWindow target_02043aa0
-#define NNS_G2dCharCanvasInitForBG target_0208b098
 #define MI_StopDma target_0209528c
-#define Strlen_020ab40c target_020ab40c
 #define StringDestruct target_020b18b4
 #define StringReserve target_020b18dc
-#define StringReplaceRange target_020b1ab8
-#define SetSpritePosition_021e3ba4 target_021e3ba4
 #define SetKeyboardOkAnimation target_021e3bb0
 #define SetKeyboardCancelAnimation target_021e3bd0
 #define ClearThreeWords target_021e3bf0
-#define GetStringData target_021e3c0c
 #define ReplaceCenterKeyboard target_021e3c24
 #define FreeCenterScreen target_021e3c58
 #define ShowTopNoticeSprites target_021fa520
-#define LoadCenterSprite target_022017e8
-#define LockControl target_02201844
 #define ShowCase target_02201e48
 #define HideSelectionMarks target_02202574
 #define SetSelectionMarkShape target_022025a8
-#define GetStringLength target_02203820
 #define gMessageBank target_021a2760
-#define gSound target_020ca010
 #define gScreens target_020c94f4
+#define str_CenterB0_NCGR_P target_02208300
 #define gSubBg1 target_021a0b34
+#define gSubBg3 target_021a0b5c
 #define gMainBg1 target_021a0ae4
-#define gPalettes target_021a0a6c
-#define gFont target_021a0a38
+#define str_CenterOT_NCLR target_022082c0
+#define str_CenterO0_NCLR target_022082d0
+#define str_CenterB0_NCLR target_022082e0
+#define str_CenterB1_NCLR target_022082f0
+#define str_CenterB1_NCGR_P target_02208310
+#define str_CenterB3_NCGR_P target_02208320
+#define str_CenterBShelf_NCGR_P target_02208330
+#define str_CenterOT_NCGR_P target_02208344
+#define str_CenterOB0_NCGR_P target_02208354
+#define str_CenterOShelf_NCGR_P target_02208368
+#define gSpriteSetPlaces target_02203aac
+#define str_Center_Sort_txt target_0220838c
+#define gCenterRoomScreenFiles target_022039e4
+#define gCenterScreenFiles target_02203c18
+#define str_CenterFrameM_NSCR target_0220839c
+#define str_CenterFrameO_NSCR target_022083b0
+#define str_CenterCatalogM0_NSCR target_022083c4
+#define str_CenterCatalogO_NSCR target_022083dc
+#define str_CenterCatalogM1_NSCR target_022083f0
+#define str_CenterTitle_NSCR target_02208408
+#define str_Menu_Misc_ov005 target_0220841c
+#define str_MBaseWindow1_NSCR_ov005 target_02208428
+#define str_MBaseWindow2_NSCR_ov005 target_0220843c
+#define gCenterCaseLayouts target_02203d00
+#define gNoticeLayouts target_02206c38
+#define gShelfInfoLayouts target_02206928
+#define gCenterFriendRowLayout target_02206794
+#define gCenterFriendTabLayout target_022067d4
+#define gCenterFriendTabNumberLayout target_02206814
+#define gStoreRowLayouts target_02206854
+#define gSortRowLayouts target_02206894
+#define gCenterCarrierSprites target_02203a4a
 /* NAMES END */
-/* This source needs gBgLayers as an array of bytes (its last loop compiles
+/* This source needs target_021a0ad0 as an array of bytes (its last loop compiles
  * differently with the struct), so the header's declaration is renamed. */
 #define target_021a0ad0 gBgLayersAsStructs
 #include "wwdiy/center.h"
 #undef target_021a0ad0
 extern "C" unsigned char target_021a0ad0[];
-#define BG_LAYER_VISIBLE(index) FIELD_U8(gBgLayers, (index) * 0x14 + 0x10)
+#define BG_LAYER_VISIBLE(index) FIELD_U8(target_021a0ad0, (index) * 0x14 + 0x10)
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef signed short s16;
@@ -118,19 +154,19 @@ FN(SetParkedSlideInFromBottom) FN(SetParkedSlideInFromLeft) FN(AddDisplayChild)
 FN(AttachSpriteWidgetToVector) FN(SetSpriteAnimParams) FN(SetEntryAnimation)
 FN(InitializeScenePromptControls) FN(NNS_G2dTextCanvasInit) FN(StartWidgetHop)
 FN(ConstructKeyboard) FN(LoadKeyboard) FN(LoadShelf) FN(SetUpShelf) FN(SetUpCase)
-FN(LoadCaseCharacters) FN(LoadCasePalette) FN(SetTextControl220) FN(SetTextControl224)
-FN(SetTextOffsetAndApply) FN(SetTextControl22C) FN(SetTextControl230) FN(SetCaseSprite234)
-FN(SetCaseDateSprite) FN(SetTextControlLayout) FN(SetCaseBackDigit) FN(SetField2AC)
+FN(LoadCaseCharacters) FN(LoadCasePalette) FN(SetCaseTitleSprite) FN(SetCaseAuthorSprite)
+FN(SetCaseTitleMark) FN(SetCaseBrandSprite) FN(SetCaseOriginSprite) FN(SetCaseSprite234)
+FN(SetCaseDateSprite) FN(SetCaseLengthDigits) FN(SetCaseBackDigit) FN(SetCaseChartMark)
 FN(LoadMessageWindowThunk) FN(OpenMessageWindow) FN(NNS_G2dCharCanvasInitForBG) FN(MI_StopDma)
 FN(Strlen_020ab40c) FN(StringDestruct) FN(StringReserve) FN(StringReplaceRange)
-FN(SetSpritePosition_021e3ba4) FN(SetKeyboardOkAnimation) FN(SetKeyboardCancelAnimation)
-FN(ClearThreeWords) FN(GetStringData) FN(ReplaceCenterKeyboard) FN(FreeCenterScreen)
+FN(MoveCenterSprite) FN(SetKeyboardOkAnimation) FN(SetKeyboardCancelAnimation)
+FN(ClearThreeWords) FN(GetStringText) FN(ReplaceCenterKeyboard) FN(FreeCenterScreen)
 FN(ShowTopNoticeSprites) FN(LoadCenterSprite) FN(LockControl)
 FN(ShowCase) FN(HideSelectionMarks) FN(SetSelectionMarkShape)
 FN(GetStringLength)
 
 #define DATA(address) extern "C" u8 target_##address[];
-DATA(021a0b5c)                                       /* gBgLayers[7], sub BG3 */
+DATA(021a0b5c)                                       /* target_021a0ad0[7], sub BG3 */
 DATA(021a2760) DATA(020ca010)                        /* gMessageBank, gSound */
 DATA(022082b4) DATA(0220841c)                        /* "Menu/Center", "Menu/Misc" */
 DATA(022082c0) DATA(022082d0) DATA(022082e0) DATA(022082f0) /* the palettes OT, O0, B0, B1 */
@@ -256,12 +292,12 @@ extern "C" void LoadCenterScreen(CenterScene *scene) {
     SetTilemapFormatAndSize(&gSubBg1, 3, 0);
     SetTilemapFormatAndSize(&gSubBg2, 3, 0);
     FillTilemapRange(&gSubBg2, 0);
-    SetTilemapFormatAndSize(target_021a0b5c, 2, 0);
+    SetTilemapFormatAndSize(gSubBg3, 2, 0);
     BG_LAYER_VISIBLE(4) = 1;
     BG_LAYER_VISIBLE(5) = 1;
     BG_LAYER_VISIBLE(6) = 1;
     BG_LAYER_VISIBLE(7) = 1;
-    SetTilemapFormatAndSize(gBgLayers, 1, 0);
+    SetTilemapFormatAndSize(target_021a0ad0, 1, 0);
     SetTilemapFormatAndSize(&gMainBg3, 2, 0);
     SetTilemapFormatAndSize(&gMainBg2, 2, 0);
     SetTilemapFormatAndSize(&gMainBg1, 2, 0);
@@ -269,20 +305,20 @@ extern "C" void LoadCenterScreen(CenterScene *scene) {
     BG_LAYER_VISIBLE(3) = 1;
     BG_LAYER_VISIBLE(2) = 1;
     BG_LAYER_VISIBLE(1) = 1;
-    LoadMessageBank(target_021a2760, 7);
-    SetRomDirectory(target_022082b4);
-    LoadPaletteFileForTarget(gPalettes, GRAPHICS_SUB_ENGINE | 8, target_022082c0, 0);
-    LoadPaletteFileForTarget(gPalettes, GRAPHICS_MAIN_ENGINE | 8, target_022082d0, 0);
-    LoadPaletteFileForTarget(gPalettes, GRAPHICS_SUB_ENGINE | 4, target_022082e0, 0);
-    LoadPaletteFileForTarget(gPalettes, GRAPHICS_MAIN_ENGINE | 4, target_022082f0, 0);
-    LoadCharacterGraphicsFile(0x24, target_02208300, 0, 1);
-    LoadCharacterGraphicsFile(0x27, target_02208300, 0, 1);
-    LoadCharacterGraphicsFile(0x14, target_02208310, 0, 1);
-    LoadCharacterGraphicsFile(0x15, target_02208320, 0, 1);
-    LoadCharacterGraphicsFile(0x16, target_02208330, 0, 1);
-    LoadObjCharFile(GRAPHICS_SUB_ENGINE, target_02208344, 0, 1);
-    LoadObjCharFile(GRAPHICS_MAIN_ENGINE, target_02208354, 0, 1);
-    LoadObjCharFile(GRAPHICS_MAIN_ENGINE, target_02208368, 0x18800, 1);
+    LoadMessageBank(gMessageBank, 7);
+    SetRomDirectory(str_Menu_Center);
+    LoadPaletteFileForTarget(gPalettes, GRAPHICS_SUB_ENGINE | 8, str_CenterOT_NCLR, 0);
+    LoadPaletteFileForTarget(gPalettes, GRAPHICS_MAIN_ENGINE | 8, str_CenterO0_NCLR, 0);
+    LoadPaletteFileForTarget(gPalettes, GRAPHICS_SUB_ENGINE | 4, str_CenterB0_NCLR, 0);
+    LoadPaletteFileForTarget(gPalettes, GRAPHICS_MAIN_ENGINE | 4, str_CenterB1_NCLR, 0);
+    LoadCharacterGraphicsFile(0x24, str_CenterB0_NCGR_P, 0, 1);
+    LoadCharacterGraphicsFile(0x27, str_CenterB0_NCGR_P, 0, 1);
+    LoadCharacterGraphicsFile(0x14, str_CenterB1_NCGR_P, 0, 1);
+    LoadCharacterGraphicsFile(0x15, str_CenterB3_NCGR_P, 0, 1);
+    LoadCharacterGraphicsFile(0x16, str_CenterBShelf_NCGR_P, 0, 1);
+    LoadObjCharFile(GRAPHICS_SUB_ENGINE, str_CenterOT_NCGR_P, 0, 1);
+    LoadObjCharFile(GRAPHICS_MAIN_ENGINE, str_CenterOB0_NCGR_P, 0, 1);
+    LoadObjCharFile(GRAPHICS_MAIN_ENGINE, str_CenterOShelf_NCGR_P, 0x18800, 1);
 
     /* the six sprite sets: <name>.NCER and <name>.NANR (written with offsets
      * because spriteSets[i] indexes differently) */
@@ -302,14 +338,14 @@ extern "C" void LoadCenterScreen(CenterScene *scene) {
                 FreeHeapLocked(*cellFile);
                 *cellFile = 0;
             }
-            name = *(const char **)(target_02203aac + i * 8);
+            name = *(const char **)(gSpriteSetPlaces + i * 8);
             r = GetStringLength(fileName);
             length = Strlen_020ab40c(name);
             StringReplaceRange(fileName, 0, r, name, name + length, spare3);
             r = GetStringLength(fileName);
-            length = Strlen_020ab40c(target_0220837c);
-            StringReplaceRange(fileName, r, 0, target_0220837c, target_0220837c + length, spare2);
-            r = GetStringData(fileName);
+            length = Strlen_020ab40c(str_NCER);
+            StringReplaceRange(fileName, r, 0, str_NCER, str_NCER + length, spare2);
+            r = GetStringText(fileName);
             *cellFile = LoadCellBankFile(&scene->spriteSets[i].cells, r, 0);
             animationFile = (u32 *)((u8 *)scene + i * 16 + 0x24cc);
             if (*animationFile != 0) {
@@ -320,9 +356,9 @@ extern "C" void LoadCenterScreen(CenterScene *scene) {
             length = Strlen_020ab40c(name);
             StringReplaceRange(fileName, 0, r, name, name + length, spare1);
             r = GetStringLength(fileName);
-            length = Strlen_020ab40c(target_02208384);
-            StringReplaceRange(fileName, r, 0, target_02208384, target_02208384 + length, spare0);
-            r = GetStringData(fileName);
+            length = Strlen_020ab40c(str_NANR);
+            StringReplaceRange(fileName, r, 0, str_NANR, str_NANR + length, spare0);
+            r = GetStringText(fileName);
             *animationFile = LoadAnimationBankFile(&scene->spriteSets[i].animations, r, 0);
         }
     }
@@ -330,45 +366,45 @@ extern "C" void LoadCenterScreen(CenterScene *scene) {
 
     /* the BG pictures */
     scene->sortTableSize = 0;
-    scene->sortTable = (void *)ReadFileIntoBuffer(target_0220838c, 0, &scene->sortTableSize);
+    scene->sortTable = (void *)ReadFileIntoBuffer(str_Center_Sort_txt, 0, &scene->sortTableSize);
     for (i = 0; i < 4; i++)
-        LoadScreenTilemap(&scene->roomScreens[i], ((u32 *)target_022039e4)[i], 0, 0);
+        LoadScreenTilemap(&scene->roomScreens[i], ((u32 *)gCenterRoomScreenFiles)[i], 0, 0);
     scene->roomScreens[CENTER_ROOM_BOARD6].visible = 1;
     FillTilemapSequence(&scene->roomScreens[CENTER_ROOM_BOARD6], 3, 6, 0xd37e, 0x1a, 5);
     for (i = 0; i < CENTER_SCREENS; i++)
-        LoadScreenTilemap(&scene->screens[i], ((u32 *)target_02203c18)[i], 0, 0);
+        LoadScreenTilemap(&scene->screens[i], ((u32 *)gCenterScreenFiles)[i], 0, 0);
     FillTilemapSequence(&scene->screens[CENTER_SCREEN_NTD_T0], 5, 8, 0xd3c0, 0x11, 2);
-    LoadScreenTilemap(&scene->frameMine, target_0220839c, 0, 0);
-    LoadScreenTilemap(&scene->frameOther, target_022083b0, 0, 0);
-    LoadScreenTilemap(&scene->catalogMine0, target_022083c4, 0, 0);
-    LoadScreenTilemap(&scene->catalogOther, target_022083dc, 0, 0);
-    LoadScreenTilemap(&scene->catalogMine1, target_022083f0, 0, 0);
-    LoadScreenTilemap(&scene->titleScreen, target_02208408, 0, 0);
-    SetRomDirectory(target_0220841c);
-    LoadScreenTilemap(&scene->baseWindow1, target_02208428, 0, 0);
-    LoadScreenTilemap(&scene->baseWindow2, target_0220843c, 0, 0);
+    LoadScreenTilemap(&scene->frameMine, str_CenterFrameM_NSCR, 0, 0);
+    LoadScreenTilemap(&scene->frameOther, str_CenterFrameO_NSCR, 0, 0);
+    LoadScreenTilemap(&scene->catalogMine0, str_CenterCatalogM0_NSCR, 0, 0);
+    LoadScreenTilemap(&scene->catalogOther, str_CenterCatalogO_NSCR, 0, 0);
+    LoadScreenTilemap(&scene->catalogMine1, str_CenterCatalogM1_NSCR, 0, 0);
+    LoadScreenTilemap(&scene->titleScreen, str_CenterTitle_NSCR, 0, 0);
+    SetRomDirectory(str_Menu_Misc_ov005);
+    LoadScreenTilemap(&scene->baseWindow1, str_MBaseWindow1_NSCR_ov005, 0, 0);
+    LoadScreenTilemap(&scene->baseWindow2, str_MBaseWindow2_NSCR_ov005, 0, 0);
     SetTilemapFormatAndSize(&scene->buffer28B74, 2, 0);
     scene->buffer28B74.visible = 1;
-    SetRomDirectory(target_022082b4);
+    SetRomDirectory(str_Menu_Center);
 
     /* top screen: the product's case */
     SetUpCase(&scene->packageCase, 0x25, 1, 0);
     scene->packageCase.receiver = CONTROL;
     LoadCaseCharacters(&scene->packageCase);
     LoadCasePalette(&scene->packageCase);
-    AttachSpriteWidgetToVector(&scene->packageCase, scene->caseSprites, target_02203d00, 0x24, CONTROL,
+    AttachSpriteWidgetToVector(&scene->packageCase, scene->caseSprites, gCenterCaseLayouts, 0x24, CONTROL,
                                scene->spriteSets[0].cells, scene->spriteSets[0].animations, 0);
     scene->packageCase.list.flags |= SCENE_CONTROL_LOCKED;
     for (i = 0; i < 0x24; i++) {
         MenuSprite *sprite = SPRITE(caseSprites, i);
         sprite->flags = (u8)((sprite->flags | SCENE_CONTROL_LOCKED) & ~0x20);
     }
-    SetTextControl220(&scene->packageCase, &scene->caseSprites[0]);
-    SetTextControl224(&scene->packageCase, &scene->caseSprites[1]);
-    SetTextOffsetAndApply(&scene->packageCase, &scene->caseSprites[2]);
-    SetTextControl22C(&scene->packageCase, &scene->caseSprites[4]);
-    SetTextControl230(&scene->packageCase, &scene->caseSprites[3]);
-    SetTextControlLayout(&scene->packageCase, &scene->caseSprites[5], &scene->caseSprites[6],
+    SetCaseTitleSprite(&scene->packageCase, &scene->caseSprites[0]);
+    SetCaseAuthorSprite(&scene->packageCase, &scene->caseSprites[1]);
+    SetCaseTitleMark(&scene->packageCase, &scene->caseSprites[2]);
+    SetCaseBrandSprite(&scene->packageCase, &scene->caseSprites[4]);
+    SetCaseOriginSprite(&scene->packageCase, &scene->caseSprites[3]);
+    SetCaseLengthDigits(&scene->packageCase, &scene->caseSprites[5], &scene->caseSprites[6],
                          &scene->caseSprites[7]);
     for (i = 0; i < 0xf; i++)
         SetCaseSprite234(&scene->packageCase, i, SPRITE(caseSprites, i + 8));
@@ -376,9 +412,9 @@ extern "C" void LoadCenterScreen(CenterScene *scene) {
         SetCaseDateSprite(&scene->packageCase, i, SPRITE(caseSprites, i + 0x17));
     for (i = 0; i < 6; i++)
         SetCaseBackDigit(&scene->packageCase, i, SPRITE(caseSprites, i + 0x1d));
-    SetField2AC(&scene->packageCase, &scene->caseSprites[35]);
+    SetCaseChartMark(&scene->packageCase, &scene->caseSprites[35]);
     *(u16 *)&scene->packageCase.list.motion[0x14] = 0x100;
-    SetRomDirectory(target_022082b4);
+    SetRomDirectory(str_Menu_Center);
     ShowCase(scene, 0, 1, 0);
 
     /* top screen: signal, sign, worker, lorry, carrier, boxes */
@@ -410,7 +446,7 @@ extern "C" void LoadCenterScreen(CenterScene *scene) {
     scene->topList.flags |= SCENE_CONTROL_LOCKED;
     scene->topList.flags &= ~0x20;
     /* top screen: the notice board and the notes beside the case */
-    AttachSpriteWidgetToVector(&scene->noticeList, scene->noticeSprites, target_02206c38, 3, CONTROL,
+    AttachSpriteWidgetToVector(&scene->noticeList, scene->noticeSprites, gNoticeLayouts, 3, CONTROL,
                                scene->spriteSets[0].cells, scene->spriteSets[0].animations, 0);
     ShowTopNoticeSprites(scene, 0);
     SetControlVisibility(&scene->noticeList, 0);
@@ -418,7 +454,7 @@ extern "C" void LoadCenterScreen(CenterScene *scene) {
     scene->noticeList.receiver = CONTROL;
     SET_STEP(scene->noticeList.step, 02205fa0, 82);
     scene->noticeList.flags |= SCENE_CONTROL_LOCKED;
-    AttachSpriteWidgetToVector(&scene->shelfInfoList, scene->shelfInfoSprites, target_02206928, 2, CONTROL,
+    AttachSpriteWidgetToVector(&scene->shelfInfoList, scene->shelfInfoSprites, gShelfInfoLayouts, 2, CONTROL,
                                scene->spriteSets[0].cells, scene->spriteSets[0].animations, 0);
     {
         s16 x = 0x13, y = 0x46;         /* month / day, one line lower */
@@ -570,7 +606,7 @@ extern "C" void LoadCenterScreen(CenterScene *scene) {
         MenuSprite *mark;
         s16 y;
         LoadCenterSprite(scene, CENTER_SPRITES_MAIN, row, &scene->friendList);
-        APPLY_LAYOUT(row, target_02206794);
+        APPLY_LAYOUT(row, gCenterFriendRowLayout);
         SetControlVisibility(row, 1);
         row->y = (s16)(row->y + (s16)(i * 16));
         SET_PRIORITY(row, 0x400);
@@ -589,7 +625,7 @@ extern "C" void LoadCenterScreen(CenterScene *scene) {
             SetSpriteAnimationIndex(digit->image, 0x22);
             *(u16 *)&digit->target = 0x18;
             SetControlVisibility(digit, 1);
-            SetSpritePosition_021e3ba4(digit, 0, y);
+            MoveCenterSprite(digit, 0, y);
             MAKE_PASSIVE(digit);
         }
         for (j = 0; j < CENTER_CRATE_KINDS; j++) {
@@ -605,7 +641,7 @@ extern "C" void LoadCenterScreen(CenterScene *scene) {
                 SetSpriteAnimationIndex(icon->image, (s16)(j + 0xa1));
                 *(u16 *)&icon->target = 0x18;
                 SetControlVisibility(icon, 1);
-                SetSpritePosition_021e3ba4(icon, x, y);
+                MoveCenterSprite(icon, x, y);
                 MAKE_PASSIVE(icon);
             }
         }
@@ -617,12 +653,12 @@ extern "C" void LoadCenterScreen(CenterScene *scene) {
         MenuSprite *tab = SPRITE(friendPageTabs, i);
         s16 dx = (s16)(i * 0x13);
         LoadCenterSprite(scene, CENTER_SPRITES_MAIN, tab, &scene->friendPageList);
-        APPLY_LAYOUT(tab, target_022067d4);
+        APPLY_LAYOUT(tab, gCenterFriendTabLayout);
         SetControlVisibility(tab, 1);
         tab->x = (s16)(tab->x + dx);
         tab = SPRITE(friendPageNumbers, i);
         LoadCenterSprite(scene, CENTER_SPRITES_MAIN, tab, &scene->friendPageList);
-        APPLY_LAYOUT(tab, target_02206814);
+        APPLY_LAYOUT(tab, gCenterFriendTabNumberLayout);
         SetControlVisibility(tab, 1);
         tab->flags |= SCENE_CONTROL_LOCKED;
         tab->x = (s16)(tab->x + dx);
@@ -665,7 +701,7 @@ extern "C" void LoadCenterScreen(CenterScene *scene) {
     for (i = 0; i < 8; i++) {
         MenuSprite *sprite = SPRITE(storeRows, i);
         LoadCenterSprite(scene, CENTER_SPRITES_STORE, sprite, &scene->storeRowList);
-        APPLY_LAYOUT(sprite, target_02206854);
+        APPLY_LAYOUT(sprite, gStoreRowLayouts);
         sprite = PRODUCT(storeItems, i);
         SetSpriteAnimParams(sprite, scene->spriteSets[CENTER_SPRITES_SHELF].cells, 0, 0x310);
         SET_PRIORITY(sprite, 0x800);
@@ -717,7 +753,7 @@ extern "C" void LoadCenterScreen(CenterScene *scene) {
         s16 y = (s16)(i * 17 + 0x4a);
         MenuSprite *sprite = SPRITE(sortRows, i);
         LoadCenterSprite(scene, CENTER_SPRITES_STORE, sprite, &scene->sortRowList);
-        APPLY_LAYOUT(sprite, target_02206894);
+        APPLY_LAYOUT(sprite, gSortRowLayouts);
         *(u16 *)&sprite->x = 0x69;
         sprite->y = y;
         sprite = SPRITE(sortLabels, i);
@@ -790,7 +826,7 @@ extern "C" void LoadCenterScreen(CenterScene *scene) {
     }
     for (i = 0; i < 0xc; i++) {
         MenuSprite *carrier = SPRITE(carriers, i);
-        u8 *entry = target_02203a4a + i * 4;
+        u8 *entry = gCenterCarrierSprites + i * 4;
         u8 store = entry[0];
         s16 animation = *(s16 *)(entry + 2);
         LoadCenterSprite(scene, store != 0 ? CENTER_SPRITES_STORE : CENTER_SPRITES_MAIN, carrier,
@@ -909,9 +945,9 @@ extern "C" void LoadCenterScreen(CenterScene *scene) {
     NNS_G2dCharCanvasInitForBG(&scene->text28C78.charCanvas, scene->text28C78.image.pixels, 0x11, 2, 4);
     NNS_G2dTextCanvasInit(&scene->text28C78.textCanvas, &scene->text28C78.charCanvas, gFont, 0, 0);
     CLEAR_CANVAS(text28C78);
-    SetRomDirectory(target_022082b4);
-    LoadScreenSoundGroup(target_020ca010, 0x12);
-    PlayMusicOnce(target_020ca010, 0x15f);
+    SetRomDirectory(str_Menu_Center);
+    LoadScreenSoundGroup(gSound, 0x12);
+    PlayMusicOnce(gSound, 0x15f);
     scene->loaded = 1;
     for (i = 0; i < 8; i++)
         BG_LAYER_VISIBLE(i) = 1;

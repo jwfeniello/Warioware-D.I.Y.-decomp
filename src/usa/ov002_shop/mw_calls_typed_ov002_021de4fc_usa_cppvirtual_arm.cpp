@@ -2,7 +2,10 @@
 #define InitStagePlateResources ov002_021de4fc_usa_cppvirtual
 #define InitCanvasSurface target_01ff82f0
 #define LoadCanvasCharFileWithFormat target_01ff8540
-#define AllocDynamicBuffer target_02007994
+#define str_ShopPlateG_NSCR target_021f23cc
+#define str_ShopBPlateG_NCLR target_021f23dc
+#define str_ShopBStage_NCGR_P target_021f23f0
+#define AllocPalette target_02007994
 #define LoadPaletteFile target_02007a58
 #define LoadScreenTilemap target_02009380
 /* NAMES END */
@@ -37,11 +40,11 @@ struct ShopCaseVirtuals {
     virtual int method_20(...);
 };
 extern "C" s32 LoadCanvasCharFileWithFormat(...);
-extern "C" u8 target_021f23cc[]; /* "ShopPlateG.NSCR" */
-extern "C" u8 target_021f23dc[]; /* "ShopBPlateG.NCLR" */
-extern "C" u8 target_021f23f0[]; /* "ShopBStage.NCGR.P" */
+extern "C" u8 str_ShopPlateG_NSCR[]; /* "ShopPlateG.NSCR" */
+extern "C" u8 str_ShopBPlateG_NCLR[]; /* "ShopBPlateG.NCLR" */
+extern "C" u8 str_ShopBStage_NCGR_P[]; /* "ShopBStage.NCGR.P" */
 extern "C" void InitCanvasSurface(...);
-extern "C" void AllocDynamicBuffer(...);
+extern "C" void AllocPalette(...);
 extern "C" void LoadPaletteFile(...);
 extern "C" void LoadScreenTilemap(...);
 
@@ -56,9 +59,9 @@ extern "C" void InitStagePlateResources(ShopStagePlate *plate)
   plate->base.receiver = plate;
   InitCanvasSurface(&plate->base.nameImage,0x15,3);
   InitCanvasSurface(&plate->base.textImage,0xc,8);
-  LoadScreenTilemap(&plate->base.tilemap,((u32)target_021f23cc),0,0);
-  AllocDynamicBuffer(&plate->palette,0x1e0);
-  LoadPaletteFile((int)(&plate->palette),((u32)target_021f23dc),0);
-  LoadCanvasCharFileWithFormat(&plate->stageImages,((u32)target_021f23f0),0,1);
+  LoadScreenTilemap(&plate->base.tilemap,((u32)str_ShopPlateG_NSCR),0,0);
+  AllocPalette(&plate->palette,0x1e0);
+  LoadPaletteFile((int)(&plate->palette),((u32)str_ShopBPlateG_NCLR),0);
+  LoadCanvasCharFileWithFormat(&plate->stageImages,((u32)str_ShopBStage_NCGR_P),0,1);
   return;
 }

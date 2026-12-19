@@ -2,7 +2,7 @@
 #define DuplicateSelectedRule ov019_021e608c_usa_CopyEditorRecordSlot
 #define gMicrogameEditorCallbacks target_0220b5e0
 #define gMessageBank target_021a2760
-#define SetPromptTextImmediate target_02039814
+#define ShowBarTextThenDefault target_02039814
 #define MoveDisplayObjectToObject target_0200f144
 #define SetEntryAnimation target_02011960
 #define PositionEditorPanel_02204278 target_02204278
@@ -23,7 +23,7 @@ extern "C" {
 extern int gSaveManagerHigh, gMessageBank;
 extern MemberCallbackRecord gMicrogameEditorCallbacks[];   /* the editor's member callbacks */
 void ShowButtonStateAndPlaySound(MicrogameEditor *, void *, int, int, int), StartMotionDelay(EditorPanel *, int),
-    SetPromptTextImmediate(MicrogameEditor *, int), MoveDisplayObjectToObject(EditorControl *, void *, int, int),
+    ShowBarTextThenDefault(MicrogameEditor *, int), MoveDisplayObjectToObject(EditorControl *, void *, int, int),
     SetEntryAnimation(EditorControl *, int, int), CopyRuleEntries(u8 *, u8 *, int),
     PositionEditorPanel_02204278(MicrogameEditor *, MemberCallbackRecord);
 int GetMessageString(void *, int);
@@ -63,7 +63,7 @@ extern "C" void DuplicateSelectedRule(MicrogameEditor *editor,
   mode = editor->state.current;
   switch (mode) {
   case EDITOR_OBJECT_RULE:
-    SetPromptTextImmediate(editor, (s32)GetMessageString(
+    ShowBarTextThenDefault(editor, (s32)GetMessageString(
                                 &gMessageBank,
                                 editor->rule + 0x150004));
     MoveDisplayObjectToObject(&editor->ruleButtons[6],
@@ -82,7 +82,7 @@ extern "C" void DuplicateSelectedRule(MicrogameEditor *editor,
     }
     return;
   case EDITOR_WIN_GROUP:
-    SetPromptTextImmediate(editor, (s32)GetMessageString(
+    ShowBarTextThenDefault(editor, (s32)GetMessageString(
                                 &gMessageBank,
                                 editor->rule + 0x150021));
     MoveDisplayObjectToObject(&editor->ruleButtons[6],

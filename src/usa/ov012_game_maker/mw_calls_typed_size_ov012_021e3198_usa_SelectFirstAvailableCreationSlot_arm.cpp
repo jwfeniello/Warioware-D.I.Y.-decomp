@@ -6,7 +6,7 @@
 #define MoveDisplayObjectToObject target_0200f144
 #define LayoutMakerAnimationPreviews target_021e896c
 #define gSaveManagerHigh target_021cad24
-#define LoadTileResourceAt target_02008fac
+#define CopyWholeTilemap target_02008fac
 #define CopyTilemap target_02008fe0
 #define PlaceDisplayObject target_0200ef44
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -18,7 +18,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 #include "wwdiy/microgame_maker.h"
 extern "C" {
-void LoadTileResourceAt(u8 *, int, u8 *), CopyTilemap(u8 *, int, int, u8 *),
+void CopyWholeTilemap(u8 *, int, u8 *), CopyTilemap(u8 *, int, int, u8 *),
     SetControlVisibility(u8 *, int), PlaceDisplayObject(u8 *, int, int),
     SetSpriteAnimationIndex(u8 *, int), MoveDisplayObjectTo(u8 *, int, int, int, int),
     StartMotionDelay(u8 *, u16);

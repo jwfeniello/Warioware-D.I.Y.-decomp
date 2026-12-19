@@ -1,11 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetShipPageWindow ov016_021e4064_usa_ConfigureSceneDisplayWindow
 #define gScreens target_020c94f4
-#define SetWindowRect target_02042ad8
+#define SetCaseClipRect target_02042ad8
 /* NAMES END */
 #include "wwdiy/ship_screen.h"
 extern "C" {
-void SetWindowRect(ShipCase *, int, int, int, int);
+void SetCaseClipRect(ShipCase *, int, int, int, int);
 }
 /* Words of gScreens (as ints) for the sub screen's window, gScreens[1]
  * + 0xD4..0x114 (not named in wwdiy/scene.h yet): the rectangle in
@@ -48,7 +48,7 @@ extern "C" void SetShipPageWindow(ShipScreen *ship, int page) {
     window[WINDOW_RIGHT] = 224;
     window[WINDOW_TOP] = 24;
     window[WINDOW_BOTTOM] = 168;
-    SetWindowRect(&ship->packageCase, 32, 224, 24, 168);
+    SetCaseClipRect(&ship->packageCase, 32, 224, 24, 168);
     break;
   default:
     window[WINDOW_ENABLED] = 0;

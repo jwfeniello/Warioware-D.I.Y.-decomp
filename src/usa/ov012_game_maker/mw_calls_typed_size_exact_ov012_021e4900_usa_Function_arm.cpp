@@ -4,13 +4,13 @@
 #define ShowButtonStateAndPlaySound target_02037bd4
 #define SetMotionReverse target_0200ee2c
 #define MoveDisplayObjectTo target_0200f084
-#define ShowSelectionPromptMessage target_02038ab8
+#define SetLargePromptLayoutMessage target_02038ab8
 #define GetFreeObjectTileCount target_0203135c
 #define GetObjectArtFrameCount target_02031458
 #define CountArtBlocks target_02031200
 #define JumpObjectMotionToStart target_0200e47c
-#define JumpObjectMotionForward target_0200e4a4
-#define CountObjectAnimations target_02031408
+#define JumpObjectMotionToForwardEnd target_0200e4a4
+#define CountObjectArts target_02031408
 #define StartMotionDelay target_0200f274
 #define PlaySoundEffect target_02005ba4
 #define ShowPromptSingleA target_02038514
@@ -25,14 +25,14 @@ int GetObjectArtFrameCount(void *game, int object, int animation);
 int CountArtBlocks(void *game, int object, int animation);
 void SetEntryAnimation(void *control, int animation, int frame);
 void JumpObjectMotionToStart(void *button);
-void JumpObjectMotionForward(void *button);
-int CountObjectAnimations(void *game, int object);
+void JumpObjectMotionToForwardEnd(void *button);
+int CountObjectArts(void *game, int object);
 void ShowButtonStateAndPlaySound(void *scene, void *button, int, int, int);
 void SetMotionReverse(void *control, int active);
 void MoveDisplayObjectTo(void *control, int x, int y, int, int);
 void StartMotionDelay(void *control, int animation);
 void PlaySoundEffect(void *sound, int effect);
-void ShowSelectionPromptMessage(void *scene, int message, void *tiles, int firstTile);
+void SetLargePromptLayoutMessage(void *scene, int message, void *tiles, int firstTile);
 void ShowPromptSingleA(void *scene, SceneCallback onClose, SceneCallback onFirst);
 
 extern u8 *MAKER_GAME_SYMBOL;
@@ -42,7 +42,7 @@ extern SceneCallback gMakerCallbacks[];
 extern SceneCallback gNoCallback;
 }
 
-/* Prompt text: first BG1 character (ShowSelectionPromptMessage). */
+/* Prompt text: first BG1 character (SetLargePromptLayoutMessage). */
 #define PROMPT_TEXT_TILE 0x260
 
 /* Closes the scene's control with input locked; `entry` runs when it has
@@ -92,10 +92,10 @@ extern "C" void ConfirmMakerImportObject(MicrogameMaker *scene, MakerWidget *but
     JumpObjectMotionToStart(&scene->importAnimationWidgets[IMPORT_ANIMATION_OK]);
     SetEntryAnimation(&scene->importAnimationWidgets[IMPORT_ANIMATION_OK], 0, 0);
   } else {
-    JumpObjectMotionForward(&scene->importAnimationWidgets[IMPORT_ANIMATION_OK]);
+    JumpObjectMotionToForwardEnd(&scene->importAnimationWidgets[IMPORT_ANIMATION_OK]);
     SetEntryAnimation(&scene->importAnimationWidgets[IMPORT_ANIMATION_OK], 0, MAKER_BUTTON_VIEW);
   }
-  if (CountObjectAnimations(*game, gMakerObject) >= 2) {
+  if (CountObjectArts(*game, gMakerObject) >= 2) {
     ShowButtonStateAndPlaySound(scene, button, 0, 1, 0);
     MAKER_BASE_WIDGET_FLAGS(scene) &= ~MAKER_ACTIVE;
     SetMotionReverse(&scene->costList, 0);
@@ -112,7 +112,7 @@ extern "C" void ConfirmMakerImportObject(MicrogameMaker *scene, MakerWidget *but
       scene->importAnimations[i] = 1;
     }
     PlaySoundEffect(scene->sound, MAKER_SOUND_ERROR);
-    ShowSelectionPromptMessage(scene, MAKER_MSG_NO_IMPORT_SPACE, &scene->errorPromptTiles, PROMPT_TEXT_TILE);
+    SetLargePromptLayoutMessage(scene, MAKER_MSG_NO_IMPORT_SPACE, &scene->errorPromptTiles, PROMPT_TEXT_TILE);
     SceneCallback onFirst = gMakerCallbacks[MAKER_CB_IMPORT_ERROR_CLOSED];
     onFirst.adjust -= SCENE_CALLBACK_ADJUST;
     ShowPromptSingleA(scene, gNoCallback, onFirst);

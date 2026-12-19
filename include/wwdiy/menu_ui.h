@@ -82,7 +82,7 @@ typedef struct MenuLayout {
     short y;                       /* 0x04 */
     short unknown6;
     short animations[4];           /* 0x08 by state (ov006) */
-    unsigned char pad10[0x14 - 0x10];
+    int hint;                      /* 0x10 message id of the message bar's text, -1 none */
     /* 0x14 the sound PlaySoundEffect plays when the sprite is pressed;
      * -1 for none (the shelf's page buttons). */
     short pressSound;
@@ -104,7 +104,7 @@ typedef struct MenuSprite {
      * the shelf's page buttons play the press sound at record + 0x14. */
     const MenuLayout *layout;
     /* 0x08 the list it is attached to: its position is relative to the
-     * list's (GetAbsoluteX/Y of it); 0 when not attached. */
+     * list's (GetDisplayObjectX/Y of it); 0 when not attached. */
     void *parent;
     int timer;                     /* 0x0C 20.12 ticks */
     /* 0x10 the position on the screen, probably: x and y with the lists'
@@ -505,8 +505,8 @@ enum KeyboardHandler {
 typedef struct MenuPromptSprite {
     MenuSprite sprite;
     int state;                     /* 0x170 0 idle; the update's case */
-    /* 0x174 a sequence counter (ClearSequenceCounter at construction,
-     * AdvanceSequenceCounter every frame); the update reads [0]. */
+    /* 0x174 a sequence counter (ClearStepSequence at construction,
+     * AdvanceStepSequence every frame); the update reads [0]. */
     int sequence[5];
     unsigned char finished;        /* 0x188 set by the update when its sequence ends */
     unsigned char pad189[3];
@@ -531,14 +531,14 @@ typedef struct SceneFade {
     unsigned char flag21 : 1;      /* 0x21 bit 0, set by the constructor and the scenes */
     unsigned char flags21 : 7;
     unsigned char pad22[0x24 - 0x22];
-    unsigned char motion[8];       /* 0x24 (DestroyMemberAt20) */
+    unsigned char motion[8];       /* 0x24 (DestructMotion) */
     unsigned char pad2C[0x58 - 0x2C];
     void *receiver;                /* 0x58 */
     SceneCallback step;            /* 0x5C */
     unsigned char pad64[0xB4 - 0x64];
     SceneCallback done;            /* 0xB4 called when the fade ends */
     unsigned char padBC[0xC0 - 0xBC];
-    unsigned char sound[8];        /* 0xC0 a sound handle (DestroySoundHandle) */
+    unsigned char sound[8];        /* 0xC0 a sound handle (DestructSoundPlayer) */
     /* 0xC8 the screens it fades: GRAPHICS_MAIN_ENGINE and/or
      * GRAPHICS_SUB_ENGINE (wwdiy/canvas.h); both (0x30) at construction.
      * The shop, ov004 and ov016 lower it to one screen for some fades. */
@@ -800,7 +800,7 @@ MENU_UI_CHECK(sizeof(Shelf) == 0x99E4);
 typedef struct CreationCase {
     MenuList list;                 /* 0x000 the base class */
     int layer;                     /* 0x0D8 a GRAPHICS_* target; GetBackgroundLayerIndex, GetPaletteIndexForTarget */
-    /* 0x0DC the palette (ConstructPaletteResource; `colors` is the source
+    /* 0x0DC the palette (ConstructPalette; `colors` is the source
      * of LoadPaletteData). */
     PaletteBuffer palette;
     /* 0x0E8 the title's characters (16 x 3 tiles; DrawCaseTitleImage draws into
@@ -967,7 +967,7 @@ typedef struct MessageWindow {
     /* 0x00 MESSAGE_WINDOW_COLUMNS (or _WIDE_COLUMNS) x 3 tiles, sent to
      * MESSAGE_WINDOW_TARGET. */
     CanvasSurface image;
-    BgLayer tilemap;               /* 0x28 its frame (data_020c21bc, or data_020c21d0 when wide) */
+    BgLayer tilemap;               /* 0x28 its frame (str_MBaseBalloon_NSCR, or str_MBaseBalloonL_NSCR when wide) */
     SceneCharCanvas charCanvas;    /* 0x3C on image.pixels */
     SceneTextCanvas textCanvas;    /* 0x54 */
     MenuTextBuffer text;           /* 0x64 */
@@ -1030,7 +1030,7 @@ MENU_UI_CHECK(sizeof(MessageWindow) == 0xD8);
 #define BALLOON_Y_MIN (-3)
 #define BALLOON_Y_MAX 9
 #define BALLOON_NO_ENTRY (-1)
-#define BALLOON_SOUNDS 9               /* BALLOON_TAG_SOUND's table, data_020b8104 */
+#define BALLOON_SOUNDS 9               /* BALLOON_TAG_SOUND's table, RunBalloonTag_data_020b8104 */
 
 /* Speakers (TutorialBalloon.speaker, UploadSpriteFrame's second argument). */
 enum BalloonSpeaker {
@@ -1083,7 +1083,7 @@ enum BalloonTag {
     BALLOON_TAG_CALLBACK = 19,     /* 19-21: call list.callbackA4 */
     BALLOON_TAG_CALLBACK_2 = 20,
     BALLOON_TAG_CALLBACK_3 = 21,
-    BALLOON_TAG_SOUND = 22,        /* sound `value` (0-8) of data_020b8104 */
+    BALLOON_TAG_SOUND = 22,        /* sound `value` (0-8) of RunBalloonTag_data_020b8104 */
     BALLOON_TAG_FLAG = 23          /* data_0219f010 byte 0xD3 = value != 0 */
 };
 
@@ -1109,8 +1109,8 @@ typedef struct TutorialBalloon {
     /* 0x100 the balloon at its current width (DrawBalloonAtWidth),
      * sent to the body's tiles (UploadSpriteTilesToVram). */
     CanvasSurface image;
-    CanvasSurface image128;        /* 0x128 loaded from data_020c21f8 */
-    CanvasSurface image150;        /* 0x150 loaded from data_020c2208 */
+    CanvasSurface image128;        /* 0x128 loaded from str_Teacher_NCGR */
+    CanvasSurface image150;        /* 0x150 loaded from str_TeacherW_NCGR */
     SceneCharCanvas charCanvas;    /* 0x178 the text: 24 x 4 OBJ characters at subTiles */
     SceneTextCanvas textCanvas;    /* 0x190 with gFont */
     unsigned char *subTiles;       /* 0x1A0 the body's tiles in sub OBJ VRAM */
@@ -1126,7 +1126,7 @@ typedef struct TutorialBalloon {
     MenuSprite body;               /* 0x638 the balloon's sprite, drawn from `image` */
     MenuSprite nextIcon;           /* 0x7A8 shown at the balloon's right end while paused */
     MenuSprite sprite918;          /* 0x918 shown with the pointer (BALLOON_TAG_POINTER) */
-    MenuList pointer;              /* 0xA88 placed by ShowEditorCursorAt */
+    MenuList pointer;              /* 0xA88 */
     MenuSprite pointerSprites[2];  /* 0xB60 */
     MenuList groupE40;             /* 0xE40 attached to the balloon object itself */
     MenuSprite spritesF18[3];      /* 0xF18 */
@@ -1205,9 +1205,9 @@ MENU_UI_CHECK(sizeof(TutorialBalloon) == 0x1404);
 /* MenuMask.shape */
 enum MaskShape {
     MASK_SHAPE_ROUNDED_RECT = 0,   /* SetupTextRowWindows: half size and corner radius */
-    MASK_SHAPE_CIRCLE = 1,         /* DrawCircleScanlineWindow: radius */
-    MASK_SHAPE_2 = 2,              /* DrawTextRowGradient: half size */
-    MASK_SHAPE_RECT = 3,           /* SetTextRowWindows: half size */
+    MASK_SHAPE_CIRCLE = 1,         /* DrawMaskCircle: radius */
+    MASK_SHAPE_DIAMOND = 2,        /* DrawMaskDiamond: half size */
+    MASK_SHAPE_RECT = 3,           /* DrawMaskRect: half size */
     MASK_SHAPE_NONE = 4            /* at construction */
 };
 /* MenuMask.mode */
@@ -1410,7 +1410,7 @@ typedef struct EventProc {
     int unknownE0;                 /* 0xE0 1 at construction */
     unsigned char flags;           /* 0xE4 EventProcBits */
     unsigned char padE5[3];
-    CanvasSurface image;           /* 0xE8 loaded from data_020c28b8 */
+    CanvasSurface image;           /* 0xE8 loaded from str_Hand_NCGR */
     int promptTiles;                /* 0x110 */
     int promptList;                /* 0x114 */
     /* 0x118 an animated sprite the script plays (StartDisplayFade);

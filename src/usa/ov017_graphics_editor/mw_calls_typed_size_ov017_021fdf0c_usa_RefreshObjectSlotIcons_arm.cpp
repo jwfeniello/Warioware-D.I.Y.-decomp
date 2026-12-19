@@ -9,7 +9,7 @@
 #define DrawObjectArtIcon target_0202cce8
 #define CopyCanvasToVram target_01ff8724
 #define IsObjectSlotUsed target_02030964
-#define FindObjectSlotIndex target_02030f50
+#define FindFirstObjectArt target_02030f50
 #define GetSpriteTileNumber target_0200aa84
 /* NAMES END */
 typedef unsigned char u8;
@@ -23,7 +23,7 @@ extern unsigned char gSaveManager[];
 void ConstructImageBuffer(GraphicsSurface *), DestructImageBuffer(GraphicsSurface *),
     InitCanvasSurface(GraphicsSurface *, int, int), FillCanvas(GraphicsSurface *, int),
     DrawObjectArtIcon(u8 *, GraphicsSurface *, int, int), CopyCanvasToVram(GraphicsSurface *, int, int);
-int IsObjectSlotUsed(u8 *, int), FindObjectSlotIndex(u8 *, int), GetSpriteTileNumber(void *);
+int IsObjectSlotUsed(u8 *, int), FindFirstObjectArt(u8 *, int), GetSpriteTileNumber(void *);
 }
 
 #define GAME_POINTER_OFFSET 0x28b2c
@@ -42,7 +42,7 @@ extern "C" void RefreshObjectSlotIcons(GraphicsObjectMenu *menu) {
   for (int i = 0; i < MICROGAME_OBJECTS; i++) {
     if (IsObjectSlotUsed((*(unsigned char **)(gSaveManager + GAME_POINTER_OFFSET)), i)) {
       u8 *game = (*(unsigned char **)(gSaveManager + GAME_POINTER_OFFSET));
-      DrawObjectArtIcon(game, &canvas, i, FindObjectSlotIndex(game, i));
+      DrawObjectArtIcon(game, &canvas, i, FindFirstObjectArt(game, i));
       GraphicsWidget *w = &menu->objectWidgets[i];
       CopyCanvasToVram(&canvas, w->imageEngine | GRAPHICS_OBJ, GetSpriteTileNumber(w->image) << 7);
       u8 selected = i == gGraphicsMenuObject ? 1 : 0;

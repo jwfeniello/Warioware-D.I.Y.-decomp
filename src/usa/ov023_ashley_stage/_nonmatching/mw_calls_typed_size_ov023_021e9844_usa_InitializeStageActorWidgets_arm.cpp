@@ -9,7 +9,7 @@
 #define gOamSystem target_021a0b70
 #define RemoveAshleyIntroSprites target_021ed56c
 #define StopSoundEffect target_02005bb0
-#define SetSpritePosition_021e920c target_021e920c
+#define SetStageSpritePosition_ov023 target_021e920c
 #define ShowAshleySceneryStep target_021ed7c4
 #define ShowAshleyFigureStep target_021ed69c
 /* NAMES END */
@@ -45,7 +45,7 @@ extern "C" void AshleyStage_PrepareSession(AshleyStage *stage) {
     STAGE_USE_SPRITES(digit, stage->subSprites);
     stage->scoreDigits[i].target = SPRITE_TOP_SCREEN;
     SetSpriteAnimationIndex(digit->image, ASHLEY_SUB_DIGIT_0);
-    SetSpritePosition_021e920c(digit, gAshleyDigitX[i], gAshleyDigitY[i]);
+    SetStageSpritePosition_ov023(digit, gAshleyDigitX[i], gAshleyDigitY[i]);
   }
   for (int i = 0; i < STAGE_MAX_LIVES; i++) {
     SceneSprite *book = &stage->books[i];

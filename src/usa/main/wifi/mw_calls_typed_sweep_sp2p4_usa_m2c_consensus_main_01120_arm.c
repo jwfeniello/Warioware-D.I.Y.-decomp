@@ -1,83 +1,95 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define StartNetworkRequestIfReady main_02025980_usa_m2c_consensus_sweep_sp2p4_natural
-#define StartNetworkRequestWithCallback main_020259e0_usa_m2c_consensus_sweep_sp2p4_natural
-#define StartNamedNetworkTransfer main_02025a54_usa_m2c_consensus_sweep_sp2p4_byte
-#define OpenNamedNetworkTransferIfReady main_02025ac0_usa_m2c_consensus_sweep_sp2p4_natural
-#define StartNetworkTransfer main_02025bb8_usa_m2c_consensus_sweep_sp2p4_natural
-#define CheckNetworkRequestReady target_02025d0c
-#define CheckAndResetState target_02025d84
+#define StartMyRecords main_02025980_usa_m2c_consensus_sweep_sp2p4_natural
+#define StartMyRecordIds main_020259e0_usa_m2c_consensus_sweep_sp2p4_natural
+#define StartUploadToRecord main_02025a54_usa_m2c_consensus_sweep_sp2p4_byte
+#define StartUpload main_02025ac0_usa_m2c_consensus_sweep_sp2p4_natural
+#define StartDownload main_02025bb8_usa_m2c_consensus_sweep_sp2p4_natural
+#define CanStartStorageRequest target_02025d0c
+#define FinishStorageStart target_02025d84
+#define StartDeleteRecord_0224ae98 target_0224ae98
 #define OpenNamedNetworkTransfer target_0224ad2c
-#define StartNetworkRequest_0224ae98 target_0224ae98
 #define OpenNetworkTransfer target_0224ac38
-#define CopyResultValues target_02025fe8
-#define CopyBufferChecked target_020260d4
+#define OnMyRecordIds target_02025fe8
+#define OnFileDownloaded target_020260d4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/transfer_calls.h"
 
-extern M2C_UNK target_020c0b24;
-s32 CheckNetworkRequestReady(void *);
-s32 CheckAndResetState(void *, s32);
-s32 OpenNetworkTransfer(s32, s32, s32, s32, s32);
-s32 OpenNamedNetworkTransfer(s32, s32, M2C_UNK *, void *);
-u32 StartNetworkRequest_0224ae98(s32, s32, s32, s32, s32);
-void CopyResultValues(s32, void *);
-void CopyBufferChecked(s32, s32, void *);
+#define FindMyRecords StartDeleteRecord_0224ae98        /* StartDeleteRecord_0224ae98 */
+#define UploadFile OpenNamedNetworkTransfer           /* OpenNamedNetworkTransfer */
+#define DownloadFile OpenNetworkTransfer         /* OpenNetworkTransfer */
+#define gRecordIdFieldName target_020c0b24   /* {"recordid"} */
+extern const char *gRecordIdFieldName[];
 
-s32 StartNetworkRequestIfReady(void *arg0, s32 arg1, s32 *arg2, s32 arg3, void *arg4, s32 arg5, void *arg6) {
-    if (CheckNetworkRequestReady(arg0) == 0) {
+/* Storage command 5: reads the named fields of the player's own records. */
+int StartMyRecords(TransferWorker *worker, const char *table,
+                               const char **fieldNames, int count, void *callback,
+                               void *argument)
+{
+    if (CanStartStorageRequest(worker) == 0) {
         return 0;
     }
-    M2C_FIELD(arg0, s32 *, 0xFF0) = 1;
-    M2C_FIELD(arg0, s32 *, 0xFF8) = (s32) M2C_FIELD(arg0, s32 *, 0xF74);
-    return CheckAndResetState(arg0, (s32) StartNetworkRequest_0224ae98(arg1, (s32) arg2, arg3, (s32) arg4, arg5));
+    worker->storageCall = TRANSFER_STORAGE_SINGLE;
+    worker->storageStartTime = worker->updatesSeen;
+    return FinishStorageStart(worker, FindMyRecords(table, fieldNames, count, callback, argument));
 }
 
-s32 StartNetworkRequestWithCallback(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    if (CheckNetworkRequestReady(arg0) == 0) {
+/* Storage command 6: gets the ids of the player's own records, at most
+ * `capacity` of them; `count` gets how many there are. */
+int StartMyRecordIds(TransferWorker *worker, const char *table, int *ids,
+                                    int capacity, int *count)
+{
+    if (CanStartStorageRequest(worker) == 0) {
         return 0;
     }
-    M2C_FIELD(arg0, s32 *, 0xFFC) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x1000) = arg3;
-    M2C_FIELD(arg0, s32 *, 0x1004) = arg4;
-    M2C_FIELD(arg0, s32 *, 0xFF0) = 1;
-    M2C_FIELD(arg0, s32 *, 0xFF8) = (s32) M2C_FIELD(arg0, s32 *, 0xF74);
-    return CheckAndResetState(arg0, (s32) StartNetworkRequest_0224ae98(arg1, (s32) &target_020c0b24, 1, (s32) CopyResultValues, (s32) arg0));
+    worker->recordIds = ids;
+    worker->recordIdCapacity = capacity;
+    worker->recordIdCount = count;
+    worker->storageCall = TRANSFER_STORAGE_SINGLE;
+    worker->storageStartTime = worker->updatesSeen;
+    return FinishStorageStart(worker, FindMyRecords(table, gRecordIdFieldName, 1,
+                                                    OnMyRecordIds, worker));
 }
 
-s32 StartNamedNetworkTransfer(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
-    if (CheckNetworkRequestReady(arg0) == 0) {
+/* Storage command 7: uploads a file; UpdateStorageOperation then puts its
+ * id into the field `fieldName` of a record. */
+int StartUploadToRecord(TransferWorker *worker, const char *table, int recordId,
+                              const char *fieldName, const char *fileName, const void *data,
+                              int size)
+{
+    if (CanStartStorageRequest(worker) == 0) {
         return 0;
     }
-    M2C_FIELD(arg0, s32 *, 0x1008) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x100C) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x1010) = arg3;
-    M2C_FIELD(arg0, s32 *, 0xFF0) = 2;
-    M2C_FIELD(arg0, s32 *, 0xFF8) = (s32) M2C_FIELD(arg0, s32 *, 0xF74);
-    return CheckAndResetState(arg0, OpenNamedNetworkTransfer(arg4, arg5, (s32 *) arg6, ((void *)arg0) + 0x1014));
+    worker->uploadTable = table;
+    worker->uploadRecordId = recordId;
+    worker->uploadFieldName = fieldName;
+    worker->storageCall = TRANSFER_STORAGE_UPLOAD;
+    worker->storageStartTime = worker->updatesSeen;
+    return FinishStorageStart(worker, UploadFile(fileName, data, size, &worker->uploadedFileId));
 }
 
-s32 OpenNamedNetworkTransferIfReady(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
-    if (CheckNetworkRequestReady(arg0) == 0) {
+/* Storage command 8: uploads a file; its id goes to `fileId`. */
+int StartUpload(TransferWorker *worker, const char *fileName,
+                                    const void *data, int size, int *fileId)
+{
+    if (CanStartStorageRequest(worker) == 0) {
         return 0;
     }
-    M2C_FIELD(arg0, s32 *, 0xFF0) = 1;
-    M2C_FIELD(arg0, s32 *, 0xFF8) = (s32) M2C_FIELD(arg0, s32 *, 0xF74);
-    return CheckAndResetState(arg0, OpenNamedNetworkTransfer(arg1, arg2, (s32 *) arg3, arg4));
+    worker->storageCall = TRANSFER_STORAGE_SINGLE;
+    worker->storageStartTime = worker->updatesSeen;
+    return FinishStorageStart(worker, UploadFile(fileName, data, size, fileId));
 }
 
-s32 StartNetworkTransfer(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    if (CheckNetworkRequestReady(arg0) == 0) {
+/* Storage command 10: downloads a file of `size` bytes into `buffer`. */
+int StartDownload(TransferWorker *worker, int fileId, int buffer, int size)
+{
+    if (CanStartStorageRequest(worker) == 0) {
         return 0;
     }
-    M2C_FIELD(arg0, s32 *, 0x1030) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x1038) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x103C) = arg3;
-    M2C_FIELD(arg0, s32 *, 0xFF0) = 1;
-    M2C_FIELD(arg0, s32 *, 0xFF8) = (s32) M2C_FIELD(arg0, s32 *, 0xF74);
-    return CheckAndResetState(arg0, OpenNetworkTransfer(M2C_FIELD(arg0, s32 *, 0x1030), M2C_FIELD(arg0, s32 *, 0x103C), 1, (s32) CopyBufferChecked, (s32) arg0));
+    worker->downloadFileId = fileId;
+    worker->downloadBuffer = buffer;
+    worker->downloadSize = size;
+    worker->storageCall = TRANSFER_STORAGE_SINGLE;
+    worker->storageStartTime = worker->updatesSeen;
+    return FinishStorageStart(worker, DownloadFile(worker->downloadFileId, worker->downloadSize, 1,
+                                                   OnFileDownloaded, worker));
 }
-

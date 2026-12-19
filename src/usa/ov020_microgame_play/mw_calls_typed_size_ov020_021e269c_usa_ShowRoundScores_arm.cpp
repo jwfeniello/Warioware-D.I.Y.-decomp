@@ -3,6 +3,7 @@
 #define BuildTextGlyphs target_020123a0
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
+#define StepPlayGameOver_data_021e8074 target_021e8074
 #define sprintf target_020ab084
 #define SetControlVisibility target_0200ea20
 #define MemClear target_020b68d0
@@ -10,7 +11,7 @@
 #include "wwdiy/microgame_play.h"
 extern "C" {
 extern unsigned char gMessageBank[];
-extern char target_021e8074[]; /* "%3d" */
+extern char StepPlayGameOver_data_021e8074[]; /* "%3d" */
 char *GetMessageString(unsigned char *, int);
 void SetControlVisibility(void *, int), MemClear(char *, int),
     sprintf(char *, char *, int),
@@ -62,7 +63,7 @@ extern "C" void StepPlayGameOver(MicrogamePlayScene *scene) {
                   16, 16, GetMessageString(gMessageBank, MESSAGE_22), 1,
                   play->fontSmall, 5, 0, 1);
   MemClear(text, 8);
-  sprintf(text, target_021e8074, SHOWN_SCORE(play));
+  sprintf(text, StepPlayGameOver_data_021e8074, SHOWN_SCORE(play));
   BuildTextGlyphs(&play->labels[PLAY_LABEL_SCORE], play->sprites[PLAY_SPRITES_TEXT].cells, 640, 10, 15, 0, 16,
                   32, 32, text, 1, play->fontLarge, 5, 1, 1);
   if (gPlayHighScores) {
@@ -89,13 +90,13 @@ extern "C" void StepPlayGameOver(MicrogamePlayScene *scene) {
     play->labels[PLAY_LABEL_RANK_1].highlighted = first ? 1 : 0;
     play->labels[PLAY_LABEL_RANK_2].highlighted = second ? 1 : 0;
     play->labels[PLAY_LABEL_RANK_3].highlighted = third ? 1 : 0;
-    sprintf(text, target_021e8074, gPlayHighScores[0]);
+    sprintf(text, StepPlayGameOver_data_021e8074, gPlayHighScores[0]);
     BuildTextGlyphs(&play->labels[PLAY_LABEL_BEST_1], play->sprites[PLAY_SPRITES_TEXT].cells, 640, 2, 15, 0, 32,
                     32, 32, text, 0, play->fontLarge, first ? COLOUR_MATCH : COLOUR_NORMAL, 1, 1);
-    sprintf(text, target_021e8074, gPlayHighScores[1]);
+    sprintf(text, StepPlayGameOver_data_021e8074, gPlayHighScores[1]);
     BuildTextGlyphs(&play->labels[PLAY_LABEL_BEST_2], play->sprites[PLAY_SPRITES_TEXT].cells, 640, 5, 15, 0, 32,
                     32, 32, text, 0, play->fontLarge, second ? COLOUR_MATCH : COLOUR_NORMAL, 1, 1);
-    sprintf(text, target_021e8074, gPlayHighScores[2]);
+    sprintf(text, StepPlayGameOver_data_021e8074, gPlayHighScores[2]);
     BuildTextGlyphs(&play->labels[PLAY_LABEL_BEST_3], play->sprites[PLAY_SPRITES_TEXT].cells, 640, 8, 15, 0, 32,
                     32, 32, text, 0, play->fontLarge, third ? COLOUR_MATCH : COLOUR_NORMAL, 1, 1);
     play->labels[PLAY_LABEL_BEST_1].highlighted = first ? 1 : 0;

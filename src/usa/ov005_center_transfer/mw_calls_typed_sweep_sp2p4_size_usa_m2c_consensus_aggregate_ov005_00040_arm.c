@@ -26,6 +26,7 @@ void SwapGameCatalogsWithWii(CenterScene *scene) {
     }
 }
 
+/* Steps after the games' catalogs: the records', then the comics'. */
 void SwapRecordCatalogsWithWii(CenterScene *scene) {
     if (IsWiiCatalogPending(scene) == 0) {
         ExchangeCatalogs(scene, SAVE_KIND_RECORD, 1, 1, 1);
@@ -33,6 +34,7 @@ void SwapRecordCatalogsWithWii(CenterScene *scene) {
     }
 }
 
+/* The last catalog; FinishWiiSearch waits for it. */
 void SwapComicCatalogsWithWii(CenterScene *scene) {
     if (IsWiiCatalogPending(scene) == 0) {
         ExchangeCatalogs(scene, SAVE_KIND_COMIC, 1, 1, 1);

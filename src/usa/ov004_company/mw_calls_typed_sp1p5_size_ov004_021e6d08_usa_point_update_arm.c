@@ -19,7 +19,7 @@ typedef signed char s8;
 /* SaveManager.selection[0] (0x28B48), reached through gSaveManagerHigh. */
 #define HIGH_SELECTION(high) (*(s32 *)((u8 *)&(high) + (0x28B48 - SAVE_MANAGER_HIGH)))
 
-/* data_021b5d24: SaveManager.workBuffers[1], where a job is loaded. */
+/* gWorkCreation: SaveManager.workBuffers[1], where a job is loaded. */
 extern u8 target_021b5d24[];
 extern u8 gCompanyRoom;
 extern SaveManagerHigh gSaveManagerHigh;

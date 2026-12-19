@@ -15,7 +15,7 @@
 #define UpdatePlaybackTimeDigits target_021f374c
 #define UpdateSongLengthTimeDigits target_021f38f0
 #define SaveSongUndoSnapshot target_021f4584
-#define DoNothing_021f5ba0 target_021f5ba0
+#define NotifyArrangementPattern target_021f5ba0
 #define SetArrangementMode target_021f66a4
 #define SelectArrangementSlot target_021f6df4
 #define BuildSoundPatternBeatMasks target_021f6f18
@@ -39,7 +39,7 @@ RefreshArrangementBarImages();
 UpdatePlaybackTimeDigits();
 UpdateSongLengthTimeDigits();
 SaveSongUndoSnapshot();
-DoNothing_021f5ba0();
+NotifyArrangementPattern();
 SetArrangementMode();
 SelectArrangementSlot();
 BuildSoundPatternBeatMasks();
@@ -73,7 +73,7 @@ void RefreshSoundPatternArrangement_021efb48(ArrangementScene *scene) {
     InitBlankMusicPattern(&gMusicSong->patterns[gArrangementSelectedSlot]);
     BuildSoundPatternBeatMasks(scene);
     RefreshArrangementBarImages(scene);
-    DoNothing_021f5ba0(scene, gArrangementSelectedSlot);
+    NotifyArrangementPattern(scene, gArrangementSelectedSlot);
     UpdateSongLengthTimeDigits(scene);
     UpdatePlaybackTimeDigits(scene);
     SetControlVisibility(&scene->usedSlotMenu, 0);

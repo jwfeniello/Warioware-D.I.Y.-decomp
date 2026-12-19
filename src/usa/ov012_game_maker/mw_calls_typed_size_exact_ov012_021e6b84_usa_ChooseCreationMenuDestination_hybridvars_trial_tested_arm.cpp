@@ -6,32 +6,35 @@
 #define IsObjectSlotUsed target_02030964
 #define gSaveManagerHigh target_021cad24
 #define gMusicEditSong target_021a2c50
+#define gMusicEditGame target_021a2be8
 #define gGraphicsEditTarget target_021a2c94
 #define gGraphicsMenuObject target_021a2c64
 #define gEditLock target_021a2c24
 #define gGraphicsMenuAnimation target_021a2ba0
 #define gMusicEditPatternIndex target_021a2bac
+#define gMusicEditOption target_021a2c40
+#define gMusicEditTempo target_020c0b60
 #define CreateMicrogameObject target_0202ea98
 #define StopSongPreview target_021e2acc
-#define MarkGamePatternUsed target_0202ec8c
+#define MarkGamePatternEdited target_0202ec8c
 #define GetFreeObjectTileCount target_0203135c
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
 extern "C" {
 extern struct { u8 pad[MAKER_GAME_OFFSET]; u8 *game; } gSaveManagerHigh;
-/* data_0219f0e3: data_0219f010[MAKER_SYSTEM_BUSY], linked as a symbol of
+/* OpenMakerPartEditor_bss_0219f0e3: data_0219f010[MAKER_SYSTEM_BUSY], linked as a symbol of
  * its own. */
 extern u8 target_0219f0e3;
 extern u8 *MAKER_GAME_SYMBOL, *gMusicEditSong;
 /* The music editor's session (ov018): the game whose song is edited, its
  * edit statistics (GAME_EDIT_STATS), and two values set to 0 and -1. */
-extern u8 *target_021a2be8, *target_021a2c4c;
+extern u8 *gMusicEditGame, *target_021a2c4c;
 extern int gMakerArtItem, gGraphicsEditTarget, gGraphicsObjectExisted, gGraphicsMenuObject, gEditLock,
-    gGraphicsMenuAnimation, gMusicEditPatternIndex, target_021a2c40, target_020c0b60;
+    gGraphicsMenuAnimation, gMusicEditPatternIndex, gMusicEditOption, gMusicEditTempo;
 void RequestSceneMode(void *manager, int mode), StartGameBackground(u8 *game),
     CreateMicrogameObject(u8 *game, int object, int), StopSongPreview(MicrogameMaker *scene, MakerWidget *button),
-    MarkGamePatternUsed(u8 *game, int);
+    MarkGamePatternEdited(u8 *game, int);
 int IsObjectSlotUsed(u8 *game, int object);
 unsigned short GetFreeObjectTileCount(u8 *game);
 }
@@ -75,13 +78,13 @@ extern "C" void OpenMakerPartEditor(MicrogameMaker *scene) {
     RequestSceneMode(scene->base.manager, MAKER_SCENE_MUSIC);
     /* Through a byte pointer: `&MAKER_GAME_SYMBOL` alone compiles differently. */
     u8 **game = (u8 **)((u8 *)&MAKER_GAME_SYMBOL + 0);
-    MarkGamePatternUsed(*game, 0);
-    target_021a2be8 = *game;
+    MarkGamePatternEdited(*game, 0);
+    gMusicEditGame = *game;
     gMusicEditSong = *game + MAKER_GAME_SONG;
     target_021a2c4c = *game + MAKER_GAME_EDIT_STATS;
     gMusicEditPatternIndex = 0;
-    target_021a2c40 = 0;
-    target_020c0b60 = -1;
+    gMusicEditOption = 0;
+    gMusicEditTempo = -1;
     break;
   }
   case MAKER_TAB_ASSEMBLY:

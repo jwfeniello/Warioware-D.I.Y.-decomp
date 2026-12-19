@@ -3,11 +3,12 @@
 #define ShowCase target_02201e48
 #define StartCenterFadeOut target_0220276c
 #define gNoCallback target_020bfc00
+#define StartDelivery_data_02206328 target_02206328
 /* NAMES END */
 #include "wwdiy/center_exchange.h"
 
 /* Entries of the callback table, by number. */
-#define gStep625SetUpDeliveryStep target_02206328
+#define gStep625SetUpDeliveryStep StartDelivery_data_02206328
 void ShowCase();
 void StartCenterFadeOut();
 extern SceneCallback gNoCallback;

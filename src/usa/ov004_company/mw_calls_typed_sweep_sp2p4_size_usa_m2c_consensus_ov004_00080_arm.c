@@ -45,6 +45,7 @@ void SelectGamesLessonKind(CompanyScene *scene, MenuSprite *pressed) {
     }
 }
 
+/* The same for records. */
 void SelectRecordsLessonKind(CompanyScene *scene, MenuSprite *pressed) {
     if (gCompanyLessonKind != COMPANY_LESSON_RECORDS) {
         MoveDisplayObjectToObject(&scene->classSprites[COMPANY_CLASS_CURSOR], pressed, 8U, 4);
@@ -56,6 +57,7 @@ void SelectRecordsLessonKind(CompanyScene *scene, MenuSprite *pressed) {
     }
 }
 
+/* The same for comics. */
 void SelectComicsLessonKind(CompanyScene *scene, MenuSprite *pressed) {
     if (gCompanyLessonKind != COMPANY_LESSON_COMICS) {
         MoveDisplayObjectToObject(&scene->classSprites[COMPANY_CLASS_CURSOR], pressed, 8U, 4);

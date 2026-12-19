@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetIrqDisableBit target_02094b80
+#define WcmSearchIndexedApList target_02086fd0
 #define DisableIrq target_02094b6c
 /* NAMES END */
 typedef unsigned int u32;
@@ -7,7 +8,7 @@ typedef int s32;
 
 typedef int bool;
 extern s32 target_0208578c();
-extern s32 target_02086fd0();
+extern s32 WcmSearchIndexedApList();
 extern s32 DisableIrq();
 extern s32 SetIrqDisableBit();
 
@@ -23,7 +24,7 @@ int main_02086d84_usa_ghidra(int arg0)
     SetIrqDisableBit(arg0_00);
     return 0;
   }
-  iVar1 = target_02086fd0(arg0);
+  iVar1 = WcmSearchIndexedApList(arg0);
   if (iVar1 == 0) {
     SetIrqDisableBit(arg0_00);
     return 0;

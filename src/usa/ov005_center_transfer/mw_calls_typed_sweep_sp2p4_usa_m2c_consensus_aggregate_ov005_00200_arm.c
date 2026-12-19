@@ -54,6 +54,8 @@ void SendWiiStockingResult(CenterScene *scene) {
     scene->requestStep = kSendWiiCatalog;
 }
 
+/* Step: the Wii has the answer; sends the new catalog after it when the
+ * shelf has changed. */
 void SendWiiCatalog(CenterScene *scene) {
     if (IsWindowOpen(scene) == 0) {
         return;
@@ -76,6 +78,7 @@ void SendWiiDone(CenterScene *scene) {
     scene->requestStep = kWaitForWiiDone;
 }
 
+/* Step: the last command has been sent; the exchange is over. */
 void WaitForWiiDone(CenterScene *scene) {
     if (AreHandlesDoneB(scene, 1, 0, 1) == 0) {
         return;

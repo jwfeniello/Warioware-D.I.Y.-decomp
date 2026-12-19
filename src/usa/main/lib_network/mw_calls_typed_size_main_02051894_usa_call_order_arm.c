@@ -1,3 +1,8 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gsCoreThink main_02051894_usa_call_order
+#define current_time target_02050664
+#define gsCoreTaskThink target_02051770
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
@@ -9,10 +14,10 @@ M2C_UNK target_0205052c();
 M2C_UNK target_02050538();
 M2C_UNK target_0205a01c();
 extern s32 target_02051608();
-extern s32 target_02051770();
-u32 target_02050664();
+extern s32 gsCoreTaskThink();
+u32 current_time();
 
-void main_02051894_usa_call_order(u32 arg0) {
+void gsCoreThink(u32 arg0) {
     M2C_UNK temp_r0;
     s32 var_r6;
     u32 temp_r7;
@@ -25,17 +30,17 @@ void main_02051894_usa_call_order(u32 arg0) {
         return;
     }
     target_0205052c(temp_r0 + 0x10);
-    temp_r7 = target_02050664();
+    temp_r7 = current_time();
     var_r6 = 0;
 loop_3:
     temp_r0_2 = M2C_FIELD((temp_r0 + (var_r6 * 4)), void **, 0x28);
     if (temp_r0_2 != NULL) {
         var_r8 = 0;
         if (M2C_FIELD(temp_r0_2, s32 *, 0xC) == 1) {
-            target_02051770(temp_r0_2);
+            gsCoreTaskThink(temp_r0_2);
         }
     }
-    if ((arg0 == 0) || ((u32) (target_02050664() - temp_r7) <= arg0)) {
+    if ((arg0 == 0) || ((u32) (current_time() - temp_r7) <= arg0)) {
         var_r6 += 1;
         if (var_r6 < 0x28) {
             goto loop_3;

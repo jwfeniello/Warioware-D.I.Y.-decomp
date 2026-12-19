@@ -2,6 +2,7 @@
 #define DrawPatternThumbnail main_02039a64_usa_Function
 #define SetCanvasPixel target_01ff89bc
 #define CopyCanvasToVram target_01ff8724
+#define DrawPatternThumbnail_data_020b7ef8 target_020b7ef8
 #define ConstructImageBuffer target_01ff81c4
 #define DestructImageBuffer target_01ff81fc
 #define InitCanvasSurface target_01ff82f0
@@ -15,7 +16,7 @@ typedef signed char s8;
 
 extern "C" {
 /* The colours of the four melodic tracks' marks. */
-extern int target_020b7ef8[MUSIC_MELODIC_TRACKS];
+extern int DrawPatternThumbnail_data_020b7ef8[MUSIC_MELODIC_TRACKS];
 void ConstructImageBuffer(CanvasSurface *);
 void DestructImageBuffer(CanvasSurface *);
 void InitCanvasSurface(CanvasSurface *, int, int);
@@ -56,7 +57,7 @@ extern "C" int DrawPatternThumbnail(void *scene, u8 *pattern, int image, int mai
             int b3 = p[3];
             if (!(b0 == MUSIC_NO_NOTE && b1 == MUSIC_NO_NOTE && b2 == MUSIC_NO_NOTE &&
                   b3 == MUSIC_NO_NOTE)) {
-                SetCanvasPixel(&thumb, step / 2, track * 3 + 1, target_020b7ef8[track]);
+                SetCanvasPixel(&thumb, step / 2, track * 3 + 1, DrawPatternThumbnail_data_020b7ef8[track]);
                 found = 1;
             }
         }

@@ -1,21 +1,30 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResetMicrogameObjectState itcm_01ff90e4_usa_ResetMicrogameObjectState
+#define ResetMicrogameObjectState_data_020b7d08 target_020b7d08
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned long long Mask;
 struct RuleState {
   int value;
 };
-extern "C" const RuleState target_020b7d08;
+extern "C" const RuleState ResetMicrogameObjectState_data_020b7d08;
+
+/* Parts of the reset below; kept from an earlier form of the draft. */
 inline void clearMaskRow(Mask &row) { row = 0; }
+
+/* The 64 rows of one frame's contact mask. */
 inline void zeroFrame(u8 *start) {
   for (int row = 0; row < 64; ++row)
     *(Mask *)(start + row * 8 + 0xf0) = 0;
 }
+
+/* The masks of the four frames of an art, and the one of all four together. */
 inline void zeroAnimation(u8 *start) {
   for (int frame = 0; frame < 5; ++frame)
     zeroFrame(start + frame * 512);
 }
+
+/* The empty margins around an art. */
 inline void resetBounds(u8 *object, int a) {
   int *extents = (int *)(object + a * 4);
   extents[0xb0 / 4] = 0;
@@ -24,6 +33,10 @@ inline void resetBounds(u8 *object, int a) {
   extents[0xe0 / 4] = 0;
 }
 
+/* Draft, not matching yet. Puts an object of a running microgame in its state
+ * before the rules are read (MicrogameObject in wwdiy/microgame.h): parked off
+ * the screen, not moving, first art, no contacts, and every contact mask and
+ * rule state empty. */
 extern "C" void ResetMicrogameObjectState(u8 *object) {
   *(u8 *)(object + 0) = 0;
   *(u8 *)(object + 1) = 0;
@@ -75,7 +88,7 @@ extern "C" void ResetMicrogameObjectState(u8 *object) {
       }
     }
   }
-  RuleState initial = target_020b7d08;
+  RuleState initial = ResetMicrogameObjectState_data_020b7d08;
   *(short *)(object + 0x28f0) = 0;
   for (rule = 0; rule < 6; ++rule) {
     for (i = 0; i < 6; ++i) {

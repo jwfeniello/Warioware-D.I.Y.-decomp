@@ -1,35 +1,37 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ScriptMoveControl main_0204c618_usa_ApplyScriptObjectPosition
-#define ReadScriptS16 target_0204c84c
-#define ReadScriptU16 target_0204c790
 #define MoveDisplayObjectTo target_0200f084
 #define PlaceDisplayObject target_0200ef44
+#define ReadScriptS16 target_0204c84c
 #define gScriptCommand target_021cc998
+#define ReadScriptU16 target_0204c790
 #define ReadScriptU8 target_0204c6d4
 /* NAMES END */
-#include "generated/script_command.h"
+#include "wwdiy/script_commands.h"
+
 extern "C" {
-short ReadScriptS16(u8 *, short *, const void *);
-unsigned short ReadScriptU16(u8 *, unsigned short *, const void *);
-void MoveDisplayObjectTo(u8 *, int, int, int, int), PlaceDisplayObject(u8 *, int, int);
+void MoveDisplayObjectTo(void *control, int x, int y, int frames, int curve);
+void PlaceDisplayObject(void *control, int x, int y);
 }
 
-extern "C" int ScriptMoveControl(u8 *script,
-                                                           u8 *object) {
-  if (object) {
+/* Starts the move of a control by the current command's operands x, y, frames,
+ * curve. Returns 1 while it has to be waited for, 0 when it was put there at
+ * once (no frames) or there is no control. */
+extern "C" int ScriptMoveControl(EventProc *proc, void *control) {
+  if (control) {
     u8 *command = (u8 *)&gScriptCommand;
     short x = 0, y = 0;
-    unsigned short duration = 0;
-    u8 mode = 0;
-    ReadScriptS16(script, &x, command + 4);
-    ReadScriptS16(script, &y, command + 12);
-    ReadScriptU16(script, &duration, command + 20);
-    ReadScriptU8(script, &mode, command + 28);
-    if (duration) {
-      MoveDisplayObjectTo(object, x, y, duration, mode);
+    unsigned short frames = 0;
+    u8 curve = 0;
+    ReadScriptS16(proc, &x, SCRIPT_OPERAND(command, 0));
+    ReadScriptS16(proc, &y, SCRIPT_OPERAND(command, 1));
+    ReadScriptU16(proc, &frames, SCRIPT_OPERAND(command, 2));
+    ReadScriptU8(proc, &curve, SCRIPT_OPERAND(command, 3));
+    if (frames) {
+      MoveDisplayObjectTo(control, x, y, frames, curve);
       return 1;
     }
-    PlaceDisplayObject(object, x, y);
+    PlaceDisplayObject(control, x, y);
     return 0;
   }
   return 0;

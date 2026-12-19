@@ -2,8 +2,8 @@
 #define QueuePeerStateRecords main_0201bb20_usa_unsigned_bounds
 #define EnqueueChannelRecord target_0201b9c4
 #define GetMpPeerValue target_0201a64c
-#define GetActiveChannelMask_0201996c target_0201996c
-#define ClearChannelRecord target_0201b554
+#define GetMpPeerMask target_0201996c
+#define ClearMpRecord target_0201b554
 /* NAMES END */
 #include "wwdiy/multiplayer.h"
 typedef unsigned int u32;
@@ -15,8 +15,8 @@ typedef signed char s8;
 extern s32 EnqueueChannelRecord();
 /* MpPeer.value of `aid`, 0 if not connected */
 s16 GetMpPeerValue();
-s32 GetActiveChannelMask_0201996c();
-void ClearChannelRecord();
+s32 GetMpPeerMask();
+void ClearMpRecord();
 
 /* Queues a peer-state record about `aid` (its state and its peer value):
  * on the parent to every connected AID, on a child to the parent. */
@@ -27,7 +27,7 @@ void QueuePeerStateRecords(MpSRMgr *manager, u8 aid, s8 state) {
     s32 destinations;
     u8 to;
 
-    ClearChannelRecord(manager, &record);
+    ClearMpRecord(manager, &record);
     record.kind = MP_RECORD_PEER_STATE;
     record.u.peer.aid = aid;
     record.u.peer.state = state;
@@ -40,7 +40,7 @@ void QueuePeerStateRecords(MpSRMgr *manager, u8 aid, s8 state) {
     if (isParent <= 0U) {
         destinations = 1 << MP_PARENT_AID;
     } else {
-        destinations = GetActiveChannelMask_0201996c(manager, 0);
+        destinations = GetMpPeerMask(manager, 0);
     }
     to = 0;
     do {

@@ -105,7 +105,8 @@ SCENE_CHECK(sizeof(ScreenSettings) == 0x128);
 #define SCREEN_WINDOW_RIGHT 2
 #define SCREEN_WINDOW_BOTTOM 3
 
-/* gPalettes: four palette buffers, [screen * 2 + (OBJ ? 1 : 0)]
+/* gPalettes: the palette buffers, [screen * 2 + (OBJ ? 1 : 0)]. The array has
+ * seven (that many are destroyed at exit); the last three are separate uses.
  * (GetPaletteIndexForTarget turns VRAM target flags into the index:
  * main BG 0, sub BG 2). Colour 0 of a BG palette is the backdrop. */
 typedef struct PaletteBuffer {
@@ -125,7 +126,7 @@ SCENE_CHECK(sizeof(PaletteBuffer) == 0xC);
  * Each is a tilemap: the tilemap routines (FillTilemapRange,
  * CopyTilemapRectangle, DrawTiledWindow) take them as their destination. */
 typedef struct BgLayer {
-    /* 0x00 the tilemap class's vtable (data_020bffec, ConstructTilemap);
+    /* 0x00 the tilemap class's vtable (gTilemapVtable, ConstructTilemap);
      * the tilemap routines are in wwdiy/widget.h (Tilemap). */
     int unknown0;
     void *cells;                   /* 0x04 the screen data (NNS_G2dMapScrToCharText) */
@@ -167,7 +168,7 @@ extern "C" {
 #endif
 extern unsigned char gFont[];
 extern ScreenSettings gScreens[2];
-extern PaletteBuffer gPalettes[4];
+extern PaletteBuffer gPalettes[7];
 extern PaletteBuffer gMainObjPalette, gSubBgPalette, gSubObjPalette;
 extern BgLayer gBgLayers[8];
 extern BgLayer gMainBg1, gMainBg2, gMainBg3, gSubBg0, gSubBg1, gSubBg2;
@@ -252,7 +253,7 @@ typedef struct SceneWidget {
     unsigned char pad4[0x20 - 0x4];
     unsigned char flags;           /* 0x20 SCENE_CONTROL_LOCKED */
     unsigned char pad21[0x24 - 0x21];
-    unsigned char motion[8];       /* 0x24 its animation (DestroyMemberAt20) */
+    unsigned char motion[8];       /* 0x24 its animation (DestructMotion) */
     unsigned char pad2C[0x58 - 0x2C];
     void *receiver;                /* 0x58 */
     SceneCallback step;            /* 0x5C called every frame while set */
@@ -261,7 +262,7 @@ typedef struct SceneWidget {
     unsigned char padAC[0xB4 - 0xAC];
     SceneCallback done;            /* 0xB4 called when its animation ends */
     unsigned char padBC[0xC0 - 0xBC];
-    unsigned char sound[8];        /* 0xC0 a sound handle (DestroySoundHandle) */
+    unsigned char sound[8];        /* 0xC0 a sound handle (DestructSoundPlayer) */
 } SceneWidget;
 SCENE_FIELD(SceneWidget, flags, 0x20);
 SCENE_FIELD(SceneWidget, motion, 0x24);
@@ -480,7 +481,7 @@ typedef struct SceneBase {
     void *manager;
     unsigned char pad14[0x38 - 0x14];
     /* 0x0038 the scene's control: a second base class (a widget list, vtable
-     * data_020c19f8, ConstructDisplayContainer). `receiver` points here, and
+     * vtable_IMenuBase_020c19f8, ConstructDisplayContainer). `receiver` points here, and
      * the scene's widgets are attached to it. */
     SceneList control;
     SceneSpriteSet sprites;        /* 0x0110 the prompt buttons' sprites */
@@ -563,11 +564,11 @@ typedef struct SceneBase {
      * by colour tags; 14 at construction. */
     unsigned char barColor;
     unsigned char barAlternate;    /* 0x23E5 1 at construction */
-    unsigned char unknown23E6;     /* 0x23E6 1 at construction */
+    unsigned char barTextAllowed;     /* 0x23E6 1 while timed bar texts may start (AnimatePromptText); 0 during a lesson's script */
     unsigned char pad23E7;
-    /* 0x23E8 a message window (InitMessageWindow, DestroyTextControl). */
+    /* 0x23E8 a message window (InitMessageWindow, ReleaseMessageWindow). */
     unsigned char messageWindow[0x24C0 - 0x23E8];
-    int unknown24C0;               /* 0x24C0 MicrogameEditor.idleTimer in ov019 */
+    int editorIdleTimer;               /* 0x24C0 frames without input in an editor (600: a hint) */
     unsigned char unknown24C4;
     unsigned char unknown24C5;
     unsigned char pad24C6[2];

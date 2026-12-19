@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StepPlaySetIntro ov020_021e0d74_usa_UpdateSceneScroll
-#define SetupBgWithResource target_02008fc8
+#define CopyTilemapCellRange target_02008fc8
 #define gScreens target_020c94f4
 #define gBgLayers target_021a0ad0
 #define gPlayMode target_021a2c38
@@ -43,7 +43,7 @@ void SetSpriteAnimParams(u8 *, s32, s32, s32);
 void SetControlVisibility(u8 *, s32);
 void SetTilemapFormatAndSize(u8 *, s32, s32);
 void FillTilemapRange(u8 *, s32);
-void SetupBgWithResource(u8 *, s32, u8 *, s32, s32);
+void CopyTilemapCellRange(u8 *, s32, u8 *, s32, s32);
 void StartPlaySession(u8 *);
 void StartPlayIntro(u8 *);
 }
@@ -58,6 +58,10 @@ typedef void (*VFn2)(u8 *, u8 *);
         F32(self, off) = 0; \
     }
 
+/* Step of the picture shown before a set of microgames: scrolls it for 182
+ * ticks, or 330 for the longer ones, unless a touch skips it. At the end it
+ * frees the picture, turns its sprites into the round buttons where the set
+ * has them, and starts the intro, or the session when skipped. */
 extern "C" void StepPlaySetIntro(u8 *self) {
     s32 limit;
     s32 a;
@@ -112,8 +116,8 @@ extern "C" void StepPlaySetIntro(u8 *self) {
         F32(gScreens, 0x1e0) = 0;
         SetTilemapFormatAndSize(gBgLayers, 1, 0);
         SetTilemapFormatAndSize(target_021a0b20, 1, 0);
-        SetupBgWithResource(gBgLayers, 0, self + 0x2618, 0x780, 0x600);
-        SetupBgWithResource(target_021a0b20, 0, self + 0x2618, 0x180, 0x600);
+        CopyTilemapCellRange(gBgLayers, 0, self + 0x2618, 0x780, 0x600);
+        CopyTilemapCellRange(target_021a0b20, 0, self + 0x2618, 0x180, 0x600);
     }
     if (a != 0) {
         StartPlaySession(self);
@@ -126,12 +130,12 @@ extern "C" void StepPlaySetIntro(u8 *self) {
     FillTilemapRange(gBgLayers, 0);
     FillTilemapRange(target_021a0b20, 0);
     if ((s16)(F16(self, 0x7052) + F16(self, 0x7076)) > 0xc0) {
-        SetupBgWithResource(gBgLayers, 0x880, self + 0x2618, 0, 0x780);
-        SetupBgWithResource(target_021a0b20, 0xe80, self + 0x2618, 0, 0x180);
+        CopyTilemapCellRange(gBgLayers, 0x880, self + 0x2618, 0, 0x780);
+        CopyTilemapCellRange(target_021a0b20, 0xe80, self + 0x2618, 0, 0x180);
         return;
     }
-    SetupBgWithResource(gBgLayers, 0, self + 0x2618, 0x780, 0x600);
-    SetupBgWithResource(gBgLayers, 0x880, self + 0x2618, 0, 0x780);
-    SetupBgWithResource(target_021a0b20, 0, self + 0x2618, 0x180, 0x600);
-    SetupBgWithResource(target_021a0b20, 0xe80, self + 0x2618, 0, 0x180);
+    CopyTilemapCellRange(gBgLayers, 0, self + 0x2618, 0x780, 0x600);
+    CopyTilemapCellRange(gBgLayers, 0x880, self + 0x2618, 0, 0x780);
+    CopyTilemapCellRange(target_021a0b20, 0, self + 0x2618, 0x180, 0x600);
+    CopyTilemapCellRange(target_021a0b20, 0xe80, self + 0x2618, 0, 0x180);
 }

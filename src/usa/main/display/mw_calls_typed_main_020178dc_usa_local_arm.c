@@ -19,7 +19,7 @@ int MIC_StopAutoSampling(void);
 int ReturnZero_02093934(void);
 
 /* Stops the microphone's auto sampling if this sampler started it
- * (FreeSampleBuffer calls it first). */
+ * (FreeMicSampling calls it first). */
 void StopMicSampling(Mic *mic) {
     if (!mic->sampling) {
         return;

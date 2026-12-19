@@ -1,5 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CPSi_SslWrite2 main_020829fc_usa_ast
 #define MemCopyAsm target_020956d8
+#define make_ciphertext target_020817bc
+#define CPSi_TcpWrite2Raw target_0207e57c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -9,11 +12,11 @@ typedef s32 M2C_UNK;
 
 M2C_UNK MemCopyAsm();
 extern M2C_UNK (*target_021cdb84)(u8 *);
-extern s32 target_020817bc();
+extern s32 make_ciphertext();
 extern u8 *(*target_021cdb58)(u32);
-u32 target_0207e57c();
+u32 CPSi_TcpWrite2Raw();
 
-s32 main_020829fc_usa_ast(u8 *arg0, u32 arg1, u8 *arg2, s32 arg3, void *arg4)
+s32 CPSi_SslWrite2(u8 *arg0, u32 arg1, u8 *arg2, s32 arg3, void *arg4)
 {
   u8 *sp8;
   s32 sp4;
@@ -64,8 +67,8 @@ s32 main_020829fc_usa_ast(u8 *arg0, u32 arg1, u8 *arg2, s32 arg3, void *arg4)
     *((s8 *) (((u8 *) temp_r0) + 3)) = (s8) (var_r6 >> 8);
     var_r8 = &var_r8[temp_r11];
     *((s8 *) (((u8 *) temp_r0) + 4)) = (s8) var_r6;
-    temp_r0_2 = target_020817bc(sp8, temp_r0);
-    if (target_0207e57c(temp_r0, temp_r0_2, 0, 0, arg4) < temp_r0_2)
+    temp_r0_2 = make_ciphertext(sp8, temp_r0);
+    if (CPSi_TcpWrite2Raw(temp_r0, temp_r0_2, 0, 0, arg4) < temp_r0_2)
     {
       var_r6 = 0;
     }

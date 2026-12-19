@@ -21,6 +21,7 @@ void LeaveCrateOwnerOffline(CenterScene *scene) {
     SetCenterStep(scene, 0, gNoCallback);
 }
 
+/* "Back" there does the same. */
 void LeaveCrateOwnerPage(CenterScene *scene) {
     StartCenterFadeOut(scene, kReturnToWfcMenu, 1U, 1, 1);
     SetCenterStep(scene, 0, gNoCallback);

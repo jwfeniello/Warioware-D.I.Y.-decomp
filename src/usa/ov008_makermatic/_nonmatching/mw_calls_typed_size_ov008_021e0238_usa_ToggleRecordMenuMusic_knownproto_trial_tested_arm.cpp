@@ -4,7 +4,7 @@
 #define gSound target_020ca010
 #define gSaveManagerHigh target_021cad24
 #define ShowButtonStateAndPlaySound target_02037bd4
-#define ResetMenuSoundState target_02005f8c
+#define StopMusic target_02005f8c
 #define StopSoundEffect target_02005bb0
 #define PlayMusicOnce target_02005f30
 #define PlaySoundEffect target_02005ba4
@@ -16,7 +16,7 @@ extern "C" {
 extern u8 gSaveManagerHigh[], gSound[];
 extern unsigned gSaveFlags; /* SaveRecord.flags */
 void ShowButtonStateAndPlaySound(MakerMatic *, MakerMaticSprite *, int, int state, int),
-    ResetMenuSoundState(u8 *, int fadeFrames), StopSoundEffect(u8 *, int),
+    StopMusic(u8 *, int fadeFrames), StopSoundEffect(u8 *, int),
     PlayMusicOnce(u8 *, int sequence), PlaySoundEffect(u8 *, short);
 }
 
@@ -45,7 +45,7 @@ extern "C" void ToggleMakerMaticMusic(MakerMatic *scene, MakerMaticSprite *butto
         gSaveFlags = changed;
     }
     if (*flags & SAVE_FLAG_MAKER_MUSIC_OFF) {
-        ResetMenuSoundState(gSound, MAKERMATIC_MUSIC_FADE_FRAMES);
+        StopMusic(gSound, MAKERMATIC_MUSIC_FADE_FRAMES);
         StopSoundEffect(scene->sounds[1], 0);
     } else {
         PlayMusicOnce(gSound, MAKERMATIC_MUSIC_CATEGORY);

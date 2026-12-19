@@ -8,6 +8,7 @@
 #define GetObjectName target_02030f94
 #define CountActiveMicrogameObjects target_020313b4
 #define gMicrogameEditorCallbacks target_0220b5e0
+#define str_GTCEPri1_NSCR target_0220f344
 #define PlaySoundEffect target_02005ba4
 #define SetControlVisibility target_0200ea20
 #define MoveMotionIntoPosition target_0200ee98
@@ -16,6 +17,7 @@
 #define DrawObjectLabelText target_021f17e0
 #define ShowObjectInfoPanel target_02203568
 #define PositionEditorPanel_02204278 target_02204278
+#define gMicrogameEditorFolder target_0220f170
 #define gBgLayers target_021a0ad0
 /* NAMES END */
 typedef int s32;
@@ -67,7 +69,7 @@ extern "C" void *GetObjectName(s32, s32);
 extern "C" s32 CountActiveMicrogameObjects(s32);
 extern "C" s32 gSaveWriteRecord;
 extern "C" DerivedFn gMicrogameEditorCallbacks[];
-extern "C" u8 target_0220f344[];
+extern "C" u8 str_GTCEPri1_NSCR[];
 extern "C" void PlaySoundEffect(void *, s32);
 extern "C" void SetSpriteAnimationIndex(void *, s32);
 extern "C" void SetControlVisibility(void *, s32);
@@ -83,7 +85,7 @@ extern "C" void PositionEditorPanel_02204278(Scene_21f0d80 *, BaseFn);
 struct Object_0220f170 {
     void method_0200136c();
 };
-extern "C" Object_0220f170 target_0220f170;
+extern "C" Object_0220f170 gMicrogameEditorFolder;
 struct Object_021a0ad0 {
     void method_02009380(void *, s32, s32);
 };
@@ -93,6 +95,9 @@ struct Object_021a0b0c {
 };
 extern "C" Object_021a0b0c target_021a0b0c;
 
+/* Press handler of an object's card in the layer order view: selects the
+ * object, shows its name panel, brings its card and label to the front and
+ * spreads the labels of the others around it. */
 extern "C" void PressEditorOrderObject(Scene_21f0d80 *self, Arg_21f0d80 *arg)
 {
     Entry_21f0d80 *e;
@@ -110,8 +115,8 @@ extern "C" void PressEditorOrderObject(Scene_21f0d80 *self, Arg_21f0d80 *arg)
 
     self->active = 1;
     SetControlVisibility(self->widget_22f28, 1);
-    target_0220f170.method_0200136c();
-    gBgLayers.method_02009380(target_0220f344, 0, 0);
+    gMicrogameEditorFolder.method_0200136c();
+    gBgLayers.method_02009380(str_GTCEPri1_NSCR, 0, 0);
     target_021a0b0c.method_02009770(3, 4, 0x1e1, 0x20, 5);
     PlaceDisplayObjectAt(&self->current, &self->a[self->selected]);
     sel = arg->selection;

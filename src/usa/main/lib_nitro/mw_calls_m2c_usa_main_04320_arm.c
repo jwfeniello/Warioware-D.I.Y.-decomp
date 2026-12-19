@@ -13,13 +13,16 @@
 #define HaltIfNotInitializedLocked main_020a4de4_usa_m2c
 #define ResetWirelessState main_020a2eb4_usa_m2c
 #define StartWirelessSetup main_020a4a30_usa_m2c
-#define SetWirelessStateTo5 main_020a31e8_usa_m2c
-#define SetTouchCallbackLocked target_0209e740
+#define MBi_InitSendVolatBeacon main_020a31e8_usa_m2c
+#define WM_SetIndCallback target_0209e740
+#define MBi_CheckWmErrcode target_020a5190
+#define MBi_ParentCallback target_020a35e8
 #define SetIrqDisableBit target_02094b80
 #define HaltForever target_02094ec0
 #define MI_CpuFill8 target_0209561c
 #define ClearGlobalFlags5 target_020a2ee0
-#define WirelessStartWithCallback target_0209f018
+#define MBi_CommEnd target_020a4d50
+#define WM_Reset target_0209f018
 #define SendWirelessCommand29 target_020a0a2c
 #define DisableIrq target_02094b6c
 #define CallWithZeroFlag3 target_0209ef90
@@ -36,27 +39,27 @@ typedef s32 M2C_UNK;
  SetIrqDisableBit();
  HaltForever();
  MI_CpuFill8();
- SetTouchCallbackLocked();
+ WM_SetIndCallback();
  ClearGlobalFlags5();
  target_020a3554();
  target_020a4d0c();
- target_020a4d50();
+ MBi_CommEnd();
  target_020a4fac();
- target_020a5190();
+ MBi_CheckWmErrcode();
 extern M2C_UNK target_020c7ffc;
 extern M2C_UNK target_021d7b80;
 extern M2C_UNK target_021dd620;
-s16 WirelessStartWithCallback();
+s16 WM_Reset();
 s16 SendWirelessCommand29();
 s32 DisableIrq();
 s32 CallWithZeroFlag3();
-void target_020a35e8();
+void MBi_ParentCallback();
 
 s16 StartWirelessAndCheck(void) {
     s16 var_r4;
 
-    var_r4 = WirelessStartWithCallback(M2C_FIELD(M2C_FIELD(&target_021dd620, void **, 8), s32 *, 0x508));
-    target_020a5190(1, var_r4);
+    var_r4 = WM_Reset(M2C_FIELD(M2C_FIELD(&target_021dd620, void **, 8), s32 *, 0x508));
+    MBi_CheckWmErrcode(1, var_r4);
     if (var_r4 == 2) {
         var_r4 = 0;
     }
@@ -122,8 +125,8 @@ void Clear70Bytes(void *arg0) {
 }
 
 void SendWirelessSetupCommands(void) {
-    target_020a5190(0x80, SetTouchCallbackLocked(target_020a35e8));
-    target_020a5190(0x1D, SendWirelessCommand29(target_020a35e8, M2C_FIELD(&target_020c7ffc, u16 *, 6), M2C_FIELD(&target_020c7ffc, u16 *, 2), M2C_FIELD(&target_020c7ffc, u16 *, 0), (s32) M2C_FIELD(&target_020c7ffc, u16 *, 4)));
+    MBi_CheckWmErrcode(0x80, WM_SetIndCallback(MBi_ParentCallback));
+    MBi_CheckWmErrcode(0x1D, SendWirelessCommand29(MBi_ParentCallback, M2C_FIELD(&target_020c7ffc, u16 *, 6), M2C_FIELD(&target_020c7ffc, u16 *, 2), M2C_FIELD(&target_020c7ffc, u16 *, 0), (s32) M2C_FIELD(&target_020c7ffc, u16 *, 4)));
 }
 
 s32 GetContextFieldC(void) {
@@ -164,7 +167,7 @@ void HaltIfNotInitializedLocked(void) {
     if (M2C_FIELD(M2C_FIELD(&target_021dd620, void **, 0xC), s32 *, 0x1320) == 0) {
         HaltForever();
     }
-    target_020a4d50();
+    MBi_CommEnd();
     SetIrqDisableBit(temp_r4);
 }
 
@@ -191,17 +194,17 @@ s32 StartWirelessSetup(void) {
         if (temp_r0 != 2) {
             return 8;
         }
-        SetTouchCallbackLocked(M2C_FIELD(M2C_FIELD(&target_021dd620, void **, 8), void (**)(void *), 0x508));
+        WM_SetIndCallback(M2C_FIELD(M2C_FIELD(&target_021dd620, void **, 8), void (**)(void *), 0x508));
         M2C_FIELD(M2C_FIELD(&target_021dd620, void **, 8), s8 *, 0x50D) = 1;
         return 0;
     }
-    SetTouchCallbackLocked(M2C_FIELD(M2C_FIELD(&target_021dd620, void **, 8), void (**)(void *), 0x508));
+    WM_SetIndCallback(M2C_FIELD(M2C_FIELD(&target_021dd620, void **, 8), void (**)(void *), 0x508));
     M2C_FIELD(M2C_FIELD(&target_021dd620, void **, 8), s8 *, 0x50D) = 1;
     target_020a3554();
     return 0;
 }
 
-void SetWirelessStateTo5(void) {
+void MBi_InitSendVolatBeacon(void) {
     M2C_FIELD(M2C_FIELD(&target_021d7b80, void **, 0x1C), s16 *, 0x4B0) = 1;
     M2C_FIELD(&target_021d7b80, u8 *, 0x26) = (u8) M2C_FIELD(M2C_FIELD(&target_021d7b80, void **, 0x1C), u8 *, 0x4B4);
     M2C_FIELD(&target_021d7b80, s8 *, 0x24) = 5;

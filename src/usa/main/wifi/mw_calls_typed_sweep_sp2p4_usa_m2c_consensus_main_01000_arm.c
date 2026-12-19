@@ -1,40 +1,36 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitPendingWorkerEntry main_020219cc_usa_m2c_consensus_sweep_sp2p4_natural
+#define OpenConnectDialogue main_020219cc_usa_m2c_consensus_sweep_sp2p4_natural
 #define PushTransferEvent target_02023d6c
-#define ResetConnectionEntryState target_02024770
+#define GetUserDataFlags target_02024770
 #define TransferAssertFailed target_02020b8c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/transfer_calls.h"
 
-s32 ResetConnectionEntryState(void *);
-void TransferAssertFailed(s32);
-void PushTransferEvent(u8 *, s32, s32);
-
-void InitPendingWorkerEntry(s32 *arg0) {
-    if (M2C_FIELD(arg0, u8 *, 0x31AA) == 0) {
+/* The player wants to connect to Nintendo WFC: opens the dialogue, if the
+ * worker is offline and no event waits. The first question depends on the
+ * user data: never online before, saved on another DS system, or fine. */
+void OpenConnectDialogue(TransferWorker *worker)
+{
+    if (worker->statusIdle == 0) {
         return;
     }
-    if (M2C_FIELD(arg0, s32 *, 0xF9C) != 0) {
+    if (worker->eventKind[0] != TRANSFER_EVENT_NONE) {
         return;
     }
-    if (M2C_FIELD(arg0, s32 *, 0xF80) != 0) {
+    if (worker->linkState != TRANSFER_LINK_IDLE) {
         TransferAssertFailed(0x61A);
     }
-    M2C_FIELD(arg0, s32 *, 0xF80) = 0;
-    if (!(ResetConnectionEntryState(arg0) & 4)) {
-        M2C_FIELD(arg0, s32 *, 0xF80) = 1;
-        PushTransferEvent((u8 *) arg0, 1, 3);
+    worker->linkState = TRANSFER_LINK_IDLE;
+    if (!(GetUserDataFlags(worker) & TRANSFER_USER_HAS_PROFILE)) {
+        worker->linkState = TRANSFER_LINK_ASK_FIRST;
+        PushTransferEvent(worker, TRANSFER_EVENT_NOTICE, TRANSFER_NOTICE_ASK_FIRST);
         return;
     }
-    if (!(ResetConnectionEntryState(arg0) & 2)) {
-        M2C_FIELD(arg0, s32 *, 0xF80) = 3;
-        PushTransferEvent((u8 *) arg0, 1, 5);
+    if (!(GetUserDataFlags(worker) & TRANSFER_USER_OWN_SYSTEM)) {
+        worker->linkState = TRANSFER_LINK_OTHER_SYSTEM;
+        PushTransferEvent(worker, TRANSFER_EVENT_NOTICE, TRANSFER_NOTICE_OTHER_SYSTEM);
         return;
     }
-    M2C_FIELD(arg0, s32 *, 0xF80) = 2;
-    PushTransferEvent((u8 *) arg0, 1, 2);
+    worker->linkState = TRANSFER_LINK_ASK_CONNECT;
+    PushTransferEvent(worker, TRANSFER_EVENT_NOTICE, TRANSFER_NOTICE_ASK_CONNECT);
 }
-

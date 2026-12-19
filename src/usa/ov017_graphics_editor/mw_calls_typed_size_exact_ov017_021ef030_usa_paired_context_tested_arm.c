@@ -6,7 +6,7 @@
 #define _s32_div_f target_020b3f68
 #define gGraphicsColorPage target_021a2bb4
 #define SetSpriteAnimationIndex target_0200aa2c
-#define JumpObjectMotionForward target_0200e4a4
+#define JumpObjectMotionToForwardEnd target_0200e4a4
 #define SetEntryAnimation target_02011960
 #define PlaceColorMark target_021f35e0
 #define UpdateGraphicsMenuObjects target_021f3ae8
@@ -25,7 +25,7 @@ extern u32 gGraphicsColorPage; /* colour page */
 s32 IsGraphicsEditTargetPart(GraphicsEditor *);
 s32 _s32_div_f(s32, s32);
 void SetSpriteAnimationIndex(void *, s16);
-void JumpObjectMotionForward(void *);
+void JumpObjectMotionToForwardEnd(void *);
 void SetControlVisibility(void *, s32);
 void SetEntryAnimation(void *, s32, s32);
 void PlaceColorMark(GraphicsEditor *);
@@ -79,7 +79,7 @@ void RefreshGraphicsCanvasControls(GraphicsEditor *editor) {
     SetControlVisibility(&editor->buttons[BUTTON_PANEL], editor->editorPanelOpen == 0);
     if (editor->flag1CDCF != 0) {
         if (editor->touchSeen == 0) {
-            JumpObjectMotionForward(&editor->buttons[BUTTON_PANEL]);
+            JumpObjectMotionToForwardEnd(&editor->buttons[BUTTON_PANEL]);
         }
         SetEntryAnimation(&editor->buttons[BUTTON_PANEL], 1, 0);
     }

@@ -1,33 +1,31 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CheckNetworkRequestReady main_02025d0c_usa_m2c
+#define CanStartStorageRequest main_02025d0c_usa_m2c
 #define TransferAssertFailed target_02020b8c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/transfer_calls.h"
 
- TransferAssertFailed();
-
-s32 CheckNetworkRequestReady(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0xFF0) != 0) {
+/* Whether a storage request can start: the storage runs, no request is
+ * under way and no failure waits for the game. If not, the request counts
+ * as failed. Each refusal is written out as in the retail code. */
+int CanStartStorageRequest(TransferWorker *worker)
+{
+    if (worker->storageCall != TRANSFER_STORAGE_IDLE) {
         TransferAssertFailed(0x1D33);
     }
-    if (M2C_FIELD(arg0, u8 *, 0xFEC) == 0) {
-        M2C_FIELD(arg0, s32 *, 0xFF0) = 0;
-        M2C_FIELD(arg0, u8 *, 0xFF4) = 1U;
+    if (worker->operationC.running == 0) {
+        worker->storageCall = TRANSFER_STORAGE_IDLE;
+        worker->storageFailed = 1;
         return 0;
     }
-    if (M2C_FIELD(arg0, s32 *, 0xFF0) != 0) {
-        M2C_FIELD(arg0, s32 *, 0xFF0) = 0;
-        M2C_FIELD(arg0, u8 *, 0xFF4) = 1U;
+    if (worker->storageCall != TRANSFER_STORAGE_IDLE) {
+        worker->storageCall = TRANSFER_STORAGE_IDLE;
+        worker->storageFailed = 1;
         return 0;
     }
-    if (M2C_FIELD(arg0, u8 *, 0xFF4) != 0) {
-        M2C_FIELD(arg0, s32 *, 0xFF0) = 0;
-        M2C_FIELD(arg0, u8 *, 0xFF4) = 1U;
+    if (worker->storageFailed != 0) {
+        worker->storageCall = TRANSFER_STORAGE_IDLE;
+        worker->storageFailed = 1;
         return 0;
     }
     return 1;
 }
-

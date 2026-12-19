@@ -7,7 +7,7 @@
 #define gGraphicsLastTool target_020c0b5c
 #define gGraphicsEditColor target_021a2b78
 #define ShowButtonStateAndPlaySound target_02037bd4
-#define ResetMenuSoundState target_02005f8c
+#define StopMusic target_02005f8c
 #define StartDisplayFade target_02012198
 /* NAMES END */
 #include "wwdiy/makermatic.h"
@@ -20,7 +20,7 @@ extern u8 gSound[];   /* probably the menu music player */
 extern u8 target_0219f010[];   /* a main binary block (layout unknown) */
 extern int gGraphicsColorPage;
 extern short gGraphicsLastTool, gGraphicsEditColor;
-void ShowButtonStateAndPlaySound(MakerMatic *, MakerMaticSprite *, int, int, int), ResetMenuSoundState(u8 *, int),
+void ShowButtonStateAndPlaySound(MakerMatic *, MakerMaticSprite *, int, int, int), StopMusic(u8 *, int),
     StopSoundEffect(u8 *, int), MoveDisplayObjectTo(MakerMaticSprite *, int, int, int, int),
     StartDisplayFade(SceneFade *, int, int, int, int);
 }
@@ -45,7 +45,7 @@ extern "C" void ChooseMakerCategory(MakerMatic *scene, MakerMaticSprite *button)
     gGraphicsLastTool = 1;
     gGraphicsEditColor = 0;
     gGraphicsColorPage = 0;
-    ResetMenuSoundState(gSound, MAKERMATIC_MUSIC_FADE_FRAMES);
+    StopMusic(gSound, MAKERMATIC_MUSIC_FADE_FRAMES);
     StopSoundEffect(scene->sounds[1], MAKERMATIC_SOUND_LEAVE_CATEGORY);
     *(int *)(target_0219f010 + 216) = 0;
     target_0219f010[211] = 0;

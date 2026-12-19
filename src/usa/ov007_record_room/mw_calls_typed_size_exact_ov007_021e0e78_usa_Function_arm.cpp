@@ -9,6 +9,7 @@
 #define DrawOrientedText target_020175e4
 #define SetControlVisibility target_0200ea20
 #define gFont target_021a0a38
+#define StartRecordRowDrag_data_021e5f02 target_021e5f02
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -30,7 +31,7 @@ extern u8 gFont[];
 extern SceneCallback gRecordPlayerCallbacks[];
 /* gRecordListLayout's x and y of record 0, which the code loads as symbols
  * of their own: x and y of list layout record n are at n * 0x40 from them. */
-extern u8 target_021e5f02[];
+extern u8 StartRecordRowDrag_data_021e5f02[];
 extern u8 target_021e5f04[];
 }
 #define LAYOUT_SHORT(table, n) (*(s16 *)((table) + (n) * sizeof(RecordLayout)))
@@ -68,7 +69,7 @@ extern "C" void StartRecordRowDrag(RecordPlayer *player, RecordSprite *row)
     player->touchX = x;
     player->touchY = y;
     s32 idx = player->firstRow + (row->id - RECORD_LIST_ROW_TOUCH);
-    player->dragLabelX = LAYOUT_SHORT(target_021e5f02, idx + RECORD_LIST_TITLE_A - player->firstRow);
+    player->dragLabelX = LAYOUT_SHORT(StartRecordRowDrag_data_021e5f02, idx + RECORD_LIST_TITLE_A - player->firstRow);
     player->dragLabelY = LAYOUT_SHORT(target_021e5f04, idx + RECORD_LIST_TITLE_A - player->firstRow);
     player->list[RECORD_LIST_DRAG_LABEL].x = (s16)player->dragLabelX;
     player->list[RECORD_LIST_DRAG_LABEL].y = (s16)player->dragLabelY;

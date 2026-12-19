@@ -1,14 +1,17 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CPSi_SslShutdown main_02082b30_usa_typed
 #define SetCallbackFunction main_02089ff4_usa_typed
 #define NNSi_G2dGetUnpackedFont target_0208bb2c
+#define CPSi_TcpWrite2Raw target_0207e57c
+#define make_ciphertext target_020817bc
 /* NAMES END */
 typedef unsigned int u32;
 
 extern int NNSi_G2dGetUnpackedFont();
-extern unsigned int target_0207e57c();
-extern unsigned int target_020817bc();
+extern unsigned int CPSi_TcpWrite2Raw();
+extern unsigned int make_ciphertext();
 
-void  main_02082b30_usa_typed(void *a1)
+void  CPSi_SslShutdown(void *a1)
 {
   unsigned char *v2; 
   unsigned int v3; 
@@ -24,8 +27,8 @@ void  main_02082b30_usa_typed(void *a1)
     v4[4] = 2;
     v4[5] = 1;
     v4[6] = 0;
-    v3 = target_020817bc(v2, v4);
-    target_0207e57c((int)v4, v3, 0, 0, a1);
+    v3 = make_ciphertext(v2, v4);
+    CPSi_TcpWrite2Raw((int)v4, v3, 0, 0, a1);
   }
   v2[1109] = 0;
 }

@@ -8,7 +8,7 @@
 #define gMainBg1 target_021a0ae4
 #define GetObjectFrameTileCount target_0203127c
 #define GetFreeObjectTileCount target_0203135c
-#define CountObjectAnimations target_02031408
+#define CountObjectArts target_02031408
 #define CountArtBlocks target_02031200
 #define GetObjectArtFrameCount target_02031458
 #define CopyTilemap target_02008fe0
@@ -22,7 +22,7 @@ extern int gGraphicsSelectorObject;                  /* object copied from */
 extern u8 *gSaveWriteRecord;  /* the current game: GraphicsAppState.game of 021cad24 */
 extern u8 gMainBg1[]; /* the tilemap the cost summary is drawn into */
 int GetObjectFrameTileCount(u8 *, int), GetFreeObjectTileCount(u8 *),
-    CountObjectAnimations(u8 *, int), CountArtBlocks(u8 *, int, int);
+    CountObjectArts(u8 *, int), CountArtBlocks(u8 *, int, int);
 /* Returns the frame count of animation (object, animation). */
 int GetObjectArtFrameCount(u8 *, int, int);
 void CopyTilemap(u8 *, int, int, GraphicsImageC *), DrawNumber(u8 *, int, int, int, int, int);
@@ -41,7 +41,7 @@ extern "C" void DrawAnimationCopyCost(GraphicsObjectMenu *menu) {
   int cost;
   menu->frameCost = GetObjectFrameTileCount(*game, gGraphicsMenuObject);
   available = GetFreeObjectTileCount(*game);
-  if (CountObjectAnimations(*game, gGraphicsMenuObject) == 1)
+  if (CountObjectArts(*game, gGraphicsMenuObject) == 1)
     available += CountArtBlocks(*game, gGraphicsMenuObject, gGraphicsMenuAnimation);
   cost = GetObjectArtFrameCount(*game, gGraphicsSelectorObject, menu->animation) * (menu->frameCost);
   u8 *const layer = gMainBg1;

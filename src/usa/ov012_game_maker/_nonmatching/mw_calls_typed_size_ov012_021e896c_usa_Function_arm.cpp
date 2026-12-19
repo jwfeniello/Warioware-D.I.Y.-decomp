@@ -11,6 +11,7 @@
 #define ClearMotion target_0200d814
 #define GetObjectArtRate target_020310a4
 #define _s32_div_f target_020b3f68
+#define LayoutMakerAnimationPreviews_data_021ea1b4 target_021ea1b4
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -30,9 +31,13 @@ void PushMotionKeyframe(...);
 void SetSpriteAnimationIndex(...);
 
 extern void *gSaveWriteRecord;
-extern u32 target_021ea1b4[];
+extern u32 LayoutMakerAnimationPreviews_data_021ea1b4[];
 extern u8 gMakerCallbacks[];
 
+/* Lays out the previews of object `a`'s animations (its one to four arts):
+ * one in the middle, two side by side, three or four in two rows, each
+ * playing at its own speed with marks for its frames. With `b` set it shows
+ * only the animations chosen for an import; `a` -1 hides them all. */
 void LayoutMakerAnimationPreviews(void *self, s32 a, s32 b)
 {
     s32 count, i, k, base, j, n;
@@ -68,7 +73,7 @@ void LayoutMakerAnimationPreviews(void *self, s32 a, s32 b)
         e[0x2c] |= 2;
         ClearMotion(e + 0x24);
         *(s32 *)(e + 0x30) = _s32_div_f(0x1000000,
-            target_021ea1b4[GetObjectArtRate(gSaveWriteRecord, a, i)]);
+            LayoutMakerAnimationPreviews_data_021ea1b4[GetObjectArtRate(gSaveWriteRecord, a, i)]);
         PushMotionKeyframe(e + 0x24, 0, -1, 0, 0, 0, 1);
         PushMotionKeyframe(e + 0x24, 1, -1, 0, 0, 0, 9);
 

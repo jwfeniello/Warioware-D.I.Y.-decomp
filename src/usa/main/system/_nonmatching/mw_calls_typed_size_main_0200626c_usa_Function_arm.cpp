@@ -20,6 +20,9 @@ s32 _s32_div_f(s32 num, s32 den);
 #define F8(p, off) (*(u8 *)((u8 *)(p) + (off)))
 #define FP(p, off) (*(s16 **)((u8 *)(p) + (off)))
 
+/* SOUND_EFFECT_0 of the sound stream: an echo. Keeps the last 15 blocks of both
+ * channels in the 32 KB work area and mixes the oldest one into the new block; `state` (SoundEffectState) sets how loud, 0-127. `left`
+ * and `right` are `count` bytes of 16-bit samples, changed in place. */
 extern "C" void StreamEffectEcho(s16 *left, s16 *right, u32 count, int skip, u8 *state)
 {
     u32 cur;

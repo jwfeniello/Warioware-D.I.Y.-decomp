@@ -15,6 +15,11 @@ void target_020b3ac8(void);
 void target_020b4370(void);
 }
 
+// InterpolateElasticOut, motion curve 9 (MOTION_CURVE_ELASTIC): maps r0 (time)
+// in [r1, r2] onto [r3, stack], computed in floating point; returns r3's
+// stack partner, the last value, once the end is reached. It multiplies a
+// power of 2 (of -10 * progress) by a sine, so it is probably the curve that
+// shoots past the end and swings until it settles.
 extern "C" asm void main_0200c734_usa_asm(void) {
     stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
     mov r5, r0

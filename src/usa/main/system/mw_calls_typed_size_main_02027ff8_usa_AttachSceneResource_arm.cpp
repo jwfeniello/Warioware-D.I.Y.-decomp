@@ -1,13 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CreateSceneManager main_02027ff8_usa_AttachSceneResource
 #define OperatorNew target_02002840
+#define vtable_CGameSceneFactory target_020c0c20
 #define AttachChildToVector_0200189c target_0200189c
 /* NAMES END */
 #include "wwdiy/scene_manager.h"
 typedef unsigned char u8;
 extern "C" {
 void *OperatorNew(unsigned);
-extern char target_020c0c20;       /* CGameSceneFactory's vtable */
+extern char vtable_CGameSceneFactory;       /* CGameSceneFactory's vtable */
 void *target_020021d4(void *, struct SceneFactory *, int);
 void *AttachChildToVector_0200189c(void *, void *);
 }
@@ -21,7 +22,7 @@ extern "C" void CreateSceneManager(GameApp *app, int rootMode) {
   if (manager) {
     struct SceneFactory *factory = (struct SceneFactory *)OperatorNew(sizeof(struct SceneFactory));
     if (factory)
-      factory->vtable = &target_020c0c20;
+      factory->vtable = &vtable_CGameSceneFactory;
     manager = target_020021d4(manager, factory, rootMode);
   }
   app->manager = (SceneManager *)AttachChildToVector_0200189c(app, manager);

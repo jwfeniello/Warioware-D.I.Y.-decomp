@@ -14,7 +14,7 @@
 #define gCenterStepShowBoxChoice target_02205ff0
 #define gSaveManager target_021a2d24
 #define gMpMgr target_021a2b34
-#define IsChannelIdle target_0201dc28
+#define IsMpSessionOff target_0201dc28
 #define SlideToPage target_021fbd50
 #define StartCenterFadeIn target_02202800
 #define WriteSaveAndWait target_0202c25c
@@ -37,7 +37,7 @@ extern SceneCallback gCenterStepShowBoxChoice;
 extern int gSaveManager;
 extern int target_021e5c74();              /* ReturnAfterConnectionEnd, below */
 extern void *gMpMgr;
-int IsChannelIdle();
+int IsMpSessionOff();
 
 /* Slides back to the first menu. */
 void ReturnToConnectMenu(CenterScene *scene) {
@@ -78,7 +78,7 @@ void ReturnToBoxChoice(CenterScene *scene, int lost) {
     }
     if (lost != 0) {
         CloseLink(scene, 0);
-        if (IsChannelIdle(gMpMgr) == 0) {
+        if (IsMpSessionOff(gMpMgr) == 0) {
             return;
         }
     }

@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define MonaStage_UpdateWonOutro ov021_021ea12c_usa_UpdateAlternatingBackgroundFrames
-#define LoadTileResourceAt target_02008fac
+#define CopyWholeTilemap target_02008fac
 #define LoadPaletteFromMemory target_02007bac
-#define LoadSceneBackgroundCharData target_02008a28
+#define LoadCharacterGraphicsMemory target_02008a28
 #define gSubBg1 target_021a0b34
 #define gScreens target_020c94f4
 #define gMainBg1 target_021a0ae4
@@ -15,8 +15,8 @@ extern "C" {
 extern int gMonaWonBottomPalettes[], gMonaWonTopChars[], gMonaWonTopPalettes[], gMonaWonBottomChars[];
 int GetPaletteIndexForTarget(int);
 void LoadPaletteFromMemory(PaletteBuffer *, int, int, int, int),
-    LoadSceneBackgroundCharData(int, int, int, int),
-    LoadTileResourceAt(BgLayer *, int, Tilemap *);
+    LoadCharacterGraphicsMemory(int, int, int, int),
+    CopyWholeTilemap(BgLayer *, int, Tilemap *);
 }
 
 /* Hook updateWonOutro: the tiki faces on the walls light up and laugh
@@ -52,16 +52,16 @@ extern "C" void MonaStage_UpdateWonOutro(MonaStage *stage, int time) {
   }
   LoadPaletteFromMemory(STAGE_PALETTE(STAGE_BOTTOM_BG), gMonaWonBottomPalettes[picture], 0, 0, STAGE_PALETTE_BYTES);
   LoadPaletteFromMemory(STAGE_PALETTE(STAGE_TOP_BG), gMonaWonTopPalettes[picture], 0, 0, STAGE_PALETTE_BYTES);
-  LoadSceneBackgroundCharData(STAGE_BOTTOM_BG | 2, gMonaWonBottomChars[picture], 0, 1);
-  LoadTileResourceAt(&gMainBg2, 0, &stage->wonBottom[picture]);
-  LoadSceneBackgroundCharData(STAGE_TOP_BG | 2, gMonaWonTopChars[picture], 0, 1);
-  LoadTileResourceAt(&gSubBg2, 0, &stage->wonTop[picture]);
+  LoadCharacterGraphicsMemory(STAGE_BOTTOM_BG | 2, gMonaWonBottomChars[picture], 0, 1);
+  CopyWholeTilemap(&gMainBg2, 0, &stage->wonBottom[picture]);
+  LoadCharacterGraphicsMemory(STAGE_TOP_BG | 2, gMonaWonTopChars[picture], 0, 1);
+  CopyWholeTilemap(&gSubBg2, 0, &stage->wonTop[picture]);
   if (tick > 100) {
     gScreens[SCREEN_MAIN].layers |= STAGE_LAYER_BG1;
     if (tick > 103) {
-      LoadTileResourceAt(&gMainBg1, 0, &stage->lightBottom[1]);
+      CopyWholeTilemap(&gMainBg1, 0, &stage->lightBottom[1]);
     } else {
-      LoadTileResourceAt(&gMainBg1, 0, &stage->lightBottom[0]);
+      CopyWholeTilemap(&gMainBg1, 0, &stage->lightBottom[0]);
     }
     gBgLayers[1].visible = 1;
   }
@@ -70,11 +70,11 @@ extern "C" void MonaStage_UpdateWonOutro(MonaStage *stage, int time) {
   }
   gScreens[SCREEN_SUB].layers |= STAGE_LAYER_BG1;
   if (tick > 98) {
-    LoadTileResourceAt(&gSubBg1, 0, &stage->lightTop[2]);
+    CopyWholeTilemap(&gSubBg1, 0, &stage->lightTop[2]);
   } else if (tick > 95) {
-    LoadTileResourceAt(&gSubBg1, 0, &stage->lightTop[1]);
+    CopyWholeTilemap(&gSubBg1, 0, &stage->lightTop[1]);
   } else {
-    LoadTileResourceAt(&gSubBg1, 0, &stage->lightTop[0]);
+    CopyWholeTilemap(&gSubBg1, 0, &stage->lightTop[0]);
   }
   gBgLayers[5].visible = 1;
 }

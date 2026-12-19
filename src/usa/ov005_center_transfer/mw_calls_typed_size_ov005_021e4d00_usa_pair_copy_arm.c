@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConnectToWii ov005_021e4d00_usa_pair_copy
 #define gMpMgr target_021a2b34
-#define IsChannelCounterAbove60 target_0201df68
-#define CopyChannelPeerRecord target_0201dffc
+#define IsMpParentFound target_0201df68
+#define ChooseMpParent target_0201dffc
 #define ConnectToChosenParent target_0201e050
 #define GetLinkKey target_021ff568
 #define StartMpChildSearch target_0201de8c
@@ -13,8 +13,8 @@
 /* The entries of gCenterSteps used here, with the routine's address. */
 #define kWaitForWiiLink gCenterSteps[241]  /* 021e4db0 */
 extern unsigned char *gMpMgr;              /* wwdiy/multiplayer.h */
-int IsChannelCounterAbove60(void *manager, unsigned int parent);
-int CopyChannelPeerRecord(void *manager, unsigned int parent);
+int IsMpParentFound(void *manager, unsigned int parent);
+int ChooseMpParent(void *manager, unsigned int parent);
 int ConnectToChosenParent(void *manager);
 int GetLinkKey(CenterScene *scene);
 unsigned char StartMpChildSearch(void *manager, int kind);
@@ -33,7 +33,7 @@ void ConnectToWii(CenterScene *scene) {
     }
     parent = 0;
     while (parent < 3U) {
-        if ((IsChannelCounterAbove60(manager, parent) != 0) && (CopyChannelPeerRecord(manager, parent) != 0) &&
+        if ((IsMpParentFound(manager, parent) != 0) && (ChooseMpParent(manager, parent) != 0) &&
             (ConnectToChosenParent(manager) != 0)) {
             ExchangeNames(scene);
             scene->requestStep = kWaitForWiiLink;

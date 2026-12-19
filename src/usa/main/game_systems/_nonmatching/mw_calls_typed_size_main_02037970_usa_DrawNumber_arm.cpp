@@ -6,6 +6,9 @@ typedef unsigned short u16;
 
 extern "C" void SetTilemapCell(void *, int, int, u16);
 
+/* Writes a number into a tilemap with digits of 1 x 2 tiles, right to left from
+ * (x, y): `digits` places, blank in front, with a minus sign when there is room
+ * for it. */
 extern "C" void DrawNumber(void *map, int x, int y, int value, int digits, int palette) {
     int pal = palette << 12;
     u16 minusTop = pal | 0x1f;

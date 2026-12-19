@@ -10,7 +10,7 @@
 #define SetMotionReverse target_0200ee2c
 #define PlayMotionWithCallback target_0200ee5c
 #define ShowObjectNameLabel target_021fdc98
-#define SetObjectNameLabelsActive target_021fefa4
+#define SlideObjectNameLabel target_021fefa4
 #define ShowPromptSingleA target_02038514
 #define SizePromptToText target_020388fc
 #define IsMicrogameObjectNameTaken target_0203187c
@@ -30,7 +30,7 @@ extern MemberCallbackRecord target_02205524[], gNoCallback;
 void GetKeyboardResult(GraphicsTextEditor *, u8 *, int), StartMotionDelay(void *, int),
     ResetKeyboardResult(GraphicsTextEditor *), SetMotionReverse(GraphicsWidget *, int),
     PlayMotionWithCallback(void *, int, MemberCallbackRecord),
-    ShowObjectNameLabel(GraphicsObjectMenu *), SetObjectNameLabelsActive(GraphicsObjectMenu *, int),
+    ShowObjectNameLabel(GraphicsObjectMenu *), SlideObjectNameLabel(GraphicsObjectMenu *, int),
     ShowPromptSingleA(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord),
     SizePromptToText(GraphicsObjectMenu *, GraphicsImageC *, u8 *, int, int, int, int, int);
 int IsMicrogameObjectNameTaken(u8 *, u8 *, int);
@@ -63,7 +63,7 @@ extern "C" void CommitObjectName(GraphicsObjectMenu *menu) {
     SetMotionReverse(&menu->nameEditor.buttons[1], 0);
     PlayMotionWithCallback(menu->controlC84, 0, gNoCallback);
     ShowObjectNameLabel(menu);
-    SetObjectNameLabelsActive(menu, 0);
+    SlideObjectNameLabel(menu, 0);
   } else {
     SizePromptToText(menu, &menu->tilemaps[2], GetMessageString(gMessageBank, PROMPT_NAME_TAKEN),
                     512, 1, 11, 12, 20);

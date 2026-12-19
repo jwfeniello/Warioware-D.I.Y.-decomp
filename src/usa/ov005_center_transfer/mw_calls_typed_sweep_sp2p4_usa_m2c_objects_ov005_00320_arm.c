@@ -10,7 +10,7 @@
 #define StartCenterFadeIn target_02202800
 #define ChangePageFromCrate target_021ee264
 #define ReplaceStep target_021fc664
-#define ResetMenuSoundState target_02005f8c
+#define StopMusic target_02005f8c
 #define CloseDelivery target_021fb6cc
 #define SetCenterStep target_021fc004
 #define HideFooterButtons target_0220193c
@@ -19,7 +19,7 @@
 #define gSound target_020ca010
 /* NAMES END */
 #include "wwdiy/center.h"
-void ResetMenuSoundState();
+void StopMusic();
 void CloseDelivery();
 void SetPage();
 void SetCenterStep();
@@ -75,7 +75,7 @@ void OpenCrateShipShelf(CenterScene *scene) {
 void PressTryCrateItem(CenterScene *scene) {
     StartCenterFadeOut(scene, gCenterStepTryCrateItem, 0, 1, 1);
     SetCenterStep(scene, 0, gNoCallback);
-    ResetMenuSoundState(gSound, 0x10);
+    StopMusic(gSound, 0x10);
 }
 
 /* Behind the dark screen: opens the shelf to put the product received from

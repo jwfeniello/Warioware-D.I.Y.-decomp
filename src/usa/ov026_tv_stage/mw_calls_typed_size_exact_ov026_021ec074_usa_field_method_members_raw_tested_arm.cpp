@@ -4,14 +4,14 @@
 #define SetSpriteAnimParams target_020118bc
 #define SetControlVisibility target_0200ea20
 #define UpdateSpriteImageMatrix target_0200a90c
-#define SetSpritePosition_021eb9c4 target_021eb9c4
+#define SetStageSpritePosition_ov026 target_021eb9c4
 #define gPlaySet target_021a2c78
 #define gPlayMode target_021a2c38
 /* NAMES END */
 #include "wwdiy/tv_stage.h"
 
 extern "C" {
-void SetSpritePosition_021eb9c4(StageSprite *sprite, short x, short y);
+void SetStageSpritePosition_ov026(StageSprite *sprite, short x, short y);
 void UpdateSpriteImageMatrix(SpriteImage *image);
 void SetSpriteAnimationIndex(SpriteImage *image, short animation);
 void SetControlVisibility(StageSprite *sprite, int visible);
@@ -40,7 +40,7 @@ extern "C" void SetUpTvSprites(TvStage *stage) {
         StageSprite *digit = &stage->scoreDigits[i];
         SetSpriteAnimationIndex(digit->image, gTvDigitZero[stage->style]);
         int spacing = gTvDigitSpacing[stage->style];
-        SetSpritePosition_021eb9c4(digit, (short)(spacing * (i - 1) + 128), gTvScoreY[stage->style]);
+        SetStageSpritePosition_ov026(digit, (short)(spacing * (i - 1) + 128), gTvScoreY[stage->style]);
     }
     for (int i = 0; i < TV_DIALS; i++) {
         StageSprite *dial = &stage->dials[i];

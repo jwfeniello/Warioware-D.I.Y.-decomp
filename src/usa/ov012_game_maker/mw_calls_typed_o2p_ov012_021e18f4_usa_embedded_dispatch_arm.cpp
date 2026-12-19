@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReleaseMakerResources ov012_021e18f4_usa_embedded_dispatch
 #define ReleaseImageBuffer target_01ff8364
-#define ReleaseTileBuffer target_02008dec
+#define ReleaseTilemapCells target_02008dec
 #define FreeHeapLocked target_0200274c
 #define gMessageBank target_021a2760
 #define FreeMessageBank target_0200c390
@@ -14,7 +14,7 @@ typedef int s32;
 extern s32 gMessageBank;
 extern "C" void ReleaseImageBuffer(CanvasSurface *);
 extern "C" void FreeHeapLocked(void *);
-extern "C" void ReleaseTileBuffer(MakerTilemap *);
+extern "C" void ReleaseTilemapCells(MakerTilemap *);
 extern "C" void FreeMessageBank(s32 *, s32);
 extern "C" void DestroySceneWidgetResources(void);
 extern "C" void ReleaseKeyboardSprites(Keyboard *);
@@ -59,17 +59,17 @@ extern "C" void ReleaseMakerResources(MicrogameMaker *scene) {
     ReleaseImageBuffer(&scene->smallScenePicture);
     ReleaseImageBuffer(&scene->image2640);
     ReleaseImageBuffer(&scene->commandImage);
-    ReleaseTileBuffer(&scene->frameTiles);
+    ReleaseTilemapCells(&scene->frameTiles);
     j = 0;
     do {
-        ReleaseTileBuffer(&scene->tabTilemaps[j]);
+        ReleaseTilemapCells(&scene->tabTilemaps[j]);
         j += 1;
     } while (j < MAKER_TABS);
-    ReleaseTileBuffer(&scene->tilemap27D0);
-    ReleaseTileBuffer(&scene->promptTiles);
-    ReleaseTileBuffer(&scene->errorPromptTiles);
-    ReleaseTileBuffer(&scene->spendTiles);
-    ReleaseTileBuffer(&scene->refundTiles);
+    ReleaseTilemapCells(&scene->tilemap27D0);
+    ReleaseTilemapCells(&scene->promptTiles);
+    ReleaseTilemapCells(&scene->errorPromptTiles);
+    ReleaseTilemapCells(&scene->spendTiles);
+    ReleaseTilemapCells(&scene->refundTiles);
     ((CallTable9 *)&scene->base.control)->releaseChildren();
     if (scene->paletteFile != 0) {
         FreeHeapLocked(scene->paletteFile);

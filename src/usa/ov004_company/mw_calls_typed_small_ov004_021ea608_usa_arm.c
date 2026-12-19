@@ -1,37 +1,34 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DeleteSoundControl_021ea608 ov004_021ea608_usa_call
-#define DestroyAndFree_021ea638 ov004_021ea638_usa_call
+#define DeletingDestructSwingSprite ov004_021ea608_usa_call
+#define DeletingDestructSwingSpriteList ov004_021ea638_usa_call
 #define OperatorDelete_02002878 target_02002878
-#define DestroySoundHandle target_02005b70
+#define DestructSoundPlayer target_02005b70
 #define DestructSpriteImage target_02009ec8
-#define DestroyMemberAt20 target_0200cd04
+#define DestructMotion target_0200cd04
 #define DestructDisplayContainerBase target_02011b80
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/company.h"
 
-extern int OperatorDelete_02002878();
-extern int DestroySoundHandle();
-extern int DestructSpriteImage();
-extern int DestroyMemberAt20();
-extern int DestructDisplayContainerBase();
+void OperatorDelete_02002878(void *object);
+void DestructSoundPlayer(void *player);
+void DestructSpriteImage(void *image);
+void DestructMotion(void *motion);
+void DestructDisplayContainerBase(SceneList *list);
 
-int  DeleteSoundControl_021ea608(int a1)
+/* The deleting destructors of the swinging sprite (CSpriteAffine) and of the
+ * list that holds the two of them (CSpriteAffineContainer). */
+CompanySwingSprite *DeletingDestructSwingSprite(CompanySwingSprite *swing)
 {
-  DestructSpriteImage(a1 + 200);
-  DestroySoundHandle(a1 + 192);
-  DestroyMemberAt20(a1 + 36);
-  OperatorDelete_02002878(a1);
-  return a1;
+    DestructSpriteImage(swing->sprite.image);
+    DestructSoundPlayer(swing->sprite.sound);
+    DestructMotion(swing->sprite.motion);
+    OperatorDelete_02002878(swing);
+    return swing;
 }
 
-int  DestroyAndFree_021ea638(int a1)
+SceneList *DeletingDestructSwingSpriteList(SceneList *list)
 {
-  DestructDisplayContainerBase();
-  OperatorDelete_02002878(a1);
-  return a1;
+    DestructDisplayContainerBase(list);
+    OperatorDelete_02002878(list);
+    return list;
 }

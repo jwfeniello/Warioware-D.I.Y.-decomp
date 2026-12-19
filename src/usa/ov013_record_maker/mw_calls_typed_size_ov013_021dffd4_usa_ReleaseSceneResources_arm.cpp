@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReleaseSceneResources_021dffd4 ov013_021dffd4_usa_ReleaseSceneResources
-#define ReleaseTileBuffer target_02008dec
+#define ReleaseTilemapCells target_02008dec
 #define gMessageBank target_021a2760
 #define FreeHeapLocked target_0200274c
 #define FreeMessageBank target_0200c390
@@ -27,7 +27,7 @@ struct RecordHomeControl {
 };
 extern "C" {
 extern u8 gMessageBank[];
-void DestroySceneWidgetResources(RecordHome *), ReleaseImageBuffer(CanvasSurface *), ReleaseTileBuffer(u8 *),
+void DestroySceneWidgetResources(RecordHome *), ReleaseImageBuffer(CanvasSurface *), ReleaseTilemapCells(u8 *),
     FreeHeapLocked(void *), ReleaseKeyboardSprites(Keyboard *), FreeMessageBank(u8 *, int);
 }
 
@@ -37,10 +37,10 @@ void DestroySceneWidgetResources(RecordHome *), ReleaseImageBuffer(CanvasSurface
 extern "C" void ReleaseSceneResources_021dffd4(RecordHome *home) {
   DestroySceneWidgetResources(home);
   ReleaseImageBuffer(&home->windowImage);
-  ReleaseTileBuffer(home->windowFrame);
-  ReleaseTileBuffer(home->windowFrameAlt);
+  ReleaseTilemapCells(home->windowFrame);
+  ReleaseTilemapCells(home->windowFrameAlt);
   for (int page = 0; page < RECORD_HOME_PAGES; ++page)
-    ReleaseTileBuffer(home->pageBackgrounds[page]);
+    ReleaseTilemapCells(home->pageBackgrounds[page]);
   ((RecordHomeControl *)&home->base.control)->release();
   if (home->sprites.files[0]) {
     FreeHeapLocked(home->sprites.files[0]);

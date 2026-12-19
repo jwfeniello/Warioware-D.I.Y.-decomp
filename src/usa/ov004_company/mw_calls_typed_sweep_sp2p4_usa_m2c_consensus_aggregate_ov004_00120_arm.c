@@ -6,7 +6,7 @@
 #define ResetMenuStorageMessage ov004_021ea0a4_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define gNoCallback target_020bfc00
 #define StartTutorial target_02034cdc
-#define LoadTileResourceAt target_02008fac
+#define CopyWholeTilemap target_02008fac
 #define gTutorialScript target_021cc990
 #define StartDisplayFade target_02012198
 #define gSound target_020ca010
@@ -39,7 +39,7 @@ s16 GetCompanyListSelection(void *, u8);
 s8 * GetMessageString(void *, s32);
 void RequestSceneMode(void *, s32);
 void PlayMusicOnce(void *, s32);
-void LoadTileResourceAt(void *, s32, void *);
+void CopyWholeTilemap(void *, s32, void *);
 void StartDisplayFade(void *, s32, s32, s32, u8);
 void StartTutorial(void *, s32, s32, s32);
 void SetMessageWindowText(void *, s32);
@@ -55,8 +55,8 @@ void ShowExplanationPicture(void *, s16, u8);
  * BG2, fades in over 8 frames with no callback, and starts screen fade
  * 0x159. */
 void ShowFadeTilemapControl_Fade159(CompanyScene *scene) {
-    LoadTileResourceAt(&gSubBg1, 0, &scene->resultTilemaps[1]);
-    LoadTileResourceAt(&gMainBg2, 0, &scene->resultTilemaps[8]);
+    CopyWholeTilemap(&gSubBg1, 0, &scene->resultTilemaps[1]);
+    CopyWholeTilemap(&gMainBg2, 0, &scene->resultTilemaps[8]);
     StartDisplayFade(&scene->fade, SCENE_FADE_IN, 8, 1, 1U);
     scene->fade.done = gNoCallback;
     PlayMusicOnce(&gSound, 0x159);
@@ -64,8 +64,8 @@ void ShowFadeTilemapControl_Fade159(CompanyScene *scene) {
 
 /* The same with resultTilemaps[2] and [9] and screen fade 0x15A. */
 void ShowFadeTilemapControl_Fade15A(CompanyScene *scene) {
-    LoadTileResourceAt(&gSubBg1, 0, &scene->resultTilemaps[2]);
-    LoadTileResourceAt(&gMainBg2, 0, &scene->resultTilemaps[9]);
+    CopyWholeTilemap(&gSubBg1, 0, &scene->resultTilemaps[2]);
+    CopyWholeTilemap(&gMainBg2, 0, &scene->resultTilemaps[9]);
     StartDisplayFade(&scene->fade, SCENE_FADE_IN, 8, 1, 1U);
     scene->fade.done = gNoCallback;
     PlayMusicOnce(&gSound, 0x15A);

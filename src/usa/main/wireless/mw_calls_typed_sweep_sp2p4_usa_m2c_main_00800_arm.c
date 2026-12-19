@@ -1,69 +1,72 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ComputeChannelMask main_0201c684_usa_m2c_sweep_sp2p4_volatile
-#define DestroyMemberAtE4 main_0201d6b4_usa_m2c_sweep_sp2p4_byte
-#define DestructChannelManager main_0201d6cc_usa_m2c_sweep_sp2p4_byte
-#define ChannelManagerDestructor main_0201d70c_usa_m2c_sweep_sp2p4_byte
-#define DestructMpSRMgr target_0201988c
-#define DoNothing_0201d68c target_0201d68c
-#define ShutDownMpSession target_0201db08
+#define GetMpDestMask main_0201c684_usa_m2c_sweep_sp2p4_volatile
+#define DestructMpScanBuffers main_0201d6b4_usa_m2c_sweep_sp2p4_byte
+#define DestructMpMgr main_0201d6cc_usa_m2c_sweep_sp2p4_byte
+#define DeleteMpMgr main_0201d70c_usa_m2c_sweep_sp2p4_byte
+#define DestructMpParentParam target_0201d68c
 #define OperatorDelete_02002878 target_02002878
-#define DoNothing_0201d6b0 target_0201d6b0
+#define DestructMpScanParam target_0201d6b0
+#define ShutDownMpSession target_0201db08
+#define DestructMpSRMgr target_0201988c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
+#include "wwdiy/multiplayer_calls.h"
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
- OperatorDelete_02002878();
- DestructMpSRMgr();
- DoNothing_0201d68c();
- DoNothing_0201d6b0();
- target_0201d6b4();
- ShutDownMpSession();
-extern M2C_UNK target_020c09d8;
+void OperatorDelete_02002878(void *memory);
+void DestructMpParentParam(void *parentParamSpace);
+void DestructMpScanParam(void *scanParamSpace);
+void *target_0201d6b4(unsigned char *scanBuffers);  /* DestructMpScanBuffers, below */
+extern void *target_020c09d8[];
+#define gMpMgrVtable target_020c09d8
 
-s32 ComputeChannelMask(void *arg0, s32 arg1, s32 arg2) {
-    s32 var_r0;
-    s32 var_r1;
-    s32 var_r2;
+/* The AIDs a packet really goes to, of the ones in `destMask`: a parent
+ * leaves out itself and the ones that are done, a child can only send to
+ * its parent. (myAid is read as volatile: a plain read compiles
+ * differently.) */
+int GetMpDestMask(const volatile MpSRMgr *manager, int destMask, int doneMask)
+{
+    int isParent;
 
-    var_r1 = arg1;
-    var_r2 = arg2;
-    if (VOL_FIELD(arg0, u8 *, 4) == 0) {
-        var_r0 = 1;
+    if (manager->myAid == MP_PARENT_AID) {
+        isParent = 1;
     } else {
-        var_r0 = 0;
+        isParent = 0;
     }
-    if (var_r0 != 0) {
-        var_r2 |= 1;
+    if (isParent != 0) {
+        doneMask |= 1 << MP_PARENT_AID;
     } else {
-        var_r1 = 1;
+        destMask = 1 << MP_PARENT_AID;
     }
-    return var_r1 & ~var_r2;
+    return destMask & ~doneMask;
 }
 
-void * DestroyMemberAtE4(void *arg0) {
-    DoNothing_0201d6b0(((void *)arg0) + 0xE4);
-    return arg0;
+/* The destructor of the session's scan buffers (MpMgr.scanBufferSpace up to
+ * scanParam): destroys the room for the scan parameters in it, which is
+ * empty work. */
+void *DestructMpScanBuffers(unsigned char *scanBuffers)
+{
+    DestructMpScanParam(scanBuffers + 0xE4);
+    return scanBuffers;
 }
 
-M2C_UNK ** DestructChannelManager(M2C_UNK **arg0) {
-    *arg0 = &target_020c09d8;
-    ShutDownMpSession();
-    target_0201d6b4(((void *)arg0) + 0x1B50);
-    DoNothing_0201d68c(((void *)arg0) + 0x19FC);
-    DestructMpSRMgr(((void *)arg0) + 0x38);
-    return arg0;
+/* CMpMgr's destructor: ends the session first, whatever it was doing. */
+MpMgr *DestructMpMgr(MpMgr *session)
+{
+    session->vtable = gMpMgrVtable;
+    ShutDownMpSession(session);
+    target_0201d6b4(session->scanBufferSpace);
+    DestructMpParentParam(session->parentParamBuffer);
+    DestructMpSRMgr(&session->sr);
+    return session;
 }
 
-M2C_UNK ** ChannelManagerDestructor(M2C_UNK **arg0) {
-    *arg0 = &target_020c09d8;
-    ShutDownMpSession();
-    target_0201d6b4(((void *)arg0) + 0x1B50);
-    DoNothing_0201d68c(((void *)arg0) + 0x19FC);
-    DestructMpSRMgr(((void *)arg0) + 0x38);
-    OperatorDelete_02002878(arg0);
-    return arg0;
+/* CMpMgr's deleting destructor. */
+MpMgr *DeleteMpMgr(MpMgr *session)
+{
+    session->vtable = gMpMgrVtable;
+    ShutDownMpSession(session);
+    target_0201d6b4(session->scanBufferSpace);
+    DestructMpParentParam(session->parentParamBuffer);
+    DestructMpSRMgr(&session->sr);
+    OperatorDelete_02002878(session);
+    return session;
 }
-

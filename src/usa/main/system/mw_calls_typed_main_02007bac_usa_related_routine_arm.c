@@ -3,7 +3,7 @@
 #define FindBlockPLTTAndInit target_02088554
 #define FreeHeapLocked target_0200274c
 #define MemCopy32 target_020955c4
-#define AllocDynamicBuffer target_02007994
+#define AllocPalette target_02007994
 #define AllocWithFlags target_02002730
 #define LoadPaletteData target_02007a08_a5
 /* NAMES END */
@@ -16,7 +16,7 @@ typedef unsigned char u8;
 s32 FreeHeapLocked();
 s32 FindBlockPLTTAndInit();
 s32 MemCopy32();
-extern s32 AllocDynamicBuffer();
+extern s32 AllocPalette();
 s32 AllocWithFlags();
 
 extern void LoadPaletteData(void *,int,int,int,unsigned);
@@ -53,7 +53,7 @@ u32 LoadPaletteFromMemory(PaletteBuffer *palette, NitroFileHeader *file, s32 dst
     paletteSize = pltt->size;
     if (limit > paletteSize) limit=paletteSize;
     if (palette->colors == 0) {
-        AllocDynamicBuffer(palette, limit >> 1);
+        AllocPalette(palette, limit >> 1);
     }
     LoadPaletteData(palette,dstOffset,pltt->colors,srcOffset,limit);
     if (copy != 0) {

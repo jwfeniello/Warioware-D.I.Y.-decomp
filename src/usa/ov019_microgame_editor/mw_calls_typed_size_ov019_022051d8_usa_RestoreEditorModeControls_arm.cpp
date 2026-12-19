@@ -5,10 +5,11 @@
 #define IsRuleLocked target_022064a0
 #define gNoCallback target_020bfc00
 #define gBgLayers target_021a0ad0
+#define gMicrogameEditorFolder target_0220f170
 #define SetRomDirectory target_0200136c
 #define LoadScreenTilemap target_02009380
 #define QueueTileLayerUpload target_020168f8
-#define SetEditorInputMode2 target_02204418
+#define SetEditorBgMode2 target_02204418
 #define FillTilemapSequence target_02009770
 #define DrawSpeedButtonLabels target_021f7084
 #define LoadEditorFrameTilemap target_021f80b0
@@ -16,12 +17,15 @@
 #define LoadEditorRegionModeTilemap target_021f8464
 #define IsRuleItemLocked target_02206510
 #define gSaveManagerHigh target_021cad24
+#define gLayerOrderScreenFile target_0220f334
+#define str_GTCEPri1_NSCR target_0220f344
+#define str_GTCEObject_NSCR target_0220f444
 #define FillTilemapRange target_02008e20
 #define SetSlideOutRight target_0200f520
 #define SetEntryAnimation target_02011960
 #define ReadRuleBits target_0202d690
 #define IsObjectRuleSlotUsed target_02030a34
-#define ClampUnsigned_021e389c target_021e389c
+#define ClampRuleValue target_021e389c
 #define HideInactiveEditorPanel target_021e9ca4
 #define DrawObjectRuleList target_021f6a54
 #define RefreshEditorArtNames target_021f6e88
@@ -39,7 +43,7 @@
 #define RefreshRowButtonLabels target_021ff8c8
 #define DrawEditorRegionPreviewBox target_022018bc
 #define ShowObjectInfoPanel target_02203568
-#define SetEditorInputMode1 target_022043bc
+#define SetEditorBgMode1 target_022043bc
 /* NAMES END */
 #include "generated/member_callback.h"
 typedef unsigned char u8;
@@ -56,10 +60,10 @@ extern MemberCallbackRecord gNoCallback;  /* the empty callback */
 extern u8 gBgLayers;   /* tile layer (probably main screen) */
 extern u8 target_021a0b0c;   /* tile layer of the label canvas */
 extern u8 gSaveManagerHigh;
-extern u8 target_0220f170;   /* the Menu/GTC background archive */
-extern u8 target_0220f334;   /* Menu/GTC tilemaps of the object-order view */
-extern u8 target_0220f344;
-extern u8 target_0220f444;   /* Menu/GTC tilemap of the object choice */
+extern u8 gMicrogameEditorFolder;   /* the Menu/GTC background archive */
+extern u8 gLayerOrderScreenFile;   /* Menu/GTC tilemaps of the object-order view */
+extern u8 str_GTCEPri1_NSCR;
+extern u8 str_GTCEObject_NSCR;   /* Menu/GTC tilemap of the object choice */
 void SetControlVisibility(void *, int visible);
 int SetRomDirectory(void *);
 int FillTilemapRange(void *, int);
@@ -71,7 +75,7 @@ int SetEntryAnimation(void *, int, int);
 int QueueTileLayerUpload(void *);
 int ReadRuleBits(void *, int, int);
 int IsObjectRuleSlotUsed(int, int, int);
-int ClampUnsigned_021e389c(int, int, int);
+int ClampRuleValue(int, int, int);
 int HideInactiveEditorPanel(void *);
 int DrawObjectRuleList(void *);
 int RefreshEditorArtNames(void *);
@@ -93,8 +97,8 @@ int RedrawEditorOptionButtons(void *);
 int RefreshRowButtonLabels(void *);
 int DrawEditorRegionPreviewBox(void *);
 int ShowObjectInfoPanel(void *);
-int SetEditorInputMode1(void *);
-int SetEditorInputMode2(void *);
+int SetEditorBgMode1(void *);
+int SetEditorBgMode2(void *);
 /* Returns 1 when the rule may not be edited (see the lock tests). */
 int IsRuleLocked(void *, int object, int rule);
 /* Returns 1 when the rule item may not be edited. */
@@ -158,7 +162,7 @@ extern "C" void RestoreEditorModeControls(MicrogameEditor *editor) {
     RefreshEditorObjectToolbar(editor, 1, 0, 0);
     return;
   case EDITOR_OBJECT_RULE:
-    SetEditorInputMode2(editor);
+    SetEditorBgMode2(editor);
     IsObjectRuleSlotUsed(EDITED_GAME, editor->object, editor->rule);
     SetMotionReverse(&editor->controls2AC8[2], 1);
     if (IsRuleLocked(editor, editor->chosenObject, editor->rule) == 0) {
@@ -175,7 +179,7 @@ extern "C" void RestoreEditorModeControls(MicrogameEditor *editor) {
     RefreshObjectSlotEditButtons(editor);
     return;
   case EDITOR_LAYER_ORDER:
-    SetEditorInputMode2(editor);
+    SetEditorBgMode2(editor);
     SetMotionReverse(&editor->sceneControlC84, 1);
     ((EditorFlags *)&editor->controls2AC8[29].inputFlags)->enabled = 1;
     ((EditorFlags *)&editor->controls2AC8[28].inputFlags)->enabled = 1;
@@ -184,17 +188,17 @@ extern "C" void RestoreEditorModeControls(MicrogameEditor *editor) {
     ((EditorFlags *)&editor->panel22F28.flags40)->enabled = 1;
     /* CONTROL_VISIBLE of panel22F28, in the shift form the code uses. */
     if (((u32)(editor->panel22F28.flags << 0x1C) >> 0x1F) != 0) {
-      SetRomDirectory(&target_0220f170);
-      LoadScreenTilemap(&gBgLayers, &target_0220f344, 0, 0);
+      SetRomDirectory(&gMicrogameEditorFolder);
+      LoadScreenTilemap(&gBgLayers, &str_GTCEPri1_NSCR, 0, 0);
       FillTilemapSequence(&target_021a0b0c, 3, 4, 0x1E1, 0x20, 5);
       return;
     }
-    SetRomDirectory(&target_0220f170);
-    LoadScreenTilemap(&gBgLayers, &target_0220f334, 0, 0);
+    SetRomDirectory(&gMicrogameEditorFolder);
+    LoadScreenTilemap(&gBgLayers, &gLayerOrderScreenFile, 0, 0);
     FillTilemapSequence(&target_021a0b0c, 3, 4, 0x1E1, 0x20, 5);
     return;
   case EDITOR_WIN_GROUP:
-    SetEditorInputMode2(editor);
+    SetEditorBgMode2(editor);
     ((EditorFlags *)&editor->controls2AC8[2].inputFlags)->enabled = 1;
     ((EditorFlags *)&editor->controls2AC8[6].inputFlags)->enabled =
         !(IsRuleItemLocked(editor, editor->object, editor->rule, editor->item));
@@ -207,7 +211,7 @@ extern "C" void RestoreEditorModeControls(MicrogameEditor *editor) {
     RefreshWinGroupToolbar(editor);
     return;
   default:
-    SetEditorInputMode1(editor);
+    SetEditorBgMode1(editor);
     SetMotionReverse(&editor->sceneControlC84, 1);
     ((EditorFlags *)&editor->controls2AC8[11].inputFlags)->enabled = 1;
     ((EditorFlags *)&editor->controls2AC8[9].inputFlags)->enabled = 1;
@@ -259,8 +263,8 @@ extern "C" void RestoreEditorModeControls(MicrogameEditor *editor) {
     case EDITOR_TARGET_OBJECT:
     case EDITOR_PICK_WIN_CONDITION:
       SetControlVisibility(&editor->objectPanel, 1);
-      SetRomDirectory(&target_0220f170);
-      LoadScreenTilemap(&gBgLayers, &target_0220f444, 0, 0);
+      SetRomDirectory(&gMicrogameEditorFolder);
+      LoadScreenTilemap(&gBgLayers, &str_GTCEObject_NSCR, 0, 0);
       FillTilemapRange(&target_021a0b0c, 0);
       ShowObjectInfoPanel(editor);
       HideInactiveEditorPanel(editor);
@@ -298,7 +302,7 @@ extern "C" void RestoreEditorModeControls(MicrogameEditor *editor) {
       return;
     /* A time: condition bits 4-11 pick one time or a range. */
     case EDITOR_TIME:
-      if (ClampUnsigned_021e389c(
+      if (ClampRuleValue(
               ReadRuleBits(&editor->editingRule.conditions[editor->conditionIndex], 4, 8),
               0, 1) == 0) {
         SetControlVisibility(&editor->timePanel, 1);

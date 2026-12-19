@@ -1,10 +1,21 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWCi_AC_GetNintendoShopWepKey ov030_0220ed10_usa_call
+#define DWCi_AC_GetPostalCode ov030_0220ed38_usa_call
+#define makeShopWepKey ov030_0220eebc_usa_call
+#define WDS_GetWorkAreaSize ov030_0220f58c_usa_body
+#define DWCi_AC_GetMemPtr target_0220c9b8
 #define MemCopyAsm target_020956d8
+#define decodeSSID target_0220edb8
+#define SOC_Startup target_0207aabc
 #define Copy32 target_02095540
 #define DGT_Hash1Reset target_0209986c
+#define MATH_MD5Update target_020998ac
 #define DGT_Hash1GetDigest_R target_02099974
 #define memcmp target_020a8d1c
 #define GetBeacon target_0220cc54
+#define DWCi_AC_CloseNetwork target_0220d794
+#define GetProgramaError target_0220d968
+#define MakeSOCConfig target_0220eae8
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -13,27 +24,27 @@ typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
 
-extern int target_0207aabc();
+extern int SOC_Startup();
 extern int Copy32();
 extern int MemCopyAsm();
 extern int DGT_Hash1Reset();
-extern int target_020998ac();
+extern int MATH_MD5Update();
 extern int DGT_Hash1GetDigest_R();
 extern int memcmp();
-extern int target_0220c9b8();
+extern int DWCi_AC_GetMemPtr();
 extern int target_0220ca70();
 extern int target_0220ca8c();
 extern int target_0220cab0();
 extern int target_0220cac4();
 extern int GetBeacon();
-extern int target_0220d794();
+extern int DWCi_AC_CloseNetwork();
 extern int target_0220d918();
-extern int target_0220d968();
+extern int GetProgramaError();
 extern int target_0220d9ac();
 extern int target_0220d9b4();
 extern int target_0220d9d0();
-extern int target_0220eae8();
-extern int target_0220edb8();
+extern int MakeSOCConfig();
+extern int decodeSSID();
 extern int target_0220eebc();
 extern int target_02212560();
 
@@ -65,7 +76,7 @@ int  ov030_0220c7c4_usa_call(int a1, int a2)
 {
   int v4;
 
-  v4 = target_0220c9b8(16);
+  v4 = DWCi_AC_GetMemPtr(16);
   return Copy32(a2, v4 + (a1 << 8), 240);
 }
 
@@ -74,7 +85,7 @@ int  ov030_0220c7f0_usa_call(int a1, int a2)
   int v4;
   int v5;
 
-  v4 = target_0220c9b8(1);
+  v4 = DWCi_AC_GetMemPtr(1);
   v5 = *(unsigned char *)(v4 + 8);
   if ( (v5 & a1) != 0 )
     return 0;
@@ -87,7 +98,7 @@ int  ov030_0220ca8c_usa_call(int a1)
   int v2;
   int result;
 
-  v2 = target_0220c9b8(1);
+  v2 = DWCi_AC_GetMemPtr(1);
   *(u32 *)(v2 + 12) = a1;
   result = target_0220ca70();
   *(u8 *)(v2 + 10) = result;
@@ -107,7 +118,7 @@ int  ov030_0220d1d0_usa_call(short *a1)
   int v3;
   int v4;
 
-  result = target_0220c9b8(16);
+  result = DWCi_AC_GetMemPtr(16);
   v3 = *a1;
   if ( v3 == 5 )
   {
@@ -150,8 +161,8 @@ int ov030_0220d8f4_usa_call()
 {
   int v0;
 
-  v0 = target_0220c9b8(1);
-  if ( target_0220d794((u8 *)(v0 + 10)) == 1 )
+  v0 = DWCi_AC_GetMemPtr(1);
+  if ( DWCi_AC_CloseNetwork((u8 *)(v0 + 10)) == 1 )
     return 18;
   else
     return 17;
@@ -162,10 +173,10 @@ int ov030_0220d918_usa_call()
   int v0;
   int v1;
 
-  v0 = target_0220c9b8(1);
+  v0 = DWCi_AC_GetMemPtr(1);
   v1 = target_0220cab0();
   if ( v1 < 4 )
-    return target_0220d968();
+    return GetProgramaError();
   if ( v1 < 5 )
     return target_0220d9ac();
   if ( v1 == 5 )
@@ -183,11 +194,11 @@ int  ov030_0220e918_usa_call(int a1)
   int v2;
   int v3;
 
-  v2 = target_0220c9b8(1);
-  v3 = target_0220c9b8(4);
-  target_0220eae8(v2, a1, v3);
+  v2 = DWCi_AC_GetMemPtr(1);
+  v3 = DWCi_AC_GetMemPtr(4);
+  MakeSOCConfig(v2, a1, v3);
   *(u32 *)0x21cd944u = 4;
-  if ( target_0207aabc(v3) == 0 )
+  if ( SOC_Startup(v3) == 0 )
     return 12;
   target_0220ca8c(2);
   return 17;
@@ -197,7 +208,7 @@ int ov030_0220ea0c_usa_call()
 {
   int v0;
 
-  v0 = target_0220c9b8(8);
+  v0 = DWCi_AC_GetMemPtr(8);
   if ( target_02212560(v0) == 0 )
     return 14;
   target_0220ca8c(3);
@@ -210,40 +221,40 @@ int  ov030_0220eaa4_usa_call(int a1)
   return 16;
 }
 
-int  ov030_0220ed10_usa_call(int a1, int a2)
+int  DWCi_AC_GetNintendoShopWepKey(int a1, int a2)
 {
   u8 v4[24];
 
-  target_0220edb8(a1, v4);
+  decodeSSID(a1, v4);
   return target_0220eebc(v4, a2);
 }
 
-int  ov030_0220ed38_usa_call(int a1, int a2)
+int  DWCi_AC_GetPostalCode(int a1, int a2)
 {
   int result;
   u8 v4[8];
   u8 v5[16];
 
-  target_0220edb8(a1, v4);
+  decodeSSID(a1, v4);
   result = memcmp(v4, 0x224f240u, 8);
   if ( result == 0 )
     return MemCopyAsm(v5, a2, 10);
   return result;
 }
 
-int  ov030_0220eebc_usa_call(int a1, int a2)
+int  makeShopWepKey(int a1, int a2)
 {
   u8 v5[3];
   u8 v6[17];
   u8 v7[88];
 
   DGT_Hash1Reset(v7);
-  target_020998ac(v7, a1, 24);
+  MATH_MD5Update(v7, a1, 24);
   DGT_Hash1GetDigest_R(v5, v7);
   return MemCopyAsm(v6, a2, 13);
 }
 
-u32 ov030_0220f58c_usa_body(void)
+u32 WDS_GetWorkAreaSize(void)
 {
     return 0x1da0u;
 }

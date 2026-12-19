@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateShelfButtons ov005_021fcf48_usa_graphics_state
-#define gSaveWorkBuffer target_021a5d24
 #define SetFooterButton target_0220185c
+#define gSaveWorkBuffer target_021a5d24
 #define IsCreationFromThisSave target_0202878c
 #define IsCreationHeaderValid target_0202da58
 #define GetShelfItemBit0 target_020400d8

@@ -8,7 +8,7 @@
 #include "wwdiy/widget.h"
 typedef unsigned char u8;
 extern "C" {
-/* data_020c04cc "Data", the directory of the message files (probably);
+/* str_Data "Data", the directory of the message files (probably);
  * data_020c03d8 the file names of the MESSAGE_BANKS banks. */
 extern const char target_020c04cc[], *gMessageBankFileNames[];
 void SetRomDirectory(const char *), FreeMessageBank(MessageBank *, int);

@@ -5,13 +5,16 @@
 #define ConstructDisplayContainerB target_0200feb4
 #define ConstructSpriteB target_02011758
 #define ConstructSceneBase target_02035084
-#define InitSoundHandle target_02005b54
+#define ConstructSoundPlayer target_02005b54
 #define DestructTilemap target_02008c44
 #define ConstructStaffCaption target_021de4e0
 #define ConstructTilemap target_02008c18
+#define vtable_CStaff_021e5e98 target_021e5e98
+#define vtable_CStaff target_021e5ef8
+#define vtable_CStaff_021e5f68 target_021e5f68
 #define ConstructDisplayFade target_02011f90
 #define ConstructTask target_0200138c
-#define ClearSequenceCounter target_02001c34
+#define ClearStepSequence target_02001c34
 /* NAMES END */
 #include "wwdiy/staff_roll.h"
 
@@ -19,11 +22,11 @@
  * base's from; 021e5e98 the scene's, 021e5ef8 its control's and 021e5f68
  * its virtual base's. */
 extern int target_021e5bd4;
-extern int target_021e5e98;
-extern int target_021e5ef8;
-extern int target_021e5f68;
+extern int vtable_CStaff_021e5e98;
+extern int vtable_CStaff;
+extern int vtable_CStaff_021e5f68;
 int DestructSprite(void *);
-void *InitSoundHandle(void *);
+void *ConstructSoundPlayer(void *);
 void *DestructTilemap(void *);
 void *ConstructDisplayContainerB(void *);
 void *ConstructSpriteB(void *);
@@ -31,7 +34,7 @@ void *ConstructDisplayFade(void *);
 void *ConstructSceneBase(void *, void *);
 void *ConstructStaffCaption(void *);
 void ConstructTask(void *);
-void ClearSequenceCounter(void *);
+void ClearStepSequence(void *);
 void ConstructTilemap(void *);
 void ConstructArrayElements(void *, int, int, void *, void *);
 
@@ -49,9 +52,9 @@ StaffRoll *ConstructStaffRoll(StaffRoll *scene) {
 
     ConstructTask(&scene->virtualBaseVtable);
     ConstructSceneBase(scene, &target_021e5bd4);
-    scene->base.vtable = &target_021e5e98;
-    scene->virtualBaseVtable = &target_021e5f68;
-    scene->base.control.vtable = &target_021e5ef8;
+    scene->base.vtable = &vtable_CStaff_021e5e98;
+    scene->virtualBaseVtable = &vtable_CStaff_021e5f68;
+    scene->base.control.vtable = &vtable_CStaff;
     ConstructArrayElements(scene->boardOff, STAFF_COLORS, TILEMAP_SIZE, ConstructTilemap, DestructTilemap);
     ConstructArrayElements(scene->boardOn, STAFF_COLORS, TILEMAP_SIZE, ConstructTilemap, DestructTilemap);
     ConstructDisplayContainerB(&scene->pauseButtonList);
@@ -75,9 +78,9 @@ StaffRoll *ConstructStaffRoll(StaffRoll *scene) {
     ConstructDisplayFade(&scene->fade);
     ConstructStaffCaption(&scene->captions[0]);
     ConstructStaffCaption(&scene->captions[1]);
-    ClearSequenceCounter(&scene->sequence);
-    InitSoundHandle(scene->sounds[0]);
-    InitSoundHandle(scene->sounds[1]);
+    ClearStepSequence(&scene->sequence);
+    ConstructSoundPlayer(scene->sounds[0]);
+    ConstructSoundPlayer(scene->sounds[1]);
     i = 0;
     scene->sprites.files[0] = 0;
     scene->sprites.files[1] = 0;

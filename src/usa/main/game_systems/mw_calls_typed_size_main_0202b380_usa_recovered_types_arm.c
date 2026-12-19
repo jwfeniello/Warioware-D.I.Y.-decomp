@@ -3,12 +3,13 @@
 #define ResetWorkGame target_020308a0
 #define ResetWorkRecord target_02032028
 #define ResetWorkComic target_020321e4
+#define CountShippedJobOrLesson_bss_021a33ec target_021a33ec
 /* NAMES END */
 #include "wwdiy/save.h"
 
 /* The code reaches the save manager (data_021a2d24) through two addresses
  * inside it, which the build links as symbols of their own. */
-#define gSaveCounters06c8 target_021a33ec  /* gSaveManager.record.jobsShipped (0x6c8) */
+#define gSaveCounters06c8 CountShippedJobOrLesson_bss_021a33ec  /* gSaveManager.record.jobsShipped (0x6c8) */
 #define gSaveManagerHigh target_021cad24  /* gSaveManager + 0x28000 */
 #define SAVE_MANAGER_HIGH 0x28000
 extern unsigned gSaveCounters06c8[SAVE_KINDS];

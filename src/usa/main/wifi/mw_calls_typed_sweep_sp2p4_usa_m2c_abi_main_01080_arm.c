@@ -1,67 +1,61 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ClearTransferState main_0202570c_usa_m2c_abi_sweep_sp2p4_natural
-#define SetWorkerBusyFlagChecked main_020257b8_usa_m2c_abi_sweep_sp2p4_natural
+#define OnNdCallDone main_0202570c_usa_m2c_abi_sweep_sp2p4_natural
+#define OnNdCleanupDone main_020257b8_usa_m2c_abi_sweep_sp2p4_natural
 #define TransferAssertFailed target_02020b8c
 #define gTransferWorkerHolder target_021a2b38
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
+#include "wwdiy/transfer_calls.h"
 
-M2C_UNK TransferAssertFailed();
-extern void **gTransferWorkerHolder;
+/* The download library's callback: a call has ended. Keeps its kind and
+ * result for UpdateNdOperation; ignored when no call waits. */
+void OnNdCallDone(int call, int result)
+{
+    TransferWorker *worker = *gTransferWorkerHolder;
 
-void ClearTransferState(s32 arg0, s32 arg1) {
-    void *temp_r4;
-
-    temp_r4 = *gTransferWorkerHolder;
-    if (temp_r4 == NULL) {
+    if (worker == 0) {
         return;
     }
-    if (M2C_FIELD(temp_r4, u8 *, 0xFDE) != 0) {
+    if (worker->ndDone != 0) {
         return;
     }
-    if (M2C_FIELD(temp_r4, u8 *, 0xFDD) == 0) {
+    if (worker->ndBusy == 0) {
         return;
     }
-    if (temp_r4 == NULL) {
+    if (worker == 0) {
         TransferAssertFailed(0x1BDC);
     }
-    if (M2C_FIELD(temp_r4, u8 *, 0) == 0) {
+    if (worker->initialized == 0) {
         TransferAssertFailed(0x1BDD);
     }
-    if (M2C_FIELD(temp_r4, u8 *, 0xFDD) == 0) {
+    if (worker->ndBusy == 0) {
         TransferAssertFailed(0x1BDE);
     }
-    if (M2C_FIELD(temp_r4, u8 *, 0xFDE) != 0) {
+    if (worker->ndDone != 0) {
         TransferAssertFailed(0x1BDF);
     }
-    M2C_FIELD(temp_r4, u8 *, 0xFDE) = 1U;
-    M2C_FIELD(temp_r4, s32 *, 0xFE0) = arg0;
-    M2C_FIELD(temp_r4, s32 *, 0xFE4) = arg1;
+    worker->ndDone = 1;
+    worker->ndCall = call;
+    worker->ndResult = result;
 }
 
-void SetWorkerBusyFlagChecked(void) {
-    void *temp_r4;
+/* The download library's callback: its cleanup has ended. */
+void OnNdCleanupDone(void)
+{
+    TransferWorker *worker = *gTransferWorkerHolder;
 
-    temp_r4 = *gTransferWorkerHolder;
-    if (temp_r4 == NULL) {
+    if (worker == 0) {
         TransferAssertFailed(0x1BF0);
     }
-    if (M2C_FIELD(temp_r4, u8 *, 0) == 0) {
+    if (worker->initialized == 0) {
         TransferAssertFailed(0x1BF1);
     }
-    if (M2C_FIELD(temp_r4, u8 *, 0xFE8) == 0) {
+    if (worker->ndCleanupBusy == 0) {
         TransferAssertFailed(0x1BF2);
     }
-    if (M2C_FIELD(temp_r4, u8 *, 0xFE9) != 0) {
+    if (worker->ndCleanupDone != 0) {
         TransferAssertFailed(0x1BF3);
     }
-    if (temp_r4 != NULL) {
-        M2C_FIELD(temp_r4, u8 *, 0xFE9) = 1U;
+    if (worker != 0) {
+        worker->ndCleanupDone = 1;
     }
 }
-

@@ -1,3 +1,12 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ghiDoLookupPending main_0205bfe0_usa_m2c_abi_sweep_sp2p4_natural
+#define ghiDoWaiting main_0205c7e8_usa_m2c_abi_sweep_sp2p4_natural
+#define str_application_dime target_020c4504
+#define str_multipart_form_data_boundary_Qr4G823s23d_7d118e0 target_020c4518
+#define str_text_xml target_020c455c
+#define str_application_x_www_form_urlencoded target_020c4568
+#define GSISocketSelect target_02050204
+/* NAMES END */
 
 typedef int s32;
 typedef unsigned char u8;
@@ -7,12 +16,12 @@ typedef s32 M2C_UNK;
 
 M2C_UNK target_020574bc();
 extern u8 target_020c4500;
-extern u8 target_020c4504;
-extern u8 target_020c4518;
-extern u8 target_020c455c;
-extern u8 target_020c4568;
+extern u8 str_application_dime;
+extern u8 str_multipart_form_data_boundary_Qr4G823s23d_7d118e0;
+extern u8 str_text_xml;
+extern u8 str_application_x_www_form_urlencoded;
 s32 target_020501f4();
-s32 target_02050204();
+s32 GSISocketSelect();
 s32 target_020505d0();
 
 u8 * main_0205a75c_usa_m2c_abi_sweep_sp2p4_natural(void *arg0) {
@@ -23,18 +32,18 @@ u8 * main_0205a75c_usa_m2c_abi_sweep_sp2p4_natural(void *arg0) {
         return &target_020c4500;
     }
     if (M2C_FIELD(temp_r1, s32 *, 0x14) != 0) {
-        return &target_020c4504;
+        return &str_application_dime;
     }
     if (M2C_FIELD(temp_r1, s32 *, 0xC) != 0) {
-        return &target_020c4518;
+        return &str_multipart_form_data_boundary_Qr4G823s23d_7d118e0;
     }
     if (M2C_FIELD(temp_r1, s32 *, 0x10) != 0) {
-        return &target_020c455c;
+        return &str_text_xml;
     }
-    return &target_020c4568;
+    return &str_application_x_www_form_urlencoded;
 }
 
-void main_0205bfe0_usa_m2c_abi_sweep_sp2p4_natural(void *arg0) {
+void ghiDoLookupPending(void *arg0) {
     s32 temp_r0;
 
     temp_r0 = target_020505d0(M2C_FIELD(arg0, s32 *, 0x1B0));
@@ -55,13 +64,13 @@ void main_0205bfe0_usa_m2c_abi_sweep_sp2p4_natural(void *arg0) {
     target_020574bc(arg0, NULL, NULL);
 }
 
-void main_0205c7e8_usa_m2c_abi_sweep_sp2p4_natural(void *arg0) {
+void ghiDoWaiting(void *arg0) {
     s32 sp4;
     s32 sp0;
     s32 temp_r0;
     s32 var_r0;
 
-    temp_r0 = target_02050204(M2C_FIELD(arg0, s32 *, 0x4C), &sp4, NULL, &sp0);
+    temp_r0 = GSISocketSelect(M2C_FIELD(arg0, s32 *, 0x4C), &sp4, NULL, &sp0);
     if ((temp_r0 == -1) || ((temp_r0 == 1) && (sp0 != 0))) {
         M2C_FIELD(arg0, s32 *, 0x120) = 1;
         M2C_FIELD(arg0, s32 *, 0x3C) = 5;

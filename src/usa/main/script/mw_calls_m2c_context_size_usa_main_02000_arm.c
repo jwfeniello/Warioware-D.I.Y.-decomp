@@ -9,14 +9,14 @@
 #define ReleaseScriptSlot target_0204ca2c
 #define gTouchInput target_020c97d8
 #define GetTouchPosition target_020059b4
-#define GetInputStateByte811 target_020059e0
+#define WasTouchReleased target_020059e0
 #define StartTutorialFile target_02034c58
 #define StopTutorialScript target_02034e08
 #define ReturnFromTutorialFile target_0203502c
 /* NAMES END */
 #include "wwdiy/event_script.h"
 
-int GetInputStateByte811();        /* the pen was just lifted */
+int WasTouchReleased();        /* the pen was just lifted */
 void StartTutorialFile();
 void StopTutorialScript();
 void CallTutorialFile();
@@ -103,7 +103,7 @@ int ScriptCmdWaitRelease(EventProc *proc) {
     ReadScriptS32(proc, &slot, &gScriptOperands);
     if ((slot >= 0) && (slot < EVENT_PROC_SLOTS - 1)) {
         ReleaseScriptSlot((int)proc, slot);
-        if (GetInputStateByte811(&gTouchInput) != 0) {
+        if (WasTouchReleased(&gTouchInput) != 0) {
             proc->list.flags21 = (unsigned char)(proc->list.flags21 & ~1);
         }
     }

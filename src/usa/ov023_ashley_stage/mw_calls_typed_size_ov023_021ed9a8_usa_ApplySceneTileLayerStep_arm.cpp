@@ -3,7 +3,7 @@
 #define gScreens target_020c94f4
 #define QueueCanvasToVram target_01ff87cc
 #define LoadPaletteFile target_02007a58
-#define LoadTileResourceAt target_02008fac
+#define CopyWholeTilemap target_02008fac
 #define SetRomDirectory target_0200136c
 #define gMainBg1 target_021a0ae4
 #define gSubBg1 target_021a0b34
@@ -32,7 +32,7 @@ extern "C" void ShowAshleyFilmNoiseStep(AshleyStage *stage, int ticks, AshleySte
                                    6 * PALETTE_ROW_BYTES);
           QueueCanvasToVram(&stage->demoImages[gAshleyMainDemoPictures[picture].characters],
                             TARGET_MAIN_BG1, 0);
-          LoadTileResourceAt(&gMainBg1, 0, &stage->mainDemoScreens[picture]);
+          CopyWholeTilemap(&gMainBg1, 0, &stage->mainDemoScreens[picture]);
           gScreens[SCREEN_MAIN].layers |= SCREEN_LAYER_BG1;
           stage->shownMainBg1 = picture;
         }
@@ -48,7 +48,7 @@ extern "C" void ShowAshleyFilmNoiseStep(AshleyStage *stage, int ticks, AshleySte
                                    6 * PALETTE_ROW_BYTES);
           QueueCanvasToVram(&stage->demoImages[gAshleySubDemoPictures[picture].characters],
                             TARGET_SUB_BG1, 0);
-          LoadTileResourceAt(&gSubBg1, 0, &stage->subDemoScreens[picture]);
+          CopyWholeTilemap(&gSubBg1, 0, &stage->subDemoScreens[picture]);
           gScreens[SCREEN_SUB].layers |= SCREEN_LAYER_BG1;
           stage->shownSubBg1 = picture;
         }

@@ -13,10 +13,12 @@
 #define InitTempoTiming target_020346e8
 #define ClearMotion target_0200d814
 #define PushShownMotionKeyframe target_0200d75c
-#define StartAnimationSimple target_0200d730
+#define PushAnimationChangeKeyframe target_0200d730
 #define gMusicEditSong target_021a2c50
 #define gMusicEditPatternIndex target_021a2bac
+#define gMusicEditorMode target_020c0b57
 #define gNoCallback target_020bfc00
+#define gNoteEditorCallbacks target_02207820
 #define StartAnimatedSoundNotes target_021ec0dc
 #define FillCanvas target_01ff8398
 #define DrawDashedCanvasRectangle target_02013820
@@ -32,13 +34,13 @@
 #define ShowTimedBarText target_0203956c
 #define CopyTilemapRectangle target_0200906c
 #define NNS_SndPlayerSetVolume target_0208c368
-#define GetSampledValueByte target_02018490
+#define GetSungNote target_02018490
 #define RandomRangeInclusive_01ff80b4 target_01ff80b4
 #define RefreshScoreNoteSprites target_021ea7ec
 #define RefreshPatternOverview target_021eac94
 #define PlayMelodicTrackNote target_021eb994
 #define PlayDrumTrackNote target_021ebb68
-#define StopSoundHandle_02005be0 target_02005be0
+#define StopSoundPlayer target_02005be0
 #define UpdateMicPitchLevel target_02018410
 #define DrawNextMessageGlyph target_02039198
 #define UpdatePromptPaletteCycle target_020378f8
@@ -47,6 +49,8 @@
 #define IncrementCounter target_02039d4c
 #define gLid target_021a2b3c
 #define gEditLock target_021a2c24
+#define gMusicEditOption target_021a2c40
+#define gMusicEditTempo target_020c0b60
 #define gScreens target_020c94f4
 #define gBgLayers target_021a0ad0
 #define gMessageBank target_021a2760
@@ -95,15 +99,15 @@ int GetMessageString(void *, int);
 void ShowTimedBarText(void *, int, int);
 void CopyTilemapRectangle(void *, int, int, int, int, void *, int, int);
 void NNS_SndPlayerSetVolume(void *, int);
-int GetSampledValueByte(void *, int);
+int GetSungNote(void *, int);
 int RandomRangeInclusive_01ff80b4(void *, int, int);
 void RefreshScoreNoteSprites(void *);
 void RefreshPatternOverview(void *);
 void PlayMelodicTrackNote(void *, int, int, int, int, int);
 void PlayDrumTrackNote(void *, int, int, int, int);
-void StartAnimationSimple(void *, int, int);
+void PushAnimationChangeKeyframe(void *, int, int);
 u16 *GetTouchHistoryEntry(void *, int);
-void StopSoundHandle_02005be0(void *, int);
+void StopSoundPlayer(void *, int);
 void UpdateMicPitchLevel(void *);
 void DrawNextMessageGlyph(void *);
 void UpdatePromptPaletteCycle(void *, int, s32);
@@ -114,16 +118,16 @@ void IncrementCounter(void *, int);
 extern u8 gLid[];
 extern s32 gEditLock;
 extern s32 gMusicEditTrack; /* 0-3 melodic, 4 rhythm */
-extern s32 target_021a2c40;
+extern s32 gMusicEditOption;
 extern MusicSong *gMusicEditSong;
 extern s32 gMusicEditPatternIndex;
 extern u8 *target_021a2c4c;
-extern s32 target_020c0b60;
-extern u8 target_020c0b57;
+extern s32 gMusicEditTempo;
+extern u8 gMusicEditorMode;
 extern u8 gKeyInput[];
 extern u8 gScreens[];
 extern Pair gNoCallback;
-extern u8 target_02207820[];
+extern u8 gNoteEditorCallbacks[];
 extern u8 target_0219f010[];
 extern u8 gBgLayers[];
 extern u8 gMessageBank[];
@@ -158,7 +162,7 @@ extern u8 gTouchInput[];
     *(u32 *)(editor + 0x94) = gNoCallback.a;    \
     *(u32 *)(editor + 0x98) = gNoCallback.b;    \
   } while (0)
-#define PICK(a, b, c) (MODE() == 3 ? (a) : (target_021a2c40 == 1 ? (b) : (c)))
+#define PICK(a, b, c) (MODE() == 3 ? (a) : (gMusicEditOption == 1 ? (b) : (c)))
 
 /* Per-frame update of the pattern editor. Applies volume changes, scrolls
  * the score page or changes track from the d-pad, and while a pattern plays
@@ -308,8 +312,8 @@ extern "C" void UpdateNoteEditorFrame(u8 *editor) {
                 *(s32 *)(e + 0x22368) = 0x200;
                 SetControlVisibility(e + 0x221ec, 1);
                 *(s16 *)(e + 0x22358) = flags | 8;
-                *(s32 *)(editor + 0x94) = *(s32 *)(target_02207820 + 0x278);
-                *(s32 *)(editor + 0x98) = *(s32 *)(target_02207820 + 0x27c) - 0x70;
+                *(s32 *)(editor + 0x94) = *(s32 *)(gNoteEditorCallbacks + 0x278);
+                *(s32 *)(editor + 0x98) = *(s32 *)(gNoteEditorCallbacks + 0x27c) - 0x70;
               }
             }
           }
@@ -346,7 +350,7 @@ extern "C" void UpdateNoteEditorFrame(u8 *editor) {
             SetControlVisibility(editor + 0x6214 + (k + 0x2c) * 0x170, 0);
           }
           if (MODE() == 3 && gMusicEditTrack != 4) {
-            s32 pick = GetSampledValueByte(editor + 0x2bf78, 8);
+            s32 pick = GetSungNote(editor + 0x2bf78, 8);
             if (pick != 0) {
               pick -= 0x2b; /* to a note slot 0-24 */
               ClampInt_021de4e0(&pick, 0, 0x18);
@@ -377,7 +381,7 @@ extern "C" void UpdateNoteEditorFrame(u8 *editor) {
             if (MODE() == 3 && gMusicEditTrack == i) {
               continue;
             }
-            if (target_020c0b57 != 0 && B(0x2be68) == 0 && gMusicEditTrack != i) {
+            if (gMusicEditorMode != 0 && B(0x2be68) == 0 && gMusicEditTrack != i) {
               continue;
             }
             u8 *icon = editor + 0x6214 + (i + 0x2c) * 0x170;
@@ -398,7 +402,7 @@ extern "C" void UpdateNoteEditorFrame(u8 *editor) {
                               (s16)(gMusicEditTrack * 2 + 0x32));
             }
           }
-          if (target_020c0b57 == 0 || B(0x2be68) != 0 || gMusicEditTrack == 4) {
+          if (gMusicEditorMode == 0 || B(0x2be68) != 0 || gMusicEditTrack == 4) {
             for (int i = 0; i < 4; i++) {
               s8 v = (s8)EDIT_DRUM(i, STEP());
               if (v == MUSIC_NO_NOTE) {
@@ -420,8 +424,8 @@ extern "C" void UpdateNoteEditorFrame(u8 *editor) {
             s16 label = PICK(0x96, 0x93, 0x90);
             SetEntryAnimation(editor + 0x64f4, 0, PICK(6, 3, 0) + 2);
             ClearMotion(editor + 0x6518);
-            StartAnimationSimple(editor + 0x6518, 0, -1);
-            StartAnimationSimple(editor + 0x6518, 9, label);
+            PushAnimationChangeKeyframe(editor + 0x6518, 0, -1);
+            PushAnimationChangeKeyframe(editor + 0x6518, 9, label);
           }
         }
       }
@@ -433,7 +437,7 @@ extern "C" void UpdateNoteEditorFrame(u8 *editor) {
     if (GetTouchHistoryEntry(gTouchInput, 0)[0] == x) {
       u16 y = GetTouchHistoryEntry(gTouchInput, 12)[1];
       if (GetTouchHistoryEntry(gTouchInput, 0)[1] == y) {
-        StopSoundHandle_02005be0(editor + 0x23484, 0);
+        StopSoundPlayer(editor + 0x23484, 0);
       }
     }
   }
@@ -451,5 +455,5 @@ extern "C" void UpdateNoteEditorFrame(u8 *editor) {
       *(u32 *)(q + 4) = *(u32 *)(q + 4) + 1;
     }
   }
-  IncrementCounter(editor, target_020c0b60 != -1);
+  IncrementCounter(editor, gMusicEditTempo != -1);
 }

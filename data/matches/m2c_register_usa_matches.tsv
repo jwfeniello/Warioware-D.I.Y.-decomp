@@ -13,4 +13,4 @@ usa	ov030	func_ov030_0223d224	0x223d224	arm	36	ov030_0223d224_usa_m2c_register
 usa	ov030	func_ov030_0223d248	0x223d248	arm	32	ov030_0223d248_usa_m2c_register
 usa	ov030	func_ov030_0223d0e4	0x223d0e4	arm	208	ov030_0223d0e4_usa_m2c_register
 usa	ov030	func_ov030_0223d1e0	0x223d1e0	arm	36	ov030_0223d1e0_usa_m2c_register
-usa	ov030	func_ov030_0223df34	0x223df34	arm	52	ov030_0223df34_usa_m2c_register
+usa	ov030	usbap_startScan	0x223df34	arm	52	ov030_0223df34_usa_m2c_register

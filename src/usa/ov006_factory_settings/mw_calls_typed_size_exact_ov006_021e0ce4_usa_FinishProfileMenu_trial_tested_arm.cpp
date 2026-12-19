@@ -5,7 +5,7 @@
 #define gSaveManager target_021a2d24
 #define WriteSaveAndWait target_0202c25c
 #define RequestSceneMode target_02002298
-#define ResetMenuSoundState target_02005f8c
+#define StopMusic target_02005f8c
 /* NAMES END */
 #include "wwdiy/factory_settings.h"
 #include "wwdiy/save.h"
@@ -21,12 +21,13 @@ struct SaveRecord2000 {
 };
 extern SaveRecord2000 gSaveRecord2000;
 void WriteSaveAndWait(SaveManager *);
-void RequestSceneMode(void *manager, int mode), ResetMenuSoundState(u8 *, int);
+void RequestSceneMode(void *manager, int mode), StopMusic(u8 *, int);
 }
 #define SCENE_MODE_32 32
 
 /* Marks the save dirty and writes it. Inlined as in the retail code. */
 #pragma always_inline on
+/* Sets the flag that the save must be written and, if set, writes it. */
 static inline void markChanged(signed char flag) {
   gSaveManagerHigh.dirty = flag;
   if (gSaveManagerHigh.dirty)
@@ -42,5 +43,5 @@ extern "C" void LeaveFactoryForMode32(FactoryScene *scene) {
     markChanged(1);
   }
   RequestSceneMode(scene->base.manager, SCENE_MODE_32);
-  ResetMenuSoundState(gSound, 16);
+  StopMusic(gSound, 16);
 }

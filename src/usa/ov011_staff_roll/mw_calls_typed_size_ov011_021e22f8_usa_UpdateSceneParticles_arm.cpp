@@ -1,11 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateStaffBurstParticles ov011_021e22f8_usa_UpdateSceneParticles
 #define SetControlVisibility target_0200ea20
-#define SetSpritePosition_021e0318 target_021e0318
+#define SetStaffSpritePosition target_021e0318
 /* NAMES END */
 #include "wwdiy/staff_roll.h"
 extern "C" {
-void SetSpritePosition_021e0318(MenuSprite *, short, short), SetControlVisibility(void *, int);
+void SetStaffSpritePosition(MenuSprite *, short, short), SetControlVisibility(void *, int);
 }
 
 /* Particle i, addressed from the scene each time as the retail code does. */
@@ -26,7 +26,7 @@ extern "C" void UpdateStaffBurstParticles(StaffRoll *scene) {
     short x = PARTICLE.x >> 12;
     short y = PARTICLE.y >> 12;
     MenuSprite *sprite = &scene->sparks[i + STAFF_SPARKS]; /* burstSprites[i] */
-    SetSpritePosition_021e0318(sprite, x, y);
+    SetStaffSpritePosition(sprite, x, y);
     SetControlVisibility(sprite, 1);
     if (++PARTICLE.frames >= STAFF_PARTICLE_FRAMES || x < -8 || x > 256 + 8 ||
         y < -8 || y > 192 + 8) {

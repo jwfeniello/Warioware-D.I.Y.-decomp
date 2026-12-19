@@ -15,6 +15,7 @@ void CallWithStoredByte_021e7b54(CompanyScene *scene, MenuSprite *sprite) {
     ShowButtonStateAndPlaySound((s32) scene, sprite, scene->barAnimation, 0, 0);
 }
 
+/* The second copy. */
 void CallWithStoredByte_021e7a94(CompanyScene *scene, MenuSprite *sprite) {
     ShowButtonStateAndPlaySound((s32) scene, sprite, scene->barAnimation, 0, 0);
 }

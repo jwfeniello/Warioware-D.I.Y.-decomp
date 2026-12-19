@@ -5,6 +5,7 @@
 #define gGraphicsLastTool target_020c0b5c
 #define gGraphicsEditColor target_021a2b78
 #define gGraphicsColorPage target_021a2bb4
+#define gWorkCreation target_021b5d24
 #define FreeSavedCreationCopy target_0202b2c0
 #define KeepSavedCreationCopy target_0202b26c
 #define LoadWholeCreation target_0202be60
@@ -25,7 +26,7 @@ extern int gGraphicsColorPage, gJobEditorTab, gJobSelectedPart;
 /* gSaveManager.selection[0]: the job chosen before this screen. */
 extern int target_021cb86c;
 /* gSaveManager.workBuffers[1]: the game being worked on. */
-extern u8 target_021b5d24[];
+extern u8 gWorkCreation[];
 extern SaveManager gSaveManager;
 extern SaveManagerHigh gSaveManagerHigh;
 void FreeSavedCreationCopy(SaveManager *), KeepSavedCreationCopy(SaveManager *, u8 *, int),
@@ -55,7 +56,7 @@ extern "C" void InitializeJobEditor(JobEditor *editor) {
     gJobEditorTab = JOB_TAB_PARTS;
     gJobSelectedPart = JOB_NO_PART;
     FreeSavedCreationCopy(&gSaveManager);
-    u8 *game = target_021b5d24;
+    u8 *game = gWorkCreation;
     KeepSavedCreationCopy(&gSaveManager, game, 0);
     if (!IsCreationHeaderValid(game)) {
       /* gSaveManagerHigh + 0xb48: SaveManager.selection[0], the job. */

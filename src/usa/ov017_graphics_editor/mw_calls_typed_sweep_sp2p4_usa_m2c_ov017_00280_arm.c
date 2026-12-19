@@ -3,7 +3,7 @@
 #define OpenFrameEditorObjectSelector_021fbbbc ov017_021fbbbc_usa_m2c_sweep_sp2p4_byte
 #define OpenObjectAnimationSelector_021fbcb0 ov017_021fbcb0_usa_m2c_sweep_sp2p4_byte
 #define gGraphicsMenuObject target_021a2c64
-#define ResetAnimationIfActive target_0200e460
+#define JumpObjectMotionToMiddle target_0200e460
 #define SetMotionReverse target_0200ee2c
 #define MoveDisplayObjectTo target_0200f084
 #define SetHelpText target_020176c4
@@ -26,7 +26,7 @@ typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
 
 void SetSpriteAnimationIndex(void *, s16);
-void ResetAnimationIfActive(GraphicsWidget *);
+void JumpObjectMotionToMiddle(GraphicsWidget *);
 void SetMotionReverse(GraphicsWidget *, s32);
 void MoveDisplayObjectTo(GraphicsWidgetList *, s32, s32, s32, s32);
 void SetHelpText(void *, s32);
@@ -59,7 +59,7 @@ void OpenFrameEditorObjectSelector_021fbbbc(GraphicsObjectMenu *menu) {
 
     menu->controlFlags &= ~GRAPHICS_SCENE_BUSY;
     SetMotionReverse(&menu->menuButtons[5], 0);
-    ResetAnimationIfActive(&menu->menuButtons[5]);
+    JumpObjectMotionToMiddle(&menu->menuButtons[5]);
     PopulateObjectAnimationSelector(menu, gGraphicsMenuObject, gGraphicsMenuAnimation);
     size = GetObjectSize(gSaveManagerHigh.game, gGraphicsMenuObject);
     menu->selectorObject = gGraphicsMenuObject;
@@ -77,7 +77,7 @@ void OpenObjectAnimationSelector_021fbcb0(GraphicsObjectMenu *menu) {
     s32 size;
 
     SetMotionReverse(&menu->menuButtons[5], 0);
-    ResetAnimationIfActive(&menu->menuButtons[5]);
+    JumpObjectMotionToMiddle(&menu->menuButtons[5]);
     PopulateObjectAnimationSelector(menu, gGraphicsMenuObject, gGraphicsMenuAnimation);
     size = GetObjectSize(gSaveManagerHigh.game, gGraphicsMenuObject);
     menu->selectorObject = gGraphicsMenuObject;

@@ -3,7 +3,7 @@
 #define GetShelfSlotX main_020402fc_usa_m2c_abi_sweep_sp2p4_natural
 #define GetTilemapCellAddress target_020099ec
 #define MemCopy32 target_020955c4
-#define GetAbsoluteX target_0200eed4
+#define GetDisplayObjectX target_0200eed4
 /* NAMES END */
 #include "wwdiy/menu_ui.h"
 
@@ -12,7 +12,7 @@ extern unsigned long long target_020b3f68_pair(); /* _s32_div_f, both results */
 #define REMAINDER(value, divisor) SECOND_REG(target_020b3f68_pair(value, divisor))
 
 int MemCopy32();
-short GetAbsoluteX();
+short GetDisplayObjectX();
 int GetTilemapCellAddress();
 
 #define SHELF_TOP_ROW 3            /* BG2's rows 3-20 show the shelf */
@@ -35,7 +35,7 @@ void ScrollShelfBackground(Shelf *shelf) {
     }
     leftHalf = GetTilemapCellAddress(&gMainBg2, 0, SHELF_TOP_ROW);
     rightHalf = GetTilemapCellAddress(&gMainBg2, 0x20, SHELF_TOP_ROW);
-    scroll = 0 - GetAbsoluteX(&shelf->strip);
+    scroll = 0 - GetDisplayObjectX(&shelf->strip);
     tiles = (scroll / 8) - 4;
     piece = tiles / 32;
     if (piece & 1) {

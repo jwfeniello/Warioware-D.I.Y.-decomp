@@ -31,6 +31,9 @@ void MoveDisplayObjectToObject(u8 *, Widget *, int, int), ShowAnimationCopyDestP
     UpdateAnimationCostDisplay(u8 *, int, int, int, int), SetControlVisibility(u8 *, int);
 }
 
+/* After "copy" was pressed: asks for the place of the copy. The animation
+ * becomes the source and the others are greyed; the cursor goes to the
+ * first empty one, and the cost of the copy is shown. */
 extern "C" void SelectAnimationCopyDestination(u8 *s) {
   u8 **owner = (u8 **)(gSaveManagerHigh + 0xb2c);
   int i = 0;

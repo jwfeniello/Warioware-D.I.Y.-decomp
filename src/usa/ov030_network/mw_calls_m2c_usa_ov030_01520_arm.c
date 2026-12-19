@@ -3,12 +3,15 @@
 #define ClearIrqFlag_021d45a4 target_02090dc4
 #define ClearIrqFlag_021d45b2 target_02090e84
 #define ClearIrqFlag_021d45b4 target_02090e98
+#define DWCi_LSTlInsert target_02244240
 #define GX_SetBankForBG target_0208ff8c
 #define GX_SetBankForOBJ target_0209021c
 #define GX_SetBankForBGExtPltt target_0209036c
 #define GX_SetBankForOBJExtPltt target_0209046c
 #define GX_SetBankForTex target_02090518
 #define GX_SetBankForTexPltt target_020906f0
+#define GX_SetBankForClearImage target_020907d8
+#define GX_SetBankForARM7 target_0209090c
 #define GX_SetBankForLCDC target_020909b8
 #define GX_SetBankForSubBG target_020909d8
 #define GX_SetBankForSubOBJ target_02090a80
@@ -19,6 +22,7 @@
 #define EnableIrqMask target_0209281c
 #define SetIrqFlags target_0209287c
 #define EnableIrq target_02094b58
+#define DWCi_TSKlAct target_02244ad0
 #define DisableMainDisplayCaptureAlt target_02090dd8
 #define DisableMainExtPaletteAlt target_02090dfc
 #define ClearIrqFlag_021d45a8 target_02090e20
@@ -28,6 +32,7 @@
 #define GX_DisableBankForLCDC target_02090e70
 #define DisableSubObjExtPaletteAlt target_02090eac
 #define DisableSubBgExtPaletteAlt target_02090ed4
+#define OS_GetIrqFunction target_020926d4
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -43,8 +48,8 @@ typedef s32 M2C_UNK;
  GX_SetBankForOBJExtPltt();
  GX_SetBankForTex();
  GX_SetBankForTexPltt();
- target_020907d8();
- target_0209090c();
+ GX_SetBankForClearImage();
+ GX_SetBankForARM7();
  GX_SetBankForLCDC();
  GX_SetBankForSubBG();
  GX_SetBankForSubOBJ();
@@ -59,9 +64,9 @@ typedef s32 M2C_UNK;
  EnableIrqMask();
  SetIrqFlags();
  EnableIrq();
- target_02244240();
+ DWCi_LSTlInsert();
  target_022448b4();
- target_02244ad0();
+ DWCi_TSKlAct();
 extern M2C_UNK target_02255804;
 extern M2C_UNK target_02255814;
 extern M2C_UNK target_027e0000;
@@ -75,7 +80,7 @@ s32 ClearIrqFlag_021d45a6();
 s32 GX_DisableBankForLCDC();
 s32 DisableSubObjExtPaletteAlt();
 s32 DisableSubBgExtPaletteAlt();
-s32 target_020926d4();
+s32 OS_GetIrqFunction();
 void target_02244198();
 
 s32 ov030_02243d3c_usa_m2c(s32 arg0) {
@@ -217,15 +222,15 @@ s32 ov030_02243f14_usa_m2c(void *arg0) {
 }
 
 void ov030_02244280_usa_m2c(void *arg0) {
-    target_02244240(M2C_FIELD(arg0, M2C_UNK **, 4));
+    DWCi_LSTlInsert(M2C_FIELD(arg0, M2C_UNK **, 4));
 }
 
 void ov030_02244270_usa_m2c(s32 arg0) {
-    target_02244240(arg0 + 8);
+    DWCi_LSTlInsert(arg0 + 8);
 }
 
 void ov030_02244198_usa_m2c(void) {
-    target_02244ad0(1);
+    DWCi_TSKlAct(1);
     M2C_FIELD(&target_027e0000, s32 *, 0x3FF8) = (s32) (M2C_FIELD(&target_027e0000, s32 *, 0x3FF8) | 1);
 }
 
@@ -243,7 +248,7 @@ void ov030_02244710_usa_m2c(void) {
     M2C_FIELD(&target_02255814, s32 *, 0x28) = DisableSubBgExtPaletteAlt();
     M2C_FIELD(&target_02255814, s32 *, 0x2C) = ClearIrqFlag_021d45a6();
     M2C_FIELD(&target_02255814, s32 *, 0x30) = GX_DisableBankForLCDC();
-    target_0209090c(M2C_FIELD(&target_02255814, s32 *, 0x2C));
+    GX_SetBankForARM7(M2C_FIELD(&target_02255814, s32 *, 0x2C));
     target_022448b4();
 }
 
@@ -259,7 +264,7 @@ void ov030_022447c4_usa_m2c(void) {
     GX_SetBankForOBJExtPltt(M2C_FIELD(&target_02255814, s32 *, 0xC));
     GX_SetBankForTex(M2C_FIELD(&target_02255814, s32 *, 0x10));
     GX_SetBankForTexPltt(M2C_FIELD(&target_02255814, s32 *, 0x14));
-    target_020907d8(M2C_FIELD(&target_02255814, s32 *, 0x18));
+    GX_SetBankForClearImage(M2C_FIELD(&target_02255814, s32 *, 0x18));
     GX_SetBankForSubBG(M2C_FIELD(&target_02255814, s32 *, 0x1C));
     GX_SetBankForSubOBJ(M2C_FIELD(&target_02255814, s32 *, 0x20));
     GX_SetBankForSubBGExtPltt(M2C_FIELD(&target_02255814, s32 *, 0x24));
@@ -283,7 +288,7 @@ void ov030_022440e8_usa_m2c(void) {
     M2C_FIELD(&target_02255804, s32 *, 4) = (s32) *(s32 *)0x04000210;
     SetIrqEnableMask(0x40018);
     EnableIrqMask(1);
-    M2C_FIELD(&target_02255804, s32 *, 0) = target_020926d4(1);
+    M2C_FIELD(&target_02255804, s32 *, 0) = OS_GetIrqFunction(1);
     OS_SetIrqFunction(1, target_02244198);
     SetIrqFlags(1);
     temp_r1 = *(u16 *)0x04000208;

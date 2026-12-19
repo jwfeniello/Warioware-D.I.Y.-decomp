@@ -28,6 +28,9 @@ struct Frame {
     u8 **it;
 };
 
+/* Puts a child into a container at place `index` (an inlined
+ * std::vector::insert, which grows the vector when it is full) and makes the
+ * container its parent. Returns the child. */
 extern "C" u8 *InsertChild(u8 *self, u8 *item, int index) {
     PtrVec *v = (PtrVec *)(self + 0xc8);
     Frame f;

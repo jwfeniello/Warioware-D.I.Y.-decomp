@@ -3,7 +3,7 @@
 #define SetControlVisibility target_0200ea20
 #define PlaySoundEffect target_02005ba4
 #define SetSpriteAnimationIndex target_0200aa2c
-#define SetTrackTempoAndPitch target_021e42ec
+#define SetSoundPlayTempo target_021e42ec
 #define _s32_div_f target_020b3f68
 #define gPlayMaxLives target_021a2c44
 #define gPlayTempo target_020c0b70
@@ -13,7 +13,7 @@
 void PlaySoundEffect();
 void SetSpriteAnimationIndex();
 void SetControlVisibility();
-void SetTrackTempoAndPitch();
+void SetSoundPlayTempo();
 int _s32_div_f();
 
 /* Hook onWon: the dark end of the corridor shrinks away, with the score
@@ -44,5 +44,5 @@ void MonaStage_OnWon(MonaStage *stage) {
     stage->corridorEnd.image.attributes = (unsigned short)(stage->corridorEnd.image.attributes & ~STAGE_SPRITE_PRIORITY_MASK);
     STAGE_SPRITE_SPEED(&stage->corridorEnd) = _s32_div_f(gPlayTempo << 12, PLAY_TEMPO_BASE);
     PlaySoundEffect(stage->sound, MONA_SOUND_WON);
-    SetTrackTempoAndPitch(stage, stage->sound);
+    SetSoundPlayTempo(stage, stage->sound);
 }

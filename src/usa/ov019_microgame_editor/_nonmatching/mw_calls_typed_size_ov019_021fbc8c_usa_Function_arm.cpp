@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SlideEditorListPanels ov019_021fbc8c_usa_Function
+#define PlaceEditorListPanels ov019_021fbc8c_usa_Function
 #define PushMotionKeyframe target_0200d78c
 #define PushShownMotionKeyframe target_0200d75c
 #define SetEntryAnimation target_02011960
@@ -9,7 +9,7 @@
 #define PlaceDisplayObject target_0200ef44
 #define SetControlVisibility target_0200ea20
 #define MovePositionIntoMotion target_0200ef04
-#define GetEditorRemainingSpace target_021f0d64
+#define GetEditorMaxScroll target_021f0d64
 #define gMicrogameEditorCallbacks target_0220b5e0
 #define MoveMotionIntoPosition target_0200ee98
 /* NAMES END */
@@ -31,7 +31,7 @@ extern "C" void PushMotionKeyframe(void *obj, s32 a, s32 b, s32 c, s32 d, s32 e,
 extern "C" void MovePositionIntoMotion(void *obj);
 extern "C" void PushShownMotionKeyframe(void *obj, s32 a, s32 b, s32 x, s32 y, s32 f);
 extern "C" s32 _s32_div_f(s32 a, s32 b);
-extern "C" s32 GetEditorRemainingSpace(void *p);
+extern "C" s32 GetEditorMaxScroll(void *p);
 extern "C" void MoveMotionIntoPosition(void *obj);
 
 #define W(o) (*(s32 *)(p + (o)))
@@ -45,7 +45,11 @@ extern "C" void MoveMotionIntoPosition(void *obj);
         *(u32 *)((p) + (off) + 4) = gNoCallback[1]; \
     } while (0)
 
-extern "C" void SlideEditorListPanels(u8 *p, s32 mode, s32 flag)
+/* Places the list's two panels with its scroll bar and arrows. With `mode`
+ * set the bar slides in and takes touches for a list of choices; else it
+ * stands at its place for the rule lists. The thumb gets its travel from the
+ * list's length, and the arrows are dark when nothing can scroll. */
+extern "C" void PlaceEditorListPanels(u8 *p, s32 mode, s32 flag)
 {
     s32 i;
     u8 *q = p + 0x2b000;
@@ -172,8 +176,8 @@ extern "C" void SlideEditorListPanels(u8 *p, s32 mode, s32 flag)
         }
     }
 
-    SetEntryAnimation(p + 0x13530, 0, GetEditorRemainingSpace(p) >= 1 ? 0 : 2);
-    SetEntryAnimation(p + 0x13dd0, 0, GetEditorRemainingSpace(p) >= 1 ? 0 : 2);
+    SetEntryAnimation(p + 0x13530, 0, GetEditorMaxScroll(p) >= 1 ? 0 : 2);
+    SetEntryAnimation(p + 0x13dd0, 0, GetEditorMaxScroll(p) >= 1 ? 0 : 2);
     if (mode != 0)
         *(s16 *)(p + 0x14686) = (flag != 0 ? 0 : 0x38) + 0x32;
 

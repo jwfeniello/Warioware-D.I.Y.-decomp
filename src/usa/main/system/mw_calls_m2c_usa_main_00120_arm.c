@@ -36,15 +36,18 @@ int StartCardRead();
 #define ERROR_STEP 0x80                    /* set in the errors of a failed command */
 
 /* The card commands sent on their own; `flags` is or-ed into the card
- * control register. */
+ * control register. This one ends an open read (CloseCardRead). */
 void SendCardCommand8B(int flags) {
     SendCardCommandWaitIdle(CARD_CMD_8B, flags);
 }
 
+/* Before a write; the status bit 0x10 that must follow says that writing is
+ * allowed. */
 void SendCardCommand85(int flags) {
     SendCardCommandWaitIdle(CARD_CMD_85, flags);
 }
 
+/* After each page written (WriteCardPages): programs it into the chip. */
 void SendCardCommand82(int flags) {
     SendCardCommandWaitIdle(CARD_CMD_82, flags);
 }
@@ -63,10 +66,12 @@ void ReadCardHeaderMemoryInfo(void) {
     CheckCardNandLayout();
 }
 
+/* Tries to bring the chip back after an error (RetryCardCommandB5). */
 void SendCardCommandB5(int flags) {
     SendCardCommandWaitIdle(CARD_CMD_B5, flags);
 }
 
+/* After a write: writing is not allowed again (status bit 0x10 clear). */
 void SendCardCommand84(int flags) {
     SendCardCommandWaitIdle(CARD_CMD_84, flags);
 }

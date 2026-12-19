@@ -2,16 +2,17 @@
 #define ConstructCaseBase main_02040814_usa_InitSceneControlBase
 #define ConstructImageBuffer target_01ff81c4
 #define ConstructTilemap target_02008c18
+#define vtable_CCase target_020c209c
 #define gNoCallback target_020bfc00
 #define ConstructDisplayContainer target_0200fe84
-#define ConstructPaletteResource target_02007930
+#define ConstructPalette target_02007930
 /* NAMES END */
 #include "wwdiy/menu_ui.h"
 typedef unsigned char u8;
 extern "C" {
-extern u8 target_020c209c[];          /* the vtable of CCase */
+extern u8 vtable_CCase[];          /* the vtable of CCase */
 extern SceneCallback gNoCallback;
-void ConstructDisplayContainer(void *list), ConstructPaletteResource(PaletteBuffer *),
+void ConstructDisplayContainer(void *list), ConstructPalette(PaletteBuffer *),
     ConstructImageBuffer(CanvasSurface *), ConstructTilemap(BgLayer *);
 }
 
@@ -22,8 +23,8 @@ void ConstructDisplayContainer(void *list), ConstructPaletteResource(PaletteBuff
  * (0-255, 0-192), kind 0, no sprites, no callback. */
 extern "C" CreationCase *ConstructCaseBase(CreationCase *box) {
   ConstructDisplayContainer(box);
-  box->list.vtable = target_020c209c;
-  ConstructPaletteResource(&box->palette);
+  box->list.vtable = vtable_CCase;
+  ConstructPalette(&box->palette);
   ConstructImageBuffer(&box->titleImage);
   ConstructImageBuffer(&box->image110);
   ConstructImageBuffer(&box->image138);

@@ -7,7 +7,7 @@
 #define NNS_SndPlayerStopSeqByPlayerNo target_0208c240
 #define WakeThreadIfNotDone target_020933e0
 #define OS_IsThreadTerminated target_02093410
-#define WakeThreadLocked target_020934dc
+#define OS_WakeupThreadDirect target_020934dc
 #define StopSoundEffect target_02005bb0
 /* NAMES END */
 #include "wwdiy/microgame_play.h"
@@ -16,7 +16,7 @@
 extern unsigned char gLid[];
 extern "C" int WakeThreadIfNotDone(void *thread);
 extern "C" int OS_IsThreadTerminated(void *thread);
-extern "C" int WakeThreadLocked(void *thread);
+extern "C" int OS_WakeupThreadDirect(void *thread);
 extern "C" void PlaySoundEffect(void *, int);
 extern "C" void StopSoundEffect(void *, int);
 extern "C" void SetControlVisibility(void *, int);
@@ -58,7 +58,7 @@ extern "C" void TogglePlayPause(MicrogamePlayScene *scene) {
     /* Tests the byte stored: a plain `if (paused)` compiles differently. */
     if (paused & 0xFF) {
         if (OS_IsThreadTerminated(play->thread) == 0) {
-            WakeThreadLocked(play->thread);
+            OS_WakeupThreadDirect(play->thread);
         }
         WakeThreadIfNotDone(play->thread);
         SetControlVisibility(&play->list2C2C, 0);

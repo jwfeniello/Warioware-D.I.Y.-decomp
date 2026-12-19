@@ -5,13 +5,16 @@
 #define DestructDisplayContainer target_02012908_a1
 #define DestructTilemap target_02008c44_a1
 #define DestructImageBuffer target_01ff81fc_a1
-#define DestructWidgetParts_0203237c target_0203237c_a1
-#define DestroySoundHandle target_02005b70_a1
+#define DestructDisplaySprite target_0203237c_a1
+#define DestructSoundPlayer target_02005b70_a1
 #define FreeHeapLocked target_0200274c_a1
-#define DestroyMemberAt20 target_0200cd04_a1
+#define DestructMotion target_0200cd04_a1
 #define DestructBitmapData target_02012b0c_a1
 #define DestructMicrogameDisplay target_02033344_a1
 #define gMessageBank target_021a2760
+#define gMicrogameEditorVtable target_0220c104
+#define vtable_CGTCEditor target_0220c164
+#define vtable_CGTCEditor_0220c1d4 target_0220c1d4
 #define FreeTextStringBuffer target_0200c05c_a1
 #define DestructEventProc target_02046c20_a1
 #define DestructSceneBase target_0203553c_a2
@@ -35,22 +38,22 @@ typedef unsigned char u8;
 extern "C" {
     /* The scene base's vtable and the editor's three vtables. */
     extern u8 target_0220be54[];
-    extern u8 target_0220c104[];
-    extern u8 target_0220c164[];
-    extern u8 target_0220c1d4[];
+    extern u8 gMicrogameEditorVtable[];
+    extern u8 vtable_CGTCEditor[];
+    extern u8 vtable_CGTCEditor_0220c1d4[];
     void ** DestructDisplayContainer(void *);
     void target_01ff9ca0_a1(void *);   /* destroys the runtime (proposed DestructMicrogameRuntime) */
     s32 FreeHeapLocked(s32);
-    void DestroySoundHandle(void *);
+    void DestructSoundPlayer(void *);
     s32 FreeTextStringBuffer(void *);
-    s32 DestroyMemberAt20(void *);
+    s32 DestructMotion(void *);
     s32 DestructSprite(void *);
     s32 target_02012898_a1(void *);          /* DestructSprite, called directly */
-    s32 target_0203237c(void *);                /* DestructWidgetParts_0203237c, passed as a pointer */
-    s32 DestructWidgetParts_0203237c(void *);
+    s32 target_0203237c(void *);                /* DestructDisplaySprite, passed as a pointer */
+    s32 DestructDisplaySprite(void *);
     void target_01ff81fc(void *);              /* DestructImageBuffer, passed as a pointer */
     void DestructImageBuffer(void *);
-    void target_0200794c_a1(void *);          /* destroys a palette (proposed DestructPaletteResource) */
+    void target_0200794c_a1(void *);          /* destroys a palette (proposed DestructPalette) */
     u32 * DestructTilemap(void *);
     u32 * DestructBitmapData(void *);
     u32 * DestructEventProc(void *);
@@ -72,14 +75,14 @@ extern "C" Object_021a2760 gMessageBank;
  * and 0x15, destroys every member in the reverse order of the constructor
  * (021de4e0) and ends with the scene base (vtable data_0220be54).
  * listControl and widget7CA0 are destroyed through two parts each: a
- * member at +0x24 (DestroyMemberAt20) and a sound handle at +0xC0.
+ * member at +0x24 (DestructMotion) and a sound handle at +0xC0.
  * Returns the editor. */
 extern "C" MicrogameEditor *DestructMicrogameEditorScene_021df03c(MicrogameEditor *editor)
 
 {
-  editor->vtable = target_0220c104;
-  editor->resourceVtable = target_0220c1d4;
-  editor->control.vtable = target_0220c164;
+  editor->vtable = gMicrogameEditorVtable;
+  editor->resourceVtable = vtable_CGTCEditor_0220c1d4;
+  editor->control.vtable = vtable_CGTCEditor;
   if (editor->words24C8[0] != 0) {
     FreeHeapLocked(editor->words24C8[0]);
     editor->words24C8[0] = 0;
@@ -106,8 +109,8 @@ extern "C" MicrogameEditor *DestructMicrogameEditorScene_021df03c(MicrogameEdito
   DestructBitmapData(editor->canvas2B878);
   DestructEventProc(editor->promptSprite);
   target_02012898_a1(&editor->control2B2B4);
-  DestroySoundHandle(&editor->listControl[0xC0]);
-  DestroyMemberAt20(&editor->listControl[0x24]);
+  DestructSoundPlayer(&editor->listControl[0xC0]);
+  DestructMotion(&editor->listControl[0x24]);
   DestructMask(editor->textWidget);
   DestroyArray(editor->confetti, 40, sizeof(EditorControl), DestructSprite);
   DestructDisplayContainer(&editor->confettiPanel);
@@ -125,12 +128,12 @@ extern "C" MicrogameEditor *DestructMicrogameEditorScene_021df03c(MicrogameEdito
   DestroyArray(editor->speedButtons, 6, sizeof(EditorControl), DestructSprite);
   DestructDisplayContainer(&editor->speedPanel);
   DestroyArray(editor->directionButtons, 11, sizeof(EditorControl), DestructSprite);
-  DestructWidgetParts_0203237c(&editor->sprite1F860);
+  DestructDisplaySprite(&editor->sprite1F860);
   DestructDisplayContainer(&editor->directionPanel);
   DestroyArray(&editor->areaControl, 1, sizeof(EditorControl), DestructSprite);
   DestructDisplayContainer(&editor->areaPanel);
-  DestructWidgetParts_0203237c(&editor->referenceSprite);
-  DestructWidgetParts_0203237c(&editor->positionSprite);
+  DestructDisplaySprite(&editor->referenceSprite);
+  DestructDisplaySprite(&editor->positionSprite);
   DestroyArray(editor->positionControls, 3, sizeof(EditorControl), DestructSprite);
   DestructDisplayContainer(&editor->positionPanel);
   DestroyArray(editor->rangeEndCounterControls, 5, sizeof(EditorControl), DestructSprite);
@@ -166,20 +169,20 @@ extern "C" MicrogameEditor *DestructMicrogameEditorScene_021df03c(MicrogameEdito
   DestructDisplayContainer(&editor->panel117F0);
   DestroyArray(editor->exampleControls, 5, sizeof(EditorControl), DestructSprite);
   DestructDisplayContainer(&editor->examplePanel);
-  DestructWidgetParts_0203237c(&editor->sprite10ED0);
+  DestructDisplaySprite(&editor->sprite10ED0);
   DestroyArray(editor->controlsFF00, 11, sizeof(EditorControl), DestructSprite);
   DestructDisplayContainer(&editor->panelFE28);
-  DestructWidgetParts_0203237c(&editor->spriteFD10);
+  DestructDisplaySprite(&editor->spriteFD10);
   DestroyArray(editor->controlsF8C0, 3, sizeof(EditorControl), DestructSprite);
   DestructDisplayContainer(&editor->panelF7E8);
-  DestructWidgetParts_0203237c(&editor->spriteF6D0);
-  DestructWidgetParts_0203237c(&editor->spriteF5B8);
+  DestructDisplaySprite(&editor->spriteF6D0);
+  DestructDisplaySprite(&editor->spriteF5B8);
   DestroyArray(&editor->controlF448, 1, sizeof(EditorControl), DestructSprite);
   DestructDisplayContainer(&editor->panelF370);
   DestroyArray(editor->controlsEDB0, 4, sizeof(EditorControl), DestructSprite);
   DestructDisplayContainer(&editor->panelECD8);
   DestructDisplayContainer(&editor->previewPanel);
-  DestructWidgetParts_0203237c(&editor->artPreview);
+  DestructDisplaySprite(&editor->artPreview);
   DestroyArray(editor->objectInfoControls, 12, sizeof(EditorControl), DestructSprite);
   DestructDisplayContainer(&editor->objectInfoPanel);
   DestroyArray(editor->objectButtons, 32, sizeof(EditorControl), DestructSprite);
@@ -187,8 +190,8 @@ extern "C" MicrogameEditor *DestructMicrogameEditorScene_021df03c(MicrogameEdito
   DestroyArray(editor->controls9468, EDITOR_OBJECTS, sizeof(EditorControl), DestructSprite);
   DestroyArray(editor->controls7ED8, EDITOR_OBJECTS, sizeof(EditorControl), DestructSprite);
   target_02012898_a1(&editor->control7D68);
-  DestroySoundHandle(&editor->widget7CA0[0xC0]);
-  DestroyMemberAt20(&editor->widget7CA0[0x24]);
+  DestructSoundPlayer(&editor->widget7CA0[0xC0]);
+  DestructMotion(&editor->widget7CA0[0x24]);
   DestructDisplayContainer(&editor->firstTabPanel);
   DestroyArray(editor->controls78E8, 2, sizeof(EditorControl), DestructSprite);
   DestructDisplayContainer(&editor->panel7810);
@@ -200,9 +203,9 @@ extern "C" MicrogameEditor *DestructMicrogameEditorScene_021df03c(MicrogameEdito
   DestructDisplayContainer(&editor->panel55E8);
   DestroyArray(editor->controls2AC8, 30, sizeof(EditorControl), DestructSprite);
   DestructDisplayContainer(&editor->panel29F0);
-  DestroySoundHandle(editor->sound29E8);
-  DestroySoundHandle(editor->sound29E0);
-  DestroySoundHandle(editor->soundEffects);
+  DestructSoundPlayer(editor->sound29E8);
+  DestructSoundPlayer(editor->sound29E0);
+  DestructSoundPlayer(editor->soundEffects);
   DestructTilemap(editor->tilemaps[11]);
   DestructTilemap(editor->tilemaps[10]);
   DestructTilemap(editor->tilemaps[9]);

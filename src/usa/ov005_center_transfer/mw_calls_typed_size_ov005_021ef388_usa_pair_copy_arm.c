@@ -3,7 +3,7 @@
 #define ReadCrateItemTime target_021ef72c
 #define gCenterFileTimeField target_02203928
 #define gCenterCrateTable target_02203b5c
-#define GetTransferContext_020263b8 target_020263b8
+#define GetTransferHolder target_020263b8
 #define Transfer_SetCommandParams target_02026894
 #define GetOpenCrateSlot target_021ed528
 /* NAMES END */
@@ -11,7 +11,7 @@
 extern const char *gCenterFileTimeField[]; /* "m_file_id.create_time" */
 extern const char gCenterCrateTable[];  /* "box_us_eu" */
 extern SceneCallback gCenterSteps2[];
-extern int GetTransferContext_020263b8();
+extern int GetTransferHolder();
 extern int Transfer_SetCommandParams();
 extern int gCenterCrateKind;
 extern int gCenterCrateSlot;
@@ -24,7 +24,7 @@ void RequestCrateItemTime(CenterScene *scene) {
     int *worker;
     CenterCrateSlot *record;
 
-    worker = GetTransferContext_020263b8();
+    worker = GetTransferHolder();
     record = GetOpenCrateSlot((int) scene, gCenterCrateKind, gCenterCrateSlot);
     record->exists = 1;
     Transfer_SetCommandParams((int) worker, (int) gCenterCrateTable, (int) &record->recordId, 1, gCenterFileTimeField, 1, ReadCrateItemTime, scene);

@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawCaseDate main_020419f4_usa_m2c_consensus_abi_sweep_sp2p4_natural_s
 #define SetCaseKind main_020422a8_usa_m2c_consensus_abi_sweep_sp2p4_natural_s
-#define PlaceCaseLengthDigit main_020424a0_usa_m2c_consensus_abi_sweep_sp2p4_natural_s
+#define PlaceCaseTitleMark main_020424a0_usa_m2c_consensus_abi_sweep_sp2p4_natural_s
 #define SetControlVisibility target_0200ea20
 #define SetEntryAnimation target_02011960
 #define _s32_div_f target_020b3f68
@@ -161,9 +161,9 @@ void SetCaseKind(CreationCase *box, int kind) {
     ShowCaseLengthDigits(box, box->kind);
 }
 
-/* Places one of three sprites (from x 81, 39 pixels down) on the case:
- * probably a record's length digits (CreationCase.lengthDigits). */
-void PlaceCaseLengthDigit(CreationCase *box, MenuSprite *sprite, int x) {
+/* Places sprite228, which is shown beside a comic's title, on the case: `x`
+ * pixels right of (81, 39). Both callers pass that sprite. */
+void PlaceCaseTitleMark(CreationCase *box, MenuSprite *sprite, int x) {
     if (sprite != 0) {
         sprite->x = (short)(x + 81);
         sprite->y = 39;

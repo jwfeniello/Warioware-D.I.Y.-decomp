@@ -24,7 +24,11 @@ extern "C" Callback target_021f0dcc[];
 extern "C" Callback target_021f11cc[];
 extern "C" Callback target_021f170c[];
 extern "C" Callback gShopStageTileLayout[];
+/* A copy of a callback for a control: `adjustment` is added to its `this`.
+ * */
 static inline Callback adjustCallback(Callback cb,int adjustment){cb.encodedThisAdjustment+=adjustment;return cb;}
+/* Static initialiser: puts the press callbacks (entries of gShopSteps) into
+ * the layout records of the shop's buttons. */
 extern "C" void __sinit_ov002_021eee1c(){
 target_021f088c[3]=adjustCallback(gShopSteps[118],-112);
 target_021f088c[11]=adjustCallback(gShopSteps[52],-112);

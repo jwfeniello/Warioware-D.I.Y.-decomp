@@ -57,7 +57,7 @@ animation starts and cleared by its end callback; it probably blocks input.
 
 | Type | Size | Fields and evidence |
 | --- | --- | --- |
-| `GraphicsWidget` | 0x170 | +0x04 `info` (its +0x14 is the press sound, `SelectGraphicsTextColor`); +0x0C `timer`, probably frames in 4.12 fixed point; +0x14/+0x16 x, y; +0x1A/+0x1C `halfWidth`/`halfHeight`, probably half the touch area; +0x1E `touchIndex` into the touch history; +0x20 bit 3 `visible` (`SetControlVisibility`), bit 7 `touchDisabled` (`FindHitWidget`, 0200fdd8, skips the widget; `SetGraphicsEditorControlsFlag` writes it); +0x21 bit 6 `held` (press handlers return when clear), bits 4-6 cleared when hidden; +0x24 `motion` (`UpdateAnimationTimer`, `DestroyMemberAt20`); +0x2C bit 0 `active` (`SetAnimationActive`, probably enables the control); +0x38/+0x3A `originX`/`originY`, added to x, y for the screen position; +0x40 bit 0 (cleared before the hint text restarts); +0x54/+0x56 `touchX`/`touchY`; +0x58 `receiver` of the callbacks; +0x5C `updateCallback`, probably called every frame; +0x6C `pressCallback`; +0xA4 a callback set by `SwapCanvasUndoBuffer`; +0xB4 `callback` (animation end); +0xBC `id` (button number); +0xC0 sound handle; +0xC8 the sprite (`image`, `GetSpriteTileNumber`, `SetSpriteAnimationIndex`) to the end, with +0xFC `imageFrameTime`, +0x140 `imageAnimation`, +0x164 `imageTile`:12 / `imagePalette`:4 (probably OAM attribute 2; palette 2 greys a button out) and +0x16C `imageEngine` (VRAM engine bits; `| GRAPHICS_OBJ` is the sprite tile target, `RefreshObjectSlotIcons`) |
+| `GraphicsWidget` | 0x170 | +0x04 `info` (its +0x14 is the press sound, `SelectGraphicsTextColor`); +0x0C `timer`, probably frames in 4.12 fixed point; +0x14/+0x16 x, y; +0x1A/+0x1C `halfWidth`/`halfHeight`, probably half the touch area; +0x1E `touchIndex` into the touch history; +0x20 bit 3 `visible` (`SetControlVisibility`), bit 7 `touchDisabled` (`FindHitWidget`, 0200fdd8, skips the widget; `SetGraphicsEditorControlsFlag` writes it); +0x21 bit 6 `held` (press handlers return when clear), bits 4-6 cleared when hidden; +0x24 `motion` (`UpdateAnimationTimer`, `DestructMotion`); +0x2C bit 0 `active` (`SetAnimationActive`, probably enables the control); +0x38/+0x3A `originX`/`originY`, added to x, y for the screen position; +0x40 bit 0 (cleared before the hint text restarts); +0x54/+0x56 `touchX`/`touchY`; +0x58 `receiver` of the callbacks; +0x5C `updateCallback`, probably called every frame; +0x6C `pressCallback`; +0xA4 a callback set by `SwapCanvasUndoBuffer`; +0xB4 `callback` (animation end); +0xBC `id` (button number); +0xC0 sound handle; +0xC8 the sprite (`image`, `GetSpriteTileNumber`, `SetSpriteAnimationIndex`) to the end, with +0xFC `imageFrameTime`, +0x140 `imageAnimation`, +0x164 `imageTile`:12 / `imagePalette`:4 (probably OAM attribute 2; palette 2 greys a button out) and +0x16C `imageEngine` (VRAM engine bits; `| GRAPHICS_OBJ` is the sprite tile target, `RefreshObjectSlotIcons`) |
 | `GraphicsWidgetList` | 0xD8 | The list in front of a widget array; moving it moves the array. +0x0C `timer`, +0x14/+0x16 x, y, +0x20 bit 7, +0x2C bit 0 `active`, +0x5C `updateCallback`, as in a widget |
 | `GraphicsButton` / `GraphicsButtonGroup` | 0x174 / 0xE8 | A button is a widget plus 4 bytes. The group keeps the chosen index at +0xD6 (`SelectNodeEntry`) |
 | `GraphicsSurface` | 0x28 | `CanvasSurface`: pixels, size, tile counts, format, clip rectangle |
@@ -66,7 +66,7 @@ animation starts and cleared by its end callback; it probably blocks input.
 | `GraphicsTileLayer` | 0xC | Shows a canvas on screen (`InitWidgetArray`, `InitPreviewDescriptor`, `QueueTileLayerUpload`, `DrawTileGraphicToLayers`) |
 | `GraphicsImageC` | 0x14 | Tilemap resource holder (`DestructImageBufferC`, `CopyTilemap`, `DrawTiledWindow`) |
 | `GraphicsFont` | 8 | NNS font (`NNS_G2dFontInitAuto`) |
-| `GraphicsSound` | 8 | Sound handle. `PlaySoundEffect` plays an effect; `PlaySoundOnce` (02005bbc, really "play once") starts a sound unless one plays; `StopSoundHandle_02005be0` stops it |
+| `GraphicsSound` | 8 | Sound handle. `PlaySoundEffect` plays an effect; `PlaySoundOnce` (02005bbc, really "play once") starts a sound unless one plays; `StopSoundPlayer` stops it |
 | `GraphicsCallback` | 8 | A CodeWarrior pointer to member function, copied whole. `target_020bfc00` is the empty one. Entries taken from a scene's callback table get their this adjustment lowered by 0x70 |
 | `GraphicsTextEditor` | 0xB64C | The text input editor of the object screen's name screens: +0x0C `timer`, +0x5C `updateCallback`, +0xB4 `callback` (animation end; `RestartControlAnimation(editor, 8)` closes it), +0xAC30 `buttons[2]`, +0xB62A `buttonIcon` (`SetScrollValueBottom_021fb984`), +0xB630 `confirmCallback` and +0xB638 `cancelCallback` |
 | `GraphicsAppState` | - | The app state `021cad24`: +0xB08 `saveNeeded`, +0xB2C `game`, the microgame being edited (`021cb850`) |
@@ -134,7 +134,7 @@ frame count and `GetObjectArtRate` its speed.
 | `0x1BE28` | `gridControl`, callback 0x1BEDC | a 0xDC-byte list control shown by `OpenEditorObjectGridPanel_021ebf90` |
 | `0x1C380` | `toolCursors[5]` | [2] moved to the chosen tool, [3] `TOOL_HIGHLIGHT` on the chosen colour, stamp or glyph, [4] slid in by `ExitGraphicsZoomedEditMode` |
 | `0x1CAB0` | `sweepWidgets[2]` | the animated canvas clear (see "Canvas clear effects") |
-| `0x2A4C` | `tilemaps[14]` | [0] `LoadTileResourceAt`, [5]/[6] window frames, [9]/[10] prompt windows, [12]/[13] the tile cost panel (`DrawObjectSizeChange_021eda54`) |
+| `0x2A4C` | `tilemaps[14]` | [0] `CopyWholeTilemap`, [5]/[6] window frames, [9]/[10] prompt windows, [12]/[13] the tile cost panel (`DrawObjectSizeChange_021eda54`) |
 | `0x2524` | `images2524[2]` | [0] the colour icons, one 16 px row a page, with the button frame in column 15; [1] the stamp category's icons, 11 a row, one row a page |
 | `0x25C4` | `promptImages[2]` | [0] the frame picker's prompt |
 | `0x2664` / `0x2894` | `colorIcons[14]` / `pageItemIcons[11]` | the icons sent to the colour and page item buttons |
@@ -337,7 +337,7 @@ pixel. The clears and tool 9 use it; tools 0-2 pass it while dragging to
 | `0x6768` / `0x6840` | `objectList`, `objectWidgets[16]` | the source selector: 15 object buttons and `OBJECT_CURSOR` |
 | `0x7F40` / `0x8018` | `sizePickerList`, `sizePickerWidgets[7]` | the object size picker: [0]-[3] sizes, `SIZE_PICKER_CURSOR`, `SIZE_PICKER_OK`, `SIZE_PICKER_BACK` |
 | `0x8A28` / `0x8B00` | `resizePanel`, `resizeWidgets[3]` | the frame resize screen: `RESIZE_FRAME`, `RESIZE_CURSOR` (its origin is the copy offset) |
-| `0x8F50` | `slidePanel`, `slideWidgets[6]` | slid to y -32 and back; [1] and [2] the object name labels (`SetObjectNameLabelsActive` writes their active bits) |
+| `0x8F50` | `slidePanel`, `slideWidgets[6]` | slid to y -32 and back; [1] and [2] the object name labels (`SlideObjectNameLabel` writes their active bits) |
 | `0x98C8` / `0x99A0` | `modeIconList`, `modeIcon` | icon 0x9E for a new object, 0x9F for an existing one; slid in by `ShowEditorOverlayControl` (`overlayShown`) |
 | `0x9B10` / `0x9BE8` | `sourceNameList`, `sourceNameWidgets[2]` | the name of the object copied from |
 | `0x9EC8` / `0x9FA0` | `framePanel`, `framePanelWidgets[2]` | [1] the chosen animation's name |
@@ -428,24 +428,24 @@ The scenes copy pointers to member functions from their tables, lowering
 the this adjustment by 0x70. Paint screen (02202600), entries seen: 5
 `ApplyCanvasToolStep_BurstParticle`, 7 `MoveCanvasSweepWidgets`, 14
 `ClearCanvasSweepRow`, 15 `ApplyCanvasToolStep_FreeBuffer`, 22
-`ConfirmOrientation`, 30 `ShowPromptText23`, 34
+`ConfirmOrientation`, 30 `CancelAddCelPrompt`, 34
 `ShowGraphicsEditorMainControls`, 35 `ShowFramePickerPrompt`, 36
 `RenderGraphicsSelectionFrames`, 37 `ReturnToFramePickerAnimations`, 38
 `PasteSelectedGraphicsFrame`, 39 `CloseFramePicker`, 41
 `StopGraphicsToolSound`, 42 `CancelAnimationSpeed`, 43
-`ShowGraphicsToolPrompt`, 44 `CallRefreshGraphicsEditorState`, 45
+`FinishAnimationSpeedPrompt`, 44 `CallRefreshGraphicsEditorState`, 45
 `InitEditorControlAnimAndPosition`, 46 021ede5c, 47 `SetEnabledFalse`, 48
-`ShowPromptText25`, 49 `ShowPromptText26`, 50 `AnimateGraphicsFrameCreation`,
-57 `RefreshGraphicsEditorPrompt`, 59 `ApplyCanvasToolStep_ResizeBuffer`, 60
-`RestoreGraphicsHintTilemap`, 64 `RefreshGraphicsEditorState`, 66
-`ShowPromptText22`, 70 `OpenEditorGridPanel_021ec020`, 73
-`ResetAndPlayAnimation_021eb940`, 86 `ShowFramePickerFrames`, 108
+`CancelDeleteCelPrompt`, 49 `FinishDeleteCelPrompt`, 50 `AnimateGraphicsFrameCreation`,
+57 `FinishFontStylePrompt`, 59 `ApplyCanvasToolStep_ResizeBuffer`, 60
+`StartFontStylePrompt`, 64 `RefreshGraphicsEditorState`, 66
+`FinishFontColorPrompt`, 70 `OpenCelImportPicker`, 73
+`FinishCelImport`, 86 `ShowFramePickerFrames`, 108
 `ApplyCanvasToolStep_LineFill`, 110 `SwapCanvasUndoBuffer`, 111 and
 113 `SetEnabledTrue`, 115 `ScaleInFontHintIcon`, 117
-`OpenEditorObjectGridPanel_021ebf90`, 120 `RefreshGraphicsEditorResources`,
+`OpenEditorObjectGridPanel_021ebf90`, 120 `CancelFontStylePrompt`,
 124 `ResetAnimationAndClearSceneFlag_021eec68`, 127
-`DrawGraphicsEditorHintText`, 132 `ShowPromptText24`, 136
-`ShowPromptAndRefresh`, 139 `OpenGraphicsEditorModeSubPanel`.
+`DrawGraphicsEditorHintText`, 132 `FinishAddCelPrompt`, 136
+`CancelFontColorPrompt`, 139 `OpenGraphicsEditorModeSubPanel`.
 
 Object screen (02205524, listed in the static table source
 mw_calls_static_ov017_02202228): entries 106-111 are vtable addresses.
@@ -459,10 +459,10 @@ mw_calls_static_ov017_02202228): entries 106-111 are vtable addresses.
 | 15 | `EnterGraphicsSceneMode` | fade end: the paint screen |
 | 19 | `PressCopyAnimationButton` | copy button |
 | 23 | `PressRenameAnimationButton` | rename button |
-| 25 / 26 | `ResetCounterDisplay` / `ResetGraphicsAnimCallback` | animation callbacks of the cost display / frame panel |
+| 25 / 26 | `ShowAnimationCost` / `ResetGraphicsAnimCallback` | animation callbacks of the cost display / frame panel |
 | 27 | `OpenFrameCopyOrResize` | back of the copy prompt |
 | 28 | `OpenNewAnimationNameEditor` | end of the size cost count |
-| 29 | `ReopenObjectNameEditor` | back to the object name |
+| 29 | `ReturnToObjectNameEditor` | back to the object name |
 | 31 | `RefreshGraphicsView` | cost summary of the size prompt |
 | 32 | `OpenFrameResizeScreen` | |
 | 33 / 34, 39 | `OpenObjectFrameEditor` / `ClearFlagAndRefresh_021fc49c` | back to the object screen / on to the size picker |
@@ -542,7 +542,7 @@ Shapes kept because the plain form compiles differently (each was tested):
   `UpdateFrameAnimationControls` stores a null C++ pointer to member.
 - Globals read through plain addresses where the retail code has no
   relocation (`SetCanvasFrameSprites`, the brush masks, the message bank of
-  `RestoreFrameEditorPanel_021fd548`); the screen settings `020c94f4` are
+  `ShowObjectNameScreen`); the screen settings `020c94f4` are
   written through byte offsets; the game pointer is read as `021a2d24` +
   0x28B2C in `RefreshObjectSlotIcons` and as `021cb850` or
   `021cad24.game` elsewhere, as each function does.

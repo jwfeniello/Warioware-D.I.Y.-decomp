@@ -5,11 +5,12 @@
 #define SlideToPage target_021fbd50_a2040643304
 #define SetFooterButton target_0220185c
 #define HighlightControl target_02201a5c
+#define CancelFriendName_data_022053e8 target_022053e8
 /* NAMES END */
 #include "wwdiy/center_exchange.h"
 
 /* Entries of the callback table, by number. */
-#define gStep137RunFriendListPage target_022053e8
+#define gStep137RunFriendListPage CancelFriendName_data_022053e8
 extern SceneCallback gStep137RunFriendListPage[];
 extern void SetOkFollowsKeyboard(CenterScene *, int);
 extern void UseKeyboardButtons(CenterScene *, int);

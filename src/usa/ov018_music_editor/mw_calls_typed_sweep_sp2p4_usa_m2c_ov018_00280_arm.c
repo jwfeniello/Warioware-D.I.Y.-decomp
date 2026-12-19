@@ -2,7 +2,7 @@
 #define SelectArrangementSlot ov018_021f6df4_usa_m2c_sweep_sp2p4_natural
 #define SetEntryAnimation target_02011960
 #define IsArrangementHighlighting target_021f7928
-#define SetAnimationIfChanged target_0200aa6c
+#define SetSpriteAnimationIfChanged target_0200aa6c
 #define gArrangementHighlightedSlot target_021a2bf4
 #define gArrangementSelectedSlot target_021a2bfc
 #define PositionSoundPatternCursor target_021f3460
@@ -13,7 +13,7 @@ typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
 
-s32 SetAnimationIfChanged();
+s32 SetSpriteAnimationIfChanged();
 s32 SetEntryAnimation();
 s32 PositionSoundPatternCursor();
 extern u32 gArrangementHighlightedSlot; /* highlighted slot in ARRANGE_HIGHLIGHTING */
@@ -38,8 +38,8 @@ void SelectArrangementSlot(ArrangementScene *scene, u32 slot, s32 cursor) {
         SetEntryAnimation(&scene->widgets[slot], 0, 1);
     }
     if ((IsArrangementPlaying(scene) == 0) && (IsArrangementHighlighting(scene) == 0)) {
-        SetAnimationIfChanged(scene->widgetsCE94[8].image, 0x8E);
-        SetAnimationIfChanged(scene->widgetsCE94[9].image, 0x91);
+        SetSpriteAnimationIfChanged(scene->widgetsCE94[8].image, 0x8E);
+        SetSpriteAnimationIfChanged(scene->widgetsCE94[9].image, 0x91);
         scene->widgetsCE94[8].motionFlags = (u8) (scene->widgetsCE94[8].motionFlags | 4);
         scene->widgetsCE94[9].motionFlags = (u8) (scene->widgetsCE94[9].motionFlags | 4);
     }

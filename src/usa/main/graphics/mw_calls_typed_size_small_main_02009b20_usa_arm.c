@@ -1,52 +1,43 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResetBackgroundLayers main_02009b20_usa_call
-#define DestroyControlArray8 main_02009b64_usa_call
-#define SkipTextControlCode main_0200ba60_usa_call
-#define AllocateTileBuffer target_02008d08
-#define ReleaseTileBuffer target_02008dec
+#define ReleaseBackgroundLayers main_02009b64_usa_call
+#define SkipTextTagCallback main_0200ba60_usa_call
+#define AllocateTilemapCells target_02008d08
+#define ReleaseTilemapCells target_02008dec
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/widget.h"
 
-extern int AllocateTileBuffer();
-extern int ReleaseTileBuffer();
+#define BG_LAYERS 8                        /* BG0-BG3 of both engines */
 
-int  ResetBackgroundLayers(int a1)
-{
-  int i;
-  int v3;
-  int result;
+void AllocateTilemapCells(Tilemap *map, unsigned int screenSize);
+void ReleaseTilemapCells(Tilemap *map);
 
-  for ( i = 0; i < 8; ++i )
-  {
-    v3 = a1 + 20 * i;
-    *(u16 *)(v3 + 14) = 0;
-    result = AllocateTileBuffer(v3, 1);
-    *(u8 *)(v3 + 16) = 0;
-  }
-  return result;
+/* Gives all eight BG layers (gBgLayers) an empty 32 x 32 text tilemap that
+ * is not copied to the screen yet. */
+void ResetBackgroundLayers(Tilemap *layers) {
+    int i;
+
+    for (i = 0; i < BG_LAYERS; ++i) {
+        Tilemap *layer = &layers[i];
+        layer->format = TILEMAP_TEXT;
+        AllocateTilemapCells(layer, TILEMAP_SIZE_32x32);
+        layer->visible = 0;
+    }
 }
 
-int  DestroyControlArray8(int a1)
-{
-  int i;
-  int result;
+/* Frees the cells of all eight BG layers. */
+void ReleaseBackgroundLayers(Tilemap *layers) {
+    int i;
 
-  for ( i = 0; i < 8; ++i )
-    result = ReleaseTileBuffer(a1 + 20 * i);
-  return result;
+    for (i = 0; i < BG_LAYERS; ++i) {
+        ReleaseTilemapCells(&layers[i]);
+    }
 }
 
-int  SkipTextControlCode(int result, int a2)
-{
-  if ( result == 26 )
-  {
-    result = *(u32 *)(a2 + 16) + **(unsigned char **)(a2 + 16) - 1;
-    *(u32 *)(a2 + 16) = result;
-  }
-  return result;
+/* A tag callback that draws nothing: moves the text past a tag and leaves
+ * the colour and the pen alone. The editor's labels are drawn with it. */
+void SkipTextTagCallback(int tag, TextTagInfo *info) {
+    if (tag == TEXT_TAG) {
+        info->text = info->text + info->text[0] - 1;
+    }
 }

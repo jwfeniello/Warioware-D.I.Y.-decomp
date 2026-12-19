@@ -1,5 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AddHeaderList ov030_02245a7c_usa_AddHeaderList
+#define str_file_upload_failed_d target_02252630
+#define str_failed_to_find_Sake_File_Result_header target_0225264c
+#define str_failed_to_upload_file_Sake_File_Result_d target_02252674
+#define str_unable_to_parse_Sake_File_Id_header target_022526a4
+#define DWCi_Ndi_encodeBASE64 target_02248fcc
+#define Gdb_Printf target_0224b108
 /* NAMES END */
 struct Node {
     Node *prev, *next;
@@ -12,10 +18,10 @@ extern "C" {
 extern Alloc target_02255854, target_022566a0;
 extern int target_02255850, target_022566b0, target_022568b0[], target_022568c0[];
 extern char *target_022566bc[];
-extern char target_02252630[], target_0225264c[], target_02252674[], target_022526a4[];
+extern char str_file_upload_failed_d[], str_failed_to_find_Sake_File_Result_header[], str_failed_to_upload_file_Sake_File_Result_d[], str_unable_to_parse_Sake_File_Id_header[];
 int target_02248c08(char *, char *);
-int target_0224a708(char *), target_02248fb0(int), target_02248fcc(char *, char *, int);
-void target_0224b108(int, char *, ...);
+int target_0224a708(char *), target_02248fb0(int), DWCi_Ndi_encodeBASE64(char *, char *, int);
+void Gdb_Printf(int, char *, ...);
 int target_0205a414(int), target_0207682c(int, int *), target_0224bb54(int, int),
     target_0224bbac(int, int), target_02076870(int, int);
 }

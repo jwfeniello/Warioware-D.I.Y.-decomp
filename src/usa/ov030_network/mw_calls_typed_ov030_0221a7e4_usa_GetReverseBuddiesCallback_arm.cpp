@@ -1,5 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GetReverseBuddiesCallback ov030_0221a7e4_usa_GetReverseBuddiesCallback
+#define DWCi_EndUpdateServers target_02219c7c
+#define DWC_Free target_02215c0c
+#define DWCi_GetUserData target_02218530
+#define DWC_GetGsProfileId target_02245634
 /* NAMES END */
 typedef unsigned char u8;
 struct Buddy {
@@ -15,11 +19,11 @@ struct Friend {
 };
 extern "C" {
 extern u8 target_02252a08[];
-void target_02215c0c(int, void *, int);
-void target_02219c7c();
+void DWC_Free(int, void *, int);
+void DWCi_EndUpdateServers();
 int target_02244edc(Friend *);
-void *target_02218530();
-int target_02245634(void *, Friend *);
+void *DWCi_GetUserData();
+int DWC_GetGsProfileId(void *, Friend *);
 int target_02244ea4(Friend *);
 void target_02244f70(Friend *, int);
 int target_02244e10(Friend *);
@@ -28,11 +32,11 @@ void target_02244fa0(Friend *, int);
 extern "C" void GetReverseBuddiesCallback(void *conn,
                                                              Result *r) {
   if (*(void **)((*(u8 **)(target_02252a08 + 12)) + 0x5c)) {
-    target_02215c0c(4, *(void **)((*(u8 **)(target_02252a08 + 12)) + 0x5c), 0);
+    DWC_Free(4, *(void **)((*(u8 **)(target_02252a08 + 12)) + 0x5c), 0);
     *(void **)((*(u8 **)(target_02252a08 + 12)) + 0x5c) = 0;
   }
   if (r->error) {
-    target_02219c7c();
+    DWCi_EndUpdateServers();
     return;
   }
   for (int i = 0; i < *(int *)((*(u8 **)(target_02252a08 + 12)) + 0x14); ++i) {
@@ -42,8 +46,8 @@ extern "C" void GetReverseBuddiesCallback(void *conn,
     int j;
     for (j = 0; j < r->count; ++j) {
       if (r->list[j].id ==
-          target_02245634(
-              target_02218530(),
+          DWC_GetGsProfileId(
+              DWCi_GetUserData(),
               (*(Friend **)((*(u8 **)(target_02252a08 + 12)) + 0x18) + i))) {
         if (!target_02244ea4(
                 (*(Friend **)((*(u8 **)(target_02252a08 + 12)) + 0x18) + i))) {
@@ -70,5 +74,5 @@ extern "C" void GetReverseBuddiesCallback(void *conn,
       target_02244fa0(
           (*(Friend **)((*(u8 **)(target_02252a08 + 12)) + 0x18) + i), 1);
   }
-  target_02219c7c();
+  DWCi_EndUpdateServers();
 }

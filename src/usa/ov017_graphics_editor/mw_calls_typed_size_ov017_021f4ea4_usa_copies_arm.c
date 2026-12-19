@@ -1,12 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FinishGraphicsToolStep_021f4ea4 ov017_021f4ea4_usa_copies
 #define SetEntryAnimation target_02011960
-#define StopSoundHandle_02005be0 target_02005be0
+#define StopSoundPlayer target_02005be0
 #define SetSpriteAnimationIndex target_0200aa2c
 #define gNoCallback target_020bfc00
 #define gGraphicsEditFrame target_021a2c88
 #define PlaySoundEffect target_02005ba4
-#define FreeEditorBuffers target_020167d0
+#define FreeCanvasEffectBuffers target_020167d0
 #define ReturnMessageBar target_02039864
 #define UpdateUndoButton target_021f3434
 /* NAMES END */
@@ -18,10 +18,10 @@ typedef unsigned char u8;
 extern GraphicsCallback gNoCallback; /* the empty callback */
 extern s32 gGraphicsEditFrame; /* frame being edited */
 void PlaySoundEffect(GraphicsSound *, s32);
-void StopSoundHandle_02005be0(GraphicsSound *, s32);
+void StopSoundPlayer(GraphicsSound *, s32);
 void SetSpriteAnimationIndex(void *, s16);
 void SetEntryAnimation(GraphicsWidget *, s32, s32);
-void FreeEditorBuffers(GraphicsCanvas *);
+void FreeCanvasEffectBuffers(GraphicsCanvas *);
 void ReturnMessageBar(GraphicsEditor *);
 void UpdateUndoButton(GraphicsEditor *);
 
@@ -35,7 +35,7 @@ void UpdateUndoButton(GraphicsEditor *);
  * and stroke sounds. Returns 1 if an effect was ended, else 0. */
 s32 FinishGraphicsToolStep_021f4ea4(GraphicsEditor *editor) {
     if (editor->effectRunning != 0) {
-        FreeEditorBuffers(&editor->canvas[gGraphicsEditFrame][editor->canvasBuffer]);
+        FreeCanvasEffectBuffers(&editor->canvas[gGraphicsEditFrame][editor->canvasBuffer]);
         editor->effectRunning = 0U;
         editor->updateCallback = gNoCallback;
         UpdateUndoButton(editor);
@@ -50,8 +50,8 @@ s32 FinishGraphicsToolStep_021f4ea4(GraphicsEditor *editor) {
         SetSpriteAnimationIndex(editor->sweepWidgets[0].image, SWEEP_SPRITE);
         SetSpriteAnimationIndex(editor->sweepWidgets[1].image, SWEEP_SPRITE);
         PlaySoundEffect(&editor->soundEffects, 6);
-        StopSoundHandle_02005be0(&editor->toolSound, 0);
-        StopSoundHandle_02005be0(&editor->strokeSound, 0);
+        StopSoundPlayer(&editor->toolSound, 0);
+        StopSoundPlayer(&editor->strokeSound, 0);
         return 1;
     }
     return 0;

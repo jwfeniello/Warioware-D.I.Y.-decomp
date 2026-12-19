@@ -20,11 +20,11 @@
 #define ShowGraphicsTextModeControls target_021ef9c8
 #define HideGraphicsEditorPanels target_021efaf0
 #define ShowGraphicsModeControls_NoCursor target_021efb6c
-#define RefreshGraphicsSelectionView target_021ef75c
+#define RefreshEditorControls target_021ef75c
 #define IsSaveFlag2ClearOrEditLocked target_02039dbc
-#define ResetMenuSoundState target_02005f8c
-#define SetPromptTextFromTable target_02037cb4
-#define LoadResourceAtOffset target_02037c4c
+#define StopMusic target_02005f8c
+#define ShowDefaultButtonHint target_02037cb4
+#define SetDefaultBarTextFromButton target_02037c4c
 #define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
 #define SetRomDirectory target_0200136c
 #define UpdateStampToolIcon target_021f42e8
@@ -38,6 +38,9 @@
 #define InitCanvasTextCursor target_021f12a8
 #define DrawPatternToolIcon target_021efc38
 #define ResetEditorIdleTimer target_02039d3c
+#define str_Menu_GTG_ov017 target_022052c4
+#define str_GTGEODir1_NCGR target_022054dc
+#define str_GTGEODir2_NCGR target_022054ec
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -56,14 +59,14 @@ void ShowGraphicsStampModeControls(GraphicsEditor *editor);
 void ShowGraphicsTextModeControls(GraphicsEditor *editor);
 void HideGraphicsEditorPanels(GraphicsEditor *editor);
 void ShowGraphicsModeControls_NoCursor(GraphicsEditor *editor);
-void RefreshGraphicsSelectionView(GraphicsEditor *editor);
+void RefreshEditorControls(GraphicsEditor *editor);
 int IsSaveFlag2ClearOrEditLocked(void);
-void ResetMenuSoundState(void *a, int b);
+void StopMusic(void *a, int b);
 void PlayMusicOnce(void *a, int b);
 int GetMessageString(void *a, int b);
 void SetDefaultMessageBarText(GraphicsEditor *editor, int v);
-void SetPromptTextFromTable(GraphicsEditor *editor, int a, int b);
-void LoadResourceAtOffset(GraphicsEditor *editor, int a, int b);
+void ShowDefaultButtonHint(GraphicsEditor *editor, int a, int b);
+void SetDefaultBarTextFromButton(GraphicsEditor *editor, int a, int b);
 void ApplyGraphicsSelection(GraphicsEditor *editor);
 void FinishGraphicsToolStep_021f4ea4(GraphicsEditor *editor);
 void SetRomDirectory(void *a);
@@ -87,13 +90,13 @@ extern u8 target_022007e8[]; /* 64 bytes per tool */
 extern u8 gSound[];
 extern s32 gGraphicsEditTarget;
 extern u8 gMessageBank[];
-extern u8 target_022052c4[];
+extern u8 str_Menu_GTG_ov017[];
 extern u8 target_021ffa28[];
 extern u8 target_021ffb28[];
 extern u8 target_021ffc28[];
 extern u8 target_021ffd28[];
-extern u8 target_022054dc[];
-extern u8 target_022054ec[];
+extern u8 str_GTGEODir1_NCGR[];
+extern u8 str_GTGEODir2_NCGR[];
 extern u8 target_02202c6c[]; /* stamp sheet file per category, 5 per row; row 1 for record slots */
 }
 
@@ -150,13 +153,13 @@ extern "C" void ApplyGraphicsEditorToolMode(GraphicsEditor *editor)
         prompt = GetDisplayChild(&editor->tool9OptionGroup, editor->tool9OptionGroup.selected);
         break;
     default:
-        RefreshGraphicsSelectionView(editor);
+        RefreshEditorControls(editor);
         break;
     }
 
     m = editor->toolGroup.selected;
     if (((s16)m == 5 || (s16)m == 6 || (s16)m == 7) && IsSaveFlag2ClearOrEditLocked() && editor->subEdit == 0) {
-        ResetMenuSoundState(gSound, 0x10);
+        StopMusic(gSound, 0x10);
         if (editor->isMarioPaint == 0)
             PlayMusicOnce(gSound, 0x165);
         else
@@ -185,16 +188,16 @@ extern "C" void ApplyGraphicsEditorToolMode(GraphicsEditor *editor)
         else
             SetDefaultMessageBarText(editor, GetMessageString(gMessageBank, editor->stampCategoryGroup.selected + 0xf0074));
     } else if (editor->toolStep != 5) {
-        SetPromptTextFromTable(editor, prompt, sel);
+        ShowDefaultButtonHint(editor, prompt, sel);
     } else {
-        LoadResourceAtOffset(editor, prompt, sel);
+        SetDefaultBarTextFromButton(editor, prompt, sel);
     }
 
     ApplyGraphicsSelection(editor);
     ApplyGraphicsSelection(editor);
     FinishGraphicsToolStep_021f4ea4(editor);
     editor->toolStep = 0;
-    SetRomDirectory(target_022052c4);
+    SetRomDirectory(str_Menu_GTG_ov017);
 
     switch (editor->toolGroup.selected) {
     case 0:
@@ -224,7 +227,7 @@ extern "C" void ApplyGraphicsEditorToolMode(GraphicsEditor *editor)
         break;
     case 6:
         editor->brushMask = 0;
-        LoadImageResourceToSprite(editor, target_022054dc);
+        LoadImageResourceToSprite(editor, str_GTGEODir1_NCGR);
         UpdateStampToolIcon(editor);
         LoadStampSheetAndRenderIcons(editor);
         ReleaseImageBuffer(&editor->stampSheet);
@@ -237,7 +240,7 @@ extern "C" void ApplyGraphicsEditorToolMode(GraphicsEditor *editor)
         SetMotionReverse(&editor->toolPanel[4], 0);
         break;
     case 7:
-        LoadImageResourceToSprite(editor, target_022054ec);
+        LoadImageResourceToSprite(editor, str_GTGEODir2_NCGR);
         UpdateTextToolIcon(editor);
         RenderTextStampGlyphs(editor);
         SelectRadioButton(&editor->pageItemGroup, SHOWN_ITEM(textPage, textItemPage, textItem));

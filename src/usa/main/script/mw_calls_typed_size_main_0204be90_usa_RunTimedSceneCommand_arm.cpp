@@ -1,37 +1,35 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ScriptCmdShopSpeaker main_0204be90_usa_RunTimedSceneCommand
-#define gTypeInfoCShop target_020c2828
 #define gScriptCommand target_021cc998
 #define ReadScriptU8 target_0204c6d4
 #define ReadScriptBoolean target_0204c52c
-#define DynamicCast target_020b6384
-#define gTypeInfoCDisplayObject target_020c0544
+#define gTypeInfoCShop target_020c2828
 /* NAMES END */
-#include "generated/script_command.h"
-extern "C" {
-extern u8 gTypeInfoCShop[];
-void target_021ed090(u8 *, int, int);
-}
+#include "wwdiy/script_commands.h"
 
-extern "C" int ScriptCmdShopSpeaker(u8 *script) {
+#define SPEAKER_WAIT_FRAMES 60
+extern "C" void target_021ed090(void *shop, int picture, int atOnce); /* ov002, probably SetShopkeeper */
+
+/* SCRIPT_OP_SHOP_SPEAKER: changes who stands behind the shop's counter (0 Abby, 4
+ * Wario) and waits 60 frames, unless it is to happen at once. Operands: picture,
+ * [at once]. */
+extern "C" int ScriptCmdShopSpeaker(EventProc *proc) {
   u8 *command = (u8 *)&gScriptCommand;
-  u8 option = 0;
-  u8 immediate = 0;
-  ReadScriptU8(script, &option, command + 4);
-  ReadScriptBoolean(script, &immediate, command + 12);
-  if (!script[0xd5]) {
-    u8 *object = *(u8 **)(script + 8);
-    if (object)
-      object = DynamicCast(object, gTypeInfoCDisplayObject, gTypeInfoCShop, -1);
-    if (object) {
-      target_021ed090(object, option, immediate);
-      *(int *)(script + 12) = 0;
-      script[0xd5] = 1;
+  u8 picture = 0;
+  u8 atOnce = 0;
+  ReadScriptU8(proc, &picture, SCRIPT_OPERAND(command, 0));
+  ReadScriptBoolean(proc, &atOnce, SCRIPT_OPERAND(command, 1));
+  if (!proc->waiting) {
+    SCENE_AS(void, shop, proc, gTypeInfoCShop);
+    if (shop) {
+      target_021ed090(shop, picture, atOnce);
+      proc->list.timer = 0;
+      proc->waiting = 1;
       return 0;
     }
   }
-  if (!immediate && *(int *)(script + 12) < 0x3c000)
+  if (!atOnce && proc->list.timer < SCRIPT_FRAMES(SPEAKER_WAIT_FRAMES))
     return 0;
-  script[0xd5] = 0;
+  proc->waiting = 0;
   return 0;
 }

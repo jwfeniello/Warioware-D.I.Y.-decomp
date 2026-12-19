@@ -6,7 +6,7 @@
 #define SaveUndoPattern target_021e973c
 #define gMessageBank target_021a2760
 #define ConfigureScoreWindow target_021ea214
-#define SetPromptTextImmediate target_02039814
+#define ShowBarTextThenDefault target_02039814
 #define SetSoundEditorPanelFlags_021e6f48 target_021e6f48
 #define MarkNoteEditorEdited target_021e9834
 #define GetMessageString target_0200c3cc
@@ -22,7 +22,7 @@ extern MusicSong *gMusicEditSong;
 extern int gMusicEditPatternIndex, gMusicEditTrack;
 extern u8 gMessageBank[];
 void ConfigureScoreWindow(NoteEditor *), SetMusicSettingSpriteFrame107(NoteEditor *, int),
-    SetMusicSettingSpriteFrame10C(NoteEditor *, int), SetPromptTextImmediate(NoteEditor *, int),
+    SetMusicSettingSpriteFrame10C(NoteEditor *, int), ShowBarTextThenDefault(NoteEditor *, int),
     SetSoundEditorPanelFlags_021e6f48(NoteEditor *, int), SaveUndoPattern(NoteEditor *), MarkNoteEditorEdited(NoteEditor *);
 int GetMessageString(u8 *, int);
 }
@@ -40,7 +40,7 @@ extern "C" void PreviewTrackInstrument(NoteEditor *editor) {
   CopySoundTrackIcon(&editor->picker, &editor->widgets314C[3]);
   if (gMusicEditTrack == MUSIC_RHYTHM_TRACK)
     UploadDrumPreviewTiles(&editor->picker);
-  SetPromptTextImmediate(
+  ShowBarTextThenDefault(
       editor, GetMessageString(gMessageBank, 0x130042 + (gMusicEditTrack == MUSIC_RHYTHM_TRACK)));
   SetSoundEditorPanelFlags_021e6f48(editor, 0);
   /* `value` holds the pattern index, then the old instrument; one variable

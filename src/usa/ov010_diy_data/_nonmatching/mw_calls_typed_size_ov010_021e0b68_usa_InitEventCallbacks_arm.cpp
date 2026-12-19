@@ -13,6 +13,10 @@ extern "C" Table_021e1d50 target_021e1d50;
 extern "C" Callback target_021e1ed8[];
 extern "C" Callback target_021e2190[];
 
+/* Static initializer of the overlay: stores the press and other handlers of
+ * the D.I.Y. data screen's buttons in their layout records. They are members
+ * of the scene (entries of its handler table), so the compiler fills them in
+ * at start-up, with the adjustment of the control inside the scene. */
 extern "C" void __sinit_ov010_021e0b68() {
   Callback cb0 = gDiyDataHandlers[70];
   cb0.encodedThisAdjustment += -112;

@@ -3,9 +3,9 @@
 #define SetMotionReverse target_0200ee2c
 #define LoadScreenSoundGroup target_0200604c
 #define IsSaveFlag2ClearOrEditLocked target_02039dbc
-#define AdvanceSequenceCounter target_02001c50
+#define AdvanceStepSequence target_02001c50
 #define PlaySoundIfEnabled target_02005b84
-#define RebuildObjectAnimationTiles target_020343ac
+#define ReloadMicrogameDisplayArt target_020343ac
 #define ReturnMessageBar target_02039864
 #define RefreshEditorObjectToolbar target_021fd5b0
 /* NAMES END */
@@ -15,10 +15,10 @@ typedef unsigned char u8;
 
 extern int LoadScreenSoundGroup();
 extern int IsSaveFlag2ClearOrEditLocked();
-extern void AdvanceSequenceCounter();
+extern void AdvanceStepSequence();
 extern void PlaySoundIfEnabled();
 extern void SetMotionReverse();
-extern void RebuildObjectAnimationTiles();
+extern void ReloadMicrogameDisplayArt();
 extern void ReturnMessageBar();
 extern void RefreshEditorObjectToolbar();
 
@@ -34,10 +34,10 @@ extern void RefreshEditorObjectToolbar();
 void ReturnToEditorMainState(MicrogameEditor *editor)
 {
   editor->state.next = EDITOR_TOP;
-  AdvanceSequenceCounter(&editor->state, 0);
+  AdvanceStepSequence(&editor->state, 0);
   editor->control.flags &= ~CONTROL_BUSY;
   RefreshEditorObjectToolbar(editor, 0, 0, 0);
-  RebuildObjectAnimationTiles(&editor->stageDisplay);
+  ReloadMicrogameDisplayArt(&editor->stageDisplay);
   ReturnMessageBar(editor);
   LoadScreenSoundGroup(SOUND_SYSTEM, 30);
   if ( IsSaveFlag2ClearOrEditLocked() != 0 )

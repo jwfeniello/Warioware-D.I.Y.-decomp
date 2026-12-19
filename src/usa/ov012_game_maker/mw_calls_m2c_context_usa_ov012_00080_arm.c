@@ -7,6 +7,7 @@
 #define gSaveManager target_021a2d24
 #define CancelPromptWindow target_020387d4
 #define QuitMaker target_021e662c
+#define gWorkCreation target_021b5d24
 #define DrawSelectedObjectName_021e7484 target_021e7484
 #define ShowMakerObjectCost target_021e85ec
 /* NAMES END */
@@ -20,7 +21,7 @@ s32 DrawSelectedObjectName_021e7484();
 s32 ShowMakerObjectCost();
 extern signed char target_0219f010[];   /* [0xD3]: probably "busy", set while a song preview or the saving window runs */
 extern s32 gSaveManager;
-extern s32 target_021b5d24;  /* gSaveManager.workBuffers[1] */
+extern s32 gWorkCreation;  /* gSaveManager.workBuffers[1] */
 extern s32 gMakerArtItem;
 
 /* Animation callback: for an object, redraws its name, then turns the
@@ -38,7 +39,7 @@ void RedrawObjectNameStep(MicrogameMaker *scene, MakerList *control) {
 void FinishMakerSave(MicrogameMaker *scene) {
     CancelPromptWindow(scene);
     target_0219f010[0xD3] = 0;
-    UpdateSavedCreationCopy(&gSaveManager, &target_021b5d24, 0);
+    UpdateSavedCreationCopy(&gSaveManager, &gWorkCreation, 0);
 }
 
 /* Animation callback: for an object, redraws the capacity digits, then
@@ -55,6 +56,6 @@ void RedrawObjectCostStep(MicrogameMaker *scene, MakerList *control) {
 void FinishMakerSaveAndQuit(MicrogameMaker *scene) {
     CancelPromptWindow(scene);
     target_0219f010[0xD3] = 0;
-    UpdateSavedCreationCopy(&gSaveManager, &target_021b5d24, 0);
+    UpdateSavedCreationCopy(&gSaveManager, &gWorkCreation, 0);
     QuitMaker(scene);
 }

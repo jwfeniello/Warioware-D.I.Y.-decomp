@@ -4,7 +4,7 @@
 #define PlaySoundEffect target_02005ba4
 #define MoveDisplayObjectTo target_0200f084
 #define gTouchInput target_020c97d8
-#define GetTouchY target_021e7c00
+#define GetCurrentTouchY target_021e7c00
 /* NAMES END */
 #include "wwdiy/company.h"
 typedef int s32;
@@ -26,7 +26,7 @@ typedef unsigned char u8;
 extern s32 gTouchInput;
 extern u8 gCompanyRoom;
 s16 GetCompanyListTop(CompanyScene *, u8);
-u16 GetTouchY(s32 *touch);
+u16 GetCurrentTouchY(s32 *touch);
 void PlaySoundEffect(void *, s32);
 void MoveDisplayObjectTo(MenuWidget *, s16, s32, u16, u8);
 
@@ -39,7 +39,7 @@ void PressListBar(CompanyScene *scene) {
 
     handleY = scene->listSprites[1].screenY;
     room = gCompanyRoom;
-    if ((s32) handleY < (s32) GetTouchY(&gTouchInput)) {
+    if ((s32) handleY < (s32) GetCurrentTouchY(&gTouchInput)) {
         scene->scrollPending = -PAGE_ROWS;
         if (scene->listLastTop != GetCompanyListTop(scene, room)) {
             scene->scrollState = SCROLL_DOWN;

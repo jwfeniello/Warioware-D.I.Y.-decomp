@@ -1,11 +1,28 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UtilAcWcm_Start ov030_02226260_usa_m2c
+#define atermset_DisconnectAP ov030_0222663c_usa_m2c
+#define UtilAcWcm_Connect ov030_022261dc_usa_m2c
+#define atermset_GetAdapterMac ov030_02226f60_usa_m2c
+#define UtilAcWcm_Cleanup ov030_02226184_usa_m2c
+#define APC_GetState ov030_0222631c_usa_m2c
+#define UtilAcWcm_Disconnect ov030_0222614c_usa_m2c
+#define UtilAc_OnAlarm ov030_02226410_usa_m2c
+#define AtermApc_callback ov030_022263e0_usa_m2c
 #define SetIrqDisableBit target_02094b80
 #define DisableIrq target_02094b6c
+#define AtermApc_GetEvent target_022263a9
+#define atermset_APCi_MoveIdleState target_02225fb9
+#define SOC_Cleanup target_0207ac30
 #define OS_Sleep target_020936b0
 #define OS_GetMacAddress target_02094c8c
 #define Copy32 target_02095540
 #define MI_CpuFill8 target_0209561c
 #define MemCopyAsm target_020956d8
+#define atermset_APCi_Notify target_02225cad
+#define WCM_StartupAsync target_02084c60
+#define WCM_CleanupAsync target_02084e64
+#define WCM_ConnectAsync target_02085190
+#define WCM_DisconnectAsync target_02085394
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -14,7 +31,7 @@ typedef signed char s8;
 typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
- target_0207ac30();
+ SOC_Cleanup();
  OS_Sleep();
  DisableIrq();
  SetIrqDisableBit();
@@ -23,20 +40,20 @@ typedef s32 M2C_UNK;
  MI_CpuFill8();
  MemCopyAsm();
  target_022263e1();
-extern M2C_UNK target_02225cad;
+extern M2C_UNK atermset_APCi_Notify;
 extern s32 target_0222614d();
-extern s32 target_022263a9();
+extern s32 AtermApc_GetEvent();
 extern s32 target_022541b4;
 extern s8 target_02254130;
 extern void (*target_022541b0)(s32, s32);
 s32 target_02084af0();
-s32 target_02084c60();
-s32 target_02084e64();
-s32 target_02085190();
-s32 target_02085394();
-s32 target_02225fb9();
+s32 WCM_StartupAsync();
+s32 WCM_CleanupAsync();
+s32 WCM_ConnectAsync();
+s32 WCM_DisconnectAsync();
+s32 atermset_APCi_MoveIdleState();
 
-s32 ov030_02226260_usa_m2c(void (*arg0)(s32, s32), s32 arg1, s32 arg2) {
+s32 UtilAcWcm_Start(void (*arg0)(s32, s32), s32 arg1, s32 arg2) {
     s32 sp0;
     s32 temp_r0;
     s32 temp_r4;
@@ -67,7 +84,7 @@ s32 ov030_02226260_usa_m2c(void (*arg0)(s32, s32), s32 arg1, s32 arg2) {
     }
 block_4:
     if (M2C_FIELD(&target_02254130, s32 *, 0x2C) == 1) {
-        if (target_02084c60(M2C_FIELD(&target_02254130, s32 *, 8), &target_02225cad) != 3) {
+        if (WCM_StartupAsync(M2C_FIELD(&target_02254130, s32 *, 8), &atermset_APCi_Notify) != 3) {
             SetIrqDisableBit(temp_r4);
             return 0;
         }
@@ -79,7 +96,7 @@ block_4:
     return 0;
 }
 
-void ov030_0222663c_usa_m2c(void) {
+void atermset_DisconnectAP(void) {
     s32 var_r0;
     s32 var_r5;
 
@@ -88,7 +105,7 @@ void ov030_0222663c_usa_m2c(void) {
         if (target_0222614d() != 0) {
             do {
                 OS_Sleep(0xA);
-                var_r0 = target_022263a9();
+                var_r0 = AtermApc_GetEvent();
                 if (var_r0 != 0) {
                     do {
                         switch (var_r0) {
@@ -102,7 +119,7 @@ void ov030_0222663c_usa_m2c(void) {
                             var_r5 = 0;
                             break;
                         }
-                        var_r0 = target_022263a9();
+                        var_r0 = AtermApc_GetEvent();
                     } while (var_r0 != 0);
                 }
             } while (var_r5 != 0);
@@ -111,11 +128,11 @@ void ov030_0222663c_usa_m2c(void) {
     }
     if (M2C_FIELD(&target_02254130, s32 *, 0x24) != 0) {
         M2C_FIELD(&target_02254130, s32 *, 0x24) = 0;
-        target_0207ac30();
+        SOC_Cleanup();
     }
 }
 
-s32 ov030_022261dc_usa_m2c(s32 arg0, s32 arg1, s32 arg2) {
+s32 UtilAcWcm_Connect(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_r4;
 
     temp_r4 = DisableIrq();
@@ -126,12 +143,12 @@ s32 ov030_022261dc_usa_m2c(s32 arg0, s32 arg1, s32 arg2) {
         MI_CpuFill8(M2C_FIELD(&target_02254130, u8 **, 0x28), 0, 0x60);
     }
     Copy32(arg0, M2C_FIELD(&target_02254130, s32 *, 0x4C), 0xC0);
-    if (target_02225fb9() == 1) {
+    if (atermset_APCi_MoveIdleState() == 1) {
         M2C_FIELD(&target_02254130, s32 *, 0x2C) = 8;
         SetIrqDisableBit(temp_r4);
         return 1;
     }
-    if ((M2C_FIELD(&target_02254130, s32 *, 0x2C) == 3) && (target_02085190(M2C_FIELD(&target_02254130, s32 *, 0x4C), M2C_FIELD(&target_02254130, u8 **, 0x28), M2C_FIELD(&target_02254130, s32 *, 0x58)) == 3)) {
+    if ((M2C_FIELD(&target_02254130, s32 *, 0x2C) == 3) && (WCM_ConnectAsync(M2C_FIELD(&target_02254130, s32 *, 0x4C), M2C_FIELD(&target_02254130, u8 **, 0x28), M2C_FIELD(&target_02254130, s32 *, 0x58)) == 3)) {
         M2C_FIELD(&target_02254130, s32 *, 0x2C) = 8;
         SetIrqDisableBit(temp_r4);
         return 1;
@@ -140,17 +157,17 @@ s32 ov030_022261dc_usa_m2c(s32 arg0, s32 arg1, s32 arg2) {
     return 0;
 }
 
-s32 ov030_02226f60_usa_m2c(void) {
+s32 atermset_GetAdapterMac(void) {
     OS_GetMacAddress();
     return 1;
 }
 
-s32 ov030_02226184_usa_m2c(void) {
+s32 UtilAcWcm_Cleanup(void) {
     s32 temp_r4;
 
     temp_r4 = DisableIrq();
     if (M2C_FIELD(&target_02254130, s32 *, 0x2C) == 3) {
-        if (target_02084e64() != 3) {
+        if (WCM_CleanupAsync() != 3) {
             SetIrqDisableBit(temp_r4);
             return 0;
         }
@@ -158,7 +175,7 @@ s32 ov030_02226184_usa_m2c(void) {
         SetIrqDisableBit(temp_r4);
         return 1;
     }
-    if (target_02225fb9() == 1) {
+    if (atermset_APCi_MoveIdleState() == 1) {
         M2C_FIELD(&target_02254130, s32 *, 0x2C) = 2;
         SetIrqDisableBit(temp_r4);
         return 1;
@@ -167,15 +184,15 @@ s32 ov030_02226184_usa_m2c(void) {
     return 0;
 }
 
-s32 ov030_0222631c_usa_m2c(void) {
+s32 APC_GetState(void) {
     return M2C_FIELD(&target_02254130, s32 *, 0x2C);
 }
 
-s32 ov030_0222614c_usa_m2c(void) {
+s32 UtilAcWcm_Disconnect(void) {
     s32 temp_r4;
 
     temp_r4 = DisableIrq();
-    if ((M2C_FIELD(&target_02254130, s32 *, 0x2C) == 7) && (target_02085394() == 3)) {
+    if ((M2C_FIELD(&target_02254130, s32 *, 0x2C) == 7) && (WCM_DisconnectAsync() == 3)) {
         M2C_FIELD(&target_02254130, s32 *, 0x2C) = 4;
         SetIrqDisableBit(temp_r4);
         return 1;
@@ -184,11 +201,11 @@ s32 ov030_0222614c_usa_m2c(void) {
     return 0;
 }
 
-void ov030_02226410_usa_m2c(s32 arg0) {
+void UtilAc_OnAlarm(s32 arg0) {
     target_022263e1(arg0, 0);
 }
 
-void ov030_022263e0_usa_m2c(s32 arg0) {
+void AtermApc_callback(s32 arg0) {
     s32 temp_r4;
 
     temp_r4 = M2C_FIELD(&target_02254130, s32 *, 0x68) + 1;

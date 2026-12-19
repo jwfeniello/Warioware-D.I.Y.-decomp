@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawMaskRoundedRect main_0204656c_usa_loadtypes
-#define SetTextRowWindows target_02046700_a5
+#define DrawMaskRect target_02046700_a5
 #define FX_Sqrt target_0208f6f8_a1
 #define ClearMaskRows target_0204645c_a1
 #define SetMaskRowPair target_0204674c_a5
@@ -12,13 +12,13 @@ typedef unsigned short u16;
 
 typedef unsigned int uint;
 typedef unsigned short ushort;
-extern s32 SetTextRowWindows(MenuMask *, s32, s32, s32, u16);
+extern s32 DrawMaskRect(MenuMask *, s32, s32, s32, u16);
 extern s32 FX_Sqrt(s32);
 extern void ClearMaskRows(MenuMask *);
 extern void SetMaskRowPair(MenuMask *, s32, s32, s32, u16);
 
 /* Draws a rounded rectangle into the mask's rows: centre (x, y), half
- * sizes, corners of `radius` (a plain rectangle, SetTextRowWindows, for
+ * sizes, corners of `radius` (a plain rectangle, DrawMaskRect, for
  * radius 0). Each row d from the centre, up and down, gets half width
  * halfWidth, narrowed in the last `radius` rows to
  * halfWidth - radius + sqrt(radius^2 - (d - (halfHeight - radius))^2). */
@@ -32,7 +32,7 @@ void DrawMaskRoundedRect(MenuMask *mask,int x,int y,ushort halfWidth,ushort half
   ushort rowHalfWidth;
   
   if (0 == radius) {
-    SetTextRowWindows(mask,x,y,(uint)halfWidth,halfHeight);
+    DrawMaskRect(mask,x,y,(uint)halfWidth,halfHeight);
   }
   else {
     ClearMaskRows(mask);

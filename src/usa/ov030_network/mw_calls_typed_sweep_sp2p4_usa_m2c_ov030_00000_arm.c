@@ -1,4 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWC_AC_GetApSpotInfo ov030_0220c614_usa_m2c_sweep_sp2p4_natural
+#define DWCi_AC_GetMemPtr target_0220c9b8
 #define MemCopyAsm target_020956d8
 /* NAMES END */
 typedef unsigned int u32;
@@ -8,12 +10,12 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
  MemCopyAsm();
- target_0220c9b8();
+ DWCi_AC_GetMemPtr();
 extern M2C_UNK target_02252720;
 u32 target_0220ca70();
 u8 target_0220cb6c();
 
-s32 ov030_0220c614_usa_m2c_sweep_sp2p4_natural(void *arg0) {
+s32 DWC_AC_GetApSpotInfo(void *arg0) {
     s32 var_r4;
     u32 temp_r0;
     u8 temp_r0_2;
@@ -36,8 +38,8 @@ void ov030_0220ca10_usa_m2c_sweep_sp2p4_natural(u8 arg0) {
     void *temp_r4;
     void *temp_r5;
 
-    temp_r5 = target_0220c9b8(1);
-    temp_r4 = target_0220c9b8(0x10);
+    temp_r5 = DWCi_AC_GetMemPtr(1);
+    temp_r4 = DWCi_AC_GetMemPtr(0x10);
     M2C_FIELD(temp_r5, u8 *, 9) = arg0;
     if ((u32) arg0 >= 0x10U) {
         return;

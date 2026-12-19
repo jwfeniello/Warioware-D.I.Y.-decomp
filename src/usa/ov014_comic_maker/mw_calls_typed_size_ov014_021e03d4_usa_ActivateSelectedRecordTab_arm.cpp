@@ -5,7 +5,7 @@
 #define IsComicPanelLocked target_021e25fc
 #define IsComicTitleLocked target_021e2648
 #define StartDisplayFade target_02012198
-#define ResetMenuSoundState target_02005f8c
+#define StopMusic target_02005f8c
 #define StartMotionDelay target_0200f274
 #define SetControlVisibility target_0200ea20
 #define DrawPromptTextLayer target_02038ca0
@@ -24,7 +24,7 @@ extern u8 gSound[], gMessageBank[];
 extern MemberCallbackRecord gComicHomeCallbacks[COMIC_HOME_CALLBACKS];
 int IsComicPanelLocked(ComicHome *, int), IsComicTitleLocked(ComicHome *);
 void ShowButtonStateAndPlaySound(ComicHome *, MenuSprite *, int, int, int),
-    StartDisplayFade(SceneFade *, int, int, int, int), ResetMenuSoundState(u8 *, int),
+    StartDisplayFade(SceneFade *, int, int, int, int), StopMusic(u8 *, int),
     StartMotionDelay(SceneList *, int), SetControlVisibility(SceneWidget *, int),
     DrawPromptTextLayer(ComicHome *, CanvasSurface *, u8 *);
 u8 *GetMessageString(u8 *, int);
@@ -53,7 +53,7 @@ extern "C" void ov014_021e03d4_usa_ActivateSelectedRecordTab(ComicHome *home,
       action.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
       *(MemberCallbackRecord *)&home->fade.done = action;
     }
-    ResetMenuSoundState(gSound, COMIC_MUSIC_FADE_FRAMES);
+    StopMusic(gSound, COMIC_MUSIC_FADE_FRAMES);
     break;
   case COMIC_TAB_TITLE:
     ShowButtonStateAndPlaySound(home, button, 0, !IsComicTitleLocked(home) ? PRESS_NORMAL : PRESS_LOCKED, 0);

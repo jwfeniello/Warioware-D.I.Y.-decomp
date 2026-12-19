@@ -6,6 +6,8 @@
 #define GetMpTargetState target_0201e430
 #define UpdateMpBusyFlag target_0201ebe0
 #define LookupMpStepHandler target_0201d52c
+#define QueueMpStates_data_020b781c target_020b781c
+#define QueueMpStates_data_020b7820 target_020b7820
 /* NAMES END */
 #include "wwdiy/multiplayer.h"
 class CMpMgr;
@@ -28,8 +30,8 @@ void SetIrqDisableBit(unsigned);
 int GetMpTargetState(MpMgr *);
 void AppendMpState(MpMgr *, int), UpdateMpBusyFlag(MpMgr *);
 StepHandler LookupMpStepHandler(int, int);
-extern Route target_020b781c[];
-extern RouteDestination target_020b7820[];
+extern Route QueueMpStates_data_020b781c[];
+extern RouteDestination QueueMpStates_data_020b7820[];
 }
 /* Disables interrupts for its lifetime. */
 struct InterruptGuard {
@@ -49,14 +51,14 @@ extern "C" int QueueMpStates(MpMgr *session, int dest) {
   int cur = GetMpTargetState(session);
   int found = 0;
   for (unsigned i = 0; i < MP_ROUTES; ++i) {
-    Route *route = &target_020b781c[i];
+    Route *route = &QueueMpStates_data_020b781c[i];
     if (cur == route->from && dest == route->to) {
       for (int j = 0; j < 15; ++j) {
         if (route->via[j] == MP_STATE_END)
           break;
         AppendMpState(session, route->via[j]);
       }
-      AppendMpState(session, target_020b7820[i].to);
+      AppendMpState(session, QueueMpStates_data_020b7820[i].to);
       found = 1;
       break;
     }

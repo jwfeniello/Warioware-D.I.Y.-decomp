@@ -1,66 +1,71 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RunChannelHandlers main_0201ec24_usa_RunChannelHandlers
+#define RunMpSteps main_0201ec24_usa_RunChannelHandlers
 #define IsMpStepPending target_0201e46c
 #define LookupMpStepHandler target_0201d52c
+#define FinishMpStep target_0201ee1c
+#define UpdateMpBusyFlag target_0201ebe0
 #define MpAssertFailed target_0201856c
 #define FailMpStep target_0201ef1c
 #define CompleteMpStep target_0201eef0
-#define FinishMpStep target_0201ee1c
-#define UpdateMpBusyFlag target_0201ebe0
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/multiplayer_calls.h"
 
-struct Receiver {};
+/* A step routine, as a member function pointer of the session. */
+typedef int (MpMgr::*MpStepRoutine)();
 
-typedef int (Receiver::*Action)();
-
-struct Record {
+/* What the session does in a state with no step to take. */
+struct MpIdleHandler {
     int state;
-    Action handler;
+    MpStepRoutine handler;
 };
+#define gMpIdleHandlers target_020b76a8
+#define MP_IDLE_HANDLERS 3
 
-extern "C" Record target_020b76a8[];
-extern "C" void LookupMpStepHandler(Action *, int, int);
-extern "C" void MpAssertFailed(int), FailMpStep(void *, int), CompleteMpStep(void *, int),
-    FinishMpStep(void *), UpdateMpBusyFlag(void *);
-extern "C" int IsMpStepPending(void *);
+extern "C" MpIdleHandler gMpIdleHandlers[];
+extern "C" void LookupMpStepHandler(MpStepRoutine *, int from, int to);
+extern "C" void FinishMpStep(MpMgr *), UpdateMpBusyFlag(MpMgr *);
+extern "C" int IsMpStepPending(MpMgr *);
 
-extern "C" void RunChannelHandlers(u8 *self) {
-    while (!self[0x23bc]) {
-        int waiting = 0, done = 0;
-        while (!waiting && *(int *)(self + 0x237c) != 11) {
-            Action fn;
-            Action temp;
-            LookupMpStepHandler(&temp, *(int *)(self + 0x2378), *(volatile int *)(self + 0x237c));
-            fn = temp;
-            if (!fn)
+/* Runs the steps of the state queue while no WM call is under way. A step
+ * that needs no callback ends at once and the next one follows; a failed
+ * one stops the run. With the queue empty it runs the handler of the state
+ * (scanning: the next scan; parent: new game info), if it has one. */
+extern "C" void RunMpSteps(MpMgr *session) {
+    while (!session->stepBusy) {
+        int waiting = 0, failed = 0;
+        while (!waiting && session->stateQueue[0] != MP_STATE_END) {
+            MpStepRoutine routine;
+            MpStepRoutine found;
+            LookupMpStepHandler(&found, session->state, *(volatile int *)&session->stateQueue[0]);
+            routine = found;
+            if (!routine)
                 MpAssertFailed(0x1ae2);
-            if (fn) {
-                self[0x23bc] = 1;
-                int result = (((Receiver *)self)->*fn)();
-                waiting = (result == 1);
-                done = (result == 2);
+            if (routine) {
+                session->stepBusy = 1;
+                int result = (session->*routine)();
+                waiting = (result == MP_STEP_WAITING);
+                failed = (result == MP_STEP_FAILED);
                 if (!waiting) {
-                    if (done)
-                        FailMpStep(self, 11);
+                    if (failed)
+                        FailMpStep(session, MP_ANY_STEP);
                     else
-                        CompleteMpStep(self, 11);
-                    FinishMpStep(self);
+                        CompleteMpStep(session, MP_ANY_STEP);
+                    FinishMpStep(session);
                 }
             }
-            if (done)
+            if (failed)
                 break;
         }
-        if (done || waiting || IsMpStepPending(self))
+        if (failed || waiting || IsMpStepPending(session))
             break;
-        for (unsigned i = 0; i < 3; i++) {
-            if (*(int *)(self + 0x2378) == target_020b76a8[i].state) {
-                (((Receiver *)self)->*((Record *)((char *)target_020b76a8 + 12 * i))->handler)();
+        for (unsigned i = 0; i < MP_IDLE_HANDLERS; i++) {
+            if (session->state == gMpIdleHandlers[i].state) {
+                (session->*((MpIdleHandler *)((char *)gMpIdleHandlers + 12 * i))->handler)();
                 break;
             }
         }
-        if (!IsMpStepPending(self))
+        if (!IsMpStepPending(session))
             break;
     }
-    UpdateMpBusyFlag(self);
+    UpdateMpBusyFlag(session);
 }

@@ -16,7 +16,7 @@
 #define OpenWiiShipShelf target_021e8818
 #define WaitForWiiProduct target_021e8938
 #define gMpMgr target_021a2b34
-#define IsChannelIdle target_0201dc28
+#define IsMpSessionOff target_0201dc28
 #define CloseDelivery target_021fb6cc
 #define HideFooterButtons target_0220193c
 #define SlideToPage target_021fbd50
@@ -41,7 +41,7 @@ extern SceneCallback gCenterStepShowConnectMenu_2;
  OpenWiiShipShelf();
  WaitForWiiProduct();
 extern int gMpMgr;
-int IsChannelIdle();
+int IsMpSessionOff();
 
 /* Page changes of the exchange with a Wii, behind a dark screen. */
 
@@ -78,6 +78,7 @@ void ReturnToWiiMenu(CenterScene *scene) {
     StartCenterFadeIn(scene, gNoCallback);
 }
 
+/* Behind the fade: back to the first menu, "Connect with...?". */
 void ShowConnectMenuPage(CenterScene *scene) {
     SetPage(scene, kShowConnectMenu_3, 0);
     StartCenterFadeIn(scene, gNoCallback);
@@ -89,7 +90,7 @@ void CloseWiiShipShelf(CenterScene *scene, int lost) {
     if (CanRunStep(scene) == 0) {
         return;
     }
-    if ((lost != 0) && (IsChannelIdle(gMpMgr) == 0)) {
+    if ((lost != 0) && (IsMpSessionOff(gMpMgr) == 0)) {
         return;
     }
     if (scene->saveIdle == 0) {

@@ -1,14 +1,17 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitChannelBuffers main_02019e60_usa_InitChannelBuffers
 #define gMpMgr target_021a2b34
+#define gMpPacketConstants target_020c090c
+#define InitChannelBuffers_data_020c091c target_020c091c
+#define InitChannelBuffers_data_020c0924 target_020c0924
 #define ResetChannelManagerSlots target_02019f64
-#define AllocateAlignedBuffers target_0201a870
-#define InitChannelRequests target_0201ac1c
-#define ClearChannelRequests target_0201acb0
+#define AllocMpPacketRing target_0201a870
+#define AllocMpPeers target_0201ac1c
+#define ClearMpPeers target_0201acb0
 #define MpAssertFailed target_0201856c
 #define GetMpChildPacketSize target_0201d454
 #define GetMpParentPacketSize target_0201d3ec
-#define AllocChannelBufferAligned target_0201e23c
+#define AllocMpBuffer target_0201e23c
 /* NAMES END */
 #include "wwdiy/multiplayer.h"
 typedef unsigned U;
@@ -16,12 +19,13 @@ extern "C" {
 extern MpMgr *gMpMgr;   /* the session object */
 /* constants in rodata (020c090c-020c0927); [4] (020c091c) and [6]
  * (020c0924) are both 1, read through the table and directly */
-extern int target_020c090c[], target_020c091c, target_020c0924;
-void ResetChannelManagerSlots(MpSRMgr *), AllocateAlignedBuffers(MpSRMgr *),
-    InitChannelRequests(MpSRMgr *), ClearChannelRequests(MpSRMgr *), MpAssertFailed(int line);
+extern int gMpPacketConstants[], InitChannelBuffers_data_020c091c, InitChannelBuffers_data_020c0924;
+void ResetChannelManagerSlots(MpSRMgr *), AllocMpPacketRing(MpSRMgr *),
+    AllocMpPeers(MpSRMgr *), ClearMpPeers(MpSRMgr *), MpAssertFailed(int line);
 U GetMpChildPacketSize(MpSRMgr *), GetMpParentPacketSize(MpSRMgr *);
-void *AllocChannelBufferAligned(MpMgr *, U);
+void *AllocMpBuffer(MpMgr *, U);
 }
+/* std::max, as the matched code has it. */
 template <class T> static inline const T &larger(const T &a, const T &b) {
   return a < b ? b : a;
 }
@@ -35,9 +39,9 @@ extern "C" void InitChannelBuffers(MpSRMgr *manager) {
   U sendSize;
   int players;
   ResetChannelManagerSlots(manager);
-  AllocateAlignedBuffers(manager);
-  InitChannelRequests(manager);
-  ClearChannelRequests(manager);
+  AllocMpPacketRing(manager);
+  AllocMpPeers(manager);
+  ClearMpPeers(manager);
   sendSize = GetMpChildPacketSize(manager);
   receiveSize = GetMpParentPacketSize(manager);
   U size = larger(receiveSize, sendSize);
@@ -47,10 +51,10 @@ extern "C" void InitChannelBuffers(MpSRMgr *manager) {
     manager->workBufferStride = (size + 31) & ~31;
     players = gMpMgr->maxPlayers;
     /* max(players, 1), written as two std::max-style pointer selections */
-    const int *count = players < target_020c090c[4] ? &target_020c091c : &players;
-    if (target_020c090c[6] >= *count)
-      count = &target_020c0924;
+    const int *count = players < gMpPacketConstants[4] ? &InitChannelBuffers_data_020c091c : &players;
+    if (gMpPacketConstants[6] >= *count)
+      count = &InitChannelBuffers_data_020c0924;
     manager->workBufferSize = manager->workBufferStride * (*count);
-    manager->workBuffer = AllocChannelBufferAligned(gMpMgr, manager->workBufferSize);
+    manager->workBuffer = AllocMpBuffer(gMpMgr, manager->workBufferSize);
   }
 }

@@ -6,6 +6,7 @@
 #define GetObjectArtRate target_020310a4
 #define gSaveWriteRecord target_021cb850
 #define GetObjectArtFrameCount target_02031458
+#define UpdatePlayButtonIcon_data_021ff914 target_021ff914
 #define SetSpriteAnimationIndex target_0200aa2c
 /* NAMES END */
 
@@ -21,7 +22,7 @@ extern struct GameRef {
 int GetObjectArtFrameCount(u8 *, int, int);
 /* Icons of the play button: [state][speed], state 0 playing, 1 playing
  * and pressed, 2 stopped. */
-extern short target_021ff914[][5];
+extern short UpdatePlayButtonIcon_data_021ff914[][5];
 int IsGraphicsEditLocked(GraphicsEditor *), GetObjectArtRate(u8 *, int, int);
 void SetSpriteAnimationIndex(u8 *, short);
 }
@@ -42,5 +43,5 @@ extern "C" void UpdatePlayButtonIcon(GraphicsEditor *editor,
     playing = 0;
   int speed = GetObjectArtRate(ctx->game, gGraphicsEditObject, gGraphicsEditAnimation);
   int state = playing ? !pressed : PLAY_ICON_STOPPED;
-  SetSpriteAnimationIndex(editor->frameWidgets[FRAME_PLAY_BUTTON].image, target_021ff914[state][speed]);
+  SetSpriteAnimationIndex(editor->frameWidgets[FRAME_PLAY_BUTTON].image, UpdatePlayButtonIcon_data_021ff914[state][speed]);
 }

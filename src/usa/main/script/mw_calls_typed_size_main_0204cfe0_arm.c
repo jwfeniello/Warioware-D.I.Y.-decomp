@@ -2,8 +2,8 @@
 #define FollowTouchPlaybackWithHand main_0204cfe0_usa_ast
 #define gTouchInput target_020c97d8
 #define GetTouchPosition target_020059b4
-#define IsTouchDown target_020059d8
-#define GetInputStateByte811 target_020059e0
+#define WasTouchPressed target_020059d8
+#define WasTouchReleased target_020059e0
 #define ClearMotion target_0200d814
 #define MoveMotionIntoPosition target_0200ee98
 #define SetEntryAnimation target_02011960
@@ -16,8 +16,8 @@
  * along, which the retail code does too. */
 unsigned short *target_020059b4_a2(void *, int);
 unsigned short *GetTouchPosition(void *);
-unsigned char IsTouchDown(void *); /* the pen just touched */
-unsigned char GetInputStateByte811(void *); /* the pen was just lifted */
+unsigned char WasTouchPressed(void *); /* the pen just touched */
+unsigned char WasTouchReleased(void *); /* the pen was just lifted */
 void ClearMotion(void *);
 void MoveMotionIntoPosition(void *);
 void SetEntryAnimation(void *, int animation, int frame);
@@ -51,7 +51,7 @@ void FollowTouchPlaybackWithHand(EventProc *proc) {
         down = 0;
     }
     if (down != 0) {
-        if (IsTouchDown(&gTouchInput) != 0) {
+        if (WasTouchPressed(&gTouchInput) != 0) {
             MoveMotionIntoPosition(proc->control120);
             ClearMotion(proc->control120->motion);
             SetEntryAnimation(proc->control120, 0, 1);
@@ -64,7 +64,7 @@ void FollowTouchPlaybackWithHand(EventProc *proc) {
         ((MenuSprite *)movedHand)->y = (short)(y + SUB_SCREEN_Y);
         return;
     }
-    if (GetInputStateByte811(&gTouchInput) == 0) {
+    if (WasTouchReleased(&gTouchInput) == 0) {
         return;
     }
     SetEntryAnimation(proc->control120, 0, 0);

@@ -41,8 +41,8 @@ struct SpriteControl {
   virtual void setup(u8 *description, u8 *receiver);
 };
 extern "C" {
-// data_020c1a88: the resources SetRomDirectory loads; data_020c1a94,
-// data_020c1aa4, data_020c1ab4, data_020c1ac0: the character, tilemap,
+// str_Menu_Misc_020c1a88: the resources SetRomDirectory loads; str_MBaseO_NCGR_P,
+// str_MBaseBoard_NSCR, str_MBase_NCER, str_MBase_NANR: the character, tilemap,
 // palette and texture files of the prompt; data_020c173c ... data_020c16fc:
 // the descriptions of prompt buttons 0-6.
 extern u8 target_020c1a88[], target_020c1a94[], target_020c1aa4[],

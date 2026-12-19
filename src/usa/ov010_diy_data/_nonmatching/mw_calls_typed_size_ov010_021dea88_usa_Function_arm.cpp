@@ -15,12 +15,30 @@
 #define gNoCallback target_020bfc00
 #define LoadCharacterGraphicsFile target_020088e0
 #define gMessageBank target_021a2760
+#define str_ODataO_NCLR target_021e7bfc
+#define str_ODataO_NCGR_P target_021e7c38
 #define gDiyDataHandlers target_021e1920
 #define SetRomDirectory target_0200136c
 #define LoadObjCharFile target_0200aff0
 #define IsMedalNew target_021dffe4
 #define SetSpriteAnimationIndex target_0200aa2c
+#define str_Menu_OData target_021e7bd0
+#define str_ODataB0_NCLR target_021e7bdc
+#define str_ODataT0_NCLR target_021e7bec
+#define str_ODataB0_NCGR_P target_021e7c08
+#define str_ODataT1_NCGR_P target_021e7c18
+#define str_ODataT0_NCGR_P target_021e7c28
 #define gBgLayers target_021a0ad0
+#define str_ODataBBox_NSCR target_021e7c48
+#define str_ODataBWall_NSCR target_021e7c58
+#define str_ODataTFrame_NSCR target_021e7c68
+#define str_ODataTWall_NSCR target_021e7c7c
+#define str_OData_NCER target_021e7c8c
+#define str_OData_NANR target_021e7c98
+#define str_Menu_Misc_ov010 target_021e7ca4
+#define str_MBaseWindow1_NSCR_ov010 target_021e7cb0
+#define SetUpDiyData_data_021e0328 target_021e0328
+#define SetUpDiyData_data_021e0128 target_021e0128
 #define gMedalRewardIcons target_021e00b0
 #define ReleaseDiyDataResources target_021df424
 #define InitializeScenePromptControls target_02035678
@@ -55,26 +73,26 @@ struct V2 {
 extern "C" {
 extern u8 gMessageBank[];
 extern u8 gScreens[];
-extern u8 target_021e7bd0[];
+extern u8 str_Menu_OData[];
 extern u8 gPalettes[];
-extern u8 target_021e7bdc[];
-extern u8 target_021e7bec[];
-extern u8 target_021e7bfc[];
-extern u8 target_021e7c08[];
-extern u8 target_021e7c18[];
-extern u8 target_021e7c28[];
-extern u8 target_021e7c38[];
+extern u8 str_ODataB0_NCLR[];
+extern u8 str_ODataT0_NCLR[];
+extern u8 str_ODataO_NCLR[];
+extern u8 str_ODataB0_NCGR_P[];
+extern u8 str_ODataT1_NCGR_P[];
+extern u8 str_ODataT0_NCGR_P[];
+extern u8 str_ODataO_NCGR_P[];
 extern u8 gBgLayers[];
-extern u8 target_021e7c48[];
-extern u8 target_021e7c58[];
-extern u8 target_021e7c68[];
-extern u8 target_021e7c7c[];
-extern u8 target_021e7c8c[];
-extern u8 target_021e7c98[];
-extern u8 target_021e7ca4[];
-extern u8 target_021e7cb0[];
-extern u8 target_021e0328[];
-extern u8 target_021e0128[];
+extern u8 str_ODataBBox_NSCR[];
+extern u8 str_ODataBWall_NSCR[];
+extern u8 str_ODataTFrame_NSCR[];
+extern u8 str_ODataTWall_NSCR[];
+extern u8 str_OData_NCER[];
+extern u8 str_OData_NANR[];
+extern u8 str_Menu_Misc_ov010[];
+extern u8 str_MBaseWindow1_NSCR_ov010[];
+extern u8 SetUpDiyData_data_021e0328[];
+extern u8 SetUpDiyData_data_021e0128[];
 extern u8 target_021e2190[];
 extern u8 target_021e1ed8[];
 extern u8 target_021e1d50[];
@@ -128,6 +146,10 @@ void ShowPromptSingleA(u8 *, V2, V2);
 
 typedef void (*VFn)(void *, int);
 
+/* Builds the D.I.Y. data screen: loads its pictures and messages, attaches
+ * its lists and sprites, writes the counts it shows from the save data (each
+ * up to the largest its digits can show), and hands out and shows the
+ * medals. */
 extern "C" void SetUpDiyData(u8 *self) {
   u8 *a = gBgLayers;
   int i;
@@ -146,37 +168,37 @@ extern "C" void SetUpDiyData(u8 *self) {
   G(0x10) = 0x17;
   G(0x138) = 0x13;
   ApplyDisplaySettings(gScreens);
-  SetRomDirectory(target_021e7bd0);
-  LoadPaletteFile(gPalettes + GetPaletteIndexForTarget(0x14) * 0xc, target_021e7bdc, 0);
-  LoadPaletteFile(gPalettes + GetPaletteIndexForTarget(0x24) * 0xc, target_021e7bec, 0);
-  LoadPaletteFile(gPalettes + GetPaletteIndexForTarget(0x18) * 0xc, target_021e7bfc, 0);
-  LoadPaletteFile(gPalettes + GetPaletteIndexForTarget(0x28) * 0xc, target_021e7bfc, 0);
-  LoadCharacterGraphicsFile(0x14, target_021e7c08, 0, 1);
-  LoadCharacterGraphicsFile(0x24, target_021e7c18, 0, 1);
-  LoadCharacterGraphicsFile(0x25, target_021e7c28, 0, 1);
-  LoadObjCharFile(0x10, target_021e7c38, 0, 1);
-  LoadObjCharFile(0x20, target_021e7c38, 0, 1);
+  SetRomDirectory(str_Menu_OData);
+  LoadPaletteFile(gPalettes + GetPaletteIndexForTarget(0x14) * 0xc, str_ODataB0_NCLR, 0);
+  LoadPaletteFile(gPalettes + GetPaletteIndexForTarget(0x24) * 0xc, str_ODataT0_NCLR, 0);
+  LoadPaletteFile(gPalettes + GetPaletteIndexForTarget(0x18) * 0xc, str_ODataO_NCLR, 0);
+  LoadPaletteFile(gPalettes + GetPaletteIndexForTarget(0x28) * 0xc, str_ODataO_NCLR, 0);
+  LoadCharacterGraphicsFile(0x14, str_ODataB0_NCGR_P, 0, 1);
+  LoadCharacterGraphicsFile(0x24, str_ODataT1_NCGR_P, 0, 1);
+  LoadCharacterGraphicsFile(0x25, str_ODataT0_NCGR_P, 0, 1);
+  LoadObjCharFile(0x10, str_ODataO_NCGR_P, 0, 1);
+  LoadObjCharFile(0x20, str_ODataO_NCGR_P, 0, 1);
   ResetBackgroundLayers(a);
   for (i = 0; i < 8; i++)
     a[0x10 + i * 0x14] = 1;
   for (i = 1; i < 7; i++)
     FillTilemapRange(a + i * 0x14, 0);
-  LoadScreenTilemap(a, target_021e7c48, 0, 0);
-  LoadScreenTilemap(a + 0x28, target_021e7c58, 0, 0);
-  LoadScreenTilemap(a + 0x50, target_021e7c68, 0, 0);
-  LoadScreenTilemap(a + 0x64, target_021e7c7c, 0, 0);
+  LoadScreenTilemap(a, str_ODataBBox_NSCR, 0, 0);
+  LoadScreenTilemap(a + 0x28, str_ODataBWall_NSCR, 0, 0);
+  LoadScreenTilemap(a + 0x50, str_ODataTFrame_NSCR, 0, 0);
+  LoadScreenTilemap(a + 0x64, str_ODataTWall_NSCR, 0, 0);
   a[0x10] = 1;
   a[0x38] = 1;
   a[0x60] = 1;
   a[0x74] = 1;
-  W(0x24c8) = LoadCellBankFile(self + 0x24d0, target_021e7c8c, 0);
-  W(0x24cc) = LoadAnimationBankFile(self + 0x24d4, target_021e7c98, 0);
-  SetRomDirectory(target_021e7ca4);
-  LoadScreenTilemap(self + 0x24d8, target_021e7cb0, 0, 0);
+  W(0x24c8) = LoadCellBankFile(self + 0x24d0, str_OData_NCER, 0);
+  W(0x24cc) = LoadAnimationBankFile(self + 0x24d4, str_OData_NANR, 0);
+  SetRomDirectory(str_Menu_Misc_ov010);
+  LoadScreenTilemap(self + 0x24d8, str_MBaseWindow1_NSCR_ov010, 0, 0);
 
-  AttachSpriteWidgetToVector(self + 0x28a4, self + 0x297c, target_021e0328, 0x21, BASE,
+  AttachSpriteWidgetToVector(self + 0x28a4, self + 0x297c, SetUpDiyData_data_021e0328, 0x21, BASE,
                   W(0x24d0), W(0x24d4), 0);
-  AttachSpriteWidgetToVector(self + 0x58ec, self + 0x59c4, target_021e0128, 8, BASE,
+  AttachSpriteWidgetToVector(self + 0x58ec, self + 0x59c4, SetUpDiyData_data_021e0128, 8, BASE,
                   W(0x24d0), W(0x24d4), 0);
   AttachSpriteWidgetToVector(self + 0x6544, self + 0x661c, target_021e2190, 0x169, BASE,
                   W(0x24d0), W(0x24d4), 0);

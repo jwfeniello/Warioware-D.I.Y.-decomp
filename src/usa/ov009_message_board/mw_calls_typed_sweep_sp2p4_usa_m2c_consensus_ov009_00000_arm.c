@@ -5,8 +5,11 @@
 #define DestructDisplayContainer target_02012908
 #define DestructSprite target_02012898
 #define ReleaseMessageBoardResources target_021df5ac
-#define DestroySoundHandle target_02005b70
-#define DestroyMemberAt20 target_0200cd04
+#define vtable_CBrowser_021e1e80 target_021e1e80
+#define vtable_CBrowser target_021e1ee0
+#define vtable_CBrowser_021e1f50 target_021e1f50
+#define DestructSoundPlayer target_02005b70
+#define DestructMotion target_0200cd04
 #define DestructImageBuffer target_01ff81fc
 #define DestructSceneBase target_0203553c
 #define OperatorDelete_02002878 target_02002878
@@ -16,11 +19,11 @@
 void * DestructDisplayContainer(void *);
 /* The vtables, as in the constructor (ConstructOverlay09Scene). */
 extern int target_021e1cec;
-extern int target_021e1e80;
-extern int target_021e1ee0;
-extern int target_021e1f50;
-int DestroySoundHandle(void *);
-int DestroyMemberAt20(void *);
+extern int vtable_CBrowser_021e1e80;
+extern int vtable_CBrowser;
+extern int vtable_CBrowser_021e1f50;
+int DestructSoundPlayer(void *);
+int DestructMotion(void *);
 int DestructSprite(void *);
 void * DestructImageBuffer(void *);
 void * DestructSceneBase(void *, void *);
@@ -32,12 +35,12 @@ void ReleaseMessageBoardResources(MessageBoard *);
  * bank (ReleaseMessageBoardResources), then destroys the members in the
  * reverse order of the constructor and the scene base. */
 MessageBoard * DestructMessageBoard(MessageBoard *board) {
-    board->base.vtable = &target_021e1e80;
-    board->virtualBaseVtable = &target_021e1f50;
-    board->base.control.vtable = &target_021e1ee0;
+    board->base.vtable = &vtable_CBrowser_021e1e80;
+    board->virtualBaseVtable = &vtable_CBrowser_021e1f50;
+    board->base.control.vtable = &vtable_CBrowser;
     ReleaseMessageBoardResources(board);
-    DestroySoundHandle(board->fade.sound);
-    DestroyMemberAt20(board->fade.motion);
+    DestructSoundPlayer(board->fade.sound);
+    DestructMotion(board->fade.motion);
     DestroyArray(board->startSprites, 2, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&board->startList);
     DestroyArray(board->detail, BOARD_DETAIL_SPRITES, sizeof(MenuSprite), DestructSprite);
@@ -57,12 +60,12 @@ MessageBoard * DestructMessageBoard(MessageBoard *board) {
 
 /* The same, then frees the scene object (the deleting destructor). */
 MessageBoard * DeleteMessageBoard(MessageBoard *board) {
-    board->base.vtable = &target_021e1e80;
-    board->virtualBaseVtable = &target_021e1f50;
-    board->base.control.vtable = &target_021e1ee0;
+    board->base.vtable = &vtable_CBrowser_021e1e80;
+    board->virtualBaseVtable = &vtable_CBrowser_021e1f50;
+    board->base.control.vtable = &vtable_CBrowser;
     ReleaseMessageBoardResources(board);
-    DestroySoundHandle(board->fade.sound);
-    DestroyMemberAt20(board->fade.motion);
+    DestructSoundPlayer(board->fade.sound);
+    DestructMotion(board->fade.motion);
     DestroyArray(board->startSprites, 2, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&board->startList);
     DestroyArray(board->detail, BOARD_DETAIL_SPRITES, sizeof(MenuSprite), DestructSprite);

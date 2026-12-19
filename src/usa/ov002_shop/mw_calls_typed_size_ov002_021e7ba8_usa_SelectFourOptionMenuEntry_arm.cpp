@@ -3,9 +3,9 @@
 #define SetControlVisibility target_0200ea20
 #define SetEntryAnimation target_02011960
 #define gNoCallback target_020bfc00
-#define SetMenuPanelControlsVisibility target_021e751c
-#define ResetMenuOptionState target_021e6690
-#define SetMenuMessageTextIfReady target_021eb284
+#define HideShopControls target_021e751c
+#define ResetShopSpriteMotion target_021e6690
+#define ShowShopMessageText target_021eb284
 #define PlaceDisplayObjectAt target_0200ef78
 #define MoveDisplayObjectToObject target_0200f144
 #define SetMotionHop target_0200d840
@@ -19,8 +19,8 @@ typedef unsigned char u8;
 extern "C" {
 extern MemberCallbackRecord gNoCallback;
 extern int gShopBooth, gShopEntryMode;
-void SetMenuPanelControlsVisibility(ShopScene *), SetEntryAnimation(MenuSprite *, int, int),
-    ResetMenuOptionState(ShopScene *, MenuSprite *), SetMenuMessageTextIfReady(ShopScene *, int),
+void HideShopControls(ShopScene *), SetEntryAnimation(MenuSprite *, int, int),
+    ResetShopSpriteMotion(ShopScene *, MenuSprite *), ShowShopMessageText(ShopScene *, int),
     SetControlVisibility(void *, int), PlaceDisplayObjectAt(MenuSprite *, MenuSprite *),
     MoveDisplayObjectToObject(MenuSprite *, MenuSprite *, int, int), SetMotionHop(u8 *, int);
 }
@@ -35,19 +35,19 @@ extern "C" void SetExitButtonEnabled(ShopScene *, int, MemberCallbackRecord),
  * `immediate` it first shows the home list and the paired sprites. */
 extern "C" void SelectHomeOption(ShopScene *scene, int choice, int immediate) {
   if (immediate) {
-    SetMenuPanelControlsVisibility(scene);
+    HideShopControls(scene);
     SetControlVisibility(&scene->homeList, 1);
     SetExitButtonEnabled(scene, 1, gNoCallback);
   }
   for (int i = 0; i < SHOP_BOOTHS; i++) {
     MenuSprite *option = &scene->homeSprites[SHOP_HOME_OPTIONS + i];
     SetEntryAnimation(option, 0, 0);
-    ResetMenuOptionState(scene, option);
+    ResetShopSpriteMotion(scene, option);
   }
   gShopBooth = choice;
   if (choice >= 0 && choice < SHOP_BOOTHS) {
     if (!gShopEntryMode) {
-      SetMenuMessageTextIfReady(scene, choice + SHOP_MSG_HOME_OPTION);
+      ShowShopMessageText(scene, choice + SHOP_MSG_HOME_OPTION);
     }
     SetControlVisibility(&scene->homeSprites[SHOP_HOME_MARKER], 1);
     if (immediate) {

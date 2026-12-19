@@ -257,7 +257,7 @@ enum RecordDjEffectControl {
  * kind 4 mixes in /Sound/NoiseData1_32k.bin, kind 5
  * /Sound/NoiseData2_Grange_32k.bin. */
 enum RecordDjEffect {
-    RECORD_DJ_EFFECT_OFF = 0,      /* StopSoundAndFreeBuffer */
+    RECORD_DJ_EFFECT_OFF = 0,      /* StopStreamEffect */
     RECORD_DJ_EFFECT_DELAY = 1,    /* kind 0 */
     RECORD_DJ_EFFECT_NOISE_2 = 2,  /* kind 5 */
     RECORD_DJ_EFFECT_NOISE_1 = 3   /* kind 4 */
@@ -311,7 +311,7 @@ enum RecordDjCard {
     RECORD_DJ_CARD_OPTION = 5,     /* animation 43 and shown when the song's option is set,
                                     * 44 and hidden otherwise */
     /* 6: shown while a transfer runs, animation RECORD_DJ_TRANSFER_ANIMATION
-     * minus Transfer_GetWord31A4 (as ComicPlayer.transferCount). */
+     * minus Transfer_GetLinkLevel (as ComicPlayer.transferCount). */
     RECORD_DJ_CARD_TRANSFER = 6,
     RECORD_DJ_CARDS = 7
 };

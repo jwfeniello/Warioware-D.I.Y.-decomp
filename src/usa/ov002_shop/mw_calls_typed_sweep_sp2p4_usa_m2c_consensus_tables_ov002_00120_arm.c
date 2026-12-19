@@ -1,7 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadRackTilemap ov002_021e74ac_usa_m2c_consensus_tables_sweep_sp2p4_array1
+#define LoadRackTilemap_data_021ed34c target_021ed34c
+#define str_Menu_Shop_ov002 target_021f2414
 #define SetRomDirectory target_0200136c
-#define ReleaseTileBuffer target_02008dec
+#define ReleaseTilemapCells target_02008dec
 #define LoadScreenTilemap target_02009380
 /* NAMES END */
 typedef unsigned int u32;
@@ -9,13 +11,13 @@ typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
 
-/* target_021ed34c: the rack tilemaps, ShopRackO0, ShopRackD, ShopRackO1
- * and ShopRackM.NSCR; target_021f2414: "Menu/Shop". */
-extern s32 target_021ed34c;
+/* LoadRackTilemap_data_021ed34c: the rack tilemaps, ShopRackO0, ShopRackD, ShopRackO1
+ * and ShopRackM.NSCR; str_Menu_Shop_ov002: "Menu/Shop". */
+extern s32 LoadRackTilemap_data_021ed34c;
 extern s32 gShopKind;
-extern s32 target_021f2414;
+extern s32 str_Menu_Shop_ov002;
 void SetRomDirectory(s32 *);
-void ReleaseTileBuffer(void *);
+void ReleaseTilemapCells(void *);
 void LoadScreenTilemap(void *, s32 *, s32, s32);
 
 /* Loads the rack tilemap of `option` (gShopOption, 0-3) into rackTilemap;
@@ -25,7 +27,7 @@ void LoadRackTilemap(ShopScene *scene, s32 option) {
     s32 rack;
 
     rack = option;
-    SetRomDirectory(&target_021f2414);
+    SetRomDirectory(&str_Menu_Shop_ov002);
     if ((rack == 1) && (gShopKind == 2)) {
         rack = 3;
     }
@@ -35,7 +37,7 @@ void LoadRackTilemap(ShopScene *scene, s32 option) {
     if (rack >= 4) {
         return;
     }
-    ReleaseTileBuffer(&scene->rackTilemap);
+    ReleaseTilemapCells(&scene->rackTilemap);
     /* Byte offset into the table, as the matched code was compiled. */
-    LoadScreenTilemap(&scene->rackTilemap, *(u32 *)((u8 *)&target_021ed34c + ((rack * 4))), 0, 0);
+    LoadScreenTilemap(&scene->rackTilemap, *(u32 *)((u8 *)&LoadRackTilemap_data_021ed34c + ((rack * 4))), 0, 0);
 }

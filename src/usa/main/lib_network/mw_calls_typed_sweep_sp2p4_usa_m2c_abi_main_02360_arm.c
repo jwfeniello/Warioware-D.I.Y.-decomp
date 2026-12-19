@@ -1,5 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ghiRedirectConnection main_02057dc8_usa_m2c_abi_sweep_sp2p4_byte
 #define gsifree target_0205122c
+#define ghiFreeBuffer target_02056ee4
+#define ghiPostCleanupState target_0205ada4
+#define str_https_020c4400 target_020c4400
 #define strncmp target_020ab684
 /* NAMES END */
 typedef unsigned int u32;
@@ -14,12 +18,12 @@ M2C_UNK target_02050014();
 M2C_UNK target_02050028();
 M2C_UNK target_020505c4();
 M2C_UNK gsifree();
-M2C_UNK target_02056ee4();
+M2C_UNK ghiFreeBuffer();
 M2C_UNK target_02057304();
 M2C_UNK target_02057564();
 M2C_UNK target_02057568();
-M2C_UNK target_0205ada4();
-extern M2C_UNK target_020c4400;
+M2C_UNK ghiPostCleanupState();
+extern M2C_UNK str_https_020c4400;
 extern M2C_UNK target_021ccd6c;
 s32 target_0205a618();
 s32 strncmp();
@@ -55,13 +59,13 @@ s32 main_02057bc0_usa_m2c_abi_sweep_sp2p4_byte(void *arg0) {
         target_02050028(temp_r0, 2);
         target_02050014(M2C_FIELD(arg0, s32 *, 0x4C));
     }
-    target_02056ee4(((void *)arg0) + 0x54);
-    target_02056ee4(((void *)arg0) + 0x78);
-    target_02056ee4(((void *)arg0) + 0x9C);
-    target_02056ee4(((void *)arg0) + 0xC0);
-    target_02056ee4(((void *)arg0) + 0xE4);
+    ghiFreeBuffer(((void *)arg0) + 0x54);
+    ghiFreeBuffer(((void *)arg0) + 0x78);
+    ghiFreeBuffer(((void *)arg0) + 0x9C);
+    ghiFreeBuffer(((void *)arg0) + 0xC0);
+    ghiFreeBuffer(((void *)arg0) + 0xE4);
     if (M2C_FIELD(arg0, s32 *, 0x164) != 0) {
-        target_0205ada4(arg0);
+        ghiPostCleanupState(arg0);
     }
     if ((M2C_FIELD(arg0, s32 **, 0x160) != NULL) && (target_0205a618() != 0)) {
         target_0205a620(M2C_FIELD(arg0, s32 **, 0x160));
@@ -80,7 +84,7 @@ s32 main_02057bc0_usa_m2c_abi_sweep_sp2p4_byte(void *arg0) {
     return 1;
 }
 
-void main_02057dc8_usa_m2c_abi_sweep_sp2p4_byte(void *arg0) {
+void ghiRedirectConnection(void *arg0) {
     M2C_UNK (*temp_r2)(void *, void *);
 
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
@@ -117,7 +121,7 @@ void main_02057dc8_usa_m2c_abi_sweep_sp2p4_byte(void *arg0) {
             temp_r2(arg0, ((void *)arg0) + 0x190);
         }
         M2C_FIELD(arg0, s32 *, 0x198) = 0;
-        if (strncmp(&target_020c4400, M2C_FIELD(arg0, s32 **, 0x14), 8) != 0) {
+        if (strncmp(&str_https_020c4400, M2C_FIELD(arg0, s32 **, 0x14), 8) != 0) {
             M2C_FIELD(arg0, s32 *, 0x194) = 0;
             M2C_FIELD(arg0, s32 *, 0x190) = 0;
         }

@@ -4,12 +4,12 @@
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define ReadRuleBits target_0202d690
-#define ClampUnsigned_021e389c target_021e389c
+#define ClampRuleValue target_021e389c
 #define PlaceDisplayObjectAt target_0200ef78
 #define SetDisplaySpriteStartArt target_02032fd8
 #define DrawPromptTextLayer target_02038ca0
 #define RestoreEditorBackgroundLayers target_021f840c
-#define ResetEditorPanelControlVisibility target_021fc9c0
+#define ShowEditorQuestionButtons target_021fc9c0
 #define ShowSlidingEditorControl_022032e4 target_022032e4
 #define ShowRulePreviewPage target_02203c30
 /* NAMES END */
@@ -26,12 +26,12 @@ extern u8 gSaveManagerHigh[];
 extern s32 gMessageBank;
 u8 *GetMessageString(s32 *bank, s32 id);
 u32 ReadRuleBits(const void *bits, s32 start, s32 width);
-u32 ClampUnsigned_021e389c(u32, u32, u32);
+u32 ClampRuleValue(u32, u32, u32);
 void PlaceDisplayObjectAt(EditorControl *, EditorControl *);
 void SetDisplaySpriteStartArt(EditorSprite *, s32 game, s32 object);
 void DrawPromptTextLayer(MicrogameEditor *, u8 *image, s32 text);
 void RestoreEditorBackgroundLayers(void *);
-void ResetEditorPanelControlVisibility(MicrogameEditor *);
+void ShowEditorQuestionButtons(MicrogameEditor *);
 void ShowSlidingEditorControl_022032e4(void *, EditorPanel *, s32 reverse, int horizontal);
 void ShowRulePreviewPage(MicrogameEditor *);
 
@@ -55,13 +55,13 @@ void OpenEditorDirectionChoice(MicrogameEditor *editor, s32 refresh) {
         editor->angle = 0;
     } else {
 read_from_action:
-        editor->angle = ClampUnsigned_021e389c(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], ACTION_DIRECTION), 0U, 7U);
+        editor->angle = ClampRuleValue(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], ACTION_DIRECTION), 0U, 7U);
     }
     ShowSlidingEditorControl_022032e4(editor, &editor->directionPanel, refresh, 1);
     SetDisplaySpriteStartArt(&editor->sprite1F860, EDITED_GAME, (s32) editor->object);
     PlaceDisplayObjectAt(&editor->DIRECTION_CURSOR, &editor->directionButtons[editor->angle]);
     ShowRulePreviewPage(editor);
     DrawPromptTextLayer(editor, editor->images[1], (s32) GetMessageString(&gMessageBank, DIRECTION_TITLE));
-    ResetEditorPanelControlVisibility(editor);
+    ShowEditorQuestionButtons(editor);
     RestoreEditorBackgroundLayers(editor);
 }

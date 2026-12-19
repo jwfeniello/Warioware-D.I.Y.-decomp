@@ -6,8 +6,8 @@
 #define gGameApp target_021a2cd4
 #define FreeHeapLocked target_0200274c
 #define NNS_FndDestroyExpHeap target_02087ebc
-#define DestroyWorkerSingleton target_02026358
-#define ReleaseGlobalTransferObject target_0201d798
+#define DeleteTransferWorker target_02026358
+#define DeleteGlobalMpMgr target_0201d798
 /* NAMES END */
 #include "wwdiy/center.h"
 extern "C" {
@@ -15,7 +15,7 @@ extern int gCenterEntry;
 extern unsigned char *gCenterWork, *gCenterCrateHeaders, *gCenterNetworkHeapMemory, *target_021a2b9c, gGameApp[],
     gLid[];
 void OperatorDelete_02002878(unsigned char *), FreeHeapLocked(unsigned char *),
-    NNS_FndDestroyExpHeap(unsigned char *), DestroyWorkerSingleton(), ReleaseGlobalTransferObject();
+    NNS_FndDestroyExpHeap(unsigned char *), DeleteTransferWorker(), DeleteGlobalMpMgr();
 }
 
 /* Undoes CreateCenterNetwork when the Center closes for good; also run by
@@ -37,8 +37,8 @@ extern "C" void ReleaseCenterNetwork() {
             gCenterNetworkHeapMemory = 0;
         }
     }
-    DestroyWorkerSingleton();                  /* the Wi-Fi worker */
-    ReleaseGlobalTransferObject();             /* the local wireless manager */
+    DeleteTransferWorker();                  /* the Wi-Fi worker */
+    DeleteGlobalMpMgr();             /* the local wireless manager */
     unsigned char *flags = gLid + 5;
     gGameApp[30] = 1;
     *flags &= ~8;

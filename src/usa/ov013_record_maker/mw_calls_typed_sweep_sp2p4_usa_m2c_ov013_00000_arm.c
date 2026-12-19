@@ -4,11 +4,11 @@
 #define ConstructSpriteB target_02011758
 #define ConstructDisplayContainerB target_0200feb4
 #define DestructSprite target_02012898
-#define InitSoundHandle target_02005b54
+#define ConstructSoundPlayer target_02005b54
 #define ConstructTilemap target_02008c18
 #define ConstructImageBuffer target_01ff81c4
 #define ConstructTask target_0200138c
-#define DestroySoundHandle target_02005b70
+#define DestructSoundPlayer target_02005b70
 #define DestructTilemap target_02008c44
 #define ConstructRadioButtonContainer target_02011bc0
 #define ConstructDisplayFade target_02011f90
@@ -20,6 +20,9 @@
 #define ConstructEventProc target_02046ad8
 #define ConstructDisplayButton target_02011b58
 #define DestructDisplayButton target_020129c0
+#define vtable_CRTHome_021e3878 target_021e3878
+#define vtable_CRTHome target_021e38d8
+#define vtable_CRTHome_021e3948 target_021e3948
 /* NAMES END */
 #include "wwdiy/record_home.h"
 
@@ -27,8 +30,8 @@
  * (implicit int): declared void, the calls are scheduled differently. */
 int ConstructImageBuffer();
 int ConstructTask();
-int InitSoundHandle();
-int DestroySoundHandle();
+int ConstructSoundPlayer();
+int DestructSoundPlayer();
 int ConstructTilemap();
 int DestructTilemap();
 int ConstructDisplayContainerB();
@@ -48,9 +51,9 @@ int DestructDisplayButton();
 /* The vtables of the scene, its virtual base and its control, and the
  * table of vtables (VTT) passed to the SceneBase constructor. */
 extern int target_021e358c;
-extern int target_021e3878;
-extern int target_021e38d8;
-extern int target_021e3948;
+extern int vtable_CRTHome_021e3878;
+extern int vtable_CRTHome;
+extern int vtable_CRTHome_021e3948;
 
 /* The scene's constructor (class CRTHome): the virtual base first, then
  * the scene base, the vtables, and the members in layout order; clears
@@ -58,19 +61,19 @@ extern int target_021e3948;
 void *ConstructMusicArrangeScene(RecordHome *home) {
     ConstructTask(&home->virtualBase);
     ConstructSceneBase(home, &target_021e358c);
-    home->base.vtable = &target_021e3878;
-    home->virtualBase = &target_021e3948;
-    home->base.control.vtable = &target_021e38d8;
+    home->base.vtable = &vtable_CRTHome_021e3878;
+    home->virtualBase = &vtable_CRTHome_021e3948;
+    home->base.control.vtable = &vtable_CRTHome;
     ConstructImageBuffer(&home->windowImage);
     ConstructTilemap(home->windowFrame);
     ConstructTilemap(home->windowFrameAlt);
     ConstructArrayElements(home->pageBackgrounds, RECORD_HOME_PAGES, sizeof(home->pageBackgrounds[0]),
                            ConstructTilemap, DestructTilemap);
     ConstructArrayElements(home->trackSounds, MUSIC_MELODIC_TRACKS, sizeof(MusicSound),
-                           InitSoundHandle, DestroySoundHandle);
-    InitSoundHandle(&home->rhythmSound);
-    InitSoundHandle(&home->effectSound);
-    InitSoundHandle(&home->sound2580);
+                           ConstructSoundPlayer, DestructSoundPlayer);
+    ConstructSoundPlayer(&home->rhythmSound);
+    ConstructSoundPlayer(&home->effectSound);
+    ConstructSoundPlayer(&home->sound2580);
     ConstructRadioButtonContainer(&home->pageTabGroup);
     ConstructArrayElements(home->pageTabs, RECORD_HOME_PAGES, sizeof(RecordHomeTab),
                            ConstructDisplayButton, DestructDisplayButton);

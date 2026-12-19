@@ -13,12 +13,12 @@
 #define IsDateReached target_02201504
 #define IsDateNotPassed target_022015f0
 #define GetReceiveBuffer target_02202904
-#define GetTransferContext_020263b8 target_020263b8
-#define ClearTransferFlag31F8 target_02026438
-#define Transfer_CopyToWorkerBuffer target_02026594
-#define Transfer_CopyHeader target_020265b0
+#define GetTransferHolder target_020263b8
+#define Transfer_ClearUserDataDirty target_02026438
+#define Transfer_CopyUserData target_02026594
+#define Transfer_CopyOwnExchangeToken target_020265b0
 #define Transfer_CopyFriendRecords target_02026604
-#define DoNothing_0202d8d8 target_0202d8d8
+#define CheckCreationHeaderStub target_0202d8d8
 #define gSaveManagerHigh target_021cad24
 #define IsCreationHeaderChecksumValid target_0202d95c
 #define IsCreationBodyChecksumValid target_0202d9d4
@@ -29,12 +29,12 @@ typedef int s32;
 typedef signed char s8;
 typedef unsigned char u8;
 
- GetTransferContext_020263b8();
- ClearTransferFlag31F8();
- Transfer_CopyToWorkerBuffer();
- Transfer_CopyHeader();
+ GetTransferHolder();
+ Transfer_ClearUserDataDirty();
+ Transfer_CopyUserData();
+ Transfer_CopyOwnExchangeToken();
  Transfer_CopyFriendRecords();
- DoNothing_0202d8d8();
+ CheckCreationHeaderStub();
  MemCopyAsm();
  ParseDateText();
  DecodeStoreDate();
@@ -67,11 +67,11 @@ s32 GetReceiveBuffer();      /* GetReceiveBuffer */
 void CopyWifiDataToSave(void) {
     s32 worker;
 
-    worker = GetTransferContext_020263b8();
-    Transfer_CopyToWorkerBuffer(worker, &CENTER_WIFI->userData);
-    Transfer_CopyHeader(worker, &CENTER_WIFI->ownFriend);
+    worker = GetTransferHolder();
+    Transfer_CopyUserData(worker, &CENTER_WIFI->userData);
+    Transfer_CopyOwnExchangeToken(worker, &CENTER_WIFI->ownFriend);
     Transfer_CopyFriendRecords(worker, CENTER_WIFI->friends, CENTER_FRIENDS);
-    ClearTransferFlag31F8(worker);
+    Transfer_ClearUserDataDirty(worker);
     MemCopyAsm(&CENTER_WIFI->userData, &gSaveUserData, sizeof(TransferUserData));
     MemCopyAsm(&CENTER_WIFI->ownFriend, &gSaveOwnFriend, sizeof(TransferFriend));
     MemCopyAsm(CENTER_WIFI->friends, &gSaveFriends, sizeof(CENTER_WIFI->friends));
@@ -159,7 +159,7 @@ s32 IsReceivedCreationValid(s32 scene, s32 kind) {
         creation = buffer;
         break;
     }
-    DoNothing_0202d8d8(creation);
+    CheckCreationHeaderStub(creation);
     if (creation != 0) {
         if ((IsCreationHeaderValid(creation) != 0) && (IsCreationHeaderChecksumValid(creation, scene + CHECKSUM_WORK) != 0) && (IsCreationBodyChecksumValid(creation, scene + TRANSFER_BUFFER) != 0)) {
             valid = 1;

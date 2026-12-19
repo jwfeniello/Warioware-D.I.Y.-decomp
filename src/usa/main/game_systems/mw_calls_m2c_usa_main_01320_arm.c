@@ -10,7 +10,7 @@
 #define GetCreationSlotEntry target_0202a350
 #define ClearCreationHeader target_0202d760
 #define ValidateLoadedCreation target_0202d79c
-#define DoNothing_0202d8d8 target_0202d8d8
+#define CheckCreationHeaderStub target_0202d8d8
 #define gSaveManager target_021a2d24
 #define FreeSavedCreationCopy target_0202b2c0
 #define ClearCreation target_0202d778
@@ -25,7 +25,7 @@ void LoadCreation();
 void ClearCreationHeader();
 void ClearCreation();
 void ValidateLoadedCreation();
-void DoNothing_0202d8d8();
+void CheckCreationHeaderStub();
 int IsCreationHeaderValid();
 void ResetWorkGame();
 extern SaveManager gSaveManager;
@@ -49,7 +49,7 @@ void LoadCreationHeader(SaveManager *manager, CreationHeader *header, int kind, 
     ClearCreationHeader(header);
     LoadCreation(manager, header, kind, source, index, GetCreationSlotEntry(manager, kind, source, index),
                  WITH_HEADER, SAVE_HEADER_SIZE, AT_ONCE, manager);
-    DoNothing_0202d8d8(header);
+    CheckCreationHeaderStub(header);
     IsCreationHeaderValid(header);
 }
 
@@ -95,6 +95,6 @@ void LoadCreationHeaderFrom(SaveManager *manager, CreationHeader *header, int ki
     ClearCreationHeader(header);
     LoadCreation(manager, header, kind, source, index, GetCreationSlotEntry(save, kind, source, index),
                  WITH_HEADER, SAVE_HEADER_SIZE, AT_ONCE, save);
-    DoNothing_0202d8d8(header);
+    CheckCreationHeaderStub(header);
     IsCreationHeaderValid(header);
 }

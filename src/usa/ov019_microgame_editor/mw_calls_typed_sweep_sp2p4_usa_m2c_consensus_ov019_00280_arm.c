@@ -8,10 +8,10 @@
 #define RuleHasLessonEntries target_0202e3b4
 #define IsLessonAction target_0202e504
 #define ReadRuleBits target_0202d690
-#define ClampUnsigned_021e389c target_021e389c
+#define ClampRuleValue target_021e389c
 #define CountRuleActions target_0202de40
 #define PlaySoundEffect target_02005ba4
-#define StopSoundHandle_02005be0 target_02005be0
+#define StopSoundPlayer target_02005be0
 #define InvalidateEditorListItems target_021fc764
 #define SlidePreviewPanelToMiddle target_02204e44
 #define SlidePreviewPanelDown target_02204f40
@@ -28,9 +28,9 @@ s32 RuleHasLessonEntries(s32, s32, s32);
 s32 IsLessonAction(s32, s32, s32, s32);
 s32 target_02206288(MicrogameEditor *, s32, s32);   /* IsObjectFollowChainClear itself */
 u32 ReadRuleBits(s32, s32, s32);
-u32 ClampUnsigned_021e389c(u32, u32, u32);
+u32 ClampRuleValue(u32, u32, u32);
 void PlaySoundEffect(void *, s32);
-void StopSoundHandle_02005be0(void *, s32);
+void StopSoundPlayer(void *, s32);
 void InvalidateEditorListItems(MicrogameEditor *);
 void SlidePreviewPanelToMiddle(MicrogameEditor *);
 void SlidePreviewPanelDown(MicrogameEditor *);
@@ -63,7 +63,7 @@ void BeginEditorPanelReturnTransition(MicrogameEditor *editor) {
         longMotion = 0;
     }
     editor->control.flags = (u8) (editor->control.flags | CONTROL_BUSY);
-    StopSoundHandle_02005be0(editor->sound29E0, 0);
+    StopSoundPlayer(editor->sound29E0, 0);
     InvalidateEditorListItems(editor);
     if (longMotion != 0) {
         SlidePreviewPanelDown(editor);
@@ -88,10 +88,10 @@ s32 IsObjectFollowChainClear(MicrogameEditor *editor, s32 follower, s32 object) 
     if (CountRuleActions((s32) startRule) == 0) {
         return 0;
     }
-    if (ClampUnsigned_021e389c(ReadRuleBits((s32) &startRule->actions[1], 4, 3), 0U, 1U) != 1) {
+    if (ClampRuleValue(ReadRuleBits((s32) &startRule->actions[1], 4, 3), 0U, 1U) != 1) {
         return 1;
     }
-    followed = ClampUnsigned_021e389c(ReadRuleBits((s32) &startRule->actions[1], 13, 4), 0U, 14U);
+    followed = ClampRuleValue(ReadRuleBits((s32) &startRule->actions[1], 13, 4), 0U, 14U);
     if (followed == follower) {
         return 0;
     }

@@ -3,11 +3,11 @@
 #define StopSoundEffect target_02005bb0
 #define CancelPromptWindow target_020387d4
 #define gNoCallback target_020bfc00
-#define GetTransferContext_020263b8 target_020263b8
-#define IsTransferStateAReady target_020264ac
-#define IsTransferStateBReady target_020264d8
-#define Transfer_GetByte31E7 target_02026714
-#define Transfer_GetByte31F7 target_020267f0
+#define GetTransferHolder target_020263b8
+#define Transfer_HasError target_020264ac
+#define Transfer_HasReportedError target_020264d8
+#define Transfer_HasDownloadFailed target_02026714
+#define Transfer_HasStorageFailed target_020267f0
 #define IsWindowOpen target_02202b54
 #define IsWindowClosed target_02202b90
 #define SetCenterStep target_021fc004_a3846334523
@@ -17,11 +17,11 @@ void StopSoundEffect();
 void CancelPromptWindow();
 extern SceneCallback gNoCallback;
 extern unsigned char *gCenterWork;
-int GetTransferContext_020263b8();
-int IsTransferStateAReady();           /* there is an error, reported or not */
-int IsTransferStateBReady();           /* an error is reported */
-int Transfer_GetByte31E7();            /* statusNdFailed */
-int Transfer_GetByte31F7();            /* statusStorageFailed */
+int GetTransferHolder();
+int Transfer_HasError();           /* there is an error, reported or not */
+int Transfer_HasReportedError();           /* an error is reported */
+int Transfer_HasDownloadFailed();            /* statusNdFailed */
+int Transfer_HasStorageFailed();            /* statusStorageFailed */
 int IsWindowOpen();          /* the window is open */
 int IsWindowClosed();        /* the window is closed */
 
@@ -36,13 +36,13 @@ int CloseWindowOnWifiError(CenterScene *scene, int storage, int download) {
     if (IsWindowClosed() != 0) {
         return 0;
     }
-    worker = GetTransferContext_020263b8();
-    hasError = IsTransferStateBReady();
-    if ((hasError == 0) && (IsTransferStateAReady(worker) == 0)) {
-        if ((storage != 0) && (Transfer_GetByte31F7(worker) != 0)) {
+    worker = GetTransferHolder();
+    hasError = Transfer_HasReportedError();
+    if ((hasError == 0) && (Transfer_HasError(worker) == 0)) {
+        if ((storage != 0) && (Transfer_HasStorageFailed(worker) != 0)) {
             hasError = 1;
         }
-        if ((download != 0) && (Transfer_GetByte31E7(worker) != 0)) {
+        if ((download != 0) && (Transfer_HasDownloadFailed(worker) != 0)) {
             hasError = 1;
         }
         if (CENTER_WIFI->failed != 0) {

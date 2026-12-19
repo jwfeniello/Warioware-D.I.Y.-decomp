@@ -1,11 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SlideBoardOut ov005_021fba44_usa_context
 #define ScrollTopNotice ov005_021fbc68_usa_context
-#define gScreens target_020c94f4
 #define ClampStoreValue target_021f384c
 #define IsBoardOnPaper target_021fbc44
 /* NAMES END */
-/* gScreens as an int: with its own type the compiler moves the two stores of
+/* target_020c94f4 as an int: with its own type the compiler moves the two stores of
  * ScrollTopNotice together. */
 #define target_020c94f4 gScreensTyped
 #include "wwdiy/center_exchange.h"
@@ -14,7 +13,7 @@
 extern int gScreenWords;
 
  ClampStoreValue();
-#define SUB_BG3_SCROLL 0x1F4           /* gScreens[SCREEN_SUB].bgScroll[3] */
+#define SUB_BG3_SCROLL 0x1F4           /* target_020c94f4[SCREEN_SUB].bgScroll[3] */
 extern int IsBoardOnPaper();    /* the page lies on its own paper */
 
 /* Slides the page out: the paper and the crate go back along their motion,

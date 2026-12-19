@@ -7,6 +7,9 @@
 #define DecodeSignedNumber target_020b497c
 #define ThrowException target_020b67e8
 #define DoNothing_020b5ad4 target_020b5ad4
+#define UnexpectedHandler_data_020c8750 target_020c8750
+#define str_std_bad_exception target_020c875c
+#define str_std_exception_std_bad_exception target_020c8774
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned int u32;
@@ -19,9 +22,9 @@ u32 DecodeSignedNumber(const char *p, u32 *out);
 int IsInSpecification(void *typeinfo, void *spec);
 void ThrowException(void *throwtype, void *object, void *dtor);
 void DoNothing_020b5ad4(void *);
-extern u8 target_020c8750[]; /* bad_exception vtable */
-extern u8 target_020c875c[]; /* bad_exception catch type */
-extern u8 target_020c8774[]; /* bad_exception throw type */
+extern u8 UnexpectedHandler_data_020c8750[]; /* bad_exception vtable */
+extern u8 str_std_bad_exception[]; /* bad_exception catch type */
+extern u8 str_std_exception_std_bad_exception[]; /* bad_exception throw type */
 }
 
 struct CatchInfo {
@@ -60,10 +63,10 @@ extern "C" void UnexpectedHandler(CatchInfo *info) {
         spec.types = DecodeSignedNumber(p, &spec.offset);
         if (IsInSpecification(((CatchInfo *)&__exception_magic)->typeinfo, &spec))
             throw;
-        if (IsInSpecification(target_020c875c, &spec)) {
+        if (IsInSpecification(str_std_bad_exception, &spec)) {
             BadException e;
-            e.vtable = target_020c8750;
-            ThrowException(target_020c8774, &e, (void *)DoNothing_020b5ad4);
+            e.vtable = UnexpectedHandler_data_020c8750;
+            ThrowException(str_std_exception_std_bad_exception, &e, (void *)DoNothing_020b5ad4);
         }
     }
     CallTerminate();

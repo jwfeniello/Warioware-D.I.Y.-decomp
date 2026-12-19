@@ -7,8 +7,9 @@
 #define PositionScrollWidget_021f34d0 ov017_021f34d0_usa_m2c_sweep_sp2p4_natural
 #define gGraphicsEditTarget target_021a2c94
 #define SetControlVisibility target_0200ea20
-#define RefreshGraphicsSelectionView target_021ef75c
+#define RefreshEditorControls target_021ef75c
 #define WritePackedTileRegion target_01ff8bc4
+#define PositionScrollWidget_021f34d0_data_02204784 target_02204784
 #define GetGraphicsEditTargetData target_021f5ec8
 #define InitCanvasSurface target_01ff82f0
 #define FillCanvas target_01ff8398
@@ -45,12 +46,12 @@ void SetTileLayer(GraphicsTileLayer *, GraphicsCanvas *, s32, s32);
 void UploadTileLayer(GraphicsTileLayer *);
 void InitObjectFrameCanvas(GraphicsSurface *, s32);
 void WrapValueToRange(s32 *, s32, s32);
-void RefreshGraphicsSelectionView();
+void RefreshEditorControls();
 void PlaceColorMark(GraphicsEditor *);
 void PlaceStampMark(GraphicsEditor *);
 void PlaceGlyphMark(GraphicsEditor *);
 extern GraphicsAppState gSaveManagerHigh;
-extern u8 target_02204784[]; /* layout table; s16 x, y of buttons[25] at 0x42 */
+extern u8 PositionScrollWidget_021f34d0_data_02204784[]; /* layout table; s16 x, y of buttons[25] at 0x42 */
 extern s32 gGraphicsEditObject; /* object being edited */
 extern s32 gGraphicsEditFrame; /* frame being edited */
 extern s32 gGraphicsEditAnimation; /* animation being edited */
@@ -64,7 +65,7 @@ s32 GetGraphicsEditTargetData(GraphicsEditor *, s32, s32);
 void ShowGraphicsShapeModeControls(GraphicsEditor *editor) {
     s32 active;
 
-    RefreshGraphicsSelectionView();
+    RefreshEditorControls();
     SetControlVisibility(&editor->toolButtons[5], 0);
     PlaceColorMark(editor);
     editor->toolGroup.active = 0;
@@ -91,7 +92,7 @@ void ShowGraphicsStampModeControls(GraphicsEditor *editor) {
     s32 notRecordSlot;
     s32 lastCategory;
 
-    RefreshGraphicsSelectionView();
+    RefreshEditorControls();
     SetControlVisibility(&editor->toolButtons[GRAPHICS_TOOL_STAMP], 0);
     PlaceStampMark(editor);
     editor->toolGroup.active = 0;
@@ -140,7 +141,7 @@ void ShowGraphicsStampModeControls(GraphicsEditor *editor) {
 void ShowGraphicsTextModeControls(GraphicsEditor *editor) {
     s32 active;
 
-    RefreshGraphicsSelectionView();
+    RefreshEditorControls();
     SetControlVisibility(&editor->toolButtons[GRAPHICS_TOOL_TEXT], 0);
     PlaceGlyphMark(editor);
     editor->toolGroup.active = 0;
@@ -204,7 +205,7 @@ void RenderPreviousFrameOnionSkin(GraphicsEditor *editor) {
 /* Puts main button 25 at its position from the layout table 02204784,
  * shifted 32 px right, and deactivates it. */
 void PositionScrollWidget_021f34d0(GraphicsEditor *editor) {
-    PlaceDisplayObject(&editor->buttons[25], *(s16 *)(target_02204784 + 0x42), *(s16 *)(target_02204784 + 0x44));
+    PlaceDisplayObject(&editor->buttons[25], *(s16 *)(PositionScrollWidget_021f34d0_data_02204784 + 0x42), *(s16 *)(PositionScrollWidget_021f34d0_data_02204784 + 0x44));
     SetSlideOutRight(&editor->buttons[25], 0x20);
     editor->buttons[25].active = 0;
 }

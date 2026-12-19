@@ -1,11 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectKindTab ov005_021fce78_usa_signed_state
 #define SetEntryAnimation target_02011960
-#define SetAnimationTotalDuration target_0200ac00
+#define FinishSpriteImageAnimation target_0200ac00
 #define HighlightControl target_02201a5c
 /* NAMES END */
 #include "wwdiy/center_exchange.h"
-void SetAnimationTotalDuration();
+void FinishSpriteImageAnimation();
 void SetEntryAnimation();
 void HighlightControl();
 /* Frames of a tab: 0 plain, 1 chosen, 2 cannot be chosen. */
@@ -47,7 +47,7 @@ void SelectKindTab(CenterScene *scene, int kind, int animated, int locked) {
     } else {
         chosen = (tab * (int) sizeof(MenuSprite)) + tabs;
         SetEntryAnimation(chosen, 1, 0);
-        SetAnimationTotalDuration(chosen + 0xC8);
+        FinishSpriteImageAnimation(chosen + 0xC8);
     }
     scene->kindTabList.flags = (unsigned char) ((scene->kindTabList.flags & ~SCENE_CONTROL_LOCKED) | (((unsigned int)locked << 31) >> 24));
 }

@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ReleaseTileBuffer target_02008dec
+#define ReleaseTilemapCells target_02008dec
 #define ReleaseImageBuffer target_01ff8364
 #define gMessageBank target_021a2760
 #define FreeHeapLocked target_0200274c
@@ -26,7 +26,7 @@ struct ControlTable {
 extern "C" {
 extern u8 gMessageBank[];
 void DestroySceneWidgetResources(ComicHome *), ReleaseImageBuffer(CanvasSurface *),
-    ReleaseTileBuffer(u8 *), FreeHeapLocked(void *), ReleaseKeyboardSprites(Keyboard *),
+    ReleaseTilemapCells(u8 *), FreeHeapLocked(void *), ReleaseKeyboardSprites(Keyboard *),
     FreeMessageBank(u8 *, int);
 }
 
@@ -40,11 +40,11 @@ extern "C" void ov014_021dfc24_usa_ReleaseSceneResources(ComicHome *home) {
   ReleaseImageBuffer(&home->preview);
   for (int i = 0; i < COMIC_HOME_PANELS; ++i)
     ReleaseImageBuffer(&home->thumbnails[i]);
-  ReleaseTileBuffer(home->previewFrame);
+  ReleaseTilemapCells(home->previewFrame);
   for (int i = 0; i < COMIC_HOME_TABS; ++i)
-    ReleaseTileBuffer(home->tabBackgrounds[i]);
-  ReleaseTileBuffer(home->windowFrame);
-  ReleaseTileBuffer(home->windowFrameAlt);
+    ReleaseTilemapCells(home->tabBackgrounds[i]);
+  ReleaseTilemapCells(home->windowFrame);
+  ReleaseTilemapCells(home->windowFrameAlt);
   ((ControlTable *)&home->base.control)->release();
   if (home->sprites.files[0]) {
     FreeHeapLocked(home->sprites.files[0]);

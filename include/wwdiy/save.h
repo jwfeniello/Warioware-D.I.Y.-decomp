@@ -114,7 +114,7 @@ typedef struct SaveRecord {
   unsigned version;  // 0x0000: SAVE_VERSION
   unsigned unknown0004;  // 0x0004
   u8 magic[8];  // 0x0008: "DSMIO_S", copied from gSaveMagic at creation
-  unsigned unknown0010;  // 0x0010
+  unsigned checksum;  // 0x0010: sum of all 0x3000 bytes, taken with this field 0
   unsigned sequence;  // 0x0014: write counter; newer copy wins (8-bit wrap)
   // 0x0018: bank (0 or 1) of each double-buffered 0x10000-byte block at
   // 0x20000 + (block * 2 + bank) * 0x10000; -1 at creation. ToggleSaveBlockBank
@@ -359,7 +359,7 @@ enum SaveLoadState {
 #define SAVE_WORKER_PRIORITY 18
 
 // The save manager: the global gSaveManager. Its state starts at
-// SAVE_MANAGER_STATE (InitSaveManagerState clears it).
+// SAVE_MANAGER_STATE (ConstructSaveManager clears it).
 typedef struct SaveManager {
   SaveRecord record;                       // 0x00000
   u8 workBuffers[2][SAVE_WORK_BUFFER_SIZE];  // 0x03000, 0x13000
@@ -372,7 +372,7 @@ typedef struct SaveManager {
   // one out.
   CreationHeader headers[91];
   // 0x28b04: the copy (0 or 1) last loaded or written. LoadLatestSave sets
-  // it, SwitchSaveCopy moves to the other one, FlushAndWriteSaveChecksum
+  // it, SwitchSaveCopy moves to the other one, StartSaveRecordWrite
   // writes the record at copyIndex * 0x3000.
   int copyIndex;
   u8 dirty;                                // 0x28b08: set by ToggleSaveBlockBank

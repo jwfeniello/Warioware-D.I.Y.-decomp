@@ -4,7 +4,7 @@
 #define gScriptCommand target_021cc998
 #define ReadScriptBoolean target_0204c52c
 #define ReadScriptU8 target_0204c6d4
-#define ShowEditorCursorAt target_02044cb0
+#define ShowBalloonPointerAt target_02044cb0
 /* NAMES END */
 #include "wwdiy/event_script.h"
 
@@ -17,7 +17,7 @@ extern int gScriptCommand;
 u8 ReadScriptBoolean(EventProc *, u8 *, u8 *);
 u8 ReadScriptU8(EventProc *, u8 *, u8 *);
 void SetControlVisibility(void *, int);
-void ShowEditorCursorAt(TutorialBalloon *, short, short);
+void ShowBalloonPointerAt(TutorialBalloon *, short, short);
 
 /* Script command 6 (SCRIPT_OP_BALLOON_PARTS): shows or hides (operand 0) parts of the tutorial
  * balloon chosen by operand 1: 0 all, 1 nextIcon, 2 sprite918 and the
@@ -85,7 +85,7 @@ u8 ScriptCmdShowBalloonParts(EventProc *proc) {
         SetControlVisibility(&proc->balloon->pointer, (int) show);
     }
     if ((pointAtControl != 0) && (show != 0) && (control = proc->control120, (control != 0))) {
-        ShowEditorCursorAt(proc->balloon, (short) ((short) (control->x + control->motionX) + 0x10), (short) ((short) (control->y + control->motionY) - 0x10));
+        ShowBalloonPointerAt(proc->balloon, (short) ((short) (control->x + control->motionX) + 0x10), (short) ((short) (control->y + control->motionY) - 0x10));
     }
     return 1U;
 }

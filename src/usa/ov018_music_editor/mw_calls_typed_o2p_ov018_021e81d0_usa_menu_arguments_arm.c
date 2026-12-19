@@ -3,7 +3,7 @@
 #define gMusicEditTrack target_021a2c48
 #define SetSlideInFromBottom target_0200f610
 #define _s32_div_f target_020b3f68
-#define StopSoundHandle_02005be0 target_02005be0
+#define StopSoundPlayer target_02005be0
 #define SetControlVisibility target_0200ea20
 #define MarkNoteEditorEdited target_021e9834
 #define CopySceneTrackRowToSave target_021e98dc
@@ -26,7 +26,7 @@ extern s32 gMusicEditTrack;
 s32 _s32_div_f(s32, s32);
 s32 IsEditedPatternLocked(NoteEditor *);
 void PlaySoundEffect(MusicSound *, s32);
-void StopSoundHandle_02005be0(MusicSound *, s32);
+void StopSoundPlayer(MusicSound *, s32);
 void SetSpriteAnimationIndex(void *, short);
 void SetControlVisibility(MusicWidget *, s32);
 void SetSlideInFromBottom(MusicWidget *, s32);
@@ -87,7 +87,7 @@ void HandleScoreTouchRelease(NoteEditor *editor) {
     UpdateScoreBlendStep(editor);
     editor->drawSprite = 0;
     SetControlVisibility(&editor->noteLabel, 0);
-    StopSoundHandle_02005be0(&editor->sound23484, 0);
+    StopSoundPlayer(&editor->sound23484, 0);
     state = editor->selectState;
     switch (state) {
     case NOTE_SELECT_STRETCHING:
@@ -118,7 +118,7 @@ void HandleScoreTouchRelease(NoteEditor *editor) {
         editor->selectBottom += editor->moveY;
         editor->moveX = 0;
         editor->moveY = 0;
-        StopSoundHandle_02005be0(&editor->sound23484, 0);
+        StopSoundPlayer(&editor->sound23484, 0);
         /* selectState was just set to NOTE_SELECT_SELECTED, so this plays
          * sound 0x30. */
         if (editor->selectState == NOTE_SELECT_MOVING) {

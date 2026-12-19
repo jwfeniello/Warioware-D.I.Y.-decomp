@@ -5,10 +5,10 @@
 #define DidTouchMove target_0200e7ac
 #define GetTouchHistoryEntry target_02005950
 #define GetTouchPosition target_020059b4
-#define IsTouchDown target_020059d8
-#define GetInputStateByte811 target_020059e0
-#define IsButtonJustPressed target_020059e8
-#define IsButtonJustReleased target_02005a2c
+#define WasTouchPressed target_020059d8
+#define WasTouchReleased target_020059e0
+#define WasTouchPressedAt target_020059e8
+#define WasTouchReleasedAt target_02005a2c
 /* NAMES END */
 #include "wwdiy/display.h"
 #include "wwdiy/widget.h"
@@ -17,10 +17,10 @@
 /* Touch input helpers: whether the pen went down / up in the newest
  * sample (bytes 0x810 and 0x811 of gTouchInput) or in history entry i,
  * and whether entry i differs from the one before it (the pen moved). */
-extern "C" int IsTouchDown(...);
-extern "C" int GetInputStateByte811(...);
-extern "C" int IsButtonJustPressed(...);
-extern "C" int IsButtonJustReleased(...);
+extern "C" int WasTouchPressed(...);
+extern "C" int WasTouchReleased(...);
+extern "C" int WasTouchPressedAt(...);
+extern "C" int WasTouchReleasedAt(...);
 extern "C" int DidTouchMove(...);
 extern "C" int UpdateButton(...);
 extern "C" TouchSample * GetTouchHistoryEntry(...);
@@ -64,7 +64,7 @@ extern "C" int UpdateWidgetTouchButtonState(DisplayObject *object, int handled, 
     if (!object->flags21.bit3) {
         result = 0;
         object->touchIndex = 0;
-        unsigned int count = gTouchInput.unknown4 + 1;
+        unsigned int count = gTouchInput.newSamples + 1;
         if (count > TOUCH_MAX_SAMPLES)
             count = TOUCH_MAX_SAMPLES;
         for (unsigned int i = 0; i < count - 1; ++i)
@@ -77,10 +77,10 @@ extern "C" int UpdateWidgetTouchButtonState(DisplayObject *object, int handled, 
         if (touched && blocked == 0)
             inside = 1;
         down = TOUCH_DOWN(GetTouchPosition(&gTouchInput)) != 0;
-        int pressed = IsTouchDown(&gTouchInput);
-        result = (handled | UpdateButton(object, down, inside, pressed, GetInputStateByte811(&gTouchInput), result, handled)) != 0;
+        int pressed = WasTouchPressed(&gTouchInput);
+        result = (handled | UpdateButton(object, down, inside, pressed, WasTouchReleased(&gTouchInput), result, handled)) != 0;
     } else {
-        unsigned int count = gTouchInput.unknown4 + 1;
+        unsigned int count = gTouchInput.newSamples + 1;
         if (count > TOUCH_MAX_SAMPLES)
             count = TOUCH_MAX_SAMPLES;
         int inside;
@@ -96,8 +96,8 @@ extern "C" int UpdateWidgetTouchButtonState(DisplayObject *object, int handled, 
             if (touched && unblocked)
                 inside = 1;
             down = TOUCH_DOWN(GetTouchHistoryEntry(&gTouchInput, i)) != 0;
-            int pressed = IsButtonJustPressed(&gTouchInput, i);
-            int released = IsButtonJustReleased(&gTouchInput, i);
+            int pressed = WasTouchPressedAt(&gTouchInput, i);
+            int released = WasTouchReleasedAt(&gTouchInput, i);
             result = (result | UpdateButton(object, down, inside, pressed, released, DidTouchMove(&gTouchInput, (unsigned int)i), handled)) != 0;
         }
     }

@@ -3,6 +3,7 @@
 #define SetControlVisibility target_0200ea20
 #define SetFooterButton target_0220185c
 #define gCenterStoreColumns target_02203aec
+#define SelectStoreTab_data_02204fa4 target_02204fa4
 #define SetSelectedStoreCell target_021f5b2c
 #define HighlightControl target_02201a5c
 #define DrawThemeDates target_021f57c4
@@ -14,7 +15,7 @@
 #define gNoCallback target_020bfc00
 #define ShowChosenTheme target_021f3868
 #define JumpObjectMotionToEnd target_0200e360
-#define SetAnimationTotalDuration target_0200ac00
+#define FinishSpriteImageAnimation target_0200ac00
 #define _s32_div_f target_020b3f68
 #define SortStoreGames target_021f5310
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -34,7 +35,7 @@ extern "C" CenterWork *gCenterWork;
 extern "C" u8 gMessageBank[];
 extern "C" signed char gCenterStoreColumns[]; /* games in a row of a shelf: {2, 1, 2} */
 extern "C" signed char gCenterStoreRows[]; /* rows shown: {3, 3, 2} */
-extern "C" int target_02204fa4;           /* 1 */
+extern "C" int SelectStoreTab_data_02204fa4;           /* 1 */
 extern "C" SceneCallback gNoCallback;
 
 extern "C" void SetSelectedStoreCell(CenterScene *, int cell);
@@ -42,7 +43,7 @@ extern "C" void SetControlVisibility(void *, int);
 extern "C" void HighlightControl(CenterScene *, void *, int pressed, int);
 extern "C" void ShowChosenTheme(CenterScene *, void *flag);
 extern "C" void JumpObjectMotionToEnd(void *);
-extern "C" void SetAnimationTotalDuration(void *);
+extern "C" void FinishSpriteImageAnimation(void *);
 extern "C" void DrawThemeDates(CenterScene *);
 extern "C" void DrawThemeTitle(CenterScene *);
 extern "C" void DrawThemeFlagNumbers(CenterScene *);
@@ -147,7 +148,7 @@ extern "C" void SelectStoreTab(CenterScene *scene, int tab, int keepPlace, int t
                            gCenterWork->store.theme * sizeof(MenuSprite);
                 ShowChosenTheme(scene, flag);
                 JumpObjectMotionToEnd(flag);
-                SetAnimationTotalDuration(flag + 0xc8);
+                FinishSpriteImageAnimation(flag + 0xc8);
             } else {
                 DrawThemeDates(scene);
                 DrawThemeTitle(scene);
@@ -176,7 +177,7 @@ extern "C" void SelectStoreTab(CenterScene *scene, int tab, int keepPlace, int t
         int t = w->store.tab;
         int columns = gCenterStoreColumns[t];
         int positions = _s32_div_f(columns + w->store.itemCount - 1, columns) - (gCenterStoreRows[t] - 1);
-        work->store.rowCount = (target_02204fa4 < positions) ? positions : target_02204fa4;
+        work->store.rowCount = (SelectStoreTab_data_02204fa4 < positions) ? positions : SelectStoreTab_data_02204fa4;
         w = gCenterWork;
         w->store.rowCount = (maxRows < w->store.rowCount) ? maxRows : w->store.rowCount;
     }

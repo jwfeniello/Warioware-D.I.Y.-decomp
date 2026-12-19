@@ -5,11 +5,12 @@
 #define StartCenterFadeIn target_02202800
 #define gNoCallback target_020bfc00
 #define ReplaceStep target_021fc664
+#define RunShelfThen2578_data_02205848 target_02205848
 /* NAMES END */
 #include "wwdiy/center_exchange.h"
 
 /* Entries of the callback table, by number. */
-#define gStep277RunShelfThen2578 target_02205848
+#define gStep277RunShelfThen2578 RunShelfThen2578_data_02205848
 extern "C" void CloseDelivery(CenterScene *), HideFooterButtons(CenterScene *),
     StartCenterFadeIn(CenterScene *, SceneCallback);
 extern "C" SceneCallback gNoCallback;

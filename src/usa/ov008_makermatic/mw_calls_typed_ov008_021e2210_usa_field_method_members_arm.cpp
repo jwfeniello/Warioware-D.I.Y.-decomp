@@ -2,6 +2,9 @@
 #define OpenGameLengthScreen ov008_021e2210_usa_field_method_members
 #define LoadScreenTilemap target_02009380
 #define gMessageBank target_021a2760
+#define str_Menu_Studio target_021e63a4
+#define str_StudioBack0_NSCR target_021e6434
+#define str_StudioG1_NSCR target_021e6514
 #define GetMessageString target_0200c3cc
 #define DestructTilemap target_02008c44
 #define SetRomDirectory target_0200136c
@@ -19,9 +22,9 @@ typedef unsigned int u32;
 typedef int s32;
 
 extern "C" s32 gMessageBank;
-extern "C" s32 target_021e63a4;   /* "Menu/Studio" */
-extern "C" s32 target_021e6434;   /* "StudioBack0.NSCR" */
-extern "C" s32 target_021e6514;   /* "StudioG1.NSCR" */
+extern "C" s32 str_Menu_Studio;   /* "Menu/Studio" */
+extern "C" s32 str_StudioBack0_NSCR;   /* "StudioBack0.NSCR" */
+extern "C" s32 str_StudioG1_NSCR;   /* "StudioG1.NSCR" */
 extern "C" char * GetMessageString(s32 *, s32);
 extern "C" void * DestructTilemap(void *);
 extern "C" void SetRomDirectory(s32 *);
@@ -55,10 +58,10 @@ extern "C" void OpenGameLengthScreen(MakerMatic *scene) {
 
     scene->length = MAKERMATIC_LENGTH_SHORT;
     SHOW(&scene->keyboard, 0);
-    SetRomDirectory(&target_021e63a4);
-    LoadScreenTilemap(gBgLayers, &target_021e6514, 0, 0);
+    SetRomDirectory(&str_Menu_Studio);
+    LoadScreenTilemap(gBgLayers, &str_StudioG1_NSCR, 0, 0);
     ConstructTilemap(&tilemap);
-    LoadScreenTilemap(&tilemap, &target_021e6434, 0, 0);
+    LoadScreenTilemap(&tilemap, &str_StudioBack0_NSCR, 0, 0);
     CopyTilemap(&gSubBg2, 4, 4, &tilemap);
     if (scene->length == MAKERMATIC_LENGTH_SHORT) {
         isShort = 1;

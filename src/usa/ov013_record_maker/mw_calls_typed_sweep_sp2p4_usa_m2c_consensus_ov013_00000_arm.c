@@ -4,12 +4,15 @@
 #define DestroyArray target_020b6020
 #define DestructSprite target_02012898
 #define DestructDisplayContainer target_02012908
-#define DestroySoundHandle target_02005b70
+#define DestructSoundPlayer target_02005b70
 #define DestructTilemap target_02008c44
+#define vtable_CRTHome_021e3878 target_021e3878
+#define vtable_CRTHome_021e3948 target_021e3948
+#define vtable_CRTHome target_021e38d8
 #define DestructKeyboard target_0203aa6c
 #define DestructMask target_02045da8
 #define DestructEventProc target_02046c20
-#define DestroyMemberAt20 target_0200cd04
+#define DestructMotion target_0200cd04
 #define DestructDisplayButton target_020129c0
 #define DestructRadioButtonContainer target_02012a18
 #define DestructSavingWindow target_0203a420
@@ -22,16 +25,16 @@
 
 /* The vtables of the scene, its virtual base and its control, and the
  * table of vtables (VTT) passed to the SceneBase destructor. */
-extern int target_021e3878;
-extern int target_021e3948;
-extern int target_021e38d8;
+extern int vtable_CRTHome_021e3878;
+extern int vtable_CRTHome_021e3948;
+extern int vtable_CRTHome;
 extern int target_021e358c;
 void *DestructDisplayContainer(void *);
 void *DestructKeyboard(void *);
 void *DestructMask(void *);
 void *DestructEventProc(void *);
-int DestroySoundHandle(void *);
-int DestroyMemberAt20(void *);
+int DestructSoundPlayer(void *);
+int DestructMotion(void *);
 int DestructSprite(void *);
 int DestructDisplayButton(void *);
 int DestructRadioButtonContainer(void *);
@@ -45,16 +48,16 @@ void ReleaseSceneResources_021dffd4(void *);
 
 /* The members in reverse order of construction, then the scene base. */
 #define DESTROY_RECORD_HOME(home)                                                       \
-    (home)->base.vtable = &target_021e3878;                                             \
-    (home)->virtualBase = &target_021e3948;                                             \
-    (home)->base.control.vtable = &target_021e38d8;                                     \
+    (home)->base.vtable = &vtable_CRTHome_021e3878;                                             \
+    (home)->virtualBase = &vtable_CRTHome_021e3948;                                             \
+    (home)->base.control.vtable = &vtable_CRTHome;                                     \
     ReleaseSceneResources_021dffd4(home);                                               \
     DestructKeyboard(&(home)->keyboard);                                              \
     DestructEventProc(&(home)->script);                                                 \
     DestructMask(&(home)->scriptText);                                            \
     DestructSprite(&(home)->scriptSprite);                                     \
-    DestroySoundHandle((home)->fade.sound);                                             \
-    DestroyMemberAt20((home)->fade.motion);                                             \
+    DestructSoundPlayer((home)->fade.sound);                                             \
+    DestructMotion((home)->fade.motion);                                             \
     DestructSavingWindow(&(home)->savingWindow);                                     \
     DestroyArray((home)->patternSprites, RECORD_HOME_PATTERN_SPRITES, sizeof(RecordHomeSprite), DestructSprite); \
     DestructDisplayContainer(&(home)->patternList);                                  \
@@ -76,10 +79,10 @@ void ReleaseSceneResources_021dffd4(void *);
     DestructDisplayContainer(&(home)->menuList);                                     \
     DestroyArray((home)->pageTabs, RECORD_HOME_PAGES, sizeof(RecordHomeTab), DestructDisplayButton); \
     DestructRadioButtonContainer(&(home)->pageTabGroup);                                 \
-    DestroySoundHandle(&(home)->sound2580);                                             \
-    DestroySoundHandle(&(home)->effectSound);                                           \
-    DestroySoundHandle(&(home)->rhythmSound);                                           \
-    DestroyArray((home)->trackSounds, MUSIC_MELODIC_TRACKS, sizeof(MusicSound), DestroySoundHandle); \
+    DestructSoundPlayer(&(home)->sound2580);                                             \
+    DestructSoundPlayer(&(home)->effectSound);                                           \
+    DestructSoundPlayer(&(home)->rhythmSound);                                           \
+    DestroyArray((home)->trackSounds, MUSIC_MELODIC_TRACKS, sizeof(MusicSound), DestructSoundPlayer); \
     DestroyArray((home)->pageBackgrounds, RECORD_HOME_PAGES, sizeof((home)->pageBackgrounds[0]), DestructTilemap); \
     DestructTilemap((home)->windowFrameAlt);                                       \
     DestructTilemap((home)->windowFrame);                                          \

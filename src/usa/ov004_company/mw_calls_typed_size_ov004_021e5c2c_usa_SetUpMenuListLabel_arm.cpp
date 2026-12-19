@@ -20,7 +20,7 @@ extern const int target_021ea6fc[];    /* per technique: the object picture's an
 
 /* Shows technique `technique`'s problem on the main screen: the problem
  * text in a panel, the object picture (animation from
- * data_ov004_021ea6fc) and the object's label under it. */
+ * ShowTechniqueProblem_data_021ea6fc) and the object's label under it. */
 extern "C" void ShowTechniqueProblem(CompanyScene *s, int technique) {
   DrawCenteredTextPanel(&s->labels, TARGET_MAIN_BG, PANEL_FIRST_TILE, s->techniqueProblems[technique], 3, 5, 25, 5,
                   12, 2, 0, 1, 1, 0);

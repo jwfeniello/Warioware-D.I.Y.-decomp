@@ -3,9 +3,9 @@
 #define PlaySoundIfEnabled target_02005b84
 #define PlaySoundEffect target_02005ba4
 #define SetSpriteAnimationIndex target_0200aa2c
-#define SetAnimationIfChanged target_0200aa6c
+#define SetSpriteAnimationIfChanged target_0200aa6c
 #define SetControlVisibility target_0200ea20
-#define SetTrackTempoAndPitch target_021e42ec
+#define SetSoundPlayTempo target_021e42ec
 #define GetOrbulonRocketAnimation target_021ef6ec
 /* NAMES END */
 #define STAGE_OWN_PROTOTYPES
@@ -14,9 +14,9 @@
 int PlaySoundIfEnabled();
 int PlaySoundEffect();
 int SetSpriteAnimationIndex();
-int SetAnimationIfChanged();
+int SetSpriteAnimationIfChanged();
 int SetControlVisibility();
-int SetTrackTempoAndPitch();
+int SetSoundPlayTempo();
 short GetOrbulonRocketAnimation();
 
 /* "BossStage": the rocket sways, the caption waits to the right of the
@@ -25,7 +25,7 @@ void OrbulonStage_OnBoss(OrbulonStage *stage)
 {
     int scroll;
     PlaySoundIfEnabled(stage->play.music, ORBULON_MUSIC_BOSS);
-    SetAnimationIfChanged(stage->rocket.image,
+    SetSpriteAnimationIfChanged(stage->rocket.image,
                           GetOrbulonRocketAnimation(stage, stage->play.lives,
                                                      ORBULON_POSE_SWAYS));
     SetSpriteAnimationIndex(stage->caption.image, ORBULON_MAIN_CAPTION_BOSS);
@@ -35,5 +35,5 @@ void OrbulonStage_OnBoss(OrbulonStage *stage)
     scroll = (stage->skyScrollFrom = stage->skyScroll);
     stage->skyScrollTo = scroll + ORBULON_PIXELS(682);
     PlaySoundEffect(stage->sound, ORBULON_SOUND_BOSS);
-    SetTrackTempoAndPitch(stage, stage->sound);
+    SetSoundPlayTempo(stage, stage->sound);
 }

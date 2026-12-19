@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartBoothSlide ov002_021e5650_usa_SetWidgetSlideOrigin_v0
 #define gScreens target_020c94f4
-#define GetAbsoluteX target_0200eed4
-#define GetAbsoluteY target_0200eeec
+#define GetDisplayObjectX target_0200eed4
+#define GetDisplayObjectY target_0200eeec
 /* NAMES END */
 typedef unsigned char u8;
 
@@ -25,7 +25,7 @@ struct MainScreenAffine {
  * compiles differently, so the main screen is declared with this view. */
 extern "C" {
 extern MainScreenAffine gScreens;
-short GetAbsoluteX(u8 *), GetAbsoluteY(u8 *);
+short GetDisplayObjectX(u8 *), GetDisplayObjectY(u8 *);
 }
 
 /* Callback of a booth's arrows (step 13): turns on main BG2 and BG3, sets
@@ -36,8 +36,8 @@ extern "C" void StartBoothSlide(void *, u8 *arrow)
 {
     MainScreenAffine *st = &gScreens;
     st->layers |= 12; /* BG2 and BG3 */
-    st->origin.v[0] = -GetAbsoluteX(arrow);
-    st->origin.v[1] = -GetAbsoluteY(arrow);
+    st->origin.v[0] = -GetDisplayObjectX(arrow);
+    st->origin.v[1] = -GetDisplayObjectY(arrow);
     st->current = st->origin;
     switch (arrow[188]) { /* MenuSprite.id: enum ShopArrow */
     case 7: /* SHOP_ARROW_UP */

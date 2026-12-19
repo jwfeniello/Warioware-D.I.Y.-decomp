@@ -15,8 +15,9 @@ extern GraphicsCallback gNoCallback; /* the empty callback */
 void SetMotionReverse(void *, s32);
 void MoveLeftThen(GraphicsWidget *, s32, u32, void *, GraphicsCallback);
 
-/* Slides modeIcon in to x 0x48 with no end callback (receiver: the
- * scene's control at 0x38), deactivates it and sets overlayShown. */
+/* Vtable slot 16: slides modeIcon off the screen, 72 pixels to the left of its
+ * place at x 32, without an end callback, and sets overlayShown (slot 17 brings
+ * it back and clears it). */
 void ShowEditorOverlayControl(GraphicsObjectMenu *menu) {
     void *receiver;
 

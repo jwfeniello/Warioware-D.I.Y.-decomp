@@ -7,7 +7,7 @@
 #define SetWidgetListVisibility target_020116a4
 #define ClearMotion target_0200d814
 #define StartMotionDelay target_0200f274
-#define LoadTileResourceAt target_02008fac
+#define CopyWholeTilemap target_02008fac
 #define PlaySoundEffect target_02005ba4
 #define gScreens target_020c94f4
 /* NAMES END */
@@ -22,7 +22,7 @@ extern u8 target_0219f010[];
 void SetWidgetListVisibility(ShipList *, int), MoveMotionIntoPosition(ShipSprite *),
     SetControlVisibility(ShipSprite *, int), ClearMotion(u8 *),
     PushMotionKeyframe(u8 *, unsigned short, int, int, int, int, int),
-    StartMotionDelay(ShipWidget *, int), LoadTileResourceAt(BgLayer *, int, BgLayer *),
+    StartMotionDelay(ShipWidget *, int), CopyWholeTilemap(BgLayer *, int, BgLayer *),
     PlaySoundEffect(u8 *, int);
 }
 
@@ -66,7 +66,7 @@ extern "C" void CloseShipFinaleBox(ShipScreen *ship, ShipList *control) {
     StartMotionDelay(&ship->timer, 60);
   SHIP_SET_CALLBACK(ship->timer.keyframe, SHIP_CB_TILE_FRAME);
   SHIP_SET_CALLBACK(ship->timer.done, SHIP_CB_FINALE_CONVEYOR);
-  LoadTileResourceAt(&gSubBg2, 0, &ship->tilemaps[SHIP_TILEMAP_FIN0]);
+  CopyWholeTilemap(&gSubBg2, 0, &ship->tilemaps[SHIP_TILEMAP_FIN0]);
   PlaySoundEffect(ship->base.sounds[0], SHIP_SOUND_BOX);
   *(int *)(target_0219f010 + 0xD8) = 63;
   target_0219f010[0xD3] = 1;

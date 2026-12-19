@@ -4,11 +4,15 @@
 #define gPalettes target_021a0a6c
 #define PickRandomMessageFromBank54 target_0203a708
 #define gBgLayers target_021a0ad0
+#define str_Menu_Factory_ov002 target_021f268c
+#define str_FactB_NCLR_ov002 target_021f269c
+#define str_FactBB_NCGR_P_ov002 target_021f26a8
+#define str_FactNam_NSCR_ov002 target_021f26b8
 #define SetRomDirectory target_0200136c
 #define LoadPaletteFileForTarget target_02007f08
 #define LoadCharacterGraphicsFile target_020088e0
 #define LoadScreenTilemap target_02009380
-#define SetMenuPanelControlsVisibility target_021e751c
+#define HideShopControls target_021e751c
 #define MemFill32 target_02095568
 #define LoadKeyboard target_0203ac8c
 #define ShowKeyboardRandomButton target_0203cd4c
@@ -24,14 +28,14 @@
 extern "C" {
 /* ov002 strings: "Menu/Factory", "FactB.NCLR", "FactBB.NCGR", "FactNam.NSCR"
  * (the name screen's graphics are the factory's). */
-extern u8 gPalettes[], gBgLayers[], target_021f268c[],
-    target_021f269c[], target_021f26a8[], target_021f26b8[];
+extern u8 gPalettes[], gBgLayers[], str_Menu_Factory_ov002[],
+    str_FactB_NCLR_ov002[], str_FactBB_NCGR_P_ov002[], str_FactNam_NSCR_ov002[];
 /* gShopSteps (wwdiy/shop.h, which this file does not include: its
  * declarations of gPalettes and SceneCallback differ from these). */
 extern MemberCallbackRecord target_021ef7c0[];
 void PickRandomMessageFromBank54(), SetRomDirectory(u8 *),
     LoadPaletteFileForTarget(u8 *, int, u8 *, int), LoadCharacterGraphicsFile(int, u8 *, int, int),
-    LoadScreenTilemap(u8 *, u8 *, int, int), SetMenuPanelControlsVisibility(u8 *),
+    LoadScreenTilemap(u8 *, u8 *, int, int), HideShopControls(u8 *),
     SetWidgetListVisibility(u8 *, int), MemFill32(int, u8 *, int),
     LoadKeyboard(u8 *, int, int, int, int), ShowKeyboardRandomButton(u8 *, int),
     SetSpriteAnimationIndex(u8 *, int), SetControlVisibility(u8 *, int),
@@ -74,11 +78,11 @@ typedef void (Secondary::*BaseCallback)();
  * (step 147) and its random names to PickRandomMessageFromBank54, opens it
  * on editedName and fades the screen in. */
 extern "C" void OpenNameKeyboard(u8 *s) {
-  SetRomDirectory(target_021f268c);
-  LoadPaletteFileForTarget(gPalettes, 20, target_021f269c, 0);
-  LoadCharacterGraphicsFile(20, target_021f26a8, 0, 1);
-  LoadScreenTilemap(gBgLayers, target_021f26b8, 0, 0);
-  SetMenuPanelControlsVisibility(s);
+  SetRomDirectory(str_Menu_Factory_ov002);
+  LoadPaletteFileForTarget(gPalettes, 20, str_FactB_NCLR_ov002, 0);
+  LoadCharacterGraphicsFile(20, str_FactBB_NCGR_P_ov002, 0, 1);
+  LoadScreenTilemap(gBgLayers, str_FactNam_NSCR_ov002, 0, 0);
+  HideShopControls(s);
   MemFill32(0, EDITED_NAME, 19);
   *(u8 **)KEYBOARD_RECEIVER = (u8 *)static_cast<Secondary *>((Scene *)s);
   LoadKeyboard(KEYBOARD, 880, 9, 104, 52);

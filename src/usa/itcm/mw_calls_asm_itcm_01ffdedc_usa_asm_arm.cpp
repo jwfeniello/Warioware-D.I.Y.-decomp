@@ -9,6 +9,7 @@ extern unsigned char target_01ffdf44[];  // OS_IrqHandler_ThreadSwitch
 extern unsigned char target_027e0000[];  // OS_IRQTable (DTCM)
 }
 
+// See the top of this file.
 extern "C" asm void itcm_01ffdedc_usa_asm(void) {
     stmdb sp!, {lr}
     mov r12, #0x4000000

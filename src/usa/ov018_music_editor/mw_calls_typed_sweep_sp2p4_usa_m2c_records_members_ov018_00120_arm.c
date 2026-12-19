@@ -4,9 +4,9 @@
 #define gMusicEditTrack target_021a2c48
 #define GetMessageString target_0200c3cc
 #define PlaySoundEffect target_02005ba4
-#define StopSoundHandle_02005be0 target_02005be0
+#define StopSoundPlayer target_02005be0
 #define SetSpriteAnimationIndex target_0200aa2c
-#define SetPromptTextImmediate target_02039814
+#define ShowBarTextThenDefault target_02039814
 #define MemCopyAsm target_020956d8
 #define MarkNoteEditorEdited target_021e9834
 #define ShowEditorPromptMessage target_021ea080
@@ -23,9 +23,9 @@ extern s32 gMessageBank;
 extern s32 gMusicEditTrack;
 s8 *GetMessageString(s32 *, s32);
 void PlaySoundEffect(void *, s32);
-void StopSoundHandle_02005be0(void *, s32);
+void StopSoundPlayer(void *, s32);
 void SetSpriteAnimationIndex(void *, s16);
-void SetPromptTextImmediate(void *, s32);
+void ShowBarTextThenDefault(void *, s32);
 void MemCopyAsm(void *, u32, u32);
 void MarkNoteEditorEdited(void *);
 void ShowEditorPromptMessage(void *);
@@ -39,9 +39,9 @@ void RevertPendingScoreEdit(NoteEditor *editor) {
     if (editor->editPending == 0) {
         ShowEditorPromptMessage(editor);
     } else {
-        StopSoundHandle_02005be0(&editor->sound23484, 0);
+        StopSoundPlayer(&editor->sound23484, 0);
         PlaySoundEffect(&editor->soundEffects, 8);
-        SetPromptTextImmediate(editor, (s32)GetMessageString(&gMessageBank, 0x130065));
+        ShowBarTextThenDefault(editor, (s32)GetMessageString(&gMessageBank, 0x130065));
         MemCopyAsm(&editor->backups[3], (u32)&editor->backups[0], sizeof(MusicPattern));
         editor->editPending = 0;
         MarkNoteEditorEdited(editor);

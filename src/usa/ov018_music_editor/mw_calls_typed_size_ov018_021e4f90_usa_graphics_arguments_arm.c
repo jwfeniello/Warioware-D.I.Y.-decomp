@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowSoundEditorPromptWindow ov018_021e4f90_usa_graphics_arguments
+#define gNoteEditorCallbacks target_02207820
 #define gNoCallback target_020bfc00
 #define GetMessageString target_0200c3cc_a4
 #define gMessageBank target_021a2760
@@ -18,7 +19,7 @@ typedef signed char s8;
 #include "wwdiy/music_editor.h"
 
 extern MusicCallback gNoCallback; /* empty callback */
-extern MusicCallback target_02207820[]; /* member-function table */
+extern MusicCallback gNoteEditorCallbacks[]; /* member-function table */
 extern s32 gMessageBank;
 extern s32 gEditLock; /* edit lock, MUSIC_EDIT_* */
 /* Declared with four parameters: the call passes the values left in r2
@@ -49,12 +50,12 @@ void ShowSoundEditorPromptWindow(NoteEditor *editor, MusicWidget *button) {
             StopPlaybackAndShowControl(editor);
             return;
         }
-        second.word[0] = target_02207820[110].word[0];
-        second.word[1] = target_02207820[110].word[1] - 0x70;
-        first.word[0] = target_02207820[54].word[0];
-        adjust = target_02207820[54].word[1] - 0x70;
+        second.word[0] = gNoteEditorCallbacks[110].word[0];
+        second.word[1] = gNoteEditorCallbacks[110].word[1] - 0x70;
+        first.word[0] = gNoteEditorCallbacks[54].word[0];
+        adjust = gNoteEditorCallbacks[54].word[1] - 0x70;
         first.word[1] = adjust;
-        message = GetMessageString(&gMessageBank, 0x120008, adjust, target_02207820[54].word[0]);
+        message = GetMessageString(&gMessageBank, 0x120008, adjust, gNoteEditorCallbacks[54].word[0]);
         ShowSizedPromptChoice2(editor, &editor->images[1], (s32) message, 0x300, first, second, gNoCallback);
         if (editor->toolGroup.selected != NOTE_TOOL_MICROPHONE) {
             LoadUpperScoreBackground(editor);

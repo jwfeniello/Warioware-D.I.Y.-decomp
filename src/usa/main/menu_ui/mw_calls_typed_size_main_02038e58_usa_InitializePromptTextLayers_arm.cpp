@@ -11,6 +11,8 @@
 #define AddDisplayChild target_02010eb0
 #define gBgLayers target_021a0ad0
 #define gSubBg1 target_021a0b34
+#define str_Menu_Misc_020c1a88 target_020c1a88
+#define str_MBaseBBoard_NCGR target_020c1ae4
 #define SetRomDirectory target_0200136c
 #define LoadCharacterGraphicsFile target_020088e0
 #define QueueCanvasToVram target_01ff87cc
@@ -36,7 +38,7 @@ struct MotionFlags {
   u8 active : 1;
 };
 extern "C" {
-extern u8 target_020c1a88[], target_020c1ae4[], gFont[];
+extern u8 str_Menu_Misc_020c1a88[], str_MBaseBBoard_NCGR[], gFont[];
 void SetRomDirectory(u8 *), InitCanvasSurface(CanvasSurface *, int, int),
     LoadCharacterGraphicsFile(int, u8 *, int, int), FillTilemapRange(BgLayer *, int),
     CopyTilemapRectangle(BgLayer *, int, int, int, int, u8 *, int, int),
@@ -68,11 +70,11 @@ void SetRomDirectory(u8 *), InitCanvasSurface(CanvasSurface *, int, int),
  * control too; widgets[2] always is. */
 extern "C" void InitializePromptTextLayers(SceneBase *scene, const char *message,
                                            u8 alternate, int attach) {
-  SetRomDirectory(target_020c1a88);
+  SetRomDirectory(str_Menu_Misc_020c1a88);
   scene->barAlternate = alternate;
   InitCanvasSurface(&scene->barImages[0], BAR_COLUMNS, BAR_ROWS);
   InitCanvasSurface(&scene->barImages[1], BAR_COLUMNS, BAR_ROWS);
-  LoadCharacterGraphicsFile(BAR_TARGET, target_020c1ae4, 0, 0);
+  LoadCharacterGraphicsFile(BAR_TARGET, str_MBaseBBoard_NCGR, 0, 0);
   gBgLayers[BAR_SCREEN_SUB_BG2].visible = 1;
   FillTilemapRange(&gSubBg2, 0);
   CopyTilemapRectangle(&gSubBg2, 0, BAR_TOP_ROW, 32, 4, scene->barTilemap, 0,

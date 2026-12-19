@@ -7,7 +7,7 @@
 #define gScreens target_020c94f4
 #define SetRomDirectory target_0200136c
 #define ShowTvSet target_021ebcac
-#define SetAnimationIfChanged target_0200aa6c
+#define SetSpriteAnimationIfChanged target_0200aa6c
 #define gPalettes target_021a0a6c
 /* NAMES END */
 #include "wwdiy/tv_stage.h"
@@ -15,7 +15,7 @@
 extern "C" {
 void SetRomDirectory(char *folder), LoadPaletteFile(PaletteBuffer *, char *file, int),
     ShowTvSet(TvStage *stage), SetControlVisibility(StageSprite *, int visible),
-    SetSpriteAnimationIndex(SpriteImage *, short), SetAnimationIfChanged(SpriteImage *, short);
+    SetSpriteAnimationIndex(SpriteImage *, short), SetSpriteAnimationIfChanged(SpriteImage *, short);
 int GetPaletteIndexForTarget(int target);
 }
 
@@ -35,7 +35,7 @@ extern "C" void TvStage_OnWonLife(TvStage *stage) {
       SetControlVisibility(&stage->dials[i], i < stage->play.lives);
     SetSpriteAnimationIndex(STAGE_SPRITES(stage->dials)[i].image, gTvDialFirst[stage->style]);
   }
-  SetAnimationIfChanged(STAGE_SPRITES(stage->dials)[stage->play.lives].image,
+  SetSpriteAnimationIfChanged(STAGE_SPRITES(stage->dials)[stage->play.lives].image,
                         (int)(gTvDialFirst[stage->style] + TV_DIAL_APPEAR));
   if (stage->showsDials)
     SetControlVisibility(&stage->dials[stage->play.lives], 1);

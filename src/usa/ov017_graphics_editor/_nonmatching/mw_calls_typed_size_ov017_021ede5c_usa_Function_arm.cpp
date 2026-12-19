@@ -20,7 +20,7 @@
 #define UpdateFrameAnimationControls target_021f3944
 #define UpdateFrameOverlayButton target_021f39f8
 #define UpdateGraphicsMenuObjects target_021f3ae8
-#define ResetGraphicsFrameAnim target_021f34a4
+#define ClearEditorUndo target_021f34a4
 #define ResetAnimationTimer target_021f4238
 #define gSaveWriteRecord target_021cb850
 #define gMainBg1 target_021a0ae4
@@ -47,7 +47,7 @@ void UpdatePlayButtonIcon(u8 *self, int v);
 void UpdateFrameAnimationControls(u8 *self);
 void UpdateFrameOverlayButton(u8 *self);
 void UpdateGraphicsMenuObjects(u8 *self, int v);
-void ResetGraphicsFrameAnim(u8 *self);
+void ClearEditorUndo(u8 *self);
 void ResetAnimationTimer(u8 *self);
 
 extern void *gSaveWriteRecord;
@@ -65,6 +65,9 @@ struct Entry {
 
 #define SND(v) PlaySoundEffect(self + 0x2b64, (v))
 
+/* Step while a cel is deleted: counts its object points back to the free
+ * ones, then moves the cels behind it up, in the editor and in the game,
+ * and selects the one that took its place. Returns 1 when done. */
 extern "C" int AnimateGraphicsFrameDeletion(u8 *self, u8 *p)
 {
     void **gp = (void **)&gSaveWriteRecord;
@@ -123,7 +126,7 @@ extern "C" int AnimateGraphicsFrameDeletion(u8 *self, u8 *p)
         UpdateFrameAnimationControls(self);
         UpdateFrameOverlayButton(self);
         UpdateGraphicsMenuObjects(self, 0);
-        ResetGraphicsFrameAnim(self);
+        ClearEditorUndo(self);
         ResetAnimationTimer(self);
         return 1;
     }

@@ -25,7 +25,7 @@
 
 /* ---- Tasks and pointer vectors -----------------------------------------
  * The base class of the scene manager and of the objects kept in the update
- * lists (ConstructTask, 0x0200138c, vtable data_020bfcc8, builds
+ * lists (ConstructTask, 0x0200138c, vtable gTaskVtable, builds
  * it). The update-list classes inherit it virtually: their code finds it
  * through the virtual base offset at vtable[-3] (TASK_OF). */
 typedef struct Task {
@@ -67,12 +67,12 @@ typedef struct PointerVector {
 } PointerVector;
 SYSTEM_CHECK(sizeof(PointerVector) == 0xC);
 /* The largest element count: a vector of more aborts with the message at
- * data_020bfd68. */
+ * gVectorLengthErrorText. */
 #define POINTER_VECTOR_MAX 0x3FFFFFFF
 
 /* ---- The scene manager -------------------------------------------------
  * A Task that keeps a stack of scene modes (UpdateSceneStack, 0x020022d0;
- * constructor ConstructSceneManager, 0x020021d4, vtable data_020bfdd0).
+ * constructor ConstructSceneManager, 0x020021d4, vtable gSceneManagerVtable).
  * Scenes get it as SceneBase.manager (wwdiy/scene.h). The scene objects
  * themselves are built by the factory (`factory`, slot 0, CreateScene at
  * 0x02026e10 switches on the mode).
@@ -395,20 +395,20 @@ typedef struct TouchSample {
 #define TOUCH_HISTORY 256
 typedef struct TouchInput {
     int newest;                    /* 0x000 the ring index of the newest sample */
-    int unknown4;
+    int newSamples;                /* 0x004 samples added this frame */
     TouchSample history[TOUCH_HISTORY]; /* 0x008 */
     unsigned char pad808[0x814 - 0x808];
     int playing;                   /* 0x814 1 while a recorded sequence plays */
-    int unknown818;
+    int untouchedFrames;           /* 0x818 frames since the last touch */
     TouchSample *playback;         /* 0x81C the recorded samples */
     int playbackPosition;          /* 0x820 */
     int playbackLength;            /* 0x824 */
-    int playbackLoop;              /* 0x828 probably: StartTouchPlayback's 4th argument */
+    int samplesPerFrame;              /* 0x828 recorded samples played per frame */
 } TouchInput;
 SYSTEM_FIELD(TouchInput, history, 0x008);
 SYSTEM_FIELD(TouchInput, playing, 0x814);
 SYSTEM_FIELD(TouchInput, playback, 0x81C);
-SYSTEM_FIELD(TouchInput, playbackLoop, 0x828);
+SYSTEM_FIELD(TouchInput, samplesPerFrame, 0x828);
 
 /* ---- The sound system --------------------------------------------------
  * gSound (data_020ca010, built by InitSoundManager from a static
@@ -424,9 +424,9 @@ typedef struct SoundEffectState {  /* the argument of the stream effects */
 typedef struct SoundSystem {
     unsigned char heapArea[0xD4000];   /* 0x00000 the sound heap's memory */
     void *blocks[2];               /* 0xD4000 two 100 KB blocks (AllocateWorkBuffers) */
-    unsigned char unknownD4008[0xD5000 - 0xD4008]; /* passed to AlignSoundBuffer */
+    unsigned char unknownD4008[0xD5000 - 0xD4008]; /* passed to ConstructStreamBuffer */
     unsigned char unknownD5000[0x28];
-    int streamThread;              /* 0xD5028 passed to StartSoundStreamThread */
+    int streamBuffer;              /* 0xD5028 address of the 4 KB stream buffer: the 32-byte aligned part of unknownD4008 */
     void *effectBuffer;            /* 0xD502C the effect work area or noise file */
     void *heap;                    /* 0xD5030 the sound heap on heapArea */
     void *heaps[2];                /* 0xD5034 heaps on blocks[] */
@@ -445,7 +445,7 @@ typedef struct SoundSystem {
 } SoundSystem;
 SYSTEM_FIELD(SoundSystem, blocks, 0xD4000);
 SYSTEM_FIELD(SoundSystem, unknownD5000, 0xD5000);
-SYSTEM_FIELD(SoundSystem, streamThread, 0xD5028);
+SYSTEM_FIELD(SoundSystem, streamBuffer, 0xD5028);
 SYSTEM_FIELD(SoundSystem, heap, 0xD5030);
 SYSTEM_FIELD(SoundSystem, heaps, 0xD5034);
 SYSTEM_FIELD(SoundSystem, archive, 0xD503C);

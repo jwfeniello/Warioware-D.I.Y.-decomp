@@ -88,6 +88,7 @@ void SelectClassDoor(CompanyScene *scene, s32 door) {
     SetMessageWindowText(scene->base.messageWindow, (s32) GetMessageString(&gMessageBank, COMPANY_MESSAGE(0x16C)));
 }
 
+/* The jobs' door. */
 void SelectJobsDoor(CompanyScene *scene, s32 door) {
     if (gCompanyDoor == COMPANY_DOOR_JOBS) {
         return;
@@ -100,6 +101,7 @@ void SelectJobsDoor(CompanyScene *scene, s32 door) {
     SetMessageWindowText(scene->base.messageWindow, (s32) GetMessageString(&gMessageBank, COMPANY_MESSAGE(0x167)));
 }
 
+/* The Assembly Dojo's door; the cursor has another shape there. */
 void SelectDojoDoor(CompanyScene *scene, s32 door) {
     if (gCompanyDoor == COMPANY_DOOR_DOJO) {
         return;

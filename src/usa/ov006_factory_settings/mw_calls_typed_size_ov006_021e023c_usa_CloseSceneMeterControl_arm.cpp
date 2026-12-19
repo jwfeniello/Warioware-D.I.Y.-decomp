@@ -2,14 +2,14 @@
 #define CloseMicTest ov006_021e023c_usa_CloseSceneMeterControl
 #define gNoCallback target_020bfc00
 #define StartDisplayFade target_02012198
-#define StopSoundStreamIfActive target_020183dc
+#define StopMicInputSampling target_020183dc
 #define CallResetPitchDetector target_02017b9c
 #define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
 #include "wwdiy/factory_settings.h"
 extern "C" {
 extern SceneCallback gNoCallback;
-void StartDisplayFade(void *, int, int, int, int), StopSoundStreamIfActive(FactoryMicInput *),
+void StartDisplayFade(void *, int, int, int, int), StopMicInputSampling(FactoryMicInput *),
     CallResetPitchDetector(void *),
     ShowButtonStateAndPlaySound(FactoryScene *, FactorySprite *, int, int, int);
 }
@@ -23,6 +23,6 @@ extern "C" void CloseMicTest(FactoryScene *scene, FactorySprite *button) {
   SceneCallback next = gFactorySteps[FACTORY_STEP_MENU_AFTER_MIC];
   next.adjust -= SCENE_CALLBACK_ADJUST;
   scene->fade.done = next;
-  StopSoundStreamIfActive(&scene->micInput);
+  StopMicInputSampling(&scene->micInput);
   CallResetPitchDetector(scene->micInput.pitchDetector);
 }

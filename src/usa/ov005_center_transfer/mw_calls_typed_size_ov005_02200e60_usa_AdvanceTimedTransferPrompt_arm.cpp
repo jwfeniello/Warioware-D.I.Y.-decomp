@@ -2,7 +2,7 @@
 #define StepWifiProgress ov005_02200e60_usa_AdvanceTimedTransferPrompt
 #define gNoCallback target_020bfc00
 #define CanRunStep target_021fc1d8
-#define GetTransferContext_020263b8 target_020263b8
+#define GetTransferHolder target_020263b8
 #define CloseWindowOnWifiError target_022004ac
 #define Transfer_AnswerEvent target_02026584
 #define IsWindowOpen target_02202b54
@@ -14,7 +14,7 @@
 extern "C" {
 extern SceneCallback gCenterSteps[], gNoCallback;
 extern CenterWork *gCenterWork;
-int CanRunStep(CenterScene *), GetTransferContext_020263b8(),
+int CanRunStep(CenterScene *), GetTransferHolder(),
     CloseWindowOnWifiError(CenterScene *, int, int),
     Transfer_AnswerEvent(int worker, int answer), IsWindowOpen(CenterScene *);
 void CancelPromptWindow(CenterScene *), StopSoundEffect(unsigned char *, int),
@@ -28,7 +28,7 @@ void CancelPromptWindow(CenterScene *), StopSoundEffect(unsigned char *, int),
 extern "C" void StepWifiProgress(CenterScene *scene) {
   if (!CanRunStep(scene))
     return;
-  int worker = GetTransferContext_020263b8();
+  int worker = GetTransferHolder();
   if (!CENTER_WIFI->connectGoal && CloseWindowOnWifiError(scene, 0, 0)) {
     SceneCallback onClose = gCenterSteps[121] /* ShowWifiDialogueError */;
     onClose.adjust -= SCENE_CALLBACK_ADJUST;

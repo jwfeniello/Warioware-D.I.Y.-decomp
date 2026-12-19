@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define BuildRecordPlayOrder ov007_021e3be4_usa_BuildRecordPlayOrder
-#define CopyWordPair_021e16f4 target_021e16f4
+#define CopyRecordEntry target_021e16f4
 #define gRandom target_01ffe200
 #define BuildRecordBankPlaylist target_021e39ac
 #define RandomRangeInclusive_01ff80b4 target_01ff80b4
@@ -10,7 +10,7 @@ typedef unsigned char u8;
 extern "C" {
 extern u8 gRandom[];
 void BuildRecordBankPlaylist(RecordPlayer *, int),
-    CopyWordPair_021e16f4(RecordEntry *, RecordEntry *);
+    CopyRecordEntry(RecordEntry *, RecordEntry *);
 int RandomRangeInclusive_01ff80b4(void *, int, int);
 }
 
@@ -30,8 +30,8 @@ extern "C" void BuildRecordPlayOrder(RecordPlayer *player, u8 shuffle) {
                                        RECORD_PLAYER_PLAYLIST_OFFSET);
       RecordEntry *b = (RecordEntry *)((u8 *)player + RECORD_PLAYER_PLAYLIST_OFFSET) + idx;
       RecordEntry tmp = *a;
-      CopyWordPair_021e16f4(a, b);
-      CopyWordPair_021e16f4(b, &tmp);
+      CopyRecordEntry(a, b);
+      CopyRecordEntry(b, &tmp);
     }
   }
 }

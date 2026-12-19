@@ -17,7 +17,7 @@
 #define MoveDisplayObjectTo target_0200f084
 #define PositionObjectSpriteOverlays target_02033068
 #define ShowButtonStateAndPlaySound target_02037bd4
-#define ShowPromptTextFromRecord target_02037d3c
+#define ShowPassingButtonHint target_02037d3c
 #define ResetEditorIdleTimer target_02039d3c
 #define PositionObjectSelectionCursor target_021e9ab0
 #define DrawObjectLabelText target_021f17e0
@@ -49,7 +49,7 @@ extern "C" void PlaceDisplayObjectAt(...);
 extern "C" void MoveDisplayObjectTo(...);
 extern "C" void PositionObjectSpriteOverlays(...);
 extern "C" void ShowButtonStateAndPlaySound(...);
-extern "C" void ShowPromptTextFromRecord(...);
+extern "C" void ShowPassingButtonHint(...);
 extern "C" void ResetEditorIdleTimer(...);
 extern "C" void PositionObjectSelectionCursor(...);
 extern "C" void DrawObjectLabelText(...);
@@ -65,6 +65,10 @@ struct Object_021a0b0c {
 };
 extern "C" Object_021a0b0c target_021a0b0c;
 #define LIST (*(u32 **)gSaveWriteRecord)
+/* Press handler of the toolbar's layer order button: sends the object view's
+ * buttons away, stops the preview, copies the objects' drawing order for
+ * editing and lays the objects' cards out along a diagonal, front to back,
+ * with the first one selected. */
 extern "C" void OpenEditorObjectOrder(u8 *a0, u8 *a1)
 {
   int i;
@@ -79,7 +83,7 @@ extern "C" void OpenEditorObjectOrder(u8 *a0, u8 *a1)
   *(u32 *)(a0 + 0x2172c) = *(u32 *)(gMicrogameEditorCallbacks + 0xd8);
   *(s32 *)(a0 + 0x21730) = *(s32 *)(gMicrogameEditorCallbacks + 0xdc) - 0x70;
   SetControlVisibility(a0 + 0x22f28, 0);
-  ShowPromptTextFromRecord(a0, a1, 0);
+  ShowPassingButtonHint(a0, a1, 0);
   SetMotionReverse(a0 + 0x2ac8, 0);
   SetMotionReverse(a0 + 0x2c38, 0);
   SetMotionReverse(a0 + 0x3088, 0);

@@ -1,53 +1,57 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define IsChannelIdle main_0201dc28_usa_m2c
-#define HasTransferChannelResult main_0201dc60_usa_m2c
-#define CallUpdateChannelState main_0201dc48_usa_m2c
-#define HasTransferField0C main_0201daf4_usa_m2c
-#define IsChannelCounterAbove60 main_0201df68_usa_m2c
-#define MpAssertFailed target_0201856c
+#define IsMpSessionOff main_0201dc28_usa_m2c
+#define HasMpError main_0201dc60_usa_m2c
+#define RunMpSession main_0201dc48_usa_m2c
+#define AreMpBuffersAllocated main_0201daf4_usa_m2c
+#define IsMpParentFound main_0201df68_usa_m2c
 #define UpdateMpSession target_0201e4dc
+#define MpAssertFailed target_0201856c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/multiplayer_calls.h"
 
- MpAssertFailed();
- UpdateMpSession();
-
-s32 IsChannelIdle(void *arg0) {
-    if ((M2C_FIELD(arg0, u8 *, 0x23BF) == 0) && (M2C_FIELD(arg0, s32 *, 0x2378) == 0)) {
+/* Whether the session is completely off. */
+int IsMpSessionOff(MpMgr *session)
+{
+    if (session->busy == 0 && session->state == MP_STATE_NONE) {
         return 1;
     }
     return 0;
 }
 
-s32 HasTransferChannelResult(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x23CC) != 0) {
+/* Whether an error has stopped the session. */
+int HasMpError(MpMgr *session)
+{
+    if (session->error != MP_ERROR_NONE) {
         return 1;
     }
     return 0;
 }
 
-void CallUpdateChannelState(void) {
-    UpdateMpSession();
+/* One update of the session, each frame. */
+void RunMpSession(MpMgr *session)
+{
+    UpdateMpSession(session);
 }
 
-s32 HasTransferField0C(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0xC) != 0) {
+/* Whether the session has its WM buffers (AllocMpWmBuffers), which it needs
+ * before it can start. */
+int AreMpBuffersAllocated(MpMgr *session)
+{
+    if (session->wmBuffer != 0) {
         return 1;
     }
     return 0;
 }
 
-s32 IsChannelCounterAbove60(s32 arg0, u32 arg1) {
-    if (arg1 >= 4U) {
+/* Child: whether slot `index` holds a parent that can be shown and
+ * chosen. */
+int IsMpParentFound(MpMgr *session, unsigned index)
+{
+    if (index >= MP_MAX_FOUND_PARENTS) {
         MpAssertFailed(0x16AD);
     }
-    if ((u32) M2C_FIELD(((arg1 * 0xC4) + arg0), u16 *, 0x1D54) > 0x3CU) {
+    if (session->foundParents[index].timer > MP_PARENT_FADING_FRAMES) {
         return 1;
     }
     return 0;
 }
-

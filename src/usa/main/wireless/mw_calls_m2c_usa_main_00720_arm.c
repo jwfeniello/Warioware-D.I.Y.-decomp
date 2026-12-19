@@ -1,22 +1,24 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetChannelModeAndConfigure main_02019fe8_usa_m2c
+#define SetMpOwnAid main_02019fe8_usa_m2c
 #define SetMpPeer target_0201ae58
-#define ClearChannelRequests target_0201acb0
+#define ClearMpPeers target_0201acb0
 /* NAMES END */
-typedef unsigned int u32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/multiplayer_calls.h"
 
- ClearChannelRequests();
- SetMpPeer();
+void SetMpPeer(MpSRMgr *manager, unsigned aid, int connected, int value, const void *data);
 
-void SetChannelModeAndConfigure(void *arg0, u8 arg1) {
-    ClearChannelRequests();
-    M2C_FIELD(arg0, u8 *, 4) = arg1;
-    SetMpPeer(arg0, M2C_FIELD(arg0, u8 *, 4), 1, 0xFEFF, 0);
-    if (M2C_FIELD(arg0, u8 *, 4) == 0) {
+/* The number each system announces for itself; 0 means not known yet. */
+#define MP_OWN_PEER_VALUE 0xFEFF
+
+/* The manager learns its own AID: it starts with itself as the only peer,
+ * plus the parent if it is a child. */
+void SetMpOwnAid(MpSRMgr *manager, unsigned char aid)
+{
+    ClearMpPeers(manager);
+    manager->myAid = aid;
+    SetMpPeer(manager, manager->myAid, 1, MP_OWN_PEER_VALUE, 0);
+    if (manager->myAid == MP_PARENT_AID) {
         return;
     }
-    SetMpPeer(arg0, 0U, 1, 0, 0);
+    SetMpPeer(manager, MP_PARENT_AID, 1, 0, 0);
 }
-

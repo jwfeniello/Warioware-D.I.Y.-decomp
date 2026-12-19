@@ -7,15 +7,15 @@
 #define gSaveManager target_021a2d24
 #define RetryCardOperation target_020076b4
 #define LoadSceneOverlays target_02027794
-#define DestroyControlArray8 target_02009b64
+#define ReleaseBackgroundLayers target_02009b64
 #define ResetBackgroundLayers target_02009b20
-#define FreeDynamicBufferArray7 target_02007e24
-#define InitPaletteBuffers target_02007de0
+#define FreePalettes target_02007e24
+#define InitPalettes target_02007de0
 #define FreeSavedCreationCopyB target_0202b1a4
 #define FS_LoadOverlay target_020997cc
 #define CreateCenterNetwork target_021e09f0
 #define ConstructTask target_0200138c
-#define ConstructStreamBase target_02027398
+#define ConstructCompositeInPlace target_02027398
 #define IsReturningToCenter target_021e09b8
 #define ConstructBootScene target_020284c0
 #define ConstructEventScene target_0204d474
@@ -41,10 +41,10 @@ extern char gBackupDevice, gBgLayers, gPalettes, gSaveManager;
 extern char target_02206b34, target_02206b90;
 extern void *target_0220644c[];
 void RetryCardOperation(void *), LoadSceneOverlays(struct SceneFactory *, unsigned),
-    DestroyControlArray8(void *), ResetBackgroundLayers(void *), FreeDynamicBufferArray7(void *),
-    InitPaletteBuffers(void *), FreeSavedCreationCopyB(void *),
+    ReleaseBackgroundLayers(void *), ResetBackgroundLayers(void *), FreePalettes(void *),
+    InitPalettes(void *), FreeSavedCreationCopyB(void *),
     FS_LoadOverlay(int, unsigned), CreateCenterNetwork(), ConstructTask(void *),
-    ConstructStreamBase(void *, void *);
+    ConstructCompositeInPlace(void *, void *);
 int IsReturningToCenter();
 u8 *OperatorNew(unsigned);
 u8 *ConstructBootScene(u8 *);
@@ -83,10 +83,10 @@ extern "C" u8 *CreateScene(struct SceneFactory *factory, unsigned mode) {
       object = target_021de508(object);
     break;
   case SCENE_MODE_MAIN_MENU:
-    DestroyControlArray8(&gBgLayers);
+    ReleaseBackgroundLayers(&gBgLayers);
     ResetBackgroundLayers(&gBgLayers);
-    FreeDynamicBufferArray7(&gPalettes);
-    InitPaletteBuffers(&gPalettes);
+    FreePalettes(&gPalettes);
+    InitPalettes(&gPalettes);
     FreeSavedCreationCopyB(&gSaveManager);
     object = OperatorNew(SCENE_SIZE_MAIN_MENU);
     if (object)
@@ -127,7 +127,7 @@ extern "C" u8 *CreateScene(struct SceneFactory *factory, unsigned mode) {
     if (object) {
       ConstructTask(object + 0x38); /* the Task virtual base */
       void **table = (void **)target_0220644c;
-      ConstructStreamBase(object, ((void **)table + 1));
+      ConstructCompositeInPlace(object, ((void **)table + 1));
       *(void **)object = ((void **)table)[0];
       /* the Task part's vtable, found through the virtual base offset */
       *(void **)(object + *(int *)((char *)*(void **)object - 12)) =

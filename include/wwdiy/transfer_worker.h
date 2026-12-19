@@ -70,7 +70,7 @@
  *   1->2 0x02024048 (installs LoginStep, the login),
  *   2->1 0x02024468 (calls ov030 0x022171ec, probably
  *        DWC_ShutdownFriendsMatch, and clears friendsMatchRunning).
- * Level 2 is the one in which ProcessFriendsMatch runs every update. */
+ * Level 2 is the one in which DWC_ProcessFriendsMatch runs every update. */
 enum TransferLevel {
     TRANSFER_LEVEL_OFFLINE = 0,
     TRANSFER_LEVEL_INTERNET = 1,       /* probably: connected to an access point */
@@ -80,7 +80,7 @@ enum TransferLevel {
 #define TRANSFER_LEVEL_QUEUE_SIZE 16
 
 /* TransferConfig.mode: the level the worker aims for. IsAtTargetLevel
- * waits for level 1 in mode 0 and level 2 in mode 1; AdvanceNetworkStateMachine
+ * waits for level 1 in mode 0 and level 2 in mode 1; GoOnline
  * queues level 2 in mode 1. */
 enum TransferMode {
     TRANSFER_MODE_INTERNET = 0,
@@ -181,7 +181,7 @@ enum TransferCommand {
     TRANSFER_COMMAND_DELETE_RECORD = 3, /* table, record id */
     TRANSFER_COMMAND_4 = 4,            /* only checks that a request could start */
     TRANSFER_COMMAND_MY_RECORDS = 5,   /* table, field names, count, callback, its argument */
-    TRANSFER_COMMAND_MY_RECORD_IDS = 6, /* table, ids out, capacity, count out (CopyResultValues) */
+    TRANSFER_COMMAND_MY_RECORD_IDS = 6, /* table, ids out, capacity, count out (OnMyRecordIds) */
     /* table, record id, field name, file name, data, size: upload a file,
      * then store its id in the record's field */
     TRANSFER_COMMAND_UPLOAD_TO_RECORD = 7,
@@ -236,9 +236,9 @@ typedef struct TransferName {
  * fills the defaults, CopyTransferConfig (0x02022510) copies one into
  * TransferWorker.config. */
 typedef struct TransferConfig {
-    /* 0x00, 0x04 the worker's memory functions: AllocWorkerBufferAligned
+    /* 0x00, 0x04 the worker's memory functions: AllocWorkerBuffer
      * (0x020261ac) wants 32-byte aligned blocks from the first and
-     * CallWorkerFreeCallback (0x0202621c) frees with the second. The
+     * FreeWorkerBuffer (0x0202621c) frees with the second. The
      * Center passes AllocateSceneMemory and FreeSceneMemory. */
     TRANSFER_WORKER_ALIAS(int, unknown0, allocate);
     TRANSFER_WORKER_ALIAS(int, unknown4, release);
@@ -319,7 +319,7 @@ typedef struct TransferWorker {
     unsigned char initialized;         /* 0x0000 InitializeWorkerStorage sets it */
     unsigned char manualUpdates;       /* 0x0001 no thread: the game drives the updates */
     /* 0x0002 the user data or the friend list changed and must be saved:
-     * StartConnectionStage (0x020248b0), a change of the friend list and
+     * MarkUserDataDirty (0x020248b0), a change of the friend list and
      * the first connection set it. With userDataDirtyChanged set
      * ExchangeTransferRequests publishes it as statusUserDataDirty,
      * otherwise it takes the game's statusUserDataDirty back (the Center
@@ -369,8 +369,8 @@ typedef struct TransferWorker {
     unsigned char levelStepWaiting;    /* 0x0F60 the step routine returned 1 (wait) */
     unsigned char levelCommit;         /* 0x0F61 move to levelQueue[0] at the next commit */
     unsigned char levelCommitClears;   /* 0x0F62 the commit empties the queue instead */
-    unsigned char levelBusy;           /* 0x0F63 a step waits or a move is queued (UpdateStateBusyFlag) */
-    /* 0x0F64 the worker should go offline: CheckWorkerReleased sets it;
+    unsigned char levelBusy;           /* 0x0F63 a step waits or a move is queued (UpdateLevelBusy) */
+    /* 0x0F64 the worker should go offline: ShutDownTransferWorker sets it;
      * while set each update queues a move back to level 0. Cleared when
      * the connection step gives up or the disconnection step ends. */
     unsigned char shutdownRequested;
@@ -380,17 +380,17 @@ typedef struct TransferWorker {
     unsigned char stepAbort;
     unsigned char inetStarted;         /* 0x0F66 DWC_InitInetEx / DWC_ConnectInetAsync done */
     unsigned char inetConnected;       /* 0x0F67 */
-    unsigned char friendsMatchRunning; /* 0x0F68 ProcessFriendsMatch runs every update */
+    unsigned char friendsMatchRunning; /* 0x0F68 DWC_ProcessFriendsMatch runs every update */
     /* 0x0F69 DWC_LoginAsync succeeded; operations B and C wait for it. */
     TRANSFER_WORKER_ALIAS(unsigned char, unknownF69, loggedIn);
     /* 0x0F6A DWC_UpdateServersAsync succeeded; the 1->2 move then ends. */
     TRANSFER_WORKER_ALIAS(unsigned char, unknownF6A, serversUpdated);
     /* 0x0F6B DWC_NdInitAsync was started (UpdateNdOperation). */
     TRANSFER_WORKER_ALIAS(unsigned char, unknownF6B, ndStarted);
-    unsigned char sessionRequested;    /* 0x0F6C RequestSessionStart sets it */
+    unsigned char sessionRequested;    /* 0x0F6C RequestDisconnect sets it */
     unsigned char sessionArg;          /* 0x0F6D */
     /* 0x0F6E once logged in and the servers are updated, rebuild the own
-     * friend data (StartConnectionStage, RefreshOwnFriendData); AnswerTransferEvent sets it. */
+     * friend data (MarkUserDataDirty, RefreshOwnFriendData); AnswerTransferEvent sets it. */
     TRANSFER_WORKER_ALIAS(unsigned char, unknownF6E, refreshOwnFriend);
     unsigned char padF6F[1];
     unsigned int updateRequests;       /* 0x0F70 RequestWorkerUpdate counts them */
@@ -410,7 +410,7 @@ typedef struct TransferWorker {
     int eventValue[TRANSFER_EVENT_SLOTS]; /* 0x0FAC enum TransferNotice for TRANSFER_EVENT_NOTICE */
     TransferOperation operationA;      /* 0x0FBC StartPendingConnectionOp clears enabled on a shutdown error */
     TransferOperation operationB;      /* 0x0FC1 the download library (NinSoft Store) */
-    unsigned char operationBPending;   /* 0x0FC6 SetPendingFlagFC6 sets it and clears operationB.enabled */
+    unsigned char operationBPending;   /* 0x0FC6 RequestNdStop sets it and clears operationB.enabled */
     /* 0x0FC7 an operation B request was refused or a download failed;
      * requests wait until the game clears it (reqClearFC7). */
     TRANSFER_WORKER_ALIAS(unsigned char, unknownFC7, ndFailed);
@@ -457,7 +457,7 @@ typedef struct TransferWorker {
             int unknownFFC[3];
             /* 0x1008-0x1014 the second request of a call of kind 2, the
              * record update after the upload:
-             * StartNetworkRequestIfReadyC(table, recordId, {fieldName, 2, fileId}). */
+             * StartUpdateRecord(table, recordId, {fieldName, 2, fileId}). */
             int rankNextA;
             int rankNextB;
             int rankNextId;
@@ -466,7 +466,7 @@ typedef struct TransferWorker {
         struct {
             int storageStartTime;      /* 0x0FF8 */
             /* 0x0FFC-0x1004 where TRANSFER_COMMAND_MY_RECORD_IDS puts its
-             * result (CopyResultValues, 0x02025fe8). */
+             * result (OnMyRecordIds, 0x02025fe8). */
             int *recordIds;
             int recordIdCapacity;      /* 0x1000 */
             int *recordIdCount;        /* 0x1004 */
@@ -482,7 +482,7 @@ typedef struct TransferWorker {
     unsigned char pad1024[0x1028 - 0x1024];
     /* 0x1028-0x103C TRANSFER_COMMAND_DOWNLOAD_OF_RECORD and _DOWNLOAD: the
      * record and field that hold the file id, the file id found
-     * (StoreTransferResult, 0x02026090), and the buffer CopyBufferChecked
+     * (OnDownloadFileId, 0x02026090), and the buffer OnFileDownloaded
      * (0x020260d4) copies the file to, which must be exactly
      * downloadSize bytes. */
     TRANSFER_WORKER_ALIAS(int, unknown1028, downloadRecordId);
@@ -505,8 +505,8 @@ typedef struct TransferWorker {
 
     /* -- requests: set by the game, carried out and cleared by
      *    ExchangeTransferRequests; the name says which routine runs -- */
-    unsigned char reqAdvance;          /* 0x3113 AdvanceNetworkStateMachine */
-    unsigned char reqStartSession;     /* 0x3114 RequestSessionStart(reqStartSessionArg) */
+    unsigned char reqAdvance;          /* 0x3113 GoOnline */
+    unsigned char reqStartSession;     /* 0x3114 RequestDisconnect(reqStartSessionArg) */
     unsigned char reqStartSessionArg;  /* 0x3115 */
     unsigned char reqCancelError;      /* 0x3116 CancelPendingConnectionOp: forget the reported error */
     unsigned char reqAddFriend;        /* 0x3117 FindOrInsertEntry */
@@ -518,27 +518,27 @@ typedef struct TransferWorker {
     unsigned char pad312E[0x3130 - 0x312E];
     TransferFriend reqSetFriendRecord; /* 0x3130 */
     int reqSetFriendArg;               /* 0x313C */
-    unsigned char reqRemoveFriend;     /* 0x3140 ResetWorkerEntry(reqRemoveFriendIndex) */
+    unsigned char reqRemoveFriend;     /* 0x3140 DeleteFriendAt(reqRemoveFriendIndex) */
     unsigned char pad3141[0x3144 - 0x3141];
     int reqRemoveFriendIndex;          /* 0x3144 */
     unsigned char reqCompactFriends;   /* 0x3148 CompactEntryList */
-    unsigned char reqEnableOperationB; /* 0x3149 SetFlagFC1Guarded(reqOperationBEnabled) */
+    unsigned char reqEnableOperationB; /* 0x3149 EnableNd(reqOperationBEnabled) */
     unsigned char reqOperationBEnabled; /* 0x314A */
     TRANSFER_WORKER_ALIAS(unsigned char, reqClearFC7, reqClearNdFailed); /* 0x314B */
     /* 0x314C-0x317B: operation B requests, carried out only while
      * operationB.running, dropped otherwise. */
-    TRANSFER_WORKER_ALIAS(unsigned char, reqOperationB0, reqNdCancel); /* 0x314C IsWorkerResultReady: ov030 0x02216c60, probably DWC_NdCancelAsync */
-    TRANSFER_WORKER_ALIAS(unsigned char, reqOperationB1, reqNdSetAttributes); /* 0x314D CheckConnectionOrSetError(args): ov030 0x02216b88, probably DWC_NdSetAttr */
+    TRANSFER_WORKER_ALIAS(unsigned char, reqOperationB0, reqNdCancel); /* 0x314C CancelNdCall: ov030 0x02216c60, probably DWC_NdCancelAsync */
+    TRANSFER_WORKER_ALIAS(unsigned char, reqOperationB1, reqNdSetAttributes); /* 0x314D SetNdAttributes(args): ov030 0x02216b88, probably DWC_NdSetAttr */
     unsigned char pad314E[0x3150 - 0x314E];
     int reqOperationB1Args[3];         /* 0x3150 */
-    TRANSFER_WORKER_ALIAS(unsigned char, reqOperationB2, reqNdCount); /* 0x315C BeginWorkerUpdate: count the files */
+    TRANSFER_WORKER_ALIAS(unsigned char, reqOperationB2, reqNdCount); /* 0x315C StartNdCountRequest: count the files */
     TRANSFER_WORKER_ALIAS(unsigned char, reqOperationB3, reqNdList); /* 0x315D StartNdFileListRequest(args) */
     unsigned char pad315E[0x3160 - 0x315E];
     int reqOperationB3Args[3];         /* 0x3160 */
     TRANSFER_WORKER_ALIAS(unsigned char, reqOperationB4, reqNdFile); /* 0x316C StartNdFileRequest(args) */
     unsigned char pad316D[0x3170 - 0x316D];
     int reqOperationB4Args[3];         /* 0x3170 */
-    unsigned char reqEnableOperationC; /* 0x317C SetFlagFEAGuarded(reqOperationCEnabled) */
+    unsigned char reqEnableOperationC; /* 0x317C EnableStorage(reqOperationCEnabled) */
     unsigned char reqOperationCEnabled; /* 0x317D */
     TRANSFER_WORKER_ALIAS(unsigned char, reqClearFF4, reqClearStorageFailed); /* 0x317E */
     unsigned char pad317F[1];
@@ -569,7 +569,7 @@ typedef struct TransferWorker {
      * TRANSFER_ERROR_MESSAGE + it ("Unable to connect to ...") */
     int statusErrorClass;
     TransferUserData *statusUserData;  /* 0x31C0 copy of *userData */
-    /* 0x31C4 bit 2 of ResetConnectionEntryState: the user data holds a
+    /* 0x31C4 bit 2 of GetUserDataFlags: the user data holds a
      * profile, so it has been online before (else the connection asks
      * TRANSFER_NOTICE_ASK_FIRST) */
     TRANSFER_WORKER_ALIAS(unsigned char, statusFlag4, statusHasProfile);
@@ -700,7 +700,7 @@ TRANSFER_WORKER_CHECK(sizeof(TransferWorker) == 0x31FC);
 #define TRANSFER_ERROR_MESSAGE 0x7005d
 
 /* The friend flags of the accessors at 0x02026624-0x02026654: bit 0 of
- * GetNetworkStatusFlags is "a record is registered in this slot", bit 1 "the
+ * GetFriendRecordFlags is "a record is registered in this slot", bit 1 "the
  * friend registered this player too" (probably DWC_IsBuddyFriendData). */
 
 /* The result of the friend requests (AddFriend, SetFriendAt and the

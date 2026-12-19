@@ -7,13 +7,13 @@
 #define GetTouchPosition target_020059b4
 #define gArrangementCallbacks target_0220a244
 #define SetArrangementMode target_021f66a4
-#define SetPromptTextImmediate target_02039814
+#define ShowBarTextThenDefault target_02039814
 #define SetSpriteAnimationIndex target_0200aa2c
 #define IsArrangementHighlighting target_021f7928
 #define IsArrangementPlaying target_021f7940
 #define IsArrangementModeAtMost2 target_021f79a0
-#define GetAbsoluteX target_0200eed4
-#define GetAbsoluteY target_0200eeec
+#define GetDisplayObjectX target_0200eed4
+#define GetDisplayObjectY target_0200eeec
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 /* NAMES END */
@@ -24,10 +24,10 @@ extern MemberCallbackRecord gArrangementCallbacks[];
 extern MusicSong *gMusicSong;
 extern u8 gTouchInput[];
 void PlaySoundEffect(MusicSound *, int), SetArrangementMode(ArrangementScene *, int),
-    SetPromptTextImmediate(ArrangementScene *, int), SetSpriteAnimationIndex(u8 *, int);
+    ShowBarTextThenDefault(ArrangementScene *, int), SetSpriteAnimationIndex(u8 *, int);
 int IsArrangementHighlighting(ArrangementScene *), IsSoundOptionFlag5Clear(ArrangementScene *),
     IsArrangementPlaying(ArrangementScene *), IsArrangementModeAtMost2(ArrangementScene *);
-short GetAbsoluteX(MusicWidget *), GetAbsoluteY(MusicWidget *);
+short GetDisplayObjectX(MusicWidget *), GetDisplayObjectY(MusicWidget *);
 unsigned short *GetTouchPosition(u8 *);
 }
 
@@ -65,14 +65,14 @@ extern "C" void GrabArrangementEndMarker(ArrangementScene *scene, MusicWidget *w
     return;
   int touchX = GetTouchPosition(gTouchInput)[0],
       touchY = GetTouchPosition(gTouchInput)[1];
-  int x = GetAbsoluteX(&scene->widgets[ARRANGE_END_MARKER]),
-      y = GetAbsoluteY(&scene->widgets[ARRANGE_END_MARKER]);
+  int x = GetDisplayObjectX(&scene->widgets[ARRANGE_END_MARKER]),
+      y = GetDisplayObjectY(&scene->widgets[ARRANGE_END_MARKER]);
   scene->grabX = touchX - x;
   scene->grabY = touchY - y;
   if (scene->grabX < -8 || scene->grabX > 24 || scene->grabY < -24 || scene->grabY > -4)
     return;
   PlaySoundEffect(&scene->soundEffects, SOUND_SELECT);
-  SetPromptTextImmediate(scene, GetMessageString(gMessageBank, 0x170002));
+  ShowBarTextThenDefault(scene, GetMessageString(gMessageBank, 0x170002));
   SetSpriteAnimationIndex(scene->widgets[ARRANGE_END_MARKER].image, ANIM_END_MARKER_HELD);
   SET_CALLBACK(widget, callback74, 53);
   SET_CALLBACK(widget, callback5C, 52);

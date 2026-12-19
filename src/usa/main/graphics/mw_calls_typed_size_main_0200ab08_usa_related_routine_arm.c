@@ -1,13 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GetSpriteImagePalette main_0200ab08_usa_related_routine
 #define NNS_G2dMakeCellToOams target_02089b5c
-#define GetSpriteFrameEntry target_020883f8
+#define NNS_G2dGetCellDataByIdx target_020883f8
 /* NAMES END */
 #include "wwdiy/widget.h"
 typedef unsigned int u32;
 
 int NNS_G2dMakeCellToOams(int *, int, const void *, int *, int *, int, u32);
-const void *GetSpriteFrameEntry(const void *, u32);
+const void *NNS_G2dGetCellDataByIdx(const void *, u32);
 
 /* Returns the OBJ palette number of the image's first OAM entry: the
  * palette of the current cell's first entry plus the image's palette
@@ -26,7 +26,7 @@ u32 GetSpriteImagePalette(SpriteImage *image) {
     if (image->animations != 0) {
         cell = image->currentCell;
     } else {
-        cell = GetSpriteFrameEntry(image->cells, (u32) (unsigned short) image->cell);
+        cell = NNS_G2dGetCellDataByIdx(image->cells, (u32) (unsigned short) image->cell);
     }
     position = &image->x;
     affineIndex = 0;

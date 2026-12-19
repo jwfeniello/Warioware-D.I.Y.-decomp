@@ -8,9 +8,9 @@
 #define UpdateDelayedSound target_02201d80
 #define WatchLinkErrors target_021ffc6c
 #define UpdateSignalStrength target_02201b84
-#define IsChannelIdle target_0201dc28
-#define GetTransferContext_020263b8 target_020263b8
-#define Transfer_GetByte31AA target_0202649c
+#define IsMpSessionOff target_0201dc28
+#define GetTransferHolder target_020263b8
+#define Transfer_IsOffline target_0202649c
 #define gMpMgr target_021a2b34
 #define gBgLayers target_021a0ad0
 /* NAMES END */
@@ -40,9 +40,9 @@ unsigned char UpdateMessageWindow(unsigned char *);
 void UpdateDelayedSound(CenterScene *);
 void WatchLinkErrors(CenterScene *);
 void UpdateSignalStrength(CenterScene *);
-int IsChannelIdle(void *);
-void *GetTransferContext_020263b8();
-unsigned char Transfer_GetByte31AA(void *);
+int IsMpSessionOff(void *);
+void *GetTransferHolder();
+unsigned char Transfer_IsOffline(void *);
 extern CenterWork *gCenterWork;
 extern LidFlags gLid;
 extern void *gMpMgr;
@@ -79,9 +79,9 @@ extern "C" void UpdateCenterScene(CenterScene *scene) {
     UpdateSignalStrength(scene);
     if (gLid.busy == 0) {
         bool ok = true;
-        if (IsChannelIdle(gMpMgr) == 0)
+        if (IsMpSessionOff(gMpMgr) == 0)
             ok = false;
-        if (Transfer_GetByte31AA(GetTransferContext_020263b8()) == 0)
+        if (Transfer_IsOffline(GetTransferHolder()) == 0)
             ok = false;
         gLid.bad = !ok;
         gLid.good = ok;

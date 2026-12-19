@@ -1,4 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gsCoreTaskThink main_02051770_usa_gsCoreTaskThink
+#define gsiCoreTaskDispatchCallback target_02051740
+#define current_time target_02050664
+#define gsiCoreCancelTask target_02051a64
 #define gsifree target_0205122c
 /* NAMES END */
 struct CoreTask {
@@ -16,13 +20,13 @@ struct CoreManager {
 };
 extern "C" {
 CoreManager *target_02051608();
-unsigned target_02050664();
-void target_02051a64(CoreTask *), target_02051740(CoreTask *, int),
+unsigned current_time();
+void gsiCoreCancelTask(CoreTask *), gsiCoreTaskDispatchCallback(CoreTask *, int),
     target_0205052c(void *), target_02050538(void *),
     gsifree(CoreTask *);
 }
 
-extern "C" int main_02051770_usa_gsCoreTaskThink(CoreTask *task) {
+extern "C" int gsCoreTaskThink(CoreTask *task) {
   CoreManager *core = target_02051608();
   int result = 0;
   if (!task)
@@ -30,14 +34,14 @@ extern "C" int main_02051770_usa_gsCoreTaskThink(CoreTask *task) {
   if (task->running && task->think)
     result = task->think(task->data);
   if (!task->canceled && result == 1) {
-    if (task->timeout && target_02050664() - task->startTime > task->timeout) {
-      target_02051a64(task);
-      target_02051740(task, 3);
+    if (task->timeout && current_time() - task->startTime > task->timeout) {
+      gsiCoreCancelTask(task);
+      gsiCoreTaskDispatchCallback(task, 3);
     }
   } else if (result != 1) {
     int cleanup = 1;
     if (task->running) {
-      target_02051740(task, result);
+      gsiCoreTaskDispatchCallback(task, result);
       task->running = 0;
     }
     if (task->cleanup)

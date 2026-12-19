@@ -5,8 +5,8 @@
 #define gMessageBank target_021a2760
 #define gGraphicsEditFrame target_021a2c88
 #define GetMessageString target_0200c3cc
-#define SetPromptTextImmediate target_02039814
-#define SetPromptTextFromTable target_02037cb4
+#define ShowBarTextThenDefault target_02039814
+#define ShowDefaultButtonHint target_02037cb4
 #define UpdateUndoButton target_021f3434
 #define BlitCanvasBrush target_0201308c
 #define SetSlideInFromRight target_0200f5e0
@@ -21,11 +21,12 @@ extern "C" {
 extern u8 gMessageBank[];
 extern int gGraphicsEditFrame; /* frame being edited */
 u8 *GetMessageString(u8 *, int);
-void SetPromptTextImmediate(GraphicsEditor *, u8 *), SetPromptTextFromTable(GraphicsEditor *, GraphicsButton *, int),
+void ShowBarTextThenDefault(GraphicsEditor *, u8 *), ShowDefaultButtonHint(GraphicsEditor *, GraphicsButton *, int),
     UpdateUndoButton(GraphicsEditor *), RestoreGraphicsSelectionLayers(GraphicsEditor *),
     SwapGraphicsEditorBuffers(GraphicsEditor *), BlitCanvasBrush(GraphicsCanvas *, int, int),
     SetSlideInFromRight(GraphicsWidget *, int), PlaySoundEffect(GraphicsSound *, int);
 }
+/* The smaller of two coordinates. */
 static inline int minCoordinate(int a, int b) { return a <= b ? a : b; }
 
 /* Ends a lifted selection (tool step 5). If nothing was cut out yet
@@ -51,8 +52,8 @@ extern "C" void ApplyGraphicsSelection(GraphicsEditor *editor) {
           ((unsigned)editor->selectionWidth >> 1),
       editor->selectionMoveY + minCoordinate(editor->rectY0, editor->rectY1) +
           ((unsigned)editor->selectionHeight >> 1));
-  SetPromptTextImmediate(editor, GetMessageString(gMessageBank, 0xf0067));
-  SetPromptTextFromTable(editor, &editor->toolButtons[TOOL_SELECTION], 0);
+  ShowBarTextThenDefault(editor, GetMessageString(gMessageBank, 0xf0067));
+  ShowDefaultButtonHint(editor, &editor->toolButtons[TOOL_SELECTION], 0);
   UpdateUndoButton(editor);
   editor->selectionOptionButtons[0].widget.active = 1;
   editor->selectionOptionButtons[1].widget.active = 1;

@@ -2,10 +2,11 @@
 #define CountRegisteredFriend ov005_021f8634_usa_IncrementTransferCounter
 #define gSaveRecord2000 target_021a4d24
 #define gSaveManagerHigh target_021cad24
+#define CountRegisteredFriend_bss_021a59f8 target_021a59f8
 /* NAMES END */
 #include "wwdiy/center_exchange.h"
 /* gSaveManager.record.friendCodesRegistered */
-#define gFriendCodesRegistered target_021a59f8
+#define gFriendCodesRegistered CountRegisteredFriend_bss_021a59f8
 /* medalState[107], the medal for the first friend code, seen from
  * gSaveRecord2000. */
 #define MEDAL_FIRST_FRIEND (0x2c31 + 107 - SAVE_RECORD_2000)

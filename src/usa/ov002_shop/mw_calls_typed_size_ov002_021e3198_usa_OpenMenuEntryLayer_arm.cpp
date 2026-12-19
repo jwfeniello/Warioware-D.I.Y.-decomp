@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define EnterBooth ov002_021e3198_usa_OpenMenuEntryLayer
 #define QueueCanvasToVramDmaCopy target_01ff87fc
-#define LoadTileResourceAt target_02008fac
+#define CopyWholeTilemap target_02008fac
 #define gNoCallback target_020bfc00
 #define StartMenuZoom target_021eb2c8
 #define SetControlVisibility target_0200ea20
@@ -21,7 +21,7 @@ extern "C" {
 extern int gShopBooth;
 extern MemberCallbackRecord gNoCallback, gShopSteps[];
 void QueueCanvasToVramDmaCopy(CanvasSurface *, int, int, int, int),
-    LoadTileResourceAt(BgLayer *, int, BgLayer *), StartMenuZoom(ShopScene *, int, int, int),
+    CopyWholeTilemap(BgLayer *, int, BgLayer *), StartMenuZoom(ShopScene *, int, int, int),
     SetControlVisibility(SceneList *, int), SetMotionReverse(MenuSprite *, int),
     SetMenuActionButtons(ShopScene *, int, int, MemberCallbackRecord),
     ShowButtonStateAndPlaySound(ShopScene *, int, int, int, int), ChangeView(ShopScene *, int, int),
@@ -39,8 +39,8 @@ extern "C" void EnterBooth(ShopScene *scene, int button) {
   BgLayer *layer = &gBgLayers[3];
   QueueCanvasToVramDmaCopy(&scene->boothImages[gShopBooth], 23, 0, 0, 16384);
   QueueCanvasToVramDmaCopy(&scene->boothImages[gShopBooth], 22, 0, 0, 16384);
-  LoadTileResourceAt(layer, 0, &scene->boothTilemaps[gShopBooth]);
-  LoadTileResourceAt(&gMainBg2, 0, layer);
+  CopyWholeTilemap(layer, 0, &scene->boothTilemaps[gShopBooth]);
+  CopyWholeTilemap(&gMainBg2, 0, layer);
   gScreens[SCREEN_MAIN].layers &= ~SCREEN_LAYER_BG2;
   gScreens[SCREEN_MAIN].layers |= SCREEN_LAYER_BG3;
   StartMenuZoom(scene, 4096, 2048, 1);

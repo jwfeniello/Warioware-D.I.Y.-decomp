@@ -7,7 +7,7 @@
 #define ShowFramePromptText_021fdbf4 ov017_021fdbf4_usa_m2c_sweep_sp2p4_byte
 #define ShowFramePromptText_021fdc40 ov017_021fdc40_usa_m2c_sweep_sp2p4_byte
 #define DrawPromptText target_02038bbc
-#define ClearTopScreenTilemap target_02038c68
+#define MapTitleTextToMainBg2 target_02038c68
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 /* NAMES END */
@@ -17,7 +17,7 @@ typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
 
 void DrawPromptText(GraphicsObjectMenu *, GraphicsSurface *, u8 *);
-void ClearTopScreenTilemap(GraphicsObjectMenu *);
+void MapTitleTextToMainBg2(GraphicsObjectMenu *);
 u8 *GetMessageString(u8 *, s32);
 extern u8 gMessageBank[];
 
@@ -29,42 +29,42 @@ extern u8 gMessageBank[];
 void ShowFrameCopyPrompt(GraphicsObjectMenu *menu) {
     DrawPromptText(menu, &menu->promptImage, GetMessageString(gMessageBank, 0x10000A));
     GRAPHICS_SET_ACTIVE(menu->controlC84, 1);
-    ClearTopScreenTilemap(menu);
+    MapTitleTextToMainBg2(menu);
 }
 
 /* Message 0x10000D. */
 void ShowFrameResizePromptMsg0D(GraphicsObjectMenu *menu) {
     DrawPromptText(menu, &menu->promptImage, GetMessageString(gMessageBank, 0x10000D));
     GRAPHICS_SET_ACTIVE(menu->controlC84, 1);
-    ClearTopScreenTilemap(menu);
+    MapTitleTextToMainBg2(menu);
 }
 
 /* Message 0x100011. */
 void ShowFrameResizePromptMsg11(GraphicsObjectMenu *menu) {
     DrawPromptText(menu, &menu->promptImage, GetMessageString(gMessageBank, 0x100011));
     GRAPHICS_SET_ACTIVE(menu->controlC84, 1);
-    ClearTopScreenTilemap(menu);
+    MapTitleTextToMainBg2(menu);
 }
 
 /* Message 0x10000B. */
 void ShowAnimationSourcePrompt(GraphicsObjectMenu *menu) {
     DrawPromptText(menu, &menu->promptImage, GetMessageString(gMessageBank, 0x10000B));
     GRAPHICS_SET_ACTIVE(menu->controlC84, 1);
-    ClearTopScreenTilemap(menu);
+    MapTitleTextToMainBg2(menu);
 }
 
 /* Message 0x10000C. */
 void ShowAnimationCopyDestPrompt(GraphicsObjectMenu *menu) {
     DrawPromptText(menu, &menu->promptImage, GetMessageString(gMessageBank, 0x10000C));
     GRAPHICS_SET_ACTIVE(menu->controlC84, 1);
-    ClearTopScreenTilemap(menu);
+    MapTitleTextToMainBg2(menu);
 }
 
 /* Message 0x100010. */
 void ShowFramePromptText_021fdbf4(GraphicsObjectMenu *menu) {
     DrawPromptText(menu, &menu->promptImage, GetMessageString(gMessageBank, 0x100010));
     GRAPHICS_SET_ACTIVE(menu->controlC84, 1);
-    ClearTopScreenTilemap(menu);
+    MapTitleTextToMainBg2(menu);
 }
 
 /* Message 0x10000E when `which` is set, else 0x10000F. */
@@ -78,5 +78,5 @@ void ShowFramePromptText_021fdc40(GraphicsObjectMenu *menu, s32 which) {
     }
     DrawPromptText(menu, &menu->promptImage, GetMessageString(gMessageBank, message));
     GRAPHICS_SET_ACTIVE(menu->controlC84, 1);
-    ClearTopScreenTilemap(menu);
+    MapTitleTextToMainBg2(menu);
 }

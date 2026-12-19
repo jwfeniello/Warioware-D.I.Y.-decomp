@@ -7,17 +7,19 @@
 #define DestructDisplayContainer target_02012908
 #define DestructSprite target_02012898
 #define DestructActiveMessage target_02012838
-#define DestroySoundHandle target_02005b70
-#define DestroyMemberAt20 target_0200cd04
+#define DestructSoundPlayer target_02005b70
+#define DestructMotion target_0200cd04
 #define SetControlVisibility target_0200ea20
 #define gSound target_020ca010
+#define vtable_CTitle target_021e3260
+#define vtable_CTitle_021e32d0 target_021e32d0
 #define DestructImageBuffer target_01ff81fc
 #define DestructTilemap target_02008c44
 #define DestructSceneBase target_0203553c
 #define PlayMusicOnce target_02005f30
 #define FreeTitleSceneResources target_021e0f54
 #define OperatorDelete_02002878 target_02002878
-#define ResetMenuSoundState target_02005f8c
+#define StopMusic target_02005f8c
 #define LoadTitlePanelMainBg0 target_021e1058
 #define LoadTitlePanelSubBg0 target_021e10c4
 #define LoadTitlePanelMainBg1 target_021e1130
@@ -32,22 +34,22 @@ typedef unsigned char u8;
 s32 ** DestructActiveMessage(s32 **);
 s32 ** DestructDisplayContainer(s32 **);
 extern s32 gSound;
-/* The vtables: data_ov000_021e3200 (the scene), 021e3260 (its control at
+/* The vtables: vtable_CTitle_021e3200 (the scene), 021e3260 (its control at
  * 0x38), 021e32d0 (the virtual base at 0x983C); 021e2a34 is the table the
  * scene base takes. */
 extern s32 target_021e2a34;
 extern s32 target_021e3200;
-extern s32 target_021e3260;
-extern s32 target_021e32d0;
-s32 DestroySoundHandle(void *);
-s32 DestroyMemberAt20(void *);
+extern s32 vtable_CTitle;
+extern s32 vtable_CTitle_021e32d0;
+s32 DestructSoundPlayer(void *);
+s32 DestructMotion(void *);
 s32 DestructSprite(void *);
 void * DestructImageBuffer(void *);
 void * DestructTilemap(void *);
 void * DestructSceneBase(void *, void *);
 void OperatorDelete_02002878(void *);
 void PlayMusicOnce(void *, s32);
-void ResetMenuSoundState(void *, s32);
+void StopMusic(void *, s32);
 void SetControlVisibility(void *, s32);
 void DestroyArray(void *, s32, s32, void *);
 void FreeTitleSceneResources(void *);
@@ -64,15 +66,15 @@ void SetTitleBrightnessDark(void *, s32, s32);
  * members in reverse order of construction, then the scene base. */
 void * DestructTitleScene(TitleScreen *title) {
     *(s32 **)&title->base.vtable = &target_021e3200;
-    *(s32 **)&title->virtualBaseVtable = &target_021e32d0;
-    *(s32 **)&title->base.control.vtable = &target_021e3260;
+    *(s32 **)&title->virtualBaseVtable = &vtable_CTitle_021e32d0;
+    *(s32 **)&title->base.control.vtable = &vtable_CTitle;
     FreeTitleSceneResources(title);
     DestructActiveMessage((s32 **)&title->captions[1]);
     DestructActiveMessage((s32 **)&title->captions[0]);
-    DestroySoundHandle(title->fade.sound);
-    DestroyMemberAt20(title->fade.motion);
-    DestroySoundHandle(title->widget.sound);
-    DestroyMemberAt20(title->widget.motion);
+    DestructSoundPlayer(title->fade.sound);
+    DestructMotion(title->fade.motion);
+    DestructSoundPlayer(title->widget.sound);
+    DestructMotion(title->widget.motion);
     DestroyArray(title->logo, 1, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer((s32 **)&title->logoList);
     DestroyArray(title->particles, TITLE_PARTICLES, sizeof(SceneSprite), DestructSprite);
@@ -88,15 +90,15 @@ void * DestructTitleScene(TitleScreen *title) {
 /* The deleting destructor: the same, then frees the scene. */
 void * DeleteTitleScene(TitleScreen *title) {
     *(s32 **)&title->base.vtable = &target_021e3200;
-    *(s32 **)&title->virtualBaseVtable = &target_021e32d0;
-    *(s32 **)&title->base.control.vtable = &target_021e3260;
+    *(s32 **)&title->virtualBaseVtable = &vtable_CTitle_021e32d0;
+    *(s32 **)&title->base.control.vtable = &vtable_CTitle;
     FreeTitleSceneResources(title);
     DestructActiveMessage((s32 **)&title->captions[1]);
     DestructActiveMessage((s32 **)&title->captions[0]);
-    DestroySoundHandle(title->fade.sound);
-    DestroyMemberAt20(title->fade.motion);
-    DestroySoundHandle(title->widget.sound);
-    DestroyMemberAt20(title->widget.motion);
+    DestructSoundPlayer(title->fade.sound);
+    DestructMotion(title->fade.motion);
+    DestructSoundPlayer(title->widget.sound);
+    DestructMotion(title->widget.motion);
     DestroyArray(title->logo, 1, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer((s32 **)&title->logoList);
     DestroyArray(title->particles, TITLE_PARTICLES, sizeof(SceneSprite), DestructSprite);
@@ -139,6 +141,6 @@ void ShowTitle(TitleScreen *title) {
     title->unknown982D = 0;
     SetTitleBrightnessDark(title, 0x13, 0);
     title->sequence.next = TITLE_STEP_TITLE_PANELS;
-    ResetMenuSoundState(&gSound, 0);
+    StopMusic(&gSound, 0);
     PlayMusicOnce(&gSound, 0x14E);
 }

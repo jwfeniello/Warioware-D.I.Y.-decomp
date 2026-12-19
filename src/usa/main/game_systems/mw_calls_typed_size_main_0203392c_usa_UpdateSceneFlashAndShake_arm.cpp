@@ -4,14 +4,14 @@
 #define LightenPaletteColors target_02007c60
 #define LoadPaletteData target_02007a08
 #define LoadMicrogameDisplayPalettes target_02034480
-#define LoadPaletteResourceAt target_02007a24
+#define CopyPalette target_02007a24
 /* NAMES END */
 #include "wwdiy/microgame_engine.h"
 #include "wwdiy/microgame_play.h"
 extern "C" {
 // GetPaletteIndexForTarget turns VRAM target flags into a gPalettes index.
 int GetPaletteIndexForTarget(int);
-void LoadPaletteResourceAt(PaletteBuffer *, int, u8 *),
+void CopyPalette(PaletteBuffer *, int, u8 *),
     // (palette, first colour, count, source palette resource, amount)
     LightenPaletteColors(PaletteBuffer *, int, int, u8 *, int),
     // (palette, byte offset, source colours, source byte offset, bytes)

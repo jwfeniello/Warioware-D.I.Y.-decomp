@@ -6,12 +6,15 @@
 #define DestructTilemap target_02008c44
 #define DestructSprite target_02012898
 #define DestructDisplayContainer target_02012908
-#define DestroySoundHandle target_02005b70
+#define DestructSoundPlayer target_02005b70
 #define ReleaseMakerResources target_021e18f4
 #define DestructKeyboard target_0203aa6c
 #define DestructMask target_02045da8
 #define DestructEventProc target_02046c20
-#define DestroyMemberAt20 target_0200cd04
+#define vtable_CGTHome_021ed6e0 target_021ed6e0
+#define vtable_CGTHome target_021ed740
+#define vtable_CGTHome_021ed7b0 target_021ed7b0
+#define DestructMotion target_0200cd04
 #define DestructDisplayButton target_020129c0
 #define DestructRadioButtonContainer target_02012a18
 #define DestructSavingWindow target_0203a420
@@ -29,11 +32,11 @@ s32 ** DestructMask(s32 **);
 s32 ** DestructEventProc(s32 **);
 /* The vtables (see ConstructMicrogameMaker). */
 extern s32 target_021ed184;
-extern s32 target_021ed6e0;
-extern s32 target_021ed740;
-extern s32 target_021ed7b0;
-s32 DestroySoundHandle(void *);
-s32 DestroyMemberAt20(void *);
+extern s32 vtable_CGTHome_021ed6e0;
+extern s32 vtable_CGTHome;
+extern s32 vtable_CGTHome_021ed7b0;
+s32 DestructSoundPlayer(void *);
+s32 DestructMotion(void *);
 s32 DestructSprite(void *);
 s32 DestructDisplayButton(void *);
 s32 DestructRadioButtonContainer(void *);
@@ -54,14 +57,14 @@ void ReleaseMakerResources(void *);
  * resources (ReleaseMakerResources) and destroys every member in
  * the reverse order of ConstructMicrogameMaker, then the scene base. */
 void * DestructMicrogameMaker(MicrogameMaker *scene) {
-    scene->base.vtable = &target_021ed6e0;
-    scene->vtable29EAC = &target_021ed7b0;
-    scene->base.control.vtable = &target_021ed740;
+    scene->base.vtable = &vtable_CGTHome_021ed6e0;
+    scene->vtable29EAC = &vtable_CGTHome_021ed7b0;
+    scene->base.control.vtable = &vtable_CGTHome;
     ReleaseMakerResources(scene);
     DestructKeyboard((s32 **)&scene->textEditor);
     DestructEventProc((s32 **)scene->scriptPanel);
-    DestroySoundHandle(scene->fade.sound);
-    DestroyMemberAt20(scene->fade.motion);
+    DestructSoundPlayer(scene->fade.sound);
+    DestructMotion(scene->fade.motion);
     DestructMask((s32 **)scene->sceneText);
     DestructSprite(&scene->scriptSprite);
     DestructSavingWindow(scene->promptSprite);
@@ -99,10 +102,10 @@ void * DestructMicrogameMaker(MicrogameMaker *scene) {
     DESTROY_WIDGETS(gameButtons, gameButtonList);
     DestroyArray(scene->tabButtons, MAKER_TABS, sizeof(MakerButton), DestructDisplayButton);
     DestructRadioButtonContainer(&scene->tabGroup);
-    DestroySoundHandle(scene->drumSound);
-    DestroyArray(scene->trackSounds, 4, 8, DestroySoundHandle);
-    DestroySoundHandle(scene->sound2864);
-    DestroySoundHandle(scene->sound);
+    DestructSoundPlayer(scene->drumSound);
+    DestroyArray(scene->trackSounds, 4, 8, DestructSoundPlayer);
+    DestructSoundPlayer(scene->sound2864);
+    DestructSoundPlayer(scene->sound);
     DestroyArray(scene->blinkTilemaps, 2, sizeof(MakerTilemap), DestructTilemap);
     DestructTilemap(&scene->refundTiles);
     DestructTilemap(&scene->spendTiles);
@@ -132,14 +135,14 @@ void * DestructMicrogameMaker(MicrogameMaker *scene) {
 
 /* The deleting destructor: DestructMicrogameMaker, then frees the scene. */
 void * DeleteMicrogameMaker(MicrogameMaker *scene) {
-    scene->base.vtable = &target_021ed6e0;
-    scene->vtable29EAC = &target_021ed7b0;
-    scene->base.control.vtable = &target_021ed740;
+    scene->base.vtable = &vtable_CGTHome_021ed6e0;
+    scene->vtable29EAC = &vtable_CGTHome_021ed7b0;
+    scene->base.control.vtable = &vtable_CGTHome;
     ReleaseMakerResources(scene);
     DestructKeyboard((s32 **)&scene->textEditor);
     DestructEventProc((s32 **)scene->scriptPanel);
-    DestroySoundHandle(scene->fade.sound);
-    DestroyMemberAt20(scene->fade.motion);
+    DestructSoundPlayer(scene->fade.sound);
+    DestructMotion(scene->fade.motion);
     DestructMask((s32 **)scene->sceneText);
     DestructSprite(&scene->scriptSprite);
     DestructSavingWindow(scene->promptSprite);
@@ -177,10 +180,10 @@ void * DeleteMicrogameMaker(MicrogameMaker *scene) {
     DESTROY_WIDGETS(gameButtons, gameButtonList);
     DestroyArray(scene->tabButtons, MAKER_TABS, sizeof(MakerButton), DestructDisplayButton);
     DestructRadioButtonContainer(&scene->tabGroup);
-    DestroySoundHandle(scene->drumSound);
-    DestroyArray(scene->trackSounds, 4, 8, DestroySoundHandle);
-    DestroySoundHandle(scene->sound2864);
-    DestroySoundHandle(scene->sound);
+    DestructSoundPlayer(scene->drumSound);
+    DestroyArray(scene->trackSounds, 4, 8, DestructSoundPlayer);
+    DestructSoundPlayer(scene->sound2864);
+    DestructSoundPlayer(scene->sound);
     DestroyArray(scene->blinkTilemaps, 2, sizeof(MakerTilemap), DestructTilemap);
     DestructTilemap(&scene->refundTiles);
     DestructTilemap(&scene->spendTiles);

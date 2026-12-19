@@ -9,17 +9,17 @@
 #define SlideEditorControl_02203174 target_02203174
 #define ClearEditorControlsDirtyFlag target_022036c0
 #define ReadRuleBits target_0202d690
-#define ClampUnsigned_021e389c target_021e389c
+#define ClampRuleValue target_021e389c
 #define gSaveWriteRecord target_021cb850
 #define ShowButtonStateAndPlaySound target_02037bd4
-#define CloseEditorPopupWithSound target_02201864
+#define RemoveEditorDrawnArea target_02201864
 #define RefreshEditorObjectToolbar target_021fd5b0
 #define StartMotionDelay target_0200f274
 #define SetEditorBlendMode2 target_02204444
 #define SlideEditorControl_022030bc target_022030bc
 #define ReturnMessageBar target_02039864
 #define PlaySoundEffect target_02005ba4
-#define StopSoundHandle_02005be0 target_02005be0
+#define StopSoundPlayer target_02005be0
 #define CountRuleConditions target_0202dde8
 #define CountRuleActions target_0202de40
 #define GetEditorToolbarOffset target_02203634
@@ -43,7 +43,7 @@ extern MemberFn gNoCallback;
 extern u8 gMicrogameEditorCallbacks[];
 extern u8 *gSaveWriteRecord;
 void ShowButtonStateAndPlaySound(u8 *o, u32 a1, int a2, int a3, int a4);
-void CloseEditorPopupWithSound(u8 *o);
+void RemoveEditorDrawnArea(u8 *o);
 void RefreshEditorObjectToolbar(u8 *o, int a, int b, int c);
 void SetMotionReverse(u8 *p, int v);
 void StartMotionDelay(u8 *p, int v);
@@ -53,14 +53,14 @@ void SlideEditorControl_02203174(u8 *o, u32 p, int v);
 void SlideEditorControl_022030bc(u8 *o, u32 p, int v);
 void ReturnMessageBar(u8 *o);
 void PlaySoundEffect(u8 *p, int v);
-void StopSoundHandle_02005be0(u8 *p, int v);
+void StopSoundPlayer(u8 *p, int v);
 void WriteRuleBits(u8 *p, int a, int b, int c);
 int CountRuleConditions(u8 *p);
 int CountRuleActions(u8 *p);
 void ClearEditorControlsDirtyFlag(u8 *o);
 void PositionEditorPanel_0220421c(u8 *o, MemberFn fn);
 u32 ReadRuleBits(u8 *p, int a, int b);
-int ClampUnsigned_021e389c(u32 v, int a, int b);
+int ClampRuleValue(u32 v, int a, int b);
 int GetEditorToolbarOffset(u8 *o);
 void MoveDisplayObjectTo(u8 *p, int a, int b, int c, int d);
 void PlayMotionWithCallback(u8 *p, int a, MemberFn fn);
@@ -75,6 +75,10 @@ void ResetEditorIdleTimer(u8 *o);
 #define CLEAR_BIT0(off) (B(off) &= ~1)
 #define SLOT_ENTRY(base) (gSaveWriteRecord + 0xbb89 + W(0x2b768) * 0x2d0 + W(0x2b76c) * 0x78)
 
+/* Press handler of Back and Cancel. On an area question it only removes the
+ * area drawn. Otherwise it slides the open panel away, drops a condition or
+ * action that was begun and not finished, and hides the buttons of the
+ * question; StepBackEditorRuleWizard then opens the one before. */
 extern "C" void PressEditorSetupBack(u8 *o, u32 a1)
 {
     ShowButtonStateAndPlaySound(o, a1, 0, 1, 0);
@@ -86,7 +90,7 @@ extern "C" void PressEditorSetupBack(u8 *o, u32 a1)
     case 0x2d:
     case 0x33:
         if (B(0x2b82c) != 0) {
-            CloseEditorPopupWithSound(o);
+            RemoveEditorDrawnArea(o);
             return;
         }
         break;
@@ -139,7 +143,7 @@ extern "C" void PressEditorSetupBack(u8 *o, u32 a1)
 
     if (STATE == 0)
         PlaySoundEffect(o + 0x29d8, 6);
-    StopSoundHandle_02005be0(o + 0x29e0, 0);
+    StopSoundPlayer(o + 0x29e0, 0);
 
     st = STATE;
     u8 *rows = o + 0x2b7a0;
@@ -217,9 +221,9 @@ extern "C" void PressEditorSetupBack(u8 *o, u32 a1)
         break;
     case 4: case 59: case 63: {
         PositionEditorPanel_0220421c(o, gNoCallback);
-        int r = ClampUnsigned_021e389c(ReadRuleBits(rows + row, 0, 4), 0, 7);
+        int r = ClampRuleValue(ReadRuleBits(rows + row, 0, 4), 0, 7);
         if (r == 1) {
-            if (ClampUnsigned_021e389c(ReadRuleBits(rows + row, 4, 4), 0, 5) == 1)
+            if (ClampRuleValue(ReadRuleBits(rows + row, 4, 4), 0, 5) == 1)
                 CLEAR_BIT0(0xeddc);
         } else if (r == 3) {
             CLEAR_BIT0(0xef4c);

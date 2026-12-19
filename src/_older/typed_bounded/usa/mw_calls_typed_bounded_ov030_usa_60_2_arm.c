@@ -1,11 +1,14 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWCi_FriendInit ov030_0221908c_usa_typed_bounded
+/* NAMES END */
 typedef unsigned int u32;
 typedef unsigned char u8;
 
 extern u8 target_02252a08[];
 extern void target_02244fd0();
 
-void  ov030_0221908c_usa_typed_bounded(int *a1, int *a2, void *a3, int a4, int a5)
+void  DWCi_FriendInit(int *a1, int *a2, void *a3, int a4, int a5)
 {
   int v5; 
   int v6; 

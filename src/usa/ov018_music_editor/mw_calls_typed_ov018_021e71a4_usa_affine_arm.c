@@ -5,7 +5,7 @@
 #define gMusicEditPatternIndex target_021a2bac
 #define gMusicEditSong target_021a2c50
 #define GetMessageString target_0200c3cc
-#define SetPromptTextImmediate target_02039814
+#define ShowBarTextThenDefault target_02039814
 #define CopySoundTrackIcon target_021dee6c
 #define UploadDrumPreviewTiles target_021def24
 #define SetSoundEditorPanelFlags_021e6f48 target_021e6f48
@@ -21,7 +21,7 @@ extern s32 gMusicEditPatternIndex;
 extern s32 gMusicEditTrack;
 extern MusicSong *gMusicEditSong;
 s8 *GetMessageString(s32 *, s32);
-void SetPromptTextImmediate(void *, s32);
+void ShowBarTextThenDefault(void *, s32);
 void CopySoundTrackIcon(MusicInstrumentPicker *, MusicWidget *);
 void UploadDrumPreviewTiles(MusicInstrumentPicker *);
 void SetSoundEditorPanelFlags_021e6f48(void *, s32);
@@ -45,6 +45,6 @@ void CommitTrackInstrumentSelection(NoteEditor *editor) {
     } else {
         isRhythm = 0;
     }
-    SetPromptTextImmediate(editor, (s32)GetMessageString(&gMessageBank, isRhythm + 0x130040));
+    ShowBarTextThenDefault(editor, (s32)GetMessageString(&gMessageBank, isRhythm + 0x130040));
     SetSoundEditorPanelFlags_021e6f48(editor, 0);
 }

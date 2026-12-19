@@ -3,7 +3,7 @@
 #define UpdateGraphicsEditorFrame ov017_021e30ac_usa_Function
 #define SetEntryAnimation target_02011960
 #define gGraphicsEditTarget target_021a2c94
-#define StopSoundHandle_02005be0 target_02005be0
+#define StopSoundPlayer target_02005be0
 #define gScreens target_020c94f4
 #define _s32_div_f target_020b3f68
 #define DrawDashedCanvasRectangle target_02013820
@@ -42,6 +42,7 @@
 #define UpdateCanvasZoom target_021f15a0
 #define CountDownIdleTimer target_02039d1c
 #define IncrementCounter target_02039d4c
+#define UpdateGraphicsEditorFrame_data_021ff8d4 target_021ff8d4
 #define gGraphicsEditFrame target_021a2c88
 /* NAMES END */
 typedef unsigned int u32;
@@ -61,7 +62,7 @@ extern "C" void OnGraphicsCanvasTouchDrag(...);
 extern "C" void UpdateCanvasEdgeScroll(...);
 extern "C" void SetEntryAnimation(...);
 extern "C" void PlaySoundOnce(...);
-extern "C" void StopSoundHandle_02005be0(...);
+extern "C" void StopSoundPlayer(...);
 extern "C" void ClampCanvasScrollAndUpdateArrows(...);
 extern "C" void DrawSelectionFrame(...);
 extern "C" void ClampS8_021e4680(...);
@@ -90,7 +91,7 @@ extern "C" u8 gKeyInput[];
 extern "C" u8 gSaveManagerHigh[];
 extern "C" u8 gTouchInput[];
 extern "C" u8 gScreens[];
-extern "C" u16 target_021ff8d4[];
+extern "C" u16 UpdateGraphicsEditorFrame_data_021ff8d4[];
 extern "C" s32 gGraphicsEditTarget;
 extern "C" s32 gGraphicsEditObject;
 extern "C" s32 gGraphicsEditFrame;
@@ -226,9 +227,14 @@ struct Self {
         if (L.v == (hi))                                                      \
             SetEntryAnimation(P + (btn_hi), 0, 2);                            \
         if (L.v == (lo) || L.v == (hi))                                         \
-            StopSoundHandle_02005be0(P + 0x2b84, 0);                                 \
+            StopSoundPlayer(P + 0x2b84, 0);                                 \
     } while (0)
 
+/* Vtable slot 5, every frame: scrolls the canvas with the D-pad or the A,
+ * B, X and Y buttons, the scroll arrows and a drag over the edge, runs the
+ * buttons and the canvas control, puts the zoom forward and redraws the
+ * shown picture with what lies under it (guide, previous cel or
+ * background). */
 extern "C" void UpdateGraphicsEditorFrame(void *self, s32 a1, s32 a2, u32 a3)
 {
     Self *S = (Self *)self;
@@ -353,7 +359,7 @@ extern "C" void UpdateGraphicsEditorFrame(void *self, s32 a1, s32 a2, u32 a3)
             c != ((S->bit3_bbd8) ? 1 : 0) || d != ((S->bit3_ba68) ? 1 : 0))
             DrawSelectionFrame(self);
         if (oldx == (S->f_1dd64) && oldy == (S->f_1dd68))
-            StopSoundHandle_02005be0(P + 0x2b7c, 0);
+            StopSoundPlayer(P + 0x2b7c, 0);
 
         if (gGraphicsEditTarget == 1) {
             if ((S->f_1dde4) != 0) {
@@ -373,7 +379,7 @@ extern "C" void UpdateGraphicsEditorFrame(void *self, s32 a1, s32 a2, u32 a3)
                 if (L.v2 == 0x40)
                     SetEntryAnimation(P + 0xd390, 0, 2);
                 if (L.v2 == -0x40 || L.v2 == 0x40)
-                    StopSoundHandle_02005be0(P + 0x2b84, 0);
+                    StopSoundPlayer(P + 0x2b84, 0);
             }
             if ((S->f_1dde4) != 0 || (S->f_1dde8) != 0)
                 CopyBackgroundUnderObject(self);
@@ -388,7 +394,7 @@ extern "C" void UpdateGraphicsEditorFrame(void *self, s32 a1, s32 a2, u32 a3)
                 SprayCanvasBrush(SRC_LAYER(GIDX), (S->f_1dda8), (S->f_1ddac), 0);
                 r3v = 0;
             } else {
-                StopSoundHandle_02005be0(P + 0x2b6c, 0);
+                StopSoundPlayer(P + 0x2b6c, 0);
             }
         } else if (state == 0x13) {
             u8 *obj = P + 0x1b970;
@@ -399,7 +405,7 @@ extern "C" void UpdateGraphicsEditorFrame(void *self, s32 a1, s32 a2, u32 a3)
                 SprayCanvasBrush(SRC_LAYER(GIDX), (S->f_1dda8), (S->f_1ddac), t);
                 r3v = t;
             } else {
-                StopSoundHandle_02005be0(P + 0x2b6c, 0);
+                StopSoundPlayer(P + 0x2b6c, 0);
             }
         }
     }
@@ -484,7 +490,7 @@ extern "C" void UpdateGraphicsEditorFrame(void *self, s32 a1, s32 a2, u32 a3)
         u32 hs;
         s32 x, y;
         BlitCanvasBrush(LAYER(GIDX), (S->f_1dda8), (S->f_1ddac), GIDX);
-        hs = target_021ff8d4[(S->f_1de38)] >> 1;
+        hs = UpdateGraphicsEditorFrame_data_021ff8d4[(S->f_1de38)] >> 1;
         y = (S->f_1ddac);
         x = (S->f_1dda8);
         DrawDashedCanvasRectangle(LAYER(GIDX), x - hs - 1, y - hs - 1, x + hs, y + hs, 1, 0xc, &L.frame);
@@ -581,13 +587,13 @@ extern "C" void UpdateGraphicsEditorFrame(void *self, s32 a1, s32 a2, u32 a3)
         if (*GetTouchHistoryEntry(gTouchInput, 0) == a0) {
             u16 a1 = GetTouchHistoryEntry(gTouchInput, 0xc)[1];
             if (GetTouchHistoryEntry(gTouchInput, 0)[1] == a1)
-                StopSoundHandle_02005be0(P + 0x2b74, 0);
+                StopSoundPlayer(P + 0x2b74, 0);
         }
     }
     {
         u8 *obj = P + 0x1b970;
         if (VFN(obj, 0x2c)(obj) == 0)
-            StopSoundHandle_02005be0(P + 0x2b74, 0);
+            StopSoundPlayer(P + 0x2b74, 0);
     }
     DrawNextMessageGlyph(self);
     UpdatePromptPaletteCycle(self, 0x20, VBASE_1C());

@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define IsPlayIntroSkipped ov020_021e4870_usa_early_reads
 #define gKeyInput target_020c975c
-#define IsTouchDown target_020059d8
+#define WasTouchPressed target_020059d8
 #define gTouchInput target_020c97d8
 /* NAMES END */
 #include "wwdiy/microgame_play.h"
@@ -19,7 +19,7 @@ typedef struct ButtonState {
 } ButtonState;
 extern ButtonState gKeyInput;
 extern u8 gSaveMenuEntryState[BLENDER_STAGES];
-extern u8 IsTouchDown(u8 *touch);
+extern u8 WasTouchPressed(u8 *touch);
 
 #define BUTTON_A 1
 /* SaveRecord.stageState of a cleared entry. */
@@ -28,7 +28,7 @@ extern u8 IsTouchDown(u8 *touch);
 /* Whether the player skips an intro (the set intro and the two intro
  * steps call it). Skipping is allowed once the menu entry gPlayRoundRule
  * is cleared, or in the sets of saved games (PLAY_SET_SAVED_FIRST-LAST);
- * then a touch (IsTouchDown) or the A button skips. */
+ * then a touch (WasTouchPressed) or the A button skips. */
 int IsPlayIntroSkipped(void)
 {
   unsigned buttons;
@@ -45,7 +45,7 @@ int IsPlayIntroSkipped(void)
       return 0;
     }
   }
-  if (IsTouchDown(gTouchInput) != 0) {
+  if (WasTouchPressed(gTouchInput) != 0) {
     return 1;
   }
   if (gKeyInput.enabled) buttons = gKeyInput.pressed; else buttons = 0;

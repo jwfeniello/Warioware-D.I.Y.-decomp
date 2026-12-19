@@ -1,10 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AckMpSendWindow main_0201c868_usa_m2cvirtual
-#define ComputeChannelMask target_0201c684
+#define GetMpDestMask target_0201c684
 /* NAMES END */
 #include "wwdiy/multiplayer.h"
 
-extern "C" unsigned ComputeChannelMask(MpSRMgr *, unsigned destMask, unsigned doneMask);
+extern "C" unsigned GetMpDestMask(MpSRMgr *, unsigned destMask, unsigned doneMask);
 
 /* The AIDs in `aidMask` confirmed `window` of `sender`. Confirmations for
  * another window are ignored. If the sender has more to send it moves on
@@ -17,7 +17,7 @@ extern "C" void AckMpSendWindow(MpSRMgr *manager, MpSendHandle *sender,
     }
     if (MP_VIRTUALS(sender)->hasDataToSend() == 0) {
         sender->windowAckMask = sender->windowAckMask | aidMask;
-        if (!(~sender->windowAckMask & ComputeChannelMask(manager, sender->destMask, sender->base.doneMask))) {
+        if (!(~sender->windowAckMask & GetMpDestMask(manager, sender->destMask, sender->base.doneMask))) {
             sender->base.finished = 1;
         }
         return;

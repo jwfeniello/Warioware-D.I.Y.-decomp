@@ -1,19 +1,17 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DecrementChannelTimers main_0201b520_usa_typed
+#define CountDownMpRecordDelays main_0201b520_usa_typed
 /* NAMES END */
-typedef unsigned int u32;
-typedef unsigned short u16;
+#include "wwdiy/multiplayer_calls.h"
 
-void  DecrementChannelTimers(void *a1)
+/* Once a frame: counts down the delay of every record that waits to be
+ * sent. */
+void CountDownMpRecordDelays(MpSRMgr *manager)
 {
-  unsigned int i; 
-  int v2; 
+  unsigned int i;
 
-  for ( i = 0; i < *((u32 *)a1 + 555); ++i )
-  {
-    v2 = *((u32 *)a1 + i + 491);
-    if ( *(u16 *)(v2 + 18) != 0 )
-      --*(u16 *)(v2 + 18);
+  for (i = 0; i < manager->queueCount; ++i) {
+    MpRecord *record = manager->queue[i];
+    if (record->delay != 0)
+      --record->delay;
   }
 }
-

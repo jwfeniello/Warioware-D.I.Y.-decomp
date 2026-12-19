@@ -1,16 +1,16 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define QueueCloseChannelRecord main_0201bc50_usa_QueueCloseChannelRecord
-#define ClearChannelRecord target_0201b554
+#define ClearMpRecord target_0201b554
 #define EnqueueChannelRecord target_0201b9c4
-#define FindChannelSlotById target_0201bf60
+#define FindMpSenderOfRecord target_0201bf60
 #define RemoveQueuedRecord target_0201bfc8
 /* NAMES END */
 #include "wwdiy/multiplayer.h"
 extern "C" {
-void ClearChannelRecord(MpSRMgr *, MpRecord *),
+void ClearMpRecord(MpSRMgr *, MpRecord *),
     EnqueueChannelRecord(MpSRMgr *, MpRecord *);
 /* the record sender currently sending `record`, if any */
-int FindChannelSlotById(MpSRMgr *, MpRecord *);
+int FindMpSenderOfRecord(MpSRMgr *, MpRecord *);
 /* removes a record from the queue */
 void RemoveQueuedRecord(MpSRMgr *, MpRecord *);
 }
@@ -20,7 +20,7 @@ void RemoveQueuedRecord(MpSRMgr *, MpRecord *);
  * record with the receiver's tag is queued to its peer. */
 extern "C" void QueueCloseChannelRecord(MpSRMgr *manager, MpRecvHandle *receiver) {
   MpRecord record;
-  ClearChannelRecord(manager, &record);
+  ClearMpRecord(manager, &record);
   record.kind = MP_RECORD_CLOSE;
   record.aid = receiver->aid;
   MP_RECORD_TAG(&record) = receiver->tag;
@@ -28,7 +28,7 @@ extern "C" void QueueCloseChannelRecord(MpSRMgr *manager, MpRecvHandle *receiver
     MpRecord *queued = manager->queue[i];
     if (queued->kind == MP_RECORD_OPEN && queued->aid == record.aid &&
         MP_RECORD_TAG(queued) == MP_RECORD_TAG(&record) &&
-        !FindChannelSlotById(manager, queued)) {
+        !FindMpSenderOfRecord(manager, queued)) {
       RemoveQueuedRecord(manager, queued);
       return;
     }

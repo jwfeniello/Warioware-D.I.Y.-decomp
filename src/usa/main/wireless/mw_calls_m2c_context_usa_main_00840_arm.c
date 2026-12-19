@@ -1,36 +1,31 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define MarkChannelPeerActive main_0201de24_usa_context
-#define ResetChannelFlags main_0201ea30_usa_context
-#define ClearChannelCounters target_0201ea74
-#define GetChannelSlotState target_0201f214
+#define DismissMpChild main_0201de24_usa_context
+#define ResetMpChildState main_0201ea30_usa_context
+#define IsMpAidConnected target_0201f214
+#define ClearMpFoundParents target_0201ea74
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/multiplayer_calls.h"
 
- ClearChannelCounters();
-extern s32 GetChannelSlotState();
+int IsMpAidConnected(MpMgr *session, unsigned aid);
 
-void MarkChannelPeerActive(void *arg0, s32 arg1) {
-    void *temp_r0;
-
-    if (arg1 == 0) {
+/* Parent: marks a connected child to be told that the session is over (an
+ * MP_RECORD_2 record, sent by WirelessUpdate). */
+void DismissMpChild(MpMgr *session, unsigned aid)
+{
+    if (aid == MP_PARENT_AID) {
         return;
     }
-    if (GetChannelSlotState((s32) arg0, (u32) arg1) == 0) {
+    if (IsMpAidConnected(session, aid) == 0) {
         return;
     }
-    temp_r0 = M2C_FIELD(arg0, void **, 0x1750);
-    M2C_FIELD(temp_r0, u16 *, 0x1518) = (u16) (M2C_FIELD(temp_r0, u16 *, 0x1518) | (1 << arg1));
+    session->srMgr->peerBits |= 1 << aid;
 }
 
-void ResetChannelFlags(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x1C90) = 0;
-    M2C_FIELD(arg0, s8 *, 0x1C91) = 0;
-    M2C_FIELD(arg0, s8 *, 0x1C92) = 0;
-    ClearChannelCounters((s32) arg0);
+/* Child: no reconnecting under way, no parents found. */
+void ResetMpChildState(MpMgr *session)
+{
+    session->reconnecting = 0;
+    session->reconnectRequested = 0;
+    session->field1C92 = 0;
+    ClearMpFoundParents(session);
 }
-

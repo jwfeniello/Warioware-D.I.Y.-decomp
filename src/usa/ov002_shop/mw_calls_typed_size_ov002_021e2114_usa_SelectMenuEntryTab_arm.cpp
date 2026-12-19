@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectMenuEntryTab ov002_021e2114_usa_SelectMenuEntryTab
 #define PushShownMotionKeyframe target_0200d75c
-#define PlayEntrySoundEffect_021e66b0 target_021e66b0
+#define PlayShopButtonSound target_021e66b0
 #define MoveDisplayObjectToObject target_0200f144
 #define SetEntryAnimation target_02011960
 #define PlaceDisplayObjectAt target_0200ef78
@@ -16,7 +16,7 @@ typedef unsigned char u8;
 extern "C" {
 extern MemberCallbackRecord gShopSteps[];
 extern int gShopShelfPage, gShopSlot;
-void PlayEntrySoundEffect_021e66b0(ShopScene *, MenuSprite *, int), MoveDisplayObjectToObject(MenuSprite *, MenuSprite *, int, int),
+void PlayShopButtonSound(ShopScene *, MenuSprite *, int), MoveDisplayObjectToObject(MenuSprite *, MenuSprite *, int, int),
     SetEntryAnimation(MenuSprite *, int, int), PlaceDisplayObjectAt(MenuSprite *, MenuSprite *),
     ClearMotion(u8 *), PushShownMotionKeyframe(u8 *, int, int, int, int, int),
     RefreshRankingTabs(ShopScene *, int), DrawSalesRanking(ShopScene *);
@@ -32,7 +32,7 @@ void PlayEntrySoundEffect_021e66b0(ShopScene *, MenuSprite *, int), MoveDisplayO
 extern "C" void SelectMenuEntryTab(ShopScene *scene, MenuSprite *tab) {
   if (gShopShelfPage == tab->id)
     return;
-  PlayEntrySoundEffect_021e66b0(scene, tab, 0);
+  PlayShopButtonSound(scene, tab, 0);
   gShopShelfPage = tab->id;
   gShopSlot = 0;
   MoveDisplayObjectToObject(&scene->tabSprites[6], tab, 8, 4);

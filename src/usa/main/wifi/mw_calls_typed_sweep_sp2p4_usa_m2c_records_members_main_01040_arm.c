@@ -2,37 +2,26 @@
 #define OnFriendDeleted main_02024664_usa_m2c_records_members_sweep_sp2p4_natural
 #define TransferAssertFailed target_02020b8c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-#define NULL 0
+#include "wwdiy/transfer_calls.h"
 
-struct Data_ClearNetworkBuffer_arg2 {
-    u8 padding_0[2];
-    u8 field_2;
-    u8 field_3;
-    u8 padding_4[124];
-    u32 * field_80;
-    u8 padding_84[8];
-    s32 field_8c;
-};
-void TransferAssertFailed(s32);
-
-void OnFriendDeleted(s32 arg0, s32 arg1, struct Data_ClearNetworkBuffer_arg2 *arg2) {
-    if (arg2->field_80 == NULL) {
+/* DWC's callback when the login merged two entries for the same friend:
+ * entry `index` was deleted, entry `keptIndex` stays. Notes that in
+ * friendOrder and has the list saved. */
+void OnFriendDeleted(int index, int keptIndex, TransferWorker *worker)
+{
+    if (worker->friendOrder == 0) {
         TransferAssertFailed(0x16D7);
     }
-    if ((arg0 < 0) || (arg0 >= (s32) arg2->field_8c)) {
+    if (index < 0 || index >= (int)worker->friendCount) {
         TransferAssertFailed(0x16D8);
     }
-    if ((arg1 < 0) || (arg1 >= (s32) arg2->field_8c)) {
+    if (keptIndex < 0 || keptIndex >= (int)worker->friendCount) {
         TransferAssertFailed(0x16D9);
     }
-    if (arg0 != arg2->field_80[arg0]) {
+    if (index != worker->friendOrder[index]) {
         TransferAssertFailed(0x16DC);
     }
-    arg2->field_80[arg0] = (u32) arg1;
-    arg2->field_2 = 1;
-    arg2->field_3 = 1;
+    worker->friendOrder[index] = keptIndex;
+    worker->userDataDirty = 1;
+    worker->userDataDirtyChanged = 1;
 }
-

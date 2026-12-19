@@ -1,90 +1,61 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define QueueChannelEventRecord main_0201bd80_usa_m2c_sweep_sp2p4_frame_18_s
-#define EnqueueChannelPacketRecord main_0201bde8_usa_m2c_sweep_sp2p4_frame_16_s
-#define QueueChannelCommandRecord main_0201be58_usa_m2c_sweep_sp2p4_frame_18_s
-#define ContainsMessage target_0201b97c
+#define QueueMpResendRecord main_0201bd80_usa_m2c_sweep_sp2p4_frame_18_s
+#define QueueMpWindowDoneRecord main_0201bde8_usa_m2c_sweep_sp2p4_frame_16_s
+#define QueueMpWindowReplyRecord main_0201be58_usa_m2c_sweep_sp2p4_frame_18_s
+#define ClearMpRecord target_0201b554
+#define IsMpRecordQueued target_0201b97c
 #define EnqueueChannelRecord target_0201b9c4
-#define ClearChannelRecord target_0201b554
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/multiplayer_calls.h"
 
-extern s32 ContainsMessage();
-extern s32 EnqueueChannelRecord();
-void ClearChannelRecord();
+/* Receiver to sender: a packet is missing, go back to the one this receiver
+ * waits for. Not sent while the same request still waits. */
+void QueueMpResendRecord(MpSRMgr *manager, MpRecvHandle *receiver)
+{
+    MpRecord record;
 
-void QueueChannelEventRecord(s32 *arg0, void *arg1) {
-    struct {
-        u8 sp0;
-        u8 pad_1[3];
-        s32 sp4;
-        s8 sp8;
-        u8 pad_9[3];
-        s32 spC;
-        s8 sp10;
-        u8 pad_11[7];
-    } frame;
-
-    ClearChannelRecord(arg0, (s32) &frame.sp0);
-    frame.sp0 = 8;
-    frame.sp10 = (s8) M2C_FIELD(arg1, s32 *, 0x2C);
-    frame.sp4 = M2C_FIELD(arg1, s32 *, 0x30);
-    frame.sp8 = (s8) M2C_FIELD(arg1, s32 *, 0x28);
-    frame.spC = M2C_FIELD(arg1, s32 *, 0x14);
-    if (ContainsMessage(arg0, &frame.sp0) == 0) {
-        EnqueueChannelRecord((s32) arg0, &frame.sp0);
+    ClearMpRecord(manager, &record);
+    record.kind = MP_RECORD_8;
+    record.aid = (signed char)receiver->aid;
+    record.u.port.tag = receiver->tag;
+    record.u.port.port = (signed char)receiver->port;
+    record.u.port.packet = receiver->base.packetIndex;
+    if (IsMpRecordQueued(manager, &record) == 0) {
+        EnqueueChannelRecord(manager, &record);
     }
 }
 
-void EnqueueChannelPacketRecord(s32 *arg0, void *arg1) {
-    struct {
-        u8 sp0;
-        u8 pad_1[3];
-        s32 sp4;
-        s32 sp8;
-        s8 spC;
-        u8 pad_d[3];
-        s8 sp10;
-        u8 pad_11[3];
-        s16 sp14;
-    } frame;
+/* Receiver to sender: the whole window has arrived. Sent again every 30
+ * frames until the sender answers. */
+void QueueMpWindowDoneRecord(MpSRMgr *manager, MpRecvHandle *receiver)
+{
+    MpRecord record;
 
-    ClearChannelRecord(arg0, (s32) &frame.sp0);
-    frame.sp0 = 9;
-    frame.sp10 = (s8) M2C_FIELD(arg1, s32 *, 0x2C);
-    frame.sp4 = M2C_FIELD(arg1, s32 *, 0x30);
-    frame.sp8 = M2C_FIELD(arg1, s32 *, 0x18);
-    frame.spC = (s8) M2C_FIELD(arg1, s32 *, 0x28);
-    if (ContainsMessage(arg0, &frame.sp0) == 0) {
-        frame.sp14 = 0x1E;
-        EnqueueChannelRecord((s32) arg0, &frame.sp0);
+    ClearMpRecord(manager, &record);
+    record.kind = MP_RECORD_9;
+    record.aid = (signed char)receiver->aid;
+    record.u.window.tag = receiver->tag;
+    record.u.window.window = receiver->base.window;
+    record.u.window.port = (signed char)receiver->port;
+    if (IsMpRecordQueued(manager, &record) == 0) {
+        record.interval = MP_SEND_RETRY_FRAMES;
+        EnqueueChannelRecord(manager, &record);
     }
 }
 
-void QueueChannelCommandRecord(s32 *arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    struct {
-        u8 sp0;
-        u8 pad_1[3];
-        s32 sp4;
-        s32 sp8;
-        s8 spC;
-        u8 pad_d[3];
-        u8 sp10;
-        u8 pad_11[7];
-    } frame;
+/* Sender to receiver: the answer to that record. */
+void QueueMpWindowReplyRecord(MpSRMgr *manager, unsigned char aid, unsigned tag, unsigned window,
+                               int port)
+{
+    MpRecord record;
 
-    ClearChannelRecord(arg0, (s32) &frame.sp0);
-    frame.sp0 = 0xA;
-    frame.sp10 = arg1;
-    frame.sp4 = arg2;
-    frame.sp8 = arg3;
-    frame.spC = (s8) arg4;
-    if (ContainsMessage(arg0, &frame.sp0) == 0) {
-        EnqueueChannelRecord((s32) arg0, &frame.sp0);
+    ClearMpRecord(manager, &record);
+    record.kind = MP_RECORD_10;
+    record.aid = aid;
+    record.u.window.tag = tag;
+    record.u.window.window = window;
+    record.u.window.port = (signed char)port;
+    if (IsMpRecordQueued(manager, &record) == 0) {
+        EnqueueChannelRecord(manager, &record);
     }
 }
-

@@ -4,7 +4,7 @@
 #define ShowButtonStateAndPlaySound target_02037bd4
 #define PlayMotionWithCallback target_0200ee5c
 #define StartMotionDelay target_0200f274
-#define StopSoundHandle_02005be0 target_02005be0
+#define StopSoundPlayer target_02005be0
 /* NAMES END */
 #include "generated/member_callback.h"
 typedef unsigned char u8;
@@ -17,7 +17,7 @@ void ShowButtonStateAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, in
     PlayMotionWithCallback(void *, int, MemberCallbackRecord),
     MoveDisplayObjectTo(GraphicsWidgetList *, int, int, int, int),
     StartMotionDelay(void *, int), SetAnimationActive(GraphicsWidget *, int),
-    StopSoundHandle_02005be0(GraphicsSound *, int);
+    StopSoundPlayer(GraphicsSound *, int);
 }
 
 #define CALLBACK_OPEN_FRAME_COPY_GRID 54 /* OpenFrameCopyGrid */
@@ -38,5 +38,5 @@ extern "C" void PressResizeBack(GraphicsObjectMenu *menu,
     *(MemberCallbackRecord *)&menu->animationEndCallback = p;
   }
   *(MemberCallbackRecord *)&menu->resizeWidgets[RESIZE_CURSOR].updateCallback = gNoCallback;
-  StopSoundHandle_02005be0(&menu->dragSound, 0);
+  StopSoundPlayer(&menu->dragSound, 0);
 }

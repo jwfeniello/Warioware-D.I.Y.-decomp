@@ -21,6 +21,7 @@ void StopWiiExchange(CenterScene *scene) {
     EndDelivery(scene, kReturnToConnectMenuAfterWii);
 }
 
+/* The same while the shelf is open. */
 void StopWiiExchangeAtShelf(CenterScene *scene) {
     CloseLinkThen(scene, kReturnToConnectMenuFromShelf);
 }

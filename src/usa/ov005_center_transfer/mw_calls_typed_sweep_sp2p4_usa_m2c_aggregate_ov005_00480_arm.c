@@ -2,7 +2,7 @@
 #define StepStoreGameRequest ov005_021f6368_usa_m2c_sweep_sp2p4_aggregate
 #define RequestStoreGame target_021f60fc
 #define gNoCallback target_020bfc00
-#define GetTransferContext_020263b8 target_020263b8
+#define GetTransferHolder target_020263b8
 #define Transfer_RequestOperationBEnabled target_020266e4
 /* NAMES END */
 #include "wwdiy/center.h"
@@ -11,7 +11,7 @@ extern SceneCallback gNoCallback;
 extern SceneCallback gCenterSteps[];
 extern int RequestStoreGame();
 extern CenterWork *gCenterWork;
-int GetTransferContext_020263b8();
+int GetTransferHolder();
 int Transfer_RequestOperationBEnabled();
 
 /* First request step of receiving a game from the store: lets a running
@@ -23,7 +23,7 @@ void StepStoreGameRequest(CenterScene *scene) {
     if (gCenterWork->store.loading != 0) {
         return;
     }
-    if (Transfer_RequestOperationBEnabled(GetTransferContext_020263b8(), 1) == 0) {
+    if (Transfer_RequestOperationBEnabled(GetTransferHolder(), 1) == 0) {
         unavailable = 1;
     } else {
         unavailable = 0;

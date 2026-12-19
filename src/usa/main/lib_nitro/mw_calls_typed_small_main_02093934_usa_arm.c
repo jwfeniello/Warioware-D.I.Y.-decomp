@@ -3,10 +3,10 @@
 #define SetCardCommandWord main_0209393c_usa_body
 #define InitQueueStruct main_02093954_usa
 #define ClearQuad_02093bcc main_02093bcc_usa
-#define DrainPendingQueue main_02093cc4_usa_call
+#define OSi_UnlockAllMutex main_02093cc4_usa_call
 #define GetSharedTableEntryDC4 main_02094058_usa_body
 #define GetSharedTableEntryDA0 main_0209406c_usa_body
-#define GetGlobalU16_021d49b4 main_020945dc_usa
+#define OS_IsTickAvailable main_020945dc_usa
 #define GetTimer0Counter main_020946f4_usa_body
 #define GetGlobalU16_021d49c4 main_020947d0_usa
 #define ClearWords0And8 main_020947e0_usa
@@ -22,16 +22,25 @@
 #define IncrementChannelCounter main_02096a90_usa_call
 #define ReadSharedWordSecond main_02096b24_usa_call
 #define ReadSharedWordFirst main_02096b50_usa_call
-#define GetField38 main_02096fe0_usa
+#define SND_GetWaveDataCount main_02096fe0_usa
 #define MI_StopDma target_0209528c
 #define MIi_DmaSetParams target_01ffe0c0
 #define DC_InvalidateRange target_02093df0
+#define MI_WaitDma target_02095224
+#define MIi_CheckAnotherAutoDMA target_02095330
 #define AssertValidDmaRange target_020953b4
+#define PXI_IsCallbackReady target_020971b0
 #define PopThreadQueueHead target_02092e48
+#define OS_WakeupThread target_02093474
 #define DisableIrq target_02094b6c
 #define SetIrqDisableBit target_02094b80
 #define SVC_WaitByLoop target_02094bdc
 #define CountIrqListEntries target_02096898
+#define SND_CountReservedCommand target_020968d4
+#define IsCommandAvailable target_02096a20
+#define SNDi_CallAlarmHandler target_02096ae0
+#define PXI_SetFifoRecvCallback target_02097164
+#define PXI_SendWordByFifo target_020971d4
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -42,23 +51,23 @@ typedef signed char s8;
 
 extern int MIi_DmaSetParams();
 extern int PopThreadQueueHead();
-extern int target_02093474();
+extern int OS_WakeupThread();
 extern int DC_InvalidateRange();
 extern int DisableIrq();
 extern int SetIrqDisableBit();
 extern int SVC_WaitByLoop();
 extern int target_02094edc();
-extern int target_02095224();
+extern int MI_WaitDma();
 extern int MI_StopDma();
-extern int target_02095330();
+extern int MIi_CheckAnotherAutoDMA();
 extern int AssertValidDmaRange();
 extern int CountIrqListEntries();
-extern int target_020968d4();
-extern int target_02096a20();
-extern int target_02096ae0();
-extern int target_02097164();
-extern int target_020971b0();
-extern int target_020971d4();
+extern int SND_CountReservedCommand();
+extern int IsCommandAvailable();
+extern int SNDi_CallAlarmHandler();
+extern int PXI_SetFifoRecvCallback();
+extern int PXI_IsCallbackReady();
+extern int PXI_SendWordByFifo();
 
 u32 ReturnZero_02093934(void)
 {
@@ -91,7 +100,7 @@ void ClearQuad_02093bcc(u32 arg0)
     *(volatile u32 *)(arg0 + 0xcu) = 0u;
 }
 
-int  DrainPendingQueue(int a1)
+int  OSi_UnlockAllMutex(int a1)
 {
   int result;
   int *v3;
@@ -101,7 +110,7 @@ int  DrainPendingQueue(int a1)
     v3 = (int *)PopThreadQueueHead((int *)(a1 + 136));
     v3[3] = 0;
     v3[2] = 0;
-    target_02093474(v3);
+    OS_WakeupThread(v3);
   }
   return result;
 }
@@ -116,7 +125,7 @@ int  GetSharedTableEntryDA0(int a1)
   return *(u32 *)(4 * a1 + 0x27FFDA0);
 }
 
-u32 GetGlobalU16_021d49b4(void)
+u32 OS_IsTickAvailable(void)
 {
     u32 v0 = *(volatile u16 *)0x21d49b4u;
     return v0;
@@ -157,11 +166,11 @@ unsigned int  DmaFillWords32(unsigned int a1, int a2, int a3, unsigned int a4)
 {
   unsigned int result;
 
-  target_02095330(a1, 0x10000000);
+  MIi_CheckAnotherAutoDMA(a1, 0x10000000);
   result = AssertValidDmaRange(a1, a2, a4, 0);
   if ( a4 != 0 )
   {
-    target_02095224(a1);
+    MI_WaitDma(a1);
     return MIi_DmaSetParams(a1, a2, a3, 0x96600000u | (a4 >> 2));
   }
   return result;
@@ -171,11 +180,11 @@ unsigned int  DmaFillHalfwords16(unsigned int a1, int a2, int a3, unsigned int a
 {
   unsigned int result;
 
-  target_02095330(a1, 0x10000000);
+  MIi_CheckAnotherAutoDMA(a1, 0x10000000);
   result = AssertValidDmaRange(a1, a2, a4, 0);
   if ( a4 != 0 )
   {
-    target_02095224(a1);
+    MI_WaitDma(a1);
     return MIi_DmaSetParams(a1, a2, a3, 0x92600000u | (a4 >> 1));
   }
   return result;
@@ -192,7 +201,7 @@ int GetFreeChannelCount()
   int v0;
 
   v0 = CountIrqListEntries();
-  return 256 - v0 - target_020968d4();
+  return 256 - v0 - SND_CountReservedCommand();
 }
 
 int  CallWithInterruptsDisabled(int a1, int a2)
@@ -200,7 +209,7 @@ int  CallWithInterruptsDisabled(int a1, int a2)
   int v3;
 
   v3 = DisableIrq();
-  target_02096ae0(a2);
+  SNDi_CallAlarmHandler(a2);
   return SetIrqDisableBit(v3);
 }
 
@@ -209,11 +218,11 @@ int InitPxiChannelAndWait()
   int v0;
   int result;
 
-  v0 = target_02097164(7, 0x209692cu);
-  result = target_02096a20(v0);
+  v0 = PXI_SetFifoRecvCallback(7, 0x209692cu);
+  result = IsCommandAvailable(v0);
   if ( result != 0 )
   {
-    for ( result = target_020971b0(7, 1); result == 0; result = target_020971b0(7, 1) )
+    for ( result = PXI_IsCallbackReady(7, 1); result == 0; result = PXI_IsCallbackReady(7, 1) )
       SVC_WaitByLoop(0x64u);
   }
   return result;
@@ -224,7 +233,7 @@ int SendPxiCommand7Retry()
   int result;
 
   do
-    result = target_020971d4(7, 0, 0);
+    result = PXI_SendWordByFifo(7, 0, 0);
   while ( result < 0 );
   return result;
 }
@@ -252,7 +261,7 @@ int ReadSharedWordFirst()
   return *(u32 *)*(u32 *)0x21d6560u;
 }
 
-u32 GetField38(u32 arg0)
+u32 SND_GetWaveDataCount(u32 arg0)
 {
     u32 v0 = *(volatile u32 *)(arg0 + 0x38u);
     return v0;

@@ -3,7 +3,7 @@
 #define SetMpPeer target_0201ae58
 #define AddChannelEntry target_0201afa8
 #define MarkChannelEntry target_0201b050
-#define QueueChannelCommandRecord target_0201be58
+#define QueueMpWindowReplyRecord target_0201be58
 #define CancelWindowRecords target_0201c0ac
 #define HandleResendRecord target_0201c788
 #define HandleWindowDoneRecord target_0201c8e8
@@ -17,7 +17,7 @@ typedef unsigned int uint;
 extern void SetMpPeer();
 extern void AddChannelEntry();
 extern void MarkChannelEntry();
-extern void QueueChannelCommandRecord();
+extern void QueueMpWindowReplyRecord();
 extern void CancelWindowRecords();
 extern void HandleResendRecord();
 extern void HandleWindowDoneRecord();
@@ -61,7 +61,7 @@ void HandleMpRecord(MpSRMgr *manager, MpRecord *record, unsigned char aid)
     HandleResendRecord(manager,aid,record->u.port.tag,record->u.port.port,record->u.port.packet);
     break;
   case MP_RECORD_9:
-    QueueChannelCommandRecord(manager,aid,record->u.window.tag,record->u.window.window,(uint)record->u.window.port);
+    QueueMpWindowReplyRecord(manager,aid,record->u.window.tag,record->u.window.window,(uint)record->u.window.port);
     HandleWindowDoneRecord(manager,aid,record->u.window.tag,record->u.window.window,(uint)record->u.window.port);
     break;
   case MP_RECORD_10:

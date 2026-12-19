@@ -13,16 +13,16 @@
 #define JumpMotionToEnd target_0200d49c
 #define SetSlideOutMotion target_0200f3f0
 #define SetSlideOutAndParkMotion target_0200f6b4
-#define GetAbsoluteX target_0200eed4
-#define GetAbsoluteY target_0200eeec
+#define GetDisplayObjectX target_0200eed4
+#define GetDisplayObjectY target_0200eeec
 /* NAMES END */
 #include "wwdiy/display.h"
 
 void JumpMotionToEnd();
 void SetSlideOutMotion();                  /* (object, x0, y0, x1, y1) */
 void SetSlideOutAndParkMotion();       /* the same, and moved far down at the end */
-int GetAbsoluteX();                        /* x + motionX */
-int GetAbsoluteY();
+int GetDisplayObjectX();                        /* x + motionX */
+int GetDisplayObjectY();
 
 /* Builders of slide motions. Each gives the object a motion from its place to
  * `distance` pixels away in one direction, set to run backwards: the object
@@ -80,8 +80,8 @@ void SetDisplayObjectParent(DisplayObject *object, DisplayContainer *parent) {
         if (current != 0) {
             return;
         }
-        object->x = object->x + (short)(0 - GetAbsoluteX(parent));
-        object->y = object->y + (short)(0 - GetAbsoluteY(parent));
+        object->x = object->x + (short)(0 - GetDisplayObjectX(parent));
+        object->y = object->y + (short)(0 - GetDisplayObjectY(parent));
         object->parent = parent;
         return;
     }
@@ -89,8 +89,8 @@ void SetDisplayObjectParent(DisplayObject *object, DisplayContainer *parent) {
         return;
     }
     /* The first call gets the parent in the register it is already in. */
-    object->x = object->x + GetAbsoluteX();
-    object->y = object->y + GetAbsoluteY(object->parent);
+    object->x = object->x + GetDisplayObjectX();
+    object->y = object->y + GetDisplayObjectY(object->parent);
     object->parent = 0;
 }
 

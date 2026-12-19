@@ -12,7 +12,7 @@ void DrawCenteredTextPanel(CompanyLabels *, int, int, const char *, int, int, in
                      int, int, int),
     DrawCachedSpriteLabel(CompanyLabels *, int, CompanySprite *, const char *, int, int);
 /* per technique: the picture's animation, one more than the problem
- * room's object picture (data_ov004_021ea6fc). */
+ * room's object picture (ShowTechniqueProblem_data_021ea6fc). */
 extern const int target_021ea77c[];
 }
 
@@ -25,7 +25,7 @@ extern const int target_021ea77c[];
 
 /* Sets up room 7 for technique `technique`: the game's name ("Game 01"
  * and so on) in a panel on the main screen, the picture (animation from
- * data_ov004_021ea77c) and the object's name ("Object 01") under it. */
+ * SetUpTechniqueExample_data_021ea77c) and the object's name ("Object 01") under it. */
 extern "C" void SetUpTechniqueExample(CompanyScene *s, int technique) {
   DrawCenteredTextPanel(&s->labels, TARGET_MAIN_BG, PANEL_FIRST_TILE, s->gameNames[technique], 9, 7, 14, 2,
                   0, 14, 0, 2, 0, 0);

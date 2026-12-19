@@ -74,10 +74,10 @@ TouchInput *ConstructTouchInput(TouchInput *input) {
     input->pad808[10] = 0;
     input->pad808[11] = 0;
     input->playing = 0;
-    input->unknown818 = 0;
+    input->untouchedFrames = 0;
     input->playback = 0;
     input->playbackPosition = 0;
     input->playbackLength = 0;
-    input->playbackLoop = 0;
+    input->samplesPerFrame = 0;
     return input;
 }

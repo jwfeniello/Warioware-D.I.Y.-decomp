@@ -9,7 +9,7 @@
 #define ShowButtonStateAndPlaySound target_02037bd4
 #define SetEntryAnimation target_02011960
 #define ToggleTrialPlay target_021e42c0
-#define ShowPromptTextFromRecord target_02037d3c
+#define ShowPassingButtonHint target_02037d3c
 #define RestartMicrogameRuntime target_01ff9d5c
 #define PositionObjectSpriteOverlays target_02033068
 #define UpdatePreviewTimeDisplay target_021e9c3c
@@ -44,7 +44,7 @@ extern "C" {
 extern Palette gPalettes[];
 void ShowButtonStateAndPlaySound(MicrogameEditor *, void *, int, int, int),
     SetEntryAnimation(EditorControl *, int, int), ToggleTrialPlay(MicrogameEditor *, void *),
-    ShowPromptTextFromRecord(MicrogameEditor *, void *, int), RestartMicrogameRuntime(MicrogameRuntime *),
+    ShowPassingButtonHint(MicrogameEditor *, void *, int), RestartMicrogameRuntime(MicrogameRuntime *),
     PositionObjectSpriteOverlays(EditorSprite *), UpdatePreviewTimeDisplay(MicrogameEditor *),
     StartMotionDelay(EditorPanel *, int), NNS_SndPlayerStopSeqByPlayerNo(int, int);
 int GetPaletteIndexForTarget(int);
@@ -66,7 +66,7 @@ extern "C" void StopTrialPlay(MicrogameEditor *editor, void *button) {
     ToggleTrialPlay(editor, 0);
   }
   if (button)
-    ShowPromptTextFromRecord(editor, button, 0);
+    ShowPassingButtonHint(editor, button, 0);
   RestartMicrogameRuntime(&editor->runtime);
   for (int i = 0; i < EDITOR_OBJECTS; ++i)
     PositionObjectSpriteOverlays(&editor->stageDisplay.sprites[i]);

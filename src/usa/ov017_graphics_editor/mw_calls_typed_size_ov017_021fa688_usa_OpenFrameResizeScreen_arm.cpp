@@ -5,7 +5,7 @@
 #define GetObjectSize target_02030fec
 #define SetMotionReverse target_0200ee2c
 #define SetEntryAnimation target_02011960
-#define ResetAnimationIfActive target_0200e460
+#define JumpObjectMotionToMiddle target_0200e460
 #define gSaveManagerHigh target_021cad24
 #define gMessageBank target_021a2760
 #define gGraphicsMenuObject target_021a2c64
@@ -33,7 +33,7 @@ void ShowFrameResizePromptMsg0D(GraphicsObjectMenu *), ShowFrameResizePromptMsg1
     LoadFrameResizeScreen(GraphicsObjectMenu *, int),
     RenderResizedFramePreview(GraphicsObjectMenu *, int),
     SetUpAnimationPlayer(GraphicsObjectMenu *, int),
-    SetEntryAnimation(GraphicsWidget *, int, int), ResetAnimationIfActive(GraphicsWidget *),
+    SetEntryAnimation(GraphicsWidget *, int, int), JumpObjectMotionToMiddle(GraphicsWidget *),
     SetControlVisibility(GraphicsWidgetList *, int), SetHelpText(void *, u8 *);
 u8 *GetMessageString(u8 *, int);
 }
@@ -83,8 +83,8 @@ extern "C" void OpenFrameResizeScreen(GraphicsObjectMenu *menu) {
   }
   SetMotionReverse(&menu->menuButtons[MENU_BUTTON_OK], 1);
   SetMotionReverse(&menu->menuButtons[MENU_BUTTON_BACK], 1);
-  ResetAnimationIfActive(&menu->menuButtons[MENU_BUTTON_OK]);
-  ResetAnimationIfActive(&menu->menuButtons[MENU_BUTTON_BACK]);
+  JumpObjectMotionToMiddle(&menu->menuButtons[MENU_BUTTON_OK]);
+  JumpObjectMotionToMiddle(&menu->menuButtons[MENU_BUTTON_BACK]);
   SetControlVisibility(&menu->menuList, 1);
   SetControlVisibility(&menu->animationList, 0);
   SetControlVisibility(&menu->resizePanel, 1);

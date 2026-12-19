@@ -5,7 +5,7 @@
 #define UpdateWidgetAbsoluteYAnimation ov016_021e1868_usa_context
 #define gScreens target_020c94f4
 #define ShowButtonStateAndPlaySound target_02037bd4
-#define GetAbsoluteY target_0200eeec
+#define GetDisplayObjectY target_0200eeec
 #define SelectShipColor target_021e3268
 #define SelectShipShape target_021e3358
 #define SelectShipLogoColor target_021e3684
@@ -18,7 +18,7 @@ void ShowButtonStateAndPlaySound(ShipScreen *, ShipSprite *, int set, int animat
 void SelectShipColor(ShipScreen *, int);
 void SelectShipShape(ShipScreen *, int);
 void SelectShipLogoColor(ShipScreen *, int);
-int GetAbsoluteY(void *);
+int GetDisplayObjectY(void *);
 
 /* Press handler of a logo colour (the colour row on the logo page): selects
  * colour `button->id` unless it is already selected, and shows the button
@@ -66,10 +66,10 @@ void PressShipColor(ShipScreen *ship, ShipSprite *button) {
 void UpdateWidgetAbsoluteYAnimation(ShipScreen *ship, ShipList *list) {
     gScreens[SCREEN_SUB].layers = gScreens[SCREEN_SUB].layers | SCREEN_LAYER_BG0;
     gScreens[SCREEN_SUB].bgScroll[0][0] = 0;
-    gScreens[SCREEN_SUB].bgScroll[0][1] = 0 - (GetAbsoluteY(list) - 192);
+    gScreens[SCREEN_SUB].bgScroll[0][1] = 0 - (GetDisplayObjectY(list) - 192);
     gScreens[SCREEN_MAIN].layers = gScreens[SCREEN_MAIN].layers | (SCREEN_LAYER_BG0 | SCREEN_LAYER_BG3);
     gScreens[SCREEN_MAIN].bgScroll[0][0] = 0;
-    gScreens[SCREEN_MAIN].bgScroll[0][1] = 0 - (GetAbsoluteY(list) - 192);
+    gScreens[SCREEN_MAIN].bgScroll[0][1] = 0 - (GetDisplayObjectY(list) - 192);
     gScreens[SCREEN_MAIN].bgScroll[3][0] = 0;
-    gScreens[SCREEN_MAIN].bgScroll[3][1] = 0 - GetAbsoluteY(list);
+    gScreens[SCREEN_MAIN].bgScroll[3][1] = 0 - GetDisplayObjectY(list);
 }

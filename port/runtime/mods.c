@@ -34,7 +34,7 @@ typedef void (*Fn2)(u32, u32);
 #define CONSTRUCT_SPRITE 0x02011718        // CSprite constructor (0x170 bytes)
 #define ATTACH_SPRITES 0x020114b0          // AttachSpriteWidgetToVector
 #define SET_CONTROL_VISIBILITY 0x0200ea20
-#define FADE_OUT_MUSIC 0x0208c230          // ReleaseHandle_0208c230(handle, frames)
+#define FADE_OUT_MUSIC 0x0208c230          // NNS_SndPlayerStopSeq(handle, frames)
 #define ACTIVATE_BUTTON 0x02037bd4         // ShowButtonStateAndPlaySound
 #define START_MOTION_DELAY 0x0200f274      // StartMotionDelay(object, animation)
 

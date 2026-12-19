@@ -4,7 +4,7 @@
 #define GetCreationSlotEntry target_0202a350
 #define ClearCreationHeader target_0202d760
 #define ClearCreation target_0202d778
-#define DoNothing_0202d8d8 target_0202d8d8
+#define CheckCreationHeaderStub target_0202d8d8
 #define IsCreationHeaderValid target_0202da58
 #define GetCreationSize target_0202d410
 /* NAMES END */
@@ -13,7 +13,7 @@
 void LoadCreation();
 void ClearCreationHeader();
 void ClearCreation();
-void DoNothing_0202d8d8();
+void CheckCreationHeaderStub();
 int IsCreationHeaderValid();
 int GetCreationSlotEntry();
 int GetCreationSize();
@@ -30,7 +30,7 @@ int StartCreationLoadFrom(SaveManager *manager, CreationHeader *creation, int ki
     ClearCreationHeader(creation);
     LoadCreation(manager, creation, kind, source, index, GetCreationSlotEntry(save, kind, source, index),
                  1, SAVE_HEADER_SIZE, 0, save);
-    DoNothing_0202d8d8(creation);
+    CheckCreationHeaderStub(creation);
     if (IsCreationHeaderValid(creation) == 0) {
         return 0;
     }

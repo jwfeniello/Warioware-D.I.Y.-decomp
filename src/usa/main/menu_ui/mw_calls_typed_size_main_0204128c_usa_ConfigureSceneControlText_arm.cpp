@@ -8,7 +8,7 @@
 #define DrawAlignedSpriteLabel target_02041598
 #define SetControlVisibility target_0200ea20
 #define SetEntryAnimation target_02011960
-#define PlaceCaseLengthDigit target_020424a0
+#define PlaceCaseTitleMark target_020424a0
 #define GetTextMaxLineWidth target_0200b738
 #define gFont target_021a0a38
 /* NAMES END */
@@ -30,7 +30,7 @@ void LayoutCaseFront(CreationCase *), DrawPackageNumber(CreationCase *, int, int
     DrawCaseDate(CreationCase *, void *, int, int, int),
     DrawAlignedSpriteLabel(CreationCase *, void *, u8 *, int, int, int, int, int, int, int),
     SetControlVisibility(void *, int), SetEntryAnimation(void *, int, int),
-    PlaceCaseLengthDigit(CreationCase *, void *, int);
+    PlaceCaseTitleMark(CreationCase *, void *, int);
 int GetCaseShippedDay(CreationCase *, u8 *), GetCaseTextColor(int),
     GetTextMaxLineWidth(u8 *, int, u8 *);
 }
@@ -77,7 +77,7 @@ extern "C" void DrawCaseHeader(CreationCase *box,
       SetEntryAnimation(box->sprite228, 0, style == 1);
       header[HEADER_TITLE_END] = 0;
       int width = GetTextMaxLineWidth(gFont, 0, header + HEADER_TITLE);
-      PlaceCaseLengthDigit(box, box->sprite228, 56 - width);
+      PlaceCaseTitleMark(box, box->sprite228, 56 - width);
     }
     DrawPackageNumber(box, box->color,
                     target_020b8038[box->kind], header);

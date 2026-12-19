@@ -12,6 +12,7 @@ extern unsigned char target_021d4680[];  // OSi_ThreadInfo
 extern unsigned char target_027e0060[];  // OSi_IrqThreadQueue (DTCM)
 }
 
+// See the top of this file.
 extern "C" asm void itcm_01ffdf44_usa_asm(void) {
     ldr r12, =target_027e0060
     mov r3, #0

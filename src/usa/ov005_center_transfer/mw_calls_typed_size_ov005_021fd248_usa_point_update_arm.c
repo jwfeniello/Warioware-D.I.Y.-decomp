@@ -1,11 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowCaseSide ov005_021fd248_usa_point_update
-#define gSaveWorkBuffer target_021a5d24
 #define ShowCase target_02201e48
+#define gSaveWorkBuffer target_021a5d24
 #define DrawCaseBack target_02041490
 #define LayoutCaseView target_02041bbc
 #define SlideCaseIn target_02042694
-#define SetField2AC target_02042c20
+#define SetCaseChartMark target_02042c20
 /* NAMES END */
 #include "wwdiy/center_exchange.h"
 typedef int s32;
@@ -18,7 +18,7 @@ extern CreationHeader gSaveWorkBuffer;
 void DrawCaseBack(void *, void *, void *, s32 slot);
 void LayoutCaseView(void *, unsigned int back);
 void SlideCaseIn(void *);
-void SetField2AC(void *, void *);      /* CreationCase.backSprite2AC */
+void SetCaseChartMark(void *, void *);      /* CreationCase.backSprite2AC */
 void ShowCase(void *, s32, s32, unsigned int);
 
 /* Draws the side of the case that caseTurned asks for: the back of the product
@@ -33,7 +33,7 @@ void ShowCaseSide(CenterScene *scene) {
         } else {
             mark = 0;
         }
-        SetField2AC(&scene->packageCase, mark);
+        SetCaseChartMark(&scene->packageCase, mark);
         DrawCaseBack(&scene->packageCase, (s32 *) &gSaveWorkBuffer, VOL_FIELD(scene, s32 **, SHELF_RECORD), VOL_FIELD(scene, s32 *, SHELF_SELECTED));
         LayoutCaseView(&scene->packageCase, (unsigned int) scene->caseTurned);
         SlideCaseIn(&scene->packageCase);

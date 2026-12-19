@@ -4,46 +4,49 @@
 #define DestructSprite target_02012898
 #define DestroyArray target_020b6020
 #define DestructImageBuffer target_01ff81fc
+#define gKeyboardVtable target_020c1b7c
 #define DestructDisplayContainerBase target_02011b80
-#define DestroySoundHandle target_02005b70
+#define DestructSoundPlayer target_02005b70
 #define ReleaseKeyboardSprites target_0203b2e8
 #define SetUpTutorialBalloon target_020440cc
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/menu_ui.h"
 
-extern int ** DestructDisplayContainerBase();
-extern int DestroySoundHandle();
-extern int DestructSprite();
-extern void * DestructImageBuffer();
-extern void ReleaseKeyboardSprites();
-extern void SetUpTutorialBalloon();
-extern void DestroyArray();
+extern int gKeyboardVtable;                /* vtable of Keyboard */
 
-int ** DestructKeyboard(int **a1)
-{
-  *a1 = (int *)0x20c1b7cu;
-  ReleaseKeyboardSprites(a1);
-  DestructSprite((int)(a1 + 11480));
-  DestructSprite((int)(a1 + 11388));
-  DestructSprite((int)(a1 + 11296));
-  DestructSprite((int)(a1 + 11204));
-  DestructSprite((int)(a1 + 11112));
-  DestructSprite((int)(a1 + 11020));
-  DestroyArray((int)(a1 + 7708), 36, 368, 0x02012898u);
-  DestructSprite((int)(a1 + 7616));
-  DestroyArray((int)(a1 + 6696), 10, 368, 0x02012898u);
-  DestroyArray((int)(a1 + 6420), 3, 368, 0x02012898u);
-  DestroyArray((int)(a1 + 440), 65, 368, 0x02012898u);
-  DestroySoundHandle((int)(a1 + 438));
-  DestroyArray((int)(a1 + 78), 36, 40, 0x01ff81fcu);
-  DestructImageBuffer(a1 + 68);
-  DestructImageBuffer(a1 + 58);
-  DestructDisplayContainerBase(a1);
-  return a1;
+void DestructDisplayContainerBase(SceneList *list);
+void DestructSoundPlayer(void *sound);
+void DestructSprite(MenuSprite *sprite);
+void DestructImageBuffer(CanvasSurface *surface);
+void ReleaseKeyboardSprites(Keyboard *keyboard);
+void SetUpTutorialBalloon(void *balloon, int cells, int animations, int firstTile);
+void DestroyArray(void *array, int count, int size, void (*destruct)());
+
+/* CKeyboard's destructor: frees what LoadKeyboard loaded, then destroys the
+ * members, last to first. */
+Keyboard *DestructKeyboard(Keyboard *keyboard) {
+    keyboard->list.vtable = &gKeyboardVtable;
+    ReleaseKeyboardSprites(keyboard);
+    DestructSprite(&keyboard->keyFacePressedSprite);
+    DestructSprite(&keyboard->keyFaceSprite);
+    DestructSprite(&keyboard->cursor);
+    DestructSprite(&keyboard->randomButton);
+    DestructSprite(&keyboard->cancelButton);
+    DestructSprite(&keyboard->okButton);
+    DestroyArray(keyboard->cells, KEYBOARD_CELLS, sizeof(MenuSprite), DestructSprite);
+    DestructSprite(&keyboard->backspaceButton);
+    DestroyArray(keyboard->sprites68A0, 10, sizeof(MenuSprite), DestructSprite);
+    DestroyArray(keyboard->pageTabs, KEYBOARD_PAGES, sizeof(MenuSprite), DestructSprite);
+    DestroyArray(keyboard->keys, KEYBOARD_KEYS, sizeof(MenuSprite), DestructSprite);
+    DestructSoundPlayer(keyboard->sound);
+    DestroyArray(keyboard->cellImages, KEYBOARD_CELLS, sizeof(CanvasSurface), DestructImageBuffer);
+    DestructImageBuffer(&keyboard->keyFacePressed);
+    DestructImageBuffer(&keyboard->keyFace);
+    DestructDisplayContainerBase(&keyboard->list);
+    return keyboard;
 }
 
-void  SetUpSceneBalloon(void *a1)
-{
-  SetUpTutorialBalloon((char *)a1 + 3804, *((u32 *)a1 + 70), *((u32 *)a1 + 71), 0);
+/* Sets up the scene's tutorial balloon with the scene base's own sprites. */
+void SetUpSceneBalloon(SceneBase *scene) {
+    SetUpTutorialBalloon(scene->panel, scene->sprites.cells, scene->sprites.animations, 0);
 }
-

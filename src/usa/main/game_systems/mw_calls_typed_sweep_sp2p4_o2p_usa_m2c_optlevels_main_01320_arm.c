@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadShelfHeaders main_0202b44c_usa_m2c_sweep_sp2p4_natural_o2p
 #define ClearCreationHeader target_0202d760
-#define DoNothing_0202d8d8 target_0202d8d8
+#define CheckCreationHeaderStub target_0202d8d8
 #define GetSlotWeeklySales target_0202a5a0
 #define GetCreationSlotEntry target_0202a350
 #define IsCreationHeaderValid target_0202da58
@@ -10,7 +10,7 @@
 #include "wwdiy/save.h"
 
 void ClearCreationHeader();
-void DoNothing_0202d8d8();
+void CheckCreationHeaderStub();
 int GetSlotWeeklySales();                /* SaveRecord.weeklySales[slot][week] */
 int GetCreationSlotEntry();
 int IsCreationHeaderValid();
@@ -35,7 +35,7 @@ void LoadShelfHeaders(SaveManager *manager, int kind) {
         ClearCreationHeader(header);
         LoadCreation(manager, header, kind, 0, place, GetCreationSlotEntry(manager, kind, 0, place), 1,
                      SAVE_HEADER_SIZE, 0, manager);
-        DoNothing_0202d8d8(header);
+        CheckCreationHeaderStub(header);
         IsCreationHeaderValid(header);
         week = 0;
 nextWeek:

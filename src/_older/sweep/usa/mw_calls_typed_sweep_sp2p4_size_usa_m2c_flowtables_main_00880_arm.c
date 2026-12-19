@@ -3,7 +3,7 @@
 #define MpStepInitWm main_0201f498_usa_m2c_flowtables_sweep_sp2p4_loop0_s
 #define RaiseMpError target_0201ef74
 #define MpAssertFailed target_0201856c
-#define Wireless_HandleLinkEvent target_0201fea0
+#define Wireless_OnPortRecv target_0201fea0
 #define WM_Init target_0209dde0
 #define WM_SetPortCallback target_0209e784
 /* NAMES END */
@@ -15,7 +15,7 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 M2C_UNK MpAssertFailed();
-extern M2C_UNK Wireless_HandleLinkEvent;
+extern M2C_UNK Wireless_OnPortRecv;
 s32 WM_Init();
 s32 WM_SetPortCallback();
 void RaiseMpError();
@@ -32,7 +32,7 @@ s32 MpStepInitWm(void *arg0) {
     }
     var_r6 = 0;
     while (var_r6 < 0x10U) {
-        if ((var_r6 == 0xC) && (WM_SetPortCallback((u16) var_r6, &Wireless_HandleLinkEvent, 0) != 0)) {
+        if ((var_r6 == 0xC) && (WM_SetPortCallback((u16) var_r6, &Wireless_OnPortRecv, 0) != 0)) {
             RaiseMpError(arg0, 1);
             return 2;
         }

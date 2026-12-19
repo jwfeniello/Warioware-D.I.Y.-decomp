@@ -2,8 +2,8 @@
 #define ShowAshleyFigureStep ov023_021ed69c_usa_ApplySceneLayerStep
 #define gScreens target_020c94f4
 #define LoadPaletteFromBuffer target_02007b0c
-#define LoadSceneBackgroundCharData target_02008a28
-#define LoadTileResourceAt target_02008fac
+#define LoadCharacterGraphicsMemory target_02008a28
+#define CopyWholeTilemap target_02008fac
 #define gMainBg1 target_021a0ae4
 /* NAMES END */
 #include "wwdiy/ashley_stage.h"
@@ -25,10 +25,10 @@ extern "C" void ShowAshleyFigureStep(AshleyStage *stage, int ticks, AshleyStep *
           LoadPaletteFromBuffer(STAGE_PALETTE(TARGET_MAIN_BG),
                                 gAshleyPalettes[gAshleyMainPictures[picture].palette],
                                 3 * PALETTE_ROW_BYTES);
-          LoadSceneBackgroundCharData(TARGET_MAIN_BG1,
+          LoadCharacterGraphicsMemory(TARGET_MAIN_BG1,
                                       gAshleyCharacters[gAshleyMainPictures[picture].characters],
                                       0, 1);
-          LoadTileResourceAt(&gMainBg1, 0, &stage->mainScreens[picture]);
+          CopyWholeTilemap(&gMainBg1, 0, &stage->mainScreens[picture]);
           gScreens[SCREEN_MAIN].layers |= SCREEN_LAYER_BG1;
           stage->shownMainBg1 = picture;
         }

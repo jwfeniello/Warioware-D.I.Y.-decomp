@@ -32,6 +32,10 @@ void ResetCenterGlobals();
 void ResetCompanyGlobals();
 }
 
+/* Gives the globals the screens keep between them (SceneGlobals and
+ * SceneGlobalDefaults, wwdiy/scene_globals.h) their start values: some here,
+ * the rest in one function per group of screens. Runs at start-up and when the
+ * boot scene starts, so also after a soft reset. */
 extern "C" void InitSceneGlobals(void) {
   ResetUnusedSceneGlobals();
   *(s32 *)((u8 *)&gCompanyDoor + 0xC8) = 0;

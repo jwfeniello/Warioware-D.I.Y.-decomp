@@ -1,52 +1,51 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetSpritePosition_021e30a0 ov017_021e30a0_usa_call
-#define InitScenePrompt ov017_021e46bc_usa_call
-#define HideEditorPromptPanel_021e4724 ov017_021e4724_usa_call
-#define ShowEditorPromptPanel_021e476c ov017_021e476c_usa_call
+#define MoveGraphicsWidget ov017_021e30a0_usa_call
+#define ResumeGraphicsEditor ov017_021e46bc_usa_call
+#define HideEditorTexts ov017_021e4724_usa_call
+#define ShowEditorTexts ov017_021e476c_usa_call
 #define SwitchEditorSubPanel ov017_021e47b4_usa_call
-#define GetTouchYRelative_021e5dbc ov017_021e5dbc_usa_call
-#define SwapWords_021e5de4 ov017_021e5de4_usa_call
-#define OnGraphicsMode7OptionSelected ov017_021e760c_usa_call
-#define SetupAndHideControl ov017_021eb7f0_usa_call
-#define ResetAndPlayAnimation_021eb940 ov017_021eb940_usa_call
-#define OpenEditorGridPanel_021ec020 ov017_021ec020_usa_call
-#define ClosePromptAndRestoreState ov017_021eca38_usa_call
-#define ShowPromptText22 ov017_021ed460_usa_call
-#define ShowPromptAndRefresh ov017_021ed494_usa_call
-#define RefreshGraphicsEditorPrompt ov017_021ed558_usa_call
-#define RefreshGraphicsEditorResources ov017_021ed5b0_usa_call
-#define RestoreGraphicsHintTilemap ov017_021ed610_usa_call
-#define ShowGraphicsToolPrompt ov017_021ed850_usa_call
-#define ShowPromptText24 ov017_021ed9ec_usa_call
-#define ShowPromptText23 ov017_021eda20_usa_call
-#define ShowPromptText26 ov017_021edde4_usa_call
-#define ShowPromptText25 ov017_021ede18_usa_call
+#define GetCanvasTouchY ov017_021e5dbc_usa_call
+#define SwapCoordinates ov017_021e5de4_usa_call
+#define OnTextOptionSelected ov017_021e760c_usa_call
+#define ReleaseScrollArrow ov017_021eb7f0_usa_call
+#define FinishCelImport ov017_021eb940_usa_call
+#define OpenCelImportPicker ov017_021ec020_usa_call
+#define PrepareEditorPrompt ov017_021eca38_usa_call
+#define FinishFontColorPrompt ov017_021ed460_usa_call
+#define CancelFontColorPrompt ov017_021ed494_usa_call
+#define FinishFontStylePrompt ov017_021ed558_usa_call
+#define CancelFontStylePrompt ov017_021ed5b0_usa_call
+#define StartFontStylePrompt ov017_021ed610_usa_call
+#define FinishAnimationSpeedPrompt ov017_021ed850_usa_call
+#define FinishAddCelPrompt ov017_021ed9ec_usa_call
+#define CancelAddCelPrompt ov017_021eda20_usa_call
+#define FinishDeleteCelPrompt ov017_021edde4_usa_call
+#define CancelDeleteCelPrompt ov017_021ede18_usa_call
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
-#define SetPromptTextImmediate target_02039814
-#define RefreshGraphicsEditorState target_021eca68
+#define ShowBarTextThenDefault target_02039814
 #define SetMotionReverse target_0200ee2c
 #define SetControlVisibility target_0200ea20
-#define BuildTextToolImage target_021f0d50
 #define RenderTextStampGlyphs target_021f266c
 #define PlaySoundEffect target_02005ba4
+#define gTouchInput target_020c97d8
 #define GetTouchHistoryEntry target_02005950
-#define StopSoundHandle_02005be0 target_02005be0
+#define StopSoundPlayer target_02005be0
 #define CopyTilemap target_02008fe0
-#define ResetAnimationIfActive target_0200e460
-#define JumpObjectMotionForward target_0200e4a4
+#define JumpObjectMotionToMiddle target_0200e460
+#define JumpObjectMotionToForwardEnd target_0200e4a4
 #define GetDisplayChild target_0201168c
 #define SetEntryAnimation target_02011960
 #define SelectRadioButton target_02011cc8
 #define InitializeScenePromptControls target_02035678
 #define DestroySceneWidgetResources target_02035ad4
-#define SetPromptTextFromTable target_02037cb4
-#define ResetPromptText target_02039548
+#define ShowDefaultButtonHint target_02037cb4
+#define ShowDefaultBarText target_02039548
 #define SlideHelpTextIn target_02039834
 #define SlideHelpTextOut target_0203984c
 #define ReturnMessageBar target_02039864
 #define ResetEditorIdleTimer target_02039d3c
 #define LoadGraphicsEditorResourceSet target_021e48c8
-#define ResetButtonAndStopSound target_021eb6fc
 #define ShowGraphicsEditorMainControls target_021eb960
 #define OpenEditorGridPanel target_021ebca4
 #define SetGraphicsEditorControlsFlag target_021ec958
@@ -57,253 +56,280 @@
 #define UpdatePlayButtonIcon target_021f388c
 #define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/graphics_editor.h"
+#include "wwdiy/scene.h"
+#include "wwdiy/system.h"
 
-extern int GetTouchHistoryEntry();
-extern int PlaySoundEffect();
-extern int StopSoundHandle_02005be0();
-extern int CopyTilemap();
-extern int GetMessageString();
-extern int ResetAnimationIfActive();
-extern int JumpObjectMotionForward();
-extern int SetControlVisibility();
-extern int SetMotionReverse();
-extern int GetDisplayChild();
-extern int SetEntryAnimation();
-extern int SelectRadioButton();
-extern int InitializeScenePromptControls();
-extern int DestroySceneWidgetResources();
-extern int SetPromptTextFromTable();
-extern int ResetPromptText();
-extern int SetPromptTextImmediate();
-extern int SlideHelpTextIn();
-extern int SlideHelpTextOut();
-extern int ReturnMessageBar();
-extern int ResetEditorIdleTimer();
-extern int LoadGraphicsEditorResourceSet();
-extern int ResetButtonAndStopSound();
-extern int ShowGraphicsEditorMainControls();
-extern int OpenEditorGridPanel();
-extern int SetGraphicsEditorControlsFlag();
-extern int RefreshGraphicsEditorState();
-extern int SelectGraphicsFontSet();
-extern int BuildTextToolImage();
-extern int ApplyGraphicsSelection();
-extern int RenderTextStampGlyphs();
-extern int DrawGraphicsEditorBrushPanel_021f33b0();
-extern int PlaceGlyphMark();
-extern int UpdatePlayButtonIcon();
-extern int FinishGraphicsToolStep_021f4ea4();
+/* The editor's spoken lines, message bank 0xF. */
+#define EDITOR_LINE(index) (0xF0000 + (index))
+#define LINE_FONT_STYLE_KEPT EDITOR_LINE(0x1F)   /* "You didn't change the font style!" */
+#define LINE_FONT_STYLE_SET EDITOR_LINE(0x20)    /* "You set the font style!" */
+#define LINE_FONT_COLOR_KEPT EDITOR_LINE(0x21)   /* "You didn't change the font color!" */
+#define LINE_FONT_COLOR_SET EDITOR_LINE(0x22)    /* "You set the font color!" */
+#define LINE_CEL_NOT_ADDED EDITOR_LINE(0x23)     /* "You didn't add a cel!" */
+#define LINE_CEL_ADDED EDITOR_LINE(0x24)         /* "You added a cel!" */
+#define LINE_CEL_NOT_DELETED EDITOR_LINE(0x25)   /* "You didn't delete a cel!" */
+#define LINE_CEL_DELETED EDITOR_LINE(0x26)       /* "You deleted a cel!" */
+#define LINE_SPEED_SET EDITOR_LINE(0x2D)         /* "You set the art animation speed!" */
 
-void SetSpritePosition_021e30a0(u32 arg0, u32 arg1, u32 arg2)
+/* BuildTextToolImage: both engines' sprites. */
+#define BOTH_SPRITE_TARGETS (GRAPHICS_MAIN_ENGINE | GRAPHICS_SUB_ENGINE | GRAPHICS_OBJ)
+
+/* The main button that shows the font style. */
+#define BUTTON_FONT_STYLE 17
+
+/* SceneBase.barTextAllowed, inside this header's padding. */
+#define EDITOR_SCENE(editor) ((SceneBase *)(editor))
+
+extern TouchInput gTouchInput;
+extern unsigned char gMessageBank[];
+TouchSample *GetTouchHistoryEntry(TouchInput *input, int index);
+void PlaySoundEffect(GraphicsSound *player, int sound);
+void StopSoundPlayer(GraphicsSound *player, int frames);
+void CopyTilemap(BgLayer *map, int x, int y, GraphicsImageC *source);
+const char *GetMessageString(void *bank, int message);
+void JumpObjectMotionToMiddle(GraphicsWidget *widget);
+void JumpObjectMotionToForwardEnd(GraphicsWidget *widget);
+void SetControlVisibility(GraphicsWidget *widget, int visible);
+void SetMotionReverse(GraphicsWidget *widget, int reverse);
+GraphicsWidget *GetDisplayChild(GraphicsButtonGroup *group, int index);
+void SetEntryAnimation(GraphicsWidget *widget, int state, int animation);
+void SelectRadioButton(GraphicsButtonGroup *group, short index);
+void InitializeScenePromptControls(GraphicsEditor *editor);
+void DestroySceneWidgetResources(GraphicsEditor *editor);
+void ShowDefaultButtonHint(GraphicsEditor *editor, GraphicsWidget *button, int index);
+void ShowDefaultBarText(GraphicsEditor *editor);
+void ShowBarTextThenDefault(GraphicsEditor *editor, const char *text);
+void SlideHelpTextIn(GraphicsEditor *editor);
+void SlideHelpTextOut(GraphicsEditor *editor);
+void ReturnMessageBar(GraphicsEditor *editor);
+void ResetEditorIdleTimer(GraphicsEditor *editor);
+void LoadGraphicsEditorResourceSet(GraphicsEditor *editor);
+void target_021eb6fc(GraphicsEditor *editor, GraphicsWidget *button);
+void ShowGraphicsEditorMainControls(GraphicsEditor *editor);
+void OpenEditorGridPanel(GraphicsEditor *editor);
+void SetGraphicsEditorControlsFlag(GraphicsEditor *editor, int locked);
+void target_021eca68(GraphicsEditor *editor);
+void SelectGraphicsFontSet(GraphicsEditor *editor, GraphicsWidget *button);
+void target_021f0d50(GraphicsEditor *editor, int targets);
+void ApplyGraphicsSelection(GraphicsEditor *editor);
+void RenderTextStampGlyphs(GraphicsEditor *editor);
+void DrawGraphicsEditorBrushPanel_021f33b0(GraphicsEditor *editor);
+void PlaceGlyphMark(GraphicsEditor *editor);
+void UpdatePlayButtonIcon(GraphicsEditor *editor, int pressed);
+void FinishGraphicsToolStep_021f4ea4(GraphicsEditor *editor);
+
+/* Moves a widget to (x, y). */
+void MoveGraphicsWidget(GraphicsWidget *widget, int x, int y)
 {
-    *(volatile u16 *)(arg0 + 0x14u) = arg1;
-    *(volatile u16 *)(arg0 + 0x16u) = arg2;
+    widget->x = x;
+    widget->y = y;
 }
 
-int  InitScenePrompt(int a1)
+/* ---- Virtual functions of the scene ---------------------------------------- */
+
+/* Slot 13, when the scene comes back from another one: loads the prompt's
+ * sprites again. */
+void ResumeGraphicsEditor(GraphicsEditor *editor)
 {
-  DestroySceneWidgetResources();
-  return InitializeScenePromptControls(a1);
+    DestroySceneWidgetResources(editor);
+    InitializeScenePromptControls(editor);
 }
 
-int  HideEditorPromptPanel_021e4724(int a1)
+/* Slot 16: takes the texts off the screen: the spoken line, the help text
+ * and the parts of the tool panel around them (toolPanel[0] and [5]). */
+void HideEditorTexts(GraphicsEditor *editor)
 {
-  SetControlVisibility(a1 + 55480, 0);
-  SetMotionReverse(a1 + 57320, 0);
-  SlideHelpTextOut(a1);
-  ReturnMessageBar(a1);
-  *(u8 *)(a1 + 9190) = 0;
-  return a1 + 0x2000;
+    SetControlVisibility(&editor->toolPanel[0], 0);
+    SetMotionReverse(&editor->toolPanel[5], 0);
+    SlideHelpTextOut(editor);
+    ReturnMessageBar(editor);
+    EDITOR_SCENE(editor)->barTextAllowed = 0;
 }
 
-int  ShowEditorPromptPanel_021e476c(int a1)
+/* Slot 17: brings them back. */
+void ShowEditorTexts(GraphicsEditor *editor)
 {
-  SetControlVisibility(a1 + 55480, 1);
-  SetMotionReverse(a1 + 57320, 1);
-  ResetPromptText(a1);
-  SlideHelpTextIn(a1);
-  *(u8 *)(a1 + 9190) = 1;
-  return a1 + 0x2000;
+    SetControlVisibility(&editor->toolPanel[0], 1);
+    SetMotionReverse(&editor->toolPanel[5], 1);
+    ShowDefaultBarText(editor);
+    SlideHelpTextIn(editor);
+    EDITOR_SCENE(editor)->barTextAllowed = 1;
 }
 
-int  SwitchEditorSubPanel(int a1)
+/* Slot 18: as ShowEditorPanelControls (slot 19), but with main button 0 in
+ * place and button 2 out. */
+void SwitchEditorSubPanel(GraphicsEditor *editor)
 {
-  *(u8 *)(a1 + 9412) = 1;
-  SetControlVisibility(a1 + 37016, 0);
-  SetMotionReverse(a1 + 37384, 0);
-  return SetMotionReverse(a1 + 36648, 1);
+    editor->editorPanelOpen = 1;
+    SetControlVisibility(&editor->buttons[BUTTON_PANEL], 0);
+    SetMotionReverse(&editor->buttons[2], 0);
+    SetMotionReverse(&editor->buttons[0], 1);
 }
 
-int  GetTouchYRelative_021e5dbc(int a1)
-{
-  short v1;
+/* ---- Helpers ---------------------------------------------------------------- */
 
-  v1 = *(u16 *)(a1 + 18);
-  return (short)(*(u16 *)(GetTouchHistoryEntry(0x20c97d8u) + 2) - v1);
+/* The y of touch sample `index`, relative to the canvas control. */
+int GetCanvasTouchY(GraphicsCanvasControl *control, int index)
+{
+    short top = control->touchTop;
+
+    return (short)(GetTouchHistoryEntry(&gTouchInput, index)->y - top);
 }
 
-int * SwapWords_021e5de4(int *result, int *a2)
+/* Swaps two numbers (corners of a dragged rectangle). */
+void SwapCoordinates(int *a, int *b)
 {
-  int v2;
+    int old = *a;
 
-  v2 = *result;
-  *result = *a2;
-  *a2 = v2;
-  return result;
+    *a = *b;
+    *b = old;
 }
 
-int  OnGraphicsMode7OptionSelected(int a1)
-{
-  int v2;
-  int v3;
+/* ---- Text tool ---------------------------------------------------------------- */
 
-  ApplyGraphicsSelection(a1);
-  FinishGraphicsToolStep_021f4ea4(a1);
-  *(u32 *)(a1 + 118164) = 0;
-  v2 = GetDisplayChild(a1 + 20772, *(short *)(a1 + 20986));
-  SetPromptTextFromTable(a1, v2, 0);
-  v3 = 0x1de20u;
-  *(u16 *)(a1 + 0x1de20u) = 0;
-  *(u32 *)(a1 + 122404) = 0;
-  *(u32 *)(a1 + 122408) = 0;
-  SelectRadioButton(a1 + 31740, *(short *)(a1 + v3));
-  PlaceGlyphMark(a1);
-  RenderTextStampGlyphs(a1);
-  BuildTextToolImage(a1, 56);
-  PlaySoundEffect(a1 + 11108, 5);
-  return ResetEditorIdleTimer(a1);
+/* An option of the text tool (capitals, small letters, accents, digits) was
+ * chosen: puts a selection down, ends the running step and starts at the
+ * first character of the first page. */
+void OnTextOptionSelected(GraphicsEditor *editor)
+{
+    ApplyGraphicsSelection(editor);
+    FinishGraphicsToolStep_021f4ea4(editor);
+    editor->toolStep = 0;
+    ShowDefaultButtonHint(editor, GetDisplayChild(&editor->textOptionGroup, editor->textOptionGroup.selected), 0);
+    editor->textItem = 0;
+    editor->textItemPage = 0;
+    editor->textPage = 0;
+    SelectRadioButton(&editor->pageItemGroup, editor->textItem);
+    PlaceGlyphMark(editor);
+    RenderTextStampGlyphs(editor);
+    target_021f0d50(editor, BOTH_SPRITE_TARGETS);
+    PlaySoundEffect(&editor->soundEffects, 5);
+    ResetEditorIdleTimer(editor);
 }
 
-int  SetupAndHideControl(int a1, int a2)
+/* A scroll arrow was let go: ResetButtonAndStopSound, and the sound again. */
+void ReleaseScrollArrow(GraphicsEditor *editor, GraphicsWidget *arrow)
 {
-  ResetButtonAndStopSound(a1, a2);
-  return StopSoundHandle_02005be0(a1 + 11140, 0);
+    target_021eb6fc(editor, arrow);
+    StopSoundPlayer(&editor->arrowScrollSound, 0);
 }
 
-int  ResetAndPlayAnimation_021eb940(int a1)
+/* ---- Frame picker ("Import a cel from what art?") ------------------------------ */
+
+/* A cel was imported: back to the paint screen, with a sound. */
+void FinishCelImport(GraphicsEditor *editor)
 {
-  ShowGraphicsEditorMainControls();
-  return PlaySoundEffect(a1 + 11108, 35);
+    ShowGraphicsEditorMainControls(editor);
+    PlaySoundEffect(&editor->soundEffects, 35);
 }
 
-int  OpenEditorGridPanel_021ec020(int a1)
+/* Opens the picker; its back button slides in. */
+void OpenCelImportPicker(GraphicsEditor *editor)
 {
-  OpenEditorGridPanel(a1);
-  JumpObjectMotionForward(a1 + 97232);
-  SetMotionReverse(a1 + 97232, 1);
-  return ResetAnimationIfActive(a1 + 97232);
+    OpenEditorGridPanel(editor);
+    JumpObjectMotionToForwardEnd(&editor->pickerWidgets[PICKER_BACK_BUTTON]);
+    SetMotionReverse(&editor->pickerWidgets[PICKER_BACK_BUTTON], 1);
+    JumpObjectMotionToMiddle(&editor->pickerWidgets[PICKER_BACK_BUTTON]);
 }
 
-int  ClosePromptAndRestoreState(u8 *a1)
+/* ---- Prompts ------------------------------------------------------------------- */
+
+/* Before a prompt opens: locks the editor's controls and puts the zoom grid
+ * away, keeping its setting for RefreshGraphicsEditorState. */
+void PrepareEditorPrompt(GraphicsEditor *editor)
 {
-  SetGraphicsEditorControlsFlag(a1, 1);
-  a1[118182] = a1[118181];
-  a1[118181] = 0;
-  return DrawGraphicsEditorBrushPanel_021f33b0(a1);
+    SetGraphicsEditorControlsFlag(editor, 1);
+    editor->brushPanelSetting = editor->brushPanelShown;
+    editor->brushPanelShown = 0;
+    DrawGraphicsEditorBrushPanel_021f33b0(editor);
 }
 
-int  ShowPromptText22(u8 *a1)
-{
-  int v2;
+/* The steps that run when one of these prompts has closed: each says what
+ * was done and gives the controls back (RefreshGraphicsEditorState). */
 
-  v2 = GetMessageString(0x21a2760u, 0xf0022u);
-  SetPromptTextImmediate(a1, v2);
-  return RefreshGraphicsEditorState(a1);
+/* Font colour, OK. */
+void FinishFontColorPrompt(GraphicsEditor *editor)
+{
+    ShowBarTextThenDefault(editor, GetMessageString(gMessageBank, LINE_FONT_COLOR_SET));
+    target_021eca68(editor);
 }
 
-int  ShowPromptAndRefresh(int a1)
+/* Font colour, cancelled: back to the colour from before. */
+void CancelFontColorPrompt(GraphicsEditor *editor)
 {
-  int v2;
-
-  *(u8 *)(a1 + 122428) = *(u32 *)(a1 + 118196);
-  BuildTextToolImage(a1, 56);
-  v2 = GetMessageString(0x21a2760u, 0xf0021u);
-  SetPromptTextImmediate(a1, v2);
-  return RefreshGraphicsEditorState((u8 *)a1);
+    editor->textColor = editor->subPanelToggle;
+    target_021f0d50(editor, BOTH_SPRITE_TARGETS);
+    ShowBarTextThenDefault(editor, GetMessageString(gMessageBank, LINE_FONT_COLOR_KEPT));
+    target_021eca68(editor);
 }
 
-int  RefreshGraphicsEditorPrompt(int a1)
+/* Font style, OK: the button shows the style, the characters are drawn in
+ * it. */
+void FinishFontStylePrompt(GraphicsEditor *editor)
 {
-  int v2;
-
-  SetEntryAnimation(a1 + 42904, 0, 2 * *(u32 *)(a1 + 122420));
-  RenderTextStampGlyphs(a1);
-  v2 = GetMessageString(0x21a2760u, 0xf0020u);
-  SetPromptTextImmediate(a1, v2);
-  return RefreshGraphicsEditorState((u8 *)a1);
+    SetEntryAnimation(&editor->buttons[BUTTON_FONT_STYLE], 0, 2 * editor->fontSet);
+    RenderTextStampGlyphs(editor);
+    ShowBarTextThenDefault(editor, GetMessageString(gMessageBank, LINE_FONT_STYLE_SET));
+    target_021eca68(editor);
 }
 
-int  RefreshGraphicsEditorResources(int a1)
+/* Font style, cancelled: loads the fonts from before again. */
+void CancelFontStylePrompt(GraphicsEditor *editor)
 {
-  int v2;
-
-  *(u32 *)(a1 + 122420) = (unsigned char)*(u32 *)(a1 + 118196);
-  LoadGraphicsEditorResourceSet(a1);
-  BuildTextToolImage(a1, 56);
-  RenderTextStampGlyphs(a1);
-  v2 = GetMessageString(0x21a2760u, 0xf001fu);
-  SetPromptTextImmediate(a1, v2);
-  return RefreshGraphicsEditorState((u8 *)a1);
+    editor->fontSet = (unsigned char)editor->subPanelToggle;
+    LoadGraphicsEditorResourceSet(editor);
+    target_021f0d50(editor, BOTH_SPRITE_TARGETS);
+    RenderTextStampGlyphs(editor);
+    ShowBarTextThenDefault(editor, GetMessageString(gMessageBank, LINE_FONT_STYLE_KEPT));
+    target_021eca68(editor);
 }
 
-int  RestoreGraphicsHintTilemap(int a1)
+/* The font style prompt is open: draws the frame of its sample line and
+ * selects the current style, which writes a sample (fontSet is -1 first, so
+ * that it counts as a change). */
+void StartFontStylePrompt(GraphicsEditor *editor)
 {
-  int v2;
+    GraphicsWidget *button;
 
-  CopyTilemap(0x21a0ae4u, 4, 7, a1 + 11048);
-  v2 = a1 + 78400 + 368 * *(u32 *)(a1 + 122420);
-  *(u32 *)(a1 + 122420) = -1;
-  return SelectGraphicsFontSet(a1, v2);
+    CopyTilemap(&gMainBg1, 4, 7, &editor->tilemaps[11]);
+    button = &editor->fontWidgets[editor->fontSet];
+    editor->fontSet = -1;
+    SelectGraphicsFontSet(editor, button);
 }
 
-int  ShowGraphicsToolPrompt(u8 *a1)
+/* Animation speed, OK. */
+void FinishAnimationSpeedPrompt(GraphicsEditor *editor)
 {
-  int v2;
-
-  v2 = GetMessageString(0x21a2760u, 0xf002du);
-  SetPromptTextImmediate(a1, v2);
-  RefreshGraphicsEditorState(a1);
-  return UpdatePlayButtonIcon(a1, 0);
+    ShowBarTextThenDefault(editor, GetMessageString(gMessageBank, LINE_SPEED_SET));
+    target_021eca68(editor);
+    UpdatePlayButtonIcon(editor, 0);
 }
 
-int  ShowPromptText24(u8 *a1)
+/* "Add a cel?": the cel has been added. */
+void FinishAddCelPrompt(GraphicsEditor *editor)
 {
-  int v2;
-
-  v2 = GetMessageString(0x21a2760u, 0xf0024u);
-  SetPromptTextImmediate(a1, v2);
-  return RefreshGraphicsEditorState(a1);
+    ShowBarTextThenDefault(editor, GetMessageString(gMessageBank, LINE_CEL_ADDED));
+    target_021eca68(editor);
 }
 
-int  ShowPromptText23(u8 *a1)
+/* "Add a cel?" answered with no. */
+void CancelAddCelPrompt(GraphicsEditor *editor)
 {
-  int v2;
-
-  v2 = GetMessageString(0x21a2760u, 0xf0023u);
-  SetPromptTextImmediate(a1, v2);
-  return RefreshGraphicsEditorState(a1);
+    ShowBarTextThenDefault(editor, GetMessageString(gMessageBank, LINE_CEL_NOT_ADDED));
+    target_021eca68(editor);
 }
 
-int  ShowPromptText26(u8 *a1)
+/* "Delete this cel?": the cel has been deleted. */
+void FinishDeleteCelPrompt(GraphicsEditor *editor)
 {
-  int v2;
-
-  v2 = GetMessageString(0x21a2760u, 0xf0026u);
-  SetPromptTextImmediate(a1, v2);
-  return RefreshGraphicsEditorState(a1);
+    ShowBarTextThenDefault(editor, GetMessageString(gMessageBank, LINE_CEL_DELETED));
+    target_021eca68(editor);
 }
 
-int  ShowPromptText25(u8 *a1)
+/* "Delete this cel?" answered with no. */
+void CancelDeleteCelPrompt(GraphicsEditor *editor)
 {
-  int v2;
-
-  v2 = GetMessageString(0x21a2760u, 0xf0025u);
-  SetPromptTextImmediate(a1, v2);
-  return RefreshGraphicsEditorState(a1);
+    ShowBarTextThenDefault(editor, GetMessageString(gMessageBank, LINE_CEL_NOT_DELETED));
+    target_021eca68(editor);
 }

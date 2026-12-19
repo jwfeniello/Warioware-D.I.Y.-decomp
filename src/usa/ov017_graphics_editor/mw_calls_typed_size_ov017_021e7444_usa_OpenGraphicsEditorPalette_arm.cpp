@@ -3,6 +3,7 @@
 #define gGraphicsEditTarget target_021a2c94
 #define SetDefaultMessageBarText target_02039534
 #define gMessageBank target_021a2760
+#define str_Menu_GTG_ov017 target_022052c4
 #define SetRomDirectory target_0200136c
 #define GetMessageString target_0200c3cc
 #define ApplyGraphicsSelection target_021f1dd4
@@ -27,7 +28,7 @@ void ApplyGraphicsSelection(GraphicsEditor *), FinishGraphicsToolStep_021f4ea4(G
     PlaySoundEffect(GraphicsSound *, int);
 }
 extern "C" {
-extern u8 gMessageBank[], target_022052c4[]; /* target_022052c4: passed to SetRomDirectory */
+extern u8 gMessageBank[], str_Menu_GTG_ov017[]; /* str_Menu_GTG_ov017: passed to SetRomDirectory */
 extern u8 *target_02202c6c[][5];  /* stamp sheet file per category; row 1 for record slots */
 u8 *GetMessageString(u8 *, int);
 void SetDefaultMessageBarText(GraphicsEditor *, u8 *), SelectRadioButton(GraphicsButtonGroup *, int),
@@ -70,7 +71,7 @@ extern "C" void SelectGraphicsStampCategory(GraphicsEditor *editor) {
     SetEntryAnimation(&editor->buttons[5], 0, 2);
   GRAPHICS_SET_ACTIVE(&editor->buttons[5], lastCategory);
   LoadStampSheetAndRenderIcons(editor);
-  SetRomDirectory(target_022052c4);
+  SetRomDirectory(str_Menu_GTG_ov017);
   ReleaseImageBuffer(&editor->stampSheet);
   int category = editor->stampCategoryGroup.selected;
   int recordSlot = gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL || gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL_PART;

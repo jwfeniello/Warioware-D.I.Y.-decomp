@@ -33,7 +33,7 @@ typedef struct SceneGlobals {
     unsigned char unknown02;            /* 0x002 data_021a2b5e, ov013 */
     unsigned char unknown03;            /* 0x003 gCenterFriendsChanged, ov005 */
     unsigned char unknown04;            /* 0x004 data_021a2b60, ov018 */
-    unsigned char unknown05;            /* 0x005 data_021a2b61, ov004 */
+    unsigned char unknown05;            /* 0x005 StartCompanyScene_bss_021a2b61, ov004 */
     unsigned char companyDojoResult;    /* 0x006 gCompanyDojoResult */
     unsigned char unknown07;            /* 0x007 data_021a2b63, ov015, ov017: skips the copy of the part being edited */
     unsigned char unknown08;            /* 0x008 data_021a2b64, ov004 */
@@ -41,7 +41,7 @@ typedef struct SceneGlobals {
     unsigned char makerImporting;       /* 0x00A gMakerImporting */
     unsigned char unknown0B;            /* 0x00B gShopEntryHome, in entry mode 2 the shop opens its home view instead of a booth */
     unsigned char unknown0C;            /* 0x00C data_021a2b68, the shop: probably music timing; copied to Shelf.showSlotMark */
-    unsigned char unknown0D;            /* 0x00D data_021a2b69, ov004 */
+    unsigned char unknown0D;            /* 0x00D StartCompanyScene_bss_021a2b69, ov004 */
     unsigned char unknown0E;            /* 0x00E data_021a2b6a, ov018 */
     unsigned char unknown0F;            /* 0x00F data_021a2b6b, ov018 */
     unsigned char unknown10;            /* 0x010 data_021a2b6c, ov004 */
@@ -85,7 +85,7 @@ typedef struct SceneGlobals {
     int shopBooth;                      /* 0x080 gShopBooth */
     int shopOption;                     /* 0x084 gShopOption */
     int unknown88;                      /* 0x088 data_021a2be4, ov018 */
-    int unknown8C;                      /* 0x08C data_021a2be8, ov018 */
+    int unknown8C;                      /* 0x08C gMusicEditGame, ov018 */
     int makerMaticSlot;                 /* 0x090 gMakerMaticSlot */
     int makerMaticLabel;                /* 0x094 gMakerMaticLabel */
     int arrangementHighlightedSlot;     /* 0x098 gArrangementHighlightedSlot */
@@ -107,7 +107,7 @@ typedef struct SceneGlobals {
     int makerMaticKind;                 /* 0x0D8 gMakerMaticKind */
     int playMode;                       /* 0x0DC gPlayMode */
     int unusedE0;                       /* 0x0E0 */
-    int unknownE4;                      /* 0x0E4 data_021a2c40, ov018 */
+    int unknownE4;                      /* 0x0E4 gMusicEditOption, ov018 */
     int playMaxLives;                   /* 0x0E8 gPlayMaxLives */
     int musicEditTrack;                 /* 0x0EC gMusicEditTrack */
     int unknownF0;                      /* 0x0F0 data_021a2c4c, ov018 */
@@ -154,12 +154,12 @@ typedef struct SceneGlobalDefaults {
     unsigned char shipShowIntro;   /* 0x00 gShipShowIntro, 1 */
     unsigned char shopFreshEntry;  /* 0x01 gShopFreshEntry, 1 */
     unsigned char unknown02;       /* 0x02 data_020c0b56, 1; set by ExitShop */
-    unsigned char unknown03;       /* 0x03 data_020c0b57, 1; ov018 */
+    unsigned char unknown03;       /* 0x03 gMusicEditorMode, 1; ov018 */
     short unknown04;               /* 0x04 data_020c0b58 */
     short companyJob;              /* 0x06 gCompanyJob, -1: none */
     short graphicsLastTool;        /* 0x08 gGraphicsLastTool, 1 */
     short pad0A;
-    int unknown0C;                 /* 0x0C data_020c0b60, -1; ov018 */
+    int unknown0C;                 /* 0x0C gMusicEditTempo, -1; ov018 */
     int shopView;                  /* 0x10 gShopView, 1 */
     int jobSelectedPart;           /* 0x14 gJobSelectedPart, -1: none */
     int unknown18;                 /* 0x18 data_020c0b6c, 0; ov015, ov017 */

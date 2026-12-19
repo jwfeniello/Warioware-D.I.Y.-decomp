@@ -1,9 +1,16 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define nonport_send main_0205012c_usa_call
+#define nonport_longrand main_02050ba4_usa_call
+#define B64InitEncodeStream main_020510c4_usa_body
 #define RecordErrorCode target_0204ffe8
 #define DisableIrqFiq target_02094b98
 #define SetIrqFiqDisableBits target_02094bac
+#define nextlongrand target_02050b58
 #define gsimalloc target_020511fc
 #define gsifree target_0205122c
+#define SOC_Shutdown target_0207a804
+#define SOC_Close target_0207a810
+#define SOC_GetHostByName target_0207a81c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -13,15 +20,15 @@ typedef unsigned char u8;
 typedef signed char s8;
 
 extern int RecordErrorCode();
-extern int target_02050b58();
+extern int nextlongrand();
 extern int gsimalloc();
 extern int gsifree();
 extern int target_0207a5f4();
 extern int target_0207a6a8();
 extern int target_0207a75c();
-extern int target_0207a804();
-extern int target_0207a810();
-extern int target_0207a81c();
+extern int SOC_Shutdown();
+extern int SOC_Close();
+extern int SOC_GetHostByName();
 extern int DisableIrqFiq();
 extern int SetIrqFiqDisableBits();
 
@@ -37,7 +44,7 @@ int main_02050014_usa_call()
 {
   int v0;
 
-  v0 = target_0207a810();
+  v0 = SOC_Close();
   return RecordErrorCode(v0, -1);
 }
 
@@ -45,7 +52,7 @@ int main_02050028_usa_call()
 {
   int v0;
 
-  v0 = target_0207a804();
+  v0 = SOC_Shutdown();
   return RecordErrorCode(v0, -1);
 }
 
@@ -57,7 +64,7 @@ int main_020500e8_usa_call()
   return RecordErrorCode(v0, -1);
 }
 
-int main_0205012c_usa_call()
+int nonport_send()
 {
   int v0;
 
@@ -98,7 +105,7 @@ int  main_0205057c_usa_call(int a1, int *a2)
   int v3;
   int v5;
 
-  v3 = target_0207a81c();
+  v3 = SOC_GetHostByName();
   if ( v3 == 0 )
     return -1;
   v5 = gsimalloc(8);
@@ -126,16 +133,16 @@ void main_02050660_usa_call(void)
 {
 }
 
-unsigned int main_02050ba4_usa_call()
+unsigned int nonport_longrand()
 {
   unsigned int result;
 
-  result = target_02050b58(*(u32 *)0x20c415cu);
+  result = nextlongrand(*(u32 *)0x20c415cu);
   *(u32 *)0x20c415cu = result;
   return result;
 }
 
-u32 * main_020510c4_usa_body(u32 *result, int a2, int a3, int a4)
+u32 * B64InitEncodeStream(u32 *result, int a2, int a3, int a4)
 {
   *result = a2;
   result[1] = a3;

@@ -6,11 +6,11 @@
 #define WM_MeasureChannel main_020a0a8c_usa_call
 #define SetWirelessCallbackLocked main_020a0b04_usa_call
 #define ConfigureSoundChannelLocked main_020a0b2c_usa_call
-#define SendWirelessPacketType6 main_020a1788_usa_call
+#define MBi_CommParentSendMsg main_020a1788_usa_call
 #define FlushAndSendBuffer main_020a2bc4_usa_call
 #define SendCommandAndNotify main_020a4fbc_usa_call
 #define SendNetCommandWithIrqDisabled main_020a5620_usa_call
-#define SaveAndSetWaitControl main_020a5b00_usa_body
+#define CTRDGi_ChangeLatestAccessCycle main_020a5b00_usa_body
 #define FinishAndRestoreInterrupts main_020a5bd8_usa_call
 #define SetDataPermissionMode main_020a5c4c_usa_call
 #define WakeThreadAndUpdateIrqState main_020a5fec_usa_call
@@ -26,9 +26,11 @@
 #define DisableIrq target_02094b6c
 #define WMi_SetCallbackTable target_0209e060
 #define WMi_SendCommand target_0209e0d0
+#define WMi_CheckIdle target_0209e218
+#define CTRDGi_InitTaskInfo target_020a6078
 #define CallLockCardBusWithCallback target_02092b24
 #define OS_CreateThread target_02093140
-#define WakeThreadLocked target_020934dc
+#define OS_WakeupThreadDirect target_020934dc
 #define DC_StoreRange target_02093e0c
 #define DC_FlushRange target_02093e28
 #define DC_WaitWriteBufferEmpty target_02093e4c
@@ -38,8 +40,13 @@
 #define WMi_GetSystemWork target_0209e1ec
 #define WMi_CheckStateEx target_0209e260
 #define WM_SetMPDataToPortEx target_0209f914
+#define WM_StartDataSharing target_0209fc8c
 #define IsValidChannel target_020a1eac
-#define IsNetInitialized target_020a5474
+#define MBi_SendMP target_020a5008
+#define MBi_CheckWmErrcode target_020a5190
+#define MBi_IsTaskAvailable target_020a5474
+#define MBi_SetTask target_020a54bc
+#define MBi_MakeParentSendBuffer target_020a56fc
 #define IsReadyAndNotBusy target_020a59b4
 #define Crc32UpdateTable target_020a62fc
 /* NAMES END */
@@ -52,7 +59,7 @@ typedef signed char s8;
 
 extern int CallLockCardBusWithCallback();
 extern int OS_CreateThread();
-extern int WakeThreadLocked();
+extern int OS_WakeupThreadDirect();
 extern int DC_StoreRange();
 extern int DC_FlushRange();
 extern int DC_WaitWriteBufferEmpty();
@@ -64,19 +71,19 @@ extern int WMi_SetCallbackTable();
 extern int WMi_SendCommand();
 extern int WMi_SendCommandDirect();
 extern int WMi_GetSystemWork();
-extern int target_0209e218();
+extern int WMi_CheckIdle();
 extern int WMi_CheckStateEx();
 extern int WM_SetMPDataToPortEx();
-extern int target_0209fc8c();
+extern int WM_StartDataSharing();
 extern int IsValidChannel();
 extern int target_020a2bc4();
-extern int target_020a5008();
-extern int target_020a5190();
-extern int IsNetInitialized();
-extern int target_020a54bc();
-extern int target_020a56fc();
+extern int MBi_SendMP();
+extern int MBi_CheckWmErrcode();
+extern int MBi_IsTaskAvailable();
+extern int MBi_SetTask();
+extern int MBi_MakeParentSendBuffer();
 extern int IsReadyAndNotBusy();
-extern int target_020a6078();
+extern int CTRDGi_InitTaskInfo();
 extern int target_020a617c();
 extern int Crc32UpdateTable();
 
@@ -87,14 +94,14 @@ int  ComputeIndexedTableOffset(int a1, int a2, int a3, char a4)
 
 int  SendRequestDefault(int a1, unsigned int a2)
 {
-  return target_0209fc8c(a1, a2, 0xFFFF, 2, 1);
+  return WM_StartDataSharing(a1, a2, 0xFFFF, 2, 1);
 }
 
 int  SendWirelessCommand20(int a1, unsigned int a2, int a3)
 {
   int result;
 
-  result = target_0209e218();
+  result = WMi_CheckIdle();
   if ( result == 0 )
   {
     if ( a2 > 3 )
@@ -117,7 +124,7 @@ int  SendWirelessCommand29(int a1, int a2, int a3, int a4, unsigned short a5)
 {
   int result;
 
-  result = target_0209e218();
+  result = WMi_CheckIdle();
   if ( result == 0 )
   {
     WMi_SetCallbackTable(29, a1);
@@ -177,14 +184,14 @@ int  ConfigureSoundChannelLocked(int a1)
   }
 }
 
-int  SendWirelessPacketType6(char a1, int a2)
+int  MBi_CommParentSendMsg(char a1, int a2)
 {
   int v3;
   u8 v5[8];
 
   v3 = *(u32 *)0x21dd62cu;
   v5[0] = a1;
-  target_020a56fc(v5, v3);
+  MBi_MakeParentSendBuffer(v5, v3);
   return target_020a2bc4(6, a2, *(u32 *)0x21dd62cu);
 }
 
@@ -192,7 +199,7 @@ int  FlushAndSendBuffer(int a1, int a2, int a3)
 {
   DC_FlushRange(a3, (a1 + 31) & 0xFFFFFFE0);
   DC_WaitWriteBufferEmpty();
-  return target_020a5008(a3, a1, a2);
+  return MBi_SendMP(a3, a1, a2);
 }
 
 int  SendCommandAndNotify(int a1, int a2, unsigned int a3, int a4, unsigned short a5)
@@ -200,7 +207,7 @@ int  SendCommandAndNotify(int a1, int a2, unsigned int a3, int a4, unsigned shor
   int v5;
 
   v5 = WM_SetMPDataToPortEx(a1, 0, a2, a3, a5, 1u, 3u);
-  target_020a5190(15, v5);
+  MBi_CheckWmErrcode(15, v5);
   return v5;
 }
 
@@ -209,12 +216,12 @@ int  SendNetCommandWithIrqDisabled(int a1)
   int v2;
 
   v2 = DisableIrq();
-  if ( IsNetInitialized() )
-    target_020a54bc((u32 *)(*(u32 *)0x21dd660u + 196), 0, a1, 0);
+  if ( MBi_IsTaskAvailable() )
+    MBi_SetTask((u32 *)(*(u32 *)0x21dd660u + 196), 0, a1, 0);
   return SetIrqDisableBit(v2);
 }
 
-u32 SaveAndSetWaitControl(u32 arg0)
+u32 CTRDGi_ChangeLatestAccessCycle(u32 arg0)
 {
     u32 v0 = *(volatile u16 *)0x4000204u;
     *(volatile u32 *)arg0 = ((s32)(v0 & 0xcu) >> 2);
@@ -260,11 +267,11 @@ int  WakeThreadAndUpdateIrqState(u32 *a1)
   if ( *(u32 *)0x21dd848u == 0 )
   {
     *(u32 *)0x21dd848u = (int)a1;
-    target_020a6078(a1 + 49);
-    target_020a6078(0x21dd84cu);
+    CTRDGi_InitTaskInfo(a1 + 49);
+    CTRDGi_InitTaskInfo(0x21dd84cu);
     a1[48] = 0;
     OS_CreateThread(a1, (int)0x20a608cu, (int)a1, (int)0x21ddc70u, 1024, 20);
-    WakeThreadLocked((int)a1);
+    OS_WakeupThreadDirect((int)a1);
   }
   return SetIrqDisableBit(v2);
 }

@@ -4,11 +4,14 @@
 #define DestructDisplayContainer target_02012908
 #define DestructSprite target_02012898
 #define DestroyArray target_020b6020
-#define DestroySoundHandle target_02005b70
-#define DestroyMemberAt20 target_0200cd04
+#define DestructSoundPlayer target_02005b70
+#define DestructMotion target_0200cd04
 #define DestructTilemap target_02008c44
 #define DestructMicInput target_02018530
 #define DestructKeyboard target_0203aa6c
+#define vtable_CFactory_021e1bb8 target_021e1bb8
+#define vtable_CFactory target_021e1c18
+#define vtable_CFactory_021e1c88 target_021e1c88
 #define DestructSavingWindow target_0203a420
 #define DestructImageBuffer target_01ff81fc
 #define DestructSceneBase target_0203553c
@@ -22,11 +25,11 @@ void *DestructMicInput(FactoryMicInput *);
 void *DestructKeyboard(Keyboard *);
 /* The vtables, as in ConstructOverlay06Scene. */
 extern int target_021e18e4;
-extern int target_021e1bb8;
-extern int target_021e1c18;
-extern int target_021e1c88;
-int DestroySoundHandle(void *);
-int DestroyMemberAt20(void *);
+extern int vtable_CFactory_021e1bb8;
+extern int vtable_CFactory;
+extern int vtable_CFactory_021e1c88;
+int DestructSoundPlayer(void *);
+int DestructMotion(void *);
 int DestructSprite(void *);
 int DestructSavingWindow(void *);
 void *DestructImageBuffer(void *);
@@ -39,17 +42,17 @@ void ReleaseFactoryResources(FactoryScene *);
 /* The scene destructor: releases the resources, then destroys the members
  * in the reverse order of ConstructOverlay06Scene and the scene base. */
 FactoryScene *DestructFactoryScene(FactoryScene *scene) {
-    scene->base.vtable = &target_021e1bb8;
-    scene->resourceVtable = &target_021e1c88;
-    *(int **)&scene->base.control = &target_021e1c18;
+    scene->base.vtable = &vtable_CFactory_021e1bb8;
+    scene->resourceVtable = &vtable_CFactory_021e1c88;
+    *(int **)&scene->base.control = &vtable_CFactory;
     ReleaseFactoryResources(scene);
     DestructMicInput(&scene->micInput);
     DestructKeyboard(&scene->keyboard);
-    DestroySoundHandle(scene->fade.sound);
-    DestroyMemberAt20(scene->fade.motion);
+    DestructSoundPlayer(scene->fade.sound);
+    DestructMotion(scene->fade.motion);
     DestructSavingWindow(&scene->promptSprite);
-    DestroySoundHandle(scene->widget51E0.sound);
-    DestroyMemberAt20(scene->widget51E0.motion);
+    DestructSoundPlayer(scene->widget51E0.sound);
+    DestructMotion(scene->widget51E0.motion);
     DestroyArray(scene->titleSprites, 3, sizeof(FactorySprite), DestructSprite);
     DestructDisplayContainer(&scene->titleList);
     DestroyArray(scene->buttons, 4, sizeof(FactorySprite), DestructSprite);
@@ -74,17 +77,17 @@ FactoryScene *DestructFactoryScene(FactoryScene *scene) {
 /* The deleting destructor: as DestructFactoryScene, then frees the
  * scene. */
 FactoryScene *DeleteFactoryScene(FactoryScene *scene) {
-    scene->base.vtable = &target_021e1bb8;
-    scene->resourceVtable = &target_021e1c88;
-    *(int **)&scene->base.control = &target_021e1c18;
+    scene->base.vtable = &vtable_CFactory_021e1bb8;
+    scene->resourceVtable = &vtable_CFactory_021e1c88;
+    *(int **)&scene->base.control = &vtable_CFactory;
     ReleaseFactoryResources(scene);
     DestructMicInput(&scene->micInput);
     DestructKeyboard(&scene->keyboard);
-    DestroySoundHandle(scene->fade.sound);
-    DestroyMemberAt20(scene->fade.motion);
+    DestructSoundPlayer(scene->fade.sound);
+    DestructMotion(scene->fade.motion);
     DestructSavingWindow(&scene->promptSprite);
-    DestroySoundHandle(scene->widget51E0.sound);
-    DestroyMemberAt20(scene->widget51E0.motion);
+    DestructSoundPlayer(scene->widget51E0.sound);
+    DestructMotion(scene->widget51E0.motion);
     DestroyArray(scene->titleSprites, 3, sizeof(FactorySprite), DestructSprite);
     DestructDisplayContainer(&scene->titleList);
     DestroyArray(scene->buttons, 4, sizeof(FactorySprite), DestructSprite);

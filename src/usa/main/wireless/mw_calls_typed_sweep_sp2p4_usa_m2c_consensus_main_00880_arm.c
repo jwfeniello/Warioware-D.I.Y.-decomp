@@ -1,18 +1,16 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define QueryChannelIfActive main_0201ebb8_usa_m2c_consensus_sweep_sp2p4_natural
+#define GetMpLinkLevel main_0201ebb8_usa_m2c_consensus_sweep_sp2p4_natural
 #define WM_GetLinkLevel target_0209eadc
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/multiplayer_calls.h"
 
-s32 WM_GetLinkLevel(void);
+int WM_GetLinkLevel(void);
 
-s32 QueryChannelIfActive(void *arg0) {
-    if ((M2C_FIELD(arg0, u8 *, 0x23BF) == 0) && (M2C_FIELD(arg0, s32 *, 0x2378) == 0)) {
+/* The signal strength, 0-3; 0 while the session is off. */
+int GetMpLinkLevel(MpMgr *session)
+{
+    if (session->busy == 0 && session->state == MP_STATE_NONE) {
         return 0;
     }
     return WM_GetLinkLevel();
 }
-

@@ -508,7 +508,7 @@ void target_021edba4(AshleyStage *, int ticks, AshleyStep *steps, int count); /*
 void target_021edde4(AshleyStage *, int ticks, AshleyStep *steps, int count); /* ShowAshleyWipeStep */
 void target_021ed56c(AshleyStage *);              /* RemoveAshleyIntroSprites */
 void target_021ed604(AshleyStage *, int score);   /* SetAshleyScoreDigits */
-void target_021e920c(SceneSprite *, short x, short y); /* SetSpritePosition_021e920c */
+void target_021e920c(SceneSprite *, short x, short y); /* SetStageSpritePosition_ov023 */
 #endif
 #ifdef __cplusplus
 }

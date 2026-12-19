@@ -20,7 +20,7 @@
 #define AllocWithFlags target_02002730
 #define MemCopy32 target_020955c4
 #define InitSpriteImage target_02009e34
-#define ApplyIndexedResourceFrame target_0200a9fc
+#define InitSpriteImageAnimation target_0200a9fc
 #define GetSpriteTileNumber target_0200aa84
 #define DestructSpriteImage target_02009ec8
 #define PlaceDisplayObjectAt target_0200ef78
@@ -42,6 +42,9 @@
 #define ClearGame target_0202e7c0
 #define InitBlankRecord target_02031ebc
 #define ClearComic target_020320d0
+#define str_Menu_Shop_020c1fbc target_020c1fbc
+#define str_ShopO_ShelfG_NCGR target_020c1fc8
+#define str_ShopO_ShelfM_NCGR target_020c1fdc
 #define gSaveManagerHigh target_021cad24
 /* NAMES END */
 typedef unsigned int u32;
@@ -57,7 +60,7 @@ extern "C" void SetRomDirectory(void *);
 extern "C" s32 AllocWithFlags(s32, s32);
 extern "C" void MemCopy32(void *, s32, s32);
 extern "C" void InitSpriteImage(void *);
-extern "C" void ApplyIndexedResourceFrame(void *);
+extern "C" void InitSpriteImageAnimation(void *);
 extern "C" void SetSpriteAnimationIndex(void *, s32);
 extern "C" s32 GetSpriteTileNumber(void *, s32, s32);
 extern "C" void LoadCharacterDataFile(s32, void *, s32, s32, s32, s32);
@@ -92,9 +95,9 @@ extern "C" void ClearGame(void *);
 extern "C" void InitBlankRecord(void *);
 extern "C" void ClearComic(void *);
 
-extern "C" u8 target_020c1fbc[];
-extern "C" u8 target_020c1fc8[];
-extern "C" u8 target_020c1fdc[];
+extern "C" u8 str_Menu_Shop_020c1fbc[];
+extern "C" u8 str_ShopO_ShelfG_NCGR[];
+extern "C" u8 str_ShopO_ShelfM_NCGR[];
 extern "C" u8 gSaveManager[];
 extern "C" u8 target_021c5d28[];
 extern "C" u8 gShelfHandlers[];
@@ -106,11 +109,20 @@ extern "C" u8 target_021a0af8[];
 #define RESULT_KIND(h, e) (F(e, u8, 0xE8) == 0 ? 0 : (IsCreationFromThisSave(h, e, 1) != 0 ? 1 : 2))
 #define SET_KIND(o, k) (F(o, u8, 0x172) = (u8)((F(o, u8, 0x172) & ~6) | ((((u32)(u8)(k)) << 30) >> 29)))
 
+/* Fills the shelf with the creations of one source (`mode` is Shelf.source,
+ * `sel` the slot selected, `page` the page shown or -1 for the one with the
+ * selection). Copies the save record to edit the order on, counts the pages
+ * (the shop items' only as far as they are unlocked), picks the slot to
+ * select, puts the strip on its page, and then goes through the slots: each
+ * one that holds a creation gets its package look and its marks (an item
+ * not obtained yet is locked; one that is also in the other storage is
+ * marked when flagC is set). Last the extra slot, the background on main BG2
+ * and the page tabs and arrows. */
 extern "C" void SetUpShelf(u8 *self, s32 mode, s32 sel, s32 page, s32 bg, u8 flagA, u8 flagB, u8 flagC) {
     u8 buf[0xA4];
     s32 i;
 
-    SetRomDirectory(target_020c1fbc);
+    SetRomDirectory(str_Menu_Shop_020c1fbc);
     if (F(self, s32, 0x99E0) == 0) {
         F(self, s32, 0x99E0) = AllocWithFlags(0x3000, 0);
     }
@@ -125,7 +137,7 @@ extern "C" void SetUpShelf(u8 *self, s32 mode, s32 sel, s32 page, s32 bg, u8 fla
         F(buf, s32, 0x18) = F(self, s32, 0xD8);
         F(buf, s32, 0x1C) = F(self, s32, 0xDC);
         if (F(buf, s32, 0x1C) != 0) {
-            ApplyIndexedResourceFrame(buf);
+            InitSpriteImageAnimation(buf);
             SetSpriteAnimationIndex(buf, 0);
         }
         SetSpriteAnimationIndex(buf, 0x95);
@@ -134,10 +146,10 @@ extern "C" void SetUpShelf(u8 *self, s32 mode, s32 sel, s32 page, s32 bg, u8 fla
         switch (F(self, u32, 0x9984)) {
         case 0:
         case 1:
-            LoadCharacterDataFile(0x18, target_020c1fc8, y << 7, 0, 0x280, 0);
+            LoadCharacterDataFile(0x18, str_ShopO_ShelfG_NCGR, y << 7, 0, 0x280, 0);
             break;
         case 2:
-            LoadCharacterDataFile(0x18, target_020c1fdc, y << 7, 0, 0x280, 0);
+            LoadCharacterDataFile(0x18, str_ShopO_ShelfM_NCGR, y << 7, 0, 0x280, 0);
             break;
         }
         DestructSpriteImage(buf);

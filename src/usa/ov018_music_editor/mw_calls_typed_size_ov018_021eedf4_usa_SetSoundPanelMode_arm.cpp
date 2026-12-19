@@ -4,7 +4,7 @@
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define ShowButtonStateAndPlaySound target_02037bd4
-#define SetPromptTextImmediate target_02039814
+#define ShowBarTextThenDefault target_02039814
 #define SetArrangementMode target_021f66a4
 #define gArrangementCallbacks target_0220a244
 /* NAMES END */
@@ -14,7 +14,7 @@ extern "C" {
 extern u8 gMessageBank[];
 int GetMessageString(u8 *, int);
 void ShowButtonStateAndPlaySound(ArrangementScene *, MusicWidget *, int, int, int),
-    SetPromptTextImmediate(ArrangementScene *, int), SetArrangementMode(ArrangementScene *, int);
+    ShowBarTextThenDefault(ArrangementScene *, int), SetArrangementMode(ArrangementScene *, int);
 void SetSpriteAnimationIndex(u8 *, int);
 }
 
@@ -25,7 +25,7 @@ void SetSpriteAnimationIndex(u8 *, int);
  * demo phrase. */
 extern "C" void HandleArrangementPlayButton(ArrangementScene *scene, MusicWidget *button) {
   ShowButtonStateAndPlaySound(scene, button, 0, 1, 0);
-  SetPromptTextImmediate(scene, GetMessageString(gMessageBank, 0x170005));
+  ShowBarTextThenDefault(scene, GetMessageString(gMessageBank, 0x170005));
   MemberCallbackRecord p = {gArrangementCallbacks[20].functionAddress,
                             gArrangementCallbacks[20].encodedThisAdjustment - 112};
   *(MemberCallbackRecord *)&button->callback6C = p;

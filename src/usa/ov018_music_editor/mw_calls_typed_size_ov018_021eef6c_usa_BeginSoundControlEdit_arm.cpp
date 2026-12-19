@@ -6,11 +6,11 @@
 #define gMessageBank target_021a2760
 #define gTouchInput target_020c97d8
 #define GetMessageString target_0200c3cc
-#define GetAbsoluteX target_0200eed4
+#define GetDisplayObjectX target_0200eed4
 #define GetShownSongTempo target_021f78a0
 #define GetTouchPosition target_020059b4
 #define SetEntryAnimation target_02011960
-#define SetPromptTextImmediate target_02039814
+#define ShowBarTextThenDefault target_02039814
 #define MemCopyAsm target_020956d8
 #define PlaySoundEffect target_02005ba4
 /* NAMES END */
@@ -20,9 +20,9 @@
 extern "C" {
 extern u8 gMessageBank[], gTouchInput[], *gMusicSong;
 int IsSoundOptionFlag4Clear(ArrangementScene *, MusicWidget *), GetMessageString(u8 *, int),
-    GetAbsoluteX(MusicWidget *), GetShownSongTempo(ArrangementScene *);
+    GetDisplayObjectX(MusicWidget *), GetShownSongTempo(ArrangementScene *);
 unsigned short *GetTouchPosition(u8 *);
-void SetEntryAnimation(MusicWidget *, int, int), SetPromptTextImmediate(ArrangementScene *, int),
+void SetEntryAnimation(MusicWidget *, int, int), ShowBarTextThenDefault(ArrangementScene *, int),
     MemCopyAsm(u8 *, u8 *, int), PlaySoundEffect(MusicSound *, int);
 }
 
@@ -49,8 +49,8 @@ extern "C" void BeginSoundControlEdit(ArrangementScene *scene, MusicWidget *knob
     *(MemberCallbackRecord *)&knob->callback5C = p;
   }
   SetEntryAnimation(&scene->songSettings[5], 0, 1);
-  SetPromptTextImmediate(scene, GetMessageString(gMessageBank, 0x17000a));
-  scene->sliderX = GetAbsoluteX(knob);
+  ShowBarTextThenDefault(scene, GetMessageString(gMessageBank, 0x17000a));
+  scene->sliderX = GetDisplayObjectX(knob);
   scene->sliderTouchX = *GetTouchPosition(gTouchInput);
   scene->sliderLastX = -1;
   scene->flag1C5E0 = 0;

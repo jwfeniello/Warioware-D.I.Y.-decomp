@@ -4,6 +4,9 @@
 #define LoadCanvasCharFile target_01ff863c
 #define InitCanvasSurface target_01ff82f0
 #define FillCanvas target_01ff8398
+#define str_Menu_Misc_020c21b0 target_020c21b0
+#define str_Teacher_NCGR target_020c21f8
+#define str_TeacherW_NCGR target_020c2208
 #define GetSpriteTileNumber target_0200aa84
 #define CopyClampedBufferRange target_01ff8488
 #define SetRomDirectory target_0200136c
@@ -13,9 +16,9 @@
 /* NAMES END */
 #include "wwdiy/menu_ui.h"
 
-extern int target_020c21b0;        /* Menu/Misc */
-extern int target_020c21f8;        /* Teacher.NCGR: Penny */
-extern int target_020c2208;        /* TeacherW.NCGR: Wario */
+extern int str_Menu_Misc_020c21b0;        /* Menu/Misc */
+extern int str_Teacher_NCGR;        /* Teacher.NCGR: Penny */
+extern int str_TeacherW_NCGR;        /* TeacherW.NCGR: Wario */
 int LoadCanvasCharFile(CanvasSurface *, int *file, int, int);
 int GetSpriteTileNumber(void *image);
 void InitCanvasSurface(CanvasSurface *, int width, unsigned int height);
@@ -39,7 +42,7 @@ void InitTutorialBalloonCanvases(TutorialBalloon *balloon) {
     int i;
     int j;
 
-    SetRomDirectory(&target_020c21b0);
+    SetRomDirectory(&str_Menu_Misc_020c21b0);
     AddDisplayChild(&balloon->panel, &balloon->leftSpeaker);
     AddDisplayChild(&balloon->panel, &balloon->rightSpeaker);
     AddDisplayChild(&balloon->panel, &balloon->balloon);
@@ -68,8 +71,8 @@ void InitTutorialBalloonCanvases(TutorialBalloon *balloon) {
     CopyClampedBufferRange(&balloon->blankImage, 0, (int)balloon->mainTiles, 0, size);
     InitCanvasSurface(&balloon->image, BALLOON_MAX_WIDTH, BALLOON_ROWS);
     FillCanvas(&balloon->image, 0);
-    LoadCanvasCharFile(&balloon->image128, &target_020c21f8, 0, 0);
-    LoadCanvasCharFile(&balloon->image150, &target_020c2208, 0, 0);
+    LoadCanvasCharFile(&balloon->image128, &str_Teacher_NCGR, 0, 0);
+    LoadCanvasCharFile(&balloon->image150, &str_TeacherW_NCGR, 0, 0);
     size = MENU_CHAR_COLORMODE_16;
     NNS_G2dCharCanvasInitForOBJ1D(&balloon->charCanvas, (int)balloon->subTiles, BALLOON_MAX_WIDTH, BALLOON_ROWS, size);
     size = 1;

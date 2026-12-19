@@ -1,19 +1,20 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetBalloonText main_02044b0c_usa_m2c_records_sweep_sp2p4_natural
+#define gPlayerName target_021a2d5f
 #define ExpandTextMarkers target_0200c084
 #define CenterSingleBalloonLine target_02045c94
 #define SetMessageArg target_0200c250
-#define UpdateMessageScrollPosition target_02044bfc
+#define ResetBalloonText target_02044bfc
 #define StartBalloonTextScroll target_02044db0
 #define ResetBalloonPen target_02045c58
 /* NAMES END */
 #include "wwdiy/menu_ui.h"
 
-extern int target_021a2d5f;        /* gSaveManager.record.playerName */
+extern int gPlayerName;        /* gSaveManager.record.playerName */
 signed char *ExpandTextMarkers(MenuTextBuffer *, signed char *text);
 void *CenterSingleBalloonLine(TutorialBalloon *);
 void SetMessageArg(void *, int tag, int text);
-void UpdateMessageScrollPosition(TutorialBalloon *);
+void ResetBalloonText(TutorialBalloon *);
 void StartBalloonTextScroll(TutorialBalloon *);
 void ResetBalloonPen(TutorialBalloon *);
 
@@ -32,10 +33,10 @@ void SetBalloonText(TutorialBalloon *balloon, int text) {
         StartBalloonTextScroll(balloon);
     } else if (balloon->width > 0) {
         balloon->flags = flags & ~4;
-        UpdateMessageScrollPosition(balloon);
+        ResetBalloonText(balloon);
     }
     balloon->flags &= ~4;
-    SetMessageArg(&balloon->text, MESSAGE_TAG_PLAYER_NAME, (int)&target_021a2d5f);
+    SetMessageArg(&balloon->text, MESSAGE_TAG_PLAYER_NAME, (int)&gPlayerName);
     ExpandTextMarkers(&balloon->text, (signed char *)text);
     balloon->position = 0;
     balloon->wait = 0;

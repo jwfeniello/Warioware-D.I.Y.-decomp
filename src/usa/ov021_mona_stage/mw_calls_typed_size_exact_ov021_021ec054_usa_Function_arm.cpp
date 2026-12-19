@@ -2,7 +2,7 @@
 #define MonaStage_UpdateFilm ov021_021ec054_usa_Function
 #define SetSpriteAnimationIndex target_0200aa2c
 #define QueueCanvasToVram target_01ff87cc
-#define LoadTileResourceAt target_02008fac
+#define CopyWholeTilemap target_02008fac
 #define FX_SinCosTable_ target_020ba9c0
 #define _s32_div_f target_020b3f68
 #define SetControlVisibility target_0200ea20
@@ -22,7 +22,7 @@ int _s32_div_f(int num, int den);
 void SetControlVisibility(StageSprite *, int);
 void SetSpriteAnimationIndex(SpriteImage *, int);
 void QueueCanvasToVram(CanvasSurface *, int, int);
-void LoadTileResourceAt(BgLayer *, int, Tilemap *);
+void CopyWholeTilemap(BgLayer *, int, Tilemap *);
 void CopyTilemapRectangle(BgLayer *, int, int, int, int, Tilemap *, int, int);
 void PlaySoundIfEnabled(u8 *, int);
 void MonaStage_ShowCorridor(MonaStage *);
@@ -60,11 +60,11 @@ extern "C" int MonaStage_UpdateFilm(MonaStage *stage, int time)
             SHOW(3, 1);
             gScreens[SCREEN_SUB].layers &= ~STAGE_LAYER_BG3; /* the logo */
             QueueCanvasToVram(&stage->jungleImages[0], STAGE_BOTTOM_BG | 2, 0);
-            LoadTileResourceAt(&gMainBg2, 0, &stage->jungleTilemaps[0]);
+            CopyWholeTilemap(&gMainBg2, 0, &stage->jungleTilemaps[0]);
             QueueCanvasToVram(&stage->jungleImages[1], STAGE_BOTTOM_BG | 3, 0);
-            LoadTileResourceAt(&gMainBg3, 0, &stage->jungleTilemaps[1]);
+            CopyWholeTilemap(&gMainBg3, 0, &stage->jungleTilemaps[1]);
             QueueCanvasToVram(&stage->jungleImages[2], STAGE_TOP_BG | 2, 0);
-            LoadTileResourceAt(&gSubBg2, 0, &stage->jungleTilemaps[2]);
+            CopyWholeTilemap(&gSubBg2, 0, &stage->jungleTilemaps[2]);
             break;
         case MONA_FILM_FOUND:
             SetSpriteAnimationIndex(&stage->filmSprites[1].image, MONA_FILM_SEQUENCE_MONA_PLEASED);
@@ -82,7 +82,7 @@ extern "C" int MonaStage_UpdateFilm(MonaStage *stage, int time)
             QueueCanvasToVram(&stage->templeImage, STAGE_BOTTOM_BG | 2, 0);
             CopyTilemapRectangle(&gMainBg2, 0, 0, 32, 33, &stage->templeTilemap, 0, 25);
             QueueCanvasToVram(&stage->templeImage, STAGE_TOP_BG | 2, 0);
-            LoadTileResourceAt(&gSubBg2, 0, &stage->templeTilemap);
+            CopyWholeTilemap(&gSubBg2, 0, &stage->templeTilemap);
             break;
         case MONA_FILM_WALK:
             PlaySoundIfEnabled(stage->play.music, MONA_MUSIC_SESSION_INTRO);

@@ -8,7 +8,7 @@
 #define gSaveManagerHigh target_021cad24
 #define gGraphicsMenuObject target_021a2c64
 #define StartSceneBase target_0203566c
-#define InitGraphicsObjectMenuScene target_021f76dc
+#define SetUpObjectMenuScene target_021f76dc
 #define gGraphicsObjectExisted target_021a2c68
 #define GetObjectSize target_02030fec
 #define GetObjectFrameTileCount target_0203127c
@@ -21,7 +21,7 @@ typedef signed char s8;
 
 void MoveDisplayObjectTo();
 void StartSceneBase();
-void InitGraphicsObjectMenuScene();
+void SetUpObjectMenuScene();
 void ReleaseObjectMenuResources();
 extern GraphicsAppState gSaveManagerHigh;
 extern s32 gGraphicsMenuObject; /* object chosen on this screen */
@@ -52,7 +52,7 @@ void RefreshSelectedObjectAnimationInfo(GraphicsObjectMenu *menu) {
         break;
     }
     menu->frameCost = GetObjectFrameTileCount(gSaveManagerHigh.game, gGraphicsMenuObject);
-    InitGraphicsObjectMenuScene(menu);
+    SetUpObjectMenuScene(menu);
 }
 
 /* Calls ReleaseObjectMenuResources with the arguments this

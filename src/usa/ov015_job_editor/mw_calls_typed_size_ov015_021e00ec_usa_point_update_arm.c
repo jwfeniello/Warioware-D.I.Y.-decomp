@@ -2,7 +2,7 @@
 #define PressPaintButton ov015_021e00ec_usa_point_update
 #define ShowButtonStateAndPlaySound target_02037bd4_a5
 #define gSound target_020ca010
-#define ResetMenuSoundState target_02005f8c_a2
+#define StopMusic target_02005f8c_a2
 #define StartMotionDelay target_0200f274_a2
 #define StartDisplayFade target_02012198_a5
 /* NAMES END */
@@ -15,7 +15,7 @@ extern s32 gJobSelectedPart;
 extern u8 gSound[];
 extern s32 gJobEditorTab;
 extern CallbackWords gJobEditorCallbacks[];
-extern void ResetMenuSoundState(u8 *, s32);
+extern void StopMusic(u8 *, s32);
 extern void StartMotionDelay(SceneList *, unsigned short);
 extern void StartDisplayFade(SceneFade *, s32, s32, s32, u8);
 extern void ShowButtonStateAndPlaySound(s32, void *, u8, s32, s32);
@@ -41,7 +41,7 @@ void PressPaintButton(JobEditor *editor, void *button)
   else {
     ShowButtonStateAndPlaySound((int)editor, button, 0, 1, 0);
     if (gJobSelectedPart != JOB_NO_PART) {
-      ResetMenuSoundState(gSound, 0x10);
+      StopMusic(gSound, 0x10);
       StartDisplayFade(&editor->fade, 2, 0x10, 8, 1);
       {
           CallbackWords done;

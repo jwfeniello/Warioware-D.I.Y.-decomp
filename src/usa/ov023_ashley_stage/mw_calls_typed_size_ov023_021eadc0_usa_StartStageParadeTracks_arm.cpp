@@ -6,7 +6,7 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define PlaySoundIfEnabled target_02005b84
 #define PlaySoundEffect target_02005ba4
-#define SetTrackTempoAndPitch target_021e42ec
+#define SetSoundPlayTempo target_021e42ec
 #define _s32_div_f target_020b3f68
 #define gPlayMaxLives target_021a2c44
 /* NAMES END */
@@ -16,7 +16,7 @@
 extern "C" {
 void SetControlVisibility(void *, int), SetSpriteAnimationIndex(void *, short),
     PlaySoundIfEnabled(void *, int), PlaySoundEffect(void *, int),
-    SetTrackTempoAndPitch(void *, void *), ClearMotion(void *),
+    SetSoundPlayTempo(void *, void *), ClearMotion(void *),
     // x and y are short here
     PushShownMotionKeyframe(void *, unsigned short frame, short animation, short x, short y, int curve);
 int _s32_div_f(int, int);
@@ -104,5 +104,5 @@ extern "C" void AshleyStage_OnSpeedUp(AshleyStage *stage) {
     SPRITE_MOTION_ONCE(copy);
   }
   PlaySoundEffect(stage->sound, ASHLEY_SOUND_DOGS);
-  SetTrackTempoAndPitch(stage, stage->sound);
+  SetSoundPlayTempo(stage, stage->sound);
 }

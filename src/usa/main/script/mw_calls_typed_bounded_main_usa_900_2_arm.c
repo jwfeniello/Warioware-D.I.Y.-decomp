@@ -2,78 +2,78 @@
 #define GetNextLessonFile main_0204d1ec_usa_typed_bounded
 #define gTutorialScript target_021cc990
 /* NAMES END */
-typedef unsigned int u32;
-typedef unsigned char u8;
+#include "wwdiy/event_script.h"
 
-extern u8 gTutorialScript[];
+extern EventScriptState gTutorialScript;
 
-int  GetNextLessonFile()
+/* The script file of the lesson after the one that runs, -1 when it was the
+ * last of its series: the game lessons are files 0-5 (TutG1_1-6), 6-13
+ * (TutG2_1-8) and 14-21 (TutG3_1-8). SetEventNextLesson gets it. */
+int GetNextLessonFile()
 {
-  int result; 
+  int next;
 
-  switch ( (*(u32 *)(gTutorialScript + 0xd0)) )
-  {
-    case 0:
-      result = 1;
-      break;
-    case 1:
-      result = 2;
-      break;
-    case 2:
-      result = 3;
-      break;
-    case 3:
-      result = 4;
-      break;
-    case 4:
-      result = 5;
-      break;
-    case 6:
-      result = 7;
-      break;
-    case 7:
-      result = 8;
-      break;
-    case 8:
-      result = 9;
-      break;
-    case 9:
-      result = 10;
-      break;
-    case 10:
-      result = 11;
-      break;
-    case 11:
-      result = 12;
-      break;
-    case 12:
-      result = 13;
-      break;
-    case 14:
-      result = 15;
-      break;
-    case 15:
-      result = 16;
-      break;
-    case 16:
-      result = 17;
-      break;
-    case 17:
-      result = 18;
-      break;
-    case 18:
-      result = 19;
-      break;
-    case 19:
-      result = 20;
-      break;
-    case 20:
-      result = 21;
-      break;
-    default:
-      result = -1;
-      break;
+  switch (gTutorialScript.file) {
+  case 0:
+    next = 1;
+    break;
+  case 1:
+    next = 2;
+    break;
+  case 2:
+    next = 3;
+    break;
+  case 3:
+    next = 4;
+    break;
+  case 4:
+    next = 5;
+    break;
+  case 6:
+    next = 7;
+    break;
+  case 7:
+    next = 8;
+    break;
+  case 8:
+    next = 9;
+    break;
+  case 9:
+    next = 10;
+    break;
+  case 10:
+    next = 11;
+    break;
+  case 11:
+    next = 12;
+    break;
+  case 12:
+    next = 13;
+    break;
+  case 14:
+    next = 15;
+    break;
+  case 15:
+    next = 16;
+    break;
+  case 16:
+    next = 17;
+    break;
+  case 17:
+    next = 18;
+    break;
+  case 18:
+    next = 19;
+    break;
+  case 19:
+    next = 20;
+    break;
+  case 20:
+    next = 21;
+    break;
+  default:
+    next = -1;
+    break;
   }
-  return result;
+  return next;
 }
-

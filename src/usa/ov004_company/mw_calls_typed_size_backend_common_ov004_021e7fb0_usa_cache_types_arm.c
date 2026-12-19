@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressProblemStart ov004_021e7fb0_usa_cache_types
 #define gSound target_020ca010
-#define ResetMenuSoundState target_02005f8c
+#define StopMusic target_02005f8c
 #define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
 #include "wwdiy/company.h"
@@ -16,7 +16,7 @@ typedef unsigned char u8;
 #define BOARD_CLOSE_FRAMES 18
 
 extern u8 gSound[];   /* probably the menu music player */
-extern void ResetMenuSoundState();
+extern void StopMusic();
 extern void ShowButtonStateAndPlaySound();
 
 /* The problem room's Start button (problemSprites[4]), once: notes the
@@ -29,7 +29,7 @@ void PressProblemStart(CompanyScene *scene, CompanySprite *button)
     ShowButtonStateAndPlaySound(scene, button, '\0', 1, 0);
     scene->pageStartTime = SCENE_TIME(scene);
     scene->pageFrame = -BOARD_CLOSE_FRAMES;
-    ResetMenuSoundState((u8 *)gSound, COMPANY_MUSIC_FADE_FRAMES);
+    StopMusic((u8 *)gSound, COMPANY_MUSIC_FADE_FRAMES);
   }
   return;
 }

@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowWiiFound ov005_021e50d0_usa_RecordMenuResult
 #define gCenterStepDoNothing target_02205708
+#define ShowWiiFound_bss_021a59e8 target_021a59e8
 #define gSaveManagerHigh target_021cad24
 #define gSaveManager target_021a2d24
 #define WatchLink target_021fff34
@@ -21,7 +22,7 @@ extern "C" SceneCallback gCenterStepDoNothing;
 #define kDoNothing_021e51ec gCenterStepDoNothing  /* 021e51ec */
 #define kOpenWiiMenu gCenterSteps2[39]  /* 021e51f0 */
 extern "C" {
-extern unsigned target_021a59e8;           /* SaveRecord.wiiConnections of the current save */
+extern unsigned ShowWiiFound_bss_021a59e8;           /* SaveRecord.wiiConnections of the current save */
 extern unsigned char gSaveManagerHigh[], gSaveManager[];
 }
 
@@ -37,7 +38,7 @@ extern "C" void ShowWiiFound(CenterScene *scene) {
   StopSoundEffect(scene->soundA, CENTER_SOUND_STOP_FRAMES);
   {
     unsigned maximum = 9999;
-    unsigned *const counter = &target_021a59e8;
+    unsigned *const counter = &ShowWiiFound_bss_021a59e8;
     unsigned next;
     next = ++*counter;
     if (next > maximum)

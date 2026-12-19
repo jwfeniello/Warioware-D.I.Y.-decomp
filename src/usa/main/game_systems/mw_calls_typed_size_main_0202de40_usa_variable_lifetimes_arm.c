@@ -1,12 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CountRuleActions main_0202de40_usa_variable_lifetimes
 #define ReadRuleBits target_0202d690
-#define ClampUnsigned_0202dcec target_0202dcec
+#define ClampRuleField target_0202dcec
 /* NAMES END */
 #include "wwdiy/microgame.h"
 
 extern unsigned int ReadRuleBits();
-extern unsigned int ClampUnsigned_0202dcec();
+extern unsigned int ClampRuleField();
 
 /* Counts the actions of a packed rule, up to the first empty one. Called on
  * an object's rules (rule 0), it tells whether the object has a start rule
@@ -22,7 +22,7 @@ int CountRuleActions(SavedRule *rule)
   while (count < 6)
   {
     kind = ReadRuleBits(actions[count].bits, RULE_KIND_BIT, RULE_KIND_WIDTH);
-    if (ClampUnsigned_0202dcec(kind, 0, 7u) == 0)
+    if (ClampRuleField(kind, 0, 7u) == 0)
       break;
     ++count;
   }

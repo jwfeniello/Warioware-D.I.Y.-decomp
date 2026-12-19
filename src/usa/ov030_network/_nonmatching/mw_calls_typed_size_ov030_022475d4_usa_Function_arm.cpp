@@ -1,12 +1,31 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StringToInt target_02248ab4
 #define GetHeaderValue target_02246db0
+#define NHTTPi_getUrlEncodedSize target_022488d4
+#define NHTTPi_loadFromHdrRecvBuf target_02246354
 #define CompareHeaderToken target_02246284
 #define SaveBuffer target_02247358
 #define ResolveHostname target_02246ca0
+#define SOC_Poll target_0207ad60
+#define NHTTPi_getHdrFromList target_02245b94
 #define IntToString target_02248b4c
 #define FindNextHeaderLine target_02246144
 #define StringToHex target_022489cc
+#define str_GET_ov030 target_02251ef8
+#define str_POST_ov030 target_02251f00
+#define str_HEAD_ov030 target_02251f08
+#define str_Host_ov030 target_02251f20
+#define str_Content_Type_multipart_form_data_boundary target_02251f30
+#define str_Content_Type_application_x_www_form_urlencoded target_02251f60
+#define str_Content_Length_02251f94 target_02251f94
+#define str_Content_Disposition_form_data_name target_0224f028
+#define str_Content_Type_application_octet_stream_Content_Tr target_0224f050
+#define str_HTTP target_02251fbc
+#define str_Content_Length_02251fc4 target_02251fc4
+#define str_Connection_02251fd4 target_02251fd4
+#define str_Keep_Alive_ov030 target_02251fe0
+#define str_Transfer_Encoding target_02251fec
+#define str_chunked target_02252000
 /* NAMES END */
 typedef unsigned char u8;
 typedef signed char s8;
@@ -44,7 +63,7 @@ extern "C" u8 *target_02245f3c(void);
 extern "C" void target_02245f80(void);
 extern "C" void target_02246034(void);
 extern "C" int ResolveHostname(u8 *);
-extern "C" int target_0207ad60(PollFd *, int, int, int);
+extern "C" int SOC_Poll(PollFd *, int, int, int);
 extern "C" int target_02247090(u8 *, int);
 extern "C" void target_022474d4(int, int *);
 extern "C" int target_02247010(u8 *);
@@ -53,13 +72,13 @@ extern "C" void target_02247498(int);
 extern "C" void target_02246ff0(void);
 extern "C" int target_02247280(void *);
 extern "C" int SaveBuffer(u8 *, int, int *, void *, int);
-extern "C" u8 *target_02245b94(void *);
-extern "C" int target_022488d4(void *);
+extern "C" u8 *NHTTPi_getHdrFromList(void *);
+extern "C" int NHTTPi_getUrlEncodedSize(void *);
 extern "C" int IntToString(s8 *, int);
 extern "C" int target_0224893c(s8 *, int);
 extern "C" int target_022471a4(u8 *, int, void *, int, int);
 extern "C" int target_02247158(u8 *, int, void *, int, int);
-extern "C" int target_02246354(u8 *, void *, int, int);
+extern "C" int NHTTPi_loadFromHdrRecvBuf(u8 *, void *, int, int);
 extern "C" int target_02247218(void *, void *, int);
 extern "C" int StringToInt(void *, int);
 extern "C" int FindNextHeaderLine(u8 *, int, int, int *);
@@ -80,29 +99,29 @@ extern "C" FreeFn target_02255858;
 extern "C" AllocFn target_02255854;
 extern "C" s32 target_02255850;
 extern "C" s8 target_02256294[];
-extern "C" u8 target_02251ef8[];
-extern "C" u8 target_02251f00[];
-extern "C" u8 target_02251f08[];
+extern "C" u8 str_GET_ov030[];
+extern "C" u8 str_POST_ov030[];
+extern "C" u8 str_HEAD_ov030[];
 extern "C" u8 target_02251f10[];
 extern "C" u8 target_02251f14[];
-extern "C" u8 target_02251f20[];
+extern "C" u8 str_Host_ov030[];
 extern "C" u8 target_02251f28[];
 extern "C" u8 target_02251f2c[];
-extern "C" u8 target_02251f30[];
-extern "C" u8 target_02251f60[];
-extern "C" u8 target_02251f94[];
-extern "C" u8 target_0224f028[];
+extern "C" u8 str_Content_Type_multipart_form_data_boundary[];
+extern "C" u8 str_Content_Type_application_x_www_form_urlencoded[];
+extern "C" u8 str_Content_Length_02251f94[];
+extern "C" u8 str_Content_Disposition_form_data_name[];
 extern "C" u8 target_02251fa8[];
-extern "C" u8 target_0224f050[];
+extern "C" u8 str_Content_Type_application_octet_stream_Content_Tr[];
 extern "C" u8 target_02251fac[];
 extern "C" u8 target_02251fb4[];
 extern "C" u8 target_02251fb8[];
-extern "C" u8 target_02251fbc[];
-extern "C" u8 target_02251fc4[];
-extern "C" u8 target_02251fd4[];
-extern "C" u8 target_02251fe0[];
-extern "C" u8 target_02251fec[];
-extern "C" u8 target_02252000[];
+extern "C" u8 str_HTTP[];
+extern "C" u8 str_Content_Length_02251fc4[];
+extern "C" u8 str_Connection_02251fd4[];
+extern "C" u8 str_Keep_Alive_ov030[];
+extern "C" u8 str_Transfer_Encoding[];
+extern "C" u8 str_chunked[];
 
 extern "C" void ov030_022475d4_usa_Function(void) {
   int saved = 0;
@@ -165,7 +184,7 @@ extern "C" void ov030_022475d4_usa_Function(void) {
         PollFd pfd;
         pfd.events = 9;
         pfd.fd = sock;
-        if (target_0207ad60(&pfd, 1, 0xcc8d, 0) <= 0)
+        if (SOC_Poll(&pfd, 1, 0xcc8d, 0) <= 0)
           keep = 0;
         else if (pfd.revents & 0xe0)
           keep = 0;
@@ -218,13 +237,13 @@ extern "C" void ov030_022475d4_usa_Function(void) {
       err = 10;
       switch (I32(req, 0x40)) {
       case 0:
-        SEND(target_02251ef8, 4);
+        SEND(str_GET_ov030, 4);
         break;
       case 1:
-        SEND(target_02251f00, 5);
+        SEND(str_POST_ov030, 5);
         break;
       case 2:
-        SEND(target_02251f08, 5);
+        SEND(str_HEAD_ov030, 5);
         break;
       }
       int off = I32(req, 0x10);
@@ -238,7 +257,7 @@ extern "C" void ov030_022475d4_usa_Function(void) {
     }
     SEND(target_02251f14, 11);
     value = I32(req, 8) ? 8 : 7;
-    SEND(target_02251f20, 6);
+    SEND(str_Host_ov030, 6);
     {
       int skip = value;
       int n = I32(req, 0xc) - skip;
@@ -248,7 +267,7 @@ extern "C" void ov030_022475d4_usa_Function(void) {
     SEND(target_02251f28, 2);
     {
       u8 *h;
-      while ((h = target_02245b94(req + 0x34)) != 0) {
+      while ((h = NHTTPi_getHdrFromList(req + 0x34)) != 0) {
         int n = target_02247280(PTR(h, 8));
         if (n != 0)
           SEND(PTR(h, 8), n);
@@ -285,21 +304,21 @@ extern "C" void ov030_022475d4_usa_Function(void) {
           p = PTR(p, 4);
         }
         total += 0x18;
-        SEND(target_02251f30, 0x2c);
+        SEND(str_Content_Type_multipart_form_data_boundary, 0x2c);
         SEND(req + 0x46, 0x12);
         SEND(target_02251f28, 2);
       } else {
         for (u8 *p = head; p != 0;) {
-          total += target_022488d4(PTR(p, 8)) + 1;
-          total += target_022488d4(PTR(p, 0xc));
+          total += NHTTPi_getUrlEncodedSize(PTR(p, 8)) + 1;
+          total += NHTTPi_getUrlEncodedSize(PTR(p, 0xc));
           if (IS_LAST(p))
             break;
           p = PTR(p, 4);
           total += 1;
         }
-        SEND(target_02251f60, 0x31);
+        SEND(str_Content_Type_application_x_www_form_urlencoded, 0x31);
       }
-      SEND(target_02251f94, 0x10);
+      SEND(str_Content_Length_02251f94, 0x10);
       value = IntToString(buf, total);
       if (value != 0)
         SEND(buf, value);
@@ -311,7 +330,7 @@ extern "C" void ov030_022475d4_usa_Function(void) {
         for (u8 *p = PTR(req, 0x38); p != 0;) {
           SEND(req + 0x44, 0x14);
           SEND(target_02251f28, 2);
-          SEND(target_0224f028, 0x26);
+          SEND(str_Content_Disposition_form_data_name, 0x26);
           {
             int n = target_02247280(PTR(p, 8));
             if (n != 0)
@@ -319,7 +338,7 @@ extern "C" void ov030_022475d4_usa_Function(void) {
           }
           SEND(target_02251fa8, 3);
           if (I32(p, 0x14) != 0)
-            SEND(target_0224f050, 0x4b);
+            SEND(str_Content_Type_application_octet_stream_Content_Tr, 0x4b);
           SEND(target_02251f28, 2);
           if (I32(p, 0x10) != 0)
             SEND(PTR(p, 0xc), I32(p, 0x10));
@@ -408,16 +427,16 @@ extern "C" void ov030_022475d4_usa_Function(void) {
     }
     if (I32(resp, 0) == 0)
       goto done;
-    if (!target_02246354(resp, target_02256294, 0, 0xe))
+    if (!NHTTPi_loadFromHdrRecvBuf(resp, target_02256294, 0, 0xe))
       goto done;
-    if (target_02247218(target_02256294, target_02251fbc, 5) != 0 || target_02256294[8] != 0x20)
+    if (target_02247218(target_02256294, str_HTTP, 5) != 0 || target_02256294[8] != 0x20)
       goto done;
     if (StringToInt(target_02256294 + 9, 3) < 0)
       goto done;
     if (FindNextHeaderLine(resp, 0xc, I32(resp, 0), &cookie) < 0)
       goto done;
     {
-      int clen = GetHeaderValue(resp, target_02251fc4, &value);
+      int clen = GetHeaderValue(resp, str_Content_Length_02251fc4, &value);
       if (clen == 0) {
         err = 0;
         goto done;
@@ -425,7 +444,7 @@ extern "C" void ov030_022475d4_usa_Function(void) {
       if (clen > 0x400)
         goto done;
       if (clen > 0) {
-        if (!target_02246354(resp, target_02256294, value, clen))
+        if (!NHTTPi_loadFromHdrRecvBuf(resp, target_02256294, value, clen))
           goto done;
         clen = StringToInt(target_02256294, clen);
         if (clen < 0)
@@ -434,7 +453,7 @@ extern "C" void ov030_022475d4_usa_Function(void) {
       } else {
         I32(req, 0x14) = -1;
       }
-      keep = GetHeaderValue(resp, target_02251fd4, &value);
+      keep = GetHeaderValue(resp, str_Connection_02251fd4, &value);
       if (keep == 0)
         goto done;
       if (keep < 0) {
@@ -446,17 +465,17 @@ extern "C" void ov030_022475d4_usa_Function(void) {
       } else if (keep > 0x400) {
         keep = 0;
       } else {
-        keep = CompareHeaderToken(resp, value, value + keep, target_02251fe0, 0) == 0;
+        keep = CompareHeaderToken(resp, value, value + keep, str_Keep_Alive_ov030, 0) == 0;
       }
       int chunked;
       {
-        int n = GetHeaderValue(resp, target_02251fec, &value);
+        int n = GetHeaderValue(resp, str_Transfer_Encoding, &value);
         if (n == 0)
           goto done;
         if (n > 0x400)
           chunked = 0;
         else if (n > 0)
-          chunked = CompareHeaderToken(resp, value, value + n, target_02252000, 0x3b) == 0;
+          chunked = CompareHeaderToken(resp, value, value + n, str_chunked, 0x3b) == 0;
         else
           chunked = 0;
       }

@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FillWords_02095524 target_02095524
 #define Fill16 target_020954c8
+#define DWCi_GetMathRand32 target_02216e1c
 #define MI_CpuFill8 target_0209561c
 /* NAMES END */
 typedef unsigned int u32;
@@ -11,7 +12,7 @@ typedef signed char s8;
 typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-s32 target_02216e1c(s32);
+s32 DWCi_GetMathRand32(s32);
 void * target_02221b20(void);
 void Fill16(s16, M2C_UNK *, s32);
 void FillWords_02095524(s32, void *, s32);
@@ -33,7 +34,7 @@ void ov030_0221c7b4_usa_m2c_consensus_sweep_sp2p4_natural(s32 arg0) {
     M2C_FIELD(target_02221b20(), s8 *, 0xC) = 0;
     M2C_FIELD(target_02221b20(), s8 *, 0x17C) = 0;
     temp_r5 = target_02221b20();
-    M2C_FIELD(temp_r5, s16 *, 0x17E) = (s16) target_02216e1c(0x10000);
+    M2C_FIELD(temp_r5, s16 *, 0x17E) = (s16) DWCi_GetMathRand32(0x10000);
     M2C_FIELD(target_02221b20(), s32 *, 0x180) = 0;
     temp_r0 = target_02221b20();
     M2C_FIELD(temp_r0, s32 *, 0x184) = 0;

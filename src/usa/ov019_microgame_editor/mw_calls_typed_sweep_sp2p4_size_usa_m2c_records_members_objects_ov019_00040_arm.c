@@ -2,7 +2,7 @@
 #define HandleEditorSubpanelCloseButton ov019_021e7da8_usa_m2c_records_members_objects_sweep_sp2p4_args_s
 #define ShowButtonStateAndPlaySound target_02037bd4
 #define gNoCallback target_020bfc00
-#define StopSoundHandle_02005be0 target_02005be0
+#define StopSoundPlayer target_02005be0
 #define ResetEditorIdleTimer target_02039d3c
 #define InvalidateEditorListItems target_021fc764
 #define AnimateEditorSlotControlMove target_021fd270
@@ -14,7 +14,7 @@ typedef int s32;
 #include "wwdiy/microgame_editor.h"
 
 extern EditorCallback gNoCallback;   /* the empty callback */
-void StopSoundHandle_02005be0();
+void StopSoundPlayer();
 void ShowButtonStateAndPlaySound();
 void ResetEditorIdleTimer();
 void InvalidateEditorListItems();
@@ -48,7 +48,7 @@ void HandleEditorSubpanelCloseButton(MicrogameEditor *editor, EditorControl *but
     editor->control.flags |= CONTROL_BUSY;
     SetupScrolledPanelSlideB(editor, &editor->confirmPanel);
     InvalidateEditorListItems(editor);
-    StopSoundHandle_02005be0(editor->sound29E0, 0);
+    StopSoundPlayer(editor->sound29E0, 0);
     PositionEditorPanel_0220421c(editor, gNoCallback);
     editor->controlsEDB0[1].inputFlags &= ~CONTROL_ENABLED;
     /* CONTROL_ENABLED of control 0, read as a bit field. */

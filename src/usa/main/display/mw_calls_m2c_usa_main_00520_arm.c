@@ -5,13 +5,14 @@
 #define ConstructSprite target_02011718
 #define ResetNodeAndUpdate target_02089b3c
 #define MemClear target_020b68d0
+#define vtable_CSpriteEx2 target_020c076c
 /* NAMES END */
 #include "wwdiy/display.h"
 
 void ConstructSprite();
 void ResetNodeAndUpdate();                 /* starts a NitroSystem animation over */
 void MemClear();                           /* on a byte of the stack: left by inlined library helpers */
-extern int target_020c076c;                /* CSpriteEx2's vtable */
+extern int vtable_CSpriteEx2;                /* CSpriteEx2's vtable */
 
 /* Removes all elements of a child list; the storage stays. */
 void ClearPointerVector(DisplayChildVector *vector) {
@@ -38,7 +39,7 @@ typedef struct DisplaySpriteEx2 {
 /* CSpriteEx2's constructor. */
 DisplaySpriteEx2 *ConstructSpriteEx2(DisplaySpriteEx2 *object) {
     ConstructSprite();                     /* (object), still in its register */
-    *(int **)object = &target_020c076c;
+    *(int **)object = &vtable_CSpriteEx2;
     object->values[0] = 0;
     object->values[1] = 0;
     object->values[2] = 0;

@@ -2,7 +2,7 @@
 #define SelectTrackInstrument ov018_021defe8_usa_Function
 #define PushShownMotionKeyframe target_0200d75c
 #define ClearMotion target_0200d814
-#define StartAnimationSimple target_0200d730
+#define PushAnimationChangeKeyframe target_0200d730
 #define SetSpriteAnimationIndex target_0200aa2c
 #define PushAnimationKeyframe target_0200d7bc
 #define MoveDisplayObjectTo target_0200f084
@@ -25,7 +25,7 @@ void CopySoundTrackIcon(void *self, void *p);
 void ClearMotion(void *p);
 void PushShownMotionKeyframe(void *p, int a, int b, int c, int d, int e);
 void PushAnimationKeyframe(void *p, int a, int b, int c, int d, int e, int f, int g);
-void StartAnimationSimple(void *p, int a, int b);
+void PushAnimationChangeKeyframe(void *p, int a, int b);
 void UploadDrumPreviewTiles(void *self);
 }
 
@@ -123,17 +123,17 @@ extern "C" void SelectTrackInstrument(MusicInstrumentPicker *picker, MusicWidget
     }
 
     ClearMotion(d->motion);
-    StartAnimationSimple(d->motion, 0, -1);
+    PushAnimationChangeKeyframe(d->motion, 0, -1);
     {
         s32 base;
         s16 offset = d->animationOffset;
         if (picker->track != MUSIC_RHYTHM_TRACK) base = 0x66; else base = 0x6c;
-        StartAnimationSimple(d->motion, 0x11, (s16)(base + offset));
+        PushAnimationChangeKeyframe(d->motion, 0x11, (s16)(base + offset));
     }
 
     ClearMotion(e->motion);
-    StartAnimationSimple(e->motion, 0, -1);
-    StartAnimationSimple(e->motion, 0x19, (s16)(d->animationOffset + 0x68));
+    PushAnimationChangeKeyframe(e->motion, 0, -1);
+    PushAnimationChangeKeyframe(e->motion, 0x19, (s16)(d->animationOffset + 0x68));
 
     if (IS_RHYTHM(picker)) UploadDrumPreviewTiles(picker);
     picker->demoStep = 0;

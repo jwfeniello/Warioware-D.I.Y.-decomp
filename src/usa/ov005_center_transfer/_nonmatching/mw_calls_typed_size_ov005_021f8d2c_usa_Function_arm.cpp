@@ -3,28 +3,29 @@
 #define SetBoardScreen target_021fa784
 #define SetOkFollowsKeyboard target_021f8598
 #define SetControlVisibility target_0200ea20
-#define GetTransferContext_020263b8 target_020263b8
+#define GetTransferHolder target_020263b8
 #define GetMessageString target_0200c3cc
 #define ShowHint target_021fc71c
-#define Transfer_ReleaseWorkerEntry target_02026614
+#define Transfer_GetFriendCode target_02026614
 #define FormatFriendCodeText target_021decc0
 #define LayoutKeyboard target_0203b250
 #define OpenCenterKeyboard target_02202bcc
 #define gMessageBank target_021a2760
+#define RunFriendCodePage_data_022053a8 target_022053a8
 /* NAMES END */
 #include "wwdiy/center_exchange.h"
 
 /* Entries of the callback table, by number. */
-#define gStep129RunFriendListPage target_022053a8
+#define gStep129RunFriendListPage RunFriendCodePage_data_022053a8
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned long long u64;
-extern "C" int GetTransferContext_020263b8(void);
+extern "C" int GetTransferHolder(void);
 extern "C" int GetMessageString(void *, int);
 extern "C" void ShowHint(void *, int, int);
 extern "C" void SetFooterButton(void *, int button, int shown, int atOnce);
-extern "C" u64 Transfer_ReleaseWorkerEntry(int worker, int friendIndex, u8 *, int);
+extern "C" u64 Transfer_GetFriendCode(int worker, int friendIndex, u8 *, int);
 extern "C" void SetBoardScreen(void *, int, int, int);
 extern "C" void FormatFriendCodeText(u8 *, u32 low, u32 high, int);
 extern "C" void LayoutKeyboard(Keyboard *, int layout, int cells, int x, int y);
@@ -46,7 +47,7 @@ extern "C" void ov005_021f8d2c_usa_Function(CenterScene *scene, int show, int fi
                                              int prepare) {
   if (prepare != 0)
     return;
-  int worker = GetTransferContext_020263b8();
+  int worker = GetTransferHolder();
   if (show) {
     ShowHint(scene, GetMessageString(gMessageBank, CENTER_MESSAGE(0x13)), 0);
     scene->footerCallbacks[CENTER_BUTTON_BACK].function = gCenterSteps[134] /* CancelFriendCode */.function;
@@ -68,7 +69,7 @@ extern "C" void ov005_021f8d2c_usa_Function(CenterScene *scene, int show, int fi
       left = row;
       if (((u8 *)work)[friendIndex + 0x69a] != 0) { /* friendUsed */
         // The conversion also sees the scratch registers left by the test.
-        u64 code = Transfer_ReleaseWorkerEntry(worker, friendIndex, (u8 *)work, row);
+        u64 code = Transfer_GetFriendCode(worker, friendIndex, (u8 *)work, row);
         CENTER_WIFI->typedCodeWords[0] = (u32)code;
         CENTER_WIFI->typedCodeWords[1] = (u32)(code >> 32);
       }

@@ -8,11 +8,12 @@
 #define SelectControl target_02201b00
 #define SetSpriteAnimationIndex target_0200aa2c
 #define GetMessageString target_0200c3cc
+#define StartPartnerSearch_data_02205588 target_02205588
 /* NAMES END */
 #include "wwdiy/center_exchange.h"
 
 /* Entries of the callback table, by number. */
-#define gStep189UpdatePartnerList target_02205588
+#define gStep189UpdatePartnerList StartPartnerSearch_data_02205588
 #define gStep203UnselectPartners target_022055f8
 class Listener;
 typedef void (Listener::*Callback)();

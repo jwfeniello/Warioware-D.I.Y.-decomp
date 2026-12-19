@@ -24,6 +24,7 @@ void SwapGameCatalogs(CenterScene *scene) {
     }
 }
 
+/* Step: the games' catalog has come; swaps the records'. */
 void SwapRecordCatalogs(CenterScene *scene) {
     if (AreHandlesDone(scene, 0, 1, 1) != 0) {
         scene->requestStep = kSwapComicCatalogs;
@@ -31,6 +32,7 @@ void SwapRecordCatalogs(CenterScene *scene) {
     }
 }
 
+/* Step: the records' catalog has come; swaps the comics'. */
 void SwapComicCatalogs(CenterScene *scene) {
     if (AreHandlesDone(scene, 0, 1, 1) != 0) {
         scene->requestStep = kFinishCatalogSwap;

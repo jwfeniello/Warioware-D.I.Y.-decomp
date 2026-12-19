@@ -14,7 +14,7 @@
 #define IsWindowClosed target_02202b90
 #define IsStoreListScrolling target_021f2d08
 #define ParseDateText target_021de888
-#define SetupBgWithResource target_02008fc8
+#define CopyTilemapCellRange target_02008fc8
 #define GetStoreCellGame target_021f5b68
 #define GetStoreGameHeader target_021f5bb4
 #define GetStoreGameState target_021f5c58
@@ -35,7 +35,7 @@ extern "C" void ParseDateText(int *year, int *month, int *day, char *text);
 extern "C" int IsWithinLastWeek(CenterScene *, int year, int month, int day);
 extern "C" void SetControlVisibility(void *, int visible);
 extern "C" char *GetMessageString(void *, int id);
-extern "C" void SetupBgWithResource(BgLayer *, int toCell, BgLayer *from, int fromCell, int cells);
+extern "C" void CopyTilemapCellRange(BgLayer *, int toCell, BgLayer *from, int fromCell, int cells);
 extern "C" int GetStoreCellGame(CenterScene *, int cell);
 extern "C" CreationHeader *GetStoreGameHeader(CenterScene *, int item);
 extern "C" int GetStoreGameState(CenterScene *, int item);
@@ -185,7 +185,7 @@ extern "C" int DrawStoreRows(CenterScene *scene, int draw, int force)
             } else {
                 background = first + columns > count ? 1 : 0;
             }
-            SetupBgWithResource(&gMainBg3, rowCells * row, rowImage, rowCells * background, rowCells);
+            CopyTilemapCellRange(&gMainBg3, rowCells * row, rowImage, rowCells * background, rowCells);
         }
         textX = columnX + 0x25;
         rowOffset = row * ROW_HEIGHT - scroll;

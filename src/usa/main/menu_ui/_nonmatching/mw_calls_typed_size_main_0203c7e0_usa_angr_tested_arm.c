@@ -26,6 +26,10 @@ typedef struct st_203c7e0_0 {
 
 extern int SetControlVisibility();
 
+/* Places the keyboard's text cells from (a1, a2) and shows the ones in use
+ * (`length`, 0xB4D8): in the full layout two rows of 18 cells 11 pixels
+ * apart, in the number layout one row 16 pixels apart with a gap after
+ * every four. */
 void PlaceKeyboardCells(st_203c7e0_0 *a0, unsigned short a1, short a2, unsigned int a3)
 {
     int i;

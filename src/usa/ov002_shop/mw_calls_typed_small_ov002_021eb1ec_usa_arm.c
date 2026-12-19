@@ -1,23 +1,29 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetMenuEntryAnimationState ov002_021eb1ec_usa_call
-#define SetMenuMessageTextIfReady ov002_021eb284_usa_call
+#define ShowBoothSigns ov002_021eb1ec_usa_call
+#define ShowShopMessageText ov002_021eb284_usa_call
 #define GetThemeStageIndex ov002_021ec6dc_usa_body
-#define SetBgLayersVisibility_021ecc44 ov002_021ecc44_usa_call
-#define ResetEditorPositionState ov002_021ed010_usa_body
-#define ApplySceneSettingByte_021ed038 ov002_021ed038_usa_call
-#define ApplySceneSettingByteAlt ov002_021ed064_usa_call
-#define InitEditorDefaultState ov002_021ed180_usa_call
-#define DeleteMenuScenePanel ov002_021ed1ac_usa_call
-#define ResetMenuSoundState target_02005f8c
+#define StopPreviewMusic ov002_021ecc44_usa_call
+#define EndKeyboardFade ov002_021ed010_usa_body
+#define RequestModeAfterScript ov002_021ed038_usa_call
+#define ReplaceModeAfterScript ov002_021ed064_usa_call
+#define RefreshShopAfterScript ov002_021ed180_usa_call
+#define DeletingDestructStagePlate ov002_021ed1ac_usa_call
+#define gShopBooth target_021a2bdc
+#define gSound target_020ca010
+#define StopMusic target_02005f8c
 #define JumpObjectMotionToEnd target_0200e360
 #define SetControlVisibility target_0200ea20
 #define SetEntryAnimation target_02011960
 #define NNS_SndPlayerStopSeqByPlayerNo target_0208c240
+#define gShopView target_020c0b64
+#define gMessageBank target_021a2760
+#define gTutorialScript target_021cc990
+#define gNoCallback target_020bfc00
 #define DestructImageBuffer target_01ff81fc
 #define ReplaceSceneMode target_02002288
 #define RequestSceneMode target_02002298
 #define OperatorDelete_02002878 target_02002878
-#define DestructPaletteResource target_0200794c
+#define DestructPalette target_0200794c
 #define GetMessageString target_0200c3cc
 #define SetMotionReverse target_0200ee2c
 #define IsTutorialScriptDone target_02034e88
@@ -26,114 +32,117 @@
 #define SetUpViewControls target_021e7088
 #define RankShopSales target_021eb5e4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/shop.h"
 
-extern int DestructImageBuffer();
-extern int ReplaceSceneMode();
-extern int RequestSceneMode();
-extern int OperatorDelete_02002878();
-extern int ResetMenuSoundState();
-extern int DestructPaletteResource();
-extern int GetMessageString();
-extern int JumpObjectMotionToEnd();
-extern int SetControlVisibility();
-extern int SetMotionReverse();
-extern int SetEntryAnimation();
-extern int IsTutorialScriptDone();
-extern int DestructCaseBase();
-extern int SetMessageWindowText();
-extern int NNS_SndPlayerStopSeqByPlayerNo();
-extern int SetUpViewControls();
-extern int RankShopSales();
+#define SHOP_MUSIC_FADE 16         /* frames */
 
-int  SetMenuEntryAnimationState(int a1, int a2, int a3)
+extern int gShopBooth, gShopView;
+extern unsigned char gSound[], gMessageBank[], gTutorialScript[];
+extern SceneCallback gNoCallback;
+
+void DestructImageBuffer(CanvasSurface *image);
+void ReplaceSceneMode(void *manager, int mode);
+void RequestSceneMode(void *manager, int mode);
+void OperatorDelete_02002878(void *object);
+void StopMusic(void *sound, int frames);
+void DestructPalette(PaletteBuffer *palette);
+const char *GetMessageString(void *bank, int message);
+void JumpObjectMotionToEnd(void *control);
+void SetControlVisibility(void *control, int visible);
+void SetMotionReverse(void *control, int reverse);
+void SetEntryAnimation(MenuSprite *sprite, int state, int animation);
+int IsTutorialScriptDone(void *script);
+void DestructCaseBase(ShopCase *item);
+void SetMessageWindowText(void *window, const char *text);
+void NNS_SndPlayerStopSeqByPlayerNo(int player, int frames);
+void SetUpViewControls(ShopScene *scene, int view);
+void RankShopSales(ShopScene *scene, void *filter, void *save);
+
+/* Shows the two signs of the current booth: slideSprites[0] and
+ * categorySprites[15], which slides in from the top, or out when `shown` is
+ * 0. With `finish` both jump to the end of their motion. */
+void ShowBoothSigns(ShopScene *scene, int shown, int finish)
 {
-  int result;
-
-  SetControlVisibility(a1 + 97464, 1);
-  SetEntryAnimation(a1 + 97464, 0, *(u32 *)0x21a2bdcu);
-  SetControlVisibility(a1 + 25276, 1);
-  SetMotionReverse(a1 + 25276, a2);
-  result = SetEntryAnimation(a1 + 25276, 0, *(u32 *)0x21a2bdcu);
-  if ( a3 != 0 )
-  {
-    JumpObjectMotionToEnd(a1 + 97464);
-    return JumpObjectMotionToEnd(a1 + 25276);
-  }
-  return result;
+    SetControlVisibility(&scene->slideSprites[0], 1);
+    SetEntryAnimation(&scene->slideSprites[0], 0, gShopBooth);
+    SetControlVisibility(&scene->categorySprites[15], 1);
+    SetMotionReverse(&scene->categorySprites[15], shown);
+    SetEntryAnimation(&scene->categorySprites[15], 0, gShopBooth);
+    if (finish) {
+        JumpObjectMotionToEnd(&scene->slideSprites[0]);
+        JumpObjectMotionToEnd(&scene->categorySprites[15]);
+    }
 }
 
-int  SetMenuMessageTextIfReady(int a1, int a2)
+/* Says `message` in the message window, unless a tutorial script runs (it
+ * uses the window itself). */
+void ShowShopMessageText(ShopScene *scene, int message)
 {
-  int result;
-  int v5;
-
-  result = IsTutorialScriptDone(0x21cc990u);
-  if ( result != 0 )
-  {
-    v5 = GetMessageString(0x21a2760u, a2);
-    return SetMessageWindowText(a1 + 9192, v5);
-  }
-  return result;
+    if (IsTutorialScriptDone(gTutorialScript))
+        SetMessageWindowText(scene->base.messageWindow, GetMessageString(gMessageBank, message));
 }
 
-int  GetThemeStageIndex(int a1, int a2)
+/* The index of a Shuffle stage whose theme can be changed (stages 9-13), or
+ * -1 for any other stage. */
+int GetThemeStageIndex(ShopScene *scene, int stage)
 {
-  int result;
+    int index = stage - SHOP_STAGE_ROWS_FIRST;
 
-  result = a2 - 9;
-  if ( a2 - 9 < 0 || result >= 5 )
-    return -1;
-  return result;
+    if (index < 0 || index >= SHOP_THEME_STAGES)
+        return -1;
+    return index;
 }
 
-int  SetBgLayersVisibility_021ecc44(int a1, int a2)
+/* Fades out the preview of a record or game: stops its four tracks
+ * (sequence players 11-14) and player 15 over `frames` frames. */
+void StopPreviewMusic(ShopScene *scene, int frames)
 {
-  int i;
+    int i;
 
-  for ( i = 0; i < 4; ++i )
-    NNS_SndPlayerStopSeqByPlayerNo(i + 11, a2);
-  return NNS_SndPlayerStopSeqByPlayerNo(15, a2);
+    for (i = 0; i < 4; i++)
+        NNS_SndPlayerStopSeqByPlayerNo(i + 11, frames);
+    NNS_SndPlayerStopSeqByPlayerNo(15, frames);
 }
 
-u32 ResetEditorPositionState(u32 arg0)
+/* Step 19, the end of the fade after the name keyboard: the fade covers
+ * both screens again and its callback is cleared. */
+void EndKeyboardFade(ShopScene *scene)
 {
-    *(volatile u32 *)((arg0 + 0x22000u) + 0x154u) = 0x30u;
-    u32 v1 = *(volatile u32 *)0x20bfc00u;
-    u32 v2 = *(volatile u32 *)(0x20bfc00u + 4u);
-    *(volatile u32 *)((arg0 + 0x22000u) + 0x140u) = v1;
-    *(volatile u32 *)((arg0 + 0x22000u) + 0x144u) = v2;
-    return (arg0 + 0x22000u);
+    scene->fade.engines = GRAPHICS_MAIN_ENGINE | GRAPHICS_SUB_ENGINE;
+    scene->fade.done = gNoCallback;
 }
 
-int  ApplySceneSettingByte_021ed038(int a1, int a2)
+/* Step 60, when the tutorial script ends: fades the music out and goes to
+ * the scene mode kept in the control's id. */
+void RequestModeAfterScript(ShopScene *scene, MenuSprite *control)
 {
-  ResetMenuSoundState(0x20ca010u, 16);
-  return RequestSceneMode(*(u32 *)(a1 + 16), *(unsigned char *)(a2 + 188));
+    StopMusic(gSound, SHOP_MUSIC_FADE);
+    RequestSceneMode(scene->base.manager, control->id);
 }
 
-int  ApplySceneSettingByteAlt(int a1, int a2)
+/* Step 8: the same, but the new scene replaces the shop instead of coming
+ * back to it. */
+void ReplaceModeAfterScript(ShopScene *scene, MenuSprite *control)
 {
-  ResetMenuSoundState(0x20ca010u, 16);
-  return ReplaceSceneMode(*(u32 *)(a1 + 16), *(unsigned char *)(a2 + 188));
+    StopMusic(gSound, SHOP_MUSIC_FADE);
+    ReplaceSceneMode(scene->base.manager, control->id);
 }
 
-int  InitEditorDefaultState(int a1)
+/* Draws the controls of the current view again and ranks the sales again;
+ * a command of the tutorial scripts calls it, probably after it changed the
+ * save. */
+void RefreshShopAfterScript(ShopScene *scene)
 {
-  SetUpViewControls(a1, *(u32 *)0x20c0b64u);
-  return RankShopSales(a1, 0, 0);
+    SetUpViewControls(scene, gShopView);
+    RankShopSales(scene, 0, 0);
 }
 
-int  DeleteMenuScenePanel(int a1)
+/* The stage plate's deleting destructor. */
+ShopStagePlate *DeletingDestructStagePlate(ShopStagePlate *plate)
 {
-  DestructPaletteResource(a1 + 740);
-  DestructImageBuffer(a1 + 700);
-  DestructCaseBase(a1);
-  OperatorDelete_02002878(a1);
-  return a1;
+    DestructPalette(&plate->palette);
+    DestructImageBuffer(&plate->stageImages);
+    DestructCaseBase(&plate->base);
+    OperatorDelete_02002878(plate);
+    return plate;
 }

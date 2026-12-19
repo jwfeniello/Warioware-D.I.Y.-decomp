@@ -4,13 +4,13 @@
 #define DestructTilemap target_02008c44
 #define DestroyArray target_020b6020
 #define DestructImageBuffer target_01ff81fc
-#define DestroySoundHandle target_02005b70
+#define DestructSoundPlayer target_02005b70
 #define DestructMicrogameRuntimeSceneBase target_021deef0
 #define FreeHeapLocked target_0200274c
 /* NAMES END */
 #include "wwdiy/mona_stage.h"
 
-extern int DestroySoundHandle();
+extern int DestructSoundPlayer();
 extern int DestructSprite();
 extern int DestructMicrogameRuntimeSceneBase();
 extern void *DestructImageBuffer();
@@ -56,7 +56,7 @@ MonaStage *DestructMonaStage(MonaStage *stage)
     DESTROY_SPRITES(torches, MONA_TORCHES);
     DESTROY_SPRITES(scoreDigits, MONA_SCORE_DIGITS);
     DESTROY_SPRITES(filmSprites, MONA_FILM_SPRITES);
-    DestroySoundHandle(stage->sound);
+    DestructSoundPlayer(stage->sound);
     DESTROY_TILEMAPS(lightTop, 3);
     DESTROY_TILEMAPS(swayLight, 6);
     DESTROY_TILEMAPS(lightBottom, 6);

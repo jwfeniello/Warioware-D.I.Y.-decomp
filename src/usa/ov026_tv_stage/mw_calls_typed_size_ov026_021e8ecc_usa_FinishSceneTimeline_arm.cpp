@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define TvStage_IsIntroDone ov026_021e8ecc_usa_FinishSceneTimeline
-#define SetAnimationIfChanged target_0200aa6c
+#define SetSpriteAnimationIfChanged target_0200aa6c
 #define SetTvPicture target_021ec000
 #define GetTvTimelinePicture target_021ebc74
 #define SetControlVisibility target_0200ea20
@@ -11,7 +11,7 @@
 extern "C" {
 void SetTvPicture(TvStage *stage, int picture);
 int GetTvTimelinePicture(TvStage *stage, int tick, TvTimelineStep *steps, int count, int loopFrom);
-void SetAnimationIfChanged(SpriteImage *image, short animation);
+void SetSpriteAnimationIfChanged(SpriteImage *image, short animation);
 void SetControlVisibility(StageSprite *sprite, int visible);
 }
 
@@ -25,17 +25,17 @@ extern "C" int TvStage_IsIntroDone(TvStage *stage, int time) {
   int tick = time >> 12;
   SetTvPicture(stage, GetTvTimelinePicture(stage, tick, gTvPowerOnTimeline, 15, 12));
   if (tick > 120) {
-    SetAnimationIfChanged(stage->emblem.image, gTvEmblemIdle[stage->style]);
+    SetSpriteAnimationIfChanged(stage->emblem.image, gTvEmblemIdle[stage->style]);
     for (int i = 0; i < gPlayMaxLives; i++)
-      SetAnimationIfChanged(STAGE_SPRITES(stage->dials)[i].image,
+      SetSpriteAnimationIfChanged(STAGE_SPRITES(stage->dials)[i].image,
                             (short)(gTvDialFirst[stage->style] + TV_DIAL_IDLE));
     if (stage->series != TV_SERIES_NONE)
       SetControlVisibility(&stage->plate, 1);
     for (int i = 0; i < 2; ++i)
-      SetAnimationIfChanged(STAGE_SPRITES(stage->speakers)[i].image,
+      SetSpriteAnimationIfChanged(STAGE_SPRITES(stage->speakers)[i].image,
                             (short)(gTvSpeakerFirst[stage->style] + TV_SPEAKER_IDLE));
-    SetAnimationIfChanged(stage->mustache[0].image, gTvMustacheLeftIdle[stage->style]);
-    SetAnimationIfChanged(stage->mustache[1].image, gTvMustacheRightIdle[stage->style]);
+    SetSpriteAnimationIfChanged(stage->mustache[0].image, gTvMustacheLeftIdle[stage->style]);
+    SetSpriteAnimationIfChanged(stage->mustache[1].image, gTvMustacheRightIdle[stage->style]);
   }
   return tick >= TV_INTRO_TICKS;
 }

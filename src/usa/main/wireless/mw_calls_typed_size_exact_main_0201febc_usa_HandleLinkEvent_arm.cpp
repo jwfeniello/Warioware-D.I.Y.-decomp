@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HandlePortRecvEvent main_0201febc_usa_HandleLinkEvent
-#define CopyLinkPoolElement target_0201aa3c
+#define PushMpPacket target_0201aa3c
 #define RaiseMpError target_0201ef74
 /* NAMES END */
 #include "wwdiy/multiplayer.h"
@@ -24,10 +24,10 @@ enum {
     WM_STATECODE_PORT_INIT = 25,
     WM_STATECODE_DISCONNECTED_FROM_MYSELF = 26
 };
-extern "C" int CopyLinkPoolElement(MpSRMgr *, u32 aid, u32 data, u32 length);
+extern "C" int PushMpPacket(MpSRMgr *, u32 aid, u32 data, u32 length);
 extern "C" void RaiseMpError(MpMgr *, int);
 
-/* Callback of WM port 12 (through Wireless_HandleLinkEvent): a received
+/* Callback of WM port 12 (through Wireless_OnPortRecv): a received
  * packet is copied into the send/receive manager's received-packet ring;
  * when it does not fit the session gets MP_ERROR_WM_FAILED. Other events
  * and errors are ignored. */
@@ -39,7 +39,7 @@ extern "C" void HandlePortRecvEvent(MpMgr *session, PortRecvEvent *e)
     case WM_STATECODE_DISCONNECTED:
         break;
     case WM_STATECODE_PORT_RECV:
-        if (CopyLinkPoolElement(session->srMgr, e->aid, e->data, e->length) == 0)
+        if (PushMpPacket(session->srMgr, e->aid, e->data, e->length) == 0)
             RaiseMpError(session, MP_ERROR_WM_FAILED);
         break;
     case WM_STATECODE_PORT_INIT:

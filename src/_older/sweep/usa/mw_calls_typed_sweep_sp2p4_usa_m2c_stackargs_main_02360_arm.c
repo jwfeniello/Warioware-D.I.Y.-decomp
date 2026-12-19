@@ -1,7 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ghiRedirectConnection main_02057dc8_usa_m2c_stackargs_sweep_sp2p4_byte
 #define gsifree target_0205122c
+#define ghiFreeBuffer target_02056ee4
+#define str_https_020c4400 target_020c4400
 #define strncmp target_020ab684
+#define ghiPostCleanupState target_0205ada4
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -13,19 +17,19 @@ typedef s32 M2C_UNK;
 #define NULL 0
 
 extern M2C_UNK target_021ccd6c;
-extern s8 target_020c4400;
+extern s8 str_https_020c4400;
 s32 target_0205a618(void *);
 s32 strncmp(s8 *, M2C_UNK *, s32);
 void target_02050014(s32);
 void target_02050028(s32, s32);
 void target_020505c4(void);
 void gsifree(void *);
-void target_02056ee4(void *);
+void ghiFreeBuffer(void *);
 void target_02057304(void *);
 void target_02057564(void);
 void target_02057568(void);
 void target_0205a620(s32 *);
-void target_0205ada4(void *);
+void ghiPostCleanupState(void *);
 
 s32 main_02057bc0_usa_m2c_stackargs_sweep_sp2p4_byte(void *arg0) {
     M2C_UNK (*temp_r2)(void *, void *);
@@ -58,13 +62,13 @@ s32 main_02057bc0_usa_m2c_stackargs_sweep_sp2p4_byte(void *arg0) {
         target_02050028(temp_r0, 2);
         target_02050014(M2C_FIELD(arg0, s32 *, 0x4C));
     }
-    target_02056ee4(((void *)arg0) + 0x54);
-    target_02056ee4(((void *)arg0) + 0x78);
-    target_02056ee4(((void *)arg0) + 0x9C);
-    target_02056ee4(((void *)arg0) + 0xC0);
-    target_02056ee4(((void *)arg0) + 0xE4);
+    ghiFreeBuffer(((void *)arg0) + 0x54);
+    ghiFreeBuffer(((void *)arg0) + 0x78);
+    ghiFreeBuffer(((void *)arg0) + 0x9C);
+    ghiFreeBuffer(((void *)arg0) + 0xC0);
+    ghiFreeBuffer(((void *)arg0) + 0xE4);
     if (M2C_FIELD(arg0, s32 *, 0x164) != 0) {
-        target_0205ada4(arg0);
+        ghiPostCleanupState(arg0);
     }
     temp_r0_2 = M2C_FIELD(arg0, s32 **, 0x160);
     if ((temp_r0_2 != NULL) && (target_0205a618(temp_r0_2) != 0)) {
@@ -84,7 +88,7 @@ s32 main_02057bc0_usa_m2c_stackargs_sweep_sp2p4_byte(void *arg0) {
     return 1;
 }
 
-void main_02057dc8_usa_m2c_stackargs_sweep_sp2p4_byte(void *arg0) {
+void ghiRedirectConnection(void *arg0) {
     M2C_UNK (*temp_r2)(void *, void *);
 
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
@@ -121,7 +125,7 @@ void main_02057dc8_usa_m2c_stackargs_sweep_sp2p4_byte(void *arg0) {
             temp_r2(arg0, ((void *)arg0) + 0x190);
         }
         M2C_FIELD(arg0, s32 *, 0x198) = 0;
-        if (strncmp(&target_020c4400, M2C_FIELD(arg0, s32 **, 0x14), 8) != 0) {
+        if (strncmp(&str_https_020c4400, M2C_FIELD(arg0, s32 **, 0x14), 8) != 0) {
             M2C_FIELD(arg0, s32 *, 0x194) = 0;
             M2C_FIELD(arg0, s32 *, 0x190) = 0;
         }

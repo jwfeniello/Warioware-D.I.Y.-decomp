@@ -2,25 +2,20 @@
 #define PushTransferEvent main_02023d6c_usa_typed_bounded
 #define SetLocalTransferError target_020239dc
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/transfer_calls.h"
 
-extern void SetLocalTransferError();
-
-void  PushTransferEvent(unsigned char *a1, int a2, int a3)
+/* Queues an event of the connection dialogue for the game: its kind (enum
+ * TransferEvent) and value. A full queue is a fatal error of the worker. */
+void PushTransferEvent(TransferWorker *worker, int kind, int value)
 {
-  int i; 
-  unsigned char *v4; 
+  int i;
 
-  for ( i = 0; i < 4; ++i )
-  {
-    v4 = &a1[4 * i];
-    if ( *((u32 *)v4 + 999) == 0 )
-    {
-      *((u32 *)v4 + 999) = a2;
-      *((u32 *)v4 + 1003) = a3;
+  for (i = 0; i < TRANSFER_EVENT_SLOTS; ++i) {
+    if (worker->eventKind[i] == TRANSFER_EVENT_NONE) {
+      worker->eventKind[i] = kind;
+      worker->eventValue[i] = value;
       return;
     }
   }
-  SetLocalTransferError(a1, 5, 4815);
+  SetLocalTransferError(worker, TRANSFER_ERROR_LOCAL_FATAL, 4815);
 }
-

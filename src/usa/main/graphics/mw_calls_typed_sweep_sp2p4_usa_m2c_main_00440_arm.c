@@ -5,16 +5,16 @@
 #define PushShownMotionKeyframe target_0200d75c
 #define ClearMotion target_0200d814
 #define SetMotionOffset target_0200e560
-#define GetAbsoluteX target_0200eed4
-#define GetAbsoluteY target_0200eeec
+#define GetDisplayObjectX target_0200eed4
+#define GetDisplayObjectY target_0200eeec
 /* NAMES END */
 #include "wwdiy/display.h"
 
 void PushShownMotionKeyframe();            /* (motion, time, animation, x, y, curve) */
 void ClearMotion();
 void SetMotionOffset();
-short GetAbsoluteX();                      /* x + motionX */
-short GetAbsoluteY();
+short GetDisplayObjectX();                      /* x + motionX */
+short GetDisplayObjectY();
 
 /* Older version, not used by the build (the current one is in
  * mw_calls_typed_main_usa_180_1_arm.c): makes the place the motion has brought
@@ -22,8 +22,8 @@ short GetAbsoluteY();
 void MoveMotionIntoPosition(DisplayObject *object) {
     short y;
 
-    y = GetAbsoluteY();
-    object->x = GetAbsoluteX(object);
+    y = GetDisplayObjectY();
+    object->x = GetDisplayObjectX(object);
     object->y = y;
     SetMotionOffset(object, 0, 0);
     ClearMotion(object->motion);
@@ -34,8 +34,8 @@ void MoveMotionIntoPosition(DisplayObject *object) {
 void MovePositionIntoMotion(DisplayObject *object) {
     short x;
 
-    x = GetAbsoluteX();
-    SetMotionOffset(object, x, GetAbsoluteY(object));
+    x = GetDisplayObjectX();
+    SetMotionOffset(object, x, GetDisplayObjectY(object));
     object->x = 0;
     object->y = 0;
     ClearMotion(object->motion);
@@ -48,8 +48,8 @@ void MoveDisplayObjectTo(DisplayObject *object, short x, int y, unsigned short f
     short fromY;
     short fromX;
 
-    fromX = GetAbsoluteX();                /* (object), still in its register */
-    fromY = GetAbsoluteY(object);
+    fromX = GetDisplayObjectX();                /* (object), still in its register */
+    fromY = GetDisplayObjectY(object);
     object->x = 0;
     object->y = 0;
     SetMotionOffset(object, fromX, fromY);

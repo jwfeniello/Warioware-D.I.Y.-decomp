@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateMicrogameEditorFrame ov019_021e03a4_usa_Function
 #define QueueCanvasToVramDmaCopy target_01ff87fc
-#define AdvanceSequenceCounter target_02001c50
+#define AdvanceStepSequence target_02001c50
 #define ReleaseImageBuffer target_01ff8364
 #define SetControlVisibility target_0200ea20
 #define CountDownIdleTimer target_02039d1c
@@ -15,7 +15,7 @@
 #define StopTrialPlay target_021e40ac
 #define IsNewRuleLocked target_022063dc
 #define GetMessageString target_0200c3cc
-#define SetPromptTextImmediate target_02039814
+#define ShowBarTextThenDefault target_02039814
 #define UpdatePreviewTimeDisplay target_021e9c3c
 #define DrawNextMessageGlyph target_02039198
 #define NNS_SndPlayerSetVolume target_0208c368
@@ -30,7 +30,7 @@ extern "C" {
 extern u8 target_0219f010[];
 extern u8 gMessageBank[];
 extern u8 gSaveManagerHigh[];
-void AdvanceSequenceCounter(EditorStateMachine *p, u32 v);
+void AdvanceStepSequence(EditorStateMachine *p, u32 v);
 void ReleaseImageBuffer(void *p);
 void UpdateMicrogameInputAndSimulation(MicrogameRuntime *p);
 void SetControlVisibility(EditorControl *p, int v);
@@ -40,7 +40,7 @@ int IsMicrogameTimeUp(MicrogameRuntime *p);
 void StopTrialPlay(MicrogameEditor *o, EditorControl *p);
 int IsNewRuleLocked(MicrogameEditor *o);
 u32 GetMessageString(u8 *p, u32 id);
-void SetPromptTextImmediate(MicrogameEditor *o, u32 v);
+void ShowBarTextThenDefault(MicrogameEditor *o, u32 v);
 void UpdatePreviewTimeDisplay(MicrogameEditor *o);
 void DrawNextMessageGlyph(MicrogameEditor *o);
 void NNS_SndPlayerSetVolume(void *p, s32 v);
@@ -58,7 +58,7 @@ struct VIface {
     virtual void f3(u32 arg);
 };
 
-/* Probably the frame time (AdvanceSequenceCounter adds it): a member of the
+/* Probably the frame time (AdvanceStepSequence adds it): a member of the
  * scene's virtual base, found through the
  * base offset at vtable[-3]. */
 #define VBASE_FIELD(o) (*(u32 *)((u8 *)(o) + (*(s32 **)(o))[-3] + 0x1c))
@@ -88,7 +88,7 @@ struct VIface {
  * IncrementCounter(editor, 0). */
 extern "C" void UpdateMicrogameEditorFrame(MicrogameEditor *editor)
 {
-    AdvanceSequenceCounter(&editor->state, VBASE_FIELD(editor));
+    AdvanceStepSequence(&editor->state, VBASE_FIELD(editor));
     ReleaseImageBuffer(editor->images2848[1]);
     ReleaseImageBuffer(editor->images2848[0]);
 
@@ -108,7 +108,7 @@ extern "C" void UpdateMicrogameEditorFrame(MicrogameEditor *editor)
             editor->pad2B764 = editor->runtime.won;
             StopTrialPlay(editor, editor->controls56C0);
             if (IsNewRuleLocked(editor) == 0)
-                SetPromptTextImmediate(editor, GetMessageString(gMessageBank, 0x150017));
+                ShowBarTextThenDefault(editor, GetMessageString(gMessageBank, 0x150017));
         }
         UpdatePreviewTimeDisplay(editor);
     }

@@ -42,9 +42,9 @@ typedef struct GraphicsCallback {
  * wwdiy/microgame_engine.h): sprite tiles of the sub engine. */
 #define GRAPHICS_SPRITE_VRAM 0x28
 
-/* An 8-byte sound handle (DestroySoundHandle). PlaySoundEffect plays a
+/* An 8-byte sound handle (DestructSoundPlayer). PlaySoundEffect plays a
  * one-shot effect on it; PlaySoundOnce (02005bbc) starts a sound unless one
- * is already playing on the handle; StopSoundHandle_02005be0 stops it. */
+ * is already playing on the handle; StopSoundPlayer stops it. */
 typedef struct GraphicsSound {
     unsigned char bytes[8];
 } GraphicsSound;
@@ -121,7 +121,7 @@ typedef struct GraphicsWidget {
     unsigned char held : 1;            /*      bit 6: press handlers act only while set */
     unsigned char state7 : 1;
     unsigned char pad22[2];
-    unsigned char motion[8];           /* 0x24 animation (UpdateAnimationTimer, DestroyMemberAt20) */
+    unsigned char motion[8];           /* 0x24 animation (UpdateAnimationTimer, DestructMotion) */
     unsigned char active : 1;          /* 0x2C bit 0, written by SetAnimationActive; probably enables the control */
     unsigned char motionFlags : 7;
     unsigned char pad2D[0x38 - 0x2D];
@@ -149,7 +149,7 @@ typedef struct GraphicsWidget {
     GraphicsCallback callback;         /* 0xB4 called when its animation ends */
     unsigned char id;                  /* 0xBC button number: the index of a frame or animation button */
     unsigned char padBD[0xC0 - 0xBD];
-    GraphicsSound sound;               /* 0xC0 DestroySoundHandle */
+    GraphicsSound sound;               /* 0xC0 DestructSoundPlayer */
     /* 0xC8 sprite image (GetSpriteTileNumber, SetSpriteAnimationIndex). The
      * sprite object runs to the end of the widget; imageFrameTime and
      * imageAnimation are members of it. */
@@ -271,7 +271,7 @@ typedef struct GraphicsCanvasControl {
                                         *      only while bit 7 is clear */
     unsigned char flags21;             /* 0x21 bit 3 set by SetupGraphicsCanvasView */
     unsigned char pad22[2];
-    unsigned char motion[8];           /* 0x24 DestroyMemberAt20 */
+    unsigned char motion[8];           /* 0x24 DestructMotion */
     unsigned char pad2C[0x54 - 0x2C];
     short touchX;                      /* 0x54 probably the touch position in the control: */
     short touchY;                      /* 0x56 shape and selection steps start there */
@@ -431,7 +431,7 @@ typedef struct GraphicsEditor {
                                           *      set after StartMotionDelay(&vtable38, n) */
     unsigned char padF4[0xC84 - 0xF4];
     unsigned char controlC84[4];         /* 0xC84 start of a control of unknown size, in both scenes:
-                                          *       PlayMotionWithCallback, JumpObjectMotionForward, JumpObjectMotionToEnd */
+                                          *       PlayMotionWithCallback, JumpObjectMotionToForwardEnd, JumpObjectMotionToEnd */
     unsigned char padC88[0x24C4 - 0xC88];
     unsigned char editorPanelOpen;       /* 0x24C4 1 while buttons[1] is hidden (ShowEditorPanelControls),
                                           *        0 when it is shown again (ShowGraphicsControlAndAnimate) */
@@ -468,7 +468,7 @@ typedef struct GraphicsEditor {
     GraphicsSurface colorIcons[14];      /* 0x2664 icons of the colour buttons on the shown page, sent to
                                           *        their sprite tiles (RenderColorButtonIcons) */
     GraphicsSurface pageItemIcons[11];   /* 0x2894 icons of the page item buttons (stamps; LoadStampSheetAndRenderIcons) */
-    GraphicsImageC tilemaps[14];         /* 0x2A4C tilemap resources: [0] LoadTileResourceAt, [5] and [6]
+    GraphicsImageC tilemaps[14];         /* 0x2A4C tilemap resources: [0] CopyWholeTilemap, [5] and [6]
                                           *        window frames (DrawTiledWindow), [9] and [10] prompt
                                           *        windows (SetPromptLayout), [12] and [13] the
                                           *        tile cost panel (DrawObjectSizeChange_021eda54) */
@@ -713,7 +713,7 @@ typedef struct GraphicsEditor {
     unsigned char pad1DDFD[3];
     int optionValue;                     /* 0x1DE00 */
     int subEditItem;                     /* 0x1DE04 the piece edited: page * 14 + colour for a pattern,
-                                          *         page * 11 + stamp for a stamp (GetFrameTileDataPtr) */
+                                          *         page * 11 + stamp for a stamp (GetOwnPiecePixels) */
     short stampItem;                     /* 0x1DE08 chosen stamp on its page: pageItemGroup.selected */
     unsigned char pad1DE0A[2];
     int stampItemPage;                   /* 0x1DE0C page of the chosen stamp; BuildRotatedStampImage loads
@@ -1068,7 +1068,7 @@ typedef struct GraphicsObjectMenu {
      * GetGameBackground), shown by backgroundLayer. */
     GraphicsSurface images25A0[2];
     GraphicsImageC tilemaps[6];          /* 0x25F0 tilemap resources; [1] and [2] are the prompt windows
-                                          *        (ShowSelectionPromptMessage, SizePromptToText) */
+                                          *        (SetLargePromptLayoutMessage, SizePromptToText) */
     GraphicsSound soundEffects;          /* 0x2668 PlaySoundEffect */
     GraphicsSound dragSound;             /* 0x2670 sound 47 while the resize cursor moves (PlaySoundOnce);
                                           *        bytes[4] is nonzero while it plays */
@@ -1095,7 +1095,7 @@ typedef struct GraphicsObjectMenu {
     GraphicsWidgetList framePanel;       /* 0x9EC8 SetFrameEditorPanelCallback */
     GraphicsWidget framePanelWidgets[2]; /* 0x9FA0 ANIMATION_NAME_LABEL */
     GraphicsWidgetList costList;         /* 0xA280 frame count and tile count of the chosen animation;
-                                          *        ResetCounterDisplay is its animation callback */
+                                          *        ShowAnimationCost is its animation callback */
     GraphicsWidget costWidgets[4];       /* 0xA358 see COST_* */
     GraphicsWidgetList digitList;        /* 0xA918 the tile counter; slid to x 0, 8 or 72 by screen */
     GraphicsWidget digits[4];            /* 0xA9F0 [1] ones, [2] tens, [3] hundreds */

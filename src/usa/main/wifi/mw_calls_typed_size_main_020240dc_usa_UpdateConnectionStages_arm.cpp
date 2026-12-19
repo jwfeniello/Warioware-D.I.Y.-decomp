@@ -1,9 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoginStep main_020240dc_usa_UpdateConnectionStages
+#define DWC_GetLastError target_02215a14
 #define TransferAssertFailed target_02020b8c
 #define SetLocalTransferError target_020239dc
 #define PollErrorFlags target_0202359c
-#define StartConnectionStage target_020248b0
+#define MarkUserDataDirty target_020248b0
 #define RefreshOwnFriendData target_02024900
 #define EndLevelStep target_02023524
 #define OnLoginDone target_0202453c
@@ -25,9 +26,9 @@ typedef void (*Callback)();
  * the DWC error check. */
 extern "C" {
 void TransferAssertFailed(int), target_022171ec(),
-    SetLocalTransferError(TransferWorker *, int, int), StartConnectionStage(TransferWorker *),
+    SetLocalTransferError(TransferWorker *, int, int), MarkUserDataDirty(TransferWorker *),
     RefreshOwnFriendData(TransferWorker *), EndLevelStep(TransferWorker *, int);
-int target_02215a14(int), PollErrorFlags(TransferWorker *, int, int);
+int DWC_GetLastError(int), PollErrorFlags(TransferWorker *, int, int);
 void target_02216f68(void *, TransferUserData *, int, const void *, const void *, int, int,
                      TransferFriend *, unsigned);
 int target_022175dc(TransferName *, int, Callback, TransferWorker *),
@@ -68,13 +69,13 @@ extern "C" void LoginStep(TransferWorker *worker) {
         worker->loggedIn = 1;
       else {
         worker->friendsMatchRunning = 0;
-        if (!target_02215a14(0))
+        if (!DWC_GetLastError(0))
           TransferAssertFailed(5280);
       }
-    } else if (worker->errorState && target_02215a14(0)) {
+    } else if (worker->errorState && DWC_GetLastError(0)) {
       worker->slots[LOGIN_CALL].started = 0;
       worker->slots[LOGIN_CALL].answered = 0;
-      if (!target_02215a14(0))
+      if (!DWC_GetLastError(0))
         TransferAssertFailed(5296);
     }
     return;
@@ -85,7 +86,7 @@ extern "C" void LoginStep(TransferWorker *worker) {
       worker->slots[UPDATE_SERVERS_CALL].answered = 0;
       if (!worker->slots[UPDATE_SERVERS_CALL].value)
         worker->serversUpdated = 1;
-      else if (!target_02215a14(0))
+      else if (!DWC_GetLastError(0))
         TransferAssertFailed(5329);
     } else if (worker->errorState)
       worker->slots[UPDATE_SERVERS_CALL].started = 0;
@@ -116,7 +117,7 @@ extern "C" void LoginStep(TransferWorker *worker) {
     if (!target_022175dc(&worker->config.name, 0, OnLoginDone, worker)) {
       worker->slots[LOGIN_CALL].started = 0;
       target_022171ec();
-      if (!target_02215a14(0))
+      if (!DWC_GetLastError(0))
         SetLocalTransferError(worker, 4, 5510);
     } else
       worker->friendsMatchRunning = 1;
@@ -130,7 +131,7 @@ extern "C" void LoginStep(TransferWorker *worker) {
     if (!target_022176e4(0, OnServersUpdated, worker, OnFriendStatusChanged, worker,
                          OnFriendDeleted, worker)) {
       worker->slots[UPDATE_SERVERS_CALL].started = 0;
-      if (!target_02215a14(0))
+      if (!DWC_GetLastError(0))
         SetLocalTransferError(worker, 4, 5564);
     }
   }
@@ -141,7 +142,7 @@ extern "C" void LoginStep(TransferWorker *worker) {
       worker->serversUpdated = 0;
       target_022171ec();
     } else if (worker->refreshOwnFriend) {
-      StartConnectionStage(worker);
+      MarkUserDataDirty(worker);
       RefreshOwnFriendData(worker);
       worker->refreshOwnFriend = 0;
     }

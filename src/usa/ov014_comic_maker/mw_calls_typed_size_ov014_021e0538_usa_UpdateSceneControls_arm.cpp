@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define gSound target_020ca010
-#define ResetMenuSoundState target_02005f8c
+#define StopMusic target_02005f8c
 #define StartDisplayFade target_02012198
 #define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
@@ -15,7 +15,7 @@ extern MemberCallbackRecord gComicHomeCallbacks[COMIC_HOME_CALLBACKS];
 extern "C" {
 extern u8 gSound[];
 extern u8 gComicImporting;
-void ResetMenuSoundState(u8 *, int);
+void StopMusic(u8 *, int);
 void StartDisplayFade(SceneFade *, int, int, int, int);
 }
 
@@ -32,6 +32,6 @@ extern "C" void ov014_021e0538_usa_UpdateSceneControls(ComicHome *home,
     callback.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
     *(MemberCallbackRecord *)&home->fade.done = callback;
   }
-  ResetMenuSoundState(gSound, COMIC_MUSIC_FADE_FRAMES);
+  StopMusic(gSound, COMIC_MUSIC_FADE_FRAMES);
   gComicImporting = 1;
 }

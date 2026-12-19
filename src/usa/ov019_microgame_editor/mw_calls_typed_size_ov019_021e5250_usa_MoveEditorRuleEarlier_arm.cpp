@@ -32,7 +32,7 @@ extern "C" void MoveEditorRuleEarlier(u8 *editor,
   }
   switch (editorMode(scene)) {
   case EDITOR_OBJECT_RULE: {
-    SetPromptTextImmediate(scene, GetMessageString(Messages,
+    ShowBarTextThenDefault(scene, GetMessageString(Messages,
                                            selectedRule(scene) + 0x15000b));
     MoveDisplayObjectToObject(scene + RULE_CURSOR,
                     scene + SCENE_OFFSET(ruleButtons) + (selectedRule(scene) - 1) * SCENE_CONTROL_SIZE, 12, 4);
@@ -64,7 +64,7 @@ extern "C" void MoveEditorRuleEarlier(u8 *editor,
     SetEntryAnimation(scene + ITEM_CURSOR, 0, 1);
     selectedItem(scene) -= 1;
     if (selectedItem(scene) < FIRST_ACTION_ITEM) {
-      SetPromptTextImmediate(scene, GetMessageString(Messages, 0x150003));
+      ShowBarTextThenDefault(scene, GetMessageString(Messages, 0x150003));
       pair.savedCondition = rules->objects[selectedObject(scene)]
                               .rules[selectedRule(scene)]
                               .conditions[selectedItem(scene)];
@@ -78,7 +78,7 @@ extern "C" void MoveEditorRuleEarlier(u8 *editor,
           .rules[selectedRule(scene)]
           .conditions[selectedItem(scene) + 1] = pair.savedCondition;
     } else {
-      SetPromptTextImmediate(scene, GetMessageString(Messages, 0x150001));
+      ShowBarTextThenDefault(scene, GetMessageString(Messages, 0x150001));
       int item = selectedItem(scene);
       pair.savedAction = rules->objects[selectedObject(scene)]
                              .rules[selectedRule(scene)]
@@ -95,7 +95,7 @@ extern "C" void MoveEditorRuleEarlier(u8 *editor,
     break;
   }
   case EDITOR_WIN_GROUP: {
-    SetPromptTextImmediate(scene, GetMessageString(Messages,
+    ShowBarTextThenDefault(scene, GetMessageString(Messages,
                                            selectedRule(scene) + 0x15002a));
     MoveDisplayObjectToObject(scene + RULE_CURSOR,
                     scene + SCENE_OFFSET(ruleButtons) + (selectedRule(scene) - 1) * SCENE_CONTROL_SIZE, 12, 4);
@@ -115,7 +115,7 @@ extern "C" void MoveEditorRuleEarlier(u8 *editor,
     break;
   }
   case EDITOR_WIN_CONDITION: {
-    SetPromptTextImmediate(scene, GetMessageString(Messages, 0x150020));
+    ShowBarTextThenDefault(scene, GetMessageString(Messages, 0x150020));
     MoveDisplayObjectToObject(scene + ITEM_CURSOR,
                     scene + SCENE_OFFSET(ruleItemButtons) + (selectedItem(scene) - 1) * SCENE_CONTROL_SIZE, 12, 4);
     SetEntryAnimation(scene + ITEM_CURSOR, 0, 1);

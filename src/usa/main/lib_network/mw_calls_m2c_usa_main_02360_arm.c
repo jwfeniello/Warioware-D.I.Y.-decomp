@@ -1,5 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ghiEncryptorParseASN1Sequence main_020580f4_usa_m2c
 #define gsifree target_0205122c
+#define ghiEnumConnections target_02057d64
+#define ghiCleanupConnections target_02057ef0
+#define ghiNewPost target_0205a59c
+#define ghiEncryptorReadNBOLength target_0205808c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -12,12 +17,12 @@ typedef s32 M2C_UNK;
  target_02057560();
  target_02057564();
  target_02057568();
- target_02057d64();
- target_02057ef0();
+ ghiEnumConnections();
+ ghiCleanupConnections();
  target_02059e60();
- target_0205a59c();
+ ghiNewPost();
  target_0205a718();
-extern s32 target_0205808c();
+extern s32 ghiEncryptorReadNBOLength();
 extern s32 target_021ccd68;
 extern s32 target_021ccd7c;
 s32 target_02057418();
@@ -33,7 +38,7 @@ void main_0205a01c_usa_m2c(void) {
     temp_r1 = target_021ccd7c - 1;
     target_021ccd7c = temp_r1;
     if (temp_r1 == 0) {
-        target_02057ef0();
+        ghiCleanupConnections();
         if (target_021ccd68 != 0) {
             gsifree();
             target_021ccd68 = 0;
@@ -45,7 +50,7 @@ void main_0205a01c_usa_m2c(void) {
     target_02057568();
 }
 
-s32 main_020580f4_usa_m2c(M2C_UNK *arg0, u32 *arg1) {
+s32 ghiEncryptorParseASN1Sequence(M2C_UNK *arg0, u32 *arg1) {
     u32 sp4;
     s8 sp0;
     s32 var_r0;
@@ -63,7 +68,7 @@ s32 main_020580f4_usa_m2c(M2C_UNK *arg0, u32 *arg1) {
     if ((sp0 & 0x80) == 0x80) {
         sp0 ^= 0x80;
         sp4 = 0;
-        if (target_0205808c(arg0, &sp4, (u32) sp0) == 0) {
+        if (ghiEncryptorReadNBOLength(arg0, &sp4, (u32) sp0) == 0) {
             return 0;
         }
         if ((s32) sp4 > (s32) (M2C_FIELD(arg0, s32 *, 0xC) - M2C_FIELD(arg0, s32 *, 0x10))) {
@@ -82,10 +87,10 @@ s32 main_020580f4_usa_m2c(M2C_UNK *arg0, u32 *arg1) {
 }
 
 void main_0205a454_usa_m2c(void) {
-    target_0205a59c();
+    ghiNewPost();
 }
 
 void main_0205a3c8_usa_m2c(void) {
-    target_02057d64(target_02059e60);
+    ghiEnumConnections(target_02059e60);
 }
 

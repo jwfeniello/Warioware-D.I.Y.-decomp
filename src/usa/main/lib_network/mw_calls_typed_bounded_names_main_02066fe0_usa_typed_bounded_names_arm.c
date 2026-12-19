@@ -1,11 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gpiGetProfile main_02066fe0_usa_typed_bounded_names
 #define TableLookup target_0204fe2c
 /* NAMES END */
 typedef unsigned int u32;
 
 extern int TableLookup();
 
-int  main_02066fe0_usa_typed_bounded_names(void **a1, int a2, void **a3)
+int  gpiGetProfile(void **a1, int a2, void **a3)
 {
   u32 *v3; 
   void *v5; 

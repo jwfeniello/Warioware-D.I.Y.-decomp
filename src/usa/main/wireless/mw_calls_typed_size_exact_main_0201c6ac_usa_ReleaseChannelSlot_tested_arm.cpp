@@ -4,7 +4,7 @@
 #define SetIrqDisableBit target_02094b80
 #define MpAssertFailed target_0201856c
 #define RemoveOwnedChannelEntries target_0201b298
-#define ClearChannelEntry target_0201c3ac
+#define ClearMpSendRequest target_0201c3ac
 #define SetMpHandleRegistered target_02018774
 /* NAMES END */
 #include "wwdiy/multiplayer.h"
@@ -12,7 +12,7 @@ extern "C" {
 unsigned DisableIrq();
 void SetIrqDisableBit(unsigned), MpAssertFailed(int),
     RemoveOwnedChannelEntries(MpSRMgr *, MpSendHandle *, int),
-    ClearChannelEntry(MpSRMgr *, MpSendRequest *), SetMpHandleRegistered(MpSendHandle *, int);
+    ClearMpSendRequest(MpSRMgr *, MpSendRequest *), SetMpHandleRegistered(MpSendHandle *, int);
 }
 /* Holds the interrupt state; the empty constructor and destructor keep
  * the frame layout of the retail code. */
@@ -34,7 +34,7 @@ extern "C" void UnregisterMpSender(MpSRMgr *const manager, unsigned slot, int ke
       unsigned irq = DisableIrq();
       for (i = 0; i < MP_MAX_SEND_REQUESTS; ++i)
         if (manager->requests[i].sender == manager->senders[slot])
-          ClearChannelEntry(manager, &manager->requests[i]);
+          ClearMpSendRequest(manager, &manager->requests[i]);
       SetIrqDisableBit(irq);
     }
     SetMpHandleRegistered(manager->senders[slot], 0);

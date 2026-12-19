@@ -123,7 +123,7 @@ extern int gMakerMaticLabel;
 #define MAKERMATIC_MUSIC_CATEGORY 0x150
 #define MAKERMATIC_MUSIC_SLOTS_FILE 0x16  /* + kind */
 #define MAKERMATIC_MUSIC_SLOTS 0x161      /* + kind */
-#define MAKERMATIC_MUSIC_FADE_FRAMES 16   /* ResetMenuSoundState before leaving */
+#define MAKERMATIC_MUSIC_FADE_FRAMES 16   /* StopMusic before leaving */
 
 /* Sound effects (PlaySoundEffect on MakerMatic.sounds[0]). */
 #define MAKERMATIC_SOUND_STORED 0x23      /* a creation imported or copied into a slot */
@@ -172,7 +172,7 @@ enum MakerMaticCallback {
     MAKERMATIC_CB_COPY_END_B = 31,         /* 021e0f7c */
     MAKERMATIC_CB_START_COPY = 32,         /* 021e17f8 ShowRecordSlotPrompt */
     MAKERMATIC_CB_DELETE_CONFIRMED = 33,   /* 021e27e4 CommitSelectedCreationRecord */
-    MAKERMATIC_CB_SLOTS_STEP = 38,         /* 021e0710 CheckRecordSlotActivation */
+    MAKERMATIC_CB_SLOTS_STEP = 38,         /* 021e0710 StepMakerSlotTitle */
     MAKERMATIC_CB_EDIT_TITLE = 39,         /* 021e1cc4 OpenCreationTextEditor */
     MAKERMATIC_CB_OPEN_RECORD_MAKER_B = 40, /* 021e2974 */
     MAKERMATIC_CB_LENGTH_BLINK = 42,       /* 021e2724 UpdateBlinkingRecordPanel */
@@ -351,13 +351,13 @@ enum MakerMaticLengthSprite {
 #define MAKERMATIC_SHORT_SCROLL (-480)
 #define MAKERMATIC_LONG_SCROLL (-960)
 
-/* patternSprites (table data_ov008_021e46c8): a record slot's song. */
+/* patternSprites (table SetUpMakerMaticScreen_data_021e46c8): a record slot's song. */
 #define MAKERMATIC_PATTERNS 24             /* MUSIC_PATTERNS of wwdiy/music.h */
 #define MAKERMATIC_PATTERN_MARK 0          /* 0-23: animation 1 for the patterns the song plays */
 #define MAKERMATIC_PATTERN_THUMBNAIL 24    /* 24-47: DrawGlyphToImageBuffer of each pattern */
 #define MAKERMATIC_PATTERN_SPRITES 48
 
-/* comicSprites (table data_ov008_021e37c8): a comic slot's four panels. */
+/* comicSprites (table SetUpMakerMaticScreen_data_021e37c8): a comic slot's four panels. */
 #define MAKERMATIC_COMIC_PANELS 4
 #define MAKERMATIC_COMIC_FRAME 0           /* 0-3 */
 #define MAKERMATIC_COMIC_PANEL 4           /* 4-7: show comicPanels[i] */
@@ -385,7 +385,7 @@ typedef struct MakerMatic {
      * into (DrawPromptTextLayer: "Which game?" and the like). */
     CanvasSurface messageImage;
     CanvasSurface comicPanels[MAKERMATIC_COMIC_PANELS]; /* 0x22550 12 x 8 tiles each */
-    /* 0x225F0 tilemaps (ConstructTilemap, ReleaseTileBuffer): the
+    /* 0x225F0 tilemaps (ConstructTilemap, ReleaseTilemapCells): the
      * thumbnail's frame (StudioCanvas.NSCR, DrawTiledWindow), the prompt
      * frames MBaseWindow0-2.NSCR (SizePromptToText: 1 for the import notice,
      * 2 for the other prompts) and StudioBack0.NSCR. */

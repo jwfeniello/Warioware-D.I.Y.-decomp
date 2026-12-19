@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FinishEditorRectSelection ov019_021f0770_usa_ast
 #define PlaySoundEffect target_02005ba4
-#define SwapHalfwords_021f0844 target_021f0844
-#define StopSoundHandle_02005be0 target_02005be0
+#define SwapEditorCoordinates target_021f0844
+#define StopSoundPlayer target_02005be0
 #define StartEditorObjectMotionPreview target_021f908c
 /* NAMES END */
 typedef unsigned int u32;
@@ -10,8 +10,8 @@ typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
 
 void PlaySoundEffect(void *, int);
-void StopSoundHandle_02005be0(void *, int);
-void SwapHalfwords_021f0844(short *, short *);
+void StopSoundPlayer(void *, int);
+void SwapEditorCoordinates(short *, short *);
 void StartEditorObjectMotionPreview(MicrogameEditor *);
 
 #define SOUND_AREA_MOVED 0x33
@@ -29,11 +29,11 @@ void FinishEditorRectSelection(MicrogameEditor *editor, EditorControl *stage)
   {
     if (editor->areaLeft > editor->areaRight)
     {
-      SwapHalfwords_021f0844(&editor->areaLeft, &editor->areaRight);
+      SwapEditorCoordinates(&editor->areaLeft, &editor->areaRight);
     }
     if (editor->areaTop > editor->areaBottom)
     {
-      SwapHalfwords_021f0844(&editor->areaTop, &editor->areaBottom);
+      SwapEditorCoordinates(&editor->areaTop, &editor->areaBottom);
     }
     if (editor->state.current != EDITOR_CONTACT_AREA)
     {
@@ -48,6 +48,6 @@ void FinishEditorRectSelection(MicrogameEditor *editor, EditorControl *stage)
       PlaySoundEffect(editor->soundEffects, SOUND_AREA_DRAWN);
     }
     editor->areaMoving = 0;
-    StopSoundHandle_02005be0(editor->sound29E0, 0);
+    StopSoundPlayer(editor->sound29E0, 0);
   }
 }

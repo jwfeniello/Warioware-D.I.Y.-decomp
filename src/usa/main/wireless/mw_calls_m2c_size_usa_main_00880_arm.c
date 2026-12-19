@@ -1,53 +1,52 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FailMpStep main_0201ef1c_usa_m2c
-#define SendChannelStateRequest main_0201f980_usa_m2c
+#define MpStepStartChildMp main_0201f980_usa_m2c
 #define MpAssertFailed target_0201856c
-#define RaiseMpError target_0201ef74
-#define Wireless_HandleDisconnectEvent target_020204d8
-#define WM_StartMP target_0209f8ac
 #define WM_GetMPSendBufferSize target_0209e8a8
 #define WM_GetMPReceiveBufferSize target_0209e914
+#define WM_StartMP target_0209f8ac
+#define Wireless_OnChildStartMp target_020204d8
+#define RaiseMpError target_0201ef74
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/multiplayer_calls.h"
 
- MpAssertFailed();
- RaiseMpError();
-extern M2C_UNK Wireless_HandleDisconnectEvent;
-s32 WM_StartMP();
-u32 WM_GetMPSendBufferSize();
-u32 WM_GetMPReceiveBufferSize();
+unsigned WM_GetMPSendBufferSize(void);
+unsigned WM_GetMPReceiveBufferSize(void);
 
-void FailMpStep(void *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, u8 *, 0x23BC) == 0) {
+/* A WM callback reports that the step to `state` failed (MP_ANY_STEP: the
+ * step under way); UpdateMpSession then keeps the old state. */
+void FailMpStep(MpMgr *session, int state)
+{
+    if (session->stepBusy == 0) {
         return;
     }
-    if ((arg1 != 0xB) && (arg1 != M2C_FIELD(arg0, s32 *, 0x237C))) {
+    if (state != MP_ANY_STEP && state != session->stateQueue[0]) {
         return;
     }
-    M2C_FIELD(arg0, s8 *, 0x23BD) = 1;
-    M2C_FIELD(arg0, s8 *, 0x23BE) = 1;
+    session->stepDone = 1;
+    session->stepFailed = 1;
 }
 
-s32 SendChannelStateRequest(void *arg0) {
-    if (WM_GetMPReceiveBufferSize() > (u32) M2C_FIELD(arg0, u32 *, 0x14)) {
+/* Step from CHILD_CONNECTED to CHILD_MP: the child starts to exchange data
+ * with its parent. The buffers must be large enough for what the parent
+ * chose. A failure counts as a lost parent. */
+int MpStepStartChildMp(MpMgr *session)
+{
+    if (WM_GetMPReceiveBufferSize() > session->mpRecvBufferSize) {
         MpAssertFailed(0x1FB2);
     }
-    if (WM_GetMPSendBufferSize() > (u32) M2C_FIELD(arg0, u32 *, 0x1C)) {
+    if (WM_GetMPSendBufferSize() > session->mpSendBufferSize) {
         MpAssertFailed(0x1FB3);
     }
-    if ((u32) M2C_FIELD(arg0, u8 *, 0x34) > 0xAU) {
+    if (session->maxPlayers > MP_MAX_PLAYERS) {
         MpAssertFailed(0x1FB5);
     }
-    if (WM_StartMP(&Wireless_HandleDisconnectEvent, M2C_FIELD(arg0, s32 *, 0x10), (u16) M2C_FIELD(arg0, u32 *, 0x14), M2C_FIELD(arg0, s32 *, 0x18), (s32) (u16) M2C_FIELD(arg0, u32 *, 0x1C), (s32) M2C_FIELD(arg0, u8 *, 0x34)) == 2) {
-        return 1;
+    if (WM_StartMP(Wireless_OnChildStartMp, session->mpRecvBuffer,
+                   (unsigned short)session->mpRecvBufferSize, session->mpSendBuffer,
+                   (unsigned short)session->mpSendBufferSize, session->maxPlayers)
+        == MP_WM_OPERATING) {
+        return MP_STEP_WAITING;
     }
-    RaiseMpError(arg0, 3);
-    return 2;
+    RaiseMpError(session, MP_ERROR_PARENT_LOST);
+    return MP_STEP_FAILED;
 }
-

@@ -5,17 +5,20 @@
 #define ConstructDisplayContainerB target_0200feb4
 #define DestructSprite target_02012898
 #define ConstructTilemap target_02008c18
-#define InitSoundHandle target_02005b54
+#define ConstructSoundPlayer target_02005b54
 #define gMusicSong target_021a2c1c
 #define ConstructImageBuffer target_01ff81c4
 #define ConstructTask target_0200138c
-#define DestroySoundHandle target_02005b70
+#define DestructSoundPlayer target_02005b70
 #define ConstructDisplayFade target_02011f90
 #define ConstructTempoTiming target_020346c0
 #define ConstructSceneBase target_02035084
 #define ConstructMask target_02045d24
 #define ConstructEventProc target_02046ad8
 #define ConstructSoundMenuControl_021de6f0 target_021de6f0
+#define vtable_CRTEditor_0220aa30 target_0220aa30
+#define vtable_CRTEditor target_0220aa90
+#define vtable_CRTEditor_0220ab00 target_0220ab00
 /* NAMES END */
 typedef int s32;
 typedef unsigned char u8;
@@ -25,8 +28,8 @@ typedef signed char s8;
 
 s32 ConstructImageBuffer();
 s32 ConstructTask();
-s32 InitSoundHandle();
-s32 DestroySoundHandle();
+s32 ConstructSoundPlayer();
+s32 DestructSoundPlayer();
 s32 ConstructTilemap();
 s32 ConstructDisplayContainerB();
 s32 ConstructSpriteB();
@@ -40,9 +43,9 @@ s32 ConstructArrayElements();
 s32 ConstructSoundMenuControl_021de6f0();
 extern void *target_021a2c20;
 extern u8 target_0220a600[];
-extern u8 target_0220aa30[];
-extern u8 target_0220aa90[];
-extern u8 target_0220ab00[];
+extern u8 vtable_CRTEditor_0220aa30[];
+extern u8 vtable_CRTEditor[];
+extern u8 vtable_CRTEditor_0220ab00[];
 extern MusicSong *gMusicSong;
 
 /* Constructor of the song arrangement scene: builds its base controls,
@@ -53,9 +56,9 @@ extern MusicSong *gMusicSong;
 ArrangementScene *ConstructSongArrangementScene(ArrangementScene *scene) {
     ConstructTask(&scene->vtable2245C);
     ConstructSceneBase(scene, target_0220a600);
-    scene->vtable = target_0220aa30; /* probably vtables */
-    scene->vtable2245C = target_0220ab00;
-    scene->vtable38 = target_0220aa90;
+    scene->vtable = vtable_CRTEditor_0220aa30; /* probably vtables */
+    scene->vtable2245C = vtable_CRTEditor_0220ab00;
+    scene->vtable38 = vtable_CRTEditor;
     ConstructImageBuffer(scene->image24D8);
     ConstructTilemap(&scene->images[0]);
     ConstructTilemap(&scene->images[1]);
@@ -63,9 +66,9 @@ ArrangementScene *ConstructSongArrangementScene(ArrangementScene *scene) {
     ConstructTilemap(&scene->images[3]);
     ConstructTilemap(&scene->images[4]);
     ConstructTilemap(&scene->images[5]);
-    ConstructArrayElements(scene->trackSounds, MUSIC_MELODIC_TRACKS, 8, InitSoundHandle, DestroySoundHandle);
-    InitSoundHandle(&scene->trackSounds[MUSIC_RHYTHM_TRACK]);
-    InitSoundHandle(&scene->soundEffects);
+    ConstructArrayElements(scene->trackSounds, MUSIC_MELODIC_TRACKS, 8, ConstructSoundPlayer, DestructSoundPlayer);
+    ConstructSoundPlayer(&scene->trackSounds[MUSIC_RHYTHM_TRACK]);
+    ConstructSoundPlayer(&scene->soundEffects);
     ConstructSoundMenuControl_021de6f0(&scene->picker);
     ConstructDisplayContainerB(&scene->listA834);
     ConstructArrayElements(scene->widgetsA90C, 4, 0x170, ConstructSpriteB, DestructSprite);

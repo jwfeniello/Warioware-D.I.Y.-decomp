@@ -78,7 +78,7 @@ enum MainMenuButton {
     MAIN_MENU_BUTTONS = 11
 };
 /* The sign's sprite animation: MAIN_MENU_SIGN_ANIMATIONS[option]
- * (data_ov001_021e035c: 0x30, 0x31, 0x33, 0x32, 0x34). */
+ * (ShowMainMenuSign_data_021e035c: 0x30, 0x31, 0x33, 0x32, 0x34). */
 
 /* The callback table data_ov001_021e0580 (21 entries). The entries hold
  * scene member functions; a stored copy has its adjustment lowered by
@@ -159,20 +159,20 @@ typedef struct MainMenu {
     /* 0x24C8 the files of the menu's sprites (MainMenuO_00.NCER, .NANR). */
     SceneSpriteSet sprites;
     /* 0x24D8 the buildings' pictures for the top screen, one per option
-     * (character files data_ov001_021e0628, LoadCanvasCharFileWithFormat). */
+     * (character files SetUpMainMenu_data_021e0628, LoadCanvasCharFileWithFormat). */
     CanvasSurface pictures[MAIN_MENU_OPTIONS];
-    /* 0x25A0 their tilemaps (data_ov001_021e063c). */
+    /* 0x25A0 their tilemaps (SetUpMainMenu_data_021e063c). */
     MainMenuTilemap pictureTilemaps[MAIN_MENU_OPTIONS];
     MainMenuTilemap signTilemap;   /* 0x2604 MainMenuSignBoard.NSCR */
     MainMenuTilemap windowTilemap; /* 0x2618 MBaseWindow2.NSCR, the prompt's frame */
     unsigned char sounds[2][8];    /* 0x262C sound handles */
     SceneList buttonList;          /* 0x263C */
     SceneSprite buttons[MAIN_MENU_BUTTONS]; /* 0x2714 enum MainMenuButton */
-    SceneList list36E4;            /* 0x36E4 (data_ov001_021e03f0) */
+    SceneList list36E4;            /* 0x36E4 (SetUpMainMenu_data_021e03f0) */
     SceneSprite sprites37BC[2];
     SceneList list3A9C;            /* 0x3A9C (data_ov001_021e0994) */
     SceneSprite sprites3B74[2];
-    SceneList signList;            /* 0x3E54 (data_ov001_021e03b0) */
+    SceneList signList;            /* 0x3E54 (SetUpMainMenu_data_021e03b0) */
     /* 0x3F2C the sign under the picture: it slides in when a building is
      * selected (its animation ends with MAIN_MENU_CALLBACK_SHOW_SIGN), its
      * sprite animation names the building, and the sub screen's BG0
@@ -231,14 +231,14 @@ MAIN_MENU_CHECK(sizeof(MainMenu) == 0x44C8);
 /* Globals. */
 #define gMainMenuSelection target_021a2b88  /* data_021a2b88: enum MainMenuOption */
 #define gMainMenuCallbacks target_021e0580  /* data_ov001_021e0580 */
-/* data_021a5840 = gSaveManager + 0x2B1C, SaveRecord.progressFlags: a
+/* OpenMainMenuBuilding_bss_021a5840 = gSaveManager + 0x2B1C, SaveRecord.progressFlags: a
  * building can be opened while its byte is set. data_ov001_021e037c maps
  * an option to its byte ({1, 0, 3, 2, 4}). */
 #define gBuildingOpen target_021a5840
 #define gMainMenuOpenFlag target_021e037c
-/* data_ov001_021e0368: the description message of each option. */
+/* DrawMainMenuDescription_data_021e0368: the description message of each option. */
 #define gMainMenuDescriptions target_021e0368
-/* data_ov001_021e035c: the sign's sprite animation of each option. */
+/* ShowMainMenuSign_data_021e035c: the sign's sprite animation of each option. */
 #define gMainMenuSignAnimations target_021e035c
 
 #endif

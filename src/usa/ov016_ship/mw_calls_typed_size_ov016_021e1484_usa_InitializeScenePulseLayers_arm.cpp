@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartShipFinaleTiles ov016_021e1484_usa_InitializeScenePulseLayers
-#define LoadTileResourceAt target_02008fac
+#define CopyWholeTilemap target_02008fac
 #define PushMotionKeyframe target_0200d78c
 #define gNoCallback target_020bfc00
 #define gScreens target_020c94f4
@@ -13,7 +13,7 @@ extern "C" {
 extern SceneCallback gShipCallbacks[], gNoCallback;
 void ClearMotion(u8 *),
     PushMotionKeyframe(u8 *, unsigned short, int, int, int, int, int),
-    LoadTileResourceAt(BgLayer *, int, BgLayer *);
+    CopyWholeTilemap(BgLayer *, int, BgLayer *);
 }
 
 /* SHIP_CB_FINALE_START, the timer's `done` 30 frames into the shipping
@@ -29,10 +29,10 @@ extern "C" void StartShipFinaleTiles(ShipScreen *ship,
   gScreens[SCREEN_SUB].unknown6C = 0;
   gScreens[SCREEN_SUB].layers |= SCREEN_LAYER_BG2;
   gScreens[SCREEN_MAIN].layers |= SCREEN_LAYER_BG2;
-  LoadTileResourceAt(&gSubBg0, 0, &ship->tilemaps[SHIP_TILEMAP_TCT2]);
-  LoadTileResourceAt(&gSubBg2, 0, &ship->tilemaps[SHIP_TILEMAP_TCT1]);
-  LoadTileResourceAt(gBgLayers, 0, &ship->tilemaps[SHIP_TILEMAP_TCB2]);
-  LoadTileResourceAt(&gMainBg2, 0, &ship->tilemaps[SHIP_TILEMAP_TCB1]);
+  CopyWholeTilemap(&gSubBg0, 0, &ship->tilemaps[SHIP_TILEMAP_TCT2]);
+  CopyWholeTilemap(&gSubBg2, 0, &ship->tilemaps[SHIP_TILEMAP_TCT1]);
+  CopyWholeTilemap(gBgLayers, 0, &ship->tilemaps[SHIP_TILEMAP_TCB2]);
+  CopyWholeTilemap(&gMainBg2, 0, &ship->tilemaps[SHIP_TILEMAP_TCB1]);
   timer->step = gNoCallback;
   timer->done = gNoCallback;
   ship->animationStep = 0;

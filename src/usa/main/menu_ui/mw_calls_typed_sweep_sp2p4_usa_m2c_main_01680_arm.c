@@ -7,6 +7,9 @@
 #define LoadCharacterDataFile target_0200897c
 #define GetSpriteTileNumber target_0200aa84
 #define ScrollHelpText target_02017100
+#define str_Menu_Misc_020c1a88 target_020c1a88
+#define str_Conductor_NCGR_P target_020c1af8
+#define str_Conductor_NCLR target_020c1b0c
 #define GetSpriteImagePalette target_0200ab08
 #define gPalettes target_021a0a6c
 /* NAMES END */
@@ -17,9 +20,9 @@ void LoadPaletteFileToTarget();
 void LoadCharacterDataFile();
 int GetSpriteTileNumber();
 void ScrollHelpText();
-extern int target_020c1a88;        /* Menu/Misc */
-extern int target_020c1af8;        /* Conductor.NCGR.P */
-extern int target_020c1b0c;        /* Conductor.NCLR */
+extern int str_Menu_Misc_020c1a88;        /* Menu/Misc */
+extern int str_Conductor_NCGR_P;        /* Conductor.NCGR.P */
+extern int str_Conductor_NCLR;        /* Conductor.NCLR */
 extern unsigned char gKeyInput[];
 int GetSpriteImagePalette();
 
@@ -61,10 +64,10 @@ void LoadShopkeeperPicture(MenuSprite *sprite, int index) {
     int palette;
     int target;
 
-    SetRomDirectory(&target_020c1a88);
+    SetRomDirectory(&str_Menu_Misc_020c1a88);
     target = sprite->target | GRAPHICS_OBJ;
     tile = GetSpriteTileNumber(sprite->image);
     palette = GetSpriteImagePalette(sprite->image);
-    LoadCharacterDataFile(target, &target_020c1af8, tile << 7, index << 13, PICTURE_BYTES, 1);
-    LoadPaletteFileToTarget(gPalettes, target, &target_020c1b0c, palette << 5, index << 5, PICTURE_COLORS);
+    LoadCharacterDataFile(target, &str_Conductor_NCGR_P, tile << 7, index << 13, PICTURE_BYTES, 1);
+    LoadPaletteFileToTarget(gPalettes, target, &str_Conductor_NCLR, palette << 5, index << 5, PICTURE_COLORS);
 }

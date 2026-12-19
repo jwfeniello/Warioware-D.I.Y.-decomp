@@ -1,25 +1,25 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DestroyAndReturn_02003b3c main_02003b3c_usa_call
+#define ConstructDisplaySettings main_02003b3c_usa_call
 #define SetBg0Control main_02004b64_usa_call
 #define SetBg1Control main_02004b98_usa_call
 #define SetBg2ControlText main_02004bcc_usa_call
 #define SetBg3ControlAffine main_02004bf8_usa_call
 #define SetBg2ControlAffine main_02004c24_usa_call
-#define SetBg3ControlBitmap main_02004c50_usa_call
+#define SetBg3ControlExtended main_02004c50_usa_call
 #define SetSubBg0Control main_02004c7c_usa_call
 #define SetSubBg1Control main_02004cb0_usa_call
 #define SetSubBg2ControlText main_02004ce4_usa_call
 #define SetSubBg3ControlAffine main_02004d10_usa_call
 #define SetSubBg2ControlAffine main_02004d3c_usa_call
-#define SetSubBg3ControlBitmap main_02004d68_usa_call
-#define DestroyAndReturn_02004de0 main_02004de0_usa_call
+#define SetSubBg3ControlExtended main_02004d68_usa_call
+#define ConstructGlobalKeyInput main_02004de0_usa_call
 #define SetKeyRepeat main_02004f40_usa
 #define SetDefaultKeyRepeat main_02004f4c_usa
 #define CopyTouchSample main_02004fdc_usa
 #define InitTouchInput main_02005024_usa_call
-#define DoNothing_0200506c main_0200506c_usa_call
-#define IsTouchDown main_020059d8_usa
-#define GetInputStateByte811 main_020059e0_usa
+#define EndTouchInput main_0200506c_usa_call
+#define WasTouchPressed main_020059d8_usa
+#define WasTouchReleased main_020059e0_usa
 #define StartTouchSampling main_02005a70_usa_call
 #define StopTouchSampling main_02005ab4_usa_call
 #define StopTouchPlayback main_02005b48_usa
@@ -33,233 +33,237 @@
 #define TP_RequestAutoSamplingStartAsync target_0209ab90
 #define TP_RequestAutoSamplingStopAsync target_0209ac90
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/key_input.h"
+#include "wwdiy/system_small.h"
 
-extern int ResetScreenSettings();
-extern int ConstructKeyInput();
-extern int target_02005a70();
-extern int TP_Init();
-extern int TP_GetUserInfo();
-extern int TP_SetCalibrateParam();
-extern int TP_RequestAutoSamplingStartAsync();
-extern int TP_RequestAutoSamplingStopAsync();
-extern int TP_WaitBusy();
-extern int TP_CheckError();
+void ResetScreenSettings(DisplaySettings *settings);
+void ConstructKeyInput(KeyInput *input);
+void target_02005a70(TouchInput *touch);       /* StartTouchSampling, below */
 
-int  DestroyAndReturn_02003b3c(int a1)
+/* The static constructor of gScreens: the display settings in their start
+ * state. */
+DisplaySettings *ConstructDisplaySettings(DisplaySettings *settings)
 {
-  ResetScreenSettings();
-  return a1;
+  ResetScreenSettings(settings);
+  return settings;
 }
 
-int  SetBg0Control(int a1, int a2, int a3, int a4, int a5)
-{
-  int result;
+/* ---- The BG control registers -----------------------------------------
+ * ApplyDisplaySettings sets each BG up with one of these. `size` is the
+ * screen size (0-3), `screenBase` and `charBase` say where its map and its
+ * tiles are. Text BGs have `colorMode` (0 16 palettes of 16 colours, 1 one of
+ * 256); BG0 and BG1 choose an extended palette slot; affine and bitmap BGs
+ * choose whether they `wrap` outside their area. The BG's priority and mosaic
+ * bits stay as they are. */
+#define REG_BG0CNT (*(unsigned short *)0x04000008)
+#define REG_BG1CNT (*(unsigned short *)0x0400000A)
+#define REG_BG2CNT (*(unsigned short *)0x0400000C)
+#define REG_BG3CNT (*(unsigned short *)0x0400000E)
+#define REG_SUB_BG0CNT (*(unsigned short *)0x04001008)
+#define REG_SUB_BG1CNT (*(unsigned short *)0x0400100A)
+#define REG_SUB_BG2CNT (*(unsigned short *)0x0400100C)
+#define REG_SUB_BG3CNT (*(unsigned short *)0x0400100E)
+#define BG_KEEP_BITS 0x43              /* priority (bits 0-1) and mosaic (bit 6) */
+#define BG_CHAR_BASE(block) ((block) << 2)
+#define BG_COLOR_MODE(mode) ((mode) << 7)
+#define BG_SCREEN_BASE(block) ((block) << 8)
+#define BG_BIT13(value) ((value) << 13)  /* the palette slot, or wrap */
+#define BG_SIZE(size) ((size) << 14)
 
-  result = *(u16 *)0x4000008u & 0x43 | (a1 << 14) | (a2 << 7) | (a3 << 8) | (4 * a4) | (a5 << 13);
-  *(u16 *)0x4000008u = result;
-  return result;
+/* The main engine's BGs, as text (BG0-BG2)... */
+void SetBg0Control(int size, int colorMode, int screenBase, int charBase, int paletteSlot)
+{
+  REG_BG0CNT = REG_BG0CNT & BG_KEEP_BITS | BG_SIZE(size) | BG_COLOR_MODE(colorMode) |
+               BG_SCREEN_BASE(screenBase) | BG_CHAR_BASE(charBase) | BG_BIT13(paletteSlot);
 }
 
-int  SetBg1Control(int a1, int a2, int a3, int a4, int a5)
+/* BG1 the same. */
+void SetBg1Control(int size, int colorMode, int screenBase, int charBase, int paletteSlot)
 {
-  int result;
-
-  result = *(u16 *)0x400000au & 0x43 | (a1 << 14) | (a2 << 7) | (a3 << 8) | (4 * a4) | (a5 << 13);
-  *(u16 *)0x400000au = result;
-  return result;
+  REG_BG1CNT = REG_BG1CNT & BG_KEEP_BITS | BG_SIZE(size) | BG_COLOR_MODE(colorMode) |
+               BG_SCREEN_BASE(screenBase) | BG_CHAR_BASE(charBase) | BG_BIT13(paletteSlot);
 }
 
-int  SetBg2ControlText(int a1, int a2, int a3, int a4)
+/* BG2 has no choice of palette slot. */
+void SetBg2ControlText(int size, int colorMode, int screenBase, int charBase)
 {
-  int result;
-
-  result = *(u16 *)0x400000cu & 0x43 | (a1 << 14) | (a2 << 7) | (a3 << 8) | (4 * a4);
-  *(u16 *)0x400000cu = result;
-  return result;
+  REG_BG2CNT = REG_BG2CNT & BG_KEEP_BITS | BG_SIZE(size) | BG_COLOR_MODE(colorMode) |
+               BG_SCREEN_BASE(screenBase) | BG_CHAR_BASE(charBase);
 }
 
-int  SetBg3ControlAffine(int a1, int a2, int a3, int a4)
+/* ... as affine (rotated and scaled) BGs ... */
+void SetBg3ControlAffine(int size, int wrap, int screenBase, int charBase)
 {
-  int result;
-
-  result = *(u16 *)0x400000eu & 0x43 | (a1 << 14) | (a3 << 8) | (4 * a4) | (a2 << 13);
-  *(u16 *)0x400000eu = result;
-  return result;
+  REG_BG3CNT = REG_BG3CNT & BG_KEEP_BITS | BG_SIZE(size) | BG_SCREEN_BASE(screenBase) |
+               BG_CHAR_BASE(charBase) | BG_BIT13(wrap);
 }
 
-int  SetBg2ControlAffine(int a1, int a2, int a3, int a4)
+/* BG2 the same. */
+void SetBg2ControlAffine(int size, int wrap, int screenBase, int charBase)
 {
-  int result;
-
-  result = *(u16 *)0x400000cu & 0x43 | (a1 << 14) | (a3 << 8) | (4 * a4) | (a2 << 13);
-  *(u16 *)0x400000cu = result;
-  return result;
+  REG_BG2CNT = REG_BG2CNT & BG_KEEP_BITS | BG_SIZE(size) | BG_SCREEN_BASE(screenBase) |
+               BG_CHAR_BASE(charBase) | BG_BIT13(wrap);
 }
 
-int  SetBg3ControlBitmap(int a1, int a2, int a3, int a4)
+/* ... and as an extended BG, the kind BG3 is in BG modes 3 to 5. With a tile
+ * base it is an affine map with 16-bit entries, not a bitmap. */
+void SetBg3ControlExtended(int size, int wrap, int screenBase, int charBase)
 {
-  int result;
-
-  result = *(u16 *)0x400000eu & 0x43 | (a1 << 14) | (4 * a4) | (a3 << 8) | (a2 << 13);
-  *(u16 *)0x400000eu = result;
-  return result;
+  REG_BG3CNT = REG_BG3CNT & BG_KEEP_BITS | BG_SIZE(size) | BG_CHAR_BASE(charBase) |
+               BG_SCREEN_BASE(screenBase) | BG_BIT13(wrap);
 }
 
-int  SetSubBg0Control(int a1, int a2, int a3, int a4, int a5)
+/* The same six for the sub engine. */
+void SetSubBg0Control(int size, int colorMode, int screenBase, int charBase, int paletteSlot)
 {
-  int result;
-
-  result = *(u16 *)0x4001008u & 0x43 | (a1 << 14) | (a2 << 7) | (a3 << 8) | (4 * a4) | (a5 << 13);
-  *(u16 *)0x4001008u = result;
-  return result;
+  REG_SUB_BG0CNT = REG_SUB_BG0CNT & BG_KEEP_BITS | BG_SIZE(size) | BG_COLOR_MODE(colorMode) |
+                   BG_SCREEN_BASE(screenBase) | BG_CHAR_BASE(charBase) | BG_BIT13(paletteSlot);
 }
 
-int  SetSubBg1Control(int a1, int a2, int a3, int a4, int a5)
+/* BG1 of the sub engine, text. */
+void SetSubBg1Control(int size, int colorMode, int screenBase, int charBase, int paletteSlot)
 {
-  int result;
-
-  result = *(u16 *)0x400100au & 0x43 | (a1 << 14) | (a2 << 7) | (a3 << 8) | (4 * a4) | (a5 << 13);
-  *(u16 *)0x400100au = result;
-  return result;
+  REG_SUB_BG1CNT = REG_SUB_BG1CNT & BG_KEEP_BITS | BG_SIZE(size) | BG_COLOR_MODE(colorMode) |
+                   BG_SCREEN_BASE(screenBase) | BG_CHAR_BASE(charBase) | BG_BIT13(paletteSlot);
 }
 
-int  SetSubBg2ControlText(int a1, int a2, int a3, int a4)
+/* BG2, text. */
+void SetSubBg2ControlText(int size, int colorMode, int screenBase, int charBase)
 {
-  int result;
-
-  result = *(u16 *)0x400100cu & 0x43 | (a1 << 14) | (a2 << 7) | (a3 << 8) | (4 * a4);
-  *(u16 *)0x400100cu = result;
-  return result;
+  REG_SUB_BG2CNT = REG_SUB_BG2CNT & BG_KEEP_BITS | BG_SIZE(size) | BG_COLOR_MODE(colorMode) |
+                   BG_SCREEN_BASE(screenBase) | BG_CHAR_BASE(charBase);
 }
 
-int  SetSubBg3ControlAffine(int a1, int a2, int a3, int a4)
+/* BG3, affine. */
+void SetSubBg3ControlAffine(int size, int wrap, int screenBase, int charBase)
 {
-  int result;
-
-  result = *(u16 *)0x400100eu & 0x43 | (a1 << 14) | (a3 << 8) | (4 * a4) | (a2 << 13);
-  *(u16 *)0x400100eu = result;
-  return result;
+  REG_SUB_BG3CNT = REG_SUB_BG3CNT & BG_KEEP_BITS | BG_SIZE(size) | BG_SCREEN_BASE(screenBase) |
+                   BG_CHAR_BASE(charBase) | BG_BIT13(wrap);
 }
 
-int  SetSubBg2ControlAffine(int a1, int a2, int a3, int a4)
+/* BG2, affine. */
+void SetSubBg2ControlAffine(int size, int wrap, int screenBase, int charBase)
 {
-  int result;
-
-  result = *(u16 *)0x400100cu & 0x43 | (a1 << 14) | (a3 << 8) | (4 * a4) | (a2 << 13);
-  *(u16 *)0x400100cu = result;
-  return result;
+  REG_SUB_BG2CNT = REG_SUB_BG2CNT & BG_KEEP_BITS | BG_SIZE(size) | BG_SCREEN_BASE(screenBase) |
+                   BG_CHAR_BASE(charBase) | BG_BIT13(wrap);
 }
 
-int  SetSubBg3ControlBitmap(int a1, int a2, int a3, int a4)
+/* BG3, extended. */
+void SetSubBg3ControlExtended(int size, int wrap, int screenBase, int charBase)
 {
-  int result;
-
-  result = *(u16 *)0x400100eu & 0x43 | (a1 << 14) | (4 * a4) | (a3 << 8) | (a2 << 13);
-  *(u16 *)0x400100eu = result;
-  return result;
+  REG_SUB_BG3CNT = REG_SUB_BG3CNT & BG_KEEP_BITS | BG_SIZE(size) | BG_CHAR_BASE(charBase) |
+                   BG_SCREEN_BASE(screenBase) | BG_BIT13(wrap);
 }
 
-int  DestroyAndReturn_02004de0(int a1)
+/* ---- Buttons ---- */
+
+/* The static constructor of gKeyInput. */
+KeyInput *ConstructGlobalKeyInput(KeyInput *input)
 {
-  ConstructKeyInput();
-  return a1;
+  ConstructKeyInput(input);
+  return input;
 }
 
-void SetKeyRepeat(u32 arg0, u32 arg1, u32 arg2)
+/* Sets how a held button repeats: `delay` frames after the press, then every
+ * `interval` frames. The music editor changes it while it is open. */
+void SetKeyRepeat(KeyInput *input, int delay, int interval)
 {
-    *(volatile u32 *)(arg0 + 0x70u) = arg1;
-    *(volatile u32 *)(arg0 + 0x74u) = arg2;
+  input->repeatDelay = delay;
+  input->repeatInterval = interval;
 }
 
-void SetDefaultKeyRepeat(u32 arg0)
+/* Back to the usual repeat: after 16 frames, then every frame. */
+void SetDefaultKeyRepeat(KeyInput *input)
 {
-    *(volatile u32 *)(arg0 + 0x70u) = 0x10u;
-    *(volatile u32 *)(arg0 + 0x74u) = 1u;
+  input->repeatDelay = 16;
+  input->repeatInterval = 1;
 }
 
-void CopyTouchSample(u32 arg0, u32 arg1)
+/* ---- The touch screen ---- */
+
+/* The SDK's touch panel library (the last one takes the request's flag). */
+void TP_Init(void);
+void TP_GetUserInfo(void *calibration);
+void TP_SetCalibrateParam(void *calibration);
+void TP_RequestAutoSamplingStartAsync(int firstLine, int perFrame, TouchSample *buffer, int length);
+void TP_RequestAutoSamplingStopAsync(void);
+void TP_WaitBusy(int request);
+int TP_CheckError(int request);
+#define TOUCH_REQUEST_START 2
+#define TOUCH_REQUEST_STOP 4
+#define TOUCH_SAMPLES_PER_FRAME 4
+
+/* Copies a sample (TouchSample), halfword by halfword. */
+void CopyTouchSample(unsigned short *dest, const unsigned short *source)
 {
-    u32 v0 = *(volatile u16 *)arg1;
-    *(volatile u16 *)arg0 = v0;
-    u32 v2 = *(volatile u16 *)(arg1 + 2u);
-    *(volatile u16 *)(arg0 + 2u) = v2;
-    u32 v4 = *(volatile u16 *)(arg1 + 4u);
-    *(volatile u16 *)(arg0 + 4u) = v4;
-    u32 v6 = *(volatile u16 *)(arg1 + 6u);
-    *(volatile u16 *)(arg0 + 6u) = v6;
+  dest[0] = source[0];
+  dest[1] = source[1];
+  dest[2] = source[2];
+  dest[3] = source[3];
 }
 
-int  InitTouchInput(int a1)
+/* Starts the touch input at boot: sets the panel library up with the
+ * calibration from the system settings and starts sampling. */
+int InitTouchInput(TouchInput *touch)
 {
-  u8 v3[8];
+  unsigned char calibration[8];        /* TPCalibrateParam */
 
-  TP_Init(a1);
-  TP_GetUserInfo(v3);
-  TP_SetCalibrateParam(v3);
-  target_02005a70(a1);
-  *(u8 *)(a1 + 2064) = 0;
-  *(u8 *)(a1 + 2065) = 0;
-  *(u8 *)(a1 + 2066) = 0;
-  *(u32 *)(a1 + 2068) = 0;
-  *(u32 *)(a1 + 2072) = 0;
+  TP_Init();
+  TP_GetUserInfo(calibration);
+  TP_SetCalibrateParam(calibration);
+  target_02005a70(touch);
+  TOUCH_STATE(touch)->pressed = 0;
+  TOUCH_STATE(touch)->released = 0;
+  TOUCH_STATE(touch)->paused = 0;
+  touch->playing = 0;
+  touch->untouchedFrames = 0;            /* frames without a touch */
   return 0;
 }
 
-void DoNothing_0200506c(void)
+/* The touch input's end, called when the game shuts down
+ * (ShutdownGameSystems); empty. */
+void EndTouchInput(void)
 {
 }
 
-u32 IsTouchDown(u32 arg0)
+/* Whether the pen went down this frame (not whether it is down now). */
+int WasTouchPressed(TouchInput *touch)
 {
-    u32 v0 = *(volatile u8 *)(arg0 + 0x810u);
-    return v0;
+  return TOUCH_STATE(touch)->pressed;
 }
 
-u32 GetInputStateByte811(u32 arg0)
+/* Whether the pen was lifted this frame. */
+int WasTouchReleased(TouchInput *touch)
 {
-    u32 v0 = *(volatile u8 *)(arg0 + 0x811u);
-    return v0;
+  return TOUCH_STATE(touch)->released;
 }
 
-int  StartTouchSampling(int a1)
+/* Starts sampling the panel into the history ring, four times a frame,
+ * unless it already runs. */
+void StartTouchSampling(TouchInput *touch)
 {
-  int result;
-
-  result = *(unsigned char *)(a1 + 2067);
-  if ( result == 0 )
-  {
-    TP_RequestAutoSamplingStartAsync(0, 4, a1 + 8, 256);
-    TP_WaitBusy(2);
-    TP_CheckError(2);
-    *(u8 *)(a1 + 2067) = 1;
-    return 1;
+  if (TOUCH_STATE(touch)->sampling == 0) {
+    TP_RequestAutoSamplingStartAsync(0, TOUCH_SAMPLES_PER_FRAME, touch->history, TOUCH_HISTORY);
+    TP_WaitBusy(TOUCH_REQUEST_START);
+    TP_CheckError(TOUCH_REQUEST_START);
+    TOUCH_STATE(touch)->sampling = 1;
   }
-  return result;
 }
 
-int  StopTouchSampling(int a1)
+/* Stops it; the Center does that while it starts the network. */
+void StopTouchSampling(TouchInput *touch)
 {
-  int result;
-
-  result = *(unsigned char *)(a1 + 2067);
-  if ( result != 0 )
-  {
+  if (TOUCH_STATE(touch)->sampling != 0) {
     TP_RequestAutoSamplingStopAsync();
-    TP_WaitBusy(4);
-    TP_CheckError(4);
-    *(u8 *)(a1 + 2067) = 0;
-    return 0;
+    TP_WaitBusy(TOUCH_REQUEST_STOP);
+    TP_CheckError(TOUCH_REQUEST_STOP);
+    TOUCH_STATE(touch)->sampling = 0;
   }
-  return result;
 }
 
-void StopTouchPlayback(u32 arg0)
+/* Ends the playback of recorded touches (StartTouchPlayback): the panel
+ * counts again. */
+void StopTouchPlayback(TouchInput *touch)
 {
-    *(volatile u32 *)(arg0 + 0x814u) = 0u;
+  touch->playing = 0;
 }

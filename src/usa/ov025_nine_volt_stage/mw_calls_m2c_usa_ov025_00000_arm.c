@@ -2,7 +2,7 @@
 #define NineVoltStage_UpdateBoss ov025_021ed8c4_usa_m2c
 #define NineVoltStage_OnTimeUp ov025_021eb13c_usa_m2c
 #define NineVoltStage_OnPause ov025_021ef520_usa_m2c
-#define LoadTileResourceAt target_02008fac
+#define CopyWholeTilemap target_02008fac
 #define PlaySoundIfEnabled target_02005b84
 #define StopSoundEffect target_02005bb0
 #define UpdateSpriteImageMatrix target_0200a90c
@@ -13,7 +13,7 @@
 
 extern int PlaySoundIfEnabled();
 extern int StopSoundEffect();
-extern int LoadTileResourceAt();
+extern int CopyWholeTilemap();
 extern int UpdateSpriteImageMatrix();
 extern int SetControlVisibility();
 int IsPlayedGameWon();
@@ -25,11 +25,11 @@ void NineVoltStage_UpdateBoss(NineVoltStage *stage, int time) {
 
     tick = time >> 12;
     if (tick >= 6) {
-        LoadTileResourceAt(&gMainBg2, 0, &stage->bossSkyMain);
-        LoadTileResourceAt(&gSubBg2, 0, &stage->bossSkySub);
+        CopyWholeTilemap(&gMainBg2, 0, &stage->bossSkyMain);
+        CopyWholeTilemap(&gSubBg2, 0, &stage->bossSkySub);
     } else {
-        LoadTileResourceAt(&gMainBg2, 0, &stage->skyMain);
-        LoadTileResourceAt(&gSubBg2, 0, &stage->skySub);
+        CopyWholeTilemap(&gMainBg2, 0, &stage->skyMain);
+        CopyWholeTilemap(&gSubBg2, 0, &stage->skySub);
     }
     if (tick < 21) {
         return;

@@ -5,7 +5,7 @@
 #define gMpMgr target_021a2b34
 #define AreHandlesDone target_021fe940
 #define IsPartnerGone target_021ff5a0
-#define HasTransferChannelResult target_0201dc60
+#define HasMpError target_0201dc60
 #define WatchLink target_021fff34
 #define TerminatePartnerName target_0220137c
 #define ListenForCommand target_021e9e20
@@ -17,7 +17,7 @@ extern unsigned char *gMpMgr;
 extern SceneCallback gCenterSteps[], gNoCallback;
 int AreHandlesDone(CenterScene *, int commands, int send, int receive),
     IsPartnerGone(CenterScene *),             /* the partner has gone */
-    HasTransferChannelResult(unsigned char *session); /* MpMgr.error is set */
+    HasMpError(unsigned char *session); /* MpMgr.error is set */
 void WatchLink(CenterScene *, int watch, int needPartner, SceneCallback onLost),
     StopSoundEffect(unsigned char *, int), TerminatePartnerName(CenterScene *),
     ListenForCommand(CenterLink *), SendLinkCommand(CenterScene *, int command);
@@ -43,7 +43,7 @@ extern "C" void JoinExchangeNames(CenterScene *scene) {
       ListenForCommand(scene->link);
       SendLinkCommand(scene, CENTER_LINK_YES);
     }
-  } else if (IsPartnerGone(scene) || HasTransferChannelResult(gMpMgr)) {
+  } else if (IsPartnerGone(scene) || HasMpError(gMpMgr)) {
     StopSoundEffect(scene->soundA, 15);
     SceneCallback onClose = gCenterSteps[452] /* ShowPartnerSearchFailed */;
     onClose.adjust -= SCENE_CALLBACK_ADJUST;

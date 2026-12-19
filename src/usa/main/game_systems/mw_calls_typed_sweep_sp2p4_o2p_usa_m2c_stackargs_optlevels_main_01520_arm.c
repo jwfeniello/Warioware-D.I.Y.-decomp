@@ -1,14 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define WaitSqrtResult main_02032284_usa_m2c_stackargs_sweep_sp2p4_natural_o2p
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
+#define REG_SQRTCNT (*(volatile unsigned short *)0x040002B0)
+#define REG_SQRT_RESULT (*(volatile int *)0x040002B4)
+#define SQRTCNT_BUSY 0x8000
 
-s32 WaitSqrtResult(void) {
+/* The result of the hardware square root started before, once it is ready. */
+int WaitSqrtResult(void) {
     do {
-
-    } while (*(u16 *)0x040002B0 & 0x8000);
-    return *(s32 *)0x040002B4;
+    } while (REG_SQRTCNT & SQRTCNT_BUSY);
+    return REG_SQRT_RESULT;
 }
-

@@ -11,12 +11,8 @@ int UpdateWidgetTouchButtonState(void *, int, int);
 void InvokeWidgetCallback(void *);         /* the `step` callback */
 void RunMotionCallbacks(void *);
 
-/* CDisplayObject's TOUCH: handles the touch when the object takes part in it,
- * that is enabled, with a receiver, shown and not locked. `handled` tells
- * whether another object has taken the touch, `blocked` whether one above
- * this one covers it. Returns whether it is handled now. The fields are read
- * through volatile and their bits with shifts, which keeps the retail order of
- * the reads and the bit-field code. */
+/* The fields are read through volatile and their bits with shifts, which
+ * keeps the retail order of the reads and the bit-field code. */
 #define BIT(byte, n) ((unsigned int)((byte) << (31 - (n))) >> 31)
 #define FLAG_BYTE(object) (*(volatile unsigned char *)&(object)->flags)
 #define MOTION_FLAG_BYTE(object) (*(volatile unsigned char *)&(object)->motionFlags)
@@ -26,6 +22,10 @@ void RunMotionCallbacks(void *);
 #define MOTION_FLAG_SHOWN 0                /* DisplayMotionFlags */
 #define MOTION_FLAG_LOCKED 1
 
+/* CDisplayObject's TOUCH: handles the touch when the object takes part in it,
+ * that is enabled, with a receiver, shown and not locked. `handled` tells
+ * whether another object has taken the touch, `blocked` whether one above
+ * this one covers it. Returns whether it is handled now. */
 int IsChildWidgetTouchable(DisplayObject *object, int handled, int blocked) {
     unsigned char motionFlags;
     unsigned char flags;

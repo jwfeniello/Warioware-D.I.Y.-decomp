@@ -10,9 +10,9 @@
 #define SetMotionReverse target_0200ee2c
 #define PlaySoundEffect target_02005ba4
 #define GetDisplayChild target_0201168c
-#define SetPromptTextFromTable target_02037cb4
+#define ShowDefaultButtonHint target_02037cb4
 #define ResetEditorIdleTimer target_02039d3c
-#define StopSoundHandle_02005be0 target_02005be0
+#define StopSoundPlayer target_02005be0
 #define SetSpriteAnimationIndex target_0200aa2c
 #define PlaceDisplayObject target_0200ef44
 #define MoveDisplayObjectTo target_0200f084
@@ -27,14 +27,14 @@ typedef signed char s8;
 #include "wwdiy/graphics_editor.h"
 
 void PlaySoundEffect(GraphicsSound *, s32);
-void StopSoundHandle_02005be0(GraphicsSound *, s32);
+void StopSoundPlayer(GraphicsSound *, s32);
 void SetSpriteAnimationIndex(void *, s32);
 void SetControlVisibility(void *, s32);
 void SetMotionReverse(void *, s32);
 void PlaceDisplayObject(void *, s16, s16);
 void MoveDisplayObjectTo(void *, s16, s16, s32, s32);
 void *GetDisplayChild(GraphicsButtonGroup *, s32);
-void SetPromptTextFromTable(GraphicsEditor *, void *, s32);
+void ShowDefaultButtonHint(GraphicsEditor *, void *, s32);
 void ResetEditorIdleTimer(GraphicsEditor *);
 void ApplyGraphicsSelection(GraphicsEditor *);
 void FinishGraphicsToolStep_021f4ea4(GraphicsEditor *);
@@ -81,7 +81,7 @@ void StopSoundForStates(GraphicsEditor *editor) {
     if ((step != 3) && (step != 0x13)) {
         return;
     }
-    StopSoundHandle_02005be0(&editor->toolSound, 0);
+    StopSoundPlayer(&editor->toolSound, 0);
 }
 
 /* Press handler of the tool 5 option buttons: finishes the running step,
@@ -93,7 +93,7 @@ void OnGraphicsShapeOptionSelected(GraphicsEditor *editor) {
     ApplyGraphicsSelection(editor);
     FinishGraphicsToolStep_021f4ea4(editor);
     editor->toolStep = 0;
-    SetPromptTextFromTable(editor, GetDisplayChild(&editor->shapeGroup, editor->shapeGroup.selected), 0);
+    ShowDefaultButtonHint(editor, GetDisplayChild(&editor->shapeGroup, editor->shapeGroup.selected), 0);
     option = editor->shapeGroup.selected;
     switch (option) {
     default:
@@ -145,7 +145,7 @@ void OnGraphicsMode9OptionSelected(GraphicsEditor *editor) {
             variant = 2;
         }
     }
-    SetPromptTextFromTable(editor, GetDisplayChild(&editor->tool9OptionGroup, editor->tool9OptionGroup.selected), variant);
+    ShowDefaultButtonHint(editor, GetDisplayChild(&editor->tool9OptionGroup, editor->tool9OptionGroup.selected), variant);
     PlaySoundEffect(&editor->soundEffects, 5);
     ResetEditorIdleTimer(editor);
 }

@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OrbulonStage_IsIntroDone ov024_021e9aec_usa_Function
 #define PlaySoundEffect target_02005ba4
-#define SetAnimationIfChanged target_0200aa6c
+#define SetSpriteAnimationIfChanged target_0200aa6c
 #define CopyTilemapRectangle target_0200906c
 #define SetControlVisibility target_0200ea20
 #define ClearMotion target_0200d814
@@ -47,7 +47,7 @@ void LoadPaletteFromBuffer(void *, const void *, int);
 void CopyTilemapRectangle(void *, int x, int y, int width, int height, void *source, int sourceX,
                           int sourceY);
 void FillTileRect_02008ec0(void *, int x, int y, int width, int height, int cell);
-void SetAnimationIfChanged(void *, int);
+void SetSpriteAnimationIfChanged(void *, int);
 const char *GetMessageString(void *, int id);
 void BuildTextGlyphs(void *, unsigned int, int, int, int, int, int, int, int, const char *text, int,
                      void *font, int, int, int);
@@ -300,16 +300,16 @@ extern "C" int OrbulonStage_IsIntroDone(OrbulonStage *stage, int time) {
       stage->lightningPlayed = 1;
     }
     if (ticks >= 451)
-      SetAnimationIfChanged(stage->demoCloud.image, ORBULON_DEMO_CLOUD_DONE);
+      SetSpriteAnimationIfChanged(stage->demoCloud.image, ORBULON_DEMO_CLOUD_DONE);
     else if (ticks >= 391)
-      SetAnimationIfChanged(stage->demoCloud.image, ORBULON_DEMO_CLOUD_LIGHTNING);
+      SetSpriteAnimationIfChanged(stage->demoCloud.image, ORBULON_DEMO_CLOUD_LIGHTNING);
     if (ticks >= 461) {
       SHOW(demoSmoke, 1);
-      SetAnimationIfChanged(stage->demoSmoke.image, ORBULON_DEMO_SMOKE);
+      SetSpriteAnimationIfChanged(stage->demoSmoke.image, ORBULON_DEMO_SMOKE);
     }
     if (ticks >= 551) {
       SHOW(demoPuff, 1);
-      SetAnimationIfChanged(stage->demoPuff.image, ORBULON_DEMO_PUFF);
+      SetSpriteAnimationIfChanged(stage->demoPuff.image, ORBULON_DEMO_PUFF);
     }
     break;
   case ORBULON_INTRO_FACE:

@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DropRecordListRow ov007_021e12f4_usa_Function
 #define gNoCallback target_020bfc00
-#define CopyWordPair_021e16f4 target_021e16f4
+#define CopyRecordEntry target_021e16f4
 #define StopSoundEffect target_02005bb0
 #define PlaySoundEffect target_02005ba4
 #define SetControlVisibility target_0200ea20
@@ -27,7 +27,7 @@ extern s32 gNoCallback[];
 void StopSoundEffect(u8 *, s32);
 void PlaySoundEffect(u8 *, s32);
 void SetControlVisibility(u8 *, s32);
-void CopyWordPair_021e16f4(u8 *, u8 *);
+void CopyRecordEntry(u8 *, u8 *);
 s32 LoadPlaylistRecord(u8 *, s32);
 void DrawRecordCardLabels(u8 *);
 void SetRecordBeatSpeed(u8 *);
@@ -35,6 +35,10 @@ void StopRecordPlayback(u8 *);
 void InitTempoTiming(u8 *, s32);
 }
 
+/* Release handler of a dragged row of the record list. Dropped between two
+ * other rows (the drop place is not -1 and not where it was), the record
+ * moves there: the rows between shift by one, each starting 16 pixels off so
+ * that it slides into its new place, and the play position follows. */
 extern "C" void DropRecordListRow(u8 *s, u8 *w)
 {
     s32 save[2];
@@ -57,10 +61,10 @@ extern "C" void DropRecordListRow(u8 *s, u8 *w)
         s32 i = SRC;
         if (CUR < i) {
             for (; i > CUR; i--) {
-                CopyWordPair_021e16f4(REC(i), REC(i - 1));
+                CopyRecordEntry(REC(i), REC(i - 1));
                 OFF(i) = -16;
             }
-            CopyWordPair_021e16f4(REC(CUR), (u8 *)save);
+            CopyRecordEntry(REC(CUR), (u8 *)save);
             OFF(CUR) = -((CUR - SRC) << 4);
             if (SRC > TOP + 5) {
                 for (s32 j = 0; j < 6; j++) {
@@ -85,10 +89,10 @@ extern "C" void DropRecordListRow(u8 *s, u8 *w)
             W(s, 0x11c40) = CUR;
         } else {
             for (; i < CUR - 1; i++) {
-                CopyWordPair_021e16f4(REC(i), REC(i + 1));
+                CopyRecordEntry(REC(i), REC(i + 1));
                 OFF(i) = 16;
             }
-            CopyWordPair_021e16f4(REC(CUR - 1), (u8 *)save);
+            CopyRecordEntry(REC(CUR - 1), (u8 *)save);
             OFF(CUR - 1) = -((CUR - 1 - SRC) << 4);
             if (SRC < TOP) {
                 for (s32 j = 0; j < 6; j++) {

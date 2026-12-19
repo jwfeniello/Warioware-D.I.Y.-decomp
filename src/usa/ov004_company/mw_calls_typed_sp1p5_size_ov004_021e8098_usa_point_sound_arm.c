@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressProblemLeave ov004_021e8098_usa_point_sound
 #define gSound target_020ca010
-#define ResetMenuSoundState target_02005f8c
+#define StopMusic target_02005f8c
 #define StartDisplayFade target_02012198
 #define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
@@ -11,7 +11,7 @@ typedef signed char s8;
 
 extern unsigned char gSound[];   /* probably the menu music player */
 extern s32 gCompanyCallbacks[];
-void ResetMenuSoundState(unsigned char *player, s32 frames);
+void StopMusic(unsigned char *player, s32 frames);
 void StartDisplayFade(SceneFade *fade, s32 mode, s32 frames, s32 v, s8 w);
 void ShowButtonStateAndPlaySound(CompanyScene *scene, CompanySprite *button, s32 state, s32 animation, s32 sound);
 
@@ -29,5 +29,5 @@ void PressProblemLeave(CompanyScene *scene, CompanySprite *button) {
     point.x = gCompanyCallbacks[COMPANY_CALLBACK_PROBLEM_LEAVE * 2];
     point.y = gCompanyCallbacks[COMPANY_CALLBACK_PROBLEM_LEAVE * 2 + 1] - SCENE_CALLBACK_ADJUST;
     *(struct Point *)&scene->fade.done = point;
-    ResetMenuSoundState(gSound, COMPANY_MUSIC_FADE_FRAMES);
+    StopMusic(gSound, COMPANY_MUSIC_FADE_FRAMES);
 }

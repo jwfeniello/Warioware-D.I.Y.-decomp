@@ -37,7 +37,7 @@ void PlaySoundEffect(GraphicsSound *, int), ShowButtonStateAndPlaySound(Graphics
 /* Press handler of picker button [33] while a frame is picked: copies the
  * picked frame onto the frame being edited. Refuses (sound 3) for the frame
  * being edited itself. Starts the grid control animation with
- * ResetAndPlayAnimation_021eb940 (entry 73) as its end callback, commits a
+ * FinishCelImport (entry 73) as its end callback, commits a
  * pending rectangle fill and saves an undo snapshot, then unpacks the
  * picked frame's tiles into the current canvas and copies it to
  * framesWithoutSelection[frame]. A selection made with option 1 of tool 8 (step 5)

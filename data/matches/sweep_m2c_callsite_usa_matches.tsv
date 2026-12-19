@@ -1,5 +1,5 @@
 region	module	symbol	address	mode	size	implementation
-usa	main	func_0205193c	0x205193c	arm	116	main_0205193c_usa_m2c_callsite_sweep_sp2p4_byte_s
+usa	main	gsCoreShutdown	0x205193c	arm	116	main_0205193c_usa_m2c_callsite_sweep_sp2p4_byte_s
 usa	ov000	func_ov000_021e13bc	0x21e13bc	arm	76	ov000_021e13bc_usa_m2c_callsite_sweep_sp2p4_byte
 usa	ov005	func_ov005_021f0800	0x21f0800	arm	128	ov005_021f0800_usa_m2c_callsite_sweep_sp2p4_natural_s
 usa	ov007	func_ov007_021deea0	0x21deea0	arm	128	ov007_021deea0_usa_m2c_callsite_sweep_sp2p4_byte

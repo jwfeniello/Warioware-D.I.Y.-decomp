@@ -5,7 +5,7 @@
 #define ApplyRecordEditLock target_021e1684
 #define IsRecordSongBlank target_021e2044
 #define GetMessageString target_0200c3cc
-#define LoadTileResourceAt target_02008fac
+#define CopyWholeTilemap target_02008fac
 #define RestartHelpText target_02017330
 #define gBgLayers target_021a0ad0
 /* NAMES END */
@@ -13,11 +13,13 @@
 typedef unsigned char u8;
 extern "C" {
 extern u8 gMessageBank[];
-void LoadTileResourceAt(BgLayer *, int, void *), SetControlVisibility(void *, int),
+void CopyWholeTilemap(BgLayer *, int, void *), SetControlVisibility(void *, int),
     RestartHelpText(void *), ApplyRecordEditLock(RecordHome *);
 int IsRecordSongBlank(RecordHome *);
 const char *GetMessageString(u8 *, int);
 }
+/* Sets how far in front a tab is drawn (a byte field, written from an int as
+ * in the retail code). */
 static inline void setTabPriority(RecordHomeTab *tab, int value) {
   tab->sprite.objPriority = (u8)value;
 }
@@ -33,7 +35,7 @@ extern "C" void SelectPreviewScenePage(RecordHome *home) {
     RecordHomeTab *pageTab = home->pageTabs + tab;
     setTabPriority(pageTab, tab != page);
   }
-  LoadTileResourceAt(gBgLayers, 0, home->pageBackgrounds[home->page]);
+  CopyWholeTilemap(gBgLayers, 0, home->pageBackgrounds[home->page]);
   switch (home->page) {
   case RECORD_HOME_PAGE_SONG:
     SetControlVisibility(&home->barList, 1);

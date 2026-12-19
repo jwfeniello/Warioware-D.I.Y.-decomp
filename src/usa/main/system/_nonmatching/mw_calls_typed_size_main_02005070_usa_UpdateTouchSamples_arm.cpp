@@ -7,7 +7,7 @@
 #define Abs_020a7c48 target_020a7c48
 #define gEmptyTouchSample target_020b7500
 #define GetTouchStateField10 target_0209ad28
-#define WrapByteRange target_02005000
+#define WrapTouchHistoryIndex target_02005000
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -37,14 +37,14 @@ extern "C" {
 extern u8 gLid[];
 extern Sample gEmptyTouchSample;
 int GetTouchStateField10(void);
-int WrapByteRange(int);
+int WrapTouchHistoryIndex(int);
 void TP_GetCalibratedPoint(Sample *, Sample *);
 void CopyTouchSample(Sample *, Sample *);
 Sample *GetTouchHistoryEntry(Touch *, int);
 int Abs_020a7c48(int);
 }
 
-#define W(n) WrapByteRange(n)
+#define W(n) WrapTouchHistoryIndex(n)
 #define S(n) (&t->samples[n])
 
 // Reads the new touch panel samples since the last frame and smooths them:

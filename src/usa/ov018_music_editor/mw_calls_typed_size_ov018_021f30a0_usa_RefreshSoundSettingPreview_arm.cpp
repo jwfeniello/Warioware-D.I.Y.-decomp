@@ -7,7 +7,7 @@
 #define gMusicSong target_021a2c1c
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
-#define SetPromptTextImmediate target_02039814
+#define ShowBarTextThenDefault target_02039814
 #define SaveSongUndoSnapshotFromSource target_021f46b4
 /* NAMES END */
 typedef unsigned char u8;
@@ -23,7 +23,7 @@ extern "C" {
 extern MusicSong *gMusicSong;
 extern u8 gMessageBank[];
 int GetMessageString(u8 *, int);
-void SetPromptTextImmediate(ArrangementScene *, int),
+void ShowBarTextThenDefault(ArrangementScene *, int),
     SaveSongUndoSnapshotFromSource(ArrangementScene *);
 }
 
@@ -37,7 +37,7 @@ extern "C" void CloseArrangementPanPicker(ArrangementScene *scene) {
   int i;
   MusicSong *song;
   int count;
-  SetPromptTextImmediate(scene, GetMessageString(gMessageBank, 0x130007));
+  ShowBarTextThenDefault(scene, GetMessageString(gMessageBank, 0x130007));
   scene->gridFlags[0] = 0;
   scene->gridFlags[3] = 0;
   SetSpriteAnimationIndex(scene->widgetsCE94[10].image, ANIM_MARKER_OFF);

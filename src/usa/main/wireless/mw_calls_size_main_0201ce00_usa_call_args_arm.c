@@ -1,12 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AdvanceMpRecvWindow main_0201ce00_usa_call_args
-#define GetPendingByteCount target_02018be8
+#define GetMpBytesLeft target_02018be8
 #define MpAssertFailed target_0201856c
 /* NAMES END */
 #include "wwdiy/multiplayer.h"
 
 int MpAssertFailed(int);
-extern int GetPendingByteCount();
+extern int GetMpBytesLeft();
 
 /* Handles the sender's MP_RECORD_10 for `window` of `receiver`: with all
  * bytes received the transfer is finished, otherwise the receiver moves
@@ -17,11 +17,11 @@ void AdvanceMpRecvWindow(MpSRMgr *manager, MpRecvHandle *receiver, unsigned wind
     if (window != receiver->base.window) {
         return;
     }
-    if ((receiver->base.progress != 0) && (GetPendingByteCount(receiver) == 0)) {
+    if ((receiver->base.progress != 0) && (GetMpBytesLeft(receiver) == 0)) {
         if (receiver->base.progress == 0) {
             return;
         }
-        if (GetPendingByteCount(receiver) == 0) {
+        if (GetMpBytesLeft(receiver) == 0) {
             receiver->base.finished = 1;
         }
         return;

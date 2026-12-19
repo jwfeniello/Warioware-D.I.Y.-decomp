@@ -1,10 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DragRecordBankDisc ov007_021e08f4_usa_field_method_indexed_raw
-#define GetAbsoluteX target_0200eed4
+#define GetDisplayObjectX target_0200eed4
 #define GetTouchPosition target_020059b4
 #define gTouchInput target_020c97d8
 #define PlaySoundEffect target_02005ba4
-#define GetAbsoluteY target_0200eeec
+#define GetDisplayObjectY target_0200eeec
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -22,8 +22,8 @@ struct Object_0200f084 {
 };
 #define BANK_WIDGET(player, i) ((Object_0200f084 *)&(player)->banks[i])
 
-extern "C" s16 GetAbsoluteX(RecordSprite *);
-extern "C" s16 GetAbsoluteY(RecordSprite *);
+extern "C" s16 GetDisplayObjectX(RecordSprite *);
+extern "C" s16 GetDisplayObjectY(RecordSprite *);
 extern "C" u16 *GetTouchPosition(void *);
 extern "C" u8 gTouchInput[];
 extern "C" void PlaySoundEffect(void *, s32);
@@ -49,12 +49,12 @@ extern "C" void DragRecordBankDisc(RecordPlayer *player, RecordSprite *disc)
     int by = player->bankY;
     disc->x = bx + dx;
     disc->y = by + dy;
-    BANK_WIDGET(player, RECORD_BANK_CURSOR)->method_0200f084(GetAbsoluteX(disc), GetAbsoluteY(disc), 0, 4);
+    BANK_WIDGET(player, RECORD_BANK_CURSOR)->method_0200f084(GetDisplayObjectX(disc), GetDisplayObjectY(disc), 0, 4);
     int limit = player->recordBanks[self].position;
     int j;
     int i, v;
     for (j = 0; j < limit; j++) {
-        if (GetAbsoluteX(disc) < gRecordBankX[player->shownBanks - 1][j]) {
+        if (GetDisplayObjectX(disc) < gRecordBankX[player->shownBanks - 1][j]) {
             for (i = 0; i < RECORD_BANKS; i++) {
                 v = player->recordBanks[i].position;
                 if (v != -1 && v < limit && v >= j) {
@@ -70,7 +70,7 @@ extern "C" void DragRecordBankDisc(RecordPlayer *player, RecordSprite *disc)
         }
     }
     for (j = player->shownBanks - 1; j > limit; j--) {
-        if (GetAbsoluteX(disc) > gRecordBankX[player->shownBanks - 1][j]) {
+        if (GetDisplayObjectX(disc) > gRecordBankX[player->shownBanks - 1][j]) {
             for (i = 0; i < RECORD_BANKS; i++) {
                 v = player->recordBanks[i].position;
                 if (v != -1 && v > limit && v <= j) {

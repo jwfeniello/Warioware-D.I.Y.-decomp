@@ -3,15 +3,17 @@
 #define SetControlVisibility target_0200ea20
 #define gLid target_021a2b3c
 #define SetEntryAnimation target_02011960
+#define gNoteEditorCallbacks target_02207820
+#define gMusicEditOption target_021a2c40
 #define gBgLayers target_021a0ad0
 #define gSound target_020ca010
 #define ShowButtonStateAndPlaySound target_02037bd4
-#define AnimatePromptTextFromTable target_02037cf8
+#define ShowTimedButtonHint target_02037cf8
 #define InitTempoTiming target_020346e8
 #define CopyTilemapRectangle target_0200906c
 #define UpdatePlayheadSprites target_021eb160
-#define MuteSoundChannels target_021ebda8
-#define StopSoundStreamIfActive target_020183dc
+#define StopNoteEditorVoices target_021ebda8
+#define StopMicInputSampling target_020183dc
 #define SetMasterVolume target_0200620c
 /* NAMES END */
 typedef unsigned char u8;
@@ -33,15 +35,15 @@ struct Scene : Receiver, Parent {};
 typedef void (Scene::*Action)();
 typedef void (Parent::*Binding)();
 extern "C" {
-extern Action target_02207820[];
-extern int target_021a2c40;
+extern Action gNoteEditorCallbacks[];
+extern int gMusicEditOption;
 extern u8 gBgLayers[], gSound[], gLid[];
 void ShowButtonStateAndPlaySound(NoteEditor *, MusicWidget *, int, int, int),
-    AnimatePromptTextFromTable(NoteEditor *, MusicWidget *, int, int), SetEntryAnimation(void *, int, int),
+    ShowTimedButtonHint(NoteEditor *, MusicWidget *, int, int), SetEntryAnimation(void *, int, int),
     InitTempoTiming(MusicTiming *, int),
     CopyTilemapRectangle(u8 *, int, int, int, int, MusicImage *, int, int),
-    SetControlVisibility(void *, int), UpdatePlayheadSprites(NoteEditor *), MuteSoundChannels(NoteEditor *),
-    StopSoundStreamIfActive(u8 *), SetMasterVolume(u8 *, int, int);
+    SetControlVisibility(void *, int), UpdatePlayheadSprites(NoteEditor *), StopNoteEditorVoices(NoteEditor *),
+    StopMicInputSampling(u8 *), SetMasterVolume(u8 *, int, int);
 }
 
 #define COUNT_IN_STEPS (-20) /* timing starts this far before step 0 with the microphone tool */
@@ -67,9 +69,9 @@ extern "C" void HandleNoteEditorStopButton(NoteEditor *editor, MusicWidget *widg
   } else {
     useMic = 0;
   }
-  AnimatePromptTextFromTable(editor, widget, useMic, 0);
+  ShowTimedButtonHint(editor, widget, useMic, 0);
   SetEntryAnimation(&editor->widgets44D4[1], 2, 0);
-  *(Binding *)&editor->widgets44D4[1].callback6C = static_cast<Binding>(target_02207820[109]);
+  *(Binding *)&editor->widgets44D4[1].callback6C = static_cast<Binding>(gNoteEditorCallbacks[109]);
   tempo = 0;
   editor->playState = 0;
   if (editor->toolGroup.selected == NOTE_TOOL_MICROPHONE) {
@@ -87,7 +89,7 @@ extern "C" void HandleNoteEditorStopButton(NoteEditor *editor, MusicWidget *widg
   }
   if (editor->toolGroup.selected == NOTE_TOOL_MICROPHONE) {
     frame = 6;
-  } else if (target_021a2c40 == 1) {
+  } else if (gMusicEditOption == 1) {
     frame = 3;
   } else {
     frame = 0;
@@ -103,8 +105,8 @@ extern "C" void HandleNoteEditorStopButton(NoteEditor *editor, MusicWidget *widg
     SetControlVisibility(&editor->overview[index + 44], 0);
     index += 1;
   } while (index < 5);
-  MuteSoundChannels(editor);
-  StopSoundStreamIfActive(editor->micInput);
+  StopNoteEditorVoices(editor);
+  StopMicInputSampling(editor->micInput);
   SetMasterVolume(gSound, 0x7F, 1);
   gLid[5] = (u8)(gLid[5] & ~0x20);
   if (editor->playState != 1) {

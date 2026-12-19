@@ -4,7 +4,7 @@
 #define SetCreationHeaderChecksum target_0202d8dc
 #define SetCreationBodyChecksum target_0202d914
 #define PackCreation target_0220348c
-#define GetTransferContext_020263b8 target_020263b8
+#define GetTransferHolder target_020263b8
 #define Transfer_RequestOperationCEnabled target_020267d0
 /* NAMES END */
 #include "wwdiy/center.h"
@@ -12,7 +12,7 @@ void SetCreationHeaderChecksum();
 void SetCreationBodyChecksum();
 void PackCreation();
 extern SceneCallback gCenterSteps[];
-int GetTransferContext_020263b8();
+int GetTransferHolder();
 int Transfer_RequestOperationCEnabled();
 int GetSendBuffer();
 
@@ -26,7 +26,7 @@ void PackChallengeGame(CenterScene *scene) {
     int game;
     int unavailable;
 
-    if (Transfer_RequestOperationCEnabled(GetTransferContext_020263b8(), 1) == 0) {
+    if (Transfer_RequestOperationCEnabled(GetTransferHolder(), 1) == 0) {
         unavailable = 1;
     } else {
         unavailable = 0;

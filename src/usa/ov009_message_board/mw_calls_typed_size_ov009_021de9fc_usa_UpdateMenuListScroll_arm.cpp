@@ -1,15 +1,15 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateMessageBoard ov009_021de9fc_usa_UpdateMenuListScroll
-#define StartInterpolationReversed target_0200c558
+#define InterpolateQuadraticOut target_0200c558
 #define RunMessageBoardSequence target_021e02ec
-#define PositionMenuScrollBar target_021e01c4
+#define PositionBoardScrollBar target_021e01c4
 #define RefreshThreadRows target_021e0bc0
 #define gScreens target_020c94f4
 /* NAMES END */
 #include "wwdiy/message_board.h"
 extern "C" {
-int StartInterpolationReversed(int, int, int, int, int);
-void RunMessageBoardSequence(MessageBoard *), PositionMenuScrollBar(MessageBoard *),
+int InterpolateQuadraticOut(int, int, int, int, int);
+void RunMessageBoardSequence(MessageBoard *), PositionBoardScrollBar(MessageBoard *),
     RefreshThreadRows(MessageBoard *);
 }
 /* The scene's control (base.control); its virtual slot 3 updates it with
@@ -31,7 +31,7 @@ extern "C" void UpdateMessageBoard(MessageBoard *board) {
   if (board->scrollFrames) {
     --board->scrollFrames;
     board->scrollY =
-        StartInterpolationReversed(BOARD_SCROLL_FRAMES - board->scrollFrames, 0, BOARD_SCROLL_FRAMES,
+        InterpolateQuadraticOut(BOARD_SCROLL_FRAMES - board->scrollFrames, 0, BOARD_SCROLL_FRAMES,
                         board->scrollFrom, board->scrollTarget);
   }
   if (board->sequence.step >= BOARD_STEP_IDLE) {
@@ -42,7 +42,7 @@ extern "C" void UpdateMessageBoard(MessageBoard *board) {
     board->cursorList.y = -board->scrollY;
   }
   RunMessageBoardSequence(board);
-  PositionMenuScrollBar(board);
+  PositionBoardScrollBar(board);
   RefreshThreadRows(board);
   /* The frame time from the virtual base (vtable[-3] holds its offset). */
   int offset = (*(int **)board)[-3];

@@ -153,7 +153,7 @@ enum ShopStep {
     SHOP_STEP_FADE_AND_SET_CURSOR_B = 23,  /* the same */
     SHOP_STEP_ENTER_VIEW = 24,             /* InitRecordMenuScene */
     SHOP_STEP_RESET_SCENE_STATE = 28,      /* ResetMenuSceneState */
-    SHOP_STEP_START_STAT_DELAY = 29,       /* InitControlAndSetCallback6574 */
+    SHOP_STEP_START_STAT_DELAY = 29,       /* FinishItemPanelOpen */
     SHOP_STEP_RESET_FADE = 30,             /* ResetWidgetMotion */
     SHOP_STEP_LOSE_HELD_ITEM = 35,         /* ShowShopRecordResultPrompt */
     SHOP_STEP_PLAY_ITEM = 36,              /* StartMenuSelectionDetail */
@@ -167,12 +167,12 @@ enum ShopStep {
     SHOP_STEP_ACTIVATE_CURSOR = 57,        /* ActivateMenuCursorSelection */
     SHOP_STEP_FINISH_ROUND = 58,           /* LeaveShopAfterSaving */
     SHOP_STEP_PLATE_SHOWN = 62,            /* SetBgScrollOffsetAndClearCallbacks */
-    SHOP_STEP_RESET_GLOBAL_556C = 63,      /* UpdateAndResetGlobal_021e556c */
-    SHOP_STEP_START_SCORE_DELAY = 64,      /* InitControlAndSetCallback65B4 */
-    SHOP_STEP_RESET_GLOBAL_556C_B = 65,    /* UpdateAndResetGlobal_021e556c */
-    SHOP_STEP_RESET_GLOBAL_54AC = 67,      /* UpdateAndResetGlobal_021e54ac */
+    SHOP_STEP_RESET_GLOBAL_556C = 63,      /* FinishStagePlateClose */
+    SHOP_STEP_START_SCORE_DELAY = 64,      /* FinishStagePlateOpen */
+    SHOP_STEP_RESET_GLOBAL_556C_B = 65,    /* FinishStagePlateClose */
+    SHOP_STEP_RESET_GLOBAL_54AC = 67,      /* FinishItemPanelClose */
     SHOP_STEP_CLEAR_BG_FLAG = 71,          /* CallClearBgFlagAndCallbacks */
-    SHOP_STEP_INIT_SLOT_DISPLAY = 72,      /* InitMenuSlotDisplay */
+    SHOP_STEP_INIT_SLOT_DISPLAY = 72,      /* ShowBoothOptionDisplay */
     SHOP_STEP_BG_SCROLL_FROM_X = 73,       /* SetBgScrollFromControlX */
     SHOP_STEP_RELEASE_B = 75,              /* LeaveShop */
     SHOP_STEP_PANEL_AND_SET_POS_C = 76,    /* StartItemPanelWait */
@@ -205,13 +205,13 @@ enum ShopStep {
     SHOP_STEP_AVAILABLE_CONTROLS = 139,    /* RefreshAvailableMenuControls */
     SHOP_STEP_MONITOR_TILEMAPS = 141,      /* LoadSceneBackgroundTilemap */
     /* Past the 150 entries listed in the notes: the table goes on to entry
-     * 184 (the asm: 150 InitControlAndSetCallback65B4, 151
+     * 184 (the asm: 150 FinishStagePlateOpen, 151
      * ToggleMenuPanelMode, ..., 159-180 mostly SelectEntryIfAvailable, 181
      * WaitForItemLoad). */
-    SHOP_STEP_START_SCORE_DELAY_B = 150    /* InitControlAndSetCallback65B4 */
+    SHOP_STEP_START_SCORE_DELAY_B = 150    /* FinishStagePlateOpen */
 };
 /* The table has 185 entries (0-184; the asm shows the vtable
- * data_ov002_021f0420 next); entries 1-149 with names are in the notes
+ * vtable_CShop_021f0420 next); entries 1-149 with names are in the notes
  * (mnotes/ov002.md), 150-184 in mnotes/ov002_1.md. Entry 0 holds
  * {0xF, 0x1E}, not a callback. */
 #define gShopSteps target_021ef7c0         /* data_ov002_021ef7c0 */
@@ -289,8 +289,8 @@ typedef struct ShopCase {
     unsigned char pad19C[0x1C4 - 0x19C];
     unsigned char ready;           /* 0x1C4 RefreshMenuPanelWhenReady waits for it */
     unsigned char pad1C5[0x220 - 0x1C5];
-    void *label;                   /* 0x220 SetTextControl220 */
-    void *kindSprite;              /* 0x224 SetTextControl224 */
+    void *label;                   /* 0x220 SetCaseTitleSprite */
+    void *kindSprite;              /* 0x224 SetCaseAuthorSprite */
     unsigned char pad228[0x2B0 - 0x228];
     void *callbackReceiver;        /* 0x2B0 the scene's control (SceneInit) */
     SceneCallback callback;        /* 0x2B4 set by SetSelectedEntryPanelCallback and the like */
@@ -308,7 +308,7 @@ SHOP_FIELD(ShopCase, callback, 0x2B4);
 SHOP_CHECK(sizeof(ShopCase) == 0x2BC);
 
 /* CShop::CStagePlate (ConstructStagePlate, vtable
- * data_ov002_021f00f8): a case followed by a canvas and a palette. It
+ * gStagePlateVtable): a case followed by a canvas and a palette. It
  * shows the selected stage (DrawStagePlate, InitStagePlateResources). */
 typedef struct ShopStagePlate {
     ShopCase base;
@@ -519,7 +519,7 @@ typedef struct ShopScene {
     unsigned char musicSounds[4][8];         /* 0x2EA3C sound handles */
     unsigned char sound2EA5C[8];             /* 0x2EA5C sound handle */
     /* 0x2EA64 the virtual base (ConstructTask; vtable
-     * data_ov002_021f04f0). */
+     * vtable_CShop_021f04f0). */
     void *virtualBaseVtable;
 } ShopScene;
 SHOP_FIELD(ShopScene, spriteSets, 0x24C8);

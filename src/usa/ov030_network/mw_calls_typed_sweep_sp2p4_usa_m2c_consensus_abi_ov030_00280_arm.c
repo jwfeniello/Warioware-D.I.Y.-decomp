@@ -1,3 +1,8 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWCi_SetError target_02215b6c
+#define DWC_Free target_02215c0c
+#define DWCi_CloseFriendProcess target_0221997c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
@@ -6,26 +11,26 @@ typedef s32 M2C_UNK;
 #define NULL 0
 
 extern M2C_UNK target_02252a08;
-s32 target_02215b6c(s32, s32);
-s32 target_02215c0c(s32, s32, s32);
-void target_0221997c(void);
+s32 DWCi_SetError(s32, s32);
+s32 DWC_Free(s32, s32, s32);
+void DWCi_CloseFriendProcess(void);
 
 void ov030_02219534_usa_m2c_consensus_abi_sweep_sp2p4_natural(u32 arg0, s32 arg1) {
     s32 temp_r0;
     s32 temp_r1;
 
     if ((M2C_FIELD(&target_02252a08, void **, 0xC) != NULL) && (arg0 != 0)) {
-        target_02215b6c((s32) arg0, arg1);
+        DWCi_SetError((s32) arg0, arg1);
         temp_r0 = M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s32 *, 0);
         if ((temp_r0 != 0) && (temp_r0 != 2)) {
             temp_r1 = M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s32 *, 0x5C);
             if (temp_r1 != 0) {
-                target_02215c0c(4, temp_r1, 0);
+                DWC_Free(4, temp_r1, 0);
                 M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s32 *, 0x5C) = 0;
             }
             M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), M2C_UNK (**)(u32, u8, s32), 0x2C)(arg0, M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), u8 *, 0x1D), M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s32 *, 0x30));
         }
-        target_0221997c();
+        DWCi_CloseFriendProcess();
     }
 }
 

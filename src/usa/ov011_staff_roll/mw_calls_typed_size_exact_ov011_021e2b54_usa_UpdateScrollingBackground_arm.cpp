@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateStaffBoard ov011_021e2b54_usa_UpdateScrollingBackground
 #define gScreens target_020c94f4
-#define LoadTileResourceAt target_02008fac
+#define CopyWholeTilemap target_02008fac
 #define SetControlVisibility target_0200ea20
 #define CopyTilemapRectangle target_0200906c
 #define gBgLayers target_021a0ad0
@@ -9,7 +9,7 @@
 #include "wwdiy/staff_roll.h"
 typedef unsigned u32;
 extern "C" {
-void LoadTileResourceAt(...), CopyTilemapRectangle(...), SetControlVisibility(...);
+void CopyWholeTilemap(...), CopyTilemapRectangle(...), SetControlVisibility(...);
 extern MenuLayout gStaffBoardObjectLayout[8];
 }
 
@@ -109,11 +109,11 @@ extern "C" void UpdateStaffBoard(StaffRoll *scene) {
         color++;
       } while (color < STAFF_COLORS);
       if (scene->frontLayer == 0) {
-        LoadTileResourceAt(&gMainBg2, 0, scene->boardOff[scene->nextColor]);
-        LoadTileResourceAt(&gSubBg2, 0, scene->boardOff[scene->nextColor]);
+        CopyWholeTilemap(&gMainBg2, 0, scene->boardOff[scene->nextColor]);
+        CopyWholeTilemap(&gSubBg2, 0, scene->boardOff[scene->nextColor]);
       } else {
-        LoadTileResourceAt(gBgLayers, 0, scene->boardOff[scene->nextColor]);
-        LoadTileResourceAt(&gSubBg0, 0, scene->boardOff[scene->nextColor]);
+        CopyWholeTilemap(gBgLayers, 0, scene->boardOff[scene->nextColor]);
+        CopyWholeTilemap(&gSubBg0, 0, scene->boardOff[scene->nextColor]);
       }
       scene->revealIndex++;
     }
@@ -146,8 +146,8 @@ extern "C" void UpdateStaffBoard(StaffRoll *scene) {
         next = 0;
       if (scene->frontLayer == 0) {
         scene->frontLayer = 1;
-        LoadTileResourceAt(gBgLayers, 0, scene->boardOff[next]);
-        LoadTileResourceAt(&gSubBg0, 0, scene->boardOff[next]);
+        CopyWholeTilemap(gBgLayers, 0, scene->boardOff[next]);
+        CopyWholeTilemap(&gSubBg0, 0, scene->boardOff[next]);
         SCREEN_INT(SCREEN_MAIN, STAFF_SCREEN_BG2_PRIORITY) = 3;
         SCREEN_INT(SCREEN_MAIN, STAFF_SCREEN_BG0_PRIORITY) = 2;
         SCREEN_INT(SCREEN_SUB, STAFF_SCREEN_BG2_PRIORITY) = 3;
@@ -157,8 +157,8 @@ extern "C" void UpdateStaffBoard(StaffRoll *scene) {
         return;
       }
       scene->frontLayer = 0;
-      LoadTileResourceAt(&gMainBg2, 0, scene->boardOff[next]);
-      LoadTileResourceAt(&gSubBg2, 0, scene->boardOff[next]);
+      CopyWholeTilemap(&gMainBg2, 0, scene->boardOff[next]);
+      CopyWholeTilemap(&gSubBg2, 0, scene->boardOff[next]);
       SCREEN_INT(SCREEN_MAIN, STAFF_SCREEN_BG2_PRIORITY) = 2;
       SCREEN_INT(SCREEN_MAIN, STAFF_SCREEN_BG0_PRIORITY) = 3;
       SCREEN_INT(SCREEN_SUB, STAFF_SCREEN_BG2_PRIORITY) = 2;

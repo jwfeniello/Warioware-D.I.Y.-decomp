@@ -8,11 +8,12 @@
 #define ShowWindowText target_021fcb2c
 #define ShowPromptPlain target_020386ec
 #define SendLinkCommand target_021ff748
+#define RefusePartner_data_02205120 target_02205120
 /* NAMES END */
 #include "wwdiy/center_exchange.h"
 
 /* Entries of the callback table, by number. */
-#define gStep48WaitRefusalSent target_02205120
+#define gStep48WaitRefusalSent RefusePartner_data_02205120
 extern "C" {
 extern SceneCallback gCenterSteps[], gStep48WaitRefusalSent;
 extern unsigned char gMessageBank[];

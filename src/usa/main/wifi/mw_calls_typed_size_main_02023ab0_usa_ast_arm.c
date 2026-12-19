@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CheckForTransferError main_02023ab0_usa_ast
 #define UpdateErrorReported target_02023a14
-#define SetPendingFlagFC6 target_02025320
+#define RequestNdStop target_02025320
 #define SetTransferErrorState target_020239a8
 /* NAMES END */
 typedef unsigned int u32;
@@ -14,7 +14,7 @@ s32 target_02215a34(s32 *, u32 *);
 s32 target_02215b30(void);
 void SetTransferErrorState(TransferWorker *, s32);
 void UpdateErrorReported(TransferWorker *);
-void SetPendingFlagFC6(TransferWorker *);
+void RequestNdStop(TransferWorker *);
 
 /* Picks up a new error. With an error already set it only updates
  * errorReported (UpdateErrorReported). Otherwise reads the last DWC
@@ -24,7 +24,7 @@ void SetPendingFlagFC6(TransferWorker *);
  * error a local error (localError 4 or 5) does the same with the error
  * type of a disconnection or a fatal error. A disconnection or local
  * disconnection also asks for a shutdown and disables operation A. The
- * error, its code and type are stored, and SetPendingFlagFC6 marks
+ * error, its code and type are stored, and RequestNdStop marks
  * operation B pending and clears its enabled flag. */
 void CheckForTransferError(TransferWorker *worker)
 {
@@ -144,7 +144,7 @@ void CheckForTransferError(TransferWorker *worker)
       worker->errorDisconnects = disconnects;
       SetTransferErrorState(worker, state);
       UpdateErrorReported(worker);
-      SetPendingFlagFC6(worker);
+      RequestNdStop(worker);
       worker->unknownFC7 = 0;
     }
   }

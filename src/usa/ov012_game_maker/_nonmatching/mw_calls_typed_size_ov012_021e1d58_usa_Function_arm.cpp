@@ -16,7 +16,7 @@
 #define IsObjectSlotUsed target_02030964
 #define GetFreeObjectTileCount target_0203135c
 #define CountUsedObjectSlots target_0203137c
-#define ShowSelectionPromptMessage target_02038ab8
+#define SetLargePromptLayoutMessage target_02038ab8
 #define SizePromptToText target_020388fc
 #define IsMakerBackgroundLocked target_021e9e10
 #define IsMakerObjectLocked target_021e9e64
@@ -26,7 +26,7 @@
 #define StartMotionDelay target_0200f274
 #define DrawPromptTextLayer target_02038ca0
 #define StartDisplayFade target_02012198
-#define ResetMenuSoundState target_02005f8c
+#define StopMusic target_02005f8c
 #define gSaveManagerHigh target_021cad24
 #define gMakerCallbacks target_021ecd00
 #define gSound target_020ca010
@@ -46,7 +46,7 @@ int IsObjectSlotUsed(void *, int);
 int GetFreeObjectTileCount(void *);
 int CountUsedObjectSlots(void *);
 void PlaySoundEffect(void *, int);
-void ShowSelectionPromptMessage(void *, int, void *, int);
+void SetLargePromptLayoutMessage(void *, int, void *, int);
 void ShowPromptSingleA(void *, u32, u32, s32, s32);
 int GetMessageString(void *, int);
 void SizePromptToText(void *, void *, int, int, int, int, int, int);
@@ -61,7 +61,7 @@ void ShowButtonStateAndPlaySound(void *, int, int, int, int);
 void StartMotionDelay(void *, int);
 void DrawPromptTextLayer(void *, void *, int);
 void StartDisplayFade(void *, int, int, int, int);
-void ResetMenuSoundState(void *, int);
+void StopMusic(void *, int);
 void PlayMotionWithCallback(void *, int, u32, u32);
 
 extern s32 gMakerArtItem;
@@ -88,6 +88,11 @@ extern Pair gNoCallback;
     W(0xf0) = E((o) + 4) - 0x70;                                               \
   } while (0)
 
+/* The Edit button of the chosen item. Refuses a new object without free
+ * capacity ("You don't have enough points to make a new object!") and the AI
+ * of a game without objects ("You need at least one object before you can
+ * set AI!"). The command text, the title and the length are edited on this
+ * screen; anything else fades out to its editor. */
 extern "C" void PressMakerEditButton(u8 *self, int arg) {
   switch (STATE) {
   case 0: {
@@ -95,7 +100,7 @@ extern "C" void PressMakerEditButton(u8 *self, int arg) {
     if (n >= 0 && IsObjectSlotUsed(gSaveWriteRecord, n) == 0 &&
         GetFreeObjectTileCount(gSaveWriteRecord) == 0) {
       PlaySoundEffect(self + 0x285c, 3);
-      ShowSelectionPromptMessage(self, 0xa000a, self + 0x27f8, 0x260);
+      SetLargePromptLayoutMessage(self, 0xa000a, self + 0x27f8, 0x260);
       ShowPromptSingleA(self, gNoCallback.a, gNoCallback.b, E(0x388), E(0x38c) - 0x70);
       return;
     }
@@ -157,7 +162,7 @@ extern "C" void PressMakerEditButton(u8 *self, int arg) {
   StartDisplayFade(self + 0x1e414, 2, 0x10, 1, 1);
   W(0x1e4c8) = E(0x390);
   W(0x1e4cc) = E(0x394) - 0x70;
-  ResetMenuSoundState(gSound, 0x10);
+  StopMusic(gSound, 0x10);
   if (STATE == 0 && gMakerArtItem != 0) {
     PlayMotionWithCallback(self + 0xcca4, 0, gNoCallback.a, gNoCallback.b);
     PlayMotionWithCallback(self + 0xd05c, 0, gNoCallback.a, gNoCallback.b);

@@ -1,12 +1,16 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadMessageWindow main_02043694_usa_flag_updates
 #define LoadScreenTilemap target_02009380
+#define str_Menu_Misc_020c21b0 target_020c21b0
+#define str_MBaseBalloon_NSCR target_020c21bc
+#define str_MBaseBalloonL_NSCR target_020c21d0
+#define str_MBaseBBalloon_NCGR target_020c21e4
 #define InitCanvasSurface target_01ff82f0
 #define ReleaseImageBuffer target_01ff8364
 #define QueueCanvasToVram target_01ff87cc
 #define SetRomDirectory target_0200136c
 #define LoadCharacterGraphicsFile target_020088e0
-#define ReleaseTileBuffer target_02008dec
+#define ReleaseTilemapCells target_02008dec
 #define NNS_G2dTextCanvasInit target_0203734c
 #define NNS_G2dCharCanvasInitForBG target_0208b098
 #define gFont target_021a0a38
@@ -18,16 +22,16 @@ typedef unsigned char u8;
 
 /* The window's files: a resource pair, the frame tilemap (normal and
  * wide) and the BG characters. */
-extern s32 target_020c21b0;
-extern s32 target_020c21bc;
-extern s32 target_020c21d0;
-extern s32 target_020c21e4;
+extern s32 str_Menu_Misc_020c21b0;
+extern s32 str_MBaseBalloon_NSCR;
+extern s32 str_MBaseBalloonL_NSCR;
+extern s32 str_MBaseBBalloon_NCGR;
 void InitCanvasSurface(void *, s32, u32);
 void ReleaseImageBuffer(void *);
 void QueueCanvasToVram(void *, s32, s32);
 void SetRomDirectory(s32 *);
 void LoadCharacterGraphicsFile(s32, s32 *, s32, s32);
-void ReleaseTileBuffer(void *);
+void ReleaseTilemapCells(void *);
 void LoadScreenTilemap(void *, s32 *, s32, s32);
 void NNS_G2dTextCanvasInit(SceneTextCanvas *, SceneCharCanvas *, void *, s32, s32);
 void NNS_G2dCharCanvasInitForBG(SceneCharCanvas *, void *, s32, s32, s32);
@@ -40,12 +44,12 @@ void LoadMessageWindow(MessageWindow *window) {
     s32 columns;
 
     ReleaseImageBuffer(&window->image);
-    ReleaseTileBuffer(&window->tilemap);
-    SetRomDirectory(&target_020c21b0);
+    ReleaseTilemapCells(&window->tilemap);
+    SetRomDirectory(&str_Menu_Misc_020c21b0);
     if (window->wide == 0) {
-        LoadScreenTilemap(&window->tilemap, &target_020c21bc, 0, 0);
+        LoadScreenTilemap(&window->tilemap, &str_MBaseBalloon_NSCR, 0, 0);
     } else {
-        LoadScreenTilemap(&window->tilemap, &target_020c21d0, 0, 0);
+        LoadScreenTilemap(&window->tilemap, &str_MBaseBalloonL_NSCR, 0, 0);
     }
     window->delay = 0;
     window->width = 0;
@@ -56,7 +60,7 @@ void LoadMessageWindow(MessageWindow *window) {
         columns = MESSAGE_WINDOW_WIDE_COLUMNS;
     }
     InitCanvasSurface(&window->image, columns, MESSAGE_WINDOW_ROWS);
-    LoadCharacterGraphicsFile(MESSAGE_WINDOW_TARGET, &target_020c21e4, 0, 0);
+    LoadCharacterGraphicsFile(MESSAGE_WINDOW_TARGET, &str_MBaseBBalloon_NCGR, 0, 0);
     NNS_G2dCharCanvasInitForBG(&window->charCanvas, window->image.pixels, columns, MESSAGE_WINDOW_ROWS, MENU_CHAR_COLORMODE_16);
     NNS_G2dTextCanvasInit(&window->textCanvas, &window->charCanvas, gFont, 0, 4);
     QueueCanvasToVram(&window->image, MESSAGE_WINDOW_TARGET, MESSAGE_WINDOW_VRAM);

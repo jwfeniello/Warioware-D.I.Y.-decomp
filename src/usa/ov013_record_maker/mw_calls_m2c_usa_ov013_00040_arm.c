@@ -48,7 +48,7 @@ void OpenScene25(RecordHome *home) {
 
 /* Runs when the saving window of "Save?" closes (HOME_HANDLER_SAVED):
  * hides the window, calls UpdateSavedCreationCopy with save buffer
- * data_021b5d24 and clears the busy flag; the screen stays. */
+ * gWorkCreation and clears the busy flag; the screen stays. */
 void RestoreSaveDataBufferSlot1(void) {
     CancelPromptWindow();
     UpdateSavedCreationCopy(&gSaveManager, &target_021b5d24, 1);

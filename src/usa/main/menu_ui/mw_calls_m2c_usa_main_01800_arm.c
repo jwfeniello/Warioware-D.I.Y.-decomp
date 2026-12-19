@@ -11,7 +11,7 @@
 #define GetShelfItemBit0 main_020400d8_usa_m2c
 #define GetShelfSlotEntry target_0202a41c
 #define PlaceDisplayObjectAt target_0200ef78
-#define CloseSceneFileAndWaitDevice target_0202c1a4
+#define FinishCreationLoad target_0202c1a4
 #define LayoutShelf target_0203d8a4
 #define gSaveWorkBuffer target_021a5d24
 #define gSaveManagerHigh target_021cad24
@@ -22,7 +22,7 @@
 #include "wwdiy/save.h"
 
 void PlaceDisplayObjectAt();
-void CloseSceneFileAndWaitDevice();
+void FinishCreationLoad();
 void LayoutShelf();
 extern unsigned char gSaveWorkBuffer; /* SaveManager.workBuffers[0] */
 extern SaveManagerHigh gSaveManagerHigh;
@@ -60,7 +60,7 @@ void LoadShelf(Shelf *shelf, int palette, int characters, short firstTile) {
 
 /* Gives up loading the selected creation and waits until the card is idle. */
 void AbortShelfLoad(void) {
-    CloseSceneFileAndWaitDevice(&gSaveManager, &gSaveWorkBuffer);
+    FinishCreationLoad(&gSaveManager, &gSaveWorkBuffer);
 }
 
 /* The y of slot `slot` of a page on the strip; the extra slot's when `page`

@@ -5,15 +5,17 @@
 #define HighlightControl target_02201a5c
 #define SetOkFollowsKeyboard target_021f8598
 #define GetKeyboardResult target_0203b55c
-#define GetTransferContext_020263b8 target_020263b8
+#define GetTransferHolder target_020263b8
 #define MemCopyAsm target_020956d8
 #define strcmp target_020ab570
+#define AcceptFriendName_data_022053e0 target_022053e0
+#define AcceptFriendName_data_022053d8 target_022053d8
 /* NAMES END */
 #include "wwdiy/center_exchange.h"
 
 /* Entries of the callback table, by number. */
-#define gStep136RunFriendListPage target_022053e0
-#define gStep135RunFriendCodePage target_022053d8
+#define gStep136RunFriendListPage AcceptFriendName_data_022053e0
+#define gStep135RunFriendCodePage AcceptFriendName_data_022053d8
 extern "C" {
 extern int gCenterFriendPage, gCenterFriendRow;
 extern CenterWork *gCenterWork;
@@ -22,7 +24,7 @@ extern SceneCallback gStep136RunFriendListPage, gStep135RunFriendCodePage;
 void UseKeyboardButtons(CenterScene *, int),
     HighlightControl(CenterScene *, void *, int, int),
     SetOkFollowsKeyboard(CenterScene *, int), GetKeyboardResult(Keyboard *, unsigned char *, int),
-    GetTransferContext_020263b8(), MemCopyAsm(unsigned char *, unsigned char *, int),
+    GetTransferHolder(), MemCopyAsm(unsigned char *, unsigned char *, int),
     SlideToPage(CenterScene *, int, SceneCallback page, int first);
 int strcmp(unsigned char *, unsigned char *);
 }
@@ -34,7 +36,7 @@ extern "C" void AcceptFriendName(CenterScene *scene) {
   HighlightControl(scene, CENTER_FOOTER_BUTTON(scene, CENTER_BUTTON_OK), 1, 0);
   SetOkFollowsKeyboard(scene, 0);
   GetKeyboardResult(scene->keyboard, CENTER_WIFI->typedName, 0);
-  GetTransferContext_020263b8();
+  GetTransferHolder();
   int friendIndex = gCenterFriendRow + CENTER_FRIEND_PAGE * gCenterFriendPage;
   unsigned char *work = (unsigned char *)gCenterWork;
   if (((CenterWifiWork *)(work + friendIndex))->friendUsed[0]) {

@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWC_GetLastErrorEx ov030_02215a34_usa_switch_edges
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
@@ -7,7 +10,7 @@ typedef s32 M2C_UNK;
 
 extern M2C_UNK target_02252840;
 
-s32 ov030_02215a34_usa_switch_edges(u32 *arg0, u32 *arg1) {
+s32 DWC_GetLastErrorEx(u32 *arg0, u32 *arg1) {
     if (arg0 != NULL) {
         *arg0 = M2C_FIELD(&target_02252840, u32 *, 4);
     }

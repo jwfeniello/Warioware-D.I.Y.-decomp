@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OrbulonStage_UpdateBoss ov024_021ed8fc_usa_flowtables
-#define SetAnimationIfChanged target_0200aa6c
+#define SetSpriteAnimationIfChanged target_0200aa6c
 #define SetControlVisibility target_0200ea20
 #define SetOrbulonSubBg1 target_021ef180
 #define SetOrbulonMainBg2 target_021ef200
@@ -10,12 +10,16 @@
 #define GetOrbulonRocketAnimation target_021ef6ec
 #define LinearInterpolate target_0200c4b8
 #define InterpolateQuadratic target_0200c4e8
-#define StartInterpolationReversed target_0200c558
+#define InterpolateQuadraticOut target_0200c558
+#define OrbulonStage_UpdateBoss_data_021f0208 target_021f0208
+#define OrbulonStage_UpdateBoss_data_021f020c target_021f020c
+#define OrbulonStage_UpdateBoss_data_021f0210 target_021f0210
+#define OrbulonStage_UpdateBoss_data_021f0214 target_021f0214
 /* NAMES END */
 #define STAGE_OWN_PROTOTYPES
 #include "wwdiy/orbulon_stage.h"
 
-int SetAnimationIfChanged();
+int SetSpriteAnimationIfChanged();
 int SetControlVisibility();
 int SetOrbulonSubBg1();
 int SetOrbulonMainBg2();
@@ -25,15 +29,15 @@ void SetOrbulonMainBg1();
 short GetOrbulonRocketAnimation();
 int LinearInterpolate();
 int InterpolateQuadratic();
-int StartInterpolationReversed();
+int InterpolateQuadraticOut();
 
 /* The other columns of gOrbulonBossScenery: the original has the
  * address of each one, which the build links as symbols of their
  * own. */
-#define stepMainBg1 target_021f0208
-#define stepMainBg2 target_021f020c
-#define stepSubBg1 target_021f0210
-#define stepSubBg2 target_021f0214
+#define stepMainBg1 OrbulonStage_UpdateBoss_data_021f0208
+#define stepMainBg2 OrbulonStage_UpdateBoss_data_021f020c
+#define stepSubBg1 OrbulonStage_UpdateBoss_data_021f0210
+#define stepSubBg2 OrbulonStage_UpdateBoss_data_021f0214
 extern int stepMainBg1[][5], stepMainBg2[][5], stepSubBg1[][5], stepSubBg2[][5];
 
 /* Every frame of the boss screen: "BossStage" flies in from the right,
@@ -46,11 +50,11 @@ void OrbulonStage_UpdateBoss(OrbulonStage *stage, int time) {
     if (ticks >= 234) {
         stage->caption.x = (short)InterpolateQuadratic(ticks, 234, 240, 128, -128);
     } else if ((ticks < 39) && (ticks >= 31)) {
-        stage->caption.x = (short)StartInterpolationReversed(ticks, 31, 38, 384, 128);
+        stage->caption.x = (short)InterpolateQuadraticOut(ticks, 31, 38, 384, 128);
         SetControlVisibility(&stage->caption, 1);
     }
     if (ticks >= 226) {
-        SetAnimationIfChanged(stage->rocket.image,
+        SetSpriteAnimationIfChanged(stage->rocket.image,
                               GetOrbulonRocketAnimation(stage, stage->play.lives,
                                                          ORBULON_POSE_STANDS));
     }

@@ -1,6 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define JumpObjectMotionForward target_0200e4a4
+#define JumpObjectMotionToForwardEnd target_0200e4a4
 #define SetMotionReverse target_0200ee2c
+#define str_Menu_MTH target_021e395c
+#define str_MTHName_NSCR target_021e3a14
 #define HideComicHomeControls target_021e180c
 #define SetRomDirectory target_0200136c
 #define LoadScreenTilemap target_02009380
@@ -21,13 +23,13 @@ typedef unsigned char u8;
 extern "C" {
 /* gComicWork as bytes and its title (gComicWorkTitle); "Menu/MTH" and
  * "MTHName.NSCR", the keyboard's background. */
-extern u8 gComicWork[], gComicWorkTitle[], target_021e395c[], target_021e3a14[];
+extern u8 gComicWork[], gComicWorkTitle[], str_Menu_MTH[], str_MTHName_NSCR[];
 extern MemberCallbackRecord gComicHomeCallbacks[COMIC_HOME_CALLBACKS];
 void HideComicHomeControls(ComicHome *), SetRomDirectory(u8 *),
     LoadScreenTilemap(BgLayer *, u8 *, int, int), ResetKeyboardResult(Keyboard *),
     LoadKeyboard(Keyboard *, int, int, int, int), ShowKeyboardRandomButton(Keyboard *, int),
     PickRandomComicTitle(unsigned char *), SetKeyboardText(Keyboard *, u8 *),
-    SetControlVisibility(Keyboard *, int), JumpObjectMotionForward(MenuSprite *),
+    SetControlVisibility(Keyboard *, int), JumpObjectMotionToForwardEnd(MenuSprite *),
     SetMotionReverse(MenuSprite *, int), GetKeyboardResult(Keyboard *, u8 *, int),
     DrawComicTitle(ComicHome *), StartMotionDelay(Keyboard *, int);
 }
@@ -41,8 +43,8 @@ void HideComicHomeControls(ComicHome *), SetRomDirectory(u8 *),
 extern "C" void ov014_021e1110_usa_OpenSceneTextEditor(ComicHome *home) {
   HideComicHomeControls(home);
   home->base.control.flags &= ~SCENE_CONTROL_LOCKED;
-  SetRomDirectory(target_021e395c);
-  LoadScreenTilemap(gBgLayers, target_021e3a14, 0, 0);
+  SetRomDirectory(str_Menu_MTH);
+  LoadScreenTilemap(gBgLayers, str_MTHName_NSCR, 0, 0);
   ResetKeyboardResult(&home->keyboard);
   LoadKeyboard(&home->keyboard, COMIC_KEYBOARD_ARGS);
   ShowKeyboardRandomButton(&home->keyboard, 1);
@@ -56,9 +58,9 @@ extern "C" void ov014_021e1110_usa_OpenSceneTextEditor(ComicHome *home) {
   MemberCallbackRecord onCancel = gComicHomeCallbacks[COMIC_CB_CANCEL_TITLE];
   onCancel.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
   *(MemberCallbackRecord *)&home->keyboard.onCancel = onCancel;
-  JumpObjectMotionForward(&home->keyboard.okButton);
-  JumpObjectMotionForward(&home->keyboard.cancelButton);
-  JumpObjectMotionForward(&home->keyboard.randomButton);
+  JumpObjectMotionToForwardEnd(&home->keyboard.okButton);
+  JumpObjectMotionToForwardEnd(&home->keyboard.cancelButton);
+  JumpObjectMotionToForwardEnd(&home->keyboard.randomButton);
   SetMotionReverse(&home->keyboard.okButton, 1);
   SetMotionReverse(&home->keyboard.cancelButton, 1);
   SetMotionReverse(&home->keyboard.randomButton, 1);

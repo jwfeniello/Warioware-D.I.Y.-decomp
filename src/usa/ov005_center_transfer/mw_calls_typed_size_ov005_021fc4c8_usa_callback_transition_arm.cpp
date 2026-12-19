@@ -6,11 +6,12 @@
 #define ShowSavingWindow target_02201700
 #define SetShelfSlotEntry target_0202a404
 #define IsSaveDirty target_020400c8
+#define SaveShelfThen_data_02205430 target_02205430
 /* NAMES END */
 #include "wwdiy/center_exchange.h"
 
 /* Entries of the callback table, by number. */
-#define gStep146StartShelfSave target_02205430
+#define gStep146StartShelfSave SaveShelfThen_data_02205430
 typedef void (CenterScene::*Callback)();
 extern "C" Callback gStep146StartShelfSave;
 extern "C" SaveManager gSaveManager;

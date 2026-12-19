@@ -25,7 +25,7 @@
 #define DrawRemappedSpriteText target_02039bd8
 #define RefreshCreationModeScreen target_021e9884
 #define PlaceDisplayObject target_0200ef44
-#define MoveDownThen target_0200f388
+#define MoveDisplayObjectSidewaysThen target_0200f388
 #define StartDisplayFade target_02012198
 #define PlaySoundEffect target_02005ba4
 #define GetMessageString target_0200c3cc
@@ -33,6 +33,8 @@
 #define LoadScreenSoundGroup target_0200604c
 #define IsSaveFlag2ClearOrEditLocked target_02039dbc
 #define PlayMusicOnce target_02005f30
+#define str_Common_ov012 target_021ef320
+#define str_OrderFont16_NFTR_ov012 target_021ef328
 #define gMessageBank target_021a2760
 /* NAMES END */
 typedef int s32;
@@ -60,7 +62,7 @@ void DrawRemappedSpriteText(void *sprite, void *font, s32 text, s32, s32, s32);
 void RefreshCreationModeScreen(MicrogameMaker *scene);
 void SetMotionReverse(void *control, s32 active);
 void PlaceDisplayObject(void *control, s32 x, s32 y);
-void MoveDownThen(void *control, s32 x, s32 frames, s32, SceneCallback done);
+void MoveDisplayObjectSidewaysThen(void *control, s32 x, s32 frames, s32, SceneCallback done);
 void SetControlVisibility(void *control, s32 visible);
 void StartDisplayFade(void *control, s32 direction, s32 frames, s32, s32);
 void PlaySoundEffect(void *sound, s32 effect);
@@ -73,8 +75,8 @@ void PlayMusicOnce(void *sound, s32 id);
 
 extern void *MAKER_GAME_SYMBOL;
 extern s32 gMakerArtItem;
-extern u8 target_021ef320[];        /* "Common" */
-extern u8 target_021ef328[];        /* "OrderFont16.NFTR" */
+extern u8 str_Common_ov012[];        /* "Common" */
+extern u8 str_OrderFont16_NFTR_ov012[];        /* "OrderFont16.NFTR" */
 extern SceneCallback gMakerCallbacks[];
 extern SceneCallback gNoCallback;
 extern u8 gMakerImporting;
@@ -109,8 +111,8 @@ void ShowMakerImportedPart(MicrogameMaker *scene)
         FreeHeapLocked();
         scene->fontFile = 0;
     }
-    SetRomDirectory(target_021ef320);
-    scene->fontFile = (void *)LoadFile(target_021ef328, 0);
+    SetRomDirectory(str_Common_ov012);
+    scene->fontFile = (void *)LoadFile(str_OrderFont16_NFTR_ov012, 0);
     NNS_G2dFontInitAuto(scene->font, (s32)scene->fontFile);
     DrawRemappedSpriteText(&scene->commandSprite, scene->font, GetGameCommand(*game), 0, 1, 1);
     RefreshCreationModeScreen(scene);
@@ -120,7 +122,7 @@ void ShowMakerImportedPart(MicrogameMaker *scene)
     SetMotionReverse(&scene->objectNameList, 0);
     SetMotionReverse(&scene->costList, 0);
     PlaceDisplayObject(&scene->capacityList, 0, 0);
-    MoveDownThen(&scene->capacityList, 0x48, 8, 0, gNoCallback);
+    MoveDisplayObjectSidewaysThen(&scene->capacityList, 0x48, 8, 0, gNoCallback);
     SetMotionReverse(&scene->capacityList, 1);
     SetControlVisibility(&scene->fadeWidgets[3], gMakerImporting == 0 ? 1 : 0);
     SetControlVisibility(&scene->fadeWidgets[2], gMakerImporting == 0 ? 1 : 0);

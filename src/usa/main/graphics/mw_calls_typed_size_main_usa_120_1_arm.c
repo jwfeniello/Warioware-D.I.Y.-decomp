@@ -1,58 +1,68 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetAnimationTotalDuration main_0200ac00_usa_typed
-#define FillTileGrid_02009718 main_02009718_usa_typed
-#define FillTileGrid main_020095d4_usa_typed
+#define FinishSpriteImageAnimation main_0200ac00_usa_typed
+#define AddTilemapPalette main_02009718_usa_typed
+#define SetTilemapPalette main_020095d4_usa_typed
 #define GetArrayElement16 target_02088374
 #define UpdateNodeIfChanged target_02089b1c
 #define SetTilemapCellPalette target_0200952c
 #define AddTilemapCellPalette target_020096dc
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/widget.h"
 
-extern int GetArrayElement16();
-extern int UpdateNodeIfChanged();
-extern void SetTilemapCellPalette();
-extern void AddTilemapCellPalette();
+/* A sequence of a NitroSystem cell animation bank: its frames, 8 bytes each. */
+typedef struct AnimFrame {
+    void *content;
+    unsigned short length;                 /* 0x04 in frames */
+    unsigned short pad6;
+} AnimFrame;
+typedef struct AnimSequence {
+    unsigned short frameCount;
+    unsigned char pad2[0xC - 0x2];
+    AnimFrame *frames;                     /* 0x0C */
+} AnimSequence;
 
-void  SetAnimationTotalDuration(void *a1)
-{
-  unsigned short *v2; 
-  int v3; 
-  unsigned int i; 
-  int v5; 
+AnimSequence *GetArrayElement16(const void *animations, unsigned int index);
+void UpdateNodeIfChanged(void *animation, int ticks);
+void SetTilemapCellPalette(Tilemap *map, unsigned int x, unsigned int y, int palette);
+void AddTilemapCellPalette(Tilemap *map, unsigned int x, unsigned int y, int palette);
 
-  v2 = (unsigned short *)GetArrayElement16(*((void **)a1 + 7), *((unsigned short *)a1 + 60));
-  v3 = 0;
-  for ( i = 0; i < *v2; ++i )
-  {
-    v5 = *(unsigned short *)(*((u32 *)v2 + 3) + 8 * i + 4);
-    v3 += v5;
-  }
-  if ( *((u32 *)a1 + 7) != 0 )
-    UpdateNodeIfChanged((int)a1 + 32, v3 << 12);
+/* Moves an image's cell animation on by the length of its whole sequence,
+ * that is to its end. */
+void FinishSpriteImageAnimation(SpriteImage *image) {
+    AnimSequence *sequence =
+        GetArrayElement16(image->animations, (unsigned short)image->sequence);
+    int total = 0;
+    unsigned int i;
+
+    for (i = 0; i < sequence->frameCount; ++i) {
+        int length = sequence->frames[i].length;
+        total += length;
+    }
+    if (image->animations != 0) {
+        UpdateNodeIfChanged(image->animation, total << 12);
+    }
 }
 
-void  FillTileGrid_02009718(void *a1, int a2)
-{
-  unsigned int i; 
-  unsigned int j; 
+/* Adds `palette` to the palette number of every cell of a map. */
+void AddTilemapPalette(Tilemap *map, int palette) {
+    unsigned int y;
+    unsigned int x;
 
-  for ( i = 0; i < *((unsigned short *)a1 + 6); ++i )
-  {
-    for ( j = 0; j < *((unsigned short *)a1 + 5); ++j )
-      AddTilemapCellPalette(a1, j, i, a2);
-  }
+    for (y = 0; y < map->height; ++y) {
+        for (x = 0; x < map->width; ++x) {
+            AddTilemapCellPalette(map, x, y, palette);
+        }
+    }
 }
 
-void  FillTileGrid(void *a1, int a2)
-{
-  unsigned int i; 
-  unsigned int j; 
+/* Gives every cell of a map the palette number `palette`. */
+void SetTilemapPalette(Tilemap *map, int palette) {
+    unsigned int y;
+    unsigned int x;
 
-  for ( i = 0; i < *((unsigned short *)a1 + 6); ++i )
-  {
-    for ( j = 0; j < *((unsigned short *)a1 + 5); ++j )
-      SetTilemapCellPalette(a1, j, i, a2);
-  }
+    for (y = 0; y < map->height; ++y) {
+        for (x = 0; x < map->width; ++x) {
+            SetTilemapCellPalette(map, x, y, palette);
+        }
+    }
 }
-

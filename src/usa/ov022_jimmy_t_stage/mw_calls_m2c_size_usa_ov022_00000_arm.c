@@ -7,14 +7,14 @@
 #define JimmyTStage_SlideBanner target_021eb36c
 #define ReleaseImageBuffer target_01ff8364
 #define PlaySoundIfEnabled target_02005b84
-#define ReleaseTileBuffer target_02008dec
+#define ReleaseTilemapCells target_02008dec
 #define gPlayMaxLives target_021a2c44
 /* NAMES END */
 #include "wwdiy/jimmy_t_stage.h"
 
 void ReleaseImageBuffer();
 void PlaySoundIfEnabled();
-void ReleaseTileBuffer();
+void ReleaseTilemapCells();
 void SetControlVisibility();
 void JimmyTStage_SlideBanner();
 
@@ -31,7 +31,7 @@ void JimmyTStage_ReleaseIntroPictures(JimmyTStage *stage) {
     } while (j < JIMMY_INTRO_PICTURES);
     i = 0;
     do {
-        ReleaseTileBuffer(&stage->introTilemaps[i]);
+        ReleaseTilemapCells(&stage->introTilemaps[i]);
         i += 1;
     } while (i < JIMMY_INTRO_PICTURES);
 }

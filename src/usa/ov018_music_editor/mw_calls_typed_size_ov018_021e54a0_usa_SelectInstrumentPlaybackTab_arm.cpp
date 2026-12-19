@@ -5,17 +5,20 @@
 #define gLid target_021a2b3c
 #define SetEntryAnimation target_02011960
 #define SaveUndoPattern target_021e973c
+#define gNoteEditorCallbacks target_02207820
+#define gMusicEditOption target_021a2c40
+#define gMusicEditTempo target_020c0b60
 #define gBgLayers target_021a0ad0
 #define gSound target_020ca010
 #define _s32_div_f target_020b3f68
 #define ShowButtonStateAndPlaySound target_02037bd4
-#define AnimatePromptTextFromTable target_02037cf8
+#define ShowTimedButtonHint target_02037cf8
 #define InitTempoTiming target_020346e8
 #define CopyTilemapRectangle target_0200906c
 #define UpdatePlayheadSprites target_021eb160
 #define SetMasterVolume target_0200620c
 #define MarkNoteEditorEdited target_021e9834
-#define StartSoundStreamIfInactive target_020183a4
+#define StartMicInputSampling target_020183a4
 /* NAMES END */
 typedef unsigned char u8;
 typedef signed char s8;
@@ -36,19 +39,19 @@ struct Scene : Receiver, Parent {};
 typedef void (Scene::*Action)();
 typedef void (Parent::*Binding)();
 extern "C" {
-extern Action target_02207820[];
+extern Action gNoteEditorCallbacks[];
 extern Binding gNoCallback; /* empty callback */
-extern int target_021a2c40;
-extern int target_020c0b60; /* tempo index, or -1 for 120 BPM */
+extern int gMusicEditOption;
+extern int gMusicEditTempo; /* tempo index, or -1 for 120 BPM */
 extern u8 gBgLayers[], gSound[], gLid[];
 int _s32_div_f(int, int);
 void ShowButtonStateAndPlaySound(NoteEditor *, MusicWidget *, int, int, int),
-    AnimatePromptTextFromTable(NoteEditor *, MusicWidget *, int, int), SetEntryAnimation(void *, int, int),
+    ShowTimedButtonHint(NoteEditor *, MusicWidget *, int, int), SetEntryAnimation(void *, int, int),
     InitTempoTiming(MusicTiming *, int),
     CopyTilemapRectangle(u8 *, int, int, int, int, MusicImage *, int, int),
     SetControlVisibility(void *, int), UpdatePlayheadSprites(NoteEditor *),
     SetMasterVolume(u8 *, int, int),
-    SaveUndoPattern(NoteEditor *), MarkNoteEditorEdited(NoteEditor *), StartSoundStreamIfInactive(u8 *);
+    SaveUndoPattern(NoteEditor *), MarkNoteEditorEdited(NoteEditor *), StartMicInputSampling(u8 *);
 }
 
 #define COUNT_IN_STEPS (-20) /* timing starts this far before step 0 with the microphone tool */
@@ -70,8 +73,8 @@ extern "C" void HandleNoteEditorPlayButton(NoteEditor *editor, MusicWidget *butt
   s8 demoPlaying;
 
   ShowButtonStateAndPlaySound(editor, button, 0U, 1, 0);
-  AnimatePromptTextFromTable(editor, button, 0, 0);
-  *(Binding *)&button->callback6C = static_cast<Binding>(target_02207820[106]);
+  ShowTimedButtonHint(editor, button, 0, 0);
+  *(Binding *)&button->callback6C = static_cast<Binding>(gNoteEditorCallbacks[106]);
   editor->playState = 1;
   if (editor->toolGroup.selected == NOTE_TOOL_MICROPHONE) {
     SaveUndoPattern(editor);
@@ -81,7 +84,7 @@ extern "C" void HandleNoteEditorPlayButton(NoteEditor *editor, MusicWidget *butt
     SetEntryAnimation(&editor->widgets1A84C[1], 0, 0);
     editor->widgets1A84C[1].imageF4 = 1;
     SetControlVisibility(&editor->widgets1AC04[0], 1);
-    tempo = target_020c0b60;
+    tempo = gMusicEditTempo;
     if (tempo == -1) {
       tempo = MUSIC_TEMPO_DEFAULT;
     }
@@ -95,7 +98,7 @@ extern "C" void HandleNoteEditorPlayButton(NoteEditor *editor, MusicWidget *butt
   editor->overview[2].motionFlags = (u8)(editor->overview[2].motionFlags & ~4);
   if (editor->toolGroup.selected == NOTE_TOOL_MICROPHONE) {
     frame = 6;
-  } else if (target_021a2c40 == 1) {
+  } else if (gMusicEditOption == 1) {
     frame = 3;
   } else {
     frame = 0;
@@ -108,7 +111,7 @@ extern "C" void HandleNoteEditorPlayButton(NoteEditor *editor, MusicWidget *butt
   editor->overview[3].imageFC = 0x2000;
   if (editor->toolGroup.selected == NOTE_TOOL_MICROPHONE) {
     InitTempoTiming(&editor->timing, COUNT_IN_STEPS);
-    StartSoundStreamIfInactive(editor->micInput);
+    StartMicInputSampling(editor->micInput);
     SetMasterVolume(gSound, 0x32, 1);
     gLid[5] = (u8)(gLid[5] | 0x20);
   }

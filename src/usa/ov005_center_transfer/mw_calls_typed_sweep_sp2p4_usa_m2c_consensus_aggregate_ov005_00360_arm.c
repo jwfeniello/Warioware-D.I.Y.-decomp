@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UploadCrateItem ov005_021ef158_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define RequestCrateRecordWrite ov005_021ef1e0_usa_m2c_consensus_sweep_sp2p4_aggregate
-#define GetTransferContext_020263b8 target_020263b8
+#define GetTransferHolder target_020263b8
 #define gCenterCrateTable target_02203b5c
 #define GetOpenCrateSlot target_021ed528
 #define gCenterFieldEnable target_02203b44
@@ -15,7 +15,7 @@
 #define GetSendBuffer target_0220298c
 /* NAMES END */
 #include "wwdiy/center.h"
-int * GetTransferContext_020263b8(void);
+int * GetTransferHolder(void);
 extern const char gCenterFieldEnable[]; /* "m_enable" */
 extern const char gCenterFieldHeader[]; /* "m_header" */
 extern const char gCenterFieldFileId[]; /* "m_file_id" */
@@ -40,7 +40,7 @@ void UploadCrateItem(CenterScene *scene) {
     int size;
     CenterCrateSlot *record;
 
-    worker = GetTransferContext_020263b8();
+    worker = GetTransferHolder();
     record = GetOpenCrateSlot(scene, gCenterCrateKind, gCenterCrateSlot);
     size = scene->transferSize;
     record->fileSize = size;
@@ -58,9 +58,9 @@ void RequestCrateRecordWrite(CenterScene *scene) {
     void *header;
     CenterCrateSlot *record;
 
-    GetTransferContext_020263b8();
+    GetTransferHolder();
     record = GetOpenCrateSlot(scene, gCenterCrateKind, gCenterCrateSlot);
-    worker = GetTransferContext_020263b8();
+    worker = GetTransferHolder();
     gCenterWork->fields[0].name = gCenterFieldEnable;
     gCenterWork->fields[0].type = CENTER_FIELD_BOOLEAN;
     gCenterWork->fields[0].number = 1;

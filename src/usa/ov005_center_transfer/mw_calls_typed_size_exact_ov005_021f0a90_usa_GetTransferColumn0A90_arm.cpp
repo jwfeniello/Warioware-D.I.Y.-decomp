@@ -11,7 +11,7 @@ struct Layout {
 };
 
 /* The picture of the maker's name of Big Name game `index`, 20 tiles
- * (LoadTransferColumnTiles copies them to OBJ VRAM). */
+ * (UploadBigNameTiles copies them to OBJ VRAM). */
 extern "C" u8 *GetBigNameTiles(CenterScene *scene, int index) {
     CenterWork *work = gCenterWork;
     Layout *layout = 0;

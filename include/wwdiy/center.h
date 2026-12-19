@@ -981,7 +981,7 @@ CENTER_CHECK(sizeof(CenterCrateSlot) == 0x1C);
  * "TH000_000_0000-00-00_0000-00-00" of the challenge winners of one theme
  * (number, number, date, second date); "WB", "FB" and "TB" with numbers are
  * the games; "CT000.txt" is a challenge's text. The three attributes are the
- * search keys (Transfer_SetPendingRequest). */
+ * search keys (Transfer_SetNdAttributes). */
 typedef struct CenterNdFile {
     char name[0x22];
     unsigned char explanation[0x88 - 0x22];

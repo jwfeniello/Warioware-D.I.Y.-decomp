@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetEditorListScrollFromTouchA ov019_021f0c5c_usa_context
 #define SetEditorListScrollFromTouchB ov019_021f0ce0_usa_context
-#define GetEditorRemainingSpace target_021f0d64
+#define GetEditorMaxScroll target_021f0d64
 #define gTouchInput target_020c97d8
 #define GetTouchPosition target_020059b4
 #define _s32_div_f target_020b3f68
@@ -20,7 +20,7 @@ typedef struct TouchPoint {
 
 extern u8 gTouchInput[];
 extern TouchPoint *GetTouchPosition();
-extern s32 GetEditorRemainingSpace();
+extern s32 GetEditorMaxScroll();
 /* The division helper is called by name: the names block maps it to its
  * retail address, which a plain `/` would not use. */
 extern s32 _s32_div_f();
@@ -39,7 +39,7 @@ void SetEditorListScrollFromTouchA(MicrogameEditor *editor, EditorControl *bar) 
     if (((u32) (bar->touchState << 25) >> 31) == 0) {  /* CONTROL_HELD, read as a bit field */
         return;
     }
-    if (GetEditorRemainingSpace(editor) >= 1) {
+    if (GetEditorMaxScroll(editor) >= 1) {
         canScroll = 1;
     } else {
         canScroll = 0;
@@ -47,7 +47,7 @@ void SetEditorListScrollFromTouchA(MicrogameEditor *editor, EditorControl *bar) 
     if (canScroll == 0) {
         return;
     }
-    maxScroll = GetEditorRemainingSpace(editor);
+    maxScroll = GetEditorMaxScroll(editor);
     offset = bar->top56;
     top = bar->top52;
     editor->listScrollTarget = (s32) (editor->scrollDragStart + _s32_div_f(maxScroll * (GetTouchPosition(gTouchInput)->y - (top + offset)), editor->scrollTrackLength));
@@ -63,7 +63,7 @@ void SetEditorListScrollFromTouchB(MicrogameEditor *editor, EditorControl *bar) 
     if (((u32) (bar->touchState << 25) >> 31) == 0) {  /* CONTROL_HELD, read as a bit field */
         return;
     }
-    if (GetEditorRemainingSpace(editor) >= 1) {
+    if (GetEditorMaxScroll(editor) >= 1) {
         canScroll = 1;
     } else {
         canScroll = 0;
@@ -71,7 +71,7 @@ void SetEditorListScrollFromTouchB(MicrogameEditor *editor, EditorControl *bar) 
     if (canScroll == 0) {
         return;
     }
-    maxScroll = GetEditorRemainingSpace(editor);
+    maxScroll = GetEditorMaxScroll(editor);
     offset = bar->top56;
     top = bar->top52;
     editor->listScrollTarget = (s32) (editor->scrollDragStart + _s32_div_f(maxScroll * (GetTouchPosition(gTouchInput)->y - (top + offset)), editor->scrollTrackLength));

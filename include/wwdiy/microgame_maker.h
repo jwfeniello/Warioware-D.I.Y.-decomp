@@ -276,7 +276,7 @@ typedef struct MakerWidget {
     unsigned char flags;           /* 0x20 MAKER_LOCKED */
     unsigned char flags21;
     unsigned char pad22[0x24 - 0x22];
-    unsigned char motion[8];       /* 0x24 its animation (UpdateAnimationTimer, StartAnimationSimple) */
+    unsigned char motion[8];       /* 0x24 its animation (UpdateAnimationTimer, PushAnimationChangeKeyframe) */
     unsigned char flags2C;         /* 0x2C MAKER_ACTIVE */
     unsigned char pad2D[0x38 - 0x2D];
     short motionX;                 /* 0x38 the motion's x and y (motion + 0x14, + 0x16) */
@@ -331,7 +331,7 @@ typedef struct MakerList {
     unsigned char pad18[0x20 - 0x18];
     unsigned char flags;           /* 0x20 MAKER_LOCKED */
     unsigned char pad21[0x24 - 0x21];
-    unsigned char motion[8];       /* 0x24 its animation (DestroyMemberAt20) */
+    unsigned char motion[8];       /* 0x24 its animation (DestructMotion) */
     unsigned char flags2C;         /* 0x2C MAKER_ACTIVE */
     unsigned char pad2D[0x38 - 0x2D];
     short motionX;                 /* 0x38 the motion's x and y (motion + 0x14, + 0x16) */
@@ -342,7 +342,7 @@ typedef struct MakerList {
     unsigned char pad64[0xB4 - 0x64];
     SceneCallback done;            /* 0xB4 */
     unsigned char padBC[0xC0 - 0xBC];
-    unsigned char sound[8];        /* 0xC0 a sound handle (DestroySoundHandle) */
+    unsigned char sound[8];        /* 0xC0 a sound handle (DestructSoundPlayer) */
     unsigned char padC8[0xD8 - 0xC8];
 } MakerList;
 MAKER_FIELD(MakerList, motion, 0x24);
@@ -421,7 +421,7 @@ MAKER_CHECK(sizeof(MakerTiming) == 0x1C);
 #define MAKER_FADE_IN 1
 #define MAKER_FADE_OUT 2
 #define MAKER_FADE_FRAMES 16
-/* ResetMenuSoundState(data_020ca010, MAKER_MUSIC_FADE_FRAMES) fades the
+/* StopMusic(data_020ca010, MAKER_MUSIC_FADE_FRAMES) fades the
  * music out before the hub leaves. */
 #define MAKER_MUSIC_FADE_FRAMES 16
 

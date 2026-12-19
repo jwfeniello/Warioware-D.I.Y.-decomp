@@ -2,15 +2,15 @@
 #define OpenLink ov005_021ff3b8_usa_InitializeTransferChannel_v0
 #define GetMpConfig target_0201eb90
 #define gMpMgr target_021a2b34
-#define IsChannelIdle target_0201dc28
+#define IsMpSessionOff target_0201dc28
 #define AllocateSceneMemory target_02027ae0
 #define FreeSceneMemory target_02027b5c
 #define ShutDownMpSession target_0201db08
-#define InitDefaultChannelConfig target_0201d7d0
+#define InitMpConfig target_0201d7d0
 #define SelectMpPacketDataSize target_0201d820
-#define StoreWordPairAt4 target_0201d94c
+#define SetMpMemoryFunctions target_0201d94c
 #define AllocMpWmBuffers target_0201d954
-#define RequestChannelTransitionIfIdle target_0201dba4
+#define StartMpSession target_0201dba4
 /* NAMES END */
 #include "wwdiy/center_exchange.h"
 typedef unsigned char u8;
@@ -26,12 +26,12 @@ struct SessionSettings {
 extern "C" {
 extern u8 *gMpMgr;
 extern u8 gPlayerName[];
-int IsChannelIdle(u8 *);
+int IsMpSessionOff(u8 *);
 SessionSettings *GetMpConfig(u8 *);
 void AllocateSceneMemory(), FreeSceneMemory(), ShutDownMpSession(u8 *),
-    InitDefaultChannelConfig(u8 *), SelectMpPacketDataSize(u8 *),
-    StoreWordPairAt4(u8 *, void (*)(), void (*)()), AllocMpWmBuffers(u8 *),
-    RequestChannelTransitionIfIdle(u8 *);
+    InitMpConfig(u8 *), SelectMpPacketDataSize(u8 *),
+    SetMpMemoryFunctions(u8 *, void (*)(), void (*)()), AllocMpWmBuffers(u8 *),
+    StartMpSession(u8 *);
 }
 /* MpMgr.gameInfo, what a host's beacon says: the session key, then the name
  * the others see in their list. */
@@ -51,10 +51,10 @@ extern "C" void OpenLink(CenterScene *scene) {
     if (scene->link->connected)
         return;
     u8 *session = gMpMgr;
-    if (!IsChannelIdle(session))
+    if (!IsMpSessionOff(session))
         return;
     ShutDownMpSession(session);
-    InitDefaultChannelConfig(session);
+    InitMpConfig(session);
     int connection = scene->connection;
     if (connection == CENTER_CONNECTION_DS || connection == CENTER_CONNECTION_WFC)
         GetMpConfig(session)->ggid = CENTER_GGID_DS;
@@ -65,9 +65,9 @@ extern "C" void OpenLink(CenterScene *scene) {
     GetMpConfig(session)->perPeerSize = 0;
     SelectMpPacketDataSize(session);
     GetMpConfig(session)->dmaChannel = 1;
-    StoreWordPairAt4(session, AllocateSceneMemory, FreeSceneMemory);
+    SetMpMemoryFunctions(session, AllocateSceneMemory, FreeSceneMemory);
     AllocMpWmBuffers(session);
-    RequestChannelTransitionIfIdle(session);
+    StartMpSession(session);
     u8 *name = ((BeaconInfo *)(session + GAME_INFO))->name;
     int valid = 0;
     int nonzero = 0;

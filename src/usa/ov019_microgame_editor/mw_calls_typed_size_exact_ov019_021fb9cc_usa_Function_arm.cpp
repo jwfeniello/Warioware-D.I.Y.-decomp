@@ -8,7 +8,7 @@
 #define GetObjectSize target_02030fec
 #define PlaySoundOnce target_02005bbc
 #define PlaySoundEffect target_02005ba4
-#define StopSoundHandle_02005be0 target_02005be0
+#define StopSoundPlayer target_02005be0
 #define PlaceDisplayObjectAt target_0200ef78
 /* NAMES END */
 typedef unsigned int u32;
@@ -40,7 +40,7 @@ s32 GetObjectSize(u8 *game, s32 object);
 void ClampS16_021eb858(s16 *value, s32 low, s32 high);
 void PlaySoundOnce(u8 *sound, s32 id);
 void PlaySoundEffect(u8 *player, s32 id);
-void StopSoundHandle_02005be0(u8 *sound, s32);
+void StopSoundPlayer(u8 *sound, s32);
 void PlaceDisplayObjectAt(void *control, void *target);
 void SetMicrogameObjectPosAndUpdateOthers(MicrogameRuntime *, s32 object, s32 x, s32 y);
 void SubmitMicrogameObjectPosition(MicrogameRuntime *, s32 object, s32 art, s32);
@@ -87,7 +87,7 @@ extern "C" void SetEditorObjectPositionClamped(MicrogameEditor *editor, s32 x, s
         } else if (!(KEYS_HELD() & MOVE_KEYS)) {
             if (editor->sound29E0[4])
                 PlaySoundEffect(editor->soundEffects, DRAG_STOP_SOUND);
-            StopSoundHandle_02005be0(editor->sound29E0, 0);
+            StopSoundPlayer(editor->sound29E0, 0);
         }
     }
     editor->positionSprite.x = spriteX;

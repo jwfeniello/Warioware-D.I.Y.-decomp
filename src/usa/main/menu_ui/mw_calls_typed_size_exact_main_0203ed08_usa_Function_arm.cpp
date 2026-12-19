@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DragShelfItem main_0203ed08_usa_Function
-#define GetAbsoluteX target_0200eed4
-#define GetAbsoluteY target_0200eeec
+#define GetDisplayObjectX target_0200eed4
+#define GetDisplayObjectY target_0200eeec
 #define FindShelfSlotAt target_0204037c
 #define PlaySoundEffect target_02005ba4
 #define MoveShelfSlotCursor target_0203ff2c
@@ -12,8 +12,8 @@ typedef short s16;
 typedef int s32;
 
 extern "C" {
-s32 GetAbsoluteX(void *control);
-s32 GetAbsoluteY(void *control);
+s32 GetDisplayObjectX(void *control);
+s32 GetDisplayObjectY(void *control);
 /* The slot under a control's position, or SHELF_NO_SLOT. */
 s32 FindShelfSlotAt(Shelf *shelf, MenuSprite *item);
 void PlaySoundEffect(u8 *sound, s32 id);
@@ -30,8 +30,8 @@ extern "C" void DragShelfItem(Shelf *shelf, MenuSprite *item)
     s32 x = 0;
     s32 y = 0;
     if (item->parent != 0) {
-        x = GetAbsoluteX(item->parent);
-        y = GetAbsoluteY(item->parent);
+        x = GetDisplayObjectX(item->parent);
+        y = GetDisplayObjectY(item->parent);
     }
     item->x = -x;
     item->y = -y;

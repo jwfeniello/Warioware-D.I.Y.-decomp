@@ -2,6 +2,10 @@
 extern "C" {
 }
 
+// Unpacks a program part in place: r0 is its end, where two words give the
+// packed length and how much longer the part gets. The LZ data is read from the
+// end to the start. Then writes the result back from the data cache and drops the
+// instruction cache over it. Nothing when r0 is 0.
 extern "C" asm void main_02000970_usa_asm(void) {
     cmp r0, #0
     beq @02000a18

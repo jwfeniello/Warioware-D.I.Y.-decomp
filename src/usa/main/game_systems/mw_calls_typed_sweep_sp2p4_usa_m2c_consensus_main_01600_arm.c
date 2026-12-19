@@ -4,7 +4,7 @@
 #define CopyTutorialCommand target_02034ca8
 #define LoadTutorialFile target_02034a4c
 #define gKeyInput target_020c975c
-#define LoadScriptMessageBank target_02034acc
+#define LoadTutorialMessageBanks target_02034acc
 #define ReturnFromTutorialFile target_0203502c
 /* NAMES END */
 #include "wwdiy/microgame_engine.h"
@@ -13,7 +13,7 @@
 extern KeyInput gKeyInput;
 int *CopyTutorialCommand(int *, int *);    /* (to, from) */
 void LoadTutorialFile(void *);             /* loads script->file and counts its commands */
-void LoadScriptMessageBank(void *);
+void LoadTutorialMessageBanks(void *);
 void ReturnFromTutorialFile(void *);
 
 #define SCRIPT_CALL_DEPTH 8
@@ -26,7 +26,7 @@ void StartTutorialFile(TutorialScript *script, int file) {
     script->depth = 0;
     LoadTutorialFile(script);
     CopyTutorialCommand((int *)&script->current, (int *)&script->commands[script->index]);
-    LoadScriptMessageBank(script);
+    LoadTutorialMessageBanks(script);
     gKeyInput.enabled = 0;
 }
 

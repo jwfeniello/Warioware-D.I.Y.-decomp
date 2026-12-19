@@ -75,7 +75,7 @@ typedef struct MusicWidget {
     unsigned char pad8[0xC - 0x8];
     int time;                          /* 0x0C 20.12 fixed point; AnimateTilemapRevealStep uses its integer part */
     short touchLeft;                   /* 0x10 the touch handlers subtract it from the touch x */
-    short touchTop;                    /* 0x12 GetTouchYRelative_021e6d90 returns touch y minus this */
+    short touchTop;                    /* 0x12 GetTouchYInMusicWidget returns touch y minus this */
     short x;                           /* 0x14 */
     short y;                           /* 0x16 */
     unsigned char pad18[0x1E - 0x18];
@@ -245,7 +245,7 @@ typedef struct MusicImage {
 } MusicImage;
 MUSIC_EDITOR_FIELD(MusicImage, size, 0x08);
 
-/* An 8-byte sound handle (DestroySoundHandle). */
+/* An 8-byte sound handle (DestructSoundPlayer). */
 typedef struct MusicSound {
     unsigned char bytes[8];
 } MusicSound;
@@ -499,7 +499,7 @@ typedef char music_menu_control_size_check[sizeof(MusicMenuControl) == 0xD8 ? 1 
 
 /* The instrument, volume and pan picker panel (0x828C bytes) of both
  * scenes, built by ConstructSoundMenuControl_021de6f0 and freed by
- * DestructInstrumentPickerPanel. Each MusicWidgetList is followed by its
+ * DestructInstrumentPicker. Each MusicWidgetList is followed by its
  * widgets: list380 / widgets458 are the melodic page (shown while track is
  * not 4), list3DD8 / widgets3EB0 the rhythm page. Instruments are
  * group * 8 + item: 6 groups of 8. */
@@ -649,7 +649,7 @@ typedef struct NoteEditor {
     int handles24D8[2];
     int values24E0[2];                   /* 0x24E0 cleared by the constructor */
     /* 0x24E8 Built with ConstructTilemap, freed with
-     * ReleaseTileBuffer ([0]-[2]). [0] and [1] are the prompt window
+     * ReleaseTilemapCells ([0]-[2]). [0] and [1] are the prompt window
      * frames; [3]/[6] are the melodic score backgrounds, [4]/[7] the rhythm
      * ones (LoadScoreBackgroundForTrack); [11] the tilemap that
      * CopyTilemapRectangle fills for the microphone tool. */
@@ -818,12 +818,12 @@ typedef struct NoteEditor {
     int selectFirstStep;                 /* 0x2BF1C */
     int selectEndStep;                   /* 0x2BF20 exclusive */
     unsigned char audioStream[0x2BF78 - 0x2BF24];   /* 0x2BF24 InitAudioStreamFields */
-    /* 0x2BF78 ConstructWaveChannel / DestructMicInput / OpenFileOrPanic;
-     * StopSoundStreamIfActive and StartSoundStreamIfInactive take it. */
+    /* 0x2BF78 ConstructMicInput / DestructMicInput / StopMicInput;
+     * StopMicInputSampling and StartMicInputSampling take it. */
     unsigned char micInput[0x2CFB0 - 0x2BF78];
     signed char value2CFB0;              /* 0x2CFB0 the constructor sets -1 */
     unsigned char pad2CFB1[3];
-    /* 0x2CFB4 Freed by DestructSoundTransferPanel; ComposeAndRefreshMusicTrack
+    /* 0x2CFB4 Freed by DestructSongGenerator; ComposeAndRefreshMusicTrack
      * hands it to ComposeSongWithCurrentSettings. */
     SongGeneratorPanel generator;
     unsigned char list174E4Visible;      /* 0x30544 SetSoundPanelVisible stores it and shows list174E4 with it; read unsigned */
@@ -1017,7 +1017,7 @@ typedef struct ArrangementScene {
     MusicWidgetList panPickerList;       /* 0x1B02C pan picker */
     MusicWidget panPicker[8];            /* 0x1B104 [5] moves to the chosen option */
     /* 0x1BC84 ConstructDisplayFade; the destructor frees its member at
-     * 0x1BCA8 (DestroyMemberAt20). */
+     * 0x1BCA8 (DestructMotion). */
     unsigned char listControl[0x1BD44 - 0x1BC84];
     MusicSound sound1BD44;
     unsigned char pad1BD4C[4];

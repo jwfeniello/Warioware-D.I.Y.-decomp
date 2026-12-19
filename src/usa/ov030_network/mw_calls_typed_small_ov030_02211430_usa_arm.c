@@ -1,14 +1,21 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWC_Http_Abort ov030_02211430_usa_call
+#define DWCi_Http_InitCpsSocket ov030_02211504_usa_call
+#define DWCi_Http_CPSCallback ov030_02211d58_usa_body
+#define DWC_Free ov030_02215c0c_usa_call
+#define DWCi_IsError target_02215b50
 #define Strlen_020ab40c target_020ab40c
 #define OS_LockMutex target_02093be4
 #define OS_UnlockMutex target_02093c68
 #define MI_CpuFill8 target_0209561c
+#define OS_SNPrintf target_02092cfc
 #define OS_CreateThread target_02093140
 #define WakeThreadIfNotDone target_020933e0
 #define OS_IsThreadTerminated target_02093410
-#define WakeThreadLocked target_020934dc
+#define OS_WakeupThreadDirect target_020934dc
 #define strcpy target_020ab428
-#define StrChr target_020ab6b8
+#define strchr target_020ab6b8
+#define DWC_Http_GetResult target_022123ec
 #define SvlProcess target_02213d40
 /* NAMES END */
 typedef unsigned int u32;
@@ -19,21 +26,21 @@ typedef unsigned char u8;
 typedef signed char s8;
 
 extern int target_0207df38();
-extern int target_02092cfc();
+extern int OS_SNPrintf();
 extern int OS_CreateThread();
 extern int WakeThreadIfNotDone();
 extern int OS_IsThreadTerminated();
-extern int WakeThreadLocked();
+extern int OS_WakeupThreadDirect();
 extern int OS_LockMutex();
 extern int OS_UnlockMutex();
 extern int MI_CpuFill8();
 extern int Strlen_020ab40c();
 extern int strcpy();
-extern int StrChr();
-extern int target_022123ec();
+extern int strchr();
+extern int DWC_Http_GetResult();
 extern int target_02213a8c();
 extern int SvlProcess();
-extern int target_02215b50();
+extern int DWCi_IsError();
 extern int target_02215b84();
 extern int target_02216ca8();
 extern int target_02248e94();
@@ -43,7 +50,7 @@ extern int target_02249e18();
 extern int target_0224a0dc();
 extern int target_0224a2a0();
 
-int  ov030_02211430_usa_call(int a1)
+int  DWC_Http_Abort(int a1)
 {
   int result;
 
@@ -60,7 +67,7 @@ int  ov030_02211430_usa_call(int a1)
   return result;
 }
 
-int  ov030_02211504_usa_call(u32 *a1)
+int  DWCi_Http_InitCpsSocket(u32 *a1)
 {
   int v2;
 
@@ -73,7 +80,7 @@ int  ov030_02211504_usa_call(u32 *a1)
   return target_0207df38(a1 + 1102);
 }
 
-unsigned int  ov030_02211d58_usa_body(unsigned int result)
+unsigned int  DWCi_Http_CPSCallback(unsigned int result)
 {
   if ( (result & 0x8000) != 0 )
     result &= ~0x8000u;
@@ -84,7 +91,7 @@ int  ov030_02212498_usa_call(int a1, int a2, int a3, int a4)
 {
   int v6;
 
-  v6 = target_022123ec(a1, a2);
+  v6 = DWC_Http_GetResult(a1, a2);
   if ( v6 == 0 )
     return 0;
   if ( Strlen_020ab40c() >= a4 )
@@ -124,7 +131,7 @@ int ov030_022127f8_usa_call()
       *(u32 *)0x2252768u + 4096,
       4096,
       16);
-    return WakeThreadLocked(*(u32 *)0x2252768u + 4380);
+    return OS_WakeupThreadDirect(*(u32 *)0x2252768u + 4380);
   }
   return result;
 }
@@ -163,7 +170,7 @@ int  ov030_02215ba4_usa_call(int a1)
   return *(u32 *)(target_02215b84(a1) + 4);
 }
 
-int  ov030_02215c0c_usa_call(int result, int a2)
+int  DWC_Free(int result, int a2)
 {
   int v2;
   int v3;
@@ -189,7 +196,7 @@ int ov030_022166dc_usa_call()
 
 int  ov030_02216b88_usa_call(int a1, int a2, int a3)
 {
-  if ( target_02215b50() )
+  if ( DWCi_IsError() )
     return 0;
   else
     return target_02248e94(a1, a2, a3);
@@ -197,7 +204,7 @@ int  ov030_02216b88_usa_call(int a1, int a2, int a3)
 
 int  ov030_02216bbc_usa_call(int a1)
 {
-  if ( target_02215b50() )
+  if ( DWCi_IsError() )
     return 0;
   else
     return target_02249d9c(a1);
@@ -205,7 +212,7 @@ int  ov030_02216bbc_usa_call(int a1)
 
 int  ov030_02216be0_usa_call(int a1, int a2, int a3)
 {
-  if ( target_02215b50() )
+  if ( DWCi_IsError() )
     return 0;
   MI_CpuFill8(a1, 0, 176 * a3);
   return target_02249e18(a1, a2, a3);
@@ -213,7 +220,7 @@ int  ov030_02216be0_usa_call(int a1, int a2, int a3)
 
 int  ov030_02216c28_usa_call(int a1, int a2, int a3)
 {
-  if ( target_02215b50() )
+  if ( DWCi_IsError() )
     return 0;
   else
     return target_0224a0dc(a1, a2, a3, 0);
@@ -221,7 +228,7 @@ int  ov030_02216c28_usa_call(int a1, int a2, int a3)
 
 int ov030_02216c60_usa_call()
 {
-  if ( target_02215b50() )
+  if ( DWCi_IsError() )
     return 0;
   else
     return target_0224944c();
@@ -229,7 +236,7 @@ int ov030_02216c60_usa_call()
 
 int  ov030_02216c7c_usa_call(int a1, int a2)
 {
-  if ( target_02215b50() )
+  if ( DWCi_IsError() )
     return 0;
   else
     return target_0224a2a0(a1, a2);
@@ -237,7 +244,7 @@ int  ov030_02216c7c_usa_call(int a1, int a2)
 
 int  ov030_02216ca8_usa_call(int a1, int a2, int a3, int a4)
 {
-  target_02092cfc(a3, 4096, 0x2250814u, a4, a1, a4, a2);
+  OS_SNPrintf(a3, 4096, 0x2250814u, a4, a1, a4, a2);
   return Strlen_020ab40c(a3);
 }
 
@@ -245,7 +252,7 @@ int  ov030_02216ce0_usa_call(int a1, int a2, int a3, int a4)
 {
   int v8;
 
-  v8 = StrChr(a3, 0);
+  v8 = strchr(a3, 0);
   target_02216ca8(a1, a2, v8, a4);
   return Strlen_020ab40c(a3);
 }

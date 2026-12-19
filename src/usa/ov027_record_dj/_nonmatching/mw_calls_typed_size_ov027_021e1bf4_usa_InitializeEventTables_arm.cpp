@@ -20,6 +20,10 @@ extern Callback gRecordDjPatternLayout[];
 extern Callback gRecordDjControlLayout[];
 }
 
+/* Static initializer of the overlay: stores the press and other handlers of
+ * the record DJ's buttons in their layout records. They are members of the
+ * scene (entries of its handler table), so the compiler fills them in at
+ * start-up, with the adjustment of the control inside the scene. */
 extern "C" void __sinit_ov027_021e1bf4() {
   Callback action0 = gRecordDjCallbacks[38];
   action0.encodedThisAdjustment += -112;

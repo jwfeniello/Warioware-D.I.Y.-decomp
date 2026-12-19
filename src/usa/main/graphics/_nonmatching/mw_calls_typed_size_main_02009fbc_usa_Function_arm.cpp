@@ -35,6 +35,8 @@ extern "C" u8 gOamSystem[];
 extern "C" u8 gOamManagers[];
 extern "C" s32 gOamEntryCounts[];
 
+/* Adds the image's `attributes` (0x9C: tile, priority, palette) to attribute
+ * 2 of an OAM entry, each field on its own. */
 inline void adjust1(u8 *self, u32 *e) {
   u32 w = e[1];
   u32 a = U16(self, 0x9c);
@@ -48,6 +50,8 @@ inline void adjust1(u8 *self, u32 *e) {
   e[1] = w;
 }
 
+/* Adds the image's `attributes0` (0x9E: size bits, OBJ mode) to attributes 0
+ * and 1 of an OAM entry; returns the new word without storing the mode. */
 inline u32 adjust0(u8 *self, u32 *e) {
   u32 w = e[0];
   u32 a = U16(self, 0x9e);
@@ -58,6 +62,14 @@ inline u32 adjust0(u8 *self, u32 *e) {
   return w;
 }
 
+/* Draws a sprite image (SpriteImage) on one engine, `yoff` pixels lower:
+ * turns the cell it shows into OAM entries and enters them in the engine's
+ * OAM manager (`flags` & 0x10 main, else sub), last entry first, with the
+ * image's priority. The animation's own offset, rotation and scale (words
+ * at 0x60-0x6C) are added; if they are not neutral, or the image is affine,
+ * the entries go through the affine matrix, otherwise each entry's y is
+ * worked out here and those off the screen are left out. Hidden images
+ * (negative cell or sequence) draw nothing. */
 extern "C" void DrawSpriteImageOnScreen(u8 *self, int flags, int yoff) {
   u32 buf[0x100];
   s32 m[4];

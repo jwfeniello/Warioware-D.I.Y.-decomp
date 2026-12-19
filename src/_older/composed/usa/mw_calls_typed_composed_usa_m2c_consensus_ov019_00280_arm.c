@@ -2,7 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GetEditorModePanel ov019_022059e8_usa_m2c_consensus_composed
 #define ReadRuleBits target_0202d690
-#define ClampUnsigned_021e389c target_021e389c
+#define ClampRuleValue target_021e389c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -10,7 +10,7 @@ typedef int s32;
 #define NULL 0
 
 u32 ReadRuleBits();
-u32 ClampUnsigned_021e389c();
+u32 ClampRuleValue();
 
 /* Returns the panel shown in the current state, or NULL. In state 17 the
  * panel depends on bits 4-11 of the condition being edited, clamped to 0-1:
@@ -49,7 +49,7 @@ void * GetEditorModePanel(MicrogameEditor *editor) {
     case 16:
         return &editor->rowPanel;
     case 17:
-        if (ClampUnsigned_021e389c(ReadRuleBits((s32) &editor->editingRule.conditions[editor->conditionIndex], 4, 8), 0U, 1U) == 0) {
+        if (ClampRuleValue(ReadRuleBits((s32) &editor->editingRule.conditions[editor->conditionIndex], 4, 8), 0U, 1U) == 0) {
             panel = &editor->timePanel;
         } else {
             panel = &editor->timeRangePanel;

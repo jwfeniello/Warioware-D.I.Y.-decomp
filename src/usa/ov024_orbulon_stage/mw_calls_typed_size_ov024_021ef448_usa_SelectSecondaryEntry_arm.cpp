@@ -2,7 +2,7 @@
 #define SetOrbulonDemoSubBg1 ov024_021ef448_usa_SelectSecondaryEntry
 #define QueueCanvasToVram target_01ff87cc
 #define gScreens target_020c94f4
-#define LoadTileResourceAt target_02008fac
+#define CopyWholeTilemap target_02008fac
 #define gSubBg1 target_021a0b34
 /* NAMES END */
 #include "wwdiy/orbulon_stage.h"
@@ -21,5 +21,5 @@ extern "C" void SetOrbulonDemoSubBg1(OrbulonStage *stage, int picture) {
   }
   SUB_LAYERS = SUB_LAYERS | SCREEN_LAYER_BG1;
   QueueCanvasToVram(&stage->demoImages[gOrbulonDemoImages[picture]], TARGET_SUB_BG1, 0);
-  LoadTileResourceAt(&gSubBg1, 0, &stage->demoScreens[picture]);
+  CopyWholeTilemap(&gSubBg1, 0, &stage->demoScreens[picture]);
 }

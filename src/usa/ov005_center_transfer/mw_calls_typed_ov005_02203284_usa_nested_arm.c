@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartPackThread ov005_02203284_usa_nested
 #define OS_CreateThread target_02093140
-#define WakeThreadLocked target_020934dc
+#define OS_WakeupThreadDirect target_020934dc
 #define IsPacking target_02203400
 #define PackThreadMain target_022032f0
 #define StopPackThread target_02203438
@@ -13,7 +13,7 @@
 #define PACK_STACK 0x4B27C
 #define PACK_THREAD_PRIORITY 0x1E
 int OS_CreateThread(void *thread, int *entry, int argument, void *stackTop, int stackSize, int priority);
-int WakeThreadLocked(void *thread);
+int OS_WakeupThreadDirect(void *thread);
 int IsPacking(CenterScene *);
 void PackThreadMain(void *);
 void StopPackThread(CenterScene *);
@@ -32,5 +32,5 @@ void StartPackThread(void *scene) {
     stackSize = CENTER_PACK_STACK_SIZE;
     priority = PACK_THREAD_PRIORITY;
     OS_CreateThread(scene + PACK_THREAD, (int *) PackThreadMain, (int) scene, ((unsigned char *)((unsigned char *)&((struct SceneWithStack *)scene)->stack + CENTER_PACK_STACK_SIZE)), stackSize, priority);
-    WakeThreadLocked(scene + PACK_THREAD);
+    OS_WakeupThreadDirect(scene + PACK_THREAD);
 }

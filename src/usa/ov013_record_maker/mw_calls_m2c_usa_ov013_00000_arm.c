@@ -20,7 +20,7 @@ extern int target_021b5d24;
 /* Runs when the saving window of "Save?" before quitting is done
  * (HOME_HANDLER_SAVED_LEAVE): hides the window, fades the screen out to
  * leave it (FadeOutRecordHome), calls UpdateSavedCreationCopy with
- * data_021b5d24 and clears the busy flag. */
+ * gWorkCreation and clears the busy flag. */
 void RestoreSaveDataAndExit(RecordHome *home) {
     CancelPromptWindow();
     FadeOutRecordHome(home);

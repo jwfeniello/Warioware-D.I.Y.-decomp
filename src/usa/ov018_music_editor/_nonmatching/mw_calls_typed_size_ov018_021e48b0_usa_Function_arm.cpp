@@ -4,7 +4,8 @@
 #define SetEntryAnimation target_02011960
 #define GetDisplayChild target_0201168c
 #define LoadUpperScoreBackground target_021ea640
-#define SetPromptTextFromTable target_02037cb4
+#define ApplyNoteEditorTool_data_021fcef8 target_021fcef8
+#define ShowDefaultButtonHint target_02037cb4
 #define InitTempoTiming target_020346e8
 #define UpdatePlayheadSprites target_021eb160
 #define HandleNoteEditorStopButton target_021e5240
@@ -12,12 +13,15 @@
 #define gNoCallback target_020bfc00
 #define gSound target_020ca010
 #define gLid target_021a2b3c
+#define gMusicEditOption target_021a2c40
 #define gMusicEditTrack target_021a2c48
-#define LoadResourceAtOffset target_02037c4c
+#define ApplyNoteEditorTool_data_02208198 target_02208198
+#define gNoteEditorCallbacks target_02207820
+#define SetDefaultBarTextFromButton target_02037c4c
 #define PlaySoundEffect target_02005ba4
 #define StartWidgetMotionPath target_02037d88
 #define ConfigureScoreWindow target_021ea214
-#define StopSoundStreamIfActive target_020183dc
+#define StopMicInputSampling target_020183dc
 #define SetMasterVolume target_0200620c
 #define ClearMotion target_0200d814
 #define PositionScrollWidget_021e9894 target_021e9894
@@ -32,26 +36,26 @@ typedef short s16;
 
 struct Self;
 extern "C" {
-extern s16 target_021fcef8[];
+extern s16 ApplyNoteEditorTool_data_021fcef8[];
 extern u8 target_021fb398[];
 extern u32 gNoCallback[];
 extern u8 gSound[];
 extern u8 gLid[];
-extern s32 target_021a2c40;
+extern s32 gMusicEditOption;
 extern s32 gMusicEditTrack;
-extern u8 target_02208198[];
+extern u8 ApplyNoteEditorTool_data_02208198[];
 extern u8 target_02207dc4[];
-extern u8 target_02207820[];
+extern u8 gNoteEditorCallbacks[];
 s32 GetDisplayChild(void *p, int idx);
-void SetPromptTextFromTable(Self *self, int v, int z);
-void LoadResourceAtOffset(Self *self, int v, int z);
+void ShowDefaultButtonHint(Self *self, int v, int z);
+void SetDefaultBarTextFromButton(Self *self, int v, int z);
 void PlaySoundEffect(void *p, int v);
 void SetEntryAnimation(void *p, int a, int b);
 void StartWidgetMotionPath(void *p, s16 a, s16 b, s16 c, int d, int e);
 void SetControlVisibility(void *p, int on);
 void ConfigureScoreWindow(Self *self);
 void InitTempoTiming(void *p, int v);
-void StopSoundStreamIfActive(void *p);
+void StopMicInputSampling(void *p);
 void SetMasterVolume(void *p, int a, int b);
 void UpdatePlayheadSprites(Self *self);
 void HandleNoteEditorStopButton(Self *self, void *p);
@@ -165,10 +169,10 @@ extern "C" void ApplyNoteEditorTool(Self *self)
     if (self->choice == 2)
         entry = GetDisplayChild(A(0x2ca4), self->choice2);
     if (self->editMode != 2) {
-        SetPromptTextFromTable(self, entry, 0);
+        ShowDefaultButtonHint(self, entry, 0);
         self->editMode = 0;
     } else {
-        LoadResourceAtOffset(self, entry, 0);
+        SetDefaultBarTextFromButton(self, entry, 0);
     }
     PlaySoundEffect(A(0x2347c), 5);
     SetEntryAnimation(A(0x342c), 0, 0);
@@ -176,7 +180,7 @@ extern "C" void ApplyNoteEditorTool(Self *self)
     StartWidgetMotionPath(A(0x2207c), ((s16 *)(target_021fb398 + self->choice * 64))[4],
                                 ((s16 *)(target_021fb398 + self->choice * 64))[1],
                                 (s16)(((s16 *)(target_021fb398 + self->choice * 64))[2] + 0xc0),
-                                target_021fcef8[1], target_021fcef8[2]);
+                                ApplyNoteEditorTool_data_021fcef8[1], ApplyNoteEditorTool_data_021fcef8[2]);
     }
     self->fl3fd8.on = 0;
     self->fl4148.on = 0;
@@ -202,15 +206,15 @@ extern "C" void ApplyNoteEditorTool(Self *self)
 
     if (self->mode == 3) {
         InitTempoTiming(A(0x2be4c), 0);
-        StopSoundStreamIfActive(A(0x2bf78));
+        StopMicInputSampling(A(0x2bf78));
         SetMasterVolume(gSound, 0x7f, 1);
         gLid[5] &= ~0x20;
-        SetEntryAnimation(A(0x64f4), 0, target_021a2c40 == 1 ? 3 : 0);
+        SetEntryAnimation(A(0x64f4), 0, gMusicEditOption == 1 ? 3 : 0);
         UpdatePlayheadSprites(self);
         if ((u32)(self->f2b740 - 1) <= 1)
             HandleNoteEditorStopButton(self, A(0x44d4));
         SetSpriteAnimationIndex(A(0x470c), 0xdd);
-        self->table = target_02208198;
+        self->table = ApplyNoteEditorTool_data_02208198;
         LoadUpperScoreBackground(self);
     }
 
@@ -237,14 +241,14 @@ extern "C" void ApplyNoteEditorTool(Self *self)
         UpdatePlayheadSprites(self);
         if ((u32)(self->f2b740 - 1) <= 1)
             HandleNoteEditorStopButton(self, A(0x44d4));
-        SetPromptTextFromTable(self, entry, 0);
+        ShowDefaultButtonHint(self, entry, 0);
         self->table = target_02207dc4;
         SetEntryAnimation(A(0x4644), 2, 0);
         SetControlVisibility(self->panels[0].b, 0);
         LoadUpperScoreBackground(self);
         self->f44 = 0;
         {
-        Callback cb = *(Callback *)(target_02207820 + 0x398);
+        Callback cb = *(Callback *)(gNoteEditorCallbacks + 0x398);
         cb.words[1] -= 0x70;
         self->callback = cb;
         }

@@ -2,7 +2,7 @@
 #define LoadOamToSub main_02088a1c_usa_m2c
 #define CallFindBlockABNKAndInit main_02088218_usa_m2c
 #define SetField1CAndUpdate main_02088a0c_usa_m2c
-#define CallOnField08 main_020883ac_usa_m2c
+#define UnPackExtendedData_ main_020883ac_usa_m2c
 #define GetArrayElement16 main_02088374_usa_m2c
 #define ApplyUpdateFlags main_02088110_usa_m2c
 #define CallWithOamOffset main_02088a30_usa_m2c
@@ -12,6 +12,8 @@
 #define ResetStreamPosition_02088058 target_02088058
 #define PropagateFieldToList target_0208806c
 #define FindBlockABNKAndInit target_020881dc
+#define NNSi_G2dUnpackUserExCellAttrBank target_0208861c
+#define NNS_G2dResetAnimCtrlState target_020889ac
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -23,8 +25,8 @@ typedef s32 M2C_UNK;
  ResetStreamPosition_02088058();
  PropagateFieldToList();
  FindBlockABNKAndInit();
- target_0208861c();
- target_020889ac();
+ NNSi_G2dUnpackUserExCellAttrBank();
+ NNS_G2dResetAnimCtrlState();
  CopyHalfwords();
 
 void LoadOamToSub(M2C_UNK arg0, s32 arg1) {
@@ -37,11 +39,11 @@ void CallFindBlockABNKAndInit(void) {
 
 void SetField1CAndUpdate(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
-    target_020889ac();
+    NNS_G2dResetAnimCtrlState();
 }
 
-void CallOnField08(s32 arg0) {
-    target_0208861c(arg0 + 8);
+void UnPackExtendedData_(s32 arg0) {
+    NNSi_G2dUnpackUserExCellAttrBank(arg0 + 8);
 }
 
 s32 GetArrayElement16(void *arg0, u32 arg1) {

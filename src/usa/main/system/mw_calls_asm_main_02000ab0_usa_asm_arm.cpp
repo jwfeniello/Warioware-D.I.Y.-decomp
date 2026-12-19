@@ -6,6 +6,10 @@ extern unsigned char target_027e0021[];
 extern unsigned char target_027ff017[];
 }
 
+// Sets the CP15 registers up: caches and tightly coupled memories off and empty,
+// the eight protection regions (I/O, main memory, the memory shared with the ARM7,
+// card, DTCM, ITCM, BIOS, system area) with their cache and access settings, the
+// places of ITCM and DTCM, then everything on.
 extern "C" asm void main_02000ab0_usa_asm(void) {
     mrc p15, 0, r0, c1, c0, 0
     ldr r1, =0xf9005

@@ -19,7 +19,7 @@ extern void RaiseMpError();
 
 /* Starts measuring how busy the next allowed channel from *channel on is
  * (advancing *channel to it), for 30 ms with CCA mode 3 and ED threshold
- * 17; the result goes to Wireless_HandleChannelEvent (0x0201fc64, passed
+ * 17; the result goes to Wireless_OnMeasureChannel (0x0201fc64, passed
  * as a number as matched). Returns 1 when the measurement runs, 0 when no
  * channel is left (*channel > 16) or on an error (MP_ERROR_FATAL when no
  * channel is allowed, MP_ERROR_WM_FAILED when the call fails). */

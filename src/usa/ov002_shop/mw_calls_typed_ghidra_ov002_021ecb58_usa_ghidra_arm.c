@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PlayPreviewDrum ov002_021ecb58_usa_ghidra
-#define GetTrackPitch target_020346b8
+#define GetTrackPitchForPitch target_020346b8
 #define NNS_SndArcPlayerStartSeqArcEx target_0208e9f8
 #define GetTempoRatioForPitch target_02034698
 #define gShopPanByIndex target_021ed434
@@ -19,7 +19,7 @@ typedef unsigned int uint;
 typedef unsigned char byte;
 typedef unsigned short ushort;
 typedef unsigned char undefined;
-extern s32 GetTrackPitch();
+extern s32 GetTrackPitchForPitch();
 extern s32 NNS_SndArcPlayerStartSeqArcEx();
 extern u16 GetTempoRatioForPitch();
 extern u8 gShopPanByIndex[];   /* pan by index, {-64, -32, 0, 32, 64} */
@@ -57,7 +57,7 @@ void PlayPreviewDrum(undefined *scene,undefined *song,undefined *pattern,int pla
   else {
     bpm = (uint)(byte)song[1] * 10 + 0x3c;
   }
-  pitch = GetTrackPitch(bpm,0);
+  pitch = GetTrackPitchForPitch(bpm,0);
   scale = GetTempoRatioForPitch(bpm,0);
   NNS_SndPlayerSetTempoRatio(DRUM_HANDLE(scene),(uint)scale);
   NNS_SndPlayerSetTrackPitch(DRUM_HANDLE(scene),0xffff,pitch);

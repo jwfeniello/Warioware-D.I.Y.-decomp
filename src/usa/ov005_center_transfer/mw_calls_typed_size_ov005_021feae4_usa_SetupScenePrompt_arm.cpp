@@ -9,11 +9,12 @@
 #define ShowWindowText target_021fcb2c
 #define WatchLink target_021fff34
 #define ShowPromptSingleA target_02038514
+#define ShowRefusedByPartner_data_022050d0 target_022050d0
 /* NAMES END */
 #include "wwdiy/center_exchange.h"
 
 /* Entries of the callback table, by number. */
-#define gStep38DoNothing target_022050d0
+#define gStep38DoNothing ShowRefusedByPartner_data_022050d0
 class Receiver;
 typedef void (Receiver::*Callback)();
 extern "C" {

@@ -1,14 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RegisterChannelItem main_020199fc_usa_RegisterChannelItem
 #define MpAssertFailed target_0201856c
-#define GetActiveChannelMask_0201996c target_0201996c
+#define GetMpPeerMask target_0201996c
 #define SetMpHandleRegistered target_02018774
 /* NAMES END */
 #include "wwdiy/multiplayer.h"
 extern "C" {
 void MpAssertFailed(int line);
 /* AIDs of the connected peers; without includeSelf, not the local AID */
-unsigned GetActiveChannelMask_0201996c(MpSRMgr *, int includeSelf);
+unsigned GetMpPeerMask(MpSRMgr *, int includeSelf);
 void SetMpHandleRegistered(MpSendHandle *, int registered);
 }
 
@@ -48,7 +48,7 @@ extern "C" int RegisterChannelItem(MpSRMgr *manager, MpSendHandle *sender) {
         break;
     }
   }
-  sender->base.doneMask |= ~GetActiveChannelMask_0201996c(manager, 0);
+  sender->base.doneMask |= ~GetMpPeerMask(manager, 0);
   for (int i = 0; i < MP_MAX_HANDLES; ++i)
     if (!manager->senders[i]) {
       manager->senders[i] = sender;

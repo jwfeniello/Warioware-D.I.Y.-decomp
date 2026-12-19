@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateStaffTarget ov011_021e0b74_usa_Function
-#define SetAnimationIfChanged target_0200aa6c
+#define SetSpriteAnimationIfChanged target_0200aa6c
 #define LinearInterpolate target_0200c4b8
 #define gTouchInput target_020c97d8
 #define PlaySoundEffect target_02005ba4
@@ -10,7 +10,7 @@
 #define MoveLoneTarget target_021e1c88
 #define GlideLoneTargetToCenter target_021e1fd0
 #define PositionStaffTargetSprites target_021e13f0
-#define IsTouchDown target_020059d8
+#define WasTouchPressed target_020059d8
 #define SetControlVisibility target_0200ea20
 #define ShowStaffScore target_021e16f4
 #define AimLoneTargetAtCenter target_021e1f7c
@@ -24,7 +24,7 @@ typedef unsigned short u16;
 
 extern "C" {
 extern u8 gTouchInput[];
-void SetAnimationIfChanged(u8 *, int);
+void SetSpriteAnimationIfChanged(u8 *, int);
 void SetSpriteAnimationIndex(u8 *, int);
 int LinearInterpolate(int, int, int, int, int);
 void StartLoneTargetMotion(StaffRoll *, int);
@@ -32,7 +32,7 @@ void MoveLoneTarget(StaffRoll *, int);
 void GlideLoneTargetToCenter(StaffRoll *, int);
 void PositionStaffTargetSprites(StaffRoll *, int, int, int);
 /* Nonzero on the frame the screen is touched, probably. */
-int IsTouchDown(void *);
+int WasTouchPressed(void *);
 /* The touch position: x, y. */
 u16 *GetTouchPosition(void *);
 void PlaySoundEffect(u8 *, int);
@@ -83,9 +83,9 @@ extern "C" void UpdateStaffTarget(StaffRoll *scene, int i) {
     if (target->hitsLeft) {
         if (target->kind == STAFF_KIND_GUARDED && target->timer < target->stayFrames - STAFF_LEAVE_WARNING) {
             if (target->frames % STAFF_GUARDED_PERIOD < 30)
-                SetAnimationIfChanged(IMAGE(i), STAFF_ANIM_CREATURE + STAFF_KIND_GUARDED);
+                SetSpriteAnimationIfChanged(IMAGE(i), STAFF_ANIM_CREATURE + STAFF_KIND_GUARDED);
             else
-                SetAnimationIfChanged(IMAGE(i), STAFF_ANIM_GUARDED_OPEN);
+                SetSpriteAnimationIfChanged(IMAGE(i), STAFF_ANIM_GUARDED_OPEN);
         }
         if (target->state == STAFF_TARGET_STAY && target->timer < target->stayFrames - STAFF_LEAVE_WARNING) {
             target->angle += 0x400;
@@ -129,7 +129,7 @@ extern "C" void UpdateStaffTarget(StaffRoll *scene, int i) {
         if (target->hitsLeft) {
             int timer = ++target->timer;
             if (timer >= target->stayFrames - STAFF_LEAVE_WARNING)
-                SetAnimationIfChanged(IMAGE(i), (short)(target->kind + STAFF_ANIM_CREATURE_LEAVING));
+                SetSpriteAnimationIfChanged(IMAGE(i), (short)(target->kind + STAFF_ANIM_CREATURE_LEAVING));
             if (target->timer >= target->stayFrames) {
                 target->state = STAFF_TARGET_LEAVE;
                 target->timer = 0;
@@ -151,13 +151,13 @@ extern "C" void UpdateStaffTarget(StaffRoll *scene, int i) {
                 target->y = LinearInterpolate(target->timer, 0, target->leaveFrames, target->restY, target->endY);
             }
         } else {
-            SetAnimationIfChanged(IMAGE(STAFF_PLATE(i)), (short)(target->kind % 5 + STAFF_ANIM_PLATE_LEAVING));
+            SetSpriteAnimationIfChanged(IMAGE(STAFF_PLATE(i)), (short)(target->kind % 5 + STAFF_ANIM_PLATE_LEAVING));
         }
         break;
     }
 
     PositionStaffTargetSprites(scene, i, target->x, (short)target->y);
-    if (!IsTouchDown(gTouchInput))
+    if (!WasTouchPressed(gTouchInput))
         return;
     if (scene->sequence.time > STAFF_TOUCH_TIME)
         return;

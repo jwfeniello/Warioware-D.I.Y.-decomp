@@ -1,18 +1,16 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CheckAndResetState main_02025d84_usa_call
+#define FinishStorageStart main_02025d84_usa_call
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/transfer_calls.h"
 
-int  CheckAndResetState(int a1, int a2)
+/* The end of every storage request routine: whether the request, whose
+ * start returned `error`, is under way. If not, there is no storage call
+ * and the failure is kept for the game. */
+int FinishStorageStart(TransferWorker *worker, int error)
 {
-  if ( a2 == 0 )
+  if (error == 0)
     return 1;
-  *(u32 *)(a1 + 4080) = 0;
-  *(u8 *)(a1 + 4084) = 1;
+  worker->storageCall = TRANSFER_STORAGE_IDLE;
+  worker->storageFailed = 1;
   return 0;
 }

@@ -24,7 +24,7 @@
 #define SetEntryAnimation target_02011960
 #define UploadTileLayer target_02016860
 #define DrawSpriteText_0203753c target_0203753c
-#define SetPromptTextImmediate target_02039814
+#define ShowBarTextThenDefault target_02039814
 #define gBgLayers target_021a0ad0
 #define LoadCanvasCharFileWithFormat target_01ff8540
 #define LoadObjCharFile target_0200aff0
@@ -63,19 +63,38 @@
 #define gSubBg3 target_021a0b5c
 #define gSaveManagerHigh target_021cad24
 #define gTutorialScript target_021cc990
+#define InitGraphicsEditorScene_data_021ff968 target_021ff968
+#define InitGraphicsEditorScene_data_022007f8 target_022007f8
+#define InitGraphicsEditorScene_data_02200a68 target_02200a68
+#define InitGraphicsEditorScene_data_02200d28 target_02200d28
 #define gPaintScreenCallbacks target_02202600
+#define str_Menu_GTG_ov017 target_022052c4
+#define str_GTGEB_NCGR_P target_022052d0
+#define str_GTGEB_NCLR_ov017 target_022052e0
+#define str_GTGEO_NCLR target_022052ec
+#define str_GTGEB_NCER_P target_02205318
+#define str_GTGEB_NANR_P target_02205328
+#define str_GTGET_NCER target_02205338
+#define str_GTGET_NANR target_02205344
+#define str_GTGE1_NCER target_02205350
+#define str_GTGE1_NANR target_0220535c
+#define str_GTGEBPaletteIconG_NCGR target_02205390
+#define str_GTGEBPaletteIconM_NCGR target_022053a8
+#define str_Menu_Misc_02205438 target_02205438
+#define str_MBaseBWindow0_NCGR_02205444 target_02205444
+#define str_MBaseOCanvasBg_NCGR_P_02205458 target_02205458
 #define InitCanvasSurface target_01ff82f0
 #define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
-#define DestroySoundHandle target_02005b70
+#define DestructSoundPlayer target_02005b70
 #define PlayMusicOnce target_02005f30
 #define LoadScreenSoundGroup target_0200604c
 #define LoadCharacterGraphicsFile target_020088e0
 #define ResetBackgroundLayers target_02009b20
 #define ResetAllBackgroundLayers target_02009bc8
 #define InitSpriteImage target_02009e34
-#define ApplyIndexedResourceFrame target_0200a9fc
-#define DestroyMemberAt20 target_0200cd04
+#define InitSpriteImageAnimation target_0200a9fc
+#define DestructMotion target_0200cd04
 #define JumpMotionToEnd target_0200d49c
 #define PushMotionKeyframe target_0200d78c
 #define MoveDisplayObjectBy target_0200efac
@@ -88,16 +107,16 @@
 #define StartSceneBase target_0203566c
 #define LoadSceneExtendedPalettes target_02035b5c
 #define InitializePromptTextLayers target_02038e58
-#define ResetPromptText target_02039548
+#define ShowDefaultBarText target_02039548
 #define SetUpSceneBalloon target_02039d9c
 #define IsSaveFlag2ClearOrEditLocked target_02039dbc
-#define HideControlAndRefresh target_02045e50
+#define HideMask target_02045e50
 #define SetUpEventProcSprite target_02046ca8
 #define ResumeTutorialScript target_02046d6c
 #define strcmp target_020ab570
 #define gGraphicsEditAnimation target_021a2c8c
 #define IsGraphicsEditTargetPart target_021e3080
-#define SetSpritePosition_021e30a0 target_021e30a0
+#define MoveGraphicsWidget target_021e30a0
 #define LoadGraphicsEditorResourceSet target_021e48c8
 #define RefreshGraphicsCanvasControls target_021ef030
 #define DrawPatternToolIcon target_021efc38
@@ -116,10 +135,33 @@
 #define UpdateFrameOverlayButton target_021f39f8
 #define UpdateGraphicsMenuObjects target_021f3ae8
 #define SetCanvasFrameSprites target_021f43ec
-#define HideRestrictedGraphicsControls target_021f44c8
+#define HideLockedEditorControls target_021f44c8
 #define LoadRecordBackgroundPart target_021f54bc
 #define LoadRecordFramePart target_021f561c
 #define IsGraphicsEditLocked target_021f5f7c
+#define InitGraphicsEditorScene_data_021ff9a8 target_021ff9a8
+#define InitGraphicsEditorScene_data_021ffe28 target_021ffe28
+#define InitGraphicsEditorScene_data_021fff68 target_021fff68
+#define InitGraphicsEditorScene_data_022000a8 target_022000a8
+#define InitGraphicsEditorScene_data_022001e8 target_022001e8
+#define InitGraphicsEditorScene_data_02200368 target_02200368
+#define InitGraphicsEditorScene_data_022005a8 target_022005a8
+#define str_GTGEOB_NCGR_P target_022052f8
+#define str_GTGEOT_NCGR_P target_02205308
+#define str_GTGEOStampSetM_NCGR target_02205368
+#define str_GTGEOStampSetG_NCGR target_0220537c
+#define str_GTGE0_NSCR target_022053c0
+#define str_GTGE1_NSCR target_022053cc
+#define str_GTGECanvas0_NSCR target_022053d8
+#define str_GTGECanvas1_NSCR target_022053ec
+#define str_GTGECanvas2_NSCR target_02205400
+#define str_GTGECanvas3_NSCR target_02205414
+#define str_GTGEFont_NSCR target_02205428
+#define str_MBaseWindow0_NSCR_02205470 target_02205470
+#define str_MBaseWindow1_NSCR_02205484 target_02205484
+#define str_MBaseWindow2_NSCR_02205498 target_02205498
+#define str_MBasePoint0_NSCR_022054ac target_022054ac
+#define str_MBasePoint1_NSCR_022054c0 target_022054c0
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -141,31 +183,31 @@ extern "C" Unknown target_021a0b20;
 extern "C" Unknown gSubBg3;
 extern "C" Unknown gSaveManagerHigh;
 extern "C" Unknown gTutorialScript;
-extern "C" Unknown target_021ff968;
+extern "C" Unknown InitGraphicsEditorScene_data_021ff968;
 extern "C" Unknown target_021ffa28;
 extern "C" Unknown target_021ffb28;
 extern "C" Unknown target_021ffc28;
 extern "C" Unknown target_021ffd28;
 extern "C" Unknown target_022007f0;
-extern "C" Unknown target_022007f8;
-extern "C" Unknown target_02200a68;
-extern "C" Unknown target_02200d28;
+extern "C" Unknown InitGraphicsEditorScene_data_022007f8;
+extern "C" Unknown InitGraphicsEditorScene_data_02200a68;
+extern "C" Unknown InitGraphicsEditorScene_data_02200d28;
 extern "C" Unknown gPaintScreenCallbacks;
-extern "C" Unknown target_022052c4;  /* Menu/GTG */
-extern "C" Unknown target_022052d0;  /* GTGEB.NCGR.P */
-extern "C" Unknown target_022052e0;  /* GTGEB.NCLR */
-extern "C" Unknown target_022052ec;  /* GTGEO.NCLR */
-extern "C" Unknown target_02205318;  /* GTGEB.NCER.P */
-extern "C" Unknown target_02205328;  /* GTGEB.NANR.P */
-extern "C" Unknown target_02205338;  /* GTGET.NCER */
-extern "C" Unknown target_02205344;  /* GTGET.NANR */
-extern "C" Unknown target_02205350;  /* GTGE1.NCER */
-extern "C" Unknown target_0220535c;  /* GTGE1.NANR */
-extern "C" Unknown target_02205390;  /* GTGEBPaletteIconG.NCGR */
-extern "C" Unknown target_022053a8;  /* GTGEBPaletteIconM.NCGR */
-extern "C" Unknown target_02205438;  /* Menu/Misc */
-extern "C" Unknown target_02205444;  /* MBaseBWindow0.NCGR */
-extern "C" Unknown target_02205458;  /* MBaseOCanvasBg.NCGR.P */
+extern "C" Unknown str_Menu_GTG_ov017;  /* Menu/GTG */
+extern "C" Unknown str_GTGEB_NCGR_P;  /* GTGEB.NCGR.P */
+extern "C" Unknown str_GTGEB_NCLR_ov017;  /* GTGEB.NCLR */
+extern "C" Unknown str_GTGEO_NCLR;  /* GTGEO.NCLR */
+extern "C" Unknown str_GTGEB_NCER_P;  /* GTGEB.NCER.P */
+extern "C" Unknown str_GTGEB_NANR_P;  /* GTGEB.NANR.P */
+extern "C" Unknown str_GTGET_NCER;  /* GTGET.NCER */
+extern "C" Unknown str_GTGET_NANR;  /* GTGET.NANR */
+extern "C" Unknown str_GTGE1_NCER;  /* GTGE1.NCER */
+extern "C" Unknown str_GTGE1_NANR;  /* GTGE1.NANR */
+extern "C" Unknown str_GTGEBPaletteIconG_NCGR;  /* GTGEBPaletteIconG.NCGR */
+extern "C" Unknown str_GTGEBPaletteIconM_NCGR;  /* GTGEBPaletteIconM.NCGR */
+extern "C" Unknown str_Menu_Misc_02205438;  /* Menu/Misc */
+extern "C" Unknown str_MBaseBWindow0_NCGR_02205444;  /* MBaseBWindow0.NCGR */
+extern "C" Unknown str_MBaseOCanvasBg_NCGR_P_02205458;  /* MBaseOCanvasBg.NCGR.P */
 extern "C" s16 gGraphicsLastTool;
 extern "C" s16 gGraphicsEditColor;
 extern "C" s32 InitCanvasSurface(...);
@@ -173,7 +215,7 @@ extern "C" s32 LoadCanvasCharFileWithFormat(...);
 extern "C" s32 SetRomDirectory(...);
 extern "C" s32 ResetScreenSettings(...);
 extern "C" s32 ApplyDisplaySettings(...);
-extern "C" s32 DestroySoundHandle(...);
+extern "C" s32 DestructSoundPlayer(...);
 extern "C" s32 PlayMusicOnce(...);
 extern "C" s32 LoadScreenSoundGroup(...);
 extern "C" s32 LoadPaletteFileForTarget(...);
@@ -186,7 +228,7 @@ extern "C" s32 ResetAllBackgroundLayers(...);
 extern "C" s32 InitSpriteImage(...);
 extern "C" s32 DestructSpriteImage(...);
 extern "C" s32 UpdateSpriteImageMatrix(...);
-extern "C" s32 ApplyIndexedResourceFrame(...);
+extern "C" s32 InitSpriteImageAnimation(...);
 extern "C" s32 SetSpriteAnimationIndex(...);
 extern "C" s32 GetSpriteTileNumber(...);
 extern "C" s32 LoadObjCharFile(...);
@@ -194,7 +236,7 @@ extern "C" s32 LoadCellBankFile(...);
 extern "C" s32 LoadAnimationBankFile(...);
 extern "C" s32 LoadMessageBank(...);
 extern "C" s32 GetMessageString(...);
-extern "C" s32 DestroyMemberAt20(...);
+extern "C" s32 DestructMotion(...);
 extern "C" s32 JumpMotionToEnd(...);
 extern "C" s32 PushShownMotionKeyframe(...);
 extern "C" s32 PushMotionKeyframe(...);
@@ -232,13 +274,13 @@ extern "C" s32 LoadSceneExtendedPalettes(...);
 extern "C" s32 DrawSpriteText_0203753c(...);
 extern "C" s32 DrawSpriteText_020375f0(...);
 extern "C" s32 InitializePromptTextLayers(...);
-extern "C" s32 ResetPromptText(...);
-extern "C" s32 SetPromptTextImmediate(...);
+extern "C" s32 ShowDefaultBarText(...);
+extern "C" s32 ShowBarTextThenDefault(...);
 extern "C" s32 SlideHelpTextOut(...);
 extern "C" s32 FinishHelpTextSlide(...);
 extern "C" s32 SetUpSceneBalloon(...);
 extern "C" s32 IsSaveFlag2ClearOrEditLocked(...);
-extern "C" s32 HideControlAndRefresh(...);
+extern "C" s32 HideMask(...);
 extern "C" s32 SetUpEventProcSprite(...);
 extern "C" s32 ResumeTutorialScript(...);
 extern "C" s32 strcmp(...);
@@ -250,7 +292,7 @@ extern "C" s32 gEditLock;
 extern "C" s32 gGraphicsEditFrame;
 extern "C" s32 gGraphicsEditAnimation;
 extern "C" s32 IsGraphicsEditTargetPart(...);
-extern "C" s32 SetSpritePosition_021e30a0(...);
+extern "C" s32 MoveGraphicsWidget(...);
 extern "C" s32 LoadGraphicsEditorResourceSet(...);
 extern "C" s32 ResetGraphicsCanvasForAssetType(...);
 extern "C" s32 RefreshGraphicsCanvasControls(...);
@@ -270,18 +312,18 @@ extern "C" s32 UpdateFrameAnimationControls(...);
 extern "C" s32 UpdateFrameOverlayButton(...);
 extern "C" s32 UpdateGraphicsMenuObjects(...);
 extern "C" s32 SetCanvasFrameSprites(...);
-extern "C" s32 HideRestrictedGraphicsControls(...);
+extern "C" s32 HideLockedEditorControls(...);
 extern "C" s32 LoadRecordBackgroundPart(...);
 extern "C" s32 LoadRecordFramePart(...);
 extern "C" s32 GetGraphicsEditTargetData(...);
 extern "C" s32 IsGraphicsEditLocked(...);
-extern "C" s32 target_021ff9a8;
-extern "C" s32 target_021ffe28;
-extern "C" s32 target_021fff68;
-extern "C" s32 target_022000a8;
-extern "C" s32 target_022001e8;
-extern "C" s32 target_02200368;
-extern "C" s32 target_022005a8;
+extern "C" s32 InitGraphicsEditorScene_data_021ff9a8;
+extern "C" s32 InitGraphicsEditorScene_data_021ffe28;
+extern "C" s32 InitGraphicsEditorScene_data_021fff68;
+extern "C" s32 InitGraphicsEditorScene_data_022000a8;
+extern "C" s32 InitGraphicsEditorScene_data_022001e8;
+extern "C" s32 InitGraphicsEditorScene_data_02200368;
+extern "C" s32 InitGraphicsEditorScene_data_022005a8;
 extern "C" s32 target_022007e8;
 extern "C" s32 target_0220328c;
 extern "C" s32 target_02203544;
@@ -290,22 +332,22 @@ extern "C" s32 target_02203944;
 extern "C" s32 target_02203d04;
 extern "C" s32 target_02204184;
 extern "C" s32 target_02204984;
-extern "C" s32 target_022052f8;  /* GTGEOB.NCGR.P */
-extern "C" s32 target_02205308;  /* GTGEOT.NCGR.P */
-extern "C" s32 target_02205368;  /* GTGEOStampSetM.NCGR */
-extern "C" s32 target_0220537c;  /* GTGEOStampSetG.NCGR */
-extern "C" s32 target_022053c0;  /* GTGE0.NSCR */
-extern "C" s32 target_022053cc;  /* GTGE1.NSCR */
-extern "C" s32 target_022053d8;  /* GTGECanvas0.NSCR */
-extern "C" s32 target_022053ec;  /* GTGECanvas1.NSCR */
-extern "C" s32 target_02205400;  /* GTGECanvas2.NSCR */
-extern "C" s32 target_02205414;  /* GTGECanvas3.NSCR */
-extern "C" s32 target_02205428;  /* GTGEFont.NSCR */
-extern "C" s32 target_02205470;  /* MBaseWindow0.NSCR */
-extern "C" s32 target_02205484;  /* MBaseWindow1.NSCR */
-extern "C" s32 target_02205498;  /* MBaseWindow2.NSCR */
-extern "C" s32 target_022054ac;  /* MBasePoint0.NSCR */
-extern "C" s32 target_022054c0;  /* MBasePoint1.NSCR */
+extern "C" s32 str_GTGEOB_NCGR_P;  /* GTGEOB.NCGR.P */
+extern "C" s32 str_GTGEOT_NCGR_P;  /* GTGEOT.NCGR.P */
+extern "C" s32 str_GTGEOStampSetM_NCGR;  /* GTGEOStampSetM.NCGR */
+extern "C" s32 str_GTGEOStampSetG_NCGR;  /* GTGEOStampSetG.NCGR */
+extern "C" s32 str_GTGE0_NSCR;  /* GTGE0.NSCR */
+extern "C" s32 str_GTGE1_NSCR;  /* GTGE1.NSCR */
+extern "C" s32 str_GTGECanvas0_NSCR;  /* GTGECanvas0.NSCR */
+extern "C" s32 str_GTGECanvas1_NSCR;  /* GTGECanvas1.NSCR */
+extern "C" s32 str_GTGECanvas2_NSCR;  /* GTGECanvas2.NSCR */
+extern "C" s32 str_GTGECanvas3_NSCR;  /* GTGECanvas3.NSCR */
+extern "C" s32 str_GTGEFont_NSCR;  /* GTGEFont.NSCR */
+extern "C" s32 str_MBaseWindow0_NSCR_02205470;  /* MBaseWindow0.NSCR */
+extern "C" s32 str_MBaseWindow1_NSCR_02205484;  /* MBaseWindow1.NSCR */
+extern "C" s32 str_MBaseWindow2_NSCR_02205498;  /* MBaseWindow2.NSCR */
+extern "C" s32 str_MBasePoint0_NSCR_022054ac;  /* MBasePoint0.NSCR */
+extern "C" s32 str_MBasePoint1_NSCR_022054c0;  /* MBasePoint1.NSCR */
 extern "C" u32 gGraphicsColorPage;
 extern "C" u32 gGraphicsEditObject;
 extern "C" u32 gGraphicsEditTarget;
@@ -568,18 +610,18 @@ extern "C" void InitGraphicsEditorScene(void *scene) {
     ApplyDisplaySettings();
     ResetBackgroundLayers((s32) &gBgLayers);
     ResetAllBackgroundLayers(&gBgLayers);
-    SetRomDirectory((s32) &target_022052c4);
-    LoadCharacterGraphicsFile(0x34, (s32) &target_022052d0, 0, 1);
-    LoadPaletteFileForTarget((s32) &gPalettes, 0x34, (s32) &target_022052e0, 0);
-    LoadPaletteFileForTarget((s32) &gPalettes, 0x38, (s32) &target_022052ec, 0);
-    LoadObjCharFile(0x10, &target_022052f8, 0, 1);
-    LoadObjCharFile(0x20, &target_02205308, 0, 1);
-    *(s32 *)&editor->heap24C8 = LoadCellBankFile((s32) editor->spriteParams, (s32) &target_02205318, 1);
-    *(s32 *)&editor->heap24CC = LoadAnimationBankFile((s32) &editor->spriteParams[1], (s32) &target_02205328, 1);
-    *(s32 *)&editor->heap24D8 = LoadCellBankFile((s32) editor->pad24E0, (s32) &target_02205338, 0);
-    *(s32 *)&editor->heap24DC = LoadAnimationBankFile((s32) &editor->pad24E0[4], (s32) &target_02205344, 0);
-    *(s32 *)&editor->heap24E8 = LoadCellBankFile((s32) editor->pad24F0, (s32) &target_02205350, 0);
-    *(s32 *)&editor->heap24EC = LoadAnimationBankFile((s32) &editor->pad24F0[4], (s32) &target_0220535c, 0);
+    SetRomDirectory((s32) &str_Menu_GTG_ov017);
+    LoadCharacterGraphicsFile(0x34, (s32) &str_GTGEB_NCGR_P, 0, 1);
+    LoadPaletteFileForTarget((s32) &gPalettes, 0x34, (s32) &str_GTGEB_NCLR_ov017, 0);
+    LoadPaletteFileForTarget((s32) &gPalettes, 0x38, (s32) &str_GTGEO_NCLR, 0);
+    LoadObjCharFile(0x10, &str_GTGEOB_NCGR_P, 0, 1);
+    LoadObjCharFile(0x20, &str_GTGEOT_NCGR_P, 0, 1);
+    *(s32 *)&editor->heap24C8 = LoadCellBankFile((s32) editor->spriteParams, (s32) &str_GTGEB_NCER_P, 1);
+    *(s32 *)&editor->heap24CC = LoadAnimationBankFile((s32) &editor->spriteParams[1], (s32) &str_GTGEB_NANR_P, 1);
+    *(s32 *)&editor->heap24D8 = LoadCellBankFile((s32) editor->pad24E0, (s32) &str_GTGET_NCER, 0);
+    *(s32 *)&editor->heap24DC = LoadAnimationBankFile((s32) &editor->pad24E0[4], (s32) &str_GTGET_NANR, 0);
+    *(s32 *)&editor->heap24E8 = LoadCellBankFile((s32) editor->pad24F0, (s32) &str_GTGE1_NCER, 0);
+    *(s32 *)&editor->heap24EC = LoadAnimationBankFile((s32) &editor->pad24F0[4], (s32) &str_GTGE1_NANR, 0);
     ConstructSpriteB((s32) cursorSprite);
     SetSpriteAnimParams(cursorSprite, editor->spriteParams[0], editor->spriteParams[1], 0);
     SetSpriteAnimationIndex(cursorImage, 0x12C);
@@ -589,14 +631,14 @@ extern "C" void InitGraphicsEditorScene(void *scene) {
         isComic = 0;
     }
     if (isComic != 0) {
-        stampFile = &target_02205368;
+        stampFile = &str_GTGEOStampSetM_NCGR;
     } else {
-        stampFile = &target_0220537c;
+        stampFile = &str_GTGEOStampSetG_NCGR;
     }
     LoadObjCharFile(0x10, stampFile, stampTile << 7, 0);
     DestructSpriteImage();
-    DestroySoundHandle((s32) cursorSound);
-    DestroyMemberAt20((s32) cursorMotion);
+    DestructSoundPlayer((s32) cursorSound);
+    DestructMotion((s32) cursorMotion);
     BG_VISIBLE(0) = 1;
     BG_VISIBLE(1) = 1;
     BG_VISIBLE(4) = 1;
@@ -607,48 +649,48 @@ extern "C" void InitGraphicsEditorScene(void *scene) {
     FillTilemapRange(&target_021a0b20, 0U);
     FillTilemapRange(&gSubBg3, 0U);
     if (gGraphicsEditTarget != GRAPHICS_EDIT_COMIC_PANEL) {
-        paletteFile = &target_02205390;
+        paletteFile = &str_GTGEBPaletteIconG_NCGR;
     } else {
-        paletteFile = &target_022053a8;
+        paletteFile = &str_GTGEBPaletteIconM_NCGR;
     }
     LoadCanvasCharFileWithFormat(editor->images2524, (s32) paletteFile, 0, 0);
-    LoadScreenTilemap(editor->tilemaps, &target_022053c0, 0, 0);
-    LoadScreenTilemap(&editor->tilemaps[2], &target_022053cc, 0, 0);
-    LoadScreenTilemap(&editor->tilemaps[4], &target_022053d8, 0, 0);
-    LoadScreenTilemap(&editor->tilemaps[5], &target_022053ec, 0, 0);
-    LoadScreenTilemap(&editor->tilemaps[6], &target_02205400, 0, 0);
-    LoadScreenTilemap(&editor->tilemaps[7], &target_02205414, 0, 0);
-    LoadScreenTilemap(&editor->tilemaps[11], &target_02205428, 0, 0);
+    LoadScreenTilemap(editor->tilemaps, &str_GTGE0_NSCR, 0, 0);
+    LoadScreenTilemap(&editor->tilemaps[2], &str_GTGE1_NSCR, 0, 0);
+    LoadScreenTilemap(&editor->tilemaps[4], &str_GTGECanvas0_NSCR, 0, 0);
+    LoadScreenTilemap(&editor->tilemaps[5], &str_GTGECanvas1_NSCR, 0, 0);
+    LoadScreenTilemap(&editor->tilemaps[6], &str_GTGECanvas2_NSCR, 0, 0);
+    LoadScreenTilemap(&editor->tilemaps[7], &str_GTGECanvas3_NSCR, 0, 0);
+    LoadScreenTilemap(&editor->tilemaps[11], &str_GTGEFont_NSCR, 0, 0);
     LoadSceneExtendedPalettes();
     LoadGraphicsEditorResourceSet(scene);
-    SetRomDirectory((s32) &target_02205438);
-    LoadCanvasCharFileWithFormat(editor->promptImages, (s32) &target_02205444, 0, 0);
-    LoadCanvasCharFileWithFormat(&editor->promptImages[1], (s32) &target_02205458, 0, 1);
-    LoadScreenTilemap(&editor->tilemaps[8], &target_02205470, 0, 0);
-    LoadScreenTilemap(&editor->tilemaps[9], &target_02205484, 0, 0);
-    LoadScreenTilemap(&editor->tilemaps[10], &target_02205498, 0, 0);
-    LoadScreenTilemap(&editor->tilemaps[12], &target_022054ac, 0, 0);
-    LoadScreenTilemap(&editor->tilemaps[13], &target_022054c0, 0, 0);
+    SetRomDirectory((s32) &str_Menu_Misc_02205438);
+    LoadCanvasCharFileWithFormat(editor->promptImages, (s32) &str_MBaseBWindow0_NCGR_02205444, 0, 0);
+    LoadCanvasCharFileWithFormat(&editor->promptImages[1], (s32) &str_MBaseOCanvasBg_NCGR_P_02205458, 0, 1);
+    LoadScreenTilemap(&editor->tilemaps[8], &str_MBaseWindow0_NSCR_02205470, 0, 0);
+    LoadScreenTilemap(&editor->tilemaps[9], &str_MBaseWindow1_NSCR_02205484, 0, 0);
+    LoadScreenTilemap(&editor->tilemaps[10], &str_MBaseWindow2_NSCR_02205498, 0, 0);
+    LoadScreenTilemap(&editor->tilemaps[12], &str_MBasePoint0_NSCR_022054ac, 0, 0);
+    LoadScreenTilemap(&editor->tilemaps[13], &str_MBasePoint1_NSCR_022054c0, 0, 0);
     SET_SCENE_CONTROL(control);
     AddRadioButtonArray(&editor->toolGroup, editor->toolButtons, &target_022007e8, 0xA, control, editor->spriteParams[0], editor->spriteParams[1], 0);
     SET_SCENE_CONTROL(control);
-    AddRadioButtonArray(&editor->shapeGroup, editor->shapeButtons, &target_02200368, 9, control, editor->spriteParams[0], editor->spriteParams[1], 0);
+    AddRadioButtonArray(&editor->shapeGroup, editor->shapeButtons, &InitGraphicsEditorScene_data_02200368, 9, control, editor->spriteParams[0], editor->spriteParams[1], 0);
     SET_SCENE_CONTROL(control);
-    AddRadioButtonArray(&editor->stampCategoryGroup, editor->stampCategoryButtons, &target_021ffe28, 5, control, editor->spriteParams[0], editor->spriteParams[1], 0);
+    AddRadioButtonArray(&editor->stampCategoryGroup, editor->stampCategoryButtons, &InitGraphicsEditorScene_data_021ffe28, 5, control, editor->spriteParams[0], editor->spriteParams[1], 0);
     SET_SCENE_CONTROL(control);
-    AddRadioButtonArray(&editor->textOptionGroup, editor->textOptionButtons, &target_021fff68, 5, control, editor->spriteParams[0], editor->spriteParams[1], 0);
+    AddRadioButtonArray(&editor->textOptionGroup, editor->textOptionButtons, &InitGraphicsEditorScene_data_021fff68, 5, control, editor->spriteParams[0], editor->spriteParams[1], 0);
     SET_SCENE_CONTROL(control);
-    AddRadioButtonArray(&editor->selectionOptionGroup, editor->selectionOptionButtons, &target_021ff9a8, 2, control, editor->spriteParams[0], editor->spriteParams[1], 0);
+    AddRadioButtonArray(&editor->selectionOptionGroup, editor->selectionOptionButtons, &InitGraphicsEditorScene_data_021ff9a8, 2, control, editor->spriteParams[0], editor->spriteParams[1], 0);
     SET_SCENE_CONTROL(control);
-    AddRadioButtonArray(&editor->tool9OptionGroup, editor->tool9OptionButtons, &target_022000a8, 5, control, editor->spriteParams[0], editor->spriteParams[1], 0);
+    AddRadioButtonArray(&editor->tool9OptionGroup, editor->tool9OptionButtons, &InitGraphicsEditorScene_data_022000a8, 5, control, editor->spriteParams[0], editor->spriteParams[1], 0);
     SET_SCENE_CONTROL(control);
     AttachSpriteWidgetToVector(&editor->buttonList, editor->buttons, &target_02204184, 0x20, control, editor->spriteParams[0], editor->spriteParams[1], 0);
     SET_SCENE_CONTROL(control);
     AttachSpriteWidgetToVector(&editor->frameList, editor->frameWidgets, &target_02203d04, 0x12, control, editor->spriteParams[0], editor->spriteParams[1], 0);
     SET_SCENE_CONTROL(control);
-    AttachSpriteWidgetToVector(&editor->toolPanelList, editor->toolPanel, &target_022005a8, 9, control, TOP_CELLS, TOP_ANIMATIONS, 0);
+    AttachSpriteWidgetToVector(&editor->toolPanelList, editor->toolPanel, &InitGraphicsEditorScene_data_022005a8, 9, control, TOP_CELLS, TOP_ANIMATIONS, 0);
     SET_SCENE_CONTROL(control);
-    AttachSpriteWidgetToVector(&editor->slidePanel, editor->slideWidgets, &target_022001e8, 6, control, TOP_CELLS, TOP_ANIMATIONS, 0);
+    AttachSpriteWidgetToVector(&editor->slidePanel, editor->slideWidgets, &InitGraphicsEditorScene_data_022001e8, 6, control, TOP_CELLS, TOP_ANIMATIONS, 0);
     SET_SCENE_CONTROL(control);
     AttachSpriteWidgetToVector(&editor->subPanelList, editor->subPanelWidgets, &target_0220328c, 3, control, editor->spriteParams[0], editor->spriteParams[1], 0);
     SET_SCENE_CONTROL(control);
@@ -709,7 +751,7 @@ extern "C" void InitGraphicsEditorScene(void *scene) {
         colorOffset = color * sizeof(GraphicsButton);
         colorButton = (void **)(((u8 *)colorButtons) + colorOffset);
         SET_SCENE_CONTROL(control);
-        FIELD_AT(*colorButton, Unknown (**)(void **, void *, void *), 0x38)(colorButton, (u8 *)&target_02200d28 + (color << 6), control);
+        FIELD_AT(*colorButton, Unknown (**)(void **, void *, void *), 0x38)(colorButton, (u8 *)&InitGraphicsEditorScene_data_02200d28 + (color << 6), control);
         stack0 = 0;
         AddRadioButton((s32) &editor->colorGroup, ((u8 *)colorButtons) + colorOffset, (s32 *)1, 1, (u8) stack0);
         color += 1;
@@ -735,7 +777,7 @@ extern "C" void InitGraphicsEditorScene(void *scene) {
         pageItemOffset = pageItem * sizeof(GraphicsButton);
         pageItemButton = (void **)(((u8 *)pageItemButtons) + pageItemOffset);
         SET_SCENE_CONTROL(control);
-        FIELD_AT(*pageItemButton, Unknown (**)(void **, void *, void *), 0x38)(pageItemButton, (u8 *)&target_02200a68 + (pageItem << 6), control);
+        FIELD_AT(*pageItemButton, Unknown (**)(void **, void *, void *), 0x38)(pageItemButton, (u8 *)&InitGraphicsEditorScene_data_02200a68 + (pageItem << 6), control);
         stack0 = 0;
         AddRadioButton((s32) &editor->pageItemGroup, ((u8 *)pageItemButtons) + pageItemOffset, (s32 *)1, 1, (u8) stack0);
         pageItem += 1;
@@ -1033,7 +1075,7 @@ extern "C" void InitGraphicsEditorScene(void *scene) {
         animationBank = editor->spriteParams[1];
         pictureCells[7] = animationBank;
         if (animationBank != 0) {
-            ApplyIndexedResourceFrame((s32) pictureCells);
+            InitSpriteImageAnimation((s32) pictureCells);
             SetSpriteAnimationIndex(pictureCells, 0);
         }
         SetSpriteAnimationIndex(pictureCells, 0x99);
@@ -1051,7 +1093,7 @@ extern "C" void InitGraphicsEditorScene(void *scene) {
         SetSpriteAnimParams(playerIcon, TOP_CELLS, TOP_ANIMATIONS, 0);
         SetSpriteAnimationIndex(((u8 *)playerIcon) + 0xC8, (s16) (frameIndex + 0x88));
         FIELD_AT(playerBase, s16 *, EDITOR_OFFSET(widgets10498[0].imageEngine)) = 0x28;
-        SetSpritePosition_021e30a0((u32) playerIcon, (u32) (s16) (iconY - ((FIELD_AT(objectSizeBase, s32 *, EDITOR_OFFSET(objectSize) - EDITOR_OFFSET(widget1BF04.imageFrameTime)) + 1) * 8)), iconY);
+        MoveGraphicsWidget((u32) playerIcon, (u32) (s16) (iconY - ((FIELD_AT(objectSizeBase, s32 *, EDITOR_OFFSET(objectSize) - EDITOR_OFFSET(widget1BF04.imageFrameTime)) + 1) * 8)), iconY);
         playerListOffset = frameIndex * sizeof(GraphicsWidgetList);
         AddDisplayChild(((u8 *)playerFrames) + playerListOffset, playerBack);
         AddDisplayChild(((u8 *)playerFrames) + playerListOffset, ((u8 *)playerEdges) + playerOffset2);
@@ -1135,12 +1177,12 @@ extern "C" void InitGraphicsEditorScene(void *scene) {
     AddDisplayChild(&editor->vtable38, editor->textPanel);
     if (ResumeTutorialScript(editor->textPanel) != 0) {
         SetUpSceneBalloon(scene);
-        HideControlAndRefresh((s32) editor->canvasControl.object);
+        HideMask((s32) editor->canvasControl.object);
         SET_SCENE_CONTROL(control);
         *(void **)&editor->canvasControl.object[0x58] = control;
         SetSpriteAnimParams(&editor->widget1BF04, editor->spriteParams[0], editor->spriteParams[1], 0);
         SET_SCENE_CONTROL(control);
-        FIELD_AT(editor->widget1BF04.vtable, Unknown (**)(void *, Unknown *, void *), 0x38)(&editor->widget1BF04, &target_021ff968, control);
+        FIELD_AT(editor->widget1BF04.vtable, Unknown (**)(void *, Unknown *, void *), 0x38)(&editor->widget1BF04, &InitGraphicsEditorScene_data_021ff968, control);
         SetControlVisibility(&editor->widget1BF04, 0);
         *(s8 *)&editor->widget1BF04.pad18[0] = 1;
         SetUpEventProcSprite(editor->textPanel, editor->spriteParams[0], editor->spriteParams[1], 0, (s32) (void *)(0xBE));
@@ -1271,28 +1313,28 @@ extern "C" void InitGraphicsEditorScene(void *scene) {
     if ((s32) gGraphicsLastTool >= 5) {
         editor->previousTool = 1;
     }
-    InitializePromptTextLayers(scene, (s32) GetMessageString((s32) &gMessageBank, *(s32 *)((u8 *)&target_022007f8 + (editor->previousTool << 6))), 1U, 1);
+    InitializePromptTextLayers(scene, (s32) GetMessageString((s32) &gMessageBank, *(s32 *)((u8 *)&InitGraphicsEditorScene_data_022007f8 + (editor->previousTool << 6))), 1U, 1);
     if (gEditLock != 3) {
         switch (gGraphicsEditTarget) {
         default:
             break;
         case GRAPHICS_EDIT_BACKGROUND:
-            SetPromptTextImmediate((s32) scene, GetMessageString((s32) &gMessageBank, 0xF009E));
+            ShowBarTextThenDefault((s32) scene, GetMessageString((s32) &gMessageBank, 0xF009E));
             break;
         case GRAPHICS_EDIT_OBJECT:
-            SetPromptTextImmediate((s32) scene, GetMessageString((s32) &gMessageBank, 0xF00A1));
+            ShowBarTextThenDefault((s32) scene, GetMessageString((s32) &gMessageBank, 0xF00A1));
             break;
         case GRAPHICS_EDIT_COMIC_PANEL:
-            SetPromptTextImmediate((s32) scene, GetMessageString((s32) &gMessageBank, 0xF00A0));
+            ShowBarTextThenDefault((s32) scene, GetMessageString((s32) &gMessageBank, 0xF00A0));
             break;
         case GRAPHICS_EDIT_BACKGROUND_PART:
         case GRAPHICS_EDIT_OBJECT_PART:
         case GRAPHICS_EDIT_COMIC_PANEL_PART:
-            SetPromptTextImmediate((s32) scene, GetMessageString((s32) &gMessageBank, 0xF009F));
+            ShowBarTextThenDefault((s32) scene, GetMessageString((s32) &gMessageBank, 0xF009F));
             break;
         }
     } else {
-        ResetPromptText((s32) scene);
+        ShowDefaultBarText((s32) scene);
         SlideHelpTextOut((s32) scene);
         FinishHelpTextSlide((s32) scene);
         SetControlVisibility(editor->toolPanel, 0);
@@ -1347,7 +1389,7 @@ extern "C" void InitGraphicsEditorScene(void *scene) {
     }
     SetControlVisibility(&editor->toolPanel[8], isComicPanel);
     SetEntryAnimation(&editor->toolPanel[8], 0, gGraphicsEditFrame);
-    HideRestrictedGraphicsControls((s32) scene);
+    HideLockedEditorControls((s32) scene);
     StartDisplayFade((s32) editor->gridControl, 1, 0x10, 1, (s8) (void *)(1));
     editor->gridControlCallback.function = (s32) FIELD_AT(&gNoCallback, s32 *, 0);
     editor->gridControlCallback.thisAdjust = (s32) FIELD_AT(&gNoCallback, s32 *, 4);

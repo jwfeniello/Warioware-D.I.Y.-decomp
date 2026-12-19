@@ -11,7 +11,7 @@
 #define SetEntryAnimation target_02011960
 #define PlaySoundEffect target_02005ba4
 #define PlaySoundOnce target_02005bbc
-#define StopSoundHandle_02005be0 target_02005be0
+#define StopSoundPlayer target_02005be0
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -24,7 +24,7 @@ extern s32 gTypeInfoCSprite;
 void *DynamicCast(void *, s32 *, s32 *, s32);
 void PlaySoundEffect(GraphicsSound *, s32);
 void PlaySoundOnce(GraphicsSound *, s32);
-void StopSoundHandle_02005be0(GraphicsSound *, s32);
+void StopSoundPlayer(GraphicsSound *, s32);
 void SetEntryAnimation(void *, s32, s32);
 
 /* Press handlers of the four scroll arrows. While the arrow is held each
@@ -64,7 +64,7 @@ void ResetButtonAndStopSound(GraphicsEditor *editor, GraphicsWidget *button) {
     }
     editor->arrowDirY = 0;
     editor->arrowDirX = 0;
-    StopSoundHandle_02005be0(&editor->arrowScrollSound, 0);
+    StopSoundPlayer(&editor->arrowScrollSound, 0);
 }
 
 /* The down arrow: arrowDirY = 1. */

@@ -60,15 +60,20 @@ void OpenCratePage(CenterScene *scene) {
     StartCenterFadeIn(scene, kStartCrateDoorAnimation);
 }
 
+/* Behind the fade: back from the crates to the Nintendo WFC menu. */
 void ReturnToWfcMenu(CenterScene *scene) {
     SetPage(scene, kShowWfcMenu_2, 0);
     StartCenterFadeIn(scene, gNoCallback);
 }
 
+/* "Back" on the page of friends: to the choice between the own and the
+ * friends' crates. */
 void PressCrateFriendBack(CenterScene *scene, MenuSprite *button) {
     SlideToPage(scene, button, kShowCrateOwnerPage, 0);
 }
 
+/* The connection was lost on the page of friends: slides to the Nintendo
+ * WFC menu. */
 void LeaveCrateFriendsOffline(CenterScene *scene) {
     SlideToPage(scene, 0, kShowWfcMenu_1, 0);
 }

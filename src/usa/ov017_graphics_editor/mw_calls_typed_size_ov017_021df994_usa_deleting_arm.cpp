@@ -6,17 +6,20 @@
 #define DestructDisplayContainer target_02012908_a1
 #define DestructImageBuffer target_01ff81fc_a1
 #define DestructRadioButtonContainer target_02012a18_a1
-#define DestroySoundHandle target_02005b70_a1
+#define DestructSoundPlayer target_02005b70_a1
 #define DestructDisplayButton target_020129c0
 #define DestructBitmapData target_02012b0c
 #define gMessageBank target_021a2760
 #define FreeHeapLocked target_0200274c_a1
-#define DestroyMemberAt20 target_0200cd04_a1
+#define DestructMotion target_0200cd04_a1
 #define DestructSceneBase target_0203553c_a2
 #define DestructEventProc target_02046c20_a1
 #define DestructMask target_02045da8_a1
 #define SaveOwnPatternsAndStamps target_021f61d4_a1
 #define gGraphicsEditTarget target_021a2c94
+#define vtable_CGTGEditor_02203358 target_02203358
+#define vtable_CGTGEditor target_022033b8
+#define vtable_CGTGEditor_02203428 target_02203428
 #define OperatorDelete_02002878 target_02002878
 /* NAMES END */
 typedef unsigned int u32;
@@ -29,8 +32,8 @@ typedef unsigned char u8;
 extern "C" void *target_02012908(...);        /* DestructDisplayContainer */
 extern "C" void *DestructDisplayContainer(GraphicsWidgetList *);
 extern "C" s32 FreeHeapLocked(void *);
-extern "C" s32 DestroySoundHandle(GraphicsSound *);
-extern "C" s32 DestroyMemberAt20(void *);
+extern "C" s32 DestructSoundPlayer(GraphicsSound *);
+extern "C" s32 DestructMotion(void *);
 extern "C" s32 DestructSprite(...);
 extern "C" s32 target_02012898_a1(GraphicsWidget *); /* DestructSprite */
 extern "C" s32 DestructDisplayButton(...);
@@ -43,9 +46,9 @@ extern "C" u32 *target_02012b0c_a1(GraphicsCanvas *); /* DestructBitmapData */
 extern "C" u32 *DestructEventProc(void *);
 extern "C" s32 gGraphicsEditTarget; /* enum GraphicsEditTarget */
 extern "C" u8 target_02202c28[]; /* passed to DestructSceneBase */
-extern "C" u8 target_02203358[]; /* vtable at 0 */
-extern "C" u8 target_022033b8[]; /* vtable of the scene's control at 0x38 */
-extern "C" u8 target_02203428[]; /* vtable at 0x23E5C */
+extern "C" u8 vtable_CGTGEditor_02203358[]; /* vtable at 0 */
+extern "C" u8 vtable_CGTGEditor[]; /* vtable of the scene's control at 0x38 */
+extern "C" u8 vtable_CGTGEditor_02203428[]; /* vtable at 0x23E5C */
 extern "C" void *DestructSceneBase(void *, void *);
 extern "C" void **DestructMask(void *);
 extern "C" void DestroyArray(void *, s32, s32, void *);
@@ -56,9 +59,9 @@ extern "C" void DestroyArray(void *, s32, s32, void *);
 extern "C" void target_020b6020(...);
 extern "C" u32 *target_02008c44(GraphicsImageC *); /* DestructTilemap */
 extern "C" u32 *target_02012a18(GraphicsButtonGroup *); /* DestructRadioButtonContainer */
-extern "C" s32 target_02005b70(GraphicsSound *); /* DestroySoundHandle */
+extern "C" s32 target_02005b70(GraphicsSound *); /* DestructSoundPlayer */
 extern "C" s32 target_0200274c(void *); /* FreeHeapLocked */
-extern "C" s32 target_0200cd04(void *); /* DestroyMemberAt20 */
+extern "C" s32 target_0200cd04(void *); /* DestructMotion */
 extern "C" void *target_0203553c(void *, void *); /* DestructSceneBase */
 extern "C" u32 *target_02046c20(void *); /* DestructEventProc */
 extern "C" void **target_02045da8(void *); /* DestructMask */
@@ -86,9 +89,9 @@ extern "C" void * DeletingDestructGraphicsEditorScene_021df994(GraphicsEditor *e
   void *block;
   int i;
 
-  editor->vtable = target_02203358;
-  editor->vtable23E5C = target_02203428;
-  editor->vtable38 = target_022033b8;
+  editor->vtable = vtable_CGTGEditor_02203358;
+  editor->vtable23E5C = vtable_CGTGEditor_02203428;
+  editor->vtable38 = vtable_CGTGEditor;
   SaveOwnPatternsAndStamps(editor);
   FREE_BLOCK(editor->heap24C8);
   FREE_BLOCK(editor->heap24CC);
@@ -131,11 +134,11 @@ extern "C" void * DeletingDestructGraphicsEditorScene_021df994(GraphicsEditor *e
   target_02012898_a1(&editor->toolCursors[0]);
   DestructEventProc(editor->textPanel);
   target_02012898_a1(&editor->widget1BF04);
-  DestroySoundHandle(&editor->gridControlSound);
-  DestroyMemberAt20(editor->gridControlMotion);
+  DestructSoundPlayer(&editor->gridControlSound);
+  DestructMotion(editor->gridControlMotion);
   DestructMask(editor->canvasControl.object);
-  DestroySoundHandle(&editor->canvasControl.sound);
-  DestroyMemberAt20(editor->canvasControl.motion);
+  DestructSoundPlayer(&editor->canvasControl.sound);
+  DestructMotion(editor->canvasControl.motion);
   target_02012898_a1(&editor->widget1B800);
   DestroyArray(editor->widgets1B240, 4, 0x170, DestructSprite);
   DestroyArray(editor->widgets1AC80, 4, 0x170, DestructSprite);
@@ -197,11 +200,11 @@ extern "C" void * DeletingDestructGraphicsEditorScene_021df994(GraphicsEditor *e
   DestructRadioButtonContainer(&editor->shapeGroup);
   DestroyArray(editor->toolButtons, 10, 0x174, DestructDisplayButton);
   DestructRadioButtonContainer(&editor->toolGroup);
-  DestroySoundHandle(&editor->arrowScrollSound);
-  DestroySoundHandle(&editor->canvasScrollSound);
-  DestroySoundHandle(&editor->strokeSound);
-  DestroySoundHandle(&editor->toolSound);
-  DestroySoundHandle(&editor->soundEffects);
+  DestructSoundPlayer(&editor->arrowScrollSound);
+  DestructSoundPlayer(&editor->canvasScrollSound);
+  DestructSoundPlayer(&editor->strokeSound);
+  DestructSoundPlayer(&editor->toolSound);
+  DestructSoundPlayer(&editor->soundEffects);
   DestructTilemap(&editor->tilemaps[13]);
   DestructTilemap(&editor->tilemaps[12]);
   DestructTilemap(&editor->tilemaps[11]);

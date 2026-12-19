@@ -34,7 +34,7 @@ def source_links(path):
         i = next(i for i, line in enumerate(lines) if "void " + name + "(" in line)
         if offset:
             i = next(j for j in range(i + 1, len(lines)) if "catch (...)" in lines[j])
-        result[ident] = path.relative_to(path.parents[2]).as_posix() + "#L" + str(i + 1)
+        result[ident] = path.relative_to(path.parents[3]).as_posix() + "#L" + str(i + 1)
     return result
 
 

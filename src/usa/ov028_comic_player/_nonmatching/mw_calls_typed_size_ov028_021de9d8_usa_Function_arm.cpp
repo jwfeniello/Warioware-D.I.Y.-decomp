@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitComicPlayerDisplay ov028_021de9d8_usa_Function
+#define SetUpComicPlayer ov028_021de9d8_usa_Function
 #define AddDisplayChild target_02010eb0
 #define ClearVramTile target_020085c0
 #define gBgLayers target_021a0ad0
@@ -12,9 +12,9 @@
 #define NNS_G2dFontInitAuto target_02089fc4
 #define LoadPaletteFileForTarget target_02007f08
 #define LoadCharacterGraphicsFile target_020088e0
-#define AllocateTileBuffer target_02008d08
+#define AllocateTilemapCells target_02008d08
 #define LoadScreenTilemap target_02009380
-#define LoadTileResourceAt target_02008fac
+#define CopyWholeTilemap target_02008fac
 #define PushShownMotionKeyframe target_0200d75c
 #define AttachSpriteWidgetToVector target_020114b0
 #define SetSpriteAnimParams target_020118bc
@@ -29,7 +29,7 @@
 #define ResetBackgroundLayers target_02009b20
 #define ClearAllBgLayers target_02009b8c
 #define ConstructTilemap target_02008c18
-#define FillTileGrid target_020095d4
+#define SetTilemapPalette target_020095d4
 #define DestructTilemap target_02008c44
 #define LoadCellBankFile target_0200b288
 #define LoadAnimationBankFile target_0200b360
@@ -48,6 +48,22 @@
 #define IsSaveFlag2ClearOrEditLocked target_02039dbc
 #define PlaySoundIfEnabled target_02005b84
 #define gSaveManagerHigh target_021cad24
+#define str_Common_ov028 target_021dfea0
+#define str_OrderFont24_NFTR_ov028 target_021dfea8
+#define str_OrderFont16_NFTR_ov028 target_021dfebc
+#define str_Menu_MPlay target_021dfed0
+#define str_MPlayB_NCLR target_021dfedc
+#define str_MPlayO_NCLR target_021dfee8
+#define str_MPlayBTitle_NCLR target_021dfef4
+#define str_MPlayB_NCGR_P target_021dff08
+#define str_MPlayBTitle_NCGR_P target_021dff18
+#define str_MPlayO_NCGR_P target_021dff2c
+#define str_MPlayTitle_NSCR target_021dff3c
+#define str_MPlayCanvas_NSCR target_021dff4c
+#define str_MPlay_NCER target_021dff60
+#define str_MPlay_NANR target_021dff6c
+#define SetUpComicPlayer_data_021df99c target_021df99c
+#define SetUpComicPlayer_data_021df95c target_021df95c
 #define gRandom target_01ffe200
 #define gSound target_020ca010
 #define gComicStartJingles target_021df94c
@@ -73,12 +89,12 @@ void LoadCharacterGraphicsFile(s32, void *, s32, s32);
 void LoadObjCharFile(s32, void *, s32, s32);
 void InitCanvasSurface(void *, s32, s32);
 void ResetBackgroundLayers(void *);
-void AllocateTileBuffer(void *, s32);
+void AllocateTilemapCells(void *, s32);
 void ClearAllBgLayers(void *);
 void ConstructTilemap(void *);
 void LoadScreenTilemap(void *, void *, s32, s32);
-void FillTileGrid(void *, s32);
-void LoadTileResourceAt(void *, s32, void *);
+void SetTilemapPalette(void *, s32);
+void CopyWholeTilemap(void *, s32, void *);
 void DestructTilemap(void *);
 s32 LoadCellBankFile(void *, void *, s32);
 s32 LoadAnimationBankFile(void *, void *, s32);
@@ -105,30 +121,30 @@ s32 IsSaveFlag2ClearOrEditLocked(void);
 void PlaySoundIfEnabled(void *, u16);
 
 extern u8 gSaveManagerHigh[];
-extern u8 target_021dfea0[];
-extern u8 target_021dfea8[];
-extern u8 target_021dfebc[];
+extern u8 str_Common_ov028[];
+extern u8 str_OrderFont24_NFTR_ov028[];
+extern u8 str_OrderFont16_NFTR_ov028[];
 extern u8 gScreens[];
-extern u8 target_021dfed0[];
+extern u8 str_Menu_MPlay[];
 extern u8 gPalettes[];
-extern u8 target_021dfedc[];
-extern u8 target_021dfee8[];
-extern u8 target_021dfef4[];
-extern u8 target_021dff08[];
-extern u8 target_021dff18[];
-extern u8 target_021dff2c[];
+extern u8 str_MPlayB_NCLR[];
+extern u8 str_MPlayO_NCLR[];
+extern u8 str_MPlayBTitle_NCLR[];
+extern u8 str_MPlayB_NCGR_P[];
+extern u8 str_MPlayBTitle_NCGR_P[];
+extern u8 str_MPlayO_NCGR_P[];
 extern u8 gBgLayers[];
 extern u8 target_021a0b48[];
 extern u8 target_021a0af8[];
-extern u8 target_021dff3c[];
-extern u8 target_021dff4c[];
-extern u8 target_021dff60[];
-extern u8 target_021dff6c[];
+extern u8 str_MPlayTitle_NSCR[];
+extern u8 str_MPlayCanvas_NSCR[];
+extern u8 str_MPlay_NCER[];
+extern u8 str_MPlay_NANR[];
 extern s32 gComicSteps[];
-extern u8 target_021df99c[];
+extern u8 SetUpComicPlayer_data_021df99c[];
 extern u8 target_021dfb20[];
 extern u8 target_021dfae0[];
-extern u8 target_021df95c[];
+extern u8 SetUpComicPlayer_data_021df95c[];
 extern u8 gRandom[];
 extern u8 gSound[];
 extern u16 gComicStartJingles[];
@@ -140,7 +156,10 @@ extern u16 gComicStartJingles[];
 #define BASE38 ((void *)(p != 0 ? p + 0x38 : p))
 #define VCALL(obj, a, b) ((*(VFn *)(*(u8 **)(obj) + 0x38))((obj), (a), (b)))
 
-extern "C" void InitComicPlayerDisplay(u8 *p)
+/* Builds the comic player: loads its pictures and both fonts, writes the
+ * comic's title and subtitle in the comic's own colours and picks the jingle
+ * at random. */
+extern "C" void SetUpComicPlayer(u8 *p)
 {
     u8 buf[0x14];
     void *r;
@@ -149,11 +168,11 @@ extern "C" void InitComicPlayerDisplay(u8 *p)
     ReleaseComicPlayerResources(p);
     InitializeScenePromptControls(p);
     W(0x3244) = *(s32 *)(gSaveManagerHigh + 0xb2c);
-    SetRomDirectory(target_021dfea0);
-    r = LoadFile(target_021dfea8, 0);
+    SetRomDirectory(str_Common_ov028);
+    r = LoadFile(str_OrderFont24_NFTR_ov028, 0);
     *(void **)(p + 0x3248) = r;
     NNS_G2dFontInitAuto(p + 0x324c, r);
-    r = LoadFile(target_021dfebc, 0);
+    r = LoadFile(str_OrderFont16_NFTR_ov028, 0);
     *(void **)(p + 0x3254) = r;
     NNS_G2dFontInitAuto(p + 0x3258, r);
 
@@ -174,18 +193,18 @@ extern "C" void InitComicPlayerDisplay(u8 *p)
     G(0x34) = 2;
     ApplyDisplaySettings(gScreens);
 
-    SetRomDirectory(target_021dfed0);
-    LoadPaletteFileForTarget(gPalettes, 0x34, target_021dfedc, 0);
-    LoadPaletteFileForTarget(gPalettes, 0x38, target_021dfee8, 0);
-    LoadPaletteFile(p + 0x2514, target_021dfef4, 0);
-    LoadCharacterGraphicsFile(0x34, target_021dff08, 0, 1);
-    LoadCharacterGraphicsFile(0x36, target_021dff18, 0, 1);
-    LoadObjCharFile(0x30, target_021dff2c, 0, 1);
+    SetRomDirectory(str_Menu_MPlay);
+    LoadPaletteFileForTarget(gPalettes, 0x34, str_MPlayB_NCLR, 0);
+    LoadPaletteFileForTarget(gPalettes, 0x38, str_MPlayO_NCLR, 0);
+    LoadPaletteFile(p + 0x2514, str_MPlayBTitle_NCLR, 0);
+    LoadCharacterGraphicsFile(0x34, str_MPlayB_NCGR_P, 0, 1);
+    LoadCharacterGraphicsFile(0x36, str_MPlayBTitle_NCGR_P, 0, 1);
+    LoadObjCharFile(0x30, str_MPlayO_NCGR_P, 0, 1);
     InitCanvasSurface(p + 0x24d8, 0x18, 0x10);
     H(0x24ec) = 0;
     ResetBackgroundLayers(gBgLayers);
-    AllocateTileBuffer(target_021a0b48, 2);
-    AllocateTileBuffer(target_021a0af8, 2);
+    AllocateTilemapCells(target_021a0b48, 2);
+    AllocateTilemapCells(target_021a0af8, 2);
     ClearAllBgLayers(gBgLayers);
     gBgLayers[0x60] = 1;
     gBgLayers[0x88] = 1;
@@ -195,15 +214,15 @@ extern "C" void InitComicPlayerDisplay(u8 *p)
     gBgLayers[0x4c] = 1;
 
     ConstructTilemap(buf);
-    LoadScreenTilemap(buf, target_021dff3c, 0, 0);
-    FillTileGrid(buf, 3);
-    LoadTileResourceAt(target_021a0b48, 0, buf);
-    LoadTileResourceAt(target_021a0af8, 0, buf);
-    LoadScreenTilemap(p + 0x2500, target_021dff4c, 0, 0);
+    LoadScreenTilemap(buf, str_MPlayTitle_NSCR, 0, 0);
+    SetTilemapPalette(buf, 3);
+    CopyWholeTilemap(target_021a0b48, 0, buf);
+    CopyWholeTilemap(target_021a0af8, 0, buf);
+    LoadScreenTilemap(p + 0x2500, str_MPlayCanvas_NSCR, 0, 0);
     DestructTilemap(buf);
 
-    W(0x24c8) = LoadCellBankFile(p + 0x24d0, target_021dff60, 0);
-    W(0x24cc) = LoadAnimationBankFile(p + 0x24d4, target_021dff6c, 0);
+    W(0x24c8) = LoadCellBankFile(p + 0x24d0, str_MPlay_NCER, 0);
+    W(0x24cc) = LoadAnimationBankFile(p + 0x24d4, str_MPlay_NANR, 0);
 
     ClearVramTile(0x14, 0);
     ClearVramTile(0x15, 0);
@@ -231,7 +250,7 @@ extern "C" void InitComicPlayerDisplay(u8 *p)
     W(0x2f78) = gComicSteps[0x3c / 4] - 0x70;
 
     DrawComicTitlePage(p);
-    AttachSpriteWidgetToVector(p + 0x2520, p + 0x25f8, target_021df99c, 1, BASE38, W(0x24d0), W(0x24d4), 0);
+    AttachSpriteWidgetToVector(p + 0x2520, p + 0x25f8, SetUpComicPlayer_data_021df99c, 1, BASE38, W(0x24d0), W(0x24d4), 0);
     *(void **)(p + 0x2578) = BASE38;
     q = p + 0x2520;
     ClearMotion(q + 0x24);
@@ -260,7 +279,7 @@ extern "C" void InitComicPlayerDisplay(u8 *p)
     PushMotionKeyframe(p + 0x2b44, 0, -1, 0, 0, 0, 0);
     PushMotionKeyframe(p + 0x2b44, 8, -1, 0, 0, 0, 1);
     SetSpriteAnimParams(p + 0x2be8, W(0x24d0), W(0x24d4), 0);
-    VCALL(p + 0x2be8, target_021df95c, BASE38);
+    VCALL(p + 0x2be8, SetUpComicPlayer_data_021df95c, BASE38);
 
     AddDisplayChild(p + 0x38, p + 0x2ec8);
     AddDisplayChild(p + 0x38, p + 0x2b20);

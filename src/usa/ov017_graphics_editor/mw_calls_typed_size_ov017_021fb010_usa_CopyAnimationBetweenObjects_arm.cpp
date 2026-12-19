@@ -7,9 +7,9 @@
 #define gNoCallback target_020bfc00
 #define PlayMotionWithCallback target_0200ee5c
 #define GetObjectSize target_02030fec
-#define CountObjectAnimations target_02031408
+#define CountObjectArts target_02031408
 #define gSaveManagerHigh target_021cad24
-#define ClearObjectAnimationEntry target_0203039c
+#define DeleteObjectAnimation target_0203039c
 #define StartDisplayFade target_02012198
 /* NAMES END */
 #include "generated/member_callback.h"
@@ -22,8 +22,8 @@ extern int gGraphicsMenuObject, gGraphicsMenuAnimation; /* object and animation 
 extern int gGraphicsSelectorObject;                  /* object of the animation selector */
 /* The object screen's callback table and the empty callback. */
 extern MemberCallbackRecord target_02205524[], gNoCallback;
-int GetObjectSize(u8 *, int), CountObjectAnimations(u8 *, int);
-void ClearObjectAnimationEntry(u8 *, int, int),
+int GetObjectSize(u8 *, int), CountObjectArts(u8 *, int);
+void DeleteObjectAnimation(u8 *, int, int),
     /* (game, source object, destination object, source animation,
      *  destination animation, 1, x offset, y offset) */
     CopyObjectAnimation(u8 *, int, int, int, int, int, int, int),
@@ -31,7 +31,7 @@ void ClearObjectAnimationEntry(u8 *, int, int),
     StartDisplayFade(void *, int, int, int, int);
 }
 
-#define CALLBACK_AFTER_COPY 49 /* ResetAndPlayAnimation_021f8c04 */
+#define CALLBACK_AFTER_COPY 49 /* FinishArtCopy */
 
 /* "Yes" action of the copy prompt (table entry 53): copies the animation
  * chosen in the selector (selector object) over the chosen animation of
@@ -41,15 +41,15 @@ void ClearObjectAnimationEntry(u8 *, int, int),
  * frames comes from the resize cursor's origin and 8 px per size step of
  * difference. Then
  * clears the callbacks of sourceNameList, the frame panel and costList and
- * starts the fade control in mode 2 with ResetAndPlayAnimation_021f8c04
+ * starts the fade control in mode 2 with FinishArtCopy
  * at its end. */
 extern "C" void CopyAnimationBetweenObjects(GraphicsObjectMenu *menu) {
   u8 **game = &gSaveManagerHigh.game;
-  if (!(CountObjectAnimations(*game, gGraphicsMenuObject) == 1 &&
+  if (!(CountObjectArts(*game, gGraphicsMenuObject) == 1 &&
         gGraphicsMenuObject == gGraphicsSelectorObject &&
         gGraphicsMenuAnimation == menu->animation)) {
-    if (CountObjectAnimations(*game, gGraphicsMenuObject) == 1)
-      ClearObjectAnimationEntry(*game, gGraphicsMenuObject, gGraphicsMenuAnimation);
+    if (CountObjectArts(*game, gGraphicsMenuObject) == 1)
+      DeleteObjectAnimation(*game, gGraphicsMenuObject, gGraphicsMenuAnimation);
     int dest = GetObjectSize(*game, gGraphicsMenuObject);
     int source = GetObjectSize(*game, gGraphicsSelectorObject);
     if (dest == source)

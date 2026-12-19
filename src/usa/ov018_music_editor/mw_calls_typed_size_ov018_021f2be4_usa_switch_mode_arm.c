@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AnimateArrangementPanFigure ov018_021f2be4_usa_switch_mode
-#define SetAnimationIfChanged target_0200aa6c
+#define SetSpriteAnimationIfChanged target_0200aa6c
 #define DynamicCast target_020b6384
 #define gTypeInfoCDisplayObject target_020c0544
 #define gTypeInfoCSprite target_020c0588
@@ -15,7 +15,7 @@ typedef unsigned char u8;
 extern s32 gTypeInfoCDisplayObject; /* DynamicCast type descriptors */
 extern s32 gTypeInfoCSprite;
 MusicWidget *DynamicCast(MusicWidget *, s32 *, s32 *, s32);
-void SetAnimationIfChanged(u8 *, s32);
+void SetSpriteAnimationIfChanged(u8 *, s32);
 
 /* Animations of the pan picker's figure: each is a pair, even facing left,
  * odd facing right; the _PLAYING ones are used in ARRANGE_PLAYING (as in
@@ -56,12 +56,12 @@ void AnimateArrangementPanFigure(ArrangementScene *scene, MusicWidget *figure) {
             case ANIM_IDLE - ANIM_IDLE:
             case ANIM_WALK - ANIM_IDLE:
             case ANIM_WALK_PLAYING - ANIM_IDLE:
-                SetAnimationIfChanged(object->image, ANIM_IDLE_PLAYING);
+                SetSpriteAnimationIfChanged(object->image, ANIM_IDLE_PLAYING);
                 break;
             case ANIM_IDLE + 1 - ANIM_IDLE:
             case ANIM_WALK + 1 - ANIM_IDLE:
             case ANIM_WALK_PLAYING + 1 - ANIM_IDLE:
-                SetAnimationIfChanged(object->image, ANIM_IDLE_PLAYING + 1);
+                SetSpriteAnimationIfChanged(object->image, ANIM_IDLE_PLAYING + 1);
                 break;
                 break;
             }
@@ -74,12 +74,12 @@ void AnimateArrangementPanFigure(ArrangementScene *scene, MusicWidget *figure) {
             case ANIM_IDLE_PLAYING - ANIM_IDLE_PLAYING:
             case ANIM_WALK - ANIM_IDLE_PLAYING:
             case ANIM_WALK_PLAYING - ANIM_IDLE_PLAYING:
-                SetAnimationIfChanged(object->image, ANIM_IDLE);
+                SetSpriteAnimationIfChanged(object->image, ANIM_IDLE);
                 return;
             case ANIM_IDLE_PLAYING + 1 - ANIM_IDLE_PLAYING:
             case ANIM_WALK + 1 - ANIM_IDLE_PLAYING:
             case ANIM_WALK_PLAYING + 1 - ANIM_IDLE_PLAYING:
-                SetAnimationIfChanged(object->image, ANIM_IDLE + 1);
+                SetSpriteAnimationIfChanged(object->image, ANIM_IDLE + 1);
                 return;
             }
         }
@@ -88,10 +88,10 @@ void AnimateArrangementPanFigure(ArrangementScene *scene, MusicWidget *figure) {
             figure->x = (s16) (x + 2);
             sprite = object->image;
             if (scene->mode == ARRANGE_PLAYING) {
-                SetAnimationIfChanged(sprite, ANIM_WALK_PLAYING + 1);
+                SetSpriteAnimationIfChanged(sprite, ANIM_WALK_PLAYING + 1);
                 return;
             }
-            SetAnimationIfChanged(sprite, ANIM_WALK + 1);
+            SetSpriteAnimationIfChanged(sprite, ANIM_WALK + 1);
             return;
         }
         if ((s32) x <= (s32) target_x) {
@@ -100,9 +100,9 @@ void AnimateArrangementPanFigure(ArrangementScene *scene, MusicWidget *figure) {
         figure->x = (s16) (x - 2);
         sprite_2 = object->image;
         if (scene->mode == ARRANGE_PLAYING) {
-            SetAnimationIfChanged(sprite_2, ANIM_WALK_PLAYING);
+            SetSpriteAnimationIfChanged(sprite_2, ANIM_WALK_PLAYING);
             return;
         }
-        SetAnimationIfChanged(sprite_2, ANIM_WALK);
+        SetSpriteAnimationIfChanged(sprite_2, ANIM_WALK);
     }
 }

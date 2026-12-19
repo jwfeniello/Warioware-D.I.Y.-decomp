@@ -4,7 +4,7 @@
 #define gMessageBank target_021a2760
 #define UpdateJobDeleteButton target_021e1954
 #define GetMessageString target_0200c3cc
-#define LoadTileResourceAt target_02008fac
+#define CopyWholeTilemap target_02008fac
 #define PlayMotionWithCallback target_0200ee5c
 #define RestartHelpText target_02017330
 #define gBgLayers target_021a0ad0
@@ -26,7 +26,7 @@ extern "C" {
 extern Action gJobEditorCallbacks[];
 extern int gJobEditorTab;
 extern u8 gMessageBank[];
-void LoadTileResourceAt(BgLayer *, int, u8 *), SetControlVisibility(void *, int),
+void CopyWholeTilemap(BgLayer *, int, u8 *), SetControlVisibility(void *, int),
     UpdateJobDeleteButton(JobEditor *), PlayMotionWithCallback(SceneSprite *, int, Binding),
     RestartHelpText(u8 *);
 u8 *GetMessageString(u8 *, int);
@@ -50,7 +50,7 @@ extern "C" void ShowJobEditorTab(JobEditor *editor) {
     ((JobSpriteAttributes *)((u8 *)&editor->tabs[i] + 0x164))->priority =
         (u8)notShown;
   }
-  LoadTileResourceAt(gBgLayers, 0, editor->tabBackgrounds[0] + gJobEditorTab * 20);
+  CopyWholeTilemap(gBgLayers, 0, editor->tabBackgrounds[0] + gJobEditorTab * 20);
   /* SceneBase.helpText + 0x40 (0x2324) is the help text on the sub
    * screen and + 0x50 (0x2334) is set when it changes; scene.h does not
    * name them. */

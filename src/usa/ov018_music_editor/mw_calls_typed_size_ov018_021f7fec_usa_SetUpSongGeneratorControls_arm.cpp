@@ -5,6 +5,10 @@
 #define PushMotionKeyframe target_0200d78c
 #define SetControlVisibility target_0200ea20
 #define GetArrayElement16 target_02088374
+#define str_Menu_GTS target_0220cb34
+#define str_GTSEMaestro_NSCR target_0220cb40
+#define SetUpSongGeneratorControls_data_022007c4 target_022007c4
+#define SetUpSongGeneratorControls_data_02200d18 target_02200d18
 #define SetRomDirectory target_0200136c
 #define LoadScreenTilemap target_02009380
 #define AttachSpriteWidgetToVector target_020114b0
@@ -16,9 +20,9 @@
 extern "C" {
 extern MemberCallbackRecord target_0220c3dc[]; /* the panel's callback table */
 /* Layout records of the six widget arrays. */
-extern u8 target_0220cb34[], target_0220cb40[], target_0220c634[],
-    target_0220c774[], target_0220c8f4[], target_022007c4[], target_0220c574[],
-    target_02200d18[];
+extern u8 str_Menu_GTS[], str_GTSEMaestro_NSCR[], target_0220c634[],
+    target_0220c774[], target_0220c8f4[], SetUpSongGeneratorControls_data_022007c4[], target_0220c574[],
+    SetUpSongGeneratorControls_data_02200d18[];
 void SetRomDirectory(void *), LoadScreenTilemap(void *, void *, int, int),
     AttachSpriteWidgetToVector(void *, void *, void *, int, void *, int, int, int),
     SetEntryAnimation(void *, int, int), SetControlVisibility(void *, int),
@@ -53,8 +57,8 @@ struct Animation {
  * widgets2724[0] four callbacks from the panel's table, and the lists are
  * attached to the prompt and the prompt to the panel. */
 extern "C" void SetUpSongGeneratorControls(SongGeneratorPanel *panel) {
-  SetRomDirectory(target_0220cb34);
-  LoadScreenTilemap(panel->tilemap, target_0220cb40, 0, 0);
+  SetRomDirectory(str_Menu_GTS);
+  LoadScreenTilemap(panel->tilemap, str_GTSEMaestro_NSCR, 0, 0);
   panel->promptOwner = panel;
   SetControlVisibility(panel->prompt, 0);
   ATTACH(randomPrompt, randomOptions, target_0220c634, 5);
@@ -72,7 +76,7 @@ extern "C" void SetUpSongGeneratorControls(SongGeneratorPanel *panel) {
   for (int i = 0; i < 9; ++i)
     SetEntryAnimation(&panel->styleOptions[i], 0, panel->animBase);
   SetEntryAnimation(panel->styleOptions, 0, panel->animBase + 1);
-  ATTACH(list2124, widgets21FC, target_022007c4, 3);
+  ATTACH(list2124, widgets21FC, SetUpSongGeneratorControls_data_022007c4, 3);
   for (int i = 0; i < 3; ++i)
     SetEntryAnimation(&panel->widgets21FC[i], 0, panel->animBase);
   const ArrangementLayout *layout = panel->widgets21FC[1].layout;
@@ -104,7 +108,7 @@ extern "C" void SetUpSongGeneratorControls(SongGeneratorPanel *panel) {
   *(MemberCallbackRecord *)&panel->widgets2724[0].callback7C = target_0220c3dc[31];
   *(MemberCallbackRecord *)&panel->widgets2724[0].callback84 = target_0220c3dc[15];
   *(MemberCallbackRecord *)&panel->widgets2724[0].callback64 = target_0220c3dc[28];
-  ATTACH(summaryList, summary, target_02200d18, 6);
+  ATTACH(summaryList, summary, SetUpSongGeneratorControls_data_02200d18, 6);
   for (int i = 0; i < 6; ++i)
     SetEntryAnimation(&panel->summary[i], 0, panel->animBase);
   AddDisplayChild(panel->prompt, &panel->randomPrompt);

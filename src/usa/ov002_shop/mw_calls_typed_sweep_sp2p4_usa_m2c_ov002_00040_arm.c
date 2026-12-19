@@ -14,7 +14,7 @@
 #define SetUpShopShelf target_021e72a0
 #define SetUpShelfView target_021e97e8
 #define StartMenuZoom target_021eb2c8
-#define SetBgLayersVisibility_021ecc44 target_021ecc44
+#define StopPreviewMusic target_021ecc44
 #define gSaveManagerHigh target_021cad24
 /* NAMES END */
 typedef int s32;
@@ -35,7 +35,7 @@ s32 ChangeView();
 s32 SetUpShopShelf();
 s32 SetUpShelfView();
 s32 StartMenuZoom();
-s32 SetBgLayersVisibility_021ecc44();
+s32 StopPreviewMusic();
 extern signed char target_0219f010[];   /* [0xD3]: probably "busy", set while a song preview or the saving window runs */
 extern SaveManagerHigh gSaveManagerHigh;
 extern s32 gShopOption;
@@ -71,7 +71,7 @@ void CloseShopShelf(ShopScene *scene, s32 button) {
     scene->shelf.list.flags |= SHOP_SHELF_SAVING;
     scene->zoom = SHOP_ZOOM_2X;
     scene->musicPlaying = 0;
-    SetBgLayersVisibility_021ecc44(scene, 0x10);
+    StopPreviewMusic(scene, 0x10);
     if (target_021a2b68 != 0) {
         target_0219f010[0xD3] = 0;
     }

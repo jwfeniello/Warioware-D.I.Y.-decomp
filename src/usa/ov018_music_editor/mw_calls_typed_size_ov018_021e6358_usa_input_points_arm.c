@@ -1,8 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HandleMusicPromptButtonYes ov018_021e6358_usa_input_points
+#define gNoteEditorCallbacks target_02207820
 #define gKeyInput target_020c975c
 #define ShowButtonStateAndPlaySound target_02037bd4
-#define AnimatePromptTextFromTable target_02037cf8
+#define ShowTimedButtonHint target_02037cf8
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -11,8 +12,8 @@ typedef unsigned char u8;
 
 /* Input state: keys at +8 are read only while the byte at +0x78 is set. */
 extern u8 gKeyInput[];
-extern MusicCallback target_02207820[]; /* member-function table */
-extern void ShowButtonStateAndPlaySound(), AnimatePromptTextFromTable();
+extern MusicCallback gNoteEditorCallbacks[]; /* member-function table */
+extern void ShowButtonStateAndPlaySound(), ShowTimedButtonHint();
 
 /* DS key bits. */
 #define KEY_A 0x1
@@ -30,11 +31,11 @@ void HandleMusicPromptButtonYes(NoteEditor *editor, MusicWidget *button) {
     if ((keys & KEY_RIGHT) || (keys & KEY_A) || (keys & KEY_LEFT) || (keys & KEY_Y))
         return;
     ShowButtonStateAndPlaySound(editor, button, 1, 1, 1);
-    AnimatePromptTextFromTable(editor, button, 0, 0);
-    first.word[0] = target_02207820[36].word[0];
-    first.word[1] = target_02207820[36].word[1] - 112;
+    ShowTimedButtonHint(editor, button, 0, 0);
+    first.word[0] = gNoteEditorCallbacks[36].word[0];
+    first.word[1] = gNoteEditorCallbacks[36].word[1] - 112;
     button->callback6C = first;
-    second.word[0] = target_02207820[35].word[0];
-    second.word[1] = target_02207820[35].word[1] - 112;
+    second.word[0] = gNoteEditorCallbacks[35].word[0];
+    second.word[1] = gNoteEditorCallbacks[35].word[1] - 112;
     editor->callback94 = second;
 }

@@ -2,7 +2,7 @@
 #define CommitGraphicsEditorLayer ov017_021e76b4_usa_CommitGraphicsEditorLayer
 #define CopyCanvasLayerBuffer target_02012c1c
 #define GetDisplayChild target_0201168c
-#define SetPromptTextFromTable target_02037cb4
+#define ShowDefaultButtonHint target_02037cb4
 #define FillCanvasRectangle target_02013a84
 #define QueueTileLayerUpload target_020168f8
 #define PlaySoundEffect target_02005ba4
@@ -14,7 +14,7 @@ typedef unsigned char u8;
 
 extern "C" {
 u8 *GetDisplayChild(GraphicsButtonGroup *, int);
-void SetPromptTextFromTable(GraphicsEditor *, u8 *, int), CopyCanvasLayerBuffer(GraphicsCanvas *, GraphicsCanvas *),
+void ShowDefaultButtonHint(GraphicsEditor *, u8 *, int), CopyCanvasLayerBuffer(GraphicsCanvas *, GraphicsCanvas *),
     FillCanvasRectangle(GraphicsCanvas *, int, int, int, int, int), QueueTileLayerUpload(GraphicsTileLayer *),
     PlaySoundEffect(GraphicsSound *, int), ResetEditorIdleTimer(GraphicsEditor *);
 int GetCanvasClearColor(GraphicsEditor *); /* canvas clear colour */
@@ -26,7 +26,7 @@ int GetCanvasClearColor(GraphicsEditor *); /* canvas clear colour */
  * selectionFrame with the clear colour, and refreshes that frame's sub
  * engine copy and tile layer. */
 extern "C" void CommitGraphicsEditorLayer(GraphicsEditor *editor) {
-  SetPromptTextFromTable(
+  ShowDefaultButtonHint(
       editor, GetDisplayChild(&editor->selectionOptionGroup, editor->selectionOptionGroup.selected), 0);
   if (editor->toolStep == 5) {
     editor->canvasChanged = 1;

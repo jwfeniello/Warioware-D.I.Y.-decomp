@@ -8,7 +8,7 @@
 #define gMessageBank target_021a2760
 #define gPaintScreenCallbacks target_02202600
 #define gNoCallback target_020bfc00
-#define SetWidgetTextFromTable target_02037c78
+#define ShowButtonHint target_02037c78
 #define LoadGraphicsEditorResourceSet target_021e48c8
 #define BuildTextToolImage target_021f0d50
 #define MoveDisplayObjectTo target_0200f084
@@ -42,7 +42,7 @@ struct HintCanvas {
 extern "C" {
 extern u8 gBgLayers[], gMessageBank[], gRandom[]; /* gRandom: random state */
 extern MemberCallbackRecord gPaintScreenCallbacks[], gNoCallback; /* the callback table, the empty callback */
-void PlaySoundEffect(GraphicsSound *, int), SetWidgetTextFromTable(GraphicsEditor *, GraphicsWidget *, int),
+void PlaySoundEffect(GraphicsSound *, int), ShowButtonHint(GraphicsEditor *, GraphicsWidget *, int),
     LoadGraphicsEditorResourceSet(GraphicsEditor *), BuildTextToolImage(GraphicsEditor *, int),
     MoveDisplayObjectTo(GraphicsWidget *, int, int, int, int),
     NNS_G2dMapScrToCharText(u8 *, int, int, int, int, int, int, int),
@@ -76,7 +76,7 @@ extern "C" void SelectGraphicsFontSet(GraphicsEditor *editor, GraphicsWidget *bu
     PlaySoundEffect(&editor->soundEffects, button->info->pressSound);
   PlaySoundEffect(&editor->soundEffects, 101);
   editor->fontSet = button->id;
-  SetWidgetTextFromTable(editor, button, 0);
+  ShowButtonHint(editor, button, 0);
   LoadGraphicsEditorResourceSet(editor);
   BuildTextToolImage(editor, BOTH_ENGINES_OBJ);
   MoveDisplayObjectTo(&editor->fontWidgets[FONT_CURSOR], button->x, button->y, 8, 4);

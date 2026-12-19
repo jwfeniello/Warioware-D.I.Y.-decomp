@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OrbulonStage_UpdateWonOutro ov024_021ecd7c_usa_flowtables
-#define SetAnimationIfChanged target_0200aa6c
+#define SetSpriteAnimationIfChanged target_0200aa6c
 #define SetOrbulonBoosterAnimations target_021ef7e8
 #define GetOrbulonRocketAnimation target_021ef6ec
 #define LinearInterpolate target_0200c4b8
@@ -15,7 +15,7 @@
 #define STAGE_OWN_PROTOTYPES
 #include "wwdiy/orbulon_stage.h"
 
-int SetAnimationIfChanged();
+int SetSpriteAnimationIfChanged();
 int SetOrbulonSubBg1();
 int SetOrbulonMainBg2();
 int SetOrbulonSubBg2();
@@ -45,11 +45,11 @@ void OrbulonStage_UpdateWonOutro(OrbulonStage *stage, int time) {
 
     ticks = STAGE_TICKS(time);
     if (ticks >= 16) {
-        SetAnimationIfChanged(stage->rocket.image,
+        SetSpriteAnimationIfChanged(stage->rocket.image,
                               GetOrbulonRocketAnimation(stage, stage->play.lives,
                                                          ORBULON_POSE_RISES));
     } else if (ticks >= 9) {
-        SetAnimationIfChanged(stage->rocket.image,
+        SetSpriteAnimationIfChanged(stage->rocket.image,
                               GetOrbulonRocketAnimation(stage, stage->play.lives,
                                                          ORBULON_POSE_SQUASHED));
     }

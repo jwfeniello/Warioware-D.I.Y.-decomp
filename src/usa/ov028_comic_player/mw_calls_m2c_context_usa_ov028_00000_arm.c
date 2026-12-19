@@ -2,7 +2,7 @@
 #define SetBgScrollFromControlY ov028_021df478_usa_context
 #define ShowNextComicPageOnA ov028_021df240_usa_context
 #define gKeyInput target_020c975c
-#define GetAbsoluteY target_0200eeec
+#define GetDisplayObjectY target_0200eeec
 #define ShowNextComicPage target_021df270
 #define gScreens target_020c94f4
 /* NAMES END */
@@ -15,14 +15,14 @@
 extern unsigned char gKeyInput[];
 #define KEY_INPUT_PRESSED 4
 #define KEY_A 1
-extern int GetAbsoluteY();
+extern int GetDisplayObjectY();
 
 /* COMIC_STEP_SCROLL, a control's step: scrolls BG2 of both screens with the
  * control's y, the sub screen to -y and the main screen 192 lines below
  * it, so the picture moves across the two screens. */
 void SetBgScrollFromControlY(int scene, int control) {
-    gScreens[SCREEN_SUB].bgScroll[2][1] = (int) (0 - GetAbsoluteY((void *) control));
-    gScreens[SCREEN_MAIN].bgScroll[2][1] = (int) (0 - (GetAbsoluteY((void *) control) - 0xC0));
+    gScreens[SCREEN_SUB].bgScroll[2][1] = (int) (0 - GetDisplayObjectY((void *) control));
+    gScreens[SCREEN_MAIN].bgScroll[2][1] = (int) (0 - (GetDisplayObjectY((void *) control) - 0xC0));
 }
 
 /* COMIC_STEP_KEY_NEXT, a sprite's step: while the sprite is visible, the

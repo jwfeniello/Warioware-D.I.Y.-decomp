@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenEditorTimeCondition ov019_0220197c_usa_RefreshEditorCoordinateControls
-#define ClampUnsigned_021e389c target_021e389c
+#define ClampRuleValue target_021e389c
 #define JumpObjectMotionToEnd target_0200e360
 #define gSaveManagerHigh target_021cad24
 #define gMessageBank target_021a2760
@@ -11,7 +11,7 @@
 #define RefreshEditorRangeControls target_021fb614
 #define ShowRuleTextPage target_02203818
 #define DrawPromptTextLayer target_02038ca0
-#define ResetEditorPanelControlVisibility target_021fc9c0
+#define ShowEditorQuestionButtons target_021fc9c0
 #define LoadEditorFrameTilemap target_021f80b0
 /* NAMES END */
 typedef unsigned char u8;
@@ -19,12 +19,12 @@ typedef unsigned char u8;
 extern "C" {
 /* data_021cad24 + 0xB2C is the game being edited (CurrentGame). */
 extern u8 gSaveManagerHigh[], gMessageBank[];
-int ReadRuleBits(const void *bits, int start, int width), ClampUnsigned_021e389c(int, int, int),
+int ReadRuleBits(const void *bits, int start, int width), ClampRuleValue(int, int, int),
     ReadSignedRuleBits(const void *bits, int start, int width), GetMessageString(u8 *, int);
 void ShowSlidingEditorControl_022032e4(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
     RefreshEditorRangeControls(MicrogameEditor *), ShowRuleTextPage(MicrogameEditor *),
     DrawPromptTextLayer(MicrogameEditor *, u8 *image, int text),
-    ResetEditorPanelControlVisibility(MicrogameEditor *), LoadEditorFrameTilemap(MicrogameEditor *),
+    ShowEditorQuestionButtons(MicrogameEditor *), LoadEditorFrameTilemap(MicrogameEditor *),
     JumpObjectMotionToEnd(EditorPanel *);
 /* Probably IsRuleItemLocked (renames file): 1 when the item may not be
  * edited. Declared unsigned char here, as the retail code reads it. */
@@ -80,7 +80,7 @@ extern "C" void OpenEditorTimeCondition(MicrogameEditor *editor, int refresh) {
     editor->areaRight = limit;
   ShowSlidingEditorControl_022032e4(
       editor,
-      ClampUnsigned_021e389c(
+      ClampRuleValue(
           READ_FIELD(CONDITION(editor), TIME_MODE), 0,
           1) == 0
           ? &editor->timePanel
@@ -94,11 +94,11 @@ extern "C" void OpenEditorTimeCondition(MicrogameEditor *editor, int refresh) {
       editor, editor->images[1],
       GetMessageString(
           gMessageBank,
-          TIME_TITLES + ClampUnsigned_021e389c(
+          TIME_TITLES + ClampRuleValue(
                          READ_FIELD(
                              CONDITION(editor), TIME_MODE),
                          0, 1)));
-  ResetEditorPanelControlVisibility(editor);
+  ShowEditorQuestionButtons(editor);
   LoadEditorFrameTilemap(editor);
   {
     int locked = target_02206510(editor, editor->object,

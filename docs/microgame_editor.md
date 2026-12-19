@@ -43,14 +43,14 @@ offsets mean the same thing in all of them.
 | Offset | Field | Evidence |
 | --- | --- | --- |
 | `+0x0C` | `time` (panels and sprites; 20.12) | The panel steps wait for it (see `panelF370`); the scene control's integer time sets the dash phase of `DrawEditorRegionPreviewBox`; a motion preview restarts after 60 ticks |
-| `+0x14` / `+0x16` | `x`, `y` (s16), relative to the parent | `GetAbsoluteX` returns x + originX |
+| `+0x14` / `+0x16` | `x`, `y` (s16), relative to the parent | `GetDisplayObjectX` returns x + originX |
 | `+0x1A` / `+0x1C` | `halfWidth`, `halfHeight` (s16), probably half the control's size | `ResetEditorStageControls` sets areaControl's to (128, 96), half the screen; graphics_editor.h has the same fields |
 | `+0x1E` | `touchIndex` (u8): the touch-history entry of the touch on the control | `GetTouchHistoryEntry(&gTouchInput, touchIndex)` (`SetEditorPlaybackSpeed`, `DragEditorTimelineCursor`) |
 | `+0x20` | `flags`: bit 3 `CONTROL_VISIBLE` (`SetControlVisibility`), bit 7 `CONTROL_BUSY` | On the scene control `CONTROL_BUSY` marks a running panel transition; on a button it marks one that cannot be used |
 | `+0x21` | `touchState`: bit 6 `CONTROL_HELD`, probably held by the stylus | Release and scroll handlers return early when it is clear; `SetControlVisibility` clears bits 4-6 when hiding |
 | `+0x24` | `animation`, the motion record (8 bytes) | `UpdateAnimationTimer` and `StartWidgetMotion(Default)` take its address; the key frames of the previewPanel slides go here |
 | `+0x2C` | `inputFlags`: bit 0 `CONTROL_ENABLED`, probably "accepts touches" | `SetAnimationActive` writes it; set for every list control by `InvalidateEditorListItems` |
-| `+0x38` / `+0x3A` | `originX`, `originY`: the parent's absolute position | `GetAbsoluteX/Y`, the scroll functions |
+| `+0x38` / `+0x3A` | `originX`, `originY`: the parent's absolute position | `GetDisplayObjectX/Y`, the scroll functions |
 | `+0x40` | `flags40` (panels), bit 0 of unknown meaning | Cleared on panel22F28 when a panel closes (`BeginEditorPanelCloseTransition`), set when state 2 is restored (`RestoreEditorModeControls`) |
 | `+0x50`-`+0x56` | `left50`, `top52`, `left54`, `top56` (controls, s16), probably the touch area | `left50 + left54` is where a slider's track starts (`DragEditorTimelineCursor`), `top52 + top56` the top of a scroll bar |
 | `+0x58` | `receiver` (sprites): the object the callbacks run on | `InitStageDisplaySprites` sets the scene's control at 0x38 on the `stageDisplay` sprites |
@@ -89,7 +89,7 @@ animation.
 | `0xC84`, `0xD4C`, `0xE14` | `sceneControlC84`, `sceneWidgetD4C`, `sceneWidgetE14` (`EditorWidget`) | Built by the scene base constructor. `sceneControlC84` is passed to `SetAnimationActive` in many places; `UpdateRegionPopupButtons` tests its bit 0 |
 | `0x24C0` | `idleTimer` | `ResetEditorIdleTimer`. The scene base ends at 0x24C8. |
 | `0x24C8` | `words24C8[8]`, cleared by the constructor | The destructor frees `[0]`-`[3]` (`FreeHeapLocked`) when set |
-| `0x24E8` | `palettes[2]` | `ConstructPaletteResource`; destroyed by `ConstructResource` (proposed `DestructPaletteResource`) |
+| `0x24E8` | `palettes[2]` | `ConstructPalette`; destroyed by `ConstructResource` (proposed `DestructPalette`) |
 | `0x2500` | `images[6]`: `CanvasSurface` objects kept as bytes (`EDITOR_IMAGE(editor, i)`) | `[2]` an icon sheet (`EDITOR_ICON_BYTES` = 0x280 per icon); `[4]`/`[5]` filled from rows of `[3]` and sent to VRAM (`LoadEditorPanelTiles_Surface25A0/25C8`); `[5]` is cleared when the example page opens |
 | `0x25F0` | `objectImages[15]` | One label canvas per object (`DrawObjectLabelText`) |
 | `0x2848` | `images2848[4]` | `[0]`, `[1]` released every frame; messages are drawn on `[0]`, the example caption on `[1]`; `[2]` is copied into objectInfoControls[10]'s tiles (`RefreshEditorFrameButtons`); `[3]` holds 16 frames shown on `artButtons[16]` while paused |
@@ -172,7 +172,7 @@ animation.
 
 ### The list scroll
 
-All in tile rows of 8 pixels. `GetEditorRemainingSpace` returns the largest
+All in tile rows of 8 pixels. `GetEditorMaxScroll` returns the largest
 scroll, `listRows - (listRowOffset + listVisibleRows)`.
 
 | Offset | Field | Meaning |
@@ -236,9 +236,9 @@ panel closes; `RestoreEditorModeControls` turns on the ones of the view.
 ## The state machine
 
 `state` is an `EditorStateMachine` (`ClearFiveWords`,
-`AdvanceSequenceCounter` at `02001c50`): current, next (-1 for none),
+`AdvanceStepSequence` at `02001c50`): current, next (-1 for none),
 frames, time and previous time. Code sets `state.next` and calls
-`AdvanceSequenceCounter(&editor->state, 0)`, which switches at once.
+`AdvanceStepSequence(&editor->state, 0)`, which switches at once.
 `GetEditorModePanel` maps every state to its panel, `ActivateEditorPanelForMode`
 lays each one out, and `RestoreEditorModeControls` (`022051d8`) shows it
 again after a panel has closed.
@@ -314,7 +314,7 @@ Notes on single states, all probable:
 | `gEditLock` | Edit permission, shared with the music editor: `EDIT_SESSION_FREE` (0), `EDIT_SESSION_READ_ONLY` (1), `EDIT_SESSION_LESSON` (4). In a lesson the lesson's rule bits decide what is locked |
 | `gSaveManagerHigh + 0xB2C` | The game being edited (the same word as `CurrentGame`, `021cb850`). Sources that address it from `021cad24` keep doing so (relocation), through a local `EDITED_GAME` macro |
 | `gSaveManagerHigh + 0xB54` | The lesson number, 0-based (`LESSON_NUMBER`) |
-| `data_021b5d24` / `data_021c5d24` | The edited game data / a pointer to another copy, probably the one the editor was opened with (`RestoreEditedRule`, `RestoreEditedRuleAction` restore from it) |
+| `gWorkCreation` / `data_021c5d24` | The edited game data / a pointer to another copy, probably the one the editor was opened with (`RestoreEditedRule`, `RestoreEditedRuleAction` restore from it) |
 | `data_021a2b70` | Probably set when the editor opens for a lesson |
 | `gNoCallback` | The empty member callback |
 | `data_0220b5e0` | The editor's member callbacks, 8 bytes each (filled by the static initialiser `0220a75c`). They are scene member functions; before one goes into a control, its `this` adjustment is reduced by 112 = 2 x 0x38 (stored doubled), making it a member of the scene control at 0x38 |

@@ -7,6 +7,8 @@
 #define UpdateTrackNoteIndicator target_021f706c
 #define gScreens target_020c94f4
 #define SetSpriteAnimationIndex target_0200aa2c
+#define ScrollArrangementBeatStrip_data_021fef92 target_021fef92
+#define ScrollArrangementBeatStrip_data_021fefdc target_021fefdc
 /* NAMES END */
 typedef unsigned char u8;
 typedef short s16;
@@ -22,9 +24,9 @@ extern MusicSong *gMusicSong;
 /* Background layer settings; +0x1F4 is the sub screen's x scroll
  * (docs/microgame_editor.md). */
 extern u8 gScreens[];
-extern const s16 target_021fef92[]; /* start x of each track's play marker; -1 is none */
+extern const s16 ScrollArrangementBeatStrip_data_021fef92[]; /* start x of each track's play marker; -1 is none */
 extern const s16 target_021fef9c[]; /* first beat mark animation per track */
-extern const int target_021fefdc[]; /* x offset of each step inside a beat mark */
+extern const int ScrollArrangementBeatStrip_data_021fefdc[]; /* x offset of each step inside a beat mark */
 }
 
 #define BG_SCROLL_X(settings) (*(int *)((u8 *)(settings) + 0x1f4))
@@ -107,7 +109,7 @@ extern "C" void ScrollArrangementBeatStrip(ArrangementScene *scene) {
   }
   int idx, wrapBeat, columnX;
   MusicWidget *mark;
-  TrackMarks marks = *(const TrackMarks *)target_021fef92;
+  TrackMarks marks = *(const TrackMarks *)ScrollArrangementBeatStrip_data_021fef92;
   for (int i = 0; i < MARK_COLUMNS; i++) {
     columnX = i * BEAT_PIXELS + x;
     wrapBeat = -i;
@@ -150,7 +152,7 @@ extern "C" void ScrollArrangementBeatStrip(ArrangementScene *scene) {
           int step = column * MUSIC_STEPS_PER_BEAT + b;
           if (step == scene->timing.step && marks.x[track] == -1)
           {
-            int t = target_021fefdc[b];
+            int t = ScrollArrangementBeatStrip_data_021fefdc[b];
             marks.x[track] = t + columnX;
           }
         } else if (scene->gridFlags[0]) {

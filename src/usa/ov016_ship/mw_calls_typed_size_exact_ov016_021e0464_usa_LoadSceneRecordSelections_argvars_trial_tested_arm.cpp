@@ -6,7 +6,7 @@
 /* NAMES END */
 #include "wwdiy/ship_screen.h"
 typedef unsigned char u8;
-/* data_021a2d4c and data_021a2d5f: SaveRecord 0x0028 and 0x003B in
+/* data_021a2d4c and gPlayerName: SaveRecord 0x0028 and 0x003B in
  * gSaveManager, the brand name and the player's name. */
 extern "C" {
 extern u8 gSaveManagerHigh[], target_021a2d5f[], gSaveBrand[];

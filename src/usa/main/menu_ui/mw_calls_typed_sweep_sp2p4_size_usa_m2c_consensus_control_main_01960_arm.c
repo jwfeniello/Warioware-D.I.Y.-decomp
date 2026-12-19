@@ -3,7 +3,7 @@
 #define SetControlVisibility target_0200ea20
 #define SetEntryAnimation target_02011960
 #define LoadScriptHandTiles target_0204d1b0
-#define StartAnimationSimple target_0200d730
+#define PushAnimationChangeKeyframe target_0200d730
 #define ReadScriptU8 target_0204c6d4
 #define ClearMotion target_0200d814
 #define MoveMotionIntoPosition target_0200ee98
@@ -12,7 +12,7 @@
 
 extern unsigned int gScriptOperands;
 unsigned char ReadScriptU8(EventProc *, unsigned char *, unsigned int *);
-void StartAnimationSimple(void *motion, int frame, int animation);
+void PushAnimationChangeKeyframe(void *motion, int frame, int animation);
 void ClearMotion(void *motion);
 void SetControlVisibility(MenuSprite *, int);
 void MoveMotionIntoPosition(MenuSprite *);
@@ -57,9 +57,9 @@ unsigned char ScriptCmdHand(EventProc *proc) {
         MoveMotionIntoPosition(proc->control120);
         ClearMotion(proc->control120->motion);
         downHand = proc->control120;
-        StartAnimationSimple(downHand->motion, 0, (int)(short)(downHand->layout->animations[0] + 1));
+        PushAnimationChangeKeyframe(downHand->motion, 0, (int)(short)(downHand->layout->animations[0] + 1));
         upHand = proc->control120;
-        StartAnimationSimple(upHand->motion, SCRIPT_HAND_TAP_FRAMES, (int)upHand->layout->animations[0]);
+        PushAnimationChangeKeyframe(upHand->motion, SCRIPT_HAND_TAP_FRAMES, (int)upHand->layout->animations[0]);
         hand = proc->control120;
         hand->motionFlags = (unsigned char)(hand->motionFlags & ~MOTION_LOOP);
         return 0U;

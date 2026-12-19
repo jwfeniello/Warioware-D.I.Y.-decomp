@@ -4,19 +4,26 @@
 #define ByteChecksum target_0202d3e8
 #define ToggleSaveBlockBank target_0202c408
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/save.h"
 
-extern int WriteBackupData();
-extern unsigned int ByteChecksum();
-extern void ToggleSaveBlockBank();
+#define gBackupDevice target_0219f920      /* cartridge backup (save) device */
+extern int gBackupDevice;
+void WriteBackupData(int *device, int offset, const void *data, unsigned int size);
+int ByteChecksum(const void *data, unsigned int size);
+void ToggleSaveBlockBank(SaveRecord *save, int block);
 
-void  WriteChecksummedSaveBlock(int a1, int a2, unsigned int *a3, unsigned int a4)
+#define DOUBLE_BLOCKS 0x20000              /* SaveRecord.blockBank: 0x10000 bytes per block and bank */
+
+/* Writes double-buffered block `block` of the save area into the bank that is
+ * not current, which then becomes the current one. `data` starts with a word
+ * for the checksum, filled in here, of the `size` bytes after it
+ * (ReadChecksummedSaveBlock reads it back). */
+void WriteChecksummedSaveBlock(SaveRecord *save, int block, int *data, unsigned int size)
 {
-  int v8; 
+    int bank;
 
-  ToggleSaveBlockBank((void *)a1, a2);
-  v8 = *(char *)(a1 + a2 + 24);
-  *a3 = ByteChecksum((int)(a3 + 1), a4);
-  WriteBackupData(((void *)0x219F920u), ((v8 + 2 * a2) << 16) + 0x20000, (int *)a3, a4 + 4);
+    ToggleSaveBlockBank(save, block);
+    bank = save->blockBank[block];
+    *data = ByteChecksum(data + 1, size);
+    WriteBackupData(&gBackupDevice, ((bank + 2 * block) << 16) + DOUBLE_BLOCKS, data, size + 4);
 }
-

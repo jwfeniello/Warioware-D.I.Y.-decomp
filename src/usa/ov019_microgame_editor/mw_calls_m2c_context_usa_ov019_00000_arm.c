@@ -9,7 +9,7 @@ typedef unsigned char u8;
 
 s32 CopyMicrogameRuleEntries();
 s32 CopyObjectRuleAction();
-/* data_021b5d24 is the game being edited; data_021c5d24 points at another
+/* gWorkCreation is the game being edited; data_021c5d24 points at another
  * copy of the game data, probably the one the editor was opened with. */
 extern u8 target_021b5d24[];
 extern s32 target_021c5d24;

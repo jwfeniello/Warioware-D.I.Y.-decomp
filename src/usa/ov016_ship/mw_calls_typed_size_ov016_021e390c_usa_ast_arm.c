@@ -5,12 +5,12 @@
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define FillTilemapSequence target_02009770
-#define JumpObjectMotionForward target_0200e4a4
+#define JumpObjectMotionToForwardEnd target_0200e4a4
 #define SetMotionReverse target_0200ee2c
 #define SetWidgetListVisibility target_020116a4
 #define DrawPromptText target_02038bbc
-#define ClearTopScreenTilemap target_02038c68
-#define SetSceneControlsVisibility_021e2e78 target_021e2e78
+#define MapTitleTextToMainBg2 target_02038c68
+#define HideShipLists target_021e2e78
 #define SelectShipLock target_021e3aa0
 /* NAMES END */
 #include "wwdiy/ship_screen.h"
@@ -20,13 +20,13 @@ extern BgLayer target_021a0b0c;
 extern unsigned char gMessageBank[];
 char *GetMessageString(unsigned char *, int);
 void FillTilemapSequence(BgLayer *, unsigned int, int, unsigned short, unsigned int, unsigned int);
-void JumpObjectMotionForward(void *);
+void JumpObjectMotionToForwardEnd(void *);
 void SetControlVisibility(void *, int);
 void SetMotionReverse(void *, int);
 void SetWidgetListVisibility(void *, int);
 void DrawPromptText(ShipScreen *, CanvasSurface *, char *);
-void ClearTopScreenTilemap(ShipScreen *);
-void SetSceneControlsVisibility_021e2e78(ShipScreen *);
+void MapTitleTextToMainBg2(ShipScreen *);
+void HideShipLists(ShipScreen *);
 void SelectShipLock(ShipScreen *, int);
 
 /* Opens the import setting page: sub BG3 instead of BG0, main BG2 and BG3
@@ -45,11 +45,11 @@ void OpenShipLockPage(ShipScreen *ship)
   gScreens[SCREEN_SUB].layers = (gScreens[SCREEN_SUB].layers & ~SCREEN_LAYER_BG0) | SCREEN_LAYER_BG3;
   gScreens[SCREEN_MAIN].layers = gScreens[SCREEN_MAIN].layers | (SCREEN_LAYER_BG2 | SCREEN_LAYER_BG3);
   FillTilemapSequence(&target_021a0b0c, 4U, 0x10, 0xD358U, 0x18U, 3U);
-  SetSceneControlsVisibility_021e2e78(ship);
+  HideShipLists(ship);
   DrawPromptText(ship, &ship->windowImage, GetMessageString(gMessageBank, SHIP_MSG_IMPORT_SETTING));
-  JumpObjectMotionForward(&ship->base.widgets[0]);
+  JumpObjectMotionToForwardEnd(&ship->base.widgets[0]);
   ((ShipWidget *)&ship->base.widgets[0])->motionFlags = (((ShipWidget *)&ship->base.widgets[0])->motionFlags & (~1)) | 1;
-  ClearTopScreenTilemap(ship);
+  MapTitleTextToMainBg2(ship);
   SetControlVisibility(&ship->previewList, 1);
   SetWidgetListVisibility(&ship->previewList, 0);
   SetControlVisibility(&ship->preview[3], 1);

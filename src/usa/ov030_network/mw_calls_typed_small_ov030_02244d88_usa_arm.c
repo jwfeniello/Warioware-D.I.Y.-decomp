@@ -1,8 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWCi_Acc_GetPlayerId ov030_02244d88_usa_call
+#define DWC_SetGsProfileId ov030_02245758_usa_call
 #define MI_CpuFill8 target_0209561c
+#define DWC_ReportFriendData target_02245888
 #define AddHeaderList target_02245a7c
 #define WakeThreadIfNotDone target_020933e0
 #define ClearQuad_02093bcc target_02093bcc
+#define MATHi_CRC32InitTableRev target_020a62bc
 #define ComputeCrc32 target_020a6388
 /* NAMES END */
 typedef unsigned int u32;
@@ -15,7 +19,7 @@ typedef signed char s8;
 extern int WakeThreadIfNotDone();
 extern int ClearQuad_02093bcc();
 extern int MI_CpuFill8();
-extern int target_020a62bc();
+extern int MATHi_CRC32InitTableRev();
 extern int ComputeCrc32();
 extern int target_02244d3c();
 extern int target_02244ddc();
@@ -23,7 +27,7 @@ extern int target_02244de4();
 extern int target_02244dec();
 extern int target_02244ee8();
 extern int target_02244f00();
-extern int target_02245888();
+extern int DWC_ReportFriendData();
 extern int AddHeaderList();
 extern int target_02245c0c();
 extern int target_02246050();
@@ -31,7 +35,7 @@ extern int target_02246440();
 extern int target_02247158();
 extern int target_02247280();
 
-u32 ov030_02244d88_usa_call(u32 arg0)
+u32 DWCi_Acc_GetPlayerId(u32 arg0)
 {
     u32 v0 = *(volatile u32 *)(arg0 + 8u);
     return v0;
@@ -137,7 +141,7 @@ int  ov030_022455c8_usa_call(int a1)
 
   v2 = 0xedb88320u;
   *(u32 *)(a1 + 32) &= ~1u;
-  target_020a62bc(v4, v2);
+  MATHi_CRC32InitTableRev(v4, v2);
   result = ComputeCrc32(v4, a1, 60);
   *(u32 *)(a1 + 60) = result;
   return result;
@@ -150,7 +154,7 @@ int  ov030_022456c8_usa_call(int *a1, int a2, int a3)
   return target_02244f00(a1, 2);
 }
 
-int  ov030_02245758_usa_call(int *a1, int a2)
+int  DWC_SetGsProfileId(int *a1, int a2)
 {
   MI_CpuFill8(a1, 0, 12);
   target_02244de4((int)a1, a2);
@@ -159,8 +163,8 @@ int  ov030_02245758_usa_call(int *a1, int a2)
 
 int  ov030_02245910_usa_call(int a1)
 {
-  target_02245888(a1, (u32 *)(a1 + 4));
-  return target_02245888(a1, (u32 *)(a1 + 16));
+  DWC_ReportFriendData(a1, (u32 *)(a1 + 4));
+  return DWC_ReportFriendData(a1, (u32 *)(a1 + 16));
 }
 
 int  ov030_02245cac_usa_call(int a1, int a2, int a3)

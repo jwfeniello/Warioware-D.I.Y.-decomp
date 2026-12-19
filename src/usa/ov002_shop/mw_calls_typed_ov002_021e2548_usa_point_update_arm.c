@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FlashStage6Tile ov002_021e2548_usa_point_update
-#define StartAnimationSimple target_0200d730
+#define PushAnimationChangeKeyframe target_0200d730
 #define gNoCallback target_020bfc00
 #define ClearMotion target_0200d814
 /* NAMES END */
@@ -10,7 +10,7 @@ typedef unsigned char u8;
 
 extern SceneCallback gNoCallback;
 extern SceneCallback gShopSteps[];
-void StartAnimationSimple(void *, s32, s32);
+void PushAnimationChangeKeyframe(void *, s32, s32);
 void ClearMotion(void *);
 
 /* Unlock announcement of stage 6 (ShopScene.announcedStage 6; called
@@ -24,12 +24,12 @@ void FlashStage6Tile(ShopScene *scene, ShopControl *control) {
     motion = scene->stageTiles[6].motion;
     control->done = gNoCallback;
     ClearMotion(motion);
-    StartAnimationSimple(motion, 0, 0x8B);
-    StartAnimationSimple(motion, 30, 0x8F);
-    StartAnimationSimple(motion, 45, 0x8B);
-    StartAnimationSimple(motion, 60, 0x8F);
-    StartAnimationSimple(motion, 75, 0x8B);
-    StartAnimationSimple(motion, 90, 0x8F);
+    PushAnimationChangeKeyframe(motion, 0, 0x8B);
+    PushAnimationChangeKeyframe(motion, 30, 0x8F);
+    PushAnimationChangeKeyframe(motion, 45, 0x8B);
+    PushAnimationChangeKeyframe(motion, 60, 0x8F);
+    PushAnimationChangeKeyframe(motion, 75, 0x8B);
+    PushAnimationChangeKeyframe(motion, 90, 0x8F);
     {
         SceneCallback step = gShopSteps[SHOP_STEP_UNLOCK_STAGE_6];
         step.adjust -= SCENE_CALLBACK_ADJUST;

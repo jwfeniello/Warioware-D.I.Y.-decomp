@@ -1,13 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AddChannelEntry main_0201afa8_usa_AddChannelEntry
-#define QueueRejectRecord target_0201bd40
-#define ClearChannelEntryStruct target_0201aed4
+#define QueueMpRejectRecord target_0201bd40
+#define ClearMpRemotePort target_0201aed4
 /* NAMES END */
 #include "wwdiy/multiplayer.h"
 extern "C" {
 /* queues an MP_RECORD_REJECT record for `tag` to `aid` */
-void QueueRejectRecord(MpSRMgr *, unsigned aid, unsigned tag);
-void ClearChannelEntryStruct(MpSRMgr *, MpRemotePort *);
+void QueueMpRejectRecord(MpSRMgr *, unsigned aid, unsigned tag);
+void ClearMpRemotePort(MpSRMgr *, MpRemotePort *);
 }
 
 /* Records a receiver that peer `aid` has opened on `port` with `tag` (an
@@ -15,7 +15,7 @@ void ClearChannelEntryStruct(MpSRMgr *, MpRemotePort *);
  * full the open is answered with a reject record instead. */
 extern "C" void AddChannelEntry(MpSRMgr *manager, unsigned aid, unsigned port, unsigned tag) {
   if (manager->remotePortCount >= MP_MAX_REMOTE_PORTS) {
-    QueueRejectRecord(manager, aid, tag);
+    QueueMpRejectRecord(manager, aid, tag);
     return;
   }
   for (unsigned i = 0; i < manager->remotePortCount; ++i) {
@@ -24,7 +24,7 @@ extern "C" void AddChannelEntry(MpSRMgr *manager, unsigned aid, unsigned port, u
       return;
   }
   MpRemotePort *entry = &manager->remotePorts[manager->remotePortCount];
-  ClearChannelEntryStruct(manager, entry);
+  ClearMpRemotePort(manager, entry);
   entry->tag = tag;
   entry->aid = aid;
   entry->port = port;

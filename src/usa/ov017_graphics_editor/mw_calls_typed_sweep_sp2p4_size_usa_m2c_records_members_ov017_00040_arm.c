@@ -3,15 +3,17 @@
 #define gSound target_020ca010
 #define IsSaveFlag2ClearOrEditLocked target_02039dbc
 #define PlayMusicOnce target_02005f30
+#define str_Menu_GTG_ov017 target_022052c4
+#define str_GTGEODir0_NCGR target_022054fc
 #define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
 #define SetRomDirectory target_0200136c
-#define ResetMenuSoundState target_02005f8c
+#define StopMusic target_02005f8c
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetMotionReverse target_0200ee2c
 #define SelectRadioButton target_02011cc8
 #define ShowButtonStateAndPlaySound target_02037bd4
 #define ApplyGraphicsEditorToolMode target_021e6d18
-#define RefreshGraphicsSelectionView target_021ef75c
+#define RefreshEditorControls target_021ef75c
 #define ApplyGraphicsSelection target_021f1dd4
 #define RenderColorButtonIcons target_021f20c4
 #define LoadImageResourceToSprite target_021f293c
@@ -23,20 +25,20 @@ typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
 
-extern s32 target_022052c4;
-extern s32 target_022054fc;
+extern s32 str_Menu_GTG_ov017;
+extern s32 str_GTGEODir0_NCGR;
 extern u8 gSound[]; /* sound system state, probably */
 s32 IsSaveFlag2ClearOrEditLocked(void);
 s32 FinishGraphicsToolStep_021f4ea4(GraphicsEditor *);
 void SetRomDirectory(void *);
 void PlayMusicOnce(void *, s32);
-void ResetMenuSoundState(void *, s32);
+void StopMusic(void *, s32);
 void SetSpriteAnimationIndex(void *, s16);
 void SetMotionReverse(GraphicsWidget *, s32);
 void SelectRadioButton(GraphicsButtonGroup *, s16);
 void ShowButtonStateAndPlaySound(void *, void *, u8, s32, s32);
 void ApplyGraphicsEditorToolMode(GraphicsEditor *);
-void RefreshGraphicsSelectionView(GraphicsEditor *);
+void RefreshEditorControls(GraphicsEditor *);
 void ApplyGraphicsSelection(GraphicsEditor *);
 void RenderColorButtonIcons(GraphicsEditor *);
 void LoadImageResourceToSprite(GraphicsEditor *, void *);
@@ -65,17 +67,17 @@ void CancelGraphicsSubTool(GraphicsEditor *editor, s32 button) {
     if ((tool != GRAPHICS_TOOL_STAMP) && (tool != GRAPHICS_TOOL_TEXT)) {
     } else {
         SetSpriteAnimationIndex(editor->buttons[21].image, 0xF0);
-        SetRomDirectory(&target_022052c4);
-        LoadImageResourceToSprite(editor, &target_022054fc);
+        SetRomDirectory(&str_Menu_GTG_ov017);
+        LoadImageResourceToSprite(editor, &str_GTGEODir0_NCGR);
         UpdateOptionToolIcon(editor);
         SetMotionReverse(&editor->toolPanel[4], 0);
     }
     RenderColorButtonIcons(editor);
-    RefreshGraphicsSelectionView(editor);
+    RefreshEditorControls(editor);
     SelectRadioButton(&editor->toolGroup, editor->previousTool);
     ApplyGraphicsEditorToolMode(editor);
     if ((IsSaveFlag2ClearOrEditLocked() != 0) && (editor->subEdit == 0)) {
-        ResetMenuSoundState(gSound, 0x10);
+        StopMusic(gSound, 0x10);
         flag = editor->isMarioPaint;
         /* subEdit is tested again, as in the retail code. */
         if (editor->subEdit == 0) {

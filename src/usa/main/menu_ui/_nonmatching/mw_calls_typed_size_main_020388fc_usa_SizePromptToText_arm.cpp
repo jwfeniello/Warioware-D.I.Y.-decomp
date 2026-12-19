@@ -15,6 +15,11 @@ void SetPromptLayout(u8 *, short, short, unsigned short, unsigned short, short,
                      unsigned short, int, u8, int, short, short);
 }
 
+/* Lays out the scene's prompt window around a text, in the middle of the
+ * screen: wide enough for the longest line (14 tiles at least), high enough
+ * for its lines plus `padding` pixels, which callers use to make room for
+ * buttons. `layer` is the window's frame, `tile` the first character of the
+ * text, enterAction and exitAction the sounds. The caller opens it. */
 extern "C" void SizePromptToText(
     u8 *scene, u8 *layer, const void *text, unsigned short tile, u8 enabled,
     short enterAction, short exitAction, int padding) {

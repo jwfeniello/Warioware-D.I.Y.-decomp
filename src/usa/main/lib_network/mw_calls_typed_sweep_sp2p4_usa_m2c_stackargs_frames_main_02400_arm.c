@@ -1,3 +1,9 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ghiDoSecuringSession main_0205c2c4_usa_m2c_stackargs_sweep_sp2p4_frame_408
+#define ghiAppendDataToBuffer target_02056f1c
+#define ghiDecryptReceivedData target_0205756c
+#define ghiDoReceive target_020576ac
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
@@ -5,14 +11,14 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 #define NULL 0
 
-s32 target_02056f1c(void *, M2C_UNK *, s32);
+s32 ghiAppendDataToBuffer(void *, M2C_UNK *, s32);
 s32 target_02057324(void *);
-s32 target_0205756c(void *);
-s32 target_020576ac(void *, u8 *, s32 *);
+s32 ghiDecryptReceivedData(void *);
+s32 ghiDoReceive(void *, u8 *, s32 *);
 void target_02057304(void *);
 void target_020574bc(void *, u8 *, u8 *);
 
-void main_0205c2c4_usa_m2c_stackargs_sweep_sp2p4_frame_408(void *arg0) {
+void ghiDoSecuringSession(void *arg0) {
     struct {
         s32 sp0;
         u8 sp4;
@@ -38,7 +44,7 @@ void main_0205c2c4_usa_m2c_stackargs_sweep_sp2p4_frame_408(void *arg0) {
     }
 block_9:
     frame.sp0 = 0x401;
-    temp_r0 = target_020576ac(arg0, &frame.sp4, &frame.sp0);
+    temp_r0 = ghiDoReceive(arg0, &frame.sp4, &frame.sp0);
     if ((u32) (temp_r0 - 2) <= 1U) {
         M2C_FIELD(arg0, s32 *, 0x120) = 1;
         M2C_FIELD(arg0, s32 *, 0x3C) = 0x11;
@@ -47,10 +53,10 @@ block_9:
     if (temp_r0 != 0) {
         return;
     }
-    if (target_02056f1c(arg0 + 0xC0, (s32 *) &frame.sp4, frame.sp0) == 0) {
+    if (ghiAppendDataToBuffer(arg0 + 0xC0, (s32 *) &frame.sp4, frame.sp0) == 0) {
         return;
     }
-    if (target_0205756c(arg0) == 0) {
+    if (ghiDecryptReceivedData(arg0) == 0) {
         M2C_FIELD(arg0, s32 *, 0x120) = 1;
         M2C_FIELD(arg0, s32 *, 0x3C) = 0x11;
         return;

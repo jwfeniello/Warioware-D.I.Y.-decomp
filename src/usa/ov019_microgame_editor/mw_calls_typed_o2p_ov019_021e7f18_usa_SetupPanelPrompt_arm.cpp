@@ -7,7 +7,7 @@
 #define SizePromptToText target_020388fc
 #define ShowPromptChoice2 target_02038290
 #define SetEditorPanelInputDisabled target_021e31d0
-#define StopSoundHandle_02005be0 target_02005be0
+#define StopSoundPlayer target_02005be0
 #define ResetEditorIdleTimer target_02039d3c
 #define gMicrogameEditorCallbacks target_0220b5e0
 /* NAMES END */
@@ -22,7 +22,7 @@ void ShowButtonStateAndPlaySound(u8 *, int, int, int, int),
     ShowPromptChoice2(u8 *, int, MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord);
-void SetEditorPanelInputDisabled(u8 *, int), StopSoundHandle_02005be0(u8 *, int),
+void SetEditorPanelInputDisabled(u8 *, int), StopSoundPlayer(u8 *, int),
     ResetEditorIdleTimer(u8 *);
 }
 /* This file uses ov019_editor_panel.h, whose EditorControl class clashes
@@ -44,7 +44,7 @@ static inline MemberCallbackRecord panelCallback(int index) {
 extern "C" void PressSetupExitButton(u8 *editor, int button) {
   ShowButtonStateAndPlaySound(editor, button, 0, 1, 0);
   SetEditorPanelInputDisabled(editor, 1);
-  StopSoundHandle_02005be0(editor + EDITOR_SOUND_29E0, 0);
+  StopSoundPlayer(editor + EDITOR_SOUND_29E0, 0);
   SizePromptToText(editor, editor + EDITOR_TILEMAP_10,
                   GetMessageString(gMessageBank, 0x140014), 640, 1, 11, 12,
                   20);

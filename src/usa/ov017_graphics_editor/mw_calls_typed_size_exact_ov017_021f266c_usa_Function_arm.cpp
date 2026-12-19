@@ -9,7 +9,7 @@
 #define SetCanvasPixel target_01ff89bc
 #define QueueCanvasToVram target_01ff87cc
 #define GetSpriteTileNumber target_0200aa84
-#define GetFrameData target_021f1290
+#define GetGlyphImage target_021f1290
 #define gMessageBank target_021a2760
 /* NAMES END */
 typedef unsigned char u8;
@@ -30,7 +30,7 @@ void SetControlVisibility(GraphicsButton *button, int visible);
 int GetSpriteTileNumber(u8 *sprite);
 int NNS_G2dFontFindGlyphIndex(u8 *font, int code);
 s8 *NNS_G2dFontGetCharWidthsFromIndex(u8 *font, int glyph);
-u8 *GetFrameData(u8 *font, int glyph);
+u8 *GetGlyphImage(u8 *font, int glyph);
 
 extern u8 gMessageBank[];
 }
@@ -84,7 +84,7 @@ extern "C" void RenderTextStampGlyphs(GraphicsEditor *editor)
         button = &editor->pageItemButtons[k];
         SetControlVisibility(button, 1);
         g = NNS_G2dFontFindGlyphIndex(font, DECODE(&p));
-        bits = GetFrameData(font, g);
+        bits = GetGlyphImage(font, g);
         if (g == NO_GLYPH || bits == 0) {
             SetControlVisibility(button, 0);
             continue;

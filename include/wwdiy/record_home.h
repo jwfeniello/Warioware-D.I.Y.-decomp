@@ -70,7 +70,7 @@
 /* Set while the song plays and while the saving window is open, cleared
  * when playback stops or the screen leaves; meaning unknown. */
 #define HOME_SYSTEM_BUSY 0xD3
-/* data_020ca010, probably the menu music player: ResetMenuSoundState(.., 16)
+/* data_020ca010, probably the menu music player: StopMusic(.., 16)
  * before the screen fades out. */
 #define HOME_MUSIC_FADE_FRAMES 16
 
@@ -121,7 +121,7 @@ enum RecordHomeHandler {
     HOME_HANDLER_SHIP = 12,           /* 021e05d0 SetupPrompt_021e05d0 */
     HOME_HANDLER_SAVE = 13,           /* 021e0430 ShowSceneConfirmation_021e0430 */
     HOME_HANDLER_OPEN_EDITOR = 14,    /* 021e1a84 ExitSceneToMode17 */
-    HOME_HANDLER_KEYBOARD_CLOSED = 15, /* 021e0cf0 LoadPreviewScreenResources (not matched) */
+    HOME_HANDLER_KEYBOARD_CLOSED = 15, /* 021e0cf0 CloseRecordNameKeyboard (not matched) */
     HOME_HANDLER_REWIND_16 = 16,      /* 021e06a0 ResetPreviewPlayback */
     HOME_HANDLER_PLAY_17 = 17,        /* 021e0784 */
     HOME_HANDLER_NAME_CANCELLED = 18, /* 021e0c78 UpdateSceneControls_021e0c78 */
@@ -129,7 +129,7 @@ enum RecordHomeHandler {
     HOME_HANDLER_GO_SHIP = 20,        /* 021e1a38 ExitSceneWithAnimationMode1 */
     HOME_HANDLER_LESSON_STEP = 21,    /* 021e1cf0 RunSequence, titleSprites[0] */
     HOME_HANDLER_PLAY = 22,           /* 021e0784, bars[HOME_BAR_PLAY] */
-    HOME_HANDLER_NAME_DONE = 23,      /* 021e0b98 LoadPreviewScenePage (not matched) */
+    HOME_HANDLER_NAME_DONE = 23,      /* 021e0b98 FinishRecordNameEntry (not matched) */
     HOME_HANDLER_SAVED_LEAVE = 24,    /* 021e1398 RestoreSaveDataAndExit */
     HOME_HANDLER_SAVE_AND_LEAVE = 25, /* 021e128c OpenSceneActionPrompt_021e128c */
     HOME_HANDLER_HEADER_SHOWN_26 = 26, /* 021e1d04 */
@@ -137,7 +137,7 @@ enum RecordHomeHandler {
     HOME_HANDLER_ASK_SAVE_28 = 28,    /* 021e116c ShowSceneStatePrompt_021e116c */
     HOME_HANDLER_QUIT = 29,           /* 021e0304 SetupPrompt_021e0304 */
     HOME_HANDLER_SCENE_25 = 30,       /* 021e0548 UpdateSceneControls_021e0548 */
-    HOME_HANDLER_PAGE_TAB = 31,       /* 021e00a0 SetPanelModeAndRefresh (not matched) */
+    HOME_HANDLER_PAGE_TAB = 31,       /* 021e00a0 SwitchRecordHomePage (not matched) */
     HOME_HANDLER_DELETE_CONFIRMED = 32, /* 021e0dc0 ClearEditedSong (not matched) */
     HOME_HANDLER_ASK_SAVE = 33,       /* 021e116c ShowSceneStatePrompt_021e116c */
     HOME_HANDLER_OPEN_KEYBOARD = 34,  /* 021e1af8 OpenSceneTextEditor_021e1af8 */

@@ -1,14 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ServiceSendQueue main_0201b56c_usa_ServiceSendQueue
 #define MpAssertFailed target_0201856c
-#define IsChannelRegistered target_02019c30
+#define IsMpSenderListed target_02019c30
 #define RemoveQueuedRecord target_0201bfc8
 #define ResetMpHandle target_020186dc
-#define SetRecordAndSize target_0201b79c
-#define GetActiveChannelMask_0201996c target_0201996c
+#define SetMpRecordToSend target_0201b79c
+#define GetMpPeerMask target_0201996c
 #define AssertMpHandleBusy target_02018744
 #define RegisterChannelItem target_020199fc
-#define NextSequenceNumber target_0201c338
+#define NextMpSequence target_0201c338
 /* NAMES END */
 #include "wwdiy/multiplayer.h"
 typedef unsigned int u32;
@@ -16,27 +16,27 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 /* whether `sender` is in the manager's sender list */
-extern "C" int IsChannelRegistered(MpSRMgr *manager, MpSysSendHandle *sender);
+extern "C" int IsMpSenderListed(MpSRMgr *manager, MpSysSendHandle *sender);
 /* removes a record from the queue (and queues it again if it repeats) */
 extern "C" void RemoveQueuedRecord(MpSRMgr *manager, MpRecord *record);
 extern "C" void ResetMpHandle(MpSysSendHandle *sender);
 extern "C" void MpAssertFailed(int line);
 /* sets the record to send and the size of its encoding */
-extern "C" void SetRecordAndSize(MpSysSendHandle *sender, MpRecord *record);
-extern "C" u32 GetActiveChannelMask_0201996c(MpSRMgr *manager, int includeSelf);
+extern "C" void SetMpRecordToSend(MpSysSendHandle *sender, MpRecord *record);
+extern "C" u32 GetMpPeerMask(MpSRMgr *manager, int includeSelf);
 extern "C" void AssertMpHandleBusy(MpSysSendHandle *sender, int busy);
 extern "C" void RegisterChannelItem(MpSRMgr *manager, MpSysSendHandle *sender);
 /* advances *sequence: 1-255, then back to 1 */
-extern "C" void NextSequenceNumber(MpSRMgr *manager, u32 *sequence);
+extern "C" void NextMpSequence(MpSRMgr *manager, u32 *sequence);
 
 /* The AIDs `aid` stands for that are connected */
 static inline u32 AidMask(MpSRMgr *manager, u32 aid) {
     u32 m = 1 << aid;
-    return GetActiveChannelMask_0201996c(manager, 0) & m;
+    return GetMpPeerMask(manager, 0) & m;
 }
 
-/* Records of kinds 8-10 go through the port-14 sender. */
 #pragma always_inline on
+/* Records of kinds 8-10 go through the port-14 sender. */
 static inline bool IsPort14Record(MpRecord *record) {
     switch (record->kind) {
     case 8:
@@ -55,7 +55,7 @@ static inline bool IsPort14Record(MpRecord *record) {
  * this sender's port, sends it to its AID with the next sequence number
  * and lists the sender again. */
 extern "C" void ServiceSendQueue(MpSRMgr *manager, MpSysSendHandle *sender) {
-    if (IsChannelRegistered(manager, sender) != 0)
+    if (IsMpSenderListed(manager, sender) != 0)
         return;
     MpRecord *sent = sender->record;
     if (sent != 0) {
@@ -107,7 +107,7 @@ extern "C" void ServiceSendQueue(MpSRMgr *manager, MpSysSendHandle *sender) {
         return;
     }
     found->delay = found->interval;
-    SetRecordAndSize(sender, found);
+    SetMpRecordToSend(sender, found);
     sender->sequence = manager->sequence;
     u32 mask = AidMask(manager, found->aid);
     AssertMpHandleBusy(sender, 0);
@@ -115,5 +115,5 @@ extern "C" void ServiceSendQueue(MpSRMgr *manager, MpSysSendHandle *sender) {
     if (mask == 0)
         MpAssertFailed(3036);
     RegisterChannelItem(manager, sender);
-    NextSequenceNumber(manager, &manager->sequence);
+    NextMpSequence(manager, &manager->sequence);
 }

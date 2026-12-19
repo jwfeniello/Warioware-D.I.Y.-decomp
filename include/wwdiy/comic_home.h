@@ -99,7 +99,7 @@ COMIC_HOME_CHECK(sizeof(ComicData) == COMIC_BYTES);
  * some fields of the work buffer through symbols of their own; sources
  * keep the symbol the retail code uses. */
 #define gComicImportSource target_021a5d24   /* data_021a5d24, workBuffers[0] */
-#define gComicWork target_021b5d24           /* data_021b5d24, workBuffers[1] */
+#define gComicWork target_021b5d24           /* gWorkCreation, workBuffers[1] */
 #define gComicWorkTitle target_021b5d40      /* gComicWork.title */
 #define gComicWorkPanelStarted target_021b8e24 /* gComicWork.panelStarted */
 /* The word at gSaveManager + 0x23000 (SaveManager.savedCopy in
@@ -186,7 +186,7 @@ COMIC_HOME_CHECK(sizeof(ComicData) == COMIC_BYTES);
 #define COMIC_SOUND_PANEL_DELETED 36
 #define COMIC_SOUND_SAVING 88
 #define COMIC_SAVING_ANIMATION 0x53    /* the saving window's image */
-/* data_020ca010, probably the menu music player: ResetMenuSoundState(.., 16)
+/* data_020ca010, probably the menu music player: StopMusic(.., 16)
  * before the screen fades out. */
 #define COMIC_MUSIC_FADE_FRAMES 16
 /* The fade: StartDisplayFade(&fade, mode, COMIC_FADE_FRAMES, 1, 1). */
@@ -216,7 +216,7 @@ enum ComicHomeCallback {
     COMIC_CB_PRESS_QUIT = 7,           /* InitSceneWithArgs_021dfdac, PressQuitComicHome: menu button Quit */
     COMIC_CB_START_COPY = 8,           /* HighlightAvailableRecordSlot, StartComicPanelCopy */
     COMIC_CB_EDIT_TITLE = 9,           /* OpenSceneTextEditor_021e1110, OpenComicTitleKeyboard */
-    COMIC_CB_TITLE_PRESSED = 10,       /* DoNothing_021e0ae4: the title sprite */
+    COMIC_CB_TITLE_PRESSED = 10,       /* PressComicTitleNothing: the title sprite */
     COMIC_CB_OPEN_IMPORT_PICKER = 11,  /* OpenRecordSlotPicker, OpenImportPanelPicker */
     COMIC_CB_PRESS_CANCEL_COPY = 12,   /* StartTransitionAndSetCursor_021e08d0, PressCancelCopy */
     COMIC_CB_WARN_CHANGES_LOST = 13,   /* SetupPrompt_021e02fc, WarnComicChangesLost */
@@ -307,7 +307,7 @@ enum ComicMenuButton {
  * the used ones, which are also locked. */
 #define COMIC_PALETTE_SOURCE 1
 #define COMIC_PALETTE_USED 2
-/* headerSprites (layout data_ov014_021e283c): [1] the title,
+/* headerSprites (layout SetUpComicHome_data_021e283c): [1] the title,
  * [2] SaveManager.pairSlot[2] (2 when not editing), [3] gEditLock. */
 #define COMIC_HEADER_TITLE 1
 #define COMIC_HEADER_SLOT 2
@@ -315,7 +315,7 @@ enum ComicMenuButton {
 #define COMIC_HEADER_SPRITES 4
 /* titleSprites (layout data_ov014_021e2f9c): [0] the title. */
 #define COMIC_TITLE_SPRITE 0
-/* The guide (layout data_ov014_021e273c), which slides in from the left;
+/* The guide (layout SetUpComicHome_data_021e273c), which slides in from the left;
  * its animation is COMIC_GUIDE_ANIMATION + gComicGuidePose. */
 #define COMIC_GUIDE_ANIMATION 0x4B
 #define COMIC_GUIDE_PANELS 1

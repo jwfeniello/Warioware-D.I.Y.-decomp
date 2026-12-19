@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OrbulonStage_OnCommand ov024_021ec2e0_usa_layout
-#define LoadTileResourceAt target_02008fac
-#define LoadSceneBackgroundCharData target_02008a28
+#define CopyWholeTilemap target_02008fac
+#define LoadCharacterGraphicsMemory target_02008a28
 #define SetControlVisibility target_0200ea20
 #define gMainBg1 target_021a0ae4
 #define gSubBg1 target_021a0b34
@@ -11,8 +11,8 @@
 #define STAGE_OWN_PROTOTYPES
 #include "wwdiy/orbulon_stage.h"
 
-int LoadSceneBackgroundCharData();
-int LoadTileResourceAt();
+int LoadCharacterGraphicsMemory();
+int CopyWholeTilemap();
 int SetControlVisibility();
 int ShowOrbulonOverlay();
 
@@ -34,30 +34,30 @@ void OrbulonStage_OnCommand(OrbulonStage *stage) {
     for (i = 0; i < STAGE_SCORE_DIGITS; i++)
         SetControlVisibility(&stage->heightDigits[i], 0);
     SetControlVisibility(&stage->rocket, 0);
-    LoadSceneBackgroundCharData(TARGET_MAIN_BG1, FIRST_MAIN_OPEN_CHARACTERS, 0, 1);
+    LoadCharacterGraphicsMemory(TARGET_MAIN_BG1, FIRST_MAIN_OPEN_CHARACTERS, 0, 1);
     mainSky = stage->sky;
     switch (mainSky) {
     case ORBULON_SKY_BLUE:
-        LoadTileResourceAt(&gMainBg1, 0, stage->mainOpen);
+        CopyWholeTilemap(&gMainBg1, 0, stage->mainOpen);
         break;
     case ORBULON_SKY_RED:
-        LoadTileResourceAt(&gMainBg1, 0, stage->mainOpenRed);
+        CopyWholeTilemap(&gMainBg1, 0, stage->mainOpenRed);
         break;
     default:
-        LoadTileResourceAt(&gMainBg1, 0, stage->mainOpenViolet);
+        CopyWholeTilemap(&gMainBg1, 0, stage->mainOpenViolet);
         break;
     }
-    LoadSceneBackgroundCharData(TARGET_SUB_BG1, FIRST_SUB_OPEN_CHARACTERS, 0, 1);
+    LoadCharacterGraphicsMemory(TARGET_SUB_BG1, FIRST_SUB_OPEN_CHARACTERS, 0, 1);
     subSky = stage->sky;
     switch (subSky) {
     case ORBULON_SKY_BLUE:
-        LoadTileResourceAt(&gSubBg1, 0, stage->subOpen);
+        CopyWholeTilemap(&gSubBg1, 0, stage->subOpen);
         break;
     case ORBULON_SKY_RED:
-        LoadTileResourceAt(&gSubBg1, 0, stage->subOpenRed);
+        CopyWholeTilemap(&gSubBg1, 0, stage->subOpenRed);
         break;
     default:
-        LoadTileResourceAt(&gSubBg1, 0, stage->subOpenViolet);
+        CopyWholeTilemap(&gSubBg1, 0, stage->subOpenViolet);
         break;
     }
     stage->shownMainBg2 = ORBULON_NO_PICTURE;

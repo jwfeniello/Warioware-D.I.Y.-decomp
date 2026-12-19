@@ -8,6 +8,7 @@
 #define LoadScreenTilemap target_02009380
 #define SetControlVisibility target_0200ea20
 #define gEditLock target_021a2c24
+#define str_MTHB_NCGR_P target_021e3980
 #define SetEntryAnimation target_02011960
 #define gMessageBank target_021a2760
 #define InitCanvasSurface target_01ff82f0
@@ -24,7 +25,7 @@
 #define ApplyDisplaySettings target_02003e9c
 #define PlayMusicOnce target_02005f30
 #define LoadScreenSoundGroup target_0200604c
-#define AllocateTileBuffer target_02008d08
+#define AllocateTilemapCells target_02008d08
 #define ResetBackgroundLayers target_02009b20
 #define ClearAllBgLayers target_02009b8c
 #define LoadObjCharFile target_0200aff0
@@ -38,12 +39,12 @@
 #define SetRadioChangeHandler target_02011dbc
 #define AddRadioButtonArray target_02011ddc
 #define InitializeScenePromptControls target_02035678
-#define ResetGlobalMask1E8 target_02038dd0
-#define InitSceneMessageWindow target_02038de4
+#define HideHelpTextLayer target_02038dd0
+#define StartSceneHelpText target_02038de4
 #define SetUpSceneBalloon target_02039d9c
 #define IsSaveFlag2ClearOrEditLocked target_02039dbc
 #define LoadKeyboard target_0203ac8c
-#define HideControlAndRefresh target_02045e50
+#define HideMask target_02045e50
 #define SetUpEventProcSprite target_02046ca8
 #define ResumeTutorialScript target_02046d6c
 #define ReleaseComicHomeResources target_021dfc24
@@ -57,7 +58,23 @@
 #define gComicGuidePose target_021a2c18
 #define gComicSelectedPanel target_021a2c28
 #define gSaveManagerHigh target_021cad24
+#define SetUpComicHome_data_021e273c target_021e273c
+#define SetUpComicHome_data_021e277c target_021e277c
+#define SetUpComicHome_data_021e27bc target_021e27bc
+#define SetUpComicHome_data_021e283c target_021e283c
 #define gComicHomeCallbacks target_021e2c00
+#define SetUpComicHome_data_021e2c98 target_021e2c98
+#define str_Menu_MTH target_021e395c
+#define str_MTHB_NCLR target_021e3968
+#define str_MTHO_NCLR target_021e3974
+#define str_MTHO_NCGR_P target_021e398c
+#define str_MTHCanvas_NSCR target_021e3998
+#define str_MTH_NCER target_021e39a8
+#define str_MTH_NANR target_021e39b4
+#define str_Menu_Misc_ov014 target_021e39c0
+#define str_MBaseBWindow0_NCGR_ov014 target_021e39cc
+#define str_MBaseWindow1_NSCR_ov014 target_021e39e0
+#define str_MBaseWindow2_NSCR_ov014 target_021e39f4
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -76,7 +93,7 @@ s32 LoadScreenSoundGroup(...);
 s32 LoadPaletteFileForTarget(...);
 s32 ClearVramTile(...);
 s32 LoadCharacterGraphicsFile(...);
-s32 AllocateTileBuffer(...);
+s32 AllocateTilemapCells(...);
 s32 LoadScreenTilemap(...);
 s32 ResetBackgroundLayers(...);
 s32 ClearAllBgLayers(...);
@@ -98,12 +115,12 @@ s32 SelectRadioButton(...);
 s32 SetRadioChangeHandler(...);
 s32 AddRadioButtonArray(...);
 s32 InitializeScenePromptControls(...);
-s32 ResetGlobalMask1E8(...);
-s32 InitSceneMessageWindow(...);
+s32 HideHelpTextLayer(...);
+s32 StartSceneHelpText(...);
 s32 SetUpSceneBalloon(...);
 s32 IsSaveFlag2ClearOrEditLocked(...);
 s32 LoadKeyboard(...);
-s32 HideControlAndRefresh(...);
+s32 HideMask(...);
 s32 SetUpEventProcSprite(...);
 s32 ResumeTutorialScript(...);
 s32 ReleaseComicHomeResources(...);
@@ -124,12 +141,12 @@ extern s32 gComicGuidePose;
 extern s32 gEditLock;
 extern s32 gComicSelectedPanel;
 extern u8 gSaveManagerHigh[];
-extern u8 target_021e273c[];
-extern u8 target_021e277c[];
-extern u8 target_021e27bc[];
-extern u8 target_021e283c[];
+extern u8 SetUpComicHome_data_021e273c[];
+extern u8 SetUpComicHome_data_021e277c[];
+extern u8 SetUpComicHome_data_021e27bc[];
+extern u8 SetUpComicHome_data_021e283c[];
 extern u8 gComicHomeCallbacks[];
-extern u32 target_021e2c98[];
+extern u32 SetUpComicHome_data_021e2c98[];
 extern u8 target_021e2e9c[];
 extern u8 target_021e2f1c[];
 extern u8 target_021e2f9c[];
@@ -137,18 +154,18 @@ extern u8 target_021e30a4[];
 extern u8 target_021e335c[];
 extern u8 target_021e345c[];
 extern u8 target_021e369c[];
-extern u8 target_021e395c[];
-extern u8 target_021e3968[];
-extern u8 target_021e3974[];
-extern u8 target_021e3980[];
-extern u8 target_021e398c[];
-extern u8 target_021e3998[];
-extern u8 target_021e39a8[];
-extern u8 target_021e39b4[];
-extern u8 target_021e39c0[];
-extern u8 target_021e39cc[];
-extern u8 target_021e39e0[];
-extern u8 target_021e39f4[];
+extern u8 str_Menu_MTH[];
+extern u8 str_MTHB_NCLR[];
+extern u8 str_MTHO_NCLR[];
+extern u8 str_MTHB_NCGR_P[];
+extern u8 str_MTHO_NCGR_P[];
+extern u8 str_MTHCanvas_NSCR[];
+extern u8 str_MTH_NCER[];
+extern u8 str_MTH_NANR[];
+extern u8 str_Menu_Misc_ov014[];
+extern u8 str_MBaseBWindow0_NCGR_ov014[];
+extern u8 str_MBaseWindow1_NSCR_ov014[];
+extern u8 str_MBaseWindow2_NSCR_ov014[];
 }
 
 typedef void (*VFunc2)(void *, void *, void *);
@@ -159,6 +176,9 @@ typedef void (*VFunc0)(void *);
 #define B(o) (*(u8 *)(p + (o)))
 #define BASE (p != 0 ? p + 0x38 : (u8 *)0)
 
+/* Builds the comic maker's home screen: loads the pictures and messages of
+ * both screens, attaches its lists and sprites to their layout tables and
+ * draws the thumbnails of the comic's panels. */
 extern "C" void SetUpComicHome(u8 *p) {
     u8 *g;
     u8 *t;
@@ -185,14 +205,14 @@ extern "C" void SetUpComicHome(u8 *p) {
     *(u32 *)(g + 0x10) = 0x17;
     *(u32 *)(g + 0x48) = 3;
     ApplyDisplaySettings(g);
-    SetRomDirectory(target_021e395c);
-    LoadPaletteFileForTarget(gPalettes, 0x34, target_021e3968, 0);
-    LoadPaletteFileForTarget(gPalettes, 0x38, target_021e3974, 0);
-    LoadCharacterGraphicsFile(0x14, target_021e3980, 0, 1);
-    LoadCharacterGraphicsFile(0x16, target_021e3980, 0, 1);
-    LoadCharacterGraphicsFile(0x24, target_021e3980, 0, 1);
-    LoadCharacterGraphicsFile(0x25, target_021e3980, 0, 1);
-    LoadObjCharFile(0x30, target_021e398c, 0, 1);
+    SetRomDirectory(str_Menu_MTH);
+    LoadPaletteFileForTarget(gPalettes, 0x34, str_MTHB_NCLR, 0);
+    LoadPaletteFileForTarget(gPalettes, 0x38, str_MTHO_NCLR, 0);
+    LoadCharacterGraphicsFile(0x14, str_MTHB_NCGR_P, 0, 1);
+    LoadCharacterGraphicsFile(0x16, str_MTHB_NCGR_P, 0, 1);
+    LoadCharacterGraphicsFile(0x24, str_MTHB_NCGR_P, 0, 1);
+    LoadCharacterGraphicsFile(0x25, str_MTHB_NCGR_P, 0, 1);
+    LoadObjCharFile(0x30, str_MTHO_NCGR_P, 0, 1);
     InitCanvasSurface(p + 0x2500, 0x18, 0x10);
     H(0x2514) = 0;
     for (i = 0; i < 4; i++) {
@@ -200,7 +220,7 @@ extern "C" void SetUpComicHome(u8 *p) {
         H(0x253c + i * 0x28) = 0;
     }
     ResetBackgroundLayers(gBgLayers);
-    AllocateTileBuffer(gSubBg1, 3);
+    AllocateTilemapCells(gSubBg1, 3);
     ClearAllBgLayers(gBgLayers);
     gBgLayers[0x60] = 1;
     gBgLayers[0x74] = 1;
@@ -208,16 +228,16 @@ extern "C" void SetUpComicHome(u8 *p) {
     gBgLayers[0x10] = 1;
     gBgLayers[0x24] = 1;
     gBgLayers[0x38] = 1;
-    LoadScreenTilemap(p + 0x25c8, target_021e3998, 0, 0);
+    LoadScreenTilemap(p + 0x25c8, str_MTHCanvas_NSCR, 0, 0);
     for (i = 0; i < 2; i++) {
-        LoadScreenTilemap(p + 0x25dc + i * 0x14, target_021e2c98[i], 0, 0);
+        LoadScreenTilemap(p + 0x25dc + i * 0x14, SetUpComicHome_data_021e2c98[i], 0, 0);
     }
-    W(0x24c8) = LoadCellBankFile(p + 0x24d0, target_021e39a8, 0);
-    W(0x24cc) = LoadAnimationBankFile(p + 0x24d4, target_021e39b4, 0);
-    SetRomDirectory(target_021e39c0);
-    LoadCanvasCharFileWithFormat(p + 0x24d8, target_021e39cc, 0, 0);
-    LoadScreenTilemap(p + 0x2604, target_021e39e0, 0, 0);
-    LoadScreenTilemap(p + 0x2618, target_021e39f4, 0, 0);
+    W(0x24c8) = LoadCellBankFile(p + 0x24d0, str_MTH_NCER, 0);
+    W(0x24cc) = LoadAnimationBankFile(p + 0x24d4, str_MTH_NANR, 0);
+    SetRomDirectory(str_Menu_Misc_ov014);
+    LoadCanvasCharFileWithFormat(p + 0x24d8, str_MBaseBWindow0_NCGR_ov014, 0, 0);
+    LoadScreenTilemap(p + 0x2604, str_MBaseWindow1_NSCR_ov014, 0, 0);
+    LoadScreenTilemap(p + 0x2618, str_MBaseWindow2_NSCR_ov014, 0, 0);
     ClearVramTile(0x14, 0);
     ClearVramTile(0x15, 0);
     ClearVramTile(0x16, 0);
@@ -228,7 +248,7 @@ extern "C" void SetUpComicHome(u8 *p) {
     ClearVramTile(0x27, 0);
     ClearVramTile(0x27, 1);
 
-    AttachSpriteWidgetToVector(p + 0x5f54, p + 0x602c, target_021e283c, 4, BASE, W(0x24d0), W(0x24d4), 0);
+    AttachSpriteWidgetToVector(p + 0x5f54, p + 0x602c, SetUpComicHome_data_021e283c, 4, BASE, W(0x24d0), W(0x24d4), 0);
     W(0x5fac) = (u32)BASE;
     SetEntryAnimation(p + 0x647c, 0, gEditLock);
     v = gEditLock;
@@ -237,12 +257,12 @@ extern "C" void SetUpComicHome(u8 *p) {
     } else {
         SetEntryAnimation(p + 0x630c, 0, 2);
     }
-    AttachSpriteWidgetToVector(p + 0x65ec, p + 0x66c4, target_021e273c, 1, BASE, W(0x24d0), W(0x24d4), 0);
+    AttachSpriteWidgetToVector(p + 0x65ec, p + 0x66c4, SetUpComicHome_data_021e273c, 1, BASE, W(0x24d0), W(0x24d4), 0);
     W(0x6644) = (u32)BASE;
     t = gComicHomeCallbacks;
     MoveLeftThen(p + 0x66c4, 0x48, 8, BASE, *(u32 *)(t + 0x188), *(s32 *)(t + 0x18c) - 0x70);
     SetSpriteAnimationIndex(p + 0x678c, (s16)(gComicGuidePose + 0x4b));
-    AddRadioButtonArray(p + 0x262c, p + 0x2714, target_021e27bc, 2, BASE, W(0x24d0), W(0x24d4), 0);
+    AddRadioButtonArray(p + 0x262c, p + 0x2714, SetUpComicHome_data_021e27bc, 2, BASE, W(0x24d0), W(0x24d4), 0);
     AttachSpriteWidgetToVector(p + 0x29fc, p + 0x2ad4, target_021e335c, 4, BASE, W(0x24d0), W(0x24d4), 0);
     W(0x2a54) = (u32)BASE;
     AttachSpriteWidgetToVector(p + 0x3094, p + 0x316c, target_021e2e9c, 2, BASE, W(0x24d0), W(0x24d4), 0);
@@ -280,11 +300,11 @@ extern "C" void SetUpComicHome(u8 *p) {
 
     if (ResumeTutorialScript(p + 0x7000)) {
         SetUpSceneBalloon(p);
-        HideControlAndRefresh(p + 0x6c10);
+        HideMask(p + 0x6c10);
         W(0x6c68) = (u32)BASE;
         SetSpriteAnimParams(p + 0x6aa0, W(0x24d0), W(0x24d4), 0);
         obj = p + 0x6aa0;
-        ((VFunc2)(*(u32 *)(*(u32 *)obj + 0x38)))(obj, target_021e277c, BASE);
+        ((VFunc2)(*(u32 *)(*(u32 *)obj + 0x38)))(obj, SetUpComicHome_data_021e277c, BASE);
         SetControlVisibility(p + 0x6aa0, 0);
         B(0x6ab8) = 1;
         SetUpEventProcSprite(p + 0x7000, W(0x24d0), W(0x24d4), 0, 0x53);
@@ -297,7 +317,7 @@ extern "C" void SetUpComicHome(u8 *p) {
         W(0x7110) = (u32)(p + 0x2604);
         H(0x70d8) = 0x280;
     }
-    InitSceneMessageWindow(p, GetMessageString(gMessageBank, 0x1b0001));
+    StartSceneHelpText(p, GetMessageString(gMessageBank, 0x1b0001));
     B(0x2334) = 1;
     W(0x7370) = (u32)BASE;
     LoadKeyboard(p + 0x7318, 0x370, 9, 0x68, 0x34);
@@ -321,7 +341,7 @@ extern "C" void SetUpComicHome(u8 *p) {
     ShowComicHomeTab(p);
     if (gEditLock == 3) {
         ((VFunc0)(*(u32 *)(*(u32 *)p + 0x40)))(p);
-        ResetGlobalMask1E8(p);
+        HideHelpTextLayer(p);
         PlayMotionWithCallback(p + 0x66c4, 0, ((u32 *)gNoCallback)[0], ((u32 *)gNoCallback)[1]);
         JumpObjectMotionToEnd(p + 0x66c4);
     }

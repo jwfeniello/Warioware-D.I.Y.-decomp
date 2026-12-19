@@ -4,9 +4,9 @@
 #define DeleteFriend ov005_021f8528_usa_m2c
 #define ShowFriendCodeKeys ov005_021f93f0_usa_m2c
 #define IsInWarehouse ov005_021fa288_usa_m2c
-#define Transfer_ProcessStateUpdate target_020266d4
+#define Transfer_DeleteFriend target_020266d4
 #define UseKeyboardButtons target_021f8c80
-#define GetTransferContext_020263b8 target_020263b8
+#define GetTransferHolder target_020263b8
 #define ResetKeyboardResult target_0203b330
 #define SaveFriendRoster target_021f8284
 #define ShowFriendButtons target_021f8304
@@ -15,8 +15,8 @@
 /* NAMES END */
 #include "wwdiy/center_exchange.h"
 
- GetTransferContext_020263b8();
- Transfer_ProcessStateUpdate();
+ GetTransferHolder();
+ Transfer_DeleteFriend();
  ResetKeyboardResult();
  SaveFriendRoster();
  ShowFriendButtons();
@@ -39,10 +39,10 @@ void ReopenCodeKeyboard(CenterScene *scene) {
     ResetKeyboardResult(scene->keyboard);
 }
 
-/* Deletes the selected friend (Transfer_ProcessStateUpdate empties the entry),
+/* Deletes the selected friend (Transfer_DeleteFriend empties the entry),
  * saves the roster and draws the page again. */
 void DeleteFriend(CenterScene *scene) {
-    Transfer_ProcessStateUpdate(GetTransferContext_020263b8(), gCenterFriendRow + (gCenterFriendPage * 5));
+    Transfer_DeleteFriend(GetTransferHolder(), gCenterFriendRow + (gCenterFriendPage * 5));
     CopyFriendFlags(scene);
     gCenterFriendsChanged = 1;
     SaveFriendRoster(scene);

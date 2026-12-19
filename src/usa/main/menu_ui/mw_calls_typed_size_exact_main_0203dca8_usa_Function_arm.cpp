@@ -11,8 +11,8 @@
 #define gTypeInfoCDisplayObject target_020c0544
 #define gTypeInfoCSprite target_020c0588
 #define ClearMotion target_0200d814
-#define GetAbsoluteY target_0200eeec
-#define GetAbsoluteX target_0200eed4
+#define GetDisplayObjectY target_0200eeec
+#define GetDisplayObjectX target_0200eed4
 #define SetMotionOffset target_0200e560
 #define PlaceDisplayObject target_0200ef44
 #define PlaySoundOnce target_02005bbc
@@ -39,8 +39,8 @@ extern u8 gTypeInfoCSprite[];
 s32 GetShelfSlotX(Shelf *shelf, s32 column, s32 page);
 s32 GetShelfSlotY(Shelf *shelf, s32 column, s32 page);
 void ClearMotion(u8 *motion);
-s32 GetAbsoluteY(void *control);
-s32 GetAbsoluteX(void *control);
+s32 GetDisplayObjectY(void *control);
+s32 GetDisplayObjectX(void *control);
 s16 *GetTouchHistoryEntry(u8 *touch, s32 index);
 void SetMotionOffset(MenuSprite *sprite, s32 x, s32 y);
 MenuSprite *DynamicCast(MenuSprite *object, void *from, void *to, s32 offset);
@@ -97,8 +97,8 @@ extern "C" void PressShelfItem(Shelf *shelf, MenuSprite *item)
             item->x = 0;
             item->y = 0;
         } else {
-            s16 parentY = -GetAbsoluteY(parent);
-            s32 parentX = -GetAbsoluteX(item->parent);
+            s16 parentY = -GetDisplayObjectY(parent);
+            s32 parentX = -GetDisplayObjectX(item->parent);
             item->x = parentX;
             item->y = parentY;
         }

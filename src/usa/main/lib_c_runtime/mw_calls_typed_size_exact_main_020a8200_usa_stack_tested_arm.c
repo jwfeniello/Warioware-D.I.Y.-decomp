@@ -2,6 +2,7 @@
 #define fwrite main_020a8200_usa_stack_v0
 #define FileSetOrientation target_020ad0b8
 #define ResetBitStreamState target_020a7c68
+#define __flush_buffer target_020a7d24
 #define MemRChr target_020a8cf0
 /* NAMES END */
 #pragma optimize_for_size off
@@ -40,7 +41,7 @@ typedef struct _FILE {
 int FileSetOrientation(FILE *file, int mode);
 u8 *MemRChr(const u8 *p, int c, u32 n);
 void ResetBitStreamState(FILE *file);
-int target_020a7d24(FILE *file, u32 *count);
+int __flush_buffer(FILE *file, u32 *count);
 void *memcpy(void *dst, const void *src, unsigned int n);
 
 u32 fwrite(const void *ptr, u32 memb_size, u32 num_memb, FILE *file)
@@ -93,7 +94,7 @@ u32 fwrite(const void *ptr, u32 memb_size, u32 num_memb, FILE *file)
                 file->buffer_len -= num_bytes;
             }
             if (!file->buffer_len || newline != 0 || file->mode.buffer_mode == 0) {
-                ioresult = target_020a7d24(file, 0);
+                ioresult = __flush_buffer(file, 0);
                 if (ioresult) {
                     file->state.error = 1;
                     file->buffer_len = 0;
@@ -111,7 +112,7 @@ u32 fwrite(const void *ptr, u32 memb_size, u32 num_memb, FILE *file)
         file->buffer = write_ptr;
         file->buffer_size = bytes_to_go;
         file->buffer_ptr = write_ptr + bytes_to_go;
-        if (target_020a7d24(file, &num_bytes) != 0) {
+        if (__flush_buffer(file, &num_bytes) != 0) {
             file->state.error = 1;
             file->buffer_len = 0;
         } else

@@ -4,12 +4,12 @@
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define ShowButtonStateAndPlaySound target_02037bd4
-#define SetPromptTextImmediate target_02039814
+#define ShowBarTextThenDefault target_02039814
 #define SetEntryAnimation target_02011960
 #define ResetArrangementPlaybackView target_021f5fec
 #define SelectArrangementSlot target_021f6df4
 #define SetArrangementMode target_021f66a4
-#define HideBgLayers_021f43fc target_021f43fc
+#define StopArrangementVoices target_021f43fc
 #define gArrangementCallbacks target_0220a244
 /* NAMES END */
 #include "generated/ov018_sound_panel.h"
@@ -18,10 +18,10 @@ extern "C" {
 extern u8 gMessageBank[];
 int GetMessageString(u8 *, int);
 void ShowButtonStateAndPlaySound(ArrangementScene *, MusicWidget *, int, int, int),
-    SetPromptTextImmediate(ArrangementScene *, int), SetEntryAnimation(MusicWidget *, int, int),
+    ShowBarTextThenDefault(ArrangementScene *, int), SetEntryAnimation(MusicWidget *, int, int),
     ResetArrangementPlaybackView(ArrangementScene *), SelectArrangementSlot(ArrangementScene *, int, int),
     SetArrangementMode(ArrangementScene *, int), SetSpriteAnimationIndex(u8 *, int),
-    HideBgLayers_021f43fc(ArrangementScene *);
+    StopArrangementVoices(ArrangementScene *);
 }
 
 /* Probably the stop button of the arrangement scene: shows message
@@ -32,7 +32,7 @@ void ShowButtonStateAndPlaySound(ArrangementScene *, MusicWidget *, int, int, in
  * again. */
 extern "C" void HandleArrangementStopButton(ArrangementScene *scene, MusicWidget *button) {
   ShowButtonStateAndPlaySound(scene, button, 0, 1, 0);
-  SetPromptTextImmediate(scene, GetMessageString(gMessageBank, 0x170009));
+  ShowBarTextThenDefault(scene, GetMessageString(gMessageBank, 0x170009));
   SetEntryAnimation(&scene->widgetsA90C[1], 2, 0);
   {
     MemberCallbackRecord p = {gArrangementCallbacks[36].functionAddress,
@@ -46,6 +46,6 @@ extern "C" void HandleArrangementStopButton(ArrangementScene *scene, MusicWidget
   SetSpriteAnimationIndex(scene->widgetsCE94[9].image, 145);
   scene->widgetsCE94[8].motionFlags |= 4;
   scene->widgetsCE94[9].motionFlags |= 4;
-  HideBgLayers_021f43fc(scene);
+  StopArrangementVoices(scene);
   scene->picker.demoPlaying = 1;
 }

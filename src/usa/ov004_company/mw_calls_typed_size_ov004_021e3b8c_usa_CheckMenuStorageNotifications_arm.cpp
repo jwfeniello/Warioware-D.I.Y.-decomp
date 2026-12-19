@@ -11,8 +11,8 @@
 #define CountCompletedJobGroups target_021e3e34
 #define ReadJobStates target_021e375c
 #define AreAllJobsComplete target_0202a224
-#define GetMenuSlotNotificationState target_021e37e4
-#define HideControlAndRefresh target_02045e50
+#define ReadTechniqueStates target_021e37e4
+#define HideMask target_02045e50
 #define StartMaskTransition target_020463c0
 /* NAMES END */
 typedef unsigned char u8;
@@ -33,8 +33,8 @@ extern short gCompanyJob, gCompanyJobTop;
 int GetLessonProgress(u8 *, int, int);
 int CanOpenMakerMatic(u8 *, int), CanOpenDojo(u8 *), UnlockNextJobRow(u8 *),
     CountCompletedJobGroups(CompanyScene *), UnlockNextTechniqueRow(u8 *), AreAllTechniquesComplete(u8 *);
-void ReadJobStates(CompanyScene *), AreAllJobsComplete(u8 *), GetMenuSlotNotificationState(CompanyScene *),
-    HideControlAndRefresh(MenuMask *), StartMaskTransition(MenuMask *, int, int, int);
+void ReadJobStates(CompanyScene *), AreAllJobsComplete(u8 *), ReadTechniqueStates(CompanyScene *),
+    HideMask(MenuMask *), StartMaskTransition(MenuMask *, int, int, int);
 }
 /* SaveRecord.flags (0x2B2C) and the bits read here. */
 #define SAVE_FLAGS(save) (*(int *)((save) + 0x2b2c))
@@ -114,14 +114,14 @@ extern "C" void CheckCompanyNotice(CompanyScene *s,
   case COMPANY_ROOM_DOJO:
     if (UnlockNextTechniqueRow(save)) {
       s->notice = NOTICE_NEW_TECHNIQUES;
-      GetMenuSlotNotificationState(s);
+      ReadTechniqueStates(s);
     } else if (!(SAVE_FLAGS(save) & SAVE_FLAG_TECHNIQUES_DONE) && AreAllTechniquesComplete(save))
       s->notice = NOTICE_TECHNIQUES_DONE;
     break;
   }
   if (!s->notice)
     return;
-  HideControlAndRefresh(&s->speechWindow);
+  HideMask(&s->speechWindow);
   s->speechWindow.receiver = (Parent *)(Scene *)s;
   s->speechWindow.done = gNoCallback;
   s->speechWindow.bits &= ~MASK_ENABLED;

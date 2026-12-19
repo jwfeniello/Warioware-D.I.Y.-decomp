@@ -3,12 +3,13 @@
 #define PushMotionKeyframe target_0200d78c
 #define GetAnimationFrameCount target_0204f2b4
 #define GetArrayElement16 target_02088374
+#define gNoteEditorCallbacks target_02207820
 #define PlaySoundEffect target_02005ba4
 #define ClearMotion target_0200d814
 #define gTypeInfoCDisplayObject target_020c0544
 #define gTypeInfoCSprite target_020c0588
 #define DynamicCast target_020b6384
-#define AnimatePromptTextFromTable target_02037cf8
+#define ShowTimedButtonHint target_02037cf8
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -27,12 +28,12 @@ struct Scene : Receiver, Parent {};
 typedef void (Scene::*Action)();
 typedef void (Parent::*Binding)();
 extern "C" {
-extern Action target_02207820[];
+extern Action gNoteEditorCallbacks[];
 extern u8 gTypeInfoCDisplayObject[], gTypeInfoCSprite[]; /* RTTI of the widget classes */
 MusicWidget *DynamicCast(void *, u8 *, u8 *, int);
 void PlaySoundEffect(MusicSound *, int), ClearMotion(u8 *),
     PushMotionKeyframe(u8 *, int, int, int, int, int, int),
-    AnimatePromptTextFromTable(NoteEditor *, void *, int, int);
+    ShowTimedButtonHint(NoteEditor *, void *, int, int);
 u8 *GetArrayElement16(void *, int);
 int GetAnimationFrameCount(u8 *);
 }
@@ -67,8 +68,8 @@ extern "C" void AnimateUndoButton(NoteEditor *editor,
     ClearMotion(button->motion);
     PushMotionKeyframe(button->motion, 0, ANIM_PRESS, 0, 0, 0, 1);
     PushMotionKeyframe(button->motion, (u16)firstFrameCount, ANIM_PRESS_END, 0, 0, 0, 9);
-    *(Binding *)&button->callbackA4 = static_cast<Binding>(target_02207820[34]);
-    AnimatePromptTextFromTable(editor, control, 0, 0);
+    *(Binding *)&button->callbackA4 = static_cast<Binding>(gNoteEditorCallbacks[34]);
+    ShowTimedButtonHint(editor, control, 0, 0);
   } else if (!editor->undone) {
     editor->undone = 1;
     firstDuration =
@@ -81,7 +82,7 @@ extern "C" void AnimateUndoButton(NoteEditor *editor,
     PushMotionKeyframe(button->motion, 0, ANIM_ON, 0, 0, 0, 1);
     PushMotionKeyframe(button->motion, (u16)firstDuration, ANIM_ON_END, 0, 0, 0, 9);
     PushMotionKeyframe(button->motion, (u16)totalDuration, -1, 0, 0, 0, 9);
-    *(Binding *)&button->callbackA4 = static_cast<Binding>(target_02207820[33]);
+    *(Binding *)&button->callbackA4 = static_cast<Binding>(gNoteEditorCallbacks[33]);
     PlaySoundEffect(&editor->soundEffects, 17);
   } else {
     editor->undone = 0;
@@ -95,7 +96,7 @@ extern "C" void AnimateUndoButton(NoteEditor *editor,
     PushMotionKeyframe(button->motion, 0, ANIM_OFF, 0, 0, 0, 1);
     PushMotionKeyframe(button->motion, (u16)firstFrameCount, ANIM_OFF_END, 0, 0, 0, 9);
     PushMotionKeyframe(button->motion, (u16)endFrame, -1, 0, 0, 0, 9);
-    *(Binding *)&button->callbackA4 = static_cast<Binding>(target_02207820[32]);
+    *(Binding *)&button->callbackA4 = static_cast<Binding>(gNoteEditorCallbacks[32]);
     PlaySoundEffect(&editor->soundEffects, 18);
   }
   editor->flags58 |= 128;

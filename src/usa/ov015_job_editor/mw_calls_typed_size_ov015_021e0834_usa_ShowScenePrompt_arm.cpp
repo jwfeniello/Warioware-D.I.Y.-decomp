@@ -5,6 +5,7 @@
 #define GetMessageString target_0200c3cc
 #define SizePromptToText target_020388fc
 #define ShowPromptChoice2 target_02038290
+#define gWorkCreation target_021b5d24
 #define AreGamesEqual target_020308d8
 #define LeaveJobEditor target_021e0a70
 /* NAMES END */
@@ -21,7 +22,7 @@ void ShowPromptChoice2(JobEditor *, u8 *, MemberCallbackRecord first,
     MemberCallbackRecord second, MemberCallbackRecord, MemberCallbackRecord,
     MemberCallbackRecord);
 /* gSaveManager.workBuffers[1]: the game being worked on. */
-extern u8 target_021b5d24[];
+extern u8 gWorkCreation[];
 /* The word at gSaveManager + 0x23000 (SaveManager.savedCopy in
  * wwdiy/save.h) holds a pointer to a game here; ov012 compares the edited
  * game with it the same way, so it is probably the game as last saved. */
@@ -36,7 +37,7 @@ void LeaveJobEditor(JobEditor *);
  * lost (JOB_CB_WARN_CHANGES_LOST). */
 extern "C" void ExitOrAskSaveJob(JobEditor *editor) {
   int saved =
-      AreGamesEqual(target_021b5d24, (u8 *)(*(int *)(target_021c5d24)));
+      AreGamesEqual(gWorkCreation, (u8 *)(*(int *)(target_021c5d24)));
   if (saved != 0) {
     LeaveJobEditor(editor);
   } else {

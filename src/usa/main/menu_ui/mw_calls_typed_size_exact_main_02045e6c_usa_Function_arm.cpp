@@ -1,17 +1,17 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateMask main_02045e6c_usa_Function
-#define GetAbsoluteX target_0200eed4
-#define GetAbsoluteY target_0200eeec
+#define GetDisplayObjectX target_0200eed4
+#define GetDisplayObjectY target_0200eeec
 #define GetScanlineWindowBounds target_02046298
 #define LinearInterpolate target_0200c4b8
 #define SetMaskBrightness target_020468f8
 #define TickDisplayObject target_0200df2c
 #define DrawMaskRoundedRect target_0204656c
-#define DrawCircleScanlineWindow target_02046620
-#define DrawTextRowGradient target_0204668c
-#define SetTextRowWindows target_02046700
+#define DrawMaskCircle target_02046620
+#define DrawMaskDiamond target_0204668c
+#define DrawMaskRect target_02046700
 #define SetControlVisibility target_0200ea20
-#define DrawCircleTextRowWindows target_0204647c
+#define DrawMaskShape target_0204647c
 /* NAMES END */
 #include "wwdiy/menu_ui.h"
 typedef unsigned char u8;
@@ -58,14 +58,14 @@ extern "C" {
 void TickDisplayObject(void *);
 int LinearInterpolate(s32, int, int, int, int);
 void SetMaskBrightness(MenuMask *, int);
-int GetAbsoluteX(void *);
-int GetAbsoluteY(void *);
+int GetDisplayObjectX(void *);
+int GetDisplayObjectY(void *);
 void DrawMaskRoundedRect(MenuMask *, int, int, u32, u32, u32);
-void DrawCircleScanlineWindow(MenuMask *, int, int, u32);
-void DrawTextRowGradient(MenuMask *, int, int, u32, u32);
-void SetTextRowWindows(MenuMask *, int, int, u32, u32);
+void DrawMaskCircle(MenuMask *, int, int, u32);
+void DrawMaskDiamond(MenuMask *, int, int, u32, u32);
+void DrawMaskRect(MenuMask *, int, int, u32, u32);
 void SetControlVisibility(void *, int);
-void DrawCircleTextRowWindows(MenuMask *);
+void DrawMaskShape(MenuMask *);
 void GetScanlineWindowBounds(MenuMask *, s32 *, s32 *, s32 *, s32 *);
 
 /* The mask's update (CMask). Clears the row transfer; then, while visible
@@ -109,27 +109,27 @@ void UpdateMask(MenuMask *mask) {
     if (MASK_BITS(mask)->enabled) {
       switch (mask->shape) {
       case MASK_SHAPE_ROUNDED_RECT: {
-        int a = GetAbsoluteX(mask);
-        int b = GetAbsoluteY(mask);
+        int a = GetDisplayObjectX(mask);
+        int b = GetDisplayObjectY(mask);
         DrawMaskRoundedRect(mask, a, b, SCALE(k, mask->halfWidth), SCALE(k, mask->halfHeight), SCALE(k, mask->radius));
         break;
       }
       case MASK_SHAPE_CIRCLE: {
-        int a = GetAbsoluteX(mask);
-        int b = GetAbsoluteY(mask);
-        DrawCircleScanlineWindow(mask, a, b, SCALE(k, mask->radius));
+        int a = GetDisplayObjectX(mask);
+        int b = GetDisplayObjectY(mask);
+        DrawMaskCircle(mask, a, b, SCALE(k, mask->radius));
         break;
       }
-      case MASK_SHAPE_2: {
-        int a = GetAbsoluteX(mask);
-        int b = GetAbsoluteY(mask);
-        DrawTextRowGradient(mask, a, b, SCALE(k, mask->halfWidth), SCALE(k, mask->halfHeight));
+      case MASK_SHAPE_DIAMOND: {
+        int a = GetDisplayObjectX(mask);
+        int b = GetDisplayObjectY(mask);
+        DrawMaskDiamond(mask, a, b, SCALE(k, mask->halfWidth), SCALE(k, mask->halfHeight));
         break;
       }
       case MASK_SHAPE_RECT: {
-        int a = GetAbsoluteX(mask);
-        int b = GetAbsoluteY(mask);
-        SetTextRowWindows(mask, a, b, SCALE(k, mask->halfWidth), SCALE(k, mask->halfHeight));
+        int a = GetDisplayObjectX(mask);
+        int b = GetDisplayObjectY(mask);
+        DrawMaskRect(mask, a, b, SCALE(k, mask->halfWidth), SCALE(k, mask->halfHeight));
         break;
       }
       }
@@ -147,7 +147,7 @@ void UpdateMask(MenuMask *mask) {
     Motion *motion = (Motion *)mask->motion;
     if (motion != 0 && ((Motion *)mask->motion)->time > 0) {
       if (motion->time < (motion->frames[motion->count - 1].end << 12))
-        DrawCircleTextRowWindows(mask);
+        DrawMaskShape(mask);
     }
   }
   if (mask->rowTarget == 0)

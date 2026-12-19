@@ -10,7 +10,7 @@
 #define RuntimeU32Div target_020b4174
 #define RandomRangeInclusive_01ff80b4 target_01ff80b4
 #define PlaySoundEffect target_02005ba4
-#define SetTrackTempoAndPitch target_021e42ec
+#define SetSoundPlayTempo target_021e42ec
 #define gPlayTempo target_020c0b70
 #define gPlayMaxLives target_021a2c44
 /* NAMES END */
@@ -25,7 +25,7 @@ void SetControlVisibility(StageSprite *, int);
 void SetSpriteAnimationIndex(SpriteImage *, int);
 void UpdateSpriteImageMatrix(SpriteImage *);
 void PlaySoundEffect(u8 *, int);
-void SetTrackTempoAndPitch(MonaStage *, u8 *sound);
+void SetSoundPlayTempo(MonaStage *, u8 *sound);
 extern short FX_SinCosTable_[];            /* sine, cosine; 4096 angles */
 }
 
@@ -36,6 +36,7 @@ extern short FX_SinCosTable_[];            /* sine, cosine; 4096 angles */
         (u16)(((sprite)->image.attributes & ~STAGE_SPRITE_PRIORITY_MASK) | STAGE_SPRITE_PRIORITY(1))
 
 #pragma always_inline on
+/* Short names for what the stage does to its sprites. */
 static inline void SetAnimation(StageSprite *sprite, int sequence) { SetSpriteAnimationIndex(&sprite->image, sequence); }
 static inline void SetPriority1(StageSprite *sprite) { SET_PRIORITY_1(sprite); }
 static inline void SetPosition(StageSprite *sprite, short x, short y) { sprite->x = x; sprite->y = y; }
@@ -133,5 +134,5 @@ extern "C" void MonaStage_OnLost(MonaStage *stage)
     stage->torchSpeedY = 0;
     stage->torchBounced = 0;
     PlaySoundEffect(stage->sound, MONA_SOUND_LOST);
-    SetTrackTempoAndPitch(stage, stage->sound);
+    SetSoundPlayTempo(stage, stage->sound);
 }

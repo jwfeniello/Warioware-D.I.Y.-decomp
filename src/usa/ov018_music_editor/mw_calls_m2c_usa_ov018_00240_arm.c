@@ -7,7 +7,7 @@
 #define OpenPromptWithModeFlag_021f3378 ov018_021f3378_usa_m2c
 #define SetSoundEditorPanelVisibilityNarrow_021f74d8 target_021f74d8
 #define ReturnToPreviousScene target_020022b0
-#define AnimatePromptTextFromTable target_02037cf8
+#define ShowTimedButtonHint target_02037cf8
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -15,7 +15,7 @@ typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
 
  ReturnToPreviousScene();
- AnimatePromptTextFromTable();
+ ShowTimedButtonHint();
  SetSoundEditorPanelVisibilityNarrow_021f74d8();
 extern u8 target_021a2b75;
 
@@ -59,5 +59,5 @@ void OpenPromptWithModeFlag_021f3378(ArrangementScene *scene, MusicWidget *widge
     } else {
         entry = 0;
     }
-    AnimatePromptTextFromTable(scene, widget, entry, 0);
+    ShowTimedButtonHint(scene, widget, entry, 0);
 }

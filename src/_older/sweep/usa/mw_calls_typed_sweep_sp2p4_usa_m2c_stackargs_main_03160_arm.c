@@ -1,6 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CPS_SocUse main_0207dff0_usa_m2c_stackargs_sweep_sp2p4_natural
 #define OSi_ThreadInfo target_021d4680
+#define CPSi_SocWrite2 target_0207e784
+#define CPSi_SslGetLength target_02082980
 #define MemMove target_020a8c64
 /* NAMES END */
 typedef unsigned int u32;
@@ -13,8 +16,8 @@ typedef s32 M2C_UNK;
 #define NULL 0
 
 extern M2C_UNK OSi_ThreadInfo;
-s32 target_02082980(void *);
-u32 target_0207e784(s16 *, u32, s16 *, u32);
+s32 CPSi_SslGetLength(void *);
+u32 CPSi_SocWrite2(s16 *, u32, s16 *, u32);
 void MemMove(u32, u32, s32);
 
 void main_0207df64_usa_m2c_stackargs_sweep_sp2p4_natural(void) {
@@ -28,7 +31,7 @@ void main_0207df64_usa_m2c_stackargs_sweep_sp2p4_natural(void) {
     M2C_FIELD(temp_r1, s32 *, 0x44) = 0;
 }
 
-void main_0207dff0_usa_m2c_stackargs_sweep_sp2p4_natural(void) {
+void CPS_SocUse(void) {
     void *temp_r1;
 
     temp_r1 = M2C_FIELD(M2C_FIELD(&OSi_ThreadInfo, void **, 4), void **, 0xA4);
@@ -62,7 +65,7 @@ u32 main_0207e858_usa_m2c_stackargs_sweep_sp2p4_byte(s16 *arg0, u32 arg1) {
     if (temp_r5 != NULL) {
         temp_r4 = M2C_FIELD(temp_r5, u32 *, 0x60);
         if (temp_r4 != 0) {
-            temp_r0 = target_0207e784(M2C_FIELD(temp_r5, s16 **, 0x5C), temp_r4, arg0, arg1);
+            temp_r0 = CPSi_SocWrite2(M2C_FIELD(temp_r5, s16 **, 0x5C), temp_r4, arg0, arg1);
             temp_r1 = M2C_FIELD(temp_r5, u32 *, 0x60);
             if (temp_r0 < temp_r1) {
                 temp_r0_2 = M2C_FIELD(temp_r5, s16 **, 0x5C);
@@ -73,7 +76,7 @@ u32 main_0207e858_usa_m2c_stackargs_sweep_sp2p4_byte(s16 *arg0, u32 arg1) {
             M2C_FIELD(temp_r5, u32 *, 0x60) = 0U;
             return temp_r0 - temp_r1;
         }
-        return target_0207e784(arg0, arg1, NULL, 0U);
+        return CPSi_SocWrite2(arg0, arg1, NULL, 0U);
     }
     return 0U;
 }
@@ -86,7 +89,7 @@ s32 main_0207e8f0_usa_m2c_stackargs_sweep_sp2p4_natural(void) {
     temp_r0 = M2C_FIELD(M2C_FIELD(&OSi_ThreadInfo, void **, 4), void **, 0xA4);
     if (temp_r0 != NULL) {
         if (M2C_FIELD(temp_r0, u8 *, 9) != 0) {
-            return target_02082980(temp_r0);
+            return CPSi_SslGetLength(temp_r0);
         }
         temp_r1 = M2C_FIELD(temp_r0, s32 *, 0x44);
         if ((temp_r1 != 0) || (temp_r0_2 = M2C_FIELD(temp_r0, u8 *, 8), (temp_r0_2 == 4)) || ((u32) (u8) (temp_r0_2 + 0xF6) <= 1U)) {
@@ -105,7 +108,7 @@ void main_0207e960_usa_m2c_stackargs_sweep_sp2p4_natural(void) {
     if (temp_r4 != NULL) {
         temp_r1 = M2C_FIELD(temp_r4, u32 *, 0x60);
         if (temp_r1 != 0) {
-            target_0207e784(M2C_FIELD(temp_r4, s16 **, 0x5C), temp_r1, NULL, 0U);
+            CPSi_SocWrite2(M2C_FIELD(temp_r4, s16 **, 0x5C), temp_r1, NULL, 0U);
             M2C_FIELD(temp_r4, u32 *, 0x60) = 0U;
         }
     }

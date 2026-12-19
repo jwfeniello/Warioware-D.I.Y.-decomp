@@ -12,11 +12,11 @@
 #define LoadPaletteFile target_02007a58
 #define LoadCharacterGraphicsFile target_020088e0
 #define SetTilemapFormatAndSize target_02008ddc
-#define LoadTileResourceAt target_02008fac
+#define CopyWholeTilemap target_02008fac
 #define QueueObjCharData target_0200b1c0
 #define SetRomDirectory target_0200136c
 #define PlaySoundIfEnabled target_02005b84
-#define LoadSceneBackgroundCharData target_02008a28
+#define LoadCharacterGraphicsMemory target_02008a28
 #define gBgLayers target_021a0ad0
 #define gOamSystem target_021a0b70
 #define gPlayHighScores target_021a2c6c
@@ -36,9 +36,9 @@ void SetRomDirectory(char *folder);
 void PlaySoundIfEnabled(unsigned char *player, int sound);
 void LoadPaletteFile(PaletteBuffer *palette, char *file, int);
 void LoadCharacterGraphicsFile(int target, char *file, int, int);
-void LoadSceneBackgroundCharData(int target, unsigned char *chars, int, int);
+void LoadCharacterGraphicsMemory(int target, unsigned char *chars, int, int);
 void SetTilemapFormatAndSize(BgLayer *layer, short tilemapSize, int);
-void LoadTileResourceAt(BgLayer *layer, int, BgLayer *tilemap);
+void CopyWholeTilemap(BgLayer *layer, int, BgLayer *tilemap);
 void SetSpriteAnimationIndex(SpriteImage *image, short animation);
 void QueueObjCharData(OamSystem *system, int target, unsigned char *chars, int offset, unsigned char compressed);
 void SetControlVisibility(StageSprite *sprite, int visible);
@@ -78,11 +78,11 @@ void NineVoltStage_StartIntro(NineVoltStage *stage) {
     SetTilemapFormatAndSize(&gSubBg1, TILEMAP_SIZE_64x32, 0);
     LoadPaletteFile(&gPalettes[GetPaletteIndexForTarget(STAGE_MAIN_BG)], gNineVoltIntroPaletteFile, 0);
     LoadPaletteFile(&gPalettes[GetPaletteIndexForTarget(STAGE_SUB_BG)], gNineVoltIntroPaletteFile, 0);
-    LoadSceneBackgroundCharData(STAGE_BOTH_BG1, gNineVoltStreetChars, 0, 1);
+    LoadCharacterGraphicsMemory(STAGE_BOTH_BG1, gNineVoltStreetChars, 0, 1);
     LoadCharacterGraphicsFile(STAGE_MAIN_BG2, gNineVoltIntroCharFile, 0, 0);
     LoadCharacterGraphicsFile(STAGE_SUB_BG2, gNineVoltIntroCharFile, 0, 0);
-    LoadTileResourceAt(&gMainBg2, 0, &stage->introMain[NINE_VOLT_INTRO_BLACK]);
-    LoadTileResourceAt(&gSubBg2, 0, &stage->introSub[NINE_VOLT_INTRO_BLACK]);
+    CopyWholeTilemap(&gMainBg2, 0, &stage->introMain[NINE_VOLT_INTRO_BLACK]);
+    CopyWholeTilemap(&gSubBg2, 0, &stage->introSub[NINE_VOLT_INTRO_BLACK]);
     gBgLayers[2].visible = 1;
     gBgLayers[6].visible = 1;
     stage->introStep = 0;

@@ -5,7 +5,7 @@
 #define ShowAshleySceneryStep target_021ed7c4
 #define ShowAshleyFigureStep target_021ed69c
 #define LinearInterpolate target_0200c4b8
-#define SetAnimationIfChanged target_0200aa6c
+#define SetSpriteAnimationIfChanged target_0200aa6c
 /* NAMES END */
 #include "wwdiy/ashley_stage.h"
 
@@ -43,6 +43,6 @@ extern "C" void AshleyStage_UpdateBoss(AshleyStage *stage, int time)
     if (ticks > 18) {
         stage->red.x = ASHLEY_RED_PEEK_X;
         stage->red.y = ASHLEY_RED_PEEK_Y;
-        SetAnimationIfChanged(stage->red.image, ASHLEY_MAIN_RED_PEEK);
+        SetSpriteAnimationIfChanged(stage->red.image, ASHLEY_MAIN_RED_PEEK);
     }
 }

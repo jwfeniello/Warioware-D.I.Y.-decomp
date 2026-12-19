@@ -1,94 +1,108 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SelectNextItem main_0201c9d4_usa_SelectNextItem
-#define ComputeChannelMask target_0201c684
+#define SelectMpSender main_0201c9d4_usa_SelectNextItem
+#define GetMpDestMask target_0201c684
 #define AreOwnedChannelEntriesReady target_0201b250
 #define HasAvailableChannelEntries target_0201b138
 #define ClaimChannelEntries target_0201b1b0
 #define StartMpHandle target_020187e4
 #define MpAssertFailed target_0201856c
 /* NAMES END */
-typedef unsigned char u8; typedef unsigned int u32;
-struct Item;
-struct ItemVtbl { void *p0, *p4, *p8, *pc; int (*isActive)(Item *); };
-struct Item {
-    ItemVtbl *vtbl; int type; u8 pad08[0x0c]; u32 x14; u8 pad18[4]; u32 x1c; u8 pad20[4];
-    int x24; int x28; u32 x2c; u32 x30; int x34; u32 x38;
-};
-#define ITEM(o, i) (((Item **)((u8 *)(o) + 0x15e0))[i])
-extern "C" int AreOwnedChannelEntriesReady(u8 *, Item *);
-extern "C" int HasAvailableChannelEntries(u8 *, Item *);
-extern "C" int ClaimChannelEntries(u8 *, Item *);
-extern "C" u32 ComputeChannelMask(u8 *, int, int);
-extern "C" void StartMpHandle(Item *, int, int, Item *);
-extern "C" void MpAssertFailed(int);
+#include "wwdiy/multiplayer_calls.h"
+typedef unsigned char u8;
+typedef unsigned int u32;
 
-extern "C" Item *SelectNextItem(u8 *self)
+extern "C" int AreOwnedChannelEntriesReady(MpSRMgr *, MpSendHandle *);
+extern "C" int HasAvailableChannelEntries(MpSRMgr *, MpSendHandle *);
+extern "C" int ClaimChannelEntries(MpSRMgr *, MpSendHandle *);
+extern "C" u32 GetMpDestMask(MpSRMgr *, int destMask, int doneMask);
+/* Takes one argument; the others are what the registers still hold. */
+extern "C" void StartMpHandle(MpSendHandle *, int, int, MpSendHandle *);
+
+/* manager->senders, through its offset: the plain form compiles
+ * differently. */
+#define SENDERS(manager) ((MpSendHandle **)((u8 *)(manager) + 0x15E0))
+MP_FIELD(MpSRMgr, senders, 0x15E0);
+#define IS_RECORD_PORT(port) ((port) == MP_PORT_RECORDS || (port) == MP_PORT_RECORDS_8_TO_10)
+/* MpSendHandle.field30 and the word at 0x38: how often a sender gets a turn
+ * and how much of that it has waited (probably). */
+#define SENDER_WAITED(sender) (*(u32 *)(sender)->pad38)
+
+/* Chooses the sender whose packet goes out next, 0 for none. A sender is a
+ * candidate if it has data and its window is not full; a record sender is
+ * one at once, a user's sender needs receivers that are open on the other
+ * side (it claims them when it starts) and no other sender on the same port
+ * to the same system before it. Of the candidates with the lowest `aid`
+ * field (here probably a priority) the one that is due first is taken, and
+ * the waiting of the others counts on. */
+extern "C" MpSendHandle *SelectMpSender(MpSRMgr *manager)
 {
     for (;;) {
-        u8 flags[16];
-        Item *sel = 0;
-        u32 best = 0, bestDiff = 0;
-        int found = 0, found2;
+        u8 ready[MP_MAX_HANDLES];
+        MpSendHandle *chosen = 0;
+        u32 lowest = 0, shortest = 0;
+        int found = 0, foundDue;
         int i, j;
-        for (i = 0; i < 16; i++) {
-            Item *it = ITEM(self, i);
-            flags[i] = 0;
-            if (it == 0) continue;
-            if (!it->vtbl->isActive(it)) continue;
-            if (it->x14 >= it->x1c) continue;
-            if (it->x28 == 0xd || it->x28 == 0xe) { flags[i] = 1; continue; }
-            if (it->type == 2) {
-                if (AreOwnedChannelEntriesReady(self, it)) flags[i] = 1;
+        for (i = 0; i < MP_MAX_HANDLES; i++) {
+            MpSendHandle *sender = SENDERS(manager)[i];
+            ready[i] = 0;
+            if (sender == 0) continue;
+            if (!sender->base.vtable->hasDataToSend(sender)) continue;
+            if (sender->base.packetIndex >= sender->base.windowSize) continue;
+            if (IS_RECORD_PORT(sender->port)) { ready[i] = 1; continue; }
+            if (sender->base.state == MP_HANDLE_ACTIVE) {
+                if (AreOwnedChannelEntriesReady(manager, sender)) ready[i] = 1;
                 continue;
             }
-            if (self[0x1516] == 0) { flags[i] = 0; continue; }
+            if (manager->peerStateSent == 0) { ready[i] = 0; continue; }
             int conflict = 0;
             for (j = 0; j < i; j++) {
-                Item *o = ITEM(self, j);
-                if (o != 0 && o->x28 == it->x28) {
-                    u32 a = ComputeChannelMask(self, it->x34, it->x24);
-                    o = ITEM(self, j);
-                    u32 b = ComputeChannelMask(self, o->x34, o->x24);
-                    if (a & b) { conflict = 1; break; }
+                MpSendHandle *other = SENDERS(manager)[j];
+                if (other != 0 && other->port == sender->port) {
+                    u32 mask = GetMpDestMask(manager, sender->destMask, sender->base.doneMask);
+                    other = SENDERS(manager)[j];
+                    u32 otherMask =
+                        GetMpDestMask(manager, other->destMask, other->base.doneMask);
+                    if (mask & otherMask) { conflict = 1; break; }
                 }
             }
             if (!conflict) {
-                if (HasAvailableChannelEntries(self, it)) flags[i] = 1;
+                if (HasAvailableChannelEntries(manager, sender)) ready[i] = 1;
             }
         }
-        for (i = 0; i < 16; i++) {
-            Item *it = ITEM(self, i);
-            if (flags[i]) {
-                if (!found || it->x2c < best) { best = it->x2c; found = 1; }
+        for (i = 0; i < MP_MAX_HANDLES; i++) {
+            MpSendHandle *sender = SENDERS(manager)[i];
+            if (ready[i]) {
+                if (!found || sender->aid < lowest) { lowest = sender->aid; found = 1; }
             }
         }
         if (!found) return 0;
-        found2 = 0;
-        for (i = 0; i < 16; i++) {
-            Item *it = ITEM(self, i);
-            if (flags[i] && best == it->x2c) {
-                if (!found2 || it->x30 - it->x38 < bestDiff) {
-                    found2 = 1; sel = it; bestDiff = it->x30 - it->x38;
+        foundDue = 0;
+        for (i = 0; i < MP_MAX_HANDLES; i++) {
+            MpSendHandle *sender = SENDERS(manager)[i];
+            if (ready[i] && lowest == sender->aid) {
+                if (!foundDue || sender->field30 - SENDER_WAITED(sender) < shortest) {
+                    foundDue = 1; chosen = sender; shortest = sender->field30 - SENDER_WAITED(sender);
                 }
             }
         }
-        if (sel->type != 2) {
-            StartMpHandle(sel, 16, 1, ITEM(self, 15));
-            if (sel->x28 != 0xd && sel->x28 != 0xe) {
-                if (!ClaimChannelEntries(self, sel)) MpAssertFailed(0x105f);
+        if (chosen->base.state != MP_HANDLE_ACTIVE) {
+            StartMpHandle(chosen, 16, 1, SENDERS(manager)[15]);
+            if (!IS_RECORD_PORT(chosen->port)) {
+                if (!ClaimChannelEntries(manager, chosen)) MpAssertFailed(0x105f);
                 continue;
             }
         }
-        if (bestDiff) {
-            for (i = 0; i < 16; i++) {
-                Item *it = ITEM(self, i);
-                if (flags[i] && best == it->x2c) {
-                    it->x38 += bestDiff;
-                    if (it->x30 < it->x38) it->x38 = it->x30;
+        if (shortest) {
+            for (i = 0; i < MP_MAX_HANDLES; i++) {
+                MpSendHandle *sender = SENDERS(manager)[i];
+                if (ready[i] && lowest == sender->aid) {
+                    SENDER_WAITED(sender) += shortest;
+                    if (sender->field30 < SENDER_WAITED(sender))
+                        SENDER_WAITED(sender) = sender->field30;
                 }
             }
         }
-        sel->x38 = 0;
-        return sel;
+        SENDER_WAITED(chosen) = 0;
+        return chosen;
     }
 }

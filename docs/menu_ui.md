@@ -142,8 +142,8 @@ found (`MENU_SCENE_STEP_CLOSE_SINGLE_ALT`).
 ### The prompt sprite (`MenuPromptSprite`)
 
 A `MenuSprite` with a 23-state machine (`UpdateSavingWindow`,
-`0x02039E48`): `state` 0x170, `sequence[5]` 0x174 (`ClearSequenceCounter`,
-`AdvanceSequenceCounter`), `finished` 0x188, `unknown18C`. Built by
+`0x02039E48`): `state` 0x170, `sequence[5]` 0x174 (`ClearStepSequence`,
+`AdvanceStepSequence`), `finished` 0x188, `unknown18C`. Built by
 `ConstructSavingWindow`. The screens use it as the saving window: shown with
 `ShowPromptPlain(scene, sprite, gNoCallback)` and started with
 `StartSaveJob(sprite, variant)` (`0x0203A2DC`; the ship screen
@@ -217,7 +217,7 @@ The tag kinds as the tutorial balloon runs them (`RunBalloonTag`, enum
 | 17 | show or hide `sprite918` and the pointer |
 | 18 | next message entry |
 | 19-21 | call `list.callbackA4` on `list.receiver` |
-| 22 | sound `value` (< 9) from `data_020b8104` |
+| 22 | sound `value` (< 9) from `RunBalloonTag_data_020b8104` |
 | 23 | `data_0219f010` byte 0xD3 = value != 0 |
 
 The message window knows only 0 (clear) and 1 (pause); 4 and 0x12 are
@@ -227,8 +227,8 @@ listed there with no effect.
 
 A text window at `SceneBase + 0x23E8` (`MessageWindow`, 0xD8 bytes,
 `MESSAGE_WINDOW_OF(scene)`): a canvas of 23 (wide: 30) x 3 tiles on sub BG2
-(target 0x26, VRAM 0x200) with a frame tilemap (`data_020c21bc`, or
-`data_020c21d0` when wide), a character and a text canvas, a text buffer
+(target 0x26, VRAM 0x200) with a frame tilemap (`str_MBaseBalloon_NSCR`, or
+`str_MBaseBalloonL_NSCR` when wide), a character and a text canvas, a text buffer
 (0x64) and a sound. `InitMessageWindow` and `LoadMessageWindow` build it.
 
 | Offset | Field | Meaning |
@@ -263,7 +263,7 @@ Use from a scene:
    page)`.
 3. Set `allowBlank` (0xB626) and `alternateKeys` (0xB62C).
 4. `ShowKeyboardRandomButton(kb, visible)`.
-5. `SetKeyboardText(kb, text)` or `SetKeyboardTypedText`: the starting text.
+5. `SetKeyboardText(kb, text)` or `SetKeyboardOriginalText`: the starting text.
 6. Store `onConfirm`, `onCancel`, `onChange` (table entries with the
    adjustment lowered by 0x70) and `randomText` (`PickRandomMessageFromBank29`,
    `30`, `54`, `55` or `PickRandomComicTitle` (bank 31): 12 cells of a random
@@ -461,7 +461,7 @@ two buffers of 192 rows (0xD8, 0x258), flipped every frame of a transition.
 
 - Shapes (0xCA, enum `MaskShape`): 0 rounded rectangle
   (`DrawMaskRoundedRect`, corners from `FX_Sqrt`), 1 circle, 2
-  `DrawTextRowGradient` (unknown shape), 3 rectangle, 4 none.
+  `DrawMaskDiamond` (unknown shape), 3 rectangle, 4 none.
 - Mode (0xC9, enum `MaskMode`): 1 opening (from `scale` times the size to
   1), 2 closing (1 to `scale` times, then hidden).
 - `StartMaskTransition` (`0x020463C0`): mode, duration, scale (-1: enough
@@ -543,12 +543,12 @@ zoom, the ship zoom), `0x34` set to 1 by the shelf's layout code.
 
 - `DrawPatternThumbnail` (`0x02039A64`): a 16 x 16 thumbnail of a song
   pattern: one column per 4 steps, a mark per melodic track in the
-  colours of `data_020b7ef8`, drums in row 13. Used by ov008, ov013 and the
+  colours of `DrawPatternThumbnail_data_020b7ef8`, drums in row 13. Used by ov008, ov013 and the
   music editor's arrangement bars.
 - `DrawRemappedSpriteText` (`0x02039BD8`): centred text into a sprite's 32 x
-  4 OBJ characters, with an optional colour remap through `data_020b7f0c`.
+  4 OBJ characters, with an optional colour remap through `DrawRemappedSpriteText_data_020b7f0c`.
 - `IncrementCounter` (`0x02039D4C`): a saturating counter
-  `data_021a59d4[index]` = `SaveRecord.editTime[index]`, skipped while
+  `IncrementCounter_bss_021a59d4[index]` = `SaveRecord.editTime[index]`, skipped while
   `gEditLock` is set or the touch input word `0x818` is >= 0x2A30.
 
 ## Matching notes

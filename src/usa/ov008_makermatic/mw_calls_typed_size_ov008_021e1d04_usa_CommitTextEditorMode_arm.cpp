@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConfirmMakerName ov008_021e1d04_usa_CommitTextEditorMode
 #define SetMotionReverse target_0200ee2c
+#define gWorkCreation target_021b5d24
 #define GetKeyboardResult target_0203b55c
 #define gNoCallback target_020bfc00
 #define StartDisplayFade target_02012198
@@ -8,6 +9,7 @@
 #define gMessageBank target_021a2760
 #define gSaveWriteRecord target_021cb850
 #define gSaveBrand target_021a2d4c
+#define gPlayerName target_021a2d5f
 #define GetMessageString target_0200c3cc
 #define SizePromptToText target_020388fc
 #define ShowPromptSingleA target_02038514
@@ -23,9 +25,9 @@ extern u8 gMessageBank[];
 /* SaveManagerHigh.writeRecord (wwdiy/save.h). */
 extern u8 *gSaveWriteRecord;
 /* SaveRecord.brand and playerName: see HandleNameEntrySaveAction. */
-extern u8 gSaveBrand[], target_021a2d5f[];
+extern u8 gSaveBrand[], gPlayerName[];
 /* gSaveManager.workBuffers[1] and its title (+0x1C). */
-extern u8 target_021b5d24[], target_021b5d40[];
+extern u8 gWorkCreation[], target_021b5d40[];
 int GetMessageString(u8 *, int);
 void SizePromptToText(MakerMatic *, BgLayer *, int, int, int, int, int, int);
 void ShowPromptSingleA(MakerMatic *, SceneCallback, SceneCallback);
@@ -55,7 +57,7 @@ extern "C" void ConfirmMakerName(MakerMatic *scene) {
   } else {
     switch (gMakerMaticKind) {
     case MAKERMATIC_KIND_GAME: {
-      target_021b5d24[CREATION_TITLE_END] = 0;
+      gWorkCreation[CREATION_TITLE_END] = 0;
       GetKeyboardResult(&scene->keyboard, target_021b5d40, 0);
       StartMotionDelay(&scene->keyboard, 8);
       SceneCallback callback = gMakerMaticCallbacks[MAKERMATIC_CB_OPEN_LENGTH];
@@ -69,7 +71,7 @@ extern "C" void ConfirmMakerName(MakerMatic *scene) {
       break;
     }
     case MAKERMATIC_KIND_RECORD: {
-      target_021b5d24[CREATION_TITLE_END] = 0;
+      gWorkCreation[CREATION_TITLE_END] = 0;
       GetKeyboardResult(&scene->keyboard, target_021b5d40, 0);
       StartDisplayFade(&scene->fade, SCENE_FADE_OUT, 16, 1, 1);
       SceneCallback callback = gMakerMaticCallbacks[MAKERMATIC_CB_OPEN_RECORD_MAKER];
@@ -78,7 +80,7 @@ extern "C" void ConfirmMakerName(MakerMatic *scene) {
       break;
     }
     case MAKERMATIC_KIND_COMIC: {
-      target_021b5d24[CREATION_TITLE_END] = 0;
+      gWorkCreation[CREATION_TITLE_END] = 0;
       GetKeyboardResult(&scene->keyboard, target_021b5d40, 0);
       StartDisplayFade(&scene->fade, SCENE_FADE_OUT, 16, 1, 1);
       SceneCallback callback = gMakerMaticCallbacks[MAKERMATIC_CB_OPEN_COMIC_MAKER];
@@ -93,6 +95,6 @@ extern "C" void ConfirmMakerName(MakerMatic *scene) {
     MemCopyAsm(gSaveBrand, creation + HEADER_TEXT35, HEADER_TEXT_LENGTH);
     creation = *writeRecord;
     creation[HEADER_TEXT48 + HEADER_TEXT_LENGTH - 1] = 0;
-    MemCopyAsm(target_021a2d5f, creation + HEADER_TEXT48, HEADER_TEXT_LENGTH);
+    MemCopyAsm(gPlayerName, creation + HEADER_TEXT48, HEADER_TEXT_LENGTH);
   }
 }

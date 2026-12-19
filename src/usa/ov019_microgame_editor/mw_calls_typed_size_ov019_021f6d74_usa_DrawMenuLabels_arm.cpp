@@ -10,7 +10,7 @@
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 #define DrawCenteredTaggedText target_0200bea0
-#define SkipTextControlCode target_0200ba60
+#define SkipTextTagCallback target_0200ba60
 #define CopyCanvasToVram target_01ff8724
 #define FreeTextStringBuffer target_0200c05c
 #define DestructImageBuffer target_01ff81fc
@@ -46,7 +46,7 @@ extern "C" void DrawRowButtonLabels(MicrogameEditor *editor, int count,
     int color = flags[i] ? COLOR_NORMAL : COLOR_DIM;
     const char *text = GetMessageString(gMessageBank, firstId + i);
     DrawCenteredTaggedText(&canvas, gRowButtonLayout[i].x - 16,
-                    gRowButtonLayout[i].y - 37, color, text, SkipTextControlCode, 0);
+                    gRowButtonLayout[i].y - 37, color, text, SkipTextTagCallback, 0);
   }
   CopyCanvasToVram(&surface, LABELS_VRAM, 32);
   FreeTextStringBuffer(&message);

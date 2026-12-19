@@ -7,17 +7,18 @@
 #define RunBalloonTag target_02044e04
 #define UploadSpriteFrame target_02045a08
 #define TickDisplayContainer target_0200fef8
-#define IsTouchDown target_020059d8
+#define WasTouchPressed target_020059d8
 #define SetControlVisibility target_0200ea20
 #define GetBalloonLeft target_02045cd4
 #define ScrollBalloonTextRows target_020431e0
 #define ReadMessageGlyph target_02042ebc
-#define ClampTextCursorRow target_02044d8c
+#define EndBalloonTextLine target_02044d8c
 #define DrawOrientedTaggedText target_0200bf04
 #define MeasureTextLine target_0200b678
 #define ShowBalloonMessage target_02044bc4
 #define gTouchInput target_020c97d8
 #define gKeyInput target_020c975c
+#define UpdateTutorialBalloon_data_020b80f0 target_020b80f0
 #define gFont target_021a0a38
 /* NAMES END */
 #include "wwdiy/menu_ui.h"
@@ -32,7 +33,7 @@ typedef int s32;
 
 extern "C" void TickDisplayContainer(TutorialBalloon *);
 extern "C" void DrawBalloonAtWidth(TutorialBalloon *, int, int);
-extern "C" int IsTouchDown(void *);
+extern "C" int WasTouchPressed(void *);
 extern "C" void PlaySoundEffect(void *, int);
 extern "C" void SetControlVisibility(void *, int);
 extern "C" int IsBalloonMoving(TutorialBalloon *);
@@ -42,7 +43,7 @@ extern "C" void ScrollBalloonTextRows(SceneCharCanvas *, int, int);
 extern "C" void ParseMessage(void);
 extern "C" int ReadMessageGlyph(s8 *, s8 *, u8 *, MenuMessageCommand *, void (*)(void));
 extern "C" void RunBalloonTag(TutorialBalloon *, MenuMessageCommand *);
-extern "C" void ClampTextCursorRow(TutorialBalloon *);
+extern "C" void EndBalloonTextLine(TutorialBalloon *);
 extern "C" void DrawOrientedTaggedText(SceneTextCanvas *, int, int, int, s8 *, void (*)(void), int);
 extern "C" int MeasureTextLine(void *, int, s8 *, int);
 extern "C" void ShowBalloonMessage(TutorialBalloon *, int);
@@ -50,7 +51,7 @@ extern "C" void UploadSpriteFrame(TutorialBalloon *, int, int);
 extern "C" u8 gTouchInput[];
 extern "C" u8 gKeyInput[];
 /* The talking blip of each speaker. */
-extern "C" s16 target_020b80f0[];
+extern "C" s16 UpdateTutorialBalloon_data_020b80f0[];
 
 /* The tutorial balloon's update. The balloon grows BALLOON_OPEN_STEP tiles
  * a frame to fullWidth while open, or closes at once. A touch or A sets
@@ -84,7 +85,7 @@ extern "C" void UpdateTutorialBalloon(TutorialBalloon *balloon) {
       return;
     }
   }
-  if (IsTouchDown(gTouchInput) != 0 || (I32(gKeyInput, 4) & 1)) {
+  if (WasTouchPressed(gTouchInput) != 0 || (I32(gKeyInput, 4) & 1)) {
     if (!BITS->paused) {
       BITS->skip = 1;
     } else {
@@ -151,7 +152,7 @@ outer : {
       goto tail;
     }
     if (c == MESSAGE_NEWLINE) {
-      ClampTextCursorRow(balloon);
+      EndBalloonTextLine(balloon);
       goto check;
     }
     int y = balloon->penY;
@@ -192,7 +193,7 @@ tail:
         break;
       }
       UploadSpriteFrame(balloon, balloon->speaker, balloon->speakerFrames[balloon->speaker]);
-      PlaySoundEffect(balloon->list.sound, target_020b80f0[balloon->speaker]);
+      PlaySoundEffect(balloon->list.sound, UpdateTutorialBalloon_data_020b80f0[balloon->speaker]);
     }
     balloon->talkTimer++;
   } else {

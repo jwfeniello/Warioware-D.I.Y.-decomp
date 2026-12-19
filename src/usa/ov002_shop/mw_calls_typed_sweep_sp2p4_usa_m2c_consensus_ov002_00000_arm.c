@@ -3,16 +3,19 @@
 #define DeletingDestructShopScene ov002_021df304_usa_m2c_consensus_sweep_sp2p4_byte
 #define DestructSprite target_02012898
 #define DestructDisplayContainer target_02012908
-#define DestroySoundHandle target_02005b70
+#define DestructSoundPlayer target_02005b70
 #define DestructImageBuffer target_01ff81fc
 #define DestructTilemap target_02008c44
-#define DestroyMemberAt20 target_0200cd04
-#define DestructPaletteResource target_0200794c
+#define DestructMotion target_0200cd04
+#define DestructPalette target_0200794c
 #define DestructKeyboard target_0203aa6c
 #define DestructShelf target_0203d70c
 #define DestructCase target_0204094c
 #define DestructMask target_02045da8
 #define DestructEventProc target_02046c20
+#define vtable_CShop_021f0420 target_021f0420
+#define vtable_CShop target_021f0480
+#define vtable_CShop_021f04f0 target_021f04f0
 #define DestructSavingWindow target_0203a420
 #define DestructSceneBase target_0203553c
 #define DestructStagePlate target_021dee4c
@@ -25,7 +28,7 @@ typedef int s32;
 /* Destroys every element of a member array. */
 #define DESTROY_ARRAY(array, destroy) DestroyArray(array, SHOP_COUNT(array), sizeof((array)[0]), destroy)
 
-void *DestructPaletteResource(void *);
+void *DestructPalette(void *);
 void *DestructDisplayContainer(void *);
 void *DestructKeyboard(void *);
 void *DestructShelf(void *);
@@ -36,11 +39,11 @@ void *DestructEventProc(void *);
  * virtual base (021f04f0), and the construction table passed to the base
  * destructor (021efd8c). */
 extern s32 target_021efd8c;
-extern s32 target_021f0420;
-extern s32 target_021f0480;
-extern s32 target_021f04f0;
-s32 DestroySoundHandle(void *);
-s32 DestroyMemberAt20(void *);
+extern s32 vtable_CShop_021f0420;
+extern s32 vtable_CShop;
+extern s32 vtable_CShop_021f04f0;
+s32 DestructSoundPlayer(void *);
+s32 DestructMotion(void *);
 s32 DestructSprite(void *);
 s32 DestructSavingWindow(void *);
 void * DestructImageBuffer(void *);
@@ -55,24 +58,24 @@ void ReleaseSceneResources_021e1964(void *);
  * the members in the reverse order of the constructor (0x021de824) and the
  * scene base. */
 void *DestructShopScene(ShopScene *scene) {
-    scene->base.vtable = &target_021f0420;
-    scene->virtualBaseVtable = &target_021f04f0;
-    scene->base.control.vtable = &target_021f0480;
+    scene->base.vtable = &vtable_CShop_021f0420;
+    scene->virtualBaseVtable = &vtable_CShop_021f04f0;
+    scene->base.control.vtable = &vtable_CShop;
     ReleaseSceneResources_021e1964(scene);
-    DestroySoundHandle(&scene->sound2EA5C);
-    DESTROY_ARRAY(scene->musicSounds, DestroySoundHandle);
+    DestructSoundPlayer(&scene->sound2EA5C);
+    DESTROY_ARRAY(scene->musicSounds, DestructSoundPlayer);
     DestructKeyboard(&scene->keyboard);
     DestructEventProc(&scene->script);
     DestructSprite(&scene->sprite22168);
-    DestroySoundHandle(&scene->fade.sound);
-    DestroyMemberAt20(&scene->fade.motion);
+    DestructSoundPlayer(&scene->fade.sound);
+    DestructMotion(&scene->fade.motion);
     DestructMask(&scene->textWidget);
     DestructSavingWindow(&scene->promptSprite);
     DestructShelf(&scene->shelf);
-    DestroySoundHandle(&scene->slotWidget.sound);
-    DestroyMemberAt20(&scene->slotWidget.motion);
-    DestroySoundHandle(&scene->pageWidget.sound);
-    DestroyMemberAt20(&scene->pageWidget.motion);
+    DestructSoundPlayer(&scene->slotWidget.sound);
+    DestructMotion(&scene->slotWidget.motion);
+    DestructSoundPlayer(&scene->pageWidget.sound);
+    DestructMotion(&scene->pageWidget.motion);
     DESTROY_ARRAY(scene->slideSprites, DestructSprite);
     DestructDisplayContainer(&scene->slideList);
     DESTROY_ARRAY(scene->sprites17900, DestructSprite);
@@ -110,11 +113,11 @@ void *DestructShopScene(ShopScene *scene) {
     DestructDisplayContainer(&scene->categoryList);
     DESTROY_ARRAY(scene->homeSprites, DestructSprite);
     DestructDisplayContainer(&scene->homeList);
-    DestroySoundHandle(&scene->widget3DC4.sound);
-    DestroyMemberAt20(&scene->widget3DC4.motion);
+    DestructSoundPlayer(&scene->widget3DC4.sound);
+    DestructMotion(&scene->widget3DC4.motion);
     DESTROY_ARRAY(scene->sprites2834, DestructSprite);
     DestructDisplayContainer(&scene->list275C);
-    DestructPaletteResource(&scene->logoPalette);
+    DestructPalette(&scene->logoPalette);
     DestructTilemap(&scene->windowTilemap2);
     DestructTilemap(&scene->windowTilemap);
     DestructTilemap(&scene->rackTilemap);
@@ -131,24 +134,24 @@ void *DestructShopScene(ShopScene *scene) {
 
 /* The deleting destructor (vtable slot 1): the same, then frees the scene. */
 void *DeletingDestructShopScene(ShopScene *scene) {
-    scene->base.vtable = &target_021f0420;
-    scene->virtualBaseVtable = &target_021f04f0;
-    scene->base.control.vtable = &target_021f0480;
+    scene->base.vtable = &vtable_CShop_021f0420;
+    scene->virtualBaseVtable = &vtable_CShop_021f04f0;
+    scene->base.control.vtable = &vtable_CShop;
     ReleaseSceneResources_021e1964(scene);
-    DestroySoundHandle(&scene->sound2EA5C);
-    DESTROY_ARRAY(scene->musicSounds, DestroySoundHandle);
+    DestructSoundPlayer(&scene->sound2EA5C);
+    DESTROY_ARRAY(scene->musicSounds, DestructSoundPlayer);
     DestructKeyboard(&scene->keyboard);
     DestructEventProc(&scene->script);
     DestructSprite(&scene->sprite22168);
-    DestroySoundHandle(&scene->fade.sound);
-    DestroyMemberAt20(&scene->fade.motion);
+    DestructSoundPlayer(&scene->fade.sound);
+    DestructMotion(&scene->fade.motion);
     DestructMask(&scene->textWidget);
     DestructSavingWindow(&scene->promptSprite);
     DestructShelf(&scene->shelf);
-    DestroySoundHandle(&scene->slotWidget.sound);
-    DestroyMemberAt20(&scene->slotWidget.motion);
-    DestroySoundHandle(&scene->pageWidget.sound);
-    DestroyMemberAt20(&scene->pageWidget.motion);
+    DestructSoundPlayer(&scene->slotWidget.sound);
+    DestructMotion(&scene->slotWidget.motion);
+    DestructSoundPlayer(&scene->pageWidget.sound);
+    DestructMotion(&scene->pageWidget.motion);
     DESTROY_ARRAY(scene->slideSprites, DestructSprite);
     DestructDisplayContainer(&scene->slideList);
     DESTROY_ARRAY(scene->sprites17900, DestructSprite);
@@ -186,11 +189,11 @@ void *DeletingDestructShopScene(ShopScene *scene) {
     DestructDisplayContainer(&scene->categoryList);
     DESTROY_ARRAY(scene->homeSprites, DestructSprite);
     DestructDisplayContainer(&scene->homeList);
-    DestroySoundHandle(&scene->widget3DC4.sound);
-    DestroyMemberAt20(&scene->widget3DC4.motion);
+    DestructSoundPlayer(&scene->widget3DC4.sound);
+    DestructMotion(&scene->widget3DC4.motion);
     DESTROY_ARRAY(scene->sprites2834, DestructSprite);
     DestructDisplayContainer(&scene->list275C);
-    DestructPaletteResource(&scene->logoPalette);
+    DestructPalette(&scene->logoPalette);
     DestructTilemap(&scene->windowTilemap2);
     DestructTilemap(&scene->windowTilemap);
     DestructTilemap(&scene->rackTilemap);

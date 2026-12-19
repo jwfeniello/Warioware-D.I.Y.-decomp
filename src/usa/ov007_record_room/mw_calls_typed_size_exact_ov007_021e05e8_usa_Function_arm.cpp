@@ -4,8 +4,8 @@
 #define SetEntryAnimation target_02011960
 #define GetTouchPosition target_020059b4
 #define gTouchInput target_020c97d8
-#define GetAbsoluteX target_0200eed4
-#define GetAbsoluteY target_0200eeec
+#define GetDisplayObjectX target_0200eed4
+#define GetDisplayObjectY target_0200eeec
 #define MoveDisplayObjectTo target_0200f084
 #define InitTempoTiming target_020346e8
 #define StopRecordPlayback target_021e3714
@@ -26,8 +26,8 @@ typedef int s32;
 
 extern "C" void PlaySoundEffect(void *, int);
 extern "C" void SetEntryAnimation(void *, int, int);
-extern "C" int GetAbsoluteX(RecordSprite *);
-extern "C" int GetAbsoluteY(RecordSprite *);
+extern "C" int GetDisplayObjectX(RecordSprite *);
+extern "C" int GetDisplayObjectY(RecordSprite *);
 extern "C" void MoveDisplayObjectTo(void *, int, int, int, int);
 extern "C" void InitTempoTiming(MusicTiming *, int);
 extern "C" void StopRecordPlayback(RecordPlayer *);
@@ -63,8 +63,8 @@ extern "C" void SelectRecordBank(RecordPlayer *player, RecordSprite *tab) {
     SetEntryAnimation(&player->banks[RECORD_BANK_CURSOR], 0, 0);
   else
     SetEntryAnimation(&player->banks[RECORD_BANK_CURSOR], 0, 1);
-  int x = GetAbsoluteX(tab);
-  int y = GetAbsoluteY(tab);
+  int x = GetDisplayObjectX(tab);
+  int y = GetDisplayObjectY(tab);
   MoveDisplayObjectTo(&player->banks[RECORD_BANK_CURSOR], x, y, 8, 4);
   InitTempoTiming(&player->timing, 0);
   StopRecordPlayback(player);

@@ -4,7 +4,7 @@
 #define gSaveManager target_021a2d24
 #define gNoCallback target_020bfc00
 #define StartPreviewMusic target_021ec7e4
-#define CopyRecordPreviewTiles target_02042790
+#define ShowCasePreview target_02042790
 #define IsShelfEntryInSlot target_02040094
 /* NAMES END */
 #include "generated/member_callback.h"
@@ -17,7 +17,7 @@ extern int gShopKind;
 extern MemberCallbackRecord gNoCallback;
 extern u8 target_021a2b68;
 extern int gShopEntryMode;
-void StartPreviewMusic(ShopScene *), CopyRecordPreviewTiles(ShopCase *, u8 *),
+void StartPreviewMusic(ShopScene *), ShowCasePreview(ShopCase *, u8 *),
     SetMotionReverse(MenuSprite *, int);
 int IsShelfEntryInSlot(Shelf *, int);
 }
@@ -41,7 +41,7 @@ extern "C" void RefreshMenuPanelWhenReady(ShopScene *scene,
   if (target_021a2b68 && !((ShopFlag2Bits *)&scene->flags2)->panelToggled)
     StartPreviewMusic(scene);
   if (gShopKind == 0) {
-    CopyRecordPreviewTiles(&scene->itemPanel, gSaveManager + 0x3000); /* workBuffers[0] */
+    ShowCasePreview(&scene->itemPanel, gSaveManager + 0x3000); /* workBuffers[0] */
     if (gShopEntryMode == 1)
       SetMotionReverse(
           &scene->panelSprites[1],

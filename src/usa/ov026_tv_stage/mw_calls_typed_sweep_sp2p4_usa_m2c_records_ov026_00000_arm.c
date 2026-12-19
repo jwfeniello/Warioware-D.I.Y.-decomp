@@ -5,14 +5,14 @@
 #define ConstructArrayElements target_020b5f70
 #define DestructSprite target_02012898
 #define DestructTilemap target_02008c44
-#define InitSoundHandle target_02005b54
+#define ConstructSoundPlayer target_02005b54
 #define ConstructImageBuffer target_01ff81c4
 #define ConstructTask target_0200138c
 /* NAMES END */
 #include "wwdiy/tv_stage.h"
 
 int DestructSprite(void *);
-void *InitSoundHandle(void *);
+void *ConstructSoundPlayer(void *);
 void *DestructTilemap(void *);
 void *ConstructSpriteB(void *);
 void *target_021de4e0(void *scene, void *constructionTables); /* the play scene's constructor (ov020) */
@@ -43,7 +43,7 @@ TvStage *ConstructTvStage(TvStage *stage) {
     ConstructTilemap(&stage->frameSub);
     ConstructTilemap(&stage->gameOverMain);
     ConstructTilemap(&stage->gameOverSub);
-    InitSoundHandle(stage->sound);
+    ConstructSoundPlayer(stage->sound);
     destruct = DestructSprite;
     ConstructArrayElements(stage->scoreDigits, TV_SCORE_DIGITS, sizeof(StageSprite), ConstructSpriteB, destruct);
     destruct = DestructSprite;

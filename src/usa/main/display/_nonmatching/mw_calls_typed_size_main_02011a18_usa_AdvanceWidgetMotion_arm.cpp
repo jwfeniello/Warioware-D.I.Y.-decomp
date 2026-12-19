@@ -19,6 +19,8 @@ extern const short FX_SinCosTable_[];
 void UpdateSpriteImageMatrix(void *), TickDisplayObject(MotionWidget *, int);
 }
 
+/* One step of a sprite that flies by itself: its spin and speed change by their
+ * accelerations, it moves the way it points, and its picture turns along. */
 extern "C" void AdvanceWidgetMotion(MotionWidget *w, int dt) {
   w->angularSpeed += (Wide)dt * w->angularAcceleration / 4096;
   w->angle += (Wide)dt * w->angularSpeed / 4096;

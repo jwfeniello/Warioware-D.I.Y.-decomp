@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DecodeMicrogameRulesAndInitializeObjects itcm_01ff9e48_usa_DecodeMicrogameRulesAndInitializeObjects
-#define ClampUnsigned_020322b0 target_020322b0
+#define ClampDecodedRuleField target_020322b0
 #define NextMicrogameRandomValue target_01ff8024
 #define InitTempoTiming target_020346e8
 /* NAMES END */
@@ -16,7 +16,7 @@
 
 extern "C" {
 int target_0202d690(u8 *, int, int), target_0202d6f8(u8 *, int, int),
-    target_0202de40(u8 *), ClampUnsigned_020322b0(int, int, int);
+    target_0202de40(u8 *), ClampDecodedRuleField(int, int, int);
 unsigned NextMicrogameRandomValue(RandomState *);
 void InitTempoTiming(int *, int), target_0209561c(void *, int, int),
     target_01ff90e4(MicrogameObject *), target_01ff93bc(MicrogameObject *, u8 *),
@@ -26,7 +26,7 @@ void InitTempoTiming(int *, int), target_0209561c(void *, int, int),
 #define ReadRuleBits target_0202d690           // (data, bitOffset, bitCount), unsigned
 #define ReadSignedRuleBits target_0202d6f8     // (data, bitOffset, bitCount)
 #define CountRuleActions target_0202de40       // leading non-empty actions of a rule
-#define ClampUnsigned ClampUnsigned_020322b0          // (value, low, high)
+#define ClampUnsigned ClampDecodedRuleField          // (value, low, high)
 #define NextRandom NextMicrogameRandomValue
 #define ResetMicrogameTimer InitTempoTiming
 #define MI_CpuFill8 target_0209561c
@@ -41,6 +41,8 @@ void InitTempoTiming(int *, int), target_0209561c(void *, int, int),
     ClampUnsigned(ReadRuleBits(bits, offset, width), 0U, high)
 #define SIGNED(bits, offset, width) ((int)(short)ReadSignedRuleBits(bits, offset, width))
 
+// Draft, not matching yet. Does what the head of this file says for the game
+// runtime->game; nothing without one.
 extern "C" void
 DecodeMicrogameRulesAndInitializeObjects(u8 *bytes) {
   MicrogameRuntime *runtime = (MicrogameRuntime *)bytes;

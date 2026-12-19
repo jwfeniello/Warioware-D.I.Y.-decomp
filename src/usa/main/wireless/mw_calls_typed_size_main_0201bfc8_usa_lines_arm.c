@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RemoveQueuedRecord main_0201bfc8_usa_lines
-#define SetRecordAndSize target_0201b79c_a2
-#define FindChannelSlotById target_0201bf60_a2
-#define ClearChannelRecord target_0201b554_a2
+#define SetMpRecordToSend target_0201b79c_a2
+#define FindMpSenderOfRecord target_0201bf60_a2
+#define ClearMpRecord target_0201b554_a2
 #define CopyChannelRecord target_020196a0_a2
 #define ReleaseChannelSlotByPointer target_02019b7c_a2
 #define EnqueueChannelRecord target_0201b9c4_a2
@@ -16,10 +16,10 @@ typedef unsigned int uint;
 typedef int bool;
 #define true 1
 #define false 0
-extern s32 SetRecordAndSize(u32 *, s32);
+extern s32 SetMpRecordToSend(u32 *, s32);
 /* the record sender currently sending `record`, if any */
-extern s32 FindChannelSlotById(s32, s32);
-extern u32 ClearChannelRecord(u32, u32);
+extern s32 FindMpSenderOfRecord(s32, s32);
+extern u32 ClearMpRecord(u32, u32);
 extern void * CopyChannelRecord(void *, MpRecord *);
 extern void ReleaseChannelSlotByPointer(void *, void *);
 extern void EnqueueChannelRecord(s32, u8 *);
@@ -43,10 +43,10 @@ void RemoveQueuedRecord(MpSRMgr *manager,MpRecord *record)
     if (repeats) {
       CopyChannelRecord(copy,record);
     }
-    sender = (uint *)FindChannelSlotById((int)manager,(int)record);
+    sender = (uint *)FindMpSenderOfRecord((int)manager,(int)record);
     if (sender != (uint *)0x0) {
       ReleaseChannelSlotByPointer(manager,sender);
-      SetRecordAndSize(sender,0);
+      SetMpRecordToSend(sender,0);
     }
     for (i = 0; i < manager->queueCount - 1U; i = i + 1) {
       if ((shifting) || (manager->queue[i] == record)) {
@@ -55,7 +55,7 @@ void RemoveQueuedRecord(MpSRMgr *manager,MpRecord *record)
       }
     }
     manager->queueCount = manager->queueCount - 1U;
-    ClearChannelRecord((uint)manager,(uint)record);
+    ClearMpRecord((uint)manager,(uint)record);
     if (repeats) {
       EnqueueChannelRecord((int)manager,copy);
     }

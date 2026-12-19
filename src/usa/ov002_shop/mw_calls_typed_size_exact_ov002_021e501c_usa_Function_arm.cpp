@@ -8,9 +8,9 @@
 #define gSaveWorkBuffer target_021a5d24
 #define AbortShelfLoad target_020402b8
 #define SetViewDisplay target_021e66e0
-#define InitializeMenuSlotDisplay target_021e5b10
-#define SetMenuEntryAnimationState target_021eb1ec
-#define SetMenuPanelControlsVisibility target_021e751c
+#define SlideInBoothOptionDisplay target_021e5b10
+#define ShowBoothSigns target_021eb1ec
+#define HideShopControls target_021e751c
 #define SelectBoothOption target_021e7d4c
 #define SelectRankingBoothOption target_021e7f88
 #define ClearCreationHeader target_0202d760
@@ -21,6 +21,7 @@
 #define SetSceneTransitionMode target_021e8fe4
 #define StartDisplayFade target_02012198
 #define gTypeInfoCDisplayObject target_020c0544
+#define typeinfo_CDisplayObjectFade target_020c0570
 #define gSaveManagerHigh target_021cad24
 /* NAMES END */
 #pragma always_inline on
@@ -32,9 +33,9 @@ void AbortShelfLoad(void *);
 void SetViewDisplay(void *, int, int, int);
 void LoadViewBackgrounds(void *, int, int, int);
 void SetControlVisibility(void *, int);
-void InitializeMenuSlotDisplay(void *);
-void SetMenuEntryAnimationState(void *, int, int);
-void SetMenuPanelControlsVisibility(void *);
+void SlideInBoothOptionDisplay(void *);
+void ShowBoothSigns(void *, int, int);
+void HideShopControls(void *);
 void SelectBoothOption(void *, int, int);
 void SelectRankingBoothOption(void *, int, int);
 void FinishListAnimations(void *, void *);
@@ -47,7 +48,7 @@ void SetSceneTransitionMode(void *, int);
 void StartDisplayFade(void *, int, int, int, int);
 /* RTTI descriptors for DynamicCast: the control base class and the fade's
  * class. */
-extern u8 gTypeInfoCDisplayObject[], target_020c0570[];
+extern u8 gTypeInfoCDisplayObject[], typeinfo_CDisplayObjectFade[];
 extern int gShopOption;
 /* data_021a5d24 = gSaveManager + 0x3000: SaveManager.workBuffers[0]. */
 extern u8 gSaveWorkBuffer[];
@@ -84,7 +85,7 @@ struct Pos { int x, y; };
 extern "C" void EnterView(ShopScene *scene, void *control)
 {
     u8 *fade = (u8 *)control;
-    if (fade) fade = (u8 *)DynamicCast(fade, gTypeInfoCDisplayObject, target_020c0570, -1);
+    if (fade) fade = (u8 *)DynamicCast(fade, gTypeInfoCDisplayObject, typeinfo_CDisplayObjectFade, -1);
     AbortShelfLoad(&scene->shelf);
     if (!fade) return;
     u32 engines = ((SceneFade *)fade)->engines;
@@ -99,13 +100,13 @@ extern "C" void EnterView(ShopScene *scene, void *control)
             break;
         case SHOP_VIEW_BOOTH:
         case SHOP_VIEW_FOURTH_BOOTH:
-            InitializeMenuSlotDisplay(scene);
-            SetMenuEntryAnimationState(scene, 1, 0);
+            SlideInBoothOptionDisplay(scene);
+            ShowBoothSigns(scene, 1, 0);
             break;
         }
     }
     if (mainScreen) {
-        SetMenuPanelControlsVisibility(scene);
+        HideShopControls(scene);
         switch (scene->view) {
         case SHOP_VIEW_HOME_OPEN:
             SetControlVisibility(&scene->pairList, 1);

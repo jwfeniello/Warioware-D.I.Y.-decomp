@@ -95,9 +95,12 @@ def apply(text, table):
     tokens = set(re.findall(r"\b\w+\b", text))
     chosen = {}    # readable -> link
     by_address = {}  # address -> readable
+    # A link name the source redefines by hand (to give a header's variable
+    # another type) must stay as it is.
+    by_hand = set(re.findall(r"(?m)^\s*#\s*(?:define|undef)\s+(target_\w+)", text))
 
     def take(link, address):
-        name = resolve(table, module, address)
+        name = None if link in by_hand else resolve(table, module, address)
         if (not name or is_placeholder(name) or name in tokens or name in KEYWORDS
                 or not re.fullmatch(r"[A-Za-z_]\w*", name)):
             return

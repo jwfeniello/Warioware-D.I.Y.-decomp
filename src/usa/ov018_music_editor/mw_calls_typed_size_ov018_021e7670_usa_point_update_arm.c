@@ -1,17 +1,18 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StopPlaybackAndShowControl ov018_021e7670_usa_point_update
 #define NNS_SndPlayerStopSeqByPlayerNo target_0208c240
+#define gNoteEditorCallbacks target_02207820
 #define PlaySoundEffect target_02005ba4
-#define StopSoundHandle_02005be0 target_02005be0
+#define StopSoundPlayer target_02005be0
 #define StartDisplayFade target_02012198
 /* NAMES END */
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
 
-extern MusicCallback target_02207820[]; /* the note editor's callback table */
+extern MusicCallback gNoteEditorCallbacks[]; /* the note editor's callback table */
 void PlaySoundEffect(MusicSound *, s32);
-void StopSoundHandle_02005be0(MusicSound *, s32);
+void StopSoundPlayer(MusicSound *, s32);
 void StartDisplayFade(MusicListControl *, s32, s32, s32, u8);
 void NNS_SndPlayerStopSeqByPlayerNo(s32, s32);
 
@@ -24,11 +25,11 @@ void NNS_SndPlayerStopSeqByPlayerNo(s32, s32);
 void StopPlaybackAndShowControl(NoteEditor *editor) {
     s32 player;
 
-    StopSoundHandle_02005be0(&editor->sound23484, 0);
+    StopSoundPlayer(&editor->sound23484, 0);
     PlaySoundEffect(&editor->soundEffects, 0xAE);
     StartDisplayFade(LOCK_CONTROL(editor), 2, 0x10, 1, 1);
     {
-        MusicCallback callback = target_02207820[135];
+        MusicCallback callback = gNoteEditorCallbacks[135];
         callback.word[1] -= 0x70;
         /* Cast again rather than kept in a local: a local pointer
          * compiles differently. */

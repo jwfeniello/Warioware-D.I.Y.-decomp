@@ -3,7 +3,7 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define gSaveManagerHigh target_021cad24
 #define ClearMotion target_0200d814
-#define HideBgLayers_021e1984 target_021e1984
+#define StopRecordPreviewVoices target_021e1984
 #define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
 #include "generated/prompt_positions.h"
@@ -15,7 +15,7 @@ extern SceneCallback gRecordHomeHandlers[];
 void SetSpriteAnimationIndex(u8 *, int);
 void ClearMotion(u8 *);
 }
-extern "C" void HideBgLayers_021e1984(RecordHome *);
+extern "C" void StopRecordPreviewVoices(RecordHome *);
 
 /* The play button while the song plays (pause): its next press plays
  * again (HOME_HANDLER_PLAY_35); clears the busy flag, stops the song where
@@ -35,5 +35,5 @@ extern "C" void PauseRecordPlayback(RecordHome *home, RecordHomeSprite *button) 
   } else {
     SetSpriteAnimationIndex(home->topSprites[HOME_TOP_PLAYHEAD].image, HOME_PLAYHEAD_STOPPED);
   }
-  HideBgLayers_021e1984(home);
+  StopRecordPreviewVoices(home);
 }

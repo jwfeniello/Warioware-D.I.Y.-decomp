@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define current_time target_02050664
+#define NNCancel target_02070544
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
@@ -6,8 +10,8 @@ typedef s32 M2C_UNK;
 #define NULL 0
 
 extern s32 target_0206fcb0();
-u32 target_02050664();
-void target_02070544();
+u32 current_time();
+void NNCancel();
 
 void main_0206fe04_usa_refined(void *arg0, s32 arg1, s32 arg2, void *arg3) {
     u32 var_ip;
@@ -35,12 +39,12 @@ void main_0206fe04_usa_refined(void *arg0, s32 arg1, s32 arg2, void *arg3) {
     if ((u32) (arg1 - 1) <= 1U) {
         M2C_FIELD(arg0, s32 *, 0x10) = 3;
         M2C_FIELD(arg0, M2C_UNK (**)(s32, s32, void *, s32), 0x3C)(M2C_FIELD(arg0, s32 *, 0x44), M2C_FIELD(arg0, s32 *, 0x48), arg0 + 0x4C, M2C_FIELD(arg0, s32 *, 0x40));
-        target_02070544(M2C_FIELD(arg0, s32 *, 8));
+        NNCancel(M2C_FIELD(arg0, s32 *, 8));
         return;
     }
     target_0206fcb0(arg0);
     M2C_FIELD(arg0, s32 *, 0x10) = 5;
-    M2C_FIELD(arg0, s32 *, 0x2C) = (s32) (target_02050664() + 0x3E8);
+    M2C_FIELD(arg0, s32 *, 0x2C) = (s32) (current_time() + 0x3E8);
     M2C_FIELD(arg0, s32 *, 0x24) = 0;
     M2C_FIELD(arg0, s32 *, 0x28) = 5;
 }

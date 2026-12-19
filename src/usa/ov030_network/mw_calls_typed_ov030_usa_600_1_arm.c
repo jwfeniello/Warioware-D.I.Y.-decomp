@@ -1,7 +1,11 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWCi_OBJlFormGx ov030_022443a0_usa_typed
+#define DWCi_QUElPopBack target_02242908
+/* NAMES END */
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-extern void * target_02242908();
+extern void * DWCi_QUElPopBack();
 extern void * target_022438b4();
 
 void  ov030_02243454_usa_typed(int a1)
@@ -23,8 +27,8 @@ void  ov030_022441c0_usa_typed()
   v0[3] = 0;
 }
 
-void  ov030_022443a0_usa_typed(int a1)
+void  DWCi_OBJlFormGx(int a1)
 {
-  target_02242908(*((void **)(*(u32 *)0x225580cu) + a1 + 512));
+  DWCi_QUElPopBack(*((void **)(*(u32 *)0x225580cu) + a1 + 512));
 }
 

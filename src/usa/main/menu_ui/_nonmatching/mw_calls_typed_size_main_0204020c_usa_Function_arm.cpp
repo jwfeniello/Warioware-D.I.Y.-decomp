@@ -14,6 +14,9 @@ extern u8 gShelfHandlers[];
 extern u8 gSaveManager[];
 void CancelPendingSaveOperation(void *);
 
+/* Cancels the load the shelf is waiting for and goes back to the step that
+ * asks for one; returns 1, or 0 when no load is running. The step (0x8938)
+ * is compared word by word with the LOAD_WAIT entry of gShelfHandlers. */
 int CancelShelfLoad(u8 *obj) {
   u8 *o = obj + 0x8000;
   u32 lo = U32(o, 0x938);

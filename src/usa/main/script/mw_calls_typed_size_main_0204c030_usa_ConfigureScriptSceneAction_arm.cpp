@@ -1,23 +1,22 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PrepareSceneForScript main_0204c030_usa_ConfigureScriptSceneAction
+#define gGraphicsLastTool target_020c0b5c
+#define gEditLock target_021a2c24
 #define gGraphicsEditColor target_021a2b78
 #define gGraphicsColorPage target_021a2bb4
-#define gGraphicsLastTool target_020c0b5c
 #define gGraphicsEditFrame target_021a2c88
+#define gSaveManager target_021a2d24
+#define LoadWholeCreation target_0202be60
 #define ResetPlayGlobals target_0204c464
 #define gMusicEditPatternIndex target_021a2bac
 #define gGraphicsEditObject target_021a2bcc
-#define gEditLock target_021a2c24
 #define gPlayMode target_021a2c38
 #define gMusicEditSong target_021a2c50
 #define gGraphicsEditAnimation target_021a2c8c
-#define gTypeInfoIMenuBase target_020c165c
-#define gSaveManager target_021a2d24
 #define gSaveWriteRecord target_021cb850
 #define GetBuiltinGameBPath target_0202d284
 #define EraseObjectFrameRect target_0202cfec
 #define MarkGamePartPainted target_0202ed64
-#define LoadWholeCreation target_0202be60
 #define gShopEntryHome target_021a2b67
 #define gGraphicsPartY target_021a2b8c
 #define gShopEntryBooth target_021a2b94
@@ -34,13 +33,31 @@
 #define gShipPlaced target_021a2ca0
 #define gShipShowIntro target_020c0b54
 #define gShopFreshEntry target_020c0b55
-#define DynamicCast target_020b6384
-#define gTypeInfoCDisplayObject target_020c0544
+#define gWorkCreation target_021b5d24
+#define gWorkCreationBody target_021b5e24
+#define gTypeInfoIMenuBase target_020c165c
 /* NAMES END */
-#include "generated/script_command.h"
+#include "wwdiy/graphics_editor.h"
+#include "wwdiy/microgame_play.h"
+#include "wwdiy/save.h"
+#include "wwdiy/scene_manager.h"
+#include "wwdiy/script_commands.h"
+
+#define gLessonWork gWorkCreation      /* gSaveManager's second work buffer */
+#define gLessonWorkSong gWorkCreationBody  /* the record in it: option, tempo, ... (MusicSong) */
+#define gMusicEditGame target_021a2be8
+#define gMusicEditOption target_021a2c40
+#define gMusicEditTempo target_020c0b60
+/* gEditLock as the makers test it (docs/game_menus.md, "The edit lock"). */
+#define EDIT_LOCK_JOB 2
+#define EDIT_LOCK_LESSON 3
+#define TOOL_PEN 1                       /* gGraphicsLastTool, probably */
+#define LOAD_BUILTIN_T 4                 /* LoadWholeCreation: a lesson's own creation */
+#define MESSAGE_MONSTER 0x340006         /* "MONSTER", the name of the part to paint */
+enum ScriptSong { SONG_NONE = 0, SONG_OF_WORK = 1 };
+enum ScriptPlay { PLAY_LESSON_GAME = 0, PLAY_WORK_GAME = 1 };
 extern "C" {
-extern u8 gTypeInfoIMenuBase[], target_021b5d24[], target_021b5e24[],
-    gSaveManager[];
+extern u8 gLessonWork[], gLessonWorkSong[], gSaveManager[];
 extern void *gSaveWriteRecord;
 int GetBuiltinGameBPath(int, int);
 void EraseObjectFrameRect(void *, int, int, int, int, int, int, int),
@@ -83,31 +100,35 @@ extern int target_020c0b60;
 extern int target_020c0b6c;
 }
 
-extern "C" void
-PrepareSceneForScript(u8 *script, int action, int option,
-                                             int value, u8 extra) {
-  u8 *scene = *(u8 **)(script + 8);
-  if (scene)
-    scene = DynamicCast(scene, gTypeInfoCDisplayObject, gTypeInfoIMenuBase, -1);
+/* Sets the global variables that the next screen starts from, before a script
+ * changes to it (ScriptCmdChangeScene); without this they would be what the player
+ * left there. `mode` is the enum SceneMode of the screen and `option`, `value` and
+ * `extra` are the command's other operands: for the paint screen what to paint
+ * (enum GraphicsEditTarget: 1 an animation of object `value`, 2 comic panel
+ * `value`, 4 an empty 64 x 64 "MONSTER" for the demo of the first job), for the music editor
+ * the song and its pattern, for the play scene which game. gEditLock 3 tells
+ * the editors that this is a lesson. */
+extern "C" void PrepareSceneForScript(EventProc *proc, int mode, int option, int value, u8 extra) {
+  SCENE_AS(SceneBase, scene, proc, gTypeInfoIMenuBase);
   if (scene) {
-    gEditLock = 3;
-    switch (action) {
-    case 11:
+    gEditLock = EDIT_LOCK_LESSON;
+    switch (mode) {
+    case SCENE_MODE_PAINT:
       gGraphicsEditTarget = option;
-      gGraphicsLastTool = 1;
+      gGraphicsLastTool = TOOL_PEN;
       gGraphicsEditColor = 0;
       gGraphicsColorPage = 0;
       switch (option) {
-      case 1:
+      case GRAPHICS_EDIT_OBJECT:
         gGraphicsEditObject = value;
         gGraphicsEditAnimation = extra;
         gGraphicsEditFrame = 0;
         break;
-      case 2:
+      case GRAPHICS_EDIT_COMIC_PANEL:
         gGraphicsEditFrame = value;
         break;
-      case 4:
-        gEditLock = 2;
+      case GRAPHICS_EDIT_OBJECT_PART:
+        gEditLock = EDIT_LOCK_JOB;
         gGraphicsPartX = 0;
         gGraphicsPartY = 0;
         gGraphicsPartWidth = 8;
@@ -116,8 +137,8 @@ PrepareSceneForScript(u8 *script, int action, int option,
         gGraphicsEditObject = 0;
         gGraphicsEditAnimation = 0;
         gGraphicsEditFrame = 0;
-        target_021a2bbc = 0x340006;
-        target_020c0b6c = GetBuiltinGameBPath(0, 0);
+        target_021a2bbc = MESSAGE_MONSTER;
+        target_020c0b6c = GetBuiltinGameBPath(SAVE_KIND_GAME, 0);
         {
           void *volatile *manager = &gSaveWriteRecord;
           EraseObjectFrameRect(*manager, 0, 0, 0, 0, 0, 64, 64);
@@ -126,51 +147,51 @@ PrepareSceneForScript(u8 *script, int action, int option,
         break;
       }
       break;
-    case 14:
+    case SCENE_MODE_OBJECT_EDITOR:
       gGraphicsObjectExisted = option;
       gGraphicsMenuObject = value;
       gGraphicsMenuAnimation = 0;
-      gGraphicsLastTool = 1;
+      gGraphicsLastTool = TOOL_PEN;
       gGraphicsEditColor = 0;
       gGraphicsColorPage = 0;
       break;
-    case 12:
+    case SCENE_MODE_GAME_MUSIC:
       switch (option) {
-      case 0:
-        target_021a2be8 = 0;
+      case SONG_NONE:
+        gMusicEditGame = 0;
         gMusicEditSong = 0;
         gMusicEditPatternIndex = 0;
-        target_021a2c40 = 0;
-        target_020c0b60 = -1;
+        gMusicEditOption = 0;
+        gMusicEditTempo = -1;
         break;
-      case 1: {
-        u8 *buffer = target_021b5d24;
-        u8 *detail = target_021b5e24;
-        int second = buffer[0x101];
-        int first = detail[0];
-        target_021a2be8 = buffer;
-        gMusicEditSong = detail;
-        target_021a2c40 = first;
-        target_020c0b60 = second;
+      case SONG_OF_WORK: {
+        u8 *work = gLessonWork;
+        u8 *song = gLessonWorkSong;
+        int tempo = work[SAVE_HEADER_SIZE + 1];
+        int songOption = song[0];
+        gMusicEditGame = work;
+        gMusicEditSong = song;
+        gMusicEditOption = songOption;
+        gMusicEditTempo = tempo;
         gMusicEditPatternIndex = value;
         break;
       }
       }
       break;
-    case 10:
-      gGraphicsLastTool = 1;
+    case SCENE_MODE_GAME_MAKER:
+      gGraphicsLastTool = TOOL_PEN;
       gGraphicsEditColor = 0;
       gGraphicsColorPage = 0;
       break;
-    case 16:
+    case SCENE_MODE_RECORD_MAKER:
       target_021a2b75 = 0;
       break;
-    case 18:
-      gGraphicsLastTool = 1;
+    case SCENE_MODE_COMIC_MAKER:
+      gGraphicsLastTool = TOOL_PEN;
       gGraphicsEditColor = 0;
       gGraphicsColorPage = 0;
       break;
-    case 4:
+    case SCENE_MODE_SHOP:
       gShopEntryMode = 0;
       gShopEntryBooth = 0;
       gShopEntryMessage = 0;
@@ -179,21 +200,21 @@ PrepareSceneForScript(u8 *script, int action, int option,
       target_020c0b56 = 1;
       target_021a2b68 = 0;
       break;
-    case 28:
+    case SCENE_MODE_SHIP:
       gShipKind = option;
       gShipPlaced = 0;
       gShipShowIntro = 1;
       break;
-    case 19:
+    case SCENE_MODE_PLAY:
       switch (option) {
-      case 0:
-        LoadWholeCreation(gSaveManager, target_021b5d24, 0, 4, value);
+      case PLAY_LESSON_GAME:
+        LoadWholeCreation(gSaveManager, gLessonWork, SAVE_KIND_GAME, LOAD_BUILTIN_T, value);
         ResetPlayGlobals();
-        gPlayMode = 6;
+        gPlayMode = PLAY_MODE_UNTIL_WON;
         break;
-      case 1:
+      case PLAY_WORK_GAME:
         ResetPlayGlobals();
-        gPlayMode = 11;
+        gPlayMode = PLAY_MODE_11;
         break;
       }
       break;

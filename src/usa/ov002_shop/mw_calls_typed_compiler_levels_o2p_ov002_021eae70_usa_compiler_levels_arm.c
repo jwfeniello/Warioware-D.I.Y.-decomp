@@ -2,7 +2,7 @@
 #define ShowStatPanel ov002_021eae70_usa_compiler_levels
 #define SetControlVisibility target_0200ea20
 #define gSaveManager target_021a2d24
-#define AnimateEntryScoreWidget target_021e65f4_a3
+#define SlideNumberRows target_021e65f4_a3
 #define DrawStatPanelScores target_021ea950
 #define DrawStatPanelSales target_021eab08
 #define gNoCallback target_020bfc00
@@ -15,14 +15,14 @@ extern s32 gShopView;
 extern s32 gShopKind;
 extern s32 gShopEntryMode;
 extern s32 gSaveManager;
-void AnimateEntryScoreWidget(void *, s32, s32);
+void SlideNumberRows(void *, s32, s32);
 void SetControlVisibility(void *, s32);
 void DrawStatPanelScores(void *, s32 *);
 void DrawStatPanelSales(void *, s32 *);
 
 /* Shows (`show`) or hides the stat panel of the chosen game. Only for the
  * game kind: clears the stat list's step, in entry mode 0 shows the list
- * and animates it in or out (AnimateEntryScoreWidget); when shown, hides
+ * and animates it in or out (SlideNumberRows); when shown, hides
  * statSprites[1]-[15] and draws the page of flags2 bit 1
  * (DrawStatPanelSales or DrawStatPanelScores) from the save the shelf
  * shows in view 4 (Shelf.record) or gSaveManager otherwise, and
@@ -36,7 +36,7 @@ void ShowStatPanel(ShopScene *scene, s32 show) {
     if (gShopKind == 0) { /* SAVE_KIND_GAME */
         if (gShopEntryMode == 0) {
             SetControlVisibility(&scene->statList, 1);
-            AnimateEntryScoreWidget(scene, &scene->statList, show);
+            SlideNumberRows(scene, &scene->statList, show);
         }
         if (show != 0) {
             i = 1;

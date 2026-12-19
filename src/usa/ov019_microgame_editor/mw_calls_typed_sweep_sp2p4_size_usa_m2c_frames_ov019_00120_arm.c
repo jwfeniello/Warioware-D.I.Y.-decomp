@@ -5,7 +5,7 @@
 #define InitCanvasSurface target_01ff82f0
 #define FillCanvas target_01ff8398
 #define gSaveManagerHigh target_021cad24
-#define FindObjectSlotIndex target_02030f50
+#define FindFirstObjectArt target_02030f50
 #define DrawObjectSlotPreview target_021f1960
 /* NAMES END */
 typedef int s32;
@@ -17,7 +17,7 @@ void DestructImageBuffer();
 void InitCanvasSurface();
 void FillCanvas();
 extern u8 gSaveManagerHigh[];
-void * FindObjectSlotIndex();
+void * FindFirstObjectArt();
 void DrawObjectSlotPreview();
 
 /* The game being edited: the pointer at data_021cad24 + 0xB2C (CurrentGame).
@@ -39,7 +39,7 @@ void DrawAllObjectSlotPreviews(MicrogameEditor *editor) {
     FillCanvas(&scratch.start, 0);
     slot = 0;
     do {
-        DrawObjectSlotPreview(editor, &scratch.start, slot, FindObjectSlotIndex(EDITED_GAME, slot), &editor->objectButtons[slot + 1]);
+        DrawObjectSlotPreview(editor, &scratch.start, slot, FindFirstObjectArt(EDITED_GAME, slot), &editor->objectButtons[slot + 1]);
         slot += 1;
     } while (slot < EDITOR_OBJECTS);
     DestructImageBuffer(&scratch.start);

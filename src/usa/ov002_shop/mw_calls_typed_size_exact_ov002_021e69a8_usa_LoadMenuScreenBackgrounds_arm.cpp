@@ -8,7 +8,7 @@
 #define SetHelpTextAndRestart target_020176ac
 #define gBgLayers target_021a0ad0
 #define QueueCanvasToVramDmaCopy target_01ff87fc
-#define LoadTileResourceAt target_02008fac
+#define CopyWholeTilemap target_02008fac
 #define FillTilemapSequence target_02009770
 #define GetBackgroundLayerIndex target_02009c9c
 #define gFont target_021a0a38
@@ -19,6 +19,23 @@
 #define SetupHelpTextLayer target_02016fe4
 #define LoadCaseCharacters target_02040bd0
 #define LoadCasePalette target_02040c04
+#define str_Menu_Shop_ov002 target_021f2414
+#define str_ShopBHome_NCLR target_021f2420
+#define str_ShopMonitorL0_NSCR target_021f257c
+#define str_ShopHBack_NSCR target_021f2590
+#define str_ShopBlind_NSCR target_021f25a0
+#define str_ShopBBackT_NCLR target_021f25b0
+#define str_ShopBPlateG_NCGR_P target_021f25c0
+#define str_ShopHSelect_NSCR target_021f25d4
+#define str_ShopBShelf_NCLR target_021f25e8
+#define str_ShopBShelf_NCGR_P target_021f25f8
+#define str_ShopFrame_NSCR target_021f260c
+#define str_ShopBBoard_NCLR target_021f261c
+#define str_ShopBoard_NSCR target_021f262c
+#define str_ShopBPlay_NCLR target_021f263c
+#define str_ShopBPlayG_NCGR_P target_021f264c
+#define str_ShopMonitorBack_NSCR target_021f2660
+#define str_ShopMonitorS0_NSCR target_021f2678
 /* NAMES END */
 /* ShopScene.flags2 as bit fields: bit 3 is SHOP_FLAG2_LAST_STAGES
  * (wwdiy/shop.h, which this source does not include: it passes the scene
@@ -27,23 +44,23 @@ struct Flags {
   unsigned char low : 3, lastStages : 1, high : 4;
 };
 /* Resource names of ov002 (directory "Menu/Shop"). */
-#define gShopDirectory target_021f2414        /* "Menu/Shop" */
-#define gShopHomePalette target_021f2420      /* "ShopBHome.NCLR" */
-#define gShopMonitorLarge target_021f257c     /* "ShopMonitorL0.NSCR" */
-#define gShopHomeBack target_021f2590         /* "ShopHBack.NSCR" */
-#define gShopBlind target_021f25a0            /* "ShopBlind.NSCR" */
-#define gShopBoothTopPalette target_021f25b0  /* "ShopBBackT.NCLR" */
-#define gShopPlateGraphics target_021f25c0    /* "ShopBPlateG.NCGR.P" */
-#define gShopHomeSelect target_021f25d4       /* "ShopHSelect.NSCR" */
-#define gShopShelfPalette target_021f25e8     /* "ShopBShelf.NCLR" */
-#define gShopShelfGraphics target_021f25f8    /* "ShopBShelf.NCGR.P" */
-#define gShopFrame target_021f260c            /* "ShopFrame.NSCR" */
-#define gShopBoardPalette target_021f261c     /* "ShopBBoard.NCLR" */
-#define gShopBoard target_021f262c            /* "ShopBoard.NSCR" */
-#define gShopPlayPalette target_021f263c      /* "ShopBPlay.NCLR" */
-#define gShopPlayGraphics target_021f264c     /* "ShopBPlayG.NCGR.P" */
-#define gShopMonitorBack target_021f2660      /* "ShopMonitorBack.NSCR" */
-#define gShopMonitorSmall target_021f2678     /* "ShopMonitorS0.NSCR" */
+#define gShopDirectory str_Menu_Shop_ov002        /* "Menu/Shop" */
+#define gShopHomePalette str_ShopBHome_NCLR      /* "ShopBHome.NCLR" */
+#define gShopMonitorLarge str_ShopMonitorL0_NSCR     /* "ShopMonitorL0.NSCR" */
+#define gShopHomeBack str_ShopHBack_NSCR         /* "ShopHBack.NSCR" */
+#define gShopBlind str_ShopBlind_NSCR            /* "ShopBlind.NSCR" */
+#define gShopBoothTopPalette str_ShopBBackT_NCLR  /* "ShopBBackT.NCLR" */
+#define gShopPlateGraphics str_ShopBPlateG_NCGR_P    /* "ShopBPlateG.NCGR.P" */
+#define gShopHomeSelect str_ShopHSelect_NSCR       /* "ShopHSelect.NSCR" */
+#define gShopShelfPalette str_ShopBShelf_NCLR     /* "ShopBShelf.NCLR" */
+#define gShopShelfGraphics str_ShopBShelf_NCGR_P    /* "ShopBShelf.NCGR.P" */
+#define gShopFrame str_ShopFrame_NSCR            /* "ShopFrame.NSCR" */
+#define gShopBoardPalette str_ShopBBoard_NCLR     /* "ShopBBoard.NCLR" */
+#define gShopBoard str_ShopBoard_NSCR            /* "ShopBoard.NSCR" */
+#define gShopPlayPalette str_ShopBPlay_NCLR      /* "ShopBPlay.NCLR" */
+#define gShopPlayGraphics str_ShopBPlayG_NCGR_P     /* "ShopBPlayG.NCGR.P" */
+#define gShopMonitorBack str_ShopMonitorBack_NSCR      /* "ShopMonitorBack.NSCR" */
+#define gShopMonitorSmall str_ShopMonitorS0_NSCR     /* "ShopMonitorS0.NSCR" */
 /* Per-booth name tables (G, R, M, I): data_ov002_021ed30c the shelf
  * backs' graphics (ShopBBack{G,R,M}.NCGR.P, ShopBBoard.NCGR.P),
  * data_ov002_021ed32c their tilemaps (ShopBack{G,R,M}.NSCR,
@@ -74,7 +91,7 @@ void ClearGraphicsVram(unsigned);
 void ClearVramBytes(unsigned, unsigned, unsigned);
 void LoadCharacterGraphicsFile(unsigned, unsigned, unsigned, unsigned);
 void FillTilemapRange(unsigned, unsigned);
-void LoadTileResourceAt(unsigned, unsigned, unsigned);
+void CopyWholeTilemap(unsigned, unsigned, unsigned);
 void LoadScreenTilemap(unsigned, const void *, unsigned, unsigned);
 void FillTilemapSequence(unsigned, unsigned, unsigned, unsigned, unsigned,
                      unsigned);
@@ -182,9 +199,9 @@ extern "C" void LoadViewBackgrounds(unsigned scene,
                       0x4000);
       LoadScreenTilemap(layers, gShopHomeSelect, 0, 0);
       /* boothTilemaps[gShopBooth] into BG3, then BG3 into BG2 */
-      LoadTileResourceAt(layers + 0x3C, 0,
+      CopyWholeTilemap(layers + 0x3C, 0,
                       ((gShopBooth * 0x14) + (scene + 0x26B0)));
-      LoadTileResourceAt(layers + 0x28, 0, layers + 0x3C);
+      CopyWholeTilemap(layers + 0x28, 0, layers + 0x3C);
       /* BgLayer.visible of BG3 and BG2 */
       *(unsigned char *)((((GetBackgroundLayerIndex(0x17) * 0x14) + layers)) + 0x10) =
           1;

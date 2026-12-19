@@ -2,7 +2,7 @@
 #define InitializeIntroSpriteLayout ov000_021e15a0_usa_InitializeIntroSpriteLayout
 #define SetControlVisibility target_0200ea20
 #define ClearMotion target_0200d814
-#define SetSpritePosition_021e0834 target_021e0834
+#define MoveTitleSprite target_021e0834
 #define SetSpriteAnimationIndex target_0200aa2c
 /* NAMES END */
 #include "wwdiy/title_screen.h"
@@ -19,7 +19,7 @@ struct ObjAttr {
 extern "C" {
 extern const Layout target_021e2110[];
 void SetControlVisibility(void *, int), ClearMotion(u8 *),
-    SetSpritePosition_021e0834(SceneSprite *, short, short),
+    MoveTitleSprite(SceneSprite *, short, short),
     SetSpriteAnimationIndex(u8 *, int);
 }
 /* A control's position (x and y at 0x14 and 0x16), which SceneList pads. */
@@ -43,7 +43,7 @@ extern "C" void InitializeIntroSpriteLayout(TitleScreen *title) {
     MOTION_X(w) = 0;
     MOTION_Y(w) = 0;
     ClearMotion(w->motion);
-    SetSpritePosition_021e0834(w, target_021e2110[i].x, target_021e2110[i].y);
+    MoveTitleSprite(w, target_021e2110[i].x, target_021e2110[i].y);
     SetSpriteAnimationIndex(w->image, target_021e2110[i].frame);
     SetControlVisibility(w, 0);
   }

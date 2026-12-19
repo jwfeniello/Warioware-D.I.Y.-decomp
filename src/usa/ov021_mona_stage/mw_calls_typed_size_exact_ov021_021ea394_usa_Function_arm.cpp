@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define MonaStage_UpdateLostOutro ov021_021ea394_usa_Function
-#define LoadTileResourceAt target_02008fac
+#define CopyWholeTilemap target_02008fac
 #define LoadPaletteFromMemory target_02007bac
-#define LoadSceneBackgroundCharData target_02008a28
+#define LoadCharacterGraphicsMemory target_02008a28
 #define SetControlVisibility target_0200ea20
 #define UpdateSpriteImageMatrix target_0200a90c
 #define gScreens target_020c94f4
@@ -23,8 +23,8 @@ void UpdateSpriteImageMatrix(SpriteImage *);
 void SetStageSpritePosition_ov021(StageSprite *, int x, int y);
 int GetPaletteIndexForTarget(int);
 void LoadPaletteFromMemory(PaletteBuffer *, int, int, int, int);
-void LoadSceneBackgroundCharData(int, int, int, int);
-void LoadTileResourceAt(BgLayer *, int, Tilemap *);
+void LoadCharacterGraphicsMemory(int, int, int, int);
+void CopyWholeTilemap(BgLayer *, int, Tilemap *);
 extern MonaStageTables gMonaTables;
 extern int gMonaLostBottomChars[], gMonaLostTopChars[], gMonaLostBottomPalettes[], gMonaLostTopPalettes[];
 }
@@ -39,6 +39,7 @@ extern int gMonaLostBottomChars[], gMonaLostTopChars[], gMonaLostBottomPalettes[
 #define FX_MUL(a, b) ((a) * (b) / 4096)
 
 #pragma always_inline on
+/* Short names for what the stage does to its sprites. */
 static inline void SetPosition(StageSprite *sprite, short x, short y) { sprite->x = x; sprite->y = y; }
 static inline void UpdateMatrix(StageSprite *sprite) { UpdateSpriteImageMatrix(&sprite->image); }
 
@@ -104,20 +105,20 @@ extern "C" void MonaStage_UpdateLostOutro(MonaStage *stage, int time)
     if (tick < 46 || tick > 54) {
         LoadPaletteFromMemory(STAGE_PALETTE(STAGE_BOTTOM_BG), gMonaTables.wonBottomPalettes[0], 0, 0, STAGE_PALETTE_BYTES);
         LoadPaletteFromMemory(STAGE_PALETTE(STAGE_TOP_BG), gMonaTables.wonTopPalettes[0], 0, 0, STAGE_PALETTE_BYTES);
-        LoadSceneBackgroundCharData(STAGE_BOTTOM_BG | 2, gMonaTables.wonBottomChars[0], 0, 1);
-        LoadTileResourceAt(&gMainBg2, 0, &stage->wonBottom[0]);
-        LoadSceneBackgroundCharData(STAGE_TOP_BG | 2, gMonaTables.wonTopChars[0], 0, 1);
-        LoadTileResourceAt(&gSubBg2, 0, &stage->wonTop[0]);
+        LoadCharacterGraphicsMemory(STAGE_BOTTOM_BG | 2, gMonaTables.wonBottomChars[0], 0, 1);
+        CopyWholeTilemap(&gMainBg2, 0, &stage->wonBottom[0]);
+        LoadCharacterGraphicsMemory(STAGE_TOP_BG | 2, gMonaTables.wonTopChars[0], 0, 1);
+        CopyWholeTilemap(&gSubBg2, 0, &stage->wonTop[0]);
     } else {
         int picture = (tick - 46) / 2;
         if (picture > 3)
             picture = 3;
         LoadPaletteFromMemory(STAGE_PALETTE(STAGE_BOTTOM_BG), gMonaLostBottomPalettes[picture], 0, 0, STAGE_PALETTE_BYTES);
         LoadPaletteFromMemory(STAGE_PALETTE(STAGE_TOP_BG), gMonaLostTopPalettes[picture], 0, 0, STAGE_PALETTE_BYTES);
-        LoadSceneBackgroundCharData(STAGE_BOTTOM_BG | 2, gMonaLostBottomChars[picture], 0, 1);
-        LoadTileResourceAt(&gMainBg2, 0, TILEMAP(lostBottom, picture));
-        LoadSceneBackgroundCharData(STAGE_TOP_BG | 2, gMonaLostTopChars[picture], 0, 1);
-        LoadTileResourceAt(&gSubBg2, 0, TILEMAP(lostTop, picture));
+        LoadCharacterGraphicsMemory(STAGE_BOTTOM_BG | 2, gMonaLostBottomChars[picture], 0, 1);
+        CopyWholeTilemap(&gMainBg2, 0, TILEMAP(lostBottom, picture));
+        LoadCharacterGraphicsMemory(STAGE_TOP_BG | 2, gMonaLostTopChars[picture], 0, 1);
+        CopyWholeTilemap(&gSubBg2, 0, TILEMAP(lostTop, picture));
     }
 
     if (tick > 92 && stage->play.lives != 0) {
@@ -126,7 +127,7 @@ extern "C" void MonaStage_UpdateLostOutro(MonaStage *stage, int time)
         light = 4 - (tick - 92) / 2;
         if (light < 1)
             light = 1;
-        LoadTileResourceAt(&gMainBg1, 0, TILEMAP(lightBottom, light));
+        CopyWholeTilemap(&gMainBg1, 0, TILEMAP(lightBottom, light));
         gBgLayers[1].visible = 1;
     } else if (tick > 5) {
         int light;
@@ -134,16 +135,16 @@ extern "C" void MonaStage_UpdateLostOutro(MonaStage *stage, int time)
         light = tick - 6;
         if (light > 5)
             light = 5;
-        LoadTileResourceAt(&gMainBg1, 0, TILEMAP(lightBottom, light));
+        CopyWholeTilemap(&gMainBg1, 0, TILEMAP(lightBottom, light));
         gBgLayers[1].visible = 1;
     }
 
     gScreens[SCREEN_SUB].layers |= STAGE_LAYER_BG1;
     if (tick > 4)
-        LoadTileResourceAt(&gSubBg1, 0, &stage->lightTop[2]);
+        CopyWholeTilemap(&gSubBg1, 0, &stage->lightTop[2]);
     else if (tick > 2)
-        LoadTileResourceAt(&gSubBg1, 0, &stage->lightTop[1]);
+        CopyWholeTilemap(&gSubBg1, 0, &stage->lightTop[1]);
     else
-        LoadTileResourceAt(&gSubBg1, 0, &stage->lightTop[0]);
+        CopyWholeTilemap(&gSubBg1, 0, &stage->lightTop[0]);
     gBgLayers[5].visible = 1;
 }

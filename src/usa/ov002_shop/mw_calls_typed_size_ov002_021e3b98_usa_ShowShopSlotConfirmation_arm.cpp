@@ -2,7 +2,7 @@
 #define AskDeleteStageScores ov002_021e3b98_usa_ShowShopSlotConfirmation
 #define gNoCallback target_020bfc00
 #define gMessageBank target_021a2760
-#define HasNonEmptyShopSlotEntry target_021e97a4
+#define HasStageScore target_021e97a4
 #define IsValidSlotIndex target_021de4e0
 #define GetMessageString target_0200c3cc
 #define ShowButtonStateAndPlaySound target_02037bd4
@@ -17,7 +17,7 @@ extern "C" {
 extern MemberCallbackRecord gNoCallback, gShopSteps[];
 extern int gShopSlot;
 extern u8 gMessageBank[];
-int HasNonEmptyShopSlotEntry(ShopScene *, int), IsValidSlotIndex(int),
+int HasStageScore(ShopScene *, int), IsValidSlotIndex(int),
     GetMessageString(u8 *, int);
 void ShowButtonStateAndPlaySound(ShopScene *, int, int, int, int),
     SizePromptToText(ShopScene *, BgLayer *, int, int, int, int, int, int),
@@ -33,7 +33,7 @@ void ShowButtonStateAndPlaySound(ShopScene *, int, int, int, int),
  * (SHOP_STEP_CLEAR_SCORES). */
 extern "C" void AskDeleteStageScores(ShopScene *scene, int button) {
   int stage = gShopSlot;
-  if (stage < 0 || stage >= SHOP_STAGES || !HasNonEmptyShopSlotEntry(scene, stage) ||
+  if (stage < 0 || stage >= SHOP_STAGES || !HasStageScore(scene, stage) ||
       IsValidSlotIndex(gShopSlot))
     return;
   ShowButtonStateAndPlaySound(scene, button, 0, 1, 0);

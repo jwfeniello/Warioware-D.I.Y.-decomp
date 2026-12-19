@@ -6,7 +6,7 @@
 #define DrawObjectSizeChange_021eda54 target_021eda54
 #define RefreshGraphicsEditorState target_021eca68
 #define SetObjectArtRate target_02031070
-#define SetPromptTextImmediate target_02039814
+#define ShowBarTextThenDefault target_02039814
 #define gMessageBank target_021a2760
 #define gSaveManagerHigh target_021cad24
 #define gGraphicsEditObject target_021a2bcc
@@ -19,7 +19,7 @@ typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
 
 void SetObjectArtRate();
-void SetPromptTextImmediate();
+void ShowBarTextThenDefault();
 void RefreshGraphicsEditorState();
 void DrawObjectSizeChange_021eda54();
 extern u8 gMessageBank[];
@@ -33,7 +33,7 @@ s32 GetMessageString();
  * art animation speed!") and refreshes the editor. */
 void CancelAnimationSpeed(GraphicsEditor *editor) {
     SetObjectArtRate(gSaveManagerHigh.game, gGraphicsEditObject, gGraphicsEditAnimation, (u8) editor->subPanelToggle);
-    SetPromptTextImmediate(editor, GetMessageString(gMessageBank, 0xF002C));
+    ShowBarTextThenDefault(editor, GetMessageString(gMessageBank, 0xF002C));
     RefreshGraphicsEditorState(editor);
 }
 

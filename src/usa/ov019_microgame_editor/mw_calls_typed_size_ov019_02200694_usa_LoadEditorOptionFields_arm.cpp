@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenEditorArtPlaybackChoice ov019_02200694_usa_LoadEditorOptionFields
-#define ClampUnsigned_021e389c target_021e389c
+#define ClampRuleValue target_021e389c
 #define PlaceDisplayObjectAt target_0200ef78
 #define gSaveManagerHigh target_021cad24
 #define gMessageBank target_021a2760
@@ -8,7 +8,7 @@
 #define GetMessageString target_0200c3cc
 #define ShowSlidingEditorControl_022032e4 target_022032e4
 #define DrawPromptTextLayer target_02038ca0
-#define ResetEditorPanelControlVisibility target_021fc9c0
+#define ShowEditorQuestionButtons target_021fc9c0
 #define GetObjectArtRate target_020310a4
 #define ShowFramePreviewPage target_02203dd0
 #define DrawObjectAnimationName target_021f1790
@@ -21,12 +21,12 @@ typedef unsigned char u8;
 extern "C" {
 /* data_021cad24 + 0xB2C is the game being edited (CurrentGame). */
 extern u8 gSaveManagerHigh[], gMessageBank[];
-int ReadRuleBits(const void *bits, int start, int width), ClampUnsigned_021e389c(int, int, int),
+int ReadRuleBits(const void *bits, int start, int width), ClampRuleValue(int, int, int),
     GetMessageString(u8 *, int);
 void PlaceDisplayObjectAt(EditorControl *, EditorControl *),
     ShowSlidingEditorControl_022032e4(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
     DrawPromptTextLayer(MicrogameEditor *, u8 *image, int text),
-    ResetEditorPanelControlVisibility(MicrogameEditor *);
+    ShowEditorQuestionButtons(MicrogameEditor *);
 /* Byte 0x15 of the art's entry: its speed. */
 int GetObjectArtRate(u8 *game, int object, int art);
 void ShowFramePreviewPage(MicrogameEditor *), DrawObjectAnimationName(MicrogameEditor *, int object, int art),
@@ -74,18 +74,18 @@ extern "C" void OpenEditorArtPlaybackChoice(MicrogameEditor *editor, int refresh
         GetObjectArtRate(EDITED_GAME,
                         editor->object, editor->previewArt);
   } else {
-    editor->chosenArt = ClampUnsigned_021e389c(
+    editor->chosenArt = ClampRuleValue(
         READ_FIELD(&editor->editingRule.actions[editor->actionIndex], ACTION_ART), 0,
         3);
-    editor->option = ClampUnsigned_021e389c(
+    editor->option = ClampRuleValue(
         READ_FIELD(&editor->editingRule.actions[editor->actionIndex], ACTION_PLAYBACK), 0,
         2);
-    editor->artSpeed = ClampUnsigned_021e389c(
+    editor->artSpeed = ClampRuleValue(
         READ_FIELD(&editor->editingRule.actions[editor->actionIndex], ACTION_SPEED), 0,
         4);
   }
   editor->chosenObject = editor->object;
-  if (ClampUnsigned_021e389c(
+  if (ClampRuleValue(
           READ_FIELD(&editor->editingRule.actions[editor->actionIndex], ACTION_ART_MODE), 0,
           1) == 1)
     editor->chosenArt = editor->previewArt;
@@ -100,7 +100,7 @@ extern "C" void OpenEditorArtPlaybackChoice(MicrogameEditor *editor, int refresh
     ShowFramePreviewPage(editor);
   }
   DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, 0x14008F));
-  ResetEditorPanelControlVisibility(editor);
+  ShowEditorQuestionButtons(editor);
   DrawObjectAnimationName(editor, editor->chosenObject, editor->chosenArt);
   DrawArtPlaybackLabels(editor);
   LoadEditorOptionTilemap_021f80f8(editor);

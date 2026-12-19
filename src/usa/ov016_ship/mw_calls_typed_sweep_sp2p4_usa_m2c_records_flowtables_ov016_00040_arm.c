@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectShipLock ov016_021e3aa0_usa_m2c_records_flowtables_sweep_sp2p4_loop1
 #define SetControlVisibility target_0200ea20
+#define str_Menu_Ship target_021e6108
 #define gMessageBank target_021a2760
 #define gEditLock target_021a2c24
 #define GetMessageString target_0200c3cc
@@ -17,7 +18,7 @@
  * 10 are ShipLock0.NSCR and ShipLock1.NSCR. */
 extern char *target_021e41ec[];
 #define SHIP_PAGE_TILEMAP_LOCK 9
-extern unsigned char target_021e6108[];  /* "Menu/Ship" */
+extern unsigned char str_Menu_Ship[];  /* "Menu/Ship" */
 extern unsigned char gMessageBank[];
 extern int gEditLock;
 extern int gShipKind;
@@ -40,7 +41,7 @@ void SelectShipLock(ShipScreen *ship, int lock) {
     int message;
     int cursorShown;
 
-    SetRomDirectory(target_021e6108);
+    SetRomDirectory(str_Menu_Ship);
     ship->lock = lock;
     if ((lock >= 0) && (lock < SHIP_LOCK_OPTIONS)) {
         LoadScreenTilemap(gBgLayers, target_021e41ec[lock + SHIP_PAGE_TILEMAP_LOCK], 0, 0);

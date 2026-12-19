@@ -24,7 +24,7 @@ extern void SetUpViewControls();
 /* Step 61, run when the fade after the name keyboard ends: releases the
  * keyboard (ShopScene.keyboard, 0x225E4), shows view gShopView again
  * (display, backgrounds, controls), fades in over 16 frames
- * (ShopScene.fade, 0x2208C) with ResetEditorPositionState (gShopSteps[19],
+ * (ShopScene.fade, 0x2208C) with EndKeyboardFade (gShopSteps[19],
  * word 0x98) as the fade's done callback (0x22140), and clears flags2
  * bit 2 (the name keyboard is open). Byte offsets as the matched code was
  * written. */

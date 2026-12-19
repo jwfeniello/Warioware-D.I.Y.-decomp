@@ -4,7 +4,7 @@
 #define gPlayTempo target_020c0b70
 #define gPlayMaxLives target_021a2c44
 #define SetSpriteAnimationIndex target_0200aa2c
-#define SetSpritePosition_021e920c target_021e920c
+#define SetStageSpritePosition_ov023 target_021e920c
 #define StopSoundEffect target_02005bb0
 #define PlaySoundIfEnabled target_02005b84
 #define SetPlayMusicTempo target_021e41c4
@@ -27,7 +27,7 @@ extern "C" void AshleyStage_OnRoundStart(AshleyStage *stage) {
     SetControlVisibility(book, 1);
     if (i < stage->play.lives)
       SetSpriteAnimationIndex(book->image, ASHLEY_SUB_BOOK);
-    SetSpritePosition_021e920c(book, ASHLEY_BOOK_X(i, gPlayMaxLives), ASHLEY_BOOK_Y);
+    SetStageSpritePosition_ov023(book, ASHLEY_BOOK_X(i, gPlayMaxLives), ASHLEY_BOOK_Y);
   }
   SPRITE_SPEED(&stage->red) = STAGE_TEMPO_SPEED(gPlayTempo);
   SetControlVisibility(&stage->red, 1);

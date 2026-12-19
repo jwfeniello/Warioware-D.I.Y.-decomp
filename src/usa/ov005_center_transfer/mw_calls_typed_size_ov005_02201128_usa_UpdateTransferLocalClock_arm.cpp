@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateServerClock ov005_02201128_usa_UpdateTransferLocalClock
 #define GetDaysInMonth target_021de52c
-#define GetTransferContext_020263b8 target_020263b8
-#define Transfer_GetByte31A9 target_0202648c
+#define GetTransferHolder target_020263b8
+#define Transfer_IsOnline target_0202648c
 /* NAMES END */
 #include "wwdiy/center_exchange.h"
 typedef unsigned U;
@@ -22,7 +22,7 @@ struct Clock {
 #define STORE_TIME_ZONE (-8)           /* Pacific Standard Time */
 extern "C" {
 extern Clock *gClock;
-int GetTransferContext_020263b8(), Transfer_GetByte31A9(int worker), /* online */
+int GetTransferHolder(), Transfer_IsOnline(int worker), /* online */
     target_02216590(Date *, Time *),   /* ov030, probably DWC_GetDateTime: the server's clock, UTC */
     GetDaysInMonth(int year, int month);
 }
@@ -31,7 +31,7 @@ int GetTransferContext_020263b8(), Transfer_GetByte31A9(int worker), /* online *
  * them from UTC into the store's time zone, over days, months and years. The
  * dates of the NinSoft Store go by this clock, not by the system's. */
 extern "C" void UpdateServerClock() {
-  if (Transfer_GetByte31A9(GetTransferContext_020263b8())) {
+  if (Transfer_IsOnline(GetTransferHolder())) {
     Date date;
     Time time;
     if (target_02216590(&date, &time)) {

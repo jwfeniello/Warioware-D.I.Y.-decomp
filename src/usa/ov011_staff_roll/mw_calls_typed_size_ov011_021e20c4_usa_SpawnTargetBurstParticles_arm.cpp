@@ -3,14 +3,14 @@
 #define gRandom target_01ffe200
 #define RandomRangeInclusive_01ff80b4 target_01ff80b4
 #define SetSpriteAnimationIndex target_0200aa2c
-#define SetSpritePosition_021e0318 target_021e0318
+#define SetStaffSpritePosition target_021e0318
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
 #include "wwdiy/staff_roll.h"
 extern "C" {
 extern unsigned char gRandom[];
 int RandomRangeInclusive_01ff80b4(unsigned char *, int, int);
-void SetSpriteAnimationIndex(unsigned char *, short), SetSpritePosition_021e0318(MenuSprite *, short, short),
+void SetSpriteAnimationIndex(unsigned char *, short), SetStaffSpritePosition(MenuSprite *, short, short),
     SetControlVisibility(MenuSprite *, int);
 }
 
@@ -61,7 +61,7 @@ extern "C" void SpawnTargetBurstParticles(StaffRoll *scene, short x, short y, in
     /* burstSprites[i], indexed from the sparks as the retail code does */
     MenuSprite *sprite = &STAFF_SPRITES(scene->sparks)[i + STAFF_SPARKS];
     SetSpriteAnimationIndex(sprite->image, animation);
-    SetSpritePosition_021e0318(sprite, x, y);
+    SetStaffSpritePosition(sprite, x, y);
     SetControlVisibility(sprite, 1);
     ++made;
     if (!--count)

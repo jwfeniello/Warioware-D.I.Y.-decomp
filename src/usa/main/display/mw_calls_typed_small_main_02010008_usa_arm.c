@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ChildReverseIteratorPostIncrement main_02010008_usa_call
-#define SwapWords_02010af4 main_02010af4_usa_call
+#define SwapObjectPointers main_02010af4_usa_call
 #define IteratorAdd main_02010c90_usa
 #define IteratorSubtract main_02010ca0_usa_body
 #define ConstructSprite main_02011718_usa_call
@@ -13,308 +13,302 @@
 #define DestructDisplayObject main_02012948_usa_call
 #define DestructRadioButtonContainer main_02012a18_usa_call
 #define DeleteRadioButtonContainer main_02012a2c_usa_call
-#define DestructWidgetParts_02012a48 main_02012a48_usa_call
-#define DestroyWidget_02012a68 main_02012a68_usa_call
+#define DestructDisplayFade main_02012a48_usa_call
+#define DeleteDisplayFade main_02012a68_usa_call
 #define ConstructBitmapData main_02012a90_usa_call
 #define DestructBitmapData main_02012b0c_usa_call
 #define DeleteBitmapData main_02012b90_usa_call
-#define InitCanvasBrushOutline main_020138d0_usa_call
+#define InitCanvasBrushRectangle main_020138d0_usa_call
 #define InitCanvasPatternRectangle main_02013ae8_usa_call
-#define InitCanvasFilledRectangle main_02013ba0_usa_call
-#define FreeHeapLocked target_0200274c
+#define InitCanvasColorRectangle main_02013ba0_usa_call
 #define Abs_020a7c54 target_020a7c54
 #define OperatorDelete_02002878 target_02002878
-#define DestroySoundHandle target_02005b70
-#define DestroyMemberAt20 target_0200cd04
+#define DestructSoundPlayer target_02005b70
+#define DestructMotion target_0200cd04
+#define gBitmapDataVtable target_020c08e0
+#define gSpriteVtable target_020c0694
 #define DestructImageBufferB target_02008094
 #define InitSpriteImage target_02009e34
 #define ConstructDisplayObject target_0200dc94
 #define DestructDisplayContainerBase target_02011b80
-#define ConstructImageBuffer_01ff818c target_01ff818c
+#define gDisplayButtonVtable target_020c0724
+#define ConstructImageBufferBase target_01ff818c
+#define FreeHeapLocked target_0200274c
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/canvas.h"
+#include "wwdiy/display.h"
 
-extern int ConstructImageBuffer_01ff818c();
-extern int FreeHeapLocked();
-extern int OperatorDelete_02002878();
-extern int DestroySoundHandle();
-extern int DestructImageBufferB();
-extern int InitSpriteImage();
-extern int DestroyMemberAt20();
-extern int ConstructDisplayObject();
-extern int SetControlVisibility();
-extern int target_02011718();
-extern int DestructDisplayContainerBase();
-extern int Abs_020a7c54();
+extern const DisplayMethods gSpriteVtable;   /* CSprite's vtable */
+extern const DisplayMethods gDisplayButtonVtable;   /* CDisplayButton's vtable */
+extern void *const gBitmapDataVtable[];          /* CBitmapData's vtable */
 
-u32 ChildReverseIteratorPostIncrement(u32 arg0, u32 arg1)
+void ConstructImageBufferBase(CanvasSurface *surface);
+void FreeHeapLocked(void *block);
+void OperatorDelete_02002878(void *object);
+void DestructSoundPlayer(unsigned char *sound);
+void DestructImageBufferB(CanvasSurface *surface);
+void InitSpriteImage(unsigned char *image);
+void DestructMotion(unsigned char *motion);   /* the motion's destructor */
+void ConstructDisplayObject(DisplayObject *object);
+void SetControlVisibility(DisplayObject *object, int visible);
+void target_02011718(DisplaySpriteControl *sprite);   /* ConstructSprite, below */
+void DestructDisplayContainerBase(DisplayRadioGroup *group);
+int Abs_020a7c54(int value);
+
+/* it++ of the child vector's reverse iterator: copies the iterator to
+ * `previous` and moves it one child back. (Callers pass a third argument, the
+ * dummy int of a C++ postfix operator.) */
+void ChildReverseIteratorPostIncrement(DisplayReverseIterator *previous, DisplayReverseIterator *it)
 {
-    u32 v0 = *(volatile u32 *)arg1;
-    *(volatile u32 *)arg0 = v0;
-    u32 v2 = *(volatile u32 *)(arg1 + 4u);
-    *(volatile u32 *)(arg0 + 4u) = v2;
-    u32 v4 = *(volatile u32 *)(arg1 + 4u);
-    *(volatile u32 *)(arg1 + 4u) = (v4 - 4u);
-    return (v4 - 4u);
+    previous->deref = it->deref;
+    previous->current = it->current;
+    it->current--;
 }
 
-int * SwapWords_02010af4(int *result, int *a2)
+/* std::swap of two words; the child sort (QuickSort) swaps pointers with it. */
+void SwapObjectPointers(int *a, int *b)
 {
-  int v2;
+    int old = *a;
 
-  v2 = *result;
-  *result = *a2;
-  *a2 = v2;
-  return result;
+    *a = *b;
+    *b = old;
 }
 
-void IteratorAdd(u32 arg0, u32 arg1, u32 arg2)
+/* it + count and it - count of the child vector's iterator. */
+void IteratorAdd(DisplayIterator *out, const DisplayIterator *it, int count)
 {
-    u32 v0 = *(volatile u32 *)arg1;
-    *(volatile u32 *)arg0 = (v0 + (arg2 << 2));
+    out->position = it->position + count;
 }
 
-void IteratorSubtract(u32 arg0, u32 arg1, u32 arg2)
+void IteratorSubtract(DisplayIterator *out, const DisplayIterator *it, int count)
 {
-    u32 v0 = *(volatile u32 *)arg1;
-    *(volatile u32 *)arg0 = (v0 + ((0u - arg2) << 2));
+    out->position = it->position + -count;
 }
 
-int  ConstructSprite(int a1)
+/* CSprite's constructor, in two copies: a display object with an empty sprite
+ * image, drawn on the main screen. */
+DisplaySpriteControl *ConstructSprite(DisplaySpriteControl *sprite)
 {
-  ConstructDisplayObject(a1);
-  *(u32 *)a1 = 0x20c0694u;
-  InitSpriteImage(a1 + 200);
-  *(u16 *)(a1 + 364) = 24;
-  *(u8 *)(a1 + 188) = 0;
-  *(u16 *)(a1 + 366) = 0;
-  return a1;
+    ConstructDisplayObject(&sprite->object);
+    sprite->object.methods = &gSpriteVtable;
+    InitSpriteImage(sprite->image);
+    sprite->target = DISPLAY_SPRITE_DEFAULT_TARGET;
+    sprite->object.id = 0;
+    sprite->animationBase = 0;
+    return sprite;
 }
 
-int  ConstructSpriteB(int a1)
+DisplaySpriteControl *ConstructSpriteB(DisplaySpriteControl *sprite)
 {
-  ConstructDisplayObject(a1);
-  *(u32 *)a1 = 0x20c0694u;
-  InitSpriteImage(a1 + 200);
-  *(u16 *)(a1 + 364) = 24;
-  *(u8 *)(a1 + 188) = 0;
-  *(u16 *)(a1 + 366) = 0;
-  return a1;
+    ConstructDisplayObject(&sprite->object);
+    sprite->object.methods = &gSpriteVtable;
+    InitSpriteImage(sprite->image);
+    sprite->target = DISPLAY_SPRITE_DEFAULT_TARGET;
+    sprite->object.id = 0;
+    sprite->animationBase = 0;
+    return sprite;
 }
 
-u32 * ConstructDisplayButton(u32 *a1)
+/* CDisplayButton's constructor: a sprite with one more word. */
+DisplayButton *ConstructDisplayButton(DisplayButton *button)
 {
-  target_02011718((int)a1);
-  *a1 = 0x20c0724u;
-  a1[92] = 0;
-  return a1;
+    target_02011718(&button->sprite);
+    button->sprite.object.methods = &gDisplayButtonVtable;
+    button->unknown170 = 0;
+    return button;
 }
 
-void OnRadioGroupPressed(u32 arg0)
+/* The radio group's own press and release callbacks (the second also runs when
+ * the touch slides off): they note whether the group is being touched, which
+ * OnRadioButtonPressed asks for when `needsPress` is set. */
+void OnRadioGroupPressed(DisplayRadioGroup *group)
 {
-    *(volatile u8 *)(arg0 + 0xdbu) = 1u;
+    group->pressed = 1;
 }
 
-void OnRadioGroupReleased(u32 arg0)
+void OnRadioGroupReleased(DisplayRadioGroup *group)
 {
-    *(volatile u8 *)(arg0 + 0xdbu) = 0u;
+    group->pressed = 0;
 }
 
-int  StartDisplayFade(int a1, int a2, int a3, int a4, char a5)
+/* Starts a screen fade (enum DisplayFadeMode) of `duration` frames to or from
+ * black, else white, followed by `hold` frames; UpdateDisplayFade runs it. */
+void StartDisplayFade(DisplayFade *fade, int mode, int duration, int hold, unsigned char toBlack)
 {
-  *(u32 *)(a1 + 204) = a2;
-  *(u32 *)(a1 + 208) = a3;
-  *(u32 *)(a1 + 212) = a4;
-  *(u8 *)(a1 + 216) = a5;
-  SetControlVisibility(a1, 1);
-  *(u32 *)(a1 + 12) = 0;
-  return 0;
+    fade->mode = mode;
+    fade->duration = duration;
+    fade->hold = hold;
+    fade->toBlack = toBlack;
+    SetControlVisibility(&fade->object, 1);
+    fade->object.timer = 0;
 }
 
-int  DeleteDisplayObject(int a1)
+/* CDisplayObject's deleting destructor and destructor: the sound handle and
+ * the motion's keyframes are freed. */
+DisplayObject *DeleteDisplayObject(DisplayObject *object)
 {
-  DestroySoundHandle(a1 + 192);
-  DestroyMemberAt20(a1 + 36);
-  OperatorDelete_02002878(a1);
-  return a1;
+    DestructSoundPlayer(object->sound);
+    DestructMotion(object->motion);
+    OperatorDelete_02002878(object);
+    return object;
 }
 
-int  DestructDisplayObject(int a1)
+DisplayObject *DestructDisplayObject(DisplayObject *object)
 {
-  DestroySoundHandle(a1 + 192);
-  DestroyMemberAt20(a1 + 36);
-  return a1;
+    DestructSoundPlayer(object->sound);
+    DestructMotion(object->motion);
+    return object;
 }
 
-u32 * DestructRadioButtonContainer(u32 *a1)
+/* CRadioButtonContainer's destructor and deleting destructor: those of a plain
+ * container. */
+DisplayRadioGroup *DestructRadioButtonContainer(DisplayRadioGroup *group)
 {
-  DestructDisplayContainerBase(a1);
-  return a1;
+    DestructDisplayContainerBase(group);
+    return group;
 }
 
-u32 * DeleteRadioButtonContainer(u32 *a1)
+DisplayRadioGroup *DeleteRadioButtonContainer(DisplayRadioGroup *group)
 {
-  DestructDisplayContainerBase(a1);
-  OperatorDelete_02002878((int)a1);
-  return a1;
+    DestructDisplayContainerBase(group);
+    OperatorDelete_02002878(group);
+    return group;
 }
 
-int  DestructWidgetParts_02012a48(int a1)
+/* CDisplayObjectFade's destructor and deleting destructor (slots 0 and 1 of
+ * its vtable, gDisplayFadeVtable). */
+DisplayFade *DestructDisplayFade(DisplayFade *fade)
 {
-  DestroySoundHandle(a1 + 192);
-  DestroyMemberAt20(a1 + 36);
-  return a1;
+    DestructSoundPlayer(fade->object.sound);
+    DestructMotion(fade->object.motion);
+    return fade;
 }
 
-int  DestroyWidget_02012a68(int a1)
+DisplayFade *DeleteDisplayFade(DisplayFade *fade)
 {
-  DestroySoundHandle(a1 + 192);
-  DestroyMemberAt20(a1 + 36);
-  OperatorDelete_02002878(a1);
-  return a1;
+    DestructSoundPlayer(fade->object.sound);
+    DestructMotion(fade->object.motion);
+    OperatorDelete_02002878(fade);
+    return fade;
 }
 
-int  ConstructBitmapData(int a1)
+/* The CanvasBitmap before anything is set up. Its tool state is a union of
+ * the shapes and effects, so the constructor clears it as plain words. */
+typedef struct EmptyCanvasBitmap {
+    CanvasSurface surface;
+    CanvasBrush *brush;
+    int tool[14];                  /* 0x2C CanvasToolState */
+    void *buffers[4];
+    int unknown74;
+    int fillColor;
+    unsigned char unknown7C;
+} EmptyCanvasBitmap;
+CANVAS_CHECK(sizeof(EmptyCanvasBitmap) == sizeof(CanvasBitmap));
+
+/* CBitmapData's constructor: a drawing canvas without pixels, brush or tool. */
+EmptyCanvasBitmap *ConstructBitmapData(EmptyCanvasBitmap *canvas)
 {
-  ConstructImageBuffer_01ff818c(a1);
-  *(u32 *)a1 = 0x20c08e0u;
-  *(u32 *)(a1 + 40) = 0;
-  *(u32 *)(a1 + 96) = 0;
-  *(u32 *)(a1 + 44) = 0;
-  *(u32 *)(a1 + 48) = 0;
-  *(u32 *)(a1 + 52) = 0;
-  *(u32 *)(a1 + 56) = 0;
-  *(u32 *)(a1 + 60) = 0;
-  *(u32 *)(a1 + 64) = 0;
-  *(u32 *)(a1 + 68) = 0;
-  *(u32 *)(a1 + 72) = 0;
-  *(u32 *)(a1 + 76) = 0;
-  *(u32 *)(a1 + 80) = 0;
-  *(u32 *)(a1 + 84) = 0;
-  *(u32 *)(a1 + 88) = 0;
-  *(u32 *)(a1 + 92) = 0;
-  *(u32 *)(a1 + 100) = 0;
-  *(u32 *)(a1 + 104) = 0;
-  *(u32 *)(a1 + 108) = 0;
-  *(u32 *)(a1 + 112) = 0;
-  *(u32 *)(a1 + 116) = 0;
-  *(u32 *)(a1 + 120) = 0;
-  *(u8 *)(a1 + 124) = 0;
-  return a1;
+    ConstructImageBufferBase(&canvas->surface);
+    canvas->surface.vtable = (void *)gBitmapDataVtable;
+    canvas->brush = 0;
+    canvas->tool[13] = 0;
+    canvas->tool[0] = 0;
+    canvas->tool[1] = 0;
+    canvas->tool[2] = 0;
+    canvas->tool[3] = 0;
+    canvas->tool[4] = 0;
+    canvas->tool[5] = 0;
+    canvas->tool[6] = 0;
+    canvas->tool[7] = 0;
+    canvas->tool[8] = 0;
+    canvas->tool[9] = 0;
+    canvas->tool[10] = 0;
+    canvas->tool[11] = 0;
+    canvas->tool[12] = 0;
+    canvas->buffers[0] = 0;
+    canvas->buffers[1] = 0;
+    canvas->buffers[2] = 0;
+    canvas->buffers[3] = 0;
+    canvas->unknown74 = 0;
+    canvas->fillColor = 0;
+    canvas->unknown7C = 0;
+    return canvas;
 }
 
-u32 * DestructBitmapData(u32 *a1)
-{
-  int v2;
-  int v3;
-  int v4;
-  int v5;
+#define FREE_BUFFER(canvas, i) \
+    if ((canvas)->buffers[i] != 0) { \
+        FreeHeapLocked((canvas)->buffers[i]); \
+        (canvas)->buffers[i] = 0; \
+    }
 
-  *a1 = 0x20c08e0u;
-  v2 = a1[27];
-  if ( v2 != 0 )
-  {
-    FreeHeapLocked(v2);
-    a1[27] = 0;
-  }
-  v3 = a1[28];
-  if ( v3 != 0 )
-  {
-    FreeHeapLocked(v3);
-    a1[28] = 0;
-  }
-  v4 = a1[25];
-  if ( v4 != 0 )
-  {
-    FreeHeapLocked(v4);
-    a1[25] = 0;
-  }
-  v5 = a1[26];
-  if ( v5 != 0 )
-  {
-    FreeHeapLocked(v5);
-    a1[26] = 0;
-  }
-  DestructImageBufferB(a1);
-  return a1;
+/* CBitmapData's destructor and deleting destructor: they free the buffers of
+ * the canvas effects, then the pixels. */
+CanvasBitmap *DestructBitmapData(CanvasBitmap *canvas)
+{
+    canvas->surface.vtable = (void *)gBitmapDataVtable;
+    FREE_BUFFER(canvas, 2)
+    FREE_BUFFER(canvas, 3)
+    FREE_BUFFER(canvas, 0)
+    FREE_BUFFER(canvas, 1)
+    DestructImageBufferB(&canvas->surface);
+    return canvas;
 }
 
-u32 * DeleteBitmapData(u32 *a1)
+CanvasBitmap *DeleteBitmapData(CanvasBitmap *canvas)
 {
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-
-  *a1 = 0x20c08e0u;
-  v2 = a1[27];
-  if ( v2 != 0 )
-  {
-    FreeHeapLocked(v2);
-    a1[27] = 0;
-  }
-  v3 = a1[28];
-  if ( v3 != 0 )
-  {
-    FreeHeapLocked(v3);
-    a1[28] = 0;
-  }
-  v4 = a1[25];
-  if ( v4 != 0 )
-  {
-    FreeHeapLocked(v4);
-    a1[25] = 0;
-  }
-  v5 = a1[26];
-  if ( v5 != 0 )
-  {
-    FreeHeapLocked(v5);
-    a1[26] = 0;
-  }
-  DestructImageBufferB(a1);
-  OperatorDelete_02002878((int)a1);
-  return a1;
+    canvas->surface.vtable = (void *)gBitmapDataVtable;
+    FREE_BUFFER(canvas, 2)
+    FREE_BUFFER(canvas, 3)
+    FREE_BUFFER(canvas, 0)
+    FREE_BUFFER(canvas, 1)
+    DestructImageBufferB(&canvas->surface);
+    OperatorDelete_02002878(canvas);
+    return canvas;
 }
 
-int  InitCanvasBrushOutline(u32 *a1, int a2, int a3, int a4, int a5)
+/* The graphics editor's rectangles, which are drawn a little each frame: these
+ * store the two corners, and a step function draws the rectangle. First an
+ * outline in the brush (StepCanvasBrushOutline). */
+void InitCanvasBrushRectangle(CanvasBitmap *canvas, int x, int y, int endX, int endY)
 {
-  a1[11] = a2;
-  a1[12] = a3;
-  a1[13] = a4;
-  a1[14] = a5;
-  a1[16] = Abs_020a7c54(a4 - a2);
-  a1[17] = Abs_020a7c54(a5 - a3);
-  a1[15] = 0;
-  return 0;
+    CanvasShapeState *rect = &canvas->tool.shape;
+
+    rect->x = x;
+    rect->y = y;
+    rect->endX = endX;
+    rect->endY = endY;
+    rect->width = Abs_020a7c54(endX - x);
+    rect->height = Abs_020a7c54(endY - y);
+    rect->step = 0;
 }
 
-int  InitCanvasPatternRectangle(u32 *a1, int a2, int a3, int a4, int a5)
+/* The same for a rectangle filled with the brush's pattern
+ * (StepCanvasPatternLineRow). */
+void InitCanvasPatternRectangle(CanvasBitmap *canvas, int x, int y, int endX, int endY)
 {
-  a1[11] = a2;
-  a1[12] = a3;
-  a1[13] = a4;
-  a1[14] = a5;
-  a1[16] = Abs_020a7c54(a4 - a2);
-  a1[17] = Abs_020a7c54(a5 - a3);
-  a1[15] = 0;
-  return 0;
+    CanvasShapeState *rect = &canvas->tool.shape;
+
+    rect->x = x;
+    rect->y = y;
+    rect->endX = endX;
+    rect->endY = endY;
+    rect->width = Abs_020a7c54(endX - x);
+    rect->height = Abs_020a7c54(endY - y);
+    rect->step = 0;
 }
 
-int  InitCanvasFilledRectangle(u32 *a1, int a2, int a3, int a4, int a5, int a6)
+/* The same for a rectangle filled with one colour (StepCanvasLineFillRow). */
+void InitCanvasColorRectangle(CanvasBitmap *canvas, int x, int y, int endX, int endY, int color)
 {
-  a1[11] = a2;
-  a1[12] = a3;
-  a1[13] = a4;
-  a1[14] = a5;
-  a1[16] = Abs_020a7c54(a4 - a2);
-  a1[17] = Abs_020a7c54(a5 - a3);
-  a1[15] = 0;
-  a1[24] = a6;
-  return a6;
+    CanvasShapeState *rect = &canvas->tool.shape;
+
+    rect->x = x;
+    rect->y = y;
+    rect->endX = endX;
+    rect->endY = endY;
+    rect->width = Abs_020a7c54(endX - x);
+    rect->height = Abs_020a7c54(endY - y);
+    rect->step = 0;
+    rect->color = color;
 }

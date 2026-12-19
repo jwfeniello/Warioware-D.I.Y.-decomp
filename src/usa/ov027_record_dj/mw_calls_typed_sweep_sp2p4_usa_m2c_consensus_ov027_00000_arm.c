@@ -4,8 +4,11 @@
 #define DestroyArray target_020b6020
 #define DestructDisplayContainer target_02012908
 #define DestructSprite target_02012898
-#define DestroySoundHandle target_02005b70
-#define DestroyMemberAt20 target_0200cd04
+#define DestructSoundPlayer target_02005b70
+#define vtable_CRPlay_021e24fc target_021e24fc
+#define vtable_CRPlay target_021e255c
+#define vtable_CRPlay_021e25cc target_021e25cc
+#define DestructMotion target_0200cd04
 #define DestructSceneBase target_0203553c
 #define OperatorDelete_02002878 target_02002878
 #define DestroySceneBuffers target_021df880
@@ -18,11 +21,11 @@ s32 ** DestructDisplayContainer(void *);
  * (021e236c), the class's own (021e24fc), the virtual base's (021e25cc)
  * and the control's (021e255c). */
 extern s32 target_021e236c;
-extern s32 target_021e24fc;
-extern s32 target_021e255c;
-extern s32 target_021e25cc;
-s32 DestroySoundHandle(void *);
-s32 DestroyMemberAt20(void *);
+extern s32 vtable_CRPlay_021e24fc;
+extern s32 vtable_CRPlay;
+extern s32 vtable_CRPlay_021e25cc;
+s32 DestructSoundPlayer(void *);
+s32 DestructMotion(void *);
 s32 DestructSprite(void *);
 void * DestructSceneBase(void *, void *);
 void OperatorDelete_02002878(void *);
@@ -33,15 +36,15 @@ void DestroySceneBuffers(RecordDj *);
 
 /* Destroys the members in the reverse order of the constructor. */
 #define DESTROY_RECORD_DJ_MEMBERS(dj) \
-    VTABLE_AT(dj, 0) = &target_021e24fc; \
-    VTABLE_AT(dj, RECORD_DJ_VIRTUAL_BASE) = &target_021e25cc; \
-    VTABLE_AT(dj, 0x38) = &target_021e255c; /* base.control */ \
+    VTABLE_AT(dj, 0) = &vtable_CRPlay_021e24fc; \
+    VTABLE_AT(dj, RECORD_DJ_VIRTUAL_BASE) = &vtable_CRPlay_021e25cc; \
+    VTABLE_AT(dj, 0x38) = &vtable_CRPlay; /* base.control */ \
     DestroySceneBuffers(dj); \
-    DestroySoundHandle(dj->sound); \
-    DestroySoundHandle(dj->drumVoice); \
-    DestroyArray(dj->voices, MUSIC_MELODIC_TRACKS, 8, DestroySoundHandle); \
-    DestroySoundHandle(dj->fade.sound); \
-    DestroyMemberAt20(dj->fade.motion); \
+    DestructSoundPlayer(dj->sound); \
+    DestructSoundPlayer(dj->drumVoice); \
+    DestroyArray(dj->voices, MUSIC_MELODIC_TRACKS, 8, DestructSoundPlayer); \
+    DestructSoundPlayer(dj->fade.sound); \
+    DestructMotion(dj->fade.motion); \
     DestroyArray(dj->card, RECORD_DJ_CARDS, RECORD_DJ_SPRITE_SIZE, DestructSprite); \
     DestructDisplayContainer(&dj->cardList); \
     DestroyArray(dj->meters, MUSIC_TRACKS * RECORD_DJ_LEVEL_BARS, RECORD_DJ_SPRITE_SIZE, DestructSprite); \

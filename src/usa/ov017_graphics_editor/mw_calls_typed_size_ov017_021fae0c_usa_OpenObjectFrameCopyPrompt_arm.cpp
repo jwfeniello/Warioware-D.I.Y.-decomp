@@ -9,6 +9,8 @@
 #define GetObjectArtName target_02031018
 #define gNoCallback target_020bfc00
 #define gSaveManagerHigh target_021cad24
+#define gObjectMenuDirectory target_02206ca4
+#define str_GTOE1_NSCR target_02206dac
 #define gBgLayers target_021a0ad0
 #define gMessageBank target_021a2760
 #define gGraphicsMenuObject target_021a2c64
@@ -18,8 +20,8 @@
 #define SetRomDirectory target_0200136c
 #define LoadScreenTilemap target_02009380
 #define FillTilemapRange target_02008e20
-#define JumpObjectMotionForward target_0200e4a4
-#define OpenObjectFrameCopyPrompt_02038b48 target_02038b48
+#define JumpObjectMotionToForwardEnd target_0200e4a4
+#define SetLargePromptLayoutText target_02038b48
 #define FreeTextStringBuffer target_0200c05c
 #define ShowPromptChoice2 target_02038290
 #define GetMessageString target_0200c3cc
@@ -40,7 +42,7 @@ extern "C" {
 /* The object screen's callback table and the empty callback. */
 extern CB target_02205524[], gNoCallback;
 extern GraphicsAppState gSaveManagerHigh;
-extern u8 target_02206ca4[], target_02206dac[]; /* resources of the prompt screen */
+extern u8 gObjectMenuDirectory[], str_GTOE1_NSCR[]; /* resources of the prompt screen */
 extern u8 gBgLayers[], target_021a0b0c[]; /* BG layer records */
 extern u8 gMessageBank[];
 extern int gGraphicsMenuObject; /* object chosen on the object screen (the copy destination) */
@@ -50,9 +52,9 @@ void RenderResizedFramePreview(GraphicsObjectMenu *, int),
     SetUpAnimationPlayer(GraphicsObjectMenu *, int),
     SetRomDirectory(u8 *), LoadScreenTilemap(u8 *, u8 *, int, int),
     FillTilemapRange(u8 *, int), SetControlVisibility(GraphicsWidgetList *, int),
-    JumpObjectMotionForward(GraphicsWidget *), InitTextStringBuffer(Text *),
+    JumpObjectMotionToForwardEnd(GraphicsWidget *), InitTextStringBuffer(Text *),
     SetMessageArg(Text *, int, u8 *), ExpandTextMarkers(Text *, u8 *),
-    OpenObjectFrameCopyPrompt_02038b48(GraphicsObjectMenu *, u8 *, GraphicsImageC *, int),
+    SetLargePromptLayoutText(GraphicsObjectMenu *, u8 *, GraphicsImageC *, int),
     FreeTextStringBuffer(Text *),
     ShowPromptChoice2(GraphicsObjectMenu *, int, CB, CB, CB, CB, CB);
 /* GetObjectName returns the object's name (and terminates it);
@@ -82,13 +84,13 @@ extern "C" void OpenObjectFrameCopyPrompt(GraphicsObjectMenu *menu) {
   menu->selectorObject = gGraphicsSelectorObject;
   RenderResizedFramePreview(menu, size);
   SetUpAnimationPlayer(menu, size);
-  SetRomDirectory(target_02206ca4);
-  LoadScreenTilemap(gBgLayers, target_02206dac, 0, 0);
+  SetRomDirectory(gObjectMenuDirectory);
+  LoadScreenTilemap(gBgLayers, str_GTOE1_NSCR, 0, 0);
   FillTilemapRange(target_021a0b0c, 0);
   SetControlVisibility(&menu->menuList, 0);
   SetControlVisibility(&menu->animationList, 0);
   SetControlVisibility(&menu->resizePanel, 0);
-  JumpObjectMotionForward(&menu->menuButtons[MENU_BUTTON_OK]);
+  JumpObjectMotionToForwardEnd(&menu->menuButtons[MENU_BUTTON_OK]);
   Text text;
   InitTextStringBuffer(&text);
   SetMessageArg(&text, 2, GetObjectName(*game, gGraphicsSelectorObject));
@@ -96,7 +98,7 @@ extern "C" void OpenObjectFrameCopyPrompt(GraphicsObjectMenu *menu) {
       &text, 3,
       GetObjectArtName(*game, gGraphicsSelectorObject, menu->animation));
   ExpandTextMarkers(&text, GetMessageString(gMessageBank, PROMPT_CONFIRM_COPY));
-  OpenObjectFrameCopyPrompt_02038b48(menu, text.buffer, &menu->tilemaps[1], 512);
+  SetLargePromptLayoutText(menu, text.buffer, &menu->tilemaps[1], 512);
   CB copy, back, drawCapacity, animateCapacity;
   animateCapacity = target_02205524[CALLBACK_ANIMATE_CAPACITY];
   animateCapacity.encodedThisAdjustment -= 112;

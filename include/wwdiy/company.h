@@ -62,7 +62,7 @@ enum CompanyRoom {
      * (UpdateResultRoom; gCompanyDojoResult). */
     COMPANY_ROOM_RESULT = 8,
     /* The technique's explanation pages (hintSprites, hintPage,
-     * techniqueHints, per-technique pictures data_ov004_021ed2d8 and
+     * techniqueHints, per-technique pictures LoadCompanyRoomGraphics_data_021ed2d8 and
      * 021ee398): after a pass, or from the dojo for a completed technique. */
     COMPANY_ROOM_EXPLANATION = 9,
     COMPANY_ROOM_9 = COMPANY_ROOM_EXPLANATION  /* the earlier name */
@@ -130,7 +130,7 @@ enum CompanyLessonKind {
 #define COMPANY_SOUND_SCROLL 46            /* the list scrolled by dragging (PlaySoundOnce, sounds[1]) */
 #define COMPANY_SOUND_SAVING 88            /* the saving window opens */
 /* Sequences started on data_020ca010 (PlayMusicOnce; probably the
- * menu music player). ResetMenuSoundState(.., COMPANY_MUSIC_FADE_FRAMES)
+ * menu music player). StopMusic(.., COMPANY_MUSIC_FADE_FRAMES)
  * before a fade out that leaves the room. */
 #define COMPANY_MUSIC_FADE_FRAMES 16
 #define COMPANY_SEQ_PROBLEM_START 343      /* a technique's problem starts */
@@ -233,7 +233,7 @@ COMPANY_CHECK(sizeof(CompanySprite) == sizeof(MenuSprite));
 /* Sprite priority 2 in attribute 2 (SCENE_SPRITE_PRIORITY_MASK). */
 #define COMPANY_SPRITE_PRIORITY_2 0x0800
 
-/* A 0x17C-byte sprite (ConstructSwingSprite, DestructWidget_021df430):
+/* A 0x17C-byte sprite (ConstructSwingSprite, DestructSwingSprite):
  * a sprite control that swings: UpdateSwingSprite sets its
  * rotation from a damped sine while swingTime counts down. The lobby's
  * zoomSprites. */
@@ -254,10 +254,10 @@ COMPANY_CHECK(sizeof(CompanySwingSprite) == 0x17C);
 #define COMPANY_SWING_SCALE_Y 0xD8
 #define COMPANY_SWING_ROTATION 0xDC
 
-/* The tilemaps the rooms load into their BGs (LoadTileResourceAt,
+/* The tilemaps the rooms load into their BGs (CopyWholeTilemap,
  * CopyTilemapRectangle): the same 0x14-byte class as gBgLayers
  * (ConstructTilemap, freed with DestructTilemap /
- * ReleaseTileBuffer), width at 0x0A and height at 0x0C in tiles. */
+ * ReleaseTilemapCells), width at 0x0A and height at 0x0C in tiles. */
 typedef BgLayer CompanyTilemap;
 
 /* The screen fade control is SceneFade (wwdiy/menu_ui.h). */
@@ -295,7 +295,7 @@ enum CompanyGroup {
 /* Indexes in jobDetailSprites. */
 #define COMPANY_JOB_NUMBER 0       /* the job number (SetMenuRecordButtonState) */
 #define COMPANY_JOB_NAME 2         /* the job name label */
-#define COMPANY_JOB_MARK 3         /* animation 1 or 0 from data_ov004_021ea6cc */
+#define COMPANY_JOB_MARK 3         /* animation 1 or 0 from ShowJobDetails_data_021ea6cc */
 /* Indexes in classSprites, each the first of three, one per
  * CompanyLessonKind (SetUpClassRoomKinds, AnimateClassKindButtons). */
 #define COMPANY_CLASS_KIND 4       /* 4-6 where the kinds are; the cursor moves there */
@@ -445,10 +445,10 @@ typedef struct CompanyScene {
      * (CompanyBBeitTImg), and the surface one is copied into. */
     CanvasSurface jobThumbnails;
     CanvasSurface jobThumbnail;        /* 0x03114 */
-    /* 0x0313C three palette resources (ConstructPaletteResource,
-     * FreeDynamicBuffer): CompanyBDojoTRoll.NCLR and CompanyBDojoBRoll.NCLR
+    /* 0x0313C three palette resources (ConstructPalette,
+     * FreePalette): CompanyBDojoTRoll.NCLR and CompanyBDojoBRoll.NCLR
      * (LoadCompanyTilemaps; SetTechniqueGroupColors copies from them),
-     * and one room 9 loads per technique (data_ov004_021ed358). */
+     * and one room 9 loads per technique (LoadCompanyRoomGraphics_data_021ed358). */
     unsigned char palettes[3][0xC];
     CompanyLabels labels;              /* 0x03160 */
     unsigned char promptSprite[0x3BB8 - 0x3A28]; /* 0x03A28 ConstructSavingWindow */

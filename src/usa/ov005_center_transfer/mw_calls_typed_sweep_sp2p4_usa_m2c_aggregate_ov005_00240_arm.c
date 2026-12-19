@@ -3,10 +3,13 @@
 #define RequestClosedFlag ov005_021eac0c_usa_m2c_sweep_sp2p4_aggregate
 #define ReadClosedFlag ov005_021eac70_usa_m2c_sweep_sp2p4_aggregate
 #define RequestThemeCount ov005_021eb1cc_usa_m2c_sweep_sp2p4_aggregate
-#define GetTransferContext_020263b8 target_020263b8
-#define RequestWithFlag target_02026764
+#define GetTransferHolder target_020263b8
+#define Transfer_RequestFileCount target_02026764
+#define RequestThemeCount_data_02203ae0 target_02203ae0
+#define str_w_end target_02203b10
+#define str_closed target_02203b18
 #define Transfer_RequestOperationBEnabled target_020266e4
-#define Transfer_GetWord31E8 target_02026780
+#define Transfer_GetFileCount target_02026780
 #define Transfer_RequestOperationCEnabled target_020267d0
 /* NAMES END */
 #include "wwdiy/center_calls.h"
@@ -16,14 +19,14 @@
 #define kReadClosedFlag gCenterSteps[377]  /* 021eac70 */
 #define kReadWeeklyEnd gCenterSteps[150]  /* 021eacf0 */
 #define kRequestThemeFiles gCenterSteps[11]  /* 021eb210 */
-int RequestWithFlag();                     /* asks how many files fit three search keys */
-extern int target_02203ae0;                /* "t" */
-extern int target_02203b10;                /* "w_end" */
-extern int target_02203b18;                /* "closed" */
+int Transfer_RequestFileCount();                     /* asks how many files fit three search keys */
+extern int RequestThemeCount_data_02203ae0;                /* "t" */
+extern int str_w_end;                /* "w_end" */
+extern int str_closed;                /* "closed" */
 extern CenterWork *gCenterWork;
-int GetTransferContext_020263b8();         /* the Wi-Fi worker */
+int GetTransferHolder();         /* the Wi-Fi worker */
 int Transfer_RequestOperationBEnabled();
-int Transfer_GetWord31E8();                /* files that fit the last question */
+int Transfer_GetFileCount();                /* files that fit the last question */
 int Transfer_RequestOperationCEnabled();
 
 /* Steps of the NinSoft Store's download. */
@@ -32,7 +35,7 @@ int Transfer_RequestOperationCEnabled();
 void StopStorageService(CenterScene *scene) {
     int refused;
 
-    if (Transfer_RequestOperationCEnabled(GetTransferContext_020263b8(), 0) == 0) {
+    if (Transfer_RequestOperationCEnabled(GetTransferHolder(), 0) == 0) {
         refused = 1;
     } else {
         refused = 0;
@@ -48,7 +51,7 @@ void StopStorageService(CenterScene *scene) {
 void RequestClosedFlag(CenterScene *scene) {
     int refused;
 
-    if (Transfer_RequestOperationBEnabled(GetTransferContext_020263b8(), 1) == 0) {
+    if (Transfer_RequestOperationBEnabled(GetTransferHolder(), 1) == 0) {
         refused = 1;
     } else {
         refused = 0;
@@ -56,7 +59,7 @@ void RequestClosedFlag(CenterScene *scene) {
     if (refused != 0) {
         return;
     }
-    RequestWithFlag(GetTransferContext_020263b8(), &target_02203b18, target_022082b0, target_022082b0);
+    Transfer_RequestFileCount(GetTransferHolder(), &str_closed, target_022082b0, target_022082b0);
     scene->requestStep = kReadClosedFlag;
 }
 
@@ -64,18 +67,18 @@ void RequestClosedFlag(CenterScene *scene) {
 void ReadClosedFlag(CenterScene *scene) {
     int worker;
 
-    worker = GetTransferContext_020263b8();
-    if (Transfer_GetWord31E8() != 0) {
+    worker = GetTransferHolder();
+    if (Transfer_GetFileCount() != 0) {
         gCenterWork->store.closed = 1;
         gCenterWork->store.weeklyEnded = 1;
     } else {
-        RequestWithFlag(worker, &target_02203b10, target_022082b0, target_022082b0);
+        Transfer_RequestFileCount(worker, &str_w_end, target_022082b0, target_022082b0);
     }
     scene->requestStep = kReadWeeklyEnd;
 }
 
 /* The lists are sorted: asks how many challenge texts there are, "t". */
 void RequestThemeCount(CenterScene *scene) {
-    RequestWithFlag(GetTransferContext_020263b8(), &target_02203ae0, target_022082b0, target_022082b0);
+    Transfer_RequestFileCount(GetTransferHolder(), &RequestThemeCount_data_02203ae0, target_022082b0, target_022082b0);
     scene->requestStep = kRequestThemeFiles;
 }

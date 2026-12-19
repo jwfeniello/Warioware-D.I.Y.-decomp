@@ -26,6 +26,10 @@ extern "C" void StartMaskTransition(void *a, s32 b, s32 c, s32 d, s32 e, s32 f);
 #define W(x) (*(u32 *)(x))
 #define S(x) (*(s32 *)(x))
 
+/* Step while a notice is read: when its text has ended, notes in the save
+ * what the notice opened (a lesson, a MakerMatic, the dojo) and closes the
+ * speech window. After notice 4 the window's id is 4: the brand keyboard
+ * follows. */
 extern "C" void FinishCompanyNotice(u8 *p, u8 *q, void *r)
 {
     if (S(p + 0x2b50) == 0) {

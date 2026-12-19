@@ -1,10 +1,13 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ConvAddress target_0220eba8
+/* NAMES END */
 
 typedef int s32;
 typedef unsigned char u8;
 
 extern "C" {
 s32 target_0220cb6c(void);
-s32 target_0220eba8(u8 *);
+s32 ConvAddress(u8 *);
 s32 target_0207a9a8(s32 *, s32 *);
 }
 
@@ -21,7 +24,7 @@ extern "C" s32 ov030_0220ec50_usa_Function(u8 *p)
         return sum;
     if (sum == 0)
         return 0;
-    t[1] = target_0220eba8(q + 0xc8);
-    t[0] = target_0220eba8(q + 0xcc);
+    t[1] = ConvAddress(q + 0xc8);
+    t[0] = ConvAddress(q + 0xcc);
     return target_0207a9a8(&t[1], &t[0]);
 }

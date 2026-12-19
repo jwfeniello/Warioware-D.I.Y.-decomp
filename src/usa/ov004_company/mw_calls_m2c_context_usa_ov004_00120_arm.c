@@ -5,13 +5,14 @@
 #define SetBgScrollFromControlPosAlt ov004_021e9820_usa_context
 #define ForwardSecondArg ov004_021e87f8_usa_context
 #define gScreens target_020c94f4
-#define GetAbsoluteX target_0200eed4
-#define GetAbsoluteY target_0200eeec
+#define GetDisplayObjectX target_0200eed4
+#define GetDisplayObjectY target_0200eeec
 #define RequestSceneMode target_02002298
 #define MoveMotionIntoPosition target_0200ee98
 #define gSaveManager target_021a2d24
 #define gSaveManagerHigh target_021cad24
 #define gEditLock target_021a2c24
+#define gWorkCreation target_021b5d24
 #define LoadWholeCreation target_0202be60
 /* NAMES END */
 typedef unsigned int u32;
@@ -27,10 +28,10 @@ void LoadWholeCreation();
 extern int gSaveManager;
 extern int gSaveManagerHigh;             /* gSaveManager + 0x28000 */
 extern s16 gCompanyEntry;
-extern s32 GetAbsoluteX();
-extern s32 GetAbsoluteY();
+extern s32 GetDisplayObjectX();
+extern s32 GetDisplayObjectY();
 extern s32 gEditLock;
-extern s32 target_021b5d24;               /* SaveManager.workBuffers[1] */
+extern s32 gWorkCreation;               /* SaveManager.workBuffers[1] */
 extern u8 gCompanyRoom;
 
 /* SaveManager.writeRecord (0x28B2C), as an offset from gSaveManagerHigh. */
@@ -45,16 +46,16 @@ extern u8 gCompanyRoom;
  * the scroll of main BG0 and BG2 to minus the control's absolute
  * position. */
 void SetScrollOffsetsFromControl(CompanyScene *scene, s32 control) {
-    gScreens[SCREEN_MAIN].bgScroll[0][0] = (s32) (0 - GetAbsoluteX((void *) control));
-    gScreens[SCREEN_MAIN].bgScroll[0][1] = (s32) (0 - GetAbsoluteY((void *) control));
-    gScreens[SCREEN_MAIN].bgScroll[2][0] = (s32) (0 - GetAbsoluteX((void *) control));
-    gScreens[SCREEN_MAIN].bgScroll[2][1] = (s32) (0 - GetAbsoluteY((void *) control));
+    gScreens[SCREEN_MAIN].bgScroll[0][0] = (s32) (0 - GetDisplayObjectX((void *) control));
+    gScreens[SCREEN_MAIN].bgScroll[0][1] = (s32) (0 - GetDisplayObjectY((void *) control));
+    gScreens[SCREEN_MAIN].bgScroll[2][0] = (s32) (0 - GetDisplayObjectX((void *) control));
+    gScreens[SCREEN_MAIN].bgScroll[2][1] = (s32) (0 - GetDisplayObjectY((void *) control));
 }
 
 /* The same for main BG3. */
 void SetBgScrollFromControlPos(CompanyScene *scene, s32 control) {
-    gScreens[SCREEN_MAIN].bgScroll[3][0] = (s32) (0 - GetAbsoluteX((void *) control));
-    gScreens[SCREEN_MAIN].bgScroll[3][1] = (s32) (0 - GetAbsoluteY((void *) control));
+    gScreens[SCREEN_MAIN].bgScroll[3][0] = (s32) (0 - GetDisplayObjectX((void *) control));
+    gScreens[SCREEN_MAIN].bgScroll[3][1] = (s32) (0 - GetDisplayObjectY((void *) control));
 }
 
 /* Opens the chosen technique (gCompanyEntry): the room on return is the
@@ -63,16 +64,16 @@ void SetBgScrollFromControlPos(CompanyScene *scene, s32 control) {
  * scene mode 13 is requested. */
 void OpenTechniqueGame(CompanyScene *scene) {
     gCompanyRoom = COMPANY_ROOM_RESULT;
-    *(s32 **)((u8 *)&gSaveManagerHigh + SAVE_WRITE_RECORD_HIGH) = &target_021b5d24;
-    LoadWholeCreation((s32) &gSaveManager, &target_021b5d24, 0, 8U, (s32) gCompanyEntry);
+    *(s32 **)((u8 *)&gSaveManagerHigh + SAVE_WRITE_RECORD_HIGH) = &gWorkCreation;
+    LoadWholeCreation((s32) &gSaveManager, &gWorkCreation, 0, 8U, (s32) gCompanyEntry);
     gEditLock = EDIT_LOCK_LESSON;
     RequestSceneMode(scene->base.manager, SCENE_MODE_TECHNIQUE);
 }
 
 /* The same as SetBgScrollFromControlPos for main BG2. */
 void SetBgScrollFromControlPosAlt(CompanyScene *scene, s32 control) {
-    gScreens[SCREEN_MAIN].bgScroll[2][0] = (s32) (0 - GetAbsoluteX((void *) control));
-    gScreens[SCREEN_MAIN].bgScroll[2][1] = (s32) (0 - GetAbsoluteY((void *) control));
+    gScreens[SCREEN_MAIN].bgScroll[2][0] = (s32) (0 - GetDisplayObjectX((void *) control));
+    gScreens[SCREEN_MAIN].bgScroll[2][1] = (s32) (0 - GetDisplayObjectY((void *) control));
 }
 
 /* A callback that resets `control`'s position (MoveMotionIntoPosition). */

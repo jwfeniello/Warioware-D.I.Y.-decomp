@@ -2,6 +2,8 @@
 #define GetHeaderField target_02246ebc
 #define DownloadDecodeBase64 target_022490c4
 #define DownloadResponseList target_0224a32c
+#define str_HTTPSTATUSCODE_0225210c target_0225210c
+#define str_returncd_0225211c target_0225211c
 /* NAMES END */
 typedef unsigned char u8;
 
@@ -24,8 +26,8 @@ void target_0224a5e0(void);
 void target_02246d38(void *);
 void target_0224a668(void);
 void target_0224a694(void);
-extern char target_0225210c[];
-extern char target_0225211c[];
+extern char str_HTTPSTATUSCODE_0225210c[];
+extern char str_returncd_0225211c[];
 extern FreeFunc target_022566b4;
 extern int target_022566b8;
 extern int target_022566b0;
@@ -50,7 +52,7 @@ extern "C" void ov030_02249638_usa_Function(int status, void *conn, u8 *req) {
     f.value = -1;
     switch (status) {
     case 0: {
-        if (GetHeaderField(conn, target_0225210c, &f.header) != 3) {
+        if (GetHeaderField(conn, str_HTTPSTATUSCODE_0225210c, &f.header) != 3) {
             result = 3;
             break;
         }
@@ -70,7 +72,7 @@ extern "C" void ov030_02249638_usa_Function(int status, void *conn, u8 *req) {
                 int keyLen = i - key;
                 i++;
                 if (keyLen == 8)
-                    found = target_0224a714(f.body + key, target_0225211c, 8) == 0;
+                    found = target_0224a714(f.body + key, str_returncd_0225211c, 8) == 0;
                 int start = i;
                 while (f.body[i] != '&' && f.body[i] != '\r' && f.body[i] != 0 && i < len)
                     i++;

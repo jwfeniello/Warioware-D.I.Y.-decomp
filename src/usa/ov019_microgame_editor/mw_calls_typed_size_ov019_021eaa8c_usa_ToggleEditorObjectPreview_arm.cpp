@@ -4,7 +4,7 @@
 #define ReadRuleBits target_0202d690
 #define gMicrogameEditorCallbacks target_0220b5e0
 #define gSaveManagerHigh target_021cad24
-#define ClampUnsigned_021e389c target_021e389c
+#define ClampRuleValue target_021e389c
 #define FillTileRect_02008ec0 target_02008ec0
 #define SetEntryAnimation target_02011960
 #define SetControlVisibility target_0200ea20
@@ -37,7 +37,7 @@ extern "C" {
 extern Action gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
 extern u8 gSaveManagerHigh[];
 extern u8 target_021a0b20[];      /* a tile layer, probably on the sub screen */
-int ClampUnsigned_021e389c(int, int, int), ReadRuleBits(u8 *, int, int);
+int ClampRuleValue(int, int, int), ReadRuleBits(u8 *, int, int);
 void SetDisplaySpriteStartArt(EditorSprite *, u8 *game, int object),
     FillTileRect_02008ec0(u8 *, int, int, int, int, int),
     SetEntryAnimation(EditorControl *, int, int), SetControlVisibility(EditorPanel *, int);
@@ -70,7 +70,7 @@ extern "C" void ToggleEditorObjectPreview(MicrogameEditor *editor) {
       game = EDITED_GAME;
       SetDisplaySpriteStartArt(
           &editor->spriteFD10, game,
-          ClampUnsigned_021e389c(
+          ClampRuleValue(
               ReadRuleBits(editor->editingRule.conditions[editor->conditionIndex].bits,
                            CONDITION_OBJECT_BIT, 4),
               0U, 0xEU));

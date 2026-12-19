@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetMusicSettingAndApply ov018_021e7768_usa_pointees
 #define gMusicEditTrack target_021a2c48
-#define SetWidgetTextFromTable target_02037c78_a4
+#define ShowButtonHint target_02037c78_a4
 #define gMusicEditPatternIndex target_021a2bac
 #define gMusicEditSong target_021a2c50
 /* NAMES END */
@@ -13,7 +13,7 @@ typedef unsigned char u8;
 extern s32 gMusicEditPatternIndex;
 extern s32 gMusicEditTrack;
 extern MusicSong *gMusicEditSong;
-void SetWidgetTextFromTable(NoteEditor *, MusicWidget *, s32, s32);
+void ShowButtonHint(NoteEditor *, MusicWidget *, s32, s32);
 
 /* Stores the instrument chosen in the picker (picker.instrument) as the
  * edited track's instrument in the edited pattern (the drum kit for the
@@ -28,6 +28,6 @@ void SetMusicSettingAndApply(NoteEditor *editor, MusicWidget *widget) {
     if (gMusicEditTrack == MUSIC_RHYTHM_TRACK) {
         instrument += MUSIC_INSTRUMENTS;
     }
-    /* Called with four arguments (SetWidgetTextFromTable): r3 holds the track. */
-    SetWidgetTextFromTable(editor, widget, (s32)instrument, gMusicEditTrack);
+    /* Called with four arguments (ShowButtonHint): r3 holds the track. */
+    ShowButtonHint(editor, widget, (s32)instrument, gMusicEditTrack);
 }

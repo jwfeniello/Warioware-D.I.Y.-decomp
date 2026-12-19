@@ -4,7 +4,7 @@
 #define ShowButtonStateAndPlaySound target_02037bd4
 #define UpdateTrackIndicatorSprite target_021eb0cc
 #define StartWidgetMotionAnimated target_0200f954
-#define AnimatePromptTextFromTable target_02037cf8
+#define ShowTimedButtonHint target_02037cf8
 #define StartPanelScrollTracks target_021e01e4
 #define RevertPendingScoreEdit target_021e9fbc
 /* NAMES END */
@@ -14,12 +14,12 @@ typedef unsigned char u8;
 
 extern void StartWidgetMotionAnimated();
 extern void ShowButtonStateAndPlaySound();
-extern void AnimatePromptTextFromTable();
+extern void ShowTimedButtonHint();
 extern void StartPanelScrollTracks();
 extern void RevertPendingScoreEdit();
 extern void UpdateTrackIndicatorSprite();
 
-/* The editor mode flag data_020c0b57, read through its absolute address
+/* The editor mode flag gMusicEditorMode, read through its absolute address
  * (a literal-pool constant; the extern global would add a relocation).
  * While it is set, UpdateTrackIndicatorSprite places the indicator on the
  * edited track and SelectMusicEditorTrack stops the old track's player. */
@@ -32,7 +32,7 @@ void ToggleSoundEditorMode(NoteEditor *editor, MusicWidget *button)
 {
   SOUND_EDITOR_MODE = SOUND_EDITOR_MODE == 0;
   ShowButtonStateAndPlaySound((int)editor, button, SOUND_EDITOR_MODE, 1, SOUND_EDITOR_MODE == 0);
-  AnimatePromptTextFromTable(editor, button, SOUND_EDITOR_MODE == 0, 0);
+  ShowTimedButtonHint(editor, button, SOUND_EDITOR_MODE == 0, 0);
   UpdateTrackIndicatorSprite(editor);
 }
 

@@ -4,27 +4,30 @@
 #define DeletingDestructCompanyScene ov004_021df8c4_usa_m2c_consensus_sweep_sp2p4_byte
 #define DestructDisplayContainer target_02012908
 #define ConstructDisplayContainerB target_0200feb4
-#define DestroySoundHandle target_02005b70
-#define DestroyMemberAt20 target_0200cd04
+#define DestructSoundPlayer target_02005b70
+#define DestructMotion target_0200cd04
 #define ConstructDisplayObjectB target_0200dcd0
 #define gSaveManager target_021a2d24
 #define GetLessonProgress target_0202a4b4
 #define DestructTilemap target_02008c44
-#define DestructPaletteResource target_0200794c
-#define ConstructPaletteResource target_02007930
+#define DestructPalette target_0200794c
+#define ConstructPalette target_02007930
 #define ConstructTilemap target_02008c18
 #define ConstructArrayElements target_020b5f70
 #define DestroyArray target_020b6020
+#define vtable_CCompany_021ed46c target_021ed46c
+#define vtable_CCompany target_021ed4cc
+#define vtable_CCompany_021ed53c target_021ed53c
 #define DestructSprite target_02012898
 #define DestructImageBuffer target_01ff81fc
 #define DestructCompanyLabels target_021de560
-#define DestructWidget_021df430 target_021df430
+#define DestructSwingSprite target_021df430
 #define ConstructImageBuffer target_01ff81c4
 #define ReleaseCompanySceneResources target_021e3f28
 #define DestructDisplayContainerBase target_02011b80
 #define DestructKeyboard target_0203aa6c
 #define DestructMask target_02045da8
-#define ConstructWithVtable_021df3fc target_021df3fc
+#define ConstructSwingSpriteList target_021df3fc
 #define DestructSavingWindow target_0203a420
 #define ConstructSpriteB target_02011758
 #define ConstructDisplayFade target_02011f90
@@ -40,20 +43,20 @@
 /* NAMES END */
 #include "wwdiy/company.h"
 
-void *DestructPaletteResource(void *);
+void *DestructPalette(void *);
 void *ConstructDisplayObjectB(void *);
 void *DestructDisplayContainerBase(void *);
 void *DestructDisplayContainer(void *);
 void *DestructKeyboard(void *);
 void *DestructMask(void *);
-void *ConstructWithVtable_021df3fc(void *);
+void *ConstructSwingSpriteList(void *);
 extern int target_021eba04;        /* passed to the base's constructor and destructor (probably a VTT) */
-extern int target_021ed46c;        /* vtable of CompanyScene */
-extern int target_021ed4cc;        /* vtable of its control (SceneBase.control) */
-extern int target_021ed53c;        /* vtable of the second base at resourceVtable */
+extern int vtable_CCompany_021ed46c;        /* vtable of CompanyScene */
+extern int vtable_CCompany;        /* vtable of its control (SceneBase.control) */
+extern int vtable_CCompany_021ed53c;        /* vtable of the second base at resourceVtable */
 extern int gSaveManager;
-int DestroySoundHandle(void *);
-int DestroyMemberAt20(void *);
+int DestructSoundPlayer(void *);
+int DestructMotion(void *);
 int DestructSprite(void *);
 int DestructSavingWindow(void *);
 unsigned char GetLessonProgress(void *save, int kind, int lesson);
@@ -70,11 +73,11 @@ void *ConstructMask(void *);
 void *ConstructCompanyLabels(void *);
 void *DestructCompanyLabels(void *);
 void *ConstructSwingSprite(void *);
-void *DestructWidget_021df430(void *);
+void *DestructSwingSprite(void *);
 void ConstructImageBuffer(void *);
 void ConstructTask(void *);
 void OperatorDelete_02002878(void *);
-void ConstructPaletteResource(void *);
+void ConstructPalette(void *);
 void ConstructTilemap(void *);
 void ConstructArrayElements(void *, int, int, void *, void *);
 void DestroyArray(void *, int, int, void *);
@@ -96,9 +99,9 @@ void ReleaseCompanySceneResources(void *);
 void *ConstructCompanyScene(CompanyScene *scene) {
     ConstructTask(&scene->resourceVtable);
     ConstructSceneBase(scene, &target_021eba04);
-    scene->base.vtable = &target_021ed46c;
-    scene->resourceVtable = &target_021ed53c;
-    scene->base.control.vtable = &target_021ed4cc;
+    scene->base.vtable = &vtable_CCompany_021ed46c;
+    scene->resourceVtable = &vtable_CCompany_021ed53c;
+    scene->base.control.vtable = &vtable_CCompany;
     CONSTRUCT_TILEMAPS(scene->lobbyTilemaps);
     CONSTRUCT_TILEMAPS(scene->jobTilemaps);
     CONSTRUCT_TILEMAPS(scene->classTilemaps);
@@ -114,15 +117,15 @@ void *ConstructCompanyScene(CompanyScene *scene) {
     ConstructTilemap(&scene->windowTilemap2);
     ConstructImageBuffer(&scene->jobThumbnails);
     ConstructImageBuffer(&scene->jobThumbnail);
-    ConstructPaletteResource(scene->palettes[0]);
-    ConstructPaletteResource(scene->palettes[1]);
-    ConstructPaletteResource(scene->palettes[2]);
+    ConstructPalette(scene->palettes[0]);
+    ConstructPalette(scene->palettes[1]);
+    ConstructPalette(scene->palettes[2]);
     ConstructCompanyLabels(&scene->labels);
     ConstructSavingWindow(scene->promptSprite);
     ConstructMask(&scene->speechWindow);
     ConstructKeyboard(&scene->keyboard);
     ConstructDisplayContainerB(&scene->lists[COMPANY_GROUP_LOBBY]);
-    ConstructWithVtable_021df3fc(&scene->lists[COMPANY_GROUP_ZOOM]);
+    ConstructSwingSpriteList(&scene->lists[COMPANY_GROUP_ZOOM]);
     ConstructDisplayContainerB(&scene->lists[COMPANY_GROUP_JOBS]);
     ConstructDisplayContainerB(&scene->lists[COMPANY_GROUP_JOB_LIST]);
     ConstructDisplayContainerB(&scene->lists[COMPANY_GROUP_JOB_DETAIL]);
@@ -136,7 +139,7 @@ void *ConstructCompanyScene(CompanyScene *scene) {
     ConstructDisplayContainerB(&scene->lists[COMPANY_GROUP_12]);
     ConstructDisplayContainerB(&scene->lists[COMPANY_GROUP_HINT]);
     CONSTRUCT_SPRITES(scene->lobbySprites);
-    ConstructArrayElements(scene->zoomSprites, 2, sizeof(CompanySwingSprite), ConstructSwingSprite, DestructWidget_021df430);
+    ConstructArrayElements(scene->zoomSprites, 2, sizeof(CompanySwingSprite), ConstructSwingSprite, DestructSwingSprite);
     CONSTRUCT_SPRITES(scene->jobSprites);
     CONSTRUCT_SPRITES(scene->jobListSprites);
     CONSTRUCT_SPRITES(scene->jobDetailSprites);
@@ -174,22 +177,22 @@ void *ConstructCompanyScene(CompanyScene *scene) {
 /* The members' destruction, in reverse order of construction; shared by
  * the two destructors below. */
 #define DESTROY_MEMBERS(scene) \
-    scene->base.vtable = &target_021ed46c; \
-    scene->resourceVtable = &target_021ed53c; \
-    scene->base.control.vtable = &target_021ed4cc; \
+    scene->base.vtable = &vtable_CCompany_021ed46c; \
+    scene->resourceVtable = &vtable_CCompany_021ed53c; \
+    scene->base.control.vtable = &vtable_CCompany; \
     ReleaseCompanySceneResources(scene); \
-    DestroySoundHandle(scene->widgets[4].sound); \
-    DestroyMemberAt20(scene->widgets[4].motion); \
-    DestroySoundHandle(scene->widgets[3].sound); \
-    DestroyMemberAt20(scene->widgets[3].motion); \
-    DestroySoundHandle(scene->widgets[2].sound); \
-    DestroyMemberAt20(scene->widgets[2].motion); \
-    DestroySoundHandle(scene->widgets[1].sound); \
-    DestroyMemberAt20(scene->widgets[1].motion); \
-    DestroySoundHandle(scene->widgets[0].sound); \
-    DestroyMemberAt20(scene->widgets[0].motion); \
-    DestroySoundHandle(scene->fade.sound); \
-    DestroyMemberAt20(scene->fade.motion); \
+    DestructSoundPlayer(scene->widgets[4].sound); \
+    DestructMotion(scene->widgets[4].motion); \
+    DestructSoundPlayer(scene->widgets[3].sound); \
+    DestructMotion(scene->widgets[3].motion); \
+    DestructSoundPlayer(scene->widgets[2].sound); \
+    DestructMotion(scene->widgets[2].motion); \
+    DestructSoundPlayer(scene->widgets[1].sound); \
+    DestructMotion(scene->widgets[1].motion); \
+    DestructSoundPlayer(scene->widgets[0].sound); \
+    DestructMotion(scene->widgets[0].motion); \
+    DestructSoundPlayer(scene->fade.sound); \
+    DestructMotion(scene->fade.motion); \
     DESTROY_SPRITES(scene->hintSprites); \
     DESTROY_SPRITES(scene->sprites22A10); \
     DESTROY_SPRITES(scene->problemSprites); \
@@ -202,7 +205,7 @@ void *ConstructCompanyScene(CompanyScene *scene) {
     DESTROY_SPRITES(scene->jobDetailSprites); \
     DESTROY_SPRITES(scene->jobListSprites); \
     DESTROY_SPRITES(scene->jobSprites); \
-    DestroyArray(scene->zoomSprites, 2, sizeof(CompanySwingSprite), DestructWidget_021df430); \
+    DestroyArray(scene->zoomSprites, 2, sizeof(CompanySwingSprite), DestructSwingSprite); \
     DESTROY_SPRITES(scene->lobbySprites); \
     DestructDisplayContainer(&scene->lists[COMPANY_GROUP_HINT]); \
     DestructDisplayContainer(&scene->lists[COMPANY_GROUP_12]); \
@@ -222,9 +225,9 @@ void *ConstructCompanyScene(CompanyScene *scene) {
     DestructMask(&scene->speechWindow); \
     DestructSavingWindow(scene->promptSprite); \
     DestructCompanyLabels(&scene->labels); \
-    DestructPaletteResource(scene->palettes[2]); \
-    DestructPaletteResource(scene->palettes[1]); \
-    DestructPaletteResource(scene->palettes[0]); \
+    DestructPalette(scene->palettes[2]); \
+    DestructPalette(scene->palettes[1]); \
+    DestructPalette(scene->palettes[0]); \
     DestructImageBuffer(&scene->jobThumbnail); \
     DestructImageBuffer(&scene->jobThumbnails); \
     DestructTilemap(&scene->windowTilemap2); \

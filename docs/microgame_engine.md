@@ -94,7 +94,7 @@ runs one whole tick (0x1000) at a time:
    the timing block reached a new step, `Display::update(step, tempo, flipX)`,
    which plays that step of the song (`PlayMicrogameMusicStep`).
 6. Unless frozen: `UpdateMicrogameObjectAnimations`, then
-   `UpdateAllMicrogameObjects` (motion: `func_01FFC2E4` then
+   `MoveAllMicrogameObjects` (motion: `func_01FFC2E4` then
    `ApplyMicrogameObjectVelocity` for every object).
 7. Draw every object (`DrawMicrogameObjectFrame`) and `Display::tick`.
 8. On the last tick: one more rule pass; if neither won nor lost, the
@@ -324,7 +324,7 @@ player" and "Time and speed" in the play scene.
 hides), 12-14 touch, 15 `update` (music step), 16 `timeout`, 17 `playSound`,
 18 `effect`, 19 `won`, 20 `lost`. Slots the engine also calls, by number
 (`DISPLAY_SLOT_*`): 4 after a restart, 5 and 6 with `paused`, 9
-(`CallChildVirtual24`), 11 set an object's draw layer
+(`DrawMicrogameBackground`), 11 set an object's draw layer
 (`RenderAllMicrogameObjects`: layer 0 for all, then 1, 2, ... in object
 order). The display object keeps copies of `flipX` / `flipY` at `+8` / `+9`.
 Slot 7 is `slot7` in microgame.h because player/host.cpp defines
@@ -505,7 +505,7 @@ stored copy has the adjustment lowered by 0x70 = 2 * 0x38, which turns
 | `0x23DC` / `0x23E0` / `0x23E4` | `barPenX`, `barPenY`, `barColor` | the pen of `DrawNextMessageGlyph` (reset to 2, 1; a newline: x 2, y + 11) and the text colour (2 after a reset, colour tags change it) |
 | `0x23E5` | `barAlternate` | 1 at construction; with the default message shown, the bar uses its alternate frame |
 | `0x23E8` | `messageWindow` | `InitMessageWindow` |
-| `0x24C0` | `unknown24C0` | ov019's `MicrogameEditor.idleTimer` |
+| `0x24C0` | `editorIdleTimer` | ov019's `MicrogameEditor.idleTimer` |
 
 ### The prompt window
 
@@ -656,7 +656,7 @@ microgame (`runtime.untimed`, set for length 2 or a boss game) the play
 step stores the measured length when time runs out.
 
 `gPlayTempo` (`data_020C0B70`) is the session's speed in bpm, 120 at the
-start. `SetSceneTimerFields` gives it to the runtime (so the microgame and
+start. `SetRuntimeTempo` gives it to the runtime (so the microgame and
 its music speed up too) and `SetPlayMusicTempo` sets both music players'
 tempo ratio to tempo / 120 and raises their pitch by 6 semitones per 120
 bpm, in whole semitones. The round selectors change it (below).
@@ -807,7 +807,7 @@ for a shown round button). `PlayList` (0xD8): `timer` `+0x0C`, `receiver` /
 | `0x0058` | `controlFlags` | bit 7 set by the button handlers, cleared by `RestartPlaySession` and on resume (*probably* locks input) |
 | `0x24C8` | `sprites[4]` | four file pairs loaded by the init: heap blocks (freed by `ShutdownSceneThread`) and the results of `LoadCellBankFile` / `LoadAnimationBankFile`, which widgets get in `SetSpriteAnimParams`: [0] the scene's widgets, [1] text (the command text; its first value goes to every `BuildTextGlyphs`), [2] `openingPictures`, [3] the round buttons (not in mode 7) |
 | `0x2508` | `surfaces[4]` | `CanvasSurface`s; `surfaces[2]` is the BG canvas sent to both screens, `surfaces[3]` the main OBJ one |
-| `0x25A8` | `resources[6]` | [0] and [1] the BG and OBJ palettes (`LoadPaletteResourceAt`) |
+| `0x25A8` | `resources[6]` | [0] and [1] the BG and OBJ palettes (`CopyPalette`) |
 | `0x2704` | `stepList` | see "The step machine"; also draws the display's 15 objects, `widget27DC`, the countdown and the command text |
 | `0x27DC` | `widget27DC` | at (128, 192); hidden at round start and at the result |
 | `0x294C` | `countdown` | the "3", "2", "1" widget at (16, 154) |

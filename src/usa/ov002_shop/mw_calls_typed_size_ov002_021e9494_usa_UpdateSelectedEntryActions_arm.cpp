@@ -2,7 +2,7 @@
 #define SelectStage ov002_021e9494_usa_UpdateSelectedEntryActions
 #define SetMotionReverse target_0200ee2c
 #define SetControlVisibility target_0200ea20
-#define HasNonEmptyShopSlotEntry target_021e97a4
+#define HasStageScore target_021e97a4
 #define IsValidSlotIndex target_021de4e0
 #define GetThemeStageIndex target_021ec6dc
 #define gMessageBank target_021a2760
@@ -21,14 +21,14 @@ extern u8 gMessageBank[];
 void SetControlVisibility(MenuSprite *, int), MoveDisplayObjectToObject(MenuSprite *, MenuSprite *, int, int),
     SetEntryAnimation(MenuSprite *, int, int), SetMotionReverse(MenuSprite *, int),
     SetHelpTextAndRestart(u8 *, int), ShowStageDetail(ShopScene *);
-int HasNonEmptyShopSlotEntry(ShopScene *, int), IsValidSlotIndex(int),
+int HasStageScore(ShopScene *, int), IsValidSlotIndex(int),
     GetThemeStageIndex(ShopScene *, int), GetMessageString(u8 *, int);
 }
 
 /* Selects stage `stage` of the stage menu (gShopSlot). For 0-21: slides
  * the cursor (stageTiles[22]) onto its tile over 8 frames, with animation
  * 0 for stages 0-4 and 9-13 and 1 for the others; secondaryActionButtons[1]
- * is enabled when HasNonEmptyShopSlotEntry and not IsValidSlotIndex
+ * is enabled when HasStageScore and not IsValidSlotIndex
  * (probably: the stage has scores), [2] when stages 18-21 exist and
  * GetThemeStageIndex finds the stage (probably the theme button of the
  * D.I.Y. stages; message 92 "You can now change the Shuffle stage theme"),
@@ -44,7 +44,7 @@ extern "C" void SelectStage(ShopScene *scene, int stage) {
     int id = gShopSlot;
     int character = (id >= 0 && id <= 4) || (id >= SHOP_STAGE_ROWS_FIRST && id <= SHOP_STAGE_ROWS_LAST);
     SetEntryAnimation(&scene->stageTiles[SHOP_STAGE_CURSOR], 0, !character);
-    int active = HasNonEmptyShopSlotEntry(scene, gShopSlot);
+    int active = HasStageScore(scene, gShopSlot);
     if (active)
       active = !IsValidSlotIndex(gShopSlot);
     int theme = SHOP_FLAG2_BITS(scene)->lastStages;

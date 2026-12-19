@@ -10,7 +10,7 @@
 #define DestructImageBuffer target_01ff81fc
 #define IsMakerObjectLocked target_021e9e64
 #define GetFirstObjectFrameTiles target_02031504
-#define FindObjectSlotIndex target_02030f50
+#define FindFirstObjectArt target_02030f50
 #define GetSpriteTileNumber target_0200aa84
 /* NAMES END */
 typedef unsigned char u8;
@@ -26,7 +26,7 @@ void ConstructImageBuffer(CanvasSurface *),
 int IsMakerObjectLocked(MicrogameMaker *, int object),
     GetFirstObjectFrameTiles(u8 *game, int object),
     /* the first art of the object that has frames, probably */
-    FindObjectSlotIndex(u8 *game, int object), GetSpriteTileNumber(unsigned char *image);
+    FindFirstObjectArt(u8 *game, int object), GetSpriteTileNumber(unsigned char *image);
 }
 
 #define ICON_TILES 4                                          /* 32 x 32 pixels */
@@ -66,7 +66,7 @@ extern "C" void DrawMakerObjectIcons(MicrogameMaker *scene) {
             SetEntryAnimation(importButton, ART_MADE, 0);
             importButton->flags &= ~MAKER_LOCKED;
             u8 *game = (*(&gSaveWriteRecord));
-            DrawObjectArtIcon(game, &icon, object, FindObjectSlotIndex(game, object));
+            DrawObjectArtIcon(game, &icon, object, FindFirstObjectArt(game, object));
             CopyCanvasToVram(&icon, ICON_TARGET,
                              GetSpriteTileNumber(artButton->image) << OBJ_TILE_SHIFT);
         }

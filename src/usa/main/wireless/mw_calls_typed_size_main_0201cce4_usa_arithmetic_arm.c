@@ -1,14 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateMpReceivers main_0201cce4_usa_arithmetic
-#define QueueChannelEventRecord target_0201bd80
-#define ConsumePendingFlag target_02018c2c
+#define QueueMpResendRecord target_0201bd80
+#define TakeMpPacketSkipped target_02018c2c
 #define CloseChannelSlotsForOwner target_02019e10
 /* NAMES END */
 #include "wwdiy/multiplayer.h"
 
 void CloseChannelSlotsForOwner(MpSRMgr *manager, MpRecvHandle *receiver);
-void QueueChannelEventRecord(MpSRMgr *manager, MpRecvHandle *receiver);
-int ConsumePendingFlag(MpRecvHandle *receiver);
+void QueueMpResendRecord(MpSRMgr *manager, MpRecvHandle *receiver);
+int TakeMpPacketSkipped(MpRecvHandle *receiver);
 
 /* Once a frame for the receivers: each one that skipped a packet asks its
  * sender for a resend (an MP_RECORD_8). A registered receiver whose own
@@ -21,8 +21,8 @@ void UpdateMpReceivers(MpSRMgr *manager) {
 
     aid = 0;
     do {
-        if (ConsumePendingFlag(&manager->recordReceivers[aid].recv) != 0) {
-            QueueChannelEventRecord(manager, &manager->recordReceivers[aid].recv);
+        if (TakeMpPacketSkipped(&manager->recordReceivers[aid].recv) != 0) {
+            QueueMpResendRecord(manager, &manager->recordReceivers[aid].recv);
         }
         aid += 1;
     } while (aid < MP_MAX_PEERS);
@@ -32,8 +32,8 @@ void UpdateMpReceivers(MpSRMgr *manager) {
         if (receiver != 0) {
             if (receiver->base.doneMask & (1 << receiver->aid)) {
                 CloseChannelSlotsForOwner(manager, receiver);
-            } else if (ConsumePendingFlag(receiver) != 0) {
-                QueueChannelEventRecord(manager, receiver);
+            } else if (TakeMpPacketSkipped(receiver) != 0) {
+                QueueMpResendRecord(manager, receiver);
             }
         }
         slot += 1;

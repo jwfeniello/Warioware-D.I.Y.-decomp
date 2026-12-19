@@ -6,7 +6,7 @@
 #define gMusicEditSong target_021a2c50
 #define SetControlVisibility target_0200ea20
 #define ShowButtonStateAndPlaySound target_02037bd4
-#define AnimatePromptTextFromTable target_02037cf8
+#define ShowTimedButtonHint target_02037cf8
 #define MemCopyAsm target_020956d8
 #define HandleNoteEditorStopButton target_021e5240
 #define SetSoundEditorPanelFlags_021e6f48 target_021e6f48
@@ -28,7 +28,7 @@ extern void *target_021a2c4c;
 s32 IsEditedPatternLocked(void);
 void SetControlVisibility(void *, s32);
 void ShowButtonStateAndPlaySound(void *, void *, u8, s32, s32);
-void AnimatePromptTextFromTable(void *, void *, s32, s32);
+void ShowTimedButtonHint(void *, void *, s32, s32);
 void MemCopyAsm(void *, u32, u32);
 void HandleNoteEditorStopButton(void *, void *);
 void SetSoundEditorPanelFlags_021e6f48(void *, s32);
@@ -54,7 +54,7 @@ void OpenSongGenerator(NoteEditor *editor, MusicWidget *button) {
     if ((u32)(editor->playState - 1) <= 1U) {
         HandleNoteEditorStopButton(editor, &editor->widgets44D4[0]);
     }
-    AnimatePromptTextFromTable(editor, button, 0, -1);
+    ShowTimedButtonHint(editor, button, 0, -1);
     LoadUpperScoreBackground(editor);
     SetPromptMessageAndShow(&editor->generator, &editor->images[0], 0x300, 0x120002);
     editor->settingsOpen = 1;

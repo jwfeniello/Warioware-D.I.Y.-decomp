@@ -18,6 +18,7 @@ struct Screen {
     Sprite selectionMarks[3];
 };
 
+/* Sets the BG priority of one sprite. */
 static inline void setSpritePriority(Sprite *sprite, unsigned short value) {
     sprite->priority = value;
 }

@@ -5,7 +5,8 @@
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimationIndex target_0200aa2c
 #define MoveDisplayObjectTo target_0200f084
-#define LoadTileResourceAt target_02008fac
+#define StartLengthPreview_data_021ea1a8 target_021ea1a8
+#define CopyWholeTilemap target_02008fac
 #define CopyTilemap target_02008fe0
 /* NAMES END */
 #include "generated/member_callback.h"
@@ -15,9 +16,9 @@ typedef unsigned short u16;
 extern "C" {
 /* data_021ea1a8: per game length, the frames of the length preview's
  * animation (15 more than StartMotionDelay is given). */
-extern int target_021ea1a8[];
+extern int StartLengthPreview_data_021ea1a8[];
 extern MemberCallbackRecord gMakerCallbacks[];
-void LoadTileResourceAt(u8 *, int, u8 *), CopyTilemap(u8 *, int, int, u8 *),
+void CopyWholeTilemap(u8 *, int, u8 *), CopyTilemap(u8 *, int, int, u8 *),
     SetControlVisibility(u8 *, int), PlaceDisplayObject(u8 *, int, int),
     SetSpriteAnimationIndex(u8 *, int), MoveDisplayObjectTo(u8 *, int, int, int, int),
     StartMotionDelay(u8 *, u16);
@@ -39,7 +40,7 @@ struct Panel {
  * in 480), then runs the length picker's animation for the length's time
  * with callback CALLBACK_LENGTH_PREVIEW_DONE at its end. */
 extern "C" void StartLengthPreview(MicrogameMaker *scene) {
-  LoadTileResourceAt((u8 *)&gSubBg0, 0, (u8 *)&scene->panelTilemap);
+  CopyWholeTilemap((u8 *)&gSubBg0, 0, (u8 *)&scene->panelTilemap);
   CopyTilemap((u8 *)&gSubBg2, 4, 4, (u8 *)&scene->tilemap2758);
   SetControlVisibility((u8 *)&scene->shortPreviewList, scene->lengthChoice == MAKER_LENGTH_SHORT);
   SetControlVisibility((u8 *)&scene->longPreviewList, scene->lengthChoice == MAKER_LENGTH_LONG);
@@ -61,7 +62,7 @@ extern "C" void StartLengthPreview(MicrogameMaker *scene) {
     owner = (u8 *)scene + 56;
   scene->lengthPicker.receiver = owner;
   StartMotionDelay((u8 *)&scene->lengthPicker,
-                  target_021ea1a8[scene->lengthChoice] - 15);
+                  StartLengthPreview_data_021ea1a8[scene->lengthChoice] - 15);
   MemberCallbackRecord cb = gMakerCallbacks[CALLBACK_LENGTH_PREVIEW_DONE];
   cb.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
   *(MemberCallbackRecord *)&scene->lengthPicker.done = cb;

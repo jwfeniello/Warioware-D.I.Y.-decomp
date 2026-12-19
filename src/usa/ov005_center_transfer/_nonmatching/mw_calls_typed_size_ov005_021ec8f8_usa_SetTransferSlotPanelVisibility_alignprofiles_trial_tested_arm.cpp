@@ -14,7 +14,7 @@
 #define LayOutFriendList target_021febdc
 #define UnselectFriendPages target_021fecd8
 #define UnselectFriendRows target_021fed1c
-#define SetAnimationTotalDuration target_0200ac00
+#define FinishSpriteImageAnimation target_0200ac00
 #define PressCrateFriend target_021eccdc
 #define SelectFriendPage target_021ff318
 /* NAMES END */
@@ -40,11 +40,12 @@ extern int gCenterFriendPage, gCenterFriendRow;
 void ShowHint(CenterScene *, int text, int),
     LayOutFriendList(CenterScene *, SceneCallback pressTab, SceneCallback pressRow, int),
     UnselectFriendPages(CenterScene *), UnselectFriendRows(CenterScene *),
-    SetAnimationTotalDuration(void *), PressCrateFriend(CenterScene *, void *),
+    FinishSpriteImageAnimation(void *), PressCrateFriend(CenterScene *, void *),
     ShowCrateOwnerPage(CenterScene *, int, int, int);
 int SelectFriendPage(CenterScene *, void *tab, int);
 }
 
+/* CenterScene.nextPage as a pointer to member, to compare with a step. */
 static inline Callback nextPage(CenterScene *scene) {
     return *(Callback *)&scene->nextPage;
 }
@@ -96,7 +97,7 @@ extern "C" void ShowCrateFriendPage(CenterScene *scene, int show,
         u8 *tab = (u8 *)scene->friendPageTabs + page * sizeof(MenuSprite);
         if (SelectFriendPage(scene, tab, 0))
             SetFooterButton(scene, CENTER_BUTTON_OK, gCenterFriendRow >= 0, 0);
-        SetAnimationTotalDuration(tab + 0xc8);
+        FinishSpriteImageAnimation(tab + 0xc8);
         if (!first && row >= 0 && gCenterFriendRow != row)
             PressCrateFriend(scene, (u8 *)scene->friendRows + row * sizeof(MenuSprite));
     }

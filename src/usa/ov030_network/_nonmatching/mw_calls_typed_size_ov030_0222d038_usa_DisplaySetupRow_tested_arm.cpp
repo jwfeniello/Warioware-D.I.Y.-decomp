@@ -1,5 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DisplaySetupRow ov030_0222d038_usa_DisplaySetupRow
+#define DWCi_CELLlSetEffect target_0224241c
+#define DWCi_CELLlSetPosition target_02242540
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -18,8 +20,8 @@ extern Layout target_0224e8d4;
 extern u16 target_0224e926[], target_0224e8fc[], target_0224e904[];
 extern unsigned **target_022556c0;
 void target_022433bc(void *, int, int, void *, int);
-void target_0224241c(void *, int, int, int);
-void target_02242540(void *, int, int, int);
+void DWCi_CELLlSetEffect(void *, int, int, int);
+void DWCi_CELLlSetPosition(void *, int, int, int);
 }
 
 extern "C" void DisplaySetupRow(int row, int y) {
@@ -43,7 +45,7 @@ extern "C" void DisplaySetupRow(int row, int y) {
             (*target_022556c0[i + 14] & 0xfe00ff00) | (y & 255) | ((x & 511) << 16);
     }
     for (int i = 0; i < actors.count[row]; i++) {
-        target_0224241c(target_022556c0[i + 16], -1, 0, 0);
-        target_02242540(target_022556c0[i + 16], -1, target_0224e904[i * 2], y);
+        DWCi_CELLlSetEffect(target_022556c0[i + 16], -1, 0, 0);
+        DWCi_CELLlSetPosition(target_022556c0[i + 16], -1, target_0224e904[i * 2], y);
     }
 }

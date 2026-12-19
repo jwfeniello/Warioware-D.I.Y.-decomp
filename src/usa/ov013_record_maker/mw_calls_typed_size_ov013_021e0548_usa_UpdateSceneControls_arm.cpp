@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OnRecordScene25Button ov013_021e0548_usa_UpdateSceneControls
 #define gSound target_020ca010
-#define ResetMenuSoundState target_02005f8c
+#define StopMusic target_02005f8c
 #define StartDisplayFade target_02012198
 #define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
@@ -11,7 +11,7 @@ extern "C" {
 extern u8 gSound[];   /* probably the menu music player */
 extern u8 target_0219f010[];
 extern SceneCallback gRecordHomeHandlers[];
-void ResetMenuSoundState(u8 *, int);
+void StopMusic(u8 *, int);
 void StartDisplayFade(void *, int, int, int, int);
 }
 
@@ -20,7 +20,7 @@ void StartDisplayFade(void *, int, int, int, int);
 extern "C" void OnRecordScene25Button(RecordHome *home,
                                                        RecordHomeSprite *button) {
   ShowButtonStateAndPlaySound((u8 *)home, (u8 *)button, 0, 1, 0);
-  ResetMenuSoundState(gSound, HOME_MUSIC_FADE_FRAMES);
+  StopMusic(gSound, HOME_MUSIC_FADE_FRAMES);
   StartDisplayFade(&home->fade, RECORD_HOME_FADE_OUT, RECORD_HOME_FADE_FRAMES, 1, 1);
   {
     SceneCallback callback = gRecordHomeHandlers[HOME_HANDLER_OPEN_SCENE_25];

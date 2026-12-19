@@ -3,7 +3,7 @@
 #define SelectGraphicsTextColor ov017_021ed4e0_usa_m2c_records_sweep_sp2p4_natural
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
-#define SetPromptTextImmediate target_02039814
+#define ShowBarTextThenDefault target_02039814
 #define BuildTextToolImage target_021f0d50
 #define PlaySoundEffect target_02005ba4
 #define MoveDisplayObjectTo target_0200f084
@@ -31,7 +31,7 @@ extern u8 gMessageBank[];
 s8 *GetMessageString(u8 *, s32);
 void PlaySoundEffect(GraphicsSound *, s32);
 void MoveDisplayObjectTo(GraphicsWidget *, s16, s32, u16, u8);
-void SetPromptTextImmediate(GraphicsEditor *, s32);
+void ShowBarTextThenDefault(GraphicsEditor *, s32);
 void RefreshGraphicsEditorState(GraphicsEditor *);
 void DrawPatternToolIcon(GraphicsEditor *, s32); /* tool image builder for tools other than 6 and 7 */
 void BuildRotatedStampImage(GraphicsEditor *, s32);
@@ -47,13 +47,13 @@ void UpdateStampToolIcon(GraphicsEditor *);
 void OpenGraphicsEditorModeSubPanel(GraphicsEditor *editor) {
     switch (editor->toolGroup.selected) {
     case GRAPHICS_TOOL_STAMP:
-        SetPromptTextImmediate(editor, (s32) GetMessageString(gMessageBank, 0xF000E));
+        ShowBarTextThenDefault(editor, (s32) GetMessageString(gMessageBank, 0xF000E));
         break;
     case GRAPHICS_TOOL_TEXT:
-        SetPromptTextImmediate(editor, (s32) GetMessageString(gMessageBank, 0xF000F));
+        ShowBarTextThenDefault(editor, (s32) GetMessageString(gMessageBank, 0xF000F));
         break;
     default:
-        SetPromptTextImmediate(editor, (s32) GetMessageString(gMessageBank, 0xF000D));
+        ShowBarTextThenDefault(editor, (s32) GetMessageString(gMessageBank, 0xF000D));
         break;
     }
     switch (editor->toolGroup.selected) {

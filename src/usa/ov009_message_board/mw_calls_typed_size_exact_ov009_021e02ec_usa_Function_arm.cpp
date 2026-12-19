@@ -5,11 +5,11 @@
 #define DrawThreadPosts target_021e06fc
 #define gSaveManager target_021a2d24
 #define gSaveManagerHigh target_021cad24
-#define AdvanceSequenceCounter target_02001c50
+#define AdvanceStepSequence target_02001c50
 #define UpdateSpriteImageMatrix target_0200a90c
 #define MoveDisplayObjectTo target_0200f084
 #define InterpolateQuadratic target_0200c4e8
-#define StartInterpolationReversed target_0200c558
+#define InterpolateQuadraticOut target_0200c558
 #define gScreens target_020c94f4
 /* NAMES END */
 typedef short s16;
@@ -22,13 +22,13 @@ extern SaveManager gSaveManager;
 extern u8 gBoardThreadOrder[];
 extern u8 gBoardThreadStates[];
 extern SaveManagerHigh gSaveManagerHigh;
-void AdvanceSequenceCounter(void *, int);
+void AdvanceStepSequence(void *, int);
 void DrawThreadTitle(MessageBoard *, int);
 void SetControlVisibility(void *, int);
 void UpdateSpriteImageMatrix(void *);
 void MoveDisplayObjectTo(void *, int, int, int, int);
 int InterpolateQuadratic(int, int, int, int, int);
-int StartInterpolationReversed(int, int, int, int, int);
+int InterpolateQuadraticOut(int, int, int, int, int);
 void DrawThreadPosts(MessageBoard *, int);
 }
 
@@ -42,7 +42,7 @@ extern "C" void RunMessageBoardSequence(MessageBoard *board) {
   int arrived;
   /* The frame time from the virtual base (vtable[-3] holds its offset). */
   int virtualBase = *(s32 *)(*(u8 **)board - 0xc);
-  AdvanceSequenceCounter(&board->sequence, *(s32 *)((u8 *)board + virtualBase + BOARD_VIRTUAL_BASE_TIME));
+  AdvanceStepSequence(&board->sequence, *(s32 *)((u8 *)board + virtualBase + BOARD_VIRTUAL_BASE_TIME));
   switch (board->sequence.step) {
   case BOARD_STEP_START:
     for (thread = 0; thread < BOARD_THREADS; thread++) {
@@ -131,7 +131,7 @@ extern "C" void RunMessageBoardSequence(MessageBoard *board) {
     if (board->detailFrames != 0) {
       board->detailFrames--;
       board->detailY =
-          StartInterpolationReversed(BOARD_DETAIL_FRAMES - board->detailFrames, 0, BOARD_DETAIL_FRAMES,
+          InterpolateQuadraticOut(BOARD_DETAIL_FRAMES - board->detailFrames, 0, BOARD_DETAIL_FRAMES,
                                      board->detailFrom, board->detailTo);
       if (board->detailFrames == 0 && board->detailY != 0) {
         board->detailFrames = BOARD_DETAIL_FRAMES;

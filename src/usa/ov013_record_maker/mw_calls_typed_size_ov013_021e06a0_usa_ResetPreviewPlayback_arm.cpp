@@ -7,11 +7,11 @@
 #define ShowRecordPlaybackTime target_021e1e60
 #define ClearMotion target_0200d814
 #define SetEntryAnimation target_02011960
-#define HideBgLayers_021e1984 target_021e1984
+#define StopRecordPreviewVoices target_021e1984
 #define gSound target_020ca010
 #define gEditLock target_021a2c24
 #define StartMotionDelay target_0200f274
-#define ResetMenuSoundState target_02005f8c
+#define StopMusic target_02005f8c
 #define StartDisplayFade target_02012198
 #define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
@@ -25,8 +25,8 @@ extern SceneCallback gRecordHomeHandlers[];
 void InitTempoTiming(MusicTiming *, int), PositionArrangementTimelineMarkers(RecordHome *),
     ShowRecordPlaybackTime(RecordHome *),
     ClearMotion(u8 *), SetSpriteAnimationIndex(u8 *, short),
-    SetEntryAnimation(RecordHomeSprite *, int, int), HideBgLayers_021e1984(RecordHome *),
-    StartMotionDelay(u8 *, int), ResetMenuSoundState(u8 *, int),
+    SetEntryAnimation(RecordHomeSprite *, int, int), StopRecordPreviewVoices(RecordHome *),
+    StartMotionDelay(u8 *, int), StopMusic(u8 *, int),
     StartDisplayFade(u8 *, int, int, int, int);
 }
 
@@ -51,5 +51,5 @@ extern "C" void ResetPreviewPlayback(RecordHome *home, RecordHomeSprite *button)
   SceneCallback onPress = gRecordHomeHandlers[HOME_HANDLER_PLAY_37];
   onPress.adjust -= SCENE_CALLBACK_ADJUST;
   home->bars[HOME_BAR_PLAY].press = onPress;
-  HideBgLayers_021e1984(home);
+  StopRecordPreviewVoices(home);
 }

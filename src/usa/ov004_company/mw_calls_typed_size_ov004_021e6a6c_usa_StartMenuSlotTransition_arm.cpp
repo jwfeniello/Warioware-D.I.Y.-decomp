@@ -3,8 +3,8 @@
 #define ShowButtonStateAndPlaySound target_02037bd4
 #define gSound target_020ca010
 #define StartDisplayFade target_02012198
-#define HideMenuSlotControls target_021e612c
-#define ResetMenuSoundState target_02005f8c
+#define ZoomLobby target_021e612c
+#define StopMusic target_02005f8c
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/company.h"
@@ -29,8 +29,8 @@ extern u8 gCompanyDoor;
 extern u8 gSound[];   /* probably the menu music player */
 void ShowButtonStateAndPlaySound(CompanyScene *, CompanySprite *, int, int, int);
 void StartDisplayFade(SceneFade *, int, int, int, int);
-void HideMenuSlotControls(CompanyScene *, int);
-void ResetMenuSoundState(u8 *, int);
+void ZoomLobby(CompanyScene *, int);
+void StopMusic(u8 *, int);
 }
 
 /* The lobby's OK button (lobbySprites[7]): fades out to the room behind
@@ -54,8 +54,8 @@ extern "C" void EnterSelectedDoor(CompanyScene *s, CompanySprite *button) {
   }
   s->nextRoom = next;
   ShowButtonStateAndPlaySound(s, button, 0, 1, 0);
-  HideMenuSlotControls(s, 1);
+  ZoomLobby(s, 1);
   StartDisplayFade(&s->fade, SCENE_FADE_OUT, COMPANY_FADE_FRAMES, 1, 1);
   FADE_DONE(s) = CALLBACK(COMPANY_CALLBACK_ENTER_DOOR);
-  ResetMenuSoundState(gSound, COMPANY_MUSIC_FADE_FRAMES);
+  StopMusic(gSound, COMPANY_MUSIC_FADE_FRAMES);
 }

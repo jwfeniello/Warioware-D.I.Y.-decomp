@@ -4,7 +4,7 @@
 #define ExchangeTransferRequests target_020225b4
 #define DisableIrq target_02094b6c
 #define SetIrqDisableBit target_02094b80
-#define WakeThreadLocked target_020934dc
+#define OS_WakeupThreadDirect target_020934dc
 #define MpAssertFailed target_0201856c
 /* NAMES END */
 typedef unsigned char u8;
@@ -12,7 +12,7 @@ typedef unsigned char u8;
 extern "C" {
 int DisableIrq();
 void SetIrqDisableBit(int), MpAssertFailed(int), TransferAssertFailed(int),
-    ExchangeTransferRequests(TransferWorker *), WakeThreadLocked(void *);
+    ExchangeTransferRequests(TransferWorker *), OS_WakeupThreadDirect(void *);
 }
 /* Interrupts are off while one of these exists. */
 struct InterruptGuard {
@@ -46,5 +46,5 @@ extern "C" void RequestWorkerUpdate(TransferWorker *worker) {
     worker->updatePending = 1;
   }
   if (idle)
-    WakeThreadLocked(worker->thread);
+    OS_WakeupThreadDirect(worker->thread);
 }

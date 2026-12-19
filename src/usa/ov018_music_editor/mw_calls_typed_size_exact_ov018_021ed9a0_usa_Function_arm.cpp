@@ -25,6 +25,11 @@
 #define GetShownSongTempo target_021f78a0
 #define _s32_div_f target_020b3f68
 #define IsSoundOptionFlag3Clear target_021f7a04
+#define str_RTEB_NCLR target_0220c2e8
+#define str_RTEO_NCLR target_0220c2f4
+#define str_RTEB_NCGR_P target_0220c300
+#define str_RTEO_NCGR_P target_0220c30c
+#define str_RTEBTrack_NSCR target_0220c33c
 #define gNoCallback target_020bfc00
 #define ReleaseSongArrangementResources target_021eeb3c
 #define InitializeScenePromptControls target_02035678
@@ -37,11 +42,11 @@
 #define LoadCellBankFile target_0200b288
 #define LoadAnimationBankFile target_0200b360
 #define LoadCanvasCharFileWithFormat target_01ff8540
-#define InitWidgets target_021de834
+#define SetUpInstrumentPicker target_021de834
 #define AttachSpriteWidgetToVector target_020114b0
 #define ResumeTutorialScript target_02046d6c
 #define SetUpSceneBalloon target_02039d9c
-#define HideControlAndRefresh target_02045e50
+#define HideMask target_02045e50
 #define SetSpriteAnimParams target_020118bc
 #define SetUpEventProcSprite target_02046ca8
 #define RefreshArrangementBarImages target_021f3560
@@ -52,26 +57,43 @@
 #define RefreshArrangementBarControls_021f3af0 target_021f3af0
 #define IsArrangementModeAtMost2 target_021f79a0
 #define InitializePromptTextLayers target_02038e58
-#define SetPromptTextImmediate target_02039814
+#define ShowBarTextThenDefault target_02039814
 #define SlideHelpTextOut target_0203984c
 #define FinishHelpTextSlide target_02039934
 #define ResetArrangementPickerCursors target_021f7338
 #define LoadScreenSoundGroup target_0200604c
 #define StartDisplayFade target_02012198
+#define str_Menu_RTE target_0220c2dc
 #define gPalettes target_021a0a6c
 #define gMainBg1 target_021a0ae4
 #define gSubBg1 target_021a0b34
+#define str_RTEB2_NSCR target_0220c318
+#define str_RTEB0_NSCR target_0220c324
+#define str_RTEB1_NSCR target_0220c330
+#define str_RTEChange_NSCR target_0220c34c
+#define str_RTETone0_NSCR target_0220c35c
+#define str_RTETone1_NSCR target_0220c36c
+#define str_RTEO_NCER_P target_0220c37c
+#define str_RTEO_NANR_P target_0220c388
+#define str_Menu_Misc_0220c394 target_0220c394
+#define str_MBaseBWindow0_NCGR_ov018 target_0220c3a0
+#define str_MBaseWindow1_NSCR_0220c3b4 target_0220c3b4
+#define str_MBaseWindow2_NSCR_0220c3c8 target_0220c3c8
 #define gSongSettingsLayout target_0220ad1c
 #define gUsedSlotLayout target_0220a8a4
 #define gBlankSlotLayout target_0220a69c
 #define gArrangementC1FCLayout target_0220a964
 #define gArrangementC724Layout target_0220a71c
 #define gUndoButtonLayout target_0220a79c
+#define InitSongArrangementScene_data_021ff1ac target_021ff1ac
 #define gArrangementLayout target_0220b5dc
 #define gArrangementPlaybackLayout target_0220ac1c
+#define InitSongArrangementScene_data_021ff5ac target_021ff5ac
+#define InitSongArrangementScene_data_021ff02c target_021ff02c
 #define gTrackPickerLayout target_0220b29c
 #define gVolumePickerLayout target_0220ae9c
 #define gPanPickerLayout target_0220b09c
+#define InitSongArrangementScene_data_021fefec target_021fefec
 #define gArrangementSelectedSlot target_021a2bfc
 #define gSound target_020ca010
 /* NAMES END */
@@ -101,12 +123,12 @@ extern "C" s32 LoadCellBankFile(...);
 extern "C" s32 LoadAnimationBankFile(...);
 extern "C" void LoadCanvasCharFileWithFormat(...);
 extern "C" void ClearVramTile(...);
-extern "C" void InitWidgets(...);
+extern "C" void SetUpInstrumentPicker(...);
 extern "C" void AttachSpriteWidgetToVector(...);
 extern "C" s32 AddDisplayChild(...);
 extern "C" s32 ResumeTutorialScript(...);
 extern "C" void SetUpSceneBalloon(...);
-extern "C" void HideControlAndRefresh(...);
+extern "C" void HideMask(...);
 extern "C" void SetSpriteAnimParams(...);
 extern "C" void SetControlVisibility(...);
 extern "C" void SetUpEventProcSprite(...);
@@ -124,7 +146,7 @@ extern "C" void UpdateSoundPatternHighlights(...);
 extern "C" void RefreshArrangementBarControls_021f3af0(...);
 extern "C" s32 IsArrangementModeAtMost2(...);
 extern "C" void InitializePromptTextLayers(...);
-extern "C" void SetPromptTextImmediate(...);
+extern "C" void ShowBarTextThenDefault(...);
 extern "C" void SlideHelpTextOut(...);
 extern "C" void FinishHelpTextSlide(...);
 extern "C" void ResetArrangementPickerCursors(...);
@@ -136,12 +158,12 @@ extern "C" void StartDisplayFade(...);
 extern "C" u8 gMessageBank[];
 extern "C" u8 gScreens[];   /* display settings */
 extern "C" u8 target_021a0af8[];
-extern "C" u8 target_0220c2dc[];
+extern "C" u8 str_Menu_RTE[];
 extern "C" u8 gPalettes[];
-extern "C" u8 target_0220c2e8[];
-extern "C" u8 target_0220c2f4[];
-extern "C" u8 target_0220c300[];
-extern "C" u8 target_0220c30c[];
+extern "C" u8 str_RTEB_NCLR[];
+extern "C" u8 str_RTEO_NCLR[];
+extern "C" u8 str_RTEB_NCGR_P[];
+extern "C" u8 str_RTEO_NCGR_P[];
 extern "C" u8 gBgLayers[];
 extern "C" u8 gSubBg3[];
 extern "C" u8 gMainBg1[];
@@ -149,19 +171,19 @@ extern "C" u8 target_021a0b0c[];
 extern "C" u8 target_021a0b20[];
 extern "C" u8 gSubBg1[];
 extern "C" u8 target_021a0b48[];
-extern "C" u8 target_0220c318[];
-extern "C" u8 target_0220c324[];
-extern "C" u8 target_0220c330[];
-extern "C" u8 target_0220c33c[];
-extern "C" u8 target_0220c34c[];
-extern "C" u8 target_0220c35c[];
-extern "C" u8 target_0220c36c[];
-extern "C" u8 target_0220c37c[];
-extern "C" u8 target_0220c388[];
-extern "C" u8 target_0220c394[];
-extern "C" u8 target_0220c3a0[];
-extern "C" u8 target_0220c3b4[];
-extern "C" u8 target_0220c3c8[];
+extern "C" u8 str_RTEB2_NSCR[];
+extern "C" u8 str_RTEB0_NSCR[];
+extern "C" u8 str_RTEB1_NSCR[];
+extern "C" u8 str_RTEBTrack_NSCR[];
+extern "C" u8 str_RTEChange_NSCR[];
+extern "C" u8 str_RTETone0_NSCR[];
+extern "C" u8 str_RTETone1_NSCR[];
+extern "C" u8 str_RTEO_NCER_P[];
+extern "C" u8 str_RTEO_NANR_P[];
+extern "C" u8 str_Menu_Misc_0220c394[];
+extern "C" u8 str_MBaseBWindow0_NCGR_ov018[];
+extern "C" u8 str_MBaseWindow1_NSCR_0220c3b4[];
+extern "C" u8 str_MBaseWindow2_NSCR_0220c3c8[];
 extern "C" MusicCallback gArrangementCallbacks[]; /* the arrangement scene's callback table */
 extern "C" MusicSong *gMusicSong;
 /* Widget layout tables, one per widget array. */
@@ -171,15 +193,15 @@ extern "C" u8 gBlankSlotLayout[];
 extern "C" u8 gArrangementC1FCLayout[];
 extern "C" u8 gArrangementC724Layout[];
 extern "C" u8 gUndoButtonLayout[];
-extern "C" u8 target_021ff1ac[];
+extern "C" u8 InitSongArrangementScene_data_021ff1ac[];
 extern "C" u8 gArrangementLayout[];
 extern "C" u8 gArrangementPlaybackLayout[];
-extern "C" u8 target_021ff5ac[];
-extern "C" u8 target_021ff02c[];
+extern "C" u8 InitSongArrangementScene_data_021ff5ac[];
+extern "C" u8 InitSongArrangementScene_data_021ff02c[];
 extern "C" u8 gTrackPickerLayout[];
 extern "C" u8 gVolumePickerLayout[];
 extern "C" u8 gPanPickerLayout[];
-extern "C" u8 target_021fefec[];
+extern "C" u8 InitSongArrangementScene_data_021fefec[];
 extern "C" u8 *target_021a2c20;    /* record whose song is shown; its title is at +0x1C */
 extern "C" u8 target_021a2b6b;
 extern "C" u8 target_021a2b75;
@@ -251,15 +273,15 @@ extern "C" void InitSongArrangementScene(ArrangementScene *scene)
     GW(g, 0x138) = 0x1f;
     ApplyDisplaySettings(gScreens);
     SetTilemapFormatAndSize(target_021a0af8, 1, 0);
-    SetRomDirectory(target_0220c2dc);
-    LOAD_PAL(0x14, target_0220c2e8);
-    LOAD_PAL(0x24, target_0220c2e8);
-    LOAD_PAL(0x18, target_0220c2f4);
-    LOAD_PAL(0x28, target_0220c2f4);
-    LoadCharacterGraphicsFile(0x14, target_0220c300, 0, 1);
-    LoadCharacterGraphicsFile(0x24, target_0220c300, 0, 1);
-    LoadObjCharFile(0x10, target_0220c30c, 0, 1);
-    LoadObjCharFile(0x20, target_0220c30c, 0, 1);
+    SetRomDirectory(str_Menu_RTE);
+    LOAD_PAL(0x14, str_RTEB_NCLR);
+    LOAD_PAL(0x24, str_RTEB_NCLR);
+    LOAD_PAL(0x18, str_RTEO_NCLR);
+    LOAD_PAL(0x28, str_RTEO_NCLR);
+    LoadCharacterGraphicsFile(0x14, str_RTEB_NCGR_P, 0, 1);
+    LoadCharacterGraphicsFile(0x24, str_RTEB_NCGR_P, 0, 1);
+    LoadObjCharFile(0x10, str_RTEO_NCGR_P, 0, 1);
+    LoadObjCharFile(0x20, str_RTEO_NCGR_P, 0, 1);
     ResetBackgroundLayers(gBgLayers);
     SetTilemapFormatAndSize(gSubBg3, 3, 0);
     gBgLayers[0x10] = 1;
@@ -278,25 +300,25 @@ extern "C" void InitSongArrangementScene(ArrangementScene *scene)
     FillTilemapRange(target_021a0b48, 0);
     FillTilemapRange(gSubBg3, 0);
     if (IsArrangementHighlighting(scene) != 0) {
-        LoadScreenTilemap(gBgLayers, target_0220c318, 0, 0);
+        LoadScreenTilemap(gBgLayers, str_RTEB2_NSCR, 0, 0);
     } else {
-        LoadScreenTilemap(gBgLayers, target_0220c324, 0, 0);
+        LoadScreenTilemap(gBgLayers, str_RTEB0_NSCR, 0, 0);
     }
-    LoadScreenTilemap(target_021a0b20, target_0220c330, 0, 0);
-    LoadScreenTilemap(gSubBg3, target_0220c33c, 0, 0);
+    LoadScreenTilemap(target_021a0b20, str_RTEB1_NSCR, 0, 0);
+    LoadScreenTilemap(gSubBg3, str_RTEBTrack_NSCR, 0, 0);
     gBgLayers[0x10] = 1;
     gBgLayers[0x60] = 1;
     gBgLayers[0x9c] = 1;
-    LoadScreenTilemap(&scene->images[2], target_0220c33c, 0, 0);
-    LoadScreenTilemap(&scene->images[3], target_0220c34c, 0, 0);
-    LoadScreenTilemap(&scene->images[4], target_0220c35c, 0, 0);
-    LoadScreenTilemap(&scene->images[5], target_0220c36c, 0, 0);
-    scene->paletteHandle = LoadCellBankFile(&scene->paletteFile, target_0220c37c, 1);
-    scene->textureHandle = LoadAnimationBankFile(&scene->textureFile, target_0220c388, 1);
-    SetRomDirectory(target_0220c394);
-    LoadCanvasCharFileWithFormat(scene->image24D8, target_0220c3a0, 0, 0);
-    LoadScreenTilemap(&scene->images[0], target_0220c3b4, 0, 0);
-    LoadScreenTilemap(&scene->images[1], target_0220c3c8, 0, 0);
+    LoadScreenTilemap(&scene->images[2], str_RTEBTrack_NSCR, 0, 0);
+    LoadScreenTilemap(&scene->images[3], str_RTEChange_NSCR, 0, 0);
+    LoadScreenTilemap(&scene->images[4], str_RTETone0_NSCR, 0, 0);
+    LoadScreenTilemap(&scene->images[5], str_RTETone1_NSCR, 0, 0);
+    scene->paletteHandle = LoadCellBankFile(&scene->paletteFile, str_RTEO_NCER_P, 1);
+    scene->textureHandle = LoadAnimationBankFile(&scene->textureFile, str_RTEO_NANR_P, 1);
+    SetRomDirectory(str_Menu_Misc_0220c394);
+    LoadCanvasCharFileWithFormat(scene->image24D8, str_MBaseBWindow0_NCGR_ov018, 0, 0);
+    LoadScreenTilemap(&scene->images[0], str_MBaseWindow1_NSCR_0220c3b4, 0, 0);
+    LoadScreenTilemap(&scene->images[1], str_MBaseWindow2_NSCR_0220c3c8, 0, 0);
     ClearVramTile(0x14, 0);
     ClearVramTile(0x15, 0);
     ClearVramTile(0x16, 0);
@@ -305,7 +327,7 @@ extern "C" void InitSongArrangementScene(ArrangementScene *scene)
     ClearVramTile(0x25, 0);
     ClearVramTile(0x26, 0);
     ClearVramTile(0x27, 0);
-    InitWidgets(&scene->picker, PALETTE_FILE, TEXTURE_FILE, 0, 0x29);
+    SetUpInstrumentPicker(&scene->picker, PALETTE_FILE, TEXTURE_FILE, 0, 0x29);
     scene->picker.base.owner = RECEIVER;
     {
         MusicCallback a, b;
@@ -326,11 +348,11 @@ extern "C" void InitSongArrangementScene(ArrangementScene *scene)
     LOAD_WIDGETS(listC124, widgetsC1FC, gArrangementC1FCLayout, 3);
     LOAD_WIDGETS(listC64C, widgetsC724, gArrangementC724Layout, 2);
     LOAD_WIDGETS(listCA04, widgetsCADC, gUndoButtonLayout, 2);
-    LOAD_WIDGETS(listCDBC, widgetsCE94, target_021ff1ac, 0x10);
+    LOAD_WIDGETS(listCDBC, widgetsCE94, InitSongArrangementScene_data_021ff1ac, 0x10);
     LOAD_WIDGETS(widgetList, widgets, gArrangementLayout, ARRANGE_WIDGETS);
     LOAD_WIDGETS(listA834, widgetsA90C, gArrangementPlaybackLayout, 4);
-    LOAD_WIDGETS(beatMarkList, beatMarks, target_021ff5ac, 0x3b);
-    LOAD_WIDGETS(timeDigitList, timeDigits, target_021ff02c, 6);
+    LOAD_WIDGETS(beatMarkList, beatMarks, InitSongArrangementScene_data_021ff5ac, 0x3b);
+    LOAD_WIDGETS(timeDigitList, timeDigits, InitSongArrangementScene_data_021ff02c, 6);
     LOAD_WIDGETS(trackPickerList, trackPicker, gTrackPickerLayout, 0xd);
     LOAD_WIDGETS(volumePickerList, volumePicker, gVolumePickerLayout, 8);
     LOAD_WIDGETS(panPickerList, panPicker, gPanPickerLayout, 8);
@@ -360,10 +382,10 @@ extern "C" void InitSongArrangementScene(ArrangementScene *scene)
 
     if (ResumeTutorialScript(scene->textPanel) != 0) {
         SetUpSceneBalloon(scene);
-        HideControlAndRefresh(scene->sceneObject);
+        HideMask(scene->sceneObject);
         *(u8 **)(scene->sceneObject + 0x58) = RECEIVER;
         SetSpriteAnimParams(&scene->widget1BD60, PALETTE_FILE, TEXTURE_FILE, 0);
-        ((Gadget *)&scene->widget1BD60)->Attach(target_021fefec, RECEIVER);
+        ((Gadget *)&scene->widget1BD60)->Attach(InitSongArrangementScene_data_021fefec, RECEIVER);
         SetControlVisibility(&scene->widget1BD60, 0);
         ((u8 *)&scene->widget1BD60)[0x18] = 1;
         SetUpEventProcSprite(scene->textPanel, PALETTE_FILE, TEXTURE_FILE, 0, 0);
@@ -482,7 +504,7 @@ extern "C" void InitSongArrangementScene(ArrangementScene *scene)
     InitializePromptTextLayers(scene, 0, 0, 1);
     if (IsArrangementHighlighting(scene) == 0 && gEditLock != 3) {
         r = GetMessageString(gMessageBank, 0x170008);
-        SetPromptTextImmediate(scene, r);
+        ShowBarTextThenDefault(scene, r);
     }
     SlideHelpTextOut(scene);
     FinishHelpTextSlide(scene);

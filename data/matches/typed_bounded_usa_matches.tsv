@@ -28,9 +28,9 @@ usa	ov020	func_ov020_021e4d1c	0x21e4d1c	arm	84	ov020_021e4d1c_usa_typed_bounded
 usa	ov020	func_ov020_021e4c80	0x21e4c80	arm	156	ov020_021e4c80_usa_typed_bounded
 usa	ov028	func_ov028_021df3c4	0x21df3c4	arm	92	ov028_021df3c4_usa_typed_bounded
 usa	ov030	func_ov030_0220f8b0	0x220f8b0	arm	112	ov030_0220f8b0_usa_typed_bounded
-usa	ov030	func_ov030_022100c0	0x22100c0	arm	144	ov030_022100c0_usa_typed_bounded
-usa	ov030	func_ov030_02210074	0x2210074	arm	76	ov030_02210074_usa_typed_bounded
-usa	ov030	func_ov030_02210044	0x2210044	arm	48	ov030_02210044_usa_typed_bounded
-usa	ov030	func_ov030_02215c48	0x2215c48	arm	20	ov030_02215c48_usa_typed_bounded
+usa	ov030	DWC_Auth_GetResult	0x22100c0	arm	144	ov030_022100c0_usa_typed_bounded
+usa	ov030	DWC_Auth_GetError	0x2210074	arm	76	ov030_02210074_usa_typed_bounded
+usa	ov030	DWC_Auth_Join	0x2210044	arm	48	ov030_02210044_usa_typed_bounded
+usa	ov030	DWC_Realloc	0x2215c48	arm	20	ov030_02215c48_usa_typed_bounded
 usa	ov030	func_ov030_0223a6ec	0x223a6ec	arm	164	ov030_0223a6ec_usa_typed_bounded
-usa	ov030	func_ov030_02244b80	0x2244b80	arm	20	ov030_02244b80_usa_typed_bounded
+usa	ov030	DWCi_TSKlForm	0x2244b80	arm	20	ov030_02244b80_usa_typed_bounded

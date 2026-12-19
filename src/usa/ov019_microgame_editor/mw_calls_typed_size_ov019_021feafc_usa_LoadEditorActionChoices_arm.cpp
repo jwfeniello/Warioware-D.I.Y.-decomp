@@ -4,7 +4,7 @@
 #define ReadRuleBits target_0202d690
 #define GetMessageString target_0200c3cc
 #define DrawPromptTextLayer target_02038ca0
-#define ClampUnsigned_021e389c target_021e389c
+#define ClampRuleValue target_021e389c
 #define gSaveWriteRecord target_021cb850
 #define IsObjectRuleSlotUsed target_02030a34
 #define CountActiveMicrogameObjects target_020313b4
@@ -14,7 +14,7 @@
 #define ShowRuleTextPage target_02203818
 #define ShowExamplePage target_02203ea0
 #define ShowSwitchPreviewPage target_02203d00
-#define ResetEditorPanelControlVisibility target_021fc9c0
+#define ShowEditorQuestionButtons target_021fc9c0
 #define RefreshRowButtonLabels target_021ff8c8
 /* NAMES END */
 typedef unsigned char u8;
@@ -22,7 +22,7 @@ typedef unsigned char u8;
 extern "C" {
 extern u8 *gSaveWriteRecord;  /* CurrentGame: the game being edited */
 extern u8 gMessageBank[];
-int ReadRuleBits(const void *bits, int start, int width), ClampUnsigned_021e389c(int, int, int),
+int ReadRuleBits(const void *bits, int start, int width), ClampRuleValue(int, int, int),
     IsObjectRuleSlotUsed(u8 *game, int object, int rule), CountActiveMicrogameObjects(u8 *game),
     GetMessageString(u8 *, int);
 void SetControlVisibility(EditorControl *, int), PlaceDisplayObjectAt(EditorControl *, EditorControl *),
@@ -30,7 +30,7 @@ void SetControlVisibility(EditorControl *, int), PlaceDisplayObjectAt(EditorCont
     ShowRuleTextPage(MicrogameEditor *), ShowExamplePage(MicrogameEditor *),
     ShowSwitchPreviewPage(MicrogameEditor *),
     DrawPromptTextLayer(MicrogameEditor *, u8 *image, int text),
-    ResetEditorPanelControlVisibility(MicrogameEditor *), RefreshRowButtonLabels(MicrogameEditor *);
+    ShowEditorQuestionButtons(MicrogameEditor *), RefreshRowButtonLabels(MicrogameEditor *);
 }
 /* EditorControl.flags bit 7 (CONTROL_BUSY, probably "disabled") as a
  * bit-field, as the retail code writes it. */
@@ -61,97 +61,97 @@ extern "C" void OpenEditorRowChoice(MicrogameEditor *editor, int refresh) {
   } else {
     switch (editor->state.current) {
     case EDITOR_START_PLACE_KIND:
-      editor->pickedValue = ClampUnsigned_021e389c(
+      editor->pickedValue = ClampRuleValue(
           ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 4, 3), 0,
           1);
       break;
     case EDITOR_START_POINT_OR_AREA:
-      editor->pickedValue = ClampUnsigned_021e389c(
+      editor->pickedValue = ClampRuleValue(
           ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 7, 3), 0,
           1);
       break;
     case EDITOR_START_OVERLAP:
-      editor->pickedValue = ClampUnsigned_021e389c(
+      editor->pickedValue = ClampRuleValue(
           ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 10, 3), 0,
           1);
       break;
     case EDITOR_TAP_TARGET:
-      editor->pickedValue = ClampUnsigned_021e389c(
+      editor->pickedValue = ClampRuleValue(
           ReadRuleBits(&editor->editingRule.conditions[editor->conditionIndex], 4, 2), 0,
           1);
       break;
     case EDITOR_TIME_KIND:
-      editor->pickedValue = ClampUnsigned_021e389c(
+      editor->pickedValue = ClampRuleValue(
           ReadRuleBits(&editor->editingRule.conditions[editor->conditionIndex], 4, 8), 0,
           1);
       break;
     case EDITOR_CONTACT_KIND:
-      editor->pickedValue = ClampUnsigned_021e389c(
+      editor->pickedValue = ClampRuleValue(
           ReadRuleBits(&editor->editingRule.conditions[editor->conditionIndex], 4, 2), 0,
           1);
       break;
     case EDITOR_TOUCH_SHAPE:
-      editor->pickedValue = ClampUnsigned_021e389c(
+      editor->pickedValue = ClampRuleValue(
           ReadRuleBits(&editor->editingRule.conditions[editor->conditionIndex], 50, 2), 0,
           1);
       break;
     case EDITOR_OVERLAP_SHAPE:
-      editor->pickedValue = ClampUnsigned_021e389c(
+      editor->pickedValue = ClampRuleValue(
           ReadRuleBits(&editor->editingRule.conditions[editor->conditionIndex], 50, 2), 0,
           1);
       break;
     case EDITOR_SWITCH_TEST:
-      editor->pickedValue = ClampUnsigned_021e389c(
+      editor->pickedValue = ClampRuleValue(
           ReadRuleBits(&editor->editingRule.conditions[editor->conditionIndex], 16, 8), 0,
           3);
       break;
     case EDITOR_ART_TEST:
-      editor->pickedValue = ClampUnsigned_021e389c(
+      editor->pickedValue = ClampRuleValue(
           ReadRuleBits(&editor->editingRule.conditions[editor->conditionIndex], 4, 8), 0,
           1);
       break;
     case EDITOR_JUMP_KIND:
-      editor->pickedValue = ClampUnsigned_021e389c(
+      editor->pickedValue = ClampRuleValue(
           ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 8, 4), 0,
           1);
       break;
     case EDITOR_JUMP_POINT_OR_AREA:
-      editor->pickedValue = ClampUnsigned_021e389c(
+      editor->pickedValue = ClampRuleValue(
           ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 12, 3), 0,
           1);
       break;
     case EDITOR_JUMP_OVERLAP:
-      editor->pickedValue = ClampUnsigned_021e389c(
+      editor->pickedValue = ClampRuleValue(
           ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 15, 3), 0,
           1);
       break;
     case EDITOR_GO_START_KIND:
-      editor->pickedValue = ClampUnsigned_021e389c(
+      editor->pickedValue = ClampRuleValue(
           ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 8, 2), 0,
           1);
       break;
     case EDITOR_GO_START_POINT_OR_OBJECT:
-      editor->pickedValue = ClampUnsigned_021e389c(
+      editor->pickedValue = ClampRuleValue(
           ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 10, 2), 0,
           1);
       break;
     case EDITOR_GO_DIRECTION_KIND:
-      editor->pickedValue = ClampUnsigned_021e389c(
+      editor->pickedValue = ClampRuleValue(
           ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 36, 2), 0,
           2);
       break;
     case EDITOR_ROAM_OVERLAP:
-      editor->pickedValue = ClampUnsigned_021e389c(
+      editor->pickedValue = ClampRuleValue(
           ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 12, 3), 0,
           1);
       break;
     case EDITOR_SWITCH_ACTION:
-      editor->pickedValue = ClampUnsigned_021e389c(
+      editor->pickedValue = ClampRuleValue(
           ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 4, 8), 0,
           1);
       break;
     case EDITOR_ART_ACTION:
-      editor->pickedValue = ClampUnsigned_021e389c(
+      editor->pickedValue = ClampRuleValue(
           ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 4, 8), 0,
           1);
       break;
@@ -359,6 +359,6 @@ extern "C" void OpenEditorRowChoice(MicrogameEditor *editor, int refresh) {
     DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, 0x14009B));
     break;
   }
-  ResetEditorPanelControlVisibility(editor);
+  ShowEditorQuestionButtons(editor);
   RefreshRowButtonLabels(editor);
 }

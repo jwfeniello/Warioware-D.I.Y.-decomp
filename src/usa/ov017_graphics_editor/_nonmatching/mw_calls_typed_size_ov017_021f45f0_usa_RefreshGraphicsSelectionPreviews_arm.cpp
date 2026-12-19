@@ -66,6 +66,9 @@ void PlaceDisplayObjectAt(u8 *obj, u8 *target);
 #define BTN(i) (self + 0x14af0 + (i) * 0x170)
 #define SEL FLD(self, 0x1cdbc, s32)
 
+/* Fills the first stage of the frame picker: for each of the object's four
+ * animations its name, its number of cels and its first cel, and puts the
+ * cursor on the one picked. */
 extern "C" void RefreshGraphicsSelectionPreviews(u8 *self)
 {
     int type = GetObjectSize(gSaveWriteRecord, gGraphicsEditObject);

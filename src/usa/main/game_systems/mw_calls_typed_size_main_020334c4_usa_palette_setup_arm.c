@@ -6,6 +6,9 @@
 #define AllocWithFlags target_02002730
 #define FreeHeapLocked target_0200274c
 #define SetTileLayer target_02016854
+#define str_Menu_Misc_020c0f50 target_020c0f50
+#define str_BNorm_NCLR target_020c0f5c
+#define str_BNega_NCLR target_020c0f68
 /* NAMES END */
 #include "wwdiy/microgame_engine.h"
 typedef unsigned int u32;
@@ -17,11 +20,11 @@ extern int FreeHeapLocked();
 extern int LoadPaletteFile();
 extern int SetTileLayer();
 
-extern const char target_020c0f50[]; /* Menu/Misc */
+extern const char str_Menu_Misc_020c0f50[]; /* Menu/Misc */
 
-extern const char target_020c0f5c[]; /* BNorm.NCLR */
+extern const char str_BNorm_NCLR[]; /* BNorm.NCLR */
 
-extern const char target_020c0f68[]; /* BNega.NCLR */
+extern const char str_BNega_NCLR[]; /* BNega.NCLR */
 
 #define BACKGROUND_WIDTH_TILES 24      /* 192 x 128 pixels */
 #define BACKGROUND_HEIGHT_TILES 16
@@ -35,7 +38,7 @@ void InitMicrogameDisplay(MicrogameDisplay *display)
     unsigned int i;
     unsigned int object;
 
-    SetRomDirectory(target_020c0f50);
+    SetRomDirectory(str_Menu_Misc_020c0f50);
     i = MICROGAME_OBJECTS - 1;
     do
     {
@@ -43,8 +46,8 @@ void InitMicrogameDisplay(MicrogameDisplay *display)
         display->sprites[object].id = object;
         i = object - 1;
     } while ((int)(object - 1) >= 0);
-    LoadPaletteFile(display->normalPalette, target_020c0f5c, 0);
-    LoadPaletteFile(display->negativePalette, target_020c0f68, 0);
+    LoadPaletteFile(display->normalPalette, str_BNorm_NCLR, 0);
+    LoadPaletteFile(display->negativePalette, str_BNega_NCLR, 0);
     display->background.format = CANVAS_4BPP;
     InitCanvasSurface(&display->background, BACKGROUND_WIDTH_TILES, BACKGROUND_HEIGHT_TILES);
     SetTileLayer(display->backgroundLayer, &display->background, 23, 1);

@@ -1,12 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitSoundManager main_02005bf8_usa_InitSoundManager
-#define AlignSoundBuffer target_02005ca0
-#define ClearWord target_0208c33c
+#define ConstructStreamBuffer target_02005ca0
+#define NNS_SndHandleInit target_0208c33c
 /* NAMES END */
 #include "wwdiy/system.h"
 typedef unsigned char u8;
 extern "C" {
-void AlignSoundBuffer(void *), ClearWord(void *);
+void ConstructStreamBuffer(void *), NNS_SndHandleInit(void *);
 }
 
 /* The sound system's constructor (run by the static initialiser
@@ -14,8 +14,8 @@ void AlignSoundBuffer(void *), ClearWord(void *);
  * stream effect, sets the volume (and restoredMasterVolume) to 127 and the fade
  * floor to 0. */
 extern "C" SoundSystem *InitSoundManager(SoundSystem *sound) {
-  AlignSoundBuffer(sound->unknownD4008);
-  ClearWord(sound->musicHandle);
+  ConstructStreamBuffer(sound->unknownD4008);
+  NNS_SndHandleInit(sound->musicHandle);
   sound->unknownD50E4 = 0;
   for (int i = 0; i < 3; i++)
     (&sound->heap)[i] = 0;         /* heap and heaps[0..1] */

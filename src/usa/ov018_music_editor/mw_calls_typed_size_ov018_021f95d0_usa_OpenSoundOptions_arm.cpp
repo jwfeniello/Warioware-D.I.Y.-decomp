@@ -3,12 +3,13 @@
 #define SetEntryAnimation target_02011960
 #define SetControlVisibility target_0200ea20
 #define gNoCallback target_020bfc00
+#define OpenSoundOptions_data_0220c434 target_0220c434
 #define gTypeInfoCDisplayObject target_020c0544
 #define gTypeInfoIMenuBase target_020c165c
 #define gMessageBank target_021a2760
 #define DynamicCast target_020b6384
 #define GetMessageString target_0200c3cc
-#define HideSoundOptionControls target_021f99f8
+#define HideSongGeneratorPages target_021f99f8
 #define SetPromptLayout target_02038880
 #define ShowPromptChoice2 target_02038290
 /* NAMES END */
@@ -16,11 +17,11 @@
 #include "generated/ov018_sound_panel.h"
 #include "wwdiy/music_editor.h"
 extern "C" {
-extern MemberCallbackRecord gNoCallback, target_0220c3dc[], target_0220c434;
+extern MemberCallbackRecord gNoCallback, target_0220c3dc[], OpenSoundOptions_data_0220c434;
 extern u8 gTypeInfoCDisplayObject[], gTypeInfoIMenuBase[], gMessageBank[];
 u8 *DynamicCast(void *, u8 *, u8 *, int);
 int GetMessageString(u8 *, int);
-void HideSoundOptionControls(SongGeneratorPanel *),
+void HideSongGeneratorPages(SongGeneratorPanel *),
     SetPromptLayout(u8 *, int, int, int, int, int, int, int, int, u8 *, int,
                     int, int, int, int, int, int),
     ShowPromptChoice2(u8 *, u8 *, MemberCallbackRecord, MemberCallbackRecord,
@@ -39,13 +40,13 @@ extern "C" void OpenSoundOptions(SongGeneratorPanel *panel) {
   u8 *editor = (u8 *)panel->parent;
   if (editor)
     editor = DynamicCast(editor, gTypeInfoCDisplayObject, gTypeInfoIMenuBase, -1);
-  HideSoundOptionControls(panel);
+  HideSongGeneratorPages(panel);
   if (editor) {
     SetPromptLayout(
         editor, 1, 0, 30, 21, 4, 2, 24, 4, (u8 *)panel->promptE8,
         GetMessageString(gMessageBank, panel->messageBase + 4),
         panel->promptE2, 6, 1, 6, 11, 12);
-    ShowPromptChoice2(editor, panel->prompt, target_0220c434, target_0220c3dc[10],
+    ShowPromptChoice2(editor, panel->prompt, OpenSoundOptions_data_0220c434, target_0220c3dc[10],
                     target_0220c3dc[26], gNoCallback, gNoCallback);
     SetControlVisibility(&panel->list264C, 1);
     SetControlVisibility(&panel->summaryList, 1);

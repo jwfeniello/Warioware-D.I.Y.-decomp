@@ -2,14 +2,14 @@
 #define InitLidCallbacks main_02026910_usa_ghidra
 #define InitOsTimerSubsystem target_0209b6b0
 #define InitLidState target_0202695c
-#define SetByteFlagTrue target_02026df8
-#define SetByteFlagFalse target_02026e04
+#define OnBeforeLidSleep target_02026df8
+#define OnAfterLidSleep target_02026e04
 /* NAMES END */
 #include "wwdiy/scene_manager.h"
 
 extern int InitLidState();
-extern void SetByteFlagTrue(void *);
-extern void SetByteFlagFalse(void *);
+extern void OnBeforeLidSleep(void *);
+extern void OnAfterLidSleep(void *);
 extern int InitOsTimerSubsystem();
 extern int target_0209c3a8();
 extern int target_0209c3d8();
@@ -22,9 +22,9 @@ int InitLidCallbacks(LidHolder *holder)
 {
   InitOsTimerSubsystem();
   InitLidState(holder);
-  holder->beforeSleep.callback = SetByteFlagTrue;
+  holder->beforeSleep.callback = OnBeforeLidSleep;
   holder->beforeSleep.arg = &holder->lid.screensOff;
-  holder->afterSleep.callback = SetByteFlagFalse;
+  holder->afterSleep.callback = OnAfterLidSleep;
   holder->afterSleep.arg = &holder->lid.screensOff;
   target_0209c3a8(&holder->beforeSleep);
   return target_0209c3d8(&holder->afterSleep);

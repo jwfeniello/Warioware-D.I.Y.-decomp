@@ -1,10 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateRecordList ov007_021e2c84_usa_Function
-#define StartInterpolationReversed target_0200c558
+#define InterpolateQuadraticOut target_0200c558
 #define MoveDisplayObjectTo target_0200f084
 #define AssignVisibleRecordRows target_021e3360
 #define DrawRecordListRow target_021e3cb0
 #define _s32_div_f target_020b3f68
+#define UpdateRecordList_data_021e6300 target_021e6300
+#define UpdateRecordList_data_021e6500 target_021e6500
+#define UpdateRecordList_data_021e6600 target_021e6600
 #define gScreens target_020c94f4
 /* NAMES END */
 typedef unsigned char u8;
@@ -12,18 +15,18 @@ typedef short s16;
 typedef int s32;
 #include "wwdiy/record_player.h"
 
-extern "C" int StartInterpolationReversed(int, int, int, int, int);
+extern "C" int InterpolateQuadraticOut(int, int, int, int, int);
 extern "C" void AssignVisibleRecordRows(RecordPlayer *);
 extern "C" void MoveDisplayObjectTo(void *, int, int, int, int);
 extern "C" void DrawRecordListRow(RecordPlayer *, int);
 extern "C" int _s32_div_f(int, int);
-/* gRecordListLayout and symbols inside it: data_ov007_021e6000 is its
+/* gRecordListLayout and symbols inside it: UpdateRecordList_data_021e6000 is its
  * record 4, _021e6300 record 16, _021e6500 record 24, _021e6600 record 28. */
 extern "C" RecordLayout target_021e5f00[];
 extern "C" RecordLayout target_021e6000[];
-extern "C" RecordLayout target_021e6300[];
-extern "C" RecordLayout target_021e6500[];
-extern "C" RecordLayout target_021e6600[];
+extern "C" RecordLayout UpdateRecordList_data_021e6300[];
+extern "C" RecordLayout UpdateRecordList_data_021e6500[];
+extern "C" RecordLayout UpdateRecordList_data_021e6600[];
 
 /* Updates the list every frame: moves the scroll toward its target, scrolls
  * the main BG3 background with it, reassigns the row widgets when the first
@@ -34,7 +37,7 @@ extern "C" RecordLayout target_021e6600[];
 extern "C" void UpdateRecordList(RecordPlayer *player) {
   if (player->scrollFrames != 0) {
     player->scrollFrames--;
-    player->scroll = StartInterpolationReversed(RECORD_SCROLL_FRAMES - player->scrollFrames, 0,
+    player->scroll = InterpolateQuadraticOut(RECORD_SCROLL_FRAMES - player->scrollFrames, 0,
                                                 RECORD_SCROLL_FRAMES, player->scrollFrom,
                                                 player->scrollTarget);
   }
@@ -57,14 +60,14 @@ extern "C" void UpdateRecordList(RecordPlayer *player) {
   int b0 = target_021e5f00[RECORD_LIST_ICON].y;
   int b1 = target_021e6000[RECORD_LIST_TENS - 4].y;
   int b2 = target_021e6000[RECORD_LIST_ONES - 4].y;
-  int b3 = target_021e6300[RECORD_LIST_TITLE_A - 16].y;
-  int b4 = target_021e6500[RECORD_LIST_TITLE_B - 24].y;
-  int b5 = target_021e6600[RECORD_LIST_TITLE_C - 28].y;
+  int b3 = UpdateRecordList_data_021e6300[RECORD_LIST_TITLE_A - 16].y;
+  int b4 = UpdateRecordList_data_021e6500[RECORD_LIST_TITLE_B - 24].y;
+  int b5 = UpdateRecordList_data_021e6600[RECORD_LIST_TITLE_C - 28].y;
   for (int i = 0; i < RECORD_ROW_WIDGETS; i++) {
     idx = player->rowItems[i];
     if (player->recordLoaded == 0)
       DrawRecordListRow(player, i);
-    int r = StartInterpolationReversed(RECORD_SCROLL_FRAMES - player->rowSettleFrames, 0,
+    int r = InterpolateQuadraticOut(RECORD_SCROLL_FRAMES - player->rowSettleFrames, 0,
                                        RECORD_SCROLL_FRAMES, player->rowOffsets[idx] << 12, 0);
     int off = (r >> 12) - m;
     int d = (player->rowItems[i] - q) * RECORD_ROW_HEIGHT;

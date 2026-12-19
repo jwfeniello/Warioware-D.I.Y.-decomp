@@ -1,33 +1,27 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define EndLevelStep main_02023524_usa_m2c_consensus_sweep_sp2p4_aggregate
-#define TransferAssertFailed target_02020b8c
 #define gNoCallback target_020bfc00
-#define CommitQueuedStateTransitions target_02023464
+#define TransferAssertFailed target_02020b8c
 #define MarkLevelCommit target_020234d8
+#define CommitQueuedStateTransitions target_02023464
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/transfer_calls.h"
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK gNoCallback;
-void TransferAssertFailed(s32);
-void CommitQueuedStateTransitions(u8 *);
-void MarkLevelCommit(u8 *, s32, s32);
+extern TransferCallback gNoCallback;
 
-void EndLevelStep(u8 *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, u8 *, 0xF60) == 0) {
+/* A step routine has finished the move to the next level (`failed` 0) or
+ * given it up (1): removes the routine and takes the new level, or empties
+ * the queue. */
+void EndLevelStep(TransferWorker *worker, int failed)
+{
+    if (worker->levelStepWaiting == 0) {
         TransferAssertFailed(0xEFC);
     }
-    if (M2C_FIELD(arg0, s32 *, 0xF78) == 0) {
+    if (worker->levelStep.word[0] == 0) {
         TransferAssertFailed(0xEFD);
     }
-    M2C_FIELD(arg0, Copy2 *, 0xf78) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
-    M2C_FIELD(arg0, s8 *, 0xF65) = 0;
-    MarkLevelCommit(arg0, arg1, 3);
-    CommitQueuedStateTransitions(arg0);
+    worker->levelStep = gNoCallback;
+    worker->stepAbort = 0;
+    MarkLevelCommit(worker, failed, TRANSFER_LEVEL_NONE);
+    CommitQueuedStateTransitions(worker);
 }
-

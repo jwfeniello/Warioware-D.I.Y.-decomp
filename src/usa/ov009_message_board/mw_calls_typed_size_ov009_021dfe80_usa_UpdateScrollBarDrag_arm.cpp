@@ -16,7 +16,7 @@ void StopSoundEffect(unsigned char *, int);
 /* Step of the held scroll bar thumb (BOARD_HANDLER_DRAG): follows the
  * touch with the thumb's top, within its travel, and sets the list scroll
  * at once to the same fraction of the list (20.12 fixed point);
- * PositionMenuScrollBar then places the thumb from the scroll. The drag sound stops
+ * PositionBoardScrollBar then places the thumb from the scroll. The drag sound stops
  * while the scroll position stays the same and starts again when it
  * changes. */
 extern "C" void UpdateScrollBarDrag(MessageBoard *board) {

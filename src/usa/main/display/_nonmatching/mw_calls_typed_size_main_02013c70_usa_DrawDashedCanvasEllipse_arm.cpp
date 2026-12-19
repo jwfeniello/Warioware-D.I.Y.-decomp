@@ -4,6 +4,9 @@
 /* NAMES END */
 extern "C" void SetCanvasPixel(void *, int, int, int);
 
+/* Draws an ellipse inside a box as a dashed line of two colours, four pixels
+ * each. `phase` counts on over the pixels drawn, so that the dashes go on from
+ * one call to the next. */
 extern "C" void DrawDashedCanvasEllipse(void *c, int left,
                                                           int top, int right,
                                                           int bottom, int first,

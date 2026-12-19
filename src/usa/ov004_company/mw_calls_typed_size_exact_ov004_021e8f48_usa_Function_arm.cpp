@@ -3,14 +3,14 @@
 #define ShowNumberSprites target_021e4eb4
 #define gLessonStepCounts target_021ea6c4
 #define GetCompanyListTop target_021ea4b8
-#define GetAbsoluteY target_0200eeec
+#define GetDisplayObjectY target_0200eeec
 #define HwDivide64ThenConvert target_0208f6d8
 #define DrawCachedRowLabel target_021de8ec
 #define gTouchInput target_020c97d8
-#define GetTouchY target_021e7c00
+#define GetCurrentTouchY target_021e7c00
 #define FinishListScroll target_021e8618
 #define PlaySoundOnce target_02005bbc
-#define StopSoundHandle_02005be0 target_02005be0
+#define StopSoundPlayer target_02005be0
 #define InvokeWidgetCallback target_0200e814
 /* NAMES END */
 typedef unsigned char u8;
@@ -25,15 +25,15 @@ extern "C" u8 gTouchInput[];
 /* data_ov004_021ea6c4: the step counts of the three game lessons, twice
  * (6, 8, 8, 6, 8, 8); the second copy is read here. */
 extern "C" u8 gLessonStepCounts[];
-extern "C" s32 GetTouchY(void *a);
+extern "C" s32 GetCurrentTouchY(void *a);
 /* Fixed-point division: (a << 12) / b, probably. */
 extern "C" s32 HwDivide64ThenConvert(s32 a, s32 b);
 extern "C" s32 GetCompanyListTop(void *p, s32 mode);
 extern "C" void FinishListScroll(void *p, void *obj);
 extern "C" void PlaySoundOnce(void *a, s32 b);
-extern "C" void StopSoundHandle_02005be0(void *a, s32 b);
+extern "C" void StopSoundPlayer(void *a, s32 b);
 extern "C" void InvokeWidgetCallback(void *obj);
-extern "C" s32 GetAbsoluteY(void *obj);
+extern "C" s32 GetDisplayObjectY(void *obj);
 extern "C" void ShowNumberSprites(void *p, void *obj, s32 a, s32 b, s32 c);
 extern "C" void DrawCachedRowLabel(void *a, s32 b, s32 c, const char *d, s32 e, s32 f, s32 g, s32 h);
 
@@ -109,7 +109,7 @@ extern "C" void UpdateListHandle(CompanyScene *s, Obj *obj)
     CompanySprite *handle = (CompanySprite *)obj;
     u8 room = gCompanyRoom;
     if (s->dragging == 1) {
-        H(handle->y) = (u16)(GetTouchY(gTouchInput) - H(s->dragTouchY) + H(s->dragHandleY));
+        H(handle->y) = (u16)(GetCurrentTouchY(gTouchInput) - H(s->dragTouchY) + H(s->dragHandleY));
         s32 y = handle->y;
         if (y < HANDLE_TOP) {
             H(handle->y) = HANDLE_TOP;
@@ -134,12 +134,12 @@ extern "C" void UpdateListHandle(CompanyScene *s, Obj *obj)
         } else if (listY >= SCROLL_UP_Y) {
             SET_TILT(s, 2);
         } else {
-            StopSoundHandle_02005be0(s->base.sounds[1], 0);
+            StopSoundPlayer(s->base.sounds[1], 0);
         }
         InvokeWidgetCallback(&s->widgets[0]);
     } else {
         s32 top = GetCompanyListTop(s, room);
-        s32 d = (top << 5) - GetAbsoluteY(&s->widgets[0]) - 4;
+        s32 d = (top << 5) - GetDisplayObjectY(&s->widgets[0]) - 4;
         u8 lastTop = s->listLastTop;
         s32 scale = 0;
         if (lastTop != 0) {
@@ -155,7 +155,7 @@ extern "C" void UpdateListHandle(CompanyScene *s, Obj *obj)
     u8 room2 = gCompanyRoom;
     u8 lesson = gCompanyLesson;
     if (room2 == COMPANY_ROOM_STEPS) {
-        if (GetAbsoluteY(&s->widgets[0]) > REST_Y && s->unknown2B4C != EDGE_ABOVE) {
+        if (GetDisplayObjectY(&s->widgets[0]) > REST_Y && s->unknown2B4C != EDGE_ABOVE) {
             if (first != 0) {
                 if (s->stepRowsLeft >= -1) {
                     ShowNumberSprites(s, &s->stepSprites[0], first, 0, 1);
@@ -165,7 +165,7 @@ extern "C" void UpdateListHandle(CompanyScene *s, Obj *obj)
                 }
             }
             s->unknown2B4C = EDGE_ABOVE;
-        } else if (GetAbsoluteY(&s->widgets[0]) <= REST_Y && s->unknown2B4C != EDGE_BELOW) {
+        } else if (GetDisplayObjectY(&s->widgets[0]) <= REST_Y && s->unknown2B4C != EDGE_BELOW) {
             if (first != steps[lesson] - ROWS_SHOWN) {
                 if (s->stepRowsLeft >= ROWS_SHOWN) {
                     ShowNumberSprites(s, &s->stepSprites[5], first + 5, 0, 1);

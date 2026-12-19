@@ -2,7 +2,7 @@
 #define LayOutFinalStageTiles ov002_021e6104_usa_AnimateMenuTileExit
 #define gShopStageTileLayout target_021f1d4c
 #define MoveDisplayObjectTo target_0200f084
-#define StartMenuTileExitAnimation target_021e6364
+#define DropStageTile target_021e6364
 #define PushShownMotionKeyframe target_0200d75c
 #define PushMotionKeyframe target_0200d78c
 #define ClearMotion target_0200d814
@@ -21,7 +21,7 @@ extern int gShopSlot;
 void ClearMotion(u8 *), PushShownMotionKeyframe(u8 *, int, int, int, int, int),
     PushMotionKeyframe(u8 *, int, int, int, int, int, int),
     MoveDisplayObjectTo(MenuSprite *, int, int, int, int),
-    StartMenuTileExitAnimation(ShopScene *, MenuSprite *), SetControlVisibility(MenuSprite *, int);
+    DropStageTile(ShopScene *, MenuSprite *), SetControlVisibility(MenuSprite *, int);
 }
 
 /* Lays the stage tiles out again when stages 18-21 appear (called by
@@ -33,7 +33,7 @@ void ClearMotion(u8 *), PushShownMotionKeyframe(u8 *, int, int, int, int, int),
  * 0-17 with their marks, tiles 23 and 24 and the highlight
  * (stageTiles[22], on gShopSlot's place) move to their places in the
  * layout table; tiles 18-21, their marks and tile 25 start their
- * StartMenuTileExitAnimation. The highlight is hidden. */
+ * DropStageTile. The highlight is hidden. */
 extern "C" void LayOutFinalStageTiles(ShopScene *scene) {
   scene->base.control.flags |= SCENE_CONTROL_LOCKED;
   ((u8 *)&scene->pageWidget)[0xBC] = 0;
@@ -64,9 +64,9 @@ extern "C" void LayOutFinalStageTiles(ShopScene *scene) {
     MoveDisplayObjectTo(&scene->stageTiles[i], gShopStageTileLayout[i].x,
                                     gShopStageTileLayout[i].y, 16, 1);
   for (int i = 18; i <= 21; i++) {
-    StartMenuTileExitAnimation(scene, &scene->stageTiles[i]);
-    StartMenuTileExitAnimation(scene, &scene->stageMarks[i]);
+    DropStageTile(scene, &scene->stageTiles[i]);
+    DropStageTile(scene, &scene->stageMarks[i]);
   }
-  StartMenuTileExitAnimation(scene, &scene->stageTiles[25]);
+  DropStageTile(scene, &scene->stageTiles[25]);
   SetControlVisibility(&scene->stageTiles[22], 0);
 }

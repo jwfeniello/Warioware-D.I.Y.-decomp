@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenMakerNameEntry ov008_021e1a78_usa_OpenTextEditorMode
 #define SetControlVisibility target_0200ea20
-#define JumpObjectMotionForward target_0200e4a4
+#define JumpObjectMotionToForwardEnd target_0200e4a4
 #define SetMotionReverse target_0200ee2c
 #define gNoCallback target_020bfc00
 #define gMessageBank target_021a2760
@@ -10,7 +10,7 @@
 #define LoadMakerNameEntryBackgrounds target_021e2ea0
 #define ResetKeyboardResult target_0203b330
 #define SetKeyboardPage target_0203b2b8
-#define SetKeyboardTypedText target_0203b390
+#define SetKeyboardOriginalText target_0203b390
 #define ShowKeyboardRandomButton target_0203cd4c
 #define PickRandomMessageFromBank29 target_0203a4c8
 #define PickRandomMessageFromBank30 target_0203a588
@@ -25,8 +25,8 @@ extern u8 gMessageBank[];
 extern u8 gSaveManagerHigh[];
 int GetMessageString(u8 *, int);
 void LoadMakerNameEntryBackgrounds(MakerMatic *), SetControlVisibility(void *, int),
-    JumpObjectMotionForward(void *), SetMotionReverse(void *, int), ResetKeyboardResult(Keyboard *),
-    SetKeyboardPage(Keyboard *, int), SetKeyboardTypedText(Keyboard *, u8 *),
+    JumpObjectMotionToForwardEnd(void *), SetMotionReverse(void *, int), ResetKeyboardResult(Keyboard *),
+    SetKeyboardPage(Keyboard *, int), SetKeyboardOriginalText(Keyboard *, u8 *),
     ShowKeyboardRandomButton(Keyboard *, int), PickRandomMessageFromBank29(), PickRandomMessageFromBank30(),
     PickRandomComicTitle(), DrawPromptTextLayer(MakerMatic *, CanvasSurface *, int);
 }
@@ -50,8 +50,8 @@ extern "C" void OpenMakerNameEntry(MakerMatic *scene) {
   SetControlVisibility(&scene->lengthList, 0);
   SetControlVisibility(&scene->shortList, 0);
   SetControlVisibility(&scene->longList, 0);
-  JumpObjectMotionForward(&scene->slotButtons[MAKERMATIC_SLOT_OK]);
-  JumpObjectMotionForward(&scene->slotButtons[MAKERMATIC_SLOT_CANCEL]);
+  JumpObjectMotionToForwardEnd(&scene->slotButtons[MAKERMATIC_SLOT_OK]);
+  JumpObjectMotionToForwardEnd(&scene->slotButtons[MAKERMATIC_SLOT_CANCEL]);
   SetControlVisibility(&scene->slotButtons[MAKERMATIC_SLOT_NEW], 0);
   SetControlVisibility(&scene->slotButtons[MAKERMATIC_SLOT_EDIT], 0);
   scene->lengthList.done = gNoCallback;
@@ -60,7 +60,7 @@ extern "C" void OpenMakerNameEntry(MakerMatic *scene) {
   SetKeyboardPage(&scene->keyboard, KEYBOARD_LAYOUT_FULL);
   u8 *creation = *(u8 **)(gSaveManagerHigh + HIGH_WRITE_RECORD);
   creation[CREATION_TITLE_END] = 0;
-  SetKeyboardTypedText(&scene->keyboard, creation + CREATION_TITLE);
+  SetKeyboardOriginalText(&scene->keyboard, creation + CREATION_TITLE);
   ShowKeyboardRandomButton(&scene->keyboard, 1);
   SetControlVisibility(&scene->keyboard, 1);
   SceneCallback onConfirm = gMakerMaticCallbacks[MAKERMATIC_CB_NAME_CONFIRM];
@@ -69,11 +69,11 @@ extern "C" void OpenMakerNameEntry(MakerMatic *scene) {
   SceneCallback onCancel = gMakerMaticCallbacks[MAKERMATIC_CB_NAME_CANCEL];
   onCancel.adjust -= SCENE_CALLBACK_ADJUST;
   scene->keyboard.onCancel = onCancel;
-  JumpObjectMotionForward(&scene->keyboard.okButton);
+  JumpObjectMotionToForwardEnd(&scene->keyboard.okButton);
   SetMotionReverse(&scene->keyboard.okButton, 1);
-  JumpObjectMotionForward(&scene->keyboard.cancelButton);
+  JumpObjectMotionToForwardEnd(&scene->keyboard.cancelButton);
   SetMotionReverse(&scene->keyboard.cancelButton, 1);
-  JumpObjectMotionForward(&scene->keyboard.randomButton);
+  JumpObjectMotionToForwardEnd(&scene->keyboard.randomButton);
   SetMotionReverse(&scene->keyboard.randomButton, 1);
   switch (gMakerMaticKind) {
   case MAKERMATIC_KIND_GAME:

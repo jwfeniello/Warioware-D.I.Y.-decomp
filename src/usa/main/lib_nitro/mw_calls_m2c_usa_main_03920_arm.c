@@ -9,6 +9,7 @@
 #define SendSoundCommand01 main_02095ea4_usa_m2c
 #define SendSoundCommand2 main_02095ec4_usa_m2c
 #define SendSoundCommand9 main_02095fac_usa_m2c
+#define PushCommand_impl target_020962ac
 #define SendSoundCommand6 target_0209623c
 #define SendSoundCommand7 target_02096264
 #define HaltForever target_02094ec0
@@ -20,7 +21,7 @@ typedef s32 M2C_UNK;
  HaltForever();
  SendSoundCommand6();
  SendSoundCommand7();
- target_020962ac();
+ PushCommand_impl();
 
 void SendCommand06(M2C_UNK arg0, M2C_UNK arg1) {
     SendSoundCommand6(arg0, 6, arg1, 2);
@@ -68,18 +69,18 @@ void SendCommand1A(M2C_UNK arg0, M2C_UNK arg1) {
 }
 
 void SendSoundCommand03(M2C_UNK arg0) {
-    target_020962ac(3, arg0, 0, 0, 0);
+    PushCommand_impl(3, arg0, 0, 0, 0);
 }
 
 void SendSoundCommand01(M2C_UNK arg0) {
-    target_020962ac(1, arg0, 0, 0, 0);
+    PushCommand_impl(1, arg0, 0, 0, 0);
 }
 
 void SendSoundCommand2(M2C_UNK arg0, M2C_UNK arg1, s32 arg2, s32 arg3) {
-    target_020962ac(2, arg0, arg1, arg2, arg3);
+    PushCommand_impl(2, arg0, arg1, arg2, arg3);
 }
 
 void SendSoundCommand9(M2C_UNK arg0, M2C_UNK arg1, s32 arg2) {
-    target_020962ac(9, arg0, arg1, arg2, 0);
+    PushCommand_impl(9, arg0, arg1, arg2, 0);
 }
 

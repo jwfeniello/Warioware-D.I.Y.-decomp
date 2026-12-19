@@ -9,7 +9,7 @@
 #define NNS_SndHeapLoadState target_0208dd2c
 #define NNS_SndArcLoadGroup target_0208dea0
 #define ShowButtonStateAndPlaySound target_02037bd4
-#define AnimatePromptTextFromTable target_02037cf8
+#define ShowTimedButtonHint target_02037cf8
 #define ApplyGraphicsSelection target_021f1dd4
 #define SaveCanvasUndoSnapshot target_021f1a80
 /* NAMES END */
@@ -39,7 +39,7 @@ extern "C" void ClearGraphicsCanvas(GraphicsEditor *editor,
     NNS_SndArcLoadGroup(6, *(u8 **)audio);
     ShowButtonStateAndPlaySound((u8 *)editor, (u8 *)button, 0, 1, 0);
     if (!IsGraphicsEditLocked((u8 *)editor)) {
-      AnimatePromptTextFromTable((u8 *)editor, (u8 *)button, 0, 0);
+      ShowTimedButtonHint((u8 *)editor, (u8 *)button, 0, 0);
       ApplyGraphicsSelection((u8 *)editor);
       FinishGraphicsToolStep_021f4ea4((u8 *)editor);
       editor->toolStep = 0;

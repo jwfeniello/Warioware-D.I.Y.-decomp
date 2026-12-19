@@ -12,11 +12,11 @@
 #define IsEditedPatternLocked target_021ec084
 #define FillCanvas target_01ff8398
 #define PlaySoundEffect target_02005ba4
-#define StopSoundHandle_02005be0 target_02005be0
+#define StopSoundPlayer target_02005be0
 #define SetMotionReverse target_0200ee2c
 #define SetEntryAnimation target_02011960
 #define QueueTileLayerUpload target_020168f8
-#define SetPromptTextImmediate target_02039814
+#define ShowBarTextThenDefault target_02039814
 #define SetMusicSettingSpriteFrame107 target_021eae58
 #define SetMusicSettingSpriteFrame10C target_021eaeac
 #define UpdateNoteSelectionHighlight_021eaf3c target_021eaf3c
@@ -32,13 +32,13 @@ typedef signed char s8;
 
 FillCanvas();
 PlaySoundEffect();
-StopSoundHandle_02005be0();
+StopSoundPlayer();
 SetSpriteAnimationIndex();
 SetControlVisibility();
 SetMotionReverse();
 SetEntryAnimation();
 QueueTileLayerUpload();
-SetPromptTextImmediate();
+ShowBarTextThenDefault();
 target_021ea0ec();
 SetMusicSettingSpriteFrame107();
 SetMusicSettingSpriteFrame10C();
@@ -55,7 +55,7 @@ s32 IsEditedPatternLocked();
  * edited track's icon (panelWidgets[4]). */
 void ShowEditorPromptMessage(NoteEditor *editor) {
     PlaySoundEffect(&editor->soundEffects, 6);
-    SetPromptTextImmediate(editor, GetMessageString(gMessageBank, 0x130063));
+    ShowBarTextThenDefault(editor, GetMessageString(gMessageBank, 0x130063));
     target_021ea0ec(editor);
     SetSpriteAnimationIndex(editor->panelWidgets[4].image, (s16)((gMusicEditTrack * 3) + 0x114));
 }
@@ -66,7 +66,7 @@ void ShowEditorPromptMessage(NoteEditor *editor) {
  * highlight, resets imageBuffer and object2BE6C and sets the selection state
  * to NOTE_SELECT_CLEARED. */
 void ClearScoreSelection(NoteEditor *editor) {
-    StopSoundHandle_02005be0(&editor->sound23484, 0);
+    StopSoundPlayer(&editor->sound23484, 0);
     editor->selectTrack = -1;
     editor->selectFirstStep = 0;
     editor->selectEndStep = 0;

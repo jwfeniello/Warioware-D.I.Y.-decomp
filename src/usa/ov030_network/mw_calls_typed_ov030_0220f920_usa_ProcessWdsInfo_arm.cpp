@@ -1,7 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ProcessWdsInfo ov030_0220f920_usa_ProcessWdsInfo
 #define MemCopyAsm target_020956d8
+#define WDS_End target_0220f630
 #define OS_GetTick target_02094654
+#define WDS_Initialize target_0220f598
+#define WDS_StartScan target_0220f670
+#define WDS_EndScan target_0220f738
+#define WDS_GetApInfoAll target_0220f80c
 #define UnsignedLongLongDivide target_020b3f00
 /* NAMES END */
 typedef unsigned char u8;
@@ -15,9 +20,9 @@ extern "C" {
 extern Globals target_02252738;
 extern char target_0220fd04[], target_0220fd18[], target_0220fd2c[],
     target_0220fd40[], target_0220fd54[];
-int target_0220f598(void *, char *, int, int), target_0220f670(char *),
-    target_0220f738(char *), target_0220f80c(void *), target_0220fcd0(void *),
-    target_0220f630(char *);
+int WDS_Initialize(void *, char *, int, int), WDS_StartScan(char *),
+    WDS_EndScan(char *), WDS_GetApInfoAll(void *), target_0220fcd0(void *),
+    WDS_End(char *);
 u64 OS_GetTick(), UnsignedLongLongDivide(u64, u64);
 void MemCopyAsm(void *, void *, int);
 }
@@ -32,13 +37,13 @@ extern "C" int ProcessWdsInfo() {
   switch (target_02252738.step) {
   case 0:
     target_02252738.step = 1;
-    if (target_0220f598(target_02252738.context, target_0220fd04, 0,
+    if (WDS_Initialize(target_02252738.context, target_0220fd04, 0,
                         *(int *)(target_02252738.state + 0x790)))
       target_02252738.step = 11;
     break;
   case 2:
     target_02252738.step = 3;
-    if (!target_0220f670(target_0220fd18)) {
+    if (!WDS_StartScan(target_0220fd18)) {
       if (!*(u64 *)(target_02252738.state + 4))
         *(u64 *)(target_02252738.state + 4) = OS_GetTick();
     } else
@@ -54,11 +59,11 @@ extern "C" int ProcessWdsInfo() {
     break;
   case 5:
     target_02252738.step = 6;
-    if (target_0220f738(target_0220fd2c))
+    if (WDS_EndScan(target_0220fd2c))
       target_02252738.step = 10;
     break;
   case 7: {
-    if (target_0220f80c(target_02252738.state + 12))
+    if (WDS_GetApInfoAll(target_02252738.state + 12))
       target_02252738.step = 10;
     i = 0;
     best = 0;
@@ -75,7 +80,7 @@ extern "C" int ProcessWdsInfo() {
       }
     }
     target_02252738.step = 8;
-    if (target_0220f630(target_0220fd40))
+    if (WDS_End(target_0220fd40))
       target_02252738.step = 11;
     break;
   }
@@ -100,7 +105,7 @@ extern "C" int ProcessWdsInfo() {
     break;
   case 10:
     target_02252738.step = 8;
-    if (target_0220f630(target_0220fd54))
+    if (WDS_End(target_0220fd54))
       target_02252738.step = 11;
     break;
   case 11:

@@ -58,7 +58,7 @@ extern "C" {
  * advances (gPlayTempo << 12) / 120 per frame, so every phase of a round
  * gets shorter as it rises. The round selectors raise it and clamp it
  * (ClampInt_021e4fac) to 120..220, 120..240, 120..260 or 120..300;
- * SetSceneTimerFields copies it into the runtime and SetPlayMusicTempo into
+ * SetRuntimeTempo copies it into the runtime and SetPlayMusicTempo into
  * both music players. */
 extern int gPlayTempo;
 /* What kind of session this is (enum PlayMode). */
@@ -261,7 +261,7 @@ enum PlayStep {
  * The object at MicrogamePlay.rounds (0x814 bytes). SelectNextRoundEntry
  * clears the three flags, then the selector for the session (SelectSet1Round
  * and its relatives) picks the next microgame, sets the flags and changes
- * gPlayTempo. ResetRecordBuffer_021e4e04 resets it. */
+ * gPlayTempo. ResetPlayRoundList resets it. */
 typedef struct PlayRoundEntry {
     unsigned short kind;           /* enum PlayRoundKind */
     unsigned short id;
@@ -515,8 +515,8 @@ typedef struct MicrogamePlay {
     unsigned char pad59[0x24C8 - 0x59];
     PlaySpriteSet sprites[4];                      /* 0x24C8 enum PlaySpriteSetIndex */
     CanvasSurface surfaces[4];                     /* 0x2508 [2] the BG canvas, [3] OBJ */
-    /* 0x25A8 DestructPaletteResource in the destructor. [0] and [1] are the BG and
-     * OBJ palettes (LoadPaletteResourceAt). */
+    /* 0x25A8 DestructPalette in the destructor. [0] and [1] are the BG and
+     * OBJ palettes (CopyPalette). */
     unsigned char resources[6][0xC];
     unsigned char bgResources[3][0x14];            /* 0x25F0 DestructImageBufferC; [2] feeds the BGs */
     PlayList list262C;                             /* 0x262C */
@@ -667,7 +667,7 @@ MICROGAME_PLAY_CHECK(sizeof(MicrogamePlay) == 0x422EC);
 #ifdef __cplusplus
 /* The virtual slots of the scene. Slots 0-44 come from the scene and widget
  * list base classes; 43-78 are the hooks a stage (ov021-ov026) overrides. In
- * ov020's own vtable (data_ov020_021e7c5c) every hook is empty except
+ * ov020's own vtable (gMicrogamePlayVtable) every hook is empty except
  * introDone (time >= 600 ticks), sessionIntroDone (time >= 240 ticks),
  * startIntro and onSessionStart (both StartPlaySession). The `time`
  * argument is the phase time in 20.12 ticks. */

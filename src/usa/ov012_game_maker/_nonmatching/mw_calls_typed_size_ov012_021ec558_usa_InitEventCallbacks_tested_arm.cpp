@@ -18,6 +18,10 @@ extern "C" Callback target_021edcd0[];
 extern "C" Callback target_021ee190[];
 extern "C" Callback target_021ee910[];
 #define setCallback(d,s,adj) ((d)->functionAddress=(s)->functionAddress,(d)->encodedThisAdjustment=(s)->encodedThisAdjustment+(adj))
+/* Static initializer of the overlay: stores the press and other handlers of
+ * the game maker's buttons in their layout records. They are members of the
+ * scene (entries of its handler table), so the compiler fills them in at
+ * start-up, with the adjustment of the control inside the scene. */
 extern "C" void __sinit_ov012_021ec558(){
 setCallback(&target_021ed7d0[3],&gMakerCallbacks[81],-112);
 setCallback(&target_021ed7d0[11],&gMakerCallbacks[98],-112);

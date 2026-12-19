@@ -7,7 +7,7 @@
 #define gPlaySet target_021a2c78
 #define gPlayRoundRule target_021a2c80
 #define GetThemeStageIndex target_021ec6dc
-#define CloseSceneFileAndWaitDevice target_0202c1a4
+#define FinishCreationLoad target_0202c1a4
 #define ResetPlaySettings target_021ec758
 #define gSaveWorkBuffer target_021a5d24
 #define gTutorialScript target_021cc990
@@ -20,10 +20,10 @@ typedef unsigned char u8;
 #include "wwdiy/shop.h"
 
 s32 RequestSceneMode();
-s32 CloseSceneFileAndWaitDevice();
+s32 FinishCreationLoad();
 s32 ResetPlaySettings();
 extern s32 gSaveManager;
-/* data_021a57bc: SaveRecord.stageScores (three u16 per stage). */
+/* StartStagePlay_bss_021a57bc: SaveRecord.stageScores (three u16 per stage). */
 extern unsigned short target_021a57bc[SHOP_STAGES][3];
 extern u8 gSaveStageThemes[SHOP_THEME_STAGES];
 /* data_021a5d24 = gSaveManager + 0x3000: SaveManager.workBuffers[0]. */
@@ -56,7 +56,7 @@ void StartStagePlay(ShopScene *scene) {
     u32 rule;
     u8 theme;
 
-    CloseSceneFileAndWaitDevice(&gSaveManager, &gSaveWorkBuffer);
+    FinishCreationLoad(&gSaveManager, &gSaveWorkBuffer);
     /* kind != 1, written as two tests (a switch on the kind in the
      * original, probably). */
     if ((gShopKind == 0) || (gShopKind != 1)) {

@@ -2,6 +2,7 @@
 #define WaitForPendingIrqWork main_0209b618_usa_ast
 #define OS_GetIrqDisableFlag target_02094bc4
 #define OS_GetProcMode target_02094bd0
+#define PXIi_HandlerRecvFifoNotEmpty target_0209725c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -12,7 +13,7 @@ extern s32 target_021d66e8;
 extern u16 target_021d66cc;
 s32 OS_GetIrqDisableFlag();
 s32 OS_GetProcMode(void);
-void target_0209725c(void);
+void PXIi_HandlerRecvFifoNotEmpty(void);
 
 void WaitForPendingIrqWork(void)
 {
@@ -34,7 +35,7 @@ void WaitForPendingIrqWork(void)
     else
     {
       block_8:
-      target_0209725c();
+      PXIi_HandlerRecvFifoNotEmpty();
 
     }
   }

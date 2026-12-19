@@ -1,25 +1,19 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ClearKeyboardTypedText main_0203ca54_usa_typed
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/menu_ui.h"
 
-void  ClearKeyboardTypedText(void *a1)
-{
-  int v1; 
-  int i; 
-  char *v3; 
+/* Empties the keyboard's text and puts the cursor on the first cell. The
+ * text it was opened with (`original`) stays, unlike in ClearKeyboardText. */
+void ClearKeyboardTypedText(Keyboard *keyboard) {
+    int cell = 0;
+    int byte;
 
-  v1 = 0;
-  *((u32 *)a1 + 11575) = 0;
-  do
-  {
-    for ( i = 0; i < 3; ++i )
-    {
-      v3 = (char *)a1 + 3 * v1 + i + 45056;
-      v3[1248] = 0;
-    }
-    ++v1;
-  }
-  while ( v1 < 36 );
+    keyboard->cursorIndex = 0;
+    do {
+        for (byte = 0; byte < KEYBOARD_CELL_BYTES; ++byte) {
+            keyboard->text[cell][byte] = 0;
+        }
+        ++cell;
+    } while (cell < KEYBOARD_CELLS);
 }
-

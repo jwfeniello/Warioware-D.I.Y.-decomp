@@ -3,6 +3,18 @@
 #define TransposeGeneratedNotes target_021fa330
 #define CopyPresetDrums target_021fa2ac
 #define gRandom target_01ffe200
+#define ComposeGeneratedSong_data_02200bf0 target_02200bf0
+#define ComposeGeneratedSong_data_0220056c target_0220056c
+#define ComposeGeneratedSong_data_02200570 target_02200570
+#define ComposeGeneratedSong_data_02200580 target_02200580
+#define ComposeGeneratedSong_data_02200578 target_02200578
+#define ComposeGeneratedSong_data_022004b8 target_022004b8
+#define ComposeGeneratedSong_data_022004d0 target_022004d0
+#define ComposeGeneratedSong_data_02200488 target_02200488
+#define ComposeGeneratedSong_data_022004a0 target_022004a0
+#define ComposeGeneratedSong_data_0220c4fc target_0220c4fc
+#define ComposeGeneratedSong_data_0220c4f0 target_0220c4f0
+#define ComposeGeneratedSong_data_0220c4e4 target_0220c4e4
 #define NextMicrogameRandomValue target_01ff8024
 #define GenerateChordSequence_021f9a60 target_021f9a60
 #define ChooseGeneratedRhythmPatterns target_021f9c64
@@ -17,15 +29,15 @@ typedef signed char s8;
 #include "wwdiy/music_editor.h"
 extern "C" {
 extern u8 gRandom[]; /* random number state */
-extern GeneratorChord target_02200bf0[GENERATOR_STYLES][7]; /* 7 chords per style */
-extern u8 target_0220056c[];              /* preset groups (of 3) per level */
-extern u8 target_02200570[], target_02200580[]; /* instrument of track 0 / 1 per style */
-extern u8 target_02200578[];              /* drum kit per style */
-extern GeneratorPhrase *target_022004b8[];
-extern GeneratorRhythm *target_022004d0[], *target_02200488[];
-extern GeneratorDrumPattern *target_022004a0[];
-extern GeneratorPreset *target_0220c4fc[], *target_0220c4f0[];
-extern GeneratorRhythmPreset *target_0220c4e4[];
+extern GeneratorChord ComposeGeneratedSong_data_02200bf0[GENERATOR_STYLES][7]; /* 7 chords per style */
+extern u8 ComposeGeneratedSong_data_0220056c[];              /* preset groups (of 3) per level */
+extern u8 ComposeGeneratedSong_data_02200570[], ComposeGeneratedSong_data_02200580[]; /* instrument of track 0 / 1 per style */
+extern u8 ComposeGeneratedSong_data_02200578[];              /* drum kit per style */
+extern GeneratorPhrase *ComposeGeneratedSong_data_022004b8[];
+extern GeneratorRhythm *ComposeGeneratedSong_data_022004d0[], *ComposeGeneratedSong_data_02200488[];
+extern GeneratorDrumPattern *ComposeGeneratedSong_data_022004a0[];
+extern GeneratorPreset *ComposeGeneratedSong_data_0220c4fc[], *ComposeGeneratedSong_data_0220c4f0[];
+extern GeneratorRhythmPreset *ComposeGeneratedSong_data_0220c4e4[];
 unsigned NextMicrogameRandomValue(void *);
 void GenerateChordSequence_021f9a60(SongGeneratorPanel *),
     ChooseGeneratedRhythmPatterns(SongGeneratorPanel *),
@@ -91,20 +103,20 @@ extern "C" void ComposeGeneratedSong(SongGeneratorPanel *panel, MusicPattern *pa
     break;
   }
   if (panel->style != GENERATOR_STYLE_PRESET) {
-    panel->chordTable = target_02200bf0[panel->style];
-    panel->phraseTable = target_022004b8[panel->style];
-    panel->melodyRhythmTable = target_022004d0[panel->style];
-    panel->bassRhythmTable = target_02200488[panel->style];
-    panel->drumTable = target_022004a0[panel->style];
+    panel->chordTable = ComposeGeneratedSong_data_02200bf0[panel->style];
+    panel->phraseTable = ComposeGeneratedSong_data_022004b8[panel->style];
+    panel->melodyRhythmTable = ComposeGeneratedSong_data_022004d0[panel->style];
+    panel->bassRhythmTable = ComposeGeneratedSong_data_02200488[panel->style];
+    panel->drumTable = ComposeGeneratedSong_data_022004a0[panel->style];
     GenerateChordSequence_021f9a60(panel);
     ChooseGeneratedRhythmPatterns(panel);
     GenerateSongMelody(panel, patterns);
     GenerateSongBass(panel, patterns);
   } else {
-    panel->melodyPresets = target_0220c4fc[level];
-    panel->bassPresets = target_0220c4f0[level];
-    panel->rhythmPresets = target_0220c4e4[level];
-    panel->melodyRhythms[0] = NEXT_RANDOM() % (target_0220056c[level] * 3);
+    panel->melodyPresets = ComposeGeneratedSong_data_0220c4fc[level];
+    panel->bassPresets = ComposeGeneratedSong_data_0220c4f0[level];
+    panel->rhythmPresets = ComposeGeneratedSong_data_0220c4e4[level];
+    panel->melodyRhythms[0] = NEXT_RANDOM() % (ComposeGeneratedSong_data_0220056c[level] * 3);
     panel->accompaniment = panel->melodyRhythms[0] / 3 * 3 + NEXT_RANDOM() % 3;
     CopyPresetMelody(panel, patterns);
     CopyPresetBass(panel, patterns);
@@ -150,9 +162,9 @@ extern "C" void ComposeGeneratedSong(SongGeneratorPanel *panel, MusicPattern *pa
       pattern->volume[0] = 3;
       pattern->volume[1] = 3;
       pattern->volume[MUSIC_RHYTHM_TRACK] = 3;
-      pattern->instrument[0] = target_02200570[panel->style];
-      pattern->instrument[1] = target_02200580[panel->style];
-      pattern->drum_kit = target_02200578[panel->style];
+      pattern->instrument[0] = ComposeGeneratedSong_data_02200570[panel->style];
+      pattern->instrument[1] = ComposeGeneratedSong_data_02200580[panel->style];
+      pattern->drum_kit = ComposeGeneratedSong_data_02200578[panel->style];
     }
     panel->chordTable = 0;
     panel->melodyRhythmTable = 0;

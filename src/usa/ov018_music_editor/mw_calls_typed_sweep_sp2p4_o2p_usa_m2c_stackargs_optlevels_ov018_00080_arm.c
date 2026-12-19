@@ -4,7 +4,7 @@
 #define SetEntryAnimation target_02011960
 #define InitTempoTiming target_020346e8
 #define UpdatePlayheadSprites target_021eb160
-#define MuteSoundChannels target_021ebda8
+#define StopNoteEditorVoices target_021ebda8
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -15,7 +15,7 @@ void SetControlVisibility(void *, s32);
 void SetEntryAnimation(void *, s32, s32);
 void InitTempoTiming(void *, s32);
 void UpdatePlayheadSprites(void *);
-void MuteSoundChannels(void *);
+void StopNoteEditorVoices(void *);
 
 /* Stops playback: clears playState, resets the timing to step 0, resets
  * overview[2] (sets bit 2 of its motionFlags and its imageFC to 1.0),
@@ -37,5 +37,5 @@ void StopSongPlayback(NoteEditor *editor) {
         SetControlVisibility(&editor->overview[i + 44], 0);
         i += 1;
     } while (i < 5);
-    MuteSoundChannels(editor);
+    StopNoteEditorVoices(editor);
 }

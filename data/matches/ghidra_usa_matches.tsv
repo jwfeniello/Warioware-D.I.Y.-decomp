@@ -50,7 +50,7 @@ usa	ov028	func_ov028_021df270	0x21df270	arm	228	ov028_021df270_usa_ghidra
 usa	ov028	func_ov028_021df840	0x21df840	arm	64	ov028_021df840_usa_ghidra
 usa	ov030	func_ov030_0220e770	0x220e770	arm	36	ov030_0220e770_usa_ghidra
 usa	ov030	func_ov030_022139f4	0x22139f4	arm	152	ov030_022139f4_usa_ghidra
-usa	ov030	func_ov030_02211974	0x2211974	arm	180	ov030_02211974_usa_ghidra
+usa	ov030	DWC_Http_Destroy	0x2211974	arm	180	ov030_02211974_usa_ghidra
 usa	ov030	func_ov030_0223ae54	0x223ae54	arm	52	ov030_0223ae54_usa_ghidra
 usa	ov030	func_ov030_02230c90	0x2230c90	arm	52	ov030_02230c90_usa_ghidra
 usa	ov030	func_ov030_02231f78	0x2231f78	arm	52	ov030_02231f78_usa_ghidra

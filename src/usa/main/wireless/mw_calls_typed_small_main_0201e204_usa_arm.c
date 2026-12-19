@@ -1,279 +1,269 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CountActiveChannels main_0201e204_usa_call
-#define ResetChannelPacketState main_0201e9c0_usa_body
-#define ResetChannelState main_0201eb10_usa_call
-#define ResetChannelEntry main_0201eb48_usa_call
-#define PollChannelReadyState main_0201efdc_usa_call
-#define CheckWirelessStatusStep main_0201f540_usa_call
-#define ChannelStepState1A main_0201f574_usa_call
-#define ChannelStepState1B main_0201f5a8_usa_call
-#define ChannelStepState1C main_0201f5dc_usa_call
-#define ChannelStepState1D main_0201f610_usa_call
-#define ChannelStepState5A main_0201f80c_usa_call
-#define StartChannelStepState5 main_0201f948_usa_call
-#define ChannelStepState5B main_0201fa38_usa_call
-#define ReturnZero_0201fa6c main_0201fa6c_usa
-#define RequestChannelStateOrFail main_0201fa74_usa_call
-#define ReturnZero_0201fab0 main_0201fab0_usa_call
-#define ChannelStepState5C main_0201fab8_usa_call
-#define ChannelStepState5D main_0201faec_usa_call
-#define ChannelStepState5E main_0201fba0_usa_call
-#define OnChannelStepResult main_0201fbf0_usa_call
+#define CountMpConnections main_0201e204_usa_call
+#define ResetMpParentParam main_0201e9c0_usa_body
+#define ResetMpConnections main_0201eb10_usa_call
+#define ResetMpToIdle main_0201eb48_usa_call
+#define ResetMpHardware main_0201efdc_usa_call
+#define MpStepFinishWm main_0201f540_usa_call
+#define MpStepEnable main_0201f574_usa_call
+#define MpStepDisable main_0201f5a8_usa_call
+#define MpStepPowerOn main_0201f5dc_usa_call
+#define MpStepPowerOff main_0201f610_usa_call
+#define MpStepEndScan main_0201f80c_usa_call
+#define MpStepDisconnect main_0201f948_usa_call
+#define MpStepEndChildMp main_0201fa38_usa_call
+#define MpStepDropChannel main_0201fa6c_usa
+#define MpStepSetParentParameter main_0201fa74_usa_call
+#define MpStepDropParentParameter main_0201fab0_usa_call
+#define MpStepStartParent main_0201fab8_usa_call
+#define MpStepEndParent main_0201faec_usa_call
+#define MpStepEndParentMp main_0201fba0_usa_call
+#define HandleResetResult main_0201fbf0_usa_call
 #define RaiseMpError target_0201ef74
-#define ResetChannelSlots target_0201a040
+#define IsMpAidConnected target_0201f214
 #define ClearMpConnections target_0201e980
+#define ResetChannelSlots target_0201a040
 #define WM_EndMP target_0209fa44
-#define ResetChannelFlags target_0201ea30
-#define GetChannelSlotState target_0201f214
+#define ResetMpChildState target_0201ea30
+#define WM_Reset target_0209f018
 #define WM_Finish target_0209dff0
-#define CallWithZeroFlag target_0209ee5c
-#define SendWmCommand4 target_0209eed0
-#define SendWmCommand5 target_0209ef10
-#define SendWmCommand6 target_0209ef50
-#define WirelessStartWithCallback target_0209f018
-#define WM_SetParentParameter target_0209f090
-#define CallWithOneFlag target_0209f218
-#define SendWmCommand9 target_0209f228
-#define SendWmCommand11_0209f4a4 target_0209f4a4
+#define WM_Enable target_0209ee5c
+#define Wireless_OnEnable target_0201ff84
+#define WM_Disable target_0209eed0
+#define Wireless_OnDisable target_0201ffd8
+#define WM_PowerOn target_0209ef10
+#define Wireless_OnPowerOn target_0202002c
+#define WM_PowerOff target_0209ef50
+#define Wireless_OnPowerOff target_020200b0
+#define WM_EndScan target_0209f4a4
+#define Wireless_OnEndScan target_020202e0
 #define WM_Disconnect target_0209f5b0
+#define Wireless_OnDisconnect target_020205f4
+#define Wireless_OnChildEndMp target_020205a0
+#define WM_SetParentParameter target_0209f090
+#define Wireless_OnSetParentParameter target_02020648
+#define WM_StartParent target_0209f218
+#define Wireless_OnStartParent target_0202069c
+#define WM_EndParent target_0209f228
+#define Wireless_OnEndParent target_02020790
+#define Wireless_OnParentEndMp target_02020874
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/multiplayer_calls.h"
 
-extern int ResetChannelSlots();
-extern int ClearMpConnections();
-extern int target_0201e9c0();
-extern int ResetChannelFlags();
-extern int RaiseMpError();
-extern int GetChannelSlotState();
-extern int WM_Finish();
-extern int CallWithZeroFlag();
-extern int SendWmCommand4();
-extern int SendWmCommand5();
-extern int SendWmCommand6();
-extern int WirelessStartWithCallback();
-extern int WM_SetParentParameter();
-extern int CallWithOneFlag();
-extern int SendWmCommand9();
-extern int SendWmCommand11_0209f4a4();
-extern int WM_Disconnect();
-extern int WM_EndMP();
+int IsMpAidConnected(MpMgr *session, unsigned aid);
 
-int  CountActiveChannels(int a1)
+/* The number of connected systems, this DS included. */
+int CountMpConnections(MpMgr *session)
 {
-  int v1;
-  unsigned int i;
-  int v4;
+  int count = 0;
+  unsigned int aid;
 
-  v1 = 0;
-  for ( i = 0; i < 0x10; ++i )
-  {
-    v4 = GetChannelSlotState(a1, i);
-    if ( v4 != 0 )
-      ++v1;
+  for (aid = 0; aid < MP_MAX_PEERS; ++aid) {
+    if (IsMpAidConnected(session, aid) != 0)
+      ++count;
   }
-  return v1;
+  return count;
 }
 
-u32 ResetChannelPacketState(u32 arg0)
+/* Parent: clears WM's parent parameters and what belongs to them: no new
+ * children, new game info to send, no channel measured. */
+void ResetMpParentParam(MpMgr *session)
 {
-    u32 v0 = *(volatile u32 *)((arg0 + 0x1000u) + 0xa5cu);
-    *(volatile u32 *)v0 = 0u;
-    *(volatile u16 *)(v0 + 4u) = 0u;
-    *(volatile u32 *)(v0 + 8u) = 0u;
-    *(volatile u16 *)(v0 + 0xcu) = 0u;
-    *(volatile u16 *)(v0 + 0xeu) = 0u;
-    *(volatile u16 *)(v0 + 0x10u) = 0u;
-    *(volatile u16 *)(v0 + 0x12u) = 0u;
-    *(volatile u16 *)(v0 + 0x14u) = 0u;
-    *(volatile u16 *)(v0 + 0x18u) = 0u;
-    *(volatile u16 *)(v0 + 0x32u) = 0u;
-    *(volatile u16 *)(v0 + 0x34u) = 0u;
-    *(volatile u16 *)(v0 + 0x36u) = 0u;
-    u32 v13 = *(volatile u8 *)((arg0 + 0x1000u) + 0xa60u);
-    *(volatile u8 *)((arg0 + 0x1000u) + 0xa61u) = v13;
-    *(volatile u8 *)((arg0 + 0x1000u) + 0xa62u) = 0u;
-    *(volatile u8 *)((arg0 + 0x1000u) + 0xb44u) = 1u;
-    *(volatile u8 *)((arg0 + 0x1000u) + 0xb45u) = 0u;
-    *(volatile u8 *)((arg0 + 0x1000u) + 0xb46u) = 0u;
-    *(volatile u8 *)((arg0 + 0x1000u) + 0xb47u) = 0u;
-    *(volatile u16 *)((arg0 + 0x1b00u) + 0x48u) = 0u;
-    *(volatile u16 *)((arg0 + 0x1b00u) + 0x4au) = 0u;
-    *(volatile u8 *)((arg0 + 0x1000u) + 0xb4cu) = 0u;
-    return (arg0 + 0x1b00u);
+  MpParentParam *param = (MpParentParam *)session->parentParam;
+
+  param->userGameInfo = 0;
+  param->userGameInfoLength = 0;
+  param->ggid = 0;
+  param->tgid = 0;
+  param->entryFlag = 0;
+  param->maxEntry = 0;
+  param->multiBootFlag = 0;
+  param->keySharing = 0;
+  param->beaconPeriod = 0;
+  param->channel = 0;
+  param->parentMaxSize = 0;
+  param->childMaxSize = 0;
+  session->acceptingChildren = session->field1A60;
+  session->entryChanged = 0;
+  session->gameInfoChanged = 1;
+  session->gameInfoSetBusy = 0;
+  session->gameInfoSetDone = 0;
+  session->gameInfoSetRetry = 0;
+  session->bestBusyRatio = 0;
+  session->bestChannels = 0;
+  session->nextChannel = 0;
 }
 
-int  ResetChannelState(int a1)
+/* Forgets every connection before a new one is made; on reaching
+ * MP_STATE_IDLE again the rest is reset too (ResetMpToIdle). */
+void ResetMpConnections(MpMgr *session)
 {
-  *(u8 *)(a1 + 6088) = -1;
-  *(u8 *)(a1 + 6089) = -1;
-  ClearMpConnections(a1);
-  ResetChannelSlots(*(u32 *)(a1 + 5968));
-  *(u8 *)(a1 + 9154) = 1;
-  return a1 + 0x2000;
+  session->field17C8 = MP_AID_UNKNOWN;
+  session->field17C9 = MP_AID_UNKNOWN;
+  ClearMpConnections(session);
+  ResetChannelSlots(session->srMgr);
+  session->field23C2 = 1;
 }
 
-int  ResetChannelEntry(int a1)
+/* Forgets every connection, the parent parameters and the reconnecting and
+ * found parents: the session is idle again. */
+void ResetMpToIdle(MpMgr *session)
 {
-  *(u8 *)(a1 + 6088) = -1;
-  *(u8 *)(a1 + 6089) = -1;
-  ClearMpConnections(a1);
-  target_0201e9c0(a1);
-  ResetChannelFlags((u8 *)a1);
-  ResetChannelSlots(*(u32 *)(a1 + 5968));
-  *(u8 *)(a1 + 9154) = 0;
-  return a1 + 0x2000;
+  session->field17C8 = MP_AID_UNKNOWN;
+  session->field17C9 = MP_AID_UNKNOWN;
+  ClearMpConnections(session);
+  target_0201e9c0(session);                         /* ResetMpParentParam, above */
+  ResetMpChildState(session);
+  ResetChannelSlots(session->srMgr);
+  session->field23C2 = 0;
 }
 
-int  PollChannelReadyState(int a1)
+/* After an error: resets the wireless hardware, once
+ * (Wireless_OnReset hears of the end). */
+void ResetMpHardware(MpMgr *session)
 {
-  int result;
-
-  result = *(unsigned char *)(a1 + 9169);
-  if ( result == 0 )
-  {
-    if ( WirelessStartWithCallback(0x201fbd4u) == 2 )
-    {
-      *(u8 *)(a1 + 9169) = 1;
-      return a1 + 0x2000;
-    }
+  if (session->resetting == 0) {
+    if (WM_Reset(target_0201fbd4) == MP_WM_OPERATING)
+      session->resetting = 1;
     else
-    {
-      return RaiseMpError(a1, 1);
-    }
-  }
-  return result;
-}
-
-int  CheckWirelessStatusStep(int a1)
-{
-  if ( WM_Finish() != 0 )
-  {
-    RaiseMpError(a1, 1);
-    return 2;
-  }
-  else
-  {
-    *(u8 *)(a1 + 9152) = 0;
-    return 0;
+      RaiseMpError(session, MP_ERROR_FATAL);
   }
 }
 
-int  ChannelStepState1A(int a1)
-{
-  if ( CallWithZeroFlag(0x201ff84u) == 2 )
-    return 1;
-  RaiseMpError(a1, 1);
-  return 2;
-}
+/* ---- The steps of a session ----
+ * Each makes one WM call; see wwdiy/multiplayer_calls.h. */
 
-int  ChannelStepState1B(int a1)
+/* INITIALIZED to NONE: WM ends, at once. */
+int MpStepFinishWm(MpMgr *session)
 {
-  if ( SendWmCommand4(0x201ffd8u) == 2 )
-    return 1;
-  RaiseMpError(a1, 1);
-  return 2;
-}
-
-int  ChannelStepState1C(int a1)
-{
-  if ( SendWmCommand5(0x202002cu) == 2 )
-    return 1;
-  RaiseMpError(a1, 1);
-  return 2;
-}
-
-int  ChannelStepState1D(int a1)
-{
-  if ( SendWmCommand6(0x20200b0u) == 2 )
-    return 1;
-  RaiseMpError(a1, 1);
-  return 2;
-}
-
-int  ChannelStepState5A(int a1)
-{
-  if ( SendWmCommand11_0209f4a4(0x20202e0u) == 2 )
-    return 1;
-  RaiseMpError(a1, 5);
-  return 2;
-}
-
-int  StartChannelStepState5(int a1)
-{
-  if ( WM_Disconnect(0x20205f4u, 0) == 2 )
-    return 1;
-  RaiseMpError(a1, 5);
-  return 2;
-}
-
-int  ChannelStepState5B(int a1)
-{
-  if ( WM_EndMP(0x20205a0u) == 2 )
-    return 1;
-  RaiseMpError(a1, 5);
-  return 2;
-}
-
-u32 ReturnZero_0201fa6c(void)
-{
-    return 0u;
-}
-
-int  RequestChannelStateOrFail(int a1)
-{
-  if ( WM_SetParentParameter(0x2020648u, *(u32 *)(a1 + 6748)) == 2 )
-    return 1;
-  RaiseMpError(a1, 5);
-  return 2;
-}
-
-u32 ReturnZero_0201fab0(void)
-{
-    return 0u;
-}
-
-int  ChannelStepState5C(int a1)
-{
-  if ( CallWithOneFlag(0x202069cu) == 2 )
-    return 1;
-  RaiseMpError(a1, 5);
-  return 2;
-}
-
-int  ChannelStepState5D(int a1)
-{
-  if ( SendWmCommand9(0x2020790u) == 2 )
-    return 1;
-  RaiseMpError(a1, 5);
-  return 2;
-}
-
-int  ChannelStepState5E(int a1)
-{
-  if ( WM_EndMP(0x2020874u) == 2 )
-    return 1;
-  RaiseMpError(a1, 5);
-  return 2;
-}
-
-int  OnChannelStepResult(int result, int a2)
-{
-  int v2;
-  int v3;
-
-  v2 = *(unsigned short *)(a2 + 2);
-  v3 = result;
-  *(u8 *)(result + 9170) = 1;
-  if ( v2 != 0 )
-  {
-    RaiseMpError(result, 1);
-    *(u8 *)(v3 + 9171) = 1;
-    return v3 + 0x2000;
+  if (WM_Finish() != 0) {
+    RaiseMpError(session, MP_ERROR_FATAL);
+    return MP_STEP_FAILED;
+  } else {
+    session->shuttingDown = 0;
+    return MP_STEP_DONE;
   }
-  return result;
+}
+
+/* INITIALIZED to ENABLED. */
+int MpStepEnable(MpMgr *session)
+{
+  if (WM_Enable(Wireless_OnEnable) == MP_WM_OPERATING)
+    return MP_STEP_WAITING;
+  RaiseMpError(session, MP_ERROR_FATAL);
+  return MP_STEP_FAILED;
+}
+
+/* ENABLED to INITIALIZED. */
+int MpStepDisable(MpMgr *session)
+{
+  if (WM_Disable(Wireless_OnDisable) == MP_WM_OPERATING)
+    return MP_STEP_WAITING;
+  RaiseMpError(session, MP_ERROR_FATAL);
+  return MP_STEP_FAILED;
+}
+
+/* ENABLED to IDLE: the wireless hardware goes on. */
+int MpStepPowerOn(MpMgr *session)
+{
+  if (WM_PowerOn(Wireless_OnPowerOn) == MP_WM_OPERATING)
+    return MP_STEP_WAITING;
+  RaiseMpError(session, MP_ERROR_FATAL);
+  return MP_STEP_FAILED;
+}
+
+/* IDLE to ENABLED: it goes off. */
+int MpStepPowerOff(MpMgr *session)
+{
+  if (WM_PowerOff(Wireless_OnPowerOff) == MP_WM_OPERATING)
+    return MP_STEP_WAITING;
+  RaiseMpError(session, MP_ERROR_FATAL);
+  return MP_STEP_FAILED;
+}
+
+/* SCANNING to IDLE: the search for parents ends. */
+int MpStepEndScan(MpMgr *session)
+{
+  if (WM_EndScan(Wireless_OnEndScan) == MP_WM_OPERATING)
+    return MP_STEP_WAITING;
+  RaiseMpError(session, MP_ERROR_WM_FAILED);
+  return MP_STEP_FAILED;
+}
+
+/* CHILD_CONNECTED to IDLE: leaves the parent. */
+int MpStepDisconnect(MpMgr *session)
+{
+  if (WM_Disconnect(Wireless_OnDisconnect, MP_PARENT_AID) == MP_WM_OPERATING)
+    return MP_STEP_WAITING;
+  RaiseMpError(session, MP_ERROR_WM_FAILED);
+  return MP_STEP_FAILED;
+}
+
+/* CHILD_MP to CHILD_CONNECTED: the child stops exchanging data. */
+int MpStepEndChildMp(MpMgr *session)
+{
+  if (WM_EndMP(Wireless_OnChildEndMp) == MP_WM_OPERATING)
+    return MP_STEP_WAITING;
+  RaiseMpError(session, MP_ERROR_WM_FAILED);
+  return MP_STEP_FAILED;
+}
+
+/* CHANNEL_CHOSEN to IDLE: nothing to undo. */
+int MpStepDropChannel(void)
+{
+  return MP_STEP_DONE;
+}
+
+/* CHANNEL_CHOSEN to PARENT_READY: gives WM the parent parameters. */
+int MpStepSetParentParameter(MpMgr *session)
+{
+  if (WM_SetParentParameter(Wireless_OnSetParentParameter, session->parentParam) == MP_WM_OPERATING)
+    return MP_STEP_WAITING;
+  RaiseMpError(session, MP_ERROR_WM_FAILED);
+  return MP_STEP_FAILED;
+}
+
+/* PARENT_READY to CHANNEL_CHOSEN: nothing to undo. */
+int MpStepDropParentParameter(void)
+{
+  return MP_STEP_DONE;
+}
+
+/* PARENT_READY to PARENT: the beacon starts, children may connect. */
+int MpStepStartParent(MpMgr *session)
+{
+  if (WM_StartParent(Wireless_OnStartParent) == MP_WM_OPERATING)
+    return MP_STEP_WAITING;
+  RaiseMpError(session, MP_ERROR_WM_FAILED);
+  return MP_STEP_FAILED;
+}
+
+/* PARENT to PARENT_READY: the parent ends. */
+int MpStepEndParent(MpMgr *session)
+{
+  if (WM_EndParent(Wireless_OnEndParent) == MP_WM_OPERATING)
+    return MP_STEP_WAITING;
+  RaiseMpError(session, MP_ERROR_WM_FAILED);
+  return MP_STEP_FAILED;
+}
+
+/* PARENT_MP to PARENT: the parent stops exchanging data. */
+int MpStepEndParentMp(MpMgr *session)
+{
+  if (WM_EndMP(Wireless_OnParentEndMp) == MP_WM_OPERATING)
+    return MP_STEP_WAITING;
+  RaiseMpError(session, MP_ERROR_WM_FAILED);
+  return MP_STEP_FAILED;
+}
+
+/* The reset of the wireless hardware has ended (ResetMpHardware). */
+void HandleResetResult(MpMgr *session, const MpWmResult *result)
+{
+  int errcode = result->errcode;
+
+  session->resetDone = 1;
+  if (errcode != 0) {
+    RaiseMpError(session, MP_ERROR_FATAL);
+    session->resetFailed = 1;
+  }
 }

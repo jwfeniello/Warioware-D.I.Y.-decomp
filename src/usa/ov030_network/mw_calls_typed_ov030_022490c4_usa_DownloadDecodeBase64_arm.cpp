@@ -1,5 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DownloadDecodeBase64 ov030_022490c4_usa_DownloadDecodeBase64
+#define DWCi_Ndi_getMacAddress target_0224a6a8
+#define DWCi_Ndi_encodeBASE64 target_02248fcc
 /* NAMES END */
 typedef unsigned char u8;
 typedef void *(*Alloc)(int, int);
@@ -20,9 +22,9 @@ extern "C" {
 extern Settings target_02256694;
 extern char target_022566d4[], target_0225671c[], target_022566c8[],
     target_02256700[], target_022566e8[];
-void target_0224a6a8(char *), target_02249614(char *);
+void DWCi_Ndi_getMacAddress(char *), target_02249614(char *);
 char *target_022491ec(char *);
-int target_02248fcc(char *, char *, int);
+int DWCi_Ndi_encodeBASE64(char *, char *, int);
 int target_0224a5f4(), target_0224a5b0(), target_02245930(Alloc, Free, int),
     target_02249488(char *);
 void target_0224a5c8();

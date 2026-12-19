@@ -6,14 +6,14 @@
 #define ResumeMicrogame target_01ff9e28
 #define CountActiveMicrogameObjects target_020313b4
 #define ShowButtonStateAndPlaySound target_02037bd4
-#define ShowPromptTextFromRecord target_02037d3c
+#define ShowPassingButtonHint target_02037d3c
 #define NNS_SndPlayerStopSeqByPlayerNo target_0208c240
 #define gSaveManagerHigh target_021cad24
 #define ResetEditorIdleTimer target_02039d3c
 #define gSaveWriteRecord target_021cb850
-#define SetPlaybackSpeedFields target_021e45fc
+#define SetTrialPlayTempo target_021e45fc
 #define SelectEditorStageTab target_021e8274
-#define SetEditorInputMode1 target_022043bc
+#define SetEditorBgMode1 target_022043bc
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -33,15 +33,15 @@ int SetControlVisibility(void *, int);
 int SetMotionReverse(void *, int);
 int CountActiveMicrogameObjects(int);
 int ShowButtonStateAndPlaySound(MicrogameEditor *, void *, int, int, int);
-int ShowPromptTextFromRecord(MicrogameEditor *, void *, int);
+int ShowPassingButtonHint(MicrogameEditor *, void *, int);
 int ResetEditorIdleTimer(MicrogameEditor *);
 int NNS_SndPlayerStopSeqByPlayerNo(int, int);
 extern int target_020c94f4;   /* background layer settings */
 extern int gSaveManagerHigh;
 extern int gSaveWriteRecord;   /* CurrentGame */
-int SetPlaybackSpeedFields(MicrogameRuntime *, int);
+int SetTrialPlayTempo(MicrogameRuntime *, int);
 int SelectEditorStageTab(MicrogameEditor *, int);
-int SetEditorInputMode1(MicrogameEditor *);
+int SetEditorBgMode1(MicrogameEditor *);
 }
 
 /* Game words at 0xEA6C (see UpdateMicrogameEditorFrame); the halfword at
@@ -83,8 +83,8 @@ extern "C" void ToggleTrialPlay(MicrogameEditor *editor,
     } else {
       state = 2;
     }
-    ShowPromptTextFromRecord(editor, control, state);
-    SetPlaybackSpeedFields(&editor->runtime,
+    ShowPassingButtonHint(editor, control, state);
+    SetTrialPlayTempo(&editor->runtime,
                     (s32)target_022089c4[editor->playbackSpeed]);
     ResumeMicrogame(&editor->runtime);
     editor->controls6488[3].imageF4 = 1;
@@ -109,7 +109,7 @@ extern "C" void ToggleTrialPlay(MicrogameEditor *editor,
     if (control != 0) {
       flags = 0;
       ShowButtonStateAndPlaySound(editor, control, 1U, 1, flags);
-      ShowPromptTextFromRecord(editor, control, 1);
+      ShowPassingButtonHint(editor, control, 1);
     }
     PauseMicrogame(&editor->runtime);
     editor->controls6488[3].imageF4 = 0;
@@ -143,7 +143,7 @@ extern "C" void ToggleTrialPlay(MicrogameEditor *editor,
     } while (channel < 4);
     NNS_SndPlayerStopSeqByPlayerNo(0xF, 0);
   }
-  SetEditorInputMode1(editor);
+  SetEditorBgMode1(editor);
   objectIndex = 0;
   /* gScreens[SCREEN_MAIN].unknown14 and the word at 0x4C (wwdiy/microgame_play.h). */
   *(s32 *)((u8 *)&target_020c94f4 + 0x14) = 0;

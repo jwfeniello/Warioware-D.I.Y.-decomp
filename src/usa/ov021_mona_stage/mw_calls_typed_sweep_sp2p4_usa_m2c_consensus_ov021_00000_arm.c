@@ -6,7 +6,7 @@
 #define ConstructImageBuffer target_01ff81c4
 #define DestructSprite target_02012898
 #define DestructImageBuffer target_01ff81fc
-#define InitSoundHandle target_02005b54
+#define ConstructSoundPlayer target_02005b54
 #define DestructTilemap target_02008c44
 #define ConstructTask target_0200138c
 /* NAMES END */
@@ -16,7 +16,7 @@
 
 int DestructSprite(void *);
 void *DestructImageBuffer(void *);
-void *InitSoundHandle(void *);
+void *ConstructSoundPlayer(void *);
 void *DestructTilemap(void *);
 void *ConstructSpriteB(void *);
 void *ConstructMicrogamePlayBase(void *, void *);
@@ -58,7 +58,7 @@ void *ConstructMonaStage(MonaStage *stage) {
     CONSTRUCT_TILEMAPS(lightBottom, 6);
     CONSTRUCT_TILEMAPS(swayLight, 6);
     CONSTRUCT_TILEMAPS(lightTop, 3);
-    InitSoundHandle(stage->sound);
+    ConstructSoundPlayer(stage->sound);
     CONSTRUCT_SPRITES(filmSprites, MONA_FILM_SPRITES);
     CONSTRUCT_SPRITES(scoreDigits, MONA_SCORE_DIGITS);
     CONSTRUCT_SPRITES(torches, MONA_TORCHES);

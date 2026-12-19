@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define MY_MD5Init ov030_0222880c_usa
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -23,7 +26,7 @@ u32 ov030_02225068_usa(u32 arg0, u32 arg1)
     return 1u;
 }
 
-void ov030_0222880c_usa(u32 arg0)
+void MY_MD5Init(u32 arg0)
 {
     *(volatile u32 *)(arg0 + 0x14u) = 0u;
     *(volatile u32 *)(arg0 + 0x10u) = 0u;

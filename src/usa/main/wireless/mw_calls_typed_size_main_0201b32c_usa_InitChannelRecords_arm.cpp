@@ -2,11 +2,11 @@
 #define InitChannelRecords main_0201b32c_usa_InitChannelRecords
 #define AssertMpHandleBusy target_02018744
 #define ResetMpHandle target_020186dc
-#define ClearChannelRecord target_0201b554
+#define ClearMpRecord target_0201b554
 /* NAMES END */
 #include "wwdiy/multiplayer.h"
 extern "C" {
-void ClearChannelRecord(MpSRMgr *, MpRecord *);
+void ClearMpRecord(MpSRMgr *, MpRecord *);
 void ResetMpHandle(void *handle);
 /* asserts that the handle's busy state (REGISTERED or ACTIVE) is `busy` */
 void AssertMpHandleBusy(void *handle, int busy);
@@ -18,7 +18,7 @@ void AssertMpHandleBusy(void *handle, int busy);
  * reset and must not be busy while its fields are set. */
 extern "C" void InitChannelRecords(MpSRMgr *manager) {
   for (int i = 0; i < MP_MAX_RECORDS; ++i) {
-    ClearChannelRecord(manager, &manager->records[i]);
+    ClearMpRecord(manager, &manager->records[i]);
     manager->queue[i] = 0;
   }
   manager->queueCount = 0;

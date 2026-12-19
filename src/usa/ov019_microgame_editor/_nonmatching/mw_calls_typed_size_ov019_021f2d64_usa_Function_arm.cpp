@@ -44,6 +44,9 @@ s32 CountRuleConditions(void *p);
 s32 CountRuleActions(void *p);
 s32 GetMessageString(void *t, s32 id);
 
+/* Draws the object view's rule list: all six rules of the object (Start and
+ * AI 1-5), each with its icon and its conditions and actions as sentences,
+ * into a canvas as high as the text. The panel scrolls over it. */
 void DrawObjectRulesText(u8 *self)
 {
     u8 buf5c[0x4c];

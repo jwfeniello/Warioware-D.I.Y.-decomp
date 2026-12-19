@@ -2,7 +2,7 @@
 #define JumpMotionToEnd main_0200d49c_usa_m2c
 #define JumpMotionToStart main_0200d480_usa_m2c
 #define ClearMotion main_0200d814_usa_m2c
-#define DestroyVectorStorage_0200db3c main_0200db3c_usa_m2c
+#define DestructKeyframeVector main_0200db3c_usa_m2c
 #define DestroyVectorStorage_0200dc54 main_0200dc54_usa_m2c
 #define MemClear target_020b68d0
 #define OperatorDelete_02002878 target_02002878
@@ -39,15 +39,16 @@ void ClearMotion(WidgetMotion *motion) {
     motion->keyframeCount = motion->keyframeCount - count;
 }
 
-/* A std::vector; the two functions are its destructor for two element
- * types. */
+/* A std::vector. */
 typedef struct Vector {
     void *data;
     int size;
     int capacity;
 } Vector;
 
-void *DestroyVectorStorage_0200db3c(Vector *vector) {
+/* The vector's destructor: empties it and frees its storage. This one is the
+ * keyframe vector's (DestructMotion). */
+void *DestructKeyframeVector(Vector *vector) {
     int tag;
     int size;
 
@@ -60,6 +61,7 @@ void *DestroyVectorStorage_0200db3c(Vector *vector) {
     return vector;
 }
 
+/* The same code for a second element type. */
 void *DestroyVectorStorage_0200dc54(Vector *vector) {
     int tag;
     int size;

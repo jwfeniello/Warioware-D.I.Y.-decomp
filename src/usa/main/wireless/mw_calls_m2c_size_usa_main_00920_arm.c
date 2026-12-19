@@ -1,30 +1,25 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define StartChannelSendRequest main_0201fb20_usa_m2c
+#define MpStepStartParentMp main_0201fb20_usa_m2c
 #define MpAssertFailed target_0201856c
-#define RaiseMpError target_0201ef74
-#define Wireless_HandleChannelStateResponse target_020207e4
 #define WM_StartMP target_0209f8ac
+#define Wireless_OnParentStartMp target_020207e4
+#define RaiseMpError target_0201ef74
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/multiplayer_calls.h"
 
- MpAssertFailed();
- RaiseMpError();
-extern M2C_UNK Wireless_HandleChannelStateResponse;
-s32 WM_StartMP();
-
-s32 StartChannelSendRequest(void *arg0) {
-    if ((u32) M2C_FIELD(arg0, u8 *, 0x34) > 0xAU) {
+/* Step from PARENT to PARENT_MP: the parent starts to exchange data with
+ * its children. */
+int MpStepStartParentMp(MpMgr *session)
+{
+    if (session->maxPlayers > MP_MAX_PLAYERS) {
         MpAssertFailed(0x2063);
     }
-    if (WM_StartMP(&Wireless_HandleChannelStateResponse, M2C_FIELD(arg0, s32 *, 0x10), (u16) M2C_FIELD(arg0, s32 *, 0x14), M2C_FIELD(arg0, s32 *, 0x18), (s32) (u16) M2C_FIELD(arg0, s32 *, 0x1C), (s32) M2C_FIELD(arg0, u8 *, 0x34)) == 2) {
-        return 1;
+    if (WM_StartMP(Wireless_OnParentStartMp, session->mpRecvBuffer,
+                   (unsigned short)session->mpRecvBufferSize, session->mpSendBuffer,
+                   (unsigned short)session->mpSendBufferSize, session->maxPlayers)
+        == MP_WM_OPERATING) {
+        return MP_STEP_WAITING;
     }
-    RaiseMpError(arg0, 5);
-    return 2;
+    RaiseMpError(session, MP_ERROR_WM_FAILED);
+    return MP_STEP_FAILED;
 }
-

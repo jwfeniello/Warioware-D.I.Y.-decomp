@@ -67,7 +67,7 @@ order: `InitSceneGlobals`, the display settings
 (`ResetScreenSettings`), the key input, the touch history, the sound
 system (`InitSoundStreamHeapAndThread`), the system resource files, the
 palette buffers, the BG layers (`ResetBackgroundLayers`), the OAM system
-(`InitOamSystem`), the message banks (`ReloadMessageBank`), the tutorial
+(`InitOamSystem`), the message banks (`ReloadCommonMessageBank`), the tutorial
 script globals, the lid state (`InitLidState`) and the save
 (`LoadLatestSave`). Last it builds the scene factory and the scene manager
 (`CreateSceneManager(app, rootMode)`) with root mode 0.
@@ -105,7 +105,7 @@ The update reaches the active scene through four levels of virtual calls:
 
 The draw is the same: the app's slot 11 (`DrawGameApp`) calls slot 10
 (`DispatchCollectionItems`), which calls slot 7 of every list member from
-last to first; the scene manager's slot 7 (`CallVirtual18IfInactive`)
+last to first; the scene manager's slot 7 (`DrawTaskIfVisible`)
 calls slot 6 unless hidden, which calls the active scene's slot 11
 (`CallVirtualUpdateIfActive`): slots 10 and 9 unless the scene's `Task`
 is hidden.
@@ -125,7 +125,7 @@ is hidden.
    `ApplyDisplaySettings` (gScreens), `ProcessDmaQueue`,
    `CopyPalettesToVram`, `UploadBgLayers`, `ApplyOamAndFlushImageUploads`,
    `FlushSpriteImageUploads`, `ResetOamManagers`, `UpdateKeyInput` (the
-   key input), `CallUpdateChannelState` when the wireless session object
+   key input), `RunMpSession` when the wireless session object
    exists, `UpdateLidState`, `UpdateTouchSamples` and
    `UpdateSoundVolumeFade`.
 
@@ -295,7 +295,7 @@ and stores the manager in `app->manager`.
 | 0 | `CreateScene` (0x02026e10) | build the scene of a mode: load its overlays (`LoadSceneOverlays`), allocate `SCENE_SIZE_*` bytes, construct |
 | 1 | `LeaveSceneMode` (0x020273c0) | a scene left; mode 7 runs ov005's 0x021e0aa8 first, then slot 2 |
 | 2 | `UnloadSceneOverlays` (0x0202740c) | a scene was suspended |
-| 3 | `LoadSceneOverlaysAndInit` (0x020273f0) | a scene comes back (not read) |
+| 3 | `ResumeSceneOverlays` (0x020273f0) | a scene comes back (not read) |
 
 The modes, the overlays they load and their screens are in
 [game_menus.md](game_menus.md#scene-modes) and `enum SceneMode`
@@ -422,7 +422,7 @@ BG0-3 and sub BG0-3.
 | Offset | Field | Notes |
 | --- | --- | --- |
 | 0x00 | vtable | |
-| 0x04 | cells | heap buffer (`AllocTilemapBuffer`, `ReleaseTileBuffer`) |
+| 0x04 | cells | heap buffer (`AllocTilemapBuffer`, `ReleaseTilemapCells`) |
 | 0x08 | size | bytes, width * height * cell size |
 | 0x0A / 0x0C | width / height | in cells |
 | 0x0E | format | 1 affine (8-bit cells), else text (16-bit) |
@@ -435,7 +435,7 @@ Scenes set it once.
 - Cell layout (`GetTilemapCellAddress`): up to 32 wide, row by row; wider
   maps are 32-cell-wide blocks of full height, like the hardware's screen
   blocks.
-- `AllocateTileBuffer` size codes 0-5: 16x16, 32x32, 32x64, 64x32, 64x64,
+- `AllocateTilemapCells` size codes 0-5: 16x16, 32x32, 32x64, 64x32, 64x64,
   128x128 (`enum TilemapSize`). `ResetBackgroundLayers` gives all eight
   layers format 0, 32x32, not uploaded.
 - `CopyTilemapCells` copies into the cells in RAM, not VRAM.
@@ -451,7 +451,7 @@ Scenes set it once.
 ### Palettes
 
 `PaletteBuffer` (scene.h) is a dynamic buffer: +4 colours, +8 size in
-bytes (`AllocDynamicBuffer`). `LoadPaletteData` copies with byte offsets.
+bytes (`AllocPalette`). `LoadPaletteData` copies with byte offsets.
 `CopyPalettesToVram` copies palette buffers 0-3 of `gPalettes` (seven
 buffers) to the four palette RAM areas each frame.
 `LightenPaletteColors` and `ScalePaletteColors` scale towards white or
@@ -482,7 +482,7 @@ black (32 keeps the colour, 0 gives white or black).
 makes the OAM entries (affine ones with the inverse matrix) and
 `SubmitSpriteOamEntries` enters them in the extended OAM manager. With
 target bits 0x30 both set the image is drawn on both engines
-(`ComputeSpriteAffinePosition`; POWCNT1 bit 15 picks which is on top).
+(`DrawSpriteImage`; POWCNT1 bit 15 picks which is on top).
 
 ### The OAM system
 
@@ -510,7 +510,7 @@ NNSG2dTagCallbackInfo (`TextTagInfo`) and move its text past the tag.
 | `HandleTextColorModeTag` (0x0200b8a0) | 0-7 -> 1, 2, 9-14 | group 1: modes 0, 1, 18 (flag 0), 4 (flag 1) |
 | `HandleTextColorTag` (0x0200b9d8) | 0, 2, 3, 4 -> 2, 5, 8, 11 | |
 | `HandleTextColorWidthTag` (0x0200bd84) | 0-6 -> 1, 13, 5, 8, 9, 11, 3 | group 2: mode, value, width of the rest (*probably* alignment) |
-| `SkipTextControlCode` (0x0200ba60) | | skips tags only |
+| `SkipTextTagCallback` (0x0200ba60) | | skips tags only |
 
 `MeasureTextLine` and `CountTextLines` measure per line.
 `DrawOrientedTaggedText` takes the direction from the font's glyph flags,
@@ -560,11 +560,11 @@ CBitmapData.
 | 6 | UPDATE | `UpdateWidgetIfVisible` | `UpdateWidgetChildren` |
 | 7 | LAYOUT | `UpdateWidgetAbsolutePosition`: screen = parent screen + x + motion x | `UpdateContainerPositions` |
 | 8 | DRAW | nothing (sprite: `SyncSpriteAffinePosition`) | `DrawWidgetChildren` |
-| 9 | RELEASE | `CallVirtual08B` (RESET) | `ReleaseContainer`: release children, remove all |
+| 9 | RELEASE | `ReleaseDisplayObject` (RESET) | `ReleaseContainer`: release children, remove all |
 | 10 | CONTAINS(x, y) | `DisplayObjectContains` | same |
 | 11 | TOUCHED | `IsTouchOnDisplayObject`: touch down and CONTAINS | same |
 | 12 | TOUCHED for history entry | `IsTouchHistoryOnDisplayObject` | same |
-| 13 | ANIMATE | `AdvanceAnimationIfActive` (sprite: `AnimateSprite`) | same |
+| 13 | ANIMATE | `AnimateDisplayObject` (sprite: `AnimateSprite`) | same |
 | 14 | APPLY_LAYOUT(record, receiver) | `ApplyDisplayLayout` (sprite: `ApplySpriteLayoutRecord`) | same |
 | 15 | FIND_HIT(x, y) | `FindHitWidget` (refuses `passTouch` objects) | `FindHitChildWidget` |
 | 16-18 | containers | | `RemoveDisplayChild`, `RemoveWidgetAt`, `RemoveAllDisplayChildren` |
@@ -730,7 +730,7 @@ linear, 2 quadratic ease-in, 3 cubic ease-in, 4 and 5 the same mirrored
 (ease-out), 6 a cosine wobble settling on the end value
 (`InterpolateCosineEnvelope`), 7 the same with a squared phase, 8 an
 overshoot 3u^3 + 2u^2 + 1 (`EvaluateCubicCurve`), 9
-`EvaluateFloatCurveSegment` (not read), 10 bounce-out (floats), 11 and 12
+`InterpolateElasticOut` (not read), 10 bounce-out (floats), 11 and 12
 ease-in-out (their second half measures from 0, so they are right only for
 a start of 0).
 
@@ -788,7 +788,7 @@ MesgGPOb, MesgOData, MesgStaff, MesgEventDemo and MesgTitle.
 
 `GetMessageString(banks, id)` takes id = bank << 16 | index; it returns 0
 when the bank is not loaded and does not check the index.
-`ReloadMessageBank` frees all banks and loads bank 0. `CopyUppercaseMessage`
+`ReloadCommonMessageBank` frees all banks and loads bank 0. `CopyUppercaseMessage`
 capitalises a-z and a few accented letters; for U+0153 (oe) it makes
 U+0143, *probably* a bug.
 
@@ -830,9 +830,9 @@ frame until it returns 1.
 | Setup | Step | ov017 step | Shape |
 | --- | --- | --- | --- |
 | `InitCanvasBrushLine` | `StepCanvasBrushLine` | `ApplyCanvasToolStep_BrushLine` | brush line, 2 points a frame |
-| `InitCanvasBrushOutline` | `StepCanvasBrushOutline` | `ApplyCanvasBrushOutlineStep` | rectangle outline, two paths from one corner |
+| `InitCanvasBrushRectangle` | `StepCanvasBrushOutline` | `ApplyCanvasBrushOutlineStep` | rectangle outline, two paths from one corner |
 | `InitCanvasPatternRectangle` | `StepCanvasPatternLineRow` | `ApplyCanvasToolStep_PatternLine` | pattern-filled rectangle, a row a frame |
-| `InitCanvasFilledRectangle` | `StepCanvasLineFillRow` | `ApplyCanvasToolStep_LineFill` | colour-filled rectangle, a row a frame |
+| `InitCanvasColorRectangle` | `StepCanvasLineFillRow` | `ApplyCanvasToolStep_LineFill` | colour-filled rectangle, a row a frame |
 | `InitCanvasEllipse` | `StepBrushEllipse` / `StepInsetBrushEllipse` | `ApplyCanvasBrushEllipseStep` / `ApplyCanvasInsetEllipseStep` | ellipse outline, 8 points a step |
 | `InitCanvasPatternEllipse` | `StepFilledPatternEllipse` | `ApplyCanvasFilledEllipseStep` | pattern-filled ellipse, 4 spans a step |
 | (ov017) | `FloodFillStep` | `ApplyCanvasFloodFillStep` | flood fill |
@@ -1028,7 +1028,7 @@ only for unaligned writes).
 | --- | --- | --- |
 | 0x00000 | heapArea | 0xD4000 bytes, the sound heap |
 | 0xD4000 | blocks[2] | two 100 KB blocks (`AllocSoundHeaps`) |
-| 0xD5028 | streamThread | |
+| 0xD5028 | streamBuffer | |
 | 0xD502C | effectBuffer | effect work area or noise file |
 | 0xD5030 / 0xD5034 | heap / heaps[2] | |
 | 0xD503C | archive | "/Sound/DSMIO_NTR_Sound_US.sdat" |
@@ -1061,7 +1061,7 @@ These are *probably* the voice effects of the microphone recording.
 
 0x02018578-0x02020120 is the local wireless layer the Center (ov005) uses
 to exchange data with other DS systems, and that `RunSceneLoop` updates
-(`CallUpdateChannelState`). It is one original source file: every check
+(`RunMpSession`). It is one original source file: every check
 failure calls `MpAssertFailed` (0x0201856c; it hangs) with a source line
 number, and the numbers rise with the addresses.
 
@@ -1085,9 +1085,9 @@ the two sides; simple handles carry the caller's own buffer.
 | CMpSRMgr::CSysSendHandle | 020c0aec | `ConstructMpSysSendHandle` | 0x50 | `MpSysSendHandle` |
 | CMpSRMgr::CSysRecvHandle | 020c0a40 | `ConstructMpSysRecvHandle` | 0x5C | `MpSysRecvHandle` |
 
-`gMpMgr` (0x021a2b34) holds the CMpMgr: `GetOrCreateChannelManager`
-allocates it on first use, `ReleaseGlobalTransferObject` deletes it.
-`InitDefaultChannelConfig` writes the defaults (GGID 0x3FFF23, 15, 4, 900,
+`gMpMgr` (0x021a2b34) holds the CMpMgr: `GetOrCreateMpMgr`
+allocates it on first use, `DeleteGlobalMpMgr` deletes it.
+`InitMpConfig` writes the defaults (GGID 0x3FFF23, 15, 4, 900,
 0, 4, 4, 1, 3). `DestructMpSRMgr` is CMpSRMgr's destructor.
 
 Handle vtable slots: 0, 1 destructors, 2 onReset (`ResetMpHandle` calls
@@ -1140,7 +1140,7 @@ Ports 0-12 are the caller's; 13 is the record channel for record kinds
 | 0x1A8 | count |
 | 0x1AC | records[64] |
 | 0x7AC / 0x8AC | queue[64] / queueCount |
-| 0x8B0 | sequence (1-255, `NextSequenceNumber`) |
+| 0x8B0 | sequence (1-255, `NextMpSequence`) |
 | 0x8F4 / 0x944 | the system senders (port 13 / 14) |
 | 0x994 / 0xF54 | the system receivers [16] per AID (port 13 / 14) |
 | 0x1514 / 0x151A | kind-1 count / kind-2 seen |
@@ -1164,32 +1164,32 @@ finished senders or senders with no AID left.
 
 `MpRecord` is 24 bytes: kind at 0, payload 0x04-0x0F, aid at 0x10
 (destination or source peer), delay at 0x12 (sent at 0;
-`DecrementChannelTimers` counts down) and interval at 0x14 (resent: after
+`CountDownMpRecordDelays` counts down) and interval at 0x14 (resent: after
 sending, a copy is queued again). On the air a record takes 1 + 0 to 9
 bytes (`GetEncodedRecordSize`).
 
 | Kind | Payload | Built by | Meaning |
 | ---: | --- | --- | --- |
-| 1 | byte | `ClearChannelRecordsForBoth` | sent with 0 and 1 to a newly connected child; counted against 0x1514, *probably* a handshake |
-| 2 | none | `EnqueueChannelRecordsForMask` | *probably* the parent's "session over": a child ends with error 4 |
+| 1 | byte | `QueueMpGreetingRecords` | sent with 0 and 1 to a newly connected child; counted against 0x1514, *probably* a handshake |
+| 2 | none | `QueueMpSessionOverRecords` | *probably* the parent's "session over": a child ends with error 4 |
 | 3 | aid, state, value | `QueuePeerStateRecords` | peer state; parent to all, child to parent |
 | 4 OPEN | tag, port | `QueueOpenChannelRecord` | a receiver was opened |
 | 5 CLOSE | tag | `QueueCloseChannelRecord` | a receiver was closed (drops a still-queued OPEN instead) |
-| 6 CLAIM | tag | `EnqueueClaimRecord` | a sender took an open receiver |
-| 7 REJECT | tag | `QueueRejectRecord` | an open receiver was dropped |
-| 8 | tag, port, packet | `QueueChannelEventRecord` | resend from `packet` |
-| 9 | tag, window, port | `EnqueueChannelPacketRecord` | the window is complete; resent every 30 frames |
-| 10 | tag, window, port | `QueueChannelCommandRecord` | the sender's answer to 9 |
+| 6 CLAIM | tag | `QueueMpClaimRecord` | a sender took an open receiver |
+| 7 REJECT | tag | `QueueMpRejectRecord` | an open receiver was dropped |
+| 8 | tag, port, packet | `QueueMpResendRecord` | resend from `packet` |
+| 9 | tag, window, port | `QueueMpWindowDoneRecord` | the window is complete; resent every 30 frames |
+| 10 | tag, window, port | `QueueMpWindowReplyRecord` | the sender's answer to 9 |
 
 `MessagesEqual` compares kind, aid and the kind's fields;
-`ContainsMessage` keeps kind 8 from being queued twice.
+`IsMpRecordQueued` keeps kind 8 from being queued twice.
 
 ### Ports and the window protocol
 
 A receiver registered with `RegisterPendingChannelItem` gets a tag, and an
 OPEN record goes to its peer, whose manager lists the remote port
 (`AddChannelEntry`). A sender on the same port claims one open port per
-AID it still has to serve (`ComputeChannelMask`: destMask & ~doneMask; a
+AID it still has to serve (`GetMpDestMask`: destMask & ~doneMask; a
 parent excludes itself, a child serves only AID 0) with
 `ClaimChannelEntries`, sending CLAIM records;
 `AreOwnedChannelEntriesReady` tells when all claims went out. CLAIM at the
@@ -1307,7 +1307,7 @@ acts when a step's callback ran (`CompleteMpStep`, `FailMpStep`).
 
 `RaiseMpError` keeps the first error unless the new one is fatal.
 `UpdateMpSession` reports it in the frame it is raised
-(`PollChannelReadyState`) and moves it to `error` the frame after; while
+(`ResetMpHardware`) and moves it to `error` the frame after; while
 `error` is set `QueueMpStates` refuses and the session stops early. After
 an error the session resets (`resetting`). `ClearMpError` clears a
 non-fatal error in IDLE.
@@ -1398,7 +1398,7 @@ Strings next to CGameApp's RTTI ("UORE", "6vwCT1", "madeinoreds",
 | ---: | --- | --- |
 | 0 | OFFLINE | |
 | 1 | INTERNET | *probably* connected to an access point |
-| 2 | LOGGED_IN | *probably* logged in to the friends-match server; ov030 0x0221735c (`ProcessFriendsMatch`) runs every update |
+| 2 | LOGGED_IN | *probably* logged in to the friends-match server; ov030 0x0221735c (`DWC_ProcessFriendsMatch`) runs every update |
 
 The worker moves one level at a time (`gTransferLevelMoves`,
 `LookupLevelMoveStart`); 0 to 2 goes through 1 (`gTransferLevelPaths`).
@@ -1417,8 +1417,8 @@ installed a `levelStep` that runs every update and ends the move with
 With nothing queued the level's idle action runs
 (`gTransferLevelIdleActions`: `InternetLevelIdle`, `LoggedInLevelIdle`);
 both queue the move down one level on a disconnecting error (2 or 4) once
-`IsConnectionReady` allows it. `config.mode` 0 aims for level 1, mode 1
-for level 2 (`IsAtTargetLevel`, `AdvanceNetworkStateMachine`).
+`AreNdAndStorageStopped` allows it. `config.mode` 0 aims for level 1, mode 1
+for level 2 (`IsAtTargetLevel`, `GoOnline`).
 
 At start `InitTransferWorker` loops on DWC_Init (0x700-byte work)
 until it returns 0, pushing an event on result 3 (DESTROY_OTHER_SETTING).
@@ -1574,7 +1574,7 @@ From the notes; not applied to those files yet.
 - `Task` fields 0x04-0x10; how the update lists are ordered (positive vs
   non-positive priority).
 - Who sets the scene manager's `unwind` and `destination`; factory slot 3
-  (`LoadSceneOverlaysAndInit`) was not read.
+  (`ResumeSceneOverlays`) was not read.
 - Mode 0's class: *probably* CBoot; mode 8's role.
 - `CGameApp.unknown14` and the users of `countFrames`; the byte at
   `gKeyInput + 0x78` set on a soft reset.

@@ -1,17 +1,17 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShutDownMpSession main_0201db08_usa_DrainChannelAndReset
 #define UpdateMpSession target_0201e4dc
-#define FreeChannelPtrIfSet_0201a9c4 target_0201a9c4
-#define RequestChannelDrain target_0201dbf8
+#define FreeMpPacketBuffer target_0201a9c4
+#define StopMpSession target_0201dbf8
 #define ResetChannelManagerSlots target_02019f64
-#define FreeChannelPtrIfSet_0201a9a0 target_0201a9a0
-#define InitDefaultChannelConfig target_0201d7d0
+#define FreeMpBuffer target_0201a9a0
+#define InitMpConfig target_0201d7d0
 /* NAMES END */
 #include "wwdiy/multiplayer.h"
 extern "C" {
-void RequestChannelDrain(MpMgr *), UpdateMpSession(MpMgr *), ResetChannelManagerSlots(MpSRMgr *),
-    FreeChannelPtrIfSet_0201a9c4(MpMgr *, void **), FreeChannelPtrIfSet_0201a9a0(MpMgr *, void **),
-    InitDefaultChannelConfig(MpMgr *);
+void StopMpSession(MpMgr *), UpdateMpSession(MpMgr *), ResetChannelManagerSlots(MpSRMgr *),
+    FreeMpPacketBuffer(MpMgr *, void **), FreeMpBuffer(MpMgr *, void **),
+    InitMpConfig(MpMgr *);
 }
 
 /* Shuts the session down (CMpMgr's destructor calls it): if WM is in use
@@ -21,13 +21,13 @@ void RequestChannelDrain(MpMgr *), UpdateMpSession(MpMgr *), ResetChannelManager
  * configuration. */
 extern "C" void ShutDownMpSession(MpMgr *session) {
   if (session->busy || session->state) {
-    RequestChannelDrain(session);
+    StopMpSession(session);
     while ((session->busy == 0 && session->state == MP_STATE_NONE ? 1 : 0) == 0)
       UpdateMpSession(session);
   }
   ResetChannelManagerSlots(session->srMgr);
-  FreeChannelPtrIfSet_0201a9c4(session, &session->mpSendBuffer);
-  FreeChannelPtrIfSet_0201a9c4(session, &session->mpRecvBuffer);
-  FreeChannelPtrIfSet_0201a9a0(session, &session->wmBuffer);
-  InitDefaultChannelConfig(session);
+  FreeMpPacketBuffer(session, &session->mpSendBuffer);
+  FreeMpPacketBuffer(session, &session->mpRecvBuffer);
+  FreeMpBuffer(session, &session->wmBuffer);
+  InitMpConfig(session);
 }

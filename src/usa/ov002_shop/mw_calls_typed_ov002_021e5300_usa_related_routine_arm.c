@@ -3,6 +3,7 @@
 #define DynamicCast target_020b6384
 #define gNoCallback target_020bfc00
 #define gTypeInfoCDisplayObject target_020c0544
+#define typeinfo_CDisplayObjectFade target_020c0570
 /* NAMES END */
 typedef int s32;
 #include "wwdiy/shop.h"
@@ -12,7 +13,7 @@ extern SceneCallback gNoCallback;
 /* RTTI descriptors for DynamicCast: the control base class and the fade's
  * class. */
 extern s32 gTypeInfoCDisplayObject;
-extern s32 target_020c0570;
+extern s32 typeinfo_CDisplayObjectFade;
 s32 DynamicCast(s32 *, s32 *, s32 *, s32);
 
 /* Done callback of the fade-in that ends a view change (step 30): sets the
@@ -22,7 +23,7 @@ s32 DynamicCast(s32 *, s32 *, s32 *, s32);
 void ResetViewFade(ShopScene *scene, s32 *control) {
     s32 *fade = control;
     if (fade != NULL) {
-        fade = (s32 *)DynamicCast(fade, &gTypeInfoCDisplayObject, &target_020c0570, -1);
+        fade = (s32 *)DynamicCast(fade, &gTypeInfoCDisplayObject, &typeinfo_CDisplayObjectFade, -1);
     }
     if (fade == NULL) {
         return;

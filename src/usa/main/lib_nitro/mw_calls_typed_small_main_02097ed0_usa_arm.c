@@ -1,9 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResetFileRange main_02097ed0_usa
 #define ReturnZero_02097ef8 main_02097ef8_usa_call
-#define CopyToBufferOffset main_02097f58_usa_call
-#define CopyFromBufferOffset main_02097f74_usa_call
-#define CopyMemoryArgs main_02097f94_usa_call
+#define FSi_ReadMemCallback main_02097f58_usa_call
+#define FSi_WriteMemCallback main_02097f74_usa_call
+#define FSi_ReadMemoryCore main_02097f94_usa_call
 #define InitFileStruct main_0209843c_usa_call
 #define InitFileHandle main_02098a98_usa_body
 #define SetModeByCheck main_02098fe8_usa_call
@@ -15,6 +15,8 @@
 #define Sha1Init main_02099de0_usa_body
 #define MemCopyAsm target_020956d8
 #define MI_CpuFill8 target_0209561c
+#define FS_NotifyArchiveAsyncEnd target_020989ec
+#define FS_EndOverlay target_020996cc
 #define GetGlobal021d7020 target_0209dc94
 /* NAMES END */
 typedef unsigned int u32;
@@ -26,8 +28,8 @@ typedef signed char s8;
 
 extern int MI_CpuFill8();
 extern int MemCopyAsm();
-extern int target_020989ec();
-extern int target_020996cc();
+extern int FS_NotifyArchiveAsyncEnd();
+extern int FS_EndOverlay();
 extern int GetGlobal021d7020();
 
 u32 ResetFileRange(u32 arg0)
@@ -48,19 +50,19 @@ u32 ReturnZero_02097ef8(void)
     return 0u;
 }
 
-int  CopyToBufferOffset(int a1, unsigned int a2, int a3, unsigned int a4)
+int  FSi_ReadMemCallback(int a1, unsigned int a2, int a3, unsigned int a4)
 {
   MemCopyAsm(*(u32 *)(a1 + 40) + a3, a2, a4);
   return 0;
 }
 
-int  CopyFromBufferOffset(int a1, int a2, int a3, unsigned int a4)
+int  FSi_WriteMemCallback(int a1, int a2, int a3, unsigned int a4)
 {
   MemCopyAsm(a2, *(u32 *)(a1 + 40) + a3, a4);
   return 0;
 }
 
-int  CopyMemoryArgs(int a1, unsigned int a2, int a3, unsigned int a4)
+int  FSi_ReadMemoryCore(int a1, unsigned int a2, int a3, unsigned int a4)
 {
   MemCopyAsm(a3, a2, a4);
   return 0;
@@ -96,7 +98,7 @@ int  SetModeByCheck(int *a1)
     v2 = 5;
   else
     v2 = 0;
-  return target_020989ec(a1, v2);
+  return FS_NotifyArchiveAsyncEnd(a1, v2);
 }
 
 u32 ReturnOne_02099054(void)
@@ -116,7 +118,7 @@ u32 ReturnFour(void)
 
 int  CallAndReturnTrue(u32 *a1)
 {
-  target_020996cc(a1);
+  FS_EndOverlay(a1);
   return 1;
 }
 

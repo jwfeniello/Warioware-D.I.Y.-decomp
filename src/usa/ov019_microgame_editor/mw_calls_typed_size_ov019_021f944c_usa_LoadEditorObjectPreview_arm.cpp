@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartEditorSwitchPreview ov019_021f944c_usa_LoadEditorObjectPreview
-#define ClampUnsigned_021e389c target_021e389c
+#define ClampRuleValue target_021e389c
 #define SetControlVisibility target_0200ea20
 #define SetEntryAnimation target_02011960
 #define GetObjectSize target_02030fec
@@ -22,7 +22,7 @@ extern u8 *gSaveWriteRecord;  /* CurrentGame: the game being edited */
 extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
 void RestartSpriteImageAnimation(u8 *), SetDisplaySpriteStartArt(EditorSprite *, u8 *game, int object),
     SetMotionOffset(u8 *, short, short), SetControlVisibility(void *, int);
-int IsObjectInFrontOf(u8 *, int, int), ClampUnsigned_021e389c(int, int, int),
+int IsObjectInFrontOf(u8 *, int, int), ClampRuleValue(int, int, int),
     ReadRuleBits(const void *bits, int start, int width);
 }
 extern "C" {
@@ -73,7 +73,7 @@ extern "C" void StartEditorSwitchPreview(MicrogameEditor *editor) {
       on24 = 0;
     }
     editor->spriteFD10.switchOn = on24;
-    object = ClampUnsigned_021e389c(
+    object = ClampRuleValue(
         READ_FIELD(&editor->editingRule.conditions[editor->conditionIndex], SWITCH_CONDITION_OBJECT),
         0U, 0xEU);
     break;
@@ -103,9 +103,9 @@ extern "C" void StartEditorSwitchPreview(MicrogameEditor *editor) {
     SetDisplaySpriteStartArt(&editor->spriteFD10, (*model), object);
     startRule = (SavedRule *)((object * GAME_RULES_PER_OBJECT) + (s32)((*model) + GAME_RULES));
     editor->spriteFD10.playback =
-        ClampUnsigned_021e389c(READ_FIELD(&startRule->actions[0], START_PLAYBACK), 0U, 2U);
+        ClampRuleValue(READ_FIELD(&startRule->actions[0], START_PLAYBACK), 0U, 2U);
     editor->spriteFD10.speedOverride =
-        ClampUnsigned_021e389c(READ_FIELD(&startRule->actions[0], START_SPEED), 0U, 4U);
+        ClampRuleValue(READ_FIELD(&startRule->actions[0], START_SPEED), 0U, 4U);
     SetEntryAnimation(&editor->controlsF8C0[0], 0, GetObjectSize((*model), object));
     if (editor->spriteFD10.switchOn == 0) {
       offAnimation = 1;

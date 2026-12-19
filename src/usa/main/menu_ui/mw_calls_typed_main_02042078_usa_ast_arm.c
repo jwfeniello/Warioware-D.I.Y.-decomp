@@ -7,11 +7,11 @@
 #define LoadPaletteData target_02007a08
 #define GetPaletteIndexForTarget target_02007eb0
 #define GetBackgroundLayerIndex target_02009c9c
-#define FillBackgroundLayerTiles target_02042a18
+#define MapCaseChart target_02042a18
 #define FillTilemapRange target_02008e20
 #define CopyTilemapRectangle target_0200906c
 #define SetTilemapRectPalette target_02009578
-#define PlaceCaseSprite228 target_02042454
+#define PlaceCaseBackTitle target_02042454
 #define gPalettes target_021a0a6c
 /* NAMES END */
 #include "wwdiy/menu_ui.h"
@@ -22,13 +22,13 @@ typedef unsigned char u8;
 extern int LoadPaletteData();
 extern int GetPaletteIndexForTarget();
 extern int GetBackgroundLayerIndex();
-extern int FillBackgroundLayerTiles();
+extern int MapCaseChart();
 extern void FillTilemapRange();
 extern void CopyTilemapRectangle();
 extern void SetTilemapRectPalette();
 extern void PushMotionKeyframe();
 extern void ClearMotion();
-extern void PlaceCaseSprite228();
+extern void PlaceCaseBackTitle();
 extern void RestartCaseSpriteAnimation();
 
 /* Draws the case's second layout (view 1): places caseTitle, restarts
@@ -51,7 +51,7 @@ void LayoutCaseBack(CreationCase *box)
   caseTitle = box->caseTitle;
   if (caseTitle != 0)
   {
-    PlaceCaseSprite228(box, caseTitle);
+    PlaceCaseBackTitle(box, caseTitle);
   }
   RestartCaseSpriteAnimation((int) box, box->caseAuthor, 0);
   RestartCaseSpriteAnimation((int) box, box->sprite228, 0);
@@ -95,7 +95,7 @@ void LayoutCaseBack(CreationCase *box)
   FillTilemapRange(((char *) ((void *) gBgLayers)) + tilemap, 0);
   CopyTilemapRectangle(((char *) ((void *) gBgLayers)) + tilemap, 0, 0, 0x18u, 0x10u, &box->tilemap19C, 0, 0);
   SetTilemapRectPalette(((char *) ((void *) gBgLayers)) + tilemap, 0, 0, 24, 16, 5);
-  FillBackgroundLayerTiles((int) box);
+  MapCaseChart((int) box);
   box->list.x = 62;
   box->list.y = 27;
 }

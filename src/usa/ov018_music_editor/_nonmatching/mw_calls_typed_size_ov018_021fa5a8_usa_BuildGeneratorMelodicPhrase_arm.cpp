@@ -60,6 +60,12 @@ s8 FitPitchToEditorRange(Generator *s, int previous, int note, int range);
 #define FRAG(i) (&s->fragments[(i)])
 #define OCTAVE(f) ((((f)->degrees[0]) - 1) / 7 * -12)
 
+/* Song generator: composes a phrase of `length` notes over a chord into
+ * `notes`. The first note is a chord tone near `previous`. After it, phrases
+ * from the table that start on the same scale degree are tried, those that
+ * leave the editor's range or the style's scale are dropped, and one of the
+ * rest is taken at random, until the phrase is full. At position 4, probably
+ * the end of the song, phrases that end on the chord's root count twice. */
 extern "C" int BuildGeneratorMelodicPhrase(Generator *s, Chord chord, u32 length, int previous, int position)
 {
     int melodic = 0;

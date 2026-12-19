@@ -1,16 +1,16 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define MonaStage_UpdateLevelUp ov021_021eacc8_usa_Function
 #define SetControlVisibility target_0200ea20
-#define LoadTileResourceAt target_02008fac
+#define CopyWholeTilemap target_02008fac
 #define LoadPaletteFromBuffer target_02007b0c
-#define LoadSceneBackgroundCharData target_02008a28
+#define LoadCharacterGraphicsMemory target_02008a28
 #define MonaStage_SetDarkness target_021ed220
 #define PlaySoundIfEnabled target_02005b84
 #define LoadPaletteFromMemory target_02007bac
 #define QueueObjCharData target_0200b1c0
 #define MonaStage_SetBrightness target_021ed250
 #define MonaStage_ShowProduct target_021ed1b4
-#define IsTouchDown target_020059d8
+#define WasTouchPressed target_020059d8
 #define PlaySoundEffect target_02005ba4
 #define NextMicrogameRandomValue target_01ff8024
 #define gOamSystem target_021a0b70
@@ -28,14 +28,14 @@ void SetControlVisibility(StageSprite *, int);
 void MonaStage_SetDarkness(MonaStage *, int);
 void MonaStage_SetBrightness(MonaStage *, int);
 void MonaStage_ShowProduct(MonaStage *, int);
-int IsTouchDown(void *);
+int WasTouchPressed(void *);
 void PlaySoundEffect(u8 *, int);
 void PlaySoundIfEnabled(u8 *, int);
 int GetPaletteIndexForTarget(int);
 void LoadPaletteFromMemory(PaletteBuffer *, int, int, int, int);
 void LoadPaletteFromBuffer(PaletteBuffer *, u8 *, int);
-void LoadSceneBackgroundCharData(int, void *, int, int);
-void LoadTileResourceAt(BgLayer *, int, Tilemap *);
+void LoadCharacterGraphicsMemory(int, void *, int, int);
+void CopyWholeTilemap(BgLayer *, int, Tilemap *);
 void QueueObjCharData(OamSystem *, int, u8 *, int, int);
 unsigned int NextMicrogameRandomValue(RandomState *);
 extern MonaStageTables gMonaTables;
@@ -63,7 +63,7 @@ extern u8 gMonaSpritePalette[], gMonaBottomSpriteChars[];
 
 #define SHOW_LIGHT(index)                                          \
     do {                                                           \
-        LoadTileResourceAt(&gMainBg1, 0, (Tilemap *)((u8 *)stage + \
+        CopyWholeTilemap(&gMainBg1, 0, (Tilemap *)((u8 *)stage + \
             (unsigned long)((MonaStage *)0)->lightBottom + (index) * sizeof(Tilemap))); \
         gBgLayers[1].visible = 1;                                  \
     } while (0)
@@ -110,7 +110,7 @@ extern "C" void MonaStage_UpdateLevelUp(MonaStage *stage, int time)
         break;
     case MONA_LEVEL_UP_SHOP: {
         int elapsed = tick - MONA_LEVEL_UP_SHOP_START;
-        if (IsTouchDown(&gTouchInput)) {
+        if (WasTouchPressed(&gTouchInput)) {
             if ((stage->shopSprites[MONA_SHOP_OFFER].flags >> PLAY_WIDGET_VISIBLE_BIT) & 1)
                 PlaySoundEffect(stage->sound, MONA_SOUND_BUY);
             SetControlVisibility(&stage->shopSprites[MONA_SHOP_OFFER], 0);
@@ -165,10 +165,10 @@ extern "C" void MonaStage_UpdateLevelUp(MonaStage *stage, int time)
         LAYERS(SCREEN_SUB) &= ~STAGE_LAYER_BG1;
         LoadPaletteFromBuffer(STAGE_PALETTE(STAGE_BOTTOM_BG), gMonaShopPalette, 0);
         LoadPaletteFromBuffer(STAGE_PALETTE(STAGE_TOP_BG), gMonaShopPalette, 0);
-        LoadSceneBackgroundCharData(STAGE_BOTTOM_BG | 2, gMonaShopBottomChars, 0, 1);
-        LoadSceneBackgroundCharData(STAGE_TOP_BG | 2, gMonaShopTopChars, 0, 1);
-        LoadTileResourceAt(&gMainBg2, 0, &stage->shopBottom);
-        LoadTileResourceAt(&gSubBg2, 0, &stage->shopTop);
+        LoadCharacterGraphicsMemory(STAGE_BOTTOM_BG | 2, gMonaShopBottomChars, 0, 1);
+        LoadCharacterGraphicsMemory(STAGE_TOP_BG | 2, gMonaShopTopChars, 0, 1);
+        CopyWholeTilemap(&gMainBg2, 0, &stage->shopBottom);
+        CopyWholeTilemap(&gSubBg2, 0, &stage->shopTop);
         SHOW_CORRIDOR_SPRITES(0);
         LoadPaletteFromBuffer(STAGE_PALETTE(STAGE_BOTTOM_OBJ), gMonaShopPalette, 0);
         QueueObjCharData(&gOamSystem, GRAPHICS_MAIN_ENGINE, gMonaShopSpriteChars, 0, 1);
@@ -211,10 +211,10 @@ extern "C" void MonaStage_UpdateLevelUp(MonaStage *stage, int time)
         gStageDisplay.sub.blendMode = DISPLAY_BLEND_ALPHA;
         LoadPaletteFromMemory(STAGE_PALETTE(STAGE_BOTTOM_BG), gMonaTables.wonBottomPalettes[0], 0, 0, STAGE_PALETTE_BYTES);
         LoadPaletteFromMemory(STAGE_PALETTE(STAGE_TOP_BG), gMonaTables.wonTopPalettes[0], 0, 0, STAGE_PALETTE_BYTES);
-        LoadSceneBackgroundCharData(STAGE_BOTTOM_BG | 2, (void *)gMonaTables.wonBottomChars[0], 0, 1);
-        LoadTileResourceAt(&gMainBg2, 0, &stage->wonBottom[0]);
-        LoadSceneBackgroundCharData(STAGE_TOP_BG | 2, (void *)gMonaTables.wonTopChars[0], 0, 1);
-        LoadTileResourceAt(&gSubBg2, 0, &stage->wonTop[0]);
+        LoadCharacterGraphicsMemory(STAGE_BOTTOM_BG | 2, (void *)gMonaTables.wonBottomChars[0], 0, 1);
+        CopyWholeTilemap(&gMainBg2, 0, &stage->wonBottom[0]);
+        LoadCharacterGraphicsMemory(STAGE_TOP_BG | 2, (void *)gMonaTables.wonTopChars[0], 0, 1);
+        CopyWholeTilemap(&gSubBg2, 0, &stage->wonTop[0]);
         LoadPaletteFromBuffer(STAGE_PALETTE(STAGE_BOTTOM_OBJ), gMonaSpritePalette, 0);
         QueueObjCharData(&gOamSystem, GRAPHICS_MAIN_ENGINE, gMonaBottomSpriteChars, 0, 1);
         stage->logo.x = 180;

@@ -10,7 +10,7 @@
 #define DrawScoreGridTiles target_021ea40c
 #define RefreshScoreNoteSprites target_021ea7ec
 #define RefreshPatternOverview target_021eac94
-#define SetMusicCursorPosition target_021eaf00
+#define PositionOverviewFrame target_021eaf00
 #define UpdateNoteSelectionHighlight_021eaf3c target_021eaf3c
 #define UpdatePlayheadSprites target_021eb160
 #define UpdateScorePageButton target_021eb3a4
@@ -30,7 +30,7 @@ void ShowTrackSelectionControls(NoteEditor *);
 void DrawScoreGridTiles(NoteEditor *);
 void RefreshScoreNoteSprites(NoteEditor *);
 void RefreshPatternOverview(NoteEditor *);
-void SetMusicCursorPosition(NoteEditor *);
+void PositionOverviewFrame(NoteEditor *);
 void UpdateNoteSelectionHighlight_021eaf3c(NoteEditor *);
 void UpdatePlayheadSprites(NoteEditor *);
 void UpdateScorePageButton(NoteEditor *);
@@ -69,7 +69,7 @@ void ScrollScorePageLeft(NoteEditor *editor) {
     RefreshScoreNoteSprites(editor);
     RefreshReferenceNoteSprites(editor);
     RefreshPatternOverview(editor);
-    SetMusicCursorPosition(editor);
+    PositionOverviewFrame(editor);
     UpdateNoteSelectionHighlight_021eaf3c(editor);
     if (editor->firstVisibleStep == 0) {
         UpdateScorePageButton(editor);

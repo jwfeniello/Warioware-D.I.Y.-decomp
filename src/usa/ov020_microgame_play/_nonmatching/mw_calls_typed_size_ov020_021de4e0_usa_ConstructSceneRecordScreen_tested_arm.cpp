@@ -3,10 +3,10 @@
 #define ConstructSpriteB target_02011758
 #define ConstructPlayLabel target_021de8a0
 #define ConstructDisplayContainerB target_0200feb4
-#define ConstructPaletteResource target_02007930
+#define ConstructPalette target_02007930
 #define ConstructArrayElements target_020b5f70
 #define ConstructImageBuffer target_01ff81c4
-#define InitSoundHandle target_02005b54
+#define ConstructSoundPlayer target_02005b54
 #define ConstructTilemap target_02008c18
 #define DestructSprite target_02012898
 #define ConstructShelfMedia target_0203d4f4
@@ -16,7 +16,7 @@
 #define ConstructMicrogameRuntime_01ff9bc0 target_01ff9bc0
 #define ConstructDisplayFade target_02011f90
 #define ConstructMicrogameDisplay target_02033220
-#define ResetRecordBuffer_021e4de0 target_021e4de0
+#define ConstructPlayRoundList target_021e4de0
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/microgame_play.h"
@@ -27,11 +27,11 @@ void ConstructSceneBase(MicrogamePlay *, u8 *vtables);
 void ConstructArrayElements(void *, int count, int size, void (*construct)(void *),
                             void (*destruct)(void *));
 void ConstructImageBuffer(CanvasSurface *), ConstructMicrogameRuntime_01ff9bc0(MicrogameRuntime *),
-    InitSoundHandle(void *), ConstructPaletteResource(void *), ConstructTilemap(void *),
+    ConstructSoundPlayer(void *), ConstructPalette(void *), ConstructTilemap(void *),
     ConstructDisplayContainerB(void *), ConstructSpriteB(void *), ConstructDisplayFade(SceneFade *),
     DestructSprite(void *), ConstructMicrogameDisplay(void *), ConstructShelfMedia(void *),
     DestructShelfMedia(void *), ConstructPlayLabel(PlayLabel *),
-    ResetRecordBuffer_021e4de0(PlayRoundList *);
+    ConstructPlayRoundList(PlayRoundList *);
 }
 
 /* thread's `state` (an OSThread's, at + 0x64): 2 is terminated. */
@@ -54,12 +54,12 @@ extern "C" MicrogamePlay *ConstructMicrogamePlayBase(MicrogamePlay *play, u8 *vt
     ConstructImageBuffer(&play->surfaces[1]);
     ConstructImageBuffer(&play->surfaces[2]);
     ConstructImageBuffer(&play->surfaces[3]);
-    ConstructPaletteResource(play->resources[0]);
-    ConstructPaletteResource(play->resources[1]);
-    ConstructPaletteResource(play->resources[2]);
-    ConstructPaletteResource(play->resources[3]);
-    ConstructPaletteResource(play->resources[4]);
-    ConstructPaletteResource(play->resources[5]);
+    ConstructPalette(play->resources[0]);
+    ConstructPalette(play->resources[1]);
+    ConstructPalette(play->resources[2]);
+    ConstructPalette(play->resources[3]);
+    ConstructPalette(play->resources[4]);
+    ConstructPalette(play->resources[5]);
     ConstructTilemap(play->bgResources[0]);
     ConstructTilemap(play->bgResources[1]);
     ConstructTilemap(play->bgResources[2]);
@@ -104,10 +104,10 @@ extern "C" MicrogamePlay *ConstructMicrogamePlayBase(MicrogamePlay *play, u8 *vt
     ConstructDisplayFade(&play->fade);
     ConstructMicrogameRuntime_01ff9bc0(&play->runtime);
     ConstructMicrogameDisplay(play->display);
-    ResetRecordBuffer_021e4de0(&play->rounds);
-    InitSoundHandle(play->effectSounds);
-    InitSoundHandle(play->music);
-    InitSoundHandle(play->music2);
+    ConstructPlayRoundList(&play->rounds);
+    ConstructSoundPlayer(play->effectSounds);
+    ConstructSoundPlayer(play->music);
+    ConstructSoundPlayer(play->music2);
     /* Word by word, as the retail code does. */
     play->sprites[0].files[0] = 0;
     play->sprites[0].files[1] = 0;

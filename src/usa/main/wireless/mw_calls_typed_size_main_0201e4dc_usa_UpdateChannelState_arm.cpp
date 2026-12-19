@@ -2,25 +2,25 @@
 #define UpdateMpSession main_0201e4dc_usa_UpdateChannelState
 #define QueueMpStates target_0201e300
 #define UpdateMpBusyFlag target_0201ebe0
-#define PollChannelReadyState target_0201efdc
+#define ResetMpHardware target_0201efdc
 #define MpAssertFailed target_0201856c
 #define HasPendingMpError target_0201e4a8
-#define ResetChannelEntry target_0201eb48
-#define ClearChannelPendingFlags target_0201eab0
+#define ResetMpToIdle target_0201eb48
+#define EndMpModes target_0201eab0
 #define FinishMpStep target_0201ee1c
 #define WirelessUpdate target_0201a108
-#define RequestChannelTransition target_0201def8
+#define EndMpChildSession target_0201def8
 #define RaiseMpError target_0201ef74
-#define RunChannelHandlers target_0201ec24
+#define RunMpSteps target_0201ec24
 #define DisableIrq target_02094b6c
 #define SetIrqDisableBit target_02094b80
-#define GetChannelCurrentState target_0201e16c
+#define IsMpConnected target_0201e16c
 #define MemCopyAsm target_020956d8
 #define LatchChannelFlag target_0201f020
-#define UpdateChannelStates target_0201f048
+#define UpdateMpConnections target_0201f048
 #define ResetMpStateMachine target_0201e908
 #define ClearMpError target_0201dc84
-#define RequestChannelClose_0201dd94 target_0201dd94
+#define EndMpParentSession target_0201dd94
 /* NAMES END */
 #include "wwdiy/multiplayer.h"
 typedef unsigned char u8;
@@ -28,13 +28,13 @@ extern "C" {
 unsigned DisableIrq();
 void SetIrqDisableBit(unsigned);
 void MpAssertFailed(int);
-int HasPendingMpError(MpMgr *), GetChannelCurrentState(MpMgr *), QueueMpStates(MpMgr *, int);
+int HasPendingMpError(MpMgr *), IsMpConnected(MpMgr *), QueueMpStates(MpMgr *, int);
 void MemCopyAsm(void *, void *, unsigned);
-void UpdateMpBusyFlag(MpMgr *), ResetChannelEntry(MpMgr *), ClearChannelPendingFlags(MpMgr *, int),
-    LatchChannelFlag(MpMgr *), UpdateChannelStates(MpMgr *), FinishMpStep(MpMgr *),
-    WirelessUpdate(MpSRMgr *), RequestChannelTransition(MpMgr *), RaiseMpError(MpMgr *, int),
-    ResetMpStateMachine(MpMgr *), ClearMpError(MpMgr *, int), RequestChannelClose_0201dd94(MpMgr *),
-    PollChannelReadyState(MpMgr *), RunChannelHandlers(MpMgr *);
+void UpdateMpBusyFlag(MpMgr *), ResetMpToIdle(MpMgr *), EndMpModes(MpMgr *, int),
+    LatchChannelFlag(MpMgr *), UpdateMpConnections(MpMgr *), FinishMpStep(MpMgr *),
+    WirelessUpdate(MpSRMgr *), EndMpChildSession(MpMgr *), RaiseMpError(MpMgr *, int),
+    ResetMpStateMachine(MpMgr *), ClearMpError(MpMgr *, int), EndMpParentSession(MpMgr *),
+    ResetMpHardware(MpMgr *), RunMpSteps(MpMgr *);
 }
 /* Disables interrupts for its lifetime. */
 struct InterruptGuard {
@@ -57,11 +57,11 @@ struct InterruptGuard {
  *    clears another error once nothing is busy, or else ends parent and
  *    child mode and queues the steps to IDLE and NONE.
  * 5. Takes over a pending error one frame after it was raised (notifying
- *    through PollChannelReadyState in that frame); while an error is in
+ *    through ResetMpHardware in that frame); while an error is in
  *    effect nothing more is done.
  * 6. Ages the found parents, taking new scan results into free slots
  *    with a lifetime of parentLifetime + 60 frames, and runs the step
- *    handlers (RunChannelHandlers).
+ *    handlers (RunMpSteps).
  * 7. In IDLE about to connect as a child, takes a requested reconnect. */
 extern "C" void UpdateMpSession(MpMgr *session) {
   if (!session->wmBuffer)
@@ -73,8 +73,8 @@ extern "C" void UpdateMpSession(MpMgr *session) {
       return;
     }
     if (session->resetFailed) {
-      ResetChannelEntry(session);
-      ClearChannelPendingFlags(session, 1);
+      ResetMpToIdle(session);
+      EndMpModes(session, 1);
     } else {
       session->state = MP_STATE_IDLE;
       for (int i = 0; i < MP_STATE_QUEUE_SIZE; ++i)
@@ -84,8 +84,8 @@ extern "C" void UpdateMpSession(MpMgr *session) {
       session->stepFailed = 0;
       session->scanning = 0;
       if (!session->reconnecting) {
-        ResetChannelEntry(session);
-        ClearChannelPendingFlags(session, 1);
+        ResetMpToIdle(session);
+        EndMpModes(session, 1);
       }
       if (session->reconnecting) {
         session->reconnecting = 0;
@@ -98,15 +98,15 @@ extern "C" void UpdateMpSession(MpMgr *session) {
     session->resetFailed = 0;
   }
   LatchChannelFlag(session);
-  UpdateChannelStates(session);
+  UpdateMpConnections(session);
   FinishMpStep(session);
-  if (GetChannelCurrentState(session)) {
+  if (IsMpConnected(session)) {
     WirelessUpdate(session->srMgr);
     if (session->srMgr->field151A) {
       if (session->parentMode)
         MpAssertFailed(0x18a2);
       else {
-        RequestChannelTransition(session);
+        EndMpChildSession(session);
         RaiseMpError(session, MP_ERROR_ENDED_BY_PARENT);
       }
     }
@@ -129,9 +129,9 @@ extern "C" void UpdateMpSession(MpMgr *session) {
             ClearMpError(session, 0);
           else {
             if (session->parentMode)
-              RequestChannelClose_0201dd94(session);
+              EndMpParentSession(session);
             if (session->childMode)
-              RequestChannelTransition(session);
+              EndMpChildSession(session);
             QueueMpStates(session, MP_STATE_IDLE);
             QueueMpStates(session, MP_STATE_NONE);
           }
@@ -149,7 +149,7 @@ extern "C" void UpdateMpSession(MpMgr *session) {
     }
   }
   if (notify) {
-    PollChannelReadyState(session);
+    ResetMpHardware(session);
     return;
   }
   {
@@ -173,7 +173,7 @@ extern "C" void UpdateMpSession(MpMgr *session) {
       }
     }
   }
-  RunChannelHandlers(session);
+  RunMpSteps(session);
   if (session->state == MP_STATE_IDLE && session->stateQueue[0] == MP_STATE_CHILD_CONNECTED) {
     u8 reconnect;
     {
@@ -182,7 +182,7 @@ extern "C" void UpdateMpSession(MpMgr *session) {
       session->reconnectRequested = 0;
     }
     if (reconnect) {
-      PollChannelReadyState(session);
+      ResetMpHardware(session);
       session->reconnecting = 1;
     }
   }

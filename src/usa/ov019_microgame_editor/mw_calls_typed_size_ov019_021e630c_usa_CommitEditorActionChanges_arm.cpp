@@ -3,7 +3,7 @@
 #define WriteRuleBits target_0202d610
 #define WriteRuleBitsB target_0202d684
 #define ReadRuleBits target_0202d690
-#define ClampUnsigned_021e389c target_021e389c
+#define ClampRuleValue target_021e389c
 #define gNoCallback target_020bfc00
 #define PositionEditorPanel_0220421c target_0220421c
 #define SetMotionReverse target_0200ee2c
@@ -12,10 +12,10 @@
 #define ClearEditorControlsDirtyFlag target_022036c0
 #define GetObjectArtFrameCount target_02031458
 #define ShowButtonStateAndPlaySound target_02037bd4
-#define ReleaseHandle_0208c230 target_0208c230
+#define NNS_SndPlayerStopSeq target_0208c230
 #define GetEditorModePanel target_022059e8
 #define gSaveManagerHigh target_021cad24
-#define StopSoundHandle_02005be0 target_02005be0
+#define StopSoundPlayer target_02005be0
 #define PlayMotionWithCallback target_0200ee5c
 #define MoveDisplayObjectTo target_0200f084
 #define ResetEditorIdleTimer target_02039d3c
@@ -42,7 +42,7 @@ typedef int s32;
 #define SCENE_OFFSET(member) ((int)&((MicrogameEditor *)0)->member)
 extern "C" {
 extern MemberCallbackRecord gNoCallback;
-int StopSoundHandle_02005be0(u8 *, int);
+int StopSoundPlayer(u8 *, int);
 int SetMotionReverse(u8 *, int);
 int PlayMotionWithCallback(u8 *, int, MemberCallbackRecord);
 int MoveDisplayObjectTo(u8 *, int, int, int, int);
@@ -52,9 +52,9 @@ int ReadRuleBits(void *, int, int);
 int GetObjectArtFrameCount(int, int, int);
 int ShowButtonStateAndPlaySound(u8 *, u8 *, int, int, int);
 int ResetEditorIdleTimer(u8 *);
-int ReleaseHandle_0208c230(u8 *, int);
+int NNS_SndPlayerStopSeq(u8 *, int);
 extern int gSaveManagerHigh;
-int ClampUnsigned_021e389c(int, int, int);
+int ClampRuleValue(int, int, int);
 int PressEditorItemButton(u8 *, u8 *);
 int InvalidateEditorListItems(u8 *);
 int AnimateEditorSlotControlMove(u8 *, int, int);
@@ -160,7 +160,7 @@ extern "C" void CommitEditorActionChanges(u8 *editor,
     }
     break;
   }
-  StopSoundHandle_02005be0(SCENE->sound29E0, 0);
+  StopSoundPlayer(SCENE->sound29E0, 0);
   SetMotionReverse((u8 *)&SCENE->sceneControlC84, 0);
   mode = ED->state;
   actionOffset = ED->actionIndex * 0xC;
@@ -200,7 +200,7 @@ extern "C" void CommitEditorActionChanges(u8 *editor,
     break;
   case 0x6:
     if (ED->pickedValue !=
-        ClampUnsigned_021e389c(ReadRuleBits(actions + actionOffset, 7, 3), 0,
+        ClampRuleValue(ReadRuleBits(actions + actionOffset, 7, 3), 0,
                         1)) {
       SCENE->actionChanged = 1;
     }
@@ -208,7 +208,7 @@ extern "C" void CommitEditorActionChanges(u8 *editor,
     break;
   case 0x5:
     if (ED->pickedValue !=
-        ClampUnsigned_021e389c(ReadRuleBits(actions + actionOffset, 4, 3), 0,
+        ClampRuleValue(ReadRuleBits(actions + actionOffset, 4, 3), 0,
                         1)) {
       SCENE->actionChanged = 1;
     }
@@ -241,21 +241,21 @@ extern "C" void CommitEditorActionChanges(u8 *editor,
     break;
   case 0xE:
     if ((ED->pickedKind + 1) !=
-        ClampUnsigned_021e389c(ReadRuleBits(condition, 0, 4), 0, 6)) {
+        ClampRuleValue(ReadRuleBits(condition, 0, 4), 0, 6)) {
       SCENE->actionChanged = 1;
     }
     WriteRuleBits(condition, 0, 4, ED->pickedKind + 1);
     break;
   case 0xF:
     if (ED->pickedValue !=
-        ClampUnsigned_021e389c(ReadRuleBits(condition, 4, 2), 0, 1)) {
+        ClampRuleValue(ReadRuleBits(condition, 4, 2), 0, 1)) {
       SCENE->actionChanged = 1;
     }
     WriteRuleBits(condition, 4, 2, ED->pickedValue);
     break;
   case 0x10:
     if (ED->pickedValue !=
-        ClampUnsigned_021e389c(ReadRuleBits(condition, 4, 8), 0, 1)) {
+        ClampRuleValue(ReadRuleBits(condition, 4, 8), 0, 1)) {
       SCENE->actionChanged = 1;
     }
     WriteRuleBits(condition, 4, 8, ED->pickedValue);
@@ -266,21 +266,21 @@ extern "C" void CommitEditorActionChanges(u8 *editor,
     break;
   case 0x12:
     if (ED->pickedValue !=
-        ClampUnsigned_021e389c(ReadRuleBits(condition, 4, 2), 0, 1)) {
+        ClampRuleValue(ReadRuleBits(condition, 4, 2), 0, 1)) {
       SCENE->actionChanged = 1;
     }
     WriteRuleBits(condition, 4, 2, ED->pickedValue);
     break;
   case 0x13:
     if (ED->pickedValue !=
-        ClampUnsigned_021e389c(ReadRuleBits(condition, 0x32, 2), 0, 1)) {
+        ClampRuleValue(ReadRuleBits(condition, 0x32, 2), 0, 1)) {
       SCENE->actionChanged = 1;
     }
     WriteRuleBits(condition, 0x32, 2, ED->pickedValue);
     break;
   case 0x14:
     if (ED->pickedValue !=
-        ClampUnsigned_021e389c(ReadRuleBits(condition, 0x32, 2), 0, 1)) {
+        ClampRuleValue(ReadRuleBits(condition, 0x32, 2), 0, 1)) {
       SCENE->actionChanged = 1;
     }
     WriteRuleBits(condition, 0x32, 2, ED->pickedValue);
@@ -302,7 +302,7 @@ extern "C" void CommitEditorActionChanges(u8 *editor,
     break;
   case 0x19:
     if (ED->pickedValue !=
-        ClampUnsigned_021e389c(ReadRuleBits(condition, 4, 8), 0, 1)) {
+        ClampRuleValue(ReadRuleBits(condition, 4, 8), 0, 1)) {
       SCENE->actionChanged = 1;
     }
     WriteRuleBits(condition, 4, 8, ED->pickedValue);
@@ -312,7 +312,7 @@ extern "C" void CommitEditorActionChanges(u8 *editor,
     break;
   case 0x1B:
     if (ED->pickedKind !=
-        ClampUnsigned_021e389c(ReadRuleBits(condition, 4, 8), 0, 5)) {
+        ClampRuleValue(ReadRuleBits(condition, 4, 8), 0, 5)) {
       SCENE->actionChanged = 1;
     }
     WriteRuleBits(condition, 4, 8, ED->pickedKind);
@@ -325,7 +325,7 @@ extern "C" void CommitEditorActionChanges(u8 *editor,
     break;
   case 0x1E:
     if ((ED->pickedKind + 1) !=
-        ClampUnsigned_021e389c(ReadRuleBits(actions + actionOffset, 0, 4), 0,
+        ClampRuleValue(ReadRuleBits(actions + actionOffset, 0, 4), 0,
                         7)) {
       SCENE->actionChanged = 1;
     }
@@ -333,7 +333,7 @@ extern "C" void CommitEditorActionChanges(u8 *editor,
     break;
   case 0x1F:
     if (ED->pickedKind !=
-        ClampUnsigned_021e389c(ReadRuleBits(actions + actionOffset, 4, 4), 0,
+        ClampRuleValue(ReadRuleBits(actions + actionOffset, 4, 4), 0,
                         5)) {
       SCENE->actionChanged = 1;
     }
@@ -341,7 +341,7 @@ extern "C" void CommitEditorActionChanges(u8 *editor,
     break;
   case 0x20:
     if (ED->pickedValue !=
-        ClampUnsigned_021e389c(ReadRuleBits(actions + actionOffset, 8, 2), 0,
+        ClampRuleValue(ReadRuleBits(actions + actionOffset, 8, 2), 0,
                         1)) {
       SCENE->actionChanged = 1;
     }
@@ -349,7 +349,7 @@ extern "C" void CommitEditorActionChanges(u8 *editor,
     break;
   case 0x21:
     if (ED->pickedValue !=
-        ClampUnsigned_021e389c(ReadRuleBits(actions + actionOffset, 0xA, 2), 0, 1)) {
+        ClampRuleValue(ReadRuleBits(actions + actionOffset, 0xA, 2), 0, 1)) {
       SCENE->actionChanged = 1;
     }
     WriteRuleBits(actions + actionOffset, 0xA, 2, ED->pickedValue);
@@ -367,7 +367,7 @@ extern "C" void CommitEditorActionChanges(u8 *editor,
     break;
   case 0x25:
     if (ED->pickedValue !=
-        ClampUnsigned_021e389c(ReadRuleBits(actions + actionOffset, 0x24, 2), 0, 2)) {
+        ClampRuleValue(ReadRuleBits(actions + actionOffset, 0x24, 2), 0, 2)) {
       SCENE->actionChanged = 1;
     }
     WriteRuleBits(actions + actionOffset, 0x24, 2, ED->pickedValue);
@@ -384,7 +384,7 @@ extern "C" void CommitEditorActionChanges(u8 *editor,
     break;
   case 0x29:
     if (ED->pickedValue !=
-        ClampUnsigned_021e389c(ReadRuleBits(actions + actionOffset, 8, 4), 0,
+        ClampRuleValue(ReadRuleBits(actions + actionOffset, 8, 4), 0,
                         1)) {
       SCENE->actionChanged = 1;
     }
@@ -392,7 +392,7 @@ extern "C" void CommitEditorActionChanges(u8 *editor,
     break;
   case 0x2A:
     if (ED->pickedValue !=
-        ClampUnsigned_021e389c(ReadRuleBits(actions + actionOffset, 0xC, 3), 0, 1)) {
+        ClampRuleValue(ReadRuleBits(actions + actionOffset, 0xC, 3), 0, 1)) {
       SCENE->actionChanged = 1;
     }
     WriteRuleBits(actions + actionOffset, 0xC, 3, ED->pickedValue);
@@ -444,7 +444,7 @@ extern "C" void CommitEditorActionChanges(u8 *editor,
     break;
   case 0x39:
     if (ED->pickedValue !=
-        ClampUnsigned_021e389c(ReadRuleBits(actions + actionOffset, 4, 8), 0,
+        ClampRuleValue(ReadRuleBits(actions + actionOffset, 4, 8), 0,
                         1)) {
       SCENE->actionChanged = 1;
     }
@@ -460,7 +460,7 @@ extern "C" void CommitEditorActionChanges(u8 *editor,
     break;
   case 0x3C:
     if (ED->pickedKind !=
-        ClampUnsigned_021e389c(ReadRuleBits(actions + actionOffset, 4, 8), 0,
+        ClampRuleValue(ReadRuleBits(actions + actionOffset, 4, 8), 0,
                         7)) {
       SCENE->actionChanged = 1;
     }
@@ -550,7 +550,7 @@ extern "C" void CommitEditorActionChanges(u8 *editor,
     ClearEditorActionHighlights(editor);
     ClearEditorControlsDirtyFlag(editor);
     InvalidateEditorListItems(editor);
-    ReleaseHandle_0208c230(SCENE->sound29E8, 8);
+    NNS_SndPlayerStopSeq(SCENE->sound29E8, 8);
     break;
   case 0x44:
     PositionEditorPanel_0220421c(editor, gNoCallback);
@@ -567,7 +567,7 @@ extern "C" void CommitEditorActionChanges(u8 *editor,
       AnimateEditorSlotControlMove(editor, 1, 3);
       SCENE->controlsEDB0[1].inputFlags =
           (u8)(SCENE->controlsEDB0[1].inputFlags & ~CONTROL_ENABLED);
-      ReleaseHandle_0208c230(SCENE->sound29E8, 8);
+      NNS_SndPlayerStopSeq(SCENE->sound29E8, 8);
     }
     break;
   case 0xF:

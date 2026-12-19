@@ -9,6 +9,8 @@
 #define gScreens target_020c94f4
 #define gSubBg1 target_021a0b34
 #define gNoCallback target_020bfc00
+#define str_BrowserB1_NCLR target_021e3c7c
+#define str_BrowserO1_NCLR target_021e3c8c
 #define LoadCharacterGraphicsFile target_020088e0
 #define LoadObjCharFile target_0200aff0
 #define SetTilemapFormatAndSize target_02008ddc
@@ -22,6 +24,26 @@
 #define gPalettes target_021a0a6c
 #define gSaveManager target_021a2d24
 #define gBoardThreadOrder target_021a5855
+#define SetUpMessageBoard_data_021e0f60 target_021e0f60
+#define SetUpMessageBoard_data_021e0f7c target_021e0f7c
+#define str_Menu_Browser target_021e3c6c
+#define str_BrowserB0_NCGR_P target_021e3c9c
+#define str_BrowserB1_NCGR_P target_021e3cb0
+#define str_BrowserO0_NCGR_P target_021e3cc4
+#define str_BrowserO1_NCGR_P target_021e3cd8
+#define str_BrowserBPC_NSCR target_021e3cec
+#define str_BrowserBThread_NSCR target_021e3cfc
+#define str_BrowserBPCstart_NSCR target_021e3d10
+#define str_BrowserTWindow_NSCR target_021e3d28
+#define str_BrowserTPC_NSCR target_021e3d3c
+#define str_Browser0_NCER_P target_021e3d4c
+#define str_Browser0_NANR_P target_021e3d5c
+#define str_Browser1_NCER target_021e3d6c
+#define str_Browser1_NANR target_021e3d7c
+#define SetUpMessageBoard_data_021e236c target_021e236c
+#define SetUpMessageBoard_data_021e1018 target_021e1018
+#define SetUpMessageBoard_data_021e10d8 target_021e10d8
+#define SetUpMessageBoard_data_021e0f98 target_021e0f98
 #define ReleaseMessageBoardResources target_021df5ac
 #define InitializeScenePromptControls target_02035678
 #define LoadMessageBank target_0200c2e0
@@ -34,7 +56,7 @@
 #define AttachSpriteWidgetToVector target_020114b0
 #define SizeMenuScrollBar target_021e0098
 #define GetTilemapCellByIndex target_0200962c
-#define AdvanceSequenceCounter target_02001c50
+#define AdvanceStepSequence target_02001c50
 #define UpdateSpriteImageMatrix target_0200a90c
 #define StartDisplayFade target_02012198
 #define PlaySoundOnce target_02005bbc
@@ -67,30 +89,30 @@ extern u8 target_021a0b48[];
 extern u8 gSaveManager[];
 extern u8 gBoardThreadOrder[];
 extern u32 gNoCallback[];
-extern s32 target_021e0f60[];
-extern s32 target_021e0f7c[];
-extern char target_021e3c6c[];
-extern char target_021e3c7c[];
-extern char target_021e3c8c[];
-extern char target_021e3c9c[];
-extern char target_021e3cb0[];
-extern char target_021e3cc4[];
-extern char target_021e3cd8[];
-extern char target_021e3cec[];
-extern char target_021e3cfc[];
-extern char target_021e3d10[];
-extern char target_021e3d28[];
-extern char target_021e3d3c[];
-extern char target_021e3d4c[];
-extern char target_021e3d5c[];
-extern char target_021e3d6c[];
-extern char target_021e3d7c[];
+extern s32 SetUpMessageBoard_data_021e0f60[];
+extern s32 SetUpMessageBoard_data_021e0f7c[];
+extern char str_Menu_Browser[];
+extern char str_BrowserB1_NCLR[];
+extern char str_BrowserO1_NCLR[];
+extern char str_BrowserB0_NCGR_P[];
+extern char str_BrowserB1_NCGR_P[];
+extern char str_BrowserO0_NCGR_P[];
+extern char str_BrowserO1_NCGR_P[];
+extern char str_BrowserBPC_NSCR[];
+extern char str_BrowserBThread_NSCR[];
+extern char str_BrowserBPCstart_NSCR[];
+extern char str_BrowserTWindow_NSCR[];
+extern char str_BrowserTPC_NSCR[];
+extern char str_Browser0_NCER_P[];
+extern char str_Browser0_NANR_P[];
+extern char str_Browser1_NCER[];
+extern char str_Browser1_NANR[];
 extern u8 target_021e1d2c[];
-extern u8 target_021e236c[];
-extern u8 target_021e1018[];
+extern u8 SetUpMessageBoard_data_021e236c[];
+extern u8 SetUpMessageBoard_data_021e1018[];
 extern u8 target_021e206c[];
-extern u8 target_021e10d8[];
-extern u8 target_021e0f98[];
+extern u8 SetUpMessageBoard_data_021e10d8[];
+extern u8 SetUpMessageBoard_data_021e0f98[];
 
 void ReleaseMessageBoardResources(u8 *);
 void InitializeScenePromptControls(u8 *);
@@ -117,7 +139,7 @@ void DrawThreadTitle(u8 *, int);
 int GetTilemapCellByIndex(void *, int);
 void FillTileRect_02008ec0(void *, int, int, int, int, int);
 void CopyTilemapRectangle(void *, int, int, int, int, void *, int, int);
-void AdvanceSequenceCounter(void *, int);
+void AdvanceStepSequence(void *, int);
 void UpdateSpriteImageMatrix(void *);
 void StartDisplayFade(void *, int, int, int, int);
 void PlaySoundOnce(void *, int);
@@ -135,6 +157,9 @@ void PlaySoundOnce(void *, int);
     FillTileRect_02008ec0(gMainBg1, 2, 0, 0x1b, 1, r5);           \
     FillTileRect_02008ec0(gMainBg1, 1, 0x2e, 0x1c, 0x12, r5)
 
+/* Builds the message board: loads the fonts, pictures and messages of both
+ * screens, attaches its lists and buttons to their layout tables and fills
+ * the thread list. */
 void SetUpMessageBoard(u8 *self)
 {
     int i;
@@ -158,17 +183,17 @@ void SetUpMessageBoard(u8 *self)
     G32(0x10) = 0x17;
     G32(0x138) = 0x13;
     ApplyDisplaySettings(gScreens);
-    SetRomDirectory(target_021e3c6c);
+    SetRomDirectory(str_Menu_Browser);
 
-    LOAD_PAL(0x14, target_021e3c7c);
-    LOAD_PAL(0x24, target_021e3c7c);
-    LOAD_PAL(0x18, target_021e3c8c);
-    LOAD_PAL(0x28, target_021e3c8c);
+    LOAD_PAL(0x14, str_BrowserB1_NCLR);
+    LOAD_PAL(0x24, str_BrowserB1_NCLR);
+    LOAD_PAL(0x18, str_BrowserO1_NCLR);
+    LOAD_PAL(0x28, str_BrowserO1_NCLR);
 
-    LoadCharacterGraphicsFile(0x14, target_021e3c9c, 0, 1);
-    LoadCharacterGraphicsFile(0x24, target_021e3cb0, 0, 1);
-    LoadObjCharFile(0x10, target_021e3cc4, 0, 1);
-    LoadObjCharFile(0x20, target_021e3cd8, 0, 1);
+    LoadCharacterGraphicsFile(0x14, str_BrowserB0_NCGR_P, 0, 1);
+    LoadCharacterGraphicsFile(0x24, str_BrowserB1_NCGR_P, 0, 1);
+    LoadObjCharFile(0x10, str_BrowserO0_NCGR_P, 0, 1);
+    LoadObjCharFile(0x20, str_BrowserO1_NCGR_P, 0, 1);
 
     ResetBackgroundLayers(gBgLayers);
     SetTilemapFormatAndSize(target_021a0b20, 2, 0);
@@ -182,20 +207,20 @@ void SetUpMessageBoard(u8 *self)
     FillTilemapRange(gSubBg1, 0);
     FillTilemapRange(target_021a0b48, 0);
 
-    LoadScreenTilemap(gBgLayers, target_021e3cec, 0, 0);
-    LoadScreenTilemap(gMainBg1, target_021e3cfc, 0, 0);
-    LoadScreenTilemap(target_021a0af8, target_021e3d10, 0, 0);
-    LoadScreenTilemap(target_021a0b20, target_021e3d28, 0, 0);
-    LoadScreenTilemap(gSubBg1, target_021e3d3c, 0, 0);
+    LoadScreenTilemap(gBgLayers, str_BrowserBPC_NSCR, 0, 0);
+    LoadScreenTilemap(gMainBg1, str_BrowserBThread_NSCR, 0, 0);
+    LoadScreenTilemap(target_021a0af8, str_BrowserBPCstart_NSCR, 0, 0);
+    LoadScreenTilemap(target_021a0b20, str_BrowserTWindow_NSCR, 0, 0);
+    LoadScreenTilemap(gSubBg1, str_BrowserTPC_NSCR, 0, 0);
     gBgLayers[0x10] = 1;
     gBgLayers[0x24] = 1;
     gBgLayers[0x60] = 1;
     gBgLayers[0x74] = 1;
 
-    U32(0x24c8) = LoadCellBankFile(self + 0x24d0, target_021e3d4c, 1);
-    U32(0x24cc) = LoadAnimationBankFile(self + 0x24d4, target_021e3d5c, 1);
-    U32(0x24d8) = LoadCellBankFile(self + 0x24e0, target_021e3d6c, 0);
-    U32(0x24dc) = LoadAnimationBankFile(self + 0x24e4, target_021e3d7c, 0);
+    U32(0x24c8) = LoadCellBankFile(self + 0x24d0, str_Browser0_NCER_P, 1);
+    U32(0x24cc) = LoadAnimationBankFile(self + 0x24d4, str_Browser0_NANR_P, 1);
+    U32(0x24d8) = LoadCellBankFile(self + 0x24e0, str_Browser1_NCER, 0);
+    U32(0x24dc) = LoadAnimationBankFile(self + 0x24e4, str_Browser1_NANR, 0);
 
     for (i = 0x14; i < 0x18; i++)
         ClearVramTile(i, 0);
@@ -203,11 +228,11 @@ void SetUpMessageBoard(u8 *self)
         ClearVramTile(i, 0);
 
     MAKE_LIST(0x3be8, 0x3cc0, target_021e1d2c, 1, 0x24d0, 0x24d4);
-    MAKE_LIST(0x3e30, 0x3f08, target_021e236c, 0x64, 0x24d0, 0x24d4);
-    MAKE_LIST(0xcec8, 0xcfa0, target_021e1018, 3, 0x24d0, 0x24d4);
+    MAKE_LIST(0x3e30, 0x3f08, SetUpMessageBoard_data_021e236c, 0x64, 0x24d0, 0x24d4);
+    MAKE_LIST(0xcec8, 0xcfa0, SetUpMessageBoard_data_021e1018, 3, 0x24d0, 0x24d4);
     MAKE_LIST(0xd3f0, 0xd4c8, target_021e206c, 0xc, 0x24d0, 0x24d4);
-    MAKE_LIST(0xe608, 0xe6e0, target_021e10d8, 0x1b, 0x24e0, 0x24e4);
-    MAKE_LIST(0x10db0, 0x10e88, target_021e0f98, 2, 0x24d0, 0x24d4);
+    MAKE_LIST(0xe608, 0xe6e0, SetUpMessageBoard_data_021e10d8, 0x1b, 0x24e0, 0x24e4);
+    MAKE_LIST(0x10db0, 0x10e88, SetUpMessageBoard_data_021e0f98, 2, 0x24d0, 0x24d4);
 
     AddDisplayChild(self + 0x38, self + 0x3e30);
     AddDisplayChild(self + 0x38, self + 0xcec8);
@@ -261,7 +286,7 @@ void SetUpMessageBoard(u8 *self)
         FillTileRect_02008ec0(gMainBg1, 2, 0, 0x1b, 1, r5);
         DRAW_TAIL(r5);
     } else if (n < 7) {
-        FillTileRect_02008ec0(gMainBg1, 2, target_021e0f60[n], 0x1b, target_021e0f7c[n], r5);
+        FillTileRect_02008ec0(gMainBg1, 2, SetUpMessageBoard_data_021e0f60[n], 0x1b, SetUpMessageBoard_data_021e0f7c[n], r5);
         FillTileRect_02008ec0(gMainBg1, 2, 0, 0x1b, 1, r5);
         DRAW_TAIL(r5);
     } else {
@@ -271,7 +296,7 @@ void SetUpMessageBoard(u8 *self)
     }
 
     U32(0x11248) = 0;
-    AdvanceSequenceCounter(self + 0x11244, 0);
+    AdvanceStepSequence(self + 0x11244, 0);
 
     U32(0x112a4) = 0xa0;
     G32(0x1e0) = -0xa0;

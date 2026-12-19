@@ -5,7 +5,7 @@
 #define ClampInt_021e93b8 target_021e93b8
 #define _s32_div_f target_020b3f68
 #define PlaySoundOnce target_02005bbc
-#define StopSoundHandle_02005be0 target_02005be0
+#define StopSoundPlayer target_02005be0
 #define LoadEditorPanelTiles_Surface25A0 target_021f697c
 #define LoadEditorPanelTiles_Surface25C8 target_021f69e8
 /* NAMES END */
@@ -30,7 +30,7 @@ extern u8 gKeyInput[];
 
 s32 _s32_div_f(s32, s32);
 void PlaySoundOnce(void *, s32);
-void StopSoundHandle_02005be0(void *, s32);
+void StopSoundPlayer(void *, s32);
 void SetEntryAnimationIfChanged(EditorControl *, s32, s32);
 void ClampInt_021e93b8(s32 *, s32, s32);
 void LoadEditorPanelTiles_Surface25A0(MicrogameEditor *, s32, s32, s32, s32);
@@ -100,7 +100,7 @@ void UpdateEditorListScroll(MicrogameEditor *editor, EditorPanel *panel) {
                 if (timer == 0) {
                     SetEntryAnimationIfChanged(&editor->SCROLL_LIGHT, 0, 0);
                 }
-                StopSoundHandle_02005be0(editor->sound29E0, 0);
+                StopSoundPlayer(editor->sound29E0, 0);
             }
             target = editor->listScrollTarget;
             scroll = editor->listScroll;

@@ -1,7 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gsCoreThink target_02051894
 #define SetDownloadAttribute target_02248dc4
+#define gsCoreIsShutdown target_020519b0
+#define SOC_Close target_0207a810
 #define ClearQuad_02093bcc target_02093bcc
+#define gsCoreShutdown target_0205193c
+#define CPS_SslAddRandomSeed target_02081fa8
 #define OS_Sleep target_020936b0
+#define OS_GetLowEntropyData target_02094df0
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -10,16 +16,16 @@ typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
 
-extern int target_02051894();
-extern int target_0205193c();
-extern int target_020519b0();
+extern int gsCoreThink();
+extern int gsCoreShutdown();
+extern int gsCoreIsShutdown();
 extern int target_0207a6a8();
 extern int target_0207a75c();
-extern int target_0207a810();
-extern int target_02081fa8();
+extern int SOC_Close();
+extern int CPS_SslAddRandomSeed();
 extern int OS_Sleep();
 extern int ClearQuad_02093bcc();
-extern int target_02094df0();
+extern int OS_GetLowEntropyData();
 extern int target_022227b4();
 extern int target_02246a50();
 extern int target_02246acc();
@@ -44,15 +50,15 @@ unsigned int  ov030_02246fe4_usa_call(unsigned int result)
 
 int ov030_02246ff0_usa_call()
 {
-  target_02094df0(0x225622cu);
-  return target_02081fa8(0x225622cu, 32);
+  OS_GetLowEntropyData(0x225622cu);
+  return CPS_SslAddRandomSeed(0x225622cu, 32);
 }
 
 int  ov030_022470a0_usa_call(int a1, int a2)
 {
   int result;
 
-  for ( result = target_0207a810(a2); result == -26; result = target_0207a810(a2) )
+  for ( result = SOC_Close(a2); result == -26; result = SOC_Close(a2) )
     OS_Sleep(500);
   return result;
 }
@@ -177,8 +183,8 @@ void ov030_0224a61c_usa_call(void)
 
 int ov030_0224a9f4_usa_call()
 {
-  if ( target_020519b0() != 2 )
-    target_02051894(0);
+  if ( gsCoreIsShutdown() != 2 )
+    gsCoreThink(0);
   return target_022227b4();
 }
 
@@ -187,11 +193,11 @@ int ov030_0224b220_usa_call()
   int v0;
   int result;
 
-  target_0205193c();
-  v0 = target_02051894(0);
-  result = target_020519b0(v0);
+  gsCoreShutdown();
+  v0 = gsCoreThink(0);
+  result = gsCoreIsShutdown(v0);
   if ( result != 2 )
-    return target_02051894(0);
+    return gsCoreThink(0);
   return result;
 }
 

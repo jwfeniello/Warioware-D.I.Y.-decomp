@@ -8,7 +8,7 @@
 #define SetMotionReverse target_0200ee2c
 #define SetExitButtonEnabled target_021e9b38
 #define ShowButtonStateAndPlaySound target_02037bd4
-#define SetMenuEntryAnimationState target_021eb1ec
+#define ShowBoothSigns target_021eb1ec
 #define ChangeView target_021e647c
 #define StartMotionDelay target_0200f274
 #define gScreens target_020c94f4
@@ -24,7 +24,7 @@ void LoadViewBackgrounds(ShopScene *, int, int, int), StartMenuZoom(ShopScene *,
     SetMotionReverse(MenuSprite *, int),
     SetExitButtonEnabled(ShopScene *, int, MemberCallbackRecord),
     ShowButtonStateAndPlaySound(ShopScene *, int, int, int, int),
-    SetMenuEntryAnimationState(ShopScene *, int, int), ChangeView(ShopScene *, int, int),
+    ShowBoothSigns(ShopScene *, int, int), ChangeView(ShopScene *, int, int),
     StartMotionDelay(SceneList *, int);
 }
 
@@ -44,7 +44,7 @@ extern "C" void ReturnToHomeView(ShopScene *scene, int button) {
   SetMotionReverse(&scene->actionButtons[1], 0);
   SetExitButtonEnabled(scene, 1, gNoCallback);
   ShowButtonStateAndPlaySound(scene, button, 0, 1, 0);
-  SetMenuEntryAnimationState(scene, 0, 0);
+  ShowBoothSigns(scene, 0, 0);
   ChangeView(scene, SHOP_VIEW_HOME_OPEN, 0);
   StartMotionDelay(&scene->base.control, 8);
   MemberCallbackRecord p = gShopSteps[SHOP_STEP_HOME_OPTIONS];

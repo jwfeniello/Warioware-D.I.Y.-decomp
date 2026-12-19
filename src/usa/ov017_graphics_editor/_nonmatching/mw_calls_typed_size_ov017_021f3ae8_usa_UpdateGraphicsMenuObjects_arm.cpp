@@ -13,7 +13,7 @@
 #define gGraphicsEditTarget target_021a2c94
 #define GetObjectArtRate target_020310a4
 #define GetObjectArtFrameCount target_02031458
-#define SetAnimationIfChanged target_0200aa6c
+#define SetSpriteAnimationIfChanged target_0200aa6c
 #define SetMotionOffset target_0200e560
 /* NAMES END */
 typedef unsigned char u8;
@@ -35,7 +35,7 @@ void SetControlVisibility(void *obj, int visible);
 int GetObjectArtRate(u8 *a, s32 b, s32 c);
 int GetObjectArtFrameCount(u8 *a, s32 b, s32 c);
 void SetSpriteAnimationIndex(void *obj, s16 v);
-void SetAnimationIfChanged(void *obj, s16 v);
+void SetSpriteAnimationIfChanged(void *obj, s16 v);
 void SetMotionOffset(void *obj, s16 x, s16 y);
 void MoveDisplayObjectTo(void *obj, s16 x, s16 y, int a, int b);
 void PlaceDisplayObject(void *obj, s16 x, s16 y);
@@ -49,6 +49,10 @@ void PlaceDisplayObject(void *obj, s16 x, s16 y);
 #define CLRMODE(p) (FLD(p, 0x164, u16) = (u16)(FLD(p, 0x164, u16) & ~0xc00))
 #define CURSOBJ() (gSaveWriteRecord + 0xb104 + gGraphicsEditObject * 0x88)
 
+/* Lays out the object's cels on the top screen: the four side by side, one
+ * in the middle while the animation plays, or in its place on the
+ * background. Hidden unless an object is edited. `immediate` places them
+ * without sliding. */
 extern "C" void UpdateGraphicsMenuObjects(u8 *self, int immediate)
 {
     int i, n;
@@ -84,7 +88,7 @@ extern "C" void UpdateGraphicsMenuObjects(u8 *self, int immediate)
         u8 *o = self + 0xfed8 + i * 0x170;
         if (A9 != 0) SetSpriteAnimationIndex(o + 0xc8, (s16)(D90 + 0x72));
         else SetSpriteAnimationIndex(o + 0xc8, (s16)(D90 + 0x76));
-        SetAnimationIfChanged(self + 0x11530, (s16)(D90 + 0x6d));
+        SetSpriteAnimationIfChanged(self + 0x11530, (s16)(D90 + 0x6d));
     }
     for (i = 0; i < 4; i++) {
         u8 *a = self + 0xf358 + i * 0x170;

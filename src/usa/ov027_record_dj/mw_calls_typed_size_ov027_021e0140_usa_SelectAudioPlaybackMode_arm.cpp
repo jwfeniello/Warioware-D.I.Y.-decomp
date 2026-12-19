@@ -3,13 +3,13 @@
 #define gSound target_020ca010
 #define SetStreamEffect target_020060e8
 #define SetEntryAnimation target_02011960
-#define StopSoundAndFreeBuffer target_020061c8
+#define StopStreamEffect target_020061c8
 /* NAMES END */
 #include "wwdiy/record_dj.h"
 extern "C" {
 /* data_020ca010, probably the sound manager. */
 extern u8 gSound[];
-void SetEntryAnimation(void *, int, int), StopSoundAndFreeBuffer(u8 *),
+void SetEntryAnimation(void *, int, int), StopStreamEffect(u8 *),
     SetStreamEffect(u8 *, int);
 }
 
@@ -28,7 +28,7 @@ extern "C" void SelectRecordDjEffect(RecordDj *dj, RecordDjSprite *button) {
   dj->effect = selected;
   switch (selected) {
   case RECORD_DJ_EFFECT_OFF:
-    StopSoundAndFreeBuffer(gSound);
+    StopStreamEffect(gSound);
     break;
   case RECORD_DJ_EFFECT_DELAY:
     SetStreamEffect(gSound, RECORD_DJ_SOUND_KIND_DELAY);

@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressMakerTestPlayButton ov012_021e1bdc_usa_ResetSceneControlsAndCountUses
 #define StartDisplayFade target_02012198
-#define ResetMenuSoundState target_02005f8c
+#define StopMusic target_02005f8c
 #define gSound target_020ca010
 #define gSaveManagerHigh target_021cad24
 #define StopSongPreview target_021e2acc
@@ -17,7 +17,7 @@ void StartDisplayFade(u8 *, int, int, int, int);
 
 extern "C" {
 extern u8 gMakerCallbacks[], gSound[], gSaveManagerHigh[];
-void StopSongPreview(u8 *, int), ResetMenuSoundState(void *, int);
+void StopSongPreview(u8 *, int), StopMusic(void *, int);
 }
 /* The game's editing statistics (GAME_EDIT_STATS, 0xEA6C in
  * wwdiy/microgame.h): `plays` counts test plays, at most 800. */
@@ -31,7 +31,7 @@ struct Stats {
 #define CALLBACK_AFTER_FADE (88 * 8)
 /* The fade: StartDisplayFade(&fade, FADE_OUT, ...) closes the screen. */
 #define FADE_OUT 2
-/* data_020ca010: the sound system; ResetMenuSoundState fades it. */
+/* data_020ca010: the sound system; StopMusic fades it. */
 #define SOUND_FADE_FRAMES 16
 
 /* Test play button (gameButtons[GAME_BUTTON_TEST_PLAY]): fades the screen
@@ -48,7 +48,7 @@ extern "C" void PressMakerTestPlayButton(MicrogameMaker *scene,
     *(MemberCallbackRecord *)&scene->fade.done = callback;
   }
   StopSongPreview((u8 *)scene, 0);
-  ResetMenuSoundState(gSound, SOUND_FADE_FRAMES);
+  StopMusic(gSound, SOUND_FADE_FRAMES);
   Stats *p = (Stats *)(*(u8 **)(gSaveManagerHigh + MAKER_GAME_OFFSET) + GAME_EDIT_STATS_OFFSET);
   if (p->plays < MAX_COUNTED_PLAYS)
     p->plays++;

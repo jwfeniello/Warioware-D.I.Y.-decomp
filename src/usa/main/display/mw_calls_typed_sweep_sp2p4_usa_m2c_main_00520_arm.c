@@ -5,27 +5,27 @@
 #define SetEntryAnimation main_02011960_usa_m2c_sweep_sp2p4_byte
 #define SetEntryAnimationIfChanged main_02011994_usa_m2c_sweep_sp2p4_byte
 #define SetSpriteAnimationIndex target_0200aa2c
-#define SwapWords_02001c0c target_02001c0c
-#define SwapWords_02001c20 target_02001c20
-#define ApplyIndexedResourceFrame target_0200a9fc
-#define SetAnimationIfChanged target_0200aa6c
+#define SwapVectorSizes target_02001c0c
+#define SwapVectorData target_02001c20
+#define InitSpriteImageAnimation target_0200a9fc
+#define SetSpriteAnimationIfChanged target_0200aa6c
 #define ApplyDisplayLayout target_0200e4c8
 /* NAMES END */
 #include "wwdiy/display.h"
 
-void SwapWords_02001c0c();
-void SwapWords_02001c20();
-void ApplyIndexedResourceFrame();
+void SwapVectorSizes();
+void SwapVectorData();
+void InitSpriteImageAnimation();
 void SetSpriteAnimationIndex();            /* (image, sequence) */
-void SetAnimationIfChanged();              /* the same, unless it already plays */
+void SetSpriteAnimationIfChanged();              /* the same, unless it already plays */
 void ApplyDisplayLayout();
 
 /* Older version, not used by the build (the current one is in
  * mw_calls_typed_main_usa_240_1_arm.c): swaps two child lists. */
 void SwapPointerVectors(DisplayChildVector *a, DisplayChildVector *b) {
-    SwapWords_02001c0c(&a->capacity, &b->capacity);
-    SwapWords_02001c20(&a->data, &b->data);
-    SwapWords_02001c0c(&a->size, &b->size);
+    SwapVectorSizes(&a->capacity, &b->capacity);
+    SwapVectorData(&a->data, &b->data);
+    SwapVectorSizes(&a->size, &b->size);
 }
 
 /* Gives a sprite its cell bank, its animation bank (0 for none) and the number
@@ -34,7 +34,7 @@ void SetSpriteAnimParams(DisplaySpriteControl *sprite, const void *cells, const 
     sprite->cells = cells;
     sprite->animations = animations;
     if (animations != 0) {
-        ApplyIndexedResourceFrame(sprite->image);
+        InitSpriteImageAnimation(sprite->image);
         SetSpriteAnimationIndex(sprite->image, 0);
     }
     /* DISPLAY_OAM_CHAR_MASK as the bit-field code computes it. */
@@ -58,6 +58,6 @@ void SetEntryAnimation(DisplaySpriteControl *sprite, int state, int offset) {
 
 /* The same, but an animation that already plays goes on. */
 void SetEntryAnimationIfChanged(DisplaySpriteControl *sprite, int state, int offset) {
-    SetAnimationIfChanged(sprite->image,
+    SetSpriteAnimationIfChanged(sprite->image,
                           (short)(offset + (sprite->animationBase + sprite->object.layout->animations[state])));
 }

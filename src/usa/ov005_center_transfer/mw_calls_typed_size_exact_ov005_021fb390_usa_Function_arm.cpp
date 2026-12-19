@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StepDelivery ov005_021fb390_usa_Function
-#define ClampS16_021fb690 target_021fb690
+#define ClampShort target_021fb690
 #define IsDeliveryPastEnd target_021fafc0
 #define RuntimeU32Div target_020b4174
 #define SetControlVisibility target_0200ea20
@@ -14,7 +14,7 @@ typedef short s16;
 
 extern "C" CenterDelivery gCenterDeliveries[];
 extern "C" s32 IsDeliveryPastEnd(void *p);
-extern "C" void ClampS16_021fb690(s16 *v, s32 lo, s32 hi);
+extern "C" void ClampShort(s16 *v, s32 lo, s32 hi);
 extern "C" s32 RuntimeU32Div(s32 a, s32 b);
 extern "C" void SetControlVisibility(void *p, s32 a);
 extern "C" void StopSoundEffect(void *p, s32 a);
@@ -56,9 +56,9 @@ extern "C" void StepDelivery(CenterScene *scene, s32 leftward)
             s32 rest = ((CenterDelivery *)delivery)->boxesX;
             x = x - (scene->streetScroll / CENTER_DELIVERY_PIXEL - previousPixel);
             if (rest < 0x80)
-                ClampS16_021fb690(&x, (s16)(rest - 0x46), rest);
+                ClampShort(&x, (s16)(rest - 0x46), rest);
             else
-                ClampS16_021fb690(&x, rest, (s16)(rest + 0x46));
+                ClampShort(&x, rest, (s16)(rest + 0x46));
             boxes->x = x;
         }
     }

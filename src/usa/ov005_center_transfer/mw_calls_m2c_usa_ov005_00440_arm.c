@@ -22,6 +22,7 @@ void CloseShelfAfterEntry(CenterScene *scene) {
     PressShelfBack(scene, 0);
 }
 
+/* Clamps *value to [minimum, maximum]. */
 void ClampStoreValue(int *value, int minimum, int maximum) {
     if (*value < minimum) {
         *value = minimum;
@@ -51,10 +52,12 @@ void PressThemeTab(CenterScene *scene) {
     target_021f3d1c(scene, CENTER_TAB_THEMES, 0, 0);
 }
 
+/* The tab "Big Name Games". */
 void PressBigNameTab(CenterScene *scene) {
     target_021f3d1c(scene, CENTER_TAB_BIG_NAMES, 0, 0);
 }
 
+/* The tab "Weekly Games". */
 void PressWeeklyTab(CenterScene *scene) {
     target_021f3d1c(scene, CENTER_TAB_WEEKLY, 0, 0);
 }

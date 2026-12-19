@@ -3,13 +3,13 @@
 #define gScreens target_020c94f4
 #define gMusicEditTrack target_021a2c48
 #define SetControlVisibility target_0200ea20
-#define SetAnimationIfChanged target_0200aa6c
+#define SetSpriteAnimationIfChanged target_0200aa6c
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
 extern "C" {
 extern int gMusicEditTrack;
-void SetAnimationIfChanged(u8 *, short), SetControlVisibility(MusicWidget *, int);
+void SetSpriteAnimationIfChanged(u8 *, short), SetControlVisibility(MusicWidget *, int);
 }
 /* Part of the display settings at data_020c94f4: probably a window
  * rectangle of the other screen (0x128 bytes after the block that
@@ -47,7 +47,7 @@ extern "C" void UpdateNoteSelectionHighlight_021eaf3c(NoteEditor *editor) {
     if (right > MUSIC_STEPS * NOTE_EDITOR_STEP_WIDTH - scrollX)
       right = MUSIC_STEPS * NOTE_EDITOR_STEP_WIDTH - scrollX;
     int end = right / NOTE_EDITOR_STEP_WIDTH;
-    SetAnimationIfChanged(editor->overview[51].image, end - left / NOTE_EDITOR_STEP_WIDTH + SELECTION_ANIMATION);
+    SetSpriteAnimationIfChanged(editor->overview[51].image, end - left / NOTE_EDITOR_STEP_WIDTH + SELECTION_ANIMATION);
     {
       int sum = left + right;
       editor->overview[51].x = editor->firstVisibleStep * NOTE_EDITOR_STEP_WIDTH / 2 + OVERVIEW_LEFT + sum / 4;

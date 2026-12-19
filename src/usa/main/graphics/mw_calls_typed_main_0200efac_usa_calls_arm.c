@@ -1,16 +1,16 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define MoveDisplayObjectBy main_0200efac_usa_calls
 #define PushShownMotionKeyframe target_0200d75c
-#define GetAbsoluteX target_0200eed4
-#define GetAbsoluteY target_0200eeec
+#define GetDisplayObjectX target_0200eed4
+#define GetDisplayObjectY target_0200eeec
 #define ClearMotion target_0200d814
 #define SetMotionOffset target_0200e560
 /* NAMES END */
 #include "wwdiy/display.h"
 #include "wwdiy/widget.h"
 
-extern short GetAbsoluteX(DisplayObject *object);
-extern short GetAbsoluteY(DisplayObject *object);
+extern short GetDisplayObjectX(DisplayObject *object);
+extern short GetDisplayObjectY(DisplayObject *object);
 extern void PushShownMotionKeyframe(WidgetMotion *motion, unsigned short time, short animation,
                                      short x, short y, unsigned char curve);
 extern void ClearMotion(WidgetMotion *motion);
@@ -28,8 +28,8 @@ void MoveDisplayObjectBy(DisplayObject *object, int dx, int dy, unsigned short f
   short fromX;
   short fromY;
 
-  fromX = GetAbsoluteX(object);
-  fromY = GetAbsoluteY(object);
+  fromX = GetDisplayObjectX(object);
+  fromY = GetDisplayObjectY(object);
   toX = fromX + dx;
   toY = fromY + dy;
   object->x = 0;

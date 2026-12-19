@@ -7,23 +7,26 @@
 #define ConstructTilemap target_02008c18
 #define ConstructImageBuffer target_01ff81c4
 #define ConstructDisplaySprite target_020322c4
-#define InitSoundHandle target_02005b54
+#define ConstructSoundPlayer target_02005b54
 #define InitTileLayer target_0201683c
-#define ConstructPaletteResource target_02007930
+#define ConstructPalette target_02007930
 #define ConstructBitmapData target_02012a90
 #define ConstructMicrogameDisplay target_02033220
 #define MI_CpuFill8 target_0209561c
 #define DestructImageBuffer target_01ff81fc
 #define ConstructMicrogameRuntime_01ff9bc0 target_01ff9bc0
 #define ConstructTask target_0200138c
-#define ClearSequenceCounter target_02001c34
+#define ClearStepSequence target_02001c34
 #define InitTextStringBuffer target_0200c034
 #define ConstructDisplayObjectB target_0200dcd0
 #define ConstructDisplayFade target_02011f90
-#define DestructWidgetParts_0203237c target_0203237c
+#define DestructDisplaySprite target_0203237c
 #define ConstructSceneBase target_02035084
 #define ConstructMask target_02045d24
 #define ConstructEventProc target_02046ad8
+#define gMicrogameEditorVtable target_0220c104
+#define vtable_CGTCEditor target_0220c164
+#define vtable_CGTCEditor_0220c1d4 target_0220c1d4
 /* NAMES END */
 typedef int s32;
 typedef unsigned char u8;
@@ -33,9 +36,9 @@ s32 ConstructImageBuffer();
 s32 DestructImageBuffer();
 s32 ConstructMicrogameRuntime_01ff9bc0();
 s32 ConstructTask();
-s32 ClearSequenceCounter();
-s32 InitSoundHandle();
-s32 ConstructPaletteResource();
+s32 ClearStepSequence();
+s32 ConstructSoundPlayer();
+s32 ConstructPalette();
 s32 ConstructTilemap();
 s32 InitTextStringBuffer();
 s32 ConstructDisplayObjectB();
@@ -46,7 +49,7 @@ s32 DestructSprite();
 s32 ConstructBitmapData();
 s32 InitTileLayer();
 s32 ConstructDisplaySprite();
-s32 DestructWidgetParts_0203237c();
+s32 DestructDisplaySprite();
 s32 ConstructMicrogameDisplay();
 s32 ConstructSceneBase();
 s32 ConstructMask();
@@ -56,9 +59,9 @@ s32 ConstructArrayElements();
 extern u8 target_0220be54[];
 /* The editor's three vtables: the scene, its resource base (0x5FEDC) and
  * its control (0x38). */
-extern u8 target_0220c104[];
-extern u8 target_0220c164[];
-extern u8 target_0220c1d4[];
+extern u8 gMicrogameEditorVtable[];
+extern u8 vtable_CGTCEditor[];
+extern u8 vtable_CGTCEditor_0220c1d4[];
 
 /* Constructs the editor scene: every panel (0xD8 bytes) followed by its
  * array of 0x170-byte controls, the sprites, the preview runtime and its two
@@ -69,11 +72,11 @@ MicrogameEditor * ConstructMicrogameEditorScene_021de4e0(MicrogameEditor *editor
 
     ConstructTask(&editor->resourceVtable);
     ConstructSceneBase(editor, target_0220be54);
-    editor->vtable = target_0220c104;
-    editor->resourceVtable = target_0220c1d4;
-    editor->control.vtable = target_0220c164;
-    ConstructPaletteResource(editor->palettes[0]);
-    ConstructPaletteResource(editor->palettes[1]);
+    editor->vtable = gMicrogameEditorVtable;
+    editor->resourceVtable = vtable_CGTCEditor_0220c1d4;
+    editor->control.vtable = vtable_CGTCEditor;
+    ConstructPalette(editor->palettes[0]);
+    ConstructPalette(editor->palettes[1]);
     ConstructImageBuffer(editor->images[0]);
     ConstructImageBuffer(editor->images[1]);
     ConstructImageBuffer(editor->images[2]);
@@ -97,9 +100,9 @@ MicrogameEditor * ConstructMicrogameEditorScene_021de4e0(MicrogameEditor *editor
     ConstructTilemap(editor->tilemaps[9]);
     ConstructTilemap(editor->tilemaps[10]);
     ConstructTilemap(editor->tilemaps[11]);
-    InitSoundHandle(editor->soundEffects);
-    InitSoundHandle(editor->sound29E0);
-    InitSoundHandle(editor->sound29E8);
+    ConstructSoundPlayer(editor->soundEffects);
+    ConstructSoundPlayer(editor->sound29E0);
+    ConstructSoundPlayer(editor->sound29E8);
     ConstructDisplayContainerB(&editor->panel29F0);
     ConstructArrayElements(editor->controls2AC8, 30, sizeof(EditorControl), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&editor->panel55E8);
@@ -152,7 +155,7 @@ MicrogameEditor * ConstructMicrogameEditorScene_021de4e0(MicrogameEditor *editor
     ConstructDisplayContainerB(&editor->rowPanel);
     ConstructArrayElements(editor->rowButtons, 5, sizeof(EditorControl), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&editor->artPanel);
-    ConstructArrayElements(editor->artSlotPreviews, 4, sizeof(EditorSprite), ConstructDisplaySprite, DestructWidgetParts_0203237c);
+    ConstructArrayElements(editor->artSlotPreviews, 4, sizeof(EditorSprite), ConstructDisplaySprite, DestructDisplaySprite);
     ConstructArrayElements(editor->artButtons, 33, sizeof(EditorControl), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&editor->artPlaybackPanel);
     ConstructArrayElements(editor->artPlaybackButtons, 10, sizeof(EditorControl), ConstructSpriteB, DestructSprite);
@@ -194,7 +197,7 @@ MicrogameEditor * ConstructMicrogameEditorScene_021de4e0(MicrogameEditor *editor
     ConstructDisplayFade(editor->listControl);
     ConstructSpriteB(&editor->control2B2B4);
     ConstructEventProc(editor->promptSprite);
-    ClearSequenceCounter(&editor->state);
+    ClearStepSequence(&editor->state);
     ConstructBitmapData(editor->canvas2B878);
     ConstructBitmapData(editor->canvas2B8F8);
     InitTileLayer(editor->tileGraphics[0]);

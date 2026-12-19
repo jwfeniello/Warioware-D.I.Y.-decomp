@@ -2,13 +2,14 @@
 #define ConstructRadioButtonContainer main_02011bc0_usa_InitCallbackWidget
 #define gNoCallback target_020bfc00
 #define ConstructDisplayContainer target_0200fe84
+#define vtable_CRadioButtonContainer target_020c0808
 /* NAMES END */
 #include "wwdiy/display.h"
 class Receiver;
 typedef void (Receiver::*Callback)(void *);
 /* The radio callback table (enum DisplayRadioHandler) and its vtable. */
 #define gRadioButtonHandlers target_020c050c
-#define gRadioGroupVtable target_020c0808
+#define gRadioGroupVtable vtable_CRadioButtonContainer
 extern "C" {
 extern Callback gRadioButtonHandlers[], gNoCallback;
 extern const DisplayMethods gRadioGroupVtable[];

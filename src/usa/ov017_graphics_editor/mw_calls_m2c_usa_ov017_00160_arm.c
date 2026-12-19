@@ -4,7 +4,7 @@
 #define HideGraphicsEditorPanels ov017_021efaf0_usa_m2c
 #define DrawEditedAnimationName ov017_021f29d0_usa_m2c
 #define ShowGraphicsModeControls_NoCursor ov017_021efb6c_usa_m2c
-#define RefreshGraphicsSelectionView target_021ef75c
+#define RefreshEditorControls target_021ef75c
 #define ReturnToPreviousScene target_020022b0
 #define DrawSpriteText_020376c4 target_020376c4
 #define gSaveManagerHigh target_021cad24
@@ -21,7 +21,7 @@ typedef unsigned char u8;
 
 void ReturnToPreviousScene();
 void DrawSpriteText_020376c4();
-void RefreshGraphicsSelectionView();
+void RefreshEditorControls();
 extern GraphicsAppState gSaveManagerHigh;
 extern s16 gGraphicsLastTool; /* tool to start with next time */
 extern s32 gGraphicsEditObject; /* object being edited */
@@ -47,7 +47,7 @@ void SaveSelectionAndExitScene(GraphicsEditor *editor) {
 /* Refreshes the selection view, then sets the active bit of button group
  * 0x5950 and clears it on the colour group and six other controls. */
 void HideGraphicsEditorPanels(GraphicsEditor *editor) {
-    RefreshGraphicsSelectionView();
+    RefreshEditorControls();
     editor->selectionOptionGroup.active = 1;
     editor->colorGroup.active = 0;
     editor->colorMark.active = 0;
@@ -65,7 +65,7 @@ void DrawEditedAnimationName(GraphicsEditor *editor) {
 /* Like HideGraphicsEditorPanels with group 0x5D20 in place of 0x5950, and
  * also sets the active bit of main controls 11-15. */
 void ShowGraphicsModeControls_NoCursor(GraphicsEditor *editor) {
-    RefreshGraphicsSelectionView();
+    RefreshEditorControls();
     editor->tool9OptionGroup.active = 1;
     editor->colorGroup.active = 0;
     editor->colorMark.active = 0;

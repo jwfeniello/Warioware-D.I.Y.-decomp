@@ -7,6 +7,7 @@
 #define gBgLayers target_021a0ad0
 #define ReplaceSceneMode target_02002288
 #define ReturnToPreviousScene target_020022b0
+#define str_Menu_GTH target_021ef1d0
 #define SetRomDirectory target_0200136c
 #define FillTilemapRange target_02008e20
 #define ClearGame target_0202e7c0
@@ -14,6 +15,9 @@
 #define gMessageBank target_021a2760
 #define gSaveWorkBuffer target_021a5d24
 #define gSaveManagerHigh target_021cad24
+#define str_GTHName0_NSCR target_021ef368
+#define str_GTHOrder_NSCR target_021ef378
+#define str_GTHName1_NSCR target_021ef388
 #define gShipKind target_021a2c90
 #define gShipPlaced target_021a2ca0
 #define gShipShowIntro target_020c0b54
@@ -43,11 +47,11 @@ extern s32 gMessageBank;
 extern s32 gSaveWorkBuffer; /* gSaveManager.workBuffers[0] (wwdiy/save.h) */
 extern SaveManagerHigh gSaveManagerHigh;
 /* The text field backgrounds of the object name, the command and the info
- * text, loaded with the resources at target_021ef1d0. */
-extern s32 target_021ef1d0;
-extern s32 target_021ef368;
-extern s32 target_021ef378;
-extern s32 target_021ef388;
+ * text, loaded with the resources at str_Menu_GTH. */
+extern s32 str_Menu_GTH;
+extern s32 str_GTHName0_NSCR;
+extern s32 str_GTHOrder_NSCR;
+extern s32 str_GTHName1_NSCR;
 extern s32 gShipKind;
 extern s32 gMakerObject;
 extern s32 gShipPlaced;
@@ -84,17 +88,17 @@ void CloseMicrogameMaker(MicrogameMaker *scene) {
 void LoadEditorTextFieldTilemap(MicrogameMaker *scene) {
     s16 tab;
 
-    SetRomDirectory(&target_021ef1d0);
+    SetRomDirectory(&str_Menu_GTH);
     tab = scene->tabGroup.selected;
     switch (tab) {
     case MAKER_TAB_ART:
-        LoadScreenTilemap(&gBgLayers, &target_021ef368, 0, 0);
+        LoadScreenTilemap(&gBgLayers, &str_GTHName0_NSCR, 0, 0);
         break;
     case MAKER_TAB_ASSEMBLY:
-        LoadScreenTilemap(&gBgLayers, &target_021ef378, 0, 0);
+        LoadScreenTilemap(&gBgLayers, &str_GTHOrder_NSCR, 0, 0);
         break;
     case MAKER_TAB_INFO:
-        LoadScreenTilemap(&gBgLayers, &target_021ef388, 0, 0);
+        LoadScreenTilemap(&gBgLayers, &str_GTHName1_NSCR, 0, 0);
         break;
     }
     FillTilemapRange(&target_021a0b0c, 0);

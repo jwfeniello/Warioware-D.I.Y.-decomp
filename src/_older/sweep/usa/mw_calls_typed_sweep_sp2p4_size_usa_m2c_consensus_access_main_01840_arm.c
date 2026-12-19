@@ -2,7 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawCaseDate main_020419f4_usa_m2c_consensus_access_sweep_sp2p4_calls_s
 #define SetCaseKind main_020422a8_usa_m2c_consensus_access_sweep_sp2p4_calls_s
-#define PlaceCaseLengthDigit main_020424a0_usa_m2c_consensus_access_sweep_sp2p4_calls_s
+#define PlaceCaseTitleMark main_020424a0_usa_m2c_consensus_access_sweep_sp2p4_calls_s
 #define SetControlVisibility target_0200ea20
 #define SetEntryAnimation target_02011960
 #define _s32_div_f target_020b3f68
@@ -156,7 +156,7 @@ void SetCaseKind(void *arg0, s32 arg1) {
     ShowCaseLengthDigits(arg0, M2C_FIELD(arg0, s32 *, 0x1C8));
 }
 
-void PlaceCaseLengthDigit(void *arg0, s32 *arg1, s32 arg2) {
+void PlaceCaseTitleMark(void *arg0, s32 *arg1, s32 arg2) {
     if (arg1 != NULL) {
         M2C_FIELD(arg1, s16 *, 0x14) = (s16) (arg2 + 0x51);
         M2C_FIELD(arg1, s16 *, 0x16) = 0x27;

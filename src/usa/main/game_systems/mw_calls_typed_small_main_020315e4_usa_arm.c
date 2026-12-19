@@ -3,16 +3,16 @@
 #define GetArtBlocksPerFrame main_02031868_usa_body
 #define GetSongLengthSeconds main_02031e90_usa_call
 #define InitRecordArchive main_02031f18_usa_call
-#define MarkRecordPatternUsed main_02031f8c_usa_body
+#define MarkRecordPatternEdited main_02031f8c_usa_body
 #define ResetWorkComic main_020321e4_usa_call
 #define GetComicPanel main_02032274_usa_body
-#define DoNothing_020322a8 main_020322a8_usa_call
-#define DoNothing_020322ac main_020322ac_usa_call
-#define ClampUnsigned_020322b0 main_020322b0_usa_call
-#define DestructWidgetParts_0203237c main_0203237c_usa_call
-#define DestroyWidget_0203239c main_0203239c_usa_call
+#define PauseDisplayStub main_020322a8_usa_call
+#define ResumeDisplayStub main_020322ac_usa_call
+#define ClampDecodedRuleField main_020322b0_usa_call
+#define DestructDisplaySprite main_0203237c_usa_call
+#define DeleteDisplaySprite main_0203239c_usa_call
 #define SetDisplaySpriteStartArt main_02032fd8_usa_call
-#define UpdateObjectAnimationRecord main_02033140_usa_call
+#define UpdateDisplaySpriteFrame main_02033140_usa_call
 #define ResumeMicrogameDisplay main_02033898_usa_call
 #define DrawMicrogameDisplayBackground main_02033b08_usa_call
 #define SetMicrogameDisplayLayer main_02033bc8_usa_body
@@ -20,16 +20,16 @@
 #define GetMicrogameTouchX main_02033c4c_usa_call
 #define GetMicrogameTouchY main_02033c68_usa_call
 #define StopMicrogameDisplaySounds main_02033ed4_usa_call
-#define RebuildObjectAnimationTiles main_020343ac_usa_call
+#define ReloadMicrogameDisplayArt main_020343ac_usa_call
 #define QueueObjectTiles main_02034408_usa_call
-#define FreeAndReturnSelf_02034640 main_02034640_usa_call
+#define DeleteDisplayBase main_02034640_usa_call
 #define GetTouchPosition target_020059b4
 #define NNS_SndPlayerStopSeqByPlayerNo target_0208c240
 #define OperatorDelete_02002878 target_02002878
-#define DestroySoundHandle target_02005b70
-#define DestroyMemberAt20 target_0200cd04
+#define DestructSoundPlayer target_02005b70
+#define DestructMotion target_0200cd04
 #define MemCopyAsm target_020956d8
-#define IsTouchDown target_020059d8
+#define WasTouchPressed target_020059d8
 #define CopyToVram target_020086d8
 #define UploadSpriteTilesToVram target_020087c8
 #define SetControlVisibility target_0200ea20
@@ -47,252 +47,283 @@
 #define BuildObjectAnimationTiles target_02034190
 #define _s32_div_f target_020b3f68
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/comic_home.h"
+#include "wwdiy/display.h"
+#include "wwdiy/microgame_engine.h"
+#include "wwdiy/music.h"
+#include "wwdiy/save.h"
+#include "wwdiy/system.h"
 
-extern int OperatorDelete_02002878();
-extern int GetTouchPosition();
-extern int IsTouchDown();
-extern int DestroySoundHandle();
-extern int CopyToVram();
-extern int UploadSpriteTilesToVram();
-extern int DestroyMemberAt20();
-extern int SetControlVisibility();
-extern int UploadTileLayer();
-extern int MapTileLayerToBg();
-extern int ReadRuleBits();
-extern int IsCreationHeaderValid();
-extern int IsObjectSlotUsed();
-extern int GetObjectSize();
-extern int GetObjectFrameTile();
-extern int GetArtBlockPixels();
-extern int GetObjectRule();
-extern int InitBlankRecord();
-extern int target_02033140();
-extern int LoadMicrogameDisplayBackground();
-extern int BuildObjectAnimationTiles();
-extern int NNS_SndPlayerStopSeqByPlayerNo();
-extern int MemCopyAsm();
-extern int _s32_div_f();
+extern u8 target_020b7d00[];               /* gCreationMagic, "DSMIO_S" */
 
-int  GetGameCommand(int a1)
+void OperatorDelete_02002878(void *object);
+TouchSample *GetTouchPosition(TouchInput *input);
+int WasTouchPressed(TouchInput *input);
+void DestructSoundPlayer(u8 *sound);
+void CopyToVram(unsigned int target, const void *source, int offset, unsigned int size);
+void UploadSpriteTilesToVram(unsigned int target, const void *source, int offset, unsigned int size, int extra);
+void DestructMotion(u8 *motion);        /* the motion's destructor */
+void SetControlVisibility(u8 *control, int visible);
+void UploadTileLayer(u8 *layer);
+void MapTileLayerToBg(u8 *layer, int x, int y, int palette, int clear, int flipX, int flipY);
+int ReadRuleBits(const u8 *data, int bit, int width);
+int IsCreationHeaderValid(const CreationHeader *creation);
+int IsObjectSlotUsed(u8 *game, int object);
+int GetObjectSize(u8 *game, int object);
+int GetObjectFrameTile(u8 *game, int object, int art, int frame);
+u8 *GetArtBlockPixels(u8 *game, int block);
+SavedRule *GetObjectRule(u8 *game, int object, int rule);
+void InitBlankRecord(CreationHeader *record);
+void target_02033140(DisplaySprite *sprite);   /* UpdateDisplaySpriteFrame, below */
+void LoadMicrogameDisplayBackground(MicrogameDisplay *display);
+void BuildObjectAnimationTiles(MicrogameDisplay *display);
+void NNS_SndPlayerStopSeqByPlayerNo(int player, int fadeFrames);
+void MemCopyAsm(const void *source, void *destination, unsigned int size);
+int _s32_div_f(int numerator, int denominator);
+
+/* The command the player sees when a game starts ("Dodge!"), with its end made
+ * sure of. */
+u8 *GetGameCommand(u8 *game)
 {
-  *(u8 *)(a1 + 58869) = 0;
-  return a1 + 58845;
+    game[GAME_COMMAND + GAME_COMMAND_BYTES - 1] = 0;
+    return game + GAME_COMMAND;
 }
 
-u32 GetArtBlocksPerFrame(u32 arg0)
+/* The art blocks one frame of an object takes: its art is size + 1 blocks of
+ * 16 pixels wide and high. */
+u16 GetArtBlocksPerFrame(unsigned int size)
 {
-    return ((((arg0 + 1u) * (arg0 + 1u)) << 16) >> 16);
+    return (size + 1) * (size + 1);
 }
 
-int  GetSongLengthSeconds(int a1)
+/* How long a song plays, in whole seconds: its patterns have 8 beats. */
+int GetSongLengthSeconds(const MusicSong *song)
 {
-  return (unsigned char)_s32_div_f(
-                            480 * *(unsigned char *)(a1 + 2),
-                            10 * *(unsigned char *)(a1 + 1) + 60);
+    return (u8)_s32_div_f(MUSIC_BEATS * 60 * (u8)song->pattern_count, MUSIC_TEMPO_BPM((u8)song->tempo));
 }
 
-int  InitRecordArchive(int a1, int a2, short a3, int a4)
+/* Makes an empty record in the buffer, made by the save with the given MAC
+ * address, creation day and id. Returns 0 and changes nothing when the buffer
+ * already holds a creation. */
+int InitRecordArchive(CreationHeader *record, const u8 *authorMac, u16 authorCreatedDay, unsigned int authorSaveId)
 {
-  if ( IsCreationHeaderValid((unsigned short *)a1) )
-    return 0;
-  InitBlankRecord((u8 *)a1);
-  MemCopyAsm(0x20b7d00u, a1 + 8, 8);
-  *(u16 *)a1 = 17;
-  *(u16 *)(a1 + 2) = 17;
-  *(u8 *)(a1 + 164) = 1;
-  MemCopyAsm(a2, a1 + 218, 6);
-  *(u16 *)(a1 + 224) = a3;
-  *(u32 *)(a1 + 228) = a4;
-  return 1;
+    if (IsCreationHeaderValid(record)) {
+        return 0;
+    }
+    InitBlankRecord(record);
+    MemCopyAsm(target_020b7d00, record->magic, 8);
+    record->version = CREATION_VERSION;
+    record->version2 = CREATION_VERSION;
+    record->kind = SAVE_KIND_RECORD;
+    MemCopyAsm(authorMac, record->authorMac, 6);
+    record->authorCreatedDay = authorCreatedDay;
+    record->authorSaveId = authorSaveId;
+    return 1;
 }
 
-int  MarkRecordPatternUsed(int a1, int a2)
+/* A saved record: the header and the song. */
+typedef struct SavedRecord {
+    CreationHeader header;
+    MusicSong song;
+} SavedRecord;
+
+/* Marks a pattern of a record's song as no longer blank, when the music editor
+ * is opened on it (see MarkGamePatternEdited). */
+int MarkRecordPatternEdited(SavedRecord *record, int pattern)
 {
-  *(u8 *)(a1 + 276 * a2 + 535) = 0;
-  return 1;
+    record->song.patterns[pattern].extra[1] = 0;
+    return 1;
 }
 
+/* Called for a comic that was shipped, where a game and a record have their
+ * marks reset (ResetWorkGame, ResetWorkRecord): a comic has none. */
 void ResetWorkComic(void)
 {
 }
 
-int  GetComicPanel(int a1, int a2)
+/* The pixels of one of a comic's four panels. */
+u8 *GetComicPanel(ComicData *comic, int panel)
 {
-  return a1 + 256 + 3072 * a2;
+    return comic->panels[panel];
 }
 
-void DoNothing_020322a8(void)
+/* IPetitImp's vtable slots 5 and 6 (gDisplayInterfaceVtable), pausing and resuming the
+ * display: a display that does not override them has nothing to do. */
+void PauseDisplayStub(void)
 {
 }
 
-void DoNothing_020322ac(void)
+void ResumeDisplayStub(void)
 {
 }
 
-unsigned int  ClampUnsigned_020322b0(unsigned int result, unsigned int a2, unsigned int a3)
+/* `value` kept between `min` and `max`; the reader of a game's rules
+ * (DecodeMicrogameRulesAndInitializeObjects) uses it. */
+unsigned int ClampDecodedRuleField(unsigned int value, unsigned int min, unsigned int max)
 {
-  if ( result < a2 )
-    result = a2;
-  if ( result > a3 )
-    return a3;
-  return result;
+    if (value < min) {
+        value = min;
+    }
+    if (value > max) {
+        value = max;
+    }
+    return value;
 }
 
-int  DestructWidgetParts_0203237c(int a1)
+/* The destructor and deleting destructor of CPetitObject, the sprite of one
+ * object of a game (ConstructDisplaySprite): only what every display object
+ * has is freed. */
+DisplayObject *DestructDisplaySprite(DisplayObject *sprite)
 {
-  DestroySoundHandle(a1 + 192);
-  DestroyMemberAt20(a1 + 36);
-  return a1;
+    DestructSoundPlayer(sprite->sound);
+    DestructMotion(sprite->motion);
+    return sprite;
 }
 
-int  DestroyWidget_0203239c(int a1)
+DisplayObject *DeleteDisplaySprite(DisplayObject *sprite)
 {
-  DestroySoundHandle(a1 + 192);
-  DestroyMemberAt20(a1 + 36);
-  OperatorDelete_02002878(a1);
-  return a1;
+    DestructSoundPlayer(sprite->sound);
+    DestructMotion(sprite->motion);
+    OperatorDelete_02002878(sprite);
+    return sprite;
 }
 
-int  SetDisplaySpriteStartArt(int a1, int a2, unsigned int a3)
+/* Shows an object of a game in the art it starts the game with, from the first
+ * frame; hides the sprite when there is no such object. */
+void SetDisplaySpriteStartArt(DisplaySprite *sprite, u8 *game, int object)
 {
-  int v5;
-  unsigned int v6;
+    sprite->game = game;
+    sprite->object = object;
+    sprite->frame = 0;
+    sprite->elapsed = 0;
+    if (game != 0 && IsObjectSlotUsed(game, object)) {
+        SavedRule *start = GetObjectRule(sprite->game, object, 0);
+        unsigned int art = ReadRuleBits(start->actions[0].bits, START_ART_BIT, START_ANIMATION_WIDTH);
 
-  *(u32 *)(a1 + 200) = a2;
-  *(u32 *)(a1 + 224) = a3;
-  *(u32 *)(a1 + 232) = 0;
-  *(u32 *)(a1 + 248) = 0;
-  if ( a2 != 0 && IsObjectSlotUsed(a2, a3) )
-  {
-    v5 = GetObjectRule(*(u32 *)(a1 + 200), a3, 0);
-    v6 = ReadRuleBits(v5 + 48, 0xCu, 8);
-    if ( v6 > 3 )
-      v6 = 3;
-    *(u32 *)(a1 + 228) = v6;
-    *(u8 *)(a1 + 204) = 1;
-  }
-  else
-  {
-    *(u32 *)(a1 + 228) = -1;
-    *(u8 *)(a1 + 204) = 0;
-  }
-  return target_02033140(a1);
+        if (art > MICROGAME_ARTS - 1) {
+            art = MICROGAME_ARTS - 1;
+        }
+        sprite->art = art;
+        sprite->shown = 1;
+    } else {
+        sprite->art = -1;
+        sprite->shown = 0;
+    }
+    target_02033140(sprite);
 }
 
-int  UpdateObjectAnimationRecord(u32 *a1)
+/* Looks up the picture a sprite has to show: the art block of its frame, that
+ * block's pixels and the size. */
+void UpdateDisplaySpriteFrame(DisplaySprite *sprite)
 {
-  int v2;
-  int result;
+    int size;
 
-  v2 = a1[50];
-  if ( v2 != 0 )
-  {
-    a1[67] = GetObjectFrameTile(v2, a1[56], a1[57], a1[58]);
-    a1[68] = GetArtBlockPixels(a1[50], a1[67]);
-    result = GetObjectSize(a1[50], a1[56]);
-  }
-  else
-  {
-    result = 0;
-    a1[67] = 0;
-    a1[68] = 0;
-  }
-  a1[69] = result;
-  return result;
+    if (sprite->game != 0) {
+        sprite->block = GetObjectFrameTile(sprite->game, sprite->object, sprite->art, sprite->frame);
+        sprite->pixels = GetArtBlockPixels(sprite->game, sprite->block);
+        size = GetObjectSize(sprite->game, sprite->object);
+    } else {
+        size = 0;
+        sprite->block = 0;
+        sprite->pixels = 0;
+    }
+    sprite->size = size;
 }
 
-int  ResumeMicrogameDisplay(int a1)
+/* Display slot 6 (resume): shows the confetti again. */
+void ResumeMicrogameDisplay(MicrogameDisplay *display)
 {
-  int result;
-
-  result = *(u32 *)(a1 + 4320);
-  if ( result != 0 )
-    return SetControlVisibility(result, 1);
-  return result;
+    if (display->particles != 0) {
+        SetControlVisibility(display->particles, 1);
+    }
 }
 
-int  DrawMicrogameDisplayBackground(int a1)
+/* Display slot 9: puts the background on its BG, at (32, 32) of the screen. */
+void DrawMicrogameDisplayBackground(MicrogameDisplay *display)
 {
-  return MapTileLayerToBg(
-           (int *)(a1 + 4460),
-           4,
-           4,
-           *(u32 *)(a1 + 16),
-           1,
-           *(unsigned char *)(a1 + 8),
-           *(unsigned char *)(a1 + 9));
+    MapTileLayerToBg(display->backgroundLayer, DISPLAY_SCREEN_OFFSET / 8, DISPLAY_SCREEN_OFFSET / 8,
+                     display->bgPalette, 1, display->flipX, display->flipY);
 }
 
-int  SetMicrogameDisplayLayer(int a1, int a2, char a3)
+/* Display slot 11: which place an object has in the drawing order. */
+void SetMicrogameDisplayLayer(MicrogameDisplay *display, int object, u8 order)
 {
-  int result;
-
-  result = a1 + 280 * a2;
-  *(u8 *)(result + 48) = a3;
-  return result;
+    display->sprites[object].drawOrder = order;
 }
 
-int IsTouchInPlayArea()
+/* The play area, in pixels of the screen. */
+#define PLAY_LEFT DISPLAY_SCREEN_OFFSET
+#define PLAY_TOP DISPLAY_SCREEN_OFFSET
+#define PLAY_RIGHT (PLAY_LEFT + 192)
+#define PLAY_BOTTOM (PLAY_TOP + 128)
+
+/* Display slots 12 to 14: whether the stylus is down inside the play area, and
+ * the touch point there. */
+int IsTouchInPlayArea(void)
 {
-  if ( *(unsigned short *)GetTouchPosition(0x20c97d8u) < 0x20u )
+    if (GetTouchPosition(&gTouchInput)->x < PLAY_LEFT) {
+        return 0;
+    }
+    if (GetTouchPosition(&gTouchInput)->x >= PLAY_RIGHT) {
+        return 0;
+    }
+    if (GetTouchPosition(&gTouchInput)->y < PLAY_TOP) {
+        return 0;
+    }
+    if (GetTouchPosition(&gTouchInput)->y < PLAY_BOTTOM) {
+        return WasTouchPressed(&gTouchInput);
+    }
     return 0;
-  if ( *(unsigned short *)GetTouchPosition(0x20c97d8u) >= 0xE0u )
-    return 0;
-  if ( *((unsigned short *)GetTouchPosition(0x20c97d8u) + 1) < 0x20u )
-    return 0;
-  if ( *((unsigned short *)GetTouchPosition(0x20c97d8u) + 1) < 0xA0u )
-    return IsTouchDown((int)0x20c97d8u);
-  return 0;
 }
 
-int GetMicrogameTouchX()
+int GetMicrogameTouchX(void)
 {
-  return *(unsigned short *)GetTouchPosition(0x20c97d8u) - 32;
+    return GetTouchPosition(&gTouchInput)->x - PLAY_LEFT;
 }
 
-int GetMicrogameTouchY()
+int GetMicrogameTouchY(void)
 {
-  return *((unsigned short *)GetTouchPosition(0x20c97d8u) + 1) - 32;
+    return GetTouchPosition(&gTouchInput)->y - PLAY_TOP;
 }
 
-int StopMicrogameDisplaySounds()
-{
-  int i;
+#define SOUND_STOP_FRAMES 30               /* half a second */
 
-  for ( i = 0; i < 4; ++i )
-    NNS_SndPlayerStopSeqByPlayerNo(i + 11, 30);
-  NNS_SndPlayerStopSeqByPlayerNo(15, 30);
-  return NNS_SndPlayerStopSeqByPlayerNo(7, 30);
+/* Display slot 16, when the game's time is over: fades out the song and the
+ * sounds. */
+void StopMicrogameDisplaySounds(void)
+{
+    int track;
+
+    for (track = 0; track < MUSIC_MELODIC_TRACKS; ++track) {
+        NNS_SndPlayerStopSeqByPlayerNo(track + DISPLAY_NOTE_PLAYER, SOUND_STOP_FRAMES);
+    }
+    NNS_SndPlayerStopSeqByPlayerNo(DISPLAY_DRUM_PLAYER, SOUND_STOP_FRAMES);
+    NNS_SndPlayerStopSeqByPlayerNo(DISPLAY_SOUND_PLAYER, SOUND_STOP_FRAMES);
 }
 
-int  RebuildObjectAnimationTiles(int result)
+/* Draws the pictures of the display's game anew, after they were edited: the
+ * background and the art of all objects go to VRAM at once. */
+void ReloadMicrogameDisplayArt(MicrogameDisplay *display)
 {
-  int v1;
-
-  v1 = result;
-  if ( *(u32 *)(result + 4) != 0 )
-  {
-    LoadMicrogameDisplayBackground((u8 *)result);
-    BuildObjectAnimationTiles(v1);
-    UploadTileLayer((int *)(v1 + 4460));
-    return CopyToVram(56, *(u32 *)(v1 + 4472), 98304, 0x8000);
-  }
-  return result;
+    if (display->game != 0) {
+        LoadMicrogameDisplayBackground(display);
+        BuildObjectAnimationTiles(display);
+        UploadTileLayer(display->backgroundLayer);
+        CopyToVram(GRAPHICS_MAIN_ENGINE | GRAPHICS_SUB_ENGINE | GRAPHICS_OBJ, display->objectTiles,
+                   DISPLAY_OBJECT_TILES_VRAM, DISPLAY_OBJECT_TILES_SIZE);
+    }
 }
 
-int  QueueObjectTiles(int a1, int a2)
+/* Queues the art of all objects for the OBJ VRAM of `target`
+ * (DISPLAY_TARGET_*). */
+void QueueObjectTiles(MicrogameDisplay *display, int target)
 {
-  return UploadSpriteTilesToVram(a2, *(u32 *)(a1 + 4472), 98304, 0x8000, 0);
+    UploadSpriteTilesToVram(target, display->objectTiles, DISPLAY_OBJECT_TILES_VRAM, DISPLAY_OBJECT_TILES_SIZE, 0);
 }
 
-int  FreeAndReturnSelf_02034640(int a1)
+/* IPetitImp's deleting destructor. */
+void *DeleteDisplayBase(void *display)
 {
-  OperatorDelete_02002878(a1);
-  return a1;
+    OperatorDelete_02002878(display);
+    return display;
 }

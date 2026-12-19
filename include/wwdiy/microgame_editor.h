@@ -41,7 +41,7 @@ typedef struct EditorCallback {
 /* The 0xD8-byte control that heads a group of buttons ("panel"; constructed
  * by ConstructDisplayContainerB). It shares its first 0xD8 bytes with
  * EditorControl. Positions are relative to the parent; originX/originY are
- * the parent's absolute position (GetAbsoluteX returns x + originX). */
+ * the parent's absolute position (GetDisplayObjectX returns x + originX). */
 typedef struct EditorPanel {
     void *vtable;                  /* 0x00 */
     unsigned char pad4[0xC - 0x4];
@@ -376,8 +376,8 @@ MICROGAME_EDITOR_FIELD(EditorDisplay, particles, 0x10E0);
 MICROGAME_EDITOR_FIELD(EditorDisplay, extraOams, 0x117C);
 MICROGAME_EDITOR_FIELD(EditorDisplay, cursorX, 0x1180);
 
-/* A state with a pending next state (ClearSequenceCounter, AdvanceSequenceCounter).
- * AdvanceSequenceCounter(machine, dt) switches to `next` when it is not -1,
+/* A state with a pending next state (ClearStepSequence, AdvanceStepSequence).
+ * AdvanceStepSequence(machine, dt) switches to `next` when it is not -1,
  * clearing frames and time; otherwise it counts a frame and adds dt. */
 typedef struct EditorStateMachine {
     int current;                   /* enum MicrogameEditorState */
@@ -581,7 +581,7 @@ typedef struct MicrogameEditor {
      * control's sprite is set up with (SceneInit, SetSpriteAnimParams): T
      * for the controls of the top screen, B for the bottom one. */
     int words24C8[8];
-    unsigned char palettes[2][0xC];      /* 0x24E8 ConstructPaletteResource */
+    unsigned char palettes[2][0xC];      /* 0x24E8 ConstructPalette */
     /* 0x2500 CanvasSurface objects (ConstructImageBuffer), kept as bytes
      * because the constructor's source passes them as such; use
      * EDITOR_IMAGE. [2] holds icons of EDITOR_ICON_BYTES each that are
@@ -652,7 +652,7 @@ typedef struct MicrogameEditor {
     EditorPanel firstTabPanel;           /* 0x7BC8 shown while tab is 0 */
     /* 0x7CA0 ConstructDisplayObjectB. Byte 0x20 bit 7 (CONTROL_BUSY in a
      * control) is set while the preview plays; the destructor destroys a
-     * member at +0x24 (DestroyMemberAt20) and a sound handle at +0xC0. */
+     * member at +0x24 (DestructMotion) and a sound handle at +0xC0. */
     unsigned char widget7CA0[0xC8];
     EditorControl control7D68;           /* 0x7D68 */
     /* 0x7ED8, 0x9468 One control each per object. controls9468[i] is shown
@@ -963,7 +963,7 @@ typedef struct MicrogameEditor {
     unsigned char pad2B84E[0x2B850 - 0x2B84E];
     /* 0x2B850 The scrolling list, in tile rows of 8 pixels. The largest
      * scroll is listRows - (listRowOffset + listVisibleRows)
-     * (GetEditorRemainingSpace). */
+     * (GetEditorMaxScroll). */
     int savedListScroll;
     signed char pad2B854;                /* 0x2B854 nonzero: closing a panel uses the return transition (HandleEditorPanelButton_021e3728) */
     unsigned char pad2B855[0x2B858 - 0x2B855];

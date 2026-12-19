@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReleaseCase main_02040b74_usa_cppvirtual
 #define ReleaseImageBuffer target_01ff8364
-#define ReleaseTileBuffer target_02008dec
-#define FreeDynamicBuffer target_020079c0
+#define ReleaseTilemapCells target_02008dec
+#define FreePalette target_020079c0
 /* NAMES END */
 #include "wwdiy/menu_ui.h"
 typedef unsigned int u32;
@@ -22,8 +22,8 @@ struct ListMethods {
     virtual int releaseChildren(...);
 };
 extern "C" void ReleaseImageBuffer(...);
-extern "C" void FreeDynamicBuffer(...);
-extern "C" void ReleaseTileBuffer(...);
+extern "C" void FreePalette(...);
+extern "C" void ReleaseTilemapCells(...);
 
 /* Release (CCase virtual slot 20): clears `loaded`, frees the palette, the
  * four images and the two tilemaps, then releases the attached controls. */
@@ -31,13 +31,13 @@ extern "C" void ReleaseCase(CreationCase *box)
 
 {
   box->loaded = 0;
-  FreeDynamicBuffer(&box->palette);
+  FreePalette(&box->palette);
   ReleaseImageBuffer(&box->titleImage);
   ReleaseImageBuffer(&box->image110);
   ReleaseImageBuffer(&box->image138);
   ReleaseImageBuffer(&box->chartBackground);
-  ReleaseTileBuffer(&box->tilemap);
-  ReleaseTileBuffer(&box->tilemap19C);
+  ReleaseTilemapCells(&box->tilemap);
+  ReleaseTilemapCells(&box->tilemap19C);
   ((ListMethods *)(box))->releaseChildren();
   return;
 }

@@ -4,7 +4,7 @@
 #define MI_UncompressLZ8 target_02095860
 #define MemCopy32 target_020955c4
 #define FindBlockCHARAndInit target_020884bc
-#define CopyWordQuad target_0200b19c
+#define CopyOamUpload target_0200b19c
 #define LoadFile target_02001304
 #define FreeHeapLocked target_0200274c
 /* NAMES END */
@@ -14,7 +14,7 @@ extern "C" {
 void *LoadFile(const char *, int), *AllocWithFlags(unsigned, int);
 void FreeHeapLocked(void *), MI_UncompressLZ8(const void *, void *),
     MemCopy32(const void *, void *, unsigned),
-    FindBlockCHARAndInit(void *, CharFileData **), CopyWordQuad(OamUpload *, const OamUpload *);
+    FindBlockCHARAndInit(void *, CharFileData **), CopyOamUpload(OamUpload *, const OamUpload *);
 }
 
 /* LoadSceneResourceFile for character data already in memory: unpacks
@@ -39,6 +39,6 @@ extern "C" void QueueObjCharData(OamSystem *system, int target, const unsigned *
     upload.offset = offset;
     upload.file = file;
     upload.data = data;
-    CopyWordQuad(&system->uploads[system->uploadCount++], &upload);
+    CopyOamUpload(&system->uploads[system->uploadCount++], &upload);
   }
 }

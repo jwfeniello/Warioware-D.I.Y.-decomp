@@ -6,7 +6,7 @@
 #define gEditLock target_021a2c24
 #define gPlayHighScores target_021a2c6c
 #define ResetPlaySettings target_021ec758
-#define CloseSceneFileAndWaitDevice target_0202c1a4
+#define FinishCreationLoad target_0202c1a4
 #define WriteSaveAndWait target_0202c25c
 #define gPlayHighScoreCount target_021a2c70
 #define GetSlotBestScores target_0202a630
@@ -18,7 +18,7 @@ typedef unsigned char u8;
 extern "C" {
 extern u8 gSaveManager[], gSaveManagerHigh[];
 extern int gShopKind, gEditLock;
-void CloseSceneFileAndWaitDevice(u8 *, u8 *), WriteSaveAndWait(u8 *),
+void FinishCreationLoad(u8 *, u8 *), WriteSaveAndWait(u8 *),
     RequestSceneMode(void *, int);
 }
 extern "C" {
@@ -37,7 +37,7 @@ int GetSlotBestScores(u8 *, int, int), GetBuiltinBestScores(u8 *, int, int);
  * secondary one). gEditLock is set to 1. */
 extern "C" void StartItemPlayer(ShopScene *scene) {
   u8 *data = gSaveManager + 0x3000; /* SaveManager.workBuffers[0] */
-  CloseSceneFileAndWaitDevice(gSaveManager, data);
+  FinishCreationLoad(gSaveManager, data);
   *(u8 **)(gSaveManagerHigh + 0xb2c) = data;
   if (gSaveManagerHigh[0xb08]) /* SaveManager.dirty */
     WriteSaveAndWait(gSaveManager);

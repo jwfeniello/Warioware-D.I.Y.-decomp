@@ -6,7 +6,7 @@
 #define InitTempoTiming target_020346e8
 #define UpdatePlaybackTimeDigits target_021f374c
 #define SetControlVisibility target_0200ea20
-#define DoNothing_021f5ba0 target_021f5ba0
+#define NotifyArrangementPattern target_021f5ba0
 #define UpdateSoundPatternMarker target_021f39e0
 /* NAMES END */
 
@@ -21,7 +21,7 @@ extern int target_021a2c0c; /* track copied in the track copy mode */
 extern u8 target_021a2b75;  /* probably the track copy mode */
 short GetArrangementBarY(ArrangementScene *, int);
 void InitTempoTiming(MusicTiming *, int), UpdatePlaybackTimeDigits(ArrangementScene *),
-    SetControlVisibility(void *, int), DoNothing_021f5ba0(ArrangementScene *, int),
+    SetControlVisibility(void *, int), NotifyArrangementPattern(ArrangementScene *, int),
     UpdateSoundPatternMarker(ArrangementScene *);
 }
 
@@ -54,6 +54,6 @@ extern "C" void MoveArrangementPlaybackToSlot(ArrangementScene *scene, int slot)
     scene->widgetsCE94[10].y = 110;
   for (int i = 0; i < MUSIC_TRACKS; ++i)
     SetControlVisibility(&scene->widgetsCE94[i + NOTE_INDICATOR], 0);
-  DoNothing_021f5ba0(scene, slot);
+  NotifyArrangementPattern(scene, slot);
   UpdateSoundPatternMarker(scene);
 }

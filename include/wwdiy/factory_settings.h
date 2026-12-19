@@ -172,7 +172,7 @@ enum FactoryEraseResult {
 #define FACTORY_SAVE_UNLOCK_0 (0x2C31 - SAVE_RECORD_2000)   /* medalState[0]: 0 hides the name item */
 
 /* A 0x40-byte layout record: AttachSpriteWidgetToVector places each sprite
- * of an array by one record of a table (data_ov006_021e136c and others). */
+ * of an array by one record of a table (InitFactoryDisplay_data_021e136c and others). */
 typedef struct FactoryLayout {
     short unknown0;
     short x;                       /* 0x2 */
@@ -235,7 +235,7 @@ FACTORY_CHECK(sizeof(FactorySprite) == sizeof(MenuSprite));
  * EraseAllSaveData shows animation 68 on it after the erase. */
 #define FACTORY_ERASED_ANIMATION 68
 
-/* The 0x1038-byte microphone input (ConstructWaveChannel, DestructMicInput;
+/* The 0x1038-byte microphone input (ConstructMicInput, DestructMicInput;
  * MusicEditor's micInput in wwdiy/music_editor.h). */
 typedef struct FactoryMicInput {
     unsigned char pad0[0x30];
@@ -254,7 +254,7 @@ typedef struct FactoryScene {
      * (DrawPromptText). */
     CanvasSurface windowImage;
     /* 0x02500 MBaseWindow1.NSCR and MBaseWindow2.NSCR (ConstructTilemap,
-     * ReleaseTileBuffer): [1] is the frame of the prompt windows. */
+     * ReleaseTilemapCells): [1] is the frame of the prompt windows. */
     unsigned char windowFrames[2][0x14];
     SceneList menuList;                      /* 0x02528 */
     FactorySprite menuItems[7];              /* 0x02600 enum FactoryMenuItem, then the cursor */

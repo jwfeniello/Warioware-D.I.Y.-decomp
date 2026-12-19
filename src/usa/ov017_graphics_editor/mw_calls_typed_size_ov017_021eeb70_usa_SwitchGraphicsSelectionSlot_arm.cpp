@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SwapCanvasUndoBuffer ov017_021eeb70_usa_SwitchGraphicsSelectionSlot
-#define AnimatePromptTextFromTable target_02037cf8
+#define ShowTimedButtonHint target_02037cf8
 #define gGraphicsEditTarget target_021a2c94
 #define CopyCanvasLayerBuffer target_02012c1c
 #define QueueTileLayerUpload target_020168f8
@@ -14,7 +14,7 @@
 /* Entry 124 of the callback table: ResetAnimationAndClearSceneFlag_021eec68. */
 #define CALLBACK_RESET_BUTTON 124
 
-/* ov017_graphics_tool.h declares AnimatePromptTextFromTable with u8 *
+/* ov017_graphics_tool.h declares ShowTimedButtonHint with u8 *
  * parameters, hence the casts. */
 extern "C" {
 extern int gGraphicsEditTarget; /* enum GraphicsEditTarget */
@@ -30,7 +30,7 @@ void CopyCanvasLayerBuffer(GraphicsCanvas *, GraphicsCanvas *), QueueTileLayerUp
  * 15 or 16 by undoDone. */
 extern "C" void SwapCanvasUndoBuffer(GraphicsEditor *editor,
                                                                GraphicsWidget *control) {
-  AnimatePromptTextFromTable((u8 *)editor, (u8 *)control, editor->undoDone ? 1 : 2, 0);
+  ShowTimedButtonHint((u8 *)editor, (u8 *)control, editor->undoDone ? 1 : 2, 0);
   {
     MemberCallbackRecord p = {gPaintScreenCallbacks[CALLBACK_RESET_BUTTON].functionAddress,
                               gPaintScreenCallbacks[CALLBACK_RESET_BUTTON].encodedThisAdjustment - 112};

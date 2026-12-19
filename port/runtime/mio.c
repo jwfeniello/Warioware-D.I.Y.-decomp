@@ -9,7 +9,7 @@
 // (WriteCreationToPairSlot, FindUnusedGroupId), puts the id in the first
 // empty shelf slot of its kind and writes the save record to the other of
 // its two copies, newer, with its checksum (SwitchSaveCopy,
-// FlushAndWriteSaveChecksum). The shelf reads the headers again when it is
+// StartSaveRecordWrite). The shelf reads the headers again when it is
 // opened, so a shelf already on screen shows the new item next time.
 //
 // Export (F7) writes every creation on the shelves to mio_export\ next to
@@ -100,7 +100,7 @@ static void plain_title(const u8 *header, char *out, size_t n) {
 static u16 *group_slots(u8 *record, int kind) { return (u16 *)(record + RECORD_GROUP_SLOTS) + kind * GROUP_SLOTS; }
 
 // Writes the record to the other copy, one newer, as SwitchSaveCopy and
-// FlushAndWriteSaveChecksum do (without the console's MAC address, which
+// StartSaveRecordWrite do (without the console's MAC address, which
 // the next save of the game adds).
 static int write_record(u8 *area) {
     u8 *record = DSPTR(SAVE_MANAGER);

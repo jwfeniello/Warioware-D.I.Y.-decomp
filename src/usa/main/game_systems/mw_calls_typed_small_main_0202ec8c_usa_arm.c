@@ -1,11 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define MarkGamePatternUsed main_0202ec8c_usa_body
+#define MarkGamePatternEdited main_0202ec8c_usa_body
 #define CopyGameBackground main_0202efe4_usa_call
 #define ClearGameB main_0203029c_usa_call
 #define ClearGameBackground main_020302c0_usa_call
 #define ClearAllGameObjects main_020302ec_usa_call
-#define ClearObjectAnimationEntry main_0203039c_usa_call
-#define ResetAllMicrogameObjects main_02030688_usa_call
+#define DeleteObjectAnimation main_0203039c_usa_call
+#define ClearAllObjectsRules main_02030688_usa_call
 #define ClearAllWinConditions main_0203075c_usa_call
 #define ClearGameCommand main_020307c4_usa_body
 #define MarkGamePartUnpainted main_020307e8_usa_body
@@ -13,7 +13,7 @@
 #define SetObjectSize main_02030fd8_usa_body
 #define CountUsedObjectSlots main_0203137c_usa_call
 #define CountActiveMicrogameObjects main_020313b4_usa_call
-#define CountObjectAnimations main_02031408_usa_call
+#define CountObjectArts main_02031408_usa_call
 #define GetGameBackground main_02031490_usa
 #define GetObjectFrameTiles_02031498 main_02031498_usa_call
 #define GetObjectFrameTiles_020314c0 main_020314c0_usa_call
@@ -36,241 +36,255 @@
 #define CompactObjectArtBlocks target_02031728
 #define MemCopy32 target_020955c4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/microgame_engine.h"
+#include "wwdiy/music.h"
 
-extern int DeleteObjectArt();
-extern int InitGameSongPatterns();
-extern int ClearAllObjectRules();
-extern int ClearWinConditionGroup();
-extern int IsObjectSlotUsed();
-extern int IsObjectRuleSlotUsed();
-extern int GetObjectFrameTile();
-extern int FirstObjectFrameTile();
-extern int GetObjectArtFrameCount();
-extern int CompactObjectArtBlocks();
-extern int MemFill32();
-extern int MemCopy32();
+void DeleteObjectArt(u8 *game, int object);
+void InitGameSongPatterns(u8 *game);
+void ClearAllObjectRules(u8 *game, int object);
+void ClearWinConditionGroup(u8 *game, int group);
+int IsObjectSlotUsed(u8 *game, int object);
+int IsObjectRuleSlotUsed(u8 *game, int object, int rule);
+int GetObjectFrameTile(u8 *game, int object, int art, int frame);
+int FirstObjectFrameTile(u8 *game, int object);
+int GetObjectArtFrameCount(u8 *game, int object, int art);
+void CompactObjectArtBlocks(u8 *game);
+void MemFill32(unsigned int value, void *destination, unsigned int size);
+void MemCopy32(const void *source, void *destination, unsigned int size);
 
-int  MarkGamePatternUsed(int a1, int a2)
+#define GAME_OBJECT(game, object) (&((SavedObject *)((game) + GAME_OBJECT_RECORDS))[object])
+#define GAME_PATTERN(game, pattern) (&((MusicSong *)((game) + GAME_SONG))->patterns[pattern])
+#define GAME_BACKGROUND_SIZE (GAME_BACKGROUND_WORDS * 4)
+/* Two pixels of the empty background's colour, 0xe, in every byte. */
+#define BLANK_BACKGROUND_PIXELS 0xEEEEEEEE
+#define NO_BLOCK (-1)
+
+/* Marks a pattern of the game's song as no longer blank, when the music editor
+ * is opened on it (InitBlankMusicPattern sets the byte). */
+int MarkGamePatternEdited(u8 *game, int pattern)
 {
-  *(u8 *)(a1 + 276 * a2 + 47729) = 0;
-  return 1;
+    GAME_PATTERN(game, pattern)->extra[1] = 0;
+    return 1;
 }
 
-int  CopyGameBackground(int a1, int a2)
+/* Copies the background of another game. */
+void CopyGameBackground(u8 *game, const u8 *source)
 {
-  MemCopy32(a2 + 256, a1 + 256, 12288);
-  *(u8 *)(a1 + 12545) = 0;
-  return a1 + 12288;
+    MemCopy32(source + GAME_BACKGROUND, game + GAME_BACKGROUND, GAME_BACKGROUND_SIZE);
+    game[GAME_NO_BACKGROUND] = 0;
 }
 
-int  ClearGameB(int a1)
+/* A second copy of ClearGame: makes the game a blank one. */
+void ClearGameB(u8 *game)
 {
-  MemFill32(0, a1, 0x10000);
-  return InitGameSongPatterns(a1);
+    MemFill32(0, game, GAME_SIZE);
+    InitGameSongPatterns(game);
 }
 
-int  ClearGameBackground(int a1)
+/* Takes the background of a game away. */
+void ClearGameBackground(u8 *game)
 {
-  MemFill32(0xeeeeeeeeu, a1 + 256, 12288);
-  *(u8 *)(a1 + 12545) = 1;
-  return a1 + 12288;
+    MemFill32(BLANK_BACKGROUND_PIXELS, game + GAME_BACKGROUND, GAME_BACKGROUND_SIZE);
+    game[GAME_NO_BACKGROUND] = 1;
 }
 
-int  ClearAllGameObjects(int a1)
+/* Deletes all objects of a game and their pictures. */
+void ClearAllGameObjects(u8 *game)
 {
-  int i;
-  int result;
+    int object;
 
-  MemFill32(0, a1 + 12548, 0x8000);
-  for ( i = 0; i < 15; ++i )
-    result = DeleteObjectArt(a1, i);
-  return result;
+    MemFill32(0, game + GAME_ART_BLOCKS, GAME_ART_BLOCK_COUNT * GAME_ART_BLOCK_SIZE);
+    for (object = 0; object < MICROGAME_OBJECTS; ++object) {
+        DeleteObjectArt(game, object);
+    }
 }
 
-int  ClearObjectAnimationEntry(int a1, int a2, int a3)
+/* Deletes one art of an object, and its pictures from the art blocks. Returns
+ * 0 when there is none. */
+int DeleteObjectAnimation(u8 *game, int object, int art)
 {
-  if ( IsObjectSlotUsed(a1) == 0 )
-    return 0;
-  if ( GetObjectArtFrameCount(a1, a2, a3) == 0 )
-    return 0;
-  *(u8 *)(a1 + 136 * a2 + 28 * a3 + 45338) = 0;
-  CompactObjectArtBlocks(a1);
-  return 1;
+    if (IsObjectSlotUsed(game, object) == 0) {
+        return 0;
+    }
+    if (GetObjectArtFrameCount(game, object, art) == 0) {
+        return 0;
+    }
+    GAME_OBJECT(game, object)->arts[art].frameCount = 0;
+    CompactObjectArtBlocks(game);
+    return 1;
 }
 
-int  ResetAllMicrogameObjects(int a1)
+/* Clears the rules of all objects. */
+void ClearAllObjectsRules(u8 *game)
 {
-  signed int i;
-  int result;
+    int object;
 
-  for ( i = 0; i < 15; ++i )
-    result = ClearAllObjectRules(a1, i);
-  return result;
+    for (object = 0; object < MICROGAME_OBJECTS; ++object) {
+        ClearAllObjectRules(game, object);
+    }
 }
 
-int  ClearAllWinConditions(int a1)
+/* Clears all win conditions. */
+void ClearAllWinConditions(u8 *game)
 {
-  signed int i;
-  int result;
+    int group;
 
-  for ( i = 0; i < 6; ++i )
-    result = ClearWinConditionGroup(a1, i);
-  return result;
+    for (group = 0; group < MICROGAME_WIN_GROUPS; ++group) {
+        ClearWinConditionGroup(game, group);
+    }
 }
 
-int  ClearGameCommand(int result)
+/* Clears the command the player sees when the game starts ("Dodge!"). */
+void ClearGameCommand(u8 *game)
 {
-  int i;
-  int v2;
+    int i;
 
-  for ( i = 0; i < 25; ++i )
-  {
-    v2 = result + i + 57344;
-    *(u8 *)(v2 + 1501) = 0;
-  }
-  return result;
+    for (i = 0; i < GAME_COMMAND_BYTES; ++i) {
+        (game + i)[GAME_COMMAND] = 0;
+    }
 }
 
-int  MarkGamePartUnpainted(int a1, int a2)
+/* Marks a part of a job's game as still to be painted (undoes
+ * MarkGamePartPainted). */
+void MarkGamePartUnpainted(u8 *game, int part)
 {
-  int result;
-
-  result = a1 + a2 + 61440;
-  *(u8 *)(result + 1664) = 1;
-  return result;
+    (game + part)[GAME_PART_UNPAINTED] = 1;
 }
 
-int  GetObjectName(int a1, unsigned int a2)
+/* The name of an object, with its end made sure of; null when the object does
+ * not exist. */
+u8 *GetObjectName(u8 *game, int object)
 {
-  if ( !IsObjectSlotUsed(a1, a2) )
-    return 0;
-  *(u8 *)(a1 + 136 * a2 + 45336) = 0;
-  return a1 + 45318 + 136 * a2;
+    if (!IsObjectSlotUsed(game, object)) {
+        return 0;
+    }
+    GAME_OBJECT(game, object)->name[18] = 0;
+    /* &GAME_OBJECT(game, object)->name; the retail code adds the offsets in
+     * this order. */
+    return game + (GAME_OBJECT_RECORDS + OFFSET_OF(SavedObject, name)) + object * GAME_OBJECT_RECORD_SIZE;
 }
 
-int  SetObjectSize(int a1, int a2, char a3)
+/* Sets the size of an object's art: (size + 1) * 16 pixels square. */
+void SetObjectSize(u8 *game, int object, u8 size)
 {
-  int result;
-
-  result = a1 + 136 * a2 + 45056;
-  *(u8 *)(result + 260) = a3;
-  return result;
+    GAME_OBJECT(game, object)->size = size;
 }
 
-int  CountUsedObjectSlots(int a1)
+/* The number of objects that exist. */
+int CountUsedObjectSlots(u8 *game)
 {
-  int v1;
-  signed int i;
+    int count = 0;
+    int object;
 
-  v1 = 0;
-  for ( i = 0; i < 15; ++i )
-  {
-    if ( IsObjectSlotUsed(a1, i) )
-      ++v1;
-  }
-  return v1;
+    for (object = 0; object < MICROGAME_OBJECTS; ++object) {
+        if (IsObjectSlotUsed(game, object)) {
+            ++count;
+        }
+    }
+    return count;
 }
 
-int  CountActiveMicrogameObjects(int a1)
+/* The number of objects that take part in the game: those that exist and have
+ * a start state (rule 0). */
+int CountActiveMicrogameObjects(u8 *game)
 {
-  int v1;
-  signed int i;
+    int count = 0;
+    int object;
 
-  v1 = 0;
-  for ( i = 0; i < 15; ++i )
-  {
-    if ( IsObjectSlotUsed(a1, i) && IsObjectRuleSlotUsed(a1, i, 0) )
-      ++v1;
-  }
-  return v1;
+    for (object = 0; object < MICROGAME_OBJECTS; ++object) {
+        if (IsObjectSlotUsed(game, object) && IsObjectRuleSlotUsed(game, object, 0)) {
+            ++count;
+        }
+    }
+    return count;
 }
 
-int  CountObjectAnimations(int a1, unsigned int a2)
+/* The number of arts an object has. */
+int CountObjectArts(u8 *game, int object)
 {
-  int v5;
-  int i;
-  int v7;
+    int count;
+    int art;
 
-  if ( !IsObjectSlotUsed(a1, a2) )
-    return 0;
-  v5 = 0;
-  for ( i = 0; i < 4; ++i )
-  {
-    v7 = GetObjectArtFrameCount(a1, a2, i);
-    if ( v7 >= 1 )
-      ++v5;
-  }
-  return v5;
+    if (!IsObjectSlotUsed(game, object)) {
+        return 0;
+    }
+    count = 0;
+    for (art = 0; art < MICROGAME_ARTS; ++art) {
+        if (GetObjectArtFrameCount(game, object, art) >= 1) {
+            ++count;
+        }
+    }
+    return count;
 }
 
-u32 GetGameBackground(u32 arg0)
+/* The pixels of the background. */
+u8 *GetGameBackground(u8 *game)
 {
-    return (arg0 + 0x100u);
+    return game + GAME_BACKGROUND;
 }
 
-int  GetObjectFrameTiles_02031498(int a1, unsigned int a2, unsigned int a3, int a4)
+/* The pixels of one frame of an object's art, its first art block; null when
+ * there is no such frame. The second function is a copy of the first. */
+u8 *GetObjectFrameTiles_02031498(u8 *game, int object, int art, int frame)
 {
-  int v5;
+    int block = GetObjectFrameTile(game, object, art, frame);
 
-  v5 = GetObjectFrameTile(a1, a2, a3, a4);
-  if ( v5 == -1 )
-    return 0;
-  else
-    return a1 + 12548 + (v5 << 7);
+    if (block == NO_BLOCK) {
+        return 0;
+    }
+    return game + GAME_ART_BLOCKS + block * GAME_ART_BLOCK_SIZE;
 }
 
-int  GetObjectFrameTiles_020314c0(int a1, unsigned int a2, unsigned int a3, int a4)
+u8 *GetObjectFrameTiles_020314c0(u8 *game, int object, int art, int frame)
 {
-  int v5;
+    int block = GetObjectFrameTile(game, object, art, frame);
 
-  v5 = GetObjectFrameTile(a1, a2, a3, a4);
-  if ( v5 == -1 )
-    return 0;
-  else
-    return a1 + 12548 + (v5 << 7);
+    if (block == NO_BLOCK) {
+        return 0;
+    }
+    return game + GAME_ART_BLOCKS + block * GAME_ART_BLOCK_SIZE;
 }
 
-int  GetArtBlockPixels(int a1, int a2)
+/* The pixels of an art block; null for block -1. */
+u8 *GetArtBlockPixels(u8 *game, int block)
 {
-  if ( a2 == -1 )
-    return 0;
-  else
-    return a1 + 12548 + (a2 << 7);
+    if (block == NO_BLOCK) {
+        return 0;
+    }
+    return game + GAME_ART_BLOCKS + block * GAME_ART_BLOCK_SIZE;
 }
 
-int  GetFirstObjectFrameTiles(int a1, unsigned int a2)
+/* The picture that stands for an object in lists and on buttons: the first
+ * frame of its first art. Null when it has none. */
+u8 *GetFirstObjectFrameTiles(u8 *game, int object)
 {
-  int v3;
+    int block = FirstObjectFrameTile(game, object);
 
-  v3 = FirstObjectFrameTile(a1, a2);
-  if ( v3 == -1 )
-    return 0;
-  else
-    return a1 + 12548 + (v3 << 7);
+    if (block == NO_BLOCK) {
+        return 0;
+    }
+    return game + GAME_ART_BLOCKS + block * GAME_ART_BLOCK_SIZE;
 }
 
-u32 GetGamePreview(u32 arg0)
+/* The game's thumbnail (BuildGamePreviewTiles makes it). */
+u8 *GetGamePreview(u8 *game)
 {
-    return ((arg0 + 0x2a80u) + 0xc000u);
+    return game + GAME_PREVIEW;
 }
 
-int  GetGameSongVolume(int a1, int a2)
+/* The volume index, the pan index and the instrument (the drum kit, for
+ * MUSIC_RHYTHM_TRACK) of a track of the game's song. */
+int GetGameSongVolume(u8 *game, int track)
 {
-  return *(unsigned char *)(a1 + a2 + 47713);
+    return (u8)GAME_PATTERN(game, 0)->volume[track];
 }
 
-int  GetGameSongPan(int a1, int a2)
+int GetGameSongPan(u8 *game, int track)
 {
-  return *(unsigned char *)(a1 + a2 + 47718);
+    return (u8)GAME_PATTERN(game, 0)->pan[track];
 }
 
-int  GetGameSongInstrument(int a1, int a2)
+int GetGameSongInstrument(u8 *game, int track)
 {
-  return *(unsigned char *)(a1 + a2 + 47723);
+    return (u8)GAME_PATTERN(game, 0)->instrument[track];
 }

@@ -9,17 +9,19 @@
 #define LoadScreenTilemap target_02009380
 #define StartDisplayFade target_02012198
 #define InitFactoryDisplay target_021debac
+#define str_FactIn_NSCR target_021e212c
+#define str_FactNam_NSCR_ov006 target_021e2138
 #define JumpObjectMotionToEnd target_0200e360
 #define SetRomDirectory target_0200136c
 #define SetSpriteAnimationIndex target_0200aa2c
-#define JumpObjectMotionForward target_0200e4a4
+#define JumpObjectMotionToForwardEnd target_0200e4a4
 #define DrawPromptText target_02038bbc
-#define ClearTopScreenTilemap target_02038c68
+#define MapTitleTextToMainBg2 target_02038c68
 #define PickRandomMessageFromBank54 target_0203a708
 #define SetKeyboardText target_0203b350
 #define SetMessageWindowText target_02043ae4
 #define ShowFactoryMenu target_021df47c
-#define SetProfileControlsVisibility target_021e0dd8
+#define HideFactoryLists target_021e0dd8
 #define ShowFactoryKeyboard target_021e1070
 #define LoadFactorySettings target_021e1278
 #define gBgLayers target_021a0ad0
@@ -29,27 +31,27 @@ typedef unsigned char u8;
 
 extern SceneCallback gNoCallback;
 extern u8 gMessageBank[];
-/* data_ov006_021e2064 "Menu/Factory", 021e212c "FactIn.NSCR",
+/* str_Menu_Factory_ov006 "Menu/Factory", 021e212c "FactIn.NSCR",
  * 021e2138 "FactNam.NSCR". */
 extern u8 target_021e2064[];
-extern u8 target_021e212c[];
-extern u8 target_021e2138[];
+extern u8 str_FactIn_NSCR[];
+extern u8 str_FactNam_NSCR_ov006[];
 char *GetMessageString(u8 *, int);
 unsigned JumpObjectMotionToEnd(void *);
 void SetRomDirectory(u8 *);
 void LoadScreenTilemap(BgLayer *, u8 *, int, int);
 void SetSpriteAnimationIndex(void *, short);
-void JumpObjectMotionForward(void *);
+void JumpObjectMotionToForwardEnd(void *);
 void SetControlVisibility(void *, int);
 void StartDisplayFade(void *, int, int, int, unsigned char);
 void DrawPromptText(FactoryScene *, CanvasSurface *, char *);
-void ClearTopScreenTilemap(FactoryScene *);
+void MapTitleTextToMainBg2(FactoryScene *);
 void PickRandomMessageFromBank54(unsigned char *);
 void SetKeyboardText(Keyboard *, char *);
 void SetMessageWindowText(void *, int);
 void InitFactoryDisplay(FactoryScene *);
 void ShowFactoryMenu(FactoryScene *, SceneList *);
-void SetProfileControlsVisibility(FactoryScene *);
+void HideFactoryLists(FactoryScene *);
 void ShowFactoryKeyboard(FactoryScene *);
 void LoadFactorySettings(FactoryScene *);
 
@@ -79,17 +81,17 @@ void OpenNameEntry(FactoryScene *scene) {
     SetRomDirectory(target_021e2064);
     gScreens[SCREEN_SUB].layers = (gScreens[SCREEN_SUB].layers & ~FACTORY_LAYER_BG1) | (SCREEN_LAYER_BG0 | SCREEN_LAYER_BG2);
     gScreens[SCREEN_MAIN].layers = gScreens[SCREEN_MAIN].layers | SCREEN_LAYER_BG2;
-    LoadScreenTilemap(&gSubBg0, target_021e212c, 0, 0);
-    LoadScreenTilemap(&gBgLayers[0], target_021e2138, 0, 0);
-    SetProfileControlsVisibility(scene);
+    LoadScreenTilemap(&gSubBg0, str_FactIn_NSCR, 0, 0);
+    LoadScreenTilemap(&gBgLayers[0], str_FactNam_NSCR_ov006, 0, 0);
+    HideFactoryLists(scene);
     SetControlVisibility(&scene->titleList, 1);
     SetControlVisibility(&scene->titleSprites[2], 1);
     SetSpriteAnimationIndex(scene->titleSprites[2].image, FACTORY_TITLE_NAME);
     DrawPromptText(scene, &scene->windowImage, GetMessageString(gMessageBank, FACTORY_MSG_NAME_TITLE));
     SetControlVisibility(&scene->base.widgets[0], 1);
-    JumpObjectMotionForward(&scene->base.widgets[0]);
+    JumpObjectMotionToForwardEnd(&scene->base.widgets[0]);
     WIDGET_ACTIVE(&scene->base.widgets[0]) = (WIDGET_ACTIVE(&scene->base.widgets[0]) & ~1) | 1;
-    ClearTopScreenTilemap(scene);
+    MapTitleTextToMainBg2(scene);
     JumpObjectMotionToEnd(&scene->base.widgets[0]);
     SetMessageWindowText(scene->base.messageWindow, (int) GetMessageString(gMessageBank, FACTORY_MSG_NAME_HELP));
     ShowFactoryKeyboard(scene);

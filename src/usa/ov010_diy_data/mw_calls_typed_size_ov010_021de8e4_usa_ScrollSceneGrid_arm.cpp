@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateDiyData ov010_021de8e4_usa_ScrollSceneGrid
 #define SetControlVisibility target_0200ea20
-#define StartInterpolationReversed target_0200c558
+#define InterpolateQuadraticOut target_0200c558
 #define gScreens target_020c94f4
 /* NAMES END */
 #include "wwdiy/diy_data.h"
@@ -16,7 +16,7 @@ struct View {
 };
 extern "C" {
 void SetControlVisibility(void *, int);
-int StartInterpolationReversed(int, int, int, int, int);
+int InterpolateQuadraticOut(int, int, int, int, int);
 }
 
 /* The screen's per-frame update (Thunk_ScrollSceneGrid): while a page
@@ -28,7 +28,7 @@ extern "C" void UpdateDiyData(DiyData *data) {
   if (data->scrollFrames) {
     --data->scrollFrames;
     data->scrollX =
-        StartInterpolationReversed(DIY_DATA_PAGE_FRAMES - data->scrollFrames, 0, DIY_DATA_PAGE_FRAMES,
+        InterpolateQuadraticOut(DIY_DATA_PAGE_FRAMES - data->scrollFrames, 0, DIY_DATA_PAGE_FRAMES,
                         data->scrollFrom, data->scrollTo);
     gScreens[SCREEN_MAIN].bgScroll[0][0] = -data->scrollX;
     data->gridList.x = data->scrollX;

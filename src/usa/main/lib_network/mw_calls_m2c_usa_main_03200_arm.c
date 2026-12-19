@@ -1,6 +1,17 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define enter_computebound main_0207fe70_usa_m2c
+#define version_ok main_02080c20_usa_m2c
+#define CPS_SetSslHandshakePriority main_0207fe60_usa_m2c
+#define add1_be8 main_02081550_usa_m2c
+#define CPS_GetSslHandshakePriority main_0207fe50_usa_m2c
+#define rcv_client_key_exchange main_0208129c_usa_m2c
+#define cache_session target_0207fcc4
+#define decrypt_premaster_secret target_02080d94
+#define create_master_secret target_02081070
+#define create_key_block target_020810d0
+#define OS_SetThreadPriority target_02093600
 #define OSi_ThreadInfo target_021d4680
-#define GetField70 target_020936a8
+#define OS_GetThreadPriority target_020936a8
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -9,16 +20,16 @@ typedef signed char s8;
 typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
- target_0207fcc4();
- target_02080d94();
- target_02081070();
- target_020810d0();
- target_02093600();
+ cache_session();
+ decrypt_premaster_secret();
+ create_master_secret();
+ create_key_block();
+ OS_SetThreadPriority();
 extern M2C_UNK target_020c798c;
 extern M2C_UNK OSi_ThreadInfo;
-u32 GetField70();
+u32 OS_GetThreadPriority();
 
-u32 main_0207fe70_usa_m2c(void) {
+u32 enter_computebound(void) {
     s32 temp_r5;
     u32 temp_r4;
 
@@ -26,23 +37,23 @@ u32 main_0207fe70_usa_m2c(void) {
         return -1U;
     }
     temp_r5 = M2C_FIELD(&OSi_ThreadInfo, s32 *, 4);
-    temp_r4 = GetField70(temp_r5);
-    target_02093600(temp_r5, M2C_FIELD(&target_020c798c, u32 *, 4));
+    temp_r4 = OS_GetThreadPriority(temp_r5);
+    OS_SetThreadPriority(temp_r5, M2C_FIELD(&target_020c798c, u32 *, 4));
     return temp_r4;
 }
 
-s32 main_02080c20_usa_m2c(u8 arg0) {
+s32 version_ok(u8 arg0) {
     if (arg0 == 3) {
         return 1;
     }
     return 0;
 }
 
-void main_0207fe60_usa_m2c(s32 arg0) {
+void CPS_SetSslHandshakePriority(s32 arg0) {
     M2C_FIELD(&target_020c798c, s32 *, 4) = arg0;
 }
 
-void main_02081550_usa_m2c(u8 *arg0) {
+void add1_be8(u8 *arg0) {
     s32 var_r2;
     u8 *var_r0;
     u8 temp_r1;
@@ -63,15 +74,15 @@ loop_1:
     goto loop_1;
 }
 
-s32 main_0207fe50_usa_m2c(void) {
+s32 CPS_GetSslHandshakePriority(void) {
     return M2C_FIELD(&target_020c798c, s32 *, 4);
 }
 
-void main_0208129c_usa_m2c(u8 *arg0, s32 arg1) {
-    target_02080d94(arg0, arg1, M2C_FIELD(arg0, void **, 0x81C));
-    target_02081070(arg0);
-    target_0207fcc4(arg0, 0, 0);
-    target_020810d0(arg0);
+void rcv_client_key_exchange(u8 *arg0, s32 arg1) {
+    decrypt_premaster_secret(arg0, arg1, M2C_FIELD(arg0, void **, 0x81C));
+    create_master_secret(arg0);
+    cache_session(arg0, 0, 0);
+    create_key_block(arg0);
     M2C_FIELD(arg0, s8 *, 0x455) = 5;
 }
 

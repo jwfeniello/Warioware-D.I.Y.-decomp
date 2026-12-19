@@ -3,7 +3,7 @@
 #define FreeHeapLocked target_0200274c
 #define DestroySceneWidgetResources target_02035ad4
 #define gMessageBank target_021a2760
-#define ReleaseTileBuffer target_02008dec
+#define ReleaseTilemapCells target_02008dec
 #define FreeMessageBank target_0200c390
 /* NAMES END */
 #include "wwdiy/diy_data.h"
@@ -29,7 +29,7 @@ extern "C" unsigned char gMessageBank[];
  * r0 still holds the scene and the file just tested, so these are
  * probably their arguments. */
 extern "C" void FreeHeapLocked(...);
-extern "C" void ReleaseTileBuffer(...);
+extern "C" void ReleaseTilemapCells(...);
 extern "C" void FreeMessageBank(...);
 extern "C" void DestroySceneWidgetResources(...);
 
@@ -42,7 +42,7 @@ extern "C" void ReleaseDiyDataResources(DiyData *data)
 {
   DestroySceneWidgetResources();
   ((DispatchSlot9 *)&data->base.control)->method_9();
-  ReleaseTileBuffer(data->windowTilemap);
+  ReleaseTilemapCells(data->windowTilemap);
   if (data->sprites.files[0] != 0) {
     FreeHeapLocked();
     data->sprites.files[0] = 0;

@@ -2,6 +2,7 @@
 #define ResumeMicrogameMaker ov012_021dfd4c_usa_Function
 #define SetUpMicrogameMaker target_021e00d8
 #define gSaveManagerHigh target_021cad24
+#define gWorkCreation target_021b5d24
 #define StartMakerObjectImport target_021e4774
 #define MemCopyAsm target_020956d8
 #define gNoCallback target_020bfc00
@@ -17,6 +18,9 @@
 #define PlaySoundEffect target_02005ba4
 #define StartDisplayFade target_02012198
 #define gSaveWorkBuffer target_021a5d24
+#define ResumeMicrogameMaker_bss_021a8d24 target_021a8d24
+#define ResumeMicrogameMaker_bss_021b1685 target_021b1685
+#define ResumeMicrogameMaker_bss_021a5e2b target_021a5e2b
 #define gMessageBank target_021a2760
 /* NAMES END */
 typedef unsigned char u8;
@@ -54,11 +58,11 @@ extern u8 gMakerImporting[];
  * back. Its byte 0x3101 (GAME_NO_BACKGROUND) and the pattern of its song are
  * also addressed directly. */
 extern u8 gSaveWorkBuffer[];
-extern u8 target_021a8d24[];   /* workBuffers[0] + 0x3000 */
-extern u8 target_021b1685[];   /* workBuffers[0] + MAKER_GAME_PATTERN */
+extern u8 ResumeMicrogameMaker_bss_021a8d24[];   /* workBuffers[0] + 0x3000 */
+extern u8 ResumeMicrogameMaker_bss_021b1685[];   /* workBuffers[0] + MAKER_GAME_PATTERN */
 /* workBuffers[0] + 0x107: the patterns of a record's song (after its
  * 0x100-byte header), indexed by gMusicImportPattern. */
-extern u8 target_021a5e2b[];
+extern u8 ResumeMicrogameMaker_bss_021a5e2b[];
 extern s32 gMakerTab;
 extern s32 gMakerArtItem;
 extern s32 gMakerObject;
@@ -72,7 +76,7 @@ struct SaveHigh {
 };
 extern SaveHigh gSaveManagerHigh;
 extern u8 *MAKER_GAME_SYMBOL;
-extern u8 target_021b5d24[];   /* gSaveManager.workBuffers[1] */
+extern u8 gWorkCreation[];   /* gSaveManager.workBuffers[1] */
 extern u8 gMessageBank[];
 extern Pair gNoCallback;
 }
@@ -97,7 +101,7 @@ extern "C" void ResumeMicrogameMaker(MicrogameMaker *scene) {
       case MAKER_TAB_ART:
         if (gMakerArtItem == MAKER_ART_BACKGROUND) {
           GAME = f;
-          target_021a8d24[0x101] = 0;
+          ResumeMicrogameMaker_bss_021a8d24[0x101] = 0;
           SetUpMicrogameMaker(scene);
           AskImportMakerBackground(scene);
         } else {
@@ -109,19 +113,19 @@ extern "C" void ResumeMicrogameMaker(MicrogameMaker *scene) {
       case MAKER_TAB_MUSIC: {
         if (gSaveManagerHigh.loadKind == 0) {
           u8 **cb = &GAME;
-          *cb = target_021b5d24;
+          *cb = gWorkCreation;
           gMakerImporting[0] = 0;
           gMakerObject = gMakerArtItem - 1;
           SetUpMicrogameMaker(scene);
-          MemCopyAsm(target_021b1685, *cb + MAKER_GAME_PATTERN, MUSIC_PATTERN_SIZE);
+          MemCopyAsm(ResumeMicrogameMaker_bss_021b1685, *cb + MAKER_GAME_PATTERN, MUSIC_PATTERN_SIZE);
         } else {
           u8 **cb = &GAME;
-          *cb = target_021b5d24;
+          *cb = gWorkCreation;
 
           gMakerImporting[0] = 0;
           gMakerObject = gMakerArtItem - 1;
           SetUpMicrogameMaker(scene);
-          MemCopyAsm(target_021a5e2b + target_021a2c9c * MUSIC_PATTERN_SIZE, *cb + MAKER_GAME_PATTERN, MUSIC_PATTERN_SIZE);
+          MemCopyAsm(ResumeMicrogameMaker_bss_021a5e2b + target_021a2c9c * MUSIC_PATTERN_SIZE, *cb + MAKER_GAME_PATTERN, MUSIC_PATTERN_SIZE);
         }
         DrawSongOverviewNotes(scene);
         UpdateSongOverviewMarks(scene);
@@ -136,7 +140,7 @@ extern "C" void ResumeMicrogameMaker(MicrogameMaker *scene) {
       }
       }
     } else {
-      GAME = target_021b5d24;
+      GAME = gWorkCreation;
       gMakerImporting[0] = 0;
       gMakerObject = gMakerArtItem - 1;
       SetUpMicrogameMaker(scene);

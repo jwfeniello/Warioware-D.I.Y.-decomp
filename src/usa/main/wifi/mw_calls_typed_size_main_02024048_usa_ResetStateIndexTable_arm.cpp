@@ -1,13 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartLoginStep main_02024048_usa_ResetStateIndexTable
 #define TransferAssertFailed target_02020b8c
+#define gLoginStep target_020c0b28
 #define SetLevelStep target_020230f0
 /* NAMES END */
 #include "wwdiy/transfer_worker.h"
 
 extern "C" {
 /* 0x020c0b28: the callback record holding UpdateConnectionStages. */
-extern TransferCallback target_020c0b28;
+extern TransferCallback gLoginStep;
 void TransferAssertFailed(int);
 void SetLevelStep(TransferWorker *, TransferCallback);
 }
@@ -28,6 +29,6 @@ extern "C" int StartLoginStep(TransferWorker *worker) {
   worker->slots[1].value = 0;
   for (unsigned i = 0; i < worker->friendCount; ++i)
     worker->friendOrder[i] = i;
-  SetLevelStep(worker, target_020c0b28);
+  SetLevelStep(worker, gLoginStep);
   return 1;
 }

@@ -14,7 +14,7 @@
 #define SetMessageArg target_0200c250
 #define ReadRuleBits target_0202d690
 #define ReadSignedRuleBits target_0202d6f8
-#define ClampUnsigned_021e389c target_021e389c
+#define ClampRuleValue target_021e389c
 #define GetObjectArtName target_02031018
 #define GetObjectArtFrameCount target_02031458
 #define HandleTextColorTag target_0200b9d8
@@ -52,7 +52,7 @@ void SetMessageArg(MsgBuilder *, int, void *);
 void ExpandTextMarkers(MsgBuilder *, void *);
 int ReadRuleBits(void *, int, int);
 int ReadSignedRuleBits(void *, int, int);
-int ClampUnsigned_021e389c(int, int, int);
+int ClampRuleValue(int, int, int);
 void *GetObjectName(u32, int);
 void *GetObjectArtName(u32, u32, int);
 int GetObjectArtFrameCount(u32, u32, int);
@@ -111,7 +111,7 @@ void ShowDescriptionBalloon(u8 *, int, int, int);
 #define NOT_PLACED (-0x200)         /* x of a position not chosen yet */
 
 /* `width` bits at `bit` of the action, at most `most`. */
-#define FIELD(bit, width, most) ClampUnsigned_021e389c(ReadRuleBits(bits, bit, width), 0, most)
+#define FIELD(bit, width, most) ClampRuleValue(ReadRuleBits(bits, bit, width), 0, most)
 #define SIGNED_FIELD(bit) ((s16)ReadSignedRuleBits(bits, bit, 10))
 #define MSG(id) GetMessageString(gMessageBank, id)
 /* Argument {i} of the text. */

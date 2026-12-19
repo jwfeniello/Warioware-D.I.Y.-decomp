@@ -1,13 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowTvGameOverSet ov026_021ebe70_usa_fields
 #define SetControlVisibility target_0200ea20
-#define LoadSceneBackgroundCharData target_02008a28
-#define LoadTileResourceAt target_02008fac
+#define LoadCharacterGraphicsMemory target_02008a28
+#define CopyWholeTilemap target_02008fac
 /* NAMES END */
 #include "wwdiy/tv_stage.h"
 
-extern void LoadSceneBackgroundCharData();
-extern void LoadTileResourceAt();
+extern void LoadCharacterGraphicsMemory();
+extern void CopyWholeTilemap();
 extern void SetControlVisibility();
 
 /* Hides the sprites of the set (the score's digits twice, as the original
@@ -39,8 +39,8 @@ void ShowTvGameOverSet(TvStage *stage)
         SetControlVisibility(&stage->scoreDigits[i], 0);
         i = i + 1;
     } while (i < TV_SCORE_DIGITS);
-    LoadSceneBackgroundCharData(STAGE_MAIN_BG2, gTvGameOverMainChars[stage->style], 0, 1);
-    LoadTileResourceAt(&gMainBg2, 0, &stage->gameOverMain);
-    LoadSceneBackgroundCharData(STAGE_SUB_BG2, gTvGameOverSubChars[stage->style], 0, 1);
-    LoadTileResourceAt(&gSubBg2, 0, &stage->gameOverSub);
+    LoadCharacterGraphicsMemory(STAGE_MAIN_BG2, gTvGameOverMainChars[stage->style], 0, 1);
+    CopyWholeTilemap(&gMainBg2, 0, &stage->gameOverMain);
+    LoadCharacterGraphicsMemory(STAGE_SUB_BG2, gTvGameOverSubChars[stage->style], 0, 1);
+    CopyWholeTilemap(&gSubBg2, 0, &stage->gameOverSub);
 }

@@ -8,7 +8,7 @@
 #define DrawObjectRulesText target_021f2d64
 #define LoadEditorPanelTiles_Surface25C8 target_021f69e8
 #define LoadEditorListTilemap_021f7bf8 target_021f7bf8
-#define LoadEditorToolbarTilesTop target_021f72fc
+#define LoadObjectViewCornerIcon target_021f72fc
 #define SetMicrogameObjectsVisible target_02034430
 #define PositionEditorPanel_022041c0 target_022041c0
 /* NAMES END */
@@ -22,7 +22,7 @@ extern MemberCallbackRecord gNoCallback;    /* the empty callback */
 int IsObjectRuleSlotUsed(u8 *game, int object, int rule);
 void DrawObjectRulesText(MicrogameEditor *);
 void LoadEditorPanelTiles_Surface25C8(MicrogameEditor *, int, int, int row, int rows),
-    LoadEditorListTilemap_021f7bf8(MicrogameEditor *), LoadEditorToolbarTilesTop(MicrogameEditor *);
+    LoadEditorListTilemap_021f7bf8(MicrogameEditor *), LoadObjectViewCornerIcon(MicrogameEditor *);
 void SetMicrogameObjectsVisible(EditorDisplay *, int visible),
     SetControlVisibility(EditorPanel *, int visible),
     PositionEditorPanel_022041c0(MicrogameEditor *, MemberCallbackRecord onFinish);
@@ -48,7 +48,7 @@ extern "C" void ShowEditorItemList(MicrogameEditor *editor) {
   DrawObjectRulesText(editor);
   LoadEditorPanelTiles_Surface25C8(editor, 39, 1, editor->listScroll, LIST_ROWS);
   LoadEditorListTilemap_021f7bf8(editor);
-  LoadEditorToolbarTilesTop(editor);
+  LoadObjectViewCornerIcon(editor);
   SetMicrogameObjectsVisible(&editor->ruleDisplay, 0);
   SetControlVisibility(&editor->panelF370, 0);
   SetControlVisibility(&editor->panelF7E8, 0);

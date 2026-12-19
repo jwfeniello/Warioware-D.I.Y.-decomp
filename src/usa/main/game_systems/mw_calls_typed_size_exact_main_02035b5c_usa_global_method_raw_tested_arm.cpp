@@ -16,7 +16,7 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-// data_020c1ad8: the palette file the extended palettes start from.
+// str_GTGEB_NCLR: the palette file the extended palettes start from.
 extern "C" u8 target_020c1ad8[];
 extern "C" void GX_BeginLoadBGExtPltt(void);
 extern "C" void GX_LoadBGExtPltt(void *, u32, u32);
@@ -31,7 +31,7 @@ extern "C" void DC_FlushRange(void *, u32);
 
 // The struct and method names below are part of the link names of the
 // calls (C++ mangling), so they stay as generated.
-// data_020c1acc: the resources SetRomDirectory (0x0200136c) loads.
+// str_Menu_GTG: the resources SetRomDirectory (0x0200136c) loads.
 struct Object_020c1acc {
     void method_0200136c();
 };
@@ -59,7 +59,7 @@ extern "C" PaletteSet target_021a0a6c;
 #define EXT_PALETTE_SLOT_3 0x6000  // VRAM offset of extended palette slot 3
 #define GREY 0xf                   // colour 0 is mixed as mid grey
 
-// Loads the scene's extended palettes: palette file data_020c1ad8 into all
+// Loads the scene's extended palettes: palette file str_GTGEB_NCLR into all
 // three, then rows 1-15 of each from row 0: in the main BG one colour i of
 // row j is 5/8 of colour i plus 3/8 of colour j (colour 0 counts as grey),
 // so each row is row 0 tinted towards one of its colours; the sub BG and

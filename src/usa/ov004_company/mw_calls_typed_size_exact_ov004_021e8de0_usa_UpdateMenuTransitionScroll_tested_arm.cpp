@@ -1,13 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateDetailsPanel ov004_021e8de0_usa_UpdateMenuTransitionScroll
 #define PushShownMotionKeyframe target_0200d75c
-#define GetAbsoluteX target_0200eed4
+#define GetDisplayObjectX target_0200eed4
 #define gScreens target_020c94f4
 #define PlaceDisplayObject target_0200ef44
 #define ShowJobDetails target_021e4a68
 #define ShowLessonDetails target_021e54b8
 #define ClearMotion target_0200d814
-#define GetAbsoluteY target_0200eeec
+#define GetDisplayObjectY target_0200eeec
 #define GetCompanyListSelection target_021ea560
 /* NAMES END */
 typedef unsigned char u8;
@@ -17,7 +17,7 @@ extern u8 gCompanyRoom, gCompanyLesson;
 void PlaceDisplayObject(MenuWidget *, short, short), ShowJobDetails(CompanyScene *, int),
     ShowLessonDetails(CompanyScene *, int), ClearMotion(u8 *),
     PushShownMotionKeyframe(u8 *, int, int, int, int, int);
-short GetAbsoluteX(MenuWidget *), GetAbsoluteY(MenuWidget *);
+short GetDisplayObjectX(MenuWidget *), GetDisplayObjectY(MenuWidget *);
 short GetCompanyListSelection(CompanyScene *, int);
 }
 
@@ -67,9 +67,9 @@ extern "C" void UpdateDetailsPanel(CompanyScene *s, MenuWidget *panel) {
     PushShownMotionKeyframe(s->widgets[DETAILS].motion, 12, -1, -256, 0, 0);
     break;
   }
-  screens[SUB_BG1_SCROLL_X] = -GetAbsoluteX(panel);
-  screens[SUB_BG1_SCROLL_Y] = -GetAbsoluteY(panel);
-  short x = GetAbsoluteX(panel);
+  screens[SUB_BG1_SCROLL_X] = -GetDisplayObjectX(panel);
+  screens[SUB_BG1_SCROLL_Y] = -GetDisplayObjectY(panel);
+  short x = GetDisplayObjectX(panel);
   if (x < 0)
     x = 0;
   if (x > 255)

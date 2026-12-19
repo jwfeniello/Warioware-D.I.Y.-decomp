@@ -1,10 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenJobTitleEditor ov015_021e0ec0_usa_OpenSceneTextEditor
 #define SetControlVisibility target_0200ea20
-#define JumpObjectMotionForward target_0200e4a4
+#define JumpObjectMotionToForwardEnd target_0200e4a4
 #define SetMotionReverse target_0200ee2c
 #define gSaveManagerHigh target_021cad24
 #define gMessageBank target_021a2760
+#define gJobEditorFolder target_021e3ac4
+#define str_GTBNameG_NSCR target_021e3b90
 #define GetMessageString target_0200c3cc
 #define PickRandomMessageFromBank29 target_0203a4c8
 #define ResetKeyboardResult target_0203b330
@@ -23,13 +25,13 @@ extern "C" {
 extern SaveManagerHigh gSaveManagerHigh;
 extern u8 gMessageBank[];
 /* File names. */
-extern u8 target_021e3ac4[], target_021e3b90[];
+extern u8 gJobEditorFolder[], str_GTBNameG_NSCR[];
 extern MemberCallbackRecord gJobEditorCallbacks[];
 int GetMessageString(u8 *bank, int message);
 void PickRandomMessageFromBank29(), ResetKeyboardResult(JobTitleEditor *),
     LoadKeyboard(JobTitleEditor *, int, int, int, int), ShowKeyboardRandomButton(JobTitleEditor *, int),
     SetKeyboardText(JobTitleEditor *, u8 *), SetControlVisibility(void *, int),
-    JumpObjectMotionForward(SceneSprite *), SetMotionReverse(SceneSprite *, int), SetRomDirectory(u8 *),
+    JumpObjectMotionToForwardEnd(SceneSprite *), SetMotionReverse(SceneSprite *, int), SetRomDirectory(u8 *),
     LoadScreenTilemap(BgLayer *, u8 *, int, int), DrawPromptTextLayer(JobEditor *, CanvasSurface *, int);
 }
 
@@ -55,14 +57,14 @@ extern "C" void OpenJobTitleEditor(JobEditor *editor) {
   MemberCallbackRecord onCancel = gJobEditorCallbacks[JOB_CB_CANCEL_TITLE];
   onCancel.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
   *(MemberCallbackRecord *)&editor->titleEditor.onCancel = onCancel;
-  JumpObjectMotionForward(&editor->titleEditor.buttons[0]);
-  JumpObjectMotionForward(&editor->titleEditor.buttons[1]);
-  JumpObjectMotionForward(&editor->titleEditor.buttons[2]);
+  JumpObjectMotionToForwardEnd(&editor->titleEditor.buttons[0]);
+  JumpObjectMotionToForwardEnd(&editor->titleEditor.buttons[1]);
+  JumpObjectMotionToForwardEnd(&editor->titleEditor.buttons[2]);
   SetMotionReverse(&editor->titleEditor.buttons[0], 1);
   SetMotionReverse(&editor->titleEditor.buttons[1], 1);
   SetMotionReverse(&editor->titleEditor.buttons[2], 1);
-  SetRomDirectory(target_021e3ac4);
-  LoadScreenTilemap(gBgLayers, target_021e3b90, 0, 0);
+  SetRomDirectory(gJobEditorFolder);
+  LoadScreenTilemap(gBgLayers, str_GTBNameG_NSCR, 0, 0);
   SetControlVisibility(&editor->tabGroup, 0);
   SetControlVisibility(&editor->menuList, 0);
   SetControlVisibility(&editor->titleTabList, 0);

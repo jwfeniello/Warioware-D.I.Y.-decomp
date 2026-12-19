@@ -1,5 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReadMenuKeys ov030_02243a1c_usa_ReadMenuKeys
+#define ReadMenuKeys_bss_022557f4 target_022557f4
+#define InitTaskPools_data_0224f00c target_0224f00c
+#define str_NWCUSBAP_0224eed4 target_0224eed4
 #define DC_InvalidateRange target_02093df0
 #define memcmp target_020a8d1c
 /* NAMES END */
@@ -21,7 +24,7 @@ struct Keys {
 
 extern "C" {
 extern TaskPool *target_02255848;
-extern u8 target_0224f00c[], target_022557f4[], *target_022557b8, target_0224eed4[];
+extern u8 InitTaskPools_data_0224f00c[], ReadMenuKeys_bss_022557f4[], *target_022557b8, str_NWCUSBAP_0224eed4[];
 extern Keys *target_022557ec[];
 void *target_022438b4(int, int), *target_02242854(int, void *, int), *target_02242820(int),
     *target_022441c0();
@@ -38,7 +41,7 @@ extern "C" void ReadMenuKeys() {
     (*(Keys *volatile *)(target_022557ec + 1))->held = keys;
     s = (*(Keys *volatile *)(target_022557ec + 1));
     s->repeat = s->down;
-    u8 *c = target_022557f4;
+    u8 *c = ReadMenuKeys_bss_022557f4;
     for (int i = 0; i < 14; i++, c++) {
         u16 mask = 1 << i;
         if (!(keys & mask))

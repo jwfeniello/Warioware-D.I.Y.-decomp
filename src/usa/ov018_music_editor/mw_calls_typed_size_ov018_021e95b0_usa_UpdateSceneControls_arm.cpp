@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HandleNoteEditorUndoButton ov018_021e95b0_usa_UpdateSceneControls
-#define AnimatePromptTextFromTable target_02037cf8
+#define ShowTimedButtonHint target_02037cf8
+#define gNoteEditorCallbacks target_02207820
 #define PlaySoundEffect target_02005ba4
 #define CopySoundTrackIcon target_021dee6c
 #define UploadDrumPreviewTiles target_021def24
@@ -15,9 +16,9 @@
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
 extern "C" {
-extern MusicCallback target_02207820[]; /* the note editor's callback table */
+extern MusicCallback gNoteEditorCallbacks[]; /* the note editor's callback table */
 void PlaySoundEffect(MusicSound *, int);
-void AnimatePromptTextFromTable(NoteEditor *, MusicWidget *, int, int);
+void ShowTimedButtonHint(NoteEditor *, MusicWidget *, int, int);
 void CopySoundTrackIcon(MusicInstrumentPicker *, MusicWidget *);
 void UploadDrumPreviewTiles(MusicInstrumentPicker *);
 void RestoreUndoPattern(NoteEditor *);
@@ -40,16 +41,16 @@ void SetMusicSettingSpriteFrame10C(NoteEditor *, int);
  * or 16 (redo). */
 extern "C" void HandleNoteEditorUndoButton(NoteEditor *editor, MusicWidget *button) {
   {
-    MusicCallback callback = target_02207820[12];
+    MusicCallback callback = gNoteEditorCallbacks[12];
     callback.word[1] -= 112;
     button->callbackA4 = callback;
   }
   if (editor->undone != 0) {
-    AnimatePromptTextFromTable(editor, button, 1, 0);
+    ShowTimedButtonHint(editor, button, 1, 0);
     SaveRedoPattern(editor);
     RestoreUndoPattern(editor);
   } else {
-    AnimatePromptTextFromTable(editor, button, 2, 0);
+    ShowTimedButtonHint(editor, button, 2, 0);
     RestoreRedoPattern(editor);
   }
   CopySoundTrackIcon(&editor->picker, &editor->widgets314C[3]);

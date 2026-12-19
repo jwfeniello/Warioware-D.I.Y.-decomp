@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DeleteAllChildren main_02001a88_usa_cppvirtual
 #define MemClear target_020b68d0
-#define SwapWords_02001c0c target_02001c0c
-#define SwapWords_02001c20 target_02001c20
+#define SwapVectorSizes target_02001c0c
+#define SwapVectorData target_02001c20
 #define IteratorNotEqual_020017cc target_020017cc
 #define GetVectorReverseBegin target_020017e4
 #define MakeReverseIterator target_02001840
@@ -21,8 +21,8 @@ struct Child {
     virtual int destructAndDelete(...);
 };
 extern "C" {
-int *SwapWords_02001c0c(...);
-int *SwapWords_02001c20(...);
+int *SwapVectorSizes(...);
+int *SwapVectorData(...);
 int IteratorNotEqual_020017cc(...);
 int GetVectorReverseBegin(...);
 int MakeReverseIterator(...);              /* the reverse end */
@@ -88,9 +88,9 @@ extern "C" void DeleteAllChildren(int object, int, int, int unused)
                 ((int)(bytes + (bytesSigned >> 0x1e)) >> 2) << 2);
         copySize[0] = copySize[0] + ((int)(bytes + (bytesSigned >> 0x1e)) >> 2);
     }
-    SwapWords_02001c0c(copySize + 1, (int *)(object + 0xc));
-    SwapWords_02001c20(&copyData, (int *)(object + 4));
-    SwapWords_02001c0c(copySize, (int *)(object + 8));
+    SwapVectorSizes(copySize + 1, (int *)(object + 0xc));
+    SwapVectorData(&copyData, (int *)(object + 4));
+    SwapVectorSizes(copySize, (int *)(object + 8));
     DestroyVectorStorage_02001dd4(&copyData);
     return;
 }

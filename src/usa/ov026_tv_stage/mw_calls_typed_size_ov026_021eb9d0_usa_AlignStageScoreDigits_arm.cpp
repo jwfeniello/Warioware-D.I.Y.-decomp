@@ -1,13 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PlaceTvScoreDigits ov026_021eb9d0_usa_AlignStageScoreDigits
 #define SetControlVisibility target_0200ea20
-#define SetSpritePosition_021eb9c4 target_021eb9c4
+#define SetStageSpritePosition_ov026 target_021eb9c4
 /* NAMES END */
 #include "wwdiy/tv_stage.h"
 
 extern "C" {
 void SetControlVisibility(StageSprite *sprite, int visible);
-void SetSpritePosition_021eb9c4(StageSprite *sprite, short x, short y);
+void SetStageSpritePosition_ov026(StageSprite *sprite, short x, short y);
 }
 
 /* Shows and places the score's digits: centred and without leading zeros,
@@ -58,7 +58,7 @@ extern "C" void PlaceTvScoreDigits(TvStage *stage) {
       StageSprite *digit = &stage->scoreDigits[i];
       int style = stage->style;
       short spacing = gTvDigitSpacing[style], y = gTvScoreY[style];
-      SetSpritePosition_021eb9c4(digit, (short)(spacing * (i - 1) + 128), y);
+      SetStageSpritePosition_ov026(digit, (short)(spacing * (i - 1) + 128), y);
       SetControlVisibility(digit, 1);
     }
     return;
@@ -67,7 +67,7 @@ extern "C" void PlaceTvScoreDigits(TvStage *stage) {
     StageSprite *digit = &stage->scoreDigits[i];
     int style = stage->style;
     short spacing = gTvDigitSpacing[style], y = gTvScoreY[style];
-    SetSpritePosition_021eb9c4(digit, (short)(spacing * (i - 1) + 128), y);
+    SetStageSpritePosition_ov026(digit, (short)(spacing * (i - 1) + 128), y);
     SetControlVisibility(digit, 1);
   }
 }

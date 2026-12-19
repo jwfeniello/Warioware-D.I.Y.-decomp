@@ -5,7 +5,7 @@
 #define FreeHeapLocked target_0200274c
 #define MI_UncompressLZ8 target_02095860
 #define FindBlockCHARAndInit target_020884bc
-#define CopyWordQuad target_0200b19c
+#define CopyOamUpload target_0200b19c
 #define MemCopy32 target_020955c4
 /* NAMES END */
 #include "wwdiy/widget.h"
@@ -14,7 +14,7 @@ extern "C" {
 void *LoadFile(const char *, int), *AllocWithFlags(unsigned, int);
 void FreeHeapLocked(void *), MI_UncompressLZ8(const void *, void *),
     MemCopy32(const void *, void *, unsigned),
-    FindBlockCHARAndInit(void *, CharFileData **), CopyWordQuad(OamUpload *, const OamUpload *);
+    FindBlockCHARAndInit(void *, CharFileData **), CopyOamUpload(OamUpload *, const OamUpload *);
 }
 
 /* Loads an NCGR file (LZ-compressed when `compressed` is set) and queues
@@ -40,6 +40,6 @@ extern "C" void QueueObjCharFile(OamSystem *system, int target, const char *path
     upload.offset = offset;
     upload.file = file;
     upload.data = data;
-    CopyWordQuad(&system->uploads[system->uploadCount++], &upload);
+    CopyOamUpload(&system->uploads[system->uploadCount++], &upload);
   }
 }

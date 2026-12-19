@@ -7,7 +7,7 @@
 #define IsWinConditionGroupUsed target_02030ad8
 #define DrawWinGroupText target_021f33e4
 #define ClampInt_021e93b8 target_021e93b8
-#define LoadEditorRowTilesOffset30 target_021f77a8
+#define LoadWinGroupCornerIcon target_021f77a8
 #define LoadEditorPanelTiles_Surface25C8 target_021f69e8
 #define LoadEditorListTilemap_021f7bf8 target_021f7bf8
 #define SetMicrogameObjectsVisible target_02034430
@@ -23,7 +23,7 @@ extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member
 extern MemberCallbackRecord gNoCallback;    /* the empty callback */
 int IsWinConditionGroupUsed(u8 *game, int group);
 void DrawWinGroupText(MicrogameEditor *, int, int rows, int), ClampInt_021e93b8(int *, int min, int max),
-    LoadEditorRowTilesOffset30(MicrogameEditor *);
+    LoadWinGroupCornerIcon(MicrogameEditor *);
 void LoadEditorPanelTiles_Surface25C8(MicrogameEditor *, int, int, int row, int rows),
     LoadEditorListTilemap_021f7bf8(MicrogameEditor *);
 void SetMicrogameObjectsVisible(EditorDisplay *, int visible),
@@ -63,7 +63,7 @@ extern "C" void ShowWinGroupTextPage(MicrogameEditor *editor) {
   LoadEditorPanelTiles_Surface25C8(editor, 39, 1, row, LIST_ROWS);
   LoadEditorListTilemap_021f7bf8(editor);
   if (editor->state.current == EDITOR_WIN_GROUP)
-    LoadEditorRowTilesOffset30(editor);
+    LoadWinGroupCornerIcon(editor);
   SetMicrogameObjectsVisible(&editor->ruleDisplay, 0);
   SetControlVisibility(&editor->panelF370, 0);
   SetControlVisibility(&editor->panelF7E8, 0);

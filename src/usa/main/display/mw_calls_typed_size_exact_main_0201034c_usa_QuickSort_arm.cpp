@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define QuickSort main_0201034c_usa_QuickSort
-#define SwapWords_02010af4 target_02010af4
+#define SwapObjectPointers target_02010af4
 #define QuickSortRef target_0201071c
 #define SelectionSort target_02010be0
 #define IteratorAdd target_02010c90
@@ -28,12 +28,13 @@ void SelectionSort(SortIterator, SortIterator, Compare *);
 void IteratorAdd(SortIterator *, const SortIterator *, int);
 void IteratorSubtract(SortIterator *, const SortIterator *, int);
 void SortThreeWidgets(SortIterator, SortIterator, SortIterator, Compare *);
-void SwapWords_02010af4(u32 *, u32 *);
+void SwapObjectPointers(u32 *, u32 *);
 void QuickSortRef(SortIterator, SortIterator, Compare *);
 }
 
 /* `a.p < b.p` written inline compiles differently at its one use. */
 #pragma always_inline on
+/* Whether iterator `a` is before `b`. */
 static inline bool LessR(const SortIterator &a, const SortIterator &b) { return a.p < b.p; }
 
 /* The MSL std::sort step for 32-bit elements, used to sort a container's
@@ -69,7 +70,7 @@ extern "C" void QuickSort(SortIterator first, SortIterator last, Compare comp) {
       --j.p;
     } while (i.p != j.p && !comp(*j.p, *piv.p));
     if (i.p < j.p) {
-      SwapWords_02010af4(i.p, j.p);
+      SwapObjectPointers(i.p, j.p);
       ++i.p;
       for (;;) {
         while (comp(*i.p, *piv.p))
@@ -79,12 +80,12 @@ extern "C" void QuickSort(SortIterator first, SortIterator last, Compare comp) {
         } while (!comp(*j.p, *piv.p));
         if (i.p >= j.p)
           break;
-        SwapWords_02010af4(i.p, j.p);
+        SwapObjectPointers(i.p, j.p);
         ++i.p;
       }
     }
     if (i.p == first.p) {
-      SwapWords_02010af4(i.p, piv.p);
+      SwapObjectPointers(i.p, piv.p);
       ++i.p;
       j = last;
       --j.p;
@@ -92,7 +93,7 @@ extern "C" void QuickSort(SortIterator first, SortIterator last, Compare comp) {
         while (i.p != last.p && !comp(*first.p, *i.p))
           ++i.p;
         if (i.p < j.p)
-          SwapWords_02010af4(i.p, j.p);
+          SwapObjectPointers(i.p, j.p);
       }
       if (LessR(i, j)) {
         for (;;) {
@@ -103,7 +104,7 @@ extern "C" void QuickSort(SortIterator first, SortIterator last, Compare comp) {
           } while (comp(*first.p, *j.p));
           if (i.p >= j.p)
             break;
-          SwapWords_02010af4(i.p, j.p);
+          SwapObjectPointers(i.p, j.p);
           ++i.p;
         }
       }

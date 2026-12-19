@@ -22,14 +22,14 @@ void RefreshObjectAnimationPreviews(GraphicsObjectMenu *);
 void ArrangeEditorFramePreviews(GraphicsObjectMenu *);
 void PlayMotionWithCallback(GraphicsWidgetList *, s32, GraphicsCallback);
 
-#define CALLBACK_UPDATE_CONTROLS 68 /* UpdateControlsAndShow */
+#define CALLBACK_UPDATE_CONTROLS 68 /* ShowImportSourceName */
 #define SOUND_SELECT 14
 
 /* Press handler of the 15 object buttons in the animation source
  * selector (callback table entries 0, 2-6, 8, 9, 11, 12, 14, 20, 21, 46
  * and 97; id = object): when another object is pressed, makes it the selector object, refreshes the
  * animation previews, moves the object cursor onto the button, gives
- * sourceNameList UpdateControlsAndShow as its callback and plays sound 14. */
+ * sourceNameList ShowImportSourceName as its callback and plays sound 14. */
 void SelectSourceObject(GraphicsObjectMenu *menu, GraphicsWidget *button) {
     GraphicsCallback callback;
     u8 object;

@@ -12,7 +12,12 @@ extern "C" Callback target_021e30a4[];
 extern "C" Callback target_021e335c[];
 extern "C" Callback target_021e345c[];
 extern "C" Callback target_021e369c[];
+/* A handler with `adjustment` added to its `this` offset. */
 static inline Callback adjustCallback(Callback cb,int adjustment){cb.encodedThisAdjustment+=adjustment;return cb;}
+/* Static initializer of the overlay: stores the press and other handlers of
+ * the comic maker's buttons in their layout records. They are members of the
+ * scene (entries of its handler table), so the compiler fills them in at
+ * start-up, with the adjustment of the control inside the scene. */
 extern "C" void __sinit_ov014_021e293c(){
 target_021e335c[3]=adjustCallback(gComicHomeCallbacks[7],-112);
 target_021e335c[11]=adjustCallback(gComicHomeCallbacks[29],-112);

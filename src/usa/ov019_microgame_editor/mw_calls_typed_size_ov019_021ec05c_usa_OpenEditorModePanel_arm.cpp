@@ -1,9 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenEditorModePanel ov019_021ec05c_usa_OpenEditorModePanel
 #define ReadRuleBits target_0202d690
-#define ClampUnsigned_021e389c target_021e389c
+#define ClampRuleValue target_021e389c
 #define WriteRuleBits target_0202d610
-#define AdvanceSequenceCounter target_02001c50
+#define AdvanceStepSequence target_02001c50
 #define ReadSignedRuleBits target_0202d6f8
 #define LoadEditingRule target_021fd4e8
 #define gNoCallback target_020bfc00
@@ -15,15 +15,15 @@
 #define GetMessageString target_0200c3cc
 #define IsObjectRuleSlotUsed target_02030a34
 #define gMessageBank target_021a2760
-#define LoadEditorRowTilesNext target_021f7370
+#define LoadRuleCornerIcon target_021f7370
 #define LoadEditorPanelTiles1180 target_021f73c0
 #define OpenEditorListPanel target_021fde10
 #define LoadEditorChoiceGrid target_021fe0d0
 #define OpenEditorObjectChoice target_021ffe5c
-#define StopSoundHandle_02005be0 target_02005be0
+#define StopSoundPlayer target_02005be0
 #define ExpandTextMarkers target_0200c084
 #define SetMessageArg target_0200c250
-#define JumpObjectMotionForward target_0200e4a4
+#define JumpObjectMotionToForwardEnd target_0200e4a4
 #define PlaceDisplayObjectAt target_0200ef78
 #define CountWinConditions target_0202de9c
 #define IsWinConditionGroupUsed target_02030ad8
@@ -34,13 +34,13 @@
 #define DrawObjectRuleList target_021f6a54
 #define LoadEditorPanelTiles1400 target_021f7418
 #define LoadEditorPanelTiles3480 target_021f7684
-#define LoadEditorRowTilesOffset30 target_021f77a8
+#define LoadWinGroupCornerIcon target_021f77a8
 #define LoadEditorModePanelTilemapA target_021f7d38
 #define RefreshObjectSlotEditButtons target_021fab54
 #define OpenEditorArtChoice target_0220044c
 #define ShowSlidingEditorControl_02203498 target_02203498
 #define ShowEditorModeButtons target_02203680
-#define SetEditorInputMode2 target_02204418
+#define SetEditorBgMode2 target_02204418
 #define IsFirstEmptyConditionItem target_02206328
 #define IsFirstEmptyActionItem target_02206380
 #define IsNewRuleLocked target_022063dc
@@ -54,13 +54,13 @@ typedef unsigned u32;
 #include "wwdiy/microgame_editor.h"
 extern "C" {
 extern MemberCallbackRecord gNoCallback, gMicrogameEditorCallbacks[];
-int AdvanceSequenceCounter(u8 *, int);
+int AdvanceStepSequence(u8 *, int);
 int PlaySoundIfEnabled(u8 *, int);
-int StopSoundHandle_02005be0(u8 *, int);
+int StopSoundPlayer(u8 *, int);
 int ExpandTextMarkers(u8 *, int);
 int SetMessageArg(u8 *, int, int);
 int GetMessageString(void *, int);
-int JumpObjectMotionForward(u8 *);
+int JumpObjectMotionToForwardEnd(u8 *);
 int SetControlVisibility(u8 *, int);
 int PlaceDisplayObjectAt(u8 *, u8 *);
 int WriteRuleBits(u8 *, int, int, int);
@@ -78,13 +78,13 @@ int IsSaveFlag2ClearOrEditLocked();
 extern int gMessageBank;
 extern int gEditLock;
 extern u8 *gSaveWriteRecord;
-int ClampUnsigned_021e389c(int, int, int);
+int ClampRuleValue(int, int, int);
 int DrawObjectRuleList(u8 *);
-int LoadEditorRowTilesNext(u8 *);
+int LoadRuleCornerIcon(u8 *);
 int LoadEditorPanelTiles1180(u8 *);
 int LoadEditorPanelTiles1400(u8 *);
 int LoadEditorPanelTiles3480(u8 *);
-int LoadEditorRowTilesOffset30(u8 *);
+int LoadWinGroupCornerIcon(u8 *);
 int LoadEditorModePanelTilemapA(u8 *);
 int RefreshObjectSlotEditButtons(u8 *);
 int LoadEditingRule(u8 *);
@@ -94,7 +94,7 @@ int OpenEditorObjectChoice(u8 *, int);
 int OpenEditorArtChoice(u8 *, int);
 int ShowSlidingEditorControl_02203498(u8 *, u8 *, int, int);
 int ShowEditorModeButtons(u8 *);
-int SetEditorInputMode2(u8 *);
+int SetEditorBgMode2(u8 *);
 int IsFirstEmptyConditionItem(u8 *, int);
 int IsFirstEmptyActionItem(u8 *, int);
 int IsNewRuleLocked(u8 *);
@@ -182,7 +182,7 @@ extern "C" void OpenEditorModePanel(u8 *editor, u8 *panel) {
   u8 **const game = &gSaveWriteRecord;
   startRule = (ED->object * GAME_RULES_PER_OBJECT) + ((*game) + GAME_RULES);
   SetControlVisibility(AT(listPanelA), 0);
-  StopSoundHandle_02005be0(AT(sound29E0), 0);
+  StopSoundPlayer(AT(sound29E0), 0);
   state = ED->state;
   switch (state) {
   case EDITOR_TOP:
@@ -203,11 +203,11 @@ extern "C" void OpenEditorModePanel(u8 *editor, u8 *panel) {
       WriteRuleBits(ACTION_BITS(ED->actionIndex), 0x14, 8, 2);
       WriteRuleBits(ACTION_BITS(ED->actionIndex), 0x1C, 8, 2);
       if (gEditLock == EDIT_SESSION_LESSON) {
-        if (ClampUnsigned_021e389c(ReadRuleBits(AT(editingRule.actions[0]), ACTION_LOCK_BIT, 2), 0,
+        if (ClampRuleValue(ReadRuleBits(AT(editingRule.actions[0]), ACTION_LOCK_BIT, 2), 0,
                                    2) == LOCK_DISABLED) {
           WriteRuleBits(AT(editingRule.actions[0]), ACTION_LOCK_BIT, 2, LOCK_OPEN);
         }
-        if (ClampUnsigned_021e389c(ReadRuleBits(AT(editingRule.actions[1]), ACTION_LOCK_BIT, 2), 0,
+        if (ClampRuleValue(ReadRuleBits(AT(editingRule.actions[1]), ACTION_LOCK_BIT, 2), 0,
                                    2) == LOCK_DISABLED) {
           WriteRuleBits(AT(editingRule.actions[1]), ACTION_LOCK_BIT, 2, LOCK_OPEN);
         }
@@ -235,7 +235,7 @@ extern "C" void OpenEditorModePanel(u8 *editor, u8 *panel) {
         ShowPromptChoice2(editor, 0, c82, c81, gNoCallback, c80,
                                         gNoCallback);
       }
-      JumpObjectMotionForward(AT(controls2AC8[8]));
+      JumpObjectMotionToForwardEnd(AT(controls2AC8[8]));
       return;
     }
     ED->rule = 0;
@@ -243,14 +243,14 @@ extern "C" void OpenEditorModePanel(u8 *editor, u8 *panel) {
     ED->actionIndex = 0;
     LoadEditingRule(editor);
     ED->previewArt =
-        ClampUnsigned_021e389c(ReadRuleBits(startRule + START_ACTION, 0xC, 8), 0, 3);
+        ClampRuleValue(ReadRuleBits(startRule + START_ACTION, 0xC, 8), 0, 3);
     ED->option =
-        ClampUnsigned_021e389c(ReadRuleBits(startRule + START_ACTION, 0x14, 8), 0, 2);
+        ClampRuleValue(ReadRuleBits(startRule + START_ACTION, 0x14, 8), 0, 2);
     ED->artSpeed =
-        ClampUnsigned_021e389c(ReadRuleBits(startRule + START_ACTION, 0x1C, 8), 0, 4);
+        ClampRuleValue(ReadRuleBits(startRule + START_ACTION, 0x1C, 8), 0, 4);
     ED->startX = ReadSignedRuleBits(startRule + START_POSITION_ACTION, 0x11, 0xA);
     ED->startY = ReadSignedRuleBits(startRule + START_POSITION_ACTION, 0x1B, 0xA);
-    SetEditorInputMode2(editor);
+    SetEditorBgMode2(editor);
     SetControlVisibility(AT(ruleButtons[6]), 1);
     PlaceDisplayObjectAt(
         AT(ruleButtons[6]),
@@ -261,7 +261,7 @@ extern "C" void OpenEditorModePanel(u8 *editor, u8 *panel) {
       ExpandTextMarkers(AT(textBuffer), GetMessageString(&gMessageBank, 0x150004));
     }
     ED->nextState = EDITOR_OBJECT_RULE;
-    AdvanceSequenceCounter(AT(state), 0);
+    AdvanceStepSequence(AT(state), 0);
     DrawObjectRuleList(editor);
     LoadEditorModePanelTilemapA(editor);
     RefreshObjectSlotEditButtons(editor);
@@ -275,11 +275,11 @@ extern "C" void OpenEditorModePanel(u8 *editor, u8 *panel) {
     ED->actionIndex = 0;
     ED->editingCondition = 1U;
     ED->previewArt =
-        ClampUnsigned_021e389c(ReadRuleBits(startRule + START_ACTION, 0xC, 8), 0, 3);
+        ClampRuleValue(ReadRuleBits(startRule + START_ACTION, 0xC, 8), 0, 3);
     ED->option =
-        ClampUnsigned_021e389c(ReadRuleBits(startRule + START_ACTION, 0x14, 8), 0, 2);
+        ClampRuleValue(ReadRuleBits(startRule + START_ACTION, 0x14, 8), 0, 2);
     ED->artSpeed =
-        ClampUnsigned_021e389c(ReadRuleBits(startRule + START_ACTION, 0x1C, 8), 0, 4);
+        ClampRuleValue(ReadRuleBits(startRule + START_ACTION, 0x1C, 8), 0, 4);
     ED->startX = ReadSignedRuleBits(startRule + START_POSITION_ACTION, 0x11, 0xA);
     ED->startY = ReadSignedRuleBits(startRule + START_POSITION_ACTION, 0x1B, 0xA);
     if (ED->rule == 0) {
@@ -288,21 +288,21 @@ extern "C" void OpenEditorModePanel(u8 *editor, u8 *panel) {
       ED->actionChanged = 0;
       ED->item = EDITOR_FIRST_ACTION_ITEM;
       if (gEditLock == EDIT_SESSION_LESSON) {
-        if (ClampUnsigned_021e389c(ReadRuleBits(AT(editingRule.actions[0]), ACTION_LOCK_BIT, 2), 0,
+        if (ClampRuleValue(ReadRuleBits(AT(editingRule.actions[0]), ACTION_LOCK_BIT, 2), 0,
                                    2) == LOCK_DISABLED) {
           ED->actionChanged = 1;
           WriteRuleBits(AT(editingRule.actions[0]), ACTION_LOCK_BIT, 2, LOCK_OPEN);
         }
-        if (ClampUnsigned_021e389c(ReadRuleBits(AT(editingRule.actions[1]), ACTION_LOCK_BIT, 2), 0,
+        if (ClampRuleValue(ReadRuleBits(AT(editingRule.actions[1]), ACTION_LOCK_BIT, 2), 0,
                                    2) == LOCK_DISABLED) {
           ED->actionChanged = 1;
           WriteRuleBits(AT(editingRule.actions[1]), ACTION_LOCK_BIT, 2, LOCK_OPEN);
         }
       }
-      LoadEditorRowTilesNext(editor);
+      LoadRuleCornerIcon(editor);
       LoadEditorPanelTiles3480(editor);
       ED->nextState = 3;
-      AdvanceSequenceCounter(AT(state), 0);
+      AdvanceStepSequence(AT(state), 0);
       OpenEditorArtChoice(editor, 0);
       if (IsSaveFlag2ClearOrEditLocked() != 0) {
         PlaySoundIfEnabled(AT(sound29E8), 0x169);
@@ -312,10 +312,10 @@ extern "C" void OpenEditorModePanel(u8 *editor, u8 *panel) {
       ED->newItem = 0;
       ED->actionChanged = 0;
       ED->conditionIndex = 0;
-      LoadEditorRowTilesNext(editor);
+      LoadRuleCornerIcon(editor);
       LoadEditorPanelTiles1180(editor);
       ED->nextState = EDITOR_PICK_CONDITION;
-      AdvanceSequenceCounter(AT(state), 0);
+      AdvanceStepSequence(AT(state), 0);
       LoadEditorChoiceGrid(editor, 0);
       if (IsSaveFlag2ClearOrEditLocked() != 0) {
         PlaySoundIfEnabled(AT(sound29E8), 0x16C);
@@ -325,7 +325,7 @@ extern "C" void OpenEditorModePanel(u8 *editor, u8 *panel) {
       ED->newItem = 0;
       ED->actionChanged = 0;
       ED->nextState = EDITOR_RULE_ITEM;
-      AdvanceSequenceCounter(AT(state), 0);
+      AdvanceStepSequence(AT(state), 0);
       OpenEditorListPanel(editor, 0);
     }
     ShowEditorModeButtons(editor);
@@ -352,13 +352,13 @@ extern "C" void OpenEditorModePanel(u8 *editor, u8 *panel) {
     LoadEditingRule(editor);
     if (gEditLock == EDIT_SESSION_LESSON) {
       if (ED->editingCondition != 0) {
-        if (ClampUnsigned_021e389c(ReadRuleBits(CONDITION_BITS(ED->conditionIndex),
+        if (ClampRuleValue(ReadRuleBits(CONDITION_BITS(ED->conditionIndex),
                                                 CONDITION_LOCK_BIT, 2),
                                    0, 2) == LOCK_DISABLED) {
           ED->actionChanged = 1;
           WriteRuleBits(CONDITION_BITS(ED->conditionIndex), CONDITION_LOCK_BIT, 2, LOCK_OPEN);
         }
-      } else if (ClampUnsigned_021e389c(
+      } else if (ClampRuleValue(
                      ReadRuleBits((ED->actionIndex * 0xC) + AT(editingRule.actions),
                                   ACTION_LOCK_BIT, 2),
                      0, 2) == LOCK_DISABLED) {
@@ -367,11 +367,11 @@ extern "C" void OpenEditorModePanel(u8 *editor, u8 *panel) {
       }
     }
     ED->previewArt =
-        ClampUnsigned_021e389c(ReadRuleBits(startRule + START_ACTION, 0xC, 8), 0, 3);
+        ClampRuleValue(ReadRuleBits(startRule + START_ACTION, 0xC, 8), 0, 3);
     ED->option =
-        ClampUnsigned_021e389c(ReadRuleBits(startRule + START_ACTION, 0x14, 8), 0, 2);
+        ClampRuleValue(ReadRuleBits(startRule + START_ACTION, 0x14, 8), 0, 2);
     ED->artSpeed =
-        ClampUnsigned_021e389c(ReadRuleBits(startRule + START_ACTION, 0x1C, 8), 0, 4);
+        ClampRuleValue(ReadRuleBits(startRule + START_ACTION, 0x1C, 8), 0, 4);
     ED->startX = ReadSignedRuleBits(startRule + START_POSITION_ACTION, 0x11, 0xA);
     ED->startY = ReadSignedRuleBits(startRule + START_POSITION_ACTION, 0x1B, 0xA);
     if ((s32)ED->item < EDITOR_FIRST_ACTION_ITEM) {
@@ -385,7 +385,7 @@ extern "C" void OpenEditorModePanel(u8 *editor, u8 *panel) {
       nextState = EDITOR_PICK_ACTION;
     }
     ED->nextState = nextState;
-    AdvanceSequenceCounter(AT(state), 0);
+    AdvanceStepSequence(AT(state), 0);
     LoadEditorChoiceGrid(editor, 0);
     if ((s32)ED->item < EDITOR_FIRST_ACTION_ITEM) {
       sound = 0x16C;
@@ -404,14 +404,14 @@ extern "C" void OpenEditorModePanel(u8 *editor, u8 *panel) {
       ED->actionChanged = 0;
       ED->conditionIndex = 0;
       LoadEditingRule(editor);
-      LoadEditorRowTilesOffset30(editor);
+      LoadWinGroupCornerIcon(editor);
       ED->nextState = EDITOR_PICK_WIN_CONDITION;
-      AdvanceSequenceCounter(AT(state), 0);
+      AdvanceStepSequence(AT(state), 0);
       OpenEditorObjectChoice(editor, 0);
       return;
     }
     ED->nextState = EDITOR_WIN_CONDITION;
-    AdvanceSequenceCounter(AT(state), 0);
+    AdvanceStepSequence(AT(state), 0);
     OpenEditorListPanel(editor, 0);
     return;
   case EDITOR_WIN_CONDITION:
@@ -426,7 +426,7 @@ extern "C" void OpenEditorModePanel(u8 *editor, u8 *panel) {
     ED->conditionIndex = (s32)ED->item;
     LoadEditingRule(editor);
     ED->nextState = EDITOR_PICK_WIN_CONDITION;
-    AdvanceSequenceCounter(AT(state), 0);
+    AdvanceStepSequence(AT(state), 0);
     OpenEditorObjectChoice(editor, 0);
     break;
   }

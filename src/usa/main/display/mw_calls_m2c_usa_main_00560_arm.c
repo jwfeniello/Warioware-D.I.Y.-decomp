@@ -6,9 +6,9 @@
 #define CopyCanvasLayerBuffer main_02012c1c_usa_m2c
 #define Get8bppTiledPixelAddress main_02012d9c_usa_m2c
 #define FreeHeapLocked target_0200274c
-#define DestroySoundHandle target_02005b70
+#define DestructSoundPlayer target_02005b70
 #define DestructSpriteImage target_02009ec8
-#define DestroyMemberAt20 target_0200cd04
+#define DestructMotion target_0200cd04
 #define CopyClampedBufferRange target_01ff8488
 #define InitCanvasSurface target_01ff82f0
 /* NAMES END */
@@ -18,19 +18,21 @@
 void InitCanvasSurface();
 void CopyClampedBufferRange();             /* (surface, offset, pixels, 0, size) */
 void FreeHeapLocked();
-void DestroySoundHandle();
+void DestructSoundPlayer();
 void DestructSpriteImage();                 /* the sprite image's destructor, empty */
-void DestroyMemberAt20();                  /* the motion's destructor */
+void DestructMotion();                  /* the motion's destructor */
 
 /* CSprite's destructor. CDisplayButton and CSpriteEx2 have a copy each, below,
  * since their own members need no destroying. */
 DisplaySpriteControl *DestructSprite(DisplaySpriteControl *sprite) {
     DestructSpriteImage(sprite->image);
-    DestroySoundHandle(sprite->object.sound);
-    DestroyMemberAt20(sprite->object.motion);
+    DestructSoundPlayer(sprite->object.sound);
+    DestructMotion(sprite->object.motion);
     return sprite;
 }
 
+/* Keeps `*value` between `min` and `max`; UpdateDisplayFade limits the
+ * brightness with it. */
 void ClampInt_0201217c(int *value, int min, int max) {
     if (*value < min) {
         *value = min;
@@ -43,16 +45,16 @@ void ClampInt_0201217c(int *value, int min, int max) {
 /* CDisplayButton's destructor. */
 DisplaySpriteControl *DestructDisplayButton(DisplaySpriteControl *button) {
     DestructSpriteImage(button->image);
-    DestroySoundHandle(button->object.sound);
-    DestroyMemberAt20(button->object.motion);
+    DestructSoundPlayer(button->object.sound);
+    DestructMotion(button->object.motion);
     return button;
 }
 
 /* CSpriteEx2's destructor. */
 DisplaySpriteControl *DestructSpriteEx2(DisplaySpriteControl *sprite) {
     DestructSpriteImage(sprite->image);
-    DestroySoundHandle(sprite->object.sound);
-    DestroyMemberAt20(sprite->object.motion);
+    DestructSoundPlayer(sprite->object.sound);
+    DestructMotion(sprite->object.motion);
     return sprite;
 }
 

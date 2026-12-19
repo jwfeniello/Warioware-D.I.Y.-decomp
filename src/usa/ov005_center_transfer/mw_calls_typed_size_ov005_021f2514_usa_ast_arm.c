@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RequestChallengeEntryWrite ov005_021f2514_usa_ast
-#define GetTransferContext_020263b8 target_020263b8
+#define GetTransferHolder target_020263b8
 #define gCenterFieldTheme target_02203b08
 #define gCenterFieldFileId target_02203b68
 #define gCenterContestTable target_02203b80
@@ -8,7 +8,7 @@
 #define GetChallengeThemeNumber target_021f08d0
 /* NAMES END */
 #include "wwdiy/center.h"
-int * GetTransferContext_020263b8(void);
+int * GetTransferHolder(void);
 extern const char gCenterFieldTheme[]; /* "m_no" */
 extern const char gCenterFieldFileId[]; /* "m_file_id" */
 extern SceneCallback gCenterSteps[];
@@ -27,7 +27,7 @@ void RequestChallengeEntryWrite(CenterScene *scene)
   int *worker;
   CenterCrateSlot *entry;
   CenterWork *work;
-  worker = GetTransferContext_020263b8();
+  worker = GetTransferHolder();
   entry = &gCenterWork->store.contestEntry;
   entry->filled = 0;
   gCenterWork->fields[0].name = gCenterFieldTheme;

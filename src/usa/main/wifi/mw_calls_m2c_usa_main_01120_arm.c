@@ -1,75 +1,83 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CallCheckNetworkRequestReady main_02025974_usa_m2c
-#define Worker_CallFreeCallback main_020262b0_usa_m2c
-#define Transfer_Call02020fe4_020263c8 main_020263c8_usa_m2c
-#define Transfer_Call0202178c main_02026418_usa_m2c
-#define Transfer_Call02021a78 main_0202647c_usa_m2c
-#define IsTransferStateBReady main_020264d8_usa_m2c
-#define IsTransferStateAReady main_020264ac_usa_m2c
-#define Transfer_Call020219cc main_0202646c_usa_m2c
+#define StartStorageCheck main_02025974_usa_m2c
+#define FreeFromTransferWorker main_020262b0_usa_m2c
+#define Transfer_Update main_020263c8_usa_m2c
+#define Transfer_Release main_02026418_usa_m2c
+#define Transfer_OpenDisconnectDialogue main_0202647c_usa_m2c
+#define Transfer_HasReportedError main_020264d8_usa_m2c
+#define Transfer_HasError main_020264ac_usa_m2c
+#define Transfer_OpenConnectDialogue main_0202646c_usa_m2c
+#define OpenConnectDialogue target_020219cc
+#define OpenDisconnectDialogue target_02021a78
+#define CanStartStorageRequest target_02025d0c
+#define FreeWorkerBuffer target_0202621c
+#define gTransferWorkerHolder target_021a2b38
 #define RequestWorkerUpdate target_02020fe4
 #define ReleaseWorkerResources target_0202178c
-#define InitPendingWorkerEntry target_020219cc
-#define AdvanceToConnectedState target_02021a78
-#define CheckNetworkRequestReady target_02025d0c
-#define CallWorkerFreeCallback target_0202621c
-#define gTransferWorkerHolder target_021a2b38
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/transfer_calls.h"
 
- RequestWorkerUpdate();
- ReleaseWorkerResources();
- InitPendingWorkerEntry();
- AdvanceToConnectedState();
- CheckNetworkRequestReady();
- CallWorkerFreeCallback();
-extern M2C_UNK *gTransferWorkerHolder;
+void OpenConnectDialogue(TransferWorker *worker);          /* OpenConnectDialogue */
+void OpenDisconnectDialogue(TransferWorker *worker, int ask); /* OpenDisconnectDialogue */
 
-void CallCheckNetworkRequestReady(void) {
-    CheckNetworkRequestReady();
+/* Storage command 4: only checks that a request could start. */
+void StartStorageCheck(TransferWorker *worker)
+{
+    CanStartStorageRequest(worker);
 }
 
-void Worker_CallFreeCallback(void) {
-    CallWorkerFreeCallback(*gTransferWorkerHolder);
+/* The free function the worker gives to ov030 (InitTransferWorker, with
+ * AllocFromTransferWorker); `category` is not used. */
+void FreeFromTransferWorker(int category, void *memory)
+{
+    FreeWorkerBuffer(*gTransferWorkerHolder, memory);
 }
 
-void Transfer_Call02020fe4_020263c8(s32 *arg0) {
-    RequestWorkerUpdate(*arg0);
+/* ---- The game's calls, through the worker's holder ---- */
+
+/* One update of the worker, each frame. */
+void Transfer_Update(TransferWorker **holder)
+{
+    RequestWorkerUpdate(*holder);
 }
 
-void Transfer_Call0202178c(M2C_UNK **arg0) {
-    ReleaseWorkerResources(*arg0);
+/* Stops the worker and frees its buffers. */
+void Transfer_Release(TransferWorker **holder)
+{
+    ReleaseWorkerResources(*holder);
 }
 
-void Transfer_Call02021a78(s32 *arg0) {
-    AdvanceToConnectedState(*arg0);
+/* Starts the dialogue that leaves Nintendo WFC. */
+void Transfer_OpenDisconnectDialogue(TransferWorker **holder, int ask)
+{
+    OpenDisconnectDialogue(*holder, ask);
 }
 
-s32 IsTransferStateBReady(void **arg0) {
-    void *temp_r0;
+/* Whether an error is ready to be shown that the game has not answered. */
+int Transfer_HasReportedError(TransferWorker **holder)
+{
+    TransferWorker *worker = *holder;
 
-    temp_r0 = *arg0;
-    if ((M2C_FIELD(temp_r0, u8 *, 0x31AC) != 0) && (M2C_FIELD(temp_r0, u8 *, 0x3116) == 0)) {
+    if (worker->statusErrorReported != 0 && worker->reqCancelError == 0) {
         return 1;
     }
     return 0;
 }
 
-s32 IsTransferStateAReady(void **arg0) {
-    void *temp_r0;
+/* Whether there is an error, perhaps not ready to be shown yet, that the
+ * game has not answered. */
+int Transfer_HasError(TransferWorker **holder)
+{
+    TransferWorker *worker = *holder;
 
-    temp_r0 = *arg0;
-    if ((M2C_FIELD(temp_r0, u8 *, 0x31AB) != 0) && (M2C_FIELD(temp_r0, u8 *, 0x3116) == 0)) {
+    if (worker->statusHasError != 0 && worker->reqCancelError == 0) {
         return 1;
     }
     return 0;
 }
 
-void Transfer_Call020219cc(s32 *arg0) {
-    InitPendingWorkerEntry(*arg0);
+/* Starts the dialogue that connects to Nintendo WFC. */
+void Transfer_OpenConnectDialogue(TransferWorker **holder)
+{
+    OpenConnectDialogue(*holder);
 }
-

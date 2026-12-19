@@ -69,6 +69,10 @@ extern "C" u8 gMessageBank[];
     *(s16 *)((p) + 0x16) = (s);                                                \
   } while (0)
 
+/* Draws the rule being edited as text, with the settings not asked yet
+ * marked as open: copies the rule, writes "not set" values into the fields
+ * that the current question and the later ones fill in, then writes its
+ * conditions and actions as sentences. */
 extern "C" void DrawEditedRuleText(u8 *self, int a1, int a2, int a3) {
   struct {
     int align; /* keeps the frame 8-byte aligned so buf ends at the saved registers */

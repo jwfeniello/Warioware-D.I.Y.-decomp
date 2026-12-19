@@ -20,6 +20,10 @@
 #define LoadScreenTilemap target_02009380
 #define GetSpriteTileNumber target_0200aa84
 #define NNS_G2dCharCanvasInitForOBJ1D target_0208b0c4
+#define str_RPlayB_NCLR target_021e3bf4
+#define str_RPlayO_NCLR target_021e3c00
+#define str_RPlayB_NCGR_P target_021e3c0c
+#define str_RPlayO_NCGR_P target_021e3c1c
 #define gSubBg1 target_021a0b34
 #define gFont target_021a0a38
 #define DestroySceneBuffers target_021df880
@@ -41,13 +45,18 @@
 #define InitTempoTiming target_020346e8
 #define HighlightRecordDjPattern target_021e1204
 #define ShowRecordDjPitch target_021e1310
-#define SetAnimationTotalDuration target_0200ac00
+#define FinishSpriteImageAnimation target_0200ac00
 #define UpdateSpriteImageMatrix target_0200a90c
-#define GetTransferContext_020263a8 target_020263a8
-#define GetTransferContext_020263b8 target_020263b8
-#define Transfer_GetWord31A4 target_0202645c
+#define GetTransferWorkerHolder target_020263a8
+#define GetTransferHolder target_020263b8
+#define Transfer_GetLinkLevel target_0202645c
 #define StartDisplayFade target_02012198
+#define str_Menu_RPlay target_021e3be8
 #define gMainBg1 target_021a0ae4
+#define str_RPlayDJ1_NSCR target_021e3c2c
+#define str_RPlayDJ0_NSCR target_021e3c3c
+#define str_RPlay_NCER target_021e3c4c
+#define str_RPlay_NANR target_021e3c58
 #define gRecordDjExitLayout target_021e23a8
 #define gRecordDjControlLayout target_021e3368
 #define gRecordDjPatternLayout target_021e2d68
@@ -115,20 +124,20 @@ void InitTempoTiming(u8 *, int);
 void SetSpriteAnimationIndex(u8 *, s16);
 void HighlightRecordDjPattern(u8 *);
 void ShowRecordDjPitch(u8 *);
-void SetAnimationTotalDuration(u8 *);
+void FinishSpriteImageAnimation(u8 *);
 void UpdateSpriteImageMatrix(u8 *);
-int GetTransferContext_020263a8(void);
-void *GetTransferContext_020263b8(void);
-int Transfer_GetWord31A4(void *);
+int GetTransferWorkerHolder(void);
+void *GetTransferHolder(void);
+int Transfer_GetLinkLevel(void *);
 void StartDisplayFade(u8 *, int, int, int, int);
 
 extern u8 gScreens[];
-extern u8 target_021e3be8[];
+extern u8 str_Menu_RPlay[];
 extern u8 gPalettes[];
-extern u8 target_021e3bf4[];
-extern u8 target_021e3c00[];
-extern u8 target_021e3c0c[];
-extern u8 target_021e3c1c[];
+extern u8 str_RPlayB_NCLR[];
+extern u8 str_RPlayO_NCLR[];
+extern u8 str_RPlayB_NCGR_P[];
+extern u8 str_RPlayO_NCGR_P[];
 extern u8 gBgLayers[];
 extern u8 gSubBg1[];
 extern u8 gMainBg1[];
@@ -136,10 +145,10 @@ extern u8 target_021a0af8[];
 extern u8 target_021a0b0c[];
 extern u8 target_021a0b20[];
 extern u8 target_021a0b48[];
-extern u8 target_021e3c2c[];
-extern u8 target_021e3c3c[];
-extern u8 target_021e3c4c[];
-extern u8 target_021e3c58[];
+extern u8 str_RPlayDJ1_NSCR[];
+extern u8 str_RPlayDJ0_NSCR[];
+extern u8 str_RPlay_NCER[];
+extern u8 str_RPlay_NANR[];
 extern u8 gRecordDjExitLayout[];
 extern u8 gRecordDjControlLayout[];
 extern u8 gRecordDjPatternLayout[];
@@ -160,8 +169,14 @@ extern u8 target_0219f010[];
 #define S32(o) (*(s32 *)(a + (o)))
 #define U32(o) (*(u32 *)(a + (o)))
 
+/* The control inside the scene (a second base class), null for a null scene,
+ * as C++ converts the pointer. */
 static inline u8 *Sub(u8 *a) { return a ? a + 0x38 : a; }
 
+/* Builds the record DJ screen: loads the pictures and messages of both
+ * screens, attaches its lists, buttons and meters to their layout tables,
+ * writes the record's title and maker and puts the knobs and the timing at
+ * their start. */
 extern "C" void SetUpRecordDj(u8 *a)
 {
     struct {
@@ -191,15 +206,15 @@ extern "C" void SetUpRecordDj(u8 *a)
     W(0x10) = 0x13;
     W(0x138) = 0x11;
     ApplyDisplaySettings(gScreens);
-    SetRomDirectory(target_021e3be8);
-    LoadPaletteFile(gPalettes + GetPaletteIndexForTarget(0x14) * 0xc, target_021e3bf4, 0);
-    LoadPaletteFile(gPalettes + GetPaletteIndexForTarget(0x24) * 0xc, target_021e3bf4, 0);
-    LoadPaletteFile(gPalettes + GetPaletteIndexForTarget(0x18) * 0xc, target_021e3c00, 0);
-    LoadPaletteFile(gPalettes + GetPaletteIndexForTarget(0x28) * 0xc, target_021e3c00, 0);
-    LoadCharacterGraphicsFile(0x14, target_021e3c0c, 0, 1);
-    LoadCharacterGraphicsFile(0x24, target_021e3c0c, 0, 1);
-    LoadObjCharFile(0x10, target_021e3c1c, 0, 1);
-    LoadObjCharFile(0x20, target_021e3c1c, 0, 1);
+    SetRomDirectory(str_Menu_RPlay);
+    LoadPaletteFile(gPalettes + GetPaletteIndexForTarget(0x14) * 0xc, str_RPlayB_NCLR, 0);
+    LoadPaletteFile(gPalettes + GetPaletteIndexForTarget(0x24) * 0xc, str_RPlayB_NCLR, 0);
+    LoadPaletteFile(gPalettes + GetPaletteIndexForTarget(0x18) * 0xc, str_RPlayO_NCLR, 0);
+    LoadPaletteFile(gPalettes + GetPaletteIndexForTarget(0x28) * 0xc, str_RPlayO_NCLR, 0);
+    LoadCharacterGraphicsFile(0x14, str_RPlayB_NCGR_P, 0, 1);
+    LoadCharacterGraphicsFile(0x24, str_RPlayB_NCGR_P, 0, 1);
+    LoadObjCharFile(0x10, str_RPlayO_NCGR_P, 0, 1);
+    LoadObjCharFile(0x20, str_RPlayO_NCGR_P, 0, 1);
     ResetBackgroundLayers(gBgLayers);
     SetTilemapFormatAndSize(gSubBg1, 1, 0);
     for (i = 0; i < 8; i++)
@@ -210,12 +225,12 @@ extern "C" void SetUpRecordDj(u8 *a)
     FillTilemapRange(target_021a0b20, 0);
     FillTilemapRange(gSubBg1, 0);
     FillTilemapRange(target_021a0b48, 0);
-    LoadScreenTilemap(gBgLayers, target_021e3c2c, 0, 0);
-    LoadScreenTilemap(target_021a0b20, target_021e3c3c, 0, 0);
+    LoadScreenTilemap(gBgLayers, str_RPlayDJ1_NSCR, 0, 0);
+    LoadScreenTilemap(target_021a0b20, str_RPlayDJ0_NSCR, 0, 0);
     gBgLayers[0x10] = 1;
     gBgLayers[0x60] = 1;
-    U32(0x24c8) = LoadCellBankFile(a + 0x24d0, target_021e3c4c, 0);
-    U32(0x24cc) = LoadAnimationBankFile(a + 0x24d4, target_021e3c58, 0);
+    U32(0x24c8) = LoadCellBankFile(a + 0x24d0, str_RPlay_NCER, 0);
+    U32(0x24cc) = LoadAnimationBankFile(a + 0x24d4, str_RPlay_NANR, 0);
     ClearVramTile(0x14, 0);
     ClearVramTile(0x15, 0);
     ClearVramTile(0x16, 0);
@@ -306,7 +321,7 @@ extern "C" void SetUpRecordDj(u8 *a)
     ((Slot *)(a + 0x59b0 + S32(0xd160) * 0x170))->m4(0x8000);
     ShowRecordDjPitch(a);
     SetEntryAnimation(a + 0x8510 + (S32(0xd1d8) + 1) * 0x170, 0, 1);
-    SetAnimationTotalDuration(a + 0x8510 + (S32(0xd1d8) + 1) * 0x170 + 0xc8);
+    FinishSpriteImageAnimation(a + 0x8510 + (S32(0xd1d8) + 1) * 0x170 + 0xc8);
     a[0x3007] = (a[0x3007] & ~1) | 1;
     UpdateSpriteImageMatrix(a + 0x2ff0);
     a[0x9246] = 0;
@@ -317,9 +332,9 @@ extern "C" void SetUpRecordDj(u8 *a)
     a[0x9696] = 1;
     a[0x8df6] = 2;
     a[0x93b6] = 2;
-    if (GetTransferContext_020263a8() != 0) {
+    if (GetTransferWorkerHolder() != 0) {
         SetControlVisibility(a + 0xcee0, 1);
-        SetSpriteAnimationIndex(a + 0xcfa8, (s16)(0x126 - Transfer_GetWord31A4(GetTransferContext_020263b8())));
+        SetSpriteAnimationIndex(a + 0xcfa8, (s16)(0x126 - Transfer_GetLinkLevel(GetTransferHolder())));
     } else {
         SetControlVisibility(a + 0xcee0, 0);
     }

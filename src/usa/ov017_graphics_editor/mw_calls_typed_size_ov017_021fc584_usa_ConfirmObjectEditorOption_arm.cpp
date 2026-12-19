@@ -4,7 +4,7 @@
 #define gSaveWriteRecord target_021cb850
 #define gNoCallback target_020bfc00
 #define PlaySoundEffect target_02005ba4
-#define ShowSelectionPromptMessage target_02038ab8
+#define SetLargePromptLayoutMessage target_02038ab8
 #define ShowPromptSingleA target_02038514
 #define ShowButtonStateAndPlaySound target_02037bd4
 #define CreateObjectAnimation target_0202ed94
@@ -22,7 +22,7 @@ extern u8 *gSaveWriteRecord;   /* the current game: GraphicsAppState.game of 021
 /* The object screen's callback table and the empty callback. */
 extern MemberCallbackRecord target_02205524[], gNoCallback;
 void PlaySoundEffect(GraphicsSound *, int),
-    ShowSelectionPromptMessage(GraphicsObjectMenu *, int, GraphicsImageC *, int),
+    SetLargePromptLayoutMessage(GraphicsObjectMenu *, int, GraphicsImageC *, int),
     ShowPromptSingleA(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord),
     ShowButtonStateAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int),
     CreateObjectAnimation(u8 *, int, int);
@@ -54,7 +54,7 @@ extern "C" void PressObjectSizeOk(GraphicsObjectMenu *menu, GraphicsWidget *butt
   int available = capacity >= GetArtBlocksPerFrame(size);
   if (!available) {
     PlaySoundEffect(&menu->soundEffects, SOUND_REFUSE);
-    ShowSelectionPromptMessage(menu, PROMPT_SIZE_DOES_NOT_FIT, &menu->tilemaps[2], 512);
+    SetLargePromptLayoutMessage(menu, PROMPT_SIZE_DOES_NOT_FIT, &menu->tilemaps[2], 512);
     MemberCallbackRecord cb0 = target_02205524[CALLBACK_SHOW_COST];
     cb0.encodedThisAdjustment -= 112;
     ShowPromptSingleA(menu, gNoCallback, cb0);

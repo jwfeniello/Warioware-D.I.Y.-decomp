@@ -1,5 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gpiSendFromBuffer main_02060f68_usa_refined
 #define MemMove target_020a8c64
+#define gpiSendData target_02060c04
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -10,9 +12,9 @@ typedef s32 M2C_UNK;
 #define NULL 0
 
 M2C_UNK MemMove();
-extern s32 target_02060c04();
+extern s32 gpiSendData();
 
-s32 main_02060f68_usa_refined(s32 **arg0, s32 arg1, void *arg2, s32 *arg3, s32 arg4, M2C_UNK *arg5) {
+s32 gpiSendFromBuffer(s32 **arg0, s32 arg1, void *arg2, s32 *arg3, s32 arg4, M2C_UNK *arg5) {
     s32 sp18;
     s32 sp14;
     s32 *sp10;
@@ -35,7 +37,7 @@ s32 main_02060f68_usa_refined(s32 **arg0, s32 arg1, void *arg2, s32 *arg3, s32 a
         return 0;
     }
 loop_2:
-    temp_r0 = target_02060c04(arg0, arg1, temp_r6 + (var_r7 + var_r4), var_r5, &sp18, &sp14, arg5);
+    temp_r0 = gpiSendData(arg0, arg1, temp_r6 + (var_r7 + var_r4), var_r5, &sp18, &sp14, arg5);
     if (temp_r0 != 0) {
         return temp_r0;
     }

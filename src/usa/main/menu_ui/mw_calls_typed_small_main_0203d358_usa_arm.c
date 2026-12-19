@@ -1,36 +1,38 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CopyWordPair_0203d358 main_0203d358_usa
+#define CopyOamEntry main_0203d358_usa
 #define ClampU8 main_0203d480_usa_body
 #define ClampU32 main_0203d49c_usa_body
 #define FindShelfSlotAt main_0204037c_usa_call
 #define GetCaseTextColor main_020406a0_usa_body
-#define SetBackgroundTileRegion672 main_020429c0_usa_call
-#define SetBackgroundTileRegion960 main_020429ec_usa_call
-#define FillBackgroundLayerTiles main_02042a18_usa_call
-#define Return0x5400 main_02042ad0_usa
-#define SetWindowRect main_02042ad8_usa_body
-#define SetTextControl220 main_02042af0_usa_call
-#define SetTextControl224 main_02042b08_usa_call
-#define SetTextOffsetAndApply main_02042b20_usa_call
-#define SetTextControl22C main_02042b3c_usa_call
-#define SetTextControl230 main_02042b54_usa_call
-#define SetTextControlLayout main_02042bc4_usa_call
-#define SetField2AC main_02042c20_usa
-#define DestructTextLabel main_0204364c_usa_call
-#define DestroyTextControl main_02043798_usa_call
+#define MapCasePicture main_020429c0_usa_call
+#define MapCaseTitle main_020429ec_usa_call
+#define MapCaseChart main_02042a18_usa_call
+#define GetCasePictureOffset main_02042ad0_usa
+#define SetCaseClipRect main_02042ad8_usa_body
+#define SetCaseTitleSprite main_02042af0_usa_call
+#define SetCaseAuthorSprite main_02042b08_usa_call
+#define SetCaseTitleMark main_02042b20_usa_call
+#define SetCaseBrandSprite main_02042b3c_usa_call
+#define SetCaseOriginSprite main_02042b54_usa_call
+#define SetCaseLengthDigits main_02042bc4_usa_call
+#define SetCaseChartMark main_02042c20_usa
+#define DestructMessageWindow main_0204364c_usa_call
+#define ReleaseMessageWindow main_02043798_usa_call
 #define ClampByteMax main_02043a90_usa_body
 #define OpenMessageWindow main_02043aa0_usa_call
 #define CloseMessageWindow main_02043ad0_usa_body
 #define SetMessageWindowText main_02043ae4_usa_call
 #define ClearMessageWindow main_02043d28_usa_call
 #define ReleaseImageBuffer target_01ff8364
-#define ReleaseTileBuffer target_02008dec
+#define ReleaseTilemapCells target_02008dec
 #define SetMessageArg target_0200c250
-#define GetAbsoluteX target_0200eed4
-#define GetAbsoluteY target_0200eeec
-#define SetBackgroundTileRegion target_02042a60
+#define GetDisplayObjectX target_0200eed4
+#define GetDisplayObjectY target_0200eeec
+#define MapCaseImage target_02042a60
+#define gPlayerName target_021a2d5f
+#define gSaveBrand target_021a2d4c
 #define DestructImageBuffer target_01ff81fc
-#define DestroySoundHandle target_02005b70
+#define DestructSoundPlayer target_02005b70
 #define DestructTilemap target_02008c44
 #define FillTilemapSequence target_02009770
 #define GetBackgroundLayerIndex target_02009c9c
@@ -40,248 +42,272 @@
 #define ShowCaseLengthDigits target_02042388
 #define PlaceCaseTitle target_02042420
 #define PlaceCaseAuthorLabel target_0204246c
-#define PlaceCaseLengthDigit target_020424a0
+#define PlaceCaseTitleMark target_020424a0
 #define PlaceCaseBrandLabel target_020424b8
 #define PlaceCaseOriginLabel target_020424ec
-#define SetKeyboardButtonPositions target_020425c4
+#define PlaceCaseLengthDigits target_020425c4
+#define gBgLayers target_021a0ad0
 /* NAMES END */
+#include "wwdiy/menu_ui.h"
+#include "wwdiy/widget.h"
 typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
 typedef unsigned char u8;
-typedef signed char s8;
 
-extern int DestructImageBuffer();
-extern int ReleaseImageBuffer();
-extern int DestroySoundHandle();
-extern int DestructTilemap();
-extern int ReleaseTileBuffer();
-extern int FillTilemapSequence();
-extern int GetBackgroundLayerIndex();
-extern int FreeTextStringBuffer();
-extern int ExpandTextMarkers();
-extern int SetMessageArg();
-extern int GetAbsoluteX();
-extern int GetAbsoluteY();
-extern int FindShelfSlotUnderPen();
-extern int ShowCaseLengthDigits();
-extern int PlaceCaseTitle();
-extern int PlaceCaseAuthorLabel();
-extern int PlaceCaseLengthDigit();
-extern int PlaceCaseBrandLabel();
-extern int PlaceCaseOriginLabel();
-extern int SetKeyboardButtonPositions();
-extern int SetBackgroundTileRegion();
+extern unsigned char gPlayerName[];
+extern unsigned char gSaveBrand[];
 
-void CopyWordPair_0203d358(u32 arg0, u32 arg1)
-{
-    u32 v0 = *(volatile u32 *)arg1;
-    *(volatile u32 *)arg0 = v0;
-    u32 v2 = *(volatile u32 *)(arg1 + 4u);
-    *(volatile u32 *)(arg0 + 4u) = v2;
+void DestructImageBuffer(CanvasSurface *surface);
+void ReleaseImageBuffer(CanvasSurface *surface);
+void DestructSoundPlayer(void *sound);
+void DestructTilemap(BgLayer *map);
+void ReleaseTilemapCells(BgLayer *map);
+void FillTilemapSequence(BgLayer *map, u32 x, u32 y, u32 tile, u32 width, u32 height);
+int GetBackgroundLayerIndex(int target);
+void FreeTextStringBuffer(MenuTextBuffer *text);
+void ExpandTextMarkers(MenuTextBuffer *text, const char *source);
+void SetMessageArg(MenuTextBuffer *text, int index, const void *string);
+short GetDisplayObjectX(void *control);
+short GetDisplayObjectY(void *control);
+int FindShelfSlotUnderPen(Shelf *shelf, int x, int y);
+void ShowCaseLengthDigits(CreationCase *box, int kind);
+void PlaceCaseTitle(CreationCase *box, MenuSprite *sprite);
+void PlaceCaseAuthorLabel(CreationCase *box, MenuSprite *sprite);
+void PlaceCaseTitleMark(CreationCase *box, MenuSprite *sprite, int x);
+void PlaceCaseBrandLabel(CreationCase *box, MenuSprite *sprite);
+void PlaceCaseOriginLabel(CreationCase *box, MenuSprite *sprite);
+void PlaceCaseLengthDigits(CreationCase *box, MenuSprite *minutes, MenuSprite *tens,
+                                MenuSprite *ones);
+void MapCaseImage(CreationCase *box, int x, int y, int width, int height, int palette,
+                             int tile);
+
+typedef struct OamEntryWords {
+    u32 words[2];
+} OamEntryWords;
+
+/* Copies an OAM entry: the shelf items' drawing builds some more from the
+ * ones of the item's cell. */
+void CopyOamEntry(OamEntryWords *to, const OamEntryWords *from) {
+    to->words[0] = from->words[0];
+    to->words[1] = from->words[1];
 }
 
-u8 * ClampU8(u8 *result, unsigned int a2, unsigned int a3)
-{
-  if ( (unsigned char)*result < a2 )
-    *result = a2;
-  if ( (unsigned char)*result > a3 )
-    *result = a3;
-  return result;
+/* Limit a value in place to [minimum, maximum]; returns its address. */
+u8 *ClampU8(u8 *value, u32 minimum, u32 maximum) {
+    if (*value < minimum) {
+        *value = minimum;
+    }
+    if (*value > maximum) {
+        *value = maximum;
+    }
+    return value;
 }
 
-unsigned int * ClampU32(unsigned int *result, unsigned int a2, unsigned int a3)
-{
-  if ( *result < a2 )
-    *result = a2;
-  if ( *result > a3 )
-    *result = a3;
-  return result;
+u32 *ClampU32(u32 *value, u32 minimum, u32 maximum) {
+    if (*value < minimum) {
+        *value = minimum;
+    }
+    if (*value > maximum) {
+        *value = maximum;
+    }
+    return value;
 }
 
-int  FindShelfSlotAt(int a1, int a2)
-{
-  int v4;
-  int v5;
-  int v6;
+/* The shelf slot a dragged item is over, from the item's place on the
+ * screen. */
+int FindShelfSlotAt(Shelf *shelf, MenuSprite *item) {
+    short x = GetDisplayObjectX(item);
+    short y = GetDisplayObjectY(item);
 
-  v4 = GetAbsoluteX(a2);
-  v5 = GetAbsoluteY(a2);
-  v6 = *(u32 *)(a2 + 8);
-  if ( v6 != 0 )
-  {
-    v4 = (short)(v4 + GetAbsoluteX(v6));
-    v5 = (short)(v5 + GetAbsoluteY(*(u32 *)(a2 + 8)));
-  }
-  return FindShelfSlotUnderPen(a1, v4, v5);
+    if (item->parent != 0) {
+        x += GetDisplayObjectX(item->parent);
+        y += GetDisplayObjectY(item->parent);
+    }
+    return FindShelfSlotUnderPen(shelf, x, y);
 }
 
-int  GetCaseTextColor(int a1)
-{
-  int result;
+#define CASE_TEXT_DARK 1
+#define CASE_TEXT_LIGHT 14
 
-  switch ( a1 )
-  {
+/* The text colour that can be read on a package of colour `color` (0-7). */
+int GetCaseTextColor(int color) {
+    int textColor;
+
+    switch (color) {
     case 2:
     case 4:
     case 5:
     case 7:
-      result = 14;
-      break;
+        textColor = CASE_TEXT_LIGHT;
+        break;
     default:
-      result = 1;
-      break;
-  }
-  return result;
+        textColor = CASE_TEXT_DARK;
+        break;
+    }
+    return textColor;
 }
 
-int  SetBackgroundTileRegion672(int a1, int a2, int a3, int a4, int a5, unsigned char a6)
-{
-  return SetBackgroundTileRegion(a1, a2, a3, a4, a5, a6, 672);
+/* The BG characters of a case that are drawn at run time, after those of
+ * its file. */
+#define CASE_CHART_TILE 0x300              /* CreationCase.image138, the bar chart */
+#define CASE_CHART_PALETTE 5
+#define CASE_PREVIEW_TILE 0x2A0            /* CreationCase.image110, the picture */
+#define CASE_TITLE_TILE 0x3C0              /* CreationCase.titleImage */
+
+/* Map the picture, and the title, of a case into a rectangle of its BG: x
+ * and y in pixels, width and height in tiles. */
+void MapCasePicture(CreationCase *box, int x, int y, int width, int height, u8 palette) {
+    MapCaseImage(box, x, y, width, height, palette, CASE_PREVIEW_TILE);
 }
 
-int  SetBackgroundTileRegion960(int a1, int a2, int a3, int a4, int a5, unsigned char a6)
-{
-  return SetBackgroundTileRegion(a1, a2, a3, a4, a5, a6, 960);
+void MapCaseTitle(CreationCase *box, int x, int y, int width, int height, u8 palette) {
+    MapCaseImage(box, x, y, width, height, palette, CASE_TITLE_TILE);
 }
 
-int  FillBackgroundLayerTiles(int a1)
-{
-  int v1;
+/* Maps the bar chart of the back of a case into its BG. */
+void MapCaseChart(CreationCase *box) {
+    int layer = GetBackgroundLayerIndex(box->layer);
 
-  v1 = GetBackgroundLayerIndex(*(u32 *)(a1 + 216));
-  return FillTilemapSequence((int)0x21a0ad0u + 20 * v1, 3, 4, 21248, 0x12u, 0xAu);
+    FillTilemapSequence(&gBgLayers[layer], 3, 4,
+                        (CASE_CHART_PALETTE << TILE_PALETTE_SHIFT) | CASE_CHART_TILE,
+                        CASE_CHART_COLUMNS, CASE_CHART_ROWS);
 }
 
-u32 Return0x5400(void)
-{
-    return 0x5400u;
+/* The byte offset of a case's picture in its BG characters. */
+int GetCasePictureOffset(void) {
+    return CASE_PREVIEW_TILE * 32;
 }
 
-u32 * SetWindowRect(u32 *result, int a2, int a3, int a4, int a5)
-{
-  result[109] = a2;
-  result[110] = a3;
-  result[111] = a4;
-  result[112] = a5;
-  return result;
+/* Sets the part of the screen a case is cut off at when it scrolls. */
+void SetCaseClipRect(CreationCase *box, int left, int right, int top, int bottom) {
+    box->clipLeft = left;
+    box->clipRight = right;
+    box->clipTop = top;
+    box->clipBottom = bottom;
 }
 
-int  SetTextControl220(int result, int a2)
-{
-  *(u32 *)(result + 544) = a2;
-  if ( a2 != 0 )
-    return PlaceCaseTitle(result, a2);
-  return result;
+/* Give a case the scene's sprites for its title, author, sprite228 (a
+ * comic's), brand and origin, and put each in its place; null for none. */
+void SetCaseTitleSprite(CreationCase *box, MenuSprite *sprite) {
+    box->caseTitle = sprite;
+    if (sprite != 0) {
+        PlaceCaseTitle(box, sprite);
+    }
 }
 
-int  SetTextControl224(int result, int a2)
-{
-  *(u32 *)(result + 548) = a2;
-  if ( a2 != 0 )
-    return PlaceCaseAuthorLabel(result, a2);
-  return result;
+void SetCaseAuthorSprite(CreationCase *box, MenuSprite *sprite) {
+    box->caseAuthor = sprite;
+    if (sprite != 0) {
+        PlaceCaseAuthorLabel(box, sprite);
+    }
 }
 
-int  SetTextOffsetAndApply(int result, int a2)
-{
-  *(u32 *)(result + 552) = a2;
-  if ( a2 != 0 )
-    return PlaceCaseLengthDigit(result, a2, 0);
-  return result;
+void SetCaseTitleMark(CreationCase *box, MenuSprite *sprite) {
+    box->sprite228 = sprite;
+    if (sprite != 0) {
+        PlaceCaseTitleMark(box, sprite, 0);
+    }
 }
 
-int  SetTextControl22C(int result, int a2)
-{
-  *(u32 *)(result + 556) = a2;
-  if ( a2 != 0 )
-    return PlaceCaseBrandLabel(result, a2);
-  return result;
+void SetCaseBrandSprite(CreationCase *box, MenuSprite *sprite) {
+    box->caseBrand = sprite;
+    if (sprite != 0) {
+        PlaceCaseBrandLabel(box, sprite);
+    }
 }
 
-int  SetTextControl230(int result, int a2)
-{
-  *(u32 *)(result + 560) = a2;
-  if ( a2 != 0 )
-    return PlaceCaseOriginLabel(result, a2);
-  return result;
+void SetCaseOriginSprite(CreationCase *box, MenuSprite *sprite) {
+    box->caseOriginLabel = sprite;
+    if (sprite != 0) {
+        PlaceCaseOriginLabel(box, sprite);
+    }
 }
 
-int  SetTextControlLayout(int *a1, int a2, int a3, int a4)
-{
-  a1[162] = a2;
-  a1[163] = a3;
-  a1[164] = a4;
-  SetKeyboardButtonPositions((int)a1, a1[162], a1[163], a4);
-  return ShowCaseLengthDigits((int)a1, a1[114]);
+/* Gives a case the three digits of a record's length, puts them in their
+ * places and shows them if the case is a record's. */
+void SetCaseLengthDigits(CreationCase *box, MenuSprite *minutes, MenuSprite *tens,
+                          MenuSprite *ones) {
+    box->lengthDigits[0] = minutes;
+    box->lengthDigits[1] = tens;
+    box->lengthDigits[2] = ones;
+    PlaceCaseLengthDigits(box, box->lengthDigits[0], box->lengthDigits[1], ones);
+    ShowCaseLengthDigits(box, box->kind);
 }
 
-void SetField2AC(u32 arg0, u32 arg1)
-{
-    *(volatile u32 *)(arg0 + 0x2acu) = arg1;
+/* Gives a case the sprite that marks one bar of the chart on its back. */
+void SetCaseChartMark(CreationCase *box, MenuSprite *mark) {
+    box->backSprite2AC = mark;
 }
 
-u32 * DestructTextLabel(u32 *a1)
-{
-  ReleaseImageBuffer(a1);
-  ReleaseTileBuffer((int)(a1 + 10));
-  DestroySoundHandle((int)(a1 + 52));
-  FreeTextStringBuffer((int)(a1 + 25));
-  DestructTilemap(a1 + 10);
-  DestructImageBuffer(a1);
-  return a1;
+/* The message window's destructor. */
+MessageWindow *DestructMessageWindow(MessageWindow *window) {
+    ReleaseImageBuffer(&window->image);
+    ReleaseTilemapCells(&window->tilemap);
+    DestructSoundPlayer(window->sound);
+    FreeTextStringBuffer(&window->text);
+    DestructTilemap(&window->tilemap);
+    DestructImageBuffer(&window->image);
+    return window;
 }
 
-int  DestroyTextControl(u32 *a1)
-{
-  ReleaseImageBuffer(a1);
-  return ReleaseTileBuffer((int)(a1 + 10));
+/* Frees the message window's image and frame. */
+void ReleaseMessageWindow(MessageWindow *window) {
+    ReleaseImageBuffer(&window->image);
+    ReleaseTilemapCells(&window->tilemap);
 }
 
-u8 * ClampByteMax(u8 *result, unsigned int a2)
-{
-  if ( (unsigned char)*result > a2 )
-    *result = a2;
-  return result;
+/* Limits a byte in place; returns its address. */
+u8 *ClampByteMax(u8 *value, u32 maximum) {
+    if (*value > maximum) {
+        *value = maximum;
+    }
+    return value;
 }
 
-int  OpenMessageWindow(int a1, int a2)
-{
-  *(u32 *)(a1 + 188) = a2;
-  *(u8 *)(a1 + 204) |= 2u;
-  return (*(int ( **)(int, int))(*(u32 *)(a1 + 80) + 4))(a1 + 60, 2);
+#define MESSAGE_WINDOW_BACKGROUND 2        /* canvas colour */
+#define CLEAR_CANVAS(window) \
+    ((const MenuCharCanvasMethods *)(window)->charCanvas.methods) \
+        ->clear(&(window)->charCanvas, MESSAGE_WINDOW_BACKGROUND)
+
+/* Opens the message window `delay` frames from now, empty. */
+void OpenMessageWindow(MessageWindow *window, int delay) {
+    window->delay = delay;
+    MESSAGE_WINDOW_BITS(window)->open = 1;
+    CLEAR_CANVAS(window);
 }
 
-int  CloseMessageWindow(int result, int a2)
-{
-  *(u32 *)(result + 188) = a2;
-  *(u8 *)(result + 204) &= ~2u;
-  return result;
+/* Closes it `delay` frames from now. */
+void CloseMessageWindow(MessageWindow *window, int delay) {
+    window->delay = delay;
+    MESSAGE_WINDOW_BITS(window)->open = 0;
 }
 
-int  SetMessageWindowText(int a1, int a2)
-{
-  int v4;
+/* The markers of a message that stand for texts of the save file. */
+#define MESSAGE_ARG_PLAYER 12
+#define MESSAGE_ARG_BRAND 16
 
-  v4 = 0x21a2d5fu;
-  *(u8 *)(a1 + 204) &= ~4u;
-  SetMessageArg(a1 + 100, 12, v4);
-  SetMessageArg(a1 + 100, 16, (int)0x21a2d4cu);
-  ExpandTextMarkers((u32 *)(a1 + 100), a2);
-  *(u32 *)(a1 + 184) = 0;
-  *(u32 *)(a1 + 192) = 0;
-  *(u8 *)(a1 + 196) = 0;
-  *(u16 *)(a1 + 200) = 0;
-  *(u16 *)(a1 + 202) = 0;
-  *(u8 *)(a1 + 198) = 1;
-  return (*(int ( **)(int, int))(*(u32 *)(a1 + 80) + 4))(a1 + 60, 2);
+/* Starts typing a message in the window from the beginning, with the
+ * player's and the brand's name filled in. */
+void SetMessageWindowText(MessageWindow *window, const char *text) {
+    const void *player = gPlayerName;
+
+    MESSAGE_WINDOW_BITS(window)->done = 0;
+    SetMessageArg(&window->text, MESSAGE_ARG_PLAYER, player);
+    SetMessageArg(&window->text, MESSAGE_ARG_BRAND, gSaveBrand);
+    ExpandTextMarkers(&window->text, text);
+    window->position = 0;
+    window->wait = 0;
+    window->speed = 0;
+    window->penX = 0;
+    window->penY = 0;
+    window->color = 1;
+    CLEAR_CANVAS(window);
 }
 
-int  ClearMessageWindow(int a1)
-{
-  (*(void ( **)(int, int))(*(u32 *)(a1 + 80) + 4))(a1 + 60, 2);
-  *(u16 *)(a1 + 200) = 0;
-  *(u16 *)(a1 + 202) = 0;
-  return 0;
+/* Clears the window's text and goes on writing at the top left (a clear tag
+ * in the message). Returns 0. */
+int ClearMessageWindow(MessageWindow *window) {
+    CLEAR_CANVAS(window);
+    window->penX = 0;
+    window->penY = 0;
+    return 0;
 }

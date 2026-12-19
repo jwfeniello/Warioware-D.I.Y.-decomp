@@ -27,6 +27,8 @@ static inline void ReadBytes(u8 *dst) {
     dst += 4;
   }
 }
+
+/* The same when `dst` is even. */
 static inline void ReadHalves(u16 *dst) {
   for (int i = 0; i < CARD_PAGE_WORDS; ++i) {
     while (!(CARD_CONTROL & CARD_CONTROL_READY)) {
@@ -36,6 +38,8 @@ static inline void ReadHalves(u16 *dst) {
     *dst++ = word >> 16;
   }
 }
+
+/* The same when `dst` is on a word boundary. */
 static inline void ReadWords(u32 *dst) {
   for (int i = 0; i < CARD_PAGE_WORDS; ++i) {
     while (!(CARD_CONTROL & CARD_CONTROL_READY)) {

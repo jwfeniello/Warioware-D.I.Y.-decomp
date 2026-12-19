@@ -6,6 +6,7 @@
 #define SendSoundCommand1A main_020960e0_usa_context
 #define SendSoundCommand20_020961d4 main_020961d4_usa_context
 #define IsTickBeforeCurrent main_02096848_usa_context
+#define PushCommand_impl target_020962ac
 #define SetIrqDisableBit target_02094b80
 #define DisableIrq target_02094b6c
 /* NAMES END */
@@ -16,7 +17,7 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
  SetIrqDisableBit();
- target_020962ac();
+ PushCommand_impl();
 extern M2C_UNK *target_021d4a20;
 extern s32 DisableIrq();
 
@@ -35,23 +36,23 @@ s32 GetSoundStatusLocked(void) {
 }
 
 void SendSoundCommand1B(s32 arg0, s32 arg1) {
-    target_020962ac(0x1B, arg0, arg1, 0U, 0);
+    PushCommand_impl(0x1B, arg0, arg1, 0U, 0);
 }
 
 void SendSoundCommand1E(s32 arg0, s32 arg1) {
-    target_020962ac(0x1E, arg0, arg1, 0U, 0);
+    PushCommand_impl(0x1E, arg0, arg1, 0U, 0);
 }
 
 void SendSoundCommand1F(s32 arg0, s32 arg1) {
-    target_020962ac(0x1F, arg0, arg1, 0U, 0);
+    PushCommand_impl(0x1F, arg0, arg1, 0U, 0);
 }
 
 void SendSoundCommand1A(s32 arg0, s32 arg1) {
-    target_020962ac(0x1A, arg0, arg1, 0U, 0);
+    PushCommand_impl(0x1A, arg0, arg1, 0U, 0);
 }
 
 void SendSoundCommand20_020961d4(s32 arg0, s32 arg1) {
-    target_020962ac(0x20, arg0, arg1, 0U, 0);
+    PushCommand_impl(0x20, arg0, arg1, 0U, 0);
 }
 
 s32 IsTickBeforeCurrent(u32 arg0) {

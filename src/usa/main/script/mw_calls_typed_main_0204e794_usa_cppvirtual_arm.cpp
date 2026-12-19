@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UnloadEventScene main_0204e794_usa_cppvirtual
 #define FreeHeapLocked target_0200274c
-#define ReleaseTileBuffer target_02008dec
+#define ReleaseTilemapCells target_02008dec
 #define DestroySceneWidgetResources target_02035ad4
 /* NAMES END */
 #include "wwdiy/event_script.h"
@@ -21,7 +21,7 @@ struct ControlMethods {
     virtual int releaseChildren(...);
 };
 extern "C" void FreeHeapLocked(...);
-extern "C" void ReleaseTileBuffer(...);
+extern "C" void ReleaseTilemapCells(...);
 extern "C" void DestroySceneWidgetResources(...);
 
 /* Frees what the tutorial stage loaded: the scene base's resources, the
@@ -30,7 +30,7 @@ extern "C" void DestroySceneWidgetResources(...);
 extern "C" void UnloadEventScene(EventScene *scene)
 {
     DestroySceneWidgetResources();
-    ReleaseTileBuffer(&scene->promptFrame);
+    ReleaseTilemapCells(&scene->promptFrame);
     ((ControlMethods *)&scene->base.control)->releaseChildren();
     if (scene->spriteSet.files[0] != 0) {
         FreeHeapLocked();

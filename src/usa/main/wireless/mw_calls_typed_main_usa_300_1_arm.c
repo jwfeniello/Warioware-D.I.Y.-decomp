@@ -1,23 +1,26 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestructMpSRMgr main_0201988c_usa_typed
-#define ChannelBaseDestructor_02018698 target_02018698
 #define DestroyArray target_020b6020
+#define DestructMpSysRecvHandle target_02019878
+#define DestructMpSRHandleBase target_02018698
 #define ResetChannelManagerSlots target_02019f64
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/multiplayer_calls.h"
 
-extern void * ChannelBaseDestructor_02018698();
-extern void ResetChannelManagerSlots();
-extern void DestroyArray();
+void DestroyArray(void *array, int count, int size, void *destruct);
+MpSRHandle *DestructMpSysRecvHandle(MpSRHandle *handle);    /* CSysRecvHandle's destructor */
+extern void *target_020c09b8[];
+#define gMpSRMgrVtable target_020c09b8
 
-int ** DestructMpSRMgr(int **a1)
+/* CMpSRMgr's destructor: ends all transfers, frees the buffers, and
+ * destroys the manager's own record handles. */
+MpSRMgr *DestructMpSRMgr(MpSRMgr *manager)
 {
-  *a1 = (int *)0x20c09b8u;
-  ResetChannelManagerSlots(a1);
-  DestroyArray((int)(a1 + 981), 16, 92, 0x02019878u);
-  DestroyArray((int)(a1 + 613), 16, 92, 0x02019878u);
-  ChannelBaseDestructor_02018698(a1 + 593);
-  ChannelBaseDestructor_02018698(a1 + 573);
-  return a1;
+  manager->vtable = gMpSRMgrVtable;
+  ResetChannelManagerSlots(manager);
+  DestroyArray(manager->recordReceivers14, MP_MAX_PEERS, sizeof(MpSysRecvHandle), DestructMpSysRecvHandle);
+  DestroyArray(manager->recordReceivers, MP_MAX_PEERS, sizeof(MpSysRecvHandle), DestructMpSysRecvHandle);
+  DestructMpSRHandleBase(&manager->recordSender14.send.base);
+  DestructMpSRHandleBase(&manager->recordSender.send.base);
+  return manager;
 }
-

@@ -8,7 +8,7 @@
 #define gNoCallback target_020bfc00
 #define SetControlVisibility target_0200ea20
 #define StartCenterFadeIn target_02202800
-#define GetTransferContext_020263b8 target_020263b8
+#define GetTransferHolder target_020263b8
 #define gMessageBank target_021a2760
 #define Transfer_QueueWorkerCommand8 target_0202686c
 #define GetMessageString target_0200c3cc
@@ -22,7 +22,7 @@
 #define ShowTopNotice target_0220356c
 /* NAMES END */
 #include "wwdiy/center.h"
-int * GetTransferContext_020263b8();
+int * GetTransferHolder();
 extern SceneCallback gNoCallback;
 extern SceneCallback gCenterSteps[];
 extern SceneCallback gCenterStepShowChallengeShelf;
@@ -84,7 +84,7 @@ void UploadChallengeGame(CenterScene *scene) {
     int *worker;
     int size;
 
-    worker = GetTransferContext_020263b8();
+    worker = GetTransferHolder();
     size = scene->transferSize;
     fileId = &gCenterWork->store.contestEntry.fileId;
     Transfer_QueueWorkerCommand8((int) worker, scene->transferBuffer, size, 0, fileId);

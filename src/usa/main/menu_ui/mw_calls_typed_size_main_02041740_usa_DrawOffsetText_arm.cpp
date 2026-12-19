@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawCaseTitleImage main_02041740_usa_DrawOffsetText
 #define DrawOrientedText target_020175e4
+#define DrawCaseTitleImage_data_020b8034 target_020b8034
 #define NNS_G2dCharCanvasInitForBG target_0208b098
 #define NNS_G2dTextCanvasInit target_0203734c
 #define QueueCanvasToVram target_01ff87cc
@@ -10,7 +11,7 @@
 #include "generated/text_direction.h"
 extern "C" {
 /* The text direction per kind (DrawOrientedText). */
-extern u8 target_020b8034[];
+extern u8 DrawCaseTitleImage_data_020b8034[];
 void NNS_G2dCharCanvasInitForBG(CharCanvas *, u8 *, int, int, int),
     NNS_G2dTextCanvasInit(TextCanvas *, CharCanvas *, void *, int, int),
     DrawOrientedText(TextCanvas *, int, int, int, int, const char *),
@@ -35,6 +36,6 @@ extern "C" void DrawCaseTitleImage(CreationCase *box, const char *text,
   chars.methods->clear(&chars, fill);
   if (text)
     DrawOrientedText(&canvas, x % 8 + inset, y % 8,
-                    target_020b8034[box->kind], flags, text);
+                    DrawCaseTitleImage_data_020b8034[box->kind], flags, text);
   QueueCanvasToVram(&box->titleImage, box->layer, CASE_TITLE_CHARACTER);
 }

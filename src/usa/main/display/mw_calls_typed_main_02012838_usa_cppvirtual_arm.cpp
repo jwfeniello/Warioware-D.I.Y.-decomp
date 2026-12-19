@@ -6,7 +6,7 @@
 
 extern "C" void DestructDisplayContainerBase(DisplayContainer *container);
 
-/* CActiveMessage's vtable (data_020c07b4). */
+/* CActiveMessage's vtable (gActiveMessageVtable). */
 #define gActiveMessageVtable target_020c07b4
 extern "C" const DisplayMethods gActiveMessageVtable[];
 

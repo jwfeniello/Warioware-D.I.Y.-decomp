@@ -6,7 +6,7 @@
 #define QueueTileLayerUpload target_020168f8
 #define GetObjectArtFrameCount target_02031458
 #define ShowButtonStateAndPlaySound target_02037bd4
-#define AnimatePromptTextFromTable target_02037cf8
+#define ShowTimedButtonHint target_02037cf8
 #define WrapValueToRange target_021e98b0
 #define CommitCanvasRectFill target_021f1d0c
 #define RenderPreviousFrameOnionSkin target_021f2aa4
@@ -26,7 +26,7 @@ void CopyCanvasLayerBuffer(GraphicsCanvas *, GraphicsCanvas *);
 void QueueTileLayerUpload(GraphicsTileLayer *);
 s32 GetObjectArtFrameCount(u8 *, s32, s32); /* frame count of an animation */
 void ShowButtonStateAndPlaySound(GraphicsEditor *, void *, s32, s32, s32);
-void AnimatePromptTextFromTable(GraphicsEditor *, void *, u32, s32);
+void ShowTimedButtonHint(GraphicsEditor *, void *, u32, s32);
 void WrapValueToRange(s32 *, s32, s32);
 void CommitCanvasRectFill(GraphicsEditor *);
 void RenderPreviousFrameOnionSkin(GraphicsEditor *);
@@ -45,7 +45,7 @@ extern s32 gGraphicsEditAnimation; /* animation being edited */
 
 void SelectPrevAnimationFrameButton(GraphicsEditor *editor, void *button) {
     ShowButtonStateAndPlaySound(editor, button, 0, 1, 0);
-    AnimatePromptTextFromTable(editor, button, 0U, 0);
+    ShowTimedButtonHint(editor, button, 0U, 0);
     CommitCanvasRectFill(editor);
     CopyCanvasLayerBuffer(&editor->subCanvas[gGraphicsEditFrame], &editor->canvas[gGraphicsEditFrame][editor->canvasBuffer]);
     QueueTileLayerUpload(&editor->subLayers[gGraphicsEditFrame]);
@@ -60,7 +60,7 @@ void SelectPrevAnimationFrameButton(GraphicsEditor *editor, void *button) {
 /* The same one frame forward. */
 void SelectNextAnimationFrameButton(GraphicsEditor *editor, void *button) {
     ShowButtonStateAndPlaySound(editor, button, 0, 1, 0);
-    AnimatePromptTextFromTable(editor, button, 0U, 0);
+    ShowTimedButtonHint(editor, button, 0U, 0);
     CommitCanvasRectFill(editor);
     CopyCanvasLayerBuffer(&editor->subCanvas[gGraphicsEditFrame], &editor->canvas[gGraphicsEditFrame][editor->canvasBuffer]);
     QueueTileLayerUpload(&editor->subLayers[gGraphicsEditFrame]);

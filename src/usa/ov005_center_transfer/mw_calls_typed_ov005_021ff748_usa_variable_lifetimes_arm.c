@@ -3,20 +3,20 @@
 #define AssertMpHandleBusy target_02018744
 #define gMpMgr target_021a2b34
 #define RegisterChannelItem target_020199fc
-#define GetTransferChannelChecked target_0201d91c
-#define GetActiveChannelMask_0201e1ac target_0201e1ac
-#define SetChannelRequestParams target_0201896c
+#define GetMpSRMgr target_0201d91c
+#define GetMpConnectionMask target_0201e1ac
+#define SetMpSendData target_0201896c
 #define WithdrawSentCommand target_021e6cbc
 /* NAMES END */
 #include "wwdiy/center_exchange.h"
 typedef unsigned int u32;
 typedef unsigned char u8;
 extern int RegisterChannelItem();
-extern int GetTransferChannelChecked();
+extern int GetMpSRMgr();
 extern u8 gMpMgr[];
-extern unsigned int GetActiveChannelMask_0201e1ac();
+extern unsigned int GetMpConnectionMask();
 extern void AssertMpHandleBusy();
-extern void SetChannelRequestParams();
+extern void SetMpSendData();
 extern void WithdrawSentCommand();
 
 /* Offsets in CenterLink: the command handle (commandOut) and its state, port,
@@ -44,7 +44,7 @@ void  SendLinkCommand(void *scene, char command)
   unsigned int destMask; 
   session = (void *)(*(u32 *)gMpMgr);
   link = *((u32 *)scene + LINK_INDEX);
-  channel = GetTransferChannelChecked((void *)(*(u32 *)gMpMgr));
+  channel = GetMpSRMgr((void *)(*(u32 *)gMpMgr));
   state = *(u32 *)(link + COMMAND_STATE);
   manager = (void *)channel;
   if ( state == MP_HANDLE_REGISTERED )
@@ -64,11 +64,11 @@ void  SendLinkCommand(void *scene, char command)
     *(u32 *)(link + COMMAND_AID) = 0;
     AssertMpHandleBusy((void *)(link + COMMAND_OUT), 0);
     *(u32 *)(link + COMMAND_UNKNOWN30) = 1;
-    destMask = GetActiveChannelMask_0201e1ac(session, 0);
+    destMask = GetMpConnectionMask(session, 0);
     AssertMpHandleBusy((void *)(link + COMMAND_OUT), 0);
     *(u32 *)(link + COMMAND_DEST_MASK) = destMask;
     *(u8 *)(link + SENT_COMMAND) = command;
-    SetChannelRequestParams((void *)(link + COMMAND_OUT), (void *)(link + SENT_COMMAND), 1);
+    SetMpSendData((void *)(link + COMMAND_OUT), (void *)(link + SENT_COMMAND), 1);
     RegisterChannelItem(manager, (void *)(link + COMMAND_OUT));
     sent = 1;
   }

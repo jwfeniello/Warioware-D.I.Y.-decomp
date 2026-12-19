@@ -5,6 +5,7 @@
 #define GetMessageString target_0200c3cc
 #define SizePromptToText target_020388fc
 #define ShowPromptChoice2 target_02038290
+#define gNoteEditorCallbacks target_02207820
 #define ShowButtonStateAndPlaySound target_02037bd4
 #define LoadUpperScoreBackground target_021ea640
 #define SetSoundEditorPanelFlags_021e6f48 target_021e6f48
@@ -21,13 +22,13 @@ void SizePromptToText(NoteEditor *, MusicImage *, int, int, int, int, int, int),
     ShowPromptChoice2(NoteEditor *, int, MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord);
-extern MemberCallbackRecord target_02207820[];
+extern MemberCallbackRecord gNoteEditorCallbacks[];
 void ShowButtonStateAndPlaySound(NoteEditor *, MusicWidget *, int, int, int), LoadUpperScoreBackground(NoteEditor *),
     SetSoundEditorPanelFlags_021e6f48(NoteEditor *, int), SetControlVisibility(MusicWidget *, int);
 }
 /* Table entry `index` as a handler of the base class at 0x38. */
 static inline MemberCallbackRecord panelCallback(int index) {
-  MemberCallbackRecord p = target_02207820[index];
+  MemberCallbackRecord p = gNoteEditorCallbacks[index];
   p.encodedThisAdjustment -= 112;
   return p;
 }

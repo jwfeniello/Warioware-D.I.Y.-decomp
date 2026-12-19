@@ -1,27 +1,41 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructTitleCaption ov000_021de4e0_usa_call
-#define SetSpritePosition_021e0834 ov000_021e0834_usa
+#define MoveTitleSprite ov000_021e0834_usa
+#define SetBothScreensBrightness ov000_021e1244_usa
 #define ConstructDisplayContainer target_0200fe84
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/title_screen.h"
 
-extern int ConstructDisplayContainer();
+/* CActiveMessage's vtable (gActiveMessageVtable). */
+#define gActiveMessageVtable target_020c07b4
+extern int gActiveMessageVtable;
+void ConstructDisplayContainer(TitleCaption *caption);
 
-u32 * ConstructTitleCaption(u32 *a1)
+/* Constructor of a caption (class CActiveMessage): the widget list base and
+ * an empty field after it. */
+TitleCaption *ConstructTitleCaption(TitleCaption *caption)
 {
-  ConstructDisplayContainer();
-  *a1 = 0x20c07b4u;
-  a1[54] = 0;
-  return a1;
+    ConstructDisplayContainer(caption);
+    caption->vtable = &gActiveMessageVtable;
+    caption->unknownD8 = 0;
+    return caption;
 }
 
-void SetSpritePosition_021e0834(u32 arg0, u32 arg1, u32 arg2)
+/* Moves a title sprite to (x, y). */
+void MoveTitleSprite(SceneSprite *sprite, int x, int y)
 {
-    *(volatile u16 *)(arg0 + 0x14u) = arg1;
-    *(volatile u16 *)(arg0 + 0x16u) = arg2;
+    sprite->x = x;
+    sprite->y = y;
+}
+
+/* Sets the brightness of `layers` on both screens: the colour effect "fade
+ * to black or white" (2) with `level` from -16 (black) to 16 (white). */
+void SetBothScreensBrightness(TitleScreen *title, int layers, int level)
+{
+    gMenuDisplayWindows.mainEffect[0] = 2;
+    gMenuDisplayWindows.mainEffect[1] = layers;
+    gMenuDisplayWindows.mainBrightness = level;
+    gMenuDisplayWindows.subEffect[0] = 2;
+    gMenuDisplayWindows.subEffect[1] = layers;
+    gMenuDisplayWindows.subBrightness = level;
 }

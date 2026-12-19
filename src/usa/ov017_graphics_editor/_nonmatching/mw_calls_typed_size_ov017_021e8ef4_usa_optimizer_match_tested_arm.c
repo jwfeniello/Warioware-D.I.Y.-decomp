@@ -1,24 +1,28 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define EnterGraphicsZoomedEditMode ov017_021e8ef4_usa_optimizer_match
 #define gGraphicsEditTarget target_021a2c94
+#define EnterGraphicsZoomedEditMode_data_022042c4 target_022042c4
 #define gSound target_020ca010
 #define gGraphicsColorPage target_021a2bb4
+#define EnterGraphicsZoomedEditMode_data_02200628 target_02200628
 #define gGraphicsEditColor target_021a2b78
 #define PlayMusicOnce target_02005f30
 #define SetControlVisibility target_0200ea20
 #define gGraphicsLastTool target_020c0b5c
 #define gGraphicsEditFrame target_021a2c88
+#define str_Menu_GTG_ov017 target_022052c4
+#define str_GTGEODir0_NCGR target_022054fc
 #define IsSaveFlag2ClearOrEditLocked target_02039dbc
 #define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
-#define GetFrameTileDataPtr target_021f5f54
+#define GetOwnPiecePixels target_021f5f54
 #define SetRomDirectory target_0200136c
-#define ResetMenuSoundState target_02005f8c
+#define StopMusic target_02005f8c
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetMotionReverse target_0200ee2c
 #define SetEntryAnimation target_02011960
 #define SelectRadioButton target_02011cc8
 #define ShowButtonStateAndPlaySound target_02037bd4
-#define AnimatePromptTextFromTable target_02037cf8
+#define ShowTimedButtonHint target_02037cf8
 #define StartWidgetMotionPath target_02037d88
 #define ShowMessageBarText target_02039324
 #define ResetGraphicsCanvasForAssetType target_021e4ff0
@@ -28,7 +32,7 @@
 #define RenderColorButtonIcons target_021f20c4
 #define LoadImageResourceToSprite target_021f293c
 #define DrawGraphicsEditorBrushPanel_021f33b0 target_021f33b0
-#define ResetGraphicsFrameAnim target_021f34a4
+#define ClearEditorUndo target_021f34a4
 #define UpdateOptionToolIcon target_021f4250
 #define WriteCanvasToEditTarget target_021f51f4
 #define gPalettes target_021a0a6c
@@ -52,29 +56,29 @@ typedef struct WidgetLayout {
     s16 animation;
 } WidgetLayout;
 
-extern WidgetLayout target_02200628;  /* entry of toolPanel[2] */
-extern WidgetLayout target_022042c4;  /* entry of buttons[5], the piece edit button */
+extern WidgetLayout EnterGraphicsZoomedEditMode_data_02200628;  /* entry of toolPanel[2] */
+extern WidgetLayout EnterGraphicsZoomedEditMode_data_022042c4;  /* entry of buttons[5], the piece edit button */
 extern s16 gGraphicsLastTool;
 extern s16 gGraphicsEditColor;
 extern s32 gGraphicsEditFrame;
-extern u8 target_022052c4[];  /* Menu/GTG */
-extern u8 target_022054fc[];
+extern u8 str_Menu_GTG_ov017[];  /* Menu/GTG */
+extern u8 str_GTGEODir0_NCGR[];
 extern u8 gSound[];
 extern u32 gGraphicsColorPage;
 extern u32 gGraphicsEditTarget;
 s32 IsSaveFlag2ClearOrEditLocked(void);
 s32 FinishGraphicsToolStep_021f4ea4(GraphicsEditor *);
-s32 GetFrameTileDataPtr(GraphicsEditor *, s32 item);
+s32 GetOwnPiecePixels(GraphicsEditor *, s32 item);
 void SetRomDirectory(const void *);
 void PlayMusicOnce(void *, s32);
-void ResetMenuSoundState(void *, s32);
+void StopMusic(void *, s32);
 void SetSpriteAnimationIndex(void *image, s16 animation);
 void SetControlVisibility(void *, s32);
 void SetMotionReverse(void *, s32);
 void SetEntryAnimation(void *, s32, s32);
 void SelectRadioButton(void *group, s16 index);
 void ShowButtonStateAndPlaySound(void *, void *, u8, s32, s32);
-void AnimatePromptTextFromTable(void *, void *, s32, s32);
+void ShowTimedButtonHint(void *, void *, s32, s32);
 void StartWidgetMotionPath(void *, s16 animation, s16 x, s16 y, s16 toX, s16 toY);
 void ShowMessageBarText(void *, s32);
 void ResetGraphicsCanvasForAssetType(GraphicsEditor *, s32 frame, s32 data);
@@ -84,7 +88,7 @@ void ApplyGraphicsSelection(GraphicsEditor *);
 void RenderColorButtonIcons(GraphicsEditor *);
 void LoadImageResourceToSprite(GraphicsEditor *, const void *);
 void DrawGraphicsEditorBrushPanel_021f33b0(GraphicsEditor *);
-void ResetGraphicsFrameAnim(GraphicsEditor *);
+void ClearEditorUndo(GraphicsEditor *);
 void UpdateOptionToolIcon(GraphicsEditor *);
 void WriteCanvasToEditTarget(GraphicsEditor *);
 
@@ -161,7 +165,7 @@ void EnterGraphicsZoomedEditMode(GraphicsEditor *editor, GraphicsWidget *button)
     editor->savedZoom = editor->zoom;
     editor->savedTargetScrollX = editor->targetScrollX;
     editor->savedTargetScrollY = editor->targetScrollY;
-    ResetGraphicsCanvasForAssetType(editor, gGraphicsEditFrame, GetFrameTileDataPtr(editor, editor->subEditItem));
+    ResetGraphicsCanvasForAssetType(editor, gGraphicsEditFrame, GetOwnPiecePixels(editor, editor->subEditItem));
     editor->optionPage = 0;
     if (gGraphicsColorPage != 0) {
         gGraphicsColorPage = 0;
@@ -169,8 +173,8 @@ void EnterGraphicsZoomedEditMode(GraphicsEditor *editor, GraphicsWidget *button)
     }
     if (editor->subEditLarge != 0) {
         SetSpriteAnimationIndex(editor->buttons[21].image, 0xF0);
-        SetRomDirectory(target_022052c4);
-        LoadImageResourceToSprite(editor, target_022054fc);
+        SetRomDirectory(str_Menu_GTG_ov017);
+        LoadImageResourceToSprite(editor, str_GTGEODir0_NCGR);
         UpdateOptionToolIcon(editor);
         SetMotionReverse(&editor->toolPanel[4], 0);
     }
@@ -185,15 +189,15 @@ void EnterGraphicsZoomedEditMode(GraphicsEditor *editor, GraphicsWidget *button)
     }
     SelectRadioButton(&editor->toolGroup, tool);
     ApplyGraphicsEditorToolMode(editor);
-    toX = target_02200628.x;
-    toY = target_02200628.y;
+    toX = EnterGraphicsZoomedEditMode_data_02200628.x;
+    toY = EnterGraphicsZoomedEditMode_data_02200628.y;
     if (editor->subEditLarge != 0) {
         largeOffset = 2;
     } else {
         largeOffset = 0;
     }
     /* from the button on the bottom screen (192 lines lower) to the top one */
-    StartWidgetMotionPath(&editor->toolCursors[4], (s16) (target_022042c4.animation + 1 + largeOffset), target_022042c4.x, (s16) (target_022042c4.y + 0xC0), toX, toY);
+    StartWidgetMotionPath(&editor->toolCursors[4], (s16) (EnterGraphicsZoomedEditMode_data_022042c4.animation + 1 + largeOffset), EnterGraphicsZoomedEditMode_data_022042c4.x, (s16) (EnterGraphicsZoomedEditMode_data_022042c4.y + 0xC0), toX, toY);
     SetControlVisibility(button, 0);
     FLAGS20(button) |= 0x80;
     if (editor->subEditLarge != 0) {
@@ -203,8 +207,8 @@ void EnterGraphicsZoomedEditMode(GraphicsEditor *editor, GraphicsWidget *button)
     }
     ShowButtonStateAndPlaySound(editor, button, 0U, sound, 0);
     ShowMessageBarText(editor, 0);
-    AnimatePromptTextFromTable(editor, button, (s32) editor->subEditLarge, 0);
-    ResetGraphicsFrameAnim(editor);
+    ShowTimedButtonHint(editor, button, (s32) editor->subEditLarge, 0);
+    ClearEditorUndo(editor);
     GRAPHICS_WIDGET_ACTIVE_BYTE(&editor->buttons[BUTTON_UNDO]) = (GRAPHICS_WIDGET_ACTIVE_BYTE(&editor->buttons[BUTTON_UNDO]) & ~1) | 1;
     SetEntryAnimation(&editor->buttons[3], 0, 0);
     GRAPHICS_WIDGET_ACTIVE_BYTE(&editor->toolPanel[1]) = (GRAPHICS_WIDGET_ACTIVE_BYTE(&editor->toolPanel[1]) & ~1) | 1;
@@ -213,7 +217,7 @@ void EnterGraphicsZoomedEditMode(GraphicsEditor *editor, GraphicsWidget *button)
     DrawGraphicsEditorBrushPanel_021f33b0(editor);
     *(s32 *)((u8 *)&gScreens[SCREEN_SUB] + 0x70) = 1;
     if (IsSaveFlag2ClearOrEditLocked() != 0) {
-        ResetMenuSoundState(gSound, 0x10);
+        StopMusic(gSound, 0x10);
         /* isMarioPaint: the game is named "Mario Paint" */
         if (editor->isMarioPaint == 0) {
             PlayMusicOnce(gSound, 0x166);

@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartShippingAnimation ov016_021e2abc_usa_InitializeSceneSelectionWidgets
 #define SetControlVisibility target_0200ea20
-#define LoadTileResourceAt target_02008fac
+#define CopyWholeTilemap target_02008fac
 #define StartMotionDelay target_0200f274
 #define ShipCreation target_021e0694
 #define gScreens target_020c94f4
@@ -11,7 +11,7 @@
 typedef unsigned char u8;
 extern "C" {
 extern SceneCallback gShipCallbacks[];
-void LoadTileResourceAt(BgLayer *, int, BgLayer *), SetControlVisibility(void *, int),
+void CopyWholeTilemap(BgLayer *, int, BgLayer *), SetControlVisibility(void *, int),
     StartMotionDelay(ShipWidget *, int), ShipCreation(ShipScreen *);
 }
 
@@ -23,8 +23,8 @@ void LoadTileResourceAt(BgLayer *, int, BgLayer *), SetControlVisibility(void *,
 extern "C" void StartShippingAnimation(ShipScreen *ship) {
   gScreens[SCREEN_SUB].unknown64 = 1;
   *(int *)((u8 *)&gScreens[SCREEN_MAIN] + 0x114) = 0;
-  LoadTileResourceAt(&gSubBg0, 0, &ship->tilemaps[SHIP_TILEMAP_TCT0]);
-  LoadTileResourceAt(gBgLayers, 0, &ship->tilemaps[SHIP_TILEMAP_TCB0]);
+  CopyWholeTilemap(&gSubBg0, 0, &ship->tilemaps[SHIP_TILEMAP_TCT0]);
+  CopyWholeTilemap(gBgLayers, 0, &ship->tilemaps[SHIP_TILEMAP_TCB0]);
   SetControlVisibility(&ship->finaleList, 1);
   SetControlVisibility(&ship->list8A58, 1);
   SetControlVisibility(&ship->truckList, 0);

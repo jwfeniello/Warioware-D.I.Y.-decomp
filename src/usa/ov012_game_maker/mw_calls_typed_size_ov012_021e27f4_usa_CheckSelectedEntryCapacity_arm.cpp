@@ -7,13 +7,14 @@
 #define GetFreeObjectTileCount target_0203135c
 #define GetMessageString target_0200c3cc
 #define PlaySoundEffect target_02005ba4
-#define ShowSelectionPromptMessage target_02038ab8
+#define SetLargePromptLayoutMessage target_02038ab8
 #define ShowPromptSingleA target_02038514
 #define ShowButtonStateAndPlaySound target_02037bd4
 #define StartMotionDelay target_0200f274
 #define DrawPromptTextLayer target_02038ca0
 #define MoveDisplayObjectTo target_0200f084
 #define gSaveManagerHigh target_021cad24
+#define gWorkCreation target_021b5d24
 #define CountArtBlocks target_02031200
 #define HasExtendedRuleTime target_02030de4
 #define SetMotionReverse target_0200ee2c
@@ -26,13 +27,13 @@ typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
 extern "C" {
 extern MemberCallbackRecord gMakerCallbacks[], gNoCallback;
-extern u8 *MAKER_GAME_SYMBOL, gSaveManagerHigh[], target_021b5d24[],
+extern u8 *MAKER_GAME_SYMBOL, gSaveManagerHigh[], gWorkCreation[],
     gMessageBank[];
 extern int gMakerArtItem, gMakerObject;
 unsigned short CountObjectArtBlocks(u8 *, int), GetFreeObjectTileCount(u8 *);
 int CountArtBlocks(u8 *, int, int), GetMessageString(u8 *, int),
     HasExtendedRuleTime(u8 *);
-void PlaySoundEffect(u8 *, int), ShowSelectionPromptMessage(u8 *, int, u8 *, int),
+void PlaySoundEffect(u8 *, int), SetLargePromptLayoutMessage(u8 *, int, u8 *, int),
     ShowPromptSingleA(u8 *, MemberCallbackRecord, MemberCallbackRecord),
     ShowButtonStateAndPlaySound(u8 *, int, int, int, int), StartMotionDelay(u8 *, int),
     DrawPromptTextLayer(u8 *, u8 *, int), SetControlVisibility(u8 *, int),
@@ -48,6 +49,8 @@ void PlaySoundEffect(u8 *, int), ShowSelectionPromptMessage(u8 *, int, u8 *, int
 #define PROMPT_TEXT_TILE 0x260
 #define ART_LIST_COPY_X (-36)
 
+/* The art blocks an object uses, as 16 bits. The template keeps the argument
+ * types the retail code passes. */
 template <class A0, class A1>
 inline unsigned short entrySize(const A0 &data, const A1 &index) {
   return CountObjectArtBlocks(data, index);
@@ -67,7 +70,7 @@ extern "C" void PressObjectCopyButton(MicrogameMaker *scene,
   int fits = needed <= (unsigned)GetFreeObjectTileCount(data);
   if (!fits) {
     PlaySoundEffect(scene->sound, MAKER_SOUND_ERROR);
-    ShowSelectionPromptMessage((u8 *)scene, MAKER_MSG_COPY_TOO_BIG, (u8 *)&scene->errorPromptTiles, PROMPT_TEXT_TILE);
+    SetLargePromptLayoutMessage((u8 *)scene, MAKER_MSG_COPY_TOO_BIG, (u8 *)&scene->errorPromptTiles, PROMPT_TEXT_TILE);
     MemberCallbackRecord cb = gMakerCallbacks[CALLBACK_TOO_BIG_CLOSED];
     cb.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
     ShowPromptSingleA((u8 *)scene, gNoCallback, cb);

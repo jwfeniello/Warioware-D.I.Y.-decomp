@@ -1,16 +1,16 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define TvStage_UpdateCommand ov026_021e97a4_usa_UpdateStageBackgroundFrames
 #define SetControlVisibility target_0200ea20
-#define LoadSceneBackgroundCharData target_02008a28
-#define LoadTileResourceAt target_02008fac
+#define LoadCharacterGraphicsMemory target_02008a28
+#define CopyWholeTilemap target_02008fac
 #define gScreens target_020c94f4
 #define UpdateTvSignalIcon target_021ec804
 /* NAMES END */
 #include "wwdiy/tv_stage.h"
 
 extern "C" {
-void LoadSceneBackgroundCharData(int target, const void *chars, int, int),
-    LoadTileResourceAt(BgLayer *layer, int, BgLayer *tilemap);
+void LoadCharacterGraphicsMemory(int target, const void *chars, int, int),
+    CopyWholeTilemap(BgLayer *layer, int, BgLayer *tilemap);
 void UpdateTvSignalIcon(TvStage *stage);
 void SetControlVisibility(StageSprite *sprite, int visible);
 }
@@ -27,14 +27,14 @@ extern "C" void TvStage_UpdateCommand(TvStage *stage, int time) {
   if (frame < 0)
     frame = 0;
   if (frame <= TV_OPEN_MAIN_FRAMES - 1) {
-    LoadSceneBackgroundCharData(STAGE_MAIN_BG2, gTvOpenMainChars[stage->style][frame], 0, 1);
-    LoadTileResourceAt(&gMainBg2, 0, &stage->openMain[frame]);
+    LoadCharacterGraphicsMemory(STAGE_MAIN_BG2, gTvOpenMainChars[stage->style][frame], 0, 1);
+    CopyWholeTilemap(&gMainBg2, 0, &stage->openMain[frame]);
   } else {
     gScreens[SCREEN_MAIN].layers &= ~STAGE_LAYER_BG2;
   }
   if (frame <= TV_OPEN_SUB_FRAMES - 1) {
-    LoadSceneBackgroundCharData(STAGE_SUB_BG2, gTvOpenSubChars[stage->style][frame], 0, 1);
-    LoadTileResourceAt(&gSubBg2, 0, &stage->openSub[frame]);
+    LoadCharacterGraphicsMemory(STAGE_SUB_BG2, gTvOpenSubChars[stage->style][frame], 0, 1);
+    CopyWholeTilemap(&gSubBg2, 0, &stage->openSub[frame]);
   } else {
     gScreens[SCREEN_SUB].layers &= ~STAGE_LAYER_BG2;
   }

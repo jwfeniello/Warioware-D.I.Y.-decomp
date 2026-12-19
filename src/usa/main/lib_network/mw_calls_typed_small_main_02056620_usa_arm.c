@@ -3,6 +3,11 @@
 #define ArrayLength target_0204f800
 #define ArrayAppend target_0204f834
 #define gsifree target_0205122c
+#define ghiAppendDataToBuffer target_02056f1c
+#define ghttpPostExA target_0205a278
+#define ghiPostGetNoFilesContentLength target_0205a7b4
+#define ghiPostGetHasFilesContentLength target_0205a84c
+#define OS_SPrintf target_02092cbc
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -15,13 +20,13 @@ extern int ArrayFree();
 extern int ArrayLength();
 extern int ArrayAppend();
 extern int gsifree();
-extern int target_02056f1c();
-extern int target_0205a278();
+extern int ghiAppendDataToBuffer();
+extern int ghttpPostExA();
 extern int target_0205a610();
 extern int target_0205a620();
-extern int target_0205a7b4();
-extern int target_0205a84c();
-extern int target_02092cbc();
+extern int ghiPostGetNoFilesContentLength();
+extern int ghiPostGetHasFilesContentLength();
+extern int OS_SPrintf();
 
 u32 main_02056620_usa(u32 arg0)
 {
@@ -34,8 +39,8 @@ int  main_020572cc_usa_call(u32 *a1, int a2)
 {
   u8 v4[16];
 
-  target_02092cbc(v4, 0x20c43f4u, a2);
-  return target_02056f1c(a1, (int)v4, 0);
+  OS_SPrintf(v4, 0x20c43f4u, a2);
+  return ghiAppendDataToBuffer(a1, (int)v4, 0);
 }
 
 int  main_02057304_usa_body(int result)
@@ -93,7 +98,7 @@ u32 main_02058da4_usa(void)
 
 int  main_0205a244_usa_call(int a1, int a2, int a3, int a4, int a5)
 {
-  return target_0205a278(a1, 0, a2, 0, a3, 0, a4, a5);
+  return ghttpPostExA(a1, 0, a2, 0, a3, 0, a4, a5);
 }
 
 int  main_0205a460_usa_call(int result)
@@ -148,6 +153,6 @@ int  main_0205ab64_usa_call(int a1)
   if ( v1 == 0 )
     return 0;
   if ( *(u32 *)(v1 + 12) != 0 )
-    return target_0205a84c(a1);
-  return target_0205a7b4(a1);
+    return ghiPostGetHasFilesContentLength(a1);
+  return ghiPostGetNoFilesContentLength(a1);
 }

@@ -1,177 +1,203 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define WirelessUpdate main_0201a108_usa_WirelessUpdate
+#define SetMpPacketPort target_0201a67c
+#define SetMpPacketNumber target_0201a6dc
 #define MpAssertFailed target_0201856c
-#define PackNibbleIntoHalfword target_0201a67c
-#define PackByteIntoHalfword target_0201a6dc
+#define ServiceSendQueue target_0201b56c
+#define SelectMpSender target_0201c9d4
+#define SetMpPacketDestMask target_0201a73c
+#define CompleteMpSendRequest target_0201c3f8
 #define DisableIrq target_02094b6c
 #define SetIrqDisableBit target_02094b80
-#define ServiceSendQueue target_0201b56c
-#define StoreSwappedHalfword target_0201a73c
-#define CompleteMpSendRequest target_0201c3f8
-#define gMpMgr target_021a2b34
 #define DrainReceivedPackets target_0201d3a0
 #define GetMpPeerValue target_0201a64c
 #define QueuePeerStateRecords target_0201bb20
 #define RemoveMarkedChannelEntries target_0201af2c
 #define UpdateMpReceivers target_0201cce4
-#define EnqueueChannelRecordsForMask target_0201bac4
-#define DecrementChannelTimers target_0201b520
+#define QueueMpSessionOverRecords target_0201bac4
+#define CountDownMpRecordDelays target_0201b520
 #define UpdateChildStates target_0201ace4
 #define HasMpSendsInFlight target_0201d4f8
 #define ProcessSendResults target_0201c4c0
 #define IsWirelessPeerIdle target_0201d4bc
 #define GetMpParentPacketSize target_0201d3ec
 #define GetMpChildPacketSize target_0201d454
-#define SelectNextItem target_0201c9d4
-#define ComputeChannelMask target_0201c684
-#define GetActiveChannelMask_0201996c target_0201996c
+#define GetMpDestMask target_0201c684
+#define GetMpPeerMask target_0201996c
 #define WM_SetMPDataToPortEx target_0209f914
-#define Wireless_CompleteChannelRequestWithCopy target_0201fdf4
+#define Wireless_OnPortSend target_0201fdf4
+#define gMpMgr target_021a2b34
 /* NAMES END */
+#include "wwdiy/multiplayer_calls.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern "C" u8 *gMpMgr;
-extern "C" u8 target_020c090c[];
-extern "C" void DrainReceivedPackets(u8 *self);
-extern "C" u32 DisableIrq(void);
-extern "C" void SetIrqDisableBit(u32 state);
-extern "C" int GetMpPeerValue(u8 *self, int a);
-extern "C" void QueuePeerStateRecords(u8 *self, int aid, int flag);
-extern "C" void RemoveMarkedChannelEntries(u8 *self);
-extern "C" void UpdateMpReceivers(u8 *self);
-extern "C" void EnqueueChannelRecordsForMask(u8 *self, u32 flags);
-extern "C" void DecrementChannelTimers(u8 *self);
-extern "C" void UpdateChildStates(u8 *self);
-extern "C" int HasMpSendsInFlight(u8 *self);
-extern "C" void ProcessSendResults(u8 *self);
-extern "C" int IsWirelessPeerIdle(u8 *self);
-extern "C" void ServiceSendQueue(u8 *self, u8 *queue);
-extern "C" u32 GetMpParentPacketSize(u8 *self);
-extern "C" u32 GetMpChildPacketSize(u8 *self);
-extern "C" void MpAssertFailed(int line);
-extern "C" u8 *SelectNextItem(u8 *self);
-extern "C" void PackNibbleIntoHalfword(const void *v, u8 *dst, int f);
-extern "C" void PackByteIntoHalfword(const void *v, u8 *dst, int f);
-extern "C" void StoreSwappedHalfword(const void *v, u8 *dst, int f);
-extern "C" u16 ComputeChannelMask(u8 *self, u32 a, u32 b);
-extern "C" int GetActiveChannelMask_0201996c(u8 *self, int a);
-extern "C" void CompleteMpSendRequest(u8 *self, u32 a, int f);
-extern "C" int WM_SetMPDataToPortEx(void *cb, u32 a, u8 *buf, u32 size, int b, int c, int d);
-extern "C" void Wireless_CompleteChannelRequestWithCopy(void);
+extern "C" {
+/* 020c090c: header values of an empty packet, then the limits used here as
+ * numbers. Which of them the code reads from memory is as in retail. */
+struct MpPacketConstants {
+    u16 noDestination;             /* 0x00 an empty packet of a parent is for no AID */
+    u16 childNumber;               /* 0x02 packet number 0 */
+    u16 parentNumber;              /* 0x04 packet number 0 */
+    u16 childPort;                 /* 0x06 port 15: no handle */
+    u16 parentPort;                /* 0x08 port 15 */
+    u8 pad0A[0x1C - 0x0A];
+    s32 packetsPerFrame;           /* 0x1C 1: the most packets sent in one frame */
+};
+#define gMpPacketConstants target_020c090c
+extern MpPacketConstants gMpPacketConstants;
 
-#define B(o) (*(u8 *)(self + (o)))
-#define W(o) (*(u32 *)(self + (o)))
+void DrainReceivedPackets(MpSRMgr *manager);
+int GetMpPeerValue(MpSRMgr *manager, int aid);
+void QueuePeerStateRecords(MpSRMgr *manager, int aid, int connected);
+void RemoveMarkedChannelEntries(MpSRMgr *manager);
+void UpdateMpReceivers(MpSRMgr *manager);
+void QueueMpSessionOverRecords(MpSRMgr *manager, u32 aidMask);
+void CountDownMpRecordDelays(MpSRMgr *manager);
+void UpdateChildStates(MpSRMgr *manager);
+int HasMpSendsInFlight(MpSRMgr *manager);
+void ProcessSendResults(MpSRMgr *manager);
+int IsWirelessPeerIdle(MpSRMgr *manager);
+void ServiceSendQueue(MpSRMgr *manager, MpSysSendHandle *sender);
+u32 GetMpParentPacketSize(MpSRMgr *manager);
+u32 GetMpChildPacketSize(MpSRMgr *manager);
+MpSendHandle *SelectMpSender(MpSRMgr *manager);
+void SetMpPacketPort(const u16 *value, u8 *packet, int reverseBytes);
+void SetMpPacketNumber(const u16 *value, u8 *packet, int reverseBytes);
+void SetMpPacketDestMask(const u16 *value, u8 *packet, int reverseBytes);
+u16 GetMpDestMask(MpSRMgr *manager, u32 destMask, u32 doneMask);
+int GetMpPeerMask(MpSRMgr *manager, int includeSelf);
+void CompleteMpSendRequest(MpSRMgr *manager, u32 id, int failed);
+int WM_SetMPDataToPortEx(void *callback, u32 argument, u8 *data, u32 size, int destMask, int port,
+                         int priority);
+void Wireless_OnPortSend(void);
+}
 
-typedef u32 (*PackFn)(u8 *item, u8 *dst, u32 size);
+/* manager->requests through its offset: the plain index, and even a
+ * sizeof in the loop, compile differently. */
+#define REQUESTS_OFFSET 0x1634
+MP_FIELD(MpSRMgr, requests, REQUESTS_OFFSET);
 
-extern "C" void WirelessUpdate(u8 *self) {
-    u8 *cfg = gMpMgr;
-    DrainReceivedPackets(self);
-    if (B(0x1515) == 0 && B(4) != 0x10) {
-        if (B(4) == 0) {
-            B(0x1515) = 1;
+#define MP_WM_PORT 12
+#define MP_WM_PRIORITY 2
+
+/* One frame of the send/receive manager: takes the packets that arrived,
+ * tells the parent when this child is ready, looks after the receivers and
+ * the records, and, once the last packets are confirmed, sends the next. A
+ * packet has a header (port and number; from a parent also the AIDs it is
+ * for), room for perPeerSize bytes of each system, and the data of the
+ * sender chosen by SelectMpSender. With nothing to send, one empty packet
+ * is prepared but not sent. */
+extern "C" void WirelessUpdate(MpSRMgr *manager) {
+    MpMgr *session = gMpMgr;
+    DrainReceivedPackets(manager);
+    if (manager->field1515 == 0 && manager->myAid != MP_NO_AID) {
+        if (manager->myAid == MP_PARENT_AID) {
+            manager->field1515 = 1;
         } else {
-            u32 s = DisableIrq();
-            if (B(0x1514) >= 2 && GetMpPeerValue(self, 0) != 0) {
-                B(0x1515) = 1;
-                QueuePeerStateRecords(self, B(4), 1);
+            u32 irq = DisableIrq();
+            if (manager->field1514 >= 2 && GetMpPeerValue(manager, MP_PARENT_AID) != 0) {
+                manager->field1515 = 1;
+                QueuePeerStateRecords(manager, manager->myAid, 1);
             }
-            SetIrqDisableBit(s);
+            SetIrqDisableBit(irq);
         }
     }
-    RemoveMarkedChannelEntries(self);
-    UpdateMpReceivers(self);
-    if (*(u16 *)(self + 0x1518) != 0) {
-        EnqueueChannelRecordsForMask(self, *(u16 *)(self + 0x1518));
-        *(u16 *)(self + 0x1518) = 0;
+    RemoveMarkedChannelEntries(manager);
+    UpdateMpReceivers(manager);
+    if (manager->peerBits != 0) {
+        QueueMpSessionOverRecords(manager, manager->peerBits);
+        manager->peerBits = 0;
     }
-    DecrementChannelTimers(self);
-    UpdateChildStates(self);
-    if (HasMpSendsInFlight(self) != 0)
+    CountDownMpRecordDelays(manager);
+    UpdateChildStates(manager);
+    if (HasMpSendsInFlight(manager) != 0)
         return;
-    ProcessSendResults(self);
-    if (IsWirelessPeerIdle(self) == 0)
+    ProcessSendResults(manager);
+    if (IsWirelessPeerIdle(manager) == 0)
         return;
-    ServiceSendQueue(self, self + 0x8f4);
-    ServiceSendQueue(self, self + 0x944);
-    int parent = B(4) == 0;
-    u32 size = parent ? GetMpParentPacketSize(self) : GetMpChildPacketSize(self);
-    u32 header = parent ? 4 : 2;
-    u32 extra = *(u32 *)(cfg + 0x28) * (parent ? cfg[0x24] + 1 : 1);
-    u32 room = size - (extra + header);
-    if (size > W(0x1628))
+    ServiceSendQueue(manager, &manager->recordSender);
+    ServiceSendQueue(manager, &manager->recordSender14);
+    int isParent = manager->myAid == MP_PARENT_AID;
+    u32 size = isParent ? GetMpParentPacketSize(manager) : GetMpChildPacketSize(manager);
+    u32 headerSize = isParent ? 4 : 2;
+    u32 extraSize = session->perPeerSize * (isParent ? session->field24 + 1 : 1);
+    u32 room = size - (extraSize + headerSize);
+    if (size > manager->workBufferStride)
         MpAssertFailed(0x72b);
-    W(0x1630) = 0;
+    manager->field1630 = 0;
     for (int i = 0;; i++) {
-        int limit = cfg[0x34];
-        if (limit < *(s32 *)(target_020c090c + 0x1c))
-            limit = *(s32 *)(target_020c090c + 0x1c);
+        int limit = session->maxPlayers;
+        if (limit < gMpPacketConstants.packetsPerFrame)
+            limit = gMpPacketConstants.packetsPerFrame;
         if (!(i < limit))
             break;
-        u8 *buf = W(0x1620) + W(0x1628) * i + (u8 *)0;
-        if ((u32)(buf + size) > W(0x1620) + W(0x1624))
+        u8 *packet = (u32)manager->workBuffer + manager->workBufferStride * i + (u8 *)0;
+        if ((u32)(packet + size) > (u32)manager->workBuffer + manager->workBufferSize)
             MpAssertFailed(0x747);
-        u8 *body = buf + header;
+        u8 *body = packet + headerSize;
         int stop = 1;
-        for (u32 j = 0; j < header; j++)
-            buf[j] = 0;
-        u8 *item = SelectNextItem(self);
-        if (item == 0) {
-            if (parent) {
-                PackNibbleIntoHalfword(target_020c090c + 8, buf, 0);
-                PackByteIntoHalfword(target_020c090c + 4, buf, 0);
-                StoreSwappedHalfword(target_020c090c, buf, 0);
+        for (u32 j = 0; j < headerSize; j++)
+            packet[j] = 0;
+        MpSendHandle *sender = SelectMpSender(manager);
+        if (sender == 0) {
+            if (isParent) {
+                SetMpPacketPort(&gMpPacketConstants.parentPort, packet, 0);
+                SetMpPacketNumber(&gMpPacketConstants.parentNumber, packet, 0);
+                SetMpPacketDestMask(&gMpPacketConstants.noDestination, packet, 0);
             } else {
-                PackNibbleIntoHalfword(target_020c090c + 6, buf, 0);
-                PackByteIntoHalfword(target_020c090c + 2, buf, 0);
+                SetMpPacketPort(&gMpPacketConstants.childPort, packet, 0);
+                SetMpPacketNumber(&gMpPacketConstants.childNumber, packet, 0);
             }
         } else {
-            u32 kind = *(u32 *)(item + 0x28);
-            u32 slot = 10;
-            *(u32 *)(item + 0x10) = room;
-            u32 len = (*(PackFn *)(*(u8 **)item + 0x14))(item, body + extra, room);
-            if (len >= 0x100)
+            u32 port = sender->port;
+            u32 slot = MP_MAX_SEND_REQUESTS;
+            sender->base.packetSize = room;
+            u32 number = sender->base.vtable->buildPacket(sender, body + extraSize, room);
+            if (number >= 0x100)
                 MpAssertFailed(0x78f);
-            if (parent) {
-                u16 a = kind;
-                PackNibbleIntoHalfword(&a, buf, 0);
-                u16 b = len;
-                PackByteIntoHalfword(&b, buf, 0);
-                u16 c = ComputeChannelMask(self, *(u32 *)(item + 0x34), *(u32 *)(item + 0x24));
-                StoreSwappedHalfword(&c, buf, 0);
+            if (isParent) {
+                u16 portBits = port;
+                SetMpPacketPort(&portBits, packet, 0);
+                u16 numberBits = number;
+                SetMpPacketNumber(&numberBits, packet, 0);
+                u16 destBits = GetMpDestMask(manager, sender->destMask, sender->base.doneMask);
+                SetMpPacketDestMask(&destBits, packet, 0);
             } else {
-                u16 a = kind;
-                PackNibbleIntoHalfword(&a, buf, 0);
-                u16 b = len;
-                PackByteIntoHalfword(&b, buf, 0);
+                u16 portBits = port;
+                SetMpPacketPort(&portBits, packet, 0);
+                u16 numberBits = number;
+                SetMpPacketNumber(&numberBits, packet, 0);
             }
-            u32 s = DisableIrq();
-            for (u32 k = 0; k < 10; k++) {
-                if (W(0x1634 + k * 16) == 0) {
+            u32 irq = DisableIrq();
+            for (u32 k = 0; k < MP_MAX_SEND_REQUESTS; k++) {
+                if (*(MpSendHandle **)((u8 *)manager + (REQUESTS_OFFSET + k * 16)) == 0) {
                     slot = k;
                     break;
                 }
             }
-            if (slot >= 10)
+            if (slot >= MP_MAX_SEND_REQUESTS)
                 MpAssertFailed(0x7ac);
-            u32 *entry = (u32 *)(self + slot * 16 + 0x1634);
-            entry[0] = (u32)item;
-            entry[1] = len;
-            entry[2] = W(0x162c);
-            W(0x162c) = W(0x162c) == 0xffffffff ? 0 : W(0x162c) + 1;
-            SetIrqDisableBit(s);
-            s = DisableIrq();
-            W(0x1630)++;
-            SetIrqDisableBit(s);
-            if (B(4) == 0 && GetActiveChannelMask_0201996c(self, 0) == 0) {
-                CompleteMpSendRequest(self, entry[2], 0);
-            } else if (WM_SetMPDataToPortEx((void *)Wireless_CompleteChannelRequestWithCopy, entry[2], buf, (u16)size, 0xffff, 0xc, 2) == 2) {
+            MpSendRequest *request =
+                (MpSendRequest *)((u8 *)manager + slot * sizeof(MpSendRequest) + REQUESTS_OFFSET);
+            request->sender = sender;
+            request->packet = number;
+            request->id = manager->field162C;
+            manager->field162C = manager->field162C == -1 ? 0 : manager->field162C + 1;
+            SetIrqDisableBit(irq);
+            irq = DisableIrq();
+            manager->field1630++;
+            SetIrqDisableBit(irq);
+            if (manager->myAid == MP_PARENT_AID && GetMpPeerMask(manager, 0) == 0) {
+                CompleteMpSendRequest(manager, request->id, 0);
+            } else if (WM_SetMPDataToPortEx((void *)Wireless_OnPortSend,
+                                            request->id, packet, (u16)size, 0xffff, MP_WM_PORT,
+                                            MP_WM_PRIORITY) == MP_WM_OPERATING) {
                 stop = 0;
             } else {
-                CompleteMpSendRequest(self, entry[2], 1);
+                CompleteMpSendRequest(manager, request->id, 1);
             }
         }
         if (stop)

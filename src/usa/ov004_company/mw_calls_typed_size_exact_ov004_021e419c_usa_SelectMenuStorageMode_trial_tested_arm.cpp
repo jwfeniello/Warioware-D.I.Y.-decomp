@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ChooseCompanyStartRoom ov004_021e419c_usa_SelectMenuStorageMode_v0
 #define CanOpenMakerMatic target_0202a29c
-#define InitMenuScene target_021dfe7c
+#define SetUpCompanyScene target_021dfe7c
 #define gSaveManager target_021a2d24
 #define gCompanyDojoResult target_021a2b62
 #define CanOpenDojo target_0202a328
@@ -11,14 +11,14 @@ typedef unsigned char u8;
 extern "C" {
 extern u8 gSaveManager[], gCompanyRoom, gCompanyDojoResult, target_021a2cd4[];
 int CanOpenMakerMatic(u8 *, int), CanOpenDojo(u8 *);
-void InitMenuScene(CompanyScene *);
+void SetUpCompanyScene(CompanyScene *);
 }
 
 /* Chooses the starting room before the scene is set up: when a kind's
  * maker is ready to open (CanOpenMakerMatic) or a storage notice is
  * pending, the scene starts in the class room with startState 1, 3, 4 or
  * 5 (kinds 1 and 2 keep the room); the result room becomes the dojo when
- * data_021a2b62 is 2. Then InitMenuScene, and two fields of
+ * data_021a2b62 is 2. Then SetUpCompanyScene, and two fields of
  * gGameApp are cleared. */
 extern "C" void ChooseCompanyStartRoom(CompanyScene *s) {
   u8 *d = gSaveManager;
@@ -41,7 +41,7 @@ extern "C" void ChooseCompanyStartRoom(CompanyScene *s) {
       break;
     }
   }
-  InitMenuScene(s);
+  SetUpCompanyScene(s);
   target_021a2cd4[28] = 0;
   *(int *)(target_021a2cd4 + 24) = 0;
 }

@@ -6,7 +6,7 @@
 #define gMusicSong target_021a2c1c
 #define gArrangementLayout target_0220b5dc
 #define IsArrangementHighlighting target_021f7928
-#define SetArrangementStripSpritePosition target_021f4464
+#define PlaceArrangementBar target_021f4464
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
@@ -16,7 +16,7 @@ extern const ArrangementLayout gArrangementLayout[];
 int IsArrangementHighlighting(ArrangementScene *), IsArrangementModeAtMost2(ArrangementScene *);
 short GetArrangementBarY(ArrangementScene *, int);
 void SetControlVisibility(void *, int),
-    SetArrangementStripSpritePosition(ArrangementScene *, int, short, short);
+    PlaceArrangementBar(ArrangementScene *, int, short, short);
 }
 
 /* Hides songSettingsList, listA834 and (outside modes 0-2) the time digits in
@@ -39,7 +39,7 @@ extern "C" void RefreshArrangementStripPositions(ArrangementScene *scene) {
   for (int slot = 0; slot < (u8)gMusicSong->pattern_slots; ++slot) {
     scene->widgets[slot].y = GetArrangementBarY(scene, slot) - 20;
     short y = GetArrangementBarY(scene, slot);
-    SetArrangementStripSpritePosition(scene, slot,
+    PlaceArrangementBar(scene, slot,
                                       gArrangementLayout[ARRANGE_SLOT_WIDGETS + slot].x, y);
   }
 }

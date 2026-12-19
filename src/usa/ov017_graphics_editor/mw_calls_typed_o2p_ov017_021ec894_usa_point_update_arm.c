@@ -13,7 +13,7 @@ typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
 
-/* Entry 70 of the callback table: OpenEditorGridPanel_021ec020. */
+/* Entry 70 of the callback table: OpenCelImportPicker. */
 #define CALLBACK_OPEN_GRID_PANEL 70
 
 extern GraphicsCallback gPaintScreenCallbacks[]; /* the callback table */
@@ -27,7 +27,7 @@ extern void ShowButtonStateAndPlaySound(GraphicsEditor *, GraphicsWidget *, u8, 
  * to picking an animation. Deactivates the control at 0xC84, sets
  * GRAPHICS_SCENE_BUSY, slides pickerAnimationPanel back to (0, 0) and pickerFramePanel out to
  * (-22, -192), hides the cursor and restarts animation 8 of the scene's
- * control with OpenEditorGridPanel_021ec020 as its end callback. */
+ * control with OpenCelImportPicker as its end callback. */
 void ReturnToFramePickerAnimations(GraphicsEditor *editor, GraphicsWidget *button)
 {
   ShowButtonStateAndPlaySound(editor, button, 1, 1, 0);

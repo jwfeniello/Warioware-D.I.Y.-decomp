@@ -8,7 +8,7 @@
 #define GetPaletteIndexForTarget target_02007eb0
 #define PushAnimationKeyframe target_0200d7bc
 #define ShowNineVoltStreet target_021ef5d0
-#define SetAnimationIfChanged target_0200aa6c
+#define SetSpriteAnimationIfChanged target_0200aa6c
 #define gPalettes target_021a0a6c
 #define _s32_div_f target_020b3f68
 /* NAMES END */
@@ -25,7 +25,7 @@ void PushAnimationKeyframe(WidgetMotion *motion, unsigned short time, int animat
 void LoadPaletteFromBuffer(PaletteBuffer *palette, unsigned char *data, int);
 int GetPaletteIndexForTarget(int target);
 void ShowNineVoltStreet(NineVoltStage *stage);
-void SetAnimationIfChanged(SpriteImage *image, int animation);
+void SetSpriteAnimationIfChanged(SpriteImage *image, int animation);
 }
 
 /* onLost (slot 59): 9-Volt lands on his board again, but the ground opens
@@ -112,5 +112,5 @@ extern "C" void NineVoltStage_OnLost(NineVoltStage *stage) {
   PushShownMotionKeyframe(&stage->eyes.motion, NINE_VOLT_TICKS(74), NINE_VOLT_ANIM_EYES, 121, 184,
                           MOTION_CURVE_EASE_IN);
   stage->eyes.motion.control.loop = 0;
-  SetAnimationIfChanged(stage->block.image, NINE_VOLT_ANIM_BLOCK_USED);
+  SetSpriteAnimationIfChanged(stage->block.image, NINE_VOLT_ANIM_BLOCK_USED);
 }

@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define AnimateEntryCapacityRefund ov012_021e5d78_usa_AnimateEntryCapacityRefund
+#define StepMakerObjectDelete ov012_021e5d78_usa_AnimateEntryCapacityRefund
 #define gMakerArtItem target_021a2ca8
 #define DrawNumber target_02037970
 #define SetMotionReverse target_0200ee2c
@@ -16,6 +16,7 @@
 #define RefreshMakerArtButtons target_021e8460
 #define LayoutMakerAnimationPreviews target_021e896c
 #define gSaveWriteRecord target_021cb850
+#define gWorkCreation target_021b5d24
 #define gMainBg1 target_021a0ae4
 #define gMakerObject target_021a2c98
 #define CountArtBlocks target_02031200
@@ -24,7 +25,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 extern "C" {
 extern u8 *gSaveWriteRecord;
-extern u8 target_021b5d24[], gSaveManagerHigh[], gMainBg1[],
+extern u8 gWorkCreation[], gSaveManagerHigh[], gMainBg1[],
     gBgLayers[];
 extern int gMakerObject, gMakerArtItem;
 u16 GetFreeObjectTileCount(u8 *), CountObjectArtBlocks(u8 *, int);
@@ -36,7 +37,11 @@ void PlaySoundEffect(u8 *, int), CopyTilemap(u8 *, int, int, u8 *),
     LayoutMakerAnimationPreviews(u8 *, int, int), SetMotionReverse(u8 *, int);
 }
 
-extern "C" int AnimateEntryCapacityRefund(u8 *scene,
+/* Step of deleting an object: counts the free capacity up by the object's
+ * blocks in a window "points + blocks = sum", with a tick for every other
+ * one, and half a second after the count deletes the art. Returns 1 then, 0
+ * before. */
+extern "C" int StepMakerObjectDelete(u8 *scene,
                                                              u8 *animation) {
   int amount;
   u8 **owner = (u8 **)(gSaveManagerHigh + 0xb2c);

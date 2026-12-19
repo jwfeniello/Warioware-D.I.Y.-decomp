@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CopyRecordPreviewTiles main_02042790_usa_m2c_sweep_sp2p4_byte
+#define ShowCasePreview main_02042790_usa_m2c_sweep_sp2p4_byte
 #define CopyClampedBufferRange target_01ff8488
 #define QueueCanvasToVram target_01ff87cc
 #define IsCreationHeaderValid target_0202da58
@@ -16,7 +16,7 @@ typedef unsigned char u8;
 s32 IsCreationHeaderValid();
 s32 GetGamePreview();
 
-void CopyRecordPreviewTiles(void *arg0, s32 arg1) {
+void ShowCasePreview(void *arg0, s32 arg1) {
     if (arg1 == 0) {
         return;
     }

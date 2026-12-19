@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitMicSampling main_02017760_usa_InitSampleBuffer
 #define SetMicAmpSetting target_02017858
-#define FreeSampleBuffer target_02017828
+#define FreeMicSampling target_02017828
 #define AllocWithFlags target_02002730
 #define DC_FlushRange target_02093e28
 /* NAMES END */
@@ -22,7 +22,7 @@ struct Mic {
   void *fullArgument;    /* 0x28 */
 };
 extern "C" {
-void FreeSampleBuffer(Mic *);
+void FreeMicSampling(Mic *);
 void *AllocWithFlags(unsigned, int);
 void DC_FlushRange(void *, unsigned);
 void SetMicAmpSetting(Mic *, void *amp);
@@ -42,7 +42,7 @@ void SetMicAmpSetting(Mic *, void *amp);
  * MICAutoParam. Sampling starts with FlushAndStartDmaTransfer. */
 extern "C" void InitMicSampling(Mic *mic, unsigned rateHz, unsigned durationMs,
                                  unsigned type, void *amp) {
-  FreeSampleBuffer(mic);
+  FreeMicSampling(mic);
   unsigned bytes;
   switch (type) {
   case MIC_TYPE_8BIT:

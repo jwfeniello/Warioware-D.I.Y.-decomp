@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ghiPostCleanupState main_0205ada4_usa_refined
 #define ArrayLength target_0204f800
 #define ArrayNth target_0204f808
 #define ArrayFree target_0204f7b8
@@ -15,7 +16,7 @@ void ArrayFree(s32 *);
 void target_0205a620(s32 *);
 void target_0205ac24(void *);
 
-void main_0205ada4_usa_refined(void *arg0) {
+void ghiPostCleanupState(void *arg0) {
     s32 *temp_r0;
     s32 *temp_r0_3;
     s32 var_r4;

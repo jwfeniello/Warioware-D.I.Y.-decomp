@@ -1,29 +1,27 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ScriptCmdIfRecordDrag main_0204a560_usa_BranchOnSceneValue
-#define gTypeInfoCRTEditor target_020c2840
 #define gScriptCommand target_021cc998
 #define ReadScriptBoolean target_0204c52c
 #define ReadScriptU8 target_0204c6d4
-#define DynamicCast target_020b6384
-#define gTypeInfoCDisplayObject target_020c0544
+#define gTypeInfoCRTEditor target_020c2840
 #define JumpToScriptLabel target_02034f04
 #define gTutorialScript target_021cc990
 /* NAMES END */
-#include "generated/script_command.h"
+#include "wwdiy/music_editor.h"
+#include "wwdiy/script_commands.h"
 
-extern "C" u8 gTypeInfoCRTEditor[];
-
-extern "C" int ScriptCmdIfRecordDrag(u8 *script) {
+/* SCRIPT_OP_IF_RECORD_DRAG: in the record editor (CRTEditor), jumps to a label
+ * while the player drags a bar of music, or while not. Operands: [expected],
+ * label. */
+extern "C" int ScriptCmdIfRecordDrag(EventProc *proc) {
   u8 *command = (u8 *)&gScriptCommand;
   u8 expected = 0, label = 0;
-  ReadScriptBoolean(script, &expected, command + 4);
-  ReadScriptU8(script, &label, command + 12);
-  if (label != 255) {
-    u8 *object = *(u8 **)(script + 8);
-    if (object)
-      object = DynamicCast(object, gTypeInfoCDisplayObject, gTypeInfoCRTEditor, -1);
-    if (object && expected == (object[0x22456] || object[0x22457])) {
-      JumpToScriptLabel(gTutorialScript, label, 0);
+  ReadScriptBoolean(proc, &expected, SCRIPT_OPERAND(command, 0));
+  ReadScriptU8(proc, &label, SCRIPT_OPERAND(command, 1));
+  if (label != EVENT_SCRIPT_NO_LABEL) {
+    SCENE_AS(ArrangementScene, editor, proc, gTypeInfoCRTEditor);
+    if (editor && expected == (editor->barDragActive || editor->endDragActive)) {
+      JumpToScriptLabel(&gTutorialScript, label, 0);
       return 0;
     }
   }

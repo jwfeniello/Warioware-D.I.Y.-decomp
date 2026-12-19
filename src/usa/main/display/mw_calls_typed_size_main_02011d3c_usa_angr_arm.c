@@ -5,12 +5,13 @@
 #define GetDisplayChild target_0201168c
 #define SetEntryAnimation target_02011960
 #define gTypeInfoCDisplayObject target_020c0544
+#define typeinfo_CDisplayButton target_020c0594
 /* NAMES END */
 #include "wwdiy/display.h"
 
 /* RTTI of CDisplayObject and CDisplayButton (__dynamic_cast arguments). */
 #define gDisplayObjectTypeInfo gTypeInfoCDisplayObject
-#define gDisplayButtonTypeInfo target_020c0594
+#define gDisplayButtonTypeInfo typeinfo_CDisplayButton
 
 extern int ResetNodeAndUpdate(void *frameTimer);
 extern DisplayButton *DynamicCast(void *object, void *fromType, void *toType, int flags);

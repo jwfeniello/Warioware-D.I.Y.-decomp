@@ -65,6 +65,8 @@ inline int angleFromRadians(int radians) {
   return Divide(radians << 15, FX_PI);
 }
 
+// Draft, not matching yet. Runs the actions of rule `ruleIndex` of object
+// `objectId`, in order; see the head of this file.
 extern "C" void ExecuteMicrogameRuleActions(u8 *bytes,
                                                               int objectId,
                                                               int ruleIndex) {

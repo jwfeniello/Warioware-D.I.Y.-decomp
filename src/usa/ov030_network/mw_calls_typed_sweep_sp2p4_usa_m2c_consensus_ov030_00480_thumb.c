@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define AOSS_Memcpy ov030_02224ea4_usa_m2c_consensus_sweep_sp2p4_natural
 #define MemCopyAsm target_020956d8
 /* NAMES END */
 typedef unsigned int u32;
@@ -7,7 +8,7 @@ typedef unsigned char u8;
 
 void MemCopyAsm(void *, u32, u32);
 
-void ov030_02224ea4_usa_m2c_consensus_sweep_sp2p4_natural(u8 *arg0, u8 *arg1, s32 arg2) {
+void AOSS_Memcpy(u8 *arg0, u8 *arg1, s32 arg2) {
     MemCopyAsm(arg1, (u32) arg0, (u32) arg2);
 }
 

@@ -1,12 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReleaseSongArrangementResources ov018_021eeb3c_usa_embedded_dispatch
-#define ReleaseTileBuffer target_02008dec
+#define ReleaseTilemapCells target_02008dec
 #define gMessageBank target_021a2760
 #define FreeMessageBank target_0200c390
 #define FreeHeapLocked target_0200274c
 #define ReleaseImageBuffer target_01ff8364
 #define DestroySceneWidgetResources target_02035ad4
-#define SetBgLayersVisibility_021f4430 target_021f4430
+#define FadeArrangementVoices target_021f4430
 /* NAMES END */
 typedef unsigned int u32;
 typedef unsigned char u8;
@@ -15,10 +15,10 @@ typedef unsigned char u8;
 extern u8 gMessageBank[];
 extern "C" void ReleaseImageBuffer(...);
 extern "C" void FreeHeapLocked(...);
-extern "C" void ReleaseTileBuffer(...);
+extern "C" void ReleaseTilemapCells(...);
 extern "C" void FreeMessageBank(...);
 extern "C" void DestroySceneWidgetResources(...);
-extern "C" void SetBgLayersVisibility_021f4430(...);
+extern "C" void FadeArrangementVoices(...);
 
 /* The widget list object at 0x38 (vtable38); only slot 9 is called. */
 struct DispatchSlot9 {
@@ -45,15 +45,15 @@ struct DispatchSlot9 {
  * texture blocks, and message banks 22, 23 and 19. */
 extern "C" void ReleaseSongArrangementResources(ArrangementScene *scene)
 {
-  SetBgLayersVisibility_021f4430(scene, 16);
+  FadeArrangementVoices(scene, 16);
   DestroySceneWidgetResources(scene);
   ReleaseImageBuffer(scene->image24D8);
-  ReleaseTileBuffer(&scene->images[0]);
-  ReleaseTileBuffer(&scene->images[1]);
-  ReleaseTileBuffer(&scene->images[2]);
-  ReleaseTileBuffer(&scene->images[3]);
-  ReleaseTileBuffer(&scene->images[4]);
-  ReleaseTileBuffer(&scene->images[5]);
+  ReleaseTilemapCells(&scene->images[0]);
+  ReleaseTilemapCells(&scene->images[1]);
+  ReleaseTilemapCells(&scene->images[2]);
+  ReleaseTilemapCells(&scene->images[3]);
+  ReleaseTilemapCells(&scene->images[4]);
+  ReleaseTilemapCells(&scene->images[5]);
   ((DispatchSlot9 *)&scene->vtable38)->method_9();
   if (scene->paletteHandle != 0) {
     FreeHeapLocked(scene->paletteHandle);

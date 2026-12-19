@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartPlayOpening ov020_021e3108_usa_ConfigureSceneDisplay
-#define SetupBgWithResource target_02008fc8
+#define CopyTilemapCellRange target_02008fc8
 #define GetPaletteIndexForTarget target_02007eb0
 #define SetTilemapFormatAndSize target_02008ddc
 #define FillTilemapRange target_02008e20
@@ -13,7 +13,7 @@ extern "C" {
 int GetPaletteIndexForTarget(int flags);
 int SetTilemapFormatAndSize(BgLayer *, int, int);
 void QueueCanvasToVram(CanvasSurface *, int, int), FillTilemapRange(BgLayer *, int),
-    SetupBgWithResource(BgLayer *, int, void *, int, int), StartPlayIntro(MicrogamePlay *);
+    CopyTilemapCellRange(BgLayer *, int, void *, int, int), StartPlayIntro(MicrogamePlay *);
 }
 
 /* How the set intro sets up the screens: ScreenSettings.unknown14 and
@@ -49,10 +49,10 @@ extern "C" void StartPlayOpening(MicrogamePlay *play) {
     QueueCanvasToVram(&play->surfaces[2], GRAPHICS_MAIN_ENGINE | GRAPHICS_SUB_ENGINE | GRAPHICS_BG, 0);
     FillTilemapRange(gBgLayers, 0);
     FillTilemapRange(&gSubBg0, 0);
-    SetupBgWithResource(gBgLayers, 0, play->bgResources[2], 1920, 1536);
-    SetupBgWithResource(gBgLayers, 2176, play->bgResources[2], 0, 1920);
-    SetupBgWithResource(&gSubBg0, 0, play->bgResources[2], 384, 1536);
-    SetupBgWithResource(&gSubBg0, 3712, play->bgResources[2], 0, 384);
+    CopyTilemapCellRange(gBgLayers, 0, play->bgResources[2], 1920, 1536);
+    CopyTilemapCellRange(gBgLayers, 2176, play->bgResources[2], 0, 1920);
+    CopyTilemapCellRange(&gSubBg0, 0, play->bgResources[2], 384, 1536);
+    CopyTilemapCellRange(&gSubBg0, 3712, play->bgResources[2], 0, 384);
   } else {
     StartPlayIntro(play);
   }

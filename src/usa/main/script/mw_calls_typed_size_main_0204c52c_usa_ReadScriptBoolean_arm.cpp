@@ -3,35 +3,38 @@
 #define GetScriptVariableSlot target_02048db8
 #define gTutorialScript target_021cc990
 /* NAMES END */
-#include "generated/script_command.h"
+#include "wwdiy/script_commands.h"
 
-extern "C" u8 ReadScriptBoolean(u8 *context, u8 *destination,
-                                                  const ScriptValue *operand) {
+/* Reads a script command's operand as a boolean: stores 0 or 1 in *value and
+ * returns it. A variable operand is looked up and read in turn; a missing or
+ * unused one leaves *value, where the caller has put the default. */
+extern "C" u8 ReadScriptBoolean(EventProc *proc, u8 *value,
+                                const EventScriptOperand *operand) {
   if (!operand)
-    return *destination;
+    return *value;
   switch (operand->kind) {
-  case 0:
-    *destination = operand->data.integer != 0;
+  case EVENT_OPERAND_INT:
+    *value = operand->data.word != 0;
     break;
-  case 1:
-    *destination = operand->data.integer != 0;
+  case EVENT_OPERAND_INT_1:
+    *value = operand->data.word != 0;
     break;
-  case 2:
-    *destination = operand->data.half != 0;
+  case EVENT_OPERAND_SHORT:
+    *value = operand->data.half != 0;
     break;
-  case 3:
-    *destination = operand->data.character != 0;
+  case EVENT_OPERAND_CHAR:
+    *value = operand->data.signedByte != 0;
     break;
-  case 4:
-    *destination = operand->data.byte;
+  case EVENT_OPERAND_BYTE:
+    *value = operand->data.unsignedByte;
     break;
-  case 6: {
-    int index = operand->data.character;
-    if (index >= 0 && index < 8)
-      target_0204c52c(context, destination,
-                      GetScriptVariableSlot(gTutorialScript, (u8)index));
+  case EVENT_OPERAND_VARIABLE: {
+    int index = operand->data.signedByte;
+    if (index >= 0 && index < EVENT_SCRIPT_VARIABLES)
+      target_0204c52c(proc, value,
+                      GetScriptVariableSlot(&gTutorialScript, (u8)index));
     break;
   }
   }
-  return *destination;
+  return *value;
 }

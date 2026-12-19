@@ -18,7 +18,7 @@
 #define RequestSceneMode target_02002298
 #define ReturnToPreviousScene target_020022b0
 #define PlayMusicOnce target_02005f30
-#define ResetMenuSoundState target_02005f8c
+#define StopMusic target_02005f8c
 #define LoadScreenSoundGroup target_0200604c
 #define CancelPromptWindow target_020387d4
 #define UnloadEventScene target_0204e794
@@ -30,7 +30,7 @@ void ReplaceSceneMode(void *manager, int mode);
 void RequestSceneMode(void *manager, int mode);
 void ReturnToPreviousScene(void *manager);
 void PlayMusicOnce(SoundSystem *, int music);
-void ResetMenuSoundState(SoundSystem *, int frames);
+void StopMusic(SoundSystem *, int frames);
 void LoadScreenSoundGroup(SoundSystem *, int group);
 void SetEntryAnimation(MenuSprite *, int animation, int frame);
 void CancelPromptWindow();
@@ -89,7 +89,7 @@ void UnloadEventSceneSlot(void) {
 
 /* Virtual slot 14 of the tutorial stage: stops its music in 16 frames. */
 void StopEventMusic(void) {
-    ResetMenuSoundState(&gSound, MUSIC_STOP_FRAMES);
+    StopMusic(&gSound, MUSIC_STOP_FRAMES);
 }
 
 /* Virtual slot 2 of the tutorial stage: load. */

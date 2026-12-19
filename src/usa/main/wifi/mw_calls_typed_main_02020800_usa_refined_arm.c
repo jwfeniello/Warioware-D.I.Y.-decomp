@@ -3,7 +3,7 @@
 #define FailMpStep target_0201ef1c
 #define RaiseMpError target_0201ef74
 #define CompleteMpStep target_0201eef0
-#define CloseConnectionSlot target_0201f2f0
+#define SetMpOwnConnection target_0201f2f0
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -18,7 +18,7 @@ typedef s32 M2C_UNK;
 M2C_UNK CompleteMpStep();
 M2C_UNK FailMpStep();
 M2C_UNK RaiseMpError();
-M2C_UNK CloseConnectionSlot();
+M2C_UNK SetMpOwnConnection();
 
 /* WM_StartMP callback of the wireless channel on the parent side
  * (MPEND_IND is the parent's end-of-sequence state). MP_START completes
@@ -36,7 +36,7 @@ void HandleParentStartMPEvent(void *channel, TransferWmMPResult *result) {
     switch (state) {
     case TRANSFER_WM_STATE_MP_START:
         CompleteMpStep(channel, CHANNEL_EVENT_PARENT_MP);
-        CloseConnectionSlot(channel, 1);
+        SetMpOwnConnection(channel, 1);
         return;
     case TRANSFER_WM_STATE_MPEND_IND:
         return;

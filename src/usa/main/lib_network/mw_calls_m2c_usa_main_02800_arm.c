@@ -1,6 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define strcmp target_020ab570
 #define gsifree target_0205122c
+#define ProcessIncomingReplies target_02073340
+#define QueueNextQueries target_02073564
+#define sb_server_StringHash_02073ec0 target_02073ec0
 #define OperatorDelete_020b1754 target_020b1754
 /* NAMES END */
 typedef unsigned int u32;
@@ -11,10 +14,10 @@ typedef s32 M2C_UNK;
 
  gsifree();
  target_02072db8();
- target_02073340();
+ ProcessIncomingReplies();
  target_020734d4();
- target_02073564();
- target_02073ec0();
+ QueueNextQueries();
+ sb_server_StringHash_02073ec0();
  OperatorDelete_020b1754();
 extern M2C_UNK target_020c6b8c;
 s32 strcmp();
@@ -35,17 +38,17 @@ void main_02073648_usa_m2c(s32 *arg0) {
 }
 
 void main_02073624_usa_m2c(s32 *arg0) {
-    target_02073ec0(*arg0);
+    sb_server_StringHash_02073ec0(*arg0);
 }
 
 void main_020735a4_usa_m2c(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x10) == 0) {
         return;
     }
-    target_02073340(arg0, 0);
+    ProcessIncomingReplies(arg0, 0);
     target_020734d4(arg0);
     if ((s32) M2C_FIELD(arg0, s32 *, 0x1C) > 0) {
-        target_02073564(arg0);
+        QueueNextQueries(arg0);
     }
     if (M2C_FIELD(arg0, s32 *, 0x10) != 0) {
         return;

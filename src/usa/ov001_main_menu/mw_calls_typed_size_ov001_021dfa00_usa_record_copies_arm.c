@@ -2,7 +2,7 @@
 #define ScrollMainMenuPicture ov001_021dfa00_usa_record_copies
 #define gNoCallback target_020bfc00
 #define QueueCanvasToVram target_01ff87cc
-#define LoadTileResourceAt target_02008fac
+#define CopyWholeTilemap target_02008fac
 #define PlayMotionWithCallback target_0200ee5c
 #define gScreens target_020c94f4
 #define gSubBg1 target_021a0b34
@@ -17,7 +17,7 @@ extern SceneCallback gNoCallback;
 extern SceneCallback gMainMenuCallbacks[];
 extern s32 gMainMenuSelection;
 void QueueCanvasToVram();
-void LoadTileResourceAt();
+void CopyWholeTilemap();
 void PlayMotionWithCallback();
 
 /* The sub screen's BG1 x scroll, which the picture scroll advances. */
@@ -45,7 +45,7 @@ void ScrollMainMenuPicture(MainMenu *menu, SceneSprite *button) {
       option = (s32)menu->previousSelection;
     }
     QueueCanvasToVram(&menu->pictures[option], GRAPHICS_SUB_ENGINE | GRAPHICS_BG | 1, 0);
-    LoadTileResourceAt(&gSubBg1, 0, &menu->pictureTilemaps[option]);
+    CopyWholeTilemap(&gSubBg1, 0, &menu->pictureTilemaps[option]);
     menu->pictureLoaded = 1;
     menu->pictureSpeed = MAIN_MENU_PICTURE_SPEED;
   }

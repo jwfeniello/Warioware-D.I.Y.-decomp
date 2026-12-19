@@ -13,6 +13,9 @@ extern Callback target_0220c774[];
 extern Callback target_0220c8f4[];
 }
 
+/* Static initializer of the overlay: stores the handlers of the song
+ * generator's buttons in their layout records, from the generator's handler
+ * table. */
 extern "C" void __sinit_ov018_02207708() {
   target_0220c574[3] = gNoCallback[0];
   target_0220c634[3] = target_0220c3dc[22];

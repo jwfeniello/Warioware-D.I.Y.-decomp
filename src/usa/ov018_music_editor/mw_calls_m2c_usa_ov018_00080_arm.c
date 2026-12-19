@@ -4,7 +4,7 @@
 #define ChangeSceneAndSetFlag ov018_021e9718_usa_m2c
 #define ReturnToPreviousScene target_020022b0
 #define RequestSceneMode target_02002298
-#define AnimatePromptTextFromTable target_02037cf8
+#define ShowTimedButtonHint target_02037cf8
 #define gMusicEditTrack target_021a2c48
 /* NAMES END */
 typedef unsigned int u32;
@@ -14,7 +14,7 @@ typedef signed char s8;
 
  RequestSceneMode();
  ReturnToPreviousScene();
- AnimatePromptTextFromTable();
+ ShowTimedButtonHint();
 extern s32 gMusicEditTrack; /* 0-3 melodic, 4 rhythm */
 extern s8 target_021a2b75;
 
@@ -28,7 +28,7 @@ void OpenPromptWithModeFlag_021e77bc(NoteEditor *editor, MusicWidget *widget) {
     } else {
         entry = 0;
     }
-    AnimatePromptTextFromTable(editor, widget, entry, 0);
+    ShowTimedButtonHint(editor, widget, entry, 0);
 }
 
 /* Calls ReturnToPreviousScene on the scene manager. */

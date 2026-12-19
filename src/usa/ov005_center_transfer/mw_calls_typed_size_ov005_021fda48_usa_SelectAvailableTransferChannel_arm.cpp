@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectPartner ov005_021fda48_usa_SelectAvailableTransferChannel
 #define gMpMgr target_021a2b34
-#define CopyChannelPeerRecord target_0201dffc
+#define ChooseMpParent target_0201dffc
 #define SelectControl target_02201b00
 /* NAMES END */
 #include "wwdiy/center_exchange.h"
@@ -13,7 +13,7 @@ typedef void (Listener::*Callback)();
 extern "C" {
 extern unsigned char *gMpMgr;
 extern Callback gStep203UnselectPartners;
-int CopyChannelPeerRecord(unsigned char *session, int host); /* sets MpMgr.chosenParent */
+int ChooseMpParent(unsigned char *session, int host); /* sets MpMgr.chosenParent */
 void SelectControl(CenterScene *, MenuSprite *, Callback);
 }
 
@@ -23,7 +23,7 @@ extern "C" void SelectPartner(CenterScene *scene, MenuSprite *touched) {
   int found = 0;
   for (unsigned i = 0; i <= 2; i++) {
     if (touched == scene->friendChoices + i) {
-      if (CopyChannelPeerRecord(gMpMgr, i)) {
+      if (ChooseMpParent(gMpMgr, i)) {
         scene->partnerRow = i;
         found = 1;
       }

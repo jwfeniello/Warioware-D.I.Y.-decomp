@@ -48,7 +48,7 @@ void InitSoundStreamHeapAndThread(SoundSystem *sound)
   NNS_SndArcPlayerSetup(0);
   IsIdle(0, (s32) sound->heap);
   NNS_SndHeapSaveState((s32 *) sound->heap);
-  StartSoundStreamThread(sound->streamThread, 0x1000, 0U);
+  StartSoundStreamThread(sound->streamBuffer, 0x1000, 0U);
   sound->fadingOut = 0;
   sound->musicStarted = 0;
   sound->volume = SOUND_MAX_VOLUME;

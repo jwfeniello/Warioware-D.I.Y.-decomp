@@ -2,7 +2,7 @@
 #define LoadEditorObjectPosition ov019_022008d0_usa_LoadEditorObjectPosition
 #define ReadSignedRuleBits target_0202d6f8
 #define ReadRuleBits target_0202d690
-#define ClampUnsigned_021e389c target_021e389c
+#define ClampRuleValue target_021e389c
 #define SetControlVisibility target_0200ea20
 #define gSaveWriteRecord target_021cb850
 #define GetObjectSize target_02030fec
@@ -15,7 +15,7 @@
 #define GetMessageString target_0200c3cc
 #define ShowSlidingEditorControl_022032e4 target_022032e4
 #define DrawPromptTextLayer target_02038ca0
-#define ResetEditorPanelControlVisibility target_021fc9c0
+#define ShowEditorQuestionButtons target_021fc9c0
 #define RestartMicrogameRuntime target_01ff9d5c
 #define ShowSetupStagePreview target_02203a44
 #define QueueTileLayerUpload target_020168f8
@@ -30,14 +30,14 @@ extern "C" {
 extern u8 *gSaveWriteRecord;  /* CurrentGame: the game being edited */
 extern u8 gMessageBank[];
 extern MemberCallbackRecord gNoCallback;  /* the empty callback */
-int ReadRuleBits(const void *bits, int start, int width), ClampUnsigned_021e389c(int, int, int),
+int ReadRuleBits(const void *bits, int start, int width), ClampRuleValue(int, int, int),
     ReadSignedRuleBits(const void *bits, int start, int width), GetMessageString(u8 *, int),
     /* Probably IsRuleItemLocked (renames file): 1 when the item may not be edited. */
     target_02206510(MicrogameEditor *, int object, int rule, int item);
 void SetControlVisibility(void *, int),
     ShowSlidingEditorControl_022032e4(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
     DrawPromptTextLayer(MicrogameEditor *, u8 *image, int text),
-    ResetEditorPanelControlVisibility(MicrogameEditor *);
+    ShowEditorQuestionButtons(MicrogameEditor *);
 void RestartMicrogameRuntime(MicrogameRuntime *), ShowSetupStagePreview(MicrogameEditor *),
     QueueTileLayerUpload(u8 *tileGraphic),
     LoadEditorRegionTilemap_021f81ac(MicrogameEditor *, int);
@@ -103,7 +103,7 @@ extern "C" void LoadEditorObjectPosition(MicrogameEditor *editor, int refresh) {
       editor->areaTop = editor->runtime.objects[editor->object].y / 4096;
       break;
     case EDITOR_GO_TARGET_POINT:
-      switch (ClampUnsigned_021e389c(ReadRuleBits(ACTION(editor), 8, 2), 0, 1)) {
+      switch (ClampRuleValue(ReadRuleBits(ACTION(editor), 8, 2), 0, 1)) {
       case 0:
         editor->areaLeft = editor->runtime.objects[editor->object].x / 4096;
         editor->areaTop = editor->runtime.objects[editor->object].y / 4096;
@@ -165,16 +165,16 @@ extern "C" void LoadEditorObjectPosition(MicrogameEditor *editor, int refresh) {
   other = -1;
   switch (editor->state.current) {
   case EDITOR_START_ATTACH_POINT:
-    other = ClampUnsigned_021e389c(ReadRuleBits(ACTION(editor), 13, 4), 0, 14);
+    other = ClampRuleValue(ReadRuleBits(ACTION(editor), 13, 4), 0, 14);
     break;
   case EDITOR_JUMP_OBJECT_POINT:
-    other = ClampUnsigned_021e389c(ReadRuleBits(ACTION(editor), 18, 4), 0, 14);
+    other = ClampRuleValue(ReadRuleBits(ACTION(editor), 18, 4), 0, 14);
     break;
   case EDITOR_GO_START_OBJECT_POINT:
-    other = ClampUnsigned_021e389c(ReadRuleBits(ACTION(editor), 12, 4), 0, 14);
+    other = ClampRuleValue(ReadRuleBits(ACTION(editor), 12, 4), 0, 14);
     break;
   case EDITOR_TARGET_OBJECT_POINT:
-    other = ClampUnsigned_021e389c(ReadRuleBits(ACTION(editor), 8, 4), 0, 14);
+    other = ClampRuleValue(ReadRuleBits(ACTION(editor), 8, 4), 0, 14);
     break;
   }
   SetControlVisibility(&editor->positionControls[1], 0);
@@ -224,7 +224,7 @@ extern "C" void LoadEditorObjectPosition(MicrogameEditor *editor, int refresh) {
     break;
   }
   DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, title));
-  ResetEditorPanelControlVisibility(editor);
+  ShowEditorQuestionButtons(editor);
   ((EnabledBit *)&editor->TOOLBAR(9).inputFlags)->enabled = 1;
   ((EnabledBit *)&editor->TOOLBAR(11).inputFlags)->enabled = 1;
   ((EnabledBit *)&editor->TOOLBAR(10).inputFlags)->enabled = 0;

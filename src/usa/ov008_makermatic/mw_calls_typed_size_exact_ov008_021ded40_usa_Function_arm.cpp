@@ -9,7 +9,7 @@
 #define gNoCallback target_020bfc00
 #define IsCreationHeaderValid target_0202da58
 #define LoadWholeCreation target_0202be60
-#define SetPairSlotEntry target_0202a3dc
+#define SetMakerSlotEntry target_0202a3dc
 #define AdoptMakerSlotCreations target_021e3578
 #define gSaveWorkBuffer target_021a5d24
 #define gMessageBank target_021a2760
@@ -45,7 +45,7 @@ s32 IsSaveFlag2Clear(void);
 void PlayMusicOnce(u8 *, s32);
 void SetUpMakerMaticScreen(MakerMatic *);
 s32 GetShelfSlotEntry(SaveManager *, s32, s32);
-void SetPairSlotEntry(SaveManager *, s32, s32, s32);
+void SetMakerSlotEntry(SaveManager *, s32, s32, s32);
 void ClearCreationHeader(u8 *);
 void PlaySoundEffect(u8 *, s32);
 void AdoptMakerSlotCreations(MakerMatic *);
@@ -107,11 +107,11 @@ extern "C" void ReenterMakerMatic(MakerMatic *scene)
         switch (HIGH_LOAD_SOURCE) {
         case IMPORT_FROM_SAVE: {
             s32 entry = GetShelfSlotEntry(manager, gMakerMaticKind, manager->loadIndex);
-            SetPairSlotEntry(manager, gMakerMaticKind, gMakerMaticSlot, entry);
+            SetMakerSlotEntry(manager, gMakerMaticKind, gMakerMaticSlot, entry);
             break;
         }
         case IMPORT_BUILTIN:
-            SetPairSlotEntry(manager, gMakerMaticKind, gMakerMaticSlot,
+            SetMakerSlotEntry(manager, gMakerMaticKind, gMakerMaticSlot,
                                   (u16)((manager->loadIndex + 1) | SLOT_BUILTIN));
             break;
         }

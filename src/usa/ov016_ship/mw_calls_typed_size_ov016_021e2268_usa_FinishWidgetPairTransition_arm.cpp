@@ -1,11 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FinishShipTruck ov016_021e2268_usa_FinishWidgetPairTransition
 #define gNoCallback target_020bfc00
-#define ResetMenuSoundState target_02005f8c
+#define StopMusic target_02005f8c
 #define gEditLock target_021a2c24
 #define gSound target_020ca010
 #define StartDisplayFade target_02012198
-#define StartWidgetPulseAnimation target_021e2cb0
+#define ShakeShipTruckPart target_021e2cb0
 #define StartMotionDelay target_0200f274
 #define MoveDisplayObjectBy target_0200efac
 #define PlaySoundEffect target_02005ba4
@@ -15,10 +15,10 @@ extern "C" {
 extern SceneCallback gShipCallbacks[], gNoCallback;
 extern int gEditLock;
 extern unsigned char target_0219f010[];
-extern unsigned char gSound[];  /* the menu music (ResetMenuSoundState) */
-void StartWidgetPulseAnimation(ShipScreen *, ShipSprite *), StartMotionDelay(void *, int),
+extern unsigned char gSound[];  /* the menu music (StopMusic) */
+void ShakeShipTruckPart(ShipScreen *, ShipSprite *), StartMotionDelay(void *, int),
     MoveDisplayObjectBy(ShipList *, int, int, int, int), PlaySoundEffect(unsigned char *, int),
-    StartDisplayFade(SceneFade *, int, int, int, int), ResetMenuSoundState(unsigned char *, int);
+    StartDisplayFade(SceneFade *, int, int, int, int), StopMusic(unsigned char *, int);
 }
 
 /* SHIP_CB_TRUCK_GONE, the control's `done`: fades out; then a lesson
@@ -36,5 +36,5 @@ extern "C" void FinishShipTruck(ShipScreen *ship, ShipList *control) {
   }
   *(int *)(target_0219f010 + 0xd8) = 0;
   target_0219f010[0xd3] = 0;
-  ResetMenuSoundState(gSound, 16);
+  StopMusic(gSound, 16);
 }

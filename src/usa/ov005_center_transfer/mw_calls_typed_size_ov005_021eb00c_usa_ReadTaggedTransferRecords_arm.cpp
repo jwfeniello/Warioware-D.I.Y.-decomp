@@ -3,7 +3,10 @@
 #define MatchesFilePattern target_021deaa8
 #define ParseNumberText target_021dea28
 #define MemCopyAsm target_020956d8
-#define GetTransferContext_020263b8 target_020263b8
+#define str_WH000_000_0000_00_00 target_02203bb0
+#define str_FH000_000_0000_00_00 target_02203bc8
+#define str_TH000_000_0000_00_00_0000_00_00 target_02203bf8
+#define GetTransferHolder target_020263b8
 #define IsFileStartReached target_022015a0
 #define IsFileEndNotPassed target_022016b0
 #define SetWeeklyGameCount target_021f0938
@@ -16,8 +19,8 @@ extern "C" {
 extern unsigned char *gCenterWork;
 /* "WH000_000_0000-00-00", "FH000_000_0000-00-00" and
  * "TH000_000_0000-00-00_0000-00-00" */
-extern unsigned char target_02203bb0[], target_02203bc8[], target_02203bf8[];
-int GetTransferContext_020263b8(), MatchesFilePattern(CenterNdFile *, unsigned char *pattern),
+extern unsigned char str_WH000_000_0000_00_00[], str_FH000_000_0000_00_00[], str_TH000_000_0000_00_00_0000_00_00[];
+int GetTransferHolder(), MatchesFilePattern(CenterNdFile *, unsigned char *pattern),
     ParseNumberText(char *text), IsFileStartReached(CenterScene *, CenterNdFile *),
     IsFileEndNotPassed(CenterScene *, CenterNdFile *);
 void MemCopyAsm(CenterNdFile *source, CenterNdFile *destination, int size),
@@ -40,26 +43,26 @@ void MemCopyAsm(CenterNdFile *source, CenterNdFile *destination, int size),
  * winners of a theme, which have to be on sale today. The name also gives
  * the number of games. */
 extern "C" void SortListFiles(CenterScene *scene) {
-  GetTransferContext_020263b8();
+  GetTransferHolder();
   int count = LIST_FILE_COUNT;
   int themes = 0;
   for (int i = 0; i < count; i++) {
     CenterNdFile *file = LIST_FILES + i;
     switch ((signed char)file->name[0]) {
     case 'W':
-      if (MatchesFilePattern(file, target_02203bb0)) {
+      if (MatchesFilePattern(file, str_WH000_000_0000_00_00)) {
         MemCopyAsm(file, WEEKLY_FILE, sizeof(CenterNdFile));
         SetWeeklyGameCount(scene, ParseNumberText(GAME_COUNT_TEXT(WEEKLY_FILE)));
       }
       break;
     case 'F':
-      if (MatchesFilePattern(file, target_02203bc8)) {
+      if (MatchesFilePattern(file, str_FH000_000_0000_00_00)) {
         MemCopyAsm(file, BIG_NAME_FILE, sizeof(CenterNdFile));
         SetBigNameGameCount(scene, ParseNumberText(GAME_COUNT_TEXT(BIG_NAME_FILE)));
       }
       break;
     case 'T':
-      if (themes < CENTER_THEMES && MatchesFilePattern(file, target_02203bf8) &&
+      if (themes < CENTER_THEMES && MatchesFilePattern(file, str_TH000_000_0000_00_00_0000_00_00) &&
           IsFileStartReached(scene, file) && IsFileEndNotPassed(scene, file)) {
         MemCopyAsm(file, THEME_FILES + themes, sizeof(CenterNdFile));
         SetThemeGameCount(scene, themes, ParseNumberText(GAME_COUNT_TEXT(THEME_FILES + themes)));

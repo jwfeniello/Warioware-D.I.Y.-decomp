@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ClearTransferState main_0202570c_usa_m2c_stackargs_sweep_sp2p4_natural
-#define SetWorkerBusyFlagChecked main_020257b8_usa_m2c_stackargs_sweep_sp2p4_natural
+#define OnNdCallDone main_0202570c_usa_m2c_stackargs_sweep_sp2p4_natural
+#define OnNdCleanupDone main_020257b8_usa_m2c_stackargs_sweep_sp2p4_natural
 #define TransferAssertFailed target_02020b8c
 #define gTransferWorkerHolder target_021a2b38
 /* NAMES END */
@@ -14,7 +14,7 @@ typedef unsigned char u8;
 extern void **gTransferWorkerHolder;
 void TransferAssertFailed(s32);
 
-void ClearTransferState(s32 arg0, s32 arg1) {
+void OnNdCallDone(s32 arg0, s32 arg1) {
     void *temp_r4;
 
     temp_r4 = *gTransferWorkerHolder;
@@ -44,7 +44,7 @@ void ClearTransferState(s32 arg0, s32 arg1) {
     M2C_FIELD(temp_r4, s32 *, 0xFE4) = arg1;
 }
 
-void SetWorkerBusyFlagChecked(void) {
+void OnNdCleanupDone(void) {
     void *temp_r4;
 
     temp_r4 = *gTransferWorkerHolder;

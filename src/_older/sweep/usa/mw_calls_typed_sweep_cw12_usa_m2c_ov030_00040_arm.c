@@ -1,9 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ConvNetMask ov030_0220ebfc_usa_m2c_sweep_cw12_natural
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 
-s32 ov030_0220ebfc_usa_m2c_sweep_cw12_natural(u8 arg0) {
+s32 ConvNetMask(u8 arg0) {
     s32 temp_r1;
     s32 var_r0;
     u32 var_r3;

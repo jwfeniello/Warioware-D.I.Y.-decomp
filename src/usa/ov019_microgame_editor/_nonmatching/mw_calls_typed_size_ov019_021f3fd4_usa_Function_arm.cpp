@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawConditionDescription ov019_021f3fd4_usa_Function
 #define ReadRuleBits target_0202d690
-#define ClampUnsigned_021e389c target_021e389c
+#define ClampRuleValue target_021e389c
 #define SetMessageArg target_0200c250
 #define ReadSignedRuleBits target_0202d6f8
 #define GetMessageString target_0200c3cc
@@ -23,6 +23,8 @@
 #define HandleTextColorTag target_0200b9d8
 #define DrawRegionPreviewIcon target_02205fc4
 #define gSaveManagerHigh target_021cad24
+#define DrawConditionDescription_data_0220f364 target_0220f364
+#define DrawConditionDescription_data_0220f36c target_0220f36c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -47,7 +49,7 @@ extern "C" void ExpandTextMarkers(TextArgs *args, void *text);
 extern "C" u8 *GetRuleDescriptionMessage(void *self, void *data, u8 kind);
 extern "C" s32 ReadRuleBits(void *data, s32 offset, s32 bits);
 extern "C" s32 ReadSignedRuleBits(void *data, s32 offset, s32 bits);
-extern "C" s32 ClampUnsigned_021e389c(s32 value, s32 min, s32 max);
+extern "C" s32 ClampRuleValue(s32 value, s32 min, s32 max);
 extern "C" void *GetObjectName(void *table, u32 index);
 extern "C" void *GetObjectArtName(void *table, u32 a, s32 b);
 extern "C" s32 GetEditorTimelineScale(void *self);
@@ -62,8 +64,8 @@ extern "C" void ShowDescriptionBalloon(void *self, s32 x, s32 y, s32 kind);
 extern "C" u8 gMessageBank[];
 extern "C" u8 gSaveManagerHigh[];
 extern "C" void *gSaveWriteRecord;
-extern "C" u8 target_0220f364[];  /* "%d-%d" */
-extern "C" u8 target_0220f36c[];  /* "%s" */
+extern "C" u8 DrawConditionDescription_data_0220f364[];  /* "%d-%d" */
+extern "C" u8 DrawConditionDescription_data_0220f36c[];  /* "%s" */
 extern "C" u8 target_021a0a50[];
 
 /* The game being edited and the object picked in it. */
@@ -95,10 +97,10 @@ extern "C" u8 target_021a0a50[];
         if (v_ < GetEditorTimelineScale(scene)) { \
             s32 a_ = ReadSignedRuleBits(condition, bit, 8); \
             s32 b_ = ReadSignedRuleBits(condition, bit, 8); \
-            sprintf(buf, target_0220f364, b_ / 4 + 1, a_ % 4 + 1); \
+            sprintf(buf, DrawConditionDescription_data_0220f364, b_ / 4 + 1, a_ % 4 + 1); \
         } else { \
             u8 *s_ = GetMessageString(gMessageBank, 0x1401a7);  /* "end" */ \
-            sprintf(buf, target_0220f36c, s_); \
+            sprintf(buf, DrawConditionDescription_data_0220f36c, s_); \
         } \
     } while (0)
 
@@ -135,14 +137,14 @@ extern "C" s32 DrawConditionDescription(void *scene, s32 draw, void *condition, 
     SetMessageArg(&args, 0, ending);
     SetMessageArg(&args, 1, subject);
     text = GetRuleDescriptionMessage(scene, condition, color);
-    custom = ClampUnsigned_021e389c(ReadRuleBits(condition, RULE_CONDITION_LOCK_BIT, RULE_LOCK_WIDTH), 0, 2) == RULE_LOCK_DISABLED;
+    custom = ClampRuleValue(ReadRuleBits(condition, RULE_CONDITION_LOCK_BIT, RULE_LOCK_WIDTH), 0, 2) == RULE_LOCK_DISABLED;
     if (custom) {
         text = GetMessageString(gMessageBank, color + 0x1401ab);
     }
 
-    switch (ClampUnsigned_021e389c(ReadRuleBits(condition, RULE_KIND_BIT, 4), 0, 7)) {
+    switch (ClampRuleValue(ReadRuleBits(condition, RULE_KIND_BIT, 4), 0, 7)) {
     case CONDITION_TOUCH:
-        value = ClampUnsigned_021e389c(ReadRuleBits(condition, CONDITION_MODE_BIT, 2), 0, 2);
+        value = ClampRuleValue(ReadRuleBits(condition, CONDITION_MODE_BIT, 2), 0, 2);
         if (value == 0) {
             SetMessageArg(&args, 2, GetObjectName(EDITED_GAME, EDITED_OBJECT(scene)));
         } else if (value != 1) {
@@ -150,7 +152,7 @@ extern "C" s32 DrawConditionDescription(void *scene, s32 draw, void *condition, 
         }
         break;
     case CONDITION_TIME:
-        value = ClampUnsigned_021e389c(ReadRuleBits(condition, CONDITION_MODE_BIT, 8), 0, 2);
+        value = ClampRuleValue(ReadRuleBits(condition, CONDITION_MODE_BIT, 8), 0, 2);
         if (value == 0) {
             if (ReadSignedRuleBits(condition, TIME_START_BIT, 8) == TIME_NOT_SET) {
                 SetMessageArg(&args, 0, gap);
@@ -174,12 +176,12 @@ extern "C" s32 DrawConditionDescription(void *scene, s32 draw, void *condition, 
         break;
     case CONDITION_CONTACT:
         SetMessageArg(&args, 1, GetObjectName(gSaveWriteRecord, EDITED_OBJECT(scene)));
-        value = ClampUnsigned_021e389c(ReadRuleBits(condition, CONDITION_MODE_BIT, 2), 0, 2);
+        value = ClampRuleValue(ReadRuleBits(condition, CONDITION_MODE_BIT, 2), 0, 2);
         if (value == 0 || value == 1) {
-            value = ClampUnsigned_021e389c(ReadRuleBits(condition, CONTACT_CONDITION_SHAPE_BIT, 2), 0, 2);
+            value = ClampRuleValue(ReadRuleBits(condition, CONTACT_CONDITION_SHAPE_BIT, 2), 0, 2);
             if (value == 0) {
-                if (ClampUnsigned_021e389c(ReadRuleBits(condition, CONTACT_OBJECT_BIT, 4), 0, 0xe) != NO_OBJECT) {
-                    value = ClampUnsigned_021e389c(ReadRuleBits(condition, CONTACT_OBJECT_BIT, 4), 0, 0xe);
+                if (ClampRuleValue(ReadRuleBits(condition, CONTACT_OBJECT_BIT, 4), 0, 0xe) != NO_OBJECT) {
+                    value = ClampRuleValue(ReadRuleBits(condition, CONTACT_OBJECT_BIT, 4), 0, 0xe);
                     SetMessageArg(&args, 2, GetObjectName(gSaveWriteRecord, value));
                 }
             } else if (value == 1) {
@@ -192,17 +194,17 @@ extern "C" s32 DrawConditionDescription(void *scene, s32 draw, void *condition, 
         }
         break;
     case CONDITION_SWITCH:
-        value = ClampUnsigned_021e389c(ReadRuleBits(condition, SWITCH_CONDITION_OBJECT_BIT, 4), 0, NO_OBJECT);
+        value = ClampRuleValue(ReadRuleBits(condition, SWITCH_CONDITION_OBJECT_BIT, 4), 0, NO_OBJECT);
         if (value >= 0 && value < NO_OBJECT) {
-            value = ClampUnsigned_021e389c(ReadRuleBits(condition, SWITCH_CONDITION_OBJECT_BIT, 4), 0, NO_OBJECT);
+            value = ClampRuleValue(ReadRuleBits(condition, SWITCH_CONDITION_OBJECT_BIT, 4), 0, NO_OBJECT);
             SetMessageArg(&args, 2, GetObjectName(EDITED_GAME, value));
         }
         break;
     case CONDITION_ANIMATION:
-        value = ClampUnsigned_021e389c(ReadRuleBits(condition, CONDITION_MODE_BIT, 8), 0, 2);
+        value = ClampRuleValue(ReadRuleBits(condition, CONDITION_MODE_BIT, 8), 0, 2);
         if (value == 0) {
-            if ((u32)ClampUnsigned_021e389c(ReadRuleBits(condition, CONDITION_ART_BIT, 8), 0, 4) < 4) {
-                value = ClampUnsigned_021e389c(ReadRuleBits(condition, CONDITION_ART_BIT, 8), 0, 3);
+            if ((u32)ClampRuleValue(ReadRuleBits(condition, CONDITION_ART_BIT, 8), 0, 4) < 4) {
+                value = ClampRuleValue(ReadRuleBits(condition, CONDITION_ART_BIT, 8), 0, 3);
                 SetMessageArg(&args, 3, GetObjectArtName(EDITED_GAME, EDITED_OBJECT(scene), value));
             } else {
                 SetMessageArg(&args, 3, gap);
@@ -225,17 +227,17 @@ extern "C" s32 DrawConditionDescription(void *scene, s32 draw, void *condition, 
         lineBalloon = 0;
         marker = 0;
         if (!custom) {
-            switch (ClampUnsigned_021e389c(ReadRuleBits(condition, RULE_KIND_BIT, 4), 0, 7)) {
+            switch (ClampRuleValue(ReadRuleBits(condition, RULE_KIND_BIT, 4), 0, 7)) {
             case CONDITION_TOUCH:
                 if (draw != 0 && text != 0) {
-                    value = ClampUnsigned_021e389c(ReadRuleBits(condition, CONDITION_MODE_BIT, 2), 0, 2);
+                    value = ClampRuleValue(ReadRuleBits(condition, CONDITION_MODE_BIT, 2), 0, 2);
                     if (value != 0 && value != 1) {
                         gapBalloon = 1;
                     }
                 }
                 break;
             case CONDITION_TIME:
-                value = ClampUnsigned_021e389c(ReadRuleBits(condition, CONDITION_MODE_BIT, 8), 0, 2);
+                value = ClampRuleValue(ReadRuleBits(condition, CONDITION_MODE_BIT, 8), 0, 2);
                 if (value == 0 || value == 1) {
                     if (ReadSignedRuleBits(condition, TIME_START_BIT, 8) == TIME_NOT_SET) {
                         gapBalloon = 1;
@@ -247,9 +249,9 @@ extern "C" s32 DrawConditionDescription(void *scene, s32 draw, void *condition, 
                 }
                 break;
             case CONDITION_CONTACT:
-                value = ClampUnsigned_021e389c(ReadRuleBits(condition, CONDITION_MODE_BIT, 2), 0, 2);
+                value = ClampRuleValue(ReadRuleBits(condition, CONDITION_MODE_BIT, 2), 0, 2);
                 if (value == 0 || value == 1) {
-                    value = ClampUnsigned_021e389c(ReadRuleBits(condition, CONTACT_CONDITION_SHAPE_BIT, 2), 0, 2);
+                    value = ClampRuleValue(ReadRuleBits(condition, CONTACT_CONDITION_SHAPE_BIT, 2), 0, 2);
                     if (value == 0) {
                         break;
                     }
@@ -273,24 +275,24 @@ extern "C" s32 DrawConditionDescription(void *scene, s32 draw, void *condition, 
                 }
                 break;
             case CONDITION_SWITCH:
-                if (ClampUnsigned_021e389c(ReadRuleBits(condition, SWITCH_CONDITION_OBJECT_BIT, 4), 0, NO_OBJECT) == NO_OBJECT) {
+                if (ClampRuleValue(ReadRuleBits(condition, SWITCH_CONDITION_OBJECT_BIT, 4), 0, NO_OBJECT) == NO_OBJECT) {
                     lineBalloon = 1;
-                } else if (ClampUnsigned_021e389c(ReadRuleBits(condition, SWITCH_CONDITION_TEST_BIT, 8), 0, 4) == 4) {
+                } else if (ClampRuleValue(ReadRuleBits(condition, SWITCH_CONDITION_TEST_BIT, 8), 0, 4) == 4) {
                     lineBalloon = 1;
                 }
                 break;
             case CONDITION_ANIMATION:
-                if (ClampUnsigned_021e389c(ReadRuleBits(condition, CONDITION_MODE_BIT, 8), 0, 2) == 2) {
+                if (ClampRuleValue(ReadRuleBits(condition, CONDITION_MODE_BIT, 8), 0, 2) == 2) {
                     lineBalloon = 1;
-                } else if (ClampUnsigned_021e389c(ReadRuleBits(condition, CONDITION_MODE_BIT, 8), 0, 2) == 0) {
-                    if (ClampUnsigned_021e389c(ReadRuleBits(condition, CONDITION_ART_BIT, 8), 0, 4) == 4) {
+                } else if (ClampRuleValue(ReadRuleBits(condition, CONDITION_MODE_BIT, 8), 0, 2) == 0) {
+                    if (ClampRuleValue(ReadRuleBits(condition, CONDITION_ART_BIT, 8), 0, 4) == 4) {
                         gapBalloon = 1;
                         marker = 3;
                     }
                 }
                 break;
             case CONDITION_OUTCOME:
-                if (ClampUnsigned_021e389c(ReadRuleBits(condition, CONDITION_MODE_BIT, 8), 0, 6) == 6) {
+                if (ClampRuleValue(ReadRuleBits(condition, CONDITION_MODE_BIT, 8), 0, 6) == 6) {
                     lineBalloon = 1;
                 }
                 break;
@@ -311,7 +313,7 @@ extern "C" s32 DrawConditionDescription(void *scene, s32 draw, void *condition, 
         }
     }
 
-    value = ClampUnsigned_021e389c(ReadRuleBits(condition, RULE_KIND_BIT, 4), 0, 6) == 0 ? 0 : 2;
+    value = ClampRuleValue(ReadRuleBits(condition, RULE_KIND_BIT, 4), 0, 6) == 0 ? 0 : 2;
     FreeTextStringBuffer(&args);
     return value;
 }

@@ -1,123 +1,124 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define StoreTransferResult main_02026090_usa_m2c_abi_sweep_sp2p4_natural
-#define CopyBufferChecked main_020260d4_usa_m2c_abi_sweep_sp2p4_natural
-#define AllocWorkerBufferAligned main_020261ac_usa_m2c_abi_sweep_sp2p4_natural
-#define CallWorkerFreeCallback main_0202621c_usa_m2c_abi_sweep_sp2p4_natural
+#define OnDownloadFileId main_02026090_usa_m2c_abi_sweep_sp2p4_natural
+#define OnFileDownloaded main_020260d4_usa_m2c_abi_sweep_sp2p4_natural
+#define AllocWorkerBuffer main_020261ac_usa_m2c_abi_sweep_sp2p4_natural
+#define FreeWorkerBuffer main_0202621c_usa_m2c_abi_sweep_sp2p4_natural
 #define GetOrCreateTransferWorker main_02026318_usa_m2c_abi_sweep_sp2p4_natural
-#define DestroyWorkerSingleton main_02026358_usa_m2c_abi_sweep_sp2p4_natural
+#define DeleteTransferWorker main_02026358_usa_m2c_abi_sweep_sp2p4_natural
 #define TransferAssertFailed target_02020b8c
 #define gTransferWorkerHolder target_021a2b38
 #define OperatorDelete_02002878 target_02002878
-#define OperatorNew target_02002840
-#define ReleaseWorkerResources target_0202178c
 #define MemCopyAsm target_020956d8
+#define OperatorNew target_02002840
 #define CreateTransferWorker target_020262ec
+#define ReleaseWorkerResources target_0202178c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
+#include "wwdiy/transfer_calls.h"
 
-M2C_UNK * OperatorNew();
-M2C_UNK OperatorDelete_02002878();
-M2C_UNK TransferAssertFailed();
-M2C_UNK ReleaseWorkerResources();
-M2C_UNK MemCopyAsm();
-extern M2C_UNK *gTransferWorkerHolder;
-extern s32 CreateTransferWorker();
+typedef void *(*AllocateFunction)(unsigned size);
+typedef void (*FreeFunction)(void *memory);
 
-void StoreTransferResult(s32 arg0, void **arg1, void *arg2) {
-    if (arg2 == NULL) {
+/* The storage's answer to the first half of a download by record: exactly
+ * one record must be found; its field holds the id of the file. */
+void OnDownloadFileId(int count, TransferField **rows, TransferWorker *worker)
+{
+    if (worker == 0) {
         TransferAssertFailed(0x1E4E);
     }
-    if (arg0 != 1) {
+    if (count != 1) {
         return;
     }
-    M2C_FIELD(arg2, s32 *, 0x1030) = (s32) M2C_FIELD(*arg1, s32 *, 8);
-    M2C_FIELD(arg2, s8 *, 0x1034) = 1;
+    worker->downloadFileId = rows[0]->value;
+    worker->downloadFound = 1;
 }
 
-void CopyBufferChecked(s32 arg0, s32 arg1, void *arg2) {
-    if (arg2 == NULL) {
+/* The storage has downloaded a file: copies it to the buffer of the
+ * request, whose size it must have exactly. */
+void OnFileDownloaded(const void *data, int size, TransferWorker *worker)
+{
+    if (worker == 0) {
         TransferAssertFailed(0x1E64);
     }
-    if (arg0 == 0) {
+    if (data == 0) {
         return;
     }
-    if (M2C_FIELD(arg2, s32 *, 0x103C) != arg1) {
+    if (worker->downloadSize != size) {
         TransferAssertFailed(0x1E69);
     }
-    MemCopyAsm(arg0, M2C_FIELD(arg2, s32 *, 0x1038), arg1);
+    MemCopyAsm(data, (void *)worker->downloadBuffer, size);
 }
 
-s32 AllocWorkerBufferAligned(M2C_UNK *arg0, M2C_UNK arg1) {
-    s32 (*temp_r1)(M2C_UNK);
-    s32 var_r4;
+/* Allocates a buffer with the game's allocator; it must succeed and give
+ * memory aligned to 32 bytes. */
+int AllocWorkerBuffer(TransferWorker *worker, unsigned size)
+{
+    AllocateFunction allocate;
+    int buffer = 0;
 
-    var_r4 = 0;
-    if (M2C_FIELD(arg0, s32 (**)(M2C_UNK), 8) == NULL) {
+    if (worker->config.allocate == 0) {
         TransferAssertFailed(0x2097);
     }
-    temp_r1 = M2C_FIELD(arg0, s32 (**)(M2C_UNK), 8);
-    if (temp_r1 != NULL) {
-        var_r4 = temp_r1(arg1);
+    allocate = (AllocateFunction)worker->config.allocate;
+    if (allocate != 0) {
+        buffer = (int)allocate(size);
     }
-    if (var_r4 == 0) {
+    if (buffer == 0) {
         TransferAssertFailed(0x209B);
     }
-    if (var_r4 & 0x1F) {
+    if (buffer & 0x1F) {
         TransferAssertFailed(0x209C);
     }
-    return var_r4;
+    return buffer;
 }
 
-void CallWorkerFreeCallback(M2C_UNK *arg0, s32 arg1) {
-    M2C_UNK (*temp_r1)(s32);
+/* Frees a buffer with the game's free function. */
+void FreeWorkerBuffer(TransferWorker *worker, void *buffer)
+{
+    FreeFunction release;
 
-    if (M2C_FIELD(arg0, M2C_UNK (**)(s32), 0xC) == NULL) {
+    if (worker->config.release == 0) {
         TransferAssertFailed(0x20A7);
     }
-    if (arg1 == 0) {
+    if (buffer == 0) {
         TransferAssertFailed(0x20A8);
     }
-    temp_r1 = M2C_FIELD(arg0, M2C_UNK (**)(s32), 0xC);
-    if ((temp_r1 != NULL) && (arg1 != 0)) {
-        temp_r1(arg1);
+    release = (FreeFunction)worker->config.release;
+    if (release != 0 && buffer != 0) {
+        release(buffer);
     }
 }
 
-M2C_UNK * GetOrCreateTransferWorker(void) {
-    M2C_UNK *var_r0;
+/* The holder of the one Wi-Fi worker, created on first use. */
+TransferWorker **GetOrCreateTransferWorker(void)
+{
+    TransferWorker **holder;
 
-    if (gTransferWorkerHolder == NULL) {
-        var_r0 = OperatorNew(4);
-        if (var_r0 != NULL) {
-            var_r0 = CreateTransferWorker();
+    if (gTransferWorkerHolder == 0) {
+        holder = OperatorNew(sizeof(TransferWorker *));
+        if (holder != 0) {
+            holder = CreateTransferWorker(holder);
         }
-        gTransferWorkerHolder = var_r0;
+        gTransferWorkerHolder = holder;
     }
     return gTransferWorkerHolder;
 }
 
-void DestroyWorkerSingleton(void) {
-    M2C_UNK *temp_r4;
-    M2C_UNK *temp_r5;
+/* Stops and deletes the Wi-Fi worker and its holder, if there is one. */
+void DeleteTransferWorker(void)
+{
+    TransferWorker *worker;
+    TransferWorker **holder = gTransferWorkerHolder;
 
-    temp_r5 = gTransferWorkerHolder;
-    if (temp_r5 == NULL) {
+    if (holder == 0) {
         return;
     }
-    if (temp_r5 != NULL) {
-        temp_r4 = *temp_r5;
-        if (temp_r4 != NULL) {
-            ReleaseWorkerResources(temp_r4);
-            OperatorDelete_02002878(temp_r4);
+    if (holder != 0) {
+        worker = *holder;
+        if (worker != 0) {
+            ReleaseWorkerResources(worker);
+            OperatorDelete_02002878(worker);
         }
-        OperatorDelete_02002878(temp_r5);
+        OperatorDelete_02002878(holder);
     }
-    gTransferWorkerHolder = NULL;
+    gTransferWorkerHolder = 0;
 }
-

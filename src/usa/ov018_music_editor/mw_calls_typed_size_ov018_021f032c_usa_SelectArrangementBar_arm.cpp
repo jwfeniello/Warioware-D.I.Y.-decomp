@@ -18,17 +18,17 @@
 #define gArrangementCallbacks target_0220a244
 #define gArrangementLayoutX target_0220b5de
 #define MoveDisplayObjectTo target_0200f084
-#define SetPromptTextImmediate target_02039814
+#define ShowBarTextThenDefault target_02039814
 #define InitTempoTiming target_020346e8
-#define DoNothing_021f5ba0 target_021f5ba0
+#define NotifyArrangementPattern target_021f5ba0
 #define ClearMotion target_0200d814
 #define SetMotionOffset target_0200e560
 #define RefreshArrangementBarControls_021f3af0 target_021f3af0
 #define IsArrangementBarEditable target_021f7a8c
 #define HasBlankPatternSlot target_021f7958
 #define GetArrangementBarY target_021f44b0
-#define GetAbsoluteX target_0200eed4
-#define GetAbsoluteY target_0200eeec
+#define GetDisplayObjectX target_0200eed4
+#define GetDisplayObjectY target_0200eeec
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 /* NAMES END */
@@ -44,17 +44,17 @@ extern int gArrangementSelectedSlot; /* selected slot */
 void PlaySoundEffect(MusicSound *, int), SetArrangementMode(ArrangementScene *, int),
     SelectArrangementSlot(ArrangementScene *, int, int),
     MoveDisplayObjectTo(MusicWidget *, short, short, unsigned short, int),
-    SetPromptTextImmediate(ArrangementScene *, int), SetSpriteAnimationIndex(u8 *, int),
+    ShowBarTextThenDefault(ArrangementScene *, int), SetSpriteAnimationIndex(u8 *, int),
     SetEntryAnimation(MusicWidget *, int, int), SetControlVisibility(void *, int),
     InitTempoTiming(MusicTiming *, int), MoveArrangementPlaybackToSlot(ArrangementScene *, int),
-    DoNothing_021f5ba0(ArrangementScene *, int), ClearMotion(u8 *),
+    NotifyArrangementPattern(ArrangementScene *, int), ClearMotion(u8 *),
     SetMotionOffset(MusicWidget *, short, short),
     RefreshArrangementBarControls_021f3af0(ArrangementScene *);
 int IsArrangementHighlighting(ArrangementScene *), IsArrangementPlaying(ArrangementScene *),
     IsArrangementBarEditable(ArrangementScene *, int),
     IsPatternInUse(MusicSong *, int), HasBlankPatternSlot(ArrangementScene *);
-short GetArrangementBarY(ArrangementScene *, int), GetAbsoluteX(MusicWidget *),
-    GetAbsoluteY(MusicWidget *);
+short GetArrangementBarY(ArrangementScene *, int), GetDisplayObjectX(MusicWidget *),
+    GetDisplayObjectY(MusicWidget *);
 unsigned short *GetTouchPosition(u8 *);
 }
 
@@ -120,7 +120,7 @@ extern "C" void SelectArrangementBar(ArrangementScene *scene, MusicWidget *bar) 
     if (slot != gArrangementSelectedSlot)
       PlaySoundEffect(&scene->soundEffects, SOUND_SELECT);
     SelectArrangementSlot(scene, slot, 0);
-    DoNothing_021f5ba0(scene, slot);
+    NotifyArrangementPattern(scene, slot);
     return;
   }
   if (IsPatternInUse(gMusicSong, slot)) {
@@ -152,7 +152,7 @@ extern "C" void SelectArrangementBar(ArrangementScene *scene, MusicWidget *bar) 
     PlaySoundEffect(&scene->soundEffects, SOUND_SELECT);
     int touchX = GetTouchPosition(gTouchInput)[0],
         touchY = GetTouchPosition(gTouchInput)[1];
-    short x = GetAbsoluteX(bar), y = GetAbsoluteY(bar);
+    short x = GetDisplayObjectX(bar), y = GetDisplayObjectY(bar);
     scene->grabX = touchX - x; /* touch offset inside the bar */
     scene->grabY = touchY - y;
     scene->dragSlot = slot;
@@ -173,7 +173,7 @@ extern "C" void SelectArrangementBar(ArrangementScene *scene, MusicWidget *bar) 
     scene->widgetsA90C[1].priority = 1;
     scene->widgetsCADC[0].priority = 1;
     scene->widgetsCADC[1].priority = 1;
-    SetPromptTextImmediate(scene, GetMessageString(gMessageBank, 0x170003));
+    ShowBarTextThenDefault(scene, GetMessageString(gMessageBank, 0x170003));
   }
   if (slot == gArrangementSelectedSlot) {
     if (!IsArrangementPlaying(scene) && !IsArrangementHighlighting(scene)) {

@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateSaveLoad main_0202c054_usa_UpdatePreviewWorker
 #define ValidateLastLoadedCreation target_0202d360
-#define WakeThreadLocked target_020934dc
+#define OS_WakeupThreadDirect target_020934dc
 #define FS_WaitAsync target_02098dfc
 #define FileResetSeekState target_02098dc0
 #define OS_CreateThread target_02093140
@@ -15,7 +15,7 @@ extern "C" {
 extern u8 gBackupDevice[];
 void ValidateLastLoadedCreation(void *), FS_WaitAsync(void *), FileResetSeekState(void *),
     OS_CreateThread(void *, void (*)(void *), void *, void *, int, int),
-    WakeThreadLocked(void *);
+    OS_WakeupThreadDirect(void *);
 int IsLidOrWorkerIdle(void *), OS_IsThreadTerminated(void *);
 }
 
@@ -44,14 +44,14 @@ extern "C" int UpdateSaveLoad(SaveManager *manager, void *arg) {
     FS_WaitAsync(manager->file);
     FileResetSeekState(manager->file);
     START_WORKER();
-    WakeThreadLocked(manager->thread);
+    OS_WakeupThreadDirect(manager->thread);
     manager->loadState = SAVE_LOAD_THREAD;
     return 0;
   case SAVE_LOAD_CARD:
     if (!IsLidOrWorkerIdle(gBackupDevice))
       break;
     START_WORKER();
-    WakeThreadLocked(manager->thread);
+    OS_WakeupThreadDirect(manager->thread);
     manager->loadState = SAVE_LOAD_THREAD;
     return 0;
   case SAVE_LOAD_THREAD:

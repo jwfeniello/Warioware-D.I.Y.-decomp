@@ -1,6 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SBServerGetPing main_02073f70_usa
 #define gsifree target_0205122c
+#define SBReleaseStr target_0207458c
 #define TableFree target_0204fc98
+#define current_time target_02050664
+#define SBEngineCleanup target_020730b0
+#define ServerBrowserBeginUpdate2 target_02074090
+#define SBServerListCleanup target_02074e7c
+#define SBListThink target_0207648c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -10,15 +17,15 @@ typedef unsigned char u8;
 typedef signed char s8;
 
 extern int TableFree();
-extern int target_02050664();
+extern int current_time();
 extern int gsifree();
 extern int target_02072d18();
-extern int target_020730b0();
+extern int SBEngineCleanup();
 extern int target_020735a4();
-extern int target_02074090();
-extern int target_0207458c();
-extern int target_02074e7c();
-extern int target_0207648c();
+extern int ServerBrowserBeginUpdate2();
+extern int SBReleaseStr();
+extern int SBServerListCleanup();
+extern int SBListThink();
 
 u32 * main_02072ce4_usa_body(u32 *result, int a2)
 {
@@ -71,7 +78,7 @@ unsigned int  main_020734d4_usa_call(int a1)
   unsigned int v4;
   int v5;
 
-  result = target_02050664(a1);
+  result = current_time(a1);
   v3 = *(u32 *)(a1 + 8);
   v4 = result;
   if ( v3 != 0 )
@@ -165,11 +172,11 @@ u32 main_02073920_usa(u32 arg0)
 
 int  main_02073f18_usa_call(u32 *a1)
 {
-  target_0207458c(0, *a1);
-  return target_0207458c(0, a1[1]);
+  SBReleaseStr(0, *a1);
+  return SBReleaseStr(0, a1[1]);
 }
 
-u32 main_02073f70_usa(u32 arg0)
+u32 SBServerGetPing(u32 arg0)
 {
     u32 v0 = *(volatile u32 *)(arg0 + 0x1cu);
     return v0;
@@ -204,18 +211,18 @@ u32 main_02074048_usa(u32 arg0)
 
 int  main_0207406c_usa_call(u32 *a1)
 {
-  target_02074e7c(a1 + 19);
-  target_020730b0(a1);
+  SBServerListCleanup(a1 + 19);
+  SBEngineCleanup(a1);
   return gsifree((int)a1);
 }
 
 int  main_020741c0_usa_call(int *a1, int a2, int a3, int a4, int a5, int a6, int a7)
 {
-  return target_02074090(a1, a2, a3, a4, a5, a6, 128, a7);
+  return ServerBrowserBeginUpdate2(a1, a2, a3, a4, a5, a6, 128, a7);
 }
 
 int  main_02074294_usa_call(u32 *a1)
 {
   target_020735a4(a1);
-  return target_0207648c(a1 + 19);
+  return SBListThink(a1 + 19);
 }

@@ -1,10 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define MonaStage_PrepareSession ov021_021e90e4_usa_ReloadSceneResources
-#define LoadTileResourceAt target_02008fac
+#define CopyWholeTilemap target_02008fac
 #define LoadPaletteFromMemory target_02007bac
-#define LoadSceneBackgroundCharData target_02008a28
+#define LoadCharacterGraphicsMemory target_02008a28
 #define ReleaseImageBuffer target_01ff8364
-#define ReleaseTileBuffer target_02008dec
+#define ReleaseTilemapCells target_02008dec
 #define MonaStage_SetUpSession target_021ec50c
 #define GetPaletteIndexForTarget target_02007eb0
 #define gMainBg1 target_021a0ae4
@@ -36,9 +36,9 @@ struct SpriteList {
 extern "C" {
 extern MonaStageTables gMonaTables;
 int GetPaletteIndexForTarget(int);
-void ReleaseImageBuffer(CanvasSurface *), ReleaseTileBuffer(Tilemap *), SetUpMonaSession(MonaStage *),
+void ReleaseImageBuffer(CanvasSurface *), ReleaseTilemapCells(Tilemap *), SetUpMonaSession(MonaStage *),
     LoadPaletteFromMemory(PaletteBuffer *, int, int, int, int),
-    LoadSceneBackgroundCharData(int, int, int, int), LoadTileResourceAt(BgLayer *, int, Tilemap *);
+    LoadCharacterGraphicsMemory(int, int, int, int), CopyWholeTilemap(BgLayer *, int, Tilemap *);
 }
 
 /* Hook prepareSession: takes the film's sprites off the screen, frees the
@@ -49,15 +49,15 @@ extern "C" void MonaStage_PrepareSession(MonaStage *stage) {
     ((SpriteList *)&stage->play.stepList)->remove(&stage->filmSprites[i]);
   for (int i = 0; i < 3; i++) {
     ReleaseImageBuffer(&stage->jungleImages[i]);
-    ReleaseTileBuffer(&stage->jungleTilemaps[i]);
+    ReleaseTilemapCells(&stage->jungleTilemaps[i]);
   }
   SetUpMonaSession(stage);
   LoadPaletteFromMemory(STAGE_PALETTE(STAGE_BOTTOM_BG), gMonaTables.walkBottomPalettes[0], 0, 0, STAGE_PALETTE_BYTES);
   LoadPaletteFromMemory(STAGE_PALETTE(STAGE_TOP_BG), gMonaTables.walkTopPalettes[0], 0, 0, STAGE_PALETTE_BYTES);
-  LoadSceneBackgroundCharData(STAGE_BOTTOM_BG | 2, gMonaTables.walkBottomChars[0], 0, 1);
-  LoadTileResourceAt(&gMainBg2, 0, &stage->walkBottom[0]);
-  LoadSceneBackgroundCharData(STAGE_TOP_BG | 2, gMonaTables.walkTopChars[0], 0, 1);
-  LoadTileResourceAt(&gSubBg2, 0, &stage->walkTop[0]);
-  LoadTileResourceAt(&gMainBg1, 0, &stage->swayLight[0]);
-  LoadTileResourceAt(&gSubBg1, 0, &stage->lightTop[2]);
+  LoadCharacterGraphicsMemory(STAGE_BOTTOM_BG | 2, gMonaTables.walkBottomChars[0], 0, 1);
+  CopyWholeTilemap(&gMainBg2, 0, &stage->walkBottom[0]);
+  LoadCharacterGraphicsMemory(STAGE_TOP_BG | 2, gMonaTables.walkTopChars[0], 0, 1);
+  CopyWholeTilemap(&gSubBg2, 0, &stage->walkTop[0]);
+  CopyWholeTilemap(&gMainBg1, 0, &stage->swayLight[0]);
+  CopyWholeTilemap(&gSubBg1, 0, &stage->lightTop[2]);
 }

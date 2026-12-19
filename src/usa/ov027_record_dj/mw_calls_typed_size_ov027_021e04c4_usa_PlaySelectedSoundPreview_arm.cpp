@@ -6,7 +6,7 @@
 #define NNS_SndPlayerSetVolume target_0208c368
 #define NNS_SndPlayerSetTempoRatio target_0208c3f0
 #define NNS_SndPlayerSetTrackPitch target_0208c3b0
-#define GetTrackPitch target_020346b8
+#define GetTrackPitchForPitch target_020346b8
 #define GetTempoRatioForPitch target_02034698
 /* NAMES END */
 #include "wwdiy/record_dj.h"
@@ -18,7 +18,7 @@ void ShowButtonStateAndPlaySound(void *, void *, int, int, int),
     NNS_SndPlayerSetTrackPitch(void *, int, int);
 /* See PlaySceneInstrumentVoice: the track pitch and the tempo ratio of a
  * BPM raised by `pitch` semitones. */
-int GetTrackPitch(int, int), GetTempoRatioForPitch(int, int);
+int GetTrackPitchForPitch(int, int), GetTempoRatioForPitch(int, int);
 }
 
 /* Press handler of the four sample pads (also called by the scene update
@@ -31,7 +31,7 @@ extern "C" void PlayRecordDjPad(RecordDj *dj, RecordDjSprite *pad) {
                     dj->padBank * RECORD_DJ_BANK_ANIMATIONS + 1);
   PlaySoundEffect(dj->sound, gRecordDjPadSounds[dj->padBank][pad->id]);
   NNS_SndPlayerSetVolume(dj->sound, 127);
-  int pitchShift = GetTrackPitch(RECORD_DEFAULT_BPM, dj->pitch);
+  int pitchShift = GetTrackPitchForPitch(RECORD_DEFAULT_BPM, dj->pitch);
   NNS_SndPlayerSetTempoRatio(dj->sound, GetTempoRatioForPitch(RECORD_DEFAULT_BPM, dj->pitch));
   NNS_SndPlayerSetTrackPitch(dj->sound, 65535, pitchShift);
 }

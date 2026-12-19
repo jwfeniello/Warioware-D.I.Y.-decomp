@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RateShippedGame ov029_021f2800_usa_CalculateRecordRating
 #define RandomRangeInclusive_01ff80b4 target_01ff80b4
-#define CountUsedRecordSlots target_02028c68
+#define CountEarnedMedals target_02028c68
 #define ClampS8_021f2a70 target_021f2a70
 #define gRandom target_01ffe200
 #define gSaveManager target_021a2d24
@@ -17,7 +17,7 @@ extern "C" {
 extern u8 gRandom[], gSaveManager[];
 int ComputeArtScore(ShopRatedGame *), ComputeMusicScore(ShopRatedGame *),
     ComputeRulesScore(ShopRatedGame *), GetStrongestRatingAspect(int, int, int),
-    RandomRangeInclusive_01ff80b4(u8 *, int, int), CountUsedRecordSlots(u8 *);
+    RandomRangeInclusive_01ff80b4(u8 *, int, int), CountEarnedMedals(u8 *);
 void ClampS8_021f2a70(s8 *, int, int);
 }
 /* value * weight in 20.12, rounded. */
@@ -34,7 +34,7 @@ static inline int weighted(int value, int weight) {
  * rules, 0-1.0 each), stores the strongest in `aspect`, and the rating
  * 8 * art + 4 * music + 9 * rules (0-21) clamped to 0-19, then varied at
  * random: 19 stays 19 only on a 1-in-5 roll when the save has at least 80
- * used slots (CountUsedRecordSlots) and otherwise becomes 18, 16, 14, 12
+ * used slots (CountEarnedMedals) and otherwise becomes 18, 16, 14, 12
  * or 10; 18 becomes 18, 17 or 16; 11-17 move by +1, 0 or -3; 0-10 by -1
  * to +1. A rating of 17 or less gains 1 when 60 or more slots are used.
  * The result, clamped to 0-19, goes to `rating`. */
@@ -50,7 +50,7 @@ extern "C" void RateShippedGame(ShopRatedGame *game) {
   ClampS8_021f2a70(&rating, 0, SHOP_RATING_TOP);
   if (rating == 19) {
     s8 roll = RandomRangeInclusive_01ff80b4(rng, 0, 4);
-    if (roll == 0 && CountUsedRecordSlots(save) >= 80)
+    if (roll == 0 && CountEarnedMedals(save) >= 80)
       rating = 19;
     else if (roll == 1)
       rating = 18;
@@ -91,7 +91,7 @@ extern "C" void RateShippedGame(ShopRatedGame *game) {
     rating += roll;
   } else if (rating >= 0 && rating <= 10)
     rating += (s8)RandomRangeInclusive_01ff80b4(rng, -1, 1);
-  if (rating <= 17 && CountUsedRecordSlots(save) >= 60)
+  if (rating <= 17 && CountEarnedMedals(save) >= 60)
     rating++;
   ClampS8_021f2a70(&rating, 0, SHOP_RATING_TOP);
   game->rating = rating;

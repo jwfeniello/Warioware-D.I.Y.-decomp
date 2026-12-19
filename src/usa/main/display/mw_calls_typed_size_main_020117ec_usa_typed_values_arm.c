@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AnimateSprite main_020117ec_usa_typed_values
 #define SetSpriteAnimationIndex target_0200aa2c
-#define UpdateSpriteIfActive target_02009ecc
-#define AdvanceAnimationIfActive target_0200e344
+#define TickSpriteImage target_02009ecc
+#define AnimateDisplayObject target_0200e344
 #define GetArrayElement16 target_02088374
 #define UpdateNodeIfChanged target_02089b1c
 /* NAMES END */
@@ -18,9 +18,9 @@ typedef struct AnimSequence {
 #define ANIM_FRAME_SIZE 8
 #define ANIM_FRAME_LENGTH(frame) (*(unsigned short *)((frame) + 4))
 
-extern int UpdateSpriteIfActive(void *image);
+extern int TickSpriteImage(void *image);
 extern int SetSpriteAnimationIndex(void *image, int animation);
-extern int AdvanceAnimationIfActive(DisplaySpriteControl *sprite, int delta);
+extern int AnimateDisplayObject(DisplaySpriteControl *sprite, int delta);
 extern AnimSequence *GetArrayElement16(const void *animations, unsigned int index);
 extern int UpdateNodeIfChanged(void *frameTimer, int length);
 
@@ -36,12 +36,12 @@ void AnimateSprite(DisplaySpriteControl *sprite, int delta) {
     unsigned short frameCount;
     unsigned int i;
 
-    UpdateSpriteIfActive(sprite->image);
+    TickSpriteImage(sprite->image);
     if (sprite->object.keyframeCount == 0) {
         return;
     }
     previous = sprite->object.motionAnimation;
-    AdvanceAnimationIfActive(sprite, delta);
+    AnimateDisplayObject(sprite, delta);
     if ((sprite->object.motionAnimation != previous) && (sprite->object.motionNextAnimation != -1)) {
         sprite->imageMode = 0;
         sprite->imageF0 = 0;

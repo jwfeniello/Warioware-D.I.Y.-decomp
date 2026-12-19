@@ -1,6 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SOCLi_GetCtrlPipe main_020785b0_usa_body
+#define SOCLi_SendCommandPacketToCtrlPipe main_02078610_usa_call
+#define SOCLi_GetSizeCommandPipe main_02078918_usa_call
+#define SOCLi_ConsumeCPSBuffer main_020792d8_usa_call
+#define SOCLi_SendCommandPacket target_020785c4
+#define SOCL_ReadFrom target_02078d0c
+#define SOCL_WriteTo target_0207956c
+#define CPS_SocConsume target_0207e444
 #define OS_CreateThread target_02093140
-#define WakeThreadLocked target_020934dc
+#define OS_WakeupThreadDirect target_020934dc
 #define InitQueueStruct target_02093954
 #define ClearQuad_02093bcc target_02093bcc
 #define DisableIrq target_02094b6c
@@ -14,20 +22,20 @@ typedef unsigned char u8;
 typedef signed char s8;
 
 extern int target_020785b0();
-extern int target_020785c4();
+extern int SOCLi_SendCommandPacket();
 extern int target_02078918();
-extern int target_02078d0c();
-extern int target_0207956c();
+extern int SOCL_ReadFrom();
+extern int SOCL_WriteTo();
 extern int target_0207a4d8();
-extern int target_0207e444();
+extern int CPS_SocConsume();
 extern int OS_CreateThread();
-extern int WakeThreadLocked();
+extern int OS_WakeupThreadDirect();
 extern int InitQueueStruct();
 extern int ClearQuad_02093bcc();
 extern int DisableIrq();
 extern int SetIrqDisableBit();
 
-int  main_020785b0_usa_body(int a1)
+int  SOCLi_GetCtrlPipe(int a1)
 {
   int v1;
 
@@ -37,15 +45,15 @@ int  main_020785b0_usa_body(int a1)
   return v1;
 }
 
-int  main_02078610_usa_call(int a1, int a2)
+int  SOCLi_SendCommandPacketToCtrlPipe(int a1, int a2)
 {
   int v3;
 
   v3 = target_020785b0(a1);
-  return target_020785c4(v3, a2);
+  return SOCLi_SendCommandPacket(v3, a2);
 }
 
-int  main_02078918_usa_call(unsigned short *a1)
+int  SOCLi_GetSizeCommandPipe(unsigned short *a1)
 {
   int v2;
 
@@ -73,11 +81,11 @@ int  main_02078a64_usa_call(int a1, int a2, unsigned short *a3)
   InitQueueStruct(a2, a1, *((unsigned char *)a3 + 3));
   ClearQuad_02093bcc(a2 + 224);
   OS_CreateThread(a2 + 32, 0x20786d0u, a2, a1 + v6, *a3, *((unsigned char *)a3 + 2));
-  WakeThreadLocked(a2 + 32);
+  OS_WakeupThreadDirect(a2 + 32);
   return a1 + v6;
 }
 
-int  main_020792d8_usa_call(int a1)
+int  SOCLi_ConsumeCPSBuffer(int a1)
 {
   int v1;
   int v2;
@@ -93,7 +101,7 @@ int  main_020792d8_usa_call(int a1)
   {
     v5 = *(u32 *)(v1 + 248);
     *(u32 *)(v1 + 248) = 0;
-    target_0207e444(v5);
+    CPS_SocConsume(v5);
   }
   SetIrqDisableBit(v4);
   return v3;
@@ -113,12 +121,12 @@ void main_0207a4fc_usa(u32 arg0, u32 arg1)
 
 int  main_0207a6a8_usa_call(int a1, int a2, int a3, int a4)
 {
-  return target_02078d0c(a1, a2, a3, 0, 0, a4);
+  return SOCL_ReadFrom(a1, a2, a3, 0, 0, a4);
 }
 
 int  main_0207a75c_usa_call(int a1, int a2, int a3, char a4)
 {
-  return target_0207956c(a1, a2, a3, 0, 0, a4);
+  return SOCL_WriteTo(a1, a2, a3, 0, 0, a4);
 }
 
 void main_0207ad40_usa(u32 arg0, u32 arg1)

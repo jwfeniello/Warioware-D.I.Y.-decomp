@@ -2,6 +2,7 @@
 #define InitializeSongGenerator ov018_021f7b48_usa_InitializeSongGenerator
 #define ConstructDisplayContainerB target_0200feb4
 #define gNoCallback target_020bfc00
+#define gSongGeneratorVtable target_0220c528
 #define ConstructDisplayContainer target_0200fe84
 #define ConstructTilemap target_02008c18
 #define ConstructSpriteB target_02011758
@@ -11,7 +12,7 @@
 #include "generated/prompt_positions.h"
 #include "wwdiy/music_editor.h"
 extern "C" {
-extern u8 target_0220c528[]; /* the panel's vtable */
+extern u8 gSongGeneratorVtable[]; /* the panel's vtable */
 void ConstructDisplayContainer(void *), ConstructTilemap(void *),
     ConstructDisplayContainerB(void *), ConstructSpriteB(u8 *),
     DestructSprite(u8 *);
@@ -32,7 +33,7 @@ extern "C" SongGeneratorPanel *InitializeSongGenerator(SongGeneratorPanel *panel
   int j;
   int k;
   ConstructDisplayContainer(panel);
-  panel->vtable = target_0220c528;
+  panel->vtable = gSongGeneratorVtable;
   ConstructTilemap(panel->tilemap);
   ConstructDisplayContainerB(panel->prompt);
   ConstructDisplayContainerB(&panel->randomPrompt);

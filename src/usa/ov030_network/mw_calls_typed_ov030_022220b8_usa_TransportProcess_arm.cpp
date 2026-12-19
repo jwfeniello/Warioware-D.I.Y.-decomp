@@ -2,6 +2,9 @@
 #define TransportProcess ov030_022220b8_usa_TransportProcess
 #define OS_GetTick target_02094654
 #define UnsignedLongLongDivide target_020b3f00
+#define DWC_GetAIDList target_02217810
+#define DWCs_FlushSendPool target_02221be0
+#define DWCs_Send target_02222348
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned long long u64;
@@ -14,18 +17,18 @@ struct Peer {
 typedef void (*Timeout)(int);
 typedef void (*Complete)(int, int);
 extern "C" u8 *target_0225319c;
-extern "C" int target_02217810(u8 **), target_02217860(int), target_022177f4(),
+extern "C" int DWC_GetAIDList(u8 **), target_02217860(int), target_022177f4(),
     target_02222310(int), target_0222272c(int);
-extern "C" void target_02221be0(), target_02222348(int, void *, int, int);
+extern "C" void DWCs_FlushSendPool(), DWCs_Send(int, void *, int, int);
 extern "C" Peer *target_022222f8(int);
 extern "C" void TransportProcess() {
   if (!target_0225319c)
     return;
   u8 *ids;
-  int count = target_02217810(&ids);
+  int count = DWC_GetAIDList(&ids);
   for (int i = 0; i < count; i++) {
     int id = ids[i];
-    target_02221be0();
+    DWCs_FlushSendPool();
     if (target_02217860(id)) {
       u8 *peer = (u8 *)target_022222f8(id);
       if (*(Timeout *)(target_0225319c + 0x608) && *(unsigned *)(peer + 0x2c)) {
@@ -44,7 +47,7 @@ extern "C" void TransportProcess() {
       if (remaining <= chunk)
         chunk = remaining;
       if (target_0222272c(id) >= chunk) {
-        target_02222348(id, peer->buffer + peer->sent, chunk, 1);
+        DWCs_Send(id, peer->buffer + peer->sent, chunk, 1);
         peer->sent += chunk;
         if (peer->sent == peer->total) {
           int total = peer->total;

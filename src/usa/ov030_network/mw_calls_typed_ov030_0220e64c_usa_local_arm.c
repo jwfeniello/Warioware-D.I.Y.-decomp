@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define WCM_EndSearchAsync target_020850ec
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
@@ -5,7 +8,7 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 M2C_UNK target_0220ca8c();
-s32 target_020850ec();
+s32 WCM_EndSearchAsync();
 
 u8 ov030_0220e64c_usa_local(void *arg0, u8 arg1) {
     u8 temp_r2;
@@ -49,7 +52,7 @@ loop_3:
     }
 block_17:
     M2C_FIELD(arg0, u8 *, 0xD13) = var_r1;
-    if (target_020850ec() != 1) {
+    if (WCM_EndSearchAsync() != 1) {
         M2C_FIELD(arg0, u8 *, 0xD0E) = var_r4;
         var_r4 = 7;
     }

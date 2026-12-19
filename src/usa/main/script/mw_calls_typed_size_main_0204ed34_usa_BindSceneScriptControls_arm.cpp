@@ -4,86 +4,99 @@
 #define gEventHandLayout target_020b86d8
 #define AddDisplayChild target_02010eb0
 #define SetUpSceneBalloon target_02039d9c
-#define HideControlAndRefresh target_02045e50
+#define HideMask target_02045e50
 #define SetSpriteAnimParams target_020118bc
-#define SetControlVisibility target_0200ea20
 #define SetUpEventProcSprite target_02046ca8
 #define ResumeTutorialScript target_02046d6c
+#define SetControlVisibility target_0200ea20
 /* NAMES END */
-#include "generated/member_callback.h"
-typedef unsigned char u8;
+#include "wwdiy/script_commands.h"
+
+/* The picture of the event processor's prompt sprite. */
+#define PROMPT_SPRITE_CELL 38
 extern "C" {
-extern MemberCallbackRecord gEventSceneCallbacks[];
+extern SceneCallback gEventSceneCallbacks[];
 extern u8 gEventHandLayout[];
-void AddDisplayChild(u8 *, u8 *), SetUpSceneBalloon(u8 *), HideControlAndRefresh(u8 *),
-    SetSpriteAnimParams(u8 *, int, int, int), SetControlVisibility(u8 *, int),
-    SetUpEventProcSprite(u8 *, int, int, int, int);
-int ResumeTutorialScript(u8 *);
+void AddDisplayChild(SceneList *list, EventProc *child);
+void SetUpSceneBalloon(EventScene *);
+void HideMask(MenuMask *);
+void SetSpriteAnimParams(MenuSprite *, int cells, int animations, int);
+void SetUpEventProcSprite(EventProc *, int cells, int animations, int, int cell);
+int ResumeTutorialScript(EventProc *); /* whether a script is loaded */
 }
-struct Head {
+
+/* The scene seen as a class whose second base, at 0x38, is its control; the
+ * cast keeps a null pointer null, as the retail code does. */
+struct SceneStart {
   u8 pad[0x38];
 };
-struct Parent {
-  int tag;
+struct SceneControl {
+  int vtable;
 };
-struct Scene : Head, Parent {};
-struct Control {
-  virtual void unused0();
-  virtual void unused1();
-  virtual void unused2();
-  virtual void unused3();
-  virtual void unused4();
-  virtual void unused5();
-  virtual void unused6();
-  virtual void unused7();
-  virtual void unused8();
-  virtual void unused9();
-  virtual void unused10();
-  virtual void unused11();
-  virtual void unused12();
-  virtual void unused13();
-  virtual void bind(const void *, u8 *);
+struct SceneClass : SceneStart, SceneControl {};
+#define CONTROL_OF(scene) ((void *)(SceneControl *)(SceneClass *)(scene))
+
+/* A sprite's virtual slots up to the one that places it by a layout record and
+ * sets the object its callbacks run on. */
+struct SpriteMethods {
+  virtual void slot0();
+  virtual void slot1();
+  virtual void slot2();
+  virtual void slot3();
+  virtual void slot4();
+  virtual void slot5();
+  virtual void slot6();
+  virtual void slot7();
+  virtual void slot8();
+  virtual void slot9();
+  virtual void slot10();
+  virtual void slot11();
+  virtual void slot12();
+  virtual void slot13();
+  virtual void setUp(const void *layout, void *receiver);
 };
 
-extern "C" void StartEventScript(u8 *scene) {
-  AddDisplayChild(scene + 0x38, scene + 0xbd50);
-  if (ResumeTutorialScript(scene + 0xbd50)) {
+/* Lets the tutorial script run the stage, if one is loaded: puts the event
+ * processor among the scene's controls and connects it with what it works with, the
+ * speech balloon, the spotlight, the pointing hand and the fade, and sets the
+ * callbacks for leaving and for changing to another screen. */
+extern "C" void StartEventScript(EventScene *scene) {
+  AddDisplayChild(&scene->base.control, &scene->script);
+  if (ResumeTutorialScript(&scene->script)) {
     SetUpSceneBalloon(scene);
-    *(u8 **)(scene + 0xf34) = (u8 *)(Parent *)(Scene *)scene;
+    ((TutorialBalloon *)scene->base.panel)->list.receiver = CONTROL_OF(scene);
     {
-      MemberCallbackRecord callback = gEventSceneCallbacks[3];
-      callback.encodedThisAdjustment -= 112;
-      *(MemberCallbackRecord *)(scene + 0xf80) = callback;
+      SceneCallback callback = gEventSceneCallbacks[EVENT_CB_MESSAGE_TAG];
+      callback.adjust -= SCENE_CALLBACK_ADJUST;
+      ((TutorialBalloon *)scene->base.panel)->list.callbackA4 = callback;
     }
-    HideControlAndRefresh(scene + 0xb884);
-    *(u8 **)(scene + 0xb8dc) = (u8 *)(Parent *)(Scene *)scene;
-    SetSpriteAnimParams(scene + 0xb714, *(int *)(scene + 0x24d0),
-                    *(int *)(scene + 0x24d4), 0);
-    ((Control *)(scene + 0xb714))
-        ->bind(gEventHandLayout, (u8 *)(Parent *)(Scene *)scene);
-    SetControlVisibility(scene + 0xb714, 0);
-    SetUpEventProcSprite(scene + 0xbd50, *(int *)(scene + 0x24d0),
-                    *(int *)(scene + 0x24d4), 0, 38);
-    *(u8 **)(scene + 0xbda8) = (u8 *)(Parent *)(Scene *)scene;
-    *(u8 **)(scene + 0xbe68) = scene + 0xbc74;
-    *(u8 **)(scene + 0xbe70) = scene + 0xb714;
-    *(u8 **)(scene + 0xbe6c) = scene + 0xedc;
-    *(u8 **)(scene + 0xbe74) = scene + 0xb884;
-    *(u8 **)(scene + 0xbe64) = scene + 0x19c;
+    HideMask(&scene->mask);
+    scene->mask.receiver = CONTROL_OF(scene);
+    SetSpriteAnimParams(&scene->hand, scene->spriteSet.cells, scene->spriteSet.animations, 0);
+    ((SpriteMethods *)&scene->hand)->setUp(gEventHandLayout, CONTROL_OF(scene));
+    SetControlVisibility(&scene->hand, 0);
+    SetUpEventProcSprite(&scene->script, scene->spriteSet.cells, scene->spriteSet.animations, 0,
+                         PROMPT_SPRITE_CELL);
+    scene->script.list.receiver = CONTROL_OF(scene);
+    scene->script.animation = (MenuSprite *)&scene->fade;
+    scene->script.control120 = &scene->hand;
+    scene->script.balloon = (TutorialBalloon *)scene->base.panel;
+    scene->script.mask = &scene->mask;
+    scene->script.promptList = (int)&scene->base.promptList;
     {
-      MemberCallbackRecord callback = gEventSceneCallbacks[7];
-      callback.encodedThisAdjustment -= 112;
-      *(MemberCallbackRecord *)(scene + 0xc030) = callback;
+      SceneCallback callback = gEventSceneCallbacks[EVENT_CB_LEAVE];
+      callback.adjust -= SCENE_CALLBACK_ADJUST;
+      scene->script.callback2E0 = callback;
     }
     {
-      MemberCallbackRecord callback = gEventSceneCallbacks[4];
-      callback.encodedThisAdjustment -= 112;
-      *(MemberCallbackRecord *)(scene + 0xc038) = callback;
+      SceneCallback callback = gEventSceneCallbacks[EVENT_CB_REQUEST_SCENE];
+      callback.adjust -= SCENE_CALLBACK_ADJUST;
+      scene->script.callback2E8 = callback;
     }
     {
-      MemberCallbackRecord callback = gEventSceneCallbacks[8];
-      callback.encodedThisAdjustment -= 112;
-      *(MemberCallbackRecord *)(scene + 0xc040) = callback;
+      SceneCallback callback = gEventSceneCallbacks[EVENT_CB_REPLACE_SCENE];
+      callback.adjust -= SCENE_CALLBACK_ADJUST;
+      scene->script.callback2F0 = callback;
     }
   }
 }

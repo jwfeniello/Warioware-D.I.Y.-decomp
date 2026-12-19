@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConfirmMakerImportAnimations ov012_021e4f44_usa_CheckSelectedSlotsCapacity
-#define ShowSelectionPromptMessage target_02038ab8
+#define SetLargePromptLayoutMessage target_02038ab8
 #define SetMotionReverse target_0200ee2c
 #define gNoCallback target_020bfc00
 #define gSaveManagerHigh target_021cad24
@@ -21,7 +21,7 @@ extern int gMakerObject;
 unsigned short GetFreeObjectTileCount(u8 *game);
 int CountArtBlocks(u8 *game, int object, int animation);
 void PlaySoundEffect(void *sound, int effect),
-    ShowSelectionPromptMessage(void *scene, int message, void *tiles, int firstTile),
+    SetLargePromptLayoutMessage(void *scene, int message, void *tiles, int firstTile),
     ShowPromptSingleA(void *scene, SceneCallback onClose, SceneCallback onFirst),
     ShowButtonStateAndPlaySound(void *scene, void *button, int, int, int),
     StartMotionDelay(void *control, int animation),
@@ -29,7 +29,7 @@ void PlaySoundEffect(void *sound, int effect),
     SetMotionReverse(void *control, int active);
 }
 
-/* Prompt text: first BG1 character (ShowSelectionPromptMessage). */
+/* Prompt text: first BG1 character (SetLargePromptLayoutMessage). */
 #define PROMPT_TEXT_TILE 0x260
 
 /* The animation chooser's OK button: when the marked animations fit in
@@ -56,7 +56,7 @@ extern "C" void ConfirmMakerImportAnimations(MicrogameMaker *scene, MakerWidget 
     SetMotionReverse(&scene->importAnimationWidgets[IMPORT_ANIMATION_BACK], 0);
   } else {
     PlaySoundEffect(scene->sound, MAKER_SOUND_ERROR);
-    ShowSelectionPromptMessage(scene, MAKER_MSG_NO_IMPORT_SPACE, &scene->errorPromptTiles, PROMPT_TEXT_TILE);
+    SetLargePromptLayoutMessage(scene, MAKER_MSG_NO_IMPORT_SPACE, &scene->errorPromptTiles, PROMPT_TEXT_TILE);
     SceneCallback onFirst = gMakerCallbacks[MAKER_CB_IMPORT_ERROR_CLOSED_B];
     onFirst.adjust -= SCENE_CALLBACK_ADJUST;
     ShowPromptSingleA(scene, gNoCallback, onFirst);

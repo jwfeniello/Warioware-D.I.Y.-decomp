@@ -7,7 +7,7 @@
 #define GetMessageString target_0200c3cc
 #define SizePromptToText target_020388fc
 #define IsObjectRuleSlotUsed target_02030a34
-#define ShowSelectionPromptMessage target_02038ab8
+#define SetLargePromptLayoutMessage target_02038ab8
 #define PlaySoundEffect target_02005ba4
 #define ShowPromptSingleA target_02038514
 #define gMakerAssemblyItem target_021a2ca4
@@ -31,7 +31,7 @@ int GetMessageString(void *, int);
 void SizePromptToText(void *, void *, int, int, int, int, int, int);
 void ShowPromptChoice2(void *, int, s32, s32, u32, u32, u32, u32, u32, u32, u32, u32);
 int IsObjectRuleSlotUsed(void *, int, int);
-void ShowSelectionPromptMessage(void *, int, void *, int);
+void SetLargePromptLayoutMessage(void *, int, void *, int);
 void PlaySoundEffect(void *, int);
 void ShowPromptSingleA(void *, u32, u32, u32, u32);
 
@@ -50,6 +50,10 @@ extern Pair gNoCallback;
 #define PANEL(id) \
   SizePromptToText(self, self + 0x27f8, GetMessageString(gMessageBank, id), 0x260, 1, 0xb, 0xc, 0x14)
 
+/* The Delete button: asks before deleting the chosen part ("Delete this
+ * background?", "Delete this object?", "Delete this phrase?", "Delete this
+ * AI?", "Delete this command message?"). An object with AI is refused: "This
+ * object already has AI set, so you can't delete it!". */
 extern "C" void PressMakerDeleteButton(u8 *self, int arg) {
   switch (STATE) {
   case 0:
@@ -59,7 +63,7 @@ extern "C" void PressMakerDeleteButton(u8 *self, int arg) {
       ShowPromptChoice2(self, 0, POS(0x118), NUL, NUL, NUL, NUL);
     } else if (IsObjectRuleSlotUsed(*(u8 **)(gSaveManagerHigh + 0xb2c), gMakerArtItem - 1, 0) == 0) {
       ShowButtonStateAndPlaySound(self, arg, 0, 1, 0);
-      ShowSelectionPromptMessage(self, 0xa000f, self + 0x27f8, 0x260);
+      SetLargePromptLayoutMessage(self, 0xa000f, self + 0x27f8, 0x260);
       ShowPromptChoice2(self, 0, POS(0x158), NUL, POS(0xb0), POS(0x278), NUL);
     } else {
       PlaySoundEffect(self + 0x285c, 3);

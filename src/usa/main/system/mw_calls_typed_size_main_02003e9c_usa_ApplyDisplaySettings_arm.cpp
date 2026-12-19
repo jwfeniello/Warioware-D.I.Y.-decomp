@@ -4,11 +4,11 @@
 #define SetBg1Control target_02004b98
 #define SetSubBg0Control target_02004c7c
 #define SetSubBg1Control target_02004cb0
+#define SetBg3ControlExtended target_02004c50
 #define G2x_SetBGyAffine_ target_02091324
 #define SetBg2ControlText target_02004bcc
-#define SetBg3ControlBitmap target_02004c50
 #define SetSubBg2ControlText target_02004ce4
-#define SetSubBg3ControlBitmap target_02004d68
+#define SetSubBg3ControlExtended target_02004d68
 #define EncodeSignedBrightness target_0208fe4c
 #define SetBg3ControlAffine target_02004bf8
 #define SetBg2ControlAffine target_02004c24
@@ -33,6 +33,7 @@ typedef unsigned char u8;
 struct DisplayControl {
   unsigned mode : 3, rest : 29;
 };
+/* Reads DISPCNT of the engine whose registers start at `address`. */
 static inline DisplayControl ReadDisplayControl(unsigned address) {
   return *(volatile DisplayControl *)address;
 }
@@ -45,13 +46,13 @@ void SetBg1Control(unsigned, unsigned, unsigned, unsigned, unsigned);
 void SetBg2ControlText(unsigned, unsigned, unsigned, unsigned);
 void SetBg3ControlAffine(unsigned, unsigned, unsigned, unsigned);
 void SetBg2ControlAffine(unsigned, unsigned, unsigned, unsigned);
-void SetBg3ControlBitmap(unsigned, unsigned, unsigned, unsigned);
+void SetBg3ControlExtended(unsigned, unsigned, unsigned, unsigned);
 void SetSubBg0Control(unsigned, unsigned, unsigned, unsigned, unsigned);
 void SetSubBg1Control(unsigned, unsigned, unsigned, unsigned, unsigned);
 void SetSubBg2ControlText(unsigned, unsigned, unsigned, unsigned);
 void SetSubBg3ControlAffine(unsigned, unsigned, unsigned, unsigned);
 void SetSubBg2ControlAffine(unsigned, unsigned, unsigned, unsigned);
-void SetSubBg3ControlBitmap(unsigned, unsigned, unsigned, unsigned);
+void SetSubBg3ControlExtended(unsigned, unsigned, unsigned, unsigned);
 void G2x_SetBGyAffine_(unsigned, unsigned, unsigned, unsigned, unsigned,
                      unsigned);
 void BuildWindowControl(unsigned, unsigned, unsigned, unsigned, unsigned);
@@ -66,42 +67,49 @@ static inline void SetMainWindow0Planes(unsigned layers, unsigned effect) {
     value |= 0x20;
   *(volatile u16 *)0x4000048 = value;
 }
+/* Main engine, inside window 1. */
 static inline void SetMainWindow1Planes(unsigned layers, unsigned effect) {
   unsigned value = (*(volatile u16 *)0x4000048 & ~0x3F00) | (layers << 8);
   if (effect != 0)
     value |= 0x2000;
   *(volatile u16 *)0x4000048 = value;
 }
+/* Main engine, inside the OBJ window. */
 static inline void SetMainObjWindowPlanes(unsigned layers, unsigned effect) {
   unsigned value = (*(volatile u16 *)0x400004a & ~0x3F00) | (layers << 8);
   if (effect != 0)
     value |= 0x2000;
   *(volatile u16 *)0x0400004A = value;
 }
+/* Main engine, outside all windows. */
 static inline void SetMainOutsidePlanes(unsigned layers, unsigned effect) {
   unsigned value = (*(volatile u16 *)0x0400004A & ~0x3F) | layers;
   if (effect != 0)
     value |= 0x20;
   *(volatile u16 *)0x0400004A = value;
 }
+/* Sub engine, inside window 0. */
 static inline void SetSubWindow0Planes(unsigned layers, unsigned effect) {
   unsigned value = (*(volatile u16 *)0x4001048 & ~0x3F) | layers;
   if (effect != 0)
     value |= 0x20;
   *(volatile u16 *)0x4001048 = value;
 }
+/* Sub engine, inside window 1. */
 static inline void SetSubWindow1Planes(unsigned layers, unsigned effect) {
   unsigned value = (*(volatile u16 *)0x4001048 & ~0x3F00) | (layers << 8);
   if (effect != 0)
     value |= 0x2000;
   *(volatile u16 *)0x4001048 = value;
 }
+/* Sub engine, inside the OBJ window. */
 static inline void SetSubObjWindowPlanes(unsigned layers, unsigned effect) {
   unsigned value = (*(volatile u16 *)0x400104a & ~0x3F00) | (layers << 8);
   if (effect != 0)
     value |= 0x2000;
   *(volatile u16 *)0x0400104A = value;
 }
+/* Sub engine, outside all windows. */
 static inline void SetSubOutsidePlanes(unsigned layers, unsigned effect) {
   unsigned value = (*(volatile u16 *)0x0400104A & ~0x3F) | layers;
   if (effect != 0)
@@ -109,98 +117,117 @@ static inline void SetSubOutsidePlanes(unsigned layers, unsigned effect) {
   *(volatile u16 *)0x0400104A = value;
 }
 /* WINnH and WINnV: (left, right) and (top, bottom). */
-static inline void SetMainWindow0Bounds(unsigned v0, unsigned v1, unsigned v2,
-                                    unsigned v3) {
-  *(volatile s16 *)0x4000040 = (s16)(((v0 << 8) & 0xFF00) | (u8)v1);
-  *(volatile s16 *)0x4000044 = (s16)(((v2 << 8) & 0xFF00) | (u8)v3);
+static inline void SetMainWindow0Bounds(unsigned left, unsigned right, unsigned top,
+                                    unsigned bottom) {
+  *(volatile s16 *)0x4000040 = (s16)(((left << 8) & 0xFF00) | (u8)right);
+  *(volatile s16 *)0x4000044 = (s16)(((top << 8) & 0xFF00) | (u8)bottom);
 }
-static inline void SetMainWindow1Bounds(unsigned v0, unsigned v1, unsigned v2,
-                                    unsigned v3) {
-  *(volatile s16 *)0x4000042 = (s16)(((v0 << 8) & 0xFF00) | (u8)v1);
-  *(volatile s16 *)0x4000046 = (s16)(((v2 << 8) & 0xFF00) | (u8)v3);
+/* Main engine, window 1. */
+static inline void SetMainWindow1Bounds(unsigned left, unsigned right, unsigned top,
+                                    unsigned bottom) {
+  *(volatile s16 *)0x4000042 = (s16)(((left << 8) & 0xFF00) | (u8)right);
+  *(volatile s16 *)0x4000046 = (s16)(((top << 8) & 0xFF00) | (u8)bottom);
 }
-static inline void SetSubWindow0Bounds(unsigned v0, unsigned v1, unsigned v2,
-                                     unsigned v3) {
-  *(volatile s16 *)0x4001040 = (s16)(((v0 << 8) & 0xFF00) | (u8)v1);
-  *(volatile s16 *)0x4001044 = (s16)(((v2 << 8) & 0xFF00) | (u8)v3);
+/* Sub engine, window 0. */
+static inline void SetSubWindow0Bounds(unsigned left, unsigned right, unsigned top,
+                                     unsigned bottom) {
+  *(volatile s16 *)0x4001040 = (s16)(((left << 8) & 0xFF00) | (u8)right);
+  *(volatile s16 *)0x4001044 = (s16)(((top << 8) & 0xFF00) | (u8)bottom);
 }
-static inline void SetSubWindow1Bounds(unsigned v0, unsigned v1, unsigned v2,
-                                     unsigned v3) {
-  *(volatile s16 *)0x4001042 = (s16)(((v0 << 8) & 0xFF00) | (u8)v1);
-  *(volatile s16 *)0x4001046 = (s16)(((v2 << 8) & 0xFF00) | (u8)v3);
+/* Sub engine, window 1. */
+static inline void SetSubWindow1Bounds(unsigned left, unsigned right, unsigned top,
+                                     unsigned bottom) {
+  *(volatile s16 *)0x4001042 = (s16)(((left << 8) & 0xFF00) | (u8)right);
+  *(volatile s16 *)0x4001046 = (s16)(((top << 8) & 0xFF00) | (u8)bottom);
 }
 /* DISPCNT bits 8-12: the visible layers. */
-static inline void SetMainVisibleLayers(unsigned v0) {
+static inline void SetMainVisibleLayers(unsigned layers) {
   *(volatile s32 *)0x4000000 =
-      (s32)((*(volatile s32 *)0x4000000 & ~0x1F00) | (v0 << 8));
+      (s32)((*(volatile s32 *)0x4000000 & ~0x1F00) | (layers << 8));
 }
-static inline void SetSubVisibleLayers(unsigned v0) {
+/* The same for the sub engine. */
+static inline void SetSubVisibleLayers(unsigned layers) {
   *(volatile s32 *)0x4001000 =
-      (s32)((*(volatile s32 *)0x4001000 & ~0x1F00) | (v0 << 8));
+      (s32)((*(volatile s32 *)0x4001000 & ~0x1F00) | (layers << 8));
 }
 /* BGnCNT bits 0-1. */
-static inline void SetMainBg0Priority(unsigned v0) {
-  *(volatile u16 *)0x4000008 = (u16)((*(volatile u16 *)0x4000008 & ~3) | v0);
+static inline void SetMainBg0Priority(unsigned priority) {
+  *(volatile u16 *)0x4000008 = (u16)((*(volatile u16 *)0x4000008 & ~3) | priority);
 }
-static inline void SetMainBg1Priority(unsigned v0) {
-  *(volatile u16 *)0x400000a = (u16)((*(volatile u16 *)0x400000a & ~3) | v0);
+/* Main engine, BG1. */
+static inline void SetMainBg1Priority(unsigned priority) {
+  *(volatile u16 *)0x400000a = (u16)((*(volatile u16 *)0x400000a & ~3) | priority);
 }
-static inline void SetMainBg2Priority(unsigned v0) {
-  *(volatile u16 *)0x400000c = (u16)((*(volatile u16 *)0x400000c & ~3) | v0);
+/* Main engine, BG2. */
+static inline void SetMainBg2Priority(unsigned priority) {
+  *(volatile u16 *)0x400000c = (u16)((*(volatile u16 *)0x400000c & ~3) | priority);
 }
-static inline void SetMainBg3Priority(unsigned v0) {
-  *(volatile u16 *)0x400000e = (u16)((*(volatile u16 *)0x400000e & ~3) | v0);
+/* Main engine, BG3. */
+static inline void SetMainBg3Priority(unsigned priority) {
+  *(volatile u16 *)0x400000e = (u16)((*(volatile u16 *)0x400000e & ~3) | priority);
 }
-static inline void SetSubBg0Priority(unsigned v0) {
-  *(volatile u16 *)0x4001008 = (u16)((*(volatile u16 *)0x4001008 & ~3) | v0);
+/* Sub engine, BG0. */
+static inline void SetSubBg0Priority(unsigned priority) {
+  *(volatile u16 *)0x4001008 = (u16)((*(volatile u16 *)0x4001008 & ~3) | priority);
 }
-static inline void SetSubBg1Priority(unsigned v0) {
-  *(volatile u16 *)0x400100a = (u16)((*(volatile u16 *)0x400100a & ~3) | v0);
+/* Sub engine, BG1. */
+static inline void SetSubBg1Priority(unsigned priority) {
+  *(volatile u16 *)0x400100a = (u16)((*(volatile u16 *)0x400100a & ~3) | priority);
 }
-static inline void SetSubBg2Priority(unsigned v0) {
-  *(volatile u16 *)0x400100c = (u16)((*(volatile u16 *)0x400100c & ~3) | v0);
+/* Sub engine, BG2. */
+static inline void SetSubBg2Priority(unsigned priority) {
+  *(volatile u16 *)0x400100c = (u16)((*(volatile u16 *)0x400100c & ~3) | priority);
 }
-static inline void SetSubBg3Priority(unsigned v0) {
-  *(volatile u16 *)0x400100e = (u16)((*(volatile u16 *)0x400100e & ~3) | v0);
+/* Sub engine, BG3. */
+static inline void SetSubBg3Priority(unsigned priority) {
+  *(volatile u16 *)0x400100e = (u16)((*(volatile u16 *)0x400100e & ~3) | priority);
 }
 /* BGnHOFS and BGnVOFS in one word. */
-static inline void SetMainBg0Scroll(unsigned v0, unsigned v1) {
+static inline void SetMainBg0Scroll(unsigned x, unsigned y) {
   *(volatile s32 *)0x4000010 =
-      (s32)((v0 & 0x1FF) | (0x01FF0000 & (v1 << 0x10)));
+      (s32)((x & 0x1FF) | (0x01FF0000 & (y << 0x10)));
 }
-static inline void SetMainBg1Scroll(unsigned v0, unsigned v1) {
+/* Main engine, BG1. */
+static inline void SetMainBg1Scroll(unsigned x, unsigned y) {
   *(volatile s32 *)0x4000014 =
-      (s32)((v0 & 0x1FF) | (0x01FF0000 & (v1 << 0x10)));
+      (s32)((x & 0x1FF) | (0x01FF0000 & (y << 0x10)));
 }
-static inline void SetMainBg2Scroll(unsigned v0, unsigned v1) {
-  *(volatile s32 *)0x04000018 = (v0 & 0x1FF) | (0x01FF0000 & (v1 << 0x10));
+/* Main engine, BG2. */
+static inline void SetMainBg2Scroll(unsigned x, unsigned y) {
+  *(volatile s32 *)0x04000018 = (x & 0x1FF) | (0x01FF0000 & (y << 0x10));
 }
-static inline void SetMainBg3Scroll(unsigned v0, unsigned v1) {
-  *(volatile s32 *)0x0400001C = (v0 & 0x1FF) | (0x01FF0000 & (v1 << 0x10));
+/* Main engine, BG3. */
+static inline void SetMainBg3Scroll(unsigned x, unsigned y) {
+  *(volatile s32 *)0x0400001C = (x & 0x1FF) | (0x01FF0000 & (y << 0x10));
 }
-static inline void SetSubBg0Scroll(unsigned v0, unsigned v1) {
+/* Sub engine, BG0. */
+static inline void SetSubBg0Scroll(unsigned x, unsigned y) {
   *(volatile s32 *)0x4001010 =
-      (s32)((v0 & 0x1FF) | (0x01FF0000 & (v1 << 0x10)));
+      (s32)((x & 0x1FF) | (0x01FF0000 & (y << 0x10)));
 }
-static inline void SetSubBg1Scroll(unsigned v0, unsigned v1) {
+/* Sub engine, BG1. */
+static inline void SetSubBg1Scroll(unsigned x, unsigned y) {
   *(volatile s32 *)0x4001014 =
-      (s32)((v0 & 0x1FF) | (0x01FF0000 & (v1 << 0x10)));
+      (s32)((x & 0x1FF) | (0x01FF0000 & (y << 0x10)));
 }
-static inline void SetSubBg2Scroll(unsigned v0, unsigned v1) {
-  *(volatile s32 *)0x04001018 = (v0 & 0x1FF) | (0x01FF0000 & (v1 << 0x10));
+/* Sub engine, BG2. */
+static inline void SetSubBg2Scroll(unsigned x, unsigned y) {
+  *(volatile s32 *)0x04001018 = (x & 0x1FF) | (0x01FF0000 & (y << 0x10));
 }
-static inline void SetSubBg3Scroll(unsigned v0, unsigned v1) {
+/* Sub engine, BG3. */
+static inline void SetSubBg3Scroll(unsigned x, unsigned y) {
   *(volatile s32 *)0x400101c =
-      (s32)((v0 & 0x1FF) | (0x01FF0000 & (v1 << 0x10)));
+      (s32)((x & 0x1FF) | (0x01FF0000 & (y << 0x10)));
 }
 /* DISPCNT bits 13-15: the window enables. */
-static inline void SetMainWindowEnable(unsigned v0) {
+static inline void SetMainWindowEnable(unsigned windows) {
   *(volatile s32 *)0x4000000 =
-      (s32)((*(volatile s32 *)0x4000000 & ~0xE000) | (v0 << 0xD));
+      (s32)((*(volatile s32 *)0x4000000 & ~0xE000) | (windows << 0xD));
 }
-static inline void SetSubWindowEnable(unsigned v0) {
+/* The same for the sub engine. */
+static inline void SetSubWindowEnable(unsigned windows) {
   *(volatile s32 *)0x4001000 =
-      (s32)((*(volatile s32 *)0x4001000 & ~0xE000) | (v0 << 0xD));
+      (s32)((*(volatile s32 *)0x4001000 & ~0xE000) | (windows << 0xD));
 }
 
 /* BG2CNT in BG mode 5 (256-colour extended BG), written directly. */
@@ -208,6 +235,7 @@ enum AffineScreenSize { AffineSizeSmall = 0, AffineSizeLargest = 3 };
 enum CharacterBaseBlock { FirstCharacterBlock = 0, LastCharacterBlock = 15 };
 enum ScreenBaseBlock { FirstScreenBlock = 0, LastScreenBlock = 31 };
 enum AffineOverflow { OutsideTransparent = 0, OutsideWrap = 1 };
+/* Main engine. The BG3 of this mode is set by SetBg3ControlExtended. */
 static inline void SetMainAffineBackground(AffineScreenSize size,
                                            AffineOverflow over,
                                            ScreenBaseBlock screenBase,
@@ -216,6 +244,7 @@ static inline void SetMainAffineBackground(AffineScreenSize size,
       (u16)(((*(volatile u16 *)0x400000c) & 0x43) | (size << 14) |
             (charBase << 2) | (screenBase << 8) | (over << 13));
 }
+/* The same for the sub engine. */
 static inline void SetSubAffineBackground(AffineScreenSize size,
                                           AffineOverflow over,
                                           ScreenBaseBlock screenBase,
@@ -298,7 +327,7 @@ extern "C" void ApplyDisplaySettings(const DisplaySettings *settings) {
     SetBg2ControlText(
         settings->main.bg2.textSize, settings->main.bg2.colorMode,
         settings->main.bg2.screenBase, settings->main.bg2.charBase);
-    SetBg3ControlBitmap(settings->main.bg3.extendedSize, 0,
+    SetBg3ControlExtended(settings->main.bg3.extendedSize, 0,
                     settings->main.bg3.screenBase,
                     settings->main.bg3.charBase);
     break;
@@ -312,7 +341,7 @@ extern "C" void ApplyDisplaySettings(const DisplaySettings *settings) {
     SetBg2ControlAffine(settings->main.bg2.affineSize, 0,
                     settings->main.bg2.screenBase,
                     settings->main.bg2.charBase);
-    SetBg3ControlBitmap(settings->main.bg3.extendedSize, 0,
+    SetBg3ControlExtended(settings->main.bg3.extendedSize, 0,
                     settings->main.bg3.screenBase,
                     settings->main.bg3.charBase);
     break;
@@ -327,7 +356,7 @@ extern "C" void ApplyDisplaySettings(const DisplaySettings *settings) {
         (AffineScreenSize) settings->main.bg2.extendedSize, (AffineOverflow)0,
         (ScreenBaseBlock) settings->main.bg2.screenBase,
         (CharacterBaseBlock) settings->main.bg2.charBase);
-    SetBg3ControlBitmap(settings->main.bg3.extendedSize, 0,
+    SetBg3ControlExtended(settings->main.bg3.extendedSize, 0,
                     settings->main.bg3.screenBase,
                     settings->main.bg3.charBase);
     break;
@@ -391,7 +420,7 @@ extern "C" void ApplyDisplaySettings(const DisplaySettings *settings) {
     SetSubBg2ControlText(
         settings->sub.bg2.textSize, settings->sub.bg2.colorMode,
         settings->sub.bg2.screenBase, settings->sub.bg2.charBase);
-    SetSubBg3ControlBitmap(settings->sub.bg3.extendedSize, 0,
+    SetSubBg3ControlExtended(settings->sub.bg3.extendedSize, 0,
                     settings->sub.bg3.screenBase,
                     settings->sub.bg3.charBase);
     break;
@@ -405,7 +434,7 @@ extern "C" void ApplyDisplaySettings(const DisplaySettings *settings) {
     SetSubBg2ControlAffine(settings->sub.bg2.affineSize, 0,
                     settings->sub.bg2.screenBase,
                     settings->sub.bg2.charBase);
-    SetSubBg3ControlBitmap(settings->sub.bg3.extendedSize, 0,
+    SetSubBg3ControlExtended(settings->sub.bg3.extendedSize, 0,
                     settings->sub.bg3.screenBase,
                     settings->sub.bg3.charBase);
     break;
@@ -420,7 +449,7 @@ extern "C" void ApplyDisplaySettings(const DisplaySettings *settings) {
         (AffineScreenSize) settings->sub.bg2.extendedSize, (AffineOverflow)0,
         (ScreenBaseBlock) settings->sub.bg2.screenBase,
         (CharacterBaseBlock) settings->sub.bg2.charBase);
-    SetSubBg3ControlBitmap(settings->sub.bg3.extendedSize, 0,
+    SetSubBg3ControlExtended(settings->sub.bg3.extendedSize, 0,
                     settings->sub.bg3.screenBase,
                     settings->sub.bg3.charBase);
     break;

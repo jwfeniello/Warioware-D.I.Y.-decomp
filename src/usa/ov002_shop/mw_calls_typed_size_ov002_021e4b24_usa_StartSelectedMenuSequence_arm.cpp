@@ -4,7 +4,7 @@
 #define gSaveManagerHigh target_021cad24
 #define RequestSceneMode target_02002298
 #define gEditLock target_021a2c24
-#define CloseSceneFileAndWaitDevice target_0202c1a4
+#define FinishCreationLoad target_0202c1a4
 #define WriteSaveAndWait target_0202c25c
 /* NAMES END */
 typedef unsigned char u8;
@@ -13,7 +13,7 @@ typedef unsigned char u8;
 extern "C" {
 extern u8 gSaveManager[], gSaveManagerHigh[];
 extern int gShopKind, gEditLock;
-void CloseSceneFileAndWaitDevice(u8 *, u8 *), WriteSaveAndWait(u8 *),
+void FinishCreationLoad(u8 *, u8 *), WriteSaveAndWait(u8 *),
     RequestSceneMode(void *, int);
 }
 
@@ -25,7 +25,7 @@ void CloseSceneFileAndWaitDevice(u8 *, u8 *), WriteSaveAndWait(u8 *),
  * set to 1. */
 extern "C" void StartItemEditor(ShopScene *scene) {
   u8 *data = gSaveManager + 0x3000; /* SaveManager.workBuffers[0] */
-  CloseSceneFileAndWaitDevice(gSaveManager, data);
+  FinishCreationLoad(gSaveManager, data);
   *(u8 **)(gSaveManagerHigh + 0xb2c) = data;
   if (gSaveManagerHigh[0xb08]) /* SaveManager.dirty */
     WriteSaveAndWait(gSaveManager);

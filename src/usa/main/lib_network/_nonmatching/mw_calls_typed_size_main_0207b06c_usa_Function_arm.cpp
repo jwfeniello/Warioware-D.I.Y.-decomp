@@ -1,7 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OS_CreateThread target_02093140
-#define WakeThreadLocked target_020934dc
-#define DoNothing_02000b98 target_02000b98
+#define OS_WakeupThreadDirect target_020934dc
+#define cps_tcpip target_0207dddc
+#define network_scavenger target_0207ea40
+#define KeepVersionText target_02000b98
 #define OS_GetTick target_02094654
 #define OS_GetMacAddress target_02094c8c
 /* NAMES END */
@@ -18,20 +20,20 @@ extern "C" u32 target_020c7960;
 extern "C" void target_02000be8(void);
 extern "C" void target_0207b060(void);
 extern "C" void target_0207b064(void);
-extern "C" void target_0207dddc(void);
-extern "C" void target_0207ea40(void);
-extern "C" void DoNothing_02000b98(void *);
+extern "C" void cps_tcpip(void);
+extern "C" void network_scavenger(void);
+extern "C" void KeepVersionText(void *);
 extern "C" u64 OS_GetTick(void);
 extern "C" void OS_GetMacAddress(void *);
 extern "C" void OS_CreateThread(void *, void *, int, void *, int, u32);
-extern "C" void WakeThreadLocked(void *);
+extern "C" void OS_WakeupThreadDirect(void *);
 
 extern "C" void main_0207b06c_usa_Function(u32 *cfg)
 {
     u64 seed;
     u64 x;
 
-    DoNothing_02000b98((void *)target_02000be8);
+    KeepVersionText((void *)target_02000be8);
     seed = ((u64)cfg[6] << 32) | cfg[5];
     if (seed == 0)
         seed = OS_GetTick();
@@ -65,8 +67,8 @@ extern "C" void main_0207b06c_usa_Function(u32 *cfg)
     *(u16 *)(target_021cdb44 + 8) = (u16)((u32)(((x >> 32) * 0xf88) >> 32) + 0x400);
     OS_GetMacAddress(target_021ce02c);
     target_021cdb44[1] = 0;
-    OS_CreateThread(target_021cddac, (void *)target_0207dddc, 0, target_021cf380, 0x800, target_020c7960);
-    OS_CreateThread(target_021cdcec, (void *)target_0207ea40, 0, target_021ceb80, 0x800, target_020c7960);
-    WakeThreadLocked(target_021cddac);
-    WakeThreadLocked(target_021cdcec);
+    OS_CreateThread(target_021cddac, (void *)cps_tcpip, 0, target_021cf380, 0x800, target_020c7960);
+    OS_CreateThread(target_021cdcec, (void *)network_scavenger, 0, target_021ceb80, 0x800, target_020c7960);
+    OS_WakeupThreadDirect(target_021cddac);
+    OS_WakeupThreadDirect(target_021cdcec);
 }

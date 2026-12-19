@@ -4,11 +4,12 @@
 #define StartCenterFadeOut target_0220276c
 #define SetCenterStep target_021fc004
 #define StopSoundEffect target_02005bb0
+#define EndDelivery_data_02206310 target_02206310
 /* NAMES END */
 #include "wwdiy/center_exchange.h"
 
 /* Entries of the callback table, by number. */
-#define gStep622CloseDelivery target_02206310
+#define gStep622CloseDelivery EndDelivery_data_02206310
 typedef void (CenterScene::*Callback)();
 extern "C" SceneCallback gStep622CloseDelivery, gNoCallback;
 extern "C" void StartCenterFadeOut(CenterScene *, SceneCallback, int, int, int),

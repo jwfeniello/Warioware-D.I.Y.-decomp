@@ -1,13 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LayOutFriendList ov005_021febdc_usa_SetTransferRowCallbacksAndPositions
-#define SetSpritePosition_021e3ba4 target_021e3ba4
+#define MoveCenterSprite target_021e3ba4
 /* NAMES END */
 #include "wwdiy/center_exchange.h"
 typedef unsigned char u8;
 struct Widget {
   u8 data[368];
 };
-extern "C" void SetSpritePosition_021e3ba4(u8 *, int, int);
+extern "C" void MoveCenterSprite(u8 *, int, int);
 struct Pair {
   Widget widgets[2];
 };
@@ -35,7 +35,7 @@ extern "C" void LayOutFriendList(
     *(short *)(scene + i * 368 + MARK_X) = (offset + 77);
     *(short *)(scene + i * 368 + MARK_Y) = y;
     for (int j = 0; j < 2; j++) {
-      SetSpritePosition_021e3ba4(((Widget *)((Pair *)(scene + NUMBERS))[i].widgets)[j].data, 0,
+      MoveCenterSprite(((Widget *)((Pair *)(scene + NUMBERS))[i].widgets)[j].data, 0,
                       y);
     }
   }

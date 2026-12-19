@@ -1,9 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PreviewCreation ov005_022021d4_usa_ghidra_dwarf_records_proto_relocated
-#define gSaveWorkBuffer target_021a5d24
 #define GetKindIndex target_0220247c_a1
 #define StartCreationLoad target_0202bff0_a5
 #define gSaveManager target_021a2d24
+#define gSaveWorkBuffer target_021a5d24
 #define SetCaseKind target_020422a8_a2
 #define ShowCase target_02201e48_a4
 /* NAMES END */

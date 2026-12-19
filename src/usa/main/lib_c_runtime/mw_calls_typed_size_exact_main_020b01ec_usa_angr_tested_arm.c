@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define IncrementDecimalDigits main_020b01ec_usa_angr
+#define __dorounddecup main_020b01ec_usa_angr
 /* NAMES END */
 typedef struct Counter {
     char pad_0[2];
@@ -8,7 +8,7 @@ typedef struct Counter {
     unsigned char digits[1];
 } Counter;
 
-void IncrementDecimalDigits(Counter *self, unsigned int len)
+void __dorounddecup(Counter *self, unsigned int len)
 {
     unsigned char *first = self->digits;
     unsigned char *p = first + len - 1;

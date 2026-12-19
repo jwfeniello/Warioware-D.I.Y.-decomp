@@ -10,7 +10,9 @@
 #define gGraphicsMenuObject target_021a2c64
 #define gSaveManagerHigh target_021cad24
 #define gMessageBank target_021a2760
+#define gObjectMenuDirectory target_02206ca4
 #define gBgLayers target_021a0ad0
+#define str_GTOE1_NSCR target_02206dac
 #define gNoCallback target_020bfc00
 #define GetObjectSize target_02030fec
 #define GetObjectArtFrameCount target_02031458
@@ -28,7 +30,7 @@
 #define SetRomDirectory target_0200136c
 #define LoadScreenTilemap target_02009380
 #define FillTilemapRange target_02008e20
-#define RefreshObjectAnimationSelector_021fe400 target_021fe400
+#define ShowObjectArtScreen target_021fe400
 #define DestructImageBuffer target_01ff81fc
 /* NAMES END */
 #include "generated/member_callback.h"
@@ -41,7 +43,7 @@ extern int gGraphicsMenuAnimation;  /* animation chosen on the object screen */
 extern int gGraphicsMenuObject;  /* object chosen on the object screen */
 extern GraphicsAppState gSaveManagerHigh;
 extern u8 gMessageBank[];
-extern u8 target_02206ca4[], gBgLayers[], target_02206dac[], target_021a0b0c[];
+extern u8 gObjectMenuDirectory[], gBgLayers[], str_GTOE1_NSCR[], target_021a0b0c[];
 /* The object screen's callback table and the empty callback. */
 extern MemberCallbackRecord target_02205524[], gNoCallback;
 /* The size of an object and the frame count of animation (object, animation). */
@@ -59,7 +61,7 @@ void ConstructImageBuffer(GraphicsSurface *), InitObjectFrameCanvas(GraphicsSurf
     CopyToVram(int, u8 *, int, int), DrawSpriteText_020376c4(GraphicsWidget *, u8 *, int),
     SetControlVisibility(GraphicsWidget *, int), PlaceDisplayObjectAt(GraphicsWidget *, GraphicsWidget *),
     SetRomDirectory(u8 *), LoadScreenTilemap(u8 *, u8 *, int, int), FillTilemapRange(u8 *, int),
-    RefreshObjectAnimationSelector_021fe400(GraphicsObjectMenu *),
+    ShowObjectArtScreen(GraphicsObjectMenu *),
     MoveDisplayObjectToObject(GraphicsWidget *, GraphicsWidget *, int, int), DestructImageBuffer(GraphicsSurface *);
 }
 
@@ -151,10 +153,10 @@ extern "C" void PopulateObjectAnimationSelector(GraphicsObjectMenu *menu, int ob
     PlaceDisplayObjectAt(&menu->animationWidgets[ANIMATION_MARK], button);
     PlaceDisplayObjectAt(&menu->animationWidgets[ANIMATION_CURSOR], button);
   }
-  SetRomDirectory(target_02206ca4);
-  LoadScreenTilemap(gBgLayers, target_02206dac, 0, 0);
+  SetRomDirectory(gObjectMenuDirectory);
+  LoadScreenTilemap(gBgLayers, str_GTOE1_NSCR, 0, 0);
   FillTilemapRange(target_021a0b0c, 0);
-  RefreshObjectAnimationSelector_021fe400(menu);
+  ShowObjectArtScreen(menu);
   GraphicsWidget *active = &menu->animationWidgets[ANIMATION_BUTTONS + menu->animation];
   MoveDisplayObjectToObject(&menu->animationWidgets[ANIMATION_MARK], active, 8, 4);
   MoveDisplayObjectToObject(&menu->animationWidgets[ANIMATION_CURSOR], active, 8, 4);
