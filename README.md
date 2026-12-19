@@ -10,6 +10,8 @@ The recovered C and C++ code is in [src](src), one folder per game area: [src/us
 
 The [microgame action dispatcher](src/usa/itcm/_nonmatching/mw_calls_typed_size_itcm_01ffb8ac_usa_ExecuteMicrogameRuleActions_arm.cpp) shows how rules move objects, change switches, play animations, and queue sounds.
 
+Curious what was hiding in the game? See the [interesting findings](docs/interesting_findings.md): a debug boot menu's buttons, test tutorials, a hidden button combination and a few bugs in the original.
+
 > **Project status: byte matching is finished as far as this project goes.**
 > The game builds from this source into a ROM that works the same as retail: 83.18% of the code compiles to the exact retail bytes, and nearly all of the rest is C/C++ that behaves like retail and is tested against it (see [Playable build from source](#playable-build-from-source)). Only two small networking helpers, 48 bytes in all, still use retail code. For anyone reading, modding or studying the game, that is effectively as good as a 100% byte-matched ROM, so I have no plans to chase the remaining byte differences. The remaining fuzzy functions differ from retail in register use or instruction order, not in what they do.
 >
