@@ -32,7 +32,7 @@ u8 *GetDisplayChild(u8 *, unsigned),
 
 // Display slot 18 (effect), for an effect action (enum EffectMode):
 // 0 starts the flash, 1 the shake (UpdateSceneFlashAndShake runs both), 2
-// shows the particles moving at the tempo, 3 freezes: the particles stop
+// drops the confetti (the particles) at the tempo, 3 freezes: they stop
 // and the main screen's BG and OBJ palette rows become the negative
 // palette. Nothing happens once frozen.
 extern "C" void
@@ -40,13 +40,13 @@ StartMicrogameSceneEffect(MicrogameDisplay *display, int effect, int tempo) {
   if (display->frozen)
     return;
   switch (effect) {
-  case EFFECT_0:
+  case EFFECT_FLASH:
     display->flashTime = DISPLAY_FLASH_TIME;
     break;
-  case EFFECT_1:
+  case EFFECT_SHAKE:
     display->shakeTime = DISPLAY_SHAKE_TIME;
     break;
-  case EFFECT_ONCE:
+  case EFFECT_CONFETTI:
     if (display->particles) {
       SetControlVisibility(display->particles, 1);
       int i = 0;

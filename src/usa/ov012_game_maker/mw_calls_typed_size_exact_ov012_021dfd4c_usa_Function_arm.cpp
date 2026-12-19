@@ -49,7 +49,7 @@ void StartDisplayFade(void *, int, int, int, int);
 
 extern u8 gMakerImporting[];
 /* gSaveManager.workBuffers[0] (wwdiy/save.h): the copy an editor hands
- * back. Its byte 0x3101 (GAME_BYTE_3101) and the pattern of its song are
+ * back. Its byte 0x3101 (GAME_NO_BACKGROUND) and the pattern of its song are
  * also addressed directly. */
 extern u8 gSaveWorkBuffer[];
 extern u8 target_021a8d24[];   /* workBuffers[0] + 0x3000 */

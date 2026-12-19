@@ -1,9 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawCaseHeader main_0204128c_usa_ConfigureSceneControlText
-#define SetLetterAndNumberSprites target_02041808
+#define DrawPackageNumber target_02041808
 #define GetCharacterSpriteWidth target_020406a0
 #define DrawDateTimeSprites target_020419f4
-#define GetControlTextId target_02042cfc
+#define GetCaseShippedDay target_02042cfc
 #define LayoutCaseFront target_02041be4
 #define DrawAlignedSpriteLabel target_02041598
 #define SetControlVisibility target_0200ea20
@@ -24,14 +24,14 @@ typedef unsigned char u8;
 #define HEADER_ACCENT_COLOR 0xa9
 
 extern "C" {
-/* A value per kind passed to SetLetterAndNumberSprites. */
+/* A value per kind passed to DrawPackageNumber. */
 extern signed char target_020b8038[];
-void LayoutCaseFront(CreationCase *), SetLetterAndNumberSprites(CreationCase *, int, int, u8 *),
+void LayoutCaseFront(CreationCase *), DrawPackageNumber(CreationCase *, int, int, u8 *),
     DrawDateTimeSprites(CreationCase *, void *, int, int, int),
     DrawAlignedSpriteLabel(CreationCase *, void *, u8 *, int, int, int, int, int, int, int),
     SetControlVisibility(void *, int), SetEntryAnimation(void *, int, int),
     SetTextPositionOffset(CreationCase *, void *, int);
-int GetControlTextId(CreationCase *, u8 *), GetCharacterSpriteWidth(int),
+int GetCaseShippedDay(CreationCase *, u8 *), GetCharacterSpriteWidth(int),
     GetTextMaxLineWidth(u8 *, int, u8 *);
 }
 
@@ -58,9 +58,9 @@ extern "C" void DrawCaseHeader(CreationCase *box,
   LayoutCaseFront(box);
   switch (box->kind) {
   case 0: {
-    SetLetterAndNumberSprites(box, box->accentColor,
+    DrawPackageNumber(box, box->accentColor,
                     target_020b8038[box->kind], header);
-    int count = GetControlTextId(box, header);
+    int count = GetCaseShippedDay(box, header);
     int alternate = GetCharacterSpriteWidth(box->accentColor) == 1;
     DrawDateTimeSprites(box, box->letterSprites, count, (u8)alternate, 1);
     break;
@@ -79,9 +79,9 @@ extern "C" void DrawCaseHeader(CreationCase *box,
       int width = GetTextMaxLineWidth(gFont, 0, header + HEADER_TITLE);
       SetTextPositionOffset(box, box->sprite228, 56 - width);
     }
-    SetLetterAndNumberSprites(box, box->color,
+    DrawPackageNumber(box, box->color,
                     target_020b8038[box->kind], header);
-    int count = GetControlTextId(box, header);
+    int count = GetCaseShippedDay(box, header);
     int alternate = GetCharacterSpriteWidth(box->color) == 1;
     DrawDateTimeSprites(box, box->letterSprites, count, (u8)alternate, 1);
     break;

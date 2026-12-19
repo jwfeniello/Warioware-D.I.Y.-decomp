@@ -44,7 +44,7 @@ enum SaveKind {
 
 // Bits of SaveRecord.flags.
 #define SAVE_FLAG_SOUND_MODE 0x1       // sound output setting
-#define SAVE_FLAG_100 0x100            // set by UpdateDailyRecords; unknown
+#define SAVE_FLAG_NEW_COMICS 0x100     // UpdateDailyRecords put the next comics on sale
 #define SAVE_FLAG_COUNTER_REWARDS 0x400  // lifetime counters award items
 // The D.I.Y. Data screen's "You've earned all the medals!" message was shown
 // (ov010 sets it once all medals are earned, so it shows once).
@@ -70,24 +70,27 @@ enum SaveKind {
 // Item status (itemStatus). CountObtainedItems counts 1 and 2;
 // IsItemRowObtained wants every item of a row at 1 or 2.
 #define ITEM_NONE 0
-#define ITEM_OBTAINED 1            // ApplyUnlockRewards grants with this
+#define ITEM_OBTAINED 1            // GiveMedalRewards grants with this
 #define ITEM_DONE 3
 
-// Menu entries (entryStatusPrimary/Secondary). The counts are the four ints
-// at gMenuEntryCounts, {32, 8, 4, 16}; these name their indexes.
-#define MENU_SECONDARY_TOTAL 0
-#define MENU_SECONDARY_ROW 1
-#define MENU_PRIMARY_ROW 2
-#define MENU_PRIMARY_TOTAL 3
+// The jobs (jobStatus) and the Assembly Dojo's techniques (techniqueStatus)
+// open a row at a time. The counts are the four ints at gMenuEntryCounts,
+// {32, 8, 4, 16}; these name their indexes.
+#define TECHNIQUE_TOTAL 0
+#define TECHNIQUE_ROW 1
+#define JOB_ROW 2
+#define JOB_TOTAL 3
 #define ENTRY_LOCKED 0
 #define ENTRY_UNLOCKED 1
 #define ENTRY_COMPLETE 3
 
-// The ov002 menu entries with scores (menuEntryState, menuEntryScores).
-#define MENU_ENTRIES 22
-#define MENU_ENTRY_SCORES 3
+// The Game Blender's stages (stageState, stageScores).
+#define BLENDER_STAGES 22
+#define BLENDER_STAGE_SCORES 3
 
-#define SAVE_UNLOCKS 120           // unlockStage
+// medalState. The text of medal i is message 0x39007a + i and its name
+// 0x390001 + i (MesgOData; python scripts/messages.py bank 0x39).
+#define SAVE_MEDALS 120
 #define SAVE_COLLECTION 128        // threadOrder, threadStates
 #define SAVE_ITEMS_PER_DAY 10      // AddCollectedItem's daily limit (threads added a day)
 // SaveRecord.threadStates: the message board's threads (ov009).
@@ -132,16 +135,18 @@ typedef struct SaveRecord {
   u8 unknown009c[12];  // 0x009c
   u8 unknown00a8[600];  // 0x00a8
   u8 unknown0300[950];  // 0x0300
-  // 0x06b6: one byte per kind (CountMenuStorageEntries reads 0x6b6 + kind);
-  // CollectUnlockedItems awards items while [0] is set.
-  u8 unknown06b6;  // 0x06b6
-  u8 unknown06b7;  // 0x06b7
-  u8 unknown06b8;  // 0x06b8
-  // 0x06bc: per kind, kept across a reset. 0x0202b318 adds 1 to [kind] before
-  // it resets the work data of that kind (probably creations started);
-  // CollectUnlockedItems and UpdateUnlockFlags award items at 1-40.
-  ThreeWords lifetimeCounters;
-  ThreeWords unknown06c8;  // 0x06c8: per kind; 0x0202b380 adds 1 like the above
+  // 0x06b6: one byte per kind (CountMenuStorageEntries reads 0x6b6 + kind),
+  // nonzero once the kind's MakerMatic can be used (ov008, ov002, ov003);
+  // CollectUnlockedItems awards items while the first is set.
+  u8 gameMakerOpen;  // 0x06b6
+  u8 recordMakerOpen;  // 0x06b7
+  u8 comicMakerOpen;  // 0x06b8
+  // 0x06bc: per kind, the player's own creations shipped (medals 52-69);
+  // kept across a reset. 0x0202b318 adds 1 to [kind] after shipping one and
+  // resets the work data of that kind. CollectUnlockedItems awards forum
+  // threads at 1-40 games.
+  ThreeWords creationsShipped;
+  ThreeWords jobsShipped;  // 0x06c8: per kind, the same for jobs and lessons (0x0202b380)
   u16 groupPairSlots[3][2];  // 0x06d4: [kind]; slot entries
   u16 groupSlots[3][91];  // 0x06e0: [kind]; slot entries
   u16 extraSlots[30];  // 0x0902: kind 0 only
@@ -149,39 +154,39 @@ typedef struct SaveRecord {
   // 0x0950: [kind][item]: ITEM_* status of built-in item `item` (its ROM file
   // is GetBuiltinMnPath(kind, item)); 90 used, 5 rows of 18.
   u8 itemStatus[3][95];
-  u8 entryStatusPrimary[30];  // 0x0a6d: ENTRY_*; 16 used
-  // 0x0a8b: [kind][3]. SetSceneRecordProgress writes it; CountMenuStorageEntries
+  u8 jobStatus[30];  // 0x0a6d: the 16 jobs, ENTRY_*
+  // 0x0a8b: [kind][3], steps done of the D.I.Y. 101 lessons. SetSceneRecordProgress writes it; CountMenuStorageEntries
   // compares [kind][0] with 7 or 2, CollectUnlockedItems [0][2] with 9.
-  u8 unknown0a8b[3][3];
-  u8 entryStatusSecondary[32];  // 0x0a94: ENTRY_*
-  // 0x0ab4-0x2649: per-slot tables of kind 0 that follow the order of
-  // groupSlots[0]: SwapGroupSlots swaps unknown0ab4, stat0C1E,
-  // stat0D88, stat0EF2, recordStatPrimary, stat2154, unknown22be and
-  // menuStatPrimary together with the slots; ClearGameSlotTables clears them.
-  u16 unknown0ab4[91];  // 0x0ab4
+  u8 lessonStepsDone[3][3];
+  u8 techniqueStatus[32];  // 0x0a94: the Assembly Dojo's 32 techniques, ENTRY_*
+  // 0x0ab4-0x2865: sales and scores of the games on the shelves, kept by
+  // UpdateDailyRecords. The first table of each pair is per slot of the
+  // player's shelves and follows groupSlots[0] (SwapGroupSlots swaps the
+  // entries together, ClearGameSlotTables clears them); the second, "Builtin",
+  // is per built-in game. Counts stop at 9999.
+  u16 unknown0ab4[91];  // 0x0ab4: only cleared, swapped and passed to RollDailyGameSales, which ignores it
   u16 unknown0b6a[90];  // 0x0b6a
-  u16 stat0C1E[91];  // 0x0c1e: per-entry u16 stat (meaning unknown)
-  u16 stat0CD4[90];  // 0x0cd4: per-entry u16 stat (meaning unknown)
-  u16 stat0D88[91];  // 0x0d88: per-entry u16 stat (meaning unknown)
-  u16 stat0E3E[90];  // 0x0e3e: per-entry u16 stat (meaning unknown)
-  u16 stat0EF2[91];  // 0x0ef2: per-entry u16 stat (meaning unknown)
-  u16 stat0FA8[90];  // 0x0fa8: per-entry u16 stat (meaning unknown)
-  u16 recordStatPrimary[91][12];  // 0x105c
-  u16 recordStatSecondary[90][12];  // 0x18e4
-  u16 stat2154[91];  // 0x2154: per-entry u16 stat (meaning unknown)
-  u16 stat220A[90];  // 0x220a: per-entry u16 stat (meaning unknown)
-  u16 unknown22be[91];  // 0x22be
-  u16 unknown2374[90];  // 0x2374
-  u16 menuStatPrimary[91][3];  // 0x2428
-  u16 menuStatSecondary[90][3];  // 0x264a
+  u16 totalSales[91];  // 0x0c1e
+  u16 totalSalesBuiltin[90];  // 0x0cd4
+  u16 salesToday[91];  // 0x0d88: the last day rolled
+  u16 salesTodayBuiltin[90];  // 0x0e3e
+  u16 salesYesterday[91];  // 0x0ef2: the day before that
+  u16 salesYesterdayBuiltin[90];  // 0x0fa8
+  u16 weeklySales[91][12];  // 0x105c: [slot][week since it was added]
+  u16 weeklySalesBuiltin[90][12];  // 0x18e4
+  u16 salesLastWeek[91];  // 0x2154: the last calendar week that ended
+  u16 salesLastWeekBuiltin[90];  // 0x220a
+  u16 salesThisWeek[91];  // 0x22be: the running week
+  u16 salesThisWeekBuiltin[90];  // 0x2374
+  u16 bestScores[91][3];  // 0x2428: shown as three rows by DisplayMenuStatRows
+  u16 bestScoresBuiltin[90][3];  // 0x264a
   u16 obtainedDay[3][90];  // 0x2866: [kind][item] day the item was obtained
-  // 0x2a82: per ov002 menu entry, 0 locked, then 1 or 2 (UnlockFinalMenuEntries,
-  // UpdateShelfPageTabs, UpdateUnlockFlags).
-  u8 menuEntryState[MENU_ENTRIES];
-  // 0x2a98: three scores per menu entry, shown clamped to 0-999 by
-  // ShowStageScorePanel (probably the best three); ClearMenuEntryScores clears
-  // an entry's; UpdateUnlockFlags tests [0..6][0].
-  u16 menuEntryScores[MENU_ENTRIES][MENU_ENTRY_SCORES];
+  // 0x2a82: per Game Blender stage, 0 locked, then 1 or 2 (UnlockFinalMenuEntries,
+  // UpdateShelfPageTabs, UpdateMedals).
+  u8 stageState[BLENDER_STAGES];
+  // 0x2a98: the three best scores per stage, shown clamped to 0-999 by
+  // ShowStageScorePanel; ClearMenuEntryScores clears a stage's; UpdateMedals tests [0..6][0].
+  u16 stageScores[BLENDER_STAGES][BLENDER_STAGE_SCORES];
   u8 progressFlags[13];  // 0x2b1c: 0x2b21 and 0x2b22 start at 1
   unsigned flags;  // 0x2b2c: SAVE_FLAG_*
   // 0x2b30-0x2c30: the message board's threads (ov009). AddCollectedItem
@@ -190,25 +195,26 @@ typedef struct SaveRecord {
   u8 threadCount;  // 0x2b30: entries of threadOrder, at most 128
   u8 threadOrder[SAVE_COLLECTION];  // 0x2b31: thread ids in the board's list order
   u8 threadStates[SAVE_COLLECTION];  // 0x2bb1: per thread id, THREAD_*
-  // 0x2c31: per unlock. UpdateUnlockFlags sets 0 -> 1 when the unlock's
-  // condition holds; ApplyUnlockRewards moves 1 or 2 on by 2, and by 2 more
+  // 0x2c31: per medal. UpdateMedals sets 0 -> 1 when the medal's
+  // condition holds; GiveMedalRewards moves 1 or 2 on by 2, and by 2 more
   // when it grants a reward.
-  u8 unlockStage[SAVE_UNLOCKS];
-  unsigned unknown2cac;  // 0x2cac
-  // 0x2cb0: per kind, in frames; UpdateUnlockFlags compares it with 1 to 50
-  // hours (probably time spent in that kind's editor).
+  u8 medalState[SAVE_MEDALS];
+  unsigned brandCopiesSold;  // 0x2cac: at most 999999 (medals 23-29: 100 to 4000)
+  // 0x2cb0: per kind, in frames; UpdateMedals compares it with 1 to 50
+  // hours (medals 70-86, "Spent more than ... with the Game MakerMatic").
   ThreeWords editTime;
-  unsigned unknown2cbc;  // 0x2cbc: unlock thresholds 10, 20
-  unsigned unknown2cc0;  // 0x2cc0: unlock thresholds 1, 5, 10, 20, 30
-  unsigned unknown2cc4;  // 0x2cc4: nonzero sets one unlock
-  unsigned unknown2cc8;  // 0x2cc8: unlock thresholds 1, 2, 5
-  unsigned unknown2ccc;  // 0x2ccc: unlock thresholds 5, 10, 30, 50, 100
-  unsigned unknown2cd0;  // 0x2cd0: unlock thresholds 5, 10, 30, 50
-  unsigned unknown2cd4;  // 0x2cd4: unlock thresholds 1, 3, 5, 10
+  unsigned jobGamesShipped;  // 0x2cbc: medals 45-46 at 10, 20
+  unsigned friendConnections;  // 0x2cc0: connections to a friend's DS; medals 89-93 at 1, 5, 10, 20, 30
+  unsigned wiiConnections;  // 0x2cc4: medal 88 at 1
+  unsigned challengesEntered;  // 0x2cc8: design challenges; medals 111-113 at 1, 2, 5
+  unsigned productsSentToFriends;  // 0x2ccc: medals 94-98 at 5, 10, 30, 50, 100
+  unsigned productsReceivedFromFriends;  // 0x2cd0: medals 99-102 at 5, 10, 30, 50
+  unsigned friendCodesRegistered;  // 0x2cd4: medals 107-110 at 1, 3, 5, 10
   u8 dayCount;  // 0x2cd8: days played, at most 99
   u16 lastDay;  // 0x2cda: day number when last loaded
   // 0x2cdc: six game titles shown by medals 30-35 of the D.I.Y. Data screen
-  // (ov010, gMedalGameNames); probably the game that reached each sales mark.
+  // (ov010, gMedalGameNames): the first game to sell more than 50 to 500
+  // copies (UpdateDailyRecords).
   u8 medalGameNames[SAVE_MEDAL_GAME_NAMES][SAVE_GAME_NAME_BYTES];
   u8 selectedEntry;  // 0x2d72: menu entry selected at load
   u8 unknown2d73[5];  // 0x2d73
@@ -220,12 +226,12 @@ typedef struct SaveRecord {
 
 WWDIY_CHECK(CheckSaveSize, sizeof(SaveRecord) == SAVE_RECORD_SIZE);
 WWDIY_CHECK(CheckSaveBanks, OFFSET_OF(SaveRecord, blockBank) == 0x18);
-WWDIY_CHECK(CheckSaveCounters, OFFSET_OF(SaveRecord, lifetimeCounters) == 0x6bc);
-WWDIY_CHECK(CheckSaveProgress, OFFSET_OF(SaveRecord, unknown0a8b) == 0xa8b);
-WWDIY_CHECK(CheckSaveEntryState, OFFSET_OF(SaveRecord, menuEntryState) == 0x2a82);
-WWDIY_CHECK(CheckSaveEntryScores, OFFSET_OF(SaveRecord, menuEntryScores) == 0x2a98);
+WWDIY_CHECK(CheckSaveCounters, OFFSET_OF(SaveRecord, creationsShipped) == 0x6bc);
+WWDIY_CHECK(CheckSaveProgress, OFFSET_OF(SaveRecord, lessonStepsDone) == 0xa8b);
+WWDIY_CHECK(CheckSaveEntryState, OFFSET_OF(SaveRecord, stageState) == 0x2a82);
+WWDIY_CHECK(CheckSaveEntryScores, OFFSET_OF(SaveRecord, stageScores) == 0x2a98);
 WWDIY_CHECK(CheckSaveFlags, OFFSET_OF(SaveRecord, flags) == 0x2b2c);
-WWDIY_CHECK(CheckSaveUnlocks, OFFSET_OF(SaveRecord, unlockStage) == 0x2c31);
+WWDIY_CHECK(CheckSaveUnlocks, OFFSET_OF(SaveRecord, medalState) == 0x2c31);
 WWDIY_CHECK(CheckSaveEditTime, OFFSET_OF(SaveRecord, editTime) == 0x2cb0);
 WWDIY_CHECK(CheckSaveDayCount, OFFSET_OF(SaveRecord, dayCount) == 0x2cd8);
 WWDIY_CHECK(CheckSaveLastMac, OFFSET_OF(SaveRecord, lastMac) == 0x2d78);
@@ -234,8 +240,17 @@ WWDIY_CHECK(CheckSaveLastMac, OFFSET_OF(SaveRecord, lastMac) == 0x2d78);
 // checksums use ByteChecksum with 0x04, 0x10 and 0x14 zeroed
 // (ComputeRecordChecksum, ComputeSaveRecordChecksum).
 #define CREATION_VERSION 0x11      // WriteCreationToFreeBlock writes it to both
-#define CREATION_STATE_SHIPPED 2   // CreationHeader.state of a shipped job
 #define CREATION_DESIGN_SPECIAL 8  // CreationHeader.design
+// CreationHeader.origin (the ROM's built-in files and the downloads show the
+// meaning).
+enum CreationOrigin {
+  CREATION_OWN = 0,        // made in a MakerMatic
+  CREATION_BUILTIN = 1,    // Diamond Software's games, records and comics
+  CREATION_JOB = 2,        // a job's game or a dojo technique (ShipJob, ov015)
+  CREATION_LESSON = 3,     // a D.I.Y. 101 lesson
+  CREATION_NINSOFT = 4,    // from the NinSoft Store (code "nint")
+  CREATION_THEMED = 5      // a design challenge's theme (code "them")
+};
 typedef struct CreationHeader {
   u16 version;               // 0x00: IsValidArchiveHeader wants > 0x10
   u16 version2;              // 0x02: likewise
@@ -256,28 +271,42 @@ typedef struct CreationHeader {
   // cleared before the text is written.
   u8 description[0xa4 - 0x5b];
   u8 kind;                   // 0xa4: enum SaveKind; GetSaveRecordSize(kind)
-  // 0xa5: 0 for the player's own creations; ShipJob (ov015) sets it to
-  // CREATION_STATE_SHIPPED. Nonzero fails IsCreationFromThisSave when asked;
-  // ov008 resets the statistics of a creation with 1-4 here; the record
-  // card shows it as an animation and hides the brand when it is set.
-  u8 state;
+  // 0xa5: enum CreationOrigin. Only CREATION_OWN is sold and rated; the
+  // record card shows it as an animation and hides the brand when it is set.
+  u8 origin;
   // 0xa6: the package's shape (design), 0-7; CREATION_DESIGN_SPECIAL (8)
   // fails IsCreationFromThisSave and draws the special package (CCase).
   u8 design;
   u8 logoStyle;              // 0xa7: the logo style (CCase's sticker), 0-7
   u8 color;                  // 0xa8: the package's colour, 0-7
   u8 logoColor;              // 0xa9: the logo's colour, 0-7
-  // 0xaa-0xcd: 0xac is the date CCase shows for a creation not obtained
-  // from the shop (GetCaseDay).
-  u8 unknownAA[0xce - 0xaa];
-  // 0xce: probably a record's length in seconds (CCase shows it as minutes
-  // and seconds).
-  u8 length;
-  // 0xcf: four letters, probably the product code on the package: a
-  // MesgBCode message picked by the brand, or "wari" for jobs and lessons
-  // (ov016 MakeShipCode).
+  u8 unusedAA;               // 0xaa: only copied
+  // 0xac: the day it came to this save: the shipping day (StampShippedGame,
+  // ...Record, ...Comic), or the day it was received (StampReceivedCreation).
+  // Sales are rolled for 84 days from here (UpdateDailyRecords).
+  u16 addedDay;
+  u16 unusedAE;              // 0xae: only copied
+  // 0xb0: sales per week, for the chart on the back of a case that is not on
+  // a shelf (GetRecordBarChartValue; a game on the shelf has its own in
+  // SaveRecord.weeklySales). Cleared when a creation is received.
+  u16 weeklySales[12];
+  // 0xc8: cleared with them and otherwise only copied; the shape of
+  // SaveRecord.bestScores[slot].
+  u16 unusedBestScores[3];
+  u8 length;                 // 0xce: a record's length in seconds (GetSongLengthSeconds)
+  // 0xcf: the four letters of the package number, which the case prints as
+  // kind letter (g, r, m) - code - number + 1 (4 digits) - copies (3 digits),
+  // such as G-WARI-0016-001 (DrawPackageNumber). The code is a MesgBCode
+  // message picked by the brand, or "wari" for jobs and lessons (ov016
+  // MakeShipCode; MakeBrandCode makes a first one from the brand's letters).
   u8 code[4];
-  u8 unknownD3[0xda - 0xd3];
+  u8 unusedD3;
+  // 0xd4: how many creations of the kind (or jobs) the save had shipped:
+  // SaveRecord.creationsShipped or jobsShipped. Printed plus 1.
+  unsigned number;
+  // 0xd8: times it was passed on to another save, at most 999
+  // (StampReceivedCreation); 0 again when its maker edits it.
+  u16 copies;
   // 0xda: who made it: SaveRecord.ownerMac, .createdDay and .saveId of the
   // save that made it (IsCreationFromThisSave compares them).
   u8 authorMac[6];
@@ -289,8 +318,11 @@ typedef struct CreationHeader {
   // 0xe9: under gEditLock 2-4 the title cannot be edited while it is set
   // (ov012 IsMakerTitleLocked, ov013, ov014).
   u8 titleLock;
-  // 0xea: the shop reads its rating here, 0-19 (wwdiy/shop.h).
-  u8 unknownEA[0xf0 - 0xea];
+  // 0xea: how well the game sells, 0-19, and 0xec: its strongest side (art,
+  // music or rules: enum ShopRatingAspect). RateShippedGame sets both.
+  u16 rating;
+  u16 ratingAspect;
+  u16 shippedDay;            // 0xee: the day it was shipped (GetCaseShippedDay)
   unsigned deviceId[4];      // 0xf0: 16 bytes read through CallIfEnabled(gBackupDevice)
 } CreationHeader;
 
@@ -302,6 +334,11 @@ WWDIY_CHECK(CheckHeaderKind, OFFSET_OF(CreationHeader, kind) == 0xa4);
 WWDIY_CHECK(CheckHeaderColor, OFFSET_OF(CreationHeader, color) == 0xa8);
 WWDIY_CHECK(CheckHeaderLength, OFFSET_OF(CreationHeader, length) == 0xce);
 WWDIY_CHECK(CheckHeaderCode, OFFSET_OF(CreationHeader, code) == 0xcf);
+WWDIY_CHECK(CheckHeaderAddedDay, OFFSET_OF(CreationHeader, addedDay) == 0xac);
+WWDIY_CHECK(CheckHeaderNumber, OFFSET_OF(CreationHeader, number) == 0xd4);
+WWDIY_CHECK(CheckHeaderCopies, OFFSET_OF(CreationHeader, copies) == 0xd8);
+WWDIY_CHECK(CheckHeaderRating, OFFSET_OF(CreationHeader, rating) == 0xea);
+WWDIY_CHECK(CheckHeaderShippedDay, OFFSET_OF(CreationHeader, shippedDay) == 0xee);
 WWDIY_CHECK(CheckHeaderImportLock, OFFSET_OF(CreationHeader, importLock) == 0xe8);
 WWDIY_CHECK(CheckHeaderMac, OFFSET_OF(CreationHeader, authorMac) == 0xda);
 WWDIY_CHECK(CheckHeaderSaveId, OFFSET_OF(CreationHeader, authorSaveId) == 0xe4);
@@ -373,12 +410,12 @@ WWDIY_CHECK(CheckManagerStackTop, sizeof(SaveManager) == 0x29c60);
 // must name the same symbol to keep the relocation). Declare them where
 // they are used, e.g. `extern SaveManagerHigh gSaveManagerHigh;`.
 #define gSaveManager target_021a2d24         // data_021a2d24: SaveManager
-#define gSaveMenuEntryState target_021a57a6  // gSaveManager.record.menuEntryState
+#define gSaveMenuEntryState target_021a57a6  // gSaveManager.record.stageState
 #define gSaveManagerHigh target_021cad24     // gSaveManager + 0x28000: SaveManagerHigh
 #define SAVE_MANAGER_HIGH 0x28000
 #define SAVE_MENU_ENTRY_STATE (0x021a57a6 - 0x021a2d24)
 // data_021a4d24, gSaveManager + 0x2000: the code reaches the record's last
-// fields (progressFlags, flags, unlockStage, selectedEntry) through this
+// fields (progressFlags, flags, medalState, selectedEntry) through this
 // symbol. Each source declares it with the type it reads it as.
 #define gSaveRecord2000 target_021a4d24
 #define SAVE_RECORD_2000 0x2000
@@ -419,6 +456,6 @@ WWDIY_CHECK(CheckHighPairSlot, SAVE_MANAGER_HIGH + OFFSET_OF(SaveManagerHigh, pa
 WWDIY_CHECK(CheckHighSelection, SAVE_MANAGER_HIGH + OFFSET_OF(SaveManagerHigh, selection) == OFFSET_OF(SaveManager, selection));
 WWDIY_CHECK(CheckHighWriteRecord, SAVE_MANAGER_HIGH + OFFSET_OF(SaveManagerHigh, writeRecord) == OFFSET_OF(SaveManager, writeRecord));
 WWDIY_CHECK(CheckHighUnknown28b54, SAVE_MANAGER_HIGH + OFFSET_OF(SaveManagerHigh, unknown28b54) == OFFSET_OF(SaveManager, unknown28b54));
-WWDIY_CHECK(CheckMenuEntryStateSymbol, SAVE_MENU_ENTRY_STATE == OFFSET_OF(SaveRecord, menuEntryState));
+WWDIY_CHECK(CheckMenuEntryStateSymbol, SAVE_MENU_ENTRY_STATE == OFFSET_OF(SaveRecord, stageState));
 
 #endif

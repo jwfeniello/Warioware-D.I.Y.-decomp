@@ -120,7 +120,7 @@ extern u8 target_021e46c8[];     /* patternSprites */
 extern u8 target_021e37c8[];     /* comicSprites */
 extern SceneCallback gNoCallback;
 /* gSaveManager.record (wwdiy/save.h): the three bytes from 0x6B6, one per
- * kind, that allow making it (SaveRecord.unknown06b6-06b8). */
+ * kind, that allow making it (SaveRecord.gameMakerOpen-06b8). */
 struct MakerMaticSaveFlags { u8 pad[0x6b6]; u8 canMake[MAKERMATIC_KINDS]; };
 extern MakerMaticSaveFlags gSaveManager;
 }

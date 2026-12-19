@@ -9,7 +9,7 @@
 
 /* The code reaches the save manager (data_021a2d24) through two addresses
  * inside it, which the build links as symbols of their own. */
-#define gSaveLifetimeCounters target_021a33e0  /* gSaveManager.record.lifetimeCounters (0x6bc) */
+#define gSaveLifetimeCounters target_021a33e0  /* gSaveManager.record.creationsShipped (0x6bc) */
 #define gSaveManagerHigh target_021cad24  /* gSaveManager + 0x28000 */
 #define SAVE_MANAGER_HIGH 0x28000
 extern unsigned gSaveLifetimeCounters[SAVE_KINDS];
@@ -20,7 +20,7 @@ extern void ResetSceneRecordSlots(u8 *game);
 extern void ClearTrackEntryFlags(u8 *record);
 extern void DoNothing_020321e4(u8 *comic);
 
-/* Adds 1 to SaveRecord.lifetimeCounters[kind] and resets the creation being
+/* Adds 1 to SaveRecord.creationsShipped[kind] and resets the creation being
  * written (SaveManager.writeRecord) for that kind: ResetSceneRecordSlots for
  * a game, ClearTrackEntryFlags for a record, nothing for a comic. Called by
  * ov016; `manager` is not used. */

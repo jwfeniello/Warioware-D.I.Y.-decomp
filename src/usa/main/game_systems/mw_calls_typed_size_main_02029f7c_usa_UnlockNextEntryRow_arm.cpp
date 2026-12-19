@@ -15,29 +15,29 @@ int GetMenuSlotStatePrimary(SaveRecord *, int kind, int entry);  // 0 unless kin
 // row once every entry of the row before it is complete (ENTRY_COMPLETE).
 // Returns 1 when a later row was unlocked.
 extern "C" int UnlockNextEntryRow(SaveRecord *save) {
-  int total = MenuEntryCounts[MENU_PRIMARY_TOTAL];
+  int total = MenuEntryCounts[JOB_TOTAL];
   int i;
   // The first locked entry decides the row.
   for (i = 0; i < total; ++i)
-    if (!save->entryStatusPrimary[i])
+    if (!save->jobStatus[i])
       break;
-  int width = MenuEntryCounts[MENU_PRIMARY_ROW];
+  int width = MenuEntryCounts[JOB_ROW];
   int row = i / width;
   if (row == 0) {
-    for (int i = 0; i < MenuEntryCounts[MENU_PRIMARY_ROW]; ++i)
-      if (!GetMenuSlotStatePrimary(save, SAVE_KIND_GAME, row * MenuEntryCounts[MENU_PRIMARY_ROW] + i))
-        save->entryStatusPrimary[i + row * MenuEntryCounts[MENU_PRIMARY_ROW]] = ENTRY_UNLOCKED;
+    for (int i = 0; i < MenuEntryCounts[JOB_ROW]; ++i)
+      if (!GetMenuSlotStatePrimary(save, SAVE_KIND_GAME, row * MenuEntryCounts[JOB_ROW] + i))
+        save->jobStatus[i + row * MenuEntryCounts[JOB_ROW]] = ENTRY_UNLOCKED;
   } else if (row < total / width) {
     int complete = 1;
-    for (int j = 0; j < MenuEntryCounts[MENU_PRIMARY_ROW]; ++j)
-      if (GetMenuSlotStatePrimary(save, SAVE_KIND_GAME, (row - 1) * MenuEntryCounts[MENU_PRIMARY_ROW] + j) != ENTRY_COMPLETE) {
+    for (int j = 0; j < MenuEntryCounts[JOB_ROW]; ++j)
+      if (GetMenuSlotStatePrimary(save, SAVE_KIND_GAME, (row - 1) * MenuEntryCounts[JOB_ROW] + j) != ENTRY_COMPLETE) {
         complete = 0;
         break;
       }
     if (complete) {
-      for (int i = 0; i < MenuEntryCounts[MENU_PRIMARY_ROW]; ++i)
-        if (!GetMenuSlotStatePrimary(save, SAVE_KIND_GAME, row * MenuEntryCounts[MENU_PRIMARY_ROW] + i))
-          save->entryStatusPrimary[i + row * MenuEntryCounts[MENU_PRIMARY_ROW]] = ENTRY_UNLOCKED;
+      for (int i = 0; i < MenuEntryCounts[JOB_ROW]; ++i)
+        if (!GetMenuSlotStatePrimary(save, SAVE_KIND_GAME, row * MenuEntryCounts[JOB_ROW] + i))
+          save->jobStatus[i + row * MenuEntryCounts[JOB_ROW]] = ENTRY_UNLOCKED;
       return 1;
     }
   }

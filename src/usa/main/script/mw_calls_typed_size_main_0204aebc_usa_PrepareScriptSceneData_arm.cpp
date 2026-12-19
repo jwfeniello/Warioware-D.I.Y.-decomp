@@ -11,12 +11,12 @@
 #define ClearScriptSceneData target_0202e7e4
 #define ClearObjectAnimationEntry target_0203039c
 #define AppendAnimationFrame target_0202eed8
-#define ClearMicrogameScriptData target_020302c0
+#define ClearGameBackground target_020302c0
 #define ClearAllObjectRules target_0203064c
 #define gSaveWriteRecord target_021cb850
 #define AllocAndLoadSceneBuffer target_0202b26c
 #define IsValidArchiveHeader target_0202da58
-#define ClearBackgroundBuffer target_0202ea58
+#define StartGameBackground target_0202ea58
 #define RemoveRuleActionChecked target_020306b0
 #define RemoveObjectAnimationFrame target_02030404
 #define ResetAllMicrogameObjects target_02030688
@@ -33,8 +33,8 @@ extern u8 *gSaveWriteRecord;
 void LoadSaveRecordToBuffer(u8 *, u8 *, int, int, int), FreeSaveDataBuffer(u8 *),
     AllocAndLoadSceneBuffer(u8 *, u8 *, int);
 int IsValidArchiveHeader(u8 *);
-void ClearMicrogameScriptData(u8 *);
-void ClearBackgroundBuffer(u8 *);
+void ClearGameBackground(u8 *);
+void StartGameBackground(u8 *);
 void ClearObjectAnimationEntry(u8 *, int, int);
 void AppendAnimationFrame(u8 *, int, int);
 void InitGameSongPatterns(u8 *);
@@ -69,8 +69,8 @@ extern "C" int PrepareScriptSceneData(u8 *script) {
     case 0:
       break;
     case 1: {
-      ClearMicrogameScriptData(buffer);
-      ClearBackgroundBuffer(buffer);
+      ClearGameBackground(buffer);
+      StartGameBackground(buffer);
       break;
     }
     case 2: {
@@ -130,7 +130,7 @@ extern "C" int PrepareScriptSceneData(u8 *script) {
     }
     case 15: {
       *(signed char *)(gSaveManager + 0x1a) = -1;
-      ClearMicrogameScriptData(buffer);
+      ClearGameBackground(buffer);
       target_021c3d24[0x605] = 0;
       ClearAllGameObjects(buffer);
       InitGameSongPatterns(buffer);

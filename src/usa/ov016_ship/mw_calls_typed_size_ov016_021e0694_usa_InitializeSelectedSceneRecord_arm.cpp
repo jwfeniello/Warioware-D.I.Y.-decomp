@@ -27,8 +27,8 @@ void SetControlVisibility(ShipList *, int), IncrementLifetimeCounterAndResetWork
 /* Ships the creation (from the start of the shipping animation): locks
  * the screen, sets the saving window's `done` (SHIP_CB_SAVED), shows
  * savedList, counts the shipping in the save (own creations:
- * lifetimeCounters[kind], which also clears the kind's work data;
- * lessons: unknown06c8[kind]; jobs: IncrementSaveCountersAndUpdate),
+ * creationsShipped[kind], which also clears the kind's work data;
+ * lessons: jobsShipped[kind]; jobs: IncrementSaveCountersAndUpdate),
  * updates the creation's checksums and starts the saving window. */
 extern "C" void ShipCreation(ShipScreen *ship) {
   ship->base.control.flags |= SCENE_CONTROL_LOCKED;

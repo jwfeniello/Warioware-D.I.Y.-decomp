@@ -7,7 +7,7 @@
  *
  *   category  the Game, Record and Comic MakerMatic buttons
  *             (OpenCategorySelectionScreen); a kind stays hidden until the
- *             save allows making it (SaveRecord.unknown06b6 + kind)
+ *             save allows making it (SaveRecord.gameMakerOpen + kind)
  *   slots     the two slots of the chosen kind, A and B
  *             (SetUpMakerSlotScreen): each holds one creation, saved in
  *             SaveRecord.groupPairSlots[kind][slot] and loaded into

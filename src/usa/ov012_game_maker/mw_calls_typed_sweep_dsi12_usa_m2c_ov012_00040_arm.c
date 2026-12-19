@@ -2,7 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResetMakerTabContent ov012_021e5c40_usa_m2c_sweep_dsi12_byte
 #define gSaveManagerHigh target_021cad24
-#define ClearMicrogameScriptData target_020302c0
+#define ClearGameBackground target_020302c0
 #define InitGameSongPatterns target_020304f0
 #define ClearRecordFlags25 target_020307c4
 #define DrawGameStartPictures target_021e7014
@@ -30,7 +30,7 @@ typedef s32 M2C_UNK;
 
  QueueCanvasToVram();
  PlaySoundEffect();
- ClearMicrogameScriptData();
+ ClearGameBackground();
  InitGameSongPatterns();
  ResetAllMicrogameObjects();
  ResetAllMicrogameSlots();
@@ -52,7 +52,7 @@ extern s32 gMakerArtItem;
 s32 GetSpriteTileNumber();
 
 /* Resets the part of the game the tab shows, then redraws the screen:
- * art tab with the background chosen: ClearMicrogameScriptData and the
+ * art tab with the background chosen: ClearGameBackground and the
  * start pictures; music tab: stops the preview and resets the song
  * (InitGameSongPatterns); assembly tab, item 0: every object and slot,
  * the start pictures and the preview; item 1: ClearRecordFlags25 and the
@@ -64,7 +64,7 @@ void ResetMakerTabContent(MicrogameMaker *scene) {
     switch (tab) {
     case MAKER_TAB_ART:
         if (gMakerArtItem == MAKER_ART_BACKGROUND) {
-            ClearMicrogameScriptData(M2C_FIELD(&gSaveManagerHigh, s32 *, MAKER_GAME_OFFSET));
+            ClearGameBackground(M2C_FIELD(&gSaveManagerHigh, s32 *, MAKER_GAME_OFFSET));
             DrawGameStartPictures(scene);
             RefreshMakerArtButtons(scene);
             ShowCreationModeEntryControl(scene, 0);

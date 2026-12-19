@@ -15,29 +15,29 @@ int GetMenuSlotStateSecondary(SaveRecord *, int kind, int entry);  // 0 unless k
 // row once every entry of the row before it is complete (ENTRY_COMPLETE).
 // Returns 1 when a later row was unlocked.
 extern "C" int UnlockNextAlternateRow(SaveRecord *save) {
-  int total = MenuEntryCounts[MENU_SECONDARY_TOTAL];
+  int total = MenuEntryCounts[TECHNIQUE_TOTAL];
   int i;
   // The first locked entry decides the row.
   for (i = 0; i < total; ++i)
-    if (!save->entryStatusSecondary[i])
+    if (!save->techniqueStatus[i])
       break;
-  int width = MenuEntryCounts[MENU_SECONDARY_ROW];
+  int width = MenuEntryCounts[TECHNIQUE_ROW];
   int row = i / width;
   if (row == 0) {
-    for (int i = 0; i < MenuEntryCounts[MENU_SECONDARY_ROW]; ++i)
-      if (!GetMenuSlotStateSecondary(save, SAVE_KIND_GAME, row * MenuEntryCounts[MENU_SECONDARY_ROW] + i))
-        save->entryStatusSecondary[i + row * MenuEntryCounts[MENU_SECONDARY_ROW]] = ENTRY_UNLOCKED;
+    for (int i = 0; i < MenuEntryCounts[TECHNIQUE_ROW]; ++i)
+      if (!GetMenuSlotStateSecondary(save, SAVE_KIND_GAME, row * MenuEntryCounts[TECHNIQUE_ROW] + i))
+        save->techniqueStatus[i + row * MenuEntryCounts[TECHNIQUE_ROW]] = ENTRY_UNLOCKED;
   } else if (row < total / width) {
     int complete = 1;
-    for (int j = 0; j < MenuEntryCounts[MENU_SECONDARY_ROW]; ++j)
-      if (GetMenuSlotStateSecondary(save, SAVE_KIND_GAME, (row - 1) * MenuEntryCounts[MENU_SECONDARY_ROW] + j) != ENTRY_COMPLETE) {
+    for (int j = 0; j < MenuEntryCounts[TECHNIQUE_ROW]; ++j)
+      if (GetMenuSlotStateSecondary(save, SAVE_KIND_GAME, (row - 1) * MenuEntryCounts[TECHNIQUE_ROW] + j) != ENTRY_COMPLETE) {
         complete = 0;
         break;
       }
     if (complete) {
-      for (int i = 0; i < MenuEntryCounts[MENU_SECONDARY_ROW]; ++i)
-        if (!GetMenuSlotStateSecondary(save, SAVE_KIND_GAME, row * MenuEntryCounts[MENU_SECONDARY_ROW] + i))
-          save->entryStatusSecondary[i + row * MenuEntryCounts[MENU_SECONDARY_ROW]] = ENTRY_UNLOCKED;
+      for (int i = 0; i < MenuEntryCounts[TECHNIQUE_ROW]; ++i)
+        if (!GetMenuSlotStateSecondary(save, SAVE_KIND_GAME, row * MenuEntryCounts[TECHNIQUE_ROW] + i))
+          save->techniqueStatus[i + row * MenuEntryCounts[TECHNIQUE_ROW]] = ENTRY_UNLOCKED;
       return 1;
     }
   }

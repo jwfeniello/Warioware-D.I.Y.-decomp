@@ -8,9 +8,9 @@
 #define gSaveManager target_021a2d24
 #define gSaveWriteRecord target_021cb850
 #define CallInitializeScenePromptControls target_0203566c
-#define GenerateRecordPreviewAndCode target_020307fc
-#define InitRecordFromProfile target_02031fb0
-#define InitRecordSelectionEntry target_02032178
+#define StampShippedGame target_020307fc
+#define StampShippedRecord target_02031fb0
+#define StampShippedComic target_02032178
 #define LoadShipSettings target_021e0464
 #define SetUpShipScreen target_021df020
 #define EnterShipScreenState target_021e2f24
@@ -28,20 +28,20 @@ extern u8 gRandom[], gSaveManager[], gSaveManagerHigh[], gShipShowIntro[];
 extern u8 *gSaveWriteRecord;
 extern int gEditLock, gShipKind;
 void CallInitializeScenePromptControls(ShipScreen *), RateShippedGame(u8 *),
-    GenerateRecordPreviewAndCode(u8 *, int, int, int), InitRecordFromProfile(u8 *, int, int, int),
-    InitRecordSelectionEntry(u8 *, int, int, int), LoadShipSettings(ShipScreen *),
+    StampShippedGame(u8 *, int, int, int), StampShippedRecord(u8 *, int, int, int),
+    StampShippedComic(u8 *, int, int, int), LoadShipSettings(ShipScreen *),
     SetUpShipScreen(ShipScreen *), EnterShipScreenState(ShipScreen *, int),
     StartDisplayFade(SceneFade *, int, int, int, int), GoToShopForShipping(ShipScreen *, int);
 int NextMicrogameRandomValue(u8 *), GetLatestDate();
 }
 
-/* SaveRecord.lifetimeCounters (0x6BC) and unknown06c8 (0x6C8), one int per
+/* SaveRecord.creationsShipped (0x6BC) and jobsShipped (0x6C8), one int per
  * kind: the number passed to the kind's stamp routine below. */
 #define SHIP_SAVE_COUNTERS 0x6bc
 #define SHIP_SAVE_COUNTERS_6C8 0x6c8
 
 /* Virtual slot 2 of the ship screen, its start. Stamps the creation with a
- * counter of the save (lifetimeCounters[kind], or unknown06c8[kind] for
+ * counter of the save (creationsShipped[kind], or jobsShipped[kind] for
  * jobs and lessons), a random value and today's date through the kind's
  * routine (games first get RateShippedGame unless header byte 0xA5
  * is set), loads the settings from it, then sets the screen up and fades
@@ -59,14 +59,14 @@ extern "C" void StartShipScreen(ShipScreen *ship) {
     u8 **slot = &gSaveWriteRecord;
     if (!(*slot)[0xA5])
       RateShippedGame((*slot));
-    GenerateRecordPreviewAndCode((*slot), record, time, level);
+    StampShippedGame((*slot), record, time, level);
     break;
   }
   case SHIP_KIND_RECORD:
-    InitRecordFromProfile(*(u8 **)(gSaveManagerHigh + 0xb2c), record, time, level);
+    StampShippedRecord(*(u8 **)(gSaveManagerHigh + 0xb2c), record, time, level);
     break;
   case SHIP_KIND_COMIC:
-    InitRecordSelectionEntry(*(u8 **)(gSaveManagerHigh + 0xb2c), record, time, level);
+    StampShippedComic(*(u8 **)(gSaveManagerHigh + 0xb2c), record, time, level);
     break;
   }
   LoadShipSettings(ship);

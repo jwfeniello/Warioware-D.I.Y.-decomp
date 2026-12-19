@@ -19,11 +19,11 @@ typedef struct ButtonState {
     u8 enabled;                 /* 0x78 */
 } ButtonState;
 extern ButtonState gKeyInput;
-extern u8 gSaveMenuEntryState[MENU_ENTRIES];
+extern u8 gSaveMenuEntryState[BLENDER_STAGES];
 extern u8 GetInputStateByte810(u8 *touch);
 
 #define BUTTON_A 1
-/* SaveRecord.menuEntryState of a cleared entry. */
+/* SaveRecord.stageState of a cleared entry. */
 #define MENU_ENTRY_CLEARED 2
 
 /* Whether the player skips an intro (the set intro and the two intro

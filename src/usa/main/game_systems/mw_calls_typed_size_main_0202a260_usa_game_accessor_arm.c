@@ -7,14 +7,14 @@
 #define MenuEntryCounts gMenuEntryCounts  /* {32, 8, 4, 16}: MENU_* indexes */
 extern const int MenuEntryCounts[4];
 
-/* Returns 1 when every secondary menu entry (MENU_SECONDARY_TOTAL of them)
+/* Returns 1 when every secondary menu entry (TECHNIQUE_TOTAL of them)
  * is complete. */
 int AreAllSecondaryEntriesComplete(const SaveRecord *save) {
     int index;
-    int count = MenuEntryCounts[MENU_SECONDARY_TOTAL];
+    int count = MenuEntryCounts[TECHNIQUE_TOTAL];
 
     for (index = 0; index < count; ++index) {
-        if (save->entryStatusSecondary[index] != ENTRY_COMPLETE) return 0;
+        if (save->techniqueStatus[index] != ENTRY_COMPLETE) return 0;
     }
     return 1;
 }

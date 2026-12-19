@@ -14,7 +14,7 @@
 #define SetRandomSequence target_01ff8178
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define CopyRecordBlockE5B9 target_0202fee4
-#define CopyMicrogameObjectNames target_02030260
+#define CopyGameObjectOrder target_02030260
 #define SetEditorPanelInputDisabled target_021e31d0
 #define DrawObjectRuleList target_021f6a54
 #define DrawWinConditionGroupList target_021f7188
@@ -43,7 +43,7 @@ typedef s32 M2C_UNK;
  SetWidgetByteA94IfPrimary();
  CommitSaveWithWorkerSync();
  CopyRecordBlockE5B9();
- CopyMicrogameObjectNames();
+ CopyGameObjectOrder();
  CallInitializeScenePromptControls();
  SceneInit_021e078c();
  SetEditorPanelInputDisabled();
@@ -194,7 +194,7 @@ void SetEditorPreviewRandomSequence(MicrogameEditor *editor, unsigned *sequence,
     SetRandomSequence(&editor->runtime.random, sequence, count);
 }
 
-/* CopyMicrogameObjectNames(&data_021b5d24, data_021c5d24). */
+/* CopyGameObjectOrder(&data_021b5d24, data_021c5d24). */
 void CallSceneManagerFunc02030260(void) {
-    CopyMicrogameObjectNames(&target_021b5d24, target_021c5d24);
+    CopyGameObjectOrder(&target_021b5d24, target_021c5d24);
 }

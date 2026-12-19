@@ -79,7 +79,7 @@ void FillTilemapRange(BgLayer *, int);
 void LoadBgPaletteSlot(int, int);
 }
 
-/* SaveManagerHigh.dirty and SaveRecord.unknown06b6 (wwdiy/save.h), as byte
+/* SaveManagerHigh.dirty and SaveRecord.gameMakerOpen (wwdiy/save.h), as byte
  * offsets from the symbols the code loads. */
 #define HIGH_DIRTY 0xB08
 #define SAVE_CAN_MAKE 0x6b6

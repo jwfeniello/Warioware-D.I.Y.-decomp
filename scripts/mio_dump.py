@@ -21,6 +21,7 @@ docs/game_menus.md "Comic maker home" (comics).
 """
 import os
 import struct
+import datetime
 import sys
 import zlib
 
@@ -121,15 +122,21 @@ def write_png(path, width, height, rows):
         f.write(chunk(b'IEND', b''))
 
 
+GLYPHS = {0x700 + i: f'-{i + 1}' for i in range(15)}
+GLYPHS.update({0x70f + i: f'-{c}' for i, c in enumerate('ABCD')})
+GLYPHS.update({0x713: '\u2605', 0x714: '\u2192', 0x715: '\u2190', 0x716: '\u2191', 0x717: '\u2193', 0x720: '\u20ac'})
+
+
 def text(b):
     b = b.split(b'\0', 1)[0]
     try:
         s = b.decode('utf-8')
     except UnicodeDecodeError:
         return b.decode('latin-1')
-    # The suffix copied names get (CopyNameWithCyclingSuffix): U+0700-U+070E,
-    # fifteen glyphs of the game's font, probably numbers.
-    return ''.join(f' (copy {ord(c) - 0x6ff})' if 0x700 <= ord(c) <= 0x70e else c for c in s)
+    # Glyphs of the game's fonts: U+0700-070E are the underlined numbers 1-15
+    # that copied names end in (CopyNameWithCyclingSuffix), U+070F-0712 the
+    # underlined letters A-D of art names; then a star, arrows and a euro sign.
+    return ''.join(GLYPHS.get(ord(c), c) for c in s)
 
 
 def safe_name(s):
@@ -184,124 +191,162 @@ def bits(b, offset, width, signed=False):
     return v
 
 
-DIRECTIONS = ['up', 'up-right', 'right', 'down-right', 'down', 'down-left', 'left', 'up-left']
-SPEEDS = ['slowest', 'slow', 'normal', 'fast', 'fastest']    # 0.5, 1, 1.5, 3, 6 px a tick
-RATES = ['slowest', 'slow', 'normal', 'fast', 'fastest']     # 60 .. 3.75 ticks a frame
-PLAYBACK = ['stopped', 'once', 'loop']
-SWITCH_TESTS = ['turns on', 'is on', 'turns off', 'is off']
-OUTCOMES = ['the game is won (this moment)', 'the game is lost (this moment)',
-            'the game has been won', 'the game has been lost',
-            'the game is not won', 'the game is not lost']
+# The editor's own words (bank 0x14, MesgGTCEW: python scripts/messages.py bank 0x14).
+DIRECTIONS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west']
+SPEEDS = ['slowest', 'slow', 'normal', 'fast', 'fastest']   # 0.5, 1, 1.5, 3, 6 px a tick; art: 60 .. 3.75 ticks a frame
+PLAYBACK = ['hold', 'play', 'loop']
+SWITCH_TESTS = ['when {} switch turns ON', 'while {} switch is ON', 'when {} switch turns OFF', 'while {} switch is OFF']
+OUTCOMES = ['when game is won', 'when game is lost', 'while game has been won', 'while game has been lost',
+            'while game is not yet won', 'while game is not yet lost']
+ROAM = ['wiggle', 'insect', 'reflect', 'bounce']
+OVERLAP = ['anywhere', 'trying not to overlap']
+EFFECTS = ['flash', 'shake', 'confetti', 'freeze']
+SOUNDS = [
+    'Explosion', 'Glass', 'Gong', 'Spring', 'Pistol', 'Slice', 'Camera', 'Splash',
+    'Correct', 'Incorrect', 'Switch', 'Input', 'Falling', 'Wiggle', 'Rising', 'Victory',
+    'Batting', 'Swing', 'Impact', 'Kick', 'Racquet', 'Bowling', 'Sunk Putt', 'Whistle',
+    'Frying Pan', 'Bell', 'Knife Chop', 'Cell Phone', 'Shaver', 'Old Phone', 'Popped Cork', 'Water',
+    'Sneeze', 'Snap', 'Munching', 'Gulp', 'Punch', 'Foot Stamp', 'Gasp', 'Applause',
+    'Cat', 'Big Dog', 'Pig', 'Small Dog', 'Wolf', 'Crow', 'Tiger', 'Wing Flap',
+    'Baby', 'Giggle', 'Scream', 'Bummed', 'Kung Fu', "Let's Fight", 'Cheering', 'Booing',
+    'Mario Jump', 'Coin', 'Power Up', 'Power Down', 'Shell Kick', 'Cannon', 'Struck', 'Barrel Hop',
+]
+NOT_CHOSEN = '(not chosen)'
+
+
+def pick(names, i):
+    return names[i] if i < len(names) else NOT_CHOSEN
 
 
 def rect(x, y, x2, y2):
-    return f'({x}, {y})-({x2}, {y2})'
+    return f'area ({x}, {y})-({x2}, {y2})'
 
 
-def condition_text(c, obj):
+def step(n):
+    """A time as the editor shows it: beat-quarter, both from 1."""
+    return f'{n // 4 + 1}-{n % 4 + 1}'
+
+
+def area_at(b, offset):
+    return rect(*(bits(b, offset + 10 * i, 10, True) for i in range(4)))
+
+
+def condition_text(c, obj, me):
     kind = bits(c, 0, 4)
     if kind == 1:
-        return 'this object is tapped' if bits(c, 4, 2) == 0 else 'the screen is touched'
+        return f'when {me} is tapped' if bits(c, 4, 2) == 0 else 'when the stage is tapped'
     if kind == 2:
-        lo, hi = bits(c, 12, 8, True), bits(c, 20, 8, True)
+        low, high = bits(c, 12, 8, True), bits(c, 20, 8, True)
+        if low == 0x41:
+            return f'when time {NOT_CHOSEN} is hit'
         if bits(c, 4, 8) == 0:
-            return f'time reaches step {lo}'
-        return f'time reaches a random step from {lo} to {hi}'
+            return f'when time {step(low)} is hit'
+        return f'when a time from {step(low)} to {step(high)} is hit'
     if kind == 3:
-        how = 'starts touching' if bits(c, 4, 2) == 0 else 'is touching'
-        if bits(c, 50, 2) == 0:
-            return f'this object {how} {obj(bits(c, 6, 4))}'
-        x, y, x2, y2 = (bits(c, 10 + 10 * i, 10, True) for i in range(4))
-        return f'this object {how} the area {rect(x, y, x2, y2)}'
+        what = obj(bits(c, 6, 4)) if bits(c, 50, 2) == 0 else area_at(c, 10)
+        return f'when {me} touches {what}' if bits(c, 4, 2) == 0 else f'while {me} overlaps {what}'
     if kind == 4:
-        return f'{obj(bits(c, 12, 4))} {SWITCH_TESTS[min(bits(c, 16, 8), 3)]}'
+        return pick(SWITCH_TESTS, bits(c, 16, 8)).format(obj(bits(c, 12, 4)))
     if kind == 5:
-        if bits(c, 4, 8) == 0:
-            return f'this object shows art {bits(c, 12, 8) + 1}'
-        return 'this object\'s animation ended'
+        return f'while art is set to {me} art {bits(c, 12, 8) + 1}' if bits(c, 4, 8) == 0 else 'when art finishes playing'
     if kind == 6:
-        return OUTCOMES[min(bits(c, 4, 8), 5)]
-    if kind == 7:
-        return '(blank)'
+        return pick(OUTCOMES, bits(c, 4, 8))
     return f'(condition kind {kind}: {c.hex()})'
 
 
+def beside(x, y, other):
+    """A position kept relative to another object, around the stage's centre."""
+    x, y = x - 96, y - 64
+    return other if (x, y) == (0, 0) else f'{other} ({x:+d}, {y:+d})'
+
+
 def action_text(a, obj):
-    kind = bits(a, 0, 4)
+    kind, mode = bits(a, 0, 4), bits(a, 4, 8)
     if kind == 1:
-        mode = bits(a, 4, 4)
-        if mode == 0:
-            s = ''
+        move = bits(a, 4, 4)
+        if move == 0:
+            start = ''
             if bits(a, 8, 2):
                 x, y = bits(a, 16, 10, True), bits(a, 26, 10, True)
-                s = (f'jump to {obj(bits(a, 12, 4))} offset ({x - 96}, {y - 64}), then '
-                     if bits(a, 10, 2) else f'jump to ({x}, {y}), then ')
-            target = bits(a, 36, 2)
-            speed = SPEEDS[min(bits(a, 62, 3), 4)]
-            if target == 0:
-                return f'{s}move {DIRECTIONS[bits(a, 58, 4) & 7]} ({speed})'
-            if target == 1:
-                return f'{s}move in a random direction ({speed})'
-            return f'{s}move towards ({bits(a, 38, 10, True)}, {bits(a, 48, 10, True)}) ({speed})'
-        if mode == 1:
-            return 'stop moving'
-        if mode == 2:
-            x, y, x2, y2 = (bits(a, 22 + 10 * i, 10, True) for i in range(4))
+                start = f' from {beside(x, y, obj(bits(a, 12, 4))) if bits(a, 10, 2) else f"({x}, {y})"}'
+            to = [pick(DIRECTIONS, bits(a, 58, 4)), 'some direction',
+                  f'to ({bits(a, 38, 10, True)}, {bits(a, 48, 10, True)})', NOT_CHOSEN][bits(a, 36, 2)]
+            if bits(a, 36, 2) == 2:
+                return f'go{start} {to}, {pick(SPEEDS, bits(a, 62, 3))}'
+            return f'go {to}{start}, {pick(SPEEDS, bits(a, 62, 3))}'
+        if move == 1:
+            return 'stop traveling'
+        if move == 2:
+            x, y = bits(a, 22, 10, True), bits(a, 32, 10, True)
             if bits(a, 8, 4) == 1:
-                return f'attach to {obj(bits(a, 18, 4))} at offset ({x - 96}, {y - 64})'
+                return f'jump to {beside(x, y, obj(bits(a, 18, 4)))} and stay attached'
             if bits(a, 12, 3) == 0:
                 return f'jump to ({x}, {y})'
-            return f'jump to a random spot in {rect(x, y, x2, y2)} (style {bits(a, 15, 3)})'
-        if mode == 3:
+            return f'jump to somewhere in {area_at(a, 22)}, {pick(OVERLAP, bits(a, 15, 3))}'
+        if move == 3:
             return f'swap places with {obj(bits(a, 8, 4))}'
-        if mode == 4:
-            x, y, x2, y2 = (bits(a, 15 + 10 * i, 10, True) for i in range(4))
-            pattern = {2: 'random directions', 3: 'left and right'}.get(bits(a, 8, 4), f'pattern {bits(a, 8, 4)}')
-            return (f'roam {rect(x, y, x2, y2)} in {pattern} '
-                    f'({SPEEDS[min(bits(a, 55, 3), 4)]}, option {bits(a, 12, 3)})')
-        if mode == 5:
+        if move == 4:
+            return (f'roam ({pick(ROAM, bits(a, 8, 4))}) within {area_at(a, 15)}, '
+                    f'{pick(OVERLAP, bits(a, 12, 3))}, {pick(SPEEDS, bits(a, 55, 3))}')
+        if move == 5:
             x, y = bits(a, 12, 10, True), bits(a, 22, 10, True)
-            return (f'follow {obj(bits(a, 8, 4))} at offset ({x - 96}, {y - 64}) '
-                    f'({SPEEDS[min(bits(a, 32, 10), 4)]})')
-        return f'(move mode {mode}: {a.hex()})'
+            return f'target {beside(x, y, obj(bits(a, 8, 4)))}, {pick(SPEEDS, bits(a, 32, 10))}'
+        return f'travel {NOT_CHOSEN}'
     if kind == 2:
-        return 'switch on' if bits(a, 4, 8) == 0 else 'switch off'
+        return 'turn switch ON' if mode == 0 else 'turn switch OFF'
     if kind == 3:
-        return 'lose'
+        return 'end game in a loss'
     if kind == 4:
-        if bits(a, 4, 8):
-            return 'stop the animation'
-        return (f'play art {bits(a, 12, 8) + 1}, {PLAYBACK[min(bits(a, 20, 8), 2)]}, '
-                f'{RATES[min(bits(a, 28, 8), 4)]}')
+        return 'stop playing art' if mode else f'change art to {art_text(a)}'
     if kind == 5:
-        return f'play sound {bits(a, 4, 8) + 1}-{bits(a, 12, 8) + 1} (bank-entry)'
+        return f'play {pick(SOUNDS, mode * 8 + bits(a, 12, 8))} sound effect'
     if kind == 6:
-        mode = bits(a, 4, 8)
-        return {2: 'screen effect (once a game)', 3: 'freeze the game'}.get(mode, f'screen effect {mode + 1}')
+        return f'activate {pick(EFFECTS, mode)} effect'
     return f'(action kind {kind}: {a.hex()})'
 
 
+def art_text(a):
+    """Art, playback and speed of an animation action."""
+    playback = bits(a, 20, 8)
+    speed = f', {pick(SPEEDS, bits(a, 28, 8))}' if playback else ''
+    return f'art {bits(a, 12, 8) + 1} and {pick(PLAYBACK, playback)}{speed}'
+
+
 def start_text(rule0, obj):
-    """Rule 0: the start animation (action 0) and position (action 1)."""
-    a0 = rule0[48:60]
-    a1 = rule0[60:72]
+    """Rule 0, the editor's Start: the first art (action 0) and place (action 1)."""
+    a0, a1 = rule0[48:60], rule0[60:72]
     lines = []
     if bits(a0, 0, 4) == 4:
-        lines.append(f'starts with art {bits(a0, 12, 8) + 1}, {PLAYBACK[min(bits(a0, 20, 8), 2)]}, '
-                     f'{RATES[min(bits(a0, 28, 8), 4)]}')
+        lines.append(f'set art to {art_text(a0)}')
     if bits(a1, 0, 4) == 7:
         x, y = bits(a1, 17, 10, True), bits(a1, 27, 10, True)
-        x2, y2 = bits(a1, 37, 10, True), bits(a1, 47, 10, True)
         if bits(a1, 4, 3) == 1:
-            lines.append(f'starts attached to {obj(bits(a1, 13, 4))} at offset ({x - 96}, {y - 64})')
+            lines.append(f'attach to {beside(x, y, obj(bits(a1, 13, 4)))}')
         elif bits(a1, 7, 3) == 1:
-            lines.append(f'starts at a random spot in {rect(x, y, x2, y2)} (style {bits(a1, 10, 3)})')
+            lines.append(f'locate within {area_at(a1, 17)}, {pick(OVERLAP, bits(a1, 10, 3))}')
         else:
-            lines.append(f'starts at ({x}, {y})')
+            lines.append(f'locate at ({x}, {y})')
     return lines
 
 
 # ---- Kinds -------------------------------------------------------------------
+
+ORIGINS = ['made in a MakerMatic', 'Diamond Software', 'a job', 'a D.I.Y. 101 lesson', 'NinSoft Store',
+           'a design challenge\'s theme']   # enum CreationOrigin in wwdiy/save.h
+
+
+def u16(d, at):
+    return struct.unpack_from('<H', d, at)[0]
+
+
+def u32(d, at):
+    return struct.unpack_from('<I', d, at)[0]
+
+
+def day(n):
+    """A day number of the DS clock: days since 2000-01-01."""
+    return str(datetime.date(2000, 1, 1) + datetime.timedelta(n)) if n else '-'
+
 
 def header_info(d):
     kind = d[0xA4]
@@ -312,13 +357,16 @@ def header_info(d):
         f'Author:      {text(d[0x48:0x5B])}',
         f'Description: {text(d[0x5B:0xA4])}',
         f'Package:     design {d[0xA6]}, colour {d[0xA8]}, logo style {d[0xA7]}, logo colour {d[0xA9]}',
-        f'Code:        {d[0xCF:0xD3].decode("latin-1")!r}',
-        f'Shipped:     {"yes" if d[0xA5] else "no"} (state {d[0xA5]})',
+        f'Number:      {"GRM"[kind]}-{d[0xCF:0xD3].decode("latin-1").upper()}-{(u32(d, 0xD4) + 1) % 10000:04d}-{min(u16(d, 0xD8), 999):03d}',
+        f'Shipped:     {day(u16(d, 0xEE))}; on this save since {day(u16(d, 0xAC))}; passed on {u16(d, 0xD8)} time(s)',
+        f'Origin:      {ORIGINS[d[0xA5]] if d[0xA5] < len(ORIGINS) else d[0xA5]}',
         f'Parts lock:  {"locked" if d[0xE8] else "others may reuse parts"}',
         f'Made on:     console {d[0xDA:0xE0].hex(":")}, save {struct.unpack_from("<I", d, 0xE4)[0]:#x}',
     ]
     if kind == 1:
-        lines.append(f'Length:      {d[0xCE] // 60}:{d[0xCE] % 60:02d} (header byte 0xCE)')
+        lines.append(f'Length:      {d[0xCE] // 60}:{d[0xCE] % 60:02d}')
+    if kind == 0:
+        lines.append(f'Sales:       rating {u16(d, 0xEA)} of 19, strongest in {pick(["art", "music", "rules"], u16(d, 0xEC))}')
     return lines
 
 
@@ -357,13 +405,15 @@ def dump_game(d, folder, palette, lines):
             b = d[GAME_WIN_CONDITIONS + g * 6 + i]
             k, o = b & 15, b >> 4
             if k == 0:
-                break
-            entries.append({1: f'{obj(o)} is on', 2: f'{obj(o)} is off'}.get(k, f'(win kind {k}, {obj(o)})'))
+                if i == 0:
+                    break       # an empty first slot turns the group off
+                continue
+            entries.append({1: f'{obj(o)} switch is ON', 2: f'{obj(o)} switch is OFF'}.get(k, f'{obj(o)} switch {NOT_CHOSEN}'))
         if entries:
             any_group = True
             rules.append(f'  group {g + 1}: ' + ' and '.join(entries))
     if not any_group:
-        rules.append('  (none: the game is won unless something makes it lose)')
+        rules.append('  (none: the game cannot be won)')
     rules.append('')
 
     objects_dir = os.path.join(folder, 'objects')
@@ -378,7 +428,7 @@ def dump_game(d, folder, palette, lines):
         layer = order.index(o) + 1 if o in order else '?'
         rules.append(f'Object {o + 1}: "{names[o]}" ({(size + 1) * 16}x{(size + 1) * 16}, layer {layer} from the front)')
         for s in start_text(rule0, obj):
-            rules.append(f'  {s}')
+            rules.append(f'  Start: {s}')
         for r in range(1, 6):
             rec_r = d[base + r * 120:base + (r + 1) * 120]
             conds = []
@@ -386,7 +436,7 @@ def dump_game(d, folder, palette, lines):
                 c = rec_r[i * 8:(i + 1) * 8]
                 if bits(c, 0, 4) == 0 or bits(c, 52, 2) == 1:
                     break
-                conds.append(condition_text(c, obj))
+                conds.append(condition_text(c, obj, obj(o)))
             acts = []
             for i in range(6):
                 a = rec_r[48 + i * 12:48 + (i + 1) * 12]
@@ -396,9 +446,9 @@ def dump_game(d, folder, palette, lines):
                     break
                 acts.append(action_text(a, obj))
             if conds or acts:
-                rules.append(f'  rule {r}: when ' + (' and '.join(conds) or '(never)'))
+                rules.append(f'  AI {r}: ' + (' & '.join(conds) or '(never)'))
                 for a in acts:
-                    rules.append(f'          -> {a}')
+                    rules.append(f'        - {a}')
         rules.append('')
 
         # Art: up to four animations of up to four frames.
@@ -419,8 +469,9 @@ def dump_game(d, folder, palette, lines):
             write_png(os.path.join(odir, f'art{art + 1}.png'), px * frames, px, strip)
 
     with open(os.path.join(folder, 'rules.txt'), 'w', encoding='utf-8') as f:
-        f.write('Positions are pixels in the 192 x 128 play area; offsets are from the other object.\n'
-                'Steps are 16th notes: a short game lasts 32, a long one 64.\n\n')
+        f.write('Positions are pixels on the 192 x 128 stage; (+x, +y) after an object is the distance from it.\n'
+                'Times are beat-quarter, as in the editor: a short game ends after 8-4, a long one after 16-4.\n'
+                '"When" triggers once, "while" as long as it lasts.\n\n')
         f.write('\n'.join(rules) + '\n')
     dump_music(d, folder, 0)
 

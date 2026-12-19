@@ -616,7 +616,7 @@ enum ShelfButton {
 
 /* Shelf.source: which creations the shelf shows, probably. With
  * SHELF_SOURCE_ITEMS and kind SAVE_KIND_GAME the page tabs of rows not yet
- * unlocked (SaveRecord.menuEntryState) or not obtained (IsItemRowObtained)
+ * unlocked (SaveRecord.stageState) or not obtained (IsItemRowObtained)
  * are drawn differently (UpdateShelfPageTabs). Source 2 draws like 0. */
 #define SHELF_SOURCE_ITEMS 1
 

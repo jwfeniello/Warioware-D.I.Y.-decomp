@@ -11,7 +11,7 @@ extern "C" {
 /* data_021a2b3c, the object InitLidCallbacks gets at start-up. */
 extern unsigned char gLid[];
 extern SaveManager gSaveManager;
-extern u8 gSaveMenuEntryState[MENU_ENTRIES];
+extern u8 gSaveMenuEntryState[BLENDER_STAGES];
 extern SaveManagerHigh gSaveManagerHigh;
 void ReturnToPreviousScene(void *), PlaySoundEffectAlt(unsigned char *, int),
     CommitSaveWithWorkerSync(SaveManager *);
@@ -21,7 +21,7 @@ void ReturnToPreviousScene(void *), PlaySoundEffectAlt(unsigned char *, int),
  * set again on resume and here (meaning unknown). */
 #define LID_STATE_BYTE 5
 #define LID_STATE_PLAYING 0x40
-/* SaveRecord.menuEntryState of a cleared entry. */
+/* SaveRecord.stageState of a cleared entry. */
 #define MENU_ENTRY_CLEARED 2
 
 /* Step PLAY_STEP_LEAVE (and PLAY_STEP_LEAVE_AFTER_FADE): leaves the scene.

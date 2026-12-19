@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define GetControlTextId main_02042cfc_usa_m2c_consensus_control_sweep_sp2p4_default_last_4
+#define GetCaseShippedDay main_02042cfc_usa_m2c_consensus_control_sweep_sp2p4_default_last_4
 #define gSaveManagerHigh target_021cad24
 #define gSaveManager target_021a2d24
 #define GetItemObtainedDay target_0202a6a0
@@ -16,7 +16,7 @@ extern M2C_UNK gSaveManagerHigh;
 extern s32 gSaveManager;
 u16 GetItemObtainedDay(M2C_UNK *, s32, s32);
 
-u16 GetControlTextId(void *arg0, void *arg1) {
+u16 GetCaseShippedDay(void *arg0, void *arg1) {
     u8 temp_r2;
 
     temp_r2 = M2C_FIELD(arg1, u8 *, 0xA5);

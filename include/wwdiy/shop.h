@@ -4,7 +4,7 @@
  * (G), record (R) and comic (M), the SaveKind order, and a fourth one (I)
  * whose backdrop is the board (ShopBBoard, ShopBoardBack). The game booth
  * has 22 stages, each with three best scores in the save
- * (SaveRecord.menuEntryState and menuEntryScores in wwdiy/save.h); the scene
+ * (SaveRecord.stageState and stageScores in wwdiy/save.h); the scene
  * ranks scores into top-five tables. ov029 (record rating) sits right after
  * ov002 in memory; UpdateDailyRecords calls its RollDailyGameSales.
  * Notes: scratchpad mnotes/ov002.md (to become docs/game_menus.md).
@@ -217,10 +217,10 @@ enum ShopStep {
 #define gShopSteps target_021ef7c0         /* data_ov002_021ef7c0 */
 
 /* ---- Stages ---------------------------------------------------------------
- * The 22 stages of the game booth (MENU_ENTRIES in wwdiy/save.h): a tile
+ * The 22 stages of the game booth (BLENDER_STAGES in wwdiy/save.h): a tile
  * each (ShopScene.stageTiles, stageMarks) and an availability byte
  * (stageAvailable). OpenStageMenu: 0-8 and 18-21 follow
- * SaveRecord.menuEntryState; 9-13 are available when an item of built-in
+ * SaveRecord.stageState; 9-13 are available when an item of built-in
  * game row stage - 9 (18 items a row) is obtained; 14-17 when any of 9-13
  * is. DrawStagePlate shows messages 0x60016 + stage and
  * 0x50046 + stage, and treats 9-17 as one kind of stage. */
@@ -392,7 +392,7 @@ typedef struct ShopFlagBits {
  * HandleMenuSlotZoomButton and, in entry mode 1, PrepareSelectedEntryPanel
  * clear it. */
 #define SHOP_FLAG2_PANEL_PAGE 0x02
-/* 0x08: stages 18-21 exist: SaveRecord.menuEntryState[18] is set and the
+/* 0x08: stages 18-21 exist: SaveRecord.stageState[18] is set and the
  * save flags have bit 0x20000 (SceneInit). */
 #define SHOP_FLAG2_LAST_STAGES 0x08
 typedef struct ShopFlag2Bits {
@@ -801,8 +801,8 @@ enum ShopRankingList {           /* GetRankedMenuRecord */
     SHOP_RANKING_OWN = 2         /* ownRanks: the player's games (group 0) */
 };
 /* The period, the first index of ownRanks / builtinRanks. SortMenuEntriesByScore
- * fills [0] from SaveRecord.stat0D88/0E3E, [1] from stat2154/220A and [2]
- * from stat0C1E/0CD4. DrawSalesRanking shows the day before
+ * fills [0] from SaveRecord.salesToday/0E3E, [1] from salesLastWeek/220A and [2]
+ * from totalSales/0CD4. DrawSalesRanking shows the day before
  * SaveRecord.saveDay for 0, the week before for 1 and no date for 2, so
  * probably daily, weekly and all-time sales. */
 enum ShopRankingPeriod {

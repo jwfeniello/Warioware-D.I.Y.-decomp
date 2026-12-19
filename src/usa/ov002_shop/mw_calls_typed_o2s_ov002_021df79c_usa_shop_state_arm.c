@@ -21,8 +21,8 @@
 #define gKeyInput target_020c975c
 #define gEditLock target_021a2c24
 #define gSaveFlags target_021a5850
-#define UpdateUnlockFlags target_02028c98
-#define ApplyUnlockRewards target_020296a8
+#define UpdateMedals target_02028c98
+#define GiveMedalRewards target_020296a8
 #define IsTutorialScriptDone target_02034e88
 #define IsMenuRecordValid target_021eb548
 #define UpdateDailyRecords target_021ebeec
@@ -69,8 +69,8 @@ extern M2C_UNK gTutorialScript;  /* the tutorial script state (StartTutorialFile
 extern u32 gShopView;
 extern u8 gShopFreshEntry;
 extern u8 target_021a2b67;
-s32 UpdateUnlockFlags(void *);
-s32 ApplyUnlockRewards(M2C_UNK *);
+s32 UpdateMedals(void *);
+s32 GiveMedalRewards(M2C_UNK *);
 s32 IsTutorialScriptDone(void *);
 s32 HasPendingNotice(ShopScene *);
 s32 IsMenuRecordValid(void *, ShopRankEntry *);
@@ -200,10 +200,10 @@ gShopView = SHOP_VIEW_SHELF; }
         if (gShopFreshEntry != 0) {
             scene->flags = (scene->flags & ~SHOP_FLAG_DAILY_CHANGED) | (UpdateDailyRecords(scene) & 1);
             if (IsTutorialScriptDone(&gTutorialScript) != 0) {
-                if (UpdateUnlockFlags(&gSaveManager) != 0) {
+                if (UpdateMedals(&gSaveManager) != 0) {
                     gSaveManagerHigh.dirty = 1U;
                 }
-                if (ApplyUnlockRewards((s32 *) &gSaveManager) != 0) {
+                if (GiveMedalRewards((s32 *) &gSaveManager) != 0) {
                     /* SaveRecord.flags |= 0x80, then mark the save dirty;
                      * these statements are in the matched order. */
                     u32 *flags = (u32 *)&gSaveFlags;

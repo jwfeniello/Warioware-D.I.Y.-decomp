@@ -59,9 +59,9 @@ struct VisibleBit {
 };
 
 #define TOOLBAR(i) controls2AC8[i]
-/* SavedObject bytes 0x85 and 0x86 (unknown85/86 in wwdiy/microgame.h),
- * read signed: probably the object's default start position as an offset
- * from (96, 64). */
+/* SavedObject bytes 0x85 and 0x86 (stageOffsetX/86 in wwdiy/microgame.h),
+ * read signed: where the art stands over the background in the graphics
+ * editor, from (96, 64). It is the default start position. */
 #define OBJECT_START_X(game, object) \
   (*(signed char *)(((game) + (object) * GAME_OBJECT_RECORD_SIZE) + (GAME_OBJECT_RECORDS + 0x85)))
 #define OBJECT_START_Y(game, object) \

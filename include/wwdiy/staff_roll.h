@@ -454,11 +454,11 @@ enum StaffPauseSprite {
 #define STAFF_FADE_COLOR 16
 
 /* Save data: gSaveRecord2000 = gSaveManager + 0x2000 (wwdiy/save.h).
- * A perfect run sets SaveRecord.unlockStage[119]
+ * A perfect run sets SaveRecord.medalState[119]
  * (offset 0x2CA8) from 0 to 1 and marks the save dirty (SaveManager.dirty,
  * gSaveManagerHigh + 0xB08); leaving saves when it is set. */
 #define STAFF_SAVE_RECORD_2000 0x2000
-#define STAFF_SAVE_PERFECT_UNLOCK (0x2CA8 - STAFF_SAVE_RECORD_2000) /* unlockStage[119] */
+#define STAFF_SAVE_PERFECT_UNLOCK (0x2CA8 - STAFF_SAVE_RECORD_2000) /* medalState[119] */
 #define STAFF_SAVE_HIGH_DIRTY 0xB08    /* SaveManagerHigh.dirty in wwdiy/save.h */
 
 /* gScreens fields this screen sets that ScreenSettings (wwdiy/scene.h)

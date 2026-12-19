@@ -6,14 +6,14 @@
 // Eight pixels of colour 0xe: a background word that counts as blank, like 0.
 #define BLANK_WORD 0xeeeeeeee
 
-// Returns 1 when the game's background (GAME_BACKGROUND) has a drawn pixel
-// word, that is one other than 0 or BLANK_WORD; with a blank background it
-// returns whether game byte GAME_BYTE_3101 is 0.
+// Whether the game has a background: some pixel word of GAME_BACKGROUND is
+// drawn (not 0 or BLANK_WORD), or it was opened in the paint screen and left
+// blank (GAME_NO_BACKGROUND is 0).
 extern "C" int HasBackgroundPixels(u8 *game) {
   unsigned *pixel = (unsigned *)(game + GAME_BACKGROUND);
   for (unsigned i = 0; i < GAME_BACKGROUND_WORDS; i++, pixel++) {
     if (*pixel && *pixel != BLANK_WORD)
       return 1;
   }
-  return game[GAME_BYTE_3101] == 0;
+  return game[GAME_NO_BACKGROUND] == 0;
 }

@@ -699,7 +699,8 @@ def _compare_levels(module, address, size, thumb, path, cases, first_seed, level
 
 
 def setup_path(source):
-    return Path(source).parent / "setups" / (Path(source).stem + ".py")
+    """The seeded inputs of a draft: a .py file of the same name beside it."""
+    return Path(source).with_suffix(".py")
 
 
 def load_setup(source):

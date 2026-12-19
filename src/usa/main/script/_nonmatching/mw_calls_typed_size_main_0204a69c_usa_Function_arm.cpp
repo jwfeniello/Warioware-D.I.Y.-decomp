@@ -32,7 +32,7 @@
 #define GetLessonProgress target_0202a4b4
 #define SetSceneRecordProgress target_0202a4a0
 #define NextMicrogameRandomValue target_01ff8024
-#define GenerateRecordPreviewAndCode target_020307fc
+#define StampShippedGame target_020307fc
 #define IncrementSaveCountersAndUpdate target_0202b3e8
 #define SetWidgetByteA6DIfPrimary target_0202a4c8
 #define SaveCreationToSlotAndWait target_0202c288
@@ -87,7 +87,7 @@ extern "C" void SetDailyRecordEntry(void *, int, int, int);
 extern "C" int GetLessonProgress(void *, int, int);
 extern "C" void SetSceneRecordProgress(void *, int, int, int);
 extern "C" int NextMicrogameRandomValue(void *);
-extern "C" void GenerateRecordPreviewAndCode(u32, u32, int, int);
+extern "C" void StampShippedGame(u32, u32, int, int);
 extern "C" void IncrementSaveCountersAndUpdate(void *);
 extern "C" void SetWidgetByteA6DIfPrimary(void *, int, int, int);
 extern "C" void SaveCreationToSlotAndWait(void *, int, int);
@@ -271,7 +271,7 @@ extern "C" int main_0204a69c_usa_Function(u8 *self)
             a = base->f6c8;
             b = U32(gSaveManagerHigh, 0xb2c);
             c = NextMicrogameRandomValue(gRandom);
-            GenerateRecordPreviewAndCode(b, a, c, GetLatestDate());
+            StampShippedGame(b, a, c, GetLatestDate());
             {
                 s8 *src = *(s8 **)(target_020b8398 + 0x18);
                 u8 *dst = target_021b5df3;

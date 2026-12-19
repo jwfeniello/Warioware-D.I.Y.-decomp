@@ -65,7 +65,7 @@ struct Bit3 { u8 lo : 3; u8 f : 1; u8 hi : 4; };
 
 /* Opens the stage menu of the game booth (view 7): secondary action buttons
  * set 7, the stage list shown, and each stage tile set from the save:
- * stages 0-8 and 18-21 by SaveRecord.menuEntryState (the state is the
+ * stages 0-8 and 18-21 by SaveRecord.stageState (the state is the
  * animation, probably 0 locked, 1 new, 2 open; a state-2 stage whose IsStageItemRowObtained is 0 shows
  * 1), with the mark shown for state 1. Stages 9-13 (D.I.Y. 1-5 Shuffle) are
  * available when the player has a game in the matching row of 18 slots,
@@ -93,7 +93,7 @@ extern "C" void OpenStageMenu(ShopScene *self, int stage)
     any = 0;
 
     for (i = 0; i < SHOP_STAGES; i++) {
-        u8 state = save->menuEntryState[i];
+        u8 state = save->stageState[i];
         int forced;
         AVAILABLE(i) = state >= 1;
         forced = state == 2;
@@ -143,7 +143,7 @@ extern "C" void OpenStageMenu(ShopScene *self, int stage)
     }
 
     self->announcedStage = 0;
-    if (save->menuEntryState[5] == 0) {
+    if (save->stageState[5] == 0) {
         int all = 1;
         for (i = 0; i < SAVE_ITEMS; i++) {
             if (GetItemStatus(save, SAVE_KIND_GAME, i) == ITEM_NONE || GetItemStatus(save, SAVE_KIND_GAME, i) == ITEM_DONE) {
@@ -153,12 +153,12 @@ extern "C" void OpenStageMenu(ShopScene *self, int stage)
         }
         if (all)
             self->announcedStage = 5;
-    } else if (save->menuEntryState[6] == 0) {
-        if (save->menuEntryScores[5][0] >= STAGE_6_SCORE)
+    } else if (save->stageState[6] == 0) {
+        if (save->stageScores[5][0] >= STAGE_6_SCORE)
             self->announcedStage = 6;
     } else if (((Bit3 *)&self->flags2)->f == 0 && ((Bit3 *)&self->flags2)->f == 0) {
         /* The test is made twice in the retail code. */
-        if (save->menuEntryScores[6][0] >= STAGE_18_SCORE)
+        if (save->stageScores[6][0] >= STAGE_18_SCORE)
             self->announcedStage = SHOP_STAGE_LAST_FIRST;
     }
 

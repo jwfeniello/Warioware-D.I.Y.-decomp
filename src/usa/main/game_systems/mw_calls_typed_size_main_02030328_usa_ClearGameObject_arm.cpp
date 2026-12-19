@@ -17,7 +17,7 @@ void CompactObjectArtBlocks(u8 *game);
   ((game) + (object) * GAME_OBJECT_RECORD_SIZE)[GAME_OBJECT_RECORDS + OFFSET_OF(SavedObject, field)]
 
 // Deletes the art of an object: clears its `used` flag, the frame count of
-// its four arts and bytes 0x85 and 0x86 of its record, then packs the art
+// its four arts and its place over the background, then packs the art
 // blocks of the remaining frames together. Returns 0 if the object had no art.
 extern "C" int DeleteObjectArt(u8 *game, int object) {
   if (!IsObjectSlotUsed(game, object))
@@ -29,8 +29,8 @@ extern "C" int DeleteObjectArt(u8 *game, int object) {
   // OBJECT_BYTE(game, object, arts[i].frameCount) compiles differently.
   for (i = 0; i < MICROGAME_ARTS; i++)
     OBJECT_BYTE(game + i * (int)sizeof(SavedArt), object, arts[0].frameCount) = 0;
-  OBJECT_BYTE(game, object, unknown85) = 0;
-  OBJECT_BYTE(game, object, unknown86) = 0;
+  OBJECT_BYTE(game, object, stageOffsetX) = 0;
+  OBJECT_BYTE(game, object, stageOffsetY) = 0;
   CompactObjectArtBlocks(game);
   return 1;
 }

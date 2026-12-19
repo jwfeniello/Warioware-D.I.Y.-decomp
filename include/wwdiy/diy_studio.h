@@ -4,7 +4,7 @@
  * an Internet message board; the texts are bank 0x22 (MesgHouseW.bmg). A
  * desk calendar on the screen shows today's date in sprite digits.
  *
- * Until something can be made (SaveRecord.unknown06b6-06b8 all zero, see
+ * Until something can be made (SaveRecord.gameMakerOpen-06b8 all zero, see
  * DiyStudio.makingUnlocked) the MakerMatic is hidden and cannot be chosen,
  * and the first visit shows the "finish Lesson 1 first" message.
  *
@@ -129,7 +129,7 @@ typedef struct DiyStudio {
     SceneSprite infoSprites[STUDIO_INFO_SPRITES]; /* 0x3378 enum StudioInfoSprite */
     SceneFade fade;                /* 0x4798 */
     MenuMask speech;               /* 0x4874 */
-    /* 0x4C64 0 while nothing can be made yet: SaveRecord.unknown06b6-06b8
+    /* 0x4C64 0 while nothing can be made yet: SaveRecord.gameMakerOpen-06b8
      * (one byte per creation kind) are all zero. */
     unsigned char makingUnlocked;
     unsigned char pad4C65[3];

@@ -31,7 +31,7 @@ void SetControlVisibility(SceneList *, int), AnimateEntryScoreWidget(ShopScene *
 /* Shows (`show`) or hides the score panel of the stage menu: clears the
  * score list's step, in entry mode 0 shows the list and animates it in or
  * out; when shown, draws the three best scores of stage gShopSlot
- * (SaveRecord.menuEntryScores, clamped to 0-999) with three digits each
+ * (SaveRecord.stageScores, clamped to 0-999) with three digits each
  * from scoreDigits[1], [4] and [7], and sets flags bit 7
  * (SHOP_FLAG_STATS_SHOWN); otherwise clears it. */
 extern "C" void ShowStageScorePanel(ShopScene *scene, int show) {
@@ -43,8 +43,8 @@ extern "C" void ShowStageScorePanel(ShopScene *scene, int show) {
   if (show) {
     SaveRecord *save = &gSaveManager;
     Slots slots = gShopScoreDigitSlots;
-    for (int i = 0; i < MENU_ENTRY_SCORES; i++) {
-      int value = save->menuEntryScores[gShopSlot][i];
+    for (int i = 0; i < BLENDER_STAGE_SCORES; i++) {
+      int value = save->stageScores[gShopSlot][i];
       ClampInt_021eaaec(&value, 0, 999);
       DisplayMenuNumber(scene, &scene->scoreDigits[slots.slot[i]], 3, value);
     }

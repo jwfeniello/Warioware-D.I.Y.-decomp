@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ResetTransferRecordStatistics ov005_02202a14_usa_ResetTransferRecordStatistics
+#define StampReceivedCreation ov005_02202a14_usa_ResetTransferRecordStatistics
 #define GetTransferBuffer_02202904 target_02202904
 #define GetLatestDate target_0202d3c4
 #define ComputeRecordChecksum target_0202d8dc
@@ -13,7 +13,7 @@ int GetLatestDate();
 void ComputeRecordChecksum(u8 *), ComputeSaveRecordChecksum(u8 *);
 }
 
-extern "C" void ResetTransferRecordStatistics(u8 *s,
+extern "C" void StampReceivedCreation(u8 *s,
                                                                  int index) {
   u8 *r = GetTransferBuffer_02202904(s, index, 0);
   if (*(u16 *)(r + 0xd8) < 999)

@@ -3,8 +3,8 @@
 #define DrawCaseRecordHeader main_02041068_usa_lines
 #define _s32_div_f target_020b3f68_a2
 #define SetEntryAnimation target_02011960_a3
-#define SetLetterAndNumberSprites target_02041808_a4
-#define GetControlTextId target_02042cfc_a2
+#define DrawPackageNumber target_02041808_a4
+#define GetCaseShippedDay target_02042cfc_a2
 #define SetControlVisibility target_0200ea20_a2
 #define DrawMenuSubPageEntry target_02040e78_a3
 #define DrawAlignedSpriteLabel target_02041598_a10
@@ -26,17 +26,17 @@ typedef s32 M2C_UNK;
 #define HEADER_TITLE_END 0x5a
 #define HEADER_LENGTH 0xce
 
-extern u16 GetControlTextId(void *, void *);
+extern u16 GetCaseShippedDay(void *, void *);
 /* The runtime's signed division: the quotient in the low word, the
  * remainder in the high word. */
 extern u64 _s32_div_f(s32, s32);
-/* A value per kind passed to SetLetterAndNumberSprites. */
+/* A value per kind passed to DrawPackageNumber. */
 extern s8 target_020b8038[];
 extern void SetControlVisibility(void *, s32);
 extern void SetEntryAnimation(void *, s32, s32);
 extern void DrawMenuSubPageEntry(void *, void *, s32);
 extern void DrawAlignedSpriteLabel(void *, M2C_UNK *, M2C_UNK *, s32, s32, u8, u8, u8, u8, u8);
-extern void SetLetterAndNumberSprites(void *, u32, s8, void *);
+extern void DrawPackageNumber(void *, u32, s8, void *);
 extern void DrawDateTimeSprites(void *, void *, s32, u8, u8);
 extern void SetCaseKind(void *, s32);
 
@@ -69,8 +69,8 @@ void DrawCaseRecordHeader(CreationCase *box, u8 *header, int arg2)
     if (box->sprite228 != 0) {
       SetControlVisibility(box->sprite228,0);
     }
-    SetLetterAndNumberSprites(box,6,target_020b8038[box->kind],header);
-    textId = GetControlTextId(box,header);
+    DrawPackageNumber(box,6,target_020b8038[box->kind],header);
+    textId = GetCaseShippedDay(box,header);
     DrawDateTimeSprites(box,box->letterSprites,(u32)textId,1,1);
     length = header[HEADER_LENGTH];
     minutes = _s32_div_f((u32)length,60);

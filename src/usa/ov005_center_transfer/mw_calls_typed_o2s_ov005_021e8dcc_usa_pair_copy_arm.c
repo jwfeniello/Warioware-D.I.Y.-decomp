@@ -4,7 +4,7 @@
 #define HandleTransferChannelChoiceState target_021ffa80
 #define ValidateTransferArchive target_022013c0
 #define RestoreTransferState target_021e6ec4
-#define ResetTransferRecordStatistics target_02202a14
+#define StampReceivedCreation target_02202a14
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -47,7 +47,7 @@ extern M2C_UNK target_02205fa0;
 s32 HandleTransferChannelChoiceState(struct Data_func_ov005_021ffa80_arg0 *, s32, s32, s32);
 s32 ValidateTransferArchive(void *, s32);
 void RestoreTransferState(struct Data_func_ov005_021e6ec4_arg0 *);
-void ResetTransferRecordStatistics(void *, void **);
+void StampReceivedCreation(void *, void **);
 
 void TransferRestoreStateAndResetB(struct Data_func_ov005_021e8dcc_arg0 *arg0) {
     arg0->field_2618 = arg0->field_28e7c->field_64;
@@ -59,6 +59,6 @@ void TransferRestoreStateAndResetB(struct Data_func_ov005_021e8dcc_arg0 *arg0) {
         return;
     }
     RestoreTransferState((struct Data_func_ov005_021e6ec4_arg0 *) arg0);
-    ResetTransferRecordStatistics(arg0, (void **) arg0->field_25b8);
+    StampReceivedCreation(arg0, (void **) arg0->field_25b8);
     { typedef struct { u32 x; u32 y; } Pair; *(Pair *)&(arg0->field_2588) = *(const Pair *)&(M2C_FIELD(&target_02205fa0, u32 *, 0x408)); }
 }

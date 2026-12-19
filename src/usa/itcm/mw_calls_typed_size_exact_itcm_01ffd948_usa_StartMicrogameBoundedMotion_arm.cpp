@@ -33,7 +33,7 @@ struct ShiftedObject {  // MicrogameObject at offset -0x50
   u8 pad60[0x6c - 0x60];
   int speed;
   u8 pad70[0x7c - 0x70];
-  int movementMode;                       // movementArgs[MOVE_MODE]
+  int movementMode;                       // movementArgs[MOVE_ROAM_STYLE]
   u8 pad80[0x84 - 0x80];
   int areaLeft, areaTop, areaRight, areaBottom;
   u16 angle;
@@ -56,9 +56,9 @@ struct ShiftedObjects {
   ShiftedObject object[15];
 };
 
-// Starts a stopped object moving inside its MoveInArea area: pattern
-// AREA_RANDOM_DIRECTION picks a random direction (or heads for the centre if
-// the object is outside the area), AREA_LEFT_RIGHT moves left or right at
+// Starts a stopped object roaming inside its MoveInArea area: style
+// ROAM_REFLECT picks a random direction (or heads for the centre if
+// the object is outside the area), ROAM_BOUNCE moves left or right at
 // random at half speed. A moving object is left alone.
 extern "C" void StartMicrogameBoundedMotion(MicrogameRuntime *runtime, int id) {
   u8 *s = (u8 *)runtime;
@@ -79,7 +79,7 @@ extern "C" void StartMicrogameBoundedMotion(MicrogameRuntime *runtime, int id) {
     st->object[id].angle = angle;
     speed = SpeedTable[st->object[id].speed];
     switch (st->object[id].movementMode) {
-    case AREA_RANDOM_DIRECTION:
+    case ROAM_REFLECT:
       if (x < (left << 12) || x > (right << 12) || y < (top << 12) ||
           y > (bottom << 12)) {
         // Outside the area: head for its centre instead.
@@ -92,7 +92,7 @@ extern "C" void StartMicrogameBoundedMotion(MicrogameRuntime *runtime, int id) {
       st->object[id].velocityY =
           speed * SinCosTable[(st->object[id].angle >> 4) * 2] / 4096;
       break;
-    case AREA_LEFT_RIGHT: {
+    case ROAM_BOUNCE: {
       int v;
       if (NextMicrogameRandomValue(s + OFFSET_OF(MicrogameRuntime, random)) & 1)
         v = -speed / 2;

@@ -13,7 +13,7 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define LoadCharacterDataFile target_0200897c
 #define GetSaveRecordTableEntry target_0202a41c
-#define FindRecordSlotIndex target_0202daa4
+#define IsSameCreation target_0202daa4
 #define ClearMotion target_0200d814
 #define LoadValidatedArchiveRecord target_0202bd54
 #define LoadTwoResources target_0200136c
@@ -65,7 +65,7 @@ extern "C" void DoNothing_02009ec8(void *);
 extern "C" s16 GetSaveRecordTableEntry(s32, u32, s32);
 extern "C" s32 GetItemStatus(s32, u32, s32);
 extern "C" s32 IsValidArchiveHeader(void *);
-extern "C" s32 FindRecordSlotIndex(void *, void *);
+extern "C" s32 IsSameCreation(void *, void *);
 extern "C" u64 _s32_div_f(s32, s32);
 extern "C" void MoveControlToControl(void *, void *);
 extern "C" void SetControlVisibility(void *, s32);
@@ -250,7 +250,7 @@ extern "C" void SetUpShelf(u8 *self, s32 mode, s32 sel, s32 page, s32 bg, u8 fla
             SetShelfMediaLook(o, e, F(self, u32, 0x9984));
             if (F(self, u8, 0x99A0) != 0) {
                 for (s32 k = 0; k < 0x5B; k++) {
-                    if (FindRecordSlotIndex(e, target_021c5d28 + (k << 8)) != 0) F(o, u8, 0x172) |= 1;
+                    if (IsSameCreation(e, target_021c5d28 + (k << 8)) != 0) F(o, u8, 0x172) |= 1;
                     if (F(self, u8, 0x99A1) != 0 && F(e, u8, 0xA5) == 3) F(o, u8, 0x172) |= 1;
                 }
             }
@@ -266,7 +266,7 @@ extern "C" void SetUpShelf(u8 *self, s32 mode, s32 sel, s32 page, s32 bg, u8 fla
             F(rec, u32, 0x148) = F(gNoCallback, u32, 4);
             if (F(self, u8, 0x99A0) != 0) {
                 for (s32 k = 0; k < 0x5B; k++) {
-                    if (IsValidArchiveHeader(tmp + (k << 8)) != 0 && FindRecordSlotIndex(e, tmp + (k << 8)) != 0) F(o, u8, 0x172) |= 1;
+                    if (IsValidArchiveHeader(tmp + (k << 8)) != 0 && IsSameCreation(e, tmp + (k << 8)) != 0) F(o, u8, 0x172) |= 1;
                     if (F(self, u8, 0x99A1) != 0 && F(e, u8, 0xA5) == 3) F(o, u8, 0x172) |= 1;
                 }
             }

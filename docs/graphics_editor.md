@@ -578,8 +578,6 @@ and 4 with pointers to members.
   of unknown size and role.
 - `playerList` and the widgets after it (0xEF20-0x115D8) are only partly
   shown; the name assumes the same layout as the object screen's player.
-- Game byte 0x3101: `OpenObjectSizePicker` redraws the background only while
-  it is 0.
 - `SetAnimationCallback`'s second argument (0 almost everywhere,
   `UpdateAnimationCostDisplay` passes its own argument).
 - The scene scripts that call `SetSceneOption` are assumed to be the

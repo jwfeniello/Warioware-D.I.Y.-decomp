@@ -26,7 +26,7 @@ M2C_UNK RequestSceneMode();
 M2C_UNK CloseSceneFileAndWaitDevice();
 M2C_UNK ResetPlaySettings();
 extern M2C_UNK gSaveManager;
-/* data_021a57bc: SaveRecord.menuEntryScores (three u16 per stage). */
+/* data_021a57bc: SaveRecord.stageScores (three u16 per stage). */
 extern M2C_UNK target_021a57bc;
 extern M2C_UNK gSaveStageThemes;
 /* data_021a5d24 = gSaveManager + 0x3000: SaveManager.workBuffers[0]. */

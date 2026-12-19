@@ -85,7 +85,7 @@ enum CompanyLessonKind {
 };
 
 /* Lessons and steps. The save keeps the steps cleared per lesson
- * (GetLessonProgress(save, kind, lesson), SaveRecord.unknown0a8b);
+ * (GetLessonProgress(save, kind, lesson), SaveRecord.lessonStepsDone);
  * the game lessons have 6, 8 and 8 steps, and a lesson with no more than
  * that many cleared still has a new step. gCompanyLesson (data_021a2b71)
  * is the game lesson whose steps are shown. */

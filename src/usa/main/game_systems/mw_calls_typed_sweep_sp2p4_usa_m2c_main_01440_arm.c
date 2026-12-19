@@ -1,11 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CopyMicrogameObjectNames main_02030260_usa_m2c_sweep_sp2p4_natural
-#define GenerateRecordPreviewAndCode main_020307fc_usa_m2c_sweep_sp2p4_byte
+#define CopyGameObjectOrder main_02030260_usa_m2c_sweep_sp2p4_natural
+#define StampShippedGame main_020307fc_usa_m2c_sweep_sp2p4_byte
 #define IsObjectRuleSlotUsed main_02030a34_usa_m2c_sweep_sp2p4_byte
 #define gSaveManager target_021a2d24
 #define CallIfEnabled target_020075e0
-#define GenerateRecordCodeChars target_0202dba0
+#define MakeBrandCode target_0202dba0
 #define BuildGamePreviewTiles target_02031678
 #define MemCopyAsm target_020956d8
 #define gBackupDevice target_0219f920
@@ -22,7 +22,7 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
  CallIfEnabled();
- GenerateRecordCodeChars();
+ MakeBrandCode();
  BuildGamePreviewTiles();
  MemCopyAsm();
 extern M2C_UNK gBackupDevice;
@@ -32,7 +32,7 @@ s32 CountRuleActions();
 s32 IsObjectSlotUsed();
 
 /* Older version, not used by the build: the current source of this function is src/typed/usa/mw_calls_typed_main_usa_720_1_arm.c. */
-s32 CopyMicrogameObjectNames(s32 arg0, s32 arg1) {
+s32 CopyGameObjectOrder(s32 arg0, s32 arg1) {
     s32 var_ip;
     s8 temp_r3;
     void *temp_r2;
@@ -50,7 +50,7 @@ s32 CopyMicrogameObjectNames(s32 arg0, s32 arg1) {
     return 1;
 }
 
-void GenerateRecordPreviewAndCode(void *arg0, s32 arg1, s32 arg2, s16 arg3) {
+void StampShippedGame(void *arg0, s32 arg1, s32 arg2, s16 arg3) {
     MemCopyAsm(&target_021a2d7a, ((void *)arg0) + 0xDA, 6);
     M2C_FIELD(arg0, u16 *, 0xE0) = (u16) M2C_FIELD(&gSaveManager, u16 *, 0x54);
     M2C_FIELD(arg0, s32 *, 0xE4) = (s32) M2C_FIELD(&gSaveManager, s32 *, 0x50);
@@ -59,7 +59,7 @@ void GenerateRecordPreviewAndCode(void *arg0, s32 arg1, s32 arg2, s16 arg3) {
         M2C_FIELD(arg0, u8 *, 0xA5) = 0U;
     }
     M2C_FIELD(arg0, s32 *, 0x18) = arg2;
-    GenerateRecordCodeChars(arg0);
+    MakeBrandCode(arg0);
     M2C_FIELD(arg0, s16 *, 0xAC) = arg3;
     M2C_FIELD(arg0, s16 *, 0xEE) = arg3;
     M2C_FIELD(arg0, s32 *, 0xD4) = arg1;

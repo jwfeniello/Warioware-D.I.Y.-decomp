@@ -1,158 +1,160 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateUnlockFlags main_02028c98_usa_UpdateUnlockFlags
+#define UpdateMedals main_02028c98_usa_UpdateUnlockFlags
 #define IsItemRowObtained target_02029620
 /* NAMES END */
 #include "wwdiy/save.h"
 
-// Threshold tables: an unlock series i is reached when the counter reaches
+// Threshold tables: medal i of a series is reached when the counter reaches
 // table[i] (the numbers are the retail values).
-#define gUnlockMenuCompleteSteps target_020b7b98   // {4, 8, 12, 16} primary entries complete
-#define gUnlockCounter2cbcSteps target_020b7b64    // {10, 20}
-#define gUnlockMenu2CompleteSteps target_020b7bf4  // {4, 8, 16, 24, 32} secondary entries complete
-#define gUnlockGameCountSteps target_020b7c34      // {1, 10, 20, 30, 40, 50}
-#define gUnlockRecordCountSteps target_020b7c4c    // {1, 5, 10, 15, 20, 25}
-#define gUnlockComicCountSteps target_020b7c1c     // {1, 5, 10, 15, 20, 25}
-#define gUnlockGameTimeSteps target_020b7c64       // 1, 3, 5, 10, 20, 30, 50 hours
-#define gUnlockRecordTimeSteps target_020b7bb8     // 1, 3, 5, 10, 20 hours
-#define gUnlockComicTimeSteps target_020b7bcc      // 1, 3, 5, 10, 20 hours
-#define gUnlockCounter2cc0Steps target_020b7be0    // {1, 5, 10, 20, 30}
-#define gUnlockCounter2cccSteps target_020b7c08    // {5, 10, 30, 50, 100}
-#define gUnlockCounter2cd0Steps target_020b7ba8    // {5, 10, 30, 50}
-#define gUnlockCounter2cd4Steps target_020b7b88    // {1, 3, 5, 10}
-#define gUnlockCounter2cc8Steps target_020b7b6c    // {1, 2, 5}
-#define gUnlockDaySteps target_020b7b78            // {10, 20, 30, 50} days
+#define gMedalJobSteps target_020b7b98   // {4, 8, 12, 16} jobs
+#define gMedalJobGamesShippedSteps target_020b7b64    // {10, 20}
+#define gMedalTechniqueSteps target_020b7bf4  // {4, 8, 16, 24, 32} techniques
+#define gMedalGamesShippedSteps target_020b7c34      // {1, 10, 20, 30, 40, 50}
+#define gMedalRecordsShippedSteps target_020b7c4c    // {1, 5, 10, 15, 20, 25}
+#define gMedalComicsShippedSteps target_020b7c1c     // {1, 5, 10, 15, 20, 25}
+#define gMedalGameTimeSteps target_020b7c64       // 1, 3, 5, 10, 20, 30, 50 hours
+#define gMedalRecordTimeSteps target_020b7bb8     // 1, 3, 5, 10, 20 hours
+#define gMedalComicTimeSteps target_020b7bcc      // 1, 3, 5, 10, 20 hours
+#define gMedalFriendConnectionSteps target_020b7be0    // {1, 5, 10, 20, 30}
+#define gMedalProductsSentSteps target_020b7c08    // {5, 10, 30, 50, 100}
+#define gMedalProductsReceivedSteps target_020b7ba8    // {5, 10, 30, 50}
+#define gMedalFriendCodeSteps target_020b7b88    // {1, 3, 5, 10}
+#define gMedalChallengeSteps target_020b7b6c    // {1, 2, 5}
+#define gMedalDaySteps target_020b7b78            // {10, 20, 30, 50} days
 extern "C" {
 int IsItemRowObtained(SaveRecord *, int kind, int row);
-extern int gUnlockMenuCompleteSteps[];
-extern unsigned gUnlockCounter2cbcSteps[];
-extern unsigned gUnlockMenu2CompleteSteps[];
-extern unsigned gUnlockGameCountSteps[];
-extern unsigned gUnlockRecordCountSteps[];
-extern unsigned gUnlockComicCountSteps[];
-extern unsigned gUnlockGameTimeSteps[];
-extern unsigned gUnlockRecordTimeSteps[];
-extern unsigned gUnlockComicTimeSteps[];
-extern unsigned gUnlockCounter2cc0Steps[];
-extern unsigned gUnlockCounter2cccSteps[];
-extern unsigned gUnlockCounter2cd0Steps[];
-extern unsigned gUnlockCounter2cd4Steps[];
-extern unsigned gUnlockCounter2cc8Steps[];
-extern unsigned gUnlockDaySteps[];
+extern int gMedalJobSteps[];
+extern unsigned gMedalJobGamesShippedSteps[];
+extern unsigned gMedalTechniqueSteps[];
+extern unsigned gMedalGamesShippedSteps[];
+extern unsigned gMedalRecordsShippedSteps[];
+extern unsigned gMedalComicsShippedSteps[];
+extern unsigned gMedalGameTimeSteps[];
+extern unsigned gMedalRecordTimeSteps[];
+extern unsigned gMedalComicTimeSteps[];
+extern unsigned gMedalFriendConnectionSteps[];
+extern unsigned gMedalProductsSentSteps[];
+extern unsigned gMedalProductsReceivedSteps[];
+extern unsigned gMedalFriendCodeSteps[];
+extern unsigned gMedalChallengeSteps[];
+extern unsigned gMedalDaySteps[];
 }
 
-// Indexes into SaveRecord.unlockStage. A series of unlocks is checked only
-// while its last unlock is still 0.
-enum Unlock {
-  UNLOCK_GAME_ROWS = 1,          // 1-5: IsItemRowObtained(kind 0, row)
-  UNLOCK_MENU_ENTRIES = 6,       // menu entries 0-6 and 18-20 unlocked
-  UNLOCK_ENTRY_SCORES = 7,       // 7-13: best score of menu entry 0-6
-  UNLOCK_RECORD_ROWS = 14,       // 14-18: IsItemRowObtained(kind 1, row)
-  UNLOCK_ALL_COMICS = 19,        // all 90 built-in comics obtained
-  UNLOCK_GAME_SLOTS_FULL = 20,   // 20-22: slots 0-89 of kind 0, 1, 2 in use
-  UNLOCK_MENU_COMPLETE = 41,     // 41-44
-  UNLOCK_COUNTER_2CBC = 45,      // 45-46
-  UNLOCK_MENU2_COMPLETE = 47,    // 47-51
-  UNLOCK_GAME_COUNT = 52,        // 52-57: lifetimeCounters[0]
-  UNLOCK_RECORD_COUNT = 58,      // 58-63: lifetimeCounters[1]
-  UNLOCK_COMIC_COUNT = 64,       // 64-69: lifetimeCounters[2]
-  UNLOCK_GAME_TIME = 70,         // 70-76: editTime[0]
-  UNLOCK_RECORD_TIME = 77,       // 77-81: editTime[1]
-  UNLOCK_COMIC_TIME = 82,        // 82-86: editTime[2]
-  UNLOCK_COLLECTION = 87,        // collection items 0-59 owned
-  UNLOCK_COUNTER_2CC4 = 88,
-  UNLOCK_COUNTER_2CC0 = 89,      // 89-93
-  UNLOCK_COUNTER_2CCC = 94,      // 94-98
-  UNLOCK_COUNTER_2CD0 = 99,      // 99-102
-  UNLOCK_COUNTER_2CD4 = 107,     // 107-110
-  UNLOCK_COUNTER_2CC8 = 111,     // 111-113
-  UNLOCK_DAYS = 114,             // 114-117: dayCount
-  UNLOCK_PROGRESS_8 = 118        // progressFlags[8] == 2
+// Indexes into SaveRecord.medalState; the text of medal i is message
+// 0x39007a + i. A series of medals is checked only while its last one is
+// still 0. Others are set where they are earned: 0 the shop entered, 23-35
+// copies sold (UpdateDailyRecords), 36-40 lessons completed, 103-106 the
+// Warehouse and the NinSoft Store, 119 a perfect score in the credits.
+enum Medal {
+  MEDAL_STOCKED_GAMES = 1,       // 1-5: every game of Mona ... 9-Volt in stock
+  MEDAL_ALL_STAGES = 6,          // stages 0-6 and 18-20 unlocked
+  MEDAL_STAGE_SCORES = 7,        // 7-13: best score on stage 0-6
+  MEDAL_STOCKED_RECORDS = 14,    // 14-18: every record of a character
+  MEDAL_ALL_COMICS = 19,
+  MEDAL_SHELVES_FULL = 20,       // 20-22: the D.I.Y. shelf of each kind full
+  MEDAL_JOBS = 41,               // 41-44: 4, 8, 12, 16 different jobs shipped
+  MEDAL_JOB_GAMES_SHIPPED = 45,  // 45-46
+  MEDAL_TECHNIQUES = 47,         // 47-51: dojo techniques mastered
+  MEDAL_GAMES_SHIPPED = 52,      // 52-57
+  MEDAL_RECORDS_SHIPPED = 58,    // 58-63
+  MEDAL_COMICS_SHIPPED = 64,     // 64-69
+  MEDAL_GAME_TIME = 70,          // 70-76: hours with the Game MakerMatic
+  MEDAL_RECORD_TIME = 77,        // 77-81
+  MEDAL_COMIC_TIME = 82,         // 82-86
+  MEDAL_FORUM_FULL = 87,         // all 60 threads on the D.I.Y. Forum
+  MEDAL_WII = 88,
+  MEDAL_FRIEND_CONNECTIONS = 89, // 89-93
+  MEDAL_PRODUCTS_SENT = 94,      // 94-98
+  MEDAL_PRODUCTS_RECEIVED = 99,  // 99-102
+  MEDAL_FRIEND_CODES = 107,      // 107-110
+  MEDAL_CHALLENGES = 111,        // 111-113
+  MEDAL_DAYS = 114,              // 114-117
+  MEDAL_CREDITS = 118            // the staff credits played
 };
 
-// Unlock `first + i`. The retail code adds `i` to the save address first;
-// unlockStage[first + i] compiles differently.
-struct UnlockFlags {
-  u8 flag[SAVE_UNLOCKS];
+// Medal `first + i`. The retail code adds `i` to the save address first;
+// medalState[first + i] compiles differently.
+struct MedalStates {
+  u8 flag[SAVE_MEDALS];
 };
-#define UNLOCK_AT(first, i) \
-  (((UnlockFlags *)((u8 *)save + (i) + OFFSET_OF(SaveRecord, unlockStage)))->flag[first])
+#define MEDAL_AT(first, i) \
+  (((MedalStates *)((u8 *)save + (i) + OFFSET_OF(SaveRecord, medalState)))->flag[first])
 
-// Checks every unlock condition of the save and sets the unlock's stage
-// (SaveRecord.unlockStage) from 0 to 1 when it holds. Returns 1 if any
-// unlock was set.
-extern "C" int UpdateUnlockFlags(SaveRecord *save) {
+// Gives every medal whose condition holds: SaveRecord.medalState goes from 0
+// to 1. Returns 1 if any was given.
+extern "C" int UpdateMedals(SaveRecord *save) {
   int changed = 0;
   for (int i = 0; i < SAVE_ITEM_ROWS; ++i) {
-    u8 &flag = UNLOCK_AT(UNLOCK_GAME_ROWS, i);
+    u8 &flag = MEDAL_AT(MEDAL_STOCKED_GAMES, i);
     if (!flag && IsItemRowObtained(save, SAVE_KIND_GAME, i)) {
       flag = 1;
       changed = 1;
     }
   }
-  if (!save->unlockStage[UNLOCK_MENU_ENTRIES]) {
+  if (!save->medalState[MEDAL_ALL_STAGES]) {
     int all = 1;
-    for (int i = 0; i < MENU_ENTRIES; ++i) {
+    for (int i = 0; i < BLENDER_STAGES; ++i) {
       if (i != 7 && i != 8 && (i < 9 || i > 17) && i != 21 &&
-          !save->menuEntryState[i]) {
+          !save->stageState[i]) {
         all = 0;
         break;
       }
     }
     if (all) {
-      save->unlockStage[UNLOCK_MENU_ENTRIES] = 1;
+      save->medalState[MEDAL_ALL_STAGES] = 1;
       changed = 1;
     }
   }
-  if (!save->unlockStage[UNLOCK_ENTRY_SCORES + 0]) {
-    if (save->menuEntryScores[0][0] >= 40) {
-      save->unlockStage[UNLOCK_ENTRY_SCORES + 0] = 1;
+  if (!save->medalState[MEDAL_STAGE_SCORES + 0]) {
+    if (save->stageScores[0][0] >= 40) {
+      save->medalState[MEDAL_STAGE_SCORES + 0] = 1;
       changed = 1;
     }
   }
-  if (!save->unlockStage[UNLOCK_ENTRY_SCORES + 1]) {
-    if (save->menuEntryScores[1][0] >= 40) {
-      save->unlockStage[UNLOCK_ENTRY_SCORES + 1] = 1;
+  if (!save->medalState[MEDAL_STAGE_SCORES + 1]) {
+    if (save->stageScores[1][0] >= 40) {
+      save->medalState[MEDAL_STAGE_SCORES + 1] = 1;
       changed = 1;
     }
   }
-  if (!save->unlockStage[UNLOCK_ENTRY_SCORES + 2]) {
-    if (save->menuEntryScores[2][0] >= 40) {
-      save->unlockStage[UNLOCK_ENTRY_SCORES + 2] = 1;
+  if (!save->medalState[MEDAL_STAGE_SCORES + 2]) {
+    if (save->stageScores[2][0] >= 40) {
+      save->medalState[MEDAL_STAGE_SCORES + 2] = 1;
       changed = 1;
     }
   }
-  if (!save->unlockStage[UNLOCK_ENTRY_SCORES + 3]) {
-    if (save->menuEntryScores[3][0] >= 40) {
-      save->unlockStage[UNLOCK_ENTRY_SCORES + 3] = 1;
+  if (!save->medalState[MEDAL_STAGE_SCORES + 3]) {
+    if (save->stageScores[3][0] >= 40) {
+      save->medalState[MEDAL_STAGE_SCORES + 3] = 1;
       changed = 1;
     }
   }
-  if (!save->unlockStage[UNLOCK_ENTRY_SCORES + 4]) {
-    if (save->menuEntryScores[4][0] >= 40) {
-      save->unlockStage[UNLOCK_ENTRY_SCORES + 4] = 1;
+  if (!save->medalState[MEDAL_STAGE_SCORES + 4]) {
+    if (save->stageScores[4][0] >= 40) {
+      save->medalState[MEDAL_STAGE_SCORES + 4] = 1;
       changed = 1;
     }
   }
-  if (!save->unlockStage[UNLOCK_ENTRY_SCORES + 5]) {
-    if (save->menuEntryScores[5][0] >= 60) {
-      save->unlockStage[UNLOCK_ENTRY_SCORES + 5] = 1;
+  if (!save->medalState[MEDAL_STAGE_SCORES + 5]) {
+    if (save->stageScores[5][0] >= 60) {
+      save->medalState[MEDAL_STAGE_SCORES + 5] = 1;
       changed = 1;
     }
   }
-  if (!save->unlockStage[UNLOCK_ENTRY_SCORES + 6]) {
-    if (save->menuEntryScores[6][0] >= 30) {
-      save->unlockStage[UNLOCK_ENTRY_SCORES + 6] = 1;
+  if (!save->medalState[MEDAL_STAGE_SCORES + 6]) {
+    if (save->stageScores[6][0] >= 30) {
+      save->medalState[MEDAL_STAGE_SCORES + 6] = 1;
       changed = 1;
     }
   }
   for (int i = 0; i < SAVE_ITEM_ROWS; ++i) {
-    u8 &flag = UNLOCK_AT(UNLOCK_RECORD_ROWS, i);
+    u8 &flag = MEDAL_AT(MEDAL_STOCKED_RECORDS, i);
     if (!flag && IsItemRowObtained(save, SAVE_KIND_RECORD, i)) {
       flag = 1;
       changed = 1;
     }
   }
-  if (!save->unlockStage[UNLOCK_ALL_COMICS]) {
+  if (!save->medalState[MEDAL_ALL_COMICS]) {
     int all = 1;
     for (int i = 0; i < SAVE_ITEMS; ++i) {
       if (!save->itemStatus[SAVE_KIND_COMIC][i]) {
@@ -161,11 +163,11 @@ extern "C" int UpdateUnlockFlags(SaveRecord *save) {
       }
     }
     if (all) {
-      save->unlockStage[UNLOCK_ALL_COMICS] = 1;
+      save->medalState[MEDAL_ALL_COMICS] = 1;
       changed = 1;
     }
   }
-  if (!save->unlockStage[UNLOCK_GAME_SLOTS_FULL + SAVE_KIND_GAME]) {
+  if (!save->medalState[MEDAL_SHELVES_FULL + SAVE_KIND_GAME]) {
     int all = 1;
     for (int i = SAVE_ITEMS - 1; i >= 0; --i) {
       if (!save->groupSlots[SAVE_KIND_GAME][i]) {
@@ -174,11 +176,11 @@ extern "C" int UpdateUnlockFlags(SaveRecord *save) {
       }
     }
     if (all) {
-      save->unlockStage[UNLOCK_GAME_SLOTS_FULL + SAVE_KIND_GAME] = 1;
+      save->medalState[MEDAL_SHELVES_FULL + SAVE_KIND_GAME] = 1;
       changed = 1;
     }
   }
-  if (!save->unlockStage[UNLOCK_GAME_SLOTS_FULL + SAVE_KIND_RECORD]) {
+  if (!save->medalState[MEDAL_SHELVES_FULL + SAVE_KIND_RECORD]) {
     int all = 1;
     for (int i = SAVE_ITEMS - 1; i >= 0; --i) {
       if (!save->groupSlots[SAVE_KIND_RECORD][i]) {
@@ -187,11 +189,11 @@ extern "C" int UpdateUnlockFlags(SaveRecord *save) {
       }
     }
     if (all) {
-      save->unlockStage[UNLOCK_GAME_SLOTS_FULL + SAVE_KIND_RECORD] = 1;
+      save->medalState[MEDAL_SHELVES_FULL + SAVE_KIND_RECORD] = 1;
       changed = 1;
     }
   }
-  if (!save->unlockStage[UNLOCK_GAME_SLOTS_FULL + SAVE_KIND_COMIC]) {
+  if (!save->medalState[MEDAL_SHELVES_FULL + SAVE_KIND_COMIC]) {
     int all = 1;
     for (int i = SAVE_ITEMS - 1; i >= 0; --i) {
       if (!save->groupSlots[SAVE_KIND_COMIC][i]) {
@@ -200,82 +202,82 @@ extern "C" int UpdateUnlockFlags(SaveRecord *save) {
       }
     }
     if (all) {
-      save->unlockStage[UNLOCK_GAME_SLOTS_FULL + SAVE_KIND_COMIC] = 1;
+      save->medalState[MEDAL_SHELVES_FULL + SAVE_KIND_COMIC] = 1;
       changed = 1;
     }
   }
-  if (!save->unlockStage[UNLOCK_MENU_COMPLETE + 3]) {
+  if (!save->medalState[MEDAL_JOBS + 3]) {
     int value = 0;
     for (int j = 0; j < 30; ++j)
-      if (save->entryStatusPrimary[j] == ENTRY_COMPLETE)
+      if (save->jobStatus[j] == ENTRY_COMPLETE)
         ++value;
     for (int i = 0; i < 4; ++i) {
-      if (value < gUnlockMenuCompleteSteps[i])
+      if (value < gMedalJobSteps[i])
         break;
-      u8 &flag = UNLOCK_AT(UNLOCK_MENU_COMPLETE, i);
+      u8 &flag = MEDAL_AT(MEDAL_JOBS, i);
       if (!flag) {
         flag = 1;
         changed = 1;
       }
     }
   }
-  if (!save->unlockStage[UNLOCK_COUNTER_2CBC + 1]) {
-    unsigned value = save->unknown2cbc;
+  if (!save->medalState[MEDAL_JOB_GAMES_SHIPPED + 1]) {
+    unsigned value = save->jobGamesShipped;
     for (int i = 0; i < 2; ++i) {
-      if (value < gUnlockCounter2cbcSteps[i])
+      if (value < gMedalJobGamesShippedSteps[i])
         break;
-      u8 &flag = UNLOCK_AT(UNLOCK_COUNTER_2CBC, i);
+      u8 &flag = MEDAL_AT(MEDAL_JOB_GAMES_SHIPPED, i);
       if (!flag) {
         flag = 1;
         changed = 1;
       }
     }
   }
-  if (!save->unlockStage[UNLOCK_MENU2_COMPLETE + 4]) {
+  if (!save->medalState[MEDAL_TECHNIQUES + 4]) {
     unsigned value = 0;
     for (int j = 0; j < 32; ++j)
-      if (save->entryStatusSecondary[j] == ENTRY_COMPLETE)
+      if (save->techniqueStatus[j] == ENTRY_COMPLETE)
         ++value;
     for (int i = 0; i < 5; ++i) {
-      if (value < gUnlockMenu2CompleteSteps[i])
+      if (value < gMedalTechniqueSteps[i])
         break;
-      u8 &flag = UNLOCK_AT(UNLOCK_MENU2_COMPLETE, i);
+      u8 &flag = MEDAL_AT(MEDAL_TECHNIQUES, i);
       if (!flag) {
         flag = 1;
         changed = 1;
       }
     }
   }
-  if (!save->unlockStage[UNLOCK_GAME_COUNT + 5]) {
-    unsigned value = save->lifetimeCounters.words[SAVE_KIND_GAME];
+  if (!save->medalState[MEDAL_GAMES_SHIPPED + 5]) {
+    unsigned value = save->creationsShipped.words[SAVE_KIND_GAME];
     for (int i = 0; i < 6; ++i) {
-      if (value < gUnlockGameCountSteps[i])
+      if (value < gMedalGamesShippedSteps[i])
         break;
-      u8 &flag = UNLOCK_AT(UNLOCK_GAME_COUNT, i);
+      u8 &flag = MEDAL_AT(MEDAL_GAMES_SHIPPED, i);
       if (!flag) {
         flag = 1;
         changed = 1;
       }
     }
   }
-  if (!save->unlockStage[UNLOCK_RECORD_COUNT + 5]) {
-    unsigned value = save->lifetimeCounters.words[SAVE_KIND_RECORD];
+  if (!save->medalState[MEDAL_RECORDS_SHIPPED + 5]) {
+    unsigned value = save->creationsShipped.words[SAVE_KIND_RECORD];
     for (int i = 0; i < 6; ++i) {
-      if (value < gUnlockRecordCountSteps[i])
+      if (value < gMedalRecordsShippedSteps[i])
         break;
-      u8 &flag = UNLOCK_AT(UNLOCK_RECORD_COUNT, i);
+      u8 &flag = MEDAL_AT(MEDAL_RECORDS_SHIPPED, i);
       if (!flag) {
         flag = 1;
         changed = 1;
       }
     }
   }
-  if (!save->unlockStage[UNLOCK_COMIC_COUNT + 5]) {
-    unsigned value = save->lifetimeCounters.words[SAVE_KIND_COMIC];
+  if (!save->medalState[MEDAL_COMICS_SHIPPED + 5]) {
+    unsigned value = save->creationsShipped.words[SAVE_KIND_COMIC];
     for (int i = 0; i < 6; ++i) {
-      if (value < gUnlockComicCountSteps[i])
+      if (value < gMedalComicsShippedSteps[i])
         break;
-      u8 &flag = UNLOCK_AT(UNLOCK_COMIC_COUNT, i);
+      u8 &flag = MEDAL_AT(MEDAL_COMICS_SHIPPED, i);
       if (!flag) {
         flag = 1;
         changed = 1;
@@ -283,43 +285,43 @@ extern "C" int UpdateUnlockFlags(SaveRecord *save) {
     }
   }
   // The time series need more than the threshold (<=, not <).
-  if (!save->unlockStage[UNLOCK_GAME_TIME + 6]) {
+  if (!save->medalState[MEDAL_GAME_TIME + 6]) {
     unsigned value = save->editTime.words[SAVE_KIND_GAME];
     for (int i = 0; i < 7; ++i) {
-      if (value <= gUnlockGameTimeSteps[i])
+      if (value <= gMedalGameTimeSteps[i])
         break;
-      u8 &flag = UNLOCK_AT(UNLOCK_GAME_TIME, i);
+      u8 &flag = MEDAL_AT(MEDAL_GAME_TIME, i);
       if (!flag) {
         flag = 1;
         changed = 1;
       }
     }
   }
-  if (!save->unlockStage[UNLOCK_RECORD_TIME + 4]) {
+  if (!save->medalState[MEDAL_RECORD_TIME + 4]) {
     unsigned value = save->editTime.words[SAVE_KIND_RECORD];
     for (int i = 0; i < 5; ++i) {
-      if (value <= gUnlockRecordTimeSteps[i])
+      if (value <= gMedalRecordTimeSteps[i])
         break;
-      u8 &flag = UNLOCK_AT(UNLOCK_RECORD_TIME, i);
+      u8 &flag = MEDAL_AT(MEDAL_RECORD_TIME, i);
       if (!flag) {
         flag = 1;
         changed = 1;
       }
     }
   }
-  if (!save->unlockStage[UNLOCK_COMIC_TIME + 4]) {
+  if (!save->medalState[MEDAL_COMIC_TIME + 4]) {
     unsigned value = save->editTime.words[SAVE_KIND_COMIC];
     for (int i = 0; i < 5; ++i) {
-      if (value <= gUnlockComicTimeSteps[i])
+      if (value <= gMedalComicTimeSteps[i])
         break;
-      u8 &flag = UNLOCK_AT(UNLOCK_COMIC_TIME, i);
+      u8 &flag = MEDAL_AT(MEDAL_COMIC_TIME, i);
       if (!flag) {
         flag = 1;
         changed = 1;
       }
     }
   }
-  if (!save->unlockStage[UNLOCK_COLLECTION]) {
+  if (!save->medalState[MEDAL_FORUM_FULL]) {
     int all = 1;
     for (int i = 0; i < 60; ++i) {
       if (!save->threadStates[i]) {
@@ -328,90 +330,90 @@ extern "C" int UpdateUnlockFlags(SaveRecord *save) {
       }
     }
     if (all) {
-      save->unlockStage[UNLOCK_COLLECTION] = 1;
+      save->medalState[MEDAL_FORUM_FULL] = 1;
       changed = 1;
     }
   }
-  if (!save->unlockStage[UNLOCK_COUNTER_2CC4]) {
-    if (save->unknown2cc4) {
-      save->unlockStage[UNLOCK_COUNTER_2CC4] = 1;
+  if (!save->medalState[MEDAL_WII]) {
+    if (save->wiiConnections) {
+      save->medalState[MEDAL_WII] = 1;
       changed = 1;
     }
   }
-  if (!save->unlockStage[UNLOCK_COUNTER_2CC0 + 4]) {
-    unsigned value = save->unknown2cc0;
+  if (!save->medalState[MEDAL_FRIEND_CONNECTIONS + 4]) {
+    unsigned value = save->friendConnections;
     for (int i = 0; i < 5; ++i) {
-      if (value < gUnlockCounter2cc0Steps[i])
+      if (value < gMedalFriendConnectionSteps[i])
         break;
-      u8 &flag = UNLOCK_AT(UNLOCK_COUNTER_2CC0, i);
+      u8 &flag = MEDAL_AT(MEDAL_FRIEND_CONNECTIONS, i);
       if (!flag) {
         flag = 1;
         changed = 1;
       }
     }
   }
-  if (!save->unlockStage[UNLOCK_COUNTER_2CCC + 4]) {
-    unsigned value = save->unknown2ccc;
+  if (!save->medalState[MEDAL_PRODUCTS_SENT + 4]) {
+    unsigned value = save->productsSentToFriends;
     for (int i = 0; i < 5; ++i) {
-      if (value < gUnlockCounter2cccSteps[i])
+      if (value < gMedalProductsSentSteps[i])
         break;
-      u8 &flag = UNLOCK_AT(UNLOCK_COUNTER_2CCC, i);
+      u8 &flag = MEDAL_AT(MEDAL_PRODUCTS_SENT, i);
       if (!flag) {
         flag = 1;
         changed = 1;
       }
     }
   }
-  if (!save->unlockStage[UNLOCK_COUNTER_2CD0 + 3]) {
-    unsigned value = save->unknown2cd0;
+  if (!save->medalState[MEDAL_PRODUCTS_RECEIVED + 3]) {
+    unsigned value = save->productsReceivedFromFriends;
     for (int i = 0; i < 4; ++i) {
-      if (value < gUnlockCounter2cd0Steps[i])
+      if (value < gMedalProductsReceivedSteps[i])
         break;
-      u8 &flag = UNLOCK_AT(UNLOCK_COUNTER_2CD0, i);
+      u8 &flag = MEDAL_AT(MEDAL_PRODUCTS_RECEIVED, i);
       if (!flag) {
         flag = 1;
         changed = 1;
       }
     }
   }
-  if (!save->unlockStage[UNLOCK_COUNTER_2CD4 + 3]) {
-    unsigned value = save->unknown2cd4;
+  if (!save->medalState[MEDAL_FRIEND_CODES + 3]) {
+    unsigned value = save->friendCodesRegistered;
     for (int i = 0; i < 4; ++i) {
-      if (value < gUnlockCounter2cd4Steps[i])
+      if (value < gMedalFriendCodeSteps[i])
         break;
-      u8 &flag = UNLOCK_AT(UNLOCK_COUNTER_2CD4, i);
+      u8 &flag = MEDAL_AT(MEDAL_FRIEND_CODES, i);
       if (!flag) {
         flag = 1;
         changed = 1;
       }
     }
   }
-  if (!save->unlockStage[UNLOCK_COUNTER_2CC8 + 2]) {
-    unsigned value = save->unknown2cc8;
+  if (!save->medalState[MEDAL_CHALLENGES + 2]) {
+    unsigned value = save->challengesEntered;
     for (int i = 0; i < 3; ++i) {
-      if (value < gUnlockCounter2cc8Steps[i])
+      if (value < gMedalChallengeSteps[i])
         break;
-      u8 &flag = UNLOCK_AT(UNLOCK_COUNTER_2CC8, i);
+      u8 &flag = MEDAL_AT(MEDAL_CHALLENGES, i);
       if (!flag) {
         flag = 1;
         changed = 1;
       }
     }
   }
-  if (!save->unlockStage[UNLOCK_DAYS + 3]) {
+  if (!save->medalState[MEDAL_DAYS + 3]) {
     unsigned value = save->dayCount;
     for (int i = 0; i < 4; ++i) {
-      if (value < gUnlockDaySteps[i])
+      if (value < gMedalDaySteps[i])
         break;
-      u8 &flag = UNLOCK_AT(UNLOCK_DAYS, i);
+      u8 &flag = MEDAL_AT(MEDAL_DAYS, i);
       if (!flag) {
         flag = 1;
         changed = 1;
       }
     }
   }
-  if (!save->unlockStage[UNLOCK_PROGRESS_8] && save->progressFlags[8] == 2) {
-    save->unlockStage[UNLOCK_PROGRESS_8] = 1;
+  if (!save->medalState[MEDAL_CREDITS] && save->progressFlags[8] == 2) {
+    save->medalState[MEDAL_CREDITS] = 1;
     changed = 1;
   }
   return changed;

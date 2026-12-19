@@ -32,7 +32,7 @@ void ClampInt_021eaaec(int *, int, int), SetSpritePosition_021e194c(MenuSprite *
  * (gSaveManager when null): three numbers, clamped to 0-999, from
  * GetMenuStatPrimary when the creation was loaded from a slot of the save
  * (SaveManager.loadSource 0) or GetMenuStatSecondary for a built-in one
- * (1), else 0 (probably the three best scores, SaveRecord.menuStatPrimary /
+ * (1), else 0 (probably the three best scores, SaveRecord.bestScores /
  * Secondary). Row r is drawn with statSprites[1 + 3r]-[3 + 3r], right
  * aligned at x 40, and statSprites[0] shows animation 0 (this page). */
 extern "C" void DrawStatPanelScores(ShopScene *scene, u8 *save) {

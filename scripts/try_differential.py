@@ -13,7 +13,8 @@ import shutil
 from pathlib import Path
 from modules import ROOT, modules
 import differential
-from sweep_differential import MANIFEST, FIELDS, OUT, CASES, MIN_COVERAGE, counted
+import src_layout
+from sweep_differential import MANIFEST, FIELDS, CASES, MIN_COVERAGE, counted
 
 
 def main():
@@ -50,13 +51,12 @@ def main():
         raise SystemExit("promoted sources must not include headers from build/; inline them first")
     if (module, address) in counted():
         raise SystemExit("already counted")
-    OUT.mkdir(parents=True, exist_ok=True)
-    destination = OUT / args.source.name
+    destination = src_layout.SRC / "usa" / src_layout.area(module, address) / "_nonmatching" / args.source.name
+    destination.parent.mkdir(parents=True, exist_ok=True)
     if args.source.resolve() != destination.resolve():
         shutil.copyfile(args.source, destination)
         setup = differential.setup_path(args.source)
         if setup.exists():
-            (OUT / "setups").mkdir(exist_ok=True)
             shutil.copyfile(setup, differential.setup_path(destination))
     existing = MANIFEST.exists()
     with MANIFEST.open("a", newline="", encoding="utf-8") as stream:

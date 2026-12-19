@@ -156,12 +156,21 @@ stored around the centre (96, 64). `ApplyMicrogameObjectVelocity` clamps to
 | 0 still | velocity 0 |
 | 1 attached | follows `parent` at `offsetX/Y` (`UpdateAttachedObjectPositions`, recursive, with a visited list against loops) |
 | 2 travelling | towards `targetX/Y`, stops on arrival |
-| 3 wandering | inside the `movementArgs` area (`StartMicrogameBoundedMotion`: pattern 2 random direction, 3 left/right at half speed) |
+| 3 wandering | roams the `movementArgs` area in one of four styles (`enum RoamStyle`, below) |
 | 4 following | towards another object plus offset |
-| 5 locked | moves like travelling (`func_01FFC2E4`) but ignores move actions |
+| 5 locked | moves like travelling (`UpdateMicrogameObjectMotion`) but ignores move actions |
 
 Speed setting 0-4 indexes `gMicrogameSpeeds`: 0.5, 1, 1.5, 3, 6 pixels per tick.
 `ComputeObjectVectorLength` uses the hardware square root unit.
+
+Roaming (`UpdateMicrogameObjectMotion`), by the editor's names: *Wiggle* (0)
+turns at random every tick, up to 90 degrees at 1 pixel a tick; *Insect* (1)
+does the same up to 17 degrees (`gRoamTurnRange`); outside the area both turn
+halfway towards a random spot in it. *Reflect* (2) goes straight and reflects
+off the area's edges. *Bounce* (3) falls with a gravity of speed / 16 and
+jumps off the bottom just high enough to reach the top. With "Try not to
+overlap" (`MOVE_AVOID_OVERLAP`) an object also turns away from the objects it
+touches.
 
 ### Animation and contact
 
@@ -222,22 +231,25 @@ Random-time conditions roll their step once at start
 | 2 switch | 0 on, 1 off | `switchOn` |
 | 3 lose | | `lost`, `lostThisTick` unless decided |
 | 4 animation | 0 play (`args`: art, playback, rate), 1 stop | `art`, `playback`, `rate`, `frame` |
-| 5 sound | bank | queues sound `mode * 8 + args[0]` (0-63) at the object's x |
-| 6 effect | 0, 1; 2 once; 3 freeze | `Display::effect(mode, tempo)`; 3 also sets `frozen` |
+| 5 sound | category | queues sound `mode * 8 + args[0]` (0-63, `enum MicrogameSound`) at the object's x |
+| 6 effect | 0 flash, 1 shake, 2 confetti (once), 3 freeze (`enum EffectMode`) | `Display::effect(mode, tempo)`; 3 also sets `frozen` |
 | 7 start position | | only rule 0 action 1 (`ACTION_START_POSITION`) |
 
 ### Win conditions
 
 The game is won once every condition of any of the 6 groups holds (switch on
-or off of an object); an empty first slot disables a group. Win kind 3
-(`WIN_UNEVALUATED`) is drawn by ov019's `DrawWinConditionGroupText` (message
-0x14018B) but never tested by `EvaluateMicrogameWinConditions`.
+or off of an object); an empty first slot disables a group, so a game without
+win conditions cannot be won. Win kind 3 (`WIN_UNSET`) is a condition still
+being made in ov019: the object is chosen but not the test ("When <object>
+switch ...", message 0x14018B). `EvaluateMicrogameWinConditions` ignores it.
 
 ### Saved rule bit fields
 
 The saved rules (`SavedRules`, game `+0xBB89`) are packed bit fields,
 written by `WriteRuleBits` and read by `ReadRuleBits` / `ReadSignedRuleBits`.
-Every condition, action and win condition keeps its kind in bits 0-3
+The wording the editor shows for each of them is bank 0x14 (`python
+scripts/messages.py bank 0x14`), and `scripts/mio_dump.py` prints a game's
+rules in it. Every condition, action and win condition keeps its kind in bits 0-3
 (`RULE_KIND_BIT`). Positions as in `DecodeMicrogameRulesAndInitializeObjects`:
 
 | Entry | Bits | Field |
@@ -247,7 +259,7 @@ Every condition, action and win condition keeps its kind in bits 0-3
 | condition 4 (switch) | 12-15, 16-23 | object tested, test (`SWITCH_CONDITION_*`; ov019 `StartEditorSwitchPreview`); `CopyMicrogameObjectRules` points the object at the copy when it names the source |
 | condition 5 (animation) | 4-11, 12-19 | mode (`AnimationTest`), art |
 | any condition | 52-53 | lesson state (below) |
-| action 1 (move) | 4-7 | `MoveMode` (`ACTION_MOVE_MODE_*`; `DrawMoveModeIconSprite` shows icon 23 + mode of editor image 2); travel: bits 8-9 and 10-11 both 1 (*probably* towards an object) and object 12-15; place: bits 8-11 = 1 and object 18-21; swap and follow: object 8-11 |
+| action 1 (move) | 4-7 | `MoveMode` (`ACTION_MOVE_MODE_*`; `DrawMoveModeIconSprite` shows icon 23 + mode of editor image 2); travel: 8-9 1 jumps to a start first, 10-11 1 takes it from object 12-15, start x 16-25 and y 26-35, 36-37 target (0 direction, 1 random direction, 2 point), point 38-47 and 48-57, direction 58-61 (0 north, clockwise), speed 62-64; place: 8-11 1 attaches to object 18-21, else 12-14 1 is a random spot (15-17 1 avoids other objects) of the area, x and y 22-31 and 32-41, far corner 42-51 and 52-61; swap: object 8-11; roam: style 8-11, 12-14 1 avoids other objects, area 15-54, speed 55-57; follow: object 8-11, offset 12-21 and 22-31, speed 32-41 |
 | action 4 (animation) | 4-11, 12-19, 20-27, 28-35 | mode (0 play), art, playback, rate. Rule 0 action 0 is this action: the start animation (`START_ART_BIT` ...) |
 | action 7 (start position) | 4-6, 7-9, 10-12, 13-16, 17-26, 27-36 | placement (1 attached), position kind, random style, parent, x, y (signed, `START_*`); read by `IsObjectFollowChainClear` (ov019 `0x02206288`) too |
 | any action | 68-69 | lesson state |
@@ -705,7 +717,7 @@ their last game of a cycle is the boss game 90 + set. The tempo rules:
 - `PLAY_MODE_THREE`: +60 per game; `PLAY_MODE_TEMPO_RISE`: +5 per game.
 
 `IsPlayIntroSkipped` decides whether the intros can be skipped: once the
-menu entry `gPlayRoundRule` is cleared (`SaveRecord.menuEntryState` 2) or
+menu entry `gPlayRoundRule` is cleared (`SaveRecord.stageState` 2) or
 in sets 9-13, a touch or the A button skips.
 
 In `PLAY_MODE_SETS` with set 1 every game has a music cue (13 cues of 4
@@ -743,7 +755,7 @@ modes 1, 3 and 6-11 fade out and leave (mode 10 records the score); the
 others show the game-over screen, put the tempo back to 120, record the
 score and open the score panel, whose retry button starts a new session.
 Leaving (`LeavePlayScene`) marks the menu entry `gPlaySet` cleared
-(`SaveRecord.menuEntryState` = 2) in modes 2 and 10 and writes the save
+(`SaveRecord.stageState` = 2) in modes 2 and 10 and writes the save
 when it is dirty (not in mode 10).
 
 What `LoadPlayRoundGame` loads, by mode: modes 2 and 10 the round list's
@@ -848,21 +860,24 @@ the bank kept in `SaveRecord.blockBank` (`ToggleSaveBlockBank`,
 | Record field | Offset | Evidence |
 | --- | --- | --- |
 | `blockBank[8]` | `0x18` | -1 at creation; flipped by `ToggleSaveBlockBank` |
-| `lifetimeCounters` | `0x6BC` | per kind; `0x0202B318` adds 1 before resetting that kind's work data (*probably* creations started); items and unlocks at 1-40 |
-| `unknown06c8` | `0x6C8` | per kind; `0x0202B380` adds 1 likewise |
+| `creationsShipped` | `0x6BC` | per kind; `0x0202B318` adds 1 before resetting that kind's work data after one is shipped; forum threads at 1-40, medals 52-69 |
+| `jobsShipped` | `0x6C8` | per kind, the same for jobs and lessons (`0x0202B380`) |
+| `jobStatus`, `techniqueStatus` | `0xA6D`, `0xA94` | the 16 jobs and the dojo's 32 techniques |
 | `groupPairSlots`, `groupSlots`, `extraSlots`, `smallSlots` | `0x6D4`-`0x94F` | slot entries: id + 1 in the low byte, flags `0xE000` placeholder (data still in work buffer 1), `0xC000` built-in Mn file, `0xB000` built-in G/B file |
 | `itemStatus[3][95]` | `0x950` | status of built-in item i of a kind (file `GetBuiltinMnPath(kind, i)`): 0 none, 1 obtained, 3 done; 90 used in 5 rows of 18 |
-| `unknown0a8b[3][3]` | `0xA8B` | per kind; `SetSceneRecordProgress` writes it |
-| `unknown0ab4`-`menuStatPrimary` | `0xAB4`-`0x2649` | per-slot tables of kind 0, swapped with the slots (`SwapGroupSlots`) and cleared with them (`ClearGameSlotTables`) |
-| `menuEntryState[22]` | `0x2A82` | ov002 menu entries: 0 locked, then 1 or 2 |
-| `menuEntryScores[22][3]` | `0x2A98` | three scores per entry, shown 0-999 by `ShowEntryScoreDigits` (*probably* the best three) |
-| `unlockStage[120]` | `0x2C31` | 0 -> 1 by `UpdateUnlockFlags`, +2 by `ApplyUnlockRewards` (+2 more with a reward) |
-| `editTime` | `0x2CB0` | per kind, frames; unlock thresholds of 1-50 hours (216000 frames each) |
+| `lessonStepsDone[3][3]` | `0xA8B` | per kind, steps done of the D.I.Y. 101 lessons; `SetSceneRecordProgress` writes it |
+| `unknown0ab4`-`bestScores` | `0xAB4`-`0x2649` | sales and scores per shelf slot (and per built-in game), swapped with the slots (`SwapGroupSlots`) and cleared with them (`ClearGameSlotTables`) |
+| `stageState[22]` | `0x2A82` | the Game Blender's stages: 0 locked, then 1 or 2 |
+| `stageScores[22][3]` | `0x2A98` | the best three scores per stage, shown 0-999 by `ShowEntryScoreDigits` |
+| `medalState[120]` | `0x2C31` | per medal (text: message 0x39007A + medal); 0 -> 1 by `UpdateMedals`, +2 by `GiveMedalRewards` (+2 more with a reward) |
+| `editTime` | `0x2CB0` | per kind, frames; medals at 1-50 hours (216000 frames each) |
 
 `CreationHeader`: versions `0x11` at `+0` and `+2` (`IsValidArchiveHeader`
 wants both above `0x10`), `packedSize` at `+4` (nonzero for an LZ-packed
 body), magic `"DSMIO_S"` at `+8`, header and body checksums at `+0x10` /
-`+0x14`, `previewSeed` at `+0x18`, kind at `+0xA4`, and at `+0xDA`-`+0xFF`
+`+0x14`, `previewSeed` at `+0x18`, kind at `+0xA4`, origin at `+0xA5`, the
+package number at `+0xCF`-`+0xD9` (printed as G-WARI-0016-001: kind letter,
+code, number + 1, times passed on), the sales rating at `+0xEA`, and at `+0xDA`-`+0xFF`
 the author: MAC address, creation day and save id of the save that made
 it, and a 16-byte device id (`IsCreationFromThisSave`, which only
 compares them).
@@ -882,13 +897,15 @@ compares them).
 `+0xB10` load arguments, `+0xB2C` `writeRecord`, `+0xB34` `pairSlot[1]`,
 `+0xB48` `selection[0]`, `+0xB54`). The editors' "game being edited" at
 `+0xB2C` (`data_021CB850`) is `SaveManager.writeRecord`. Both it and
-`data_021A57A6` (`gSaveManager.record.menuEntryState`) are linked as
+`data_021A57A6` (`gSaveManager.record.stageState`) are linked as
 symbols of their own, so the sources name them separately.
 
-Unlocks (`UpdateUnlockFlags`, enum `Unlock` in its source): rows of built-in
-items obtained, menu entries unlocked and scored, all comics, full slots,
-complete menu entries, lifetime counters, edit time, the collection, several
-unnamed counters (`0x2CBC`-`0x2CD4`), days played. Thresholds are the tables
+Medals (`UpdateMedals`, enum `Medal` in its source): each character's games
+or records in stock, Game Blender stages unlocked and scored, all comics,
+full shelves, jobs, techniques, creations and job games shipped, hours with
+each MakerMatic, a full forum, connections to a Wii or a friend's DS,
+products sent and received, friend codes, design challenges, days played,
+the staff credits. Thresholds are the tables
 at `0x020B7B64`-`0x020B7C64`.
 
 ### Saved microgame
@@ -901,7 +918,7 @@ runtime decodes. The layout is in [microgame.h](../include/wwdiy/microgame.h)
 | --- | --- | --- | --- |
 | `0x0000` | `0x100` | `CreationHeader` (save.h): versions 0x11, magic `gCreationMagic` (`data_020B7D00`), kind 0, author fields, `packedSize` (`+4`), `previewSeed` (`+0x18`) | `InitMicrogameArchive`, `ValidateLoadedCreation`, `BuildGamePreviewTiles` |
 | `0x0100` | `0x3000` | background, 192 x 128 pixels in 4-bit tiles, 24 tiles a row; pixel 0 is empty | `HasBackgroundPixels` (words 0 and `0xEEEEEEEE` count as blank), `0x0202C934` |
-| `0x3101` | 1 | `GAME_BYTE_3101`: with a blank background, `HasBackgroundPixels` returns whether it is 0 (*meaning unknown*) | |
+| `0x3101` | 1 | `GAME_NO_BACKGROUND`: 1 until a background is started | `ClearGameBackground` sets it, `StartGameBackground` and `CopyGameBackground` clear it, `HasBackgroundPixels` reads it |
 | `0x3104` | `0x8000` | art blocks: 256 blocks of 16 x 16 4-bit pixels (0x80 bytes) | `CopyObjectFrameTiles`, `FindEndOfObjectTiles`, `CompactObjectArtBlocks` |
 | `0xB104` | 15 x `0x88` | object records (`SavedObject`, below) | `IsObjectSlotUsed`, `GetObjectSize`, ... |
 | `0xB8FC` | 15 | per-object lock bytes of the graphics editor (docs/graphics_editor.md) | |
@@ -914,18 +931,19 @@ runtime decodes. The layout is in [microgame.h](../include/wwdiy/microgame.h)
 | `0xE619` | 1 | `GAME_LESSON_WIN_EDIT`: *probably* allows win-condition edits in a lesson | ov019 `IsWinConditionsLocked` reports locked in a lesson while it is 0; `PrepareLessonTemplateRules` sets it for lessons 8, 16, 24, 32, which clear every win condition |
 | `0xEA6C` | 5 words | `GAME_EDIT_STATS`: editing frames (`[2]`, capped at 648000) and preview plays (halfword `+0xE`, capped at 800) | docs/microgame_editor.md |
 | `0xEA80` | `0xC00` | `GAME_PREVIEW`: 96 x 64 thumbnail, 12 x 8 4-bit tiles | `BuildGamePreviewTiles` |
-| `0xF680` | 5 | set to 1 by `InitMicrogameArchive` (*meaning unknown*) | |
+| `0xF680` | 5 | `GAME_PART_UNPAINTED`: 1 while a part of a job's game is unpainted | `InitMicrogameArchive`, ov015 |
 
 `InitMicrogameArchive` makes an empty game: the header, song tempo 6
 (120 bpm, stored twice), one pattern in use and one pattern slot, the
-blank mark of both patterns, and `ClearMicrogameScriptData`.
+blank mark of both patterns, and `ClearGameBackground`.
 
 `SavedObject` (0x88 bytes at `0xB104 + object * 0x88`): `size` `+0x00` (art
 is (size + 1) * 16 pixels square; a frame is (size + 1)^2 art blocks:
 `GetObjectSize`, `GetObjectFrameTileCount`, `FindEndOfObjectTiles`),
 `used` `+0x01` (`IsObjectSlotUsed`; `DeleteObjectArt` clears it), `name`
-`+0x02`, `arts[4]` `+0x15` (0x1C bytes each), `unknown85` / `unknown86`
-(cleared with the art; *meaning unknown*).
+`+0x02`, `arts[4]` `+0x15` (0x1C bytes each), `stageOffsetX` / `stageOffsetY`
+`+0x85` (where the art stands over the background in the graphics editor, from
+the stage's centre; the AI editor's first start position).
 
 `SavedArt`: `rate` (`+0`, index into the frame-time tables `data_020B7D3C`
 and `data_020B7D60`; `GetSavedArtRate`), `frameCount` (`+1`;
@@ -1053,10 +1071,6 @@ The ITCM also holds the NitroSDK `OS_IrqHandler` (`01FFDEDC`) and
   #0x1c]` followed by `blx` found no display call); the sound handle at
   `+0x10C0`, `extraOams` (`+0x117C`), sprite fields `0xDC`, `0xEC`, `0xF0`
   and what the two attached widgets show.
-- Saved microgame: object record bytes `0x02`-`0x14`, `0x85` and `0x86`;
-  game bytes `0x3101` and `0xF680`-`0xF684`; what the travel and place
-  move fields at bits 8-11 mean exactly; what the editor's message
-  0x14018B (win kind 3) says.
 - Scene base: the meaning of `SceneWidget.callbackA4`, `SceneList.flag21`,
   the bytes `0x198` and `0x23E6`;
   which buttons' press handlers are the `DismissPromptWindow_*` routines
@@ -1070,7 +1084,6 @@ The ITCM also holds the NitroSDK `OS_IrqHandler` (`01FFDEDC`) and
   of `data_ov020_021E763C` (a byte per `SaveManagerHigh.unknown28b54`
   tested in mode 8 by `IsSceneVariantSoundEnabled`, whose result decides
   whether `GetSceneVariantSoundFlag` reports `runtime.won`).
-- Save data: what item status 2 means; the meaning of `unknown0a8b`, of the
-  per-kind bytes at `0x6B6`, of the counters at `0x2CBC`-`0x2CD4` and of the
-  B, D, T and TS built-in files; what `StartCardWriteThread` does to the copy
+- Save data: what item status 2 means; what the table at `0xAB4`
+  was for; what `StartCardWriteThread` does to the copy
   `SwitchSaveCopy` switches to (*probably* clears it).

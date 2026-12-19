@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define IsCreationBodyChecksumValid main_0202d9d4_usa_m2c_abi_sweep_sp2p4_byte
-#define GenerateRecordCodeChars main_0202dba0_usa_m2c_abi_sweep_sp2p4_natural
+#define MakeBrandCode main_0202dba0_usa_m2c_abi_sweep_sp2p4_natural
 #define FreeHeapLocked target_0200274c
 #define MemCopyAsm target_020956d8
 #define ByteChecksum target_0202d3e8
@@ -50,7 +50,7 @@ s32 IsCreationBodyChecksumValid(M2C_UNK *arg0, void *arg1) {
     return var_r4;
 }
 
-void GenerateRecordCodeChars(void *arg0) {
+void MakeBrandCode(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0xCF) = 0x6F;
     M2C_FIELD(arg0, s8 *, 0xD0) = (s8) (SECOND_REG(target_020b3f68_pair(M2C_FIELD(arg0, u8 *, 0x37) + (M2C_FIELD(arg0, u8 *, 0x35) + M2C_FIELD(arg0, u8 *, 0x36)), 0x1A)) + 0x61);
     M2C_FIELD(arg0, s8 *, 0xD1) = (s8) (SECOND_REG(target_020b3f68_pair(M2C_FIELD(arg0, u8 *, 0x3A) + (M2C_FIELD(arg0, u8 *, 0x38) + M2C_FIELD(arg0, u8 *, 0x39)), 0x1A)) + 0x61);

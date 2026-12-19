@@ -11,25 +11,25 @@ int AddCollectedItem(SaveRecord *save, int item, int ignoreLimit);
 int CountObtainedItems(SaveRecord *save, int kind);
 int CountObtainedRowItems(SaveRecord *save, int kind, int row);
 
-/* The per-kind lifetime counters (SaveRecord.lifetimeCounters). */
-#define games() (save->lifetimeCounters.words[SAVE_KIND_GAME])
-#define comics() (save->lifetimeCounters.words[SAVE_KIND_COMIC])
+/* The per-kind lifetime counters (SaveRecord.creationsShipped). */
+#define games() (save->creationsShipped.words[SAVE_KIND_GAME])
+#define comics() (save->creationsShipped.words[SAVE_KIND_COMIC])
 
 /* Adds every collection item (1-60) whose condition holds, through
  * AddCollectedItem with the daily limit on: most need a number of games
- * (lifetimeCounters[0]), some a number of days played or comics, a few a
+ * (creationsShipped[0]), some a number of days played or comics, a few a
  * menu entry or a flag of the save. */
 void CollectUnlockedItems(SaveRecord *save)
 {
-  if (save->menuEntryState[1] != 0)
+  if (save->stageState[1] != 0)
     AddCollectedItem(save, 59, 0);
   if (save->progressFlags[7] != 0)
     AddCollectedItem(save, 60, 0);
-  if (save->unknown06b6 != 0)
+  if (save->gameMakerOpen != 0)
     AddCollectedItem(save, 1, 0);
-  if (save->unknown06b6 != 0)
+  if (save->gameMakerOpen != 0)
     AddCollectedItem(save, 2, 0);
-  if (save->unknown06b6 != 0 && (save->dayCount >= 2))
+  if (save->gameMakerOpen != 0 && (save->dayCount >= 2))
     AddCollectedItem(save, 3, 0);
   if (games() >= 1)
     AddCollectedItem(save, 4, 0);
@@ -45,23 +45,23 @@ void CollectUnlockedItems(SaveRecord *save)
     AddCollectedItem(save, 9, 0);
   if (games() >= 4)
     AddCollectedItem(save, 10, 0);
-  if (save->unknown06b6 != 0 && (save->dayCount >= 3))
+  if (save->gameMakerOpen != 0 && (save->dayCount >= 3))
     AddCollectedItem(save, 11, 0);
   if (games() >= 5)
     AddCollectedItem(save, 12, 0);
-  if (save->unknown0a8b[0][2] >= 9)
+  if (save->lessonStepsDone[0][2] >= 9)
     AddCollectedItem(save, 13, 0);
-  if (save->unknown06b8 != 0)
+  if (save->comicMakerOpen != 0)
     AddCollectedItem(save, 14, 0);
   if (CountObtainedRowItems(save, 1, 2) >= 2)
     AddCollectedItem(save, 15, 0);
-  if (save->entryStatusSecondary[12] == 3)
+  if (save->techniqueStatus[12] == 3)
     AddCollectedItem(save, 16, 0);
-  if (save->unknown06b6 != 0 && (save->dayCount >= 4))
+  if (save->gameMakerOpen != 0 && (save->dayCount >= 4))
     AddCollectedItem(save, 17, 0);
   if (games() >= 5)
     AddCollectedItem(save, 18, 0);
-  if (save->entryStatusSecondary[19] == 3)
+  if (save->techniqueStatus[19] == 3)
     AddCollectedItem(save, 19, 0);
   if (games() >= 6)
     AddCollectedItem(save, 20, 0);
@@ -75,7 +75,7 @@ void CollectUnlockedItems(SaveRecord *save)
     AddCollectedItem(save, 24, 0);
   if (games() >= 7)
     AddCollectedItem(save, 25, 0);
-  if (save->unknown06b6 != 0 && (save->dayCount >= 5))
+  if (save->gameMakerOpen != 0 && (save->dayCount >= 5))
     AddCollectedItem(save, 26, 0);
   if (games() >= 8)
     AddCollectedItem(save, 27, 0);
@@ -133,7 +133,7 @@ void CollectUnlockedItems(SaveRecord *save)
     AddCollectedItem(save, 53, 0);
   if (games() >= 27)
     AddCollectedItem(save, 54, 0);
-  if ((save->dayCount >= 6) && (save->unknown06b7 != 0))
+  if ((save->dayCount >= 6) && (save->recordMakerOpen != 0))
     AddCollectedItem(save, 55, 0);
   if (games() >= 30)
     AddCollectedItem(save, 56, 0);

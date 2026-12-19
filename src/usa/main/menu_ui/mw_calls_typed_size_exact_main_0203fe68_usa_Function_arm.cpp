@@ -9,7 +9,7 @@
 typedef unsigned char u8;
 typedef int s32;
 
-/* SaveRecord.menuEntryState (wwdiy/save.h), as an offset into gSaveManager. */
+/* SaveRecord.stageState (wwdiy/save.h), as an offset into gSaveManager. */
 #define SAVE_MENU_ENTRY_STATE_OFFSET 0x2a82
 
 extern "C" {

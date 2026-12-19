@@ -18,9 +18,9 @@
 #define ClearAndInitRecord_0202e7c0 target_0202e7c0
 #define InitMicrogameArchive target_0202e96c
 #define InitBlankRecord target_02031ebc
-#define InitBlankRecordType1 target_02031f18
+#define InitRecordArchive target_02031f18
 #define ClearBuffer3800_020320d0 target_020320d0
-#define InitBlankRecordType2 target_020320e8
+#define InitComicArchive target_020320e8
 #define StartMotionDelay target_0200f274
 #define SetControlVisibility target_0200ea20
 #define CloseControlIfOpen target_0200e4a4
@@ -64,9 +64,9 @@ void AllocAndLoadSceneBuffer(u8 *, u8 *, s32);
 void ClearAndInitRecord_0202e7c0(u8 *);
 void InitMicrogameArchive(u8 *, u8 *, u16, s32);
 void InitBlankRecord(u8 *);
-void InitBlankRecordType1(u8 *, u8 *, u16, s32);
+void InitRecordArchive(u8 *, u8 *, u16, s32);
 void ClearBuffer3800_020320d0(u8 *);
-void InitBlankRecordType2(u8 *, u8 *, u16, s32);
+void InitComicArchive(u8 *, u8 *, u16, s32);
 void CallIfEnabled(u8 *, u8 *);
 void StartMotionDelay(SceneList *, s32);
 void SetMotionReverse(MakerMaticSprite *, s32);
@@ -100,12 +100,12 @@ static inline void NewGame(u8 *buffer, u8 *save)
 static inline void NewRecord(u8 *buffer, u8 *save)
 {
     InitBlankRecord(buffer);
-    InitBlankRecordType1(buffer, save + SAVE_OWNER_MAC, *(u16 *)(save + SAVE_CREATED_DAY), *(s32 *)(save + SAVE_SAVE_ID));
+    InitRecordArchive(buffer, save + SAVE_OWNER_MAC, *(u16 *)(save + SAVE_CREATED_DAY), *(s32 *)(save + SAVE_SAVE_ID));
 }
 static inline void NewComic(u8 *buffer, u8 *save)
 {
     ClearBuffer3800_020320d0(buffer);
-    InitBlankRecordType2(buffer, save + SAVE_OWNER_MAC, *(u16 *)(save + SAVE_CREATED_DAY), *(s32 *)(save + SAVE_SAVE_ID));
+    InitComicArchive(buffer, save + SAVE_OWNER_MAC, *(u16 *)(save + SAVE_CREATED_DAY), *(s32 *)(save + SAVE_SAVE_ID));
 }
 
 /* Press handler of the edit and new buttons, and of OK on the length

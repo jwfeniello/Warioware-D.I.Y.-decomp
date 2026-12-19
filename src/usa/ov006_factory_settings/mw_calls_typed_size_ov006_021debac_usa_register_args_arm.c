@@ -227,7 +227,7 @@ void InitFactoryDisplay(FactoryScene *scene) {
         SetControlVisibility(&scene->menuItems[FACTORY_ITEM_NAME], 0);
         scene->menuItem = FACTORY_ITEM_BRAND;
     }
-    if (gSaveManager.record.unknown06b6 == 0) {
+    if (gSaveManager.record.gameMakerOpen == 0) {
         SetControlVisibility(&scene->menuItems[FACTORY_ITEM_BRAND], 0);
         if (scene->menuItem == FACTORY_ITEM_BRAND) {
             scene->menuItem = FACTORY_ITEM_SOUND;

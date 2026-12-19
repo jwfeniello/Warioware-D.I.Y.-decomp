@@ -4,7 +4,7 @@
 #define IsValidArchiveHeader target_0202da58
 #define MemFill32 target_02095568
 #define InitGameSongPatterns target_020304f0
-#define ClearMicrogameScriptData target_020302c0
+#define ClearGameBackground target_020302c0
 /* NAMES END */
 #include "wwdiy/microgame_engine.h"
 #include "wwdiy/save.h"
@@ -16,7 +16,7 @@ extern u8 gCreationMagic[];  // "DSMIO_S"
 int IsValidArchiveHeader(u8 *);
 void MemFill32(int value, void *destination, int size), InitGameSongPatterns(u8 *),
     MemCopyAsm(const void *source, void *destination, int size),
-    ClearMicrogameScriptData(u8 *);
+    ClearGameBackground(u8 *);
 }
 
 #define HEADER ((CreationHeader *)game)
@@ -42,7 +42,7 @@ extern "C" int InitMicrogameArchive(u8 *game, const u8 *authorMac, int authorDay
   MemCopyAsm(authorMac, HEADER->authorMac, 6);
   HEADER->authorCreatedDay = authorDay;
   HEADER->authorSaveId = authorSaveId;
-  ClearMicrogameScriptData(game);
+  ClearGameBackground(game);
   SONG->pattern_count = 1;
   SONG->pattern_slots = 1;
   SONG->tempo = MUSIC_TEMPO_DEFAULT;  // stored twice, as in retail

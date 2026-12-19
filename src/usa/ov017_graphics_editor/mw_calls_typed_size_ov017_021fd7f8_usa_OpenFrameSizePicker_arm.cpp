@@ -34,14 +34,14 @@ void SetEntryAnimation(void *, int, int), DrawEditorPromptBackground(GraphicsObj
     SetHelpText(u8 *, u8 *);
 }
 
-#define GAME_BYTE_3101 0x3101          /* as in wwdiy/microgame.h; meaning unknown */
+#define GAME_NO_BACKGROUND 0x3101      /* as in wwdiy/microgame.h */
 #define PROMPT_CHOOSE_SIZE 0x100012
 #define HELP_SIZE_PICKER 0x110007
 #define OBJECT_SIZES 4
 
 /* Opens the object size picker: greys out (animation 1) each size whose
  * frame does not fit the free object tiles, draws prompt 0x100012 and the
- * picker's tilemap, and while game byte 0x3101 is 0 redraws the background
+ * picker's tilemap, and if the game has a background redraws its
  * layer with a window frame around it. Moves the cursor onto objectSize,
  * shows it on sizeIcon, shows the picker with the name and counter panels
  * and hides the other screens, and sets help message 0x110007. */
@@ -58,7 +58,7 @@ extern "C" void OpenObjectSizePicker(GraphicsObjectMenu *menu) {
   }
   DrawEditorPromptBackground(menu, &menu->promptImage, GetMessageString(gMessageBank, PROMPT_CHOOSE_SIZE));
   DrawFrameSizePickerTilemap_021fe378(menu);
-  if (!(*owner)[GAME_BYTE_3101]) {
+  if (!(*owner)[GAME_NO_BACKGROUND]) {
     GetSpriteTileOffsetForEngine(&menu->backgroundLayer);
     MapTileLayerToBg(&menu->backgroundLayer, 4, 4, 1, 1, 0, 0);
     DrawTiledWindow(target_021a0b20, 3, 3, 26, 18, &menu->tilemaps[5]);

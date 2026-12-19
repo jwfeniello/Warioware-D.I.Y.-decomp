@@ -19,7 +19,7 @@ typedef s32 M2C_UNK;
 
 typedef struct { u32 word[2]; } Copy2;
 extern M2C_UNK gNoCallback;
-/* gSaveManager + 0x2000: + 0xA82 is SaveRecord.menuEntryState. */
+/* gSaveManager + 0x2000: + 0xA82 is SaveRecord.stageState. */
 extern M2C_UNK target_021a4d24;
 extern SaveManagerHigh gSaveManagerHigh;
 extern M2C_UNK gShopSteps;
@@ -28,7 +28,7 @@ void StartMotionDelay();
 void SetEntryAnimation();
 
 /* Unlocks stage 5 when its announcement ends (done callback of its tile):
- * sets SaveRecord.menuEntryState[5] to 1 and the save dirty, shows the tile
+ * sets SaveRecord.stageState[5] to 1 and the save dirty, shows the tile
  * and its mark, makes the stage available, and lets the text widget run 30
  * frames more, then StartFadeAndSetCursor_021e2a44 (gShopSteps[SHOP_STEP_FADE_AND_SET_CURSOR_C]). */
 void UnlockStage5(ShopScene *scene, ShopControl *control) {

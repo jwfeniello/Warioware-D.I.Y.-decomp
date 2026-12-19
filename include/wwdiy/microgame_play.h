@@ -69,7 +69,7 @@ extern int gPlayMode;
 extern int gPlayMaxLives;
 /* Which round set a PLAY_MODE_SETS session plays: SelectNextRoundEntry
  * picks the selector by it. LeavePlayScene marks the ov002 menu entry
- * of this index cleared (SaveRecord.menuEntryState = 2) when the scene
+ * of this index cleared (SaveRecord.stageState = 2) when the scene
  * ends, so it is probably the menu entry the session was started from. */
 extern int gPlaySet;
 /* 0-4 pick the tempo rule of SelectSavedSetRound (sets of 11, 13, 12, 12

@@ -78,7 +78,7 @@ extern SceneCallback gFactorySteps[];
 
 /* The menu items (FactoryScene.menuItem, the menuItems sprites). */
 enum FactoryMenuItem {
-    FACTORY_ITEM_NAME = 0,             /* OpenSceneTextInputPrompt; hidden while unlockStage[0] is 0 */
+    FACTORY_ITEM_NAME = 0,             /* OpenSceneTextInputPrompt; hidden while medalState[0] is 0 */
     FACTORY_ITEM_BRAND = 1,            /* ShowSceneTextEditorPrompt; hidden while save byte 0x6B6 is 0 */
     FACTORY_ITEM_SOUND = 2,            /* OpenProfileSettings */
     FACTORY_ITEM_MIC_TEST = 3,         /* OpenProfileEntryScreen */
@@ -169,7 +169,7 @@ enum FactoryEraseResult {
 #define FACTORY_SAVE_PROGRESS_8 (0x2B24 - SAVE_RECORD_2000) /* progressFlags[8]: 0 hides item 5;
                                                                * LeaveFactoryForMode32 moves 1 to 2 */
 #define FACTORY_SAVE_FLAGS (0x2B2C - SAVE_RECORD_2000)      /* flags: SAVE_FLAG_SOUND_MODE */
-#define FACTORY_SAVE_UNLOCK_0 (0x2C31 - SAVE_RECORD_2000)   /* unlockStage[0]: 0 hides the name item */
+#define FACTORY_SAVE_UNLOCK_0 (0x2C31 - SAVE_RECORD_2000)   /* medalState[0]: 0 hides the name item */
 
 /* A 0x40-byte layout record: AttachSpriteWidgetToVector places each sprite
  * of an array by one record of a table (data_ov006_021e136c and others). */

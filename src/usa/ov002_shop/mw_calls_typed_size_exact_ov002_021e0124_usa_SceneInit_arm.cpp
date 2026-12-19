@@ -437,7 +437,7 @@ extern "C" void SetUpShopScene(ShopScene *scene)
     }
     scene->stageList.receiver = RECEIVER;
 
-    /* Stages 18-21 are there when menuEntryState[18] is set (0x021a4d24 +
+    /* Stages 18-21 are there when stageState[18] is set (0x021a4d24 +
      * 0xA94 = SaveRecord + 0x2A94) and SaveRecord.flags (+ 0xB2C) has bit
      * 0x20000. Without them stages 0-8 and tile 24 move 16 pixels right,
      * 9-17 and tile 23 16 pixels left, and 18-21 and tile 25 are hidden. */

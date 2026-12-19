@@ -397,8 +397,8 @@ screen's package are cases. Its size is unknown; the known fields reach
   `DrawCaseRecordHeader` draws a record's title and length.
 - Two layouts (`view`): 0 the package (`LayoutCaseFront`), 1 a bar chart
   (`LayoutCaseBack`, `DrawBarChart`: 12 bars, values clamped to 150, 80 px
-  tall, from the save record or from the header's u16[12] at `0xB0`,
-  *probably* months).
+  tall: the sales of each week since the game was added, from
+  `SaveRecord.weeklySales` or the header's `weeklySales` at `0xB0`).
 - The date: with `unknown1CC` == 1 (`CASE_DATE_OBTAINED`) the day the item
   was obtained (`GetItemObtainedDay`: `SaveRecord.obtainedDay[kind][slot]`);
   otherwise the header's u16 at `0xAC` (`GetCaseDay`).

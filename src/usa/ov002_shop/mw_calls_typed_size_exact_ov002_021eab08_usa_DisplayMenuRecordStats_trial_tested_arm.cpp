@@ -6,10 +6,10 @@
 #define gSaveManager target_021a2d24
 #define PositionNumberDisplayByDigits target_021eae08
 #define gSaveManagerHigh target_021cad24
-#define GetSaveTableEntryD88 target_0202a540
-#define GetSaveTableEntryC1E target_0202a510
-#define GetSaveTableEntryE3E target_0202a558
-#define GetSaveTableEntryCD4 target_0202a528
+#define GetSlotSalesToday target_0202a540
+#define GetSlotTotalSales target_0202a510
+#define GetBuiltinSalesToday target_0202a558
+#define GetBuiltinTotalSales target_0202a528
 #define SetEntryAnimation target_02011960
 /* NAMES END */
 typedef unsigned char u8;
@@ -21,8 +21,8 @@ extern u8 gSaveManager[];
 struct SaveManagerLoadSource { u8 pad[0xb10]; int mode; };
 extern SaveManagerLoadSource gSaveManagerHigh;
 extern int gShopKind;
-int GetSaveTableEntryD88(u8 *, int, int), GetSaveTableEntryC1E(u8 *, int, int),
-    GetSaveTableEntryE3E(u8 *, int, int), GetSaveTableEntryCD4(u8 *, int, int);
+int GetSlotSalesToday(u8 *, int, int), GetSlotTotalSales(u8 *, int, int),
+    GetBuiltinSalesToday(u8 *, int, int), GetBuiltinTotalSales(u8 *, int, int);
 void ClampInt_021eaaec(int *, int, int), SetSpritePosition_021e194c(u8 *, short, short),
     DisplayMenuNumber(u8 *, u8 *, int, int), SetEntryAnimation(u8 *, int, int),
     PositionNumberDisplayByDigits(u8 *, u8 *, int);
@@ -37,9 +37,9 @@ void ClampInt_021eaaec(int *, int, int), SetSpritePosition_021e194c(u8 *, short,
 
 /* The second page of the stat panel (flags2 bit 1) for the game shownEntry
  * of `save` (gSaveManager when null): the day's sales and their rank, the
- * total sales and their rank, probably (SaveRecord.stat0D88 / stat0C1E
+ * total sales and their rank, probably (SaveRecord.salesToday / totalSales
  * and itemRanks[0] / [1] for a creation from a slot of the save,
- * stat0E3E / stat0CD4 and itemRanks[2] / [3] for a built-in one;
+ * salesTodayBuiltin / totalSalesBuiltin and itemRanks[2] / [3] for a built-in one;
  * SaveManager.loadSource 0 or 1). Sales are clamped to 0-999 and 0-9999,
  * ranks to -1-999. statSprites[1]-[3] and [4]-[6] hold the day's numbers
  * at y 48 and 59, [7]-[10] and [11]-[13] the totals at y 82 and 93, right
@@ -58,15 +58,15 @@ extern "C" void DrawStatPanelSales(u8 *self, u8 *save) {
   int entry = scene->shownEntry;
   switch (mode) {
   case 0:
-    daySales = GetSaveTableEntryD88(save, gShopKind, entry);
+    daySales = GetSlotSalesToday(save, gShopKind, entry);
     { int value = ITEM_RANK(0, entry); dayRank = (value == NO_RANK ? -1 : value); }
-    totalSales = GetSaveTableEntryC1E(save, gShopKind, entry);
+    totalSales = GetSlotTotalSales(save, gShopKind, entry);
     { int value = ITEM_RANK(1, entry); totalRank = (value == NO_RANK ? -1 : value); }
     break;
   case 1:
-    daySales = GetSaveTableEntryE3E(save, gShopKind, entry);
+    daySales = GetBuiltinSalesToday(save, gShopKind, entry);
     { int value = ITEM_RANK(2, entry); dayRank = (value == NO_RANK ? -1 : value); }
-    totalSales = GetSaveTableEntryCD4(save, gShopKind, entry);
+    totalSales = GetBuiltinTotalSales(save, gShopKind, entry);
     { int value = ITEM_RANK(3, entry); totalRank = (value == NO_RANK ? -1 : value); }
     break;
   }

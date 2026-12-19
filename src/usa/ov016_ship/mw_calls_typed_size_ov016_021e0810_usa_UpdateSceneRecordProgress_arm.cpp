@@ -19,7 +19,7 @@ void SetSceneRecordProgress(u8 *, int, int, u8), GetScenePromptConfig(MenuPrompt
 #define LESSON_KIND 56
 #define LESSON_NUMBER 57
 #define LESSON_STAGE 58
-/* SaveRecord.unlockStage (0x2C31): one byte per unlock. */
+/* SaveRecord.medalState (0x2C31): one byte per unlock. */
 struct Flags {
   u8 pad[0x2c31];
   u8 value;

@@ -132,8 +132,8 @@ extern "C" void SetUpStudioScene(DiyStudio *studio)
     u32 year, month, mday, wday;
 
     studio->makingUnlocked = 1;
-    if (gSaveManager.record.unknown06b6 == 0 && gSaveManager.record.unknown06b7 == 0 &&
-        gSaveManager.record.unknown06b8 == 0)
+    if (gSaveManager.record.gameMakerOpen == 0 && gSaveManager.record.recordMakerOpen == 0 &&
+        gSaveManager.record.comicMakerOpen == 0)
         studio->makingUnlocked = 0;
 
     ShutdownStudioScene(studio);

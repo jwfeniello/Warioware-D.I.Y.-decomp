@@ -8424,7 +8424,7 @@ usa	ov030	0x2222f34	thumb	2584	func_ov030_02222f34	ov030_02222f34_usa_sdk	tools/
 usa	ov017	0x21e53e4	arm	2520	OnGraphicsCanvasTouchDown	ov017_021e53e4_usa_Function	src/usa/ov017_graphics_editor/mw_calls_typed_size_exact_ov017_021e53e4_usa_Function_arm.cpp#L129
 usa	ov020	0x21e32fc	arm	2500	StartPlaySession	ov020_021e32fc_usa_SetupSceneObjects	src/usa/ov020_microgame_play/mw_calls_typed_size_exact_ov020_021e32fc_usa_SetupSceneObjects_arm.cpp#L95
 usa	main	0x202a80c	arm	2456	LoadLatestSave	main_0202a80c_usa_LoadLatestSave	src/usa/main/game_systems/mw_calls_typed_size_exact_main_0202a80c_usa_LoadLatestSave_arm.cpp#L43
-usa	main	0x2028c98	arm	2440	UpdateUnlockFlags	main_02028c98_usa_UpdateUnlockFlags	src/usa/main/game_systems/mw_calls_typed_size_main_02028c98_usa_UpdateUnlockFlags_arm.cpp#L83
+usa	main	0x2028c98	arm	2440	UpdateMedals	main_02028c98_usa_UpdateUnlockFlags	src/usa/main/game_systems/mw_calls_typed_size_main_02028c98_usa_UpdateUnlockFlags_arm.cpp#L83
 usa	ov017	0x21df994	arm	2348	DeletingDestructGraphicsEditorScene_021df994	ov017_021df994_usa_deleting	src/usa/ov017_graphics_editor/mw_calls_typed_size_ov017_021df994_usa_deleting_arm.cpp#L85
 usa	ov017	0x21df070	arm	2340	DestructGraphicsEditorScene_021df070	ov017_021df070_usa_global_method	src/usa/ov017_graphics_editor/mw_calls_typed_size_ov017_021df070_usa_global_method_arm.cpp#L85
 usa	ov019	0x22008d0	arm	2320	LoadEditorObjectPosition	ov019_022008d0_usa_LoadEditorObjectPosition	src/usa/ov019_microgame_editor/mw_calls_typed_size_ov019_022008d0_usa_LoadEditorObjectPosition_arm.cpp#L94
@@ -10126,7 +10126,7 @@ usa	ov030	0x2232984	arm	268	func_ov030_02232984	ov030_02232984_usa_sdk	tools/pok
 usa	ov030	0x2246db0	arm	268	GetHeaderValue	ov030_02246db0_usa_GetHeaderValue	src/usa/ov030_network/mw_calls_typed_ov030_02246db0_usa_GetHeaderValue_arm.cpp#L32
 usa	main	0x200f3f0	arm	264	UpdateWidgetScrollYMotion	main_0200f3f0_usa_loadtypes	src/usa/main/graphics/mw_calls_typed_size_main_0200f3f0_usa_loadtypes_arm.c#L15
 usa	main	0x201f840	arm	264	RequestChannelStateWithTouch	main_0201f840_usa_table_scans	src/usa/main/wireless/mw_calls_typed_o2p_main_0201f840_usa_table_scans_arm.c#L69
-usa	main	0x20296a8	arm	264	ApplyUnlockRewards	main_020296a8_usa_ApplyUnlockRewards	src/usa/main/game_systems/mw_calls_typed_size_main_020296a8_usa_ApplyUnlockRewards_arm.cpp#L25
+usa	main	0x20296a8	arm	264	GiveMedalRewards	main_020296a8_usa_ApplyUnlockRewards	src/usa/main/game_systems/mw_calls_typed_size_main_020296a8_usa_ApplyUnlockRewards_arm.cpp#L25
 usa	main	0x2032e90	arm	264	IsSpritePixelOpaque	main_02032e90_usa_IsSpritePixelOpaque	src/usa/main/game_systems/mw_calls_typed_size_main_02032e90_usa_IsSpritePixelOpaque_arm.cpp#L10
 usa	main	0x2041490	arm	264	DrawMenuEntryBarChart	main_02041490_usa_m2c_consensus_access_sweep_sp2p4_calls	src/usa/main/menu_ui/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_access_main_01840_arm.c#L34
 usa	main	0x204b594	arm	264	RunTimedSceneAction	main_0204b594_usa_RunTimedSceneAction	src/usa/main/script/mw_calls_typed_size_main_0204b594_usa_RunTimedSceneAction_arm.cpp#L33
@@ -10240,7 +10240,7 @@ usa	main	0x2003178	arm	252	PrepareCardTransfer	main_02003178_usa_PrepareCardTran
 usa	main	0x2006384	arm	252	ComputeFixedPointMath	main_02006384_usa_Function	src/usa/main/system/mw_calls_typed_size_exact_main_02006384_usa_Function_arm.cpp#L19
 usa	main	0x20099ec	arm	252	GetTilemapCellAddress	main_020099ec_usa_GetTilemapCellAddress	src/usa/main/graphics/mw_calls_typed_size_exact_main_020099ec_usa_GetTilemapCellAddress_tested_arm.cpp#L14
 usa	main	0x200aeac	arm	252	FlushSpriteImageUploads	main_0200aeac_usa_FlushSpriteImageUploads	src/usa/main/graphics/mw_calls_typed_o2s_main_0200aeac_usa_FlushSpriteImageUploads_arm.cpp#L41
-usa	main	0x202daa4	arm	252	FindRecordSlotIndex	main_0202daa4_usa_call	src/usa/_several_areas/mw_calls_size_arm.c#L518
+usa	main	0x202daa4	arm	252	IsSameCreation	main_0202daa4_usa_call	src/usa/_several_areas/mw_calls_size_arm.c#L518
 usa	main	0x2046f10	arm	252	UpdateScriptInterpreter	main_02046f10_usa_UpdateScriptInterpreter	src/usa/main/menu_ui/mw_calls_typed_size_main_02046f10_usa_UpdateScriptInterpreter_arm.cpp#L24
 usa	main	0x2048cbc	arm	252	ReadSlotCoordinates	main_02048cbc_usa_ReadSlotCoordinates	src/usa/main/script/mw_calls_typed_size_main_02048cbc_usa_ReadSlotCoordinates_arm.cpp#L9
 usa	main	0x205c898	arm	252	func_0205c898	main_0205c898_usa_gamespy	tools/GameSpy/src/GameSpy/ghttp/ghttpProcess.c#ghiParseStatus
@@ -11481,7 +11481,7 @@ usa	main	0x2022510	arm	164	CopySessionRecord	main_02022510_usa_CopySessionRecord
 usa	main	0x2026ae0	arm	164	EnterLidSleep	main_02026ae0_usa_EnterLidSleep	src/usa/main/system/mw_calls_typed_size_main_02026ae0_usa_EnterLidSleep_arm.cpp#L30
 usa	main	0x202c364	arm	164	FlushAndWriteSaveChecksum	main_0202c364_usa_call	src/usa/_several_areas/mw_calls_size_arm.c#L482
 usa	main	0x202cfec	arm	164	CopyObjectFrameTileRegion	main_0202cfec_usa_m2c_sweep_sp2p4_frame_30_s	src/usa/main/game_systems/mw_calls_typed_sweep_sp2p4_size_usa_m2c_frames_main_01360_arm.c#L52
-usa	main	0x20307fc	arm	164	GenerateRecordPreviewAndCode	main_020307fc_usa_m2c_sweep_sp2p4_byte	src/usa/main/game_systems/mw_calls_typed_sweep_sp2p4_usa_m2c_main_01440_arm.c#L52
+usa	main	0x20307fc	arm	164	StampShippedGame	main_020307fc_usa_m2c_sweep_sp2p4_byte	src/usa/main/game_systems/mw_calls_typed_sweep_sp2p4_usa_m2c_main_01440_arm.c#L52
 usa	main	0x2040ad0	arm	164	LoadKeyboardScreenResources	main_02040ad0_usa_m2cvirtual	src/usa/main/menu_ui/mw_calls_typed_main_02040ad0_usa_m2cvirtual_arm.cpp#L50
 usa	main	0x204a148	arm	164	BranchOnSceneValue_0204a148	main_0204a148_usa_BranchOnSceneValue	src/usa/main/script/mw_calls_typed_size_main_0204a148_usa_BranchOnSceneValue_arm.cpp#L14
 usa	main	0x204a1ec	arm	164	BranchOnSceneValue_0204a1ec	main_0204a1ec_usa_BranchOnSceneValue	src/usa/main/script/mw_calls_typed_size_main_0204a1ec_usa_BranchOnSceneValue_arm.cpp#L14
@@ -12262,7 +12262,7 @@ usa	main	0x201c868	arm	128	MarkChannelEntryAckBits	main_0201c868_usa_m2cvirtual	
 usa	main	0x201fb20	arm	128	StartChannelSendRequest	main_0201fb20_usa_m2c	src/usa/main/wireless/mw_calls_m2c_size_usa_main_00920_arm.c#L21
 usa	main	0x20257b8	arm	128	SetWorkerBusyFlagChecked	main_020257b8_usa_m2c_abi_sweep_sp2p4_natural	src/usa/main/wifi/mw_calls_typed_sweep_sp2p4_usa_m2c_abi_main_01080_arm.c#L47
 usa	main	0x2026d78	arm	128	WakeSubScreenFromLidClose	main_02026d78_usa_loadtypes	src/usa/main/system/mw_calls_typed_o2p_main_02026d78_usa_loadtypes_arm.c#L19
-usa	main	0x202dba0	arm	128	GenerateRecordCodeChars	main_0202dba0_usa_m2c_abi_sweep_sp2p4_natural	src/usa/main/game_systems/mw_calls_typed_sweep_sp2p4_usa_m2c_abi_main_01400_arm.c#L53
+usa	main	0x202dba0	arm	128	MakeBrandCode	main_0202dba0_usa_m2c_abi_sweep_sp2p4_natural	src/usa/main/game_systems/mw_calls_typed_sweep_sp2p4_usa_m2c_abi_main_01400_arm.c#L53
 usa	main	0x2031c24	arm	128	SumObjectAnimationBytesForGroup	main_02031c24_usa_m2c	src/usa/main/game_systems/mw_calls_m2c_size_usa_main_01520_arm.c#L45
 usa	main	0x2031ca4	arm	128	SumRecordFieldAAcrossObjects	main_02031ca4_usa_m2c	src/usa/main/game_systems/mw_calls_m2c_size_usa_main_01520_arm.c#L67
 usa	main	0x2031d24	arm	128	SumRecordFieldBAcrossObjects	main_02031d24_usa_m2c	src/usa/main/game_systems/mw_calls_m2c_size_usa_main_01520_arm.c#L23
@@ -12414,7 +12414,7 @@ usa	ov005	0x21fa4a4	arm	124	RunTransferPromptCallback_2578	ov005_021fa4a4_usa_me
 usa	ov005	0x21fc2d4	arm	124	UpdateTransferPromptIdle	ov005_021fc2d4_usa_ghidra_stack	src/usa/ov005_center_transfer/mw_calls_typed_ghidra_ov005_021fc2d4_usa_ghidra_stack_arm.c#L26
 usa	ov005	0x21fe168	arm	124	UpdateControlCallbacks_021fe168	ov005_021fe168_usa_UpdateControlCallbacks	src/usa/ov005_center_transfer/mw_calls_typed_size_ov005_021fe168_usa_UpdateControlCallbacks_arm.cpp#L13
 usa	ov005	0x22024a8	arm	124	QueueTransferRecordBuffers	ov005_022024a8_usa_context	src/usa/ov005_center_transfer/mw_calls_m2c_context_usa_ov005_00760_arm.c#L23
-usa	ov005	0x2202a14	arm	124	ResetTransferRecordStatistics	ov005_02202a14_usa_ResetTransferRecordStatistics	src/usa/ov005_center_transfer/mw_calls_typed_size_ov005_02202a14_usa_ResetTransferRecordStatistics_arm.cpp#L16
+usa	ov005	0x2202a14	arm	124	StampReceivedCreation	ov005_02202a14_usa_ResetTransferRecordStatistics	src/usa/ov005_center_transfer/mw_calls_typed_size_ov005_02202a14_usa_ResetTransferRecordStatistics_arm.cpp#L16
 usa	ov008	0x21deca4	arm	124	UpdateTextEditorSceneFrame	ov008_021deca4_usa_embedded_dispatch	src/usa/ov008_makermatic/mw_calls_typed_dsi12_o2p_ov008_021deca4_usa_embedded_dispatch_arm.cpp#L27
 usa	ov008	0x21e2610	arm	124	StartButtonPressAnimation	ov008_021e2610_usa_point_update	src/usa/ov008_makermatic/mw_calls_typed_size_ov008_021e2610_usa_point_update_arm.c#L22
 usa	ov009	0x21dff60	arm	124	SelectEntryAndPlaySound	ov009_021dff60_usa_m2c_consensus_sweep_sp2p4_aggregate_s	src/usa/ov009_message_board/mw_calls_typed_sweep_sp2p4_size_usa_m2c_consensus_aggregate_ov009_00000_arm.c#L21
@@ -12476,8 +12476,8 @@ usa	main	0x2025c24	arm	120	StartNetworkRequest7Args	main_02025c24_usa_m2c_consen
 usa	main	0x2025d0c	arm	120	CheckNetworkRequestReady	main_02025d0c_usa_m2c	src/usa/main/wifi/mw_calls_m2c_size_usa_main_01120_arm.c#L13
 usa	main	0x202d95c	arm	120	IsCreationHeaderChecksumValid	main_0202d95c_usa_refined	src/usa/main/game_systems/mw_calls_typed_main_0202d95c_usa_refined_arm.c#L24
 usa	main	0x2031188	arm	120	CountObjectArtBlocks	main_02031188_usa_ast	src/usa/main/game_systems/mw_calls_typed_main_02031188_arm.c#L15
-usa	main	0x2031fb0	arm	120	InitRecordFromProfile	main_02031fb0_usa_m2c_sweep_sp2p4_byte	src/usa/main/game_systems/mw_calls_typed_sweep_sp2p4_usa_m2c_main_01520_arm.c#L36
-usa	main	0x20320e8	arm	120	InitBlankRecordType2	main_020320e8_usa_m2c_sweep_sp2p4_byte	src/usa/main/game_systems/mw_calls_typed_sweep_sp2p4_usa_m2c_main_01520_arm.c#L49
+usa	main	0x2031fb0	arm	120	StampShippedRecord	main_02031fb0_usa_m2c_sweep_sp2p4_byte	src/usa/main/game_systems/mw_calls_typed_sweep_sp2p4_usa_m2c_main_01520_arm.c#L36
+usa	main	0x20320e8	arm	120	InitComicArchive	main_020320e8_usa_m2c_sweep_sp2p4_byte	src/usa/main/game_systems/mw_calls_typed_sweep_sp2p4_usa_m2c_main_01520_arm.c#L49
 usa	main	0x2034964	arm	120	ConstructScriptSceneState	main_02034964_usa_shared	src/eur/main/game_systems/mw_calls_typed_ghidra_main_02035494_eur_ghidra_arm.c#L56
 usa	main	0x20378f8	arm	120	UpdatePromptPaletteCycle	main_020378f8_usa_ghidra_stack	src/usa/main/game_systems/mw_calls_typed_ghidra_main_020378f8_usa_ghidra_stack_arm.c#L26
 usa	main	0x2037bd4	arm	120	ActivateButtonAndPlaySound	main_02037bd4_usa_m2c_abi_sweep_sp2p4_natural	src/usa/main/game_systems/mw_calls_typed_sweep_sp2p4_usa_m2c_abi_main_01640_arm.c#L22
@@ -12569,7 +12569,7 @@ usa	main	0x2023464	arm	116	CommitQueuedStateTransitions	main_02023464_usa_ast	sr
 usa	main	0x20259e0	arm	116	StartNetworkRequestWithCallback	main_020259e0_usa_m2c_consensus_sweep_sp2p4_natural	src/usa/main/wifi/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_main_01120_arm.c#L40
 usa	main	0x202d610	arm	116	WriteRuleBits	main_0202d610_usa_WriteRuleBits	src/usa/main/game_systems/mw_calls_typed_size_main_0202d610_usa_WriteRuleBits_arm.cpp#L10
 usa	main	0x2030328	arm	116	DeleteObjectArt	main_02030328_usa_ClearGameObject	src/usa/main/game_systems/mw_calls_typed_size_main_02030328_usa_ClearGameObject_arm.cpp#L22
-usa	main	0x2031f18	arm	116	InitBlankRecordType1	main_02031f18_usa_call	src/usa/_several_areas/mw_calls_extended_arm.c#L1586
+usa	main	0x2031f18	arm	116	InitRecordArchive	main_02031f18_usa_call	src/usa/_several_areas/mw_calls_extended_arm.c#L1586
 usa	main	0x20338b8	arm	116	SetMicrogameDisplayTempo	main_020338b8_usa_SetSceneChildUpdateRate	src/usa/main/game_systems/mw_calls_typed_size_main_020338b8_usa_SetSceneChildUpdateRate_arm.cpp#L21
 usa	main	0x2033bd8	arm	116	IsTouchInPlayArea	main_02033bd8_usa_call	src/usa/_several_areas/mw_calls_extended_arm.c#L1601
 usa	main	0x2038b48	arm	116	OpenObjectFrameCopyPrompt_02038b48	main_02038b48_usa_call	src/usa/_several_areas/mw_calls_arm.c#L3080
@@ -12822,7 +12822,7 @@ usa	main	0x2025a54	arm	108	StartNamedNetworkTransfer	main_02025a54_usa_m2c_conse
 usa	main	0x2025bb8	arm	108	StartNetworkTransfer	main_02025bb8_usa_m2c_consensus_sweep_sp2p4_natural	src/usa/main/wifi/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_main_01120_arm.c#L73
 usa	main	0x2027ed0	arm	108	ShutdownGameSystems	main_02027ed0_usa_shared	src/eur/main/game_systems/mw_calls_typed_ghidra_main_02028944_eur_ghidra_arm.c#L72
 usa	main	0x203187c	arm	108	IsMicrogameObjectNameTaken	main_0203187c_usa_flowtables	src/usa/main/game_systems/mw_calls_typed_size_main_0203187c_usa_flowtables_arm.c#L21
-usa	main	0x2032178	arm	108	InitRecordSelectionEntry	main_02032178_usa_m2c_sweep_sp2p4_byte	src/usa/main/game_systems/mw_calls_typed_sweep_sp2p4_usa_m2c_main_01520_arm.c#L64
+usa	main	0x2032178	arm	108	StampShippedComic	main_02032178_usa_m2c_sweep_sp2p4_byte	src/usa/main/game_systems/mw_calls_typed_sweep_sp2p4_usa_m2c_main_01520_arm.c#L64
 usa	main	0x20345d4	arm	108	CountMicrogameObjectOams	main_020345d4_usa_recovered_types	src/usa/main/game_systems/mw_calls_typed_o2p_main_020345d4_usa_recovered_types_arm.c#L20
 usa	main	0x203a394	arm	108	FireWidgetCallbackAndPlaySound	main_0203a394_usa_callback_event	src/usa/main/menu_ui/mw_calls_typed_size_main_0203a394_usa_callback_event_arm.cpp#L15
 usa	main	0x203d4f4	arm	108	RecoveredRoutine_0203d4f4	main_0203d4f4_usa_RecoveredRoutine	src/usa/main/menu_ui/mw_calls_typed_size_exact_main_0203d4f4_usa_RecoveredRoutine_tested_arm.c#L12
@@ -13352,7 +13352,7 @@ usa	main	0x203ce5c	arm	92	IsBlankChar	main_0203ce5c_usa_IsBlankChar	src/usa/main
 usa	main	0x20401b0	arm	92	SaveData	main_020401b0_usa_SaveData	src/usa/main/menu_ui/mw_calls_typed_size_exact_main_020401b0_usa_SaveData_arm.cpp#L19
 usa	main	0x2040b74	arm	92	DestroySceneComponentBuffers	main_02040b74_usa_cppvirtual	src/usa/main/menu_ui/mw_calls_typed_main_02040b74_usa_cppvirtual_arm.cpp#L27
 usa	main	0x2042568	arm	92	SetMenuSpritePosition	main_02042568_usa_SetMenuSpritePosition	src/usa/main/menu_ui/mw_calls_typed_size_exact_main_02042568_usa_SetMenuSpritePosition_tested_arm.cpp#L7
-usa	main	0x2042cfc	arm	92	GetControlTextId	main_02042cfc_usa_m2c_consensus_control_sweep_sp2p4_default_last_4	src/usa/main/menu_ui/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_control_main_01880_arm.c#L19
+usa	main	0x2042cfc	arm	92	GetCaseShippedDay	main_02042cfc_usa_m2c_consensus_control_sweep_sp2p4_default_last_4	src/usa/main/menu_ui/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_control_main_01880_arm.c#L19
 usa	main	0x204ff40	arm	92	MD5Print	main_0204ff40_usa_sdk	tools/pokebw2/lib/dwc/src/gamespy/md5c.c#MD5Print
 usa	main	0x2050c04	arm	92	func_02050c04	main_02050c04_usa_sdk	tools/NitroDWC/libraries/gs/nonport.c#QuartToTrip
 usa	main	0x2054d4c	arm	92	func_02054d4c	main_02054d4c_usa_gamespy	tools/GameSpy/src/GameSpy/common/gsUdpEngine.c#gsUdpEngineNoApp
@@ -14526,7 +14526,7 @@ usa	main	0x20284c0	arm	64	ConstructSceneObject	main_020284c0_usa_m2c_sweep_sp2p4
 usa	main	0x202b3e8	arm	64	IncrementSaveCountersAndUpdate	main_0202b3e8_usa_m2c	src/usa/main/game_systems/mw_calls_m2c_usa_main_01320_arm.c#L50
 usa	main	0x202e4c4	arm	64	IsObjectRuleBitsNonZero	main_0202e4c4_usa_m2c	src/usa/main/game_systems/mw_calls_m2c_usa_main_01400_arm.c#L56
 usa	main	0x202e54c	arm	64	IsObjectRuleBitsTwo	main_0202e54c_usa_m2c	src/usa/main/game_systems/mw_calls_m2c_usa_main_01400_arm.c#L22
-usa	main	0x202ea58	arm	64	ClearBackgroundBuffer	main_0202ea58_usa_call	src/usa/_several_areas/mw_calls_arm.c#L2809
+usa	main	0x202ea58	arm	64	StartGameBackground	main_0202ea58_usa_call	src/usa/_several_areas/mw_calls_arm.c#L2809
 usa	main	0x202f5a8	arm	64	CopyRuleEntries	main_0202f5a8_usa_CopyRuleEntries	src/usa/main/game_systems/mw_calls_typed_size_main_0202f5a8_usa_CopyRuleEntries_arm.cpp#L20
 usa	main	0x2030784	arm	64	RemoveWinCondition	main_02030784_usa_m2c	src/usa/main/game_systems/mw_calls_m2c_usa_main_01440_arm.c#L87
 usa	main	0x20309f4	arm	64	IsGameSongPatternUsed	main_020309f4_usa_IsGameTrackInUse	src/usa/main/game_systems/mw_calls_typed_size_main_020309f4_usa_IsGameTrackInUse_arm.cpp#L24
@@ -14607,10 +14607,10 @@ usa	ov002	0x21e1df8	arm	64	SelectMenuCategoryIfChanged	ov002_021e1df8_usa_call	s
 usa	ov002	0x21e20d4	arm	64	SelectSingleMenuOptionIfChanged	ov002_021e20d4_usa_m2c	src/usa/ov002_shop/mw_calls_m2c_usa_ov002_00000_arm.c#L32
 usa	ov002	0x21e6574	arm	64	SetControlCallback_021e6574	ov002_021e6574_usa_SetControlCallback	src/usa/ov002_shop/mw_calls_typed_size_ov002_021e6574_usa_SetControlCallback_arm.cpp#L8
 usa	ov002	0x21e65b4	arm	64	SetControlCallback_021e65b4	ov002_021e65b4_usa_SetControlCallback	src/usa/ov002_shop/mw_calls_typed_size_ov002_021e65b4_usa_SetControlCallback_arm.cpp#L8
-usa	ov002	0x21ebd98	arm	64	GetSaveTableEntryD88OrE3E	ov002_021ebd98_usa_context	src/usa/ov002_shop/mw_calls_m2c_context_usa_ov002_00160_arm.c#L66
-usa	ov002	0x21ebdd8	arm	64	GetSaveTableEntryEF2OrFA8	ov002_021ebdd8_usa_context	src/usa/ov002_shop/mw_calls_m2c_context_usa_ov002_00160_arm.c#L55
-usa	ov002	0x21ebe18	arm	64	GetSaveTableEntry2154Or220A	ov002_021ebe18_usa_context	src/usa/ov002_shop/mw_calls_m2c_context_usa_ov002_00160_arm.c#L44
-usa	ov002	0x21ebe58	arm	64	GetSaveTableEntryC1EOrCD4	ov002_021ebe58_usa_context	src/usa/ov002_shop/mw_calls_m2c_context_usa_ov002_00160_arm.c#L33
+usa	ov002	0x21ebd98	arm	64	GetGameSalesToday	ov002_021ebd98_usa_context	src/usa/ov002_shop/mw_calls_m2c_context_usa_ov002_00160_arm.c#L66
+usa	ov002	0x21ebdd8	arm	64	GetGameSalesYesterday	ov002_021ebdd8_usa_context	src/usa/ov002_shop/mw_calls_m2c_context_usa_ov002_00160_arm.c#L55
+usa	ov002	0x21ebe18	arm	64	GetGameSalesLastWeek	ov002_021ebe18_usa_context	src/usa/ov002_shop/mw_calls_m2c_context_usa_ov002_00160_arm.c#L44
+usa	ov002	0x21ebe58	arm	64	GetGameTotalSales	ov002_021ebe58_usa_context	src/usa/ov002_shop/mw_calls_m2c_context_usa_ov002_00160_arm.c#L33
 usa	ov004	0x21e85d8	arm	64	ExitMenuSceneAndUpdateState	ov004_021e85d8_usa_m2c	src/usa/ov004_company/mw_calls_m2c_usa_ov004_00080_arm.c#L16
 usa	ov005	0x21e5530	arm	64	ClearCallbackWhenPanelDone	ov005_021e5530_usa_m2c_consensus_sweep_sp2p4_aggregate	src/usa/ov005_center_transfer/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_aggregate_ov005_00080_arm.c#L17
 usa	ov005	0x21e67b0	arm	64	ResetTransferTimerAndCallbacks	ov005_021e67b0_usa_m2c_consensus_sweep_sp2p4_aggregate	src/usa/ov005_center_transfer/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_aggregate_ov005_00120_arm.c#L28
@@ -14736,7 +14736,7 @@ usa	main	0x2029f40	arm	60	CountObtainedRowItems	main_02029f40_usa_CountActiveRow
 usa	main	0x202a224	arm	60	AreAllPrimaryEntriesComplete	main_0202a224_usa_game_accessor	src/usa/main/game_systems/mw_calls_typed_size_main_0202a224_usa_game_accessor_arm.c#L12
 usa	main	0x202a260	arm	60	AreAllSecondaryEntriesComplete	main_0202a260_usa_game_accessor	src/usa/main/game_systems/mw_calls_typed_size_main_0202a260_usa_game_accessor_arm.c#L12
 usa	main	0x202d410	arm	60	GetSaveRecordSize	main_0202d410_usa_body	src/usa/_several_areas/mw_structured_arm.c#L782
-usa	main	0x2030260	arm	60	CopyMicrogameObjectNames	main_02030260_usa_typed	src/usa/main/game_systems/mw_calls_typed_main_usa_720_1_arm.c#L15
+usa	main	0x2030260	arm	60	CopyGameObjectOrder	main_02030260_usa_typed	src/usa/main/game_systems/mw_calls_typed_main_usa_720_1_arm.c#L15
 usa	main	0x20302ec	arm	60	ClearAllGameObjects	main_020302ec_usa_call	src/usa/_several_areas/mw_calls_arm.c#L2832
 usa	main	0x203064c	arm	60	ClearAllObjectRules	main_0203064c_usa_m2c	src/usa/main/game_systems/mw_calls_m2c_usa_main_01440_arm.c#L40
 usa	main	0x20308d8	arm	60	AreGamesEqual	main_020308d8_usa_flowtables	src/usa/main/game_systems/mw_calls_typed_size_main_020308d8_usa_flowtables_arm.c#L12
@@ -15602,7 +15602,7 @@ usa	main	0x202b2ec	arm	44	CopyFromSaveDataBuffer	main_0202b2ec_usa_call	src/usa/
 usa	main	0x202c25c	arm	44	CommitSaveWithWorkerSync	main_0202c25c_usa_call	src/usa/_several_areas/mw_calls_extended_arm.c#L1560
 usa	main	0x202d284	arm	44	GetBuiltinGameBPath	main_0202d284_usa_lookup_mode	src/usa/main/game_systems/mw_calls_typed_main_0202d284_usa_lookup_mode_arm.c#L12
 usa	main	0x202d2b0	arm	44	GetBuiltinGameDPath	main_0202d2b0_usa_lookup_mode	src/usa/main/game_systems/mw_calls_typed_main_0202d2b0_usa_lookup_mode_arm.c#L12
-usa	main	0x20302c0	arm	44	ClearMicrogameScriptData	main_020302c0_usa_call	src/usa/_several_areas/mw_calls_arm.c#L2825
+usa	main	0x20302c0	arm	44	ClearGameBackground	main_020302c0_usa_call	src/usa/_several_areas/mw_calls_arm.c#L2825
 usa	main	0x2030fec	arm	44	GetObjectSize	main_02030fec_usa_call	src/usa/_several_areas/mw_calls_size_arm.c#L598
 usa	main	0x2031e90	arm	44	GetSongLengthSeconds	main_02031e90_usa_call	src/usa/_several_areas/mw_calls_arm.c#L2950
 usa	main	0x2032028	arm	44	ClearTrackEntryFlags	main_02032028_usa_typed	src/usa/main/game_systems/mw_calls_typed_size_main_usa_720_1_arm.c#L8
@@ -16814,14 +16814,14 @@ usa	main	0x202a404	arm	24	SetSaveRecordTableEntry	main_0202a404_usa_body	src/usa
 usa	main	0x202a41c	arm	24	GetSaveRecordTableEntry	main_0202a41c_usa_body	src/usa/_several_areas/mw_structured_arm.c#L651
 usa	main	0x202a448	arm	24	GetSaveGroupEntry	main_0202a448_usa_body	src/usa/_several_areas/mw_structured_arm.c#L656
 usa	main	0x202a460	arm	24	SetSaveGroupEntry	main_0202a460_usa_body	src/usa/_several_areas/mw_structured_arm.c#L664
-usa	main	0x202a510	arm	24	GetSaveTableEntryC1E	main_0202a510_usa_body	src/usa/_several_areas/mw_structured_arm.c#L709
-usa	main	0x202a528	arm	24	GetSaveTableEntryCD4	main_0202a528_usa_body	src/usa/_several_areas/mw_structured_arm.c#L717
-usa	main	0x202a540	arm	24	GetSaveTableEntryD88	main_0202a540_usa_body	src/usa/_several_areas/mw_structured_arm.c#L725
-usa	main	0x202a558	arm	24	GetSaveTableEntryE3E	main_0202a558_usa_body	src/usa/_several_areas/mw_structured_arm.c#L733
-usa	main	0x202a570	arm	24	GetSaveTableEntryEF2	main_0202a570_usa_body	src/usa/_several_areas/mw_structured_arm.c#L741
-usa	main	0x202a588	arm	24	GetSaveTableEntryFA8	main_0202a588_usa_body	src/usa/_several_areas/mw_structured_arm.c#L749
-usa	main	0x202a5e0	arm	24	GetSaveTableEntry2154	main_0202a5e0_usa_body	src/usa/_several_areas/mw_structured_arm.c#L757
-usa	main	0x202a5f8	arm	24	GetSaveTableEntry220A	main_0202a5f8_usa_body	src/usa/_several_areas/mw_structured_arm.c#L765
+usa	main	0x202a510	arm	24	GetSlotTotalSales	main_0202a510_usa_body	src/usa/_several_areas/mw_structured_arm.c#L709
+usa	main	0x202a528	arm	24	GetBuiltinTotalSales	main_0202a528_usa_body	src/usa/_several_areas/mw_structured_arm.c#L717
+usa	main	0x202a540	arm	24	GetSlotSalesToday	main_0202a540_usa_body	src/usa/_several_areas/mw_structured_arm.c#L725
+usa	main	0x202a558	arm	24	GetBuiltinSalesToday	main_0202a558_usa_body	src/usa/_several_areas/mw_structured_arm.c#L733
+usa	main	0x202a570	arm	24	GetSlotSalesYesterday	main_0202a570_usa_body	src/usa/_several_areas/mw_structured_arm.c#L741
+usa	main	0x202a588	arm	24	GetBuiltinSalesYesterday	main_0202a588_usa_body	src/usa/_several_areas/mw_structured_arm.c#L749
+usa	main	0x202a5e0	arm	24	GetSlotSalesLastWeek	main_0202a5e0_usa_body	src/usa/_several_areas/mw_structured_arm.c#L757
+usa	main	0x202a5f8	arm	24	GetBuiltinSalesLastWeek	main_0202a5f8_usa_body	src/usa/_several_areas/mw_structured_arm.c#L765
 usa	main	0x202a688	arm	24	SetDailyRecordEntry	main_0202a688_usa_body	src/usa/_several_areas/mw_structured_arm.c#L773
 usa	main	0x202d760	arm	24	ClearBuffer100	main_0202d760_usa_m2c	src/usa/main/game_systems/mw_calls_m2c_usa_main_01360_arm.c#L26
 usa	main	0x20315e4	arm	24	ClearTextFieldTerminator	main_020315e4_usa_body	src/usa/_several_areas/mw_structured_arm.c#L866

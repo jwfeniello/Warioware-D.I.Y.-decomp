@@ -58,7 +58,7 @@
 #define DIY_DATA_GAME_NAME_BYTES 25
 
 /* The save data (SaveRecord, wwdiy/save.h), through symbols of their own:
- *   gMedalStates     record.unlockStage (0x2C31): per medal, enum MedalState
+ *   gMedalStates     record.medalState (0x2C31): per medal, enum MedalState
  *   gSaveFlags       record.flags (0x2B2C)
  *   gMedalGameNames  record.medalGameNames (0x2CDC): six game names of
  *                    DIY_DATA_GAME_NAME_BYTES bytes, one per medal 30-35
@@ -70,8 +70,8 @@
  * (MarkAllMedalsMessageShown, the prompt's close callback). */
 #define DIY_DATA_SAVE_FLAG_ALL_MEDALS 0x800
 
-/* gMedalStates values. UpdateUnlockFlags sets 0 -> 1 when the medal's
- * condition holds; ApplyUnlockRewards moves 1 or 2 on by 2, and by 2 more
+/* gMedalStates values. UpdateMedals sets 0 -> 1 when the medal's
+ * condition holds; GiveMedalRewards moves 1 or 2 on by 2, and by 2 more
  * when it grants a reward (wwdiy/save.h). Odd values are medals not looked
  * at yet: they show a "new" mark, and selecting one adds 1 and marks the
  * save dirty (SelectMedal). */
@@ -117,21 +117,21 @@ enum MedalState {
  * (DisplayDecimalDigits), capped at the largest number that fits. The
  * setup (func_ov010_021dea88) shows: */
 enum DiyDataStat {
-    /* SaveRecord.unknown2cac, 6 digits at the top left; probably the copies
+    /* SaveRecord.brandCopiesSold, 6 digits at the top left; probably the copies
      * sold of the player's brand (medals 23-29 count 100+ to 4,000+). */
     DIY_DATA_STAT_2CAC = 0,
-    DIY_DATA_STAT_GAMES = 6,       /* lifetimeCounters[SAVE_KIND_GAME], 4 digits */
-    DIY_DATA_STAT_RECORDS = 10,    /* lifetimeCounters[SAVE_KIND_RECORD], 4 digits */
-    DIY_DATA_STAT_COMICS = 14,     /* lifetimeCounters[SAVE_KIND_COMIC], 4 digits */
+    DIY_DATA_STAT_GAMES = 6,       /* creationsShipped[SAVE_KIND_GAME], 4 digits */
+    DIY_DATA_STAT_RECORDS = 10,    /* creationsShipped[SAVE_KIND_RECORD], 4 digits */
+    DIY_DATA_STAT_COMICS = 14,     /* creationsShipped[SAVE_KIND_COMIC], 4 digits */
     DIY_DATA_STAT_TOTAL = 18,      /* the sum of the three, 5 digits */
-    /* SaveRecord.unknown2cc8, 3 digits at the top right; UpdateUnlockFlags
+    /* SaveRecord.challengesEntered, 3 digits at the top right; UpdateMedals
      * awards medals 111-113 ("Entered first / second / fifth design
      * challenge") at 1, 2, 5: probably design challenges entered. */
     DIY_DATA_STAT_2CC8 = 23,
-    /* SaveRecord.unknown2cbc, 3 digits; medals 45-46 at 10 and 20 ("Shipped
+    /* SaveRecord.jobGamesShipped, 3 digits; medals 45-46 at 10 and 20 ("Shipped
      * a total of 10 / 20 job games"): probably job games shipped. */
     DIY_DATA_STAT_2CBC = 26,
-    /* SaveRecord.unknown2cc0, 4 digits; medals 89-93 at 1, 5, 10, 20, 30
+    /* SaveRecord.friendConnections, 4 digits; medals 89-93 at 1, 5, 10, 20, 30
      * ("Connected to a friend's DS for the first ... 30th time"): probably
      * connections to another DS. */
     DIY_DATA_STAT_2CC0 = 29,

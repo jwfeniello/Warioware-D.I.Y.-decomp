@@ -25,15 +25,15 @@ void SwapGroupSlots(SaveRecord *save, unsigned kind, u8 a, u8 b)
 
     case SAVE_KIND_GAME:
       SWAP(unknown0ab4);
-      SWAP(stat0C1E);
-      SWAP(stat0D88);
-      SWAP(stat0EF2);
+      SWAP(totalSales);
+      SWAP(salesToday);
+      SWAP(salesYesterday);
       for (i = 0; i < 12; i++)
-        SwapHalfwords_02028b58(&save->recordStatPrimary[a][i], &save->recordStatPrimary[b][i]);
-      SWAP(stat2154);
-      SWAP(unknown22be);
+        SwapHalfwords_02028b58(&save->weeklySales[a][i], &save->weeklySales[b][i]);
+      SWAP(salesLastWeek);
+      SWAP(salesThisWeek);
       for (j = 0; j < 3; j++)
-        SwapHalfwords_02028b58(&save->menuStatPrimary[a][j], &save->menuStatPrimary[b][j]);
+        SwapHalfwords_02028b58(&save->bestScores[a][j], &save->bestScores[b][j]);
       return;
 
     default: break;

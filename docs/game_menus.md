@@ -428,8 +428,8 @@ work buffer 0, saves when the save is dirty (entry mode 0) and returns.
 
 ### Stages (view 7)
 
-22 stages, tiles `stageTiles[0-21]`; state `SaveRecord.menuEntryState[22]`
-(*probably* 0 locked, 1 new, 2 open), scores `menuEntryScores[22][3]`. Names
+22 stages, tiles `stageTiles[0-21]`; state `SaveRecord.stageState[22]`
+(*probably* 0 locked, 1 new, 2 open), scores `stageScores[22][3]`. Names
 0x60016 + stage, descriptions 0x60000 + stage:
 
 | Stage | Name |
@@ -441,11 +441,11 @@ work buffer 0, saves when the save is dirty (entry mode 0) and returns.
 | 18-20 | Mix All: Shuffle, Ultra Hard!, Mirror |
 | 7, 8, 16, 17, 21 | no text |
 
-Stages 18-21 exist only when `menuEntryState[18]` is set and `SaveRecord.flags`
+Stages 18-21 exist only when `stageState[18]` is set and `SaveRecord.flags`
 has bit 0x20000 (`SHOP_FLAG2_LAST_STAGES`); otherwise the tiles are
 re-centred. Unlock announcements (`announcedStage`): 5 when every built-in
-game has item status 1 or 2; 6 when `menuEntryScores[5][0] >= 30`; 18 when
-`menuEntryScores[6][0] >= 15` (the thresholds are entry 0 of `gShopSteps`,
+game has item status 1 or 2; 6 when `stageScores[5][0] >= 30`; 18 when
+`stageScores[6][0] >= 15` (the thresholds are entry 0 of `gShopSteps`,
 {15, 30}). `OpenUnlockAnnouncement` opens the text window over the tile,
 `RunUnlockAnnouncement` flashes it (`FlashStage5Tile`, `FlashStage6Tile`)
 and unlocks it (`UnlockStage5`, `UnlockStage6`, or `UnlockFinalMenuEntries`
@@ -457,7 +457,7 @@ Design" window (`OpenStageThemeDialog`, 0x50060, offered once the last
 stages exist; `ApplyStageTheme`). `StartStagePlay` plays a stage: the
 round rule is the stage, or the theme's rule (1->0, 2->2, 3->3, 4->4);
 rules 0-4 use mode 20 + rule, others mode 19; `gPlaySet` = stage,
-`gPlayHighScores` = `&menuEntryScores[stage]`, `gPlayMode` 2 (10 while
+`gPlayHighScores` = `&stageScores[stage]`, `gPlayMode` 2 (10 while
 tutorial script 0x42 runs). "Delete high scores?" (0x50064,
 `AskDeleteStageScores`, `DeleteStageScores`) is not offered for stages 0-8.
 
@@ -486,10 +486,10 @@ built-in day, built-in total; 255 not ranked). `DrawSalesRanking` shows the
 day before `SaveRecord.saveDay`, the week before it, or no date.
 
 The counts are save tables that `UpdateDailyRecords` fills each day:
-`SaveRecord.stat0D88` / `stat0E3E` (*probably* today, own / built-in),
-`stat0EF2` (yesterday; the top five rank by it), `stat2154` / `stat220A`
-(last week; `unknown22be` the running week), `stat0C1E` / `stat0CD4` (total).
-Which of today and yesterday is which is not sure.
+`SaveRecord.salesToday` / `salesTodayBuiltin` (the last day rolled, own / built-in),
+`salesYesterday` (the day before it; the top five rank by it), `salesLastWeek` / `salesLastWeekBuiltin`
+(last week; `salesThisWeek` the running week), `totalSales` / `totalSalesBuiltin` (total).
+For each day rolled it moves `salesToday` to `salesYesterday` first.
 
 ov029 rates a game when it is shipped and rolls its sales:
 
@@ -587,7 +587,7 @@ shows today's date (`GetLatestDate`) in digit sprites:
 
 The selection is `gStudioSelection` (`0x021A2CBC`); `SelectStudioOption`,
 `PressStudioOpen`, `EnterStudioOption`. Making is locked while the three
-bytes `SaveRecord.unknown06b6`-`unknown06b8` (one per kind, *probably*
+bytes `SaveRecord.gameMakerOpen`-`comicMakerOpen` (one per kind, *probably*
 "this kind's maker is open") are all 0
 (`makingUnlocked` 0): the MakerMatic is hidden and, on the first locked
 visit (flag 0x40000 of `SaveRecord.flags` clear; it is then set and saved),
@@ -717,8 +717,8 @@ Scene mode 9, class `CFactory`, type `FactoryScene`. Files from
 | 4 erase all data | two questions (0x18000B, 0x18000C), then a timing game; only a hit erases (`EraseAllSaveData`), message 0x18000E; a miss shows 0x18000F |
 | 5 staff roll | `LeaveFactoryForMode32`: mode 32; hidden while `progressFlags[8]` is 0; moves that byte from 1 to 2 and saves (*probably* a "new" mark) |
 
-Item 0 is hidden while `SaveRecord.unlockStage[0]` (medal 0) is 0 and item 1
-while `SaveRecord.unknown06b6` is 0. `ResumeFactoryScene` starts with item 5
+Item 0 is hidden while `SaveRecord.medalState[0]` (medal 0) is 0 and item 1
+while `SaveRecord.gameMakerOpen` is 0. `ResumeFactoryScene` starts with item 5
 selected (*probably* back from the staff roll). The back button fades out and
 returns (`LeaveFactoryScene`).
 
@@ -834,7 +834,7 @@ virtual base). Opened by the D.I.Y. Studio's first option. Banks 3 and 4
      `workBuffers[1]` with the save's brand and player name copied in, and
      the maker opens (modes 10, 16, 18).
    - New: a blank creation of the kind made by this save
-     (`InitMicrogameArchive`, `InitBlankRecordType1`, `...Type2`), then the
+     (`InitMicrogameArchive`, `InitRecordArchive`, `...Type2`), then the
      name entry.
    - Import (`PressMakerSlotImport` -> `OpenShopForImport`): mode 4 with the
      shop globals set for the kind. Back in slot 13 (`ReenterMakerMatic`) a
@@ -858,7 +858,7 @@ virtual base). Opened by the D.I.Y. Studio's first option. Banks 3 and 4
 byte `0xA5` is 1-4 or `0xA6` is 8, the five statistics at `0xEA6C` (three
 frame counts with limits 3 h, 1 h, 3 h and two counts up to 800) are reset;
 if the creation is from another save they are clamped and halved. Then
-`0xA5` = 0 and the author fields become this save's, so a creation in a
+`0xA5` (`enum CreationOrigin`) = 0 and the author fields become this save's, so a creation in a
 MakerMatic slot always counts as made by this save.
 
 | Offset | Field | Evidence |
@@ -940,10 +940,10 @@ second option ("D.I.Y. Data refers to your play records"). Files
 - **Medals.** 120 medals; message 1 + m title, 122 + m description, 243 + m
   locked description ("???"). Medals 30-35 ("Rookie Creator" ...
   "Legendary Creator") show a game name from `gMedalGameNames`
-  (`0x021A5A00`, `SaveRecord + 0x2CDC`, six 25-byte names, *probably* the
+  (`0x021A5A00`, `SaveRecord + 0x2CDC`, six 25-byte names, the first
   game that reached 50 ... 500 sales). The state is `gMedalStates`
-  (`0x021A5955`, `SaveRecord.unlockStage`): 0 locked, 1/2 earned, 3/4 and
-  5/6 after rewards (`ApplyUnlockRewards`); odd values are "new" and
+  (`0x021A5955`, `SaveRecord.medalState`): 0 locked, 1/2 earned, 3/4 and
+  5/6 after rewards (`GiveMedalRewards`); odd values are "new" and
   selecting the medal adds 1 (save dirty); 5/6 show the reward icon
   (`gMedalRewardIcons`). Four pages of 30, 256 px apart, 16-frame slides.
   When all medals are earned and `SaveRecord.flags` bit 0x800 is clear, a
@@ -953,12 +953,12 @@ second option ("D.I.Y. Data refers to your play records"). Files
 
 | Digits | Value | Meaning |
 | --- | --- | --- |
-| 0-5 | `SaveRecord.unknown2cac` | *probably* copies sold of the brand (medals 23-29) |
-| 6-17 | `lifetimeCounters[0..2]` | games, records, comics made |
+| 0-5 | `SaveRecord.brandCopiesSold` | copies sold of the brand (medals 23-29) |
+| 6-17 | `creationsShipped[0..2]` | games, records, comics shipped |
 | 18-22 | their sum | |
-| 23-25 | `unknown2cc8` | *probably* design challenges entered |
-| 26-28 | `unknown2cbc` | *probably* job games shipped |
-| 29-32 | `unknown2cc0` | *probably* connections to a friend's DS |
+| 23-25 | `challengesEntered` | design challenges entered (medals 111-113) |
+| 26-28 | `jobGamesShipped` | job games shipped (medals 45-46) |
+| 29-32 | `friendConnections` | connections to a friend's DS (medals 89-93) |
 
 | Offset | Field | Evidence |
 | --- | --- | --- |
@@ -970,7 +970,7 @@ second option ("D.I.Y. Data refers to your play records"). Files
 | `0x27328` | `medalNew[120]` | `IsMedalNew` |
 
 Handlers: `gDiyDataHandlers` (`0x021E1920`, 126). Open questions:
-the statistic at `unknown2cac`; medal states 3/4 vs 5/6;
+medal states 3/4 vs 5/6;
 `0x273A0`-`0x27493`; `buttons[1]`.
 
 ## Staff roll (ov011)
@@ -996,7 +996,7 @@ and plays a sound whose pan and pitch follow the touch. A pause button
 opens a menu with continue and quit.
 
 After the last section: "Thanks for watching..." or, if no name escaped,
-"Perfect! Congratulations!", which sets `SaveRecord.unlockStage[119]`
+"Perfect! Congratulations!", which sets `SaveRecord.medalState[119]`
 (medal 119) to 1 and marks the save dirty; then the copyright screens,
 "Keep on playing!" and a fade out.
 
@@ -1310,7 +1310,7 @@ style, `0xA8` colour, `0xA9` logo colour, `0xCF` the four-letter code
 (`MakeShipCode`), `0xE8` import lock (0 free, 1 locked).
 
 On start (`StartShipScreen`) the creation is stamped (with
-`lifetimeCounters[kind]` or `unknown06c8[kind]`, a random value, today) and
+`creationsShipped[kind]` or `jobsShipped[kind]`, a random value, today) and
 the intro plays when `gShipShowIntro` is set. The shipping animation
 (`StartShippingAnimation`, when `gShipPlaced` is 1): `ShipCreation` updates
 counters and checksums and starts the saving window; the finale tiles,
@@ -1429,20 +1429,21 @@ Open question: `list2EC8` (activated after each page, meaning unclear).
 | --- | --- | --- |
 | `SaveRecord.brand` (`0x28`, 19 bytes) | the player's brand | Factory, company brand keyboard, copied to header `0x35` |
 | `SaveRecord.playerName` (`0x3B`, 19 bytes) | the player's name | Factory, shop name keyboard, copied to header `0x48` |
-| `unknown06b6`-`unknown06b8` | one per kind, *probably* the kind's maker is open | studio, MakerMatic, shop's edit button, Factory's brand item |
+| `gameMakerOpen`-`comicMakerOpen` | one per kind, the kind's MakerMatic is open | studio, MakerMatic, shop's edit button, Factory's brand item |
 | `groupPairSlots[3][2]` (`0x6D4`) | *probably* the MakerMatic's slot entries | ov008 |
-| `0xA6D + job` / technique states | job and technique states, 3 complete | ov004, ov015 |
-| `unknown0a8b[3][3]` (`0xA8B`) | lesson steps cleared | ov004 (`GetLessonProgress`) |
-| `menuEntryState[22]`, `menuEntryScores[22][3]` | the shop's stages | ov002 |
+| `jobStatus` (`0xA6D`) / `techniqueStatus` (`0xA94`) | job and technique states, 3 complete | ov004, ov015 |
+| `lessonStepsDone[3][3]` (`0xA8B`) | lesson steps cleared | ov004 (`GetLessonProgress`) |
+| `stageState[22]`, `stageScores[22][3]` | the shop's stages | ov002 |
 | `progressFlags` (`0x2B1C`) | buildings open; `[7]` the dojo door; `[8]` the staff roll item | ov001, ov004, ov006 |
 | `flags` (`0x2B2C`, `gSaveFlags`) | bit 0 sound mode, bit 1 MakerMatic music, bits 2-8 shop notices, 0x800 all-medals message shown, 0x10000 company notice 1, 0x20000 last stages, 0x40000 studio welcome shown | many |
 | `threadOrder`, `threadStates` (`0x2B31`, `0x2BB1`) | the message board's thread order and states | ov009 |
-| `unlockStage[120]` (`0x2C31`) | medal states | ov010, ov011 (medal 119), ov006 (medal 0) |
+| `medalState[120]` (`0x2C31`) | medal states | ov010, ov011 (medal 119), ov006 (medal 0) |
 | `editTime[3]` (`0x2CB0`) | time spent in each kind's maker | `IncrementCounter` |
+| `0x2CAC`-`0x2CD4` | copies sold, job games shipped, connections, products sent and received, friend codes, design challenges | `UpdateMedals`, ov010 |
 | `0x2CDC` | six 25-byte game names (medals 30-35) | ov010 |
 | `selectedEntry` (`0x2D72`) | the job last saved; `SaveManager.selection[0]` at load | ov004, ov015 |
 | `0x2D73` | `gSaveStageThemes[5]` | ov002 |
-| `stat0C1E`-`stat220A`, `unknown22be` | per-slot sales by day, week and total | ov002, ov029 |
+| `totalSales`-`salesLastWeekBuiltin`, `salesThisWeek` | per-slot sales by day, week and total | ov002, ov029 |
 
 `SaveManager` fields used: `workBuffers[0]` (`0x3000`, the shop's item, an
 import source) and `[1]` (`0x13000`, the creation being edited);
@@ -1474,7 +1475,3 @@ own):
   ov013 reads 4 as one, ov004 sets 4 for a dojo technique.
 - Scene mode 8 (a 0x5C-byte scene built in main).
 - `data_0219f010` bytes `0xD0`, `0xD3`, `0xD8` and `data_020ca010`.
-- What `CreationHeader` bytes `0xA5` mean beyond 2 (shipped job) and 1-4
-  (statistics reset by the MakerMatic).
-- Whether `SaveRecord.unknown2cac`, `unknown2cbc`, `unknown2cc0` and
-  `unknown2cc8` are the statistics D.I.Y. Data names.

@@ -43,7 +43,7 @@ void UpdateMicrogameObjectAnimations(MicrogameRuntime *runtime, int elapsed) {
     object = 0;
     do {
         base = MICROGAME_SHIFTED_BASE(runtime, object);
-        if ((STATE->active != 0) && (STATE->animationEnded = 0, playback = STATE->playback, (playback != PLAYBACK_STOPPED))) {
+        if ((STATE->active != 0) && (STATE->animationEnded = 0, playback = STATE->playback, (playback != PLAYBACK_HOLD))) {
             /* Kept as an empty branch: the inverted test compiles differently. */
             if ((playback != PLAYBACK_ONCE) && (playback != PLAYBACK_LOOP)) {
 

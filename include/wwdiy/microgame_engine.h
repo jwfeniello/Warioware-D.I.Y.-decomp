@@ -113,7 +113,7 @@ enum MicrogameLength {
 
 /* MicrogameObject.playback. */
 enum AnimationPlayback {
-    PLAYBACK_STOPPED = 0,
+    PLAYBACK_HOLD = 0,     /* stays on a frame */
     PLAYBACK_ONCE = 1,     /* stops on the last frame; sets animationEnded once */
     PLAYBACK_LOOP = 2
 };
@@ -191,17 +191,49 @@ enum MoveMode {
 /* Icons 23-28 of the ov019 editor's image 2 show the six move modes
  * (DrawMoveModeIconSprite: icon MOVE_MODE_ICON_FIRST + mode). */
 #define MOVE_MODE_ICON_FIRST 23
-/* movementArgs[MOVE_MODE] of MOVE_IN_AREA (StartMicrogameBoundedMotion). */
-enum AreaPattern {
-    AREA_RANDOM_DIRECTION = 2,
-    AREA_LEFT_RIGHT = 3
+/* movementArgs[MOVE_ROAM_STYLE] of MOVE_IN_AREA, by the editor's names
+ * (messages 0x1400ED-F0). UpdateMicrogameObjectMotion runs them;
+ * StartMicrogameBoundedMotion starts the last two. */
+enum RoamStyle {
+    ROAM_WIGGLE = 0,         /* turns at random every tick, up to 90 degrees at 1 pixel a tick */
+    ROAM_INSECT = 1,         /* the same, up to 17 degrees (gRoamTurnRange) */
+    ROAM_REFLECT = 2,        /* straight on, reflecting off the area's edges */
+    ROAM_BOUNCE = 3          /* falls and bounces off the bottom, at half speed sideways */
 };
-/* RuleAction.mode of ACTION_EFFECT. */
+/* RuleAction.mode of ACTION_EFFECT (messages 0x1400AC-AF). */
 enum EffectMode {
-    EFFECT_0 = 0,
-    EFFECT_1 = 1,
-    EFFECT_ONCE = 2,         /* played once per microgame (onceEffectPlayed) */
+    EFFECT_FLASH = 0,        /* the stage flashes white */
+    EFFECT_SHAKE = 1,
+    EFFECT_CONFETTI = 2,     /* played once per microgame (onceEffectPlayed) */
     EFFECT_FREEZE = 3        /* sets MicrogameRuntime.frozen: rules and motion stop */
+};
+/* The sounds of ACTION_SOUND, bank * 8 + entry: the editor's categories and
+ * names (messages 0x1400FA + bank and 0x140102 + sound). */
+enum MicrogameSound {
+    /* 0: Action */
+    SOUND_EXPLOSION = 0, SOUND_GLASS = 1, SOUND_GONG = 2, SOUND_SPRING = 3,
+    SOUND_PISTOL = 4, SOUND_SLICE = 5, SOUND_CAMERA = 6, SOUND_SPLASH = 7,
+    /* 1: Computer */
+    SOUND_CORRECT = 8, SOUND_INCORRECT = 9, SOUND_SWITCH = 10, SOUND_INPUT = 11,
+    SOUND_FALLING = 12, SOUND_WIGGLE = 13, SOUND_RISING = 14, SOUND_VICTORY = 15,
+    /* 2: Sports */
+    SOUND_BATTING = 16, SOUND_SWING = 17, SOUND_IMPACT = 18, SOUND_KICK = 19,
+    SOUND_RACQUET = 20, SOUND_BOWLING = 21, SOUND_SUNK_PUTT = 22, SOUND_WHISTLE = 23,
+    /* 3: General */
+    SOUND_FRYING_PAN = 24, SOUND_BELL = 25, SOUND_KNIFE_CHOP = 26, SOUND_CELL_PHONE = 27,
+    SOUND_SHAVER = 28, SOUND_OLD_PHONE = 29, SOUND_POPPED_CORK = 30, SOUND_WATER = 31,
+    /* 4: Body */
+    SOUND_SNEEZE = 32, SOUND_SNAP = 33, SOUND_MUNCHING = 34, SOUND_GULP = 35,
+    SOUND_PUNCH = 36, SOUND_FOOT_STAMP = 37, SOUND_GASP = 38, SOUND_APPLAUSE = 39,
+    /* 5: Creature */
+    SOUND_CAT = 40, SOUND_BIG_DOG = 41, SOUND_PIG = 42, SOUND_SMALL_DOG = 43,
+    SOUND_WOLF = 44, SOUND_CROW = 45, SOUND_TIGER = 46, SOUND_WING_FLAP = 47,
+    /* 6: Voice */
+    SOUND_BABY = 48, SOUND_GIGGLE = 49, SOUND_SCREAM = 50, SOUND_BUMMED = 51,
+    SOUND_KUNG_FU = 52, SOUND_LETS_FIGHT = 53, SOUND_CHEERING = 54, SOUND_BOOING = 55,
+    /* 7: 8-Bit */
+    SOUND_MARIO_JUMP = 56, SOUND_COIN = 57, SOUND_POWER_UP = 58, SOUND_POWER_DOWN = 59,
+    SOUND_SHELL_KICK = 60, SOUND_CANNON = 61, SOUND_STRUCK = 62, SOUND_BARREL_HOP = 63
 };
 
 /* ---- Runtime fields -------------------------------------------------- */

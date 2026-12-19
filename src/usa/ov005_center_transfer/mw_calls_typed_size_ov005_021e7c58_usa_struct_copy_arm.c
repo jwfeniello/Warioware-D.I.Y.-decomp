@@ -4,7 +4,7 @@
 #define CheckTransferSecondaryDoneAndFlag target_021fffd8_a1
 #define ValidateTransferArchive target_022013c0_a2
 #define RestoreTransferState target_021e6ec4_a1
-#define ResetTransferRecordStatistics target_02202a14_a2
+#define StampReceivedCreation target_02202a14_a2
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -39,7 +39,7 @@ extern s32 CheckTransferSecondaryDoneAndFlag(void *);
 extern s32 ValidateTransferArchive(s32, s32);
 extern u8 target_02204fa0[];
 extern void RestoreTransferState(struct Data_func_ov005_021e6ec4_arg0 *);
-extern void ResetTransferRecordStatistics(void *, void **);
+extern void StampReceivedCreation(void *, void **);
 
 void TransferRestoreStateAndReset(struct Data_func_ov005_021e7c58_arg0 *arg0)
 
@@ -59,7 +59,7 @@ void TransferRestoreStateAndReset(struct Data_func_ov005_021e7c58_arg0 *arg0)
         arg0[1].padding_0[0xc] = '\x01';
       }
       else {
-        ResetTransferRecordStatistics(arg0,(void **)arg0->field_25b8);
+        StampReceivedCreation(arg0,(void **)arg0->field_25b8);
       }
       RestoreTransferState((struct Data_func_ov005_021e6ec4_arg0 *)arg0);
       { typedef struct { u32 x; u32 y; } Pair; *(Pair *)(&arg0->field_2588) = *(const Pair *)(target_02204fa0 + 0xdc8); }

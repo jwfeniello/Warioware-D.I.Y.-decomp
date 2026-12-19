@@ -30,7 +30,7 @@ u8 *GetMessageString(u8 *, int);
  * SHOP_FLAG_DAILY_CHANGED, draws the top five on the sub screen and says
  * "The newest sales rankings are in!". Otherwise the lowest set bit 2-8 of
  * SaveRecord.flags is a new arrival: it is cleared, for bits 2-6 the
- * character's stage (menuEntryState[bit - 2], stages 0-4) is unlocked if
+ * character's stage (stageState[bit - 2], stages 0-4) is unlocked if
  * it was locked, and the arrival's message is shown (SHOP_MSG_NEW_ARRIVAL
  * + bit - 2). */
 extern "C" void ShowPendingNotice(ShopScene *scene) {

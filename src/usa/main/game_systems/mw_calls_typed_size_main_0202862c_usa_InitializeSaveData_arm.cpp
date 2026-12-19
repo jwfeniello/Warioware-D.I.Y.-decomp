@@ -33,15 +33,15 @@ extern volatile int MenuEntryCounts[];  // MENU_* indexes
 // menu.
 extern "C" void InitializeSaveData(SaveRecord *save) {
   unsigned retained = save->sequence,
-           first = save->lifetimeCounters.words[0],
-           second = save->lifetimeCounters.words[1],
-           third = save->lifetimeCounters.words[2];
+           first = save->creationsShipped.words[0],
+           second = save->creationsShipped.words[1],
+           third = save->creationsShipped.words[2];
   MemFill32(0, save, SAVE_RECORD_SIZE);
   save->version = SAVE_VERSION;
   save->sequence = retained;
-  save->lifetimeCounters.words[0] = first;
-  save->lifetimeCounters.words[1] = second;
-  save->lifetimeCounters.words[2] = third;
+  save->creationsShipped.words[0] = first;
+  save->creationsShipped.words[1] = second;
+  save->creationsShipped.words[2] = third;
   MemCopyBytes(save->magic, SaveMagic, sizeof(save->magic));  // "DSMIO_S"
   for (int i = 0; i < (int)sizeof(save->blockBank); ++i)
     save->blockBank[i] = -1;
@@ -57,8 +57,8 @@ extern "C" void InitializeSaveData(SaveRecord *save) {
   save->progressFlags[5] = 1;
   save->progressFlags[6] = 1;
   // The first row of each menu starts unlocked.
-  for (int i = 0; i < MenuEntryCounts[MENU_PRIMARY_ROW]; ++i)
-    save->entryStatusPrimary[i] = ENTRY_UNLOCKED;
-  for (int i = 0; i < MenuEntryCounts[MENU_SECONDARY_ROW]; ++i)
-    save->entryStatusSecondary[i] = ENTRY_UNLOCKED;
+  for (int i = 0; i < MenuEntryCounts[JOB_ROW]; ++i)
+    save->jobStatus[i] = ENTRY_UNLOCKED;
+  for (int i = 0; i < MenuEntryCounts[TECHNIQUE_ROW]; ++i)
+    save->techniqueStatus[i] = ENTRY_UNLOCKED;
 }

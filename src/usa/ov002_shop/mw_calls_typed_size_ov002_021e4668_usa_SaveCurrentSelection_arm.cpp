@@ -20,7 +20,7 @@ void ClearMenuEntryScores(u8 *, int), CommitSaveWithWorkerSync(u8 *),
 }
 
 /* First button of the "Delete high scores?" window (step 92): clears the
- * selected stage's scores (SaveRecord.menuEntryScores[gShopSlot]), marks
+ * selected stage's scores (SaveRecord.stageScores[gShopSlot]), marks
  * the save dirty and saves it, shows the (now zero) score digits, stops
  * secondaryActionButtons[1] and plays sound 36. */
 extern "C" void DeleteStageScores(ShopScene *scene) {

@@ -30,7 +30,7 @@ extern "C" int IsCurrentEntryFlagSet(ShopScene *);
 /* Press callback of a shelf item's edit button (steps 14 and 143): when
  * work buffer 0 holds a valid creation that may be used
  * (CanUseSelectedMenuEntry) and the booth's kind can be edited
- * (IsCurrentEntryFlagSet: not comics, and SaveRecord.unknown06b6[kind]
+ * (IsCurrentEntryFlagSet: not comics, and SaveRecord.gameMakerOpen[kind]
  * set), presses the button and starts the closing transition into
  * StartSelectedMenuSequence (SHOP_STEP_EDIT_ITEM, the kind's editor). With
  * option 1 (the built-in items) the item gets SHOP_ITEM_OPENED in the

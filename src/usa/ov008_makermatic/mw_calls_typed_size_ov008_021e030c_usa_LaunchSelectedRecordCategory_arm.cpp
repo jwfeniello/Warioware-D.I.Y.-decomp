@@ -13,7 +13,7 @@
 #include "wwdiy/makermatic.h"
 typedef unsigned char u8;
 extern "C" {
-/* SaveRecord.unknown06b6 (wwdiy/save.h): per kind, nonzero once the save
+/* SaveRecord.gameMakerOpen (wwdiy/save.h): per kind, nonzero once the save
  * allows making it. */
 extern u8 target_021a33da[];
 extern u8 gSound[];   /* probably the menu music player */

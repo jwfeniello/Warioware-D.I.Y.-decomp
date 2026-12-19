@@ -30,7 +30,7 @@
 #define FillTilemapRange target_02008e20
 #define LoadAndRegisterPaletteFile target_0200b288
 #define LoadAndRegisterTextureFile target_0200b360
-#define UpdateUnlockFlags target_02028c98
+#define UpdateMedals target_02028c98
 #define IsMedalLocked target_021dffc8
 #define IsMedalRewarded target_021e0018
 #define ShowMedalDetails target_021dfa3c
@@ -102,7 +102,7 @@ int LoadAndRegisterTextureFile(void *, void *, int);
 void AttachSpriteWidgetToVector(void *, void *, void *, int, void *, int, int, int);
 void AddDisplayChild(void *, void *);
 void DisplayDecimalDigits(u8 *, u32, int, int);
-int UpdateUnlockFlags(void *);
+int UpdateMedals(void *);
 void SetControlVisibility(void *, int);
 int IsMedalLocked(u8 *, int);
 int IsMedalNew(u8 *, int);
@@ -205,7 +205,7 @@ extern "C" void SetUpDiyData(u8 *self) {
   DisplayDecimalDigits(self, MINU(D(0xcc8), 0x3e7), 3, 0x17);
   DisplayDecimalDigits(self, MINU(D(0xcbc), 0x3e7), 3, 0x1a);
   DisplayDecimalDigits(self, MINU(D(0xcc0), 0x270f), 4, 0x1d);
-  if (UpdateUnlockFlags(gSaveManager))
+  if (UpdateMedals(gSaveManager))
     gSaveManagerHigh[0xb08] = 1;
   W(0x27310) = 0;
   W(0x27314) = 0;

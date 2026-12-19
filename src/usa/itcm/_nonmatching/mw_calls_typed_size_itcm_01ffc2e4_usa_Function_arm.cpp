@@ -13,100 +13,105 @@
 #define IsObjectSlotUsed target_02030964
 #define TestMicrogameObjectOverlap target_01ff97f0
 #define WaitSqrtResult target_02032284
+#define gRoamTurnRange target_020b7d18
 /* NAMES END */
-typedef unsigned char u8;
-typedef unsigned short u16;
+// Draft: not byte-matched yet.
+#include "wwdiy/microgame_engine.h"
 typedef signed short s16;
-typedef unsigned int u32;
 typedef int s32;
+typedef unsigned int u32;
 
 extern "C" {
 int ComputeObjectVectorLength(int dx, int dy);
 int _s32_div_f(int num, int den);
-int GetObjectSize(u32 a, int idx);
-int IsObjectSlotUsed(u32 a, int idx);
-int TestMicrogameObjectOverlap(u8 *a, u32 b, u8 *c, int d);
-int NextMicrogameRandomValue(void *rng);
-int RandomRangeInclusive_01ff80b4(void *rng, int lo, int hi);
+int GetObjectSize(u8 *game, int idx);
+int IsObjectSlotUsed(u8 *game, int idx);
+int TestMicrogameObjectOverlap(MicrogameObject *a, u8 *game, MicrogameObject *b, int d);
+int NextMicrogameRandomValue(RandomState *rng);
+int RandomRangeInclusive_01ff80b4(RandomState *rng, int lo, int hi);
 int FX_Atan2(int y, int x);
-int FindMicrogameObjectContact(u8 *eng, int idx, int *out);
+int FindMicrogameObjectContact(MicrogameRuntime *runtime, int idx, int *out);
 int Abs_020a7c48(int v);
 int WaitSqrtResult(void);
 
-extern s32 gMicrogameSpeeds[];
-extern s32 target_020b7d18[];
-extern s16 FX_SinCosTable_[];
+extern s32 gMicrogameSpeeds[];   // 20.12 pixels per tick, by speed setting
+extern s32 gRoamTurnRange[];     // widest turn per 20.12 pixel of speed: wiggle, insect
+extern s16 FX_SinCosTable_[];    // {sin, cos} per 1/4096 turn
 }
 
-#define OBJ_SIZE 0x2a14
-#define O32(off) (*(s32 *)(o + (off)))
-#define O16(off) (*(u16 *)(o + (off)))
-#define P32(p, off) (*(s32 *)((p) + (off)))
-#define RNG (eng + 0x39c + 0x27400)
-#define TO_INT(v) ((v) / 4096)
-#define ANGLE(y, x) ((u16)_s32_div_f(FX_Atan2((y), (x)) << 15, 0x3243))
+#define PI_FX 0x3243  // pi in 4.12
+#define RNG (&runtime->random)
+#define FIXED_TO_INT(v) ((v) / 4096)
+// The direction of (x, y) as an angle, 0x10000 to a turn.
+#define ANGLE(y, x) ((u16)_s32_div_f(FX_Atan2((y), (x)) << 15, PI_FX))
 
+// Velocity `spd` in the direction of o->angle.
 #define SET_VEL(spd)                                                              \
-    O32(0x48) = (spd) * FX_SinCosTable_[(O16(0x44) >> 4) * 2 + 1] / 4096;         \
-    O32(0x4c) = (spd) * FX_SinCosTable_[(O16(0x44) >> 4) * 2] / 4096
+    o->velocityX = (spd) * FX_SinCosTable_[(o->angle >> 4) * 2 + 1] / 4096;       \
+    o->velocityY = (spd) * FX_SinCosTable_[(o->angle >> 4) * 2] / 4096
 
+// Records that this object and object n hit each other (contact conditions).
 #define SET_HIT(n)                                                                \
-    *(u16 *)(o + 0x28f0) = (u16)(1 << (n));                                       \
-    *(u16 *)(eng + (n) * OBJ_SIZE + 0x2940) = (u16)(1 << idx)
+    o->hitFlags = (u16)(1 << (n));                                                \
+    runtime->objects[n].hitFlags = (u16)(1 << idx)
 
-#define SQRT_DROP(t)                                                              \
-    *(volatile u16 *)0x040002b0 = 0;                                              \
-    *(volatile u32 *)0x040002b8 = (u32)((t) * spd) >> 3;                          \
-    O32(0x4c) = (-WaitSqrtResult() << 6) - 1
+// Upward speed that rises t pixels against the gravity of spd / 16 a tick:
+// sqrt(2 * gravity * t), from the DS square root unit.
+#define JUMP(t)                                                                   \
+    *(volatile u16 *)0x040002b0 = 0;            /* SQRTCNT: 32-bit */             \
+    *(volatile u32 *)0x040002b8 = (u32)((t) * spd) >> 3;  /* SQRT_PARAM */        \
+    o->velocityY = (-WaitSqrtResult() << 6) - 1
 
-extern "C" void UpdateMicrogameObjectMotion(u8 *eng, int idx)
+// One tick of an object's motion: sets its velocity from what it is doing
+// (MicrogameObject.motion). ApplyMicrogameObjectVelocity then moves it.
+extern "C" void UpdateMicrogameObjectMotion(MicrogameRuntime *runtime, int idx)
 {
-    u8 *o = eng + 0x50 + idx * OBJ_SIZE;
+    MicrogameObject *o = &runtime->objects[idx];
 
-    if (o[0] == 0)
+    if (!o->active)
         return;
 
-    switch (O32(0x18)) {
-    case 0:
-        O32(0x48) = 0;
-        O32(0x4c) = 0;
+    switch (o->motion) {
+    case MOTION_STILL:
+        o->velocityX = 0;
+        o->velocityY = 0;
         return;
-    case 2:
-    case 5: {
-        int dx = O32(0x24) - (TO_INT(O32(0x8) + 0x10000000) - 0x10000);
-        int dy = O32(0x28) - (TO_INT(O32(0xc) + 0x10000000) - 0x10000);
+    case MOTION_TRAVELLING:
+    case MOTION_LOCKED: {  // towards the target, stopping on it
+        int dx = o->targetX - MICROGAME_WHOLE_PIXELS(o->x);
+        int dy = o->targetY - MICROGAME_WHOLE_PIXELS(o->y);
         int d = ComputeObjectVectorLength(dx, dy);
-        int spd = gMicrogameSpeeds[O32(0x1c)];
+        int spd = gMicrogameSpeeds[o->speed];
         if (spd >= (d << 12)) {
-            O32(0x48) = 0;
-            O32(0x4c) = 0;
-            O32(0x8) = O32(0x24) << 12;
-            O32(0xc) = O32(0x28) << 12;
-            O32(0x18) = 0;
+            o->velocityX = 0;
+            o->velocityY = 0;
+            o->x = o->targetX << 12;
+            o->y = o->targetY << 12;
+            o->motion = MOTION_STILL;
         } else {
-            O32(0x48) = _s32_div_f(dx * spd, d);
-            O32(0x4c) = _s32_div_f(dy * spd, d);
+            o->velocityX = _s32_div_f(dx * spd, d);
+            o->velocityY = _s32_div_f(dy * spd, d);
         }
         return;
     }
-    case 3:
+    case MOTION_WANDERING:
         break;
-    case 4: {
-        u8 *t = eng + 0x50 + O32(0x20) * OBJ_SIZE;
-        int tx = P32(t, 0x8) + O32(0x10);
-        int ty = P32(t, 0xc) + O32(0x14);
-        int dx = tx - O32(0x8);
-        int dy = ty - O32(0xc);
-        int spd = gMicrogameSpeeds[O32(0x1c)];
-        int ang = _s32_div_f(FX_Atan2(dy, dx) << 15, 0x3243);
+    case MOTION_FOLLOWING: {  // towards a point beside the other object
+        MicrogameObject *t = &runtime->objects[o->parent];
+        int tx = t->x + o->offsetX;
+        int ty = t->y + o->offsetY;
+        int dx = tx - o->x;
+        int dy = ty - o->y;
+        int spd = gMicrogameSpeeds[o->speed];
+        int ang = _s32_div_f(FX_Atan2(dy, dx) << 15, PI_FX);
         long long dist2 = (long long)dy * dy + (long long)dx * dx;
         long long s2 = (s32)(spd * spd);
-        O16(0x44) = (u16)ang;
+        o->angle = (u16)ang;
         if (s2 >= dist2) {
-            O32(0x48) = 0;
-            O32(0x4c) = 0;
-            O32(0x8) = tx;
-            O32(0xc) = ty;
+            o->velocityX = 0;
+            o->velocityY = 0;
+            o->x = tx;
+            o->y = ty;
         } else {
             SET_VEL(spd);
         }
@@ -116,45 +121,44 @@ extern "C" void UpdateMicrogameObjectMotion(u8 *eng, int idx)
         return;
     }
 
-    /* state 3: roaming inside a rectangle */
+    // Roaming inside the area.
     {
-        int half = ((GetObjectSize(*(u32 *)eng, idx) + 1) << 4) / 2;
-        u8 *oa = o + O32(0x54) * 4;
-        int xhi = O32(0x3c) - half + P32(oa, 0xb0) + 1;
-        int xlo = O32(0x34) + half - P32(oa, 0xc0);
-        int noColl = (O32(0x30) == 0);
-        int yhi = O32(0x40) - half + P32(oa, 0xe0) + 1;
-        int ylo = O32(0x38) + half - P32(oa, 0xd0);
-        int spd = gMicrogameSpeeds[O32(0x1c)];
-        int x = O32(0x8);
-        int y = O32(0xc);
-        int oldAng = O16(0x44);
+        int half = MICROGAME_ART_SIZE(GetObjectSize(runtime->game, idx)) / 2;
+        // The area for the object's centre: shrunk by half the art, less its
+        // empty margins. xhi < xlo when the art is larger than the area.
+        int xhi = o->movementArgs[MOVE_AREA_RIGHT] - half + o->contactRight[o->art] + 1;
+        int xlo = o->movementArgs[MOVE_AREA_LEFT] + half - o->contactLeft[o->art];
+        int ignoreOthers = (o->movementArgs[MOVE_AVOID_OVERLAP] == 0);
+        int yhi = o->movementArgs[MOVE_AREA_BOTTOM] - half + o->contactBottom[o->art] + 1;
+        int ylo = o->movementArgs[MOVE_AREA_TOP] + half - o->contactTop[o->art];
+        int spd = gMicrogameSpeeds[o->speed];
+        int x = o->x;
+        int y = o->y;
+        int oldAng = o->angle;
         int outside = (x < (xlo << 12) || x > (xhi << 12) || y < (ylo << 12) || y > (yhi << 12));
-        int away = 0;
+        int away = 0;  // the direction away from the objects it overlaps
 
-        if (!noColl) {
+        if (!ignoreOthers) {
             int sumY = 0;
             int j;
-            for (j = 0; j < 15; j++) {
-                u8 *p;
+            for (j = 0; j < MICROGAME_OBJECTS; j++) {
+                MicrogameObject *p;
                 if (idx == j)
                     continue;
-                if (!IsObjectSlotUsed(*(u32 *)eng, j))
+                if (!IsObjectSlotUsed(runtime->game, j))
                     continue;
-                p = eng + 0x50 + j * OBJ_SIZE;
-                if (P32(p, 0x8) == 0x10000000 || P32(p, 0xc) == 0x10000000)
+                p = &runtime->objects[j];
+                if (p->x == OFF_SCREEN || p->y == OFF_SCREEN)
                     continue;
-                if (!TestMicrogameObjectOverlap(o, *(u32 *)eng, p, 0))
+                if (!TestMicrogameObjectOverlap(o, runtime->game, p, 0))
                     continue;
                 {
-                    u8 *ob = o + O32(0x54) * 4;
-                    u8 *pb = p + P32(p, 0x54) * 4;
-                    int ddx = (P32(ob, 0xc0) - P32(ob, 0xb0)) / 2 -
-                              (TO_INT(P32(p, 0x8) + 0x10000000) + (P32(pb, 0xc0) - P32(pb, 0xb0)) / 2) +
-                              TO_INT(O32(0x8) + 0x10000000);
-                    int ddy = (P32(ob, 0xd0) - P32(ob, 0xe0)) / 2 -
-                              (TO_INT(P32(p, 0xc) + 0x10000000) + (P32(pb, 0xd0) - P32(pb, 0xe0)) / 2) +
-                              TO_INT(O32(0xc) + 0x10000000);
+                    int ddx = (o->contactLeft[o->art] - o->contactRight[o->art]) / 2 -
+                              (FIXED_TO_INT(p->x + MICROGAME_PIXEL_BIAS) + (p->contactLeft[p->art] - p->contactRight[p->art]) / 2) +
+                              FIXED_TO_INT(o->x + MICROGAME_PIXEL_BIAS);
+                    int ddy = (o->contactTop[o->art] - o->contactBottom[o->art]) / 2 -
+                              (FIXED_TO_INT(p->y + MICROGAME_PIXEL_BIAS) + (p->contactTop[p->art] - p->contactBottom[p->art]) / 2) +
+                              FIXED_TO_INT(o->y + MICROGAME_PIXEL_BIAS);
                     if (ddx == 0 && ddy == 0) {
                         away += 0xfff - (NextMicrogameRandomValue(RNG) & 0x1fff);
                         sumY += 0xfff - (NextMicrogameRandomValue(RNG) & 0x1fff);
@@ -167,10 +171,11 @@ extern "C" void UpdateMicrogameObjectMotion(u8 *eng, int idx)
             away = ANGLE(sumY, away);
         }
 
-        switch (O32(0x2c)) {
-        case 0:
-        case 1:
+        switch (o->movementArgs[MOVE_ROAM_STYLE]) {
+        case ROAM_WIGGLE:
+        case ROAM_INSECT:
             if (outside) {
+                // Turn halfway towards a random spot of the area.
                 int rx, ry, a;
                 if (xlo <= xhi)
                     rx = RandomRangeInclusive_01ff80b4(RNG, xlo, xhi);
@@ -180,31 +185,35 @@ extern "C" void UpdateMicrogameObjectMotion(u8 *eng, int idx)
                     ry = RandomRangeInclusive_01ff80b4(RNG, ylo, yhi);
                 else
                     ry = RandomRangeInclusive_01ff80b4(RNG, yhi, ylo);
-                a = ANGLE(ry - TO_INT(y), rx - TO_INT(x));
-                O16(0x44) = (u16)(oldAng + (s16)(a - oldAng) / 2);
+                a = ANGLE(ry - FIXED_TO_INT(y), rx - FIXED_TO_INT(x));
+                o->angle = (u16)(oldAng + (s16)(a - oldAng) / 2);
             } else {
-                int range = spd * target_020b7d18[O32(0x2c)] / 4096;
+                // Turn at random; when that would touch an object, try up to
+                // three wider turns and then head away from it.
+                int range = spd * gRoamTurnRange[o->movementArgs[MOVE_ROAM_STYLE]] / 4096;
                 int k;
                 for (k = 0; k < 4; k++) {
-                    O16(0x44) = (u16)(oldAng + (u16)RandomRangeInclusive_01ff80b4(RNG, -range, range));
-                    if (noColl)
+                    o->angle = (u16)(oldAng + (u16)RandomRangeInclusive_01ff80b4(RNG, -range, range));
+                    if (ignoreOthers)
                         break;
-                    if (!FindMicrogameObjectContact(eng, idx, 0))
+                    if (!FindMicrogameObjectContact(runtime, idx, 0))
                         break;
                     range = 0x4000;
                     if (k == 3) {
-                        int h = O16(0x44);
-                        O16(0x44) = (u16)(h + (s16)(away - h) / 2);
+                        int h = o->angle;
+                        o->angle = (u16)(h + (s16)(away - h) / 2);
                     }
                 }
             }
             SET_VEL(spd);
             return;
 
-        case 2: {
+        case ROAM_REFLECT: {
+            // hitX, hitY: the area is too small for the art on that axis and
+            // the object is on its centre line, where it stays.
             int hitX = 0, hitY = 0;
             int hitIdx = 0;
-            int h = O16(0x44);
+            int h = o->angle;
             int cx = ((xlo + xhi) / 2) << 12;
             int cy = ((ylo + yhi) / 2) << 12;
             int nx = x + spd * FX_SinCosTable_[(h >> 4) * 2 + 1] / 4096;
@@ -213,15 +222,15 @@ extern "C" void UpdateMicrogameObjectMotion(u8 *eng, int idx)
             if (xhi <= xlo) {
                 if ((x < cx && h >= 0x4000 && h <= 0xc000) ||
                     (x > cx && (h <= 0x4000 || h >= 0xc000)))
-                    O16(0x44) = (u16)(-0x8000 - h);
+                    o->angle = (u16)(-0x8000 - h);
                 if ((x >= cx - 0x1000 && x <= cx + 0x1000) ||
                     (x <= cx && nx >= cx) || (x >= cx && nx <= cx))
                     hitX = 1;
             }
             if (yhi <= ylo) {
-                if ((y < cy && y < (ylo << 12) && O16(0x44) >= 0x8000) ||
-                    (y > cy && y > (yhi << 12) && O16(0x44) <= 0x8000))
-                    O16(0x44) = (u16)(-O16(0x44));
+                if ((y < cy && y < (ylo << 12) && o->angle >= 0x8000) ||
+                    (y > cy && y > (yhi << 12) && o->angle <= 0x8000))
+                    o->angle = (u16)(-o->angle);
                 if ((y >= cy - 0x1000 && y <= cy + 0x1000) ||
                     (y <= cy && ny >= cy) || (y >= cy && ny <= cy))
                     hitY = 1;
@@ -229,115 +238,116 @@ extern "C" void UpdateMicrogameObjectMotion(u8 *eng, int idx)
             if (hitX) {
                 x = cx;
                 if (y < (ylo << 12))
-                    O16(0x44) = 0x4000;
+                    o->angle = 0x4000;
                 else if (y > (yhi << 12))
-                    O16(0x44) = 0xc000;
+                    o->angle = 0xc000;
                 else
-                    O16(0x44) = (O16(0x44) < 0x8000) ? 0x4000 : 0xc000;
+                    o->angle = (o->angle < 0x8000) ? 0x4000 : 0xc000;
             }
             if (hitY) {
                 y = cy;
                 if (x < (xlo << 12))
-                    O16(0x44) = 0;
+                    o->angle = 0;
                 else if (x > (xhi << 12))
-                    O16(0x44) = 0x8000;
+                    o->angle = 0x8000;
                 else
-                    O16(0x44) = ((u16)(O16(0x44) + 0x4000) < 0x8000) ? 0 : 0x8000;
+                    o->angle = ((u16)(o->angle + 0x4000) < 0x8000) ? 0 : 0x8000;
             }
             if (hitX && hitY) {
                 spd = 0;
-                O16(0x44) = 0;
+                o->angle = 0;
             }
             if (outside) {
                 if (xhi > xlo) {
-                    if ((x < (xlo << 12) && O16(0x44) >= 0x4000 && O16(0x44) <= 0xc000) ||
-                        (x > (xhi << 12) && (O16(0x44) <= 0x4000 || O16(0x44) >= 0xc000)))
-                        O16(0x44) = (u16)(-0x8000 - O16(0x44));
+                    if ((x < (xlo << 12) && o->angle >= 0x4000 && o->angle <= 0xc000) ||
+                        (x > (xhi << 12) && (o->angle <= 0x4000 || o->angle >= 0xc000)))
+                        o->angle = (u16)(-0x8000 - o->angle);
                 }
                 if (yhi > ylo) {
-                    if ((y < (ylo << 12) && O16(0x44) >= 0x8000) ||
-                        (y > (yhi << 12) && O16(0x44) <= 0x8000))
-                        O16(0x44) = (u16)(-O16(0x44));
+                    if ((y < (ylo << 12) && o->angle >= 0x8000) ||
+                        (y > (yhi << 12) && o->angle <= 0x8000))
+                        o->angle = (u16)(-o->angle);
                 }
-                if (!noColl && FindMicrogameObjectContact(eng, idx, &hitIdx)) {
+                if (!ignoreOthers && FindMicrogameObjectContact(runtime, idx, &hitIdx)) {
                     if (!(hitX && hitY)) {
                         if (hitX) {
-                            O16(0x44) = (away < 0x8000) ? 0x4000 : 0xc000;
+                            o->angle = (away < 0x8000) ? 0x4000 : 0xc000;
                             SET_HIT(hitIdx);
                         } else if (hitY) {
-                            O16(0x44) = ((u16)(away + 0x4000) < 0x8000) ? 0 : 0x8000;
+                            o->angle = ((u16)(away + 0x4000) < 0x8000) ? 0 : 0x8000;
                             SET_HIT(hitIdx);
                         }
                     }
                 }
             } else {
-                if (!noColl && FindMicrogameObjectContact(eng, idx, &hitIdx)) {
-                    O16(0x44) = (u16)away;
+                if (!ignoreOthers && FindMicrogameObjectContact(runtime, idx, &hitIdx)) {
+                    o->angle = (u16)away;
                     SET_HIT(hitIdx);
                 }
             }
-            O32(0x8) = x;
-            O32(0xc) = y;
+            o->x = x;
+            o->y = y;
             SET_VEL(spd);
             return;
         }
 
-        case 3: {
+        case ROAM_BOUNCE: {
             int hitIdx = 0;
             int leftOut = x < (xlo << 12);
             int rightOut = x > (xhi << 12);
             int below = y > (yhi << 12);
             int cx = ((xlo + xhi) / 2) << 12;
-            int vx = O32(0x48);
+            int vx = o->velocityX;
             int nx = x + vx;
 
             if (xhi <= xlo) {
                 if ((x >= cx - 0x1000 && x <= cx + 0x1000) ||
                     (x <= cx && nx >= cx) || (x >= cx && nx <= cx)) {
-                    O32(0x8) = cx;
-                    O32(0x48) = 0;
+                    o->x = cx;
+                    o->velocityX = 0;
                 } else if (x < cx) {
-                    O32(0x48) = Abs_020a7c48(vx);
+                    o->velocityX = Abs_020a7c48(vx);
                 } else if (x > cx) {
-                    O32(0x48) = -Abs_020a7c48(vx);
+                    o->velocityX = -Abs_020a7c48(vx);
                 }
             } else if (leftOut) {
-                O32(0x48) = Abs_020a7c48(vx);
+                o->velocityX = Abs_020a7c48(vx);
             } else if (rightOut) {
-                O32(0x48) = -Abs_020a7c48(vx);
+                o->velocityX = -Abs_020a7c48(vx);
             }
 
+            // Off the ground: jump so that it rises to the top of the area.
             if (below) {
-                int t = TO_INT(O32(0xc)) - ylo;
+                int t = FIXED_TO_INT(o->y) - ylo;
                 if (t < 0)
                     t = 0;
-                SQRT_DROP(t);
+                JUMP(t);
                 return;
             }
-            if (!noColl && FindMicrogameObjectContact(eng, idx, &hitIdx)) {
+            if (!ignoreOthers && FindMicrogameObjectContact(runtime, idx, &hitIdx)) {
                 SET_HIT(hitIdx);
                 if (away >= 0x6000 && away <= 0xa000) {
-                    O32(0x48) = -Abs_020a7c48(O32(0x48));
+                    o->velocityX = -Abs_020a7c48(o->velocityX);
                     return;
                 }
                 if (away >= 0xe000 || away <= 0x2000) {
-                    O32(0x48) = Abs_020a7c48(O32(0x48));
+                    o->velocityX = Abs_020a7c48(o->velocityX);
                     return;
                 }
                 if (away >= 0xa000 && away <= 0xe000) {
                     int t = yhi - ylo;
                     if (t < 0)
                         t = 0;
-                    SQRT_DROP(t);
+                    JUMP(t);
                     return;
                 }
                 if (away >= 0x2000 && away <= 0x6000) {
-                    if (O32(0x4c) < 0)
-                        O32(0x4c) = -O32(0x4c);
+                    if (o->velocityY < 0)
+                        o->velocityY = -o->velocityY;
                 }
                 return;
             }
-            O32(0x4c) += spd / 16;
+            o->velocityY += spd / 16;  // gravity
             return;
         }
         default:

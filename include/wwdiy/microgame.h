@@ -48,8 +48,8 @@ typedef struct RandomState {
 
 // Indexes into MicrogameObject.movementArgs.
 enum MovementArg {
-    MOVE_MODE = 0,         // movement pattern within the area
-    MOVE_STYLE = 1,
+    MOVE_ROAM_STYLE = 0,         // enum RoamStyle (microgame_engine.h)
+    MOVE_AVOID_OVERLAP = 1,
     MOVE_AREA_LEFT = 2,    // area the object moves in, whole pixels
     MOVE_AREA_TOP = 3,
     MOVE_AREA_RIGHT = 4,
@@ -139,16 +139,17 @@ typedef struct RuleAction {
 
 // One win condition, unpacked from a game byte (kind in the low nibble,
 // object in the high one). The game is won when every condition of any one
-// group of six holds; a group whose first slot is empty never wins.
+// group of six holds; a group whose first slot is empty never wins, so a game
+// without win conditions cannot be won.
 enum WinConditionKind {
     WIN_NONE = 0,
     WIN_SWITCH_ON = 1,   // `object` has its switch on
     WIN_SWITCH_OFF = 2,  // `object` has its switch off
-    // Drawn by the ov019 editor (DrawWinConditionGroupText: message 0x14018b and
-    // a description balloon) but never tested by EvaluateMicrogameWinConditions:
-    // like WIN_NONE, it fails a group when it is in the first slot and is
-    // ignored elsewhere. Meaning unknown.
-    WIN_UNEVALUATED = 3
+    // A condition still being made in the ov019 editor: the object is chosen
+    // but not the test ("When <object> switch ...", message 0x14018b, with a
+    // balloon over the gap). EvaluateMicrogameWinConditions treats it like
+    // WIN_NONE.
+    WIN_UNSET = 3
 };
 typedef struct WinCondition {
     int kind, object;
@@ -325,9 +326,11 @@ WWDIY_CHECK(CheckRuntimeWinConditions, OFFSET_OF(MicrogameRuntime, winConditions
 // every word other than 0 and 0xeeeeeeee as drawn.
 #define GAME_BACKGROUND 0x100
 #define GAME_BACKGROUND_WORDS 0xc00
-// Read by HasBackgroundPixels: with a blank background, the game still counts
-// as having one when this byte is 0. Meaning unknown.
-#define GAME_BYTE_3101 0x3101
+// 1 while the game has no background: ClearGameBackground (a new game, or the
+// background deleted) sets it, StartGameBackground (opening the paint screen)
+// and CopyGameBackground clear it. HasBackgroundPixels tells a background
+// painted blank from none by it.
+#define GAME_NO_BACKGROUND 0x3101
 // The art blocks: 256 blocks of 16 x 16 4-bit pixels (0x80 bytes). A frame of
 // an object is GetObjectFrameTileCount = (size + 1)^2 consecutive blocks from
 // SavedArt.frameTiles[frame] (CopyObjectFrameTiles, FindEndOfObjectTiles).
@@ -400,7 +403,7 @@ typedef struct SavedArt {
     u8 rate;           // index into the frame-time tables (gAnimationFrameTimes, gDisplayFrameTimes)
     u8 frameCount;     // 0-4; 0 = art not drawn
     u8 frameTiles[4];  // first GAME_ART_BLOCKS block of each frame (GetSavedArtFrameBlock)
-    u8 name[18];       // probably the art's name (docs/graphics_editor.md)
+    u8 name[18];       // the art's name, "ART" + A-D by default (GetObjectArtName)
     u8 reserved18[4];
 } SavedArt;
 
@@ -413,15 +416,18 @@ typedef struct SavedObject {
     // copy 19 bytes, probably this field.
     u8 name[19];
     SavedArt arts[4];  // 0x15
-    u8 unknown85;      // 0x85: cleared by DeleteObjectArt
-    u8 unknown86;      // 0x86: cleared by DeleteObjectArt
+    // 0x85: where the art stands over the background in the graphics editor
+    // (ov017), as signed offsets in pixels from the stage's centre (96, 64).
+    // The AI editor (ov019) offers it as the object's first start position.
+    u8 stageOffsetX;
+    u8 stageOffsetY;
     u8 reserved87;
 } SavedObject;
 
 WWDIY_CHECK(CheckSavedArtSize, sizeof(SavedArt) == 0x1c);
 WWDIY_CHECK(CheckSavedObjectName, OFFSET_OF(SavedObject, name) == 0x02);
 WWDIY_CHECK(CheckSavedObjectArts, OFFSET_OF(SavedObject, arts) == 0x15);
-WWDIY_CHECK(CheckSavedObjectUnknown85, OFFSET_OF(SavedObject, unknown85) == 0x85);
+WWDIY_CHECK(CheckSavedObjectStageOffset, OFFSET_OF(SavedObject, stageOffsetX) == 0x85);
 WWDIY_CHECK(CheckSavedObjectSize, sizeof(SavedObject) == GAME_OBJECT_RECORD_SIZE);
 WWDIY_CHECK(CheckArtBlocksEnd, GAME_ART_BLOCKS + GAME_ART_BLOCK_COUNT * GAME_ART_BLOCK_SIZE == GAME_OBJECT_RECORDS);
 WWDIY_CHECK(CheckBackgroundEnd, GAME_BACKGROUND + GAME_BACKGROUND_WORDS * 4 == 0x3100);

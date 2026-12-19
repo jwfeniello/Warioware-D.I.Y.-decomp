@@ -2,7 +2,7 @@
 #define OpenMakerPartEditor ov012_021e6b84_usa_ChooseCreationMenuDestination
 #define RequestSceneMode target_02002298
 #define gGraphicsObjectExisted target_021a2c68
-#define ClearBackgroundBuffer target_0202ea58
+#define StartGameBackground target_0202ea58
 #define IsObjectSlotUsed target_02030964
 #define gSaveManagerHigh target_021cad24
 #define gMusicEditSong target_021a2c50
@@ -29,7 +29,7 @@ extern u8 *MAKER_GAME_SYMBOL, *gMusicEditSong;
 extern u8 *target_021a2be8, *target_021a2c4c;
 extern int gMakerArtItem, gGraphicsEditTarget, gGraphicsObjectExisted, gGraphicsMenuObject, gEditLock,
     gGraphicsMenuAnimation, gMusicEditPatternIndex, target_021a2c40, target_020c0b60;
-void RequestSceneMode(void *manager, int mode), ClearBackgroundBuffer(u8 *game),
+void RequestSceneMode(void *manager, int mode), StartGameBackground(u8 *game),
     CreateMicrogameObject(u8 *game, int object, int), StopSongPreview(MicrogameMaker *scene, MakerWidget *button),
     ClearEntryFlag(u8 *game, int);
 int IsObjectSlotUsed(u8 *game, int object);
@@ -41,7 +41,7 @@ unsigned short GetFreeObjectTileCount(u8 *game);
 
 /* Opens the editor of the part shown once the screen has faded out
  * (callback 114, probably set by the edit button): on the art tab the
- * paint screen for the background (ClearBackgroundBuffer runs first) or
+ * paint screen for the background (StartGameBackground runs first) or
  * the object screen for an object, which is created when unused and free
  * capacity is left (read only: no animation chosen); on the music tab the
  * music editor on the game's song; on the assembly tab the rule editor.
@@ -54,7 +54,7 @@ extern "C" void OpenMakerPartEditor(MicrogameMaker *scene) {
     if (!gMakerArtItem) {
       RequestSceneMode(scene->base.manager, MAKER_SCENE_PAINT);
       gGraphicsEditTarget = 0;
-      ClearBackgroundBuffer(gSaveManagerHigh.game);
+      StartGameBackground(gSaveManagerHigh.game);
     } else {
       u8 **game = &MAKER_GAME_SYMBOL;
       if (IsObjectSlotUsed(*game, gMakerArtItem - 1) || GetFreeObjectTileCount(*game)) {

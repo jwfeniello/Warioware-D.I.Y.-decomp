@@ -14,14 +14,14 @@ extern void MemClear(void *, int);
 
 /* Returns 1 when `header` describes a creation made with this save: the
  * creation day, save id, device id and MAC address stored in it match. With
- * `checkA5` set, a header whose byte 0xa5 is set fails; so does one whose
- * byte 0xa6 is 8. Nothing is cleared. */
-int IsCreationFromThisSave(SaveRecord *save, CreationHeader *header, int checkA5)
+ * `ownOnly` set it must be one of the player's own (not a job or lesson). A
+ * special package (design 8) always fails. */
+int IsCreationFromThisSave(SaveRecord *save, CreationHeader *header, int ownOnly)
 {
   unsigned deviceId[4];
   int i;
 
-  if (checkA5 != 0 && header->state != 0)
+  if (ownOnly != 0 && header->origin != CREATION_OWN)
     return 0;
   if (save->createdDay != header->authorCreatedDay)
     return 0;

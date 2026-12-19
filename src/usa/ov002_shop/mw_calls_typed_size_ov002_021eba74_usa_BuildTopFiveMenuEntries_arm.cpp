@@ -3,7 +3,7 @@
 #define gSaveManager target_021a2d24
 #define CompareScoreRecords target_021ebe98
 #define IsRankableItem target_021ebd1c
-#define GetSaveTableEntryEF2OrFA8 target_021ebdd8
+#define GetGameSalesYesterday target_021ebdd8
 #define AllocWithFlags target_02002730
 #define CollectScoredMenuEntries target_021ebc28
 #define QSort target_020ab0b0
@@ -15,7 +15,7 @@ typedef unsigned char u8;
 
 extern "C" {
 extern u8 gSaveManager[];
-void IsRankableItem(), GetSaveTableEntryEF2OrFA8(), CompareScoreRecords();
+void IsRankableItem(), GetGameSalesYesterday(), CompareScoreRecords();
 ShopRankEntry *AllocWithFlags(int, int);
 unsigned CollectScoredMenuEntries(ShopScene *, u8 *, ShopRankEntry *, int, void (*)(), void (*)());
 void QSort(ShopRankEntry *, unsigned, int, void (*)()),
@@ -25,7 +25,7 @@ void QSort(ShopRankEntry *, unsigned, int, void (*)()),
 #define ENTRY_BUFFER_BYTES 0x21c0        /* 180 ShopRankEntry: both groups of 90 */
 
 /* Fills topFive with the five best entries of `save` (gSaveManager when
- * null) by a fourth stat, SaveRecord.stat0EF2 / stat0FA8 (own / built-in
+ * null) by a fourth stat, SaveRecord.salesYesterday / salesYesterdayBuiltin (own / built-in
  * games): collects them into a heap buffer, sorts them with
  * CompareScoreRecords and copies the first five; an entry with value 0 is
  * marked empty (index -1), as are the places left over. Only for the game
@@ -39,7 +39,7 @@ extern "C" void BuildTopFiveMenuEntries(ShopScene *scene, int kind, u8 *save) {
   for (int i = 0; i < SHOP_TOP_FIVE; i++)
     scene->topFive[i].index = -1;
   unsigned count = CollectScoredMenuEntries(scene, save, entries, kind,
-                                            IsRankableItem, GetSaveTableEntryEF2OrFA8);
+                                            IsRankableItem, GetGameSalesYesterday);
   QSort(entries, count, sizeof(ShopRankEntry), CompareScoreRecords);
   for (int i = 0; i < count && i < SHOP_TOP_FIVE; i++) {
     CopyRankEntry(&scene->topFive[i], entries + i);

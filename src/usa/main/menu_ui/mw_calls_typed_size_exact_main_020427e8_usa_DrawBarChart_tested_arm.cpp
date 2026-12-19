@@ -7,8 +7,8 @@
 #include "wwdiy/menu_ui.h"
 typedef unsigned char u8;
 extern "C" {
-/* Bar `bar`'s value: by `source` from the save record (two lookups) or
- * the CreationHeader's 12 words at 0xB0. */
+/* Bar `bar`'s value, the sales of that week: by `source` from the save record (two lookups) or
+ * CreationHeader.weeklySales. */
 unsigned GetRecordBarChartValue(CreationCase *, int header, int record, int source, int extra, int bar);
 unsigned _s32_div_f(unsigned, unsigned);
 void QueueCanvasToVram(CanvasSurface *, int, int);
